@@ -1,5 +1,7 @@
 # Release C — Intelligence & GEO contract
 
+**Estado de revisión (2026-09-16):** revisión visual humana aprobada. Esta rama debe revalidarse contra el `main` que ya incorpora Kinetic Product Selector antes del merge definitivo.
+
 ## Architecture
 
 Release C is one post-publish Intelligence Layer inside the existing SEO·GEO Studio. It consumes the public production output, Project State, Page Registry and canonical Publisher. It adds no store, dashboard application or credentials to public state.
