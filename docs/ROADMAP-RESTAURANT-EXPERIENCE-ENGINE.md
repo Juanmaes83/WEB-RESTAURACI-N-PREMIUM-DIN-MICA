@@ -1,10 +1,14 @@
 # ROADMAP — RESTAURANT EXPERIENCE ENGINE + RESTAURANT STUDIO
 
-## North Star
+**Estado canónico:** 16 septiembre 2026  
+**Baseline:** `main@cd50ec4566e7a00bb881c7714a4bf1bc4b82f31b`  
+**Objetivo V1:** una plataforma única y reusable para crear, editar, previsualizar y publicar múltiples webs premium de restauración sin tocar código.
 
-El producto no es una web concreta de restaurante. El objetivo es una **plataforma única y reusable para crear múltiples webs premium de restauración sin tocar código**.
+> Este documento sustituye los estados históricos intermedios que quedaron obsoletos después de los merges de Memories, Beverages, Mobile C1, Kinetic, Chromatic, Anatomy y SEO/GEO Release D. El historial completo sigue disponible en Git y en los PR correspondientes.
 
-Principio rector:
+---
+
+## 0. NORTH STAR Y REGLAS NO NEGOCIABLES
 
 ```text
 UN PRODUCTO
@@ -17,500 +21,238 @@ UN PRODUCTO
 → PREVIEW + PUBLICACIÓN DESDE LA MISMA PLATAFORMA
 ```
 
-Principio evolutivo:
+Reglas:
 
-```text
-CLASE N+1 = CLASE N APROBADA + NUEVA CAPACIDAD
-```
-
-Principio de módulos opcionales:
-
-```text
-OFF
-→ ACTIVAR
-→ DESPLEGAR CAMPOS
-→ PERSONALIZAR
-→ PREVIEW
-→ GUARDAR EN PROJECT STATE
-```
-
-Los módulos opcionales están **OFF por defecto**. OFF significa: sin espacio público, sin lógica innecesaria y sin dependencias externas activadas.
+- LAB != PRODUCT ENTRY POINT. Los LABs sólo son evidencia, regresión e historial.
+- Una capacidad aprobada debe vivir en `main` y ser accesible desde el producto.
+- No crear un Studio, Store, CMS, Media Library o Project State paralelo por feature.
+- Project State remoto será la fuente de verdad; almacenamiento local sólo cache/resiliencia.
+- Media Library remota será la fuente de verdad para imagen/vídeo; no persistir `blob:` como referencia canónica.
+- Las experiencias visuales pueden tener runtime propio, pero comparten Studio, Project State y Media Library.
+- OFF significa OFF real: sin DOM público innecesario, observers/timers y requests externos evitables.
+- Cambios visibles requieren revisión humana; CI verde no sustituye el juicio visual.
 
 ---
 
-# 0. REGLAS DE CONSOLIDACIÓN
+## 1. ESTADO REAL DEL PRODUCTO — 16/09/2026
 
-## 0.1 Ramas y LABs no son el producto
+### 1.1 Motion / Experience Engine
 
-Ramas de feature y LABs pueden existir para construir, comparar y validar. Una vez aprobada una capacidad:
+El catálogo productivo actual contiene **18 elementos Motion**:
 
-- debe mergearse a `main`;
-- debe quedar accesible desde el mismo Restaurant Studio;
-- debe usar el mismo Project State;
-- debe poder previsualizarse desde la misma plataforma;
-- no debe obligar al usuario final a conocer una rama, repo o página de laboratorio.
+- **13 coreografías/presets de producto**;
+- **1 Page Motion transversal**: Scroll Traveler;
+- **4 experiencias completas**: Circular Dish Rotator, Dish Stage, Cinematic Product Rail y Kinetic Product Selector.
 
-```text
-LAB != PRODUCT ENTRY POINT
-```
+Capacidades consolidadas:
 
-Los LABs se conservan como evidencia, regresión, comparación e historial.
+1. Elegant Orbit ✅
+2. Urban Acrobatics ✅
+3. Editorial Flow ✅
+4. Cinematic Depth Carousel ✅
+5. Precomposed Anchor Scenes ✅
+6. Orbital Food Slider ✅
+7. Circular Dish Rotator — Experience ✅
+8. Pizza Slice Orbit · Premium ✅
+9. Scroll Traveler — Page Motion ✅
+10. Dish Stage — Experience ✅
+11. Cinematic Product Rail — Experience ✅
+12. Half Orbit Selector ✅
+13. Full Pizza Rotator · Engine ✅
+14. Dish Stage · Engine ✅
+15. Cinematic Product Rail · Engine ✅
+16. Circular Dish Rotator · Radial ✅
+17. Kinetic Product Selector — Experience + companion Studio ✅
+18. Chromatic Ingredient Wipe ✅
 
-## 0.2 Un solo repositorio canónico
+**Estado:** catálogo y runtimes aprobados/consolidados. Chromatic fue clean-portado en PR #48; Kinetic en PR #47.
 
-Este repositorio es el núcleo del producto. Backend, API, funciones, schemas, persistence adapters, Studio y app pública deben mantenerse coordinados, preferiblemente como monorepo.
+### 1.2 Unified Product Detail
 
-## 0.3 Un solo Studio
+**CERRADO.**
 
-No crear paneles paralelos. Toda capacidad debe integrarse usando las convenciones del Studio actual.
+- contrato compartido;
+- ON/OFF y campos desde Studio;
+- adapters para experiencias que lo necesitan;
+- Pizza conserva su modelo propio;
+- persistencia, Undo/Redo e import/export;
+- misma fuente de verdad.
 
-No crear:
+### 1.3 Optional Modules
 
-- un configurador separado por módulo;
-- un Studio por motor;
-- un store independiente por feature;
-- una Media Library por sección.
-
-## 0.4 Un solo Project State
-
-Todo lo configurable pertenece al mismo contrato de proyecto.
-
-```text
-REMOTE PROJECT STATE = SOURCE OF TRUTH
-LOCAL CACHE / INDEXEDDB = CACHE + RESILIENCIA
-```
-
-## 0.5 Una sola Media Library
-
-```text
-REMOTE MEDIA LIBRARY = SOURCE OF TRUTH
-LOCAL BLOB CACHE = OPTIMIZACIÓN
-```
-
-Menu, Memories, Beverages, Brand y futuros dominios consumen la misma capa de media.
-
----
-
-# 1. ESTRATEGIA DE DISPOSITIVOS
-
-La estrategia aprobada para V1 es:
-
-```text
-DESKTOP / LAPTOP FIRST
-+
-CROSS-COMPUTER OBLIGATORIO
-+
-PUBLIC WEBSITE RESPONSIVE
-+
-MOBILE-READY ARCHITECTURE
-+
-MOBILE STUDIO COMPLETO DESPUÉS
-```
-
-## 1.1 Gate V1 obligatorio
-
-```text
-ORDENADOR A
-→ login
-→ abrir proyecto
-→ editar
-→ subir imagen/vídeo
-→ autosave remoto
-
-ORDENADOR B
-→ login
-→ abrir el mismo proyecto
-→ mismo estado
-→ misma media
-→ continuar
-→ preview
-→ publish
-```
-
-## 1.2 Lo que NO bloquea V1
-
-No es requisito de cierre V1 tener paridad completa del Studio en móvil:
-
-- editor completo a 390 px;
-- reorder táctil avanzado;
-- cámara/galería optimizada;
-- safe areas;
-- teclado móvil complejo;
-- UX touch 1:1 con desktop.
-
-## 1.3 Lo que sí protegemos desde ahora
-
-No se permiten atajos que hagan cara la futura fase móvil:
-
-- no hover obligatorio para acciones críticas;
-- no layouts rígidos innecesarios;
-- no lógica de negocio ligada al viewport;
-- no estado canónico browser-local;
-- no paths locales canónicos;
-- nuevas interacciones compatibles con Pointer Events cuando corresponda;
-- componentes con estructura semántica y capacidad de reflow.
-
-```text
-MOBILE-READY NOW
-≠
-MOBILE-FINISHED NOW
-```
-
-Documento específico:
-[`DEVICE-STRATEGY-DESKTOP-FIRST-MOBILE-LATER.md`](DEVICE-STRATEGY-DESKTOP-FIRST-MOBILE-LATER.md)
-
----
-
-# 2. ARQUITECTURA OBJETIVO
-
-```text
-RESTAURANT EXPERIENCE PLATFORM
-│
-├── ACCOUNT / AUTH
-├── PROJECTS
-│   ├── project A
-│   ├── project B
-│   └── + new project
-│
-├── CLOUD PROJECT STATE
-├── MEDIA LIBRARY
-│
-├── RESTAURANT STUDIO
-│   ├── Brand
-│   ├── Content
-│   ├── Media
-│   ├── Menu / Products
-│   ├── Motion
-│   ├── Product Detail
-│   ├── Modules / Integrations
-│   ├── Memories
-│   ├── Beverages
-│   └── Publish
-│
-├── EXPERIENCE ENGINE
-│   ├── Content Engine
-│   ├── Media Engine
-│   ├── Menu / Product Engine
-│   ├── Motion Engine
-│   ├── Section Experiences
-│   └── Optional Modules
-│
-└── PREVIEW / PUBLISH
-```
-
-Separación obligatoria:
-
-- **Motion Engine** gobierna coreografía de producto y Page Motion.
-- **Product Detail** pertenece al Product Engine, no a Motion.
-- **Section Experiences** son experiencias visuales premium configurables.
-- **Optional Modules** añaden funcionalidad comercial/contacto.
-- **Integrations** conectan proveedores externos mediante adapters.
-- **Project State** es la configuración canónica por proyecto.
-- **Media Engine** es la única capa de assets.
-
----
-
-# 3. ESTADO ACTUAL — 8 SEPTIEMBRE 2026
-
-## 3.1 Motion Catalog — 11/11 construidos
-
-| # | Capacidad | Estado | UX actual |
-|---|---|---|---|
-| 01 | Elegant Orbit | ✅ aprobado | escenario compartido |
-| 02 | Urban Acrobatics | ✅ aprobado | escenario compartido |
-| 03 | Editorial Flow | ✅ aprobado | escenario compartido |
-| 04 | Cinematic Depth Carousel | ✅ aprobado | escenario compartido |
-| 05 | Precomposed Anchor Scenes | ✅ aprobado | escenario compartido |
-| 06 | Orbital Food Slider | ✅ aprobado | escenario compartido |
-| 07 | Circular Dish Rotator | ✅ aprobado | experiencia autónoma, in-app desde 1B; su carta sigue siendo propia |
-| 08 | Pizza Slice Orbit · Premium | ✅ aprobado | escenario compartido |
-| 09 | Scroll Traveler | ✅ aprobado | Page Motion ON/OFF |
-| 10 | Dish Stage | ✅ aprobado | experiencia autónoma, in-app desde 1B; hereda la carta del proyecto |
-| 11 | Cinematic Product Rail | ✅ aprobado | experiencia autónoma, in-app desde 1B; hereda la carta del proyecto |
-
-**Class 19 — Motion Library:** ✅ cerrado y mergeado.
-
-## 3.2 Optional Modules
-
-**Class 20 — Optional Modules / Studio Integration:** ✅ cerrado y mergeado.
-
-Incluye:
+**CERRADO.**
 
 - Location / Google Maps;
 - Social / Reputation;
 - WhatsApp Contact / Concierge;
 - OFF/ON real;
-- español público por defecto;
-- mismo Studio;
-- mismo Project State.
+- integración en el mismo Studio y Project State.
 
-## 3.3 Unified Product Detail
+### 1.4 Memories — Class 23
 
-**Class 21 — Unified Product Detail:** ✅ cerrado y mergeado.
+**APPROVED + MERGED — PR #32.**
 
-- seis motores reutilizan la ficha compartida existente;
-- Dish Stage y Cinematic Product Rail usan adapters;
-- Pizza conserva su modelo propio;
-- ON/OFF y campos configurables desde el Studio;
-- persistencia / Undo / Redo / import/export;
-- misma fuente de verdad.
+- `modules.memories` dentro del Project State;
+- mismo Studio y Media Library;
+- múltiples imágenes/vídeos por recuerdo;
+- tres presentaciones sobre el mismo dominio: Cinematic Memory Wall, Memory Stack, Editorial Journal;
+- Paper Artifact / Heritage Cloth como tratamientos, no motores paralelos;
+- vídeo usable y lifecycle controlado;
+- responsive público.
 
-## 3.4 Fase activa
+No queda revisión humana pendiente de esta fase.
 
-**FASE 2 — MEMORIES (CLASS 23): READY FOR HUMAN VISUAL REVIEW · RECUPERACIÓN VISUAL COMPLETADA.**
+### 1.5 Beverages — Class 25
 
-La primera entrega de esta fase fue **rechazada en revisión visual humana**: la
-arquitectura era válida, pero el producto no. Se conservó la base —Project State, media
-compartida, Studio, persistencia, Undo/Redo— y se reconstruyó lo que se rechazó: la
-multimedia real (`firstMedia()` eliminado como contrato), el vídeo con Play/Pause usable,
-los tres presets con gramática propia extraída de referencias auditadas, y los artefactos
-materiales, que dejan de ser polish. Gate 64/64.
+**APPROVED + MERGED — PR #35.**
 
-FASE 1A, 1B y **1C** están **CERRADAS y mergeadas**. Memories entra como capacidad
-completa del producto —Project State, Studio, media compartida, motor y web pública— y no
-como un LAB pendiente de integrar. Un dominio de datos, tres presentaciones: cambiar de
-preset no cambia los datos. Gate 39/39. Detalle en `docs/CLASS-23-MEMORIES.md`.
+- dominio Beverage integrado;
+- mismo Studio / Project State / Media Library;
+- imagen/vídeo;
+- experiencia productiva y responsive;
+- Half Orbit y Motion Governance preservados.
 
-Lo que cerró la fase anterior, que Memories no toca:
+No queda merge pendiente de esta fase.
 
-**FASE 1C — PRODUCT CONSOLIDATION GATE: CERRADA.**
+### 1.6 Anatomy Theater — Class 26
 
-FASE 1A y FASE 1B están **CERRADAS**. 1C no añade capacidad: demuestra que lo
-construido es un producto — un Studio, un Project State, un modelo de media, una
-experiencia de producto y once capacidades de movimiento — y retira el último uso de
-`/labs/` en el recorrido productivo. Las tres experiencias abren desde
-`experiences/<id>/index.html`, que carga el **mismo motor canónico** que la puerta
-histórica del LAB: una implementación, dos puertas. Gate 28/28 con guard de DOM. Detalle
-en `docs/PHASE-1C-PRODUCT-CONSOLIDATION-GATE.md`.
+**APPROVED + MERGED — PR #49 (clean-port del PR histórico #39).**
 
-Lo entregado en 1B, que 1C conserva intacto:
+- Section Experience, no motor Motion;
+- `dish.anatomy` dentro del producto existente;
+- Media Library compartida;
+- fallback progresivo;
+- assemble/disassemble, selección, teclado, parallax y reduced motion;
+- Prompt Kit + ingestor reproducible para nuevos juegos de capas.
 
-Entregado: la In-App Experience Shell (`class22-experience-shell.js` + `styles-v22.css`)
-abre las tres experiencias dentro de la misma aplicación mediante un iframe same-origin,
-con traspaso explícito del proyecto activo a través de `experience-shell-bridge.js`.
-Ninguna abre otra pestaña, ninguna exige pasar por `/labs/`, y cerrar devuelve al Studio.
-Los motores, su geometría y sus animaciones quedaron intactos. Pendiente sólo de la
-revisión visual humana.
+### 1.7 Mobile público + Real Studio Preview
 
-Objetivo:
+**Checkpoint A — APPROVED + MERGED (PR #40).**  
+**C1 Real Studio Mobile Preview — APPROVED + MERGED (PR #42).**
+
+C1-HR-01 (imagen de Circular Dish Rotator) quedó **CERRADO** antes del merge de #42.
+
+Estado actual:
+
+- web pública responsive aprobada;
+- navegación/touch mobile aprobados;
+- preview real por iframe con viewports mobile/tablet/desktop;
+- Project State propagado al preview;
+- cambio real de Motion/Text Motion/Media Motion dentro del preview;
+- Full Studio authoring desde teléfono sigue diferido a post-V1.
+
+### 1.8 SEO/GEO Core Rubik
+
+**Release A — Search-Ready Core ✅ PR #44**  
+**Release B — Content & Media ✅ PR #45**  
+**Release C — Intelligence & GEO ✅ PR #46**  
+**Release D — Multi-vertical ✅ PR #50**
+
+Arquitectura consolidada:
 
 ```text
-Circular Dish Rotator
-Dish Stage
-Cinematic Product Rail
-        ↓
-MISMA APLICACIÓN / MISMO SHELL
-        ↓
-MISMO PROJECT STATE
-MISMA MEDIA
-VOLVER AL STUDIO
+HOST PROJECT STATE
+→ VERTICAL ADAPTER
+→ RUBIK SEO/GEO CORE A+B+C
+→ ONE PAGE REGISTRY
+→ ONE PUBLISHER
 ```
 
-No convertir estos motores en orbit presets. No borrar LABs. Eliminar sólo la dependencia operativa de abrirlos fuera del producto.
+Adapters de referencia incluidos: Restaurant, RealEstateAgent/Buyer Agent, ProfessionalService, SportsActivityLocation, Hotel, Store y LocalBusiness.
 
-Estado real tras 1B: ninguno se convirtió en preset, ningún LAB se borró y la dependencia
-operativa está eliminada — los LABs sólo se usan ya como evidencia y regresión. La
-auditoría previa y sus limitaciones documentadas están en `docs/IN-APP-EXPERIENCE-AUDIT.md`;
-la limitación viva es que el rotador conserva su propia carta (ocho pizzas con su
-geometría de sectores) y hereda del proyecto sólo la marca.
+Deuda posterior explícita, no blocker del merge D:
+
+- multidioma/hreflang real;
+- credenciales/proveedores reales donde corresponda;
+- despliegue del Core en otros repos Rubik mediante adapters, no clonando la web restaurante.
 
 ---
 
-# 4. MEMORIES — FASE 2
+## 2. ÚNICO REMATE FUNCIONAL ANTES DE CONGELAR EL PROJECT MODEL
 
-## Objetivo
+### Fase 3.5 — Deep Studio Companions para Experiences
 
-Convertir historia, clientes, recuerdos, prensa, eventos y testimonios en una experiencia visual memorable, no en un grid genérico.
+**ESTADO: SIGUIENTE BLOQUE ACTIVO.**
 
-Dirección:
+Kinetic ya establece el patrón `Abrir + Personalizar` mediante un companion Studio. Falta aplicar ese patrón a las tres Experiences históricas sin reescribir sus runtimes:
 
-```text
-MEMORIES ENGINE
-├── Cinematic Memory Wall
-├── Memory Stack
-├── Editorial Journal
-└── optional material artifacts
-```
+- [ ] Circular Dish Rotator → `Abrir | Personalizar`;
+- [ ] Dish Stage → `Abrir | Personalizar`;
+- [ ] Cinematic Product Rail → `Abrir | Personalizar`.
 
-## Requisito de Studio — obligatorio
-
-Memories no está terminada si sólo existe como experiencia visual.
-
-Debe incluir dentro del **mismo Restaurant Studio**:
+Contrato:
 
 ```text
-ON / OFF
-preset
-+ añadir recuerdo
-subir IMAGEN
-subir VÍDEO
-seleccionar desde Media Library
-título
-texto / historia
-autor
-fecha
-lugar
-tipo
-visualWeight / featured
-orden
-preview
-persistencia
+EXPERIENCE
+→ href productivo
+→ companion Studio
+→ mismo RestaurantStudioConfig / Project State
+→ misma Media Library
+→ preview in-app
 ```
 
-## Modelo conceptual
+No crear datos duplicados. Cuando una Experience ya consume `dishes[]`, el companion debe editar/proyectar esos datos canónicos; sólo la configuración visual específica pertenece a su namespace propio.
+
+Gate de cierre:
 
 ```text
-type
-media[]
-title
-text
-author
-date
-place
-rating
-link
-visualWeight
-featured
+OPEN
+→ PERSONALIZE
+→ PREVIEW CHANGES
+→ CLOSE
+→ RELOAD
+→ SAME CONFIG
 ```
 
-Imagen y vídeo son capacidades del dominio desde V1, aunque la UX de captura móvil avanzada se difiera.
+más desktop/mobile, consola limpia y regresión Motion/SEO.
 
-## Reglas
-
-- no uploader independiente;
-- no Media Library paralela;
-- no store propio;
-- Project State único;
-- Media Engine único;
-- desktop-first Studio;
-- estructura compatible con futuro touch/mobile.
+Cuando las tres estén cerradas, la capa de producto visual se considera congelable para V1.
 
 ---
 
-# 5. BEVERAGES — FASE 3
+## 3. FASE 4 — PROJECT MODEL FINAL / FREEZE
 
-## Objetivo
+**ESTADO: DESPUÉS DE LOS 3 COMPANIONS.**
 
-Experiencia para vinos, espumosos, cervezas, cócteles, destilados, bebidas sin alcohol, café y té.
+Objetivo: dejar de evolucionar el shape del proyecto de forma informal antes de introducir persistencia cloud.
 
-Dirección:
+- [ ] definir `schemaVersion` canónico;
+- [ ] congelar namespaces de Brand, Content, Media, Dishes/Menu, Motion, Product Detail, Modules, Memories, Beverages, Anatomy, Experiences, SEO/GEO y Publish;
+- [ ] normalización determinista al cargar;
+- [ ] registro de migraciones `N → N+1`;
+- [ ] referencias Media consistentes;
+- [ ] módulos/experiencias serializables;
+- [ ] import/export compatible y versionado;
+- [ ] detectar/prohibir stores paralelos para estado durable;
+- [ ] tests de round-trip y migraciones;
+- [ ] documento de contrato canónico.
 
-```text
-BEVERAGE EXPERIENCE
-├── Beverage Cellar
-├── Bottle Rail
-├── Cocktail Stage
-└── Minimal Wine List
-```
-
-## Requisito de Studio — obligatorio
-
-Debe incluir dentro del mismo Studio:
-
-```text
-ON / OFF
-preset
-+ añadir bebida
-subir IMAGEN
-subir VÍDEO
-seleccionar desde Media Library
-nombre
-categoría
-productor
-origen
-añada
-descripción
-notas
-maridaje
-precio copa
-precio botella
-disponibilidad
-tags
-orden / featured
-preview
-persistencia
-```
-
-## Modelo conceptual
+Gate:
 
 ```text
-name
-category
-producer
-origin
-vintage
-description
-notes
-pairing
-priceGlass
-priceBottle
-media[]
-availability
-tags
-accentColor
-world
-featured
+OLD SNAPSHOT
+→ MIGRATE
+→ NORMALIZE
+→ EDIT
+→ EXPORT
+→ IMPORT
+→ SAME SEMANTIC PROJECT
 ```
-
-Los datos pertenecen al Beverage/Product Domain. El preset gobierna presentación, no duplica producto.
 
 ---
 
-# 6. PROJECT STATE — CONTRATO OBJETIVO
+## 4. FASE 5 — PLATFORM LAYER / CROSS-COMPUTER
 
-```js
-project: {
-  id,
-  ownerId,
-  name,
-  slug,
-  status,
-  version,
-  brand: {},
-  content: {},
-  media: {},
-  menu: {},
-  motion: {},
-  productDetail: {},
-  modules: {
-    location: { enabled: false },
-    social: { enabled: false },
-    whatsapp: { enabled: false },
-    memories: {
-      enabled: false,
-      preset: 'cinematic-memory-wall',
-      items: []
-    },
-    beverages: {
-      enabled: false,
-      preset: 'beverage-cellar',
-      categories: [],
-      products: []
-    }
-  },
-  publish: {},
-  createdAt,
-  updatedAt
-}
-```
+**OBLIGATORIA PARA V1 COMERCIAL.**
 
-Este contrato debe evolucionar sin crear stores separados por feature.
+### 5.1 Auth / Accounts
 
----
+- [ ] login/sesión segura;
+- [ ] ownership por proyecto;
+- [ ] drafts privados;
+- [ ] permisos preparados para colaboración futura.
 
-# 7. PLATFORM LAYER — FASE 5
-
-Esta capa es **obligatoria para cerrar V1 comercial**.
-
-## 7.1 Accounts / Auth
-
-- login;
-- sesión segura;
-- ownership de proyectos;
-- drafts privados;
-- permisos preparados para futura colaboración.
-
-## 7.2 Projects Dashboard
+### 5.2 Projects Dashboard
 
 ```text
 MY RESTAURANTS
@@ -520,409 +262,212 @@ MY RESTAURANTS
 └── + New Project
 ```
 
-Acciones mínimas:
+- [ ] crear;
+- [ ] abrir;
+- [ ] duplicar;
+- [ ] renombrar;
+- [ ] archivar;
+- [ ] eliminar con confirmación;
+- [ ] Draft / Published;
+- [ ] última modificación.
 
-- crear;
-- abrir;
-- duplicar;
-- renombrar;
-- archivar;
-- eliminar con confirmación;
-- Draft / Published;
-- última modificación.
+### 5.3 Cloud Project State
 
-## 7.3 Cloud Project State
+- [ ] `projectId` estable;
+- [ ] autosave remoto;
+- [ ] `schemaVersion`, `version`, `updatedAt`;
+- [ ] optimistic concurrency / detección de conflicto;
+- [ ] recuperación desde otro ordenador;
+- [ ] cache local sólo como resiliencia.
 
-- autosave remoto;
-- `projectId` estable;
-- `version` / `updatedAt`;
-- detección de conflicto;
-- recuperación entre ordenadores;
-- cache local como resiliencia.
+### 5.4 Cloud Media Library
 
-## 7.4 Cloud Media Library
+- [ ] imágenes y vídeos remotos;
+- [ ] `mediaId`/URL estable;
+- [ ] misma media desde cualquier ordenador;
+- [ ] subida/reemplazo/borrado seguro;
+- [ ] Brand/Menu/Memories/Beverages/Anatomy consumen la misma capa.
 
-- imágenes y vídeos;
-- referencias estables (`mediaId` / URL estable);
-- misma media desde cualquier ordenador;
-- no Blob URLs como fuente canónica;
-- Menu / Memories / Beverages / Brand consumen la misma librería.
-
-## 7.5 Gate V1 de cross-device
-
-**No usamos el móvil como gate principal de esta fase.**
-
-El criterio crítico es:
+### Gate obligatorio
 
 ```text
 PC A
-→ SAVE
+→ LOGIN
+→ OPEN PROJECT
+→ EDIT
+→ UPLOAD MEDIA
+→ AUTOSAVE
 
 PC B
+→ LOGIN
 → SAME PROJECT
 → SAME MEDIA
 → CONTINUE
 ```
 
-La arquitectura debe seguir preparada para añadir Phone → Desktop después.
+Sin export/import manual.
 
 ---
 
-# 8. PUBLISH LAYER — FASE 6
+## 5. FASE 6 — PREVIEW / PUBLISH
+
+Objetivo:
 
 ```text
 WORKING DRAFT
-→ autosave
-→ preview
-→ publish
-→ versioned published snapshot
+→ AUTOSAVE
+→ PREVIEW
+→ PUBLISH
+→ VERSIONED PUBLISHED SNAPSHOT
 ```
 
-Campos conceptuales:
-
-```text
-draftVersion
-publishedVersion
-publishedAt
-```
-
-Publicar no debe requerir GitHub, otra web ni tocar código.
-
----
-
-# 9. ORDEN DE EJECUCIÓN OFICIAL
-
-## Fase 0 — Optional Modules + Spanish Defaults
-
-- [x] Location.
-- [x] Social.
-- [x] WhatsApp.
-- [x] integración Studio / Project State.
-- [x] español público por defecto.
-- [x] human visual validation.
-
-**CERRADA.**
+- [ ] `draftVersion`;
+- [ ] `publishedVersion`;
+- [ ] `publishedAt`;
+- [ ] publish/unpublish;
+- [ ] snapshot inmutable de versión publicada;
+- [ ] rollback básico;
+- [ ] publicación desde Studio sin GitHub ni tocar código;
+- [ ] SEO/GEO pre-publish guards integrados.
 
 ---
 
-## Fase 1A — Unified Product Detail
+## 6. FASE C2 — PERFORMANCE / PROGRESSIVE LOADING
 
-- [x] contrato compartido.
-- [x] seis motores compartidos.
-- [x] Dish Stage adapter.
-- [x] Cinematic Product Rail adapter.
-- [x] Pizza adapter.
-- [x] Studio ON/OFF/campos.
-- [x] persistencia.
-- [x] human visual validation.
+**PENDIENTE. No confundir con SEO/GEO Release C.**
 
-**CERRADA.**
+Debe ejecutarse sobre el baseline aprobado actual y preservar la identidad visual.
 
----
+Objetivo:
 
-## Fase 1B — In-App Experience Consolidation
+- cargar inicialmente sólo shell/config, engine activo y media crítica;
+- lazy/progressive load de módulos/experiencias/Studio;
+- no descargar motores inactivos sólo por existir en el catálogo;
+- política media responsive/lazy sin pop-in degradante;
+- medir antes/después: requests, bytes, DCL/load, LCP/CLS cuando sea fiable, recursos fallidos y errores JS;
+- gates mobile 390×844 + desktop 1440×900.
 
-- [x] Circular dentro del mismo app shell.
-- [x] Dish Stage dentro del mismo app shell.
-- [x] Product Rail dentro del mismo app shell.
-- [x] mismo Project State.
-- [x] misma Media.
-- [x] lifecycle limpio.
-- [x] no nuevas pestañas / no flujo operativo LAB.
-- [x] preservar LABs como evidencia.
-- [x] human visual validation.
-
-**CERRADA.**
+C2 puede ejecutarse en paralelo controlado con Platform cuando el Project Model ya esté congelado, pero no debe cambiar contratos de estado.
 
 ---
 
-## Fase 1C — Consolidation Gate
+## 7. FASE 7 — HARDENING V1
 
-**CERRADA Y MERGEADA.**
+- [ ] Studio desktop/laptop robusto;
+- [ ] web pública responsive mobile/tablet/desktop;
+- [ ] accessibility;
+- [ ] reduced motion;
+- [ ] performance budgets;
+- [ ] desktop cross-browser QA;
+- [ ] SEO/structured data final;
+- [ ] security/permissions;
+- [ ] contratos de adapters externos;
+- [ ] observabilidad de errores esencial.
 
-- [x] once motion capabilities elegibles desde un solo Studio.
-- [x] Unified Product Detail ON/OFF con Pizza conservando su modelo.
-- [x] Location + Social + WhatsApp configurables desde el mismo Studio.
-- [x] runtime productivo fuera de `/labs/` (`experiences/`), sin duplicar motor.
-- [x] un solo Project State y un solo modelo de media.
-- [x] guard de DOM: ninguna acción productiva interna sale a `/labs/` ni a otra pestaña.
-- [x] catálogo de once intacto: nada añadido, quitado, renumerado ni rediseñado.
-- [x] limpieza acotada de copy estático, sin i18n ni dataset traducido.
-- [x] human visual validation.
-
-Debe demostrarse:
-
-```text
-11 MOTION CAPABILITIES
-+
-UNIFIED PRODUCT DETAIL
-+
-LOCATION
-+
-SOCIAL
-+
-WHATSAPP
-        ↓
-UNA SOLA APP
-UN SOLO STUDIO
-UN SOLO PROYECTO
-```
+La paridad completa del Studio en móvil **no bloquea V1**.
 
 ---
 
-## Fase 2 — Memories
+## 8. FASE 8 — PRODUCT PROOF V1
 
-**READY FOR HUMAN VISUAL REVIEW — MERGED: NO.**
-
-- [x] diseño desktop.
-- [x] modelo de datos en `modules.memories` (un dominio, `type` como dato).
-- [x] Studio UX dentro del Studio existente: ON/OFF, preset, items, campos, media,
-      reorden accesible, preview inmediato.
-- [x] imagen **y** vídeo, con ciclo de vida de vídeo real.
-- [x] Media Engine compartido: `RestaurantMedia` + `RestaurantMediaPicker`, un solo
-      almacén, referencias lógicas en el Project State.
-- [x] Project State, autosave, Undo/Redo e import/export existentes; sin history propia.
-- [x] flagship Cinematic Memory Wall, con revelado material, parallax e inclinación.
-- [x] Memory Stack y Editorial Journal sobre el MISMO motor y los MISMOS datos.
-- [x] multi-media real: varias imágenes y vídeos por recuerdo, alcanzables en los tres
-      presets y en la ficha ampliada; orden y portada como dato, con Undo/Redo.
-- [x] vídeo usable: Play/Pause visible siempre, autoplay como extra, y pausa fuera de
-      pantalla, con el documento oculto, al cambiar de media o de recuerdo y al cerrar.
-- [x] **Paper Artifact y Heritage Cloth**, dentro del mismo motor y elegibles por
-      recuerdo. Ya NO son polish posterior.
-- [x] public responsive en los tres presets (smoke real a 390 px).
-- [ ] human visual validation.
-
-Pendiente declarado, no olvidado: la media local **no** viaja entre ordenadores — el
-export lleva las referencias, no los bytes.
-
-**Mobile Studio polish: no bloquea esta fase; arquitectura mobile-ready sí es obligatoria.**
-
----
-
-## Fase 3 — Beverages
-
-1. diseño Beverage Cellar;
-2. motion board;
-3. modelo Beverage Domain;
-4. Studio UX;
-5. imagen + vídeo;
-6. Media Engine;
-7. Project State;
-8. presets derivados sólo cuando reutilicen el mismo dominio;
-9. public responsive;
-10. human visual validation.
-
-**Mobile Studio polish: no bloquea esta fase; arquitectura mobile-ready sí es obligatoria.**
-
----
-
-## Fase 4 — Project Model Final
-
-- [ ] congelar schema de proyecto;
-- [ ] versionado/migraciones;
-- [ ] media references consistentes;
-- [ ] módulos y section experiences serializables;
-- [ ] import/export compatible;
-- [ ] ninguna feature con store paralelo.
-
----
-
-## Fase 5 — Platform Layer / Cross-Computer
-
-- [ ] Auth / accounts.
-- [ ] Projects dashboard.
-- [ ] Cloud Project State.
-- [ ] Cloud Media Library.
-- [ ] autosave remoto.
-- [ ] sync PC A ↔ PC B.
-- [ ] conflicts/version.
-- [ ] duplicate/new project.
-- [ ] drafts privados.
-
-**Gate:** PC A → PC B sin export/import manual.
-
----
-
-## Fase 6 — Preview / Publish
-
-- [ ] preview del draft.
-- [ ] published snapshot.
-- [ ] publish/unpublish.
-- [ ] versionado básico.
-- [ ] publicación desde Studio.
-
----
-
-## Fase 7 — Hardening V1
-
-- [ ] web pública responsive móvil/tablet/desktop.
-- [ ] Studio desktop/laptop robusto.
-- [ ] accessibility.
-- [ ] reduced motion.
-- [ ] performance budgets.
-- [ ] desktop cross-browser QA.
-- [ ] SEO / structured data.
-- [ ] security / permissions.
-- [ ] adapter contracts externos.
-
-**No bloquear V1 por paridad móvil completa del Studio.**
-
----
-
-## Fase 8 — Product Proof V1
-
-Crear un segundo restaurante completamente diferente usando sólo Studio:
+Crear un segundo restaurante completamente distinto **usando sólo el producto**:
 
 ```text
 NEW PROJECT
-→ brand
-→ content
-→ media
-→ menu
-→ motion
-→ product detail
-→ modules
-→ memories
-→ beverages
-→ preview
-→ publish
+→ BRAND
+→ CONTENT
+→ MEDIA
+→ MENU
+→ MOTION
+→ PRODUCT DETAIL
+→ MODULES
+→ MEMORIES
+→ BEVERAGES
+→ ANATOMY / EXPERIENCES
+→ SEO/GEO
+→ PREVIEW
+→ PUBLISH
 ```
 
-Prueba cross-computer:
+Y demostrar:
 
 ```text
-PC A
-→ editar
-→ subir media
-→ guardar
-
-PC B
-→ login
-→ mismo proyecto
-→ misma media
-→ continuar
-→ publicar
+PC A → EDIT + UPLOAD + SAVE
+PC B → SAME PROJECT + SAME MEDIA + CONTINUE + PUBLISH
 ```
 
-Si funciona sin tocar código, copiar repo o abrir LABs, V1 queda demostrado.
+Si requiere tocar HTML/JS/CSS, copiar el repo, cambiar ramas o usar LABs, V1 no está demostrado.
 
 ---
 
-## Fase 9 — Mobile Studio Completion (POST-V1, COMPROMETIDA)
+## 9. FASE 9 — MOBILE STUDIO COMPLETION (POST-V1)
 
-Esta fase está **diferida, no cancelada**.
+**DIFERIDA, NO CANCELADA.**
 
-- [ ] navegación touch.
-- [ ] reflow de paneles.
-- [ ] inputs cómodos en móvil.
-- [ ] reorder táctil.
-- [ ] upload cámara/galería.
-- [ ] safe areas.
-- [ ] teclado móvil.
-- [ ] viewport preview.
-- [ ] nested scroll QA.
-- [ ] dispositivo físico.
-
-Gate futuro:
-
-```text
-PHONE
-→ EDIT / UPLOAD / SAVE
-
-DESKTOP
-→ SAME PROJECT / CONTINUE
-```
+- [ ] navegación touch del editor;
+- [ ] reflow de paneles;
+- [ ] inputs cómodos;
+- [ ] reorder táctil;
+- [ ] upload cámara/galería;
+- [ ] safe areas;
+- [ ] teclado móvil;
+- [ ] nested-scroll QA;
+- [ ] dispositivo físico;
+- [ ] PHONE → DESKTOP sobre el mismo proyecto.
 
 ---
 
-# 10. REGLAS DE ACEPTACIÓN
-
-Para features actuales:
+## 10. ORDEN DE EJECUCIÓN OFICIAL DESDE HOY
 
 ```text
-CODE PASS
-+
-FUNCTIONAL PASS
-+
-VISUAL PASS
-+
-PRODUCT PASS
-=
-APPROVED
+0. Roadmap reconciliado con realidad
+        ↓
+1. Deep Studio Companions x3
+        ↓
+2. Project Model Final / schemaVersion + migrations
+        ↓
+3. Platform Layer: Auth + Projects + Cloud State + Cloud Media
+        ↓
+4. Preview / Publish
+        ↓
+5. C2 Performance + Hardening
+        ↓
+6. Product Proof V1
+        ↓
+7. Mobile Studio Completion post-V1
 ```
 
-Desde Platform Layer:
-
-```text
-CROSS-COMPUTER PASS
-+
-PERSISTENCE PASS
-+
-PUBLISH PASS
-```
-
-son obligatorios para V1.
-
-En la fase Mobile Studio se añadirá:
-
-```text
-MOBILE EDITING PASS
-+
-PHONE → DESKTOP PASS
-```
-
-Una capacidad no está cerrada si sólo funciona en un LAB. En V1 una feature sí puede estar cerrada aunque el Studio no tenga paridad móvil completa, siempre que:
-
-1. el sitio público sea responsive;
-2. el dominio/state/media no bloquee el móvil futuro;
-3. el Studio desktop sea productivo;
-4. el proyecto sea recuperable desde cualquier ordenador.
+No abrir nuevos motores visuales antes de cerrar Companions + Project Model salvo decisión explícita del propietario.
 
 ---
 
-# 11. DEFINICIÓN DE V1 TERMINADO
+## 11. DEFINICIÓN DE V1 TERMINADO
 
-V1 está listo cuando una persona puede:
+V1 está terminado cuando una persona puede:
 
-1. entrar desde cualquier ordenador moderno;
-2. autenticarse;
-3. crear o abrir un restaurante;
-4. personalizarlo desde el mismo Studio;
-5. gestionar imagen y vídeo;
-6. editar menú/productos;
-7. elegir Motion y Product Detail;
-8. configurar módulos;
-9. configurar Memories;
-10. configurar Beverages;
-11. guardar automáticamente en remoto;
-12. abrir el mismo proyecto en otro ordenador con el mismo estado/media;
-13. previsualizar;
-14. publicar;
-15. crear un segundo restaurante sin tocar código.
+1. autenticarse;
+2. crear/abrir un restaurante;
+3. personalizar marca, contenido y media;
+4. editar carta/productos;
+5. seleccionar/configurar Motion y Experiences;
+6. configurar Product Detail, Modules, Memories, Beverages y Anatomy;
+7. gestionar SEO/GEO;
+8. guardar automáticamente en remoto;
+9. abrir el mismo proyecto/media en otro ordenador;
+10. previsualizar;
+11. publicar y versionar;
+12. crear un segundo restaurante distinto sin tocar código.
 
-No debe necesitar:
-
-- conocer GitHub;
-- cambiar de rama;
-- abrir un LAB;
-- copiar un repositorio;
-- exportar/importar manualmente para cambiar de ordenador;
-- tocar HTML/JS/CSS.
-
-**La edición móvil completa del Studio no forma parte de esta definición V1, pero sí permanece como Fase 9 obligatoria de evolución del producto.**
+No debe necesitar conocer GitHub, cambiar de rama, abrir LABs, copiar repositorios ni exportar/importar manualmente para cambiar de ordenador.
 
 ---
 
-# 12. DECISION RULE
+## 12. REGLA DE DECISIÓN
 
-Ante una propuesta nueva:
+Ante cualquier nueva propuesta:
 
 ```text
-¿Acelera V1 sin fragmentar el producto ni bloquear el móvil futuro?
+¿REFUERZA UN STUDIO + UN PROJECT STATE + UNA MEDIA LIBRARY + MULTIPROYECTO?
+  SÍ → evaluar e integrar por adapter/contrato.
+  NO → no introducirla como deuda estructural.
 ```
-
-- sí → implementar;
-- no → rechazar o rediseñar;
-- si el coste es sólo polish móvil → diferir;
-- si el atajo crea deuda estructural en Project State, Media o dominio → no aceptarlo.
