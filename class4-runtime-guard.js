@@ -260,3 +260,18 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,260));
   else setTimeout(start,260);
 })();
+
+/* CLASS 26 — ANATOMY THEATER. Section Experience, no motor Motion.
+   Se carga desde la entrada garantizada para mantener `index.html` intacto. El loader
+   espera a Media Library, Media Picker y Studio Config compartidos antes de montar. */
+(() => {
+  'use strict';
+  const load=()=>{
+    if(document.querySelector('script[data-anatomy-loader-runtime]'))return;
+    const s=document.createElement('script');
+    s.src='class26-anatomy-loader.js';s.dataset.anatomyLoaderRuntime='1';
+    document.body.appendChild(s);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,320));
+  else setTimeout(load,320);
+})();
