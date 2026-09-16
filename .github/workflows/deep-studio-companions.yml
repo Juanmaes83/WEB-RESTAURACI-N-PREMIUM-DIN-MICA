@@ -12,12 +12,12 @@ on:
   workflow_dispatch:
 jobs:
   contract:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Syntax
         run: |
           node --check kinetic-product-studio.js
@@ -27,10 +27,12 @@ jobs:
           node --check cinematic-product-rail-studio.js
       - name: Deep Studio contract
         run: node tests/deep-studio-companions-contract.mjs
-      - name: Kinetic regression
+      - name: Install Playwright Chromium
         run: |
-          npm ci
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
-          node tests/project12-kinetic-studio-e2e.mjs
+      - name: Kinetic regression
+        run: node tests/project12-kinetic-studio-e2e.mjs
       - name: Motion Library regression
         run: node tests/class19-motion-library-e2e.mjs
