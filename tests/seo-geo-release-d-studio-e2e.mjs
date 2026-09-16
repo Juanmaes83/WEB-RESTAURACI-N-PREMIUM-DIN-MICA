@@ -17,6 +17,9 @@ try{
   assert.equal(await page.locator('#studio').count(),1,'one Studio only');
   assert.equal(await page.locator('.seo-panel').count(),1,'one SEO/GEO panel only');
   assert.equal(await page.locator('.seo-release-d').count(),1,'one Release D surface only');
+  assert.equal((await page.locator('.seo-panel .panel-intro h3').textContent()).trim(),'Search-ready multi-vertical system.');
+  assert.match(await page.locator('[data-seo-d-validation]').textContent(),/PREVIEW DE PORTABILIDAD/);
+  assert.match(await page.locator('[data-seo-d-validation]').textContent(),/no cambia el vertical canónico/i);
   assert.equal(await page.locator('[data-seo-d-adapter]').inputValue(),'restaurant');
   assert.match(await page.locator('[data-seo-d-active]').textContent(),/Restauración/);
   assert.equal(await page.locator('[data-seo-d-schema]').textContent(),'Restaurant');
@@ -63,7 +66,7 @@ try{
   await page.screenshot({path:`${out}/mobile.png`,fullPage:false});
   assert.equal(await page.locator('.seo-panel').evaluate(n=>n.scrollWidth<=n.clientWidth+1),true,'mobile SEO panel has no horizontal overflow');
   assert.deepEqual(errors,[]);
-  console.log('SEO GEO RELEASE D STUDIO PASS: one Studio + adapter switch + CUSTOM preservation + Restaurant restore + mobile');
+  console.log('SEO GEO RELEASE D STUDIO PASS: one Studio + multi-vertical review messaging + adapter switch + CUSTOM preservation + Restaurant restore + mobile');
   await context.close();
 }finally{
   await browser.close();local?.server.close();
