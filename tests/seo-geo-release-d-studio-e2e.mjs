@@ -33,6 +33,7 @@ try{
   });
   await page.locator('[data-seo-d-adapter]').selectOption('real-estate');
   await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.adapterId')==='real-estate');
+  await page.waitForFunction(()=>document.querySelector('[data-seo-d-schema]')?.textContent==='RealEstateAgent');
   const estate=await page.evaluate(()=>RubikSEOGeoCore.preview(RestaurantStudioConfig.snapshot()));
   assert.equal(estate.adapter.id,'real-estate');
   assert.equal(estate.adapter.schemaType,'RealEstateAgent');
@@ -43,6 +44,7 @@ try{
   // Return the restaurant review project to its canonical adapter before persistence evidence.
   await page.locator('[data-seo-d-adapter]').selectOption('restaurant');
   await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.adapterId')==='restaurant');
+  await page.waitForFunction(()=>document.querySelector('[data-seo-d-schema]')?.textContent==='Restaurant');
   await page.evaluate(()=>{
     const path='seo.pages.home.seo.title',prior=RestaurantStudioConfig.get(path);
     RestaurantStudioConfig.set(path,{...prior,mode:'auto'});
