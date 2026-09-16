@@ -1,6 +1,6 @@
 /* CLASS 19 · MOTION + MODULE STUDIO INTEGRATION
 
-   Seventeen Motion elements exist in this project: twelve selectable product
+   Eighteen Motion elements exist in this project: thirteen selectable product
    choreographies, one transversal page motion and four complete experiences.
 
    This is a LIBRARY, not a new engine. It owns no motion, no geometry and no state:
@@ -27,6 +27,14 @@
   if(!document.querySelector('script[data-half-orbit-runtime]')){
     const s=document.createElement('script');
     s.src='class24-half-orbit-selector.js';s.dataset.halfOrbitRuntime='1';
+    document.body.appendChild(s);
+  }
+
+  /* Class 25 Chromatic Wipe is also loaded additively from the library. The engine
+     retains its own geometry, interaction, Studio controls and Project State contract. */
+  if(!document.querySelector('script[data-chromatic-wipe-runtime]')){
+    const s=document.createElement('script');
+    s.src='class25-chromatic-ingredient-wipe.js';s.dataset.chromaticWipeRuntime='1';
     document.body.appendChild(s);
   }
 
@@ -91,7 +99,10 @@
     {n:'17',id:'kinetic-product-selector',kind:'experience',
       href:'experiences/kinetic-product-selector/index.html',studio:'kinetic-product-studio.js',
       name:'Kinetic Product Selector',project:'Project 12',
-      note:'Selector editorial cinético: producto, copy, paleta y escena cambian como una sola coreografía configurable.'}
+      note:'Selector editorial cinético: producto, copy, paleta y escena cambian como una sola coreografía configurable.'},
+    {n:'18',id:'chromatic-ingredient-wipe',kind:'preset',value:'chromatic-ingredient-wipe',
+      name:'Chromatic Ingredient Wipe',project:'Class 25',
+      note:'Un ingrediente gigante barre la escena, oculta el cambio de producto y transforma el mundo cromático. Compatible con platos y pizzas.'}
   ];
 
   /* Not engines. They are listed so Studio shows everything the product has, and they
@@ -107,7 +118,6 @@
       name:'WhatsApp Contact',project:'Class 18',
       note:'Contacto directo por WhatsApp con mensaje y horario configurables.'}
   ];
-
   const KINDS={
     preset:{label:'Coreografía de producto',badge:'ORBIT'},
     page:{label:'Movimiento de página',badge:'TRANSVERSAL'},
