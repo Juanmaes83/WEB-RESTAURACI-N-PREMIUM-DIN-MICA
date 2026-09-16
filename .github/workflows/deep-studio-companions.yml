@@ -1,0 +1,36 @@
+name: Deep Studio Companions
+on:
+  pull_request:
+    paths:
+      - 'kinetic-product-studio.js'
+      - 'kinetic-product-studio-core.js'
+      - 'circular-dish-rotator-studio.js'
+      - 'dish-stage-studio.js'
+      - 'cinematic-product-rail-studio.js'
+      - 'tests/deep-studio-companions-contract.mjs'
+      - '.github/workflows/deep-studio-companions.yml'
+  workflow_dispatch:
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax
+        run: |
+          node --check kinetic-product-studio.js
+          node --check kinetic-product-studio-core.js
+          node --check circular-dish-rotator-studio.js
+          node --check dish-stage-studio.js
+          node --check cinematic-product-rail-studio.js
+      - name: Deep Studio contract
+        run: node tests/deep-studio-companions-contract.mjs
+      - name: Kinetic regression
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          node tests/project12-kinetic-studio-e2e.mjs
+      - name: Motion Library regression
+        run: node tests/class19-motion-library-e2e.mjs
