@@ -1,7 +1,7 @@
 /* CLASS 19 — MOTION + MODULE STUDIO INTEGRATION contract.
 
-   Project 12 evolves the truthful catalogue to SEVENTEEN elements:
-   twelve selectable product choreographies, one transversal page motion and four
+   Class 25 evolves the truthful catalogue to EIGHTEEN elements:
+   thirteen selectable product choreographies, one transversal page motion and four
    complete experiences. This suite proves the library remains only an index — no
    second selection, no persistence and no motion of its own.
 
@@ -34,7 +34,7 @@ async function openLibrary(page){
   await page.evaluate(()=>document.querySelector('#studio [data-panel="motion"]')?.click());
   await page.waitForFunction(()=>document.documentElement.dataset.motionLibrary==='ready',
     null,{timeout:25000});
-  await page.waitForFunction(()=>window.RestaurantMotionLibrary?.state?.().available===17,
+  await page.waitForFunction(()=>window.RestaurantMotionLibrary?.state?.().available===18,
     null,{timeout:25000}).catch(()=>{});
   await page.waitForTimeout(600);
 }
@@ -47,23 +47,27 @@ async function openLibrary(page){
 
   const state=await page.evaluate(()=>window.RestaurantMotionLibrary.state());
   const engines=await page.evaluate(()=>window.RestaurantMotionLibrary.engines());
-  check('the library declares seventeen Motion elements',state.count===17,`${state.count} elements`);
-  check('all seventeen are really reachable, not just listed',state.available===17,`${state.available}/17 available`);
+  check('the library declares eighteen Motion elements',state.count===18,`${state.count} elements`);
+  check('all eighteen are really reachable, not just listed',state.available===18,`${state.available}/18 available`);
   check('the count on screen is the count in the catalogue',
-    await page.evaluate(()=>+document.querySelector('.ml-count').textContent.trim())===17
-    &&await page.evaluate(()=>document.querySelectorAll('.ml-grid [data-ml-kind]').length)===17,
+    await page.evaluate(()=>+document.querySelector('.ml-count').textContent.trim())===18
+    &&await page.evaluate(()=>document.querySelectorAll('.ml-grid [data-ml-kind]').length)===18,
     'header badge and rendered cards agree');
   check('every engine carries a number, a name and its provenance',
     engines.every(e=>/^\d\d$/.test(e.n)&&e.name.length>3&&/(Class|Project)\s\d/.test(e.project)),
     engines.map(e=>e.n).join(' '));
-  check('the catalogue is 12 product presets + 1 page motion + 4 experiences',
-    engines.filter(e=>e.kind==='preset').length===12
+  check('the catalogue is 13 product presets + 1 page motion + 4 experiences',
+    engines.filter(e=>e.kind==='preset').length===13
     &&engines.filter(e=>e.kind==='page').length===1
     &&engines.filter(e=>e.kind==='experience').length===4,
-    '12 presets · 1 page motion · 4 full-screen experiences');
+    '13 presets · 1 page motion · 4 full-screen experiences');
   check('Kinetic Product Selector is engine 17 and resolves to a real experience',
     engines.some(e=>e.n==='17'&&e.id==='kinetic-product-selector'&&e.kind==='experience'&&e.status.available),
     'kinetic-product-selector available');
+  check('Chromatic Ingredient Wipe is engine 18 and resolves to a real preset',
+    engines.some(e=>e.n==='18'&&e.id==='chromatic-ingredient-wipe'&&e.kind==='preset'
+      &&e.value==='chromatic-ingredient-wipe'&&e.status.available),
+    'chromatic-ingredient-wipe available');
   check('Half Orbit is engine 12 and resolves to a real preset',
     engines.some(e=>e.n==='12'&&e.id==='half-orbit'&&e.kind==='preset'&&e.status.available),
     'half-orbit available');
@@ -87,7 +91,7 @@ async function openLibrary(page){
     heading:document.querySelector('.ml-modules h4')?.textContent.trim()||''}));
   check('the three optional modules are listed in their own section',
     modules.count===3&&modules.cards===3,`${modules.cards} module cards`);
-  check('the modules are not counted among the engines',!modules.insideGrid&&state.count===17,modules.heading);
+  check('the modules are not counted among the engines',!modules.insideGrid&&state.count===18,modules.heading);
 
   const grouped=await page.evaluate(()=>window.RestaurantMotionGovernance?.state?.());
   check('Motion Studio separates product / transversal / experiences',
@@ -121,6 +125,19 @@ async function openLibrary(page){
   check('restored radial activates from the library as its own engine',
     restored.select==='circular-radial-product'&&restored.active==='circular-radial-product'&&restored.card==='activo'&&restored.radial&&restored.labels>=3,
     `${restored.select} · ${restored.labels} labels`);
+
+  await page.evaluate(()=>window.RestaurantMotionLibrary.activate('chromatic-ingredient-wipe'));
+  await page.waitForFunction(()=>window.RestaurantChromaticWipe?.state?.().ready===true,null,{timeout:25000});
+  const chromatic=await page.evaluate(()=>({
+    select:document.getElementById('motion-orbital-style').value,
+    active:document.documentElement.dataset.motionLibraryActive,
+    card:document.querySelector('[data-ml-card="chromatic-ingredient-wipe"]')?.dataset.mlState,
+    ready:window.RestaurantChromaticWipe?.state?.().ready,
+    source:window.RestaurantChromaticWipe?.state?.().source}));
+  check('Chromatic Wipe activates from the library through the real selector',
+    chromatic.select==='chromatic-ingredient-wipe'&&chromatic.active==='chromatic-ingredient-wipe'
+      &&chromatic.card==='activo'&&chromatic.ready===true&&['dishes','pizzas'].includes(chromatic.source),
+    `${chromatic.select} · ${chromatic.source}`);
 
   await page.evaluate(()=>{
     const s=document.getElementById('motion-orbital-style');
@@ -172,13 +189,13 @@ async function openLibrary(page){
       .some(v=>['dish-stage','circular-dish-rotator','cinematic-product-rail','kinetic-product-selector'].includes(v)),
     'selector contains only product choreographies');
 
-  for(const [f,expect] of [['preset',12],['page',1],['experience',4],['all',17]]){
+  for(const [f,expect] of [['preset',13],['page',1],['experience',4],['all',18]]){
     await page.evaluate(id=>window.RestaurantMotionLibrary.setFilter(id),f);await page.waitForTimeout(180);
     const visible=await page.evaluate(()=>[...document.querySelectorAll('.ml-grid [data-ml-kind]')].filter(c=>!c.hidden).length);
     check(`filter "${f}" shows ${expect}`,visible===expect,`${visible} visible`);
   }
   check('filtering never removes a card from the DOM',
-    await page.evaluate(()=>document.querySelectorAll('.ml-grid [data-ml-kind]').length)===17,'all seventeen still present');
+    await page.evaluate(()=>document.querySelectorAll('.ml-grid [data-ml-kind]').length)===18,'all eighteen still present');
 
   const scrollable=await page.evaluate(()=>{
     const panel=document.querySelector('.studio-panel.motion-panel');
@@ -203,8 +220,8 @@ async function openLibrary(page){
   await page.evaluate(()=>window.RestaurantMotionLibrary.setFilter('all'));
   await page.evaluate(()=>document.querySelector('.ml-library')?.scrollIntoView({block:'start'}));
   await page.waitForTimeout(500);await page.screenshot({path:path.join(SHOTS,'01-library-top.png')});
-  await page.evaluate(()=>document.querySelector('[data-ml-card="circular-radial-product"]')?.scrollIntoView({block:'center'}));
-  await page.waitForTimeout(400);await page.screenshot({path:path.join(SHOTS,'02-circular-radial-restored.png')});
+  await page.evaluate(()=>document.querySelector('[data-ml-card="chromatic-ingredient-wipe"]')?.scrollIntoView({block:'center'}));
+  await page.waitForTimeout(400);await page.screenshot({path:path.join(SHOTS,'02-chromatic-engine-18.png')});
   await page.evaluate(()=>document.querySelector('.ml-modules')?.scrollIntoView({block:'center'}));
   await page.waitForTimeout(400);await page.screenshot({path:path.join(SHOTS,'03-modules.png')});
   await context.close();
@@ -217,7 +234,7 @@ async function openLibrary(page){
     cards:document.querySelectorAll('.ml-grid [data-ml-kind]').length,
     overflow:document.documentElement.scrollWidth<=innerWidth,
     columns:getComputedStyle(document.querySelector('.ml-grid')).gridTemplateColumns.split(' ').length}));
-  check('mobile · all seventeen Motion elements are listed',mob.count===17&&mob.cards===17,`${mob.cards} cards`);
+  check('mobile · all eighteen Motion elements are listed',mob.count===18&&mob.cards===18,`${mob.cards} cards`);
   check('mobile · one column and no horizontal overflow',mob.columns===1&&mob.overflow,`${mob.columns} column(s)`);
   const tap=await page.evaluate(async()=>{
     const btn=[...document.querySelectorAll('.ml-activate')].find(b=>!b.disabled
