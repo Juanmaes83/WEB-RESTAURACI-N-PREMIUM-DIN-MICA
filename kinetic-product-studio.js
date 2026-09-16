@@ -1,5 +1,6 @@
 /* Deep Studio companion loader.
    Kinetic's approved implementation is preserved byte-for-byte in kinetic-product-studio-core.js.
+   Canonical persistence remains modules.kineticProductSelector through RestaurantStudioConfig.
    The same Studio entry point also loads the three historical Experience companions. */
 (() => {
   'use strict';
