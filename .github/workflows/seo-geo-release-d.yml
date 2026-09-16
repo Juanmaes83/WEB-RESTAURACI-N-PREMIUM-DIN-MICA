@@ -1,0 +1,34 @@
+name: SEO GEO Release D Multi-vertical
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  release-d:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Release D + A/B/C regression contracts
+        run: |
+          node --test tests/seo-geo-release-d.test.cjs tests/seo-geo-core.test.cjs tests/seo-geo-publisher.test.cjs tests/seo-geo-source-convergence.test.cjs tests/seo-geo-spain-first-contract.test.cjs tests/seo-geo-encoding-gate.test.cjs tests/seo-geo-media-b1.test.cjs tests/seo-geo-release-b.test.cjs tests/seo-geo-release-c.test.cjs
+          node --check rubik-seo-geo-adapters.js
+          node --check rubik-seo-geo-core.js
+          node --check rubik-seo-geo-publisher.js
+          node --check rubik-seo-geo-release-d-studio.js
+          node --check rubik-seo-geo-studio.js
+          node --check rubik-seo-geo-release-c-studio.js
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Release D Studio E2E + review evidence
+        run: node tests/seo-geo-release-d-studio-e2e.mjs
+      - name: Upload Release D visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-geo-release-d-review
+          path: output/playwright/seo-geo-release-d/
+          if-no-files-found: ignore
