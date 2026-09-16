@@ -55,7 +55,7 @@ async function reviewPass(source){
     giant:[...document.querySelectorAll('.cw-giant')].filter(g=>parseFloat(getComputedStyle(g).opacity)>0.5).map(g=>g.textContent).join('')}));
   check(`${source} · review loads the production engine`,init.stage&&init.s.mode==='chromatic-ingredient-wipe'&&init.s.source===source&&init.s.ready,JSON.stringify({mode:init.s.mode,src:init.s.source}));
   check(`${source} · at least 4 products`,init.s.count>=4,`${init.s.count} products`);
-  check(`${source} · Motion Library registers 13 engines`,init.lib===13,String(init.lib));
+  check(`${source} · Motion Library registers 18 engines`,init.lib===18,String(init.lib));
 
   await goTo(page,0);
   const before=await page.evaluate(()=>window.RestaurantChromaticWipe.state());
