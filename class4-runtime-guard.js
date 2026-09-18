@@ -152,6 +152,7 @@
     maybeConfig();
     if(review==='memories')loadMemories();
     if(review==='anatomy')loadAnatomy();
+    if(review==='beverages')loadMotionLibrary();
     if(review==='chromatic-wipe')loadMode('chromatic-ingredient-wipe');
     if(review==='half-orbit')loadMode('half-orbit');
   };
