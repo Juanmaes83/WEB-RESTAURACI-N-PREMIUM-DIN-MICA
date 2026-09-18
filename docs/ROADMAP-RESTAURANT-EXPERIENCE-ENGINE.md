@@ -1,7 +1,7 @@
 # ROADMAP — RESTAURANT EXPERIENCE ENGINE + RESTAURANT STUDIO
 
-**Estado canónico:** 16 septiembre 2026  
-**Baseline:** `main@cd50ec4566e7a00bb881c7714a4bf1bc4b82f31b`  
+**Estado canónico:** 18 septiembre 2026  
+**Baseline:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`  
 **Objetivo V1:** una plataforma única y reusable para crear, editar, previsualizar y publicar múltiples webs premium de restauración sin tocar código.
 
 > Este documento sustituye los estados históricos intermedios que quedaron obsoletos después de los merges de Memories, Beverages, Mobile C1, Kinetic, Chromatic, Anatomy y SEO/GEO Release D. El historial completo sigue disponible en Git y en los PR correspondientes.
@@ -34,7 +34,7 @@ Reglas:
 
 ---
 
-## 1. ESTADO REAL DEL PRODUCTO — 16/09/2026
+## 1. ESTADO REAL DEL PRODUCTO — 18/09/2026
 
 ### 1.1 Motion / Experience Engine
 
@@ -166,7 +166,7 @@ Deuda posterior explícita, no blocker del merge D:
 - credenciales/proveedores reales donde corresponda;
 - despliegue del Core en otros repos Rubik mediante adapters, no clonando la web restaurante.
 
-### Production Hardening SEO/GEO — SIGUIENTE BLOQUE
+### Production Hardening SEO/GEO — EN CURSO
 
 Contrato canónico: `docs/SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md`.
 
@@ -176,9 +176,9 @@ Se ejecutará secuencialmente:
 A — BASE TÉCNICA INDEXABLE ✅ PR #53
 → human review + merge completado
 B — SEO EXPLÍCITO POR PÁGINA ✅ PR #54
-→ human review aprobada; merge autorizado
-C — MOBILE + PERFORMANCE BASELINE — SIGUIENTE BLOQUE ACTIVO
-→ estrategia → implementación → Vercel → human review → merge
+→ human review + merge completado
+C — MOBILE + PERFORMANCE BASELINE — ACTIVO · PR #55
+→ baseline capturado → implementación progresiva → CI/Vercel → human review → merge
 ```
 
 Objetivo: que el Core no sólo calcule metadata/schema correctos, sino que la web publicada entregue HTML inicial completo, HTTP correcto, contrato SEO por URL y rendimiento móvil medible.
@@ -443,11 +443,11 @@ Si requiere tocar HTML/JS/CSS, copiar el repo, cambiar ramas o usar LABs, V1 no 
         ↓
 1. Deep Studio Companions x3 ✅
         ↓
-2. SEO/GEO Production Hardening A — Base técnica indexable
-        ↓ human review + merge
-3. SEO/GEO Production Hardening B — SEO explícito por página
-        ↓ human review + merge
-4. SEO/GEO Production Hardening C — Mobile + Performance baseline
+2. SEO/GEO Production Hardening A — Base técnica indexable ✅ PR #53
+        ↓
+3. SEO/GEO Production Hardening B — SEO explícito por página ✅ PR #54
+        ↓
+4. SEO/GEO Production Hardening C — Mobile + Performance baseline ← ACTIVO · PR #55
         ↓ human review + merge
 5. Project Model Final / schemaVersion + migrations
         ↓
