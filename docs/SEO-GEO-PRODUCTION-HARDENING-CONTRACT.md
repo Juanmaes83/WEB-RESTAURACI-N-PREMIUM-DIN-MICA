@@ -12,7 +12,7 @@ Esta fase incorpora tres mejoras obligatorias:
 
 1. **Bloque A — Base técnica indexable ✅ CERRADO + MERGED · PR #53**
 2. **Bloque B — SEO explícito por página ✅ CERRADO + APROBADO · PR #54**
-3. **Bloque C — Mobile + Performance desde el principio · SIGUIENTE BLOQUE ACTIVO**
+3. **Bloque C — Mobile + Performance desde el principio · EN IMPLEMENTACIÓN · PR #55**
 
 Queda **descartado** como requisito transversal el bloque de restricciones visuales del hilo de referencia. Las decisiones visuales pertenecen a cada producto/marca y no forman parte de RUBIK SEO/GEO Core.
 
@@ -220,6 +220,8 @@ Toda página futura debe heredar estas reglas sin depender de memoria humana o i
 
 Convertir Mobile First + Media SEO en un contrato de rendimiento medible desde el modelo, evitando que la optimización sea una reparación posterior.
 
+**Baseline before canónico de C:** `docs/hardening-c-baseline-2026-09-18.json`, capturado sobre `main@9a42c66359ea480d148ba5b3b04969a09153732a` antes de modificar la carga. La evidencia mide Chromium 390×844, Chromium 1440×900 y WebKit 390×844.
+
 ## Contrato de media
 
 Cada asset publicable debe poder conservar cuando corresponda:
@@ -322,7 +324,7 @@ Reglas:
             ↓ human review + merge
     PRODUCTION HARDENING B — PAGE SEO CONTRACT
             ↓ human review + merge
-    PRODUCTION HARDENING C — MOBILE + PERFORMANCE BASELINE
+    PRODUCTION HARDENING C — MOBILE + PERFORMANCE BASELINE · PR #55 ACTIVO
             ↓ human review + merge
     PROJECT MODEL FINAL / FREEZE
             ↓
