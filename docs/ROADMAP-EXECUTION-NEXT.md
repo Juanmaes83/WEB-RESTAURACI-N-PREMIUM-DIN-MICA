@@ -10,17 +10,24 @@
    - Studio/SEO/experiencias diferidos;
    - media crítica vs below-fold;
    - before/after + Vercel + revisión humana.
-2. **Project Model Final / Schema Freeze**
+2. **Release E — GEO Authority, Citations & Indexation** · NO DESARROLLADO / RESEARCH REQUIRED.
+   - empezar únicamente después de cerrar y mergear Hardening C;
+   - investigar APIs/proveedores, límites, provenance y contratos multi-vertical;
+   - Indexation & Discovery;
+   - Entity Presence Graph;
+   - Reputation & Mentions;
+   - AI Citation Monitoring.
+3. **Project Model Final / Schema Freeze**
    - `schemaVersion`, normalización, migraciones y round-trip.
-3. **Platform Layer**
+4. **Platform Layer**
    - Auth / Projects / Cloud Project State / Cloud Media / cross-computer.
-4. **Preview / Publish comercial**
+5. **Preview / Publish comercial**
    - draft/published snapshot, publish/unpublish y rollback básico.
-5. **C2 Performance adicional sólo si las métricas de Hardening C demuestran necesidad.**
-6. **Product Proof V1**
+6. **C2 Performance adicional sólo si las métricas de Hardening C demuestran necesidad.**
+7. **Product Proof V1**
    - segundo restaurante creado sólo desde el producto;
    - PC A → PC B → publish sin GitHub/import manual.
-7. **Mobile Studio Completion** · post-V1.
+8. **Mobile Studio Completion** · post-V1.
 
 A y B de Production Hardening están cerrados y mergeados: PR #53 + PR #54.
 
