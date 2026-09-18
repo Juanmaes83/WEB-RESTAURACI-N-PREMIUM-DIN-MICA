@@ -64,13 +64,25 @@
   async function clearProject(id='restaurant-class4'){try{await tx(PROJECTS,'readwrite',s=>s.delete(id));}catch{}fallbackProjectClear();}
 
   function mediaUrl(slot){return `${location.origin}/__restaurant_studio_media__/${encodeURIComponent(slot)}`;}
+  async function imageDimensions(file){
+    if(!(file instanceof Blob)||!(file.type||'').startsWith('image/'))return {width:null,height:null};
+    if(typeof createImageBitmap==='function'){
+      try{const bitmap=await createImageBitmap(file),out={width:bitmap.width||null,height:bitmap.height||null};bitmap.close?.();if(out.width&&out.height)return out;}catch{}
+    }
+    return new Promise(resolve=>{
+      const url=URL.createObjectURL(file),img=new Image(),done=out=>{try{URL.revokeObjectURL(url);}catch{}resolve(out)};
+      img.onload=()=>done({width:img.naturalWidth||null,height:img.naturalHeight||null});
+      img.onerror=()=>done({width:null,height:null});
+      img.src=url;
+    });
+  }
   function readMeta(){try{return JSON.parse(localStorage.getItem(MEDIA_META_KEY)||'{}');}catch{return {};}}
   function writeMeta(meta){localStorage.setItem(MEDIA_META_KEY,JSON.stringify(meta));}
   async function cacheSaveMedia(slot,file,meta={}){
     if(!('caches' in window)) throw new Error('Cache Storage unavailable');
     const cache=await caches.open(CACHE_NAME);
     await cache.put(mediaUrl(slot),new Response(file,{headers:{'Content-Type':file.type||'application/octet-stream'}}));
-    const all=readMeta();all[slot]={slot,name:file.name||meta.name||slot,type:file.type||meta.type||'application/octet-stream',size:file.size||0,updatedAt:new Date().toISOString(),kind:(file.type||'').startsWith('video/')?'video':'image',fit:meta.fit||'cover',position:meta.position||'50% 50%'};writeMeta(all);
+    const all=readMeta();all[slot]={slot,name:file.name||meta.name||slot,type:file.type||meta.type||'application/octet-stream',size:file.size||0,width:meta.width||null,height:meta.height||null,updatedAt:new Date().toISOString(),kind:(file.type||'').startsWith('video/')?'video':'image',fit:meta.fit||'cover',position:meta.position||'50% 50%'};writeMeta(all);
     return {...all[slot],file};
   }
   async function cacheLoadMedia(slot){
@@ -83,9 +95,10 @@
   async function saveMedia(slot,file,meta={}){
     if(!slot) throw new Error('Media slot is required');
     if(!(file instanceof Blob)) throw new Error('Media must be a Blob/File');
-    const record={slot,file,name:file.name||meta.name||slot,type:file.type||meta.type||'application/octet-stream',size:file.size||0,updatedAt:new Date().toISOString(),kind:(file.type||'').startsWith('video/')?'video':'image',fit:meta.fit||'cover',position:meta.position||'50% 50%'};
+    const measured=(meta.width&&meta.height)?{width:meta.width,height:meta.height}:await imageDimensions(file);
+    const record={slot,file,name:file.name||meta.name||slot,type:file.type||meta.type||'application/octet-stream',size:file.size||0,width:meta.width||measured.width||null,height:meta.height||measured.height||null,updatedAt:new Date().toISOString(),kind:(file.type||'').startsWith('video/')?'video':'image',fit:meta.fit||'cover',position:meta.position||'50% 50%'};
     try{await tx(MEDIA,'readwrite',s=>s.put(record));mode='indexeddb';return record;}
-    catch(err){mode='fallback';console.warn('IndexedDB media save failed; using Cache Storage fallback',err);return cacheSaveMedia(slot,file,meta);}
+    catch(err){mode='fallback';console.warn('IndexedDB media save failed; using Cache Storage fallback',err);return cacheSaveMedia(slot,file,{...meta,width:record.width,height:record.height});}
   }
   async function loadMedia(slot){try{const rec=await tx(MEDIA,'readonly',s=>s.get(slot));if(rec)return rec;}catch{mode='fallback';}return cacheLoadMedia(slot);}
   async function deleteMedia(slot){try{await tx(MEDIA,'readwrite',s=>s.delete(slot));}catch{}if('caches' in window){const cache=await caches.open(CACHE_NAME);await cache.delete(mediaUrl(slot));}const all=readMeta();delete all[slot];writeMeta(all);}

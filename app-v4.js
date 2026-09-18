@@ -44,11 +44,11 @@
   async function hydrateMedia(){
     const slots=['logo','hero','origin','atmosphere','chef'];
     for(const slot of slots){
-      try{const rec=await RestaurantStore.loadMedia(slot);if(rec?.file){replaceObjectUrl(slot,rec.file);config.media[slot]=config.media[slot]||{};config.media[slot].type=rec.kind||((rec.type||'').startsWith('video/')?'video':'image');config.media[slot].local=true;config.media[slot].name=rec.name;}}
+      try{const rec=await RestaurantStore.loadMedia(slot);if(rec?.file){replaceObjectUrl(slot,rec.file);config.media[slot]=config.media[slot]||{};config.media[slot].type=rec.kind||((rec.type||'').startsWith('video/')?'video':'image');config.media[slot].local=true;config.media[slot].name=rec.name;if(rec.width&&rec.height){config.seo??={};config.seo.media??={};config.seo.media[slot]={...(config.seo.media[slot]||{}),width:rec.width,height:rec.height};}}}
       catch(err){console.warn('Media hydrate failed',slot,err)}
     }
     for(const dish of config.dishes){
-      try{const rec=await RestaurantStore.loadMedia(dish.id);if(rec?.file){replaceObjectUrl(dish.id,rec.file);dish.localMedia=true;dish.mediaType='image';dish.mediaName=rec.name;}}
+      try{const rec=await RestaurantStore.loadMedia(dish.id);if(rec?.file){replaceObjectUrl(dish.id,rec.file);dish.localMedia=true;dish.mediaType='image';dish.mediaName=rec.name;if(rec.width&&rec.height){config.seo??={};config.seo.media??={};config.seo.media[dish.id]={...(config.seo.media[dish.id]||{}),width:rec.width,height:rec.height};}}}
       catch(err){console.warn('Dish media hydrate failed',dish.id,err)}
     }
   }
@@ -199,6 +199,19 @@
     get:path=>pathGet(config,path),
     set(path,value){mutate(()=>pathSet(config,path,value))},
     patch(entries,{immediate=false}={}){mutate(()=>{for(const [path,value] of Object.entries(entries||{}))pathSet(config,path,value)},{immediate})},
+    /* Preview/import hydration contract: replace the whole Project State in memory,
+       reconcile derived state once and render once. This prevents transient mixed
+       snapshots (brand from N+1 with SEO from N) without creating a second store. */
+    hydrateSnapshot(next,{persist=false}={}){
+      config=merge(clone(RestaurantDefaults),clone(next||{}));
+      if(window.RubikSEOGeoIntelligence?.defaults){
+        const d=window.RubikSEOGeoIntelligence.defaults();
+        config.seo=merge(d,config.seo||{});
+      }
+      applyAll();
+      if(persist)scheduleSave();
+      return clone(config);
+    },
     flush:()=>saveNow(saveRevision),
     snapshot:()=>clone(config)
   };
@@ -217,7 +230,7 @@
   function syncStudioInputs(){$$('[data-path]').forEach(input=>{const v=pathGet(config,input.dataset.path);if(v!==undefined&&document.activeElement!==input){if(input.type==='checkbox')input.checked=!!v;else input.value=v??''}});if($('#studio-project-name'))$('#studio-project-name').textContent=config.brand.name}
 
   function renderMediaCards(){$$('.media-card').forEach(card=>{const slot=card.dataset.slot,preview=$('.media-preview',card),src=resolveMedia(slot),type=config.media?.[slot]?.type||'image';if(!preview)return;preview.innerHTML='';if(src){const el=document.createElement(type==='video'?'video':'img');el.src=src;if(type==='video'){el.muted=true;el.autoplay=true;el.loop=true;el.playsInline=true}else safeImage(el,slot.toUpperCase());preview.appendChild(el)}const state=$('.media-state',card);if(state)state.textContent=objectUrls[slot]?'Guardado local ✓':'Placeholder';if(!card.querySelector('[data-remove-media]')){const b=document.createElement('button');b.type='button';b.dataset.removeMedia=slot;b.className='media-remove';b.textContent='Restaurar placeholder';card.appendChild(b)}})}
-  async function handleMediaUpload(slot,file){if(!slot||!file)return;if(!/^image\//.test(file.type)&&!/^video\//.test(file.type)){alert('Selecciona una imagen o vídeo válido.');return}setStatus('saving','Guardando media…');try{snapshot();await RestaurantStore.saveMedia(slot,file,{fit:config.media?.[slot]?.fit,position:config.media?.[slot]?.position});replaceObjectUrl(slot,file);config.media[slot]=config.media[slot]||{};config.media[slot].type=file.type.startsWith('video/')?'video':'image';config.media[slot].local=true;config.media[slot].name=file.name;applyAll();await saveNow(++saveRevision);setStatus('saved','Media guardada ✓')}catch(err){console.error(err);setStatus('error','Error guardando media');alert('No se pudo guardar el archivo en IndexedDB.')}}
+  async function handleMediaUpload(slot,file){if(!slot||!file)return;if(!/^image\//.test(file.type)&&!/^video\//.test(file.type)){alert('Selecciona una imagen o vídeo válido.');return}setStatus('saving','Guardando media…');try{snapshot();const rec=await RestaurantStore.saveMedia(slot,file,{fit:config.media?.[slot]?.fit,position:config.media?.[slot]?.position});replaceObjectUrl(slot,file);config.media[slot]=config.media[slot]||{};config.media[slot].type=file.type.startsWith('video/')?'video':'image';config.media[slot].local=true;config.media[slot].name=file.name;if(rec?.width&&rec?.height){config.seo??={};config.seo.media??={};config.seo.media[slot]={...(config.seo.media[slot]||{}),width:rec.width,height:rec.height};}applyAll();await saveNow(++saveRevision);setStatus('saved','Media guardada ✓')}catch(err){console.error(err);setStatus('error','Error guardando media');alert('No se pudo guardar el archivo en IndexedDB.')}}
   async function removeMedia(slot){try{await RestaurantStore.deleteMedia(slot);if(objectUrls[slot]){URL.revokeObjectURL(objectUrls[slot]);delete objectUrls[slot]}if(config.media?.[slot]){config.media[slot].local=false;delete config.media[slot].name}applyAll();await saveNow(++saveRevision)}catch(err){console.error(err)}}
 
   function renderDishList(){const list=$('#studio-dish-list');if(!list)return;list.innerHTML='';config.dishes.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='studio-dish-item'+(i===editIndex?' active':'');b.innerHTML=`<img src="${resolveDishMedia(d)}" alt=""><span><strong>${String(i+1).padStart(2,'0')} · ${escapeHtml(d.name)}</strong><small>${escapeHtml(d.price)} · ${d.enabled===false?'oculto':'visible'}${d.localMedia?' · media guardada':''}</small></span>`;safeImage($('img',b),d.name);b.onclick=()=>{editIndex=i;renderDishList()};list.appendChild(b)});loadDishEditor()}
@@ -228,7 +241,7 @@
   function duplicateDish(){const d=config.dishes[editIndex];if(!d)return;mutate(()=>{const copy=clone(d);copy.id=`dish-${Date.now()}`;copy.name=`${copy.name} — copy`;copy.localMedia=false;config.dishes.splice(editIndex+1,0,copy);editIndex++})}
   async function deleteDish(){if(config.dishes.length<=3){alert('Mantén al menos 3 platos para conservar la experiencia orbital.');return}const d=config.dishes[editIndex];if(!confirm(`Eliminar ${d.name}?`))return;await RestaurantStore.deleteMedia(d.id).catch(()=>{});if(objectUrls[d.id]){URL.revokeObjectURL(objectUrls[d.id]);delete objectUrls[d.id]}mutate(()=>{config.dishes.splice(editIndex,1);editIndex=Math.max(0,Math.min(editIndex,config.dishes.length-1))},{immediate:true})}
   function moveDish(dir){const next=editIndex+dir;if(next<0||next>=config.dishes.length)return;mutate(()=>{[config.dishes[editIndex],config.dishes[next]]=[config.dishes[next],config.dishes[editIndex]];editIndex=next})}
-  async function handleDishMedia(file){if(!file)return;if(!/^image\//.test(file.type)){alert('El menú orbital utiliza imagen 1:1.');return}const d=config.dishes[editIndex];setStatus('saving','Guardando plato…');try{snapshot();await RestaurantStore.saveMedia(d.id,file);replaceObjectUrl(d.id,file);d.localMedia=true;d.mediaName=file.name;applyAll();await saveNow(++saveRevision);setStatus('saved','Imagen de plato guardada ✓')}catch(err){console.error(err);setStatus('error','Error guardando plato')}}
+  async function handleDishMedia(file){if(!file)return;if(!/^image\//.test(file.type)){alert('El menú orbital utiliza imagen 1:1.');return}const d=config.dishes[editIndex];setStatus('saving','Guardando plato…');try{snapshot();const rec=await RestaurantStore.saveMedia(d.id,file);replaceObjectUrl(d.id,file);d.localMedia=true;d.mediaName=file.name;if(rec?.width&&rec?.height){config.seo??={};config.seo.media??={};config.seo.media[d.id]={...(config.seo.media[d.id]||{}),width:rec.width,height:rec.height};}applyAll();await saveNow(++saveRevision);setStatus('saved','Imagen de plato guardada ✓')}catch(err){console.error(err);setStatus('error','Error guardando plato')}}
 
   function undo(){if(!history.length)return;future.push(JSON.stringify(config));config=JSON.parse(history.pop());applyAll();scheduleSave(0)}
   function redo(){if(!future.length)return;history.push(JSON.stringify(config));config=JSON.parse(future.pop());applyAll();scheduleSave(0)}

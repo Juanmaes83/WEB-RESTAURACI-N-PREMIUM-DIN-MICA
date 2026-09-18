@@ -13,10 +13,11 @@ test('B1 converges productive dish image source and derives URL basename without
   const c=base(),a=media.project(c,'dish-1','2026-01-01T00:00:00.000Z');
   assert.equal(a.originalName,'gamba-original.jpg');
   assert.equal(a.sourceUrl,'https://cdn.example.test/menu/gamba-original.jpg');
-  assert.equal(a.seoFilename.value,'gamba-original');
+  assert.equal(a.seoFilename.value,'gamba-roja-santa-pola');
   assert.equal(a.alt.value,'Gamba roja');
   assert.equal(a.caption.value,'Gamba roja · Santa Pola');
   assert.deepEqual(a.alt.derivedFrom,['dishes.dish-1.name']);
+  assert.deepEqual(a.seoFilename.derivedFrom,['dishes.dish-1.name','dishes.dish-1.origin']);
 });
 
 test('B1 AUTO recalculates with updatedAt, CUSTOM survives source changes, reset returns to AUTO',()=>{
@@ -40,7 +41,7 @@ test('audit covers dish-only assets plus filename dimensions format weight LCP a
   const c=base();c.dishes[0].image='local-dish.jpg';c.media.hero={type:'image',name:'hero.bmp',format:'bmp',size:900000,loading:'lazy',pageRefs:['home']};
   const ids=new Set(media.audit(c).map(x=>x.id));
   assert.ok(ids.has('media.dish-1.dimensions'),'dish[] image participates in audit');
-  assert.ok(ids.has('media.hero.filename'));
+  assert.ok(!ids.has('media.hero.filename'),'semantic AUTO filename replaces physical/UUID naming');
   assert.ok(ids.has('media.hero.format'));
   assert.ok(ids.has('media.hero.weight'));
   assert.ok(ids.has('media.hero.lcp'));
@@ -54,4 +55,18 @@ test('VideoObject is emitted only for complete editorial video; incomplete edito
   c.media.v.uploadDate='2026-09-14T10:00:00Z';c.media.v.duration='PT45S';c.media.v.transcript='Proceso documentado';c.media.v.captionsRef='/captions/es.vtt';c.media.v.embedUrl='https://video.example.test/embed/1';
   const obj=media.videoObject(c,'v');assert.equal(obj['@type'],'VideoObject');assert.equal(obj.name,'Cocina a la brasa');assert.equal(obj.uploadDate,'2026-09-14T10:00:00Z');
   c.media.loop={type:'video',name:'ambient-loop.mp4',isSeoContent:false,title:'Loop'};assert.equal(media.videoObject(c,'loop'),null);
+});
+
+
+test('semantic AUTO filename ignores UUID-like physical names and persisted SEO dimensions satisfy audit',()=>{
+  const c=base();
+  c.media.hero={type:'image',name:'hf_20260824_104220_2a0413f3-7a7a-45a4-9fc3-1d63d737b488.png',url:'/assets/hero.png'};
+  c.seo.media.hero={width:1600,height:900};
+  const a=media.project(c,'hero','2026-09-18T00:00:00.000Z');
+  assert.equal(a.seoFilename.value,'casa-hero');
+  assert.equal(a.width,1600);
+  assert.equal(a.height,900);
+  const ids=new Set(media.audit(c).map(x=>x.id));
+  assert.ok(!ids.has('media.hero.filename'));
+  assert.ok(!ids.has('media.hero.dimensions'));
 });

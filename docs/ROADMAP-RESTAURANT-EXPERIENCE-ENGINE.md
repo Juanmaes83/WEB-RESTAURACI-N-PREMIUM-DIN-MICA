@@ -173,12 +173,12 @@ Contrato canónico: `docs/SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md`.
 Se ejecutará secuencialmente:
 
 ```text
-A — BASE TÉCNICA INDEXABLE
-→ human review + merge
-B — SEO EXPLÍCITO POR PÁGINA
-→ human review + merge
-C — MOBILE + PERFORMANCE BASELINE
-→ human review + merge
+A — BASE TÉCNICA INDEXABLE ✅ PR #53
+→ human review + merge completado
+B — SEO EXPLÍCITO POR PÁGINA ✅ PR #54
+→ human review aprobada; merge autorizado
+C — MOBILE + PERFORMANCE BASELINE — SIGUIENTE BLOQUE ACTIVO
+→ estrategia → implementación → Vercel → human review → merge
 ```
 
 Objetivo: que el Core no sólo calcule metadata/schema correctos, sino que la web publicada entregue HTML inicial completo, HTTP correcto, contrato SEO por URL y rendimiento móvil medible.

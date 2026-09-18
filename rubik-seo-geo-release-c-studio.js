@@ -26,7 +26,7 @@
       [data-seo-intelligence] .rc-section>h4{margin:0;font-size:14px}
       [data-seo-intelligence] .rc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       [data-seo-intelligence] .rc-actions .studio-primary{margin:0}
-      [data-seo-intelligence] .rc-action-note{padding:9px;border:1px dashed rgba(20,20,20,.2)}
+      [data-seo-intelligence] .rc-action-note{padding:9px;border:1px dashed rgba(20,20,20,.2);display:grid;gap:6px}
       [data-seo-intelligence] .rc-row{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid rgba(20,20,20,.08)}
       [data-seo-intelligence] .rc-data-table{display:grid;gap:5px}
       [data-seo-intelligence] details.rc-manual{border:1px solid rgba(20,20,20,.12);padding:10px}
@@ -83,6 +83,15 @@
 
   function expectedCanonical(c){
     return core()?.baseUrl?.(c.seo?.site?.baseUrl||'')||'';
+  }
+
+  function suggestedQuery(c){
+    const registry=window.RubikSEOGeoReleaseB?.registry?.(c)||[];
+    const explicit=registry.find(p=>String(p.primaryQuery||'').trim())?.primaryQuery;
+    if(explicit)return String(explicit).trim();
+    const source=core()?.source?.(c)||{};
+    const parts=[source.category,Array.isArray(source.cuisine)?source.cuisine[0]:'',source.city].map(v=>String(v||'').trim()).filter(Boolean);
+    return parts.join(' ').toLowerCase()||'keyword principal del proyecto';
   }
 
   function renderStatusOverview(host,c){
@@ -182,7 +191,7 @@
     const a=api(),i=intelligence(),providerClients=clients(),s=c.seo?.integrations||{},state=s.searchConsole||{},intel=c.seo?.intelligence||{},client=providerClients.searchConsole;
     const box=section(host,'Search Console','Conecta el backend OAuth para consultar datos reales. Sin conexión no se muestran métricas cero.');
     const property=input('Propiedad',state.property||'',{
-      data:'gscProperty',placeholder:'sc-domain:example.com',
+      data:'gscProperty',placeholder:'sc-domain:tu-dominio.com',
       onChange:value=>a.set('seo.integrations.searchConsole',{...(a.get('seo.integrations.searchConsole')||{}),property:String(value||'').trim(),status:'NOT_CONNECTED',error:''})
     });
     const range=el('select');range.dataset.gscDateRange='';
@@ -232,7 +241,7 @@
     enabled.addEventListener('change',()=>a.set('seo.integrations.dataForSEO',{...(a.get('seo.integrations.dataForSEO')||{}),enabled:enabled.checked,status:enabled.checked?'CONNECTED':'NOT_MEASURED',error:''}));
     enabledWrap.append(enabled);
     const query=input('Keyword',state.lastQuery||'',{
-      data:'dataforseoQuery',placeholder:'comprar casa costa blanca',
+      data:'dataforseoQuery',placeholder:suggestedQuery(c),
       onChange:value=>a.set('seo.integrations.dataForSEO',{...(a.get('seo.integrations.dataForSEO')||{}),lastQuery:String(value||'').trim()})
     });
     box.append(enabledWrap,query.wrap);
@@ -337,21 +346,6 @@
     }
   }
 
-  async function annotateMediaAudit(c){
-    const list=$('[data-seo-checks]');const media=window.RubikSEOGeoMedia,store=window.RestaurantStore;
-    if(!list||!media?.audit||!store?.listMedia)return;
-    try{
-      const records=await store.listMedia(),issues=media.audit(c,records),queues=new Map();
-      for(const issue of issues){
-        const key=`${issue.severity}|${issue.message}`,ref=String(issue.id||'').split('.')[1]||'asset',q=queues.get(key)||[];q.push(ref);queues.set(key,q);
-      }
-      for(const li of $$('li',list)){
-        const severity=li.querySelector('strong')?.textContent||'',message=li.querySelector('span')?.textContent||'',q=queues.get(`${severity}|${message}`);
-        if(!q?.length)continue;
-        const ref=q.shift();const tag=help(`Asset: ${ref}`,'rc-audit-ref');li.append(tag);
-      }
-    }catch{}
-  }
 
   function render(){
     const panel=$('.studio-panel[data-panel="seo-geo"]'),host=panel?.querySelector('[data-seo-intelligence]'),a=api(),i=intelligence();
@@ -369,7 +363,6 @@
     renderCrawlerAudit(host,c);
     renderGeo(host,c);
     renderInsights(host,c);
-    queueMicrotask(()=>annotateMediaAudit(snapshot()));
   }
 
   function ensure(){queueMicrotask(render);}

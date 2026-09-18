@@ -135,16 +135,26 @@
     let queued=null;
     const applySnapshot=snapshot=>{
       const api=window.RestaurantStudioConfig;
-      if(!api?.set||!api?.snapshot){queued=snapshot;return false}
+      if(!api?.snapshot){queued=snapshot;return false}
       const current=api.snapshot();
-      Object.entries(snapshot||{}).forEach(([key,value])=>{
-        if(!same(current?.[key],value))api.set(key,value);
-      });
+      if(!same(current,snapshot)){
+        if(typeof api.hydrateSnapshot==='function'){
+          /* One snapshot → one reconcile → one render. No intermediate source/SEO
+             combinations are observable by the child preview. */
+          api.hydrateSnapshot(snapshot,{persist:false});
+        }else if(api.patch){
+          const entries={};
+          for(const [key,value] of Object.entries(snapshot||{}))if(!same(current?.[key],value))entries[key]=value;
+          if(Object.keys(entries).length)api.patch(entries);
+        }else{
+          queued=snapshot;return false;
+        }
+      }
       syncMotionRuntime();
       document.documentElement.dataset.previewState='parent';
       requestAnimationFrame(()=>{
         window.dispatchEvent(new Event('resize'));
-        parent.postMessage({type:SYNCED,width:innerWidth,height:innerHeight},location.origin);
+        parent.postMessage({type:SYNCED,width:innerWidth,height:innerHeight,title:document.title},location.origin);
       });
       return true;
     };
