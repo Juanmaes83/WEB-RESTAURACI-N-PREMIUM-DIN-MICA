@@ -14,9 +14,9 @@ El roadmap técnico histórico inferior se conserva sólo como trazabilidad; est
 
 Tras cerrar Releases A-D, el siguiente contrato obligatorio antes de desplegar masivamente el Core en otros productos Rubik es:
 
-    A — BASE TÉCNICA INDEXABLE
-    → B — SEO EXPLÍCITO POR PÁGINA
-    → C — MOBILE + PERFORMANCE BASELINE
+    A — BASE TÉCNICA INDEXABLE ✅ PR #53
+    → B — SEO EXPLÍCITO POR PÁGINA ✅ PR #54
+    → C — MOBILE + PERFORMANCE BASELINE ← SIGUIENTE
 
 Documento canónico: [SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md](SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md).
 
