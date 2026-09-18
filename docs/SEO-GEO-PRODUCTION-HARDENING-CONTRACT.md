@@ -10,9 +10,9 @@
 
 Esta fase incorpora tres mejoras obligatorias:
 
-1. **Bloque A — Base técnica indexable**
-2. **Bloque B — SEO explícito por página**
-3. **Bloque C — Mobile + Performance desde el principio**
+1. **Bloque A — Base técnica indexable ✅ CERRADO + MERGED · PR #53**
+2. **Bloque B — SEO explícito por página · EN IMPLEMENTACIÓN / REVISIÓN**
+3. **Bloque C — Mobile + Performance desde el principio · PENDIENTE**
 
 Queda **descartado** como requisito transversal el bloque de restricciones visuales del hilo de referencia. Las decisiones visuales pertenecen a cada producto/marca y no forman parte de RUBIK SEO/GEO Core.
 
