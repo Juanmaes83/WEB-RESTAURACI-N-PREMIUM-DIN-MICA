@@ -11,8 +11,8 @@
 Esta fase incorpora tres mejoras obligatorias:
 
 1. **Bloque A — Base técnica indexable ✅ CERRADO + MERGED · PR #53**
-2. **Bloque B — SEO explícito por página · EN IMPLEMENTACIÓN / REVISIÓN**
-3. **Bloque C — Mobile + Performance desde el principio · PENDIENTE**
+2. **Bloque B — SEO explícito por página ✅ CERRADO + APROBADO · PR #54**
+3. **Bloque C — Mobile + Performance desde el principio · SIGUIENTE BLOQUE ACTIVO**
 
 Queda **descartado** como requisito transversal el bloque de restricciones visuales del hilo de referencia. Las decisiones visuales pertenecen a cada producto/marca y no forman parte de RUBIK SEO/GEO Core.
 
@@ -195,6 +195,20 @@ Nunca crear reviews, ratings, autores, FAQs, servicios o claims ficticios para c
     → RAW HTML
     → ZERO BLOCKERS
     → PUBLISHABLE
+
+**Cierre real:** aprobado visualmente por el propietario el 18/09/2026 y validado con Hardening A/B, Foundation, Intelligence, Release D, Studio Real Preview C1, Mobile First, Motion y Class 04/05/06 en verde. El PR #54 queda autorizado para merge.
+
+Remediaciones consolidadas en B:
+
+- Page Registry con contrato SEO visible y coherente por URL;
+- title/description únicos, H1/headings, canonical, OG/Twitter, schema e internal links validados;
+- JSON-LD raíz limpio;
+- social image accionable;
+- auditoría Media SEO agrupada;
+- filenames SEO AUTO semánticos sin contaminarse por UUID físicos;
+- dimensiones de imágenes capturadas/persistidas automáticamente cuando están disponibles;
+- preview C1 con hidratación atómica del Project State;
+- Intelligence sin ejemplos hardcodeados de otro vertical.
 
 Toda página futura debe heredar estas reglas sin depender de memoria humana o instrucciones manuales ad hoc.
 
