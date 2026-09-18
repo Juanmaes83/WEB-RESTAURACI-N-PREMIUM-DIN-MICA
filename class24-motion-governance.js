@@ -162,16 +162,26 @@
   };
 })();
 
-/* CLASS 25 · BEVERAGE EXPERIENCE — additive capability loader.
-   This does not make Beverages part of Motion Governance; this file is simply the
-   newest guaranteed top-level entrypoint in the Half Orbit product line. The loader
-   itself waits for the shared Media/Studio APIs and owns the deterministic chain. */
+/* CLASS 25 · BEVERAGE EXPERIENCE — progressive capability loader.
+   Hardening C: OFF means no initial network cost. Load only for review, enabled state
+   or once the user opens Studio and needs the editor. */
 (() => {
   'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-class25-beverage-loader]'))return;
-    const s=document.createElement('script');s.src='class25-beverage-loader.js';s.dataset.class25BeverageLoader='1';document.body.appendChild(s);
+  if(window.parent!==window)return;
+  const review=new URLSearchParams(location.search).get('review')==='beverages';
+  let requested=false;
+  const enabled=()=>window.RestaurantStudioConfig?.get?.('beverages.enabled')===true;
+  const load=async()=>{
+    if(requested||document.querySelector('script[data-class25-beverage-loader]'))return;
+    requested=true;
+    try{
+      await window.RestaurantProgressiveRuntime?.loadSharedMedia?.();
+      const s=document.createElement('script');s.src='class25-beverage-loader.js';s.dataset.class25BeverageLoader='1';document.body.appendChild(s);
+    }catch(e){requested=false;console.error('[progressive] beverages',e)}
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,300));
-  else setTimeout(load,300);
+  const maybe=()=>{if(review||enabled())load()};
+  document.addEventListener('restaurant:config-applied',maybe);
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))load()},true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(maybe,120),{once:true});
+  else setTimeout(maybe,120);
 })();
