@@ -2,7 +2,8 @@
 node_modules
 .github
 tests
-scripts
+scripts/*
+!scripts/seo-geo-materialize-public.cjs
 docs
 output
 dbg-*.mjs
