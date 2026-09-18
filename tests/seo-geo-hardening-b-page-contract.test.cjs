@@ -139,9 +139,27 @@ test('Hardening B production materializer publishes valid routes and omits contr
   assert.ok(!fs.existsSync(path.join(dir,'bad','index.html')));
 });
 
-test('Hardening B Studio visibly exposes page contract and enforces it before publish/index',()=>{
+test('Hardening B Studio visibly exposes page contract, actions and compact audit UX',()=>{
   const src=fs.readFileSync(path.join(ROOT,'rubik-seo-geo-studio.js'),'utf8');
   assert.match(src,/Contrato SEO/);
   assert.match(src,/pageContract/);
   assert.match(src,/Social image ref/);
+  assert.match(src,/Usar Hero como imagen social/);
+  assert.match(src,/Media SEO ·/);
+  assert.match(src,/Completar categoría/);
+  assert.match(src,/Completar ubicación/);
+});
+
+test('Hardening B Intelligence placeholders are vertical-aware and do not leak real-estate examples',()=>{
+  const src=fs.readFileSync(path.join(ROOT,'rubik-seo-geo-release-c-studio.js'),'utf8');
+  assert.match(src,/suggestedQuery/);
+  assert.doesNotMatch(src,/comprar casa costa blanca/i);
+  assert.match(src,/sc-domain:tu-dominio\.com/);
+});
+
+test('Hardening B exposes atomic preview hydration instead of sequential root writes',()=>{
+  const app=fs.readFileSync(path.join(ROOT,'app-v4.js'),'utf8');
+  const preview=fs.readFileSync(path.join(ROOT,'studio-real-preview.js'),'utf8');
+  assert.match(app,/hydrateSnapshot\(next/);
+  assert.match(preview,/api\.hydrateSnapshot\(snapshot,\{persist:false\}\)/);
 });
