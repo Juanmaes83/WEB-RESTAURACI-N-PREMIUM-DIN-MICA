@@ -59,11 +59,22 @@
   function safeImage(img,label){img.addEventListener('error',()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src=fallbackSvg(label)}})}
 
   function renderMedia(slot,host){
-    if(!host)return;const def=config.media?.[slot]||{},src=resolveMedia(slot);host.innerHTML='';
+    if(!host)return;const def=config.media?.[slot]||{},src=resolveMedia(slot),meta=config.seo?.media?.[slot]||{};host.innerHTML='';
     if(!src){host.style.background='radial-gradient(circle at 50% 40%,#33342c,#090908 72%)';return}
     host.style.background='';const el=document.createElement(def.type==='video'?'video':'img');el.src=src;el.className='section-media-element';
-    if(el.tagName==='VIDEO'){el.autoplay=true;el.muted=true;el.loop=true;el.playsInline=true;el.preload='metadata';el.addEventListener('error',()=>{host.innerHTML='';host.style.background='radial-gradient(circle,#292a23,#090908 72%)'})}
-    else{el.alt=`${slot} visual`;safeImage(el,slot.toUpperCase())}
+    const critical=slot==='hero',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,saveData=navigator.connection?.saveData===true;
+    if(el.tagName==='VIDEO'){
+      el.muted=true;el.loop=true;el.playsInline=true;el.autoplay=critical&&!reduced&&!saveData;el.preload=critical?'metadata':'none';
+      if(!critical&&!reduced&&!saveData&&'IntersectionObserver' in window){
+        const io=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting)){el.preload='metadata';el.play().catch(()=>{});io.disconnect()}},{rootMargin:'300px 0px'});
+        io.observe(host);
+      }
+      el.addEventListener('error',()=>{host.innerHTML='';host.style.background='radial-gradient(circle,#292a23,#090908 72%)'});
+    }else{
+      el.alt=`${slot} visual`;el.decoding='async';el.loading=critical?'eager':'lazy';el.fetchPriority=critical?'high':'low';
+      if(meta.width&&meta.height){el.width=Number(meta.width);el.height=Number(meta.height)}
+      safeImage(el,slot.toUpperCase());
+    }
     el.style.objectFit=def.fit||'cover';el.style.objectPosition=def.position||'50% 50%';host.appendChild(el);
   }
 
@@ -83,7 +94,7 @@
   }
   function renderBrand(){const src=objectUrls.logo||config.media?.logo?.url;$$('.brand-visual').forEach(el=>{el.innerHTML=src?`<img src="${src}" alt="${escapeHtml(config.brand.name)}">`:`<span class="brand-dot"></span><span>${escapeHtml(config.brand.name)}</span>`;const img=$('img',el);if(img)safeImage(img,config.brand.name)})}
 
-  function buildOrbit(){const stage=$('#orbit-stage'),dishes=enabledDishes();if(!stage||!dishes.length)return;active=Math.min(active,dishes.length-1);stage.innerHTML='';dishes.forEach((dish,i)=>{const b=document.createElement('button');b.type='button';b.className='orbit-dish';b.dataset.id=dish.id;b.innerHTML=`<img src="${resolveDishMedia(dish)}" alt="${escapeHtml(dish.name)}">`;safeImage($('img',b),dish.name);b.onclick=()=>{if(i===active)openDetail();else goToIndex(i)};stage.appendChild(b)});renderOrbit();updateCopy(true)}
+  function buildOrbit(){const stage=$('#orbit-stage'),dishes=enabledDishes();if(!stage||!dishes.length)return;active=Math.min(active,dishes.length-1);stage.innerHTML='';dishes.forEach((dish,i)=>{const b=document.createElement('button');b.type='button';b.className='orbit-dish';b.dataset.id=dish.id;const img=document.createElement('img'),meta=config.seo?.media?.[dish.id]||{};img.src=resolveDishMedia(dish);img.alt=dish.name||'';img.decoding='async';img.loading='lazy';img.fetchPriority=i===active?'auto':'low';if(meta.width&&meta.height){img.width=Number(meta.width);img.height=Number(meta.height)};b.appendChild(img);safeImage(img,dish.name);b.onclick=()=>{if(i===active)openDetail();else goToIndex(i)};stage.appendChild(b)});renderOrbit();updateCopy(true)}
   function continuousDistance(i){const n=enabledDishes().length;let d=i-orbitProgress;if(d>n/2)d-=n;if(d<-n/2)d+=n;return d}
   function renderOrbit(){const shell=$('.orbit-shell'),n=enabledDishes().length;if(!shell||!n)return;const mobile=innerWidth<620,rx=(mobile?.47:.40)*shell.clientWidth,ry=(mobile?.25:.27)*shell.clientHeight;$$('.orbit-dish').forEach((el,i)=>{const d=continuousDistance(i),a=d*Math.PI*2/n,front=(Math.cos(a)+1)/2,x=Math.sin(a)*rx,y=-(1-front)*ry*.85+Math.abs(Math.sin(a))*ry*.2,scale=.42+Math.pow(front,1.4)*(mobile?.76:.72),opacity=.22+front*.78,blur=(1-front)*4,brightness=.54+front*.5,rot=Math.sin(a)*5,z=Math.round(front*100);if(orbitRenderer){orbitRenderer({el,index:i,total:n,distance:d,angle:a,front,progress:orbitProgress,shell,mobile,rx,ry});return}if(window.gsap)gsap.set(el,{xPercent:-50,yPercent:-50,x,y,scale,rotation:rot,opacity,filter:`blur(${blur}px) brightness(${brightness})`,zIndex:z});else{el.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${scale}) rotate(${rot}deg)`;el.style.opacity=opacity;el.style.filter=`blur(${blur}px) brightness(${brightness})`;el.style.zIndex=z}});orbitFrame()}
   function nearestIndex(){const n=enabledDishes().length;return n?((Math.round(orbitProgress)%n)+n)%n:0}
