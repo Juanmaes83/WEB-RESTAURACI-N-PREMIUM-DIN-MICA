@@ -85,6 +85,15 @@
     return core()?.baseUrl?.(c.seo?.site?.baseUrl||'')||'';
   }
 
+  function suggestedQuery(c){
+    const registry=window.RubikSEOGeoReleaseB?.registry?.(c)||[];
+    const explicit=registry.find(p=>String(p.primaryQuery||'').trim())?.primaryQuery;
+    if(explicit)return String(explicit).trim();
+    const source=core()?.source?.(c)||{};
+    const parts=[source.category,Array.isArray(source.cuisine)?source.cuisine[0]:'',source.city].map(v=>String(v||'').trim()).filter(Boolean);
+    return parts.join(' ').toLowerCase()||'keyword principal del proyecto';
+  }
+
   function renderStatusOverview(host,c){
     const s=c.seo?.integrations||{},geo=c.seo?.geo||{},grid=el('div','rc-status-grid');
     grid.append(
@@ -182,7 +191,7 @@
     const a=api(),i=intelligence(),providerClients=clients(),s=c.seo?.integrations||{},state=s.searchConsole||{},intel=c.seo?.intelligence||{},client=providerClients.searchConsole;
     const box=section(host,'Search Console','Conecta el backend OAuth para consultar datos reales. Sin conexión no se muestran métricas cero.');
     const property=input('Propiedad',state.property||'',{
-      data:'gscProperty',placeholder:'sc-domain:example.com',
+      data:'gscProperty',placeholder:'sc-domain:tu-dominio.com',
       onChange:value=>a.set('seo.integrations.searchConsole',{...(a.get('seo.integrations.searchConsole')||{}),property:String(value||'').trim(),status:'NOT_CONNECTED',error:''})
     });
     const range=el('select');range.dataset.gscDateRange='';
@@ -232,7 +241,7 @@
     enabled.addEventListener('change',()=>a.set('seo.integrations.dataForSEO',{...(a.get('seo.integrations.dataForSEO')||{}),enabled:enabled.checked,status:enabled.checked?'CONNECTED':'NOT_MEASURED',error:''}));
     enabledWrap.append(enabled);
     const query=input('Keyword',state.lastQuery||'',{
-      data:'dataforseoQuery',placeholder:'comprar casa costa blanca',
+      data:'dataforseoQuery',placeholder:suggestedQuery(c),
       onChange:value=>a.set('seo.integrations.dataForSEO',{...(a.get('seo.integrations.dataForSEO')||{}),lastQuery:String(value||'').trim()})
     });
     box.append(enabledWrap,query.wrap);
