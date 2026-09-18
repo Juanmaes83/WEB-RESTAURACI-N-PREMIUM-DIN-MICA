@@ -59,7 +59,13 @@ for(const spec of cases){
       cls:window.__hcVitals?.cls||0,
       lcp:window.__hcVitals?.lcp??null,
       domNodes:document.getElementsByTagName('*').length,
-      studioOpen:document.body.classList.contains('studio-open')
+      studioOpen:document.body.classList.contains('studio-open'),
+      mediaPolicy:{
+        hero:(()=>{const n=document.querySelector('[data-media-host="hero"] img');return n&&{loading:n.loading,fetchPriority:n.fetchPriority,decoding:n.decoding,width:n.getAttribute('width'),height:n.getAttribute('height')}})(),
+        below:[...document.querySelectorAll('[data-media-host="origin"] img,[data-media-host="atmosphere"] img,[data-media-host="chef"] img')].map(n=>({loading:n.loading,fetchPriority:n.fetchPriority,decoding:n.decoding})),
+        dish:[...document.querySelectorAll('#orbit-stage img')].map(n=>({loading:n.loading,fetchPriority:n.fetchPriority,decoding:n.decoding})),
+        fontSwap:[...document.querySelectorAll('link[href*="fonts.googleapis.com"]')].some(n=>n.href.includes('display=swap'))
+      }
     };
   });
   const buckets={js:{count:0,bytes:0},css:{count:0,bytes:0},image:{count:0,bytes:0},video:{count:0,bytes:0},font:{count:0,bytes:0},other:{count:0,bytes:0}};
@@ -73,6 +79,8 @@ for(const spec of cases){
     buckets,dcl:metrics.dcl,load:metrics.load,lcp:metrics.lcp,cls:metrics.cls,domNodes:metrics.domNodes,
     initialStudioScripts:names.filter(n=>/studio|seo-geo-release-c-studio|seo-geo-studio|modules-studio/i.test(n)),
     initialOptionalModuleScripts:names.filter(n=>/class1[678]-|class20-modules/i.test(n)),
+    initialInactiveEngineScripts:names.filter(n=>/class(?:7-editorial-flow|8-depth-carousel|9-anchor-scenes|10-orbital-food|11-pizza-slice|12-pizza-premium|14-scroll-traveler|19-motion-library|23-memories|25-beverage|26-anatomy)/i.test(n)),
+    mediaPolicy:metrics.mediaPolicy,
     initialResources:names,
     pageErrors,failed
   };
@@ -111,7 +119,12 @@ if(!baselineMode){
       if(run.buckets.js.count>before.jsRequests-15)failed=true;
       if(run.buckets.image.count>before.imageRequests-8)failed=true;
       if(run.initialOptionalModuleScripts.length!==0)failed=true;
+      if(run.initialInactiveEngineScripts.length!==0)failed=true;
       if(run.initialStudioScripts.some(n=>/seo-geo-studio|release-c-studio|modules-studio|memories-studio|beverages-studio|anatomy-studio|studio-real-preview/i.test(n)))failed=true;
+      if(run.mediaPolicy?.hero?.loading==='lazy')failed=true;
+      if(run.mediaPolicy?.below?.some(x=>x.loading!=='lazy'))failed=true;
+      if(run.mediaPolicy?.dish?.some(x=>x.loading!=='lazy'))failed=true;
+      if(!run.mediaPolicy?.fontSwap)failed=true;
     }
     console.log('HARDENING_C_COMPARE='+JSON.stringify(comparisons));
   }
