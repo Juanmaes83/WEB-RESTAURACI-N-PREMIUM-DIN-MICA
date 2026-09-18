@@ -26,7 +26,7 @@
       [data-seo-intelligence] .rc-section>h4{margin:0;font-size:14px}
       [data-seo-intelligence] .rc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
       [data-seo-intelligence] .rc-actions .studio-primary{margin:0}
-      [data-seo-intelligence] .rc-action-note{padding:9px;border:1px dashed rgba(20,20,20,.2)}
+      [data-seo-intelligence] .rc-action-note{padding:9px;border:1px dashed rgba(20,20,20,.2);display:grid;gap:6px}
       [data-seo-intelligence] .rc-row{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid rgba(20,20,20,.08)}
       [data-seo-intelligence] .rc-data-table{display:grid;gap:5px}
       [data-seo-intelligence] details.rc-manual{border:1px solid rgba(20,20,20,.12);padding:10px}
