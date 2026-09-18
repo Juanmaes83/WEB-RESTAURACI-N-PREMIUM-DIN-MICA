@@ -36,7 +36,7 @@ try{
    await edit('modules.location.address.city','Calpe');assert.equal(await page.evaluate(()=>RestaurantStudioConfig.get('seo.business.publicDataConfirmed')),false);
    await page.locator('[data-seo-mode="description"]').click();await edit('seo.pages.home.seo.description.value','<img src=x onerror=alert(1)> Texto propio.');
    assert.equal(await page.locator('.seo-serp img').count(),0,'untrusted text cannot create HTML');
-   const json=await page.locator('[data-seo-schema]').textContent();assert.equal(JSON.parse(json)['@type'],'Restaurant');assert.equal(JSON.parse(json).aggregateRating,undefined);
+   const json=await page.locator('[data-seo-schema]').textContent(),schema=JSON.parse(json);assert.equal(schema['@type'],undefined);assert.ok(schema['@graph'].some(x=>x['@type']==='Restaurant'));assert.equal(schema['@graph'].find(x=>x['@type']==='Restaurant')?.aggregateRating,undefined);
    await page.evaluate(()=>RestaurantStudioConfig.flush());
    await page.waitForFunction(async expected=>(await RestaurantStore.loadProject())?.config?.seo?.pages?.home?.seo?.description?.value===expected,'<img src=x onerror=alert(1)> Texto propio.');
    assert.equal(await page.evaluate(async()=>(await RestaurantStore.loadProject()).config.seo.pages.home.seo.description.value),'<img src=x onerror=alert(1)> Texto propio.');
