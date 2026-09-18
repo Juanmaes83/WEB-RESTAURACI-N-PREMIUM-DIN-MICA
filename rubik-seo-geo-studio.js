@@ -119,7 +119,7 @@
       const assets=new Set(mediaIssues.map(x=>String(x.id).split('.')[1])),types=new Map();
       for(const x of mediaIssues){const type=String(x.id).split('.').slice(2).join('.')||'other',entry=types.get(type)||{message:x.message,refs:[]};entry.refs.push(String(x.id).split('.')[1]);types.set(type,entry);}
       const li=el('li','seo-audit-group');li.dataset.severity=mediaIssues.some(x=>x.severity==='ERROR')?'ERROR':'WARNING';
-      const details=el('details','seo-audit-details'),summary=el('summary','',`Media SEO · ${mediaIssues.length} avisos · ${assets.size} assets · ${types.size} tipos`);details.append(summary);
+      const details=el('details','seo-audit-details'),summary=el('summary','',`Assets · ${mediaIssues.length} avisos · ${assets.size} elementos · ${types.size} tipos`);details.append(summary);
       for(const [type,entry] of types){const row=el('div','seo-audit-type');row.append(el('strong','',type),el('span','',entry.message),el('small','seo-help',`Assets: ${[...new Set(entry.refs)].join(', ')}`));details.append(row);}
       details.append(button('Abrir Media SEO',()=>openSeoSection('Media SEO'),'studio-secondary seo-issue-action'));li.append(el('strong','',li.dataset.severity),details);list.append(li);
     }
