@@ -199,6 +199,19 @@
     get:path=>pathGet(config,path),
     set(path,value){mutate(()=>pathSet(config,path,value))},
     patch(entries,{immediate=false}={}){mutate(()=>{for(const [path,value] of Object.entries(entries||{}))pathSet(config,path,value)},{immediate})},
+    /* Preview/import hydration contract: replace the whole Project State in memory,
+       reconcile derived state once and render once. This prevents transient mixed
+       snapshots (brand from N+1 with SEO from N) without creating a second store. */
+    hydrateSnapshot(next,{persist=false}={}){
+      config=merge(clone(RestaurantDefaults),clone(next||{}));
+      if(window.RubikSEOGeoIntelligence?.defaults){
+        const d=window.RubikSEOGeoIntelligence.defaults();
+        config.seo=merge(d,config.seo||{});
+      }
+      applyAll();
+      if(persist)scheduleSave();
+      return clone(config);
+    },
     flush:()=>saveNow(saveRevision),
     snapshot:()=>clone(config)
   };
