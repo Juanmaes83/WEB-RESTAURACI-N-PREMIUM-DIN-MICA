@@ -37,7 +37,9 @@
 .seo-page-check{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:8px}
 .seo-page-check>span:last-child{min-width:0;overflow-wrap:anywhere}
 .seo-media-issue-summary{display:block;padding:8px 0}
-.seo-checks .seo-issue-action{justify-self:start;width:auto;margin-top:4px}
+.seo-issue-body{display:grid;gap:8px;min-width:0}
+.seo-issue-body>span{min-width:0;overflow-wrap:anywhere}
+.seo-checks .seo-issue-action{justify-self:start;width:auto;max-width:100%;margin-top:4px;white-space:normal;word-break:normal;overflow-wrap:normal}
 .seo-audit-group{align-items:start}
 .seo-audit-details{min-width:0}
 .seo-audit-details>summary{cursor:pointer;font-weight:600;padding:2px 0 8px}
