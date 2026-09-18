@@ -6,8 +6,11 @@
 - **Release B — Content & Media:** Media SEO + Page Registry + Blog.
 - **Release C — Intelligence & GEO:** OpenSEO + Search Console + DataForSEO + GEO/AI Search.
 - **Release D — Multi-vertical:** extracción del Core + adapters Rubik.
+- **Release E — GEO Authority, Citations & Indexation:** FUTURO · NO DESARROLLADO · REQUIERE INVESTIGACIÓN; se ejecutará después de Hardening C.
 
-El roadmap técnico histórico inferior se conserva sólo como trazabilidad; estas cuatro Releases son el plan operativo vigente.
+Documento de Release E: [SEO-GEO-RELEASE-E-AUTHORITY-CITATIONS-INDEXATION.md](SEO-GEO-RELEASE-E-AUTHORITY-CITATIONS-INDEXATION.md).
+
+El roadmap técnico histórico inferior se conserva sólo como trazabilidad. Releases A-D están implementadas; Release E queda planificada pero no desarrollada.
 
 
 ## Production Hardening posterior a Release D
