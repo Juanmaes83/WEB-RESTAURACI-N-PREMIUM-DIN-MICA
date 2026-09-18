@@ -20,6 +20,7 @@ function fixture(){
   c.seo.site.baseUrl='https://restaurant.example.test/';
   c.seo.business.category='Restaurante mediterráneo';
   c.seo.business.cuisine=['Mediterránea'];
+  c.modules=c.modules||{};
   c.modules.location=c.modules.location||{};
   c.modules.location.enabled=true;
   c.modules.location.address={...(c.modules.location.address||{}),street:'Muelle 8',city:'Alicante',region:'Alicante',country:'ES'};
