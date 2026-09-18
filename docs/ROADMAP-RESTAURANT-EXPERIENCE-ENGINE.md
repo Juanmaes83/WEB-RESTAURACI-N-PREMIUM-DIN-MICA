@@ -173,10 +173,10 @@ Contrato canónico: `docs/SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md`.
 Se ejecutará secuencialmente:
 
 ```text
-A — BASE TÉCNICA INDEXABLE
-→ human review + merge
-B — SEO EXPLÍCITO POR PÁGINA
-→ human review + merge
+A — BASE TÉCNICA INDEXABLE ✅ PR #53
+→ human review + merge completado
+B — SEO EXPLÍCITO POR PÁGINA — EN IMPLEMENTACIÓN / REVISIÓN
+→ human review + merge pendiente
 C — MOBILE + PERFORMANCE BASELINE
 → human review + merge
 ```
