@@ -85,4 +85,35 @@ fs.mkdirSync('output/playwright/hardening-c',{recursive:true});
 fs.writeFileSync(`output/playwright/hardening-c/${phase}.json`,JSON.stringify(report,null,2));
 if(baselineMode)fs.writeFileSync('output/playwright/hardening-c/baseline-candidate.json',JSON.stringify(report,null,2));
 console.log('HARDENING_C_METRICS='+JSON.stringify(report));
-if(report.runs.some(r=>r.pageErrors.length||r.failed.length))process.exitCode=1;
+let failed=false;
+if(report.runs.some(r=>r.pageErrors.length||r.failed.length))failed=true;
+if(!baselineMode){
+  const baselinePath='docs/hardening-c-baseline-2026-09-18.json';
+  if(fs.existsSync(baselinePath)){
+    const baseline=JSON.parse(fs.readFileSync(baselinePath,'utf8'));
+    const comparisons=[];
+    for(const run of report.runs){
+      const before=baseline.runs.find(x=>x.engine===run.engine&&x.width===run.width&&x.height===run.height);
+      if(!before)continue;
+      const row={
+        engine:run.engine,width:run.width,height:run.height,
+        before:{requests:before.requests,js:before.jsRequests,images:before.imageRequests,bytes:before.transferBytes},
+        after:{requests:run.requests,js:run.buckets.js.count,images:run.buckets.image.count,bytes:run.transferBytes},
+        deltas:{
+          requests:run.requests-before.requests,
+          js:run.buckets.js.count-before.jsRequests,
+          images:run.buckets.image.count-before.imageRequests,
+          bytes:run.transferBytes-before.transferBytes
+        }
+      };
+      comparisons.push(row);
+      if(run.requests>before.requests-20)failed=true;
+      if(run.buckets.js.count>before.jsRequests-15)failed=true;
+      if(run.buckets.image.count>before.imageRequests-8)failed=true;
+      if(run.initialOptionalModuleScripts.length!==0)failed=true;
+      if(run.initialStudioScripts.some(n=>/seo-geo-studio|release-c-studio|modules-studio|memories-studio|beverages-studio|anatomy-studio|studio-real-preview/i.test(n)))failed=true;
+    }
+    console.log('HARDENING_C_COMPARE='+JSON.stringify(comparisons));
+  }
+}
+if(failed)process.exitCode=1;
