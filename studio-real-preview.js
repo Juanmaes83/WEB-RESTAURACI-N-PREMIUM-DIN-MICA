@@ -137,7 +137,11 @@
       const api=window.RestaurantStudioConfig;
       if(!api?.set||!api?.snapshot){queued=snapshot;return false}
       const current=api.snapshot();
-      Object.entries(snapshot||{}).forEach(([key,value])=>{
+      /* Apply derived SEO state before canonical source fields. AUTO SEO must converge
+         from the final brand/content/location snapshot; CUSTOM fields survive because
+         the Core preserves their mode during each source-field reconciliation. */
+      const entries=Object.entries(snapshot||{}).sort(([a],[b])=>a==='seo'?-1:b==='seo'?1:0);
+      entries.forEach(([key,value])=>{
         if(!same(current?.[key],value))api.set(key,value);
       });
       syncMotionRuntime();
