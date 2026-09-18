@@ -185,6 +185,33 @@ Objetivo: que el Core no sólo calcule metadata/schema correctos, sino que la we
 
 El bloque de restricciones visuales queda descartado como requisito del Core. El despliegue masivo en otros productos Rubik queda detrás de este Production Hardening.
 
+### Release E — GEO Authority, Citations & Indexation
+
+**ESTADO: NO DESARROLLADO · REQUIERE INVESTIGACIÓN · EJECUTAR DESPUÉS DE HARDENING C.**
+
+Documento canónico: `docs/SEO-GEO-RELEASE-E-AUTHORITY-CITATIONS-INDEXATION.md`.
+
+Capacidades previstas:
+
+1. **Indexation & Discovery** — Google Search Console + Bing Webmaster/IndexNow + OAI-SearchBot/crawlers.
+2. **Entity Presence Graph** — perfiles, mapas, directorios y presencia externa por vertical.
+3. **Reputation & Mentions** — reseñas, prensa, directorios, foros, Reddit, YouTube/podcasts y otras menciones con provenance.
+4. **AI Citation Monitoring** — consultas objetivo → menciones → citas → fuentes → competidores → evolución.
+
+Regla de ejecución:
+
+```text
+HARDENING C
+→ CI + VERCEL + HUMAN REVIEW + MERGE
+→ RELEASE E RESEARCH
+→ RELEASE E CONTRACT / DESIGN
+→ RELEASE E IMPLEMENTATION
+→ HUMAN REVIEW + MERGE
+→ PROJECT MODEL FINAL / FREEZE
+```
+
+Release E no debe iniciarse antes de cerrar Hardening C. No se permite convertir heurísticas o ausencia de datos en indexación/citación/autoridad demostrada.
+
 ---
 
 ## 2. CAPA VISUAL PRE-FREEZE — CERRADA
@@ -231,7 +258,7 @@ Cuando las tres estén cerradas, la capa de producto visual se considera congela
 
 ## 3. FASE 4 — PROJECT MODEL FINAL / FREEZE
 
-**ESTADO: DESPUÉS DE PRODUCTION HARDENING SEO/GEO A+B+C.**
+**ESTADO: DESPUÉS DE PRODUCTION HARDENING A+B+C Y RELEASE E.**
 
 Objetivo: dejar de evolucionar el shape del proyecto de forma informal antes de introducir persistencia cloud.
 
@@ -449,17 +476,19 @@ Si requiere tocar HTML/JS/CSS, copiar el repo, cambiar ramas o usar LABs, V1 no 
         ↓
 4. SEO/GEO Production Hardening C — Mobile + Performance baseline ← ACTIVO · PR #55
         ↓ human review + merge
-5. Project Model Final / schemaVersion + migrations
+5. Release E — GEO Authority, Citations & Indexation ← NO DESARROLLADO / RESEARCH REQUIRED
+        ↓ research → contract → implementation → human review + merge
+6. Project Model Final / schemaVersion + migrations
         ↓
-6. Platform Layer: Auth + Projects + Cloud State + Cloud Media
+7. Platform Layer: Auth + Projects + Cloud State + Cloud Media
         ↓
-7. Preview / Publish comercial
+8. Preview / Publish comercial
         ↓
-8. C2 Performance adicional sólo si las métricas demuestran necesidad
+9. C2 Performance adicional sólo si las métricas demuestran necesidad
         ↓
-9. Product Proof V1
+10. Product Proof V1
         ↓
-10. Mobile Studio Completion post-V1
+11. Mobile Studio Completion post-V1
 ```
 
 No abrir nuevos motores visuales antes de cerrar Production Hardening + Project Model salvo decisión explícita del propietario.
