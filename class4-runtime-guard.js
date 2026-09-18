@@ -74,7 +74,7 @@
   const chain=async list=>{for(const src of list)await script(src)};
   const cfg=path=>window.RestaurantStudioConfig?.get?.(path);
   const review=new URLSearchParams(location.search).get('review')||'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -103,6 +103,7 @@
     if(cfg('scrollTraveler.enabled')===true)loadTraveler();
     if(cfg('modules.memories.enabled')===true)loadMemories();
     if(cfg('anatomy.enabled')===true)loadAnatomy();
+    if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
   const loadMemories=()=>memoriesPromise??=(async()=>{
@@ -121,8 +122,17 @@
 
   const loadMotionLibrary=()=>script('class19-motion-library.js','motionLibraryRuntime');
 
+  const loadOptionalModules=()=>modulesPromise??=chain([
+    'class16-location-maps.js','class17-social-reputation.js','class18-whatsapp-contact.js','class20-modules-studio.js'
+  ]).catch(e=>{modulesPromise=null;console.error('[progressive] optional modules',e)});
+
+  const loadSEOStudio=()=>seoStudioPromise??=chain([
+    'rubik-seo-geo-media.js','rubik-seo-geo-release-b.js','rubik-seo-geo-intelligence.js',
+    'rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js'
+  ]).catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
+
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy()]);
+    await Promise.all([loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -130,7 +140,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||''));
