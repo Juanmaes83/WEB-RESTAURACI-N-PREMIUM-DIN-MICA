@@ -9,6 +9,29 @@
 
 El roadmap técnico histórico inferior se conserva sólo como trazabilidad; estas cuatro Releases son el plan operativo vigente.
 
+
+## Production Hardening posterior a Release D
+
+Tras cerrar Releases A-D, el siguiente contrato obligatorio antes de desplegar masivamente el Core en otros productos Rubik es:
+
+    A — BASE TÉCNICA INDEXABLE
+    → B — SEO EXPLÍCITO POR PÁGINA
+    → C — MOBILE + PERFORMANCE BASELINE
+
+Documento canónico: [SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md](SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md).
+
+Principios añadidos:
+
+- el Publisher debe materializar rutas públicas con HTML inicial completo;
+- SEO crítico + contenido principal no pueden depender exclusivamente de JavaScript posterior;
+- HTTP real forma parte del contrato: 200 / 301 / 308 / 404 según corresponda;
+- cada URL publicable debe superar gates explícitos de metadata, H1/headings, canonical, schema e internal linking;
+- Media SEO debe incorporar dimensiones y estrategia de carga suficientes para evitar deuda de rendimiento;
+- mobile/performance se miden con baseline before/after y no se tratan sólo como polish final;
+- el bloque de restricciones visuales no forma parte del Core: la dirección visual pertenece a cada producto.
+
+La ejecución es secuencial. Cada bloque exige estrategia aprobada → implementación en branch/PR → CI → Vercel → revisión humana → aprobación explícita → merge antes de abrir el siguiente.
+
 ### España-first (Release A)
 
 Release A soporta únicamente `es`/`es-ES` (`supportedLanguages: ['es']`). Studio no ofrece selector English ni genera hreflang bilingüe. Queda registrado **TECH DEBT · MULTILINGUAL SEO**: traducciones reales, metadata por locale, Page Registry localizado, hreflang y canonical AUTO/CUSTOM por idioma.
