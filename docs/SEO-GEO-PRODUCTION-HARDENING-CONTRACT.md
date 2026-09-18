@@ -326,6 +326,8 @@ Reglas:
             ↓ human review + merge
     PRODUCTION HARDENING C — MOBILE + PERFORMANCE BASELINE · PR #55 ACTIVO
             ↓ human review + merge
+    RELEASE E — GEO AUTHORITY, CITATIONS & INDEXATION
+            ↓ research → contract → implementation → human review + merge
     PROJECT MODEL FINAL / FREEZE
             ↓
     PLATFORM / CROSS-COMPUTER
