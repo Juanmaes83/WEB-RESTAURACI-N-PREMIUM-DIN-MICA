@@ -114,7 +114,7 @@
     const combined=[...result.checks,...(b()?.audit(c,mediaRecords)||[])],issueMap=new Map();for(const x of combined){const key=x.id||`${x.severity}:${x.message}`;if(!issueMap.has(key))issueMap.set(key,x);}const issues=[...issueMap.values()],counts=issues.reduce((a,x)=>(a[x.severity]=(a[x.severity]||0)+1,a),{});panel.querySelector('[data-seo-overview]').textContent=`${counts.PASS||0} PASS · ${counts.BLOCKER||0} BLOCKER · ${counts.ERROR||0} ERROR · ${counts.WARNING||0} WARNING.`;
     const list=panel.querySelector('[data-seo-checks]');list.replaceChildren();
     const mediaIssues=issues.filter(x=>String(x.id||'').startsWith('media.')),otherIssues=issues.filter(x=>!String(x.id||'').startsWith('media.'));
-    for(const x of otherIssues){const li=el('li');li.dataset.severity=x.severity;const copy=el('span','',x.message||x.id);li.append(el('strong','',x.severity),copy);const action=issueAction(x);if(action)li.append(button(action[0],action[1],'studio-secondary seo-issue-action'));list.append(li);}
+    for(const x of otherIssues){const li=el('li');li.dataset.severity=x.severity;const body=el('div','seo-issue-body'),copy=el('span','',x.message||x.id);body.append(copy);const action=issueAction(x);if(action)body.append(button(action[0],action[1],'studio-secondary seo-issue-action'));li.append(el('strong','',x.severity),body);list.append(li);}
     if(mediaIssues.length){
       const assets=new Set(mediaIssues.map(x=>String(x.id).split('.')[1])),types=new Map();
       for(const x of mediaIssues){const type=String(x.id).split('.').slice(2).join('.')||'other',entry=types.get(type)||{message:x.message,refs:[]};entry.refs.push(String(x.id).split('.')[1]);types.set(type,entry);}
