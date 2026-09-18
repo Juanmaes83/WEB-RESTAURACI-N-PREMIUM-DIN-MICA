@@ -152,15 +152,20 @@ function materializeSite({state,template,outputDir,environment='preview',baseUrl
   }
 
   const home=materializePremiumHome(template,normalized,environment);
-  writeFile(routeFile(outputDir,'/'),home.html);
-
   const working={...normalized,seo:home.published.seo};
   const registry=releaseB.registry(working);
-  const materialized=['/'];
+  const homePage=registry.find(page=>page.path==='/');
+  const homeGate=publisher.rawHtmlContract(working,homePage,home.html,environment);
+  if(environment==='production'&&!homeGate.ok)throw new Error('HOME raw HTML contract failed: '+homeGate.blockers.join(','));
+  writeFile(routeFile(outputDir,'/'),home.html);
+
+  const materialized=['/'],contracts={'/':homeGate};
   for(const page of registry){
     if(page.path==='/'||!releaseB.canPublish(working,page)) continue;
-    writeFile(routeFile(outputDir,page.path),publisher.renderPage(working,page,environment));
-    materialized.push(page.path);
+    const html=publisher.renderPage(working,page,environment),gate=publisher.rawHtmlContract(working,page,html,environment);
+    if(environment==='production'&&!gate.ok)throw new Error(page.path+' raw HTML contract failed: '+gate.blockers.join(','));
+    writeFile(routeFile(outputDir,page.path),html);
+    materialized.push(page.path);contracts[page.path]=gate;
   }
 
   const sitemap=home.published.publisher.sitemap||emptySitemap();
@@ -175,7 +180,8 @@ function materializeSite({state,template,outputDir,environment='preview',baseUrl
     routes:materialized,
     redirects:home.published.publisher.redirects,
     indexable:home.published.publisher.indexable,
-    canonical:home.published.publisher.canonical
+    canonical:home.published.publisher.canonical,
+    contracts
   };
   writeFile(path.join(outputDir,'seo-geo-routes.json'),JSON.stringify(manifest,null,2)+'\n');
 
