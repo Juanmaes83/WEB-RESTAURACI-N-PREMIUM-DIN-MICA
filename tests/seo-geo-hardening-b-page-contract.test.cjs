@@ -163,3 +163,23 @@ test('Hardening B exposes atomic preview hydration instead of sequential root wr
   assert.match(app,/hydrateSnapshot\(next/);
   assert.match(preview,/api\.hydrateSnapshot\(snapshot,\{persist:false\}\)/);
 });
+
+test('Hardening B final QA removes legacy Asset annotations and protects audit action layout',()=>{
+  const studio=fs.readFileSync(path.join(ROOT,'rubik-seo-geo-studio.js'),'utf8');
+  const releaseC=fs.readFileSync(path.join(ROOT,'rubik-seo-geo-release-c-studio.js'),'utf8');
+  const styles=fs.readFileSync(path.join(ROOT,'styles-seo-geo.css'),'utf8');
+  assert.match(studio,/seo-issue-body/);
+  assert.doesNotMatch(releaseC,/Asset:\s*\$\{ref\}/);
+  assert.doesNotMatch(releaseC,/annotateMediaAudit/);
+  assert.match(styles,/\.seo-issue-body/);
+  assert.match(styles,/word-break:normal/);
+});
+
+test('Hardening B captures media dimensions automatically at upload and hydrates legacy assets',()=>{
+  const store=fs.readFileSync(path.join(ROOT,'class4-store.js'),'utf8');
+  const studio=fs.readFileSync(path.join(ROOT,'rubik-seo-geo-studio.js'),'utf8');
+  assert.match(store,/imageDimensions\(file\)/);
+  assert.match(store,/width:meta\.width\|\|measured\.width/);
+  assert.match(studio,/hydrateMissingDimensions/);
+  assert.match(studio,/seo\.media\.\$\{ref\}\.width/);
+});
