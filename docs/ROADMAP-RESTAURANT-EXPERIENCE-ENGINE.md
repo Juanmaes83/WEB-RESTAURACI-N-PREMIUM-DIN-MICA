@@ -166,19 +166,38 @@ Deuda posterior explícita, no blocker del merge D:
 - credenciales/proveedores reales donde corresponda;
 - despliegue del Core en otros repos Rubik mediante adapters, no clonando la web restaurante.
 
+### Production Hardening SEO/GEO — SIGUIENTE BLOQUE
+
+Contrato canónico: `docs/SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md`.
+
+Se ejecutará secuencialmente:
+
+```text
+A — BASE TÉCNICA INDEXABLE
+→ human review + merge
+B — SEO EXPLÍCITO POR PÁGINA
+→ human review + merge
+C — MOBILE + PERFORMANCE BASELINE
+→ human review + merge
+```
+
+Objetivo: que el Core no sólo calcule metadata/schema correctos, sino que la web publicada entregue HTML inicial completo, HTTP correcto, contrato SEO por URL y rendimiento móvil medible.
+
+El bloque de restricciones visuales queda descartado como requisito del Core. El despliegue masivo en otros productos Rubik queda detrás de este Production Hardening.
+
 ---
 
-## 2. ÚNICO REMATE FUNCIONAL ANTES DE CONGELAR EL PROJECT MODEL
+## 2. CAPA VISUAL PRE-FREEZE — CERRADA
 
 ### Fase 3.5 — Deep Studio Companions para Experiences
 
-**ESTADO: SIGUIENTE BLOQUE ACTIVO.**
+**ESTADO: CERRADO + MERGED — PR #52.**
 
-Kinetic ya establece el patrón `Abrir + Personalizar` mediante un companion Studio. Falta aplicar ese patrón a las tres Experiences históricas sin reescribir sus runtimes:
+Kinetic estableció el patrón `Abrir + Personalizar` y ya se aplicó a las tres Experiences históricas sin reescribir sus runtimes:
 
-- [ ] Circular Dish Rotator → `Abrir | Personalizar`;
-- [ ] Dish Stage → `Abrir | Personalizar`;
-- [ ] Cinematic Product Rail → `Abrir | Personalizar`.
+- [x] Circular Dish Rotator → `Abrir | Personalizar`;
+- [x] Dish Stage → `Abrir | Personalizar`;
+- [x] Cinematic Product Rail → `Abrir | Personalizar`.
 
 Contrato:
 
@@ -212,7 +231,7 @@ Cuando las tres estén cerradas, la capa de producto visual se considera congela
 
 ## 3. FASE 4 — PROJECT MODEL FINAL / FREEZE
 
-**ESTADO: DESPUÉS DE LOS 3 COMPANIONS.**
+**ESTADO: DESPUÉS DE PRODUCTION HARDENING SEO/GEO A+B+C.**
 
 Objetivo: dejar de evolucionar el shape del proyecto de forma informal antes de introducir persistencia cloud.
 
@@ -422,22 +441,28 @@ Si requiere tocar HTML/JS/CSS, copiar el repo, cambiar ramas o usar LABs, V1 no 
 ```text
 0. Roadmap reconciliado con realidad
         ↓
-1. Deep Studio Companions x3
+1. Deep Studio Companions x3 ✅
         ↓
-2. Project Model Final / schemaVersion + migrations
+2. SEO/GEO Production Hardening A — Base técnica indexable
+        ↓ human review + merge
+3. SEO/GEO Production Hardening B — SEO explícito por página
+        ↓ human review + merge
+4. SEO/GEO Production Hardening C — Mobile + Performance baseline
+        ↓ human review + merge
+5. Project Model Final / schemaVersion + migrations
         ↓
-3. Platform Layer: Auth + Projects + Cloud State + Cloud Media
+6. Platform Layer: Auth + Projects + Cloud State + Cloud Media
         ↓
-4. Preview / Publish
+7. Preview / Publish comercial
         ↓
-5. C2 Performance + Hardening
+8. C2 Performance adicional sólo si las métricas demuestran necesidad
         ↓
-6. Product Proof V1
+9. Product Proof V1
         ↓
-7. Mobile Studio Completion post-V1
+10. Mobile Studio Completion post-V1
 ```
 
-No abrir nuevos motores visuales antes de cerrar Companions + Project Model salvo decisión explícita del propietario.
+No abrir nuevos motores visuales antes de cerrar Production Hardening + Project Model salvo decisión explícita del propietario.
 
 ---
 
