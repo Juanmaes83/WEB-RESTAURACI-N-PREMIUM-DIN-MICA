@@ -346,21 +346,6 @@
     }
   }
 
-  async function annotateMediaAudit(c){
-    const list=$('[data-seo-checks]');const media=window.RubikSEOGeoMedia,store=window.RestaurantStore;
-    if(!list||!media?.audit||!store?.listMedia)return;
-    try{
-      const records=await store.listMedia(),issues=media.audit(c,records),queues=new Map();
-      for(const issue of issues){
-        const key=`${issue.severity}|${issue.message}`,ref=String(issue.id||'').split('.')[1]||'asset',q=queues.get(key)||[];q.push(ref);queues.set(key,q);
-      }
-      for(const li of $$('li',list)){
-        const severity=li.querySelector('strong')?.textContent||'',message=li.querySelector('span')?.textContent||'',q=queues.get(`${severity}|${message}`);
-        if(!q?.length)continue;
-        const ref=q.shift();const tag=help(`Asset: ${ref}`,'rc-audit-ref');li.append(tag);
-      }
-    }catch{}
-  }
 
   function render(){
     const panel=$('.studio-panel[data-panel="seo-geo"]'),host=panel?.querySelector('[data-seo-intelligence]'),a=api(),i=intelligence();
@@ -378,7 +363,6 @@
     renderCrawlerAudit(host,c);
     renderGeo(host,c);
     renderInsights(host,c);
-    queueMicrotask(()=>annotateMediaAudit(snapshot()));
   }
 
   function ensure(){queueMicrotask(render);}
