@@ -13,7 +13,7 @@ try{
   await page.goto(review,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.RubikSEOGeoAdapters?.list?.().length>=7);
   await page.waitForFunction(()=>window.RestaurantSEOGeoStudio,{timeout:30000});
-  await page.locator('.studio-open').click();
+  await page.locator('.topbar .studio-open').click();
   await page.locator('.studio-nav [data-panel="seo-geo"]').click();
   await page.waitForSelector('.seo-release-d:visible',{timeout:20000});
 
