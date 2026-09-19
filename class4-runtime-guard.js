@@ -174,6 +174,10 @@
     if(review==='beverages')await loadMotionLibrary();
     if(review==='chromatic-wipe')await loadMode('chromatic-ingredient-wipe');
     if(review==='seo-geo'||review==='seo-geo-d'||review==='seo-intelligence')await loadSEOStudio();
+    if(review==='anatomy'){
+      await loadMotionLibrary();
+      await loadMode('half-orbit');
+    }
     if(review==='half-orbit'){
       await loadMotionLibrary();
       await loadMode('half-orbit');
