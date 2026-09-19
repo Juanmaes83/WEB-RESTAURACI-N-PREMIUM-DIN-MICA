@@ -102,10 +102,11 @@
   })().catch(e=>{studioCorePromise=null;console.error('[progressive] Studio core',e);throw e});
   const loadMode=async mode=>{
     await modeLoaders[mode]?.();
-    /* Loading a capability is not readiness: let the newly loaded runtime
-       reconcile the already-published mode before callers observe state(). */
-    if(mode==='half-orbit'&&root.dataset.orbitalMotion===mode){
-      await window.RestaurantHalfOrbit?.activate?.();
+    /* A capability may arrive after the original motion event. Replay the
+       current mode once so the newly inserted runtime can mount from state. */
+    if(root.dataset.orbitalMotion===mode){
+      window.dispatchEvent(new CustomEvent('restaurant:motion-change',{detail:{orbital:mode,progressiveReplay:true}}));
+      if(mode==='half-orbit')await window.RestaurantHalfOrbit?.activate?.();
     }
   };
 
@@ -161,7 +162,7 @@
     script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
-  window.addEventListener('restaurant:motion-change',e=>loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||''));
+  window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});
   document.addEventListener('restaurant:config-applied',maybeConfig);
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioCapabilities()},true);
 
@@ -172,7 +173,9 @@
     if(review==='anatomy')await loadAnatomy();
     if(review==='beverages')await loadMotionLibrary();
     if(review==='chromatic-wipe')await loadMode('chromatic-ingredient-wipe');
+    if(review==='seo-geo'||review==='seo-geo-d'||review==='seo-intelligence')await loadSEOStudio();
     if(review==='half-orbit'){
+      await loadMotionLibrary();
       await loadMode('half-orbit');
       /* Review routes select their capability explicitly after its script exists. */
       const select=document.querySelector('#motion-orbital-style');
