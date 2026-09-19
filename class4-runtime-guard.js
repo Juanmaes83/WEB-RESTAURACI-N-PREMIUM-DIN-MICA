@@ -75,6 +75,10 @@
   const notifyConfigApplied=()=>document.dispatchEvent(new CustomEvent('restaurant:config-applied'));
   const cfg=path=>window.RestaurantStudioConfig?.get?.(path);
   const review=new URLSearchParams(location.search).get('review')||'';
+  /* Review URLs are explicit presentation contracts. They must win over any
+     persisted project mode, otherwise deferred boot can briefly activate the
+     capability and then restore the saved default (usually elegant). */
+  const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
   let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
@@ -124,7 +128,7 @@
 
   const loadTraveler=()=>script('class14-scroll-traveler.js','scrollTravelerRuntime').catch(e=>console.error('[progressive] traveler',e));
   const maybeConfig=()=>{
-    const mode=cfg('motion.orbitalStyle')||root.dataset.orbitalMotion||'elegant';
+    const mode=reviewMode||cfg('motion.orbitalStyle')||root.dataset.orbitalMotion||'elegant';
     loadMode(mode);
     if(cfg('scrollTraveler.enabled')===true)loadTraveler();
     if(cfg('modules.memories.enabled')===true)loadMemories();
@@ -178,6 +182,23 @@
   document.addEventListener('restaurant:config-applied',maybeConfig);
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioCapabilities()},true);
 
+  const setReviewMode=async(mode,runtimeName)=>{
+    const select=document.querySelector('#motion-orbital-style');
+    for(let attempt=0;attempt<20;attempt++){
+      root.dataset.orbitalMotion=mode;
+      if(select)select.value=mode;
+      /* Persist only through the existing Studio publisher when available; the
+         review override above still prevents saved config from winning back. */
+      window.RestaurantMotionStudio?.publish?.();
+      await loadMode(mode);
+      await window[runtimeName]?.activate?.();
+      const state=window[runtimeName]?.state?.();
+      if(root.dataset.orbitalMotion===mode&&(!state||state.ready===true||state.mode===mode))return state;
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    return window[runtimeName]?.state?.()||null;
+  };
+
   const start=async()=>{
     ensureProgressiveOptions();
     if(new URLSearchParams(location.search).get('studioPreview')==='1'){
@@ -189,20 +210,8 @@
     if(review==='anatomy')await loadAnatomy();
     if(review==='beverages')await loadMotionLibrary();
     if(review==='chromatic-wipe'){
-      root.dataset.orbitalMotion='chromatic-ingredient-wipe';
       await loadMotionLibrary();
-      await loadMode('chromatic-ingredient-wipe');
-      const select=document.querySelector('#motion-orbital-style');
-      for(let attempt=0;attempt<8;attempt++){
-        root.dataset.orbitalMotion='chromatic-ingredient-wipe';
-        if(select){
-          select.value='chromatic-ingredient-wipe';
-          window.RestaurantMotionStudio?.publish?.();
-        }
-        await window.RestaurantChromaticWipe?.activate?.();
-        if(root.dataset.orbitalMotion==='chromatic-ingredient-wipe'&&window.RestaurantChromaticWipe?.state?.().ready)break;
-        await new Promise(resolve=>setTimeout(resolve,50));
-      }
+      await setReviewMode('chromatic-ingredient-wipe','RestaurantChromaticWipe');
     }
     if(review==='seo-geo'||review==='seo-geo-d'||review==='seo-intelligence')await loadSEOStudio();
     if(review==='anatomy'){
@@ -211,20 +220,7 @@
     }
     if(review==='half-orbit'){
       await loadMotionLibrary();
-      root.dataset.orbitalMotion='half-orbit';
-      await loadMode('half-orbit');
-      /* Review routes select their capability explicitly after its script exists. */
-      const select=document.querySelector('#motion-orbital-style');
-      for(let attempt=0;attempt<8;attempt++){
-        root.dataset.orbitalMotion='half-orbit';
-        if(select){
-          select.value='half-orbit';
-          window.RestaurantMotionStudio?.publish?.();
-        }
-        await window.RestaurantHalfOrbit?.activate?.();
-        if(root.dataset.orbitalMotion==='half-orbit'&&window.RestaurantHalfOrbit?.state?.().ready)break;
-        await new Promise(resolve=>setTimeout(resolve,50));
-      }
+      await setReviewMode('half-orbit','RestaurantHalfOrbit');
     }
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,60),{once:true});
