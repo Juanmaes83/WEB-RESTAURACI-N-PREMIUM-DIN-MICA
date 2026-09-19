@@ -94,7 +94,15 @@
     'cinematic-rail-product':()=>loadNative()
   };
   const loadNative=async()=>{style('styles-native-product-engines.css','native-product-engines-styles');await script('native-product-engines.js','nativeProductEnginesRuntime')};
-  const loadMode=mode=>modeLoaders[mode]?.().catch?.(e=>console.error('[progressive] motion',mode,e));
+  let studioCorePromise=null;
+  const loadStudioCore=()=>studioCorePromise??=(async()=>{
+    await script('class5-studio-motion.js','studioMotionRuntime');
+    await script('studio-real-preview.js','studioRealPreviewRuntime');
+  })().catch(e=>{studioCorePromise=null;console.error('[progressive] Studio core',e);throw e});
+  const loadMode=async mode=>{
+    await loadStudioCore();
+    return modeLoaders[mode]?.();
+  };
 
   const loadTraveler=()=>script('class14-scroll-traveler.js','scrollTravelerRuntime').catch(e=>console.error('[progressive] traveler',e));
   const maybeConfig=()=>{
@@ -114,22 +122,27 @@
   })().catch(e=>{root.dataset.class23Memories='error';console.error('[progressive] memories',e)});
 
   const loadAnatomy=()=>anatomyPromise??=(async()=>{
+    await loadStudioCore();
     await loadSharedMedia();
     await script('class26-anatomy-loader.js','anatomyLoaderRuntime');
   })().catch(e=>{root.dataset.class26Anatomy='error';console.error('[progressive] anatomy',e)});
 
   const loadExperienceShell=()=>window.parent===window?script('class22-experience-shell.js','experienceShellRuntime'):Promise.resolve();
 
-  const loadMotionLibrary=()=>script('class19-motion-library.js','motionLibraryRuntime');
+  const loadMotionLibrary=()=>loadStudioCore().then(()=>script('class19-motion-library.js','motionLibraryRuntime'));
 
   const loadOptionalModules=()=>modulesPromise??=chain([
     'class16-location-maps.js','class17-social-reputation.js','class18-whatsapp-contact.js','class20-modules-studio.js'
   ]).catch(e=>{modulesPromise=null;console.error('[progressive] optional modules',e)});
 
-  const loadSEOStudio=()=>seoStudioPromise??=chain([
-    'rubik-seo-geo-media.js','rubik-seo-geo-release-b.js','rubik-seo-geo-intelligence.js',
-    'rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js'
-  ]).catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
+  const loadSEOStudio=()=>seoStudioPromise??=(async()=>{
+    document.dispatchEvent(new CustomEvent('rubik:seo-geo-request'));
+    await script('rubik-seo-geo-adapters.js','seoAdaptersRuntime');
+    await chain([
+      'rubik-seo-geo-media.js','rubik-seo-geo-release-b.js','rubik-seo-geo-intelligence.js',
+      'rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js'
+    ]);
+  })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
     await Promise.all([loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOptionalModules(),loadSEOStudio()]);
@@ -147,14 +160,14 @@
   document.addEventListener('restaurant:config-applied',maybeConfig);
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioCapabilities()},true);
 
-  const start=()=>{
-    loadProductDetail().catch(e=>console.error('[progressive] product detail',e));
+  const start=async()=>{
+    await loadProductDetail().catch(e=>console.error('[progressive] product detail',e));
     maybeConfig();
-    if(review==='memories')loadMemories();
-    if(review==='anatomy')loadAnatomy();
-    if(review==='beverages')loadMotionLibrary();
-    if(review==='chromatic-wipe')loadMode('chromatic-ingredient-wipe');
-    if(review==='half-orbit')loadMode('half-orbit');
+    if(review==='memories')await loadMemories();
+    if(review==='anatomy')await loadAnatomy();
+    if(review==='beverages')await loadMotionLibrary();
+    if(review==='chromatic-wipe')await loadMode('chromatic-ingredient-wipe');
+    if(review==='half-orbit')await loadMode('half-orbit');
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,60),{once:true});
   else setTimeout(start,60);
