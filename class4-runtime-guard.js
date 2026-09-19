@@ -100,7 +100,14 @@
     await script('class5-studio-motion.js','studioMotionRuntime');
     await script('studio-real-preview.js','studioRealPreviewRuntime');
   })().catch(e=>{studioCorePromise=null;console.error('[progressive] Studio core',e);throw e});
-  const loadMode=async mode=>modeLoaders[mode]?.();
+  const loadMode=async mode=>{
+    await modeLoaders[mode]?.();
+    /* Loading a capability is not readiness: let the newly loaded runtime
+       reconcile the already-published mode before callers observe state(). */
+    if(mode==='half-orbit'&&root.dataset.orbitalMotion===mode){
+      await window.RestaurantHalfOrbit?.activate?.();
+    }
+  };
 
   const loadTraveler=()=>script('class14-scroll-traveler.js','scrollTravelerRuntime').catch(e=>console.error('[progressive] traveler',e));
   const maybeConfig=()=>{
