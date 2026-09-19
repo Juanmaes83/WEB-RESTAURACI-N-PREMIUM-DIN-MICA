@@ -46,3 +46,31 @@ try{
   assert.equal(estate.home.seo.title.value,'Título humano Release D');
   assert.equal(estate.home.seo.title.mode,'custom');
   assert.equal(await page.locator('[data-seo-d-schema]').textContent(),'RealEstateAgent');
+
+  // Return the restaurant review project to its canonical adapter before persistence evidence.
+  await page.locator('[data-seo-d-adapter]').selectOption('restaurant');
+  await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.adapterId')==='restaurant');
+  await page.waitForFunction(()=>document.querySelector('[data-seo-d-schema]')?.textContent==='Restaurant');
+  await page.evaluate(()=>{
+    const path='seo.pages.home.seo.title',prior=RestaurantStudioConfig.get(path);
+    RestaurantStudioConfig.set(path,{...prior,mode:'auto'});
+  });
+  await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.pages.home.seo.title.value')?.includes('LÚMINA'));
+  const restored=await page.evaluate(()=>RubikSEOGeoCore.preview(RestaurantStudioConfig.snapshot()));
+  assert.equal(restored.adapter.id,'restaurant');
+  assert.equal(restored.schema['@graph'].some(x=>x['@type']==='Restaurant'),true);
+
+  await page.locator('.seo-release-d').scrollIntoViewIfNeeded();
+  await page.screenshot({path:`${out}/desktop.png`,fullPage:false});
+  assert.equal(await page.locator('.seo-panel').evaluate(n=>n.scrollWidth<=n.clientWidth+1),true,'desktop SEO panel has no horizontal overflow');
+
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('.seo-release-d').scrollIntoViewIfNeeded();
+  await page.screenshot({path:`${out}/mobile.png`,fullPage:false});
+  assert.equal(await page.locator('.seo-panel').evaluate(n=>n.scrollWidth<=n.clientWidth+1),true,'mobile SEO panel has no horizontal overflow');
+  assert.deepEqual(errors,[]);
+  console.log('SEO GEO RELEASE D STUDIO PASS: one Studio + multi-vertical review messaging + adapter switch + CUSTOM preservation + Restaurant restore + mobile');
+  await context.close();
+}finally{
+  await browser.close();local?.server.close();
+}
