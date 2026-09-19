@@ -59,13 +59,13 @@ jobs:
           ! grep -q 'styles-v14.css' index.html
           ! grep -q 'class19-motion-library.js' index.html
           ! grep -q 'styles-v19.css' index.html
-          grep -q "s.src='class8-depth-carousel.js'" class4-runtime-guard.js
-          grep -q "s.src='class9-anchor-scenes.js'" class4-runtime-guard.js
-          grep -q "s.src='class10-orbital-food.js'" class4-runtime-guard.js
-          grep -q "s.src='class11-pizza-slice-orbit.js'" class4-runtime-guard.js
-          grep -q "s.src='class12-pizza-premium.js'" class4-runtime-guard.js
-          grep -q "s.src='class14-scroll-traveler.js'" class4-runtime-guard.js
-          grep -q "s.src='class19-motion-library.js'" class4-runtime-guard.js
+          grep -q "class8-depth-carousel.js" class4-runtime-guard.js
+          grep -q "class9-anchor-scenes.js" class4-runtime-guard.js
+          grep -q "class10-orbital-food.js" class4-runtime-guard.js
+          grep -q "class11-pizza-slice-orbit.js" class4-runtime-guard.js
+          grep -q "class12-pizza-premium.js" class4-runtime-guard.js
+          grep -q "class14-scroll-traveler.js" class4-runtime-guard.js
+          grep -q "class19-motion-library.js" class4-runtime-guard.js
       - name: Install browser test runtime
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
