@@ -180,6 +180,9 @@
 
   const start=async()=>{
     ensureProgressiveOptions();
+    if(new URLSearchParams(location.search).get('studioPreview')==='1'){
+      await script('studio-real-preview.js','studioRealPreviewRuntime').catch(e=>console.error('[progressive] preview child',e));
+    }
     await loadProductDetail().catch(e=>console.error('[progressive] product detail',e));
     maybeConfig();
     if(review==='memories')await loadMemories();
