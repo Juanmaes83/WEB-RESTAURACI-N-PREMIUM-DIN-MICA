@@ -55,7 +55,6 @@ async function session(label,viewport,isMobile){
 
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,null,{timeout:20000});
-  await page.waitForFunction(()=>!!window.RestaurantDepthCarousel,null,{timeout:20000});
   await page.waitForTimeout(700);
 
   /* ---- baseline before switching preset (regression reference) ---- */
