@@ -72,6 +72,7 @@
   };
   const style=(href,key)=>{if([...document.styleSheets].some(s=>s.href&&s.href.split('/').pop()===href)||document.querySelector(`link[data-${key}]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset[key.replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]='1';document.head.appendChild(l)};
   const chain=async list=>{for(const src of list)await script(src)};
+  const notifyConfigApplied=()=>document.dispatchEvent(new CustomEvent('restaurant:config-applied'));
   const cfg=path=>window.RestaurantStudioConfig?.get?.(path);
   const review=new URLSearchParams(location.search).get('review')||'';
   let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,modulesPromise=null,seoStudioPromise=null;
@@ -125,11 +126,11 @@
 
   const loadExperienceShell=()=>window.parent===window?script('class22-experience-shell.js','experienceShellRuntime'):Promise.resolve();
 
-  const loadMotionLibrary=()=>script('class19-motion-library.js','motionLibraryRuntime');
+  const loadMotionLibrary=()=>script('class19-motion-library.js','motionLibraryRuntime').then(()=>{notifyConfigApplied();return window.RestaurantMotionLibrary||true});
 
   const loadOptionalModules=()=>modulesPromise??=chain([
     'class16-location-maps.js','class17-social-reputation.js','class18-whatsapp-contact.js','class20-modules-studio.js'
-  ]).catch(e=>{modulesPromise=null;console.error('[progressive] optional modules',e)});
+  ]).then(()=>{notifyConfigApplied();return true}).catch(e=>{modulesPromise=null;console.error('[progressive] optional modules',e)});
 
   const loadSEOStudio=()=>seoStudioPromise??=(async()=>{
     document.dispatchEvent(new CustomEvent('rubik:seo-geo-request'));
@@ -138,6 +139,7 @@
       'rubik-seo-geo-media.js','rubik-seo-geo-release-b.js','rubik-seo-geo-intelligence.js',
       'rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js'
     ]);
+    notifyConfigApplied();
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
