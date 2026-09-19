@@ -180,6 +180,16 @@
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});
   document.addEventListener('restaurant:config-applied',maybeConfig);
+  /* Review routes are temporary presentation overrides. Re-assert them after
+     app-v4 synchronises controls from Project State, so a late config event or
+     Studio capability cannot switch the review back to Elegant. */
+  const enforceReviewMode=()=>{
+    if(!reviewMode)return;
+    root.dataset.orbitalMotion=reviewMode;
+    const select=document.querySelector('#motion-orbital-style');
+    if(select&&select.value!==reviewMode)select.value=reviewMode;
+  };
+  document.addEventListener('restaurant:config-applied',enforceReviewMode);
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioCapabilities()},true);
 
   const setReviewMode=async(mode,runtimeName)=>{
