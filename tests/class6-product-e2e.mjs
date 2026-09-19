@@ -19,7 +19,7 @@ async function ready(){
 async function openPanel(name){
   await page.click('.studio-open');
   await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='false',null,{timeout:4000});
-  await page.click(`.studio-nav [data-panel="${name}"]`);
+  const panelTab=page.locator(`.studio-nav [data-panel="${name}"]`);await panelTab.scrollIntoViewIfNeeded();await panelTab.click();
   await page.waitForFunction(n=>!document.querySelector(`.studio-panel[data-panel="${n}"]`)?.hidden,name,{timeout:2500});
 }
 async function closeStudio(){if(await page.locator('#studio').getAttribute('aria-hidden')!=='false')return;await page.click('#studio-close');await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='true',null,{timeout:3000});await page.waitForFunction(()=>!document.body.classList.contains('studio-open'),null,{timeout:3000})}
