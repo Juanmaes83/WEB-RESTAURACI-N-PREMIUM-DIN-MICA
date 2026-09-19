@@ -99,10 +99,7 @@
     await script('class5-studio-motion.js','studioMotionRuntime');
     await script('studio-real-preview.js','studioRealPreviewRuntime');
   })().catch(e=>{studioCorePromise=null;console.error('[progressive] Studio core',e);throw e});
-  const loadMode=async mode=>{
-    await loadStudioCore();
-    return modeLoaders[mode]?.();
-  };
+  const loadMode=async mode=>modeLoaders[mode]?.();
 
   const loadTraveler=()=>script('class14-scroll-traveler.js','scrollTravelerRuntime').catch(e=>console.error('[progressive] traveler',e));
   const maybeConfig=()=>{
