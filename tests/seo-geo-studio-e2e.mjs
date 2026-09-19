@@ -13,7 +13,9 @@ try{
    await page.goto(url,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>window.RestaurantStudioConfig?.get('seo.pages.home.seo.title.updatedAt'));
    assert.equal(await page.locator('.seo-panel').count(),0,'panel is built only on demand');
-   await page.locator('.studio-open').click();await page.locator('.studio-nav [data-panel="seo-geo"]').click();
+   await page.locator('.studio-open').click();
+   await page.waitForFunction(()=>window.RestaurantSEOGeoStudio,{timeout:30000});
+   await page.locator('.studio-nav [data-panel="seo-geo"]').click();
    await page.waitForSelector('.seo-panel:visible');
    for(const label of ['Páginas','Media SEO','Blog','Contenido','Auditoría'])assert.ok(await page.locator('.seo-card summary').filter({hasText:label}).count(),`Release B Studio section ${label}`);
    const title=page.locator('#seo-seo-pages-home-seo-title-value');
