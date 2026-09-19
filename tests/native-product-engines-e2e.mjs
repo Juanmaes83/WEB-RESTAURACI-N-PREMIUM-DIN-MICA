@@ -6,7 +6,27 @@ import {startServer} from './static-server.mjs';
 const target=process.argv[2];const local=target?null:await startServer(0);const BASE=(target||local.url).replace(/\/$/,'');
 const browser=await chromium.launch();const results=[];const check=(name,ok,detail='')=>{results.push({name,ok});console.log(`${ok?'PASS':'FAIL'} ${name}${detail?` — ${detail}`:''}`)};
 const MODES=['circular-product','circular-radial-product','dish-stage-product','cinematic-rail-product'];
-async function boot(viewport={width:1440,height:960},mobile=false){const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile});const page=await context.newPage();const errors=[],bad=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{try{const u=new URL(r.url()),b=new URL(BASE);if(u.origin===b.origin&&r.status()>=400)bad.push(`${r.status()} ${u.pathname}`)}catch{}});await page.goto(BASE,{waitUntil:'domcontentloaded',timeout:45000});await page.locator('.topbar .studio-open:visible').click();await page.waitForFunction(()=>window.RestaurantMotionLibrary?.state?.().count===18,null,{timeout:35000});await page.locator('#studio-close').click();await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='true');await page.waitForFunction(()=>!document.body.classList.contains('studio-open'));await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,null,{timeout:30000});return {context,page,errors,bad}}
+async function boot(viewport={width:1440,height:960},mobile=false){const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile});const page=await context.newPage();const errors=[],bad=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{try{const u=new URL(r.url()),b=new URL(BASE);if(u.origin===b.origin&&r.status()>=400)bad.push(`${r.status()} ${u.pathname}`)}catch{}});await page.goto(BASE,{waitUntil:'domcontentloaded',timeout:45000});await openStudioCapabilities(page);await page.waitForFunction(()=>window.RestaurantMotionLibrary?.state?.().count===18,null,{timeout:35000});await closeStudioIfOpen(page);await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,null,{timeout:30000});return {context,page,errors,bad}}
+/* HARDENING C — the Motion Library is a Studio capability, so it is not on the cold
+   public page: it loads when the Studio is actually requested. The visitor asks for
+   it through the visible Studio control, which is the topbar button on the desktop
+   layout; the approved mobile layout does not offer Studio at all, so there the test
+   asks the runtime for the same capability through its published contract — the very
+   call the button's handler makes. Either way this is OPEN → LOAD → READY, never a
+   forced click on a control the layout is hiding on purpose. */
+async function openStudioCapabilities(page){
+  const control=page.locator('.studio-open:visible').first();
+  if(await control.count()){await control.click();return 'control'}
+  await page.waitForFunction(()=>!!window.RestaurantProgressiveRuntime?.loadStudioCapabilities,null,{timeout:30000});
+  await page.evaluate(()=>window.RestaurantProgressiveRuntime.loadStudioCapabilities());
+  return 'contract';
+}
+async function closeStudioIfOpen(page){
+  if(await page.locator('#studio').getAttribute('aria-hidden')!=='false')return;
+  await page.locator('#studio-close').click();
+  await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='true');
+  await page.waitForFunction(()=>!document.body.classList.contains('studio-open'));
+}
 async function activate(page,mode){await page.evaluate(value=>{const s=document.getElementById('motion-orbital-style');s.value=value;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));window.RestaurantMotionStudio?.publish?.()},mode);await page.waitForFunction(value=>document.documentElement.dataset.orbitalMotion===value&&window.RestaurantNativeProductEngines?.state?.().active===true&&window.RestaurantNativeProductEngines?.state?.().mode===value,mode,{timeout:25000});await page.waitForTimeout(500)}
 {
  const {context,page,errors,bad}=await boot();

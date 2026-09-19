@@ -116,14 +116,53 @@
     });
   };
 
+  /* A deferred engine reports READY through its own data-* flag on <html>. The map
+     is what turns "the script finished loading" into the observable contract
+     LOAD → READY, so a replay can be retried until the runtime is really mounted. */
+  const modeReady={
+    'depth-carousel':()=>root.dataset.depthCarousel==='ready',
+    'anchor-scenes':()=>root.dataset.anchorScenes==='ready',
+    'orbital-food':()=>root.dataset.orbitalFood==='ready',
+    'pizza-slice-orbit':()=>root.dataset.pizzaSliceOrbit==='ready',
+    'half-orbit':()=>root.dataset.halfOrbit==='ready',
+    'chromatic-ingredient-wipe':()=>root.dataset.chromaticWipe==='ready',
+    'circular-product':m=>root.dataset.nativeProductEngine===m,
+    'dish-stage-product':m=>root.dataset.nativeProductEngine===m,
+    'cinematic-rail-product':m=>root.dataset.nativeProductEngine===m
+  };
+  const modeActivators={
+    'half-orbit':()=>window.RestaurantHalfOrbit?.activate?.(),
+    'chromatic-ingredient-wipe':()=>window.RestaurantChromaticWipe?.activate?.()
+  };
+
+  /* One settle pass per mode: a burst of config events must not start a burst of
+     replays, because every replay is observed by every mounted engine. */
+  const settling=new Map();
+  const replay=async mode=>{
+    window.dispatchEvent(new CustomEvent('restaurant:motion-change',{detail:{orbital:mode,progressiveReplay:true}}));
+    await modeActivators[mode]?.();
+  };
+  const settleMode=async mode=>{
+    const isReady=modeReady[mode];
+    await replay(mode);
+    if(!isReady)return;
+    /* A capability almost always arrives AFTER the motion event that asked for it,
+       and an engine still inside its boot timer cannot mount from a single replay.
+       Poll for READY and re-assert only occasionally, so selecting an engine is
+       deterministic without flooding the page with motion events. */
+    for(let attempt=1;attempt<=40;attempt++){
+      if(root.dataset.orbitalMotion!==mode||isReady(mode))return;
+      await new Promise(resolve=>setTimeout(resolve,50));
+      if(attempt%5===0&&root.dataset.orbitalMotion===mode&&!isReady(mode))await replay(mode);
+    }
+  };
   const loadMode=async mode=>{
     await modeLoaders[mode]?.();
-    /* A capability may arrive after the original motion event. Replay the
-       current mode once so the newly inserted runtime can mount from state. */
-    if(root.dataset.orbitalMotion===mode){
-      window.dispatchEvent(new CustomEvent('restaurant:motion-change',{detail:{orbital:mode,progressiveReplay:true}}));
-      if(mode==='half-orbit')await window.RestaurantHalfOrbit?.activate?.();
-    }
+    if(root.dataset.orbitalMotion!==mode)return;
+    if(settling.has(mode))return settling.get(mode);
+    const pass=settleMode(mode).finally(()=>settling.delete(mode));
+    settling.set(mode,pass);
+    return pass;
   };
 
   const loadTraveler=()=>script('class14-scroll-traveler.js','scrollTravelerRuntime').catch(e=>console.error('[progressive] traveler',e));
@@ -182,13 +221,27 @@
   document.addEventListener('restaurant:config-applied',maybeConfig);
   /* Review routes are temporary presentation overrides. Re-assert them after
      app-v4 synchronises controls from Project State, so a late config event or
-     Studio capability cannot switch the review back to Elegant. */
+     Studio capability cannot switch the review back to Elegant.
+     The override is an ENTRY contract, not a permanent lock: once the visitor
+     deliberately selects another engine the review has been left, and holding the
+     mode would keep the reviewed runtime mounted for ever. Project State restores
+     controls by assigning `value` without dispatching events, so only a real
+     selection releases the pin. */
+  let reviewPinned=!!reviewMode;
   const enforceReviewMode=()=>{
-    if(!reviewMode)return;
+    if(!reviewMode||!reviewPinned)return;
     root.dataset.orbitalMotion=reviewMode;
     const select=document.querySelector('#motion-orbital-style');
     if(select&&select.value!==reviewMode)select.value=reviewMode;
   };
+  const releaseReviewMode=event=>{
+    if(!reviewPinned)return;
+    const target=event?.target;
+    if(target?.id!=='motion-orbital-style')return;
+    if(target.value&&target.value!==reviewMode)reviewPinned=false;
+  };
+  document.addEventListener('change',releaseReviewMode,true);
+  document.addEventListener('input',releaseReviewMode,true);
   document.addEventListener('restaurant:config-applied',enforceReviewMode);
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioCapabilities()},true);
 

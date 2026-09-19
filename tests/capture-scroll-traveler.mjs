@@ -32,11 +32,12 @@ const state=page=>page.evaluate(()=>window.RestaurantScrollTraveler.state());
 
 async function enter(page,{expectMobile}){
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
-  /* Match the product contract exercised by class14-scroll-traveler-e2e.mjs:
-     first wait until both canonical APIs exist, then explicitly opt in. */
-  await page.waitForFunction(()=>window.RestaurantStudioConfig&&window.RestaurantScrollTraveler,
-    null,{timeout:30000});
+  /* Match the product contract exercised by class14-scroll-traveler-e2e.mjs: the
+     Traveler is OFF by default and OFF means unloaded, so opt in through Project
+     State first and only then wait for the runtime — ENABLE → LOAD → READY. */
+  await page.waitForFunction(()=>!!window.RestaurantStudioConfig,null,{timeout:30000});
   await page.evaluate(()=>window.RestaurantStudioConfig.set('scrollTraveler.enabled',true));
+  await page.waitForFunction(()=>!!window.RestaurantScrollTraveler,null,{timeout:30000});
   await page.waitForFunction(()=>document.documentElement.dataset.scrollTraveler==='ready',
     null,{timeout:30000});
   /* the object has to have really painted, not merely been created */

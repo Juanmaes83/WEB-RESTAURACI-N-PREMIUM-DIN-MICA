@@ -105,11 +105,30 @@ const center=box=>({x:box.x+box.width/2,y:box.y+box.height/2});
     page:document.querySelectorAll('[data-motion-group="page"] [data-ml-kind="page"]').length,
     experiences:document.querySelectorAll('[data-motion-group="experience"] [data-ml-kind="experience"]').length,
     tunerInside:!!document.querySelector('[data-motion-group="page"] .st-studio-governed'),
-    off:document.querySelector('.st-studio-governed')?.classList.contains('is-off')
+    off:document.querySelector('.st-studio-governed')?.classList.contains('is-off'),
+    travelerCardInside:!!document.querySelector('[data-motion-group="page"] [data-ml-card="scroll-traveler"]'),
+    travelerCardOff:document.querySelector('[data-ml-card="scroll-traveler"]')?.dataset.mlState==='apagado',
+    travelerLoaded:!!window.RestaurantScrollTraveler
   }));
   check('Motion panel reads as Product / Transversal / Experiences',groups.groups.join(',')==='preset,page,experience',groups.groups.join(','));
   check('the three concepts contain 13 / 1 / 4 engines',groups.product===13&&groups.page===1&&groups.experiences===4,`${groups.product}/${groups.page}/${groups.experiences}`);
-  check('Scroll Traveler tuning lives inside the transversal block',groups.tunerInside&&groups.off,'off and grouped');
+  /* HARDENING C — while the Traveler is OFF its engine is not loaded, so the fine
+     tuner does not exist yet. What must live in the transversal block is the control
+     that governs it, reading OFF. Enabling it loads the engine, and the tuner must
+     then be adopted into that same block — governance survives the deferred load. */
+  check('Scroll Traveler governance lives inside the transversal block, OFF and unloaded',
+    groups.travelerCardInside&&groups.travelerCardOff&&groups.travelerLoaded===false,
+    `card ${groups.travelerCardInside} · off ${groups.travelerCardOff} · loaded ${groups.travelerLoaded}`);
+  await page.evaluate(()=>window.RestaurantStudioConfig.set('scrollTraveler.enabled',true));
+  await page.waitForFunction(()=>!!document.querySelector('[data-motion-group="page"] .st-studio-governed'),null,{timeout:20000}).catch(()=>{});
+  const adopted=await page.evaluate(()=>({
+    inside:!!document.querySelector('[data-motion-group="page"] .st-studio-governed'),
+    on:document.querySelector('.st-studio-governed')?.classList.contains('is-on')
+  }));
+  check('enabling the Traveler loads it and its tuner joins the transversal block',
+    adopted.inside&&adopted.on,`inside ${adopted.inside} · on ${adopted.on}`);
+  await page.evaluate(()=>window.RestaurantStudioConfig.set('scrollTraveler.enabled',false));
+  await page.waitForFunction(()=>window.RestaurantScrollTraveler?.state?.().active===false,null,{timeout:20000}).catch(()=>{});
 
   const hiddenControls=await page.evaluate(()=>{
     const tuner=document.querySelector('.st-studio-governed');

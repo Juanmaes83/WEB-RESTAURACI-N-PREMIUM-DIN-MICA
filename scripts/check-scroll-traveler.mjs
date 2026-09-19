@@ -116,8 +116,11 @@ if(/styles-v14\.css/.test(html))fail('index.html was edited to load the traveler
 const guard=read('class4-runtime-guard.js');
 const MOTORS=['class8-depth-carousel.js','class9-anchor-scenes.js','class10-orbital-food.js',
   'class11-pizza-slice-orbit.js','class12-pizza-premium.js','class14-scroll-traveler.js'];
+/* Hardening C loads every deferred motor through one shared script() helper instead
+   of a hand-written `s.src='…'` per engine, so the contract is that the guard — and
+   only the guard — still names each motor, never that it repeats the same literal. */
 for(const m of MOTORS){
-  if(!guard.includes(`s.src='${m}'`))fail(`the runtime guard no longer loads ${m}`);
+  if(!guard.includes(`'${m}'`))fail(`the runtime guard no longer loads ${m}`);
 }
 /* the presets a visitor can choose must still all be there */
 const presets=['depth-carousel','anchor-scenes','orbital-food','pizza-slice-orbit'];

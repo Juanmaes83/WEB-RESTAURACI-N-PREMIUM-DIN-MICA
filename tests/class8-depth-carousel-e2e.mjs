@@ -608,13 +608,19 @@ async function reducedMotionSession(){
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page=await context.newPage();
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>!!window.RestaurantDepthCarousel,null,{timeout:20000});
+  /* The selector exists without the runtime: Depth Carousel is a deferred engine and
+     an unselected engine must not be loaded at all. Selecting it is what triggers
+     SELECT → EVENT → LOAD → REPLAY → READY, exactly as in the sessions above. */
+  await page.waitForFunction(()=>!!document.querySelector('#motion-orbital-style option[value="depth-carousel"]'),null,{timeout:20000});
+  check('reduced-motion · Depth Carousel is not loaded before it is selected',
+    (await page.evaluate(()=>!!window.RestaurantDepthCarousel))===false);
   await page.waitForTimeout(700);
   await page.evaluate(()=>{
     const s=document.getElementById('motion-orbital-style');
     s.value='depth-carousel';s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));
     window.RestaurantMotionStudio?.publish?.();
   });
+  await page.waitForFunction(()=>!!window.RestaurantDepthCarousel,null,{timeout:20000});
   await page.waitForFunction(()=>document.documentElement.dataset.depthCarousel==='ready',null,{timeout:8000});
   await page.locator('#signature').scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);
