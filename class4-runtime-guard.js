@@ -157,7 +157,7 @@
     await script('rubik-seo-geo-adapters.js','seoAdaptersRuntime');
     await chain([
       'rubik-seo-geo-media.js','rubik-seo-geo-release-b.js','rubik-seo-geo-intelligence.js',
-      'rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js'
+      'rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js','rubik-seo-geo-release-d-studio.js'
     ]);
     notifyConfigApplied();
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
@@ -200,13 +200,16 @@
       await loadMode('half-orbit');
       /* Review routes select their capability explicitly after its script exists. */
       const select=document.querySelector('#motion-orbital-style');
-      if(select){
-        select.value='half-orbit';
-        window.RestaurantMotionStudio?.publish?.();
-      }else{
+      for(let attempt=0;attempt<8;attempt++){
         root.dataset.orbitalMotion='half-orbit';
+        if(select){
+          select.value='half-orbit';
+          window.RestaurantMotionStudio?.publish?.();
+        }
+        await window.RestaurantHalfOrbit?.activate?.();
+        if(root.dataset.orbitalMotion==='half-orbit'&&window.RestaurantHalfOrbit?.state?.().ready)break;
+        await new Promise(resolve=>setTimeout(resolve,50));
       }
-      await window.RestaurantHalfOrbit?.activate?.();
     }
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,60),{once:true});
