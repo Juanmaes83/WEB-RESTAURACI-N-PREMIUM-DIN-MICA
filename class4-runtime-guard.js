@@ -119,14 +119,13 @@
   })().catch(e=>{root.dataset.class23Memories='error';console.error('[progressive] memories',e)});
 
   const loadAnatomy=()=>anatomyPromise??=(async()=>{
-    await loadStudioCore();
     await loadSharedMedia();
     await script('class26-anatomy-loader.js','anatomyLoaderRuntime');
   })().catch(e=>{root.dataset.class26Anatomy='error';console.error('[progressive] anatomy',e)});
 
   const loadExperienceShell=()=>window.parent===window?script('class22-experience-shell.js','experienceShellRuntime'):Promise.resolve();
 
-  const loadMotionLibrary=()=>loadStudioCore().then(()=>script('class19-motion-library.js','motionLibraryRuntime'));
+  const loadMotionLibrary=()=>script('class19-motion-library.js','motionLibraryRuntime');
 
   const loadOptionalModules=()=>modulesPromise??=chain([
     'class16-location-maps.js','class17-social-reputation.js','class18-whatsapp-contact.js','class20-modules-studio.js'
@@ -142,7 +141,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
