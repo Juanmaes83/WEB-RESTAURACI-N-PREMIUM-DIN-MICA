@@ -12,13 +12,13 @@ const assert=(ok,msg)=>{if(!ok)throw new Error(msg)};
 
 async function waitReady(){
   await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=6,{timeout:15000});
-  await page.waitForFunction(()=>document.querySelector('[data-panel="motion"]')&&document.getElementById('motion-orbital-style'),{timeout:15000});
   await page.waitForTimeout(500);
 }
 
 async function openMotion(){
   await page.click('.studio-open');
   await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='false',{timeout:4000});
+  await page.waitForFunction(()=>document.querySelector('[data-panel="motion"]')&&document.getElementById('motion-orbital-style'),{timeout:15000});
   await page.click('.studio-nav [data-panel="motion"]');
   await page.waitForFunction(()=>!document.querySelector('.studio-panel[data-panel="motion"]')?.hidden,{timeout:2000});
 }
