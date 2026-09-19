@@ -63,9 +63,9 @@
   const loaded=new Map();
   const script=(src,attr='progressiveRuntime')=>{
     const existing=[...document.scripts].find(s=>s.src&&s.src.split('/').pop()===src);
-    if(existing)return existing.dataset.loaded==='1'||existing.readyState==='complete'
-      ?Promise.resolve(existing)
-      :new Promise(resolve=>{existing.addEventListener('load',()=>resolve(existing),{once:true});setTimeout(()=>resolve(existing),2500)});
+    /* Parser-inserted core scripts have already executed by the time the
+       progressive guard runs. Never impose an artificial timeout on them. */
+    if(existing)return Promise.resolve(existing);
     if(loaded.has(src))return loaded.get(src);
     const p=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.dataset[attr]='1';s.onload=()=>{s.dataset.loaded='1';resolve(s)};s.onerror=()=>reject(new Error('Failed to load '+src));document.body.appendChild(s)});
     loaded.set(src,p);return p;
