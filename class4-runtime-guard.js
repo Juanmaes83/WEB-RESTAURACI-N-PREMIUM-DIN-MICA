@@ -100,6 +100,18 @@
     await script('class5-studio-motion.js','studioMotionRuntime');
     await script('studio-real-preview.js','studioRealPreviewRuntime');
   })().catch(e=>{studioCorePromise=null;console.error('[progressive] Studio core',e);throw e});
+  const progressiveModeLabels={
+    'editorial-flow':'Editorial Flow','depth-carousel':'Depth Carousel','anchor-scenes':'Anchor Scenes',
+    'orbital-food':'Orbital Food','pizza-slice-orbit':'Pizza Slice Orbit','half-orbit':'Half Orbit Selector',
+    'chromatic-ingredient-wipe':'Chromatic Ingredient Wipe'
+  };
+  const ensureProgressiveOptions=()=>{
+    const select=document.querySelector('#motion-orbital-style');if(!select)return;
+    Object.entries(progressiveModeLabels).forEach(([value,label])=>{
+      if(!select.querySelector(`option[value="${value}"]`)){const option=document.createElement('option');option.value=value;option.textContent=label;select.appendChild(option)}
+    });
+  };
+
   const loadMode=async mode=>{
     await modeLoaders[mode]?.();
     /* A capability may arrive after the original motion event. Replay the
@@ -167,6 +179,7 @@
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioCapabilities()},true);
 
   const start=async()=>{
+    ensureProgressiveOptions();
     await loadProductDetail().catch(e=>console.error('[progressive] product detail',e));
     maybeConfig();
     if(review==='memories')await loadMemories();
