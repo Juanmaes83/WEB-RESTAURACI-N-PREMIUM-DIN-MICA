@@ -24,8 +24,10 @@ async function openMotion(){
 }
 
 async function closeStudio(){
+  if(await page.locator('#studio').getAttribute('aria-hidden')!=='false')return;
   await page.click('#studio-close');
   await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='true',{timeout:3000});
+  await page.waitForFunction(()=>!document.body.classList.contains('studio-open'),{timeout:3000});
 }
 
 async function roles(){return page.evaluate(()=>{
