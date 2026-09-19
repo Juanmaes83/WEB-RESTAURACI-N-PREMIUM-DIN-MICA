@@ -172,7 +172,18 @@
     if(review==='anatomy')await loadAnatomy();
     if(review==='beverages')await loadMotionLibrary();
     if(review==='chromatic-wipe')await loadMode('chromatic-ingredient-wipe');
-    if(review==='half-orbit')await loadMode('half-orbit');
+    if(review==='half-orbit'){
+      await loadMode('half-orbit');
+      /* Review routes select their capability explicitly after its script exists. */
+      const select=document.querySelector('#motion-orbital-style');
+      if(select){
+        select.value='half-orbit';
+        window.RestaurantMotionStudio?.publish?.();
+      }else{
+        root.dataset.orbitalMotion='half-orbit';
+      }
+      await window.RestaurantHalfOrbit?.activate?.();
+    }
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,60),{once:true});
   else setTimeout(start,60);
