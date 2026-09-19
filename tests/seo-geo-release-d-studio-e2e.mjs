@@ -13,8 +13,9 @@ try{
   await page.goto(review,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.RubikSEOGeoAdapters?.list?.().length>=7);
   await page.waitForFunction(()=>window.RestaurantSEOGeoStudio,{timeout:30000});
-  await page.locator('.topbar .studio-open').click();
-  await page.locator('.studio-nav [data-panel="seo-geo"]').click();
+  if(await page.locator('#studio').getAttribute('aria-hidden')!=='false')await page.locator('.topbar .studio-open:visible').click();
+  await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='false');
+  const seoTab=page.locator('.studio-nav [data-panel="seo-geo"]');await seoTab.scrollIntoViewIfNeeded();await seoTab.click();
   await page.waitForSelector('.seo-release-d:visible',{timeout:20000});
 
   assert.equal(await page.locator('#studio').count(),1,'one Studio only');
