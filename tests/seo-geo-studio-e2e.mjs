@@ -68,7 +68,7 @@ try{
    const downloadPromise=page.waitForEvent('download');await page.locator('#export-config').click();const download=await downloadPromise;const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
    assert.equal(exported.project.config.seo.pages.home.seo.description.mode,'custom');assert.ok(exported.project.config.seo.blog.articles.length>=1);
    await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.pages.home.seo.description.mode')==='custom');
-   await page.locator('.studio-open').click();await page.locator('.studio-nav [data-panel="seo-geo"]').click();
+   await page.locator('.topbar .studio-open:visible').click();const seoTabReload=page.locator('.studio-nav [data-panel="seo-geo"]');await seoTabReload.scrollIntoViewIfNeeded();await seoTabReload.click();
    assert.equal(await title.inputValue(),'Mar Nuevo | Restaurante en Calpe');assert.ok(await page.evaluate(()=>RestaurantStudioConfig.get('seo.blog.articles')?.length>=1));
    // Import goes through the existing Project import, not a feature-specific loader.
    await page.locator('.studio-nav [data-panel="project"]').click();page.once('dialog',d=>d.accept());
