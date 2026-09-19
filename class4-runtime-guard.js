@@ -185,7 +185,10 @@
     if(review==='memories')await loadMemories();
     if(review==='anatomy')await loadAnatomy();
     if(review==='beverages')await loadMotionLibrary();
-    if(review==='chromatic-wipe')await loadMode('chromatic-ingredient-wipe');
+    if(review==='chromatic-wipe'){
+      root.dataset.orbitalMotion='chromatic-ingredient-wipe';
+      await loadMode('chromatic-ingredient-wipe');
+    }
     if(review==='seo-geo'||review==='seo-geo-d'||review==='seo-intelligence')await loadSEOStudio();
     if(review==='anatomy'){
       await loadMotionLibrary();
@@ -193,6 +196,7 @@
     }
     if(review==='half-orbit'){
       await loadMotionLibrary();
+      root.dataset.orbitalMotion='half-orbit';
       await loadMode('half-orbit');
       /* Review routes select their capability explicitly after its script exists. */
       const select=document.querySelector('#motion-orbital-style');
