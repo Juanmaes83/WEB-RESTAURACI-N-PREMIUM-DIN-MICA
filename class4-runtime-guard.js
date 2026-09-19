@@ -187,7 +187,19 @@
     if(review==='beverages')await loadMotionLibrary();
     if(review==='chromatic-wipe'){
       root.dataset.orbitalMotion='chromatic-ingredient-wipe';
+      await loadMotionLibrary();
       await loadMode('chromatic-ingredient-wipe');
+      const select=document.querySelector('#motion-orbital-style');
+      for(let attempt=0;attempt<8;attempt++){
+        root.dataset.orbitalMotion='chromatic-ingredient-wipe';
+        if(select){
+          select.value='chromatic-ingredient-wipe';
+          window.RestaurantMotionStudio?.publish?.();
+        }
+        await window.RestaurantChromaticWipe?.activate?.();
+        if(root.dataset.orbitalMotion==='chromatic-ingredient-wipe'&&window.RestaurantChromaticWipe?.state?.().ready)break;
+        await new Promise(resolve=>setTimeout(resolve,50));
+      }
     }
     if(review==='seo-geo'||review==='seo-geo-d'||review==='seo-intelligence')await loadSEOStudio();
     if(review==='anatomy'){
