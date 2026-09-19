@@ -26,6 +26,7 @@ const center=box=>({x:box.x+box.width/2,y:box.y+box.height/2});
 
   /* Physical mouse coordinates only make a truthful hit-test when the product stage is
      actually inside the viewport. locator.click() scrolls implicitly; page.mouse does not. */
+  await page.waitForFunction(()=>document.querySelector('.hos-stage')?.hidden===false,null,{timeout:10000});
   await page.locator('.hos-stage').scrollIntoViewIfNeeded();await page.waitForTimeout(240);
 
   /* Physical pointer click, not locator.click(): pointerdown must NOT start drag. */
