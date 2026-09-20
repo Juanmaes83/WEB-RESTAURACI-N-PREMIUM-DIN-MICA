@@ -32,11 +32,15 @@ async function goTo(page,i){
   await waitSettled(page);
 }
 /* Sample the busiest frame of a transition: first tick where both heroes and both worlds overlap. */
-async function captureMidTransition(page){
-  let best=null;
-  for(let i=0;i<26;i++){
-    const f=await page.evaluate(()=>{
-      const gs=el=>el?parseFloat(getComputedStyle(el).opacity):0;
+/* Record every animation frame in the page instead of polling across the debugger
+   protocol. A transition lasts under a second, and each round-trip poll costs far
+   more than a frame, so on a loaded runner the whole transition could slip between
+   two samples — the same gate then passed or failed purely by machine speed. The
+   recorder runs inside the page, so it cannot miss the frames it is measuring. */
+async function startTransitionRecorder(page){
+  await page.evaluate(()=>{
+    const gs=el=>el?parseFloat(getComputedStyle(el).opacity):0;
+    const read=()=>{
       const s=window.RestaurantHalfOrbit.state();
       const hA=gs(document.querySelector('.hos-hero-a')),hB=gs(document.querySelector('.hos-hero-b'));
       const wA=gs(document.querySelector('.hos-world-a')),wB=gs(document.querySelector('.hos-world-b'));
@@ -45,10 +49,29 @@ async function captureMidTransition(page){
         ghost:(document.querySelector('.hos-title-ghost')?.textContent||'').trim(),
         titleGhostVisible:gs(document.querySelector('.hos-title-ghost'))>0.02,
         hA:+hA.toFixed(2),hB:+hB.toFixed(2),wA:+wA.toFixed(2),wB:+wB.toFixed(2)};
-    });
-    if(f.transition&&f.heroesOverlap&&(!best||(f.worldsOverlap&&!best.worldsOverlap)))best=f;
-    if(f.transition&&f.heroesOverlap&&f.worldsOverlap&&f.ghost){best=f;break}
-    await page.waitForTimeout(28);
+    };
+    const rec={frames:[],saw:false,done:false};
+    window.__hosRec=rec;
+    const t0=performance.now();
+    const tick=()=>{
+      const f=read();
+      rec.frames.push(f);
+      if(f.transition)rec.saw=true;
+      /* stop once the transition has been seen and closed, or the budget expires */
+      if((rec.saw&&!f.transition)||performance.now()-t0>4000){rec.done=true;return}
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+async function readTransitionRecorder(page){
+  await page.waitForFunction(()=>window.__hosRec?.done===true,null,{timeout:6000}).catch(()=>{});
+  const frames=await page.evaluate(()=>{const r=window.__hosRec?.frames||[];delete window.__hosRec;return r});
+  let best=null;
+  for(const f of frames){
+    if(!f.transition||!f.heroesOverlap)continue;
+    if(!best||(f.worldsOverlap&&!best.worldsOverlap))best=f;
+    if(f.worldsOverlap&&f.ghost)return f;
   }
   return best;
 }
@@ -56,8 +79,9 @@ async function captureMidTransition(page){
 async function directionCase(page,label,selector,expectDir){
   await goTo(page,0);
   const before=await page.evaluate(()=>window.RestaurantHalfOrbit.state());
+  await startTransitionRecorder(page);
   await page.click(selector);
-  const mid=await captureMidTransition(page);
+  const mid=await readTransitionRecorder(page);
   check(`${label} · mid-transition is a single coreography`,
     !!mid&&mid.transition&&mid.heroesOverlap&&mid.worldsOverlap&&!!mid.ghost,
     mid?`dir=${mid.direction} heroes ${mid.hA}/${mid.hB} worlds ${mid.wA}/${mid.wB} ghost="${mid.ghost}"`:'no mid frame');

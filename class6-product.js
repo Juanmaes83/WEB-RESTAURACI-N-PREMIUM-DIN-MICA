@@ -43,6 +43,13 @@
   }
   async function loadConfig(){
     try{const saved=await window.RestaurantStore?.loadProject?.();if(saved?.config)config=merge(clone(defaults),saved.config)}catch(err){console.warn('Class 06 config fallback',err)}
+    /* The store is not the only source of truth. The read-only preview renderer
+       receives Project State by postMessage and never writes it to the store, and a
+       snapshot can land while this layer is still booting — the config-applied
+       listener below would then have nothing to catch. Whatever is already in
+       memory is canonical and newer than anything the store can offer. */
+    const live=window.RestaurantStudioConfig?.snapshot?.();
+    if(live)config=merge(clone(defaults),live);
     const q=new URLSearchParams(location.search).get('lang');
     const stored=localStorage.getItem('restaurant-locale');
     locale='es';
