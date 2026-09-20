@@ -364,6 +364,13 @@ async function session(label,viewport,isMobile){
   for(let i=0;i<ringLen+1;i++){
     walk.push(await page.evaluate(()=>document.querySelector('.sc-counter').textContent.trim()));
     await page.click('#next-dish');await page.waitForTimeout(isMobile?1200:1000);
+    console.log(`TRACE ${label} walk-${i+1}`,await page.evaluate(()=>({
+      scene:document.querySelector('.sc-counter')?.textContent.trim(),
+      base:document.querySelector('#dish-counter')?.textContent.trim(),
+      state:window.RestaurantAnchorScenes?.state?.(),
+      motion:document.documentElement.dataset.orbitalMotion,
+      progress:document.documentElement.dataset.sceneProgress
+    })));
   }
   const expected=Array.from({length:ringLen},(_,i)=>`${String(i+1).padStart(2,'0')} / ${String(ringLen).padStart(2,'0')}`);
   const seenAll=expected.every(v=>walk.includes(v));
