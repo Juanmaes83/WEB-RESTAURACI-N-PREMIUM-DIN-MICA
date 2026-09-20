@@ -24,6 +24,14 @@ const {server,url:BASE}=await startServer(0);
 const browser=await chromium.launch();
 
 async function selectPreset(page){
+  /* Match the functional Anchor Scenes contract: let the base Orbital and
+     Project State settle before requesting a deferred capability. Without this
+     prelude, the recorder can select the option while the config replay is still
+     restoring Elegant, then capture a false gate. */
+  await page.waitForFunction(()=>
+    document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,
+    null,{timeout:25000});
+  await page.waitForTimeout(700);
   await page.waitForFunction(()=>!!document.querySelector('#motion-orbital-style option[value="anchor-scenes"]'),null,{timeout:25000});
   await page.evaluate(()=>{
     const s=document.getElementById('motion-orbital-style');
@@ -35,12 +43,14 @@ async function selectPreset(page){
   await page.waitForFunction(()=>document.documentElement.dataset.anchorScenes==='ready',null,{timeout:14000});
   /* Hard gate. The recording must be of THIS preset, with the scenes resolved, and
      the pixels on screen must be the real master photography — a clip of a proxy
-     that slipped through would look like evidence and be worthless.
-     Wait for the resolved state first: the ready flag lands before the scenes are
-     painted, so sampling immediately refuses a preset that was about to be fine. */
+     that slipped through would look like evidence and be worthless. */
   await page.waitForFunction(()=>
-    document.querySelectorAll('.sc-scene[data-kind="scene"]').length===2,
-    null,{timeout:20000}).catch(()=>{});
+    document.documentElement.dataset.orbitalMotion==='anchor-scenes',
+    null,{timeout:20000});
+  await page.waitForFunction(()=>
+    document.querySelectorAll('.sc-scene[data-kind="scene"]').length===2
+      && document.querySelector('.sc-stage')?.hidden!==true,
+    null,{timeout:20000});
   const gate=await page.evaluate(()=>{
     const painted=[...document.querySelectorAll('.sc-scene[data-kind="scene"] .sc-subject')]
       .map(el=>{const m=/url\(["']?([^"')]+)/.exec(getComputedStyle(el).backgroundImage||'');return m?m[1]:''});
