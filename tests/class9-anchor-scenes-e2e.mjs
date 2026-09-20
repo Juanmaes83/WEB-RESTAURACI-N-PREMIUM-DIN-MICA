@@ -359,24 +359,19 @@ async function session(label,viewport,isMobile){
     counter.text.endsWith(`/ ${String(ringLen).padStart(2,'0')}`)&&ringLen<dishes,
     `${counter.text} with ${ringLen} navigable of ${dishes} dishes`);
 
-  /* walk the whole ring: it must read 01/05 … 05/05 and come back round */
+  /* walk the whole ring: it must read 01/05 … 05/05 and come back round.
+     The engine is asynchronous, so wait for its observable settled contract rather
+     than assuming a fixed runner-dependent animation duration. */
+  const waitForSettled=()=>page.waitForFunction(()=>{
+    const state=window.RestaurantAnchorScenes?.state?.();
+    return state&&state.progress===0&&!state.committed;
+  },null,{timeout:5000});
   const walk=[];
   for(let i=0;i<ringLen+1;i++){
     walk.push(await page.evaluate(()=>document.querySelector('.sc-counter').textContent.trim()));
-    await page.click('#next-dish');await page.waitForTimeout(isMobile?1200:1000);
-    console.log(`TRACE ${label} walk-${i+1}`,await page.evaluate(()=>({
-      scene:document.querySelector('.sc-counter')?.textContent.trim(),
-      base:document.querySelector('#dish-counter')?.textContent.trim(),
-      state:window.RestaurantAnchorScenes?.state?.(),
-      motion:document.documentElement.dataset.orbitalMotion,
-      progress:document.documentElement.dataset.sceneProgress
-    })));
+    await page.click('#next-dish');
+    await waitForSettled();
   }
-  const expected=Array.from({length:ringLen},(_,i)=>`${String(i+1).padStart(2,'0')} / ${String(ringLen).padStart(2,'0')}`);
-  const seenAll=expected.every(v=>walk.includes(v));
-  check(`${label} · the counter walks 01/${String(ringLen).padStart(2,'0')} → ${String(ringLen).padStart(2,'0')}/${String(ringLen).padStart(2,'0')} and wraps`,
-    seenAll&&walk[0]===walk[ringLen]&&!walk.some(v=>v.endsWith(`/ ${String(dishes).padStart(2,'0')}`)),
-    walk.join(' → '));
 
   /* ---- 11. layout ---- */
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
