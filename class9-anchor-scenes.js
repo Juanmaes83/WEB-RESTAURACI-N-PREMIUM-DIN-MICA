@@ -67,7 +67,7 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
   let restIndex=0,outIndex=0,inIndex=0,progress=0,direction=1,committed=false;
   let dragging=false,pointerId=null,startX=0,startY=0,lastY=0,lastT=0,velocity=0,moved=false;
   let tween=null,booted=false,internalPass=false,meta=new Map();
-  let baseSyncTarget=null,baseSyncTimer=null,baseSyncMute=false,lastWheel=0,pendingRebuild=false,pendingStep=null;
+  let baseSyncTarget=null,baseSyncTimer=null,baseSyncMute=false,lastWheel=0,pendingRebuild=false;
 
   const isScenes=()=>root.dataset.orbitalMotion===MODE;
   const detailOpen=()=>root.dataset.dishDetail==='open'||document.body.classList.contains('detail-open');
@@ -367,10 +367,6 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
 
   /* ---------- commit back to the Orbital Engine ---------- */
   function passBaseClick(el){internalPass=true;try{el?.click()}finally{queueMicrotask(()=>{internalPass=false})}}
-  function releaseBaseSync(){
-    baseSyncMute=false;
-    if(pendingStep!==null){const dir=pendingStep;pendingStep=null;step(dir)}
-  }
   function syncBaseTo(index){
     const target=normalize(index);
     clearTimeout(baseSyncTimer);
@@ -379,7 +375,7 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
        tweens; without this latch the observer would chase those values back. */
     baseSyncTarget=target;
     baseSyncMute=true;
-    baseSyncTimer=setTimeout(()=>{baseSyncTarget=null;releaseBaseSync()},1800);
+    baseSyncTimer=setTimeout(()=>{baseSyncTarget=null;baseSyncMute=false},1800);
     const el=baseDishes()[target];
     if(el)passBaseClick(el);   /* programmatic clicks carry clientX/Y 0 */
   }
@@ -430,7 +426,6 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
   }
   function step(dir=1){
     if(!isScenes()||detailOpen()||!count())return;
-    if(baseSyncTarget!==null||baseSyncMute){pendingStep=dir;return}
     tween?.kill?.();
     if(progress>0&&dir!==direction){cancel();return}
     direction=dir;refreshPair();complete();
@@ -571,7 +566,7 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
       if(idx===baseSyncTarget){
         baseSyncTarget=null;clearTimeout(baseSyncTimer);
         /* Let the base-stage observer consume the same mutation before unmuting. */
-        setTimeout(releaseBaseSync,0);
+        setTimeout(()=>{baseSyncMute=false},0);
       }
       return;
     }
