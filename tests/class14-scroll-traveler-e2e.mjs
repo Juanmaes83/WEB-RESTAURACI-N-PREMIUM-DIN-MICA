@@ -529,18 +529,6 @@ async function land(page,anchor,fraction){
     `active ${off.active}, visible ${off.visible}, flag "${off.flag}"`);
   await page.evaluate(()=>document.querySelector('#studio-close')?.click());
   await page.waitForTimeout(600);
-  const offScrollDebug=await page.evaluate(()=>({
-    scrollY,
-    maxScroll:(document.scrollingElement?.scrollHeight||0)-innerHeight,
-    bodyClass:document.body.className,
-    htmlClass:document.documentElement.className,
-    bodyOverflow:getComputedStyle(document.body).overflowY,
-    htmlOverflow:getComputedStyle(document.documentElement).overflowY,
-    studioOpen:document.body.classList.contains('studio-open'),
-    studioAria:document.querySelector('#studio')?.getAttribute('aria-hidden'),
-    scrollingElement:document.scrollingElement?.tagName||''
-  }));
-  console.log('TRAVELER_OFF_SCROLL_DEBUG',JSON.stringify(offScrollDebug));
   const offScroll=await page.evaluate(async()=>{
     const rest=async()=>{
       let last=-1,stable=0;
