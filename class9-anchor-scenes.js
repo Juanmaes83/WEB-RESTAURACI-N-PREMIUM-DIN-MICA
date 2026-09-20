@@ -67,7 +67,7 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
   let restIndex=0,outIndex=0,inIndex=0,progress=0,direction=1,committed=false;
   let dragging=false,pointerId=null,startX=0,startY=0,lastY=0,lastT=0,velocity=0,moved=false;
   let tween=null,booted=false,internalPass=false,meta=new Map();
-  let baseSyncTarget=null,baseSyncTimer=null,lastWheel=0,pendingRebuild=false;
+  let baseSyncTarget=null,baseSyncTimer=null,baseSyncMute=false,lastWheel=0,pendingRebuild=false;
 
   const isScenes=()=>root.dataset.orbitalMotion===MODE;
   const detailOpen=()=>root.dataset.dishDetail==='open'||document.body.classList.contains('detail-open');
@@ -374,7 +374,8 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
     /* The base engine sweeps its counter through every intermediate index while it
        tweens; without this latch the observer would chase those values back. */
     baseSyncTarget=target;
-    baseSyncTimer=setTimeout(()=>{baseSyncTarget=null},1800);
+    baseSyncMute=true;
+    baseSyncTimer=setTimeout(()=>{baseSyncTarget=null;baseSyncMute=false},1800);
     const el=baseDishes()[target];
     if(el)passBaseClick(el);   /* programmatic clicks carry clientX/Y 0 */
   }
@@ -562,7 +563,11 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
     const idx=counterIndex();
     commitText(idx);
     if(baseSyncTarget!==null){
-      if(idx===baseSyncTarget){baseSyncTarget=null;clearTimeout(baseSyncTimer)}
+      if(idx===baseSyncTarget){
+        baseSyncTarget=null;clearTimeout(baseSyncTimer);
+        /* Let the base-stage observer consume the same mutation before unmuting. */
+        setTimeout(()=>{baseSyncMute=false},0);
+      }
       return;
     }
     /* A gesture in flight owns the scene: the index commits at the crossover, so the
@@ -579,7 +584,7 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
        dish; rebuilding here would read that transient value and undo a circular
        wrap (05 → 01). Anchor Scenes already owns the visual commit, so wait for the
        counter observer to confirm the requested base index. */
-    if(baseSyncTarget!==null)return;
+    if(baseSyncTarget!==null||baseSyncMute)return;
     /* Committing the index makes the Class 06 product layer rebuild #orbit-stage;
        rebuilding here mid-gesture would reset progress and abort the swap. */
     setTimeout(()=>{
