@@ -31,7 +31,6 @@ async function goTo(page,i){
   await page.evaluate(n=>window.RestaurantHalfOrbit.goTo(n),i);
   await waitSettled(page);
 }
-/* Sample the busiest frame of a transition: first tick where both heroes and both worlds overlap. */
 /* Record every animation frame in the page instead of polling across the debugger
    protocol. A transition lasts under a second, and each round-trip poll costs far
    more than a frame, so on a loaded runner the whole transition could slip between
@@ -50,22 +49,25 @@ async function startTransitionRecorder(page){
         titleGhostVisible:gs(document.querySelector('.hos-title-ghost'))>0.02,
         hA:+hA.toFixed(2),hB:+hB.toFixed(2),wA:+wA.toFixed(2),wB:+wB.toFixed(2)};
     };
-    const rec={frames:[],saw:false,done:false};
+    const rec={frames:[],armed:false,saw:false,done:false};
     window.__hosRec=rec;
     const t0=performance.now();
     const tick=()=>{
       const f=read();
-      rec.frames.push(f);
-      if(f.transition)rec.saw=true;
-      /* stop once the transition has been seen and closed, or the budget expires */
-      if((rec.saw&&!f.transition)||performance.now()-t0>4000){rec.done=true;return}
+      /* A previous goTo can still be closing when the recorder is installed. Arm only
+         after seeing the engine at rest, so the recorder measures the transition the
+         click is about to start and never stops on the tail of the previous one. */
+      if(!f.transition)rec.armed=true;
+      if(rec.armed)rec.frames.push(f);
+      if(rec.armed&&f.transition)rec.saw=true;
+      if((rec.saw&&!f.transition)||performance.now()-t0>6000){rec.done=true;return}
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   });
 }
 async function readTransitionRecorder(page){
-  await page.waitForFunction(()=>window.__hosRec?.done===true,null,{timeout:6000}).catch(()=>{});
+  await page.waitForFunction(()=>window.__hosRec?.done===true,null,{timeout:9000}).catch(()=>{});
   const frames=await page.evaluate(()=>{const r=window.__hosRec?.frames||[];delete window.__hosRec;return r});
   let best=null;
   for(const f of frames){

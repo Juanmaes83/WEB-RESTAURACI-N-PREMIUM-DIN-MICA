@@ -386,10 +386,24 @@ async function session(label,viewport,isMobile){
     accent:getComputedStyle(document.documentElement).getPropertyValue('--dc-accent').trim()
   }));
   copyBefore.word=(await dominantWord(page)).text;
-  await page.evaluate(()=>window.RestaurantDepthCarousel.step(1));
-  const midSamples=[];
-  for(let s=0;s<3;s++){await page.waitForTimeout(90);midSamples.push(await geom())}
-  await page.waitForTimeout(1300);
+  /* Record the plates every animation frame inside the page. Three polls over the
+     debugger protocol could all land outside a short transition — the comment this
+     replaces said as much — so the gate was decided by RPC latency rather than by
+     the choreography. An in-page recorder cannot miss the frames it measures. */
+  await page.evaluate(()=>{
+    const shell=document.querySelector('.orbit-shell'),sr=shell.getBoundingClientRect();
+    const snap=()=>[...document.querySelectorAll('.dc-plate')].map(el=>{
+      const r=el.getBoundingClientRect();
+      return {index:Number(el.dataset.index),cx:+(r.left+r.width/2-sr.left).toFixed(1)};
+    });
+    window.__dcMid=[];
+    const t0=performance.now();
+    const tick=()=>{window.__dcMid.push(snap());if(performance.now()-t0<1200)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+    window.RestaurantDepthCarousel.step(1);
+  });
+  await page.waitForTimeout(1400);
+  const midSamples=await page.evaluate(()=>{const s=window.__dcMid||[];delete window.__dcMid;return s});
   const after=await geom();
 
   const byIndex=arr=>Object.fromEntries(arr.map(p=>[p.index,p]));
