@@ -396,14 +396,30 @@ async function session(label,viewport,isMobile){
       const r=el.getBoundingClientRect();
       return {index:Number(el.dataset.index),cx:+(r.left+r.width/2-sr.left).toFixed(1)};
     });
-    window.__dcMid=[];
+    /* Keep the recorder alive until its final animation-frame callback has
+       observed the stop flag. CI can schedule that callback after the test's
+       wait, so deleting the global array directly creates a pageerror in
+       window.__dcMid.push(...). */
+    window.__dcMid={frames:[],recording:true};
     const t0=performance.now();
-    const tick=()=>{window.__dcMid.push(snap());if(performance.now()-t0<1200)requestAnimationFrame(tick)};
+    const tick=()=>{
+      const recorder=window.__dcMid;
+      if(!recorder?.recording)return;
+      recorder.frames.push(snap());
+      if(performance.now()-t0<1200)requestAnimationFrame(tick);
+      else recorder.recording=false;
+    };
     requestAnimationFrame(tick);
     window.RestaurantDepthCarousel.step(1);
   });
   await page.waitForTimeout(1400);
-  const midSamples=await page.evaluate(()=>{const s=window.__dcMid||[];delete window.__dcMid;return s});
+  const midSamples=await page.evaluate(()=>{
+    const recorder=window.__dcMid;
+    if(recorder)recorder.recording=false;
+    const samples=recorder?.frames||[];
+    delete window.__dcMid;
+    return samples;
+  });
   const after=await geom();
 
   const byIndex=arr=>Object.fromEntries(arr.map(p=>[p.index,p]));
