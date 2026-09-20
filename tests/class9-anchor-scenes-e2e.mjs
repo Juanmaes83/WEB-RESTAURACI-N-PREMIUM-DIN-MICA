@@ -240,8 +240,16 @@ async function session(label,viewport,isMobile){
   /* ---- 6. the scene really changes ---- */
   const seen=[];
   for(const i of [0,2,4]){
-    await page.evaluate(v=>window.RestaurantAnchorScenes.goTo(v),i%dishes);
-    await page.waitForTimeout(1700);
+    const expected=i%dishes;
+    await page.evaluate(v=>window.RestaurantAnchorScenes.goTo(v),expected);
+    /* goTo() is progressive and synchronizes the authoritative base engine
+       asynchronously. A fixed sleep made desktop CI sample the previous scene
+       during that handoff, while mobile happened to finish sooner. Wait for the
+       observable settled contract instead of guessing a duration. */
+    await page.waitForFunction(expectedIndex=>{
+      const s=window.RestaurantAnchorScenes?.state?.();
+      return !!s&&s.restIndex===expectedIndex&&s.progress===0&&!s.committed;
+    },expected,{timeout:5000});
     seen.push(await page.evaluate(()=>{
       const bg=getComputedStyle(document.querySelector('.sc-scene-a .sc-subject')).backgroundImage||'';
       return (bg.match(/scene-\d+-[a-z-]+\.webp/)||['?'])[0];
