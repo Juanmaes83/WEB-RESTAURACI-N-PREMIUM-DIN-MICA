@@ -256,7 +256,16 @@
       &&Math.abs(current.x-stateAt(progress).x)<.02
       &&Math.abs(current.scale-stateAt(progress).scale)<.001;
     raf=settled?0:requestAnimationFrame(frame);
-    if(settled)root.dataset.travelerSettled='1';
+    if(settled){
+      /* Stopping the loop freezes whatever residual spin the last frame left, so
+         "settled" would otherwise mean "almost at rest" — a tilt that never decays
+         because no further frame ever runs. Land it exactly on the composition. */
+      if(current.spin!==0){
+        current.spin=0;
+        layer?.style.setProperty('--st-rot',`${current.rotation.toFixed(3)}deg`);
+      }
+      root.dataset.travelerSettled='1';
+    }
     else delete root.dataset.travelerSettled;
   }
   function kick(){
