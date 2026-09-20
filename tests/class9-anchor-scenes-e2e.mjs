@@ -50,12 +50,18 @@ async function session(label,viewport,isMobile){
 
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,null,{timeout:25000});
-  await page.waitForFunction(()=>!!window.RestaurantAnchorScenes,null,{timeout:25000});
-  await page.waitForTimeout(700);
-  const dishes=await page.locator('#orbit-stage .orbit-dish').count();
-
+  /* Anchor Scenes is a deferred engine: OFF means NOT LOADED, so waiting for its
+     runtime on a cold page waited for something that must not exist yet. Assert the
+     contract instead — the preset is offered while the engine is absent — and let
+     selectPreset below drive SELECT -> LOAD -> READY, which is where the runtime
+     legitimately appears. */
+  await page.waitForFunction(()=>!!document.querySelector('#motion-orbital-style option[value="anchor-scenes"]'),null,{timeout:25000});
   check(`${label} · Studio exposes the Anchor Scenes preset`,
     await page.evaluate(()=>!!document.querySelector('#motion-orbital-style option[value="anchor-scenes"]')));
+  check(`${label} · Anchor Scenes is not loaded before it is selected`,
+    (await page.evaluate(()=>!!window.RestaurantAnchorScenes))===false);
+  await page.waitForTimeout(700);
+  const dishes=await page.locator('#orbit-stage .orbit-dish').count();
 
   await selectPreset(page,'anchor-scenes','anchorScenes');
   await page.locator('#signature').scrollIntoViewIfNeeded();
@@ -485,7 +491,11 @@ async function reducedMotionSession(){
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page=await context.newPage();
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>!!window.RestaurantAnchorScenes,null,{timeout:25000});
+  /* Same deferred contract as the sessions above: the preset is offered while the
+     engine is still absent, and selecting it is what loads it. */
+  await page.waitForFunction(()=>!!document.querySelector('#motion-orbital-style option[value="anchor-scenes"]'),null,{timeout:25000});
+  check('reduced-motion \u00b7 Anchor Scenes is not loaded before it is selected',
+    (await page.evaluate(()=>!!window.RestaurantAnchorScenes))===false);
   await page.waitForTimeout(700);
   await selectPreset(page,'anchor-scenes','anchorScenes');
   await page.locator('#signature').scrollIntoViewIfNeeded();
