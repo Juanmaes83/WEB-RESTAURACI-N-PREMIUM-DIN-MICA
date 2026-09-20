@@ -574,6 +574,12 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
 
   new MutationObserver(()=>{
     if(!isScenes()||detailOpen())return;
+    /* An internal scene step synchronizes the hidden base engine asynchronously.
+       Its DOM mutation can arrive while the base counter still shows the previous
+       dish; rebuilding here would read that transient value and undo a circular
+       wrap (05 → 01). Anchor Scenes already owns the visual commit, so wait for the
+       counter observer to confirm the requested base index. */
+    if(baseSyncTarget!==null)return;
     /* Committing the index makes the Class 06 product layer rebuild #orbit-stage;
        rebuilding here mid-gesture would reset progress and abort the swap. */
     setTimeout(()=>{
