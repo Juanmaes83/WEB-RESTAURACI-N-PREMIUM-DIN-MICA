@@ -589,6 +589,10 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
        rebuilding here mid-gesture would reset progress and abort the swap. */
     setTimeout(()=>{
       if(!isScenes()||detailOpen())return;
+      /* The observer callback may have been queued before an internal goTo/complete
+         started its base synchronization. Re-check the latch at execution time too;
+         otherwise this delayed rebuild can overwrite the just-committed desktop scene. */
+      if(baseSyncTarget!==null||baseSyncMute)return;
       if(dragging||tween?.isActive()||progress>.001){pendingRebuild=true;return}
       rebuild();
     },40);
