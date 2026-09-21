@@ -289,7 +289,7 @@ Tests mínimos futuros:
 
 # 9. Definition of Done futura
 
-Release E sólo podrá declararse cerrada cuando:
+El contrato base de Release E se considera cerrado cuando:
 
 1. las cuatro capacidades estén implementadas o su exclusión esté documentada;
 2. la evidencia externa sea real y trazable;
@@ -317,7 +317,7 @@ HARDENING C — MOBILE + PERFORMANCE
 → PROJECT MODEL FINAL / FREEZE
 ```
 
-Release E ya tiene una rama de implementación separada y no modifica Release E con datos sintéticos. El siguiente cierre requiere CI de esta rama, preview y revisión humana antes de mergear.
+Release E ya está fusionada en `main` mediante PR #56. No modifica datos externos con valores sintéticos; cualquier conexión real futura requerirá Platform/Backend, CI, preview y revisión humana.
 
 
 ---
