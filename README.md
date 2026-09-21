@@ -177,9 +177,11 @@ Cada proyecto conserva su propia marca, contenido, carta, media, motion, módulo
 
 ---
 
-# Estado actual — 18 septiembre 2026
+# Estado actual — 21 septiembre 2026
 
 **Baseline operativo anterior a Hardening C:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`.
+
+**HEAD actual de `main`:** `23b4e58fa9c57aa889f663428bc704f5887229ab` — merge de PR #55.
 
 ## Producto visual consolidado
 
@@ -203,7 +205,7 @@ Cada proyecto conserva su propia marca, contenido, carta, media, motion, módulo
 - Release D — Multi-vertical ✅ PR #50
 - Production Hardening A — Base técnica indexable ✅ PR #53
 - Production Hardening B — SEO explícito por página ✅ PR #54
-- **Production Hardening C — Mobile + Performance: ACTIVO · PR #55**
+- **Production Hardening C — Mobile + Performance: CERRADO + MERGED · PR #55**
 
 Hardening C parte de un baseline frío medido y aplica el contrato:
 
@@ -219,7 +221,7 @@ Evidencia before: `docs/hardening-c-baseline-2026-09-18.json`.
 
 ## Qué falta para V1
 
-1. cerrar y mergear Hardening C tras CI/Vercel/revisión humana;
+1. Release E — GEO Authority, Citations & Indexation: investigación, contrato y diseño;
 2. Project Model Final: `schemaVersion`, normalización, migraciones y round-trip;
 3. Platform Layer: Auth + Projects + Cloud Project State + Cloud Media + cross-computer;
 4. Preview / Publish comercial;
