@@ -223,8 +223,8 @@ Evidencia before: `docs/hardening-c-baseline-2026-09-18.json`.
 
 ## Qué falta para V1
 
-1. Merge controlado de Release E (PR #56), después de la aprobación visual ya realizada;
-2. Project Model Final: `schemaVersion`, normalización, migraciones y round-trip;
+1. Project Model Final / Schema Freeze: contrato canónico v5, migraciones v1–v4, normalización y round-trip;
+2. Platform Layer: Auth + Projects + Cloud Project State + Cloud Media + cross-computer;
 3. Platform Layer: Auth + Projects + Cloud Project State + Cloud Media + cross-computer;
 4. Preview / Publish comercial;
 5. C2 adicional sólo si las métricas demuestran necesidad;
@@ -386,16 +386,8 @@ Estos documentos definen la dirección actual del producto. La documentación hi
 
 ## Estado actual SEO/GEO
 
-Hardening C está cerrado y fusionado en `main`. Release E está implementada en la rama
-`feat/seo-geo-release-e-authority-citations-indexation`, dentro de la Intelligence existente.
+Hardening C está cerrado y fusionado en `main`. Release E también está fusionada en `main` mediante PR #56.
 
-Estado verificado de Release E:
+Release E implementa el contrato de evidencia E1–E4 dentro de la Intelligence existente, con estado explícito cuando no hay conexión o medición. La revisión visual humana desktop y móvil fue aprobada antes del merge. No se han inventado datos ni se han conectado APIs externas desde el navegador.
 
-- PR #56 abierta, en draft y todavía no fusionada;
-- HEAD revisado: `df48159a7900e197496eaa5b71e7b62a8f85d91f`;
-- CI focalizado de Release E: verde;
-- preview Vercel: READY;
-- revisión visual humana desktop y móvil: aprobada;
-- no se han conectado APIs externas ni se han inventado datos.
-
-Las conexiones de Search Console, Bing Webmaster, IndexNow y la medición real de crawlers/citas permanecen desconectadas o no medidas hasta disponer de backend, autorización, proveedores definidos e ingestión con provenance. Por tanto, Release E está lista para merge técnico, pero su operación externa queda pendiente como trabajo posterior de Platform/Backend.
+Las conexiones de Search Console, Bing Webmaster, IndexNow y la medición real de crawlers/citas permanecen pendientes hasta disponer de backend, autorización, proveedores definidos, secretos seguros e ingestión con provenance. Eso pertenece a Platform/Backend, no al cierre visual de Release E.
