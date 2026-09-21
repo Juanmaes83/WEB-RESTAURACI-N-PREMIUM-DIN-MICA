@@ -1,7 +1,8 @@
 # RELEASE E — GEO Authority, Citations & Indexation
 
-**ESTADO:** CONTRATO E IMPLEMENTADO · CONEXIONES EXTERNAS OPCIONALES PENDIENTES DE BACKEND/AUTORIZACIÓN  
-**Orden obligatorio:** no iniciar Release E hasta cerrar Hardening C — Mobile + Performance mediante CI, Vercel, revisión humana y merge.  
+**ESTADO:** IMPLEMENTADA · CI VERDE · PREVIEW READY · REVISIÓN HUMANA DESKTOP/MÓVIL APROBADA · PENDIENTE DE MERGE  
+**Conexiones externas:** pendientes de backend/autorización  
+**Orden cumplido:** Hardening C — Mobile + Performance está fusionado en `main`. Release E está validada en PR #56, todavía abierta y en draft; no se ha fusionado.  
 **Objetivo:** ampliar Rubik SEO/GEO Core desde la optimización onsite y la medición post-publicación hacia autoridad externa verificable, descubrimiento/indexación, presencia de entidad y monitorización de citas en motores de IA.
 
  > La investigación de fuentes oficiales se ha realizado y el contrato base está implementado. La ausencia de credenciales o de una fuente conectada conserva `NOT_CONNECTED`, `NOT_MEASURED` o `UNKNOWN`; no se inventan menciones, reseñas, perfiles, citas, rankings ni estados de indexación.
@@ -341,6 +342,29 @@ Fuentes oficiales consultadas para el contrato:
 - [OpenAI Publishers and Developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq): `OAI-SearchBot` es una señal de rastreo/configuración; no garantiza citación.
 - [OpenAI web crawler guidance](https://help.openai.com/en/articles/20001243-advertiser-guidance-for-allowing-openai-web-crawlers): robots, WAF/CDN y respuestas 403/429 deben auditarse.
 
+## Estado de cierre de esta fase
+
+La implementación base de Release E queda validada para merge:
+
+- contrato E1–E4 implementado;
+- integración en la Intelligence existente;
+- estados desconectados honestos;
+- provenance y formularios manuales;
+- tests y workflow focalizado verdes;
+- preview Vercel READY;
+- revisión visual humana desktop y móvil aprobada.
+
+La PR #56 sigue abierta, en draft y sin merge. El merge requiere una decisión explícita.
+
 ## Alcance que permanece abierto
 
-La rama no declara E1–E4 operacionalmente conectados. Falta, deliberadamente, integrar credenciales y endpoints server-side verificables, definir proveedores Bing concretos y ejecutar ingestión real con provenance. Eso debe ser una fase posterior de Platform/Backend, no se simula desde el navegador.
+La rama no declara E1–E4 operacionalmente conectados. Falta, deliberadamente:
+
+- integrar credenciales y endpoints server-side verificables;
+- definir proveedores Bing concretos;
+- implementar autorización segura y almacenamiento de secretos;
+- ejecutar ingestión real con provenance;
+- definir histórico, frecuencia de refresco y observabilidad;
+- conectar fuentes reales para indexación, presencia, menciones y citas.
+
+Estas integraciones pertenecen a una fase posterior de Platform/Backend. No deben simularse desde el navegador ni bloquear el merge del contrato base ya validado.
