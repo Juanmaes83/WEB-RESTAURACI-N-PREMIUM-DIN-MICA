@@ -181,7 +181,7 @@ Cada proyecto conserva su propia marca, contenido, carta, media, motion, módulo
 
 **Baseline operativo anterior a Hardening C:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`.
 
-**main actual:** `234fa28e813c9374a2fdd84d54fde9ab380cc5a9`  
+**main actual:** `9fc3bc82283c68ff85b8e76015b4cf3df3ebf49b`  
 **Hardening C:** fusionado mediante PR #55.  
 **Release E:** fusionada mediante PR #56.  
 **Project Model Final / Schema Freeze v5:** fusionado mediante PR #57.
