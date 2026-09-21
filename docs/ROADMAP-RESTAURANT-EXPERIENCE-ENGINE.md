@@ -1,8 +1,10 @@
 # ROADMAP — RESTAURANT EXPERIENCE ENGINE + RESTAURANT STUDIO
 
 **Estado canónico:** 21 septiembre 2026  
-**Baseline:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`  
-**Merge de PR #55:** `23b4e58fa9c57aa889f663428bc704f5887229ab`  
+**main actual:** `main@234fa28e813c9374a2fdd84d54fde9ab380cc5a9`  
+**Hardening C:** fusionado mediante PR #55  
+**Release E:** fusionada mediante PR #56  
+**Schema Freeze v5:** fusionado mediante PR #57  
 **Objetivo V1:** una plataforma única y reusable para crear, editar, previsualizar y publicar múltiples webs premium de restauración sin tocar código.
 
 > Este documento sustituye los estados históricos intermedios que quedaron obsoletos después de los merges de Memories, Beverages, Mobile C1, Kinetic, Chromatic, Anatomy y SEO/GEO Release D. El historial completo sigue disponible en Git y en los PR correspondientes.
@@ -518,21 +520,18 @@ Ante cualquier nueva propuesta:
 
 ---
 
-## 10. RELEASE E — ESTADO ACTUAL
+## 10. ESTADO ACTUAL TRAS PROJECT MODEL FINAL
 
-Release E está implementada en la rama `feat/seo-geo-release-e-authority-citations-indexation` como extensión del panel existente SEO · GEO → Intelligence:
+- Production Hardening C está cerrado y fusionado en `main`.
+- Release E está cerrada y fusionada mediante PR #56.
+- Project Model Final / Schema Freeze v5 está cerrado y fusionado mediante PR #57.
+- La revisión visual humana desktop/móvil y los gates de CI correspondientes fueron aprobados antes de los merges.
+- Las integraciones externas de Release E siguen pendientes de Platform/Backend: Search Console, Bing Webmaster, IndexNow, crawlers y citas AI no están conectados ni simulados.
+- El contrato congelado está documentado en `docs/PROJECT-MODEL-FINAL-SCHEMA.md`.
+- El cierre operativo actual está documentado en `docs/PROJECT-STATE-CLOSEOUT-2026-09-21.md`.
 
-- E1 Indexation & Discovery: estados y resultado IndexNow sin confundir recepción con indexación.
-- E2 Entity Presence: registros de perfiles/mapas/directorios con entity match y provenance.
-- E3 Reputation & Mentions: tipos diferenciados y fuente trazable; sentimiento no medido por defecto.
-- E4 AI Citation Monitoring: observaciones puntuales de mención/cita, fuente, competidor y modelo.
+## 11. SIGUIENTE BLOQUE CANÓNICO
 
-Estado de validación:
+Platform Layer: Auth, Projects, Cloud Project State, Cloud Media, autosave y continuidad PC A → PC B. Después vendrán Preview/Publish comercial y Product Proof V1.
 
-- PR #56 abierta, en draft y sin merge;
-- HEAD: `df48159a7900e197496eaa5b71e7b62a8f85d91f`;
-- CI focalizado: verde;
-- preview Vercel: READY;
-- revisión visual humana desktop y móvil: aprobada.
-
-Las conexiones externas siguen desconectadas o no medidas hasta disponer de backend/autorización, proveedores definidos e ingestión con provenance. Search Console, Bing Webmaster, IndexNow y crawlers/citas reales no están conectados. Después del merge explícito de PR #56, el siguiente bloque canónico es Project Model Final / Schema Freeze y Platform Layer.
+No abrir otra aplicación, Studio, Store, CMS, Media Library o Project State.
