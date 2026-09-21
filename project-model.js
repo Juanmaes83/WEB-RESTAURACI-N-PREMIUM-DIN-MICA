@@ -198,6 +198,7 @@
       dishes:project.menu.dishes.length?clone(project.menu.dishes):clone(legacyConfig.dishes||[]),
       motion:Object.keys(project.motion).length?clone(project.motion):clone(legacyConfig.motion||{}),
       productDetail:clone(project.productDetail),
+      modules:clone(project.modules),
       memories:clone(project.modules.memories),
       beverages:clone(project.modules.beverages),
       anatomy:clone(project.modules.anatomy),
