@@ -44,7 +44,18 @@
   }
 
   function legacyToCanonical(input){
-    const source=object(input);
+    const envelope=object(input);
+    /* Class 04 persisted {config: <runtime config>}. Treat that wrapper as
+       legacy transport, not as a second durable namespace. Also understand
+       the intermediate v5 shape where the wrapper was temporarily preserved
+       under extensions.config. */
+    const wrapped=object(envelope.config||envelope.extensions?.config);
+    const source=Object.keys(wrapped).length?{...wrapped}:envelope;
+    if(Object.keys(wrapped).length){
+      for(const key of ['id','projectId','ownerId','name','slug','status','version','schemaVersion','createdAt','updatedAt']){
+        if(envelope[key]!==undefined)source[key]=envelope[key];
+      }
+    }
     const contentSource=object(source.content);
     const content={
       header:clone(contentSource.header||source.header||{}),
@@ -164,7 +175,33 @@
     runtime.beverages=clone(project.modules.beverages);
     runtime.anatomy=clone(project.modules.anatomy);
     runtime.scrollTraveler=clone(project.motion.scrollTraveler);
-    Object.assign(runtime,clone(project.extensions));
+    /* Compatibility projection only: existing Class 04/SEO code reads
+       config.*, while the persisted source remains canonical v5. */
+    runtime.config={
+      brand:clone(project.brand),
+      header:clone(project.content.header),
+      hero:clone(project.content.hero),
+      philosophy:clone(project.content.philosophy),
+      origin:clone(project.content.origin),
+      atmosphere:clone(project.content.atmosphere),
+      chef:clone(project.content.chef),
+      visit:clone(project.content.visit),
+      footer:clone(project.content.footer),
+      media:clone(project.media),
+      dishes:clone(project.menu.dishes),
+      motion:clone(project.motion),
+      productDetail:clone(project.productDetail),
+      memories:clone(project.modules.memories),
+      beverages:clone(project.modules.beverages),
+      anatomy:clone(project.modules.anatomy),
+      experiences:clone(project.experiences),
+      seo:clone(project.seoGeo),
+      seoGeo:clone(project.seoGeo),
+      publish:clone(project.publish)
+    };
+    const extensions=clone(project.extensions)||{};
+    delete extensions.config;
+    Object.assign(runtime,extensions);
     return runtime;
   }
 
