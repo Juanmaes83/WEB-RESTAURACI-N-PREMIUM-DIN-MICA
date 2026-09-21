@@ -69,6 +69,9 @@
     };
     const moduleSource=object(source.modules);
     const modules={
+      /* Keep all module-owned data (including location) in the canonical
+         namespace; the named fields below are compatibility conveniences. */
+      ...clone(moduleSource),
       optional:clone(moduleSource.optional||{}),
       memories:clone(moduleSource.memories||source.memories||{}),
       beverages:clone(moduleSource.beverages||source.beverages||{}),

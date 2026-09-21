@@ -75,7 +75,7 @@ try{
        rAF count is runner-dependent (CI may deliver 10–20fps) and does not
        measure correctness; the trajectory assertions below do. */
     window.__class5Samples=[];window.__class5T0=performance.now();
-    const checkpoints=[100,250,500,800,1100,1400,1700,2000];
+    const checkpoints=[100,250,500,650,750,850,950,1100,1400,1700,2000];
     const sample=()=>window.__class5Samples.push({t:performance.now()-window.__class5T0,solo:read(r.solo),feature:read(r.feature),others:r.others.map(id=>({id,...read(id)}))});
     window.__class5Timers=checkpoints.map(delay=>setTimeout(sample,delay));
   },r);
