@@ -1,8 +1,8 @@
 # RELEASE E — GEO Authority, Citations & Indexation
 
-**ESTADO:** IMPLEMENTADA · CI VERDE · PREVIEW READY · REVISIÓN HUMANA DESKTOP/MÓVIL APROBADA · PENDIENTE DE MERGE  
+**ESTADO:** IMPLEMENTADA · CI VERDE · PREVIEW READY · REVISIÓN HUMANA DESKTOP/MÓVIL APROBADA · FUSIONADA · PR #56  
 **Conexiones externas:** pendientes de backend/autorización  
-**Orden cumplido:** Hardening C — Mobile + Performance está fusionado en `main`. Release E está validada en PR #56, todavía abierta y en draft; no se ha fusionado.  
+**Orden cumplido:** Hardening C — Mobile + Performance está fusionado en `main`. Release E fue validada y fusionada mediante PR #56.  
 **Objetivo:** ampliar Rubik SEO/GEO Core desde la optimización onsite y la medición post-publicación hacia autoridad externa verificable, descubrimiento/indexación, presencia de entidad y monitorización de citas en motores de IA.
 
  > La investigación de fuentes oficiales se ha realizado y el contrato base está implementado. La ausencia de credenciales o de una fuente conectada conserva `NOT_CONNECTED`, `NOT_MEASURED` o `UNKNOWN`; no se inventan menciones, reseñas, perfiles, citas, rankings ni estados de indexación.
@@ -354,7 +354,11 @@ La implementación base de Release E queda validada para merge:
 - preview Vercel READY;
 - revisión visual humana desktop y móvil aprobada.
 
-La PR #56 sigue abierta, en draft y sin merge. El merge requiere una decisión explícita.
+La PR #56 está fusionada. La operación externa permanece deliberadamente pendiente de Platform/Backend.
+
+## Estado posterior al merge
+
+El contrato base queda cerrado. Las conexiones externas no forman parte de este cierre visual ni deben simularse desde el navegador.
 
 ## Alcance que permanece abierto
 
