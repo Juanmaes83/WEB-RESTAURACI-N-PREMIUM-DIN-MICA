@@ -11,6 +11,7 @@
   const CACHE_NAME='restaurant-premium-media-v1';
   let dbPromise;
   let mode='indexeddb';
+  const withTimeout=(promise,ms=2000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('IndexedDB operation timed out')),ms))]);
 
   function open(){
     if(dbPromise) return dbPromise;
@@ -25,7 +26,7 @@
       req.onsuccess=()=>resolve(req.result);
       req.onerror=()=>reject(req.error||new Error('IndexedDB open failed'));
       req.onblocked=()=>reject(new Error('IndexedDB upgrade blocked'));
-    }).catch(err=>{mode='fallback';throw err;});
+    }).catch(err=>{mode='fallback';dbPromise=undefined;throw err;});
     return dbPromise;
   }
 
@@ -64,12 +65,17 @@
 
   async function saveProject(project){
     const normalized=canonicalProject(project);
-    try{await tx(PROJECTS,'readwrite',s=>s.put(normalized));mode='indexeddb';return runtimeProject(normalized);}
+    try{
+      await withTimeout(tx(PROJECTS,'readwrite',s=>s.put(normalized)));
+      const persisted=await withTimeout(tx(PROJECTS,'readonly',s=>s.get(normalized.id)));
+      if(!persisted?.projectId)throw new Error('IndexedDB project readback failed');
+      mode='indexeddb';return runtimeProject(normalized);
+    }
     catch(err){mode='fallback';console.warn('IndexedDB project save failed; using localStorage fallback',err);return fallbackProjectSave(project);}
   }
   async function loadProject(id='restaurant-class4'){
     try{
-      const value=await tx(PROJECTS,'readonly',s=>s.get(id));mode='indexeddb';
+      const value=await withTimeout(tx(PROJECTS,'readonly',s=>s.get(id)));mode='indexeddb';
       const fallback=value?null:fallbackProjectLoad(id);
       return value?runtimeProject(value):fallback?runtimeProject(fallback):null;
     }catch{

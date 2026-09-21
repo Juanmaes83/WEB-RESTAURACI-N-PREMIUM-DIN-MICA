@@ -541,7 +541,7 @@
   function activateFromStudio(preview){
     const sel=$('#motion-orbital-style');if(!sel)return;
     sel.value=MODE;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));
-    window.RestaurantMotionStudio?.publish?.();
+    window.RestaurantMotionStudio?.publish?.({force:true});
     if(preview){window.RestaurantStudioShell?.close?.();setTimeout(()=>section?.scrollIntoView({behavior:'smooth',block:'start'}),140)}
   }
 
