@@ -181,7 +181,9 @@ Cada proyecto conserva su propia marca, contenido, carta, media, motion, módulo
 
 **Baseline operativo anterior a Hardening C:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`.
 
-**HEAD actual de `main`:** `23b4e58fa9c57aa889f663428bc704f5887229ab` — merge de PR #55.
+**Merge de PR #55:** `23b4e58fa9c57aa889f663428bc704f5887229ab`.
+
+La documentación posterior se actualiza directamente en `main` sin modificar el producto.
 
 ## Producto visual consolidado
 
@@ -323,7 +325,7 @@ NO retrasar V1 por polish móvil avanzado que no aporta al gate principal
    que la puerta del LAB. Gate 28/28 con guard de DOM: ninguna acción productiva interna
    apunta a `/labs/` ni abre pestaña nueva. Ver
    `docs/PHASE-1C-PRODUCT-CONSOLIDATION-GATE.md`.
-5. **Fase 2 — Memories: READY FOR HUMAN VISUAL REVIEW (recuperación visual completada).**
+5. **Fase 2 — Memories: CLOSED + MERGED — PR #32 (recuperación visual completada).**
    La primera entrega fue rechazada en revisión visual; se conservó la arquitectura
    —Project State, media compartida, Studio, persistencia— y se reconstruyó el producto:
    multimedia real (todas las medias de un recuerdo, en los cuatro destinos), vídeo con
