@@ -181,7 +181,10 @@ Cada proyecto conserva su propia marca, contenido, carta, media, motion, módulo
 
 **Baseline operativo anterior a Hardening C:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`.
 
-**Merge de PR #55:** `23b4e58fa9c57aa889f663428bc704f5887229ab`.
+**main actual:** `234fa28e813c9374a2fdd84d54fde9ab380cc5a9`  
+**Hardening C:** fusionado mediante PR #55.  
+**Release E:** fusionada mediante PR #56.  
+**Project Model Final / Schema Freeze v5:** fusionado mediante PR #57.
 
 La documentación posterior se actualiza directamente en `main` sin modificar el producto.
 
@@ -221,15 +224,20 @@ PROGRESSIVE
 
 Evidencia before: `docs/hardening-c-baseline-2026-09-18.json`.
 
+## Project Model Final / Schema Freeze
+
+**CERRADO + MERGED · PR #57.**
+
+El contrato canónico v5, las migraciones v1–v4, la normalización, la proyección runtime, el import/export y el round-trip semántico están implementados y documentados en `docs/PROJECT-MODEL-FINAL-SCHEMA.md`.
+
 ## Qué falta para V1
 
-1. Project Model Final / Schema Freeze: contrato canónico v5, migraciones v1–v4, normalización y round-trip;
-2. Platform Layer: Auth + Projects + Cloud Project State + Cloud Media + cross-computer;
-3. Platform Layer: Auth + Projects + Cloud Project State + Cloud Media + cross-computer;
-4. Preview / Publish comercial;
+1. Platform Layer: Auth + Projects + Cloud Project State + Cloud Media + autosave cross-computer;
+2. Preview / Publish comercial;
+3. Product Proof V1 con segundo restaurante y PC A → PC B sin tocar código;
+4. Conexiones server-side reales de Release E, sólo con proveedores, permisos, secretos y provenance aprobados;
 5. C2 adicional sólo si las métricas demuestran necesidad;
-6. Product Proof V1 con segundo restaurante y PC A → PC B sin tocar código;
-7. Mobile Studio completo queda post-V1.
+6. Mobile Studio completo queda post-V1.
 
 Fuente de verdad operativa: `docs/ROADMAP-RESTAURANT-EXPERIENCE-ENGINE.md`.
 
@@ -311,42 +319,15 @@ NO retrasar V1 por polish móvil avanzado que no aporta al gate principal
 
 # Roadmap actual
 
-1. **Fase 0 — CLOSED:** Class 20 + Optional Modules + Spanish Defaults.
-2. **Fase 1A — CLOSED:** Unified Product Detail.
-3. **Fase 1B — CLOSED:** experiencias autónomas dentro del mismo app shell. La In-App
-   Experience Shell (`class22-experience-shell.js`) abre Circular Dish Rotator, Dish
-   Stage y Cinematic Product Rail **dentro de la misma aplicación**, sobre el mismo
-   Project State; ninguna abre ya otra pestaña. Los LABs se conservan como evidencia y
-   regresión, no como punto de entrada del producto.
-4. **Fase 1C — CLOSED:** gate de consolidación. 11 Motion +
-   Product Detail + los tres módulos desde una sola app, un solo Project State y un solo
-   modelo de media. El producto dejó de depender de `/labs/`: las tres experiencias
-   tienen entrypoint productivo en `experiences/`, cargando el **mismo motor canónico**
-   que la puerta del LAB. Gate 28/28 con guard de DOM: ninguna acción productiva interna
-   apunta a `/labs/` ni abre pestaña nueva. Ver
-   `docs/PHASE-1C-PRODUCT-CONSOLIDATION-GATE.md`.
-5. **Fase 2 — Memories: CLOSED + MERGED — PR #32 (recuperación visual completada).**
-   La primera entrega fue rechazada en revisión visual; se conservó la arquitectura
-   —Project State, media compartida, Studio, persistencia— y se reconstruyó el producto:
-   multimedia real (todas las medias de un recuerdo, en los cuatro destinos), vídeo con
-   Play/Pause de verdad, los tres presets con gramática propia y los artefactos
-   materiales (Paper y Heritage Cloth). Gate 64/64. Detalle en
-   `docs/CLASS-23-MEMORIES.md` y auditoría de referencias en
-   `docs/CLASS-23-MEMORIES-VISUAL-RECOVERY-AUDIT.md`. La memoria del restaurante
-   entra como capacidad completa: `modules.memories` en el Project State, un panel en el
-   Studio de siempre, imagen **y** vídeo por la Media Library compartida, y UN motor con
-   tres presentaciones — Cinematic Memory Wall, Memory Stack y Editorial Journal.
-   Cambiar de preset no cambia los datos. Apagado por defecto y sin recuerdos
-   inventados. Detalle en `docs/CLASS-23-MEMORIES.md`.
-6. **Fase 3 — Beverages:** diseño + Studio + imagen/vídeo + Project State + Media Engine.
-7. **Fase 4 — Project Model final:** congelar contrato de datos antes de cloud.
-8. **Fase 5 — Platform Layer:** Auth + Projects + Cloud State + Cloud Media + autosave cross-computer.
-9. **Fase 6 — Preview / Publish:** draft → preview → published snapshot.
-10. **Fase 7 — Hardening V1:** responsive público, accesibilidad, performance, SEO, seguridad y desktop/browser QA.
-11. **Fase 8 — Product Proof V1:** segundo restaurante + continuidad PC A → PC B sin código.
-12. **Fase 9 — Mobile Studio Completion:** edición touch completa, cámara/galería, reorder, safe areas y QA móvil.
-
----
+1. **Fases 0–3 — CLOSED:** Studio base, Product Detail, experiencias, Memories y Beverages.
+2. **SEO/GEO A–D — CLOSED:** PRs #44, #45, #46 y #50.
+3. **Production Hardening A–C — CLOSED:** PRs #53, #54 y #55.
+4. **Release E — CLOSED + MERGED:** PR #56. El contrato E1–E4 existe dentro de Intelligence; las conexiones externas siguen pendientes de backend/autorización.
+5. **Project Model Final / Schema Freeze — CLOSED + MERGED:** PR #57. Contrato canónico v5 congelado.
+6. **Platform Layer — NEXT:** Auth, Projects, Cloud Project State, Cloud Media y continuidad cross-computer.
+7. **Preview / Publish comercial.**
+8. **Product Proof V1.**
+9. **Mobile Studio Completion post-V1.**
 
 # Gates
 
@@ -386,8 +367,6 @@ Estos documentos definen la dirección actual del producto. La documentación hi
 
 ## Estado actual SEO/GEO
 
-Hardening C está cerrado y fusionado en `main`. Release E también está fusionada en `main` mediante PR #56.
+Hardening C, Release E y Project Model Final están cerrados y fusionados en `main`. Release E no simula conexiones externas ni inventa métricas. Search Console, Bing Webmaster, IndexNow y la medición real de crawlers/citas quedan pendientes de Platform/Backend con autorización, secretos e ingestión con provenance.
 
-Release E implementa el contrato de evidencia E1–E4 dentro de la Intelligence existente, con estado explícito cuando no hay conexión o medición. La revisión visual humana desktop y móvil fue aprobada antes del merge. No se han inventado datos ni se han conectado APIs externas desde el navegador.
-
-Las conexiones de Search Console, Bing Webmaster, IndexNow y la medición real de crawlers/citas permanecen pendientes hasta disponer de backend, autorización, proveedores definidos, secretos seguros e ingestión con provenance. Eso pertenece a Platform/Backend, no al cierre visual de Release E.
+Cierre operativo: `docs/PROJECT-STATE-CLOSEOUT-2026-09-21.md`.
