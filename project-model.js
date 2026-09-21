@@ -122,8 +122,7 @@
 
   function normalize(input,options={}){
     const source=object(input);
-    const canonical=source.schemaVersion===SCHEMA_VERSION&&source.content&&source.menu
-      ?clone(source):legacyToCanonical(source);
+    const canonical=legacyToCanonical(source);
     const now=options.now||canonical.updatedAt||canonical.createdAt||null;
     canonical.schemaVersion=SCHEMA_VERSION;
     canonical.format=FORMAT;
