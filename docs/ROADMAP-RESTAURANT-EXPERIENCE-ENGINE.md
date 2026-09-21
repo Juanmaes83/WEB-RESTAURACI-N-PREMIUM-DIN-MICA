@@ -190,32 +190,14 @@ Hardening C quedó cerrado tras baseline before/after, CI verde, Vercel y revisi
 
 ### Release E — GEO Authority, Citations & Indexation
 
-**ESTADO: NO DESARROLLADO · REQUIERE INVESTIGACIÓN · EJECUTAR DESPUÉS DE HARDENING C.**
+**CERRADA + MERGED — PR #56.**
 
 Documento canónico: `docs/SEO-GEO-RELEASE-E-AUTHORITY-CITATIONS-INDEXATION.md`.
 
-Capacidades previstas:
+La capacidad E1–E4 está integrada dentro de la Intelligence existente y distingue evidencia medida de estados `NOT_CONNECTED` / `NOT_MEASURED`. La revisión visual humana desktop y móvil fue aprobada antes del merge. No se inventan datos ni se realiza scraping desde el navegador.
 
-1. **Indexation & Discovery** — Google Search Console + Bing Webmaster/IndexNow + OAI-SearchBot/crawlers.
-2. **Entity Presence Graph** — perfiles, mapas, directorios y presencia externa por vertical.
-3. **Reputation & Mentions** — reseñas, prensa, directorios, foros, Reddit, YouTube/podcasts y otras menciones con provenance.
-4. **AI Citation Monitoring** — consultas objetivo → menciones → citas → fuentes → competidores → evolución.
+Las conexiones reales de Search Console, Bing Webmaster, IndexNow, crawlers y citas AI quedan pendientes de Platform/Backend: requieren autenticación, secretos seguros, proveedores definidos, ingestión server-side y provenance verificable.
 
-Regla de ejecución:
-
-```text
-HARDENING C
-→ CI + VERCEL + HUMAN REVIEW + MERGE
-→ RELEASE E RESEARCH
-→ RELEASE E CONTRACT / DESIGN
-→ RELEASE E IMPLEMENTATION
-→ HUMAN REVIEW + MERGE
-→ PROJECT MODEL FINAL / FREEZE
-```
-
-Hardening C ya está cerrado. Release E es ahora el siguiente bloque y debe comenzar por investigación; no se permite convertir heurísticas o ausencia de datos en indexación/citación/autoridad demostrada.
-
----
 
 ## 2. CAPA VISUAL PRE-FREEZE — CERRADA
 
