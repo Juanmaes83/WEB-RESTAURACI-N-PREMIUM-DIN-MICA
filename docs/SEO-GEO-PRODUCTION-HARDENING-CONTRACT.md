@@ -12,7 +12,7 @@ Esta fase incorpora tres mejoras obligatorias:
 
 1. **Bloque A — Base técnica indexable ✅ CERRADO + MERGED · PR #53**
 2. **Bloque B — SEO explícito por página ✅ CERRADO + APROBADO · PR #54**
-3. **Bloque C — Mobile + Performance desde el principio · EN IMPLEMENTACIÓN · PR #55**
+3. **Bloque C — Mobile + Performance desde el principio · CERRADO + MERGED · PR #55**
 
 Queda **descartado** como requisito transversal el bloque de restricciones visuales del hilo de referencia. Las decisiones visuales pertenecen a cada producto/marca y no forman parte de RUBIK SEO/GEO Core.
 
@@ -324,7 +324,7 @@ Reglas:
             ↓ human review + merge
     PRODUCTION HARDENING B — PAGE SEO CONTRACT
             ↓ human review + merge
-    PRODUCTION HARDENING C — MOBILE + PERFORMANCE BASELINE · PR #55 ACTIVO
+    PRODUCTION HARDENING C — MOBILE + PERFORMANCE · PR #55 CERRADO + MERGED
             ↓ human review + merge
     RELEASE E — GEO AUTHORITY, CITATIONS & INDEXATION
             ↓ research → contract → implementation → human review + merge
