@@ -1,7 +1,8 @@
 # ROADMAP — RESTAURANT EXPERIENCE ENGINE + RESTAURANT STUDIO
 
-**Estado canónico:** 18 septiembre 2026  
+**Estado canónico:** 21 septiembre 2026  
 **Baseline:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`  
+**HEAD actual de `main`:** `23b4e58fa9c57aa889f663428bc704f5887229ab` — merge de PR #55  
 **Objetivo V1:** una plataforma única y reusable para crear, editar, previsualizar y publicar múltiples webs premium de restauración sin tocar código.
 
 > Este documento sustituye los estados históricos intermedios que quedaron obsoletos después de los merges de Memories, Beverages, Mobile C1, Kinetic, Chromatic, Anatomy y SEO/GEO Release D. El historial completo sigue disponible en Git y en los PR correspondientes.
@@ -166,7 +167,7 @@ Deuda posterior explícita, no blocker del merge D:
 - credenciales/proveedores reales donde corresponda;
 - despliegue del Core en otros repos Rubik mediante adapters, no clonando la web restaurante.
 
-### Production Hardening SEO/GEO — EN CURSO
+### Production Hardening SEO/GEO — CERRADO
 
 Contrato canónico: `docs/SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md`.
 
@@ -177,13 +178,15 @@ A — BASE TÉCNICA INDEXABLE ✅ PR #53
 → human review + merge completado
 B — SEO EXPLÍCITO POR PÁGINA ✅ PR #54
 → human review + merge completado
-C — MOBILE + PERFORMANCE BASELINE — ACTIVO · PR #55
+C — MOBILE + PERFORMANCE — CERRADO + MERGED · PR #55
 → baseline capturado → implementación progresiva → CI/Vercel → human review → merge
 ```
 
 Objetivo: que el Core no sólo calcule metadata/schema correctos, sino que la web publicada entregue HTML inicial completo, HTTP correcto, contrato SEO por URL y rendimiento móvil medible.
 
 El bloque de restricciones visuales queda descartado como requisito del Core. El despliegue masivo en otros productos Rubik queda detrás de este Production Hardening.
+
+Hardening C quedó cerrado tras baseline before/after, CI verde, Vercel y revisión visual humana. PR #55 se fusionó en `main` mediante el merge commit `23b4e58fa9c57aa889f663428bc704f5887229ab`.
 
 ### Release E — GEO Authority, Citations & Indexation
 
@@ -210,7 +213,7 @@ HARDENING C
 → PROJECT MODEL FINAL / FREEZE
 ```
 
-Release E no debe iniciarse antes de cerrar Hardening C. No se permite convertir heurísticas o ausencia de datos en indexación/citación/autoridad demostrada.
+Hardening C ya está cerrado. Release E es ahora el siguiente bloque y debe comenzar por investigación; no se permite convertir heurísticas o ausencia de datos en indexación/citación/autoridad demostrada.
 
 ---
 
@@ -474,9 +477,9 @@ Si requiere tocar HTML/JS/CSS, copiar el repo, cambiar ramas o usar LABs, V1 no 
         ↓
 3. SEO/GEO Production Hardening B — SEO explícito por página ✅ PR #54
         ↓
-4. SEO/GEO Production Hardening C — Mobile + Performance baseline ← ACTIVO · PR #55
-        ↓ human review + merge
-5. Release E — GEO Authority, Citations & Indexation ← NO DESARROLLADO / RESEARCH REQUIRED
+4. SEO/GEO Production Hardening C — Mobile + Performance ✅ PR #55
+        ↓ CI + Vercel + human review + merge completados
+5. Release E — GEO Authority, Citations & Indexation ← SIGUIENTE · NO DESARROLLADO / RESEARCH REQUIRED
         ↓ research → contract → implementation → human review + merge
 6. Project Model Final / schemaVersion + migrations
         ↓
