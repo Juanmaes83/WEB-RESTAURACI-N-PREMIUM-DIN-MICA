@@ -2,7 +2,7 @@
 
 **Estado canónico:** 21 septiembre 2026  
 **Baseline:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`  
-**HEAD actual de `main`:** `23b4e58fa9c57aa889f663428bc704f5887229ab` — merge de PR #55  
+**Merge de PR #55:** `23b4e58fa9c57aa889f663428bc704f5887229ab`  
 **Objetivo V1:** una plataforma única y reusable para crear, editar, previsualizar y publicar múltiples webs premium de restauración sin tocar código.
 
 > Este documento sustituye los estados históricos intermedios que quedaron obsoletos después de los merges de Memories, Beverages, Mobile C1, Kinetic, Chromatic, Anatomy y SEO/GEO Release D. El historial completo sigue disponible en Git y en los PR correspondientes.
@@ -35,7 +35,7 @@ Reglas:
 
 ---
 
-## 1. ESTADO REAL DEL PRODUCTO — 18/09/2026
+## 1. ESTADO REAL DEL PRODUCTO — 21/09/2026
 
 ### 1.1 Motion / Experience Engine
 
