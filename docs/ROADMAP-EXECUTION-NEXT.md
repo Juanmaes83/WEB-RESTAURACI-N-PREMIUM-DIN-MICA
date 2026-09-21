@@ -1,7 +1,7 @@
 # NEXT EXECUTION
 
 **Estado operativo:** 21/09/2026  
-**HEAD actual de `main`:** `23b4e58fa9c57aa889f663428bc704f5887229ab` — merge de PR #55.
+**Hardening C se fusionó en `main` mediante:** `23b4e58fa9c57aa889f663428bc704f5887229ab`.
 
 ## Cerrado y verificado
 
