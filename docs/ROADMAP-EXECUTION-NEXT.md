@@ -1,34 +1,44 @@
 # NEXT EXECUTION
 
-**Estado operativo:** 18/09/2026  
-**Baseline:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`
+**Estado operativo:** 21/09/2026  
+**HEAD actual de `main`:** `23b4e58fa9c57aa889f663428bc704f5887229ab` — merge de PR #55.
 
-1. **SEO/GEO Production Hardening C — Mobile + Performance** · ACTIVO en PR #55.
-   - baseline frío 390×844 / 1440×900;
-   - active-engine only;
-   - módulos OFF sin coste inicial;
-   - Studio/SEO/experiencias diferidos;
-   - media crítica vs below-fold;
-   - before/after + Vercel + revisión humana.
-2. **Release E — GEO Authority, Citations & Indexation** · NO DESARROLLADO / RESEARCH REQUIRED.
-   - empezar únicamente después de cerrar y mergear Hardening C;
-   - investigar APIs/proveedores, límites, provenance y contratos multi-vertical;
-   - Indexation & Discovery;
-   - Entity Presence Graph;
-   - Reputation & Mentions;
-   - AI Citation Monitoring.
-3. **Project Model Final / Schema Freeze**
+## Cerrado y verificado
+
+- Production Hardening A — PR #53.
+- Production Hardening B — PR #54.
+- Production Hardening C — Mobile + Performance — PR #55.
+- CI verde sobre el HEAD aprobado.
+- Vercel correcto.
+- Revisión visual humana desktop y móvil completada.
+- Release E no ha sido implementada.
+
+## Siguiente ejecución oficial
+
+1. **Release E — GEO Authority, Citations & Indexation — INVESTIGACIÓN.**
+   - inventariar qué datos existen ya en Release C Intelligence;
+   - revisar APIs oficiales y permisos de Google Search Console, Bing Webmaster/IndexNow y señales de crawlers;
+   - evaluar proveedores, límites, costes y estabilidad;
+   - definir provenance, estados UNKNOWN/NOT_CONNECTED/NOT_MEASURED y almacenamiento histórico;
+   - redactar el contrato multi-vertical antes de implementar.
+
+2. **Release E — diseño e implementación**, sólo después de cerrar la investigación y aprobar el contrato.
+
+3. **Project Model Final / Schema Freeze.**
    - `schemaVersion`, normalización, migraciones y round-trip.
-4. **Platform Layer**
-   - Auth / Projects / Cloud Project State / Cloud Media / cross-computer.
-5. **Preview / Publish comercial**
+
+4. **Platform Layer.**
+   - Auth, Projects, Cloud Project State, Cloud Media y continuidad cross-computer.
+
+5. **Preview / Publish comercial.**
    - draft/published snapshot, publish/unpublish y rollback básico.
-6. **C2 Performance adicional sólo si las métricas de Hardening C demuestran necesidad.**
-7. **Product Proof V1**
-   - segundo restaurante creado sólo desde el producto;
-   - PC A → PC B → publish sin GitHub/import manual.
-8. **Mobile Studio Completion** · post-V1.
 
-A y B de Production Hardening están cerrados y mergeados: PR #53 + PR #54.
+6. **C2 Performance adicional**, sólo si las métricas de Hardening C demuestran necesidad.
 
-Canonical context: `docs/ROADMAP-RESTAURANT-EXPERIENCE-ENGINE.md`.
+7. **Product Proof V1.**
+   - segundo restaurante creado desde el producto;
+   - PC A → PC B → publish sin GitHub ni import/export manual.
+
+8. **Mobile Studio Completion**, post-V1.
+
+**Contexto canónico:** `docs/ROADMAP-RESTAURANT-EXPERIENCE-ENGINE.md`.
