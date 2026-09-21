@@ -223,7 +223,7 @@ Evidencia before: `docs/hardening-c-baseline-2026-09-18.json`.
 
 ## Qué falta para V1
 
-1. Release E — GEO Authority, Citations & Indexation: investigación, contrato y diseño;
+1. Merge controlado de Release E (PR #56), después de la aprobación visual ya realizada;
 2. Project Model Final: `schemaVersion`, normalización, migraciones y round-trip;
 3. Platform Layer: Auth + Projects + Cloud Project State + Cloud Media + cross-computer;
 4. Preview / Publish comercial;
@@ -383,3 +383,19 @@ El segundo gate está diferido; no eliminado.
 - **Class 19 Motion Library:** [`docs/CLASS-19-MOTION-STUDIO-INTEGRATION.md`](docs/CLASS-19-MOTION-STUDIO-INTEGRATION.md)
 
 Estos documentos definen la dirección actual del producto. La documentación histórica de Classes y LABs se conserva como evidencia.
+
+## Estado actual SEO/GEO
+
+Hardening C está cerrado y fusionado en `main`. Release E está implementada en la rama
+`feat/seo-geo-release-e-authority-citations-indexation`, dentro de la Intelligence existente.
+
+Estado verificado de Release E:
+
+- PR #56 abierta, en draft y todavía no fusionada;
+- HEAD revisado: `df48159a7900e197496eaa5b71e7b62a8f85d91f`;
+- CI focalizado de Release E: verde;
+- preview Vercel: READY;
+- revisión visual humana desktop y móvil: aprobada;
+- no se han conectado APIs externas ni se han inventado datos.
+
+Las conexiones de Search Console, Bing Webmaster, IndexNow y la medición real de crawlers/citas permanecen desconectadas o no medidas hasta disponer de backend, autorización, proveedores definidos e ingestión con provenance. Por tanto, Release E está lista para merge técnico, pero su operación externa queda pendiente como trabajo posterior de Platform/Backend.

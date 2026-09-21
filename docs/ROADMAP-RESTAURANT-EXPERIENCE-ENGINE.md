@@ -528,3 +528,25 @@ Ante cualquier nueva propuesta:
   SÍ → evaluar e integrar por adapter/contrato.
   NO → no introducirla como deuda estructural.
 ```
+
+
+---
+
+## 10. RELEASE E — ESTADO ACTUAL
+
+Release E está implementada en la rama `feat/seo-geo-release-e-authority-citations-indexation` como extensión del panel existente SEO · GEO → Intelligence:
+
+- E1 Indexation & Discovery: estados y resultado IndexNow sin confundir recepción con indexación.
+- E2 Entity Presence: registros de perfiles/mapas/directorios con entity match y provenance.
+- E3 Reputation & Mentions: tipos diferenciados y fuente trazable; sentimiento no medido por defecto.
+- E4 AI Citation Monitoring: observaciones puntuales de mención/cita, fuente, competidor y modelo.
+
+Estado de validación:
+
+- PR #56 abierta, en draft y sin merge;
+- HEAD: `df48159a7900e197496eaa5b71e7b62a8f85d91f`;
+- CI focalizado: verde;
+- preview Vercel: READY;
+- revisión visual humana desktop y móvil: aprobada.
+
+Las conexiones externas siguen desconectadas o no medidas hasta disponer de backend/autorización, proveedores definidos e ingestión con provenance. Search Console, Bing Webmaster, IndexNow y crawlers/citas reales no están conectados. Después del merge explícito de PR #56, el siguiente bloque canónico es Project Model Final / Schema Freeze y Platform Layer.

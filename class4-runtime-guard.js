@@ -200,7 +200,7 @@
     await script('rubik-seo-geo-adapters.js','seoAdaptersRuntime');
     await chain([
       'rubik-seo-geo-media.js','rubik-seo-geo-release-b.js','rubik-seo-geo-intelligence.js',
-      'rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js','rubik-seo-geo-release-d-studio.js'
+      'rubik-seo-geo-release-e.js','rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js','rubik-seo-geo-release-d-studio.js','rubik-seo-geo-release-e-studio.js'
     ]);
     notifyConfigApplied();
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
