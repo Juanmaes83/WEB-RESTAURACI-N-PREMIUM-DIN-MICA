@@ -161,6 +161,7 @@
   function toRuntime(input){
     const project=normalize(input);
     const runtime=clone(project);
+    const legacyConfig=object(project.extensions?.config);
     runtime.id=project.projectId;
     runtime.header=clone(project.content.header);
     runtime.hero=clone(project.content.hero);
@@ -178,25 +179,28 @@
     /* Compatibility projection only: existing Class 04/SEO code reads
        config.*, while the persisted source remains canonical v5. */
     runtime.config={
+      /* Preserve legacy runtime-only fields until their canonical namespace has
+         a dedicated adapter; this object is never persisted as a second store. */
+      ...clone(legacyConfig),
       brand:clone(project.brand),
       header:clone(project.content.header),
       hero:clone(project.content.hero),
       philosophy:clone(project.content.philosophy),
       origin:clone(project.content.origin),
       atmosphere:clone(project.content.atmosphere),
-      chef:clone(project.content.chef),
+      chef:clone(project.chef||project.content.chef),
       visit:clone(project.content.visit),
       footer:clone(project.content.footer),
       media:clone(project.media),
-      dishes:clone(project.menu.dishes),
-      motion:clone(project.motion),
+      dishes:project.menu.dishes.length?clone(project.menu.dishes):clone(legacyConfig.dishes||[]),
+      motion:Object.keys(project.motion).length?clone(project.motion):clone(legacyConfig.motion||{}),
       productDetail:clone(project.productDetail),
       memories:clone(project.modules.memories),
       beverages:clone(project.modules.beverages),
       anatomy:clone(project.modules.anatomy),
       experiences:clone(project.experiences),
-      seo:clone(project.seoGeo),
-      seoGeo:clone(project.seoGeo),
+      seo:Object.keys(project.seoGeo).length?clone(project.seoGeo):clone(legacyConfig.seo||{}),
+      seoGeo:Object.keys(project.seoGeo).length?clone(project.seoGeo):clone(legacyConfig.seoGeo||{}),
       publish:clone(project.publish)
     };
     const extensions=clone(project.extensions)||{};
