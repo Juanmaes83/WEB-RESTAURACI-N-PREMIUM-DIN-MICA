@@ -1,0 +1,34 @@
+name: Project Model Schema Freeze
+
+on:
+  pull_request:
+    paths:
+      - 'project-model.js'
+      - 'class4-store.js'
+      - 'tests/project-model.mjs'
+      - 'docs/PROJECT-MODEL-FINAL-SCHEMA.md'
+      - '.github/workflows/project-model-schema.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-model-schema-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check project-model.js
+          node --check class4-store.js
+      - name: Migration and round-trip contract
+        run: node tests/project-model.mjs
