@@ -459,7 +459,7 @@
       driftST=gsap.timeline({scrollTrigger:{trigger:section,start:'top 78%',end:'bottom 62%',scrub:1}});
       nodes.forEach((n,i)=>{
         const mid=(nodes.length-1)/2;
-        driftST.fromTo(n,{'--ana-drift':((i-mid)*.62).toFixed(3)},
+        driftST.fromTo(n,{'--ana-drift':((i-mid)*.18).toFixed(3)},
           {'--ana-drift':0,duration:1,ease:'none'},0);
       });
     }

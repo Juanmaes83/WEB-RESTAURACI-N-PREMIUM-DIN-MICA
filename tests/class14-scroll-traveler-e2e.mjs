@@ -42,10 +42,17 @@ const state=page=>page.evaluate(()=>window.RestaurantScrollTraveler.state());
 
 async function boot(page,{timeout=30000}={}){
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>window.RestaurantStudioConfig&&window.RestaurantScrollTraveler,
-    null,{timeout});
+  await page.waitForFunction(()=>!!window.RestaurantStudioConfig,null,{timeout});
+  /* Public default is OFF, and OFF means the engine is not even loaded, so the
+     runtime cannot be waited for before the opt-in. Proving that is part of the
+     contract: the script must be absent until enabling asks for it. */
+  const travellerLoadedWhileOff=await page.evaluate(()=>!!window.RestaurantScrollTraveler);
+  check('OFF keeps the Scroll Traveler runtime unloaded',travellerLoadedWhileOff===false,
+    String(travellerLoadedWhileOff));
   /* Public default is OFF. This suite is the explicit opt-in proof. */
   await page.evaluate(()=>window.RestaurantStudioConfig.set('scrollTraveler.enabled',true));
+  /* ENABLE → LOAD → READY: the runtime appears because the opt-in asked for it. */
+  await page.waitForFunction(()=>!!window.RestaurantScrollTraveler,null,{timeout});
   await page.waitForFunction(()=>document.documentElement.dataset.scrollTraveler==='ready',
     null,{timeout});
   await page.waitForFunction(()=>{
@@ -522,6 +529,18 @@ async function land(page,anchor,fraction){
     `active ${off.active}, visible ${off.visible}, flag "${off.flag}"`);
   await page.evaluate(()=>document.querySelector('#studio-close')?.click());
   await page.waitForTimeout(600);
+  const offScrollDebug=await page.evaluate(()=>({
+    scrollY,
+    maxScroll:(document.scrollingElement?.scrollHeight||0)-innerHeight,
+    bodyClass:document.body.className,
+    htmlClass:document.documentElement.className,
+    bodyOverflow:getComputedStyle(document.body).overflowY,
+    htmlOverflow:getComputedStyle(document.documentElement).overflowY,
+    studioOpen:document.body.classList.contains('studio-open'),
+    studioAria:document.querySelector('#studio')?.getAttribute('aria-hidden'),
+    scrollingElement:document.scrollingElement?.tagName||''
+  }));
+  console.log('TRAVELER_OFF_SCROLL_DEBUG',JSON.stringify(offScrollDebug));
   const offScroll=await page.evaluate(async()=>{
     const rest=async()=>{
       let last=-1,stable=0;

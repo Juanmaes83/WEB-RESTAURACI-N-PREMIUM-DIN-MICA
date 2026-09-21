@@ -1,0 +1,67 @@
+name: SEO GEO Hardening C
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'app-v4.js'
+      - 'class4-store.js'
+      - 'public-progressive-loader.js'
+      - 'class*.js'
+      - 'styles-*.css'
+      - 'tests/hardening-c-performance.mjs'
+      - 'tests/mobile-first-product-gate.mjs'
+      - 'tests/static-server.mjs'
+      - 'docs/SEO-GEO-*.md'
+      - 'docs/MOBILE-FIRST*.md'
+      - 'docs/ROADMAP-*.md'
+      - 'docs/hardening-c-baseline-*.json'
+      - '.github/workflows/seo-geo-hardening-c.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-geo-hardening-c-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  performance-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install browsers
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium webkit
+
+      - name: Syntax checks
+        run: |
+          node --check tests/hardening-c-performance.mjs
+          node --check tests/mobile-first-product-gate.mjs
+          node --check tests/static-server.mjs
+
+      - name: Measure Hardening C
+        run: node tests/hardening-c-performance.mjs
+
+      - name: Mobile public regression
+        run: BROWSERS=chromium VIEWPORT=390 node tests/mobile-first-product-gate.mjs
+
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hardening-c-performance
+          path: |
+            output/playwright/hardening-c/
+            output/playwright/mobile-first/
+          if-no-files-found: warn
+          retention-days: 14

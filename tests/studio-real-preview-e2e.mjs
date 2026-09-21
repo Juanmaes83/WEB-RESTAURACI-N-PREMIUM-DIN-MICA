@@ -16,8 +16,9 @@ try{
   });
 
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>window.RestaurantStudioConfig&&window.RestaurantStudioPreview,{timeout:30000});
+  await page.waitForFunction(()=>window.RestaurantStudioConfig,{timeout:30000});
   await page.locator('.studio-open').click();
+  await page.waitForFunction(()=>window.RestaurantStudioPreview,{timeout:30000});
   await page.waitForFunction(()=>document.body.classList.contains('studio-open'));
   await page.waitForSelector('#studio-preview-frame');
 

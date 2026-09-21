@@ -8,7 +8,10 @@
     root.RubikSEOGeoCore=core;if(root.RestaurantDefaults)root.RestaurantDefaults.seo=core.defaults();
     const loadStudioD=()=>{if(document.querySelector('script[data-seo-release-d-studio]'))return;const d=document.createElement('script');d.src='rubik-seo-geo-release-d-studio.js';d.dataset.seoReleaseDStudio='1';document.body.appendChild(d);};
     const loadAdapters=()=>{if(root.RubikSEOGeoAdapters){loadStudioD();return;}if(document.querySelector('script[data-seo-adapters-runtime]'))return;const s=document.createElement('script');s.src='rubik-seo-geo-adapters.js';s.dataset.seoAdaptersRuntime='1';s.onload=()=>{root.dispatchEvent(new CustomEvent('rubik:seo-adapters-ready'));loadStudioD();};document.head.appendChild(s);};
-    if(document.readyState==='loading')setTimeout(loadAdapters,0);else loadAdapters();
+    /* Hardening C: SEO/GEO adapters and Release D are capabilities, never cold-load
+       dependencies. The explicit request is emitted by the deferred SEO Studio loader. */
+    document.addEventListener('rubik:seo-geo-request',loadAdapters,{once:true});
+    if(new URLSearchParams(location.search).get('review')==='seo-geo-d')loadAdapters();
   }
 })(globalThis,function(getAdapters){
 'use strict';

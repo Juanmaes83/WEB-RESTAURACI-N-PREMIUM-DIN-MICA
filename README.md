@@ -177,144 +177,57 @@ Cada proyecto conserva su propia marca, contenido, carta, media, motion, módulo
 
 ---
 
-# Estado actual — 8 septiembre 2026
+# Estado actual — 18 septiembre 2026
 
-## Motion / Experiences
+**Baseline operativo anterior a Hardening C:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`.
 
-**11/11 capacidades Motion están construidas y catalogadas en Studio.**
+## Producto visual consolidado
 
-Class 19 — Motion + Module Studio Integration: ✅ aprobada y mergeada.
+- **18 elementos Motion**: 13 presets/coreografías, Scroll Traveler y 4 experiencias completas.
+- Unified Product Detail ✅
+- Optional Modules ✅
+- Memories ✅ PR #32
+- Beverages ✅ PR #35
+- Public Mobile Foundation ✅ PR #40
+- Real Studio Mobile Preview C1 ✅ PR #42
+- Kinetic Product Selector ✅ PR #47
+- Chromatic Ingredient Wipe ✅ PR #48
+- Anatomy Theater ✅ PR #49
+- Deep Studio Companions ✅ PR #52
 
-Catálogo actual:
+## RUBIK SEO/GEO Core
 
-1. Elegant Orbit
-2. Urban Acrobatics
-3. Editorial Flow
-4. Cinematic Depth Carousel
-5. Precomposed Anchor Scenes
-6. Orbital Food Slider
-7. Circular Dish Rotator
-8. Pizza Slice Orbit · Premium
-9. Scroll Traveler
-10. Dish Stage
-11. Cinematic Product Rail
+- Release A — Search-Ready Core ✅ PR #44
+- Release B — Content & Media ✅ PR #45
+- Release C — Intelligence & GEO ✅ PR #46
+- Release D — Multi-vertical ✅ PR #50
+- Production Hardening A — Base técnica indexable ✅ PR #53
+- Production Hardening B — SEO explícito por página ✅ PR #54
+- **Production Hardening C — Mobile + Performance: ACTIVO · PR #55**
 
-### Product Detail
-
-Class 21 — Unified Product Detail: ✅ aprobada y mergeada.
-
-- seis motores comparten la ficha existente;
-- Dish Stage y Cinematic Product Rail usan adapters;
-- Pizza conserva su modelo propio;
-- configuración ON/OFF y campos desde el Studio existente;
-- mismo Project State.
-
-### Product Consolidation
-
-**Fase 1B — CLOSED. Fase 1C — READY FOR HUMAN VISUAL REVIEW.**
-
-Circular Dish Rotator, Dish Stage y Cinematic Product Rail se abren **dentro de la misma aplicación** (1B) y, desde 1C, desde sus propios entrypoints productivos en `experiences/`: el producto ya no carga `/labs/` ni como entrada ni como runtime. Ninguna se convirtió en preset y ningún LAB se borró.
-
-El motor del rotador se promovió a la raíz para conseguirlo sin duplicar nada: **una implementación, dos puertas** — la productiva y la histórica del LAB cargan exactamente los mismos ficheros. Detalle en `docs/PHASE-1C-PRODUCT-CONSOLIDATION-GATE.md`.
-
-### Memories
-
-**Fase 2 — READY FOR HUMAN VISUAL REVIEW.**
-
-Un solo dominio de datos (`modules.memories.items[]`) y tres presentaciones. Recuerdos,
-eventos, testimonios, prensa e hitos: el tipo es data, no cinco sistemas. **Varias
-imágenes y vídeos por recuerdo**, todas alcanzables en Wall, Stack, Journal y en la ficha
-ampliada, desde la **misma** Media Library (`RestaurantStore`), con referencias lógicas
-(`project/memories/<item>/<media>`) en el Project State — nunca un `blob:`. El orden de
-`media[]` es dato y `media[0]` es la portada.
-
-Cada recuerdo puede llevar un **tratamiento material** —papel de archivo con grabado
-cinético, o tela con solver Verlet— elegido en el Studio y pintado en canvas 2D, sin traer
-WebGL al sitio.
-
-Nuevo y **compartido** para Fase 3: `RestaurantMedia` (resolución de media, sin almacén
-propio) y `RestaurantMediaPicker` (el selector de Media Library que el producto no
-tenía). Beverages los reutilizará sin tocarlos.
-
-`enabled:false` por defecto: cero sección, cero espacio, cero vídeo, cero observers.
-
----
-
-## Optional Modules
-
-Class 20 — Optional Modules / Studio Integration: ✅ aprobada y mergeada.
-
-Incluye productivamente:
-
-- Location / Google Maps;
-- Social / Reputation;
-- WhatsApp Contact / Concierge;
-- defaults públicos en español;
-- mismo Studio y mismo Project State.
-
----
-
-## Section Experiences pendientes
-
-### Memories
-
-Debe construirse como Section Experience configurable desde el mismo Studio.
-
-Dirección:
+Hardening C parte de un baseline frío medido y aplica el contrato:
 
 ```text
-MEMORIES ENGINE
-├── Cinematic Memory Wall
-├── Memory Stack
-├── Editorial Journal
-└── optional material artifacts
+INITIAL
+= shell + config + active engine + critical media
+
+PROGRESSIVE
+= optional modules + inactive engines + section experiences + Studio
 ```
 
-**Requisito obligatorio:** panel de personalización con soporte de **imagen y vídeo**, selección desde la Media Library, metadatos, orden/featured, preview y persistencia.
+Evidencia before: `docs/hardening-c-baseline-2026-09-18.json`.
 
-### Beverages
+## Qué falta para V1
 
-Dirección:
+1. cerrar y mergear Hardening C tras CI/Vercel/revisión humana;
+2. Project Model Final: `schemaVersion`, normalización, migraciones y round-trip;
+3. Platform Layer: Auth + Projects + Cloud Project State + Cloud Media + cross-computer;
+4. Preview / Publish comercial;
+5. C2 adicional sólo si las métricas demuestran necesidad;
+6. Product Proof V1 con segundo restaurante y PC A → PC B sin tocar código;
+7. Mobile Studio completo queda post-V1.
 
-```text
-BEVERAGE EXPERIENCE
-├── Beverage Cellar
-├── Bottle Rail
-├── Cocktail Stage
-└── Minimal Wine List
-```
-
-**Requisito obligatorio:** panel de personalización con soporte de **imagen y vídeo**, datos de bebida, precio, maridaje, disponibilidad, orden/featured, preview y persistencia.
-
-Regla:
-
-```text
-MEMORIES ─┐
-BEVERAGES ├─→ ONE MEDIA ENGINE / ONE MEDIA LIBRARY
-MENU      ┤
-BRAND     ┘
-```
-
-No crear uploaders, librerías o stores de media paralelos.
-
----
-
-## Platform Layer pendiente
-
-Antes de considerar V1 comercialmente cerrado faltan:
-
-- autenticación / cuentas;
-- lista de proyectos;
-- Project State remoto;
-- Media Library remota;
-- autosave remoto;
-- sincronización entre ordenadores;
-- duplicar / crear proyecto;
-- drafts + published snapshot;
-- publicación desde Studio;
-- permisos/seguridad.
-
-La edición móvil completa del Studio queda **fuera del gate V1**, pero permanece explícitamente planificada como fase posterior.
+Fuente de verdad operativa: `docs/ROADMAP-RESTAURANT-EXPERIENCE-ENGINE.md`.
 
 ---
 

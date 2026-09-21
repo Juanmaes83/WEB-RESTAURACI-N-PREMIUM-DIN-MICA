@@ -142,6 +142,12 @@
   document.getElementById('class6-preview-language').addEventListener('click',()=>{const lang=editLocale.value;localStorage.setItem('restaurant-locale',lang);window.dispatchEvent(new CustomEvent('restaurant:locale-request',{detail:{lang}}));window.RestaurantStudioShell?.close?.();setTimeout(()=>document.getElementById('top')?.scrollIntoView({behavior:'smooth'}),80)});
   document.getElementById('class6-preview-dish').addEventListener('click',()=>{window.RestaurantStudioShell?.close?.();setTimeout(()=>{document.getElementById('signature')?.scrollIntoView({behavior:'smooth',block:'start'});window.dispatchEvent(new CustomEvent('restaurant:class6-open-dish',{detail:{id:dishSelect.value,lang:editLocale.value}}))},160)});
 
-  const loadRuntime=()=>{if(document.querySelector('script[data-class6-runtime]'))return;const s=document.createElement('script');s.src='class6-product.js';s.dataset.class6Runtime='1';document.body.appendChild(s)};
+  /* class4-runtime-guard.js loads this same runtime under data-class6-product-runtime.
+     Guarding on a different attribute meant neither loader could see the other, so
+     class6-product.js executed twice and the two closures kept independent `locale`
+     state: one still on ES, one switched to EN, each rewriting the public copy the
+     other had just written. Both loaders now claim the same marker, whichever wins. */
+  const CLASS6_RUNTIME='class6-product-runtime';
+  const loadRuntime=()=>{if(document.querySelector(`script[data-${CLASS6_RUNTIME}]`))return;const s=document.createElement('script');s.src='class6-product.js';s.dataset.class6ProductRuntime='1';document.body.appendChild(s)};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(loadRuntime,140));else setTimeout(loadRuntime,140);
 })();

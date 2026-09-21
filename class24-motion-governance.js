@@ -96,7 +96,12 @@
       }
     }
     syncTraveler();
-    return !!card&&!!tuner&&!!pageGroup;
+    /* HARDENING C — the Traveler is a deferred capability that is OFF by default, so
+       its tuner legitimately does not exist on a cold load. Governance is complete
+       once the library itself is grouped; the tuner is adopted later, when enabling
+       the Traveler actually loads it (the config-applied listener re-runs this). */
+    if(!card||!pageGroup)return false;
+    return tuner?true:!travellerOn();
   }
 
   function syncTraveler(){
@@ -140,19 +145,33 @@
     return complete;
   }
 
-  let scheduled=false;
+  /* The observer watches the whole document because the Studio DOM is built
+     progressively. Two rules keep that safe: it never reacts to its own writes, and
+     it re-arms on a task (not a microtask), so the event loop always gets a turn
+     even while governance is still waiting for a capability to arrive. */
+  let scheduled=false,watching=false;
   const observer=new MutationObserver(()=>{
     if(scheduled)return;scheduled=true;
-    queueMicrotask(()=>{
+    setTimeout(()=>{
       scheduled=false;
-      if(apply())observer.disconnect();
-    });
+      stopWatching();
+      if(!apply())startWatching();
+    },0);
   });
-  observer.observe(document.documentElement,{subtree:true,childList:true});
-  document.addEventListener('restaurant:config-applied',()=>{applyCapability();syncTraveler();});
-  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))setTimeout(apply,180)},true);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(apply,80));
-  else setTimeout(apply,80);
+  function startWatching(){
+    if(watching)return;watching=true;
+    observer.observe(document.documentElement,{subtree:true,childList:true});
+  }
+  function stopWatching(){
+    if(!watching)return;watching=false;
+    observer.disconnect();observer.takeRecords();
+  }
+  const reapply=()=>{stopWatching();if(!apply())startWatching()};
+  startWatching();
+  document.addEventListener('restaurant:config-applied',()=>{applyCapability();syncTraveler();reapply();});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))setTimeout(reapply,180)},true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(reapply,80));
+  else setTimeout(reapply,80);
 
   window.RestaurantMotionGovernance={
     apply,
@@ -162,16 +181,26 @@
   };
 })();
 
-/* CLASS 25 · BEVERAGE EXPERIENCE — additive capability loader.
-   This does not make Beverages part of Motion Governance; this file is simply the
-   newest guaranteed top-level entrypoint in the Half Orbit product line. The loader
-   itself waits for the shared Media/Studio APIs and owns the deterministic chain. */
+/* CLASS 25 · BEVERAGE EXPERIENCE — progressive capability loader.
+   Hardening C: OFF means no initial network cost. Load only for review, enabled state
+   or once the user opens Studio and needs the editor. */
 (() => {
   'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-class25-beverage-loader]'))return;
-    const s=document.createElement('script');s.src='class25-beverage-loader.js';s.dataset.class25BeverageLoader='1';document.body.appendChild(s);
+  if(window.parent!==window)return;
+  const review=new URLSearchParams(location.search).get('review')==='beverages';
+  let requested=false;
+  const enabled=()=>window.RestaurantStudioConfig?.get?.('beverages.enabled')===true;
+  const load=async()=>{
+    if(requested||document.querySelector('script[data-class25-beverage-loader]'))return;
+    requested=true;
+    try{
+      await window.RestaurantProgressiveRuntime?.loadSharedMedia?.();
+      const s=document.createElement('script');s.src='class25-beverage-loader.js';s.dataset.class25BeverageLoader='1';document.body.appendChild(s);
+    }catch(e){requested=false;console.error('[progressive] beverages',e)}
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,300));
-  else setTimeout(load,300);
+  const maybe=()=>{if(review||enabled())load()};
+  document.addEventListener('restaurant:config-applied',maybe);
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))load()},true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(maybe,120),{once:true});
+  else setTimeout(maybe,120);
 })();

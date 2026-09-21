@@ -44,12 +44,15 @@ async function boot(context) {
   page.errors = errors;
   await page.goto(`${BASE}/`, {waitUntil: 'domcontentloaded', timeout: 45000});
   await page.waitForFunction(() => !!window.RestaurantStudioConfig, null, {timeout: 30000});
-  await page.waitForFunction(() => !!window.RestaurantMemoriesEngine, null, {timeout: 30000});
-  await wait(page, 600);
+  /* Hardening C contract: disabled Memories has zero initial runtime cost. */
+  check('Memories OFF has no cold runtime', await page.evaluate(() => !window.RestaurantMemoriesEngine));
+  await wait(page, 250);
   return page;
 }
-const enable = page => page.evaluate(() =>
-  window.RestaurantStudioConfig.set('modules.memories.enabled', true));
+const enable = async page => {
+  await page.evaluate(() => window.RestaurantStudioConfig.set('modules.memories.enabled', true));
+  await page.waitForFunction(() => !!window.RestaurantMemoriesEngine, null, {timeout: 30000});
+};
 const openPanel = async page => {
   await page.evaluate(() => {
     if (!document.querySelector('#studio.is-open')) document.querySelector('.studio-open')?.click();

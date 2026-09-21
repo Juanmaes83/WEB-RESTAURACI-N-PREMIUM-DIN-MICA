@@ -53,225 +53,239 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(install,500));else setTimeout(install,500);
 })();
-/* CLASS 08 · PROJECT 01 — load the Depth Carousel preset additively.
-   index.html stays untouched: the guard is the guaranteed entrypoint. */
+/* HARDENING C — progressive public capability loader.
+   Public cold load only keeps shell/config, active default engine and critical product
+   detail. Inactive engines, optional section experiences and Studio-only catalogues
+   load on demand from canonical Project State or explicit user interaction. */
 (() => {
   'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-depth-carousel-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class8-depth-carousel.js';s.dataset.depthCarouselRuntime='1';
-    document.body.appendChild(s);
+  const root=document.documentElement;
+  const loaded=new Map();
+  const script=(src,attr='progressiveRuntime')=>{
+    const existing=[...document.scripts].find(s=>s.src&&s.src.split('/').pop()===src);
+    /* Parser-inserted core scripts have already executed by the time the
+       progressive guard runs. Never impose an artificial timeout on them. */
+    if(existing)return Promise.resolve(existing);
+    if(loaded.has(src))return loaded.get(src);
+    const p=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.dataset[attr]='1';s.onload=()=>{s.dataset.loaded='1';resolve(s)};s.onerror=()=>reject(new Error('Failed to load '+src));document.body.appendChild(s)});
+    loaded.set(src,p);return p;
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,60));
-  else setTimeout(load,60);
-})();
+  const style=(href,key)=>{if([...document.styleSheets].some(s=>s.href&&s.href.split('/').pop()===href)||document.querySelector(`link[data-${key}]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset[key.replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]='1';document.head.appendChild(l)};
+  const chain=async list=>{for(const src of list)await script(src)};
+  const notifyConfigApplied=()=>document.dispatchEvent(new CustomEvent('restaurant:config-applied'));
+  const cfg=path=>window.RestaurantStudioConfig?.get?.(path);
+  const review=new URLSearchParams(location.search).get('review')||'';
+  /* Review URLs are explicit presentation contracts. They must win over any
+     persisted project mode, otherwise deferred boot can briefly activate the
+     capability and then restore the saved default (usually elegant). */
+  const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,modulesPromise=null,seoStudioPromise=null;
 
-/* CLASS 09 · PROJECT 02 — load the Anchor Scenes preset additively.
-   Same pattern as Project 01: index.html stays untouched. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-anchor-scenes-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class9-anchor-scenes.js';s.dataset.anchorScenesRuntime='1';
-    document.body.appendChild(s);
+  const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
+    await script('restaurant-media.js','sharedMediaRuntime');
+    await script('restaurant-media-picker.js','sharedMediaPickerRuntime');
+  })();
+
+  const modeLoaders={
+    'editorial-flow':()=>script('class7-editorial-flow.js','editorialFlowRuntime'),
+    'depth-carousel':()=>script('class8-depth-carousel.js','depthCarouselRuntime'),
+    'anchor-scenes':()=>script('class9-anchor-scenes.js','anchorScenesRuntime'),
+    'orbital-food':()=>script('class10-orbital-food.js','orbitalFoodRuntime'),
+    'pizza-slice-orbit':()=>chain(['class11-pizza-slice-orbit.js','class12-pizza-premium.js']),
+    'half-orbit':()=>script('class24-half-orbit-selector.js','halfOrbitRuntime'),
+    'chromatic-ingredient-wipe':()=>script('class25-chromatic-ingredient-wipe.js','chromaticWipeRuntime'),
+    'circular-product':()=>loadNative(),
+    'dish-stage-product':()=>loadNative(),
+    'cinematic-rail-product':()=>loadNative()
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,80));
-  else setTimeout(load,80);
-})();
-
-/* CLASS 10 · PROJECT 03 — load the Orbital Food Slider preset additively.
-   Same pattern as Projects 01 and 02: index.html stays untouched. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-orbital-food-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class10-orbital-food.js';s.dataset.orbitalFoodRuntime='1';
-    document.body.appendChild(s);
+  const loadNative=async()=>{style('styles-native-product-engines.css','native-product-engines-styles');await script('native-product-engines.js','nativeProductEnginesRuntime')};
+  let studioCorePromise=null;
+  const loadStudioCore=()=>studioCorePromise??=(async()=>{
+    await script('class5-studio-motion.js','studioMotionRuntime');
+    await script('studio-real-preview.js','studioRealPreviewRuntime');
+  })().catch(e=>{studioCorePromise=null;console.error('[progressive] Studio core',e);throw e});
+  const progressiveModeLabels={
+    'editorial-flow':'Editorial Flow','depth-carousel':'Depth Carousel','anchor-scenes':'Anchor Scenes',
+    'orbital-food':'Orbital Food','pizza-slice-orbit':'Pizza Slice Orbit','half-orbit':'Half Orbit Selector',
+    'chromatic-ingredient-wipe':'Chromatic Ingredient Wipe'
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,100));
-  else setTimeout(load,100);
-})();
-
-/* CLASS 11 · PROJECT 07 — load the Pizza Slice Orbit preset additively.
-   Same pattern as Projects 01, 02 and 03: index.html stays untouched. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-pizza-slice-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class11-pizza-slice-orbit.js';s.dataset.pizzaSliceRuntime='1';
-    document.body.appendChild(s);
+  const ensureProgressiveOptions=()=>{
+    const select=document.querySelector('#motion-orbital-style');if(!select)return;
+    Object.entries(progressiveModeLabels).forEach(([value,label])=>{
+      if(!select.querySelector(`option[value="${value}"]`)){const option=document.createElement('option');option.value=value;option.textContent=label;select.appendChild(option)}
+    });
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,120));
-  else setTimeout(load,120);
-})();
 
-/* CLASS 12 · PROJECT 07 PREMIUM — load the product-discovery layer additively.
-   It presents; class11 keeps the approved motion engine. index.html stays untouched. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-pizza-premium-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class12-pizza-premium.js';s.dataset.pizzaPremiumRuntime='1';
-    document.body.appendChild(s);
+  /* A deferred engine reports READY through its own data-* flag on <html>. The map
+     is what turns "the script finished loading" into the observable contract
+     LOAD → READY, so a replay can be retried until the runtime is really mounted. */
+  const modeReady={
+    'depth-carousel':()=>root.dataset.depthCarousel==='ready',
+    'anchor-scenes':()=>root.dataset.anchorScenes==='ready',
+    'orbital-food':()=>root.dataset.orbitalFood==='ready',
+    'pizza-slice-orbit':()=>root.dataset.pizzaSliceOrbit==='ready',
+    'half-orbit':()=>root.dataset.halfOrbit==='ready',
+    'chromatic-ingredient-wipe':()=>root.dataset.chromaticWipe==='ready',
+    'circular-product':m=>root.dataset.nativeProductEngine===m,
+    'dish-stage-product':m=>root.dataset.nativeProductEngine===m,
+    'cinematic-rail-product':m=>root.dataset.nativeProductEngine===m
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,140));
-  else setTimeout(load,140);
-})();
-
-/* CLASS 14 · PROJECT 09 — load the Scroll Traveler additively.
-   A page-level capability, transversal to every product preset: it coexists with
-   whichever choreography is selected. index.html stays untouched. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-scroll-traveler-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class14-scroll-traveler.js';s.dataset.scrollTravelerRuntime='1';
-    document.body.appendChild(s);
+  const modeActivators={
+    'half-orbit':()=>window.RestaurantHalfOrbit?.activate?.(),
+    'chromatic-ingredient-wipe':()=>window.RestaurantChromaticWipe?.activate?.()
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,160));
-  else setTimeout(load,160);
-})();
 
-/* MOTION 15 — lazy-load the three native Product Engines additively.
-   The selector values exist from Class 05 so Project State can hydrate them normally;
-   this guard only downloads the shared runtime when one of those values is active. */
-(() => {
-  'use strict';
-  const MODES=new Set(['circular-product','dish-stage-product','cinematic-rail-product']);
-  let requested=false;
-  const load=()=>{
-    if(requested||window.RestaurantNativeProductEngines)return;
-    requested=true;
-    if(!document.querySelector('link[data-native-product-engines-styles]')){
-      const l=document.createElement('link');l.rel='stylesheet';
-      l.href='styles-native-product-engines.css';l.dataset.nativeProductEnginesStyles='1';
-      document.head.appendChild(l);
-    }
-    if(!document.querySelector('script[data-native-product-engines-runtime]')){
-      const s=document.createElement('script');s.src='native-product-engines.js';
-      s.dataset.nativeProductEnginesRuntime='1';document.body.appendChild(s);
+  /* One settle pass per mode: a burst of config events must not start a burst of
+     replays, because every replay is observed by every mounted engine. */
+  const settling=new Map();
+  const replay=async mode=>{
+    window.dispatchEvent(new CustomEvent('restaurant:motion-change',{detail:{orbital:mode,progressiveReplay:true}}));
+    await modeActivators[mode]?.();
+  };
+  const settleMode=async mode=>{
+    const isReady=modeReady[mode];
+    await replay(mode);
+    if(!isReady)return;
+    /* A capability almost always arrives AFTER the motion event that asked for it,
+       and an engine still inside its boot timer cannot mount from a single replay.
+       Poll for READY and re-assert only occasionally, so selecting an engine is
+       deterministic without flooding the page with motion events. */
+    for(let attempt=1;attempt<=40;attempt++){
+      if(root.dataset.orbitalMotion!==mode||isReady(mode))return;
+      await new Promise(resolve=>setTimeout(resolve,50));
+      if(attempt%5===0&&root.dataset.orbitalMotion===mode&&!isReady(mode))await replay(mode);
     }
   };
-  const maybe=e=>{
-    const value=e?.detail?.orbital||document.documentElement.dataset.orbitalMotion
-      ||document.getElementById('motion-orbital-style')?.value||'';
-    if(MODES.has(value))load();
+  const loadMode=async mode=>{
+    await modeLoaders[mode]?.();
+    if(root.dataset.orbitalMotion!==mode)return;
+    if(settling.has(mode))return settling.get(mode);
+    const pass=settleMode(mode).finally(()=>settling.delete(mode));
+    settling.set(mode,pass);
+    return pass;
   };
-  window.addEventListener('restaurant:motion-change',maybe);
-  document.addEventListener('restaurant:config-applied',maybe);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(maybe,190));
-  else setTimeout(maybe,190);
-})();
 
-/* CLASS 19 — load the Motion Library additively.
-   Studio chrome, not an engine: it indexes the fifteen Motion elements and the modules
-   so they can be seen and chosen in one place. It loads last, because it reads what
-   every other runtime has registered. index.html stays untouched. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-motion-library-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class19-motion-library.js';s.dataset.motionLibraryRuntime='1';
-    document.body.appendChild(s);
+  const loadTraveler=()=>script('class14-scroll-traveler.js','scrollTravelerRuntime').catch(e=>console.error('[progressive] traveler',e));
+  const maybeConfig=()=>{
+    const mode=reviewMode||cfg('motion.orbitalStyle')||root.dataset.orbitalMotion||'elegant';
+    loadMode(mode);
+    if(cfg('scrollTraveler.enabled')===true)loadTraveler();
+    if(cfg('modules.memories.enabled')===true)loadMemories();
+    if(cfg('anatomy.enabled')===true)loadAnatomy();
+    if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,220));
-  else setTimeout(load,220);
-})();
 
-/* CLASS 21 — carga la ficha unificada de producto de forma aditiva.
-   Es capacidad del Product Engine, no un motor: se carga después de los motores
-   porque lee qué motor está en pantalla para elegir su adaptador. index.html no se
-   toca. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-product-detail-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class21-unified-product-detail.js';s.dataset.productDetailRuntime='1';
-    document.body.appendChild(s);
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,240));
-  else setTimeout(load,240);
-})();
-
-/* CLASS 22 — carga la shell de experiencias de forma aditiva.
-   Es superficie de producto, no un motor: abre las tres experiencias autónomas dentro
-   de la misma aplicación en lugar de mandar al usuario a /labs/. index.html no se
-   toca. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-experience-shell-runtime]'))return;
-    /* dentro de una experiencia enmarcada no se carga otra shell */
+  const loadMemories=()=>memoriesPromise??=(async()=>{
     if(window.parent!==window)return;
-    const s=document.createElement('script');
-    s.src='class22-experience-shell.js';s.dataset.experienceShellRuntime='1';
-    document.body.appendChild(s);
+    await loadSharedMedia();
+    await chain(['class23-memories-model.js','class23-memories-video.js','class23-memories-artifacts.js','class23-memories-review.js','class23-memories-engine.js','class23-memories-studio.js']);
+    root.dataset.class23Memories='ready';
+  })().catch(e=>{root.dataset.class23Memories='error';console.error('[progressive] memories',e)});
+
+  const loadAnatomy=()=>anatomyPromise??=(async()=>{
+    await loadSharedMedia();
+    await script('class26-anatomy-loader.js','anatomyLoaderRuntime');
+  })().catch(e=>{root.dataset.class26Anatomy='error';console.error('[progressive] anatomy',e)});
+
+  const loadExperienceShell=()=>window.parent===window?script('class22-experience-shell.js','experienceShellRuntime'):Promise.resolve();
+
+  const loadMotionLibrary=()=>script('class19-motion-library.js','motionLibraryRuntime').then(()=>{notifyConfigApplied();return window.RestaurantMotionLibrary||true});
+
+  const loadOptionalModules=()=>modulesPromise??=chain([
+    'class16-location-maps.js','class17-social-reputation.js','class18-whatsapp-contact.js','class20-modules-studio.js'
+  ]).then(()=>{notifyConfigApplied();return true}).catch(e=>{modulesPromise=null;console.error('[progressive] optional modules',e)});
+
+  const loadSEOStudio=()=>seoStudioPromise??=(async()=>{
+    document.dispatchEvent(new CustomEvent('rubik:seo-geo-request'));
+    await script('rubik-seo-geo-adapters.js','seoAdaptersRuntime');
+    await chain([
+      'rubik-seo-geo-media.js','rubik-seo-geo-release-b.js','rubik-seo-geo-intelligence.js',
+      'rubik-seo-geo-studio.js','rubik-seo-geo-release-c-studio.js','rubik-seo-geo-release-d-studio.js'
+    ]);
+    notifyConfigApplied();
+  })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
+
+  const loadStudioCapabilities=()=>studioPromise??=(async()=>{
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOptionalModules(),loadSEOStudio()]);
+    document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
+  })().catch(e=>console.error('[progressive] Studio capabilities',e));
+
+  /* Public product detail is part of the visitor journey and remains early. */
+  const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
+
+  window.RestaurantProgressiveRuntime=Object.freeze({
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+  });
+
+  window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});
+  document.addEventListener('restaurant:config-applied',maybeConfig);
+  /* Review routes are temporary presentation overrides. Re-assert them after
+     app-v4 synchronises controls from Project State, so a late config event or
+     Studio capability cannot switch the review back to Elegant.
+     The override is an ENTRY contract, not a permanent lock: once the visitor
+     deliberately selects another engine the review has been left, and holding the
+     mode would keep the reviewed runtime mounted for ever. Project State restores
+     controls by assigning `value` without dispatching events, so only a real
+     selection releases the pin. */
+  let reviewPinned=!!reviewMode;
+  const enforceReviewMode=()=>{
+    if(!reviewMode||!reviewPinned)return;
+    root.dataset.orbitalMotion=reviewMode;
+    const select=document.querySelector('#motion-orbital-style');
+    if(select&&select.value!==reviewMode)select.value=reviewMode;
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,200));
-  else setTimeout(load,200);
-})();
-
-/* CLASS 23 — MEMORIES. Capacidad completa del producto, cargada de forma aditiva.
-   `index.html` no se toca, como en Class 21 y Class 22.
-
-   El orden importa, y es el único motivo de que sean varios ficheros:
-
-     restaurant-media.js            → la Media Library COMPARTIDA (resolución, no almacén)
-     restaurant-media-picker.js     → el selector compartido (lo usará Beverages)
-     class23-memories-model.js      → el dominio: esquema, normalización y siembra
-     class23-memories-video.js      → las reglas de reproducción
-     class23-memories-artifacts.js  → papel y tejido, en canvas 2D
-     class23-memories-review.js     → la composición de `?review=memories`, antes del motor
-     class23-memories-engine.js     → el motor y sus tres presentaciones
-     class23-memories-studio.js     → el panel, dentro del Studio de siempre
-
-   Dentro de una experiencia enmarcada no se carga: ahí el producto es la shell padre. */
-(() => {
-  'use strict';
-  const CHAIN=['restaurant-media.js','restaurant-media-picker.js',
-    'class23-memories-model.js','class23-memories-video.js','class23-memories-artifacts.js',
-    /* la composición de revisión va ANTES del motor: publica su override y sus refs
-       estáticas para que el primer pintado ya sea el correcto */
-    'class23-memories-review.js',
-    'class23-memories-engine.js','class23-memories-studio.js'];
-  const load=(i=0)=>{
-    if(i>=CHAIN.length)return;
-    const s=document.createElement('script');
-    s.src=CHAIN[i];
-    if(i===0)s.dataset.memoriesRuntime='1';
-    /* en cadena a propósito: el modelo necesita la Media Library, y el motor y el panel
-       necesitan el modelo. Nada de carreras de arranque. */
-    s.onload=()=>load(i+1);
-    document.body.appendChild(s);
+  const releaseReviewMode=event=>{
+    if(!reviewPinned)return;
+    const target=event?.target;
+    if(target?.id!=='motion-orbital-style')return;
+    if(target.value&&target.value!==reviewMode)reviewPinned=false;
   };
-  const start=()=>{
-    if(document.querySelector('script[data-memories-runtime]'))return;
-    if(window.parent!==window)return;
-    load();
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,260));
-  else setTimeout(start,260);
-})();
+  document.addEventListener('change',releaseReviewMode,true);
+  document.addEventListener('input',releaseReviewMode,true);
+  document.addEventListener('restaurant:config-applied',enforceReviewMode);
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioCapabilities()},true);
 
-/* CLASS 26 — ANATOMY THEATER. Section Experience, no motor Motion.
-   Se carga desde la entrada garantizada para mantener `index.html` intacto. El loader
-   espera a Media Library, Media Picker y Studio Config compartidos antes de montar. */
-(() => {
-  'use strict';
-  const load=()=>{
-    if(document.querySelector('script[data-anatomy-loader-runtime]'))return;
-    const s=document.createElement('script');
-    s.src='class26-anatomy-loader.js';s.dataset.anatomyLoaderRuntime='1';
-    document.body.appendChild(s);
+  const setReviewMode=async(mode,runtimeName)=>{
+    const select=document.querySelector('#motion-orbital-style');
+    for(let attempt=0;attempt<20;attempt++){
+      root.dataset.orbitalMotion=mode;
+      if(select)select.value=mode;
+      /* Persist only through the existing Studio publisher when available; the
+         review override above still prevents saved config from winning back. */
+      window.RestaurantMotionStudio?.publish?.();
+      await loadMode(mode);
+      await window[runtimeName]?.activate?.();
+      const state=window[runtimeName]?.state?.();
+      if(root.dataset.orbitalMotion===mode&&(!state||state.ready===true||state.mode===mode))return state;
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    return window[runtimeName]?.state?.()||null;
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(load,320));
-  else setTimeout(load,320);
+
+  const start=async()=>{
+    ensureProgressiveOptions();
+    if(new URLSearchParams(location.search).get('studioPreview')==='1'){
+      await script('studio-real-preview.js','studioRealPreviewRuntime').catch(e=>console.error('[progressive] preview child',e));
+    }
+    await loadProductDetail().catch(e=>console.error('[progressive] product detail',e));
+    maybeConfig();
+    if(review==='memories')await loadMemories();
+    if(review==='anatomy')await loadAnatomy();
+    if(review==='beverages')await loadMotionLibrary();
+    if(review==='chromatic-wipe'){
+      await loadMotionLibrary();
+      await setReviewMode('chromatic-ingredient-wipe','RestaurantChromaticWipe');
+    }
+    if(review==='seo-geo'||review==='seo-geo-d'||review==='seo-intelligence')await loadSEOStudio();
+    if(review==='anatomy'){
+      await loadMotionLibrary();
+      await loadMode('half-orbit');
+    }
+    if(review==='half-orbit'){
+      await loadMotionLibrary();
+      await setReviewMode('half-orbit','RestaurantHalfOrbit');
+    }
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,60),{once:true});
+  else setTimeout(start,60);
 })();

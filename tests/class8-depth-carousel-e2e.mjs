@@ -55,7 +55,6 @@ async function session(label,viewport,isMobile){
 
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,null,{timeout:20000});
-  await page.waitForFunction(()=>!!window.RestaurantDepthCarousel,null,{timeout:20000});
   await page.waitForTimeout(700);
 
   /* ---- baseline before switching preset (regression reference) ---- */
@@ -387,10 +386,40 @@ async function session(label,viewport,isMobile){
     accent:getComputedStyle(document.documentElement).getPropertyValue('--dc-accent').trim()
   }));
   copyBefore.word=(await dominantWord(page)).text;
-  await page.evaluate(()=>window.RestaurantDepthCarousel.step(1));
-  const midSamples=[];
-  for(let s=0;s<3;s++){await page.waitForTimeout(90);midSamples.push(await geom())}
-  await page.waitForTimeout(1300);
+  /* Record the plates every animation frame inside the page. Three polls over the
+     debugger protocol could all land outside a short transition — the comment this
+     replaces said as much — so the gate was decided by RPC latency rather than by
+     the choreography. An in-page recorder cannot miss the frames it measures. */
+  await page.evaluate(()=>{
+    const shell=document.querySelector('.orbit-shell'),sr=shell.getBoundingClientRect();
+    const snap=()=>[...document.querySelectorAll('.dc-plate')].map(el=>{
+      const r=el.getBoundingClientRect();
+      return {index:Number(el.dataset.index),cx:+(r.left+r.width/2-sr.left).toFixed(1)};
+    });
+    /* Keep the recorder alive until its final animation-frame callback has
+       observed the stop flag. CI can schedule that callback after the test's
+       wait, so deleting the global array directly creates a pageerror in
+       window.__dcMid.push(...). */
+    window.__dcMid={frames:[],recording:true};
+    const t0=performance.now();
+    const tick=()=>{
+      const recorder=window.__dcMid;
+      if(!recorder?.recording)return;
+      recorder.frames.push(snap());
+      if(performance.now()-t0<1200)requestAnimationFrame(tick);
+      else recorder.recording=false;
+    };
+    requestAnimationFrame(tick);
+    window.RestaurantDepthCarousel.step(1);
+  });
+  await page.waitForTimeout(1400);
+  const midSamples=await page.evaluate(()=>{
+    const recorder=window.__dcMid;
+    if(recorder)recorder.recording=false;
+    const samples=recorder?.frames||[];
+    delete window.__dcMid;
+    return samples;
+  });
   const after=await geom();
 
   const byIndex=arr=>Object.fromEntries(arr.map(p=>[p.index,p]));
@@ -609,13 +638,19 @@ async function reducedMotionSession(){
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page=await context.newPage();
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>!!window.RestaurantDepthCarousel,null,{timeout:20000});
+  /* The selector exists without the runtime: Depth Carousel is a deferred engine and
+     an unselected engine must not be loaded at all. Selecting it is what triggers
+     SELECT → EVENT → LOAD → REPLAY → READY, exactly as in the sessions above. */
+  await page.waitForFunction(()=>!!document.querySelector('#motion-orbital-style option[value="depth-carousel"]'),null,{timeout:20000});
+  check('reduced-motion · Depth Carousel is not loaded before it is selected',
+    (await page.evaluate(()=>!!window.RestaurantDepthCarousel))===false);
   await page.waitForTimeout(700);
   await page.evaluate(()=>{
     const s=document.getElementById('motion-orbital-style');
     s.value='depth-carousel';s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));
     window.RestaurantMotionStudio?.publish?.();
   });
+  await page.waitForFunction(()=>!!window.RestaurantDepthCarousel,null,{timeout:20000});
   await page.waitForFunction(()=>document.documentElement.dataset.depthCarousel==='ready',null,{timeout:8000});
   await page.locator('#signature').scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);

@@ -67,7 +67,12 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
   let restIndex=0,outIndex=0,inIndex=0,progress=0,direction=1,committed=false;
   let dragging=false,pointerId=null,startX=0,startY=0,lastY=0,lastT=0,velocity=0,moved=false;
   let tween=null,booted=false,internalPass=false,meta=new Map();
-  let baseSyncTarget=null,baseSyncTimer=null,lastWheel=0,pendingRebuild=false;
+  let baseSyncTarget=null,baseSyncTimer=null,baseSyncMute=false,lastWheel=0,pendingRebuild=false;
+  /* A programmatic goTo() has two asynchronous halves: the visual tween and the
+     authoritative base-engine sync. Keep observers out of that handoff until both
+     halves have settled, especially on touch runners where the base DOM can repaint
+     one frame later than desktop. */
+  let navigationTarget=null,navigationReleaseTimer=null;
 
   const isScenes=()=>root.dataset.orbitalMotion===MODE;
   const detailOpen=()=>root.dataset.dishDetail==='open'||document.body.classList.contains('detail-open');
@@ -374,7 +379,8 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
     /* The base engine sweeps its counter through every intermediate index while it
        tweens; without this latch the observer would chase those values back. */
     baseSyncTarget=target;
-    baseSyncTimer=setTimeout(()=>{baseSyncTarget=null},1800);
+    baseSyncMute=true;
+    baseSyncTimer=setTimeout(()=>{baseSyncTarget=null;baseSyncMute=false},1800);
     const el=baseDishes()[target];
     if(el)passBaseClick(el);   /* programmatic clicks carry clientX/Y 0 */
   }
@@ -410,10 +416,17 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
   }
   function complete(){
     animateProgress(1,()=>{
-      restIndex=normalize(inIndex);
+      const target=normalize(inIndex);
+      /* Keep the observer gate alive through the final render and the base-engine
+         mutation. Releasing it immediately is the mobile race that let a rebuild
+         overwrite a just-committed goTo(). */
+      navigationTarget=target;
+      clearTimeout(navigationReleaseTimer);
+      restIndex=target;
       syncBaseTo(restIndex);
       progress=0;committed=false;pendingRebuild=false;
       refreshPair();render(0);commitText(restIndex);
+      maybeReleaseNavigation();
       root.dataset.orbitalChoreography='anchor-scenes-v1';
     });
   }
@@ -440,6 +453,8 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
     direction=d>=0?1:-1;
     /* land on the neighbour the target arrives from, then play one full step, so a
        jump reads as the same gesture the drag produces */
+    navigationTarget=target;
+    clearTimeout(navigationReleaseTimer);
     restIndex=ringStep(target,-direction);
     refreshPair();complete();
   }
@@ -557,12 +572,31 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
     }
   }
 
+  function maybeReleaseNavigation(){
+    const target=navigationTarget;
+    if(target===null||counterIndex()!==target||progress>.001||committed||tween?.isActive())return;
+    clearTimeout(navigationReleaseTimer);
+    /* Give the base-stage observer one task to consume the confirming mutation.
+       This is a synchronization barrier, not a test delay. */
+    navigationReleaseTimer=setTimeout(()=>{
+      if(navigationTarget===target&&counterIndex()===target&&progress===0&&!committed&&!tween?.isActive()){
+        navigationTarget=null;
+      }
+    },80);
+  }
+
   new MutationObserver(()=>{
     if(!isScenes())return;
     const idx=counterIndex();
     commitText(idx);
+    maybeReleaseNavigation();
+    if(navigationTarget!==null)return;
     if(baseSyncTarget!==null){
-      if(idx===baseSyncTarget){baseSyncTarget=null;clearTimeout(baseSyncTimer)}
+      if(idx===baseSyncTarget){
+        baseSyncTarget=null;clearTimeout(baseSyncTimer);
+        /* Let the base-stage observer consume the same mutation before unmuting. */
+        setTimeout(()=>{baseSyncMute=false},0);
+      }
       return;
     }
     /* A gesture in flight owns the scene: the index commits at the crossover, so the
@@ -574,10 +608,22 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
 
   new MutationObserver(()=>{
     if(!isScenes()||detailOpen())return;
+    if(navigationTarget!==null)return;
+    /* An internal scene step synchronizes the hidden base engine asynchronously.
+       Its DOM mutation can arrive while the base counter still shows the previous
+       dish; rebuilding here would read that transient value and undo a circular
+       wrap (05 → 01). Anchor Scenes already owns the visual commit, so wait for the
+       counter observer to confirm the requested base index. */
+    if(baseSyncTarget!==null||baseSyncMute)return;
     /* Committing the index makes the Class 06 product layer rebuild #orbit-stage;
        rebuilding here mid-gesture would reset progress and abort the swap. */
     setTimeout(()=>{
       if(!isScenes()||detailOpen())return;
+      if(navigationTarget!==null)return;
+      /* The observer callback may have been queued before an internal goTo/complete
+         started its base synchronization. Re-check the latch at execution time too;
+         otherwise this delayed rebuild can overwrite the just-committed desktop scene. */
+      if(baseSyncTarget!==null||baseSyncMute)return;
       if(dragging||tween?.isActive()||progress>.001){pendingRebuild=true;return}
       rebuild();
     },40);

@@ -1,7 +1,7 @@
 # MOBILE FIRST ROADMAP — Restaurant Premium
 
-**Status date:** 2026-09-16  
-**Canonical baseline:** `main@cd50ec4566e7a00bb881c7714a4bf1bc4b82f31b`  
+**Status date:** 2026-09-18  
+**Canonical baseline:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`  
 **Production:** `https://restaurant-class20-review.vercel.app`
 
 Este roadmap reemplaza el estado histórico del 13/09 en el que C1 todavía esperaba el cierre de `C1-HR-01`.
@@ -68,7 +68,7 @@ Entregado:
 
 ## PHASE C2 — PERFORMANCE / PROGRESSIVE LOADING
 
-**STATUS: PENDING.**
+**STATUS: SPLIT. Hardening C estructural ACTIVO en PR #55; C2 adicional queda condicionado a métricas posteriores.**
 
 ### Objetivo
 
@@ -169,23 +169,28 @@ Reutilizar contrato y QA, nunca el diseño concreto del restaurante.
 
 ## DEPENDENCIA CON ROADMAP GENERAL
 
-Orden global vigente desde 16/09/2026:
+Orden global vigente desde 18/09/2026:
 
 ```text
-1. DEEP STUDIO COMPANIONS
-   Circular / Dish Stage / Cinematic Rail
+1. DEEP STUDIO COMPANIONS ✅
         ↓
-2. PROJECT MODEL FINAL / FREEZE
+2. SEO/GEO HARDENING A ✅
         ↓
-3. PLATFORM LAYER / CROSS-COMPUTER
+3. SEO/GEO HARDENING B ✅
         ↓
-4. PUBLISH
+4. HARDENING C — MOBILE + PERFORMANCE ← ACTIVO · PR #55
         ↓
-5. C2 PERFORMANCE + HARDENING
+5. PROJECT MODEL FINAL / FREEZE
         ↓
-6. PRODUCT PROOF V1
+6. PLATFORM LAYER / CROSS-COMPUTER
         ↓
-7. C3 MOBILE STUDIO POST-V1
+7. PUBLISH
+        ↓
+8. C2 ADICIONAL sólo si las métricas lo justifican
+        ↓
+9. PRODUCT PROOF V1
+        ↓
+10. C3 MOBILE STUDIO POST-V1
 ```
 
 ---

@@ -43,6 +43,13 @@
   }
   async function loadConfig(){
     try{const saved=await window.RestaurantStore?.loadProject?.();if(saved?.config)config=merge(clone(defaults),saved.config)}catch(err){console.warn('Class 06 config fallback',err)}
+    /* The store is not the only source of truth. The read-only preview renderer
+       receives Project State by postMessage and never writes it to the store, and a
+       snapshot can land while this layer is still booting — the config-applied
+       listener below would then have nothing to catch. Whatever is already in
+       memory is canonical and newer than anything the store can offer. */
+    const live=window.RestaurantStudioConfig?.snapshot?.();
+    if(live)config=merge(clone(defaults),live);
     const q=new URLSearchParams(location.search).get('lang');
     const stored=localStorage.getItem('restaurant-locale');
     locale='es';
@@ -65,7 +72,12 @@
     $$('.detail-columns h4').forEach((h,i)=>h.dataset.class6Label=String(i));
   }
 
-  function setText(id,value){const el=$('#'+id);if(el&&value!==undefined)el.textContent=value}
+  /* Assigning textContent always replaces the text node, so writing the SAME copy
+     still counts as a mutation. #dish-title is watched below to re-apply the locale,
+     which made applyGlobals re-trigger itself roughly every 20ms for the whole
+     session — a permanent re-render loop that stole frames from every engine. Only
+     write when the copy actually changed. */
+  function setText(id,value){const el=$('#'+id);if(el&&value!==undefined&&el.textContent!==value)el.textContent=value}
   function applyGlobals(){
     const d=langData();document.documentElement.lang=locale;document.documentElement.dataset.locale=locale;
     Object.entries(publicMap).forEach(([id,path])=>setText(id,pathGet(d,path)));
@@ -167,6 +179,16 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ownedDetailSource){e.preventDefault();closeOwnedDetail()}},true);
     const detail=$('#dish-detail');if(detail){publishDetailState(detail);new MutationObserver(()=>{publishDetailState(detail);scheduleApply(35)}).observe(detail,{attributes:true,attributeFilter:['aria-hidden','class'],subtree:false})}
     const title=$('#dish-title');if(title)new MutationObserver(()=>scheduleApply(20)).observe(title,{childList:true,characterData:true,subtree:true});
+    /* The canonical "the project config was applied" signal, whatever changed it: a
+       Studio input, a programmatic set, an import, an undo — or a Project State
+       snapshot pushed into the read-only preview renderer, which never produces a
+       Studio input event here. Reading it from the live snapshot keeps this layer in
+       sync without the DOM-mutation polling it used to depend on. */
+    document.addEventListener('restaurant:config-applied',()=>{
+      const snapshot=window.RestaurantStudioConfig?.snapshot?.();
+      if(snapshot)config=merge(clone(defaults),snapshot);
+      scheduleApply(20);
+    });
     window.addEventListener('restaurant:locale-request',e=>setLocale(e.detail?.lang||'es',true));
     window.addEventListener('restaurant:class6-open-dish',e=>openDish(e.detail?.id,e.detail?.lang));
     window.addEventListener('restaurant:motion-change',()=>scheduleApply(50));

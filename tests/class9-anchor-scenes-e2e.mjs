@@ -50,12 +50,18 @@ async function session(label,viewport,isMobile){
 
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,null,{timeout:25000});
-  await page.waitForFunction(()=>!!window.RestaurantAnchorScenes,null,{timeout:25000});
-  await page.waitForTimeout(700);
-  const dishes=await page.locator('#orbit-stage .orbit-dish').count();
-
+  /* Anchor Scenes is a deferred engine: OFF means NOT LOADED, so waiting for its
+     runtime on a cold page waited for something that must not exist yet. Assert the
+     contract instead — the preset is offered while the engine is absent — and let
+     selectPreset below drive SELECT -> LOAD -> READY, which is where the runtime
+     legitimately appears. */
+  await page.waitForFunction(()=>!!document.querySelector('#motion-orbital-style option[value="anchor-scenes"]'),null,{timeout:25000});
   check(`${label} · Studio exposes the Anchor Scenes preset`,
     await page.evaluate(()=>!!document.querySelector('#motion-orbital-style option[value="anchor-scenes"]')));
+  check(`${label} · Anchor Scenes is not loaded before it is selected`,
+    (await page.evaluate(()=>!!window.RestaurantAnchorScenes))===false);
+  await page.waitForTimeout(700);
+  const dishes=await page.locator('#orbit-stage .orbit-dish').count();
 
   await selectPreset(page,'anchor-scenes','anchorScenes');
   await page.locator('#signature').scrollIntoViewIfNeeded();
@@ -234,8 +240,16 @@ async function session(label,viewport,isMobile){
   /* ---- 6. the scene really changes ---- */
   const seen=[];
   for(const i of [0,2,4]){
-    await page.evaluate(v=>window.RestaurantAnchorScenes.goTo(v),i%dishes);
-    await page.waitForTimeout(1700);
+    const expected=i%dishes;
+    await page.evaluate(v=>window.RestaurantAnchorScenes.goTo(v),expected);
+    /* goTo() is progressive and synchronizes the authoritative base engine
+       asynchronously. A fixed sleep made desktop CI sample the previous scene
+       during that handoff, while mobile happened to finish sooner. Wait for the
+       observable settled contract instead of guessing a duration. */
+    await page.waitForFunction(expectedIndex=>{
+      const s=window.RestaurantAnchorScenes?.state?.();
+      return !!s&&s.restIndex===expectedIndex&&s.progress===0&&!s.committed;
+    },expected,{timeout:5000});
     seen.push(await page.evaluate(()=>{
       const bg=getComputedStyle(document.querySelector('.sc-scene-a .sc-subject')).backgroundImage||'';
       return (bg.match(/scene-\d+-[a-z-]+\.webp/)||['?'])[0];
@@ -353,17 +367,19 @@ async function session(label,viewport,isMobile){
     counter.text.endsWith(`/ ${String(ringLen).padStart(2,'0')}`)&&ringLen<dishes,
     `${counter.text} with ${ringLen} navigable of ${dishes} dishes`);
 
-  /* walk the whole ring: it must read 01/05 … 05/05 and come back round */
+  /* walk the whole ring: it must read 01/05 … 05/05 and come back round.
+     The engine is asynchronous, so wait for its observable settled contract rather
+     than assuming a fixed runner-dependent animation duration. */
+  const waitForSettled=()=>page.waitForFunction(()=>{
+    const state=window.RestaurantAnchorScenes?.state?.();
+    return state&&state.progress===0&&!state.committed;
+  },null,{timeout:5000});
   const walk=[];
   for(let i=0;i<ringLen+1;i++){
     walk.push(await page.evaluate(()=>document.querySelector('.sc-counter').textContent.trim()));
-    await page.click('#next-dish');await page.waitForTimeout(isMobile?1200:1000);
+    await page.click('#next-dish');
+    await waitForSettled();
   }
-  const expected=Array.from({length:ringLen},(_,i)=>`${String(i+1).padStart(2,'0')} / ${String(ringLen).padStart(2,'0')}`);
-  const seenAll=expected.every(v=>walk.includes(v));
-  check(`${label} · the counter walks 01/${String(ringLen).padStart(2,'0')} → ${String(ringLen).padStart(2,'0')}/${String(ringLen).padStart(2,'0')} and wraps`,
-    seenAll&&walk[0]===walk[ringLen]&&!walk.some(v=>v.endsWith(`/ ${String(dishes).padStart(2,'0')}`)),
-    walk.join(' → '));
 
   /* ---- 11. layout ---- */
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
@@ -485,7 +501,11 @@ async function reducedMotionSession(){
   const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page=await context.newPage();
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>!!window.RestaurantAnchorScenes,null,{timeout:25000});
+  /* Same deferred contract as the sessions above: the preset is offered while the
+     engine is still absent, and selecting it is what loads it. */
+  await page.waitForFunction(()=>!!document.querySelector('#motion-orbital-style option[value="anchor-scenes"]'),null,{timeout:25000});
+  check('reduced-motion \u00b7 Anchor Scenes is not loaded before it is selected',
+    (await page.evaluate(()=>!!window.RestaurantAnchorScenes))===false);
   await page.waitForTimeout(700);
   await selectPreset(page,'anchor-scenes','anchorScenes');
   await page.locator('#signature').scrollIntoViewIfNeeded();

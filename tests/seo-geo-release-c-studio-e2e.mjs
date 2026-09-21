@@ -21,6 +21,7 @@ try {
       });
       await page.goto(url,{waitUntil:'domcontentloaded'});
       await page.locator('.studio-open').click();
+      await page.waitForFunction(()=>window.RestaurantSEOGeoStudio,{timeout:30000});
       await page.locator('.studio-nav [data-panel="seo-geo"]').click();
       await page.getByText('Intelligence · Medición post-publicación',{exact:true}).click();
 

@@ -13,7 +13,9 @@ try{
    await page.goto(url,{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>window.RestaurantStudioConfig?.get('seo.pages.home.seo.title.updatedAt'));
    assert.equal(await page.locator('.seo-panel').count(),0,'panel is built only on demand');
-   await page.locator('.studio-open').click();await page.locator('.studio-nav [data-panel="seo-geo"]').click();
+   await page.locator('.topbar .studio-open:visible').click();
+   await page.waitForFunction(()=>window.RestaurantSEOGeoStudio,{timeout:30000});
+   const seoTab=page.locator('.studio-nav [data-panel="seo-geo"]');await seoTab.scrollIntoViewIfNeeded();await seoTab.click();
    await page.waitForSelector('.seo-panel:visible');
    for(const label of ['Páginas','Media SEO','Blog','Contenido','Auditoría'])assert.ok(await page.locator('.seo-card summary').filter({hasText:label}).count(),`Release B Studio section ${label}`);
    const title=page.locator('#seo-seo-pages-home-seo-title-value');
@@ -66,7 +68,7 @@ try{
    const downloadPromise=page.waitForEvent('download');await page.locator('#export-config').click();const download=await downloadPromise;const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
    assert.equal(exported.project.config.seo.pages.home.seo.description.mode,'custom');assert.ok(exported.project.config.seo.blog.articles.length>=1);
    await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.pages.home.seo.description.mode')==='custom');
-   await page.locator('.studio-open').click();await page.locator('.studio-nav [data-panel="seo-geo"]').click();
+   await page.locator('.topbar .studio-open:visible').click();const seoTabReload=page.locator('.studio-nav [data-panel="seo-geo"]');await seoTabReload.scrollIntoViewIfNeeded();await seoTabReload.click();
    assert.equal(await title.inputValue(),'Mar Nuevo | Restaurante en Calpe');assert.ok(await page.evaluate(()=>RestaurantStudioConfig.get('seo.blog.articles')?.length>=1));
    // Import goes through the existing Project import, not a feature-specific loader.
    await page.locator('.studio-nav [data-panel="project"]').click();page.once('dialog',d=>d.accept());

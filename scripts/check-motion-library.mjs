@@ -95,15 +95,18 @@ const html=read('index.html');
 if(/class19-motion-library|styles-v19|class24-half-orbit-selector|styles-v24/.test(html))
   fail('index.html was edited to load the motion library or Class 24 directly');
 const guard=read('class4-runtime-guard.js');
-if(!guard.includes("s.src='class19-motion-library.js'"))
+/* Hardening C loads every deferred capability through one shared script() helper
+   instead of a hand-written `s.src='…'` per engine, so the contract is that the
+   guard still names each one, never that it repeats the same literal. */
+if(!guard.includes("'class19-motion-library.js'"))
   fail('the runtime guard no longer loads the library');
 for(const m of ['class8-depth-carousel.js','class9-anchor-scenes.js','class10-orbital-food.js',
   'class11-pizza-slice-orbit.js','class12-pizza-premium.js','class14-scroll-traveler.js']){
-  if(!guard.includes(`s.src='${m}'`))fail(`the runtime guard lost ${m}`);
+  if(!guard.includes(`'${m}'`))fail(`the runtime guard lost ${m}`);
 }
-if(!code.includes("s.src='class24-half-orbit-selector.js'"))
+if(!code.includes("'class24-half-orbit-selector.js'")&&!guard.includes("'class24-half-orbit-selector.js'"))
   fail('Class 24 is not loaded additively from the product motion library');
-if(!guard.includes("s.src='native-product-engines.js'")&&!guard.includes("s.src='class19-motion-library.js'"))
+if(!guard.includes("'native-product-engines.js'")&&!guard.includes("'class19-motion-library.js'"))
   fail('the native Product Engines have no additive runtime path');
 /* the labs must stay standalone: the library indexes product entrypoints, it does not rewire labs */
 for(const [,,href] of [...code.matchAll(/href:'(labs\/[^']+)'/g)].map(m=>[0,0,m[1]])){

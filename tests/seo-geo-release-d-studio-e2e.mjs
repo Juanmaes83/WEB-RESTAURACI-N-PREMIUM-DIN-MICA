@@ -12,6 +12,18 @@ try{
   page.on('pageerror',e=>errors.push(e.stack||String(e)));
   await page.goto(review,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.RubikSEOGeoAdapters?.list?.().length>=7);
+  await page.waitForFunction(()=>window.RestaurantSEOGeoStudio,{timeout:30000});
+  /* This review route opens the Studio itself once the deferred SEO capability is
+     ready, so reading aria-hidden and then clicking is a race: the aside can slide
+     over the topbar button in between and swallow the click. Ask for it only while
+     it is still closed; the contract is the wait below, which still requires the
+     Studio to end up open however it got there. */
+  if(await page.locator('#studio').getAttribute('aria-hidden')!=='false'){
+    await page.locator('.topbar .studio-open:visible').click({timeout:5000})
+      .catch(()=>{/* it opened on its own while we were asking */});
+  }
+  await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='false',{timeout:30000});
+  const seoTab=page.locator('.studio-nav [data-panel="seo-geo"]');await seoTab.scrollIntoViewIfNeeded();await seoTab.click();
   await page.waitForSelector('.seo-release-d:visible',{timeout:20000});
 
   assert.equal(await page.locator('#studio').count(),1,'one Studio only');

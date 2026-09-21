@@ -1,7 +1,7 @@
 # ROADMAP — RESTAURANT EXPERIENCE ENGINE + RESTAURANT STUDIO
 
-**Estado canónico:** 16 septiembre 2026  
-**Baseline:** `main@cd50ec4566e7a00bb881c7714a4bf1bc4b82f31b`  
+**Estado canónico:** 18 septiembre 2026  
+**Baseline:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`  
 **Objetivo V1:** una plataforma única y reusable para crear, editar, previsualizar y publicar múltiples webs premium de restauración sin tocar código.
 
 > Este documento sustituye los estados históricos intermedios que quedaron obsoletos después de los merges de Memories, Beverages, Mobile C1, Kinetic, Chromatic, Anatomy y SEO/GEO Release D. El historial completo sigue disponible en Git y en los PR correspondientes.
@@ -34,7 +34,7 @@ Reglas:
 
 ---
 
-## 1. ESTADO REAL DEL PRODUCTO — 16/09/2026
+## 1. ESTADO REAL DEL PRODUCTO — 18/09/2026
 
 ### 1.1 Motion / Experience Engine
 
@@ -166,7 +166,7 @@ Deuda posterior explícita, no blocker del merge D:
 - credenciales/proveedores reales donde corresponda;
 - despliegue del Core en otros repos Rubik mediante adapters, no clonando la web restaurante.
 
-### Production Hardening SEO/GEO — SIGUIENTE BLOQUE
+### Production Hardening SEO/GEO — EN CURSO
 
 Contrato canónico: `docs/SEO-GEO-PRODUCTION-HARDENING-CONTRACT.md`.
 
@@ -176,14 +176,41 @@ Se ejecutará secuencialmente:
 A — BASE TÉCNICA INDEXABLE ✅ PR #53
 → human review + merge completado
 B — SEO EXPLÍCITO POR PÁGINA ✅ PR #54
-→ human review aprobada; merge autorizado
-C — MOBILE + PERFORMANCE BASELINE — SIGUIENTE BLOQUE ACTIVO
-→ estrategia → implementación → Vercel → human review → merge
+→ human review + merge completado
+C — MOBILE + PERFORMANCE BASELINE — ACTIVO · PR #55
+→ baseline capturado → implementación progresiva → CI/Vercel → human review → merge
 ```
 
 Objetivo: que el Core no sólo calcule metadata/schema correctos, sino que la web publicada entregue HTML inicial completo, HTTP correcto, contrato SEO por URL y rendimiento móvil medible.
 
 El bloque de restricciones visuales queda descartado como requisito del Core. El despliegue masivo en otros productos Rubik queda detrás de este Production Hardening.
+
+### Release E — GEO Authority, Citations & Indexation
+
+**ESTADO: NO DESARROLLADO · REQUIERE INVESTIGACIÓN · EJECUTAR DESPUÉS DE HARDENING C.**
+
+Documento canónico: `docs/SEO-GEO-RELEASE-E-AUTHORITY-CITATIONS-INDEXATION.md`.
+
+Capacidades previstas:
+
+1. **Indexation & Discovery** — Google Search Console + Bing Webmaster/IndexNow + OAI-SearchBot/crawlers.
+2. **Entity Presence Graph** — perfiles, mapas, directorios y presencia externa por vertical.
+3. **Reputation & Mentions** — reseñas, prensa, directorios, foros, Reddit, YouTube/podcasts y otras menciones con provenance.
+4. **AI Citation Monitoring** — consultas objetivo → menciones → citas → fuentes → competidores → evolución.
+
+Regla de ejecución:
+
+```text
+HARDENING C
+→ CI + VERCEL + HUMAN REVIEW + MERGE
+→ RELEASE E RESEARCH
+→ RELEASE E CONTRACT / DESIGN
+→ RELEASE E IMPLEMENTATION
+→ HUMAN REVIEW + MERGE
+→ PROJECT MODEL FINAL / FREEZE
+```
+
+Release E no debe iniciarse antes de cerrar Hardening C. No se permite convertir heurísticas o ausencia de datos en indexación/citación/autoridad demostrada.
 
 ---
 
@@ -231,7 +258,7 @@ Cuando las tres estén cerradas, la capa de producto visual se considera congela
 
 ## 3. FASE 4 — PROJECT MODEL FINAL / FREEZE
 
-**ESTADO: DESPUÉS DE PRODUCTION HARDENING SEO/GEO A+B+C.**
+**ESTADO: DESPUÉS DE PRODUCTION HARDENING A+B+C Y RELEASE E.**
 
 Objetivo: dejar de evolucionar el shape del proyecto de forma informal antes de introducir persistencia cloud.
 
@@ -443,23 +470,25 @@ Si requiere tocar HTML/JS/CSS, copiar el repo, cambiar ramas o usar LABs, V1 no 
         ↓
 1. Deep Studio Companions x3 ✅
         ↓
-2. SEO/GEO Production Hardening A — Base técnica indexable
+2. SEO/GEO Production Hardening A — Base técnica indexable ✅ PR #53
+        ↓
+3. SEO/GEO Production Hardening B — SEO explícito por página ✅ PR #54
+        ↓
+4. SEO/GEO Production Hardening C — Mobile + Performance baseline ← ACTIVO · PR #55
         ↓ human review + merge
-3. SEO/GEO Production Hardening B — SEO explícito por página
-        ↓ human review + merge
-4. SEO/GEO Production Hardening C — Mobile + Performance baseline
-        ↓ human review + merge
-5. Project Model Final / schemaVersion + migrations
+5. Release E — GEO Authority, Citations & Indexation ← NO DESARROLLADO / RESEARCH REQUIRED
+        ↓ research → contract → implementation → human review + merge
+6. Project Model Final / schemaVersion + migrations
         ↓
-6. Platform Layer: Auth + Projects + Cloud State + Cloud Media
+7. Platform Layer: Auth + Projects + Cloud State + Cloud Media
         ↓
-7. Preview / Publish comercial
+8. Preview / Publish comercial
         ↓
-8. C2 Performance adicional sólo si las métricas demuestran necesidad
+9. C2 Performance adicional sólo si las métricas demuestran necesidad
         ↓
-9. Product Proof V1
+10. Product Proof V1
         ↓
-10. Mobile Studio Completion post-V1
+11. Mobile Studio Completion post-V1
 ```
 
 No abrir nuevos motores visuales antes de cerrar Production Hardening + Project Model salvo decisión explícita del propietario.

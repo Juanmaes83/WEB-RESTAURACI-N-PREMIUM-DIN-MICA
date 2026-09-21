@@ -157,12 +157,22 @@ async function openLibrary(page){
     'one card in use');
 
   /* Page motion is opt-in. It starts OFF, then toggles independently through Project State. */
-  const t0=await page.evaluate(()=>({cfg:window.RestaurantStudioConfig.get('scrollTraveler.enabled'),active:window.RestaurantScrollTraveler.state().active}));
-  await page.evaluate(()=>document.querySelector('[data-ml-toggle]').click());await page.waitForTimeout(1000);
+  /* OFF means the engine is not loaded at all, so its runtime cannot be read yet —
+     that absence IS the Hardening C contract, and the toggle must still be usable. */
+  const t0=await page.evaluate(()=>({cfg:window.RestaurantStudioConfig.get('scrollTraveler.enabled'),
+    active:window.RestaurantScrollTraveler?.state?.().active??false,
+    loaded:!!window.RestaurantScrollTraveler,
+    toggleUsable:!document.querySelector('[data-ml-toggle]').disabled}));
+  check('the transversal engine is offered while OFF, without being loaded',
+    t0.loaded===false&&t0.toggleUsable===true,`loaded ${t0.loaded} · toggle usable ${t0.toggleUsable}`);
+  await page.evaluate(()=>document.querySelector('[data-ml-toggle]').click());
+  /* ENABLE → LOAD → READY */
+  await page.waitForFunction(()=>window.RestaurantScrollTraveler?.state?.().active===true,null,{timeout:20000});
   const t1=await page.evaluate(()=>({cfg:window.RestaurantStudioConfig.get('scrollTraveler.enabled'),
     active:window.RestaurantScrollTraveler.state().active,
     pressed:document.querySelector('[data-ml-toggle]').getAttribute('aria-pressed')}));
-  await page.evaluate(()=>document.querySelector('[data-ml-toggle]').click());await page.waitForTimeout(1000);
+  await page.evaluate(()=>document.querySelector('[data-ml-toggle]').click());
+  await page.waitForFunction(()=>window.RestaurantScrollTraveler?.state?.().active===false,null,{timeout:20000});
   const t2=await page.evaluate(()=>({cfg:window.RestaurantStudioConfig.get('scrollTraveler.enabled'),active:window.RestaurantScrollTraveler.state().active}));
   check('the transversal engine is OFF by default and toggles through project state',
     t0.cfg===false&&t0.active===false&&t1.active===true&&t1.cfg===true&&t1.pressed==='true'&&t2.active===false&&t2.cfg===false,

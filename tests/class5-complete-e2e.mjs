@@ -12,20 +12,22 @@ const assert=(ok,msg)=>{if(!ok)throw new Error(msg)};
 
 async function waitReady(){
   await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=6,{timeout:15000});
-  await page.waitForFunction(()=>document.querySelector('[data-panel="motion"]')&&document.getElementById('motion-orbital-style'),{timeout:15000});
   await page.waitForTimeout(500);
 }
 
 async function openMotion(){
   await page.click('.studio-open');
   await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='false',{timeout:4000});
+  await page.waitForFunction(()=>document.querySelector('[data-panel="motion"]')&&document.getElementById('motion-orbital-style'),{timeout:15000});
   await page.click('.studio-nav [data-panel="motion"]');
   await page.waitForFunction(()=>!document.querySelector('.studio-panel[data-panel="motion"]')?.hidden,{timeout:2000});
 }
 
 async function closeStudio(){
+  if(await page.locator('#studio').getAttribute('aria-hidden')!=='false')return;
   await page.click('#studio-close');
   await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='true',{timeout:3000});
+  await page.waitForFunction(()=>!document.body.classList.contains('studio-open'),{timeout:3000});
 }
 
 async function roles(){return page.evaluate(()=>{

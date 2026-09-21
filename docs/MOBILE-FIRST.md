@@ -1,7 +1,7 @@
 # MOBILE FIRST — Restaurant Product Foundation
 
-**Estado canónico:** 16 septiembre 2026  
-**Production baseline:** `main@cd50ec4566e7a00bb881c7714a4bf1bc4b82f31b`  
+**Estado canónico:** 18 septiembre 2026  
+**Production baseline:** `main@9a42c66359ea480d148ba5b3b04969a09153732a`  
 **Producción:** `https://restaurant-class20-review.vercel.app`
 
 Este documento reemplaza el estado intermedio de C1 que quedó obsoleto después de su aprobación y merge.
@@ -46,7 +46,7 @@ No queda blocker C1 abierto.
 
 ### Trabajo móvil todavía pendiente
 
-**C2 — Performance / Progressive Loading:** pendiente.  
+**Hardening C — Mobile + Performance:** activo en PR #55; absorbe el trabajo estructural de C2 que no debe esperar. **C2 adicional** queda condicionado a métricas posteriores.  
 **C3 — Mobile Studio Authoring:** diferido/post-V1 salvo decisión comercial explícita.  
 **Rubik Mobile First Migration System:** pendiente de extracción después de estabilizar C2.
 
@@ -107,9 +107,9 @@ Gates que deben seguir protegidos en regresión:
 
 ---
 
-## 4. C2 — PERFORMANCE / PROGRESSIVE LOADING
+## 4. HARDENING C / C2 — PERFORMANCE / PROGRESSIVE LOADING
 
-**ESTADO: PENDIENTE.**
+**ESTADO: HARDENING C ACTIVO · PR #55. C2 adicional sólo si queda necesidad medida después de Platform/Publish.**
 
 C2 debe partir del `main` aprobado inmediatamente anterior a su trabajo y producir baseline before/after, no promesas arbitrarias.
 
@@ -205,13 +205,16 @@ Clasificación futura por repo:
 La prioridad global vigente es:
 
 ```text
-DEEP STUDIO COMPANIONS x3
+DEEP STUDIO COMPANIONS x3 ✅
+→ SEO/GEO HARDENING A ✅
+→ SEO/GEO HARDENING B ✅
+→ HARDENING C — MOBILE + PERFORMANCE ← ACTIVO · PR #55
 → PROJECT MODEL FREEZE
 → PLATFORM / CROSS-COMPUTER
 → PUBLISH
-→ C2 PERFORMANCE + HARDENING
+→ C2 ADICIONAL sólo si las métricas lo justifican
 → PRODUCT PROOF V1
 → C3 MOBILE STUDIO POST-V1
 ```
 
-C2 no debe alterar el contrato de Project State durante el freeze/plataforma; su trabajo es carga y rendimiento.
+Hardening C puede optimizar carga sin cambiar el contrato durable de Project State. C2 posterior tampoco podrá cambiarlo.

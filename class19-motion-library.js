@@ -167,7 +167,11 @@
     }
     if(engine.kind==='page'){
       const on=window.RestaurantStudioConfig?.get?.(engine.path)===true;
-      return {available:!!window.RestaurantScrollTraveler,active:on,state:on?'activo':'apagado'};
+      /* HARDENING C — a deferred capability is available when it can be REQUESTED,
+         not when it already sits in memory. Turning it on is what loads it
+         (ENABLE → LOAD → READY), so gating the control on the runtime would make
+         OFF a dead end the visitor can never leave. */
+      return {available:!!window.RestaurantStudioConfig,active:on,state:on?'activo':'apagado'};
     }
     return {available:true,active:false,state:''};
   }

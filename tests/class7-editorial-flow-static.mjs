@@ -3,6 +3,7 @@ import fs from 'node:fs';
 const read=p=>fs.readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
 const flow=read('class7-editorial-flow.js');
 const elegant=read('class5-elegant-orbit.js');
+const runtime=read('class4-runtime-guard.js');
 
 const checks=[
   ['third mode id',flow.includes("const MODE='editorial-flow'")],
@@ -18,7 +19,7 @@ const checks=[
   ['wheel keyboard drag intercepted by flow owner',flow.includes("addEventListener('wheel'")&&flow.includes("addEventListener('keydown'")&&flow.includes("addEventListener('pointerup'")],
   ['flow choreography signature V2',flow.includes("orbitalChoreography='editorial-flow-v2'")],
   ['elegant isolated',elegant.includes("dataset.orbitalMotion==='elegant'")&&!elegant.includes("dataset.orbitalMotion!=='urban'")],
-  ['flow runtime loader',elegant.includes("s.src='class7-editorial-flow.js'")]
+  ['flow runtime loader',runtime.includes("'editorial-flow':()=>script('class7-editorial-flow.js'")]
 ];
 
 const failed=checks.filter(([,ok])=>!ok);

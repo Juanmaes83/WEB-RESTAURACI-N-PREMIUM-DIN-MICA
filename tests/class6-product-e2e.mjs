@@ -19,10 +19,10 @@ async function ready(){
 async function openPanel(name){
   await page.click('.studio-open');
   await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='false',null,{timeout:4000});
-  await page.click(`.studio-nav [data-panel="${name}"]`);
+  const panelTab=page.locator(`.studio-nav [data-panel="${name}"]`);await panelTab.scrollIntoViewIfNeeded();await panelTab.click();
   await page.waitForFunction(n=>!document.querySelector(`.studio-panel[data-panel="${n}"]`)?.hidden,name,{timeout:2500});
 }
-async function closeStudio(){await page.click('#studio-close');await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='true',null,{timeout:3000})}
+async function closeStudio(){if(await page.locator('#studio').getAttribute('aria-hidden')!=='false')return;await page.click('#studio-close');await page.waitForFunction(()=>document.getElementById('studio')?.getAttribute('aria-hidden')==='true',null,{timeout:3000});await page.waitForFunction(()=>!document.body.classList.contains('studio-open'),null,{timeout:3000})}
 async function visualHeroId(){return page.evaluate(()=>{const shell=document.querySelector('.orbit-shell'),sr=shell.getBoundingClientRect(),cx=sr.left+sr.width/2,cy=sr.top+sr.height/2;return[...document.querySelectorAll('#orbit-stage .orbit-dish')].map(el=>{const r=el.getBoundingClientRect();return{id:el.dataset.id,score:Math.abs(r.left+r.width/2-cx)+Math.abs(r.top+r.height/2-cy)*.18}}).sort((a,b)=>a.score-b.score)[0]?.id})}
 async function openHeroByPlate(){
   const id=await visualHeroId();assert(id,'No visual hero dish found');
