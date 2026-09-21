@@ -456,39 +456,26 @@ Si requiere tocar HTML/JS/CSS, copiar el repo, cambiar ramas o usar LABs, V1 no 
 
 ## 10. ORDEN DE EJECUCIÓN OFICIAL DESDE HOY
 
-```text
-0. Roadmap reconciliado con realidad
-        ↓
+0. Roadmap reconciliado con la realidad ✅
 1. Deep Studio Companions x3 ✅
-        ↓
-2. SEO/GEO Production Hardening A — Base técnica indexable ✅ PR #53
-        ↓
-3. SEO/GEO Production Hardening B — SEO explícito por página ✅ PR #54
-        ↓
-4. SEO/GEO Production Hardening C — Mobile + Performance ✅ PR #55
-        ↓ CI + Vercel + human review + merge completados
-5. Release E — GEO Authority, Citations & Indexation ← SIGUIENTE · NO DESARROLLADO / RESEARCH REQUIRED
-        ↓ research → contract → implementation → human review + merge
-6. Project Model Final / schemaVersion + migrations
-        ↓
-7. Platform Layer: Auth + Projects + Cloud State + Cloud Media
-        ↓
+2. SEO/GEO Production Hardening A — PR #53 ✅
+3. SEO/GEO Production Hardening B — PR #54 ✅
+4. SEO/GEO Production Hardening C — PR #55 ✅
+5. Release E — PR #56 ✅
+6. Project Model Final / Schema Freeze v5 — PR #57 ✅
+7. Platform Layer — SIGUIENTE
 8. Preview / Publish comercial
-        ↓
-9. C2 Performance adicional sólo si las métricas demuestran necesidad
-        ↓
-10. Product Proof V1
-        ↓
+9. Product Proof V1
+10. C2 Performance adicional sólo si las métricas lo justifican
 11. Mobile Studio Completion post-V1
-```
 
-No abrir nuevos motores visuales antes de cerrar Production Hardening + Project Model salvo decisión explícita del propietario.
+No abrir nuevos motores visuales ni crear otro Studio, Store, CMS, Media Library o Project State antes de completar el gate de Platform Layer.
 
 ---
 
 ## 11. DEFINICIÓN DE V1 TERMINADO
 
-V1 está terminado cuando una persona puede:
+V1 estará terminado cuando una persona pueda:
 
 1. autenticarse;
 2. crear/abrir un restaurante;
@@ -503,7 +490,7 @@ V1 está terminado cuando una persona puede:
 11. publicar y versionar;
 12. crear un segundo restaurante distinto sin tocar código.
 
-No debe necesitar conocer GitHub, cambiar de rama, abrir LABs, copiar repositorios ni exportar/importar manualmente para cambiar de ordenador.
+No deberá necesitar conocer GitHub, cambiar de rama, abrir LABs, copiar repositorios ni exportar/importar manualmente para cambiar de ordenador.
 
 ---
 
@@ -517,21 +504,15 @@ Ante cualquier nueva propuesta:
   NO → no introducirla como deuda estructural.
 ```
 
-
 ---
 
-## 10. ESTADO ACTUAL TRAS PROJECT MODEL FINAL
+## 13. ESTADO ACTUAL TRAS PROJECT MODEL FINAL
 
 - Production Hardening C está cerrado y fusionado en `main`.
 - Release E está cerrada y fusionada mediante PR #56.
 - Project Model Final / Schema Freeze v5 está cerrado y fusionado mediante PR #57.
-- La revisión visual humana desktop/móvil y los gates de CI correspondientes fueron aprobados antes de los merges.
+- La revisión visual humana y los gates de CI fueron aprobados antes de los merges.
 - Las integraciones externas de Release E siguen pendientes de Platform/Backend: Search Console, Bing Webmaster, IndexNow, crawlers y citas AI no están conectados ni simulados.
 - El contrato congelado está documentado en `docs/PROJECT-MODEL-FINAL-SCHEMA.md`.
-- El cierre operativo actual está documentado en `docs/PROJECT-STATE-CLOSEOUT-2026-09-21.md`.
+- El cierre operativo está documentado en `docs/PROJECT-STATE-CLOSEOUT-2026-09-21.md`.
 
-## 11. SIGUIENTE BLOQUE CANÓNICO
-
-Platform Layer: Auth, Projects, Cloud Project State, Cloud Media, autosave y continuidad PC A → PC B. Después vendrán Preview/Publish comercial y Product Proof V1.
-
-No abrir otra aplicación, Studio, Store, CMS, Media Library o Project State.
