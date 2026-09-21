@@ -199,6 +199,7 @@
       motion:Object.keys(project.motion).length?clone(project.motion):clone(legacyConfig.motion||{}),
       productDetail:clone(project.productDetail),
       modules:clone(project.modules),
+      i18n:clone(project.extensions?.i18n||{}),
       memories:clone(project.modules.memories),
       beverages:clone(project.modules.beverages),
       anatomy:clone(project.modules.anatomy),
