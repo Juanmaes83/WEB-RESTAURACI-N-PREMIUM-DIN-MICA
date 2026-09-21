@@ -41,7 +41,8 @@ try{
    const json=await page.locator('[data-seo-schema]').textContent(),schema=JSON.parse(json);assert.equal(schema['@type'],undefined);assert.ok(schema['@graph'].some(x=>x['@type']==='Restaurant'));assert.equal(schema['@graph'].find(x=>x['@type']==='Restaurant')?.aggregateRating,undefined);
    await page.evaluate(()=>RestaurantStudioConfig.flush());
    await page.waitForFunction(async expected=>(await RestaurantStore.loadProject())?.config?.seo?.pages?.home?.seo?.description?.value===expected,'<img src=x onerror=alert(1)> Texto propio.');
-   assert.equal(await page.evaluate(async()=>(await RestaurantStore.loadProject()).config.seo.pages.home.seo.description.value),'<img src=x onerror=alert(1)> Texto propio.');
+   const loadedAfterFlush=await page.evaluate(async()=>RestaurantStore.loadProject());
+   assert.equal(loadedAfterFlush?.config?.seo?.pages?.home?.seo?.description?.value,'<img src=x onerror=alert(1)> Texto propio.');
 
    // Media SEO uses the same Project State and supports CUSTOM -> AUTO reset.
    await page.locator('.seo-card summary').filter({hasText:'Media SEO'}).click();

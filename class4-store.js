@@ -68,8 +68,15 @@
     catch(err){mode='fallback';console.warn('IndexedDB project save failed; using localStorage fallback',err);return fallbackProjectSave(project);}
   }
   async function loadProject(id='restaurant-class4'){
-    try{const value=await tx(PROJECTS,'readonly',s=>s.get(id));mode='indexeddb';return value?runtimeProject(value):runtimeProject(fallbackProjectLoad(id));}
-    catch{mode='fallback';return fallbackProjectLoad(id);}
+    try{
+      const value=await tx(PROJECTS,'readonly',s=>s.get(id));mode='indexeddb';
+      const fallback=value?null:fallbackProjectLoad(id);
+      return value?runtimeProject(value):fallback?runtimeProject(fallback):null;
+    }catch{
+      mode='fallback';
+      const fallback=fallbackProjectLoad(id);
+      return fallback?runtimeProject(fallback):null;
+    }
   }
   async function clearProject(id='restaurant-class4'){try{await tx(PROJECTS,'readwrite',s=>s.delete(id));}catch{}fallbackProjectClear();}
 
