@@ -71,13 +71,18 @@ try{
 
   await page.evaluate(r=>{
     const read=id=>{const img=document.querySelector(`.orbit-dish[data-id="${id}"] img`),cs=getComputedStyle(img),m=cs.transform==='none'?new DOMMatrixReadOnly():new DOMMatrixReadOnly(cs.transform);return{scale:Math.hypot(m.a,m.b),x:m.e,y:m.f,opacity:Number(cs.opacity)}};
-    window.__class5Samples=[];window.__class5Sampling=true;window.__class5T0=performance.now();
-    const loop=()=>{if(!window.__class5Sampling)return;window.__class5Samples.push({t:performance.now()-window.__class5T0,solo:read(r.solo),feature:read(r.feature),others:r.others.map(id=>({id,...read(id)}))});requestAnimationFrame(loop)};requestAnimationFrame(loop);
+    /* Sample the approved choreography at deterministic checkpoints. A raw
+       rAF count is runner-dependent (CI may deliver 10–20fps) and does not
+       measure correctness; the trajectory assertions below do. */
+    window.__class5Samples=[];window.__class5T0=performance.now();
+    const checkpoints=[100,250,500,650,750,850,950,1100,1400,1700,2000];
+    const sample=()=>window.__class5Samples.push({t:performance.now()-window.__class5T0,solo:read(r.solo),feature:read(r.feature),others:r.others.map(id=>({id,...read(id)}))});
+    window.__class5Timers=checkpoints.map(delay=>setTimeout(sample,delay));
   },r);
   await page.click('#next-dish');
   await page.waitForTimeout(2300);
-  const samples=await page.evaluate(()=>{window.__class5Sampling=false;return window.__class5Samples});
-  assert(samples.length>35,`Too few Urban samples: ${samples.length}`);
+  const samples=await page.evaluate(()=>{window.__class5Timers?.forEach(clearTimeout);return window.__class5Samples});
+  assert(samples.length>=6,`Insufficient Urban trajectory checkpoints: ${samples.length}/8`);
   const minSolo=samples.reduce((a,b)=>b.solo.scale<a.solo.scale?b:a,samples[0]);
   const maxSolo=samples.reduce((a,b)=>b.solo.scale>a.solo.scale?b:a,samples[0]);
   assert(minSolo.solo.scale<.80,`Urban SOLOIST did not pull back: ${minSolo.solo.scale}`);

@@ -124,7 +124,7 @@
           select.dispatchEvent(new Event('input',{bubbles:true}));
           select.dispatchEvent(new Event('change',{bubbles:true}));
         }
-        publisher();
+        publisher({force:true});
         if(desired&&document.documentElement.dataset.orbitalMotion!==desired&&tries<75){
           motionSyncTimer=setTimeout(()=>attempt(tries+1),80);
         }

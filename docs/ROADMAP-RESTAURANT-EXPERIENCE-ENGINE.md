@@ -190,32 +190,14 @@ Hardening C quedó cerrado tras baseline before/after, CI verde, Vercel y revisi
 
 ### Release E — GEO Authority, Citations & Indexation
 
-**ESTADO: NO DESARROLLADO · REQUIERE INVESTIGACIÓN · EJECUTAR DESPUÉS DE HARDENING C.**
+**CERRADA + MERGED — PR #56.**
 
 Documento canónico: `docs/SEO-GEO-RELEASE-E-AUTHORITY-CITATIONS-INDEXATION.md`.
 
-Capacidades previstas:
+La capacidad E1–E4 está integrada dentro de la Intelligence existente y distingue evidencia medida de estados `NOT_CONNECTED` / `NOT_MEASURED`. La revisión visual humana desktop y móvil fue aprobada antes del merge. No se inventan datos ni se realiza scraping desde el navegador.
 
-1. **Indexation & Discovery** — Google Search Console + Bing Webmaster/IndexNow + OAI-SearchBot/crawlers.
-2. **Entity Presence Graph** — perfiles, mapas, directorios y presencia externa por vertical.
-3. **Reputation & Mentions** — reseñas, prensa, directorios, foros, Reddit, YouTube/podcasts y otras menciones con provenance.
-4. **AI Citation Monitoring** — consultas objetivo → menciones → citas → fuentes → competidores → evolución.
+Las conexiones reales de Search Console, Bing Webmaster, IndexNow, crawlers y citas AI quedan pendientes de Platform/Backend: requieren autenticación, secretos seguros, proveedores definidos, ingestión server-side y provenance verificable.
 
-Regla de ejecución:
-
-```text
-HARDENING C
-→ CI + VERCEL + HUMAN REVIEW + MERGE
-→ RELEASE E RESEARCH
-→ RELEASE E CONTRACT / DESIGN
-→ RELEASE E IMPLEMENTATION
-→ HUMAN REVIEW + MERGE
-→ PROJECT MODEL FINAL / FREEZE
-```
-
-Hardening C ya está cerrado. Release E es ahora el siguiente bloque y debe comenzar por investigación; no se permite convertir heurísticas o ausencia de datos en indexación/citación/autoridad demostrada.
-
----
 
 ## 2. CAPA VISUAL PRE-FREEZE — CERRADA
 
@@ -261,20 +243,25 @@ Cuando las tres estén cerradas, la capa de producto visual se considera congela
 
 ## 3. FASE 4 — PROJECT MODEL FINAL / FREEZE
 
-**ESTADO: DESPUÉS DE PRODUCTION HARDENING A+B+C Y RELEASE E.**
+**EN IMPLEMENTACIÓN — PR #57.**
 
 Objetivo: dejar de evolucionar el shape del proyecto de forma informal antes de introducir persistencia cloud.
 
-- [ ] definir `schemaVersion` canónico;
-- [ ] congelar namespaces de Brand, Content, Media, Dishes/Menu, Motion, Product Detail, Modules, Memories, Beverages, Anatomy, Experiences, SEO/GEO y Publish;
-- [ ] normalización determinista al cargar;
-- [ ] registro de migraciones `N → N+1`;
-- [ ] referencias Media consistentes;
-- [ ] módulos/experiencias serializables;
-- [ ] import/export compatible y versionado;
-- [ ] detectar/prohibir stores paralelos para estado durable;
-- [ ] tests de round-trip y migraciones;
-- [ ] documento de contrato canónico.
+- [x] definir `schemaVersion: 5` canónico;
+- [x] congelar namespaces de Brand, Content, Media, Dishes/Menu, Motion, Product Detail, Modules, Memories, Beverages, Anatomy, Experiences, SEO/GEO y Publish;
+- [x] normalización determinista al cargar;
+- [x] registro de migraciones v1–v4 → v5;
+- [x] referencias Media conservadas como referencias serializables;
+- [x] módulos/experiencias serializables;
+- [x] import/export compatible y versionado;
+- [x] mantener un único store durable existente mediante adaptador;
+- [x] tests de round-trip y migraciones;
+- [x] documento de contrato canónico.
+
+Validación local completada:
+`node --check project-model.js`, `node --check class4-store.js` y `node tests/project-model.mjs`.
+
+El cierre formal de esta fase requiere CI focalizado verde y revisión humana del PR #57. Platform Layer sigue separado: backend, Auth, Cloud Project State, Cloud Media y cross-computer aún no están implementados.
 
 Gate:
 
@@ -288,7 +275,6 @@ OLD SNAPSHOT
 → SAME SEMANTIC PROJECT
 ```
 
----
 
 ## 4. FASE 5 — PLATFORM LAYER / CROSS-COMPUTER
 

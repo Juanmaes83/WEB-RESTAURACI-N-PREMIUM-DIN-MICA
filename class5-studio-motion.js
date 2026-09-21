@@ -33,7 +33,7 @@
   scroll.appendChild(panel);
 
   let lastSignature='';
-  const publish=()=>{
+  const publish=({force=false}={})=>{
     const root=document.documentElement;
     const orbital=document.getElementById('motion-orbital-style')?.value||'elegant';
     root.dataset.orbitalMotion=orbital;
@@ -41,7 +41,7 @@
     panel.querySelectorAll('[data-path^="motion.text."]').forEach(el=>{const key=el.dataset.path.split('.').pop();root.dataset[`text${key.replace(/^./,c=>c.toUpperCase())}`]=el.value;parts.push(el.dataset.path,el.value)});
     panel.querySelectorAll('[data-path^="motion.media."]').forEach(el=>{const key=el.dataset.path.split('.').pop();root.dataset[`media${key.replace(/^./,c=>c.toUpperCase())}`]=el.value;parts.push(el.dataset.path,el.value)});
     const signature=parts.join('|');
-    if(signature===lastSignature)return;
+    if(signature===lastSignature&&!force)return;
     lastSignature=signature;
     window.dispatchEvent(new CustomEvent('restaurant:motion-change',{detail:{signature,orbital}}));
   };

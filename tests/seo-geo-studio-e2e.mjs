@@ -41,7 +41,8 @@ try{
    const json=await page.locator('[data-seo-schema]').textContent(),schema=JSON.parse(json);assert.equal(schema['@type'],undefined);assert.ok(schema['@graph'].some(x=>x['@type']==='Restaurant'));assert.equal(schema['@graph'].find(x=>x['@type']==='Restaurant')?.aggregateRating,undefined);
    await page.evaluate(()=>RestaurantStudioConfig.flush());
    await page.waitForFunction(async expected=>(await RestaurantStore.loadProject())?.config?.seo?.pages?.home?.seo?.description?.value===expected,'<img src=x onerror=alert(1)> Texto propio.');
-   assert.equal(await page.evaluate(async()=>(await RestaurantStore.loadProject()).config.seo.pages.home.seo.description.value),'<img src=x onerror=alert(1)> Texto propio.');
+   const loadedAfterFlush=await page.evaluate(async()=>RestaurantStore.loadProject());
+   assert.equal(loadedAfterFlush?.config?.seo?.pages?.home?.seo?.description?.value,'<img src=x onerror=alert(1)> Texto propio.');
 
    // Media SEO uses the same Project State and supports CUSTOM -> AUTO reset.
    await page.locator('.seo-card summary').filter({hasText:'Media SEO'}).click();
@@ -66,7 +67,7 @@ try{
 
    await page.locator('.studio-nav [data-panel="project"]').click();
    const downloadPromise=page.waitForEvent('download');await page.locator('#export-config').click();const download=await downloadPromise;const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
-   assert.equal(exported.project.config.seo.pages.home.seo.description.mode,'custom');assert.ok(exported.project.config.seo.blog.articles.length>=1);
+   assert.equal(exported.project.seoGeo.pages.home.seo.description.mode,'custom');assert.ok(exported.project.seoGeo.blog.articles.length>=1);
    await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.pages.home.seo.description.mode')==='custom');
    await page.locator('.topbar .studio-open:visible').click();const seoTabReload=page.locator('.studio-nav [data-panel="seo-geo"]');await seoTabReload.scrollIntoViewIfNeeded();await seoTabReload.click();
    assert.equal(await title.inputValue(),'Mar Nuevo | Restaurante en Calpe');assert.ok(await page.evaluate(()=>RestaurantStudioConfig.get('seo.blog.articles')?.length>=1));
