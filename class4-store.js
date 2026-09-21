@@ -42,23 +42,33 @@
     }));
   }
 
-  function normalizeProject(project){
-    const now=new Date().toISOString();
-    const incoming=project||{};
-    return Object.assign({id:'restaurant-class4',schemaVersion:4,status:'draft',createdAt:incoming.createdAt||now},incoming,{updatedAt:now,lastOpenedAt:now,persistenceMode:mode});
+  function canonicalProject(project){
+    const model=window.RestaurantProjectModel;
+    if(!model) throw new Error('RestaurantProjectModel must load before RestaurantStore');
+    const canonical=model.normalize(project,{now:new Date().toISOString()});
+    /* IndexedDB v3 uses id as keyPath; id is a storage index, not a second model. */
+    canonical.id=canonical.projectId;
+    canonical.lastOpenedAt=new Date().toISOString();
+    canonical.persistenceMode=mode;
+    return canonical;
   }
+  function runtimeProject(project){
+    const model=window.RestaurantProjectModel;
+    return model?model.toRuntime(project):project;
+  }
+  function normalizeProject(project){return runtimeProject(canonicalProject(project));}
 
-  function fallbackProjectSave(project){const normalized=normalizeProject(project);normalized.persistenceMode='localStorage';localStorage.setItem(PROJECT_KEY,JSON.stringify(normalized));return normalized;}
+  function fallbackProjectSave(project){const normalized=canonicalProject(project);normalized.persistenceMode='localStorage';localStorage.setItem(PROJECT_KEY,JSON.stringify(normalized));return runtimeProject(normalized);}
   function fallbackProjectLoad(id='restaurant-class4'){try{const raw=localStorage.getItem(PROJECT_KEY),data=raw?JSON.parse(raw):null;return data?.id===id?data:null;}catch{return null;}}
   function fallbackProjectClear(){localStorage.removeItem(PROJECT_KEY);}
 
   async function saveProject(project){
-    const normalized=normalizeProject(project);
-    try{await tx(PROJECTS,'readwrite',s=>s.put(normalized));mode='indexeddb';return normalized;}
+    const normalized=canonicalProject(project);
+    try{await tx(PROJECTS,'readwrite',s=>s.put(normalized));mode='indexeddb';return runtimeProject(normalized);}
     catch(err){mode='fallback';console.warn('IndexedDB project save failed; using localStorage fallback',err);return fallbackProjectSave(project);}
   }
   async function loadProject(id='restaurant-class4'){
-    try{const value=await tx(PROJECTS,'readonly',s=>s.get(id));mode='indexeddb';return value||fallbackProjectLoad(id);}
+    try{const value=await tx(PROJECTS,'readonly',s=>s.get(id));mode='indexeddb';return value?runtimeProject(value):fallbackProjectLoad(id);}
     catch{mode='fallback';return fallbackProjectLoad(id);}
   }
   async function clearProject(id='restaurant-class4'){try{await tx(PROJECTS,'readwrite',s=>s.delete(id));}catch{}fallbackProjectClear();}
@@ -106,13 +116,17 @@
   async function clearMedia(){try{await tx(MEDIA,'readwrite',s=>s.clear());}catch{}if('caches' in window)await caches.delete(CACHE_NAME);localStorage.removeItem(MEDIA_META_KEY);}
 
   async function verifyPersistence(){
-    const probe={id:'__class4_probe__',schemaVersion:4,status:'probe',config:{ok:true,stamp:Date.now()}};
+    const probe={id:'__class4_probe__',projectId:'__class4_probe__',schemaVersion:5,status:'probe',config:{ok:true,stamp:Date.now()}};
     try{await tx(PROJECTS,'readwrite',s=>s.put(probe));const loaded=await tx(PROJECTS,'readonly',s=>s.get(probe.id));await tx(PROJECTS,'readwrite',s=>s.delete(probe.id));if(loaded?.config?.ok===true){mode='indexeddb';return {ok:true,mode};}}catch{}
     try{localStorage.setItem(PROBE_KEY,JSON.stringify(probe));const loaded=JSON.parse(localStorage.getItem(PROBE_KEY)||'null');localStorage.removeItem(PROBE_KEY);if(loaded?.config?.ok===true){mode='fallback';return {ok:true,mode};}}catch{}
     return {ok:false,mode:'memory'};
   }
   function getMode(){return mode;}
-  function exportJSON(project){return JSON.stringify({schemaVersion:4,exportedAt:new Date().toISOString(),project},null,2);}
+  function exportJSON(project){
+    const model=window.RestaurantProjectModel;
+    if(!model) throw new Error('RestaurantProjectModel must load before export');
+    return model.exportJSON(project);
+  }
   window.RestaurantStore={open,saveProject,loadProject,clearProject,saveMedia,loadMedia,deleteMedia,listMedia,clearMedia,verifyPersistence,getMode,exportJSON};
 
   const studio=document.getElementById('studio'),backdrop=document.getElementById('studio-backdrop');
