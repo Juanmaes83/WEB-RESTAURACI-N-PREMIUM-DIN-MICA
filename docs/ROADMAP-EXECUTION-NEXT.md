@@ -11,18 +11,17 @@
 - CI verde sobre el HEAD aprobado.
 - Vercel correcto.
 - Revisión visual humana desktop y móvil completada.
-- Release E no ha sido implementada.
+- Release E — contrato base implementado en rama separada; conexiones externas permanecen desconectadas hasta backend/autorización.
 
 ## Siguiente ejecución oficial
 
-1. **Release E — GEO Authority, Citations & Indexation — INVESTIGACIÓN.**
-   - inventariar qué datos existen ya en Release C Intelligence;
-   - revisar APIs oficiales y permisos de Google Search Console, Bing Webmaster/IndexNow y señales de crawlers;
-   - evaluar proveedores, límites, costes y estabilidad;
-   - definir provenance, estados UNKNOWN/NOT_CONNECTED/NOT_MEASURED y almacenamiento histórico;
-   - redactar el contrato multi-vertical antes de implementar.
+1. **Release E — CI, preview y revisión humana.**
+   - validar el contrato y los estados desconectados;
+   - comprobar la superficie dentro de SEO · GEO → Intelligence;
+   - revisar que no se guarden credenciales ni se presenten métricas inventadas;
+   - mantener E1–E4 como NOT_CONNECTED/NOT_MEASURED/UNKNOWN sin backend autorizado.
 
-2. **Release E — diseño e implementación**, sólo después de cerrar la investigación y aprobar el contrato.
+2. **Release E — conexiones server-side opcionales**, sólo con proveedores y permisos aprobados.
 
 3. **Project Model Final / Schema Freeze.**
    - `schemaVersion`, normalización, migraciones y round-trip.
@@ -42,3 +41,8 @@
 8. **Mobile Studio Completion**, post-V1.
 
 **Contexto canónico:** `docs/ROADMAP-RESTAURANT-EXPERIENCE-ENGINE.md`.
+
+
+### Release E implementada en rama de feature
+
+La rama `feat/seo-geo-release-e-authority-citations-indexation` contiene el contrato de evidencia E1–E4 y su panel dentro de la Intelligence existente. Todavía no está fusionada en `main`: requiere CI específico, preview y revisión visual humana.
