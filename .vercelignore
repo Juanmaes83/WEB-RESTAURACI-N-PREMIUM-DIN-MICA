@@ -1,0 +1,15 @@
+.git
+node_modules
+.github
+tests
+scripts/*
+!scripts/seo-geo-materialize-public.cjs
+docs
+output
+dbg-*.mjs
+MANOS
+MANO+OBJETO
+VIDEOS REFERENCIAS
+Grabación*.mp4
+assets/**/source/**
+assets/**/sources/**

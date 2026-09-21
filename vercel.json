@@ -1,0 +1,19 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/seo-geo-materialize-public.cjs --output=. --template=index.html",
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/assets/pizza-motion/source/full-pizza/:path*",
+      "destination": "/assets/pizza-motion/runtime/full-pizza/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {"key": "X-Content-Type-Options", "value": "nosniff"}
+      ]
+    }
+  ]
+}

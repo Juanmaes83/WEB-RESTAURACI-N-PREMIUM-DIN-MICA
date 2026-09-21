@@ -1,0 +1,56 @@
+{
+  "capturedAt": "2026-09-18T11:54:21.239Z",
+  "baseMain": "9a42c66359ea480d148ba5b3b04969a09153732a",
+  "measurementHarnessCommit": "6106c6953c1951b10f6c48a8c05e142fe623743d",
+  "note": "Cold local browser baseline captured before Hardening C runtime changes. Cross-origin transferSize may be unmeasured.",
+  "runs": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "height": 844,
+      "requests": 108,
+      "jsRequests": 60,
+      "cssRequests": 20,
+      "imageRequests": 26,
+      "transferBytes": 2732094,
+      "dcl": 295.7,
+      "load": 313.8,
+      "lcp": 448,
+      "cls": 0.10967691587238577,
+      "studioScripts": 9,
+      "optionalModuleScripts": 4
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "height": 900,
+      "requests": 106,
+      "jsRequests": 59,
+      "cssRequests": 19,
+      "imageRequests": 26,
+      "transferBytes": 2697275,
+      "dcl": 250.7,
+      "load": 1732.1,
+      "lcp": 612,
+      "cls": 0.03201599231610082,
+      "studioScripts": 9,
+      "optionalModuleScripts": 4
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "height": 844,
+      "requests": 108,
+      "jsRequests": 60,
+      "cssRequests": 20,
+      "imageRequests": 26,
+      "transferBytes": 2669845,
+      "dcl": 922,
+      "load": 945,
+      "lcp": null,
+      "cls": 0,
+      "studioScripts": 9,
+      "optionalModuleScripts": 4
+    }
+  ]
+}

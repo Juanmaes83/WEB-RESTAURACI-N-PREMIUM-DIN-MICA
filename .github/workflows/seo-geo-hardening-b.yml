@@ -1,0 +1,54 @@
+name: SEO GEO Hardening B
+
+on:
+  pull_request:
+    paths:
+      - 'rubik-seo-geo-core.js'
+      - 'rubik-seo-geo-release-b.js'
+      - 'rubik-seo-geo-publisher.js'
+      - 'rubik-seo-geo-studio.js'
+      - 'rubik-seo-geo-release-c-studio.js'
+      - 'scripts/seo-geo-materialize-public.cjs'
+      - 'tests/seo-geo-*.cjs'
+      - 'docs/SEO-GEO-*.md'
+      - 'docs/ROADMAP-RESTAURANT-EXPERIENCE-ENGINE.md'
+      - '.github/workflows/seo-geo-hardening-b.yml'
+  workflow_dispatch:
+
+jobs:
+  page-seo-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntax
+        run: |
+          node --check rubik-seo-geo-core.js
+          node --check rubik-seo-geo-release-b.js
+          node --check rubik-seo-geo-publisher.js
+          node --check rubik-seo-geo-studio.js
+          node --check rubik-seo-geo-release-c-studio.js
+          node --check scripts/seo-geo-materialize-public.cjs
+      - name: SEO GEO A-D + Hardening A + Hardening B
+        run: >
+          node --test
+          tests/seo-geo-core.test.cjs
+          tests/seo-geo-media-b1.test.cjs
+          tests/seo-geo-publisher.test.cjs
+          tests/seo-geo-release-b.test.cjs
+          tests/seo-geo-release-c.test.cjs
+          tests/seo-geo-release-d.test.cjs
+          tests/seo-geo-source-convergence.test.cjs
+          tests/seo-geo-spain-first-contract.test.cjs
+          tests/seo-geo-hardening-a-raw-html.test.cjs
+          tests/seo-geo-hardening-b-page-contract.test.cjs
+      - name: Preview stays fail-closed
+        run: |
+          rm -rf .tmp-hardening-b-preview
+          node scripts/seo-geo-materialize-public.cjs --environment=preview --output=.tmp-hardening-b-preview --template=index.html
+          grep -q 'noindex,nofollow' .tmp-hardening-b-preview/index.html
+          grep -q 'Disallow: /' .tmp-hardening-b-preview/robots.txt
+          test -f .tmp-hardening-b-preview/seo-geo-routes.json
