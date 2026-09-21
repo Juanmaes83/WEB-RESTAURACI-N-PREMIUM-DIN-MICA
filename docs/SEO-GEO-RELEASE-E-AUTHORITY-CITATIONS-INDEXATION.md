@@ -1,10 +1,10 @@
 # RELEASE E — GEO Authority, Citations & Indexation
 
-**ESTADO:** NO DESARROLLADO · REQUIERE INVESTIGACIÓN · IMPLEMENTAR DESPUÉS DE HARDENING C  
+**ESTADO:** CONTRATO E IMPLEMENTADO · CONEXIONES EXTERNAS OPCIONALES PENDIENTES DE BACKEND/AUTORIZACIÓN  
 **Orden obligatorio:** no iniciar Release E hasta cerrar Hardening C — Mobile + Performance mediante CI, Vercel, revisión humana y merge.  
 **Objetivo:** ampliar Rubik SEO/GEO Core desde la optimización onsite y la medición post-publicación hacia autoridad externa verificable, descubrimiento/indexación, presencia de entidad y monitorización de citas en motores de IA.
 
-> Este bloque queda documentado ahora, pero **no está implementado**. Antes de escribir código debe investigarse qué proveedores, APIs, límites, costes, datos, permisos y señales son realmente fiables en 2026. No se deben inventar menciones, reseñas, perfiles, citas, rankings ni estados de indexación.
+ > La investigación de fuentes oficiales se ha realizado y el contrato base está implementado. La ausencia de credenciales o de una fuente conectada conserva `NOT_CONNECTED`, `NOT_MEASURED` o `UNKNOWN`; no se inventan menciones, reseñas, perfiles, citas, rankings ni estados de indexación.
 
 ---
 
@@ -239,7 +239,7 @@ Cada bloque debe mostrar:
 
 # 7. Investigación obligatoria antes de implementar
 
-Antes de abrir una rama de Release E:
+Antes de ampliar la implementación de Release E:
 
 1. inventariar qué datos ya existen en Release C Intelligence;
 2. revisar APIs oficiales actuales de Google/Bing/IndexNow y sus permisos;
@@ -316,4 +316,31 @@ HARDENING C — MOBILE + PERFORMANCE
 → PROJECT MODEL FINAL / FREEZE
 ```
 
-Release E se documenta ahora para no perder el objetivo, pero **no debe distraer ni bloquear el cierre de Hardening C actual**.
+Release E ya tiene una rama de implementación separada y no modifica Release E con datos sintéticos. El siguiente cierre requiere CI de esta rama, preview y revisión humana antes de mergear.
+
+
+---
+
+# 11. Implementación actual de la rama Release E
+
+La rama implementa el contrato mínimo dentro de la Intelligence existente:
+
+- `rubik-seo-geo-release-e.js` normaliza estados, provenance y registros de E1–E4.
+- `rubik-seo-geo-release-e-studio.js` añade en el panel existente cuatro superficies: Indexation & Discovery, Entity Presence, Reputation & Mentions y AI Citation Monitoring.
+- Las evidencias manuales/importadas conservan proveedor, tipo de fuente, URL, fecha, método y estado de medición.
+- IndexNow interpreta respuestas HTTP como recepción pendiente, bloqueo, error o stale; nunca como confirmación de indexación.
+- Una observación de AI distingue mención, cita, fuente propia/competidor y proveedor/modelo; no declara ranking universal.
+- No se guardan tokens ni credenciales en HTML, `localStorage` o Project State.
+- Search Console, Bing Webmaster y IndexNow permanecen `NOT_CONNECTED` hasta disponer de un backend/autorización server-side.
+- No se ejecuta scraping automático de perfiles, reseñas, Reddit, YouTube, podcasts ni respuestas de modelos.
+
+Fuentes oficiales consultadas para el contrato:
+
+- [Google Search Analytics API](https://developers.google.com/webmaster-tools/v1/searchanalytics/query): requiere autorización y devuelve datos agregados con límites de filas y cobertura.
+- [IndexNow](https://www.indexnow.org/documentation): una respuesta 200/202 confirma recepción/aceptación de envío, no indexación.
+- [OpenAI Publishers and Developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq): `OAI-SearchBot` es una señal de rastreo/configuración; no garantiza citación.
+- [OpenAI web crawler guidance](https://help.openai.com/en/articles/20001243-advertiser-guidance-for-allowing-openai-web-crawlers): robots, WAF/CDN y respuestas 403/429 deben auditarse.
+
+## Alcance que permanece abierto
+
+La rama no declara E1–E4 operacionalmente conectados. Falta, deliberadamente, integrar credenciales y endpoints server-side verificables, definir proveedores Bing concretos y ejecutar ingestión real con provenance. Eso debe ser una fase posterior de Platform/Backend, no se simula desde el navegador.
