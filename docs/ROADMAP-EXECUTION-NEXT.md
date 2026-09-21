@@ -11,17 +11,25 @@
 - CI verde sobre el HEAD aprobado.
 - Vercel correcto.
 - Revisión visual humana desktop y móvil completada.
-- Release E — contrato base implementado en rama separada; conexiones externas permanecen desconectadas hasta backend/autorización.
+- Release E — contrato base implementado en rama separada.
+- Release E — CI focalizado verde, preview Vercel READY y revisión visual humana desktop/móvil aprobada.
+- PR #56 sigue abierta, en draft y sin merge.
+- Conexiones externas permanecen desconectadas hasta backend/autorización.
 
 ## Siguiente ejecución oficial
 
-1. **Release E — CI, preview y revisión humana.**
-   - validar el contrato y los estados desconectados;
-   - comprobar la superficie dentro de SEO · GEO → Intelligence;
-   - revisar que no se guarden credenciales ni se presenten métricas inventadas;
-   - mantener E1–E4 como NOT_CONNECTED/NOT_MEASURED/UNKNOWN sin backend autorizado.
+1. **Merge controlado de Release E — PR #56.**
+   - la implementación está validada por CI focalizado;
+   - preview Vercel READY;
+   - revisión visual humana desktop/móvil aprobada;
+   - no fusionar hasta la decisión explícita de merge.
 
 2. **Release E — conexiones server-side opcionales**, sólo con proveedores y permisos aprobados.
+   - Search Console;
+   - Bing Webmaster;
+   - IndexNow;
+   - crawlers y observaciones de citación con fuentes verificables.
+   Estas conexiones no forman parte del cierre visual actual y no deben simularse desde el navegador.
 
 3. **Project Model Final / Schema Freeze.**
    - `schemaVersion`, normalización, migraciones y round-trip.
@@ -45,4 +53,4 @@
 
 ### Release E implementada en rama de feature
 
-La rama `feat/seo-geo-release-e-authority-citations-indexation` contiene el contrato de evidencia E1–E4 y su panel dentro de la Intelligence existente. Todavía no está fusionada en `main`: requiere CI específico, preview y revisión visual humana.
+La rama `feat/seo-geo-release-e-authority-citations-indexation` contiene el contrato de evidencia E1–E4 y su panel dentro de la Intelligence existente. CI, preview y revisión visual humana desktop/móvil ya están completados. Todavía no está fusionada en `main`: PR #56 sigue abierta y en draft.
