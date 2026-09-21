@@ -383,3 +383,7 @@ El segundo gate está diferido; no eliminado.
 - **Class 19 Motion Library:** [`docs/CLASS-19-MOTION-STUDIO-INTEGRATION.md`](docs/CLASS-19-MOTION-STUDIO-INTEGRATION.md)
 
 Estos documentos definen la dirección actual del producto. La documentación histórica de Classes y LABs se conserva como evidencia.
+
+## Estado actual SEO/GEO
+
+Hardening C está cerrado y fusionado. Release E está implementada en la rama `feat/seo-geo-release-e-authority-citations-indexation` como extensión de la Intelligence existente; requiere CI, preview y revisión humana antes de merge. Las conexiones externas permanecen honestamente desconectadas hasta backend/autorización.
