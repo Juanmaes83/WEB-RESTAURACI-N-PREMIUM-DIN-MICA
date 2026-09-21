@@ -1,6 +1,6 @@
 # PROJECT MODEL FINAL — SCHEMA FREEZE
 
-Estado: implementación de contrato canónico v5 en la rama `feat/project-model-final-schema-freeze`.
+Estado: IMPLEMENTADO Y FUSIONADO EN `main` MEDIANTE PR #57.
 
 ## Objetivo
 
@@ -71,4 +71,4 @@ LEGACY v1–v4
 → SAME SEMANTIC PROJECT
 ```
 
-Cubierto por `tests/project-model.mjs`. Platform Layer queda deliberadamente separado: todavía faltan backend, autenticación, almacenamiento remoto, conflictos y continuidad PC A → PC B.
+Cubierto por `tests/project-model.mjs`. Platform Layer queda deliberadamente separado: todavía faltan backend, autenticación, almacenamiento remoto, conflictos y continuidad PC A → PC B. Este documento describe el contrato congelado que debe consumir esa fase.
