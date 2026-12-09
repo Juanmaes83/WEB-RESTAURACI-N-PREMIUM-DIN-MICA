@@ -89,6 +89,7 @@
   const modeLoaders={
     'editorial-flow':()=>script('class7-editorial-flow.js','editorialFlowRuntime'),
     'depth-carousel':()=>script('class8-depth-carousel.js','depthCarouselRuntime'),
+    'menu-orbit':()=>script('class8-depth-carousel.js','depthCarouselRuntime'),
     'anchor-scenes':()=>script('class9-anchor-scenes.js','anchorScenesRuntime'),
     'orbital-food':()=>script('class10-orbital-food.js','orbitalFoodRuntime'),
     'pizza-slice-orbit':()=>chain(['class11-pizza-slice-orbit.js','class12-pizza-premium.js']),
@@ -105,7 +106,7 @@
     await script('studio-real-preview.js','studioRealPreviewRuntime');
   })().catch(e=>{studioCorePromise=null;console.error('[progressive] Studio core',e);throw e});
   const progressiveModeLabels={
-    'editorial-flow':'Editorial Flow','depth-carousel':'Depth Carousel','anchor-scenes':'Anchor Scenes',
+    'editorial-flow':'Editorial Flow','depth-carousel':'Depth Carousel','menu-orbit':'Órbita de carta','anchor-scenes':'Anchor Scenes',
     'orbital-food':'Orbital Food','pizza-slice-orbit':'Pizza Slice Orbit','half-orbit':'Half Orbit Selector',
     'chromatic-ingredient-wipe':'Chromatic Ingredient Wipe'
   };
@@ -128,6 +129,7 @@
      LOAD → READY, so a replay can be retried until the runtime is really mounted. */
   const modeReady={
     'depth-carousel':()=>root.dataset.depthCarousel==='ready',
+    'menu-orbit':()=>root.dataset.orbitalChoreography==='menu-orbit'&&root.dataset.depthCarousel==='ready',
     'anchor-scenes':()=>root.dataset.anchorScenes==='ready',
     'orbital-food':()=>root.dataset.orbitalFood==='ready',
     'pizza-slice-orbit':()=>root.dataset.pizzaSliceOrbit==='ready',

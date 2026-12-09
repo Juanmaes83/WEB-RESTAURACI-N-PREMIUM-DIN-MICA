@@ -32,6 +32,8 @@
   if(!shell||!baseStage||!copy||!section)return;
 
   const MODE='depth-carousel';
+  const MENU_ORBIT='menu-orbit';
+  const isMenuOrbit=()=>root.dataset.orbitalMotion===MENU_ORBIT;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const FALLBACK=[
     {accent:'#ff6a3c',backgroundColor:'#1e0a05'},{accent:'#4f8dff',backgroundColor:'#050f22'},
@@ -70,6 +72,15 @@
     '3' :{x:132,y:94,s:.50,o:0,  b:2.4,rz: 21,rx:40,z:-720}
   };
 
+  // The menu variant uses the same scene and input engine with a symmetric arc.
+  const MENU_TRACK={
+    '-2':{x:10,y:-8,s:.36,o:0,b:0,rz:0,rx:0,z:-320},
+    '-1':{x:30,y:24,s:.60,o:1,b:0,rz:-6,rx:0,z:-150},
+    '0':{x:50,y:57,s:1.04,o:1,b:0,rz:0,rx:0,z:100},
+    '1':{x:70,y:24,s:.60,o:1,b:0,rz:6,rx:0,z:-150},
+    '2':{x:90,y:-8,s:.36,o:0,b:0,rz:0,rx:0,z:-320}
+  };
+
   /* Layer rates. 1.00 is the plate rail. Near decor overtakes it, far layers lag. */
   const RATE={backdrop:.20,decorBack:.34,word:.52,decorFront:1.35};
   const SKEW=7;             /* wipe edge slant, % of width */
@@ -80,9 +91,9 @@
   let position=0,activeIndex=0,snapTween=null,breathTween=null;
   let dragging=false,pointerId=null,startX=0,startPos=0,lastX=0,lastT=0,velocity=0,moved=false;
   let lastWheel=0,internalPass=false,booted=false,meta=new Map();
-  let baseSyncTarget=null,baseSyncTimer=null,bgAIndex=null,bgBIndex=null;
+  let baseSyncTarget=null,baseSyncTimer=null,bgAIndex=null,bgBIndex=null,renderedMode=null;
 
-  const isDepth=()=>root.dataset.orbitalMotion===MODE;
+  const isDepth=()=>root.dataset.orbitalMotion===MODE||isMenuOrbit();
   const detailOpen=()=>root.dataset.dishDetail==='open'||document.body.classList.contains('detail-open');
   const isMobile=()=>innerWidth<820;
   const baseDishes=()=>$$('.orbit-dish',baseStage);
@@ -108,7 +119,7 @@
       foregroundDecor:'',backgroundDecor:''};
   }
   function setDishMeta(dishes){
-    meta=new Map(dishes.filter(d=>d.enabled!==false).map((d,i)=>[d.id,{...defaultMeta(d,i),...(d.depthCarousel||{}),dish:d}]));
+    meta=new Map(dishes.filter(d=>d.enabled!==false).map((dish,i)=>[dish.id,{...defaultMeta(dish,i),...dish.depthCarousel,dish}]));
   }
   function refreshLiveDishMeta(){
     const dishes=window.RestaurantStudioConfig?.get?.('dishes');
@@ -125,12 +136,21 @@
   function dishFor(index){
     const el=baseDishes()[normalize(index)];
     const id=el?.dataset.id;
-    if(id&&meta.has(id))return meta.get(id);
     const list=(window.RestaurantDefaults?.dishes||[]).filter(d=>d.enabled!==false);
     const i=normalize(index,list.length||1),d=list[i]||{};
-    return {...defaultMeta(d,i),...(d.depthCarousel||{}),dish:d};
+    const info=meta.get(id)||{...defaultMeta(d,i),...d.depthCarousel,dish:d};
+    if(!isMenuOrbit())return info;
+    const scene=info.dish.menuOrbit;
+    return {
+      ...defaultMeta(info.dish,normalize(index)),
+      word:scene?.title||firstWord(info.dish.name),
+      accent:window.RestaurantStudioConfig?.get?.('brand.accent')||'#e9d8b6',
+      backgroundColor:/^#[0-9a-f]{6}$/i.test(scene?.color||'')?scene.color:info.backgroundColor,
+      dish:info.dish
+    };
   }
   function backgroundFor(info){
+    if(isMenuOrbit())return `radial-gradient(ellipse at 63% 45%, ${info.backgroundColor} 0%, #11100f 92%)`;
     if(info.background)return `url("${info.background}") center/cover no-repeat`;
     if(info.backgroundGradient)return info.backgroundGradient;
     const a=hex2rgb(info.accent),base=info.backgroundColor||'#0a0a08';
@@ -194,6 +214,8 @@
       const explore=$('#explore-dish');
       explore?copy.insertBefore(copyEl,explore):copy.appendChild(copyEl);
     }
+    if(isMenuOrbit())eyebrowEl.firstElementChild.textContent=$('#orbital-title')?.textContent||'Carta';
+    else eyebrowEl.firstElementChild.textContent='Signature collection';
     priceEl=$('.dc-price',copy);ingEl=$('.dc-ingredients',copy);
     if(controls&&!$('.dc-dots',controls)){
       dotsEl=document.createElement('div');dotsEl.className='dc-dots';
@@ -245,7 +267,7 @@
     ensureScene();
     if(detailOpen())return;
     const items=baseDishes();
-    if(!items.length)return;
+    renderedMode=root.dataset.orbitalMotion;
 
     platesHost.innerHTML='';wordsHost.innerHTML='';decorBack.innerHTML='';decorFront.innerHTML='';
     items.forEach((base,i)=>{
@@ -292,8 +314,9 @@
 
   /* ---------- track sampling ---------- */
   function sampleTrack(distance){
-    const table=isMobile()?TRACK_MOBILE:TRACK_DESKTOP;
-    const d=clamp(distance,-3,3);
+    const menu=isMenuOrbit(),limit=menu?2:3;
+    const table=menu?MENU_TRACK:(isMobile()?TRACK_MOBILE:TRACK_DESKTOP);
+    const d=clamp(distance,-limit,limit);
     const lo=Math.floor(d),hi=Math.ceil(d),t=d-lo;
     const A=table[String(lo)],B=table[String(hi)]||A;
     const out={};
@@ -307,7 +330,8 @@
     const list=plates(),n=list.length;
     if(!n)return;
     const W=shell.clientWidth,H=shell.clientHeight,mobile=isMobile();
-    const T=mobile?TRACK_MOBILE:TRACK_DESKTOP;
+    const menu=isMenuOrbit();
+    const T=menu?MENU_TRACK:(mobile?TRACK_MOBILE:TRACK_DESKTOP);
     const stepPx=(T['1'].x-T['0'].x)/100*W;
 
     const lo=Math.floor(pos),t=pos-lo;
@@ -330,10 +354,10 @@
     /* --- plates --- */
     list.forEach((plate,i)=>{
       const d=wrapped(i,pos,n),slot=sampleTrack(d);
-      const seam=clamp((2.85-Math.abs(d))/.45,0,1);
+      const seam=menu?clamp((1.49-Math.abs(d))/.35,0,1):clamp((2.85-Math.abs(d))/.45,0,1);
       const o=slot.o*seam;
       const visible=o>.02;
-      const arc=Math.sin(clamp(d,-3,3)*Math.PI/1.6)*(mobile?7:16);
+      const arc=menu?0:Math.sin(clamp(d,-3,3)*Math.PI/1.6)*(mobile?7:16);
       const near=1-clamp(Math.abs(d)/2.4,0,1);
       const shadow=visible?` drop-shadow(0 ${(14+near*30).toFixed(0)}px ${(18+near*30).toFixed(0)}px rgba(0,0,0,${(0.28+near*0.28).toFixed(2)}))`:'';
       /* undo the perspective compression so slot.x / slot.y mean screen position */
@@ -422,6 +446,13 @@
   function syncBaseTo(index){
     const target=normalize(index);
     clearTimeout(baseSyncTimer);
+    if(isMenuOrbit()&&window.RestaurantOrbit?.setProgress){
+      // The visible animation owns progress. Cancel any pending tween on the hidden rail.
+      baseSyncTarget=null;
+      window.RestaurantOrbit.setProgress(target);
+      commitText(target);
+      return;
+    }
     if(counterIndex()===target){baseSyncTarget=null;return}
     /* The base engine tweens to the target and its counter SWEEPS through every
        intermediate index. Without this latch the counter observer would read those
@@ -462,17 +493,23 @@
       p:target,duration:dur,ease:reduced.matches?'none':'power3.out',
       onUpdate(){position=state.p;renderAt(position);trackActive()},
       onComplete(){
-        position=target;renderAt(position);setActive(landed);commitText(counterIndex());
-        root.dataset.orbitalChoreography='depth-carousel-v3';startBreath();
+        position=target;renderAt(position);setActive(landed);
+        if(isMenuOrbit())syncBaseTo(landed);
+        else commitText(counterIndex());
+        root.dataset.orbitalChoreography=isMenuOrbit()?MENU_ORBIT:'depth-carousel-v3';startBreath();
       }
     });
-    syncBaseTo(landed);
+    if(!isMenuOrbit())syncBaseTo(landed);
   }
   /* activeIndex tracks the VISUAL hero. It deliberately does not drive the text:
      price and ingredients follow the base engine's counter, so they can never
      disagree with the title and description the base engine writes. */
   function setActive(index){const next=normalize(index);if(next!==activeIndex)activeIndex=next}
-  function trackActive(){setActive(Math.round(position))}
+  function trackActive(){
+    const previous=activeIndex;
+    setActive(Math.round(position));
+    if(isMenuOrbit()&&previous!==activeIndex)syncBaseTo(activeIndex);
+  }
 
   function step(direction=1){
     if(!isDepth()||detailOpen()||!count())return;
@@ -546,6 +583,7 @@
 
   document.addEventListener('wheel',e=>{
     if(!isDepth()||detailOpen()||!shell.contains(e.target))return;
+    if(isMenuOrbit()&&Math.abs(e.deltaY)>=Math.abs(e.deltaX))return;
     const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
     if(Math.abs(delta)<4)return;
     e.preventDefault();e.stopImmediatePropagation();
@@ -566,7 +604,7 @@
   function plateAtPoint(x,y){
     let best=null,bestZ=-Infinity;
     for(const p of plates()){
-      if(+getComputedStyle(p).opacity<.35)continue;
+      if(!p.firstElementChild||+getComputedStyle(p.firstElementChild).opacity<.35)continue;
       const r=p.getBoundingClientRect();
       if(x<r.left||x>r.right||y<r.top||y>r.bottom)continue;
       const z=+(gsap.getProperty(p,'z')||0);
@@ -591,12 +629,12 @@
   function activate(){
     injectStudioOption();ensureStyles();ensureScene();
     if(isDepth()){
-      if(plates().length!==count())rebuild();
+      if(renderedMode!==root.dataset.orbitalMotion||plates().length!==count())rebuild();
       scene.hidden=false;backdrop.hidden=false;
       activeIndex=counterIndex();position=activeIndex;
       renderAt(position);commitText(activeIndex);startBreath();
       root.dataset.depthCarousel='ready';
-      root.dataset.orbitalChoreography='depth-carousel-v3';
+      root.dataset.orbitalChoreography=isMenuOrbit()?MENU_ORBIT:'depth-carousel-v3';
     }else{
       if(scene)scene.hidden=true;
       if(backdrop)backdrop.hidden=true;
@@ -645,8 +683,8 @@
       const saved=live==null ? await window.RestaurantStore?.loadProject?.() : null;
       const selected=live ?? saved?.config?.motion?.orbitalStyle;
       const select=$('#motion-orbital-style');
-      if(selected===MODE&&select&&select.value!==MODE){
-        select.value=MODE;
+      if((selected===MODE||selected===MENU_ORBIT)&&select&&select.value!==selected){
+        select.value=selected;
         window.RestaurantMotionStudio?.publish?.();
       }
     }catch{}
