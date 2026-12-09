@@ -1,0 +1,272 @@
+{
+  "passed": 53,
+  "total": 53,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "escritorio · 3 productos y un solo objeto (880×960, 282430 px de banda)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · el objeto cabe en la ventana",
+      "ok": true,
+      "detail": "{\"left\":695.6875,\"top\":113.17312622070312,\"w\":643.515625,\"h\":702.015625}"
+    },
+    {
+      "name": "escritorio · silueta, tapa y base idénticas píxel a píxel en todo el recorrido",
+      "ok": true,
+      "detail": "3858 píxeles fuera de la banda"
+    },
+    {
+      "name": "escritorio · en reposo cada punto es el texel que predice la proyección (5 puntos)",
+      "ok": true,
+      "detail": "0.065 0.266 0.075 0.08 0.055"
+    },
+    {
+      "name": "escritorio · girando, la etiqueta sigue pegada a la superficie",
+      "ok": true,
+      "detail": "giro 0.74 rad · 0.065 0.14 0.221"
+    },
+    {
+      "name": "escritorio · con la costura en el centro: a la izquierda la etiqueta de antes, a la derecha la nueva",
+      "ok": true,
+      "detail": "avellana|limon avellana|limon avellana|limon"
+    },
+    {
+      "name": "escritorio · la costura es vertical: la misma columna a tres alturas",
+      "ok": true,
+      "detail": "410/470 410/470 410/470"
+    },
+    {
+      "name": "escritorio · la selección cambia cuando la costura cruza el centro",
+      "ok": true,
+      "detail": "avellana → limon"
+    },
+    {
+      "name": "escritorio · el fondo cambia con la costura (mezcla a mitad)",
+      "ok": true,
+      "detail": "rgb(235, 227, 196)"
+    },
+    {
+      "name": "escritorio · llegada: la etiqueta nueva, de frente y entera",
+      "ok": true,
+      "detail": "0.04 0.079"
+    },
+    {
+      "name": "escritorio · ida y vuelta: mismos píxeles en el mismo punto del scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · giro y costura continuos y monótonos (40 pasos)",
+      "ok": true,
+      "detail": "paso máx 0.336 rad"
+    },
+    {
+      "name": "escritorio · coste por frame (pintado de la banda) contenido",
+      "ok": true,
+      "detail": "mediana 3.5 ms · máx 3.7 ms"
+    },
+    {
+      "name": "escritorio · «siguiente» lleva al producto siguiente con scroll nativo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · scroll nativo: sin listeners que bloqueen",
+      "ok": true,
+      "detail": "scroll(p),change,restaurant:config-applied,click,click"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · 3 productos y un solo objeto (880×960, 282430 px de banda)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · el objeto cabe en la ventana",
+      "ok": true,
+      "detail": "{\"left\":23.40625,\"top\":185.71875,\"w\":343.1875,\"h\":374.375}"
+    },
+    {
+      "name": "móvil · silueta, tapa y base idénticas píxel a píxel en todo el recorrido",
+      "ok": true,
+      "detail": "3858 píxeles fuera de la banda"
+    },
+    {
+      "name": "móvil · en reposo cada punto es el texel que predice la proyección (5 puntos)",
+      "ok": true,
+      "detail": "0.065 0.266 0.075 0.08 0.055"
+    },
+    {
+      "name": "móvil · girando, la etiqueta sigue pegada a la superficie",
+      "ok": true,
+      "detail": "giro 0.74 rad · 0.065 0.14 0.221"
+    },
+    {
+      "name": "móvil · con la costura en el centro: a la izquierda la etiqueta de antes, a la derecha la nueva",
+      "ok": true,
+      "detail": "avellana|limon avellana|limon avellana|limon"
+    },
+    {
+      "name": "móvil · la costura es vertical: la misma columna a tres alturas",
+      "ok": true,
+      "detail": "410/470 410/470 410/470"
+    },
+    {
+      "name": "móvil · la selección cambia cuando la costura cruza el centro",
+      "ok": true,
+      "detail": "avellana → limon"
+    },
+    {
+      "name": "móvil · el fondo cambia con la costura (mezcla a mitad)",
+      "ok": true,
+      "detail": "rgb(235, 227, 196)"
+    },
+    {
+      "name": "móvil · llegada: la etiqueta nueva, de frente y entera",
+      "ok": true,
+      "detail": "0.04 0.079"
+    },
+    {
+      "name": "móvil · ida y vuelta: mismos píxeles en el mismo punto del scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · giro y costura continuos y monótonos (40 pasos)",
+      "ok": true,
+      "detail": "paso máx 0.336 rad"
+    },
+    {
+      "name": "móvil · coste por frame (pintado de la banda) contenido",
+      "ok": true,
+      "detail": "mediana 3.3 ms · máx 4.9 ms"
+    },
+    {
+      "name": "móvil · «siguiente» lleva al producto siguiente con scroll nativo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · scroll nativo: sin listeners que bloqueen",
+      "ok": true,
+      "detail": "scroll(p),change,restaurant:config-applied,click,click"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · nunca hay tránsito: siempre un producto entero, de frente",
+      "ok": true,
+      "detail": "0/0/avellana 0/0/avellana 0/1/limon 0/1/limon 0/1/limon 1/1/cacao"
+    },
+    {
+      "name": "reduced-motion · la etiqueta visible es entera y sin giro",
+      "ok": true,
+      "detail": "limon 0.04"
+    },
+    {
+      "name": "reduced-motion · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagada · no hay sección ni se descarga el motor",
+      "ok": true,
+      "detail": "{\"sec\":0,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último texto",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Prueba 11\"}"
+    },
+    {
+      "name": "con un solo producto no hay cambio que hacer: la sección no se monta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagarla la retira",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagada/tormenta · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Superficie» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · «Vueltas por cambio» a 0 deja sólo la costura",
+      "ok": true,
+      "detail": "giro 0 · costura 0.000"
+    },
+    {
+      "name": "Studio → página · la etiqueta subida se enrolla en el objeto (Media Library)",
+      "ok": true,
+      "detail": "project/surface-swap/lumina/limon/label-mxgr4pic · 0.108"
+    },
+    {
+      "name": "Studio → Preview real · titular, vueltas y etiqueta subida en el iframe hijo",
+      "ok": true,
+      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-mxgr4pic\",\"child\":\"child\"}"
+    },
+    {
+      "name": "Studio · el objeto se elige desde el Studio (tarrina → lata, con su geometría)",
+      "ok": true,
+      "detail": "0.13,0.8"
+    },
+    {
+      "name": "recarga · titular, vueltas y etiqueta de la Media Library siguen ahí",
+      "ok": true,
+      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-mxgr4pic\",\"child\":\"\"}"
+    },
+    {
+      "name": "MAREA · sus productos y su objeto (lata)",
+      "ok": true,
+      "detail": "sardinas,mejillones,bonito"
+    },
+    {
+      "name": "MAREA · su curva: media vuelta por cambio",
+      "ok": true,
+      "detail": "1.571 rad"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA (titular, productos, etiqueta subida)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · su espacio de medios es otro",
+      "ok": true,
+      "detail": "project/surface-swap/marea"
+    },
+    {
+      "name": "MAREA · la etiqueta en la lata cumple la geometría de la lata",
+      "ok": true,
+      "detail": "0.152"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su titular, sus vueltas y su etiqueta",
+      "ok": true,
+      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-mxgr4pic\",\"child\":\"\"}"
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

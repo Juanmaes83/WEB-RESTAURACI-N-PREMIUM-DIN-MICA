@@ -247,3 +247,73 @@ window.RestaurantDefaults.productDetail={
     story:true
   }
 };
+
+
+/* CLASS 29 — Cambio de superficie. Contenido del módulo (apagado por defecto): el
+   objeto (render + geometría de su cámara) y los productos con su etiqueta PLANA.
+   El motor no conoce ningún producto; todo sale de aquí o del Project State. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+/* vive en `modules`: el Project State conserva ahí las claves que no conoce, y fuera de
+   `modules` se perderían al guardar */
+window.RestaurantDefaults.modules.surfaceSwap={
+  "enabled": false,
+  "eyebrow": "Obrador · helados de la casa",
+  "title": "La misma tarrina, otro sabor.",
+  "object": {
+    "image": {
+      "src": "assets/surface-swap/objects/tub.webp"
+    },
+    "geometry": {
+      "width": 880,
+      "height": 960,
+      "pxPerUnit": 376.47058823529414,
+      "elevationDeg": 12,
+      "center": [
+        440.0,
+        480.0
+      ],
+      "centerHeight": 0.69,
+      "radius": 1.0,
+      "band": [
+        0.1,
+        1.12
+      ]
+    }
+  },
+  "motion": {
+    "turns": 1,
+    "seam": true
+  },
+  "items": [
+    {
+      "id": "avellana",
+      "name": "Avellana tostada",
+      "note": "Avellana del Piamonte tostada en casa, leche fresca y una pizca de sal.",
+      "bg": "#e8d6bf",
+      "ink": "#2f1d12",
+      "label": {
+        "src": "assets/surface-swap/lumina/avellana.webp"
+      }
+    },
+    {
+      "id": "limon",
+      "name": "Limón y albahaca",
+      "note": "Sorbete sin lácteos: limón de Murcia y albahaca recién cortada.",
+      "bg": "#eef0c9",
+      "ink": "#294222",
+      "label": {
+        "src": "assets/surface-swap/lumina/limon.webp"
+      }
+    },
+    {
+      "id": "cacao",
+      "name": "Cacao 70 %",
+      "note": "Cacao de Ecuador, intenso y poco dulce.",
+      "bg": "#2a1b14",
+      "ink": "#f1e2cb",
+      "label": {
+        "src": "assets/surface-swap/lumina/cacao.webp"
+      }
+    }
+  ]
+};
