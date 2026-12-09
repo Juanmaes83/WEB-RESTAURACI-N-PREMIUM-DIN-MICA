@@ -81,4 +81,88 @@ implementación. El código de BAAN no se ha inspeccionado.
 
 ---
 
-## 3. Arquitectura (a completar con la implementación)
+## 3. Arquitectura
+
+### Qué se mueve en el navegador y qué está prerenderizado
+
+| Capa | Origen | Qué hace |
+|---|---|---|
+| 7 piezas (3 de atún, 2 de cítrico, 2 hojas) | **Prerenderizado**: Blender 5.2 headless, geometría y texturas procedurales (`scripts/staged-plating/render-pieces.py`), recorte y WebP (`build-runtime.py`). Medios propios, sin servicios de pago. | Cada pieza es un recorte **rígido** con transparencia. No hay deformación: la pieza no necesita vídeo ni secuencia de fotogramas. |
+| Plato de servicio | Prerenderizado igual que las piezas, con su sombra de contacto | Entra desde abajo durante el montaje |
+| Posición, giro, escala, profundidad, sombra, etiquetas, fondos, textos | **Navegador**, en cada frame, desde `stateAt(progress)` | Todo el movimiento |
+
+No existe ninguna foto del plato acabado: el estado «servido» es la composición de las
+mismas siete piezas sobre el plato. Por eso no puede haber un fundido entre fotos.
+
+Peso: 128 KB de recortes LÚMINA, 148 KB MAREA, 41 KB de JS+CSS (sin comprimir). El
+motor no se descarga si la sección está apagada.
+
+### Archivos
+
+| Archivo | Papel |
+|---|---|
+| `class27-staged-plating-model.js` | Modelo puro (UMD). `normalize`, `resolveDish`, `template(dish)` y `stateAt(p, plating)`: progreso → etapa, frontera de fondo, plato, y por pieza `{x,y,r,s,z,phase,landed,label}`. Sin DOM: mismo progreso ⇒ mismo estado, así que la reversibilidad es exacta. |
+| `class27-staged-plating-engine.js` | Monta `#staged-plating` antes de `#visit` (sticky dentro de una sección alta), lee `scroll` pasivo + rAF, pinta piezas/etiquetas/fondos. Etiquetas que eligen lado según el sitio libre (en móvil, bajo su pieza). Reduced-motion: el progreso se ajusta al centro de cada etapa. API: `refresh`, `goTo`, `state`, `stateAt`, `scrollYFor`, `mediaNamespace`. |
+| `class27-staged-plating-studio.js` | Pestaña «Emplatado» en el Studio actual: publicar, etiquetas, plato; por etapa antetítulo/titular/texto/CTA/fondo; por pieza etiqueta, nota e imagen (subida, Media Library, restaurar). |
+| `styles-v27.css` | Escenario, copias, etiquetas, navegación de etapas; variantes móvil y reduced-motion. |
+| `class4-runtime-guard.js` | Carga progresiva: sólo si `modules.stagedPlating.enabled === true`, o al abrir el Studio. |
+| `class4-config.js` · `presets/MAREA-STAGED-PLATING.json` | Los datos: `dishes[].plating` (LÚMINA dish-02, MAREA dish-04) y `modules.stagedPlating`. |
+
+### Dónde viven los datos
+
+- **La sección**: `modules.stagedPlating = {enabled, dishId, showLabels, trackPiece}`.
+  `modules` es el namespace del Project State v5 que conserva claves desconocidas.
+- **El contenido**: `dishes[i].plating = {stages, palette, plate, pieces[]}`. El plato es
+  el dueño de su composición, sus textos y sus medios. El motor no conoce ningún id de
+  plato, ruta ni texto: si `dishId` falta, toma el primer plato con composición.
+- **Medios subidos**: `RestaurantMedia` (Media Library compartida) con ref
+  `project/staged-plating/<marca>/<plato>/<pieza>-<t>`.
+
+### Reutilizado vs nuevo
+
+| Reutilizado | De dónde |
+|---|---|
+| Project State, `RestaurantStudioConfig.set` → applyAll → guardado | `app-v4.js`, `project-model.js` |
+| Media Library y selector | `RestaurantMedia`, `RestaurantMediaPicker` |
+| Preview real del Studio (iframe hijo, solo lectura) | `studio-real-preview.js` (sin cambios) |
+| Patrón sticky + progreso puro + candado de refresh | Anatomy Theater (Class 26), Scroll Traveler (Project 09) |
+| Reserva | el CTA canónico `#visit-cta` |
+
+| Nuevo | Por qué no estaba |
+|---|---|
+| Interpolación de **poses por pieza entre tres composiciones** con identidad estable | Anatomy separa capas en un eje; Scroll Traveler lleva UN objeto entre anclas. Ninguno recompone N piezas en otra composición |
+| Aterrizaje sobre un plato que entra, con sombra ligada a `landed` | — |
+| Etiquetas ancladas a piezas en movimiento, con lado elegido por sitio libre | — |
+| Frontera de fondo que barre entre composiciones mientras las piezas la cruzan | — |
+
+## 4. Verificación
+
+```bash
+node tests/class27-staged-plating-e2e.mjs        # 60 comprobaciones, escritorio + móvil + reduced-motion + Studio
+node tests/record-staged-plating-video.mjs       # tests/video/staged-plating-{desktop,mobile}.mp4
+```
+
+Evidencia en `tests/screenshots/class27-staged-plating/`. Con `?platingTrack=1` la pieza
+`track:true` lleva contorno discontinuo (sólo revisión).
+
+### Guardado local, simulado, real
+
+| Qué | Cómo se verificó |
+|---|---|
+| Edición → página → Preview → recarga | **Local real**: IndexedDB del navegador (`restaurant-class4`) y Media Library local |
+| «Otro restaurante» | **Simulado** con el «Importar JSON» del Studio: un único slot local, se cambia de proyecto importando. El aislamiento probado es el del Project State |
+| Persistencia remota y publicación por restaurante | **No verificado**: depende de Platform Layer (PR #60/#62), no incorporado aquí |
+
+### Hallazgo previo en `main` (fuera de alcance)
+
+«Exportar JSON» escribe Project State v5 (`{format, project:{…}}`) y «Importar JSON»
+(`app-v4.js` `importConfig`) sólo lee `project.config`/`config`: reimportar un export del
+propio Studio vuelve a los valores por defecto sin avisar. No se toca en esta PR.
+
+### Regenerar los medios
+
+```bash
+blender -b --factory-startup -P scripts/staged-plating/render-pieces.py -- --set lumina --out <raw>
+python -I scripts/staged-plating/build-runtime.py --raw <raw> --set lumina
+node scripts/staged-plating/compose-plating.mjs lumina   # JSON de dish.plating
+```
