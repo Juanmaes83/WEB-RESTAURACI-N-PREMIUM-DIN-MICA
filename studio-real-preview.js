@@ -65,6 +65,10 @@
     const store=window.RestaurantStore;
     if(store&&!store.__studioPreviewReadonly){
       store.__studioPreviewReadonly=true;
+      if(new URLSearchParams(location.search).has('cloudFrame')){
+        store.loadProject=async()=>null;
+        store.loadMedia=async()=>null;
+      }
       store.saveProject=async project=>({...project,persistenceMode:'preview-readonly'});
       store.clearProject=async()=>{};
       store.saveMedia=async(slot,file,meta={})=>({slot,file,name:file?.name||meta.name||slot,type:file?.type||meta.type||'',kind:(file?.type||'').startsWith('video/')?'video':'image'});
@@ -208,6 +212,7 @@
     const childUrl=()=>{
       const url=new URL(location.href);
       url.searchParams.set('studioPreview','1');
+      if(window.RestaurantCloudPreview)url.searchParams.set('cloudFrame','1');
       url.searchParams.set('previewEpoch',String(epoch));
       url.hash='';
       return url.href;
@@ -235,7 +240,7 @@
     };
     const sendSnapshot=({allowReload=true}={})=>{
       if(!frame.contentWindow)return;
-      const config=api.snapshot();
+      const config=api.previewSnapshot?.()||api.snapshot();
       const nextMedia=mediaSignature(config);
       if(allowReload&&lastMediaSignature!==null&&nextMedia!==lastMediaSignature&&ready){
         lastMediaSignature=nextMedia;epoch++;ready=false;status.textContent='Actualizando Media Library…';frame.src=childUrl();return;

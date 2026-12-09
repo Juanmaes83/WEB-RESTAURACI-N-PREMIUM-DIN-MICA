@@ -107,10 +107,20 @@
       backgroundColor:fb.backgroundColor,backgroundGradient:'',background:'',
       foregroundDecor:'',backgroundDecor:''};
   }
+  function setDishMeta(dishes){
+    meta=new Map(dishes.filter(d=>d.enabled!==false).map((d,i)=>[d.id,{...defaultMeta(d,i),...(d.depthCarousel||{}),dish:d}]));
+  }
+  function refreshLiveDishMeta(){
+    const dishes=window.RestaurantStudioConfig?.get?.('dishes');
+    if(!Array.isArray(dishes))return false;
+    setDishMeta(dishes);
+    return true;
+  }
   async function loadMeta(){
+    if(refreshLiveDishMeta())return;
     let dishes=window.RestaurantDefaults?.dishes||[];
     try{const saved=await window.RestaurantStore?.loadProject?.();if(saved?.config?.dishes?.length)dishes=saved.config.dishes}catch{}
-    meta=new Map(dishes.filter(d=>d.enabled!==false).map((d,i)=>[d.id,{...defaultMeta(d,i),...(d.depthCarousel||{}),dish:d}]));
+    if(!refreshLiveDishMeta())setDishMeta(dishes);
   }
   function dishFor(index){
     const el=baseDishes()[normalize(index)];
@@ -618,6 +628,10 @@
     setTimeout(()=>{if(isDepth()&&!detailOpen())rebuild()},40);
   }).observe(baseStage,{childList:true});
 
+  document.addEventListener('restaurant:config-applied',()=>{
+    // Different projects may reuse dish IDs. Refresh before the stage observer rebuilds.
+    refreshLiveDishMeta();
+  });
   window.addEventListener('restaurant:motion-change',()=>setTimeout(activate,0));
   window.addEventListener('restaurant:dish-detail-open',()=>{dragging=false;snapTween?.kill?.();stopBreath()});
   window.addEventListener('restaurant:dish-detail-close',()=>setTimeout(()=>{if(isDepth()){rebuild();activate()}},260));
@@ -627,10 +641,13 @@
   async function restoreStudioMode(){
     if(!injectStudioOption())return;
     try{
-      const saved=await window.RestaurantStore?.loadProject?.();
-      if(saved?.config?.motion?.orbitalStyle===MODE){
-        const select=$('#motion-orbital-style');
-        if(select){select.value=MODE;window.RestaurantMotionStudio?.publish?.()}
+      const live=window.RestaurantStudioConfig?.get?.('motion.orbitalStyle');
+      const saved=live==null ? await window.RestaurantStore?.loadProject?.() : null;
+      const selected=live ?? saved?.config?.motion?.orbitalStyle;
+      const select=$('#motion-orbital-style');
+      if(selected===MODE&&select&&select.value!==MODE){
+        select.value=MODE;
+        window.RestaurantMotionStudio?.publish?.();
       }
     }catch{}
   }

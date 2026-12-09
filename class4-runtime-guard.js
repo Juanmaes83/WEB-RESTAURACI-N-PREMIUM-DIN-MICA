@@ -114,6 +114,13 @@
     Object.entries(progressiveModeLabels).forEach(([value,label])=>{
       if(!select.querySelector(`option[value="${value}"]`)){const option=document.createElement('option');option.value=value;option.textContent=label;select.appendChild(option)}
     });
+    if(window.RestaurantCloudPreview){
+      const mode=cfg('motion.orbitalStyle');
+      if([...select.options].some(option=>option.value===mode)){
+        select.value=mode;
+        window.RestaurantMotionStudio?.publish?.();
+      }
+    }
   };
 
   /* A deferred engine reports READY through its own data-* flag on <html>. The map

@@ -1,0 +1,301 @@
+/* Studio persistence for the dedicated, authenticated Restaurant Preview sandbox. */
+(() => {
+  'use strict';
+  const params = new URLSearchParams(location.search);
+  const publication = params.get('restaurantPublication');
+  if (params.get('studioPreview') === '1' || (params.get('cloud') !== '1' && !publication)) return;
+
+  const model = window.RestaurantProjectModel;
+  const projectId = params.get('restaurant');
+  const dialog = document.querySelector('#restaurant-cloud-dialog');
+  const form = dialog.querySelector('form');
+  const status = dialog.querySelector('[role=status]');
+  const sessionKey = 'restaurant-preview-session';
+  const bucket = 'restaurant-drafts';
+  const mediaUrls = new Map();
+  const idPattern = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+  const mimePattern = /^(image\/(jpeg|png|webp|avif|gif)|video\/(mp4|webm))$/;
+  let endpoint, session, draft, refresh;
+  let changeRevision = 0, savedRevision = 0;
+  let mediaWrites = 0;
+
+  const fail = message => { throw new Error(message); };
+  const nav = ({restaurant, restaurantPublication} = {}) => {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set('cloud', '1');
+    if (restaurant) url.searchParams.set('restaurant', restaurant);
+    if (restaurantPublication) url.searchParams.set('restaurantPublication', restaurantPublication);
+    return url.href;
+  };
+
+  function setSession(next) {
+    session = next;
+    if (next) sessionStorage.setItem(sessionKey, JSON.stringify(next));
+    else sessionStorage.removeItem(sessionKey);
+  }
+
+  async function auth(grant, credentials) {
+    const response = await fetch(endpoint.url + '/auth/v1/token?grant_type=' + grant, {
+      method: 'POST',
+      headers: {apikey: endpoint.key, 'Content-Type': 'application/json'},
+      body: JSON.stringify(credentials)
+    });
+    if (!response.ok) fail('No se pudo iniciar o renovar la sesión de Preview.');
+    const next = await response.json();
+    if (!next.user?.id || next.user.is_anonymous) fail('Inicia sesión con una cuenta de prueba.');
+    setSession(next);
+  }
+
+  async function token() {
+    if (!session) fail('Inicia sesión para continuar.');
+    if (session.expires_at <= Date.now() / 1000 + 60) {
+      refresh ??= auth('refresh_token', {refresh_token: session.refresh_token})
+        .finally(() => { refresh = undefined; });
+      await refresh;
+    }
+    return session.access_token;
+  }
+
+  async function request(path, {method = 'GET', body, file, prefer, binary = false} = {}) {
+    const headers = {apikey: endpoint.key, Authorization: 'Bearer ' + await token()};
+    if (prefer) headers.Prefer = prefer;
+    if (file) headers['Content-Type'] = file.type;
+    if (body) headers['Content-Type'] = 'application/json';
+    const response = await fetch(endpoint.url + path, {method, headers, body: file || JSON.stringify(body)});
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      fail(error.code === '40001'
+        ? 'Conflicto de versión. Recarga el borrador para ver los cambios del otro equipo.'
+        : 'No se pudo completar la operación en Preview (' + response.status + ').');
+    }
+    if (binary) return response.blob();
+    return response.status === 204 ? undefined : response.json();
+  }
+
+  function table(name, query = '') {
+    return '/rest/v1/' + name + '?' + query;
+  }
+
+  function pathFor(ref, id) {
+    const [scope, object, ...extra] = ref.split('/');
+    if (scope !== id || !idPattern.test(object || '') || extra.length) fail('Referencia de media inválida.');
+    return '/storage/v1/object/' + bucket + '/' + scope + '/' + object;
+  }
+
+  async function downloadMedia(config, id) {
+    const assets = [...Object.values(config.media || {}), ...(config.dishes || [])];
+    await Promise.all(assets.filter(asset => asset?.cloudPath).map(async asset => {
+      const path = pathFor(asset.cloudPath, id);
+      const file = await request(path.replace('/object/', '/object/authenticated/'), {binary: true});
+      mediaUrls.set(asset.cloudPath, URL.createObjectURL(file));
+    }));
+  }
+
+  function projectUrls(config) {
+    const copy = structuredClone(config);
+    for (const media of Object.values(copy.media || {})) {
+      if (media?.cloudPath) media.url = mediaUrls.get(media.cloudPath);
+    }
+    for (const dish of copy.dishes || []) {
+      if (dish.cloudPath) dish.image = mediaUrls.get(dish.cloudPath);
+    }
+    return copy;
+  }
+
+  async function seed(name) {
+    if (name === 'LÚMINA') return structuredClone(window.RestaurantDefaults);
+    const response = await fetch('/presets/MAREA-CLASS06.json');
+    if (!response.ok) fail('No se pudo abrir la plantilla de MAREA.');
+    const config = model.importJSON(await response.json()).config;
+    const direction = [
+      {word:'COSTA', accent:'#e8d8b7', backgroundColor:'#0b2427'},
+      {word:'BRASA', accent:'#d99d72', backgroundColor:'#301b13'},
+      {word:'LIMÓN', accent:'#e2e8a4', backgroundColor:'#202819'}
+    ];
+    config.dishes = config.dishes.map((dish, index) => ({
+      ...dish, image: '/assets/platform/marea/' + dish.id + '.webp',
+      depthCarousel: {...dish.depthCarousel, ...direction[index]}
+    }));
+    config.media = Object.fromEntries(Object.keys(window.RestaurantDefaults.media)
+      .map(slot => [slot, {type:'image', url:'', ...config.media?.[slot]}]));
+    return config;
+  }
+
+  async function createProject(name) {
+    const config = await seed(name);
+    const [row] = await request(table('restaurant_projects'), {
+      method:'POST', prefer:'return=representation', body:{name, snapshot:model.normalize({config})}
+    });
+    location.assign(nav({restaurant:row.id}));
+  }
+
+  async function signOut() {
+    try {
+      await request('/auth/v1/logout?scope=local', {method:'POST'});
+    } finally {
+      setSession(null);
+      location.assign(nav());
+    }
+  }
+
+  function button(label, action) {
+    const element = document.createElement('button');
+    element.type = 'button';
+    element.textContent = label;
+    element.onclick = async () => {
+      element.disabled = true;
+      status.textContent = '';
+      try { await action(); }
+      catch (error) { status.textContent = error.message; }
+      finally { element.disabled = false; }
+    };
+    return element;
+  }
+
+  async function openProjects() {
+    const projects = await request(table('restaurant_projects', 'select=id,name&order=updated_at.desc'));
+    const controls = dialog.querySelector('#restaurant-cloud-projects');
+    controls.replaceChildren();
+    for (const project of projects) {
+      const link = document.createElement('a');
+      link.textContent = project.name;
+      link.href = nav({restaurant:project.id});
+      controls.append(link);
+    }
+    controls.append(
+      button('Crear LÚMINA', () => createProject('LÚMINA')),
+      button('Crear MAREA', () => createProject('MAREA')),
+      button('Cerrar sesión', signOut)
+    );
+  }
+
+  function login() {
+    form.hidden = false;
+    return new Promise(resolve => {
+      form.onsubmit = async event => {
+        event.preventDefault();
+        const submit = form.querySelector('button');
+        const fields = new FormData(form);
+        form.elements.password.value = '';
+        submit.disabled = true;
+        try {
+          await auth('password', {email:fields.get('email'), password:fields.get('password')});
+          form.hidden = true;
+          status.textContent = '';
+          resolve();
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          submit.disabled = false;
+        }
+      };
+    });
+  }
+
+  async function boot() {
+    document.documentElement.dataset.restaurantCloud = publication ? 'publication' : 'editor';
+    dialog.showModal();
+    try {
+      const response = await fetch('/api/restaurant-preview-config', {cache:'no-store'});
+      if (!response.ok) fail('El sandbox de Restaurant Studio necesita configuración de Vercel Preview.');
+      endpoint = await response.json();
+      try {
+        session = JSON.parse(sessionStorage.getItem(sessionKey));
+        await token();
+      } catch {
+        setSession(null);
+        await login();
+      }
+
+      if (!projectId && !publication) {
+        await openProjects();
+        return new Promise(() => {});
+      }
+
+      const id = publication || projectId;
+      if (!idPattern.test(id)) fail('El identificador de Preview no es válido.');
+      const [row] = await request(publication
+        ? table('restaurant_preview_publications', 'id=eq.' + id)
+        : table('restaurant_projects', 'id=eq.' + id));
+      if (!row) fail('Esta cuenta no tiene acceso al restaurante.');
+      draft = publication ? null : row;
+      const config = model.toRuntime(row.snapshot).config;
+      await downloadMedia(config, publication ? row.project_id : row.id);
+      if (!publication) installProjectActions();
+      dialog.close();
+      return {config};
+    } catch (error) {
+      status.textContent = error.message;
+      dialog.querySelector('#restaurant-cloud-projects').append(button('Volver a proyectos', () => location.assign(nav())));
+      return new Promise(() => {});
+    }
+  }
+
+  async function save(config, revision) {
+    if (publication || revision <= savedRevision) return;
+    const snapshot = model.normalize({config});
+    const [row] = await request(table('restaurant_projects', 'id=eq.' + draft.id + '&version=eq.' + draft.version), {
+      method:'PATCH', prefer:'return=representation', body:{
+        snapshot, name:config.brand.name, version:draft.version + 1
+      }
+    });
+    if (!row) fail('Conflicto de versión. Recarga para recuperar el borrador del otro equipo.');
+    draft = row;
+    savedRevision = revision;
+  }
+
+  async function upload(file) {
+    if (!mimePattern.test(file.type) || !file.size || file.size > 52428800) {
+      fail('Usa JPG, PNG, WebP, AVIF, GIF, MP4 o WebM de hasta 50 MiB.');
+    }
+    const cloudPath = draft.id + '/' + crypto.randomUUID();
+    mediaWrites++;
+    try {
+      await request(pathFor(cloudPath, draft.id), {method:'POST', file});
+      mediaUrls.set(cloudPath, URL.createObjectURL(file));
+      return {cloudPath};
+    } finally {
+      mediaWrites--;
+    }
+  }
+
+  function installProjectActions() {
+    const panel = document.querySelector('#restaurant-cloud-actions');
+    const info = panel.querySelector('[role=status]');
+    const link = panel.querySelector('a');
+    panel.hidden = false;
+    panel.querySelector('[data-cloud-projects]').onclick = async () => {
+      if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
+      if (await window.RestaurantStudioConfig.flush()) location.assign(nav());
+    };
+    const publishedLink = id => { link.href = nav({restaurantPublication:id}); link.hidden = false; };
+    request(table('restaurant_preview_publications','select=id&project_id=eq.' + draft.id + '&order=draft_version.desc&limit=1'))
+      .then(([row]) => { if (row && link.hidden) publishedLink(row.id); })
+      .catch(error => { info.textContent = error.message; });
+    panel.querySelector('[data-cloud-publish]').onclick = async event => {
+      const control = event.currentTarget;
+      if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
+      control.disabled = true;
+      try {
+        if (!await window.RestaurantStudioConfig.flush()) fail('Resuelve el error de guardado para publicar.');
+        const id = await request('/rest/v1/rpc/restaurant_publish_preview', {method:'POST', body:{
+          target_id:draft.id, expected_version:draft.version
+        }});
+        publishedLink(id);
+        info.textContent = 'Versión publicada en Preview.';
+      } catch (error) {
+        info.textContent = error.message;
+      } finally {
+        control.disabled = false;
+      }
+    };
+  }
+
+  dialog.addEventListener('cancel', event => event.preventDefault());
+  window.RestaurantCloudPreview = {
+    publication, boot, save, upload, projectUrls,
+    url:ref => mediaUrls.get(ref),
+    changed:() => { changeRevision++; },
+    revision:() => changeRevision
+  };
+})();
