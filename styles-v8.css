@@ -208,7 +208,7 @@ html[data-orbital-motion="menu-orbit"] .dc-dot[aria-current="true"]::before{
     width:100%;height:clamp(255px,74vw,366px)
   }
   html[data-orbital-motion="menu-orbit"] .dc-plate{width:clamp(140px,48vw,248px)}
-  html[data-orbital-motion="menu-orbit"] .dc-word{top:83%;font-size:clamp(36px,11vw,70px)}
+  html[data-orbital-motion="menu-orbit"] .dc-word{top:85%;font-size:clamp(34px,10.5vw,63px)}
   html[data-orbital-motion="menu-orbit"] .dc-scrim{background:linear-gradient(0deg,#09090987,transparent 70%)}
   html[data-orbital-motion="menu-orbit"] .dish-copy{
     top:auto;transform:none;width:auto;margin:8px 7vw 0
