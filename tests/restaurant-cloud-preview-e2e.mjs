@@ -13,14 +13,14 @@ const menuOrbit = process.argv.includes('--menu-orbit');
 const evidence = menuOrbit && process.env.RESTAURANT_ORBIT_EVIDENCE;
 const restaurants = [
   {name:'LÚMINA', motion:menuOrbit ? 'menu-orbit' : 'depth-carousel', slug:'lumina',
-    first:'Brasa', firstColor:'#754233', second:'Ponzu', secondColor:'#304860'},
+    first:'Ponzu', firstColor:'#304860', second:'Brasa', secondColor:'#754233', reorder:true},
   {name:'MAREA', motion:menuOrbit ? 'menu-orbit' : 'elegant', slug:'marea',
     first:'Costa', firstColor:'#145454', second:'Arroz', secondColor:'#623b29'}
 ];
 const testSession = () => ({user:{id:'test-editor'}, access_token:'test-session', expires_at:Date.now()/1000 + 3600});
 const require = createRequire(import.meta.url);
 const images = new Map(await Promise.all(['LÚMINA', 'MAREA'].map(async (name, index) => [
-  name, await readFile(new URL(menuOrbit && index === 0 ? '../assets/depth-carousel/dish-01.webp' :
+  name, await readFile(new URL(menuOrbit && index === 0 ? '../assets/depth-carousel/dish-02.webp' :
     '../assets/platform/marea/dish-0' + (menuOrbit ? 1 : index + 1) + '.webp', import.meta.url))
 ])));
 let browser;
@@ -168,6 +168,9 @@ async function reviewPublication(publicationUrl, restaurant, viewport, label) {
       const controls = await page.locator('#next-dish').boundingBox();
       const dock = await page.locator('.mobile-actions').boundingBox();
       assert.ok(controls.y + controls.height <= dock.y,JSON.stringify({controls,dock}));
+      const stage = await page.locator('.orbit-shell').boundingBox();
+      const word = await page.locator('.dc-word').filter({hasText:restaurant.first}).first().boundingBox();
+      assert.ok(word.y + word.height <= stage.y + stage.height,JSON.stringify({stage,word}));
     }
     if(evidence)await page.screenshot({path:join(evidence,restaurant.slug + '-' + label + '-01.png')});
     if(mobile)await page.locator('#next-dish').tap();
@@ -222,6 +225,11 @@ try {
     await first.locator('#motion-orbital-style').selectOption(motion);
     await first.locator('.studio-nav [data-panel="dishes"]').click();
     if(menuOrbit){
+      if(restaurant.reorder){
+        await first.locator('.studio-dish-item').nth(1).click();
+        await first.locator('#dish-up').click();
+        await first.waitForFunction(()=>window.RestaurantStudioConfig.get('dishes')[0].id==='dish-02');
+      }
       await editScene(first,1,restaurant.second,restaurant.secondColor);
       await editScene(first,0,restaurant.first,restaurant.firstColor);
     }
