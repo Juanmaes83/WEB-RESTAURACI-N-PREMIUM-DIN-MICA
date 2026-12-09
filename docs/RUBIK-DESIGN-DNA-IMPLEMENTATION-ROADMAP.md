@@ -48,9 +48,9 @@ La auditoría inicial de un caso puede avanzar mientras se completa el inventari
 
 ## 4. Primera apuesta para evaluar
 
-**Carta visual configurable.** Tomar de Smoothie Slider la respuesta inmediata al cambiar de variante y del editor la relación clara entre control y preview. Medir dónde mejora el recorrido existente **elegir plato o bebida → ver su ficha → acceder a carta o reserva**. Candidato inicial en Studio: comparar Kinetic Product Selector y Chromatic Ingredient Wipe para determinar si hace falta mejorar el selector, la edición contextual o la transición. Mantener un solo motor protagonista en la prueba.
+**Mejorar el flujo Motion → Preview → Carta → Ficha.** La carta y la opción de elegir motor ya existen. El [cruce con el producto actual](RUBIK-DESIGN-DNA-MENU-MOTION-AUDIT.md) confirma 13 presets de carta, Scroll Traveler y cuatro experiencias completas. Tomar Elegant Orbit como control, Editorial Flow como contraste creativo y Chromatic como candidato principal sobre la carta existente. Kinetic es una referencia interna de edición y dirección artística con su propio catálogo dentro de Project State.
 
-**Prueba de valor:** cambiar marca y conjunto de platos desde el Studio para dos configuraciones de prueba, ver que la preview refleja los cambios y comprobar que la ficha y su CTA funcionan en escritorio y táctil. Probar que el contenido sigue siendo accesible sin la animación. Si esas capacidades ya cumplen el objetivo, documentar la comprobación y evaluar el siguiente caso con la misma matriz. Reservar scroll inmersivo y medios más pesados para cuando el caso comercial y la medición lo justifiquen.
+**Prueba de valor:** elegir un estilo, ir a la carta en el mismo visor, comparar el resultado en escritorio y Mobile M, seleccionar un plato, abrir su ficha y alcanzar la acción de reserva. Usar LÚMINA y un segundo fixture de marca y carta. Medir primero las posibles colisiones de navegación, continuidad del plato y contexto de edición. La V1 comercial conserva la secuencia del roadmap canónico.
 
 ## 5. Forma de continuar
 
