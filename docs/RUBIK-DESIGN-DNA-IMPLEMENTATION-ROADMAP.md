@@ -52,6 +52,10 @@ La auditoría inicial de un caso puede avanzar mientras se completa el inventari
 
 **Prueba de valor:** elegir un estilo, ir a la carta en el mismo visor, comparar el resultado en escritorio y Mobile M, seleccionar un plato, abrir su ficha y alcanzar la acción de reserva. Usar LÚMINA y un segundo fixture de marca y carta. Medir primero las posibles colisiones de navegación, continuidad del plato y contexto de edición. La V1 comercial conserva la secuencia del roadmap canónico.
 
+### Prueba visual complementaria · Scroll y capas
+
+El [anexo de investigación](RUBIK-DESIGN-DNA-SCROLL-MOTION-RESEARCH.md) define una comparativa A/B/C sobre la misma escena de LÚMINA: foto fija, parallax 2.5D y una transformación corta vinculada al scroll. Se reutilizan la planificación y el control de contraste de DemoLab, y la revisión por tramos de Scrolltide. Medir escritorio/móvil, scroll de ida y vuelta, reducción de movimiento, fallback, bytes y memoria antes de promover un efecto. La prueba se prepara en el alcance del piloto visual y se decide tras revisión humana. El flujo contextual del [PR #59](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/59) sirve como punto de partida para el trabajo de Studio.
+
 ## 5. Forma de continuar
 
 1. **Arranque ya disponible.** Usar R-01, M-01 y las rutas de Kinetic/Chromatic como primera comparación. Las rutas arrancan desde el Studio para comprobar el flujo que verá el cliente.

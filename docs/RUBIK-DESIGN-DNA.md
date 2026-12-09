@@ -14,6 +14,7 @@ Convertir referencias visuales en decisiones medidas, un lenguaje propio, contra
 
 Documentos asociados:
 - [Auditoría MotionSites](RUBIK-DESIGN-DNA-MOTIONSITES-AUDIT.md)
+- [Investigación de scroll, capas y secuencias](RUBIK-DESIGN-DNA-SCROLL-MOTION-RESEARCH.md)
 - [Contratos y plantillas](RUBIK-DESIGN-DNA-CONTRACTS.md)
 - [Plan piloto y handoff](RUBIK-DESIGN-DNA-PILOT.md)
 
