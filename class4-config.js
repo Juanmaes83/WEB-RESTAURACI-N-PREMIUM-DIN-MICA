@@ -247,3 +247,134 @@ window.RestaurantDefaults.productDetail={
     story:true
   }
 };
+
+/* CLASS 30 — RELATO DE PROCESO · contenido de LÚMINA (apagado por defecto).
+   Vive en `modules`: el Project State conserva ahí las claves que no conoce, y fuera de
+   `modules` se perderían al guardar. `anchor` = centro y anchura del protagonista en cada
+   foto (fracciones de la imagen); el motor lo mantiene quieto en `frame`. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.processStory={
+  "enabled": false,
+  "eyebrow": "Cocina abierta · cómo se hace",
+  "title": "La hamburguesa de la casa, paso a paso.",
+  "cta": {
+    "label": "Reservar mesa",
+    "href": ""
+  },
+  "stages": [
+    {
+      "id": "elegir",
+      "kicker": "Mercado · 08:00",
+      "title": "Empieza en el mercado.",
+      "text": "Carne de vaca madurada, pan de masa madre del obrador de al lado y la huerta de la semana.",
+      "image": {
+        "src": "assets/process-story/lumina/01-elegir.webp"
+      },
+      "anchor": {"x": 0.4375, "y": 0.516, "size": 0.175},
+      "bg": "#efe6d6",
+      "ink": "#2a1d14",
+      "light": {
+        "warmth": 0,
+        "exposure": 0,
+        "vignette": 0.12
+      }
+    },
+    {
+      "id": "marcar",
+      "kicker": "Plancha · 260 °C",
+      "title": "Fuego vivo.",
+      "text": "La carne se marca sin prisa sobre hierro muy caliente: costra por fuera, jugosa por dentro.",
+      "image": {
+        "src": "assets/process-story/lumina/02-marcar.webp"
+      },
+      "anchor": {
+        "x": 0.5687,
+        "y": 0.512,
+        "size": 0.3725
+      },
+      "bg": "#1a120d",
+      "ink": "#f3e4cf",
+      "light": {
+        "warmth": 0.75,
+        "exposure": -0.15,
+        "vignette": 0.62
+      }
+    },
+    {
+      "id": "fundir",
+      "kicker": "Un minuto más",
+      "title": "El queso, en el último momento.",
+      "text": "Cheddar curado que se funde con el calor que guarda la carne.",
+      "image": {
+        "src": "assets/process-story/lumina/03-fundir.webp"
+      },
+      "anchor": {
+        "x": 0.475,
+        "y": 0.554,
+        "size": 0.3025
+      },
+      "bg": "#1d130e",
+      "ink": "#f3e4cf",
+      "light": {
+        "warmth": 0.85,
+        "exposure": -0.08,
+        "vignette": 0.55
+      }
+    },
+    {
+      "id": "montar",
+      "kicker": "Sobre la tabla",
+      "title": "Se monta al momento.",
+      "text": "Salsa de la casa, lechuga y tomate de temporada. Nada espera en la cocina.",
+      "image": {
+        "src": "assets/process-story/lumina/04-montar.webp"
+      },
+      "anchor": {
+        "x": 0.4756,
+        "y": 0.554,
+        "size": 0.2562
+      },
+      "bg": "#e8d9c2",
+      "ink": "#2a1d14",
+      "light": {
+        "warmth": 0.18,
+        "exposure": 0,
+        "vignette": 0.18
+      }
+    },
+    {
+      "id": "servir",
+      "kicker": "A la mesa",
+      "title": "La de la casa.",
+      "text": "Así sale cada vez: del mercado a tu mesa en menos de diez minutos.",
+      "image": {
+        "src": "assets/process-story/lumina/05-servir.webp"
+      },
+      "anchor": {"x": 0.6306, "y": 0.631, "size": 0.3962},
+      "bg": "#f3e9da",
+      "ink": "#2a1d14",
+      "light": {
+        "warmth": 0.08,
+        "exposure": 0.04,
+        "vignette": 0.08
+      }
+    }
+  ],
+  "frame": {
+    "desktop": {
+      "x": 0.64,
+      "y": 0.55,
+      "size": 0.34
+    },
+    "mobile": {
+      "x": 0.5,
+      "y": 0.36,
+      "size": 0.5
+    }
+  },
+  "motion": {
+    "register": true,
+    "push": 0.05,
+    "feather": 0.12
+  }
+};
