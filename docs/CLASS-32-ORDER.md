@@ -92,6 +92,18 @@ node tests/class32-order-e2e.mjs        → 50/50 CLASS32_ORDER_PASS
 node tests/record-order-video.mjs       → tests/video/order-desktop.mp4 · order-mobile.mp4 · order-marea-desktop.mp4
 ```
 
+Regresiones en esta rama (10/12/2026):
+
+| Comando | Resultado |
+|---|---|
+| `node scripts/class4-static-check.mjs` | PASS |
+| `node tests/project-model.mjs` | PROJECT_MODEL_PASS |
+| `node tests/class21-unified-product-detail-e2e.mjs` | PRODUCT_DETAIL_PASS |
+| `node tests/studio-real-preview-e2e.mjs` | sin fallos (overflow 0) |
+| `node tests/class19-motion-library-e2e.mjs` | MOTION_LIBRARY_PASS |
+| `node tests/class26-anatomy-e2e.mjs` | 48/48 PASS |
+| `node tests/class20-modules-studio-integration-e2e.mjs` | **FALLA, también en `main` 388e48a** (pestaña «Módulos»; el arreglo está en la PR #68) |
+
 La prueba cubre:
 
 - el modelo;
