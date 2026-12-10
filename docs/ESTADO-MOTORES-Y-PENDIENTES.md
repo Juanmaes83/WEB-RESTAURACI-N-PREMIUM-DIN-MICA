@@ -80,13 +80,37 @@ Cada PR lleva:
 | **OBLT** | Un foco circular sigue al cursor y deja ver el interior bajo la foto exterior. El titular sube palabra a palabra. | Ver el corte del plato (hamburguesa, croissant, tarta) o la cocina detrás de la sala. | 4.2 Rayos X |
 | **Aero Drift** | 12 variantes. Toda la página cambia de color con colores interpolados. El nombre gigante cambia letra a letra y el producto se inclina hacia el cursor. «Añadir» hace volar una copia a la bolsa y llena una barra de «envío gratis». | Vuelo a la bolsa y barra de objetivo para Pedido. Mejora de la transición de Class 25. | 4.1 Pedido; 5.3 mejora de Class 25 |
 
+### 3.1 Las 8 grabaciones de la mañana del 10/12 (las que llegaron con el aviso de «Módulos»)
+
+Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). El análisis de las otras siete quedó solo en `ANALISIS.md` del archivo, sin explicar en la conversación qué aportaba cada una. Aquí está completo.
+
+| Grabación | Qué se ve | Por qué nos interesa | Cómo lo implementamos | Estado |
+|---|---|---|---|---|
+| **212125** Gelato Lab | Sabores en un arco; el activo crece y el fondo cambia de color por sabor. | Carta de postres o helados con color por producto. | Ya lo hace Class 24 (Half Orbit) con su color por producto. Solo hay que configurarlo con fotos propias. | Cubierto, sin motor nuevo |
+| **212226** Selector de sabores | Envase fijo; al cambiar de sabor cambian su etiqueta, su color, los ingredientes y el titular. | Bebidas, salsas o conservas propias: un mismo envase con varias versiones. | Class 29, «Cambio de superficie». | **Hecho**, PR #66 |
+| **234135** SHIO, cinta de sushi | Vista cenital de una cinta con platos que pasan; el del centro da su ficha. | Carta que desfila: restauración pura y distinta de todo lo que había. | Class 31, «Cinta»: el scroll mueve la cinta y el plato del centro muestra nombre, descripción y precio. | **Hecho**, PR #69 |
+| **234239** SHIO, taller de luz | Mapa de profundidad del plato para mover la luz y afinar sombras. | La foto del plato reacciona a la luz como si fuera 3D: muy premium sin vídeo. | 4.9 «Luz rasante»: un mapa de normales por foto y una luz que sigue al cursor o al scroll. Es experimental porque necesita ese mapa. | Pendiente (último de la cola) |
+| **234831** sprig | Cada sabor llena la pantalla de color; medidor de calorías; «Add a 12-pack»: una caja de 12 que se llena lata a lata. | Componer un pack (menú degustación, caja de pasteles, raciones para compartir) y verlo llenarse. El medidor sirve para cualquier atributo. | La caja va dentro de 4.4 «Arma tu plato», sobre el módulo Pedido. El medidor es 4.8. El color por sabor ya lo hace Class 25. | Pendiente |
+| **090142** Strayfoot | «Look closer»: una lupa recorre la zapatilla y amplía el material, y la lista marca lo que hay bajo la lente. | Ver de cerca la textura real del plato (costra, miga, glaseado) sin abrir otra foto. | 4.6 «Lupa»: lente que sigue al cursor (en móvil, al dedo) sobre la foto en alta, con la lista de elementos sincronizada. El despiece ya lo hace Class 26. | Pendiente |
+| **092812** PALA | Pizzas en un arco con color por pizza, paso a paso de cómo se hace y pedido a domicilio. | Confirma la línea carta + proceso + pedido. | Arco: Class 24 y 11. Paso a paso: Class 27 y 30. El pedido es el módulo 4.1. | Cubierto; aporta al Pedido |
+| **093104** MOLTEN | Medidor semicircular de picante (Scoville) cuya aguja sube al cambiar de salsa; filtro por intensidad; carrito. | Comunicar un atributo (picante, curación, maduración, graduación) de forma visual y filtrar la carta con él. | 4.8 «Medidor»: un dial animado ligado a un campo numérico de cada plato, y filtro por rango. | Pendiente |
+
+### 3.2 Las 4 grabaciones de moda (10/12, 09:58–10:01)
+
+| Grabación | Qué se ve | Por qué nos interesa | Cómo lo implementamos | Estado |
+|---|---|---|---|---|
+| **095803** RUFi | Percha circular de 12 prendas que gira; clic → ficha con «Add to cart». | El círculo cerrado y el paso de «mesa» a «ficha» no existen en ningún motor. | 4.3 «Mesa giratoria»: bandeja en tres cuartos; clic → ficha con Pedido. | Pendiente |
+| **095915** saris y mosaico | La tela se despliega al pasar; ficha con extras de pago y bolsa lateral. | Es el patrón de venta: extras con precio y bolsa. | 4.1 Pedido; 5.2 «vídeo al pasar» en la ficha. | Pedido **en curso** |
+| **100001** BRRR | Barra con prendas colgadas que se balancean al pasar; etiqueta con precio. | Charcutería (jamones, embutidos) u obrador (panes colgados). | 5.1 «Modo colgado» de la Cinta, sin motor propio. | Pendiente |
+| **100137** Fitting Room | El modelo se viste con la prenda elegida. | El cliente compone su plato y lo ve montado. | 4.4 «Arma tu plato» por capas, con la técnica de Class 26. | Pendiente |
+
 ---
 
 ## 4. Pendiente: módulos y motores nuevos (orden aprobado)
 
 Cada pieza sigue la **metodología de la sección 6**. La numeración «Class» es provisional y se fija al abrir la PR.
 
-### 4.1 Módulo «Pedido» — Class 32 · **siguiente**
+### 4.1 Módulo «Pedido» — Class 32 · **en curso** (rama `feature/pedido`)
 
 Es la base que usarán los demás motores. Hoy el proyecto enseña muy bien los platos, pero no permite pedir: no hay carrito en el código y la ficha compartida (Class 21) solo informa.
 
