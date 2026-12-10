@@ -463,6 +463,11 @@ const hoverUi=page=>page.evaluate(()=>{
   await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id,mit.dishId,{timeout:15000}).catch(()=>{});
   const mo=await page.evaluate(()=>({open:document.documentElement.dataset.dishDetail,id:document.querySelector('#detail-visual .orbit-dish')?.dataset.id}));
   check('MAREA · el clic abre la ficha de ese plato de MAREA',mo.open==='open'&&mo.id===mit.dishId,JSON.stringify(mo));
+  /* la ficha no queda a medias: el preset trae la historia y la elaboración de cada plato */
+  const mtx=await page.evaluate(id=>{const t=window.RestaurantStudioConfig.get('i18n')?.es?.dishes?.[id]||{};
+    const txt=sel=>(document.querySelector(sel)?.textContent||'').trim();
+    return {story:!!t.story&&!!t.elaboration&&!!t.note,shown:txt('#class6-story-text'),elab:txt('#class6-elaboration-text')};},mit.dishId);
+  check('MAREA · la ficha abierta desde el muro trae su historia, elaboración y nota (no secciones vacías)',mtx.story&&mtx.shown.length>20&&mtx.elab.length>20,mtx.shown.slice(0,60));
   await page.screenshot({path:path.join(OUT,'s-04-marea-ficha.png')});
   /* la ficha abierta desde el muro añade ESE plato a la bolsa */
   if(hasOrder){

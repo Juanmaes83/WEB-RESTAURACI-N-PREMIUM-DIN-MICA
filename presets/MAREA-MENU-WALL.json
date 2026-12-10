@@ -4,7 +4,8 @@
   "demo": {
     "note": "MAREA es una marca ficticia de demostración. Todos los precios de este preset son de DEMOSTRACIÓN, no confirmados por ningún restaurante. Los de m-01 a m-03 vienen de MAREA-SYNCED-CATALOG; los de m-04 a m-06 se han puesto para esta demo.",
     "prices": "demo",
-    "media": "Vistas frontales: recortes propios (assets/menu-wall/marea, copiados de synced-catalog y conveyor). Segundas vistas *-tres-cuartos: GENERADAS para la demo, procedencia en assets/menu-wall/marea/PROVENANCE.json."
+    "media": "Vistas frontales: recortes propios (assets/menu-wall/marea, copiados de synced-catalog y conveyor). Segundas vistas *-tres-cuartos: GENERADAS para la demo, procedencia en assets/menu-wall/marea/PROVENANCE.json.",
+    "texts": "Los textos de los platos (historia, elaboración, nota) son de EJEMPLO para la demo."
   },
   "config": {
     "brand": {
@@ -130,27 +131,81 @@
         "dishes": {
           "m-01": {
             "name": "Almejas a la marinera",
-            "meta": "Dénia · Caldo · Pan"
+            "meta": "Dénia · Caldo · Pan",
+            "short": "Almeja fina, sofrito suave y pan para mojar.",
+            "story": "Las almejas llegan vivas de la lonja y se abren en la sartén delante del cliente. El plato es casi un pretexto para el caldo.",
+            "elaboration": "Sofrito suave de ajo y perejil, un golpe de vino blanco y la almeja dentro solo hasta que se abre. Se sirve con pan para mojar.",
+            "ingredients": "Almeja · ajo · perejil · vino blanco",
+            "origin": "Lonja de Dénia",
+            "technique": "Abiertas al momento",
+            "pairing": "Blanco salino",
+            "note": "El caldo es la mitad del plato.",
+            "allergens": "Moluscos"
           },
           "m-02": {
             "name": "Pulpo a la brasa",
-            "meta": "Brasa · Pimentón · Patata"
+            "meta": "Brasa · Pimentón · Patata",
+            "short": "Pulpo cocido y marcado en brasa de encina.",
+            "story": "El pulpo de la costa se cuece despacio por la mañana y por la noche pasa por la brasa justo antes de salir.",
+            "elaboration": "Cocido en su punto, enfriado en su agua y marcado en brasa de encina. Patata, aceite y pimentón de la Vera al final.",
+            "ingredients": "Pulpo · patata · pimentón de la Vera · aceite",
+            "origin": "Costa de Jávea",
+            "technique": "Cocido y brasa",
+            "pairing": "Tinto ligero",
+            "note": "La brasa decide el punto.",
+            "allergens": "Moluscos"
           },
           "m-03": {
             "name": "Calamar a la romana",
-            "meta": "Fritura · Limón · Alioli"
+            "meta": "Fritura · Limón · Alioli",
+            "short": "Calamar de potera en tempura fina.",
+            "story": "El calamar de potera, cortado en anillas gruesas, es el plato que se pide para compartir mientras se elige el resto.",
+            "elaboration": "Rebozado fino de harina y agua con gas, fritura corta en aceite limpio, limón y alioli aparte.",
+            "ingredients": "Calamar · harina · limón · alioli",
+            "origin": "Lonja de Dénia",
+            "technique": "Fritura corta",
+            "pairing": "Cerveza de la casa",
+            "note": "Para compartir.",
+            "allergens": "Moluscos · gluten · huevo"
           },
           "m-04": {
             "name": "Pescado de lonja a la plancha",
-            "meta": "Lonja · Plancha · Setas"
+            "meta": "Lonja · Plancha · Setas",
+            "short": "El pescado del día, con la piel tostada, setas y su salsa.",
+            "story": "Cada mañana la lonja decide qué pescado se sirve. El plato cambia; la forma de cocinarlo, no.",
+            "elaboration": "A la plancha solo por la piel hasta que cruje; el calor residual termina el centro. Setas salteadas y mantequilla tostada con hierbas.",
+            "ingredients": "Pescado del día · setas · mantequilla tostada · hierbas",
+            "origin": "Lonja de Dénia",
+            "technique": "Plancha, por la piel",
+            "pairing": "Blanco con crianza",
+            "note": "Cambia cada mañana con la lonja.",
+            "allergens": "Pescado · lácteos"
           },
           "m-05": {
             "name": "Croquetas de la casa",
-            "meta": "Fritura · Bechamel · Limón"
+            "meta": "Fritura · Bechamel · Limón",
+            "short": "Croquetas de bechamel fina, crujientes por fuera.",
+            "story": "La receta de croquetas de la casa: bechamel fina, mucho reposo y una costra que cruje sin pesar.",
+            "elaboration": "Bechamel cocinada despacio con jamón, reposo de una noche, doble rebozado y fritura corta. Un poco de limón para cortar la grasa.",
+            "ingredients": "Leche · harina · mantequilla · jamón",
+            "origin": "Cocina de MAREA",
+            "technique": "Fritura corta",
+            "pairing": "Cerveza de la casa",
+            "note": "Para abrir la mesa.",
+            "allergens": "Gluten · lácteos · huevo"
           },
           "m-06": {
             "name": "Tartar de atún",
-            "meta": "Crudo · Aguacate · Pan tostado"
+            "meta": "Crudo · Aguacate · Pan tostado",
+            "short": "Atún rojo cortado a cuchillo, aguacate y encurtidos.",
+            "story": "Atún rojo de almadraba tratado con el menor número de gestos posible: cuchillo, frío y un aliño corto.",
+            "elaboration": "Cortado a cuchillo justo antes de servir, aliñado en frío y montado con aguacate, cebolla encurtida, sésamo y pan tostado.",
+            "ingredients": "Atún rojo · aguacate · cebolla encurtida · sésamo",
+            "origin": "Almadraba del Mediterráneo",
+            "technique": "Cortado a cuchillo",
+            "pairing": "Rosado seco",
+            "note": "Frío y al momento.",
+            "allergens": "Pescado · sésamo · gluten"
           }
         }
       },
@@ -223,27 +278,81 @@
         "dishes": {
           "m-01": {
             "name": "Clams a la marinera",
-            "meta": "Dénia · Broth · Bread"
+            "meta": "Dénia · Broth · Bread",
+            "short": "Fine clams, a gentle sofrito and bread for dipping.",
+            "story": "The clams arrive alive from the fish market and open in the pan in front of the guest. The dish is almost an excuse for the broth.",
+            "elaboration": "A gentle garlic and parsley sofrito, a splash of white wine and the clams only until they open. Served with bread for dipping.",
+            "ingredients": "Clams · garlic · parsley · white wine",
+            "origin": "Dénia fish market",
+            "technique": "Opened to order",
+            "pairing": "Saline white",
+            "note": "The broth is half the dish.",
+            "allergens": "Molluscs"
           },
           "m-02": {
             "name": "Chargrilled octopus",
-            "meta": "Embers · Paprika · Potato"
+            "meta": "Embers · Paprika · Potato",
+            "short": "Octopus, slow-cooked and seared over holm-oak embers.",
+            "story": "Local octopus is cooked slowly in the morning and seared over embers at night, just before it goes out.",
+            "elaboration": "Cooked to the point, cooled in its water and marked over holm-oak embers. Potato, olive oil and La Vera paprika to finish.",
+            "ingredients": "Octopus · potato · La Vera paprika · olive oil",
+            "origin": "Jávea coast",
+            "technique": "Boiled and chargrilled",
+            "pairing": "Light red",
+            "note": "The embers decide the point.",
+            "allergens": "Molluscs"
           },
           "m-03": {
             "name": "Fried squid",
-            "meta": "Fried · Lemon · Aioli"
+            "meta": "Fried · Lemon · Aioli",
+            "short": "Jigged squid in a light batter.",
+            "story": "Jigged squid, cut in thick rings: the dish ordered to share while choosing the rest.",
+            "elaboration": "A light batter of flour and sparkling water, a short fry in clean oil, lemon and aioli on the side.",
+            "ingredients": "Squid · flour · lemon · aioli",
+            "origin": "Dénia fish market",
+            "technique": "Short fry",
+            "pairing": "House beer",
+            "note": "For sharing.",
+            "allergens": "Molluscs · gluten · egg"
           },
           "m-04": {
             "name": "Market fish a la plancha",
-            "meta": "Market · Griddle · Mushrooms"
+            "meta": "Market · Griddle · Mushrooms",
+            "short": "The catch of the day, crisp-skinned, with mushrooms and its sauce.",
+            "story": "Every morning the fish market decides which fish is served. The dish changes; the way it is cooked does not.",
+            "elaboration": "Griddled skin-side only until crisp; residual heat finishes the centre. Sautéed mushrooms and brown butter with herbs.",
+            "ingredients": "Catch of the day · mushrooms · brown butter · herbs",
+            "origin": "Dénia fish market",
+            "technique": "Griddled, skin-side",
+            "pairing": "Oak-aged white",
+            "note": "It changes every morning with the market.",
+            "allergens": "Fish · dairy"
           },
           "m-05": {
             "name": "House croquettes",
-            "meta": "Fried · Béchamel · Lemon"
+            "meta": "Fried · Béchamel · Lemon",
+            "short": "Silky béchamel croquettes, crisp outside.",
+            "story": "The house croquette recipe: a fine béchamel, a long rest and a crust that crunches without weighing.",
+            "elaboration": "Béchamel cooked slowly with ham, rested overnight, double-breaded and briefly fried. A little lemon to cut through.",
+            "ingredients": "Milk · flour · butter · ham",
+            "origin": "MAREA kitchen",
+            "technique": "Short fry",
+            "pairing": "House beer",
+            "note": "To open the table.",
+            "allergens": "Gluten · dairy · egg"
           },
           "m-06": {
             "name": "Tuna tartare",
-            "meta": "Raw · Avocado · Toast"
+            "meta": "Raw · Avocado · Toast",
+            "short": "Knife-cut bluefin tuna, avocado and pickles.",
+            "story": "Almadraba bluefin handled with as few gestures as possible: knife, cold and a short dressing.",
+            "elaboration": "Knife-cut just before serving, dressed cold and plated with avocado, pickled onion, sesame and toast.",
+            "ingredients": "Bluefin tuna · avocado · pickled onion · sesame",
+            "origin": "Mediterranean almadraba",
+            "technique": "Knife-cut",
+            "pairing": "Dry rosé",
+            "note": "Cold and made to order.",
+            "allergens": "Fish · sesame · gluten"
           }
         }
       }
