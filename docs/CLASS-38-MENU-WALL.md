@@ -121,7 +121,19 @@ Lo que prueba (52 comprobaciones):
 
 Las capturas quedan en `tests/screenshots/class38-menu-wall/` y el informe, con el modo y el commit, en `report.json`.
 
-Resultados: ver la PR.
+**Resultados (10/12/2026, Playwright 1.63.0 con el Chromium del contenedor; la CI usa 1.55.0).** Una prueba detrás de otra.
+
+| Prueba | Commit | Con red | Con recursos locales |
+|---|---|---|---|
+| `tests/class38-menu-wall-e2e.mjs` | `063f0ee` | 52/52 `CLASS38_MENU_WALL_PASS` | 52/52 (GSAP 32 · fotos 180 · fuentes 8 · sin fixture 0) |
+| `tests/project-model.mjs` | `ddd7840` | pasa | pasa |
+| `tests/class21-unified-product-detail-e2e.mjs` | `ddd7840` | `PRODUCT_DETAIL_PASS` | pasa (GSAP 25 · fotos 54 · fuentes 8 · sin fixture 0) |
+| `tests/studio-real-preview-e2e.mjs` | `ddd7840` | `STUDIO_REAL_PREVIEW_PASS` | pasa (GSAP 8 · fotos 182 · fuentes 2 · sin fixture 0) |
+| `tests/class20-modules-studio-integration-e2e.mjs` | `ddd7840` | falla en la pestaña «Módulos», igual que en `main` | igual |
+
+Entre `ddd7840` y `063f0ee` solo cambia `tests/class38-menu-wall-e2e.mjs` (la comprobación del Pedido y el encuadre de las capturas), así que las regresiones siguen valiendo.
+
+`class20` no pasa en `main@388e48a`; aquí se para después, esperando `.studio-nav [data-panel="modules"]`. Lo arregla la PR #68, que ya está en la rama de revisión conjunta.
 
 **CI:** `.github/workflows/class38-menu-wall.yml`, con red y con recursos locales, una prueba detrás de otra. `class20` se ejecuta pero no bloquea: falla también en `main`, y la arregla la PR #68.
 
