@@ -85,10 +85,11 @@ No se ha copiado ni código ni imágenes.
 
 | Marca | Vista frontal (reposo) | Segunda vista (hover) | Origen |
 |---|---|---|---|
-| LÚMINA (por defecto) | `assets/menu-wall/lumina/dish-0N-plato.webp` | `assets/depth-carousel/dish-0N-food.webp` | Propio. La frontal es un recorte de `assets/depth-carousel/dish-0N.webp` |
+| LÚMINA (por defecto) | `assets/menu-wall/lumina/dish-0N-plato.webp` | `assets/depth-carousel/dish-0N-food.webp` | Propio. La frontal es un recorte de la foto completa de la carta (`dishes[].image`) |
 | MAREA (preset) | `assets/menu-wall/marea/<plato>.webp` | `assets/menu-wall/marea/<plato>-tres-cuartos.webp` | Frontales propias copiadas; segundas vistas **generadas para la demo** |
 
 - **Cambio sobre el traspaso:** la dirección de arte pedía usar `depth-carousel/dish-0N.webp` tal cual. Esas fotos llevan pegado un halo gris alrededor del plato, que sobre el papel del muro se ve como una mancha. Se han recortado con `scripts/build-menu-wall-lumina-plates.py` (reproducible: da los mismos bytes). La procedencia está en `assets/menu-wall/lumina/PROVENANCE.json`. No se ha generado nada para LÚMINA.
+- **Arreglo del 10/12/2026 (recortes v2):** la capa `depth-carousel/dish-0N.webp` es el plato **sin la comida** (el carrusel pinta la comida en `dish-0N-food.webp`), así que los recortes v1 tenían agujeros transparentes en la comida: entre el 28 % y el 44 % del centro del plato dejaba ver el fondo del muro. Se detectó al preparar Luz rasante (Class 40). Los recortes v2 parten de la foto completa de cada plato (la misma de la carta) y tienen el centro 100 % opaco. Procedencia y sha256 actualizados en `PROVENANCE.json`.
 - **MAREA:** las seis vistas a tres cuartos se generaron con Higgsfield · Nano Banana 3 (3 créditos en total). Prompt, parámetros, referencia, URL y sha256 de cada una están en `assets/menu-wall/marea/PROVENANCE.json`. Son **de demostración**: no son fotos de un restaurante real.
 - **Precios y textos de MAREA:** todos son **de demostración**: los precios, y la historia, elaboración y nota de cada plato (lo dicen el antetítulo del preset y su bloque `demo`).
 
