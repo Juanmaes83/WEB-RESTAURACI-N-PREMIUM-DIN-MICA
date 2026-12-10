@@ -1,0 +1,589 @@
+{
+  "mode": "red",
+  "commit": "52bf2d3",
+  "passed": 116,
+  "total": 116,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · platos de la carta (apagados y sin foto fuera); id repetido renombrado; demo sólo con mapa; inicio inválido = el primero",
+      "ok": true,
+      "detail": "a* d a-2"
+    },
+    {
+      "name": "modelo · sin lista propia usa la carta (con foto) y sin mapa; apagado o sin platos no se publica",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · ajustes acotados (relieve ≤ 2,5, brillo ≥ 0, rugosidad ≥ 0,05, ambiente ≤ 0,9), seguimiento válido, luz nunca bajo el plato, colores hex",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · cursor → luz: centro cenital; borde derecho = luz desde la derecha y rasante; arriba (v<0) = luz desde arriba",
+      "ok": true,
+      "detail": "borde z=0.18"
+    },
+    {
+      "name": "modelo · luz → cursor es la inversa exacta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · el scroll barre de rasante por la izquierda a rasante por la derecha, más alta en el centro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · teclado: flechas mueven el punto 0,2 y no salen del círculo; otras teclas no son suyas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · palabras de la luz",
+      "ok": true,
+      "detail": "Luz desde arriba y la izquierda, media"
+    },
+    {
+      "name": "modelo · sombreado: plano = exposición original con cualquier luz; lo que mira a la luz gana, lo que le da la espalda pierde",
+      "ok": true,
+      "detail": "cara a la luz ×1.90 · de espaldas ×0.72"
+    },
+    {
+      "name": "modelo · la sombra cae al lado contrario de la luz y se alarga cuanto más rasante",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · la luz llega al objetivo (aproximación suave, sin pasarse)",
+      "ok": true,
+      "detail": "40 fotogramas"
+    },
+    {
+      "name": "modelo · tinte cálido: blanco a 0, menos azul que verde a 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagado · sin sección, sin motor, sin estilos y sin descargar ni un mapa",
+      "ok": true,
+      "detail": "{\"sec\":false,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "apagado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · ratón · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "LÚMINA · ratón · al entrar: WebGL, el plato inicial con su foto y su mapa cargados, ficha y tira de ese plato",
+      "ok": true,
+      "detail": "webgl · Gamba roja salvaje · lienzo 560×560 "
+    },
+    {
+      "name": "LÚMINA · ratón · sin nadie tocándola, la luz barre con el scroll: rasante por la izquierda → por la derecha",
+      "ok": true,
+      "detail": "x -0.69 → 0.69"
+    },
+    {
+      "name": "LÚMINA · ratón · el cursor al borde derecho → luz desde la derecha, rasante",
+      "ok": true,
+      "detail": "«Luz desde la derecha, rasante» · pointer"
+    },
+    {
+      "name": "LÚMINA · ratón · la sombra cae al lado contrario (izquierda) y el punto de luz está a la derecha",
+      "ok": true,
+      "detail": "sombra x -5.41%"
+    },
+    {
+      "name": "LÚMINA · ratón · PÍXELES: el lienzo es la foto de Gamba roja salvaje reiluminada con SU mapa y la luz del estado",
+      "ok": true,
+      "detail": "1512 píxeles · 100.0% a ≤16 niveles · mediana 0.9853133458106527 · p90 2.7239803396109323 · relieve en 59%"
+    },
+    {
+      "name": "LÚMINA · ratón · luz al otro lado: luz desde la izquierda, la sombra cambia de lado y los píxeles siguen cuadrando",
+      "ok": true,
+      "detail": "«Luz desde la izquierda, rasante» · 1512 píxeles · 100.0% a ≤16 niveles · mediana 0.7512303189476484 · p90 1.9302702275418255 · relieve en 63%"
+    },
+    {
+      "name": "LÚMINA · ratón · «Foto original» enseña la foto tal cual (píxeles = foto) y se marca pulsado",
+      "ok": true,
+      "detail": "1512 píxeles · 100.0% a ≤16 niveles · mediana 1 · p90 1 · relieve en 0%"
+    },
+    {
+      "name": "LÚMINA · ratón · elegir Atún rojo / Naranja sanguina: ficha, tira y PÍXELES de ese plato",
+      "ok": true,
+      "detail": " 1462 píxeles · 100.0% a ≤16 niveles · mediana 0.6350358812228762 · p90 1.6572800772252378 · relieve en 45%"
+    },
+    {
+      "name": "LÚMINA · ratón · dos cambios seguidos sin esperar: gana el último (ficha, tira, textura y píxeles)",
+      "ok": true,
+      "detail": "Presa ibérica → Cítricos y miel quemada ·  1502 píxeles · 100.0% a ≤16 niveles · mediana 0.7400952934750507 · p90 1.8894685154528474 · relieve en 73%"
+    },
+    {
+      "name": "LÚMINA · ratón · «Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-06\"}"
+    },
+    {
+      "name": "LÚMINA · ratón · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · teclado · al entrar: WebGL, el plato inicial con su foto y su mapa cargados, ficha y tira de ese plato",
+      "ok": true,
+      "detail": "webgl · Gamba roja salvaje · lienzo 560×560 "
+    },
+    {
+      "name": "LÚMINA · teclado · Inicio devuelve la luz de partida; 8 × → la lleva a la derecha, rasante (la del modelo), y se anuncia",
+      "ok": true,
+      "detail": "«Luz desde la derecha, rasante» · anuncio «Luz desde la derecha, rasante»"
+    },
+    {
+      "name": "LÚMINA · teclado · la sombra cae al lado contrario (izquierda) y el punto de luz está a la derecha",
+      "ok": true,
+      "detail": "sombra x -5.49%"
+    },
+    {
+      "name": "LÚMINA · teclado · PÍXELES: el lienzo es la foto de Gamba roja salvaje reiluminada con SU mapa y la luz del estado",
+      "ok": true,
+      "detail": "1512 píxeles · 100.0% a ≤16 niveles · mediana 1.079620680657456 · p90 2.966193033109761 · relieve en 54%"
+    },
+    {
+      "name": "LÚMINA · teclado · luz al otro lado: luz desde la izquierda, la sombra cambia de lado y los píxeles siguen cuadrando",
+      "ok": true,
+      "detail": "«Luz desde la izquierda, rasante» · 1512 píxeles · 100.0% a ≤16 niveles · mediana 0.7388869042044348 · p90 1.9234466695452852 · relieve en 64%"
+    },
+    {
+      "name": "LÚMINA · teclado · «Foto original» enseña la foto tal cual (píxeles = foto) y se marca pulsado",
+      "ok": true,
+      "detail": "1512 píxeles · 100.0% a ≤16 niveles · mediana 1 · p90 1 · relieve en 0%"
+    },
+    {
+      "name": "LÚMINA · teclado · elegir Atún rojo / Naranja sanguina con flechas en la tira: ficha, tira y PÍXELES de ese plato",
+      "ok": true,
+      "detail": " 1462 píxeles · 100.0% a ≤16 niveles · mediana 0.645844125810612 · p90 1.6276992103589691 · relieve en 46%"
+    },
+    {
+      "name": "LÚMINA · teclado · «Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-02\"}"
+    },
+    {
+      "name": "LÚMINA · teclado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · móvil · al entrar: WebGL, el plato inicial con su foto y su mapa cargados, ficha y tira de ese plato",
+      "ok": true,
+      "detail": "webgl · Gamba roja salvaje · lienzo 640×640 "
+    },
+    {
+      "name": "LÚMINA · móvil · el plato cabe en la pantalla, sin scroll lateral, y la pista habla de arrastrar el dedo",
+      "ok": true,
+      "detail": "320px de 390"
+    },
+    {
+      "name": "LÚMINA · móvil · arrastrar el dedo al borde derecho → luz desde la derecha, rasante",
+      "ok": true,
+      "detail": "«Luz desde la derecha, rasante» · touch"
+    },
+    {
+      "name": "LÚMINA · móvil · la sombra cae al lado contrario (izquierda) y el punto de luz está a la derecha",
+      "ok": true,
+      "detail": "sombra x -5.41%"
+    },
+    {
+      "name": "LÚMINA · móvil · arrastrar sobre el plato no desplaza la página",
+      "ok": true,
+      "detail": "6104 → 6104"
+    },
+    {
+      "name": "LÚMINA · móvil · PÍXELES: el lienzo es la foto de Gamba roja salvaje reiluminada con SU mapa y la luz del estado",
+      "ok": true,
+      "detail": "1671 píxeles · 100.0% a ≤16 niveles · mediana 1.0063246393531244 · p90 2.468641375495764 · relieve en 59%"
+    },
+    {
+      "name": "LÚMINA · móvil · luz al otro lado: luz desde la izquierda, la sombra cambia de lado y los píxeles siguen cuadrando",
+      "ok": true,
+      "detail": "«Luz desde la izquierda, rasante» · 1671 píxeles · 100.0% a ≤16 niveles · mediana 0.6921539112939286 · p90 1.6394740489511719 · relieve en 61%"
+    },
+    {
+      "name": "LÚMINA · móvil · «Foto original» enseña la foto tal cual (píxeles = foto) y se marca pulsado",
+      "ok": true,
+      "detail": "1671 píxeles · 100.0% a ≤16 niveles · mediana 1 · p90 1 · relieve en 0%"
+    },
+    {
+      "name": "LÚMINA · móvil · elegir Atún rojo / Naranja sanguina: ficha, tira y PÍXELES de ese plato",
+      "ok": true,
+      "detail": " 1628 píxeles · 100.0% a ≤16 niveles · mediana 0.9138563255898475 · p90 1.7952145019163623 · relieve en 26%"
+    },
+    {
+      "name": "LÚMINA · móvil · «Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-02\"}"
+    },
+    {
+      "name": "LÚMINA · móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · al entrar: WebGL, el plato inicial con su foto y su mapa cargados, ficha y tira de ese plato",
+      "ok": true,
+      "detail": "webgl · Gamba roja salvaje · lienzo 560×560 "
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · con movimiento reducido el scroll NO mueve la luz",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · el cursor al borde derecho → luz desde la derecha, rasante (salta, sin transición)",
+      "ok": true,
+      "detail": "«Luz desde la derecha, rasante» · pointer"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · la sombra cae al lado contrario (izquierda) y el punto de luz está a la derecha",
+      "ok": true,
+      "detail": "sombra x -5.41%"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · con movimiento reducido la luz salta al instante (sin animación)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · PÍXELES: el lienzo es la foto de Gamba roja salvaje reiluminada con SU mapa y la luz del estado",
+      "ok": true,
+      "detail": "1512 píxeles · 100.0% a ≤16 niveles · mediana 0.9853133458106527 · p90 2.7239803396109323 · relieve en 59%"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · luz al otro lado: luz desde la izquierda, la sombra cambia de lado y los píxeles siguen cuadrando",
+      "ok": true,
+      "detail": "«Luz desde la izquierda, rasante» · 1512 píxeles · 100.0% a ≤16 niveles · mediana 0.7512303189476484 · p90 1.9302702275418255 · relieve en 63%"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · «Foto original» enseña la foto tal cual (píxeles = foto) y se marca pulsado",
+      "ok": true,
+      "detail": "1512 píxeles · 100.0% a ≤16 niveles · mediana 1 · p90 1 · relieve en 0%"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · elegir Atún rojo / Naranja sanguina: ficha, tira y PÍXELES de ese plato",
+      "ok": true,
+      "detail": " 1462 píxeles · 100.0% a ≤16 niveles · mediana 0.6350358812228762 · p90 1.6572800772252378 · relieve en 45%"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · «Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-02\"}"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · ratón · los platos, fotos y mapas de MAREA, sin nada de LÚMINA",
+      "ok": true,
+      "detail": "Almejas a la marinera · Pulpo a la brasa · Calamar a la romana · Pescado de lonja a la plancha · Croquetas de la casa · Tartar de atún"
+    },
+    {
+      "name": "MAREA · ratón · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "MAREA · ratón · al entrar: WebGL, el plato inicial con su foto y su mapa cargados, ficha y tira de ese plato",
+      "ok": true,
+      "detail": "webgl · Pulpo a la brasa · lienzo 560×560 "
+    },
+    {
+      "name": "MAREA · ratón · sin nadie tocándola, la luz barre con el scroll: rasante por la izquierda → por la derecha",
+      "ok": true,
+      "detail": "x -0.69 → 0.69"
+    },
+    {
+      "name": "MAREA · ratón · el cursor al borde derecho → luz desde la derecha, rasante",
+      "ok": true,
+      "detail": "«Luz desde la derecha, rasante» · pointer"
+    },
+    {
+      "name": "MAREA · ratón · la sombra cae al lado contrario (izquierda) y el punto de luz está a la derecha",
+      "ok": true,
+      "detail": "sombra x -5.41%"
+    },
+    {
+      "name": "MAREA · ratón · PÍXELES: el lienzo es la foto de Pulpo a la brasa reiluminada con SU mapa y la luz del estado",
+      "ok": true,
+      "detail": "1535 píxeles · 99.9% a ≤16 niveles · mediana 2.0895478618680983 · p90 4.181293867124197 · relieve en 87%"
+    },
+    {
+      "name": "MAREA · ratón · luz al otro lado: luz desde la izquierda, la sombra cambia de lado y los píxeles siguen cuadrando",
+      "ok": true,
+      "detail": "«Luz desde la izquierda, rasante» · 1535 píxeles · 99.9% a ≤16 niveles · mediana 1.4358997660790438 · p90 3.199995182451879 · relieve en 86%"
+    },
+    {
+      "name": "MAREA · ratón · «Foto original» enseña la foto tal cual (píxeles = foto) y se marca pulsado",
+      "ok": true,
+      "detail": "1535 píxeles · 100.0% a ≤16 niveles · mediana 2 · p90 3 · relieve en 0%"
+    },
+    {
+      "name": "MAREA · ratón · elegir Calamar a la romana: ficha, tira y PÍXELES de ese plato",
+      "ok": true,
+      "detail": " 1535 píxeles · 100.0% a ≤16 niveles · mediana 1.3198159261685234 · p90 2.414734405184138 · relieve en 81%"
+    },
+    {
+      "name": "MAREA · ratón · dos cambios seguidos sin esperar: gana el último (ficha, tira, textura y píxeles)",
+      "ok": true,
+      "detail": "Croquetas de la casa → Tartar de atún ·  1562 píxeles · 99.9% a ≤16 niveles · mediana 1.5312487514906366 · p90 3.3620259196963893 · relieve en 83%"
+    },
+    {
+      "name": "MAREA · ratón · «Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"m-06\"}"
+    },
+    {
+      "name": "MAREA · ratón · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · teclado · los platos, fotos y mapas de MAREA, sin nada de LÚMINA",
+      "ok": true,
+      "detail": "Almejas a la marinera · Pulpo a la brasa · Calamar a la romana · Pescado de lonja a la plancha · Croquetas de la casa · Tartar de atún"
+    },
+    {
+      "name": "MAREA · teclado · al entrar: WebGL, el plato inicial con su foto y su mapa cargados, ficha y tira de ese plato",
+      "ok": true,
+      "detail": "webgl · Pulpo a la brasa · lienzo 560×560 "
+    },
+    {
+      "name": "MAREA · teclado · Inicio devuelve la luz de partida; 8 × → la lleva a la derecha, rasante (la del modelo), y se anuncia",
+      "ok": true,
+      "detail": "«Luz desde la derecha, rasante» · anuncio «Luz desde la derecha, rasante»"
+    },
+    {
+      "name": "MAREA · teclado · la sombra cae al lado contrario (izquierda) y el punto de luz está a la derecha",
+      "ok": true,
+      "detail": "sombra x -5.62%"
+    },
+    {
+      "name": "MAREA · teclado · PÍXELES: el lienzo es la foto de Pulpo a la brasa reiluminada con SU mapa y la luz del estado",
+      "ok": true,
+      "detail": "1535 píxeles · 99.9% a ≤16 niveles · mediana 2.1709623406346736 · p90 4.327870798021586 · relieve en 90%"
+    },
+    {
+      "name": "MAREA · teclado · luz al otro lado: luz desde la izquierda, la sombra cambia de lado y los píxeles siguen cuadrando",
+      "ok": true,
+      "detail": "«Luz desde la izquierda, rasante» · 1535 píxeles · 99.9% a ≤16 niveles · mediana 1.4595523417319924 · p90 3.2202048602542703 · relieve en 89%"
+    },
+    {
+      "name": "MAREA · teclado · «Foto original» enseña la foto tal cual (píxeles = foto) y se marca pulsado",
+      "ok": true,
+      "detail": "1535 píxeles · 100.0% a ≤16 niveles · mediana 2 · p90 3 · relieve en 0%"
+    },
+    {
+      "name": "MAREA · teclado · elegir Calamar a la romana con flechas en la tira: ficha, tira y PÍXELES de ese plato",
+      "ok": true,
+      "detail": " 1535 píxeles · 100.0% a ≤16 niveles · mediana 1.3756168502364048 · p90 2.4298888149807283 · relieve en 82%"
+    },
+    {
+      "name": "MAREA · teclado · «Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"m-03\"}"
+    },
+    {
+      "name": "MAREA · teclado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · móvil · los platos, fotos y mapas de MAREA, sin nada de LÚMINA",
+      "ok": true,
+      "detail": "Almejas a la marinera · Pulpo a la brasa · Calamar a la romana · Pescado de lonja a la plancha · Croquetas de la casa · Tartar de atún"
+    },
+    {
+      "name": "MAREA · móvil · al entrar: WebGL, el plato inicial con su foto y su mapa cargados, ficha y tira de ese plato",
+      "ok": true,
+      "detail": "webgl · Pulpo a la brasa · lienzo 640×640 "
+    },
+    {
+      "name": "MAREA · móvil · el plato cabe en la pantalla, sin scroll lateral, y la pista habla de arrastrar el dedo",
+      "ok": true,
+      "detail": "320px de 390"
+    },
+    {
+      "name": "MAREA · móvil · arrastrar el dedo al borde derecho → luz desde la derecha, rasante",
+      "ok": true,
+      "detail": "«Luz desde la derecha, rasante» · touch"
+    },
+    {
+      "name": "MAREA · móvil · la sombra cae al lado contrario (izquierda) y el punto de luz está a la derecha",
+      "ok": true,
+      "detail": "sombra x -5.41%"
+    },
+    {
+      "name": "MAREA · móvil · arrastrar sobre el plato no desplaza la página",
+      "ok": true,
+      "detail": "5978 → 5978"
+    },
+    {
+      "name": "MAREA · móvil · PÍXELES: el lienzo es la foto de Pulpo a la brasa reiluminada con SU mapa y la luz del estado",
+      "ok": true,
+      "detail": "1694 píxeles · 100.0% a ≤16 niveles · mediana 1.5729398631588438 · p90 2.9773543899231285 · relieve en 87%"
+    },
+    {
+      "name": "MAREA · móvil · luz al otro lado: luz desde la izquierda, la sombra cambia de lado y los píxeles siguen cuadrando",
+      "ok": true,
+      "detail": "«Luz desde la izquierda, rasante» · 1694 píxeles · 100.0% a ≤16 niveles · mediana 1.062495968389797 · p90 2.2077289259824084 · relieve en 86%"
+    },
+    {
+      "name": "MAREA · móvil · «Foto original» enseña la foto tal cual (píxeles = foto) y se marca pulsado",
+      "ok": true,
+      "detail": "1694 píxeles · 100.0% a ≤16 niveles · mediana 1 · p90 1 · relieve en 0%"
+    },
+    {
+      "name": "MAREA · móvil · elegir Calamar a la romana: ficha, tira y PÍXELES de ese plato",
+      "ok": true,
+      "detail": " 1698 píxeles · 100.0% a ≤16 niveles · mediana 1.0036378032017197 · p90 1.5763268971441846 · relieve en 82%"
+    },
+    {
+      "name": "MAREA · móvil · «Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"m-03\"}"
+    },
+    {
+      "name": "MAREA · móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · movimiento reducido · los platos, fotos y mapas de MAREA, sin nada de LÚMINA",
+      "ok": true,
+      "detail": "Almejas a la marinera · Pulpo a la brasa · Calamar a la romana · Pescado de lonja a la plancha · Croquetas de la casa · Tartar de atún"
+    },
+    {
+      "name": "MAREA · movimiento reducido · al entrar: WebGL, el plato inicial con su foto y su mapa cargados, ficha y tira de ese plato",
+      "ok": true,
+      "detail": "webgl · Pulpo a la brasa · lienzo 560×560 "
+    },
+    {
+      "name": "MAREA · movimiento reducido · con movimiento reducido el scroll NO mueve la luz",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · movimiento reducido · el cursor al borde derecho → luz desde la derecha, rasante (salta, sin transición)",
+      "ok": true,
+      "detail": "«Luz desde la derecha, rasante» · pointer"
+    },
+    {
+      "name": "MAREA · movimiento reducido · la sombra cae al lado contrario (izquierda) y el punto de luz está a la derecha",
+      "ok": true,
+      "detail": "sombra x -5.41%"
+    },
+    {
+      "name": "MAREA · movimiento reducido · con movimiento reducido la luz salta al instante (sin animación)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · movimiento reducido · PÍXELES: el lienzo es la foto de Pulpo a la brasa reiluminada con SU mapa y la luz del estado",
+      "ok": true,
+      "detail": "1535 píxeles · 99.9% a ≤16 niveles · mediana 2.0895478618680983 · p90 4.181293867124197 · relieve en 87%"
+    },
+    {
+      "name": "MAREA · movimiento reducido · luz al otro lado: luz desde la izquierda, la sombra cambia de lado y los píxeles siguen cuadrando",
+      "ok": true,
+      "detail": "«Luz desde la izquierda, rasante» · 1535 píxeles · 99.9% a ≤16 niveles · mediana 1.4358997660790438 · p90 3.199995182451879 · relieve en 86%"
+    },
+    {
+      "name": "MAREA · movimiento reducido · «Foto original» enseña la foto tal cual (píxeles = foto) y se marca pulsado",
+      "ok": true,
+      "detail": "1535 píxeles · 100.0% a ≤16 niveles · mediana 2 · p90 3 · relieve en 0%"
+    },
+    {
+      "name": "MAREA · movimiento reducido · elegir Calamar a la romana: ficha, tira y PÍXELES de ese plato",
+      "ok": true,
+      "detail": " 1535 píxeles · 100.0% a ≤16 niveles · mediana 1.3198159261685234 · p90 2.414734405184138 · relieve en 81%"
+    },
+    {
+      "name": "MAREA · movimiento reducido · «Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"m-03\"}"
+    },
+    {
+      "name": "MAREA · movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sin mapa · el plato se ve con su foto, sin relieve inventado (píxeles = foto con brillo plano), sin «demo» y avisando de la luz aproximada",
+      "ok": true,
+      "detail": "1462 píxeles · 100.0% a ≤16 niveles · mediana 0.6329997727761167 · p90 1.2229997727761202 · relieve en 0% · aviso true"
+    },
+    {
+      "name": "sin mapa · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sin WebGL · luz aproximada con CSS: la foto del plato se ve, el aviso lo dice y la luz sigue al cursor (punto y sombra)",
+      "ok": true,
+      "detail": "{\"cls\":true,\"vis\":true,\"w\":720} · --lr-u 48.35%→98.00%"
+    },
+    {
+      "name": "sin WebGL · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Luz» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · titular, relieve, brillo, calidez y la marca «demo» del primer plato llegan a la página",
+      "ok": true,
+      "detail": "{\"t\":\"Titular escrito en el Studio\",\"relief\":1.8,\"sheen\":0.5,\"roughness\":0.42,\"ambient\":0.32,\"shadow\":0.5,\"warmth\":0.8,\"demo0\":false}"
+    },
+    {
+      "name": "Studio · el deslizador enseña su cifra",
+      "ok": true,
+      "detail": "1.8"
+    },
+    {
+      "name": "Studio → página · «Ver en Luz rasante» cierra el Studio, activa ese plato (ficha, foco y PÍXELES con el relieve nuevo)",
+      "ok": true,
+      "detail": "Alcachofa a la brasa · foco dish-03  1508 píxeles · 99.9% a ≤16 niveles · mediana 0.7377730384789345 · p90 1.774139867892771 · relieve en 43%"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo enseña la Luz rasante con el titular y el relieve nuevos",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"title\":\"Titular escrito en el Studio\",\"relief\":1.8,\"mode\":\"webgl\"}"
+    },
+    {
+      "name": "recarga tras «Guardado» · titular, relieve, brillo, calidez y marca «demo» siguen ahí",
+      "ok": true,
+      "detail": "«Titular escrito en el Studio» · relieve 1.8 · estado saved"
+    },
+    {
+      "name": "apagar desde la configuración retira la sección",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
