@@ -340,3 +340,24 @@ Desarrollar una **experiencia modular opcional** que conserva la pizza seleccion
 - Desarrollar en rama aislada y abrir PR en borrador. Adjuntar vídeo corto de escritorio y móvil, inventario de medios reutilizados y pruebas ejecutadas. Mantener `main` y Producción fuera de este corte.
 - Comprobar que al cambiar de pizza cambian juntos imagen, ingredientes, relato e ID del artículo que entra en Pedido. Verificar el guardado y la reapertura del proyecto, el uso táctil y por teclado y el movimiento reducido. Comprobar que el módulo apagado no descarga sus medios y que Pizza Slice Orbit y Pedido conservan sus recorridos.
 - Tras pasar las pruebas, incorporar el corte a `review/catalogo-motores` para la validación visual de Juanma y dejar documentados el commit y el recorrido de prueba. [Preview conjunta de Motores](https://restaurant-class20-review-git-2256fc-juanma-espinosas-projects.vercel.app/)
+
+---
+
+## 9. Candidata para Claude Code · Escena inmersiva 2.5D
+
+**Dictamen:** merece un piloto como módulo opcional de Experiencia o Visita. El primer uso propuesto es una foto real del local que revele la terraza, la mesa o la sala con un desplazamiento breve y un botón de reserva. Responsable del desarrollo cuando entre en ejecución: Claude Code.
+
+### Observado e inferido
+
+- 00:00–00:06: foto aérea, transición con contraventanas y cambio a la cúpula azul.
+- 00:08–00:12: vista lateral de varias capas separadas, con el texto entre la roca y el mar. Es la evidencia visual más clara de la construcción 2.5D.
+- 00:14–00:22: escenas compuestas de costa, terraza, mesa y noche.
+- 00:24–00:31: galería de imágenes sobre una espiral. Queda como referencia independiente.
+- El autor describe relleno de zonas ocultas, shader del mar y desenfoque. La grabación no permite comprobar la fidelidad píxel a píxel, la implementación de los shaders ni el uso en un móvil real. [Grabación](https://chatgpt.com/library?file_id=libfile_a17cdf122c608191b8e3c6dca102b3f2&account_id=personal) · [Publicación del autor](https://x.com/korodesign/status/2130954731053019362?t=6)
+
+### Piloto propuesto
+
+1. Elegir una foto propia con un primer plano separable y una vista detrás. Conservar el original como portada y preparar 3–4 capas alineadas: fondo extendido, fondo intermedio, sujeto y primer plano. Google documenta la descomposición RGBA y nuestros forks disponen de ejemplos de generación y control de alfa. El relleno de las áreas que la foto oculta requiere revisión humana. Preservar la geometría y los elementos reconocibles del local. [Guía de Google](https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3) · [Starter](https://github.com/Juanmaes83/nano-banana-3-layers-starter) · [DemoLab](https://github.com/Juanmaes83/demolab/tree/main/skills/nano-banana-parallax)
+2. Reutilizar la lógica de anclaje de Class 9 y la separación de planos de Class 8. Probar primero capas con transformaciones DOM y un desplazamiento corto. Comparar con Three.js si la perspectiva, la oclusión o un efecto localizado justifican su coste. Mantener el título y el CTA en HTML.
+3. En Studio, seleccionar un paquete de capas, ajustar el encuadre y fijar la intensidad. Guardar la foto original, los anclajes y el orden de planos en el proyecto. Preparar las capas durante edición. La página cargará los medios ya preparados.
+4. Comparar frente a la misma foto estática en escritorio, un móvil real y movimiento reducido. Revisar la composición frontal, bordes y halos, fluidez, carga y acceso a Reservar. Verificar el uso en dos marcas con fotos distintas antes de incorporar a la Preview conjunta. Dejar el modo de inspección para laboratorio y la espiral, audio y shaders como ampliaciones evaluables.
