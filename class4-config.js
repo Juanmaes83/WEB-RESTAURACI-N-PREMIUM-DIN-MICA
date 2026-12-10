@@ -447,3 +447,123 @@ window.RestaurantDefaults.modules.processStory={
     "feather": 0.12
   }
 };
+
+/* CLASS 31 — CINTA · contenido de LÚMINA (apagado por defecto). Vive en `modules`:
+   el Project State sólo conserva ahí las claves que no conoce. Las fotos son los
+   recortes cenitales del carrusel de profundidad; el motor dibuja el plato debajo. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.conveyor={
+  "enabled": false,
+  "eyebrow": "Barra · la carta desfila",
+  "title": "La carta, en marcha.",
+  "cta": {
+    "label": "Reservar mesa",
+    "href": ""
+  },
+  "items": [
+    {
+      "id": "gamba-roja",
+      "name": "Gamba roja salvaje",
+      "desc": "Almendra ahumada, beurre blanc de cítricos e hinojo marino.",
+      "price": "28 €",
+      "image": {
+        "src": "assets/depth-carousel/dish-01-food.webp"
+      },
+      "plate": "ceramic",
+      "plateColor": "#ece4d6",
+      "plateRim": "#d6cbb8",
+      "scale": 1
+    },
+    {
+      "id": "atun-naranja",
+      "name": "Atún rojo y naranja sanguina",
+      "desc": "Hoja de alcaparra y polvo de aceituna negra.",
+      "price": "31 €",
+      "image": {
+        "src": "assets/depth-carousel/dish-02-food.webp"
+      },
+      "plate": "ceramic",
+      "plateColor": "#3d5a7a",
+      "plateRim": "#2c4560",
+      "scale": 1
+    },
+    {
+      "id": "alcachofa",
+      "name": "Alcachofa a la brasa",
+      "desc": "Yema ahumada, aceite de perejil y avellana tostada.",
+      "price": "22 €",
+      "image": {
+        "src": "assets/depth-carousel/dish-03-food.webp"
+      },
+      "plate": "ceramic",
+      "plateColor": "#2b2a29",
+      "plateRim": "#1d1c1b",
+      "scale": 1
+    },
+    {
+      "id": "lubina",
+      "name": "Lubina salvaje",
+      "desc": "Piel crujiente, salsa de azafrán, puerro e hinojo.",
+      "price": "34 €",
+      "image": {
+        "src": "assets/depth-carousel/dish-04-food.webp"
+      },
+      "plate": "ceramic",
+      "plateColor": "#b9c4b1",
+      "plateRim": "#9aa892",
+      "scale": 1
+    },
+    {
+      "id": "presa",
+      "name": "Presa ibérica",
+      "desc": "Berenjena asada, Pedro Ximénez y cebolleta.",
+      "price": "36 €",
+      "image": {
+        "src": "assets/depth-carousel/dish-05-food.webp"
+      },
+      "plate": "ceramic",
+      "plateColor": "#a4532f",
+      "plateRim": "#87401f",
+      "scale": 1
+    },
+    {
+      "id": "citricos",
+      "name": "Cítricos y miel quemada",
+      "desc": "Helado de miel quemada, bizcocho de aceite y praliné de almendra.",
+      "price": "16 €",
+      "image": {
+        "src": "assets/depth-carousel/dish-06-food.webp"
+      },
+      "plate": "ceramic",
+      "plateColor": "#d8c8ad",
+      "plateRim": "#c2b08f",
+      "scale": 1
+    }
+  ],
+  "belt": {
+    "slat": "#ecebe7",
+    "seam": "#8f8e8a",
+    "rail": "#c7cad0",
+    "table": "#3a2417",
+    "ink": "#f3ece2",
+    "slats": 4
+  },
+  "layout": {
+    "desktop": {
+      "y": 0.52,
+      "band": 0.4,
+      "visible": 2.4
+    },
+    "mobile": {
+      "y": 0.42,
+      "band": 0.3,
+      "visible": 1.7
+    }
+  },
+  "motion": {
+    "pitch": 1.5,
+    "dwell": 0.35,
+    "length": 70,
+    "loop": true
+  }
+};
