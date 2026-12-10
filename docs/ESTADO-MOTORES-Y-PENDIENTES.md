@@ -2,7 +2,7 @@
 
 **Actualizado:** 10/12/2026  
 **Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
-**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #74 fusionadas, para navegar todo en una sola preview de Vercel.
+**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #75 fusionadas, para navegar todo en una sola preview de Vercel.
 
 Este documento es la lista única de lo hecho y de lo pendiente en la línea «motores nuevos a partir de vídeos y prompts de referencia». Cuando se termine o se apruebe una pieza, se actualiza aquí en la misma PR.
 
@@ -10,13 +10,13 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Once PR en borrador de esta línea (#64 a #74), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 35.
+- Doce PR en borrador de esta línea (#64 a #75), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 36.
   - Además: el arreglo de «Módulos» (#68) y este documento (#70).
-- Las nueve pruebas de motor pasan juntas en la rama de revisión.
+- Las diez pruebas de motor (Class 27 a 36) pasan juntas en la rama de revisión, salvo una comprobación de class32 que falla de forma intermitente por una carrera de la propia prueba (ver sección 7).
 - 17 vídeos de referencia archivados en GitHub con su análisis.
 - Un documento de Google con cuatro prompts y su código, auditado.
-- Siguiente pieza: **Bodega** (sección 4.5).
+- Siguiente pieza: **Lupa** (sección 4.6).
 
 ### 1.1 Hecho
 
@@ -32,6 +32,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #72 | Class 33 · Rayos X (lente que sigue al cursor y deja ver dentro: foto de corte del restaurante o, sin ella, radiografía / calor) | prompt OBLT | 40/40 | Borrador |
 | #73 | Class 34 · Mesa giratoria (bandeja que gira con los platos; el de delante pasa a una ficha con datos, raciones y «Añadir al pedido» de Class 32) | vídeo 095803 RUFi | 49/49 | Borrador |
 | #74 | Class 35 · Arma tu plato y Caja mixta (menú: cada plato elegido vuela a su sitio en la bandeja, ficha lateral y el menú entero al Pedido; caja: N huecos que se llenan, al azar, vaciar, se pide llena) | vídeos 100137 Fitting Room y 234831 sprig | 55/55 | Borrador |
+| #75 | Class 36 · Bodega (la carta de vinos como estantería en la pared: al sacar una botella, su etiqueta se despliega en la pared y la copa se llena; ficha con copa / botella y «Marida con»; la interfaz se puede montar sobre una foto del propio local) | prompt Record Wall | 67/67 | Borrador |
 
 Cada PR lleva:
 
@@ -173,7 +174,16 @@ Idea original: el cliente elige base, proteína y extras (bowl, hamburguesa, piz
 - Absorbe la **Caja mixta**: componer un pack (menú degustación, caja de pasteles) y ver la caja llenarse.
 - **Referencias:** vídeo 100137 Fitting Room y vídeo 234831 sprig («Your fridge», caja de 12).
 
-### 4.5 Bodega — Class 36
+### 4.5 Bodega — Class 36 · **HECHO**, PR #75 (rama `feature/bodega`)
+
+> Hecho el 10/12/2026: 67/67 en la prueba, y vídeos en `tests/video/cellar-*.mp4`. Detalle en `docs/CLASS-36-CELLAR.md`.
+> LÚMINA: «Cada plato, su copa», los 6 vinos que su carta ya nombra en el maridaje, cada uno enlazado a su plato. MAREA: «La barra», 3 botellas con una cerveza y el botón «Sonido».
+> **La técnica de la foto del local** está hecha y probada: con una foto subida en el Studio, la pared y las botellas caen sobre ella a cualquier tamaño (medido en píxeles a 4 tamaños).
+> **Pendiente:**
+> - los precios por copa y por botella de LÚMINA son **de ejemplo**: hay que poner los reales en el Studio;
+> - no hay ninguna foto de la sala en el repositorio: la pared y la balda se dibujan con los colores de cada restaurante hasta que se suba una;
+> - los vinos no entran en el Pedido (Class 32): haría falta que el Pedido acepte productos que no son platos;
+> - los textos y vinos de la Bodega no tienen versión en inglés.
 
 La carta de vinos como estantería sobre una foto del local. Al sacar una botella, se despliega su etiqueta con D.O., añada y precio por copa o botella.
 
@@ -259,12 +269,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/rayos-x` | #72 | Class 33 |
 | `feature/mesa-giratoria` | #73 | Class 34 |
 | `feature/arma-tu-plato` | #74 | Class 35 |
+| `feature/bodega` | #75 | Class 36 |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.5 Bodega (Class 36), después 4.6 Lupa (Class 37), y el resto según el orden de la sección 4.
+**Siguiente pieza:** 4.6 Lupa (Class 37), después 4.7 Muro de la carta (Class 38), y el resto según el orden de la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -290,8 +301,11 @@ Más dos ramas sin PR:
 
 ## 7. Pendientes operativos
 
-- Revisión por Codex de las PR #64 a #74. Ninguna está aprobada todavía.
-- La preview de `review/motores-27-30` (commit `4aefa97`) sirve todos los motores, también Class 33 y 34. Comprobado el 10/12/2026.
+- Revisión por Codex de las PR #64 a #75. Ninguna está aprobada todavía.
+- **Carrera en la prueba de Class 32** (`tests/class32-order-e2e.mjs`, comprobación «LÚMINA reimportada · conserva su extra, su plato no disponible y su propia bolsa»). Tras importar, lee `RestaurantOrder.storageKey()` sin esperar a que el Pedido aplique la configuración nueva. Falla de forma intermitente también sin la Bodega: 3 de 7 pasadas en la rama de revisión anterior a `97bf8d9`. Con una espera a que la clave termine en `:lumina` pasa 3 de 3 en la rama de revisión, así que el Pedido funciona bien. Arreglo propuesto, pendiente de aprobación, en `feature/pedido` (#71): esperar a la clave antes de leerla.
+- **Carrera en la prueba de Class 33** («Studio → página · "Ver en la página" lleva a ESA escena»): lee el pie en cuanto la escena se activa, y el pie llega 10–35 ms después. Con la máquina cargada (varias pruebas a la vez) puede fallar; con la máquina libre pasa 3 de 3 en la rama de revisión. Mismo arreglo: esperar al pie.
+- **Entorno de las pruebas del 10/12/2026 (tarde):** el contenedor no llegaba a `cdn.jsdelivr.net` (GSAP) ni a `cloudfront` (fotos de los platos). Las pruebas se ejecutaron sirviendo en local GSAP 3.13.0 (de npm) y fotos del repo, con un sustituto fuera del repositorio. Detalle en `docs/CLASS-36-CELLAR.md`, sección 7.
+- La preview de `review/motores-27-30` (commit `97bf8d9`, con la Bodega) sirve todos los motores, de Class 27 a 36: https://restaurant-class20-review-r2bcstykm-juanma-espinosas-projects.vercel.app. Comprobado el 10/12/2026 (sirve `class36-cellar-model.js` con el arreglo del saneado de baldas).
 - Tres vídeos nunca recibidos por superar los 32 MiB: `EJEMPLO RESTAURANTES PREMIUM.mp4`, `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
 - Fallo conocido en `main`: `tests/class14-scroll-traveler-e2e.mjs` (anterior a esta tanda).
 - Otros borradores abiertos fuera de esta línea, del 9/12/2026:
