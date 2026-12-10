@@ -255,13 +255,16 @@ const menuFirst=(page,n)=>page.evaluate(n=>window.RestaurantStudioConfig.get('di
   }else check('Studio → Preview real · iframe disponible',false);
   await page.evaluate(()=>window.RestaurantStudioShell.close());
 
-  await sleep(1200);
+  // El guardado del Studio es diferido (450 ms) y asíncrono (IndexedDB): se recarga sólo
+  // cuando el propio Studio declara «Guardado» y no queda ninguna revisión pendiente.
+  await page.waitForFunction(()=>document.querySelector('#studio-status')?.dataset.state==='saved',null,{timeout:20000});
   await page.reload({waitUntil:'load'});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   await ready(page);
   await page.evaluate(id=>window.RestaurantXray.select(window.RestaurantXray.state().tabs.length&&[...document.querySelectorAll('#xray .xr-tab')].findIndex(b=>b.dataset.xrItem===id)),B);
   await shown(page,B,CAP);
-  check('recarga · el pie y la mirada siguen ahí',await page.evaluate(c=>document.querySelector('#xray .xr-caption').textContent===c&&document.querySelector('#xray .xr-inner').dataset.look==='calor',CAP));
+  const after=await page.evaluate(()=>({active:window.RestaurantXray.state().active,cap:document.querySelector('#xray .xr-caption').textContent,look:document.querySelector('#xray .xr-inner').dataset.look}));
+  check('recarga · el pie y la mirada siguen ahí',after.cap===CAP&&after.look==='calor',JSON.stringify(after));
 
   const lumina=await page.evaluate(()=>JSON.stringify({config:window.RestaurantStudioConfig.snapshot()}));
   const luminaFile=path.join(ROOT,'tests','.class33-lumina-export.json');
