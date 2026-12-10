@@ -1,0 +1,145 @@
+/* CLASS 36 — BODEGA. Hereda la serif del sitio; los colores de la pared, las baldas y el
+   acento llegan de la escena (`modules.cellar.scene`) como --bd-wall, --bd-ledge,
+   --bd-accent, y el texto (--bd-text) se elige claro u oscuro según la pared.
+   Dentro de .bd-stage todo se mide en PÍXELES DEL LIENZO: el lienzo entero se escala
+   para cubrir la sección, así que la interfaz queda clavada a la foto. */
+
+.bd-section{position:relative;height:clamp(600px,100svh,940px);overflow:hidden;isolation:isolate;
+  background:var(--bd-wall,#1c1613);color:var(--bd-text,#f6f1e6);-webkit-user-select:none;user-select:none}
+.bd-section [hidden]{display:none!important}
+.bd-section:focus{outline:none}
+.bd-viewport{position:absolute;inset:0;overflow:hidden}
+.bd-stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.bd-defs{position:absolute;width:0;height:0;overflow:hidden}
+.bd-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+
+/* ---------- la pared y las baldas dibujadas (sin foto del local) ---------- */
+.bd-paint{position:absolute;inset:0;
+  background:radial-gradient(110% 80% at 50% 18%,color-mix(in srgb,var(--bd-wall) 84%,#fff) 0%,var(--bd-wall) 52%,color-mix(in srgb,var(--bd-wall) 62%,#000) 100%)}
+.bd-paint::before{content:'';position:absolute;left:var(--bd-wx);top:var(--bd-wy);width:var(--bd-ww);height:var(--bd-wh);
+  border:1px solid color-mix(in srgb,var(--bd-accent) 28%,transparent);border-radius:2px;
+  box-shadow:inset 0 0 80px color-mix(in srgb,var(--bd-wall) 40%,#000)}
+.bd-section[data-scene="photo"] .bd-paint{display:none}
+.bd-glow{position:absolute;pointer-events:none;background:radial-gradient(55% 100% at 50% 100%,rgba(255,224,168,.17),transparent 72%)}
+.bd-section:not(.has-light) .bd-glow,.bd-section[data-scene="photo"] .bd-glow{display:none}
+.bd-plank{position:absolute;height:18px;border-top:2px solid var(--bd-accent);
+  background:linear-gradient(color-mix(in srgb,var(--bd-ledge) 80%,#fff) 0 3px,var(--bd-ledge) 3px,color-mix(in srgb,var(--bd-ledge) 70%,#000));
+  box-shadow:0 26px 34px -14px rgba(0,0,0,.65)}
+.bd-plank::after{content:'';position:absolute;left:3%;right:3%;top:-7px;height:12px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);filter:blur(3px)}
+.bd-section[data-scene="photo"] .bd-plank{background:none;border:0;box-shadow:none;height:0}
+
+/* ---------- las botellas ---------- */
+.bd-shelf{position:absolute;inset:0;pointer-events:none}
+.bd-bottle{position:absolute;padding:0;border:0;background:none;color:inherit;cursor:pointer;pointer-events:auto;
+  transform-origin:50% 100%;-webkit-tap-highlight-color:transparent;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .4s,opacity .4s}
+.bd-bottle svg,.bd-bottle img{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.38))}
+.bd-bottle img{object-fit:contain;object-position:50% 100%}
+.bd-svg-mono{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-weight:600;letter-spacing:.4px}
+.bd-bottle:hover,.bd-bottle:focus-visible{transform:translateY(-12px)}
+.bd-bottle:focus-visible{outline:2px solid var(--bd-accent);outline-offset:4px;border-radius:4px}
+.bd-bottle.is-out{transform:translateY(-30px);filter:brightness(.72)}
+.bd-bottle.is-dim{opacity:.2;cursor:default}
+.bd-bottle.is-dim:hover{transform:none}
+.bd-bottle.is-off{display:none}
+.bd-tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);display:grid;gap:2px;padding:8px 11px;border-radius:6px;
+  background:#141110;color:#f6f1e6;font-size:14px;line-height:1.2;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s;z-index:3}
+.bd-tip b{font-weight:600}
+.bd-tip span{font-size:12px;opacity:.6}
+.bd-bottle:hover .bd-tip,.bd-bottle:focus-visible .bd-tip{opacity:1;transform:translate(-50%,0)}
+.bd-section.is-out .bd-tip,.bd-bottle.is-dim .bd-tip{opacity:0!important}
+
+/* ---------- lo proyectado en la pared ---------- */
+.bd-wall{position:absolute;pointer-events:none}
+.bd-wall>*{pointer-events:auto}
+.bd-head{position:absolute;left:36px;top:30px;max-width:560px;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.bd-eyebrow,.bd-count,.bd-hint,.bd-filter,.bd-t-do,.bd-t-meta,.bd-l-type,.bd-price dt,.bd-pairs-label{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;text-transform:uppercase}
+.bd-eyebrow{margin:0;font-size:12px;letter-spacing:.24em;opacity:.7}
+.bd-title{margin:10px 0 0;font-family:var(--serif,var(--font-display,Georgia,serif));font-weight:400;font-size:66px;line-height:1;letter-spacing:-.01em}
+.bd-lead{margin:16px 0 0;max-width:460px;font-size:17px;line-height:1.5;opacity:.8}
+.bd-count{margin:16px 0 0;font-size:12px;letter-spacing:.18em;opacity:.55}
+.bd-filters{position:absolute;right:30px;top:34px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;max-width:46%;transition:opacity .4s}
+.bd-filter{padding:8px 13px;border:1px solid color-mix(in srgb,var(--bd-text) 38%,transparent);border-radius:999px;background:none;color:inherit;
+  font-size:12px;letter-spacing:.14em;cursor:pointer;transition:background .25s,color .25s}
+.bd-filter[aria-pressed="true"]{background:var(--bd-text);color:var(--bd-wall);border-color:var(--bd-text)}
+.bd-filter:focus-visible,.bd-ctrl:focus-visible,.bd-pair:focus-visible,.bd-label:focus-visible{outline:2px solid var(--bd-accent);outline-offset:3px}
+.bd-hint{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;font-size:12px;letter-spacing:.22em;opacity:.6;transition:opacity .35s}
+.bd-section.is-out .bd-hint{opacity:0}
+.bd-section.is-out .bd-head{opacity:0;transform:translateY(18px);pointer-events:none}
+
+/* la etiqueta desplegada (la «funda» de la referencia) */
+.bd-label{position:absolute;left:calc(50% - 300px);top:86px;width:240px;height:316px;padding:26px 20px;display:grid;align-content:center;justify-items:center;gap:12px;
+  text-align:center;background:var(--bd-lc,#efe7d6);color:var(--bd-li,#17130f);border:0;border-radius:3px;font:inherit;cursor:pointer;
+  box-shadow:0 34px 54px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.25);transform-origin:0 0;visibility:hidden;opacity:0}
+.bd-label::before{content:'';position:absolute;inset:10px;border:1px solid currentColor;opacity:.32;pointer-events:none}
+.bd-section.is-out .bd-label{visibility:visible;opacity:1}
+.bd-l-type{font-size:11px;letter-spacing:.26em;opacity:.7}
+.bd-l-name{font-family:var(--serif,var(--font-display,Georgia,serif));font-weight:400;font-size:30px;line-height:1.05}
+.bd-l-do{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.bd-l-vintage{font-family:var(--serif,var(--font-display,Georgia,serif));font-size:44px;line-height:1}
+.bd-l-grape{font-size:13px;opacity:.75}
+
+/* la copa que se llena con el color del vino (el disco de la referencia) */
+.bd-glass{position:absolute;left:calc(50% - 30px);top:150px;width:126px;height:230px;color:var(--bd-text);opacity:0;transform:translateX(-34px);
+  transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.bd-glass svg{width:100%;height:100%;overflow:visible}
+.bd-liquid{transform:scaleY(0);transform-origin:50% 100%;transform-box:fill-box;transition:transform 1.1s cubic-bezier(.3,.7,.2,1) .15s}
+.bd-section.is-landed .bd-glass{opacity:1;transform:none}
+.bd-section.is-landed .bd-liquid{transform:scaleY(1)}
+
+/* el título, abajo a la izquierda */
+.bd-tblock{position:absolute;left:36px;bottom:32px;max-width:46%;opacity:0;transform:translateY(14px);pointer-events:none;
+  transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.bd-section.is-landed .bd-tblock{opacity:1;transform:none}
+.bd-t-do{margin:0;font-size:12px;letter-spacing:.22em;opacity:.7}
+.bd-t-name{margin:8px 0 0;font-family:var(--serif,var(--font-display,Georgia,serif));font-weight:400;font-size:54px;line-height:.96;letter-spacing:-.01em}
+.bd-t-name:focus{outline:none}
+.bd-t-meta{margin:12px 0 0;font-size:12px;letter-spacing:.12em;opacity:.62}
+
+/* la ficha, abajo a la derecha */
+.bd-card{position:absolute;right:28px;bottom:26px;width:310px;padding:18px;display:grid;gap:14px;border-radius:10px;
+  background:color-mix(in srgb,var(--bd-wall) 55%,transparent);border:1px solid color-mix(in srgb,var(--bd-text) 18%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 40px -24px rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),visibility 0s .6s}
+.bd-section.is-landed .bd-card{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.bd-prices{display:flex;gap:24px;margin:0}
+.bd-price{display:grid;gap:2px}
+.bd-price dt{font-size:10px;letter-spacing:.2em;opacity:.6}
+.bd-price dd{margin:0;font-family:var(--serif,var(--font-display,Georgia,serif));font-size:28px;line-height:1}
+.bd-notes{margin:0;font-size:14px;line-height:1.45;opacity:.85}
+.bd-pairs{display:grid;gap:7px}
+.bd-pairs-label{font-size:10px;letter-spacing:.2em;opacity:.6}
+.bd-pairs-list{display:flex;flex-wrap:wrap;gap:6px}
+.bd-pair{padding:7px 11px;border:1px solid color-mix(in srgb,var(--bd-text) 35%,transparent);border-radius:999px;background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.bd-pair:hover{background:color-mix(in srgb,var(--bd-text) 12%,transparent)}
+.bd-ctrls{display:flex;gap:6px;align-items:center}
+.bd-ctrl{min-width:38px;min-height:38px;padding:0 13px;border:1px solid color-mix(in srgb,var(--bd-text) 35%,transparent);border-radius:999px;
+  background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.bd-back{flex:1}
+.bd-sound[aria-pressed="true"]{background:var(--bd-text);color:var(--bd-wall)}
+.bd-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- pared estrecha (móvil): menos texto, todo apilado ---------- */
+.bd-wall.is-narrow .bd-head{left:18px;right:18px;top:22px;max-width:none}
+.bd-wall.is-narrow .bd-title{font-size:44px}
+.bd-wall.is-narrow .bd-lead{font-size:15px}
+.bd-wall.is-narrow .bd-filters{left:14px;right:14px;top:auto;bottom:52px;max-width:none;justify-content:center}
+.bd-section.is-narrow.is-out .bd-filters{opacity:0;pointer-events:none}
+.bd-wall.is-narrow .bd-label{left:16px;top:16px;width:156px;height:204px;padding:16px 10px;gap:7px}
+.bd-wall.is-narrow .bd-l-name{font-size:20px}
+.bd-wall.is-narrow .bd-l-vintage{font-size:28px}
+.bd-wall.is-narrow .bd-glass{left:196px;top:36px;width:84px;height:160px}
+.bd-wall.is-narrow .bd-tblock{left:16px;right:16px;top:232px;bottom:auto;max-width:none}
+.bd-wall.is-narrow .bd-t-name{font-size:30px}
+.bd-wall.is-narrow .bd-card{left:10px;right:10px;bottom:10px;width:auto;padding:12px;gap:9px}
+.bd-wall.is-narrow .bd-notes,.bd-wall.is-narrow .bd-t-meta{display:none}
+.bd-wall.is-narrow .bd-price dd{font-size:22px}
+
+@media (prefers-reduced-motion:reduce){
+  .bd-bottle,.bd-tip,.bd-head,.bd-hint,.bd-glass,.bd-liquid,.bd-tblock,.bd-card,.bd-filters{transition:none!important}
+}
+
+/* marcas para encajar la pared y las baldas sobre la foto (desde el Studio) */
+.bd-section.show-guides .bd-wall{outline:2px dashed var(--bd-accent);outline-offset:0}
+.bd-section.show-guides .bd-plank{border-top:2px dashed var(--bd-accent)!important}
