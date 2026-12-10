@@ -181,22 +181,22 @@
     {
       "name": "Studio · nombre, foto a la Media Library, «sin plato» y orden de la cinta",
       "ok": true,
-      "detail": "project/conveyor/lumina/alcachofa/photo-mxhbw173"
+      "detail": "project/conveyor/lumina/alcachofa/photo-mxhjprat"
     },
     {
       "name": "Studio → página · «Ver en la cinta» lleva al plato: 2.º puesto, su nombre, su foto subida y sin cerámica",
       "ok": true,
-      "detail": "{\"active\":\"alcachofa\",\"index\":1,\"name\":\"Alcachofa del Studio\",\"src\":\"blob:http://127.0.0.1:62127/19ff4d3a-8b73-45ad-a8ad-5da7a0e191fe\",\"ready\":true,\"ceramic\":false,\"studio\":false}"
+      "detail": "{\"active\":\"alcachofa\",\"index\":1,\"name\":\"Alcachofa del Studio\",\"src\":\"blob:http://127.0.0.1:64874/7d8fad62-7439-4259-94e3-576d2d786f05\",\"ready\":true,\"ceramic\":false,\"studio\":false}"
     },
     {
       "name": "Studio → Preview real · orden, nombre, foto y plato en el iframe hijo",
       "ok": true,
-      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhbw173\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"child\"}"
+      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhjprat\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"child\"}"
     },
     {
       "name": "recarga · orden, nombre, foto de la Media Library y plato siguen ahí",
       "ok": true,
-      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhbw173\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"\"}"
+      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhjprat\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"\"}"
     },
     {
       "name": "MAREA · su carta en la cinta",
@@ -226,7 +226,7 @@
     {
       "name": "LÚMINA reimportada · conserva su orden, su nombre, su foto y su plato",
       "ok": true,
-      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhbw173\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"\"}"
+      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhjprat\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"\"}"
     },
     {
       "name": "Studio · sin errores de JS",
