@@ -247,3 +247,57 @@ window.RestaurantDefaults.productDetail={
     story:true
   }
 };
+
+/* CLASS 34 — MESA GIRATORIA · LÚMINA (apagado por defecto). Sin platos propios lleva los
+   primeros platos de la carta (la foto recortada si la hay); la ficha enseña origen, técnica
+   y maridaje, y «Añadir al pedido» sólo aparece si el Pedido (Class 32) está encendido. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.turntable={
+  "enabled": false,
+  "eyebrow": "La mesa",
+  "title": "Gira la mesa y elige",
+  "lead": "Arrastra la mesa: el plato que queda delante te cuenta de dónde viene. Tócalo para ver su ficha y pedirlo.",
+  "labels": {
+    "count": "La mesa · {n} platos",
+    "hint": "Arrastra para girar la mesa",
+    "back": "Volver a la mesa",
+    "add": "Añadir al pedido",
+    "dish": "Ver la ficha",
+    "prev": "Plato anterior",
+    "next": "Plato siguiente",
+    "added": "Añadido al pedido"
+  },
+  "fromMenu": 6,
+  "facts": [
+    {
+      "label": "Origen",
+      "field": "origin"
+    },
+    {
+      "label": "Técnica",
+      "field": "technique"
+    },
+    {
+      "label": "Maridaje",
+      "field": "pairing"
+    }
+  ],
+  "qty": {
+    "label": "Raciones",
+    "options": [
+      1,
+      2,
+      3
+    ],
+    "default": 1
+  },
+  "table": {
+    "tilt": 0.3,
+    "depth": 0.5,
+    "blur": 2.5,
+    "auto": 0,
+    "rim": "#c9a55c",
+    "surface": "#1c1a17"
+  },
+  "items": []
+};
