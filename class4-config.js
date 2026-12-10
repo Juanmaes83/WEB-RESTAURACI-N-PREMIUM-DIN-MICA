@@ -247,3 +247,26 @@ window.RestaurantDefaults.productDetail={
     story:true
   }
 };
+
+/* CLASS 35 — ARMA TU PLATO · LÚMINA (apagado por defecto). «Menú a tu gusto»: un entrante,
+   un principal y el postre de su propia carta, cada uno con su foto recortada. Los
+   precios salen de la carta; «Añadir al pedido» sólo aparece con el Pedido (Class 32). */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.composer={
+  "enabled": false,
+  "mode": "menu",
+  "eyebrow": "A tu gusto",
+  "title": "Arma tu menú",
+  "lead": "Elige un entrante, un principal y el postre. Cada plato se sienta en la bandeja; tócalo para ver su ficha.",
+  "labels": {
+    "add": "Añadir el menú al pedido",
+    "total": "Tu menú"
+  },
+  "groups": [
+    {"id": "entrante", "label": "Entrante", "options": [{"id": "gamba", "dishId": "dish-01"}, {"id": "atun", "dishId": "dish-02"}, {"id": "alcachofa", "dishId": "dish-03"}]},
+    {"id": "principal", "label": "Principal", "options": [{"id": "lubina", "dishId": "dish-04"}, {"id": "presa", "dishId": "dish-05"}]},
+    {"id": "postre", "label": "Postre", "optional": true, "options": [{"id": "citricos", "dishId": "dish-06"}]}
+  ],
+  "box": {"size": 6, "columns": 3, "requireFull": true, "items": []},
+  "stage": {"surface": "#efe8dc", "rim": "#c9a55c", "crop": "none"}
+};
