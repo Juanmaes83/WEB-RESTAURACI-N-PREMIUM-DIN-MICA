@@ -72,6 +72,11 @@ async function boot(page,{enable=true}={}){
 }
 const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.order==='ready'&&window.RestaurantOrder?.state().mounted,null,{timeout:20000});
 const st=page=>page.evaluate(()=>window.RestaurantOrder.state());
+/* tras importar un restaurante, `brand.name` cambia antes de que el motor cambie de
+   bolsa: se espera a que la bolsa activa sea la de ESE restaurante (su clave) */
+const brandSlug=s=>String(s||'restaurant').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'restaurant';
+const bagFor=(page,file)=>page.waitForFunction(k=>window.RestaurantOrder?.storageKey?.()===k,
+  `restaurant-order:${brandSlug(JSON.parse(fs.readFileSync(file,'utf8')).config?.brand?.name)}`,{timeout:15000}).catch(()=>{});
 /* abre la ficha compartida del plato `id` (o del activo) y espera al bloque */
 async function openDetail(page,id=null){
   await page.waitForFunction(()=>window.RestaurantProductDetail?.open,null,{timeout:20000});
@@ -359,7 +364,7 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
   fs.writeFileSync(luminaFile,lumina);
   await page.locator('#import-config').setInputFiles(PRESET);
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('brand.name')==='MAREA',null,{timeout:15000});
-  await ready(page);await page.waitForTimeout(500);
+  await ready(page);await bagFor(page,PRESET);
   const marea=await page.evaluate(k=>({o:window.RestaurantStudioConfig.get(k),key:window.RestaurantOrder.storageKey(),count:window.RestaurantOrder.state().count}),KEY);
   const mareaFile=JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.order;
   check('MAREA · su pedido: salida WhatsApp, sus extras y su bolsa (otra clave, vacía)',
@@ -381,7 +386,7 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
 
   await page.locator('#import-config').setInputFiles(luminaFile);
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('brand.name')!=='MAREA',null,{timeout:15000});
-  await ready(page);
+  await ready(page);await bagFor(page,luminaFile);
   const back=await page.evaluate(([k,A,B,t])=>{const o=window.RestaurantStudioConfig.get(k);return {extra:window.RestaurantOrderModel.rawDishExtras(o.dishExtras,B).some(x=>x.label===t),un:(o.unavailable||[]).includes(A),key:window.RestaurantOrder.storageKey()}},[KEY,A,B,NEW]);
   check('LÚMINA reimportada · conserva su extra, su plato no disponible y su propia bolsa',back.extra&&back.un&&/:lumina$/.test(back.key),JSON.stringify(back));
   fs.rmSync(luminaFile,{force:true});
