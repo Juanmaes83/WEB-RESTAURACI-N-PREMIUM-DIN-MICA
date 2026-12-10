@@ -27,6 +27,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #69 | Class 31 · Cinta (carta que desfila en una cinta vista desde arriba) | 234135 SHIO | 46/46 | Borrador |
 | #71 | Class 32 · Pedido (extras con precio en la ficha, bolsa con total, salida prueba/WhatsApp/enlace) | 095915 saris + Aero Drift + street-drop | 50/50 | Borrador |
 | #72 | Class 33 · Rayos X (lente que sigue al cursor y deja ver dentro: foto de corte del restaurante o, sin ella, radiografía / calor) | prompt OBLT | 40/40 | Borrador |
+| #73 | Class 34 · Mesa giratoria (bandeja que gira con los platos; el de delante pasa a una ficha con datos, raciones y «Añadir al pedido» de Class 32) | vídeo 095803 RUFi | 49/49 | Borrador |
 
 Cada PR lleva:
 
@@ -143,7 +144,11 @@ Un foco sigue al cursor y deja ver una segunda foto alineada bajo la primera: el
 
 - **Referencia:** prompt OBLT.
 
-### 4.3 Mesa giratoria — Class 34
+### 4.3 Mesa giratoria — Class 34 · **HECHO**, PR #73 (rama `feature/mesa-giratoria`)
+
+> Hecho el 10/12/2026: 49/49 en la prueba, y vídeos en `tests/video/turntable-*.mp4`. Detalle en `docs/CLASS-34-TURNTABLE.md`.
+> **Conectado con Pedido:** en la rama de revisión, las raciones elegidas en la ficha llegan a la bolsa real de Class 32.
+> **Pendiente:** las raciones son cantidades (1, 2, 3); para «media / entera» con precio propio, antes hay que añadir variantes de precio al Pedido.
 
 Bandeja giratoria (lazy Susan) vista en tres cuartos, con los platos alrededor. El plato de delante da su ficha. Con un clic, la mesa se desenfoca y el plato pasa a una ficha con opciones, enlazada con Pedido.
 
@@ -245,7 +250,7 @@ Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.3 Mesa giratoria (Class 34), después 4.4 Arma tu plato (Class 35), y el resto según el orden de la sección 4.
+**Siguiente pieza:** 4.4 Arma tu plato + Caja mixta (Class 35), después 4.5 Bodega (Class 36), y el resto según el orden de la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
