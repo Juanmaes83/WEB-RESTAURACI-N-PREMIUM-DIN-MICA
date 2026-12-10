@@ -10,14 +10,15 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Quince PR en borrador de esta línea (#64 a #78), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 38.
+- Dieciséis PR en borrador de esta línea (#64 a #80), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 39.
   - Además: el arreglo de «Módulos» (#68), este documento (#70) y las pruebas con red y con recursos locales (#77).
 - Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
 - Tras unir el Muro (Class 38) en la rama de revisión se han vuelto a pasar, en serie y en los dos modos, el Muro, Pedido, Lupa, Módulos, la ficha compartida, la Preview real del Studio y el Project State (sección 7.1).
 - 17 vídeos de referencia archivados en GitHub con su análisis.
 - Un documento de Google con cuatro prompts y su código, auditado.
-- Siguiente pieza: **Medidor** (sección 4.8).
+- Tras unir el Medidor (Class 39) en la rama de revisión (commit `927649c`) se han vuelto a pasar en serie el Medidor y el Muro en los dos modos, y Lupa, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
+- Siguiente pieza: **Luz rasante** (sección 4.9), en curso.
 
 ### 1.1 Hecho
 
@@ -37,6 +38,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #76 | Class 37 · Lupa (una lupa con aro grabado recorre la foto del plato y amplía la foto real; la lista de al lado marca lo que hay bajo la lente; ratón, dedo, teclado; foto en alta perezosa) | vídeo 090142 Strayfoot | 58/58 | Borrador |
 | #77 | Pruebas reproducibles: la misma suite con red real y con GSAP de npm y fotos locales | (encargo del usuario) | remote-resources 9/9 · class21 49/49 · studio-real-preview, en los dos modos | Borrador |
 | #78 | Class 38 · Muro de la carta (la carta entera en un muro que se arrastra por filas y columnas y da la vuelta; al pasar, segunda vista y etiqueta con nombre y precio; el clic abre la ficha y desde ella el Pedido) | prompt street-drop | 53/53 en su rama · 54/54 en revisión (con Pedido), en los dos modos | Borrador |
+| #80 | Class 39 · Medidor (dial semicircular que traduce un atributo del plato —picante por defecto; curación, maduración o graduación desde el Studio— y filtra la carta por intensidad; aguja con muelle, cifra que es la lectura de la aguja, «Sin dato», valores de demostración marcados) | vídeos 093104 MOLTEN y 234831 sprig | 123/123 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 
 Cada PR lleva:
 
@@ -221,6 +223,7 @@ Una lente que el visitante pasea sobre la foto del plato y que amplía la textur
 > - **Hover:** segunda vista diferida y etiqueta blanca con nombre y precio, girada en la última columna. En el móvil no hay etiqueta: el toque abre la ficha.
 > - **Ficha y Pedido:** el clic abre la ficha compartida; en la rama de revisión, «Añadir al pedido» desde esa ficha mete ESE plato en la bolsa.
 > - **LÚMINA:** sus seis platos, recortados de sus propias fotos para quitar el halo gris (script reproducible). **MAREA:** seis platos con precios y textos de demostración y segundas vistas a tres cuartos generadas (3 créditos, procedencia en `assets/menu-wall/marea/PROVENANCE.json`).
+> - **Arreglo del 10/12/2026 (commit `9e30231`):** los recortes de LÚMINA tenían agujeros transparentes en la comida (la capa de plato del carrusel de profundidad no lleva la comida). Rehechos desde la foto completa de la carta: centro 100 % opaco. Muro 53/53 (rama) y 54/54 (revisión) en los dos modos.
 > **Pendiente:**
 > - fotos reales del cliente (vista cenital recortada y segunda vista por plato) para sustituir las de MAREA;
 > - los textos del Muro (titular, avisos) no tienen versión en inglés; los nombres de los platos sí;
@@ -230,7 +233,19 @@ Todos los platos en un muro infinito que se arrastra por filas y columnas. Al pa
 
 - **Referencia:** prompt street-drop.
 
-### 4.8 Medidor — Class 39
+### 4.8 Medidor — Class 39 · **HECHO**, PR #80 (rama `feature/medidor`)
+
+> Hecho el 10/12/2026. PR en borrador apilada sobre `feature/muro-carta` (#78): reutiliza la carta y las fotos de MAREA de esa rama; el diff de la PR enseña sólo Class 39. Detalle en `docs/CLASS-39-METER.md`; vídeos en `tests/video/meter-*.mp4`.
+> - **Commit probado:** `2a5af18` (rama) y `927649c` (revisión, con el Muro v2). class39 **123/123 con red y 123/123 con recursos locales** en los dos; class38 53/53 (rama) y 54/54 (revisión) en los dos modos; class37, class21, studio-real-preview (dos modos) y project-model PASS.
+> - **Preview:** desplegada en Vercel con `927649c` (READY); `class39-meter-engine.js` y `class4-runtime-guard.js` servidos son idénticos al commit (etag = md5).
+> - **Medios:** sin imágenes nuevas ni créditos. Todos los valores de picante son de DEMOSTRACIÓN y se marcan en Studio y en la web.
+> **Cómo probarlo en la Preview:**
+> 1. Studio → pestaña **Medidor** → «Publicar». Aparece «¿Cuánto pica cada plato?» antes de la visita.
+> 2. Cambia de plato con la tira, las flechas o ‹ ›: aguja, cifra, tramo, ficha y «Valor de ejemplo» cambian juntos. El postre de miel quemada (`dish-06`) dice «Sin dato».
+> 3. Pulsa un tramo («Suave», «Picante»…): si el plato activo queda fuera, pasa a activo el primero visible; «Ver la ficha» abre la ficha de ESE plato.
+> 4. En el Studio, cambia el valor de un plato o el atributo (Curación, Maduración, Graduación) y pulsa «Ver en el medidor ↗».
+> 5. Importa `presets/MAREA-MEDIDOR.json` (MAREA; «Pescado de lonja» queda sin dato a propósito). Repite en móvil y con movimiento reducido (la aguja salta).
+> **Pendiente:** escala logarítmica (Scoville real); textos del medidor sin versión en inglés.
 
 Un dial semicircular que traduce un atributo del plato (picante, curación, maduración o grado) y anima la aguja y la cifra al cambiar de plato. Sirve también como filtro por intensidad.
 
@@ -311,12 +326,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/lupa` | #76 | Class 37 |
 | `test/recursos-locales` | #77 | pruebas con red y con recursos locales |
 | `feature/muro-carta` | #78 | Class 38 |
+| `feature/medidor` | #80 | Class 39 (base: `feature/muro-carta`) |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.8 Medidor (Class 39). Después van 4.9 Luz rasante, 4.10 Reservas, 4.11 Del obrador a la caja y 4.12 Visita inmersiva, según la sección 4.
+**Siguiente pieza:** 4.9 Luz rasante (Class 40), en curso en `feature/luz-rasante`. Después van 4.10 Reservas, 4.11 Del obrador a la caja y 4.12 Visita inmersiva, según la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
