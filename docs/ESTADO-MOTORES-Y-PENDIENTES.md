@@ -25,6 +25,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #67 | Class 30 · Relato de proceso | 204927 Maison Crumb | 49/49 | Borrador |
 | #68 | Arreglo: la pestaña «Módulos» del Studio no abría su panel; importar leía mal la exportación v5 | (aviso del usuario) | class20 43 PASS | Borrador |
 | #69 | Class 31 · Cinta (carta que desfila en una cinta vista desde arriba) | 234135 SHIO | 46/46 | Borrador |
+| #71 | Class 32 · Pedido (extras con precio en la ficha, bolsa con total, salida prueba/WhatsApp/enlace) | 095915 saris + Aero Drift + street-drop | 50/50 | Borrador |
 
 Cada PR lleva:
 
@@ -110,7 +111,10 @@ Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). 
 
 Cada pieza sigue la **metodología de la sección 6**. La numeración «Class» es provisional y se fija al abrir la PR.
 
-### 4.1 Módulo «Pedido» — Class 32 · **en curso** (rama `feature/pedido`)
+### 4.1 Módulo «Pedido» — Class 32 · **HECHO**, PR #71 (rama `feature/pedido`)
+
+> Hecho el 10/12/2026: 50/50 en la prueba y vídeos en `tests/video/order-*.mp4`. Detalle en `docs/CLASS-32-ORDER.md`.
+> Queda pendiente: llevar el bloque a las fichas propias de Pizza, Dish Stage y Product Rail. Hoy se puede pedir desde ellas por la API `RestaurantOrder.add`.
 
 Es la base que usarán los demás motores. Hoy el proyecto enseña muy bien los platos, pero no permite pedir: no hay carrito en el código y la ficha compartida (Class 21) solo informa.
 
@@ -215,6 +219,42 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 9. **Evidencia**: vídeos MP4 de escritorio y móvil, capturas, comandos exactos y resultados.
 10. **Preview**: URL de Vercel o el bloqueo exacto. Después se fusiona en `review/motores-27-30` para revisarlo todo junto.
 11. **Este documento** se actualiza en la misma PR.
+
+---
+
+## 8. Cómo retomar (checkpoint del 10/12/2026)
+
+**Ramas y PR, todas en borrador:**
+
+| Rama | PR | Contenido |
+|---|---|---|
+| `feature/emplatado-etapas` | #64 | Class 27 |
+| (Carta sincronizada) | #65 | Class 28 |
+| (Cambio de superficie) | #66 | Class 29 |
+| (Relato de proceso) | #67 | Class 30 |
+| (arreglo de «Módulos») | #68 | |
+| `feature/cinta` | #69 | Class 31 |
+| `docs/estado-motores-2026-12-10` | #70 | este documento |
+| `feature/pedido` | #71 | Class 32 |
+
+Más dos ramas sin PR:
+- `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
+- `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
+
+**Siguiente pieza:** 4.2 Rayos X (Class 33), después 4.3 Mesa giratoria (Class 34), y el resto según el orden de la sección 4.
+
+**Pasos para cada pieza:**
+1. Rama nueva desde `origin/main`.
+2. Copiar como plantilla los archivos `class32-order-*` y `tests/class32-order-e2e.mjs`.
+3. Añadir el motor al cargador de `class4-runtime-guard.js` y sus valores a `class4-config.js` (respetar CRLF).
+4. Crear `presets/MAREA-*.json` con los `dishExtras` y listas en forma de lista, nunca como objetos con claves: un objeto se mezcla al importar.
+5. Escribir la prueba e2e, el script de vídeo, `docs/CLASS-NN-*.md` y el workflow.
+6. Commit y push, y abrir la PR en borrador.
+7. Fusionar en `review/motores-27-30` y actualizar este documento.
+
+**Fallos conocidos de `main`, ajenos a nuestras piezas:**
+- `tests/class20-modules-studio-integration-e2e.mjs` (lo arregla #68);
+- `tests/class14-scroll-traveler-e2e.mjs`.
 
 ---
 
