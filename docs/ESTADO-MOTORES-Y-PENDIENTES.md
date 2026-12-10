@@ -323,6 +323,13 @@ Más dos ramas sin PR:
 - `tests/class20-modules-studio-integration-e2e.mjs` (lo arregla #68);
 - `tests/class14-scroll-traveler-e2e.mjs`.
 
+### 6.2 Dirección de arte y producción de imágenes para Claude Code
+
+- Cada escena pide medios acordes con su intención, encuadre y acción. Priorizar recursos propios adecuados y generar variantes específicas cuando la escena lo pida. Repetir una foto solo cuando el recorrido necesite continuidad o la prueba compare dos tratamientos del mismo producto.
+- Claude Code puede preparar imágenes y capas mediante una herramienta de generación habilitada para el proyecto. El starter aporta ejemplos para generar y separar capas. DemoLab aporta el flujo de paralaje y revisión de transparencias. AI Studio Skill sirve como referencia de dirección de arte y formatos. [Nano Banana 3 Layers Starter](https://github.com/Juanmaes83/nano-banana-3-layers-starter) · [DemoLab de Juanma](https://github.com/Juanmaes83/demolab/tree/main/skills/nano-banana-parallax) · [AI Studio Skill](https://github.com/Juanmaes83/ai-studio-skill)
+- Si falta acceso a generación o un recurso necesita aportación de Juanma, dejar una lista concreta por escena: nombre del archivo, uso previsto, producto o zona, encuadre y ángulo, proporción y resolución, fondo o alfa, y referencia de luz y color. Si el mismo objeto evoluciona, indicar qué elementos deben conservar escala, posición y cámara. Señalar qué tareas pueden avanzar mientras se prepara cada medio.
+- Etiquetar internamente cada recurso de la demo como foto propia, ilustración o imagen generada. Si se enseña un local real, su fachada, acceso, cocina, sala y terraza deben corresponder al establecimiento. Una escena generada puede servir para enseñar el funcionamiento, identificada como demostración. Conservar en la entrega el origen y los derechos de uso del medio.
+
 ---
 
 ## 7. Pendientes operativos
@@ -349,6 +356,14 @@ Más dos ramas sin PR:
   - #63 Órbita de carta.
 - Hoja de ruta canónica, sin cambios: **Platform Layer** (`docs/ROADMAP-EXECUTION-NEXT.md`). Pedido es local y simulado mientras no exista.
 
+### 7.1 Pruebas de GSAP y medios con red y con recursos locales
+
+**Resultado comprobado desde Codex el 10/12/2026:** respondieron con HTTP 200 los cuatro scripts de GSAP 3.13.0 que pide la web (GSAP, ScrollTrigger, Observer y Flip) y las tres fotos de MAREA del preset `presets/MAREA-CLASS06.json`; también respondió el registro npm para esa versión. La comprobación de red desde Codex y la ejecución de la suite en el contenedor de Claude Code son pasos distintos.
+
+1. **Prueba directa desde Claude.** Si usa Claude Code Cloud, editar el entorno de este proyecto. En **Network access → Limited → Allowed domains** añadir `cdn.jsdelivr.net` y `d8j0ntlcm91z4.cloudfront.net`, uno por línea. Mantener habilitado el acceso a gestores de paquetes si necesita npm. Aplicar las reglas de la organización en entornos compartidos. Probar desde la sesión de Claude las URLs exactas del HTML y del preset. Registrar estado HTTP, tipo de contenido y si Chromium carga los scripts y decodifica las imágenes. [Configuración oficial](https://code.claude.com/docs/en/cloud-environments#allow-specific-domains)
+2. **Prueba reproducible con recursos locales.** Si el CDN sigue indisponible, usar GSAP 3.13.0 y sus plugins desde npm y fotos propias locales, con rutas controladas por el runner de pruebas. Para MAREA ya existen tres WebP optimizados que pueden servir como base de fixtures. Conservar proporciones y encuadres en comprobaciones de píxeles. Limitar esta sustitución a pruebas y documentar cuáles la usaron. [Imágenes WebP del piloto MAREA](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/feature/lumina-marea-depth-pilot/labs/restaurant-motion-pilot/media)
+3. **Prueba de integración.** En CI o en la Preview conjunta, comprobar además que los recursos reales llegan y que el recorrido se ejecuta con el GSAP y las fotos de la página. Un GET con HTTP 200 prueba la entrega del recurso. La validación funcional requiere completar la interacción en Chromium y registrar el commit probado.
+
 ---
 
 ## 8. Encargo a Claude Code · Del obrador a la caja
@@ -359,7 +374,7 @@ Más dos ramas sin PR:
 
 Grabación de PALA de 34,33 s. Entre 0 y 4 s se ve un selector en arco con pizzas enteras y cambios de color por producto. Entre 5 y 10 s, la cámara cenital muestra la preparación sobre una tabla, el paso por el horno y el corte. Entre 10 y 13 s y entre 25 y 30 s, la pizza entra en una caja junto al resumen del pedido. La técnica exacta de la web de referencia no está confirmada. [Vídeo original](https://chatgpt.com/library?file_id=libfile_a89ab38c37008191a20de1016f12bee5&account_id=personal)
 
-**Medios del piloto.** Empezar con los recortes propios, la imagen genérica disponible y una sola pizza de prueba. Usar ilustraciones sencillas o marcadores identificados para tabla, horno y caja si faltan fotos. Si Pedido necesita precio, usar un precio ficticio identificado en un preset aislado de demo. Mantener el requisito de fotos enteras por variedad y precios confirmados para la revisión comercial. Si Claude Code carece de acceso a la grabación, puede arrancar con el desglose de tiempos y pedirnos los fotogramas concretos que necesite.
+**Medios del piloto.** Diseñar para una pizza concreta la foto cenital entera y los recursos de tabla, masa, ingredientes, horno y caja. Reutilizar recortes propios cuando coincidan con la pizza y la perspectiva. Generar los medios que falten como una serie coherente, con la misma cámara, escala e iluminación para las etapas que comparten escenario. Si Claude Code necesita que Juanma los prepare, pedirlos con la ficha de la sección 6.2. Usar precio ficticio identificado en el preset de prueba si Pedido lo requiere. La carta comercial usa fotos y precios validados por el restaurante.
 
 Desarrollar una **experiencia modular opcional** que conserva la pizza seleccionada desde la carta hasta el pedido. Reutilizar Half Orbit (Class 24), Relato de proceso (Class 30) y Pedido (Class 32). Aprovechar los anclajes y el movimiento de recortes de Class 27 cuando haya capas propias. El componente nuevo es la transición de la tabla a la caja.
 
@@ -415,7 +430,7 @@ El valor comercial está en enseñar lo que distingue al local: ambiente, barra 
 
 ### Primer corte y entrega
 
-- **Piloto.** Tres escenas previstas: **fachada/entrada → barra o sala → terraza/exterior**. Elegir la marca según las fotos propias disponibles. Si todavía faltan, se puede preparar el recorrido y Studio con una escena de demostración identificada y marcadores por zona. Para aceptar la experiencia visual de un local, sustituirlos por sus fotografías reales. Probar como mínimo una transición entre dos fotos y una escena en 2.5D.
+- **Piloto.** Tres escenas previstas: **fachada/entrada → barra o sala → terraza/exterior**. Preparar una imagen específica por zona, con dirección visual común entre interiores y exteriores. Si el piloto se desarrolla antes de tener fotos del restaurante, Claude Code puede crear una escena de demostración identificada por zona, con capas preparadas para 2.5D, o pedir a Juanma los medios mediante la ficha de la sección 6.2. La validación visual de un local concreto usa fotos propias de ese establecimiento. Probar una transición entre dos escenas y al menos una escena en 2.5D.
 - **Ampliación.** Incorporar cocina, sala o reservado y las variantes de día/noche mediante el mismo contrato. La cocina debe quedar contemplada en la primera versión del editor mediante sus campos y enlaces, aunque su puesta en escena completa se pruebe después del piloto.
 - **Aceptación visual.** Comparar la foto original y la escena en reposo y durante el movimiento. En escritorio y móvil real validar entrada, salto de zona, anterior/siguiente, salida y reserva. Verificar los dos recorridos con sus propios medios, guardar y reabrir el proyecto, probar el modo estático y comprobar que desactivar el módulo evita descargar sus medios. Medir peso transferido y fluidez frente a la variante estática.
 - **Entrega de Claude Code.** Rama aislada y PR en borrador con inventario de medios, capturas, vídeo breve de escritorio y móvil y resultado de pruebas. Tras los checks, llevar la experiencia a `review/motores-27-30` para la validación visual de Juanma y registrar commit, marca y pasos de revisión. Mantener `main` y Producción fuera de este corte. [Preview conjunta de Motores](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
