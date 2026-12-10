@@ -151,7 +151,9 @@
     return M().restAt(Math.round(p*(n-1)),n);
   }
   function render(raw){
-    if(!mounted||!geo)return;
+    /* mientras se reconstruye (otra carta, otro número de platos) puede llegar un
+       fotograma con los ajustes nuevos y los nodos viejos: se espera a la reconstrucción */
+    if(!mounted||!geo||pool.length!==settings.items.length)return;
     const m=M(),it=settings.items,n=it.length,s=m.stateAt(effective(raw),n,settings.motion.dwell);
     const places=m.placements(s.pos,n,geo,settings.motion.loop);
     const used=it.map(()=>0),D=geo.D,top=(geo.H-D)/2;
