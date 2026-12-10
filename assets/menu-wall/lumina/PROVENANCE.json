@@ -1,61 +1,67 @@
 {
-  "note": "Recortes DERIVADOS de fotos propias de LÚMINA (assets/depth-carousel). No se ha generado nada con IA. El script es reproducible: volver a ejecutarlo da los mismos bytes.",
+  "note": "Recortes DERIVADOS de las fotos propias de LÚMINA (las de la carta, dishes[].image). No se ha generado nada con IA. Versión 2 (10/12/2026): la versión 1 partía de la capa de plato del carrusel de profundidad, que no lleva la comida, y dejaba agujeros transparentes en ella; ahora se parte de la foto completa. El script es reproducible.",
   "generatedOn": "2026-12-10",
   "generator": "scripts/build-menu-wall-lumina-plates.py (Pillow, numpy, scipy)",
   "items": [
     {
       "file": "assets/menu-wall/lumina/dish-01-plato.webp",
       "role": "vista frontal del muro (reposo)",
-      "derivedFrom": "assets/depth-carousel/dish-01.webp",
-      "sourceSha256": "fae1417a3a17bb00a88c81a93f6b111ae4c72cfd678d54a35f0b017d625b4947",
-      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
-      "bytes": 106376,
-      "sha256": "ee19682900a0458b7e5046a0410a27fe59632dc1ee40f9275df58853e8fdb770"
+      "derivedFrom": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_bdf81ca0-1bf9-428a-86f9-97a68aed9cfb.png",
+      "sourceSha256": "ae626c4ab0ee5b925dd4ea602a0e2dd14afddb55e495aa3c6794496f0757d6a6",
+      "process": "scripts/build-menu-wall-lumina-plates.py (v2): máscara por luminancia > 115 con apertura de 3 px, mayor región sin huecos (la comida queda dentro), erosión de 3 px y desenfoque de 1,2 px en el borde; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 59098,
+      "sha256": "982a0ac77f0f636b052f6133c6a0488e21e0cb6f9aa8fec79d7f383f1c838ee5",
+      "derivedFromLocalFixture": "tests/fixtures/remote-media/hf_20260824_104106_bdf81ca0-1bf9-428a-86f9-97a68aed9cfb.webp"
     },
     {
       "file": "assets/menu-wall/lumina/dish-02-plato.webp",
       "role": "vista frontal del muro (reposo)",
-      "derivedFrom": "assets/depth-carousel/dish-02.webp",
-      "sourceSha256": "bb285d63d3bca228ec8f3890f9373ddd799210b2037c79dec2424d24d4310985",
-      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
-      "bytes": 132604,
-      "sha256": "dfcf40816c39648652e62f70dd6a3ae4cf171f4d0f602950220d2f3a920dd40d"
+      "derivedFrom": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_0787565e-8cf4-4fd3-86c2-0583aa9eaece.png",
+      "sourceSha256": "7c093bc027a13f35be3685b16cace447847443573cd4704f9130755e1867ee32",
+      "process": "scripts/build-menu-wall-lumina-plates.py (v2): máscara por luminancia > 115 con apertura de 3 px, mayor región sin huecos (la comida queda dentro), erosión de 3 px y desenfoque de 1,2 px en el borde; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 59470,
+      "sha256": "30644d499d4b43a7244433da6ee9557bf9677c1792912b52b1f410a3d6c97776",
+      "derivedFromLocalFixture": "tests/fixtures/remote-media/hf_20260824_104106_0787565e-8cf4-4fd3-86c2-0583aa9eaece.webp"
     },
     {
       "file": "assets/menu-wall/lumina/dish-03-plato.webp",
       "role": "vista frontal del muro (reposo)",
-      "derivedFrom": "assets/depth-carousel/dish-03.webp",
-      "sourceSha256": "e00727828ee4e457b2ccb55c0a3ec48db67b7eb0f72daee05f401ce821efa2b5",
-      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
-      "bytes": 136228,
-      "sha256": "918a9c1239a491d978b3f33ad31328431a4e389b5380c8c175ef9629d8642b90"
+      "derivedFrom": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_106d173c-2fe5-4763-bccc-59ecfe401244.png",
+      "sourceSha256": "6cbf4057d02e694a82871652379cb6dca2119c1d1c5ecdbe3b1d682ef9a0ff25",
+      "process": "scripts/build-menu-wall-lumina-plates.py (v2): máscara por luminancia > 115 con apertura de 3 px, mayor región sin huecos (la comida queda dentro), erosión de 3 px y desenfoque de 1,2 px en el borde; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 72510,
+      "sha256": "388d8f93b2d86437b420dd8ed51ad8e42f2e1ea5fa6c904f13a0e78a8c9a769c",
+      "derivedFromLocalFixture": "tests/fixtures/remote-media/hf_20260824_104106_106d173c-2fe5-4763-bccc-59ecfe401244.webp"
     },
     {
       "file": "assets/menu-wall/lumina/dish-04-plato.webp",
       "role": "vista frontal del muro (reposo)",
-      "derivedFrom": "assets/depth-carousel/dish-04.webp",
-      "sourceSha256": "ed39a924d2928ad19ff24cedc1535b2b322d05122f12808998efc9c16a7f8a5f",
-      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
-      "bytes": 113438,
-      "sha256": "597cdef71338e5f988a77ef62e2cac773dd39372b688dbb5f95c0aa45bf9a243"
+      "derivedFrom": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_5aa3ae73-18a3-40e5-a05d-6c99799facb3.png",
+      "sourceSha256": "37a5f1fd8d43b7e61e316bb8c1fafcab23f1c1eeaf476c34dc21ac46c6276c55",
+      "process": "scripts/build-menu-wall-lumina-plates.py (v2): máscara por luminancia > 115 con apertura de 3 px, mayor región sin huecos (la comida queda dentro), erosión de 3 px y desenfoque de 1,2 px en el borde; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 79998,
+      "sha256": "bcad2912da55695dcc88b6cfda73b97ca270610fbb0194c4505ee142163febfb",
+      "derivedFromLocalFixture": "tests/fixtures/remote-media/hf_20260824_104106_5aa3ae73-18a3-40e5-a05d-6c99799facb3.webp"
     },
     {
       "file": "assets/menu-wall/lumina/dish-05-plato.webp",
       "role": "vista frontal del muro (reposo)",
-      "derivedFrom": "assets/depth-carousel/dish-05.webp",
-      "sourceSha256": "2c092d45f82fdd941e346e39dae02f8bb2ec179176a229234a06e57b02df2b55",
-      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
-      "bytes": 121674,
-      "sha256": "f77f1fa1ddc92aa9bce597de859a58c0754c54f4ec7faf576eb0c06b1cf6f703"
+      "derivedFrom": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_901a0cde-ba99-48f4-a012-68bae6baf49f.png",
+      "sourceSha256": "4f1bd67818c849411f0cd7ef08648a82bed2b26481eea4b433daed0f478785ec",
+      "process": "scripts/build-menu-wall-lumina-plates.py (v2): máscara por luminancia > 115 con apertura de 3 px, mayor región sin huecos (la comida queda dentro), erosión de 3 px y desenfoque de 1,2 px en el borde; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 76140,
+      "sha256": "371283d22f50b1c5b0789cf1f84e540ff867a8045cc82f9843a08cbd48aa47e6",
+      "derivedFromLocalFixture": "tests/fixtures/remote-media/hf_20260824_104106_901a0cde-ba99-48f4-a012-68bae6baf49f.webp"
     },
     {
       "file": "assets/menu-wall/lumina/dish-06-plato.webp",
       "role": "vista frontal del muro (reposo)",
-      "derivedFrom": "assets/depth-carousel/dish-06.webp",
-      "sourceSha256": "3a32db112fdc118c33181169438ae95db2b908bd53d71a58cb47facc65f1f742",
-      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
-      "bytes": 112218,
-      "sha256": "64d1423e4a58c7d2336535df0f0271f9a6c46310a385521dcd624365b7c57b18"
+      "derivedFrom": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_1e54d625-3cab-4d8a-be7d-87b1d92c824b.png",
+      "sourceSha256": "1e31f42dee56fa63ad1e46162b6dff2ed0ecf748609d0953bd0255fe96f07f28",
+      "process": "scripts/build-menu-wall-lumina-plates.py (v2): máscara por luminancia > 115 con apertura de 3 px, mayor región sin huecos (la comida queda dentro), erosión de 3 px y desenfoque de 1,2 px en el borde; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 73794,
+      "sha256": "2e19ce10a7666000b077b35e7d16a9cc20a608e33958a14ef73d57a6a86326c3",
+      "derivedFromLocalFixture": "tests/fixtures/remote-media/hf_20260824_104106_1e54d625-3cab-4d8a-be7d-87b1d92c824b.webp"
     }
   ],
   "hover": {
