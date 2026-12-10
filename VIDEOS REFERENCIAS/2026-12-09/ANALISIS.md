@@ -54,3 +54,33 @@ Los tiempos son aproximados (hojas de contacto a un fotograma cada 1,5 s). Lo qu
 Mismo método que las tandas anteriores: observado frente a inferido, comparación con el código, controles en Studio, LÚMINA y MAREA, y separar guardado local, backend simulado y servicios reales.
 
 Los tres archivos de «Pendientes de recepción» siguen sin recibirse; estas seis grabaciones son otras.
+
+
+## Cuarta tanda (2026-12-10, 09:58–10:01) · moda con percha y carrito
+
+Cuatro grabaciones de cuatro tiendas de ropa. Se ven **los resultados**: no aparece ningún prompt ni código.
+
+| Grabación | Qué se ve | Lectura para restauración |
+|---|---|---|
+| [09:58:03](<../2026-12-10/Grabación 2026-12-10 095803.mp4>) · RUFi · 30 s | «The Round Rack — 12 pieces»: una **percha circular** en perspectiva (aro dorado) con 12 prendas; las de detrás, pequeñas y veladas. Al arrastrar, el aro gira y la prenda delantera da su número y nombre (abajo a la izquierda) y su material y color (arriba a la derecha). Al hacer clic, el aro se desenfoca y se aparta y la prenda pasa al frente con una ficha: «11 / 12», flechas, material, color, talla y «Add to cart». «Back to rack» vuelve. | **Motor nuevo propuesto: «Mesa giratoria».** Una bandeja giratoria (lazy Susan) vista en tres cuartos, con los platos alrededor: el de delante da su ficha y, con un clic, la mesa se desenfoca y el plato pasa a una ficha con opciones. Class 24 (arco) y Class 8 (carrusel de profundidad) no cierran el círculo ni tienen ese modo de detalle. |
+| [09:59:15](<../2026-12-10/Grabación 2026-12-10 095915.mp4>) · cuatro tiendas a la vez · 23 s | Mosaico 2×2: saris en una barra de latón dentro de un arco (al pasar, la tela **se despliega y ondea**; al hacer clic, una ficha con **extras de pago** marcables y el total, y una bolsa lateral con cantidades y subtotal); RUFi; Fitting Room; BRRR. | Lo común a las cuatro es **comercio**: ficha con opciones, extras con precio y **bolsa/pedido**. El repositorio no tiene carrito. |
+| [10:00:01](<../2026-12-10/Grabación 2026-12-10 100001.mp4>) · BRRR Outerwear · 13 s | Barra recta con 12 prendas 3D colgadas sobre suelo de madera. Al pasar el ratón la prenda **se balancea** y sale una etiqueta amarilla con nombre, precio y número. «Scroll to zoom in», «Drag the rail», flechas. | Variante de Cinta: **modo colgado** (platos o piezas que cuelgan y se balancean). Encaja en charcutería (jamones, embutidos) u obrador; no justifica un motor aparte. |
+| [10:01:37](<../2026-12-10/Grabación 2026-12-10 100137.mp4>) · Fitting Room · 15 s | Un modelo en el centro; chaquetas arriba y pantalones abajo, a los lados. Al elegir una prenda, el modelo **la lleva puesta** y el pie de foto cambia («Jacket · Pant»). Ficha lateral con talla, detalles y «Add to cart»; contador del carrito. | **Motor nuevo propuesto: «Arma tu plato».** Elegir base, proteína y extras (bowl, hamburguesa, pizza, menú del día) y ver el plato compuesto en el centro con capas recortadas, como en Class 26. Absorbe el candidato «Caja mixta» (sprig). |
+
+### Lo que falta para cualquiera de ellos: un módulo «Pedido»
+
+Ficha con opciones y extras con precio, bolsa lateral con cantidades y total, y salida del pedido. Se separa en:
+
+- local: la bolsa en el navegador;
+- simulado: «Confirmar pedido» sin cobrar;
+- real: enviar el pedido por WhatsApp (ya existe el módulo de Class 20) o a un enlace de pedidos del restaurante.
+
+**Sin pagos.**
+
+### Orden propuesto (pendiente de aprobación)
+
+1. Módulo **Pedido**.
+2. **Mesa giratoria** (RUFi).
+3. **Arma tu plato** (Fitting Room + sprig).
+4. **Modo colgado** de Cinta (BRRR).
+5. Despliegue de la tela al pasar (saris): se queda como **vídeo al pasar** dentro de la ficha. Necesita un clip por plato.
