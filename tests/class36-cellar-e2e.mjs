@@ -100,7 +100,7 @@ const expected=page=>page.evaluate(k=>{
   const dishes=C.get('dishes').filter(d=>d.enabled!==false);
   const cfg=C.get(k)||{};
   return {wines:(cfg.wines||[]).filter(w=>w.name).map(w=>({...w,pairs:(w.dishes||[]).filter(id=>dishes.some(d=>d.id===id)).map(id=>tr[id]?.name||dishes.find(d=>d.id===id).name)})),
-    labels:cfg.labels||{},title:cfg.title,scene:cfg.scene||{},sound:cfg.sound||{}};
+    labels:cfg.labels||{},types:cfg.types||[],title:cfg.title,scene:cfg.scene||{},sound:cfg.sound||{}};
 },KEY);
 /* dónde DEBEN estar la pared y la balda en pantalla, con la geometría del modelo */
 const expectedGeo=(sec,scene,H)=>{
@@ -108,6 +108,30 @@ const expectedGeo=(sec,scene,H)=>{
   return {wall:{x:sec.x+c.ox+wb.x*c.s,y:sec.y+c.oy+wb.y*c.s,w:wb.w*c.s,h:wb.h*c.s},
     ledges:scene.ledges.map(l=>sec.y+c.oy+l.y*H*c.s),s:c.s};
 };
+/* saca cada botella visible y mide: ninguna pieza (etiqueta, copa, título, ficha, filtros visibles) pisa a otra y todas caben en la pared */
+async function collisions(page){
+  const ids=(await st(page)).bottles.filter(b=>b.shown).map(b=>b.id),bad=[];
+  for(const id of ids){
+    await page.evaluate(id=>window.RestaurantCellar.pull(id),id);await settle(page);await sleep(80);
+    const r=await page.evaluate(()=>{
+      const q=k=>document.querySelector('#cellar '+k),box=e=>{const r=e.getBoundingClientRect();return {x:r.left,y:r.top,r:r.right,b:r.bottom,w:r.width}};
+      const out={};
+      for(const k of ['.bd-label','.bd-glass','.bd-tblock','.bd-card','.bd-filters']){
+        const e=q(k);if(!e)continue;const cs=getComputedStyle(e),b=box(e);
+        if(cs.visibility!=='hidden'&&+cs.opacity>0&&b.w>0&&e.childElementCount)out[k]=b;
+      }
+      return {wall:box(q('.bd-wall')),out};
+    });
+    const ks=Object.keys(r.out);
+    for(const k of ks){const a=r.out[k];if(a.x<r.wall.x-1||a.r>r.wall.r+1||a.y<r.wall.y-1||a.b>r.wall.b+1)bad.push(`${id}: ${k} se sale de la pared`)}
+    for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){
+      const a=r.out[ks[i]],b=r.out[ks[j]];
+      if(Math.min(a.r,b.r)-Math.max(a.x,b.x)>1&&Math.min(a.b,b.b)-Math.max(a.y,b.y)>1)bad.push(`${id}: ${ks[i]} pisa ${ks[j]}`);
+    }
+  }
+  await page.evaluate(()=>window.RestaurantCellar.back());await settle(page);
+  return bad;
+}
 const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar').getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}});
 
 /* --------------------------------------------------------------- 2 · apagado */
@@ -133,8 +157,9 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   check('estantería · una botella por vino de la configuración, en su orden, todas en la balda',
     s.bottles.map(b=>b.id).join()===E.wines.map(w=>w.id).join()&&s.bottles.every(b=>b.shown)&&s.title===E.title&&s.count===M.fill(E.labels.count||M.DEFAULTS.labels.count,{n:E.wines.length}),
     `${s.bottles.length} botellas · «${s.count}»`);
-  const types=[...new Set(E.wines.map(w=>w.type))];
-  check('estantería · un filtro por cada tipo que hay, más «Todos»',s.filters.length===types.length+1&&s.filters.slice(1).map(f=>f.type).join()===types.join(),s.filters.map(f=>f.label).join(' · '));
+  /* el orden es el de la carta (la lista de tipos), no el de la primera botella de cada tipo */
+  const types=M.types(E.types).map(t=>t.id).filter(id=>E.wines.some(w=>w.type===id));
+  check('estantería · un filtro por cada tipo que hay, en el orden de la carta, más «Todos»',s.filters.length===types.length+1&&s.filters.slice(1).map(f=>f.type).join()===types.join(),s.filters.map(f=>f.label).join(' · '));
   const sec=await secRect(page);
   const g=expectedGeo(sec,M.normalize(E,[]).scene,900);
   check('lienzo · la pared en pantalla es la que dice la geometría del modelo',
@@ -232,6 +257,20 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   await ctx.close();
 }
 
+/* ------------------------------- 3b · composición: con cualquier vino fuera, nada se pisa */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  const page=await ctx.newPage(),errors=await boot(page);
+  for(const [vw,vh] of [[1920,1080],[1440,900],[1280,720],[1024,768],[820,1180]]){
+    await page.setViewportSize({width:vw,height:vh});await toCellar(page);await sleep(300);
+    const narrow=(await st(page)).narrow,bad=await collisions(page);
+    check(`composición ${vw}×${vh} · con cada vino fuera, etiqueta, copa, título, ficha y filtros dentro de la pared y sin pisarse`,
+      bad.length===0,`${narrow?'apilada':'tres columnas'}${bad.length?' · '+bad.join(' | '):''}`);
+  }
+  check('composición · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
 /* --------------------------------------------- 4 · la técnica: foto del local */
 {
   /* una «foto» de prueba: pared magenta y balda cian, en fracciones conocidas */
@@ -265,7 +304,8 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   const px=async(x,y)=>{const b=await page.screenshot({clip:{x:Math.round(x)-1,y:Math.round(y)-1,width:3,height:3}});
     const img=await page.evaluate(async b64=>{const i=new Image();i.src='data:image/png;base64,'+b64;await i.decode();const c=document.createElement('canvas');c.width=3;c.height=3;
       const g=c.getContext('2d');g.drawImage(i,0,0);return [...g.getImageData(1,1,1,1).data].slice(0,3)},b.toString('base64'));return img};
-  const magenta=c=>c[0]>200&&c[1]<80&&c[2]>120,cyan=c=>c[0]<90&&c[1]>170&&c[2]>200;
+  /* por el tono, no por el brillo: la sombra de contacto de la botella oscurece la balda bajo el pie */
+  const magenta=c=>c[0]>200&&c[1]<80&&c[2]>120,cyan=c=>c[0]<60&&c[1]>100&&c[2]>120&&Math.abs(c[1]/c[2]-229/255)<.08;
   const sizes=[[1440,900],[1280,720],[1920,1080],[390,844]];
   for(const [vw,vh] of sizes){
     await page.setViewportSize({width:vw,height:vh});
@@ -421,6 +461,7 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   check('MAREA · su barra: sus botellas (con la cerveza), sus textos y sus colores',
     ms.bottles.map(b=>b.id).join()===mc.wines.map(x=>x.id).join()&&ms.bottles.some(b=>b.shape==='beer')&&ms.title===mc.title&&wallVar===mc.scene.wallColor,
     `${ms.bottles.map(b=>`${b.id}/${b.shape}`).join(' ')} · ${wallVar}`);
+  {const bad=await collisions(page);check('MAREA · con cada bebida fuera, nada se pisa ni se sale de la pared',bad.length===0,bad.join(' | '))}
   check('MAREA · nada de LÚMINA',!JSON.stringify(await page.evaluate(k=>window.RestaurantStudioConfig.get(k),KEY)).includes(NAME));
   check('MAREA · el sonido está disponible pero no suena (ni existe) hasta pulsarlo',ms.sound.available&&!ms.sound.on&&!ms.sound.context);
   await page.locator('#cellar [data-bd-wine="'+ms.bottles[1].id+'"]').click();await settle(page);await sleep(900);

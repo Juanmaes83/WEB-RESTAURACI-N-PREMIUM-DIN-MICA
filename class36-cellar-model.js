@@ -119,7 +119,7 @@
     wall.w=Math.min(wall.w,1-wall.x);wall.h=Math.min(wall.h,1-wall.y);
     let ledges=(Array.isArray(r.ledges)?r.ledges:[]).map(l=>{
       const a=frac(l?.x0,NaN),b=frac(l?.x1,NaN),y=frac(l?.y,NaN);
-      return Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(y)&&b-a>=.05?{x0:Math.min(a,b),x1:Math.max(a,b),y}:null;
+      return Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(y)&&Math.abs(b-a)>=.05?{x0:Math.min(a,b),x1:Math.max(a,b),y}:null;
     }).filter(Boolean).slice(0,MAX_LEDGES);
     if(!ledges.length)ledges=D.ledges.map(l=>({...l}));
     return {

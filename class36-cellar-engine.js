@@ -217,7 +217,8 @@
     const Wc=W(),Hc=H(),c=M().cover(vw,vh,Wc,Hc),vis=M().visible(vw,vh,Wc,Hc),wb=M().wallBox(s.scene.wall,vis,Wc,Hc);
     const st=refs.stage.style;st.width=`${Wc}px`;st.height=`${Hc}px`;st.transform=`translate(${c.ox}px,${c.oy}px) scale(${c.s})`;
     const ws=refs.wall.style;ws.left=`${wb.x}px`;ws.top=`${wb.y}px`;ws.width=`${wb.w}px`;ws.height=`${wb.h}px`;
-    const narrow=wb.w<700;refs.wall.classList.toggle('is-narrow',narrow);section.classList.toggle('is-narrow',narrow);
+    /* por debajo de 1100 no caben las tres columnas (título | etiqueta y copa | ficha): todo apilado */
+    const narrow=wb.w<1100;refs.wall.classList.toggle('is-narrow',narrow);section.classList.toggle('is-narrow',narrow);
     /* la pared dibujada (sin foto) y sus baldas */
     const sw=s.scene.wall;
     refs.paint.style.setProperty('--bd-wx',`${sw.x*Wc}px`);refs.paint.style.setProperty('--bd-wy',`${sw.y*Hc}px`);

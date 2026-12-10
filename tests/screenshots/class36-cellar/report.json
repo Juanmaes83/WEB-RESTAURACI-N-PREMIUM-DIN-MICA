@@ -1,0 +1,342 @@
+{
+  "passed": 67,
+  "total": 67,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · vinos de la configuración: sin nombre fuera, ids únicos, platos que existen y están encendidos",
+      "ok": true,
+      "detail": "a:d1,d3 a-2: vino-4:"
+    },
+    {
+      "name": "modelo · el tipo decide forma y vidrio (tipo desconocido = el primero); se puede forzar la forma",
+      "ok": true,
+      "detail": "tinto/bordeaux,tinto/bordeaux,cerveza/cava"
+    },
+    {
+      "name": "modelo · el texto de la etiqueta es claro sobre etiqueta oscura y oscuro sobre clara",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · hacen falta dos botellas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · escena saneada: la pared no se sale, las baldas al revés se enderezan, las cortas fuera, ordenadas de arriba abajo",
+      "ok": true,
+      "detail": "[{\"x0\":0.1,\"x1\":0.9,\"y\":0.6},{\"x0\":0.2,\"x1\":0.8,\"y\":0.9}]"
+    },
+    {
+      "name": "modelo · lienzo: en 16:9 se ve entero; en un móvil se recorta por los lados y se centra",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · la pared que se usa es la que se ve (con margen)",
+      "ok": true,
+      "detail": "{\"x\":600.0616113744077,\"y\":90,\"w\":399.87677725118476,\"h\":450}"
+    },
+    {
+      "name": "modelo · botellas: caben todas en lo visible, en orden de balda, sin pisarse y con el pie en la balda",
+      "ok": true,
+      "detail": "0:680 0:760 0:840 0:920 1:680 1:760 1:840 1:920"
+    },
+    {
+      "name": "modelo · anterior / siguiente dan la vuelta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagado · sin sección, sin motor, sin estilos",
+      "ok": true,
+      "detail": "{\"sec\":false,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "apagado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "montaje · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "estantería · una botella por vino de la configuración, en su orden, todas en la balda",
+      "ok": true,
+      "detail": "6 botellas · «6 vinos en la carta»"
+    },
+    {
+      "name": "estantería · un filtro por cada tipo que hay, en el orden de la carta, más «Todos»",
+      "ok": true,
+      "detail": "Todos · Tintos · Blancos · Espumosos · Generosos · Dulces"
+    },
+    {
+      "name": "lienzo · la pared en pantalla es la que dice la geometría del modelo",
+      "ok": true,
+      "detail": "{\"x\":80,\"y\":90.140625,\"w\":1280,\"h\":468} ≈ {\"x\":80,\"y\":90.140625,\"w\":1280,\"h\":468}"
+    },
+    {
+      "name": "lienzo · cada botella tiene el pie en la balda",
+      "ok": true,
+      "detail": "774 ≈ 774"
+    },
+    {
+      "name": "sin sonido configurado: ni botón ni audio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ratón · pasar por encima levanta la botella y dice su nombre",
+      "ok": true,
+      "detail": "12 px · «Moscatel secoAlicante DOP»"
+    },
+    {
+      "name": "sacar · la etiqueta empieza pequeña SOBRE la botella y se despliega en la pared",
+      "ok": true,
+      "detail": "inicio 34 px en x 501 (botella 501) → 240 px en x 724"
+    },
+    {
+      "name": "sacar · la pared cambia de verdad (píxeles distintos)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sacar · etiqueta, título y ficha dicen SUS datos (de la configuración)",
+      "ok": true,
+      "detail": "Moscatel seco · Copa €7 / Botella €32 · Gamba roja salvaje"
+    },
+    {
+      "name": "sacar · la copa aparece y se llena",
+      "ok": true,
+      "detail": "{\"t\":\"matrix(1, 0, 0, 1, 0, 0)\",\"glass\":\"1\"}"
+    },
+    {
+      "name": "sacar · el foco va al nombre del vino; la botella queda levantada",
+      "ok": true,
+      "detail": "bd-t-name"
+    },
+    {
+      "name": "→ saca el siguiente vino de la balda",
+      "ok": true,
+      "detail": "brut-nature-rose"
+    },
+    {
+      "name": "← vuelve al anterior",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«Marida con» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-01\"}"
+    },
+    {
+      "name": "Escape cierra sólo la ficha del plato: la botella sigue fuera",
+      "ok": true,
+      "detail": "dish-02"
+    },
+    {
+      "name": "Escape devuelve la botella a la balda y el foco a ella",
+      "ok": true,
+      "detail": "out «»"
+    },
+    {
+      "name": "filtro · las botellas de otros tipos se apagan; las de ese tipo siguen",
+      "ok": true,
+      "detail": "tinto: monastrell"
+    },
+    {
+      "name": "filtro · → recorre sólo los de ese tipo",
+      "ok": true,
+      "detail": "monastrell → monastrell"
+    },
+    {
+      "name": "filtro · «Todos» vuelve a encender la balda entera",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado · Intro sobre una botella la saca",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "composición 1920×1080 · con cada vino fuera, etiqueta, copa, título, ficha y filtros dentro de la pared y sin pisarse",
+      "ok": true,
+      "detail": "tres columnas"
+    },
+    {
+      "name": "composición 1440×900 · con cada vino fuera, etiqueta, copa, título, ficha y filtros dentro de la pared y sin pisarse",
+      "ok": true,
+      "detail": "tres columnas"
+    },
+    {
+      "name": "composición 1280×720 · con cada vino fuera, etiqueta, copa, título, ficha y filtros dentro de la pared y sin pisarse",
+      "ok": true,
+      "detail": "tres columnas"
+    },
+    {
+      "name": "composición 1024×768 · con cada vino fuera, etiqueta, copa, título, ficha y filtros dentro de la pared y sin pisarse",
+      "ok": true,
+      "detail": "tres columnas"
+    },
+    {
+      "name": "composición 820×1180 · con cada vino fuera, etiqueta, copa, título, ficha y filtros dentro de la pared y sin pisarse",
+      "ok": true,
+      "detail": "apilada"
+    },
+    {
+      "name": "composición · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "foto · subida en el Studio: la escena pasa a la foto, con su proporción, y se marcan pared y balda",
+      "ok": true,
+      "detail": "photo · H 1000 · marcas true"
+    },
+    {
+      "name": "foto 1440×900 · la pared cae sobre la pared de la foto y los pies de las botellas sobre su balda (píxeles)",
+      "ok": true,
+      "detail": "pared 255,0,170/255,0,170 · fuera 107,111,115 · pies 0,168,187 / 0,170,189 · 6/6"
+    },
+    {
+      "name": "foto 1280×720 · la pared cae sobre la pared de la foto y los pies de las botellas sobre su balda (píxeles)",
+      "ok": true,
+      "detail": "pared 255,0,170/255,0,170 · fuera 107,111,115 · pies 0,171,191 / 0,174,195 · 6/6"
+    },
+    {
+      "name": "foto 1920×1080 · la pared cae sobre la pared de la foto y los pies de las botellas sobre su balda (píxeles)",
+      "ok": true,
+      "detail": "pared 255,0,170/255,0,170 · fuera 107,111,115 · pies 0,157,176 / 0,160,178 · 6/6"
+    },
+    {
+      "name": "foto 390×844 · la pared cae sobre la pared de la foto y los pies de las botellas sobre su balda (píxeles)",
+      "ok": true,
+      "detail": "pared 255,0,170/255,0,170 · fuera 0,0,0 · pies 0,168,187 / 0,169,189 · 6/6"
+    },
+    {
+      "name": "foto · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · pared estrecha dentro de la pantalla y todas las botellas en la balda visible",
+      "ok": true,
+      "detail": "pared 7–382 · 6/6"
+    },
+    {
+      "name": "móvil · tocar una botella: etiqueta, título y ficha dentro de la pared, sin pisarse",
+      "ok": true,
+      "detail": "{\".bd-label\":{\"x\":22.4927978515625,\"y\":99.4513168334961,\"r\":168.7861328125,\"b\":290.7579574584961},\".bd-tblock\":{\"x\":22.4927978515625,\"y\":302.0113220214844,\"r\":367.47784423828125,\"b\":351.5230407714844},\".bd-card\":{\"x\":16.86614990234375,\"y\":352.65130615234375,\"r\":373.1044921875,\"b\":513.9490966796875},\".bd-glass\":{\"x\":191.2928466796875,\"y\":118.20687103271484,\"r\":270.066162109375,\"b\":268.25130462646484}}"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · sin animación: la etiqueta está desplegada al momento",
+      "ok": true,
+      "detail": "{\"a\":0,\"landed\":true,\"out\":\"brut-nature-rose\"}"
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último titular",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Titular 11\",\"b\":6,\"w\":6}"
+    },
+    {
+      "name": "apagar lo retira todo",
+      "ok": true,
+      "detail": "{\"n\":0,\"flag\":\"off\"}"
+    },
+    {
+      "name": "ráfaga/apagar · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Bodega» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · nombre, tipo y maridaje llegan a la página (la botella cambia de forma)",
+      "ok": true,
+      "detail": "tinto/bordeaux"
+    },
+    {
+      "name": "Studio · «Añadir vino» pone otra botella; «Añadir balda» las reparte en dos baldas",
+      "ok": true,
+      "detail": "7 botellas · pies 6690,6888"
+    },
+    {
+      "name": "Studio → página · «Ver en la página» saca ESA botella con su nombre nuevo y el plato añadido",
+      "ok": true,
+      "detail": "Vino escrito en el Studio · dish-02,dish-01"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo saca la botella con su nombre nuevo",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"name\":\"Vino escrito en el Studio\"}"
+    },
+    {
+      "name": "recarga · el vino renombrado, el vino nuevo y las dos baldas siguen ahí",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · su barra: sus botellas (con la cerveza), sus textos y sus colores",
+      "ok": true,
+      "detail": "blanco-mediterraneo/flute cerveza-seca/beer moscatel-seco/flute · #12262e"
+    },
+    {
+      "name": "MAREA · con cada bebida fuera, nada se pisa ni se sale de la pared",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · nada de LÚMINA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · el sonido está disponible pero no suena (ni existe) hasta pulsarlo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · al pulsar «Sonido» se crea el audio y suena; otra pulsación lo para",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · sonido parado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su vino renombrado, sus dos baldas y su bodega sin sonido",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
