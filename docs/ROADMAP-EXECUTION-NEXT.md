@@ -39,3 +39,7 @@ El contrato canónico v5 está congelado y documentado en `docs/PROJECT-MODEL-FI
 5. Mobile Studio Completion post-V1.
 
 La edición móvil completa no bloquea V1; la web pública sí debe seguir siendo responsive.
+
+## Línea paralela en borrador: motores desde referencias
+
+Los motores nuevos a partir de vídeos y prompts de referencia (PR #64 a #69, todas en borrador) y la lista completa de lo pendiente están en `docs/ESTADO-MOTORES-Y-PENDIENTES.md`. No cambian el orden canónico de arriba.
