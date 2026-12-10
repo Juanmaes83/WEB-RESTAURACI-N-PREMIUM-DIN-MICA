@@ -26,6 +26,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #68 | Arreglo: la pestaña «Módulos» del Studio no abría su panel; importar leía mal la exportación v5 | (aviso del usuario) | class20 43 PASS | Borrador |
 | #69 | Class 31 · Cinta (carta que desfila en una cinta vista desde arriba) | 234135 SHIO | 46/46 | Borrador |
 | #71 | Class 32 · Pedido (extras con precio en la ficha, bolsa con total, salida prueba/WhatsApp/enlace) | 095915 saris + Aero Drift + street-drop | 50/50 | Borrador |
+| #72 | Class 33 · Rayos X (lente que sigue al cursor y deja ver dentro: foto de corte del restaurante o, sin ella, radiografía / calor) | prompt OBLT | 40/40 | Borrador |
 
 Cada PR lleva:
 
@@ -133,7 +134,10 @@ Es la base que usarán los demás motores. Hoy el proyecto enseña muy bien los 
   - vídeo 092812 PALA (pedido a domicilio);
   - prompts street-drop y Aero Drift.
 
-### 4.2 Rayos X — Class 33
+### 4.2 Rayos X — Class 33 · **HECHO**, PR #72 (rama `feature/rayos-x`)
+
+> Hecho el 10/12/2026: 40/40 en la prueba y vídeos en `tests/video/xray-*.mp4`. Detalle en `docs/CLASS-33-XRAY.md`.
+> **Pendiente del restaurante:** fotos de corte con el mismo encuadre que la de fuera (plato entero y cortado, o sala y cocina). Sin ellas, la lente revela la misma foto como radiografía o en calor.
 
 Un foco sigue al cursor y deja ver una segunda foto alineada bajo la primera: el corte del plato, o la cocina detrás de la sala. En móvil, el foco se arrastra con el dedo. Con movimiento reducido, se sustituye por un conmutador entre las dos fotos.
 
@@ -241,7 +245,7 @@ Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.2 Rayos X (Class 33), después 4.3 Mesa giratoria (Class 34), y el resto según el orden de la sección 4.
+**Siguiente pieza:** 4.3 Mesa giratoria (Class 34), después 4.4 Arma tu plato (Class 35), y el resto según el orden de la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -251,6 +255,13 @@ Más dos ramas sin PR:
 5. Escribir la prueba e2e, el script de vídeo, `docs/CLASS-NN-*.md` y el workflow.
 6. Commit y push, y abrir la PR en borrador.
 7. Fusionar en `review/motores-27-30` y actualizar este documento.
+
+**Todo es aditivo. Dónde se ve cada cosa:**
+- Cada motor está en **su propia rama**, creada desde `main`. Por eso el Studio de una rama solo enseña SU pestaña nueva y las de `main`; no se ha borrado nada.
+- **Todo junto** está en la rama de revisión `review/motores-27-30`, que une las ramas una a una sin quitar nada.
+- Comprobar antes de cada unión que la lista `RestaurantDefaults.modules` y las pestañas del Studio solo crecen.
+
+**Arreglo de Cinta (10/12/2026):** commit `b9b3279` en `feature/cinta`. Al importar otra carta con distinto número de platos, un fotograma podía pintar con la lista nueva y los nodos viejos. Con el arreglo pasa 46/46.
 
 **Fallos conocidos de `main`, ajenos a nuestras piezas:**
 - `tests/class20-modules-studio-integration-e2e.mjs` (lo arregla #68);
