@@ -1,0 +1,133 @@
+{
+  "description": "Copias locales, SOLO para pruebas, de las fotos que la web carga de d8j0ntlcm91z4.cloudfront.net. Misma foto y mismas dimensiones que el original; recomprimida a WebP (calidad 78) para que pese poco. Las sirve tests/support/local-resources.mjs. Origen: imágenes generadas del restaurante de demostración (LÚMINA / MAREA) alojadas por el propio proyecto.",
+  "generatedBy": "scripts/build-remote-media-fixtures.py",
+  "quality": 78,
+  "files": [
+    {
+      "original": "hf_20260824_104106_0787565e-8cf4-4fd3-86c2-0583aa9eaece.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_0787565e-8cf4-4fd3-86c2-0583aa9eaece.png",
+      "file": "hf_20260824_104106_0787565e-8cf4-4fd3-86c2-0583aa9eaece.webp",
+      "width": 2048,
+      "height": 2048,
+      "originalBytes": 6564410,
+      "originalSha256": "7c093bc027a13f35be3685b16cace447847443573cd4704f9130755e1867ee32",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js",
+        "presets/NAMI-CLASS04.json"
+      ]
+    },
+    {
+      "original": "hf_20260824_104106_106d173c-2fe5-4763-bccc-59ecfe401244.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_106d173c-2fe5-4763-bccc-59ecfe401244.png",
+      "file": "hf_20260824_104106_106d173c-2fe5-4763-bccc-59ecfe401244.webp",
+      "width": 2048,
+      "height": 2048,
+      "originalBytes": 6166243,
+      "originalSha256": "6cbf4057d02e694a82871652379cb6dca2119c1d1c5ecdbe3b1d682ef9a0ff25",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js",
+        "presets/NAMI-CLASS04.json"
+      ]
+    },
+    {
+      "original": "hf_20260824_104106_1e54d625-3cab-4d8a-be7d-87b1d92c824b.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_1e54d625-3cab-4d8a-be7d-87b1d92c824b.png",
+      "file": "hf_20260824_104106_1e54d625-3cab-4d8a-be7d-87b1d92c824b.webp",
+      "width": 2048,
+      "height": 2048,
+      "originalBytes": 6737396,
+      "originalSha256": "1e31f42dee56fa63ad1e46162b6dff2ed0ecf748609d0953bd0255fe96f07f28",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js",
+        "presets/MAREA-CLASS06.json",
+        "presets/NAMI-CLASS04.json"
+      ]
+    },
+    {
+      "original": "hf_20260824_104106_5aa3ae73-18a3-40e5-a05d-6c99799facb3.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_5aa3ae73-18a3-40e5-a05d-6c99799facb3.png",
+      "file": "hf_20260824_104106_5aa3ae73-18a3-40e5-a05d-6c99799facb3.webp",
+      "width": 2048,
+      "height": 2048,
+      "originalBytes": 6753713,
+      "originalSha256": "37a5f1fd8d43b7e61e316bb8c1fafcab23f1c1eeaf476c34dc21ac46c6276c55",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js",
+        "presets/MAREA-CLASS06.json",
+        "presets/NAMI-CLASS04.json"
+      ]
+    },
+    {
+      "original": "hf_20260824_104106_901a0cde-ba99-48f4-a012-68bae6baf49f.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_901a0cde-ba99-48f4-a012-68bae6baf49f.png",
+      "file": "hf_20260824_104106_901a0cde-ba99-48f4-a012-68bae6baf49f.webp",
+      "width": 2048,
+      "height": 2048,
+      "originalBytes": 6686664,
+      "originalSha256": "4f1bd67818c849411f0cd7ef08648a82bed2b26481eea4b433daed0f478785ec",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js",
+        "presets/NAMI-CLASS04.json"
+      ]
+    },
+    {
+      "original": "hf_20260824_104106_bdf81ca0-1bf9-428a-86f9-97a68aed9cfb.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104106_bdf81ca0-1bf9-428a-86f9-97a68aed9cfb.png",
+      "file": "hf_20260824_104106_bdf81ca0-1bf9-428a-86f9-97a68aed9cfb.webp",
+      "width": 2048,
+      "height": 2048,
+      "originalBytes": 5938300,
+      "originalSha256": "ae626c4ab0ee5b925dd4ea602a0e2dd14afddb55e495aa3c6794496f0757d6a6",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js",
+        "presets/MAREA-CLASS06.json",
+        "presets/NAMI-CLASS04.json"
+      ]
+    },
+    {
+      "original": "hf_20260824_104220_2a0413f3-7a7a-45a4-9fc3-1d63d737b488.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_2a0413f3-7a7a-45a4-9fc3-1d63d737b488.png",
+      "file": "hf_20260824_104220_2a0413f3-7a7a-45a4-9fc3-1d63d737b488.webp",
+      "width": 2752,
+      "height": 1536,
+      "originalBytes": 8485633,
+      "originalSha256": "d49ab23ecd411fe813a543fa08a5a15a4e7d9b739d66e1fa395d7fa4433dc487",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js"
+      ]
+    },
+    {
+      "original": "hf_20260824_104220_5e88ce28-a269-420c-ac0f-fbaf6f0c7573.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_5e88ce28-a269-420c-ac0f-fbaf6f0c7573.png",
+      "file": "hf_20260824_104220_5e88ce28-a269-420c-ac0f-fbaf6f0c7573.webp",
+      "width": 1856,
+      "height": 2304,
+      "originalBytes": 5772209,
+      "originalSha256": "4748cb9716bad9ac0e8025a83aa75e0b93e699c57c8cf59ec576a78941c03fff",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js"
+      ]
+    },
+    {
+      "original": "hf_20260824_104220_7aca7ce4-b18c-49b5-a54c-c64cae3aefbc.png",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_7aca7ce4-b18c-49b5-a54c-c64cae3aefbc.png",
+      "file": "hf_20260824_104220_7aca7ce4-b18c-49b5-a54c-c64cae3aefbc.webp",
+      "width": 1856,
+      "height": 2304,
+      "originalBytes": 6486140,
+      "originalSha256": "de7b3ab8dddcdb690598dd6dda2494d36b5a2a2fa0c1b2de7a219284d2cb07bf",
+      "usedIn": [
+        "app-v3.js",
+        "class4-config.js"
+      ]
+    }
+  ]
+}
