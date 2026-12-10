@@ -1,0 +1,64 @@
+{
+  "note": "Recortes DERIVADOS de fotos propias de LÚMINA (assets/depth-carousel). No se ha generado nada con IA. El script es reproducible: volver a ejecutarlo da los mismos bytes.",
+  "generatedOn": "2026-12-10",
+  "generator": "scripts/build-menu-wall-lumina-plates.py (Pillow, numpy, scipy)",
+  "items": [
+    {
+      "file": "assets/menu-wall/lumina/dish-01-plato.webp",
+      "role": "vista frontal del muro (reposo)",
+      "derivedFrom": "assets/depth-carousel/dish-01.webp",
+      "sourceSha256": "fae1417a3a17bb00a88c81a93f6b111ae4c72cfd678d54a35f0b017d625b4947",
+      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 106376,
+      "sha256": "ee19682900a0458b7e5046a0410a27fe59632dc1ee40f9275df58853e8fdb770"
+    },
+    {
+      "file": "assets/menu-wall/lumina/dish-02-plato.webp",
+      "role": "vista frontal del muro (reposo)",
+      "derivedFrom": "assets/depth-carousel/dish-02.webp",
+      "sourceSha256": "bb285d63d3bca228ec8f3890f9373ddd799210b2037c79dec2424d24d4310985",
+      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 132604,
+      "sha256": "dfcf40816c39648652e62f70dd6a3ae4cf171f4d0f602950220d2f3a920dd40d"
+    },
+    {
+      "file": "assets/menu-wall/lumina/dish-03-plato.webp",
+      "role": "vista frontal del muro (reposo)",
+      "derivedFrom": "assets/depth-carousel/dish-03.webp",
+      "sourceSha256": "e00727828ee4e457b2ccb55c0a3ec48db67b7eb0f72daee05f401ce821efa2b5",
+      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 136228,
+      "sha256": "918a9c1239a491d978b3f33ad31328431a4e389b5380c8c175ef9629d8642b90"
+    },
+    {
+      "file": "assets/menu-wall/lumina/dish-04-plato.webp",
+      "role": "vista frontal del muro (reposo)",
+      "derivedFrom": "assets/depth-carousel/dish-04.webp",
+      "sourceSha256": "ed39a924d2928ad19ff24cedc1535b2b322d05122f12808998efc9c16a7f8a5f",
+      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 113438,
+      "sha256": "597cdef71338e5f988a77ef62e2cac773dd39372b688dbb5f95c0aa45bf9a243"
+    },
+    {
+      "file": "assets/menu-wall/lumina/dish-05-plato.webp",
+      "role": "vista frontal del muro (reposo)",
+      "derivedFrom": "assets/depth-carousel/dish-05.webp",
+      "sourceSha256": "2c092d45f82fdd941e346e39dae02f8bb2ec179176a229234a06e57b02df2b55",
+      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 121674,
+      "sha256": "f77f1fa1ddc92aa9bce597de859a58c0754c54f4ec7faf576eb0c06b1cf6f703"
+    },
+    {
+      "file": "assets/menu-wall/lumina/dish-06-plato.webp",
+      "role": "vista frontal del muro (reposo)",
+      "derivedFrom": "assets/depth-carousel/dish-06.webp",
+      "sourceSha256": "3a32db112fdc118c33181169438ae95db2b908bd53d71a58cb47facc65f1f742",
+      "process": "scripts/build-menu-wall-lumina-plates.py: se conserva el plato (alfa ≥ 235, mayor componente, huecos rellenos, erosión de 1 px y desenfoque de 1,1 px en el borde) y se quita el halo gris que la foto original lleva pegado; recorte al radio ×1,04 y 720×720 WebP q86.",
+      "bytes": 112218,
+      "sha256": "64d1423e4a58c7d2336535df0f0271f9a6c46310a385521dcd624365b7c57b18"
+    }
+  ],
+  "hover": {
+    "note": "La segunda vista de LÚMINA es assets/depth-carousel/dish-0N-food.webp, propia y sin cambios (no se copia)."
+  }
+}
