@@ -875,3 +875,28 @@ window.RestaurantDefaults.modules.menuWall={
     {"id": "miel", "dishId": "dish-06", "image": "assets/menu-wall/lumina/dish-06-plato.webp", "hover": "assets/depth-carousel/dish-06-food.webp"}
   ]
 };
+
+/* CLASS 39 — MEDIDOR · LÚMINA (apagado por defecto). El picante de cada plato de la carta
+   en un dial de 0 a 5, con cuatro tramos que sirven de filtro. Los valores son de EJEMPLO
+   (`demo: true`): el restaurante los confirma o corrige en el Studio. El postre no tiene
+   valor y enseña «Sin dato». */
+window.RestaurantDefaults.modules.meter={
+  "enabled": false,
+  "eyebrow": "Intensidad",
+  "title": "¿Cuánto pica cada plato?",
+  "lead": "Elige un plato y la aguja marca su picante; o filtra la carta por intensidad.",
+  "attribute": {"key": "picante", "label": "Picante", "unit": ""},
+  "scale": {"min": 0, "max": 5, "step": 1, "decimals": 0},
+  "bands": [{"upTo": 0, "label": "Sin picante"}, {"upTo": 2, "label": "Suave"}, {"upTo": 3, "label": "Medio"}, {"upTo": 5, "label": "Picante"}],
+  "dial": {"cool": "#f1c453", "hot": "#d4301f", "ground": "", "ink": ""},
+  "start": "dish-01",
+  "values": {
+    "picante": {
+      "dish-01": {"v": 4, "demo": true},
+      "dish-02": {"v": 1, "demo": true},
+      "dish-03": {"v": 0, "demo": true},
+      "dish-04": {"v": 0, "demo": true},
+      "dish-05": {"v": 1, "demo": true}
+    }
+  }
+};
