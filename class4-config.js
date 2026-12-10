@@ -249,7 +249,7 @@ window.RestaurantDefaults.productDetail={
 };
 
 /* CLASS 37 — LUPA · LÚMINA (apagado por defecto). Tres platos de la carta, con su foto
-   recortada (900 px: la lupa no pasa del aumento que esa foto permite) y lo que lleva cada
+   recortada (850 px de ancho: la lupa no pasa del aumento que esa foto permite) y lo que lleva cada
    uno, colocado sobre la foto. Los elementos salen de los ingredientes de la carta; la
    posición de cada uno sobre la foto es una propuesta que el restaurante revisa en el
    Studio. */
