@@ -2,7 +2,7 @@
 
 **Actualizado:** 10/12/2026  
 **Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
-**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #73 fusionadas, para navegar todo en una sola preview de Vercel.
+**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #74 fusionadas, para navegar todo en una sola preview de Vercel.
 
 Este documento es la lista única de lo hecho y de lo pendiente en la línea «motores nuevos a partir de vídeos y prompts de referencia». Cuando se termine o se apruebe una pieza, se actualiza aquí en la misma PR.
 
@@ -10,13 +10,13 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Diez PR en borrador de esta línea (#64 a #73), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 34.
+- Once PR en borrador de esta línea (#64 a #74), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 35.
   - Además: el arreglo de «Módulos» (#68) y este documento (#70).
-- Las ocho pruebas de motor pasan juntas en la rama de revisión.
+- Las nueve pruebas de motor pasan juntas en la rama de revisión.
 - 17 vídeos de referencia archivados en GitHub con su análisis.
 - Un documento de Google con cuatro prompts y su código, auditado.
-- Siguiente pieza: **Arma tu plato + Caja mixta** (sección 4.4).
+- Siguiente pieza: **Bodega** (sección 4.5).
 
 ### 1.1 Hecho
 
@@ -31,6 +31,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #71 | Class 32 · Pedido (extras con precio en la ficha, bolsa con total, salida prueba/WhatsApp/enlace) | 095915 saris + Aero Drift + street-drop | 50/50 | Borrador |
 | #72 | Class 33 · Rayos X (lente que sigue al cursor y deja ver dentro: foto de corte del restaurante o, sin ella, radiografía / calor) | prompt OBLT | 40/40 | Borrador |
 | #73 | Class 34 · Mesa giratoria (bandeja que gira con los platos; el de delante pasa a una ficha con datos, raciones y «Añadir al pedido» de Class 32) | vídeo 095803 RUFi | 49/49 | Borrador |
+| #74 | Class 35 · Arma tu plato y Caja mixta (menú: cada plato elegido vuela a su sitio en la bandeja, ficha lateral y el menú entero al Pedido; caja: N huecos que se llenan, al azar, vaciar, se pide llena) | vídeos 100137 Fitting Room y 234831 sprig | 55/55 | Borrador |
 
 Cada PR lleva:
 
@@ -96,7 +97,7 @@ Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). 
 | **212226** Selector de sabores | Envase fijo; al cambiar de sabor cambian su etiqueta, su color, los ingredientes y el titular. | Bebidas, salsas o conservas propias: un mismo envase con varias versiones. | Class 29, «Cambio de superficie». | **Hecho**, PR #66 |
 | **234135** SHIO, cinta de sushi | Vista cenital de una cinta con platos que pasan; el del centro da su ficha. | Carta que desfila: restauración pura y distinta de todo lo que había. | Class 31, «Cinta»: el scroll mueve la cinta y el plato del centro muestra nombre, descripción y precio. | **Hecho**, PR #69 |
 | **234239** SHIO, taller de luz | Mapa de profundidad del plato para mover la luz y afinar sombras. | La foto del plato reacciona a la luz como si fuera 3D: muy premium sin vídeo. | 4.9 «Luz rasante»: un mapa de normales por foto y una luz que sigue al cursor o al scroll. Es experimental porque necesita ese mapa. | Pendiente (último de la cola) |
-| **234831** sprig | Cada sabor llena la pantalla de color; medidor de calorías; «Add a 12-pack»: una caja de 12 que se llena lata a lata. | Componer un pack (menú degustación, caja de pasteles, raciones para compartir) y verlo llenarse. El medidor sirve para cualquier atributo. | La caja va dentro de 4.4 «Arma tu plato», sobre el módulo Pedido. El medidor es 4.8. El color por sabor ya lo hace Class 25. | Pendiente |
+| **234831** sprig | Cada sabor llena la pantalla de color; medidor de calorías; «Add a 12-pack»: una caja de 12 que se llena lata a lata. | Componer un pack (menú degustación, caja de pasteles, raciones para compartir) y verlo llenarse. El medidor sirve para cualquier atributo. | La caja va dentro de 4.4 «Arma tu plato», sobre el módulo Pedido. El medidor es 4.8. El color por sabor ya lo hace Class 25. | Caja **hecha**, PR #74; medidor pendiente (4.8) |
 | **090142** Strayfoot | «Look closer»: una lupa recorre la zapatilla y amplía el material, y la lista marca lo que hay bajo la lente. | Ver de cerca la textura real del plato (costra, miga, glaseado) sin abrir otra foto. | 4.6 «Lupa»: lente que sigue al cursor (en móvil, al dedo) sobre la foto en alta, con la lista de elementos sincronizada. El despiece ya lo hace Class 26. | Pendiente |
 | **092812** PALA | Pizzas en un arco con color por pizza, paso a paso de cómo se hace y pedido a domicilio. | Confirma la línea carta + proceso + pedido. | Arco: Class 24 y 11. Paso a paso: Class 27 y 30. El pedido es el módulo 4.1. | Cubierto; aporta al Pedido |
 | **093104** MOLTEN | Medidor semicircular de picante (Scoville) cuya aguja sube al cambiar de salsa; filtro por intensidad; carrito. | Comunicar un atributo (picante, curación, maduración, graduación) de forma visual y filtrar la carta con él. | 4.8 «Medidor»: un dial animado ligado a un campo numérico de cada plato, y filtro por rango. | Pendiente |
@@ -108,7 +109,7 @@ Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). 
 | **095803** RUFi | Percha circular de 12 prendas que gira; clic → ficha con «Add to cart». | El círculo cerrado y el paso de «mesa» a «ficha» no existen en ningún motor. | 4.3 «Mesa giratoria»: bandeja en tres cuartos; clic → ficha con Pedido. | **Hecho**, PR #73 |
 | **095915** saris y mosaico | La tela se despliega al pasar; ficha con extras de pago y bolsa lateral. | Es el patrón de venta: extras con precio y bolsa. | 4.1 Pedido; 5.2 «vídeo al pasar» en la ficha. | Pedido **hecho**, PR #71; 5.2 pendiente |
 | **100001** BRRR | Barra con prendas colgadas que se balancean al pasar; etiqueta con precio. | Charcutería (jamones, embutidos) u obrador (panes colgados). | 5.1 «Modo colgado» de la Cinta, sin motor propio. | Pendiente |
-| **100137** Fitting Room | El modelo se viste con la prenda elegida. | El cliente compone su plato y lo ve montado. | 4.4 «Arma tu plato» por capas, con la técnica de Class 26. | Pendiente |
+| **100137** Fitting Room | El modelo se viste con la prenda elegida. | El cliente compone su plato y lo ve montado. | 4.4 «Arma tu plato»: en LÚMINA, menú con platos enteros de su carta (no tiene platos por capas). | **Hecho**, PR #74 |
 
 ---
 
@@ -158,9 +159,16 @@ Bandeja giratoria (lazy Susan) vista en tres cuartos, con los platos alrededor. 
 - **Referencia:** vídeo 095803 RUFi («The Round Rack»).
 - Class 24 y Class 8 no cierran el círculo ni tienen modo detalle.
 
-### 4.4 Arma tu plato — Class 35
+### 4.4 Arma tu plato — Class 35 · **HECHO**, PR #74 (rama `feature/arma-tu-plato`)
 
-El cliente elige base, proteína y extras (bowl, hamburguesa, pizza, menú del día) y ve el plato compuesto en el centro con capas recortadas, como en Class 26. Usa Pedido para precio y salida.
+> Hecho el 10/12/2026: 55/55 en la prueba, y vídeos en `tests/video/composer-*.mp4`. Detalle en `docs/CLASS-35-COMPOSER.md`.
+> Dos modos: **menú** (LÚMINA: entrante, principal y postre opcional de su carta) y **caja** (MAREA: «La bandeja de la lonja», 6 raciones).
+> **Conectado con Pedido:** en la rama de revisión, el menú entra plato a plato y la caja llena, con sus raciones, en la bolsa real de Class 32.
+> **Pendiente:**
+> - un precio cerrado de menú o de caja necesita antes un precio de pack en el Pedido (hoy el total es la suma de la carta);
+> - el plato «por capas» (base, proteína, extras) funciona con la misma configuración, pero hacen falta fotos por capas del propio restaurante: LÚMINA no tiene ningún plato así y no se ha inventado.
+
+Idea original: el cliente elige base, proteína y extras (bowl, hamburguesa, pizza, menú del día) y ve el plato compuesto en el centro con capas recortadas, como en Class 26. Usa Pedido para precio y salida.
 
 - Absorbe la **Caja mixta**: componer un pack (menú degustación, caja de pasteles) y ver la caja llenarse.
 - **Referencias:** vídeo 100137 Fitting Room y vídeo 234831 sprig («Your fridge», caja de 12).
@@ -250,12 +258,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/pedido` | #71 | Class 32 |
 | `feature/rayos-x` | #72 | Class 33 |
 | `feature/mesa-giratoria` | #73 | Class 34 |
+| `feature/arma-tu-plato` | #74 | Class 35 |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.4 Arma tu plato + Caja mixta (Class 35), después 4.5 Bodega (Class 36), y el resto según el orden de la sección 4.
+**Siguiente pieza:** 4.5 Bodega (Class 36), después 4.6 Lupa (Class 37), y el resto según el orden de la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -281,7 +290,7 @@ Más dos ramas sin PR:
 
 ## 7. Pendientes operativos
 
-- Revisión por Codex de las PR #64 a #73. Ninguna está aprobada todavía.
+- Revisión por Codex de las PR #64 a #74. Ninguna está aprobada todavía.
 - La preview de `review/motores-27-30` (commit `4aefa97`) sirve todos los motores, también Class 33 y 34. Comprobado el 10/12/2026.
 - Tres vídeos nunca recibidos por superar los 32 MiB: `EJEMPLO RESTAURANTES PREMIUM.mp4`, `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
 - Fallo conocido en `main`: `tests/class14-scroll-traveler-e2e.mjs` (anterior a esta tanda).
