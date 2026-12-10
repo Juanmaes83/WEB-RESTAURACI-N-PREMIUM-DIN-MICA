@@ -1,0 +1,209 @@
+# Motores desde referencias: estado y pendientes
+
+**Actualizado:** 10/12/2026  
+**Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
+**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #69 fusionadas, para navegar todo en una sola preview de Vercel.
+
+Este documento es la lista única de lo hecho y de lo pendiente en la línea «motores nuevos a partir de vídeos y prompts de referencia». Cuando se termine o se apruebe una pieza, se actualiza aquí en la misma PR.
+
+---
+
+## 1. Dónde estamos
+
+- Seis PR en borrador, ninguna fusionada, nada en Producción.
+- 17 vídeos de referencia archivados en GitHub con su análisis.
+- Un documento de Google con cuatro prompts y su código, auditado.
+- Siguiente pieza: el módulo **Pedido** (sección 4.1), base de todos los motores de venta.
+
+### 1.1 Hecho
+
+| PR | Pieza | Vídeo de origen | Prueba | Estado |
+|---|---|---|---|---|
+| #64 | Class 27 · Emplatado por etapas | 212045 BAAN | 60/60 | Borrador, listo para revisión |
+| #65 | Class 28 · Carta sincronizada | 211941 catálogo de prendas | 72/72 | Borrador |
+| #66 | Class 29 · Cambio de superficie | 212226 selector de sabores | 53/53 | Borrador |
+| #67 | Class 30 · Relato de proceso | 204927 Maison Crumb | 49/49 | Borrador |
+| #68 | Arreglo: la pestaña «Módulos» del Studio no abría su panel; importar leía mal la exportación v5 | (aviso del usuario) | class20 43 PASS | Borrador |
+| #69 | Class 31 · Cinta (carta que desfila en una cinta vista desde arriba) | 234135 SHIO | 46/46 | Borrador |
+
+Cada PR lleva:
+
+- observado frente a inferido;
+- comparación con el código existente;
+- control en el Studio;
+- configuración de LÚMINA y MAREA;
+- separación entre guardado local, backend simulado y servicios reales;
+- vídeos MP4 de escritorio y móvil, capturas, comandos y resultados.
+
+### 1.2 Material de referencia guardado
+
+- **Vídeos:** rama `archive/referencias-video-2026-12-09`, carpeta `VIDEOS REFERENCIAS/`.
+  - En `2026-12-09/` hay 10 grabaciones y `ANALISIS.md`, con cuatro tandas analizadas.
+  - En `2026-12-10/` hay 7 grabaciones.
+- **Documento de prompts (Google Docs):** «Record Wall…», id `1TgjN0kSQOeXpi2awSwFeiHNsh5YDEo8RJHZgOF62Xqo`.
+  - Contiene cuatro proyectos: Record Wall, street-drop (OFFFORM), OBLT y Aero Drift.
+  - Se auditó el 10/12/2026 (sección 3).
+- **Repositorio `Juanmaes83/street-drop`:** público, licencia MIT y propiedad del usuario.
+
+### 1.3 Referencias que no necesitan motor nuevo
+
+| Vídeo | Lo cubre |
+|---|---|
+| 204832 SCOOP | Class 27 (etapas) y Class 26 (Anatomy) |
+| 205015 Nocturne | Class 8 (Cinematic Depth Carousel) |
+| 212125 Gelato Lab | Class 24 (Half Orbit) |
+| 092812 PALA | Class 24 y 11 (arco), Class 27 y 30 (paso a paso) |
+
+---
+
+## 2. Permisos y origen del material (confirmado por el usuario el 10/12/2026)
+
+- **Imágenes del documento de prompts:** son del usuario.
+  - Están alojadas en su cuenta de Higgsfield (`user_38xz…`).
+  - Al usarlas se **copian al repositorio**, en `assets/<motor>/…`, y no se enlazan en caliente. Así un motor apagado no hace peticiones externas.
+- **Prompts de MotionSites:** cubiertos por la suscripción de pago del usuario, que permite usarlos en sus proyectos.
+- **street-drop:** licencia MIT y propiedad del usuario.
+- **Criterio de código:** reutilizamos las **técnicas** y las reescribimos en nuestra arquitectura.
+  - Separamos modelo, motor y Studio.
+  - Los datos van en `modules.<clave>` y el motor está apagado por defecto.
+  - Sin IDs, rutas ni textos fijos en el motor.
+  - No pegamos las páginas sueltas del documento.
+
+---
+
+## 3. Auditoría del documento de prompts (10/12/2026)
+
+| Proyecto | Qué hace | Qué aporta a restauración | Pieza pendiente |
+|---|---|---|---|
+| **Record Wall** | Interfaz pegada a una foto real de una sala (lienzo fijo 1600×893 escalado a pantalla). 44 lomos de vinilos; al pulsar uno, la funda sale y se despliega, el disco asoma y suena una música generada en el navegador. | Carta de vinos como estantería. Técnica de montar la carta **sobre una foto del propio local**. | 4.5 Bodega |
+| **street-drop / OFFFORM** | Vídeo de cabecera que avanza con el scroll. Muro infinito de 40 looks que se arrastra por filas y columnas. Al pasar, cambia la foto y sale una etiqueta. El look vuela a un escenario con panel de talla y «Añadir»; el contador de la bolsa sube. | Muro de la carta. Bolsa con contador. | 4.7 Muro de la carta; 4.1 Pedido |
+| **OBLT** | Un foco circular sigue al cursor y deja ver el interior bajo la foto exterior. El titular sube palabra a palabra. | Ver el corte del plato (hamburguesa, croissant, tarta) o la cocina detrás de la sala. | 4.2 Rayos X |
+| **Aero Drift** | 12 variantes. Toda la página cambia de color con colores interpolados. El nombre gigante cambia letra a letra y el producto se inclina hacia el cursor. «Añadir» hace volar una copia a la bolsa y llena una barra de «envío gratis». | Vuelo a la bolsa y barra de objetivo para Pedido. Mejora de la transición de Class 25. | 4.1 Pedido; 5.3 mejora de Class 25 |
+
+---
+
+## 4. Pendiente: módulos y motores nuevos (orden aprobado)
+
+Cada pieza sigue la **metodología de la sección 6**. La numeración «Class» es provisional y se fija al abrir la PR.
+
+### 4.1 Módulo «Pedido» — Class 32 · **siguiente**
+
+Es la base que usarán los demás motores. Hoy el proyecto enseña muy bien los platos, pero no permite pedir: no hay carrito en el código y la ficha compartida (Class 21) solo informa.
+
+- Extras con precio en la ficha de cada plato.
+- Bolsa lateral con cantidades y total, y un contador en la cabecera.
+- Vuelo del plato a la bolsa al añadir (Aero Drift, street-drop).
+- Barra de objetivo opcional, por ejemplo «te faltan 6 € para el postre». La regla la configura el restaurante y por defecto está apagada.
+- Salida en tres niveles:
+  - **local:** la bolsa se guarda en el navegador;
+  - **simulado:** «Confirmar pedido» sin cobrar nada;
+  - **real:** envío por WhatsApp (módulo existente de Class 20) o a un enlace de pedidos del restaurante.
+- **Sin pagos.**
+- **Referencias:**
+  - vídeo 095915 (saris: extras marcables con total y bolsa lateral);
+  - vídeos 095803 RUFi, 100137 Fitting Room, 090142 Strayfoot y 093104 MOLTEN (añadir al carrito y contador);
+  - vídeo 092812 PALA (pedido a domicilio);
+  - prompts street-drop y Aero Drift.
+
+### 4.2 Rayos X — Class 33
+
+Un foco sigue al cursor y deja ver una segunda foto alineada bajo la primera: el corte del plato, o la cocina detrás de la sala. En móvil, el foco se arrastra con el dedo. Con movimiento reducido, se sustituye por un conmutador entre las dos fotos.
+
+- **Referencia:** prompt OBLT.
+
+### 4.3 Mesa giratoria — Class 34
+
+Bandeja giratoria (lazy Susan) vista en tres cuartos, con los platos alrededor. El plato de delante da su ficha. Con un clic, la mesa se desenfoca y el plato pasa a una ficha con opciones, enlazada con Pedido.
+
+- **Referencia:** vídeo 095803 RUFi («The Round Rack»).
+- Class 24 y Class 8 no cierran el círculo ni tienen modo detalle.
+
+### 4.4 Arma tu plato — Class 35
+
+El cliente elige base, proteína y extras (bowl, hamburguesa, pizza, menú del día) y ve el plato compuesto en el centro con capas recortadas, como en Class 26. Usa Pedido para precio y salida.
+
+- Absorbe la **Caja mixta**: componer un pack (menú degustación, caja de pasteles) y ver la caja llenarse.
+- **Referencias:** vídeo 100137 Fitting Room y vídeo 234831 sprig («Your fridge», caja de 12).
+
+### 4.5 Bodega — Class 36
+
+La carta de vinos como estantería sobre una foto del local. Al sacar una botella, se despliega su etiqueta con D.O., añada y precio por copa o botella.
+
+- Incluye la técnica reutilizable de **posicionar la interfaz sobre una foto del propio restaurante**, con lienzo fijo escalado y recorte responsive.
+- Opcional y apagado por defecto: ambiente sonoro generado en el navegador, sin archivos de audio.
+- **Referencia:** prompt Record Wall.
+
+### 4.6 Lupa — Class 37
+
+Una lente que el visitante pasea sobre la foto del plato y que amplía la textura real. La lista de elementos marca lo que hay bajo la lente.
+
+- **Referencia:** vídeo 090142 Strayfoot («Look closer»).
+- El despiece por capas ya está en Class 26.
+
+### 4.7 Muro de la carta — Class 38
+
+Todos los platos en un muro infinito que se arrastra por filas y columnas. Al pasar el cursor por un plato, cambia su foto y sale una etiqueta. Al hacer clic, se abre la ficha compartida (Class 21) y se puede añadir a Pedido.
+
+- **Referencia:** prompt street-drop.
+
+### 4.8 Medidor — Class 39
+
+Un dial semicircular que traduce un atributo del plato (picante, curación, maduración o grado) y anima la aguja y la cifra al cambiar de plato. Sirve también como filtro por intensidad.
+
+- **Referencias:** vídeo 093104 MOLTEN (Scoville) y vídeo 234831 sprig (calorías).
+
+### 4.9 Luz rasante — Class 40 · experimental
+
+Reiluminar la foto de un plato con un mapa de normales para que la luz responda al scroll o al cursor. Necesita un mapa por foto.
+
+- **Referencia:** vídeo 234239 SHIO, taller de luz.
+
+---
+
+## 5. Pendiente: variantes y mejoras de motores existentes
+
+| # | Pieza | Sobre | Referencia |
+|---|---|---|---|
+| 5.1 | **Modo colgado**: platos o piezas que cuelgan y se balancean, con etiqueta al pasar (charcutería, obrador). | Class 31 Cinta | Vídeo 100001 BRRR |
+| 5.2 | **Vídeo al pasar** en la ficha: un clip corto por plato que se reproduce al pasar el cursor (la tela que ondea). | Class 21 ficha | Vídeo 095915 (saris) |
+| 5.3 | **Transición de color con colores interpolados** y **nombre gigante que cambia letra a letra**; producto que se inclina hacia el cursor. | Class 25 Chromatic | Prompt Aero Drift; vídeo 090142 Strayfoot (nombre detrás del producto) |
+| 5.4 | **Cabecera con vídeo que avanza con el scroll**. Antes de construir, comparar con Scroll Traveler y con la cabecera actual. | Cabecera | Prompt street-drop |
+| 5.5 | **Titular que sube palabra a palabra**. | Cabeceras de sección | Prompt OBLT |
+| 5.6 | **Detalles por evaluar**: titular con imágenes dentro del texto y bordes que gotean. | Estilos | Vídeo 093104 MOLTEN |
+
+---
+
+## 6. Metodología (igual para cada pieza)
+
+1. **Rama aislada** desde `main` y **una PR en borrador**. Nunca se fusiona y no toca Producción.
+2. **Observado frente a inferido** a partir del vídeo o del prompt.
+3. **Comparación con el código existente**: qué se reutiliza y qué es nuevo.
+4. **Arquitectura**:
+   - modelo puro, motor y panel de Studio;
+   - datos en `modules.<clave>`, apagado por defecto;
+   - carga progresiva desde `class4-runtime-guard.js`;
+   - scroll nativo;
+   - sin IDs, rutas ni textos fijos.
+5. **Control en el Studio** con subida y Media Library (`project/<motor>/<marca>/…`).
+6. **Dos restaurantes**: LÚMINA (valores por defecto) y MAREA (`presets/MAREA-*.json`).
+7. **Tres niveles de servicio**: guardado local, backend simulado y servicios reales.
+8. **Prueba automática** con su workflow de CI y regresiones de los motores vecinos.
+9. **Evidencia**: vídeos MP4 de escritorio y móvil, capturas, comandos exactos y resultados.
+10. **Preview**: URL de Vercel o el bloqueo exacto. Después se fusiona en `review/motores-27-30` para revisarlo todo junto.
+11. **Este documento** se actualiza en la misma PR.
+
+---
+
+## 7. Pendientes operativos
+
+- Revisión por Codex de las PR #64 a #69. Ninguna está aprobada todavía.
+- Comprobar que la preview de `review/motores-27-30` sirve ya `class31-conveyor-engine.js`; justo después de subirlo daba 404 mientras se construía.
+- Tres vídeos nunca recibidos por superar los 32 MiB: `EJEMPLO RESTAURANTES PREMIUM.mp4`, `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
+- Fallo conocido en `main`: `tests/class14-scroll-traveler-e2e.mjs` (anterior a esta tanda).
+- Otros borradores abiertos fuera de esta línea, del 9/12/2026:
+  - #58 RUBIK Design DNA;
+  - #59 preview de carta desde Motion;
+  - #60 y #62 Platform Layer;
+  - #61 piloto LÚMINA → MAREA;
+  - #63 Órbita de carta.
+- Hoja de ruta canónica, sin cambios: **Platform Layer** (`docs/ROADMAP-EXECUTION-NEXT.md`). Pedido es local y simulado mientras no exista.
