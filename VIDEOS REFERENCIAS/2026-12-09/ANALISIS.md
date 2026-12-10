@@ -29,3 +29,28 @@ Las grabaciones muestran comportamientos observables. El código y la implementa
 ## Pendientes de recepción
 
 El entorno rechazó la transferencia de `EJEMPLO RESTAURANTES PREMIUM.mp4`, `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4` porque superan el límite de 32 MiB por archivo.
+
+## Tercera tanda (recibida el 2026-12-10)
+
+Los tiempos son aproximados (hojas de contacto a un fotograma cada 1,5 s). Lo que se describe es lo observado en pantalla; la técnica de la web de origen no se ha inspeccionado.
+
+| Grabación | Qué se ve | Aplicación en Restaurant Studio |
+| --- | --- | --- |
+| [23:41:35](<Grabación 2026-12-09 234135.mp4>) · SHIO · 19 s | Vista cenital de una **cinta de sushi**: platos de cerámica sobre una cinta de lamas blancas entre dos raíles de acero, sobre madera oscura con soja, jengibre y tetera. Tras el titular (~0:00–0:03) la cámara se acerca (~0:04) y la cinta avanza de derecha a izquierda: Yellowtail, Otoro, Rock Shrimp, Hokkaido Scallop, Crispy Rice, Sea Bass Ceviche, Ikura Gunkan, Wagyu A5, Madai Tiradito (~0:06–0:17). El plato que pasa por el centro da nombre y descripción bajo la cinta. Vuelve al titular (~0:18). | **Motor nuevo propuesto: «Cinta» (Class 31).** Una carta que desfila: el scroll (o arrastre) mueve una cinta continua, cada plato del restaurante va en su cuenco y el que pasa por el centro muestra su ficha. Se parece al rail cinematográfico solo en la dirección horizontal; aquí la cinta, el ritmo regular y la lectura en el centro son el motivo. |
+| [23:42:39](<Grabación 2026-12-09 234239.mp4>) · SHIO, taller de luz · 21 s | Panel de ajustes sobre el mismo plato (Crispy Rice). El autor muestra un mapa de normales generado para cada plato y la cinta (~0:04–0:06, rótulo «3D depth map made by Nano Banana»), cambia el ángulo de la luz (~0:07–0:10, «Depth map lets me change lighting angle») y afina sombras por capas (~0:15–0:17, «Layers let me tune shadows»). | **Candidato experimental: «Luz rasante».** Reiluminar la foto de un plato con un mapa de normales para que la luz responda al scroll o al cursor. Requiere un mapa por foto (generado o renderizado), así que va detrás de «Cinta». |
+| [23:48:31](<Grabación 2026-12-09 234831.mp4>) · sprig · 24 s | Refrescos en lata: cada sabor llena la pantalla con su líquido (rosa, ámbar, azul que vira a verde) y la lata cae al agua con salpicadura (~0:00–0:13). Ficha con calorías y un **medidor** de intensidad. Desde «Add a 12-pack» se abre «Your fridge»: una caja de 12 huecos que se llena lata a lata, mezcla de sabores, totales y confirmación «Cheers.» (~0:15–0:23). | El cambio de color por sabor ya lo cubre **Chromatic Ingredient Wipe** (Class 25). Lo nuevo es la **caja mixta**: el cliente compone un pack (en restauración, un menú degustación, una caja de pasteles o un pack de raciones) y ve la caja llenarse. Candidato «Caja mixta», necesita carrito y queda detrás de los motores de presentación. |
+| [09:01:42](<../2026-12-10/Grabación 2026-12-10 090142.mp4>) · Strayfoot · 14 s | Carrusel de zapatillas con lista de categorías a la izquierda y el nombre en grande detrás del producto (~0:00–0:04). «Look closer»: una **lupa** recorre la zapatilla y amplía el material mientras la lista de materiales marca el activo (~0:06). Después, despiece por capas (~0:07) y caja con selector de talla (~0:09). | **Motor nuevo propuesto: «Lupa».** Una lente que el visitante pasea sobre la foto del plato y que amplía la textura real (costra, miga, glaseado), con la lista de elementos marcando lo que hay bajo la lente. El despiece por capas ya lo cubre **Anatomy Theater** (Class 26). |
+| [09:28:12](<../2026-12-10/Grabación 2026-12-10 092812.mp4>) · PALA · 19 s | Pizza en un arco con nombres (Margherita, Diavola, Bianca, Crudo) y color de fondo por pizza (~0:00–0:03). «Four pizzas. One dough.» (~0:04). «How a pizza is made»: harina, masa, estirado, tomate, fior di latte, albahaca, horno y corte sobre la tabla, con puntos de progreso (~0:06–0:10). Caja con pedido (~0:12) y «Hot, at your door» (~0:15). | Cubierto por motores existentes: el arco por **Half Orbit** (Class 24) y **Pizza Slice Orbit** (Class 11); el paso a paso por **Emplatado por etapas** (Class 27) y **Relato de proceso** (Class 30). Sin motor nuevo. |
+| [09:31:04](<../2026-12-10/Grabación 2026-12-10 093104.mp4>) · MOLTEN · 24 s | Salsas picantes. Titular con imágenes dentro del texto (~0:01). «How hot can you go?»: un **medidor semicircular** de Scoville cuya aguja y cifra suben al cambiar de botella (5.000 → 330.000 → 1.000.000) (~0:03, ~0:07–0:10). Vista rápida y carrito (~0:04–0:06), filtro por intensidad (~0:12–0:15) y bordes que gotean. | **Motor nuevo propuesto: «Medidor».** Un dial que traduce un atributo del plato (picante, curación, maduración, grado) y anima aguja y cifra al cambiar de plato. Sprig usa la misma idea para calorías. |
+
+### Orden propuesto
+
+1. **Cinta** (SHIO) — restauración pura y diferente de lo que hay.
+2. **Lupa** (Strayfoot).
+3. **Medidor** (MOLTEN, sprig).
+4. **Caja mixta** (sprig) — necesita carrito.
+5. **Luz rasante** (SHIO, taller) — experimental.
+
+Mismo método que las tandas anteriores: observado frente a inferido, comparación con el código, controles en Studio, LÚMINA y MAREA, y separar guardado local, backend simulado y servicios reales.
+
+Los tres archivos de «Pendientes de recepción» siguen sin recibirse; estas seis grabaciones son otras.
