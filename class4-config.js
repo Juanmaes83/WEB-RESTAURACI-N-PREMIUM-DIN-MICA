@@ -247,3 +247,107 @@ window.RestaurantDefaults.productDetail={
     story:true
   }
 };
+
+/* CLASS 32 — PEDIDO · LÚMINA (apagado por defecto). Vive en `modules`: el Project State
+   sólo conserva ahí las claves que no conoce. Los extras se cuelgan del id de cada plato
+   de ESTA carta; el motor no conoce ninguno. Salida en modo de prueba: no envía ni cobra. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.order={
+  "enabled": false,
+  "currency": "EUR",
+  "locale": "es-ES",
+  "fly": true,
+  "labels": {
+    "bag": "Pedido",
+    "title": "Tu pedido",
+    "add": "Añadir al pedido"
+  },
+  "output": {
+    "mode": "simulated",
+    "whatsapp": {
+      "phone": "",
+      "intro": "Hola, quiero hacer este pedido:"
+    },
+    "link": {
+      "url": "",
+      "label": "Ir a la página de pedidos"
+    }
+  },
+  "goal": {
+    "enabled": true,
+    "amount": 60,
+    "reward": "el postre de la casa",
+    "pending": "Te faltan {rest} para {reward}.",
+    "reached": "Conseguido: {reward} va de nuestra parte."
+  },
+  "commonExtras": [
+    {
+      "id": "pan-masa-madre",
+      "label": "Pan de masa madre y aceite",
+      "price": 3.5
+    }
+  ],
+  "dishExtras": [
+    {
+      "dishId": "dish-01",
+      "extras": [
+        {
+          "id": "gamba-extra",
+          "label": "Gamba roja extra",
+          "price": 9
+        }
+      ]
+    },
+    {
+      "dishId": "dish-02",
+      "extras": [
+        {
+          "id": "aceituna",
+          "label": "Caviar de aceituna negra",
+          "price": 6
+        }
+      ]
+    },
+    {
+      "dishId": "dish-03",
+      "extras": [
+        {
+          "id": "trufa",
+          "label": "Trufa negra rallada",
+          "price": 7
+        }
+      ]
+    },
+    {
+      "dishId": "dish-04",
+      "extras": [
+        {
+          "id": "patata",
+          "label": "Patata confitada",
+          "price": 4
+        }
+      ]
+    },
+    {
+      "dishId": "dish-05",
+      "extras": [
+        {
+          "id": "foie",
+          "label": "Escalope de foie",
+          "price": 8
+        }
+      ]
+    },
+    {
+      "dishId": "dish-06",
+      "extras": [
+        {
+          "id": "helado",
+          "label": "Bola de helado de vainilla",
+          "price": 3
+        }
+      ]
+    }
+  ],
+  "unavailable": []
+};
