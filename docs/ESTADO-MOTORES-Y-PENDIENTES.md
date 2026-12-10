@@ -216,6 +216,10 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 - **Referencia:** vídeo 234239 SHIO, taller de luz.
 
+### 4.10 Módulo «Reservas con elección de mesa» · **EN COLA**
+
+**Responsable:** Claude Code. Entra al final de la cola de la sección 4, después de Luz rasante. Empezar por el piloto visual y continuar con la prueba de reservas reales en un entorno aislado. [Especificación y criterios de aceptación](#10-encargo-en-cola-para-claude-code--reservas-con-elecci%C3%B3n-de-mesa)
+
 ---
 
 ## 5. Pendiente: variantes y mejoras de motores existentes
@@ -387,9 +391,9 @@ El valor comercial está en enseñar lo que distingue al local: ambiente, barra 
 
 ---
 
-## 10. Candidata para Claude Code · Reservas con elección de mesa
+## 10. Encargo en cola para Claude Code · Reservas con elección de mesa
 
-**Decisión de producto:** módulo independiente de Reservas. El recorrido 2.5D sigue siendo la Visita inmersiva de la sección 9. Reservas se abre directamente desde «Reservar», aunque Visita esté apagada. La inmersión dentro de Reservas ayuda a decidir dónde sentarse, desde el plano 2D o desde la vista 3D opcional. **Estado:** investigación y propuesta de piloto, pendiente de implementación.
+**Decisión de producto:** módulo independiente de Reservas. El recorrido 2.5D sigue siendo la Visita inmersiva de la sección 9. Reservas se abre directamente desde «Reservar», aunque Visita esté apagada. La inmersión dentro de Reservas ayuda a decidir dónde sentarse, desde el plano 2D o desde la vista 3D opcional. **Responsable:** Claude Code. **Estado:** en cola de implementación como módulo 4.10. La investigación y el alcance del piloto están definidos.
 
 ### Recorrido del cliente y configuración de Studio
 
@@ -407,8 +411,16 @@ El valor comercial está en enseñar lo que distingue al local: ambiente, barra 
 | **OpenPlan3D (MIT)** | Donante de técnicas para la vista 3D y el intercambio 2D/3D. Reutilizar lo ya disponible en Rubik y evaluar piezas concretas sin incorporar el editor completo a la página pública. [OpenPlan3D](https://github.com/laanlabs/openPlan3D) · [Rubik SOTA Floor Plan](https://github.com/Juanmaes83/floorplan-3d) |
 | **Savora, OpenPax y OpenSeats** | Savora (MIT) aporta una migración comprobable contra el solapamiento de reservas en PostgreSQL. OpenPax (AGPL-3.0) aporta operativa de sala y asignación automática. OpenSeats (GPL-3.0) aporta un referente de selección accesible con teclado, estados y lector de pantalla. Evaluar antes de incorporar dependencias con condiciones copyleft. [Savora](https://github.com/RAJ-SUHANDANI/Savora) · [OpenPax](https://github.com/omi0/openpax) · [OpenSeats](https://github.com/mataai/Seated) |
 
-### Primer piloto y aceptación
+### Orden de implementación
 
-1. **Revisión visual:** una sala y una terraza, con mesas seleccionables, disponibilidad indicada como simulada, plano 2D, lista y vista 3D opcional con los mismos IDs. El flujo debe funcionar aunque Visita esté apagada. Validar en móvil y escritorio.
-2. **Prueba real aislada:** vincular dos mesas del plano a IDs de OpenResto y probar desde dos teléfonos que una mesa y franja solo se confirman una vez. Verificar caducidad de la retención, reintento de confirmación, cancelación y separación entre dos restaurantes. Anotar qué pasa con las retenciones pendientes si se reinicia el servicio.
-3. **Entrega:** rama independiente y PR en borrador. Documentar qué se comprobó en código y qué se probó en ejecución. Incorporar el piloto a la Preview conjunta tras las pruebas. [Preview de Motores](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
+1. **Plano y flujo visual.** Preparar una sala y una terraza con un único conjunto de zonas, mesas y geometría. Crear un adaptador simulado con una tabla libre, otra ocupada y otra fuera de capacidad. El cliente elige fecha, hora y comensales, selecciona una mesa en el plano 2D o en la lista y puede abrir la vista 3D de esa mesa. El 3D comparte selección y datos con el 2D, se activa a demanda y admite una foto propia por mesa si el restaurante la tiene. El plano 2D y la lista siguen operativos cuando el 3D se desactiva o falla.
+2. **Integración en Studio.** Alta como módulo opcional, con configuración por restaurante en el Project Model v5. Guardar zonas, mesas, capacidad, coordenadas, referencias de medios e IDs del proveedor. Comprobar que se conserva al recargar o reabrir el proyecto. El CTA «Reservar» abre el módulo cuando está activo. Mantener el destino de reserva configurado por el restaurante cuando el módulo está apagado.
+3. **Prueba real aislada con OpenResto.** Usar una única instancia de pruebas y habilitar la elección de mesa. Vincular al menos dos mesas del plano a IDs de OpenResto. El servidor consulta disponibilidad, retiene y confirma. Usar estados diferenciados para mesa seleccionada, retención vigente, solicitud pendiente, reserva confirmada y retención caducada. Mostrar «Reservar esta mesa» solo cuando el proveedor pueda confirmar la mesa exacta. Para el flujo gestionado por el personal, usar «Solicitar esta mesa». Mantener las credenciales del proveedor en el servidor.
+4. **Entrega.** Desarrollar en rama aislada y abrir PR en borrador. Dejar vídeo o capturas de escritorio y móvil, la relación de piezas reutilizadas y los resultados de pruebas separados por demo simulada y servicio real. Tras las comprobaciones, incorporar el corte a la Preview conjunta de Motores para validación visual. [Preview de Motores](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
+
+### Criterios de aceptación
+
+- El módulo se abre y funciona con Visita inmersiva desactivada. La disponibilidad simulada se identifica en pantalla y se puede completar la selección en móvil y por teclado desde la lista o el plano.
+- Plano, lista y vista 3D señalan la misma mesa. Cambiar de fecha, hora o número de comensales actualiza disponibilidad y vuelve a validar la selección.
+- Dos dispositivos que intentan confirmar la misma mesa y franja obtienen una sola confirmación. Probar también vencimiento de la retención, reintento sin reserva duplicada, cancelación que libera la mesa, separación entre restaurantes y comportamiento de las retenciones al reiniciar el servicio.
+- Studio conserva la configuración y las asociaciones de cada restaurante tras reabrir el proyecto. La confirmación real es requisito para pasar de piloto a uso operativo.
