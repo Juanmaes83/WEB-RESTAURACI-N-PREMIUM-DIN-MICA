@@ -10,13 +10,14 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Trece PR en borrador de esta línea (#64 a #76), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 37.
-  - Además: el arreglo de «Módulos» (#68) y este documento (#70).
+- Quince PR en borrador de esta línea (#64 a #78), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 38.
+  - Además: el arreglo de «Módulos» (#68), este documento (#70) y las pruebas con red y con recursos locales (#77).
 - Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
+- Tras unir el Muro (Class 38) en la rama de revisión se han vuelto a pasar, en serie y en los dos modos, el Muro, Pedido, Lupa, Módulos, la ficha compartida, la Preview real del Studio y el Project State (sección 7.1).
 - 17 vídeos de referencia archivados en GitHub con su análisis.
 - Un documento de Google con cuatro prompts y su código, auditado.
-- Siguiente pieza: **Muro de la carta** (sección 4.7).
+- Siguiente pieza: **Medidor** (sección 4.8).
 
 ### 1.1 Hecho
 
@@ -34,6 +35,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #74 | Class 35 · Arma tu plato y Caja mixta (menú: cada plato elegido vuela a su sitio en la bandeja, ficha lateral y el menú entero al Pedido; caja: N huecos que se llenan, al azar, vaciar, se pide llena) | vídeos 100137 Fitting Room y 234831 sprig | 55/55 | Borrador |
 | #75 | Class 36 · Bodega (la carta de vinos como estantería en la pared: al sacar una botella, su etiqueta se despliega en la pared y la copa se llena; ficha con copa / botella y «Marida con»; la interfaz se puede montar sobre una foto del propio local) | prompt Record Wall | 67/67 | Borrador |
 | #76 | Class 37 · Lupa (una lupa con aro grabado recorre la foto del plato y amplía la foto real; la lista de al lado marca lo que hay bajo la lente; ratón, dedo, teclado; foto en alta perezosa) | vídeo 090142 Strayfoot | 58/58 | Borrador |
+| #77 | Pruebas reproducibles: la misma suite con red real y con GSAP de npm y fotos locales | (encargo del usuario) | remote-resources 9/9 · class21 49/49 · studio-real-preview, en los dos modos | Borrador |
+| #78 | Class 38 · Muro de la carta (la carta entera en un muro que se arrastra por filas y columnas y da la vuelta; al pasar, segunda vista y etiqueta con nombre y precio; el clic abre la ficha y desde ella el Pedido) | prompt street-drop | 53/53 en su rama · 54/54 en revisión (con Pedido), en los dos modos | Borrador |
 
 Cada PR lleva:
 
@@ -211,7 +214,17 @@ Una lente que el visitante pasea sobre la foto del plato y que amplía la textur
 - **Referencia:** vídeo 090142 Strayfoot («Look closer»).
 - El despiece por capas ya está en Class 26.
 
-### 4.7 Muro de la carta — Class 38
+### 4.7 Muro de la carta — Class 38 · **HECHO**, PR #78 (rama `feature/muro-carta`)
+
+> Hecho el 10/12/2026: 53/53 en su rama y 54/54 en la rama de revisión (donde se suma el Pedido), con red y con recursos locales. Vídeos en `tests/video/menu-wall-*.mp4`. Detalle en `docs/CLASS-38-MENU-WALL.md`.
+> - **Muro:** rejilla en toro con una copia en el borde; muelle al sujetar y al asentarse, lanzamiento que aterriza en un plato entero, orden inicial sin vecinos repetidos (tampoco en las costuras).
+> - **Hover:** segunda vista diferida y etiqueta blanca con nombre y precio, girada en la última columna. En el móvil no hay etiqueta: el toque abre la ficha.
+> - **Ficha y Pedido:** el clic abre la ficha compartida; en la rama de revisión, «Añadir al pedido» desde esa ficha mete ESE plato en la bolsa.
+> - **LÚMINA:** sus seis platos, recortados de sus propias fotos para quitar el halo gris (script reproducible). **MAREA:** seis platos con precios y textos de demostración y segundas vistas a tres cuartos generadas (3 créditos, procedencia en `assets/menu-wall/marea/PROVENANCE.json`).
+> **Pendiente:**
+> - fotos reales del cliente (vista cenital recortada y segunda vista por plato) para sustituir las de MAREA;
+> - los textos del Muro (titular, avisos) no tienen versión en inglés; los nombres de los platos sí;
+> - señalado, no corregido: MAREA-ORDER, CONVEYOR y CLASS06 enseñan fotos de LÚMINA con otros nombres («Arroz seco de sepia» enseña la lubina), y en MAREA-SYNCED-CATALOG los textos de `i18n` son de otros platos (claves `dish-0N` frente a platos `m-0N`).
 
 Todos los platos en un muro infinito que se arrastra por filas y columnas. Al pasar el cursor por un plato, cambia su foto y sale una etiqueta. Al hacer clic, se abre la ficha compartida (Class 21) y se puede añadir a Pedido.
 
@@ -296,12 +309,14 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/arma-tu-plato` | #74 | Class 35 |
 | `feature/bodega` | #75 | Class 36 |
 | `feature/lupa` | #76 | Class 37 |
+| `test/recursos-locales` | #77 | pruebas con red y con recursos locales |
+| `feature/muro-carta` | #78 | Class 38 |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.7 Muro de la carta (Class 38). Después van 4.8 Medidor, 4.9 Luz rasante, 4.10 Reservas, 4.11 Del obrador a la caja y 4.12 Visita inmersiva, según la sección 4.
+**Siguiente pieza:** 4.8 Medidor (Class 39). Después van 4.9 Luz rasante, 4.10 Reservas, 4.11 Del obrador a la caja y 4.12 Visita inmersiva, según la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -343,8 +358,9 @@ Más dos ramas sin PR:
   - **Resultados en el commit `e67ca7a` (con la Lupa):** class33 40/40 en 3 pasadas, y class33 + class37 en paralelo 3 de 3. Módulos 43/43.
   - **Tiempos de espera pendientes de diagnóstico:** con tres pruebas a la vez en cuatro núcleos, Rayos X agotó el tiempo en 1 de 2 pasadas y Lupa en 2 de 2. La carga es una hipótesis. Las pasadas locales de referencia se hicieron en serie o con dos suites en paralelo.
   - **Evidencia independiente de GitHub Actions:** Lupa pasó 58/58 en su PR y Rayos X pasó 40/40 en el evento de PR de `df6fa1d`. En el evento `push` de ese mismo commit, Rayos X agotó 20 s durante el arranque en `ready()`. Módulos también agota el tiempo como paso no bloqueante en las ramas individuales. El 43/43 corresponde a la pasada local reportada en la rama conjunta. [CI Lupa](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48610451098) · [CI Rayos X PR](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48613330190) · [CI Rayos X push](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48613318000)
-- **Entorno de las pruebas del 10/12/2026 (tarde):** el contenedor no llegaba a `cdn.jsdelivr.net` (GSAP) ni a `cloudfront` (fotos de los platos). Las pruebas se ejecutaron sirviendo en local GSAP 3.13.0 (de npm) y fotos del repo, con un sustituto fuera del repositorio. Detalle en `docs/CLASS-36-CELLAR.md`, sección 7.
-- **Preview comprobada el 10/12/2026:** Vercel sirve `b9ff3ea` en la URL de rama. Respecto a `e67ca7a`, solo cambia este documento. Los archivos públicos de Lupa están disponibles. [Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
+- **Entorno de las pruebas del 10/12/2026 (tarde):** el contenedor no llegaba a `cdn.jsdelivr.net` (GSAP) ni a `cloudfront` (fotos de los platos). Las pruebas se ejecutaron sirviendo en local GSAP 3.13.0 (de npm) y fotos del repo, con un sustituto fuera del repositorio. Detalle en `docs/CLASS-36-CELLAR.md`, sección 7. **Desde la noche del 10/12/2026 el contenedor sí llega a los dos**, y las pruebas se pasan de las dos formas (sección 7.1).
+- **Preview comprobada el 10/12/2026 (noche), con el Muro:** el despliegue `dpl_AdpXw6PYu2aneH4ssNVKQAQ7aftg` está READY con `f1c52a9` y es el que sirve la URL de rama. Comprobados con el conector de Vercel, todos con HTTP 200: `class38-menu-wall-model.js`, `-engine.js`, `-studio.js`, `styles-v38.css`, `class4-runtime-guard.js` (con `loadMenuWall`) y `assets/menu-wall/marea/tartar-atun-tres-cuartos.webp`. En los seis, el etag es el md5 del archivo en `f1c52a9`. El contenedor de Claude Code no llega a `vercel.app` directamente.
+- **Comprobación anterior (10/12/2026):** Vercel servía `b9ff3ea` en la URL de rama. Respecto a `e67ca7a`, solo cambia este documento. Los archivos públicos de Lupa están disponibles. [Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 - **Destino de entrega:** `review/motores-27-30`. La rama `review/catalogo-motores` queda como referencia del corte anterior (commit `98ac7d2`, hasta Bodega).
 - `EJEMPLO RESTAURANTES PREMIUM.mp4` ya se recibió como adjunto y se auditó para el encargo de la sección 8. Siguen pendientes de incorporar a este archivo de referencias `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
 - Fallo conocido en `main`: `tests/class14-scroll-traveler-e2e.mjs` (anterior a esta tanda).
@@ -363,6 +379,39 @@ Más dos ramas sin PR:
 1. **Prueba directa desde Claude.** Si usa Claude Code Cloud, editar el entorno de este proyecto. En **Network access → Limited → Allowed domains** añadir `cdn.jsdelivr.net` y `d8j0ntlcm91z4.cloudfront.net`, uno por línea. Mantener habilitado el acceso a gestores de paquetes si necesita npm. Aplicar las reglas de la organización en entornos compartidos. Probar desde la sesión de Claude las URLs exactas del HTML y del preset. Registrar estado HTTP, tipo de contenido y si Chromium carga los scripts y decodifica las imágenes. [Configuración oficial](https://code.claude.com/docs/en/cloud-environments#allow-specific-domains)
 2. **Prueba reproducible con recursos locales.** Si el CDN sigue indisponible, usar GSAP 3.13.0 y sus plugins desde npm y fotos propias locales, con rutas controladas por el runner de pruebas. Para MAREA ya existen tres WebP optimizados que pueden servir como base de fixtures. Conservar proporciones y encuadres en comprobaciones de píxeles. Limitar esta sustitución a pruebas y documentar cuáles la usaron. [Imágenes WebP del piloto MAREA](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/feature/lumina-marea-depth-pilot/labs/restaurant-motion-pilot/media)
 3. **Prueba de integración.** En CI o en la Preview conjunta, comprobar además que los recursos reales llegan y que el recorrido se ejecuta con el GSAP y las fotos de la página. Un GET con HTTP 200 prueba la entrega del recurso. La validación funcional requiere completar la interacción en Chromium y registrar el commit probado.
+
+**Resultado en el contenedor de Claude Code (10/12/2026, noche).** El contenedor ya llega a `cdn.jsdelivr.net` y a `d8j0ntlcm91z4.cloudfront.net`, así que la misma suite se pasa de dos formas, una prueba detrás de otra (en paralelo y con carga, class33 y class37 agotan su tiempo). Playwright 1.63.0 con el Chromium del contenedor; la CI usa 1.55.0.
+
+```bash
+# con red real
+node tests/remote-resources-e2e.mjs
+# con recursos locales: GSAP 3.13.0 de npm, fotos de tests/fixtures/remote-media, fuentes vacías
+node --import ./tests/support/local-resources.mjs tests/remote-resources-e2e.mjs
+```
+
+En `test/recursos-locales@7ba32df` (PR #77):
+
+| Prueba | Con red | Con recursos locales |
+|---|---|---|
+| `tests/remote-resources-e2e.mjs` | 9/9 | 9/9 (GSAP 4 · fotos 9 · fuentes 1 · sin fixture 0) |
+| `tests/class21-unified-product-detail-e2e.mjs` | 49/49 `PRODUCT_DETAIL_PASS` | 49/49 (GSAP 25 · fotos 54 · fuentes 8 · sin fixture 0) |
+| `tests/studio-real-preview-e2e.mjs` | `STUDIO_REAL_PREVIEW_PASS` | pasa (GSAP 8 · fotos 200 · fuentes 2 · sin fixture 0) |
+
+CI en verde sobre el mismo commit: [Recursos remotos (red y local)](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48623470706).
+
+En la rama de revisión, tras unir el Muro (`f1c52a9`; las regresiones, en `77f2dbb`, que solo se diferencia en la prueba, el preset y la documentación del Muro):
+
+| Prueba | Con red | Con recursos locales |
+|---|---|---|
+| `tests/class38-menu-wall-e2e.mjs` | 54/54 | 54/54 (GSAP 32 · fotos 186 · fuentes 8 · sin fixture 0) |
+| `tests/class32-order-e2e.mjs` | 50/50 | 50/50 |
+| `tests/class37-loupe-e2e.mjs` | 58/58 | — |
+| `tests/class20-modules-studio-integration-e2e.mjs` | pasa | pasa |
+| `tests/class21-unified-product-detail-e2e.mjs` | `PRODUCT_DETAIL_PASS` | pasa |
+| `tests/studio-real-preview-e2e.mjs` | `STUDIO_REAL_PREVIEW_PASS` | pasa |
+| `tests/project-model.mjs` | pasa | — |
+
+El contador «sin fixture 0» dice que ninguna foto pedida a cloudfront se quedó sin su copia local: si una prueba pidiera una foto nueva, el modo local lo enseña ahí.
 
 ---
 
