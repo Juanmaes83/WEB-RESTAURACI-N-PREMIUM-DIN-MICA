@@ -815,3 +815,37 @@ window.RestaurantDefaults.modules.cellar={
   "bottle": {"height": 210},
   "sound": {"enabled": false}
 };
+
+/* CLASS 37 — LUPA · LÚMINA (apagado por defecto). Tres platos de la carta, con su foto
+   recortada (850 px de ancho: la lupa no pasa del aumento que esa foto permite) y lo que lleva cada
+   uno, colocado sobre la foto. Los elementos salen de los ingredientes de la carta; la
+   posición de cada uno sobre la foto es una propuesta que el restaurante revisa en el
+   Studio. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.loupe={
+  "enabled": false,
+  "eyebrow": "Míralo de cerca",
+  "title": "Lo que sólo se ve de cerca",
+  "lead": "Pasea la lupa por el plato: la lista te dice qué estás mirando.",
+  "lens": {"zoom": 2.4, "size": 0.34, "rim": "#c9a55c"},
+  "items": [
+    {"id": "gamba-roja", "dishId": "dish-01", "image": "assets/depth-carousel/dish-01-food.webp", "zones": [
+      {"id": "gamba", "label": "Gamba roja", "text": "De la lonja de Santa Pola, a la brasa de leña de olivo: treinta y ocho segundos.", "tags": ["Lonja de Santa Pola", "Brasa de olivo"], "x": 0.64, "y": 0.52, "r": 0.12},
+      {"id": "almendra", "label": "Almendra ahumada", "text": "La almendra ahumada, junto a la gamba.", "tags": ["Ahumada"], "x": 0.76, "y": 0.30, "r": 0.08},
+      {"id": "beurre-blanc", "label": "Beurre blanc de cítricos", "text": "Puntos de beurre blanc de cítricos alrededor.", "tags": ["Cítricos"], "x": 0.47, "y": 0.52, "r": 0.05},
+      {"id": "hinojo", "label": "Hinojo marino", "text": "Hinojo marino, fresco, por encima.", "tags": ["Fresco"], "x": 0.83, "y": 0.45, "r": 0.07}
+    ]},
+    {"id": "alcachofa", "dishId": "dish-03", "image": "assets/depth-carousel/dish-03-food.webp", "zones": [
+      {"id": "alcachofa", "label": "Alcachofa", "text": "De la Vega Baja, asada en las brasas y glaseada: las hojas se caramelizan.", "tags": ["Vega Baja", "Brasa", "Glaseada"], "x": 0.64, "y": 0.25, "r": 0.11},
+      {"id": "yema", "label": "Yema ahumada", "text": "La yema, ahumada, entre las alcachofas.", "tags": ["Ahumada"], "x": 0.49, "y": 0.44, "r": 0.06},
+      {"id": "avellana", "label": "Avellana tostada", "text": "Avellana tostada, entera y picada.", "tags": ["Tostada"], "x": 0.24, "y": 0.18, "r": 0.055},
+      {"id": "perejil", "label": "Aceite de perejil", "text": "Gotas de aceite de perejil.", "tags": ["Verde"], "x": 0.34, "y": 0.37, "r": 0.045}
+    ]},
+    {"id": "presa", "dishId": "dish-05", "image": "assets/depth-carousel/dish-05-food.webp", "zones": [
+      {"id": "presa", "label": "Presa ibérica", "text": "Sellada a fuego fuerte y reposada junto a las brasas.", "tags": ["Extremadura", "Reposo en brasa"], "x": 0.30, "y": 0.55, "r": 0.12},
+      {"id": "berenjena", "label": "Berenjena asada", "text": "Berenjena asada, debajo de la presa.", "tags": ["Asada"], "x": 0.15, "y": 0.71, "r": 0.06},
+      {"id": "px", "label": "Pedro Ximénez", "text": "Reducción de Pedro Ximénez sobre la carne.", "tags": ["PX"], "x": 0.53, "y": 0.25, "r": 0.05},
+      {"id": "cebolleta", "label": "Cebolleta", "text": "Cebolleta a la brasa, tostada por fuera.", "tags": ["Brasa"], "x": 0.66, "y": 0.80, "r": 0.08}
+    ]}
+  ]
+};
