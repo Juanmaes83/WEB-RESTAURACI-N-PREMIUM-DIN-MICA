@@ -59,6 +59,11 @@ async function boot(page,{enable=true}={}){
 }
 const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.xray==='ready'&&window.RestaurantXray?.state().mounted&&window.RestaurantXray.state().outer,null,{timeout:20000});
 const st=page=>page.evaluate(()=>window.RestaurantXray.state());
+/* `active` cambia al instante, pero la escena (foto, pie, mirada) se pinta cuando la
+   foto nueva ya está decodificada: se espera a que el escenario muestre ESA escena y
+   su pie correcto */
+const shown=(page,id,cap)=>page.waitForFunction(([id,cap])=>window.RestaurantXray?.state().active===id&&
+  document.querySelector('#xray .xr-stage')?.dataset.item===id&&document.querySelector('#xray .xr-caption')?.textContent===cap,[id,cap],{timeout:15000}).catch(()=>{});
 const settle=page=>page.waitForFunction(()=>window.RestaurantXray.state().lens.settled,null,{timeout:5000}).catch(()=>{});
 async function toStage(page){
   await page.evaluate(()=>document.querySelector('#xray .xr-stage').scrollIntoView({block:'center',behavior:'instant'}));
@@ -232,6 +237,7 @@ const menuFirst=(page,n)=>page.evaluate(n=>window.RestaurantStudioConfig.get('di
   if(!await c3.evaluate(d=>d.open))await c3.locator('summary').click();
   await c3.locator(`[data-xr-show="${B}"]`).click();
   await page.waitForFunction(id=>!document.body.classList.contains('studio-open')&&window.RestaurantXray.state().active===id&&window.RestaurantXray.state().lens.r>1,B,{timeout:15000}).catch(()=>{});
+  await shown(page,B,CAP);
   const seen=await page.evaluate(()=>({s:window.RestaurantXray.state(),cap:document.querySelector('#xray .xr-caption').textContent,look:document.querySelector('#xray .xr-inner').dataset.look}));
   await sleep(400);
   await page.screenshot({path:path.join(OUT,'s-02-pagina-desde-el-studio.png')});
@@ -254,7 +260,7 @@ const menuFirst=(page,n)=>page.evaluate(n=>window.RestaurantStudioConfig.get('di
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   await ready(page);
   await page.evaluate(id=>window.RestaurantXray.select(window.RestaurantXray.state().tabs.length&&[...document.querySelectorAll('#xray .xr-tab')].findIndex(b=>b.dataset.xrItem===id)),B);
-  await sleep(300);
+  await shown(page,B,CAP);
   check('recarga · el pie y la mirada siguen ahí',await page.evaluate(c=>document.querySelector('#xray .xr-caption').textContent===c&&document.querySelector('#xray .xr-inner').dataset.look==='calor',CAP));
 
   const lumina=await page.evaluate(()=>JSON.stringify({config:window.RestaurantStudioConfig.snapshot()}));
@@ -262,8 +268,8 @@ const menuFirst=(page,n)=>page.evaluate(n=>window.RestaurantStudioConfig.get('di
   fs.writeFileSync(luminaFile,lumina);
   await page.locator('#import-config').setInputFiles(PRESET);
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('brand.name')==='MAREA',null,{timeout:15000});
-  await ready(page);await sleep(500);
   const mareaFile=JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.xray;
+  await ready(page);await shown(page,mareaFile.items[0].id,mareaFile.items[0].caption);
   const marea=await page.evaluate(()=>({s:window.RestaurantXray.state(),cap:document.querySelector('#xray .xr-caption').textContent}));
   check('MAREA · sus escenas, sus textos y su mirada',marea.s.count===mareaFile.items.length&&marea.s.active===mareaFile.items[0].id&&marea.s.look===mareaFile.look&&marea.s.title===mareaFile.title&&marea.cap===mareaFile.items[0].caption,
     `${marea.s.count} · ${marea.s.active} · ${marea.s.look}`);
