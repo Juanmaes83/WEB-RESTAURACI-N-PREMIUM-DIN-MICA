@@ -2,7 +2,7 @@
 
 **Actualizado:** 10/12/2026  
 **Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
-**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #69 fusionadas, para navegar todo en una sola preview de Vercel.
+**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #73 fusionadas, para navegar todo en una sola preview de Vercel.
 
 Este documento es la lista única de lo hecho y de lo pendiente en la línea «motores nuevos a partir de vídeos y prompts de referencia». Cuando se termine o se apruebe una pieza, se actualiza aquí en la misma PR.
 
@@ -10,10 +10,13 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Seis PR en borrador, ninguna fusionada, nada en Producción.
+- Diez PR en borrador de esta línea (#64 a #73), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 34.
+  - Además: el arreglo de «Módulos» (#68) y este documento (#70).
+- Las ocho pruebas de motor pasan juntas en la rama de revisión.
 - 17 vídeos de referencia archivados en GitHub con su análisis.
 - Un documento de Google con cuatro prompts y su código, auditado.
-- Siguiente pieza: el módulo **Pedido** (sección 4.1), base de todos los motores de venta.
+- Siguiente pieza: **Arma tu plato + Caja mixta** (sección 4.4).
 
 ### 1.1 Hecho
 
@@ -102,8 +105,8 @@ Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). 
 
 | Grabación | Qué se ve | Por qué nos interesa | Cómo lo implementamos | Estado |
 |---|---|---|---|---|
-| **095803** RUFi | Percha circular de 12 prendas que gira; clic → ficha con «Add to cart». | El círculo cerrado y el paso de «mesa» a «ficha» no existen en ningún motor. | 4.3 «Mesa giratoria»: bandeja en tres cuartos; clic → ficha con Pedido. | Pendiente |
-| **095915** saris y mosaico | La tela se despliega al pasar; ficha con extras de pago y bolsa lateral. | Es el patrón de venta: extras con precio y bolsa. | 4.1 Pedido; 5.2 «vídeo al pasar» en la ficha. | Pedido **en curso** |
+| **095803** RUFi | Percha circular de 12 prendas que gira; clic → ficha con «Add to cart». | El círculo cerrado y el paso de «mesa» a «ficha» no existen en ningún motor. | 4.3 «Mesa giratoria»: bandeja en tres cuartos; clic → ficha con Pedido. | **Hecho**, PR #73 |
+| **095915** saris y mosaico | La tela se despliega al pasar; ficha con extras de pago y bolsa lateral. | Es el patrón de venta: extras con precio y bolsa. | 4.1 Pedido; 5.2 «vídeo al pasar» en la ficha. | Pedido **hecho**, PR #71; 5.2 pendiente |
 | **100001** BRRR | Barra con prendas colgadas que se balancean al pasar; etiqueta con precio. | Charcutería (jamones, embutidos) u obrador (panes colgados). | 5.1 «Modo colgado» de la Cinta, sin motor propio. | Pendiente |
 | **100137** Fitting Room | El modelo se viste con la prenda elegida. | El cliente compone su plato y lo ve montado. | 4.4 «Arma tu plato» por capas, con la técnica de Class 26. | Pendiente |
 
@@ -245,6 +248,8 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/cinta` | #69 | Class 31 |
 | `docs/estado-motores-2026-12-10` | #70 | este documento |
 | `feature/pedido` | #71 | Class 32 |
+| `feature/rayos-x` | #72 | Class 33 |
+| `feature/mesa-giratoria` | #73 | Class 34 |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
@@ -276,8 +281,8 @@ Más dos ramas sin PR:
 
 ## 7. Pendientes operativos
 
-- Revisión por Codex de las PR #64 a #69. Ninguna está aprobada todavía.
-- Comprobar que la preview de `review/motores-27-30` sirve ya `class31-conveyor-engine.js`; justo después de subirlo daba 404 mientras se construía.
+- Revisión por Codex de las PR #64 a #73. Ninguna está aprobada todavía.
+- La preview de `review/motores-27-30` (commit `4aefa97`) sirve todos los motores, también Class 33 y 34. Comprobado el 10/12/2026.
 - Tres vídeos nunca recibidos por superar los 32 MiB: `EJEMPLO RESTAURANTES PREMIUM.mp4`, `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
 - Fallo conocido en `main`: `tests/class14-scroll-traveler-e2e.mjs` (anterior a esta tanda).
 - Otros borradores abiertos fuera de esta línea, del 9/12/2026:
