@@ -112,7 +112,12 @@ const expectedGeo=(sec,scene,H)=>{
 async function collisions(page){
   const ids=(await st(page)).bottles.filter(b=>b.shown).map(b=>b.id),bad=[];
   for(const id of ids){
-    await page.evaluate(id=>window.RestaurantCellar.pull(id),id);await settle(page);await sleep(80);
+    await page.evaluate(id=>window.RestaurantCellar.pull(id),id);await settle(page);
+    /* se mide quieto: la copa, el título y la ficha entran con transiciones CSS (hasta 0,8 s) */
+    await page.evaluate(()=>Promise.race([
+      Promise.all(document.querySelector('#cellar').getAnimations({subtree:true})
+        .filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))),
+      new Promise(r=>setTimeout(r,3000))]));
     const r=await page.evaluate(()=>{
       const q=k=>document.querySelector('#cellar '+k),box=e=>{const r=e.getBoundingClientRect();return {x:r.left,y:r.top,r:r.right,b:r.bottom,w:r.width}};
       const out={};
