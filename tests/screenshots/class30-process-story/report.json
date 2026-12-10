@@ -1,0 +1,252 @@
+{
+  "passed": 49,
+  "total": 49,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "escritorio · monta 5 etapas con su raíl y su número",
+      "ok": true,
+      "detail": "5 · 01 · Empieza en el mercado."
+    },
+    {
+      "name": "escritorio · en reposo cada etapa muestra UNA foto, con el protagonista en el punto de encuadre",
+      "ok": true,
+      "detail": "elegir:0.01px marcar:0.00px fundir:0.01px montar:0.00px servir:0.01px"
+    },
+    {
+      "name": "escritorio · el píxel de pantalla en el punto de encuadre es el de la foto en su ancla (01 y 05, luz neutra)",
+      "ok": true,
+      "detail": "139,58,23≈146,64,28 · 219,150,17≈207,140,21"
+    },
+    {
+      "name": "escritorio · a mitad de cada fundido las DOS fotos mantienen el registro",
+      "ok": true,
+      "detail": "elegir>marcar:0.01px marcar>fundir:0.01px fundir>montar:0.01px montar>servir:0.01px"
+    },
+    {
+      "name": "escritorio · la «respiración» escala alrededor del protagonista (sin moverlo)",
+      "ok": true,
+      "detail": "×1.050"
+    },
+    {
+      "name": "escritorio · fundido: la foto que entra, a media opacidad",
+      "ok": true,
+      "detail": "1.00/0.50 1.00/0.50 1.00/0.50 1.00/0.50"
+    },
+    {
+      "name": "escritorio · la etapa activa cambia a mitad del fundido",
+      "ok": true,
+      "detail": "elegir → marcar"
+    },
+    {
+      "name": "escritorio · ida y vuelta: el mismo estado en el mismo punto del scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · la luz viaja al fuego de forma continua (calidez y viñeta suben)",
+      "ok": true,
+      "detail": "0→0.206→0.4125"
+    },
+    {
+      "name": "escritorio · el raíl lleva a la etapa con scroll nativo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · el botón final sólo aparece en la última etapa",
+      "ok": true,
+      "detail": "null · Reservar mesa"
+    },
+    {
+      "name": "escritorio · sin enlace, el botón final abre la reserva del sitio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · scroll nativo: sin listeners que bloqueen",
+      "ok": true,
+      "detail": "scroll(p),change,change,restaurant:config-applied,click,click,click,click,click,click"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · monta 5 etapas con su raíl y su número",
+      "ok": true,
+      "detail": "5 · 01 · Empieza en el mercado."
+    },
+    {
+      "name": "móvil · en reposo cada etapa muestra UNA foto, con el protagonista en el punto de encuadre",
+      "ok": true,
+      "detail": "elegir:0.00px marcar:0.00px fundir:0.00px montar:0.01px servir:0.00px"
+    },
+    {
+      "name": "móvil · el píxel de pantalla en el punto de encuadre es el de la foto en su ancla (01 y 05, luz neutra)",
+      "ok": true,
+      "detail": "140,68,40≈144,72,43 · 217,148,13≈202,135,20"
+    },
+    {
+      "name": "móvil · a mitad de cada fundido las DOS fotos mantienen el registro",
+      "ok": true,
+      "detail": "elegir>marcar:0.01px marcar>fundir:0.01px fundir>montar:0.01px montar>servir:0.01px"
+    },
+    {
+      "name": "móvil · la «respiración» escala alrededor del protagonista (sin moverlo)",
+      "ok": true,
+      "detail": "×1.050"
+    },
+    {
+      "name": "móvil · fundido: la foto que entra, a media opacidad",
+      "ok": true,
+      "detail": "1.00/0.50 1.00/0.50 1.00/0.50 1.00/0.50"
+    },
+    {
+      "name": "móvil · la etapa activa cambia a mitad del fundido",
+      "ok": true,
+      "detail": "elegir → marcar"
+    },
+    {
+      "name": "móvil · ida y vuelta: el mismo estado en el mismo punto del scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · la luz viaja al fuego de forma continua (calidez y viñeta suben)",
+      "ok": true,
+      "detail": "0→0.2058→0.4125"
+    },
+    {
+      "name": "móvil · el raíl lleva a la etapa con scroll nativo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · el botón final sólo aparece en la última etapa",
+      "ok": true,
+      "detail": "null · Reservar mesa"
+    },
+    {
+      "name": "móvil · scroll nativo: sin listeners que bloqueen",
+      "ok": true,
+      "detail": "scroll(p),change,change,restaurant:config-applied,click,click,click,click,click,click"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · nunca hay fundido: siempre una etapa entera",
+      "ok": true,
+      "detail": "0/1 0/1 0/1 0/1 0/1 0/1 1/1"
+    },
+    {
+      "name": "reduced-motion · el registro se mantiene",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagada · no hay sección ni se descarga el motor",
+      "ok": true,
+      "detail": "{\"sec\":0,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último texto",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Prueba 11\"}"
+    },
+    {
+      "name": "con una sola etapa no hay proceso que contar: la sección no se monta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagarla la retira",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagada/tormenta · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Proceso» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · registro: un clic en la miniatura marca el centro del protagonista",
+      "ok": true,
+      "detail": "{\"x\":0.6305,\"y\":0.6304,\"size\":0.395}"
+    },
+    {
+      "name": "Studio → página · la foto subida queda registrada: su protagonista en el punto de encuadre",
+      "ok": true,
+      "detail": "project/process-story/lumina/marcar/photo-mxgs2p9e · 0.01px · 207,140,18≈211,144,20"
+    },
+    {
+      "name": "Studio · sin registro, cada foto cubre el escenario (modo galería)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · el encuadre se mueve desde el Studio y el registro lo sigue",
+      "ok": true,
+      "detail": "720.0px"
+    },
+    {
+      "name": "Studio → Preview real · titular, foto subida y registro en el iframe hijo",
+      "ok": true,
+      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxgs2p9e\",\"x\":0.6305,\"child\":\"child\"}"
+    },
+    {
+      "name": "recarga · titular, foto de la Media Library y registro siguen ahí",
+      "ok": true,
+      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxgs2p9e\",\"x\":0.6305,\"child\":\"\"}"
+    },
+    {
+      "name": "MAREA · sus etapas (leña, reposo, mesa)",
+      "ok": true,
+      "detail": "fuego,reposo,mesa"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA (titular, etapas, foto subida)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · su espacio de medios es otro",
+      "ok": true,
+      "detail": "project/process-story/marea"
+    },
+    {
+      "name": "MAREA · la misma foto en dos etapas: misma colocación, más cálida en el fuego",
+      "ok": true,
+      "detail": "fuego 198,102,13 (15.23) · reposo 190,112,38 (5.00)"
+    },
+    {
+      "name": "MAREA · dos fotos reales distintas, la paellera registrada a mitad del fundido",
+      "ok": true,
+      "detail": "0.01px"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su titular, su foto y su registro",
+      "ok": true,
+      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxgs2p9e\",\"x\":0.6305,\"child\":\"\"}"
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
