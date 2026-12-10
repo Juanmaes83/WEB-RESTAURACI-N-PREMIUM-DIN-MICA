@@ -1,8 +1,8 @@
 {
   "mode": "recursos locales",
-  "commit": "063f0ee",
-  "passed": 52,
-  "total": 52,
+  "commit": "6bb8636",
+  "passed": 53,
+  "total": 53,
   "status": "PASS",
   "checks": [
     {
@@ -218,7 +218,7 @@
     {
       "name": "Studio · segunda vista subida a la Media Library del proyecto y servida al muro",
       "ok": true,
-      "detail": "project/menu-wall/lumina/gamba-roja-hover-mxhz444n · blob:http://127.0.0.…"
+      "detail": "project/menu-wall/lumina/gamba-roja-hover-mxhzhsqm · blob:http://127.0.0.…"
     },
     {
       "name": "Studio → página · «Ver en el muro» cierra el Studio y señala ese plato (foco y etiqueta)",
@@ -254,6 +254,11 @@
       "name": "MAREA · el clic abre la ficha de ese plato de MAREA",
       "ok": true,
       "detail": "{\"open\":\"open\",\"id\":\"m-06\"}"
+    },
+    {
+      "name": "MAREA · la ficha abierta desde el muro trae su historia, elaboración y nota (no secciones vacías)",
+      "ok": true,
+      "detail": "Atún rojo de almadraba tratado con el menor número de gestos"
     },
     {
       "name": "LÚMINA reimportada · conserva su titular, su plato renombrado, sus filas y su segunda vista subida",

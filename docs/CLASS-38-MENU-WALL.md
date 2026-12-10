@@ -90,7 +90,7 @@ No se ha copiado ni código ni imágenes.
 
 - **Cambio sobre el traspaso:** la dirección de arte pedía usar `depth-carousel/dish-0N.webp` tal cual. Esas fotos llevan pegado un halo gris alrededor del plato, que sobre el papel del muro se ve como una mancha. Se han recortado con `scripts/build-menu-wall-lumina-plates.py` (reproducible: da los mismos bytes). La procedencia está en `assets/menu-wall/lumina/PROVENANCE.json`. No se ha generado nada para LÚMINA.
 - **MAREA:** las seis vistas a tres cuartos se generaron con Higgsfield · Nano Banana 3 (3 créditos en total). Prompt, parámetros, referencia, URL y sha256 de cada una están en `assets/menu-wall/marea/PROVENANCE.json`. Son **de demostración**: no son fotos de un restaurante real.
-- **Precios de MAREA:** todos son **de demostración** (lo dice el antetítulo del preset y su bloque `demo`).
+- **Precios y textos de MAREA:** todos son **de demostración**: los precios, y la historia, elaboración y nota de cada plato (lo dicen el antetítulo del preset y su bloque `demo`).
 
 **Aviso previo, no corregido aquí:** los presets MAREA-ORDER, CONVEYOR y CLASS06 reutilizan fotos de LÚMINA con otros nombres. Por ejemplo, «Arroz seco de sepia» enseña la lubina. El Muro de MAREA no usa esas fotos.
 
@@ -110,14 +110,14 @@ node --import ./tests/support/local-resources.mjs tests/class38-menu-wall-e2e.mj
 node tests/record-menu-wall-video.mjs   → tests/video/menu-wall-desktop.mp4 · menu-wall-mobile.mp4 · menu-wall-marea-desktop.mp4
 ```
 
-Lo que prueba (52 comprobaciones):
+Lo que prueba (53 comprobaciones; 54 en la rama de revisión, donde se suma el Pedido):
 - **el modelo:** `normalize`, el orden sin vecinos repetidos, rotar, la copia en el borde, el muelle, el lanzamiento, la velocidad y el lado de la etiqueta;
 - que apagado no carga nada (ni sección, ni motor, ni estilos);
 - **escritorio, con el ratón real:** hover con la segunda vista y la etiqueta en su lado; durante el arrastre no quedan huecos en el borde; fila arrastrada despacio dos platos, columna uno, lanzamiento de dos o más; arrastrar en el otro eje; el clic abre la ficha de ESE plato y no la abre después de arrastrar; flechas e Intro;
 - **el móvil, con el dedo (CDP):** encuadre de unas 3,15 figuras por fila, deslizar en horizontal mueve la fila, en vertical desplaza la página, y el toque abre la ficha;
 - el movimiento reducido, la ráfaga de cambios y el apagado;
 - **el Studio:** la pestaña aparece una vez; titular, nombre de un plato, filas y precio; subir una segunda vista (queda en `project/menu-wall/`); «Ver en el muro»; la Preview real; la recarga tras «Guardado»;
-- **MAREA:** fondo arena, sus seis platos con precio, segunda vista a tres cuartos, ninguna foto de LÚMINA, el clic abre su ficha, el Pedido dentro de la ficha si está cargado, y LÚMINA reimportada intacta.
+- **MAREA:** fondo arena, sus seis platos con precio, segunda vista a tres cuartos, ninguna foto de LÚMINA, el clic abre su ficha **con su historia, elaboración y nota** (con el preset anterior, que no las traía, la prueba falla), el Pedido dentro de la ficha si está cargado, y LÚMINA reimportada intacta.
 
 Las capturas quedan en `tests/screenshots/class38-menu-wall/` y el informe, con el modo y el commit, en `report.json`.
 
@@ -125,13 +125,13 @@ Las capturas quedan en `tests/screenshots/class38-menu-wall/` y el informe, con 
 
 | Prueba | Commit | Con red | Con recursos locales |
 |---|---|---|---|
-| `tests/class38-menu-wall-e2e.mjs` | `063f0ee` | 52/52 `CLASS38_MENU_WALL_PASS` | 52/52 (GSAP 32 · fotos 180 · fuentes 8 · sin fixture 0) |
+| `tests/class38-menu-wall-e2e.mjs` | `6bb8636` | 53/53 `CLASS38_MENU_WALL_PASS` | 53/53 (GSAP 32 · fotos 180 · fuentes 8 · sin fixture 0) |
 | `tests/project-model.mjs` | `ddd7840` | pasa | pasa |
 | `tests/class21-unified-product-detail-e2e.mjs` | `ddd7840` | `PRODUCT_DETAIL_PASS` | pasa (GSAP 25 · fotos 54 · fuentes 8 · sin fixture 0) |
 | `tests/studio-real-preview-e2e.mjs` | `ddd7840` | `STUDIO_REAL_PREVIEW_PASS` | pasa (GSAP 8 · fotos 182 · fuentes 2 · sin fixture 0) |
 | `tests/class20-modules-studio-integration-e2e.mjs` | `ddd7840` | falla en la pestaña «Módulos», igual que en `main` | igual |
 
-Entre `ddd7840` y `063f0ee` solo cambia `tests/class38-menu-wall-e2e.mjs` (la comprobación del Pedido y el encuadre de las capturas), así que las regresiones siguen valiendo.
+Entre `ddd7840` y `6bb8636` solo cambian la prueba del Muro (Pedido, encuadre de las capturas y textos de la ficha) y los textos de `presets/MAREA-MENU-WALL.json`, que las regresiones no cargan; sus resultados siguen valiendo.
 
 `class20` no pasa en `main@388e48a`; aquí se para después, esperando `.studio-nav [data-panel="modules"]`. Lo arregla la PR #68, que ya está en la rama de revisión conjunta.
 
