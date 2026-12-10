@@ -1,0 +1,66 @@
+/* CLASS 31 — CINTA
+   Una mesa vista desde arriba con una cinta que la cruza de lado a lado. Sólo transform
+   y background-position se animan; el resto se fija al medir. */
+.cv-section{
+  position:relative;
+  height:calc((var(--cv-count) - 1) * var(--cv-length) + 100svh);
+  background:var(--cv-table);
+  color:var(--cv-ink);
+}
+.cv-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+/* la mesa: veta de madera y luz cenital, todo con gradientes (sin imagen externa) */
+.cv-sticky::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 45%,rgba(255,236,210,.10),rgba(0,0,0,.45) 75%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px,rgba(0,0,0,.05) 9px 11px,transparent 11px 23px),
+    repeating-linear-gradient(90deg,transparent 0 140px,rgba(0,0,0,.08) 140px 143px,transparent 143px 310px);
+}
+.cv-stage{position:absolute;inset:0}
+.cv-belt{position:absolute;left:0;right:0;overflow:visible}
+.cv-slats{
+  position:absolute;inset:0;background-repeat:repeat-x;
+  box-shadow:inset 0 14px 18px -10px rgba(0,0,0,.45),inset 0 -14px 18px -10px rgba(0,0,0,.45);
+}
+/* raíles de acero, por fuera de la banda */
+.cv-rail{
+  position:absolute;left:0;right:0;height:calc(var(--cv-band) * .085);
+  background:linear-gradient(180deg,#f6f7f8 0%,var(--cv-rail) 38%,#7d8188 72%,#4a4d52 100%);
+  box-shadow:0 6px 14px rgba(0,0,0,.45);
+}
+.cv-rail-top{bottom:100%}
+.cv-rail-bottom{top:100%;transform:scaleY(-1);box-shadow:0 -6px 14px rgba(0,0,0,.45)}
+.cv-plates{position:absolute;inset:0}
+.cv-plate{position:absolute;left:0;top:0;will-change:transform;display:grid;place-items:center}
+.cv-dish{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%,var(--cv-plate) 0 54%,color-mix(in srgb,var(--cv-plate) 82%,#000) 58%,var(--cv-plate) 63%,var(--cv-plate-rim) 92%,color-mix(in srgb,var(--cv-plate-rim) 70%,#000) 100%);
+  box-shadow:0 10px 22px rgba(0,0,0,.42),0 2px 5px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.25);
+}
+.cv-food{
+  position:relative;width:calc(100% * var(--cv-scale,1));height:calc(100% * var(--cv-scale,1));
+  object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));user-select:none;pointer-events:none;
+}
+.cv-head{position:absolute;left:0;right:0;top:0;height:var(--cv-belt-top);display:grid;align-content:center;justify-items:center;text-align:center;padding:72px 6vw 18px;gap:8px}
+.cv-eyebrow{margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.72}
+.cv-title{margin:0;font-size:clamp(30px,4.2vw,64px);line-height:1;font-weight:400}
+.cv-copy{position:absolute;left:0;right:0;top:calc(var(--cv-belt-bottom) + var(--cv-band) * .12);display:grid;justify-items:center;text-align:center;gap:4px;padding:0 8vw}
+.cv-number{margin:0;font-size:11px;letter-spacing:.2em;opacity:.6}
+.cv-name{margin:0;font-size:clamp(22px,2.4vw,34px);font-weight:400;letter-spacing:.02em}
+.cv-desc{margin:0;max-width:52ch;font-size:13px;opacity:.75}
+.cv-price{margin:0;font-size:13px;letter-spacing:.08em}
+.cv-price[hidden],.cv-cta[hidden]{display:none}
+.cv-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.cv-step{width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--cv-ink) 40%,transparent);background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.cv-step:disabled{opacity:.3;cursor:default}
+.cv-step:focus-visible,.cv-cta:focus-visible{outline:2px solid var(--cv-ink);outline-offset:3px}
+.cv-cta{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:var(--cv-ink);color:var(--cv-table);font-size:13px;letter-spacing:.06em;text-decoration:none}
+@media (max-width:819px){
+  .cv-head{padding:64px 6vw 10px}
+  .cv-copy{padding:0 6vw}
+  .cv-desc{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cv-plate{will-change:auto}
+}

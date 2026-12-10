@@ -1,0 +1,237 @@
+{
+  "passed": 46,
+  "total": 46,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "escritorio · monta 6 platos con su ficha",
+      "ok": true,
+      "detail": "6 · 01 / 06 · Gamba roja salvaje"
+    },
+    {
+      "name": "escritorio · en cada plato la cinta se detiene (también un tramo después) con el plato en el centro",
+      "ok": true,
+      "detail": "0:0.00px 1:0.00px 2:0.00px 3:0.00px 4:0.00px 5:0.00px"
+    },
+    {
+      "name": "escritorio · el píxel del centro de la cinta es el del centro de la foto (primero y último)",
+      "ok": true,
+      "detail": "232,184,104≈232,184,104 · 144,93,35≈143,92,36"
+    },
+    {
+      "name": "escritorio · cinta rígida: todos los platos se desplazan lo mismo y a paso constante",
+      "ok": true,
+      "detail": "-427.8px±0.00 -427.8px±0.00 -427.8px±0.00 -427.8px±0.00 -427.8px±0.00"
+    },
+    {
+      "name": "escritorio · las lamas avanzan exactamente con los platos",
+      "ok": true,
+      "detail": "0.01 0.01 0.01 0.01 0.01"
+    },
+    {
+      "name": "escritorio · cinta sin fin: cubre la banda de borde a borde, también en el primer y el último plato",
+      "ok": true,
+      "detail": "0.00:4…2 0.10:5…2 1.00:3…1"
+    },
+    {
+      "name": "escritorio · el plato activo cambia a mitad del avance",
+      "ok": true,
+      "detail": "gamba-roja → atun-naranja"
+    },
+    {
+      "name": "escritorio · ida y vuelta: el mismo estado en el mismo punto del scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · las flechas llevan al plato siguiente y al anterior con scroll nativo",
+      "ok": true,
+      "detail": "alcachofa · atun-naranja"
+    },
+    {
+      "name": "escritorio · en el primer plato no hay «anterior»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · sin enlace, el botón abre la reserva del sitio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · scroll nativo: sin listeners que bloqueen",
+      "ok": true,
+      "detail": "scroll(p),change,change,restaurant:config-applied,click,click,click"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · monta 6 platos con su ficha",
+      "ok": true,
+      "detail": "6 · 01 / 06 · Gamba roja salvaje"
+    },
+    {
+      "name": "móvil · en cada plato la cinta se detiene (también un tramo después) con el plato en el centro",
+      "ok": true,
+      "detail": "0:0.00px 1:0.00px 2:0.00px 3:0.00px 4:0.00px 5:0.00px"
+    },
+    {
+      "name": "móvil · el píxel del centro de la cinta es el del centro de la foto (primero y último)",
+      "ok": true,
+      "detail": "221,171,104≈224,172,110 · 154,104,45≈154,104,45"
+    },
+    {
+      "name": "móvil · cinta rígida: todos los platos se desplazan lo mismo y a paso constante",
+      "ok": true,
+      "detail": "-216.5px±0.00 -216.3px±0.00 -216.3px±0.00 -216.3px±0.00 -216.5px±0.00"
+    },
+    {
+      "name": "móvil · las lamas avanzan exactamente con los platos",
+      "ok": true,
+      "detail": "0.00 0.01 0.00 0.00 0.00"
+    },
+    {
+      "name": "móvil · cinta sin fin: cubre la banda de borde a borde, también en el primer y el último plato",
+      "ok": true,
+      "detail": "0.00:5…1 0.10:5…2 1.00:4…0"
+    },
+    {
+      "name": "móvil · el plato activo cambia a mitad del avance",
+      "ok": true,
+      "detail": "gamba-roja → atun-naranja"
+    },
+    {
+      "name": "móvil · ida y vuelta: el mismo estado en el mismo punto del scroll",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · las flechas llevan al plato siguiente y al anterior con scroll nativo",
+      "ok": true,
+      "detail": "alcachofa · atun-naranja"
+    },
+    {
+      "name": "móvil · en el primer plato no hay «anterior»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · scroll nativo: sin listeners que bloqueen",
+      "ok": true,
+      "detail": "scroll(p),change,change,restaurant:config-applied,click,click,click"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · la cinta salta de plato en plato, nunca a medias",
+      "ok": true,
+      "detail": "0 1 1 2 3 4 5"
+    },
+    {
+      "name": "reduced-motion · el plato activo sigue en el centro",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagada · no hay sección ni se descarga el motor",
+      "ok": true,
+      "detail": "{\"sec\":0,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último texto",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Prueba 11\"}"
+    },
+    {
+      "name": "sin bucle · una sola copia por plato y nada a la izquierda del primero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "con un solo plato no hay cinta: la sección no se monta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagarla la retira",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagada/tormenta · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Cinta» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · nombre, foto a la Media Library, «sin plato» y orden de la cinta",
+      "ok": true,
+      "detail": "project/conveyor/lumina/alcachofa/photo-mxhbw173"
+    },
+    {
+      "name": "Studio → página · «Ver en la cinta» lleva al plato: 2.º puesto, su nombre, su foto subida y sin cerámica",
+      "ok": true,
+      "detail": "{\"active\":\"alcachofa\",\"index\":1,\"name\":\"Alcachofa del Studio\",\"src\":\"blob:http://127.0.0.1:62127/19ff4d3a-8b73-45ad-a8ad-5da7a0e191fe\",\"ready\":true,\"ceramic\":false,\"studio\":false}"
+    },
+    {
+      "name": "Studio → Preview real · orden, nombre, foto y plato en el iframe hijo",
+      "ok": true,
+      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhbw173\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"child\"}"
+    },
+    {
+      "name": "recarga · orden, nombre, foto de la Media Library y plato siguen ahí",
+      "ok": true,
+      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhbw173\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"\"}"
+    },
+    {
+      "name": "MAREA · su carta en la cinta",
+      "ok": true,
+      "detail": "almejas,calamar,pulpo,tartar-atun,pescado"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA (nombre, platos, foto subida)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · su espacio de medios es otro",
+      "ok": true,
+      "detail": "project/conveyor/marea"
+    },
+    {
+      "name": "MAREA · sus platos ya traen su cuenco (sin cerámica) y su mesa es otra",
+      "ok": true,
+      "detail": "false · rgb(11, 20, 22)"
+    },
+    {
+      "name": "MAREA · cinta rígida también con su paso",
+      "ok": true,
+      "detail": "396.9px"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su orden, su nombre, su foto y su plato",
+      "ok": true,
+      "detail": "{\"ids\":\"gamba-roja,alcachofa,atun-naranja,lubina,presa,citricos\",\"name\":\"Alcachofa del Studio\",\"ref\":\"project/conveyor/lumina/alcachofa/photo-mxhbw173\",\"plate\":\"none\",\"shown\":\"Alcachofa del Studio\",\"child\":\"\"}"
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
