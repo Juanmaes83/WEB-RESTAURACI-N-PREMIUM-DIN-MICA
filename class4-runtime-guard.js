@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,surfacePromise=null,surfaceStudioPromise=null,processPromise=null,processStudioPromise=null,conveyorPromise=null,conveyorStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,orderPromise=null,orderStudioPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,surfacePromise=null,surfaceStudioPromise=null,processPromise=null,processStudioPromise=null,conveyorPromise=null,conveyorStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -177,6 +177,7 @@
     if(cfg('modules.surfaceSwap.enabled')===true)loadSurfaceSwap();
     if(cfg('modules.processStory.enabled')===true)loadProcessStory();
     if(cfg('modules.conveyor.enabled')===true)loadConveyor();
+    if(cfg('modules.order.enabled')===true)loadOrder();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -191,6 +192,17 @@
     await loadConveyor();
     await script('class31-conveyor-studio.js','conveyorStudioRuntime');
   })().catch(e=>{conveyorStudioPromise=null;console.error('[progressive] conveyor studio',e)});
+
+  /* CLASS 32 — Pedido. OFF no descarga nada; ON carga modelo + motor (la ficha y la
+     bolsa); el panel de Studio sólo cuando se abre el Studio. */
+  const loadOrder=()=>orderPromise??=(async()=>{
+    style('styles-v32.css','order-styles');
+    await chain(['class32-order-model.js','class32-order-engine.js']);
+  })().catch(e=>{orderPromise=null;root.dataset.order='error';console.error('[progressive] order',e)});
+  const loadOrderStudio=()=>orderStudioPromise??=(async()=>{
+    await loadOrder();
+    await script('class32-order-studio.js','orderStudioRuntime');
+  })().catch(e=>{orderStudioPromise=null;console.error('[progressive] order studio',e)});
 
   const loadMemories=()=>memoriesPromise??=(async()=>{
     if(window.parent!==window)return;
@@ -268,7 +280,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -276,7 +288,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOrder,loadOrderStudio,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});
