@@ -1,0 +1,18 @@
+{
+  "kind": "tin",
+  "width": 880,
+  "height": 960,
+  "pxPerUnit": 376.47058823529414,
+  "elevationDeg": 12,
+  "center": [
+    440.0,
+    480.0
+  ],
+  "centerHeight": 0.495,
+  "radius": 1.0,
+  "band": [
+    0.13,
+    0.8
+  ],
+  "labelAspect": 9.3779
+}

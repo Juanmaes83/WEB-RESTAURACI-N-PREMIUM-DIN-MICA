@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,surfacePromise=null,surfaceStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -174,6 +174,7 @@
     if(cfg('anatomy.enabled')===true)loadAnatomy();
     if(cfg('modules.stagedPlating.enabled')===true)loadStagedPlating();
     if(cfg('modules.syncedCatalog.enabled')===true)loadSyncedCatalog();
+    if(cfg('modules.surfaceSwap.enabled')===true)loadSurfaceSwap();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -211,6 +212,17 @@
     await loadSyncedCatalog();
     await script('class28-synced-catalog-studio.js','syncedCatalogStudioRuntime');
   })().catch(e=>{catalogStudioPromise=null;console.error('[progressive] synced catalog studio',e)});
+  /* CLASS 29 — Cambio de superficie. OFF no descarga nada; ON carga modelo + motor;
+     el panel de Studio sólo cuando se abre el Studio. */
+  const loadSurfaceSwap=()=>surfacePromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v29.css','surface-swap-styles');
+    await chain(['class29-surface-swap-model.js','class29-surface-swap-engine.js']);
+  })().catch(e=>{surfacePromise=null;root.dataset.surfaceSwap='error';console.error('[progressive] surface swap',e)});
+  const loadSurfaceSwapStudio=()=>surfaceStudioPromise??=(async()=>{
+    await loadSurfaceSwap();
+    await script('class29-surface-swap-studio.js','surfaceSwapStudioRuntime');
+  })().catch(e=>{surfaceStudioPromise=null;console.error('[progressive] surface swap studio',e)});
 
   const loadExperienceShell=()=>window.parent===window?script('class22-experience-shell.js','experienceShellRuntime'):Promise.resolve();
 
@@ -231,7 +243,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -239,7 +251,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});
