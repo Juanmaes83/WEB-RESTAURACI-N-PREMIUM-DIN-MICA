@@ -671,3 +671,32 @@ window.RestaurantDefaults.modules.order={
   ],
   "unavailable": []
 };
+
+/* CLASS 33 — RAYOS X · LÚMINA (apagado por defecto). Sin escenas propias toma los
+   primeros platos de la carta y la lente los revela como radiografía; el restaurante
+   puede subir la foto de DENTRO (corte, cocina) con el mismo encuadre en el Studio. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.xray={
+  "enabled": false,
+  "eyebrow": "Mira dentro",
+  "title": "Lo que no se ve también se cocina",
+  "lead": "Pasa la lente por el plato. Cuando tengamos la foto del corte, la verás aquí; mientras, el plato se revela como una radiografía.",
+  "hint": {
+    "pointer": "Pasa el ratón por la foto",
+    "touch": "Toca la foto para mirar dentro"
+  },
+  "labels": {
+    "inside": "Ver dentro",
+    "outside": "Ver fuera",
+    "dish": "Ver la ficha"
+  },
+  "look": "radiografia",
+  "fromMenu": 3,
+  "lens": {
+    "size": 0.34,
+    "edge": 0.22,
+    "ring": "#f3ece2",
+    "follow": 0.2
+  },
+  "items": []
+};
