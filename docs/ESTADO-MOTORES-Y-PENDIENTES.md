@@ -384,3 +384,31 @@ El valor comercial está en enseñar lo que distingue al local: ambiente, barra 
 - **Ampliación.** Incorporar cocina, sala o reservado y las variantes de día/noche mediante el mismo contrato. La cocina debe quedar contemplada en la primera versión del editor mediante sus campos y enlaces, aunque su puesta en escena completa se pruebe después del piloto.
 - **Aceptación visual.** Comparar la foto original y la escena en reposo y durante el movimiento. En escritorio y móvil real validar entrada, salto de zona, anterior/siguiente, salida y reserva. Verificar los dos recorridos con sus propios medios, guardar y reabrir el proyecto, probar el modo estático y comprobar que desactivar el módulo evita descargar sus medios. Medir peso transferido y fluidez frente a la variante estática.
 - **Entrega de Claude Code.** Rama aislada y PR en borrador con inventario de medios, capturas, vídeo breve de escritorio y móvil y resultado de pruebas. Tras los checks, llevar la experiencia a `review/catalogo-motores` para la validación visual de Juanma y registrar commit, marca y pasos de revisión. Mantener `main` y Producción fuera de este corte. [Preview conjunta de Motores](https://restaurant-class20-review-git-2256fc-juanma-espinosas-projects.vercel.app/)
+
+---
+
+## 10. Candidata para Claude Code · Reservas con elección de mesa
+
+**Decisión de producto:** módulo independiente de Reservas. El recorrido 2.5D sigue siendo la Visita inmersiva de la sección 9. Reservas se abre directamente desde «Reservar», aunque Visita esté apagada. La inmersión dentro de Reservas ayuda a decidir dónde sentarse, desde el plano 2D o desde la vista 3D opcional. **Estado:** investigación y propuesta de piloto, pendiente de implementación.
+
+### Recorrido del cliente y configuración de Studio
+
+- **Cliente:** elige fecha, hora y comensales, filtra sala/terraza/reservado y selecciona una mesa en el plano 2D o en la lista accesible. Puede abrir una vista 3D enfocada a esa mesa o ver una foto propia desde o hacia ella. El ID, la disponibilidad y la selección se conservan al cambiar de vista. La vista 3D se carga bajo demanda.
+- **Restaurante:** desde Studio selecciona el plano, define zonas y mesas con nombre, capacidad y coordenadas, vincula cada ID visual a su ID de reservas y elige qué zonas o mesas pueden reservarse. La opción «Solicitar esta mesa» deja la asignación al personal. «Reservar esta mesa» requiere confirmación efectiva de la mesa concreta por el servidor.
+- **Arquitectura:** un solo plano de geometría y un solo origen de disponibilidad por restaurante. Elegir entre el plano propio simplificado y un adaptador de importación, con la eventual exportación de Rubik SOTA Floor Plan como entrada. Separar configuración de Studio, geometría y operación de reservas. El backend controla retenciones, caducidad y confirmación.
+
+### Investigación comprobada
+
+| Proyecto | Evidencia y decisión |
+| --- | --- |
+| **OpenResto (MIT)** | Primera opción para el piloto operativo. `POST /api/holds` admite `tableId` y `sectionId` cuando el establecimiento habilita `GuestsChooseTable`. La reserva puede adoptar el `holdId`. Las retenciones y el bloqueo revisados viven en el proceso, así que el piloto debe usar una sola instancia y registrar cómo se comporta al reiniciar. [API de retención](https://github.com/karanshukla/openresto/blob/e329cfd87c964db5ae1553270714814cab64c200/OpenRestoApi/Controllers/HoldsController.cs) · [Retenciones en memoria](https://github.com/karanshukla/openresto/blob/e329cfd87c964db5ae1553270714814cab64c200/OpenRestoApi.Infrastructure/Holds/HoldService.cs) |
+| **OpenCovers (Apache-2.0)** | Candidato de arquitectura para PostgreSQL y concurrencia. La API de integración permite crear reservas contra mesas identificadas y documenta una exclusión GiST. El formulario público revisado acepta zona, así que el visor de mesa exacta necesitaría un adaptador de servidor. El proyecto se declara pre-alfa. [Contrato público](https://github.com/David-Cabeza/OpenCovers/blob/cf92124e915867950e47e4d454c6ba6ba41a8871/apps/api/src/lib/public-booking.ts) · [Pruebas de mesas explícitas](https://github.com/David-Cabeza/OpenCovers/blob/cf92124e915867950e47e4d454c6ba6ba41a8871/apps/api/test/reservation-tables.test.ts) |
+| **Floorist (MIT)** | Candidato para un editor 2D ligero. Incluye zonas, mesas y acciones asociadas a IDs con formato JSON propio. Comparar primero con exportar un plano reducido desde Rubik. [Floorist](https://github.com/AimTune/floorist) |
+| **OpenPlan3D (MIT)** | Donante de técnicas para la vista 3D y el intercambio 2D/3D. Reutilizar lo ya disponible en Rubik y evaluar piezas concretas sin incorporar el editor completo a la página pública. [OpenPlan3D](https://github.com/laanlabs/openPlan3D) · [Rubik SOTA Floor Plan](https://github.com/Juanmaes83/floorplan-3d) |
+| **Savora, OpenPax y OpenSeats** | Savora (MIT) aporta una migración comprobable contra el solapamiento de reservas en PostgreSQL. OpenPax (AGPL-3.0) aporta operativa de sala y asignación automática. OpenSeats (GPL-3.0) aporta un referente de selección accesible con teclado, estados y lector de pantalla. Evaluar antes de incorporar dependencias con condiciones copyleft. [Savora](https://github.com/RAJ-SUHANDANI/Savora) · [OpenPax](https://github.com/omi0/openpax) · [OpenSeats](https://github.com/mataai/Seated) |
+
+### Primer piloto y aceptación
+
+1. **Revisión visual:** una sala y una terraza, con mesas seleccionables, disponibilidad indicada como simulada, plano 2D, lista y vista 3D opcional con los mismos IDs. El flujo debe funcionar aunque Visita esté apagada. Validar en móvil y escritorio.
+2. **Prueba real aislada:** vincular dos mesas del plano a IDs de OpenResto y probar desde dos teléfonos que una mesa y franja solo se confirman una vez. Verificar caducidad de la retención, reintento de confirmación, cancelación y separación entre dos restaurantes. Anotar qué pasa con las retenciones pendientes si se reinicia el servicio.
+3. **Entrega:** rama independiente y PR en borrador. Documentar qué se comprobó en código y qué se probó en ejecución. Incorporar el piloto a la Preview conjunta tras las pruebas. [Preview de Motores](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
