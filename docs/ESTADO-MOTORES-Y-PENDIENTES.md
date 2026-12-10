@@ -2,7 +2,7 @@
 
 **Actualizado:** 10/12/2026  
 **Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
-**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #75 fusionadas, para navegar todo en una sola preview de Vercel.
+**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #76 fusionadas, para navegar todo en una sola preview de Vercel.
 
 Este documento es la lista única de lo hecho y de lo pendiente en la línea «motores nuevos a partir de vídeos y prompts de referencia». Cuando se termine o se apruebe una pieza, se actualiza aquí en la misma PR.
 
@@ -10,13 +10,13 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Doce PR en borrador de esta línea (#64 a #75), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 36.
+- Trece PR en borrador de esta línea (#64 a #76), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 37.
   - Además: el arreglo de «Módulos» (#68) y este documento (#70).
-- Las diez pruebas de motor (Class 27 a 36) pasan juntas en la rama de revisión, salvo una comprobación de class32 que falla de forma intermitente por una carrera de la propia prueba (ver sección 7).
+- Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
 - 17 vídeos de referencia archivados en GitHub con su análisis.
 - Un documento de Google con cuatro prompts y su código, auditado.
-- Siguiente pieza: **Lupa** (sección 4.6).
+- Siguiente pieza: **Muro de la carta** (sección 4.7).
 
 ### 1.1 Hecho
 
@@ -33,6 +33,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #73 | Class 34 · Mesa giratoria (bandeja que gira con los platos; el de delante pasa a una ficha con datos, raciones y «Añadir al pedido» de Class 32) | vídeo 095803 RUFi | 49/49 | Borrador |
 | #74 | Class 35 · Arma tu plato y Caja mixta (menú: cada plato elegido vuela a su sitio en la bandeja, ficha lateral y el menú entero al Pedido; caja: N huecos que se llenan, al azar, vaciar, se pide llena) | vídeos 100137 Fitting Room y 234831 sprig | 55/55 | Borrador |
 | #75 | Class 36 · Bodega (la carta de vinos como estantería en la pared: al sacar una botella, su etiqueta se despliega en la pared y la copa se llena; ficha con copa / botella y «Marida con»; la interfaz se puede montar sobre una foto del propio local) | prompt Record Wall | 67/67 | Borrador |
+| #76 | Class 37 · Lupa (una lupa con aro grabado recorre la foto del plato y amplía la foto real; la lista de al lado marca lo que hay bajo la lente; ratón, dedo, teclado; foto en alta perezosa) | vídeo 090142 Strayfoot | 58/58 | Borrador |
 
 Cada PR lleva:
 
@@ -99,7 +100,7 @@ Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). 
 | **234135** SHIO, cinta de sushi | Vista cenital de una cinta con platos que pasan; el del centro da su ficha. | Carta que desfila: restauración pura y distinta de todo lo que había. | Class 31, «Cinta»: el scroll mueve la cinta y el plato del centro muestra nombre, descripción y precio. | **Hecho**, PR #69 |
 | **234239** SHIO, taller de luz | Mapa de profundidad del plato para mover la luz y afinar sombras. | La foto del plato reacciona a la luz como si fuera 3D: muy premium sin vídeo. | 4.9 «Luz rasante»: un mapa de normales por foto y una luz que sigue al cursor o al scroll. Es experimental porque necesita ese mapa. | Pendiente (último de la cola) |
 | **234831** sprig | Cada sabor llena la pantalla de color; medidor de calorías; «Add a 12-pack»: una caja de 12 que se llena lata a lata. | Componer un pack (menú degustación, caja de pasteles, raciones para compartir) y verlo llenarse. El medidor sirve para cualquier atributo. | La caja va dentro de 4.4 «Arma tu plato», sobre el módulo Pedido. El medidor es 4.8. El color por sabor ya lo hace Class 25. | Caja **hecha**, PR #74; medidor pendiente (4.8) |
-| **090142** Strayfoot | «Look closer»: una lupa recorre la zapatilla y amplía el material, y la lista marca lo que hay bajo la lente. | Ver de cerca la textura real del plato (costra, miga, glaseado) sin abrir otra foto. | 4.6 «Lupa»: lente que sigue al cursor (en móvil, al dedo) sobre la foto en alta, con la lista de elementos sincronizada. El despiece ya lo hace Class 26. | Pendiente |
+| **090142** Strayfoot | «Look closer»: una lupa recorre la zapatilla y amplía el material, y la lista marca lo que hay bajo la lente. | Ver de cerca la textura real del plato (costra, miga, glaseado) sin abrir otra foto. | 4.6 «Lupa»: lente que sigue al cursor (en móvil, al dedo) sobre la foto en alta, con la lista de elementos sincronizada. El despiece ya lo hace Class 26. | Hecho (#76) |
 | **092812** PALA | Pizzas en un arco con color por pizza, paso a paso de cómo se hace y pedido a domicilio. | Confirma la línea carta + proceso + pedido. | Arco: Class 24 y 11. Paso a paso: Class 27 y 30. El pedido es el módulo 4.1. | Cubierto; aporta al Pedido |
 | **093104** MOLTEN | Medidor semicircular de picante (Scoville) cuya aguja sube al cambiar de salsa; filtro por intensidad; carrito. | Comunicar un atributo (picante, curación, maduración, graduación) de forma visual y filtrar la carta con él. | 4.8 «Medidor»: un dial animado ligado a un campo numérico de cada plato, y filtro por rango. | Pendiente |
 
@@ -191,7 +192,19 @@ La carta de vinos como estantería sobre una foto del local. Al sacar una botell
 - Opcional y apagado por defecto: ambiente sonoro generado en el navegador, sin archivos de audio.
 - **Referencia:** prompt Record Wall.
 
-### 4.6 Lupa — Class 37
+### 4.6 Lupa — Class 37 · **HECHO**, PR #76 (rama `feature/lupa`)
+
+> Hecho el 10/12/2026: 58/58 en la prueba, y vídeos en `tests/video/loupe-*.mp4`. Detalle en `docs/CLASS-37-LOUPE.md`.
+> - **Aumento:** la lente amplía la foto real y nunca más de lo que dan sus píxeles (mínimo ×1,5). Para más aumento, el restaurante sube la misma foto en alta, que solo se descarga cuando la sección se acerca a la pantalla.
+> - **Zonas:** se guardan en fracciones de la foto. En el Studio se crean con «Usar la posición de la lupa».
+> - **Bordes:** al salir de la foto, la lente no tapa la columna de texto.
+> - **Móvil:** deslizar sobre la foto hace scroll y no mueve la lupa.
+> - **LÚMINA:** 3 platos de su carta con sus zonas. **MAREA:** un plato libre, sin ficha enlazada, con su foto en alta.
+> **Pendiente:**
+> - en escritorio, las fotos de LÚMINA (850 px) dan ×1,5 y no el ×2,4 pedido: hace falta la misma foto en alta, de unos 1500 px;
+> - las zonas están colocadas mirando cada foto y hay que revisarlas en el Studio;
+> - los textos de MAREA son de ejemplo;
+> - los textos de la Lupa no tienen versión en inglés.
 
 Una lente que el visitante pasea sobre la foto del plato y que amplía la textura real. La lista de elementos marca lo que hay bajo la lente.
 
@@ -274,12 +287,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/mesa-giratoria` | #73 | Class 34 |
 | `feature/arma-tu-plato` | #74 | Class 35 |
 | `feature/bodega` | #75 | Class 36 |
+| `feature/lupa` | #76 | Class 37 |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.6 Lupa (Class 37), después 4.7 Muro de la carta (Class 38), y el resto según el orden de la sección 4.
+**Siguiente pieza:** 4.7 Muro de la carta (Class 38), después 4.8 Medidor, 4.9 Luz rasante y 4.10 Reservas, según el orden de la sección 4. Las secciones 8 (Del obrador a la caja) y 9 (Visita inmersiva) no tienen todavía número en la cola: falta decidir su sitio.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -305,11 +319,17 @@ Más dos ramas sin PR:
 
 ## 7. Pendientes operativos
 
-- Revisión por Codex de las PR #64 a #75. Ninguna está aprobada todavía.
-- **Carrera en la prueba de Class 32** (`tests/class32-order-e2e.mjs`, comprobación «LÚMINA reimportada · conserva su extra, su plato no disponible y su propia bolsa»). Tras importar, lee `RestaurantOrder.storageKey()` sin esperar a que el Pedido aplique la configuración nueva. Falla de forma intermitente también sin la Bodega: 3 de 7 pasadas en la rama de revisión anterior a `97bf8d9`. Con una espera a que la clave termine en `:lumina` pasa 3 de 3 en la rama de revisión, así que el Pedido funciona bien. Arreglo propuesto, pendiente de aprobación, en `feature/pedido` (#71): esperar a la clave antes de leerla.
-- **Carrera en la prueba de Class 33** («Studio → página · "Ver en la página" lleva a ESA escena»): lee el pie en cuanto la escena se activa, y el pie llega 10–35 ms después. Con la máquina cargada (varias pruebas a la vez) puede fallar; con la máquina libre pasa 3 de 3 en la rama de revisión. Mismo arreglo: esperar al pie.
+- Revisión por Codex de las PR #64 a #76. Ninguna está aprobada todavía.
+- **Carreras de las pruebas de Class 32 y Class 33: corregidas** (10/12/2026). Se usan esperas a condiciones observables en lugar de pausas fijas, y las aserciones no cambian.
+  - **Class 32**, commit `2e69feb` en `feature/pedido` (#71): espera a que la bolsa activa sea la del restaurante importado.
+  - **Class 33**, commit `fc32bfb` en `feature/rayos-x` (#72): espera a que la escena activa muestre su pie.
+  - **Class 33**, commit `df6fa1d`: recarga solo cuando el Studio marca «Guardado». Antes esperaba 1200 ms fijos y el guardado es diferido y asíncrono.
+  - **Resultados en la rama de revisión, commit `021e7a8`:** class32 50/50 en 5 pasadas y en 3 en paralelo. Class33 40/40 en 5 pasadas y en 3 en paralelo. Módulos rc=0 en 3 pasadas.
+  - **Resultados en el commit `e67ca7a` (con la Lupa):** class33 40/40 en 3 pasadas, y class33 + class37 en paralelo 3 de 3. Módulos 43/43.
+  - **Límite observado:** con tres pruebas a la vez en 4 núcleos, se agotan algunos tiempos de espera (15–20 s). Fue 1 de 2 pasadas en class33 y 2 de 2 en class37. Son tiempos de espera agotados por carga, no lecturas adelantadas. Para la verificación se usan como mucho dos pruebas a la vez.
 - **Entorno de las pruebas del 10/12/2026 (tarde):** el contenedor no llegaba a `cdn.jsdelivr.net` (GSAP) ni a `cloudfront` (fotos de los platos). Las pruebas se ejecutaron sirviendo en local GSAP 3.13.0 (de npm) y fotos del repo, con un sustituto fuera del repositorio. Detalle en `docs/CLASS-36-CELLAR.md`, sección 7.
-- La preview de `review/motores-27-30` (commit `97bf8d9`, con la Bodega) sirve todos los motores, de Class 27 a 36: https://restaurant-class20-review-r2bcstykm-juanma-espinosas-projects.vercel.app. Comprobado el 10/12/2026 (sirve `class36-cellar-model.js` con el arreglo del saneado de baldas).
+- La preview de `review/motores-27-30` (commit `e67ca7a`, con la Lupa) sirve todos los motores, de Class 27 a 37: https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/. Comprobado el 10/12/2026: el despliegue está READY y sirve `class37-loupe-model.js` con el margen de borde.
+- **Hay dos ramas de revisión con preview.** `review/motores-27-30` (git-922192) tiene Class 27 a 37 y los arreglos de las pruebas. `review/catalogo-motores` (git-2256fc, commit `98ac7d2`) llega hasta la Bodega y no tiene la Lupa ni esos arreglos. Las secciones 8 y 9 mandan entregar a la segunda, y la sección 10 a la primera. Falta decidir cuál es la canónica.
 - `EJEMPLO RESTAURANTES PREMIUM.mp4` ya se recibió como adjunto y se auditó para el encargo de la sección 8. Siguen pendientes de incorporar a este archivo de referencias `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
 - Fallo conocido en `main`: `tests/class14-scroll-traveler-e2e.mjs` (anterior a esta tanda).
 - Otros borradores abiertos fuera de esta línea, del 9/12/2026:
