@@ -1,0 +1,58 @@
+name: Class 40 Luz rasante
+
+on:
+  pull_request:
+    paths:
+      - 'class40-relight-*.js'
+      - 'styles-v40.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'presets/MAREA-LUZ-RASANTE.json'
+      - 'assets/relight/**'
+      - 'tests/class40-*.mjs'
+      - 'tests/record-relight-video.mjs'
+      - 'tests/support/local-resources.mjs'
+      - '.github/workflows/class40-relight.yml'
+  push:
+    branches:
+      - feature/luz-rasante
+
+jobs:
+  class40:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis y JSON
+        run: |
+          for f in class40-relight-model.js class40-relight-engine.js class40-relight-studio.js class4-runtime-guard.js class4-config.js tests/class40-relight-e2e.mjs tests/record-relight-video.mjs; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-LUZ-RASANTE.json','utf8'));JSON.parse(require('fs').readFileSync('assets/relight/PROVENANCE.json','utf8'))"
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Luz rasante · con red (GSAP de cdn.jsdelivr.net y fotos de cloudfront)
+        run: node tests/class40-relight-e2e.mjs
+      - name: Luz rasante · con recursos locales (GSAP de npm y fotos de tests/fixtures)
+        run: node --import ./tests/support/local-resources.mjs tests/class40-relight-e2e.mjs
+      - name: Regresión · Muro de la carta (la rama sale de feature/muro-carta)
+        run: node tests/class38-menu-wall-e2e.mjs
+      - name: Regresión · Project State, ficha compartida y Preview real del Studio (con red)
+        run: |
+          node tests/project-model.mjs
+          node tests/class21-unified-product-detail-e2e.mjs
+          node tests/studio-real-preview-e2e.mjs
+      - name: Regresión · lo mismo con recursos locales
+        run: |
+          node --import ./tests/support/local-resources.mjs tests/class21-unified-product-detail-e2e.mjs
+          node --import ./tests/support/local-resources.mjs tests/studio-real-preview-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: class40-relight-evidence
+          path: tests/screenshots/class40-relight/
