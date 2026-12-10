@@ -80,11 +80,29 @@
 
   const wrap=(v,n)=>((v%n)+n)%n;
 
-  /* el orden inicial: los platos se repiten para llenar filas × columnas sin que dos
-     vecinos (en fila o en columna) sean el mismo plato, siempre que haya al menos dos */
+  /* el orden inicial: los platos se repiten en el orden de la carta para llenar filas ×
+     columnas sin que dos vecinos sean el mismo plato, tampoco en las costuras por donde
+     una fila o una columna da la vuelta (el muro es un toro). Se prueba primero el plato
+     que toca en orden de lectura y, si choca, el siguiente; si se atasca, se vuelve atrás.
+     Con 3 platos o más siempre hay solución; con 2, sólo si filas y columnas son pares
+     (si no, se queda el orden de lectura, con algún vecino repetido); con 1, todo es el mismo plato. */
   function arrange(n,rows,cols){
-    const shift=cols%n===0?1:0;
-    return Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>n?wrap(r*cols+c+r*shift,n):0));
+    if(n<1)return Array.from({length:rows},()=>Array(cols).fill(0));
+    const shift=cols%n===0?1:0,want=(r,c)=>wrap(r*cols+c+r*shift,n);
+    const g=Array.from({length:rows},()=>Array(cols).fill(-1));
+    const clash=(r,c,v)=>(c>0&&g[r][c-1]===v)||(r>0&&g[r-1][c]===v)||
+      (c===cols-1&&cols>1&&g[r][0]===v)||(r===rows-1&&rows>1&&g[0][c]===v);
+    let budget=20000;
+    const fill=k=>{
+      if(k===rows*cols)return true;
+      if(--budget<0)return false;
+      const r=Math.floor(k/cols),c=k%cols;
+      for(let t=0;t<n;t++){const v=wrap(want(r,c)+t,n);if(clash(r,c,v))continue;g[r][c]=v;if(fill(k+1))return true;g[r][c]=-1}
+      return false;
+    };
+    if(n>=2&&fill(0))return g;
+    /* sin solución (1 o 2 platos con un lado impar): el orden de lectura, tal cual */
+    return Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>want(r,c)));
   }
   /* rotar una fila o columna `k` pasos (positivo: hacia la derecha / hacia abajo) */
   function rotateRow(grid,r,k){

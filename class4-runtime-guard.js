@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,menuWallPromise=null,menuWallStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -172,8 +172,21 @@
     if(cfg('scrollTraveler.enabled')===true)loadTraveler();
     if(cfg('modules.memories.enabled')===true)loadMemories();
     if(cfg('anatomy.enabled')===true)loadAnatomy();
+    if(cfg('modules.menuWall.enabled')===true)loadMenuWall();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
+
+  /* CLASS 38 — Muro de la carta. OFF no descarga nada; ON carga modelo + motor (las
+     segundas vistas, sólo cuando el muro se acerca); el panel de Studio sólo con el Studio. */
+  const loadMenuWall=()=>menuWallPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v38.css','menu-wall-styles');
+    await chain(['class38-menu-wall-model.js','class38-menu-wall-engine.js']);
+  })().catch(e=>{menuWallPromise=null;root.dataset.menuWall='error';console.error('[progressive] menu wall',e)});
+  const loadMenuWallStudio=()=>menuWallStudioPromise??=(async()=>{
+    await loadMenuWall();
+    await script('class38-menu-wall-studio.js','menuWallStudioRuntime');
+  })().catch(e=>{menuWallStudioPromise=null;console.error('[progressive] menu wall studio',e)});
 
   const loadMemories=()=>memoriesPromise??=(async()=>{
     if(window.parent!==window)return;
@@ -206,7 +219,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadMenuWallStudio(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -214,7 +227,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadMenuWall,loadMenuWallStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});

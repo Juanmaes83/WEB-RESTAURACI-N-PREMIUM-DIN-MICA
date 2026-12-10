@@ -247,3 +247,29 @@ window.RestaurantDefaults.productDetail={
     story:true
   }
 };
+
+/* CLASS 38 — MURO DE LA CARTA · LÚMINA (apagado por defecto). Los seis platos de la carta
+   en un muro de 3 filas × 8 columnas. Vista frontal: el plato desde arriba, limpio de la
+   mancha del carrusel (assets/menu-wall/lumina, derivado de assets/depth-carousel/dish-0N);
+   segunda vista al pasar: la comida sin el plato, misma cámara (dish-0N-food). Nombre y
+   precio llegan de la carta; el clic abre la ficha compartida. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.menuWall={
+  "enabled": false,
+  "eyebrow": "La carta entera",
+  "title": "Toda la carta, a la vista",
+  "lead": "Los platos de la casa, uno junto a otro. Recorre el muro y abre la ficha del que te llame.",
+  "hint": {"pointer": "Arrastra una fila o una columna · pasa por un plato", "touch": "Desliza una fila · toca un plato para abrir su ficha"},
+  "labels": {"open": "Abrir la ficha"},
+  "grid": {"rows": 3, "cols": 8},
+  "wall": {"ground": "", "ink": "", "tag": "#fdfdfc"},
+  "showPrice": true,
+  "items": [
+    {"id": "gamba-roja", "dishId": "dish-01", "image": "assets/menu-wall/lumina/dish-01-plato.webp", "hover": "assets/depth-carousel/dish-01-food.webp"},
+    {"id": "atun-rojo", "dishId": "dish-02", "image": "assets/menu-wall/lumina/dish-02-plato.webp", "hover": "assets/depth-carousel/dish-02-food.webp"},
+    {"id": "alcachofa", "dishId": "dish-03", "image": "assets/menu-wall/lumina/dish-03-plato.webp", "hover": "assets/depth-carousel/dish-03-food.webp"},
+    {"id": "lubina", "dishId": "dish-04", "image": "assets/menu-wall/lumina/dish-04-plato.webp", "hover": "assets/depth-carousel/dish-04-food.webp"},
+    {"id": "presa", "dishId": "dish-05", "image": "assets/menu-wall/lumina/dish-05-plato.webp", "hover": "assets/depth-carousel/dish-05-food.webp"},
+    {"id": "miel", "dishId": "dish-06", "image": "assets/menu-wall/lumina/dish-06-plato.webp", "hover": "assets/depth-carousel/dish-06-food.webp"}
+  ]
+};

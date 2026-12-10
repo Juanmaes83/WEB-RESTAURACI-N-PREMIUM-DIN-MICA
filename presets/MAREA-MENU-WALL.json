@@ -1,0 +1,407 @@
+{
+  "id": "marea-menu-wall",
+  "schemaVersion": 6,
+  "demo": {
+    "note": "MAREA es una marca ficticia de demostración. Todos los precios de este preset son de DEMOSTRACIÓN, no confirmados por ningún restaurante. Los de m-01 a m-03 vienen de MAREA-SYNCED-CATALOG; los de m-04 a m-06 se han puesto para esta demo.",
+    "prices": "demo",
+    "media": "Vistas frontales: recortes propios (assets/menu-wall/marea, copiados de synced-catalog y conveyor). Segundas vistas *-tres-cuartos: GENERADAS para la demo, procedencia en assets/menu-wall/marea/PROVENANCE.json."
+  },
+  "config": {
+    "brand": {
+      "name": "MAREA",
+      "logoText": "MAREA",
+      "accent": "#e8d8b7",
+      "ink": "#081113",
+      "paper": "#eee7dc",
+      "fontDisplay": "Italiana",
+      "fontBody": "DM Sans"
+    },
+    "locale": "es",
+    "hero": {
+      "kicker": "Dénia · Cocina de costa",
+      "line1": "MAREA",
+      "line2": "frente al mar.",
+      "body": "Sal, fuego y temporada. Una cocina construida desde la costa hacia la mesa.",
+      "cta": "Entrar en la carta",
+      "stamp": "MAREA · COSTA ·",
+      "scroll": "DESLIZA PARA ENTRAR"
+    },
+    "visit": {
+      "kicker": "Dénia · Mié — Dom",
+      "title": "La mesa mira al mar.",
+      "cta": "Reservar mesa",
+      "addressLabel": "Dirección",
+      "address": "Puerto · Dénia",
+      "serviceLabel": "Servicio",
+      "service": "13:30 — 23:30",
+      "contactLabel": "Contacto",
+      "contact": "hola@marea.demo",
+      "bookingUrl": "#"
+    },
+    "footer": {
+      "left": "MAREA",
+      "center": "Class 38 · Muro de la carta",
+      "right": "Demostración: marca ficticia"
+    },
+    "motion": {
+      "orbitalStyle": "elegant",
+      "text": {
+        "hero": "cinematic",
+        "philosophy": "soft",
+        "origin": "mask",
+        "atmosphere": "editorial",
+        "chef": "soft",
+        "visit": "rise"
+      },
+      "media": {
+        "hero": "slowZoom",
+        "origin": "parallax",
+        "atmosphere": "slowZoom",
+        "chef": "still"
+      }
+    },
+    "i18n": {
+      "es": {
+        "hero": {
+          "kicker": "Dénia · Cocina de costa",
+          "line1": "MAREA",
+          "line2": "frente al mar.",
+          "body": "Sal, fuego y temporada. Una cocina construida desde la costa hacia la mesa.",
+          "cta": "Entrar en la carta",
+          "stamp": "MAREA · COSTA ·",
+          "scroll": "DESLIZA PARA ENTRAR"
+        },
+        "philosophy": {
+          "index": "01 / Filosofía",
+          "title": "Cocinar la costa sin convertirla en postal.",
+          "body1": "MAREA trabaja con la lonja, la huerta y el fuego como un mismo paisaje.",
+          "body2": "El producto llega primero. La técnica sólo ordena lo que ya existe."
+        },
+        "orbital": {
+          "index": "02 / Carta",
+          "kicker": "Arrastra · rueda · desliza · flechas",
+          "title": "La carta de MAREA",
+          "explore": "Descubrir plato"
+        },
+        "origin": {
+          "index": "03 / Territorio",
+          "title": "Cada plato empieza fuera de la cocina.",
+          "body": "Puerto, huerta y temporada deciden el menú antes que nosotros.",
+          "caption": "Dénia · 06:40"
+        },
+        "atmosphere": {
+          "index": "04 / Sala",
+          "title": "Comer con el ritmo del agua.",
+          "caption": "Puerto · Dénia",
+          "body": "Luz natural al mediodía y una sala más lenta al caer la noche.",
+          "cta": "Reserva tu mesa →"
+        },
+        "chef": {
+          "index": "05 / Cocina",
+          "title": "Pocas cosas. Muy precisas.",
+          "quote": "“Si el producto necesita una explicación demasiado larga, hemos llegado tarde.”",
+          "badges": [
+            "Lonja local",
+            "Huerta cercana",
+            "Temporada real"
+          ]
+        },
+        "visit": {
+          "kicker": "Dénia · Mié — Dom",
+          "title": "La mesa mira al mar.",
+          "cta": "Reservar mesa",
+          "addressLabel": "Dirección",
+          "serviceLabel": "Servicio",
+          "contactLabel": "Contacto"
+        },
+        "ui": {
+          "reserve": "Reservar",
+          "story": "La historia",
+          "elaboration": "Elaboración",
+          "ingredients": "Ingredientes",
+          "origin": "Origen",
+          "technique": "Técnica",
+          "pairing": "Maridaje",
+          "chefNote": "Nota del chef",
+          "allergens": "Alérgenos",
+          "close": "Cerrar ficha",
+          "language": "Idioma"
+        },
+        "dishes": {
+          "m-01": {
+            "name": "Almejas a la marinera",
+            "meta": "Dénia · Caldo · Pan"
+          },
+          "m-02": {
+            "name": "Pulpo a la brasa",
+            "meta": "Brasa · Pimentón · Patata"
+          },
+          "m-03": {
+            "name": "Calamar a la romana",
+            "meta": "Fritura · Limón · Alioli"
+          },
+          "m-04": {
+            "name": "Pescado de lonja a la plancha",
+            "meta": "Lonja · Plancha · Setas"
+          },
+          "m-05": {
+            "name": "Croquetas de la casa",
+            "meta": "Fritura · Bechamel · Limón"
+          },
+          "m-06": {
+            "name": "Tartar de atún",
+            "meta": "Crudo · Aguacate · Pan tostado"
+          }
+        }
+      },
+      "en": {
+        "hero": {
+          "kicker": "Dénia · Coastal dining",
+          "line1": "MAREA",
+          "line2": "by the sea.",
+          "body": "Salt, fire and season. A kitchen built from the coast towards the table.",
+          "cta": "Enter the menu",
+          "stamp": "MAREA · COAST ·",
+          "scroll": "SCROLL TO ENTER"
+        },
+        "philosophy": {
+          "index": "01 / Philosophy",
+          "title": "Cooking the coast without turning it into a postcard.",
+          "body1": "MAREA treats the fish market, the garden and fire as one landscape.",
+          "body2": "Produce comes first. Technique only gives order to what is already there."
+        },
+        "orbital": {
+          "index": "02 / Menu",
+          "kicker": "Drag · wheel · swipe · arrows",
+          "title": "The MAREA menu",
+          "explore": "Explore dish"
+        },
+        "origin": {
+          "index": "03 / Territory",
+          "title": "Every dish begins outside the kitchen.",
+          "body": "Harbour, garden and season decide the menu before we do.",
+          "caption": "Dénia · 06:40"
+        },
+        "atmosphere": {
+          "index": "04 / Dining room",
+          "title": "Eat at the rhythm of the water.",
+          "caption": "Harbour · Dénia",
+          "body": "Natural light at lunch and a slower room after sunset.",
+          "cta": "Reserve your table →"
+        },
+        "chef": {
+          "index": "05 / Kitchen",
+          "title": "Few things. Very precise.",
+          "quote": "“If the produce needs a long explanation, we arrived too late.”",
+          "badges": [
+            "Local fish market",
+            "Nearby growers",
+            "True seasonality"
+          ]
+        },
+        "visit": {
+          "kicker": "Dénia · Wed — Sun",
+          "title": "A table facing the sea.",
+          "cta": "Reserve a table",
+          "addressLabel": "Address",
+          "serviceLabel": "Service",
+          "contactLabel": "Contact"
+        },
+        "ui": {
+          "reserve": "Reserve",
+          "story": "The story",
+          "elaboration": "Preparation",
+          "ingredients": "Ingredients",
+          "origin": "Origin",
+          "technique": "Technique",
+          "pairing": "Pairing",
+          "chefNote": "Chef's note",
+          "allergens": "Allergens",
+          "close": "Close dish",
+          "language": "Language"
+        },
+        "dishes": {
+          "m-01": {
+            "name": "Clams a la marinera",
+            "meta": "Dénia · Broth · Bread"
+          },
+          "m-02": {
+            "name": "Chargrilled octopus",
+            "meta": "Embers · Paprika · Potato"
+          },
+          "m-03": {
+            "name": "Fried squid",
+            "meta": "Fried · Lemon · Aioli"
+          },
+          "m-04": {
+            "name": "Market fish a la plancha",
+            "meta": "Market · Griddle · Mushrooms"
+          },
+          "m-05": {
+            "name": "House croquettes",
+            "meta": "Fried · Béchamel · Lemon"
+          },
+          "m-06": {
+            "name": "Tuna tartare",
+            "meta": "Raw · Avocado · Toast"
+          }
+        }
+      }
+    },
+    "dishes": [
+      {
+        "id": "m-01",
+        "name": "Almejas a la marinera",
+        "meta": "Dénia · Caldo · Pan",
+        "short": "Almeja fina, sofrito suave y pan para mojar.",
+        "price": "€22",
+        "image": "assets/menu-wall/marea/almejas.webp",
+        "ingredients": "Almeja · ajo · perejil · vino blanco",
+        "origin": "Lonja de Dénia",
+        "technique": "Abiertas al momento",
+        "pairing": "Blanco salino",
+        "note": "El caldo es la mitad del plato.",
+        "allergens": "Moluscos",
+        "enabled": true
+      },
+      {
+        "id": "m-02",
+        "name": "Pulpo a la brasa",
+        "meta": "Brasa · Pimentón · Patata",
+        "short": "Pulpo cocido y marcado en brasa de encina.",
+        "price": "€26",
+        "image": "assets/menu-wall/marea/pulpo.webp",
+        "ingredients": "Pulpo · patata · pimentón de la Vera · aceite",
+        "origin": "Costa de Jávea",
+        "technique": "Cocido y brasa",
+        "pairing": "Tinto ligero",
+        "note": "La brasa decide el punto.",
+        "allergens": "Moluscos",
+        "enabled": true
+      },
+      {
+        "id": "m-03",
+        "name": "Calamar a la romana",
+        "meta": "Fritura · Limón · Alioli",
+        "short": "Calamar de potera en tempura fina.",
+        "price": "€19",
+        "image": "assets/menu-wall/marea/calamar.webp",
+        "ingredients": "Calamar · harina · limón · alioli",
+        "origin": "Lonja de Dénia",
+        "technique": "Fritura corta",
+        "pairing": "Cerveza de la casa",
+        "note": "Para compartir.",
+        "allergens": "Moluscos · gluten · huevo",
+        "enabled": true
+      },
+      {
+        "id": "m-04",
+        "name": "Pescado de lonja a la plancha",
+        "meta": "Lonja · Plancha · Setas",
+        "short": "El pescado del día, con la piel tostada, setas y su salsa.",
+        "price": "€29",
+        "image": "assets/menu-wall/marea/pescado.webp",
+        "ingredients": "Pescado del día · setas · mantequilla tostada · hierbas",
+        "origin": "Lonja de Dénia",
+        "technique": "Plancha, por la piel",
+        "pairing": "Blanco con crianza",
+        "note": "Cambia cada mañana con la lonja.",
+        "allergens": "Pescado · lácteos",
+        "enabled": true
+      },
+      {
+        "id": "m-05",
+        "name": "Croquetas de la casa",
+        "meta": "Fritura · Bechamel · Limón",
+        "short": "Croquetas de bechamel fina, crujientes por fuera.",
+        "price": "€12",
+        "image": "assets/menu-wall/marea/croquetas.webp",
+        "ingredients": "Leche · harina · mantequilla · jamón",
+        "origin": "Cocina de MAREA",
+        "technique": "Fritura corta",
+        "pairing": "Cerveza de la casa",
+        "note": "Para abrir la mesa.",
+        "allergens": "Gluten · lácteos · huevo",
+        "enabled": true
+      },
+      {
+        "id": "m-06",
+        "name": "Tartar de atún",
+        "meta": "Crudo · Aguacate · Pan tostado",
+        "short": "Atún rojo cortado a cuchillo, aguacate y encurtidos.",
+        "price": "€24",
+        "image": "assets/menu-wall/marea/tartar-atun.webp",
+        "ingredients": "Atún rojo · aguacate · cebolla encurtida · sésamo",
+        "origin": "Almadraba del Mediterráneo",
+        "technique": "Cortado a cuchillo",
+        "pairing": "Rosado seco",
+        "note": "Frío y al momento.",
+        "allergens": "Pescado · sésamo · gluten",
+        "enabled": true
+      }
+    ],
+    "modules": {
+      "menuWall": {
+        "enabled": true,
+        "eyebrow": "Lonja de Dénia · precios de demostración",
+        "title": "La carta, de un vistazo",
+        "lead": "Seis platos de costa en un muro que no se acaba. Recórrelo y abre la ficha del que te apetezca.",
+        "hint": {
+          "pointer": "Arrastra una fila o una columna · pasa por un plato para verlo de lado",
+          "touch": "Desliza una fila · toca un plato para abrir su ficha"
+        },
+        "labels": {
+          "open": "Abrir la ficha"
+        },
+        "grid": {
+          "rows": 3,
+          "cols": 8
+        },
+        "wall": {
+          "ground": "#e6dac6",
+          "ink": "#14211f",
+          "tag": "#fdfdfc"
+        },
+        "showPrice": true,
+        "items": [
+          {
+            "id": "almejas",
+            "dishId": "m-01",
+            "image": "assets/menu-wall/marea/almejas.webp",
+            "hover": "assets/menu-wall/marea/almejas-tres-cuartos.webp"
+          },
+          {
+            "id": "pulpo",
+            "dishId": "m-02",
+            "image": "assets/menu-wall/marea/pulpo.webp",
+            "hover": "assets/menu-wall/marea/pulpo-tres-cuartos.webp"
+          },
+          {
+            "id": "calamar",
+            "dishId": "m-03",
+            "image": "assets/menu-wall/marea/calamar.webp",
+            "hover": "assets/menu-wall/marea/calamar-tres-cuartos.webp"
+          },
+          {
+            "id": "pescado",
+            "dishId": "m-04",
+            "image": "assets/menu-wall/marea/pescado.webp",
+            "hover": "assets/menu-wall/marea/pescado-tres-cuartos.webp"
+          },
+          {
+            "id": "croquetas",
+            "dishId": "m-05",
+            "image": "assets/menu-wall/marea/croquetas.webp",
+            "hover": "assets/menu-wall/marea/croquetas-tres-cuartos.webp"
+          },
+          {
+            "id": "tartar-atun",
+            "dishId": "m-06",
+            "image": "assets/menu-wall/marea/tartar-atun.webp",
+            "hover": "assets/menu-wall/marea/tartar-atun-tres-cuartos.webp"
+          }
+        ]
+      }
+    }
+  }
+}
