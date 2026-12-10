@@ -2,7 +2,7 @@
 
 **Actualizado:** 10/12/2026  
 **Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
-**Rama de revisión:** `review/motores-27-30` = `main` + PR #64 a #76 fusionadas, para navegar todo en una sola preview de Vercel.
+**Preview canónica:** rama `review/motores-27-30`. Es el destino de revisión de los motores y módulos de este documento. [Abrir Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 
 Este documento es la lista única de lo hecho y de lo pendiente en la línea «motores nuevos a partir de vídeos y prompts de referencia». Cuando se termine o se apruebe una pieza, se actualiza aquí en la misma PR.
 
@@ -233,6 +233,14 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 **Responsable:** Claude Code. Entra al final de la cola de la sección 4, después de Luz rasante. Empezar por el piloto visual y continuar con la prueba de reservas reales en un entorno aislado. [Especificación y criterios de aceptación](#10-encargo-en-cola-para-claude-code--reservas-con-elecci%C3%B3n-de-mesa)
 
+### 4.11 Experiencia modular «Del obrador a la caja» · **EN COLA**
+
+**Responsable:** Claude Code. Preparar un piloto con una pizza, inventario de medios y conexión con Pedido en modo de prueba. Completar la revisión comercial con fotos propias y precios confirmados. [Encargo y aceptación](#8-encargo-a-claude-code--del-obrador-a-la-caja)
+
+### 4.12 Experiencia «Visita inmersiva por zonas» · **EN COLA**
+
+**Responsable:** Claude Code. Preparar el recorrido, sus controles de Studio y la configuración por restaurante. La validación visual del local depende de disponer de sus fotografías. [Encargo y aceptación](#9-encargo-para-claude-code--visita-inmersiva-al-restaurante)
+
 ---
 
 ## 5. Pendiente: variantes y mejoras de motores existentes
@@ -269,7 +277,7 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 ---
 
-## 8. Cómo retomar (checkpoint del 10/12/2026)
+### 6.1 Cómo retomar (checkpoint del 10/12/2026)
 
 **Ramas y PR, todas en borrador:**
 
@@ -293,7 +301,7 @@ Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.7 Muro de la carta (Class 38), después 4.8 Medidor, 4.9 Luz rasante y 4.10 Reservas, según el orden de la sección 4. Las secciones 8 (Del obrador a la caja) y 9 (Visita inmersiva) no tienen todavía número en la cola: falta decidir su sitio.
+**Siguiente pieza:** 4.7 Muro de la carta (Class 38). Después van 4.8 Medidor, 4.9 Luz rasante, 4.10 Reservas, 4.11 Del obrador a la caja y 4.12 Visita inmersiva, según la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -326,10 +334,11 @@ Más dos ramas sin PR:
   - **Class 33**, commit `df6fa1d`: recarga solo cuando el Studio marca «Guardado». Antes esperaba 1200 ms fijos y el guardado es diferido y asíncrono.
   - **Resultados en la rama de revisión, commit `021e7a8`:** class32 50/50 en 5 pasadas y en 3 en paralelo. Class33 40/40 en 5 pasadas y en 3 en paralelo. Módulos rc=0 en 3 pasadas.
   - **Resultados en el commit `e67ca7a` (con la Lupa):** class33 40/40 en 3 pasadas, y class33 + class37 en paralelo 3 de 3. Módulos 43/43.
-  - **Límite observado:** con tres pruebas a la vez en 4 núcleos, se agotan algunos tiempos de espera (15–20 s). Fue 1 de 2 pasadas en class33 y 2 de 2 en class37. Son tiempos de espera agotados por carga, no lecturas adelantadas. Para la verificación se usan como mucho dos pruebas a la vez.
+  - **Tiempos de espera pendientes de diagnóstico:** con tres pruebas a la vez en cuatro núcleos, Rayos X agotó el tiempo en 1 de 2 pasadas y Lupa en 2 de 2. La carga es una hipótesis. Las pasadas locales de referencia se hicieron en serie o con dos suites en paralelo.
+  - **Evidencia independiente de GitHub Actions:** Lupa pasó 58/58 en su PR y Rayos X pasó 40/40 en el evento de PR de `df6fa1d`. En el evento `push` de ese mismo commit, Rayos X agotó 20 s durante el arranque en `ready()`. Módulos también agota el tiempo como paso no bloqueante en las ramas individuales. El 43/43 corresponde a la pasada local reportada en la rama conjunta. [CI Lupa](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48610451098) · [CI Rayos X PR](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48613330190) · [CI Rayos X push](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48613318000)
 - **Entorno de las pruebas del 10/12/2026 (tarde):** el contenedor no llegaba a `cdn.jsdelivr.net` (GSAP) ni a `cloudfront` (fotos de los platos). Las pruebas se ejecutaron sirviendo en local GSAP 3.13.0 (de npm) y fotos del repo, con un sustituto fuera del repositorio. Detalle en `docs/CLASS-36-CELLAR.md`, sección 7.
-- La preview de `review/motores-27-30` (commit `e67ca7a`, con la Lupa) sirve todos los motores, de Class 27 a 37: https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/. Comprobado el 10/12/2026: el despliegue está READY y sirve `class37-loupe-model.js` con el margen de borde.
-- **Hay dos ramas de revisión con preview.** `review/motores-27-30` (git-922192) tiene Class 27 a 37 y los arreglos de las pruebas. `review/catalogo-motores` (git-2256fc, commit `98ac7d2`) llega hasta la Bodega y no tiene la Lupa ni esos arreglos. Las secciones 8 y 9 mandan entregar a la segunda, y la sección 10 a la primera. Falta decidir cuál es la canónica.
+- **Preview comprobada el 10/12/2026:** Vercel sirve `b9ff3ea` en la URL de rama. Respecto a `e67ca7a`, solo cambia este documento. Los archivos públicos de Lupa están disponibles. [Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
+- **Destino de entrega:** `review/motores-27-30`. La rama `review/catalogo-motores` queda como referencia del corte anterior (commit `98ac7d2`, hasta Bodega).
 - `EJEMPLO RESTAURANTES PREMIUM.mp4` ya se recibió como adjunto y se auditó para el encargo de la sección 8. Siguen pendientes de incorporar a este archivo de referencias `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
 - Fallo conocido en `main`: `tests/class14-scroll-traveler-e2e.mjs` (anterior a esta tanda).
 - Otros borradores abiertos fuera de esta línea, del 9/12/2026:
@@ -344,11 +353,13 @@ Más dos ramas sin PR:
 
 ## 8. Encargo a Claude Code · Del obrador a la caja
 
-**Responsable de implementación:** Claude Code. **Estado:** pendiente de desarrollo. Forma parte de la prioridad operativa de Motores y debe poder revisarse en la misma URL que el resto del catálogo.
+**Responsable de implementación:** Claude Code. **Estado:** en cola como 4.11. Primer corte en la Preview conjunta de Motores.
 
 ### Referencia y decisión
 
 Grabación de PALA de 34,33 s. Entre 0 y 4 s se ve un selector en arco con pizzas enteras y cambios de color por producto. Entre 5 y 10 s, la cámara cenital muestra la preparación sobre una tabla, el paso por el horno y el corte. Entre 10 y 13 s y entre 25 y 30 s, la pizza entra en una caja junto al resumen del pedido. La técnica exacta de la web de referencia no está confirmada. [Vídeo original](https://chatgpt.com/library?file_id=libfile_a89ab38c37008191a20de1016f12bee5&account_id=personal)
+
+**Medios del piloto.** Empezar con los recortes propios, la imagen genérica disponible y una sola pizza de prueba. Usar ilustraciones sencillas o marcadores identificados para tabla, horno y caja si faltan fotos. Si Pedido necesita precio, usar un precio ficticio identificado en un preset aislado de demo. Mantener el requisito de fotos enteras por variedad y precios confirmados para la revisión comercial. Si Claude Code carece de acceso a la grabación, puede arrancar con el desglose de tiempos y pedirnos los fotogramas concretos que necesite.
 
 Desarrollar una **experiencia modular opcional** que conserva la pizza seleccionada desde la carta hasta el pedido. Reutilizar Half Orbit (Class 24), Relato de proceso (Class 30) y Pedido (Class 32). Aprovechar los anclajes y el movimiento de recortes de Class 27 cuando haya capas propias. El componente nuevo es la transición de la tabla a la caja.
 
@@ -363,13 +374,13 @@ Desarrollar una **experiencia modular opcional** que conserva la pizza seleccion
 
 - Desarrollar en rama aislada y abrir PR en borrador. Adjuntar vídeo corto de escritorio y móvil, inventario de medios reutilizados y pruebas ejecutadas. Mantener `main` y Producción fuera de este corte.
 - Comprobar que al cambiar de pizza cambian juntos imagen, ingredientes, relato e ID del artículo que entra en Pedido. Verificar el guardado y la reapertura del proyecto, el uso táctil y por teclado y el movimiento reducido. Comprobar que el módulo apagado no descarga sus medios y que Pizza Slice Orbit y Pedido conservan sus recorridos.
-- Tras pasar las pruebas, incorporar el corte a `review/catalogo-motores` para la validación visual de Juanma y dejar documentados el commit y el recorrido de prueba. [Preview conjunta de Motores](https://restaurant-class20-review-git-2256fc-juanma-espinosas-projects.vercel.app/)
+- Tras pasar las pruebas, incorporar el corte a `review/motores-27-30` para la validación visual de Juanma y dejar documentados el commit y el recorrido de prueba. [Preview conjunta de Motores](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 
 ---
 
 ## 9. Encargo para Claude Code · Visita inmersiva al restaurante
 
-**Responsable de implementación:** Claude Code. **Estado:** especificación lista para arrancar. **Área:** catálogo de Motores, como módulo opcional de Experiencia o Visita.
+**Responsable de implementación:** Claude Code. **Estado:** en cola como 4.12. **Área:** catálogo de Motores, como módulo opcional de Experiencia o Visita.
 
 ### Qué queremos ofrecer
 
@@ -404,10 +415,10 @@ El valor comercial está en enseñar lo que distingue al local: ambiente, barra 
 
 ### Primer corte y entrega
 
-- **Piloto.** Tres escenas con medios propios: **fachada/entrada → barra o sala → terraza/exterior**. Elegir la marca según la disponibilidad de fotos. Si falta un medio, registrar el hueco y usar otra zona real disponible. Probar como mínimo una transición entre dos fotografías y una escena con paralaje. Crear un segundo recorrido con otra marca y un orden diferente para demostrar que el módulo es configurable.
+- **Piloto.** Tres escenas previstas: **fachada/entrada → barra o sala → terraza/exterior**. Elegir la marca según las fotos propias disponibles. Si todavía faltan, se puede preparar el recorrido y Studio con una escena de demostración identificada y marcadores por zona. Para aceptar la experiencia visual de un local, sustituirlos por sus fotografías reales. Probar como mínimo una transición entre dos fotos y una escena en 2.5D.
 - **Ampliación.** Incorporar cocina, sala o reservado y las variantes de día/noche mediante el mismo contrato. La cocina debe quedar contemplada en la primera versión del editor mediante sus campos y enlaces, aunque su puesta en escena completa se pruebe después del piloto.
 - **Aceptación visual.** Comparar la foto original y la escena en reposo y durante el movimiento. En escritorio y móvil real validar entrada, salto de zona, anterior/siguiente, salida y reserva. Verificar los dos recorridos con sus propios medios, guardar y reabrir el proyecto, probar el modo estático y comprobar que desactivar el módulo evita descargar sus medios. Medir peso transferido y fluidez frente a la variante estática.
-- **Entrega de Claude Code.** Rama aislada y PR en borrador con inventario de medios, capturas, vídeo breve de escritorio y móvil y resultado de pruebas. Tras los checks, llevar la experiencia a `review/catalogo-motores` para la validación visual de Juanma y registrar commit, marca y pasos de revisión. Mantener `main` y Producción fuera de este corte. [Preview conjunta de Motores](https://restaurant-class20-review-git-2256fc-juanma-espinosas-projects.vercel.app/)
+- **Entrega de Claude Code.** Rama aislada y PR en borrador con inventario de medios, capturas, vídeo breve de escritorio y móvil y resultado de pruebas. Tras los checks, llevar la experiencia a `review/motores-27-30` para la validación visual de Juanma y registrar commit, marca y pasos de revisión. Mantener `main` y Producción fuera de este corte. [Preview conjunta de Motores](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 
 ---
 
