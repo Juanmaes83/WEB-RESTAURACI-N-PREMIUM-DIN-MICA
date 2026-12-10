@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,platingPromise=null,platingStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -172,6 +172,7 @@
     if(cfg('scrollTraveler.enabled')===true)loadTraveler();
     if(cfg('modules.memories.enabled')===true)loadMemories();
     if(cfg('anatomy.enabled')===true)loadAnatomy();
+    if(cfg('modules.stagedPlating.enabled')===true)loadStagedPlating();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -186,6 +187,18 @@
     await loadSharedMedia();
     await script('class26-anatomy-loader.js','anatomyLoaderRuntime');
   })().catch(e=>{root.dataset.class26Anatomy='error';console.error('[progressive] anatomy',e)});
+
+  /* CLASS 27 — Emplatado por etapas. Section Experience: OFF no descarga nada; ON carga
+     modelo + motor; el panel de Studio sólo cuando se abre el Studio. */
+  const loadStagedPlating=()=>platingPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v27.css','staged-plating-styles');
+    await chain(['class27-staged-plating-model.js','class27-staged-plating-engine.js']);
+  })().catch(e=>{platingPromise=null;root.dataset.stagedPlating='error';console.error('[progressive] staged plating',e)});
+  const loadStagedPlatingStudio=()=>platingStudioPromise??=(async()=>{
+    await loadStagedPlating();
+    await script('class27-staged-plating-studio.js','stagedPlatingStudioRuntime');
+  })().catch(e=>{platingStudioPromise=null;console.error('[progressive] staged plating studio',e)});
 
   const loadExperienceShell=()=>window.parent===window?script('class22-experience-shell.js','experienceShellRuntime'):Promise.resolve();
 
@@ -206,7 +219,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -214,7 +227,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadStagedPlating,loadStagedPlatingStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});

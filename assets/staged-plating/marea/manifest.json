@@ -1,0 +1,111 @@
+{
+  "set": "marea",
+  "ppu": 72,
+  "elevation": 36.0,
+  "pieces": {
+    "fish-a": {
+      "file": "assets/staged-plating/marea/fish-a.webp",
+      "ingredient": "fish",
+      "px": [
+        452,
+        193
+      ],
+      "units": [
+        6.278,
+        2.681
+      ],
+      "kb": 9.4
+    },
+    "fish-b": {
+      "file": "assets/staged-plating/marea/fish-b.webp",
+      "ingredient": "fish",
+      "px": [
+        415,
+        168
+      ],
+      "units": [
+        5.764,
+        2.333
+      ],
+      "kb": 8.4
+    },
+    "fish-c": {
+      "file": "assets/staged-plating/marea/fish-c.webp",
+      "ingredient": "fish",
+      "px": [
+        397,
+        188
+      ],
+      "units": [
+        5.514,
+        2.611
+      ],
+      "kb": 8.4
+    },
+    "citrus-a": {
+      "file": "assets/staged-plating/marea/citrus-a.webp",
+      "ingredient": "citrus",
+      "px": [
+        407,
+        271
+      ],
+      "units": [
+        5.653,
+        3.764
+      ],
+      "kb": 17.3
+    },
+    "citrus-b": {
+      "file": "assets/staged-plating/marea/citrus-b.webp",
+      "ingredient": "citrus",
+      "px": [
+        348,
+        236
+      ],
+      "units": [
+        4.833,
+        3.278
+      ],
+      "kb": 14.6
+    },
+    "leaf-a": {
+      "file": "assets/staged-plating/marea/leaf-a.webp",
+      "ingredient": "leaf",
+      "px": [
+        255,
+        237
+      ],
+      "units": [
+        3.542,
+        3.292
+      ],
+      "kb": 8.3
+    },
+    "leaf-b": {
+      "file": "assets/staged-plating/marea/leaf-b.webp",
+      "ingredient": "leaf",
+      "px": [
+        226,
+        201
+      ],
+      "units": [
+        3.139,
+        2.792
+      ],
+      "kb": 7.2
+    },
+    "plate": {
+      "file": "assets/staged-plating/marea/plate.webp",
+      "ingredient": "plate",
+      "px": [
+        1200,
+        851
+      ],
+      "units": [
+        25.764,
+        18.264
+      ],
+      "kb": 54.1
+    }
+  }
+}
