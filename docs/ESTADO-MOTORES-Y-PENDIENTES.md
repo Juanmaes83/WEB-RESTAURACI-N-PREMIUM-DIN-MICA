@@ -306,7 +306,7 @@ Más dos ramas sin PR:
 - **Carrera en la prueba de Class 33** («Studio → página · "Ver en la página" lleva a ESA escena»): lee el pie en cuanto la escena se activa, y el pie llega 10–35 ms después. Con la máquina cargada (varias pruebas a la vez) puede fallar; con la máquina libre pasa 3 de 3 en la rama de revisión. Mismo arreglo: esperar al pie.
 - **Entorno de las pruebas del 10/12/2026 (tarde):** el contenedor no llegaba a `cdn.jsdelivr.net` (GSAP) ni a `cloudfront` (fotos de los platos). Las pruebas se ejecutaron sirviendo en local GSAP 3.13.0 (de npm) y fotos del repo, con un sustituto fuera del repositorio. Detalle en `docs/CLASS-36-CELLAR.md`, sección 7.
 - La preview de `review/motores-27-30` (commit `97bf8d9`, con la Bodega) sirve todos los motores, de Class 27 a 36: https://restaurant-class20-review-r2bcstykm-juanma-espinosas-projects.vercel.app. Comprobado el 10/12/2026 (sirve `class36-cellar-model.js` con el arreglo del saneado de baldas).
-- Tres vídeos nunca recibidos por superar los 32 MiB: `EJEMPLO RESTAURANTES PREMIUM.mp4`, `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
+- `EJEMPLO RESTAURANTES PREMIUM.mp4` ya se recibió como adjunto y se auditó para el encargo de la sección 8. Siguen pendientes de incorporar a este archivo de referencias `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
 - Fallo conocido en `main`: `tests/class14-scroll-traveler-e2e.mjs` (anterior a esta tanda).
 - Otros borradores abiertos fuera de esta línea, del 9/12/2026:
   - #58 RUBIK Design DNA;
@@ -315,3 +315,28 @@ Más dos ramas sin PR:
   - #61 piloto LÚMINA → MAREA;
   - #63 Órbita de carta.
 - Hoja de ruta canónica, sin cambios: **Platform Layer** (`docs/ROADMAP-EXECUTION-NEXT.md`). Pedido es local y simulado mientras no exista.
+
+---
+
+## 8. Encargo a Claude Code · Del obrador a la caja
+
+**Responsable de implementación:** Claude Code. **Estado:** pendiente de desarrollo. Forma parte de la prioridad operativa de Motores y debe poder revisarse en la misma URL que el resto del catálogo.
+
+### Referencia y decisión
+
+Grabación de PALA de 34,33 s. Entre 0 y 4 s se ve un selector en arco con pizzas enteras y cambios de color por producto. Entre 5 y 10 s, la cámara cenital muestra la preparación sobre una tabla, el paso por el horno y el corte. Entre 10 y 13 s y entre 25 y 30 s, la pizza entra en una caja junto al resumen del pedido. La técnica exacta de la web de referencia no está confirmada. [Vídeo original](https://chatgpt.com/library?file_id=libfile_a89ab38c37008191a20de1016f12bee5&account_id=personal)
+
+Desarrollar una **experiencia modular opcional** que conserva la pizza seleccionada desde la carta hasta el pedido. Reutilizar Half Orbit (Class 24), Relato de proceso (Class 30) y Pedido (Class 32). Aprovechar los anclajes y el movimiento de recortes de Class 27 cuando haya capas propias. El componente nuevo es la transición de la tabla a la caja.
+
+### Primer corte
+
+1. **Inventario.** Verificar fotos de pizza entera por variedad, recortes de ingredientes y medios de tabla, horno y caja. El manifiesto `assets/pizza-motion/slices-manifest.json` confirma ocho porciones WebP y una imagen de referencia de pizza completa de ocho trozos. Las fichas de `pizzaSliceOrbit` ya contienen ingredientes de demostración y color. Reutilizar los recursos propios disponibles y anotar qué recursos faltan.
+2. **Selección.** Usar Half Orbit para una pizza entera, con foto y paleta por producto. Mantener el ID de la carta como referencia compartida de imagen, relato y pedido.
+3. **Proceso.** Montar cuatro etapas configurables desde Studio: masa, ingredientes, horno y corte. Usar una tabla registrada y fichas de etapa con foto y texto. Permitir avanzar por toque y teclado y consultar todas las etapas con movimiento reducido.
+4. **Caja y pedido.** Enlazar la salida de la última etapa con la escena de caja. «Añadir al pedido» utiliza la API de Class 32, sus cantidades y precios de carta y el modo de prueba. Llevar a Studio la selección de pizza, medios, etapas y activación del módulo. Guardar la configuración en el Project Model v5.
+
+### Entrega y aceptación
+
+- Desarrollar en rama aislada y abrir PR en borrador. Adjuntar vídeo corto de escritorio y móvil, inventario de medios reutilizados y pruebas ejecutadas. Mantener `main` y Producción fuera de este corte.
+- Comprobar que al cambiar de pizza cambian juntos imagen, ingredientes, relato e ID del artículo que entra en Pedido. Verificar el guardado y la reapertura del proyecto, el uso táctil y por teclado y el movimiento reducido. Comprobar que el módulo apagado no descarga sus medios y que Pizza Slice Orbit y Pedido conservan sus recorridos.
+- Tras pasar las pruebas, incorporar el corte a `review/catalogo-motores` para la validación visual de Juanma y dejar documentados el commit y el recorrido de prueba. [Preview conjunta de Motores](https://restaurant-class20-review-git-2256fc-juanma-espinosas-projects.vercel.app/)
