@@ -108,9 +108,12 @@ async function toWall(page){
   await page.waitForFunction(()=>window.RestaurantMenuWall.state().inView,null,{timeout:8000}).catch(()=>{});
   await page.evaluate(()=>Promise.race([Promise.all(document.querySelector('#menu-wall').getAnimations({subtree:true})
     .filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]));
-  /* el muro entero a la vista (la cabecera fija de la página no lo tapa) */
-  await page.evaluate(()=>{const v=document.querySelector('#menu-wall .mw-viewport').getBoundingClientRect();
-    scrollBy({top:v.top-Math.max(0,(innerHeight-v.height)/2),behavior:'instant'})});
+  /* el muro entero a la vista (la cabecera fija de la página no lo tapa): si caben el
+     titular y el muro bajo la barra fija, se encuadra la sección entera; si no, el muro centrado */
+  await page.evaluate(()=>{const head=document.querySelector('#menu-wall .mw-head').getBoundingClientRect(),
+    v=document.querySelector('#menu-wall .mw-viewport').getBoundingClientRect(),BAR=88;
+    const fits=BAR+(v.bottom-head.top)<=innerHeight-8;
+    scrollBy({top:fits?head.top-BAR:v.top-Math.max(0,(innerHeight-v.height)/2),behavior:'instant'})});
   await sleep(120);
 }
 /* el centro de la celda (r, c) en la pantalla */
