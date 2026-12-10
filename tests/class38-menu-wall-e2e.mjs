@@ -449,25 +449,31 @@ const hoverUi=page=>page.evaluate(()=>{
   ms=await st(page);const mui=await hoverUi(page);
   check('MAREA · al pasar: la vista a tres cuartos y la etiqueta con su nombre y precio',ms.hover?.id===mid&&ms.hover.name===mit.label&&ms.hover.price===mit.price&&mui.back===1,`${ms.hover?.name} ${ms.hover?.price}`);
   await page.screenshot({path:path.join(OUT,'s-03-marea.png')});
+  /* el Pedido (Class 32), si convive en esta rama: se publica ANTES de abrir la ficha,
+     como lo tendría el restaurante, para que la ficha monte su bloque «Añadir» */
+  const hasOrder=await page.evaluate(()=>typeof window.RestaurantProgressiveRuntime?.loadOrder==='function');
+  if(hasOrder){
+    await page.evaluate(async()=>{window.RestaurantStudioConfig.set('modules.order.enabled',true);await window.RestaurantProgressiveRuntime.loadOrder()});
+    await page.waitForFunction(()=>!!window.RestaurantOrder?.state?.().enabled,null,{timeout:10000}).catch(()=>{});
+  }
   await page.mouse.click(...Object.values(at(ms,1,3)));
   await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id,mit.dishId,{timeout:15000}).catch(()=>{});
   const mo=await page.evaluate(()=>({open:document.documentElement.dataset.dishDetail,id:document.querySelector('#detail-visual .orbit-dish')?.dataset.id}));
   check('MAREA · el clic abre la ficha de ese plato de MAREA',mo.open==='open'&&mo.id===mit.dishId,JSON.stringify(mo));
   await page.screenshot({path:path.join(OUT,'s-04-marea-ficha.png')});
-  /* el Pedido, si convive en esta rama: la ficha abierta desde el muro añade ESE plato */
-  const hasOrder=await page.evaluate(()=>!!window.RestaurantOrder?.add);
+  /* la ficha abierta desde el muro añade ESE plato a la bolsa */
   if(hasOrder){
-    await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.order.enabled',true));
-    await page.waitForFunction(()=>!!document.querySelector('[data-order-add], .od-add, [data-od-add]'),null,{timeout:10000}).catch(()=>{});
-    const before=await page.evaluate(()=>window.RestaurantOrder.state?.()||null);
-    const add=page.locator('[data-order-add], .od-add, [data-od-add]').first();
+    const ADD='[data-order-block]:not([hidden]) [data-order-add]';
+    await page.waitForFunction(sel=>!!document.querySelector(sel),ADD,{timeout:10000}).catch(()=>{});
+    const lines=()=>page.evaluate(()=>(window.RestaurantOrder.state().lines||[]).map(l=>`${l.dishId}×${l.qty}`));
+    const before=await lines();
+    const add=page.locator(ADD).first();
     const vis=await add.isVisible().catch(()=>false);
     if(vis)await add.click();
-    await sleep(500);
-    const after=await page.evaluate(()=>window.RestaurantOrder.state?.()||null);
-    const lines=a=>(a?.lines||a?.items||[]).map(l=>l.dishId||l.id);
-    check('Pedido · desde la ficha abierta en el muro se añade ESE plato a la bolsa',vis&&lines(after).includes(mit.dishId)&&lines(after).length>lines(before).length,
-      `botón ${vis} · bolsa ${lines(before).join(',')||'vacía'} → ${lines(after).join(',')}`);
+    await page.waitForFunction(n=>(window.RestaurantOrder.state().count||0)>n,before.length,{timeout:5000}).catch(()=>{});
+    const after=await lines();
+    check('Pedido · desde la ficha abierta en el muro se añade ESE plato a la bolsa',vis&&after.some(l=>l.startsWith(mit.dishId+'×'))&&after.join()!==before.join(),
+      `botón ${vis} · bolsa ${before.join(',')||'vacía'} → ${after.join(',')}`);
     await page.screenshot({path:path.join(OUT,'s-05-pedido.png')});
   }
   await page.keyboard.press('Escape');
