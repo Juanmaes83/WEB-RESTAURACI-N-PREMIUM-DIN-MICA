@@ -900,3 +900,25 @@ window.RestaurantDefaults.modules.meter={
     }
   }
 };
+
+/* CLASS 40 — Luz rasante. Apagado por defecto. Cada plato: su recorte cenital (el del
+ Muro) y su mapa de normales (generado con Nano Banana a partir de ese recorte: relieve de
+ DEMOSTRACIÓN, procedencia en assets/relight/PROVENANCE.json). */
+window.RestaurantDefaults.modules.relight={
+  "enabled": false,
+  "eyebrow": "Luz rasante",
+  "title": "Mueve la luz sobre el plato",
+  "lead": "Cada plato tiene relieve: pasa el cursor y la luz lo recorre, como en la mesa al caer la tarde.",
+  "follow": "both",
+  "light": {"x": -0.55, "y": 0.35, "z": 0.42, "warmth": 0.35},
+  "relief": 1.15, "sheen": 0.22, "roughness": 0.42, "ambient": 0.32, "shadow": 0.5,
+  "start": "dish-01",
+  "items": [
+    {"dishId": "dish-01", "image": "assets/menu-wall/lumina/dish-01-plato.webp", "normal": "assets/relight/lumina/dish-01-normal.webp", "demo": true},
+    {"dishId": "dish-02", "image": "assets/menu-wall/lumina/dish-02-plato.webp", "normal": "assets/relight/lumina/dish-02-normal.webp", "demo": true},
+    {"dishId": "dish-03", "image": "assets/menu-wall/lumina/dish-03-plato.webp", "normal": "assets/relight/lumina/dish-03-normal.webp", "demo": true},
+    {"dishId": "dish-04", "image": "assets/menu-wall/lumina/dish-04-plato.webp", "normal": "assets/relight/lumina/dish-04-normal.webp", "demo": true},
+    {"dishId": "dish-05", "image": "assets/menu-wall/lumina/dish-05-plato.webp", "normal": "assets/relight/lumina/dish-05-normal.webp", "demo": true},
+    {"dishId": "dish-06", "image": "assets/menu-wall/lumina/dish-06-plato.webp", "normal": "assets/relight/lumina/dish-06-normal.webp", "demo": true}
+  ]
+};
