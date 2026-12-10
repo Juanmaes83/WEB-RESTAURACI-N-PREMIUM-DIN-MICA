@@ -343,21 +343,44 @@ Desarrollar una **experiencia modular opcional** que conserva la pizza seleccion
 
 ---
 
-## 9. Candidata para Claude Code · Escena inmersiva 2.5D
+## 9. Encargo para Claude Code · Visita inmersiva al restaurante
 
-**Dictamen:** merece un piloto como módulo opcional de Experiencia o Visita. El primer uso propuesto es una foto real del local que revele la terraza, la mesa o la sala con un desplazamiento breve y un botón de reserva. Responsable del desarrollo cuando entre en ejecución: Claude Code.
+**Responsable de implementación:** Claude Code. **Estado:** especificación lista para arrancar. **Área:** catálogo de Motores, como módulo opcional de Experiencia o Visita.
 
-### Observado e inferido
+### Qué queremos ofrecer
 
-- 00:00–00:06: foto aérea, transición con contraventanas y cambio a la cúpula azul.
-- 00:08–00:12: vista lateral de varias capas separadas, con el texto entre la roca y el mar. Es la evidencia visual más clara de la construcción 2.5D.
-- 00:14–00:22: escenas compuestas de costa, terraza, mesa y noche.
-- 00:24–00:31: galería de imágenes sobre una espiral. Queda como referencia independiente.
-- El autor describe relleno de zonas ocultas, shader del mar y desenfoque. La grabación no permite comprobar la fidelidad píxel a píxel, la implementación de los shaders ni el uso en un móvil real. [Grabación](https://chatgpt.com/library?file_id=libfile_a17cdf122c608191b8e3c6dca102b3f2&account_id=personal) · [Publicación del autor](https://x.com/korodesign/status/2130954731053019362?t=6)
+Que el visitante pueda conocer el restaurante antes de reservar. Desde una fotografía real de la fachada puede pasar al interior, conocer la barra, ver cómo se trabaja en cocina, recorrer la sala y asomarse a la terraza. Cada espacio es una escena breve que orienta, cuenta algo y facilita el paso siguiente. El establecimiento puede ofrecer un recorrido guiado o dejar que el visitante elija directamente la zona que le interesa.
 
-### Piloto propuesto
+El valor comercial está en enseñar lo que distingue al local: ambiente, barra de cócteles o vinos, cocina abierta, comedor privado, vistas de la terraza, acceso o jardín. La arquitectura debe admitir recorridos propios de cada restaurante. Una taberna, una terraza de hotel y un restaurante de cocina abierta necesitan escenas y órdenes distintos.
 
-1. Elegir una foto propia con un primer plano separable y una vista detrás. Conservar el original como portada y preparar 3–4 capas alineadas: fondo extendido, fondo intermedio, sujeto y primer plano. Google documenta la descomposición RGBA y nuestros forks disponen de ejemplos de generación y control de alfa. El relleno de las áreas que la foto oculta requiere revisión humana. Preservar la geometría y los elementos reconocibles del local. [Guía de Google](https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3) · [Starter](https://github.com/Juanmaes83/nano-banana-3-layers-starter) · [DemoLab](https://github.com/Juanmaes83/demolab/tree/main/skills/nano-banana-parallax)
-2. Reutilizar la lógica de anclaje de Class 9 y la separación de planos de Class 8. Probar primero capas con transformaciones DOM y un desplazamiento corto. Comparar con Three.js si la perspectiva, la oclusión o un efecto localizado justifican su coste. Mantener el título y el CTA en HTML.
-3. En Studio, seleccionar un paquete de capas, ajustar el encuadre y fijar la intensidad. Guardar la foto original, los anclajes y el orden de planos en el proyecto. Preparar las capas durante edición. La página cargará los medios ya preparados.
-4. Comparar frente a la misma foto estática en escritorio, un móvil real y movimiento reducido. Revisar la composición frontal, bordes y halos, fluidez, carga y acceso a Reservar. Verificar el uso en dos marcas con fotos distintas antes de incorporar a la Preview conjunta. Dejar el modo de inspección para laboratorio y la espiral, audio y shaders como ampliaciones evaluables.
+### Catálogo de escenas
+
+| Zona | Qué vive el visitante | Composición propuesta y acción |
+| --- | --- | --- |
+| **Fachada y llegada** | Reconoce la entrada desde la calle y sabe dónde entrar. | Fachada real, elementos de calle en primer plano y avance leve hacia el umbral. «Entrar» y enlace «Cómo llegar». |
+| **Entrada** | Pasa del exterior a la bienvenida interior. | Marco, puerta o cortina como máscara de transición hacia una segunda fotografía real. «Explorar la sala» y acceso al índice. |
+| **Barra** | Descubre aperitivo, cócteles, vinos o servicio de barra. | Copa o mostrador en primer plano, trabajo del equipo a media distancia y botellero al fondo. Enlace a Bodega o Bebidas si esa capacidad está activa. |
+| **Cocina** | Ve al equipo, el fuego o el emplatado, según lo que el local quiera mostrar. | Encimera fija, plato situado en el espacio y fondo real de cocina. Opcionalmente, un clip corto propio o enlace a un Relato de proceso que explique el plato. |
+| **Sala y espacios privados** | Entiende el ambiente, la disposición y las opciones de mesa. | Capas de mesas y arquitectura real. Contenido breve sobre la sala, el reservado o los grupos. CTA de reserva o de consulta si procede. |
+| **Terraza, jardín y exteriores** | Ve el espacio al aire libre, la vista y el ambiente. | Mesa o vegetación cercana, terraza en plano medio y horizonte al fondo. El local puede elegir una versión de día o noche si tiene medios de ambas. «Reservar» o «Consultar terraza» según su sistema de reservas. |
+
+### Cómo se usa y se configura
+
+1. **Entrada al recorrido.** Portada ligera con fotografía y «Explorar el restaurante». Dentro, el visitante puede empezar por la primera escena o elegir una zona en un índice con nombres claros. Puede avanzar, retroceder y salir. El desplazamiento corto activa el efecto dentro de cada escena y la página conserva su desplazamiento normal. En móvil hay controles táctiles visibles y en escritorio se puede operar con teclado. Reservar sigue accesible durante la visita.
+2. **Studio.** Activar o apagar el módulo, elegir escena inicial y orden, añadir o quitar paradas, cambiar nombre y texto, asignar foto y capas, ajustar encuadre y fuerza de movimiento, y elegir el destino de cada enlace. Ofrecer controles simples de encuadre, punto de interés e intensidad. Reservar la edición de planos y anclajes para ajustes avanzados. Las zonas sin contenido se omiten.
+3. **Datos.** Proponer `modules.immersiveVisit` dentro del estado v5, con IDs estables para escenas y referencias a los medios de la biblioteca existente. Guardar la foto original, textos, orden, encuadre y capas por restaurante. Un paquete de capas puede tener precedencia sobre la foto cuando está completo. Con foto sola, movimiento reducido, fallo de carga o WebGL indisponible, la escena conserva el contenido y sus controles.
+4. **Dirección visual.** Preparar una variante ligera de foto con capas y una variante de escena estática. Hacer que la vista frontal conserve el encuadre del original. Usar títulos, navegación y CTA en HTML. Mantener el audio como ampliación opcional iniciada por el visitante.
+
+### Preparación de medios y decisión técnica
+
+- Partir de fotos y clips propios por zona. Para cada escena 2.5D preparar 3–4 planos registrados: fondo extendido, fondo intermedio, sujeto y primer plano. Usar Nano Banana 3 durante la preparación, optimizar las capas y revisar manualmente el relleno, los bordes y los halos. Los cambios de zona se componen con fotos reales de cada zona. Preservar la geometría, accesos, vistas y elementos reconocibles del local.
+- Reutilizar el registro de **Anchor Scenes (Class 9)** y la separación de planos de **Depth Carousel (Class 8)**. Empezar con transformaciones DOM y perspectiva limitada. Comparar con Three.js si la oclusión o la perspectiva de varias capas mejoran claramente la escena. La web consume medios preparados, carga bajo demanda y prepara como máximo la siguiente escena del recorrido. La vista lateral de inspección queda en laboratorio.
+- Referencia Santorini, grabación de 31,87 s. Las contraventanas cambian la escena hacia 0:04. El giro entre 0:08 y 0:12 expone los planos y el texto intermedio. Entre 0:14 y 0:22 aparecen terraza y mesa. La espiral final queda como referencia independiente de galería. El vídeo permite verificar la separación visual de planos. Los detalles del shader, del relleno y del rendimiento corresponden a la descripción del autor. [Grabación](https://chatgpt.com/library?file_id=libfile_a17cdf122c608191b8e3c6dca102b3f2&account_id=personal) · [Publicación del autor](https://x.com/korodesign/status/2130954731053019362?t=6)
+- El equipo puede aprovechar los ejemplos de descomposición RGBA y las utilidades de revisión de alfa ya identificadas. [Guía de Google](https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3) · [Starter](https://github.com/Juanmaes83/nano-banana-3-layers-starter) · [DemoLab](https://github.com/Juanmaes83/demolab/tree/main/skills/nano-banana-parallax)
+
+### Primer corte y entrega
+
+- **Piloto.** Tres escenas con medios propios: **fachada/entrada → barra o sala → terraza/exterior**. Elegir la marca según la disponibilidad de fotos. Si falta un medio, registrar el hueco y usar otra zona real disponible. Probar como mínimo una transición entre dos fotografías y una escena con paralaje. Crear un segundo recorrido con otra marca y un orden diferente para demostrar que el módulo es configurable.
+- **Ampliación.** Incorporar cocina, sala o reservado y las variantes de día/noche mediante el mismo contrato. La cocina debe quedar contemplada en la primera versión del editor mediante sus campos y enlaces, aunque su puesta en escena completa se pruebe después del piloto.
+- **Aceptación visual.** Comparar la foto original y la escena en reposo y durante el movimiento. En escritorio y móvil real validar entrada, salto de zona, anterior/siguiente, salida y reserva. Verificar los dos recorridos con sus propios medios, guardar y reabrir el proyecto, probar el modo estático y comprobar que desactivar el módulo evita descargar sus medios. Medir peso transferido y fluidez frente a la variante estática.
+- **Entrega de Claude Code.** Rama aislada y PR en borrador con inventario de medios, capturas, vídeo breve de escritorio y móvil y resultado de pruebas. Tras los checks, llevar la experiencia a `review/catalogo-motores` para la validación visual de Juanma y registrar commit, marca y pasos de revisión. Mantener `main` y Producción fuera de este corte. [Preview conjunta de Motores](https://restaurant-class20-review-git-2256fc-juanma-espinosas-projects.vercel.app/)
