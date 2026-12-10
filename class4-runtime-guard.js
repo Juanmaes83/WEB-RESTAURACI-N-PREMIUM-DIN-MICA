@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,platingPromise=null,platingStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -173,6 +173,7 @@
     if(cfg('modules.memories.enabled')===true)loadMemories();
     if(cfg('anatomy.enabled')===true)loadAnatomy();
     if(cfg('modules.stagedPlating.enabled')===true)loadStagedPlating();
+    if(cfg('modules.syncedCatalog.enabled')===true)loadSyncedCatalog();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -199,6 +200,17 @@
     await loadStagedPlating();
     await script('class27-staged-plating-studio.js','stagedPlatingStudioRuntime');
   })().catch(e=>{platingStudioPromise=null;console.error('[progressive] staged plating studio',e)});
+  /* CLASS 28 — Carta sincronizada. Section Experience: OFF no descarga nada; ON carga
+     modelo + motor; el panel de Studio sólo cuando se abre el Studio. */
+  const loadSyncedCatalog=()=>catalogPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v28.css','synced-catalog-styles');
+    await chain(['class28-synced-catalog-model.js','class28-synced-catalog-engine.js']);
+  })().catch(e=>{catalogPromise=null;root.dataset.syncedCatalog='error';console.error('[progressive] synced catalog',e)});
+  const loadSyncedCatalogStudio=()=>catalogStudioPromise??=(async()=>{
+    await loadSyncedCatalog();
+    await script('class28-synced-catalog-studio.js','syncedCatalogStudioRuntime');
+  })().catch(e=>{catalogStudioPromise=null;console.error('[progressive] synced catalog studio',e)});
 
   const loadExperienceShell=()=>window.parent===window?script('class22-experience-shell.js','experienceShellRuntime'):Promise.resolve();
 
@@ -219,7 +231,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -227,7 +239,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadStagedPlating,loadStagedPlatingStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});
