@@ -1,0 +1,159 @@
+{
+  "note": "IMÁGENES GENERADAS PARA DEMOSTRACIÓN (MAREA, marca ficticia). No son fotos de un restaurante real. La revisión comercial requiere fotos reales del cliente.",
+  "generatedOn": "2026-12-10",
+  "cost": "0,5 créditos por imagen (6 imágenes · 3 créditos)",
+  "items": [
+    {
+      "file": "assets/menu-wall/marea/almejas-tres-cuartos.webp",
+      "role": "hover (segunda vista) del muro de la carta",
+      "reference": "assets/menu-wall/marea/almejas.webp",
+      "generator": "Higgsfield · Nano Banana 3",
+      "params": {
+        "model": "nano_banana_3",
+        "aspect_ratio": "1:1",
+        "resolution": "1k",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "prompt": "Food photography of the exact same dish and the same ceramic bowl as the reference image: clams in green parsley and garlic sauce (almejas a la marinera). New camera angle: three-quarter view from the front, about 35 degrees above the table, close enough to see the texture of the shells, the sauce and the rim. Keep exactly the same ingredients, garnish, portion and bowl; do not add or remove food. Warm soft key light from the upper left, same colour temperature as the reference. Isolated object on a fully transparent background: no table, no props, no ground shadow, no text. Bowl centred, filling about 80% of the frame. Photorealistic.",
+      "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_190700_918dbf69-01a6-4433-b95a-5b17a48265c9.149387298bbb0716d9c9d552a79a2dfbce98b72a4c0d9329e765923df330577f.png",
+      "master": "PNG 1024×1024 RGBA (resultado)",
+      "delivered": "WebP 720×720 RGBA q82",
+      "bytes": 81056,
+      "sha256": "6efd29ff2cfc39670d5d0e3bdb4c78eaf62271c5863649489d0d64fd68a2e47a"
+    },
+    {
+      "file": "assets/menu-wall/marea/pulpo-tres-cuartos.webp",
+      "role": "hover (segunda vista) del muro de la carta",
+      "reference": "assets/menu-wall/marea/pulpo.webp",
+      "generator": "Higgsfield · Nano Banana 3",
+      "params": {
+        "model": "nano_banana_3",
+        "aspect_ratio": "1:1",
+        "resolution": "1k",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "prompt": "Food photography of the exact same dish and the same ceramic bowl as the reference image: grilled octopus with potatoes and paprika (pulpo a la brasa). New camera angle: three-quarter view from the front, about 35 degrees above the table, close enough to see the charred tentacles, the paprika and the rim. Keep exactly the same ingredients, garnish, portion and bowl; do not add or remove food. Warm soft key light from the upper left, same colour temperature as the reference. Isolated object on a fully transparent background: no table, no props, no ground shadow, no text. Bowl centred, filling about 80% of the frame. Photorealistic.",
+      "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_190700_ce54b6b6-db80-48c8-bf93-fb20467582c2.29371a063eeec1466c331d3cc53fafa3c9ca67723885c97eb57b5575ef6751d1.png",
+      "master": "PNG 1024×1024 RGBA (resultado)",
+      "delivered": "WebP 720×720 RGBA q82",
+      "bytes": 90560,
+      "sha256": "450807fc230cfc68ba9ee1a88cc6897146076ec3079a35028f99c767e88a5fa0"
+    },
+    {
+      "file": "assets/menu-wall/marea/calamar-tres-cuartos.webp",
+      "role": "hover (segunda vista) del muro de la carta",
+      "reference": "assets/menu-wall/marea/calamar.webp",
+      "generator": "Higgsfield · Nano Banana 3",
+      "params": {
+        "model": "nano_banana_3",
+        "aspect_ratio": "1:1",
+        "resolution": "1k",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "prompt": "Food photography of the exact same dish and the same ceramic bowl as the reference image: fried squid rings with lemon wedges (calamar a la romana). New camera angle: three-quarter view from the front, about 35 degrees above the table, close enough to see the crisp batter, the lemon and the rim. Keep exactly the same ingredients, garnish, portion and bowl; do not add or remove food. Warm soft key light from the upper left, same colour temperature as the reference. Isolated object on a fully transparent background: no table, no props, no ground shadow, no text. Bowl centred, filling about 80% of the frame. Photorealistic.",
+      "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_190655_f70489c0-40ae-470f-8f3f-1c3a6768bc7e.f314e547d96aaf5393b833da6985d6032710a32d5c5cc6345b4ae1bb5a25596d.png",
+      "master": "PNG 1024×1024 RGBA (resultado)",
+      "delivered": "WebP 720×720 RGBA q82",
+      "bytes": 84234,
+      "sha256": "f2f5f5a090122ea3666c1e4ac05ab1e6699459a5f082e006ebe12b44a598575d"
+    },
+    {
+      "file": "assets/menu-wall/marea/pescado-tres-cuartos.webp",
+      "role": "hover (segunda vista) del muro de la carta",
+      "reference": "assets/menu-wall/marea/pescado.webp",
+      "generator": "Higgsfield · Nano Banana 3",
+      "params": {
+        "model": "nano_banana_3",
+        "aspect_ratio": "1:1",
+        "resolution": "1k",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "prompt": "Food photography of the exact same dish and the same plate as the reference image: a seared white fish fillet with sauce dots, mushrooms and herbs. New camera angle: three-quarter view from the front, about 35 degrees above the table, close enough to see the golden crust of the fish, the sauce and the plate rim. Keep exactly the same ingredients, garnish, portion and plate; do not add or remove food. Warm soft key light from the upper left, same colour temperature as the reference. Isolated object on a fully transparent background: no table, no props, no ground shadow, no text. Plate centred, filling about 80% of the frame. Photorealistic.",
+      "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_190659_d2771168-50be-43f5-bb85-9e1abfde7381.a3a64b8f7a910708d9f2c9feed5cadcfe8452cb9901aa950603abbadcec5091d.png",
+      "master": "PNG 1024×1024 RGBA (resultado)",
+      "delivered": "WebP 720×720 RGBA q82",
+      "bytes": 75310,
+      "sha256": "8efd7deb4a68ff5a663ca8afd40730f09954dc31d0fb275dc213efb79a01830e"
+    },
+    {
+      "file": "assets/menu-wall/marea/croquetas-tres-cuartos.webp",
+      "role": "hover (segunda vista) del muro de la carta",
+      "reference": "assets/menu-wall/marea/croquetas.webp",
+      "generator": "Higgsfield · Nano Banana 3",
+      "params": {
+        "model": "nano_banana_3",
+        "aspect_ratio": "1:1",
+        "resolution": "1k",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "prompt": "Food photography of the exact same dish and the same ceramic bowl as the reference image: golden ham croquettes, one broken open, with lemon wedges (croquetas). New camera angle: three-quarter view from the front, about 35 degrees above the table, close enough to see the crumb crust and the creamy inside of the open croquette. Keep exactly the same ingredients, garnish, portion and bowl; do not add or remove food. Warm soft key light from the upper left, same colour temperature as the reference. Isolated object on a fully transparent background: no table, no props, no ground shadow, no text. Bowl centred, filling about 80% of the frame. Photorealistic.",
+      "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_190658_4419fa2b-3a01-498b-b1f1-957cd4bd9b68.3ac2e71bd2871d85908ba63837dda0fe4668a128a8b8df0c3e5ac7d707ca03fb.png",
+      "master": "PNG 1024×1024 RGBA (resultado)",
+      "delivered": "WebP 720×720 RGBA q82",
+      "bytes": 91492,
+      "sha256": "5951ba9978aa3baa07523a161d0c8bc8bb7091a72e99af9a7ad6dc9b4796e92a"
+    },
+    {
+      "file": "assets/menu-wall/marea/tartar-atun-tres-cuartos.webp",
+      "role": "hover (segunda vista) del muro de la carta",
+      "reference": "assets/menu-wall/marea/tartar-atun.webp",
+      "generator": "Higgsfield · Nano Banana 3",
+      "params": {
+        "model": "nano_banana_3",
+        "aspect_ratio": "1:1",
+        "resolution": "1k",
+        "background": "transparent",
+        "output_format": "png"
+      },
+      "prompt": "Food photography of the exact same dish and the same ceramic bowl as the reference image: tuna tartare with avocado, pickled onion and toasted bread (tartar de atún). New camera angle: three-quarter view from the front, about 35 degrees above the table, close enough to see the diced tuna, the sesame and the bread. Keep exactly the same ingredients, garnish, portion and bowl; do not add or remove food. Warm soft key light from the upper left, same colour temperature as the reference. Isolated object on a fully transparent background: no table, no props, no ground shadow, no text. Bowl centred, filling about 80% of the frame. Photorealistic.",
+      "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_190656_f25d735f-0de5-436d-97b8-9e7d5309b724.51daa19a356f91e7901a6716984d713d047716d1a184c8e3447ef19406faedb4.png",
+      "master": "PNG 1024×1024 RGBA (resultado)",
+      "delivered": "WebP 720×720 RGBA q82",
+      "bytes": 105476,
+      "sha256": "256657cd489c35a1543ca6271e88c99bc64c4c6296ffffa56eafd5c8842de5e6"
+    }
+  ],
+  "fronts": [
+    {
+      "file": "assets/menu-wall/marea/almejas.webp",
+      "role": "vista frontal del muro (copia)",
+      "copiedFrom": "assets/synced-catalog/marea/almejas.webp",
+      "why": "Esos recortes llegan a review/motores-27-30 por feature/catalogo-sincronizado y feature/cinta, no están en main: el muro lleva su propia copia para ser aditivo e independiente."
+    },
+    {
+      "file": "assets/menu-wall/marea/pulpo.webp",
+      "role": "vista frontal del muro (copia)",
+      "copiedFrom": "assets/synced-catalog/marea/pulpo.webp",
+      "why": "Esos recortes llegan a review/motores-27-30 por feature/catalogo-sincronizado y feature/cinta, no están en main: el muro lleva su propia copia para ser aditivo e independiente."
+    },
+    {
+      "file": "assets/menu-wall/marea/calamar.webp",
+      "role": "vista frontal del muro (copia)",
+      "copiedFrom": "assets/synced-catalog/marea/calamar.webp",
+      "why": "Esos recortes llegan a review/motores-27-30 por feature/catalogo-sincronizado y feature/cinta, no están en main: el muro lleva su propia copia para ser aditivo e independiente."
+    },
+    {
+      "file": "assets/menu-wall/marea/pescado.webp",
+      "role": "vista frontal del muro (copia)",
+      "copiedFrom": "assets/synced-catalog/marea/pescado.webp",
+      "why": "Esos recortes llegan a review/motores-27-30 por feature/catalogo-sincronizado y feature/cinta, no están en main: el muro lleva su propia copia para ser aditivo e independiente."
+    },
+    {
+      "file": "assets/menu-wall/marea/croquetas.webp",
+      "role": "vista frontal del muro (copia)",
+      "copiedFrom": "assets/synced-catalog/marea/croquetas.webp",
+      "why": "Esos recortes llegan a review/motores-27-30 por feature/catalogo-sincronizado y feature/cinta, no están en main: el muro lleva su propia copia para ser aditivo e independiente."
+    },
+    {
+      "file": "assets/menu-wall/marea/tartar-atun.webp",
+      "role": "vista frontal del muro (copia)",
+      "copiedFrom": "assets/conveyor/marea/tartar-atun.webp",
+      "why": "Esos recortes llegan a review/motores-27-30 por feature/catalogo-sincronizado y feature/cinta, no están en main: el muro lleva su propia copia para ser aditivo e independiente."
+    }
+  ]
+}
