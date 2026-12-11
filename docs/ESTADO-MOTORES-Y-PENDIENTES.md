@@ -821,7 +821,15 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
   - **class5, «Crew recoil 0/5»** (prueba idéntica a la de `main`): ahora, además de los 11 puntos fijos, muestrea cada fotograma (`ac7eaed`, PR #94). **No se pudo reproducir en local**: es una reducción de riesgo, no un arreglo demostrado.
   - **class5 en ramas que salen de `main`:** casi siempre falla por la infraestructura, no por la prueba («Playwright does not support chromium on ubuntu26.04»). El runner pasó a Ubuntu 26.04, y la integración ya fija `ubuntu-24.04` en class5 y class6 (`025656b`). En cuanto se fusione, `main` queda arreglado.
   - **class40, «movimiento reducido» → «Ver la ficha» no abre (con ratón):** **no reproducido y sin causa conocida.** `RestaurantProductDetail.open` devuelve `false` en silencio si no hay adaptador activo o no se resuelve el plato. Queda como **intermitente conocido**.
-- **Integración @ `a5fc670`.**
+- **Integración @ `a5fc670`.** El usuario eligió el criterio A: seguir hasta 40/40 en una sola vuelta de la CI.
+- **CI del #92 sobre `a5fc670`: 37/40.**
+  - **class6, «Urban zoom-in» 1,26** (umbral 1,30): el pico de zoom dura muy poco y con pocos fotogramas se lo saltaba el muestreo. Ahora, si no se ve el recorrido completo, se vuelve a medir con el plato siguiente (máximo 2 intentos), con los mismos umbrales.
+  - **class14, «traveler OFF, la página se desplaza» 551 px de 700:** el `scrollBy` ahora es instantáneo, porque con `scroll-behavior:smooth` dos lecturas caían en el mismo fotograma.
+  - Ambas pruebas son idénticas a las de `main` (`dd9a15f`, PR #94).
+  - **class40, «Ver la ficha» no abre** (segunda vez, ahora en móvil y antes en movimiento reducido con ratón): **no se reproduce**, ni con la CPU ralentizada ni con tres ejecuciones en paralelo.
+    - Se probó una hipótesis sobre el producto: class6 comprueba una sola vez, a los 920 ms, si el plato llegó al frente. **No se confirmó**: el original abre 3/3 incluso con la CPU ×20, así que **ese cambio no se ha subido**.
+    - La prueba ahora imprime un diagnóstico si vuelve a fallar: adaptador, si existe el plato y quién está al frente cada 200 ms (`874da50`, `feature/luz-rasante`).
+- **Integración @ `b061c85`.**
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
