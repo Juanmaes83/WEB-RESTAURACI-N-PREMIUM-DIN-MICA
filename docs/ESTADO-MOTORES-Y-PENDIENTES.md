@@ -686,3 +686,18 @@ Todo está subido; nada queda sólo en local. Reglas de siempre: borradores, sin
 Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origin/<rama>` y enlazar `node_modules`.
 
 **Prompt de continuidad para una sesión nueva:** `docs/PROMPT-CONTINUIDAD-2026-12-11.md` (en esta misma rama).
+
+## 12. Traspaso · 11/12/2026 (tarde)
+
+- **Corte M · Visita perceptible (#86, `feature/visita-perceptible` 22d3409): HECHO.**
+  - Avance de cámara por profundidad, deriva, profundidad de campo, portal en dos tiempos y paneo en móvil.
+  - Capas Nano Banana 3 en las 6 escenas con el método híbrido (16,5 créditos; acumulado de la clase, 34,5).
+  - class43 72/72 con red y con recursos locales.
+  - Integrado en `review/motores-27-30` **d2a5d4f**. Regresiones en serie, en verde: class43 ×2, studio-real-preview, class20, class28 72/72, class41 86/86, class42 50/50 y class38 54/54 al repetirla (intermitente de 2 px en «arrastre»).
+  - Pendiente: comprobar que el alias de Vercel pasa de 277aa24 a d2a5d4f, y la decisión del usuario sobre la buganvilla añadida en la fachada.
+- **Corte M2 · Aberturas vivas (#87, `feature/visita-conectada` d42421c): EN CURSO.**
+  - Petición del usuario: inmersión entre zonas a través de puertas, ventanas y arcos, más personas y platos recortados, sumándolo a lo anterior.
+  - Hechos el modelo, el motor y los datos de LÚMINA y MAREA, y las máscaras de huecos.
+  - Bloqueante: la vista a través no se pinta en reposo (problema de rasterizado).
+  - Faltan Studio, pruebas, documentación y vídeo.
+- **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11b.md`.
