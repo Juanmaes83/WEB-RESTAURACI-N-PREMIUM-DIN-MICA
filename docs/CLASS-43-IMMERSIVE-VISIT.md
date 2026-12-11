@@ -2,7 +2,7 @@
 
 Piloto de la pieza 4.12 del documento de estado (encargo en la sección 9). Rama `feature/visita-inmersiva`, sobre `feature/muro-carta` (PR #78), que ya trae el soporte de recursos locales (#77) y el preset completo de MAREA.
 
-**Las imágenes son de DEMOSTRACIÓN** (Nano Banana 2, en Higgsfield). No son fotos de ningún local: el aviso «Imágenes de demostración» sale en la página y en el Studio. La validación visual de un restaurante concreto necesita sus propias fotos (ficha de la sección 6.2 del estado).
+**Las imágenes son de DEMOSTRACIÓN** (Nano Banana 2.1, `nano_banana_2_1` en Higgsfield). No son fotos de ningún local: el aviso «Imágenes de demostración» sale en la página y en el Studio. La validación visual de un restaurante concreto necesita sus propias fotos (ficha de la sección 6.2 del estado).
 
 ## Qué hace
 
@@ -118,7 +118,7 @@ Detalle completo (prompt, modelo, job, semilla, URL, sha256 y créditos) en `ass
 
 | Archivo | Marca | Origen | Peso |
 |---|---|---|---|
-| `fachada.webp` | LÚMINA | Nano Banana 2, semilla 4301 | 208 KB |
+| `fachada.webp` | LÚMINA | Nano Banana 2.1, semilla 4301 | 208 KB |
 | `sala.webp` | LÚMINA | semilla 4302 | 184 KB |
 | `terraza.webp` | LÚMINA | semilla 4303 (foto de respaldo) | 104 KB |
 | `terraza-fondo.webp` | LÚMINA | edición de la terraza: sólo cielo y mar (semilla 4311) | 51 KB |
@@ -205,6 +205,6 @@ node tests/record-immersive-visit-video.mjs
 
 - **Medios de demostración.** Falta validar con las fotos reales de un local: la ficha de medios va en la sección 6.2.
 - **Silla de la terraza.** La silla que hay detrás de la mesa no está en ninguna capa. En reposo apenas se nota; con mucho paralaje puede verse el hueco. Con fotos reales, el paquete de capas debería prepararse con su relleno, como pide la sección 9.
-- **Nano Banana 3.** La sección 9 pide usarlo para preparar las capas. La instrucción del 10/12 pide usar sólo Nano Banana o Nano Banana 2, y se ha usado Nano Banana 2 (`nano_banana_2_1`). Pregunta abierta.
+- **Modelo.** Regla del documento de estado (sección 6.2, 11/12/2026): Nano Banana o Nano Banana 2 para nuevas generaciones; Nano Banana 2.1 es la actualización de la familia 2 y se usa con su nombre e ID exactos. Todas las imágenes de esta clase son `nano_banana_2_1` y así constan en `PROVENANCE.json`.
 - **Ampliación** (sección 9): falta la escena de la cocina de LÚMINA con sus medios, las variantes de día y noche, un clip corto por zona, el enlace a Bodega o Bebidas y el audio opcional iniciado por el visitante. El contrato ya admite la cocina, los enlaces a secciones y las acciones; día y noche y el vídeo todavía no.
 - **Three.js.** No se ha comparado: con tres planos, las transformaciones DOM bastan. Si una escena necesita oclusión real o perspectiva de varias capas, se evaluará.
