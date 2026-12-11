@@ -1,6 +1,6 @@
 # Motores desde referencias: estado y pendientes
 
-**Actualizado:** 10/12/2026  
+**Actualizado:** 11/12/2026  
 **Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
 **Preview canónica:** rama `review/motores-27-30`. Es el destino de revisión de los motores y módulos de este documento. [Abrir Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 
@@ -22,6 +22,13 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 - Tras unir Reservas (Class 41) en la rama de revisión (commit `5bc6a5d`) se han vuelto a pasar en serie: Reservas en los dos modos (78/78), Luz rasante 116/116, Muro 54/54, Medidor 123/123, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir Del obrador a la caja (Class 42) en la rama de revisión (commit `3ec9e6a`) se han vuelto a pasar en serie: el obrador en los dos modos (50/50), Pedido 50/50, Pizza Slice Orbit, Half Orbit 24/24, Reservas 78/78, Muro 54/54, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Siguiente pieza: **Visita inmersiva** (sección 4.12).
+
+### 1.0 Auditoría de integración · 11/12/2026
+
+- **23 de 26 ramas con PR abierta** (#58–#83) están incorporadas por historial Git en `review/motores-27-30`. A los motores ya revisados se sumaron Design DNA (#58), el selector de dispositivo y el acceso a Carta (#59), el piloto LÚMINA → MAREA (#61), este documento (#70), la corrección de CI de Muro y Ubuntu 24.04 (#78 y #79) y la punta de Medidor (#80). Los nueve archivos que faltaban en el historial de Medidor ya coincidían byte a byte.
+- **Validación del código integrado** en `25cca47`, desplegado en la Preview conjunta. En Chrome se comprobaron Carta, escritorio 1440 × 900, horizontal 844 × 390, móvil 390 × 844, sincronización entre Proyecto y visor, Módulos y cambio entre Depth Carousel, Half Orbit y Elegant Orbit. En el piloto de MAREA se comprobaron sus tres imágenes en móvil, avance de plato, ficha y vuelta a Órbita.
+- **Pendientes para cerrar.** La comprobación de navegador cubre los recorridos anteriores. La incidencia intermitente de la CI de Studio Real Preview sigue abierta. Platform Layer (#60 y #62) y Órbita de carta (#63) requieren un entorno de pruebas de Restauración para validar acceso y guardado. Los despliegues de #62 y #63 figuran como `BLOCKED` en Vercel. Reservas conserva el estado de piloto simulado y Visita inmersiva, el de preparación de medios.
+- **Destino de la integración** `review/motores-27-30`. Las PR conservan su estado original. `main` y Producción seguían en `388e48a` al cerrar la auditoría.
 
 ### 1.1 Hecho
 
