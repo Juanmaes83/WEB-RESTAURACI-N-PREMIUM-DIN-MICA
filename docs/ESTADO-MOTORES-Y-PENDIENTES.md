@@ -527,6 +527,8 @@ PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save playwright@1.55.0 gsap@
 
 Chromium 1187 (el de Playwright 1.55.0) ya está en la caché. Desde ese día las pruebas locales usan Playwright 1.55.0, como la CI, en lugar de 1.63.0.
 
+Otro aviso: en Windows, `git worktree remove --force` sigue el enlace de unión `node_modules` y vacía la carpeta compartida. Antes de quitar un worktree, borrar primero el enlace (`cmd /c rmdir node_modules`) y después reinstalar si hiciera falta con el comando de arriba. Pasó el 11/12 y se restauró igual.
+
 ---
 
 ## 8. Encargo a Claude Code · Del obrador a la caja
