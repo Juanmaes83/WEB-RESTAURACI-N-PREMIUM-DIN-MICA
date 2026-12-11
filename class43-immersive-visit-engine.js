@@ -704,7 +704,7 @@
         motion:{x:+cur.x.toFixed(3),y:+cur.y.toFixed(3),dolly:+cur.d.toFixed(3),led:reduced()?'none':pointerLed(performance.now())?'pointer':(s.drift?'drift':'none'),
           looping,inView,drift:s.drift,depthOfField:s.depthOfField,settled:+uni.toFixed(3)},
         blur:$$(':scope > .ivs-layer',on||refs.sec).map(i=>i.style.filter||''),
-        liveOpenings:s.liveOpenings,
+        liveOpenings:s.liveOpenings,hour:s.hour,
         clip:(()=>{const v=on?$(':scope > .ivs-clip',on):null;return {enabled:s.clips,has:!!v,src:v?.currentSrc||'',sources:v?[...v.querySelectorAll('source')].map(x=>x.getAttribute('src')):[],
           state:refs.sec.dataset.ivsClip||'',playing:!!v&&v.classList.contains('is-playing')&&!v.paused,time:v?+v.currentTime.toFixed(2):0,transform:v?.style.transform||''}})(),
         holed:on?$$(':scope > .ivs-layer.is-holed',on).map(i=>({role:i.dataset.role,mask:i.dataset.mask,maskPosition:i.style.maskPosition||i.style.webkitMaskPosition||''})):[],

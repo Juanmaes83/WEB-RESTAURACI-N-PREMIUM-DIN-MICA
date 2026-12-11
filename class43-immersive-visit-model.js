@@ -32,6 +32,26 @@
   const ZONES=['fachada','entrada','barra','cocina','sala','privado','terraza','jardin','otra'];
   const ZONE_LABELS={fachada:'Fachada y llegada',entrada:'Entrada',barra:'Barra',cocina:'Cocina',sala:'Sala',privado:'Reservado',terraza:'Terraza',jardin:'Jardín',otra:'Otra zona'};
   const LAYER_ROLES=['fondo','medio','sujeto','primer'];
+  /* corte O · día y noche: la hora de cada zona. Una zona declara la suya (`hour`) y puede traer
+     variantes a otras horas (`variants:[{hour,photo,layers,clip,clipAlt,text,...}]`); la hora de la
+     visita (`hour`, vacío = cada zona a su hora) elige la variante. */
+  const HOURS=['dia','tarde','noche'];
+  const HOUR_LABELS={dia:'De día',tarde:'Al atardecer',noche:'De noche'};
+  const HOUR_FIELDS=['photo','layers','useLayers','clip','clipAlt','useClip','text','focus','openingMask','useOpeningMask'];
+  /* la escena a la hora pedida: los campos de la variante sustituyen a los propios. El clip y los
+     planos son de SU foto: si la variante trae foto y no los trae, no se heredan */
+  function atHour(x,hour){
+    if(!x||typeof x!=='object')return x;
+    const own=HOURS.includes(slug(x.hour))?slug(x.hour):'';
+    const vs=(Array.isArray(x.variants)?x.variants:[]).filter(v=>v&&typeof v==='object'&&HOURS.includes(slug(v.hour))&&slug(v.hour)!==own);
+    const hours=[...new Set([own,...vs.map(v=>slug(v.hour))].filter(Boolean))];
+    const v=hour&&hour!==own?vs.find(y=>slug(y.hour)===hour):null;
+    if(!v)return {x,hour:own,hours};
+    const o={...x};
+    if('photo' in v){o.layers=[];o.clip=null;o.clipAlt=null}
+    HOUR_FIELDS.forEach(k=>{if(k in v)o[k]=v[k]});
+    return {x:o,hour,hours};
+  }
   const ACTIONS=['next','reserve','section','url','none'];
   const MAX_SCENES=12,MAX_LAYERS=4,MAX_OPENINGS=3,MAX_HOLES=6;
   const str=(v,d='')=>typeof v==='string'&&v.trim()?v.trim():d;
@@ -63,11 +83,13 @@
     depthOfField:true,          // desenfoque del fondo en las escenas en capas
     liveOpenings:true,          // aberturas vivas: por puertas y ventanas se ve la zona de destino
     clips:true,                 // clip por zona (corte O): la escena «respira» cuando se mira quieta
+    hour:'',                    // hora de la visita (corte O): vacío = cada zona a su hora; o dia, tarde, noche
     scenes:[],
     demoMedia:false
   });
 
-  function sceneOf(x,i){
+  function sceneOf(x0,i,hour=''){
+    const H0=atHour(x0,hour),x=H0?H0.x:x0;
     const id=slug(str(x?.id))||`escena-${i+1}`;
     const zone=ZONES.includes(slug(x?.zone))?slug(x.zone):'otra';
     const layers=(Array.isArray(x?.layers)?x.layers:[]).slice(0,MAX_LAYERS).map((l,k)=>({
@@ -95,6 +117,7 @@
       clipAlt:x?.useClip===false?null:media(x?.clipAlt),   // otra codificación del mismo clip (MP4 H.264 para Safari)
       cta:{label:str(x?.cta?.label),action,href:action==='section'||action==='url'?safeHref(x?.cta?.href):''},
       link:x?.link&&safeHref(x.link.href)?{label:str(x.link.label,'Más'),href:safeHref(x.link.href)}:null,
+      hour:H0?H0.hour:'',hours:H0?H0.hours:[],
       enabled:x?.enabled!==false
     };
   }
@@ -153,9 +176,9 @@
 
   function normalize(raw){
     const r=raw&&typeof raw==='object'?raw:{},D=DEFAULTS,LB=r.labels||{};
-    const scenes=[];
+    const scenes=[],hour=HOURS.includes(slug(r.hour))?slug(r.hour):'';
     (Array.isArray(r.scenes)?r.scenes:[]).slice(0,MAX_SCENES).forEach((x,i)=>{
-      const n=sceneOf(x,i);let id=n.id,k=2;while(scenes.some(y=>y.id===id))id=`${n.id}-${k++}`;scenes.push({...n,id});
+      const n=sceneOf(x,i,hour);let id=n.id,k=2;while(scenes.some(y=>y.id===id))id=`${n.id}-${k++}`;scenes.push({...n,id});
     });
     const tour=scenes.filter(usable);
     return {
@@ -166,6 +189,7 @@
       start:tour.some(x=>x.id===slug(r.start))?slug(r.start):(tour[0]?.id||''),
       intensity:clamp(num(r.intensity,D.intensity),0,1),
       drift:r.drift!==false,depthOfField:r.depthOfField!==false,liveOpenings:r.liveOpenings!==false,clips:r.clips!==false,
+      hour,hours:HOURS.filter(h=>scenes.some(x=>x.hours.includes(h))),
       scenes:scenes.map(x=>({...x,openings:x.openings.filter(o=>o.to!==x.id&&scenes.some(y=>y.id===o.to))})),
       demoMedia:r.demoMedia===true
     };
@@ -324,7 +348,7 @@
     return {left,top,width,height,hidden:false};
   }
 
-  return Object.freeze({DEFAULTS,ZONES,ZONE_LABELS,LAYER_ROLES,ACTIONS,MAX_SCENES,MAX_LAYERS,
+  return Object.freeze({DEFAULTS,ZONES,ZONE_LABELS,LAYER_ROLES,HOURS,HOUR_LABELS,atHour,ACTIONS,MAX_SCENES,MAX_LAYERS,
     clamp,slug,media,safeHref,normalize,usable,tour,ready,indexOf,step,intensityOf,layerMotion,drift,blurOf,portalClip,portalPlan,toFrame,portalFocus,mediaFor,
     MAX_OPENINGS,MAX_HOLES,THROUGH_FOLLOW,holesBox,openingsOf,openingTo,holeToFrame,throughPlan,throughMotion,crossPlan,holesSvg,HOLE_MIN,holeTarget,throughMedia,viewsOf,viewOpening,clipFor,CLIP_DEPTH});
 });

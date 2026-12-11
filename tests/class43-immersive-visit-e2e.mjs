@@ -671,11 +671,15 @@ const metrics={};
   check('modelo · clipFor: el clip de la zona; nada con movimiento reducido, ahorro de datos, clips apagados o «Usar el clip» desmarcado',
     M.clipFor(S,SA)?.src===SA.clip.src&&!M.clipFor(S,SA,{reduced:true})&&!M.clipFor(S,SA,{saveData:true})&&!M.clipFor({...S,clips:false},SA)&&
     !M.clipFor(noUse,noUse.scenes.find(x=>x.id===SA.id))&&M.CLIP_DEPTH>0&&M.CLIP_DEPTH<1,SA.clip?.src);
-  const all=[...T,...M.tour(MAREA)];
-  const onDisk=all.flatMap(x=>[x.clip,x.clipAlt]).filter(Boolean).map(m=>path.join(ROOT,m.src));
-  check('configuración · LÚMINA (4 zonas) y MAREA (3) llevan clip WebM y alternativa MP4, en disco y ligeros (< 700 KB)',
-    all.length===7&&all.every(x=>/\.webm$/.test(x.clip?.src||'')&&/\.mp4$/.test(x.clipAlt?.src||''))&&onDisk.every(f=>fs.existsSync(f)&&fs.statSync(f).size<700*1024),
-    all.map(x=>`${x.id}:${x.clip?file(x.clip.src):'—'}`).join(' '));
+  /* corte O · día y noche: la terraza de LÚMINA es de noche y no tiene clip; el suyo, de atardecer,
+     vive en su variante «tarde» */
+  const TT=M.tour(M.normalize({...RAW,hour:'tarde'})).find(x=>x.id==='terraza');
+  const all=[...T.filter(x=>x.id!=='terraza'),TT,...M.tour(MAREA)];
+  const onDisk=all.flatMap(x=>[x?.clip,x?.clipAlt]).filter(Boolean).map(m=>path.join(ROOT,m.src));
+  check('configuración · LÚMINA (4 zonas; la terraza, en su variante de tarde) y MAREA (3) llevan clip WebM y alternativa MP4, en disco y ligeros (< 700 KB); la terraza de noche, sin clip',
+    all.length===7&&all.every(x=>/\.webm$/.test(x?.clip?.src||'')&&/\.mp4$/.test(x?.clipAlt?.src||''))&&onDisk.every(f=>fs.existsSync(f)&&fs.statSync(f).size<700*1024)&&
+    !T.find(x=>x.id==='terraza').clip,
+    all.map(x=>`${x?.id}:${x?.clip?file(x.clip.src):'—'}`).join(' '));
   /* perezoso: ni la portada ni la entrada piden el clip */
   await toVisit(page);
   await page.mouse.move(2,2);
@@ -756,6 +760,42 @@ const metrics={};
   }
 }
 
+/* ------------------------------------------- 12 · día y noche (corte O) */
+/* La sala es de noche: por su arco se ve la terraza de noche (antes, al atardecer). La terraza
+   guarda su versión de tarde como variante; la hora de la visita la elige. */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage(),{errors}=track(page);
+  await boot(page);
+  const RAW=await page.evaluate(k=>window.RestaurantStudioConfig.get(k),KEY);
+  const S=M.normalize(RAW),tz=S.scenes.find(x=>x.id==='terraza'),sala=S.scenes.find(x=>x.id==='sala');
+  const ST=M.normalize({...RAW,hour:'tarde'}),tzT=ST.scenes.find(x=>x.id==='terraza');
+  const SD=M.normalize({...RAW,hour:'dia'}),tzD=SD.scenes.find(x=>x.id==='terraza');
+  check('modelo · cada zona a su hora: la terraza es de noche (foto y planos de noche, sin clip) y tiene variante de tarde; la sala, de noche',
+    S.hour===''&&tz.hour==='noche'&&tz.hours.join()==='noche,tarde'&&/terraza-noche\.webp$/.test(tz.photo.src)&&tz.layers.length===3&&tz.layers.every(l=>/terraza-noche-/.test(l.media.src))&&!tz.clip&&
+    sala.hour==='noche'&&S.hours.join()==='tarde,noche',JSON.stringify({hour:tz.hour,hours:tz.hours,photo:tz.photo.src,all:S.hours}));
+  check('modelo · «tarde» devuelve la terraza de atardecer con sus planos y su clip; una hora que la zona no tiene la deja en la suya',
+    tzT.hour==='tarde'&&/terraza\.webp$/.test(tzT.photo.src)&&tzT.layers.every(l=>/terraza-nb3-/.test(l.media.src))&&/terraza-clip\.webm$/.test(tzT.clip?.src||'')&&/caer la tarde/.test(tzT.text)&&
+    tzD.hour==='noche'&&/terraza-noche\.webp$/.test(tzD.photo.src),JSON.stringify({t:tzT.photo.src,d:tzD.photo.src}));
+  const v1=M.atHour({hour:'noche',photo:{src:'a'},layers:[1],clip:{src:'c'},variants:[{hour:'tarde',photo:{src:'b'}}]},'tarde').x;
+  check('modelo · una variante con foto propia no hereda los planos ni el clip de la otra hora',v1.photo.src==='b'&&v1.layers.length===0&&v1.clip===null);
+  check('coherencia · por las aberturas de la sala se cargan los planos de la terraza de noche',
+    M.throughMedia(S,sala).some(m=>/terraza-noche-fondo/.test(m.src))&&!M.throughMedia(S,sala).some(m=>/terraza-nb3-/.test(m.src)));
+  await toVisit(page);
+  await page.evaluate(()=>window.RestaurantImmersiveVisit.open('sala'));await settled(page);await frame(page);await sleep(600);
+  let s=await st(page);
+  const nightThrough=s.openings.length>0&&s.openings.every(o=>o.layers.length&&o.layers.every(l=>/terraza-noche-/.test(l.src)));
+  check('página · en la sala, por el arco se ve la terraza de noche',s.scene==='sala'&&s.hour===''&&nightThrough,JSON.stringify(s.openings.map(o=>o.layers.map(l=>file(l.src)))));
+  await page.screenshot({path:path.join(OUT,'n-01-sala-noche.png')});
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.hour`,'tarde'),KEY);await sleep(800);
+  await page.evaluate(()=>window.RestaurantImmersiveVisit.open('sala'));await settled(page);await frame(page);await sleep(600);
+  s=await st(page);
+  check('página · con la visita «al atardecer», el arco enseña la terraza de tarde',s.hour==='tarde'&&s.openings.some(o=>o.layers.some(l=>/terraza-nb3-/.test(l.src))),
+    JSON.stringify({hour:s.hour,o:s.openings.map(o=>o.layers.map(l=>file(l.src)))}));
+  check('día y noche · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
 /* ------------------------------------------- 7 · Studio → página → Preview → recarga */
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
@@ -824,6 +864,14 @@ const metrics={};
   if(hasCb){await page.locator(`#studio [data-ivss-scene-field="${ci}:useClip"]`).check();await sleep(300)}
   const uc1=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].useClip,[KEY,ci]);
   check('Studio · «Usar el clip» escribe en el Project State',hasCb&&uc0===false&&uc1===true,JSON.stringify({hasCb,uc0,uc1}));
+  /* corte O · día y noche: «Hora de la visita» ofrece cada zona a su hora y las horas que existen, y escribe */
+  const hsel=page.locator(`#studio [data-ivss-path="${KEY}.hour"]`);
+  const hopts=await hsel.evaluate(e=>[...e.options].map(o=>o.value)).catch(()=>[]);
+  if(hopts.includes('tarde'))await hsel.selectOption('tarde');await sleep(300);
+  const h1=await page.evaluate(k=>window.RestaurantStudioConfig.get(`${k}.hour`),KEY);
+  if(hopts.length)await hsel.selectOption('');await sleep(300);
+  const h0=await page.evaluate(k=>window.RestaurantStudioConfig.get(`${k}.hour`),KEY);
+  check('Studio · «Hora de la visita»: cada zona a su hora, al atardecer o de noche; escribe en el Project State',hopts.join()===',tarde,noche'&&h1==='tarde'&&!h0,JSON.stringify({hopts,h1,h0}));
   /* corte M2 · editor de aberturas de la fachada e interruptor «Aberturas vivas» */
   const fi=S0.scenes.findIndex(x=>x.id===T0[0].id),fOps=S0.scenes[fi].openings;
   await page.evaluate(id=>{const d=document.querySelector(`#studio details[data-ivss-scene="${id}"]`);d.open=true;d.querySelector('details.ivss-adv').open=true},T0[0].id);
