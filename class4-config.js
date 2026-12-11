@@ -273,3 +273,41 @@ window.RestaurantDefaults.modules.menuWall={
     {"id": "miel", "dishId": "dish-06", "image": "assets/menu-wall/lumina/dish-06-plato.webp", "hover": "assets/depth-carousel/dish-06-food.webp"}
   ]
 };
+
+/* CLASS 43 — Visita inmersiva por zonas. Apagada por defecto. Escenas DEMO (Nano Banana 2,
+   ver assets/immersive-visit/PROVENANCE.json): fachada con portal en la puerta → sala →
+   terraza en capas registradas. La cocina está contemplada sin medios: se omite hasta que
+   tenga foto. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.immersiveVisit={
+  enabled:false,
+  demoMedia:true,
+  eyebrow:'Visita',
+  title:'Conoce el restaurante antes de venir',
+  lead:'Entra desde la calle, recorre la sala y asómate a la terraza.',
+  mode:'guided',
+  start:'fachada',
+  intensity:0.6,
+  scenes:[
+    {id:'fachada',zone:'fachada',name:'La llegada',kicker:'Fachada',
+      text:'La puerta abierta sobre la calle empedrada, con el olivo junto a la entrada.',
+      photo:{src:'assets/immersive-visit/fachada.webp'},focus:{x:0.5,y:0.55},
+      portal:{x:0.5,y:0.538,w:0.135,h:0.51},
+      cta:{action:'next',label:'Entrar'},link:{label:'Cómo llegar',href:'#visit'}},
+    {id:'sala',zone:'sala',name:'La sala',kicker:'Sala y barra',
+      text:'Arcos de piedra, la barra de mármol y, al fondo, la luz de la terraza.',
+      photo:{src:'assets/immersive-visit/sala.webp'},focus:{x:0.5,y:0.45},
+      cta:{action:'next'}},
+    {id:'cocina',zone:'cocina',name:'La cocina',kicker:'Cocina',
+      text:'El pase y el fuego, cuando el restaurante tenga sus fotos.',cta:{action:'next'}},
+    {id:'terraza',zone:'terraza',name:'La terraza',kicker:'Terraza',
+      text:'Mesas sobre el mar al caer la tarde.',
+      photo:{src:'assets/immersive-visit/terraza.webp'},focus:{x:0.62,y:0.55},
+      layers:[
+        {role:'fondo',media:{src:'assets/immersive-visit/terraza-fondo.webp'},depth:0},
+        {role:'medio',media:{src:'assets/immersive-visit/terraza-medio.webp'},depth:0.45},
+        {role:'primer',media:{src:'assets/immersive-visit/terraza-mesa.webp'},depth:1}
+      ],
+      cta:{action:'reserve',label:'Reservar en la terraza'}}
+  ]
+};

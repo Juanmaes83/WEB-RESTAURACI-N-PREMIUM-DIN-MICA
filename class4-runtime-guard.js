@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,menuWallPromise=null,menuWallStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,menuWallPromise=null,menuWallStudioPromise=null,immersiveVisitPromise=null,immersiveVisitStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -173,6 +173,7 @@
     if(cfg('modules.memories.enabled')===true)loadMemories();
     if(cfg('anatomy.enabled')===true)loadAnatomy();
     if(cfg('modules.menuWall.enabled')===true)loadMenuWall();
+    if(cfg('modules.immersiveVisit.enabled')===true)loadImmersiveVisit();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -187,6 +188,18 @@
     await loadMenuWall();
     await script('class38-menu-wall-studio.js','menuWallStudioRuntime');
   })().catch(e=>{menuWallStudioPromise=null;console.error('[progressive] menu wall studio',e)});
+
+  /* CLASS 43 — Visita inmersiva. OFF no descarga nada; ON carga modelo + motor (las fotos,
+     sólo al acercarse a la sección); el panel de Studio sólo con el Studio. */
+  const loadImmersiveVisit=()=>immersiveVisitPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v43.css','immersive-visit-styles');
+    await chain(['class43-immersive-visit-model.js','class43-immersive-visit-engine.js']);
+  })().catch(e=>{immersiveVisitPromise=null;root.dataset.immersiveVisit='error';console.error('[progressive] immersive visit',e)});
+  const loadImmersiveVisitStudio=()=>immersiveVisitStudioPromise??=(async()=>{
+    await loadImmersiveVisit();
+    await script('class43-immersive-visit-studio.js','immersiveVisitStudioRuntime');
+  })().catch(e=>{immersiveVisitStudioPromise=null;console.error('[progressive] immersive visit studio',e)});
 
   const loadMemories=()=>memoriesPromise??=(async()=>{
     if(window.parent!==window)return;
@@ -219,7 +232,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadMenuWallStudio(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadMenuWallStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -227,7 +240,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadMenuWall,loadMenuWallStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadMenuWall,loadMenuWallStudio,loadImmersiveVisit,loadImmersiveVisitStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});
