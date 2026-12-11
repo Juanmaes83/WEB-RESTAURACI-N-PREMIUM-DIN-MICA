@@ -1,8 +1,8 @@
 {
   "mode": "red",
-  "commit": "38563c7",
-  "passed": 78,
-  "total": 78,
+  "commit": "51c631b",
+  "passed": 85,
+  "total": 85,
   "status": "PASS",
   "checks": [
     {
@@ -131,6 +131,41 @@
       "detail": ""
     },
     {
+      "name": "zona · elegir «Barra del chef» con Terraza 2 elegida la suelta: ni ficha ni 3D enseñan una mesa que no está en la lista",
+      "ok": true,
+      "detail": "{\"sel\":\"\",\"card\":\"\",\"three\":\"\"}"
+    },
+    {
+      "name": "zona · la columna explica por qué y qué hacer",
+      "ok": true,
+      "detail": "Terraza 2 no está en Barra del chef: elige una mesa de esta zona."
+    },
+    {
+      "name": "zona · la cámara 3D encuadra la barra, sin rótulo de mesa, y atenúa las demás zonas",
+      "ok": true,
+      "detail": "{\"fx\":\"795.0\",\"barra\":\"795.0\",\"cap\":\"\",\"dimOut\":true}"
+    },
+    {
+      "name": "zona · elegir Barra 2 en la lista: plano, lista, 3D y ficha la señalan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zona · con «Terraza» filtrada, una mesa de la sala elegida en el plano lleva el filtro a la sala",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zona · una mesa RETENIDA no se suelta al cambiar de zona (solo con su botón)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zona · al soltarla con «Barra del chef» filtrada, la mesa de la sala deja de estar elegida",
+      "ok": true,
+      "detail": "{\"ph\":\"idle\",\"sel\":\"\",\"pick\":\"Mesa 1 · ventanal no está en Barra del chef: elige una mesa de esta zona.\"}"
+    },
+    {
       "name": "reserva · «Reservar esta mesa» la retiene con cuenta atrás y pide los datos",
       "ok": true,
       "detail": "Retenida para ti · 5:00"
@@ -148,7 +183,7 @@
     {
       "name": "reserva · confirmada con referencia; el plano la marca",
       "ok": true,
-      "detail": "DEMO-R9P4V"
+      "detail": "DEMO-UPGNC"
     },
     {
       "name": "reserva · cancelar libera la mesa",

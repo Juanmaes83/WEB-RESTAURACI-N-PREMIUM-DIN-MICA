@@ -94,6 +94,9 @@ async function boot(page,{enable=true}={}){
   if(enable){await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.enabled`,true),KEY);await ready(page)}
   return errors;
 }
+/* «Importar JSON» escucha solo cuando boot() ya leyó el almacenamiento (bindStudio). Un archivo
+   elegido antes se pierde sin error. #undo-btn recibe su manejador en la misma instrucción. */
+const importable=page=>page.waitForFunction(()=>typeof document.querySelector('#undo-btn')?.onclick==='function',null,{timeout:30000});
 const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.reservations==='ready'&&window.RestaurantReservations?.state().mounted&&!window.RestaurantReservations.state().loading,null,{timeout:20000});
 const st=page=>page.evaluate(()=>window.RestaurantReservations.state());
 const idle=page=>page.waitForFunction(()=>{const s=window.RestaurantReservations.state();return !s.loading},null,{timeout:8000}).catch(()=>{});
@@ -176,6 +179,37 @@ let consoleErrors=[];
   await page.locator('#reservations .r3-table[data-r3-table="t2"]').click({force:true});await idle(page);await sleep(400);
   s=await st(page);
   check('3D · clic en una mesa de la vista 3D la elige también en plano, lista y ficha',s.selected==='t2'&&s.threeSelected==='t2'&&agree(s));
+  /* filtro de zona: lo que se ve y lo elegido cuentan lo mismo (aviso del 11/12/2026) */
+  const zoneBtn=id=>page.locator(`#reservations .rv-zone[data-rv-zone="${id}"]`);
+  const cam=()=>page.evaluate(()=>{const w=document.querySelector('#reservations .r3-world'),c=window.RestaurantStudioConfig.get('modules.reservations')||window.RestaurantDefaults.modules.reservations;
+    const z=id=>{const q=c.plan.zones.find(x=>x.id===id);return q?((q.x+q.w/2)*1000/c.plan.width).toFixed(1):''};
+    return {fx:parseFloat(w.style.getPropertyValue('--fx')).toFixed(1),barra:z('barra'),cap:document.querySelector('#reservations .r3-cap').textContent,
+      dimOut:[...document.querySelectorAll('#reservations .r3-table')].every(b=>b.classList.contains('is-dim')===!/^b/.test(b.dataset.r3Table))}});
+  await zoneBtn('barra').click();await sleep(500);
+  s=await st(page);let c3=await cam();
+  check('zona · elegir «Barra del chef» con Terraza 2 elegida la suelta: ni ficha ni 3D enseñan una mesa que no está en la lista',
+    s.zone==='barra'&&s.selected===''&&s.card===''&&s.threeSelected===''&&s.visible.join()==='b1,b2,b3'&&s.listSelected.length===0&&s.planSelected.length===0,JSON.stringify({sel:s.selected,card:s.card,three:s.threeSelected}));
+  check('zona · la columna explica por qué y qué hacer',/Terraza 2 no está en Barra del chef/.test(s.pick)&&await page.locator('#reservations .rv-pick').isVisible(),s.pick);
+  check('zona · la cámara 3D encuadra la barra, sin rótulo de mesa, y atenúa las demás zonas',c3.fx===c3.barra&&c3.cap===''&&c3.dimOut,JSON.stringify(c3));
+  await shot(page,'d-02b-zona-barra.png');
+  await list(page,'b2').click();await idle(page);await sleep(500);
+  s=await st(page);c3=await cam();
+  check('zona · elegir Barra 2 en la lista: plano, lista, 3D y ficha la señalan',s.selected==='b2'&&agree(s)&&s.threeSelected==='b2'&&/^Barra 2/.test(c3.cap)&&s.pick==='');
+  await zoneBtn('terraza').click();await sleep(300);
+  await page.locator('#reservations [data-rv-view="plan"]').click();
+  await plan(page,'s1').click({force:true});await idle(page);
+  s=await st(page);
+  check('zona · con «Terraza» filtrada, una mesa de la sala elegida en el plano lleva el filtro a la sala',s.selected==='s1'&&s.zone==='sala'&&s.visible.includes('s1')&&agree(s)&&
+    await zoneBtn('sala').getAttribute('aria-pressed')==='true');
+  await act(page,'hold').click();await phase(page,'holding');
+  await zoneBtn('barra').click();await sleep(300);
+  s=await st(page);
+  check('zona · una mesa RETENIDA no se suelta al cambiar de zona (solo con su botón)',s.phase==='holding'&&s.selected==='s1'&&s.card==='s1');
+  await act(page,'release').click();await sleep(400);
+  s=await st(page);
+  check('zona · al soltarla con «Barra del chef» filtrada, la mesa de la sala deja de estar elegida',s.phase==='idle'&&s.selected===''&&s.card===''&&/Mesa 1.* no está en Barra del chef/.test(s.pick),JSON.stringify({ph:s.phase,sel:s.selected,pick:s.pick}));
+  await zoneBtn('all').click();await sleep(200);
+  await page.locator('#reservations [data-rv-view="3d"]').click();await sleep(300);
   await page.locator('#reservations [data-rv-view="plan"]').click();
   /* retener → confirmar → cancelar */
   await plan(page,'s1').click();await idle(page);
@@ -468,6 +502,7 @@ let consoleErrors=[];
   check('recarga tras «Guardado» · titular, nombre y posición siguen ahí',s.title===TITLE&&s.tables.find(x=>x.id==='s2')?.name===NAME&&
     await page.evaluate(([k,a])=>window.RestaurantStudioConfig.get(`${k}.tables`).find(t=>t.id==='s8').x===a,[KEY,after]));
   /* MAREA */
+  await importable(page);
   await page.locator('#import-config').setInputFiles(PRESET).catch(async()=>{await sleep(500);await page.locator('#import-config').setInputFiles(PRESET)});
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('brand.name')==='MAREA',null,{timeout:15000});
   const mc=JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.reservations;
@@ -489,6 +524,7 @@ let consoleErrors=[];
 {
   const ctx=await browser.newContext({...devices['iPhone 13'],deviceScaleFactor:2});
   const page=await ctx.newPage(),errors=await boot(page,{enable:false});
+  await importable(page);
   await page.locator('#import-config').setInputFiles(PRESET).catch(()=>{});
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('brand.name')==='MAREA',null,{timeout:15000}).catch(()=>{});
   await ready(page).catch(()=>{});

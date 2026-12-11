@@ -88,7 +88,10 @@ html.rv-lock{overflow:hidden}
 .rv-ptable.is-sel .rv-chair{background:var(--rv-acc)}
 .rv-ptable.is-held .rv-top{animation:rv-pulse 1.6s ease-in-out infinite}
 .rv-ptable.is-done .rv-top{box-shadow:0 0 0 3px rgba(0,0,0,.6),0 0 0 5px #fff}
-.rv-ptable.is-dim{opacity:.22;pointer-events:none}
+/* otra zona: atenuada pero elegible, como en el 3D; al elegirla, el filtro pasa a su zona */
+.rv-ptable.is-dim{opacity:.22}
+.rv-ptable.is-dim:hover{opacity:.5}
+.r3-table.is-dim:hover{opacity:.5}
 .rv-ptable:focus-visible{outline:none}
 .rv-ptable:focus-visible .rv-top{outline:2px solid #fff;outline-offset:3px}
 @keyframes rv-pulse{50%{box-shadow:0 0 0 3px rgba(0,0,0,.6),0 0 0 9px color-mix(in srgb,var(--rv-acc) 40%,transparent)}}
@@ -109,6 +112,7 @@ html.rv-lock{overflow:hidden}
 .rv-ltable:not(.is-free):not(.is-sel){opacity:.6;cursor:not-allowed}
 .rv-ltable.is-sel{border-color:var(--rv-acc);box-shadow:inset 3px 0 0 var(--rv-acc)}
 .rv-ltable.is-dim{display:none}
+.rv-pick{margin:0;padding:12px 14px;border:1px dashed var(--rv-line);border-radius:10px;color:var(--rv-mute);font-size:13px;line-height:1.45}
 .rv-card{padding:14px;border-radius:10px;border:1px solid var(--rv-line);background:var(--rv-panel);display:grid;gap:6px}
 .rv-card-zone{margin:0;font:600 11px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--rv-mute)}
 .rv-card-name{margin:0;font:400 26px/1.05 var(--serif,'Italiana',serif)}
