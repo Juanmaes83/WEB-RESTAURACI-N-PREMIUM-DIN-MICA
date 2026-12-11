@@ -810,6 +810,11 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
   - **class43 con recursos locales:** la muestra del cruce por la puerta se tomaba a los 260 ms fijos tras «Entrar», pero el cruce espera a que la zona siguiente esté lista. Ahora se espera a la escena entrante (`2ce6cd7` en M2, llevado a N `484099c` y O `9e6e77a`). Resultado: 100/100 con red, con recursos locales y con recursos locales más CPU ×4.
   - **class31, «cinta sin fin»:** falló 1 de 16 veces. Se medía a los 170 ms fijos con la cinta aún llegando a su sitio. Ahora se espera además a que esté quieta (`5b6fb1d`, `feature/cinta`). Resultado: 46/46 normal y con CPU ×4.
 - **Integración @ `70090b6`.**
+- **CI del #92 sobre `70090b6`: 39/40.** Solo falló class41 (Reservas), con un timeout en la línea 195 porque el botón de «Barra 2» estaba deshabilitado.
+  - **Causa:** en la demo, la ocupación es un hash de fecha|hora|mesa y la página usa «hoy». El resultado dependía del día en que corría la CI: el 11/12 «Barra 2» salía ocupada. Ya había fallado igual en otra ejecución.
+  - **Arreglo:** en las secciones de demo (3–7), un script de inicio desplaza solo `Date` al martes 08/12/2026 10:00. Los temporizadores siguen siendo reales, así que la cuenta atrás corre. Las secciones con servidor simulado siguen con la hora real.
+  - Commit `64816ef`, rama `feature/reservas`. Resultado: 86/86 con red y con recursos locales.
+- **Integración @ `5495841`.**
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
