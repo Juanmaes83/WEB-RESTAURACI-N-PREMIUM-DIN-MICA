@@ -541,9 +541,16 @@
               {
                 "role": "medio",
                 "media": {
-                  "src": "assets/immersive-visit/marea-barra-medio.webp"
+                  "src": "assets/immersive-visit/marea-barra-mueble.webp"
                 },
-                "depth": 0.45
+                "depth": 0.42
+              },
+              {
+                "role": "sujeto",
+                "media": {
+                  "src": "assets/immersive-visit/marea-barra-sujeto.webp"
+                },
+                "depth": 0.6
               },
               {
                 "role": "primer",
@@ -639,11 +646,18 @@
                 "depth": 0
               },
               {
+                "role": "sujeto",
+                "media": {
+                  "src": "assets/immersive-visit/marea-cocina-sujeto.webp"
+                },
+                "depth": 0.44
+              },
+              {
                 "role": "medio",
                 "media": {
-                  "src": "assets/immersive-visit/marea-cocina-medio.webp"
+                  "src": "assets/immersive-visit/marea-cocina-mueble.webp"
                 },
-                "depth": 0.5
+                "depth": 0.52
               },
               {
                 "role": "primer",

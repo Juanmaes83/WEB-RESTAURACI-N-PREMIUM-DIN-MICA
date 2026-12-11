@@ -32,7 +32,7 @@
       después del relevo); botones de hueco con ratón y con teclado (y ocultos si apenas
       asoman); movimiento reducido: cambio instantáneo y vista quieta; «Aberturas vivas»
       apagado devuelve el portal clásico; MAREA en escritorio y en móvil; precarga de lo que
-      se ve por las aberturas; encuadre propio por hueco (la puerta enseña la sala); editor de aberturas en el Studio.
+      se ve por las aberturas; encuadre propio por hueco (la puerta enseña la sala); plano sujeto (personas en su propio plano); editor de aberturas en el Studio.
 
    Ningún texto ni id está escrito aquí: todo se lee de la configuración.
 
@@ -472,6 +472,21 @@ const metrics={};
   const page=await ctx.newPage(),{errors}=track(page);
   await boot(page);
   const S=await cfgOf(page),T=M.tour(S);
+  /* plano sujeto: las personas en su propio plano (sala de LÚMINA; barra y cocina de MAREA) */
+  {
+    const MP=M.normalize(JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.immersiveVisit);
+    const roles=x=>x?x.layers.map(l=>`${l.role}:${l.depth}`):[],dOf=(x,r)=>x?.layers.find(l=>l.role===r)?.depth;
+    const sala=S.scenes.find(x=>x.id==='sala'),barra=MP.scenes.find(x=>x.id==='barra'),cocina=MP.scenes.find(x=>x.id==='cocina');
+    const between=x=>dOf(x,'medio')<dOf(x,'sujeto')&&dOf(x,'sujeto')<dOf(x,'primer');
+    check('sujeto · personas en su propio plano: sala y barra con fondo, mueble, sujeto y primer (el sujeto, entre el mueble y el primer plano); en la cocina, los cocineros DETRÁS de la parrilla',
+      sala?.layered&&sala.layers.length===4&&between(sala)&&barra?.layered&&barra.layers.length===4&&between(barra)&&
+      cocina?.layered&&cocina.layers.map(l=>l.role).join()==='fondo,sujeto,medio,primer'&&dOf(cocina,'sujeto')<dOf(cocina,'medio'),
+      JSON.stringify({sala:roles(sala),barra:roles(barra),cocina:roles(cocina)}));
+    await toVisit(page);
+    await page.evaluate(()=>window.RestaurantImmersiveVisit.open('sala'));await settled(page);await frame(page);
+    const sl=(await st(page)).layers.map(l=>l.role);
+    check('sujeto · la sala se pinta con sus cuatro planos (fondo, medio, sujeto, primer)',sl.join()==='fondo,medio,sujeto,primer',sl.join());
+  }
   await toVisit(page);
   await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await frame(page);
   const clip=await page.locator('#immersive-visit .ivs-stage').boundingBox();
