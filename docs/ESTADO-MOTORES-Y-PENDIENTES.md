@@ -674,12 +674,12 @@ Todo está subido; nada queda sólo en local. Reglas de siempre: borradores, sin
   - generadas y subidas dos capas DEMO con `nano_banana_2_1`, 2 créditos cada una, en `assets/process-story/sources/` con su PROVENANCE.json.
 
 ### Pendiente inmediato, por orden
-1. **Confirmar con el usuario el orden de los siguientes cortes** (pregunta abierta el 11/12):
+1. **Orden confirmado por el usuario el 11/12**: prueba de class41 (hecho, ver abajo) → M → N → O → variantes 5.1–5.6. Cortes:
    - M · Visita inmersiva perceptible (capas por escena, dolly y portal más marcados);
    - N · medios MAREA propios con Nano Banana 2.x y el desajuste de ids de `MAREA-SYNCED-CATALOG`;
    - O · profundidad en Chef, Atmósfera y Origen, cocina, día/noche y un vídeo corto por zona: **estimar coste y preguntar presupuesto y modelo de vídeo antes de generar**;
    - variantes 5.1–5.6 de la sección 5.
-2. **Endurecer `tests/class41-reservations-e2e.mjs` (#82), pendiente de confirmar**: tras fijar `demo.holdSeconds=2`, esperar a que el motor lo aplique antes de pulsar «Reservar esta mesa» (ver «Hecho», regresiones del 11/12).
+2. ~~Endurecer `tests/class41-reservations-e2e.mjs` (#82)~~ **hecho**: `feature/reservas` 0ebd903 espera a `RestaurantReservations.refresh()` tras fijar `demo.holdSeconds=2` y comprueba que la retención sale con esa duración (1983 ms). 86/86 con red y con recursos locales, en la rama y en `review/motores-27-30` 277aa24, ya desplegada en el alias de Vercel (`dpl_9gC2Xydj9QM7hM73NG2T7HogXyC9`).
 3. **Intermitente de `tests/restaurant-motion-pilot-e2e.mjs`**: lee `scrollWidth` en móvil mientras hay animaciones en marcha (400 frente a 390; a los 6 s vale 390). Pasa 1 de 3 en local, también en e1b1dfb. Propuesta: esperar a que termine la transición antes de medir.
 
 ### Árboles de trabajo de la sesión (efímeros)
