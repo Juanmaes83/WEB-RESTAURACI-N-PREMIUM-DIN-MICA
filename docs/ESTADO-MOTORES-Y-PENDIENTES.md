@@ -1,7 +1,7 @@
 # Motores desde referencias: estado y pendientes
 
-**Actualizado:** 11/12/2026 (cortes M2 y N cerrados; review `0c40cde`)  
-**Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
+**Actualizado:** 11/12/2026, noche (cortes M, M2, N y O en curso; review `ce92009`). **Estado real y fases para cerrar el proyecto: sección 13.**  
+**Base:** `main@388e48a` (sin cambios de esta tanda). Ninguna PR de esta línea está fusionada en `main`; #88 y #89 figuran como «fusionadas» sólo en `review/motores-27-30` (ver 13.1).  
 **Preview canónica:** rama `review/motores-27-30`. Es el destino de revisión de los motores y módulos de este documento. [Abrir Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 
 Este documento es la lista única de lo hecho y de lo pendiente en la línea «motores nuevos a partir de vídeos y prompts de referencia». Cuando se termine o se apruebe una pieza, se actualiza aquí en la misma PR.
@@ -10,7 +10,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Veintiuna PR en borrador de esta línea (#64 a #85), ninguna fusionada en `main`, nada en Producción.
+- **(Corregido 11/12, noche)** PR de esta línea: #64 a #87 abiertas en borrador (#79 lista, sin fallos), #88 y #89 cerradas por GitHub al quedar sus commits en `review/motores-27-30` (13.1). Ninguna fusionada en `main`, nada en Producción.
   - Motores: Class 27 a 43.
   - Además: el arreglo de «Módulos» (#68), este documento (#70), las pruebas con red y con recursos locales (#77) y el arreglo del guardado obsoleto en la Preview del Studio (#84).
 - Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
@@ -22,7 +22,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 - Tras unir Reservas (Class 41) en la rama de revisión (commit `5bc6a5d`) se han vuelto a pasar en serie: Reservas en los dos modos (78/78), Luz rasante 116/116, Muro 54/54, Medidor 123/123, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir Del obrador a la caja (Class 42) en la rama de revisión (commit `3ec9e6a`) se han vuelto a pasar en serie: el obrador en los dos modos (50/50), Pedido 50/50, Pizza Slice Orbit, Half Orbit 24/24, Reservas 78/78, Muro 54/54, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir la Visita inmersiva (Class 43) en la rama de revisión (commits `607a32d` y `fe8c060`, sobre tu `c133333`) se han vuelto a pasar en serie: la Visita en los dos modos (54/54), el obrador en los dos modos (50/50, tras corregir una carrera de su prueba, ver sección 7), Reservas 78/78, Muro 54/54, Medidor 123/123, Luz rasante 116/116, Pizza Slice Orbit 94/94, Half Orbit 24/24, gobernanza 22/22, la Preview real del Studio en los dos modos y el Project Model. Preview comprobada en Vercel (sección 7).
-- La sección 4 queda cubierta con pilotos de demostración (4.1 a 4.12). **Siguiente pieza: por decidir.** Opciones: las variantes de la sección 5, la ampliación de 4.12 (cocina, día y noche, clip por zona) o el corte de medios de MAREA (sección 7).
+- La sección 4 queda cubierta con pilotos de demostración (4.1 a 4.12). **Siguiente pieza: por decidir.** Opciones: las variantes de la sección 5, la ampliación de 4.12 (cocina, día y noche, clip por zona) o el corte de medios de MAREA (sección 7). **(Superado: el orden se fijó el 11/12 → cortes M, N, O y después las variantes de la sección 5; ver sección 13.)**
 
 ### 1.1 Hecho
 
@@ -453,7 +453,7 @@ Más tres ramas sin PR:
     - **Arreglo en #84:** cada motor anota la elección antes de esperar y solo aplica lo guardado si nadie eligió otra cosa. Prueba de carrera nueva (`tests/studio-preview-motion-race-e2e.mjs`, almacenamiento del iframe retrasado 1,8 s): sin arreglo 6/11, con arreglo 11/11 en los dos modos. CI con el arreglo: **1 fallo en 180 vueltas**. Ese caso residual (cambio a Depth Carousel 149 ms después de Half Orbit, sin restauración) no tiene pila capturada y queda abierto en #84.
     - Fuera del corte: `main`, la concurrencia global y el tiempo de espera de 30 s. `class12-pizza-premium` falla 89/90 con y sin el arreglo (anterior, anotado en #84). [PR #84](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/84)
 - **Carrera de la prueba de Class 42, corregida** (11/12/2026, commit `7fa0fac` en `feature/obrador`, unido en revisión). La prueba elegía el preset cuando `RestaurantStudioConfig` ya existía pero antes de que el Studio enlazara «Importar JSON» (eso ocurre tras leer el almacenamiento), y el archivo se perdía sin error. En revisión falló en 2 de 3 pasadas completas y en 2 de 56 importaciones sueltas; en `c133333`, ningún fallo en 4 pasadas y 12 importaciones. La Visita no interviene (no está activa en ese preset); solo cambia el momento. Con `loadProject` retrasado 1,5 s se pierden 4 de 4 sin la espera y 0 de 4 con ella. Ahora espera al manejador de `#undo-btn`, que se asigna en la misma instrucción. Las aserciones no cambian. Afecta solo a la prueba: una persona no puede importar antes de abrir el Studio. Class 39 y 40 ya reintentan; **Class 41 importa tras recargar con el mismo patrón** y hoy pasa: pendiente aplicarle la misma espera.
-- **Coherencia de medios y fichas de MAREA:** `MAREA-ORDER`, `MAREA-CONVEYOR` y `MAREA-CLASS06` comparten tres URLs de la carta de LÚMINA con otros platos. `OBRADOR-PRUEBA` hereda esas tres imágenes en sus platos adicionales, además de tener sus propias imágenes para las pizzas. Corregir en un corte de medios separado, contrastando cada foto y texto con su plato. `MAREA-SYNCED-CATALOG` tiene platos `m-01` a `m-03` y textos de detalle bajo `dish-01` a `dish-03`. Revisar el contenido en ES/EN antes de asociarlo a los IDs correctos. Validar importación, ficha y Pedido donde aplique.
+- ~~Coherencia de medios y fichas de MAREA~~ **Resuelto en el corte N** (`feature/marea-medios` 8c97ab9, sección 12): fotos propias para dish-01 a dish-03 en los 11 presets de MAREA y en OBRADOR-PRUEBA, y textos ES/EN de `MAREA-SYNCED-CATALOG` bajo m-01 a m-03. Texto original: **Coherencia de medios y fichas de MAREA:** `MAREA-ORDER`, `MAREA-CONVEYOR` y `MAREA-CLASS06` comparten tres URLs de la carta de LÚMINA con otros platos. `OBRADOR-PRUEBA` hereda esas tres imágenes en sus platos adicionales, además de tener sus propias imágenes para las pizzas. Corregir en un corte de medios separado, contrastando cada foto y texto con su plato. `MAREA-SYNCED-CATALOG` tiene platos `m-01` a `m-03` y textos de detalle bajo `dish-01` a `dish-03`. Revisar el contenido en ES/EN antes de asociarlo a los IDs correctos. Validar importación, ficha y Pedido donde aplique.
 
 - Revisión por Codex de las PR #64 a #76. Ninguna está aprobada todavía.
 - **Carreras de las pruebas de Class 32 y Class 33: corregidas** (10/12/2026). Se usan esperas a condiciones observables en lugar de pausas fijas, y las aserciones no cambian.
@@ -674,7 +674,7 @@ Todo está subido; nada queda sólo en local. Reglas de siempre: borradores, sin
   - generadas y subidas dos capas DEMO con `nano_banana_2_1`, 2 créditos cada una, en `assets/process-story/sources/` con su PROVENANCE.json.
 
 ### Pendiente inmediato, por orden
-1. **Orden confirmado por el usuario el 11/12**: prueba de class41 (hecho, ver abajo) → M → N → O → variantes 5.1–5.6. Cortes:
+1. **Orden confirmado por el usuario el 11/12**: prueba de class41 (hecho, ver abajo) → M → N → O → variantes 5.1–5.6. Cortes: **Estado (11/12, noche):** class41 ✔ · M ✔ (#86) · M2 ✔ (#87) · N ✔ (#88, cerrada por GitHub) · O en curso (#89, cerrada por GitHub; falta la profundidad de la home) · 5.1–5.6 sin empezar.
    - M · Visita inmersiva perceptible (capas por escena, dolly y portal más marcados);
    - N · medios MAREA propios con Nano Banana 2.x y el desajuste de ids de `MAREA-SYNCED-CATALOG`;
    - O · profundidad en Chef, Atmósfera y Origen, cocina, día/noche y un vídeo corto por zona: **estimar coste y preguntar presupuesto y modelo de vídeo antes de generar**;
@@ -711,7 +711,7 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
   - **Anterior y sin arreglar aquí:** class37 Loupe con recursos locales da 56/58 (dos comprobaciones de aumento con la foto en alta), y falla igual en b3ea6e6 sin el corte. Con red, 58/58.
   - Integrado en `review/motores-27-30` **0c40cde** (merge normal, 15 módulos). Mismo árbol que el probado. Vercel `dpl_2R6P25r6SDz6bxbsVgFz4j6tDz67` READY sirve 0c40cde y la PROVENANCE nueva.
   - Créditos de la sesión: 5,25 (sujeto) + 6 (platos MAREA) = 11,25.
-- **Corte O · la escena respira (#89, `feature/visita-respira` d3ae153 → b8d2b7a): EN CURSO (1.ª parte, arco de la sala y día y noche hechos).**
+- **Corte O · la escena respira (#89 cerrada por GitHub, ver 13.1; `feature/visita-respira` d3ae153 → b8d2b7a): EN CURSO (1.ª parte, arco de la sala y día y noche hechos; falta la profundidad de la home).**
   - Vídeo: el usuario eligió **Seedance 2.5 a 35 créditos por clip**. 7 clips (LÚMINA 4, MAREA 3) = **245 créditos**, sin repeticiones.
   - **Clip en reposo** (motor, modelo, Studio):
     - tras 4 s de deriva los planos se asientan en la foto y el clip aparece encima;
@@ -741,4 +741,74 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
     - **pendiente con aprobación:** clip nocturno de la terraza (Seedance 2.5, 35 créditos).
   - **Falta en el corte O:** profundidad en Chef, Atmósfera y Origen.
     - Observado para la profundidad de la home: Atmósfera usa la misma imagen que el hero.
-- **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11b.md`.
+- **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11d.md` (sustituye a 11b y 11c).
+
+## 13. Estado real y fases para cerrar el proyecto (11/12/2026, noche)
+
+Revisión hecha contra GitHub, Vercel y `docs/ROADMAP-EXECUTION-NEXT.md` / `docs/PROJECT-STATE-CLOSEOUT-2026-09-21.md` de `main`. Lo observado va marcado; lo inferido también.
+
+### 13.1 Trazabilidad: #88 y #89
+- **Observado:** #88 (corte N) y #89 (corte O) figuran como **MERGED** en `review/motores-27-30` (11/12, 14:26 y 15:37). Se crearon con esa base en lugar de apilarse como #85 → #86 → #87; al subir la rama de revisión, que ya contenía sus commits, GitHub las dio por fusionadas. Nadie pulsó «fusionar»; `main` y Producción no se tocaron.
+- Consecuencia: los commits posteriores del corte O (`204b134`, `cb0a45b`, `b8d2b7a`) están en `feature/visita-respira` y en la revisión, pero en ninguna PR abierta.
+- **Arreglo (13.4, paso 1):** PR nuevas en borrador, apiladas: N `feature/marea-medios` → `feature/visita-conectada`, y O `feature/visita-respira` → `feature/marea-medios`. Regla para el futuro: **una PR de corte nunca tiene como base la rama de revisión.**
+
+### 13.2 Inventario (observado)
+- PR abiertas #58–#87, todas en borrador. Base `main`: #58–#61, #64–#79. Apiladas: #62 → #60, #63 → #62, #80/#81/#82/#84/#85 → `feature/muro-carta`, #83 → `feature/pedido`, #86 → #85, #87 → #86.
+- **`review/motores-27-30` (ce92009) contiene todas las ramas de esas PR**, salvo la Platform Layer (#60, #62 y #63, fuera por regla) y este documento (#70).
+- `main` (388e48a) es ancestro de la revisión: 162 commits, 736 archivos, +51 032 / −51 líneas. Las 51 líneas quitadas son ajustes dentro de archivos (arreglos de #84, #68 y #79 y medios del corte N), no trabajo borrado.
+- **CI por PR:** sólo #79 está entera en verde. Rojos por categoría:
+  - class5 y class6 (runner ubuntu-26.04): los arregla #79;
+  - seo-foundation: lo arregla #68 (importación v5);
+  - class38: intermitente de 2 px;
+  - class30, class35, class41 y class43 en #67, #82, #86, #87 y #89: **por diagnosticar** sobre la integración (inferido: carreras ya corregidas en commits posteriores o falta de #79/#68/#84 en su base).
+- **Observado: la CI no corre en `review/motores-27-30`** (sólo en PR y `main`). El conjunto integrado no ha pasado nunca la CI completa; sólo las pruebas locales en serie.
+- **Observado: Vercel despliega `main` en Producción automáticamente** (proyecto `restaurant-class20-review`; Producción sirve `388e48a`, `dpl_2233ixmfU2bRK4Q2ABFNqKZtxaCx`, candidato a rollback). Fusionar en `main` = publicar en Producción.
+
+### 13.3 Contradicción de reglas a resolver
+- `PROJECT-STATE-CLOSEOUT-2026-09-21.md` dice: «No abrir nuevos motores visuales… La siguiente implementación debe extender el producto canónico» y fija la Platform Layer como siguiente fase. La línea de motores (Class 27–43) se abrió después por decisión del usuario.
+- `ROADMAP-EXECUTION-NEXT.md` está desfasado (cita `main` 9fc3bc8; hoy es 388e48a) y no menciona la línea de motores.
+- Al fusionar, hay que actualizar los dos en la misma PR de integración para que la hoja de ruta canónica refleje lo real.
+
+### 13.4 Plan de fusión segura (propuesta; fusionar en `main` necesita aprobación explícita del usuario)
+1. **Trazabilidad:** PR en borrador de N y O (13.1).
+2. **PR de integración en borrador** `review/motores-27-30` → `main` (+ este documento), para que corra la CI completa sobre el conjunto real. Diagnosticar y arreglar cada rojo en su rama de corte y volver a integrar. Objetivo: todo verde salvo excepciones documentadas y aceptadas.
+3. **Pruebas pesadas en serie** sobre la integración, con red y con recursos locales (las de cada clase 27–43, studio-real-preview, class20, project-model, seo-geo).
+4. **Revisión visual humana** en la Preview conjunta, escritorio y móvil (lo exige el cierre de 21/09).
+5. **Fusión** (sólo con tu «sí» explícito): merge commit normal, sin squash ni rebase, para conservar la historia y que cada PR apilada quede como fusionada. Se despliega Producción.
+6. **Verificación en Producción** (SHA, rutas y recursos) y rollback preparado al despliegue anterior si algo falla.
+7. Cerrar las PR ya contenidas con un enlace a la integración; la Platform Layer (#60, #62, #63) sigue aparte.
+- Alternativa descartada: fusionar 25 PR una a una (25 CI y 25 despliegues de Producción, con más riesgo de estados intermedios rotos).
+
+### 13.5 Fases que faltan para cerrar el proyecto
+- **Fase A · cerrar la línea de motores**
+  - Corte O: profundidad en Chef, Atmósfera y Origen de la home. Atmósfera usa hoy la imagen del hero. Antes de generar: dirección visual y coste. Opcional, con aprobación: clip nocturno de la terraza (35 créditos).
+  - Variantes 5.1–5.6 (sección 5).
+- **Fase B · consolidación:** el plan 13.4, más la deuda operativa:
+  - motion-pilot intermitente;
+  - el caso residual de #84;
+  - class37 con recursos locales, 56/58;
+  - class38, intermitente de 2 px;
+  - class14 en `main`;
+  - revisión de Codex de #64–#76;
+  - archivar `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`;
+  - actualizar `ROADMAP-EXECUTION-NEXT.md` y el cierre (13.3).
+- **Fase C · Platform Layer** (canónica; borradores #60 y #62, con #63 encima):
+  1. autenticación y aislamiento por cuenta;
+  2. Projects y elección de restaurante;
+  3. Cloud Project State como fuente de verdad;
+  4. Cloud Media con referencias estables;
+  5. autosave, versiones y conflictos;
+  6. continuidad PC A → PC B.
+- **Fase D · Preview / Publish comercial.**
+- **Fase E · conexiones reales de Release E:**
+  - Google Search Console;
+  - Bing Webmaster;
+  - IndexNow;
+  - crawlers y citas de IA;
+  - backend, permisos, secretos e historial.
+  - Sólo con proveedores y permisos aprobados; sin simular datos.
+- **Fase F · Product Proof V1:** segundo restaurante (MAREA es el candidato natural) y continuidad entre ordenadores sin importar ni exportar a mano.
+- **Fase G · C2 Performance**, sólo si las métricas lo justifican.
+- **Fase H · Mobile Studio Completion**, después de V1 (la web pública ya es responsive).
+- **Orden propuesto:** B (consolidación) antes de terminar A, como pide el usuario el 11/12 → A → C → D → E → F → G → H. Pendiente de confirmar si A va antes o después de la fusión.
+
