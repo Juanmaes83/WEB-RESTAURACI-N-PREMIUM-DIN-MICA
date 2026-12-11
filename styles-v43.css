@@ -72,3 +72,8 @@
   .ivs-hint{position:static;grid-row:auto}
 }
 @media (prefers-reduced-motion:reduce){.ivs-layer{transition:none}}
+/* corte O · clip en reposo: encima de las capas y de las vistas a través, fundido al aparecer */
+.ivs-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;pointer-events:none;transform:scale(1.06);background:transparent}
+.ivs-clip.is-playing{opacity:1}
+.ivs.is-reduced .ivs-clip{display:none}
+@media (prefers-reduced-motion:reduce){.ivs-clip{display:none}}

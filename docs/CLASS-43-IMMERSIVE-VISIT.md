@@ -145,6 +145,63 @@ Petición del usuario: personas (y platos) recortados como plano propio. En el c
 - **Observado** en capturas con el puntero en los dos extremos: sin costuras, halos ni duplicados en los bordes del camarero y de los cocineros. **Inferido:** con la deriva en móvil la separación se nota poco (2–3 px entre persona y mueble); el efecto es sutil a propósito, para que nadie «flote» sobre su mesa.
 - La pareja del fondo de la sala (tras la mesa) sigue en el plano del mueble: está más lejos y así iba ya.
 
+## Corte O · la escena respira y LÚMINA gana su cocina
+
+Del documento de estado (corte O): profundidad, la cocina de LÚMINA, día y noche y un clip por zona. **Este commit entrega la cocina y el clip en reposo.** Día y noche y la profundidad de Chef, Atmósfera y Origen van en commits siguientes de la misma rama.
+
+### Clip en reposo
+Un vídeo corto en bucle por zona, sin sonido, que **empieza en la foto de la zona**. Funciona así:
+1. Al entrar, la cámara deriva y enseña los planos durante 4 s (`CLIP_ENTER`).
+2. Luego los planos se **asientan**: todos convergen, en un deslizamiento de ~1 s, a una sola transformación (la de profundidad `CLIP_DEPTH` = 0,45, sin puntero). Así su composición vuelve a ser la foto, y el desenfoque de profundidad de campo se retira.
+3. Entonces el clip, con esa misma transformación, aparece encima con un fundido de 0,7 s. Velas, mar, la llama bajo el cazo, los comensales.
+- **Puntero o dedo que se mueve:** el clip se va al momento y vuelve la profundidad. Quieto otra vez (2,2 s + 1,4 s), vuelve el clip. Un toque sin arrastrar no lo interrumpe; un toque en un hueco cruza como siempre.
+- **Nunca se precarga.** Las fuentes se añaden al pedirlo: `<source>` WebM (VP9) y MP4 (H.264) como alternativa (Safari). Chromium sólo pide el WebM.
+- **Se pausa** fuera de la vista o con la pestaña oculta; al volver, sigue.
+- **No hay clip** con movimiento reducido (ni el sistema ni la visita), con ahorro de datos (`Save-Data`), con «Clips» apagado ni con «Usar el clip» desmarcado. La escena se queda en sus capas.
+- **Con aberturas vivas**, el clip lleva la MISMA máscara que la pared: por la puerta y las ventanas se sigue viendo la zona de destino en vivo, no lo que la foto tenía detrás.
+- Si ninguna fuente se puede reproducir, el vídeo se retira y la zona se queda en sus capas.
+- Al cambiar de zona, el clip desaparece al instante.
+
+**Contrato.** Global `clips` (por defecto `true`). Por escena: `clip` y `clipAlt` (medios, como la foto) y `useClip:false`, que lo desactiva sin borrarlo. Modelo: `clipFor(s, x, {reduced, saveData})` y `CLIP_DEPTH`. `state().clip` = `{enabled, has, src, sources, state, playing, time, transform}`; `state().motion.settled` = 0…1.
+
+**Studio.** En cada zona, «Clip en reposo»: subir o Media Library (`video/mp4`, `video/webm`), quitar, y «Usar el clip». Al subir otra foto, el clip se desactiva con aviso, porque ya no empieza en ella.
+
+### Los clips (DEMO)
+- **Modelo:** Seedance 2.5 (`seedance_2_5`), elegido por el usuario: 35 créditos por clip, 720p, 5 s, sin audio. Foto de la zona como imagen de inicio y de final y cámara fija pedida en el prompt. 7 clips: fachada, sala, cocina y terraza de LÚMINA y barra, cocina y terraza de MAREA. **7 × 35 = 245 créditos**, sin repeticiones.
+- **Registro.** Seedance re-encuadra un poco la imagen de inicio: el primer fotograma frente a la foto daba de 31 a 51/255 de diferencia media. Se mide la escala y el desplazamiento con correlación de fase y descenso por coordenadas (`scripts/immersive-visit/clip-reg.py`, sólo numpy; en las 7: sx 0,992, sy 0,962, tx −11, ty −24 px). Después se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto, que rellena las franjas que quedaban fuera (`clip-encode.py`). El primer fotograma pasa a 6,5–10,1/255.
+- **Bucle sin salto.** Los últimos 0,5 s se funden con los primeros, y el bucle empieza en el fotograma más parecido a la foto. Salto al volver a empezar: 0,22–1,31/255, del orden del salto entre fotogramas seguidos (máximo 0,8–1,6).
+- **Peso.** WebM 168–373 KB; MP4 322–545 KB, sólo si el navegador no reproduce WebM. Se paga sólo al quedarse quieto en una zona.
+- `PROVENANCE.json`: job, prompt, ajustes, registro, bucle, codificación y sha256 de cada clip.
+
+### La cocina de LÚMINA
+- Antes estaba «sin medios», fuera del recorrido. Ahora es la tercera zona: fachada → sala → cocina → terraza.
+- **Foto:** Nano Banana 2.1 con la sala como referencia de estilo (2 créditos). El pase en primer término con un plato, dos cocineros y, por el arco, la sala.
+- **Planos:** Nano Banana 3 con el método híbrido (`hybrid.py`): `cocina-fondo` (la cocina vacía), `cocina-sujeto` (los cocineros, profundidad 0,5) y `cocina-primer` (el pase y el plato). 3 × 0,75 = 2,25 créditos. En reposo frente a la foto: 2,98/255 de diferencia media y 0,33 % de píxeles muy distintos.
+- Scripts: `cocina-gen.sh`, `cocina-capas.sh` (con `gen.sh`).
+- **Sin aberturas propias todavía:** por el arco se ve la sala de la propia foto.
+
+### Verificación (11/12/2026, rama `feature/visita-respira`)
+- `tests/class43-immersive-visit-e2e.mjs`: **117/117 con red y 117/117 con recursos locales**, en serie.
+- Las 7 comprobaciones que suponían tres zonas en LÚMINA ahora buscan la terraza por su id y el final del recorrido, sin posiciones fijas.
+- El bloque 11 (corte O) comprueba:
+  - modelo (`clipFor` con cada exclusión) y configuración: 7 clips con WebM y MP4, en disco y < 700 KB;
+  - carga perezosa: al entrar, ni WebM ni MP4;
+  - en reposo se reproduce y avanza, sólo se pide el WebM, y los planos están asentados (≥ 0,985) con la misma transformación que el clip;
+  - **el clip casa con lo que tapa: 6,08/255 de diferencia media** (la luz que se mueve);
+  - el puntero lo quita y devuelve el paralaje; quieto, vuelve;
+  - fuera de la vista se pausa y al volver sigue;
+  - al cambiar de zona desaparece al instante;
+  - en la fachada copia la máscara de la pared y se siguen viendo las vistas a través;
+  - «Usar el clip» desmarcado: sin clip;
+  - movimiento reducido y `Save-Data`: ni se reproduce ni se pide;
+  - Studio: control en las 4 zonas, una foto nueva lo desactiva y «Usar el clip» escribe en el Project State.
+- **Observado en móvil** (iPhone 13 emulado): el clip arranca a los ~4,6 s y un toque sin arrastrar no lo quita.
+- **Observado:** en móvil, el borde superior del arco de la sala muestra una línea oscura y algo dentada **con y sin clip** (capturas comparadas). Viene de la máscara de huecos del corte M2, no del clip. Queda anotado.
+
+### Observado frente a inferido (O)
+- **Inferido:** el fundido de 0,7 s tapa la diferencia restante entre clip y capas (compresión y la luz que ya se mueve). Con GPU no se ha medido la fluidez del vídeo sobre las capas; en Chromium headless sin GPU se reproduce sin errores.
+- **Día y noche, pendiente en este corte:** desde la sala (luces de noche) se ve por el arco la terraza al atardecer, y el clip de la terraza es de atardecer.
+
 ## Observado frente a inferido
 
 | | |
@@ -366,5 +423,5 @@ node tests/record-immersive-visit-video.mjs
 - **Buganvilla de la fachada (decisión visual pendiente).** Es un elemento que no está en la foto aprobada: lo añadió Nano Banana 3 como marco de primer término, siguiendo la skill. Da profundidad, pero en reposo la escena ya no es la foto, y la portada sigue mostrando la foto sin ella. Se quita en el Studio, en «Avanzado» → «Primer plano» → Quitar.
 - **Peso.** Con todas las escenas en capas, entrar cuesta más (ver «Peso y fluidez»). Si hiciera falta, se puede bajar la calidad WebP del fondo o cargar los planos de la zona siguiente sólo al acercarse a «Siguiente».
 - **Modelo.** Regla del documento de estado (sección 6.2, 11/12/2026): Nano Banana o Nano Banana 2 para nuevas generaciones; Nano Banana 2.1 es la actualización de la familia 2 y se usa con su nombre e ID exactos. Las fotos de esta clase son `nano_banana_2_1`. Los paquetes de capas del corte M son `nano_banana_3`, por indicación expresa del usuario (11/12/2026), porque devuelve alfa nativo. Así consta en `PROVENANCE.json`.
-- **Ampliación** (sección 9): falta la escena de la cocina de LÚMINA con sus medios, las variantes de día y noche, un clip corto por zona, el enlace a Bodega o Bebidas y el audio opcional iniciado por el visitante. El contrato ya admite la cocina, los enlaces a secciones y las acciones; día y noche y el vídeo todavía no.
+- **Ampliación** (sección 9): la cocina de LÚMINA y un clip por zona, hechos en el corte O. Faltan las variantes de día y noche (corte O, en curso), el enlace a Bodega o Bebidas y el audio opcional iniciado por el visitante.
 - **Three.js.** No se ha comparado: con tres planos, las transformaciones DOM bastan. Si una escena necesita oclusión real o perspectiva de varias capas, se evaluará.

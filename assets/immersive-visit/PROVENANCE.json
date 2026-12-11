@@ -2,7 +2,7 @@
   "module": "modules.immersiveVisit (Class 43 · Visita inmersiva 2.5D)",
   "status": "DEMO — imágenes generadas, no son fotos del restaurante",
   "generated": "2026-12-11",
-  "totalCredits": 34.5,
+  "totalCredits": 289.0,
   "items": [
     {
       "file": "assets/immersive-visit/fachada.webp",
@@ -941,6 +941,436 @@
       "webp": "1920×1072",
       "credits": 0.75,
       "method": "Montaje híbrido (corte M2, plano sujeto): Nano Banana 3 da el mate de las personas (-sujeto) y el del mobiliario del plano medio SIN ellas, con lo que tapaban reconstruido (-mueble); ambos limitados a 14 px del plano medio publicado. Sujeto: color del plano medio publicado (la foto; NB3 sólo bajo el primer plano). Mueble: color del plano medio publicado, con el relleno NB3 bajo las personas (margen 4 px + fundido 2,5 px). Lo que pintaba el plano medio y no recoge ninguno pasa al sujeto si está unido a él (crecimiento de 8 px); si no, al mueble, con sus píxeles. Script: scripts/immersive-visit/sujeto.py."
+    },
+    {
+      "file": "assets/immersive-visit/cocina.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
+      "job": "0e091cea-78b8-4334-be00-d17b1ec78940",
+      "aspect": "16:9",
+      "resolution": "2k (2752×1536)",
+      "reference": {
+        "role": "image (referencia de estilo)",
+        "upload": "cabf6462-df7c-4b9c-91b8-beab31530f36",
+        "file": "assets/immersive-visit/sala.webp"
+      },
+      "prompt": "Photorealistic interior photo of the open kitchen of the same contemporary Mediterranean fine-dining restaurant as the reference image, in the evening, with the same limestone walls, warm low light and brass lamps. Composition for a layered parallax scene, eye level, 28mm lens: Foreground: the end of a long stainless-steel and oak pass counter in the lower part of the frame with one finished plated dish (a small fish course on a white ceramic plate) under a warm heat lamp, clearly separated from the background. Middle ground: two chefs in dark aprons working calmly at the stoves and a plating station, one slightly turned towards the pass, flames gently visible under a copper pan. Background: limestone wall with open shelves of ceramic plates and copper pans, a stone arch on the left opening onto the warmly lit dining room. Natural colours, no readable text, no logos, no people looking at the camera.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150127_0e091cea-78b8-4334-be00-d17b1ec78940.png",
+      "sha256Png": "caa9356a0ac03d9624b3d5ca1e3c75a928860f6f257ae3910904e453b5e8a74c",
+      "sha256Webp": "626e708cdae49eb7071a35c5ef6fe567017cc6b1ed62977934ce49912444fc50",
+      "bytesWebp": 224026,
+      "webp": "1920×1072 (q84)",
+      "credits": 2,
+      "note": "Corte O: LÚMINA gana su cocina (antes «sin medios», fuera del recorrido). Misma casa que la sala (referencia de estilo); por el arco se ve la sala de noche."
+    },
+    {
+      "file": "assets/immersive-visit/cocina-fondo.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "fondo",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "8431810b-966d-4d3e-9ed9-d805b258c09e",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "opaque",
+      "reference": {
+        "role": "image_references",
+        "upload": "dcbd66ce-aa89-4b25-a2de-930d114b020e",
+        "file": "assets/immersive-visit/cocina.webp"
+      },
+      "prompt": "Edit the reference photo of a restaurant open kitchen at night. Remove the long wooden and stainless-steel pass counter in the foreground with the plated dishes, squeeze bottles, towels and stack of plates on it, and remove the two chefs in dark aprons. Reconstruct the empty kitchen behind them: the stone floor, the stainless-steel stoves and oven on the right with the copper pan, the steel shelf with hanging copper pans, the stone wall with the open wooden shelves of plates, the brass pendant lamps, and the stone arch on the left opening onto the dining room with its diners. Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150453_8431810b-966d-4d3e-9ed9-d805b258c09e.73ab17f797b9024a37dcf7c4c8093fef8e724ad5939573c1cd4c503b66be8e30.png",
+      "sha256Png": "5d7142d3d07a57784b527ff54b74e6db04faa96079e427bc4fbbb10362ad6880",
+      "sha256Webp": "0960097b37b5a0d0dc08a05c916423d46c9321032f8fd674672329dd84ec6ab4",
+      "bytesWebp": 208050,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (scripts/immersive-visit/hybrid.py): Nano Banana 3 da el MATE (qué es de cada plano) y el relleno de lo que tapaban; el color visible es el de la foto publicada. En reposo las capas reproducen la foto: diferencia media 2,98/255, 0,33 % de píxeles muy distintos."
+    },
+    {
+      "file": "assets/immersive-visit/cocina-sujeto.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "sujeto (los dos cocineros)",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "aeefb377-888c-468e-8efc-db11e3a905ba",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "dcbd66ce-aa89-4b25-a2de-930d114b020e",
+        "file": "assets/immersive-visit/cocina.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the two chefs in dark shirts and dark aprons (their whole visible bodies, heads, arms and hands, and the towel hanging from the right chef's apron). No counter, no plates, no stove, no wall. Same position, size, perspective and lighting. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Do NOT crop, zoom or reframe. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150453_aeefb377-888c-468e-8efc-db11e3a905ba.66d22fe7f70310e6aff916698495cacfc25cb85f6d5f9126cf926601ee8cfdeb.png",
+      "sha256Png": "98d6eb96a89bf3d25d45859f19bf481ea70e3e37dee8a7e6b01dc7c586ecc5e6",
+      "sha256Webp": "d986a3388188e32c92882d39ad8d761dfccaafdf736028a0ff54dfc737f15e10",
+      "bytesWebp": 75760,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (scripts/immersive-visit/hybrid.py): Nano Banana 3 da el MATE (qué es de cada plano) y el relleno de lo que tapaban; el color visible es el de la foto publicada. En reposo las capas reproducen la foto: diferencia media 2,98/255, 0,33 % de píxeles muy distintos."
+    },
+    {
+      "file": "assets/immersive-visit/cocina-primer.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "primer plano (el pase)",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "83730fd4-4779-44c4-b9b1-5867074e46c4",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "dcbd66ce-aa89-4b25-a2de-930d114b020e",
+        "file": "assets/immersive-visit/cocina.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the near foreground: the long pass counter with its wooden top and stainless-steel shelf running from the bottom-left towards the middle, with everything on it (the plated fish dish in the front, the other plates, squeeze bottles, folded towels, steel containers and the stack of plates), exactly as it appears, same position, size, perspective and lighting. No chefs, no stove, no wall, no floor. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Do NOT crop, zoom or reframe. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150452_83730fd4-4779-44c4-b9b1-5867074e46c4.146c4484837f74c79f45aa32fd3ac0927c4d97176d8e7eeea38dcf5051bbb4dd.png",
+      "sha256Png": "2c86ca81b06140cabe7947417a0f116f85eb8d2ecfa8bf0d07781e19902e248d",
+      "sha256Webp": "ed82e9c913fad5e26cc3d450c8cee4a2fc9c72aed0767deb84543c3328511f8a",
+      "bytesWebp": 56200,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (scripts/immersive-visit/hybrid.py): Nano Banana 3 da el MATE (qué es de cada plano) y el relleno de lo que tapaban; el color visible es el de la foto publicada. En reposo las capas reproducen la foto: diferencia media 2,98/255, 0,33 % de píxeles muy distintos."
+    },
+    {
+      "file": "assets/immersive-visit/fachada-clip.webm",
+      "fileAlt": "assets/immersive-visit/fachada-clip.mp4",
+      "demo": true,
+      "brand": "LÚMINA",
+      "kind": "clip en reposo (vídeo en bucle, sin audio)",
+      "model": "seedance_2_5 (Higgsfield · Seedance 2.5)",
+      "job": "1cd18dda-04dc-4238-866e-99152e6d5204",
+      "settings": {
+        "mode": "omni_reference",
+        "aspect": "16:9",
+        "resolution": "720p (1280×720)",
+        "duration": "5 s",
+        "fps": 24,
+        "audio": false,
+        "startImage": "assets/immersive-visit/fachada.webp",
+        "endImage": "assets/immersive-visit/fachada.webp"
+      },
+      "prompt": "Evening at the restaurant entrance: the warm wall lanterns flicker very gently on the stone facade, the leaves of the potted olive tree and the climbing ivy sway slightly in a light breeze, warm light glows steadily from the half-open door. Static locked-off tripod camera: absolutely no camera movement, no zoom, no pan, no tilt. The video starts and ends on exactly this photo, so it loops seamlessly. Only subtle, natural ambient motion. Every person, object and the whole composition stay in place; no new people or objects, nobody enters or leaves the frame. Photorealistic, natural light, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150108_1cd18dda-04dc-4238-866e-99152e6d5204.mp4",
+      "registration": {
+        "note": "Seedance re-encuadra levemente la imagen de inicio; se mide (correlación de fase + descenso por coordenadas, numpy) y se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto (que rellena las franjas que quedaban fuera).",
+        "sx": 0.9915,
+        "sy": 0.962,
+        "tx": -11.0,
+        "ty": -24.0,
+        "errorAfter": 8.72,
+        "errorStretched": 32.04
+      },
+      "loop": {
+        "note": "Los últimos 12 fotogramas (0,5 s) se funden con los primeros y el bucle empieza en el fotograma más parecido a la foto.",
+        "frames": 109,
+        "seconds": 4.542,
+        "startFrame": 86,
+        "firstVsPhoto": 8.18,
+        "wrapStep": 0.22,
+        "maxStep": 0.9
+      },
+      "encoding": {
+        "webm": "VP9, CRF 33, 1280×714, sin audio",
+        "mp4": "H.264 High, CRF 24, faststart, 1280×714, sin audio"
+      },
+      "sha256Webm": "d66bd6c5d8631c8ba9a098b3ae45d78d8797e54a358c2f8b7e34fb8a9f33f5b5",
+      "bytesWebm": 212302,
+      "sha256Mp4": "55993110b85d871dbd3737cfac557031ef7cb49ba63cad28b4753b1c7cd05b87",
+      "bytesMp4": 393372,
+      "credits": 35
+    },
+    {
+      "file": "assets/immersive-visit/sala-clip.webm",
+      "fileAlt": "assets/immersive-visit/sala-clip.mp4",
+      "demo": true,
+      "brand": "LÚMINA",
+      "kind": "clip en reposo (vídeo en bucle, sin audio)",
+      "model": "seedance_2_5 (Higgsfield · Seedance 2.5)",
+      "job": "653226c2-78df-4802-be32-99e2441f0fa7",
+      "settings": {
+        "mode": "omni_reference",
+        "aspect": "16:9",
+        "resolution": "720p (1280×720)",
+        "duration": "5 s",
+        "fps": 24,
+        "audio": false,
+        "startImage": "assets/immersive-visit/sala.webp",
+        "endImage": "assets/immersive-visit/sala.webp"
+      },
+      "prompt": "Inside the candle-lit dining room at night: candle flames flicker on the tables, the diners make small natural movements while talking and lifting a glass, the waiter behind the marble bar moves his hands slightly, the brass pendant lamps glow warmly. Static locked-off tripod camera: absolutely no camera movement, no zoom, no pan, no tilt. The video starts and ends on exactly this photo, so it loops seamlessly. Only subtle, natural ambient motion. Every person, object and the whole composition stay in place; no new people or objects, nobody enters or leaves the frame. Photorealistic, natural light, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150109_653226c2-78df-4802-be32-99e2441f0fa7.mp4",
+      "registration": {
+        "note": "Seedance re-encuadra levemente la imagen de inicio; se mide (correlación de fase + descenso por coordenadas, numpy) y se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto (que rellena las franjas que quedaban fuera).",
+        "sx": 0.992,
+        "sy": 0.962,
+        "tx": -11.0,
+        "ty": -24.0,
+        "errorAfter": 7.43,
+        "errorStretched": 39.89
+      },
+      "loop": {
+        "note": "Los últimos 12 fotogramas (0,5 s) se funden con los primeros y el bucle empieza en el fotograma más parecido a la foto.",
+        "frames": 109,
+        "seconds": 4.542,
+        "startFrame": 65,
+        "firstVsPhoto": 7.58,
+        "wrapStep": 0.45,
+        "maxStep": 0.97
+      },
+      "encoding": {
+        "webm": "VP9, CRF 33, 1280×714, sin audio",
+        "mp4": "H.264 High, CRF 24, faststart, 1280×714, sin audio"
+      },
+      "sha256Webm": "817fd44d4da3975eb1de16d239cdf8e3bc91f359964e6412795aad768be31bd5",
+      "bytesWebm": 252437,
+      "sha256Mp4": "9114a378880472969dfcb04d1c8e7ef5ac90306402c044bbb426c5b7ea5c1c3f",
+      "bytesMp4": 413356,
+      "credits": 35
+    },
+    {
+      "file": "assets/immersive-visit/cocina-clip.webm",
+      "fileAlt": "assets/immersive-visit/cocina-clip.mp4",
+      "demo": true,
+      "brand": "LÚMINA",
+      "kind": "clip en reposo (vídeo en bucle, sin audio)",
+      "model": "seedance_2_5 (Higgsfield · Seedance 2.5)",
+      "job": "dd318c81-cc6c-4930-aaa4-91c06d3e0041",
+      "settings": {
+        "mode": "omni_reference",
+        "aspect": "16:9",
+        "resolution": "720p (1280×720)",
+        "duration": "5 s",
+        "fps": 24,
+        "audio": false,
+        "startImage": "assets/immersive-visit/cocina.webp",
+        "endImage": "assets/immersive-visit/cocina.webp"
+      },
+      "prompt": "Open restaurant kitchen at night: the two chefs make small, calm working movements at the plating station and the stove, a small blue gas flame flickers under the copper pan, light steam rises, the plated dish on the pass stays still, through the arch the diners in the dining room move slightly. Static locked-off tripod camera: absolutely no camera movement, no zoom, no pan, no tilt. The video starts and ends on exactly this photo, so it loops seamlessly. Only subtle, natural ambient motion. Every person, object and the whole composition stay in place; no new people or objects, nobody enters or leaves the frame. Photorealistic, natural light, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_151021_dd318c81-cc6c-4930-aaa4-91c06d3e0041.mp4",
+      "registration": {
+        "note": "Seedance re-encuadra levemente la imagen de inicio; se mide (correlación de fase + descenso por coordenadas, numpy) y se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto (que rellena las franjas que quedaban fuera).",
+        "sx": 0.9915,
+        "sy": 0.962,
+        "tx": -11.0,
+        "ty": -24.0,
+        "errorAfter": 6.95,
+        "errorStretched": 35.67
+      },
+      "loop": {
+        "note": "Los últimos 12 fotogramas (0,5 s) se funden con los primeros y el bucle empieza en el fotograma más parecido a la foto.",
+        "frames": 109,
+        "seconds": 4.542,
+        "startFrame": 70,
+        "firstVsPhoto": 6.47,
+        "wrapStep": 0.41,
+        "maxStep": 1.09
+      },
+      "encoding": {
+        "webm": "VP9, CRF 33, 1280×714, sin audio",
+        "mp4": "H.264 High, CRF 24, faststart, 1280×714, sin audio"
+      },
+      "sha256Webm": "8c2ab86d099fb361b350905cdebee13e64be2327c52d9ee244776aa93cedefa1",
+      "bytesWebm": 237518,
+      "sha256Mp4": "9503adce5d8ffee21c59ea9e45b2bab46c468e7345b3f130355023e4a615a96f",
+      "bytesMp4": 376505,
+      "credits": 35
+    },
+    {
+      "file": "assets/immersive-visit/terraza-clip.webm",
+      "fileAlt": "assets/immersive-visit/terraza-clip.mp4",
+      "demo": true,
+      "brand": "LÚMINA",
+      "kind": "clip en reposo (vídeo en bucle, sin audio)",
+      "model": "seedance_2_5 (Higgsfield · Seedance 2.5)",
+      "job": "0eed2f4a-6427-4df1-a138-e83271dccc0d",
+      "settings": {
+        "mode": "omni_reference",
+        "aspect": "16:9",
+        "resolution": "720p (1280×720)",
+        "duration": "5 s",
+        "fps": 24,
+        "audio": false,
+        "startImage": "assets/immersive-visit/terraza.webp",
+        "endImage": "assets/immersive-visit/terraza.webp"
+      },
+      "prompt": "Sunset on the seaside terrace: gentle waves move on the sea, pink clouds drift very slowly, the string lights twinkle softly, the candle on the table flickers, the olive leaves move slightly in the sea breeze. Static locked-off tripod camera: absolutely no camera movement, no zoom, no pan, no tilt. The video starts and ends on exactly this photo, so it loops seamlessly. Only subtle, natural ambient motion. Every person, object and the whole composition stay in place; no new people or objects, nobody enters or leaves the frame. Photorealistic, natural light, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_151019_0eed2f4a-6427-4df1-a138-e83271dccc0d.mp4",
+      "registration": {
+        "note": "Seedance re-encuadra levemente la imagen de inicio; se mide (correlación de fase + descenso por coordenadas, numpy) y se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto (que rellena las franjas que quedaban fuera).",
+        "sx": 0.992,
+        "sy": 0.962,
+        "tx": -11.0,
+        "ty": -24.0,
+        "errorAfter": 6.31,
+        "errorStretched": 30.64
+      },
+      "loop": {
+        "note": "Los últimos 12 fotogramas (0,5 s) se funden con los primeros y el bucle empieza en el fotograma más parecido a la foto.",
+        "frames": 109,
+        "seconds": 4.542,
+        "startFrame": 96,
+        "firstVsPhoto": 6.49,
+        "wrapStep": 0.26,
+        "maxStep": 0.8
+      },
+      "encoding": {
+        "webm": "VP9, CRF 33, 1280×714, sin audio",
+        "mp4": "H.264 High, CRF 24, faststart, 1280×714, sin audio"
+      },
+      "sha256Webm": "27add2dd2839dcd7aee64f113229fd7486122d551e301c623daf098e5b33d195",
+      "bytesWebm": 167955,
+      "sha256Mp4": "35e7c8d64ee3a72a2c0490b417f227724861ea97a97e0b9e4083e6cb14555035",
+      "bytesMp4": 321679,
+      "credits": 35
+    },
+    {
+      "file": "assets/immersive-visit/marea-barra-clip.webm",
+      "fileAlt": "assets/immersive-visit/marea-barra-clip.mp4",
+      "demo": true,
+      "brand": "MAREA",
+      "kind": "clip en reposo (vídeo en bucle, sin audio)",
+      "model": "seedance_2_5 (Higgsfield · Seedance 2.5)",
+      "job": "39748954-6b8d-4974-9a92-3df0b86f8b61",
+      "settings": {
+        "mode": "omni_reference",
+        "aspect": "16:9",
+        "resolution": "720p (1280×720)",
+        "duration": "5 s",
+        "fps": 24,
+        "audio": false,
+        "startImage": "assets/immersive-visit/marea-barra.webp",
+        "endImage": "assets/immersive-visit/marea-barra.webp"
+      },
+      "prompt": "Seafood bar at lunchtime: the bartender makes small natural movements at the counter, the diners chat with small gestures, the woven lamps glow, ice glistens on the fresh fish counter. Static locked-off tripod camera: absolutely no camera movement, no zoom, no pan, no tilt. The video starts and ends on exactly this photo, so it loops seamlessly. Only subtle, natural ambient motion. Every person, object and the whole composition stay in place; no new people or objects, nobody enters or leaves the frame. Photorealistic, natural light, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150107_39748954-6b8d-4974-9a92-3df0b86f8b61.mp4",
+      "registration": {
+        "note": "Seedance re-encuadra levemente la imagen de inicio; se mide (correlación de fase + descenso por coordenadas, numpy) y se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto (que rellena las franjas que quedaban fuera).",
+        "sx": 0.992,
+        "sy": 0.962,
+        "tx": -11.0,
+        "ty": -24.0,
+        "errorAfter": 9.39,
+        "errorStretched": 46.97
+      },
+      "loop": {
+        "note": "Los últimos 12 fotogramas (0,5 s) se funden con los primeros y el bucle empieza en el fotograma más parecido a la foto.",
+        "frames": 109,
+        "seconds": 4.542,
+        "startFrame": 77,
+        "firstVsPhoto": 10.06,
+        "wrapStep": 1.31,
+        "maxStep": 1.58
+      },
+      "encoding": {
+        "webm": "VP9, CRF 33, 1280×714, sin audio",
+        "mp4": "H.264 High, CRF 24, faststart, 1280×714, sin audio"
+      },
+      "sha256Webm": "7ce633faab897ed817e2099f3c00743922ce8cf6105124724aefd8bea8f972b6",
+      "bytesWebm": 370319,
+      "sha256Mp4": "61b371bbcf93ea38e6fadf547d0f34e014d8fff350aa56be1adc0749b6afb748",
+      "bytesMp4": 544704,
+      "credits": 35
+    },
+    {
+      "file": "assets/immersive-visit/marea-cocina-clip.webm",
+      "fileAlt": "assets/immersive-visit/marea-cocina-clip.mp4",
+      "demo": true,
+      "brand": "MAREA",
+      "kind": "clip en reposo (vídeo en bucle, sin audio)",
+      "model": "seedance_2_5 (Higgsfield · Seedance 2.5)",
+      "job": "e0e365e6-d2d3-44b1-9051-67951c7ba173",
+      "settings": {
+        "mode": "omni_reference",
+        "aspect": "16:9",
+        "resolution": "720p (1280×720)",
+        "duration": "5 s",
+        "fps": 24,
+        "audio": false,
+        "startImage": "assets/immersive-visit/marea-cocina.webp",
+        "endImage": "assets/immersive-visit/marea-cocina.webp"
+      },
+      "prompt": "Open kitchen: flames and a little smoke rise gently from the charcoal grill, the cooks make small working movements at the grill, light steam drifts, the copper pans hang still. Static locked-off tripod camera: absolutely no camera movement, no zoom, no pan, no tilt. The video starts and ends on exactly this photo, so it loops seamlessly. Only subtle, natural ambient motion. Every person, object and the whole composition stay in place; no new people or objects, nobody enters or leaves the frame. Photorealistic, natural light, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150111_e0e365e6-d2d3-44b1-9051-67951c7ba173.mp4",
+      "registration": {
+        "note": "Seedance re-encuadra levemente la imagen de inicio; se mide (correlación de fase + descenso por coordenadas, numpy) y se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto (que rellena las franjas que quedaban fuera).",
+        "sx": 0.992,
+        "sy": 0.962,
+        "tx": -11.0,
+        "ty": -24.0,
+        "errorAfter": 7.78,
+        "errorStretched": 52.82
+      },
+      "loop": {
+        "note": "Los últimos 12 fotogramas (0,5 s) se funden con los primeros y el bucle empieza en el fotograma más parecido a la foto.",
+        "frames": 109,
+        "seconds": 4.542,
+        "startFrame": 21,
+        "firstVsPhoto": 7.38,
+        "wrapStep": 0.55,
+        "maxStep": 1.27
+      },
+      "encoding": {
+        "webm": "VP9, CRF 33, 1280×714, sin audio",
+        "mp4": "H.264 High, CRF 24, faststart, 1280×714, sin audio"
+      },
+      "sha256Webm": "fadb6eede6a1c520817e4e2a89c568aeb39a5761d2f640985a7487923ffe69a4",
+      "bytesWebm": 372849,
+      "sha256Mp4": "5aa4c8294ceb8a86d3c4a1bc38159573c7ea1b2d0f0db03610e58229a2ae52f5",
+      "bytesMp4": 466353,
+      "credits": 35
+    },
+    {
+      "file": "assets/immersive-visit/marea-terraza-clip.webm",
+      "fileAlt": "assets/immersive-visit/marea-terraza-clip.mp4",
+      "demo": true,
+      "brand": "MAREA",
+      "kind": "clip en reposo (vídeo en bucle, sin audio)",
+      "model": "seedance_2_5 (Higgsfield · Seedance 2.5)",
+      "job": "a86f04b7-1072-4132-bd56-8cdfb20ae0a1",
+      "settings": {
+        "mode": "omni_reference",
+        "aspect": "16:9",
+        "resolution": "720p (1280×720)",
+        "duration": "5 s",
+        "fps": 24,
+        "audio": false,
+        "startImage": "assets/immersive-visit/marea-terraza.webp",
+        "endImage": "assets/immersive-visit/marea-terraza.webp"
+      },
+      "prompt": "Harbour terrace: the wooden fishing boats bob gently on the water, light ripples move on the sea, the striped awning flutters slightly in the breeze. Static locked-off tripod camera: absolutely no camera movement, no zoom, no pan, no tilt. The video starts and ends on exactly this photo, so it loops seamlessly. Only subtle, natural ambient motion. Every person, object and the whole composition stay in place; no new people or objects, nobody enters or leaves the frame. Photorealistic, natural light, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_150111_a86f04b7-1072-4132-bd56-8cdfb20ae0a1.mp4",
+      "registration": {
+        "note": "Seedance re-encuadra levemente la imagen de inicio; se mide (correlación de fase + descenso por coordenadas, numpy) y se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto (que rellena las franjas que quedaban fuera).",
+        "sx": 0.992,
+        "sy": 0.962,
+        "tx": -11.0,
+        "ty": -24.0,
+        "errorAfter": 10.34,
+        "errorStretched": 47.33
+      },
+      "loop": {
+        "note": "Los últimos 12 fotogramas (0,5 s) se funden con los primeros y el bucle empieza en el fotograma más parecido a la foto.",
+        "frames": 109,
+        "seconds": 4.542,
+        "startFrame": 81,
+        "firstVsPhoto": 9.1,
+        "wrapStep": 0.48,
+        "maxStep": 1.26
+      },
+      "encoding": {
+        "webm": "VP9, CRF 33, 1280×714, sin audio",
+        "mp4": "H.264 High, CRF 24, faststart, 1280×714, sin audio"
+      },
+      "sha256Webm": "634e943dd810603de04c174ab9dda721ed165e55153fa57793980fabb2af6d89",
+      "bytesWebm": 356075,
+      "sha256Mp4": "db3710f99871a956f599016a42719bb3ce37a72281c87fb9520cbda9704e3e93",
+      "bytesMp4": 523134,
+      "credits": 35
     }
   ],
   "discarded": [
@@ -989,5 +1419,5 @@
       "why": "barra, sujeto v1: reencuadró al camarero (más grande, cabeza cortada, sin la botella); el mate no coincidía con la foto. Se intentó un mate por diferencia (0 créditos), con huecos en el delantal; sustituido por una generación que prohíbe reencuadrar"
     }
   ],
-  "note": "LÚMINA: 3 escenas + 3 ediciones de capa (una descartada) = 12 créditos. MAREA: 3 escenas fijas = 6 créditos. Corte M (2026-12-11): paquetes de capas con Nano Banana 3 (autorizado por el usuario) para fachada, sala y terraza de LÚMINA y barra, cocina y terraza de MAREA: 18 planos + 4 descartes = 22 generaciones × 0,75 = 16,5 créditos. La buganvilla de fachada-primer es un elemento AÑADIDO que no está en la foto de origen. Corte M2 (2026-12-11): 4 máscaras de aberturas (fachada, sala, marea-barra, marea-cocina) derivadas por script de las capas de fondo, sin generación: 0 créditos. Corte M2 · plano sujeto (2026-12-11): personas en su propio plano en la sala de LÚMINA y en la barra y la cocina de MAREA, 6 planos + 1 descarte = 7 generaciones × 0,75 = 5,25 créditos (Nano Banana 3)."
+  "note": "LÚMINA: 3 escenas + 3 ediciones de capa (una descartada) = 12 créditos. MAREA: 3 escenas fijas = 6 créditos. Corte M (2026-12-11): paquetes de capas con Nano Banana 3 (autorizado por el usuario) para fachada, sala y terraza de LÚMINA y barra, cocina y terraza de MAREA: 18 planos + 4 descartes = 22 generaciones × 0,75 = 16,5 créditos. La buganvilla de fachada-primer es un elemento AÑADIDO que no está en la foto de origen. Corte M2 (2026-12-11): 4 máscaras de aberturas (fachada, sala, marea-barra, marea-cocina) derivadas por script de las capas de fondo, sin generación: 0 créditos. Corte M2 · plano sujeto (2026-12-11): personas en su propio plano en la sala de LÚMINA y en la barra y la cocina de MAREA, 6 planos + 1 descarte = 7 generaciones × 0,75 = 5,25 créditos (Nano Banana 3). Corte O (2026-12-11): la cocina de LÚMINA (foto Nano Banana 2.1, 2 créditos, y 3 planos Nano Banana 3, 2,25 créditos) y un clip en reposo por zona con Seedance 2.5 (7 × 35 = 245 créditos; presupuesto aprobado por el usuario: Seedance 2.5, 35 créditos por clip). Total recalculado sumando partidas: 289.0 (el total anterior, 34.5, no incluía los 5,25 del plano sujeto del corte M2)."
 }

@@ -161,10 +161,12 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   const page=await ctx.newPage(),{errors,requests}=track(page);
   await boot(page);
   const S=await cfgOf(page),T=M.tour(S);
+  /* corte O: LÚMINA tiene cocina (fachada → sala → cocina → terraza); la terraza es la última */
+  const TZ=T.find(x=>x.id==='terraza'),TI=T.indexOf(TZ);
   const order=await page.evaluate(()=>{const v=document.querySelector('#immersive-visit'),n=document.querySelector('#visit');return !!(v&&n&&v.nextElementSibling===n)});
   check('escritorio · una sección justo antes de «Visita»',order&&await page.evaluate(()=>document.querySelectorAll('#immersive-visit').length===1));
-  check('configuración · el recorrido omite la zona sin medios (cocina) y la terraza va en capas',
-    T.length===S.scenes.filter(x=>x.enabled).length-1&&!T.some(x=>!x.photo&&!x.layered)&&T.some(x=>x.layered),T.map(x=>`${x.id}:${x.layered?'capas':'foto'}`).join(' '));
+  check('configuración · el recorrido sólo lleva zonas con medios (la cocina, con los suyos desde el corte O) y la terraza va en capas',
+    T.length===S.scenes.filter(x=>x.enabled&&(x.photo||x.layered)).length&&!T.some(x=>!x.photo&&!x.layered)&&T.some(x=>x.id==='cocina'&&x.layered)&&TZ?.layered&&TI===T.length-1,T.map(x=>`${x.id}:${x.layered?'capas':'foto'}`).join(' '));
   const before=visitFiles(requests);
   await toVisit(page);
   let s=await st(page);
@@ -243,13 +245,13 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   await page.screenshot({path:path.join(OUT,'d-04-sala.png')});
 
   /* índice → terraza en capas */
-  await page.locator(`#immersive-visit .ivs-zone[data-ivs-go="2"]`).click();
+  await page.locator(`#immersive-visit .ivs-zone[data-ivs-go="${TI}"]`).click();
   await settled(page);
   await page.waitForFunction(()=>window.RestaurantImmersiveVisit.state().mode==='layers',null,{timeout:10000}).catch(()=>{});
   s=await st(page);
-  const viaIdx=M.openingTo(S,T[1],T[2].id)?'opening':'index';
+  const viaIdx=M.openingTo(S,T[1],TZ.id)?'opening':'index';
   check('índice · salta a la terraza (cruzando la abertura si se ve desde la sala; si no, fundido); escena en capas con sus planos y profundidades',
-    s.scene===T[2].id&&s.via===viaIdx&&s.mode==='layers'&&s.layers.map(l=>`${l.role}:${l.depth}`).join()===T[2].layers.map(l=>`${l.role}:${l.depth}`).join(),s.layers.map(l=>`${l.role}:${l.depth}`).join());
+    s.scene===TZ.id&&s.via===viaIdx&&s.mode==='layers'&&s.layers.map(l=>`${l.role}:${l.depth}`).join()===TZ.layers.map(l=>`${l.role}:${l.depth}`).join(),s.layers.map(l=>`${l.role}:${l.depth}`).join());
   await page.mouse.move(box.x+box.width*.95,box.y+box.height*.5,{steps:4});await sleep(150);
   const R=(await st(page)).layers.map(l=>layerShift(l.transform).x);
   await page.mouse.move(box.x+box.width*.05,box.y+box.height*.5,{steps:4});await sleep(150);
@@ -263,7 +265,7 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   const cover2=await page.evaluate(()=>{const st=document.querySelector('#immersive-visit .ivs-stage').getBoundingClientRect();
     return [...document.querySelectorAll('#immersive-visit .ivs-scene.is-on .ivs-layer')].map(i=>{const r=i.getBoundingClientRect();return r.left<=st.left+.5&&r.right>=st.right-.5&&r.top<=st.top+.5&&r.bottom>=st.bottom-.5})});
   check('capas · cada plano cubre el marco aun desplazado (no asoman bordes)',cover2.length===3&&cover2.every(Boolean));
-  check('terraza · su botón es «Reservar en la terraza» y el contador dice la última',s.card.ctaAction==='reserve'&&s.card.cta===T[2].cta.label&&
+  check('terraza · su botón es «Reservar en la terraza» y el contador dice la última',s.card.ctaAction==='reserve'&&s.card.cta===TZ.cta.label&&
     await page.evaluate(([n])=>document.querySelector('#immersive-visit .ivs-count').textContent.startsWith(`${n} `)&&document.querySelector('#immersive-visit [data-ivs-act="next"]').disabled,[T.length]));
 
   /* anterior / siguiente */
@@ -271,7 +273,7 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   const a=(await st(page)).scene;
   await page.locator('#immersive-visit [data-ivs-act="next"]').click();await settled(page);
   const b=(await st(page)).scene;
-  check('anterior / siguiente',a===T[1].id&&b===T[2].id,`${a} → ${b}`);
+  check('anterior / siguiente',a===T[TI-1].id&&b===TZ.id,`${a} → ${b}`);
 
   /* teclado */
   await page.locator('#immersive-visit .ivs-stage').focus();
@@ -279,11 +281,11 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   await page.keyboard.press('ArrowRight');await settled(page);const k2=(await st(page)).scene;
   await page.keyboard.press('End');await settled(page);const k3=(await st(page)).scene;
   await page.keyboard.press('ArrowLeft');await settled(page);const k4=(await st(page)).scene;
-  check('teclado · Inicio, →, Fin, ←',k1===T[0].id&&k2===T[1].id&&k3===T[2].id&&k4===T[1].id,[k1,k2,k3,k4].join(' → '));
+  check('teclado · Inicio, →, Fin, ←',k1===T[0].id&&k2===T[1].id&&k3===T.at(-1).id&&k4===T.at(-2).id,[k1,k2,k3,k4].join(' → '));
   await page.locator('#immersive-visit .ivs-zone[data-ivs-go="0"]').focus();
   await page.keyboard.press('ArrowRight');
   const fz=await page.evaluate(()=>document.activeElement?.dataset.ivsGo);
-  check('teclado · en el índice las flechas mueven el foco entre zonas sin cambiar de escena',fz==='1'&&(await st(page)).scene===T[1].id,fz);
+  check('teclado · en el índice las flechas mueven el foco entre zonas sin cambiar de escena',fz==='1'&&(await st(page)).scene===k4,fz);
   await page.keyboard.press('Escape');
   s=await st(page);
   check('teclado · Escape sale: vuelve la portada y el foco a «Explorar»',!s.open&&s.cover.visible&&await page.evaluate(()=>document.activeElement?.classList.contains('ivs-explore')));
@@ -298,7 +300,7 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   await page.screenshot({path:path.join(OUT,'d-07-reservar.png')});
   await page.keyboard.press('Escape');await sleep(200);
   await page.evaluate(()=>document.querySelector('#reserve-dialog')?.open&&document.querySelector('#reserve-dialog').close());
-  await page.evaluate(()=>window.RestaurantImmersiveVisit.go(2));await settled(page);
+  await page.evaluate(i=>window.RestaurantImmersiveVisit.go(i),TI);await settled(page);
   await page.locator('#immersive-visit .ivs-cta').click();
   await page.waitForFunction(()=>document.querySelector('#reserve-dialog')?.open||document.querySelector('.rv-dialog[open]'),null,{timeout:5000}).catch(()=>{});
   check('terraza · «Reservar en la terraza» abre la reserva',await page.evaluate(()=>!!(document.querySelector('#reserve-dialog')?.open||document.querySelector('.rv-dialog[open]'))));
@@ -315,12 +317,12 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   const page=await ctx.newPage(),{errors}=track(page);
   await page.route('**/assets/immersive-visit/terraza*-medio.webp',r=>r.abort());
   await boot(page);
-  const T=M.tour(await cfgOf(page));
+  const T=M.tour(await cfgOf(page)),TZ=T.find(x=>x.id==='terraza');
   await toVisit(page);
-  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[2].id);
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),TZ.id);
   await page.waitForFunction(()=>window.RestaurantImmersiveVisit.state().failed.length,null,{timeout:10000}).catch(()=>{});
   const s=await st(page);
-  check('capa rota · la terraza queda en su foto original, sin huecos',s.scene===T[2].id&&s.mode==='photo'&&s.failed.includes(T[2].id)&&s.layers.length===1&&file(s.layers[0].src)===file(T[2].photo.src),JSON.stringify({mode:s.mode,failed:s.failed}));
+  check('capa rota · la terraza queda en su foto original, sin huecos',s.scene===TZ.id&&s.mode==='photo'&&s.failed.includes(TZ.id)&&s.layers.length===1&&file(s.layers[0].src)===file(TZ.photo.src),JSON.stringify({mode:s.mode,failed:s.failed}));
   check('capa rota · sin errores de JS',errors.length===0,errors.join(' | '));
   await ctx.close();
 }
@@ -651,6 +653,109 @@ const metrics={};
   await ctx.close();
 }
 
+/* ------------------------------------------- 11 · clip en reposo (corte O) */
+/* Quieto en una zona con clip, los planos se asientan en la foto y el clip (registrado a ella)
+   aparece encima: la escena respira. Nunca se precarga; el puntero lo quita; fuera de la vista se
+   pausa; sin movimiento reducido ni ahorro de datos. */
+{
+  const clipFiles=reqs=>[...new Set(reqs.filter(u=>/-clip\.(webm|mp4)(\?|$)/.test(u)).map(file))];
+  const playing=(page,ms=12000)=>page.waitForFunction(()=>window.RestaurantImmersiveVisit.state().clip.playing,null,{timeout:ms}).then(()=>true).catch(()=>false);
+  /* modelo */
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage(),{errors,requests}=track(page);
+  await boot(page);
+  const RAW=await page.evaluate(k=>window.RestaurantStudioConfig.get(k),KEY);
+  const S=M.normalize(RAW),T=M.tour(S),SA=T[1];
+  const MAREA=M.normalize(JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.immersiveVisit);
+  const noUse=M.normalize({...RAW,scenes:RAW.scenes.map(x=>x.id===SA.id?{...x,useClip:false}:x)});
+  check('modelo · clipFor: el clip de la zona; nada con movimiento reducido, ahorro de datos, clips apagados o «Usar el clip» desmarcado',
+    M.clipFor(S,SA)?.src===SA.clip.src&&!M.clipFor(S,SA,{reduced:true})&&!M.clipFor(S,SA,{saveData:true})&&!M.clipFor({...S,clips:false},SA)&&
+    !M.clipFor(noUse,noUse.scenes.find(x=>x.id===SA.id))&&M.CLIP_DEPTH>0&&M.CLIP_DEPTH<1,SA.clip?.src);
+  const all=[...T,...M.tour(MAREA)];
+  const onDisk=all.flatMap(x=>[x.clip,x.clipAlt]).filter(Boolean).map(m=>path.join(ROOT,m.src));
+  check('configuración · LÚMINA (4 zonas) y MAREA (3) llevan clip WebM y alternativa MP4, en disco y ligeros (< 700 KB)',
+    all.length===7&&all.every(x=>/\.webm$/.test(x.clip?.src||'')&&/\.mp4$/.test(x.clipAlt?.src||''))&&onDisk.every(f=>fs.existsSync(f)&&fs.statSync(f).size<700*1024),
+    all.map(x=>`${x.id}:${x.clip?file(x.clip.src):'—'}`).join(' '));
+  /* perezoso: ni la portada ni la entrada piden el clip */
+  await toVisit(page);
+  await page.mouse.move(2,2);
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),SA.id);
+  await page.waitForFunction(()=>window.RestaurantImmersiveVisit.state().open&&!window.RestaurantImmersiveVisit.state().busy,null,{timeout:10000}).catch(()=>{});
+  await frame(page);
+  await sleep(1500);
+  let s=await st(page);
+  check('carga · al entrar en la zona el clip existe pero no se pide (ni WebM ni MP4); la cámara deriva enseñando la profundidad',
+    s.clip.has&&!s.clip.playing&&clipFiles(requests).length===0&&s.clip.sources.length===0,JSON.stringify({has:s.clip.has,req:clipFiles(requests)}));
+  const ok1=await playing(page);
+  s=await st(page);
+  const t1=s.clip.time;await sleep(700);const t2=(await st(page)).clip.time;
+  check('reposo · quieto, el clip arranca: sólo pide el WebM, se reproduce y avanza, con los planos asentados en la foto',
+    ok1&&s.clip.state==='playing'&&s.motion.settled>=.985&&clipFiles(requests).join()===file(SA.clip.src)&&t2!==t1,
+    JSON.stringify({ok1,state:s.clip.state,settled:s.motion.settled,req:clipFiles(requests),t:[t1,t2]}));
+  const same=s.layers.every(l=>{const a=layerShift(l.transform),b=layerShift(s.clip.transform);return Math.abs(a.x-b.x)<.6&&Math.abs(a.y-b.y)<.6});
+  check('reposo · todos los planos y el clip comparten la misma transformación (la composición es la foto)',same,`${s.clip.transform} · ${s.layers.map(l=>l.transform).join(' | ')}`);
+  /* sin salto: el clip frente a los planos asentados debajo (el clip, oculto un instante) */
+  const box=await page.locator('#immersive-visit .ivs-stage').boundingBox();
+  const A=await shot(page,box);
+  await page.evaluate(()=>{const v=document.querySelector('#immersive-visit .ivs-scene.is-on > .ivs-clip');v.style.transition='none';v.style.opacity='0'});
+  await sleep(120);
+  const B=await shot(page,box);
+  await page.evaluate(()=>{const v=document.querySelector('#immersive-visit .ivs-scene.is-on > .ivs-clip');v.style.opacity='';v.style.transition=''});
+  const dAB=await pxDiff(page,A,B);
+  check('reposo · el clip casa con la foto que tapa (diferencia media < 12 de 255: la luz que se mueve)',dAB.mean<12,JSON.stringify(dAB));
+  await page.screenshot({path:path.join(OUT,'c-01-sala-clip.png')});
+  /* el puntero lo quita y vuelve la profundidad; al pararse, vuelve el clip */
+  await page.mouse.move(box.x+box.width*.8,box.y+box.height*.5,{steps:5});await sleep(250);
+  const p1=await st(page);
+  await page.mouse.move(box.x+box.width*.2,box.y+box.height*.5,{steps:5});await sleep(500);
+  const p2=await st(page);
+  check('puntero · al moverlo, el clip se va al momento y los planos recuperan su paralaje',!p1.clip.playing&&p1.clip.state===''&&p2.motion.settled<.5&&
+    Math.abs(layerShift(p2.layers.at(-1).transform).x-layerShift(p2.layers[0].transform).x)>1,JSON.stringify({a:p1.clip,settled:p2.motion.settled}));
+  const back=await playing(page,9000);
+  check('puntero · quieto de nuevo (2,2 s + 1,4 s), el clip vuelve',back);
+  /* fuera de la vista se pausa; al volver, sigue */
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await sleep(900);
+  const away=await page.evaluate(()=>document.querySelector('#immersive-visit .ivs-scene.is-on > .ivs-clip')?.paused);
+  await frame(page);
+  const again=await playing(page,6000);
+  check('rendimiento · con la escena fuera de la vista el clip se pausa y al volver sigue',away===true&&again,JSON.stringify({away,again}));
+  /* con aberturas: el clip lleva la máscara de la pared, y por los huecos se sigue viendo la zona de destino */
+  await page.mouse.move(2,2);
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.go(id),T[0].id);await settled(page);
+  const gone=await st(page);
+  check('cambio de zona · el clip de la anterior desaparece al instante',!gone.clip.playing&&gone.clip.state===''&&
+    await page.evaluate(()=>!document.querySelector('#immersive-visit .ivs-clip.is-playing')),JSON.stringify(gone.clip));
+  const okF=await playing(page);
+  const mk=await page.evaluate(()=>{const on=document.querySelector('#immersive-visit .ivs-scene.is-on'),w=on.querySelector(':scope > .ivs-layer.is-holed'),v=on.querySelector(':scope > .ivs-clip');
+    const m=e=>e?(e.style.maskImage||e.style.webkitMaskImage||''):'';return {wall:m(w).slice(0,60),clip:m(v).slice(0,60),holed:!!w,through:on.querySelectorAll(':scope > .ivs-through').length,
+      thr:getComputedStyle(on.querySelector(':scope > .ivs-through')||on).zIndex,cz:getComputedStyle(v).zIndex}});
+  check('aberturas · en la fachada el clip copia la máscara de la pared: por la puerta se sigue viendo la sala viva',
+    okF&&(!mk.holed||(mk.clip!==''&&mk.clip===mk.wall))&&(!(S.liveOpenings!==false)||mk.through>0),JSON.stringify(mk));
+  await page.screenshot({path:path.join(OUT,'c-02-fachada-clip.png')});
+  /* una zona con el clip desmarcado no lo crea */
+  await page.evaluate(([k,id])=>{const sc=window.RestaurantStudioConfig.get(`${k}.scenes`).map(x=>x.id===id?{...x,useClip:false}:x);window.RestaurantStudioConfig.set(`${k}.scenes`,sc)},[KEY,SA.id]);
+  await sleep(400);
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.go(id),SA.id);await settled(page);await sleep(400);
+  const nu=await st(page);
+  check('«Usar el clip» desmarcado · la zona no lleva clip (se queda en sus capas)',nu.scene===SA.id&&!nu.clip.has,JSON.stringify(nu.clip));
+  check('clip · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+  /* movimiento reducido y ahorro de datos: nunca hay clip ni se pide */
+  for(const [label,opts,init] of [['movimiento reducido',{reducedMotion:'reduce'},null],
+    ['ahorro de datos (Save-Data)',{},()=>Object.defineProperty(Navigator.prototype,'connection',{configurable:true,get:()=>({saveData:true,addEventListener(){},removeEventListener(){}})})]]){
+    const c2=await browser.newContext({viewport:{width:1440,height:900},...opts});
+    if(init)await c2.addInitScript(init);
+    const p2=await c2.newPage(),t2=track(p2);
+    await boot(p2);await toVisit(p2);await p2.mouse.move(2,2);
+    await p2.evaluate(id=>window.RestaurantImmersiveVisit.open(id),SA.id);
+    await sleep(7000);
+    const r=await st(p2);
+    check(`${label} · la zona se queda quieta en su foto o sus capas: ningún clip suena ni se pide`,!r.clip.playing&&clipFiles(t2.requests).length===0&&t2.errors.length===0,
+      JSON.stringify({clip:r.clip.state,has:r.clip.has,req:clipFiles(t2.requests),err:t2.errors}));
+    await c2.close();
+  }
+}
+
 /* ------------------------------------------- 7 · Studio → página → Preview → recarga */
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
@@ -674,7 +779,7 @@ const metrics={};
   const badges=await page.evaluate(()=>[...document.querySelectorAll('#studio details[data-ivss-scene] > summary')].map(s=>s.textContent));
   check('Studio · cada zona dice si va en capas, foto fija o «sin foto: no se muestra»; las fotos de demo llevan «DEMO»',
     badges.length===S0.scenes.length&&badges.every((t,i)=>{const x=S0.scenes[i];return t.includes(!M.usable(x)?'sin foto':x.layered?`${x.layers.length} capas`:'foto fija')})&&
-    badges.some(t=>/capas/.test(t))&&badges.some(t=>/sin foto/.test(t))&&await page.locator('#studio .ivss-panel .ivss-demo').count()>0,badges.join(' | '));
+    badges.some(t=>/capas/.test(t))&&(S0.scenes.every(x=>M.usable(x))||badges.some(t=>/sin foto/.test(t)))&&await page.locator('#studio .ivss-panel .ivss-demo').count()>0,badges.join(' | '));
   check('Studio · interruptores «Cámara viva» y «Profundidad de campo»',await page.locator(`#studio [data-ivss-path="${KEY}.drift"]`).count()===1&&await page.locator(`#studio [data-ivss-path="${KEY}.depthOfField"]`).count()===1);
   await page.locator(`#studio [data-ivss-path="${KEY}.depthOfField"]`).uncheck();
   await page.waitForFunction(k=>window.RestaurantStudioConfig.get(`${k}.depthOfField`)===false,KEY,{timeout:5000}).catch(()=>{});
@@ -707,6 +812,18 @@ const metrics={};
   check('Studio · una foto propia nueva deja la zona en foto fija (las capas eran de la foto anterior)',!T0[1].layered||ul===false,String(ul));
   const um=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].useOpeningMask,[KEY,sala]);
   check('Studio · y desactiva su máscara de huecos (registrada a la foto anterior): los huecos se recortan con sus rectángulos',!T0[1].openingMask||um===false,String(um));
+  /* corte O · clip en reposo: control en cada zona, «Usar el clip», y una foto nueva lo desactiva (el clip empieza en la anterior) */
+  const uc=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].useClip,[KEY,sala]);
+  const cc=await page.evaluate(ids=>ids.map(id=>!!document.querySelector(`#studio [data-ivss-media="${id}:clip"]`)),S0.scenes.map(x=>x.id));
+  check('Studio · cada zona tiene su «Clip en reposo»; una foto propia nueva lo desactiva (el clip empezaba en la foto anterior)',cc.every(Boolean)&&(!T0[1].clip||uc===false),JSON.stringify({cc,uc}));
+  const ci=S0.scenes.findIndex(x=>x.id===T0[0].id);
+  await page.evaluate(id=>{const d=document.querySelector(`#studio details[data-ivss-scene="${id}"]`);if(d)d.open=true},T0[0].id);
+  const ucb=page.locator(`#studio [data-ivss-scene-field="${ci}:useClip"]`);
+  const hasCb=await ucb.count()===1;if(hasCb){await ucb.uncheck();await sleep(300)}
+  const uc0=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].useClip,[KEY,ci]);
+  if(hasCb){await page.locator(`#studio [data-ivss-scene-field="${ci}:useClip"]`).check();await sleep(300)}
+  const uc1=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].useClip,[KEY,ci]);
+  check('Studio · «Usar el clip» escribe en el Project State',hasCb&&uc0===false&&uc1===true,JSON.stringify({hasCb,uc0,uc1}));
   /* corte M2 · editor de aberturas de la fachada e interruptor «Aberturas vivas» */
   const fi=S0.scenes.findIndex(x=>x.id===T0[0].id),fOps=S0.scenes[fi].openings;
   await page.evaluate(id=>{const d=document.querySelector(`#studio details[data-ivss-scene="${id}"]`);d.open=true;d.querySelector('details.ivss-adv').open=true},T0[0].id);
@@ -724,7 +841,7 @@ const metrics={};
   check('Studio · editor de aberturas: muestra las de cada zona (huecos y máscara), escribe en el Project State y el interruptor «Aberturas vivas» llega al motor',
     !!ed&&ed.ops===fOps.length&&ed.holes===fOps.reduce((n,o)=>n+o.holes.length,0)&&ed.mask===!!S0.scenes[fi].openingMask&&zoom===0.9&&liveOff===false&&
     await page.evaluate(()=>window.RestaurantImmersiveVisit.state().liveOpenings)===true,JSON.stringify({ed,zoom,liveOff}));
-  /* la cocina, sin foto, no está en «Zona inicial» */
+  /* sólo las zonas con medios están en «Zona inicial» */
   const starts=await page.evaluate(k=>[...document.querySelectorAll(`#studio [data-ivss-path="${k}.start"] option`)].map(o=>o.value),KEY);
   check('Studio · «Zona inicial» sólo ofrece zonas del recorrido',starts.join()===T0.map(x=>x.id).join(),starts.join());
   await page.locator('#studio .ivss-panel').screenshot({path:path.join(OUT,'s-01-studio.png')});

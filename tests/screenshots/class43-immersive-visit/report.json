@@ -1,31 +1,31 @@
 {
   "mode": "recursos locales",
-  "commit": "59be937",
-  "passed": 100,
-  "total": 100,
+  "commit": "0c40cde",
+  "passed": 117,
+  "total": 117,
   "status": "PASS",
   "metrics": {
     "restVsOriginal": {
-      "mean": 1.28,
-      "over40": 0.08
+      "mean": 1.43,
+      "over40": 0.28
     },
     "weight": {
       "staticScene": 208410,
-      "layeredScene": 1163096,
-      "layeredScenePhotoFile": 103860
+      "layeredScene": 340010,
+      "layeredScenePhotoFile": 224026
     },
     "fluidity": {
       "static": {
         "frames": 175,
         "p50": 33.3,
         "p95": 50,
-        "over50": 2
+        "over50": 9
       },
       "layered": {
         "frames": 236,
         "p50": 16.7,
         "p95": 33.3,
-        "over50": 0
+        "over50": 1
       }
     }
   },
@@ -106,9 +106,9 @@
       "detail": ""
     },
     {
-      "name": "configuración · el recorrido omite la zona sin medios (cocina) y la terraza va en capas",
+      "name": "configuración · el recorrido sólo lleva zonas con medios (la cocina, con los suyos desde el corte O) y la terraza va en capas",
       "ok": true,
-      "detail": "fachada:capas sala:capas terraza:capas"
+      "detail": "fachada:capas sala:capas cocina:capas terraza:capas"
     },
     {
       "name": "carga · ninguna foto lejos de la sección; al acercarse sólo la portada (la primera zona)",
@@ -138,7 +138,7 @@
     {
       "name": "puntero · el plano del fondo responde con un desplazamiento leve",
       "ok": true,
-      "detail": "-3.9 → 3.02"
+      "detail": "-3.73 → 2.88"
     },
     {
       "name": "profundidad de campo · en capas, el fondo lleva desenfoque y el primer plano no",
@@ -148,12 +148,12 @@
     {
       "name": "deriva · sin puntero (pasados 2,2 s) la escena deriva despacio y el bucle sigue",
       "ok": true,
-      "detail": "{\"a\":[0.787,0.398],\"b\":[0.798,0.33],\"led\":\"drift\"}"
+      "detail": "{\"a\":[0.787,0.397],\"b\":[0.798,0.332],\"led\":\"drift\"}"
     },
     {
       "name": "deriva apagada · sin puntero la escena vuelve al centro y el bucle se para",
       "ok": true,
-      "detail": "{\"x\":0.001,\"y\":0,\"dolly\":0.49,\"led\":\"none\",\"looping\":false,\"inView\":true,\"drift\":false,\"depthOfField\":true}"
+      "detail": "{\"x\":0.001,\"y\":0,\"dolly\":0.49,\"led\":\"none\",\"looping\":false,\"inView\":true,\"drift\":false,\"depthOfField\":true,\"settled\":0}"
     },
     {
       "name": "avance de cámara · al desplazar la página hacia la escena, la cámara avanza",
@@ -163,7 +163,7 @@
     {
       "name": "rendimiento · con la escena fuera de la vista el bucle de movimiento se para",
       "ok": true,
-      "detail": "{\"x\":0.061,\"y\":-0.224,\"dolly\":0.388,\"led\":\"drift\",\"looping\":false,\"inView\":false,\"drift\":true,\"depthOfField\":true}"
+      "detail": "{\"x\":0.054,\"y\":-0.228,\"dolly\":0.3,\"led\":\"drift\",\"looping\":false,\"inView\":false,\"drift\":true,\"depthOfField\":true,\"settled\":0}"
     },
     {
       "name": "abertura · «Entrar» cruza por el hueco de la puerta: la fachada crece hacia él y la sala, detrás, toma el relevo",
@@ -188,7 +188,7 @@
     {
       "name": "capas · con el puntero, el primer plano se desplaza más que el intermedio y éste más que el fondo",
       "ok": true,
-      "detail": "7.1 < 18.6 < 32.6"
+      "detail": "7.5 < 19.6 < 34.5"
     },
     {
       "name": "capas · cada plano cubre el marco aun desplazado (no asoman bordes)",
@@ -203,12 +203,12 @@
     {
       "name": "anterior / siguiente",
       "ok": true,
-      "detail": "sala → terraza"
+      "detail": "cocina → terraza"
     },
     {
       "name": "teclado · Inicio, →, Fin, ←",
       "ok": true,
-      "detail": "fachada → sala → terraza → sala"
+      "detail": "fachada → sala → terraza → cocina"
     },
     {
       "name": "teclado · en el índice las flechas mueven el foco entre zonas sin cambiar de escena",
@@ -268,7 +268,7 @@
     {
       "name": "móvil · sin puntero, la escena deriva despacio (cámara viva)",
       "ok": true,
-      "detail": "{\"a\":[0.741,0.452],\"b\":[0.788,0.396]}"
+      "detail": "{\"a\":[0.743,0.45],\"b\":[0.789,0.394]}"
     },
     {
       "name": "móvil · MAREA: la puerta del fondo de la barra queda fuera del encuadre; la cámara se desplaza hasta ella y la cruza",
@@ -288,7 +288,7 @@
     {
       "name": "movimiento reducido · sin deriva, sin bucle y sin desenfoque",
       "ok": true,
-      "detail": "{\"m\":{\"x\":0,\"y\":0,\"dolly\":0,\"led\":\"none\",\"looping\":false,\"inView\":true,\"drift\":true,\"depthOfField\":true},\"b\":[\"\",\"\",\"\"]}"
+      "detail": "{\"m\":{\"x\":0,\"y\":0,\"dolly\":0,\"led\":\"none\",\"looping\":false,\"inView\":true,\"drift\":true,\"depthOfField\":true,\"settled\":0},\"b\":[\"\",\"\",\"\"]}"
     },
     {
       "name": "movimiento reducido · sin errores de JS",
@@ -298,12 +298,12 @@
     {
       "name": "reposo · la terraza en capas, quieta, reproduce su foto original (diferencia media < 6/255 y < 3 % de píxeles muy distintos)",
       "ok": true,
-      "detail": "{\"mean\":1.28,\"over40\":0.08}"
+      "detail": "{\"mean\":1.43,\"over40\":0.28}"
     },
     {
       "name": "medidas · peso y fluidez registrados (escena fija frente a escena en capas)",
       "ok": true,
-      "detail": "{\"restVsOriginal\":{\"mean\":1.28,\"over40\":0.08},\"weight\":{\"staticScene\":208410,\"layeredScene\":1163096,\"layeredScenePhotoFile\":103860},\"fluidity\":{\"static\":{\"frames\":175,\"p50\":33.3,\"p95\":50,\"over50\":2},\"layered\":{\"frames\":236,\"p50\":16.7,\"p95\":33.3,\"over50\":0}}}"
+      "detail": "{\"restVsOriginal\":{\"mean\":1.43,\"over40\":0.28},\"weight\":{\"staticScene\":208410,\"layeredScene\":340010,\"layeredScenePhotoFile\":224026},\"fluidity\":{\"static\":{\"frames\":175,\"p50\":33.3,\"p95\":50,\"over50\":9},\"layered\":{\"frames\":236,\"p50\":16.7,\"p95\":33.3,\"over50\":1}}}"
     },
     {
       "name": "modelo · botón de hueco: oculto si el marco lo corta y asoma < 24 px; entero pero estrecho → área táctil de 24 px; recortado pero visible → se queda",
@@ -358,7 +358,7 @@
     {
       "name": "M2 · el cruce llega alineado: la vista a través termina donde está la escena siguiente (desfase ≤ 2 px)",
       "ok": true,
-      "detail": "{\"mean\":2.41,\"dx\":0,\"dy\":0}"
+      "detail": "{\"mean\":2.4,\"dx\":0,\"dy\":0}"
     },
     {
       "name": "M2 · el relevo no salta: último fotograma del cruce frente al primero de la escena siguiente (diferencia media < 3/255)",
@@ -383,7 +383,7 @@
     {
       "name": "M2 · «Aberturas vivas» apagado: pared sin huecos y vuelve el portal clásico (la sala recortada al hueco de la puerta)",
       "ok": true,
-      "detail": "{\"off0\":true,\"incoming\":\"sala\",\"clip\":\"inset(27.9506% 43.1068% 20.3506%)\",\"via\":\"portal\",\"origin\":\"50% 53.8%\"}"
+      "detail": "{\"off0\":true,\"incoming\":\"sala\",\"clip\":\"inset(28.0226% 43.126% 20.4227%)\",\"via\":\"portal\",\"origin\":\"50% 53.8%\"}"
     },
     {
       "name": "M2 · MAREA escritorio: la barra deja ver sus dos destinos (cocina y terraza) con sus máscaras",
@@ -408,7 +408,7 @@
     {
       "name": "M2 · móvil MAREA: el botón de la ventana que apenas asoma por el borde se oculta; ningún botón visible mide menos de 24 px a la vista",
       "ok": true,
-      "detail": "[{\"hidden\":true,\"l\":470.5,\"w\":120.8},{\"hidden\":true,\"l\":-93.7,\"w\":94.8}]"
+      "detail": "[{\"hidden\":true,\"l\":470.4,\"w\":120.8},{\"hidden\":true,\"l\":-93.8,\"w\":94.8}]"
     },
     {
       "name": "M2 · móvil MAREA: la vista a través cubre los huecos visibles",
@@ -423,12 +423,87 @@
     {
       "name": "M2 · movimiento reducido: la vista a través no se mueve con el puntero y el cruce es instantáneo (sin animaciones)",
       "ok": true,
-      "detail": "{\"still\":true,\"ms\":144,\"anims\":0}"
+      "detail": "{\"still\":true,\"ms\":152,\"anims\":0}"
     },
     {
       "name": "M2 · movimiento reducido sin errores de JS",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "modelo · clipFor: el clip de la zona; nada con movimiento reducido, ahorro de datos, clips apagados o «Usar el clip» desmarcado",
+      "ok": true,
+      "detail": "assets/immersive-visit/sala-clip.webm"
+    },
+    {
+      "name": "configuración · LÚMINA (4 zonas) y MAREA (3) llevan clip WebM y alternativa MP4, en disco y ligeros (< 700 KB)",
+      "ok": true,
+      "detail": "fachada:fachada-clip.webm sala:sala-clip.webm cocina:cocina-clip.webm terraza:terraza-clip.webm barra:marea-barra-clip.webm cocina:marea-cocina-clip.webm terraza:marea-terraza-clip.webm"
+    },
+    {
+      "name": "carga · al entrar en la zona el clip existe pero no se pide (ni WebM ni MP4); la cámara deriva enseñando la profundidad",
+      "ok": true,
+      "detail": "{\"has\":true,\"req\":[]}"
+    },
+    {
+      "name": "reposo · quieto, el clip arranca: sólo pide el WebM, se reproduce y avanza, con los planos asentados en la foto",
+      "ok": true,
+      "detail": "{\"ok1\":true,\"state\":\"playing\",\"settled\":0.987,\"req\":[\"sala-clip.webm\"],\"t\":[0.52,1.23]}"
+    },
+    {
+      "name": "reposo · todos los planos y el clip comparten la misma transformación (la composición es la foto)",
+      "ok": true,
+      "detail": "translate3d(0px, 0.4px, 0px) scale(1.1091) · translate3d(-0.000777121px, 0.396632px, 0px) scale(1.10851) | translate3d(-0.00207232px, 0.399482px, 0px) scale(1.1091) | translate3d(-0.00246088px, 0.40013px, 0px) scale(1.10924) | translate3d(-0.00362657px, 0.402849px, 0px) scale(1.10982)"
+    },
+    {
+      "name": "reposo · el clip casa con la foto que tapa (diferencia media < 12 de 255: la luz que se mueve)",
+      "ok": true,
+      "detail": "{\"mean\":6.39,\"over40\":2.78,\"px\":979440}"
+    },
+    {
+      "name": "puntero · al moverlo, el clip se va al momento y los planos recuperan su paralaje",
+      "ok": true,
+      "detail": "{\"a\":{\"enabled\":true,\"has\":true,\"src\":\"http://127.0.0.1:55184/assets/immersive-visit/sala-clip.webm\",\"sources\":[\"assets/immersive-visit/sala-clip.webm\",\"assets/immersive-visit/sala-clip.mp4\"],\"state\":\"\",\"playing\":false,\"time\":2.78,\"transform\":\"translate3d(0px, 0.4px, 0px) scale(1.1091)\"},\"settled\":0}"
+    },
+    {
+      "name": "puntero · quieto de nuevo (2,2 s + 1,4 s), el clip vuelve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "rendimiento · con la escena fuera de la vista el clip se pausa y al volver sigue",
+      "ok": true,
+      "detail": "{\"away\":true,\"again\":true}"
+    },
+    {
+      "name": "cambio de zona · el clip de la anterior desaparece al instante",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"has\":true,\"src\":\"\",\"sources\":[],\"state\":\"\",\"playing\":false,\"time\":0,\"transform\":\"translate3d(0px, -0.4px, 0px) scale(1.1091)\"}"
+    },
+    {
+      "name": "aberturas · en la fachada el clip copia la máscara de la pared: por la puerta se sigue viendo la sala viva",
+      "ok": true,
+      "detail": "{\"wall\":\"url(\\\"assets/immersive-visit/fachada-huecos.webp\\\")\",\"clip\":\"url(\\\"assets/immersive-visit/fachada-huecos.webp\\\")\",\"holed\":true,\"through\":2,\"thr\":\"auto\",\"cz\":\"auto\"}"
+    },
+    {
+      "name": "«Usar el clip» desmarcado · la zona no lleva clip (se queda en sus capas)",
+      "ok": true,
+      "detail": "{\"enabled\":true,\"has\":false,\"src\":\"\",\"sources\":[],\"state\":\"\",\"playing\":false,\"time\":0,\"transform\":\"\"}"
+    },
+    {
+      "name": "clip · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · la zona se queda quieta en su foto o sus capas: ningún clip suena ni se pide",
+      "ok": true,
+      "detail": "{\"clip\":\"\",\"has\":false,\"req\":[],\"err\":[]}"
+    },
+    {
+      "name": "ahorro de datos (Save-Data) · la zona se queda quieta en su foto o sus capas: ningún clip suena ni se pide",
+      "ok": true,
+      "detail": "{\"clip\":\"\",\"has\":false,\"req\":[],\"err\":[]}"
     },
     {
       "name": "Studio · la pestaña «Visita 2.5D» existe una sola vez",
@@ -438,7 +513,7 @@
     {
       "name": "Studio · cada zona dice si va en capas, foto fija o «sin foto: no se muestra»; las fotos de demo llevan «DEMO»",
       "ok": true,
-      "detail": "1. La llegadaFachada y llegada3 capasportal | 2. La salaSala4 capasportal | 3. La cocinaCocinasin foto: no se muestra | 4. La terrazaTerraza3 capas"
+      "detail": "1. La llegadaFachada y llegada3 capasportal | 2. La salaSala4 capasportal | 3. La cocinaCocina3 capas | 4. La terrazaTerraza3 capas"
     },
     {
       "name": "Studio · interruptores «Cámara viva» y «Profundidad de campo»",
@@ -453,12 +528,12 @@
     {
       "name": "Studio → página · publicar, el titular y el nombre de una zona llegan a la visita (tarjeta e índice)",
       "ok": true,
-      "detail": "{\"title\":\"Titular de la visita escrito en el Studio\",\"name\":\"Sala renombrada en el Studio\",\"zones\":[\"La llegada\",\"Sala renombrada en el Studio\",\"La terraza\"]}"
+      "detail": "{\"title\":\"Titular de la visita escrito en el Studio\",\"name\":\"Sala renombrada en el Studio\",\"zones\":[\"La llegada\",\"Sala renombrada en el Studio\",\"La cocina\",\"La terraza\"]}"
     },
     {
       "name": "Studio · foto de una zona subida a la Media Library del proyecto",
       "ok": true,
-      "detail": "project/immersive-visit/lumina/sala-photo-mxj1rct3"
+      "detail": "project/immersive-visit/lumina/sala-photo-mxj4y9pm"
     },
     {
       "name": "Studio · una foto propia nueva deja la zona en foto fija (las capas eran de la foto anterior)",
@@ -469,6 +544,16 @@
       "name": "Studio · y desactiva su máscara de huecos (registrada a la foto anterior): los huecos se recortan con sus rectángulos",
       "ok": true,
       "detail": "false"
+    },
+    {
+      "name": "Studio · cada zona tiene su «Clip en reposo»; una foto propia nueva lo desactiva (el clip empezaba en la foto anterior)",
+      "ok": true,
+      "detail": "{\"cc\":[true,true,true,true],\"uc\":false}"
+    },
+    {
+      "name": "Studio · «Usar el clip» escribe en el Project State",
+      "ok": true,
+      "detail": "{\"hasCb\":true,\"uc0\":false,\"uc1\":true}"
     },
     {
       "name": "Studio · cada hueco admite un punto de destino propio (la puerta, la sala; las ventanas, sus mesas)",
@@ -483,7 +568,7 @@
     {
       "name": "Studio · «Zona inicial» sólo ofrece zonas del recorrido",
       "ok": true,
-      "detail": "fachada,sala,terraza"
+      "detail": "fachada,sala,cocina,terraza"
     },
     {
       "name": "Studio → página · «Ver en la visita» cierra el Studio y abre esa zona, con la foto subida",
@@ -493,7 +578,7 @@
     {
       "name": "Studio → Preview real · el iframe hijo enseña la visita con el titular y la zona renombrada",
       "ok": true,
-      "detail": "{\"child\":\"child\",\"title\":\"Titular de la visita escrito en el Studio\",\"name\":\"Sala renombrada en el Studio\",\"zones\":[\"La llegada\",\"Sala renombrada en el Studio\",\"La terraza\"]}"
+      "detail": "{\"child\":\"child\",\"title\":\"Titular de la visita escrito en el Studio\",\"name\":\"Sala renombrada en el Studio\",\"zones\":[\"La llegada\",\"Sala renombrada en el Studio\",\"La cocina\",\"La terraza\"]}"
     },
     {
       "name": "recarga tras «Guardado» · publicada, titular, zona renombrada y su foto subida siguen ahí",

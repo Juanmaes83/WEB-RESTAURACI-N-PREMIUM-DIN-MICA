@@ -530,6 +530,12 @@
             "photo": {
               "src": "assets/immersive-visit/marea-barra.webp"
             },
+            "clip": {
+              "src": "assets/immersive-visit/marea-barra-clip.webm"
+            },
+            "clipAlt": {
+              "src": "assets/immersive-visit/marea-barra-clip.mp4"
+            },
             "layers": [
               {
                 "role": "fondo",
@@ -637,6 +643,12 @@
             "photo": {
               "src": "assets/immersive-visit/marea-cocina.webp"
             },
+            "clip": {
+              "src": "assets/immersive-visit/marea-cocina-clip.webm"
+            },
+            "clipAlt": {
+              "src": "assets/immersive-visit/marea-cocina-clip.mp4"
+            },
             "layers": [
               {
                 "role": "fondo",
@@ -716,6 +728,12 @@
             "text": "Mesas bajo el toldo, con las barcas amarradas delante.",
             "photo": {
               "src": "assets/immersive-visit/marea-terraza.webp"
+            },
+            "clip": {
+              "src": "assets/immersive-visit/marea-terraza-clip.webm"
+            },
+            "clipAlt": {
+              "src": "assets/immersive-visit/marea-terraza-clip.mp4"
             },
             "layers": [
               {
