@@ -1,0 +1,75 @@
+{
+  "module": "marea.platos",
+  "note": "DEMO. Platos base de MAREA (dish-01 a dish-03) con foto propia, generada con Nano Banana 2.1 tomando el pulpo de MAREA sólo como referencia de estilo (cenital, gres oscuro sobre negro). Sustituyen a tres fotos de la carta de LÚMINA que MAREA enseñaba con otros nombres («Arroz seco de sepia» enseñaba una lubina). 3 generaciones × 2 = 6 créditos, sin descartes (corte N, 2026-12-11).",
+  "items": [
+    {
+      "file": "assets/marea/platos/gamba-blanca.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "dish": "Gamba blanca y agua de tomate",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1)",
+      "job": "b45bdf04-d00e-4d40-b27a-10f890f75fc3",
+      "aspect": "1:1",
+      "resolution": "1k",
+      "reference": {
+        "role": "style only",
+        "file": "assets/conveyor/marea/pulpo.webp",
+        "upload": "9f28539e-c8d9-4a99-96c6-c5a91d555e86"
+      },
+      "prompt": "A Mediterranean seafood starter: four raw peeled white prawns from Dénia (pale pink-white, translucent, tails on) lying in a shallow pool of clear golden tomato water, with thin slices of fresh fennel, a few fennel fronds and drops of bright green olive oil. Use the reference image ONLY for the photographic style: overhead top-down shot, the dish served in a dark speckled stoneware bowl centred on a pure black background, soft directional light, natural colours, restaurant food photography, square 1:1. Do not copy the octopus or the potatoes. No text, no logo, no hands, no cutlery.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_135609_b45bdf04-d00e-4d40-b27a-10f890f75fc3.png",
+      "sha256Png": "0e4a9ce9fbffef170b1bf2ddc48f9ec91642a992043e9d0d84ee1befbb5c519b",
+      "sha256Webp": "4c3e402ef0756a763f63349e9c4d5eb93c1e5560b297b843574ed7398f0b335e",
+      "bytesWebp": 89348,
+      "webp": "720×720",
+      "credits": 2,
+      "replaces": "foto de la carta de LÚMINA (hf_20260824_104106_*) que MAREA enseñaba con otro nombre"
+    },
+    {
+      "file": "assets/marea/platos/arroz-sepia.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "dish": "Arroz seco de sepia",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1)",
+      "job": "14a659fe-a0d7-4dfe-8046-5ade7d9f4c47",
+      "aspect": "1:1",
+      "resolution": "1k",
+      "reference": {
+        "role": "style only",
+        "file": "assets/conveyor/marea/pulpo.webp",
+        "upload": "9f28539e-c8d9-4a99-96c6-c5a91d555e86"
+      },
+      "prompt": "A thin layer of Spanish arroz seco de sepia (dry rice cooked like a fine paella, golden-brown toasted grains with a slightly caramelised crust), topped with pieces of grilled cuttlefish (sepia), served with a small spoonful of light allioli on the side. Use the reference image ONLY for the photographic style: overhead top-down shot, the dish served in a dark speckled stoneware bowl centred on a pure black background, soft directional light, natural colours, restaurant food photography, square 1:1. Do not copy the octopus or the potatoes. No text, no logo, no hands, no cutlery.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_135607_14a659fe-a0d7-4dfe-8046-5ade7d9f4c47.png",
+      "sha256Png": "1743903fb58a058bd501ba95e40fa41586af59beb1f987a295172f95efbf372b",
+      "sha256Webp": "a594a1a4f62fedc674bc8ac87dd00513f5ad7577e60f5f94977449b29ed10e86",
+      "bytesWebp": 125056,
+      "webp": "720×720",
+      "credits": 2,
+      "replaces": "foto de la carta de LÚMINA (hf_20260824_104106_*) que MAREA enseñaba con otro nombre"
+    },
+    {
+      "file": "assets/marea/platos/limon-almendra.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "dish": "Limón, almendra y salvia",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1)",
+      "job": "e0bc8142-0ef3-4825-8db1-2de919d5748e",
+      "aspect": "1:1",
+      "resolution": "1k",
+      "reference": {
+        "role": "style only",
+        "file": "assets/conveyor/marea/pulpo.webp",
+        "upload": "9f28539e-c8d9-4a99-96c6-c5a91d555e86"
+      },
+      "prompt": "A citrus dessert: a quenelle of pale yellow lemon cream with a little lemon granita, crumbled toasted almond praline, a few small fresh sage leaves and a thread of olive oil. Use the reference image ONLY for the photographic style: overhead top-down shot, the dish served in a dark speckled stoneware bowl centred on a pure black background, soft directional light, natural colours, restaurant food photography, square 1:1. Do not copy the octopus or the potatoes. No text, no logo, no hands, no cutlery.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_135611_e0bc8142-0ef3-4825-8db1-2de919d5748e.png",
+      "sha256Png": "3ab94b001c942e6e37561b6f103c7ae2edbf83d2e70b8a00d27c0ed0876caf12",
+      "sha256Webp": "d83a99a19f87c048efc41272e3cf671a4e63b44fc829b910e6907d893ed5c244",
+      "bytesWebp": 102318,
+      "webp": "720×720",
+      "credits": 2,
+      "replaces": "foto de la carta de LÚMINA (hf_20260824_104106_*) que MAREA enseñaba con otro nombre"
+    }
+  ]
+}

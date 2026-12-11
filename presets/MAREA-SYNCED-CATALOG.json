@@ -161,6 +161,45 @@
             "pairing": "Moscatel seco",
             "note": "Terminar limpio para querer volver a empezar.",
             "allergens": "Frutos secos"
+          },
+          "m-01": {
+            "name": "Almejas a la marinera",
+            "meta": "Dénia · Caldo · Pan",
+            "short": "Almeja fina, sofrito suave y pan para mojar.",
+            "story": "Un plato de mesa compartida: se abren en la cocina y llegan con su caldo, para mojar pan sin prisa.",
+            "elaboration": "Almeja fina abierta al momento en un sofrito suave de ajo y perejil, con un golpe de vino blanco que reduce en la cazuela.",
+            "ingredients": "Almeja · ajo · perejil · vino blanco",
+            "origin": "Lonja de Dénia",
+            "technique": "Abiertas al momento",
+            "pairing": "Blanco salino",
+            "note": "El caldo es la mitad del plato.",
+            "allergens": "Moluscos"
+          },
+          "m-02": {
+            "name": "Pulpo a la brasa",
+            "meta": "Brasa · Pimentón · Patata",
+            "short": "Pulpo cocido y marcado en brasa de encina.",
+            "story": "Paciencia primero y fuego al final: el pulpo se cuece con calma y la brasa le da el último minuto.",
+            "elaboration": "Pulpo cocido hasta quedar tierno, marcado en brasa de encina y servido sobre patata con pimentón de la Vera y aceite.",
+            "ingredients": "Pulpo · patata · pimentón de la Vera · aceite",
+            "origin": "Costa de Jávea",
+            "technique": "Cocido y brasa",
+            "pairing": "Tinto ligero",
+            "note": "La brasa decide el punto.",
+            "allergens": "Moluscos"
+          },
+          "m-03": {
+            "name": "Calamar a la romana",
+            "meta": "Fritura · Limón · Alioli",
+            "short": "Calamar de potera en tempura fina.",
+            "story": "Para la mesa del centro, cuando cae la noche: crujiente, caliente y para compartir.",
+            "elaboration": "Calamar de potera cortado en anillas, rebozado en una tempura fina y frito al momento; con limón y alioli.",
+            "ingredients": "Calamar · harina · limón · alioli",
+            "origin": "Lonja de Dénia",
+            "technique": "Fritura corta",
+            "pairing": "Cerveza de la casa",
+            "note": "Para compartir.",
+            "allergens": "Moluscos · gluten · huevo"
           }
         }
       },
@@ -269,6 +308,45 @@
             "pairing": "Dry Moscatel",
             "note": "Finish clean enough to want to begin again.",
             "allergens": "Nuts"
+          },
+          "m-01": {
+            "name": "Clams marinera style",
+            "meta": "Dénia · Broth · Bread",
+            "short": "Fine clams, gentle sofrito and bread for dipping.",
+            "story": "A dish for sharing: opened in the kitchen and brought with their broth, for unhurried bread-dipping.",
+            "elaboration": "Fine clams opened to order in a gentle garlic and parsley sofrito, with a splash of white wine reduced in the pan.",
+            "ingredients": "Clam · garlic · parsley · white wine",
+            "origin": "Dénia fish market",
+            "technique": "Opened to order",
+            "pairing": "Saline white",
+            "note": "The broth is half the dish.",
+            "allergens": "Molluscs"
+          },
+          "m-02": {
+            "name": "Chargrilled octopus",
+            "meta": "Embers · Paprika · Potato",
+            "short": "Octopus, slow-cooked and seared over holm-oak embers.",
+            "story": "Patience first, fire last: the octopus cooks slowly and the embers give it the final minute.",
+            "elaboration": "Octopus cooked until tender, seared over holm-oak embers and served on potato with Vera paprika and olive oil.",
+            "ingredients": "Octopus · potato · Vera paprika · olive oil",
+            "origin": "Jávea coast",
+            "technique": "Cooked and chargrilled",
+            "pairing": "Light red",
+            "note": "The embers decide the point.",
+            "allergens": "Molluscs"
+          },
+          "m-03": {
+            "name": "Squid rings, Roman style",
+            "meta": "Fried · Lemon · Aioli",
+            "short": "Jig-caught squid in a light tempura.",
+            "story": "For the centre of the table as night falls: crisp, hot and made for sharing.",
+            "elaboration": "Jig-caught squid cut into rings, coated in a light tempura and fried to order; with lemon and aioli.",
+            "ingredients": "Squid · flour · lemon · aioli",
+            "origin": "Dénia fish market",
+            "technique": "Quick frying",
+            "pairing": "House beer",
+            "note": "For sharing.",
+            "allergens": "Molluscs · gluten · egg"
           }
         }
       }
