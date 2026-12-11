@@ -73,8 +73,20 @@ try{
    assert.equal(await title.inputValue(),'Mar Nuevo | Restaurante en Calpe');assert.ok(await page.evaluate(()=>RestaurantStudioConfig.get('seo.blog.articles')?.length>=1));
    // Import goes through the existing Project import, not a feature-specific loader.
    await page.locator('.studio-nav [data-panel="project"]').click();page.once('dialog',d=>d.accept());
+   /* DIAG: same assertion and timeout; on failure dump what the page saw */
+   await page.evaluate(()=>{window.__diag={t0:performance.now(),changes:[],alerts:[],modes:[]};const inp=document.querySelector('#import-config');inp.addEventListener('change',()=>window.__diag.changes.push(Math.round(performance.now()-window.__diag.t0)),true);
+     const oa=window.alert;window.alert=m=>{window.__diag.alerts.push([Math.round(performance.now()-window.__diag.t0),String(m)]);};
+     let last;const tick=()=>{const m=RestaurantStudioConfig.get('seo.pages.home.seo.description.mode');if(m!==last){window.__diag.modes.push([Math.round(performance.now()-window.__diag.t0),m]);last=m}if(window.__diag.modes.length<40)setTimeout(tick,25)};tick();
+     window.__diag.bound={undo:typeof document.querySelector('#undo-btn')?.onclick,status:document.querySelector('#studio-status')?.textContent||''};});
    await page.locator('#import-config').setInputFiles({name:'seo-project.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});
-   await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.pages.home.seo.description.mode')==='custom');
+   try{await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.pages.home.seo.description.mode')==='custom');}
+   catch(err){
+     const d=await page.evaluate(async exp=>{const M=window.RestaurantProjectModel;let mapped=null,mapErr='';try{mapped=M?.importJSON?.(exp)?.config?.seo?.pages?.home?.seo?.description??'(none)'}catch(e){mapErr=String(e)}
+       const stored=(await RestaurantStore.loadProject())?.config?.seo?.pages?.home?.seo?.description;
+       return {...window.__diag,now:RestaurantStudioConfig.get('seo.pages.home.seo.description'),stored,mapped,mapErr,format:exp.format,hasProject:!!exp.project,exportedDesc:exp.project?.seoGeo?.pages?.home?.seo?.description??exp.project?.config?.seo?.pages?.home?.seo?.description};},exported);
+     console.log('DIAG_SEO_IMPORT '+JSON.stringify({engine,...d,errors}));
+     throw err;
+   }
    await page.locator('.studio-nav [data-panel="seo-geo"]').click();
    await page.screenshot({path:`${out}/${engine}-desktop.png`});
    await page.setViewportSize({width:390,height:844});await page.screenshot({path:`${out}/${engine}-mobile.png`});

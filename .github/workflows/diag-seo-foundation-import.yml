@@ -1,0 +1,32 @@
+name: DIAG SEO Foundation import
+on:
+  push:
+    branches: [diag/seo-foundation-import]
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+        browsers: [webkit, chromium]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium webkit
+      - name: 6 vueltas (la aserción y la espera no cambian)
+        env:
+          BROWSERS: ${{ matrix.browsers }}
+        run: |
+          fails=0
+          for i in 1 2 3 4 5 6; do
+            if ! node tests/seo-geo-studio-e2e.mjs > run.log 2>&1; then fails=$((fails+1)); fi
+            grep -E "PASS|DIAG_SEO_IMPORT|e2e.mjs:[0-9]+" run.log || true
+          done
+          echo "fallos: $fails de 6"
