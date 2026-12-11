@@ -505,11 +505,15 @@
   /* The Studio applies the saved config before this runtime injects its option, so a
      project saved on this preset would silently fall back. Re-apply once, for this
      mode only. */
+  /* A saved choice is applied only if nobody chose another engine while this runtime
+     waited for storage: the select changing meanwhile means the save is stale (e.g. the
+     Studio Preview moved on to another engine), and restoring it would mount the old one. */
   async function restoreSavedChoice(){
+    const chosen=$('#motion-orbital-style')?.value;
     try{
       const saved=await window.RestaurantStore?.loadProject?.();
       const select=$('#motion-orbital-style');
-      if(saved?.config?.motion?.orbitalStyle!==MODE||!select||select.value===MODE)return;
+      if(saved?.config?.motion?.orbitalStyle!==MODE||!select||select.value===MODE||select.value!==chosen)return;
       select.value=MODE;
       select.dispatchEvent(new Event('input',{bubbles:true}));
       select.dispatchEvent(new Event('change',{bubbles:true}));

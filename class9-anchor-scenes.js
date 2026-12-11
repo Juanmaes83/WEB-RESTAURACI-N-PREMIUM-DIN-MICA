@@ -635,13 +635,16 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
   reduced.addEventListener?.('change',activate);
   addEventListener('resize',()=>{if(isScenes())render(progress)});
 
-  async function restoreStudioMode(){
+  /* A saved choice is applied only if nobody chose another engine while this runtime
+     waited for storage: the select changing meanwhile means the save is stale (e.g. the
+     Studio Preview moved on to another engine), and restoring it would mount the old one. */
+  async function restoreStudioMode(chosen=$('#motion-orbital-style')?.value){
     if(!injectStudioOption())return;
     try{
       const saved=await window.RestaurantStore?.loadProject?.();
       if(saved?.config?.motion?.orbitalStyle===MODE){
         const select=$('#motion-orbital-style');
-        if(select){select.value=MODE;window.RestaurantMotionStudio?.publish?.()}
+        if(select&&select.value===chosen){select.value=MODE;window.RestaurantMotionStudio?.publish?.()}
       }
     }catch{}
   }
@@ -649,9 +652,10 @@ const SEAM_MIN=.8, SEAM_MAX=4;   /* % guard rails, whatever the viewport */
   async function boot(){
     if(booted)return;booted=true;
     injectStudioOption();ensureStyles();ensureScene();
+    const chosen=$('#motion-orbital-style')?.value;
     await loadMeta();
     rebuild();
-    await restoreStudioMode();
+    await restoreStudioMode(chosen);
     setTimeout(activate,60);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,320));

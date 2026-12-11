@@ -638,14 +638,17 @@
   reduced.addEventListener?.('change',activate);
   addEventListener('resize',()=>{if(isDepth())renderAt(position)});
 
-  async function restoreStudioMode(){
+  /* A saved choice is applied only if nobody chose another engine while this runtime
+     waited for storage: the select changing meanwhile means the save is stale (e.g. the
+     Studio Preview moved on to another engine), and restoring it would mount the old one. */
+  async function restoreStudioMode(chosen=$('#motion-orbital-style')?.value){
     if(!injectStudioOption())return;
     try{
       const live=window.RestaurantStudioConfig?.get?.('motion.orbitalStyle');
       const saved=live==null ? await window.RestaurantStore?.loadProject?.() : null;
       const selected=live ?? saved?.config?.motion?.orbitalStyle;
       const select=$('#motion-orbital-style');
-      if(selected===MODE&&select&&select.value!==MODE){
+      if(selected===MODE&&select&&select.value!==MODE&&select.value===chosen){
         select.value=MODE;
         window.RestaurantMotionStudio?.publish?.();
       }
@@ -655,9 +658,10 @@
   async function boot(){
     if(booted)return;booted=true;
     injectStudioOption();ensureStyles();ensureScene();
+    const chosen=$('#motion-orbital-style')?.value;
     await loadMeta();
     rebuild();
-    await restoreStudioMode();
+    await restoreStudioMode(chosen);
     setTimeout(activate,60);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,260));
