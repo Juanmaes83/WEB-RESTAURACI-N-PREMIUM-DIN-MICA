@@ -1,8 +1,8 @@
 {
-  "mode": "red",
-  "commit": "33a411d",
-  "passed": 94,
-  "total": 94,
+  "mode": "recursos locales",
+  "commit": "38234b7",
+  "passed": 95,
+  "total": 95,
   "status": "PASS",
   "metrics": {
     "restVsOriginal": {
@@ -11,21 +11,21 @@
     },
     "weight": {
       "staticScene": 208410,
-      "layeredScene": 290774,
+      "layeredScene": 872322,
       "layeredScenePhotoFile": 103860
     },
     "fluidity": {
       "static": {
-        "frames": 175,
+        "frames": 176,
         "p50": 33.4,
         "p95": 50.1,
-        "over50": 20
+        "over50": 12
       },
       "layered": {
         "frames": 236,
         "p50": 16.7,
-        "p95": 33.4,
-        "over50": 2
+        "p95": 33.3,
+        "over50": 0
       }
     }
   },
@@ -138,7 +138,7 @@
     {
       "name": "puntero · el plano del fondo responde con un desplazamiento leve",
       "ok": true,
-      "detail": "-3.69 → 2.98"
+      "detail": "-4.21 → 2.37"
     },
     {
       "name": "profundidad de campo · en capas, el fondo lleva desenfoque y el primer plano no",
@@ -148,7 +148,7 @@
     {
       "name": "deriva · sin puntero (pasados 2,2 s) la escena deriva despacio y el bucle sigue",
       "ok": true,
-      "detail": "{\"a\":[0.79,0.391],\"b\":[0.796,0.32],\"led\":\"drift\"}"
+      "detail": "{\"a\":[0.79,0.391],\"b\":[0.797,0.323],\"led\":\"drift\"}"
     },
     {
       "name": "deriva apagada · sin puntero la escena vuelve al centro y el bucle se para",
@@ -163,7 +163,7 @@
     {
       "name": "rendimiento · con la escena fuera de la vista el bucle de movimiento se para",
       "ok": true,
-      "detail": "{\"x\":0.043,\"y\":-0.233,\"dolly\":0.3,\"led\":\"drift\",\"looping\":false,\"inView\":false,\"drift\":true,\"depthOfField\":true}"
+      "detail": "{\"x\":0.026,\"y\":-0.241,\"dolly\":0.264,\"led\":\"drift\",\"looping\":false,\"inView\":false,\"drift\":true,\"depthOfField\":true}"
     },
     {
       "name": "abertura · «Entrar» cruza por el hueco de la puerta: la fachada crece hacia él y la sala, detrás, toma el relevo",
@@ -188,7 +188,7 @@
     {
       "name": "capas · con el puntero, el primer plano se desplaza más que el intermedio y éste más que el fondo",
       "ok": true,
-      "detail": "7.2 < 18.8 < 33.1"
+      "detail": "7.2 < 18.9 < 33.1"
     },
     {
       "name": "capas · cada plano cubre el marco aun desplazado (no asoman bordes)",
@@ -253,12 +253,12 @@
     {
       "name": "móvil · escena vertical (4:5), la tarjeta debajo de la escena, sin desbordes",
       "ok": true,
-      "detail": "{\"w\":358,\"h\":447.5,\"uiTop\":605.421875,\"stBottom\":537.421875,\"over\":false}"
+      "detail": "{\"w\":358,\"h\":447.5,\"uiTop\":605.578125,\"stBottom\":537.578125,\"over\":false}"
     },
     {
       "name": "móvil · tocar «Siguiente» pasa a la sala y la escena nueva queda a la vista (no por encima del borde)",
       "ok": true,
-      "detail": "sala · escena 82–529"
+      "detail": "sala · escena 82–530"
     },
     {
       "name": "móvil · los botones de control miden al menos 40 px de alto",
@@ -268,7 +268,7 @@
     {
       "name": "móvil · sin puntero, la escena deriva despacio (cámara viva)",
       "ok": true,
-      "detail": "{\"a\":[0.734,0.457],\"b\":[0.785,0.402]}"
+      "detail": "{\"a\":[0.739,0.454],\"b\":[0.787,0.398]}"
     },
     {
       "name": "móvil · MAREA: la puerta del fondo de la barra queda fuera del encuadre; la cámara se desplaza hasta ella y la cruza",
@@ -303,7 +303,7 @@
     {
       "name": "medidas · peso y fluidez registrados (escena fija frente a escena en capas)",
       "ok": true,
-      "detail": "{\"restVsOriginal\":{\"mean\":1.28,\"over40\":0.08},\"weight\":{\"staticScene\":208410,\"layeredScene\":290774,\"layeredScenePhotoFile\":103860},\"fluidity\":{\"static\":{\"frames\":175,\"p50\":33.4,\"p95\":50.1,\"over50\":20},\"layered\":{\"frames\":236,\"p50\":16.7,\"p95\":33.4,\"over50\":2}}}"
+      "detail": "{\"restVsOriginal\":{\"mean\":1.28,\"over40\":0.08},\"weight\":{\"staticScene\":208410,\"layeredScene\":872322,\"layeredScenePhotoFile\":103860},\"fluidity\":{\"static\":{\"frames\":176,\"p50\":33.4,\"p95\":50.1,\"over50\":12},\"layered\":{\"frames\":236,\"p50\":16.7,\"p95\":33.3,\"over50\":0}}}"
     },
     {
       "name": "modelo · botón de hueco: oculto si el marco lo corta y asoma < 24 px; entero pero estrecho → área táctil de 24 px; recortado pero visible → se queda",
@@ -323,12 +323,12 @@
     {
       "name": "M2 · la vista a través cubre todos los huecos visibles (nunca se ve el vacío)",
       "ok": true,
-      "detail": "[{\"ok\":true,\"hole\":[722,369,748,686],\"view\":[120,144,1326,822]},{\"ok\":true,\"hole\":[254,299,399,598],\"view\":[120,144,1326,822]},{\"ok\":true,\"hole\":[1041,299,1191,598],\"view\":[120,144,1326,822]}]"
+      "detail": "[{\"ok\":true,\"hole\":[722,370,748,687],\"view\":[120,145,1326,823]},{\"ok\":true,\"hole\":[254,299,399,599],\"view\":[120,145,1326,823]},{\"ok\":true,\"hole\":[1041,299,1191,599],\"view\":[120,145,1326,823]}]"
     },
     {
       "name": "M2 · en reposo los huecos muestran la zona de detrás (se pinta sin esperar a ninguna invalidación)",
       "ok": true,
-      "detail": "{\"mean\":42.96,\"over40\":40.01,\"px\":96125}"
+      "detail": "{\"mean\":42.89,\"over40\":40.01,\"px\":96125}"
     },
     {
       "name": "M2 · paralaje: con el puntero, la vista a través se queda atrás frente a la pared",
@@ -338,12 +338,12 @@
     {
       "name": "M2 · el cruce llega alineado: la vista a través termina donde está la escena siguiente (desfase ≤ 2 px)",
       "ok": true,
-      "detail": "{\"mean\":2.37,\"dx\":0,\"dy\":0}"
+      "detail": "{\"mean\":2.39,\"dx\":0,\"dy\":0}"
     },
     {
       "name": "M2 · el relevo no salta: último fotograma del cruce frente al primero de la escena siguiente (diferencia media < 3/255)",
       "ok": true,
-      "detail": "{\"mean\":0.54,\"over40\":0,\"px\":979440}"
+      "detail": "{\"mean\":0.56,\"over40\":0,\"px\":979440}"
     },
     {
       "name": "M2 · un botón por hueco, con su texto para el lector",
@@ -363,7 +363,7 @@
     {
       "name": "M2 · «Aberturas vivas» apagado: pared sin huecos y vuelve el portal clásico (la sala recortada al hueco de la puerta)",
       "ok": true,
-      "detail": "{\"off0\":true,\"incoming\":\"sala\",\"clip\":\"inset(27.9507% 43.1069% 20.3507%)\",\"via\":\"portal\",\"origin\":\"50% 53.8%\"}"
+      "detail": "{\"off0\":true,\"incoming\":\"sala\",\"clip\":\"inset(28.0223% 43.1259% 20.4223%)\",\"via\":\"portal\",\"origin\":\"50% 53.8%\"}"
     },
     {
       "name": "M2 · MAREA escritorio: la barra deja ver sus dos destinos (cocina y terraza) con sus máscaras",
@@ -388,7 +388,7 @@
     {
       "name": "M2 · móvil MAREA: el botón de la ventana que apenas asoma por el borde se oculta; ningún botón visible mide menos de 24 px a la vista",
       "ok": true,
-      "detail": "[{\"hidden\":true,\"l\":470.5,\"w\":120.8},{\"hidden\":true,\"l\":-93.7,\"w\":94.8}]"
+      "detail": "[{\"hidden\":true,\"l\":470.4,\"w\":120.8},{\"hidden\":true,\"l\":-93.8,\"w\":94.8}]"
     },
     {
       "name": "M2 · móvil MAREA: la vista a través cubre los huecos visibles",
@@ -403,7 +403,7 @@
     {
       "name": "M2 · movimiento reducido: la vista a través no se mueve con el puntero y el cruce es instantáneo (sin animaciones)",
       "ok": true,
-      "detail": "{\"still\":true,\"ms\":37,\"anims\":0}"
+      "detail": "{\"still\":true,\"ms\":146,\"anims\":0}"
     },
     {
       "name": "M2 · movimiento reducido sin errores de JS",
@@ -438,7 +438,7 @@
     {
       "name": "Studio · foto de una zona subida a la Media Library del proyecto",
       "ok": true,
-      "detail": "project/immersive-visit/lumina/sala-photo-mxj01kpm"
+      "detail": "project/immersive-visit/lumina/sala-photo-mxj06keu"
     },
     {
       "name": "Studio · una foto propia nueva deja la zona en foto fija (las capas eran de la foto anterior)",
@@ -449,6 +449,11 @@
       "name": "Studio · y desactiva su máscara de huecos (registrada a la foto anterior): los huecos se recortan con sus rectángulos",
       "ok": true,
       "detail": "false"
+    },
+    {
+      "name": "Studio · editor de aberturas: muestra las de cada zona (huecos y máscara), escribe en el Project State y el interruptor «Aberturas vivas» llega al motor",
+      "ok": true,
+      "detail": "{\"ed\":{\"ops\":1,\"holes\":3,\"mask\":true},\"zoom\":0.9,\"liveOff\":false}"
     },
     {
       "name": "Studio · «Zona inicial» sólo ofrece zonas del recorrido",

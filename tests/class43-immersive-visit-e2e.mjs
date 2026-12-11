@@ -679,6 +679,19 @@ const metrics={};
   check('Studio · una foto propia nueva deja la zona en foto fija (las capas eran de la foto anterior)',!T0[1].layered||ul===false,String(ul));
   const um=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].useOpeningMask,[KEY,sala]);
   check('Studio · y desactiva su máscara de huecos (registrada a la foto anterior): los huecos se recortan con sus rectángulos',!T0[1].openingMask||um===false,String(um));
+  /* corte M2 · editor de aberturas de la fachada e interruptor «Aberturas vivas» */
+  const fi=S0.scenes.findIndex(x=>x.id===T0[0].id),fOps=S0.scenes[fi].openings;
+  await page.evaluate(id=>{const d=document.querySelector(`#studio details[data-ivss-scene="${id}"]`);d.open=true;d.querySelector('details.ivss-adv').open=true},T0[0].id);
+  const ed=await page.evaluate(id=>{const e=document.querySelector(`#studio [data-ivss-openings="${id}"]`);return e?{ops:e.querySelectorAll('.ivss-opening').length,holes:e.querySelectorAll('.ivss-hole-row').length,mask:!!e.querySelector('[data-ivss-scene-field$=":useOpeningMask"]')}:null},T0[0].id);
+  const zf=page.locator(`#studio [data-ivss-openings="${T0[0].id}"] [data-ivss-scene-field^="${fi}:openings.0.Tamaño"]`);
+  await zf.fill('0.9');await zf.dispatchEvent('change');await sleep(300);
+  const zoom=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].openings[0].zoom,[KEY,fi]);
+  await page.locator(`#studio [data-ivss-path="${KEY}.liveOpenings"]`).uncheck();await sleep(400);
+  const liveOff=await page.evaluate(()=>window.RestaurantImmersiveVisit.state().liveOpenings);
+  await page.locator(`#studio [data-ivss-path="${KEY}.liveOpenings"]`).check();await sleep(400);
+  check('Studio · editor de aberturas: muestra las de cada zona (huecos y máscara), escribe en el Project State y el interruptor «Aberturas vivas» llega al motor',
+    !!ed&&ed.ops===fOps.length&&ed.holes===fOps.reduce((n,o)=>n+o.holes.length,0)&&ed.mask===!!S0.scenes[fi].openingMask&&zoom===0.9&&liveOff===false&&
+    await page.evaluate(()=>window.RestaurantImmersiveVisit.state().liveOpenings)===true,JSON.stringify({ed,zoom,liveOff}));
   /* la cocina, sin foto, no está en «Zona inicial» */
   const starts=await page.evaluate(k=>[...document.querySelectorAll(`#studio [data-ivss-path="${k}.start"] option`)].map(o=>o.value),KEY);
   check('Studio · «Zona inicial» sólo ofrece zonas del recorrido',starts.join()===T0.map(x=>x.id).join(),starts.join());
