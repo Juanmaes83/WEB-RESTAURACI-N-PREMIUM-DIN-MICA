@@ -830,6 +830,17 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
     - Se probó una hipótesis sobre el producto: class6 comprueba una sola vez, a los 920 ms, si el plato llegó al frente. **No se confirmó**: el original abre 3/3 incluso con la CPU ×20, así que **ese cambio no se ha subido**.
     - La prueba ahora imprime un diagnóstico si vuelve a fallar: adaptador, si existe el plato y quién está al frente cada 200 ms (`874da50`, `feature/luz-rasante`).
 - **Integración @ `b061c85`.**
+- **CI del #92 sobre `b061c85`: 39/40.** Los arreglos anteriores aguantaron y class40 pasó.
+  - **class41, «reinicio: la retención perdida…»:** fallo del producto. Pasadas las 22:00, «hoy» ya no tiene horas, pero la página se quedaba en hoy con la hora vacía. Con el servidor de reservas eso permitía **retener una mesa sin hora**, y dos navegadores retenían la misma mesa porque el servidor no puede calcular el solape. Por eso fallaba según la hora a la que corría la CI.
+  - **Arreglo** (`69b454c`, `feature/reservas`):
+    - por defecto se ofrece el primer día abierto que aún tenga horas;
+    - sin hora no se puede retener ni solicitar.
+  - **Prueba:**
+    - nuevo bloque «a última hora» (viernes 22:20);
+    - la sección del servidor espera a la disponibilidad antes de leerla;
+    - el aviso del reinicio explica qué pasó si vuelve a fallar.
+  - Resultado: 89/89 con el reloj real a las 22:17, con CPU ×4 y con recursos locales.
+- **Integración @ `5cac8c5`.**
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
