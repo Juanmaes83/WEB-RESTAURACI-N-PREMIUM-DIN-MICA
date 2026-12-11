@@ -682,6 +682,70 @@
       "webp": "1920×1072",
       "credits": 0.75,
       "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/fachada-huecos.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "máscara de aberturas (corte M2)",
+      "model": "ninguno · derivada por script, sin generación",
+      "derivedFrom": [
+        "assets/immersive-visit/fachada-fondo.webp",
+        "assets/immersive-visit/fachada.webp"
+      ],
+      "script": "scripts/immersive-visit/huecos.py",
+      "method": "Máscara registrada a la foto (1920×1072): alfa 0 en los huecos (puerta entreabierta y 2 ventanas → sala), 255 en el resto. Huecos trazados a mano como polígonos y arcos sobre la capa de fondo; las barras rectas oscuras (marcos, parteluces, rejas) se detectan por columnas/filas y quedan opacas, delante; limpieza morfológica. Se aplica sólo a la capa de fondo (o a la foto, si la escena es fija).",
+      "sha256Webp": "b48b67270ba75e5a7f04325dbeecda5145ceddfce77dff8c69621f2912081b3e",
+      "bytesWebp": 2830,
+      "credits": 0
+    },
+    {
+      "file": "assets/immersive-visit/sala-huecos.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "máscara de aberturas (corte M2)",
+      "model": "ninguno · derivada por script, sin generación",
+      "derivedFrom": [
+        "assets/immersive-visit/sala-fondo.webp",
+        "assets/immersive-visit/sala.webp"
+      ],
+      "script": "scripts/immersive-visit/huecos.py",
+      "method": "Máscara registrada a la foto (1920×1072): alfa 0 en los huecos (arco central y 2 rejas → terraza), 255 en el resto. Huecos trazados a mano como polígonos y arcos sobre la capa de fondo; las barras rectas oscuras (marcos, parteluces, rejas) se detectan por columnas/filas y quedan opacas, delante; limpieza morfológica. Se aplica sólo a la capa de fondo (o a la foto, si la escena es fija).",
+      "sha256Webp": "e4f5ad5563a373b863600c69396b5bf4edc3328d3775a82bc9c7e27422ddcc33",
+      "bytesWebp": 10902,
+      "credits": 0
+    },
+    {
+      "file": "assets/immersive-visit/marea-barra-huecos.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "máscara de aberturas (corte M2)",
+      "model": "ninguno · derivada por script, sin generación",
+      "derivedFrom": [
+        "assets/immersive-visit/marea-barra-fondo.webp",
+        "assets/immersive-visit/marea-barra.webp"
+      ],
+      "script": "scripts/immersive-visit/huecos.py",
+      "method": "Máscara registrada a la foto (1920×1072): alfa 0 en los huecos (puerta del fondo → cocina; ventana azul → terraza), 255 en el resto. Huecos trazados a mano como polígonos y arcos sobre la capa de fondo; las barras rectas oscuras (marcos, parteluces, rejas) se detectan por columnas/filas y quedan opacas, delante; limpieza morfológica. Se aplica sólo a la capa de fondo (o a la foto, si la escena es fija).",
+      "sha256Webp": "0e2e37297adad5f014aaceb94725d7dc9f5b1d83931a7a9fe8d15a7322f2edca",
+      "bytesWebp": 3402,
+      "credits": 0
+    },
+    {
+      "file": "assets/immersive-visit/marea-cocina-huecos.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "máscara de aberturas (corte M2)",
+      "model": "ninguno · derivada por script, sin generación",
+      "derivedFrom": [
+        "assets/immersive-visit/marea-cocina-fondo.webp",
+        "assets/immersive-visit/marea-cocina.webp"
+      ],
+      "script": "scripts/immersive-visit/huecos.py",
+      "method": "Máscara registrada a la foto (1920×1072): alfa 0 en los huecos (ventana del puerto → terraza), 255 en el resto. Huecos trazados a mano como polígonos y arcos sobre la capa de fondo; las barras rectas oscuras (marcos, parteluces, rejas) se detectan por columnas/filas y quedan opacas, delante; limpieza morfológica. Se aplica sólo a la capa de fondo (o a la foto, si la escena es fija).",
+      "sha256Webp": "65c2c2e348c49625a09363e0215f83da3e997423e58986546ad87f1889770011",
+      "bytesWebp": 822,
+      "credits": 0
     }
   ],
   "discarded": [
@@ -724,5 +788,5 @@
       "why": "barra, plano lejano v1: quitaba también la contrabarra (grifos, copas, cafetera), que quedaba repartida entre planos y se rasgaba al moverse"
     }
   ],
-  "note": "LÚMINA: 3 escenas + 3 ediciones de capa (una descartada) = 12 créditos. MAREA: 3 escenas fijas = 6 créditos. Corte M (2026-12-11): paquetes de capas con Nano Banana 3 (autorizado por el usuario) para fachada, sala y terraza de LÚMINA y barra, cocina y terraza de MAREA: 18 planos + 4 descartes = 22 generaciones × 0,75 = 16,5 créditos. La buganvilla de fachada-primer es un elemento AÑADIDO que no está en la foto de origen."
+  "note": "LÚMINA: 3 escenas + 3 ediciones de capa (una descartada) = 12 créditos. MAREA: 3 escenas fijas = 6 créditos. Corte M (2026-12-11): paquetes de capas con Nano Banana 3 (autorizado por el usuario) para fachada, sala y terraza de LÚMINA y barra, cocina y terraza de MAREA: 18 planos + 4 descartes = 22 generaciones × 0,75 = 16,5 créditos. La buganvilla de fachada-primer es un elemento AÑADIDO que no está en la foto de origen. Corte M2 (2026-12-11): 4 máscaras de aberturas (fachada, sala, marea-barra, marea-cocina) derivadas por script de las capas de fondo, sin generación: 0 créditos."
 }
