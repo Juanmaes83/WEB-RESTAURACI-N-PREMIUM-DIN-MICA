@@ -76,6 +76,11 @@ async function boot(page,{url='/',enable=false,preset=false}={}){
   await page.goto(`${BASE}${url}`,{waitUntil:'load',timeout:45000});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   if(preset){
+    /* RestaurantStudioConfig exists as soon as app-v4.js runs, but the import input
+       only listens after boot() has read storage (bindStudio). A file set before that
+       is lost without an error. #undo-btn gets its handler in the same synchronous
+       statement as the import listener, so it marks the moment importing works. */
+    await page.waitForFunction(()=>typeof document.querySelector('#undo-btn')?.onclick==='function',null,{timeout:30000});
     await page.locator('#import-config').setInputFiles(PRESET).catch(async()=>{await sleep(600);await page.locator('#import-config').setInputFiles(PRESET)});
     await page.waitForFunction(()=>window.RestaurantStudioConfig.get('modules.ovenToBox.enabled')===true,null,{timeout:15000});
     await ready(page);
