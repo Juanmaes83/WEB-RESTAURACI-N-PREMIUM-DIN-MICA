@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Prueba de Motion · LÚMINA y MAREA</title>
+  <link rel="stylesheet" href="./pilot.css">
+  <script src="../../project-model.js" defer></script>
+  <script src="../../class4-config.js" defer></script>
+  <script src="./pilot.js" defer></script>
+</head>
+<body>
+  <header class="pilot-header">
+    <div>
+      <p class="eyebrow">Restaurant Experience Studio</p>
+      <h1>Dos cartas, el mismo motor</h1>
+      <p>Compara la composición de una misma carta en órbita y con profundidad.</p>
+    </div>
+    <a class="pilot-link" href="../../">Abrir el sitio de LÚMINA</a>
+  </header>
+  <main>
+    <div class="pilot-controls" aria-label="Controles de la prueba">
+      <fieldset>
+        <legend>Restaurante</legend>
+        <button type="button" data-restaurant="lumina" aria-pressed="true">LÚMINA</button>
+        <button type="button" data-restaurant="marea" aria-pressed="false">MAREA</button>
+      </fieldset>
+      <fieldset>
+        <legend>Composición</legend>
+        <button type="button" data-variant="elegant" aria-pressed="false">A · Órbita</button>
+        <button type="button" data-variant="depth-carousel" aria-pressed="true">B · Profundidad</button>
+      </fieldset>
+      <label for="pilot-device">Dispositivo
+        <select id="pilot-device">
+          <option value="desktop">Desktop · 1440 × 900</option>
+          <option value="mobile">Mobile M · 390 × 844</option>
+        </select>
+      </label>
+      <button id="pilot-menu" type="button" disabled>Volver a la carta</button>
+    </div>
+    <p id="pilot-status" role="status">Cargando la carta…</p>
+    <div id="pilot-stage" class="pilot-stage" aria-busy="true">
+      <div id="pilot-frame-size" class="pilot-frame-size"></div>
+    </div>
+  </main>
+</body>
+</html>
+
