@@ -58,6 +58,9 @@ const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.conv
 async function at(page,p){
   await page.evaluate(p=>scrollTo({top:window.RestaurantConveyor.scrollYFor(p),behavior:'instant'}),p);
   await page.waitForTimeout(170);
+  /* en una máquina lenta la cinta puede seguir llegando a su sitio a los 170 ms (falló 1 de 16 en la CI):
+     se espera a que esté quieta antes de medir */
+  await page.waitForFunction(()=>!window.RestaurantConveyor.state().moving,null,{timeout:3000}).catch(()=>{});
   return page.evaluate(()=>window.RestaurantConveyor.state());
 }
 /* la cinta tal y como está en pantalla: rect de cada plato y posición de las lamas */
