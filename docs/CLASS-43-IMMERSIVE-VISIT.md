@@ -196,7 +196,13 @@ Un vídeo corto en bucle por zona, sin sonido, que **empieza en la foto de la zo
   - movimiento reducido y `Save-Data`: ni se reproduce ni se pide;
   - Studio: control en las 4 zonas, una foto nueva lo desactiva y «Usar el clip» escribe en el Project State.
 - **Observado en móvil** (iPhone 13 emulado): el clip arranca a los ~4,6 s y un toque sin arrastrar no lo quita.
-- **Observado:** en móvil, el borde superior del arco de la sala muestra una línea oscura y algo dentada **con y sin clip** (capturas comparadas). Viene de la máscara de huecos del corte M2, no del clip. Queda anotado.
+- **Observado:** en móvil, el borde superior del arco de la sala muestra una línea oscura y algo dentada **con y sin clip** (capturas comparadas). Viene de la máscara de huecos del corte M2, no del clip. **Corregido en `204b134`** (ver «El arco de la sala»).
+
+### El arco de la sala (borde de la máscara)
+- **Causa (observada):** `huecos.py` traza el arco central como curva geométrica y quita el hierro con `bars`. En la clave sólo quedaban opacas las filas casi enteras del marco: una franja plana con los extremos en escalón. Además el arco real no está centrado en el geométrico: su borde interior va de 1,6 px dentro de la curva en la clave a ~20 px en el arranque izquierdo, y a la izquierda la máscara abría 6 px de piedra fuera del montante (columnas 777–782; el montante ocupa 783–790).
+- **Arreglo:** `scripts/immersive-visit/huecos-arco.py <assets>` busca el borde interior del marco de hierro de la foto rayo a rayo en la curva (30°–150°) y por filas en los montantes, desde fuera hacia dentro, con el ancho del montante acotado a 9 px para no tragarse sillas ni macetas oscuras. Mediana y media móviles, polígono supermuestreado ×4 y desenfoque de 0,6 px. **Sólo cierra hueco**, nunca lo abre: `min(hueco M2, dentro del borde)`. Afecta sólo al rectángulo del arco central.
+- **Resultado:** el marco de hierro queda continuo a lo largo de todo el arco, como ya lo estaban sus montantes. Hueco total de la máscara: 12,90 % → 12,51 %. Las rejas laterales no cambian.
+- **Verificado:** `class43` 117/117 con red y con recursos locales; captura móvil `m-02-sala` comparada antes/después en la clave del arco.
 
 ### Observado frente a inferido (O)
 - **Inferido:** el fundido de 0,7 s tapa la diferencia restante entre clip y capas (compresión y la luz que ya se mueve). Con GPU no se ha medido la fluidez del vídeo sobre las capas; en Chromium headless sin GPU se reproduce sin errores.
