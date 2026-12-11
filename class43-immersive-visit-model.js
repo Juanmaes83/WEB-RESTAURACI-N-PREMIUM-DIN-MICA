@@ -87,7 +87,7 @@
       intensity:x?.intensity==null?null:clamp(num(x.intensity,.6),0,1),
       portal,
       openings:(Array.isArray(x?.openings)?x.openings:[]).map(openingOf).filter(Boolean).slice(0,MAX_OPENINGS),
-      openingMask:media(x?.openingMask),
+      openingMask:x?.useOpeningMask===false?null:media(x?.openingMask),   // una foto nueva la desactiva (Studio)
       cta:{label:str(x?.cta?.label),action,href:action==='section'||action==='url'?safeHref(x?.cta?.href):''},
       link:x?.link&&safeHref(x.link.href)?{label:str(x.link.label,'Más'),href:safeHref(x.link.href)}:null,
       enabled:x?.enabled!==false
@@ -276,7 +276,31 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path fill="#fff" fill-rule="evenodd" d="M0 0H${W}V${H}H0Z${d}"/></svg>`;
   }
 
+  /* Lo que hace falta para pintar una zona con sus aberturas: su máscara y las capas de las
+     zonas que se ven a través (un nivel anidado, como el motor). Sin repetir medios. */
+  function throughMedia(s,x,depth=0){
+    const ops=openingsOf(s,x);if(!ops.length)return [];
+    const out=[];if(x.openingMask)out.push(x.openingMask);
+    ops.forEach(o=>{const t=tour(s).find(y=>y.id===o.to);if(!t)return;out.push(...mediaFor(t));if(depth<1)out.push(...throughMedia(s,t,depth+1))});
+    const seen=new Set();return out.filter(m=>{const k=JSON.stringify(m);if(seen.has(k))return false;seen.add(k);return true});
+  }
+
+  /* Botón de un hueco en el marco (px). Si el marco corta el hueco y lo que asoma mide menos
+     de `min` px de ancho o de alto, se oculta (no se ofrece algo que apenas se ve). Si el hueco
+     se ve entero pero es estrecho (la puerta entreabierta en móvil), su área táctil crece hasta
+     `min` alrededor de su centro (WCAG 2.5.8) sin salirse del marco. */
+  const HOLE_MIN=24;
+  function holeTarget(r,{W=1280,H=720,min=HOLE_MIN}={}){
+    const vw=Math.min(r.left+r.width,W)-Math.max(r.left,0),vh=Math.min(r.top+r.height,H)-Math.max(r.top,0);
+    const cut=r.left<0||r.top<0||r.left+r.width>W||r.top+r.height>H;
+    if(vw<=0||vh<=0||(cut&&(vw<min||vh<min)))return {...r,hidden:true};
+    let {left,top,width,height}=r;
+    if(width<min){left=clamp(left-(min-width)/2,0,Math.max(0,W-min));width=min}
+    if(height<min){top=clamp(top-(min-height)/2,0,Math.max(0,H-min));height=min}
+    return {left,top,width,height,hidden:false};
+  }
+
   return Object.freeze({DEFAULTS,ZONES,ZONE_LABELS,LAYER_ROLES,ACTIONS,MAX_SCENES,MAX_LAYERS,
     clamp,slug,media,safeHref,normalize,usable,tour,ready,indexOf,step,intensityOf,layerMotion,drift,blurOf,portalClip,portalPlan,toFrame,portalFocus,mediaFor,
-    MAX_OPENINGS,MAX_HOLES,THROUGH_FOLLOW,holesBox,openingsOf,openingTo,holeToFrame,throughPlan,throughMotion,crossPlan,holesSvg});
+    MAX_OPENINGS,MAX_HOLES,THROUGH_FOLLOW,holesBox,openingsOf,openingTo,holeToFrame,throughPlan,throughMotion,crossPlan,holesSvg,HOLE_MIN,holeTarget,throughMedia});
 });

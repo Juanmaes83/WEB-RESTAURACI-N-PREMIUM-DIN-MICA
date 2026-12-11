@@ -9,7 +9,9 @@
        la acción del botón (siguiente, reservar, ir a una sección o a un enlace) y un enlace
        secundario («Cómo llegar»…). Subir, bajar, quitar y añadir paradas;
      · AVANZADO, por escena: el paquete de capas (fondo, intermedio, sujeto, primer plano;
-       cada una con su profundidad) y el PORTAL (el hueco por el que se pasa a la siguiente).
+       cada una con su profundidad), el PORTAL (el hueco por el que se pasa a la siguiente) y
+       las ABERTURAS VIVAS (corte M2): destino, huecos (rectángulo o polígono), máscara de la
+       Media Library, punto de la pared, punto de destino y tamaño de la vista.
    Una zona sin foto ni capas se omite del recorrido. «Ver en la visita ↗» lleva a ella. */
 (() => {
   'use strict';
@@ -79,6 +81,57 @@
     return box;
   }
 
+  /* corte M2 · aberturas vivas: por qué puertas y ventanas de esta zona se ve otra (como mucho 3
+     destinos y 6 huecos por destino), la máscara registrada a la foto y dónde cae la vista */
+  const pairs=v=>String(v||'').split(/[;\n]+/).map(t=>t.trim().split(/[\s,]+/).map(num)).filter(p=>p.length===2&&p.every(Number.isFinite));
+  function openingsEditor(i,x,r,s){
+    const box=el('div','ivss-openings');box.dataset.ivssOpenings=x.id;
+    box.append(el('h5','','Aberturas vivas'),el('p','studio-help','Por una puerta o una ventana de esta foto se ve otra zona, y se cruza en un solo plano. Coordenadas en fracciones de la foto (0–1). Sin máscara de imagen, los huecos se recortan con sus rectángulos o polígonos.'));
+    const editOps=fn=>editScene(i,y=>{const ops=clone(Array.isArray(y.openings)?y.openings:[]);fn(ops);return {...y,openings:ops}});
+    const mk=mediaControl('Máscara de huecos (opaca, con los huecos transparentes)',M().media(r.openingMask),ref=>editScene(i,y=>({...y,openingMask:ref,useOpeningMask:true})),`${x.id}:huecos`,r.openingMask?()=>editScene(i,y=>{const o={...y};delete o.openingMask;delete o.useOpeningMask;return o}):null);
+    box.append(mk);
+    if(r.openingMask){const lab=el('label','ivss-check');const c=el('input');c.type='checkbox';c.checked=r.useOpeningMask!==false;c.dataset.ivssSceneField=`${i}:useOpeningMask`;
+      c.onchange=()=>editScene(i,y=>({...y,useOpeningMask:c.checked}));lab.append(c,document.createTextNode('Usar la máscara (desactívala si cambias la foto)'));box.append(lab)}
+    const dests=M().tour(s).filter(t=>t.id!==x.id).map(t=>[t.id,t.name]);
+    const ops=Array.isArray(r.openings)?r.openings:[];
+    ops.forEach((o,k)=>{
+      const card=el('fieldset','ivss-opening');card.dataset.ivssOpening=`${x.id}:${k}`;card.append(el('legend','',`Abertura ${k+1}`));
+      const g=el('div','ivss-grid');
+      const f=(label,get,put,{type='number',step=.005,attrs={}}={})=>{const lab=el('label','ivss-field');const c=el('input');c.type=type;if(type==='number'){c.step=step;c.min=attrs.min??0;c.max=attrs.max??1}
+        c.value=get()??'';c.dataset.ivssSceneField=`${i}:openings.${k}.${label}`;c.onchange=()=>editOps(a=>{if(a[k])put(a[k],type==='number'?(c.value===''?undefined:num(c.value)):c.value)});lab.append(el('span','',label),c);return lab};
+      const to=el('label','ivss-field');const ts=el('select');[[o.to,`(${o.to})`],...dests].filter((d,j,l)=>l.findIndex(e=>e[0]===d[0])===j).forEach(([v,t])=>{const op=el('option','',t);op.value=v;ts.append(op)});
+      dests.forEach(([v,t])=>{const op=[...ts.options].find(q=>q.value===v);if(op)op.textContent=t});
+      ts.value=o.to;ts.dataset.ivssSceneField=`${i}:openings.${k}.to`;ts.onchange=()=>editOps(a=>{a[k].to=ts.value});to.append(el('span','','Se ve (y se cruza a)'),ts);
+      const setXY=(key,axis)=>(a,v)=>{a[key]={...(a[key]||{})};if(v===undefined)delete a[key][axis];else a[key][axis]=v};
+      g.append(to,
+        f('Texto del botón (vacío = automático)',()=>o.label,(a,v)=>{a.label=v},{type:'text'}),
+        f('Punto de la pared · x',()=>o.at?.x,setXY('at','x')),f('Punto de la pared · y',()=>o.at?.y,setXY('at','y')),
+        f('Punto de la zona de destino · x',()=>o.view?.x,setXY('view','x')),f('Punto de la zona de destino · y',()=>o.view?.y,setXY('view','y')),
+        f('Tamaño de la vista (0,15–1,2; vacío = el mínimo)',()=>o.zoom,(a,v)=>{if(v===undefined)delete a.zoom;else a.zoom=v},{step:.01,attrs:{min:.15,max:1.2}}));
+      const hs=Array.isArray(o.holes)?o.holes:[];
+      const cross=el('label','ivss-field');const cs=el('select');hs.forEach((h,j)=>{const op=el('option','',h.label||`Hueco ${j+1}`);op.value=String(j);cs.append(op)});cs.value=String(o.cross??0);
+      cs.dataset.ivssSceneField=`${i}:openings.${k}.cross`;cs.onchange=()=>editOps(a=>{a[k].cross=Number(cs.value)});cross.append(el('span','','Hueco por el que se cruza con «Siguiente»'),cs);g.append(cross);
+      card.append(g);
+      hs.forEach((h,j)=>{
+        const row=el('div','ivss-grid ivss-hole-row');row.dataset.ivssHoleRow=`${x.id}:${k}:${j}`;
+        const hf=(label,key)=>f(`Hueco ${j+1} · ${label}`,()=>h[key],(a,v)=>{const H=a.holes[j];if(!H)return;if(v===undefined)delete H[key];else H[key]=v});
+        row.append(hf('centro x','x'),hf('centro y','y'),hf('ancho','w'),hf('alto','h'),
+          f(`Hueco ${j+1} · texto para el lector`,()=>h.label,(a,v)=>{if(a.holes[j])a.holes[j].label=v},{type:'text'}),
+          f(`Hueco ${j+1} · polígono (x,y; x,y; …) opcional`,()=>Array.isArray(h.shape)?h.shape.map(p=>p.join(',')).join('; '):'',(a,v)=>{const H=a.holes[j];if(!H)return;const pts=pairs(v);if(pts.length>=3)H.shape=pts;else delete H.shape},{type:'text'}));
+        const rmh=button('Quitar hueco','ivssHoleRemove',`${k}:${j}`);rmh.disabled=hs.length<2;rmh.onclick=()=>editOps(a=>{a[k].holes.splice(j,1);if((a[k].cross||0)>=a[k].holes.length)a[k].cross=0});
+        row.append(rmh);card.append(row);
+      });
+      const t=el('div','ivss-tools');
+      const addh=button('Añadir hueco','ivssHoleAdd',String(k));addh.disabled=hs.length>=M().MAX_HOLES;addh.onclick=()=>editOps(a=>{a[k].holes=[...(a[k].holes||[]),{x:.5,y:.5,w:.1,h:.2,label:''}]});
+      const rmo=button('Quitar abertura','ivssOpeningRemove',String(k));rmo.onclick=()=>editOps(a=>{a.splice(k,1)});
+      t.append(addh,rmo);card.append(t);box.append(card);
+    });
+    const add=button('Añadir abertura','ivssOpeningAdd',x.id);add.disabled=ops.length>=M().MAX_OPENINGS||!dests.length;
+    add.onclick=()=>editOps(a=>{a.push({to:dests[0][0],holes:[{x:.5,y:.5,w:.12,h:.3,label:''}]})});
+    box.append(add);
+    return box;
+  }
+
   function renderScenes(){
     const box=panel.querySelector('[data-ivss-scenes]');if(!box)return;
     const s=norm(),rawList=scenesRaw();
@@ -111,10 +164,11 @@
         inp('Enlace secundario · texto','link.label',r.link?.label||''),
         inp('Enlace secundario · destino','link.href',r.link?.href||''));
       /* una foto propia nueva deja de casar con el paquete de capas (hecho sobre la anterior): la zona pasa a foto fija */
-      const photo=mediaControl('Foto original',M().media(r.photo),ref=>editScene(i,y=>({...y,photo:ref,...(Array.isArray(y.layers)&&y.layers.length?{useLayers:false}:{})})),`${x.id}:photo`);
+      const photo=mediaControl('Foto original',M().media(r.photo),ref=>editScene(i,y=>({...y,photo:ref,...(Array.isArray(y.layers)&&y.layers.length?{useLayers:false}:{}),...(y.openingMask?{useOpeningMask:false}:{})})),`${x.id}:photo`);
       if(Array.isArray(r.layers)&&r.layers.length)photo.append(el('p','studio-help','Si subes otra foto, la zona pasa a foto fija: las capas se hicieron sobre la foto anterior. Puedes volver a activarlas en «Avanzado».'));
+      if(r.openingMask)photo.append(el('p','studio-help','También se desactiva su máscara de huecos (está registrada a la foto anterior); los huecos se recortan con sus rectángulos hasta que subas una máscara nueva.'));
       /* avanzado: capas y portal */
-      const adv=el('details','ivss-adv');adv.open=advIds.has(x.id);adv.append(el('summary','','Avanzado · capas y portal'));
+      const adv=el('details','ivss-adv');adv.open=advIds.has(x.id);adv.append(el('summary','','Avanzado · capas, portal y aberturas'));
       const use=el('label','ivss-check');const uc=el('input');uc.type='checkbox';uc.checked=r.useLayers!==false;uc.dataset.ivssSceneField=`${i}:useLayers`;
       uc.onchange=()=>editScene(i,y=>({...y,useLayers:uc.checked}));use.append(uc,document.createTextNode('Usar el paquete de capas cuando esté completo (dos planos o más)'));
       adv.append(use);
@@ -134,6 +188,7 @@
         c.onchange=()=>editScene(i,y=>{const p={...(y.portal||{})};const v=num(c.value);if(v===undefined)delete p[k];else p[k]=v;return {...y,portal:Object.keys(p).length?p:null}});lab.append(el('span','',label),c);return lab};
       pg.append(pin('Portal · centro horizontal','x'),pin('Portal · centro vertical','y'),pin('Portal · ancho','w'),pin('Portal · alto','h'));
       adv.append(el('p','studio-help','Portal: el hueco (una puerta, una cortina) por el que se entra en la zona siguiente, en fracciones de la foto. Vacío = fundido.'),pg);
+      adv.append(openingsEditor(i,x,r,s));
       const tools=el('div','ivss-tools');
       const view=button('Ver en la visita ↗','ivssShow',x.id);view.disabled=!M().usable(x);view.onclick=()=>show(x.id);
       const on=el('label','ivss-check');const oc=el('input');oc.type='checkbox';oc.checked=x.enabled;oc.dataset.ivssSceneField=`${i}:enabled`;oc.onchange=()=>editScene(i,y=>({...y,enabled:oc.checked}));on.append(oc,document.createTextNode('En el recorrido'));
@@ -156,7 +211,7 @@
       const v=get(c.dataset.ivssPath);
       const fallback={[`${KEY}.enabled`]:n.enabled,[`${KEY}.eyebrow`]:n.eyebrow,[`${KEY}.title`]:n.title,[`${KEY}.lead`]:n.lead,
         [`${KEY}.mode`]:n.mode,[`${KEY}.start`]:n.start,[`${KEY}.intensity`]:n.intensity,[`${KEY}.demoMedia`]:n.demoMedia,
-        [`${KEY}.drift`]:n.drift,[`${KEY}.depthOfField`]:n.depthOfField}[c.dataset.ivssPath];
+        [`${KEY}.drift`]:n.drift,[`${KEY}.depthOfField`]:n.depthOfField,[`${KEY}.liveOpenings`]:n.liveOpenings}[c.dataset.ivssPath];
       if(c.type==='checkbox')c.checked=v===undefined?!!fallback:!!v;else c.value=v??fallback??'';
     });
     const start=panel.querySelector(`[data-ivss-path="${KEY}.start"]`);
@@ -184,6 +239,7 @@
       field('Fuerza del movimiento (0–1)',{type:'range',value:s.intensity,path:`${P}.intensity`,parse:v=>Number(v),attrs:{min:0,max:1,step:.05}}),
       field('Cámara viva: sin puntero (móvil) la escena deriva despacio',{type:'checkbox',value:s.drift,path:`${P}.drift`}),
       field('Profundidad de campo: los planos lejanos, algo desenfocados',{type:'checkbox',value:s.depthOfField,path:`${P}.depthOfField`}),
+      field('Aberturas vivas: por puertas y ventanas se ve la zona siguiente, y se cruza en un solo plano',{type:'checkbox',value:s.liveOpenings,path:`${P}.liveOpenings`}),
       field('Avisar «Imágenes de demostración»',{type:'checkbox',value:s.demoMedia,path:`${P}.demoMedia`}));
     const scenes=el('div','ivss-list');scenes.dataset.ivssScenes='1';
     const note=el('p','studio-help');note.dataset.ivssStatus='1';note.setAttribute('aria-live','polite');
@@ -201,7 +257,11 @@
       .ivss-panel .ivss-demo{color:#f0b44c;opacity:1}
       .ivss-panel .ivss-media,.ivss-panel .ivss-layer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
       .ivss-panel .ivss-thumb{width:72px;height:40px;object-fit:cover;border-radius:6px;background:#1d1c1a}
-      .ivss-panel .ivss-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}`;
+      .ivss-panel .ivss-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      .ivss-panel .ivss-openings{display:grid;gap:8px;border-top:1px dashed #2f2e2a;padding-top:8px}
+      .ivss-panel .ivss-opening{border:1px solid #2f2e2a;border-radius:10px;padding:8px 10px;display:grid;gap:8px;margin:0}
+      .ivss-panel .ivss-hole-row{grid-template-columns:repeat(4,1fr);align-items:end}
+      .ivss-panel .ivss-hole-row .ivss-field:nth-child(n+5){grid-column:span 2}`;
     panel.append(intro,g,el('h4','','Zonas del recorrido (en orden)'),scenes,note,st);
     document.querySelector('#studio-scroll')?.append(panel);
     render();

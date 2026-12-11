@@ -269,17 +269,19 @@
       const o=ops.find(v=>v.to===b.dataset.ivsTo),h=o?.holes[Number(b.dataset.ivsHole)];if(!h)return;
       const f=M().toFrame(h,geo);
       const l=((f.x-f.w/2)*W-cX)*m.scale+cX+m.x,tp=((f.y-f.h/2)*H-cY)*m.scale+cY+m.y;
-      Object.assign(b.style,{left:`${l.toFixed(1)}px`,top:`${tp.toFixed(1)}px`,width:`${(f.w*W*m.scale).toFixed(1)}px`,height:`${(f.h*H*m.scale).toFixed(1)}px`});
-      b.hidden=f.x+f.w/2<0||f.x-f.w/2>1;
+      /* oculto si el marco lo corta y lo que asoma mide < 24 px; si es estrecho, área táctil de 24 px */
+      const r=M().holeTarget({left:l,top:tp,width:f.w*W*m.scale,height:f.h*H*m.scale},{W,H});
+      Object.assign(b.style,{left:`${r.left.toFixed(1)}px`,top:`${r.top.toFixed(1)}px`,width:`${r.width.toFixed(1)}px`,height:`${r.height.toFixed(1)}px`});
+      if(b.hidden!==r.hidden)b.hidden=r.hidden;
     });
   }
   const slotOn=()=>refs.slots.find(n=>n.classList.contains('is-on'));
   const slotOff=()=>refs.slots.find(n=>!n.classList.contains('is-on'));
 
-  /* precarga: como máximo la zona siguiente */
+  /* precarga: como máximo la zona siguiente, con lo que se ve por sus aberturas (corte M2) */
   function preloadNext(){
     const nx=tour()[index+1];if(!nx||!near)return;
-    M().mediaFor(failed.has(nx.id)?{photo:nx.photo}:nx).forEach(async m=>{const u=await resolve(m);if(u){const i=new Image();i.decoding='async';i.src=u}});
+    [...M().mediaFor(failed.has(nx.id)?{photo:nx.photo}:nx),...M().throughMedia(s,nx)].forEach(async m=>{const u=await resolve(m);if(u){const i=new Image();i.decoding='async';i.src=u}});
   }
   async function loadCover(){
     const x=tour()[0];if(!x)return;
