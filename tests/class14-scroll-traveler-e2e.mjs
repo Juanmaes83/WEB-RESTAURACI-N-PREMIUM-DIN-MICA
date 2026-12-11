@@ -553,7 +553,9 @@ async function land(page,anchor,fraction){
       return scrollY};
     scrollTo({top:1200,behavior:'instant'});
     const before=await rest();
-    scrollBy(0,700);
+    /* instantáneo, como el scrollTo de arriba: con scroll-behavior:smooth y pocos fotogramas en la CI, dos
+       lecturas podían caer en el mismo fotograma a mitad de la animación (551 px de 700) */
+    scrollBy({top:700,behavior:'instant'});
     return (await rest())-before;
   });
   check('studio · with the traveler OFF the page still scrolls normally',
