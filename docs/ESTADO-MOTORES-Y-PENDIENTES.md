@@ -669,3 +669,5 @@ Todo está subido; nada queda sólo en local. Reglas de siempre: borradores, sin
 
 ### Árboles de trabajo de la sesión (efímeros)
 Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origin/<rama>` y enlazar `node_modules`.
+
+**Prompt de continuidad para una sesión nueva:** `docs/PROMPT-CONTINUIDAD-2026-12-11.md` (en esta misma rama).
