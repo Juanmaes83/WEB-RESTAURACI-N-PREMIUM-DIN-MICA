@@ -1,0 +1,304 @@
+{
+  "mode": "recursos locales",
+  "commit": "8e50982",
+  "passed": 54,
+  "total": 54,
+  "status": "PASS",
+  "metrics": {
+    "restVsOriginal": {
+      "mean": 3.67,
+      "over40": 0.68
+    },
+    "weight": {
+      "staticScene": 208410,
+      "layeredScene": 243472,
+      "layeredScenePhotoFile": 103860
+    },
+    "fluidity": {
+      "static": {
+        "frames": 175,
+        "p50": 16.7,
+        "p95": 16.7,
+        "over50": 0
+      },
+      "layered": {
+        "frames": 236,
+        "p50": 16.7,
+        "p95": 33.4,
+        "over50": 4
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "modelo · recorrido: sólo zonas activas con foto o paquete de capas; una zona sin medios (o con una sola capa) se omite",
+      "ok": true,
+      "detail": "a,a-2,d"
+    },
+    {
+      "name": "modelo · capas sólo con dos planos o más; ids repetidos se renombran; zona inicial inexistente → la primera",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · enlaces: javascript: se descarta; https y #id se aceptan sólo en «sección» o «enlace»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · máscara del portal (inset en % del marco)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · paralaje: el primer plano se desplaza más que el intermedio y éste más que el fondo; en reposo no se desplaza; siempre sobreescalado",
+      "ok": true,
+      "detail": "-3.6 / -10.62 / -19.2"
+    },
+    {
+      "name": "modelo · como mucho 12 zonas y 4 capas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OFF · sin sección, sin motor, sin estilos y ninguna foto de la visita descargada",
+      "ok": true,
+      "detail": "{\"sec\":false,\"api\":false,\"css\":false,\"flag\":\"\"}"
+    },
+    {
+      "name": "OFF · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · una sección justo antes de «Visita»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "configuración · el recorrido omite la zona sin medios (cocina) y la terraza va en capas",
+      "ok": true,
+      "detail": "fachada:foto sala:foto terraza:capas"
+    },
+    {
+      "name": "carga · ninguna foto lejos de la sección; al acercarse sólo la portada (la primera zona)",
+      "ok": true,
+      "detail": "antes — · cerca fachada.webp"
+    },
+    {
+      "name": "portada · titular, entradilla y aviso «demostración» desde la configuración",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "explorar · empieza en la zona inicial, foto fija, el foco en la escena",
+      "ok": true,
+      "detail": "fachada · photo"
+    },
+    {
+      "name": "carga · al entrar: la zona actual y como máximo la siguiente (nada de la terraza todavía)",
+      "ok": true,
+      "detail": "fachada.webp,sala.webp"
+    },
+    {
+      "name": "tarjeta · antetítulo, nombre, texto, botón y enlace secundario de la zona; índice con la actual marcada",
+      "ok": true,
+      "detail": "{\"kicker\":\"Fachada\",\"name\":\"La llegada\",\"text\":\"La puerta abierta sobre la calle empedrada, con el olivo junto a la entrada.\",\"cta\":\"Entrar\",\"ctaAction\":\"next\"}"
+    },
+    {
+      "name": "foto fija · un leve desplazamiento con el puntero (sin capas)",
+      "ok": true,
+      "detail": "-7.25 → 7.25"
+    },
+    {
+      "name": "portal · la zona siguiente aparece recortada al hueco de la puerta y la fachada se acerca a él",
+      "ok": true,
+      "detail": "{\"incoming\":\"sala\",\"clip\":\"inset(26.4497% 40.4222% 19.3466%)\",\"via\":\"portal\",\"origin\":\"50% 53.8%\"}"
+    },
+    {
+      "name": "portal · al terminar: la sala, entera, una sola escena visible",
+      "ok": true,
+      "detail": "sala"
+    },
+    {
+      "name": "índice · salta a la terraza con un fundido; escena en capas con sus planos y profundidades",
+      "ok": true,
+      "detail": "fondo:0,medio:0.45,primer:1"
+    },
+    {
+      "name": "capas · con el puntero, el primer plano se desplaza más que el intermedio y éste más que el fondo",
+      "ok": true,
+      "detail": "6.5 < 19.1 < 34.6"
+    },
+    {
+      "name": "capas · cada plano cubre el marco aun desplazado (no asoman bordes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "terraza · su botón es «Reservar en la terraza» y el contador dice la última",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anterior / siguiente",
+      "ok": true,
+      "detail": "sala → terraza"
+    },
+    {
+      "name": "teclado · Inicio, →, Fin, ←",
+      "ok": true,
+      "detail": "fachada → sala → terraza → sala"
+    },
+    {
+      "name": "teclado · en el índice las flechas mueven el foco entre zonas sin cambiar de escena",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "teclado · Escape sale: vuelve la portada y el foco a «Explorar»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«Reservar» (siempre a mano) abre la reserva de la web",
+      "ok": true,
+      "detail": "{\"base\":true,\"module\":false}"
+    },
+    {
+      "name": "terraza · «Reservar en la terraza» abre la reserva",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · sin desbordes horizontales",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "capa rota · la terraza queda en su foto original, sin huecos",
+      "ok": true,
+      "detail": "{\"mode\":\"photo\",\"failed\":[\"terraza\"]}"
+    },
+    {
+      "name": "capa rota · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · escena vertical (4:5), la tarjeta debajo de la escena, sin desbordes",
+      "ok": true,
+      "detail": "{\"w\":358,\"h\":447.5,\"uiTop\":605.578125,\"stBottom\":537.578125,\"over\":false}"
+    },
+    {
+      "name": "móvil · tocar «Siguiente» pasa a la sala y la escena nueva queda a la vista (no por encima del borde)",
+      "ok": true,
+      "detail": "sala · escena 82–530"
+    },
+    {
+      "name": "móvil · los botones de control miden al menos 40 px de alto",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · el cambio de zona es inmediato (sin animaciones) y las capas no se desplazan",
+      "ok": true,
+      "detail": "{\"anims\":0,\"L\":[{\"x\":0,\"y\":0},{\"x\":0,\"y\":0},{\"x\":0,\"y\":0}]}"
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reposo · la terraza en capas, quieta, reproduce su foto original (diferencia media < 6/255 y < 3 % de píxeles muy distintos)",
+      "ok": true,
+      "detail": "{\"mean\":3.67,\"over40\":0.68}"
+    },
+    {
+      "name": "medidas · peso y fluidez registrados (escena fija frente a escena en capas)",
+      "ok": true,
+      "detail": "{\"restVsOriginal\":{\"mean\":3.67,\"over40\":0.68},\"weight\":{\"staticScene\":208410,\"layeredScene\":243472,\"layeredScenePhotoFile\":103860},\"fluidity\":{\"static\":{\"frames\":175,\"p50\":16.7,\"p95\":16.7,\"over50\":0},\"layered\":{\"frames\":236,\"p50\":16.7,\"p95\":33.4,\"over50\":4}}}"
+    },
+    {
+      "name": "Studio · la pestaña «Visita 2.5D» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · cada zona dice si va en capas, foto fija o «sin foto: no se muestra»; las fotos de demo llevan «DEMO»",
+      "ok": true,
+      "detail": "1. La llegadaFachada y llegadafoto fijaportal | Avanzado · capas y portal | 2. La salaSalafoto fija | Avanzado · capas y portal | 3. La cocinaCocinasin foto: no se muestra | Avanzado · capas y portal | 4. La terrazaTerraza3 capas | Avanzado · capas y portal"
+    },
+    {
+      "name": "Studio → página · publicar, el titular y el nombre de una zona llegan a la visita (tarjeta e índice)",
+      "ok": true,
+      "detail": "{\"title\":\"Titular de la visita escrito en el Studio\",\"name\":\"Sala renombrada en el Studio\",\"zones\":[\"La llegada\",\"Sala renombrada en el Studio\",\"La terraza\"]}"
+    },
+    {
+      "name": "Studio · foto de una zona subida a la Media Library del proyecto",
+      "ok": true,
+      "detail": "project/immersive-visit/lumina/sala-photo-mxiqz63m"
+    },
+    {
+      "name": "Studio · «Zona inicial» sólo ofrece zonas del recorrido",
+      "ok": true,
+      "detail": "fachada,sala,terraza"
+    },
+    {
+      "name": "Studio → página · «Ver en la visita» cierra el Studio y abre esa zona, con la foto subida",
+      "ok": true,
+      "detail": "sala · blob:http://127."
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo enseña la visita con el titular y la zona renombrada",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"title\":\"Titular de la visita escrito en el Studio\",\"name\":\"Sala renombrada en el Studio\",\"zones\":[\"La llegada\",\"Sala renombrada en el Studio\",\"La terraza\"]}"
+    },
+    {
+      "name": "recarga tras «Guardado» · publicada, titular, zona renombrada y su foto subida siguen ahí",
+      "ok": true,
+      "detail": "Sala renombrada en el Studio · blob:http://"
+    },
+    {
+      "name": "cambio de marca · la visita abierta en una zona que la nueva marca no tiene vuelve a la portada",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · su propia visita (otro titular, otras zonas, otro orden) y nada de LÚMINA (titular, zona renombrada, foto subida, fotos de LÚMINA)",
+      "ok": true,
+      "detail": "barra,cocina,terraza"
+    },
+    {
+      "name": "MAREA · recorrido libre: al entrar, el foco va al índice de zonas; empieza en la barra con foto fija; portada con su foto",
+      "ok": true,
+      "detail": "barra · barra · marea-barra.webp"
+    },
+    {
+      "name": "MAREA · «Pasar a la cocina» cruza la puerta del fondo de la barra (portal) y llega a la brasa",
+      "ok": true,
+      "detail": "portal · cocina"
+    },
+    {
+      "name": "LÚMINA reimportada · vuelve la visita con su titular, su zona renombrada y su foto subida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

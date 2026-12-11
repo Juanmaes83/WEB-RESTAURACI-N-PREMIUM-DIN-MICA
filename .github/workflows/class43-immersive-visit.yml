@@ -1,0 +1,51 @@
+name: Class 43 Visita inmersiva
+
+on:
+  pull_request:
+    paths:
+      - 'class43-immersive-visit-*.js'
+      - 'styles-v43.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'presets/MAREA-MENU-WALL.json'
+      - 'assets/immersive-visit/**'
+      - 'tests/class43-*.mjs'
+      - 'tests/record-immersive-visit-video.mjs'
+      - '.github/workflows/class43-immersive-visit.yml'
+  push:
+    branches:
+      - feature/visita-inmersiva
+
+jobs:
+  class43:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis y JSON
+        run: |
+          for f in class43-immersive-visit-model.js class43-immersive-visit-engine.js class43-immersive-visit-studio.js class4-runtime-guard.js class4-config.js tests/class43-immersive-visit-e2e.mjs tests/record-immersive-visit-video.mjs; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-MENU-WALL.json','utf8'));JSON.parse(require('fs').readFileSync('assets/immersive-visit/PROVENANCE.json','utf8'))"
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Visita · con red
+        run: node tests/class43-immersive-visit-e2e.mjs
+      - name: Visita · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class43-immersive-visit-e2e.mjs
+      - name: Regresión · Muro (mismo preset de MAREA), Project State y Preview real del Studio
+        run: |
+          node tests/class38-menu-wall-e2e.mjs
+          node tests/project-model.mjs
+          node tests/studio-real-preview-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: class43-immersive-visit-evidence
+          path: tests/screenshots/class43-immersive-visit/

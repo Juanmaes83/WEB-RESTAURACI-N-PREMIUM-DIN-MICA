@@ -510,6 +510,81 @@
             "hover": "assets/menu-wall/marea/tartar-atun-tres-cuartos.webp"
           }
         ]
+      },
+      "immersiveVisit": {
+        "enabled": true,
+        "demoMedia": true,
+        "mode": "free",
+        "start": "barra",
+        "intensity": 0.5,
+        "eyebrow": "La casa",
+        "title": "Asómate a MAREA antes de venir",
+        "lead": "La barra de la lonja, la brasa y la terraza sobre el puerto. Elige por dónde empezar.",
+        "scenes": [
+          {
+            "id": "barra",
+            "zone": "barra",
+            "name": "La barra",
+            "kicker": "Barra de la lonja",
+            "text": "El pescado del día sobre hielo, vino blanco frío y, al fondo, la puerta de la cocina.",
+            "photo": {
+              "src": "assets/immersive-visit/marea-barra.webp"
+            },
+            "focus": {
+              "x": 0.42,
+              "y": 0.55
+            },
+            "portal": {
+              "x": 0.859,
+              "y": 0.45,
+              "w": 0.163,
+              "h": 0.533
+            },
+            "cta": {
+              "action": "next",
+              "label": "Pasar a la cocina"
+            },
+            "link": {
+              "label": "Ver la carta",
+              "href": "#signature"
+            }
+          },
+          {
+            "id": "cocina",
+            "zone": "cocina",
+            "name": "La brasa",
+            "kicker": "Cocina abierta",
+            "text": "Pulpo y pescado de lonja a la brasa de carbón, con limón y aceite.",
+            "photo": {
+              "src": "assets/immersive-visit/marea-cocina.webp"
+            },
+            "focus": {
+              "x": 0.55,
+              "y": 0.6
+            },
+            "cta": {
+              "action": "next"
+            }
+          },
+          {
+            "id": "terraza",
+            "zone": "terraza",
+            "name": "La terraza del puerto",
+            "kicker": "Terraza",
+            "text": "Mesas bajo el toldo, con las barcas amarradas delante.",
+            "photo": {
+              "src": "assets/immersive-visit/marea-terraza.webp"
+            },
+            "focus": {
+              "x": 0.6,
+              "y": 0.6
+            },
+            "cta": {
+              "action": "reserve",
+              "label": "Reservar en la terraza"
+            }
+          }
+        ]
       }
     }
   }
