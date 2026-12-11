@@ -102,13 +102,13 @@ Cada ficha de mesa las marca como «imagen de demostración». La procedencia co
 
 ## 6. Verificación
 
-`tests/class41-reservations-e2e.mjs`, 76 comprobaciones sobre el producto real:
+`tests/class41-reservations-e2e.mjs`, 78 comprobaciones sobre el producto real:
 
 1. **Modelo.**
 2. **OFF:** sin diálogo, motor, estilos ni descargas, y «Reservar» abre el formulario de siempre.
 3. **Escritorio con ratón:** cabecera y ficha de plato; aviso SIMULADA; sin días cerrados; plano, lista, ficha y 3D con la misma mesa; foto; mesa ocupada y «no cabe»; comensales que revalidan; retener con cuenta atrás; validación del formulario; confirmar; cancelar libera la mesa; cambiar la hora suelta la retención; caducidad y volver a retener; solicitud pendiente; Escape y foco de vuelta.
 4. **Teclado:** horas con flechas, plano por vecindad, lista, Intro elige, foco atrapado y roles ARIA.
-5. **Móvil iPhone 13:** hoja completa, plano deslizable, 44 px, toque en la lista, 3D.
+5. **Móvil iPhone 13:** hoja completa, plano deslizable que se centra en la mesa, 44 px, toque en la lista, 3D centrada.
 6. **Movimiento reducido** y **fallo de la descarga del 3D:** se avisa y el plano y la lista siguen.
 7. **Dos pestañas en la demo:** la segunda no retiene la mesa de la primera.
 8. **Servidor simulado y tres navegadores:**
