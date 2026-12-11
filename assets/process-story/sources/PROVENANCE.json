@@ -1,0 +1,44 @@
+{
+  "note": "DEMO · fuentes generadas, aún SIN componer en las etapas (pendiente: recortar fondo blanco y usarlas en scripts/process-story/build-assets.py, etapas 01 y 04).",
+  "assets": [
+    {
+      "file": "assets/process-story/sources/tomato-slices-nb21.png",
+      "demo": true,
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
+      "job_id": "9755054e-639f-414f-9a53-2e42583ce9a8",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_100845_9755054e-639f-414f-9a53-2e42583ce9a8.png",
+      "references": [
+        "assets/anatomy/runtime/burger-clasica/onion-tomato.png",
+        "assets/anatomy/runtime/burger-clasica/tomato.png"
+      ],
+      "prompt": "Food product cutout photo: exactly two thick round tomato slices cut crosswise, the way tomato is sliced for a hamburger — full circular slices showing the red flesh, seed chambers and gel in cross-section, one slice slightly overlapping the other, viewed from a three-quarter top-down angle (about 35 degrees). Same photographic style, lighting, colour and realism as the reference ingredients (soft studio light from the upper left, juicy fresh red tomato like the reference). The slices are isolated on a perfectly plain pure white seamless background, centred, filling about 70% of the frame, no plate, no board, no other ingredients, no text, no cast shadow.",
+      "aspect_ratio": "1:1",
+      "resolution": "2k",
+      "credits": 2,
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "f38386035270d5a2ce737dc3d7773d2e2a4992828ae6302b99f7e30fc1af0aea"
+    },
+    {
+      "file": "assets/process-story/sources/onion-rings-nb21.png",
+      "demo": true,
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
+      "job_id": "c817422b-92d8-47c5-b804-de59feebdec8",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_100849_c817422b-92d8-47c5-b804-de59feebdec8.png",
+      "references": [
+        "assets/anatomy/runtime/burger-clasica/onion-tomato.png"
+      ],
+      "prompt": "Food product cutout photo: a small loose pile of red onion rings cut crosswise for a hamburger — thin full rings, purple-red skin edges and white-pink layers, a few rings stacked and overlapping, viewed from a three-quarter top-down angle (about 35 degrees). Exactly the same onion, style, lighting and colour as the onion rings in the reference image, but ONLY onion: no tomato at all. Isolated on a perfectly plain pure white seamless background, centred, filling about 70% of the frame, no plate, no board, no other ingredients, no text, no cast shadow.",
+      "aspect_ratio": "1:1",
+      "resolution": "2k",
+      "credits": 2,
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "7bb6c7d7c8abab77a622332d524ca77d65ee847adee51e10f5368f4342370888"
+    }
+  ]
+}
