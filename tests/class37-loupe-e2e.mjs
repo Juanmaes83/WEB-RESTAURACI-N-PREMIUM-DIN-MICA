@@ -355,6 +355,28 @@ async function magnification(page){
   await ctx.close();
 }
 
+/* ---------------------------------------- carrera: otra configuración mientras se decodifica la foto */
+{
+  /* Lo que fallaba en la CI de la integración (#92): una pasada se cancela a mitad porque llega otra
+     configuración idéntica mientras la foto aún se decodifica; la segunda veía la misma firma y salía
+     sin pintar, y la Lupa se quedaba sin foto para siempre. Las fotos se sirven con retraso para que
+     la segunda configuración llegue siempre a mitad de la primera. */
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage();
+  await page.route('**/*',async r=>{if(r.request().resourceType()==='image')await sleep(1500);await r.fallback()});
+  const errors=await boot(page,{enable:false});
+  await page.evaluate(k=>{window.RestaurantStudioConfig.set(`${k}.enabled`,true)},KEY);
+  await sleep(400);
+  await page.evaluate(()=>document.dispatchEvent(new CustomEvent('restaurant:config-applied')));
+  await sleep(300);
+  await page.evaluate(()=>document.dispatchEvent(new CustomEvent('restaurant:config-applied')));
+  const ok=await ready(page).then(()=>true,()=>false);
+  const s=ok?await st(page):null;
+  check('REGRESIÓN · una configuración que llega a mitad de la foto no deja la Lupa sin foto',ok&&!!s?.photo,ok?s.photo.split('/').pop():'sin foto tras 20 s');
+  check('carrera · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
 /* ----------------------------------------------------------- ráfaga / apagar */
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});

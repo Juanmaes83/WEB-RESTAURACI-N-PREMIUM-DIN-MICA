@@ -28,7 +28,7 @@
 
   let section=null,settings=null,signature='',mounted=false,refs={},active=0,raf=0,io=null,near=null,ro=null;
   let cur={x:0,y:0},target={x:0,y:0},box={w:1,h:1},R=60,zoom={want:2,effective:2,ratio:2,limited:false};
-  let passToken=0,chain=Promise.resolve(),srcs={photo:'',hires:'',glass:''},natural={w:0,h:0},under=null,current='',drag=null,tap=null,wantHires=false;
+  let painted='',passToken=0,chain=Promise.resolve(),srcs={photo:'',hires:'',glass:''},natural={w:0,h:0},under=null,current='',drag=null,tap=null,wantHires=false;
 
   const dishes=()=>{
     const list=cfg()?.get?.('dishes')??window.RestaurantDefaults?.dishes??[];
@@ -153,6 +153,7 @@
     paint();mark();
     if(announce)refs.live.textContent=it.label||'';
     if(wantHires)loadHires();
+    return true;
   }
   async function loadHires(){
     if(!mounted)return;
@@ -275,14 +276,17 @@
       const next=settingsNow();
       if(!M().ready(next)){settings=next;if(mounted||$('#loupe'))unmount();return}
       const sig=JSON.stringify([next,brandName(),coarse.matches]);
-      if(mounted&&sig===signature)return;
+      /* sólo se salta si esta configuración ya está pintada: si una pasada anterior se
+         canceló a mitad (otra configuración llegó mientras se decodificaba la foto), hay que repetirla */
+      if(mounted&&sig===signature&&painted===sig)return;
       const keep=mounted?settings.items[active]?.id:null;
       settings=next;signature=sig;
       if(!mounted)build();
       paintTexts();
       const k=keep?Math.max(0,settings.items.findIndex(it=>it.id===keep)):0;
-      await select(k,{announce:false});
-    }).catch(err=>{console.error('[loupe]',err);signature=''});
+      painted='';
+      if(await select(k,{announce:false})&&token===passToken)painted=sig;
+    }).catch(err=>{console.error('[loupe]',err);signature='';painted=''});
     return chain;
   }
   let debounce=0;const soon=()=>{clearTimeout(debounce);debounce=setTimeout(refresh,60)};
