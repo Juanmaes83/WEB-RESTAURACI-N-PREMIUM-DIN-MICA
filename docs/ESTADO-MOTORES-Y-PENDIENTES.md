@@ -815,6 +815,7 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
   - **Arreglo:** en las secciones de demo (3–7), un script de inicio desplaza solo `Date` al martes 08/12/2026 10:00. Los temporizadores siguen siendo reales, así que la cuenta atrás corre. Las secciones con servidor simulado siguen con la hora real.
   - Commit `64816ef`, rama `feature/reservas`. Resultado: 86/86 con red y con recursos locales.
 - **Integración @ `5495841`.**
+- **CI del #92 sobre `5495841`: 39/40.** class43 con recursos locales falló en el portal clásico («Aberturas vivas» apagado). Era la misma muestra a 260 ms fijos que se había corregido para el cruce por la puerta. Se aplicó la misma espera (`e9bb84c` en M2, llevado a N `746a563` y O `5d869e8`), y ya no quedan muestras a tiempo fijo de un cruce en esa prueba. Resultado: 100/100 en M2 con red, con recursos locales y con recursos locales más CPU ×4. En la integración `06e57f1`: 125/125 con red y con recursos locales.
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
