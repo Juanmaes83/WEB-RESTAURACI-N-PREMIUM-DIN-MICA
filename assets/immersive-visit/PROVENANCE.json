@@ -2,7 +2,7 @@
   "module": "modules.immersiveVisit (Class 43 · Visita inmersiva 2.5D)",
   "status": "DEMO — imágenes generadas, no son fotos del restaurante",
   "generated": "2026-12-11",
-  "totalCredits": 18,
+  "totalCredits": 34.5,
   "items": [
     {
       "file": "assets/immersive-visit/fachada.webp",
@@ -80,7 +80,8 @@
       "credits": 2,
       "layer": "fondo",
       "depth": 0,
-      "brand": "LÚMINA"
+      "brand": "LÚMINA",
+      "supersededBy": "assets/immersive-visit/terraza-nb3-*.webp (corte M, Nano Banana 3); se conserva en el repositorio"
     },
     {
       "file": "assets/immersive-visit/terraza-medio.webp",
@@ -104,7 +105,8 @@
       "layer": "medio",
       "depth": 0.45,
       "postprocess": "Croma verde recortado en local: alfa = 1 − (g − max(r,b) − 40)/80, con eliminación de derrame verde. WebP con alfa.",
-      "brand": "LÚMINA"
+      "brand": "LÚMINA",
+      "supersededBy": "assets/immersive-visit/terraza-nb3-*.webp (corte M, Nano Banana 3); se conserva en el repositorio"
     },
     {
       "file": "assets/immersive-visit/terraza-mesa.webp",
@@ -120,7 +122,8 @@
       "webp": "1920×1072 con alfa",
       "credits": 0,
       "limits": "La silla que queda detrás de la mesa no está en ninguna capa: en reposo no se nota; con mucho paralaje puede verse el hueco.",
-      "brand": "LÚMINA"
+      "brand": "LÚMINA",
+      "supersededBy": "assets/immersive-visit/terraza-nb3-*.webp (corte M, Nano Banana 3); se conserva en el repositorio"
     },
     {
       "file": "assets/immersive-visit/marea-barra.webp",
@@ -175,6 +178,510 @@
       "bytesWebp": 197598,
       "webp": "1920×1072, calidad 74",
       "credits": 2
+    },
+    {
+      "file": "assets/immersive-visit/fachada-fondo.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "fondo",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "c0c0ed7e-f9f3-4e76-9432-0a8cdd648f36",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "opaque",
+      "reference": {
+        "role": "image_references",
+        "upload": "d855772b-0e44-4676-9727-d8b5e92cc04e",
+        "file": "assets/immersive-visit/fachada.webp"
+      },
+      "prompt": "Edit the reference photo of a stone restaurant facade at dusk. Remove the olive tree in its large terracotta pot standing left of the open door, and reconstruct the stone wall, the window frame and the pavement behind it. Keep the open wooden door with warm light inside, the windows, wall lamps, balcony, ivy and the cobblestone street. Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112158_c0c0ed7e-f9f3-4e76-9432-0a8cdd648f36.7647a098d2f88c2c4f0618f8d278b88ccf8a72f30c0d4ab4864163bf09f8775c.png",
+      "sha256Png": "ba95c32aff6ce86a62e6274981c9bb68b3171a37537afe05844cce3c44c0c046",
+      "sha256Webp": "9ed8e94ec8e2f3682ba79afd035883f779f26567b991010c182e5efed3413a31",
+      "bytesWebp": 197998,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP.",
+      "restVsSource": {
+        "mean": 8.86,
+        "over40": 8.47,
+        "promoted": {
+          "primer": 0.0,
+          "medio": 1.38
+        },
+        "cover": {
+          "medio": 13.3,
+          "primer": 9.8
+        }
+      }
+    },
+    {
+      "file": "assets/immersive-visit/fachada-medio.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "medio",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "791bfb7d-d555-4436-87c8-c5d9c77be9dd",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "d855772b-0e44-4676-9727-d8b5e92cc04e",
+        "file": "assets/immersive-visit/fachada.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the olive tree in its large terracotta pot standing left of the open door, exactly as it appears, same position, size, perspective and lighting. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112222_791bfb7d-d555-4436-87c8-c5d9c77be9dd.73788163b96d7bc751312fd016d60ba39df3f33c7b5af6cc7f846ee371131c73.png",
+      "sha256Png": "31de8bbeabf2e83f2aa183ee8ccdb9cc757c0214dd81e3c4a0abf90b24a6f022",
+      "sha256Webp": "1f8bce3e29906b1c16ed1b909dc3628278970e8d67b60ed97af313e313b34ab3",
+      "bytesWebp": 186422,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/fachada-primer.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "primer",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "219a2aab-ffb0-4991-82d7-901683ac915c",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "d855772b-0e44-4676-9727-d8b5e92cc04e",
+        "file": "assets/immersive-visit/fachada.webp"
+      },
+      "prompt": "Using the reference photo as the scene, create ONLY a near-lens foreground framing element on a transparent background: a slightly out-of-focus branch of bougainvillea with pink flowers and green leaves hanging into the frame from the top-left corner, as if very close to the camera, covering at most the top-left fifth of the frame and never the door. Warm dusk light matching the reference. Everything else fully transparent, 16:9 framing matching the reference, photorealistic, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112242_219a2aab-ffb0-4991-82d7-901683ac915c.635fbf2a59f7dc84fa7f1b37904be1fce9e2ea229a11123e8b493d006d449a40.png",
+      "sha256Png": "bfac0b032ed07f968f82a7029ea124a65a4055c303fd13efc3b26b73c30f9b8a",
+      "sha256Webp": "142ae542f92f456d1fed85c5938b8f8ef39a53e04dddb5736daeac531ce548ef",
+      "bytesWebp": 90762,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Plano AÑADIDO (no está en la foto de origen): color y alfa de Nano Banana 3; mismo exportado y limpieza."
+    },
+    {
+      "file": "assets/immersive-visit/sala-fondo.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "fondo",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "8d6accae-8ca6-4ce4-ac00-3dac3b9cf4ba",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "opaque",
+      "reference": {
+        "role": "image_references",
+        "upload": "64d0a071-49be-4c64-901f-aa8af1fe272b",
+        "file": "assets/immersive-visit/sala.webp"
+      },
+      "prompt": "Edit the reference photo of a stone-arched restaurant dining room at night. Remove the near foreground (the table with white tablecloth and candles in the bottom-left corner, and the seated man in a light shirt at the bottom-right with his table) AND the middle-ground elements: the long marble bar counter on the right with the bartender behind it, and the wooden table with the four diners on the left side. Reconstruct the empty room behind them: stone walls, stone floor, the wall shelves with bottles on the right, in the same style and warm lighting. Keep exactly the same camera, framing and perspective, the arches, the terrace view through the central arch, the far diners near the arch and the pendant lamps. Photorealistic, no new objects, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_111918_8d6accae-8ca6-4ce4-ac00-3dac3b9cf4ba.49a4a82dc2c63f35e17ad79dc826857684a1f1f0861bef74e61a42f6a60ef398.png",
+      "sha256Png": "f86ea2c6d7a6b39dd047b53e7bdd5dbd560096205dcd95b971a78018649d2023",
+      "sha256Webp": "bd152888b9af4d69ca5b4351eb4f05e5eb99889c2c9ccef59a459c484668fe78",
+      "bytesWebp": 251810,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP.",
+      "restVsSource": {
+        "mean": 1.94,
+        "over40": 0.16,
+        "promoted": {
+          "primer": 0.73,
+          "medio": 0.69
+        },
+        "cover": {
+          "medio": 31.8,
+          "primer": 17.4
+        }
+      }
+    },
+    {
+      "file": "assets/immersive-visit/sala-medio.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "medio",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "f575e52b-0d83-4e4c-9b8f-f526e88bab0e",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "64d0a071-49be-4c64-901f-aa8af1fe272b",
+        "file": "assets/immersive-visit/sala.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY these middle-ground elements exactly as they appear in the reference, same position, size, perspective and lighting: (1) the long marble bar counter on the right with its wooden base and the bartender in a dark suit behind it, including the items on the counter; (2) the wooden table on the left with the four seated diners and their chairs; (3) the couple seated just right of them, next to the stone pillar on the left of the big arch: the dark-haired man with clasped hands and the woman behind him, with their chairs and the dark coat hanging on the chair; (4) the small table with white tablecloth, place settings and its wooden chair in the center of the room, in front of the big arch, and the large terracotta planter just left of it. Everything else must be fully transparent: no walls, no floor, no arches, no pillar, no foreground table, no man in light shirt, no other people. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112553_f575e52b-0d83-4e4c-9b8f-f526e88bab0e.3dc1e93ab27b372ffc97891f6a84f45c2a5e42feff16e11a4990cbaacca4acea.png",
+      "sha256Png": "fa4b5690fa836e0fc861228b7e85fd09f7650a449cffdaf8199501d72bebf958",
+      "sha256Webp": "65739df6660d3dbf85cd0fea9547601729e0c564a0fda2bca9f591a8b0df03eb",
+      "bytesWebp": 119432,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/sala-primer.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "primer",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "820b769f-6f39-4af9-b630-2f969853fac9",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "64d0a071-49be-4c64-901f-aa8af1fe272b",
+        "file": "assets/immersive-visit/sala.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the near foreground elements, exactly as they appear in the reference, same position, size, perspective and lighting: (1) the dining table with white tablecloth, wine glasses and candles in the bottom-left corner together with its wooden chair in front, and (2) the seated man in a light shirt at the bottom-right with the small table in front of him. Everything else must be fully transparent (no room, no floor, no other people). Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no shadows outside the objects, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_111746_820b769f-6f39-4af9-b630-2f969853fac9.fb55637f3cd1f1affab24c54161650a00a190ba9627afeb9dedd7d7a266fd137.png",
+      "sha256Png": "8de9ec1a1a1efaeb7b5b775ca8d6bbb2e42d44fee0a10bbeecb2a20d91f46f78",
+      "sha256Webp": "8ec28f7d508b91ca9819bbe20ac78f1cc30079783d11eae626f7f35737a5a5ca",
+      "bytesWebp": 52764,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/terraza-nb3-fondo.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "fondo",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "e08d3a4c-7a58-4be7-98ce-6c1929b5bf28",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "opaque",
+      "reference": {
+        "role": "image_references",
+        "upload": "05681d33-6e36-426e-ac91-30d6eff25c1a",
+        "file": "assets/immersive-visit/terraza.webp"
+      },
+      "prompt": "Edit the reference photo of a rooftop restaurant terrace at dusk. Remove the round marble table set for two in the foreground (with candle and glasses) and the other set tables, chairs, potted olive trees and string lights on the terrace. Reconstruct the empty stone terrace floor, the limestone parapet, the calm sea and the pink and orange sky. Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_113120_e08d3a4c-7a58-4be7-98ce-6c1929b5bf28.56cce9d95ce4c5b691a5d4d7c361f99b55dfb14e6ecc40450c701f49bfccf44c.png",
+      "sha256Png": "092b8c274c250e203778295b9d4cc3f7fefe8cff030f66bbd66fd57d85fbed95",
+      "sha256Webp": "fc0dc0150969c41bc00c509add147a48ffdebdfa6f3712f27c0600717f64d284",
+      "bytesWebp": 127380,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP.",
+      "restVsSource": {
+        "mean": 1.78,
+        "over40": 0.18,
+        "promoted": {
+          "primer": 0.11,
+          "medio": 1.39
+        },
+        "cover": {
+          "medio": 29.0,
+          "primer": 14.5
+        }
+      }
+    },
+    {
+      "file": "assets/immersive-visit/terraza-nb3-medio.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "medio",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "f79eab32-c349-4570-a4b2-3f71a621ac2f",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "05681d33-6e36-426e-ac91-30d6eff25c1a",
+        "file": "assets/immersive-visit/terraza.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the middle-ground: the other set tables and chairs on the terrace, the potted olive trees and the string lights, exactly as they appear, same position, size, perspective and lighting. No foreground round marble table, no parapet, no sea, no sky. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_113200_f79eab32-c349-4570-a4b2-3f71a621ac2f.b7b910d363707265e57e5cad15a7ec9dcadf2d0d72a7204ce16d25bd0dedf20f.png",
+      "sha256Png": "bb28af082b829e1d2d6508e0f7d3b49bac364084744ac38b000898171ba9853d",
+      "sha256Webp": "292055ec8106b18a59bf7da6eec4f9016ac4e0de9e16858102b88092e7608b7d",
+      "bytesWebp": 105114,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/terraza-nb3-primer.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "primer",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "2a4c0be5-f78c-40a4-bfa3-8b02ccca5696",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "05681d33-6e36-426e-ac91-30d6eff25c1a",
+        "file": "assets/immersive-visit/terraza.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the near foreground: the round marble table set for two in the lower right with its lit candle, wine glasses, plates and its chairs, exactly as they appear, same position, size, perspective and lighting. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_113233_2a4c0be5-f78c-40a4-bfa3-8b02ccca5696.217e0b53d0274e8ee146e56a7a5311460e641caded8dcbc5fc16d62fea1a36bd.png",
+      "sha256Png": "a7954981879fb73ce73a82e0f651d65e8a18ab840203fc5b57996762487893c3",
+      "sha256Webp": "d17ed604fe9d93b9265b82a9e11a751032bdd348212f2527980924c17493dfe0",
+      "bytesWebp": 58280,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/marea-barra-fondo.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "fondo",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "886de286-6f39-426b-ad65-805a6bc99815",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "opaque",
+      "reference": {
+        "role": "image_references",
+        "upload": "6c1857c4-458d-4129-8441-978a18d57e2e",
+        "file": "assets/immersive-visit/marea-barra.webp"
+      },
+      "prompt": "Edit the reference photo of a whitewashed seafood bar. Remove ONLY: the zinc bar counter in the foreground with the tray of fish on ice, the bartender in a black apron, and the diners with their tables and stools on the left. KEEP everything that stands against the walls exactly as it is: the back bar along the left wall with the beer taps, the row of wine glasses, the coffee machine, the shelves, plates and nets on the walls, the blue window, the hanging wicker lamps and the open blue doorway to the kitchen with the cook inside. Reconstruct the terracotta tiled floor and the lower walls where the removed things stood. Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_114143_886de286-6f39-426b-ad65-805a6bc99815.2da6114f3a38070006d3ce1a68ba375f22fba7ef9eec7929d422be2befd28547.png",
+      "sha256Png": "857223e5e1e20f58a273b1772dd464f9ed621c8fc18143c8d57201c7a7fde2b1",
+      "sha256Webp": "58209a629a161ff3e57b15198379fba43c9ead0cb31ed21e1d37e188c074de4a",
+      "bytesWebp": 235952,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP.",
+      "restVsSource": {
+        "mean": 2.4,
+        "over40": 0.37,
+        "promoted": {
+          "primer": 1.23,
+          "medio": 1.5
+        },
+        "cover": {
+          "medio": 18.2,
+          "primer": 28.3
+        }
+      }
+    },
+    {
+      "file": "assets/immersive-visit/marea-barra-medio.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "medio",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "7d13bee2-b189-44e3-866b-da2666c83d65",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "6c1857c4-458d-4129-8441-978a18d57e2e",
+        "file": "assets/immersive-visit/marea-barra.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the bartender in a black apron holding a glass, together with the bottles and items on the shelf right behind him, and the diners sitting at the tables and stools on the left side, exactly as they appear, same position, size, perspective and lighting. No foreground counter, no fish, no walls, no floor. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112339_7d13bee2-b189-44e3-866b-da2666c83d65.156ca2cea8fe7fa35fa20de4415804206d7b69a88450bfa5d90baafe12bd0966.png",
+      "sha256Png": "10c15324958b7d7b87c268b4690a1f37635c354afdcf65d015f7650ddab89cf8",
+      "sha256Webp": "50e2f202ba57275851e152f818321cc6dfb3de99f92d64b0a0168aeed471a5f6",
+      "bytesWebp": 97298,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/marea-barra-primer.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "primer",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "b3017497-beff-4a54-a312-d4661fca9172",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "6c1857c4-458d-4129-8441-978a18d57e2e",
+        "file": "assets/immersive-visit/marea-barra.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the near foreground: the zinc bar counter in the bottom of the frame with the tray of fresh fish, prawns, lemons and shellfish on ice, exactly as it appears, same position, size, perspective and lighting. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112431_b3017497-beff-4a54-a312-d4661fca9172.b98c8080af828da30836d39fc4d7304124eb3c6dd339c8375660354f832d71b2.png",
+      "sha256Png": "fde47f50cdbb051ba4e55741fd9dcfce72bfacf09e3fa00e8aaa100eb5b99045",
+      "sha256Webp": "3255f278b0d732e2c352b41a6ecf1ef71d529caf473e4f53023174060c93bc6a",
+      "bytesWebp": 122236,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/marea-cocina-fondo.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "fondo",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "b984a980-e116-4d18-b1c3-b9e0dbdc1354",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "opaque",
+      "reference": {
+        "role": "image_references",
+        "upload": "0e5aa05e-b299-4ae9-bc77-5fcf64b60b64",
+        "file": "assets/immersive-visit/marea-cocina.webp"
+      },
+      "prompt": "Edit the reference photo of a seafood restaurant kitchen. Remove the plate of grilled octopus with lemon and the steel counter in the foreground, the stack of plates and the cook's arm on the right edge, the two cooks in black, and the charcoal grill with the octopus. Reconstruct the empty kitchen behind them: white tiled walls with the blue stripe, hanging copper pans, the stone arch, the shelves with bottles and the open window to the harbour on the right. Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112514_b984a980-e116-4d18-b1c3-b9e0dbdc1354.3bae2041a2d6d531307990f03503bf0ac97f4cc3e53a2f4a56ca424e18a0c649.png",
+      "sha256Png": "fe8e00c103698650f43bbca8c8ea3c25ca5252fd9eba2e5e4b5543f4f8e0978c",
+      "sha256Webp": "cef2a6207d6c0837fc86506da2b1eea743eeedbcb716da058e4b37e712863c30",
+      "bytesWebp": 156232,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP.",
+      "restVsSource": {
+        "mean": 2.04,
+        "over40": 0.29,
+        "promoted": {
+          "primer": 1.6,
+          "medio": 1.07
+        },
+        "cover": {
+          "medio": 27.1,
+          "primer": 23.4
+        }
+      }
+    },
+    {
+      "file": "assets/immersive-visit/marea-cocina-medio.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "medio",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "a3c9a2ad-c1dd-4d5b-9148-b9bb20418ebb",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "0e5aa05e-b299-4ae9-bc77-5fcf64b60b64",
+        "file": "assets/immersive-visit/marea-cocina.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the charcoal grill with the octopus skewers and flames, and the two cooks in black t-shirts working behind it, exactly as they appear, same position, size, perspective and lighting. No foreground plate, no counter, no walls. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112608_a3c9a2ad-c1dd-4d5b-9148-b9bb20418ebb.1e59418057a0f634c76442cd7b273b125c973ea31724722272fc47ecc68230f5.png",
+      "sha256Png": "fb218451becc40d0408e3e71a1fe6e66addc9b3b332d6bfe8d0888723148e642",
+      "sha256Webp": "b5b77bd15b30b9bcb703387e35acb9d79a153f563a821391d64d3c81b15697c2",
+      "bytesWebp": 88954,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/marea-cocina-primer.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "primer",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "8a29e3f2-7085-4318-82f2-caeaf91d914c",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "0e5aa05e-b299-4ae9-bc77-5fcf64b60b64",
+        "file": "assets/immersive-visit/marea-cocina.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the near foreground: the steel counter in the bottom of the frame with the plate of grilled octopus and lemon, the stack of ceramic plates at the right edge, the white plate and towel, and the cook's arm with tongs at the right edge, exactly as they appear, same position, size, perspective and lighting. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112647_8a29e3f2-7085-4318-82f2-caeaf91d914c.3814474bb8c130d0e0cd01ead8f8c3163a4c9cdb7c5d7e0508a4857d4a0cf763.png",
+      "sha256Png": "da4d48a5464a0a60d7845fbdb8c06276a87ebca7e72a5851fb69ca08204bbbff",
+      "sha256Webp": "0d5b7fce112a2b94a6a8ce3388a0715b99506783f2f46a0bf52bb260d3378782",
+      "bytesWebp": 85734,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/marea-terraza-fondo.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "fondo",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "2e3d1214-dbb5-4013-bb71-86123ef94f36",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "opaque",
+      "reference": {
+        "role": "image_references",
+        "upload": "cd6b877d-fa29-4d46-9361-cc546b6d8bdd",
+        "file": "assets/immersive-visit/marea-terraza.webp"
+      },
+      "prompt": "Edit the reference photo of a harbour-side restaurant terrace. Remove the striped awning at the top, the wooden table with the carafe and food in the foreground and its chairs, and the other tables and chairs on the terrace. Reconstruct the empty stone terrace floor, the harbour with the moored fishing boats, the hills, the sea and the sky. Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112715_2e3d1214-dbb5-4013-bb71-86123ef94f36.728d445dc81b5bffe73af0b8305d4f9e7887e149c7ddc580b9e8b9710f295f68.png",
+      "sha256Png": "9bdbdb7e58102715c585ee85a78b1749ce71e8d36ccf2211d1f97314d0bc691f",
+      "sha256Webp": "8fa7e5d720ab9134b07b478ca58a34024f2f1e1d32dba6a3f86972d1db5e7497",
+      "bytesWebp": 175472,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP.",
+      "restVsSource": {
+        "mean": 2.22,
+        "over40": 0.15,
+        "promoted": {
+          "primer": 0.16,
+          "medio": 0.58
+        },
+        "cover": {
+          "medio": 6.9,
+          "primer": 26.9
+        }
+      }
+    },
+    {
+      "file": "assets/immersive-visit/marea-terraza-medio.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "medio",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "37e21bf6-01a3-4d2b-9b49-c5a8740daace",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "cd6b877d-fa29-4d46-9361-cc546b6d8bdd",
+        "file": "assets/immersive-visit/marea-terraza.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the other terrace tables and chairs in the middle distance on the right and the potted plants along the railing, exactly as they appear, same position, size, perspective and lighting. No foreground table, no awning, no boats, no sea. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112748_37e21bf6-01a3-4d2b-9b49-c5a8740daace.b5c41a7657ad9becf2e0f6303a8b208842fcf5a012db9a2e6c138777af92aeef.png",
+      "sha256Png": "55f03d8d89417f85cced40c8e59cf10193e804b0b8d6f0b6cf12a30a81207b33",
+      "sha256Webp": "915c70354bfb559fa7df53cc1027a235359edad718928887a4aed01b6067978e",
+      "bytesWebp": 68130,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
+    },
+    {
+      "file": "assets/immersive-visit/marea-terraza-primer.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "primer",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "f4a3d452-6aab-49a7-86e9-6adb1e0369e9",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "cd6b877d-fa29-4d46-9361-cc546b6d8bdd",
+        "file": "assets/immersive-visit/marea-terraza.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the near foreground: the striped awning hanging along the top edge of the frame, and the wooden table in the foreground with the carafe, glasses, bread and food together with its chairs, exactly as they appear, same position, size, perspective and lighting. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it. Photorealistic, clean anti-aliased edges, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_112815_f4a3d452-6aab-49a7-86e9-6adb1e0369e9.a37056c8d20577c67df1fff3003d01f1a4ac55a911b0e9971683cd7b3c919036.png",
+      "sha256Png": "1fec22827e38fb2c921b51de3f2a26af1a2294a0d531a093b6fba2394f2e4bb0",
+      "sha256Webp": "436e85d172ae02f9a7344de9dfb7a8c200a4d3f0d73afe7c71758db3062b3cb2",
+      "bytesWebp": 130536,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M): Nano Banana 3 da el mate de cada plano (alfa nativo, background transparent) y el relleno de lo oculto (plano lejano, background opaque); los píxeles visibles salen de la foto de origen, así la escena quieta reproduce esa foto. Margen del relleno 5 px + fundido 3 px; restos que el mate no recoge (diferencia > 30/255 a menos de 36 px de un objeto) pasan al plano más cercano con los píxeles de la foto. Limpieza de alfa como clean-rgba de la skill nano-banana-parallax. Exportado a 1920×1072 WebP."
     }
   ],
   "discarded": [
@@ -191,7 +698,31 @@
       "sha256Png": "83784118812fe53c2247638d62fa7f690ffbe34afda76af6fde9613520b0f244",
       "credits": 2,
       "reason": "Inutilizable: conservó cielo y otras mesas y la mesa salió desplazada respecto al original. Sustituida por el recorte local."
+    },
+    {
+      "job": "7045ab92-eb13-466d-9500-24f08912ca7e",
+      "model": "nano_banana_3",
+      "credits": 0.75,
+      "why": "sala: primer plano lejano (sólo quitaba el primer término); sustituido por uno que quita también el medio"
+    },
+    {
+      "job": "924a5493-47a1-4094-bd57-ec8b8df52fb9",
+      "model": "nano_banana_3",
+      "credits": 0.75,
+      "why": "sala, medio v1: le faltaban la mesa central y la maceta"
+    },
+    {
+      "job": "6f77d22e-f2bf-49f2-b256-c7738b9f97ed",
+      "model": "nano_banana_3",
+      "credits": 0.75,
+      "why": "sala, medio v2: le faltaba la pareja junto al pilar, que el fondo también quitaba (corte visible al moverse)"
+    },
+    {
+      "job": "4606d410-ba59-4556-a009-a225315f29fe",
+      "model": "nano_banana_3",
+      "credits": 0.75,
+      "why": "barra, plano lejano v1: quitaba también la contrabarra (grifos, copas, cafetera), que quedaba repartida entre planos y se rasgaba al moverse"
     }
   ],
-  "note": "LÚMINA: 3 escenas + 3 ediciones de capa (una descartada) = 12 créditos. MAREA: 3 escenas fijas = 6 créditos."
+  "note": "LÚMINA: 3 escenas + 3 ediciones de capa (una descartada) = 12 créditos. MAREA: 3 escenas fijas = 6 créditos. Corte M (2026-12-11): paquetes de capas con Nano Banana 3 (autorizado por el usuario) para fachada, sala y terraza de LÚMINA y barra, cocina y terraza de MAREA: 18 planos + 4 descartes = 22 generaciones × 0,75 = 16,5 créditos. La buganvilla de fachada-primer es un elemento AÑADIDO que no está en la foto de origen."
 }

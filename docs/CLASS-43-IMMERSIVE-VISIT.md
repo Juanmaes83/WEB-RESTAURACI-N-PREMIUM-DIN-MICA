@@ -2,7 +2,9 @@
 
 Piloto de la pieza 4.12 del documento de estado (encargo en la sección 9). Rama `feature/visita-inmersiva`, sobre `feature/muro-carta` (PR #78), que ya trae el soporte de recursos locales (#77) y el preset completo de MAREA.
 
-**Las imágenes son de DEMOSTRACIÓN** (Nano Banana 2.1, `nano_banana_2_1` en Higgsfield). No son fotos de ningún local: el aviso «Imágenes de demostración» sale en la página y en el Studio. La validación visual de un restaurante concreto necesita sus propias fotos (ficha de la sección 6.2 del estado).
+**Corte M · visita perceptible** (rama `feature/visita-perceptible`, sobre esta): movimiento de cámara que se nota (avance por profundidad, deriva sin puntero, profundidad de campo), portal en dos tiempos con velo y desplazamiento hasta la puerta en móvil, y **paquetes de capas con Nano Banana 3** en las seis escenas con foto. Detalle en «Corte M» más abajo.
+
+**Las imágenes son de DEMOSTRACIÓN** (fotos con Nano Banana 2.1, `nano_banana_2_1`; paquetes de capas con Nano Banana 3, `nano_banana_3`; ambos en Higgsfield). No son fotos de ningún local: el aviso «Imágenes de demostración» sale en la página y en el Studio. La validación visual de un restaurante concreto necesita sus propias fotos (ficha de la sección 6.2 del estado).
 
 ## Qué hace
 
@@ -31,6 +33,37 @@ Es una sección opcional, justo antes de «Visita».
 11. **Apagado.** No hay sección, ni motor, ni estilos, ni fotos: el cargador no pide los archivos.
 
 **Reservar.** Si el módulo Reservas (Class 41) está en la página, lo atiende él: escucha `.reserve-open` en fase de captura. Si no, hace lo mismo que el «Reservar» de la web: abre el enlace de reserva configurado (`visit.bookingUrl`) o el diálogo de reserva. Hacía falta esta parte porque la web sólo enlaza los botones `.reserve-open` que existen al arrancar.
+
+## Corte M · visita perceptible
+
+Lo que pedía el corte: que el 2.5D se note sin tener que buscarlo con el ratón, también en móvil.
+
+1. **Avance de cámara por profundidad.** El scroll de la página hace avanzar la cámara. Los planos cercanos crecen bastante más que los lejanos (primer plano +0,13, fondo +0,03 a fuerza 0,6), así que se percibe profundidad y no un zoom plano. El encuadre se acerca al punto de interés.
+2. **Paralaje más amplio.** Desplazamiento de 6 px en el fondo y 28 px en el primer plano a fuerza 0,6 (antes, un máximo de 20 px). El sobreescalado se calcula con el ancho del marco, así que ningún borde asoma.
+3. **Cámara viva (deriva).** Sin puntero, en móvil o cuando el ratón lleva 2,2 s sin moverse, la escena deriva despacio en una curva de Lissajous. Se apaga en el Studio («Cámara viva»).
+4. **Profundidad de campo.** En las escenas en capas, los planos lejanos llevan un desenfoque leve que crece al avanzar; el primer plano siempre va nítido. Se apaga en el Studio.
+5. **Suavizado por fotograma.** El movimiento se interpola en JS (sin `transition` de CSS). El bucle sólo corre con la visita abierta, la escena a la vista y la pestaña activa. Se para al quedarse quieta y fuera de la vista.
+6. **Portal en dos tiempos.** Primero la cámara se *acerca* al hueco: la escena crece hacia él, un velo oscurece el resto y lo ilumina, y por el hueco ya se ve la zona siguiente. Después lo *cruza*: la zona siguiente se abre desde el hueco agrandado y enfoca. Sin portal, el fundido también avanza: la escena que sale se acerca y se apaga, y la nueva llega desenfocada.
+7. **Portal en móvil.** El hueco se mide sobre el marco y no sobre la foto (en 4:5 la foto se recorta). Si la puerta queda fuera del encuadre, como la de la barra de MAREA, la cámara se desplaza hasta ella antes de cruzarla.
+8. **Portales nuevos.** LÚMINA: de la sala a la terraza por el arco. MAREA: de la brasa a la terraza por la ventana del puerto.
+9. **Capas en todas las escenas con foto** (Nano Banana 3, ver «Medios»).
+10. **Movimiento reducido** sigue igual: sin deriva, sin bucle, sin desenfoque y sin animaciones.
+
+### Cómo se hacen las capas (Nano Banana 3)
+
+Se sigue la skill `nano-banana-parallax` (repositorio `demolab`) y el starter `nano-banana-3-layers-starter`, con un cambio pensado para fotos ya aprobadas:
+
+- **Nano Banana 3 aporta el mate y el relleno.** Por escena hay tres generaciones con la foto como referencia:
+  - el plano lejano, que quita los objetos y reconstruye lo que tapaban (`background: opaque`);
+  - el plano medio, aislado con alfa nativo (`background: transparent`);
+  - el primer plano, también con alfa nativo.
+- **Los píxeles visibles salen de la foto aprobada.** En el fondo, la foto se conserva fuera de los objetos (margen de 5 px y fundido de 3 px) y el relleno de NB3 va debajo de ellos. En los planos medio y primero, el color es el de la foto y el alfa el de NB3. Por eso la escena quieta reproduce la foto (1,8 a 2,4/255 de diferencia media; la fachada, 8,9, por la buganvilla añadida) y al moverse se ve lo que había detrás.
+- **Restos.** Lo que NB3 quitó junto a un objeto pero su mate no recoge (patas de silla, el bajo de un abrigo) pasa al plano más cercano con los píxeles de la foto, para que no se «despegue» al moverse.
+- **Limpieza de alfa** como `clean-rgba` de la skill (motas aisladas fuera, color de relleno en lo transparente). Exportado a 1920×1072 WebP.
+- **Revisión visual con el doble del desplazamiento real.** Así salieron tres arreglos:
+  - en la sala, una pareja junto al pilar que NB3 quitaba del fondo, que pasó al plano medio;
+  - en la barra, la contrabarra (grifos, copas, cafetera), que pasó al fondo porque está contra la pared;
+  - en la sala, el margen del relleno, que se redujo para no cortar figuras vecinas.
 
 ## Observado frente a inferido
 
@@ -83,8 +116,9 @@ Es una sección opcional, justo antes de «Visita».
 - Como mucho 12 zonas y 4 capas por zona.
 - Los ids repetidos se renombran.
 - Los enlaces se sanean: sólo `https://`, `#id`, `/ruta`, `mailto:` o `tel:`.
-- **LÚMINA** (`class4-config.js`): fachada (foto con portal) → sala (foto) → terraza (3 capas). La cocina está declarada sin foto, así que se omite.
-- **MAREA** (`presets/MAREA-MENU-WALL.json`): otro recorrido. Es libre, con fotos fijas: barra (portal a la cocina por la puerta del fondo) → la brasa → la terraza del puerto. Tiene sus propios textos y su propia reserva.
+- Generales del corte M: `drift:true` (cámara viva) y `depthOfField:true` (desenfoque de los planos lejanos). Ambos se pueden poner a `false`.
+- **LÚMINA** (`class4-config.js`): fachada (3 capas, portal en la puerta) → sala (3 capas, portal en el arco) → terraza (3 capas). La cocina está declarada sin foto, así que se omite.
+- **MAREA** (`presets/MAREA-MENU-WALL.json`): otro recorrido, libre. Barra (3 capas, portal a la cocina por la puerta del fondo) → la brasa (3 capas, portal a la terraza por la ventana del puerto) → la terraza del puerto (3 capas). Tiene sus propios textos y su propia reserva.
 
 ## Studio («Visita 2.5D»)
 
@@ -94,6 +128,7 @@ Es una sección opcional, justo antes de «Visita».
 - recorrido guiado o libre;
 - zona inicial (sólo las zonas del recorrido);
 - fuerza del movimiento;
+- «Cámara viva» (deriva sin puntero) y «Profundidad de campo» (corte M);
 - aviso de demostración.
 
 **Por zona:**
@@ -101,7 +136,7 @@ Es una sección opcional, justo antes de «Visita».
 - punto de interés y fuerza propia;
 - botón: acción, texto y destino;
 - enlace secundario;
-- foto original: subir o elegir en la Media Library;
+- foto original: subir o elegir en la Media Library. Si la zona tiene paquete de capas, una foto nueva la deja en foto fija, porque las capas se hicieron sobre la foto anterior. El panel lo avisa y las capas se reactivan en «Avanzado»;
 - herramientas: «Ver en la visita ↗», «En el recorrido», ↑ / ↓ y Quitar;
 - «Añadir zona».
 
@@ -132,14 +167,52 @@ Detalle completo (prompt, modelo, job, semilla, URL, sha256 y créditos) en `ass
 - La edición «sólo la mesa» (semilla 4313) salió **inutilizable**: conservó el cielo y otras mesas y quedó desplazada. Se descartó y la mesa se recortó de la foto original.
 - **Créditos:** 18 en total. LÚMINA, 12: 3 escenas más 3 ediciones de capa, una descartada. MAREA, 6.
 
+**Paquetes de capas del corte M (Nano Banana 3, `nano_banana_3`, 2k, 0,75 créditos cada generación):**
+
+| Escena | Archivos (`assets/immersive-visit/`) | Peso de los 3 planos | Reposo frente a la foto |
+|---|---|---|---|
+| LÚMINA · fachada | `fachada-{fondo,medio,primer}.webp` (olivo en el medio) | 475 KB | 8,9/255: la **buganvilla** del primer plano es un elemento **añadido** |
+| LÚMINA · sala | `sala-{fondo,medio,primer}.webp` | 424 KB | 1,9/255 |
+| LÚMINA · terraza | `terraza-nb3-{fondo,medio,primer}.webp` | 291 KB | 1,8/255 |
+| MAREA · barra | `marea-barra-{fondo,medio,primer}.webp` | 455 KB | 2,4/255 |
+| MAREA · cocina | `marea-cocina-{fondo,medio,primer}.webp` | 331 KB | 2,0/255 |
+| MAREA · terraza | `marea-terraza-{fondo,medio,primer}.webp` | 374 KB | 2,2/255 |
+
+- Las capas anteriores de la terraza (`terraza-fondo`, `terraza-medio`, `terraza-mesa`) se conservan en el repositorio y quedan marcadas como sustituidas en `PROVENANCE.json`.
+- **Créditos del corte M: 16,5.** 18 planos y 4 descartes, 22 generaciones en total. Descartes: el primer plano lejano de la sala, dos versiones de su plano medio y el plano lejano v1 de la barra. Acumulado de la clase: 34,5.
+
 ## Verificación
 
-Prueba: `tests/class43-immersive-visit-e2e.mjs`, 54 controles.
+Prueba: `tests/class43-immersive-visit-e2e.mjs`, 72 controles (54 antes del corte M). Informes en `report.json` (red) y `report-local.json`.
 
 | Modo | Resultado |
 |---|---|
-| Con red | **54/54** |
-| Recursos locales | **54/54** |
+| Con red | **72/72** |
+| Recursos locales | **72/72** |
+
+**Añadido en el corte M:**
+- **Modelo:**
+  - el avance de cámara hace crecer el primer plano mucho más que el fondo;
+  - la deriva cambia con el tiempo y no pasa de ±1;
+  - el desenfoque va sólo en los planos lejanos y crece al avanzar;
+  - el portal tiene dos tiempos;
+  - en 4:5 una puerta fuera del encuadre pide desplazar la cámara, y en 16:9 nada cambia;
+  - deriva y desenfoque vienen activos por defecto y se pueden apagar.
+- **Escritorio:**
+  - desenfoque en el fondo y no en el primer plano;
+  - deriva sin puntero, y con la deriva apagada la escena vuelve al centro y el bucle se para;
+  - el avance de cámara con el scroll;
+  - el bucle parado fuera de la vista;
+  - el velo del portal.
+- **Móvil, con MAREA:**
+  - deriva sin puntero;
+  - la puerta de la barra fuera del encuadre: la cámara se desplaza hasta ella y la cruza.
+- **Movimiento reducido:** sin deriva, sin bucle y sin desenfoque.
+- **Studio:**
+  - las etiquetas de cada zona coinciden con el modelo;
+  - hay interruptores de cámara viva y profundidad de campo, y el segundo llega al motor;
+  - una foto propia nueva deja la zona en foto fija.
+- **MAREA**: la barra y la brasa van en capas.
 
 Qué comprueba:
 - **Modelo**: recorrido, capas, ids, enlaces, portal y paralaje.
@@ -157,15 +230,19 @@ Qué comprueba:
 - **Capa rota** → foto original.
 - **Móvil**: escena 4:5 con la tarjeta debajo, la escena nueva a la vista tras «Siguiente», botones de al menos 40 px.
 - **Movimiento reducido**: sin animaciones ni desplazamientos.
-- **Reposo frente a la foto original** (terraza): diferencia media 3,7/255 y 0,7 % de píxeles muy distintos. La diferencia es la silla de detrás de la mesa, que no está en ninguna capa (ver Límites).
+- **Reposo frente a la foto original** (terraza): diferencia media **1,28/255** y 0,08 % de píxeles muy distintos (antes del corte M, 3,7/255 y 0,7 %). La silla de detrás de la mesa ya va en el primer plano.
 - **Peso y fluidez** (`report.json` → `metrics`; Chromium sin GPU en el contenedor):
 
-  | | Escena fija (fachada) | Escena en capas (terraza) |
+  Corte M, con red y con recursos locales:
+
+  | | Portada (foto de la fachada) | Escena en capas (terraza) |
   |---|---|---|
-  | Peso | 208 KB | 243 KB (3 capas; la foto de respaldo, 104 KB, no se descarga) |
+  | Peso | 208 KB | 291 KB (3 capas NB3; la foto de respaldo, 104 KB, no se descarga) |
   | Fotograma, mediana | 16,7 ms | 16,7 ms |
-  | Fotograma, p95 | 16,7 ms | 33,4 ms |
-  | Fotogramas de más de 50 ms | 0 | 2 |
+  | Fotograma, p95 | 33,3–33,4 ms | 16,8–33,4 ms |
+  | Fotogramas de más de 50 ms | 0 | 0 con red, 2 en local |
+
+  Desde el corte M, la primera zona (la fachada) también va en capas. Al entrar se descargan sus 3 planos y los de la siguiente. En LÚMINA son unos 1,1 MB con la foto de portada, frente a unos 390 KB antes.
 
   Hay que repetir la medida en un móvil real.
 - **Studio**:
@@ -204,7 +281,9 @@ node tests/record-immersive-visit-video.mjs
 ## Límites y pendiente
 
 - **Medios de demostración.** Falta validar con las fotos reales de un local: la ficha de medios va en la sección 6.2.
-- **Silla de la terraza.** La silla que hay detrás de la mesa no está en ninguna capa. En reposo apenas se nota; con mucho paralaje puede verse el hueco. Con fotos reales, el paquete de capas debería prepararse con su relleno, como pide la sección 9.
-- **Modelo.** Regla del documento de estado (sección 6.2, 11/12/2026): Nano Banana o Nano Banana 2 para nuevas generaciones; Nano Banana 2.1 es la actualización de la familia 2 y se usa con su nombre e ID exactos. Todas las imágenes de esta clase son `nano_banana_2_1` y así constan en `PROVENANCE.json`.
+- **Silla de la terraza.** Resuelta en el corte M: la silla va en el primer plano del paquete de Nano Banana 3.
+- **Buganvilla de la fachada (decisión visual pendiente).** Es un elemento que no está en la foto aprobada: lo añadió Nano Banana 3 como marco de primer término, siguiendo la skill. Da profundidad, pero en reposo la escena ya no es la foto, y la portada sigue mostrando la foto sin ella. Se quita en el Studio, en «Avanzado» → «Primer plano» → Quitar.
+- **Peso.** Con todas las escenas en capas, entrar cuesta más (ver «Peso y fluidez»). Si hiciera falta, se puede bajar la calidad WebP del fondo o cargar los planos de la zona siguiente sólo al acercarse a «Siguiente».
+- **Modelo.** Regla del documento de estado (sección 6.2, 11/12/2026): Nano Banana o Nano Banana 2 para nuevas generaciones; Nano Banana 2.1 es la actualización de la familia 2 y se usa con su nombre e ID exactos. Las fotos de esta clase son `nano_banana_2_1`. Los paquetes de capas del corte M son `nano_banana_3`, por indicación expresa del usuario (11/12/2026), porque devuelve alfa nativo. Así consta en `PROVENANCE.json`.
 - **Ampliación** (sección 9): falta la escena de la cocina de LÚMINA con sus medios, las variantes de día y noche, un clip corto por zona, el enlace a Bodega o Bebidas y el audio opcional iniciado por el visitante. El contrato ya admite la cocina, los enlaces a secciones y las acciones; día y noche y el vídeo todavía no.
 - **Three.js.** No se ha comparado: con tres planos, las transformaciones DOM bastan. Si una escena necesita oclusión real o perspectiva de varias capas, se evaluará.
