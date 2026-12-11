@@ -10,15 +10,16 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Dieciséis PR en borrador de esta línea (#64 a #80), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 39.
+- Diecisiete PR en borrador de esta línea (#64 a #81), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 40.
   - Además: el arreglo de «Módulos» (#68), este documento (#70) y las pruebas con red y con recursos locales (#77).
 - Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
 - Tras unir el Muro (Class 38) en la rama de revisión se han vuelto a pasar, en serie y en los dos modos, el Muro, Pedido, Lupa, Módulos, la ficha compartida, la Preview real del Studio y el Project State (sección 7.1).
 - 17 vídeos de referencia archivados en GitHub con su análisis.
 - Un documento de Google con cuatro prompts y su código, auditado.
 - Tras unir el Medidor (Class 39) en la rama de revisión (commit `927649c`) se han vuelto a pasar en serie el Medidor y el Muro en los dos modos, y Lupa, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
-- Siguiente pieza: **Luz rasante** (sección 4.9), en curso.
+- Tras unir la Luz rasante (Class 40) en la rama de revisión (commit `8316b7f`) se han vuelto a pasar en serie: Luz rasante en los dos modos (116/116), Medidor 123/123, Muro 54/54, Lupa 58/58, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
+- Siguiente pieza: **Reservas con elección de mesa** (sección 4.10).
 
 ### 1.1 Hecho
 
@@ -39,6 +40,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #77 | Pruebas reproducibles: la misma suite con red real y con GSAP de npm y fotos locales | (encargo del usuario) | remote-resources 9/9 · class21 49/49 · studio-real-preview, en los dos modos | Borrador |
 | #78 | Class 38 · Muro de la carta (la carta entera en un muro que se arrastra por filas y columnas y da la vuelta; al pasar, segunda vista y etiqueta con nombre y precio; el clic abre la ficha y desde ella el Pedido) | prompt street-drop | 53/53 en su rama · 54/54 en revisión (con Pedido), en los dos modos | Borrador |
 | #80 | Class 39 · Medidor (dial semicircular que traduce un atributo del plato —picante por defecto; curación, maduración o graduación desde el Studio— y filtra la carta por intensidad; aguja con muelle, cifra que es la lectura de la aguja, «Sin dato», valores de demostración marcados) | vídeos 093104 MOLTEN y 234831 sprig | 123/123 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
+| #81 | Class 40 · Luz rasante (la foto cenital del plato reiluminada en WebGL con su mapa de normales; la luz sigue al cursor, al dedo, al teclado o al scroll; sombra de contacto, «Foto original»; 12 mapas DEMO con Nano Banana 2.1) | vídeo 234239 SHIO | 116/116 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 
 Cada PR lleva:
 
@@ -103,7 +105,7 @@ Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). 
 | **212125** Gelato Lab | Sabores en un arco; el activo crece y el fondo cambia de color por sabor. | Carta de postres o helados con color por producto. | Ya lo hace Class 24 (Half Orbit) con su color por producto. Solo hay que configurarlo con fotos propias. | Cubierto, sin motor nuevo |
 | **212226** Selector de sabores | Envase fijo; al cambiar de sabor cambian su etiqueta, su color, los ingredientes y el titular. | Bebidas, salsas o conservas propias: un mismo envase con varias versiones. | Class 29, «Cambio de superficie». | **Hecho**, PR #66 |
 | **234135** SHIO, cinta de sushi | Vista cenital de una cinta con platos que pasan; el del centro da su ficha. | Carta que desfila: restauración pura y distinta de todo lo que había. | Class 31, «Cinta»: el scroll mueve la cinta y el plato del centro muestra nombre, descripción y precio. | **Hecho**, PR #69 |
-| **234239** SHIO, taller de luz | Mapa de profundidad del plato para mover la luz y afinar sombras. | La foto del plato reacciona a la luz como si fuera 3D: muy premium sin vídeo. | 4.9 «Luz rasante»: un mapa de normales por foto y una luz que sigue al cursor o al scroll. Es experimental porque necesita ese mapa. | Pendiente (último de la cola) |
+| **234239** SHIO, taller de luz | Mapa de profundidad del plato para mover la luz y afinar sombras. | La foto del plato reacciona a la luz como si fuera 3D: muy premium sin vídeo. | 4.9 «Luz rasante»: un mapa de normales por foto y una luz que sigue al cursor o al scroll. Es experimental porque necesita ese mapa. | **HECHO** (#81) |
 | **234831** sprig | Cada sabor llena la pantalla de color; medidor de calorías; «Add a 12-pack»: una caja de 12 que se llena lata a lata. | Componer un pack (menú degustación, caja de pasteles, raciones para compartir) y verlo llenarse. El medidor sirve para cualquier atributo. | La caja va dentro de 4.4 «Arma tu plato», sobre el módulo Pedido. El medidor es 4.8. El color por sabor ya lo hace Class 25. | Caja **hecha**, PR #74; medidor pendiente (4.8) |
 | **090142** Strayfoot | «Look closer»: una lupa recorre la zapatilla y amplía el material, y la lista marca lo que hay bajo la lente. | Ver de cerca la textura real del plato (costra, miga, glaseado) sin abrir otra foto. | 4.6 «Lupa»: lente que sigue al cursor (en móvil, al dedo) sobre la foto en alta, con la lista de elementos sincronizada. El despiece ya lo hace Class 26. | Hecho (#76) |
 | **092812** PALA | Pizzas en un arco con color por pizza, paso a paso de cómo se hace y pedido a domicilio. | Confirma la línea carta + proceso + pedido. | Arco: Class 24 y 11. Paso a paso: Class 27 y 30. El pedido es el módulo 4.1. | Cubierto; aporta al Pedido |
@@ -251,7 +253,22 @@ Un dial semicircular que traduce un atributo del plato (picante, curación, madu
 
 - **Referencias:** vídeo 093104 MOLTEN (Scoville) y vídeo 234831 sprig (calorías).
 
-### 4.9 Luz rasante — Class 40 · experimental
+### 4.9 Luz rasante — Class 40 · **HECHO**, PR #81 (rama `feature/luz-rasante`)
+
+> Hecho el 10–11/12/2026. PR en borrador apilada sobre `feature/muro-carta` (#78): reutiliza los recortes cenitales del Muro y la carta de MAREA. Detalle en `docs/CLASS-40-RELIGHT.md`; vídeos en `tests/video/relight-*.mp4`.
+> - **Commit probado:** `52bf2d3` (rama) y `8316b7f` (revisión). class40 **116/116 con red y 116/116 con recursos locales** en los dos. La prueba clave compara los píxeles del lienzo con el modelo: coincide el 100 % de las muestras, con una mediana de unos 1 nivel de diferencia. En la rama: class38 53/53, class21 y studio-real-preview en los dos modos, project-model PASS. En la revisión: class39 123/123, class38 54/54, class37 58/58, class21, studio-real-preview y project-model PASS.
+> - **Preview:** desplegada en Vercel con `8316b7f` (READY). `class40-relight-model.js` servido es idéntico al commit (etag = md5).
+> - **Medios:** 12 mapas de normales DEMO (6 LÚMINA, 6 MAREA) con **Nano Banana 2.1** (Higgsfield). Coste: 19,5 créditos, con una prueba descartada. Procedencia en `assets/relight/PROVENANCE.json`. Diez de doce salieron en convención DirectX y se corrigieron automáticamente. La web avisa con «Relieve de demostración».
+> **Cómo probarlo en la Preview:**
+> 1. Studio → pestaña **Luz** → «Publicar». Aparece «Mueve la luz sobre el plato» antes de la visita.
+> 2. Pasa el cursor por el plato: en el centro la luz es cenital y en el borde rasante; la sombra va al lado contrario. Sin tocar, al hacer scroll la luz barre de izquierda a derecha.
+> 3. «Foto original» para comparar. Cambia de plato en la tira; «Ver la ficha» abre la ficha del plato.
+> 4. Teclado: tabula hasta el plato y usa las flechas; Inicio vuelve a la luz de partida. En móvil, arrastra el dedo sobre el plato.
+> 5. En el Studio, mueve relieve, brillo o calidez y pulsa «Ver en Luz rasante ↗» en un plato. Importa `presets/MAREA-LUZ-RASANTE.json` para MAREA.
+> **Pendiente:**
+> - oclusión al pie del plato («Plate foot AO»);
+> - textos sin versión en inglés;
+> - sustituir los mapas de demo por mapas del restaurante (ficha en el documento de la clase).
 
 Reiluminar la foto de un plato con un mapa de normales para que la luz responda al scroll o al cursor. Necesita un mapa por foto.
 
@@ -327,12 +344,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `test/recursos-locales` | #77 | pruebas con red y con recursos locales |
 | `feature/muro-carta` | #78 | Class 38 |
 | `feature/medidor` | #80 | Class 39 (base: `feature/muro-carta`) |
+| `feature/luz-rasante` | #81 | Class 40 (base: `feature/muro-carta`) |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.9 Luz rasante (Class 40), en curso en `feature/luz-rasante`. Después van 4.10 Reservas, 4.11 Del obrador a la caja y 4.12 Visita inmersiva, según la sección 4.
+**Siguiente pieza:** 4.10 Reservas con elección de mesa. Después van 4.11 Del obrador a la caja y 4.12 Visita inmersiva, según la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
