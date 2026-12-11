@@ -1021,7 +1021,7 @@ window.RestaurantDefaults.modules.ovenToBox={
   ]
 };
 
-/* CLASS 43 — Visita inmersiva por zonas. Apagada por defecto. Escenas DEMO (Nano Banana 2,
+/* CLASS 43 — Visita inmersiva por zonas. Apagada por defecto. Escenas DEMO (Nano Banana 2.1,
    ver assets/immersive-visit/PROVENANCE.json): fachada con portal en la puerta → sala →
    terraza en capas registradas. La cocina está contemplada sin medios: se omite hasta que
    tenga foto. */

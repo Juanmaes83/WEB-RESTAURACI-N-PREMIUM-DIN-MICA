@@ -7,7 +7,7 @@
     {
       "file": "assets/immersive-visit/fachada.webp",
       "demo": true,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "job": "8a4e6d66-8247-44f4-99a2-bd3af0565271",
       "seed": 4301,
       "aspect": "16:9",
@@ -25,7 +25,7 @@
     {
       "file": "assets/immersive-visit/sala.webp",
       "demo": true,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "job": "c12b38d3-28e6-4134-893e-983f7f5fc25f",
       "seed": 4302,
       "aspect": "16:9",
@@ -43,7 +43,7 @@
     {
       "file": "assets/immersive-visit/terraza.webp",
       "demo": true,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "job": "94b7fdb6-cf14-44da-bf96-22f59e3e8e26",
       "seed": 4303,
       "aspect": "16:9",
@@ -62,7 +62,7 @@
     {
       "file": "assets/immersive-visit/terraza-fondo.webp",
       "demo": true,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "job": "78b9084a-7f7e-4c96-b0cf-9e40b8982a8e",
       "seed": 4311,
       "aspect": "16:9",
@@ -85,7 +85,7 @@
     {
       "file": "assets/immersive-visit/terraza-medio.webp",
       "demo": true,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "job": "b787f362-f1bf-4c03-9adc-91721b0d91f6",
       "seed": 4312,
       "aspect": "16:9",
@@ -126,7 +126,7 @@
       "file": "assets/immersive-visit/marea-barra.webp",
       "brand": "MAREA",
       "demo": true,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "job": "4f5695a4-3d33-4fb8-a2d9-20aa6fbc2a9e",
       "seed": 4321,
       "aspect": "16:9",
@@ -144,7 +144,7 @@
       "file": "assets/immersive-visit/marea-cocina.webp",
       "brand": "MAREA",
       "demo": true,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "job": "302a3ac2-73bb-46a5-8636-3c918794b0a3",
       "seed": 4322,
       "aspect": "16:9",
@@ -162,7 +162,7 @@
       "file": "assets/immersive-visit/marea-terraza.webp",
       "brand": "MAREA",
       "demo": true,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "job": "a71b22c6-a58b-4d75-8106-e6343731ebe6",
       "seed": 4323,
       "aspect": "16:9",
@@ -181,7 +181,7 @@
     {
       "job": "75b2a9c0-2a96-4b1c-b638-aa774794d915",
       "seed": 4313,
-      "model": "nano_banana_2_1 (Higgsfield «Nano Banana 2»)",
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
       "reference": {
         "role": "image_references",
         "job": "94b7fdb6-cf14-44da-bf96-22f59e3e8e26"
