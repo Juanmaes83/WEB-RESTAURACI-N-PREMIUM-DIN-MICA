@@ -816,6 +816,12 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
   - Commit `64816ef`, rama `feature/reservas`. Resultado: 86/86 con red y con recursos locales.
 - **Integración @ `5495841`.**
 - **CI del #92 sobre `5495841`: 39/40.** class43 con recursos locales falló en el portal clásico («Aberturas vivas» apagado). Era la misma muestra a 260 ms fijos que se había corregido para el cruce por la puerta. Se aplicó la misma espera (`e9bb84c` en M2, llevado a N `746a563` y O `5d869e8`), y ya no quedan muestras a tiempo fijo de un cruce en esa prueba. Resultado: 100/100 en M2 con red, con recursos locales y con recursos locales más CPU ×4. En la integración `06e57f1`: 125/125 con red y con recursos locales.
+- **CI del #92 sobre `06e57f1`: 37/40.** Tres intermitentes distintos:
+  - **class43, MAREA «Pasar a la cocina»:** quedaba una lectura de la vía del cruce a 300 ms fijos. Se aplicó la misma espera (`8490955` en M2, llevado a N `2c73700` y O `c9f494d`). Ya no queda ninguna lectura de cruce a tiempo fijo.
+  - **class5, «Crew recoil 0/5»** (prueba idéntica a la de `main`): ahora, además de los 11 puntos fijos, muestrea cada fotograma (`ac7eaed`, PR #94). **No se pudo reproducir en local**: es una reducción de riesgo, no un arreglo demostrado.
+  - **class5 en ramas que salen de `main`:** casi siempre falla por la infraestructura, no por la prueba («Playwright does not support chromium on ubuntu26.04»). El runner pasó a Ubuntu 26.04, y la integración ya fija `ubuntu-24.04` en class5 y class6 (`025656b`). En cuanto se fusione, `main` queda arreglado.
+  - **class40, «movimiento reducido» → «Ver la ficha» no abre (con ratón):** **no reproducido y sin causa conocida.** `RestaurantProductDetail.open` devuelve `false` en silencio si no hay adaptador activo o no se resuelve el plato. Queda como **intermitente conocido**.
+- **Integración @ `a5fc670`.**
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
