@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,orderPromise=null,orderStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,orderPromise=null,orderStudioPromise=null,ovenToBoxPromise=null,ovenToBoxStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -173,6 +173,7 @@
     if(cfg('modules.memories.enabled')===true)loadMemories();
     if(cfg('anatomy.enabled')===true)loadAnatomy();
     if(cfg('modules.order.enabled')===true)loadOrder();
+    if(cfg('modules.ovenToBox.enabled')===true)loadOvenToBox();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -186,6 +187,17 @@
     await loadOrder();
     await script('class32-order-studio.js','orderStudioRuntime');
   })().catch(e=>{orderStudioPromise=null;console.error('[progressive] order studio',e)});
+  /* Class 42 · Del obrador a la caja: sólo con `modules.ovenToBox.enabled`. Las fotos las
+     pide el propio motor cuando la sección se acerca a la pantalla. */
+  const loadOvenToBox=()=>ovenToBoxPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v42.css','oven-to-box-styles');
+    await chain(['class42-oven-to-box-model.js','class42-oven-to-box-engine.js']);
+  })().catch(e=>{ovenToBoxPromise=null;root.dataset.ovenToBox='error';console.error('[progressive] oven-to-box',e)});
+  const loadOvenToBoxStudio=()=>ovenToBoxStudioPromise??=(async()=>{
+    await loadOvenToBox();
+    await script('class42-oven-to-box-studio.js','ovenToBoxStudioRuntime');
+  })().catch(e=>{ovenToBoxStudioPromise=null;console.error('[progressive] oven-to-box studio',e)});
 
   const loadMemories=()=>memoriesPromise??=(async()=>{
     if(window.parent!==window)return;
@@ -218,7 +230,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOrderStudio(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOrderStudio(),loadOvenToBoxStudio(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -226,7 +238,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOrder,loadOrderStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOrder,loadOrderStudio,loadOvenToBox,loadOvenToBoxStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});
