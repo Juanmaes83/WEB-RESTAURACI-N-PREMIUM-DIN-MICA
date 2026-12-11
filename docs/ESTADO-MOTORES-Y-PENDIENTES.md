@@ -711,7 +711,7 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
   - **Anterior y sin arreglar aquí:** class37 Loupe con recursos locales da 56/58 (dos comprobaciones de aumento con la foto en alta), y falla igual en b3ea6e6 sin el corte. Con red, 58/58.
   - Integrado en `review/motores-27-30` **0c40cde** (merge normal, 15 módulos). Mismo árbol que el probado. Vercel `dpl_2R6P25r6SDz6bxbsVgFz4j6tDz67` READY sirve 0c40cde y la PROVENANCE nueva.
   - Créditos de la sesión: 5,25 (sujeto) + 6 (platos MAREA) = 11,25.
-- **Corte O · la escena respira (#89, `feature/visita-respira` d3ae153 → cb0a45b): EN CURSO (1.ª parte y arco de la sala hechos).**
+- **Corte O · la escena respira (#89, `feature/visita-respira` d3ae153 → b8d2b7a): EN CURSO (1.ª parte, arco de la sala y día y noche hechos).**
   - Vídeo: el usuario eligió **Seedance 2.5 a 35 créditos por clip**. 7 clips (LÚMINA 4, MAREA 3) = **245 créditos**, sin repeticiones.
   - **Clip en reposo** (motor, modelo, Studio):
     - tras 4 s de deriva los planos se asientan en la foto y el clip aparece encima;
@@ -731,6 +731,14 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
     - class43 117/117 con red y con recursos locales en la rama, y 117/117 con red en review;
     - integrado en `review/motores-27-30` **d42150d** (merge normal, 15 módulos). Vercel `dpl_Bdw4gCStkYcgFp7MT3r7UJnmBadD` READY sirve d42150d, y la PROVENANCE servida trae el sha256 nuevo de `sala-huecos.webp`.
   - Créditos del corte: 245 + 4,25 = 249,25. Saldo: 856. PROVENANCE: total recalculado sumando partidas, 289 (el anterior no incluía los 5,25 del sujeto).
-  - **Falta en el corte O:** día y noche (propuesta enviada, a la espera de decisión) y profundidad en Chef, Atmósfera y Origen.
+  - **Día y noche, hecho (`b8d2b7a`):**
+    - decisión del usuario: terraza de noche con Nano Banana y su clip de atardecer desactivado;
+    - medios: `terraza-noche.webp` con NB 2.1 (2 créditos, la de atardecer como referencia) y planos NB3 con el método híbrido (2,25). En reposo, 1,42/255. **Saldo 856 → 851,75**; PROVENANCE 293,25;
+    - contrato aditivo: `hour` y `variants` por escena y `hour` global (vacío = cada zona a su hora), resuelto en `sceneOf` (`atHour`); `state().hour`; Studio «Hora de la visita»;
+    - LÚMINA: sala y terraza de noche; la terraza de atardecer, con su clip, en la variante `tarde`. Por el arco de la sala se ve ya la terraza de noche (también en móvil);
+    - pruebas: class43 **125/125 con red y con recursos locales**; studio-real-preview PASS; class20-modules-studio 43/43;
+    - integrado en `review/motores-27-30` **ce92009** (15 módulos; class43 125/125 en review). Vercel `dpl_2raqdXJ7LNQqAYghvaSFmuY2ATsT` READY; el alias de la Preview sirve ce92009, con la terraza de noche en la configuración;
+    - **pendiente con aprobación:** clip nocturno de la terraza (Seedance 2.5, 35 créditos).
+  - **Falta en el corte O:** profundidad en Chef, Atmósfera y Origen.
     - Observado para la profundidad de la home: Atmósfera usa la misma imagen que el hero.
 - **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11b.md`.
