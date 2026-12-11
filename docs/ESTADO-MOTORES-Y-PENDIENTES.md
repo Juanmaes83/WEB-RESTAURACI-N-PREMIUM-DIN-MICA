@@ -852,6 +852,12 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 
   - En la CI no se ha podido saber cuál de las causas posibles bloqueó class40/class32. El arreglo de class6 las cubre todas: en la órbita elegante el clic lanza a la vez «ir a ese plato» y «un paso hacia él», y además la órbita puede estar aún montándose.
 - **Integración @ `6cbf1e8`.**
+- **CI del #92 sobre `6cbf1e8`: 39/40.**
+  - Los cuatro arreglos anteriores aguantaron, incluido el de class6 (PR #95).
+  - **class43, «Aberturas vivas» apagado (portal clásico):** el recorte del portal dura poco y la muestra única cayó cuando ya había acabado (clip `none`).
+  - **Arreglo:** ahora se mira cada fotograma desde el clic y se guarda el primero con la sala recortada al hueco. La comprobación no cambia. `a67c579`, cadena M2 → N → O.
+  - Resultado: 100/100 con red y con recursos locales + CPU ×4; en review, 125/125 en ambos modos.
+- **Integración @ `307bff9`.**
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
