@@ -144,6 +144,11 @@ async function lightTo(page,how,u,v,cdp){
     const cx=b.x+b.width/2,cy=b.y+b.height/2;
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:cx,y:cy}]});
     for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:cx+(X-cx)*i/6,y:cy+(Y-cy)*i/6}]});
+    /* el dedo se detiene antes de levantarse: soltar a velocidad hace que Chromium lo trate como un
+       deslizamiento con inercia y se coma el siguiente toque (no genera click) */
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:X,y:Y}]});
+    await new Promise(r=>setTimeout(r,150));
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:X,y:Y}]});
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   }else await page.mouse.move(X,Y,{steps:5});
 }
