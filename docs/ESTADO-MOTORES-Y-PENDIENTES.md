@@ -1,6 +1,6 @@
 # Motores desde referencias: estado y pendientes
 
-**Actualizado:** 11/12/2026 (corte M2 cerrado en review `b3ea6e6`; corte N en curso)  
+**Actualizado:** 11/12/2026 (cortes M2 y N cerrados; review `0c40cde`)  
 **Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
 **Preview canónica:** rama `review/motores-27-30`. Es el destino de revisión de los motores y módulos de este documento. [Abrir Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 
@@ -704,8 +704,12 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
   - class43 **100/100 con red y con recursos locales**, en la rama y en la revisión.
   - Integrado en `review/motores-27-30` **b3ea6e6** (merges normales, 15 módulos intactos). Regresiones en serie en `5dcf51f`, en verde: class43 ×2, studio-real-preview, class20 43/43, class38 54/54, class28 72/72, class41 86/86, class42 50/50. `b3ea6e6` añade sólo los vídeos.
   - Vercel comprobado: el alias sirve b3ea6e6 (`dpl_2EQnw9BF5DF8VYe45JEzu5nM3meS`, READY), con los planos nuevos.
-- **Corte N · medios propios de MAREA: EN CURSO** (rama `feature/marea-medios`, desde la revisión).
-  - Las tres fotos de la carta de LÚMINA que MAREA enseñaba con otros nombres (dish-01 a dish-03 en 11 presets de MAREA y en OBRADOR-PRUEBA) se sustituyen por fotos propias: Nano Banana 2.1, 3 × 2 = **6 créditos**, sin descartes. `NAMI-CLASS04` (otra marca) queda fuera.
-  - `MAREA-SYNCED-CATALOG`: textos ES/EN bajo los ids de sus platos (m-01 a m-03); las entradas dish-0N se conservan.
-  - Prueba nueva `tests/marea-media-coherence.mjs` (7/7 con el arreglo, 2/7 sin él). Regresiones de los motores afectados en marcha.
+- **Corte N · medios propios de MAREA (#88, `feature/marea-medios` 8c97ab9): HECHO.**
+  - Los platos base de MAREA (dish-01 a dish-03, en 11 presets de MAREA y en OBRADOR-PRUEBA) enseñaban tres fotos de la carta de LÚMINA con otros nombres («Arroz seco de sepia» enseñaba una lubina). Ahora tienen tres fotos propias en `assets/marea/platos/`: Nano Banana 2.1, **6 créditos**, DEMO + PROVENANCE. `NAMI-CLASS04` (otra marca) usa esas mismas fotos y queda pendiente, fuera de este corte.
+  - `MAREA-SYNCED-CATALOG`: textos ES/EN bajo m-01 a m-03 (aditivo; dish-0N se conservan).
+  - `tests/marea-media-coherence.mjs` 7/7 (2/7 sin el arreglo). Con red y con recursos locales: class6 y class27–class36 en verde, y class42 50/50.
+  - **Anterior y sin arreglar aquí:** class37 Loupe con recursos locales da 56/58 (dos comprobaciones de aumento con la foto en alta), y falla igual en b3ea6e6 sin el corte. Con red, 58/58.
+  - Integrado en `review/motores-27-30` **0c40cde** (merge normal, 15 módulos). Mismo árbol que el probado. Vercel `dpl_2R6P25r6SDz6bxbsVgFz4j6tDz67` READY sirve 0c40cde y la PROVENANCE nueva.
+  - Créditos de la sesión: 5,25 (sujeto) + 6 (platos MAREA) = 11,25.
+- **Siguiente: corte O** (profundidad en Chef, Atmósfera y Origen; cocina de LÚMINA; día y noche; un clip por zona). **Pendiente de que el usuario decida presupuesto y modelo de vídeo.**
 - **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11b.md`.
