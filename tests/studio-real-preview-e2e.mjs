@@ -96,7 +96,21 @@ try{
   const backToElegant=await setMotion('elegant');
   assert(backToElegant.runtime==='elegant','Preview did not return to the baseline engine after Motion switching');
 
-  await page.evaluate(()=>window.RestaurantStudioPreview.setPreset('desktop'));
+  await page.locator('#studio .studio-nav [data-panel="motion"]').click();
+  const menuPreview=page.getByRole('button',{name:'Ver carta en preview'});
+  await menuPreview.click();
+  const waitForMenu=()=>frame.waitForFunction(()=>{
+    const menu=document.getElementById('signature');
+    const padding=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+    return !!menu&&Math.abs(menu.getBoundingClientRect().top-padding)<=24;
+  });
+  await waitForMenu();
+  assert(await page.locator('body').evaluate(el=>el.classList.contains('studio-open')),'Motion action closed Studio');
+  assert(await menuPreview.evaluate(el=>document.activeElement===el),'Motion action moved focus out of the editor');
+  assert(await page.locator('#studio .motion-panel').isVisible(),'Motion panel lost its active context');
+
+  const viewport=page.getByRole('combobox',{name:'Dispositivo de previsualización'});
+  await viewport.selectOption('desktop');
   await frame.waitForFunction(()=>innerWidth===1440&&innerHeight===900,{timeout:10000});
   const desktop=await frame.evaluate(()=>({
     width:innerWidth,height:innerHeight,
@@ -109,11 +123,15 @@ try{
   assert(desktop.mobileNav==='none','Mobile navigation is visible in desktop preview');
   assert(desktop.desktopNav!=='none','Desktop navigation is hidden in desktop preview');
   assert(desktop.name===testName,'Project State was lost when switching viewport');
+  await waitForMenu();
+  assert(await page.locator('#preview-mode').inputValue()==='desktop','Project viewport selector drifted from the viewer');
 
-  await page.evaluate(()=>window.RestaurantStudioPreview.setPreset('landscape'));
+  await page.locator('#studio .studio-nav [data-panel="project"]').click();
+  await page.locator('#preview-mode').selectOption('landscape');
   await frame.waitForFunction(()=>innerWidth===844&&innerHeight===390);
   const landscapeName=await frame.evaluate(()=>window.RestaurantStudioConfig?.get('brand.name'));
   assert(landscapeName===testName,'Project State was lost in landscape preview');
+  assert(await viewport.inputValue()==='landscape','Viewer viewport selector drifted from Project');
 
   await page.evaluate(()=>window.RestaurantStudioPreview.setPreset('mobile-m'));
   await frame.waitForFunction(()=>innerWidth===390&&innerHeight===844);
