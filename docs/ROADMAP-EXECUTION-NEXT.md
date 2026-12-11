@@ -1,5 +1,15 @@
 # NEXT EXECUTION
 
+> **Actualización 11/12/2026: ampliación de motores por decisión del usuario.**
+> Después del cierre del 21/09, el usuario abrió una línea de **motores nuevos a partir de vídeos y prompts de referencia** (Class 27 a 43). Así se cambió el orden de abajo: la Platform Layer sigue siendo canónica, pero va **después** de consolidar e integrar esa línea. El estado vivo y el detalle están en `docs/ESTADO-MOTORES-Y-PENDIENTES.md` (sección 13).
+>
+> **Orden vigente:**
+> 1. **Fase B · consolidación:** integrar todo lo creado y validado, sin errores (PR de integración #92 `review/motores-27-30` → `main`, CI completa, pruebas en serie con red y con recursos locales, revisión visual humana) y fusionar de forma segura. Fusionar en `main` despliega Producción: sólo con el «sí» explícito del usuario.
+> 2. **Fase A · cerrar la línea de motores:** profundidad de Chef, Atmósfera y Origen; variantes 5.1 a 5.13.
+> 3. **Fase C · Platform Layer** (abajo), **D** Preview / Publish comercial, **E** conexiones reales de Release E, **F** Product Proof V1, **G** C2 Performance (si las métricas lo justifican) y **H** Mobile Studio Completion.
+>
+> Encontrado en la consolidación: el Schema Freeze v5 (#57) perdía al recargar la configuración del Scroll Traveler, los motores de experiencia y algunas extensiones. Se arregla en `fix/proyeccion-v5-recarga`.
+
 **Estado operativo:** 21/09/2026  
 **main actual:** `9fc3bc82283c68ff85b8e76015b4cf3df3ebf49b`  
 **Hardening C:** cerrado y fusionado mediante PR #55.  

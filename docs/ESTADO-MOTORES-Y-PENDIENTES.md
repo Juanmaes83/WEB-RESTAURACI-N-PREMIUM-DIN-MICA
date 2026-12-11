@@ -127,6 +127,17 @@ Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). 
 | **100001** BRRR | Barra con prendas colgadas que se balancean al pasar; etiqueta con precio. | Charcutería (jamones, embutidos) u obrador (panes colgados). | 5.1 «Modo colgado» de la Cinta, sin motor propio. | Pendiente |
 | **100137** Fitting Room | El modelo se viste con la prenda elegida. | El cliente compone su plato y lo ve montado. | 4.4 «Arma tu plato»: en LÚMINA, menú con platos enteros de su carta (no tiene platos por capas). | **Hecho**, PR #74 |
 
+### 3.3 Las 2 grabaciones del 09/12 sin analizar hasta el 11/12 (VINTERLYS y TABIJI)
+
+Llegaron con el resto pero no se archivaron ni se analizaron. Se analizan aquí el 11/12, por la noche, y **son lo que faltaba por implementar**. Estado: **sin implementar; se suman a la fase A (sección 5, 5.7 a 5.13)**.
+
+| Grabación | Qué se ve | Lo que ya lo cubre | Lo que falta |
+|---|---|---|---|
+| **180615** VINTERLYS (chocolatería nórdica, 29,6 s) | Seis tabletas para seis noches largas. Cada cambio de producto vierte el chocolate, lo cuaja y lo rompe en trozos que caen. Dos tabletas se parten por la mitad a lo largo de un recorrido horizontal (pantalla partida). Un farol se abre en rayos de luz y bombones. «Build a winter box»: Size · Fill · Wrap · Note · Close. | Pedido (Class 32): precio y añadir. Caja mixta (Class 35): tamaño y llenado. Cambio de color (Class 25). | **5.7** transición «verter, cuajar y romper» entre productos; **5.8** pantalla partida (dos productos comparten la pantalla y la línea de corte avanza con el scroll); **5.9** revelado con rayos de luz; **5.10** pasos «Envolver» y «Nota» en la Caja mixta. |
+| **restaurantes videos** TABIJI (barra de degustación japonesa, 26,3 s) | Seis platos regionales sobre una pista lacada que gira («Drag to travel», 05/06). Palabras gigantes en 3D detrás del plato (WAGYU, RAMEN, KATSEN, MATCHA) y cambio de mundo con una pincelada. Un cuenco de ramen que se monta con el scroll. Paneles de carta que se apilan. Empuje con parallax hacia la barra («Six stops. One counter.»). Una línea dorada que traza la ruta sobre una mesa. | Mesa giratoria (Class 34) y Half Orbit (Class 24): la pista. Emplatado por etapas (Class 27, con scroll): el cuenco. Nombre gigante: variante 5.3. Dolly de la Visita (Class 43): el empuje. | **5.11** transición de pincelada entre mundos, junto al nombre gigante de 5.3; **5.12** carta en paneles que se apilan con el scroll; **5.13** ruta dorada que se dibuja con el scroll y une las paradas (el origen de cada plato sobre un mapa o una mesa). |
+
+Archivo: las dos grabaciones se incorporan a `archive/referencias-video-2026-12-09`, en `VIDEOS REFERENCIAS/2026-12-09/`.
+
 ---
 
 ## 4. Pendiente: módulos y motores nuevos (orden aprobado)
@@ -352,6 +363,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | 5.4 | **Cabecera con vídeo que avanza con el scroll**. Antes de construir, comparar con Scroll Traveler y con la cabecera actual. | Cabecera | Prompt street-drop |
 | 5.5 | **Titular que sube palabra a palabra**. | Cabeceras de sección | Prompt OBLT |
 | 5.6 | **Detalles por evaluar**: titular con imágenes dentro del texto y bordes que gotean. | Estilos | Vídeo 093104 MOLTEN |
+| 5.7 | **Verter, cuajar y romper**: transición entre productos en la que el color del nuevo se vierte, cuaja y se rompe en trozos que caen. | Class 25 Chromatic | Vídeo 180615 VINTERLYS |
+| 5.8 | **Pantalla partida**: dos productos comparten la pantalla y la línea de corte avanza con el scroll (comparar dos platos, dos vinos). | Nuevo motor pequeño o variante de Class 29 | Vídeo 180615 VINTERLYS |
+| 5.9 | **Revelado con rayos de luz**: una pieza se abre y deja salir luz y producto (postres, bombones, cierre de menú). | Cabeceras de sección | Vídeo 180615 VINTERLYS |
+| 5.10 | **Caja de regalo completa**: pasos «Envolver» y «Nota» después de elegir el tamaño y llenarla. | Class 35 Caja mixta + Class 32 Pedido | Vídeo 180615 VINTERLYS |
+| 5.11 | **Cambio de mundo con pincelada**, junto al nombre gigante de 5.3. | Class 25 / 5.3 | Vídeo TABIJI |
+| 5.12 | **Carta en paneles que se apilan** con el scroll. | Carta | Vídeo TABIJI |
+| 5.13 | **Ruta dorada**: una línea que se dibuja con el scroll y une las paradas (el origen de cada plato). | Sección Origen | Vídeo TABIJI |
 
 ---
 
@@ -767,6 +785,26 @@ Revisión hecha contra GitHub, Vercel y `docs/ROADMAP-EXECUTION-NEXT.md` / `docs
 - **Observado: la CI no corre en `review/motores-27-30`** (sólo en PR y `main`). El conjunto integrado no ha pasado nunca la CI completa; sólo las pruebas locales en serie.
 - **Observado: Vercel despliega `main` en Producción automáticamente** (proyecto `restaurant-class20-review`; Producción sirve `388e48a`, `dpl_2233ixmfU2bRK4Q2ABFNqKZtxaCx`, candidato a rollback). Fusionar en `main` = publicar en Producción.
 
+### 13.2b CI de la integración (#92 sobre `ce92009`): 34 verdes y 5 rojos, diagnosticados y arreglados
+Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **falla sin el arreglo**.
+
+| Rojo | Causa (observada) | Arreglo y rama | Prueba |
+|---|---|---|---|
+| remote-resources | La prueba sólo leía del preset las fotos remotas de MAREA. Desde el corte N son propias (`assets/marea/platos/`), así que encontraba 0 fotos. La expectativa estaba desfasada; el código estaba bien. | `b188310` en `feature/marea-medios` (corte N, #90). Acepta fotos remotas o propias y compara las propias con la cabecera de su WebP. `ROOT` portable. | 9/9 con red y 9/9 con recursos locales |
+| class37 Lupa | **Fallo real del motor**: carrera en `refresh()`. Una pasada se cancelaba a mitad de decodificar la foto, la siguiente veía la misma firma y salía sin pintar, y la Lupa quedaba sin foto para siempre. En la página integrada (muchos módulos escriben configuración) pasaba de forma intermitente. | `bdb3ce6` en `feature/lupa` (#76). Sólo se salta una pasada si esa configuración ya está pintada. | Prueba nueva: 59/60 con el motor anterior y 60/60 con el arreglo |
+| class33 Rayos X | La misma carrera. | `503a220` en `feature/rayos-x` (#72). | 41/42 antes y 42/42 después |
+| class43 Visita | La prueba miraba a los 300 ms lo que se ve por las aberturas. Eso se pide en cadena, y en la CI la terraza aún no se había pedido (124/125, intermitente desde M2). | `bbe62d0` en `feature/visita-conectada` (M2, #87), fusionado hacia N (`0dd36b1`) y O (`978aa5c`). Espera hasta 10 s; el límite «nada más» no cambia. | 100/100 con red y con recursos locales |
+| beverage (class14) | **Fallo real en `main` desde el Schema Freeze v5 (#57)**: la configuración del Scroll Traveler se guardaba, pero al recargar se perdía, porque la proyección que lee la app (`runtime.config`) no la devolvía. Lo mismo con `pizzaSliceOrbit`, `circularDishRotator`, `orbital`, `capabilities` y `locale`. | Rama nueva `fix/proyeccion-v5-recarga` desde `main`. `toRuntime` devuelve a `config` lo que v5 guarda en `motion`, `experiences` y `extensions`; los motores nunca configurados no aparecen como objeto vacío. | `project-model` falla antes y pasa después; class14 pasa de fallar a 81/81 |
+
+- **Revisado y descartado:** el patrón «firma + salida» existe en otros 8 motores. 36, 38, 40 y 41 comprueban la cancelación antes de guardar la firma; 26 desmonta al cancelar; 39 y 43 no cancelan a mitad. **Class 34 (Mesa giratoria):** el mismo cambio rompía su arranque, porque su «salto por firma» también absorbe los refrescos que provoca ella misma, y la carrera no se reproduce (la prueba nueva pasaba con el motor anterior). **No se toca.** Queda anotado como riesgo teórico, sólo con fotos de la biblioteca del Studio.
+
+### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
+- **Observado:** los 17 motores (Class 27 a 43) tienen modelo, motor y Studio, prueba e2e, flujo de CI y documento, y se cargan desde `class4-runtime-guard.js`.
+- **Lo que no estaba implementado:**
+  - las variantes 5.1 a 5.6;
+  - **dos grabaciones del 09/12 que nunca se analizaron** (VINTERLYS y TABIJI, sección 3.3): de ellas salen las variantes 5.7 a 5.13;
+  - la profundidad de Chef, Atmósfera y Origen del corte O.
+
 ### 13.3 Contradicción de reglas a resolver
 - `PROJECT-STATE-CLOSEOUT-2026-09-21.md` dice: «No abrir nuevos motores visuales… La siguiente implementación debe extender el producto canónico» y fija la Platform Layer como siguiente fase. La línea de motores (Class 27–43) se abrió después por decisión del usuario.
 - `ROADMAP-EXECUTION-NEXT.md` está desfasado (cita `main` 9fc3bc8; hoy es 388e48a) y no menciona la línea de motores.
@@ -786,12 +824,13 @@ Revisión hecha contra GitHub, Vercel y `docs/ROADMAP-EXECUTION-NEXT.md` / `docs
 - **Fase A · cerrar la línea de motores**
   - Corte O: profundidad en Chef, Atmósfera y Origen de la home. Atmósfera usa hoy la imagen del hero. Antes de generar: dirección visual y coste. Opcional, con aprobación: clip nocturno de la terraza (35 créditos).
   - Variantes 5.1–5.6 (sección 5).
+  - Variantes 5.7–5.13, de VINTERLYS y TABIJI (sección 3.3): verter y romper, pantalla partida, rayos de luz, caja de regalo con envolver y nota, pincelada, carta apilada y ruta dorada.
 - **Fase B · consolidación:** el plan 13.4, más la deuda operativa:
   - motion-pilot intermitente;
   - el caso residual de #84;
   - class37 con recursos locales, 56/58;
   - class38, intermitente de 2 px;
-  - class14 en `main`;
+  - ~~class14 en `main`~~: resuelto en `fix/proyeccion-v5-recarga` (13.2b);
   - revisión de Codex de #64–#76;
   - archivar `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`;
   - actualizar `ROADMAP-EXECUTION-NEXT.md` y el cierre (13.3).
@@ -813,5 +852,5 @@ Revisión hecha contra GitHub, Vercel y `docs/ROADMAP-EXECUTION-NEXT.md` / `docs
 - **Fase F · Product Proof V1:** segundo restaurante (MAREA es el candidato natural) y continuidad entre ordenadores sin importar ni exportar a mano.
 - **Fase G · C2 Performance**, sólo si las métricas lo justifican.
 - **Fase H · Mobile Studio Completion**, después de V1 (la web pública ya es responsive).
-- **Orden propuesto:** B (consolidación) antes de terminar A, como pide el usuario el 11/12 → A → C → D → E → F → G → H. Pendiente de confirmar si A va antes o después de la fusión.
+- **Orden confirmado por el usuario (11/12, noche):** primero B (integrar todo sin errores y fusionar de forma segura), después A (lo que falta de la línea de motores) y luego las fases canónicas C → D → E → F → G → H. El usuario confirma que ampliar los motores fue decisión suya: la hoja de ruta canónica (`ROADMAP-EXECUTION-NEXT.md`) se actualiza para reflejarlo.
 
