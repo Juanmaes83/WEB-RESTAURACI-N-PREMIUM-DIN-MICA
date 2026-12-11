@@ -10,8 +10,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Dieciocho PR en borrador de esta línea (#64 a #82), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 41.
+- Diecinueve PR en borrador de esta línea (#64 a #83), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 42.
   - Además: el arreglo de «Módulos» (#68), este documento (#70) y las pruebas con red y con recursos locales (#77).
 - Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
 - Tras unir el Muro (Class 38) en la rama de revisión se han vuelto a pasar, en serie y en los dos modos, el Muro, Pedido, Lupa, Módulos, la ficha compartida, la Preview real del Studio y el Project State (sección 7.1).
@@ -20,7 +20,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 - Tras unir el Medidor (Class 39) en la rama de revisión (commit `927649c`) se han vuelto a pasar en serie el Medidor y el Muro en los dos modos, y Lupa, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir la Luz rasante (Class 40) en la rama de revisión (commit `8316b7f`) se han vuelto a pasar en serie: Luz rasante en los dos modos (116/116), Medidor 123/123, Muro 54/54, Lupa 58/58, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir Reservas (Class 41) en la rama de revisión (commit `5bc6a5d`) se han vuelto a pasar en serie: Reservas en los dos modos (78/78), Luz rasante 116/116, Muro 54/54, Medidor 123/123, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
-- Siguiente pieza: **Del obrador a la caja** (sección 4.11).
+- Tras unir Del obrador a la caja (Class 42) en la rama de revisión (commit `3ec9e6a`) se han vuelto a pasar en serie: el obrador en los dos modos (50/50), Pedido 50/50, Pizza Slice Orbit, Half Orbit 24/24, Reservas 78/78, Muro 54/54, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
+- Siguiente pieza: **Visita inmersiva** (sección 4.12).
 
 ### 1.1 Hecho
 
@@ -42,6 +43,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #78 | Class 38 · Muro de la carta (la carta entera en un muro que se arrastra por filas y columnas y da la vuelta; al pasar, segunda vista y etiqueta con nombre y precio; el clic abre la ficha y desde ella el Pedido) | prompt street-drop | 53/53 en su rama · 54/54 en revisión (con Pedido), en los dos modos | Borrador |
 | #80 | Class 39 · Medidor (dial semicircular que traduce un atributo del plato —picante por defecto; curación, maduración o graduación desde el Studio— y filtra la carta por intensidad; aguja con muelle, cifra que es la lectura de la aguja, «Sin dato», valores de demostración marcados) | vídeos 093104 MOLTEN y 234831 sprig | 123/123 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 | #82 | Class 41 · Reservas con elección de mesa (plano 2D, lista accesible y vista 3D de las mismas mesas; fecha, hora y comensales; retención con cuenta atrás, confirmación o solicitud; foto «vista desde la mesa»; disponibilidad SIMULADA y contrato de proxy probado con un doble tipo OpenResto) | sección 10 | 78/78 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
+| #83 | Class 42 · Del obrador a la caja (pizzas en arco; tabla cenital con cuatro etapas registradas al mismo círculo —masa, ingredientes, horno, corte—; la pizza cortada cae en su caja; «Añadir al pedido» con el id del plato de la carta; sigue al Half Orbit; 10 fotos DEMO con Nano Banana 2.1; precios ficticios en `presets/OBRADOR-PRUEBA.json`) | sección 8 · referencia PALA | 50/50 en su rama y en revisión (en revisión, en los dos modos) | Borrador, apilada sobre #71 (`feature/pedido`) |
 | #81 | Class 40 · Luz rasante (la foto cenital del plato reiluminada en WebGL con su mapa de normales; la luz sigue al cursor, al dedo, al teclado o al scroll; sombra de contacto, «Foto original»; 12 mapas DEMO con Nano Banana 2.1) | vídeo 234239 SHIO | 116/116 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 
 Cada PR lleva:
@@ -292,11 +294,31 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 **Responsable:** Claude Code. Entra al final de la cola de la sección 4, después de Luz rasante. Empezar por el piloto visual y continuar con la prueba de reservas reales en un entorno aislado. [Especificación y criterios de aceptación](#10-encargo-en-cola-para-claude-code--reservas-con-elecci%C3%B3n-de-mesa)
 
-### 4.11 Experiencia modular «Del obrador a la caja» · **EN COLA**
+### 4.11 Experiencia modular «Del obrador a la caja» — Class 42 · **HECHO (piloto con medios DEMO y precios ficticios)**, PR #83 (rama `feature/obrador`)
+
+> Hecho el 11/12/2026. PR en borrador apilada sobre `feature/pedido` (#71), porque usa la API del Pedido. Detalle en `docs/CLASS-42-OVEN-TO-BOX.md`; vídeos en `tests/video/oven-to-box-*.mp4`.
+> - **Observado** en la referencia: arco de pizzas con color por producto, preparación cenital, horno, corte, caja junto al resumen. **Inferido:** fotos registradas al mismo círculo (contrato `anchor` de Class 30) y la pizza recortada en círculo que se posa en la caja.
+> - **Commit probado:** `467f128` y `d982062` (rama) y `3ec9e6a` (revisión). class42 **50/50 con red** en la rama y **50/50 con red y con recursos locales** en revisión (la rama sale de `feature/pedido`, que no tiene los recursos de #77). En la rama: class32 50/50, class11, class24 24/24, class21, studio-real-preview y project-model PASS. En la revisión, además, class41 78/78 y class38 54/54.
+> - **Medios:** 10 fotos DEMO con **Nano Banana 2.1** (masa, caja vacía y, para Diavola y Margarita, ingredientes, horno, corte y caja), 15 créditos. Procedencia en `assets/oven-to-box/PROVENANCE.json`. Ficha para las fotos propias en el documento de la clase.
+> - **Precios ficticios:** `presets/OBRADOR-PRUEBA.json` (parte de MAREA-ORDER: hereda la reutilización de fotos de LÚMINA en los platos que no son pizza, sin corregir).
+> - **PENDIENTE:** fotos propias del obrador y precios confirmados; sincronización en los dos sentidos con el Half Orbit; ingredientes por capas (Class 27); textos en inglés.
+> **Cómo probarlo en la Preview:**
+> 1. Studio → Proyecto → «Importar JSON» → `presets/OBRADOR-PRUEBA.json`. Baja hasta «Del obrador a la caja», antes de «Visita».
+> 2. Toca la tabla o usa las flechas: masa → ingredientes → horno → corte. La pizza no se mueve entre fotos.
+> 3. «Llevar a la caja» → `+` → «Añadir al pedido» → «Ver el pedido»: «Pizza Diavola (demo)» a 12 € (ficticio).
+> 4. Elige la Margarita en el arco: cambian a la vez foto, ingredientes, color, precio y plato del pedido.
+> 5. Con movimiento reducido se ven todas las etapas a la vez. En LÚMINA, Studio → «Obrador» → Publicar: avisa de que esas pizzas no están en su carta.
 
 **Responsable:** Claude Code. Preparar un piloto con una pizza, inventario de medios y conexión con Pedido en modo de prueba. Completar la revisión comercial con fotos propias y precios confirmados. [Encargo y aceptación](#8-encargo-a-claude-code--del-obrador-a-la-caja)
 
-### 4.12 Experiencia «Visita inmersiva por zonas» · **EN COLA**
+### 4.12 Experiencia «Visita inmersiva por zonas» · **EMPEZADA (solo medios)**
+
+> 11/12/2026: sin módulo ni rama todavía. Generadas 3 escenas DEMO 16:9 a 2k (2752×1536) con **Nano Banana 2.1** (Higgsfield), **6 créditos**, para probar el recorrido mientras llegan las fotos del local. No están en el repositorio; se recuperan por su job:
+> - fachada (puerta entreabierta, olivo, adoquines): job `8a4e6d66-8247-44f4-99a2-bd3af0565271`, semilla 4301, sha256 PNG `ee5f1303…20a7`;
+> - sala (arcos, barra de mármol, comensales): job `c12b38d3-28e6-4134-893e-983f7f5fc25f`, semilla 4302, sha256 `c2624705…2e18`;
+> - terraza (mesa de mármol en primer plano, mar, atardecer): job `94b7fdb6-cf14-44da-bf96-22f59e3e8e26`, semilla 4303, sha256 `e3f33d46…092e`.
+> - Plan: capas 2.5D de la terraza (cielo, terraza y mesa en primer plano separadas por ediciones con fondo croma, unos 8 créditos), transición por la puerta de la fachada al interior y módulo `modules.immersiveVisit` según la sección 9.
+> - **Pregunta a Juanma:** la sección 9 dice «Usar Nano Banana 3»; su instrucción del 10/12 dice usar solo Nano Banana o Nano Banana 2. Se ha usado Nano Banana 2.1.
 
 **Responsable:** Claude Code. Preparar el recorrido, sus controles de Studio y la configuración por restaurante. La validación visual del local depende de disponer de sus fotografías. [Encargo y aceptación](#9-encargo-para-claude-code--visita-inmersiva-al-restaurante)
 
@@ -360,12 +382,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/medidor` | #80 | Class 39 (base: `feature/muro-carta`) |
 | `feature/luz-rasante` | #81 | Class 40 (base: `feature/muro-carta`) |
 | `feature/reservas` | #82 | Class 41 (base: `feature/muro-carta`) |
+| `feature/obrador` | #83 | Class 42 (base: `feature/pedido`) |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.11 Del obrador a la caja. Después va 4.12 Visita inmersiva, según la sección 4.
+**Siguiente pieza:** 4.12 Visita inmersiva, según la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -466,7 +489,7 @@ El contador «sin fixture 0» dice que ninguna foto pedida a cloudfront se qued�
 
 ## 8. Encargo a Claude Code · Del obrador a la caja
 
-**Responsable de implementación:** Claude Code. **Estado:** en cola como 4.11. Primer corte en la Preview conjunta de Motores.
+**Responsable de implementación:** Claude Code. **Estado:** primer corte hecho como 4.11 (PR #83, piloto con medios DEMO y precios ficticios). Falta la revisión comercial con fotos propias y precios confirmados.
 
 ### Referencia y decisión
 
