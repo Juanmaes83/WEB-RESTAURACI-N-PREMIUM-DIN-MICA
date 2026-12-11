@@ -206,10 +206,13 @@
     refs.cover.hidden=true;refs.stage.hidden=false;refs.ui.hidden=false;refs.sec.classList.add('is-open');
     index=Math.max(0,Math.min(tour().length-1,at??Math.max(0,M().indexOf(s,s.start))));
     paintIndex();paintCard();
-    const on=slotOn();await fill(on,scene());
-    preloadNext();onScroll();
+    /* el foco se mueve en cuanto aparece la interfaz, no cuando termina de cargar la foto:
+       con red lenta el teclado no se queda en un botón que ya no existe («Explorar») */
     if(s.mode==='free')($('.ivs-zone[aria-current]',refs.index)||refs.stage).focus({preventScroll:true});
     else refs.stage.focus({preventScroll:true});
+    const on=slotOn();await fill(on,scene());
+    if(!mounted||!open)return;
+    preloadNext();onScroll();
     say(`${scene().name}. ${index+1} ${s.labels.of} ${tour().length}`);
   }
   function exit(){
