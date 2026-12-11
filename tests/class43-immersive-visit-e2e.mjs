@@ -585,7 +585,9 @@ const metrics={};
   await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await sleep(300);
   s=await st(page);
   const off0=!s.holed.length&&!s.openings.length&&!s.holes.length;
-  await page.locator('#immersive-visit .ivs-cta').click();await sleep(260);
+  await page.locator('#immersive-visit .ivs-cta').click();
+  /* igual que arriba: la muestra se toma cuando el cruce ha empezado, no a los 260 ms fijos */
+  await page.waitForFunction(()=>!!document.querySelector('#immersive-visit .ivs-scene.is-incoming'),null,{timeout:8000}).catch(()=>{});await sleep(120);
   const mid=await page.evaluate(()=>{const inc=document.querySelector('#immersive-visit .ivs-scene.is-incoming');
     return {incoming:inc?.dataset.scene||'',clip:inc?getComputedStyle(inc).clipPath:'',via:document.querySelector('#immersive-visit').dataset.ivsVia,origin:document.querySelector('#immersive-visit .ivs-scene.is-on')?.style.transformOrigin||''}});
   await settled(page);s=await st(page);
