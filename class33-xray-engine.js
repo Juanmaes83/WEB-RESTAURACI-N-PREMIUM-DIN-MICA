@@ -22,7 +22,7 @@
   const KEY='modules.xray';
 
   let section=null,settings=null,signature='',mounted=false,refs={},active=0,full=false,raf=0,io=null;
-  let cur={x:0,y:0,r:0},target={x:0,y:0,r:0},box={w:1,h:1},passToken=0,chain=Promise.resolve(),srcs={outer:'',inner:''};
+  let cur={x:0,y:0,r:0},target={x:0,y:0,r:0},box={w:1,h:1},passToken=0,painted='',chain=Promise.resolve(),srcs={outer:'',inner:''};
 
   const dishes=()=>{
     const list=cfg()?.get?.('dishes')??window.RestaurantDefaults?.dishes??[];
@@ -137,6 +137,7 @@
     refs.dish.hidden=!(it.dishId&&window.RestaurantProductDetail?.open);refs.dish.textContent=s.labels.dish;
     if(announce)refs.live.textContent=it.label||'';
     reveal(false,{quiet:true});
+    return true;
   }
 
   /* ------------------------------------------------------------------ lente */
@@ -202,14 +203,17 @@
       const next=settingsNow();
       if(!M().ready(next)){settings=next;if(mounted||$('#xray'))unmount();return}
       const sig=JSON.stringify([next,brandSlug(),reduced.matches,coarse.matches]);
-      if(mounted&&sig===signature)return;
+      /* sólo se salta si esta configuración ya está pintada: si una pasada anterior se
+         canceló a mitad (otra configuración llegó mientras se decodificaban las fotos), hay que repetirla */
+      if(mounted&&sig===signature&&painted===sig)return;
       const keep=mounted?settings.items[active]?.id:null;
       settings=next;signature=sig;
       if(!mounted)build();
       paintTexts();measure();
       const k=keep?Math.max(0,settings.items.findIndex(it=>it.id===keep)):0;
-      await select(k,{announce:false});
-    }).catch(err=>{console.error('[xray]',err);signature=''});
+      painted='';
+      if(await select(k,{announce:false})&&token===passToken)painted=sig;
+    }).catch(err=>{console.error('[xray]',err);signature='';painted=''});
     return chain;
   }
   let debounce=0;const soon=()=>{clearTimeout(debounce);debounce=setTimeout(refresh,60)};
