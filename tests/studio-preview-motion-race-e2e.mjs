@@ -25,7 +25,7 @@ const SLOW=1800;                               // respuesta lenta del almacén, 
 const ENGINES=['depth-carousel','anchor-scenes','editorial-flow','orbital-food','pizza-slice-orbit'];
 const {server,url:BASE}=await startServer(0);
 const browser=await chromium.launch();
-let pass=0,fail=0;const failures=[];
+let pass=0,fail=0,raced=0;const failures=[];
 const check=(ok,label,detail='')=>{if(ok){pass++;console.log('PASS',label)}else{fail++;failures.push(label);console.log('FAIL',label,detail)}};
 
 async function openPreview(){
@@ -64,8 +64,12 @@ try{
     const {page,frame,errors}=await openPreview();
     await page.evaluate(m=>{window.RestaurantStudioConfig.set('motion.orbitalStyle',m);return window.RestaurantStudioConfig.flush()},engine);
     await frame.waitForFunction(m=>document.documentElement.dataset.orbitalMotion===m,engine,{timeout:30000});
-    /* el motor ya ha empezado a leer el guardado (que dice M) y aún no tiene respuesta */
-    await frame.waitForFunction(()=>window.__restoreReads>0,null,{timeout:30000});
+    /* el motor ya ha empezado a leer el guardado (que dice M) y aún no tiene respuesta.
+       Un motor que ya consulta la configuración en vivo antes que el almacén (Depth Carousel
+       tras 813408c) no llega a leerlo: no hay lectura obsoleta que esperar y la carrera no
+       existe para él; se sigue comprobando que Half Orbit queda montado. */
+    const read=await frame.waitForFunction(()=>window.__restoreReads>0,null,{timeout:6000}).then(()=>true,()=>false);
+    if(read)raced++;else console.log(`INFO ${engine} · no lee el guardado al restaurar (usa la configuración en vivo)`);
     await page.evaluate(()=>window.RestaurantStudioConfig.set('motion.orbitalStyle','half-orbit'));
     await frame.waitForFunction(()=>window.RestaurantHalfOrbit?.state?.().ready===true,null,{timeout:30000}).catch(()=>{});
     /* el motor que se cargó tarde termina de esperar al almacén */
@@ -76,6 +80,9 @@ try{
     check(errors.length===0,`${engine} → half-orbit · sin errores de JS`,errors.join(' | '));
     await page.close();
   }
+
+  /* la prueba sólo vale si al menos un motor ha llegado a la lectura obsoleta */
+  check(raced>=1,`la carrera se ha provocado en ${raced} de ${ENGINES.length} motores`);
 
   /* lo que el arreglo NO debe romper: un proyecto guardado en un motor que se carga tarde
      se sigue restaurando cuando nadie elige otra cosa mientras tanto (web pública) */
