@@ -110,7 +110,9 @@
         inp('Destino del botón (#id o https://…)','cta.href',x.cta.href||r.cta?.href||''),
         inp('Enlace secundario · texto','link.label',r.link?.label||''),
         inp('Enlace secundario · destino','link.href',r.link?.href||''));
-      const photo=mediaControl('Foto original',M().media(r.photo),ref=>editScene(i,y=>({...y,photo:ref})),`${x.id}:photo`);
+      /* una foto propia nueva deja de casar con el paquete de capas (hecho sobre la anterior): la zona pasa a foto fija */
+      const photo=mediaControl('Foto original',M().media(r.photo),ref=>editScene(i,y=>({...y,photo:ref,...(Array.isArray(y.layers)&&y.layers.length?{useLayers:false}:{})})),`${x.id}:photo`);
+      if(Array.isArray(r.layers)&&r.layers.length)photo.append(el('p','studio-help','Si subes otra foto, la zona pasa a foto fija: las capas se hicieron sobre la foto anterior. Puedes volver a activarlas en «Avanzado».'));
       /* avanzado: capas y portal */
       const adv=el('details','ivss-adv');adv.open=advIds.has(x.id);adv.append(el('summary','','Avanzado · capas y portal'));
       const use=el('label','ivss-check');const uc=el('input');uc.type='checkbox';uc.checked=r.useLayers!==false;uc.dataset.ivssSceneField=`${i}:useLayers`;
@@ -153,7 +155,8 @@
       if(document.activeElement===c)return;
       const v=get(c.dataset.ivssPath);
       const fallback={[`${KEY}.enabled`]:n.enabled,[`${KEY}.eyebrow`]:n.eyebrow,[`${KEY}.title`]:n.title,[`${KEY}.lead`]:n.lead,
-        [`${KEY}.mode`]:n.mode,[`${KEY}.start`]:n.start,[`${KEY}.intensity`]:n.intensity,[`${KEY}.demoMedia`]:n.demoMedia}[c.dataset.ivssPath];
+        [`${KEY}.mode`]:n.mode,[`${KEY}.start`]:n.start,[`${KEY}.intensity`]:n.intensity,[`${KEY}.demoMedia`]:n.demoMedia,
+        [`${KEY}.drift`]:n.drift,[`${KEY}.depthOfField`]:n.depthOfField}[c.dataset.ivssPath];
       if(c.type==='checkbox')c.checked=v===undefined?!!fallback:!!v;else c.value=v??fallback??'';
     });
     const start=panel.querySelector(`[data-ivss-path="${KEY}.start"]`);
@@ -179,6 +182,8 @@
       field('Recorrido',{value:s.mode,path:`${P}.mode`,options:[['guided','Guiado: empieza por la zona inicial'],['free','Libre: abre el índice de zonas']]}),
       field('Zona inicial',{value:s.start,path:`${P}.start`,options:[]}),
       field('Fuerza del movimiento (0–1)',{type:'range',value:s.intensity,path:`${P}.intensity`,parse:v=>Number(v),attrs:{min:0,max:1,step:.05}}),
+      field('Cámara viva: sin puntero (móvil) la escena deriva despacio',{type:'checkbox',value:s.drift,path:`${P}.drift`}),
+      field('Profundidad de campo: los planos lejanos, algo desenfocados',{type:'checkbox',value:s.depthOfField,path:`${P}.depthOfField`}),
       field('Avisar «Imágenes de demostración»',{type:'checkbox',value:s.demoMedia,path:`${P}.demoMedia`}));
     const scenes=el('div','ivss-list');scenes.dataset.ivssScenes='1';
     const note=el('p','studio-help');note.dataset.ivssStatus='1';note.setAttribute('aria-live','polite');

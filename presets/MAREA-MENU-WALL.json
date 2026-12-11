@@ -530,6 +530,29 @@
             "photo": {
               "src": "assets/immersive-visit/marea-barra.webp"
             },
+            "layers": [
+              {
+                "role": "fondo",
+                "media": {
+                  "src": "assets/immersive-visit/marea-barra-fondo.webp"
+                },
+                "depth": 0
+              },
+              {
+                "role": "medio",
+                "media": {
+                  "src": "assets/immersive-visit/marea-barra-medio.webp"
+                },
+                "depth": 0.45
+              },
+              {
+                "role": "primer",
+                "media": {
+                  "src": "assets/immersive-visit/marea-barra-primer.webp"
+                },
+                "depth": 1
+              }
+            ],
             "focus": {
               "x": 0.42,
               "y": 0.55
@@ -558,9 +581,38 @@
             "photo": {
               "src": "assets/immersive-visit/marea-cocina.webp"
             },
+            "layers": [
+              {
+                "role": "fondo",
+                "media": {
+                  "src": "assets/immersive-visit/marea-cocina-fondo.webp"
+                },
+                "depth": 0
+              },
+              {
+                "role": "medio",
+                "media": {
+                  "src": "assets/immersive-visit/marea-cocina-medio.webp"
+                },
+                "depth": 0.5
+              },
+              {
+                "role": "primer",
+                "media": {
+                  "src": "assets/immersive-visit/marea-cocina-primer.webp"
+                },
+                "depth": 1
+              }
+            ],
             "focus": {
               "x": 0.55,
               "y": 0.6
+            },
+            "portal": {
+              "x": 0.9,
+              "y": 0.32,
+              "w": 0.12,
+              "h": 0.24
             },
             "cta": {
               "action": "next"
@@ -575,6 +627,29 @@
             "photo": {
               "src": "assets/immersive-visit/marea-terraza.webp"
             },
+            "layers": [
+              {
+                "role": "fondo",
+                "media": {
+                  "src": "assets/immersive-visit/marea-terraza-fondo.webp"
+                },
+                "depth": 0
+              },
+              {
+                "role": "medio",
+                "media": {
+                  "src": "assets/immersive-visit/marea-terraza-medio.webp"
+                },
+                "depth": 0.4
+              },
+              {
+                "role": "primer",
+                "media": {
+                  "src": "assets/immersive-visit/marea-terraza-primer.webp"
+                },
+                "depth": 1
+              }
+            ],
             "focus": {
               "x": 0.6,
               "y": 0.6

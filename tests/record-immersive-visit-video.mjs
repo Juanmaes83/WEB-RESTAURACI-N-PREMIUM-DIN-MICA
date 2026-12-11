@@ -7,6 +7,9 @@
      · «Siguiente: La terraza»; en escritorio, el puntero recorre la terraza en capas
        (la mesa se mueve más que el muro, y éste más que el mar);
      · «Reservar en la terraza» abre la reserva.
+   Corte M: todas las escenas van en capas (Nano Banana 3); en la sala, sin tocar el ratón, la
+   cámara deriva sola y, al desplazar la página, avanza (los planos cercanos crecen más); de la
+   sala a la terraza se pasa por el arco (portal en dos tiempos, con velo).
 
    Uso:    node tests/record-immersive-visit-video.mjs
    Salida: tests/video/immersive-visit-desktop.mp4 · immersive-visit-mobile.mp4
@@ -50,6 +53,11 @@ async function record(name,viewport,isMobile){
   await sweep(.3,.7);await pause(500);
   await press('#immersive-visit .ivs-cta');            // «Entrar»: por la puerta
   await idle();await pause(1600);
+  /* corte M: cámara viva (deriva sin puntero) y avance de cámara con el desplazamiento */
+  if(!isMobile)await page.mouse.move(4,4).catch(()=>{});
+  await pause(3200);
+  await page.evaluate(()=>scrollBy({top:-260,behavior:'smooth'}));await pause(900);
+  await page.evaluate(()=>scrollBy({top:260,behavior:'smooth'}));await pause(1100);
   if(isMobile){await page.evaluate(()=>{const b=document.querySelector('#immersive-visit .ivs-cta').getBoundingClientRect();scrollBy({top:b.top-innerHeight*.6,behavior:'smooth'})});await pause(700)}
   await press('#immersive-visit .ivs-cta');            // «Siguiente: La terraza»
   await idle();await pause(1000);

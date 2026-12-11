@@ -7,6 +7,11 @@
    su punto de interés. Una escena puede declarar un PORTAL (la puerta de la fachada): el
    paso a la siguiente entra por ese hueco.
 
+   PERCEPTIBLE (corte M): el avance de la escena es un DOLLY real (los planos cercanos crecen
+   y se apartan más que los lejanos, así se ve la profundidad), el puntero mueve más los planos
+   cercanos, sin puntero (móvil, tableta) una DERIVA lenta hace lo mismo, y el fondo se
+   desenfoca un poco (profundidad de campo) y más al avanzar. Con movimiento reducido, nada.
+
    Datos: Project State `modules.immersiveVisit` (v5). IDs de escena estables; medios con
    `ref` (Media Library) o `src`. Las zonas sin contenido se omiten del recorrido.
    Este archivo no toca el DOM ni la red. */
@@ -46,6 +51,8 @@
     mode:'guided',              // guided: empieza en la primera; free: abre el índice
     start:'',
     intensity:.6,               // fuerza del movimiento (0–1)
+    drift:true,                 // deriva lenta sin puntero (móvil): enseña la profundidad
+    depthOfField:true,          // desenfoque del fondo en las escenas en capas
     scenes:[],
     demoMedia:false
   });
@@ -90,6 +97,7 @@
       mode:r.mode==='free'?'free':'guided',
       start:tour.some(x=>x.id===slug(r.start))?slug(r.start):(tour[0]?.id||''),
       intensity:clamp(num(r.intensity,D.intensity),0,1),
+      drift:r.drift!==false,depthOfField:r.depthOfField!==false,
       scenes,demoMedia:r.demoMedia===true
     };
   }
@@ -101,18 +109,36 @@
   const step=(i,d,n)=>clamp(i+d,0,Math.max(0,n-1));
   const intensityOf=(s,x)=>x?.intensity??s?.intensity??DEFAULTS.intensity;
 
-  /* Movimiento de un plano. p = puntero (-1…1, -1…1); d = avance de la escena (0…1);
-     depth 0 lejos … 1 cerca. Los planos cercanos se desplazan más; el conjunto avanza
-     hacia el punto de interés. Devuelve px (traslación) y escala, sin unidades de DOM. */
-  function layerMotion({depth=0,px=0,py=0,dolly=0,intensity=.6,focus={x:.5,y:.5}}){
-    const k=clamp(intensity,0,1);
-    const shift=(6+depth*26)*k;                 // px de desplazamiento máximo por puntero
-    const scale=1.06+depth*.05*k+dolly*.08*k;   // sobreescala: nunca enseña bordes
+  /* Movimiento de un plano. p = puntero o deriva (-1…1, -1…1); dolly = avance de la escena
+     (0…1); depth 0 lejos … 1 cerca. Como en un dolly de cámara, al avanzar los planos
+     cercanos crecen y se desplazan hacia fuera más que los lejanos (paralaje de avance); el
+     puntero desplaza más los cercanos (paralaje lateral). La sobreescala cubre el mayor
+     desplazamiento, así que nunca se ven bordes. Devuelve px (traslación) y escala. */
+  const SHIFT_FAR=10,SHIFT_NEAR=46;              // px por puntero a intensidad 1
+  function layerMotion({depth=0,px=0,py=0,dolly=0,intensity=.6,focus={x:.5,y:.5},width=1280}){
+    const k=clamp(intensity,0,1),d=clamp(depth,0,1),t=clamp(dolly,0,1);
+    const shift=(SHIFT_FAR+d*(SHIFT_NEAR-SHIFT_FAR))*k;
+    const grow=t*(.05+d*.17)*k;                  // dolly: cerca crece hasta ×1,17 más que lejos
+    const cover=2*shift/Math.max(320,width);     // sobreescala para que el paralaje no destape
+    const scale=1.04+cover+d*.03*k+grow;
+    /* el avance va hacia el punto de interés; los planos cercanos se apartan más */
+    const pull=t*k*(18+d*60);
     return {
-      x:+(-px*shift+(.5-focus.x)*dolly*40*k).toFixed(2),
-      y:+(-py*shift*.6+(.5-focus.y)*dolly*24*k).toFixed(2),
+      x:+(-px*shift+(.5-focus.x)*pull).toFixed(2),
+      y:+(-py*shift*.6+(.5-focus.y)*pull*.6).toFixed(2),
       scale:+scale.toFixed(4)
     };
+  }
+  /* Deriva lenta sin puntero: una curva de Lissajous suave (−1…1) a partir del tiempo en ms */
+  function drift(ms){
+    const a=ms/1000;
+    return {x:+(Math.sin(a*.42)*.8).toFixed(4),y:+(Math.sin(a*.31+1.3)*.55).toFixed(4)};
+  }
+  /* Profundidad de campo: los planos lejanos se desenfocan (px), más al avanzar */
+  function blurOf({depth=0,dolly=0,intensity=.6}){
+    const far=1-clamp(depth,0,1);
+    if(far<.35)return 0;
+    return +((far-.35)/.65*(1.1+clamp(dolly,0,1)*1.6)*(.5+clamp(intensity,0,1)*.5)).toFixed(2);
   }
   /* El portal en el marco, en %: centro y tamaño, para la máscara de paso (clip-path) */
   function portalClip(p){
@@ -121,9 +147,38 @@
     const f=v=>+clamp(v,0,100).toFixed(3);
     return `inset(${f(t)}% ${f(r)}% ${f(b)}% ${f(l)}%)`;
   }
+  /* Del hueco en la FOTO (fracciones de la imagen) al hueco en el MARCO: la foto se pinta con
+     object-fit: cover y object-position en el punto de interés, así que en un marco más
+     estrecho (móvil, 4:5) se recorta por los lados. Sin esto el portal caería fuera de la puerta. */
+  function toFrame(p,{imageRatio=16/9,frameRatio=16/9,focus={x:.5,y:.5}}={}){
+    if(!p)return null;
+    let sx=1,sy=1;                                  // tamaño de la foto pintada / marco
+    if(frameRatio<imageRatio)sx=imageRatio/frameRatio;else sy=frameRatio/imageRatio;
+    const ox=(1-sx)*clamp(focus.x,0,1),oy=(1-sy)*clamp(focus.y,0,1);
+    const r=v=>+v.toFixed(4);
+    return {x:r(ox+p.x*sx),y:r(oy+p.y*sy),w:r(p.w*sx),h:r(p.h*sy)};
+  }
+  /* Si el hueco cae fuera del marco (la puerta del fondo de MAREA en un móvil 4:5), el
+     encuadre que lo trae al centro: el punto de interés a usar antes de cruzar. */
+  function portalFocus(p,{imageRatio=16/9,frameRatio=16/9,focus={x:.5,y:.5}}={}){
+    const f=toFrame(p,{imageRatio,frameRatio,focus});
+    if(!f||(f.x>=.12&&f.x<=.88&&f.y>=.12&&f.y<=.88))return null;
+    let sx=1,sy=1;if(frameRatio<imageRatio)sx=imageRatio/frameRatio;else sy=frameRatio/imageRatio;
+    const fx=sx>1?clamp((.5-p.x*sx)/(1-sx),0,1):focus.x,fy=sy>1?clamp((.5-p.y*sy)/(1-sy),0,1):focus.y;
+    return {x:+fx.toFixed(4),y:+fy.toFixed(4)};
+  }
+  /* Paso por el portal, en dos tiempos: ACERCARSE (la escena crece hacia el hueco, el
+     resto se oscurece) y CRUZAR (la escena siguiente se abre desde el hueco y enfoca).
+     Devuelve la escala de llegada al hueco y el reparto de la duración. */
+  function portalPlan(p,{duration=1500}={}){
+    if(!p)return null;
+    const fill=1/Math.max(p.h,p.w*16/9,.2);         // escala a la que el hueco llena el marco
+    return {approach:+Math.min(1.9,1+(fill-1)*.35).toFixed(3),through:+Math.min(8,fill).toFixed(3),
+      split:.4,duration};
+  }
   /* Qué medios hacen falta para pintar una escena: capas si el paquete manda, foto si no */
   const mediaFor=x=>x?.layered?x.layers.map(l=>l.media):x?.photo?[x.photo]:[];
 
   return Object.freeze({DEFAULTS,ZONES,ZONE_LABELS,LAYER_ROLES,ACTIONS,MAX_SCENES,MAX_LAYERS,
-    clamp,slug,media,safeHref,normalize,usable,tour,ready,indexOf,step,intensityOf,layerMotion,portalClip,mediaFor});
+    clamp,slug,media,safeHref,normalize,usable,tour,ready,indexOf,step,intensityOf,layerMotion,drift,blurOf,portalClip,portalPlan,toFrame,portalFocus,mediaFor});
 });

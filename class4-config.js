@@ -1026,10 +1026,11 @@ window.RestaurantDefaults.modules.ovenToBox={
   ]
 };
 
-/* CLASS 43 — Visita inmersiva por zonas. Apagada por defecto. Escenas DEMO (Nano Banana 2.1,
-   ver assets/immersive-visit/PROVENANCE.json): fachada con portal en la puerta → sala →
-   terraza en capas registradas. La cocina está contemplada sin medios: se omite hasta que
-   tenga foto. */
+/* CLASS 43 — Visita inmersiva por zonas. Apagada por defecto. Escenas DEMO (fotos con Nano
+   Banana 2.1; paquetes de capas con Nano Banana 3, ver assets/immersive-visit/PROVENANCE.json):
+   fachada con portal en la puerta → sala con portal en el arco → terraza, las tres en capas
+   registradas a su foto. La buganvilla del primer plano de la fachada es un elemento añadido.
+   La cocina está contemplada sin medios: se omite hasta que tenga foto. */
 window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
 window.RestaurantDefaults.modules.immersiveVisit={
   enabled:false,
@@ -1044,11 +1045,22 @@ window.RestaurantDefaults.modules.immersiveVisit={
     {id:'fachada',zone:'fachada',name:'La llegada',kicker:'Fachada',
       text:'La puerta abierta sobre la calle empedrada, con el olivo junto a la entrada.',
       photo:{src:'assets/immersive-visit/fachada.webp'},focus:{x:0.5,y:0.55},
+      layers:[
+        {role:'fondo',media:{src:'assets/immersive-visit/fachada-fondo.webp'},depth:0},
+        {role:'medio',media:{src:'assets/immersive-visit/fachada-medio.webp'},depth:0.35},
+        {role:'primer',media:{src:'assets/immersive-visit/fachada-primer.webp'},depth:1}
+      ],
       portal:{x:0.5,y:0.538,w:0.135,h:0.51},
       cta:{action:'next',label:'Entrar'},link:{label:'Cómo llegar',href:'#visit'}},
     {id:'sala',zone:'sala',name:'La sala',kicker:'Sala y barra',
       text:'Arcos de piedra, la barra de mármol y, al fondo, la luz de la terraza.',
       photo:{src:'assets/immersive-visit/sala.webp'},focus:{x:0.5,y:0.45},
+      layers:[
+        {role:'fondo',media:{src:'assets/immersive-visit/sala-fondo.webp'},depth:0},
+        {role:'medio',media:{src:'assets/immersive-visit/sala-medio.webp'},depth:0.45},
+        {role:'primer',media:{src:'assets/immersive-visit/sala-primer.webp'},depth:1}
+      ],
+      portal:{x:0.51,y:0.375,w:0.2,h:0.43},
       cta:{action:'next'}},
     {id:'cocina',zone:'cocina',name:'La cocina',kicker:'Cocina',
       text:'El pase y el fuego, cuando el restaurante tenga sus fotos.',cta:{action:'next'}},
@@ -1056,9 +1068,9 @@ window.RestaurantDefaults.modules.immersiveVisit={
       text:'Mesas sobre el mar al caer la tarde.',
       photo:{src:'assets/immersive-visit/terraza.webp'},focus:{x:0.62,y:0.55},
       layers:[
-        {role:'fondo',media:{src:'assets/immersive-visit/terraza-fondo.webp'},depth:0},
-        {role:'medio',media:{src:'assets/immersive-visit/terraza-medio.webp'},depth:0.45},
-        {role:'primer',media:{src:'assets/immersive-visit/terraza-mesa.webp'},depth:1}
+        {role:'fondo',media:{src:'assets/immersive-visit/terraza-nb3-fondo.webp'},depth:0},
+        {role:'medio',media:{src:'assets/immersive-visit/terraza-nb3-medio.webp'},depth:0.45},
+        {role:'primer',media:{src:'assets/immersive-visit/terraza-nb3-primer.webp'},depth:1}
       ],
       cta:{action:'reserve',label:'Reservar en la terraza'}}
   ]

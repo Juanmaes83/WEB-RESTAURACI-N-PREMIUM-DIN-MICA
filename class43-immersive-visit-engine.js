@@ -10,6 +10,12 @@
        se acerca a ese hueco y la siguiente aparece a través de él;
      · índice de zonas, anterior/siguiente, salir y «Reservar» siempre a mano (usa el
        mismo `.reserve-open` de la web: el diálogo de reserva o el módulo Reservas).
+   PERCEPTIBLE (corte M): el desplazamiento de la página hace un DOLLY (los planos cercanos
+   crecen más que los lejanos), sin puntero una DERIVA lenta enseña la profundidad (móvil),
+   el fondo se desenfoca (profundidad de campo) y el PORTAL se cruza en dos tiempos: la escena
+   se acerca al hueco mientras el resto se oscurece y la siguiente se abre desde él y enfoca.
+   El movimiento corre en un bucle rAF sólo con la visita abierta, a la vista y la pestaña
+   activa; los valores se suavizan en JS (sin transiciones CSS que lo retrasen).
    Teclado: flechas, Inicio/Fin, Escape sale. Movimiento reducido: sin movimiento ni
    transiciones. Una capa que no carga deja la escena en su foto original.
    Apagado: sin DOM ni escuchas, y el cargador no descarga este archivo. Las fotos se piden
@@ -26,6 +32,9 @@
 
   let s=null,signature='',mounted=false,refs={},passToken=0,chain=Promise.resolve();
   let open=false,index=0,near=false,io=null,anim=[],busy=false,raf=0,ptr={x:0,y:0},dolly=0,from='';
+  /* movimiento suavizado: lo que se pinta (cur) persigue al objetivo (puntero o deriva, dolly) */
+  let cur={x:0,y:0,d:0},ptrAt=-1e9,inView=false,stageIO=null,looping=false,t0=0;
+  const POINTER_HOLD=2200;         // ms que manda el puntero tras moverse; luego vuelve la deriva
   const urls=new Map();          // clave de medio → url resuelta
   const failed=new Set();        // escenas cuyas capas no cargaron (quedan en su foto)
 
@@ -76,8 +85,13 @@
     if(anchor?.parentNode)anchor.parentNode.insertBefore(sec,anchor);else ($('main')||document.body).append(sec);
     sec.addEventListener('click',onClick);
     sec.addEventListener('keydown',onKey);
+    refs.stage.insertAdjacentHTML('beforeend','<div class="ivs-veil" aria-hidden="true"></div>');
+    refs.veil=$('.ivs-veil',refs.stage);
     refs.stage.addEventListener('pointermove',onPointer);
-    refs.stage.addEventListener('pointerleave',()=>{ptr={x:0,y:0};tick()});
+    refs.stage.addEventListener('pointerleave',()=>{if(reduced())return;ptr={x:0,y:0};ptrAt=performance.now()-POINTER_HOLD+600;tick()});
+    stageIO=new IntersectionObserver(es=>{inView=es.some(e=>e.isIntersecting);tick()},{threshold:0});
+    stageIO.observe(refs.stage);
+    document.addEventListener('visibilitychange',tick);
     addEventListener('scroll',onScroll,{passive:true});
     addEventListener('resize',onScroll);
     reducedQ.addEventListener?.('change',onReduced);
@@ -87,7 +101,8 @@
   }
   function unmount(){
     if(!mounted)return;
-    stopAnims();cancelAnimationFrame(raf);io?.disconnect();io=null;
+    stopAnims();cancelAnimationFrame(raf);looping=false;io?.disconnect();io=null;stageIO?.disconnect();stageIO=null;
+    document.removeEventListener('visibilitychange',tick);
     removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);
     reducedQ.removeEventListener?.('change',onReduced);
     refs.sec?.remove();refs={};mounted=false;near=false;open=false;signature='';urls.clear();failed.clear();
@@ -171,29 +186,59 @@
   }
 
   /* ------------------------------------------------------------------ movimiento */
-  function tick(){
-    cancelAnimationFrame(raf);
-    raf=requestAnimationFrame(()=>{
-      if(!mounted||!open)return;
-      const on=slotOn(),x=tour().find(t=>t.id===on?.dataset.scene);if(!x)return;
-      const still=reduced();
-      $$('.ivs-layer',on).forEach(img=>{
-        const m=M().layerMotion({depth:Number(img.dataset.depth)||0,px:still?0:ptr.x,py:still?0:ptr.y,dolly:still?0:dolly,
-          intensity:M().intensityOf(s,x),focus:x.focus});
-        img.style.transform=`translate3d(${m.x}px,${m.y}px,0) scale(${m.scale})`;
-      });
+  /* objetivo del movimiento: el puntero si se movió hace poco; si no, la deriva (si está activa) */
+  const pointerLed=now=>now-ptrAt<POINTER_HOLD;
+  function target(now){
+    if(reduced())return {x:0,y:0,d:0};
+    const led=pointerLed(now);
+    const p=led?ptr:(s.drift?M().drift(now-t0):{x:0,y:0});
+    return {x:p.x,y:p.y,d:dolly};
+  }
+  /* pinta un fotograma; devuelve true si aún se mueve (para seguir el bucle) */
+  function paint(now){
+    const on=slotOn(),x=tour().find(t=>t.id===on?.dataset.scene);if(!x)return false;
+    const g=target(now),still=reduced();
+    const a=still?1:.12;                            // suavizado por fotograma
+    cur={x:cur.x+(g.x-cur.x)*a,y:cur.y+(g.y-cur.y)*a,d:cur.d+(g.d-cur.d)*a};
+    const k=M().intensityOf(s,x),w=refs.stage.clientWidth||1280,focus=x.focus;
+    const dof=s.depthOfField&&on.dataset.mode==='layers'&&!still;
+    $$('.ivs-layer',on).forEach(img=>{
+      const depth=Number(img.dataset.depth)||0;
+      const m=M().layerMotion({depth,px:cur.x,py:cur.y,dolly:cur.d,intensity:k,focus,width:w});
+      img.style.transform=`translate3d(${m.x}px,${m.y}px,0) scale(${m.scale})`;
+      const b=dof?M().blurOf({depth,dolly:cur.d,intensity:k}):0;
+      const f=b>.05?`blur(${b.toFixed(1)}px)`:'';
+      if(img.dataset.blur!==f){img.dataset.blur=f;img.style.filter=f}
     });
+    const moving=Math.abs(g.x-cur.x)+Math.abs(g.y-cur.y)+Math.abs(g.d-cur.d)>.0015;
+    return !still&&(moving||(!pointerLed(now)&&s.drift)||pointerLed(now));
+  }
+  /* bucle sólo con la visita abierta, la escena a la vista y la pestaña activa */
+  function tick(){
+    if(!mounted||!open)return;
+    if(looping)return;
+    looping=true;
+    const step=now=>{
+      if(!mounted||!open){looping=false;return}
+      const more=paint(now);
+      if(more&&inView&&!document.hidden){raf=requestAnimationFrame(step)}else looping=false;
+    };
+    raf=requestAnimationFrame(step);
   }
   function onPointer(e){
     if(reduced())return;
     const r=refs.stage.getBoundingClientRect();
     ptr={x:Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1)),y:Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height)*2-1))};
+    ptrAt=performance.now();
     tick();
   }
+  /* dolly guiado por el desplazamiento: 0 cuando la escena asoma por abajo, 1 cuando su borde
+     inferior llega arriba; suavizado (smoothstep) para que el avance se note en el centro */
   function onScroll(){
     if(!open||!refs.stage)return;
     const r=refs.stage.getBoundingClientRect(),vh=innerHeight||1;
-    dolly=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+    const t=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+    dolly=t*t*(3-2*t);
     tick();
   }
   function onReduced(){if(!mounted)return;refs.sec.classList.toggle('is-reduced',reduced());if(reduced())stopAnims();tick()}
@@ -202,7 +247,7 @@
   /* ------------------------------------------------------------------ recorrido */
   async function enter(at){
     if(!mounted)return;
-    open=true;from=from||'explore';
+    open=true;from=from||'explore';t0=performance.now();
     refs.cover.hidden=true;refs.stage.hidden=false;refs.ui.hidden=false;refs.sec.classList.add('is-open');
     index=Math.max(0,Math.min(tour().length-1,at??Math.max(0,M().indexOf(s,s.start))));
     paintIndex();paintCard();
@@ -238,27 +283,54 @@
     if(!open){busy=false;refs.sec.classList.remove('is-moving');off.replaceChildren();return}   // salió mientras cargaba
     const portal=forward&&i===tour().indexOf(prevScene)+1&&prevScene.portal;
     refs.sec.dataset.ivsVia=via||(portal?'portal':'fade');
+    cur={x:0,y:0,d:cur.d};ptr={x:0,y:0};       // la escena nueva arranca centrada
     if(reduced()){
       on.classList.remove('is-on');on.setAttribute('aria-hidden','true');off.classList.add('is-on');off.removeAttribute('aria-hidden');
       busy=false;refs.sec.classList.remove('is-moving');
     }else{
       off.classList.add('is-incoming');
       if(portal){
-        const p=prevScene.portal;
+        /* dos tiempos: ACERCARSE al hueco (el resto se oscurece; por el hueco ya se ve la zona
+           siguiente) y CRUZAR (la siguiente se abre desde el hueco agrandado y enfoca) */
+        /* el hueco, del encuadre de la foto al del marco (en móvil la foto se recorta) */
+        const ref=$('.ivs-layer',on),sr=refs.stage.getBoundingClientRect();
+        const geo={imageRatio:ref?.naturalWidth?ref.naturalWidth/ref.naturalHeight:16/9,frameRatio:sr.width/Math.max(1,sr.height),focus:prevScene.focus};
+        /* el hueco fuera del marco (móvil): primero la cámara se desliza hasta la puerta */
+        const pan=M().portalFocus(prevScene.portal,geo);
+        if(pan){
+          const to=`${(pan.x*100).toFixed(1)}% ${(pan.y*100).toFixed(1)}%`;
+          anim=$$('.ivs-layer',on).map(i=>i.animate([{objectPosition:getComputedStyle(i).objectPosition},{objectPosition:to}],{duration:520,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}));
+          await Promise.all(anim.map(a=>a.finished.catch(()=>{})));
+          geo.focus=pan;refs.sec.dataset.ivsPan=to;
+        }else delete refs.sec.dataset.ivsPan;
+        const p=M().toFrame(prevScene.portal,geo);
+        const P=M().portalPlan(p),sp=P.split,ease='cubic-bezier(.55,0,.25,1)';
+        refs.sec.dataset.ivsPortal=JSON.stringify(p);
+        const grown=M().portalClip({...p,w:p.w*P.approach,h:p.h*P.approach});
         on.style.transformOrigin=`${p.x*100}% ${p.y*100}%`;
+        off.style.transformOrigin=`${p.x*100}% ${p.y*100}%`;
+        refs.veil.style.setProperty('--ivs-px',`${p.x*100}%`);refs.veil.style.setProperty('--ivs-py',`${p.y*100}%`);
+        refs.veil.style.setProperty('--ivs-pw',`${p.w*100}%`);refs.veil.style.setProperty('--ivs-ph',`${p.h*100}%`);
         anim=[
-          on.animate([{transform:'scale(1)',opacity:1},{transform:`scale(${(1/Math.max(p.h,.2)).toFixed(3)})`,opacity:.6}],{duration:900,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}),
-          off.animate([{clipPath:M().portalClip(p),transform:'scale(1.08)'},{clipPath:'inset(0% 0% 0% 0%)',transform:'scale(1)'}],{duration:900,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'})
+          on.animate([{transform:'scale(1)',opacity:1,filter:'blur(0px)'},
+            {offset:sp,transform:`scale(${P.approach})`,opacity:1,filter:'blur(0px)'},
+            {transform:`scale(${P.through})`,opacity:0,filter:'blur(3px)'}],{duration:P.duration,easing:ease,fill:'forwards'}),
+          off.animate([{clipPath:M().portalClip(p),transform:'scale(1.22)',filter:'blur(5px) brightness(1.18)'},
+            {offset:sp,clipPath:grown,transform:'scale(1.16)',filter:'blur(4px) brightness(1.15)'},
+            {clipPath:'inset(0% 0% 0% 0%)',transform:'scale(1)',filter:'blur(0px) brightness(1)'}],{duration:P.duration,easing:ease,fill:'forwards'}),
+          refs.veil.animate([{opacity:0},{offset:sp,opacity:1},{offset:Math.min(.92,sp+.3),opacity:.55},{opacity:0}],{duration:P.duration,easing:'ease-in-out',fill:'forwards'}),
+          ...anim
         ];
       }else{
+        /* fundido con avance: la escena que sale se acerca y se apaga; la nueva llega desenfocada y enfoca */
         anim=[
-          on.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease',fill:'forwards'}),
-          off.animate([{opacity:0,transform:`scale(${forward?1.04:.97})`},{opacity:1,transform:'scale(1)'}],{duration:620,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})
+          on.animate([{opacity:1,transform:'scale(1)',filter:'blur(0px)'},{opacity:0,transform:`scale(${forward?1.07:.95})`,filter:'blur(3px)'}],{duration:640,easing:'ease',fill:'forwards'}),
+          off.animate([{opacity:0,transform:`scale(${forward?1.1:.94})`,filter:'blur(6px)'},{opacity:1,transform:'scale(1)',filter:'blur(0px)'}],{duration:820,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})
         ];
       }
       await Promise.all(anim.map(a=>a.finished.catch(()=>{})));
       anim.forEach(a=>a.cancel());anim=[];
-      on.style.transformOrigin='';
+      on.style.transformOrigin='';off.style.transformOrigin='';
       on.classList.remove('is-on');on.setAttribute('aria-hidden','true');off.classList.remove('is-incoming');off.classList.add('is-on');off.removeAttribute('aria-hidden');
       busy=false;refs.sec.classList.remove('is-moving');
     }
@@ -356,7 +428,10 @@
         tour:tour().map(t=>t.id),index_buttons:$$('.ivs-zone',refs.index).map(b=>b.dataset.ivsZone),
         card:{kicker:refs.kicker.textContent,name:refs.name.textContent,text:refs.text.textContent,cta:refs.cta.hidden?'':refs.cta.textContent,ctaAction:refs.cta.dataset.ivsCta||''},
         via:refs.sec.dataset.ivsVia||'',busy,reduced:reduced(),near,loaded:[...urls.values()].filter(Boolean),failed:[...failed],
-        cover:{visible:!refs.cover.hidden,src:refs.coverImg.getAttribute('src')||''},demo:!refs.demo.hidden,dolly:+dolly.toFixed(3)};
+        cover:{visible:!refs.cover.hidden,src:refs.coverImg.getAttribute('src')||''},demo:!refs.demo.hidden,dolly:+dolly.toFixed(3),
+        motion:{x:+cur.x.toFixed(3),y:+cur.y.toFixed(3),dolly:+cur.d.toFixed(3),led:reduced()?'none':pointerLed(performance.now())?'pointer':(s.drift?'drift':'none'),
+          looping,inView,drift:s.drift,depthOfField:s.depthOfField},
+        blur:$$('.ivs-layer',on||refs.sec).map(i=>i.style.filter||'')};
     }
   });
   refresh();
