@@ -1,0 +1,506 @@
+/* CLASS 41 — RESERVAS CON ELECCIÓN DE MESA · Playwright gate
+
+   Qué demuestra, sobre el producto real (index.html + Restaurant Studio actual):
+     1. MODELO: normalización, días cerrados, horas de hoy, estados (libre, ocupada, no
+        cabe por arriba y por abajo, no en línea), revalidación, vecinos de teclado, sillas
+        y rótulo corto, «reservar» sólo si el proveedor confirma la mesa exacta;
+     2. OFF es OFF: sin diálogo, sin motor, sin estilos, sin descargas; «Reservar» sigue
+        abriendo el formulario de siempre;
+     3. ESCRITORIO con RATÓN: «Reservar» (cabecera, portada, ficha de plato) abre el diálogo,
+        aviso de SIMULADA, plano + lista + ficha + 3D con la MISMA mesa; ocupada y «no cabe»
+        no se eligen; cambiar comensales revalida; retener (cuenta atrás) → datos → reserva
+        confirmada → cancelar libera; solicitud para la mesa que asigna el personal;
+        caducidad y «volver a retener»; cambiar la hora suelta la retención; Escape cierra y
+        el foco vuelve al botón;
+     4. TECLADO: horas con flechas, plano con flechas (vecino en el plano), lista con
+        flechas, Intro elige, foco atrapado en el diálogo;
+     5. MÓVIL táctil: hoja a pantalla completa, plano deslizable, toque en la lista;
+     6. movimiento reducido; fallo de la vista 3D → plano y lista siguen;
+     7. DOS PESTAÑAS en la demo: la segunda no puede retener la mesa de la primera;
+     8. SERVIDOR SIMULADO (contrato del proxy OpenResto) en DOS NAVEGADORES: carrera por la
+        misma mesa = una sola retención y una sola reserva; reintento tras un corte = la
+        misma reserva (idempotencia); restaurantes separados; reinicio del servidor
+        (retenciones perdidas → «caducada»; reservas confirmadas siguen);
+     9. Studio → página → Preview real → recarga; MAREA (preset) con sus fotos.
+
+   La prueba real entre dos dispositivos contra un OpenResto de pruebas autorizado NO se
+   hace aquí: queda PENDIENTE (docs/CLASS-41-RESERVATIONS.md).
+
+   Uso:  node tests/class41-reservations-e2e.mjs [baseUrl]
+         node --import ./tests/support/local-resources.mjs tests/class41-reservations-e2e.mjs
+*/
+import {chromium,devices} from 'playwright';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {execSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {startServer} from './static-server.mjs';
+import {startReservationsMock} from './support/reservations-mock-server.mjs';
+
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const OUT=path.join(ROOT,'tests','screenshots','class41-reservations');fs.mkdirSync(OUT,{recursive:true});
+const PRESET=path.join(ROOT,'presets','MAREA-RESERVAS.json');
+const M=createRequire(import.meta.url)(path.join(ROOT,'class41-reservations-model.js'));
+const target=process.argv[2],local=target?null:await startServer(0),BASE=(target||local.url).replace(/\/$/,'');
+const MODE=globalThis.__RESTAURANT_LOCAL_RESOURCES?'recursos locales':'red';
+let COMMIT='';try{COMMIT=execSync('git rev-parse --short HEAD',{cwd:ROOT}).toString().trim()}catch{}
+const browser=await chromium.launch();
+const checks=[];
+const check=(n,ok,d='')=>{const row={name:n,ok:!!ok,detail:d||''};checks.push(row);console.log(`${row.ok?'PASS':'FAIL'} ${n}${d?` — ${d}`:''}`)};
+const KEY='modules.reservations';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const shot=(page,name)=>page.screenshot({path:path.join(OUT,name)});
+
+/* ------------------------------------------------------------------ 1 · modelo */
+{
+  global.window={};createRequire(import.meta.url)(path.join(ROOT,'class4-config.js'));
+  const RAW=window.RestaurantDefaults.modules.reservations;
+  const s=M.normalize({...RAW,enabled:true});
+  check('modelo · LÚMINA por defecto: apagado, válido al encenderlo, 4 zonas y 19 mesas',!M.normalize(RAW).enabled&&M.ready(s)&&s.plan.zones.length===4&&s.tables.length===19);
+  const fri=new Date(2026,11,11,12,0);   // viernes 11/12/2026, 12:00
+  const ds=M.dates(s,fri);
+  check('modelo · fechas sin domingo ni lunes (Tue — Sat)',ds.every(d=>![0,1].includes(M.parse(d).getDay()))&&ds[0]==='2026-12-11'&&!ds.includes('2026-12-13')&&!ds.includes('2026-12-14'),ds.slice(0,5).join());
+  const late=new Date(2026,11,11,21,10);
+  check('modelo · hoy sólo las horas que aún no han pasado (30 min de margen)',M.times(s,'2026-12-11',late).join()==='22:00,22:30'&&M.times(s,'2026-12-12',late).length===7);
+  const T=id=>s.tables.find(t=>t.id===id);
+  check('modelo · estados: libre, ocupada, no cabe (por arriba y por abajo), no en línea',
+    M.statusOf(s,T('s1'),2,new Set())==='free'&&M.statusOf(s,T('s1'),2,new Set(['s1']))==='busy'&&M.statusOf(s,T('s1'),3,new Set())==='capacity'&&
+    M.statusOf(s,T('s6'),2,new Set())==='capacity'&&M.statusOf(s,T('t6'),2,new Set())==='closed'&&
+    M.reason(s,T('s1'),3,'capacity').includes('hasta 2')&&M.reason(s,T('s6'),2,'capacity').includes('desde 5'));
+  const zoneOff=M.normalize({...RAW,enabled:true,plan:{...RAW.plan,zones:RAW.plan.zones.map(z=>z.id==='terraza'?{...z,bookable:false}:z)}});
+  check('modelo · una zona sin reserva en línea cierra sus mesas',M.statusOf(zoneOff,zoneOff.tables.find(t=>t.id==='t1'),2,new Set())==='closed');
+  check('modelo · revalidar: la mesa sigue si cabe y está libre; si no, motivo',M.revalidate(s,'s1',2,new Set()).keep&&!M.revalidate(s,'s1',3,new Set()).keep&&M.revalidate(s,'s1',3,new Set()).status==='capacity');
+  check('modelo · teclado del plano: la vecina en la dirección de la flecha',M.neighbour(s.tables,'s1','ArrowRight')==='s2'&&M.neighbour(s.tables,'s1','ArrowDown')==='s5'&&M.neighbour(s.tables,'s1','ArrowLeft')===null);
+  check('modelo · rótulo corto y sillas (redonda en círculo, barra a un lado)',M.short(T('s1'))==='1'&&M.short(T('t3'))==='T3'&&M.short(T('r1'))==='R'&&
+    M.chairs(T('s5'),'sala').length===6&&M.chairs(T('b1'),'barra').every(p=>p.y>100));
+  const srv=M.normalize({...RAW,enabled:true,provider:{type:'server',endpoint:'https://x/api/',exactTable:false}});
+  check('modelo · «Reservar esta mesa» sólo si el proveedor confirma la mesa exacta; servidor sin dirección = no publicado',
+    M.canBook(s,T('s1'))&&!M.canBook(s,T('r1'))&&!M.canBook(srv,srv.tables[0])&&srv.provider.endpoint==='https://x/api'&&!M.ready(M.normalize({...RAW,enabled:true,provider:{type:'server'}})));
+  check('modelo · ocupación de la demo determinista y con mesas siempre libres / siempre ocupadas',
+    M.demoBusy(s,'2026-12-12','20:00','s4')&&!M.demoBusy(s,'2026-12-12','20:00','s1')&&M.demoBusy(s,'2026-12-12','21:00','s7')===M.demoBusy(s,'2026-12-12','21:00','s7'));
+  check('modelo · dos franjas se pisan si distan menos que la duración',M.overlaps({date:'2026-12-12',time:'20:00'},{date:'2026-12-12',time:'21:30'},105)&&!M.overlaps({date:'2026-12-12',time:'20:00'},{date:'2026-12-12',time:'22:00'},105));
+  delete global.window;
+}
+
+/* ------------------------------------------------------------------ utilidades */
+async function boot(page,{enable=true}={}){
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource|reservations\] .*3D|net::ERR/.test(m.text()))errors.push(m.text())});
+  await page.goto(`${BASE}/`,{waitUntil:'load',timeout:45000});
+  await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
+  if(enable){await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.enabled`,true),KEY);await ready(page)}
+  return errors;
+}
+const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.reservations==='ready'&&window.RestaurantReservations?.state().mounted&&!window.RestaurantReservations.state().loading,null,{timeout:20000});
+const st=page=>page.evaluate(()=>window.RestaurantReservations.state());
+const idle=page=>page.waitForFunction(()=>{const s=window.RestaurantReservations.state();return !s.loading},null,{timeout:8000}).catch(()=>{});
+const phase=(page,p)=>page.waitForFunction(p=>window.RestaurantReservations.state().phase===p,p,{timeout:10000}).catch(()=>{});
+const cta=page=>page.locator('.reserve-open:visible').first();
+async function openDialog(page,loc=null){
+  await (loc||cta(page)).click();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().open&&document.querySelector('#reservations')?.classList.contains('is-open'),null,{timeout:8000});
+  await idle(page);
+}
+const plan=(page,id)=>page.locator(`#reservations .rv-ptable[data-rv-table="${id}"]`);
+const list=(page,id)=>page.locator(`#reservations .rv-ltable[data-rv-table="${id}"]`);
+const act=(page,a)=>page.locator(`#reservations [data-rv-act="${a}"]`);
+const agree=s=>s.planSelected.join()===s.selected&&s.listSelected.join()===s.selected&&s.card===s.selected;
+async function fillForm(page,{name='Ana Prueba',email='ana@example.com'}={}){
+  await page.fill('#reservations .rv-form input[name="name"]',name);
+  await page.fill('#reservations .rv-form input[name="email"]',email);
+  await page.locator('#reservations .rv-submit').click();
+}
+const freeTime=async(page,id)=>page.evaluate(id=>{   // una hora en la que la mesa está libre en la demo
+  const R=window.RestaurantReservations,M=window.RestaurantReservationsModel,s=M.normalize(window.RestaurantStudioConfig.get('modules.reservations'));
+  const st=R.state();return M.times(s,st.date).find(t=>!M.demoBusy(s,st.date,t,id))||''},id);
+
+/* ------------------------------------------------------------------ 2 · OFF */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage();const reqs=[];page.on('request',r=>{if(/class41|styles-v41|assets\/reservations/.test(r.url()))reqs.push(r.url())});
+  const errors=await boot(page,{enable:false});
+  await sleep(800);
+  const off=await page.evaluate(()=>({dlg:!!document.querySelector('#reservations'),eng:!!window.RestaurantReservations,css:!!document.querySelector('link[href*="styles-v41"]')}));
+  check('OFF · sin diálogo, sin motor, sin estilos y sin descargas de Reservas',!off.dlg&&!off.eng&&!off.css&&reqs.length===0,reqs.join(' '));
+  await cta(page).click();
+  const legacy=await page.evaluate(()=>!!document.querySelector('#reserve-dialog')?.open);
+  check('OFF · «Reservar» sigue abriendo el formulario de siempre',legacy);
+  check('OFF · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+/* ------------------------------------------------------------------ 3 · escritorio, ratón */
+let consoleErrors=[];
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage();
+  const errors=await boot(page);consoleErrors=errors;
+  await openDialog(page,page.locator('header .reserve-open'));
+  let s=await st(page);
+  check('escritorio · «Reservar» de la cabecera abre el diálogo de mesas, no el formulario antiguo',s.open&&!(await page.evaluate(()=>!!document.querySelector('#reserve-dialog')?.open)));
+  check('escritorio · aviso de disponibilidad SIMULADA visible',s.provider.simulated&&/SIMULADA/.test(s.notice)&&await page.locator('#reservations .rv-notice').isVisible());
+  const dates=await page.$$eval('#reservations .rv-date option',o=>o.map(x=>x.value));
+  check('escritorio · el selector de fecha no ofrece días cerrados',dates.length>0&&dates.every(d=>![0,1].includes(new Date(`${d}T12:00`).getDay())),dates.slice(0,4).join());
+  /* elegir con el ratón en el plano */
+  await plan(page,'s1').click();await idle(page);
+  s=await st(page);
+  check('escritorio · clic en el plano: plano, lista y ficha señalan la MISMA mesa',s.selected==='s1'&&agree(s)&&s.phase==='selected',JSON.stringify({p:s.planSelected,l:s.listSelected,c:s.card}));
+  check('escritorio · la ficha enseña la foto desde esa mesa, marcada como demostración',/assets\/reservations\/lumina\/ventana\.webp$/.test(s.photo)&&/demostración/.test(await page.locator('#reservations .rv-photo figcaption').textContent()));
+  const imgOk=await page.locator('#reservations .rv-photo img').evaluate(async i=>{if(!i.complete)await new Promise(r=>i.onload=i.onerror=r);return i.naturalWidth>0});
+  check('escritorio · la foto carga',imgOk);
+  await shot(page,'d-01-plano.png');
+  /* ocupada y «no cabe» no se eligen */
+  await plan(page,'s4').click({force:true});await idle(page);
+  s=await st(page);
+  check('escritorio · una mesa ocupada no se elige (la selección no cambia)',s.selected==='s1'&&s.statuses.s4==='busy'&&await plan(page,'s4').getAttribute('aria-disabled')==='true');
+  await plan(page,'s6').click({force:true});
+  s=await st(page);
+  check('escritorio · una mesa en la que no cabe el grupo no se elige y dice por qué',s.selected==='s1'&&s.statuses.s6==='capacity'&&/desde 5/.test(await list(page,'s6').locator('.rv-lstate').textContent()));
+  /* comensales revalida */
+  await page.locator('#reservations [data-rv-party="1"]').click();await idle(page);
+  s=await st(page);
+  const why=await page.evaluate(()=>document.querySelector('#reservations .rv-live').dataset.rvWhy);
+  check('escritorio · subir a 3 comensales suelta la mesa para 2 y lo explica',s.party===3&&s.selected===''&&why==='capacity');
+  await page.locator('#reservations [data-rv-party="-1"]').click();await idle(page);
+  /* 3D */
+  await plan(page,'s1').click();await idle(page);
+  await page.locator('#reservations [data-rv-view="3d"]').click();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().three.mounted,null,{timeout:10000}).catch(()=>{});
+  await sleep(1300);
+  s=await st(page);
+  check('3D · se carga sólo al pedirla y señala la misma mesa',s.mode==='3d'&&s.three.loaded&&s.threeSelected==='s1');
+  await shot(page,'d-02-3d.png');
+  await page.locator('#reservations .r3-table[data-r3-table="t2"]').click({force:true});await idle(page);await sleep(400);
+  s=await st(page);
+  check('3D · clic en una mesa de la vista 3D la elige también en plano, lista y ficha',s.selected==='t2'&&s.threeSelected==='t2'&&agree(s));
+  await page.locator('#reservations [data-rv-view="plan"]').click();
+  /* retener → confirmar → cancelar */
+  await plan(page,'s1').click();await idle(page);
+  await act(page,'hold').click();await phase(page,'holding');
+  s=await st(page);
+  const badge=await page.locator('#reservations .rv-badge').textContent();
+  check('reserva · «Reservar esta mesa» la retiene con cuenta atrás y pide los datos',s.phase==='holding'&&s.hold&&s.hold.remaining>4*60000&&/\d:\d\d/.test(badge)&&s.form,badge);
+  await sleep(1200);
+  const badge2=await page.locator('#reservations .rv-badge').textContent();
+  check('reserva · la cuenta atrás corre',badge2!==badge,`${badge} → ${badge2}`);
+  await page.locator('#reservations .rv-submit').click();
+  check('reserva · sin nombre ni email no se envía y lo dice',(await st(page)).phase==='holding'&&/nombre/i.test(await page.locator('#reservations .rv-form-err').textContent()));
+  await fillForm(page);await phase(page,'confirmed');
+  s=await st(page);
+  check('reserva · confirmada con referencia; el plano la marca',s.phase==='confirmed'&&/^DEMO-/.test(s.booking?.ref||'')&&await plan(page,'s1').evaluate(b=>b.classList.contains('is-done')),s.booking?.ref);
+  await shot(page,'d-03-confirmada.png');
+  await act(page,'cancel').click();await phase(page,'selected');await idle(page);
+  s=await st(page);
+  check('reserva · cancelar libera la mesa',s.phase==='selected'&&s.statuses.s1==='free'&&!s.booking);
+  /* cambiar la hora suelta la retención */
+  await act(page,'hold').click();await phase(page,'holding');
+  const other=await page.locator('#reservations .rv-time[aria-checked="false"]').first();
+  await other.click();await idle(page);
+  s=await st(page);
+  const holds=await page.evaluate(()=>Object.keys(JSON.parse(Object.entries(localStorage).find(([k])=>k.startsWith('rubik.reservations.demo.'))?.[1]||'{}').holds||{}).length);
+  check('reserva · cambiar la hora suelta la retención y vuelve a validar la mesa',!s.hold&&s.phase==='selected'&&s.selected==='s1'&&holds===0,`fase ${s.phase} · retenciones ${holds}`);
+  /* caducidad */
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.demo.holdSeconds`,2),KEY);
+  await page.waitForFunction(()=>window.RestaurantReservations.state().actions.includes('hold'),null,{timeout:8000}).catch(()=>{});
+  await act(page,'hold').click();await phase(page,'holding');
+  await phase(page,'expired');
+  s=await st(page);
+  check('reserva · la retención caduca y ofrece «volver a retener»',s.phase==='expired'&&!s.hold&&s.actions.includes('hold'));
+  await act(page,'hold').click();await phase(page,'holding');
+  check('reserva · volver a retener funciona',(await st(page)).phase==='holding');
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.demo.holdSeconds`,0),KEY);await sleep(400);await idle(page);
+  /* solicitud: mesa que asigna el personal */
+  for(let i=0;i<4;i++)await page.locator('#reservations [data-rv-party="1"]').click();
+  await idle(page);
+  await list(page,'r1').click();await idle(page);
+  s=await st(page);
+  check('solicitud · el reservado ofrece «Solicitar esta mesa», no «Reservar»',s.selected==='r1'&&s.actions.includes('request')&&!s.actions.includes('hold'));
+  await act(page,'request').click();
+  await fillForm(page,{name:'Grupo Prueba',email:'grupo@example.com'});await phase(page,'requested');
+  s=await st(page);
+  check('solicitud · queda pendiente con referencia',s.phase==='requested'&&s.booking?.status==='pending');
+  await act(page,'cancel').click();await phase(page,'selected');
+  for(let i=0;i<4;i++)await page.locator('#reservations [data-rv-party="-1"]').click();
+  await idle(page);
+  /* Escape cierra y devuelve el foco */
+  await page.keyboard.press('Escape');
+  const back=await page.evaluate(()=>({open:window.RestaurantReservations.state().open,lock:document.documentElement.classList.contains('rv-lock'),focus:document.activeElement?.matches('header .reserve-open')}));
+  check('diálogo · Escape cierra, quita el bloqueo de scroll y devuelve el foco a «Reservar»',!back.open&&!back.lock&&back.focus,JSON.stringify(back));
+  /* desde la ficha de un plato */
+  const dish=await page.evaluate(()=>window.RestaurantStudioConfig.get('dishes').find(d=>d.enabled!==false)?.id);
+  await page.evaluate(id=>window.RestaurantProductDetail?.open?.(id),dish);
+  await page.waitForFunction(()=>document.documentElement.dataset.dishDetail==='open',null,{timeout:8000}).catch(()=>{});
+  const dr=page.locator('.detail-reserve:visible').first();
+  if(await dr.count()){
+    await openDialog(page,dr);
+    const top=await page.evaluate(()=>{const r=document.querySelector('#reservations .rv-sheet').getBoundingClientRect();const n=document.elementFromPoint(r.left+r.width/2,r.top+40);return !!n?.closest('#reservations')});
+    check('ficha de plato · su «Reservar» abre las mesas por encima de la ficha',top);
+    await page.keyboard.press('Escape');
+  }else check('ficha de plato · botón «Reservar» visible',false);
+  check('escritorio · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+/* ------------------------------------------------------------------ 4 · teclado */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage();const errors=await boot(page);
+  await cta(page).focus();await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>window.RestaurantReservations.state().open,null,{timeout:8000});await idle(page);
+  await sleep(100);
+  check('teclado · Intro en «Reservar» abre y pone el foco en la fecha',await page.evaluate(()=>document.activeElement?.classList.contains('rv-date')));
+  await page.locator('#reservations .rv-time[aria-checked="true"]').focus();
+  const t0=(await st(page)).time;
+  await page.keyboard.press('ArrowRight');await idle(page);
+  const t1=(await st(page)).time;
+  check('teclado · las horas se cambian con las flechas',t1!==t0&&await page.evaluate(()=>document.activeElement?.dataset.rvTime)===t1,`${t0} → ${t1}`);
+  const ft=await freeTime(page,'s2');
+  if(ft&&ft!==t1){await page.locator(`#reservations .rv-time[data-rv-time="${ft}"]`).click();await idle(page)}
+  await plan(page,'s1').focus();
+  await page.keyboard.press('ArrowRight');
+  const f1=await page.evaluate(()=>document.activeElement?.dataset.rvTable);
+  await page.keyboard.press('Enter');await idle(page);
+  let s=await st(page);
+  check('teclado · en el plano, flecha → lleva a la mesa vecina y Intro la elige',f1==='s2'&&s.selected==='s2'&&agree(s),`foco ${f1} · elegida ${s.selected}`);
+  await list(page,'s2').focus();await page.keyboard.press('ArrowDown');
+  const f2=await page.evaluate(()=>document.activeElement?.dataset.rvTable);
+  check('teclado · en la lista, flecha abajo pasa a la siguiente mesa',f2==='s3',f2);
+  /* foco atrapado */
+  await page.locator('#reservations .rv-close').focus();await page.keyboard.press('Shift+Tab');
+  const inside=await page.evaluate(()=>!!document.activeElement?.closest('#reservations'));
+  check('teclado · el foco no sale del diálogo',inside);
+  const ax=await page.evaluate(()=>({d:document.querySelector('#reservations').getAttribute('role'),m:document.querySelector('#reservations').getAttribute('aria-modal'),
+    p:document.querySelector('#reservations .rv-plan').getAttribute('role'),o:document.querySelector('#reservations .rv-ptable').getAttribute('role'),l:document.querySelector('#reservations .rv-ptable[data-rv-table="s2"]').getAttribute('aria-label')}));
+  check('accesibilidad · diálogo modal, plano y lista como listas de opciones con nombre, zona, plazas y estado',ax.d==='dialog'&&ax.m==='true'&&ax.p==='listbox'&&ax.o==='option'&&/Mesa 2 · Sala · 1–2 personas/.test(ax.l),ax.l);
+  check('teclado · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+/* ------------------------------------------------------------------ 5 · móvil táctil */
+{
+  const ctx=await browser.newContext({...devices['iPhone 13'],deviceScaleFactor:2});
+  const page=await ctx.newPage();const errors=await boot(page);
+  const mob=page.locator('.reserve-open:visible').first();
+  await mob.tap();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().open,null,{timeout:8000});await idle(page);await sleep(400);
+  const g=await page.evaluate(()=>{const r=document.querySelector('#reservations .rv-sheet').getBoundingClientRect(),st=document.querySelector('#reservations .rv-stage');
+    return {w:r.width,vw:innerWidth,h:Math.round(r.height),vh:innerHeight,scroll:st.scrollWidth>st.clientWidth,doc:document.documentElement.scrollWidth<=innerWidth+1,
+      t:Math.min(...[...document.querySelectorAll('#reservations .rv-time')].map(b=>b.getBoundingClientRect().height))}});
+  check('móvil · hoja a pantalla completa, plano deslizable, botones de 44 px, sin desbordar la página',Math.abs(g.w-g.vw)<2&&g.h>=g.vh-2&&g.scroll&&g.doc&&g.t>=43,JSON.stringify(g));
+  await shot(page,'m-01-hoja.png');
+  await list(page,'t1').scrollIntoViewIfNeeded();await list(page,'t1').tap();await idle(page);
+  const s=await st(page);
+  check('móvil · un toque en la lista elige la mesa y enseña su foto',s.selected==='t1'&&agree(s)&&/terraza\.webp$/.test(s.photo));
+  await page.locator('#reservations .rv-card').scrollIntoViewIfNeeded();await sleep(300);
+  await shot(page,'m-02-ficha.png');
+  await page.locator('#reservations [data-rv-view="3d"]').scrollIntoViewIfNeeded();await page.locator('#reservations [data-rv-view="3d"]').tap();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().threeSelected==='t1',null,{timeout:10000}).catch(()=>{});await sleep(1300);
+  check('móvil · la vista 3D también señala la mesa elegida',(await st(page)).threeSelected==='t1');
+  await page.locator('#reservations .rv-stage').scrollIntoViewIfNeeded();
+  await shot(page,'m-03-3d.png');
+  check('móvil · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+/* ------------------------------------------------------------------ 6 · movimiento reducido y fallo del 3D */
+{
+  const ctx=await browser.newContext({viewport:{width:1280,height:860},reducedMotion:'reduce'});
+  const page=await ctx.newPage();const errors=await boot(page);
+  await openDialog(page);await plan(page,'s1').click();await idle(page);
+  await page.locator('#reservations [data-rv-view="3d"]').click();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().three.mounted,null,{timeout:10000}).catch(()=>{});
+  const rm=await page.evaluate(()=>({cls:document.querySelector('#reservations .r3-scene')?.classList.contains('is-reduced'),tr:getComputedStyle(document.querySelector('#reservations .r3-world')).transitionDuration,
+    sheet:getComputedStyle(document.querySelector('#reservations .rv-sheet')).transitionDuration}));
+  check('movimiento reducido · la cámara 3D salta sin viaje y el diálogo aparece sin animación',rm.cls&&/^0s/.test(rm.tr)&&/^0s/.test(rm.sheet),JSON.stringify(rm));
+  check('movimiento reducido · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+{
+  const ctx=await browser.newContext({viewport:{width:1280,height:860}});
+  const page=await ctx.newPage();await ctx.route('**/class41-reservations-3d.js',r=>r.abort());
+  const errors=await boot(page);
+  await openDialog(page);await plan(page,'s1').click();await idle(page);
+  await page.locator('#reservations [data-rv-view="3d"]').click();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().three.failed,null,{timeout:10000}).catch(()=>{});
+  let s=await st(page);
+  check('fallo del 3D · se avisa y se queda en el plano',s.three.failed&&s.mode==='plan'&&/3D/.test(s.message)&&await page.locator('#reservations .rv-plan').isVisible());
+  await plan(page,'s3').click();await idle(page);s=await st(page);
+  check('fallo del 3D · el plano y la lista siguen eligiendo',s.selected==='s3'&&agree(s));
+  check('fallo del 3D · sin errores de JS (salvo la descarga fallida)',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+/* ------------------------------------------------------------------ 7 · dos pestañas en la demo */
+{
+  const ctx=await browser.newContext({viewport:{width:1280,height:860}});
+  const a=await ctx.newPage(),b=await ctx.newPage();
+  const ea=await boot(a),eb=await boot(b);
+  await a.evaluate(()=>window.RestaurantStudioConfig.get('modules.reservations'));
+  await openDialog(a);await openDialog(b);
+  await plan(a,'s1').click();await idle(a);await plan(b,'s1').click();await idle(b);
+  await act(a,'hold').click();await phase(a,'holding');
+  await act(b,'hold').click();await b.waitForFunction(()=>!!document.querySelector('#reservations').dataset.rvFlash,null,{timeout:8000}).catch(()=>{});
+  await b.waitForFunction(()=>window.RestaurantReservations.state().statuses.s1==='busy',null,{timeout:5000}).catch(()=>{});await idle(b);
+  const sb=await st(b);
+  check('demo · dos pestañas: la segunda no puede retener la mesa que tiene la primera y se le dice',sb.phase==='idle'&&sb.selected===''&&/Otra persona/.test(sb.flash)&&sb.statuses.s1==='busy',`${sb.phase} · ${sb.flash.slice(0,30)}`);
+  check('demo · dos pestañas sin errores de JS',ea.length+eb.length===0,[...ea,...eb].join(' | '));
+  await ctx.close();
+}
+
+/* ------------------------------------------------------------------ 8 · servidor simulado, dos navegadores */
+{
+  const store=path.join(os.tmpdir(),`class41-mock-${process.pid}.json`);fs.rmSync(store,{force:true});
+  const mock=await startReservationsMock({store,busy:{'lumina-test':['s4']}});
+  const server={type:'server',endpoint:mock.url,restaurantId:'lumina-test',exactTable:true,holdMinutes:5};
+  const dev=async(rid='lumina-test')=>{const ctx=await browser.newContext({viewport:{width:1280,height:860}});const page=await ctx.newPage();const errors=await boot(page,{enable:false});
+    await page.evaluate(([k,p])=>{window.RestaurantStudioConfig.set(`${k}.provider`,p);window.RestaurantStudioConfig.set(`${k}.enabled`,true)},[KEY,{...server,restaurantId:rid}]);
+    await ready(page);return {ctx,page,errors}};
+  const A=await dev(),B=await dev();
+  await openDialog(A.page);await openDialog(B.page);
+  let sa=await st(A.page);
+  check('servidor · el aviso dice que es el servidor de reservas (no la demo) y respeta su ocupación',!sa.provider.simulated&&!/SIMULADA/.test(sa.notice)&&sa.statuses.s4==='busy'&&sa.statuses.s3==='free');
+  /* carrera por la misma mesa */
+  await plan(A.page,'s3').click();await idle(A.page);await plan(B.page,'s3').click();await idle(B.page);
+  await Promise.all([act(A.page,'hold').click(),act(B.page,'hold').click()]);
+  await sleep(900);
+  sa=await st(A.page);let sb=await st(B.page);
+  const winners=[sa,sb].filter(x=>x.phase==='holding').length,loser=sa.phase==='holding'?sb:sa;
+  check('servidor · dos navegadores a la vez por la misma mesa: UNA retención, la otra recibe «otra persona»',winners===1&&loser.phase==='idle'&&/Otra persona/.test(loser.flash)&&mock.holds().length===1,
+    `A ${sa.phase} · B ${sb.phase} · retenciones ${mock.holds().length}`);
+  const W=sa.phase==='holding'?A:B,L=sa.phase==='holding'?B:A;
+  /* reintento tras un corte: la respuesta se pierde, la reserva no se duplica */
+  let cut=true;
+  await W.page.route('**/api/bookings',async r=>{if(cut&&r.request().method()==='POST'){cut=false;await r.fetch();return r.abort('connectionreset')}return r.fallback()});
+  await fillForm(W.page);
+  await W.page.waitForFunction(()=>!!document.querySelector('#reservations .rv-form-err')?.textContent,null,{timeout:8000}).catch(()=>{});
+  const errTxt=await W.page.locator('#reservations .rv-form-err').textContent();
+  await W.page.locator('#reservations .rv-submit').click();await phase(W.page,'confirmed');
+  const sw=await st(W.page),bk=mock.bookings().filter(x=>x.status==='confirmed');
+  check('servidor · corte de red al confirmar y reintento: UNA sola reserva, la misma referencia',sw.phase==='confirmed'&&bk.length===1&&bk[0].bookingRef===sw.booking.ref&&!!errTxt,`${errTxt} · ${bk.map(x=>x.bookingRef)}`);
+  await L.page.locator('#reservations .rv-time[aria-checked="false"]').first().click();await idle(L.page);
+  await L.page.locator(`#reservations .rv-time[data-rv-time="${sw.time}"]`).click();await idle(L.page);
+  check('servidor · el otro navegador ve la mesa reservada como ocupada',(await st(L.page)).statuses.s3==='busy');
+  /* restaurantes separados */
+  const C=await dev('otro-restaurante');await openDialog(C.page);
+  if((await st(C.page)).time!==sw.time){await C.page.locator(`#reservations .rv-time[data-rv-time="${sw.time}"]`).click();await idle(C.page)}
+  check('servidor · otro restaurante en el mismo servidor no ve esa reserva',(await st(C.page)).statuses.s3==='free');
+  /* reinicio: la retención en memoria se pierde, la reserva confirmada sigue */
+  await plan(L.page,'s2').click();await idle(L.page);await act(L.page,'hold').click();await phase(L.page,'holding');
+  mock.restart();
+  await fillForm(L.page,{name:'Tras reinicio',email:'r@example.com'});await phase(L.page,'expired');
+  const sl=await st(L.page);
+  check('servidor · reinicio: la retención perdida se dice «caducada» y no se reserva',sl.phase==='expired'&&mock.bookings().filter(x=>x.status==='confirmed').length===1);
+  await L.page.locator('#reservations .rv-time[aria-checked="false"]').first().click();await idle(L.page);
+  await L.page.locator(`#reservations .rv-time[data-rv-time="${sw.time}"]`).click();await idle(L.page);
+  check('servidor · reinicio: la reserva confirmada sigue ocupando su mesa',(await st(L.page)).statuses.s3==='busy');
+  await act(W.page,'cancel').click();await phase(W.page,'selected');
+  check('servidor · cancelar por referencia libera la mesa en el servidor',mock.bookings().find(x=>x.bookingRef===sw.booking.ref)?.status==='cancelled');
+  await shot(W.page,'d-04-servidor.png');
+  check('servidor · sin errores de JS en los tres navegadores',A.errors.length+B.errors.length+C.errors.length===0,[...A.errors,...B.errors,...C.errors].join(' | '));
+  for(const d of [A,B,C])await d.ctx.close();
+  await mock.close();fs.rmSync(store,{force:true});
+}
+
+/* ------------------------------------------------------------------ 9 · Studio → página → Preview → recarga; MAREA */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage(),errors=await boot(page,{enable:false});
+  page.on('dialog',d=>d.accept());
+  const TITLE='Mesas escritas en el Studio',NAME='Mesa 2 · rincón';
+  const openPanel=async()=>{
+    await page.locator('.studio-open').first().click();
+    await page.waitForFunction(()=>document.body.classList.contains('studio-open'),null,{timeout:20000});
+    await page.waitForSelector('#studio .studio-nav [data-panel="reservations"]',{timeout:20000});
+    await page.locator('#studio .studio-nav [data-panel="reservations"]').click();
+    await page.waitForSelector('#studio section.rvs-panel:not([hidden])');
+  };
+  await openPanel();
+  check('Studio · la pestaña «Reservas» existe una sola vez',await page.evaluate(()=>document.querySelectorAll('#studio .studio-nav [data-panel="reservations"]').length===1));
+  await page.locator(`#studio [data-rvs-path="${KEY}.enabled"]`).check();
+  await ready(page);
+  await page.locator(`#studio [data-rvs-path="${KEY}.title"]`).fill(TITLE);
+  const card=page.locator('#studio details[data-rvs-table="s2"]');
+  await card.locator('summary').click();
+  const nameIn=card.locator('[data-rvs-table-field="1:name"]');await nameIn.fill(NAME);await nameIn.dispatchEvent('change');
+  /* arrastrar una mesa en el plano pequeño */
+  const before=await page.evaluate(k=>window.RestaurantStudioConfig.get(`${k}.tables`).find(t=>t.id==='s8').x,KEY);
+  const mt=page.locator('#studio [data-rvs-mini="s8"]');await mt.scrollIntoViewIfNeeded();
+  const bb=await mt.boundingBox();
+  await page.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await page.mouse.down();
+  await page.mouse.move(bb.x+bb.width/2+40,bb.y+bb.height/2,{steps:6});await page.mouse.up();
+  await page.waitForFunction(([t,n])=>{const s=window.RestaurantReservations.state();return s.title===t&&s.tables.find(x=>x.id==='s2')?.name===n},[TITLE,NAME],{timeout:8000}).catch(()=>{});
+  const after=await page.evaluate(k=>window.RestaurantStudioConfig.get(`${k}.tables`).find(t=>t.id==='s8').x,KEY);
+  let s=await st(page);
+  check('Studio · titular y nombre de una mesa llegan a la página',s.title===TITLE&&s.tables.find(x=>x.id==='s2')?.name===NAME,`«${s.title}»`);
+  check('Studio · arrastrar una mesa en el plano pequeño la mueve en la configuración',after>before+2,`${before} → ${after}`);
+  await mt.scrollIntoViewIfNeeded();await page.mouse.move(5,5);await sleep(300);await shot(page,'s-01-studio.png');
+  /* «Ver en Reservas» */
+  await card.locator('[data-rvs-show="s2"]').click();
+  await page.waitForFunction(()=>!document.body.classList.contains('studio-open')&&window.RestaurantReservations.state().open,null,{timeout:15000}).catch(()=>{});
+  await idle(page);await sleep(300);
+  s=await st(page);
+  const ok2=s.open&&(s.selected==='s2'||s.statuses.s2!=='free');
+  check('Studio → página · «Ver en Reservas» cierra el Studio y abre el diálogo con esa mesa',ok2&&(s.statuses.s2!=='free'||agree(s)),`${s.selected} · ${s.statuses.s2}`);
+  await page.keyboard.press('Escape');
+  /* Preview real */
+  await openPanel();
+  const fh=await page.locator('#studio-preview-frame').elementHandle({timeout:20000}).catch(()=>null);
+  const fr=fh&&await fh.contentFrame();
+  if(fr){
+    await fr.waitForFunction(t=>window.RestaurantReservations?.state().mounted&&window.RestaurantReservations.state().title===t,TITLE,{timeout:30000}).catch(()=>{});
+    const pv=await fr.evaluate(()=>{const s=window.RestaurantReservations?.state();return {child:document.documentElement.dataset.studioPreview||'',title:s?.title||'',name:s?.tables?.find(x=>x.id==='s2')?.name||''}});
+    check('Studio → Preview real · el iframe hijo tiene las reservas con el titular y el nombre nuevos',pv.child==='child'&&pv.title===TITLE&&pv.name===NAME,JSON.stringify(pv));
+  }else check('Studio → Preview real · iframe disponible',false);
+  await page.evaluate(()=>window.RestaurantStudioShell.close());
+  await page.waitForFunction(()=>document.querySelector('#studio-status')?.dataset.state==='saved',null,{timeout:20000}).catch(()=>{});
+  await page.reload({waitUntil:'load'});
+  await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
+  await ready(page);
+  s=await st(page);
+  check('recarga tras «Guardado» · titular, nombre y posición siguen ahí',s.title===TITLE&&s.tables.find(x=>x.id==='s2')?.name===NAME&&
+    await page.evaluate(([k,a])=>window.RestaurantStudioConfig.get(`${k}.tables`).find(t=>t.id==='s8').x===a,[KEY,after]));
+  /* MAREA */
+  await page.locator('#import-config').setInputFiles(PRESET).catch(async()=>{await sleep(500);await page.locator('#import-config').setInputFiles(PRESET)});
+  await page.waitForFunction(()=>window.RestaurantStudioConfig.get('brand.name')==='MAREA',null,{timeout:15000});
+  const mc=JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.reservations;
+  await page.waitForFunction(t=>window.RestaurantReservations?.state().mounted&&window.RestaurantReservations.state().title===t,mc.title,{timeout:15000}).catch(()=>{});
+  await idle(page);
+  s=await st(page);
+  check('MAREA · el preset publica sus reservas: su titular, sus zonas y mesas, sin restos de LÚMINA',s.title===mc.title&&s.tables.length===mc.tables.length&&!s.tables.some(t=>t.id==='s1'));
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await openDialog(page);
+  await list(page,'p1').click();await idle(page);s=await st(page);
+  check('MAREA · la mesa de primera línea enseña su foto de demostración',s.selected==='p1'&&/marea\/terraza\.webp$/.test(s.photo));
+  await shot(page,'marea-01-escritorio.png');
+  await list(page,'m1').click();await idle(page);
+  await page.locator('#reservations [data-rv-view="3d"]').click();await sleep(1400);
+  await shot(page,'marea-02-3d.png');
+  check('Studio y MAREA · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+{
+  const ctx=await browser.newContext({...devices['iPhone 13'],deviceScaleFactor:2});
+  const page=await ctx.newPage(),errors=await boot(page,{enable:false});
+  await page.locator('#import-config').setInputFiles(PRESET).catch(()=>{});
+  await page.waitForFunction(()=>window.RestaurantStudioConfig.get('brand.name')==='MAREA',null,{timeout:15000}).catch(()=>{});
+  await ready(page).catch(()=>{});
+  const has=await page.evaluate(()=>!!window.RestaurantReservations?.state().mounted);
+  if(has){
+    await page.evaluate(()=>window.RestaurantReservations.open({table:'p1'}));await idle(page);await sleep(500);
+    await shot(page,'marea-03-movil.png');
+    const s=await st(page);
+    check('MAREA · móvil: el diálogo abre con la mesa pedida',s.open&&s.selected==='p1');
+  }else check('MAREA · móvil: reservas montadas tras importar',false);
+  check('MAREA móvil · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+await browser.close();
+if(local)await Promise.race([new Promise(r=>local.server.close(r)),new Promise(r=>setTimeout(r,5000))]);
+const passed=checks.filter(x=>x.ok).length;
+fs.writeFileSync(path.join(OUT,MODE==='red'?'report.json':'report-local.json'),JSON.stringify({mode:MODE,commit:COMMIT,passed,total:checks.length,status:passed===checks.length?'PASS':'FAIL',checks},null,2));
+console.log(`\n${passed}/${checks.length} · modo: ${MODE} · commit ${COMMIT} ${passed===checks.length?'CLASS41_RESERVATIONS_PASS':'CLASS41_RESERVATIONS_FAIL'}`);
+if(passed!==checks.length)process.exitCode=1;

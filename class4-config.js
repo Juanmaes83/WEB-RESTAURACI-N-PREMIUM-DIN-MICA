@@ -273,3 +273,67 @@ window.RestaurantDefaults.modules.menuWall={
     {"id": "miel", "dishId": "dish-06", "image": "assets/menu-wall/lumina/dish-06-plato.webp", "hover": "assets/depth-carousel/dish-06-food.webp"}
   ]
 };
+
+/* CLASS 41 — RESERVAS CON ELECCIÓN DE MESA · LÚMINA (apagado por defecto). Un plano de la
+   casa: sala con ventanal, barra del chef frente a la cocina abierta, reservado (lo asigna
+   el personal) y terraza. Disponibilidad SIMULADA (proveedor demo): se anuncia en pantalla
+   y no reserva nada real. Las tres fotos «desde la mesa» son imágenes de DEMOSTRACIÓN
+   generadas (assets/reservations/PROVENANCE.json); van marcadas como tales en la ficha.
+   Martes a sábado, como dice la visita («Tue — Sat»): domingo (0) y lunes (1) cerrados. */
+window.RestaurantDefaults.modules.reservations={
+  "enabled": false,
+  "eyebrow": "Reservas",
+  "title": "Elige tu mesa",
+  "lead": "Día, hora y la mesa exacta. Te la guardamos unos minutos mientras confirmas.",
+  "provider": {"type": "demo", "restaurantId": "lumina-demo", "exactTable": true, "holdMinutes": 5},
+  "service": {"days": 21, "times": ["19:30","20:00","20:30","21:00","21:30","22:00","22:30"], "closed": [0,1], "duration": 105},
+  "party": {"min": 1, "max": 10, "start": 2},
+  "plan": {
+    "width": 100, "height": 64,
+    "zones": [
+      {"id": "sala", "name": "Sala", "kind": "sala", "x": 2, "y": 2, "w": 57, "h": 41},
+      {"id": "barra", "name": "Barra del chef", "kind": "barra", "x": 61, "y": 2, "w": 37, "h": 22},
+      {"id": "reservado", "name": "Reservado", "kind": "reservado", "x": 61, "y": 26, "w": 37, "h": 17},
+      {"id": "terraza", "name": "Terraza", "kind": "terraza", "x": 2, "y": 45, "w": 96, "h": 17}
+    ],
+    "features": [
+      {"type": "window", "x": 4, "y": 2, "w": 53, "h": 1.2},
+      {"type": "kitchen", "x": 63, "y": 3.5, "w": 33, "h": 5, "label": "Cocina abierta"},
+      {"type": "bar", "x": 63, "y": 9.5, "w": 33, "h": 2},
+      {"type": "door", "x": 26, "y": 42.2, "w": 8, "h": 1.6, "label": "Entrada"},
+      {"type": "plant", "x": 46, "y": 51, "w": 3, "h": 3},
+      {"type": "plant", "x": 94, "y": 51, "w": 3, "h": 3}
+    ]
+  },
+  "tables": [
+    {"id": "s1", "name": "Mesa 1 · ventanal", "zone": "sala", "seats": {"min": 1, "max": 2}, "shape": "round", "x": 6, "y": 6, "w": 7, "h": 7,
+     "photo": {"src": "assets/reservations/lumina/ventana.webp"}, "photoDemo": true, "photoCaption": "Vista desde la mesa 1, junto al ventanal",
+     "note": "Junto al ventanal, para dos."},
+    {"id": "s2", "name": "Mesa 2", "zone": "sala", "seats": {"min": 1, "max": 2}, "shape": "round", "x": 18, "y": 6, "w": 7, "h": 7},
+    {"id": "s3", "name": "Mesa 3", "zone": "sala", "seats": {"min": 2, "max": 4}, "shape": "rect", "x": 30, "y": 6, "w": 10, "h": 7},
+    {"id": "s4", "name": "Mesa 4", "zone": "sala", "seats": {"min": 2, "max": 4}, "shape": "rect", "x": 45, "y": 6, "w": 10, "h": 7},
+    {"id": "s5", "name": "Mesa 5", "zone": "sala", "seats": {"min": 3, "max": 6}, "shape": "round", "x": 7, "y": 19, "w": 10, "h": 10},
+    {"id": "s6", "name": "Mesa 6", "zone": "sala", "seats": {"min": 5, "max": 8}, "shape": "rect", "x": 23, "y": 20, "w": 15, "h": 8},
+    {"id": "s7", "name": "Mesa 7", "zone": "sala", "seats": {"min": 2, "max": 4}, "shape": "round", "x": 45, "y": 20, "w": 8, "h": 8},
+    {"id": "s8", "name": "Mesa 8", "zone": "sala", "seats": {"min": 1, "max": 2}, "shape": "round", "x": 8, "y": 33, "w": 7, "h": 7},
+    {"id": "s9", "name": "Mesa 9", "zone": "sala", "seats": {"min": 2, "max": 4}, "shape": "round", "x": 45, "y": 33, "w": 8, "h": 7},
+    {"id": "b1", "name": "Barra 1", "zone": "barra", "seats": {"min": 1, "max": 2}, "shape": "rect", "x": 64, "y": 13, "w": 9, "h": 5,
+     "photo": {"src": "assets/reservations/lumina/barra.webp"}, "photoDemo": true, "photoCaption": "Vista desde la barra del chef",
+     "note": "Frente a la cocina: se ve el pase."},
+    {"id": "b2", "name": "Barra 2", "zone": "barra", "seats": {"min": 1, "max": 2}, "shape": "rect", "x": 75, "y": 13, "w": 9, "h": 5},
+    {"id": "b3", "name": "Barra 3", "zone": "barra", "seats": {"min": 1, "max": 2}, "shape": "rect", "x": 86, "y": 13, "w": 9, "h": 5},
+    {"id": "r1", "name": "Reservado", "zone": "reservado", "seats": {"min": 6, "max": 10}, "shape": "rect", "x": 67, "y": 31, "w": 25, "h": 9, "mode": "request",
+     "note": "Para grupos: el restaurante confirma la mesa y el menú."},
+    {"id": "t1", "name": "Terraza 1", "zone": "terraza", "seats": {"min": 2, "max": 4}, "shape": "round", "x": 7, "y": 51, "w": 8, "h": 8,
+     "photo": {"src": "assets/reservations/lumina/terraza.webp"}, "photoDemo": true, "photoCaption": "Vista desde la terraza, sobre el muelle"},
+    {"id": "t2", "name": "Terraza 2", "zone": "terraza", "seats": {"min": 2, "max": 4}, "shape": "round", "x": 20, "y": 51, "w": 8, "h": 8},
+    {"id": "t3", "name": "Terraza 3", "zone": "terraza", "seats": {"min": 2, "max": 4}, "shape": "round", "x": 33, "y": 51, "w": 8, "h": 8},
+    {"id": "t4", "name": "Terraza 4", "zone": "terraza", "seats": {"min": 4, "max": 6}, "shape": "rect", "x": 54, "y": 51, "w": 13, "h": 8},
+    {"id": "t5", "name": "Terraza 5", "zone": "terraza", "seats": {"min": 1, "max": 2}, "shape": "round", "x": 73, "y": 52, "w": 7, "h": 7},
+    {"id": "t6", "name": "Terraza 6", "zone": "terraza", "seats": {"min": 1, "max": 2}, "shape": "round", "x": 84, "y": 52, "w": 7, "h": 7, "bookable": false,
+     "note": "Se reserva por teléfono."}
+  ],
+  "start": "s1",
+  "view3d": true,
+  "demo": {"busy": ["s4"], "free": ["s1", "s3", "b1", "t1", "t2", "r1"], "rate": 28, "holdSeconds": 0}
+};
