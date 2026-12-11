@@ -236,16 +236,19 @@ let consoleErrors=[];
   s=await st(page);
   const holds=await page.evaluate(()=>Object.keys(JSON.parse(Object.entries(localStorage).find(([k])=>k.startsWith('rubik.reservations.demo.'))?.[1]||'{}').holds||{}).length);
   check('reserva · cambiar la hora suelta la retención y vuelve a validar la mesa',!s.hold&&s.phase==='selected'&&s.selected==='s1'&&holds===0,`fase ${s.phase} · retenciones ${holds}`);
-  /* caducidad */
-  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.demo.holdSeconds`,2),KEY);
+  /* caducidad: aplicar la configuración antes de retener (si no, la retención sale con la duración anterior) */
+  const applyConfig=(path,value)=>page.evaluate(async([k,v])=>{window.RestaurantStudioConfig.set(k,v);await window.RestaurantReservations.refresh()},[`${KEY}.${path}`,value]);
+  await applyConfig('demo.holdSeconds',2);
   await page.waitForFunction(()=>window.RestaurantReservations.state().actions.includes('hold'),null,{timeout:8000}).catch(()=>{});
   await act(page,'hold').click();await phase(page,'holding');
+  const short=(await st(page)).hold?.remaining??-1;
+  check('reserva · la retención usa la duración configurada (2 s)',short>0&&short<=2000,`${short} ms`);
   await phase(page,'expired');
   s=await st(page);
   check('reserva · la retención caduca y ofrece «volver a retener»',s.phase==='expired'&&!s.hold&&s.actions.includes('hold'));
   await act(page,'hold').click();await phase(page,'holding');
   check('reserva · volver a retener funciona',(await st(page)).phase==='holding');
-  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.demo.holdSeconds`,0),KEY);await sleep(400);await idle(page);
+  await applyConfig('demo.holdSeconds',0);await idle(page);
   /* solicitud: mesa que asigna el personal */
   for(let i=0;i<4;i++)await page.locator('#reservations [data-rv-party="1"]').click();
   await idle(page);

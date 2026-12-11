@@ -1,8 +1,8 @@
 {
   "mode": "red",
-  "commit": "51c631b",
-  "passed": 85,
-  "total": 85,
+  "commit": "426d6c4",
+  "passed": 86,
+  "total": 86,
   "status": "PASS",
   "checks": [
     {
@@ -183,7 +183,7 @@
     {
       "name": "reserva · confirmada con referencia; el plano la marca",
       "ok": true,
-      "detail": "DEMO-UPGNC"
+      "detail": "DEMO-08ICJ"
     },
     {
       "name": "reserva · cancelar libera la mesa",
@@ -194,6 +194,11 @@
       "name": "reserva · cambiar la hora suelta la retención y vuelve a validar la mesa",
       "ok": true,
       "detail": "fase selected · retenciones 0"
+    },
+    {
+      "name": "reserva · la retención usa la duración configurada (2 s)",
+      "ok": true,
+      "detail": "1983 ms"
     },
     {
       "name": "reserva · la retención caduca y ofrece «volver a retener»",
@@ -338,7 +343,7 @@
     {
       "name": "servidor · dos navegadores a la vez por la misma mesa: UNA retención, la otra recibe «otra persona»",
       "ok": true,
-      "detail": "A holding · B idle · retenciones 1"
+      "detail": "A idle · B holding · retenciones 1"
     },
     {
       "name": "servidor · corte de red al confirmar y reintento: UNA sola reserva, la misma referencia",
