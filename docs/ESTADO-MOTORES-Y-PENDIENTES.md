@@ -750,7 +750,10 @@ Revisión hecha contra GitHub, Vercel y `docs/ROADMAP-EXECUTION-NEXT.md` / `docs
 ### 13.1 Trazabilidad: #88 y #89
 - **Observado:** #88 (corte N) y #89 (corte O) figuran como **MERGED** en `review/motores-27-30` (11/12, 14:26 y 15:37). Se crearon con esa base en lugar de apilarse como #85 → #86 → #87; al subir la rama de revisión, que ya contenía sus commits, GitHub las dio por fusionadas. Nadie pulsó «fusionar»; `main` y Producción no se tocaron.
 - Consecuencia: los commits posteriores del corte O (`204b134`, `cb0a45b`, `b8d2b7a`) están en `feature/visita-respira` y en la revisión, pero en ninguna PR abierta.
-- **Arreglo (13.4, paso 1):** PR nuevas en borrador, apiladas: N `feature/marea-medios` → `feature/visita-conectada`, y O `feature/visita-respira` → `feature/marea-medios`. Regla para el futuro: **una PR de corte nunca tiene como base la rama de revisión.**
+- **Arreglo (13.4, paso 1) · HECHO:**
+  - **#90** (N) sustituye a #88: `feature/marea-medios` → `base/corte-n`, rama puntero nueva en `b3ea6e6` (la revisión tras M2, de donde salió N). Diff: sólo el corte, 19 archivos y 1 commit.
+  - **#91** (O) sustituye a #89: `feature/visita-respira` → `feature/marea-medios`. Diff: 67 archivos y 5 commits, con el arco y el día y noche.
+  - #88 y #89 llevan un comentario que apunta a sus sustitutas. Regla para el futuro: **una PR de corte nunca tiene como base la rama de revisión.**
 
 ### 13.2 Inventario (observado)
 - PR abiertas #58–#87, todas en borrador. Base `main`: #58–#61, #64–#79. Apiladas: #62 → #60, #63 → #62, #80/#81/#82/#84/#85 → `feature/muro-carta`, #83 → `feature/pedido`, #86 → #85, #87 → #86.
@@ -771,7 +774,7 @@ Revisión hecha contra GitHub, Vercel y `docs/ROADMAP-EXECUTION-NEXT.md` / `docs
 
 ### 13.4 Plan de fusión segura (propuesta; fusionar en `main` necesita aprobación explícita del usuario)
 1. **Trazabilidad:** PR en borrador de N y O (13.1).
-2. **PR de integración en borrador** `review/motores-27-30` → `main` (+ este documento), para que corra la CI completa sobre el conjunto real. Diagnosticar y arreglar cada rojo en su rama de corte y volver a integrar. Objetivo: todo verde salvo excepciones documentadas y aceptadas.
+2. **PR de integración en borrador · #92 abierta** (`review/motores-27-30` → `main`; este documento va aparte en #70), para que corra la CI completa sobre el conjunto real. Diagnosticar y arreglar cada rojo en su rama de corte y volver a integrar. Objetivo: todo verde salvo excepciones documentadas y aceptadas.
 3. **Pruebas pesadas en serie** sobre la integración, con red y con recursos locales (las de cada clase 27–43, studio-real-preview, class20, project-model, seo-geo).
 4. **Revisión visual humana** en la Preview conjunta, escritorio y móvil (lo exige el cierre de 21/09).
 5. **Fusión** (sólo con tu «sí» explícito): merge commit normal, sin squash ni rebase, para conservar la historia y que cada PR apilada quede como fusionada. Se despliega Producción.
