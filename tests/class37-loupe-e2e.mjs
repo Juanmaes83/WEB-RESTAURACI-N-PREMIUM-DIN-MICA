@@ -468,9 +468,10 @@ async function magnification(page){
   const zf=page.locator(`#studio [data-lps-path="${KEY}.lens.zoom"]`);
   await zf.fill('4');
   await page.waitForFunction(()=>window.RestaurantLoupe.state().zoom.want===4,null,{timeout:5000}).catch(()=>{});
-  await page.waitForFunction(()=>document.querySelector('#studio [data-lps-res="0"]')?.dataset.lpsLimited==='1',null,{timeout:8000}).catch(()=>{});
-  /* el cambio de aumento repinta el plato y la foto en alta vuelve a cargarse un momento después */
+  /* el cambio de aumento repinta el plato y la foto en alta vuelve a cargarse un momento después;
+     el aviso del panel se lee cuando ya se ha recalculado con ella */
   await page.waitForFunction(()=>!!window.RestaurantLoupe.state().hires,null,{timeout:15000}).catch(()=>{});
+  await page.waitForFunction(()=>document.querySelector('#studio [data-lps-res="0"]')?.dataset.lpsLimited==='1',null,{timeout:8000}).catch(()=>{});
   s=await st(page);
   const lim=await page.evaluate(()=>document.querySelector('#studio [data-lps-res="0"]')?.dataset.lpsLimited);
   check('Studio · pedir ×4: la lente da lo que permite la foto y el panel lo avisa',s.zoom.want===4&&s.zoom.limited&&near(s.zoom.effective,s.zoom.natural.w/s.zoom.shown.w,1e-6)&&lim==='1',
