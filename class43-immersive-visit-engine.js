@@ -218,6 +218,9 @@
         img.dataset.role=l.role;img.dataset.depth=String(l.depth);img.style.objectPosition=tpos;
         const u=await resolve(l.media);if(u)img.src=u;return img;
       }));
+      /* decodificadas ANTES de entrar en el DOM: si no, la vista a través puede quedar sin
+         pintar en reposo (huecos oscuros) hasta la siguiente invalidación */
+      await Promise.all(timgs.map(i=>i.src&&i.decode?i.decode().catch(()=>{}):null));
       box.append(...timgs);box._o=o;box._t=t;
       if(depth<1)await addOpenings(box,t,timgs,depth+1);   // la zona de destino deja ver la suya
       host.insertBefore(box,host.firstChild);               // detrás de todas las capas
