@@ -150,7 +150,9 @@
   }
   function paintDates(){
     const list=M().dates(settings);
-    if(!list.includes(view.date))view.date=list[0]||'';
+    /* por defecto, el primer día abierto que aún tenga horas: a última hora «hoy» ya no tiene ninguna y
+       dejaba al visitante (y a la retención) sin hora. Si el visitante eligió un día, se respeta. */
+    if(!list.includes(view.date))view.date=list.find(d=>M().times(settings,d).length)||list[0]||'';
     refs.date.replaceChildren(...list.map(d=>{const o=el('option','',M().dateLabel(d));o.value=d;return o}));
     refs.date.value=view.date;
   }
@@ -259,7 +261,8 @@
     /* acciones según la fase */
     const A=[];const btn=(txt,act,cls='rv-btn')=>{const b=el('button',cls,txt);b.type='button';b.dataset.rvAct=act;b.disabled=pending;return b};
     const book=M().canBook(s,t);
-    if(phase==='selected'&&st==='free')A.push(book?btn(L.book,'hold','rv-btn rv-primary'):btn(L.request,'request','rv-btn rv-primary'));
+    /* sin hora elegida (día sin horas) no se puede retener ni solicitar */
+    if(phase==='selected'&&st==='free'){const b=book?btn(L.book,'hold','rv-btn rv-primary'):btn(L.request,'request','rv-btn rv-primary');if(!view.time)b.disabled=true;A.push(b)}
     if(phase==='selected'&&!book)A.push(el('p','rv-help',L.requestHelp));
     if(phase==='holding')A.push(btn(L.release,'release'));
     if(phase==='expired')A.push(btn(L.retry,'hold','rv-btn rv-primary'));
@@ -358,7 +361,7 @@
   /* ------------------------------------------------------------------ retención y reserva */
   const qOf=()=>({table:view.selected,date:view.date,time:view.time,party:view.party});
   async function placeHold(){
-    const t=table(view.selected);if(!t||pending)return;
+    const t=table(view.selected);if(!t||pending||!view.time)return;
     pending=true;message='';paintCard();
     try{
       const r=await provider.hold({...qOf(),current:hold?.id||null});
