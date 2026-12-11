@@ -694,8 +694,8 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
   - Capas Nano Banana 3 en las 6 escenas con el método híbrido (16,5 créditos; acumulado de la clase, 34,5).
   - class43 72/72 con red y con recursos locales.
   - Integrado en `review/motores-27-30` **d2a5d4f**. Regresiones en serie, en verde: class43 ×2, studio-real-preview, class20, class28 72/72, class41 86/86, class42 50/50 y class38 54/54 al repetirla (intermitente de 2 px en «arrastre»).
-  - Pendiente: comprobar que el alias de Vercel pasa de 277aa24 a d2a5d4f, y la decisión del usuario sobre la buganvilla añadida en la fachada.
-- **Corte M2 · Aberturas vivas (#87, `feature/visita-conectada` d42421c): EN CURSO.**
+  - Vercel comprobado: el alias sirve d2a5d4f (`dpl_6M7sN8Wjsagf3XcVbMvAkTTzy5Rr`, READY). Pendiente: la decisión del usuario sobre la buganvilla añadida en la fachada.
+- **Corte M2 · Aberturas vivas (#87, `feature/visita-conectada` 1dffc3d, con los scripts del método híbrido en `scripts/immersive-visit/`): EN CURSO.**
   - Petición del usuario: inmersión entre zonas a través de puertas, ventanas y arcos, más personas y platos recortados, sumándolo a lo anterior.
   - Hechos el modelo, el motor y los datos de LÚMINA y MAREA, y las máscaras de huecos.
   - Bloqueante: la vista a través no se pinta en reposo (problema de rasterizado).
