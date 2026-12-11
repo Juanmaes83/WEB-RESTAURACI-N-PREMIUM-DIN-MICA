@@ -10,9 +10,9 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Diecinueve PR en borrador de esta línea (#64 a #83), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 42.
-  - Además: el arreglo de «Módulos» (#68), este documento (#70) y las pruebas con red y con recursos locales (#77).
+- Veintiuna PR en borrador de esta línea (#64 a #85), ninguna fusionada en `main`, nada en Producción.
+  - Motores: Class 27 a 43.
+  - Además: el arreglo de «Módulos» (#68), este documento (#70), las pruebas con red y con recursos locales (#77) y el arreglo del guardado obsoleto en la Preview del Studio (#84).
 - Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
 - Tras unir el Muro (Class 38) en la rama de revisión se han vuelto a pasar, en serie y en los dos modos, el Muro, Pedido, Lupa, Módulos, la ficha compartida, la Preview real del Studio y el Project State (sección 7.1).
 - 17 vídeos de referencia archivados en GitHub con su análisis.
@@ -21,7 +21,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 - Tras unir la Luz rasante (Class 40) en la rama de revisión (commit `8316b7f`) se han vuelto a pasar en serie: Luz rasante en los dos modos (116/116), Medidor 123/123, Muro 54/54, Lupa 58/58, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir Reservas (Class 41) en la rama de revisión (commit `5bc6a5d`) se han vuelto a pasar en serie: Reservas en los dos modos (78/78), Luz rasante 116/116, Muro 54/54, Medidor 123/123, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir Del obrador a la caja (Class 42) en la rama de revisión (commit `3ec9e6a`) se han vuelto a pasar en serie: el obrador en los dos modos (50/50), Pedido 50/50, Pizza Slice Orbit, Half Orbit 24/24, Reservas 78/78, Muro 54/54, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
-- Siguiente pieza: **Visita inmersiva** (sección 4.12).
+- Tras unir la Visita inmersiva (Class 43) en la rama de revisión (commits `607a32d` y `fe8c060`, sobre tu `c133333`) se han vuelto a pasar en serie: la Visita en los dos modos (54/54), el obrador en los dos modos (50/50, tras corregir una carrera de su prueba, ver sección 7), Reservas 78/78, Muro 54/54, Medidor 123/123, Luz rasante 116/116, Pizza Slice Orbit 94/94, Half Orbit 24/24, gobernanza 22/22, la Preview real del Studio en los dos modos y el Project Model. Preview comprobada en Vercel (sección 7).
+- La sección 4 queda cubierta con pilotos de demostración (4.1 a 4.12). **Siguiente pieza: por decidir.** Opciones: las variantes de la sección 5, la ampliación de 4.12 (cocina, día y noche, clip por zona) o el corte de medios de MAREA (sección 7).
 
 ### 1.1 Hecho
 
@@ -44,6 +45,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #80 | Class 39 · Medidor (dial semicircular que traduce un atributo del plato —picante por defecto; curación, maduración o graduación desde el Studio— y filtra la carta por intensidad; aguja con muelle, cifra que es la lectura de la aguja, «Sin dato», valores de demostración marcados) | vídeos 093104 MOLTEN y 234831 sprig | 123/123 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 | #82 | Class 41 · Reservas con elección de mesa (plano 2D, lista accesible y vista 3D de las mismas mesas; fecha, hora y comensales; retención con cuenta atrás, confirmación o solicitud; foto «vista desde la mesa»; disponibilidad SIMULADA y contrato de proxy probado con un doble tipo OpenResto) | sección 10 | 78/78 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 | #83 | Class 42 · Del obrador a la caja (pizzas en arco; tabla cenital con cuatro etapas registradas al mismo círculo —masa, ingredientes, horno, corte—; la pizza cortada cae en su caja; «Añadir al pedido» con el id del plato de la carta; sigue al Half Orbit; 10 fotos DEMO con Nano Banana 2.1; precios ficticios en `presets/OBRADOR-PRUEBA.json`) | sección 8 · referencia PALA | 50/50 en su rama y en revisión (en revisión, en los dos modos) | Borrador, apilada sobre #71 (`feature/pedido`) |
+| #84 | Arreglo · la Preview del Studio volvía al motor anterior: un motor orbital cargado tarde restauraba el modo guardado tras leer el almacenamiento y pisaba la elección en vivo (Half Orbit) | diagnóstico de la sección 7 | prueba de carrera 6/11 → 11/11 en los dos modos; CI 1/180 con el arreglo | Borrador, sobre #78 |
+| #85 | Class 43 · Visita inmersiva por zonas (portada ligera; una escena por zona —fija, en capas registradas o con paso por la puerta—; índice, anterior/siguiente, Reservar y Salir; teclado, móvil y movimiento reducido; LÚMINA guiada con terraza en 3 capas y MAREA libre; 9 imágenes DEMO con Nano Banana 2.1) | sección 9 · referencia Santorini | 54/54 en su rama y en revisión, en los dos modos | Borrador, sobre #78 |
 | #81 | Class 40 · Luz rasante (la foto cenital del plato reiluminada en WebGL con su mapa de normales; la luz sigue al cursor, al dedo, al teclado o al scroll; sombra de contacto, «Foto original»; 12 mapas DEMO con Nano Banana 2.1) | vídeo 234239 SHIO | 116/116 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 
 Cada PR lleva:
@@ -311,9 +314,24 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 **Responsable:** Claude Code. Preparar un piloto con una pizza, inventario de medios y conexión con Pedido en modo de prueba. Completar la revisión comercial con fotos propias y precios confirmados. [Encargo y aceptación](#8-encargo-a-claude-code--del-obrador-a-la-caja)
 
-### 4.12 Experiencia «Visita inmersiva por zonas» · **EMPEZADA (solo medios)**
+### 4.12 Experiencia «Visita inmersiva por zonas» — Class 43 · **HECHO (piloto con medios DEMO)**, PR #85 (rama `feature/visita-inmersiva`)
 
-> 11/12/2026: sin módulo ni rama todavía. Generadas 3 escenas DEMO 16:9 a 2k (2752×1536) con **Nano Banana 2.1** (Higgsfield), **6 créditos**, para probar el recorrido mientras llegan las fotos del local. No están en el repositorio; se recuperan por su job:
+> Hecho el 11/12/2026. PR en borrador sobre `feature/muro-carta` (#78). Detalle en `docs/CLASS-43-IMMERSIVE-VISIT.md`; vídeos en `tests/video/immersive-visit-*.mp4`. Módulo `modules.immersiveVisit`, apagado por defecto: apagado no descarga nada.
+> - **Observado** en la referencia: cambio de escena a través de las contraventanas, planos que se mueven por separado, terraza con mesa en primer plano. **Inferido:** planos registrados a la foto con desplazamiento por profundidad y una máscara de paso, hechos con transformaciones DOM y `clip-path`, sin WebGL.
+> - **Reutiliza** el registro de Anchor Scenes (Class 9), la separación de planos de Depth Carousel (Class 8), el patrón de módulo de las Class 38 a 42, la Media Library y `.reserve-open` con Reservas (Class 41). Sin Reservas, «Reservar» abre el enlace de reserva o el diálogo.
+> - **Recorridos:** LÚMINA guiado (fachada → por la puerta → sala → terraza en 3 capas; la cocina está declarada sin foto y se omite). MAREA libre en `presets/MAREA-MENU-WALL.json` (barra → por la puerta del fondo → la brasa → la terraza del puerto).
+> - **Studio («Visita 2.5D»):** publicar, textos, guiado o libre, zona inicial, fuerza del movimiento y aviso DEMO; por zona, nombre, textos, punto de interés, botón y destino, enlace, foto (subir o Media Library), «Ver en la visita», orden, quitar y añadir; en «Avanzado», capas y portal.
+> - **Commit probado:** `e4324c9` (rama) y `fe8c060` (revisión). class43 **54/54 con red y con recursos locales** en los dos. En la rama, además: class38 53/53 en los dos modos, class11 94/94, class24 24/24, studio-real-preview y project-model PASS.
+> - **Medidas** (Chromium sin GPU): en reposo, la terraza en capas difiere de la foto original 3,7/255 de media (0,7 % de píxeles muy distintos: la silla de detrás de la mesa, que no está en ninguna capa). Peso: escena fija 208 KB, escena en capas 243 KB (la foto de respaldo no se descarga). Fotograma: fija p50/p95 16,7/16,7 ms; en capas 16,7/33,4 ms con 2 fotogramas de más de 50 ms. Queda medir en un móvil real.
+> - **Medios:** 9 imágenes DEMO con **Nano Banana 2.1** (`nano_banana_2_1`), 1920×1072 WebP, **18 créditos** en total: las 3 escenas de LÚMINA de abajo (6), las capas de fondo e intermedia de la terraza (6; la edición «solo la mesa» salió inutilizable y la mesa se recortó a mano de la foto original) y 3 escenas de MAREA (6). Procedencia en `assets/immersive-visit/PROVENANCE.json`. Saldo de Higgsfield tras la generación: 1135,5 créditos.
+> - **PENDIENTE:** fotos reales del local (ficha 6.2) y su paquete de capas con relleno; cocina de LÚMINA; día y noche, clip por zona, enlace a Bodega y audio (sección 9).
+> **Cómo probarlo en la Preview:**
+> 1. Studio → «Visita 2.5D» → Publicar. Baja hasta «Conoce el restaurante antes de venir», justo antes de la sección «Visita».
+> 2. «Explorar el restaurante» → «Entrar»: la sala aparece a través de la puerta. Elige la terraza en el índice y mueve el ratón: la mesa, la terraza y el mar se desplazan por separado.
+> 3. Para MAREA, Studio → Proyecto → «Importar JSON» → `presets/MAREA-MENU-WALL.json`.
+>
+> Primer paso, del 11/12/2026 (escenas de LÚMINA, conservadas):
+> Generadas 3 escenas DEMO 16:9 a 2k (2752×1536) con **Nano Banana 2.1** (Higgsfield), **6 créditos**, para probar el recorrido mientras llegan las fotos del local. No están en el repositorio; se recuperan por su job:
 > - fachada (puerta entreabierta, olivo, adoquines): job `8a4e6d66-8247-44f4-99a2-bd3af0565271`, semilla 4301, sha256 PNG `ee5f1303…20a7`;
 > - sala (arcos, barra de mármol, comensales): job `c12b38d3-28e6-4134-893e-983f7f5fc25f`, semilla 4302, sha256 `c2624705…2e18`;
 > - terraza (mesa de mármol en primer plano, mar, atardecer): job `94b7fdb6-cf14-44da-bf96-22f59e3e8e26`, semilla 4303, sha256 `e3f33d46…092e`.
@@ -383,12 +401,15 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/luz-rasante` | #81 | Class 40 (base: `feature/muro-carta`) |
 | `feature/reservas` | #82 | Class 41 (base: `feature/muro-carta`) |
 | `feature/obrador` | #83 | Class 42 (base: `feature/pedido`) |
+| `fix/preview-guardado-obsoleto` | #84 | arreglo de la Preview del Studio (base: `feature/muro-carta`) |
+| `feature/visita-inmersiva` | #85 | Class 43 (base: `feature/muro-carta`) |
 
-Más dos ramas sin PR:
+Más tres ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
+- `diag/studio-half-orbit`: instrumentación y workflow del diagnóstico de Half Orbit (sección 7). No se fusiona.
 
-**Siguiente pieza:** 4.12 Visita inmersiva, según la sección 4.
+**Siguiente pieza:** por decidir (ver sección 1).
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -424,7 +445,14 @@ Más dos ramas sin PR:
 ## 7. Pendientes operativos
 
 - **Auditoría del 11/12/2026:** la Preview canónica está READY en `3ec9e6a` y sirve los motores Class 39, 40, 41 y 42 y el preset `OBRADOR-PRUEBA.json`. En el último commit de #78 (`8e50982`) pasan los 14 workflows consultados, incluidos Class 05/06 y SEO GEO Foundation. La #79 sigue en borrador. [Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/) · [Checks #78](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/78/checks)
+- **Preview comprobada el 11/12/2026, con la Visita:** el despliegue `dpl_5Dub4FNZR5yqfPQxaXhKeXgDS5mJ` está READY con `fe8c060`, y la URL de rama sirve ese commit. Comprobados con el conector de Vercel, con HTTP 200: `class4-config.js` (idéntico byte a byte), `class43-immersive-visit-model.js` y `assets/immersive-visit/PROVENANCE.json`. En los tres, el etag es el md5 del archivo en `fe8c060`.
 - **Regresión compartida por diagnosticar:** el check de Class 40 en #81 y el de Class 42 en #83 contienen pruebas específicas en verde (116/116 en los dos modos y 50/50 con red, respectivamente). Ambos workflows quedan en rojo al esperar Half Orbit en el iframe de Studio (`tests/studio-real-preview-e2e.mjs:57`). El mismo tiempo de espera aparece en una regresión del Muro de #80 y en Studio Real Preview C1 de #83. Al fallar también en el flujo con red de #83, queda pendiente identificar la causa. Mantener las aserciones y recoger estado del padre, del iframe y de la carga del motor al reproducirlo. [CI #81](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48676450449) · [CI #83](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48739372302)
+  - **Diagnosticada (11/12/2026), Claude Code.** Rama aislada `diag/studio-half-orbit` con la aserción y el tiempo de espera intactos. Al fallar se vuelca la configuración del padre y del iframe, el motor activo, las peticiones fallidas, los errores de consola y la pila de cada escritura del selector. Matriz con red y con recursos locales, 3 fragmentos × 6 vueltas.
+    - **Observado:** sin arreglo, 0/18 fallos con red y 7/18 con recursos locales; ninguna petición fallida ni error de consola. En los fallos, el iframe recibe Half Orbit y después vuelve al modo guardado cuando un motor orbital cargado tarde termina de leer el almacenamiento.
+    - **Causa:** Class 7, 8, 9, 10, 11, 24 y 25 restauran el modo guardado tras un `await` sin comprobar si el selector cambió mientras tanto. Los recursos locales solo cambian el orden de llegada.
+    - **Arreglo en #84:** cada motor anota la elección antes de esperar y solo aplica lo guardado si nadie eligió otra cosa. Prueba de carrera nueva (`tests/studio-preview-motion-race-e2e.mjs`, almacenamiento del iframe retrasado 1,8 s): sin arreglo 6/11, con arreglo 11/11 en los dos modos. CI con el arreglo: **1 fallo en 180 vueltas**. Ese caso residual (cambio a Depth Carousel 149 ms después de Half Orbit, sin restauración) no tiene pila capturada y queda abierto en #84.
+    - Fuera del corte: `main`, la concurrencia global y el tiempo de espera de 30 s. `class12-pizza-premium` falla 89/90 con y sin el arreglo (anterior, anotado en #84). [PR #84](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/84)
+- **Carrera de la prueba de Class 42, corregida** (11/12/2026, commit `7fa0fac` en `feature/obrador`, unido en revisión). La prueba elegía el preset cuando `RestaurantStudioConfig` ya existía pero antes de que el Studio enlazara «Importar JSON» (eso ocurre tras leer el almacenamiento), y el archivo se perdía sin error. En revisión falló en 2 de 3 pasadas completas y en 2 de 56 importaciones sueltas; en `c133333`, ningún fallo en 4 pasadas y 12 importaciones. La Visita no interviene (no está activa en ese preset); solo cambia el momento. Con `loadProject` retrasado 1,5 s se pierden 4 de 4 sin la espera y 0 de 4 con ella. Ahora espera al manejador de `#undo-btn`, que se asigna en la misma instrucción. Las aserciones no cambian. Afecta solo a la prueba: una persona no puede importar antes de abrir el Studio. Class 39 y 40 ya reintentan; **Class 41 importa tras recargar con el mismo patrón** y hoy pasa: pendiente aplicarle la misma espera.
 - **Coherencia de medios y fichas de MAREA:** `MAREA-ORDER`, `MAREA-CONVEYOR` y `MAREA-CLASS06` comparten tres URLs de la carta de LÚMINA con otros platos. `OBRADOR-PRUEBA` hereda esas tres imágenes en sus platos adicionales, además de tener sus propias imágenes para las pizzas. Corregir en un corte de medios separado, contrastando cada foto y texto con su plato. `MAREA-SYNCED-CATALOG` tiene platos `m-01` a `m-03` y textos de detalle bajo `dish-01` a `dish-03`. Revisar el contenido en ES/EN antes de asociarlo a los IDs correctos. Validar importación, ficha y Pedido donde aplique.
 
 - Revisión por Codex de las PR #64 a #76. Ninguna está aprobada todavía.
@@ -522,7 +550,7 @@ Desarrollar una **experiencia modular opcional** que conserva la pizza seleccion
 
 ## 9. Encargo para Claude Code · Visita inmersiva al restaurante
 
-**Responsable de implementación:** Claude Code. **Estado:** en cola como 4.12. **Área:** catálogo de Motores, como módulo opcional de Experiencia o Visita.
+**Responsable de implementación:** Claude Code. **Estado:** primer corte hecho como 4.12 (PR #85, piloto con medios DEMO). Falta validarlo con las fotos del local. **Área:** catálogo de Motores, como módulo opcional de Experiencia o Visita.
 
 ### Qué queremos ofrecer
 
