@@ -306,9 +306,16 @@ for(const brand of (process.env.ONLY==='studio'?[]:['LÚMINA','MAREA']))for(cons
 
   /* «Ver la ficha» */
   const cur=(await st(page)).active,dish=E.items.find(i=>i.id===cur).dishId;
+  /* diagnóstico: «Ver la ficha» falló alguna vez en la CI sin poder reproducirse en local; si vuelve a
+     fallar, la salida dice qué adaptador había, si el plato existía y quién estaba al frente de la órbita */
+  await page.evaluate(d=>{window.__vf=[];const t0=performance.now();const log=x=>window.__vf.push(Math.round(performance.now()-t0)+':'+x);
+    window.addEventListener('restaurant:class6-open-dish',e=>{const el=document.querySelector(`#orbit-stage .orbit-dish[data-id="${e.detail.id}"]`);log('pide '+e.detail.id+' existe='+!!el+' frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id))},true);
+    log('adaptador='+window.RestaurantProductDetail?.activeAdapter?.()+' plato='+d+' botón oculto='+document.querySelector('#relight .lr-open')?.hidden);
+    let n=0;const iv=setInterval(()=>{log('frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id)+' ficha='+document.documentElement.dataset.dishDetail);if(++n>20)clearInterval(iv)},200)},dish);
   await press(page,P.how,'#relight .lr-open');
   await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id,dish,{timeout:15000}).catch(()=>{});
   const det=await page.evaluate(()=>({open:document.documentElement.dataset.dishDetail,id:document.querySelector('#detail-visual .orbit-dish')?.dataset.id}));
+  if(!(det.open==='open'&&det.id===dish))console.log('DIAG «Ver la ficha»',tag,JSON.stringify(await page.evaluate(()=>window.__vf)));
   check(`${tag} · «${E.labels.open}» abre la ficha compartida de ESE plato`,det.open==='open'&&det.id===dish,JSON.stringify(det));
   await page.keyboard.press('Escape');
   await page.waitForFunction(()=>document.documentElement.dataset.dishDetail!=='open',null,{timeout:6000}).catch(()=>{});
