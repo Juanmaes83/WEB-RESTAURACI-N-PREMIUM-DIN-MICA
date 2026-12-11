@@ -857,7 +857,9 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
   - **class43, «Aberturas vivas» apagado (portal clásico):** el recorte del portal dura poco y la muestra única cayó cuando ya había acabado (clip `none`).
   - **Arreglo:** ahora se mira cada fotograma desde el clic y se guarda el primero con la sala recortada al hueco. La comprobación no cambia. `a67c579`, cadena M2 → N → O.
   - Resultado: 100/100 con red y con recursos locales + CPU ×4; en review, 125/125 en ambos modos.
-- **Integración @ `307bff9`.**
+- **Integración @ `307bff9`: CI del #92 40/40 en una sola vuelta** (criterio A cumplido, 11/12/2026).
+  - Preview de Vercel `dpl_9qxPDjuLW5WRWEKp1dhCnDRnxVMw` en estado READY; sirve `307bff9`, y se ha comprobado que incluye los arreglos de class6 (#95) y class41.
+  - **Pendiente:** revisión visual del usuario y su «sí» explícito para fusionar en `main`, que publica en Producción. Rollback preparado a `dpl_2233ixmfU2bRK4Q2ABFNqKZtxaCx`.
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
