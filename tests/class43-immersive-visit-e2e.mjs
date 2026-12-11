@@ -958,7 +958,8 @@ const metrics={};
   await frame(page);
   await page.screenshot({path:path.join(OUT,'s-03-marea-barra.png')});
   await page.locator('#immersive-visit .ivs-cta').click();
-  await sleep(300);
+  /* como en los otros cruces: se lee la vía cuando el cruce ha empezado, no a los 300 ms fijos */
+  await page.waitForFunction(()=>!!document.querySelector('#immersive-visit .ivs-scene.is-incoming'),null,{timeout:8000}).catch(()=>{});await sleep(120);
   const mvia=await page.evaluate(()=>document.querySelector('#immersive-visit').dataset.ivsVia);
   await settled(page);ms=await st(page);
   check('MAREA · «Pasar a la cocina» cruza la puerta del fondo de la barra (por la abertura) y llega a la brasa (con sus planos)',mvia===(M.openingTo(MS,MT[0],MT[1].id)?'opening':'portal')&&ms.scene===MT[1].id&&file(ms.layers[0].src)===file(M.mediaFor(MT[1])[0].src),`${mvia} · ${ms.scene} · ${file(ms.layers[0].src)}`);
