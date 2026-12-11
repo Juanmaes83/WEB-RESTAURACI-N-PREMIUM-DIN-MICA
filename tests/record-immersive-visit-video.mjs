@@ -11,6 +11,10 @@
    cámara deriva sola y, al desplazar la página, avanza (los planos cercanos crecen más); de la
    sala a la terraza se pasa por el arco (portal en dos tiempos, con velo).
 
+   Corte M2 (aberturas vivas): por la puerta y las ventanas de la fachada se ve la sala; en
+   escritorio el puntero pasa por una ventana (se ilumina su hueco) y «Entrar» cruza la puerta
+   en un solo plano; desde la sala, por el arco se ve la terraza y se cruza igual.
+
    Uso:    node tests/record-immersive-visit-video.mjs
    Salida: tests/video/immersive-visit-desktop.mp4 · immersive-visit-mobile.mp4
 */
@@ -51,6 +55,9 @@ async function record(name,viewport,isMobile){
   await pause(900);
   await press('#immersive-visit .ivs-explore');await idle();await pause(600);
   await sweep(.3,.7);await pause(500);
+  /* corte M2: el puntero se asoma a una ventana (su hueco se ilumina) */
+  if(!isMobile){const h=page.locator('#immersive-visit .ivs-hole:not([hidden])').nth(1);const r=await h.boundingBox().catch(()=>null);
+    if(r){await page.mouse.move(r.x+r.width/2,r.y+r.height/2,{steps:24});await pause(1400)}}
   await press('#immersive-visit .ivs-cta');            // «Entrar»: por la puerta
   await idle();await pause(1600);
   /* corte M: cámara viva (deriva sin puntero) y avance de cámara con el desplazamiento */

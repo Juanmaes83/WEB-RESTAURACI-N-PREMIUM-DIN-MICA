@@ -26,6 +26,14 @@
       de cruzarla, el bucle se para fuera de la vista; Studio: interruptores de deriva y
       desenfoque, y una foto propia nueva deja la zona en foto fija.
 
+  10. ABERTURAS VIVAS (corte M2): la pared lleva máscara y por sus huecos se ve la zona de
+      destino, que los cubre; con el puntero, la vista se queda atrás frente a la pared; el
+      cruce por un hueco termina exactamente en la escena siguiente (píxeles justo antes y justo
+      después del relevo); botones de hueco con ratón y con teclado (y ocultos si apenas
+      asoman); movimiento reducido: cambio instantáneo y vista quieta; «Aberturas vivas»
+      apagado devuelve el portal clásico; MAREA en escritorio y en móvil; precarga de lo que
+      se ve por las aberturas; editor de aberturas en el Studio.
+
    Ningún texto ni id está escrito aquí: todo se lee de la configuración.
 
    Uso:  node tests/class43-immersive-visit-e2e.mjs [baseUrl]
@@ -114,6 +122,22 @@ async function toVisit(page){
   await page.waitForFunction(()=>window.RestaurantImmersiveVisit.state().cover.src,null,{timeout:10000}).catch(()=>{});
   await page.evaluate(()=>document.querySelector('#immersive-visit .ivs-cover-img')?.decode?.().catch(()=>{}));
 }
+/* diferencia media (0–255) entre dos capturas PNG, en todo el marco o sólo en unos rectángulos (px CSS) */
+const pxDiff=(page,a,b,rects=null,dpr=1)=>page.evaluate(async([a,b,rects,dpr])=>{const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='data:image/png;base64,'+s});
+  const [A,B]=await Promise.all([load(a),load(b)]),w=A.width,h=A.height,c=new OffscreenCanvas(w,h),g=c.getContext('2d',{willReadFrequently:true});
+  g.drawImage(A,0,0);const da=g.getImageData(0,0,w,h).data;g.clearRect(0,0,w,h);g.drawImage(B,0,0);const db=g.getImageData(0,0,w,h).data;
+  const inR=(x,y)=>!rects||rects.some(r=>x>=r.left*dpr&&x<(r.left+r.width)*dpr&&y>=r.top*dpr&&y<(r.top+r.height)*dpr);
+  let sum=0,big=0,n=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!inR(x,y))continue;const i=(y*w+x)*4;const d=(Math.abs(da[i]-db[i])+Math.abs(da[i+1]-db[i+1])+Math.abs(da[i+2]-db[i+2]))/3;sum+=d;n++;if(d>40)big++}
+  return {mean:+(sum/Math.max(1,n)).toFixed(2),over40:+(100*big/Math.max(1,n)).toFixed(2),px:n}},[a,b,rects,dpr]);
+/* alineación: desplazamiento (px CSS, ±8) que mejor casa dos capturas en gris a media escala */
+const alignDiff=(page,a,b)=>page.evaluate(async([a,b])=>{const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src='data:image/png;base64,'+s});
+  const [A,B]=await Promise.all([load(a),load(b)]),w=A.width>>1,h=A.height>>1,c=new OffscreenCanvas(w,h),g=c.getContext('2d',{willReadFrequently:true});
+  const gray=I=>{g.clearRect(0,0,w,h);g.drawImage(I,0,0,w,h);const d=g.getImageData(0,0,w,h).data,o=new Float32Array(w*h);for(let i=0;i<w*h;i++)o[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3;return o};
+  const ga=gray(A),gb=gray(B),m=8;let best={mean:1e9,dx:0,dy:0};
+  for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){let s=0,n=0;for(let y=m;y<h-m;y+=2)for(let x=m;x<w-m;x+=2){s+=Math.abs(ga[y*w+x]-gb[(y+dy)*w+x+dx]);n++}
+    const v=s/n;if(v<best.mean)best={mean:+v.toFixed(2),dx:dx*2,dy:dy*2}}
+  return best},[a,b]);
+const shot=async(page,clip)=>(await page.screenshot({clip})).toString('base64');
 const layerShift=t=>{const m=/translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(t||'');return m?{x:+m[1],y:+m[2]}:{x:NaN,y:NaN}};
 async function frame(page){await page.evaluate(()=>{const v=document.querySelector('#immersive-visit .ivs-viewer');scrollTo({top:scrollY+v.getBoundingClientRect().top-90,behavior:'instant'})});await sleep(150)}
 
@@ -160,8 +184,12 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   const wantNext=M.mediaFor(T[1]).map(m=>file(m.src));
   check('explorar · empieza en la zona inicial (en capas si tiene paquete), el foco en la escena',s.scene===S.start&&s.mode===(T[0].layered?'layers':'photo')&&s.index===0&&
     await page.evaluate(()=>document.activeElement?.classList.contains('ivs-stage')),`${s.scene} · ${s.mode}`);
-  check('carga · al entrar: la zona actual y como máximo la siguiente (nada de la terraza todavía)',
-    inside.every(f=>[file(T[0].photo.src),...M.mediaFor(T[0]).map(m=>file(m.src)),...wantNext].includes(f))&&!inside.some(f=>M.mediaFor(T[2]).some(m=>file(m.src)===f)),inside.join());
+  /* corte M2: lo que se ve por las aberturas de la zona actual también se carga (la terraza se
+     ve desde la sala, que se ve desde la fachada); nada fuera de eso y de la siguiente */
+  const wantThrough=[...M.throughMedia(S,T[0]),...M.throughMedia(S,T[1])].map(m=>file(m.src));
+  check('carga · al entrar: la zona actual, lo que se ve por sus aberturas y como máximo la siguiente; nada más',
+    inside.every(f=>[file(T[0].photo.src),...M.mediaFor(T[0]).map(m=>file(m.src)),...wantNext,...wantThrough].includes(f))&&
+    (S.liveOpenings===false||M.throughMedia(S,T[0]).every(m=>inside.includes(file(m.src)))),inside.join());
   check('tarjeta · antetítulo, nombre, texto, botón y enlace secundario de la zona; índice con la actual marcada',
     s.card.name===T[0].name&&s.card.text===T[0].text&&s.card.cta===T[0].cta.label&&s.index_buttons.join()===T.map(x=>x.zone).join()&&
     await page.evaluate(()=>document.querySelector('#immersive-visit .ivs-zone[aria-current="step"]')?.dataset.ivsGo==='0')&&
@@ -203,10 +231,13 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   await page.screenshot({path:path.join(OUT,'d-03-portal.png')});
   await settled(page);
   s=await st(page);
-  const P=T[0].portal;
-  check('portal · la zona siguiente aparece recortada al hueco de la puerta y la fachada se acerca a él',
-    mid.via==='portal'&&mid.incoming===T[1].id&&/^inset\(/.test(mid.clip)&&mid.clip!=='inset(0px)'&&mid.origin.startsWith(`${P.x*100}%`),JSON.stringify(mid));
-  check('portal · en dos tiempos: un velo ilumina el hueco mientras se cruza; el hueco, medido sobre el marco',mid.veil>0&&/"x":/.test(mid.portal),`${mid.veil} · ${mid.portal}`);
+  /* corte M2: con aberturas vivas, «Entrar» cruza POR EL HUECO (la fachada crece hacia la
+     puerta y la sala, que ya se veía detrás, toma el relevo); el portal clásico se prueba abajo
+     con «Aberturas vivas» apagado */
+  const OP=M.openingTo(S,T[0],T[1].id),mp=mid.portal?JSON.parse(mid.portal):{};
+  check('abertura · «Entrar» cruza por el hueco de la puerta: la fachada crece hacia él y la sala, detrás, toma el relevo',
+    !!OP&&mid.via==='opening'&&mp.to===T[1].id&&mp.hole===OP.cross&&mp.scale>1.5&&Math.abs(parseFloat(mid.origin)-mp.x*100)<.5,JSON.stringify(mid));
+  check('abertura · un velo ilumina el hueco mientras se cruza; el hueco, medido sobre el marco',mid.veil>0&&/"x":/.test(mid.portal),`${mid.veil} · ${mid.portal}`);
   check('portal · al terminar: la sala, entera, una sola escena visible',s.scene===T[1].id&&!s.busy&&
     await page.evaluate(()=>document.querySelectorAll('#immersive-visit .ivs-scene.is-on').length===1&&!document.querySelector('#immersive-visit .ivs-scene.is-incoming')),s.scene);
   await page.screenshot({path:path.join(OUT,'d-04-sala.png')});
@@ -216,8 +247,9 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   await settled(page);
   await page.waitForFunction(()=>window.RestaurantImmersiveVisit.state().mode==='layers',null,{timeout:10000}).catch(()=>{});
   s=await st(page);
-  check('índice · salta a la terraza con un fundido; escena en capas con sus planos y profundidades',
-    s.scene===T[2].id&&s.via==='index'&&s.mode==='layers'&&s.layers.map(l=>`${l.role}:${l.depth}`).join()===T[2].layers.map(l=>`${l.role}:${l.depth}`).join(),s.layers.map(l=>`${l.role}:${l.depth}`).join());
+  const viaIdx=M.openingTo(S,T[1],T[2].id)?'opening':'index';
+  check('índice · salta a la terraza (cruzando la abertura si se ve desde la sala; si no, fundido); escena en capas con sus planos y profundidades',
+    s.scene===T[2].id&&s.via===viaIdx&&s.mode==='layers'&&s.layers.map(l=>`${l.role}:${l.depth}`).join()===T[2].layers.map(l=>`${l.role}:${l.depth}`).join(),s.layers.map(l=>`${l.role}:${l.depth}`).join());
   await page.mouse.move(box.x+box.width*.95,box.y+box.height*.5,{steps:4});await sleep(150);
   const R=(await st(page)).layers.map(l=>layerShift(l.transform).x);
   await page.mouse.move(box.x+box.width*.05,box.y+box.height*.5,{steps:4});await sleep(150);
@@ -332,7 +364,7 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   const pan=await page.evaluate(()=>{const d=document.querySelector('#immersive-visit').dataset;return {via:d.ivsVia||'',pan:d.ivsPan||'',portal:d.ivsPortal?JSON.parse(d.ivsPortal):null}});
   const mEnd=await st(page);
   check('móvil · MAREA: la puerta del fondo de la barra queda fuera del encuadre; la cámara se desplaza hasta ella y la cruza',
-    pan.via==='portal'&&!!pan.pan&&pan.portal&&pan.portal.x>0&&pan.portal.x<1&&mEnd.scene===MMT[1].id,JSON.stringify({...pan,scene:mEnd.scene}));
+    pan.via===(M.openingTo(M.normalize(MIV),MMT[0],MMT[1].id)?'opening':'portal')&&!!pan.pan&&pan.portal&&pan.portal.x>0&&pan.portal.x<1&&mEnd.scene===MMT[1].id,JSON.stringify({...pan,scene:mEnd.scene}));
   check('móvil · sin errores de JS',errors.length===0,errors.join(' | '));
   await ctx.close();
 }
@@ -414,6 +446,183 @@ const metrics={};
   await ctx.close();
 }
 
+/* ------------------------------------------- 10 · aberturas vivas (corte M2) */
+{
+  const holeTarget=M.holeTarget;
+  check('modelo · botón de hueco: oculto si el marco lo corta y asoma < 24 px; entero pero estrecho → área táctil de 24 px; recortado pero visible → se queda',
+    holeTarget({left:-94.4,top:79,width:94.8,height:109},{W:390,H:488}).hidden&&!holeTarget({left:178,top:167,width:16,height:196},{W:390,H:488}).hidden&&
+    holeTarget({left:178,top:167,width:16,height:196},{W:390,H:488}).width===24&&!holeTarget({left:-23,top:102,width:67.5,height:147},{W:390,H:488}).hidden&&M.HOLE_MIN===24);
+  const L=M.normalize({enabled:true,scenes:[
+    {id:'a',photo:'a.webp',openingMask:'am.webp',openings:[{to:'b',holes:[{x:.5,y:.5,w:.1,h:.3}]}]},
+    {id:'b',photo:'b.webp',openingMask:'bm.webp',openings:[{to:'c',holes:[{x:.5,y:.4,w:.2,h:.4}]},{to:'a',holes:[{x:.2,y:.4,w:.1,h:.2}]}]},
+    {id:'c',layers:[{role:'fondo',media:'cf.webp',depth:0},{role:'primer',media:'cp.webp',depth:1}]},
+    {id:'d',photo:'d.webp',useOpeningMask:false,openingMask:'dm.webp',openings:[{to:'a',holes:[{x:.5,y:.5,w:.1,h:.2}]}]}]});
+  const tm=M.throughMedia(L,L.scenes[0]).map(m=>m.src);
+  check('modelo · precarga de lo que se ve: máscara, zona de detrás y la de detrás de ésta (un nivel), sin repetir; useOpeningMask:false quita la máscara',
+    tm.join()==='am.webp,b.webp,bm.webp,cf.webp,cp.webp,a.webp'&&L.scenes[3].openingMask===null&&M.throughMedia({...L,liveOpenings:false},L.scenes[0]).length===0,tm.join());
+}
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage(),{errors}=track(page);
+  await boot(page);
+  const S=await cfgOf(page),T=M.tour(S);
+  await toVisit(page);
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await frame(page);
+  const clip=await page.locator('#immersive-visit .ivs-stage').boundingBox();
+  await page.mouse.move(clip.x+clip.width*.5,clip.y+clip.height*.98);await sleep(900);
+  let s=await st(page);
+  const ops0=M.openingsOf(S,T[0]);
+  check('M2 · la pared lleva su máscara de huecos y detrás va la zona de destino (anidada un nivel)',
+    ops0.length>0&&s.holed.length===1&&s.holed[0].mask===(T[0].openingMask?'image':'shapes')&&s.openings.map(o=>o.to).join()===ops0.map(o=>o.to).join()&&
+    s.openings.every(o=>o.layers.length===M.mediaFor(T.find(t=>t.id===o.to)).length),JSON.stringify({holed:s.holed,openings:s.openings.map(o=>[o.to,o.layers.length,o.nested.join('+')])}));
+  /* la vista a través cubre cada hueco visible (con su margen) */
+  const cover=await page.evaluate(()=>{const st=document.querySelector('#immersive-visit .ivs-stage').getBoundingClientRect();
+    const on=document.querySelector('#immersive-visit .ivs-scene.is-on');
+    const U=[...on.querySelectorAll(':scope > .ivs-through > .ivs-tlayer')].map(i=>i.getBoundingClientRect()).reduce((a,r)=>({l:Math.min(a.l,r.left),t:Math.min(a.t,r.top),r:Math.max(a.r,r.right),b:Math.max(a.b,r.bottom)}),{l:1e9,t:1e9,r:-1e9,b:-1e9});
+    return [...document.querySelectorAll('#immersive-visit .ivs-hole:not([hidden])')].map(h=>{const r=h.getBoundingClientRect();
+      return {ok:r.left>=U.l-1&&r.right<=U.r+1&&r.top>=U.t-1&&r.bottom<=U.b+1,hole:[r.left,r.top,r.right,r.bottom].map(Math.round),view:[U.l,U.t,U.r,U.b].map(Math.round)}})});
+  check('M2 · la vista a través cubre todos los huecos visibles (nunca se ve el vacío)',cover.length>0&&cover.every(c=>c.ok),JSON.stringify(cover));
+  /* pintada en reposo: con y sin la vista a través, los huecos cambian (antes salían oscuros) */
+  const holeRects=s.holes.map(h=>h.rect);
+  const withThrough=await shot(page,clip);
+  await page.evaluate(()=>document.querySelectorAll('#immersive-visit .ivs-scene.is-on > .ivs-through').forEach(b=>b.style.visibility='hidden'));await sleep(150);
+  const noThrough=await shot(page,clip);
+  await page.evaluate(()=>document.querySelectorAll('#immersive-visit .ivs-scene.is-on > .ivs-through').forEach(b=>b.style.visibility=''));await sleep(150);
+  const dh=await pxDiff(page,withThrough,noThrough,holeRects);
+  check('M2 · en reposo los huecos muestran la zona de detrás (se pinta sin esperar a ninguna invalidación)',dh.mean>12,JSON.stringify(dh));
+  fs.writeFileSync(path.join(OUT,'a-01-fachada-aberturas.png'),Buffer.from(withThrough,'base64'));
+  /* paralaje: la vista a través sigue al puntero menos que la pared (está más lejos) */
+  await page.mouse.move(clip.x+clip.width*.92,clip.y+clip.height*.5,{steps:5});await sleep(900);
+  const a=await st(page);
+  await page.mouse.move(clip.x+clip.width*.08,clip.y+clip.height*.5,{steps:5});await sleep(900);
+  const c=await st(page);
+  const wallSpan=Math.abs(layerShift(a.layers.find(l=>l.role===a.holed[0].role).transform).x-layerShift(c.layers.find(l=>l.role===c.holed[0].role).transform).x);
+  const viewSpan=Math.abs(layerShift(a.openings[0].transform).x-layerShift(c.openings[0].transform).x);
+  check('M2 · paralaje: con el puntero, la vista a través se queda atrás frente a la pared',wallSpan>2&&viewSpan>0&&viewSpan<wallSpan*.8,`pared ${wallSpan.toFixed(1)} px · vista ${viewSpan.toFixed(1)} px`);
+  /* relevo sin salto: el último fotograma del cruce y el primero de la escena siguiente */
+  /* sin puntero ni deriva (lo que se mide es el relevo, no la cámara viva) y con teclado */
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.drift`,false),KEY);
+  await page.mouse.move(2,2);await sleep(1500);
+  await page.locator('#immersive-visit .ivs-cta').focus();await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>document.getAnimations().some(a=>a.effect?.target?.classList?.contains('ivs-through')),null,{timeout:8000});
+  /* 1) al final del cruce, SÓLO la vista a través (la escena siguiente aún transparente) */
+  const pauseAt=fadeAtStart=>page.evaluate(f=>document.getAnimations().filter(a=>a.effect?.target?.closest?.('#immersive-visit')).forEach(a=>{a.pause();
+    const incoming=a.effect.target.classList.contains('is-incoming');a.currentTime=incoming&&f?0:a.effect.getComputedTiming().endTime-1}),fadeAtStart);
+  await pauseAt(true);await sleep(200);
+  const through=await shot(page,clip);
+  /* 2) el último fotograma real del cruce (con el fundido final de la escena siguiente) */
+  await pauseAt(false);await sleep(200);
+  const before=await shot(page,clip);
+  await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='paused'&&a.effect?.target?.closest?.('#immersive-visit')).forEach(a=>a.play()));
+  await settled(page);
+  const after=await shot(page,clip);
+  s=await st(page);
+  const al=await alignDiff(page,through,after),dj=await pxDiff(page,before,after);
+  check('M2 · el cruce llega alineado: la vista a través termina donde está la escena siguiente (desfase ≤ 2 px)',
+    s.scene===T[1].id&&Math.abs(al.dx)<=2&&Math.abs(al.dy)<=2&&al.mean<14,JSON.stringify(al));
+  check('M2 · el relevo no salta: último fotograma del cruce frente al primero de la escena siguiente (diferencia media < 3/255)',
+    dj.mean<3&&dj.over40<1,JSON.stringify(dj));
+  fs.writeFileSync(path.join(OUT,'a-02-relevo-vista.png'),Buffer.from(through,'base64'));fs.writeFileSync(path.join(OUT,'a-03-relevo-despues.png'),Buffer.from(after,'base64'));
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.drift`,true),KEY);await sleep(300);
+  /* botones de hueco: con ratón (una ventana) y con teclado */
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await sleep(300);
+  s=await st(page);
+  const win=s.holes.find(h=>h.hole!==M.openingTo(S,T[0],T[1].id)?.cross)||s.holes[0];
+  check('M2 · un botón por hueco, con su texto para el lector',s.holes.length===ops0.reduce((n,o)=>n+o.holes.length,0)&&s.holes.every(h=>h.label.length>3),s.holes.map(h=>h.label).join(' | '));
+  await page.locator(`#immersive-visit .ivs-hole[data-ivs-to="${win.to}"][data-ivs-hole="${win.hole}"]`).click();
+  await page.waitForFunction(()=>!!document.querySelector('#immersive-visit').dataset.ivsPortal,null,{timeout:4000}).catch(()=>{});
+  const viaHole=await page.evaluate(()=>({via:document.querySelector('#immersive-visit').dataset.ivsVia,p:JSON.parse(document.querySelector('#immersive-visit').dataset.ivsPortal||'{}')}));
+  await settled(page);s=await st(page);
+  check('M2 · ratón: pulsar una ventana cruza por ESA ventana hasta su zona',viaHole.via==='opening'&&viaHole.p.hole===win.hole&&s.scene===win.to,JSON.stringify({...viaHole,scene:s.scene}));
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await sleep(300);
+  await page.locator('#immersive-visit .ivs-hole').first().focus();
+  const fh=await page.evaluate(()=>({tag:document.activeElement?.className,to:document.activeElement?.dataset.ivsTo,hole:Number(document.activeElement?.dataset.ivsHole)}));
+  await page.keyboard.press('Enter');await sleep(250);
+  await settled(page);s=await st(page);
+  check('M2 · teclado: un hueco recibe el foco y con Intro se cruza por él',/ivs-hole/.test(fh.tag)&&s.scene===fh.to&&s.via==='opening',JSON.stringify({...fh,scene:s.scene,via:s.via}));
+  /* «Aberturas vivas» apagado: vuelve el portal clásico */
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.liveOpenings`,false),KEY);
+  await page.waitForFunction(()=>window.RestaurantImmersiveVisit.state().liveOpenings===false,null,{timeout:5000}).catch(()=>{});
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await sleep(300);
+  s=await st(page);
+  const off0=!s.holed.length&&!s.openings.length&&!s.holes.length;
+  await page.locator('#immersive-visit .ivs-cta').click();await sleep(260);
+  const mid=await page.evaluate(()=>{const inc=document.querySelector('#immersive-visit .ivs-scene.is-incoming');
+    return {incoming:inc?.dataset.scene||'',clip:inc?getComputedStyle(inc).clipPath:'',via:document.querySelector('#immersive-visit').dataset.ivsVia,origin:document.querySelector('#immersive-visit .ivs-scene.is-on')?.style.transformOrigin||''}});
+  await settled(page);s=await st(page);
+  const P=T[0].portal;
+  check('M2 · «Aberturas vivas» apagado: pared sin huecos y vuelve el portal clásico (la sala recortada al hueco de la puerta)',
+    off0&&(!P||(mid.via==='portal'&&mid.incoming===T[1].id&&/^inset\(/.test(mid.clip)&&mid.origin.startsWith(`${P.x*100}%`)))&&s.scene===T[1].id,JSON.stringify({off0,...mid}));
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.liveOpenings`,true),KEY);await sleep(300);
+  /* MAREA en escritorio: dos destinos desde la barra; por la ventana azul, a la terraza */
+  const MIV=JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.immersiveVisit,MS=M.normalize({...MIV,enabled:true}),MT=M.tour(MS);
+  await page.evaluate(([k,v])=>window.RestaurantStudioConfig.set(k,{...v,enabled:true}),[KEY,MIV]);
+  await page.waitForFunction(id=>window.RestaurantImmersiveVisit?.state().mounted&&window.RestaurantImmersiveVisit.state().tour[0]===id,MT[0].id,{timeout:15000}).catch(()=>{});
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),MT[0].id);await settled(page);await frame(page);await sleep(500);
+  s=await st(page);
+  const mops=M.openingsOf(MS,MT[0]);
+  check('M2 · MAREA escritorio: la barra deja ver sus dos destinos (cocina y terraza) con sus máscaras',
+    mops.length>1&&s.holed.length===1&&s.openings.map(o=>o.to).sort().join()===mops.map(o=>o.to).sort().join()&&s.holes.length===mops.reduce((n,o)=>n+o.holes.length,0),JSON.stringify({openings:s.openings.map(o=>o.to),holes:s.holes.length}));
+  const far=mops.find(o=>o.to!==MT[1].id)||mops[0];
+  await page.locator(`#immersive-visit .ivs-hole[data-ivs-to="${far.to}"]`).first().click();
+  await settled(page);s=await st(page);
+  check('M2 · MAREA escritorio: pulsar la ventana lleva directamente a la terraza, cruzándola',s.scene===far.to&&s.via==='opening',`${s.scene} · ${s.via}`);
+  await page.screenshot({path:path.join(OUT,'a-04-marea-terraza.png'),clip});
+  check('M2 · escritorio sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+{
+  /* móvil: MAREA, botones de hueco que apenas asoman, ocultos; LÚMINA, la puerta estrecha con área táctil de 24 px */
+  const ctx=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
+  const page=await ctx.newPage(),{errors}=track(page);
+  await boot(page);
+  const S=await cfgOf(page),T=M.tour(S);
+  await toVisit(page);
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await frame(page);await sleep(600);
+  let s=await st(page);
+  const W=await page.evaluate(()=>{const r=document.querySelector('#immersive-visit .ivs-stage').getBoundingClientRect();return {W:r.width,H:r.height}});
+  const vis=r=>({w:Math.min(r.left+r.width,W.W)-Math.max(r.left,0),h:Math.min(r.top+r.height,W.H)-Math.max(r.top,0)});
+  check('M2 · móvil LÚMINA: cada botón de hueco visible mide al menos 24 px a la vista',s.holes.length>0&&s.holes.every(h=>{const v=vis(h.rect);return v.w>=23.9&&v.h>=23.9}),JSON.stringify(s.holes.map(h=>[h.label.slice(0,20),Math.round(vis(h.rect).w),Math.round(vis(h.rect).h)])));
+  const MIV=JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.immersiveVisit,MS=M.normalize({...MIV,enabled:true}),MT=M.tour(MS);
+  await page.evaluate(([k,v])=>window.RestaurantStudioConfig.set(k,{...v,enabled:true}),[KEY,MIV]);
+  await page.waitForFunction(id=>window.RestaurantImmersiveVisit?.state().mounted&&window.RestaurantImmersiveVisit.state().tour[0]===id,MT[0].id,{timeout:15000}).catch(()=>{});
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),MT[0].id);await settled(page);await frame(page);await sleep(600);
+  s=await st(page);
+  const all=await page.evaluate(()=>[...document.querySelectorAll('#immersive-visit .ivs-hole')].map(b=>({hidden:b.hidden,l:parseFloat(b.style.left),w:parseFloat(b.style.width)})));
+  check('M2 · móvil MAREA: el botón de la ventana que apenas asoma por el borde se oculta; ningún botón visible mide menos de 24 px a la vista',
+    all.some(b=>b.hidden)&&s.holes.every(h=>{const v=vis(h.rect);return v.w>=23.9&&v.h>=23.9}),JSON.stringify(all));
+  const cover=await page.evaluate(()=>{const on=document.querySelector('#immersive-visit .ivs-scene.is-on');
+    const U=[...on.querySelectorAll(':scope > .ivs-through > .ivs-tlayer')].map(i=>i.getBoundingClientRect()).reduce((a,r)=>({l:Math.min(a.l,r.left),t:Math.min(a.t,r.top),r:Math.max(a.r,r.right),b:Math.max(a.b,r.bottom)}),{l:1e9,t:1e9,r:-1e9,b:-1e9});
+    return [...document.querySelectorAll('#immersive-visit .ivs-hole:not([hidden])')].every(h=>{const r=h.getBoundingClientRect();return r.left>=U.l-1&&r.right<=U.r+1&&r.top>=U.t-1&&r.bottom<=U.b+1})});
+  check('M2 · móvil MAREA: la vista a través cubre los huecos visibles',cover);
+  await page.screenshot({path:path.join(OUT,'a-05-marea-movil.png')});
+  check('M2 · móvil sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+{
+  /* movimiento reducido: la vista a través, quieta; el cambio, instantáneo */
+  const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  const page=await ctx.newPage(),{errors}=track(page);
+  await boot(page);
+  const T=M.tour(await cfgOf(page));
+  await toVisit(page);
+  await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await frame(page);
+  const box=await page.locator('#immersive-visit .ivs-stage').boundingBox();
+  await page.mouse.move(box.x+box.width*.9,box.y+box.height*.5,{steps:4});await sleep(300);
+  const a=(await st(page)).openings.map(o=>o.transform+o.layers.map(l=>l.transform).join());
+  await page.mouse.move(box.x+box.width*.1,box.y+box.height*.5,{steps:4});await sleep(300);
+  const b=(await st(page)).openings.map(o=>o.transform+o.layers.map(l=>l.transform).join());
+  const t0=Date.now();
+  await page.locator('#immersive-visit .ivs-cta').click();
+  await page.waitForFunction(id=>window.RestaurantImmersiveVisit.state().scene===id&&!window.RestaurantImmersiveVisit.state().busy,T[1].id,{timeout:4000}).catch(()=>{});
+  const dt=Date.now()-t0,s=await st(page);
+  const anims=await page.evaluate(()=>document.getAnimations().filter(x=>x.effect?.target?.closest?.('#immersive-visit')).length);
+  check('M2 · movimiento reducido: la vista a través no se mueve con el puntero y el cruce es instantáneo (sin animaciones)',
+    a.length>0&&a.join()===b.join()&&s.scene===T[1].id&&anims===0&&dt<1500,JSON.stringify({still:a.join()===b.join(),ms:dt,anims}));
+  check('M2 · movimiento reducido sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
 /* ------------------------------------------- 7 · Studio → página → Preview → recarga */
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
@@ -468,6 +677,21 @@ const metrics={};
   check('Studio · foto de una zona subida a la Media Library del proyecto',ref.startsWith('project/immersive-visit/'),ref);
   const ul=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].useLayers,[KEY,sala]);
   check('Studio · una foto propia nueva deja la zona en foto fija (las capas eran de la foto anterior)',!T0[1].layered||ul===false,String(ul));
+  const um=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].useOpeningMask,[KEY,sala]);
+  check('Studio · y desactiva su máscara de huecos (registrada a la foto anterior): los huecos se recortan con sus rectángulos',!T0[1].openingMask||um===false,String(um));
+  /* corte M2 · editor de aberturas de la fachada e interruptor «Aberturas vivas» */
+  const fi=S0.scenes.findIndex(x=>x.id===T0[0].id),fOps=S0.scenes[fi].openings;
+  await page.evaluate(id=>{const d=document.querySelector(`#studio details[data-ivss-scene="${id}"]`);d.open=true;d.querySelector('details.ivss-adv').open=true},T0[0].id);
+  const ed=await page.evaluate(id=>{const e=document.querySelector(`#studio [data-ivss-openings="${id}"]`);return e?{ops:e.querySelectorAll('.ivss-opening').length,holes:e.querySelectorAll('.ivss-hole-row').length,mask:!!e.querySelector('[data-ivss-scene-field$=":useOpeningMask"]')}:null},T0[0].id);
+  const zf=page.locator(`#studio [data-ivss-openings="${T0[0].id}"] [data-ivss-scene-field^="${fi}:openings.0.Tamaño"]`);
+  await zf.fill('0.9');await zf.dispatchEvent('change');await sleep(300);
+  const zoom=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].openings[0].zoom,[KEY,fi]);
+  await page.locator(`#studio [data-ivss-path="${KEY}.liveOpenings"]`).uncheck();await sleep(400);
+  const liveOff=await page.evaluate(()=>window.RestaurantImmersiveVisit.state().liveOpenings);
+  await page.locator(`#studio [data-ivss-path="${KEY}.liveOpenings"]`).check();await sleep(400);
+  check('Studio · editor de aberturas: muestra las de cada zona (huecos y máscara), escribe en el Project State y el interruptor «Aberturas vivas» llega al motor',
+    !!ed&&ed.ops===fOps.length&&ed.holes===fOps.reduce((n,o)=>n+o.holes.length,0)&&ed.mask===!!S0.scenes[fi].openingMask&&zoom===0.9&&liveOff===false&&
+    await page.evaluate(()=>window.RestaurantImmersiveVisit.state().liveOpenings)===true,JSON.stringify({ed,zoom,liveOff}));
   /* la cocina, sin foto, no está en «Zona inicial» */
   const starts=await page.evaluate(k=>[...document.querySelectorAll(`#studio [data-ivss-path="${k}.start"] option`)].map(o=>o.value),KEY);
   check('Studio · «Zona inicial» sólo ofrece zonas del recorrido',starts.join()===T0.map(x=>x.id).join(),starts.join());
@@ -527,7 +751,7 @@ const metrics={};
   await sleep(300);
   const mvia=await page.evaluate(()=>document.querySelector('#immersive-visit').dataset.ivsVia);
   await settled(page);ms=await st(page);
-  check('MAREA · «Pasar a la cocina» cruza la puerta del fondo de la barra (portal) y llega a la brasa (con sus planos)',mvia==='portal'&&ms.scene===MT[1].id&&file(ms.layers[0].src)===file(M.mediaFor(MT[1])[0].src),`${mvia} · ${ms.scene} · ${file(ms.layers[0].src)}`);
+  check('MAREA · «Pasar a la cocina» cruza la puerta del fondo de la barra (por la abertura) y llega a la brasa (con sus planos)',mvia===(M.openingTo(MS,MT[0],MT[1].id)?'opening':'portal')&&ms.scene===MT[1].id&&file(ms.layers[0].src)===file(M.mediaFor(MT[1])[0].src),`${mvia} · ${ms.scene} · ${file(ms.layers[0].src)}`);
   await page.screenshot({path:path.join(OUT,'s-04-marea-cocina.png')});
   await page.evaluate(()=>window.RestaurantImmersiveVisit.exit());
   await page.locator('#import-config').setInputFiles(luminaFile);

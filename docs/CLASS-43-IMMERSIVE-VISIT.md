@@ -65,6 +65,72 @@ Se sigue la skill `nano-banana-parallax` (repositorio `demolab`) y el starter `n
   - en la barra, la contrabarra (grifos, copas, cafetera), que pasó al fondo porque está contra la pared;
   - en la sala, el margen del relleno, que se redujo para no cortar figuras vecinas.
 
+## Corte M2 · aberturas vivas
+
+Petición del usuario: inmersión entre zonas a través de puertas y ventanas. Desde la calle, la puerta entreabierta y las ventanas dejan ver la sala; desde la sala, por el arco y las rejas, la terraza; en MAREA, tras la barra, la cocina. Y se cruza en un solo plano, sin corte. Todo se suma a lo anterior: con «Aberturas vivas» apagado vuelve el portal clásico del corte M.
+
+### Contrato (`modules.immersiveVisit`)
+- Global `liveOpenings` (por defecto `true`).
+- Por escena:
+  - `openingMask`: máscara registrada a la foto, opaca con los huecos transparentes. Se aplica sólo a la capa de fondo (o a la foto, si la escena es fija). Sin máscara de imagen, los huecos se recortan con una máscara SVG hecha de sus rectángulos o polígonos (`holesSvg`).
+  - `useOpeningMask:false`: la desactiva sin borrarla. El Studio lo pone al subir otra foto.
+  - `openings` (hasta 3): `{to, holes:[{x,y,w,h | shape:[[x,y]…], label}] (hasta 6), cross, at{x,y}, view{x,y}, zoom, label}`. `at` es el punto de la pared y `view` el de la zona de destino que cae en él; `zoom`, el tamaño de la vista (0,15–1,2 del marco); `cross`, el hueco por el que se cruza con «Siguiente».
+- **Sólo se perfora el fondo.** Lo que hay en los planos medio y primero dentro de un hueco (comensales, el olivo, el brazo del cocinero) está delante y se queda.
+
+### Modelo (`class43-immersive-visit-model.js`)
+- `openingsOf`, `openingTo`: las aberturas activas de una zona (y si se ve una zona concreta).
+- `throughPlan`: coloca la zona de destino tras la pared y garantiza que cubre todos los huecos con un margen de 0,035.
+- `throughMotion`: la vista va pegada a la pared, pero del paralaje del puntero o la deriva sólo sigue un 45 %, así que se ve más lejos.
+- `crossPlan`: escala hasta 3,6; la pared se desvanece desde el 55 % del cruce; 1,7 s.
+- `holeTarget`: botón de un hueco en el marco. Si el marco lo corta y lo que asoma mide menos de 24 px de ancho o de alto, se oculta; si se ve entero pero es estrecho (la puerta entreabierta en móvil, 16 px), su área táctil crece a 24 px (WCAG 2.5.8).
+- `throughMedia`: lo que hace falta para pintar una zona con sus aberturas (máscara y capas de lo que se ve, un nivel anidado), sin repetir.
+
+### Motor (`class43-immersive-visit-engine.js`)
+- `addOpenings` perfora la pared con `mask-image` (`mask-size: cover`, `mask-position` igual al `object-position`) e inserta detrás un `.ivs-through` con las capas de destino, anidado un nivel (fachada → sala → terraza). **Las capas se decodifican (`img.decode()`) antes de entrar en el DOM**, y `.ivs-through`/`.ivs-tlayer` no llevan `will-change`.
+- `placeOpenings` coloca cada vista en cada fotograma, con el mismo avance y la misma profundidad de campo con que la pintará su escena.
+- `paintHoles`: un botón por hueco (`.ivs-hole`), con texto para el lector, pulsable y usable con el teclado.
+- `crossOpening`, el plano continuo:
+  1. si el hueco queda fuera del marco (móvil), la cámara se desliza hasta él;
+  2. la escena crece hacia el hueco mientras la vista a través se anima hasta la transformación inversa: compuesta, ocupa el marco;
+  3. en el último 14 % la escena siguiente, ya en su reposo, aparece encima (la vista a través se rasteriza a otra escala y llega algo más blanda: así no hay golpe de nitidez);
+  4. la escena siguiente toma el relevo en el mismo fotograma.
+- `fill` deja las capas en su reposo al cargar la escena; el suavizado del movimiento va **por tiempo**, no por fotograma; la precarga de la zona siguiente incluye lo que se ve por sus aberturas.
+- Movimiento reducido: la vista a través queda quieta y el cambio es instantáneo, sin animaciones.
+
+### Studio («Visita 2.5D»)
+- Interruptor global «Aberturas vivas».
+- En «Avanzado» de cada zona, el editor de aberturas: máscara de huecos (subir o Media Library, quitar, usarla o no); por abertura, destino, texto del botón, punto de la pared, punto de destino, tamaño de la vista y hueco de cruce; por hueco, x/y/ancho/alto, texto para el lector y polígono opcional (`x,y; x,y; …`). Añadir y quitar aberturas y huecos.
+- Al subir otra foto de una zona, además de pasar a foto fija, se desactiva su máscara (está registrada a la foto anterior) con aviso.
+
+### Datos y medios
+- LÚMINA (`class4-config.js`): fachada → sala por la puerta y las 2 ventanas (zoom 0,68); sala → terraza por el arco y las 2 rejas (zoom 0,62).
+- MAREA (preset): barra → cocina por la puerta del fondo y barra → terraza por la ventana azul; cocina → terraza por la ventana del puerto.
+- Máscaras: `assets/immersive-visit/{fachada,sala,marea-barra,marea-cocina}-huecos.webp`, derivadas con `scripts/immersive-visit/huecos.py` de las capas de fondo (polígonos, arcos y rectángulos colocados a mano; las barras rectas oscuras —marcos, parteluces, rejas— se detectan y quedan delante). **0 créditos**, sin generación. Constan en `PROVENANCE.json`.
+
+### Verificación (11/12/2026, rama `feature/visita-conectada`)
+- `tests/class43-immersive-visit-e2e.mjs`: **95/95 con red y 95/95 con recursos locales**, en serie. El bloque 10 (corte M2) comprueba:
+  - la pared con su máscara y la zona de destino detrás, anidada;
+  - la vista a través cubre todos los huecos visibles (escritorio y móvil);
+  - en reposo los huecos muestran la zona de detrás (con y sin la vista: 43/255 de diferencia media dentro de los huecos);
+  - con el puntero, la vista se queda atrás (pared 10,1 px, vista 4,5 px);
+  - el cruce llega alineado (desfase 0 px) y el relevo no salta (0,54/255 entre el último fotograma del cruce y el primero de la escena siguiente);
+  - botones de hueco con ratón (cruza por ESA ventana) y con teclado (foco + Intro); en móvil, todos ≥ 24 px a la vista y el de la ventana de la barra de MAREA, que apenas asomaba, oculto;
+  - «Aberturas vivas» apagado devuelve el portal clásico;
+  - MAREA en escritorio (dos destinos desde la barra; la ventana lleva a la terraza) y en móvil;
+  - movimiento reducido: vista quieta y cambio instantáneo, sin animaciones;
+  - Studio: editor de aberturas, interruptor y máscara desactivada al cambiar la foto.
+- Las expectativas antiguas se ajustaron: «Entrar» y «Pasar a la cocina» van ahora por la abertura (`via:'opening'`), el índice cruza por la abertura si la zona se ve desde la actual, y la carga incluye lo que se ve por los huecos.
+
+### Medidas
+- **Peso al abrir la primera zona** (todo se ve encadenado): LÚMINA 464 KB propios + 711 KB de lo que se ve (máscaras y capas de sala y terraza) ≈ 1,15 MB; MAREA 445 + 693 KB ≈ 1,11 MB. Antes del M2, la zona y como mucho la siguiente. Es el precio de ver a través; la portada sigue sin cargar nada de la visita.
+- **Fluidez.** Con GPU (Chromium con ANGLE), 60 fps con y sin aberturas. Con renderizado por software (Chromium headless sin GPU), la fachada baja de 56 a 28 fps con aberturas: por eso el suavizado pasó a ir por tiempo.
+
+### Observado frente a inferido (M2)
+- **El bloqueo de los huecos oscuros en reposo no se reprodujo** en esta sesión, ni con Chromium headless sin GPU ni con GPU, ni en captura ni en vídeo. Se aplicaron igualmente las dos medidas (decodificar antes de insertar y quitar `will-change`) y la prueba «en reposo los huecos muestran la zona de detrás» queda de guardia. **Inferido:** era una carrera entre la inserción de imágenes sin decodificar y capas compuestas que no se volvían a rasterizar.
+- **Pendiente de decisión visual (observado):** por la puerta entreabierta de la fachada se ve, a través del arco de la sala, el cielo de la terraza; en móvil, una franja clara. Por las ventanas sí se ve la sala (comensales, el barman). Para que la puerta enseñe la sala habría que permitir una vista por hueco o mover `view`.
+- **Día y noche (observado):** desde la sala, de noche (ventanas con luces de ciudad), por el arco se ve la terraza al atardecer. Encaja con el corte O (continuidad de día y noche).
+- `scripts/immersive-visit/huecos.py` lleva rutas absolutas de un scratchpad: para regenerar las máscaras hay que ajustarlas.
+
 ## Observado frente a inferido
 
 | | |
@@ -275,8 +341,9 @@ node tests/record-immersive-visit-video.mjs
 **Cómo probarlo en la Preview:**
 1. Abre Studio → «Visita 2.5D» → «Publicar».
 2. Baja hasta la sección antes de «Visita» y pulsa «Explorar el restaurante».
-3. «Entrar» cruza la puerta; el índice salta a la terraza, que se mueve en capas con el puntero.
-4. Para MAREA, importa `presets/MAREA-MENU-WALL.json`.
+3. Por la puerta y las ventanas de la fachada se ve la sala; «Entrar» (o pulsar un hueco) cruza en un solo plano; desde la sala, por el arco, la terraza, que se mueve en capas con el puntero.
+4. En «Avanzado» de cada zona, el editor de aberturas; arriba, el interruptor «Aberturas vivas» (apagado = portal clásico).
+5. Para MAREA, importa `presets/MAREA-MENU-WALL.json`.
 
 ## Límites y pendiente
 

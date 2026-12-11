@@ -12,6 +12,14 @@
    cercanos, sin puntero (móvil, tableta) una DERIVA lenta hace lo mismo, y el fondo se
    desenfoca un poco (profundidad de campo) y más al avanzar. Con movimiento reducido, nada.
 
+   CONECTADA (corte M2): las zonas se ven unas desde otras. Una escena declara ABERTURAS
+   (la puerta entreabierta y las ventanas de la fachada, los arcos de la sala, la puerta de la
+   cocina al fondo de la barra) que dan a otra zona del recorrido. La capa de fondo se perfora
+   en esos huecos (una máscara registrada a la foto o los rectángulos/polígonos de cada
+   hueco) y detrás, más lejos, se ve la zona de destino de verdad, con sus capas y su propio
+   paralaje. Pasar a esa zona es un único plano: la cámara entra por el hueco y lo que se veía
+   a través acaba siendo la escena, sin corte. Los huecos se pueden pulsar.
+
    Datos: Project State `modules.immersiveVisit` (v5). IDs de escena estables; medios con
    `ref` (Media Library) o `src`. Las zonas sin contenido se omiten del recorrido.
    Este archivo no toca el DOM ni la red. */
@@ -25,7 +33,7 @@
   const ZONE_LABELS={fachada:'Fachada y llegada',entrada:'Entrada',barra:'Barra',cocina:'Cocina',sala:'Sala',privado:'Reservado',terraza:'Terraza',jardin:'Jardín',otra:'Otra zona'};
   const LAYER_ROLES=['fondo','medio','sujeto','primer'];
   const ACTIONS=['next','reserve','section','url','none'];
-  const MAX_SCENES=12,MAX_LAYERS=4;
+  const MAX_SCENES=12,MAX_LAYERS=4,MAX_OPENINGS=3,MAX_HOLES=6;
   const str=(v,d='')=>typeof v==='string'&&v.trim()?v.trim():d;
   const num=(v,d)=>{const n=typeof v==='string'&&v.trim()!==''?Number(v.replace(',','.')):v;return typeof n==='number'&&Number.isFinite(n)?n:d};
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -46,13 +54,14 @@
     labels:{
       explore:'Explorar el restaurante',index:'Zonas',next:'Siguiente',prev:'Anterior',exit:'Salir de la visita',
       reserve:'Reservar',demo:'Imágenes de demostración',hint:'Usa las flechas o toca «Siguiente».',
-      of:'de',static:'Vista fija',layers:'Escena en capas'
+      of:'de',static:'Vista fija',layers:'Escena en capas',through:'Pasar a'
     },
     mode:'guided',              // guided: empieza en la primera; free: abre el índice
     start:'',
     intensity:.6,               // fuerza del movimiento (0–1)
     drift:true,                 // deriva lenta sin puntero (móvil): enseña la profundidad
     depthOfField:true,          // desenfoque del fondo en las escenas en capas
+    liveOpenings:true,          // aberturas vivas: por puertas y ventanas se ve la zona de destino
     scenes:[],
     demoMedia:false
   });
@@ -77,10 +86,49 @@
       focus:{x:clamp(num(x?.focus?.x,.5),0,1),y:clamp(num(x?.focus?.y,.5),0,1)},
       intensity:x?.intensity==null?null:clamp(num(x.intensity,.6),0,1),
       portal,
+      openings:(Array.isArray(x?.openings)?x.openings:[]).map(openingOf).filter(Boolean).slice(0,MAX_OPENINGS),
+      openingMask:x?.useOpeningMask===false?null:media(x?.openingMask),   // una foto nueva la desactiva (Studio)
       cta:{label:str(x?.cta?.label),action,href:action==='section'||action==='url'?safeHref(x?.cta?.href):''},
       link:x?.link&&safeHref(x.link.href)?{label:str(x.link.label,'Más'),href:safeHref(x.link.href)}:null,
       enabled:x?.enabled!==false
     };
+  }
+
+  /* Una abertura: a qué zona da (`to`), sus huecos en la FOTO (fracciones; rectángulo y, si
+     se quiere, un polígono `shape`), el hueco por el que se cruza (`cross`), dónde se sitúa la
+     zona de destino tras la pared (`at`, centro en la foto; por defecto, el de los huecos),
+     qué punto de la zona de destino cae ahí (`view`, fracciones de su marco) y a qué tamaño
+     (`zoom`, 0,15–1,2 del marco; vacío = el mínimo que cubre los huecos). */
+  function holeOf(h){
+    if(!h||typeof h!=='object')return null;
+    const shape=Array.isArray(h.shape)?h.shape.slice(0,48).map(p=>Array.isArray(p)?[clamp(num(p[0],NaN),0,1),clamp(num(p[1],NaN),0,1)]:null).filter(p=>p&&p.every(Number.isFinite)):[];
+    let r;
+    if(shape.length>=3&&(h.w==null||h.h==null)){
+      const xs=shape.map(p=>p[0]),ys=shape.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+      r={x:(x0+x1)/2,y:(y0+y1)/2,w:Math.max(.005,x1-x0),h:Math.max(.005,y1-y0)};
+    }else r={x:clamp(num(h.x,.5),0,1),y:clamp(num(h.y,.5),0,1),w:clamp(num(h.w,.1),.005,1),h:clamp(num(h.h,.2),.005,1)};
+    const f=v=>+v.toFixed(4);
+    return {x:f(r.x),y:f(r.y),w:f(r.w),h:f(r.h),...(shape.length>=3?{shape}:{}),label:str(h.label)};
+  }
+  function openingOf(o){
+    if(!o||typeof o!=='object')return null;
+    const to=slug(str(o.to));if(!to)return null;
+    const holes=(Array.isArray(o.holes)?o.holes:[]).map(holeOf).filter(Boolean).slice(0,MAX_HOLES);
+    if(!holes.length)return null;
+    const box=holesBox(holes);
+    return {
+      to,holes,label:str(o.label),
+      cross:clamp(Math.round(num(o.cross,0)),0,holes.length-1),
+      at:{x:clamp(num(o.at?.x,box.x),0,1),y:clamp(num(o.at?.y,box.y),0,1)},
+      view:{x:clamp(num(o.view?.x,.5),0,1),y:clamp(num(o.view?.y,.5),0,1)},
+      zoom:o.zoom==null||o.zoom===''?null:clamp(num(o.zoom,.6),.15,1.2)
+    };
+  }
+  /* rectángulo que abarca todos los huecos (centro y tamaño) */
+  function holesBox(holes){
+    const L=holes.map(h=>[h.x-h.w/2,h.y-h.h/2,h.x+h.w/2,h.y+h.h/2]);
+    const x0=Math.min(...L.map(v=>v[0])),y0=Math.min(...L.map(v=>v[1])),x1=Math.max(...L.map(v=>v[2])),y1=Math.max(...L.map(v=>v[3]));
+    return {x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0};
   }
 
   function normalize(raw){
@@ -97,8 +145,9 @@
       mode:r.mode==='free'?'free':'guided',
       start:tour.some(x=>x.id===slug(r.start))?slug(r.start):(tour[0]?.id||''),
       intensity:clamp(num(r.intensity,D.intensity),0,1),
-      drift:r.drift!==false,depthOfField:r.depthOfField!==false,
-      scenes,demoMedia:r.demoMedia===true
+      drift:r.drift!==false,depthOfField:r.depthOfField!==false,liveOpenings:r.liveOpenings!==false,
+      scenes:scenes.map(x=>({...x,openings:x.openings.filter(o=>o.to!==x.id&&scenes.some(y=>y.id===o.to))})),
+      demoMedia:r.demoMedia===true
     };
   }
   /* una escena entra en el recorrido si está activa y tiene foto o capas */
@@ -179,6 +228,79 @@
   /* Qué medios hacen falta para pintar una escena: capas si el paquete manda, foto si no */
   const mediaFor=x=>x?.layered?x.layers.map(l=>l.media):x?.photo?[x.photo]:[];
 
+  /* ------------------------------------------------ aberturas vivas (corte M2) */
+  /* Las aberturas que se ven: las que dan a una zona del recorrido (activa y con imagen) */
+  const openingsOf=(s,x)=>s&&x&&s.liveOpenings!==false?x.openings.filter(o=>tour(s).some(t=>t.id===o.to)):[];
+  /* La abertura de una escena que da a otra (para cruzar por ella) */
+  const openingTo=(s,x,id)=>openingsOf(s,x).find(o=>o.to===slug(id))||null;
+  /* Un punto o un hueco de la FOTO, en el MARCO (fracciones), como toFrame */
+  const holeToFrame=(h,geo)=>toFrame(h,geo);
+  /* Dónde va la zona de destino tras la pared, en el MARCO (fracciones): esquina y escala de
+     una copia de la escena a tamaño de marco. Siempre cubre los huecos con margen (`margin`,
+     para el paralaje), así que por un hueco nunca se ve el vacío. */
+  function throughPlan(o,{imageRatio=16/9,frameRatio=16/9,focus={x:.5,y:.5},margin=.035}={}){
+    if(!o)return null;
+    const holes=o.holes.map(h=>toFrame(h,{imageRatio,frameRatio,focus}));
+    const box=holesBox(holes),at=toFrame({...o.at,w:0,h:0},{imageRatio,frameRatio,focus});
+    const need=Math.max(box.w,box.h)+2*margin;
+    let s=o.zoom??clamp(Math.max(box.w,box.h)*1.5,.35,1);
+    s=Math.max(s,need);
+    const x0=box.x-box.w/2-margin,x1=box.x+box.w/2+margin,y0=box.y-box.h/2-margin,y1=box.y+box.h/2+margin;
+    let x=at.x-o.view.x*s,y=at.y-o.view.y*s;
+    x=clamp(x,x1-s,x0);y=clamp(y,y1-s,y0);
+    const r=v=>+v.toFixed(4);
+    return {x:r(x),y:r(y),scale:r(s),holes,box};
+  }
+  /* La zona de destino va pegada a la pared (el hueco y lo que se ve detrás coinciden siempre,
+     también al avanzar), pero del desplazamiento lateral del puntero o la deriva sólo sigue una
+     parte (`follow`): está más lejos, y contra el marco del hueco se ve moverse al otro lado.
+     wall = movimiento de la pared; rest = el de la pared sin puntero ni deriva. */
+  const THROUGH_FOLLOW=.45;
+  function throughMotion(wall,rest,{follow=THROUGH_FOLLOW}={}){
+    const w=wall||{x:0,y:0,scale:1},r=rest||w;
+    return {x:+(w.x-(1-follow)*(w.x-r.x)).toFixed(2),y:+(w.y-(1-follow)*(w.y-r.y)).toFixed(2),scale:w.scale};
+  }
+  /* Cruzar por un hueco (en el MARCO): la cámara crece hacia su centro hasta `scale` (cuando el
+     hueco llenaría el marco, con tope) y la pared se desvanece al final; a la vez, la zona de
+     detrás crece hasta ocupar el marco. */
+  function crossPlan(h,{duration=1700}={}){
+    if(!h)return null;
+    const fill=1/Math.max(.02,Math.min(h.w,h.h));
+    return {x:h.x,y:h.y,scale:+Math.min(3.6,Math.max(1.6,fill)).toFixed(3),fade:.55,duration};
+  }
+  /* Máscara SVG (sin imagen de máscara): opaca salvo los huecos, en coordenadas de la foto */
+  function holesSvg(holes,imageRatio=16/9){
+    const W=1000,H=Math.round(W/imageRatio),p=v=>+v.toFixed(1);
+    const d=holes.map(h=>h.shape?'M'+h.shape.map(([x,y])=>`${p(x*W)} ${p(y*H)}`).join('L')+'Z'
+      :`M${p((h.x-h.w/2)*W)} ${p((h.y-h.h/2)*H)}h${p(h.w*W)}v${p(h.h*H)}h${p(-h.w*W)}Z`).join('');
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path fill="#fff" fill-rule="evenodd" d="M0 0H${W}V${H}H0Z${d}"/></svg>`;
+  }
+
+  /* Lo que hace falta para pintar una zona con sus aberturas: su máscara y las capas de las
+     zonas que se ven a través (un nivel anidado, como el motor). Sin repetir medios. */
+  function throughMedia(s,x,depth=0){
+    const ops=openingsOf(s,x);if(!ops.length)return [];
+    const out=[];if(x.openingMask)out.push(x.openingMask);
+    ops.forEach(o=>{const t=tour(s).find(y=>y.id===o.to);if(!t)return;out.push(...mediaFor(t));if(depth<1)out.push(...throughMedia(s,t,depth+1))});
+    const seen=new Set();return out.filter(m=>{const k=JSON.stringify(m);if(seen.has(k))return false;seen.add(k);return true});
+  }
+
+  /* Botón de un hueco en el marco (px). Si el marco corta el hueco y lo que asoma mide menos
+     de `min` px de ancho o de alto, se oculta (no se ofrece algo que apenas se ve). Si el hueco
+     se ve entero pero es estrecho (la puerta entreabierta en móvil), su área táctil crece hasta
+     `min` alrededor de su centro (WCAG 2.5.8) sin salirse del marco. */
+  const HOLE_MIN=24;
+  function holeTarget(r,{W=1280,H=720,min=HOLE_MIN}={}){
+    const vw=Math.min(r.left+r.width,W)-Math.max(r.left,0),vh=Math.min(r.top+r.height,H)-Math.max(r.top,0);
+    const cut=r.left<0||r.top<0||r.left+r.width>W||r.top+r.height>H;
+    if(vw<=0||vh<=0||(cut&&(vw<min||vh<min)))return {...r,hidden:true};
+    let {left,top,width,height}=r;
+    if(width<min){left=clamp(left-(min-width)/2,0,Math.max(0,W-min));width=min}
+    if(height<min){top=clamp(top-(min-height)/2,0,Math.max(0,H-min));height=min}
+    return {left,top,width,height,hidden:false};
+  }
+
   return Object.freeze({DEFAULTS,ZONES,ZONE_LABELS,LAYER_ROLES,ACTIONS,MAX_SCENES,MAX_LAYERS,
-    clamp,slug,media,safeHref,normalize,usable,tour,ready,indexOf,step,intensityOf,layerMotion,drift,blurOf,portalClip,portalPlan,toFrame,portalFocus,mediaFor});
+    clamp,slug,media,safeHref,normalize,usable,tour,ready,indexOf,step,intensityOf,layerMotion,drift,blurOf,portalClip,portalPlan,toFrame,portalFocus,mediaFor,
+    MAX_OPENINGS,MAX_HOLES,THROUGH_FOLLOW,holesBox,openingsOf,openingTo,holeToFrame,throughPlan,throughMotion,crossPlan,holesSvg,HOLE_MIN,holeTarget,throughMedia});
 });

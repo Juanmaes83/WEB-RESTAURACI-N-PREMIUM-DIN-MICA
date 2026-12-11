@@ -23,6 +23,14 @@
 /* el movimiento lo suaviza el motor fotograma a fotograma: sin transición CSS que lo retrase */
 .ivs-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);will-change:transform;user-select:none}
 .ivs.is-reduced .ivs-layer{transform:none!important;filter:none!important}
+/* corte M2 · aberturas vivas: la zona de destino tras la pared perforada, y los huecos pulsables */
+.ivs-through{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
+.ivs-tlayer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.ivs.is-reduced .ivs-tlayer{transform:none!important;filter:none!important}
+.ivs-holes{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ivs-hole{position:absolute;pointer-events:auto;margin:0;padding:0;border:0;border-radius:6px;background:transparent;cursor:zoom-in;transition:box-shadow .25s ease,background-color .25s ease}
+.ivs-hole:hover,.ivs-hole:focus-visible{outline:none;background:rgba(255,214,160,.08);box-shadow:inset 0 0 0 2px rgba(255,214,160,.85),0 0 34px rgba(255,214,160,.32)}
+.ivs.is-moving .ivs-holes,.ivs:not(.is-open) .ivs-holes{display:none}
 /* velo del portal: oscurece alrededor del hueco y lo ilumina (posición y tamaño en el marco, del motor) */
 .ivs-veil{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
   background:radial-gradient(ellipse calc(var(--ivs-pw,14%)*.8) calc(var(--ivs-ph,50%)*.72) at var(--ivs-px,50%) var(--ivs-py,50%),
