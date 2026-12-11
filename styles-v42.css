@@ -1,0 +1,88 @@
+/* CLASS 42 — DEL OBRADOR A LA CAJA */
+.otb [hidden]{display:none!important}
+.otb{--otb-accent:#d8a24a;--otb-bg:#16110c;position:relative;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--otb-bg) 70%,#3a2a1a) 0%,var(--otb-bg) 60%,#0b0806 100%);color:#f4ede2;padding:clamp(64px,9vw,128px) clamp(18px,5vw,72px);overflow:hidden;transition:background .6s ease}
+.otb-inner{max-width:1240px;margin:0 auto;display:grid;gap:clamp(22px,3vw,36px)}
+.otb-head{max-width:720px}
+.otb-eyebrow{margin:0 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--otb-accent)}
+.otb-title{margin:0;font-family:var(--font-display,inherit);font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.02}
+.otb-lead{margin:14px 0 0;max-width:60ch;opacity:.78;line-height:1.55}
+.otb-demo{display:inline-block;margin:12px 0 0;padding:4px 10px;border:1px solid #f0b44c66;border-radius:999px;color:#f0b44c;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+/* selector en arco */
+.otb-picker{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,2vw,26px);padding:6px 0 4px}
+.otb-pick{--k:calc(var(--i) - (var(--n) - 1) / 2);appearance:none;border:0;background:none;color:inherit;padding:0;display:grid;justify-items:center;gap:8px;cursor:pointer;transform:translateY(calc(var(--k) * var(--k) * 9px)) rotate(calc(var(--k) * 6deg));transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s;opacity:.62;font:inherit}
+.otb-pick.is-on{opacity:1;transform:translateY(calc(var(--k) * var(--k) * 9px - 10px)) rotate(calc(var(--k) * 6deg)) scale(1.08)}
+.otb-pick-img{position:relative;display:block;width:clamp(70px,9vw,108px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#2a1f15;box-shadow:0 12px 26px rgba(0,0,0,.4);outline:2px solid transparent;outline-offset:4px;transition:outline-color .3s}
+.otb-pick.is-on .otb-pick-img{outline-color:var(--pick-accent)}
+.otb-pick-img img{position:absolute;max-width:none;height:auto}
+.otb-pick-name{font-size:13px;letter-spacing:.04em}
+.otb-pick:focus-visible .otb-pick-img{outline-color:#fff}
+
+/* escena */
+.otb-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:clamp(22px,4vw,56px);align-items:center}
+.otb-stage{position:relative;outline:none;border-radius:22px}
+.otb-stage:focus-visible{box-shadow:0 0 0 3px var(--otb-accent)}
+.otb-frame{position:relative;width:100%;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#1d140d;cursor:pointer;box-shadow:0 30px 70px rgba(0,0,0,.45);isolation:isolate}
+.otb-frame[data-scene="box"]{cursor:default}
+.otb-layers{position:absolute;inset:0}
+.otb-layer{position:absolute;max-width:none;height:auto;opacity:0;transition:opacity .55s ease;pointer-events:none;user-select:none}
+.otb-layer.is-on{opacity:1}
+.otb-layer.is-fly{opacity:0;z-index:3;transition:none;will-change:transform}
+.otb-layer.is-box{z-index:1}
+.otb-frame.is-flying [data-otb-layer="box-empty"]{opacity:1;transition-duration:.45s}
+.otb-frame.is-flying [data-otb-layer="caja"].is-on{transition-delay:.9s;transition-duration:.4s}
+.otb-frame.is-flying .is-board{transition-duration:.35s}
+.otb-hint{margin:12px 0 0;font-size:12px;opacity:.6;text-align:center}
+
+/* etapa */
+.otb-side{display:grid;gap:18px;align-content:center}
+.otb-steps{display:flex;flex-wrap:wrap;gap:6px}
+.otb-tab{appearance:none;border:1px solid #f4ede233;background:transparent;color:inherit;border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer;min-height:36px}
+.otb-tab[aria-selected="true"]{background:var(--otb-accent);border-color:var(--otb-accent);color:#160f09}
+.otb-tab:focus-visible,.otb-btn:focus-visible,.otb-step:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.otb-card{min-height:150px}
+.otb-kicker{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--otb-accent)}
+.otb-name{margin:8px 0 0;font-family:var(--font-display,inherit);font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.05}
+.otb-text{margin:12px 0 0;line-height:1.6;opacity:.82;max-width:44ch}
+.otb-nav{display:flex;gap:10px;flex-wrap:wrap}
+.otb-btn{appearance:none;border:1px solid #f4ede255;background:transparent;color:inherit;border-radius:999px;padding:12px 18px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.otb-btn:disabled{opacity:.35;cursor:not-allowed}
+.otb .otb-primary{background:var(--otb-accent);border-color:var(--otb-accent);color:#160f09;font-weight:600}
+.otb-link{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
+
+/* caja y pedido */
+.otb-order{display:grid;gap:12px;padding:18px;border:1px solid #f4ede222;border-radius:18px;background:#0000002e}
+.otb-ing{margin:0;opacity:.8;font-size:14px}
+.otb-buy{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.otb-price{font-size:26px;font-variant-numeric:tabular-nums}
+.otb-qty{display:flex;align-items:center;gap:6px}
+.otb-step{width:44px;height:44px;border-radius:50%;border:1px solid #f4ede255;background:transparent;color:inherit;font-size:20px;cursor:pointer}
+.otb-qty-n{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.otb-status{margin:0;font-size:13px;min-height:1.2em;opacity:.85}
+.otb-after{display:flex;gap:8px;flex-wrap:wrap}
+.otb-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* todas las etapas: sólo con movimiento reducido */
+.otb-all{display:none;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.otb-all-item{display:grid;gap:6px;opacity:.75}
+.otb-all-item.is-on{opacity:1}
+.otb-all-frame{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#1d140d}
+.otb-all-item.is-on .otb-all-frame{outline:2px solid var(--otb-accent);outline-offset:3px}
+.otb-all .otb-layer{opacity:1;transition:none}
+.otb-all-title{margin:0;font-size:16px;font-weight:500}
+.otb-all-text{margin:0;font-size:13px;opacity:.75;line-height:1.45}
+.otb.is-reduced .otb-all{display:grid}
+.otb.is-reduced .otb-stage{display:none}
+.otb.is-reduced .otb-main{grid-template-columns:1fr}
+.otb.is-reduced *{transition:none!important}
+.otb.is-reduced .otb-pick{transform:none}
+
+@media (max-width:820px){
+  .otb-main{grid-template-columns:1fr}
+  .otb-picker{overflow-x:auto;justify-content:flex-start;padding:16px 4px 8px;scroll-snap-type:x mandatory}
+  .otb-pick{flex:0 0 auto;scroll-snap-align:center;transform:none}
+  .otb-pick.is-on{transform:translateY(-6px) scale(1.06)}
+  .otb-card{min-height:0}
+  .otb-nav .otb-btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.otb *{transition:none!important}}

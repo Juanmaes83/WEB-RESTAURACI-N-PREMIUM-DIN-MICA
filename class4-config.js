@@ -986,3 +986,37 @@ window.RestaurantDefaults.modules.reservations={
   "view3d": true,
   "demo": {"busy": ["s4"], "free": ["s1", "s3", "b1", "t1", "t2", "r1"], "rate": 28, "holdSeconds": 0}
 };
+
+/* Class 42 · Del obrador a la caja (`modules.ovenToBox`). Apagado por defecto. Las fotos
+   son de DEMOSTRACIÓN (Nano Banana 2, ver assets/oven-to-box/PROVENANCE.json) y LÚMINA no
+   tiene estas pizzas en su carta, así que aquí «Añadir al pedido» explica que no están en
+   la carta. El preset de prueba `presets/OBRADOR-PRUEBA.json` las pone en la carta con
+   precios FICTICIOS y el Pedido en modo de prueba. */
+window.RestaurantDefaults.modules.ovenToBox={
+  enabled:false,
+  eyebrow:'Del obrador a la caja',
+  title:'Tu pizza, de la masa a la caja',
+  lead:'Elige una pizza y mira cómo se hace: masa, ingredientes, horno y corte. Después entra en su caja y en tu pedido.',
+  demoMedia:true,
+  syncHalfOrbit:true,
+  board:{anchor:{x:.496,y:.492,size:.66}},
+  box:{anchor:{x:.5,y:.56,size:.56},empty:{src:'assets/oven-to-box/caja-vacia.webp'}},
+  shared:{masa:{src:'assets/oven-to-box/masa.webp'}},
+  stages:[
+    {id:'masa',kicker:'1 · Masa',title:'La masa',text:'Masa de 48 horas estirada a mano sobre la tabla enharinada, sin rodillo, para que el borde guarde el aire.'},
+    {id:'ingredientes',kicker:'2 · Ingredientes',title:'Los ingredientes',text:'{ingredientes}, repartidos hasta dos dedos del borde.'},
+    {id:'horno',kicker:'3 · Horno',title:'El horno',text:'Noventa segundos a 450 °C: el borde se infla y se mancha de leña.'},
+    {id:'corte',kicker:'4 · Corte',title:'El corte',text:'Ocho porciones iguales con la rueda, sin arrastrar el queso.'}
+  ],
+  start:'diavola',
+  pizzas:[
+    {id:'diavola',dishId:'pizza-diavola',orbitIds:['diavola'],name:'Diavola',
+      ingredients:['tomate San Marzano','fior di latte','salami picante','albahaca'],accent:'#ff5a2b',bg:'#210a05',
+      media:{ingredientes:{src:'assets/oven-to-box/diavola-ingredientes.webp'},horno:{src:'assets/oven-to-box/diavola-horno.webp'},
+        corte:{src:'assets/oven-to-box/diavola-corte.webp'},caja:{src:'assets/oven-to-box/diavola-caja.webp'}}},
+    {id:'margarita',dishId:'pizza-margarita',orbitIds:['margarita'],name:'Margarita',
+      ingredients:['tomate San Marzano','fior di latte','albahaca','aceite de oliva'],accent:'#e8443f',bg:'#1d0a09',
+      media:{ingredientes:{src:'assets/oven-to-box/margarita-ingredientes.webp'},horno:{src:'assets/oven-to-box/margarita-horno.webp'},
+        corte:{src:'assets/oven-to-box/margarita-corte.webp'},caja:{src:'assets/oven-to-box/margarita-caja.webp'}}}
+  ]
+};
