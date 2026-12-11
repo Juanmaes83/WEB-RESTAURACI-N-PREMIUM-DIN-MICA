@@ -313,7 +313,8 @@ window.RestaurantDefaults.modules.immersiveVisit={
       photo:{src:'assets/immersive-visit/sala.webp'},focus:{x:0.5,y:0.45},
       layers:[
         {role:'fondo',media:{src:'assets/immersive-visit/sala-fondo.webp'},depth:0},
-        {role:'medio',media:{src:'assets/immersive-visit/sala-medio.webp'},depth:0.45},
+        {role:'medio',media:{src:'assets/immersive-visit/sala-mueble.webp'},depth:0.45},
+        {role:'sujeto',media:{src:'assets/immersive-visit/sala-sujeto.webp'},depth:0.56},
         {role:'primer',media:{src:'assets/immersive-visit/sala-primer.webp'},depth:1}
       ],
       portal:{x:0.51,y:0.375,w:0.2,h:0.43},

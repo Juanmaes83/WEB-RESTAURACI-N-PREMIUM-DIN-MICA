@@ -111,7 +111,7 @@ Petición del usuario: inmersión entre zonas a través de puertas y ventanas. D
 - Máscaras: `assets/immersive-visit/{fachada,sala,marea-barra,marea-cocina}-huecos.webp`, derivadas con `scripts/immersive-visit/huecos.py` de las capas de fondo (polígonos, arcos y rectángulos colocados a mano; las barras rectas oscuras —marcos, parteluces, rejas— se detectan y quedan delante). **0 créditos**, sin generación. Constan en `PROVENANCE.json`.
 
 ### Verificación (11/12/2026, rama `feature/visita-conectada`)
-- `tests/class43-immersive-visit-e2e.mjs`: **98/98 con red y 98/98 con recursos locales**, en serie. El bloque 10 (corte M2) comprueba:
+- `tests/class43-immersive-visit-e2e.mjs`: **100/100 con red y 100/100 con recursos locales**, en serie. El bloque 10 (corte M2) comprueba:
   - la pared con su máscara y la zona de destino detrás, anidada;
   - la vista a través cubre todos los huecos visibles (escritorio y móvil);
   - en reposo los huecos muestran la zona de detrás (con y sin la vista: 43/255 de diferencia media dentro de los huecos);
@@ -134,6 +134,16 @@ Petición del usuario: inmersión entre zonas a través de puertas y ventanas. D
 - **Decisiones del usuario (11/12):** la buganvilla de la fachada se queda; la continuidad de día y noche, al corte O.
 - **Día y noche (observado):** desde la sala, de noche (ventanas con luces de ciudad), por el arco se ve la terraza al atardecer. Encaja con el corte O (continuidad de día y noche).
 - `scripts/immersive-visit/huecos.py` lleva rutas absolutas de un scratchpad: para regenerar las máscaras hay que ajustarlas.
+
+### Plano sujeto · personas en su propio plano (M2)
+Petición del usuario: personas (y platos) recortados como plano propio. En el corte M las personas iban pegadas a su mobiliario, en el mismo plano medio; así el camarero de MAREA, más cerca que los comensales, se movía igual que ellos.
+- **Dónde:** la sala de LÚMINA (los cuatro comensales de la mesa y el camarero), la barra de MAREA (el camarero que sirve el vino) y la cocina de MAREA (los dos cocineros). Fachada y terrazas no tienen personas.
+- **Platos:** el pescado sobre hielo de la barra, el pulpo de la cocina y la mesa de la terraza de MAREA ya tenían plano propio (primer término) desde el corte M; no se han vuelto a recortar.
+- **Capas:** `fondo`, `medio` (ahora `*-mueble.webp`: el mobiliario SIN las personas, con lo que tapaban reconstruido), `sujeto` (`*-sujeto.webp`) y `primer`. Profundidades: sala 0,45 / 0,56; barra 0,42 / 0,60; cocina 0,44 (cocineros) / 0,52 (parrilla). En la cocina el sujeto va ANTES que la parrilla en la lista: los cocineros están detrás de ella y se pintan debajo. Los ficheros `*-medio.webp` anteriores se conservan.
+- **Método híbrido** (`scripts/immersive-visit/sujeto.py`, `sujeto.sh`): Nano Banana 3 da el mate de las personas y el del mobiliario sin ellas; los píxeles visibles salen del plano medio publicado (la foto). Lo que pintaba el plano medio y no recoge ninguno pasa a la persona si está unido a ella; si no, al mueble. Escena en reposo frente a la foto: sala 2,34/255, barra 2,49, cocina 2,45 (antes 1,94, 2,40 y 2,04).
+- **Coste:** 7 generaciones × 0,75 = 5,25 créditos (6 planos + 1 descarte). El primer camarero de la barra salió reencuadrado (más grande, sin la botella); un mate por diferencia, sin coste, dejaba huecos en el delantal; se regeneró prohibiendo reencuadrar. Todo en `PROVENANCE.json`.
+- **Observado** en capturas con el puntero en los dos extremos: sin costuras, halos ni duplicados en los bordes del camarero y de los cocineros. **Inferido:** con la deriva en móvil la separación se nota poco (2–3 px entre persona y mueble); el efecto es sutil a propósito, para que nadie «flote» sobre su mesa.
+- La pareja del fondo de la sala (tras la mesa) sigue en el plano del mueble: está más lejos y así iba ya.
 
 ## Observado frente a inferido
 

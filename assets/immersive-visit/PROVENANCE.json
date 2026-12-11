@@ -746,6 +746,201 @@
       "sha256Webp": "65c2c2e348c49625a09363e0215f83da3e997423e58986546ad87f1889770011",
       "bytesWebp": 822,
       "credits": 0
+    },
+    {
+      "file": "assets/immersive-visit/sala-sujeto.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "sujeto (personas)",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "acbd9279-70d7-4a5c-9a01-d5bbf5b969ea",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "64d0a071-49be-4c64-901f-aa8af1fe272b",
+        "file": "assets/immersive-visit/sala.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the people standing or sitting in the middle of the room: the bartender in a dark suit behind the marble bar on the right, and the four diners seated at the wooden table on the left (their bodies, heads, arms and clothes only). No tables, no chairs, no bar counter, no glasses, no man in the near foreground. Same position, size, perspective and lighting as in the reference. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_134031_acbd9279-70d7-4a5c-9a01-d5bbf5b969ea.b46cd9a2d424699da9d0badfcecbc607557271b735cbaf01f3df0feae0fd3ea8.png",
+      "sha256Png": "5187ca79ed8dbb9c87baf37917fd2bd23c594f5110dffb188ac690aff7797a62",
+      "sha256Webp": "e18ed33e2c5d2c748ef8a20742dd6cf3fad2a20691a1d0682af01a4c7fe2cba2",
+      "bytesWebp": 49588,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M2, plano sujeto): Nano Banana 3 da el mate de las personas (-sujeto) y el del mobiliario del plano medio SIN ellas, con lo que tapaban reconstruido (-mueble); ambos limitados a 14 px del plano medio publicado. Sujeto: color del plano medio publicado (la foto; NB3 sólo bajo el primer plano). Mueble: color del plano medio publicado, con el relleno NB3 bajo las personas (margen 4 px + fundido 2,5 px). Lo que pintaba el plano medio y no recoge ninguno pasa al sujeto si está unido a él (crecimiento de 8 px); si no, al mueble, con sus píxeles. Script: scripts/immersive-visit/sujeto.py.",
+      "restVsSource": {
+        "mean": 2.34,
+        "over40": 0.39,
+        "antes": {
+          "mean": 1.94,
+          "over40": 0.16
+        },
+        "cover": {
+          "sujeto": 7.09,
+          "mueble": 27.36
+        },
+        "restos": {
+          "sujeto": 0.53,
+          "mueble": 3.54
+        },
+        "mode": "nb3"
+      }
+    },
+    {
+      "file": "assets/immersive-visit/sala-mueble.webp",
+      "demo": true,
+      "brand": "LÚMINA",
+      "layer": "medio sin personas (mobiliario)",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "2e16764e-4b57-4bea-b9a6-753d8c25f2e1",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "64d0a071-49be-4c64-901f-aa8af1fe272b",
+        "file": "assets/immersive-visit/sala.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY these middle-ground objects WITHOUT any people: the long marble bar counter on the right with its wooden base and the items on the counter, the wooden table on the left with its chairs and what is on it, the small table with white tablecloth and its chair in the centre, and the large terracotta planter left of it. Remove the bartender and the four seated diners and reconstruct the parts of the counter, the chairs and the table that they were hiding. Same position, size, perspective and lighting as in the reference. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_134035_2e16764e-4b57-4bea-b9a6-753d8c25f2e1.c052855b2f48bbe7a0a011e3367904ae815fa1f1fb3699e45d84d692a1c4da09.png",
+      "sha256Png": "1da4803e63b9b9ec50b9ffafba99efac6da54d7957b046133b3eedb0df39f020",
+      "sha256Webp": "c66dfbb44f87b1932dbd803142569e92a80cd13e718250674ad8563ebab6a56a",
+      "bytesWebp": 137134,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M2, plano sujeto): Nano Banana 3 da el mate de las personas (-sujeto) y el del mobiliario del plano medio SIN ellas, con lo que tapaban reconstruido (-mueble); ambos limitados a 14 px del plano medio publicado. Sujeto: color del plano medio publicado (la foto; NB3 sólo bajo el primer plano). Mueble: color del plano medio publicado, con el relleno NB3 bajo las personas (margen 4 px + fundido 2,5 px). Lo que pintaba el plano medio y no recoge ninguno pasa al sujeto si está unido a él (crecimiento de 8 px); si no, al mueble, con sus píxeles. Script: scripts/immersive-visit/sujeto.py."
+    },
+    {
+      "file": "assets/immersive-visit/marea-barra-sujeto.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "sujeto (personas)",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "4801b8f5-760d-49de-8cff-e6bbc1517116",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "6c1857c4-458d-4129-8441-978a18d57e2e",
+        "file": "assets/immersive-visit/marea-barra.webp"
+      },
+      "prompt": "Return the reference photo at exactly the same framing, size and composition (do NOT crop, zoom, reframe or move anything), but make everything fully transparent EXCEPT the bartender: the bearded man in a black t-shirt and dark denim apron, standing behind the counter right of centre, pouring white wine from a bottle into a glass. Keep his whole visible body, head, hair, arms, hands, the bottle and the glass exactly where and as big as they are in the reference. No shelves, no coffee machine, no diners, no counter, no fish. Photorealistic, clean anti-aliased edges, nothing added.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_134447_4801b8f5-760d-49de-8cff-e6bbc1517116.07c21e178d67fefc3b31563c677bd9416fe771b72b4a697941c11430ea261034.png",
+      "sha256Png": "f9b4704eacb6eee0f65da75ada6c4b1c2fcb08128842ad35216bf062cacfc2e6",
+      "sha256Webp": "3cc4ca1b1df1c0143db95b65bb316179b3fc3fea8a5c8ed4d82bbbd90e7cb7c7",
+      "bytesWebp": 26352,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M2, plano sujeto): Nano Banana 3 da el mate de las personas (-sujeto) y el del mobiliario del plano medio SIN ellas, con lo que tapaban reconstruido (-mueble); ambos limitados a 14 px del plano medio publicado. Sujeto: color del plano medio publicado (la foto; NB3 sólo bajo el primer plano). Mueble: color del plano medio publicado, con el relleno NB3 bajo las personas (margen 4 px + fundido 2,5 px). Lo que pintaba el plano medio y no recoge ninguno pasa al sujeto si está unido a él (crecimiento de 8 px); si no, al mueble, con sus píxeles. Script: scripts/immersive-visit/sujeto.py.",
+      "restVsSource": {
+        "mean": 2.49,
+        "over40": 0.38,
+        "antes": {
+          "mean": 2.4,
+          "over40": 0.37
+        },
+        "cover": {
+          "sujeto": 5.75,
+          "mueble": 15.95
+        },
+        "restos": {
+          "sujeto": 0.04,
+          "mueble": 1.73
+        },
+        "mode": "nb3"
+      }
+    },
+    {
+      "file": "assets/immersive-visit/marea-barra-mueble.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "medio sin personas (mobiliario)",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "e0f3cd32-c5c0-4821-8fdc-bc91ce41ff7c",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "6c1857c4-458d-4129-8441-978a18d57e2e",
+        "file": "assets/immersive-visit/marea-barra.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the diners sitting at the blue tables and stools on the left side together with their tables and stools, and the bottles and items on the shelf behind the bartender, WITHOUT the bartender: remove him and reconstruct the shelf, bottles and coffee machine he was hiding. No foreground counter, no fish, no walls, no floor. Same position, size, perspective and lighting as in the reference. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_134117_e0f3cd32-c5c0-4821-8fdc-bc91ce41ff7c.08869b429a9ab4cee214423feb40212128ae2c16c53a37aca19d57c7acf89559.png",
+      "sha256Png": "0f27261caeb48ea97a0b837d74f13cdefeda542a864bf8a18429d2fc51a5385f",
+      "sha256Webp": "deddf0e96adbbf951d587f6ca831d869d37e188f8cada2d4217de7b818985064",
+      "bytesWebp": 102660,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M2, plano sujeto): Nano Banana 3 da el mate de las personas (-sujeto) y el del mobiliario del plano medio SIN ellas, con lo que tapaban reconstruido (-mueble); ambos limitados a 14 px del plano medio publicado. Sujeto: color del plano medio publicado (la foto; NB3 sólo bajo el primer plano). Mueble: color del plano medio publicado, con el relleno NB3 bajo las personas (margen 4 px + fundido 2,5 px). Lo que pintaba el plano medio y no recoge ninguno pasa al sujeto si está unido a él (crecimiento de 8 px); si no, al mueble, con sus píxeles. Script: scripts/immersive-visit/sujeto.py."
+    },
+    {
+      "file": "assets/immersive-visit/marea-cocina-sujeto.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "sujeto (personas)",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "f4365f55-f070-4b80-847d-f527a9a9e42f",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "0e5aa05e-b299-4ae9-bc77-5fcf64b60b64",
+        "file": "assets/immersive-visit/marea-cocina.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the two cooks in black t-shirts working behind the charcoal grill (their visible bodies, heads, arms and hands only). No grill, no octopus, no counter, no foreground plate, no arm at the right edge. Same position, size, perspective and lighting as in the reference. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_134207_f4365f55-f070-4b80-847d-f527a9a9e42f.648ffd41f94855ca65367fdf2bc96dd8abce66f8986e89d0b893ed3cebc42726.png",
+      "sha256Png": "19a4b07dccc10ab3e51ffd37d038a87aac88f6358d12616a7bfa9f9d486f7f79",
+      "sha256Webp": "0df23388a578e9304068d96e64197b952eb135d7f01d449985879e48170ca0d5",
+      "bytesWebp": 42384,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M2, plano sujeto): Nano Banana 3 da el mate de las personas (-sujeto) y el del mobiliario del plano medio SIN ellas, con lo que tapaban reconstruido (-mueble); ambos limitados a 14 px del plano medio publicado. Sujeto: color del plano medio publicado (la foto; NB3 sólo bajo el primer plano). Mueble: color del plano medio publicado, con el relleno NB3 bajo las personas (margen 4 px + fundido 2,5 px). Lo que pintaba el plano medio y no recoge ninguno pasa al sujeto si está unido a él (crecimiento de 8 px); si no, al mueble, con sus píxeles. Script: scripts/immersive-visit/sujeto.py.",
+      "restVsSource": {
+        "mean": 2.45,
+        "over40": 0.57,
+        "antes": {
+          "mean": 2.04,
+          "over40": 0.29
+        },
+        "cover": {
+          "sujeto": 8.86,
+          "mueble": 20.42
+        },
+        "restos": {
+          "sujeto": 0.44,
+          "mueble": 1.71
+        },
+        "mode": "nb3"
+      }
+    },
+    {
+      "file": "assets/immersive-visit/marea-cocina-mueble.webp",
+      "demo": true,
+      "brand": "MAREA",
+      "layer": "medio sin personas (mobiliario)",
+      "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+      "job": "bae24466-f5f9-4b4a-9f59-cec11f023cb1",
+      "aspect": "16:9",
+      "resolution": "2k (2720×1530)",
+      "background": "transparent",
+      "reference": {
+        "role": "image_references",
+        "upload": "0e5aa05e-b299-4ae9-bc77-5fcf64b60b64",
+        "file": "assets/immersive-visit/marea-cocina.webp"
+      },
+      "prompt": "From the reference photo, isolate ONLY the charcoal grill with the octopus skewers, the flames and the bottles at its right end, WITHOUT the two cooks: remove them and reconstruct the grill hood, the steel counter and the bottles they were hiding. No foreground plate, no counter in the foreground, no walls. Same position, size, perspective and lighting as in the reference. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_134209_bae24466-f5f9-4b4a-9f59-cec11f023cb1.02679aeca6837f2e38fc42cf8708659730e886888271f1c86a0442185380daa6.png",
+      "sha256Png": "524f81c519d59964c310dc326bd1883a8f8d746dc1bd5f13ce0abd5e441a8119",
+      "sha256Webp": "2be016af725a83cb61b4ad1c8db3c52338108614c75a3cc91024813647ff7ea6",
+      "bytesWebp": 81996,
+      "webp": "1920×1072",
+      "credits": 0.75,
+      "method": "Montaje híbrido (corte M2, plano sujeto): Nano Banana 3 da el mate de las personas (-sujeto) y el del mobiliario del plano medio SIN ellas, con lo que tapaban reconstruido (-mueble); ambos limitados a 14 px del plano medio publicado. Sujeto: color del plano medio publicado (la foto; NB3 sólo bajo el primer plano). Mueble: color del plano medio publicado, con el relleno NB3 bajo las personas (margen 4 px + fundido 2,5 px). Lo que pintaba el plano medio y no recoge ninguno pasa al sujeto si está unido a él (crecimiento de 8 px); si no, al mueble, con sus píxeles. Script: scripts/immersive-visit/sujeto.py."
     }
   ],
   "discarded": [
@@ -786,7 +981,13 @@
       "model": "nano_banana_3",
       "credits": 0.75,
       "why": "barra, plano lejano v1: quitaba también la contrabarra (grifos, copas, cafetera), que quedaba repartida entre planos y se rasgaba al moverse"
+    },
+    {
+      "job": "3d33f918-638f-4c2b-8e00-447ed2c76e57",
+      "model": "nano_banana_3",
+      "credits": 0.75,
+      "why": "barra, sujeto v1: reencuadró al camarero (más grande, cabeza cortada, sin la botella); el mate no coincidía con la foto. Se intentó un mate por diferencia (0 créditos), con huecos en el delantal; sustituido por una generación que prohíbe reencuadrar"
     }
   ],
-  "note": "LÚMINA: 3 escenas + 3 ediciones de capa (una descartada) = 12 créditos. MAREA: 3 escenas fijas = 6 créditos. Corte M (2026-12-11): paquetes de capas con Nano Banana 3 (autorizado por el usuario) para fachada, sala y terraza de LÚMINA y barra, cocina y terraza de MAREA: 18 planos + 4 descartes = 22 generaciones × 0,75 = 16,5 créditos. La buganvilla de fachada-primer es un elemento AÑADIDO que no está en la foto de origen. Corte M2 (2026-12-11): 4 máscaras de aberturas (fachada, sala, marea-barra, marea-cocina) derivadas por script de las capas de fondo, sin generación: 0 créditos."
+  "note": "LÚMINA: 3 escenas + 3 ediciones de capa (una descartada) = 12 créditos. MAREA: 3 escenas fijas = 6 créditos. Corte M (2026-12-11): paquetes de capas con Nano Banana 3 (autorizado por el usuario) para fachada, sala y terraza de LÚMINA y barra, cocina y terraza de MAREA: 18 planos + 4 descartes = 22 generaciones × 0,75 = 16,5 créditos. La buganvilla de fachada-primer es un elemento AÑADIDO que no está en la foto de origen. Corte M2 (2026-12-11): 4 máscaras de aberturas (fachada, sala, marea-barra, marea-cocina) derivadas por script de las capas de fondo, sin generación: 0 créditos. Corte M2 · plano sujeto (2026-12-11): personas en su propio plano en la sala de LÚMINA y en la barra y la cocina de MAREA, 6 planos + 1 descarte = 7 generaciones × 0,75 = 5,25 créditos (Nano Banana 3)."
 }
