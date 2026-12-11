@@ -590,11 +590,16 @@ const metrics={};
   await page.evaluate(id=>window.RestaurantImmersiveVisit.open(id),T[0].id);await settled(page);await sleep(300);
   s=await st(page);
   const off0=!s.holed.length&&!s.openings.length&&!s.holes.length;
+  /* el recorte del portal dura poco: una sola muestra (aunque sea tras empezar el cruce) podía caer cuando
+     ya había acabado (clip «none» en la CI). Se mira cada fotograma desde el clic y se guarda el primero
+     en que la sala entrante está recortada; si ninguno lo está, el último visto. La comprobación no cambia */
+  await page.evaluate(()=>{window.__ivsMid=null;const t0=performance.now();const look=()=>{const inc=document.querySelector('#immersive-visit .ivs-scene.is-incoming');
+    if(inc){const m={incoming:inc.dataset.scene||'',clip:getComputedStyle(inc).clipPath,via:document.querySelector('#immersive-visit').dataset.ivsVia,origin:document.querySelector('#immersive-visit .ivs-scene.is-on')?.style.transformOrigin||''};
+      if(!window.__ivsMid||!/^inset\(/.test(window.__ivsMid.clip))window.__ivsMid=m}
+    if(performance.now()-t0<6000&&!(window.__ivsMid&&/^inset\(/.test(window.__ivsMid.clip)))requestAnimationFrame(look)};requestAnimationFrame(look)});
   await page.locator('#immersive-visit .ivs-cta').click();
-  /* igual que arriba: la muestra se toma cuando el cruce ha empezado, no a los 260 ms fijos */
-  await page.waitForFunction(()=>!!document.querySelector('#immersive-visit .ivs-scene.is-incoming'),null,{timeout:8000}).catch(()=>{});await sleep(120);
-  const mid=await page.evaluate(()=>{const inc=document.querySelector('#immersive-visit .ivs-scene.is-incoming');
-    return {incoming:inc?.dataset.scene||'',clip:inc?getComputedStyle(inc).clipPath:'',via:document.querySelector('#immersive-visit').dataset.ivsVia,origin:document.querySelector('#immersive-visit .ivs-scene.is-on')?.style.transformOrigin||''}});
+  await page.waitForFunction(()=>!!window.__ivsMid&&/^inset\(/.test(window.__ivsMid.clip),null,{timeout:6000}).catch(()=>{});
+  const mid=await page.evaluate(()=>window.__ivsMid||{incoming:'',clip:'',via:'',origin:''});
   await settled(page);s=await st(page);
   const P=T[0].portal;
   check('M2 · «Aberturas vivas» apagado: pared sin huecos y vuelve el portal clásico (la sala recortada al hueco de la puerta)',
