@@ -40,6 +40,7 @@
   let s=null,signature='',mounted=false,refs={},passToken=0,chain=Promise.resolve();
   let open=false,index=0,near=false,io=null,anim=[],busy=false,raf=0,ptr={x:0,y:0},dolly=0,from='';
   /* movimiento suavizado: lo que se pinta (cur) persigue al objetivo (puntero o deriva, dolly) */
+  let lastPaint=0;
   let cur={x:0,y:0,d:0},ptrAt=-1e9,inView=false,stageIO=null,looping=false,t0=0;
   let focusNow=null,crossing=false;   // encuadre en curso (paneo hasta un hueco) · cruce en marcha
   const probes=new Map();             // url de máscara → se pudo decodificar (si no, sin huecos)
@@ -181,6 +182,12 @@
       if(ok.includes(false)&&x.photo){failed.add(x.id);return fill(slot,x)}
     }else await imgs[0]?.decode?.().catch(()=>{});
     await addOpenings(slot,x,imgs,0);
+    /* las capas, ya en su reposo (sin puntero, con el avance actual): así una escena que entra
+       con un fundido o al final de un cruce está exactamente donde la pintará el bucle */
+    if(!reduced()){const W0=refs.stage.clientWidth||1280,k0=M().intensityOf(s,x),dof0=s.depthOfField&&layered;
+      imgs.forEach(img=>{const depth=Number(img.dataset.depth)||0,m=M().layerMotion({depth,px:0,py:0,dolly:cur.d,intensity:k0,focus:x.focus,width:W0});
+        img.style.transform=`translate3d(${m.x}px,${m.y}px,0) scale(${m.scale})`;
+        const bl=dof0?M().blurOf({depth,dolly:cur.d,intensity:k0}):0,f=bl>.05?`blur(${bl.toFixed(1)}px)`:'';img.dataset.blur=f;img.style.filter=f})}
     /* la vista a través, ya en su sitio (también si la escena entra con un fundido) */
     const wall=$(':scope > .ivs-layer.is-holed',slot);
     if(wall){const W=refs.stage.clientWidth||1280,rest=M().layerMotion({depth:Number(wall.dataset.depth)||0,px:0,py:0,dolly:cur.d,intensity:M().intensityOf(s,x),focus:x.focus,width:W});
@@ -303,7 +310,10 @@
   function paint(now){
     const on=slotOn(),x=tour().find(t=>t.id===on?.dataset.scene);if(!x)return false;
     const g=target(now),still=reduced();
-    const a=still?1:.12;                            // suavizado por fotograma
+    /* suavizado por TIEMPO (0,12 por fotograma de 60 Hz): igual de rápido a 30 fps que a 60,
+       para que asiente y el bucle se pare a tiempo también en equipos lentos */
+    const dt=lastPaint?Math.min(100,Math.max(1,now-lastPaint)):16.667;lastPaint=now;
+    const a=still?1:1-Math.pow(1-.12,dt/16.667);
     cur={x:cur.x+(g.x-cur.x)*a,y:cur.y+(g.y-cur.y)*a,d:cur.d+(g.d-cur.d)*a};
     const k=M().intensityOf(s,x),w=refs.stage.clientWidth||1280,focus=focusNow||x.focus;
     const dof=s.depthOfField&&on.dataset.mode==='layers'&&!still;
@@ -335,7 +345,7 @@
     const step=now=>{
       if(!mounted||!open){looping=false;return}
       const more=paint(now);
-      if(more&&inView&&!document.hidden){raf=requestAnimationFrame(step)}else looping=false;
+      if(more&&inView&&!document.hidden){raf=requestAnimationFrame(step)}else{looping=false;lastPaint=0}
     };
     raf=requestAnimationFrame(step);
   }
@@ -389,6 +399,7 @@
     /* ocupado desde YA (también mientras se decodifica la zona que entra): un segundo
        clic o tecla en ese intervalo no puede arrancar otra transición a medias */
     busy=true;refs.sec.classList.add('is-moving');
+    delete refs.sec.dataset.ivsPortal;delete refs.sec.dataset.ivsPan;   // nada del cambio anterior
     reveal();
     index=i;paintCard();
     const on=slotOn(),off=slotOff();
@@ -495,12 +506,16 @@
       on.animate([{transform:'scale(1)'},{transform:`scale(${S})`}],opt),
       box.animate([{transform:fromT},{transform:toT}],opt),
       ...walls.map(n=>n.animate([{opacity:1,filter:n.style.filter||'blur(0px)'},{offset:P.fade,opacity:1,filter:n.style.filter||'blur(0px)'},{opacity:0,filter:'blur(7px)'}],opt)),
-      refs.veil.animate([{opacity:0},{offset:.3,opacity:.5},{offset:.62,opacity:0},{opacity:0}],{duration:P.duration,easing:'ease-in-out',fill:'forwards'})
+      refs.veil.animate([{opacity:0},{offset:.3,opacity:.5},{offset:.62,opacity:0},{opacity:0}],{duration:P.duration,easing:'ease-in-out',fill:'forwards'}),
+      /* la escena siguiente, ya en su reposo, aparece encima en el último tramo: la vista a
+         través llega algo más blanda (se rasteriza a otra escala) y así no hay golpe de nitidez */
+      off.animate([{opacity:0},{offset:.86,opacity:0},{opacity:1}],{duration:P.duration,easing:'linear',fill:'forwards'})
     ];
+    off.classList.add('is-incoming');
     await Promise.all(anim.map(a=>a.finished.catch(()=>{})));
     /* relevo: la escena siguiente ya está en el mismo sitio que la vista a través */
     focusNow=null;
-    off.classList.add('is-on');off.removeAttribute('aria-hidden');
+    off.classList.remove('is-incoming');off.classList.add('is-on');off.removeAttribute('aria-hidden');
     on.classList.remove('is-on');on.setAttribute('aria-hidden','true');
     paint(performance.now());                                 // en el mismo fotograma, sin salto
     anim.forEach(a=>a.cancel());anim=[];on.style.transformOrigin='';

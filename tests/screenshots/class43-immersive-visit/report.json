@@ -1,8 +1,8 @@
 {
   "mode": "red",
-  "commit": "f1a0702",
-  "passed": 72,
-  "total": 72,
+  "commit": "33a411d",
+  "passed": 94,
+  "total": 94,
   "status": "PASS",
   "metrics": {
     "restVsOriginal": {
@@ -16,16 +16,16 @@
     },
     "fluidity": {
       "static": {
-        "frames": 177,
-        "p50": 16.7,
-        "p95": 33.4,
-        "over50": 0
+        "frames": 175,
+        "p50": 33.4,
+        "p95": 50.1,
+        "over50": 20
       },
       "layered": {
         "frames": 236,
         "p50": 16.7,
         "p95": 33.4,
-        "over50": 0
+        "over50": 2
       }
     }
   },
@@ -126,19 +126,19 @@
       "detail": "fachada · layers"
     },
     {
-      "name": "carga · al entrar: la zona actual y como máximo la siguiente (nada de la terraza todavía)",
+      "name": "carga · al entrar: la zona actual, lo que se ve por sus aberturas y como máximo la siguiente; nada más",
       "ok": true,
-      "detail": "fachada.webp,fachada-fondo.webp,fachada-medio.webp,fachada-primer.webp,sala-fondo.webp,sala-medio.webp,sala-primer.webp"
+      "detail": "fachada.webp,fachada-fondo.webp,fachada-medio.webp,fachada-primer.webp,fachada-huecos.webp,sala-fondo.webp,sala-medio.webp,sala-primer.webp,sala-huecos.webp,terraza-nb3-fondo.webp,terraza-nb3-medio.webp,terraza-nb3-primer.webp"
     },
     {
       "name": "tarjeta · antetítulo, nombre, texto, botón y enlace secundario de la zona; índice con la actual marcada",
       "ok": true,
-      "detail": "{\"kicker\":\"Fachada\",\"name\":\"La llegada\",\"text\":\"La puerta abierta sobre la calle empedrada, con el olivo junto a la entrada.\",\"cta\":\"Entrar\",\"ctaAction\":\"next\"}"
+      "detail": "{\"kicker\":\"Fachada\",\"name\":\"La llegada\",\"text\":\"La puerta entreabierta ya deja ver la sala, y las ventanas, sus mesas. Pasa por la puerta o asómate a una ventana.\",\"cta\":\"Entrar\",\"ctaAction\":\"next\"}"
     },
     {
       "name": "puntero · el plano del fondo responde con un desplazamiento leve",
       "ok": true,
-      "detail": "-3.45 → 2.25"
+      "detail": "-3.69 → 2.98"
     },
     {
       "name": "profundidad de campo · en capas, el fondo lleva desenfoque y el primer plano no",
@@ -148,7 +148,7 @@
     {
       "name": "deriva · sin puntero (pasados 2,2 s) la escena deriva despacio y el bucle sigue",
       "ok": true,
-      "detail": "{\"a\":[0.778,0.414],\"b\":[0.798,0.353],\"led\":\"drift\"}"
+      "detail": "{\"a\":[0.79,0.391],\"b\":[0.796,0.32],\"led\":\"drift\"}"
     },
     {
       "name": "deriva apagada · sin puntero la escena vuelve al centro y el bucle se para",
@@ -163,17 +163,17 @@
     {
       "name": "rendimiento · con la escena fuera de la vista el bucle de movimiento se para",
       "ok": true,
-      "detail": "{\"x\":0.125,\"y\":-0.194,\"dolly\":0.441,\"led\":\"drift\",\"looping\":false,\"inView\":false,\"drift\":true,\"depthOfField\":true}"
+      "detail": "{\"x\":0.043,\"y\":-0.233,\"dolly\":0.3,\"led\":\"drift\",\"looping\":false,\"inView\":false,\"drift\":true,\"depthOfField\":true}"
     },
     {
-      "name": "portal · la zona siguiente aparece recortada al hueco de la puerta y la fachada se acerca a él",
+      "name": "abertura · «Entrar» cruza por el hueco de la puerta: la fachada crece hacia él y la sala, detrás, toma el relevo",
       "ok": true,
-      "detail": "{\"incoming\":\"sala\",\"clip\":\"inset(27.9504% 43.1068% 20.3504%)\",\"via\":\"portal\",\"origin\":\"50% 53.8%\",\"veil\":1,\"portal\":\"{\\\"x\\\":0.5,\\\"y\\\":0.538,\\\"w\\\":0.136,\\\"h\\\":0.51}\"}"
+      "detail": "{\"incoming\":\"sala\",\"clip\":\"none\",\"via\":\"opening\",\"origin\":\"51.138% 59.446%\",\"veil\":1,\"portal\":\"{\\\"x\\\":0.5114,\\\"y\\\":0.5945,\\\"scale\\\":3.6,\\\"to\\\":\\\"sala\\\",\\\"hole\\\":0}\"}"
     },
     {
-      "name": "portal · en dos tiempos: un velo ilumina el hueco mientras se cruza; el hueco, medido sobre el marco",
+      "name": "abertura · un velo ilumina el hueco mientras se cruza; el hueco, medido sobre el marco",
       "ok": true,
-      "detail": "1 · {\"x\":0.5,\"y\":0.538,\"w\":0.136,\"h\":0.51}"
+      "detail": "1 · {\"x\":0.5114,\"y\":0.5945,\"scale\":3.6,\"to\":\"sala\",\"hole\":0}"
     },
     {
       "name": "portal · al terminar: la sala, entera, una sola escena visible",
@@ -181,14 +181,14 @@
       "detail": "sala"
     },
     {
-      "name": "índice · salta a la terraza con un fundido; escena en capas con sus planos y profundidades",
+      "name": "índice · salta a la terraza (cruzando la abertura si se ve desde la sala; si no, fundido); escena en capas con sus planos y profundidades",
       "ok": true,
       "detail": "fondo:0,medio:0.45,primer:1"
     },
     {
       "name": "capas · con el puntero, el primer plano se desplaza más que el intermedio y éste más que el fondo",
       "ok": true,
-      "detail": "6.5 < 16.9 < 29.7"
+      "detail": "7.2 < 18.8 < 33.1"
     },
     {
       "name": "capas · cada plano cubre el marco aun desplazado (no asoman bordes)",
@@ -268,12 +268,12 @@
     {
       "name": "móvil · sin puntero, la escena deriva despacio (cámara viva)",
       "ok": true,
-      "detail": "{\"a\":[0.723,0.464],\"b\":[0.779,0.412]}"
+      "detail": "{\"a\":[0.734,0.457],\"b\":[0.785,0.402]}"
     },
     {
       "name": "móvil · MAREA: la puerta del fondo de la barra queda fuera del encuadre; la cámara se desplaza hasta ella y la cruza",
       "ok": true,
-      "detail": "{\"via\":\"portal\",\"pan\":\"100.0% 55.0%\",\"portal\":{\"x\":0.6843,\"y\":0.45,\"w\":0.3649,\"h\":0.533},\"scene\":\"cocina\"}"
+      "detail": "{\"via\":\"opening\",\"pan\":\"100.0% 55.0%\",\"portal\":{\"x\":0.6975,\"y\":0.4546,\"scale\":2.962,\"to\":\"cocina\",\"hole\":0},\"scene\":\"cocina\"}"
     },
     {
       "name": "móvil · sin errores de JS",
@@ -303,7 +303,112 @@
     {
       "name": "medidas · peso y fluidez registrados (escena fija frente a escena en capas)",
       "ok": true,
-      "detail": "{\"restVsOriginal\":{\"mean\":1.28,\"over40\":0.08},\"weight\":{\"staticScene\":208410,\"layeredScene\":290774,\"layeredScenePhotoFile\":103860},\"fluidity\":{\"static\":{\"frames\":177,\"p50\":16.7,\"p95\":33.4,\"over50\":0},\"layered\":{\"frames\":236,\"p50\":16.7,\"p95\":33.4,\"over50\":0}}}"
+      "detail": "{\"restVsOriginal\":{\"mean\":1.28,\"over40\":0.08},\"weight\":{\"staticScene\":208410,\"layeredScene\":290774,\"layeredScenePhotoFile\":103860},\"fluidity\":{\"static\":{\"frames\":175,\"p50\":33.4,\"p95\":50.1,\"over50\":20},\"layered\":{\"frames\":236,\"p50\":16.7,\"p95\":33.4,\"over50\":2}}}"
+    },
+    {
+      "name": "modelo · botón de hueco: oculto si el marco lo corta y asoma < 24 px; entero pero estrecho → área táctil de 24 px; recortado pero visible → se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · precarga de lo que se ve: máscara, zona de detrás y la de detrás de ésta (un nivel), sin repetir; useOpeningMask:false quita la máscara",
+      "ok": true,
+      "detail": "am.webp,b.webp,bm.webp,cf.webp,cp.webp,a.webp"
+    },
+    {
+      "name": "M2 · la pared lleva su máscara de huecos y detrás va la zona de destino (anidada un nivel)",
+      "ok": true,
+      "detail": "{\"holed\":[{\"role\":\"fondo\",\"mask\":\"image\",\"maskPosition\":\"50% 55%\"}],\"openings\":[[\"sala\",3,\"terraza\"]]}"
+    },
+    {
+      "name": "M2 · la vista a través cubre todos los huecos visibles (nunca se ve el vacío)",
+      "ok": true,
+      "detail": "[{\"ok\":true,\"hole\":[722,369,748,686],\"view\":[120,144,1326,822]},{\"ok\":true,\"hole\":[254,299,399,598],\"view\":[120,144,1326,822]},{\"ok\":true,\"hole\":[1041,299,1191,598],\"view\":[120,144,1326,822]}]"
+    },
+    {
+      "name": "M2 · en reposo los huecos muestran la zona de detrás (se pinta sin esperar a ninguna invalidación)",
+      "ok": true,
+      "detail": "{\"mean\":42.96,\"over40\":40.01,\"px\":96125}"
+    },
+    {
+      "name": "M2 · paralaje: con el puntero, la vista a través se queda atrás frente a la pared",
+      "ok": true,
+      "detail": "pared 10.1 px · vista 4.5 px"
+    },
+    {
+      "name": "M2 · el cruce llega alineado: la vista a través termina donde está la escena siguiente (desfase ≤ 2 px)",
+      "ok": true,
+      "detail": "{\"mean\":2.37,\"dx\":0,\"dy\":0}"
+    },
+    {
+      "name": "M2 · el relevo no salta: último fotograma del cruce frente al primero de la escena siguiente (diferencia media < 3/255)",
+      "ok": true,
+      "detail": "{\"mean\":0.54,\"over40\":0,\"px\":979440}"
+    },
+    {
+      "name": "M2 · un botón por hueco, con su texto para el lector",
+      "ok": true,
+      "detail": "Entrar por la puerta a la sala | Asomarse a la sala por la ventana de la izquierda | Asomarse a la sala por la ventana de la derecha"
+    },
+    {
+      "name": "M2 · ratón: pulsar una ventana cruza por ESA ventana hasta su zona",
+      "ok": true,
+      "detail": "{\"via\":\"opening\",\"p\":{\"x\":0.2018,\"y\":0.4876,\"scale\":3.6,\"to\":\"sala\",\"hole\":1},\"scene\":\"sala\"}"
+    },
+    {
+      "name": "M2 · teclado: un hueco recibe el foco y con Intro se cruza por él",
+      "ok": true,
+      "detail": "{\"tag\":\"ivs-hole\",\"to\":\"sala\",\"hole\":0,\"scene\":\"sala\",\"via\":\"opening\"}"
+    },
+    {
+      "name": "M2 · «Aberturas vivas» apagado: pared sin huecos y vuelve el portal clásico (la sala recortada al hueco de la puerta)",
+      "ok": true,
+      "detail": "{\"off0\":true,\"incoming\":\"sala\",\"clip\":\"inset(27.9507% 43.1069% 20.3507%)\",\"via\":\"portal\",\"origin\":\"50% 53.8%\"}"
+    },
+    {
+      "name": "M2 · MAREA escritorio: la barra deja ver sus dos destinos (cocina y terraza) con sus máscaras",
+      "ok": true,
+      "detail": "{\"openings\":[\"terraza\",\"cocina\"],\"holes\":2}"
+    },
+    {
+      "name": "M2 · MAREA escritorio: pulsar la ventana lleva directamente a la terraza, cruzándola",
+      "ok": true,
+      "detail": "terraza · opening"
+    },
+    {
+      "name": "M2 · escritorio sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M2 · móvil LÚMINA: cada botón de hueco visible mide al menos 24 px a la vista",
+      "ok": true,
+      "detail": "[[\"Entrar por la puerta\",24,196]]"
+    },
+    {
+      "name": "M2 · móvil MAREA: el botón de la ventana que apenas asoma por el borde se oculta; ningún botón visible mide menos de 24 px a la vista",
+      "ok": true,
+      "detail": "[{\"hidden\":true,\"l\":470.5,\"w\":120.8},{\"hidden\":true,\"l\":-93.7,\"w\":94.8}]"
+    },
+    {
+      "name": "M2 · móvil MAREA: la vista a través cubre los huecos visibles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M2 · móvil sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "M2 · movimiento reducido: la vista a través no se mueve con el puntero y el cruce es instantáneo (sin animaciones)",
+      "ok": true,
+      "detail": "{\"still\":true,\"ms\":37,\"anims\":0}"
+    },
+    {
+      "name": "M2 · movimiento reducido sin errores de JS",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "Studio · la pestaña «Visita 2.5D» existe una sola vez",
@@ -333,10 +438,15 @@
     {
       "name": "Studio · foto de una zona subida a la Media Library del proyecto",
       "ok": true,
-      "detail": "project/immersive-visit/lumina/sala-photo-mxiwzwh6"
+      "detail": "project/immersive-visit/lumina/sala-photo-mxj01kpm"
     },
     {
       "name": "Studio · una foto propia nueva deja la zona en foto fija (las capas eran de la foto anterior)",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "Studio · y desactiva su máscara de huecos (registrada a la foto anterior): los huecos se recortan con sus rectángulos",
       "ok": true,
       "detail": "false"
     },
@@ -376,9 +486,9 @@
       "detail": "barra · barra · layers · marea-barra.webp"
     },
     {
-      "name": "MAREA · «Pasar a la cocina» cruza la puerta del fondo de la barra (portal) y llega a la brasa (con sus planos)",
+      "name": "MAREA · «Pasar a la cocina» cruza la puerta del fondo de la barra (por la abertura) y llega a la brasa (con sus planos)",
       "ok": true,
-      "detail": "portal · cocina · marea-cocina-fondo.webp"
+      "detail": "opening · cocina · marea-cocina-fondo.webp"
     },
     {
       "name": "LÚMINA reimportada · vuelve la visita con su titular, su zona renombrada y su foto subida",
