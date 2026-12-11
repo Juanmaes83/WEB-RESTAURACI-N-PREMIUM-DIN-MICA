@@ -806,6 +806,10 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
   - **class43, «deriva apagada»:** falló 8 veces. En todas, la escena estaba volviendo al centro y no había terminado a los 1,6 s fijos. La prueba ahora espera a que el bucle se pare (`38d48de` en M2, llevado a N `0e89ce0` y O `e1bd52b`). Resultado: 100/100 en M2 con red, CPU ×4 y recursos locales.
   - **native-product-engines, «controls reachable»:** falla también en `main` con la CPU ×4. El `config-applied` con el que `app-v4` termina de restaurar el proyecto guardado llegaba después de elegir el motor y devolvía el selector a «elegant». La prueba ahora espera a que termine la restauración. Rama `fix/native-landscape-espera`, **PR #94 en borrador** (`421eba4`). Resultado: 63/63 con CPU ×4 dos veces, y 63/63 normal.
   - **Deuda nueva del producto:** un cambio hecho en el Studio antes de que termine la carga del proyecto se pierde. Solo ocurre en el primer instante de la carga en un dispositivo lento.
+- **CI del #92 sobre `5f7c7f8`: 38/40.** Los tres arreglos anteriores aguantaron. Salieron otros dos intermitentes, ambos por medir en un momento fijo:
+  - **class43 con recursos locales:** la muestra del cruce por la puerta se tomaba a los 260 ms fijos tras «Entrar», pero el cruce espera a que la zona siguiente esté lista. Ahora se espera a la escena entrante (`2ce6cd7` en M2, llevado a N `484099c` y O `9e6e77a`). Resultado: 100/100 con red, con recursos locales y con recursos locales más CPU ×4.
+  - **class31, «cinta sin fin»:** falló 1 de 16 veces. Se medía a los 170 ms fijos con la cinta aún llegando a su sitio. Ahora se espera además a que esté quieta (`5b6fb1d`, `feature/cinta`). Resultado: 46/46 normal y con CPU ×4.
+- **Integración @ `70090b6`.**
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
