@@ -198,6 +198,23 @@ Un vídeo corto en bucle por zona, sin sonido, que **empieza en la foto de la zo
 - **Observado en móvil** (iPhone 13 emulado): el clip arranca a los ~4,6 s y un toque sin arrastrar no lo quita.
 - **Observado:** en móvil, el borde superior del arco de la sala muestra una línea oscura y algo dentada **con y sin clip** (capturas comparadas). Viene de la máscara de huecos del corte M2, no del clip. **Corregido en `204b134`** (ver «El arco de la sala»).
 
+### Día y noche
+- **Lo observado:** la foto de la sala ya enseña por su arco cielo azul de noche y guirnaldas encendidas, pero al abrir el hueco se veía en vivo la terraza al atardecer (cielo rosa). El texto de la sala decía «al caer la tarde».
+- **Decisión del usuario (11/12/2026):** terraza de noche con Nano Banana, con su clip de atardecer desactivado hasta que apruebe uno nuevo.
+- **Medios (DEMO, 4,25 créditos; saldo 856 → 851,75):**
+  - `terraza-noche.webp`: Nano Banana 2.1 (2 créditos) con la foto de atardecer como referencia: mismo encuadre, noche tras la hora azul (`noche-gen.sh`).
+  - Planos con Nano Banana 3 y el método híbrido (3 × 0,75): `terraza-noche-fondo`, `-medio` y `-primer` (`noche-capas.sh` + `hybrid.py`). El compuesto, frente a la foto: 2,55/255 de diferencia media y 0,01 % de píxeles muy distintos. En la página, en reposo: 1,42/255.
+- **Contrato (aditivo):**
+  - Por escena: `hour` (`dia`, `tarde` o `noche`) y `variants:[{hour,photo,layers,clip,clipAlt,text,focus,openingMask,…}]`.
+  - Global: `hour` (vacío = cada zona a su hora). Si la zona tiene una variante a esa hora, sus campos sustituyen a los propios; si no la tiene, se queda en la suya.
+  - El clip y los planos son de su foto: una variante con foto propia no los hereda.
+  - Modelo: `atHour(x,hour)`, `HOURS` y `HOUR_LABELS`. `normalize` devuelve `hour` y `hours` (las horas que existen), y cada escena, su `hour` y sus `hours`. `state().hour`.
+  - Se resuelve en `sceneOf`: motor, aberturas y precarga trabajan ya sobre la escena a su hora.
+- **Configuración LÚMINA:** sala y terraza, `hour:'noche'`. La terraza de atardecer, con su clip, pasa a la variante `tarde`. La terraza de noche no tiene clip. Textos: la sala, «…por los arcos, la terraza bajo las guirnaldas»; la terraza, «Mesas sobre el mar, bajo las guirnaldas y las luces del pueblo». La variante conserva el texto de tarde.
+- **Studio:** «Hora de la visita», con «Cada zona a su hora» y sólo las horas que alguna zona tiene.
+- **Pruebas (bloque 12 y Studio):** modelo por hora; una variante con foto no hereda planos ni clip; por las aberturas de la sala se cargan los planos de noche; en la página, el arco de la sala enseña la terraza de noche y, «al atardecer», la de tarde; el selector del Studio escribe. La comprobación de los 7 clips cuenta el de la terraza en su variante de tarde y exige que la de noche no tenga clip.
+- **Pendiente con aprobación:** un clip nocturno de la terraza (Seedance 2.5, 35 créditos).
+
 ### El arco de la sala (borde de la máscara)
 - **Causa (observada):** `huecos.py` traza el arco central como curva geométrica y quita el hierro con `bars`. En la clave sólo quedaban opacas las filas casi enteras del marco: una franja plana con los extremos en escalón. Además el arco real no está centrado en el geométrico: su borde interior va de 1,6 px dentro de la curva en la clave a ~20 px en el arranque izquierdo, y a la izquierda la máscara abría 6 px de piedra fuera del montante (columnas 777–782; el montante ocupa 783–790).
 - **Arreglo:** `scripts/immersive-visit/huecos-arco.py <assets>` busca el borde interior del marco de hierro de la foto rayo a rayo en la curva (30°–150°) y por filas en los montantes, desde fuera hacia dentro, con el ancho del montante acotado a 9 px para no tragarse sillas ni macetas oscuras. Mediana y media móviles, polígono supermuestreado ×4 y desenfoque de 0,6 px. **Sólo cierra hueco**, nunca lo abre: `min(hueco M2, dentro del borde)`. Afecta sólo al rectángulo del arco central.
@@ -206,7 +223,7 @@ Un vídeo corto en bucle por zona, sin sonido, que **empieza en la foto de la zo
 
 ### Observado frente a inferido (O)
 - **Inferido:** el fundido de 0,7 s tapa la diferencia restante entre clip y capas (compresión y la luz que ya se mueve). Con GPU no se ha medido la fluidez del vídeo sobre las capas; en Chromium headless sin GPU se reproduce sin errores.
-- **Día y noche, pendiente en este corte:** desde la sala (luces de noche) se ve por el arco la terraza al atardecer, y el clip de la terraza es de atardecer.
+- **Día y noche:** desde la sala (luces de noche) se veía por el arco la terraza al atardecer. **Resuelto** (ver «Día y noche»).
 
 ## Observado frente a inferido
 

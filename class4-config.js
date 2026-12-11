@@ -1061,8 +1061,8 @@ window.RestaurantDefaults.modules.immersiveVisit={
         {x:0.222,y:0.4885,w:0.102,h:0.379,label:'Asomarse a la sala por la ventana de la izquierda'},
         {x:0.78,y:0.4885,w:0.106,h:0.379,label:'Asomarse a la sala por la ventana de la derecha'}]}],
       cta:{action:'next',label:'Entrar'},link:{label:'Cómo llegar',href:'#visit'}},
-    {id:'sala',zone:'sala',name:'La sala',kicker:'Sala y barra',
-      text:'Arcos de piedra, la barra de mármol y, por los arcos, la terraza al caer la tarde.',
+    {id:'sala',zone:'sala',name:'La sala',kicker:'Sala y barra',hour:'noche',
+      text:'Arcos de piedra, la barra de mármol y, por los arcos, la terraza bajo las guirnaldas.',
       photo:{src:'assets/immersive-visit/sala.webp'},
       clip:{src:'assets/immersive-visit/sala-clip.webm'},clipAlt:{src:'assets/immersive-visit/sala-clip.mp4'},focus:{x:0.5,y:0.45},
       layers:[
@@ -1088,14 +1088,25 @@ window.RestaurantDefaults.modules.immersiveVisit={
         {role:'primer',media:{src:'assets/immersive-visit/cocina-primer.webp'},depth:1}
       ],
       cta:{action:'next'}},
-    {id:'terraza',zone:'terraza',name:'La terraza',kicker:'Terraza',
-      text:'Mesas sobre el mar al caer la tarde.',
-      photo:{src:'assets/immersive-visit/terraza.webp'},
-      clip:{src:'assets/immersive-visit/terraza-clip.webm'},clipAlt:{src:'assets/immersive-visit/terraza-clip.mp4'},focus:{x:0.62,y:0.55},
+    /* corte O · día y noche: la terraza, de noche como la sala desde la que se ve. Su clip de
+       atardecer sigue en la variante «tarde»; de noche no hay clip hasta que se apruebe uno */
+    {id:'terraza',zone:'terraza',name:'La terraza',kicker:'Terraza',hour:'noche',
+      text:'Mesas sobre el mar, bajo las guirnaldas y las luces del pueblo.',
+      photo:{src:'assets/immersive-visit/terraza-noche.webp'},focus:{x:0.62,y:0.55},
       layers:[
-        {role:'fondo',media:{src:'assets/immersive-visit/terraza-nb3-fondo.webp'},depth:0},
-        {role:'medio',media:{src:'assets/immersive-visit/terraza-nb3-medio.webp'},depth:0.45},
-        {role:'primer',media:{src:'assets/immersive-visit/terraza-nb3-primer.webp'},depth:1}
+        {role:'fondo',media:{src:'assets/immersive-visit/terraza-noche-fondo.webp'},depth:0},
+        {role:'medio',media:{src:'assets/immersive-visit/terraza-noche-medio.webp'},depth:0.45},
+        {role:'primer',media:{src:'assets/immersive-visit/terraza-noche-primer.webp'},depth:1}
+      ],
+      variants:[
+        {hour:'tarde',text:'Mesas sobre el mar al caer la tarde.',
+          photo:{src:'assets/immersive-visit/terraza.webp'},
+          clip:{src:'assets/immersive-visit/terraza-clip.webm'},clipAlt:{src:'assets/immersive-visit/terraza-clip.mp4'},
+          layers:[
+            {role:'fondo',media:{src:'assets/immersive-visit/terraza-nb3-fondo.webp'},depth:0},
+            {role:'medio',media:{src:'assets/immersive-visit/terraza-nb3-medio.webp'},depth:0.45},
+            {role:'primer',media:{src:'assets/immersive-visit/terraza-nb3-primer.webp'},depth:1}
+          ]}
       ],
       cta:{action:'reserve',label:'Reservar en la terraza'}}
   ]

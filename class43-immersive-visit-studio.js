@@ -31,6 +31,8 @@
   const ns=()=>engine()?.mediaNamespace?.()||'project/immersive-visit/restaurant';
   const num=v=>{const n=Number(String(v).replace(',','.'));return Number.isFinite(n)?n:undefined};
 
+  /* corte O · opciones de «Hora de la visita»: «cada zona a su hora» y las horas que hay */
+  const hourOptions=n=>[['','Cada zona a su hora'],...M().HOURS.filter(h=>(n.hours||[]).includes(h)).map(h=>[h,M().HOUR_LABELS[h]])];
   function field(label,{type='text',value='',path,rows=0,attrs={},parse=null,options=null}={}){
     const wrap=el('label',type==='checkbox'?'ivss-field ivss-check':'ivss-field');
     let c;
@@ -219,11 +221,14 @@
       const v=get(c.dataset.ivssPath);
       const fallback={[`${KEY}.enabled`]:n.enabled,[`${KEY}.eyebrow`]:n.eyebrow,[`${KEY}.title`]:n.title,[`${KEY}.lead`]:n.lead,
         [`${KEY}.mode`]:n.mode,[`${KEY}.start`]:n.start,[`${KEY}.intensity`]:n.intensity,[`${KEY}.demoMedia`]:n.demoMedia,
-        [`${KEY}.drift`]:n.drift,[`${KEY}.depthOfField`]:n.depthOfField,[`${KEY}.liveOpenings`]:n.liveOpenings}[c.dataset.ivssPath];
+        [`${KEY}.drift`]:n.drift,[`${KEY}.depthOfField`]:n.depthOfField,[`${KEY}.hour`]:n.hour,[`${KEY}.liveOpenings`]:n.liveOpenings}[c.dataset.ivssPath];
       if(c.type==='checkbox')c.checked=v===undefined?!!fallback:!!v;else c.value=v??fallback??'';
     });
     const start=panel.querySelector(`[data-ivss-path="${KEY}.start"]`);
     if(start&&document.activeElement!==start){start.replaceChildren(...M().tour(n).map(x=>{const o=el('option','',x.name);o.value=x.id;return o}));start.value=n.start}
+    /* corte O · hora de la visita: sólo las horas que tiene alguna zona */
+    const hour=panel.querySelector(`[data-ivss-path="${KEY}.hour"]`);
+    if(hour&&document.activeElement!==hour){hour.replaceChildren(...hourOptions(n).map(([v,t])=>{const o=el('option','',t);o.value=v;return o}));hour.value=n.hour}
     const ready=panel.querySelector('[data-ivss-ready]');
     if(ready)ready.textContent=!n.enabled?'Sin publicar: la sección no existe en la página y sus fotos no se descargan.':M().ready(n)?`Publicada con ${M().tour(n).length} zona(s) en el recorrido.`:'Publicada, pero ninguna zona tiene foto: no se muestra.';
     renderScenes();
@@ -248,6 +253,7 @@
       field('Cámara viva: sin puntero (móvil) la escena deriva despacio',{type:'checkbox',value:s.drift,path:`${P}.drift`}),
       field('Profundidad de campo: los planos lejanos, algo desenfocados',{type:'checkbox',value:s.depthOfField,path:`${P}.depthOfField`}),
       field('Aberturas vivas: por puertas y ventanas se ve la zona siguiente, y se cruza en un solo plano',{type:'checkbox',value:s.liveOpenings,path:`${P}.liveOpenings`}),
+      field('Hora de la visita: cada zona a la suya, o la misma para todas (si una zona no la tiene, se queda en la suya)',{value:s.hour,path:`${P}.hour`,options:hourOptions(s)}),
       field('Avisar «Imágenes de demostración»',{type:'checkbox',value:s.demoMedia,path:`${P}.demoMedia`}));
     const scenes=el('div','ivss-list');scenes.dataset.ivssScenes='1';
     const note=el('p','studio-help');note.dataset.ivssStatus='1';note.setAttribute('aria-live','polite');
