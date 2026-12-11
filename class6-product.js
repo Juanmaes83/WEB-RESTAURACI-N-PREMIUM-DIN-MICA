@@ -194,10 +194,28 @@
     window.addEventListener('restaurant:motion-change',()=>scheduleApply(50));
   }
 
+  /* Abrir la ficha de un plato desde fuera (otros motores, la ficha compartida). Antes había un solo intento:
+     un clic y una comprobación a los 920 ms; si la órbita aún se estaba montando (justo tras recargar), el
+     clic se perdía o el plato tardaba más en llegar al frente, la ficha no se abría nunca. Ahora:
+     - el plato al frente se abre al momento, como antes;
+     - si no, se pide que venga al frente y se comprueba a los 920 ms (el mismo ritmo de antes); si no ha
+       llegado, se vuelve a pedir, hasta 3 veces; si el plato aún no existe, se espera a que la órbita lo monte;
+     - pasados ~4 s se abre la ficha de ESE plato igualmente: el visitante pidió ese plato.
+     Una petición nueva anula la anterior; si la ficha ya está abierta, no se hace nada. */
+  let openToken=0;
   function openDish(id,lang){
-    if(lang)setLocale(lang,true);const dish=$(`#orbit-stage .orbit-dish[data-id="${id}"]`);if(!dish)return;
-    if(isVisualHero(dish)){openOwnedDetail(dish);return}
-    dish.click();setTimeout(()=>{const candidate=$(`#orbit-stage .orbit-dish[data-id="${id}"]`);if(candidate&&isVisualHero(candidate))openOwnedDetail(candidate)},920);
+    if(lang)setLocale(lang,true);if(!id)return;
+    const token=++openToken,t0=performance.now(),find=()=>$(`#orbit-stage .orbit-dish[data-id="${id}"]`);
+    let asks=0;
+    const step=()=>{
+      if(token!==openToken||ownedDetailSource)return;
+      const dish=find();
+      if(dish&&isVisualHero(dish)){openOwnedDetail(dish);return}
+      if(performance.now()-t0>=4000){if(dish)openOwnedDetail(dish);return}
+      if(dish&&asks<3){asks++;dish.click();setTimeout(step,920);return}
+      setTimeout(step,200);
+    };
+    step();
   }
 
   async function boot(){ensureStyles();await loadConfig();bind();applyGlobals();document.documentElement.dataset.class6='product-final';document.documentElement.dataset.dishDetail='closed';}
