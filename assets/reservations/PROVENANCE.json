@@ -1,0 +1,165 @@
+{
+  "module": "Class 41 · Reservas con elección de mesa",
+  "generated_by": "Claude (sesión nocturna 10–11/12/2026)",
+  "model_policy": "Sólo Nano Banana / Nano Banana 2, según instrucción de Juanma",
+  "credits_total": 9,
+  "note": "Fotos de DEMOSTRACIÓN para enseñar la idea. Para producción se sustituyen por fotos reales tomadas desde cada mesa (ficha en docs/CLASS-41-RESERVATIONS.md).",
+  "items": [
+    {
+      "file": "assets/reservations/lumina/ventana.webp",
+      "brand": "LÚMINA",
+      "use": "Vista desde la mesa (ventana) en la ficha de la mesa de Reservas (Class 41)",
+      "demo": true,
+      "label": "imagen de DEMOSTRACIÓN generada; no es el restaurante real",
+      "model": "Nano Banana 2 (Higgsfield id nano_banana_2_1)",
+      "aspect_ratio": "4:3",
+      "resolution": "1k",
+      "seed": 4141,
+      "prompt": "Photorealistic interior photograph taken from the seated eye level of a table for two next to a tall window in a modern Mediterranean fine-dining restaurant in Alicante, evening. Foreground: the edge of a linen-free pale oak table with two empty wine glasses and a small ceramic candle. View across a warm, softly lit dining room with plaster walls in warm sand beige, rounded arches, low brass pendant lights and an open kitchen glowing in the background. Through the window on the left, blue hour over a harbour promenade. Calm, premium, editorial, natural colours, 35mm lens, shallow depth of field. No people, no text, no logos.",
+      "reference_images": [],
+      "job_id": "79f26a94-9b3d-4ffb-a7a5-08b7aee0a6d6",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_000407_79f26a94-9b3d-4ffb-a7a5-08b7aee0a6d6.png",
+      "raw": {
+        "format": "PNG",
+        "size": "1200x896",
+        "sha256": "ca9ea5674e90dca914fe9f18cb4444255359e5b0d205635930ca2dbee29ee011"
+      },
+      "derived": {
+        "process": "redimensionado a 1024x765 y WebP calidad 80 (Pillow)",
+        "sha256": "96e830339f8065ea687f7ca768a7ec3fbe0d18d6fdde3482a3d5286418317d0e"
+      },
+      "credits": 1.5,
+      "generated_at": "2026-12-11 (Europe/Madrid), lote único de 6"
+    },
+    {
+      "file": "assets/reservations/lumina/barra.webp",
+      "brand": "LÚMINA",
+      "use": "Vista desde la mesa (barra) en la ficha de la mesa de Reservas (Class 41)",
+      "demo": true,
+      "label": "imagen de DEMOSTRACIÓN generada; no es el restaurante real",
+      "model": "Nano Banana 2 (Higgsfield id nano_banana_2_1)",
+      "aspect_ratio": "4:3",
+      "resolution": "1k",
+      "seed": 4142,
+      "prompt": "Photorealistic interior photograph from a seat at a chef's counter in a modern Mediterranean fine-dining restaurant, evening. Foreground: a polished pale stone counter with a single plate setting, a folded napkin and a glass of white wine. Directly ahead: the open kitchen pass with copper pans, a wood-fired grill glowing orange, neatly arranged herbs and citrus, warm brass lamps, sand-beige plaster walls. Premium, intimate, editorial, natural colours, 35mm lens, shallow depth of field. No people, no faces, no text, no logos.",
+      "reference_images": [],
+      "job_id": "1d2ccf80-0b7b-4992-897b-aaa95b620139",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_000406_1d2ccf80-0b7b-4992-897b-aaa95b620139.png",
+      "raw": {
+        "format": "PNG",
+        "size": "1200x896",
+        "sha256": "bc9f42c23537b9e78d6aef0f2a94d9892c82524958b982480d7371eca450ac16"
+      },
+      "derived": {
+        "process": "redimensionado a 1024x765 y WebP calidad 80 (Pillow)",
+        "sha256": "aec9418187ac0cbfd36d52aeac0a6ab36cd7f4b83ab434ca6cec3c14795626b7"
+      },
+      "credits": 1.5,
+      "generated_at": "2026-12-11 (Europe/Madrid), lote único de 6"
+    },
+    {
+      "file": "assets/reservations/lumina/terraza.webp",
+      "brand": "LÚMINA",
+      "use": "Vista desde la mesa (terraza) en la ficha de la mesa de Reservas (Class 41)",
+      "demo": true,
+      "label": "imagen de DEMOSTRACIÓN generada; no es el restaurante real",
+      "model": "Nano Banana 2 (Higgsfield id nano_banana_2_1)",
+      "aspect_ratio": "4:3",
+      "resolution": "1k",
+      "seed": 4143,
+      "prompt": "Photorealistic photograph from the seated eye level of a terrace table at a modern Mediterranean restaurant on a seafront promenade in Alicante at dusk. Foreground: a round travertine bistro table with two glasses and a small lantern, woven rattan chair edge. Beyond: a few other empty terrace tables under a pale linen awning, palm trees, the calm sea and moored sailboats, soft pink and blue dusk sky, warm string lights. Premium, relaxed, editorial, natural colours, 35mm lens. No people, no text, no logos.",
+      "reference_images": [],
+      "job_id": "12374478-921c-476c-a097-4dee40795ceb",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_000406_12374478-921c-476c-a097-4dee40795ceb.png",
+      "raw": {
+        "format": "PNG",
+        "size": "1200x896",
+        "sha256": "698904a313e8a0b073d8b83723eb5e3ca51bb00a8edbe0c5ee46db8229c78bb6"
+      },
+      "derived": {
+        "process": "redimensionado a 1024x765 y WebP calidad 80 (Pillow)",
+        "sha256": "349a0e6d7ef66fd79101b9e2e5301651e967f08c45a32e9ab5e6eb23b4101469"
+      },
+      "credits": 1.5,
+      "generated_at": "2026-12-11 (Europe/Madrid), lote único de 6"
+    },
+    {
+      "file": "assets/reservations/marea/terraza.webp",
+      "brand": "MAREA",
+      "use": "Vista desde la mesa (terraza) en la ficha de la mesa de Reservas (Class 41)",
+      "demo": true,
+      "label": "imagen de DEMOSTRACIÓN generada; no es el restaurante real",
+      "model": "Nano Banana 2 (Higgsfield id nano_banana_2_1)",
+      "aspect_ratio": "4:3",
+      "resolution": "1k",
+      "seed": 4144,
+      "prompt": "Photorealistic photograph from the seated eye level of a terrace table at a seafood restaurant on a working fishing port in Spain, golden hour. Foreground: a weathered teak table with a carafe of white wine, two tumblers and a small bowl of olives. Beyond: colourful wooden fishing boats moored at the quay, coiled ropes and nets, a lighthouse in the distance, warm low sun. Authentic, appetising, editorial, natural colours, 35mm lens. No people, no text, no logos, no signs.",
+      "reference_images": [],
+      "job_id": "fca8378d-fe0d-47fc-9089-f5274ad87e85",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_000407_fca8378d-fe0d-47fc-9089-f5274ad87e85.png",
+      "raw": {
+        "format": "PNG",
+        "size": "1200x896",
+        "sha256": "4e4e4b5050ed6aa6cce9a8773479f174a36af59ad774bc819f7bfa3e8d915ab7"
+      },
+      "derived": {
+        "process": "redimensionado a 1024x765 y WebP calidad 80 (Pillow)",
+        "sha256": "a93d93246806fe6048d74ed73e0fbbf222cd65158106581e653f893f406ddbf6"
+      },
+      "credits": 1.5,
+      "generated_at": "2026-12-11 (Europe/Madrid), lote único de 6"
+    },
+    {
+      "file": "assets/reservations/marea/sala.webp",
+      "brand": "MAREA",
+      "use": "Vista desde la mesa (sala) en la ficha de la mesa de Reservas (Class 41)",
+      "demo": true,
+      "label": "imagen de DEMOSTRACIÓN generada; no es el restaurante real",
+      "model": "Nano Banana 2 (Higgsfield id nano_banana_2_1)",
+      "aspect_ratio": "4:3",
+      "resolution": "1k",
+      "seed": 4145,
+      "prompt": "Photorealistic interior photograph from the seated eye level of a table in the dining room of a traditional yet refined seafood restaurant by a fishing port, evening. Foreground: a dark green painted wooden table edge with a white paper placemat, a wine glass and a small brass lamp. View across the room: dark green wainscoting, whitewashed walls, wooden beams, a long window looking out to the port lights, a few empty tables. Warm, cosy, editorial, natural colours, 35mm lens, shallow depth of field. No people, no text, no logos.",
+      "reference_images": [],
+      "job_id": "dd82d68f-7310-4eb4-a64d-c74ca59a310c",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_000406_dd82d68f-7310-4eb4-a64d-c74ca59a310c.png",
+      "raw": {
+        "format": "PNG",
+        "size": "1200x896",
+        "sha256": "23c82675ed5d035142228e908fd22eca9342352f5298f0889aea7173a3267497"
+      },
+      "derived": {
+        "process": "redimensionado a 1024x765 y WebP calidad 80 (Pillow)",
+        "sha256": "64ff64e6ed84d6e6caad407aa7ae2791fb149688fe2c447dabd94bb11f6289f5"
+      },
+      "credits": 1.5,
+      "generated_at": "2026-12-11 (Europe/Madrid), lote único de 6"
+    },
+    {
+      "file": "assets/reservations/marea/reservado.webp",
+      "brand": "MAREA",
+      "use": "Vista desde la mesa (reservado) en la ficha de la mesa de Reservas (Class 41)",
+      "demo": true,
+      "label": "imagen de DEMOSTRACIÓN generada; no es el restaurante real",
+      "model": "Nano Banana 2 (Higgsfield id nano_banana_2_1)",
+      "aspect_ratio": "4:3",
+      "resolution": "1k",
+      "seed": 4146,
+      "prompt": "Photorealistic interior photograph of a private dining room in a refined seafood restaurant, seen from the head of a long wooden table set for eight, evening. Long dark wood table with eight simple place settings, carafes of water, a centrepiece of lemons and rosemary, dark green walls, a large window to the night harbour, warm pendant lights above the table. Intimate, premium, editorial, natural colours, 28mm lens. No people, no text, no logos.",
+      "reference_images": [],
+      "job_id": "8c9890be-f502-4043-9f92-30f746358ea2",
+      "source_url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_000408_8c9890be-f502-4043-9f92-30f746358ea2.png",
+      "raw": {
+        "format": "PNG",
+        "size": "1200x896",
+        "sha256": "85344004b60c2c34dc9e97e39dbf6327b55c6aaf0e98c2c50a14fc428c642194"
+      },
+      "derived": {
+        "process": "redimensionado a 1024x765 y WebP calidad 80 (Pillow)",
+        "sha256": "a1bc38a23aef55fce0e140f634f3498e47ef648cc387ec864752d44bdcf36bc0"
+      },
+      "credits": 1.5,
+      "generated_at": "2026-12-11 (Europe/Madrid), lote único de 6"
+    }
+  ]
+}
