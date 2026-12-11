@@ -202,10 +202,13 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
     await page.evaluate(()=>document.querySelector('#immersive-visit .ivs-zone[aria-current="step"]')?.dataset.ivsGo==='0')&&
     await page.evaluate(h=>{const a=document.querySelector('#immersive-visit .ivs-link');return !a.hidden&&a.getAttribute('href')===h},T[0].link?.href),JSON.stringify(s.card));
   const box=await page.locator('#immersive-visit .ivs-stage').boundingBox();
+  /* el plano sigue al puntero con suavizado: en la CI a veces aún no se había movido a los 120 ms (0 px);
+     se espera hasta 2 s a que se mueva hacia el lado esperado. Los umbrales no cambian */
+  const shiftTo=async ok=>{let p;for(let i=0;i<20;i++){p=layerShift((await st(page)).layers[0].transform);if(ok(p))break;await sleep(100)}return p};
   await page.mouse.move(box.x+box.width*.9,box.y+box.height*.5,{steps:4});await sleep(120);
-  const p1=layerShift((await st(page)).layers[0].transform);
+  const p1=await shiftTo(p=>p.x<0);
   await page.mouse.move(box.x+box.width*.1,box.y+box.height*.5,{steps:4});await sleep(120);
-  const p2=layerShift((await st(page)).layers[0].transform);
+  const p2=await shiftTo(p=>p.x>0);
   check('puntero · el plano del fondo responde con un desplazamiento leve',p1.x<0&&p2.x>0&&Math.abs(p1.x)<20,`${p1.x} → ${p2.x}`);
   /* profundidad de campo: el fondo, algo desenfocado; el primer plano, nítido */
   s=await st(page);
