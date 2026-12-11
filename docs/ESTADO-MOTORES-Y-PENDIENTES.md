@@ -794,9 +794,12 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 | class37 Lupa | **Fallo real del motor**: carrera en `refresh()`. Una pasada se cancelaba a mitad de decodificar la foto, la siguiente veía la misma firma y salía sin pintar, y la Lupa quedaba sin foto para siempre. En la página integrada (muchos módulos escriben configuración) pasaba de forma intermitente. | `bdb3ce6` en `feature/lupa` (#76). Sólo se salta una pasada si esa configuración ya está pintada. | Prueba nueva: 59/60 con el motor anterior y 60/60 con el arreglo |
 | class33 Rayos X | La misma carrera. | `503a220` en `feature/rayos-x` (#72). | 41/42 antes y 42/42 después |
 | class43 Visita | La prueba miraba a los 300 ms lo que se ve por las aberturas. Eso se pide en cadena, y en la CI la terraza aún no se había pedido (124/125, intermitente desde M2). | `bbe62d0` en `feature/visita-conectada` (M2, #87), fusionado hacia N (`0dd36b1`) y O (`978aa5c`). Espera hasta 10 s; el límite «nada más» no cambia. | 100/100 con red y con recursos locales |
-| beverage (class14) | **Fallo real en `main` desde el Schema Freeze v5 (#57)**: la configuración del Scroll Traveler se guardaba, pero al recargar se perdía, porque la proyección que lee la app (`runtime.config`) no la devolvía. Lo mismo con `pizzaSliceOrbit`, `circularDishRotator`, `orbital`, `capabilities` y `locale`. | Rama nueva `fix/proyeccion-v5-recarga` desde `main`. `toRuntime` devuelve a `config` lo que v5 guarda en `motion`, `experiences` y `extensions`; los motores nunca configurados no aparecen como objeto vacío. | `project-model` falla antes y pasa después; class14 pasa de fallar a 81/81 |
+| beverage (class14) | **Fallo real en `main` desde el Schema Freeze v5 (#57)**: la configuración del Scroll Traveler se guardaba, pero al recargar se perdía, porque la proyección que lee la app (`runtime.config`) no la devolvía. Lo mismo con `pizzaSliceOrbit`, `circularDishRotator`, `orbital`, `capabilities` y `locale`. | Rama nueva `fix/proyeccion-v5-recarga` desde `main`, **PR #93 en borrador** (`61f94e8`). De las 43 pruebas de `main`, en serie: 41 pasan; class20-modules-studio y seo-geo-studio fallan igual en `main` sin el cambio (las arregla #68). `toRuntime` devuelve a `config` lo que v5 guarda en `motion`, `experiences` y `extensions`; los motores nunca configurados no aparecen como objeto vacío. | `project-model` falla antes y pasa después; class14 pasa de fallar a 81/81 |
 
 - **Revisado y descartado:** el patrón «firma + salida» existe en otros 8 motores. 36, 38, 40 y 41 comprueban la cancelación antes de guardar la firma; 26 desmonta al cancelar; 39 y 43 no cancelan a mitad. **Class 34 (Mesa giratoria):** el mismo cambio rompía su arranque, porque su «salto por firma» también absorbe los refrescos que provoca ella misma, y la carrera no se reproduce (la prueba nueva pasaba con el motor anterior). **No se toca.** Queda anotado como riesgo teórico, sólo con fotos de la biblioteca del Studio.
+
+- **Deuda de §7 saldada de paso:** class37 con recursos locales (56/58) eran dos comprobaciones de la prueba, no del motor. (1) Con rutas activas Chromium desactiva la caché HTTP, y el segundo uso de la foto en alta se contaba como otra descarga; ahora se cuentan fotos distintas. (2) «Pedir ×4» leía el estado antes de que la foto en alta volviera tras repintar. Commits `5005cb0` y el siguiente en `feature/lupa`: **60/60 con recursos locales (dos veces) y 60/60 con red.**
+- **Integración `review/motores-27-30` @ `2df5032`** (incluye #93): antes de subir, en serie, project-model, class14 81/81, class20, studio-real-preview, seo-geo-studio, class33 42/42, class34 49/49, class37 60/60, class43 125/125 y remote-resources 9/9 con red; class33, class37, class43, remote-resources y studio-real-preview también con recursos locales. Todo verde.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
 - **Observado:** los 17 motores (Class 27 a 43) tienen modelo, motor y Studio, prueba e2e, flujo de CI y documento, y se cargan desde `class4-runtime-guard.js`.
@@ -828,7 +831,7 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 - **Fase B · consolidación:** el plan 13.4, más la deuda operativa:
   - motion-pilot intermitente;
   - el caso residual de #84;
-  - class37 con recursos locales, 56/58;
+  - ~~class37 con recursos locales, 56/58~~: resuelto (13.2b);
   - class38, intermitente de 2 px;
   - ~~class14 en `main`~~: resuelto en `fix/proyeccion-v5-recarga` (13.2b);
   - revisión de Codex de #64–#76;
