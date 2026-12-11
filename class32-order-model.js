@@ -1,0 +1,245 @@
+/* CLASS 32 — PEDIDO · MODELO
+
+   Puro: sin DOM ni red. Convierte la configuración del restaurante (`modules.order`) y
+   su carta (`dishes`) en precios, líneas de pedido, totales, el objetivo de la bolsa y
+   el texto que sale hacia WhatsApp. Todo lo que el motor pinta sale de aquí, y las
+   pruebas lo ejercitan sin navegador.
+
+   Reglas que no se negocian:
+     · un precio que no se entiende NO es cero: el plato queda «a consultar» y no se
+       puede añadir;
+     · la bolsa guarda referencias (plato, extras, cantidad), nunca precios: al
+       recalcular se usa siempre la carta vigente, y lo que ya no existe se descarta;
+     · ningún plato, extra o texto está fijado aquí: llegan de la configuración. */
+(() => {
+  'use strict';
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const text=v=>String(v??'').trim();
+  const num=(v,d)=>{const n=Number(v);return Number.isFinite(n)?n:d};
+  const round2=n=>Math.round((n+Number.EPSILON)*100)/100;
+
+  const MODES=['simulated','whatsapp','link'];
+  const DEFAULTS=Object.freeze({
+    enabled:false,
+    currency:'EUR',
+    locale:'es-ES',
+    fly:true,
+    labels:{
+      bag:'Pedido',
+      title:'Tu pedido',
+      add:'Añadir al pedido',
+      extras:'Extras',
+      quantity:'Cantidad',
+      total:'Total',
+      empty:'Todavía no has añadido ningún plato.',
+      name:'Nombre (opcional)',
+      note:'Nota para cocina (opcional)',
+      ask:'Precio a consultar',
+      unavailable:'Este plato no se puede pedir desde la web.'
+    },
+    output:{
+      mode:'simulated',
+      whatsapp:{phone:'',intro:'Hola, quiero hacer este pedido:'},
+      link:{url:'',label:'Ir a la página de pedidos'}
+    },
+    goal:{
+      enabled:false,
+      amount:60,
+      reward:'el postre de la casa',
+      pending:'Te faltan {rest} para {reward}.',
+      reached:'Conseguido: {reward} va de nuestra parte.'
+    },
+    commonExtras:[],
+    dishExtras:{},
+    unavailable:[]
+  });
+
+  /* ---------- precio ----------
+     Acepta lo que escribe un restaurante: «€28», «28 €», «28,50 €», «1.250,00 €»,
+     «$12.5» o un número. El separador decimal es el ÚLTIMO de los dos si aparecen
+     ambos; si sólo aparece uno, es decimal cuando le siguen una o dos cifras. */
+  function parsePrice(value){
+    if(typeof value==='number')return Number.isFinite(value)&&value>=0?round2(value):null;
+    const raw=text(value);
+    if(!raw)return null;
+    const s=raw.replace(/[^0-9.,]/g,'');
+    if(!/\d/.test(s))return null;
+    let norm;
+    const lc=s.lastIndexOf(','),ld=s.lastIndexOf('.');
+    if(lc>-1&&ld>-1){
+      const dec=lc>ld?',':'.',thou=dec===','?'.':',';
+      norm=s.split(thou).join('').replace(dec,'.');
+    }else if(lc>-1||ld>-1){
+      const sep=lc>-1?',':'.',parts=s.split(sep);
+      const tail=parts[parts.length-1];
+      norm=parts.length===2&&tail.length>0&&tail.length<=2?parts.join('.'):parts.join('');
+    }else norm=s;
+    const n=Number(norm);
+    return Number.isFinite(n)&&n>=0?round2(n):null;
+  }
+
+  function format(amount,cfg={}){
+    const n=num(amount,0);
+    try{return new Intl.NumberFormat(cfg.locale||DEFAULTS.locale,{style:'currency',currency:cfg.currency||DEFAULTS.currency}).format(n)}
+    catch{return `${n.toFixed(2)} ${cfg.currency||DEFAULTS.currency}`}
+  }
+
+  /* ---------- configuración ---------- */
+  function normExtra(x,i){
+    if(!x||typeof x!=='object')return null;
+    const label=text(x.label);
+    const price=parsePrice(x.price);
+    if(!label||price===null)return null;
+    return {id:text(x.id)||`extra-${i+1}`,label,price};
+  }
+  function normalize(input){
+    const c=input&&typeof input==='object'?input:{};
+    const base=clone(DEFAULTS);
+    const out=c.output||{};
+    const mode=MODES.includes(out.mode)?out.mode:base.output.mode;
+    const goal=c.goal||{};
+    /* `dishExtras` se guarda como LISTA [{dishId, extras}]: al importar otro restaurante
+       una lista se sustituye entera, mientras que un objeto con claves se mezclaría con
+       el del restaurante anterior. Se acepta también el objeto {id: [...]} por si llega. */
+    const dishExtras={};
+    const src=c.dishExtras;
+    const pairs=Array.isArray(src)?src.map(e=>[text(e?.dishId),e?.extras]):Object.entries(src&&typeof src==='object'?src:{});
+    pairs.forEach(([id,list])=>{if(id&&Array.isArray(list))dishExtras[id]=list.map(normExtra).filter(Boolean)});
+    return {
+      enabled:c.enabled===true,
+      currency:text(c.currency)||base.currency,
+      locale:text(c.locale)||base.locale,
+      fly:c.fly!==false,
+      labels:{...base.labels,...Object.fromEntries(Object.entries(c.labels||{}).filter(([,v])=>text(v)))},
+      output:{
+        mode,
+        whatsapp:{phone:text(out.whatsapp?.phone),intro:text(out.whatsapp?.intro)||base.output.whatsapp.intro},
+        link:{url:text(out.link?.url),label:text(out.link?.label)||base.output.link.label}
+      },
+      goal:{
+        enabled:goal.enabled===true,
+        amount:Math.max(0,num(parsePrice(goal.amount),base.goal.amount)),
+        reward:text(goal.reward)||base.goal.reward,
+        pending:text(goal.pending)||base.goal.pending,
+        reached:text(goal.reached)||base.goal.reached
+      },
+      commonExtras:(Array.isArray(c.commonExtras)?c.commonExtras:[]).map(normExtra).filter(Boolean),
+      dishExtras,
+      unavailable:(Array.isArray(c.unavailable)?c.unavailable:[]).map(text).filter(Boolean)
+    };
+  }
+
+  /* ---------- carta ----------
+     El catálogo es la carta del restaurante tal y como está: un plato apagado no se
+     puede pedir y un plato sin precio legible queda «a consultar». */
+  function catalog(dishes,cfg){
+    const c=cfg&&cfg.labels?cfg:normalize(cfg);
+    const map=new Map();
+    (Array.isArray(dishes)?dishes:[]).forEach(d=>{
+      if(!d||!d.id||d.enabled===false)return;
+      const price=parsePrice(d.price);
+      map.set(d.id,{
+        id:d.id,name:text(d.name)||d.id,price,
+        image:typeof d.image==='string'?d.image:(d.image?.src||d.depthCarousel?.asset||''),
+        orderable:price!==null&&!c.unavailable.includes(d.id),
+        reason:price===null?'ask':c.unavailable.includes(d.id)?'unavailable':'',
+        extras:[...c.commonExtras,...(c.dishExtras[d.id]||[])]
+      });
+    });
+    return map;
+  }
+  const extrasFor=(cat,dishId)=>cat.get(dishId)?.extras||[];
+
+  /* ---------- bolsa ---------- */
+  const lineKey=(dishId,extras=[])=>[dishId,...[...new Set(extras)].sort()].join('|');
+  function add(bag,{dishId,qty=1,extras=[]}){
+    const list=Array.isArray(bag)?clone(bag):[];
+    const q=Math.max(1,Math.floor(num(qty,1)));
+    const ex=[...new Set(extras)].sort();
+    const key=lineKey(dishId,ex);
+    const hit=list.find(l=>l.key===key);
+    if(hit)hit.qty+=q;else list.push({key,dishId,extras:ex,qty:q});
+    return list;
+  }
+  function setQty(bag,key,qty){
+    const q=Math.floor(num(qty,0));
+    return (bag||[]).map(l=>l.key===key?{...l,qty:q}:l).filter(l=>l.qty>0);
+  }
+  const remove=(bag,key)=>(bag||[]).filter(l=>l.key!==key);
+
+  /* lo que ya no está en la carta (o ya no se puede pedir) sale de la bolsa */
+  function sanitize(bag,cat){
+    return (Array.isArray(bag)?bag:[]).filter(l=>l&&cat.get(l.dishId)?.orderable&&num(l.qty,0)>0).map(l=>{
+      const valid=new Set(extrasFor(cat,l.dishId).map(x=>x.id));
+      const extras=[...new Set(l.extras||[])].filter(id=>valid.has(id)).sort();
+      return {key:lineKey(l.dishId,extras),dishId:l.dishId,extras,qty:Math.floor(num(l.qty,1))};
+    }).reduce((acc,l)=>{const hit=acc.find(a=>a.key===l.key);if(hit)hit.qty+=l.qty;else acc.push(l);return acc},[]);
+  }
+
+  function unitPrice(cat,dishId,extras=[]){
+    const d=cat.get(dishId);
+    if(!d||d.price===null)return null;
+    const ex=extrasFor(cat,dishId);
+    return round2(d.price+extras.reduce((s,id)=>s+(ex.find(x=>x.id===id)?.price||0),0));
+  }
+
+  function fill(tpl,vars){return String(tpl).replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m)}
+
+  function totals(bag,cat,cfg){
+    const c=cfg&&cfg.labels?cfg:normalize(cfg);
+    const lines=sanitize(bag,cat).map(l=>{
+      const d=cat.get(l.dishId),ex=extrasFor(cat,l.dishId);
+      const unit=unitPrice(cat,l.dishId,l.extras);
+      return {...l,name:d.name,image:d.image,extraLabels:l.extras.map(id=>ex.find(x=>x.id===id)?.label).filter(Boolean),
+        unit,total:round2(unit*l.qty)};
+    });
+    const subtotal=round2(lines.reduce((s,l)=>s+l.total,0));
+    const count=lines.reduce((s,l)=>s+l.qty,0);
+    const g=c.goal;
+    const rest=round2(Math.max(0,g.amount-subtotal));
+    const reached=g.enabled&&g.amount>0&&subtotal>=g.amount;
+    const goal={enabled:g.enabled&&g.amount>0,amount:g.amount,rest,reached,
+      progress:g.amount>0?Math.min(1,subtotal/g.amount):0,
+      text:g.enabled&&g.amount>0?fill(reached?g.reached:g.pending,{rest:format(rest,c),reward:g.reward,amount:format(g.amount,c)}):''};
+    return {lines,count,subtotal,goal};
+  }
+
+  /* ---------- salida ---------- */
+  function orderText(t,cfg,{name='',note='',ref=''}={}){
+    const c=cfg&&cfg.labels?cfg:normalize(cfg);
+    const out=[c.output.whatsapp.intro,''];
+    t.lines.forEach(l=>{
+      out.push(`${l.qty} × ${l.name} — ${format(l.total,c)}`);
+      if(l.extraLabels.length)out.push(`   + ${l.extraLabels.join(', ')}`);
+    });
+    out.push('',`${c.labels.total}: ${format(t.subtotal,c)}`);
+    if(t.goal.reached)out.push(t.goal.text);
+    if(text(name))out.push(`${c.labels.name.replace(/\s*\(.*\)$/,'')}: ${text(name)}`);
+    if(text(note))out.push(`${c.labels.note.replace(/\s*\(.*\)$/,'')}: ${text(note)}`);
+    if(text(ref))out.push(`Ref.: ${text(ref)}`);
+    return out.join('\n');
+  }
+  const phoneDigits=v=>text(v).replace(/[^0-9]/g,'');
+  const validPhone=v=>/^\d{8,15}$/.test(phoneDigits(v));
+  function whatsappUrl(phone,message){
+    if(!validPhone(phone))return '';
+    return `https://wa.me/${phoneDigits(phone)}?text=${encodeURIComponent(message)}`;
+  }
+  function validLink(url){
+    try{const u=new URL(text(url));return u.protocol==='https:'?u.href:''}catch{return ''}
+  }
+  /* referencia corta y legible para el pedido de prueba */
+  const reference=(now=Date.now())=>`P-${(now%1679616).toString(36).toUpperCase().padStart(4,'0')}`;
+
+  /* lista guardada → extras crudos de un plato, y la lista con ese plato sustituido */
+  const rawDishExtras=(src,id)=>(Array.isArray(src)?src.find(e=>e?.dishId===id)?.extras:src?.[id])||[];
+  function withDishExtras(src,id,extras){
+    const list=Array.isArray(src)?src.filter(e=>e?.dishId!==id):Object.entries(src&&typeof src==='object'?src:{}).filter(([k])=>k!==id).map(([dishId,ex])=>({dishId,extras:ex}));
+    return [...list,{dishId:id,extras}];
+  }
+
+  const api=Object.freeze({rawDishExtras,withDishExtras,DEFAULTS,MODES,parsePrice,format,normalize,catalog,extrasFor,lineKey,add,setQty,remove,
+    sanitize,unitPrice,totals,orderText,phoneDigits,validPhone,whatsappUrl,validLink,reference,fill});
+  if(typeof window!=='undefined')window.RestaurantOrderModel=api;
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+})();

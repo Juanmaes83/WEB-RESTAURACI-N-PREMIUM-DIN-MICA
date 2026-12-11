@@ -1,0 +1,257 @@
+{
+  "passed": 50,
+  "total": 50,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · precios escritos como los escribe un restaurante",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · las líneas iguales se agrupan y lo que no se puede pedir sale de la bolsa",
+      "ok": true,
+      "detail": "[[\"a|x\",3,37],[\"a\",2,28]]"
+    },
+    {
+      "name": "modelo · «a consultar», no disponible y apagado no se pueden pedir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · objetivo alcanzado y texto",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · el texto del pedido lleva líneas, extras, total, nombre y nota",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · WhatsApp sólo con teléfono válido; enlace sólo https",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · referencia de prueba legible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagado · sin botón, sin bloque en la ficha, sin estilos ni motor",
+      "ok": true,
+      "detail": "{\"btn\":0,\"block\":0,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "apagado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · un botón «Pedido» en la barra, a cero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ficha · el bloque es de ESTE plato y trae sus extras (comunes + propios, de la configuración)",
+      "ok": true,
+      "detail": "dish-01 · Pan de masa madre y aceite, Gamba roja extra"
+    },
+    {
+      "name": "ficha · «Añadir» muestra (precio + extra) × cantidad",
+      "ok": true,
+      "detail": "Añadir al pedido · 74,00 € · esperado 74,00 €"
+    },
+    {
+      "name": "añadir · la foto vuela a la bolsa y el contador sube a 2",
+      "ok": true,
+      "detail": "vuelo:true · 2"
+    },
+    {
+      "name": "añadir · se anuncia a los lectores de pantalla",
+      "ok": true,
+      "detail": "Añadido: 2 × Gamba roja salvaje"
+    },
+    {
+      "name": "añadir · el bloque vuelve a 1 y sin extras",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "añadir · lo mismo se agrupa en una línea; sin extra es otra línea",
+      "ok": true,
+      "detail": "[{\"key\":\"dish-01|gamba-extra\",\"dishId\":\"dish-01\",\"qty\":3,\"unit\":37,\"total\":111,\"extras\":[\"gamba-extra\"]},{\"key\":\"dish-01\",\"dishId\":\"dish-01\",\"qty\":1,\"unit\":28,\"total\":28,\"extras\":[]}]"
+    },
+    {
+      "name": "bolsa · líneas y total en pantalla",
+      "ok": true,
+      "detail": "2 · 139,00 € · esperado 139,00 €"
+    },
+    {
+      "name": "bolsa · el objetivo dice lo que falta o que se ha conseguido",
+      "ok": true,
+      "detail": "Conseguido: el postre de la casa va de nuestra parte."
+    },
+    {
+      "name": "bolsa · el nivel se ve: prueba, sin envío ni cobro",
+      "ok": true,
+      "detail": "Prueba · sin envío ni cobro"
+    },
+    {
+      "name": "bolsa · «+» suma uno y «Quitar» quita la línea",
+      "ok": true,
+      "detail": "5 → 3"
+    },
+    {
+      "name": "Escape cierra la bolsa y deja la ficha abierta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recarga · la bolsa sigue ahí (guardado local, por restaurante)",
+      "ok": true,
+      "detail": "3 · 111"
+    },
+    {
+      "name": "PRUEBA · registra el pedido con referencia, vacía la bolsa y dice que no se envía ni se cobra",
+      "ok": true,
+      "detail": "P-1A6B · 0"
+    },
+    {
+      "name": "WHATSAPP · sin teléfono no hay envío y la bolsa dice qué falta",
+      "ok": true,
+      "detail": "{\"tag\":\"BUTTON\",\"disabled\":true,\"note\":\"Falta el teléfono de WhatsApp del restaurante (Studio → Pedido).\"}"
+    },
+    {
+      "name": "WHATSAPP · con teléfono: enlace wa.me con el pedido escrito (plato, total y nombre)",
+      "ok": true,
+      "detail": "Hola, quiero hacer este pedido: /  / 1 × Gamba roja salvaje — 28,00 € /  / Total: 28,00 € / Nombre: Luis"
+    },
+    {
+      "name": "WHATSAPP · tras abrirlo, la bolsa ofrece vaciarse (y se vacía)",
+      "ok": true,
+      "detail": "WhatsApp abierto con tu pedidoCuando termines allí, puedes v"
+    },
+    {
+      "name": "WHATSAPP · la página no ha hecho ninguna petición a WhatsApp por su cuenta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ENLACE · sólo https: con http no hay botón; con https apunta a la página de pedidos",
+      "ok": true,
+      "detail": "{\"mode\":\"link\",\"href\":\"\",\"disabled\":true} · {\"mode\":\"link\",\"href\":\"https://pedidos.example.com/lumina\",\"disabled\":false}"
+    },
+    {
+      "name": "no disponible · la ficha lo dice, no hay «Añadir» y sale de la bolsa",
+      "ok": true,
+      "detail": "{\"dish\":\"dish-01\",\"hidden\":false,\"extras\":[],\"add\":\"\",\"reason\":\"unavailable\"}"
+    },
+    {
+      "name": "sin precio legible · «a consultar», nunca cero",
+      "ok": true,
+      "detail": "{\"dish\":\"dish-01\",\"hidden\":false,\"extras\":[],\"add\":\"\",\"reason\":\"ask\"}"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · el botón «Pedido» se ve y se puede pulsar en la barra",
+      "ok": true,
+      "detail": "{\"w\":67,\"inside\":true,\"hit\":true}"
+    },
+    {
+      "name": "móvil · añadir funciona y la bolsa ocupa la pantalla",
+      "ok": true,
+      "detail": "dish-01 · {\"w\":390,\"vw\":390,\"left\":0}"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · sin vuelo, el contador sube igual",
+      "ok": true,
+      "detail": "{\"ghosts\":0,\"count\":1}"
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UN botón y UNA bolsa con el último texto",
+      "ok": true,
+      "detail": "{\"top\":1,\"drawers\":1,\"label\":\"Bolsa 11\"}"
+    },
+    {
+      "name": "apagar con la ficha abierta lo retira todo",
+      "ok": true,
+      "detail": "{\"nodes\":0,\"flag\":\"off\"}"
+    },
+    {
+      "name": "ráfaga/apagar · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Pedido» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · extra común, extra propio (4,5 → 4.5) y plato no disponible",
+      "ok": true,
+      "detail": "dish-02 no disponible · dish-03 + «Extra del Studio»"
+    },
+    {
+      "name": "Studio → página · «Ver la ficha» abre ESE plato con el extra nuevo",
+      "ok": true,
+      "detail": "{\"dish\":\"dish-03\",\"hidden\":false,\"extras\":[\"Pan de masa madre y aceite\",\"Nuevo extra\",\"Trufa negra rallada\",\"Extra del Studio\"],\"add\":\"Añadir al pedido · 22,00 €\",\"reason\":\"\"}"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo muestra el extra nuevo en la ficha",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"extras\":[\"Pan de masa madre y aceite\",\"Nuevo extra\",\"Trufa negra rallada\",\"Extra del Studio\"]}"
+    },
+    {
+      "name": "recarga · el extra nuevo y el plato no disponible siguen ahí",
+      "ok": true,
+      "detail": "{\"dish\":\"dish-03\",\"hidden\":false,\"extras\":[\"Pan de masa madre y aceite\",\"Nuevo extra\",\"Trufa negra rallada\",\"Extra del Studio\"],\"add\":\"Añadir al pedido · 22,00 €\",\"reason\":\"\"}"
+    },
+    {
+      "name": "MAREA · su pedido: salida WhatsApp, sus extras y su bolsa (otra clave, vacía)",
+      "ok": true,
+      "detail": "restaurant-order:marea · 0,1,2"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA (ni el extra nuevo ni el plato no disponible)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · la ficha ofrece SUS extras",
+      "ok": true,
+      "detail": "dish-03 · Helado de leche merengada"
+    },
+    {
+      "name": "MAREA · sin teléfono configurado, el envío por WhatsApp queda bloqueado y lo explica",
+      "ok": true,
+      "detail": "{\"b\":true,\"title\":\"Tu pedido en MAREA\",\"note\":\"Falta el teléfono de WhatsApp del restaurante (Studio → Pedido).\"}"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su extra, su plato no disponible y su propia bolsa",
+      "ok": true,
+      "detail": "{\"extra\":true,\"un\":true,\"key\":\"restaurant-order:lumina\"}"
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

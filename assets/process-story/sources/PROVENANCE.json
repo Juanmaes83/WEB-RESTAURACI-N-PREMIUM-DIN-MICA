@@ -1,0 +1,92 @@
+{
+  "note": "DEMO · fuentes generadas con nano_banana_2_1 (Higgsfield · Nano Banana 2.1). Recortadas en local (sin coste) con scripts/process-story/cutout-sources.py → assets/process-story/layers/, y compuestas en las etapas 01 (rodajas y aros sueltos) y 04 (tomate → cebolla → lechuga sobre la carne) con scripts/process-story/build-assets.py. assets/anatomy no se toca.",
+  "assets": [
+    {
+      "file": "assets/process-story/sources/tomato-slices-nb21.png",
+      "demo": true,
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
+      "job_id": "9755054e-639f-414f-9a53-2e42583ce9a8",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_100845_9755054e-639f-414f-9a53-2e42583ce9a8.png",
+      "references": [
+        "assets/anatomy/runtime/burger-clasica/onion-tomato.png",
+        "assets/anatomy/runtime/burger-clasica/tomato.png"
+      ],
+      "prompt": "Food product cutout photo: exactly two thick round tomato slices cut crosswise, the way tomato is sliced for a hamburger — full circular slices showing the red flesh, seed chambers and gel in cross-section, one slice slightly overlapping the other, viewed from a three-quarter top-down angle (about 35 degrees). Same photographic style, lighting, colour and realism as the reference ingredients (soft studio light from the upper left, juicy fresh red tomato like the reference). The slices are isolated on a perfectly plain pure white seamless background, centred, filling about 70% of the frame, no plate, no board, no other ingredients, no text, no cast shadow.",
+      "aspect_ratio": "1:1",
+      "resolution": "2k",
+      "credits": 2,
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "f38386035270d5a2ce737dc3d7773d2e2a4992828ae6302b99f7e30fc1af0aea"
+    },
+    {
+      "file": "assets/process-story/sources/onion-rings-nb21.png",
+      "demo": true,
+      "model": "nano_banana_2_1 (Higgsfield · Nano Banana 2.1, familia Nano Banana 2)",
+      "job_id": "c817422b-92d8-47c5-b804-de59feebdec8",
+      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_100849_c817422b-92d8-47c5-b804-de59feebdec8.png",
+      "references": [
+        "assets/anatomy/runtime/burger-clasica/onion-tomato.png"
+      ],
+      "prompt": "Food product cutout photo: a small loose pile of red onion rings cut crosswise for a hamburger — thin full rings, purple-red skin edges and white-pink layers, a few rings stacked and overlapping, viewed from a three-quarter top-down angle (about 35 degrees). Exactly the same onion, style, lighting and colour as the onion rings in the reference image, but ONLY onion: no tomato at all. Isolated on a perfectly plain pure white seamless background, centred, filling about 70% of the frame, no plate, no board, no other ingredients, no text, no cast shadow.",
+      "aspect_ratio": "1:1",
+      "resolution": "2k",
+      "credits": 2,
+      "size": [
+        2048,
+        2048
+      ],
+      "sha256": "7bb6c7d7c8abab77a622332d524ca77d65ee847adee51e10f5368f4342370888"
+    }
+  ],
+  "cutouts": [
+    {
+      "file": "assets/process-story/layers/tomato-slices.png",
+      "from": "assets/process-story/sources/tomato-slices-nb21.png",
+      "demo": true,
+      "method": "recorte local (Pillow + numpy): fondo = blanco casi neutro conectado al borde o en zonas grandes, más crecimiento por píxeles claros, casi neutros y lisos; borde suavizado 2 px y color descontaminado del blanco; 1024 px de lado mayor",
+      "tool": "scripts/process-story/cutout-sources.py",
+      "credits": 0,
+      "size": [
+        1024,
+        759
+      ],
+      "sha256": "ffe4fd7ea9b907485f8b26194953c4ceddec66c5f3763ba03de01a735aacc9f5",
+      "used_in": [
+        "assets/process-story/lumina/01-elegir.webp",
+        "assets/process-story/lumina/04-montar.webp"
+      ]
+    },
+    {
+      "file": "assets/process-story/layers/onion-rings.png",
+      "from": "assets/process-story/sources/onion-rings-nb21.png",
+      "demo": true,
+      "method": "el mismo recorte local; dentro de algunos aros quedan reflejos rosados claros del fondo original (no se distinguen por color de la carne de la cebolla). En la composición no se notan: en la 01 sobre fondo crema y en la 04 aplanada y tapada en parte por la lechuga",
+      "tool": "scripts/process-story/cutout-sources.py",
+      "credits": 0,
+      "size": [
+        1024,
+        652
+      ],
+      "sha256": "3eeb6788538ceb9d0d3bd345969dd451f6ce0a10234a1c6ae66df4f9f3fd72db",
+      "used_in": [
+        "assets/process-story/lumina/01-elegir.webp",
+        "assets/process-story/lumina/04-montar.webp"
+      ]
+    }
+  ],
+  "composed": [
+    {
+      "file": "assets/process-story/lumina/01-elegir.webp",
+      "sha256": "4455e20262a5f48139e7df723d055d74cbd5933127fe4f0119b817039c25e9dd",
+      "demo": true
+    },
+    {
+      "file": "assets/process-story/lumina/04-montar.webp",
+      "sha256": "7170cd9e541047d2662c1428647b1d06a13e6de311e2a7437c44c5c6a5f7fa89",
+      "demo": true
+    }
+  ]
+}

@@ -72,9 +72,14 @@ try{
    await page.locator('.topbar .studio-open:visible').click();const seoTabReload=page.locator('.studio-nav [data-panel="seo-geo"]');await seoTabReload.scrollIntoViewIfNeeded();await seoTabReload.click();
    assert.equal(await title.inputValue(),'Mar Nuevo | Restaurante en Calpe');assert.ok(await page.evaluate(()=>RestaurantStudioConfig.get('seo.blog.articles')?.length>=1));
    // Import goes through the existing Project import, not a feature-specific loader.
-   await page.locator('.studio-nav [data-panel="project"]').click();page.once('dialog',d=>d.accept());
+   /* Wait for the import to FINISH (its alert) before asserting: the mode was already 'custom'
+      before the file was read, so a bare waitForFunction could pass without testing the import
+      (that is how an import that lost brand and SEO still passed in Chromium). */
+   await page.locator('.studio-nav [data-panel="project"]').click();const imported=new Promise(r=>page.once('dialog',d=>{const m=d.message();d.accept().catch(()=>{});r(m)}));
    await page.locator('#import-config').setInputFiles({name:'seo-project.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});
-   await page.waitForFunction(()=>RestaurantStudioConfig.get('seo.pages.home.seo.description.mode')==='custom');
+   assert.equal(await imported,'Configuración importada y guardada.');
+   assert.equal(await page.evaluate(()=>RestaurantStudioConfig.get('seo.pages.home.seo.description.mode')),'custom','import keeps the custom meta description');
+   assert.equal(await page.evaluate(()=>RestaurantStudioConfig.get('brand.name')),exported.project.brand.name,'import keeps the brand');
    await page.locator('.studio-nav [data-panel="seo-geo"]').click();
    await page.screenshot({path:`${out}/${engine}-desktop.png`});
    await page.setViewportSize({width:390,height:844});await page.screenshot({path:`${out}/${engine}-mobile.png`});

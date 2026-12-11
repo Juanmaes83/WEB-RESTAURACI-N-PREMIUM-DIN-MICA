@@ -1,0 +1,57 @@
+name: Class 42 Del obrador a la caja
+
+on:
+  pull_request:
+    paths:
+      - 'class42-oven-to-box-*.js'
+      - 'styles-v42.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'presets/OBRADOR-PRUEBA.json'
+      - 'assets/oven-to-box/**'
+      - 'tests/class42-*.mjs'
+      - 'tests/record-oven-to-box-video.mjs'
+      - '.github/workflows/class42-oven-to-box.yml'
+  push:
+    branches:
+      - feature/obrador
+
+jobs:
+  class42:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis y JSON
+        run: |
+          for f in class42-oven-to-box-model.js class42-oven-to-box-engine.js class42-oven-to-box-studio.js class4-runtime-guard.js class4-config.js tests/class42-oven-to-box-e2e.mjs; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('presets/OBRADOR-PRUEBA.json','utf8'));JSON.parse(require('fs').readFileSync('assets/oven-to-box/PROVENANCE.json','utf8'))"
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Obrador · con red
+        run: node tests/class42-oven-to-box-e2e.mjs
+      - name: Obrador · con recursos locales (si la rama ya tiene el soporte de #77)
+        run: |
+          if [ -f tests/support/local-resources.mjs ]; then node --import ./tests/support/local-resources.mjs tests/class42-oven-to-box-e2e.mjs; else echo "Sin tests/support/local-resources.mjs (llega con #77): se prueba en review/motores-27-30"; fi
+      - name: Regresión · Pedido, Pizza Slice Orbit y Half Orbit
+        run: |
+          node tests/class32-order-e2e.mjs
+          node tests/class11-pizza-slice-orbit-e2e.mjs
+          node tests/class24-half-orbit-selector-e2e.mjs
+      - name: Regresión · Project State, ficha compartida y Preview real del Studio
+        run: |
+          node tests/project-model.mjs
+          node tests/class21-unified-product-detail-e2e.mjs
+          node tests/studio-real-preview-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: class42-oven-to-box-evidence
+          path: tests/screenshots/class42-oven-to-box/

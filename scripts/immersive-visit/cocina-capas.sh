@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Corte O · cocina de LÚMINA: planos con Nano Banana 3 (0,75 créditos cada uno)
+cd "$(dirname "$0")"
+R=$(higgsfield upload create cocina-orig.png --json | python -c "import sys,json;print(json.load(sys.stdin)['id'])"); echo "cocina ref $R" > refs.txt
+KEEP='Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.'
+ISO='Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Do NOT crop, zoom or reframe. Photorealistic, clean anti-aliased edges, no text, nothing added.'
+./gen.sh cocina-lejos opaque "$R" "Edit the reference photo of a restaurant open kitchen at night. Remove the long wooden and stainless-steel pass counter in the foreground with the plated dishes, squeeze bottles, towels and stack of plates on it, and remove the two chefs in dark aprons. Reconstruct the empty kitchen behind them: the stone floor, the stainless-steel stoves and oven on the right with the copper pan, the steel shelf with hanging copper pans, the stone wall with the open wooden shelves of plates, the brass pendant lamps, and the stone arch on the left opening onto the dining room with its diners. $KEEP" &
+./gen.sh cocina-medio transparent "$R" "From the reference photo, isolate ONLY the two chefs in dark shirts and dark aprons (their whole visible bodies, heads, arms and hands, and the towel hanging from the right chef's apron). No counter, no plates, no stove, no wall. Same position, size, perspective and lighting. $ISO" &
+./gen.sh cocina-primer transparent "$R" "From the reference photo, isolate ONLY the near foreground: the long pass counter with its wooden top and stainless-steel shelf running from the bottom-left towards the middle, with everything on it (the plated fish dish in the front, the other plates, squeeze bottles, folded towels, steel containers and the stack of plates), exactly as it appears, same position, size, perspective and lighting. No chefs, no stove, no wall, no floor. $ISO" &
+wait; echo CAPAS_DONE

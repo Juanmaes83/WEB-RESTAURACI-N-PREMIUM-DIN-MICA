@@ -29,7 +29,9 @@ async function boot(page){const errors=[];page.on('pageerror',e=>errors.push(e.m
  await page.locator('#beverages').screenshot({path:path.join(OUT,'01-helado-desktop.png')});
  const expected=['HELADO 1.jpg','HELADO 2.jpg','HELADO 3.jpg','HELADO 4.jpg'];let allLocal=true,allReady=true,worlds=new Set();
  for(let i=0;i<4;i++){
-   if(i>0){await page.click(`.bev-option[data-index="${i}"]`);await page.waitForFunction(index=>document.querySelector('#beverages')?.dataset.activeItem===`review-helado-${index+1}`,i,{timeout:6000});await page.waitForTimeout(1250)}
+   if(i>0){await page.click(`.bev-option[data-index="${i}"]`);await page.waitForFunction(index=>document.querySelector('#beverages')?.dataset.activeItem===`review-helado-${index+1}`,i,{timeout:6000});await page.waitForTimeout(1250);
+     /* la transición suele acabar antes de 1,25 s; con la CI cargada a veces no: se espera a que acabe (máx. 6 s) */
+     await page.waitForFunction(()=>window.RestaurantBeveragesEngine.state().transition==='settled',null,{timeout:6000}).catch(()=>{})}
    const v=await page.evaluate(()=>{const h=document.querySelector('#beverages'),img=h.querySelector('.bev-media');return {src:img.getAttribute('src')||'',ready:img.complete&&img.naturalWidth>0,bg:getComputedStyle(h).getPropertyValue('--bev-backdrop'),transition:window.RestaurantBeveragesEngine.state().transition}});
    allLocal=allLocal&&v.src.startsWith('assets/half-orbit/dishes-transparent/')&&v.src.includes(expected[i]);allReady=allReady&&v.ready;worlds.add(v.bg);check(`helado ${i+1} transition settles`,v.transition==='settled',v.transition);
  }

@@ -1,0 +1,61 @@
+/* CLASS 33 — RAYOS X. Hereda la marca del sitio (--accent, --ink, --paper). */
+
+.xr-section{position:relative;padding:clamp(72px,10vw,140px) 0;color:var(--paper,#ece6da);background:var(--ink,#080807);overflow:hidden}
+.xr-defs{position:absolute;width:0;height:0;overflow:hidden}
+.xr-wrap{width:min(1180px,calc(100% - 40px));margin:0 auto;display:grid;gap:18px}
+.xr-head{display:grid;gap:12px;max-width:820px}
+.xr-eyebrow{margin:0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.xr-title{margin:0;font-family:var(--serif,var(--font-display,inherit));font-weight:400;font-size:clamp(38px,6.2vw,88px);line-height:.98;letter-spacing:-.01em}
+.xr-lead{margin:0;max-width:620px;opacity:.78;line-height:1.55}
+
+/* el titular, palabra a palabra (cada palabra sube desde detrás de su propia máscara) */
+.xr-word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.xr-word-in{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+.xr-section.is-in .xr-word-in{transform:none}
+
+/* la foto: fuera arriba, dentro debajo enmascarada por la lente */
+.xr-stage{position:relative;margin:0;width:100%;aspect-ratio:16/10;max-height:64vh;border-radius:22px;overflow:hidden;background:#0c0c0b;cursor:crosshair;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;--xr-x:50%;--xr-y:50%;--xr-r:0px;--xr-e:0px}
+.xr-stage:focus-visible{box-shadow:0 0 0 2px var(--accent,#d8ff4f)}
+.xr-outer,.xr-inner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.xr-inner{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle at var(--xr-x) var(--xr-y),#000 calc(var(--xr-r) - var(--xr-e)),transparent var(--xr-r));
+          mask-image:radial-gradient(circle at var(--xr-x) var(--xr-y),#000 calc(var(--xr-r) - var(--xr-e)),transparent var(--xr-r))}
+.xr-inner[data-look="radiografia"]{background:#04121b}
+.xr-inner[data-look="radiografia"] .xr-inner-img{filter:url(#xr-f-radiografia)}
+.xr-inner[data-look="calor"]{background:#0b0214}
+.xr-inner[data-look="calor"] .xr-inner-img{filter:url(#xr-f-calor)}
+/* el borde de la lente */
+.xr-ring{position:absolute;left:var(--xr-x);top:var(--xr-y);width:calc(var(--xr-r) * 2);height:calc(var(--xr-r) * 2);
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--xr-ring,#f3ece2) 55%,transparent),0 0 40px 2px rgba(0,0,0,.35) inset;opacity:0;transition:opacity .25s}
+.xr-stage[data-lens="on"]:not(.is-full) .xr-ring{opacity:1}
+.xr-hint{position:absolute;left:18px;bottom:16px;margin:0;padding:8px 12px;border-radius:999px;font-size:12px;letter-spacing:.04em;
+  background:rgba(8,8,7,.55);backdrop-filter:blur(8px);transition:opacity .3s}
+.xr-stage[data-lens="on"] .xr-hint{opacity:0}
+
+/* debajo: escenas, pie de foto y acciones */
+.xr-controls{display:grid;grid-template-columns:1fr auto;gap:12px 20px;align-items:center}
+.xr-tabs{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.xr-tab,.xr-toggle,.xr-dish{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;
+  color:inherit;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.xr-tab:hover,.xr-toggle:hover,.xr-dish:hover,.xr-tab:focus-visible,.xr-toggle:focus-visible,.xr-dish:focus-visible{border-color:rgba(255,255,255,.45)}
+.xr-tab[aria-pressed="true"]{background:var(--paper,#ece6da);color:var(--ink,#080807);border-color:transparent}
+.xr-toggle{background:var(--accent,#d8ff4f);color:var(--ink,#080807);border-color:transparent;font-weight:600}
+.xr-caption{margin:0;opacity:.75;font-size:14px}
+.xr-actions{display:flex;gap:8px;justify-content:flex-end}
+.xr-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:819px){
+  .xr-wrap{width:calc(100% - 28px)}
+  .xr-stage{aspect-ratio:4/5;max-height:64vh;border-radius:18px;cursor:default}
+  .xr-controls{grid-template-columns:1fr}
+  .xr-actions{justify-content:stretch}.xr-actions button{flex:1}
+  .xr-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+  .xr-tab{flex:0 0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .xr-word-in{transform:none;transition:none}
+  .xr-ring,.xr-hint{transition:none}
+  .xr-stage{cursor:default}
+}

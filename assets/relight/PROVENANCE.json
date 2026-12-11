@@ -1,0 +1,397 @@
+{
+ "note": "MEDIOS DE DEMOSTRACIÓN. Mapas de relieve GENERADOS con IA a partir de la foto cenital de cada plato: no son fotogrametría ni medidas del plato real. La web lo avisa («Relieve de demostración»). Sustituir por mapas del restaurante (o regenerarlos desde sus fotos) antes de producción.",
+ "generatedOn": "2026-12-10",
+ "tool": "Higgsfield MCP · generate_image_batch",
+ "credits": {
+  "used": 19.5,
+  "detail": "12 mapas × 1,5 + 1 prueba descartada × 1,5 (job bce3c035-b8b4-4bab-9dd0-f8f67ab9c539, hecha con un recorte v1 con huecos; no se usa)",
+  "balanceBefore": 1197
+ },
+ "alignment": "Comprobado contra el recorte: correlación de bordes 0,43–0,56; mejor desplazamiento ≤ 2 px a 360 px (casi siempre 0).",
+ "items": [
+  {
+   "file": "assets/relight/lumina/dish-01-normal.webp",
+   "dish": "dish-01",
+   "brand": "LÚMINA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/lumina/dish-01-plato.webp",
+    "sha256": "982a0ac77f0f636b052f6133c6a0488e21e0cb6f9aa8fec79d7f383f1c838ee5",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "d44f1c40b465da701f4312e81c459fb9e86055bd74697ef6c0609b788fe0abe9",
+    "higgsfieldMediaId": "ccbc4787-198c-4e30-a81c-1886e533d338"
+   },
+   "job": "efeb30c6-f365-4d60-82b6-d8143d2b5949",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231644_efeb30c6-f365-4d60-82b6-d8143d2b5949.png",
+   "rawSha256": "eea7d182be75b8fa325ac214b1ec0680b01b8de819d6ec3dcb6b8a17ee35c7c3",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.0494,
+    "curlDirectX": 0.0159,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 58964,
+   "sha256": "43a76c4779f6d5423fad9d9671b687931982f7259f0e402e89fd8f98f1c68260"
+  },
+  {
+   "file": "assets/relight/lumina/dish-02-normal.webp",
+   "dish": "dish-02",
+   "brand": "LÚMINA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/lumina/dish-02-plato.webp",
+    "sha256": "30644d499d4b43a7244433da6ee9557bf9677c1792912b52b1f410a3d6c97776",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "d4306b7aa861e140f1a6f5f6c6b451b848dc86820b28ca2cf050df63a65b1dc3",
+    "higgsfieldMediaId": "64a95705-ac83-402a-b409-a644fc3fe28b"
+   },
+   "job": "2bb5004b-548f-474e-a574-f5ab96dad0cc",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231645_2bb5004b-548f-474e-a574-f5ab96dad0cc.png",
+   "rawSha256": "38dc4399cd101a27267c5a062d7d4bf296f77bd43926113f0777f15eaf73b065",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.0591,
+    "curlDirectX": 0.0236,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 54346,
+   "sha256": "e1f250b5031de24ad738c02287dc718ea203245c7fe85f5371162713045e0f5f"
+  },
+  {
+   "file": "assets/relight/lumina/dish-03-normal.webp",
+   "dish": "dish-03",
+   "brand": "LÚMINA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/lumina/dish-03-plato.webp",
+    "sha256": "388d8f93b2d86437b420dd8ed51ad8e42f2e1ea5fa6c904f13a0e78a8c9a769c",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "fbdb8fb8a7f0248fd0b81de928fab3238753003f9e716ffe7cf772a3ba52856a",
+    "higgsfieldMediaId": "3a5f97e6-b7d1-48ee-8afa-d40c690e181b"
+   },
+   "job": "e748092a-a29d-4f52-b430-1ee3456eb14d",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231644_e748092a-a29d-4f52-b430-1ee3456eb14d.png",
+   "rawSha256": "44fef37d2fe6879e599348a79cdbd68eb7aede7b2b8cb17ad78ac3d738635f87",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.061,
+    "curlDirectX": 0.0281,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 62270,
+   "sha256": "34de1ca9668ef66ebeaa573bdaf4dd68f2a06b2eb15695c2303cbdc406e087fa"
+  },
+  {
+   "file": "assets/relight/lumina/dish-04-normal.webp",
+   "dish": "dish-04",
+   "brand": "LÚMINA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/lumina/dish-04-plato.webp",
+    "sha256": "bcad2912da55695dcc88b6cfda73b97ca270610fbb0194c4505ee142163febfb",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "5a63994d9fc13f9af209c121ad8920b3407ac5c3f789fd0175016bf4412c5b56",
+    "higgsfieldMediaId": "cf4c1822-f7d4-4d26-8ad9-d56c63c0e44b"
+   },
+   "job": "899898f2-eaaf-4b24-b941-caaf7f18e0a4",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231645_899898f2-eaaf-4b24-b941-caaf7f18e0a4.png",
+   "rawSha256": "e9bc14531342d6da744912964e1d0b36b58a962cf5f5d0884983a4973743e290",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.0698,
+    "curlDirectX": 0.0305,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 62000,
+   "sha256": "bd61305d033c6f664ed8260a3fff9a9797fa87c022c3ff0b6e669d51082a0651"
+  },
+  {
+   "file": "assets/relight/lumina/dish-05-normal.webp",
+   "dish": "dish-05",
+   "brand": "LÚMINA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/lumina/dish-05-plato.webp",
+    "sha256": "371283d22f50b1c5b0789cf1f84e540ff867a8045cc82f9843a08cbd48aa47e6",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "35623a5140a99b69ad93d10ead17ece290d884036b1d993d3020e9270cada7d9",
+    "higgsfieldMediaId": "a61496ac-3708-4ac2-af6e-86d999f2ecbd"
+   },
+   "job": "35f6c0fb-0bbd-4fba-8d3c-6b14815149d5",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231724_35f6c0fb-0bbd-4fba-8d3c-6b14815149d5.png",
+   "rawSha256": "7204e0158c385db16aabd1b0f46fc4e0d431cb9de1deb6c067f3dd75cd4196d6",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.0601,
+    "curlDirectX": 0.0424,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 60190,
+   "sha256": "07bbb5a13f356f09b9189b69c4ffb360a3afb9cebc8274e9af83a93358ccefeb"
+  },
+  {
+   "file": "assets/relight/lumina/dish-06-normal.webp",
+   "dish": "dish-06",
+   "brand": "LÚMINA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/lumina/dish-06-plato.webp",
+    "sha256": "2e19ce10a7666000b077b35e7d16a9cc20a608e33958a14ef73d57a6a86326c3",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "a320d79b95663ad13667e94afcb24b242a0c8388806398ee69393d2d35c4dbd0",
+    "higgsfieldMediaId": "4d54cb64-3995-4d32-aa6d-d03ffe240536"
+   },
+   "job": "5d9145b4-8f3a-4121-9891-9c5b0a34d18b",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231724_5d9145b4-8f3a-4121-9891-9c5b0a34d18b.png",
+   "rawSha256": "8592605cead251aabc6c61fd07376f722e52a582ebc26581d631caad15ebed80",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.0645,
+    "curlDirectX": 0.0252,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 71440,
+   "sha256": "2adcfe4795cd164836f7d1b09c4acad7314b0befa4b6c8fb18eae68cf8256a8c"
+  },
+  {
+   "file": "assets/relight/marea/almejas-normal.webp",
+   "dish": "almejas",
+   "brand": "MAREA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/marea/almejas.webp",
+    "sha256": "ef552329fb21bbf7fa1f72476556736215be8dc5d009483b160dfda33376afac",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "804525b17902579aef08f651efe89f032f2a45758cab8c810fa66027396c168a",
+    "higgsfieldMediaId": "06e9fd2f-9261-428f-8466-0ebc5976cf3b"
+   },
+   "job": "b6cf4785-3413-47b0-949a-02d63c17120c",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231643_b6cf4785-3413-47b0-949a-02d63c17120c.png",
+   "rawSha256": "f77d34456e0e0a2f138e50c787b49b124f7a4c8dc8fa6995c5753a3db364b01f",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.1032,
+    "curlDirectX": 0.0735,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 77062,
+   "sha256": "6ae7eed1c187bb17f7fb0a9e48b860fc11a3833fee05776a0fa4f49b795b8fdc"
+  },
+  {
+   "file": "assets/relight/marea/calamar-normal.webp",
+   "dish": "calamar",
+   "brand": "MAREA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/marea/calamar.webp",
+    "sha256": "80f2bee11fdf75e52994056abc0434f460b9a874573b07795a55c780512b9fd4",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "b61ad39cc5d1609bfff2b701429e1b4435f782c145c922384f24543986767829",
+    "higgsfieldMediaId": "e6e71a2e-fa92-4e06-a296-f618cca4b8f3"
+   },
+   "job": "c7cad23f-324c-4bcc-ba6d-6b59e7a06e5c",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231723_c7cad23f-324c-4bcc-ba6d-6b59e7a06e5c.png",
+   "rawSha256": "356e6b576058845f4d93f5183ee1b7a04e2bc859ebb042910f98e365049e00be",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.1848,
+    "curlDirectX": 0.1289,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 111942,
+   "sha256": "631373aabac2cc15b389312260f093798150f955d54adb8efcb982e8340faaf1"
+  },
+  {
+   "file": "assets/relight/marea/croquetas-normal.webp",
+   "dish": "croquetas",
+   "brand": "MAREA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/marea/croquetas.webp",
+    "sha256": "4b2d57529c8034e464f8465370556b0611c32cf5a7ddf097df0a09416ac9e81b",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "f2f8788baa682b2ef2f45e2c0992121796f172f3702bd43acf9c3751ae151abe",
+    "higgsfieldMediaId": "11f11e28-4801-4700-84c6-7cf997451d3c"
+   },
+   "job": "99556d97-5724-42ce-a6d7-14d92d21c928",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231644_99556d97-5724-42ce-a6d7-14d92d21c928.png",
+   "rawSha256": "d9061172b4838959353a571e571ee012bcd41494975c5796633c6d2fc2dba4ee",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.1525,
+    "curlDirectX": 0.071,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 107262,
+   "sha256": "af22f0cff9525ce580b92bc45aa7987f0817cef3dc239e7f502d0bd437eb18e6"
+  },
+  {
+   "file": "assets/relight/marea/pescado-normal.webp",
+   "dish": "pescado",
+   "brand": "MAREA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/marea/pescado.webp",
+    "sha256": "8a0739657bd63643a531dab6ec1dabb694dd6adc7608f7c77e604bc91be43e68",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "4dc0d088c8b52c46e52304eaa208f4f1d8f720ac84a8c065936509c9258ad6ac",
+    "higgsfieldMediaId": "60a64ca0-9a24-4147-93d3-c642a052dacb"
+   },
+   "job": "5ee75c8d-4563-4c64-9cb1-2b00e085e91e",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231723_5ee75c8d-4563-4c64-9cb1-2b00e085e91e.png",
+   "rawSha256": "ee383393a19ad22a6ac921c8e85d74450cb484694b5b06d074c42933175fee0c",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "DirectX (verde invertido)",
+    "curlOpenGL": 0.0735,
+    "curlDirectX": 0.0321,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 65292,
+   "sha256": "ebfa8639805a04a079e87e4fbb4ec34b7ca3751c2c7d55e1a160d10b459b9e35"
+  },
+  {
+   "file": "assets/relight/marea/pulpo-normal.webp",
+   "dish": "pulpo",
+   "brand": "MAREA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/marea/pulpo.webp",
+    "sha256": "e75f922cd024b27b97ff4d89d3cf26353a1da28655bec719af23f9abed69a08a",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "f729e778e9dcf8895767ddd5d710aa08e57eb16085b0b9f8fd157c239de243b6",
+    "higgsfieldMediaId": "ba3c5cb9-9263-4136-8ce0-68948a7df460"
+   },
+   "job": "594cbf77-a741-4106-9e9f-d9263df9ff25",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231643_594cbf77-a741-4106-9e9f-d9263df9ff25.png",
+   "rawSha256": "77b062b212e3713876478dc5876d9bd8ae7b19eec10eb8626ba6dad4110771dd",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "OpenGL",
+    "curlOpenGL": 0.0443,
+    "curlDirectX": 0.1034,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 92380,
+   "sha256": "383208cdb968c7ad42d5bd0b5b0d4d31d9c7c6583b9cef683d4775c2322ed060"
+  },
+  {
+   "file": "assets/relight/marea/tartar-atun-normal.webp",
+   "dish": "tartar-atun",
+   "brand": "MAREA",
+   "demo": true,
+   "kind": "mapa de normales tangente (OpenGL, +Y arriba), 720×720 WebP q92",
+   "model": "nano_banana_2_1 (Nano Banana 2.1, Higgsfield)",
+   "aspect": "1:1",
+   "resolution": "1k (1024×1024 PNG)",
+   "seed": 4040,
+   "credits": 1.5,
+   "prompt": "Convert this exact top-down food photo into a tangent-space surface normal map (OpenGL convention, +Y up). Keep every contour pixel-aligned with the reference: same plate, same food pieces, same position and scale, same framing. Flat areas facing the camera are uniform lavender blue RGB(128,128,255); slopes facing right are reddish, slopes facing up are greenish. The plate rim reads as a raised ring, food pieces read as rounded relief with fine surface detail. The grey background outside the plate is perfectly flat RGB(128,128,255). No shading, no shadows, no colours of the food, no text.",
+   "reference": {
+    "file": "assets/menu-wall/marea/tartar-atun.webp",
+    "sha256": "8525ba27da98ff896184c571cb997b232325d68d07c61c165d82e16180259ce6",
+    "uploaded": "recorte cenital 720×720 aplanado sobre gris RGB(128,128,128)",
+    "uploadedSha256": "8aae04b9d149a44cc9182a45e7f4514f430bfdb8b2f739843275b0ffce1d53b1",
+    "higgsfieldMediaId": "14e09e85-d063-41ba-8b93-469de259db2b"
+   },
+   "job": "89fbca17-f5e9-441b-b6ca-9489eec82371",
+   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261210_231645_89fbca17-f5e9-441b-b6ca-9489eec82371.png",
+   "rawSha256": "8f783a22978de4ee57310e12c136b3774cb1f4cebb864f3e88667c458b9d5d24",
+   "postprocess": {
+    "script": "scripts/build-relight-normals.py",
+    "convention": "OpenGL",
+    "curlOpenGL": 0.1,
+    "curlDirectX": 0.1521,
+    "steps": "escala a 720; si el rotacional dice DirectX se invierte el verde; renormaliza; plano (0,0,1) fuera del alfa del recorte"
+   },
+   "bytes": 124384,
+   "sha256": "7e034df179dad531adbc2bb1b8ac055ac79a770d59d5553ef6bbc1ef8d192dc8"
+  }
+ ]
+}

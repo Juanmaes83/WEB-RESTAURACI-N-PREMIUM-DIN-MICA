@@ -1,0 +1,81 @@
+/* CLASS 38 — MURO DE LA CARTA. Hereda la marca del sitio: el fondo del muro es el papel de
+   la marca (--paper) salvo que `modules.menuWall.wall.ground` diga otro (--mw-ground); el
+   texto, --ink (o --mw-ink). La etiqueta es blanca (--mw-tag). Cada figura ocupa una celda
+   cuadrada de --mw-cell y se coloca con transform: el motor sólo mueve, nunca repinta. */
+
+.mw-section{--mw-g:var(--mw-ground,var(--paper,#ece6da));--mw-i:var(--mw-ink,var(--ink,#080807));
+  position:relative;background:var(--mw-g);color:var(--mw-i);
+  padding:clamp(72px,9vw,128px) 0 clamp(64px,8vw,112px);overflow:hidden;isolation:isolate}
+.mw-section [hidden]{display:none!important}
+
+/* ---------- cabecera ---------- */
+.mw-head{max-width:1280px;margin:0 auto clamp(28px,4vw,52px);padding:0 clamp(20px,5vw,72px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);column-gap:clamp(24px,4vw,64px);align-items:end}
+.mw-eyebrow{grid-column:1/-1;margin:0;font:600 11px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.mw-title{grid-column:1;margin:.3em 0 0;font:400 clamp(40px,5.4vw,84px)/.94 var(--serif,'Italiana',serif);letter-spacing:-.01em;text-wrap:balance}
+.mw-lead{grid-column:1;margin:16px 0 0;max-width:52ch;font:400 16px/1.55 var(--sans,'DM Sans',sans-serif);opacity:.8}
+.mw-hint{grid-column:2;grid-row:2;margin:0;max-width:30ch;justify-self:end;text-align:right;
+  font:500 12px/1.4 var(--sans,'DM Sans',sans-serif);letter-spacing:.04em;opacity:.6}
+
+/* ---------- el muro ---------- */
+.mw-viewport{position:relative;width:100%;overflow:hidden;touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;user-select:none;cursor:grab;outline:none}
+.mw-section.is-moving .mw-viewport{cursor:grabbing}
+.mw-grid{position:relative;left:0;top:0;touch-action:pan-y pinch-zoom}
+.mw-cell{position:absolute;left:0;top:0;width:var(--mw-cell,140px);height:var(--mw-cell,140px);
+  display:block;padding:0;margin:0;border:0;background:transparent;color:inherit;font:inherit;cursor:inherit;touch-action:pan-y pinch-zoom;
+  will-change:transform;-webkit-tap-highlight-color:transparent;outline:none}
+.mw-ghost{visibility:hidden;pointer-events:none}
+.mw-ghost.is-on{visibility:visible}
+.mw-fig{position:absolute;inset:9%;display:block}
+.mw-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
+  transition:opacity .12s linear,transform .5s var(--ease,cubic-bezier(.2,.7,.2,1))}
+.mw-back{opacity:0}
+/* la segunda vista, al instante; la figura se acerca un poco */
+.mw-cell.has-back.is-hover .mw-back{opacity:1}
+.mw-cell.has-back.is-hover .mw-front{opacity:0}
+.mw-cell.is-hover .mw-fig img{transform:scale(1.045)}
+.mw-section.is-moving .mw-back{opacity:0!important}
+.mw-section.is-moving .mw-front{opacity:1!important}
+/* sombra de contacto: una elipse suave bajo la figura */
+.mw-shadow{position:absolute;left:20%;right:20%;bottom:7%;height:9%;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--mw-i) 30%,transparent),transparent);
+  filter:blur(5px);opacity:.75;pointer-events:none;transition:opacity .3s,transform .5s var(--ease,cubic-bezier(.2,.7,.2,1))}
+.mw-cell.is-hover .mw-shadow{opacity:.55;transform:scaleX(.9)}
+.mw-cell:focus-visible .mw-fig{outline:2px solid var(--mw-i);outline-offset:4px;border-radius:50%}
+.mw-cell.is-spot .mw-fig{animation:mw-spot 1.4s var(--ease,ease) 1}
+@keyframes mw-spot{0%,100%{transform:none}30%{transform:scale(1.1)}60%{transform:scale(.98)}}
+
+/* ---------- la etiqueta ---------- */
+.mw-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;
+  display:flex;flex-direction:column;gap:3px;min-width:120px;max-width:220px;padding:10px 14px 11px;
+  background:var(--mw-tag,#fdfdfc);color:#121110;border-radius:2px;
+  box-shadow:0 14px 30px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);
+  margin-top:-22px;transition:opacity .16s linear}
+.mw-tag[data-side="right"]{translate:8px 0}
+.mw-tag[data-side="left"]{translate:calc(-100% - 8px) 0}
+.mw-tag.is-on{opacity:1}
+.mw-tag-name{font:600 13px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.01em}
+.mw-tag-price{font:500 12px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.04em;opacity:.62;font-variant-numeric:tabular-nums}
+.mw-section.no-price .mw-tag-price{display:none}
+
+.mw-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- entrada ---------- */
+.mw-section .mw-grid{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease,ease),transform .9s var(--ease,ease)}
+.mw-section.is-in .mw-grid{opacity:1;transform:none}
+
+/* ---------- móvil: unas tres figuras por fila, sin etiqueta ---------- */
+@media (max-width:699px){
+  .mw-head{grid-template-columns:1fr}
+  .mw-hint{grid-column:1;grid-row:auto;justify-self:start;text-align:left;margin-top:14px}
+  .mw-tag{display:none}
+}
+@media (hover:none),(pointer:coarse){.mw-tag{display:none}.mw-viewport{cursor:auto}}
+
+@media (prefers-reduced-motion:reduce){
+  .mw-fig img,.mw-shadow,.mw-tag{transition:none}
+  .mw-cell.is-hover .mw-fig img{transform:none}
+  .mw-section .mw-grid{transition:none;opacity:1;transform:none}
+  .mw-cell.is-spot .mw-fig{animation:none}
+}

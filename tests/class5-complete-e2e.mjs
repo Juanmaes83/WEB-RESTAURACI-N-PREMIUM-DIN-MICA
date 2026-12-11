@@ -78,6 +78,9 @@ try{
     const checkpoints=[100,250,500,650,750,850,950,1100,1400,1700,2000];
     const sample=()=>window.__class5Samples.push({t:performance.now()-window.__class5T0,solo:read(r.solo),feature:read(r.feature),others:r.others.map(id=>({id,...read(id)}))});
     window.__class5Timers=checkpoints.map(delay=>setTimeout(sample,delay));
+    /* además de los puntos fijos, una muestra por fotograma: con 10–20 fps en la CI, los puntos fijos podían
+       saltarse el instante breve en que el resto de platos retrocede a la vez («Crew recoil 0/5») */
+    const perFrame=()=>{if(performance.now()-window.__class5T0>2200)return;sample();requestAnimationFrame(perFrame)};requestAnimationFrame(perFrame);
   },r);
   await page.click('#next-dish');
   await page.waitForTimeout(2300);
