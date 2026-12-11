@@ -1,0 +1,49 @@
+name: Diagnóstico · Studio y Half Orbit
+
+# Sólo para la rama aislada de diagnóstico: repite la Preview real del Studio en los dos
+# modos y sube los volcados (configuración del padre y del iframe, motor activo, línea de
+# tiempo del iframe, peticiones fallidas y consola) de cada ejecución que falle.
+# La prueba conserva sus aserciones y sus tiempos de espera; no bloquea a nadie.
+on:
+  push:
+    branches:
+      - diag/studio-half-orbit
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [red, local]
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      - name: Preview real del Studio × 6 (${{ matrix.mode }})
+        run: |
+          imp=""; [ "${{ matrix.mode }}" = local ] && imp="--import ./tests/support/local-resources.mjs"
+          fails=0
+          for i in 1 2 3 4 5 6; do
+            if DIAG_TAG="s${{ matrix.shard }}-r$i" node $imp tests/studio-real-preview-e2e.mjs > "run-$i.log" 2>&1; then
+              echo "intento $i: PASS"
+            else
+              fails=$((fails+1)); echo "intento $i: FALLO"; grep -E 'DIAG_STUDIO_HALF_ORBIT|Error|Timeout' "run-$i.log" | cut -c1-4000
+            fi
+          done
+          echo "fallos: $fails de 6"
+          mkdir -p output/diag && cp run-*.log output/diag/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diag-${{ matrix.mode }}-${{ matrix.shard }}
+          path: output/diag/

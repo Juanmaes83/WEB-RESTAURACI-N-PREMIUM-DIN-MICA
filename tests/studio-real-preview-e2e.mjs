@@ -1,5 +1,7 @@
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const assert=(ok,message)=>{if(!ok)throw new Error(message)};
 const {server,url:BASE}=await startServer(0);
@@ -15,6 +17,43 @@ try{
     if(response.url().startsWith(BASE)&&response.status()>=400)badResources.push(`${response.status()} ${response.url()}`);
   });
 
+  /* DIAGNÓSTICO (rama diag/studio-half-orbit). No cambia ninguna aserción ni ningún
+     tiempo de espera: sólo registra, y si un paso de Motion falla vuelca la configuración
+     del padre y del iframe, el motor activo, la línea de tiempo del iframe, las peticiones
+     fallidas y la consola, y vuelve a lanzar el mismo error. */
+  const MODE=process.execArgv.join(' ').includes('local-resources')?'local':'red';
+  const T0=Date.now();
+  const diag={mode:MODE,cpu:Number(process.env.DIAG_CPU||1),console:[],requestFailed:[],badResponses:[],steps:[]};
+  const short=u=>String(u||'').replace(BASE,'');
+  page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')diag.console.push({t:Date.now()-T0,type:m.type(),text:m.text().slice(0,400),url:short(m.location()?.url)})});
+  page.on('pageerror',e=>diag.console.push({t:Date.now()-T0,type:'pageerror',text:String(e).slice(0,400)}));
+  page.on('requestfailed',r=>diag.requestFailed.push({t:Date.now()-T0,url:short(r.url()),failure:r.failure()?.errorText,frame:short(r.frame()?.url())}));
+  page.on('response',r=>{if(r.status()>=400)diag.badResponses.push({t:Date.now()-T0,status:r.status(),url:short(r.url()),frame:short(r.frame()?.url())})});
+  if(diag.cpu>1){const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate:diag.cpu})}
+  const PROBE=()=>{
+    const root=document.documentElement,sel=document.getElementById('motion-orbital-style');
+    const ds={};for(const k of ['orbitalMotion','orbitalChoreography','halfOrbit','depthCarousel','orbitalFood','previewState','studioPreview'])ds[k]=root.dataset[k]??null;
+    let half=null;try{half=window.RestaurantHalfOrbit?.state?.()??null;if(half)half={ready:half.ready,mode:half.mode,activeId:half.activeId}}catch(e){half={error:String(e)}}
+    return {
+      config:{orbitalStyle:window.RestaurantStudioConfig?.get?.('motion.orbitalStyle')??null},
+      select:sel?{value:sel.value,hasHalfOrbit:[...sel.options].some(o=>o.value==='half-orbit'),options:sel.options.length}:null,
+      dataset:ds,
+      engine:{motionStudioPublish:typeof window.RestaurantMotionStudio?.publish,halfOrbitApi:!!window.RestaurantHalfOrbit,halfOrbitState:half,
+        halfOrbitScript:!!document.querySelector('script[src*="class24-half-orbit"]'),motionLibrary:!!window.RestaurantMotionLibrary,
+        progressive:!!window.RestaurantProgressiveRuntime,hosStage:(()=>{const e=document.querySelector('.hos-stage');return e?{hidden:e.hidden}:null})()},
+      timeline:window.__diagTimeline?window.__diagTimeline.slice(-60):null
+    };
+  };
+  const snapshot=async label=>({label,t:Date.now()-T0,parent:await page.evaluate(PROBE).catch(e=>({error:String(e)})),iframe:await (async()=>{try{const f=(await page.locator('#studio-preview-frame').elementHandle())?.contentFrame?await (await page.locator('#studio-preview-frame').elementHandle()).contentFrame():null;return f?await f.evaluate(PROBE):{error:'sin iframe'}}catch(e){return {error:String(e)}}})()});
+  const dump=async(label,error)=>{
+    const out={...diag,failedStep:label,error:String(error?.message||error).split('\n')[0],state:await snapshot(label)};
+    const dir=path.join('output','diag');fs.mkdirSync(dir,{recursive:true});
+    const file=path.join(dir,`studio-half-orbit-${MODE}-cpu${diag.cpu}${process.env.DIAG_TAG?'-'+process.env.DIAG_TAG:''}.json`);fs.writeFileSync(file,JSON.stringify(out,null,2));
+    console.log('DIAG_STUDIO_HALF_ORBIT '+JSON.stringify(out));
+    console.log('diagnóstico escrito en',file);
+  };
+  const step=async(label,fn)=>{const t=Date.now();try{const v=await fn();diag.steps.push({label,ms:Date.now()-t,ok:true});return v}catch(e){diag.steps.push({label,ms:Date.now()-t,ok:false});await dump(label,e);throw e}};
+
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.RestaurantStudioConfig,{timeout:30000});
   await page.locator('.studio-open').click();
@@ -26,6 +65,15 @@ try{
   const frame=await frameHandle.contentFrame();
   assert(frame,'C1 preview iframe did not create a content frame');
   await frame.waitForFunction(()=>document.documentElement.dataset.previewState==='parent',{timeout:30000});
+  await frame.evaluate(T=>{
+    const root=document.documentElement,t0=performance.now(),log=window.__diagTimeline=[];
+    const push=(k,v)=>log.push({t:Math.round(performance.now()-t0),k,v});
+    new MutationObserver(ms=>ms.forEach(m=>push(m.attributeName,root.getAttribute(m.attributeName)))).observe(root,{attributes:true,attributeFilter:['data-orbital-motion','data-half-orbit','data-depth-carousel','data-orbital-food']});
+    addEventListener('restaurant:motion-change',e=>push('motion-change',`${e.detail?.orbital}${e.detail?.progressiveReplay?' (replay)':''}`));
+    document.addEventListener('restaurant:config-applied',()=>push('config-applied',window.RestaurantStudioConfig?.get?.('motion.orbitalStyle')));
+    const sel=document.getElementById('motion-orbital-style');if(sel){sel.addEventListener('change',()=>push('select-change',sel.value));new MutationObserver(()=>push('select-options',[...sel.options].some(o=>o.value==='half-orbit')?'con half-orbit':'sin half-orbit')).observe(sel,{childList:true})}
+    push('diag-start',root.dataset.orbitalMotion);
+  });
 
   const mobile=await frame.evaluate(()=>({
     width:innerWidth,height:innerHeight,
@@ -51,7 +99,7 @@ try{
   /* C1 must replay the canonical Motion side effects, not only hydrate Project State.
      The original regression left motion.orbitalStyle updated while data-orbital-motion
      and the mounted engine stayed on the previous choreography. */
-  const setMotion=async mode=>{
+  const setMotion=mode=>step(`setMotion(${mode})`,async()=>{
     await page.evaluate(value=>window.RestaurantStudioConfig.set('motion.orbitalStyle',value),mode);
     await frame.waitForFunction(value=>window.RestaurantStudioConfig?.get('motion.orbitalStyle')===value,mode,{timeout:30000});
     await frame.waitForFunction(value=>document.documentElement.dataset.orbitalMotion===value,mode,{timeout:30000});
@@ -61,19 +109,20 @@ try{
       runtime:document.documentElement.dataset.orbitalMotion,
       choreography:document.documentElement.dataset.orbitalChoreography||''
     }));
-  };
+  });
 
   const elegant=await setMotion('elegant');
   assert(elegant.config==='elegant'&&elegant.select==='elegant'&&elegant.runtime==='elegant',
     `Elegant did not reach runtime: ${JSON.stringify(elegant)}`);
 
   const depth=await setMotion('depth-carousel');
-  await frame.waitForFunction(()=>document.documentElement.dataset.depthCarousel==='ready'&&document.querySelector('.dc-scene')?.hidden===false,{timeout:30000});
+  await step('depth-carousel ready',()=>frame.waitForFunction(()=>document.documentElement.dataset.depthCarousel==='ready'&&document.querySelector('.dc-scene')?.hidden===false,{timeout:30000}));
   assert(depth.config==='depth-carousel'&&depth.select==='depth-carousel'&&depth.runtime==='depth-carousel',
     `Depth Carousel did not reach runtime: ${JSON.stringify(depth)}`);
 
   const half=await setMotion('half-orbit');
-  await frame.waitForFunction(()=>window.RestaurantHalfOrbit?.state?.().ready===true&&document.querySelector('.hos-stage')?.hidden===false,{timeout:30000});
+  await step('half-orbit ready',()=>frame.waitForFunction(()=>window.RestaurantHalfOrbit?.state?.().ready===true&&document.querySelector('.hos-stage')?.hidden===false,{timeout:30000}));
+  if(process.env.DIAG_ALWAYS)await dump('half-orbit ok (DIAG_ALWAYS)',new Error('sin fallo: volcado de referencia'));
   assert(half.config==='half-orbit'&&half.select==='half-orbit'&&half.runtime==='half-orbit',
     `Half Orbit did not reach runtime: ${JSON.stringify(half)}`);
 
