@@ -51,7 +51,7 @@ const browser=await chromium.launch();
    sin fijarlas, el resultado cambiaba según el día de la CI (el 11/12/2026 «Barra 2» salía ocupada).
    En las secciones de demo el reloj de la página arranca en un momento fijo y luego corre con normalidad. */
 const DEMO_NOW=new Date(2026,11,8,10,0);   // martes 08/12/2026, 10:00
-const demoClock=async ctx=>{await ctx.addInitScript(t=>{const D=Date,off=t-D.now();class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+off)}static now(){return D.now()+off}}window.Date=F},DEMO_NOW.getTime());return ctx};   // sólo desplaza Date; los temporizadores siguen reales
+const demoClock=async(ctx,now=DEMO_NOW)=>{await ctx.addInitScript(t=>{const D=Date,off=t-D.now();class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+off)}static now(){return D.now()+off}}window.Date=F},now.getTime());return ctx};   // sólo desplaza Date; los temporizadores siguen reales
 const checks=[];
 const check=(n,ok,d='')=>{const row={name:n,ok:!!ok,detail:d||''};checks.push(row);console.log(`${row.ok?'PASS':'FAIL'} ${n}${d?` — ${d}`:''}`)};
 const KEY='modules.reservations';
@@ -397,6 +397,24 @@ let consoleErrors=[];
   await ctx.close();
 }
 
+/* ------------------------------------------------------------------ 7b · a última hora */
+{
+  /* viernes 11/12 a las 22:20: hoy ya no quedan horas. Por defecto se ofrece el siguiente día abierto con
+     horas, y nunca se puede retener una mesa sin hora (antes se retenía con la hora vacía) */
+  const ctx=await demoClock(await browser.newContext({viewport:{width:1280,height:860}}),new Date(2026,11,11,22,20));
+  const page=await ctx.newPage();const errors=await boot(page);
+  await openDialog(page);await idle(page);
+  let s=await st(page);
+  check('a última hora · el día por defecto es el siguiente con horas, no «hoy» sin horas',s.date==='2026-12-12'&&!!s.time,`${s.date} ${s.time}`);
+  await page.locator('#reservations .rv-date').selectOption('2026-12-11');await idle(page);
+  await plan(page,'s1').click();await idle(page);
+  s=await st(page);
+  const holdOff=await page.evaluate(()=>document.querySelector('#reservations [data-rv-act="hold"]')?.disabled??null);
+  check('a última hora · eligiendo «hoy» (sin horas) no se puede retener',s.time===''&&holdOff===true&&s.phase!=='holding',JSON.stringify({time:s.time,holdOff,phase:s.phase}));
+  check('a última hora · sin errores de JS',errors.length===0,errors.slice(0,2).join(' | '));
+  await ctx.close();
+}
+
 /* ------------------------------------------------------------------ 8 · servidor simulado, dos navegadores */
 {
   const store=path.join(os.tmpdir(),`class41-mock-${process.pid}.json`);fs.rmSync(store,{force:true});
@@ -406,7 +424,9 @@ let consoleErrors=[];
     await page.evaluate(([k,p])=>{window.RestaurantStudioConfig.set(`${k}.provider`,p);window.RestaurantStudioConfig.set(`${k}.enabled`,true)},[KEY,{...server,restaurantId:rid}]);
     await ready(page);return {ctx,page,errors}};
   const A=await dev(),B=await dev();
-  await openDialog(A.page);await openDialog(B.page);
+  /* esperar a que llegue la disponibilidad del servidor antes de leerla (en una máquina lenta se leía
+     el estado de carga y todo lo que sigue partía de ahí) */
+  await openDialog(A.page);await openDialog(B.page);await idle(A.page);await idle(B.page);
   let sa=await st(A.page);
   check('servidor · el aviso dice que es el servidor de reservas (no la demo) y respeta su ocupación',!sa.provider.simulated&&!/SIMULADA/.test(sa.notice)&&sa.statuses.s4==='busy'&&sa.statuses.s3==='free');
   /* carrera por la misma mesa */
@@ -439,7 +459,8 @@ let consoleErrors=[];
   mock.restart();
   await fillForm(L.page,{name:'Tras reinicio',email:'r@example.com'});await phase(L.page,'expired');
   const sl=await st(L.page);
-  check('servidor · reinicio: la retención perdida se dice «caducada» y no se reserva',sl.phase==='expired'&&mock.bookings().filter(x=>x.status==='confirmed').length===1);
+  check('servidor · reinicio: la retención perdida se dice «caducada» y no se reserva',sl.phase==='expired'&&mock.bookings().filter(x=>x.status==='confirmed').length===1,
+    JSON.stringify({fase:sl.phase,aviso:sl.flash||'',error:sl.formError||'',confirmadas:mock.bookings().filter(x=>x.status==='confirmed').length,log:mock.log.slice(-4)}));
   await L.page.locator('#reservations .rv-time[aria-checked="false"]').first().click();await idle(L.page);
   await L.page.locator(`#reservations .rv-time[data-rv-time="${sw.time}"]`).click();await idle(L.page);
   check('servidor · reinicio: la reserva confirmada sigue ocupando su mesa',(await st(L.page)).statuses.s3==='busy');
