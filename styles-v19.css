@@ -90,6 +90,7 @@
   background:#111;color:#fff;cursor:pointer;text-decoration:none;
   font:600 11px/1 system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;
   transition:opacity .16s ease,background .16s ease,color .16s ease}
+#studio .ml-preview-menu{margin-top:12px;min-height:44px;background:transparent;color:#111;white-space:normal}
 #studio .ml-action:hover{opacity:.86}
 #studio .ml-action:disabled{opacity:.35;cursor:not-allowed}
 #studio .ml-activate[aria-current="true"]{

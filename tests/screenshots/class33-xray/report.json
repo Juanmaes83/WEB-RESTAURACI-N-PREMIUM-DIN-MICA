@@ -1,0 +1,207 @@
+{
+  "passed": 40,
+  "total": 40,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · sin escenas propias toma los platos encendidos y con foto de la carta",
+      "ok": true,
+      "detail": "a,c"
+    },
+    {
+      "name": "modelo · escenas propias: plato → su foto; foto de dentro → «foto»; sin foto fuera, fuera",
+      "ok": true,
+      "detail": "x:calor,y:foto,w:radiografia"
+    },
+    {
+      "name": "modelo · la lente se queda en rangos sanos",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · el muelle llega y se para",
+      "ok": true,
+      "detail": "27 pasos"
+    },
+    {
+      "name": "modelo · radio y titular",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagado · sin sección, sin motor, sin estilos",
+      "ok": true,
+      "detail": "{\"sec\":false,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "apagado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escenas · son los primeros platos de la carta (de la configuración)",
+      "ok": true,
+      "detail": "3 · dish-01"
+    },
+    {
+      "name": "montaje · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "titular · una pieza por palabra y todas han entrado",
+      "ok": true,
+      "detail": "{\"cfg\":8,\"dom\":8,\"moved\":0}"
+    },
+    {
+      "name": "lente · sigue al ratón real y se queda donde está",
+      "ok": true,
+      "detail": "590,288 r=98"
+    },
+    {
+      "name": "lente · lo que enseña dentro NO es la foto de fuera (píxeles distintos)",
+      "ok": true,
+      "detail": "13062 vs 11520 bytes"
+    },
+    {
+      "name": "lente · sin foto de dentro, revela el plato como radiografía",
+      "ok": true,
+      "detail": "url(\"#xr-f-radiografia\")"
+    },
+    {
+      "name": "lente · al salir el ratón se cierra",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "«Ver dentro» destapa la foto entera y el botón cambia a «Ver fuera»",
+      "ok": true,
+      "detail": "r=1313"
+    },
+    {
+      "name": "«Ver fuera» vuelve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escenas · la segunda pestaña cambia a ESE plato",
+      "ok": true,
+      "detail": "dish-02"
+    },
+    {
+      "name": "«Ver la ficha» abre la ficha de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-02\"}"
+    },
+    {
+      "name": "teclado · foco = lente en el centro; flechas la mueven; Escape la cierra",
+      "ok": true,
+      "detail": "590 → 659"
+    },
+    {
+      "name": "foto de dentro · la lente enseña ESA foto, sin filtro",
+      "ok": true,
+      "detail": "foto · 1"
+    },
+    {
+      "name": "una sola escena · sin pestañas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · foto en vertical (4:5) y aviso para tocar",
+      "ok": true,
+      "detail": "362×453 · Toca la foto para mirar dentro"
+    },
+    {
+      "name": "móvil · tocar deja la lente donde tocas (y se queda)",
+      "ok": true,
+      "detail": "127,181 r=62"
+    },
+    {
+      "name": "móvil · los botones caben en pantalla",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · no hay lente que persiga; «Ver dentro» cambia de golpe",
+      "ok": true,
+      "detail": "r=0 → 1313 · hint: · full:true · palabras quietas:true"
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último titular",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Titular 11\",\"f\":1}"
+    },
+    {
+      "name": "apagar lo retira todo",
+      "ok": true,
+      "detail": "{\"n\":0,\"flag\":\"off\"}"
+    },
+    {
+      "name": "ráfaga/apagar · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Rayos X» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · al editar una escena, las de la carta pasan a ser escenas propias (y se guarda pie y mirada)",
+      "ok": true,
+      "detail": "dish-01:,dish-02:calor,dish-03:"
+    },
+    {
+      "name": "Studio → página · «Ver en la página» lleva a ESA escena, con su pie y su mirada",
+      "ok": true,
+      "detail": "{\"a\":\"dish-02\",\"cap\":\"Pie escrito en el Studio\",\"look\":\"calor\"}"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo muestra la escena editada",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"cap\":\"Pie escrito en el Studio\",\"look\":\"calor\"}"
+    },
+    {
+      "name": "recarga · el pie y la mirada siguen ahí",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · sus escenas, sus textos y su mirada",
+      "ok": true,
+      "detail": "3 · arroz · calor"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su escena editada",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

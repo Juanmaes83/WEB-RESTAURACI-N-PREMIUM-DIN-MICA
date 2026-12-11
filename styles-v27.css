@@ -1,0 +1,68 @@
+/* CLASS 27 — EMPLATADO POR ETAPAS
+   Un escenario sticky dentro de una sección alta. El scroll es el del documento: la
+   sección no captura nada. Los fondos de capítulo son capas; el plato y sus piezas
+   están siempre encima de ellos y debajo de la cabecera. */
+.sp-section{position:relative;height:520svh;background:#120807;isolation:isolate}
+.sp-sticky{position:sticky;top:0;height:100svh;overflow:hidden;contain:layout style}
+.sp-bg{position:absolute;inset:0;z-index:0;will-change:clip-path,opacity}
+.sp-bg-decomposed{clip-path:inset(100% 0 0 0)}
+.sp-bg-served{opacity:0}
+
+.sp-copy{position:absolute;left:6vw;top:50%;margin-top:-17svh;width:min(30vw,440px);z-index:5;will-change:transform,opacity}
+.sp-eyebrow{margin:0 0 18px;font:500 11px/1.2 var(--sans,Arial,sans-serif);letter-spacing:.22em;text-transform:uppercase;opacity:.72}
+.sp-title{margin:0;font-size:clamp(46px,5.6vw,96px);line-height:.92}
+.sp-body{margin:22px 0 0;max-width:420px;font-size:15px;line-height:1.7;opacity:.82}
+.sp-cta{margin-top:28px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid currentColor;
+  background:transparent;color:inherit;font:600 11px/1 var(--sans,Arial,sans-serif);letter-spacing:.18em;
+  text-transform:uppercase;cursor:pointer;opacity:0;transition:background .25s,color .25s}
+.sp-cta:hover,.sp-cta:focus-visible{background:#17140f;color:#f6f1e7}
+
+.sp-box{position:absolute;z-index:3}
+.sp-plate,.sp-piece{position:absolute;left:0;top:0;max-width:none;user-select:none;pointer-events:none;will-change:transform}
+.sp-plate{z-index:2;filter:drop-shadow(0 22px 30px rgba(20,8,4,.22))}
+.sp-piece{transform-origin:50% 50%}
+.sp-piece.sp-tracked{outline:2px dashed rgba(255,214,0,.95);outline-offset:6px;border-radius:999px}
+
+.sp-label{position:absolute;left:0;top:0;z-index:30;display:flex;align-items:center;gap:10px;white-space:nowrap;
+  pointer-events:none;will-change:transform,opacity}
+.sp-label[data-side="left"]{flex-direction:row-reverse}
+.sp-label[data-side="below"]{flex-direction:column}
+.sp-label[data-side="below"] .sp-label-line{display:none}
+.sp-label[data-side="below"] .sp-label-text{align-items:center;text-align:center}
+.sp-label-line{display:block;width:var(--sp-gap,48px);height:1px;background:currentColor;opacity:.55;position:relative}
+.sp-label-line::before{content:"";position:absolute;top:-2.5px;width:6px;height:6px;border-radius:50%;background:currentColor}
+.sp-label[data-side="right"] .sp-label-line::before{left:-3px}
+.sp-label[data-side="left"] .sp-label-line::before{right:-3px}
+.sp-label strong{font:italic 400 clamp(17px,1.5vw,22px)/1.1 var(--serif,Georgia,serif);letter-spacing:-.01em;
+  border-bottom:1px solid currentColor;padding-bottom:3px}
+.sp-label-text{display:flex;flex-direction:column;gap:5px}
+.sp-label small{font:500 9.5px/1.3 var(--sans,Arial,sans-serif);letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+.sp-label[data-side="left"] .sp-label-text{align-items:flex-end;text-align:right}
+
+.sp-steps{position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:8;display:flex;flex-direction:column;gap:10px}
+.sp-steps button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(128,120,110,.5);background:rgba(246,241,231,.12);
+  color:inherit;font:600 10px/1 var(--sans,Arial,sans-serif);cursor:pointer;color:#8b8276;backdrop-filter:blur(6px)}
+.sp-steps button[aria-current="step"]{background:#17140f;color:#f6f1e7;border-color:#17140f}
+.sp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Móvil: el texto arriba, la composición debajo a todo el ancho. Las etiquetas se
+   compactan (sin nota, línea corta) para no tapar las piezas vecinas. */
+@media(max-width:819px){
+  .sp-section{height:470svh}
+  .sp-copy{left:20px;right:20px;width:auto;top:86px;margin-top:0}
+  .sp-eyebrow{margin-bottom:10px;font-size:10px}
+  .sp-title{font-size:clamp(34px,10.5vw,52px)}
+  .sp-body{margin-top:12px;font-size:13.5px;line-height:1.55}
+  .sp-cta{margin-top:16px}
+  .sp-label{gap:6px}
+  .sp-label strong{font-size:15px}
+  .sp-label small{display:none}
+  /* la barra inferior del sitio ocupa el borde de abajo: las etapas suben al borde
+     derecho, a la altura de la parte alta de la composición */
+  .sp-steps{right:8px;left:auto;top:auto;bottom:calc(58px + min(100vw,56svh) - 112px);transform:none;flex-direction:column;gap:6px}
+  .sp-steps button{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sp-bg,.sp-copy,.sp-piece,.sp-plate,.sp-label{will-change:auto}
+  .sp-cta{transition:none}
+}

@@ -107,10 +107,20 @@
       backgroundColor:fb.backgroundColor,backgroundGradient:'',background:'',
       foregroundDecor:'',backgroundDecor:''};
   }
+  function setDishMeta(dishes){
+    meta=new Map(dishes.filter(d=>d.enabled!==false).map((d,i)=>[d.id,{...defaultMeta(d,i),...(d.depthCarousel||{}),dish:d}]));
+  }
+  function refreshLiveDishMeta(){
+    const dishes=window.RestaurantStudioConfig?.get?.('dishes');
+    if(!Array.isArray(dishes))return false;
+    setDishMeta(dishes);
+    return true;
+  }
   async function loadMeta(){
+    if(refreshLiveDishMeta())return;
     let dishes=window.RestaurantDefaults?.dishes||[];
     try{const saved=await window.RestaurantStore?.loadProject?.();if(saved?.config?.dishes?.length)dishes=saved.config.dishes}catch{}
-    meta=new Map(dishes.filter(d=>d.enabled!==false).map((d,i)=>[d.id,{...defaultMeta(d,i),...(d.depthCarousel||{}),dish:d}]));
+    if(!refreshLiveDishMeta())setDishMeta(dishes);
   }
   function dishFor(index){
     const el=baseDishes()[normalize(index)];
@@ -618,19 +628,29 @@
     setTimeout(()=>{if(isDepth()&&!detailOpen())rebuild()},40);
   }).observe(baseStage,{childList:true});
 
+  document.addEventListener('restaurant:config-applied',()=>{
+    // Different projects may reuse dish IDs. Refresh before the stage observer rebuilds.
+    refreshLiveDishMeta();
+  });
   window.addEventListener('restaurant:motion-change',()=>setTimeout(activate,0));
   window.addEventListener('restaurant:dish-detail-open',()=>{dragging=false;snapTween?.kill?.();stopBreath()});
   window.addEventListener('restaurant:dish-detail-close',()=>setTimeout(()=>{if(isDepth()){rebuild();activate()}},260));
   reduced.addEventListener?.('change',activate);
   addEventListener('resize',()=>{if(isDepth())renderAt(position)});
 
-  async function restoreStudioMode(){
+  /* A saved choice is applied only if nobody chose another engine while this runtime
+     waited for storage: the select changing meanwhile means the save is stale (e.g. the
+     Studio Preview moved on to another engine), and restoring it would mount the old one. */
+  async function restoreStudioMode(chosen=$('#motion-orbital-style')?.value){
     if(!injectStudioOption())return;
     try{
-      const saved=await window.RestaurantStore?.loadProject?.();
-      if(saved?.config?.motion?.orbitalStyle===MODE){
-        const select=$('#motion-orbital-style');
-        if(select){select.value=MODE;window.RestaurantMotionStudio?.publish?.()}
+      const live=window.RestaurantStudioConfig?.get?.('motion.orbitalStyle');
+      const saved=live==null ? await window.RestaurantStore?.loadProject?.() : null;
+      const selected=live ?? saved?.config?.motion?.orbitalStyle;
+      const select=$('#motion-orbital-style');
+      if(selected===MODE&&select&&select.value!==MODE&&select.value===chosen){
+        select.value=MODE;
+        window.RestaurantMotionStudio?.publish?.();
       }
     }catch{}
   }
@@ -638,9 +658,10 @@
   async function boot(){
     if(booted)return;booted=true;
     injectStudioOption();ensureStyles();ensureScene();
+    const chosen=$('#motion-orbital-style')?.value;
     await loadMeta();
     rebuild();
-    await restoreStudioMode();
+    await restoreStudioMode(chosen);
     setTimeout(activate,60);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,260));
@@ -656,3 +677,4 @@
              atmospheres:$$('.dc-atmo').length}})
   };
 })();
+

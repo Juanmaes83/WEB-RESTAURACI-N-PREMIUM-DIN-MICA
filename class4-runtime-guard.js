@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,xrayPromise=null,xrayStudioPromise=null,turntablePromise=null,turntableStudioPromise=null,composerPromise=null,composerStudioPromise=null,cellarPromise=null,cellarStudioPromise=null,loupePromise=null,loupeStudioPromise=null,orderPromise=null,orderStudioPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,surfacePromise=null,surfaceStudioPromise=null,processPromise=null,processStudioPromise=null,conveyorPromise=null,conveyorStudioPromise=null,menuWallPromise=null,menuWallStudioPromise=null,immersiveVisitPromise=null,immersiveVisitStudioPromise=null,meterPromise=null,meterStudioPromise=null,relightPromise=null,relightStudioPromise=null,reservationsPromise=null,reservationsStudioPromise=null,ovenToBoxPromise=null,ovenToBoxStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -172,8 +172,177 @@
     if(cfg('scrollTraveler.enabled')===true)loadTraveler();
     if(cfg('modules.memories.enabled')===true)loadMemories();
     if(cfg('anatomy.enabled')===true)loadAnatomy();
+    if(cfg('modules.stagedPlating.enabled')===true)loadStagedPlating();
+    if(cfg('modules.syncedCatalog.enabled')===true)loadSyncedCatalog();
+    if(cfg('modules.surfaceSwap.enabled')===true)loadSurfaceSwap();
+    if(cfg('modules.processStory.enabled')===true)loadProcessStory();
+    if(cfg('modules.conveyor.enabled')===true)loadConveyor();
+    if(cfg('modules.xray.enabled')===true)loadXray();
+    if(cfg('modules.turntable.enabled')===true)loadTurntable();
+    if(cfg('modules.composer.enabled')===true)loadComposer();
+    if(cfg('modules.cellar.enabled')===true)loadCellar();
+    if(cfg('modules.loupe.enabled')===true)loadLoupe();
+    if(cfg('modules.order.enabled')===true)loadOrder();
+    if(cfg('modules.menuWall.enabled')===true)loadMenuWall();
+    if(cfg('modules.meter.enabled')===true)loadMeter();
+    if(cfg('modules.relight.enabled')===true)loadRelight();
+    if(cfg('modules.reservations.enabled')===true)loadReservations();
+    if(cfg('modules.ovenToBox.enabled')===true)loadOvenToBox();
+    if(cfg('modules.immersiveVisit.enabled')===true)loadImmersiveVisit();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
+
+  /* CLASS 31 — Cinta. OFF no descarga nada; ON carga modelo + motor; el panel de
+     Studio sólo cuando se abre el Studio. */
+  const loadConveyor=()=>conveyorPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v31.css','conveyor-styles');
+    await chain(['class31-conveyor-model.js','class31-conveyor-engine.js']);
+  })().catch(e=>{conveyorPromise=null;root.dataset.conveyor='error';console.error('[progressive] conveyor',e)});
+  const loadConveyorStudio=()=>conveyorStudioPromise??=(async()=>{
+    await loadConveyor();
+    await script('class31-conveyor-studio.js','conveyorStudioRuntime');
+  })().catch(e=>{conveyorStudioPromise=null;console.error('[progressive] conveyor studio',e)});
+
+  /* CLASS 32 — Pedido. OFF no descarga nada; ON carga modelo + motor (la ficha y la
+     bolsa); el panel de Studio sólo cuando se abre el Studio. */
+  const loadOrder=()=>orderPromise??=(async()=>{
+    style('styles-v32.css','order-styles');
+    await chain(['class32-order-model.js','class32-order-engine.js']);
+  })().catch(e=>{orderPromise=null;root.dataset.order='error';console.error('[progressive] order',e)});
+  const loadOrderStudio=()=>orderStudioPromise??=(async()=>{
+    await loadOrder();
+    await script('class32-order-studio.js','orderStudioRuntime');
+  })().catch(e=>{orderStudioPromise=null;console.error('[progressive] order studio',e)});
+  /* Class 42 · Del obrador a la caja: sólo con `modules.ovenToBox.enabled`. Las fotos las
+     pide el propio motor cuando la sección se acerca a la pantalla. */
+  const loadOvenToBox=()=>ovenToBoxPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v42.css','oven-to-box-styles');
+    await chain(['class42-oven-to-box-model.js','class42-oven-to-box-engine.js']);
+  })().catch(e=>{ovenToBoxPromise=null;root.dataset.ovenToBox='error';console.error('[progressive] oven-to-box',e)});
+  const loadOvenToBoxStudio=()=>ovenToBoxStudioPromise??=(async()=>{
+    await loadOvenToBox();
+    await script('class42-oven-to-box-studio.js','ovenToBoxStudioRuntime');
+  })().catch(e=>{ovenToBoxStudioPromise=null;console.error('[progressive] oven-to-box studio',e)});
+
+  /* CLASS 33 — Rayos X. OFF no descarga nada; ON carga modelo + motor; el panel de
+     Studio sólo cuando se abre el Studio. */
+  const loadXray=()=>xrayPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v33.css','xray-styles');
+    await chain(['class33-xray-model.js','class33-xray-engine.js']);
+  })().catch(e=>{xrayPromise=null;root.dataset.xray='error';console.error('[progressive] xray',e)});
+  const loadXrayStudio=()=>xrayStudioPromise??=(async()=>{
+    await loadXray();
+    await script('class33-xray-studio.js','xrayStudioRuntime');
+  })().catch(e=>{xrayStudioPromise=null;console.error('[progressive] xray studio',e)});
+
+  /* CLASS 34 — Mesa giratoria. OFF no descarga nada; ON carga modelo + motor; el panel
+     de Studio sólo cuando se abre el Studio. */
+  const loadTurntable=()=>turntablePromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v34.css','turntable-styles');
+    await chain(['class34-turntable-model.js','class34-turntable-engine.js']);
+  })().catch(e=>{turntablePromise=null;root.dataset.turntable='error';console.error('[progressive] turntable',e)});
+  const loadTurntableStudio=()=>turntableStudioPromise??=(async()=>{
+    await loadTurntable();
+    await script('class34-turntable-studio.js','turntableStudioRuntime');
+  })().catch(e=>{turntableStudioPromise=null;console.error('[progressive] turntable studio',e)});
+
+  /* CLASS 35 — Arma tu plato. OFF no descarga nada; ON carga modelo + motor; el panel
+     de Studio sólo cuando se abre el Studio. */
+  const loadComposer=()=>composerPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v35.css','composer-styles');
+    await chain(['class35-composer-model.js','class35-composer-engine.js']);
+  })().catch(e=>{composerPromise=null;root.dataset.composer='error';console.error('[progressive] composer',e)});
+  const loadComposerStudio=()=>composerStudioPromise??=(async()=>{
+    await loadComposer();
+    await script('class35-composer-studio.js','composerStudioRuntime');
+  })().catch(e=>{composerStudioPromise=null;console.error('[progressive] composer studio',e)});
+
+  /* CLASS 36 — Bodega. OFF no descarga nada; ON carga modelo + motor; el panel de
+     Studio sólo cuando se abre el Studio. */
+  const loadCellar=()=>cellarPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v36.css','cellar-styles');
+    await chain(['class36-cellar-model.js','class36-cellar-engine.js']);
+  })().catch(e=>{cellarPromise=null;root.dataset.cellar='error';console.error('[progressive] cellar',e)});
+  const loadCellarStudio=()=>cellarStudioPromise??=(async()=>{
+    await loadCellar();
+    await script('class36-cellar-studio.js','cellarStudioRuntime');
+  })().catch(e=>{cellarStudioPromise=null;console.error('[progressive] cellar studio',e)});
+
+  /* CLASS 37 — Lupa. OFF no descarga nada; ON carga modelo + motor (la foto en alta, sólo
+     cuando la sección se acerca); el panel de Studio sólo cuando se abre el Studio. */
+  const loadLoupe=()=>loupePromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v37.css','loupe-styles');
+    await chain(['class37-loupe-model.js','class37-loupe-engine.js']);
+  })().catch(e=>{loupePromise=null;root.dataset.loupe='error';console.error('[progressive] loupe',e)});
+  const loadLoupeStudio=()=>loupeStudioPromise??=(async()=>{
+    await loadLoupe();
+    await script('class37-loupe-studio.js','loupeStudioRuntime');
+  })().catch(e=>{loupeStudioPromise=null;console.error('[progressive] loupe studio',e)});
+
+  /* CLASS 38 — Muro de la carta. OFF no descarga nada; ON carga modelo + motor (las
+     segundas vistas, sólo cuando el muro se acerca); el panel de Studio sólo con el Studio. */
+  const loadMenuWall=()=>menuWallPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v38.css','menu-wall-styles');
+    await chain(['class38-menu-wall-model.js','class38-menu-wall-engine.js']);
+  })().catch(e=>{menuWallPromise=null;root.dataset.menuWall='error';console.error('[progressive] menu wall',e)});
+  const loadMenuWallStudio=()=>menuWallStudioPromise??=(async()=>{
+    await loadMenuWall();
+    await script('class38-menu-wall-studio.js','menuWallStudioRuntime');
+  })().catch(e=>{menuWallStudioPromise=null;console.error('[progressive] menu wall studio',e)});
+  /* CLASS 40 — Luz rasante. OFF no descarga nada; ON carga modelo + motor (WebGL, con luz
+     aproximada en CSS si no hay WebGL); el panel de Studio sólo con el Studio. */
+  const loadRelight=()=>relightPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v40.css','relight-styles');
+    await chain(['class40-relight-model.js','class40-relight-engine.js']);
+  })().catch(e=>{relightPromise=null;root.dataset.relight='error';console.error('[progressive] relight',e)});
+  const loadRelightStudio=()=>relightStudioPromise??=(async()=>{
+    await loadRelight();
+    await script('class40-relight-studio.js','relightStudioRuntime');
+  })().catch(e=>{relightStudioPromise=null;console.error('[progressive] relight studio',e)});
+
+  /* CLASS 39 — Medidor. OFF no descarga nada; ON carga modelo + motor; el panel de Studio
+     sólo con el Studio. */
+  const loadMeter=()=>meterPromise??=(async()=>{
+    style('styles-v39.css','meter-styles');
+    await chain(['class39-meter-model.js','class39-meter-engine.js']);
+  })().catch(e=>{meterPromise=null;root.dataset.meter='error';console.error('[progressive] meter',e)});
+  const loadMeterStudio=()=>meterStudioPromise??=(async()=>{
+    await loadMeter();
+    await script('class39-meter-studio.js','meterStudioRuntime');
+  })().catch(e=>{meterStudioPromise=null;console.error('[progressive] meter studio',e)});
+
+  /* CLASS 41 — Reservas con elección de mesa. OFF no descarga nada y «Reservar» sigue como
+     estaba; ON carga modelo + proveedor + motor (la vista 3D, sólo al pedirla). */
+  const loadReservations=()=>reservationsPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v41.css','reservations-styles');
+    await chain(['class41-reservations-model.js','class41-reservations-provider.js','class41-reservations-engine.js']);
+  })().catch(e=>{reservationsPromise=null;root.dataset.reservations='error';console.error('[progressive] reservations',e)});
+  const loadReservationsStudio=()=>reservationsStudioPromise??=(async()=>{
+    await loadReservations();
+    await script('class41-reservations-studio.js','reservationsStudioRuntime');
+  })().catch(e=>{reservationsStudioPromise=null;console.error('[progressive] reservations studio',e)});
+
+  /* CLASS 43 — Visita inmersiva. OFF no descarga nada; ON carga modelo + motor (las fotos,
+     sólo al acercarse a la sección); el panel de Studio sólo con el Studio. */
+  const loadImmersiveVisit=()=>immersiveVisitPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v43.css','immersive-visit-styles');
+    await chain(['class43-immersive-visit-model.js','class43-immersive-visit-engine.js']);
+  })().catch(e=>{immersiveVisitPromise=null;root.dataset.immersiveVisit='error';console.error('[progressive] immersive visit',e)});
+  const loadImmersiveVisitStudio=()=>immersiveVisitStudioPromise??=(async()=>{
+    await loadImmersiveVisit();
+    await script('class43-immersive-visit-studio.js','immersiveVisitStudioRuntime');
+  })().catch(e=>{immersiveVisitStudioPromise=null;console.error('[progressive] immersive visit studio',e)});
 
   const loadMemories=()=>memoriesPromise??=(async()=>{
     if(window.parent!==window)return;
@@ -186,6 +355,51 @@
     await loadSharedMedia();
     await script('class26-anatomy-loader.js','anatomyLoaderRuntime');
   })().catch(e=>{root.dataset.class26Anatomy='error';console.error('[progressive] anatomy',e)});
+
+  /* CLASS 27 — Emplatado por etapas. Section Experience: OFF no descarga nada; ON carga
+     modelo + motor; el panel de Studio sólo cuando se abre el Studio. */
+  const loadStagedPlating=()=>platingPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v27.css','staged-plating-styles');
+    await chain(['class27-staged-plating-model.js','class27-staged-plating-engine.js']);
+  })().catch(e=>{platingPromise=null;root.dataset.stagedPlating='error';console.error('[progressive] staged plating',e)});
+  const loadStagedPlatingStudio=()=>platingStudioPromise??=(async()=>{
+    await loadStagedPlating();
+    await script('class27-staged-plating-studio.js','stagedPlatingStudioRuntime');
+  })().catch(e=>{platingStudioPromise=null;console.error('[progressive] staged plating studio',e)});
+  /* CLASS 28 — Carta sincronizada. Section Experience: OFF no descarga nada; ON carga
+     modelo + motor; el panel de Studio sólo cuando se abre el Studio. */
+  const loadSyncedCatalog=()=>catalogPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v28.css','synced-catalog-styles');
+    await chain(['class28-synced-catalog-model.js','class28-synced-catalog-engine.js']);
+  })().catch(e=>{catalogPromise=null;root.dataset.syncedCatalog='error';console.error('[progressive] synced catalog',e)});
+  const loadSyncedCatalogStudio=()=>catalogStudioPromise??=(async()=>{
+    await loadSyncedCatalog();
+    await script('class28-synced-catalog-studio.js','syncedCatalogStudioRuntime');
+  })().catch(e=>{catalogStudioPromise=null;console.error('[progressive] synced catalog studio',e)});
+  /* CLASS 29 — Cambio de superficie. OFF no descarga nada; ON carga modelo + motor;
+     el panel de Studio sólo cuando se abre el Studio. */
+  const loadSurfaceSwap=()=>surfacePromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v29.css','surface-swap-styles');
+    await chain(['class29-surface-swap-model.js','class29-surface-swap-engine.js']);
+  })().catch(e=>{surfacePromise=null;root.dataset.surfaceSwap='error';console.error('[progressive] surface swap',e)});
+  const loadSurfaceSwapStudio=()=>surfaceStudioPromise??=(async()=>{
+    await loadSurfaceSwap();
+    await script('class29-surface-swap-studio.js','surfaceSwapStudioRuntime');
+  })().catch(e=>{surfaceStudioPromise=null;console.error('[progressive] surface swap studio',e)});
+  /* CLASS 30 — Relato de proceso. OFF no descarga nada; ON carga modelo + motor;
+     el panel de Studio sólo cuando se abre el Studio. */
+  const loadProcessStory=()=>processPromise??=(async()=>{
+    await loadSharedMedia();
+    style('styles-v30.css','process-story-styles');
+    await chain(['class30-process-story-model.js','class30-process-story-engine.js']);
+  })().catch(e=>{processPromise=null;root.dataset.processStory='error';console.error('[progressive] process story',e)});
+  const loadProcessStoryStudio=()=>processStudioPromise??=(async()=>{
+    await loadProcessStory();
+    await script('class30-process-story-studio.js','processStoryStudioRuntime');
+  })().catch(e=>{processStudioPromise=null;console.error('[progressive] process story studio',e)});
 
   const loadExperienceShell=()=>window.parent===window?script('class22-experience-shell.js','experienceShellRuntime'):Promise.resolve();
 
@@ -206,7 +420,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadOptionalModules(),loadSEOStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
@@ -214,7 +428,7 @@
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
   window.RestaurantProgressiveRuntime=Object.freeze({
-    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
+    script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadXray,loadXrayStudio,loadTurntable,loadTurntableStudio,loadComposer,loadComposerStudio,loadCellar,loadCellarStudio,loadLoupe,loadLoupeStudio,loadOrder,loadOrderStudio,loadOvenToBox,loadOvenToBoxStudio,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadMenuWall,loadMenuWallStudio,loadMeter,loadMeterStudio,loadRelight,loadRelightStudio,loadReservations,loadReservationsStudio,loadImmersiveVisit,loadImmersiveVisitStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
 
   window.addEventListener('restaurant:motion-change',e=>{if(e?.detail?.progressiveReplay)return;loadMode(e?.detail?.orbital||root.dataset.orbitalMotion||'')});

@@ -1,0 +1,439 @@
+{
+  "mode": "red",
+  "commit": "426d6c4",
+  "passed": 86,
+  "total": 86,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · LÚMINA por defecto: apagado, válido al encenderlo, 4 zonas y 19 mesas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · fechas sin domingo ni lunes (Tue — Sat)",
+      "ok": true,
+      "detail": "2026-12-11,2026-12-12,2026-12-15,2026-12-16,2026-12-17"
+    },
+    {
+      "name": "modelo · hoy sólo las horas que aún no han pasado (30 min de margen)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · estados: libre, ocupada, no cabe (por arriba y por abajo), no en línea",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · una zona sin reserva en línea cierra sus mesas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · revalidar: la mesa sigue si cabe y está libre; si no, motivo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · teclado del plano: la vecina en la dirección de la flecha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · rótulo corto y sillas (redonda en círculo, barra a un lado)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · «Reservar esta mesa» sólo si el proveedor confirma la mesa exacta; servidor sin dirección = no publicado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · ocupación de la demo determinista y con mesas siempre libres / siempre ocupadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · dos franjas se pisan si distan menos que la duración",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OFF · sin diálogo, sin motor, sin estilos y sin descargas de Reservas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OFF · «Reservar» sigue abriendo el formulario de siempre",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OFF · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · «Reservar» de la cabecera abre el diálogo de mesas, no el formulario antiguo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · aviso de disponibilidad SIMULADA visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · el selector de fecha no ofrece días cerrados",
+      "ok": true,
+      "detail": "2026-12-11,2026-12-12,2026-12-15,2026-12-16"
+    },
+    {
+      "name": "escritorio · clic en el plano: plano, lista y ficha señalan la MISMA mesa",
+      "ok": true,
+      "detail": "{\"p\":[\"s1\"],\"l\":[\"s1\"],\"c\":\"s1\"}"
+    },
+    {
+      "name": "escritorio · la ficha enseña la foto desde esa mesa, marcada como demostración",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · la foto carga",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · una mesa ocupada no se elige (la selección no cambia)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · una mesa en la que no cabe el grupo no se elige y dice por qué",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · subir a 3 comensales suelta la mesa para 2 y lo explica",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D · se carga sólo al pedirla y señala la misma mesa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D · clic en una mesa de la vista 3D la elige también en plano, lista y ficha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zona · elegir «Barra del chef» con Terraza 2 elegida la suelta: ni ficha ni 3D enseñan una mesa que no está en la lista",
+      "ok": true,
+      "detail": "{\"sel\":\"\",\"card\":\"\",\"three\":\"\"}"
+    },
+    {
+      "name": "zona · la columna explica por qué y qué hacer",
+      "ok": true,
+      "detail": "Terraza 2 no está en Barra del chef: elige una mesa de esta zona."
+    },
+    {
+      "name": "zona · la cámara 3D encuadra la barra, sin rótulo de mesa, y atenúa las demás zonas",
+      "ok": true,
+      "detail": "{\"fx\":\"795.0\",\"barra\":\"795.0\",\"cap\":\"\",\"dimOut\":true}"
+    },
+    {
+      "name": "zona · elegir Barra 2 en la lista: plano, lista, 3D y ficha la señalan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zona · con «Terraza» filtrada, una mesa de la sala elegida en el plano lleva el filtro a la sala",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zona · una mesa RETENIDA no se suelta al cambiar de zona (solo con su botón)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zona · al soltarla con «Barra del chef» filtrada, la mesa de la sala deja de estar elegida",
+      "ok": true,
+      "detail": "{\"ph\":\"idle\",\"sel\":\"\",\"pick\":\"Mesa 1 · ventanal no está en Barra del chef: elige una mesa de esta zona.\"}"
+    },
+    {
+      "name": "reserva · «Reservar esta mesa» la retiene con cuenta atrás y pide los datos",
+      "ok": true,
+      "detail": "Retenida para ti · 5:00"
+    },
+    {
+      "name": "reserva · la cuenta atrás corre",
+      "ok": true,
+      "detail": "Retenida para ti · 5:00 → Retenida para ti · 4:59"
+    },
+    {
+      "name": "reserva · sin nombre ni email no se envía y lo dice",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reserva · confirmada con referencia; el plano la marca",
+      "ok": true,
+      "detail": "DEMO-08ICJ"
+    },
+    {
+      "name": "reserva · cancelar libera la mesa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reserva · cambiar la hora suelta la retención y vuelve a validar la mesa",
+      "ok": true,
+      "detail": "fase selected · retenciones 0"
+    },
+    {
+      "name": "reserva · la retención usa la duración configurada (2 s)",
+      "ok": true,
+      "detail": "1983 ms"
+    },
+    {
+      "name": "reserva · la retención caduca y ofrece «volver a retener»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reserva · volver a retener funciona",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "solicitud · el reservado ofrece «Solicitar esta mesa», no «Reservar»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "solicitud · queda pendiente con referencia",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "diálogo · Escape cierra, quita el bloqueo de scroll y devuelve el foco a «Reservar»",
+      "ok": true,
+      "detail": "{\"open\":false,\"lock\":false,\"focus\":true}"
+    },
+    {
+      "name": "ficha de plato · su «Reservar» abre las mesas por encima de la ficha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado · Intro en «Reservar» abre y pone el foco en la fecha",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado · las horas se cambian con las flechas",
+      "ok": true,
+      "detail": "19:30 → 20:00"
+    },
+    {
+      "name": "teclado · en el plano, flecha → lleva a la mesa vecina y Intro la elige",
+      "ok": true,
+      "detail": "foco s2 · elegida s2"
+    },
+    {
+      "name": "teclado · en la lista, flecha abajo pasa a la siguiente mesa",
+      "ok": true,
+      "detail": "s3"
+    },
+    {
+      "name": "teclado · el foco no sale del diálogo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "accesibilidad · diálogo modal, plano y lista como listas de opciones con nombre, zona, plazas y estado",
+      "ok": true,
+      "detail": "Mesa 2 · Sala · 1–2 personas · Libre · Mesa seleccionada"
+    },
+    {
+      "name": "teclado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · hoja a pantalla completa, plano deslizable, botones de 44 px, sin desbordar la página",
+      "ok": true,
+      "detail": "{\"w\":390,\"vw\":390,\"h\":664,\"vh\":664,\"scroll\":true,\"doc\":true,\"t\":44}"
+    },
+    {
+      "name": "móvil · un toque en la lista elige la mesa y enseña su foto",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · el plano deslizable se centra solo en la mesa elegida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · la vista 3D también señala la mesa elegida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · la vista 3D se ve centrada (la cámara apunta a la mesa en el centro)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · la cámara 3D salta sin viaje y el diálogo aparece sin animación",
+      "ok": true,
+      "detail": "{\"cls\":true,\"tr\":\"0s\",\"sheet\":\"0s\"}"
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fallo del 3D · se avisa y se queda en el plano",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fallo del 3D · el plano y la lista siguen eligiendo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fallo del 3D · sin errores de JS (salvo la descarga fallida)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "demo · dos pestañas: la segunda no puede retener la mesa que tiene la primera y se le dice",
+      "ok": true,
+      "detail": "idle · Otra persona acaba de retener "
+    },
+    {
+      "name": "demo · dos pestañas sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "servidor · el aviso dice que es el servidor de reservas (no la demo) y respeta su ocupación",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "servidor · dos navegadores a la vez por la misma mesa: UNA retención, la otra recibe «otra persona»",
+      "ok": true,
+      "detail": "A idle · B holding · retenciones 1"
+    },
+    {
+      "name": "servidor · corte de red al confirmar y reintento: UNA sola reserva, la misma referencia",
+      "ok": true,
+      "detail": "No se pudo contactar con el servidor de reservas · OR-0001"
+    },
+    {
+      "name": "servidor · el otro navegador ve la mesa reservada como ocupada",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "servidor · otro restaurante en el mismo servidor no ve esa reserva",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "servidor · reinicio: la retención perdida se dice «caducada» y no se reserva",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "servidor · reinicio: la reserva confirmada sigue ocupando su mesa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "servidor · cancelar por referencia libera la mesa en el servidor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "servidor · sin errores de JS en los tres navegadores",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Reservas» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · titular y nombre de una mesa llegan a la página",
+      "ok": true,
+      "detail": "«Mesas escritas en el Studio»"
+    },
+    {
+      "name": "Studio · arrastrar una mesa en el plano pequeño la mueve en la configuración",
+      "ok": true,
+      "detail": "8 → 15.5"
+    },
+    {
+      "name": "Studio → página · «Ver en Reservas» cierra el Studio y abre el diálogo con esa mesa",
+      "ok": true,
+      "detail": "s2 · free"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo tiene las reservas con el titular y el nombre nuevos",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"title\":\"Mesas escritas en el Studio\",\"name\":\"Mesa 2 · rincón\"}"
+    },
+    {
+      "name": "recarga tras «Guardado» · titular, nombre y posición siguen ahí",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · el preset publica sus reservas: su titular, sus zonas y mesas, sin restos de LÚMINA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · la mesa de primera línea enseña su foto de demostración",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio y MAREA · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · móvil: el diálogo abre con la mesa pedida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

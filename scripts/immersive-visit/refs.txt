@@ -1,0 +1,6 @@
+sala ref 64d0a071-49be-4c64-901f-aa8af1fe272b
+fachada ref d855772b-0e44-4676-9727-d8b5e92cc04e
+marea-barra ref 6c1857c4-458d-4129-8441-978a18d57e2e
+marea-cocina ref 0e5aa05e-b299-4ae9-bc77-5fcf64b60b64
+marea-terraza ref cd6b877d-fa29-4d46-9361-cc546b6d8bdd
+terraza ref 05681d33-6e36-426e-ac91-30d6eff25c1a

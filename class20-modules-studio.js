@@ -3,7 +3,10 @@
   'use strict';
   const L=window.LocationMapsModuleUtils,S=window.SocialReputationModuleUtils,W=window.WhatsAppContactModuleUtils;
   const clone=x=>JSON.parse(JSON.stringify(x));
+  /* Merge, never replace: other engines keep their defaults under `modules` too, and
+     «Reset completo» rebuilds the project from RestaurantDefaults. */
   RestaurantDefaults.modules={
+    ...(RestaurantDefaults.modules||{}),
     location:{...clone(L.DEFAULTS),eyebrow:'',address:{street:'',postalCode:'',city:'',region:'',country:''},phone:'',hours:'',maps:{...clone(L.DEFAULTS.maps),privacyMode:'click-to-load'}},
     social:S.normalize({...clone(S.DEFAULTS),showRating:false,rating:0,reviewCount:0,platforms:Object.keys(S.PLATFORM_META).map(id=>({id,enabled:false,url:''}))}),
     whatsapp:{...clone(W.DEFAULTS),phone:''}
@@ -20,6 +23,13 @@
   };
   const instances=new Map();let panel,built=false,stylePromise;
   const get=path=>window.RestaurantStudioConfig?.get(path);
+  /* With progressive loading this file runs after the project was built from the
+     defaults, so a project that never touched a module has no `modules.<key>` yet.
+     Seed the whole default object before the first edit: writing a nested path
+     (`platforms.0.url`) into nothing would create an object where a list belongs. */
+  const fallback=path=>path.split('.').reduce((o,k)=>o==null?o:o[k],RestaurantDefaults);
+  const read=path=>get(path)??fallback(path);
+  function ensure(key){if(get('modules.'+key)==null)window.RestaurantStudioConfig.set('modules.'+key,clone(RestaurantDefaults.modules[key]))}
   function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
   function styles(){return stylePromise??=new Promise((resolve,reject)=>{const l=el('link');l.rel='stylesheet';l.href='styles-v20-public.css';l.onload=resolve;l.onerror=()=>{stylePromise=null;l.remove();reject(new Error('Module styles unavailable'))};document.head.append(l)})}
   async function apply(){
@@ -56,7 +66,11 @@
     else {input=el(type==='textarea'?'textarea':'input');if(type!=='textarea')input.type=type;if(type==='number')input.step='any';if(type==='textarea')input.rows=2}
     input.dataset.path=`modules.${key}.${path}`;
     if(type==='checkbox')wrap.append(input,document.createTextNode(label));else wrap.append(document.createTextNode(label),input);
-    input.addEventListener('input',()=>{const value=type==='checkbox'?input.checked:type==='number'?(input.value===''?null:Number(input.value)):input.value;window.RestaurantStudioConfig.set(input.dataset.path,value)});
+    input.addEventListener('input',()=>{
+      // Read first: seeding the defaults re-syncs the panel and would reset this control.
+      const value=type==='checkbox'?input.checked:type==='number'?(input.value===''?null:Number(input.value)):input.value;
+      ensure(key);window.RestaurantStudioConfig.set(input.dataset.path,value);
+    });
     return wrap;
   }
   function build(){
@@ -76,9 +90,9 @@
   }
   function sync(){
     if(!built)return;
-    panel.querySelectorAll('[data-path]').forEach(input=>{const v=get(input.dataset.path);if(document.activeElement!==input){if(input.type==='checkbox')input.checked=!!v;else input.value=v??''}});
+    panel.querySelectorAll('[data-path]').forEach(input=>{const v=read(input.dataset.path);if(document.activeElement!==input){if(input.type==='checkbox')input.checked=!!v;else input.value=v??''}});
     for(const key of Object.keys(specs)){
-      const c=get('modules.'+key);panel.querySelector(`[data-module-state="${key}"]`).textContent=c?.enabled?'ON':'OFF';
+      const c=read('modules.'+key);panel.querySelector(`[data-module-state="${key}"]`).textContent=c?.enabled?'ON':'OFF';
       let message=key==='location'?'Click-to-load: no se crea iframe ni se contacta con Google antes de pulsar el botón.':key==='social'?'Introduce sólo perfiles reales y datos de reputación verificables.':'8–15 dígitos. Un teléfono inválido no genera destino externo.';
       if(key==='location'&&c?.maps.mode!=='address'){const url=c.maps.mode==='embed'?c.maps.embedUrl:c.maps.googleMapsUrl;if(!L.isAllowedGoogleMapUrl(url,{embedOnly:c.maps.mode==='embed'}))message='URL no permitida. Se mantiene dirección + CTA seguros como alternativa.'}
       if(key==='social'&&c?.platforms.some(p=>p.enabled&&!S.isAllowedPlatformUrl(p.id,p.url)))message='Hay perfiles activos con URL inválida: no se publicarán esos enlaces.';
@@ -88,7 +102,14 @@
   }
   const button=el('button','','Módulos');button.type='button';button.dataset.panel='modules';
   document.querySelector('.studio-nav [data-panel="project"]').before(button);
-  button.addEventListener('click',build);
+  /* This tab is added after app-v4 bound the Studio nav (progressive loading), so it
+     must show its own panel the same way app-v4's showPanel does. */
+  button.addEventListener('click',()=>{
+    build();
+    document.querySelectorAll('.studio-nav button').forEach(b=>b.classList.toggle('active',b===button));
+    document.querySelectorAll('.studio-panel').forEach(p=>p.hidden=p!==panel);
+    const scroll=document.querySelector('#studio-scroll');if(scroll)scroll.scrollTop=0;
+  });
   document.addEventListener('restaurant:config-applied',()=>{apply().catch(console.error);sync()});
   window.RestaurantModulesStudio={open(key){build();button.click();if(key){const card=panel.querySelector(`[data-module-card="${key}"]`);if(card){card.open=true;card.scrollIntoView({block:'start'});card.querySelector('input')?.focus()}}},apply};
 })();

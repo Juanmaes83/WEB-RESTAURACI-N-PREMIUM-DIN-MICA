@@ -1,0 +1,274 @@
+{
+  "mode": "recursos locales",
+  "commit": "6bb8636",
+  "passed": 53,
+  "total": 53,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · sólo platos con foto y nombre (propios o de la carta); un plato apagado de la carta no presta nada; precio propio o de la carta",
+      "ok": true,
+      "detail": "a:Uno:€10 plato-4:Suelto:€5"
+    },
+    {
+      "name": "modelo · sin lista propia, el muro es la carta entera con su foto",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · rejilla acotada (1–6 × 2–12), colores saneados y textos por defecto",
+      "ok": true,
+      "detail": "{\"rows\":6,\"cols\":2}"
+    },
+    {
+      "name": "modelo · el orden inicial no pone el mismo plato junto a sí mismo (fila, columna ni en las costuras) con 3 a 24 platos y cualquier rejilla",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · rotar una fila o una columna (positivo: derecha / abajo; da la vuelta)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · envoltura: la figura que sale por un borde tiene su copia en el otro",
+      "ok": true,
+      "detail": "{\"p\":-0.3000000000000007,\"clone\":7.699999999999999} {\"p\":7.4,\"clone\":-0.5999999999999996} {\"p\":3.1999999999999993,\"clone\":null}"
+    },
+    {
+      "name": "modelo · muelles: llegan y se paran; el de sujetar es más rápido que el de asentar",
+      "ok": true,
+      "detail": "asentar 62 fotogramas · sujetar 42"
+    },
+    {
+      "name": "modelo · lanzamiento: siempre una celda entera; la velocidad se limita",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · velocidad de los últimos 100 ms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · el gesto empieza a más de 6 px y manda el eje dominante; la etiqueta se gira en la última columna",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagado · sin sección, sin motor, sin estilos y sin descargar nada del muro",
+      "ok": true,
+      "detail": "{\"sec\":false,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "apagado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "segundas vistas · lejos de la pantalla NO se descargan",
+      "ok": true,
+      "detail": "a 5182 px · 0 peticiones"
+    },
+    {
+      "name": "montaje · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "muro · filas, columnas y orden de la configuración (sin vecinos repetidos)",
+      "ok": true,
+      "detail": "3×8 · gamba-roja,atun-rojo,alcachofa,lubina,presa,miel,gamba-roja,atun-rojo"
+    },
+    {
+      "name": "textos y fotos · titular, antetítulo y una figura por hueco con la vista frontal de su plato (decodificada)",
+      "ok": true,
+      "detail": "«Toda la carta, a la vista» · 24 figuras · 24 decodificadas"
+    },
+    {
+      "name": "encuadre · escritorio: el muro ocupa el ancho, celdas cuadradas, cabe entero en la pantalla y la página no desborda",
+      "ok": true,
+      "detail": "celda 180.0×180.0 · muro 315–855 de 900 · ancho 1440/1440"
+    },
+    {
+      "name": "segundas vistas · al acercarse el muro se piden todas (una vez por plato)",
+      "ok": true,
+      "detail": "6 vistas · 6 peticiones"
+    },
+    {
+      "name": "ratón real · al pasar: cambia a la segunda vista y la etiqueta dice nombre y precio de ESE plato, a su derecha",
+      "ok": true,
+      "detail": "presa · «Presa ibérica» €36 · right · vistas 0/1"
+    },
+    {
+      "name": "ratón real · en la última columna la etiqueta va a la izquierda y no se sale de la pantalla",
+      "ok": true,
+      "detail": "columna 7 · left · etiqueta 1054–1263"
+    },
+    {
+      "name": "arrastre · mientras se sujeta: la fila se mueve sin etiqueta ni segunda vista y da la vuelta sin huecos (lo que sale por la derecha entra por la izquierda)",
+      "ok": true,
+      "detail": "desplazada 0.93 celdas · de -12 a 1608 px de 1440 · saltos 180 px · copia true"
+    },
+    {
+      "name": "arrastre · fila: al soltar despacio aterriza dos celdas más allá; las demás filas no cambian",
+      "ok": true,
+      "detail": "alcachofa,lubina,presa,miel,gamba-roja,atun-rojo,alcachofa,lubina → alcachofa,lubina,alcachofa,lubina,presa,miel,gamba-roja,atun-rojo"
+    },
+    {
+      "name": "arrastre · columna: hacia arriba una celda",
+      "ok": true,
+      "detail": "miel,miel,lubina → miel,lubina,miel"
+    },
+    {
+      "name": "lanzamiento · un gesto rápido de menos de una celda viaja varias y aterriza en una celda entera",
+      "ok": true,
+      "detail": "velocidad -5.4 celdas/s → -2 celdas"
+    },
+    {
+      "name": "otro eje · coger una columna mientras una fila se asienta deja la fila en su celda y luego mueve la columna",
+      "ok": true,
+      "detail": "fila 2 → 4 · columna 6 → +1"
+    },
+    {
+      "name": "clic · sin arrastrar abre la ficha compartida de ESE plato (y no mueve nada)",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-05\",\"moving\":false}"
+    },
+    {
+      "name": "arrastre · soltar después de arrastrar NO abre la ficha",
+      "ok": true,
+      "detail": "closed"
+    },
+    {
+      "name": "teclado · → mueve la fila y ↓ la columna de la figura enfocada; el foco va con el plato",
+      "ok": true,
+      "detail": "{\"id\":\"miel\",\"r\":\"0\",\"c\":\"4\"} → {\"id\":\"miel\",\"r\":\"1\",\"c\":\"4\"}"
+    },
+    {
+      "name": "teclado · Intro abre la ficha de ese plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-06\"}"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · encuadre: unas tres figuras por fila, el muro entero a la vista, sin desbordar la página; aviso táctil y sin etiqueta",
+      "ok": true,
+      "detail": "3.15 por fila · celda 124 px · muro 330–701 · ancho 390/390"
+    },
+    {
+      "name": "móvil · deslizar una fila la mueve (da la vuelta) y la página no se desplaza",
+      "ok": true,
+      "detail": "alcachofa,lubina,presa,miel → presa,miel,gamba-roja,atun-rojo · scroll 6043→6043"
+    },
+    {
+      "name": "móvil · deslizar en vertical sobre el muro desplaza la página y no mueve ninguna columna",
+      "ok": true,
+      "detail": "scroll 6043→6228"
+    },
+    {
+      "name": "móvil · un toque abre la ficha de ESE plato, sin etiqueta",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-02\",\"hover\":null}"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · la línea salta a su celda sin animar y la foto cambia sin transición",
+      "ok": true,
+      "detail": "{\"moving\":false,\"d\":\"1e-06s\"}"
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último titular y un solo muro",
+      "ok": true,
+      "detail": "1 · «Titular 11» · 24"
+    },
+    {
+      "name": "apagar lo retira todo",
+      "ok": true,
+      "detail": "{\"n\":0,\"flag\":\"off\"}"
+    },
+    {
+      "name": "ráfaga/apagar · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Muro» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · titular, nombre de un plato, filas y «precio en la etiqueta» llegan a la página",
+      "ok": true,
+      "detail": "«Titular escrito en el Studio» · «Plato renombrado en el Studio» · 2 filas · precio false"
+    },
+    {
+      "name": "Studio · segunda vista subida a la Media Library del proyecto y servida al muro",
+      "ok": true,
+      "detail": "project/menu-wall/lumina/gamba-roja-hover-mxhzhsqm · blob:http://127.0.0.…"
+    },
+    {
+      "name": "Studio → página · «Ver en el muro» cierra el Studio y señala ese plato (foco y etiqueta)",
+      "ok": true,
+      "detail": "alcachofa · foco alcachofa"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo enseña el muro con el titular, el nombre y las filas nuevas",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"title\":\"Titular escrito en el Studio\",\"rows\":2,\"name\":\"Plato renombrado en el Studio\"}"
+    },
+    {
+      "name": "recarga tras «Guardado» · titular, nombre, filas, precio oculto y segunda vista subida siguen ahí",
+      "ok": true,
+      "detail": "«Titular escrito en el Studio» · 2 filas · blob:http://…"
+    },
+    {
+      "name": "MAREA · sus seis platos, su orden, sus textos, su fondo de arena y sus segundas vistas",
+      "ok": true,
+      "detail": "Almejas a la marinera / Pulpo a la brasa / Calamar a la romana / Pescado de lonja a la plancha / Croquetas de la casa / Tartar de atún · «La carta, de un vistazo» · #e6dac6"
+    },
+    {
+      "name": "MAREA · precios de la carta en la etiqueta y nada de LÚMINA",
+      "ok": true,
+      "detail": "€22 €26 €19 €29 €12 €24"
+    },
+    {
+      "name": "MAREA · al pasar: la vista a tres cuartos y la etiqueta con su nombre y precio",
+      "ok": true,
+      "detail": "Tartar de atún €24"
+    },
+    {
+      "name": "MAREA · el clic abre la ficha de ese plato de MAREA",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"m-06\"}"
+    },
+    {
+      "name": "MAREA · la ficha abierta desde el muro trae su historia, elaboración y nota (no secciones vacías)",
+      "ok": true,
+      "detail": "Atún rojo de almadraba tratado con el menor número de gestos"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su titular, su plato renombrado, sus filas y su segunda vista subida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

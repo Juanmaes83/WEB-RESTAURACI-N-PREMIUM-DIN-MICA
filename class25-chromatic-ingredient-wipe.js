@@ -515,10 +515,14 @@
       sel.value=MODE;window.RestaurantMotionStudio?.publish?.();await activate();
       setTimeout(()=>section?.scrollIntoView({behavior:'auto',block:'start'}),80);return;
     }
+    /* A saved choice is applied only if nobody chose another engine while this runtime
+       waited for storage: the select changing meanwhile means the save is stale (e.g. the
+       Studio Preview moved on to another engine), and restoring it would mount the old one. */
+    const chosen=$('#motion-orbital-style')?.value;
     try{
       const saved=await window.RestaurantStore?.loadProject?.();
       const sel=$('#motion-orbital-style');
-      if(saved?.config?.motion?.orbitalStyle!==MODE||!sel||sel.value===MODE)return;
+      if(saved?.config?.motion?.orbitalStyle!==MODE||!sel||sel.value===MODE||sel.value!==chosen)return;
       sel.value=MODE;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));
       window.RestaurantMotionStudio?.publish?.();
     }catch{}
