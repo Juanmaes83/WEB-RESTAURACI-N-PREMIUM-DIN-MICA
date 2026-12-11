@@ -181,10 +181,21 @@
     runtime.scrollTraveler=clone(project.motion.scrollTraveler);
     /* Compatibility projection only: existing Class 04/SEO code reads
        config.*, while the persisted source remains canonical v5. */
+    /* Lo que v5 guarda fuera de content/menu/modules y la app lee como config.*: el Scroll Traveler
+       (motion), los motores de experiencia (experiences) y las extensiones (orbital, capabilities,
+       locale…). Sin esto se guardaban bien pero se perdían al recargar (la app sólo lee config). */
+    const filled=v=>!!v&&typeof v==='object'&&Object.keys(v).length>0;
+    const restored={};
+    Object.entries(object(project.extensions)).forEach(([key,value])=>{if(key!=='config')restored[key]=clone(value)});
+    ['circularDishRotator','dishStage','cinematicProductRail','kineticProductSelector','pizzaSliceOrbit'].forEach(key=>{
+      if(filled(project.experiences?.[key]))restored[key]=clone(project.experiences[key]);
+    });
+    if(filled(project.motion?.scrollTraveler))restored.scrollTraveler=clone(project.motion.scrollTraveler);
     runtime.config={
       /* Preserve legacy runtime-only fields until their canonical namespace has
          a dedicated adapter; this object is never persisted as a second store. */
       ...clone(legacyConfig),
+      ...restored,
       brand:clone(project.brand),
       header:clone(project.content.header),
       hero:clone(project.content.hero),
