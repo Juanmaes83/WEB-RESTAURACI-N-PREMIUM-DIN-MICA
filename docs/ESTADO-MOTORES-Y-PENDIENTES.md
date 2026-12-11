@@ -31,7 +31,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #64 | Class 27 · Emplatado por etapas | 212045 BAAN | 60/60 | Borrador, listo para revisión |
 | #65 | Class 28 · Carta sincronizada | 211941 catálogo de prendas | 72/72 | Borrador |
 | #66 | Class 29 · Cambio de superficie | 212226 selector de sabores | 53/53 | Borrador |
-| #67 | Class 30 · Relato de proceso | 204927 Maison Crumb | 49/49 | Borrador |
+| #67 | Class 30 · Relato de proceso | 204927 Maison Crumb | 63/63 | Borrador |
 | #68 | Arreglo: la pestaña «Módulos» del Studio no abría su panel; importar leía mal la exportación v5 | (aviso del usuario) | class20 43 PASS | Borrador |
 | #69 | Class 31 · Cinta (carta que desfila en una cinta vista desde arriba) | 234135 SHIO | 46/46 | Borrador |
 | #71 | Class 32 · Pedido (extras con precio en la ficha, bolsa con total, salida prueba/WhatsApp/enlace) | 095915 saris + Aero Drift + street-drop | 50/50 | Borrador |
@@ -519,6 +519,14 @@ En la rama de revisión, tras unir el Muro (`f1c52a9`; las regresiones, en `77f2
 
 El contador «sin fixture 0» dice que ninguna foto pedida a cloudfront se quedó sin su copia local: si una prueba pidiera una foto nueva, el modo local lo enseña ahí.
 
+**Aviso de instalación (11/12/2026).** La carpeta principal del repositorio no tiene `package.json`, así que `npm install --no-save <paquete>` borra los paquetes que no nombra: un `npm install --no-save gsap@3.13.0` suelto se llevó `playwright` y `playwright-core`. Instalar siempre los dos juntos, con la versión de la CI y sin descargar navegadores:
+
+```bash
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save playwright@1.55.0 gsap@3.13.0
+```
+
+Chromium 1187 (el de Playwright 1.55.0) ya está en la caché. Desde ese día las pruebas locales usan Playwright 1.55.0, como la CI, en lugar de 1.63.0.
+
 ---
 
 ## 8. Encargo a Claude Code · Del obrador a la caja
@@ -639,33 +647,38 @@ Todo está subido; nada queda sólo en local. Reglas de siempre: borradores, sin
 - **Rama de revisión `review/motores-27-30` (e1b1dfb, subida)**:
   - fusiona reservas, visita (f1a0702) y #84; el conflicto de `class8-depth-carousel.js` se resolvió combinando la guarda de 813408c (configuración en vivo) con la de #84 (elección del selector);
   - regresiones en serie, todas en verde: race ×2, studio-real-preview ×2, motion-pilot, class8 115/115, class24 24/24, class41 85/85, class43 54/54, class42 50/50 y project-model.
-  - **Pendiente**: comprobar que Vercel muestra el SHA e1b1dfb y la ruta del alias.
+  - Vercel mostraba e1b1dfb en el alias (comprobado el 11/12); después avanzó a d9a2304.
 - **seo-foundation (fallo en casi todas las ramas)**:
   - Causa: en `main`, `importConfig` (app-v4.js) no reconoce la exportación v5 (`{format, project}`). Mezcla el sobre con los valores por defecto y la importación pierde la marca y el SEO propio, siempre y también en Chromium.
   - La prueba pasaba porque su espera se cumplía antes de leer el archivo; en WebKit fallaba a veces. Diagnóstico en la rama `diag/seo-foundation-import` (c4ed7ae): WebKit falló 3 de 6.
   - Arreglo: ya existe en **#68 (`fix/pestana-modulos`)**. Le he añadido la prueba endurecida (cc1fbe3), que espera el aviso de importación y comprueba el modo `custom` y la marca: pasa con #68 y falla siempre sobre `main`.
   - Las ramas basadas en `main` (#82, #83, #85…) seguirán en rojo en seo-foundation hasta que #68 entre en su base. No es culpa de su código.
 - **#82 studio-preview rojo en CI**: es el intermitente de Half Orbit (`studio-real-preview-e2e.mjs:76`), que corrige #84; la rama de reservas no lo incluye.
-- **Relato de proceso (#67, `feature/relato-proceso` aed4571)**:
+- **Relato de proceso (#67, `feature/relato-proceso` 6fe563a, subido)**:
+  - capas recortadas en local sin coste (`scripts/process-story/cutout-sources.py` → `assets/process-story/layers/tomato-slices.png` y `onion-rings.png`; procedencia en `sources/PROVENANCE.json`);
+  - etapa 01 con rodajas y aros sueltos; etapa 04 apilada pan con salsa → carne → queso → tomate → cebolla → lechuga, sin tapa, como en la 05; `anchors.json` regenerado con la caja de contenido de cada foto, copiada a `modules.processStory` en `class4-config.js` (`image.content`);
+  - motor: área segura medida en el DOM (sin la columna de texto, el raíl ni las barras fijas), vista por etapa que cede sólo donde el contenido no cabe (LÚMINA: la 01 ×0,73 en escritorio; en móvil también la 04 ×0,90), cámara continua entre etapas, contador «01 / 05» junto al texto, raíl con fondo propio y por encima de `.mobile-actions` en móvil;
+  - prueba class30 **63/63 con red y 63/63 con recursos locales** (antes 49/49); límites: reflejos rosados dentro de algunos aros de cebolla y las fotos subidas no traen caja de contenido;
+  - CI en 6fe563a: class30 63/63 en los dos jobs; rojos ajenos al corte (regresión `studio-real-preview:75` → #84; `seo-foundation` → #68; class5/class6 por ubuntu-26.04 → #79).
+- **Rama de revisión `review/motores-27-30` → d9a2304 (subida)**: fusiona `feature/relato-proceso` (faaf0db, limpia) y `fix/pestana-modulos` con cc1fbe3 (d9a2304; sólo cambia `tests/seo-geo-studio-e2e.mjs`); 15 módulos antes y después.
+  - Vercel: el alias mostraba e1b1dfb (comprobado) y ahora sirve **d9a2304** (`dpl_3voN7YGUgEyYdjwQbFH2PEmvsJX4`, READY); `assets/process-story/anchors.json` responde 200 con las cajas nuevas.
+  - Regresiones en serie (Playwright 1.55.0): race ×2, studio-real-preview ×2, class8, class24 24/24, class43 54/54, class42 50/50, class30 63/63 ×2, project-model y seo-geo-studio (Chromium y WebKit) en verde.
+  - **motion-pilot**: intermitente (1 de 3), también en e1b1dfb; ver «Pendiente».
+  - **class41**: falla siempre en local en «la retención caduca», también en e1b1dfb. Es una carrera de la prueba, no de la app: pulsa «Reservar» antes de que el motor aplique `holdSeconds=2`, y la retención sale de 300 s. Con 600 ms de espera da 85/85; en CI pasa.
+- **Cuerpos de PR actualizados** (#82, #84, #85, #68, #67) con lo anterior y con el pie de Claude Code.
+- **Incidente de entorno**: un `npm install --no-save gsap` suelto en la carpeta principal borró Playwright; restaurado con 1.55.0 (ver aviso en 7.1).
+- **Relato de proceso, petición previa (#67, `feature/relato-proceso` aed4571)**:
   - el usuario pide el tomate en rodajas redondas de hamburguesa, como la cebolla, en lugar de la cuña, y que la cebolla salga también en las fases intermedias (en la 04 no aparece);
   - generadas y subidas dos capas DEMO con `nano_banana_2_1`, 2 créditos cada una, en `assets/process-story/sources/` con su PROVENANCE.json.
 
 ### Pendiente inmediato, por orden
-1. **Relato de proceso (#67)**:
-   - (a) quitar el fondo blanco a `sources/tomato-slices-nb21.png` y `sources/onion-rings-nb21.png` (Higgsfield `remove_background` o recorte local), guardarlas como capas;
-   - (b) en `scripts/process-story/build-assets.py`: etapa 01, sustituir `tomato` (cuña) por las rodajas; usar los aros solos en lugar de `onion-tomato`, o mantener ese montón si se ve bien; etapa 04, apilar carne → queso → rodaja de tomate → aros de cebolla → lechuga, en el orden de la 05; no tocar `assets/anatomy` (lo usa otro motor);
-   - (c) regenerar `anchors.json` y actualizarlo en `class4-config.js` y en el preset MAREA si cambia;
-   - (d) UI/UX del motor, a partir de la captura del usuario:
-     - en la etapa 1 el registro amplía la foto ×1,35 (`anchor.size` 0,175) y deja pan, tomate y queso fuera de cuadro; propuesta: un área segura (excluyendo la columna de texto y el raíl) y, cuando el contenido de la etapa no cabe, que el registro ceda y encuadre el contenido, con un movimiento de cámara entre etapas;
-     - el raíl 01–05 se superpone a las fotos;
-     - el «01» grande queda aislado abajo a la izquierda; llevarlo junto al texto (01 / 05);
-   - (e) actualizar `tests/class30-process-story-e2e.mjs`, que exige registro < 1 px en reposo (adaptarlo donde el registro ceda), probar en los dos modos, escritorio y móvil, y fusionar en review.
-2. Fusionar en review el `cc1fbe3` de #68 y comprobar Vercel.
-3. Actualizar los cuerpos de las PR #82, #84, #85, #68 y #67 con lo anterior (pie de Claude Code).
-4. Siguientes cortes previstos:
+1. **Confirmar con el usuario el orden de los siguientes cortes** (pregunta abierta el 11/12):
    - M · Visita inmersiva perceptible (capas por escena, dolly y portal más marcados);
-   - N · medios MAREA propios (fotos de LÚMINA reutilizadas, corte aparte con Nano Banana 2.x);
-   - O · profundidad en Chef, Atmósfera y Origen, cocina, día/noche y un vídeo por zona: **preguntar presupuesto y modelo de vídeo antes de generar**.
+   - N · medios MAREA propios con Nano Banana 2.x y el desajuste de ids de `MAREA-SYNCED-CATALOG`;
+   - O · profundidad en Chef, Atmósfera y Origen, cocina, día/noche y un vídeo corto por zona: **estimar coste y preguntar presupuesto y modelo de vídeo antes de generar**;
+   - variantes 5.1–5.6 de la sección 5.
+2. **Endurecer `tests/class41-reservations-e2e.mjs` (#82), pendiente de confirmar**: tras fijar `demo.holdSeconds=2`, esperar a que el motor lo aplique antes de pulsar «Reservar esta mesa» (ver «Hecho», regresiones del 11/12).
+3. **Intermitente de `tests/restaurant-motion-pilot-e2e.mjs`**: lee `scrollWidth` en móvil mientras hay animaciones en marcha (400 frente a 390; a los 6 s vale 390). Pasa 1 de 3 en local, también en e1b1dfb. Propuesta: esperar a que termine la transición antes de medir.
 
 ### Árboles de trabajo de la sesión (efímeros)
 Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origin/<rama>` y enlazar `node_modules`.
