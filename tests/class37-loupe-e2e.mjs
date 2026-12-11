@@ -273,6 +273,8 @@ async function magnification(page){
   const page=await ctx.newPage(),hd=[];
   const mc=JSON.parse(fs.readFileSync(PRESET,'utf8')).config.modules.loupe;
   const hires=String(mc.items[0].hires?.src||mc.items[0].hires||'');
+  /* se cuentan fotos en alta distintas: con rutas activas (modo recursos locales) Chromium desactiva la
+     caché HTTP y el segundo uso de la misma foto vuelve a salir a la red; con caché sale de ella */
   page.on('request',r=>{if(hires&&r.url().endsWith(hires))hd.push(r.url())});
   const errors=await boot(page,{enable:false});
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
@@ -289,7 +291,7 @@ async function magnification(page){
   const nw=await page.evaluate(async u=>{const i=new Image();i.src=u;await i.decode();return i.naturalWidth},s.photo);
   const base=M.zoomFor(mc.lens.zoom,nw,s.zoom.shown.w);
   check('alta · al acercarse se descarga y la lente la usa: más aumento real que con la foto normal',
-    s.hires.endsWith(hires)&&s.glass===s.hires&&hd.length===1&&near(s.zoom.effective,want.effective,1e-6)&&(base.limited?s.zoom.effective>base.effective:s.zoom.effective===base.effective),
+    s.hires.endsWith(hires)&&s.glass===s.hires&&new Set(hd).size===1&&near(s.zoom.effective,want.effective,1e-6)&&(base.limited?s.zoom.effective>base.effective:s.zoom.effective===base.effective),
     `normal ${nw} px → ×${base.effective.toFixed(2)} · alta ${s.zoom.natural.w} px → ×${s.zoom.effective.toFixed(2)} (a ${Math.round(s.zoom.shown.w)} px)`);
   const mg=await magnification(page);
   check('alta · el cristal enseña la foto en alta aumentada (píxeles)',mg.zoomed<14&&mg.zoomed<mg.plain*.6,`${mg.zoomed.toFixed(1)} frente a ${mg.plain.toFixed(1)}`);
@@ -467,6 +469,8 @@ async function magnification(page){
   await zf.fill('4');
   await page.waitForFunction(()=>window.RestaurantLoupe.state().zoom.want===4,null,{timeout:5000}).catch(()=>{});
   await page.waitForFunction(()=>document.querySelector('#studio [data-lps-res="0"]')?.dataset.lpsLimited==='1',null,{timeout:8000}).catch(()=>{});
+  /* el cambio de aumento repinta el plato y la foto en alta vuelve a cargarse un momento después */
+  await page.waitForFunction(()=>!!window.RestaurantLoupe.state().hires,null,{timeout:15000}).catch(()=>{});
   s=await st(page);
   const lim=await page.evaluate(()=>document.querySelector('#studio [data-lps-res="0"]')?.dataset.lpsLimited);
   check('Studio · pedir ×4: la lente da lo que permite la foto y el panel lo avisa',s.zoom.want===4&&s.zoom.limited&&near(s.zoom.effective,s.zoom.natural.w/s.zoom.shown.w,1e-6)&&lim==='1',
