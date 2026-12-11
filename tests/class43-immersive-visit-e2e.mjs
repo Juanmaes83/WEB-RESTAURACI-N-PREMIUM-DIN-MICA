@@ -181,6 +181,11 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   await page.locator('#immersive-visit .ivs-explore').click();
   await page.waitForFunction(()=>window.RestaurantImmersiveVisit.state().open&&window.RestaurantImmersiveVisit.state().layers.length,null,{timeout:10000});
   await sleep(300);
+  /* lo que se ve por las aberturas se pide en cadena (la sala desde la fachada y, ya pintada la sala,
+     la terraza que se ve desde ella): se espera a que llegue en lugar de suponer 300 ms (en la CI de
+     la integración, #92, la terraza aún no se había pedido); el límite sigue siendo «nada más» */
+  {const need=M.throughMedia(S,T[0]).map(m=>file(m.src)),t0=Date.now();
+   while(Date.now()-t0<10000&&!need.every(f=>visitFiles(requests).includes(f)))await sleep(100)}
   s=await st(page);
   const inside=visitFiles(requests);
   const wantNext=M.mediaFor(T[1]).map(m=>file(m.src));
