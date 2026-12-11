@@ -17,18 +17,28 @@
 */
 import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {execSync} from 'node:child_process';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
 
-const ROOT=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const argUrl=(()=>{const i=process.argv.indexOf('--url');return i>0?process.argv[i+1]:''})();
 const LOCAL=globalThis.__RESTAURANT_LOCAL_RESOURCES||null;
 const MODE=LOCAL?'recursos locales':'red';
 const manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/fixtures/remote-media/manifest.json'),'utf8'));
 const dims=new Map(manifest.files.map(f=>[f.original,[f.width,f.height]]));
 const PRESET=path.join(ROOT,'presets/MAREA-CLASS06.json');
-const mareaUrls=[...new Set(fs.readFileSync(PRESET,'utf8').match(/https:\/\/d8j0ntlcm91z4\.cloudfront\.net\/[^"]+/g)||[])];
+/* Las fotos de los platos de MAREA, tal como las declara el preset. Desde el corte N son propias
+   (assets/marea/platos/*.webp); antes eran remotas. Se aceptan las dos formas: una remota se compara
+   con el manifiesto de originales y una propia con la cabecera de su archivo WebP. */
+const mareaDishes=(JSON.stringify(JSON.parse(fs.readFileSync(PRESET,'utf8'))).match(/"image":"[^"]+"/g)||[]).map(x=>x.slice(9,-1));
+const mareaUrls=[...new Set(mareaDishes.filter(u=>/^https:\/\/d8j0ntlcm91z4\.cloudfront\.net\//.test(u)||/^assets\/marea\/platos\//.test(u)))];
+function webpDims(file){const b=fs.readFileSync(file);if(b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WEBP')return null;const t=b.toString('ascii',12,16);
+  if(t==='VP8X')return [1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)];
+  if(t==='VP8L'){const v=b.readUInt32LE(21);return [1+(v&0x3FFF),1+((v>>14)&0x3FFF)]}
+  if(t==='VP8 ')return [b.readUInt16LE(26)&0x3FFF,b.readUInt16LE(28)&0x3FFF];return null}
+for(const u of mareaUrls)if(!/^https:/.test(u)){const d=webpDims(path.join(ROOT,u));if(d)dims.set(path.basename(u),d)}
 let commit='?';try{commit=execSync('git rev-parse --short HEAD',{cwd:ROOT}).toString().trim()}catch{}
 
 const results=[];
