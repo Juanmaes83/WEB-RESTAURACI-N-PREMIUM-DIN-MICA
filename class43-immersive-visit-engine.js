@@ -215,9 +215,10 @@
     Object.assign(wall.style,{maskImage:`url("${mask}")`,webkitMaskImage:`url("${mask}")`,maskSize:'cover',webkitMaskSize:'cover',
       maskRepeat:'no-repeat',webkitMaskRepeat:'no-repeat',maskPosition:pos,webkitMaskPosition:pos});
     wall.classList.add('is-holed');wall.dataset.mask=x.openingMask?'image':'shapes';
-    for(const o of ops){
+    /* una vista por encuadre: los huecos con `view` propio tienen la suya (recortada a ese hueco) */
+    for(const [o,v,vi] of ops.flatMap(o=>M().viewsOf(o).map((v,vi)=>[o,v,vi]))){
       const t=tour().find(y=>y.id===o.to);if(!t)continue;
-      const box=el('div','ivs-through');box.dataset.to=o.to;box.setAttribute('aria-hidden','true');
+      const box=el('div','ivs-through');box.dataset.to=o.to;box.dataset.view=String(vi);box.dataset.holes=v.holes.join(',');box.setAttribute('aria-hidden','true');
       const tl=t.layered&&!failed.has(t.id)?t.layers:[{role:'foto',media:t.photo,depth:.35}];
       const tpos=posOf(t.focus);
       const timgs=await Promise.all(tl.map(async l=>{
@@ -228,7 +229,7 @@
       /* decodificadas ANTES de entrar en el DOM: si no, la vista a través puede quedar sin
          pintar en reposo (huecos oscuros) hasta la siguiente invalidación */
       await Promise.all(timgs.map(i=>i.src&&i.decode?i.decode().catch(()=>{}):null));
-      box.append(...timgs);box._o=o;box._t=t;
+      box.append(...timgs);box._o=o;box._v=v;box._t=t;
       if(depth<1)await addOpenings(box,t,timgs,depth+1);   // la zona de destino deja ver la suya
       host.insertBefore(box,host.firstChild);               // detrás de todas las capas
     }
@@ -238,11 +239,20 @@
   function placeOpenings(host,wall,rest,d,geo,still){
     const W=refs.stage.clientWidth||1280,H=refs.stage.clientHeight||720,cX=W/2,cY=H/2;
     $$(':scope > .ivs-through',host).forEach(b=>{
-      const o=b._o,t=b._t,P=M().throughPlan(o,geo);if(!P)return;
+      const o=b._o,v=b._v,t=b._t,P=M().throughPlan(M().viewOpening(o,v),geo);if(!P)return;
       const m=still?{x:0,y:0,scale:1}:M().throughMotion(wall,rest);
       const X=(P.x*W-cX)*m.scale+cX+m.x,Y=(P.y*H-cY)*m.scale+cY+m.y,sc=P.scale*m.scale;
       const tf=`translate3d(${X.toFixed(2)}px,${Y.toFixed(2)}px,0) scale(${sc.toFixed(5)})`;
       if(b.style.transform!==tf)b.style.transform=tf;
+      /* recortada a sus huecos (con margen), donde los pinta la PARED, para no asomar por los
+         huecos de otra vista; en coordenadas de la caja (que se mueve distinto que la pared) */
+      if(v?.clip&&!crossing){
+        const w=wall||{x:0,y:0,scale:1},mg=.012,bx=P.box;
+        const fx=u=>((u*W-cX)*w.scale+cX+w.x-X)/sc,fy=u=>((u*H-cY)*w.scale+cY+w.y-Y)/sc;
+        const l=fx(bx.x-bx.w/2-mg),r=fx(bx.x+bx.w/2+mg),tp=fy(bx.y-bx.h/2-mg),bt=fy(bx.y+bx.h/2+mg);
+        const c=`inset(${tp.toFixed(1)}px ${(W-r).toFixed(1)}px ${(H-bt).toFixed(1)}px ${l.toFixed(1)}px)`;
+        if(b.style.clipPath!==c)b.style.clipPath=c;
+      }
       /* las capas de destino, en el reposo con que las pintará su escena al llegar */
       const tk=M().intensityOf(s,t),dof=s.depthOfField&&t.layered&&!still;
       let tw=null,twm=null;
@@ -415,9 +425,11 @@
       on.classList.remove('is-on');on.setAttribute('aria-hidden','true');off.classList.add('is-on');off.removeAttribute('aria-hidden');
       busy=false;refs.sec.classList.remove('is-moving');
     }else{
-      const box=live&&$(`:scope > .ivs-through[data-to="${live.to}"]`,on);
+      const hi=Number.isInteger(hole)?hole:live?.cross;
+      /* la vista por la que se cruza: la del encuadre de ese hueco */
+      const box=live&&($$(`:scope > .ivs-through[data-to="${live.to}"]`,on).find(b=>b._v?.holes.includes(hi))||$(`:scope > .ivs-through[data-to="${live.to}"]`,on));
       if(box){
-        await crossOpening(on,off,prevScene,live,box,Number.isInteger(hole)?hole:live.cross);
+        await crossOpening(on,off,prevScene,live,box,hi);
         busy=false;refs.sec.classList.remove('is-moving');
         on.replaceChildren();preloadNext();paintHoles();tick();
         say(`${scene().name}. ${index+1} ${s.labels.of} ${tour().length}`);
@@ -501,10 +513,17 @@
     const fromT=box.style.transform||'none',toT=`translate3d(${(ox*(1-1/S)).toFixed(2)}px,${(oy*(1-1/S)).toFixed(2)}px,0) scale(${(1/S).toFixed(5)})`;
     refs.veil.style.setProperty('--ivs-px',`${cx*100}%`);refs.veil.style.setProperty('--ivs-py',`${cy*100}%`);
     refs.veil.style.setProperty('--ivs-pw',`${f.w*100}%`);refs.veil.style.setProperty('--ivs-ph',`${f.h*100}%`);
-    const walls=[...$$(':scope > .ivs-layer',on),...$$(':scope > .ivs-through',on).filter(b=>b!==box)];
+    const walls=$$(':scope > .ivs-layer',on),others=$$(':scope > .ivs-through',on).filter(b=>b!==box);
+    const clip=box.style.clipPath;
     anim=[
       on.animate([{transform:'scale(1)'},{transform:`scale(${S})`}],opt),
       box.animate([{transform:fromT},{transform:toT}],opt),
+      /* la vista recortada a su hueco se abre mientras la pared aún lo tapa todo (la cámara ya
+         se ha acercado: los otros huecos quedan fuera del marco), no cuando se desvanece */
+      ...(clip?[box.animate([{clipPath:clip},{offset:.3,clipPath:clip},{offset:.5,clipPath:`inset(-${H}px -${W}px)`},{clipPath:`inset(-${H}px -${W}px)`}],{...opt,easing:'linear'})]:[]),
+      /* las vistas de los otros encuadres (ya fuera del marco) se van antes: junto a la que se
+         cruza, otro encuadre de la misma zona se vería como una banda */
+      ...others.map(n=>n.animate([{opacity:1},{offset:.35,opacity:1},{offset:.5,opacity:0},{opacity:0}],{...opt,easing:'linear'})),
       ...walls.map(n=>n.animate([{opacity:1,filter:n.style.filter||'blur(0px)'},{offset:P.fade,opacity:1,filter:n.style.filter||'blur(0px)'},{opacity:0,filter:'blur(7px)'}],opt)),
       refs.veil.animate([{opacity:0},{offset:.3,opacity:.5},{offset:.62,opacity:0},{opacity:0}],{duration:P.duration,easing:'ease-in-out',fill:'forwards'}),
       /* la escena siguiente, ya en su reposo, aparece encima en el último tramo: la vista a
@@ -518,7 +537,7 @@
     off.classList.remove('is-incoming');off.classList.add('is-on');off.removeAttribute('aria-hidden');
     on.classList.remove('is-on');on.setAttribute('aria-hidden','true');
     paint(performance.now());                                 // en el mismo fotograma, sin salto
-    anim.forEach(a=>a.cancel());anim=[];on.style.transformOrigin='';
+    anim.forEach(a=>a.cancel());anim=[];on.style.transformOrigin='';box.style.clipPath='';
     crossing=false;
   }
 
@@ -619,7 +638,7 @@
         blur:$$(':scope > .ivs-layer',on||refs.sec).map(i=>i.style.filter||''),
         liveOpenings:s.liveOpenings,
         holed:on?$$(':scope > .ivs-layer.is-holed',on).map(i=>({role:i.dataset.role,mask:i.dataset.mask,maskPosition:i.style.maskPosition||i.style.webkitMaskPosition||''})):[],
-        openings:on?$$(':scope > .ivs-through',on).map(b=>({to:b.dataset.to,transform:b.style.transform,
+        openings:on?$$(':scope > .ivs-through',on).map(b=>({to:b.dataset.to,view:Number(b.dataset.view||0),holes:(b.dataset.holes||'').split(',').filter(Boolean).map(Number),clip:b.style.clipPath||'',transform:b.style.transform,
           layers:$$(':scope > .ivs-tlayer',b).map(i=>({role:i.dataset.role,src:i.getAttribute('src')||'',transform:i.style.transform})),
           nested:$$(':scope > .ivs-through',b).map(n=>n.dataset.to)})):[],
         holes:$$('.ivs-hole',refs.holes).filter(b=>!b.hidden).map(b=>({to:b.dataset.ivsTo,hole:Number(b.dataset.ivsHole),label:b.getAttribute('aria-label'),

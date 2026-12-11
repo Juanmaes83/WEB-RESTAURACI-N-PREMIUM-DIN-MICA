@@ -75,6 +75,7 @@ Petición del usuario: inmersión entre zonas a través de puertas y ventanas. D
   - `openingMask`: máscara registrada a la foto, opaca con los huecos transparentes. Se aplica sólo a la capa de fondo (o a la foto, si la escena es fija). Sin máscara de imagen, los huecos se recortan con una máscara SVG hecha de sus rectángulos o polígonos (`holesSvg`).
   - `useOpeningMask:false`: la desactiva sin borrarla. El Studio lo pone al subir otra foto.
   - `openings` (hasta 3): `{to, holes:[{x,y,w,h | shape:[[x,y]…], label}] (hasta 6), cross, at{x,y}, view{x,y}, zoom, label}`. `at` es el punto de la pared y `view` el de la zona de destino que cae en él; `zoom`, el tamaño de la vista (0,15–1,2 del marco); `cross`, el hueco por el que se cruza con «Siguiente».
+  - Encuadre propio por hueco (opcional): `holes[i].view{x,y}` (y `zoom`). Por ese hueco se ve otro punto de la zona de destino, en una vista propia recortada al hueco. Así, en la fachada, la puerta enseña la sala por dentro (`view {0,2; 0,6}`: pared de piedra, un comensal, la mesa) y las ventanas, sus mesas y el barman.
 - **Sólo se perfora el fondo.** Lo que hay en los planos medio y primero dentro de un hueco (comensales, el olivo, el brazo del cocinero) está delante y se queda.
 
 ### Modelo (`class43-immersive-visit-model.js`)
@@ -83,11 +84,13 @@ Petición del usuario: inmersión entre zonas a través de puertas y ventanas. D
 - `throughMotion`: la vista va pegada a la pared, pero del paralaje del puntero o la deriva sólo sigue un 45 %, así que se ve más lejos.
 - `crossPlan`: escala hasta 3,6; la pared se desvanece desde el 55 % del cruce; 1,7 s.
 - `holeTarget`: botón de un hueco en el marco. Si el marco lo corta y lo que asoma mide menos de 24 px de ancho o de alto, se oculta; si se ve entero pero es estrecho (la puerta entreabierta en móvil, 16 px), su área táctil crece a 24 px (WCAG 2.5.8).
+- `viewsOf`, `viewOpening`: las vistas de una abertura. Cada hueco con encuadre propio tiene la suya (recortada a él); los demás comparten la de la abertura (recortada a ellos si hay alguna propia).
 - `throughMedia`: lo que hace falta para pintar una zona con sus aberturas (máscara y capas de lo que se ve, un nivel anidado), sin repetir.
 
 ### Motor (`class43-immersive-visit-engine.js`)
 - `addOpenings` perfora la pared con `mask-image` (`mask-size: cover`, `mask-position` igual al `object-position`) e inserta detrás un `.ivs-through` con las capas de destino, anidado un nivel (fachada → sala → terraza). **Las capas se decodifican (`img.decode()`) antes de entrar en el DOM**, y `.ivs-through`/`.ivs-tlayer` no llevan `will-change`.
 - `placeOpenings` coloca cada vista en cada fotograma, con el mismo avance y la misma profundidad de campo con que la pintará su escena.
+- Una `.ivs-through` por vista (`data-view`, `data-holes`). Las recortadas llevan un `clip-path` en coordenadas de la caja, recalculado en cada fotograma donde la pared pinta sus huecos (la vista se mueve distinto que la pared). Al cruzar, la vista del hueco elegido abre su recorte entre el 30 y el 50 % del cruce (la pared aún lo tapa todo y los demás huecos ya están fuera del marco) y las demás vistas se desvanecen entre el 35 y el 50 %, para que junto a la que se cruza no asome otro encuadre como una banda.
 - `paintHoles`: un botón por hueco (`.ivs-hole`), con texto para el lector, pulsable y usable con el teclado.
 - `crossOpening`, el plano continuo:
   1. si el hueco queda fuera del marco (móvil), la cámara se desliza hasta él;
@@ -108,7 +111,7 @@ Petición del usuario: inmersión entre zonas a través de puertas y ventanas. D
 - Máscaras: `assets/immersive-visit/{fachada,sala,marea-barra,marea-cocina}-huecos.webp`, derivadas con `scripts/immersive-visit/huecos.py` de las capas de fondo (polígonos, arcos y rectángulos colocados a mano; las barras rectas oscuras —marcos, parteluces, rejas— se detectan y quedan delante). **0 créditos**, sin generación. Constan en `PROVENANCE.json`.
 
 ### Verificación (11/12/2026, rama `feature/visita-conectada`)
-- `tests/class43-immersive-visit-e2e.mjs`: **95/95 con red y 95/95 con recursos locales**, en serie. El bloque 10 (corte M2) comprueba:
+- `tests/class43-immersive-visit-e2e.mjs`: **98/98 con red y 98/98 con recursos locales**, en serie. El bloque 10 (corte M2) comprueba:
   - la pared con su máscara y la zona de destino detrás, anidada;
   - la vista a través cubre todos los huecos visibles (escritorio y móvil);
   - en reposo los huecos muestran la zona de detrás (con y sin la vista: 43/255 de diferencia media dentro de los huecos);
@@ -127,7 +130,8 @@ Petición del usuario: inmersión entre zonas a través de puertas y ventanas. D
 
 ### Observado frente a inferido (M2)
 - **El bloqueo de los huecos oscuros en reposo no se reprodujo** en esta sesión, ni con Chromium headless sin GPU ni con GPU, ni en captura ni en vídeo. Se aplicaron igualmente las dos medidas (decodificar antes de insertar y quitar `will-change`) y la prueba «en reposo los huecos muestran la zona de detrás» queda de guardia. **Inferido:** era una carrera entre la inserción de imágenes sin decodificar y capas compuestas que no se volvían a rasterizar.
-- **Pendiente de decisión visual (observado):** por la puerta entreabierta de la fachada se ve, a través del arco de la sala, el cielo de la terraza; en móvil, una franja clara. Por las ventanas sí se ve la sala (comensales, el barman). Para que la puerta enseñe la sala habría que permitir una vista por hueco o mover `view`.
+- **Resuelto (decisión del usuario, 11/12):** por la puerta entreabierta se veía, a través del arco de la sala, el cielo de la terraza (en móvil, una franja clara). Ahora cada hueco admite su propio encuadre y la puerta enseña la sala por dentro, en escritorio y en móvil. Observado en capturas: pared de piedra, un comensal, la mesa con vela y botella.
+- **Decisiones del usuario (11/12):** la buganvilla de la fachada se queda; la continuidad de día y noche, al corte O.
 - **Día y noche (observado):** desde la sala, de noche (ventanas con luces de ciudad), por el arco se ve la terraza al atardecer. Encaja con el corte O (continuidad de día y noche).
 - `scripts/immersive-visit/huecos.py` lleva rutas absolutas de un scratchpad: para regenerar las máscaras hay que ajustarlas.
 

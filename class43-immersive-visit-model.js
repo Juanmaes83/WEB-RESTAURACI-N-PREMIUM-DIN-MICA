@@ -108,7 +108,11 @@
       r={x:(x0+x1)/2,y:(y0+y1)/2,w:Math.max(.005,x1-x0),h:Math.max(.005,y1-y0)};
     }else r={x:clamp(num(h.x,.5),0,1),y:clamp(num(h.y,.5),0,1),w:clamp(num(h.w,.1),.005,1),h:clamp(num(h.h,.2),.005,1)};
     const f=v=>+v.toFixed(4);
-    return {x:f(r.x),y:f(r.y),w:f(r.w),h:f(r.h),...(shape.length>=3?{shape}:{}),label:str(h.label)};
+    /* encuadre propio (opcional): por ESTE hueco se ve otro punto de la zona de destino (la
+       puerta de la fachada enseña la sala; las ventanas, sus mesas) */
+    const own=h.view&&typeof h.view==='object'&&Number.isFinite(num(h.view.x,NaN))&&Number.isFinite(num(h.view.y,NaN));
+    return {x:f(r.x),y:f(r.y),w:f(r.w),h:f(r.h),...(shape.length>=3?{shape}:{}),label:str(h.label),
+      ...(own?{view:{x:clamp(num(h.view.x,.5),0,1),y:clamp(num(h.view.y,.5),0,1)},zoom:h.zoom==null||h.zoom===''?null:clamp(num(h.zoom,.6),.15,1.2)}:{})};
   }
   function openingOf(o){
     if(!o||typeof o!=='object')return null;
@@ -124,6 +128,17 @@
       zoom:o.zoom==null||o.zoom===''?null:clamp(num(o.zoom,.6),.15,1.2)
     };
   }
+  /* Las VISTAS de una abertura: los huecos sin encuadre propio comparten la de la abertura;
+     cada hueco con `view` propio tiene la suya, situada en su centro y recortada a él (para no
+     asomar por los otros huecos). `holes` son índices en o.holes. Las propias, primero. */
+  function viewsOf(o){
+    if(!o)return [];
+    const own=o.holes.map((h,i)=>h.view?{holes:[i],at:{x:h.x,y:h.y},view:h.view,zoom:h.zoom??o.zoom,clip:true}:null).filter(Boolean);
+    const rest=o.holes.map((h,i)=>h.view?-1:i).filter(i=>i>=0);
+    return [...own,...(rest.length?[{holes:rest,at:o.at,view:o.view,zoom:o.zoom,clip:own.length>0}]:[])];
+  }
+  /* una vista como abertura (para throughPlan): sus huecos, su punto y su encuadre */
+  const viewOpening=(o,v)=>!v?o:{...o,holes:v.holes.map(i=>o.holes[i]).filter(Boolean),at:v.at,view:v.view,zoom:v.zoom};
   /* rectángulo que abarca todos los huecos (centro y tamaño) */
   function holesBox(holes){
     const L=holes.map(h=>[h.x-h.w/2,h.y-h.h/2,h.x+h.w/2,h.y+h.h/2]);
@@ -302,5 +317,5 @@
 
   return Object.freeze({DEFAULTS,ZONES,ZONE_LABELS,LAYER_ROLES,ACTIONS,MAX_SCENES,MAX_LAYERS,
     clamp,slug,media,safeHref,normalize,usable,tour,ready,indexOf,step,intensityOf,layerMotion,drift,blurOf,portalClip,portalPlan,toFrame,portalFocus,mediaFor,
-    MAX_OPENINGS,MAX_HOLES,THROUGH_FOLLOW,holesBox,openingsOf,openingTo,holeToFrame,throughPlan,throughMotion,crossPlan,holesSvg,HOLE_MIN,holeTarget,throughMedia});
+    MAX_OPENINGS,MAX_HOLES,THROUGH_FOLLOW,holesBox,openingsOf,openingTo,holeToFrame,throughPlan,throughMotion,crossPlan,holesSvg,HOLE_MIN,holeTarget,throughMedia,viewsOf,viewOpening});
 });

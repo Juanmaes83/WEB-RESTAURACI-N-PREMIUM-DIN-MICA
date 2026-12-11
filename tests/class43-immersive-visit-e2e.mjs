@@ -32,7 +32,7 @@
       después del relevo); botones de hueco con ratón y con teclado (y ocultos si apenas
       asoman); movimiento reducido: cambio instantáneo y vista quieta; «Aberturas vivas»
       apagado devuelve el portal clásico; MAREA en escritorio y en móvil; precarga de lo que
-      se ve por las aberturas; editor de aberturas en el Studio.
+      se ve por las aberturas; encuadre propio por hueco (la puerta enseña la sala); editor de aberturas en el Studio.
 
    Ningún texto ni id está escrito aquí: todo se lee de la configuración.
 
@@ -460,6 +460,12 @@ const metrics={};
   const tm=M.throughMedia(L,L.scenes[0]).map(m=>m.src);
   check('modelo · precarga de lo que se ve: máscara, zona de detrás y la de detrás de ésta (un nivel), sin repetir; useOpeningMask:false quita la máscara',
     tm.join()==='am.webp,b.webp,bm.webp,cf.webp,cp.webp,a.webp'&&L.scenes[3].openingMask===null&&M.throughMedia({...L,liveOpenings:false},L.scenes[0]).length===0,tm.join());
+  const V=M.normalize({scenes:[{id:'a',photo:'a',openings:[{to:'b',zoom:.68,view:{x:.5,y:.5},holes:[{x:.51,y:.59,w:.02,h:.4,view:{x:.2,y:.6}},{x:.22,y:.49,w:.1,h:.38},{x:.78,y:.49,w:.1,h:.38,view:{x:'x',y:.2}}]}]},{id:'b',photo:'b'}]}).scenes[0].openings[0];
+  const vs=M.viewsOf(V),pd=M.throughPlan(M.viewOpening(V,vs[0])),pw=M.throughPlan(M.viewOpening(V,vs[1]));
+  check('modelo · encuadre propio por hueco: la puerta tiene su vista (su punto de destino, recortada a ella); los demás huecos comparten la de la abertura; un encuadre inválido se ignora',
+    vs.length===2&&vs[0].holes.join()==='0'&&vs[0].clip&&vs[0].view.x===.2&&vs[1].holes.join()==='1,2'&&vs[1].clip&&!V.holes[2].view&&
+    M.viewsOf({...V,holes:V.holes.map(({view,...h})=>h)}).length===1&&!M.viewsOf({...V,holes:V.holes.map(({view,...h})=>h)})[0].clip&&
+    Math.abs((.51-pd.x)/pd.scale-.2)<.02&&pw.x!==pd.x,JSON.stringify({vs,pd:[pd.x,pd.y,pd.scale],pw:[pw.x,pw.y,pw.scale]}));
 }
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
@@ -473,7 +479,7 @@ const metrics={};
   let s=await st(page);
   const ops0=M.openingsOf(S,T[0]);
   check('M2 · la pared lleva su máscara de huecos y detrás va la zona de destino (anidada un nivel)',
-    ops0.length>0&&s.holed.length===1&&s.holed[0].mask===(T[0].openingMask?'image':'shapes')&&s.openings.map(o=>o.to).join()===ops0.map(o=>o.to).join()&&
+    ops0.length>0&&s.holed.length===1&&s.holed[0].mask===(T[0].openingMask?'image':'shapes')&&s.openings.map(o=>o.to).sort().join()===ops0.flatMap(o=>M.viewsOf(o).map(()=>o.to)).sort().join()&&
     s.openings.every(o=>o.layers.length===M.mediaFor(T.find(t=>t.id===o.to)).length),JSON.stringify({holed:s.holed,openings:s.openings.map(o=>[o.to,o.layers.length,o.nested.join('+')])}));
   /* la vista a través cubre cada hueco visible (con su margen) */
   const cover=await page.evaluate(()=>{const st=document.querySelector('#immersive-visit .ivs-stage').getBoundingClientRect();
@@ -482,6 +488,13 @@ const metrics={};
     return [...document.querySelectorAll('#immersive-visit .ivs-hole:not([hidden])')].map(h=>{const r=h.getBoundingClientRect();
       return {ok:r.left>=U.l-1&&r.right<=U.r+1&&r.top>=U.t-1&&r.bottom<=U.b+1,hole:[r.left,r.top,r.right,r.bottom].map(Math.round),view:[U.l,U.t,U.r,U.b].map(Math.round)}})});
   check('M2 · la vista a través cubre todos los huecos visibles (nunca se ve el vacío)',cover.length>0&&cover.every(c=>c.ok),JSON.stringify(cover));
+  /* encuadre propio: por la puerta se ve la sala por dentro (otra vista, recortada a la puerta), no lo mismo que por las ventanas */
+  const own=ops0.flatMap(o=>M.viewsOf(o).filter(v=>v.holes.length===1&&o.holes[v.holes[0]].view).map(v=>({to:o.to,hole:v.holes[0]})));
+  if(own.length){
+    const ov=s.openings.find(o=>o.to===own[0].to&&o.holes.join()===String(own[0].hole)),rest=s.openings.find(o=>o.to===own[0].to&&o!==ov);
+    check('M2 · encuadre propio: la puerta tiene su vista de la sala, recortada a la puerta; las ventanas, la suya',
+      !!ov&&/^inset\(/.test(ov.clip)&&!!rest&&rest.transform!==ov.transform,JSON.stringify({ov:ov&&[ov.holes,ov.clip],rest:rest&&[rest.holes,rest.clip]}));
+  }
   /* pintada en reposo: con y sin la vista a través, los huecos cambian (antes salían oscuros) */
   const holeRects=s.holes.map(h=>h.rect);
   const withThrough=await shot(page,clip);
@@ -683,6 +696,10 @@ const metrics={};
   const fi=S0.scenes.findIndex(x=>x.id===T0[0].id),fOps=S0.scenes[fi].openings;
   await page.evaluate(id=>{const d=document.querySelector(`#studio details[data-ivss-scene="${id}"]`);d.open=true;d.querySelector('details.ivss-adv').open=true},T0[0].id);
   const ed=await page.evaluate(id=>{const e=document.querySelector(`#studio [data-ivss-openings="${id}"]`);return e?{ops:e.querySelectorAll('.ivss-opening').length,holes:e.querySelectorAll('.ivss-hole-row').length,mask:!!e.querySelector('[data-ivss-scene-field$=":useOpeningMask"]')}:null},T0[0].id);
+  const vf=page.locator(`#studio [data-ivss-openings="${T0[0].id}"] [data-ivss-scene-field="${fi}:openings.0.Hueco 2 · punto de destino propio (x,y; vacío = el de la abertura)"]`);
+  await vf.fill('0.8, 0.4');await vf.dispatchEvent('change');await sleep(300);
+  const hv=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].openings[0].holes[1].view,[KEY,fi]);
+  check('Studio · cada hueco admite un punto de destino propio (la puerta, la sala; las ventanas, sus mesas)',hv?.x===.8&&hv?.y===.4,JSON.stringify(hv));
   const zf=page.locator(`#studio [data-ivss-openings="${T0[0].id}"] [data-ivss-scene-field^="${fi}:openings.0.Tamaño"]`);
   await zf.fill('0.9');await zf.dispatchEvent('change');await sleep(300);
   const zoom=await page.evaluate(([k,i])=>window.RestaurantStudioConfig.get(`${k}.scenes`)[i].openings[0].zoom,[KEY,fi]);
