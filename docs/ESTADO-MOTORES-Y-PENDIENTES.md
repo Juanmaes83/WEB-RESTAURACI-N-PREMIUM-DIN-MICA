@@ -841,6 +841,17 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
     - el aviso del reinicio explica qué pasó si vuelve a fallar.
   - Resultado: 89/89 con el reloj real a las 22:17, con CPU ×4 y con recursos locales.
 - **Integración @ `5cac8c5`.**
+- **CI del #92 sobre `5cac8c5`: 36/40.** Class41 ya pasa. Fallaron otros cuatro distintos:
+
+  | Fallo | Causa | Tipo | Arreglo |
+  |---|---|---|---|
+  | class32 `openDetail` tras recargar, y antes class40 «Ver la ficha» | `openDish` (class6) hacía **un solo intento**: un clic y una comprobación a los 920 ms. Si el primer movimiento se perdía o se quedaba corto, la ficha no se abría nunca | **Producto** | Reintentos (hasta 3, al mismo ritmo de 920 ms), espera a que la órbita monte el plato y, a los ~4 s, apertura de la ficha de ese plato igualmente. Con el primer movimiento perdido, el original abre **0/6** y el arreglo **6/6**. `ef86af8`, **PR #95** |
+  | class37, importación de MAREA perdida | La restauración tardía del proyecto borra los cambios hechos antes (deuda conocida) | Prueba | Esperar a que el proyecto termine de cargar. `48b255f`, `feature/lupa` |
+  | bebidas, «helado 4 transition settles» | Pausa fija de 1,25 s | Prueba | Además, esperar a que la transición quede en `settled`. `e6f7514`, PR #94 |
+  | class43, paralaje del puntero a 0 px | Lectura a los 120 ms | Prueba | Esperar hasta 2 s a que el plano se mueva; los umbrales no cambian. `e6021e2`, en la cadena M2 → N → O |
+
+  - En la CI no se ha podido saber cuál de las causas posibles bloqueó class40/class32. El arreglo de class6 las cubre todas: en la órbita elegante el clic lanza a la vez «ir a ese plato» y «un paso hacia él», y además la órbita puede estar aún montándose.
+- **Integración @ `6cbf1e8`.**
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
