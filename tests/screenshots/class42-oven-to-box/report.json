@@ -1,0 +1,258 @@
+{
+  "commit": "467f128",
+  "mode": "red",
+  "pass": 50,
+  "total": 50,
+  "checks": [
+    {
+      "name": "modelo · LÚMINA por defecto: apagado; al encenderlo, 2 pizzas con sus 4 etapas y caja",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · la pizza se encuentra por su id, por el id de la carta y por el del Half Orbit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · registro: el círculo de la pizza cae en el centro y ocupa el 80 % del marco",
+      "ok": true,
+      "detail": "{\"width\":121.212,\"left\":-10.121,\"top\":-9.636,\"scale\":1.212}"
+    },
+    {
+      "name": "modelo · la caja se coloca con su papel en el mismo círculo (la pizza cae dentro)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · recorte circular de la pizza para la animación",
+      "ok": true,
+      "detail": "circle(33.66% at 49.6% 49.2%)"
+    },
+    {
+      "name": "modelo · el texto de etapa lleva los ingredientes de ESA pizza",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · pedido: activo / sin plato en la carta / sin precio / pedido apagado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · una pizza sin sus cuatro fotos no se publica",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OFF · sin sección, sin motor, sin estilos y sin descargar sus fotos",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "OFF · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · montado con el preset; lejos de la pantalla aún no pide las fotos de las etapas",
+      "ok": true,
+      "detail": "diavola-horno.webp,margarita-horno.webp"
+    },
+    {
+      "name": "escritorio · aviso «Imágenes de demostración» y selector con las dos pizzas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · la sección va justo antes de «Visita»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · al acercarse pide sólo las fotos de la pizza elegida (más las miniaturas)",
+      "ok": true,
+      "detail": "diavola-horno.webp,margarita-horno.webp,masa.webp,diavola-ingredientes.webp,diavola-corte.webp,caja-vacia.webp,diavola-caja.webp"
+    },
+    {
+      "name": "escritorio · el resumen del pedido sólo aparece en la caja",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · clic en la tabla → «Ingredientes», con el texto de esa pizza",
+      "ok": true,
+      "detail": "Tomate San Marzano, fior di latte, salami picante, albahaca, repartidos hasta dos dedos del borde."
+    },
+    {
+      "name": "escritorio · «Siguiente etapa» → «Horno»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · «Corte»: el botón pasa a «Llevar a la caja»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · REGISTRO: en las cuatro fotos la pizza queda en el mismo sitio y con el mismo tamaño",
+      "ok": true,
+      "detail": "desvío máx 0.01 px · diámetros 0.800/0.800/0.800/0.800"
+    },
+    {
+      "name": "escritorio · «Llevar a la caja»: la pizza cortada se levanta y cae en la caja (animación en curso)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · en la caja: foto de la pizza en su caja, registrada en el mismo círculo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · resumen: ingredientes y precio de la carta (ficticio, del preset)",
+      "ok": true,
+      "detail": "{\"ok\":true,\"reason\":\"\",\"price\":12,\"text\":\"12,00 €\",\"qty\":1,\"dish\":\"pizza-diavola\",\"status\":\"\",\"visible\":true}"
+    },
+    {
+      "name": "escritorio · «Añadir al pedido» mete el id de la carta con su cantidad en el Pedido (Class 32)",
+      "ok": true,
+      "detail": "pizza-diavola×2"
+    },
+    {
+      "name": "escritorio · el Pedido cobra el precio de la carta (2 × 12 = 24, ficticio)",
+      "ok": true,
+      "detail": "24"
+    },
+    {
+      "name": "escritorio · «Ver el pedido» abre la bolsa del Pedido",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cambio de pizza · en la caja: foto, ingredientes, color e id del pedido cambian juntos",
+      "ok": true,
+      "detail": "{\"src\":\"assets/oven-to-box/margarita-caja.webp\",\"dish\":\"pizza-margarita\"}"
+    },
+    {
+      "name": "cambio de pizza · el relato de «Ingredientes» es el de la Margarita",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cambio de pizza · la Margarita entra en el Pedido con su propio id",
+      "ok": true,
+      "detail": "pizza-diavola×2,pizza-margarita×1"
+    },
+    {
+      "name": "teclado · en la tabla: flecha avanza, Fin lleva a la caja, Inicio vuelve a la masa",
+      "ok": true,
+      "detail": "1 caja 0"
+    },
+    {
+      "name": "teclado · pestañas de etapa con flechas (foco y etapa van juntos)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado · selector de pizzas con flechas (radio con foco itinerante)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Half Orbit · la pizza que queda al frente del arco se elige en el obrador",
+      "ok": true,
+      "detail": "{\"attached\":true,\"seen\":\"margarita\"}"
+    },
+    {
+      "name": "Half Orbit · una pizza sin fotos del obrador no cambia la elegida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Half Orbit · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · la tabla cabe en el ancho, sin desbordar la página, botones de 44 px",
+      "ok": true,
+      "detail": "{\"fw\":351,\"vw\":390,\"over\":false,\"btn\":44}"
+    },
+    {
+      "name": "móvil · un toque en la tabla avanza a «Ingredientes»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · «Añadir al pedido» con el dedo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · se ven todas las etapas y la caja a la vez (5 fotos cargadas)",
+      "ok": true,
+      "detail": "{\"all\":\"grid\",\"items\":5,\"loaded\":5,\"stage\":\"none\"}"
+    },
+    {
+      "name": "movimiento reducido · «Llevar a la caja» sin animación; la caja queda marcada y el pedido disponible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · sin Pedido ni esas pizzas en la carta: el botón está desactivado y lo explica",
+      "ok": true,
+      "detail": "{\"ok\":false,\"reason\":\"noOrder\",\"price\":null,\"text\":\"\",\"qty\":1,\"dish\":\"pizza-diavola\",\"status\":\"El pedido en línea no está activo en esta web.\",\"visible\":true}"
+    },
+    {
+      "name": "LÚMINA · con el Pedido encendido: «Esta pizza no está en la carta»",
+      "ok": true,
+      "detail": "{\"ok\":false,\"reason\":\"noDish\",\"price\":null,\"text\":\"\",\"qty\":1,\"dish\":\"pizza-diavola\",\"status\":\"Esta pizza no está en la carta.\",\"visible\":true}"
+    },
+    {
+      "name": "LÚMINA · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · pestaña «Obrador»: 4 etapas, 2 pizzas, 5 fotos por pizza y su plato de la carta",
+      "ok": true,
+      "detail": "{\"stages\":4,\"pizzas\":2,\"medias\":5,\"dish\":\"pizza-diavola\"}"
+    },
+    {
+      "name": "Studio → página · titular, nombre de la pizza y relato de etapa nuevos",
+      "ok": true,
+      "detail": "{\"t\":\"Del horno de prueba a tu mesa\",\"n\":\"Diavola de la casa\",\"story\":\"Horno de leña a Diavola de la casa.\"}"
+    },
+    {
+      "name": "recarga tras «Guardado» · siguen el titular y el nombre (Project Model)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · «Ver en el obrador ↗» cierra el Studio y lleva a esa pizza",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
