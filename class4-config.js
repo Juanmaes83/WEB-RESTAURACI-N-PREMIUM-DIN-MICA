@@ -278,7 +278,10 @@ window.RestaurantDefaults.modules.menuWall={
    Banana 2.1; paquetes de capas con Nano Banana 3, ver assets/immersive-visit/PROVENANCE.json):
    fachada con portal en la puerta → sala con portal en el arco → terraza, las tres en capas
    registradas a su foto. La buganvilla del primer plano de la fachada es un elemento añadido.
-   La cocina está contemplada sin medios: se omite hasta que tenga foto. */
+   La cocina está contemplada sin medios: se omite hasta que tenga foto.
+   Corte M2 (aberturas vivas): por la puerta entreabierta y las ventanas de la fachada se ve la
+   sala, y por los arcos de la sala, la terraza; «Entrar» cruza por la puerta en un solo plano.
+   Las máscaras de huecos (`*-huecos.webp`) están registradas a cada foto. */
 window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
 window.RestaurantDefaults.modules.immersiveVisit={
   enabled:false,
@@ -291,7 +294,7 @@ window.RestaurantDefaults.modules.immersiveVisit={
   intensity:0.6,
   scenes:[
     {id:'fachada',zone:'fachada',name:'La llegada',kicker:'Fachada',
-      text:'La puerta abierta sobre la calle empedrada, con el olivo junto a la entrada.',
+      text:'La puerta entreabierta ya deja ver la sala, y las ventanas, sus mesas. Pasa por la puerta o asómate a una ventana.',
       photo:{src:'assets/immersive-visit/fachada.webp'},focus:{x:0.5,y:0.55},
       layers:[
         {role:'fondo',media:{src:'assets/immersive-visit/fachada-fondo.webp'},depth:0},
@@ -299,9 +302,14 @@ window.RestaurantDefaults.modules.immersiveVisit={
         {role:'primer',media:{src:'assets/immersive-visit/fachada-primer.webp'},depth:1}
       ],
       portal:{x:0.5,y:0.538,w:0.135,h:0.51},
+      openingMask:{src:'assets/immersive-visit/fachada-huecos.webp'},
+      openings:[{to:'sala',cross:0,at:{x:0.5,y:0.53},view:{x:0.5,y:0.5},zoom:0.68,holes:[
+        {x:0.5106,y:0.589,w:0.0183,h:0.401,label:'Entrar por la puerta a la sala'},
+        {x:0.222,y:0.4885,w:0.102,h:0.379,label:'Asomarse a la sala por la ventana de la izquierda'},
+        {x:0.78,y:0.4885,w:0.106,h:0.379,label:'Asomarse a la sala por la ventana de la derecha'}]}],
       cta:{action:'next',label:'Entrar'},link:{label:'Cómo llegar',href:'#visit'}},
     {id:'sala',zone:'sala',name:'La sala',kicker:'Sala y barra',
-      text:'Arcos de piedra, la barra de mármol y, al fondo, la luz de la terraza.',
+      text:'Arcos de piedra, la barra de mármol y, por los arcos, la terraza al caer la tarde.',
       photo:{src:'assets/immersive-visit/sala.webp'},focus:{x:0.5,y:0.45},
       layers:[
         {role:'fondo',media:{src:'assets/immersive-visit/sala-fondo.webp'},depth:0},
@@ -309,6 +317,11 @@ window.RestaurantDefaults.modules.immersiveVisit={
         {role:'primer',media:{src:'assets/immersive-visit/sala-primer.webp'},depth:1}
       ],
       portal:{x:0.51,y:0.375,w:0.2,h:0.43},
+      openingMask:{src:'assets/immersive-visit/sala-huecos.webp'},
+      openings:[{to:'terraza',cross:0,at:{x:0.508,y:0.45},view:{x:0.5,y:0.45},zoom:0.62,holes:[
+        {x:0.508,y:0.427,w:0.206,h:0.518,label:'Salir a la terraza por el arco'},
+        {x:0.3105,y:0.4055,w:0.077,h:0.301,label:'Mirar la terraza por la reja de la izquierda'},
+        {x:0.718,y:0.4055,w:0.078,h:0.301,label:'Mirar la terraza por la reja de la derecha'}]}],
       cta:{action:'next'}},
     {id:'cocina',zone:'cocina',name:'La cocina',kicker:'Cocina',
       text:'El pase y el fuego, cuando el restaurante tenga sus fotos.',cta:{action:'next'}},

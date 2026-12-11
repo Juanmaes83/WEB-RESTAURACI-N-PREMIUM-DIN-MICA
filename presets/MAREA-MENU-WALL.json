@@ -570,7 +570,56 @@
             "link": {
               "label": "Ver la carta",
               "href": "#signature"
-            }
+            },
+            "openingMask": {
+              "src": "assets/immersive-visit/marea-barra-huecos.webp"
+            },
+            "openings": [
+              {
+                "to": "cocina",
+                "cross": 0,
+                "at": {
+                  "x": 0.8615,
+                  "y": 0.46
+                },
+                "view": {
+                  "x": 0.55,
+                  "y": 0.45
+                },
+                "zoom": 0.58,
+                "holes": [
+                  {
+                    "x": 0.8615,
+                    "y": 0.4585,
+                    "w": 0.139,
+                    "h": 0.493,
+                    "label": "Pasar a la cocina por la puerta del fondo"
+                  }
+                ]
+              },
+              {
+                "to": "terraza",
+                "cross": 0,
+                "at": {
+                  "x": 0.1975,
+                  "y": 0.33
+                },
+                "view": {
+                  "x": 0.5,
+                  "y": 0.35
+                },
+                "zoom": 0.42,
+                "holes": [
+                  {
+                    "x": 0.1975,
+                    "y": 0.3175,
+                    "w": 0.109,
+                    "h": 0.225,
+                    "label": "Salir a la terraza del puerto por la ventana"
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "cocina",
@@ -616,7 +665,34 @@
             },
             "cta": {
               "action": "next"
-            }
+            },
+            "openingMask": {
+              "src": "assets/immersive-visit/marea-cocina-huecos.webp"
+            },
+            "openings": [
+              {
+                "to": "terraza",
+                "cross": 0,
+                "at": {
+                  "x": 0.92,
+                  "y": 0.31
+                },
+                "view": {
+                  "x": 0.5,
+                  "y": 0.4
+                },
+                "zoom": 0.45,
+                "holes": [
+                  {
+                    "x": 0.924,
+                    "y": 0.3115,
+                    "w": 0.152,
+                    "h": 0.227,
+                    "label": "Salir a la terraza del puerto por la ventana"
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "terraza",
