@@ -869,6 +869,18 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 - **Integración @ `307bff9`: CI del #92 40/40 en una sola vuelta** (criterio A cumplido, 11/12/2026).
   - Preview de Vercel `dpl_9qxPDjuLW5WRWEKp1dhCnDRnxVMw` en estado READY; sirve `307bff9`, y se ha comprobado que incluye los arreglos de class6 (#95) y class41.
   - **Pendiente:** revisión visual del usuario y su «sí» explícito para fusionar en `main`, que publica en Producción. Rollback preparado a `dpl_2233ixmfU2bRK4Q2ABFNqKZtxaCx`.
+- **FUSIONADO Y EN PRODUCCIÓN (11–12/12/2026), con el «sí» explícito del usuario.**
+  - Fusiones en `main`, por merge commit (no se reescribe historial):
+    - **#92** → `eae75ae`. Incluye #93, #94 y #95, que GitHub marca como fusionados.
+    - **#70** (documentación) → `367ab78`. Al fusionar `main` en la rama de docs chocaba este documento: se tomó la versión de docs y se añadió la sección §1.0 «Auditoría de integración», que solo estaba en la copia de review (`c133333`). La nota de medios de MAREA ya figuraba en docs como resuelta.
+  - **Producción:**
+    - `dpl_5cPX2VM5nMWxrRJRD3B4DANu1H4m` (#92) y `dpl_6WMsEr4tzumyRKstXhaUCqtiwLn9` (#70), ambos READY.
+    - `restaurant-class20-review.vercel.app` sirve los arreglos de class6 y class41.
+    - E2E contra Producción, 0 fallos en todas: class6, class21, class40 116/116, class32, class41 89/89, class43 125/125.
+    - Rollback si hiciera falta: `dpl_2233ixmfU2bRK4Q2ABFNqKZtxaCx` (`388e48a`).
+  - **PR cerradas sin borrar ramas** (todo su contenido ya está en `main` por #92): #80, #81, #82, #83, #84, #85, #86, #87, #90 y #91.
+  - **Siguen abiertas** fuera de esta integración: Platform Layer #60, #62 y #63.
+  - **Lo siguiente:** Fase A (profundidad de la home en el corte O, clip nocturno opcional y variantes 5.1–5.13), después las fases C–H y la deuda (§13).
 - **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
 
 ### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
