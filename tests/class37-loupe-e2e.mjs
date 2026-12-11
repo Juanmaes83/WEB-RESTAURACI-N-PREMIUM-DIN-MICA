@@ -90,6 +90,10 @@ async function boot(page,{enable=true}={}){
   page.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource/.test(m.text()))errors.push(m.text())});
   await page.goto(`${BASE}/`,{waitUntil:'load',timeout:45000});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
+  /* esperar a que el proyecto guardado termine de cargarse: lo que se cambia antes (activar el motor,
+     importar MAREA) lo borra la restauración tardía del proyecto (deuda conocida, ESTADO §13). En la CI
+     del #92 la importación de MAREA se perdió así */
+  await page.waitForFunction(()=>{const s=document.querySelector('#studio-status');return !!s&&!!s.textContent&&!/Cargando proyecto/.test(s.textContent)},null,{timeout:45000});
   if(enable){await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.enabled`,true),KEY);await ready(page)}
   return errors;
 }
