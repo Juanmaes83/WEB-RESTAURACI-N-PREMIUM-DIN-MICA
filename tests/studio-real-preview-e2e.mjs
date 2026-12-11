@@ -50,6 +50,9 @@ try{
     const dir=path.join('output','diag');fs.mkdirSync(dir,{recursive:true});
     const file=path.join(dir,`studio-half-orbit-${MODE}-cpu${diag.cpu}${process.env.DIAG_TAG?'-'+process.env.DIAG_TAG:''}.json`);fs.writeFileSync(file,JSON.stringify(out,null,2));
     console.log('DIAG_STUDIO_HALF_ORBIT '+JSON.stringify(out));
+    /* quién escribió el selector del iframe (valor, ms, pila corta), en una línea aparte que cabe en el registro */
+    try{const f=await (await page.locator('#studio-preview-frame').elementHandle())?.contentFrame();
+      const w=f?await f.evaluate(()=>window.__diagWrites||[]):[];console.log('DIAG_STUDIO_HALF_ORBIT_WRITES '+JSON.stringify(w.slice(-8)))}catch(e){console.log('DIAG_STUDIO_HALF_ORBIT_WRITES error '+e.message)}
     console.log('diagnóstico escrito en',file);
   };
   const step=async(label,fn)=>{const t=Date.now();try{const v=await fn();diag.steps.push({label,ms:Date.now()-t,ok:true});return v}catch(e){diag.steps.push({label,ms:Date.now()-t,ok:false});await dump(label,e);throw e}};
@@ -73,6 +76,12 @@ try{
     document.addEventListener('restaurant:config-applied',()=>push('config-applied',window.RestaurantStudioConfig?.get?.('motion.orbitalStyle')));
     const sel=document.getElementById('motion-orbital-style');if(sel){sel.addEventListener('change',()=>push('select-change',sel.value));new MutationObserver(()=>push('select-options',[...sel.options].some(o=>o.value==='half-orbit')?'con half-orbit':'sin half-orbit')).observe(sel,{childList:true})}
     push('diag-start',root.dataset.orbitalMotion);
+    /* pila de cada escritura del selector #motion-orbital-style (sin eventos no hay otra forma de verla) */
+    const W=window.__diagWrites=[],D=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+    Object.defineProperty(HTMLSelectElement.prototype,'value',{configurable:true,get(){return D.get.call(this)},set(v){
+      if(this.id==='motion-orbital-style'&&D.get.call(this)!==v)W.push({t:Math.round(performance.now()-t0),from:D.get.call(this),to:v,
+        stack:String(new Error().stack).split('\n').slice(2,7).map(l=>l.trim().replace(/https?:\/\/[^/]+\//,'').slice(0,90))});
+      D.set.call(this,v)}});
   });
 
   const mobile=await frame.evaluate(()=>({
