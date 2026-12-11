@@ -625,3 +625,47 @@ El valor comercial está en enseñar lo que distingue al local: ambiente, barra 
 - Plano, lista y vista 3D señalan la misma mesa. Cambiar de fecha, hora o número de comensales actualiza disponibilidad y vuelve a validar la selección.
 - Dos dispositivos que intentan confirmar la misma mesa y franja obtienen una sola confirmación. Probar también vencimiento de la retención, reintento sin reserva duplicada, cancelación que libera la mesa, separación entre restaurantes y comportamiento de las retenciones al reiniciar el servicio.
 - Studio conserva la configuración y las asociaciones de cada restaurante tras reabrir el proyecto. La confirmación real es requisito para pasar de piloto a uso operativo.
+
+## 11. Traspaso · sesión 2026-12-11 (cerrada por límite de tokens)
+
+Todo está subido; nada queda sólo en local. Reglas de siempre: borradores, sin fusionar, sin tocar `main` ni Producción, push normal (nunca `--force`), imágenes sólo con Nano Banana / Nano Banana 2 / Nano Banana 2.1 (`nano_banana_2_1`) y su PROVENANCE.
+
+### Hecho en esta sesión
+- **Reservas (#82, `feature/reservas` 426d6c4)**: la selección sigue al filtro de zona en plano, lista, 3D y ficha. Al cambiar a una zona sin la mesa elegida, la mesa se suelta y se avisa; al elegir una mesa de otra zona, el filtro salta a esa zona; la cámara 3D encuadra la zona. Las mesas atenuadas se pueden pulsar. Prueba class41: **85/85 con red y 85/85 con recursos locales**, con 8 comprobaciones nuevas «zona ·» y la espera de importación (`#undo-btn`).
+- **Visita inmersiva (#85, `feature/visita-inmersiva` f1a0702)**: carrera de foco del recorrido libre corregida; 54/54 en los dos modos y class43 en verde en CI.
+- **#84 (`fix/preview-guardado-obsoleto` 4973c13)**:
+  - la prueba de la carrera admite motores que ya leen la configuración en vivo (Depth Carousel tras 813408c) y exige que la carrera se provoque en al menos un motor (12/12 en los dos modos);
+  - el workflow motion-race instala `gsap`, sin el que el paso local fallaba.
+- **Rama de revisión `review/motores-27-30` (e1b1dfb, subida)**:
+  - fusiona reservas, visita (f1a0702) y #84; el conflicto de `class8-depth-carousel.js` se resolvió combinando la guarda de 813408c (configuración en vivo) con la de #84 (elección del selector);
+  - regresiones en serie, todas en verde: race ×2, studio-real-preview ×2, motion-pilot, class8 115/115, class24 24/24, class41 85/85, class43 54/54, class42 50/50 y project-model.
+  - **Pendiente**: comprobar que Vercel muestra el SHA e1b1dfb y la ruta del alias.
+- **seo-foundation (fallo en casi todas las ramas)**:
+  - Causa: en `main`, `importConfig` (app-v4.js) no reconoce la exportación v5 (`{format, project}`). Mezcla el sobre con los valores por defecto y la importación pierde la marca y el SEO propio, siempre y también en Chromium.
+  - La prueba pasaba porque su espera se cumplía antes de leer el archivo; en WebKit fallaba a veces. Diagnóstico en la rama `diag/seo-foundation-import` (c4ed7ae): WebKit falló 3 de 6.
+  - Arreglo: ya existe en **#68 (`fix/pestana-modulos`)**. Le he añadido la prueba endurecida (cc1fbe3), que espera el aviso de importación y comprueba el modo `custom` y la marca: pasa con #68 y falla siempre sobre `main`.
+  - Las ramas basadas en `main` (#82, #83, #85…) seguirán en rojo en seo-foundation hasta que #68 entre en su base. No es culpa de su código.
+- **#82 studio-preview rojo en CI**: es el intermitente de Half Orbit (`studio-real-preview-e2e.mjs:76`), que corrige #84; la rama de reservas no lo incluye.
+- **Relato de proceso (#67, `feature/relato-proceso` aed4571)**:
+  - el usuario pide el tomate en rodajas redondas de hamburguesa, como la cebolla, en lugar de la cuña, y que la cebolla salga también en las fases intermedias (en la 04 no aparece);
+  - generadas y subidas dos capas DEMO con `nano_banana_2_1`, 2 créditos cada una, en `assets/process-story/sources/` con su PROVENANCE.json.
+
+### Pendiente inmediato, por orden
+1. **Relato de proceso (#67)**:
+   - (a) quitar el fondo blanco a `sources/tomato-slices-nb21.png` y `sources/onion-rings-nb21.png` (Higgsfield `remove_background` o recorte local), guardarlas como capas;
+   - (b) en `scripts/process-story/build-assets.py`: etapa 01, sustituir `tomato` (cuña) por las rodajas; usar los aros solos en lugar de `onion-tomato`, o mantener ese montón si se ve bien; etapa 04, apilar carne → queso → rodaja de tomate → aros de cebolla → lechuga, en el orden de la 05; no tocar `assets/anatomy` (lo usa otro motor);
+   - (c) regenerar `anchors.json` y actualizarlo en `class4-config.js` y en el preset MAREA si cambia;
+   - (d) UI/UX del motor, a partir de la captura del usuario:
+     - en la etapa 1 el registro amplía la foto ×1,35 (`anchor.size` 0,175) y deja pan, tomate y queso fuera de cuadro; propuesta: un área segura (excluyendo la columna de texto y el raíl) y, cuando el contenido de la etapa no cabe, que el registro ceda y encuadre el contenido, con un movimiento de cámara entre etapas;
+     - el raíl 01–05 se superpone a las fotos;
+     - el «01» grande queda aislado abajo a la izquierda; llevarlo junto al texto (01 / 05);
+   - (e) actualizar `tests/class30-process-story-e2e.mjs`, que exige registro < 1 px en reposo (adaptarlo donde el registro ceda), probar en los dos modos, escritorio y móvil, y fusionar en review.
+2. Fusionar en review el `cc1fbe3` de #68 y comprobar Vercel.
+3. Actualizar los cuerpos de las PR #82, #84, #85, #68 y #67 con lo anterior (pie de Claude Code).
+4. Siguientes cortes previstos:
+   - M · Visita inmersiva perceptible (capas por escena, dolly y portal más marcados);
+   - N · medios MAREA propios (fotos de LÚMINA reutilizadas, corte aparte con Nano Banana 2.x);
+   - O · profundidad en Chef, Atmósfera y Origen, cocina, día/noche y un vídeo por zona: **preguntar presupuesto y modelo de vídeo antes de generar**.
+
+### Árboles de trabajo de la sesión (efímeros)
+Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origin/<rama>` y enlazar `node_modules`.
