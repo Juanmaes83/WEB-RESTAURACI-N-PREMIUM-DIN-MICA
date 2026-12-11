@@ -1047,7 +1047,8 @@ window.RestaurantDefaults.modules.immersiveVisit={
   scenes:[
     {id:'fachada',zone:'fachada',name:'La llegada',kicker:'Fachada',
       text:'La puerta entreabierta ya deja ver la sala, y las ventanas, sus mesas. Pasa por la puerta o asómate a una ventana.',
-      photo:{src:'assets/immersive-visit/fachada.webp'},focus:{x:0.5,y:0.55},
+      photo:{src:'assets/immersive-visit/fachada.webp'},
+      clip:{src:'assets/immersive-visit/fachada-clip.webm'},clipAlt:{src:'assets/immersive-visit/fachada-clip.mp4'},focus:{x:0.5,y:0.55},
       layers:[
         {role:'fondo',media:{src:'assets/immersive-visit/fachada-fondo.webp'},depth:0},
         {role:'medio',media:{src:'assets/immersive-visit/fachada-medio.webp'},depth:0.35},
@@ -1062,7 +1063,8 @@ window.RestaurantDefaults.modules.immersiveVisit={
       cta:{action:'next',label:'Entrar'},link:{label:'Cómo llegar',href:'#visit'}},
     {id:'sala',zone:'sala',name:'La sala',kicker:'Sala y barra',
       text:'Arcos de piedra, la barra de mármol y, por los arcos, la terraza al caer la tarde.',
-      photo:{src:'assets/immersive-visit/sala.webp'},focus:{x:0.5,y:0.45},
+      photo:{src:'assets/immersive-visit/sala.webp'},
+      clip:{src:'assets/immersive-visit/sala-clip.webm'},clipAlt:{src:'assets/immersive-visit/sala-clip.mp4'},focus:{x:0.5,y:0.45},
       layers:[
         {role:'fondo',media:{src:'assets/immersive-visit/sala-fondo.webp'},depth:0},
         {role:'medio',media:{src:'assets/immersive-visit/sala-mueble.webp'},depth:0.45},
@@ -1077,10 +1079,19 @@ window.RestaurantDefaults.modules.immersiveVisit={
         {x:0.718,y:0.4055,w:0.078,h:0.301,label:'Mirar la terraza por la reja de la derecha'}]}],
       cta:{action:'next'}},
     {id:'cocina',zone:'cocina',name:'La cocina',kicker:'Cocina',
-      text:'El pase y el fuego, cuando el restaurante tenga sus fotos.',cta:{action:'next'}},
+      text:'El pase y el fuego: aquí se termina cada plato antes de salir a la sala, que se ve por el arco.',
+      photo:{src:'assets/immersive-visit/cocina.webp'},
+      clip:{src:'assets/immersive-visit/cocina-clip.webm'},clipAlt:{src:'assets/immersive-visit/cocina-clip.mp4'},focus:{x:0.5,y:0.5},
+      layers:[
+        {role:'fondo',media:{src:'assets/immersive-visit/cocina-fondo.webp'},depth:0},
+        {role:'sujeto',media:{src:'assets/immersive-visit/cocina-sujeto.webp'},depth:0.5},
+        {role:'primer',media:{src:'assets/immersive-visit/cocina-primer.webp'},depth:1}
+      ],
+      cta:{action:'next'}},
     {id:'terraza',zone:'terraza',name:'La terraza',kicker:'Terraza',
       text:'Mesas sobre el mar al caer la tarde.',
-      photo:{src:'assets/immersive-visit/terraza.webp'},focus:{x:0.62,y:0.55},
+      photo:{src:'assets/immersive-visit/terraza.webp'},
+      clip:{src:'assets/immersive-visit/terraza-clip.webm'},clipAlt:{src:'assets/immersive-visit/terraza-clip.mp4'},focus:{x:0.62,y:0.55},
       layers:[
         {role:'fondo',media:{src:'assets/immersive-visit/terraza-nb3-fondo.webp'},depth:0},
         {role:'medio',media:{src:'assets/immersive-visit/terraza-nb3-medio.webp'},depth:0.45},

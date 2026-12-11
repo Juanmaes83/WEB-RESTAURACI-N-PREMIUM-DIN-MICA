@@ -67,14 +67,15 @@
   const writeScenes=l=>set(`${KEY}.scenes`,l);
   const editScene=(i,fn)=>{const l=scenesRaw();if(!l[i])return;l[i]=fn(l[i]);writeScenes(l)};
 
-  function mediaControl(label,current,onRef,key,onClear){
+  function mediaControl(label,current,onRef,key,onClear,kind='image'){
     const box=el('div','ivss-media');box.dataset.ivssMedia=key;
     const thumb=el('img','ivss-thumb');thumb.alt='';
     (async()=>{const m=current;if(!m)return;let u=m.src||'';if(m.ref){try{u=await media()?.url?.(m.ref)||u}catch{}}if(u)thumb.src=u})();
-    const up=el('label','upload-btn','Subir');const f=el('input');f.type='file';f.accept='image/*';f.hidden=true;f.dataset.ivssUpload=key;
-    f.onchange=async()=>{const file=f.files?.[0];if(!file)return;const ref=`${ns()}/${key.replace(/[:|]/g,'-')}-${Date.now().toString(36)}`;if(await save(file,ref)){onRef({ref});status('Foto guardada.')}};
+    if(kind==='video'){thumb.hidden=true;if(current)box.append(el('span','ivss-badge','VÍDEO'))}
+    const up=el('label','upload-btn','Subir');const f=el('input');f.type='file';f.accept=kind==='video'?'video/mp4,video/webm':'image/*';f.hidden=true;f.dataset.ivssUpload=key;
+    f.onchange=async()=>{const file=f.files?.[0];if(!file)return;const ref=`${ns()}/${key.replace(/[:|]/g,'-')}-${Date.now().toString(36)}`;if(await save(file,ref)){onRef({ref});status(kind==='video'?'Clip guardado.':'Foto guardada.')}};
     up.append(f);
-    const libb=button('Media Library');libb.onclick=async()=>{const c=await picker()?.open?.({kind:'image',title:label});if(c)onRef({ref:c.ref})};
+    const libb=button('Media Library');libb.onclick=async()=>{const c=await picker()?.open?.({kind,title:label});if(c)onRef({ref:c.ref})};
     box.append(thumb,el('span','ivss-k',label),up,libb);
     if(current&&onClear){const rm=button('Quitar','ivssClear',key);rm.onclick=onClear;box.append(rm)}
     if(current&&!current.ref&&current.src)box.append(el('span','ivss-badge ivss-demo','DEMO'));
@@ -166,9 +167,14 @@
         inp('Enlace secundario · texto','link.label',r.link?.label||''),
         inp('Enlace secundario · destino','link.href',r.link?.href||''));
       /* una foto propia nueva deja de casar con el paquete de capas (hecho sobre la anterior): la zona pasa a foto fija */
-      const photo=mediaControl('Foto original',M().media(r.photo),ref=>editScene(i,y=>({...y,photo:ref,...(Array.isArray(y.layers)&&y.layers.length?{useLayers:false}:{}),...(y.openingMask?{useOpeningMask:false}:{})})),`${x.id}:photo`);
+      const photo=mediaControl('Foto original',M().media(r.photo),ref=>editScene(i,y=>({...y,photo:ref,...(Array.isArray(y.layers)&&y.layers.length?{useLayers:false}:{}),...(y.openingMask?{useOpeningMask:false}:{}),...(y.clip?{useClip:false}:{})})),`${x.id}:photo`);
       if(Array.isArray(r.layers)&&r.layers.length)photo.append(el('p','studio-help','Si subes otra foto, la zona pasa a foto fija: las capas se hicieron sobre la foto anterior. Puedes volver a activarlas en «Avanzado».'));
       if(r.openingMask)photo.append(el('p','studio-help','También se desactiva su máscara de huecos (está registrada a la foto anterior); los huecos se recortan con sus rectángulos hasta que subas una máscara nueva.'));
+      /* clip en reposo (corte O): vídeo corto en bucle, sin sonido, que empieza en la foto */
+      const clip=mediaControl('Clip en reposo (vídeo corto en bucle, sin sonido, que empieza en esta foto)',M().media(r.clip),ref=>editScene(i,y=>({...y,clip:ref,useClip:true})),`${x.id}:clip`,r.clip?()=>editScene(i,y=>{const z={...y};delete z.clip;delete z.useClip;return z}):null,'video');
+      if(r.clip){const lab=el('label','ivss-check');const c=el('input');c.type='checkbox';c.checked=r.useClip!==false;c.dataset.ivssSceneField=`${i}:useClip`;
+        c.onchange=()=>editScene(i,y=>({...y,useClip:c.checked}));lab.append(c,document.createTextNode('Usar el clip (si cambias la foto se desactiva: ya no empieza en ella)'));clip.append(lab)}
+      photo.append(clip);
       /* avanzado: capas y portal */
       const adv=el('details','ivss-adv');adv.open=advIds.has(x.id);adv.append(el('summary','','Avanzado · capas, portal y aberturas'));
       const use=el('label','ivss-check');const uc=el('input');uc.type='checkbox';uc.checked=r.useLayers!==false;uc.dataset.ivssSceneField=`${i}:useLayers`;

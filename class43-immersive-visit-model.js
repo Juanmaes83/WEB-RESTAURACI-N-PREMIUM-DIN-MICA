@@ -62,6 +62,7 @@
     drift:true,                 // deriva lenta sin puntero (móvil): enseña la profundidad
     depthOfField:true,          // desenfoque del fondo en las escenas en capas
     liveOpenings:true,          // aberturas vivas: por puertas y ventanas se ve la zona de destino
+    clips:true,                 // clip por zona (corte O): la escena «respira» cuando se mira quieta
     scenes:[],
     demoMedia:false
   });
@@ -88,6 +89,10 @@
       portal,
       openings:(Array.isArray(x?.openings)?x.openings:[]).map(openingOf).filter(Boolean).slice(0,MAX_OPENINGS),
       openingMask:x?.useOpeningMask===false?null:media(x?.openingMask),   // una foto nueva la desactiva (Studio)
+      /* clip corto de la zona (vídeo en bucle, sin sonido) cuyo primer fotograma es la foto: se ve en
+         reposo y cede a las capas en cuanto el visitante mueve el puntero. Una foto nueva lo desactiva */
+      clip:x?.useClip===false?null:media(x?.clip),
+      clipAlt:x?.useClip===false?null:media(x?.clipAlt),   // otra codificación del mismo clip (MP4 H.264 para Safari)
       cta:{label:str(x?.cta?.label),action,href:action==='section'||action==='url'?safeHref(x?.cta?.href):''},
       link:x?.link&&safeHref(x.link.href)?{label:str(x.link.label,'Más'),href:safeHref(x.link.href)}:null,
       enabled:x?.enabled!==false
@@ -160,7 +165,7 @@
       mode:r.mode==='free'?'free':'guided',
       start:tour.some(x=>x.id===slug(r.start))?slug(r.start):(tour[0]?.id||''),
       intensity:clamp(num(r.intensity,D.intensity),0,1),
-      drift:r.drift!==false,depthOfField:r.depthOfField!==false,liveOpenings:r.liveOpenings!==false,
+      drift:r.drift!==false,depthOfField:r.depthOfField!==false,liveOpenings:r.liveOpenings!==false,clips:r.clips!==false,
       scenes:scenes.map(x=>({...x,openings:x.openings.filter(o=>o.to!==x.id&&scenes.some(y=>y.id===o.to))})),
       demoMedia:r.demoMedia===true
     };
@@ -242,6 +247,10 @@
   }
   /* Qué medios hacen falta para pintar una escena: capas si el paquete manda, foto si no */
   const mediaFor=x=>x?.layered?x.layers.map(l=>l.media):x?.photo?[x.photo]:[];
+  /* El clip de una zona, si procede: módulo con clips, zona con clip y ni movimiento reducido ni
+     ahorro de datos. Nunca se precarga: se pide al quedarse quieto en la zona */
+  const clipFor=(s,x,env={})=>s&&x&&s.clips!==false&&x.clip&&!env.reduced&&!env.saveData?x.clip:null;
+  const CLIP_DEPTH=.45;          // el clip se mueve con el avance como un plano intermedio
 
   /* ------------------------------------------------ aberturas vivas (corte M2) */
   /* Las aberturas que se ven: las que dan a una zona del recorrido (activa y con imagen) */
@@ -317,5 +326,5 @@
 
   return Object.freeze({DEFAULTS,ZONES,ZONE_LABELS,LAYER_ROLES,ACTIONS,MAX_SCENES,MAX_LAYERS,
     clamp,slug,media,safeHref,normalize,usable,tour,ready,indexOf,step,intensityOf,layerMotion,drift,blurOf,portalClip,portalPlan,toFrame,portalFocus,mediaFor,
-    MAX_OPENINGS,MAX_HOLES,THROUGH_FOLLOW,holesBox,openingsOf,openingTo,holeToFrame,throughPlan,throughMotion,crossPlan,holesSvg,HOLE_MIN,holeTarget,throughMedia,viewsOf,viewOpening});
+    MAX_OPENINGS,MAX_HOLES,THROUGH_FOLLOW,holesBox,openingsOf,openingTo,holeToFrame,throughPlan,throughMotion,crossPlan,holesSvg,HOLE_MIN,holeTarget,throughMedia,viewsOf,viewOpening,clipFor,CLIP_DEPTH});
 });

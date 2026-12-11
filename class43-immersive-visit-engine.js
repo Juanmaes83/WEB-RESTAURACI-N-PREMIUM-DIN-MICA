@@ -45,6 +45,10 @@
   let focusNow=null,crossing=false;   // encuadre en curso (paneo hasta un hueco) · cruce en marcha
   const probes=new Map();             // url de máscara → se pudo decodificar (si no, sin huecos)
   const POINTER_HOLD=2200;         // ms que manda el puntero tras moverse; luego vuelve la deriva
+  const CLIP_DELAY=1400;           // ms quieto en la zona antes de que el clip tome el relevo
+  const CLIP_ENTER=4000;           // al entrar en una zona, antes la deriva enseña su profundidad
+  let clipOn=false,clipTimer=0;   // clip en marcha (o pedido) · temporizador
+  let uni=0;                      // 0 = planos con su paralaje · 1 = todos con la transformación del clip (la foto)
   const urls=new Map();          // clave de medio → url resuelta
   const failed=new Set();        // escenas cuyas capas no cargaron (quedan en su foto)
 
@@ -101,9 +105,9 @@
     refs.holes=$('.ivs-holes',refs.stage);
     refs.stage.addEventListener('pointermove',onPointer);
     refs.stage.addEventListener('pointerleave',()=>{if(reduced())return;ptr={x:0,y:0};ptrAt=performance.now()-POINTER_HOLD+600;tick()});
-    stageIO=new IntersectionObserver(es=>{inView=es.some(e=>e.isIntersecting);tick()},{threshold:0});
+    stageIO=new IntersectionObserver(es=>{inView=es.some(e=>e.isIntersecting);onVis()},{threshold:0});
     stageIO.observe(refs.stage);
-    document.addEventListener('visibilitychange',tick);
+    document.addEventListener('visibilitychange',onVis);
     addEventListener('scroll',onScroll,{passive:true});
     addEventListener('resize',onScroll);
     reducedQ.addEventListener?.('change',onReduced);
@@ -114,7 +118,7 @@
   function unmount(){
     if(!mounted)return;
     stopAnims();cancelAnimationFrame(raf);looping=false;io?.disconnect();io=null;stageIO?.disconnect();stageIO=null;
-    document.removeEventListener('visibilitychange',tick);
+    document.removeEventListener('visibilitychange',onVis);hideClip();
     removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll);
     reducedQ.removeEventListener?.('change',onReduced);
     refs.sec?.remove();refs={};mounted=false;near=false;open=false;signature='';urls.clear();failed.clear();focusNow=null;crossing=false;
@@ -192,6 +196,15 @@
     const wall=$(':scope > .ivs-layer.is-holed',slot);
     if(wall){const W=refs.stage.clientWidth||1280,rest=M().layerMotion({depth:Number(wall.dataset.depth)||0,px:0,py:0,dolly:cur.d,intensity:M().intensityOf(s,x),focus:x.focus,width:W});
       placeOpenings(slot,rest,rest,cur.d,{imageRatio:ratioOf(wall),frameRatio:W/Math.max(1,refs.stage.clientHeight||1),focus:x.focus},reduced())}
+    const cm=M().clipFor(s,x,{reduced:reduced(),saveData:saveData()});
+    if(cm){const v=el('video','ivs-clip');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload='none';
+      v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;
+      v.style.objectPosition=pos;
+      /* con aberturas vivas, el clip lleva la MISMA máscara que la pared: por los huecos se sigue
+         viendo la zona de destino (el clip trae lo que la foto tenía detrás, que ya no es lo que se ve) */
+      const hw=$(':scope > .ivs-layer.is-holed',slot);
+      if(hw){['maskImage','webkitMaskImage','maskSize','webkitMaskSize','maskRepeat','webkitMaskRepeat','maskPosition','webkitMaskPosition'].forEach(k=>{v.style[k]=hw.style[k]});v.classList.add('is-holed')}
+      slot.append(v)}
     if(slot===slotOn())paintHoles();
     tick();
   }
@@ -311,7 +324,7 @@
   const pointerLed=now=>now-ptrAt<POINTER_HOLD;
   function target(now){
     if(reduced())return {x:0,y:0,d:0};
-    if(crossing)return {x:0,y:0,d:dolly};
+    if(crossing||clipOn)return {x:0,y:0,d:dolly};
     const led=pointerLed(now);
     const p=led?ptr:(s.drift?M().drift(now-t0):{x:0,y:0});
     return {x:p.x,y:p.y,d:dolly};
@@ -325,16 +338,21 @@
     const dt=lastPaint?Math.min(100,Math.max(1,now-lastPaint)):16.667;lastPaint=now;
     const a=still?1:1-Math.pow(1-.12,dt/16.667);
     cur={x:cur.x+(g.x-cur.x)*a,y:cur.y+(g.y-cur.y)*a,d:cur.d+(g.d-cur.d)*a};
+    /* con el clip pedido, los planos se ASIENTAN: todos convergen a la transformación del clip.
+       Registrados a la foto, su composición es entonces la foto, y el clip aparece encima sin salto */
+    const u0=clipOn&&!still?1:0;uni=still?u0:uni+(u0-uni)*a;if(Math.abs(u0-uni)<.002)uni=u0;
     const k=M().intensityOf(s,x),w=refs.stage.clientWidth||1280,focus=focusNow||x.focus;
     const dof=s.depthOfField&&on.dataset.mode==='layers'&&!still;
     let wall=null,wallM=null;
+    const cm=M().layerMotion({depth:M().CLIP_DEPTH,px:0,py:0,dolly:cur.d,intensity:k,focus,width:w});
+    const mix=m=>uni?{x:m.x+(cm.x-m.x)*uni,y:m.y+(cm.y-m.y)*uni,scale:m.scale+(cm.scale-m.scale)*uni}:m;
     $$(':scope > .ivs-layer',on).forEach(img=>{
       const depth=Number(img.dataset.depth)||0;
-      const m=M().layerMotion({depth,px:cur.x,py:cur.y,dolly:cur.d,intensity:k,focus,width:w});
+      const m=mix(M().layerMotion({depth,px:cur.x,py:cur.y,dolly:cur.d,intensity:k,focus,width:w}));
       img.style.transform=`translate3d(${m.x}px,${m.y}px,0) scale(${m.scale})`;
       if(focusNow){const p=posOf(focusNow);img.style.objectPosition=p;if(img.classList.contains('is-holed')){img.style.maskPosition=p;img.style.webkitMaskPosition=p}}
       if(img.classList.contains('is-holed')){wall=img;wallM=m}
-      const b=dof?M().blurOf({depth,dolly:cur.d,intensity:k}):0;
+      const b=dof?M().blurOf({depth,dolly:cur.d,intensity:k})*(1-uni):0;
       const f=b>.05?`blur(${b.toFixed(1)}px)`:'';
       if(img.dataset.blur!==f){img.dataset.blur=f;img.style.filter=f}
     });
@@ -344,8 +362,10 @@
       placeOpenings(on,wallM,rest,cur.d,{imageRatio:ratioOf(wall),frameRatio:w/Math.max(1,refs.stage.clientHeight||1),focus},still);
       paintHoles();
     }else wallNow=null;
-    const moving=Math.abs(g.x-cur.x)+Math.abs(g.y-cur.y)+Math.abs(g.d-cur.d)>.0015;
-    return !still&&(moving||(!pointerLed(now)&&s.drift)||pointerLed(now));
+    const v=$(':scope > .ivs-clip',on);
+    if(v){const t=`translate3d(${cm.x}px,${cm.y}px,0) scale(${cm.scale})`;if(v.style.transform!==t)v.style.transform=t}
+    const moving=Math.abs(g.x-cur.x)+Math.abs(g.y-cur.y)+Math.abs(g.d-cur.d)>.0015||uni!==u0;
+    return !still&&(moving||(!pointerLed(now)&&s.drift&&!clipOn)||pointerLed(now));
   }
   /* bucle sólo con la visita abierta, la escena a la vista y la pestaña activa */
   function tick(){
@@ -364,6 +384,7 @@
     const r=refs.stage.getBoundingClientRect();
     ptr={x:Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width)*2-1)),y:Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height)*2-1))};
     ptrAt=performance.now();
+    if(clipOn)hideClip();armClip(POINTER_HOLD+CLIP_DELAY);
     tick();
   }
   /* dolly guiado por el desplazamiento: 0 cuando la escena asoma por abajo, 1 cuando su borde
@@ -375,7 +396,53 @@
     dolly=t*t*(3-2*t);
     tick();
   }
-  function onReduced(){if(!mounted)return;refs.sec.classList.toggle('is-reduced',reduced());if(reduced())stopAnims();tick()}
+  function onReduced(){if(!mounted)return;refs.sec.classList.toggle('is-reduced',reduced());if(reduced()){stopAnims();hideClip()}else armClip();tick()}
+
+  /* ------------------------------------------------------------------ clip en reposo (corte O) */
+  /* Quieto en una zona con clip, las capas vuelven a su reposo y el clip (cuyo primer fotograma
+     es la foto) aparece encima con un fundido: la escena respira (velas, mar, cocina). Al mover
+     el puntero o el dedo, el clip se va y vuelve la profundidad. Fuera de la vista o con la
+     pestaña oculta, se pausa. Sin movimiento reducido ni ahorro de datos; nunca se precarga. */
+  const saveData=()=>!!navigator.connection?.saveData;
+  const clipEl=()=>open?$(':scope > .ivs-clip',slotOn()):null;
+  function armClip(ms=CLIP_DELAY){
+    clearTimeout(clipTimer);
+    if(!open||reduced()||!clipEl())return;
+    clipTimer=setTimeout(showClip,ms);
+  }
+  async function showClip(){
+    const v=clipEl(),x=scene();if(!v||!x||busy||crossing||reduced())return;
+    const now=performance.now();if(pointerLed(now))return armClip(POINTER_HOLD-(now-ptrAt)+CLIP_DELAY);
+    const m=M().clipFor(s,x,{reduced:reduced(),saveData:saveData()});if(!m)return;
+    clipOn=true;refs.sec.dataset.ivsClip='loading';tick();          // las capas, a su reposo
+    if(!v.dataset.sources){
+      /* las fuentes, al pedirlo: WebM (VP9) y, si la hay, la otra codificación (MP4 H.264) */
+      const list=(await Promise.all([m,x.clipAlt].filter(Boolean).map(resolve))).filter(Boolean);
+      if(!list.length||!v.isConnected||!clipOn){if(clipOn){clipOn=false;delete refs.sec.dataset.ivsClip;tick()}return}
+      const type=u=>/\.webm(\?|#|$)/i.test(u)?'video/webm':/\.mp4(\?|#|$)/i.test(u)?'video/mp4':'';
+      list.forEach((u,k)=>{const so=document.createElement('source');so.src=u;const t=type(u);if(t)so.type=t;
+        if(k===list.length-1)so.addEventListener('error',clipFailed);v.append(so)});
+      v.dataset.sources=String(list.length);v.load();
+    }
+    if(!inView||document.hidden)return;
+    try{await v.play()}catch{return}
+    const t1=performance.now();
+    while(clipOn&&uni<.985&&performance.now()-t1<2500)await new Promise(r=>requestAnimationFrame(r));
+    if(clipOn&&v.isConnected&&v===clipEl()){v.classList.add('is-playing');refs.sec.dataset.ivsClip='playing'}
+  }
+  /* ninguna fuente se pudo reproducir: la zona se queda en sus capas */
+  function clipFailed(e){const v=e.target.closest?.('.ivs-clip')||e.target.parentNode;const mine=v===clipEl();v?.remove?.();
+    if(mine&&clipOn){clipOn=false;delete refs.sec?.dataset.ivsClip;tick()}}
+  function hideClip(){
+    clearTimeout(clipTimer);clipOn=false;
+    if(refs.sec)delete refs.sec.dataset.ivsClip;
+    (refs.stage?$$('.ivs-clip',refs.stage):[]).forEach(v=>{v.classList.remove('is-playing');setTimeout(()=>{if(!v.classList.contains('is-playing'))v.pause()},700)});
+  }
+  function onVis(){
+    const v=clipEl();
+    if(v&&clipOn){if(inView&&!document.hidden)showClip();else v.pause()}
+    tick();
+  }
   function stopAnims(){anim.forEach(a=>a.cancel?.());anim=[];busy=false;refs.sec?.classList.remove('is-moving')}
 
   /* ------------------------------------------------------------------ recorrido */
@@ -391,12 +458,12 @@
     else refs.stage.focus({preventScroll:true});
     const on=slotOn();await fill(on,scene());
     if(!mounted||!open)return;
-    preloadNext();onScroll();
+    preloadNext();onScroll();armClip(CLIP_ENTER);
     say(`${scene().name}. ${index+1} ${s.labels.of} ${tour().length}`);
   }
   function exit(){
     if(!open)return;
-    stopAnims();open=false;
+    stopAnims();hideClip();open=false;
     refs.stage.hidden=true;refs.ui.hidden=true;refs.cover.hidden=false;refs.sec.classList.remove('is-open');
     refs.explore.focus({preventScroll:true});
   }
@@ -409,6 +476,7 @@
     /* ocupado desde YA (también mientras se decodifica la zona que entra): un segundo
        clic o tecla en ese intervalo no puede arrancar otra transición a medias */
     busy=true;refs.sec.classList.add('is-moving');
+    hideClip();$$(':scope > .ivs-clip',slotOn()).forEach(v=>{v.style.transition='none';v.pause()});   // el cambio parte de las capas
     delete refs.sec.dataset.ivsPortal;delete refs.sec.dataset.ivsPan;   // nada del cambio anterior
     reveal();
     index=i;paintCard();
@@ -431,7 +499,7 @@
       if(box){
         await crossOpening(on,off,prevScene,live,box,hi);
         busy=false;refs.sec.classList.remove('is-moving');
-        on.replaceChildren();preloadNext();paintHoles();tick();
+        on.replaceChildren();preloadNext();paintHoles();tick();armClip(CLIP_ENTER);
         say(`${scene().name}. ${index+1} ${s.labels.of} ${tour().length}`);
         return;
       }
@@ -482,7 +550,7 @@
       busy=false;refs.sec.classList.remove('is-moving');
     }
     on.replaceChildren();
-    preloadNext();tick();
+    preloadNext();tick();armClip(CLIP_ENTER);
     say(`${scene().name}. ${index+1} ${s.labels.of} ${tour().length}`);
   }
 
@@ -610,7 +678,7 @@
       /* otro recorrido (otra marca importada, la zona abierta ya no existe): a la portada */
       if(open&&keepId&&k<0)exit();
       if(near)await loadCover();
-      if(open){paintIndex();paintCard();await fill(slotOn(),scene());preloadNext()}
+      if(open){hideClip();paintIndex();paintCard();await fill(slotOn(),scene());preloadNext();armClip(CLIP_ENTER)}
     }).catch(err=>{console.error('[immersive-visit]',err);signature=''});
     return chain;
   }
@@ -634,9 +702,11 @@
         via:refs.sec.dataset.ivsVia||'',busy,reduced:reduced(),near,loaded:[...urls.values()].filter(Boolean),failed:[...failed],
         cover:{visible:!refs.cover.hidden,src:refs.coverImg.getAttribute('src')||''},demo:!refs.demo.hidden,dolly:+dolly.toFixed(3),
         motion:{x:+cur.x.toFixed(3),y:+cur.y.toFixed(3),dolly:+cur.d.toFixed(3),led:reduced()?'none':pointerLed(performance.now())?'pointer':(s.drift?'drift':'none'),
-          looping,inView,drift:s.drift,depthOfField:s.depthOfField},
+          looping,inView,drift:s.drift,depthOfField:s.depthOfField,settled:+uni.toFixed(3)},
         blur:$$(':scope > .ivs-layer',on||refs.sec).map(i=>i.style.filter||''),
         liveOpenings:s.liveOpenings,
+        clip:(()=>{const v=on?$(':scope > .ivs-clip',on):null;return {enabled:s.clips,has:!!v,src:v?.currentSrc||'',sources:v?[...v.querySelectorAll('source')].map(x=>x.getAttribute('src')):[],
+          state:refs.sec.dataset.ivsClip||'',playing:!!v&&v.classList.contains('is-playing')&&!v.paused,time:v?+v.currentTime.toFixed(2):0,transform:v?.style.transform||''}})(),
         holed:on?$$(':scope > .ivs-layer.is-holed',on).map(i=>({role:i.dataset.role,mask:i.dataset.mask,maskPosition:i.style.maskPosition||i.style.webkitMaskPosition||''})):[],
         openings:on?$$(':scope > .ivs-through',on).map(b=>({to:b.dataset.to,view:Number(b.dataset.view||0),holes:(b.dataset.holes||'').split(',').filter(Boolean).map(Number),clip:b.style.clipPath||'',transform:b.style.transform,
           layers:$$(':scope > .ivs-tlayer',b).map(i=>({role:i.dataset.role,src:i.getAttribute('src')||'',transform:i.style.transform})),
