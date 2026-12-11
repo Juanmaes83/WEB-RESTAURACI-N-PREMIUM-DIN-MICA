@@ -10,8 +10,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Diecisiete PR en borrador de esta línea (#64 a #81), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 40.
+- Dieciocho PR en borrador de esta línea (#64 a #82), ninguna fusionada, nada en Producción.
+  - Motores: Class 27 a 41.
   - Además: el arreglo de «Módulos» (#68), este documento (#70) y las pruebas con red y con recursos locales (#77).
 - Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
 - Tras unir el Muro (Class 38) en la rama de revisión se han vuelto a pasar, en serie y en los dos modos, el Muro, Pedido, Lupa, Módulos, la ficha compartida, la Preview real del Studio y el Project State (sección 7.1).
@@ -19,7 +19,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 - Un documento de Google con cuatro prompts y su código, auditado.
 - Tras unir el Medidor (Class 39) en la rama de revisión (commit `927649c`) se han vuelto a pasar en serie el Medidor y el Muro en los dos modos, y Lupa, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir la Luz rasante (Class 40) en la rama de revisión (commit `8316b7f`) se han vuelto a pasar en serie: Luz rasante en los dos modos (116/116), Medidor 123/123, Muro 54/54, Lupa 58/58, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
-- Siguiente pieza: **Reservas con elección de mesa** (sección 4.10).
+- Tras unir Reservas (Class 41) en la rama de revisión (commit `5bc6a5d`) se han vuelto a pasar en serie: Reservas en los dos modos (78/78), Luz rasante 116/116, Muro 54/54, Medidor 123/123, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
+- Siguiente pieza: **Del obrador a la caja** (sección 4.11).
 
 ### 1.1 Hecho
 
@@ -40,6 +41,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #77 | Pruebas reproducibles: la misma suite con red real y con GSAP de npm y fotos locales | (encargo del usuario) | remote-resources 9/9 · class21 49/49 · studio-real-preview, en los dos modos | Borrador |
 | #78 | Class 38 · Muro de la carta (la carta entera en un muro que se arrastra por filas y columnas y da la vuelta; al pasar, segunda vista y etiqueta con nombre y precio; el clic abre la ficha y desde ella el Pedido) | prompt street-drop | 53/53 en su rama · 54/54 en revisión (con Pedido), en los dos modos | Borrador |
 | #80 | Class 39 · Medidor (dial semicircular que traduce un atributo del plato —picante por defecto; curación, maduración o graduación desde el Studio— y filtra la carta por intensidad; aguja con muelle, cifra que es la lectura de la aguja, «Sin dato», valores de demostración marcados) | vídeos 093104 MOLTEN y 234831 sprig | 123/123 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
+| #82 | Class 41 · Reservas con elección de mesa (plano 2D, lista accesible y vista 3D de las mismas mesas; fecha, hora y comensales; retención con cuenta atrás, confirmación o solicitud; foto «vista desde la mesa»; disponibilidad SIMULADA y contrato de proxy probado con un doble tipo OpenResto) | sección 10 | 78/78 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 | #81 | Class 40 · Luz rasante (la foto cenital del plato reiluminada en WebGL con su mapa de normales; la luz sigue al cursor, al dedo, al teclado o al scroll; sombra de contacto, «Foto original»; 12 mapas DEMO con Nano Banana 2.1) | vídeo 234239 SHIO | 116/116 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 
 Cada PR lleva:
@@ -274,7 +276,19 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 - **Referencia:** vídeo 234239 SHIO, taller de luz.
 
-### 4.10 Módulo «Reservas con elección de mesa» · **EN COLA**
+### 4.10 Módulo «Reservas con elección de mesa» — Class 41 · **HECHO (piloto simulado)**, PR #82 (rama `feature/reservas`)
+
+> Hecho el 11/12/2026. PR en borrador apilada sobre `feature/muro-carta` (#78). Detalle en `docs/CLASS-41-RESERVATIONS.md`; vídeos en `tests/video/reservations-*.mp4`.
+> - **Commit probado:** `51c631b` (rama) y `5bc6a5d` (revisión). class41 **78/78 con red y 78/78 con recursos locales** en los dos. En la rama: class38, class21, studio-real-preview y project-model PASS. En la revisión: class40 116/116, class39 123/123, class38 54/54, class21, studio-real-preview y project-model PASS.
+> - **Preview:** desplegada en Vercel con `5bc6a5d` (READY); `class41-reservations-model.js` servido coincide con el commit.
+> - **Medios:** 6 fotos DEMO «vista desde la mesa» (3 LÚMINA, 3 MAREA) con **Nano Banana 2.1**, 9 créditos. Procedencia en `assets/reservations/PROVENANCE.json`.
+> - **PENDIENTE:** la prueba real entre dos dispositivos contra un OpenResto de pruebas autorizado (falta la instancia y dónde alojar el proxy); el adaptador para importar el plano del proveedor; las fotos reales de cada mesa.
+> **Cómo probarlo en la Preview:**
+> 1. Studio → pestaña **Reservas** → activar → «Publicar». Pulsa «Reservar» en la barra superior.
+> 2. Elige fecha, hora y comensales; toca una mesa en el plano, en la lista o en «Vista 3D»: las tres vistas señalan la misma mesa. Las mesas que no caben o están ocupadas dicen por qué.
+> 3. «Reservar esta mesa» la retiene con cuenta atrás; rellena nombre y email y confirma. El Reservado (R) se **solicita**: lo asigna el personal.
+> 4. Dos pestañas: la mesa retenida en una aparece ocupada en la otra.
+> 5. Teclado: flechas en el plano, Escape cierra. Importa `presets/MAREA-RESERVAS.json` para MAREA.
 
 **Responsable:** Claude Code. Entra al final de la cola de la sección 4, después de Luz rasante. Empezar por el piloto visual y continuar con la prueba de reservas reales en un entorno aislado. [Especificación y criterios de aceptación](#10-encargo-en-cola-para-claude-code--reservas-con-elecci%C3%B3n-de-mesa)
 
@@ -345,12 +359,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/muro-carta` | #78 | Class 38 |
 | `feature/medidor` | #80 | Class 39 (base: `feature/muro-carta`) |
 | `feature/luz-rasante` | #81 | Class 40 (base: `feature/muro-carta`) |
+| `feature/reservas` | #82 | Class 41 (base: `feature/muro-carta`) |
 
 Más dos ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
 
-**Siguiente pieza:** 4.10 Reservas con elección de mesa. Después van 4.11 Del obrador a la caja y 4.12 Visita inmersiva, según la sección 4.
+**Siguiente pieza:** 4.11 Del obrador a la caja. Después va 4.12 Visita inmersiva, según la sección 4.
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -522,7 +537,7 @@ El valor comercial está en enseñar lo que distingue al local: ambiente, barra 
 
 ## 10. Encargo en cola para Claude Code · Reservas con elección de mesa
 
-**Decisión de producto:** módulo independiente de Reservas. El recorrido 2.5D sigue siendo la Visita inmersiva de la sección 9. Reservas se abre directamente desde «Reservar», aunque Visita esté apagada. La inmersión dentro de Reservas ayuda a decidir dónde sentarse, desde el plano 2D o desde la vista 3D opcional. **Responsable:** Claude Code. **Estado:** en cola de implementación como módulo 4.10. La investigación y el alcance del piloto están definidos.
+**Decisión de producto:** módulo independiente de Reservas. El recorrido 2.5D sigue siendo la Visita inmersiva de la sección 9. Reservas se abre directamente desde «Reservar», aunque Visita esté apagada. La inmersión dentro de Reservas ayuda a decidir dónde sentarse, desde el plano 2D o desde la vista 3D opcional. **Responsable:** Claude Code. **Estado:** piloto simulado HECHO como Class 41 (PR #82, sección 4.10). Pendiente la prueba real con un OpenResto de pruebas autorizado.
 
 ### Recorrido del cliente y configuración de Studio
 
