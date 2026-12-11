@@ -268,9 +268,10 @@ window.RestaurantDefaults.modules.processStory={
       "title": "Empieza en el mercado.",
       "text": "Carne de vaca madurada, pan de masa madre del obrador de al lado y la huerta de la semana.",
       "image": {
-        "src": "assets/process-story/lumina/01-elegir.webp"
+        "src": "assets/process-story/lumina/01-elegir.webp",
+        "content": {"x0": 0.3475, "y0": 0.148, "x1": 0.9425, "y1": 0.916}
       },
-      "anchor": {"x": 0.4375, "y": 0.516, "size": 0.175},
+      "anchor": {"x": 0.45, "y": 0.516, "size": 0.175},
       "bg": "#efe6d6",
       "ink": "#2a1d14",
       "light": {
@@ -285,7 +286,8 @@ window.RestaurantDefaults.modules.processStory={
       "title": "Fuego vivo.",
       "text": "La carne se marca sin prisa sobre hierro muy caliente: costra por fuera, jugosa por dentro.",
       "image": {
-        "src": "assets/process-story/lumina/02-marcar.webp"
+        "src": "assets/process-story/lumina/02-marcar.webp",
+        "content": {"x0": 0.36, "y0": 0.286, "x1": 0.7775, "y1": 0.754}
       },
       "anchor": {
         "x": 0.5687,
@@ -306,7 +308,8 @@ window.RestaurantDefaults.modules.processStory={
       "title": "El queso, en el último momento.",
       "text": "Cheddar curado que se funde con el calor que guarda la carne.",
       "image": {
-        "src": "assets/process-story/lumina/03-fundir.webp"
+        "src": "assets/process-story/lumina/03-fundir.webp",
+        "content": {"x0": 0.2975, "y0": 0.248, "x1": 0.6525, "y1": 0.753}
       },
       "anchor": {
         "x": 0.475,
@@ -325,9 +328,10 @@ window.RestaurantDefaults.modules.processStory={
       "id": "montar",
       "kicker": "Sobre la tabla",
       "title": "Se monta al momento.",
-      "text": "Salsa de la casa, lechuga y tomate de temporada. Nada espera en la cocina.",
+      "text": "Salsa de la casa, tomate en rodajas, cebolla morada y lechuga de temporada. Nada espera en la cocina.",
       "image": {
-        "src": "assets/process-story/lumina/04-montar.webp"
+        "src": "assets/process-story/lumina/04-montar.webp",
+        "content": {"x0": 0.21, "y0": 0.31, "x1": 0.74, "y1": 0.929}
       },
       "anchor": {
         "x": 0.4756,
@@ -348,7 +352,8 @@ window.RestaurantDefaults.modules.processStory={
       "title": "La de la casa.",
       "text": "Así sale cada vez: del mercado a tu mesa en menos de diez minutos.",
       "image": {
-        "src": "assets/process-story/lumina/05-servir.webp"
+        "src": "assets/process-story/lumina/05-servir.webp",
+        "content": {"x0": 0.3912, "y0": 0.194, "x1": 0.8838, "y1": 0.845}
       },
       "anchor": {"x": 0.6306, "y": 0.631, "size": 0.3962},
       "bg": "#f3e9da",

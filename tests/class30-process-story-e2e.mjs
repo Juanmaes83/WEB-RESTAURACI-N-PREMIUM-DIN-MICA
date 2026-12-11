@@ -4,9 +4,13 @@
 
      1. REGISTRO: en cada etapa, y a mitad de cada fundido (con la «respiración» de
         escala incluida), el punto del protagonista de CADA foto visible cae en el punto
-        de encuadre y con la anchura de encuadre (medido en el DOM: rect de la foto ×
-        ancla declarada, sin usar la matemática del motor). En 01 y 05 (luz neutra) el píxel
-        de captura en ese punto es el de la foto original en su ancla;
+        de la cámara y con su anchura (medido en el DOM: rect de la foto × ancla declarada,
+        sin usar la matemática del motor). En 01 y 05 (luz neutra) el píxel de captura en
+        ese punto es el de la foto original en su ancla;
+     1b. ÁREA SEGURA: en reposo TODO el contenido de cada foto (su caja declarada) cabe en
+        el área libre de texto, raíl y barras fijas; el registro sólo cede donde no cabe
+        (01 en escritorio) y en las demás etapas el protagonista sigue en el encuadre; entre
+        01 y 02 la cámara viaja de forma continua; el contador «01 / 05» va con el texto;
      2. el fundido es de placa a placa: en reposo una sola etapa visible; la etapa activa
         (número, titular) cambia a mitad; ida y vuelta da el mismo estado;
      3. LUZ: se interpola de forma continua y monótona; en MAREA dos etapas usan la MISMA
@@ -67,6 +71,13 @@ const registration=page=>page.evaluate(()=>{
   return {frame:st.frame,shots:S.shots().filter(s=>s.visible&&s.opacity>0).map(s=>({id:s.id,opacity:s.opacity,
     x:s.rect.left+s.anchor.x*s.rect.w,y:s.rect.top+s.anchor.y*s.rect.h,size:s.anchor.size*s.rect.w,w:s.rect.w}))};
 });
+/* contenido de cada foto visible en pantalla (su caja declarada, medida desde el DOM) */
+const contentRects=page=>page.evaluate(()=>{
+  const S=window.RestaurantProcessStory,st=S.state();
+  return {safe:st.safe,view:st.view,frame:st.frame,base:st.base,shots:S.shots().filter(s=>s.visible&&s.opacity>0).map(s=>({id:s.id,
+    l:s.rect.left+s.content.x0*s.rect.w,r:s.rect.left+s.content.x1*s.rect.w,t:s.rect.top+s.content.y0*s.rect.h,b:s.rect.top+s.content.y1*s.rect.h}))};
+});
+const outside=c=>Math.max(0,...c.shots.map(s=>Math.max(c.safe.left-s.l,s.r-(c.safe.left+c.safe.w),c.safe.top-s.t,s.b-(c.safe.top+c.safe.h))));
 const regError=r=>Math.max(0,...r.shots.map(s=>Math.max(Math.abs(s.x-r.frame.x),Math.abs(s.y-r.frame.y),Math.abs(s.size-r.frame.size))));
 /* a mitad del fundido la «respiración» agranda la escena: el punto sigue clavado y las dos
    fotos miden lo mismo (el protagonista no cambia de tamaño al cambiar de foto) */
@@ -103,17 +114,37 @@ async function journey(label,viewport,extra={}){
   check(`${label} · monta ${n} etapas con su raíl y su número`,s0.count===5&&s0.number==='01'&&await page.locator('#process-story .ps-dot').count()===5,`${s0.count} · ${s0.number} · ${s0.title}`);
 
   /* 1 · registro en reposo y a mitad de cada fundido */
-  const rest=[],mid=[],meatAt=[];
+  const rest=[],mid=[],meatAt=[],fit=[];
   for(let i=0;i<n;i++){
-    await at(page,i*seg);const r=await registration(page);rest.push(r);
+    await at(page,i*seg);const r=await registration(page);rest.push(r);fit.push(await contentRects(page));
     if([0,4].includes(i))meatAt.push([await pixel(page,r.frame.x,r.frame.y),await sourcePixel(page,i)]);
   }
   check(`${label} · en reposo cada etapa muestra UNA foto, con el protagonista en el punto de encuadre`,rest.every(r=>r.shots.length===1)&&rest.every(r=>regError(r)<1),
     rest.map(r=>`${r.shots[0]?.id}:${regError(r).toFixed(2)}px`).join(' '));
+  check(`${label} · área segura: en reposo todo el contenido de cada etapa cabe (sin texto, raíl ni barras)`,fit.every(c=>c.safe&&c.shots.length===1&&outside(c)<1.5),
+    fit.map(c=>`${c.shots[0]?.id}:${outside(c).toFixed(1)}px`).join(' '));
+  const kept=fit.filter(c=>c.view.k===1&&c.view.dx===0&&c.view.dy===0);
+  check(`${label} · el registro sólo cede donde no cabe: las demás etapas siguen en el encuadre`,kept.length>=2&&kept.every(c=>Math.abs(c.frame.x-c.base.x)<1&&Math.abs(c.frame.y-c.base.y)<1&&Math.abs(c.frame.size-c.base.size)<1),
+    fit.map(c=>`${c.shots[0]?.id}:k${c.view.k}${c.view.dx?` dx${Math.round(c.view.dx)}`:''}${c.view.dy?` dy${Math.round(c.view.dy)}`:''}`).join(' '));
+  if(label==='escritorio')check('escritorio · en 01 (todo el mercado) el registro cede y encuadra la etapa entera',fit[0].view.k<1,`k=${fit[0].view.k} dx=${fit[0].view.dx}`);
+  const ui=await page.evaluate(()=>{const q=s=>document.querySelector(s),r=s=>q(s)?.getBoundingClientRect();
+    const bar=[...document.querySelectorAll('.mobile-actions')].find(n=>getComputedStyle(n).position==='fixed'&&getComputedStyle(n).display!=='none');
+    return {inCopy:!!q('#process-story .ps-copy .ps-count .ps-number'),count:[...document.querySelectorAll('#process-story .ps-count > span')].map(n=>n.textContent.trim()).join(' '),
+      active:window.RestaurantProcessStory.state().number,
+      rail:r('#process-story .ps-rail'),barTop:bar?bar.getBoundingClientRect().top:null}});
+  check(`${label} · el contador «NN / 05» va con el texto de la etapa`,ui.inCopy&&ui.count===`${ui.active} / 05`,ui.count);
+  check(`${label} · el raíl no queda tapado por la barra fija del sitio`,ui.barTop===null||ui.rail.bottom<=ui.barTop+.5,`raíl ${Math.round(ui.rail.bottom)} · barra ${ui.barTop===null?'—':Math.round(ui.barTop)}`);
+  check(`${label} · el raíl no pisa el contenido de ninguna etapa`,fit.every(c=>c.shots.every(s=>s.r<=ui.rail.left+.5||s.l>=ui.rail.right-.5||s.b<=ui.rail.top+.5||s.t>=ui.rail.bottom-.5)));
+  /* la cámara viaja de 01 a 02 sin saltos: continua y monótona entre las dos vistas */
+  {const cams=[];for(let q=0;q<=12;q++){await at(page,seg*q/12);cams.push((await registration(page)).frame)}
+   const mono=k=>{const d=cams[12][k]-cams[0][k];return cams.every((c,i)=>!i||(c[k]-cams[i-1][k])*Math.sign(d)>=-.5)&&cams.every((c,i)=>!i||Math.abs(c[k]-cams[i-1][k])<=Math.abs(d)*.35+1)};
+   check(`${label} · entre 01 y 02 la cámara se mueve de forma continua (punto y tamaño)`,mono('x')&&mono('y')&&mono('size'),
+     `x ${Math.round(cams[0].x)}→${Math.round(cams[12].x)} · tamaño ${Math.round(cams[0].size)}→${Math.round(cams[12].size)}`)}
   check(`${label} · el píxel de pantalla en el punto de encuadre es el de la foto en su ancla (01 y 05, luz neutra)`,meatAt.every(([a,b])=>near(a,b)),meatAt.map(([a,b])=>`${a}≈${b}`).join(' · '));
   for(let k=0;k<n-1;k++){await at(page,(k+.5)*seg);mid.push(await registration(page))}
   check(`${label} · a mitad de cada fundido las DOS fotos mantienen el registro`,mid.every(r=>r.shots.length===2&&midError(r)<1),mid.map(r=>`${r.shots.map(s=>s.id).join('>')}:${midError(r).toFixed(2)}px`).join(' '));
-  const breathe=mid[0].shots.find(s=>s.id===ids[0]).w/rest[0].shots[0].w;
+  /* la respiración se mide contra la cámara del momento (que puede estar viajando) */
+  const breathe=mid[0].shots.find(s=>s.id===ids[0]).size/mid[0].frame.size;
   check(`${label} · la «respiración» escala alrededor del protagonista (sin moverlo)`,breathe>1.03&&breathe<1.07&&midError(mid[0])<1,`×${breathe.toFixed(3)}`);
   check(`${label} · fundido: la foto que entra, a media opacidad`,mid.every(r=>Math.abs(r.shots.find(s=>s.opacity<1)?.opacity-.5)<.02),mid.map(r=>r.shots.map(s=>s.opacity.toFixed(2)).join('/')).join(' '));
 
@@ -254,10 +285,15 @@ await journey('móvil',{width:390,height:844},{isMobile:true});
   check('Studio · sin registro, cada foto cubre el escenario (modo galería)',cover);
   await page.locator(`#studio [data-ps-path="${KEY}.motion.register"]`).check();
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('modules.processStory.motion.register')===true);
-  await page.evaluate(k=>{const r=document.querySelector(`#studio [data-ps-path="${k}.frame.desktop.x"]`);r.value='0.5';r.dispatchEvent(new Event('change',{bubbles:true}))},KEY);
-  await page.waitForTimeout(700);await ready(page);
-  const fx=await at(page,.25);
-  check('Studio · el encuadre se mueve desde el Studio y el registro lo sigue',Math.abs(fx.frame.x-fx.stage.left-.5*fx.stage.w)<1&&regError(await registration(page))<1,`${fx.frame.x.toFixed(1)}px`);
+  const frameX=async v=>{await page.evaluate(([k,v])=>{const r=document.querySelector(`#studio [data-ps-path="${k}.frame.desktop.x"]`);r.value=String(v);r.dispatchEvent(new Event('change',{bubbles:true}))},[KEY,v]);
+    await page.waitForTimeout(700);await ready(page);return at(page,.25)};
+  const fx=await frameX(.72);
+  check('Studio · el encuadre se mueve desde el Studio y el registro lo sigue',Math.abs(fx.frame.x-fx.stage.left-.72*fx.stage.w)<1&&regError(await registration(page))<1,`${fx.frame.x.toFixed(1)}px`);
+  /* un encuadre metido en la columna de texto no tapa nada: la etapa se aparta del texto */
+  const fin=await frameX(.3),cin=await contentRects(page);
+  check('Studio · un encuadre sobre el texto no lo pisa: la etapa queda en el área segura',outside(cin)<1.5&&cin.view.dx>0&&regError(await registration(page))<1,
+    `pedido ${(fin.stage.left+.3*fin.stage.w).toFixed(0)}px → ${fin.frame.x.toFixed(0)}px`);
+  await frameX(.5);
 
   const pageState=pg=>pg.evaluate(()=>({title:window.RestaurantStudioConfig.get('modules.processStory.stages')[1].title,
     shown:[...document.querySelectorAll('#process-story .ps-stitle')].map(n=>n.textContent).join(''),

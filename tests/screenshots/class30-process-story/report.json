@@ -1,6 +1,6 @@
 {
-  "passed": 49,
-  "total": 49,
+  "passed": 63,
+  "total": 63,
   "status": "PASS",
   "checks": [
     {
@@ -11,12 +11,47 @@
     {
       "name": "escritorio · en reposo cada etapa muestra UNA foto, con el protagonista en el punto de encuadre",
       "ok": true,
-      "detail": "elegir:0.01px marcar:0.00px fundir:0.01px montar:0.00px servir:0.01px"
+      "detail": "elegir:0.00px marcar:0.00px fundir:0.01px montar:0.00px servir:0.01px"
+    },
+    {
+      "name": "escritorio · área segura: en reposo todo el contenido de cada etapa cabe (sin texto, raíl ni barras)",
+      "ok": true,
+      "detail": "elegir:0.0px marcar:0.0px fundir:0.0px montar:0.0px servir:0.0px"
+    },
+    {
+      "name": "escritorio · el registro sólo cede donde no cabe: las demás etapas siguen en el encuadre",
+      "ok": true,
+      "detail": "elegir:k0.7278 dx-212 marcar:k1 fundir:k1 montar:k1 servir:k1"
+    },
+    {
+      "name": "escritorio · en 01 (todo el mercado) el registro cede y encuadra la etapa entera",
+      "ok": true,
+      "detail": "k=0.7278 dx=-212.27"
+    },
+    {
+      "name": "escritorio · el contador «NN / 05» va con el texto de la etapa",
+      "ok": true,
+      "detail": "05 / 05"
+    },
+    {
+      "name": "escritorio · el raíl no queda tapado por la barra fija del sitio",
+      "ok": true,
+      "detail": "raíl 548 · barra —"
+    },
+    {
+      "name": "escritorio · el raíl no pisa el contenido de ninguna etapa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · entre 01 y 02 la cámara se mueve de forma continua (punto y tamaño)",
+      "ok": true,
+      "detail": "x 709→922 · tamaño 223→306"
     },
     {
       "name": "escritorio · el píxel de pantalla en el punto de encuadre es el de la foto en su ancla (01 y 05, luz neutra)",
       "ok": true,
-      "detail": "139,58,23≈146,64,28 · 219,150,17≈207,140,21"
+      "detail": "144,70,41≈144,69,41 · 219,150,17≈207,140,21"
     },
     {
       "name": "escritorio · a mitad de cada fundido las DOS fotos mantienen el registro",
@@ -81,12 +116,42 @@
     {
       "name": "móvil · en reposo cada etapa muestra UNA foto, con el protagonista en el punto de encuadre",
       "ok": true,
-      "detail": "elegir:0.00px marcar:0.00px fundir:0.00px montar:0.01px servir:0.00px"
+      "detail": "elegir:0.01px marcar:0.00px fundir:0.00px montar:0.01px servir:0.00px"
+    },
+    {
+      "name": "móvil · área segura: en reposo todo el contenido de cada etapa cabe (sin texto, raíl ni barras)",
+      "ok": true,
+      "detail": "elegir:0.0px marcar:0.0px fundir:0.0px montar:0.0px servir:0.0px"
+    },
+    {
+      "name": "móvil · el registro sólo cede donde no cabe: las demás etapas siguen en el encuadre",
+      "ok": true,
+      "detail": "elegir:k0.546 dx-119 marcar:k1 fundir:k1 montar:k0.8974 dx0 servir:k1"
+    },
+    {
+      "name": "móvil · el contador «NN / 05» va con el texto de la etapa",
+      "ok": true,
+      "detail": "05 / 05"
+    },
+    {
+      "name": "móvil · el raíl no queda tapado por la barra fija del sitio",
+      "ok": true,
+      "detail": "raíl 746 · barra 772"
+    },
+    {
+      "name": "móvil · el raíl no pisa el contenido de ninguna etapa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · entre 01 y 02 la cámara se mueve de forma continua (punto y tamaño)",
+      "ok": true,
+      "detail": "x 76→195 · tamaño 106→195"
     },
     {
       "name": "móvil · el píxel de pantalla en el punto de encuadre es el de la foto en su ancla (01 y 05, luz neutra)",
       "ok": true,
-      "detail": "140,68,40≈144,72,43 · 217,148,13≈202,135,20"
+      "detail": "122,62,40≈125,63,42 · 217,148,13≈202,135,20"
     },
     {
       "name": "móvil · a mitad de cada fundido las DOS fotos mantienen el registro",
@@ -191,7 +256,7 @@
     {
       "name": "Studio → página · la foto subida queda registrada: su protagonista en el punto de encuadre",
       "ok": true,
-      "detail": "project/process-story/lumina/marcar/photo-mxgs2p9e · 0.01px · 207,140,18≈211,144,20"
+      "detail": "project/process-story/lumina/marcar/photo-mxiuub1m · 0.01px · 207,140,18≈211,144,20"
     },
     {
       "name": "Studio · sin registro, cada foto cubre el escenario (modo galería)",
@@ -201,17 +266,22 @@
     {
       "name": "Studio · el encuadre se mueve desde el Studio y el registro lo sigue",
       "ok": true,
-      "detail": "720.0px"
+      "detail": "1036.8px"
+    },
+    {
+      "name": "Studio · un encuadre sobre el texto no lo pisa: la etapa queda en el área segura",
+      "ok": true,
+      "detail": "pedido 432px → 732px"
     },
     {
       "name": "Studio → Preview real · titular, foto subida y registro en el iframe hijo",
       "ok": true,
-      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxgs2p9e\",\"x\":0.6305,\"child\":\"child\"}"
+      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxiuub1m\",\"x\":0.6305,\"child\":\"child\"}"
     },
     {
       "name": "recarga · titular, foto de la Media Library y registro siguen ahí",
       "ok": true,
-      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxgs2p9e\",\"x\":0.6305,\"child\":\"\"}"
+      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxiuub1m\",\"x\":0.6305,\"child\":\"\"}"
     },
     {
       "name": "MAREA · sus etapas (leña, reposo, mesa)",
@@ -241,7 +311,7 @@
     {
       "name": "LÚMINA reimportada · conserva su titular, su foto y su registro",
       "ok": true,
-      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxgs2p9e\",\"x\":0.6305,\"child\":\"\"}"
+      "detail": "{\"title\":\"Fuego vivo, desde el Studio.\",\"shown\":\"Fuego vivo, desde el Studio.\",\"ref\":\"project/process-story/lumina/marcar/photo-mxiuub1m\",\"x\":0.6305,\"child\":\"\"}"
     },
     {
       "name": "Studio · sin errores de JS",
