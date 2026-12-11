@@ -213,6 +213,9 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
   const dA=(await st(page)).motion;await sleep(500);const dB=(await st(page)).motion;
   check('deriva · sin puntero (pasados 2,2 s) la escena deriva despacio y el bucle sigue',dA.led==='drift'&&dB.looping&&(dA.x!==dB.x||dA.y!==dB.y),JSON.stringify({a:[dA.x,dA.y],b:[dB.x,dB.y],led:dA.led}));
   await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.drift`,false),KEY);await sleep(1200);
+  /* la vuelta al centro dura más en una máquina lenta (en la CI llegó a ir por x≈0,1 a los 1,6 s):
+     se espera a que el bucle se pare, que es justo lo que se promete, y luego se comprueba que está quieto */
+  await page.waitForFunction(()=>!window.RestaurantImmersiveVisit.state().motion.looping,null,{timeout:8000}).catch(()=>{});
   const dC=(await st(page)).motion;await sleep(400);const dD=(await st(page)).motion;
   check('deriva apagada · sin puntero la escena vuelve al centro y el bucle se para',!dC.drift&&dD.led==='none'&&!dD.looping&&Math.abs(dD.x)<.05&&dC.x===dD.x,JSON.stringify(dD));
   await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.drift`,true),KEY);await sleep(300);
