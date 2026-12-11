@@ -47,6 +47,11 @@ const target=process.argv[2],local=target?null:await startServer(0),BASE=(target
 const MODE=globalThis.__RESTAURANT_LOCAL_RESOURCES?'recursos locales':'red';
 let COMMIT='';try{COMMIT=execSync('git rev-parse --short HEAD',{cwd:ROOT}).toString().trim()}catch{}
 const browser=await chromium.launch();
+/* la ocupación de la demo depende de la fecha y la hora (hash fecha|hora|mesa) y la página usa «hoy»:
+   sin fijarlas, el resultado cambiaba según el día de la CI (el 11/12/2026 «Barra 2» salía ocupada).
+   En las secciones de demo el reloj de la página arranca en un momento fijo y luego corre con normalidad. */
+const DEMO_NOW=new Date(2026,11,8,10,0);   // martes 08/12/2026, 10:00
+const demoClock=async ctx=>{await ctx.addInitScript(t=>{const D=Date,off=t-D.now();class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+off)}static now(){return D.now()+off}}window.Date=F},DEMO_NOW.getTime());return ctx};   // sólo desplaza Date; los temporizadores siguen reales
 const checks=[];
 const check=(n,ok,d='')=>{const row={name:n,ok:!!ok,detail:d||''};checks.push(row);console.log(`${row.ok?'PASS':'FAIL'} ${n}${d?` — ${d}`:''}`)};
 const KEY='modules.reservations';
@@ -138,7 +143,7 @@ const freeTime=async(page,id)=>page.evaluate(id=>{   // una hora en la que la me
 /* ------------------------------------------------------------------ 3 · escritorio, ratón */
 let consoleErrors=[];
 {
-  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const ctx=await demoClock(await browser.newContext({viewport:{width:1440,height:900}}));
   const page=await ctx.newPage();
   const errors=await boot(page);consoleErrors=errors;
   await openDialog(page,page.locator('header .reserve-open'));
@@ -283,7 +288,7 @@ let consoleErrors=[];
 
 /* ------------------------------------------------------------------ 4 · teclado */
 {
-  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const ctx=await demoClock(await browser.newContext({viewport:{width:1440,height:900}}));
   const page=await ctx.newPage();const errors=await boot(page);
   await cta(page).focus();await page.keyboard.press('Enter');
   await page.waitForFunction(()=>window.RestaurantReservations.state().open,null,{timeout:8000});await idle(page);
@@ -318,7 +323,7 @@ let consoleErrors=[];
 
 /* ------------------------------------------------------------------ 5 · móvil táctil */
 {
-  const ctx=await browser.newContext({...devices['iPhone 13'],deviceScaleFactor:2});
+  const ctx=await demoClock(await browser.newContext({...devices['iPhone 13'],deviceScaleFactor:2}));
   const page=await ctx.newPage();const errors=await boot(page);
   const mob=page.locator('.reserve-open:visible').first();
   await mob.tap();
@@ -349,7 +354,7 @@ let consoleErrors=[];
 
 /* ------------------------------------------------------------------ 6 · movimiento reducido y fallo del 3D */
 {
-  const ctx=await browser.newContext({viewport:{width:1280,height:860},reducedMotion:'reduce'});
+  const ctx=await demoClock(await browser.newContext({viewport:{width:1280,height:860},reducedMotion:'reduce'}));
   const page=await ctx.newPage();const errors=await boot(page);
   await openDialog(page);await plan(page,'s1').click();await idle(page);
   await page.locator('#reservations [data-rv-view="3d"]').click();
@@ -361,7 +366,7 @@ let consoleErrors=[];
   await ctx.close();
 }
 {
-  const ctx=await browser.newContext({viewport:{width:1280,height:860}});
+  const ctx=await demoClock(await browser.newContext({viewport:{width:1280,height:860}}));
   const page=await ctx.newPage();await ctx.route('**/class41-reservations-3d.js',r=>r.abort());
   const errors=await boot(page);
   await openDialog(page);await plan(page,'s1').click();await idle(page);
@@ -377,7 +382,7 @@ let consoleErrors=[];
 
 /* ------------------------------------------------------------------ 7 · dos pestañas en la demo */
 {
-  const ctx=await browser.newContext({viewport:{width:1280,height:860}});
+  const ctx=await demoClock(await browser.newContext({viewport:{width:1280,height:860}}));
   const a=await ctx.newPage(),b=await ctx.newPage();
   const ea=await boot(a),eb=await boot(b);
   await a.evaluate(()=>window.RestaurantStudioConfig.get('modules.reservations'));
