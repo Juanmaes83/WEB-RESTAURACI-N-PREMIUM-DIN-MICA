@@ -313,10 +313,18 @@
     view.selected=id;view.focusPlan=view.focusList=id;phase='selected';message='';formError='';
     paintStates();
     if(speak)say(`${settings.labels.selected}: ${M().describe(settings,t,view.party,st)}`);
+    if(!focus||focus!=='.rv-ptable')centerStage();
     if(focus)$(`${focus}[data-rv-table="${CSS.escape(id)}"]`,refs.dialog)?.focus({preventScroll:true});
     return true;
   }
 
+  /* en móvil el escenario se desliza en horizontal: centrarlo en la mesa elegida (o en la escena 3D) */
+  function centerStage(){
+    const st=refs.plan?.parentElement;if(!st||st.scrollWidth<=st.clientWidth+1)return;
+    let x=(st.scrollWidth-st.clientWidth)/2;
+    if(view.mode==='plan'){const b=view.selected&&$(`.rv-ptable[data-rv-table="${CSS.escape(view.selected)}"]`,refs.plan);if(!b)return;x=b.offsetLeft+b.offsetWidth/2-st.clientWidth/2}
+    st.scrollTo({left:Math.max(0,x),behavior:reduced.matches?'auto':'smooth'});
+  }
   /* ------------------------------------------------------------------ retención y reserva */
   const qOf=()=>({table:view.selected,date:view.date,time:view.time,party:view.party});
   async function placeHold(){
@@ -398,7 +406,7 @@
         onSelect:id=>select(id,{say:true}),labels:settings.labels});
       three.api.update({statuses:stats,selected:view.selected,zone:view.zone,phase});
     }
-    view.mode=mode;paintModes();paintCard();
+    view.mode=mode;paintModes();paintCard();centerStage();
     return true;
   }
   function paintModes(){
