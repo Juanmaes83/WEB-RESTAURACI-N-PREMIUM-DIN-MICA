@@ -1,0 +1,21 @@
+name: Studio Preview · elección guardada obsoleta
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  motion-race:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install pinned browser tooling
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Carrera Studio → Half Orbit (con red)
+        run: node tests/studio-preview-motion-race-e2e.mjs
+      - name: Carrera Studio → Half Orbit (recursos locales)
+        run: node --import ./tests/support/local-resources.mjs tests/studio-preview-motion-race-e2e.mjs
