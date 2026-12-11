@@ -10,7 +10,8 @@ encuadre, su fondo y su luz, como las tomaría un fotógrafo en cocina. El prota
 
 Uso:  python -I scripts/process-story/build-assets.py
 Escribe assets/process-story/{lumina,marea}/*.webp y anchors.json (centro y anchura del
-protagonista en cada foto, en fracciones de la imagen).
+protagonista en cada foto y caja de todo el contenido, en fracciones de la imagen).
+Antes: python -I scripts/process-story/cutout-sources.py (capas propias en layers/).
 """
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFilter
@@ -18,12 +19,16 @@ from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'assets', 'anatomy', 'runtime', 'burger-clasica')
 OUT = os.path.join(ROOT, 'assets', 'process-story')
+# capas propias de este motor (DEMO Nano Banana 2.1, recortadas con cutout-sources.py)
+OWN = os.path.join(OUT, 'layers')
 W, H = 1600, 1000
 
 
-def layer(name, width):
-    im = Image.open(os.path.join(SRC, name + '.png')).convert('RGBA')
-    return im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+def layer(name, width, squash=1.0):
+    """capa recortada a `width` px; `squash` < 1 la aplana (rodajas tumbadas en la pila)"""
+    own = os.path.join(OWN, name + '.png')
+    im = Image.open(own if os.path.exists(own) else os.path.join(SRC, name + '.png')).convert('RGBA')
+    return im.resize((width, round(im.height * width / im.width * squash)), Image.LANCZOS)
 
 
 def backdrop(kind):
@@ -57,12 +62,28 @@ def shadow(im, box, strength=110, blur=26):
     im.paste(dark, (0, 0), sh)
 
 
+BOXES = []   # cajas (px) de todo lo colocado en la foto en curso: el «contenido» de la etapa
+
+
 def put(im, lay, cx, cy, shade=True):
     x, y = round(cx - lay.width / 2), round(cy - lay.height / 2)
     if shade:
         shadow(im, (x + lay.width * .08, y + lay.height * .72, x + lay.width * .92, y + lay.height * 1.04))
     im.alpha_composite(lay, (x, y))
+    b = lay.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
+    if b:
+        BOXES.append((x + b[0], y + b[1], x + b[2], y + b[3]))
     return x, y
+
+
+def content_of():
+    """caja que envuelve TODO lo que se ve en la foto (fracciones), con un margen corto:
+    el motor la usa para que la etapa quepa entera en el área segura"""
+    m = 14
+    x0 = max(0, min(b[0] for b in BOXES) - m); y0 = max(0, min(b[1] for b in BOXES) - m)
+    x1 = min(W, max(b[2] for b in BOXES) + m); y1 = min(H, max(b[3] for b in BOXES) + m)
+    BOXES.clear()
+    return {'x0': round(x0 / W, 4), 'y0': round(y0 / H, 4), 'x1': round(x1 / W, 4), 'y1': round(y1 / H, 4)}
 
 
 def patty_box(lay, x, y, band=(0, 1)):
@@ -92,17 +113,19 @@ def save(im, path):
 
 
 def lumina():
-    anchors = {}
-    # 01 · elegir: el mercado sobre la mesa, la carne pequeña; a la izquierda, mesa libre
+    anchors, content = {}, {}
+    # 01 · elegir: el mercado sobre la mesa, la carne pequeña; a la izquierda, mesa libre.
+    # Tomate en rodajas de hamburguesa y aros de cebolla sueltos (capas DEMO propias).
     im = backdrop('cream')
-    put(im, layer('lettuce', 380), 1000, 250)
-    put(im, layer('top-bun', 280), 1360, 330)
-    put(im, layer('onion-tomato', 300), 1060, 690)
-    put(im, layer('cheese', 250), 700, 830)
-    put(im, layer('tomato', 220), 1390, 640)
+    put(im, layer('lettuce', 360), 1010, 270)
+    put(im, layer('top-bun', 270), 1350, 330)
+    put(im, layer('onion-rings', 300), 1060, 680)
+    put(im, layer('cheese', 240), 720, 810)
+    put(im, layer('tomato-slices', 250), 1370, 640)
     p = layer('patty', 300)
-    x, y = put(im, p, 700, 520)
+    x, y = put(im, p, 720, 520)
     anchors['01-elegir'] = anchor_of(patty_box(p, x, y))
+    content['01-elegir'] = content_of()
     save(im, os.path.join(OUT, 'lumina', '01-elegir.webp'))
 
     # 02 · marcar: plancha, la carne grande y a la derecha, luz de brasa
@@ -113,6 +136,7 @@ def lumina():
     p = layer('patty', 640)
     x, y = put(im, p, 910, 520)
     anchors['02-marcar'] = anchor_of(patty_box(p, x, y))
+    content['02-marcar'] = content_of()
     save(im, os.path.join(OUT, 'lumina', '02-marcar.webp'))
 
     # 03 · fundir: queso sobre la carne, todavía en el fuego
@@ -121,9 +145,11 @@ def lumina():
     x, y = put(im, p, 760, 560)
     anchors['03-fundir'] = anchor_of(patty_box(p, x, y))
     put(im, layer('cheese', 540), 760, 470, shade=False)
+    content['03-fundir'] = content_of()
     save(im, os.path.join(OUT, 'lumina', '03-fundir.webp'))
 
-    # 04 · montar: sobre la tabla, aún sin la tapa
+    # 04 · montar: sobre la tabla y aún sin la tapa, en el MISMO orden que la 05:
+    # pan con salsa → carne → queso → rodajas de tomate → aros de cebolla → lechuga
     im = backdrop('wood')
     board = layer('bottom-bun-board', 820)
     put(im, board, 760, 700)
@@ -132,8 +158,11 @@ def lumina():
     x, y = put(im, p, 760, 560, shade=False)
     anchors['04-montar'] = anchor_of(patty_box(p, x, y))
     put(im, layer('cheese', 460), 760, 500, shade=False)
-    put(im, layer('lettuce', 420), 760, 420, shade=False)
-    put(im, layer('tomato', 300), 760, 360, shade=False)
+    # la lechuga, aplanada y hacia el fondo de la pila, deja ver delante tomate y cebolla
+    put(im, layer('tomato-slices', 430, squash=.5), 770, 466, shade=False)
+    put(im, layer('onion-rings', 340, squash=.42), 748, 450, shade=False)
+    put(im, layer('lettuce', 420, squash=.46), 760, 396, shade=False)
+    content['04-montar'] = content_of()
     save(im, os.path.join(OUT, 'lumina', '04-montar.webp'))
 
     # 05 · servir: la hamburguesa entera, a la derecha
@@ -141,8 +170,9 @@ def lumina():
     hero = layer('hero', 760)
     x, y = put(im, hero, 1020, 520)
     anchors['05-servir'] = anchor_of(patty_box(hero, x, y, band=(.55, .82)))
+    content['05-servir'] = content_of()
     save(im, os.path.join(OUT, 'lumina', '05-servir.webp'))
-    return anchors
+    return anchors, content
 
 
 def marea():
@@ -160,7 +190,10 @@ def marea():
 
 
 if __name__ == '__main__':
-    result = {'lumina': lumina(), 'marea': marea()}
+    anchors, content = lumina()
+    # `content`: caja de TODO lo que se ve en cada foto (fracciones x0,y0,x1,y1). El motor la
+    # usa para que la etapa quepa en el área segura; el ancla sigue siendo la carne.
+    result = {'lumina': anchors, 'marea': marea(), 'content': {'lumina': content}}
     with open(os.path.join(OUT, 'anchors.json'), 'w', encoding='utf-8') as f:
         json.dump(result, f, indent=2)
     json.dump(result, sys.stdout, indent=2)

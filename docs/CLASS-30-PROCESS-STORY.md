@@ -41,14 +41,14 @@ registro y de la luz.
 
 ```
 modules.processStory = {enabled, eyebrow, title, cta:{label, href},
-  stages:[{id, kicker, title, text, image, anchor:{x,y,size}, bg, ink, light:{warmth,exposure,vignette}}],
+  stages:[{id, kicker, title, text, image:{src, ref?, content?:{x0,y0,x1,y1}}, anchor:{x,y,size}, bg, ink, light:{warmth,exposure,vignette}}],
   frame:{desktop:{x,y,size}, mobile:{x,y,size}},
   motion:{register, push, feather}}
             │
             ▼
 class30-process-story-model.js   PURO
                                  · progreso → tramo k, avance t, mezcla e
-                                 · colocación con registro
+                                 · colocación con registro; vista que cede al área segura
                                  · luz interpolada → capas
 class30-process-story-engine.js  sección sticky
                                  · una PLACA por etapa (su fondo + su foto), fundido placa a placa
@@ -61,6 +61,34 @@ en fracciones de la imagen. La foto se escala para que esa anchura mida
 `frame.size × lado corto del escenario`, y se desplaza para que el centro caiga en
 `frame`. A mitad del cambio, la «respiración» (`push`) escala la escena alrededor de
 ese punto, así que el protagonista no se mueve.
+
+**Área segura y cámara (2026-12-11).** El registro a secas ampliaba la foto de la etapa
+01 ×1,35 (la carne mide `anchor.size` 0,175 de la foto) y dejaba fuera de cuadro el pan, el
+tomate y el queso; el raíl 01–05 tapaba la foto. Ahora:
+- el motor mide en el DOM un **área segura**: el escenario sin la columna de texto (y la
+  cabecera), sin el raíl y sin las barras fijas del sitio (`.topbar` arriba,
+  `.mobile-actions` abajo en móvil); en móvil descuenta la copia más alta de todas las
+  etapas, para que el área no cambie al pasar de una a otra;
+- cada foto ORIGINAL declara la caja de todo lo que enseña (`image.content`, la escribe
+  `scripts/process-story/build-assets.py`). Una foto subida desde el Studio (`ref`) no la
+  hereda: entonces cuenta sólo el protagonista;
+- cada etapa tiene su **vista** (punto y anchura del protagonista en pantalla): la del
+  encuadre si su caja cabe en el área segura; si no, la vista cede: encoge lo justo y
+  se desplaza lo mínimo. En LÚMINA sólo cede la 01 (×0,73 en escritorio 1440×900; en
+  móvil también la 04, ×0,90);
+- entre etapas la **cámara** se interpola de una vista a otra con la misma mezcla del
+  fundido, y las dos fotos se colocan con esa misma cámara: siguen registradas entre sí
+  mientras la escena se mueve;
+- el contador «01 / 05» va con el texto de la etapa (antes, un «01» gigante suelto en la
+  esquina), y el raíl tiene su propio fondo; en móvil sube por encima de la barra fija de
+  accesos, que antes lo tapaba.
+
+**Fotos de LÚMINA (2026-12-11).** El tomate va en rodajas redondas de hamburguesa y la
+cebolla en aros sueltos (capas DEMO de Nano Banana 2.1, recortadas en local con
+`scripts/process-story/cutout-sources.py`, procedencia en
+`assets/process-story/sources/PROVENANCE.json`). La 04 se monta en el orden de la 05:
+pan con salsa → carne → queso → tomate → cebolla → lechuga, sin tapa.
+`assets/anatomy` no se toca.
 
 **Placas.** Si una foto pequeña se fundiera sobre la anterior, su borde difuminado se
 vería como un óvalo. Por eso cada etapa es una placa a pantalla completa con su color de
@@ -102,7 +130,8 @@ reescala las de MAREA y escribe `assets/process-story/anchors.json`.
 ## 4. Verificación
 
 ```bash
-node tests/class30-process-story-e2e.mjs      # 49/49 CLASS30_PROCESS_STORY_PASS
+node tests/class30-process-story-e2e.mjs      # 63/63 CLASS30_PROCESS_STORY_PASS
+node --import ./tests/support/local-resources.mjs tests/class30-process-story-e2e.mjs   # 63/63 con recursos locales
 node tests/record-process-story-video.mjs     # tests/video/process-story-{desktop,mobile,marea-desktop}.mp4
 ```
 
@@ -112,7 +141,10 @@ protagonista:
 
 | Momento | Resultado (escritorio y móvil) |
 |---|---|
-| En reposo, cada etapa | En el punto de encuadre y con la anchura de encuadre: error < 1 px (medido 0,01 px) |
+| En reposo, cada etapa | En el punto de su vista y con su anchura: error < 1 px (medido 0,01 px) |
+| En reposo, cada etapa | TODO su contenido (`image.content`) dentro del área segura: 0,0 px fuera, en escritorio y en móvil |
+| Etapas que caben | El protagonista sigue en el encuadre configurado (< 1 px); sólo cede la 01 (y la 04 en móvil) |
+| De 01 a 02 | La cámara se mueve de forma continua y monótona (punto y tamaño), sin saltos |
 | A mitad de cada fundido, las dos fotos | Mismo punto y misma anchura, con la «respiración» ×1,05 incluida |
 | En las etapas 01 y 05, con luz neutra | El píxel de **captura** en ese punto es el de la foto original en su ancla: por ejemplo, 139,58,23 en pantalla frente a 146,64,28 en la foto; el fondo está a más de 100 niveles |
 
@@ -136,6 +168,7 @@ En el Studio:
 - en la página queda registrada, y el píxel coincide con la foto;
 - desactivar el registro hace que la foto cubra el escenario;
 - el encuadre se mueve desde el Studio y el registro lo sigue;
+- un encuadre puesto sobre la columna de texto no la pisa: la etapa se aparta al área segura;
 - el iframe de Preview real lo refleja todo;
 - la recarga lo conserva.
 
@@ -174,5 +207,10 @@ LÚMINA, al reimportarla, sigue intacta. El scroll es nativo y no hay errores de
 - Si la foto subida tiene un fondo muy distinto del color de su etapa, el fundido de
   bordes deja un halo. Se corrige eligiendo el «Fondo» de la etapa, o con `feather`
   a 0 y la foto llenando el escenario.
+- Dentro de algunos aros de cebolla quedan reflejos rosados claros del fondo original:
+  por color no se distinguen de la carne de la cebolla. En la 01 (fondo crema) y en la 04
+  (aplanada, bajo la lechuga) no se notan; para otro uso, pedir una capa con alfa.
+- Una foto subida desde el Studio no trae caja de contenido: el área segura sólo protege
+  a su protagonista. Si enseña más cosas alrededor, pueden quedar bajo el texto.
 - Las fotos de LÚMINA son composiciones de recortes propios, no fotografía de cocina.
   MAREA usa dos fotografías reales del repositorio.

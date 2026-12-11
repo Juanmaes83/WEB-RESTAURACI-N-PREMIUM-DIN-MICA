@@ -6,7 +6,12 @@
       fracciones de la imagen). El motor coloca cada foto para que ese punto caiga en
       el mismo sitio de la pantalla y con el mismo tamaño: el protagonista no se mueve
       aunque cambie de estado (masa → horneado) y la foto cambie entera.
-   2. LUZ POR ETAPA. Calidez, exposición y viñeta se interpolan con el scroll: el paso
+   2. ÁREA SEGURA. El registro cede cuando la etapa no cabe: cada foto original declara la
+      caja de TODO lo que enseña (`image.content`); si esa caja, registrada, se sale del
+      área libre de texto y raíl, la etapa se encuadra más pequeña y desplazada. Entre
+      etapas la «cámara» (punto y tamaño del protagonista) se interpola: un movimiento
+      suave, y las dos fotos del fundido siguen registradas entre sí.
+   3. LUZ POR ETAPA. Calidez, exposición y viñeta se interpolan con el scroll: el paso
       por el fuego se cuenta con la luz, de forma continua y reversible.
 
    Datos: Project State `modules.processStory` (RestaurantDefaults.modules.processStory).
@@ -21,11 +26,25 @@
   const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v).toLowerCase():d;
   const str=(v,d='')=>typeof v==='string'?v:d;
 
+  /* caja de contenido (fracciones de la foto). Describe la foto ORIGINAL (src): una foto
+     subida (ref) no la hereda, porque enseña otra cosa */
+  function box(b){
+    if(!b||typeof b!=='object')return null;
+    const v=[b.x0,b.y0,b.x1,b.y1].map(Number);
+    if(!v.every(Number.isFinite))return null;
+    const [x0,y0,x1,y1]=v.map(n=>clamp(n));
+    return x1-x0>=.01&&y1-y0>=.01?{x0,y0,x1,y1}:null;
+  }
   function media(m){
     if(!m||typeof m!=='object')return null;
-    const src=str(m.src),ref=str(m.ref);
-    return src||ref?{...(src?{src}:{}),...(ref?{ref}:{})}:null;
+    const src=str(m.src),ref=str(m.ref),content=box(m.content);
+    return src||ref?{...(src?{src}:{}),...(ref?{ref}:{}),...(content?{content}:{})}:null;
   }
+  const contentOf=(image,a,img)=>{
+    if(image?.content&&!image.ref)return image.content;
+    const h=a.size*img.w/Math.max(1,img.h);          // sin caja: sólo el protagonista
+    return {x0:a.x-a.size/2,x1:a.x+a.size/2,y0:a.y-h/2,y1:a.y+h/2};
+  };
   const anchor=a=>({x:num(a?.x,.5,0,1),y:num(a?.y,.5,0,1),size:num(a?.size,.3,.02,1.5)});
   const light=l=>({warmth:num(l?.warmth,0,-1,1),exposure:num(l?.exposure,0,-1,1),vignette:num(l?.vignette,0,0,1)});
   const FRAME={desktop:{x:.66,y:.54,size:.42},mobile:{x:.5,y:.34,size:.66}};
@@ -70,6 +89,28 @@
     const target=fr.size*Math.min(stage.w,stage.h),s=target/(a.size*img.w);
     return {s,left:fr.x*stage.w-a.x*img.w*s,top:fr.y*stage.h-a.y*img.h*s,w:img.w*s,h:img.h*s};
   }
+  /* VISTA de una etapa: la «cámara» que la enseña = punto y anchura del protagonista en el
+     escenario (px). Por defecto, el encuadre configurado (registro). Si el contenido de la
+     foto no cabe en el área segura `safe` ({left,top,w,h} en px del escenario), la vista
+     cede: primero encoge lo justo para que quepa y después se desplaza lo mínimo. */
+  function view(a,content,img,stage,fr,safe){
+    const base={x:fr.x*stage.w,y:fr.y*stage.h,size:fr.size*Math.min(stage.w,stage.h)};
+    if(!safe||!(safe.w>0)||!(safe.h>0))return {...base,k:1,dx:0,dy:0};
+    const s=base.size/(a.size*img.w);
+    const cw=(content.x1-content.x0)*img.w*s,ch=(content.y1-content.y0)*img.h*s;
+    const k=Math.min(1,safe.w/Math.max(1e-6,cw),safe.h/Math.max(1e-6,ch)),sk=s*k;
+    const L=base.x+(content.x0-a.x)*img.w*sk,R=base.x+(content.x1-a.x)*img.w*sk;
+    const T=base.y+(content.y0-a.y)*img.h*sk,B=base.y+(content.y1-a.y)*img.h*sk;
+    const shift=(lo,hi,min,max)=>lo<min-.01?min-lo:hi>max+.01?max-hi:0;
+    const dx=shift(L,R,safe.left,safe.left+safe.w),dy=shift(T,B,safe.top,safe.top+safe.h);
+    return {x:base.x+dx,y:base.y+dy,size:base.size*k,k:+k.toFixed(4),dx:+dx.toFixed(2),dy:+dy.toFixed(2)};
+  }
+  const lerpView=(A,B,e)=>({x:lerp(A.x,B.x,e),y:lerp(A.y,B.y,e),size:lerp(A.size,B.size,e)});
+  /* colocación de una foto con una cámara: su ancla cae en (cam.x,cam.y) y mide cam.size */
+  function placeAt(a,img,cam){
+    const s=cam.size/(a.size*img.w);
+    return {s,left:cam.x-a.x*img.w*s,top:cam.y-a.y*img.h*s,w:img.w*s,h:img.h*s};
+  }
   /* la «respiración» del cambio: escala alrededor del punto de encuadre (no mueve el registro) */
   const breath=(e,push)=>1+push*Math.sin(Math.PI*clamp(e));
 
@@ -83,5 +124,5 @@
     vignette:+(l.vignette*.85).toFixed(4)
   });
 
-  window.RestaurantProcessStoryModel=Object.freeze({DWELL,clamp,inOut,normalize,ready,phase,restAt,stateAt,place,breath,lightAt,lightLayers,FRAME});
+  window.RestaurantProcessStoryModel=Object.freeze({DWELL,clamp,inOut,normalize,ready,phase,restAt,stateAt,place,placeAt,view,lerpView,contentOf,box,breath,lightAt,lightLayers,FRAME});
 })();
