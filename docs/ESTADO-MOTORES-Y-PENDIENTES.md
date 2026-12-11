@@ -1,6 +1,6 @@
 # Motores desde referencias: estado y pendientes
 
-**Actualizado:** 11/12/2026 (corte M2 integrado en review `ade1c19`)  
+**Actualizado:** 11/12/2026 (corte M2 cerrado en review `b3ea6e6`; corte N en curso)  
 **Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
 **Preview canónica:** rama `review/motores-27-30`. Es el destino de revisión de los motores y módulos de este documento. [Abrir Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 
@@ -695,15 +695,17 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
   - class43 72/72 con red y con recursos locales.
   - Integrado en `review/motores-27-30` **d2a5d4f**. Regresiones en serie, en verde: class43 ×2, studio-real-preview, class20, class28 72/72, class41 86/86, class42 50/50 y class38 54/54 al repetirla (intermitente de 2 px en «arrastre»).
   - Vercel comprobado: el alias sirve d2a5d4f (`dpl_6M7sN8Wjsagf3XcVbMvAkTTzy5Rr`, READY). Pendiente: la decisión del usuario sobre la buganvilla añadida en la fachada.
-- **Corte M2 · Aberturas vivas (#87, `feature/visita-conectada` f965ef0): HECHO (pendiente de la revisión visual del usuario).**
-  - Petición del usuario: inmersión entre zonas a través de puertas, ventanas y arcos; se cruza en un solo plano. Todo aditivo: con «Aberturas vivas» apagado vuelve el portal clásico.
-  - Bloqueante de huecos oscuros en reposo: arreglado de forma preventiva (`6d33123`: `img.decode()` antes de insertar, sin `will-change`). **Observado:** no se reprodujo en esta sesión (Chromium con y sin GPU); queda una prueba de guardia.
-  - Además: botones de hueco ocultos si asoman < 24 px y área táctil mínima de 24 px; precarga de lo que se ve por las aberturas; Studio con interruptor «Aberturas vivas», editor de aberturas por zona y máscara desactivada al cambiar la foto; relevo sin golpe de nitidez; suavizado por tiempo (con renderizado por software la fachada bajaba de 56 a 28 fps).
-  - Máscaras de huecos derivadas por script, 0 créditos, en `PROVENANCE.json`. Documentación en `docs/CLASS-43-IMMERSIVE-VISIT.md` («Corte M2»). Vídeos regenerados.
-  - class43 **95/95 con red y con recursos locales**, en la rama y en la revisión. Cruce alineado (0 px) y relevo sin salto (0,54/255).
-  - Integrado en `review/motores-27-30` **ade1c19** (merge normal, 15 módulos intactos). Regresiones en serie, en verde: class43 ×2 (95/95), studio-real-preview PASS, class20 43/43, class38 54/54 (a la primera), class28 72/72, class41 86/86 y class42 50/50.
-  - Vercel comprobado: el alias sirve ade1c19 (`dpl_BLo2WB8hA7sTE6gXqLqkpRR3xEHE`, READY) y sirve el modelo del M2.
-  - Peso al abrir la primera zona: LÚMINA ≈ 1,15 MB y MAREA ≈ 1,11 MB (todo se ve encadenado).
-  - **Decisiones visuales pendientes del usuario:** por la puerta entreabierta de la fachada se ve, a través del arco de la sala, el cielo de la terraza, no la sala (en móvil, una franja clara); desde la sala de noche se ve la terraza al atardecer (corte O); la buganvilla añadida (corte M).
-- **Siguiente:** recortes de personas y platos como plano `sujeto` (NB3, método híbrido). Estimación: unas 6–8 generaciones × 0,75 ≈ 5–6 créditos con margen de descartes (por debajo del umbral de 10).
+- **Corte M2 · Aberturas vivas (#87, `feature/visita-conectada` 8219453): HECHO.**
+  - Inmersión entre zonas por puertas, ventanas y arcos; se cruza en un solo plano. Con «Aberturas vivas» apagado vuelve el portal clásico.
+  - Huecos oscuros en reposo: medidas aplicadas (`img.decode()` antes de insertar, sin `will-change`). **Observado:** no se reprodujo; queda una prueba de guardia.
+  - Botones de hueco (ocultos si asoman < 24 px; área táctil 24 px), precarga de lo que se ve, Studio (interruptor, editor de aberturas, máscara desactivada al cambiar foto), relevo sin golpe de nitidez, suavizado por tiempo.
+  - **Decisiones del usuario (11/12):** la puerta de la fachada enseña la sala → hecho con un encuadre propio por hueco (`holes[i].view`, recortado al hueco; Studio «punto de destino propio»). Día y noche → corte O. La buganvilla se queda.
+  - **Plano sujeto** (petición del usuario): personas en su propio plano en la sala de LÚMINA y en la barra y la cocina de MAREA (cocineros detrás de la parrilla). Los platos ya tenían plano propio. Nano Banana 3 + método híbrido: **5,25 créditos** (7 × 0,75, 1 descarte por reencuadre). Escena quieta frente a la foto ≤ 2,5/255. Acumulado de la clase: 39,75 créditos.
+  - class43 **100/100 con red y con recursos locales**, en la rama y en la revisión.
+  - Integrado en `review/motores-27-30` **b3ea6e6** (merges normales, 15 módulos intactos). Regresiones en serie en `5dcf51f`, en verde: class43 ×2, studio-real-preview, class20 43/43, class38 54/54, class28 72/72, class41 86/86, class42 50/50. `b3ea6e6` añade sólo los vídeos.
+  - Vercel comprobado: el alias sirve b3ea6e6 (`dpl_2EQnw9BF5DF8VYe45JEzu5nM3meS`, READY), con los planos nuevos.
+- **Corte N · medios propios de MAREA: EN CURSO** (rama `feature/marea-medios`, desde la revisión).
+  - Las tres fotos de la carta de LÚMINA que MAREA enseñaba con otros nombres (dish-01 a dish-03 en 11 presets de MAREA y en OBRADOR-PRUEBA) se sustituyen por fotos propias: Nano Banana 2.1, 3 × 2 = **6 créditos**, sin descartes. `NAMI-CLASS04` (otra marca) queda fuera.
+  - `MAREA-SYNCED-CATALOG`: textos ES/EN bajo los ids de sus platos (m-01 a m-03); las entradas dish-0N se conservan.
+  - Prueba nueva `tests/marea-media-coherence.mjs` (7/7 con el arreglo, 2/7 sin él). Regresiones de los motores afectados en marcha.
 - **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11b.md`.
