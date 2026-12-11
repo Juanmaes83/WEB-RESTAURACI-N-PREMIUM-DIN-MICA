@@ -46,8 +46,9 @@
     let state={statuses,selected,zone,phase},fit=1;
     function camera(){
       const r=host.getBoundingClientRect();fit=Math.min(r.width/(WORLD*1.08),(r.height||r.width*.62)/(PH*1.25))||1;
-      const t=s.tables.find(x=>x.id===state.selected);
+      /* la zona filtrada manda: una mesa fuera de ella no se encuadra ni se rotula */
       const z=s.plan.zones.find(x=>x.id===state.zone);
+      const t=s.tables.find(x=>x.id===state.selected&&(!z||x.zone===z.id));
       let fx=WORLD/2,fy=PH/2,zoom=fit,spin=-18;
       if(t){fx=(t.x+t.w/2)*k;fy=(t.y+t.h/2)*k;zoom=fit*2.1;spin=-28}
       else if(z){fx=(z.x+z.w/2)*k;fy=(z.y+z.h/2)*k;zoom=Math.min(fit*WORLD/(z.w*k*1.1),fit*2)}

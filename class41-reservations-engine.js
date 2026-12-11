@@ -29,7 +29,7 @@
   let settings=null,signature='',mounted=false,refs={},provider=null,passToken=0,chain=Promise.resolve();
   let view={open:false,date:'',time:'',party:2,zone:'all',mode:'plan',selected:'',focusPlan:'',focusList:''};
   let busy=new Set(),stats={},availSeq=0,loading=false;
-  let phase='idle',hold=null,booking=null,message='',formError='',tick=0,pending=false,key='';
+  let phase='idle',hold=null,booking=null,message='',formError='',pickNote='',tick=0,pending=false,key='';
   let photos=new Map(),three={loaded:false,failed:false,api:null,promise:null},trigger=null;
 
   const brandName=()=>String(cfg()?.get?.('brand.name')||window.RestaurantDefaults?.brand?.name||'');
@@ -70,6 +70,7 @@
     <aside class="rv-side">
       <h3 class="rv-k rv-list-k" id="rv-list-k" data-rv-l="list"></h3>
       <div class="rv-list" role="listbox" aria-labelledby="rv-list-k"></div>
+      <p class="rv-pick" hidden></p>
       <article class="rv-card" hidden aria-live="polite">
         <p class="rv-card-zone"></p><h3 class="rv-card-name"></h3><p class="rv-card-meta"></p><p class="rv-card-note"></p>
         <p class="rv-badge"></p>
@@ -95,7 +96,7 @@
       plan:$('.rv-plan',d),floor:$('.rv-floor',d),three:$('.rv-3d',d),legend:$('.rv-legend',d),list:$('.rv-list',d),
       card:$('.rv-card',d),cZone:$('.rv-card-zone',d),cName:$('.rv-card-name',d),cMeta:$('.rv-card-meta',d),cNote:$('.rv-card-note',d),
       badge:$('.rv-badge',d),photo:$('.rv-photo',d),msg:$('.rv-msg',d),actions:$('.rv-actions',d),form:$('.rv-form',d),
-      formErr:$('.rv-form-err',d),submit:$('.rv-submit',d),live:$('.rv-live',d)};
+      formErr:$('.rv-form-err',d),submit:$('.rv-submit',d),live:$('.rv-live',d),pick:$('.rv-pick',d)};
     d.addEventListener('click',onClick);
     d.addEventListener('keydown',onKey);
     refs.date.addEventListener('change',()=>change({date:refs.date.value}));
@@ -239,7 +240,10 @@
   async function paintCard(){
     const s=settings,L=s.labels,t=table(view.selected);
     refs.card.hidden=!t;
-    if(!t){refs.actions.replaceChildren();refs.form.hidden=true;return}
+    /* sin mesa elegida, la columna lo dice (y, si se soltó al cambiar de zona, por qué) */
+    refs.pick.hidden=!!t;
+    if(!t){refs.pick.textContent=pickNote||(view.zone==='all'?'Elige una mesa en el plano o en la lista.':`Elige una mesa de ${zoneName(view.zone)} en el plano o en la lista.`);
+      refs.actions.replaceChildren();refs.form.hidden=true;return}
     const st=stats[t.id];
     refs.card.dataset.rvTable=t.id;
     refs.cZone.textContent=zoneName(t.zone);refs.cName.textContent=t.name;refs.cMeta.textContent=M().seatsText(t)+(t.mode==='request'||!M().canBook(s,t)?' · la asigna el personal':'');
@@ -287,6 +291,9 @@
       const v=M().revalidate(settings,view.selected,view.party,busy);
       if(!v.keep){const n=table(view.selected)?.name;view.selected='';phase='idle';message='';say(`${n}: ${v.why}`);refs.live.dataset.rvWhy=v.status||''}
     }
+    /* al soltar una retención o cancelar con otra zona filtrada, la mesa queda fuera: se suelta */
+    const cur=table(view.selected);
+    if(cur&&!inZone(cur)&&(phase==='selected'||phase==='expired')){view.selected='';phase='idle';pickNote=`${cur.name} no está en ${zoneName(view.zone)}: elige una mesa de esta zona.`}
     paintStates();
   }
   async function change(next){
@@ -301,6 +308,28 @@
     await refreshAvailability();
   }
 
+  /* ------------------------------------------------------------------ zona */
+  /* El filtro de zona manda sobre lo que se ve: plano, lista, 3D y ficha cuentan lo mismo.
+     Una mesa solo elegida (sin retener) que queda fuera de la zona nueva se suelta, para que
+     la ficha no enseñe una mesa que ya no está en la lista. Retenida o reservada se mantiene:
+     es un compromiso del cliente y se suelta con su botón. */
+  const inZone=(t,zone=view.zone)=>!!t&&(zone==='all'||t.zone===zone);
+  function setZone(id,{speak=false}={}){
+    const zone=id==='all'||settings.plan.zones.some(z=>z.id===id)?id:'all';
+    view.zone=zone;
+    const t=table(view.selected);
+    let note='';
+    if(t&&!inZone(t)&&(phase==='selected'||phase==='expired'||phase==='requesting'||phase==='idle')){
+      view.selected='';phase='idle';message='';formError='';
+      note=`${t.name} no está en ${zoneName(zone)}: elige una mesa de esta zona.`;
+    }
+    pickNote=note;
+    view.focusPlan=view.focusList=inZone(table(view.selected))?view.selected:'';
+    paintZones();paintList();paintStates();
+    if(speak){const n=M().visible(settings,zone).length;say(note||`${zone==='all'?settings.labels.all:zoneName(zone)}: ${n} ${n===1?'mesa':'mesas'}.`)}
+    return true;
+  }
+
   /* ------------------------------------------------------------------ selección */
   function select(id,{say:speak=false,focus=null}={}){
     const t=table(id);if(!t||!mounted)return false;
@@ -310,7 +339,8 @@
     }
     const st=stats[id]||M().statusOf(settings,t,view.party,busy);
     if(st!=='free'){message='';say(`${t.name}: ${M().reason(settings,t,view.party,st)}`);return false}
-    view.selected=id;view.focusPlan=view.focusList=id;phase='selected';message='';formError='';
+    view.selected=id;view.focusPlan=view.focusList=id;phase='selected';message='';formError='';pickNote='';
+    if(!inZone(t)){view.zone=t.zone;paintZones();paintList()}   // elegida en el plano o el 3D fuera del filtro
     paintStates();
     if(speak)say(`${settings.labels.selected}: ${M().describe(settings,t,view.party,st)}`);
     if(!focus||focus!=='.rv-ptable')centerStage();
@@ -419,7 +449,7 @@
     const c=e.target.closest('[data-rv-close]');if(c){close();return}
     const tm=e.target.closest('.rv-time');if(tm){change({time:tm.dataset.rvTime});return}
     const pa=e.target.closest('[data-rv-party]');if(pa){change({party:M().clamp(view.party+Number(pa.dataset.rvParty),settings.party.min,settings.party.max)});return}
-    const z=e.target.closest('.rv-zone');if(z){view.zone=z.dataset.rvZone;paintZones();paintList();paintStates();three.api?.focusZone?.(view.zone);return}
+    const z=e.target.closest('.rv-zone');if(z){setZone(z.dataset.rvZone,{speak:true});return}
     const v=e.target.closest('.rv-view');if(v){setMode(v.dataset.rvView);return}
     const t=e.target.closest('.rv-ptable,.rv-ltable');if(t){select(t.dataset.rvTable,{say:true});return}
     const a=e.target.closest('[data-rv-act]');
@@ -501,6 +531,7 @@
     refresh,open:o=>open(o||{}),close:()=>close(),
     select:id=>select(id,{say:true}),
     set:next=>mounted&&change(next),
+    zone:id=>mounted&&setZone(id,{speak:true}),
     mode:m=>mounted&&setMode(m),
     mediaNamespace:()=>`project/reservations/${brandSlug()}`,
     state(){
@@ -511,7 +542,7 @@
         selected:view.selected,phase,message,flash:refs.dialog.dataset.rvFlash||'',
         hold:hold?{id:hold.id,remaining:Math.max(0,hold.expiresAt-Date.now())}:null,booking:booking?{...booking}:null,
         statuses:{...stats},busy:[...busy],visible:M().visible(settings,view.zone).map(t=>t.id),
-        planSelected:sel(refs.plan),listSelected:sel(refs.list),card:refs.card.hidden?'':refs.card.dataset.rvTable,
+        planSelected:sel(refs.plan),listSelected:sel(refs.list),card:refs.card.hidden?'':refs.card.dataset.rvTable,pick:refs.pick.hidden?'':refs.pick.textContent,
         threeSelected:three.api?.selected?.()??null,three:{loaded:!!window.RestaurantReservations3D,failed:three.failed,mounted:!!three.api},
         photo:refs.photo.hidden?'':$('img',refs.photo).getAttribute('src'),form:!refs.form.hidden,
         actions:$$('[data-rv-act]',refs.actions).map(b=>b.dataset.rvAct),
