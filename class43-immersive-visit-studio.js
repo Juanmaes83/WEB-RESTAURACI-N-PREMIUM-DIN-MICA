@@ -117,7 +117,9 @@
         const hf=(label,key)=>f(`Hueco ${j+1} · ${label}`,()=>h[key],(a,v)=>{const H=a.holes[j];if(!H)return;if(v===undefined)delete H[key];else H[key]=v});
         row.append(hf('centro x','x'),hf('centro y','y'),hf('ancho','w'),hf('alto','h'),
           f(`Hueco ${j+1} · texto para el lector`,()=>h.label,(a,v)=>{if(a.holes[j])a.holes[j].label=v},{type:'text'}),
-          f(`Hueco ${j+1} · polígono (x,y; x,y; …) opcional`,()=>Array.isArray(h.shape)?h.shape.map(p=>p.join(',')).join('; '):'',(a,v)=>{const H=a.holes[j];if(!H)return;const pts=pairs(v);if(pts.length>=3)H.shape=pts;else delete H.shape},{type:'text'}));
+          f(`Hueco ${j+1} · polígono (x,y; x,y; …) opcional`,()=>Array.isArray(h.shape)?h.shape.map(p=>p.join(',')).join('; '):'',(a,v)=>{const H=a.holes[j];if(!H)return;const pts=pairs(v);if(pts.length>=3)H.shape=pts;else delete H.shape},{type:'text'}),
+          /* encuadre propio: por este hueco se ve otro punto de la zona de destino (la puerta, la sala; las ventanas, sus mesas) */
+          f(`Hueco ${j+1} · punto de destino propio (x,y; vacío = el de la abertura)`,()=>h.view?`${h.view.x},${h.view.y}`:'',(a,v)=>{const H=a.holes[j];if(!H)return;const p=pairs(v)[0];if(p)H.view={x:Math.min(1,Math.max(0,p[0])),y:Math.min(1,Math.max(0,p[1]))};else delete H.view},{type:'text'}));
         const rmh=button('Quitar hueco','ivssHoleRemove',`${k}:${j}`);rmh.disabled=hs.length<2;rmh.onclick=()=>editOps(a=>{a[k].holes.splice(j,1);if((a[k].cross||0)>=a[k].holes.length)a[k].cross=0});
         row.append(rmh);card.append(row);
       });

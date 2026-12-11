@@ -1056,7 +1056,7 @@ window.RestaurantDefaults.modules.immersiveVisit={
       portal:{x:0.5,y:0.538,w:0.135,h:0.51},
       openingMask:{src:'assets/immersive-visit/fachada-huecos.webp'},
       openings:[{to:'sala',cross:0,at:{x:0.5,y:0.53},view:{x:0.5,y:0.5},zoom:0.68,holes:[
-        {x:0.5106,y:0.589,w:0.0183,h:0.401,label:'Entrar por la puerta a la sala'},
+        {x:0.5106,y:0.589,w:0.0183,h:0.401,view:{x:0.2,y:0.6},label:'Entrar por la puerta a la sala'},
         {x:0.222,y:0.4885,w:0.102,h:0.379,label:'Asomarse a la sala por la ventana de la izquierda'},
         {x:0.78,y:0.4885,w:0.106,h:0.379,label:'Asomarse a la sala por la ventana de la derecha'}]}],
       cta:{action:'next',label:'Entrar'},link:{label:'Cómo llegar',href:'#visit'}},
