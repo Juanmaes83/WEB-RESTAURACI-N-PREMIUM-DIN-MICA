@@ -233,7 +233,10 @@ async function frame(page){await page.evaluate(()=>{const v=document.querySelect
 
   /* fachada → sala por el portal */
   await page.locator('#immersive-visit .ivs-cta').click();
-  await sleep(260);
+  /* el cruce empieza cuando la zona siguiente está lista; en una máquina lenta eso tarda más que los
+     260 ms fijos de antes. Se espera a que empiece y se toma la muestra en el mismo punto del cruce */
+  await page.waitForFunction(()=>!!document.querySelector('#immersive-visit .ivs-scene.is-incoming'),null,{timeout:8000}).catch(()=>{});
+  await sleep(120);
   const mid=await page.evaluate(()=>{const inc=document.querySelector('#immersive-visit .ivs-scene.is-incoming');
     return {incoming:inc?.dataset.scene||'',clip:inc?getComputedStyle(inc).clipPath:'',via:document.querySelector('#immersive-visit').dataset.ivsVia,
       origin:document.querySelector('#immersive-visit .ivs-scene.is-on')?.style.transformOrigin||'',
