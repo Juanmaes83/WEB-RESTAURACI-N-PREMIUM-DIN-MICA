@@ -1,7 +1,7 @@
 # Motores desde referencias: estado y pendientes
 
-**Actualizado:** 11/12/2026  
-**Base:** `main@388e48a` (sin cambios de esta tanda: todo va en borradores)  
+**Actualizado:** 11/12/2026, noche (cortes M, M2, N y O en curso; review `ce92009`). **Estado real y fases para cerrar el proyecto: sección 13.**  
+**Base:** `main@388e48a` (sin cambios de esta tanda). Ninguna PR de esta línea está fusionada en `main`; #88 y #89 figuran como «fusionadas» sólo en `review/motores-27-30` (ver 13.1).  
 **Preview canónica:** rama `review/motores-27-30`. Es el destino de revisión de los motores y módulos de este documento. [Abrir Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/)
 
 Este documento es la lista única de lo hecho y de lo pendiente en la línea «motores nuevos a partir de vídeos y prompts de referencia». Cuando se termine o se apruebe una pieza, se actualiza aquí en la misma PR.
@@ -10,9 +10,9 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
-- Diecinueve PR en borrador de esta línea (#64 a #83), ninguna fusionada, nada en Producción.
-  - Motores: Class 27 a 42.
-  - Además: el arreglo de «Módulos» (#68), este documento (#70) y las pruebas con red y con recursos locales (#77).
+- **(Corregido 11/12, noche)** PR de esta línea: #64 a #87 abiertas en borrador (#79 lista, sin fallos), #88 y #89 cerradas por GitHub al quedar sus commits en `review/motores-27-30` (13.1). Ninguna fusionada en `main`, nada en Producción.
+  - Motores: Class 27 a 43.
+  - Además: el arreglo de «Módulos» (#68), este documento (#70), las pruebas con red y con recursos locales (#77) y el arreglo del guardado obsoleto en la Preview del Studio (#84).
 - Las once pruebas de motor (Class 27 a 37) y Módulos (class20) pasan en la rama de revisión, ejecutadas una detrás de otra. Las carreras de las pruebas de class32 y class33 están corregidas (ver sección 7).
 - Tras unir el Muro (Class 38) en la rama de revisión se han vuelto a pasar, en serie y en los dos modos, el Muro, Pedido, Lupa, Módulos, la ficha compartida, la Preview real del Studio y el Project State (sección 7.1).
 - 17 vídeos de referencia archivados en GitHub con su análisis.
@@ -21,9 +21,12 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 - Tras unir la Luz rasante (Class 40) en la rama de revisión (commit `8316b7f`) se han vuelto a pasar en serie: Luz rasante en los dos modos (116/116), Medidor 123/123, Muro 54/54, Lupa 58/58, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir Reservas (Class 41) en la rama de revisión (commit `5bc6a5d`) se han vuelto a pasar en serie: Reservas en los dos modos (78/78), Luz rasante 116/116, Muro 54/54, Medidor 123/123, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
 - Tras unir Del obrador a la caja (Class 42) en la rama de revisión (commit `3ec9e6a`) se han vuelto a pasar en serie: el obrador en los dos modos (50/50), Pedido 50/50, Pizza Slice Orbit, Half Orbit 24/24, Reservas 78/78, Muro 54/54, la ficha compartida, la Preview real del Studio y el Project Model. Preview comprobada en Vercel con ese commit.
-- Siguiente pieza: **Visita inmersiva** (sección 4.12).
+- Tras unir la Visita inmersiva (Class 43) en la rama de revisión (commits `607a32d` y `fe8c060`, sobre tu `c133333`) se han vuelto a pasar en serie: la Visita en los dos modos (54/54), el obrador en los dos modos (50/50, tras corregir una carrera de su prueba, ver sección 7), Reservas 78/78, Muro 54/54, Medidor 123/123, Luz rasante 116/116, Pizza Slice Orbit 94/94, Half Orbit 24/24, gobernanza 22/22, la Preview real del Studio en los dos modos y el Project Model. Preview comprobada en Vercel (sección 7).
+- La sección 4 queda cubierta con pilotos de demostración (4.1 a 4.12). **Siguiente pieza: por decidir.** Opciones: las variantes de la sección 5, la ampliación de 4.12 (cocina, día y noche, clip por zona) o el corte de medios de MAREA (sección 7). **(Superado: el orden se fijó el 11/12 → cortes M, N, O y después las variantes de la sección 5; ver sección 13.)**
 
-### 1.0 Auditoría de integración · 11/12/2026
+### 1.0 Auditoría de integración · 11/12/2026 (histórico)
+
+> Recuperada de la copia de este documento en `review/motores-27-30` (`c133333`) al fusionar la documentación tras el #92. Es el estado al cerrar esa auditoría, antes de la fusión: lo vigente está en §13.
 
 - **23 de 26 ramas con PR abierta** (#58–#83) están incorporadas por historial Git en `review/motores-27-30`. A los motores ya revisados se sumaron Design DNA (#58), el selector de dispositivo y el acceso a Carta (#59), el piloto LÚMINA → MAREA (#61), este documento (#70), la corrección de CI de Muro y Ubuntu 24.04 (#78 y #79) y la punta de Medidor (#80). Los nueve archivos que faltaban en el historial de Medidor ya coincidían byte a byte.
 - **Validación del código integrado** en `25cca47`, desplegado en la Preview conjunta. En Chrome se comprobaron Carta, escritorio 1440 × 900, horizontal 844 × 390, móvil 390 × 844, sincronización entre Proyecto y visor, Módulos y cambio entre Depth Carousel, Half Orbit y Elegant Orbit. En el piloto de MAREA se comprobaron sus tres imágenes en móvil, avance de plato, ficha y vuelta a Órbita.
@@ -37,7 +40,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #64 | Class 27 · Emplatado por etapas | 212045 BAAN | 60/60 | Borrador, listo para revisión |
 | #65 | Class 28 · Carta sincronizada | 211941 catálogo de prendas | 72/72 | Borrador |
 | #66 | Class 29 · Cambio de superficie | 212226 selector de sabores | 53/53 | Borrador |
-| #67 | Class 30 · Relato de proceso | 204927 Maison Crumb | 49/49 | Borrador |
+| #67 | Class 30 · Relato de proceso | 204927 Maison Crumb | 63/63 | Borrador |
 | #68 | Arreglo: la pestaña «Módulos» del Studio no abría su panel; importar leía mal la exportación v5 | (aviso del usuario) | class20 43 PASS | Borrador |
 | #69 | Class 31 · Cinta (carta que desfila en una cinta vista desde arriba) | 234135 SHIO | 46/46 | Borrador |
 | #71 | Class 32 · Pedido (extras con precio en la ficha, bolsa con total, salida prueba/WhatsApp/enlace) | 095915 saris + Aero Drift + street-drop | 50/50 | Borrador |
@@ -51,6 +54,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 | #80 | Class 39 · Medidor (dial semicircular que traduce un atributo del plato —picante por defecto; curación, maduración o graduación desde el Studio— y filtra la carta por intensidad; aguja con muelle, cifra que es la lectura de la aguja, «Sin dato», valores de demostración marcados) | vídeos 093104 MOLTEN y 234831 sprig | 123/123 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 | #82 | Class 41 · Reservas con elección de mesa (plano 2D, lista accesible y vista 3D de las mismas mesas; fecha, hora y comensales; retención con cuenta atrás, confirmación o solicitud; foto «vista desde la mesa»; disponibilidad SIMULADA y contrato de proxy probado con un doble tipo OpenResto) | sección 10 | 78/78 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 | #83 | Class 42 · Del obrador a la caja (pizzas en arco; tabla cenital con cuatro etapas registradas al mismo círculo —masa, ingredientes, horno, corte—; la pizza cortada cae en su caja; «Añadir al pedido» con el id del plato de la carta; sigue al Half Orbit; 10 fotos DEMO con Nano Banana 2.1; precios ficticios en `presets/OBRADOR-PRUEBA.json`) | sección 8 · referencia PALA | 50/50 en su rama y en revisión (en revisión, en los dos modos) | Borrador, apilada sobre #71 (`feature/pedido`) |
+| #84 | Arreglo · la Preview del Studio volvía al motor anterior: un motor orbital cargado tarde restauraba el modo guardado tras leer el almacenamiento y pisaba la elección en vivo (Half Orbit) | diagnóstico de la sección 7 | prueba de carrera 6/11 → 11/11 en los dos modos; CI 1/180 con el arreglo | Borrador, sobre #78 |
+| #85 | Class 43 · Visita inmersiva por zonas (portada ligera; una escena por zona —fija, en capas registradas o con paso por la puerta—; índice, anterior/siguiente, Reservar y Salir; teclado, móvil y movimiento reducido; LÚMINA guiada con terraza en 3 capas y MAREA libre; 9 imágenes DEMO con Nano Banana 2.1) | sección 9 · referencia Santorini | 54/54 en su rama y en revisión, en los dos modos | Borrador, sobre #78 |
 | #81 | Class 40 · Luz rasante (la foto cenital del plato reiluminada en WebGL con su mapa de normales; la luz sigue al cursor, al dedo, al teclado o al scroll; sombra de contacto, «Foto original»; 12 mapas DEMO con Nano Banana 2.1) | vídeo 234239 SHIO | 116/116 en su rama y en revisión, en los dos modos | Borrador, apilada sobre #78 |
 
 Cada PR lleva:
@@ -130,6 +135,17 @@ Aquel día se arregló «Módulos» (PR #68) y se construyó la Cinta (PR #69). 
 | **095915** saris y mosaico | La tela se despliega al pasar; ficha con extras de pago y bolsa lateral. | Es el patrón de venta: extras con precio y bolsa. | 4.1 Pedido; 5.2 «vídeo al pasar» en la ficha. | Pedido **hecho**, PR #71; 5.2 pendiente |
 | **100001** BRRR | Barra con prendas colgadas que se balancean al pasar; etiqueta con precio. | Charcutería (jamones, embutidos) u obrador (panes colgados). | 5.1 «Modo colgado» de la Cinta, sin motor propio. | Pendiente |
 | **100137** Fitting Room | El modelo se viste con la prenda elegida. | El cliente compone su plato y lo ve montado. | 4.4 «Arma tu plato»: en LÚMINA, menú con platos enteros de su carta (no tiene platos por capas). | **Hecho**, PR #74 |
+
+### 3.3 Las 2 grabaciones del 09/12 sin analizar hasta el 11/12 (VINTERLYS y TABIJI)
+
+Llegaron con el resto pero no se archivaron ni se analizaron. Se analizan aquí el 11/12, por la noche, y **son lo que faltaba por implementar**. Estado: **sin implementar; se suman a la fase A (sección 5, 5.7 a 5.13)**.
+
+| Grabación | Qué se ve | Lo que ya lo cubre | Lo que falta |
+|---|---|---|---|
+| **180615** VINTERLYS (chocolatería nórdica, 29,6 s) | Seis tabletas para seis noches largas. Cada cambio de producto vierte el chocolate, lo cuaja y lo rompe en trozos que caen. Dos tabletas se parten por la mitad a lo largo de un recorrido horizontal (pantalla partida). Un farol se abre en rayos de luz y bombones. «Build a winter box»: Size · Fill · Wrap · Note · Close. | Pedido (Class 32): precio y añadir. Caja mixta (Class 35): tamaño y llenado. Cambio de color (Class 25). | **5.7** transición «verter, cuajar y romper» entre productos; **5.8** pantalla partida (dos productos comparten la pantalla y la línea de corte avanza con el scroll); **5.9** revelado con rayos de luz; **5.10** pasos «Envolver» y «Nota» en la Caja mixta. |
+| **restaurantes videos** TABIJI (barra de degustación japonesa, 26,3 s) | Seis platos regionales sobre una pista lacada que gira («Drag to travel», 05/06). Palabras gigantes en 3D detrás del plato (WAGYU, RAMEN, KATSEN, MATCHA) y cambio de mundo con una pincelada. Un cuenco de ramen que se monta con el scroll. Paneles de carta que se apilan. Empuje con parallax hacia la barra («Six stops. One counter.»). Una línea dorada que traza la ruta sobre una mesa. | Mesa giratoria (Class 34) y Half Orbit (Class 24): la pista. Emplatado por etapas (Class 27, con scroll): el cuenco. Nombre gigante: variante 5.3. Dolly de la Visita (Class 43): el empuje. | **5.11** transición de pincelada entre mundos, junto al nombre gigante de 5.3; **5.12** carta en paneles que se apilan con el scroll; **5.13** ruta dorada que se dibuja con el scroll y une las paradas (el origen de cada plato sobre un mapa o una mesa). |
+
+Archivo: las dos grabaciones se incorporan a `archive/referencias-video-2026-12-09`, en `VIDEOS REFERENCIAS/2026-12-09/`.
 
 ---
 
@@ -318,9 +334,24 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 **Responsable:** Claude Code. Preparar un piloto con una pizza, inventario de medios y conexión con Pedido en modo de prueba. Completar la revisión comercial con fotos propias y precios confirmados. [Encargo y aceptación](#8-encargo-a-claude-code--del-obrador-a-la-caja)
 
-### 4.12 Experiencia «Visita inmersiva por zonas» · **EMPEZADA (solo medios)**
+### 4.12 Experiencia «Visita inmersiva por zonas» — Class 43 · **HECHO (piloto con medios DEMO)**, PR #85 (rama `feature/visita-inmersiva`)
 
-> 11/12/2026: sin módulo ni rama todavía. Generadas 3 escenas DEMO 16:9 a 2k (2752×1536) con **Nano Banana 2.1** (Higgsfield), **6 créditos**, para probar el recorrido mientras llegan las fotos del local. No están en el repositorio; se recuperan por su job:
+> Hecho el 11/12/2026. PR en borrador sobre `feature/muro-carta` (#78). Detalle en `docs/CLASS-43-IMMERSIVE-VISIT.md`; vídeos en `tests/video/immersive-visit-*.mp4`. Módulo `modules.immersiveVisit`, apagado por defecto: apagado no descarga nada.
+> - **Observado** en la referencia: cambio de escena a través de las contraventanas, planos que se mueven por separado, terraza con mesa en primer plano. **Inferido:** planos registrados a la foto con desplazamiento por profundidad y una máscara de paso, hechos con transformaciones DOM y `clip-path`, sin WebGL.
+> - **Reutiliza** el registro de Anchor Scenes (Class 9), la separación de planos de Depth Carousel (Class 8), el patrón de módulo de las Class 38 a 42, la Media Library y `.reserve-open` con Reservas (Class 41). Sin Reservas, «Reservar» abre el enlace de reserva o el diálogo.
+> - **Recorridos:** LÚMINA guiado (fachada → por la puerta → sala → terraza en 3 capas; la cocina está declarada sin foto y se omite). MAREA libre en `presets/MAREA-MENU-WALL.json` (barra → por la puerta del fondo → la brasa → la terraza del puerto).
+> - **Studio («Visita 2.5D»):** publicar, textos, guiado o libre, zona inicial, fuerza del movimiento y aviso DEMO; por zona, nombre, textos, punto de interés, botón y destino, enlace, foto (subir o Media Library), «Ver en la visita», orden, quitar y añadir; en «Avanzado», capas y portal.
+> - **Commit probado:** `e4324c9` (rama) y `fe8c060` (revisión). class43 **54/54 con red y con recursos locales** en los dos. En la rama, además: class38 53/53 en los dos modos, class11 94/94, class24 24/24, studio-real-preview y project-model PASS.
+> - **Medidas** (Chromium sin GPU): en reposo, la terraza en capas difiere de la foto original 3,7/255 de media (0,7 % de píxeles muy distintos: la silla de detrás de la mesa, que no está en ninguna capa). Peso: escena fija 208 KB, escena en capas 243 KB (la foto de respaldo no se descarga). Fotograma: fija p50/p95 16,7/16,7 ms; en capas 16,7/33,4 ms con 2 fotogramas de más de 50 ms. Queda medir en un móvil real.
+> - **Medios:** 9 imágenes DEMO con **Nano Banana 2.1** (`nano_banana_2_1`), 1920×1072 WebP, **18 créditos** en total: las 3 escenas de LÚMINA de abajo (6), las capas de fondo e intermedia de la terraza (6; la edición «solo la mesa» salió inutilizable y la mesa se recortó a mano de la foto original) y 3 escenas de MAREA (6). Procedencia en `assets/immersive-visit/PROVENANCE.json`. Saldo de Higgsfield tras la generación: 1135,5 créditos.
+> - **PENDIENTE:** fotos reales del local (ficha 6.2) y su paquete de capas con relleno; cocina de LÚMINA; día y noche, clip por zona, enlace a Bodega y audio (sección 9).
+> **Cómo probarlo en la Preview:**
+> 1. Studio → «Visita 2.5D» → Publicar. Baja hasta «Conoce el restaurante antes de venir», justo antes de la sección «Visita».
+> 2. «Explorar el restaurante» → «Entrar»: la sala aparece a través de la puerta. Elige la terraza en el índice y mueve el ratón: la mesa, la terraza y el mar se desplazan por separado.
+> 3. Para MAREA, Studio → Proyecto → «Importar JSON» → `presets/MAREA-MENU-WALL.json`.
+>
+> Primer paso, del 11/12/2026 (escenas de LÚMINA, conservadas):
+> Generadas 3 escenas DEMO 16:9 a 2k (2752×1536) con **Nano Banana 2.1** (Higgsfield), **6 créditos**, para probar el recorrido mientras llegan las fotos del local. No están en el repositorio; se recuperan por su job:
 > - fachada (puerta entreabierta, olivo, adoquines): job `8a4e6d66-8247-44f4-99a2-bd3af0565271`, semilla 4301, sha256 PNG `ee5f1303…20a7`;
 > - sala (arcos, barra de mármol, comensales): job `c12b38d3-28e6-4134-893e-983f7f5fc25f`, semilla 4302, sha256 `c2624705…2e18`;
 > - terraza (mesa de mármol en primer plano, mar, atardecer): job `94b7fdb6-cf14-44da-bf96-22f59e3e8e26`, semilla 4303, sha256 `e3f33d46…092e`.
@@ -341,6 +372,13 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | 5.4 | **Cabecera con vídeo que avanza con el scroll**. Antes de construir, comparar con Scroll Traveler y con la cabecera actual. | Cabecera | Prompt street-drop |
 | 5.5 | **Titular que sube palabra a palabra**. | Cabeceras de sección | Prompt OBLT |
 | 5.6 | **Detalles por evaluar**: titular con imágenes dentro del texto y bordes que gotean. | Estilos | Vídeo 093104 MOLTEN |
+| 5.7 | **Verter, cuajar y romper**: transición entre productos en la que el color del nuevo se vierte, cuaja y se rompe en trozos que caen. | Class 25 Chromatic | Vídeo 180615 VINTERLYS |
+| 5.8 | **Pantalla partida**: dos productos comparten la pantalla y la línea de corte avanza con el scroll (comparar dos platos, dos vinos). | Nuevo motor pequeño o variante de Class 29 | Vídeo 180615 VINTERLYS |
+| 5.9 | **Revelado con rayos de luz**: una pieza se abre y deja salir luz y producto (postres, bombones, cierre de menú). | Cabeceras de sección | Vídeo 180615 VINTERLYS |
+| 5.10 | **Caja de regalo completa**: pasos «Envolver» y «Nota» después de elegir el tamaño y llenarla. | Class 35 Caja mixta + Class 32 Pedido | Vídeo 180615 VINTERLYS |
+| 5.11 | **Cambio de mundo con pincelada**, junto al nombre gigante de 5.3. | Class 25 / 5.3 | Vídeo TABIJI |
+| 5.12 | **Carta en paneles que se apilan** con el scroll. | Carta | Vídeo TABIJI |
+| 5.13 | **Ruta dorada**: una línea que se dibuja con el scroll y une las paradas (el origen de cada plato). | Sección Origen | Vídeo TABIJI |
 
 ---
 
@@ -390,12 +428,15 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | `feature/luz-rasante` | #81 | Class 40 (base: `feature/muro-carta`) |
 | `feature/reservas` | #82 | Class 41 (base: `feature/muro-carta`) |
 | `feature/obrador` | #83 | Class 42 (base: `feature/pedido`) |
+| `fix/preview-guardado-obsoleto` | #84 | arreglo de la Preview del Studio (base: `feature/muro-carta`) |
+| `feature/visita-inmersiva` | #85 | Class 43 (base: `feature/muro-carta`) |
 
-Más dos ramas sin PR:
+Más tres ramas sin PR:
 - `review/motores-27-30`: rama de revisión que lo combina todo, con preview en Vercel.
 - `archive/referencias-video-2026-12-09`: los vídeos y `ANALISIS.md`.
+- `diag/studio-half-orbit`: instrumentación y workflow del diagnóstico de Half Orbit (sección 7). No se fusiona.
 
-**Siguiente pieza:** 4.12 Visita inmersiva, según la sección 4.
+**Siguiente pieza:** por decidir (ver sección 1).
 
 **Pasos para cada pieza:**
 1. Rama nueva desde `origin/main`.
@@ -431,8 +472,15 @@ Más dos ramas sin PR:
 ## 7. Pendientes operativos
 
 - **Auditoría del 11/12/2026:** la Preview canónica está READY en `3ec9e6a` y sirve los motores Class 39, 40, 41 y 42 y el preset `OBRADOR-PRUEBA.json`. En el último commit de #78 (`8e50982`) pasan los 14 workflows consultados, incluidos Class 05/06 y SEO GEO Foundation. La #79 sigue en borrador. [Preview conjunta](https://restaurant-class20-review-git-922192-juanma-espinosas-projects.vercel.app/) · [Checks #78](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/78/checks)
+- **Preview comprobada el 11/12/2026, con la Visita:** el despliegue `dpl_5Dub4FNZR5yqfPQxaXhKeXgDS5mJ` está READY con `fe8c060`, y la URL de rama sirve ese commit. Comprobados con el conector de Vercel, con HTTP 200: `class4-config.js` (idéntico byte a byte), `class43-immersive-visit-model.js` y `assets/immersive-visit/PROVENANCE.json`. En los tres, el etag es el md5 del archivo en `fe8c060`.
 - **Regresión compartida por diagnosticar:** el check de Class 40 en #81 y el de Class 42 en #83 contienen pruebas específicas en verde (116/116 en los dos modos y 50/50 con red, respectivamente). Ambos workflows quedan en rojo al esperar Half Orbit en el iframe de Studio (`tests/studio-real-preview-e2e.mjs:57`). El mismo tiempo de espera aparece en una regresión del Muro de #80 y en Studio Real Preview C1 de #83. Al fallar también en el flujo con red de #83, queda pendiente identificar la causa. Mantener las aserciones y recoger estado del padre, del iframe y de la carga del motor al reproducirlo. [CI #81](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48676450449) · [CI #83](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/48739372302)
-- **Coherencia de medios y fichas de MAREA:** `MAREA-ORDER`, `MAREA-CONVEYOR` y `MAREA-CLASS06` comparten tres URLs de la carta de LÚMINA con otros platos. `OBRADOR-PRUEBA` hereda esas tres imágenes en sus platos adicionales, además de tener sus propias imágenes para las pizzas. Corregir en un corte de medios separado, contrastando cada foto y texto con su plato. `MAREA-SYNCED-CATALOG` tiene platos `m-01` a `m-03` y textos de detalle bajo `dish-01` a `dish-03`. Revisar el contenido en ES/EN antes de asociarlo a los IDs correctos. Validar importación, ficha y Pedido donde aplique.
+  - **Diagnosticada (11/12/2026), Claude Code.** Rama aislada `diag/studio-half-orbit` con la aserción y el tiempo de espera intactos. Al fallar se vuelca la configuración del padre y del iframe, el motor activo, las peticiones fallidas, los errores de consola y la pila de cada escritura del selector. Matriz con red y con recursos locales, 3 fragmentos × 6 vueltas.
+    - **Observado:** sin arreglo, 0/18 fallos con red y 7/18 con recursos locales; ninguna petición fallida ni error de consola. En los fallos, el iframe recibe Half Orbit y después vuelve al modo guardado cuando un motor orbital cargado tarde termina de leer el almacenamiento.
+    - **Causa:** Class 7, 8, 9, 10, 11, 24 y 25 restauran el modo guardado tras un `await` sin comprobar si el selector cambió mientras tanto. Los recursos locales solo cambian el orden de llegada.
+    - **Arreglo en #84:** cada motor anota la elección antes de esperar y solo aplica lo guardado si nadie eligió otra cosa. Prueba de carrera nueva (`tests/studio-preview-motion-race-e2e.mjs`, almacenamiento del iframe retrasado 1,8 s): sin arreglo 6/11, con arreglo 11/11 en los dos modos. CI con el arreglo: **1 fallo en 180 vueltas**. Ese caso residual (cambio a Depth Carousel 149 ms después de Half Orbit, sin restauración) no tiene pila capturada y queda abierto en #84.
+    - Fuera del corte: `main`, la concurrencia global y el tiempo de espera de 30 s. `class12-pizza-premium` falla 89/90 con y sin el arreglo (anterior, anotado en #84). [PR #84](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/84)
+- **Carrera de la prueba de Class 42, corregida** (11/12/2026, commit `7fa0fac` en `feature/obrador`, unido en revisión). La prueba elegía el preset cuando `RestaurantStudioConfig` ya existía pero antes de que el Studio enlazara «Importar JSON» (eso ocurre tras leer el almacenamiento), y el archivo se perdía sin error. En revisión falló en 2 de 3 pasadas completas y en 2 de 56 importaciones sueltas; en `c133333`, ningún fallo en 4 pasadas y 12 importaciones. La Visita no interviene (no está activa en ese preset); solo cambia el momento. Con `loadProject` retrasado 1,5 s se pierden 4 de 4 sin la espera y 0 de 4 con ella. Ahora espera al manejador de `#undo-btn`, que se asigna en la misma instrucción. Las aserciones no cambian. Afecta solo a la prueba: una persona no puede importar antes de abrir el Studio. Class 39 y 40 ya reintentan; **Class 41 importa tras recargar con el mismo patrón** y hoy pasa: pendiente aplicarle la misma espera.
+- ~~Coherencia de medios y fichas de MAREA~~ **Resuelto en el corte N** (`feature/marea-medios` 8c97ab9, sección 12): fotos propias para dish-01 a dish-03 en los 11 presets de MAREA y en OBRADOR-PRUEBA, y textos ES/EN de `MAREA-SYNCED-CATALOG` bajo m-01 a m-03. Texto original: **Coherencia de medios y fichas de MAREA:** `MAREA-ORDER`, `MAREA-CONVEYOR` y `MAREA-CLASS06` comparten tres URLs de la carta de LÚMINA con otros platos. `OBRADOR-PRUEBA` hereda esas tres imágenes en sus platos adicionales, además de tener sus propias imágenes para las pizzas. Corregir en un corte de medios separado, contrastando cada foto y texto con su plato. `MAREA-SYNCED-CATALOG` tiene platos `m-01` a `m-03` y textos de detalle bajo `dish-01` a `dish-03`. Revisar el contenido en ES/EN antes de asociarlo a los IDs correctos. Validar importación, ficha y Pedido donde aplique.
 
 - Revisión por Codex de las PR #64 a #76. Ninguna está aprobada todavía.
 - **Carreras de las pruebas de Class 32 y Class 33: corregidas** (10/12/2026). Se usan esperas a condiciones observables en lugar de pausas fijas, y las aserciones no cambian.
@@ -498,6 +546,16 @@ En la rama de revisión, tras unir el Muro (`f1c52a9`; las regresiones, en `77f2
 
 El contador «sin fixture 0» dice que ninguna foto pedida a cloudfront se quedó sin su copia local: si una prueba pidiera una foto nueva, el modo local lo enseña ahí.
 
+**Aviso de instalación (11/12/2026).** La carpeta principal del repositorio no tiene `package.json`, así que `npm install --no-save <paquete>` borra los paquetes que no nombra: un `npm install --no-save gsap@3.13.0` suelto se llevó `playwright` y `playwright-core`. Instalar siempre los dos juntos, con la versión de la CI y sin descargar navegadores:
+
+```bash
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-save playwright@1.55.0 gsap@3.13.0
+```
+
+Chromium 1187 (el de Playwright 1.55.0) ya está en la caché. Desde ese día las pruebas locales usan Playwright 1.55.0, como la CI, en lugar de 1.63.0.
+
+Otro aviso: en Windows, `git worktree remove --force` sigue el enlace de unión `node_modules` y vacía la carpeta compartida. Antes de quitar un worktree, borrar primero el enlace (`cmd /c rmdir node_modules`) y después reinstalar si hiciera falta con el comando de arriba. Pasó el 11/12 y se restauró igual.
+
 ---
 
 ## 8. Encargo a Claude Code · Del obrador a la caja
@@ -529,7 +587,7 @@ Desarrollar una **experiencia modular opcional** que conserva la pizza seleccion
 
 ## 9. Encargo para Claude Code · Visita inmersiva al restaurante
 
-**Responsable de implementación:** Claude Code. **Estado:** en cola como 4.12. **Área:** catálogo de Motores, como módulo opcional de Experiencia o Visita.
+**Responsable de implementación:** Claude Code. **Estado:** primer corte hecho como 4.12 (PR #85, piloto con medios DEMO). Falta validarlo con las fotos del local. **Área:** catálogo de Motores, como módulo opcional de Experiencia o Visita.
 
 ### Qué queremos ofrecer
 
@@ -604,3 +662,268 @@ El valor comercial está en enseñar lo que distingue al local: ambiente, barra 
 - Plano, lista y vista 3D señalan la misma mesa. Cambiar de fecha, hora o número de comensales actualiza disponibilidad y vuelve a validar la selección.
 - Dos dispositivos que intentan confirmar la misma mesa y franja obtienen una sola confirmación. Probar también vencimiento de la retención, reintento sin reserva duplicada, cancelación que libera la mesa, separación entre restaurantes y comportamiento de las retenciones al reiniciar el servicio.
 - Studio conserva la configuración y las asociaciones de cada restaurante tras reabrir el proyecto. La confirmación real es requisito para pasar de piloto a uso operativo.
+
+## 11. Traspaso · sesión 2026-12-11 (cerrada por límite de tokens)
+
+Todo está subido; nada queda sólo en local. Reglas de siempre: borradores, sin fusionar, sin tocar `main` ni Producción, push normal (nunca `--force`), imágenes sólo con Nano Banana / Nano Banana 2 / Nano Banana 2.1 (`nano_banana_2_1`) y su PROVENANCE.
+
+### Hecho en esta sesión
+- **Reservas (#82, `feature/reservas` 426d6c4)**: la selección sigue al filtro de zona en plano, lista, 3D y ficha. Al cambiar a una zona sin la mesa elegida, la mesa se suelta y se avisa; al elegir una mesa de otra zona, el filtro salta a esa zona; la cámara 3D encuadra la zona. Las mesas atenuadas se pueden pulsar. Prueba class41: **85/85 con red y 85/85 con recursos locales**, con 8 comprobaciones nuevas «zona ·» y la espera de importación (`#undo-btn`).
+- **Visita inmersiva (#85, `feature/visita-inmersiva` f1a0702)**: carrera de foco del recorrido libre corregida; 54/54 en los dos modos y class43 en verde en CI.
+- **#84 (`fix/preview-guardado-obsoleto` 4973c13)**:
+  - la prueba de la carrera admite motores que ya leen la configuración en vivo (Depth Carousel tras 813408c) y exige que la carrera se provoque en al menos un motor (12/12 en los dos modos);
+  - el workflow motion-race instala `gsap`, sin el que el paso local fallaba.
+- **Rama de revisión `review/motores-27-30` (e1b1dfb, subida)**:
+  - fusiona reservas, visita (f1a0702) y #84; el conflicto de `class8-depth-carousel.js` se resolvió combinando la guarda de 813408c (configuración en vivo) con la de #84 (elección del selector);
+  - regresiones en serie, todas en verde: race ×2, studio-real-preview ×2, motion-pilot, class8 115/115, class24 24/24, class41 85/85, class43 54/54, class42 50/50 y project-model.
+  - Vercel mostraba e1b1dfb en el alias (comprobado el 11/12); después avanzó a d9a2304.
+- **seo-foundation (fallo en casi todas las ramas)**:
+  - Causa: en `main`, `importConfig` (app-v4.js) no reconoce la exportación v5 (`{format, project}`). Mezcla el sobre con los valores por defecto y la importación pierde la marca y el SEO propio, siempre y también en Chromium.
+  - La prueba pasaba porque su espera se cumplía antes de leer el archivo; en WebKit fallaba a veces. Diagnóstico en la rama `diag/seo-foundation-import` (c4ed7ae): WebKit falló 3 de 6.
+  - Arreglo: ya existe en **#68 (`fix/pestana-modulos`)**. Le he añadido la prueba endurecida (cc1fbe3), que espera el aviso de importación y comprueba el modo `custom` y la marca: pasa con #68 y falla siempre sobre `main`.
+  - Las ramas basadas en `main` (#82, #83, #85…) seguirán en rojo en seo-foundation hasta que #68 entre en su base. No es culpa de su código.
+- **#82 studio-preview rojo en CI**: es el intermitente de Half Orbit (`studio-real-preview-e2e.mjs:76`), que corrige #84; la rama de reservas no lo incluye.
+- **Relato de proceso (#67, `feature/relato-proceso` 6fe563a, subido)**:
+  - capas recortadas en local sin coste (`scripts/process-story/cutout-sources.py` → `assets/process-story/layers/tomato-slices.png` y `onion-rings.png`; procedencia en `sources/PROVENANCE.json`);
+  - etapa 01 con rodajas y aros sueltos; etapa 04 apilada pan con salsa → carne → queso → tomate → cebolla → lechuga, sin tapa, como en la 05; `anchors.json` regenerado con la caja de contenido de cada foto, copiada a `modules.processStory` en `class4-config.js` (`image.content`);
+  - motor: área segura medida en el DOM (sin la columna de texto, el raíl ni las barras fijas), vista por etapa que cede sólo donde el contenido no cabe (LÚMINA: la 01 ×0,73 en escritorio; en móvil también la 04 ×0,90), cámara continua entre etapas, contador «01 / 05» junto al texto, raíl con fondo propio y por encima de `.mobile-actions` en móvil;
+  - prueba class30 **63/63 con red y 63/63 con recursos locales** (antes 49/49); límites: reflejos rosados dentro de algunos aros de cebolla y las fotos subidas no traen caja de contenido;
+  - CI en 6fe563a: class30 63/63 en los dos jobs; rojos ajenos al corte (regresión `studio-real-preview:75` → #84; `seo-foundation` → #68; class5/class6 por ubuntu-26.04 → #79).
+- **Rama de revisión `review/motores-27-30` → d9a2304 (subida)**: fusiona `feature/relato-proceso` (faaf0db, limpia) y `fix/pestana-modulos` con cc1fbe3 (d9a2304; sólo cambia `tests/seo-geo-studio-e2e.mjs`); 15 módulos antes y después.
+  - Vercel: el alias mostraba e1b1dfb (comprobado) y ahora sirve **d9a2304** (`dpl_3voN7YGUgEyYdjwQbFH2PEmvsJX4`, READY); `assets/process-story/anchors.json` responde 200 con las cajas nuevas.
+  - Regresiones en serie (Playwright 1.55.0): race ×2, studio-real-preview ×2, class8, class24 24/24, class43 54/54, class42 50/50, class30 63/63 ×2, project-model y seo-geo-studio (Chromium y WebKit) en verde.
+  - **motion-pilot**: intermitente (1 de 3), también en e1b1dfb; ver «Pendiente».
+  - **class41**: falla siempre en local en «la retención caduca», también en e1b1dfb. Es una carrera de la prueba, no de la app: pulsa «Reservar» antes de que el motor aplique `holdSeconds=2`, y la retención sale de 300 s. Con 600 ms de espera da 85/85; en CI pasa.
+- **Cuerpos de PR actualizados** (#82, #84, #85, #68, #67) con lo anterior y con el pie de Claude Code.
+- **Incidente de entorno**: un `npm install --no-save gsap` suelto en la carpeta principal borró Playwright; restaurado con 1.55.0 (ver aviso en 7.1).
+- **Relato de proceso, petición previa (#67, `feature/relato-proceso` aed4571)**:
+  - el usuario pide el tomate en rodajas redondas de hamburguesa, como la cebolla, en lugar de la cuña, y que la cebolla salga también en las fases intermedias (en la 04 no aparece);
+  - generadas y subidas dos capas DEMO con `nano_banana_2_1`, 2 créditos cada una, en `assets/process-story/sources/` con su PROVENANCE.json.
+
+### Pendiente inmediato, por orden
+1. **Orden confirmado por el usuario el 11/12**: prueba de class41 (hecho, ver abajo) → M → N → O → variantes 5.1–5.6. Cortes: **Estado (11/12, noche):** class41 ✔ · M ✔ (#86) · M2 ✔ (#87) · N ✔ (#88, cerrada por GitHub) · O en curso (#89, cerrada por GitHub; falta la profundidad de la home) · 5.1–5.6 sin empezar.
+   - M · Visita inmersiva perceptible (capas por escena, dolly y portal más marcados);
+   - N · medios MAREA propios con Nano Banana 2.x y el desajuste de ids de `MAREA-SYNCED-CATALOG`;
+   - O · profundidad en Chef, Atmósfera y Origen, cocina, día/noche y un vídeo corto por zona: **estimar coste y preguntar presupuesto y modelo de vídeo antes de generar**;
+   - variantes 5.1–5.6 de la sección 5.
+2. ~~Endurecer `tests/class41-reservations-e2e.mjs` (#82)~~ **hecho**: `feature/reservas` 0ebd903 espera a `RestaurantReservations.refresh()` tras fijar `demo.holdSeconds=2` y comprueba que la retención sale con esa duración (1983 ms). 86/86 con red y con recursos locales, en la rama y en `review/motores-27-30` 277aa24, ya desplegada en el alias de Vercel (`dpl_9gC2Xydj9QM7hM73NG2T7HogXyC9`).
+3. **Intermitente de `tests/restaurant-motion-pilot-e2e.mjs`**: lee `scrollWidth` en móvil mientras hay animaciones en marcha (400 frente a 390; a los 6 s vale 390). Pasa 1 de 3 en local, también en e1b1dfb. Propuesta: esperar a que termine la transición antes de medir.
+
+### Árboles de trabajo de la sesión (efímeros)
+Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origin/<rama>` y enlazar `node_modules`.
+
+**Prompt de continuidad para una sesión nueva:** `docs/PROMPT-CONTINUIDAD-2026-12-11.md` (en esta misma rama).
+
+## 12. Traspaso · 11/12/2026 (tarde)
+
+- **Corte M · Visita perceptible (#86, `feature/visita-perceptible` 22d3409): HECHO.**
+  - Avance de cámara por profundidad, deriva, profundidad de campo, portal en dos tiempos y paneo en móvil.
+  - Capas Nano Banana 3 en las 6 escenas con el método híbrido (16,5 créditos; acumulado de la clase, 34,5).
+  - class43 72/72 con red y con recursos locales.
+  - Integrado en `review/motores-27-30` **d2a5d4f**. Regresiones en serie, en verde: class43 ×2, studio-real-preview, class20, class28 72/72, class41 86/86, class42 50/50 y class38 54/54 al repetirla (intermitente de 2 px en «arrastre»).
+  - Vercel comprobado: el alias sirve d2a5d4f (`dpl_6M7sN8Wjsagf3XcVbMvAkTTzy5Rr`, READY). Pendiente: la decisión del usuario sobre la buganvilla añadida en la fachada.
+- **Corte M2 · Aberturas vivas (#87, `feature/visita-conectada` 8219453): HECHO.**
+  - Inmersión entre zonas por puertas, ventanas y arcos; se cruza en un solo plano. Con «Aberturas vivas» apagado vuelve el portal clásico.
+  - Huecos oscuros en reposo: medidas aplicadas (`img.decode()` antes de insertar, sin `will-change`). **Observado:** no se reprodujo; queda una prueba de guardia.
+  - Botones de hueco (ocultos si asoman < 24 px; área táctil 24 px), precarga de lo que se ve, Studio (interruptor, editor de aberturas, máscara desactivada al cambiar foto), relevo sin golpe de nitidez, suavizado por tiempo.
+  - **Decisiones del usuario (11/12):** la puerta de la fachada enseña la sala → hecho con un encuadre propio por hueco (`holes[i].view`, recortado al hueco; Studio «punto de destino propio»). Día y noche → corte O. La buganvilla se queda.
+  - **Plano sujeto** (petición del usuario): personas en su propio plano en la sala de LÚMINA y en la barra y la cocina de MAREA (cocineros detrás de la parrilla). Los platos ya tenían plano propio. Nano Banana 3 + método híbrido: **5,25 créditos** (7 × 0,75, 1 descarte por reencuadre). Escena quieta frente a la foto ≤ 2,5/255. Acumulado de la clase: 39,75 créditos.
+  - class43 **100/100 con red y con recursos locales**, en la rama y en la revisión.
+  - Integrado en `review/motores-27-30` **b3ea6e6** (merges normales, 15 módulos intactos). Regresiones en serie en `5dcf51f`, en verde: class43 ×2, studio-real-preview, class20 43/43, class38 54/54, class28 72/72, class41 86/86, class42 50/50. `b3ea6e6` añade sólo los vídeos.
+  - Vercel comprobado: el alias sirve b3ea6e6 (`dpl_2EQnw9BF5DF8VYe45JEzu5nM3meS`, READY), con los planos nuevos.
+- **Corte N · medios propios de MAREA (#88, `feature/marea-medios` 8c97ab9): HECHO.**
+  - Los platos base de MAREA (dish-01 a dish-03, en 11 presets de MAREA y en OBRADOR-PRUEBA) enseñaban tres fotos de la carta de LÚMINA con otros nombres («Arroz seco de sepia» enseñaba una lubina). Ahora tienen tres fotos propias en `assets/marea/platos/`: Nano Banana 2.1, **6 créditos**, DEMO + PROVENANCE. `NAMI-CLASS04` (otra marca) usa esas mismas fotos y queda pendiente, fuera de este corte.
+  - `MAREA-SYNCED-CATALOG`: textos ES/EN bajo m-01 a m-03 (aditivo; dish-0N se conservan).
+  - `tests/marea-media-coherence.mjs` 7/7 (2/7 sin el arreglo). Con red y con recursos locales: class6 y class27–class36 en verde, y class42 50/50.
+  - **Anterior y sin arreglar aquí:** class37 Loupe con recursos locales da 56/58 (dos comprobaciones de aumento con la foto en alta), y falla igual en b3ea6e6 sin el corte. Con red, 58/58.
+  - Integrado en `review/motores-27-30` **0c40cde** (merge normal, 15 módulos). Mismo árbol que el probado. Vercel `dpl_2R6P25r6SDz6bxbsVgFz4j6tDz67` READY sirve 0c40cde y la PROVENANCE nueva.
+  - Créditos de la sesión: 5,25 (sujeto) + 6 (platos MAREA) = 11,25.
+- **Corte O · la escena respira (#89 cerrada por GitHub, ver 13.1; `feature/visita-respira` d3ae153 → b8d2b7a): EN CURSO (1.ª parte, arco de la sala y día y noche hechos; falta la profundidad de la home).**
+  - Vídeo: el usuario eligió **Seedance 2.5 a 35 créditos por clip**. 7 clips (LÚMINA 4, MAREA 3) = **245 créditos**, sin repeticiones.
+  - **Clip en reposo** (motor, modelo, Studio):
+    - tras 4 s de deriva los planos se asientan en la foto y el clip aparece encima;
+    - el puntero lo quita; fuera de la vista se pausa; nunca se precarga (WebM + MP4 de alternativa);
+    - sin clip con movimiento reducido o Save-Data;
+    - con aberturas vivas copia la máscara de la pared.
+  - Los clips se registraron a la foto (Seedance re-encuadra: 31–51/255 → 6,5–10,1/255) y su bucle no tiene salto.
+  - **Cocina de LÚMINA:** NB2.1 (2 créditos) + planos NB3 con el método híbrido (2,25). Recorrido de 4 zonas.
+  - class43 **117/117 con red y con recursos locales**. Clip frente a lo que tapa: 6,08/255.
+  - Otras pruebas: studio-real-preview PASS; class20-modules-studio PASS.
+  - class20-regression, -live-integrity y -spanish-defaults fallan igual en la base 0c40cde, así que no son de este corte.
+  - Integrado en `review/motores-27-30` **234e489** (merge normal, 15 módulos).
+  - **Observado:** en móvil, la línea oscura dentada del borde del arco de la sala sale con y sin clip; es de la máscara del M2, no del clip.
+  - **Arco de la sala, corregido (`204b134`, doc `cb0a45b`):**
+    - causa observada: la máscara M2 dejaba opaca sólo una franja plana del marco en la clave, con escalones, y abría 6 px de piedra fuera del montante izquierdo;
+    - `scripts/immersive-visit/huecos-arco.py` busca el borde interior real del marco y corta la máscara (sólo cierra hueco). El marco queda continuo y el hueco pasa de 12,90 % a 12,51 %;
+    - class43 117/117 con red y con recursos locales en la rama, y 117/117 con red en review;
+    - integrado en `review/motores-27-30` **d42150d** (merge normal, 15 módulos). Vercel `dpl_Bdw4gCStkYcgFp7MT3r7UJnmBadD` READY sirve d42150d, y la PROVENANCE servida trae el sha256 nuevo de `sala-huecos.webp`.
+  - Créditos del corte: 245 + 4,25 = 249,25. Saldo: 856. PROVENANCE: total recalculado sumando partidas, 289 (el anterior no incluía los 5,25 del sujeto).
+  - **Día y noche, hecho (`b8d2b7a`):**
+    - decisión del usuario: terraza de noche con Nano Banana y su clip de atardecer desactivado;
+    - medios: `terraza-noche.webp` con NB 2.1 (2 créditos, la de atardecer como referencia) y planos NB3 con el método híbrido (2,25). En reposo, 1,42/255. **Saldo 856 → 851,75**; PROVENANCE 293,25;
+    - contrato aditivo: `hour` y `variants` por escena y `hour` global (vacío = cada zona a su hora), resuelto en `sceneOf` (`atHour`); `state().hour`; Studio «Hora de la visita»;
+    - LÚMINA: sala y terraza de noche; la terraza de atardecer, con su clip, en la variante `tarde`. Por el arco de la sala se ve ya la terraza de noche (también en móvil);
+    - pruebas: class43 **125/125 con red y con recursos locales**; studio-real-preview PASS; class20-modules-studio 43/43;
+    - integrado en `review/motores-27-30` **ce92009** (15 módulos; class43 125/125 en review). Vercel `dpl_2raqdXJ7LNQqAYghvaSFmuY2ATsT` READY; el alias de la Preview sirve ce92009, con la terraza de noche en la configuración;
+    - **pendiente con aprobación:** clip nocturno de la terraza (Seedance 2.5, 35 créditos).
+  - **Falta en el corte O:** profundidad en Chef, Atmósfera y Origen.
+    - Observado para la profundidad de la home: Atmósfera usa la misma imagen que el hero.
+- **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11d.md` (sustituye a 11b y 11c).
+
+## 13. Estado real y fases para cerrar el proyecto (11/12/2026, noche)
+
+Revisión hecha contra GitHub, Vercel y `docs/ROADMAP-EXECUTION-NEXT.md` / `docs/PROJECT-STATE-CLOSEOUT-2026-09-21.md` de `main`. Lo observado va marcado; lo inferido también.
+
+### 13.1 Trazabilidad: #88 y #89
+- **Observado:** #88 (corte N) y #89 (corte O) figuran como **MERGED** en `review/motores-27-30` (11/12, 14:26 y 15:37). Se crearon con esa base en lugar de apilarse como #85 → #86 → #87; al subir la rama de revisión, que ya contenía sus commits, GitHub las dio por fusionadas. Nadie pulsó «fusionar»; `main` y Producción no se tocaron.
+- Consecuencia: los commits posteriores del corte O (`204b134`, `cb0a45b`, `b8d2b7a`) están en `feature/visita-respira` y en la revisión, pero en ninguna PR abierta.
+- **Arreglo (13.4, paso 1) · HECHO:**
+  - **#90** (N) sustituye a #88: `feature/marea-medios` → `base/corte-n`, rama puntero nueva en `b3ea6e6` (la revisión tras M2, de donde salió N). Diff: sólo el corte, 19 archivos y 1 commit.
+  - **#91** (O) sustituye a #89: `feature/visita-respira` → `feature/marea-medios`. Diff: 67 archivos y 5 commits, con el arco y el día y noche.
+  - #88 y #89 llevan un comentario que apunta a sus sustitutas. Regla para el futuro: **una PR de corte nunca tiene como base la rama de revisión.**
+
+### 13.2 Inventario (observado)
+- PR abiertas #58–#87, todas en borrador. Base `main`: #58–#61, #64–#79. Apiladas: #62 → #60, #63 → #62, #80/#81/#82/#84/#85 → `feature/muro-carta`, #83 → `feature/pedido`, #86 → #85, #87 → #86.
+- **`review/motores-27-30` (ce92009) contiene todas las ramas de esas PR**, salvo la Platform Layer (#60, #62 y #63, fuera por regla) y este documento (#70).
+- `main` (388e48a) es ancestro de la revisión: 162 commits, 736 archivos, +51 032 / −51 líneas. Las 51 líneas quitadas son ajustes dentro de archivos (arreglos de #84, #68 y #79 y medios del corte N), no trabajo borrado.
+- **CI por PR:** sólo #79 está entera en verde. Rojos por categoría:
+  - class5 y class6 (runner ubuntu-26.04): los arregla #79;
+  - seo-foundation: lo arregla #68 (importación v5);
+  - class38: intermitente de 2 px;
+  - class30, class35, class41 y class43 en #67, #82, #86, #87 y #89: **por diagnosticar** sobre la integración (inferido: carreras ya corregidas en commits posteriores o falta de #79/#68/#84 en su base).
+- **Observado: la CI no corre en `review/motores-27-30`** (sólo en PR y `main`). El conjunto integrado no ha pasado nunca la CI completa; sólo las pruebas locales en serie.
+- **Observado: Vercel despliega `main` en Producción automáticamente** (proyecto `restaurant-class20-review`; Producción sirve `388e48a`, `dpl_2233ixmfU2bRK4Q2ABFNqKZtxaCx`, candidato a rollback). Fusionar en `main` = publicar en Producción.
+
+### 13.2b CI de la integración (#92 sobre `ce92009`): 34 verdes y 5 rojos, diagnosticados y arreglados
+Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **falla sin el arreglo**.
+
+| Rojo | Causa (observada) | Arreglo y rama | Prueba |
+|---|---|---|---|
+| remote-resources | La prueba sólo leía del preset las fotos remotas de MAREA. Desde el corte N son propias (`assets/marea/platos/`), así que encontraba 0 fotos. La expectativa estaba desfasada; el código estaba bien. | `b188310` en `feature/marea-medios` (corte N, #90). Acepta fotos remotas o propias y compara las propias con la cabecera de su WebP. `ROOT` portable. | 9/9 con red y 9/9 con recursos locales |
+| class37 Lupa | **Fallo real del motor**: carrera en `refresh()`. Una pasada se cancelaba a mitad de decodificar la foto, la siguiente veía la misma firma y salía sin pintar, y la Lupa quedaba sin foto para siempre. En la página integrada (muchos módulos escriben configuración) pasaba de forma intermitente. | `bdb3ce6` en `feature/lupa` (#76). Sólo se salta una pasada si esa configuración ya está pintada. | Prueba nueva: 59/60 con el motor anterior y 60/60 con el arreglo |
+| class33 Rayos X | La misma carrera. | `503a220` en `feature/rayos-x` (#72). | 41/42 antes y 42/42 después |
+| class43 Visita | La prueba miraba a los 300 ms lo que se ve por las aberturas. Eso se pide en cadena, y en la CI la terraza aún no se había pedido (124/125, intermitente desde M2). | `bbe62d0` en `feature/visita-conectada` (M2, #87), fusionado hacia N (`0dd36b1`) y O (`978aa5c`). Espera hasta 10 s; el límite «nada más» no cambia. | 100/100 con red y con recursos locales |
+| beverage (class14) | **Fallo real en `main` desde el Schema Freeze v5 (#57)**: la configuración del Scroll Traveler se guardaba, pero al recargar se perdía, porque la proyección que lee la app (`runtime.config`) no la devolvía. Lo mismo con `pizzaSliceOrbit`, `circularDishRotator`, `orbital`, `capabilities` y `locale`. | Rama nueva `fix/proyeccion-v5-recarga` desde `main`, **PR #93 en borrador** (`61f94e8`). De las 43 pruebas de `main`, en serie: 41 pasan; class20-modules-studio y seo-geo-studio fallan igual en `main` sin el cambio (las arregla #68). `toRuntime` devuelve a `config` lo que v5 guarda en `motion`, `experiences` y `extensions`; los motores nunca configurados no aparecen como objeto vacío. | `project-model` falla antes y pasa después; class14 pasa de fallar a 81/81 |
+
+- **Revisado y descartado:** el patrón «firma + salida» existe en otros 8 motores. 36, 38, 40 y 41 comprueban la cancelación antes de guardar la firma; 26 desmonta al cancelar; 39 y 43 no cancelan a mitad. **Class 34 (Mesa giratoria):** el mismo cambio rompía su arranque, porque su «salto por firma» también absorbe los refrescos que provoca ella misma, y la carrera no se reproduce (la prueba nueva pasaba con el motor anterior). **No se toca.** Queda anotado como riesgo teórico, sólo con fotos de la biblioteca del Studio.
+
+- **Deuda de §7 saldada de paso:** class37 con recursos locales (56/58) eran dos comprobaciones de la prueba, no del motor. (1) Con rutas activas Chromium desactiva la caché HTTP, y el segundo uso de la foto en alta se contaba como otra descarga; ahora se cuentan fotos distintas. (2) «Pedir ×4» leía el estado antes de que la foto en alta volviera tras repintar. Commits `5005cb0` y el siguiente en `feature/lupa`: **60/60 con recursos locales (dos veces) y 60/60 con red.**
+- **Integración `review/motores-27-30` @ `2df5032`** (incluye #93): antes de subir, en serie, project-model, class14 81/81, class20, studio-real-preview, seo-geo-studio, class33 42/42, class34 49/49, class37 60/60, class43 125/125 y remote-resources 9/9 con red; class33, class37, class43, remote-resources y studio-real-preview también con recursos locales. Todo verde.
+
+- **CI del #92 sobre `2df5032`: 37/40.** Los 3 rojos eran pruebas intermitentes, ya presentes antes de esta integración. Se diagnosticaron reproduciéndolas con la CPU ralentizada ×4:
+  - **class40 (Luz rasante), móvil:** el primer toque después de mover la luz con el dedo no hacía nada. Falló 4 de 7 veces en la CI, también en su propia rama. El toque llegaba al botón y nadie lo cancelaba, pero Chromium no generaba el click: el arrastre simulado soltaba el dedo en pleno movimiento y el toque siguiente se trataba como «parar la inercia». La prueba ahora detiene el dedo 150 ms antes de levantarlo (`d065fee`, `feature/luz-rasante`). Resultado: 116/116 con red, con recursos locales y con la CPU ×4 dos veces. *Inferido, no demostrado en un móvil real:* una persona suele levantar el dedo despacio, así que no se considera fallo del producto.
+  - **class43, «deriva apagada»:** falló 8 veces. En todas, la escena estaba volviendo al centro y no había terminado a los 1,6 s fijos. La prueba ahora espera a que el bucle se pare (`38d48de` en M2, llevado a N `0e89ce0` y O `e1bd52b`). Resultado: 100/100 en M2 con red, CPU ×4 y recursos locales.
+  - **native-product-engines, «controls reachable»:** falla también en `main` con la CPU ×4. El `config-applied` con el que `app-v4` termina de restaurar el proyecto guardado llegaba después de elegir el motor y devolvía el selector a «elegant». La prueba ahora espera a que termine la restauración. Rama `fix/native-landscape-espera`, **PR #94 en borrador** (`421eba4`). Resultado: 63/63 con CPU ×4 dos veces, y 63/63 normal.
+  - **Deuda nueva del producto:** un cambio hecho en el Studio antes de que termine la carga del proyecto se pierde. Solo ocurre en el primer instante de la carga en un dispositivo lento.
+- **CI del #92 sobre `5f7c7f8`: 38/40.** Los tres arreglos anteriores aguantaron. Salieron otros dos intermitentes, ambos por medir en un momento fijo:
+  - **class43 con recursos locales:** la muestra del cruce por la puerta se tomaba a los 260 ms fijos tras «Entrar», pero el cruce espera a que la zona siguiente esté lista. Ahora se espera a la escena entrante (`2ce6cd7` en M2, llevado a N `484099c` y O `9e6e77a`). Resultado: 100/100 con red, con recursos locales y con recursos locales más CPU ×4.
+  - **class31, «cinta sin fin»:** falló 1 de 16 veces. Se medía a los 170 ms fijos con la cinta aún llegando a su sitio. Ahora se espera además a que esté quieta (`5b6fb1d`, `feature/cinta`). Resultado: 46/46 normal y con CPU ×4.
+- **Integración @ `70090b6`.**
+- **CI del #92 sobre `70090b6`: 39/40.** Solo falló class41 (Reservas), con un timeout en la línea 195 porque el botón de «Barra 2» estaba deshabilitado.
+  - **Causa:** en la demo, la ocupación es un hash de fecha|hora|mesa y la página usa «hoy». El resultado dependía del día en que corría la CI: el 11/12 «Barra 2» salía ocupada. Ya había fallado igual en otra ejecución.
+  - **Arreglo:** en las secciones de demo (3–7), un script de inicio desplaza solo `Date` al martes 08/12/2026 10:00. Los temporizadores siguen siendo reales, así que la cuenta atrás corre. Las secciones con servidor simulado siguen con la hora real.
+  - Commit `64816ef`, rama `feature/reservas`. Resultado: 86/86 con red y con recursos locales.
+- **Integración @ `5495841`.**
+- **CI del #92 sobre `5495841`: 39/40.** class43 con recursos locales falló en el portal clásico («Aberturas vivas» apagado). Era la misma muestra a 260 ms fijos que se había corregido para el cruce por la puerta. Se aplicó la misma espera (`e9bb84c` en M2, llevado a N `746a563` y O `5d869e8`), y ya no quedan muestras a tiempo fijo de un cruce en esa prueba. Resultado: 100/100 en M2 con red, con recursos locales y con recursos locales más CPU ×4. En la integración `06e57f1`: 125/125 con red y con recursos locales.
+- **CI del #92 sobre `06e57f1`: 37/40.** Tres intermitentes distintos:
+  - **class43, MAREA «Pasar a la cocina»:** quedaba una lectura de la vía del cruce a 300 ms fijos. Se aplicó la misma espera (`8490955` en M2, llevado a N `2c73700` y O `c9f494d`). Ya no queda ninguna lectura de cruce a tiempo fijo.
+  - **class5, «Crew recoil 0/5»** (prueba idéntica a la de `main`): ahora, además de los 11 puntos fijos, muestrea cada fotograma (`ac7eaed`, PR #94). **No se pudo reproducir en local**: es una reducción de riesgo, no un arreglo demostrado.
+  - **class5 en ramas que salen de `main`:** casi siempre falla por la infraestructura, no por la prueba («Playwright does not support chromium on ubuntu26.04»). El runner pasó a Ubuntu 26.04, y la integración ya fija `ubuntu-24.04` en class5 y class6 (`025656b`). En cuanto se fusione, `main` queda arreglado.
+  - **class40, «movimiento reducido» → «Ver la ficha» no abre (con ratón):** **no reproducido y sin causa conocida.** `RestaurantProductDetail.open` devuelve `false` en silencio si no hay adaptador activo o no se resuelve el plato. Queda como **intermitente conocido**.
+- **Integración @ `a5fc670`.** El usuario eligió el criterio A: seguir hasta 40/40 en una sola vuelta de la CI.
+- **CI del #92 sobre `a5fc670`: 37/40.**
+  - **class6, «Urban zoom-in» 1,26** (umbral 1,30): el pico de zoom dura muy poco y con pocos fotogramas se lo saltaba el muestreo. Ahora, si no se ve el recorrido completo, se vuelve a medir con el plato siguiente (máximo 2 intentos), con los mismos umbrales.
+  - **class14, «traveler OFF, la página se desplaza» 551 px de 700:** el `scrollBy` ahora es instantáneo, porque con `scroll-behavior:smooth` dos lecturas caían en el mismo fotograma.
+  - Ambas pruebas son idénticas a las de `main` (`dd9a15f`, PR #94).
+  - **class40, «Ver la ficha» no abre** (segunda vez, ahora en móvil y antes en movimiento reducido con ratón): **no se reproduce**, ni con la CPU ralentizada ni con tres ejecuciones en paralelo.
+    - Se probó una hipótesis sobre el producto: class6 comprueba una sola vez, a los 920 ms, si el plato llegó al frente. **No se confirmó**: el original abre 3/3 incluso con la CPU ×20, así que **ese cambio no se ha subido**.
+    - La prueba ahora imprime un diagnóstico si vuelve a fallar: adaptador, si existe el plato y quién está al frente cada 200 ms (`874da50`, `feature/luz-rasante`).
+- **Integración @ `b061c85`.**
+- **CI del #92 sobre `b061c85`: 39/40.** Los arreglos anteriores aguantaron y class40 pasó.
+  - **class41, «reinicio: la retención perdida…»:** fallo del producto. Pasadas las 22:00, «hoy» ya no tiene horas, pero la página se quedaba en hoy con la hora vacía. Con el servidor de reservas eso permitía **retener una mesa sin hora**, y dos navegadores retenían la misma mesa porque el servidor no puede calcular el solape. Por eso fallaba según la hora a la que corría la CI.
+  - **Arreglo** (`69b454c`, `feature/reservas`):
+    - por defecto se ofrece el primer día abierto que aún tenga horas;
+    - sin hora no se puede retener ni solicitar.
+  - **Prueba:**
+    - nuevo bloque «a última hora» (viernes 22:20);
+    - la sección del servidor espera a la disponibilidad antes de leerla;
+    - el aviso del reinicio explica qué pasó si vuelve a fallar.
+  - Resultado: 89/89 con el reloj real a las 22:17, con CPU ×4 y con recursos locales.
+- **Integración @ `5cac8c5`.**
+- **CI del #92 sobre `5cac8c5`: 36/40.** Class41 ya pasa. Fallaron otros cuatro distintos:
+
+  | Fallo | Causa | Tipo | Arreglo |
+  |---|---|---|---|
+  | class32 `openDetail` tras recargar, y antes class40 «Ver la ficha» | `openDish` (class6) hacía **un solo intento**: un clic y una comprobación a los 920 ms. Si el primer movimiento se perdía o se quedaba corto, la ficha no se abría nunca | **Producto** | Reintentos (hasta 3, al mismo ritmo de 920 ms), espera a que la órbita monte el plato y, a los ~4 s, apertura de la ficha de ese plato igualmente. Con el primer movimiento perdido, el original abre **0/6** y el arreglo **6/6**. `ef86af8`, **PR #95** |
+  | class37, importación de MAREA perdida | La restauración tardía del proyecto borra los cambios hechos antes (deuda conocida) | Prueba | Esperar a que el proyecto termine de cargar. `48b255f`, `feature/lupa` |
+  | bebidas, «helado 4 transition settles» | Pausa fija de 1,25 s | Prueba | Además, esperar a que la transición quede en `settled`. `e6f7514`, PR #94 |
+  | class43, paralaje del puntero a 0 px | Lectura a los 120 ms | Prueba | Esperar hasta 2 s a que el plano se mueva; los umbrales no cambian. `e6021e2`, en la cadena M2 → N → O |
+
+  - En la CI no se ha podido saber cuál de las causas posibles bloqueó class40/class32. El arreglo de class6 las cubre todas: en la órbita elegante el clic lanza a la vez «ir a ese plato» y «un paso hacia él», y además la órbita puede estar aún montándose.
+- **Integración @ `6cbf1e8`.**
+- **CI del #92 sobre `6cbf1e8`: 39/40.**
+  - Los cuatro arreglos anteriores aguantaron, incluido el de class6 (PR #95).
+  - **class43, «Aberturas vivas» apagado (portal clásico):** el recorte del portal dura poco y la muestra única cayó cuando ya había acabado (clip `none`).
+  - **Arreglo:** ahora se mira cada fotograma desde el clic y se guarda el primero con la sala recortada al hueco. La comprobación no cambia. `a67c579`, cadena M2 → N → O.
+  - Resultado: 100/100 con red y con recursos locales + CPU ×4; en review, 125/125 en ambos modos.
+- **Integración @ `307bff9`: CI del #92 40/40 en una sola vuelta** (criterio A cumplido, 11/12/2026).
+  - Preview de Vercel `dpl_9qxPDjuLW5WRWEKp1dhCnDRnxVMw` en estado READY; sirve `307bff9`, y se ha comprobado que incluye los arreglos de class6 (#95) y class41.
+  - **Pendiente:** revisión visual del usuario y su «sí» explícito para fusionar en `main`, que publica en Producción. Rollback preparado a `dpl_2233ixmfU2bRK4Q2ABFNqKZtxaCx`.
+- **Integración `review/motores-27-30` @ `5f7c7f8`**, que incluye #93 y #94. Pasan class40 116/116, class43 125/125 (con red y con recursos locales) y native-product-engines 63/63.
+
+### 13.2c Auditoría «¿está todo implementado?» (11/12, noche)
+- **Observado:** los 17 motores (Class 27 a 43) tienen modelo, motor y Studio, prueba e2e, flujo de CI y documento, y se cargan desde `class4-runtime-guard.js`.
+- **Lo que no estaba implementado:**
+  - las variantes 5.1 a 5.6;
+  - **dos grabaciones del 09/12 que nunca se analizaron** (VINTERLYS y TABIJI, sección 3.3): de ellas salen las variantes 5.7 a 5.13;
+  - la profundidad de Chef, Atmósfera y Origen del corte O.
+
+### 13.3 Contradicción de reglas a resolver
+- `PROJECT-STATE-CLOSEOUT-2026-09-21.md` dice: «No abrir nuevos motores visuales… La siguiente implementación debe extender el producto canónico» y fija la Platform Layer como siguiente fase. La línea de motores (Class 27–43) se abrió después por decisión del usuario.
+- `ROADMAP-EXECUTION-NEXT.md` está desfasado (cita `main` 9fc3bc8; hoy es 388e48a) y no menciona la línea de motores.
+- Al fusionar, hay que actualizar los dos en la misma PR de integración para que la hoja de ruta canónica refleje lo real.
+
+### 13.4 Plan de fusión segura (propuesta; fusionar en `main` necesita aprobación explícita del usuario)
+1. **Trazabilidad:** PR en borrador de N y O (13.1).
+2. **PR de integración en borrador · #92 abierta** (`review/motores-27-30` → `main`; este documento va aparte en #70), para que corra la CI completa sobre el conjunto real. Diagnosticar y arreglar cada rojo en su rama de corte y volver a integrar. Objetivo: todo verde salvo excepciones documentadas y aceptadas.
+3. **Pruebas pesadas en serie** sobre la integración, con red y con recursos locales (las de cada clase 27–43, studio-real-preview, class20, project-model, seo-geo).
+4. **Revisión visual humana** en la Preview conjunta, escritorio y móvil (lo exige el cierre de 21/09).
+5. **Fusión** (sólo con tu «sí» explícito): merge commit normal, sin squash ni rebase, para conservar la historia y que cada PR apilada quede como fusionada. Se despliega Producción.
+6. **Verificación en Producción** (SHA, rutas y recursos) y rollback preparado al despliegue anterior si algo falla.
+7. Cerrar las PR ya contenidas con un enlace a la integración; la Platform Layer (#60, #62, #63) sigue aparte.
+- Alternativa descartada: fusionar 25 PR una a una (25 CI y 25 despliegues de Producción, con más riesgo de estados intermedios rotos).
+
+### 13.5 Fases que faltan para cerrar el proyecto
+- **Fase A · cerrar la línea de motores**
+  - Corte O: profundidad en Chef, Atmósfera y Origen de la home. Atmósfera usa hoy la imagen del hero. Antes de generar: dirección visual y coste. Opcional, con aprobación: clip nocturno de la terraza (35 créditos).
+  - Variantes 5.1–5.6 (sección 5).
+  - Variantes 5.7–5.13, de VINTERLYS y TABIJI (sección 3.3): verter y romper, pantalla partida, rayos de luz, caja de regalo con envolver y nota, pincelada, carta apilada y ruta dorada.
+- **Fase B · consolidación:** el plan 13.4, más la deuda operativa:
+  - motion-pilot intermitente;
+  - el caso residual de #84;
+  - ~~class37 con recursos locales, 56/58~~: resuelto (13.2b);
+  - class38, intermitente de 2 px;
+  - ~~class14 en `main`~~: resuelto en `fix/proyeccion-v5-recarga` (13.2b);
+  - revisión de Codex de #64–#76;
+  - archivar `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`;
+  - actualizar `ROADMAP-EXECUTION-NEXT.md` y el cierre (13.3).
+- **Fase C · Platform Layer** (canónica; borradores #60 y #62, con #63 encima):
+  1. autenticación y aislamiento por cuenta;
+  2. Projects y elección de restaurante;
+  3. Cloud Project State como fuente de verdad;
+  4. Cloud Media con referencias estables;
+  5. autosave, versiones y conflictos;
+  6. continuidad PC A → PC B.
+- **Fase D · Preview / Publish comercial.**
+- **Fase E · conexiones reales de Release E:**
+  - Google Search Console;
+  - Bing Webmaster;
+  - IndexNow;
+  - crawlers y citas de IA;
+  - backend, permisos, secretos e historial.
+  - Sólo con proveedores y permisos aprobados; sin simular datos.
+- **Fase F · Product Proof V1:** segundo restaurante (MAREA es el candidato natural) y continuidad entre ordenadores sin importar ni exportar a mano.
+- **Fase G · C2 Performance**, sólo si las métricas lo justifican.
+- **Fase H · Mobile Studio Completion**, después de V1 (la web pública ya es responsive).
+- **Orden confirmado por el usuario (11/12, noche):** primero B (integrar todo sin errores y fusionar de forma segura), después A (lo que falta de la línea de motores) y luego las fases canónicas C → D → E → F → G → H. El usuario confirma que ampliar los motores fue decisión suya: la hoja de ruta canónica (`ROADMAP-EXECUTION-NEXT.md`) se actualiza para reflejarlo.
+
