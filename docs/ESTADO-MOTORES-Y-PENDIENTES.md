@@ -711,5 +711,20 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
   - **Anterior y sin arreglar aquí:** class37 Loupe con recursos locales da 56/58 (dos comprobaciones de aumento con la foto en alta), y falla igual en b3ea6e6 sin el corte. Con red, 58/58.
   - Integrado en `review/motores-27-30` **0c40cde** (merge normal, 15 módulos). Mismo árbol que el probado. Vercel `dpl_2R6P25r6SDz6bxbsVgFz4j6tDz67` READY sirve 0c40cde y la PROVENANCE nueva.
   - Créditos de la sesión: 5,25 (sujeto) + 6 (platos MAREA) = 11,25.
-- **Siguiente: corte O** (profundidad en Chef, Atmósfera y Origen; cocina de LÚMINA; día y noche; un clip por zona). **Pendiente de que el usuario decida presupuesto y modelo de vídeo.**
+- **Corte O · la escena respira (#89, `feature/visita-respira` d3ae153): EN CURSO (1.ª parte hecha).**
+  - Vídeo: el usuario eligió **Seedance 2.5 a 35 créditos por clip**. 7 clips (LÚMINA 4, MAREA 3) = **245 créditos**, sin repeticiones.
+  - **Clip en reposo** (motor, modelo, Studio):
+    - tras 4 s de deriva los planos se asientan en la foto y el clip aparece encima;
+    - el puntero lo quita; fuera de la vista se pausa; nunca se precarga (WebM + MP4 de alternativa);
+    - sin clip con movimiento reducido o Save-Data;
+    - con aberturas vivas copia la máscara de la pared.
+  - Los clips se registraron a la foto (Seedance re-encuadra: 31–51/255 → 6,5–10,1/255) y su bucle no tiene salto.
+  - **Cocina de LÚMINA:** NB2.1 (2 créditos) + planos NB3 con el método híbrido (2,25). Recorrido de 4 zonas.
+  - class43 **117/117 con red y con recursos locales**. Clip frente a lo que tapa: 6,08/255.
+  - Otras pruebas: studio-real-preview PASS; class20-modules-studio PASS.
+  - class20-regression, -live-integrity y -spanish-defaults fallan igual en la base 0c40cde, así que no son de este corte.
+  - Integrado en `review/motores-27-30` **234e489** (merge normal, 15 módulos).
+  - **Observado:** en móvil, la línea oscura dentada del borde del arco de la sala sale con y sin clip; es de la máscara del M2, no del clip.
+  - Créditos del corte: 245 + 4,25 = 249,25. Saldo: 856. PROVENANCE: total recalculado sumando partidas, 289 (el anterior no incluía los 5,25 del sujeto).
+  - **Falta en el corte O:** día y noche, y profundidad en Chef, Atmósfera y Origen.
 - **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11b.md`.
