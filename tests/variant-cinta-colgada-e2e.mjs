@@ -166,6 +166,9 @@ for(const vp of [{width:1440,height:900},{width:390,height:844}]){
   console.log(`${file} ${vp.width}×${vp.height}`);
   await page.goto(`${url}/`,{waitUntil:'load',timeout:45000});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
+  /* el listener de #import-config se engancha en la misma línea que #undo-btn.onclick (app-v4.js);
+     antes de eso un cambio en el input se pierde sin avisar (en la CI pasó: la Cinta nunca se montó) */
+  await page.waitForFunction(()=>typeof document.querySelector('#undo-btn')?.onclick==='function',null,{timeout:30000});
   await page.locator('#import-config').setInputFiles(path.join(ROOT,'presets',`${file}.json`));
   await page.waitForFunction(()=>window.RestaurantConveyor?.state().mounted&&window.RestaurantConveyor.state().style==='hang',null,{timeout:20000});
   await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(800);
