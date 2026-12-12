@@ -14,7 +14,9 @@ window.RestaurantDefaults={
   motion:{
     orbitalStyle:'elegant',
     text:{hero:'cinematic',philosophy:'line',origin:'soft',atmosphere:'editorial',chef:'mask',visit:'rise'},
-    media:{hero:'cinematic',origin:'depth',atmosphere:'depth',chef:'depth'}
+    media:{hero:'cinematic',origin:'depth',atmosphere:'depth',chef:'depth'},
+    /* Class 45 · Ruta dorada en Origen (variante 5.13): 'on' | 'off'. Opcional; se elige en Studio › Motion. */
+    originRoute:'off'
   },
   media:{
     hero:{type:'image',url:'https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_2a0413f3-7a7a-45a4-9fc3-1d63d737b488.png',fit:'cover',position:'50% 50%'},
@@ -1091,10 +1093,12 @@ window.RestaurantDefaults.modules.immersiveVisit={
       ],
       cta:{action:'next'}},
     /* corte O · día y noche: la terraza, de noche como la sala desde la que se ve. Su clip de
-       atardecer sigue en la variante «tarde»; de noche no hay clip hasta que se apruebe uno */
+       atardecer sigue en la variante «tarde». Clip nocturno aprobado por el usuario el 12/12/2026
+       (Seedance 2.5, 35 créditos; ver assets/immersive-visit/PROVENANCE.json) */
     {id:'terraza',zone:'terraza',name:'La terraza',kicker:'Terraza',hour:'noche',
       text:'Mesas sobre el mar, bajo las guirnaldas y las luces del pueblo.',
       photo:{src:'assets/immersive-visit/terraza-noche.webp'},focus:{x:0.62,y:0.55},
+      clip:{src:'assets/immersive-visit/terraza-noche-clip.webm'},clipAlt:{src:'assets/immersive-visit/terraza-noche-clip.mp4'},
       layers:[
         {role:'fondo',media:{src:'assets/immersive-visit/terraza-noche-fondo.webp'},depth:0},
         {role:'medio',media:{src:'assets/immersive-visit/terraza-noche-medio.webp'},depth:0.45},

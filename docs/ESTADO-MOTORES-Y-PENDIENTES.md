@@ -378,7 +378,7 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | 5.10 | **Caja de regalo completa**: pasos «Envolver» y «Nota» después de elegir el tamaño y llenarla. | Class 35 Caja mixta + Class 32 Pedido | Vídeo 180615 VINTERLYS |
 | 5.11 | **Cambio de mundo con pincelada**, junto al nombre gigante de 5.3. | Class 25 / 5.3 | Vídeo TABIJI |
 | 5.12 | **Carta en paneles que se apilan** con el scroll. | Carta | Vídeo TABIJI |
-| 5.13 | **Ruta dorada**: una línea que se dibuja con el scroll y une las paradas (el origen de cada plato). | Sección Origen | Vídeo TABIJI |
+| 5.13 | ~~**Ruta dorada**~~ **HECHO (12/12/2026)** como Class 45: en Origen, una línea dorada se dibuja con el scroll y enciende en orden una parada por plato con su procedencia real; cada parada abre la ficha del plato. Nombres en el idioma de la página. Apagada por defecto (Studio › Motion). Rama `feature/ruta-dorada`, prueba `tests/class45-origin-route-e2e.mjs`. | Sección Origen | Vídeo TABIJI |
 
 ---
 
@@ -765,7 +765,7 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
     - LÚMINA: sala y terraza de noche; la terraza de atardecer, con su clip, en la variante `tarde`. Por el arco de la sala se ve ya la terraza de noche (también en móvil);
     - pruebas: class43 **125/125 con red y con recursos locales**; studio-real-preview PASS; class20-modules-studio 43/43;
     - integrado en `review/motores-27-30` **ce92009** (15 módulos; class43 125/125 en review). Vercel `dpl_2raqdXJ7LNQqAYghvaSFmuY2ATsT` READY; el alias de la Preview sirve ce92009, con la terraza de noche en la configuración;
-    - **pendiente con aprobación:** clip nocturno de la terraza (Seedance 2.5, 35 créditos).
+    - ~~pendiente con aprobación: clip nocturno de la terraza (Seedance 2.5, 35 créditos)~~ **hecho el 12/12/2026** con el «sí» explícito del usuario: `terraza-noche-clip.webm`/`.mp4` (trabajo `81c376da`), registrado a la foto (error 5,98) y en bucle sin salto (0,22 al volver a empezar). La terraza de noche ya no está quieta; la prueba de Class 43 pasa 125/125 con red y con recursos locales.
   - **Falta en el corte O:** profundidad en Chef, Atmósfera y Origen.
     - Observado para la profundidad de la home: Atmósfera usa la misma imagen que el hero.
 - **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11d.md` (sustituye a 11b y 11c).
@@ -907,7 +907,7 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 
 ### 13.5 Fases que faltan para cerrar el proyecto
 - **Fase A · cerrar la línea de motores**
-  - ~~Corte O: profundidad en Chef, Atmósfera y Origen de la home~~: **hecho** como Class 44 (sección 14), rama `feature/home-profundidad`, opción A aprobada por el usuario el 12/12 (4,5 créditos). Sigue opcional, con aprobación: clip nocturno de la terraza (35 créditos).
+  - ~~Corte O: profundidad en Chef, Atmósfera y Origen de la home~~: **hecho** como Class 44 (sección 14), rama `feature/home-profundidad`, opción A aprobada por el usuario el 12/12 (4,5 créditos). ~~Sigue opcional, con aprobación: clip nocturno de la terraza (35 créditos)~~ hecho (12/12/2026).
   - Variantes 5.1–5.6 (sección 5).
   - Variantes 5.7–5.13, de VINTERLYS y TABIJI (sección 3.3): verter y romper, pantalla partida, rayos de luz, caja de regalo con envolver y nota, pincelada, carta apilada y ruta dorada.
 - **Fase B · consolidación:** el plan 13.4, más la deuda operativa:
