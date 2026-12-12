@@ -1,0 +1,6 @@
+/* CLASS 44 — Profundidad (capas): Origen, Atmósfera y Chef. Ver class44-home-depth.js. */
+.depth-stack{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.depth-stack .depth-layer{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.08);transform-origin:50% 50%;will-change:transform;user-select:none}
+[data-depth="ready"] > .depth-stack{opacity:1}
+[data-depth="ready"] > .section-media-element{opacity:0;transition:opacity .6s ease}
+@media (prefers-reduced-motion:reduce){.depth-stack{display:none}[data-depth] > .section-media-element{opacity:1!important}}

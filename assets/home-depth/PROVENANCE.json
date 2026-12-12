@@ -1,0 +1,224 @@
+{
+ "about": "Capas de profundidad de la home (Origen, Atmósfera y Chef). Imágenes DEMO generadas con IA; no son fotografías del restaurante.",
+ "approvedBy": "usuario, 12/12/2026 · opción A (máx. 6,75 créditos)",
+ "creditsTotal": 4.5,
+ "atmosphere": "Atmósfera: copias byte a byte de assets/immersive-visit/terraza.webp y terraza-nb3-{fondo,medio,primer}.webp (registradas en assets/immersive-visit/PROVENANCE.json; 0 créditos). Copia propia para que la home no descargue fotos de la Visita inmersiva con la visita apagada.",
+ "items": [
+  {
+   "file": "assets/home-depth/origen-fondo.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "origen",
+   "layer": "fondo",
+   "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+   "job": "547a675e-adeb-4a02-95ce-89b2b6aa8dae",
+   "aspect": "4:5",
+   "resolution": "2k (1817×2272)",
+   "background": "opaque",
+   "reference": {
+    "role": "image_references",
+    "upload": "e8b7aa6c-7971-4d5e-b8a2-3f3ad5133209",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_5e88ce28-a269-420c-ac0f-fbaf6f0c7573.png",
+    "usedIn": "class4-config.js · media.origin"
+   },
+   "prompt": "Edit the reference photo of a still life: a dark metal tray of crushed ice with red prawns on a rustic dark wooden table against a dark textured plaster wall. Remove the tray and everything on it (ice, prawns, lemon and blood orange slices, herb sprigs, the small bowl of coarse salt). Reconstruct the empty rustic wooden table top and the dark textured wall behind it, with the same soft moody light from the upper left. Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.",
+   "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_233514_547a675e-adeb-4a02-95ce-89b2b6aa8dae.7e4cbed856c62cd84dd34f4b314ed54efa3ae1e74729373fa742360c38422c93.png",
+   "sha256Png": "3bb4c33e6570a645a7b38407b4e1e880866b9e3865c0df0244aa0212651e1d50",
+   "sha256Webp": "b946fccb066f6d188418eb642dedc5c39b3fcf7c64532a62f707132a2acc2fd0",
+   "bytesWebp": 276364,
+   "webp": "1288×1600",
+   "credits": 0.75,
+   "method": "Montaje híbrido (scripts/home-depth/hybrid.py, el mismo de la Visita inmersiva, corte M): Nano Banana 3 da el mate de cada plano (alfa nativo) y el relleno de lo oculto (plano lejano); los píxeles visibles salen de la foto de origen, así la sección quieta reproduce esa foto. Exportado a 1288×1600 WebP (4:5, como la foto).",
+   "restVsSource": {
+    "mean": 4.24,
+    "over40": 1.83,
+    "promoted": {
+     "primer": 0.0,
+     "medio": 0.0
+    },
+    "cover": {
+     "medio": 60.6,
+     "primer": 14.9
+    }
+   }
+  },
+  {
+   "file": "assets/home-depth/origen-medio.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "origen",
+   "layer": "medio",
+   "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+   "job": "2685f8e8-d162-4388-a769-675b15d2445b",
+   "aspect": "4:5",
+   "resolution": "2k (1817×2272)",
+   "background": "transparent",
+   "reference": {
+    "role": "image_references",
+    "upload": "e8b7aa6c-7971-4d5e-b8a2-3f3ad5133209",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_5e88ce28-a269-420c-ac0f-fbaf6f0c7573.png",
+    "usedIn": "class4-config.js · media.origin"
+   },
+   "prompt": "From the reference photo, isolate ONLY the dark metal tray filled with crushed ice and the small bowl of coarse salt standing on the ice, exactly as they appear, same position, size, perspective and lighting. Remove the red prawns, the lemon and blood orange slices and the herb sprigs lying on top, and reconstruct the crushed ice beneath them. No table, no wall. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Do NOT crop, zoom or reframe. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+   "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_233514_2685f8e8-d162-4388-a769-675b15d2445b.dac828438956fa85a940a6a722c54219387ea8a77ec06fdfa074f2a2375f5607.png",
+   "sha256Png": "2e36642682e26dcdc2b445ed2a4427d8367cb62e1b9505431b7a614e447ee3c9",
+   "sha256Webp": "ecff431dd1a7effd5c893a44978f8b45eb71c53c4292e13c36d2e947440843ff",
+   "bytesWebp": 231408,
+   "webp": "1288×1600",
+   "credits": 0.75,
+   "method": "Montaje híbrido (scripts/home-depth/hybrid.py, el mismo de la Visita inmersiva, corte M): Nano Banana 3 da el mate de cada plano (alfa nativo) y el relleno de lo oculto (plano lejano); los píxeles visibles salen de la foto de origen, así la sección quieta reproduce esa foto. Exportado a 1288×1600 WebP (4:5, como la foto). Origen: el contorno de la bandeja se completa con la diferencia entre la foto y la mesa vacía (umbral 18/255, HD_OBJMASK=18), porque el contorno que redibuja Nano Banana 3 no coincide al píxel."
+  },
+  {
+   "file": "assets/home-depth/origen-primer.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "origen",
+   "layer": "primer",
+   "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+   "job": "04dfef7f-3b68-4a02-8df8-e56d65fe27e3",
+   "aspect": "4:5",
+   "resolution": "2k (1817×2272)",
+   "background": "transparent",
+   "reference": {
+    "role": "image_references",
+    "upload": "e8b7aa6c-7971-4d5e-b8a2-3f3ad5133209",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_5e88ce28-a269-420c-ac0f-fbaf6f0c7573.png",
+    "usedIn": "class4-config.js · media.origin"
+   },
+   "prompt": "From the reference photo, isolate ONLY the red prawns, the lemon and blood orange slices and the green herb sprigs lying on top of the ice, exactly as they appear, same position, size, perspective and lighting. No ice, no tray, no salt bowl, no table, no wall. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Do NOT crop, zoom or reframe. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+   "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_233514_04dfef7f-3b68-4a02-8df8-e56d65fe27e3.431a184a9de3848dc287bccf1128cf56ba554870e4aaa99c6ab23d08ce53390c.png",
+   "sha256Png": "11d1234501eda63d5a4f630a0f355899cae64ec70a827737ea3daf15c2794ea6",
+   "sha256Webp": "a9b089048acdb13e71ddac3482d9c3e92c4ef41a34afb4d83878cb7a113d3f1e",
+   "bytesWebp": 175728,
+   "webp": "1288×1600",
+   "credits": 0.75,
+   "method": "Montaje híbrido (scripts/home-depth/hybrid.py, el mismo de la Visita inmersiva, corte M): Nano Banana 3 da el mate de cada plano (alfa nativo) y el relleno de lo oculto (plano lejano); los píxeles visibles salen de la foto de origen, así la sección quieta reproduce esa foto. Exportado a 1288×1600 WebP (4:5, como la foto)."
+  },
+  {
+   "file": "assets/home-depth/chef-fondo.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "chef",
+   "layer": "fondo",
+   "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+   "job": "ea5ed0c6-bf51-4957-913a-9cac30142a9c",
+   "aspect": "4:5",
+   "resolution": "2k (1817×2272)",
+   "background": "opaque",
+   "reference": {
+    "role": "image_references",
+    "upload": "3baa435f-98c8-4ce7-a4ca-7a8e74199000",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_7aca7ce4-b18c-49b5-a54c-c64cae3aefbc.png",
+    "usedIn": "class4-config.js · media.chef"
+   },
+   "prompt": "Edit the reference photo of a chef in a professional restaurant kitchen. Remove the chef in the black jacket, the marble worktop dusted with flour in the lower right, and the two cooks in white jackets working in the background. Reconstruct the empty kitchen behind them: the stainless steel counters and pass, the copper pans and pots, the extractor hood, the shelves and the warm hanging lamps, as they would continue. Keep exactly the same camera, framing and perspective as the reference. Photorealistic, same lighting and colour, no new objects, no text.",
+   "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_233514_ea5ed0c6-bf51-4957-913a-9cac30142a9c.05dfca16aac886efaf2408debc0ffa5f3a6261b9f6e5d2bc13552c8eb8158382.png",
+   "sha256Png": "3c0c84b6c14e45d26b7e29b9e4c44480e6fc3a0b0ea90be07cdfd55e23a6d4f8",
+   "sha256Webp": "b6ca591caf2e041075886cf520258083726702c3cfb001341483652c5fd888af",
+   "bytesWebp": 80106,
+   "webp": "1288×1600",
+   "credits": 0.75,
+   "method": "Montaje híbrido (scripts/home-depth/hybrid.py, el mismo de la Visita inmersiva, corte M): Nano Banana 3 da el mate de cada plano (alfa nativo) y el relleno de lo oculto (plano lejano); los píxeles visibles salen de la foto de origen, así la sección quieta reproduce esa foto. Exportado a 1288×1600 WebP (4:5, como la foto).",
+   "restVsSource": {
+    "mean": 2.22,
+    "over40": 0.18,
+    "promoted": {
+     "primer": 0.38,
+     "medio": 0.25
+    },
+    "cover": {
+     "medio": 8.0,
+     "primer": 34.8
+    }
+   }
+  },
+  {
+   "file": "assets/home-depth/chef-medio.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "chef",
+   "layer": "medio",
+   "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+   "job": "977e1006-7071-45cd-862e-243befd03c07",
+   "aspect": "4:5",
+   "resolution": "2k (1817×2272)",
+   "background": "transparent",
+   "reference": {
+    "role": "image_references",
+    "upload": "3baa435f-98c8-4ce7-a4ca-7a8e74199000",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_7aca7ce4-b18c-49b5-a54c-c64cae3aefbc.png",
+    "usedIn": "class4-config.js · media.chef"
+   },
+   "prompt": "From the reference photo, isolate ONLY the two cooks in white jackets working in the background of the kitchen, exactly as they appear, same position, size, perspective and lighting. No chef in black, no worktop, no counters, no pans, no walls. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Do NOT crop, zoom or reframe. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+   "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_233514_977e1006-7071-45cd-862e-243befd03c07.309a03f224dc382fcb24fa347703134355e4fb3939d50eeaa46b2241cd797665.png",
+   "sha256Png": "2b418a513446dbdce2f20f6f1c95b978cb51bf980d32b5b2050caac539b6458c",
+   "sha256Webp": "a261e45eb60b65a0c65327d7efaae7197181ffec061ce7148cd6366ce91d5426",
+   "bytesWebp": 40934,
+   "webp": "1288×1600",
+   "credits": 0.75,
+   "method": "Montaje híbrido (scripts/home-depth/hybrid.py, el mismo de la Visita inmersiva, corte M): Nano Banana 3 da el mate de cada plano (alfa nativo) y el relleno de lo oculto (plano lejano); los píxeles visibles salen de la foto de origen, así la sección quieta reproduce esa foto. Exportado a 1288×1600 WebP (4:5, como la foto)."
+  },
+  {
+   "file": "assets/home-depth/chef-primer.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "chef",
+   "layer": "primer",
+   "model": "nano_banana_3 (Higgsfield · Nano Banana 3)",
+   "job": "cccac791-33af-49e8-8af1-5ffb26f025be",
+   "aspect": "4:5",
+   "resolution": "2k (1817×2272)",
+   "background": "transparent",
+   "reference": {
+    "role": "image_references",
+    "upload": "3baa435f-98c8-4ce7-a4ca-7a8e74199000",
+    "source": "https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_7aca7ce4-b18c-49b5-a54c-c64cae3aefbc.png",
+    "usedIn": "class4-config.js · media.chef"
+   },
+   "prompt": "From the reference photo, isolate ONLY the chef in the black chef's jacket (head, beard, body, arms and hands) TOGETHER WITH the marble worktop dusted with flour in the lower right on which his hands rest, exactly as they appear, same position, size, perspective and lighting. No background cooks, no kitchen, no counters behind him, no pans, no walls. Everything else must be fully transparent. Keep the exact framing of the reference so the layer lines up with it pixel for pixel. Do NOT crop, zoom or reframe. Photorealistic, clean anti-aliased edges, no text, nothing added.",
+   "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261211_233514_cccac791-33af-49e8-8af1-5ffb26f025be.fae8a3e50fe680c4e3ed001caa994b0e860a4851531d17b9484f6e6671da2c87.png",
+   "sha256Png": "107652432e40daa4309a6f741708312c048425b922d27e5ea4621fdd1eea3474",
+   "sha256Webp": "7ce548e84718d9a123384893d465803229f4f6be2851557ac2981079acdfebee",
+   "bytesWebp": 121080,
+   "webp": "1288×1600",
+   "credits": 0.75,
+   "method": "Montaje híbrido (scripts/home-depth/hybrid.py, el mismo de la Visita inmersiva, corte M): Nano Banana 3 da el mate de cada plano (alfa nativo) y el relleno de lo oculto (plano lejano); los píxeles visibles salen de la foto de origen, así la sección quieta reproduce esa foto. Exportado a 1288×1600 WebP (4:5, como la foto)."
+  },
+  {
+   "file": "assets/home-depth/atmosfera.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "atmosfera",
+   "copyOf": "assets/immersive-visit/terraza.webp",
+   "sha256": "df716608ddb59a4de9e361a2ffe15df2b79a7c62ec2f89e1e31998de712efdb1",
+   "credits": 0
+  },
+  {
+   "file": "assets/home-depth/atmosfera-fondo.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "atmosfera",
+   "copyOf": "assets/immersive-visit/terraza-nb3-fondo.webp",
+   "sha256": "fc0dc0150969c41bc00c509add147a48ffdebdfa6f3712f27c0600717f64d284",
+   "credits": 0
+  },
+  {
+   "file": "assets/home-depth/atmosfera-medio.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "atmosfera",
+   "copyOf": "assets/immersive-visit/terraza-nb3-medio.webp",
+   "sha256": "292055ec8106b18a59bf7da6eec4f9016ac4e0de9e16858102b88092e7608b7d",
+   "credits": 0
+  },
+  {
+   "file": "assets/home-depth/atmosfera-primer.webp",
+   "demo": true,
+   "brand": "LÚMINA",
+   "section": "atmosfera",
+   "copyOf": "assets/immersive-visit/terraza-nb3-primer.webp",
+   "sha256": "d17ed604fe9d93b9265b82a9e11a751032bdd348212f2527980924c17493dfe0",
+   "credits": 0
+  }
+ ]
+}
