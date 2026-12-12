@@ -1,5 +1,21 @@
 # NEXT EXECUTION
 
+> **Actualización 12/12/2026 (noche): fases B y A cerradas.** `main` = `ca8cc75`.
+> - **Fase B · consolidación: HECHA.** Integración #92 fusionada, con la CI completa en verde.
+> - **Fase A · línea de motores: HECHA**, salvo lo que espera una decisión del usuario.
+>   - Hecho:
+>     - Class 26–47;
+>     - Corte N (medios de MAREA) y Corte O (Class 44, profundidad de la home);
+>     - variantes 5.1, 5.3, 5.5 y 5.7–5.13;
+>     - biblioteca de imágenes DEMO (#110–#113) y 16 presets DEMO (#115);
+>     - modo caja de Class 35 (#117 y #119).
+>   - Pendiente de decisión: variantes 5.2 y 5.4 (coste de vídeo), 5.6 (proponerla antes) y la heladería en cubetas.
+> - **Siguiente bloque canónico: Fase C · Platform Layer.** Espera al usuario: proveedor (Supabase), proyecto, región y plan, inicio de sesión y almacenamiento.
+> - Luego, en orden: D, E, F, G y H, como se describen abajo. Qué necesita cada fase del usuario: `docs/FASES-C-H-QUE-HACE-FALTA.md`.
+> - Balance vivo de lo que falta: `docs/CONTINUAR-2026-12-12.md`, sección «Balance 12/12/2026 (noche)».
+>
+> Las líneas de «Estado operativo» y «main actual» de más abajo son las del 21/09/2026; se conservan como histórico.
+
 > **Actualización 11/12/2026: ampliación de motores por decisión del usuario.**
 > Después del cierre del 21/09, el usuario abrió una línea de **motores nuevos a partir de vídeos y prompts de referencia** (Class 27 a 43). Así se cambió el orden de abajo: la Platform Layer sigue siendo canónica, pero va **después** de consolidar e integrar esa línea. El estado vivo y el detalle están en `docs/ESTADO-MOTORES-Y-PENDIENTES.md` (sección 13).
 >
@@ -53,3 +69,5 @@ La edición móvil completa no bloquea V1; la web pública sí debe seguir siend
 ## Línea paralela en borrador: motores desde referencias
 
 Los motores nuevos a partir de vídeos y prompts de referencia (PR #64 a #69, todas en borrador) y la lista completa de lo pendiente están en `docs/ESTADO-MOTORES-Y-PENDIENTES.md`. No cambian el orden canónico de arriba.
+
+> 12/12/2026: esa línea ya no está en borrador. #64 a #76 y el resto de motores (Class 27–47) están fusionados en `main` a través de #92 y de las PR posteriores.
