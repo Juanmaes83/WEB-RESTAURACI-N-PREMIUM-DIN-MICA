@@ -66,6 +66,8 @@
     },
     groups:[],
     box:{size:6,columns:3,requireFull:true,fromMenu:MAX_ITEMS,items:[],
+      /* 12/12/2026 · forma de los huecos (ancho/alto): 1 = cuadrados; 2 = tableta; 0.75 = vertical */
+      cellRatio:1,
       /* VARIANTE 5.10 (12/12/2026) · caja de regalo: tamaños a elegir y pasos «Envolver» y «Nota».
          `sizes` vacío = tamaño fijo (`size`), como siempre. Sin `gift.enabled` la caja es la de siempre. */
       sizes:[],
@@ -82,6 +84,13 @@
   const BOX_TEXTS=Object.freeze({title:'Arma tu caja',total:'Tu caja',add:'Añadir la caja al pedido',
     lead:'Elige tus piezas hasta llenar la caja. Toca una para ver su ficha.'});
   const boxText=(k,v)=>MENU_TEXTS[k].includes(v)?BOX_TEXTS[k]:v;
+  /* «2», 2, «4/3», «4:3» → número entre 0,5 y 3 (dos decimales); cualquier otra cosa, cuadrado */
+  function ratio(v){
+    let n=typeof v==='number'?v:NaN;
+    if(typeof v==='string'){const m=v.trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:[/:]\s*(\d+(?:[.,]\d+)?))?$/);
+      if(m){const a=parseFloat(m[1].replace(',','.')),b=m[2]?parseFloat(m[2].replace(',','.')):1;n=b?a/b:NaN}}
+    return Number.isFinite(n)&&n>0?Math.round(Math.min(3,Math.max(.5,n))*100)/100:1;
+  }
 
   /* ---------- precio ----------
      Lo que escribe un restaurante: «€28», «28 €», «28,50 €», «1.250,00 €» o un número.
@@ -159,6 +168,7 @@
         return [k,(r.mode==='box'&&MENU_TEXTS[k])?boxText(k,v):v]})),
       groups,
       box:{size,columns:int(B.columns,Math.min(D.box.columns,size),2,6),requireFull:B.requireFull!==false,
+        cellRatio:ratio(B.cellRatio),
         fromMenu,explicit:explicitItems.length>0,items,
         sizes:sizes.length>=2?sizes:[],
         gift:{enabled:G.enabled===true,noteMax:int(G.noteMax,D.box.gift.noteMax,20,280),wraps}},

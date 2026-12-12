@@ -156,7 +156,7 @@
     if(refs.random){refs.random.textContent=L.random;refs.clear.textContent=L.clear;refs.picker.setAttribute('aria-label',L.box)}
     const st=section.style;
     st.setProperty('--cp-surface',s.stage.surface);st.setProperty('--cp-rim',s.stage.rim);
-    if(refs.box)st.setProperty('--cp-cols',String(COLS()));
+    if(refs.box){st.setProperty('--cp-cols',String(COLS()));st.setProperty('--cp-cell-ratio',String(settings.box.cellRatio||1))}
     section.dataset.crop=s.stage.crop;
   }
 
@@ -384,7 +384,7 @@
   function setSize(n){
     if(!mounted||isMenu()||!settings.box.sizes?.includes(n))return false;
     sizeChoice=n;fill=M().sanitizeFill(fill,settings.box.items,SIZE());
-    section.style.setProperty('--cp-cols',String(COLS()));
+    section.style.setProperty('--cp-cols',String(COLS()));section.style.setProperty('--cp-cell-ratio',String(settings.box.cellRatio||1));
     paintPicker();paintBox();paintBar();refs.status.textContent='';
     return true;
   }
@@ -537,7 +537,7 @@
         if(wrapId&&!settings.box.gift?.wraps?.some(w=>w.id===wrapId))wrapId='';
         if(settings.box.gift?.noteMax)noteText=noteText.slice(0,settings.box.gift.noteMax);
         fill=M().sanitizeFill(fill,settings.box.items,SIZE());
-        section.style.setProperty('--cp-cols',String(COLS()));
+        section.style.setProperty('--cp-cols',String(COLS()));section.style.setProperty('--cp-cell-ratio',String(settings.box.cellRatio||1));
         paintPicker();paintBox();
       }
       paintBar();

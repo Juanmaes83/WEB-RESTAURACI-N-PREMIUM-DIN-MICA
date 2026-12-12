@@ -66,6 +66,13 @@ for(const file of files){
       ok(up,`${tag} · ${m} montado`);
       if(up&&m==='composer'){const h=await page.evaluate(()=>[...document.querySelectorAll('#composer .cp-head > *, #composer .cp-sum-label')].map(n=>n.textContent).join(' | '));
         ok(!/entrante|principal|postre|menú/i.test(h)&&/caja|tabla/i.test(h),`${tag} · la caja tiene sus propios textos`,h)}
+      if(up&&m==='composer'){const want=C.modules.composer.box?.cellRatio||1;
+        const L=await page.evaluate(()=>{const q=s=>document.querySelector(s),c=q('#composer .cp-cell').getBoundingClientRect(),p=q('#composer .cp-picker');
+          const top=q('header.topbar')?.getBoundingClientRect().height||0,dock=[...document.querySelectorAll('nav.mobile-actions')].find(n=>n.offsetHeight)?.offsetHeight||0;
+          const box=q('#composer .cp-box').getBoundingClientRect(),bar=q('#composer .cp-bar').getBoundingClientRect();
+          return {r:c.width/c.height,flex:getComputedStyle(p).display==='flex',slides:p.scrollWidth>p.clientWidth+4,span:bar.bottom-box.top,room:innerHeight-top-dock}});
+        ok(Math.abs(L.r-want)<.06,`${tag} · huecos con la forma del preset`,`${L.r.toFixed(2)} / ${want}`);
+        if(vp.width<820)ok(L.flex&&L.slides&&L.span<=L.room,`${tag} · en móvil: piezas en tira y caja, piezas y total caben entre las barras`,`${Math.round(L.span)} ≤ ${Math.round(L.room)}`)}
       if(up){await page.locator(sel).scrollIntoViewIfNeeded().catch(()=>{});await page.waitForTimeout(900);
         await page.locator(sel).screenshot({path:path.join(OUT,`${file.replace('.json','')}-${vp.width}-${m}.png`)}).catch(()=>{})}
     }
