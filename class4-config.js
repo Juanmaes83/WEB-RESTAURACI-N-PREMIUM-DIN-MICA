@@ -1111,3 +1111,8 @@ window.RestaurantDefaults.modules.immersiveVisit={
       cta:{action:'reserve',label:'Reservar en la terraza'}}
   ]
 };
+
+/* CLASS 46 — Pantalla partida (variante 5.8): apagada por defecto. Vive en `modules` (el Project State
+   conserva ahí sus claves). `a` y `b` son ids de platos de la carta. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.splitCompare={enabled:false,a:'dish-01',b:'dish-04'};
