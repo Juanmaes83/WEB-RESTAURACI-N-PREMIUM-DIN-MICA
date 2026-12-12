@@ -142,3 +142,46 @@
   .cp-slot-out,.cp-cell img.is-drop{animation:none}
   .cp-section .cp-head{opacity:1;transform:none}
 }
+
+/* VARIANTE 5.10 (12/12/2026) · caja de regalo: pasos, tamaños, papel con lazo y tarjeta.
+   Sólo aparece con `modules.composer.box.gift.enabled` o con `box.sizes`; la caja de siempre no cambia. */
+.cp-steps{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;counter-reset:cp-step}
+.cp-step{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink,#141210) 18%,transparent);background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.cp-step-n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--ink,#141210) 10%,transparent);font-size:11px}
+.cp-step[aria-current="step"]{background:var(--ink,#141210);color:var(--paper,#f4efe6)}
+.cp-step[aria-current="step"] .cp-step-n{background:var(--accent,#b0542c);color:#fff}
+.cp-step:disabled{opacity:.4;cursor:default}
+.cp-step:focus-visible,.cp-size:focus-visible,.cp-wrap-opt:focus-visible,.cp-note-text:focus-visible{outline:2px solid var(--accent,#b0542c);outline-offset:3px}
+.cp-section[data-step]:not([data-step="fill"]) .cp-picker{display:none}
+.cp-gift[hidden],.cp-gift>[hidden]{display:none!important}
+.cp-gift{display:grid;align-content:center;gap:12px}
+.cp-sizes{display:flex;flex-wrap:wrap;gap:10px}
+.cp-size{min-width:120px;padding:16px 18px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ink,#141210) 18%,transparent);background:none;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.cp-size[aria-pressed="true"]{border-color:var(--accent,#b0542c);box-shadow:inset 0 0 0 1px var(--accent,#b0542c)}
+.cp-wraps{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.cp-wrap-opt{display:grid;gap:8px;justify-items:start;padding:10px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink,#141210) 16%,transparent);background:none;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.cp-wrap-opt[aria-pressed="true"]{border-color:var(--accent,#b0542c);box-shadow:inset 0 0 0 1px var(--accent,#b0542c)}
+.cp-swatch{width:100%;aspect-ratio:4/3;border-radius:8px;background:linear-gradient(90deg,transparent 44%,var(--gift-ribbon) 44% 56%,transparent 56%),linear-gradient(0deg,transparent 44%,var(--gift-ribbon) 44% 56%,transparent 56%),var(--gift-paper)}
+.cp-wrap-none{align-content:center;justify-items:center;min-height:96px}
+.cp-note{display:grid;gap:8px}
+.cp-note-label{font-size:13px;opacity:.8}
+.cp-note-text{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink,#141210) 20%,transparent);background:color-mix(in srgb,#fff 60%,transparent);color:inherit;font:inherit;font-size:16px;resize:vertical}
+.cp-note-left{margin:0;font-size:12px;opacity:.6}
+/* el papel cubre la caja; el lazo cruza en vertical y horizontal; el «pliegue» es un barrido de arriba abajo */
+.cp-box{position:relative}
+.cp-paper{position:absolute;inset:0;border-radius:inherit;background:var(--gift-paper,#b4875a);opacity:0;pointer-events:none;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 -24px 40px rgba(0,0,0,.12);transition:opacity .35s}
+.cp-section.is-wrapped .cp-paper{opacity:1}
+.cp-paper.is-folding{animation:cp-fold .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cp-fold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.cp-ribbon{position:absolute;background:var(--gift-ribbon,#f3ebdd);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.cp-ribbon-v{left:50%;top:0;bottom:0;width:9%;transform:translateX(-50%)}
+.cp-ribbon-h{top:50%;left:0;right:0;height:9%;transform:translateY(-50%)}
+.cp-bow{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:2/1;transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 50% 50%,var(--gift-ribbon,#f3ebdd) 0 18%,transparent 19%),radial-gradient(ellipse 50% 50% at 22% 50%,var(--gift-ribbon,#f3ebdd) 0 60%,transparent 62%),radial-gradient(ellipse 50% 50% at 78% 50%,var(--gift-ribbon,#f3ebdd) 0 60%,transparent 62%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.cp-card{position:absolute;right:-4%;bottom:-6%;max-width:min(62%,280px);padding:12px 14px;border-radius:4px;background:#fffdf8;color:#2a2621;
+  font-family:var(--serif,Georgia,serif);font-style:italic;font-size:14px;line-height:1.35;box-shadow:0 10px 24px rgba(0,0,0,.18);transform:rotate(-3deg);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;overflow-wrap:anywhere}
+.cp-section.has-card .cp-card{opacity:1}
+@media (max-width:819px){.cp-steps{flex-wrap:nowrap;overflow-x:auto}.cp-step{flex:0 0 auto}.cp-card{right:2%;bottom:-4%;max-width:70%}}
+@media (prefers-reduced-motion:reduce){.cp-paper,.cp-card{transition:none}.cp-paper.is-folding{animation:none}}

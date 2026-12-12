@@ -156,6 +156,7 @@
       if(document.activeElement===c)return;
       const v=get(c.dataset.cpsPath);
       if(c.type==='checkbox')c.checked=c.dataset.cpsPath.endsWith('requireFull')?v!==false:!!v;
+      else if(Array.isArray(v))c.value=v.join(', ');
       else if(v!==undefined&&v!==null)c.value=v;
     });
     const s=norm();
@@ -195,7 +196,14 @@
       field('Recuento ({n} = dentro, {max} = huecos)',{value:L.count,path:`${P}.labels.count`}),
       field('Aviso mientras falta ({n} = huecos libres)',{value:L.pending,path:`${P}.labels.pending`}),
       field('Botón al azar',{value:L.random,path:`${P}.labels.random`}),
-      field('Botón vaciar',{value:L.clear,path:`${P}.labels.clear`}));
+      field('Botón vaciar',{value:L.clear,path:`${P}.labels.clear`}),
+      /* VARIANTE 5.10 · caja de regalo */
+      el('h4','','Caja de regalo'),
+      field('Tamaños a elegir (piezas, separadas por comas; vacío = tamaño fijo)',{value:(B.sizes||[]).join(', '),path:`${P}.box.sizes`,
+        parse:v=>String(v).split(/[,;\s]+/).map(x=>parseInt(x,10)).filter(x=>x>=2&&x<=12)}),
+      field('Pasos «Envolver» y «Nota» al llenarla',{type:'checkbox',value:B.gift?.enabled,path:`${P}.box.gift.enabled`}),
+      field('Letras de la tarjeta (máximo)',{type:'number',value:B.gift?.noteMax,path:`${P}.box.gift.noteMax`,attrs:{min:'20',max:'280',step:'10'},parse:intp(20,280)}),
+      field('Texto sobre la tarjeta',{value:L.noteLabel,path:`${P}.labels.noteLabel`}));
     const items=el('div','cps-list');items.dataset.cpsItems='1';boxBox.append(el('h4','','Platos que se pueden meter'),items);
     const note=el('p','studio-help');note.dataset.cpsStatus='1';
     const st=el('style');st.textContent=`
