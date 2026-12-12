@@ -119,3 +119,11 @@ html[data-orbital-motion="chromatic-ingredient-wipe"] .orbit-shell{margin-top:0;
   .cw-world,.cw-hero-img,.cw-giant,.cw-ingredient,.cw-decor{transition:none!important}
   .cw-ingredient{display:none}
 }
+
+/* VARIANTES 5.3 y 5.11 (12/12/2026) · nombre gigante letra a letra, color interpolado y pincelada.
+   Cada letra se levanta y gira un poco mientras cambia (--f 0→1→0); el producto se inclina hacia el cursor
+   con --cw-tx / --cw-ty (sólo ratón, sin movimiento reducido). La pincelada es un clip-path del mundo nuevo. */
+.cw-ch{display:inline-block;transform:translateY(calc(var(--f,0) * -.12em)) rotateX(calc(var(--f,0) * 70deg));opacity:calc(1 - var(--f,0) * .45);will-change:transform}
+.cw-stage[data-cw-style="letters"] .cw-hero,.cw-stage[data-cw-style="brush"] .cw-hero{transform:translate(-50%,-50%) rotateX(var(--cw-tx,0deg)) rotateY(var(--cw-ty,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cw-stage[data-cw-style="brush"] .cw-world{will-change:opacity,transform,clip-path}
+@media (prefers-reduced-motion: reduce){.cw-ch{transform:none;opacity:1}.cw-stage .cw-hero{transform:translate(-50%,-50%)!important;transition:none!important}}
