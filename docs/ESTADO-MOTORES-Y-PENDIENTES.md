@@ -378,7 +378,7 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | 5.10 | **Caja de regalo completa**: pasos «Envolver» y «Nota» después de elegir el tamaño y llenarla. | Class 35 Caja mixta + Class 32 Pedido | Vídeo 180615 VINTERLYS |
 | 5.11 | **Cambio de mundo con pincelada**, junto al nombre gigante de 5.3. | Class 25 / 5.3 | Vídeo TABIJI |
 | 5.12 | ~~**Carta en paneles que se apilan** con el scroll.~~ **HECHO (12/12/2026)** como Class 47: sección «Un panel por plato» antes de Origen; cada plato es un panel que, con el scroll, se apila sobre el anterior, que se encoge y se oscurece. Abre la ficha; textos en el idioma de la página; con movimiento reducido es una lista normal. Apagada por defecto. Rama `feature/carta-apilada`, prueba `tests/class47-menu-stack-e2e.mjs`. | Carta | Vídeo TABIJI |
-| 5.13 | **Ruta dorada**: una línea que se dibuja con el scroll y une las paradas (el origen de cada plato). | Sección Origen | Vídeo TABIJI |
+| 5.13 | ~~**Ruta dorada**~~ **HECHO (12/12/2026)** como Class 45: en Origen, una línea dorada se dibuja con el scroll y enciende en orden una parada por plato con su procedencia real; cada parada abre la ficha del plato. Nombres en el idioma de la página. Apagada por defecto (Studio › Motion). Rama `feature/ruta-dorada`, prueba `tests/class45-origin-route-e2e.mjs`. | Sección Origen | Vídeo TABIJI |
 
 ---
 
@@ -765,7 +765,7 @@ Estaban en `scratchpad/wt-*`; en una sesión nueva, crear worktrees desde `origi
     - LÚMINA: sala y terraza de noche; la terraza de atardecer, con su clip, en la variante `tarde`. Por el arco de la sala se ve ya la terraza de noche (también en móvil);
     - pruebas: class43 **125/125 con red y con recursos locales**; studio-real-preview PASS; class20-modules-studio 43/43;
     - integrado en `review/motores-27-30` **ce92009** (15 módulos; class43 125/125 en review). Vercel `dpl_2raqdXJ7LNQqAYghvaSFmuY2ATsT` READY; el alias de la Preview sirve ce92009, con la terraza de noche en la configuración;
-    - **pendiente con aprobación:** clip nocturno de la terraza (Seedance 2.5, 35 créditos).
+    - ~~pendiente con aprobación: clip nocturno de la terraza (Seedance 2.5, 35 créditos)~~ **hecho el 12/12/2026** con el «sí» explícito del usuario: `terraza-noche-clip.webm`/`.mp4` (trabajo `81c376da`), registrado a la foto (error 5,98) y en bucle sin salto (0,22 al volver a empezar). La terraza de noche ya no está quieta; la prueba de Class 43 pasa 125/125 con red y con recursos locales.
   - **Falta en el corte O:** profundidad en Chef, Atmósfera y Origen.
     - Observado para la profundidad de la home: Atmósfera usa la misma imagen que el hero.
 - **Continuidad:** `docs/PROMPT-CONTINUIDAD-2026-12-11d.md` (sustituye a 11b y 11c).
@@ -907,7 +907,7 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 
 ### 13.5 Fases que faltan para cerrar el proyecto
 - **Fase A · cerrar la línea de motores**
-  - Corte O: profundidad en Chef, Atmósfera y Origen de la home. Atmósfera usa hoy la imagen del hero. Antes de generar: dirección visual y coste. Opcional, con aprobación: clip nocturno de la terraza (35 créditos).
+  - ~~Corte O: profundidad en Chef, Atmósfera y Origen de la home~~: **hecho** como Class 44 (sección 14), rama `feature/home-profundidad`, opción A aprobada por el usuario el 12/12 (4,5 créditos). ~~Sigue opcional, con aprobación: clip nocturno de la terraza (35 créditos)~~ hecho (12/12/2026).
   - Variantes 5.1–5.6 (sección 5).
   - Variantes 5.7–5.13, de VINTERLYS y TABIJI (sección 3.3): verter y romper, pantalla partida, rayos de luz, caja de regalo con envolver y nota, pincelada, carta apilada y ruta dorada.
 - **Fase B · consolidación:** el plan 13.4, más la deuda operativa:
@@ -939,3 +939,33 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 - **Fase H · Mobile Studio Completion**, después de V1 (la web pública ya es responsive).
 - **Orden confirmado por el usuario (11/12, noche):** primero B (integrar todo sin errores y fusionar de forma segura), después A (lo que falta de la línea de motores) y luego las fases canónicas C → D → E → F → G → H. El usuario confirma que ampliar los motores fue decisión suya: la hoja de ruta canónica (`ROADMAP-EXECUTION-NEXT.md`) se actualiza para reflejarlo.
 
+## 14. Corte O · Profundidad de la home (Class 44, 12/12/2026)
+
+**Qué se aprobó.** Opción A de la propuesta: profundidad por capas en Origen, Atmósfera y Chef, con un máximo de 6,75 créditos. Se gastaron **4,5 créditos**: 6 capas de Nano Banana 3, sin repeticiones.
+
+**Qué cambia en la web (observado en la prueba y en capturas).**
+- **Atmósfera** ya no repite la foto del hero. Ahora es la terraza «después del sol» de la Visita inmersiva, con sus capas `terraza-nb3-*` ya registradas. Esto costó 0 créditos. La home usa una **copia propia** en `assets/home-depth/atmosfera*.webp`: con las fotos de la visita, la home las descargaba aunque la visita estuviera apagada, y la prueba de la Class 43 lo detectó (122/125). La copia queda anotada en `PROVENANCE.json` con su origen y su huella. El pie de foto pasa a «Terraza · Alicante» / «Terrace · Alicante».
+- **Origen y Chef** mantienen su foto. Cada una gana tres planos en `assets/home-depth/` (fondo, medio y primer plano):
+  - Origen: mesa y pared · bandeja con hielo · gambas, cítricos y hierbas;
+  - Chef: cocina vacía · cocineros del fondo · chef con la mesa de mármol.
+- **Motor `class44-home-depth.js` y estilos `styles-v44.css`.** Es un estilo nuevo de «Media motion», `depth`, que en el Studio aparece como «Profundidad (capas)» en Origen, Atmósfera y Chef. LÚMINA lo trae por defecto.
+  - **Movimiento.** Con el scroll, el primer plano se desplaza más que la foto y el fondo en sentido contrario. En ordenador responde además al ratón. Escala de las capas 1,08: margen ±4 %, desplazamiento máximo 3,9 %.
+  - **Foto propia.** Si el restaurante sube su propia foto, no se ponen capas de la demo encima (`data-depth="own-media"`).
+  - **Movimiento reducido.** Se ve la foto quieta y no se descarga ninguna capa.
+  - **Carga.** Las capas se piden cuando la sección está a 400 px de la pantalla y el hilo principal está libre, y se muestran sin un dedo en la pantalla. El bucle de animación sólo corre con una sección visible.
+  - **Director de movimiento.** `class5-motion-director.js` trata `depth` como el movimiento por defecto de la sección (parallax en Origen y Chef, zoom lento en Atmósfera). Con capas, la foto base queda oculta y no se ve. Con una foto propia, la sección conserva su movimiento en vez de quedarse quieta. Las capas se alinean con el marco fijo de la foto, no con el de la animación del momento.
+  - **Por qué.** Sin esa animación, la puerta móvil (`tests/mobile-first-product-gate.mjs`) perdía el toque en «Descubrir plato» en todos los tamaños de Chromium: Chrome no llegaba a generar el clic (ni `mousedown`). Se aisló por bisección: el único cambio que lo provocaba era la opción `depth` en el Studio, que dejaba la página sin animación de fondo. Observado en Chromium sin interfaz; no se ha podido comprobar en un teléfono real.
+  - **Carga en frío.** El cargador progresivo descarga el motor sólo si alguna sección usa `depth`.
+- **Procedencia.** `assets/home-depth/PROVENANCE.json` registra trabajo, prompt, referencia, sha256 y método por capa. Las capas son DEMO.
+  - **Scripts** en `scripts/home-depth/`: `capas.sh`, `gen.sh`, `hybrid.py` (el de la Visita, en 4:5), `registro.py` y `prov.py`.
+  - **Contorno de Origen.** El contorno de la bandeja se completa con la diferencia entre la foto y la mesa vacía (`HD_OBJMASK=18`). El contorno que redibuja Nano Banana 3 no coincidía al píxel y dejaba un halo.
+- **Prueba `tests/class44-home-depth-e2e.mjs`: 48/48.** Cubre escritorio, movimiento reducido y móvil 390×844. Comprueba:
+  - que no se pide nada antes de acercarse;
+  - que se piden exactamente 9 capas y ninguna foto de la Visita inmersiva;
+  - que la caja de las capas coincide con el marco fijo de la foto base (±1 px);
+  - el sentido del movimiento con el scroll y con el ratón;
+  - el cambio de estilo en el Studio, la foto propia y la ausencia de errores en consola.
+- **CI:** `.github/workflows/class44-home-depth.yml`. Corre la prueba con red y con recursos locales, más cuatro regresiones: Motion Studio, Preview real, carga progresiva y Visita inmersiva.
+- **Regresiones en local, en serie (12/12/2026):** puerta móvil completa (Chromium y WebKit), hardening-c, class5-complete, studio-real-preview, motion-race, project-model, class19 (41/41), class6, class14 (81/81), remote-resources, SEO Studio A–D, class20 y class43 (125/125): todo en verde.
+
+**Fusión:** el usuario dio su «sí» explícito a los merges el 12/12/2026. Se fusiona cuando la CI del PR esté en verde.

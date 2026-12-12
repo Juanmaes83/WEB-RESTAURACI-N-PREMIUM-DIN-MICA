@@ -19,7 +19,11 @@
   };
 
   function textPreset(key){return root.dataset[`text${key[0].toUpperCase()+key.slice(1)}`]||({hero:'cinematic',philosophy:'line',origin:'soft',atmosphere:'editorial',chef:'mask',visit:'rise'}[key]||'soft')}
-  function mediaPreset(key){return root.dataset[`media${key[0].toUpperCase()+key.slice(1)}`]||({hero:'cinematic',origin:'parallax',atmosphere:'slowZoom',chef:'parallax'}[key]||'still')}
+  /* Class 44 · «depth» (Profundidad por capas) lo pinta class44-home-depth.js encima de la foto base. Aquí cuenta
+     como el movimiento por defecto de la sección: con capas, la foto base queda oculta y no se ve; con una foto
+     propia (sin capas), la sección conserva su movimiento en vez de quedarse quieta. */
+  const MEDIA_DEFAULT={hero:'cinematic',origin:'parallax',atmosphere:'slowZoom',chef:'parallax'};
+  function mediaPreset(key){const v=root.dataset[`media${key[0].toUpperCase()+key.slice(1)}`];return (v&&v!=='depth'?v:MEDIA_DEFAULT[key])||'still'}
   function qsa(selectors){return selectors.flatMap(sel=>$$(sel)).filter((el,i,a)=>a.indexOf(el)===i)}
   function clearTargets(key){const def=sectionMap[key];if(!def)return;const els=qsa(def.text);if(def.media)els.push(...$$(def.media));if(window.gsap)gsap.killTweensOf(els)}
 
