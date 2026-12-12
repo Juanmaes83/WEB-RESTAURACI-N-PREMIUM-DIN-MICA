@@ -1347,6 +1347,57 @@
       "variantNote": "Corte O · desde el día y noche, es la variante «tarde» de la terraza (la terraza por defecto es de noche)."
     },
     {
+      "file": "assets/immersive-visit/terraza-noche-clip.webm",
+      "fileAlt": "assets/immersive-visit/terraza-noche-clip.mp4",
+      "demo": true,
+      "brand": "LÚMINA",
+      "kind": "clip en reposo (vídeo en bucle, sin audio)",
+      "model": "seedance_2_5 (Higgsfield · Seedance 2.5)",
+      "job": "81c376da-e925-49ef-ad42-ed05a73856ab",
+      "settings": {
+        "mode": "omni_reference",
+        "aspect": "16:9",
+        "resolution": "720p (1280×720)",
+        "duration": "5 s",
+        "fps": 24,
+        "audio": false,
+        "startImage": "assets/immersive-visit/terraza-noche.webp",
+        "endImage": "assets/immersive-visit/terraza-noche.webp"
+      },
+      "prompt": "Night on the seaside terrace: the candle in the glass holder on the marble table flickers softly, the string lights glow and twinkle very gently, calm small waves move on the dark sea with faint reflections, the lights of the village on the hill shimmer slightly, the olive leaves and the small plant on the wall move a little in the night breeze, the red wine in the glasses stays still. Static locked-off tripod camera: absolutely no camera movement, no zoom, no pan, no tilt. The video starts and ends on exactly this photo, so it loops seamlessly. Only subtle, natural ambient motion. Every person, object and the whole composition stay in place; no new people or objects, nobody enters or leaves the frame. Photorealistic, natural light, no text.",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_015618_81c376da-e925-49ef-ad42-ed05a73856ab.mp4",
+      "registration": {
+        "note": "Seedance re-encuadra levemente la imagen de inicio; se mide (correlación de fase + descenso por coordenadas, numpy) y se deshace: el vídeo, a la escala que pone la foto en 1280×714, sobre la propia foto (que rellena las franjas que quedaban fuera).",
+        "sx": 0.992,
+        "sy": 0.962,
+        "tx": -11.0,
+        "ty": -24.0,
+        "errorAfter": 5.98,
+        "errorStretched": 20.73
+      },
+      "loop": {
+        "note": "Los últimos 12 fotogramas (0,5 s) se funden con los primeros y el bucle empieza en el fotograma más parecido a la foto.",
+        "frames": 109,
+        "seconds": 4.542,
+        "startFrame": 73,
+        "firstVsPhoto": 5.21,
+        "wrapStep": 0.22,
+        "maxStep": 0.65
+      },
+      "encoding": {
+        "webm": "VP9, CRF 33, 1280×714, sin audio",
+        "mp4": "H.264 High, CRF 24, faststart, 1280×714, sin audio"
+      },
+      "sha256Webm": "acb289217e62d77712a4fd2cd096e53e4a8758b49ce663864779d31a5ea956af",
+      "bytesWebm": 138531,
+      "sha256Mp4": "3cc1a1834a6ad13eebab9cf60caa20fc285e13025f81cf853057c98a3f40fb44",
+      "bytesMp4": 310651,
+      "credits": 35,
+      "hour": "noche",
+      "approvedBy": "usuario, 12/12/2026 («SÍ EXPLÍCITO clip nocturno (35 créditos)»)",
+      "script": "scripts/immersive-visit/noche-clip-gen.sh (generación); clip-reg.py y clip-encode.py (registro y bucle)"
+    },
+    {
       "file": "assets/immersive-visit/marea-barra-clip.webm",
       "fileAlt": "assets/immersive-visit/marea-barra-clip.mp4",
       "demo": true,

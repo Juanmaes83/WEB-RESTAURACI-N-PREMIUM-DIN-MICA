@@ -692,14 +692,14 @@ const metrics={};
   check('modelo · clipFor: el clip de la zona; nada con movimiento reducido, ahorro de datos, clips apagados o «Usar el clip» desmarcado',
     M.clipFor(S,SA)?.src===SA.clip.src&&!M.clipFor(S,SA,{reduced:true})&&!M.clipFor(S,SA,{saveData:true})&&!M.clipFor({...S,clips:false},SA)&&
     !M.clipFor(noUse,noUse.scenes.find(x=>x.id===SA.id))&&M.CLIP_DEPTH>0&&M.CLIP_DEPTH<1,SA.clip?.src);
-  /* corte O · día y noche: la terraza de LÚMINA es de noche y no tiene clip; el suyo, de atardecer,
-     vive en su variante «tarde» */
+  /* corte O · día y noche: la terraza de LÚMINA es de noche y tiene su clip nocturno (aprobado el 12/12/2026);
+     el de atardecer vive en su variante «tarde» */
   const TT=M.tour(M.normalize({...RAW,hour:'tarde'})).find(x=>x.id==='terraza');
-  const all=[...T.filter(x=>x.id!=='terraza'),TT,...M.tour(MAREA)];
+  const all=[...T,TT,...M.tour(MAREA)];
   const onDisk=all.flatMap(x=>[x?.clip,x?.clipAlt]).filter(Boolean).map(m=>path.join(ROOT,m.src));
-  check('configuración · LÚMINA (4 zonas; la terraza, en su variante de tarde) y MAREA (3) llevan clip WebM y alternativa MP4, en disco y ligeros (< 700 KB); la terraza de noche, sin clip',
-    all.length===7&&all.every(x=>/\.webm$/.test(x?.clip?.src||'')&&/\.mp4$/.test(x?.clipAlt?.src||''))&&onDisk.every(f=>fs.existsSync(f)&&fs.statSync(f).size<700*1024)&&
-    !T.find(x=>x.id==='terraza').clip,
+  check('configuración · LÚMINA (4 zonas, la terraza de noche y su variante de tarde) y MAREA (3) llevan clip WebM y alternativa MP4, en disco y ligeros (< 700 KB); el de la terraza de noche es el nocturno',
+    all.length===8&&all.every(x=>/\.webm$/.test(x?.clip?.src||'')&&/\.mp4$/.test(x?.clipAlt?.src||''))&&onDisk.every(f=>fs.existsSync(f)&&fs.statSync(f).size<700*1024)&&
+    /terraza-noche-clip\.webm$/.test(T.find(x=>x.id==='terraza').clip?.src||'')&&/terraza-clip\.webm$/.test(TT.clip?.src||''),
     all.map(x=>`${x?.id}:${x?.clip?file(x.clip.src):'—'}`).join(' '));
   /* perezoso: ni la portada ni la entrada piden el clip */
   await toVisit(page);
@@ -792,8 +792,8 @@ const metrics={};
   const S=M.normalize(RAW),tz=S.scenes.find(x=>x.id==='terraza'),sala=S.scenes.find(x=>x.id==='sala');
   const ST=M.normalize({...RAW,hour:'tarde'}),tzT=ST.scenes.find(x=>x.id==='terraza');
   const SD=M.normalize({...RAW,hour:'dia'}),tzD=SD.scenes.find(x=>x.id==='terraza');
-  check('modelo · cada zona a su hora: la terraza es de noche (foto y planos de noche, sin clip) y tiene variante de tarde; la sala, de noche',
-    S.hour===''&&tz.hour==='noche'&&tz.hours.join()==='noche,tarde'&&/terraza-noche\.webp$/.test(tz.photo.src)&&tz.layers.length===3&&tz.layers.every(l=>/terraza-noche-/.test(l.media.src))&&!tz.clip&&
+  check('modelo · cada zona a su hora: la terraza es de noche (foto, planos y clip de noche) y tiene variante de tarde; la sala, de noche',
+    S.hour===''&&tz.hour==='noche'&&tz.hours.join()==='noche,tarde'&&/terraza-noche\.webp$/.test(tz.photo.src)&&tz.layers.length===3&&tz.layers.every(l=>/terraza-noche-/.test(l.media.src))&&/terraza-noche-clip\.webm$/.test(tz.clip?.src||'')&&
     sala.hour==='noche'&&S.hours.join()==='tarde,noche',JSON.stringify({hour:tz.hour,hours:tz.hours,photo:tz.photo.src,all:S.hours}));
   check('modelo · «tarde» devuelve la terraza de atardecer con sus planos y su clip; una hora que la zona no tiene la deja en la suya',
     tzT.hour==='tarde'&&/terraza\.webp$/.test(tzT.photo.src)&&tzT.layers.every(l=>/terraza-nb3-/.test(l.media.src))&&/terraza-clip\.webm$/.test(tzT.clip?.src||'')&&/caer la tarde/.test(tzT.text)&&

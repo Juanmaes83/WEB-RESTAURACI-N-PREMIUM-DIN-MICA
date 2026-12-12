@@ -1091,10 +1091,12 @@ window.RestaurantDefaults.modules.immersiveVisit={
       ],
       cta:{action:'next'}},
     /* corte O · día y noche: la terraza, de noche como la sala desde la que se ve. Su clip de
-       atardecer sigue en la variante «tarde»; de noche no hay clip hasta que se apruebe uno */
+       atardecer sigue en la variante «tarde». Clip nocturno aprobado por el usuario el 12/12/2026
+       (Seedance 2.5, 35 créditos; ver assets/immersive-visit/PROVENANCE.json) */
     {id:'terraza',zone:'terraza',name:'La terraza',kicker:'Terraza',hour:'noche',
       text:'Mesas sobre el mar, bajo las guirnaldas y las luces del pueblo.',
       photo:{src:'assets/immersive-visit/terraza-noche.webp'},focus:{x:0.62,y:0.55},
+      clip:{src:'assets/immersive-visit/terraza-noche-clip.webm'},clipAlt:{src:'assets/immersive-visit/terraza-noche-clip.mp4'},
       layers:[
         {role:'fondo',media:{src:'assets/immersive-visit/terraza-noche-fondo.webp'},depth:0},
         {role:'medio',media:{src:'assets/immersive-visit/terraza-noche-medio.webp'},depth:0.45},
