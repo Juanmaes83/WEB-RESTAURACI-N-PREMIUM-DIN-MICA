@@ -1,4 +1,4 @@
-name: Variantes 5.3, 5.7 y 5.11 · Chromatic letra a letra, verter y pincelada
+name: Variantes 5.3, 5.7, 5.11 y 5.14 · Chromatic letra a letra, verter, pincelada y vapor
 
 on:
   pull_request:
@@ -9,12 +9,14 @@ on:
       - 'class4-runtime-guard.js'
       - 'tests/variant-chromatic-letras-e2e.mjs'
       - 'tests/variant-chromatic-verter-e2e.mjs'
+      - 'tests/variant-chromatic-vapor-e2e.mjs'
       - 'tests/class25-chromatic-ingredient-wipe-e2e.mjs'
       - '.github/workflows/variante-chromatic.yml'
   push:
     branches:
       - feature/chromatic-letras
       - feature/chromatic-verter
+      - feature/vapor-5-14
 
 jobs:
   chromatic:
@@ -27,7 +29,7 @@ jobs:
           node-version: 22
       - name: Comprobación de sintaxis
         run: |
-          for f in class25-chromatic-ingredient-wipe.js class5-studio-motion.js tests/variant-chromatic-letras-e2e.mjs tests/variant-chromatic-verter-e2e.mjs; do node --check "$f"; done
+          for f in class25-chromatic-ingredient-wipe.js class5-studio-motion.js tests/variant-chromatic-letras-e2e.mjs tests/variant-chromatic-verter-e2e.mjs tests/variant-chromatic-vapor-e2e.mjs; do node --check "$f"; done
       - name: Instalar Playwright (Chromium) y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
@@ -44,3 +46,7 @@ jobs:
         run: node tests/variant-chromatic-verter-e2e.mjs
       - name: Variante 5.7 · verter, cuajar y romper · con recursos locales
         run: node --import ./tests/support/local-resources.mjs tests/variant-chromatic-verter-e2e.mjs
+      - name: Variante 5.14 · vapor · con red
+        run: node tests/variant-chromatic-vapor-e2e.mjs
+      - name: Variante 5.14 · vapor · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/variant-chromatic-vapor-e2e.mjs

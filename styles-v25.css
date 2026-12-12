@@ -134,3 +134,6 @@ html[data-orbital-motion="chromatic-ingredient-wipe"] .orbit-shell{margin-top:0;
 .cw-shard{position:absolute;inset:0;will-change:transform,opacity;background:radial-gradient(ellipse at 30% 18%,color-mix(in srgb,var(--cw-pour,#ff6a3c) 70%,#fff) 0,transparent 42%),linear-gradient(170deg,var(--cw-pour,#ff6a3c) 0%,color-mix(in srgb,var(--cw-pour,#ff6a3c) 72%,var(--cw-pour-deep,#0b0b09)) 100%)}
 .cw-pour[data-phase="break"] .cw-shard{filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
 @media (prefers-reduced-motion:reduce){.cw-pour{display:none}}
+/* VARIANTE 5.14 · vapor: canvas a media resolución estirado al escenario (el vapor es blando: no necesita más) */
+.cw-steam{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;opacity:0;display:block}
+@media (prefers-reduced-motion:reduce){.cw-steam{display:none}}
