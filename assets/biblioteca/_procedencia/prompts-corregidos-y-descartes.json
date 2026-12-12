@@ -200,5 +200,227 @@
    }
   ],
   "demo": true
+ },
+ "tarta-sacher": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a whole glossy dark chocolate Sacher-style torte with a perfectly smooth plain chocolate glaze top, no writing, no lettering, no inscription on the cake, served on a dark slate cake stand. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "la primera versión traía escrito «Sacher» en la cobertura (marca y texto prohibido): sin rótulo; soporte de pizarra oscura",
+  "job": "9deef357-3eb8-4675-8540-f6d374260cbf",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_132228_9deef357-3eb8-4675-8540-f6d374260cbf.png",
+  "descartes": [
+   {
+    "job": "(primera versión de este lote)",
+    "motivo": "rótulo «Sacher» en la cobertura"
+   }
+  ]
+ },
+ "tarta-fresas": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a whole strawberry cream cake topped with fresh strawberries, served on a dark slate cake stand. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° el soporte blanco se pierde en el recorte: soporte de pizarra oscura",
+  "job": "6260569e-c4fd-4f48-9553-2bb6fd5a7d15",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131514_6260569e-c4fd-4f48-9553-2bb6fd5a7d15.png"
+ },
+ "tarta-queso-vasca": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a whole burnt Basque cheesecake with a caramelized top, served on a dark slate cake stand. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° el soporte blanco se pierde en el recorte: soporte de pizarra oscura",
+  "job": "d4e8b502-c867-4e2e-9804-50ab2d437607",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131519_d4e8b502-c867-4e2e-9804-50ab2d437607.png"
+ },
+ "tarta-zanahoria": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a whole carrot cake with cream cheese frosting and walnuts, served on a dark slate cake stand. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° el soporte blanco se pierde en el recorte: soporte de pizarra oscura",
+  "job": "90cd548e-dd9a-4795-8db4-dfa7f322f18d",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131514_90cd548e-dd9a-4795-8db4-dfa7f322f18d.png"
+ },
+ "tarta-queso": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a slice of creamy cheesecake with red berry coulis, served on a matte charcoal-grey stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° la vajilla blanca se pierde en el recorte: plato gris carbón",
+  "job": "0c93f1e5-5296-4580-8cdb-64e62c4245ea",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131608_0c93f1e5-5296-4580-8cdb-64e62c4245ea.png"
+ },
+ "coulant": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a chocolate lava cake with molten centre flowing and vanilla ice cream, served on a matte charcoal-grey stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° la vajilla blanca se pierde en el recorte: plato gris carbón",
+  "job": "ddd9960a-2192-4a72-961d-88025e3f9cff",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131609_ddd9960a-2192-4a72-961d-88025e3f9cff.png"
+ },
+ "torrija": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a caramelized Spanish torrija with cinnamon, served on a matte charcoal-grey stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° la vajilla blanca se pierde en el recorte: plato gris carbón",
+  "job": "4694228b-27bf-423b-9efc-952036b60be3",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131609_4694228b-27bf-423b-9efc-952036b60be3.png"
+ },
+ "crema-catalana": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of crema catalana with a crackled burnt sugar top in a terracotta dish, served on a matte charcoal-grey stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° la vajilla blanca se pierde en el recorte: plato gris carbón",
+  "job": "8cc3a6f3-6aa9-49b1-9c11-60aef724c937",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131610_8cc3a6f3-6aa9-49b1-9c11-60aef724c937.png"
+ },
+ "flan": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a Spanish egg flan with caramel sauce, served on a matte charcoal-grey stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° la vajilla blanca se pierde en el recorte: plato gris carbón",
+  "job": "dbf150db-1e86-4e3c-bb56-ae97d39faa74",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131613_dbf150db-1e86-4e3c-bb56-ae97d39faa74.png"
+ },
+ "tiramisu": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a slice of tiramisu dusted with cocoa, served on a matte charcoal-grey stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° la vajilla blanca se pierde en el recorte: plato gris carbón",
+  "job": "58f52829-80bd-407c-9d6c-a8ddf2cf0bde",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131619_58f52829-80bd-407c-9d6c-a8ddf2cf0bde.png"
+ },
+ "milhojas": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a cream mille-feuille slice with powdered sugar, served on a matte charcoal-grey stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° la vajilla blanca se pierde en el recorte: plato gris carbón",
+  "job": "4db0e80e-d539-45cf-86e0-4b7b033461da",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131621_4db0e80e-d539-45cf-86e0-4b7b033461da.png"
+ },
+ "pavlova": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a pavlova with cream, passion fruit and berries, served on a matte charcoal-grey stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "motivo": "a 35° la vajilla blanca se pierde en el recorte: plato gris carbón",
+  "job": "53824eae-ef67-4d99-9d61-ae95328e8df4",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131623_53824eae-ef67-4d99-9d61-ae95328e8df4.png"
+ },
+ "copa-tinto": {
+  "prompt": "Premium studio drink photograph of a large Bordeaux wine glass with red wine, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "b560317a-eb75-46d2-84bf-801f318628d5",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131623_b560317a-eb75-46d2-84bf-801f318628d5.png"
+ },
+ "copa-blanco": {
+  "prompt": "Premium studio drink photograph of a white wine glass with chilled white wine, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "a6e3cca6-3727-4c97-9773-0778a7658ea7",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131623_a6e3cca6-3727-4c97-9773-0778a7658ea7.png"
+ },
+ "copa-rosado": {
+  "prompt": "Premium studio drink photograph of a wine glass with pale pink rosé, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "a8e54a36-075a-485a-9a9c-28a7a7afa7cb",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131624_a8e54a36-075a-485a-9a9c-28a7a7afa7cb.png"
+ },
+ "mojito": {
+  "prompt": "Premium studio drink photograph of a mojito in a highball glass with mint, lime and crushed ice, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "fc8f2c0d-d883-41bd-8764-9fa20c491e2f",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131626_fc8f2c0d-d883-41bd-8764-9fa20c491e2f.png"
+ },
+ "margarita": {
+  "prompt": "Premium studio drink photograph of a classic margarita in a coupe-style margarita glass with a salted rim and lime, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "bcab756e-b154-4065-908e-765b781a259f",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131626_bcab756e-b154-4065-908e-765b781a259f.png"
+ },
+ "negroni": {
+  "prompt": "Premium studio drink photograph of a negroni in a rocks glass with a large ice cube and orange peel, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "f477583a-1e12-4d93-a17f-c6e65679bdc0",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131637_f477583a-1e12-4d93-a17f-c6e65679bdc0.png"
+ },
+ "old-fashioned": {
+  "prompt": "Premium studio drink photograph of an old fashioned in a crystal rocks glass with a large ice cube and orange twist, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "4f5f35d0-92fb-458b-83f0-4d0552a37a98",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131636_4f5f35d0-92fb-458b-83f0-4d0552a37a98.png"
+ },
+ "espresso-martini": {
+  "prompt": "Premium studio drink photograph of an espresso martini with crema foam and three coffee beans, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "89be1802-4497-41ac-a52b-c90e4fbfad00",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131639_89be1802-4497-41ac-a52b-c90e4fbfad00.png"
+ },
+ "gin-tonic": {
+  "prompt": "Premium studio drink photograph of a gin and tonic in a balloon copa glass with ice, lime and juniper, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "ce119858-c56b-490b-a587-681102356e7d",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131639_ce119858-c56b-490b-a587-681102356e7d.png"
+ },
+ "spritz": {
+  "prompt": "Premium studio drink photograph of an orange spritz in a large wine glass with ice and an orange slice, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "5ca1a487-71c0-4388-ac9a-0ad1af5612e0",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131641_5ca1a487-71c0-4388-ac9a-0ad1af5612e0.png"
+ },
+ "pina-colada": {
+  "prompt": "Premium studio drink photograph of a piña colada in a hurricane glass with a pineapple wedge, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "26398bc5-041b-45db-a5bc-3bfa899d2798",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131639_26398bc5-041b-45db-a5bc-3bfa899d2798.png"
+ },
+ "ron-cola": {
+  "prompt": "Premium studio drink photograph of a rum and cola in a highball glass with ice and lime, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "f8849ec6-6071-45d1-a7f4-371db267d7ab",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131643_f8849ec6-6071-45d1-a7f4-371db267d7ab.png"
+ },
+ "whisky-hielo": {
+  "prompt": "Premium studio drink photograph of whisky on the rocks in a heavy crystal glass, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "bab1c65d-0915-44f4-a29f-e72faa0bc3bc",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131643_bab1c65d-0915-44f4-a29f-e72faa0bc3bc.png"
+ },
+ "vodka-tonic": {
+  "prompt": "Premium studio drink photograph of a vodka tonic in a highball glass with ice and lemon, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "2066a438-bcfa-40b1-bfcd-fc63e2aa61fb",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131649_2066a438-bcfa-40b1-bfcd-fc63e2aa61fb.png"
+ },
+ "conac": {
+  "prompt": "Premium studio drink photograph of brandy in a snifter glass, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "8a0cd2f6-c9ea-4b50-9e01-7decd952e4d7",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131652_8a0cd2f6-c9ea-4b50-9e01-7decd952e4d7.png"
+ },
+ "flauta": {
+  "prompt": "Premium studio drink photograph of a champagne flute with fine rising bubbles, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "992b3391-8769-4688-848a-5775a7452434",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131653_992b3391-8769-4688-848a-5775a7452434.png"
+ },
+ "coupe": {
+  "prompt": "Premium studio drink photograph of a vintage champagne coupe glass with bubbles, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "01b5d48c-e9c2-4df7-8ce4-715b4746b944",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131652_01b5d48c-e9c2-4df7-8ce4-715b4746b944.png"
+ },
+ "cubitera": {
+  "prompt": "Premium studio drink photograph of a silver ice bucket with a champagne bottle with plain label without text, and two flutes, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "39f93c34-45b0-4c3b-bef6-de36701a85ca",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131655_39f93c34-45b0-4c3b-bef6-de36701a85ca.png"
+ },
+ "lager-belga": {
+  "prompt": "Premium studio drink photograph of a brown glass beer bottle with a plain label without text next to a chalice glass of golden Belgian lager, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "4bbeeaa2-c909-4bb1-824e-4101ae32dfe2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131657_4bbeeaa2-c909-4bb1-824e-4101ae32dfe2.png"
+ },
+ "ipa": {
+  "prompt": "Premium studio drink photograph of a beer can with a plain matte design without text next to a pint glass of hazy IPA, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "f7bcaead-9a01-4d80-8b2a-4dfb611f5982",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131658_f7bcaead-9a01-4d80-8b2a-4dfb611f5982.png"
+ },
+ "stout": {
+  "prompt": "Premium studio drink photograph of a dark glass beer bottle with a plain label without text next to a pint glass of stout with creamy head, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "940a8447-d7d3-4920-b115-18b6f9a2768b",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131700_940a8447-d7d3-4920-b115-18b6f9a2768b.png"
+ },
+ "weissbier": {
+  "prompt": "Premium studio drink photograph of a brown beer bottle with a plain label without text next to a tall weizen glass of cloudy wheat beer, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "370c65c3-8bc7-4f8f-9d61-4322d5c6c3f5",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131702_370c65c3-8bc7-4f8f-9d61-4322d5c6c3f5.png"
+ },
+ "pilsner-checa": {
+  "prompt": "Premium studio drink photograph of a green glass beer bottle with a plain label without text next to a mug of golden pilsner, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "53e1afd6-b5cb-4405-bd6e-a91a9dd9653e",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131706_53e1afd6-b5cb-4405-bd6e-a91a9dd9653e.png"
+ },
+ "lager-japonesa": {
+  "prompt": "Premium studio drink photograph of a silver beer can with a plain design without text next to a glass of crisp pale lager, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain dark charcoal background, soft studio light with a subtle rim light outlining the glass and crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "motivo": "el cristal transparente arrastra el fondo gris claro al recortar y deja halo en la web oscura: fondo carbón con luz de contorno",
+  "job": "ad574e21-90bf-450a-919f-3a3093cb3f4c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131705_ad574e21-90bf-450a-919f-3a3093cb3f4c.png"
  }
 }
