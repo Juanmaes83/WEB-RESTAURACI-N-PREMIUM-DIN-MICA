@@ -151,6 +151,31 @@ async function sample(page){
   await context.close();
 }
 
+/* 4 · equipo lento: el hilo principal se bloquea ~240 ms una y otra vez. La fase «cuajar» dura ~180 ms con 1300 ms de transición,
+   así que dos fotogramas seguidos pueden caer antes y después; aun así tiene que verse. */
+{
+  const {context,page,errors}=await open();
+  console.log('equipo lento (bloqueos de 240 ms)');
+  await setStyle(page,'pour');await goTo(page,0);
+  const a=await S(page);
+  const log=await page.evaluate(()=>new Promise(done=>{
+    const pour=document.querySelector('.cw-pour'),log=[];
+    const mo=new MutationObserver(()=>{const ph=pour.dataset.phase;if(ph&&log[log.length-1]!==ph)log.push(ph)});
+    mo.observe(pour,{attributes:true,attributeFilter:['data-phase']});
+    /* el hilo principal se bloquea ~240 ms una y otra vez: GSAP y el navegador sólo pintan entre bloqueos */
+    const busy=setInterval(()=>{const e=performance.now()+240;while(performance.now()<e);},0);
+    window.RestaurantChromaticWipe.step(1);
+    const wait=()=>window.RestaurantChromaticWipe.state().transition?setTimeout(wait,50):(clearInterval(busy),mo.disconnect(),done(log));
+    setTimeout(wait,300);
+  }));
+  ok(JSON.stringify(log)==='["pour","set","break"]','con fotogramas lentos no se salta «cuajar»',log);
+  await settled(page);
+  const b=await S(page);
+  ok(b.activeIndex===(a.activeIndex+1)%a.count,'y termina en el producto siguiente',{from:a.activeIndex,to:b.activeIndex});
+  ok(errors.length===0,'sin errores de JavaScript',errors.slice(0,3));
+  await context.close();
+}
+
 await browser.close();local?.server?.close?.();
 console.log(`\nvariante 5.7 verter, cuajar y romper: ${pass} PASS · ${fail} FAIL`);
 process.exit(fail?1:0);

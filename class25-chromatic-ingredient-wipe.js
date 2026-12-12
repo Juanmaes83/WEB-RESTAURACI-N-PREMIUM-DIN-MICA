@@ -342,7 +342,10 @@
     if(runStyle!=='pour')resetPour();
     if(runStyle==='pour'){
       /* verter (.04–.42) → cuajar (hasta .56; el mundo cambia debajo en .5) → romper (.56–.96) */
-      const pourT=smooth(.04,.42,p),brk=clamp((p-.56)/.40,0,1),swapped=p>=.5;
+      let pourT=smooth(.04,.42,p),brk=clamp((p-.56)/.40,0,1);const swapped=p>=.5;
+      /* nunca se salta «cuajar»: en un equipo lento dos fotogramas seguidos pueden caer antes y
+         después de esa fase (dura ~14 % de la transición); si el anterior aún vertía, éste cuaja */
+      if(brk>0&&pour.dataset.phase==='pour'){pourT=1;brk=0}
       pour.style.setProperty('--cw-pour',to.accent||'#ff6a3c');pour.style.setProperty('--cw-pour-deep',to.bg||'#0b0b09');
       pour.style.opacity=p>.02&&brk<1?'1':'0';pour.style.clipPath=pourT<1?dripPath(pourT):'none';
       pour.dataset.phase=brk>0?'break':pourT>=1?'set':p>.02?'pour':'';
