@@ -378,7 +378,7 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | 5.10 | **Caja de regalo completa**: pasos «Envolver» y «Nota» después de elegir el tamaño y llenarla. | Class 35 Caja mixta + Class 32 Pedido | Vídeo 180615 VINTERLYS |
 | 5.11 | **Cambio de mundo con pincelada**, junto al nombre gigante de 5.3. | Class 25 / 5.3 | Vídeo TABIJI |
 | 5.12 | **Carta en paneles que se apilan** con el scroll. | Carta | Vídeo TABIJI |
-| 5.13 | **Ruta dorada**: una línea que se dibuja con el scroll y une las paradas (el origen de cada plato). | Sección Origen | Vídeo TABIJI |
+| 5.13 | ~~**Ruta dorada**~~ **HECHO (12/12/2026)** como Class 45: en Origen, una línea dorada se dibuja con el scroll y enciende en orden una parada por plato con su procedencia real; cada parada abre la ficha del plato. Nombres en el idioma de la página. Apagada por defecto (Studio › Motion). Rama `feature/ruta-dorada`, prueba `tests/class45-origin-route-e2e.mjs`. | Sección Origen | Vídeo TABIJI |
 
 ---
 
