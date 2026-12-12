@@ -373,7 +373,15 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 **Responsable:** Claude Code. Preparar el recorrido, sus controles de Studio y la configuración por restaurante. La validación visual del local depende de disponer de sus fotografías. [Encargo y aceptación](#9-encargo-para-claude-code--visita-inmersiva-al-restaurante)
 
-### 4.13 Destapar — Class 48 (provisional) · **PENDIENTE**, referencia PLEAT (sección 3.4)
+### 4.13 Destapar — Class 48 · **HECHO (piloto DEMO)**, rama `feature/destapar-class48`, referencia PLEAT (sección 3.4)
+
+> **Hecho el 12/12/2026.** Documento: `docs/CLASS-48-UNCOVER.md`. Resumen:
+> - **Observado** en PLEAT: cestas apiladas, vapor al abrir, palillos que siguen al cursor, pieza que se abre, contador. **Deducido** (nuestra versión): tapa recortada de la propia foto tapada que sube con fundido sobre la destapada, vapor en canvas, utensilio por marca, lupa o foto «por dentro», contador «Recién destapado».
+> - LÚMINA (defaults, apagado): lubina/campana de plata, presa/cocotte (por dentro), alcachofa/campana de cobre, pinzas. NAMI (`presets/NAMI-DESTAPAR.json`): chawanmushi/taza (gamba por dentro), lubina/seiro, berenjena/caja lacada, palillos, Pedido simulado.
+> - Medios: 22 WebP DEMO Nano Banana 2 en `assets/uncover/` con `PROVENANCE.json`. **27 créditos** de los 50 aprobados (dos descartes anotados). Sin vídeo generado.
+> - Pruebas: e2e 63/63 en los dos modos; regresiones en serie en el PR. Workflow `class48-uncover.yml`.
+> - Lo que sigue es el plan original, como referencia.
+
 
 - **Qué es:** el plato llega **tapado**: cesta de vapor, campana, cazuela, tajín o caja. Al pulsar o al hacer scroll se destapa, y la tapa sale con vapor. Después:
   - el visitante **coge una pieza**: el cursor (o el dedo) la levanta y aparece su ficha;
