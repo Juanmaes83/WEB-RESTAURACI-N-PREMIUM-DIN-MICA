@@ -1,0 +1,28 @@
+name: Corte NAMI · medios y textos propios
+
+on:
+  pull_request:
+    paths:
+      - 'presets/NAMI-CLASS04.json'
+      - 'assets/nami/**'
+      - 'tests/nami-media-coherence.mjs'
+      - '.github/workflows/nami-medios.yml'
+
+jobs:
+  nami:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Playwright (Chromium) y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      - name: NAMI · con red
+        run: node tests/nami-media-coherence.mjs
+      - name: NAMI · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/nami-media-coherence.mjs
