@@ -9,6 +9,16 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - Scripts y sondas ya portables: `BIB_WORK=<carpeta de trabajo> BIB_OUT=assets/biblioteca python process.py jobs.txt` (venv con rembg + opencv); sondas: `cd tests/probes-biblioteca && node generic.mjs spec.json prefijo`.
 - Detalles observados sin tocar: a 390 px la barra fija tapa la parte alta de la Caja (motor 35); la rama `feature/bodega` (Class 36 WIP antigua) quedó superada por la Bodega de `main` y no debe fusionarse.
 
+### Decisión del usuario y referencias nuevas (12/12/2026, noche)
+- **Vídeo aplazado.** Las variantes 5.2 y 5.4 quedan aplazadas: «no generes más vídeos por ahora». No se genera ningún vídeo hasta nueva orden.
+- **Cinco grabaciones analizadas** (sección 3.4 de `docs/ESTADO-MOTORES-Y-PENDIENTES.md`):
+  - tres repetidas: SCOOP, Maison Crumb y PALA;
+  - **PLEAT** (dim sum): sí interesa. Da lugar al motor nuevo **4.13 Destapar** (Class 48 provisional) y a la variante **5.14 Vapor**;
+  - **GLAZIER** (donuts): interesa poco. Da lugar a **5.15 Toppings al cursor** y **5.16 Contador de hornada**.
+- **Siguiente, si el usuario lo aprueba:**
+  - 4.13 Destapar, con imágenes Nano Banana 2, unos 15–25 créditos por restaurante;
+  - después 5.14, 5.15 y 5.16, que no necesitan medios nuevos de pago.
+
 ### Cierre 12/12/2026 (noche): las cuatro tareas aprobadas, en `main`
 - **#121 Roadmap al día.** `docs/ROADMAP-EXECUTION-NEXT.md` deja cerradas las fases B y A. Lo siguiente es la Platform Layer (fase C).
 - **#122 Workflow de GitHub Pages retirado.** Fallaba en cada push a `main` con «Create Pages site failed… Resource not accessible by integration». Motivo: el repo es privado y no tiene Pages. Su último éxito fue el 18/09/2026.
