@@ -10,7 +10,7 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - Detalles observados sin tocar: a 390 px la barra fija tapa la parte alta de la Caja (motor 35); la rama `feature/bodega` (Class 36 WIP antigua) quedó superada por la Bodega de `main` y no debe fusionarse.
 
 ### Lo que falta para terminar (en orden)
-1. **Presets DEMO por bloque** (sushi, picante, heladería, chocolatería, pastelería, brunch, mexicano, hamburguesería, tapas, asiático, árabe-turca, bebidas…) que usen estas imágenes en sus motores validados, con `catalogo.json` y un `PROVENANCE` por familia generado desde `trabajos.json`. Una rama y un PR; tests de importación esperando `#undo-btn.onclick`.
+1. ~~Presets DEMO por bloque~~ **HECHO (#115)**: 16 presets en `presets/demo/` generados por `scripts/build-demo-presets.py` (sólo motores validados), `assets/biblioteca/catalogo.json` (178 imágenes con sha256) y `PROVENANCE.md` por familia; prueba `tests/presets-demo-e2e.mjs` 123/123 en los dos modos y workflow `presets-demo.yml` (falla si los presets no están al día). Si cambia la biblioteca: `python -I scripts/build-demo-presets.py` y commit.
 2. **Decisiones del usuario antes de implementar:** variante 5.6; coste de vídeo de 5.2 y 5.4 (no generar sin «sí»); titular propio del modo caja; Fases C–H (`docs/FASES-C-H-QUE-HACE-FALTA.md`: Supabase, login del Studio, almacenamiento, dominio, Search Console/Bing, contenidos de MAREA); selector de medios en el Studio.
 3. Caja con celdas con proporción (chocolatería) y motor para la heladería en cubetas: propuestas a validar con el usuario.
 
