@@ -377,7 +377,7 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | 5.9 | **Revelado con rayos de luz**: una pieza se abre y deja salir luz y producto (postres, bombones, cierre de menú). | Cabeceras de sección | Vídeo 180615 VINTERLYS |
 | 5.10 | **Caja de regalo completa**: pasos «Envolver» y «Nota» después de elegir el tamaño y llenarla. | Class 35 Caja mixta + Class 32 Pedido | Vídeo 180615 VINTERLYS |
 | 5.11 | **Cambio de mundo con pincelada**, junto al nombre gigante de 5.3. | Class 25 / 5.3 | Vídeo TABIJI |
-| 5.12 | **Carta en paneles que se apilan** con el scroll. | Carta | Vídeo TABIJI |
+| 5.12 | ~~**Carta en paneles que se apilan** con el scroll.~~ **HECHO (12/12/2026)** como Class 47: sección «Un panel por plato» antes de Origen; cada plato es un panel que, con el scroll, se apila sobre el anterior, que se encoge y se oscurece. Abre la ficha; textos en el idioma de la página; con movimiento reducido es una lista normal. Apagada por defecto. Rama `feature/carta-apilada`, prueba `tests/class47-menu-stack-e2e.mjs`. | Carta | Vídeo TABIJI |
 | 5.13 | **Ruta dorada**: una línea que se dibuja con el scroll y une las paradas (el origen de cada plato). | Sección Origen | Vídeo TABIJI |
 
 ---
