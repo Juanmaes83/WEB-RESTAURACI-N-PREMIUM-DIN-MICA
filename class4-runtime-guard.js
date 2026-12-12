@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,xrayPromise=null,xrayStudioPromise=null,turntablePromise=null,turntableStudioPromise=null,composerPromise=null,composerStudioPromise=null,cellarPromise=null,cellarStudioPromise=null,loupePromise=null,loupeStudioPromise=null,orderPromise=null,orderStudioPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,surfacePromise=null,surfaceStudioPromise=null,processPromise=null,processStudioPromise=null,conveyorPromise=null,conveyorStudioPromise=null,menuWallPromise=null,menuWallStudioPromise=null,immersiveVisitPromise=null,immersiveVisitStudioPromise=null,meterPromise=null,meterStudioPromise=null,relightPromise=null,relightStudioPromise=null,reservationsPromise=null,reservationsStudioPromise=null,ovenToBoxPromise=null,ovenToBoxStudioPromise=null,homeDepthPromise=null,originRoutePromise=null,menuStackPromise=null,menuStackStudioPromise=null,modulesPromise=null,seoStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,xrayPromise=null,xrayStudioPromise=null,turntablePromise=null,turntableStudioPromise=null,composerPromise=null,composerStudioPromise=null,cellarPromise=null,cellarStudioPromise=null,loupePromise=null,loupeStudioPromise=null,orderPromise=null,orderStudioPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,surfacePromise=null,surfaceStudioPromise=null,processPromise=null,processStudioPromise=null,conveyorPromise=null,conveyorStudioPromise=null,menuWallPromise=null,menuWallStudioPromise=null,immersiveVisitPromise=null,immersiveVisitStudioPromise=null,meterPromise=null,meterStudioPromise=null,relightPromise=null,relightStudioPromise=null,reservationsPromise=null,reservationsStudioPromise=null,ovenToBoxPromise=null,ovenToBoxStudioPromise=null,homeDepthPromise=null,originRoutePromise=null,menuStackPromise=null,menuStackStudioPromise=null,modulesPromise=null,seoStudioPromise=null,splitComparePromise=null,splitCompareStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -192,6 +192,7 @@
     if(wantsHomeDepth())loadHomeDepth();
     if(cfg('motion.originRoute')==='on')loadOriginRoute();
     if(cfg('modules.menuStack.enabled')===true)loadMenuStack();
+    if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -243,6 +244,16 @@
     await loadStudioCore();
     await script('class47-menu-stack-studio.js','menuStackStudioRuntime');
   })().catch(e=>{menuStackStudioPromise=null;console.error('[progressive] menu stack studio',e)});
+  /* Class 46 · Pantalla partida (variante 5.8): sólo con `modules.splitCompare.enabled`; la tarjeta del
+     Studio se carga con el Studio. */
+  const loadSplitCompare=()=>splitComparePromise??=(async()=>{
+    style('styles-v46.css','split-compare-styles');
+    await script('class46-split-compare.js','splitCompareRuntime');
+  })().catch(e=>{splitComparePromise=null;root.dataset.splitCompareRuntime='error';console.error('[progressive] split compare',e)});
+  const loadSplitCompareStudio=()=>splitCompareStudioPromise??=(async()=>{
+    await loadStudioCore();
+    await script('class46-split-compare-studio.js','splitCompareStudioRuntime');
+  })().catch(e=>{splitCompareStudioPromise=null;console.error('[progressive] split compare studio',e)});
   const loadOvenToBox=()=>ovenToBoxPromise??=(async()=>{
     await loadSharedMedia();
     style('styles-v42.css','oven-to-box-styles');
@@ -447,7 +458,7 @@
   })().catch(e=>{seoStudioPromise=null;console.error('[progressive] SEO Studio',e)});
 
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio(),loadMenuStackStudio()]);
+    await Promise.all([loadStudioCore(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio(),loadMenuStackStudio(),loadSplitCompareStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
