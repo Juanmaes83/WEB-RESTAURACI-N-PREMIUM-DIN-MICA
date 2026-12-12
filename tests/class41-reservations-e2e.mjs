@@ -438,6 +438,12 @@ let consoleErrors=[];
   check('servidor · dos navegadores a la vez por la misma mesa: UNA retención, la otra recibe «otra persona»',winners===1&&loser.phase==='idle'&&/Otra persona/.test(loser.flash)&&mock.holds().length===1,
     `A ${sa.phase} · B ${sb.phase} · retenciones ${mock.holds().length}`);
   const W=sa.phase==='holding'?A:B,L=sa.phase==='holding'?B:A;
+  /* que L relea la disponibilidad: otra hora del mismo día o, si ya no queda ninguna (esta sección usa el
+     reloj real y en la última media hora antes del cierre el día sólo tiene la hora elegida), otro día y vuelta */
+  const reread=async()=>{const other=L.page.locator('#reservations .rv-time[aria-checked="false"]').first();
+    if(await other.count()){await other.click();await idle(L.page);return}
+    const day=(await st(L.page)).date,alt=(await L.page.locator('#reservations .rv-date option').evaluateAll(o=>o.map(x=>x.value))).find(v=>v&&v!==day);
+    await L.page.locator('#reservations .rv-date').selectOption(alt);await idle(L.page);await L.page.locator('#reservations .rv-date').selectOption(day);await idle(L.page)};
   /* reintento tras un corte: la respuesta se pierde, la reserva no se duplica */
   let cut=true;
   await W.page.route('**/api/bookings',async r=>{if(cut&&r.request().method()==='POST'){cut=false;await r.fetch();return r.abort('connectionreset')}return r.fallback()});
@@ -447,7 +453,7 @@ let consoleErrors=[];
   await W.page.locator('#reservations .rv-submit').click();await phase(W.page,'confirmed');
   const sw=await st(W.page),bk=mock.bookings().filter(x=>x.status==='confirmed');
   check('servidor · corte de red al confirmar y reintento: UNA sola reserva, la misma referencia',sw.phase==='confirmed'&&bk.length===1&&bk[0].bookingRef===sw.booking.ref&&!!errTxt,`${errTxt} · ${bk.map(x=>x.bookingRef)}`);
-  await L.page.locator('#reservations .rv-time[aria-checked="false"]').first().click();await idle(L.page);
+  await reread();
   await L.page.locator(`#reservations .rv-time[data-rv-time="${sw.time}"]`).click();await idle(L.page);
   check('servidor · el otro navegador ve la mesa reservada como ocupada',(await st(L.page)).statuses.s3==='busy');
   /* restaurantes separados */
@@ -461,7 +467,7 @@ let consoleErrors=[];
   const sl=await st(L.page);
   check('servidor · reinicio: la retención perdida se dice «caducada» y no se reserva',sl.phase==='expired'&&mock.bookings().filter(x=>x.status==='confirmed').length===1,
     JSON.stringify({fase:sl.phase,aviso:sl.flash||'',error:sl.formError||'',confirmadas:mock.bookings().filter(x=>x.status==='confirmed').length,log:mock.log.slice(-4)}));
-  await L.page.locator('#reservations .rv-time[aria-checked="false"]').first().click();await idle(L.page);
+  await reread();
   await L.page.locator(`#reservations .rv-time[data-rv-time="${sw.time}"]`).click();await idle(L.page);
   check('servidor · reinicio: la reserva confirmada sigue ocupando su mesa',(await st(L.page)).statuses.s3==='busy');
   await act(W.page,'cancel').click();await phase(W.page,'selected');
