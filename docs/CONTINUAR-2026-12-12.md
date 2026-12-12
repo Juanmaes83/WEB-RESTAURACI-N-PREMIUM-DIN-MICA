@@ -3,25 +3,12 @@
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
 ## Hecho y fusionado en `main`
-#97 Class 44 profundidad · #98 clip nocturno de la terraza · #99 variantes 5.5 y 5.9 (titulares) · #100 Class 45 Ruta dorada · #102 Class 47 Carta apilada · #103 Fase G (CLS del hero 0,112 → 0,010) · #104 docs Fases C–H (`docs/FASES-C-H-QUE-HACE-FALTA.md`, con anexo de rendimiento).
+#97 Class 44 profundidad · #98 clip nocturno de la terraza · #99 variantes 5.5 y 5.9 (titulares) · #100 Class 45 Ruta dorada · #101 Class 46 Pantalla partida (fusionado el 12/12 tras relanzar class30/38/40, que fallaron por inestabilidad del CI y pasan en local y en el segundo intento) · #102 Class 47 Carta apilada · #103 Fase G (CLS del hero 0,112 → 0,010) · #104 docs Fases C–H.
 
-## Abierto, pendiente de fusionar (cuando CI esté en verde y CLEAN)
-- **#101 Class 46 Pantalla partida** (`feature/pantalla-partida`). `main` ya fusionado y conflictos resueltos (commit 7d3b2ee); en local, en verde: 46, 47, 45, 44 y titulares en ambos modos, más class5, studio-real-preview, class6, class38 y hardening-c. La puerta móvil completa también pasó (rc=0). Sólo falta que CI esté en verde y CLEAN para fusionar.
-- **#105 Variantes 5.3 y 5.11 Chromatic** (`feature/chromatic-letras`): letra a letra con color interpolado, y pincelada; además, Chromatic en el idioma de la página. Prueba 32/32 en ambos modos y regresiones en verde.
-
-## En curso: variante 5.10, caja de regalo (rama `feature/caja-regalo`, sin PR)
-- **Hecho:**
-  - `class35-composer-model.js`: `box.sizes`, `box.gift {enabled, noteMax, wraps}`, `giftNote()` y etiquetas nuevas.
-  - `class35-composer-engine.js`: pasos Tamaño, Llenar, Envolver y Nota; papel con lazo; tarjeta; API `setSize`, `setStep`, `setWrap` y `setNote`; `state().box.gift`.
-  - `class35-composer-studio.js`: campos de regalo.
-  - `class32-order-engine.js`: `RestaurantOrder.addNote(text)` y `note()`.
-  - Estilos al final de `styles-v35.css`.
-- **Falta:**
-  1. Ejecutar `node tests/variant-caja-regalo-e2e.mjs`, con red y con `--import ./tests/support/local-resources.mjs`, y corregir lo que falle.
-  2. Ejecutar las regresiones `tests/class35-composer-e2e.mjs` y `tests/class32-order-e2e.mjs` (el modelo normalizado gana `sizes` y `gift`, y puede romper una comparación exacta), además de class5-complete, studio-real-preview y la puerta móvil.
-  3. Revisión visual en 1440 y en 390.
-  4. Crear el workflow `.github/workflows/variante-caja-regalo.yml`; sirven de plantilla `variante-chromatic.yml` y `class47-menu-stack.yml`.
-  5. Abrir el PR y fusionarlo con CI en verde.
+## Abierto, pendiente de fusionar (con CI completa en verde y CLEAN)
+- **#105 Variantes 5.3 y 5.11 Chromatic** (`feature/chromatic-letras`): `main` fusionado (1612685; conflicto sólo en ESTADO, filas 5.11/5.12). En local, en serie: variante 32/32 con red y local, Class 25 40/40 en los dos modos, class47, class44, titulares y Preview real del Studio en verde. Falta que la CI termine en verde.
+- **Variante 5.10 Caja de regalo** (`feature/caja-regalo`, PR nueva): hecha y probada. Arreglo durante la prueba: `state().box.gift` (estaba fuera de `box`). Revisión visual en 1440 y 390: en móvil los pasos se salían por la derecha; ahora son una rejilla de cuatro columnas (comprobado a 360/390/430 y con aserción en la prueba). 35/35 en los dos modos; Class 35 55/55; Pedido 50/50; class5-complete y Preview real del Studio en verde; puerta móvil en verde en Chromium (WebKit no está en local: lo cubre la CI). Workflow `.github/workflows/variante-caja-regalo.yml`.
+- **Observación (no es de 5.10):** en modo «box» la sección conserva el titular y la entradilla del modo menú («Arma tu menú · Elige un entrante…»). Conviene un titular propio para la caja (decisión de contenido: preguntar al usuario).
 
 ## Variantes que faltan por implementar
 - **5.1 Modo colgado:** platos o piezas que cuelgan y se balancean, con etiqueta al pasar. Sobre Class 31 Cinta.
@@ -61,4 +48,4 @@ Ver `docs/FASES-C-H-QUE-HACE-FALTA.md`, apartado «Resumen de lo que necesito de
   - ningún vídeo ni compra de créditos sin el «sí» del usuario;
   - no iniciar sesión en Vercel con la cuenta del usuario;
   - nunca poner datos personales en peticiones externas.
-- **Estado de CI:** consultarlo con `gh pr view N --json mergeable,mergeStateStatus,statusCheckRollup`.
+- **Estado de CI:** en sesiones de Claude Code en la nube `gh pr` está bloqueado: usar `gh api repos/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pulls/N` (mergeable_state) y `.../commits/<sha>/check-runs`. Un fallo que pasa en local se relanza una vez con `gh api -X POST .../actions/runs/<id>/rerun-failed-jobs`; nunca se fusiona en rojo.

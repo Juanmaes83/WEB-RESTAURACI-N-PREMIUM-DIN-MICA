@@ -183,5 +183,5 @@
   font-family:var(--serif,Georgia,serif);font-style:italic;font-size:14px;line-height:1.35;box-shadow:0 10px 24px rgba(0,0,0,.18);transform:rotate(-3deg);
   opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;overflow-wrap:anywhere}
 .cp-section.has-card .cp-card{opacity:1}
-@media (max-width:819px){.cp-steps{flex-wrap:nowrap;overflow-x:auto}.cp-step{flex:0 0 auto}.cp-card{right:2%;bottom:-4%;max-width:70%}}
+@media (max-width:819px){.cp-steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.cp-step{flex-direction:column;justify-content:center;gap:3px;padding:6px 4px;border-radius:14px;min-height:52px;font-size:12px;line-height:1.1;text-align:center}.cp-step-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cp-card{right:2%;bottom:-4%;max-width:70%}}
 @media (prefers-reduced-motion:reduce){.cp-paper,.cp-card{transition:none}.cp-paper.is-folding{animation:none}}

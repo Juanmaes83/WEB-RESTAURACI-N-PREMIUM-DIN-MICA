@@ -586,8 +586,8 @@
       return {...base,
         box:{size:SIZE(),sizes:[...(s.box.sizes||[])],columns:COLS(),requireFull:s.box.requireFull,fill:[...fill],
           cells:[...refs.cells.children].map(c=>c.querySelector('img')?.dataset.item||''),
-          count:refs.count.textContent,explicit:s.box.explicit},
-        gift:{enabled:gift(),step:section.dataset.step||'',steps:stepsList(),wrap:wrapNow()?.id||'',note:noteText,card:refs.card?.textContent||'',wrapped:section.classList.contains('is-wrapped')},
+          count:refs.count.textContent,explicit:s.box.explicit,
+          gift:{enabled:gift(),step:section.dataset.step||'',steps:stepsList(),wrap:wrapNow()?.id||'',note:noteText,card:refs.card?.textContent||'',wrapped:section.classList.contains('is-wrapped')}},
         picker:[...refs.picker.children].map(b=>({id:b.dataset.cpPick,n:b.querySelector('[data-cp-pick-n]').textContent,disabled:b.disabled})),
         summary:[...refs.lines.children].map(li=>li.textContent)};
     },

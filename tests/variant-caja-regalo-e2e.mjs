@@ -138,6 +138,8 @@ const vis=(page,sel)=>page.evaluate(s=>{const e=document.querySelector(s);if(!e)
   await page.click('.cp-step[data-cp-step="note"]');await page.click('#composer .cp-note-text');await page.keyboard.type('Para ti');
   const s=await S(page);
   ok(s.box.gift.wrap==='granate'&&s.box.gift.card==='Para ti','en móvil se elige tamaño, papel y tarjeta con toques reales',s.box.gift);
+  const stepsFit=await page.evaluate(()=>[...document.querySelectorAll('#composer .cp-step')].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.width>=60}));
+  ok(stepsFit,'los cuatro pasos caben enteros en la pantalla (ninguno queda cortado)');
   const ow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
   ok(ow<=1,'sin desborde horizontal',ow);
   const fs=await page.$eval('#composer .cp-note-text',e=>parseFloat(getComputedStyle(e).fontSize));
