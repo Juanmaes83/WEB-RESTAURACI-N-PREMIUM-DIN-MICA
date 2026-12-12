@@ -1,0 +1,344 @@
+{
+ "id": "demo-hamburgueseria",
+ "schemaVersion": 6,
+ "config": {
+  "brand": {
+   "name": "Hamburguesería DEMO",
+   "logoText": "HAMBURGUESERÍA DEMO",
+   "accent": "#e0a23a",
+   "ink": "#081113",
+   "paper": "#eee7dc",
+   "fontDisplay": "Italiana",
+   "fontBody": "DM Sans"
+  },
+  "locale": "es",
+  "hero": {
+   "kicker": "DEMO · biblioteca de imágenes",
+   "line1": "Hamburguesería DEMO",
+   "line2": "A la plancha, con todo.",
+   "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+   "cta": "Ver la carta",
+   "stamp": "DEMO · DEMO ·",
+   "scroll": "DESLIZA"
+  },
+  "visit": {
+   "kicker": "DEMO",
+   "title": "Ven a vernos.",
+   "cta": "Reservar mesa",
+   "addressLabel": "Dirección",
+   "address": "DEMO",
+   "serviceLabel": "Servicio",
+   "service": "DEMO",
+   "contactLabel": "Contacto",
+   "contact": "demo@example.com",
+   "bookingUrl": "#"
+  },
+  "footer": {
+   "left": "Hamburguesería DEMO",
+   "center": "Preset DEMO · imágenes Nano Banana 2",
+   "right": "Reusable Restaurant Studio"
+  },
+  "motion": {
+   "orbitalStyle": "elegant",
+   "text": {
+    "hero": "cinematic",
+    "philosophy": "soft",
+    "origin": "mask",
+    "atmosphere": "editorial",
+    "chef": "soft",
+    "visit": "rise"
+   },
+   "media": {
+    "hero": "slowZoom",
+    "origin": "parallax",
+    "atmosphere": "slowZoom",
+    "chef": "still"
+   }
+  },
+  "i18n": {
+   "es": {
+    "hero": {
+     "kicker": "DEMO · biblioteca de imágenes",
+     "line1": "Hamburguesería DEMO",
+     "line2": "A la plancha, con todo.",
+     "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+     "cta": "Ver la carta",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "DESLIZA"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "A la plancha, con todo.",
+     "body1": "Plantilla de demostración: la estructura, los textos y las fotos son de ejemplo.",
+     "body2": "Cambia nombre, carta y precios en el Studio antes de publicar."
+    },
+    "orbital": {
+     "index": "02 / Carta",
+     "kicker": "Arrastra · rueda · desliza · flechas",
+     "title": "La carta",
+     "explore": "Descubrir plato"
+    },
+    "origin": {
+     "index": "03 / Producto",
+     "title": "Producto de ejemplo",
+     "body": "Contenido DEMO.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Sala",
+     "title": "La sala",
+     "caption": "DEMO",
+     "body": "Contenido DEMO.",
+     "cta": "Reserva tu mesa →"
+    },
+    "chef": {
+     "index": "05 / Cocina",
+     "title": "La cocina",
+     "quote": "«Texto de ejemplo.»",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Ven a vernos.",
+     "cta": "Reservar mesa",
+     "addressLabel": "Dirección",
+     "serviceLabel": "Servicio",
+     "contactLabel": "Contacto"
+    },
+    "ui": {
+     "reserve": "Reservar",
+     "story": "La historia",
+     "elaboration": "Elaboración",
+     "ingredients": "Ingredientes",
+     "origin": "Origen",
+     "technique": "Técnica",
+     "pairing": "Maridaje",
+     "chefNote": "Nota del chef",
+     "allergens": "Alérgenos",
+     "close": "Cerrar ficha",
+     "language": "Idioma"
+    },
+    "dishes": {
+     "clasica": {
+      "name": "Hamburguesa clásica",
+      "meta": "DEMO",
+      "short": "Hamburguesa clásica."
+     },
+     "doble-cheese": {
+      "name": "Doble cheeseburger",
+      "meta": "DEMO",
+      "short": "Doble cheeseburger."
+     },
+     "pollo-crispy": {
+      "name": "Hamburguesa de pollo crujiente",
+      "meta": "DEMO",
+      "short": "Hamburguesa de pollo crujiente."
+     },
+     "vegetal": {
+      "name": "Hamburguesa vegetal",
+      "meta": "DEMO",
+      "short": "Hamburguesa vegetal."
+     },
+     "bbq-bacon": {
+      "name": "Hamburguesa BBQ y bacon",
+      "meta": "DEMO",
+      "short": "Hamburguesa BBQ y bacon."
+     }
+    }
+   },
+   "en": {
+    "hero": {
+     "kicker": "DEMO · image library",
+     "line1": "Burger joint DEMO",
+     "line2": "Off the grill, with everything.",
+     "body": "DEMO photos generated to show the engines. Replace them with the restaurant's own from the Studio.",
+     "cta": "See the menu",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "SCROLL"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "Off the grill, with everything.",
+     "body1": "Demonstration template: structure, copy and photos are examples.",
+     "body2": "Change name, menu and prices in the Studio before publishing."
+    },
+    "orbital": {
+     "index": "02 / Menu",
+     "kicker": "Drag · wheel · swipe · arrows",
+     "title": "The menu",
+     "explore": "Discover dish"
+    },
+    "origin": {
+     "index": "03 / Produce",
+     "title": "Example produce",
+     "body": "DEMO content.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Room",
+     "title": "The room",
+     "caption": "DEMO",
+     "body": "DEMO content.",
+     "cta": "Book a table →"
+    },
+    "chef": {
+     "index": "05 / Kitchen",
+     "title": "The kitchen",
+     "quote": "“Example text.”",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Come and see us.",
+     "cta": "Book a table",
+     "addressLabel": "Address",
+     "serviceLabel": "Service",
+     "contactLabel": "Contact"
+    },
+    "ui": {
+     "reserve": "Reserve",
+     "story": "The story",
+     "elaboration": "Preparation",
+     "ingredients": "Ingredients",
+     "origin": "Origin",
+     "technique": "Technique",
+     "pairing": "Pairing",
+     "chefNote": "Chef's note",
+     "allergens": "Allergens",
+     "close": "Close dish",
+     "language": "Language"
+    },
+    "dishes": {
+     "clasica": {
+      "name": "Classic burger",
+      "meta": "DEMO",
+      "short": "Classic burger."
+     },
+     "doble-cheese": {
+      "name": "Double cheeseburger",
+      "meta": "DEMO",
+      "short": "Double cheeseburger."
+     },
+     "pollo-crispy": {
+      "name": "Crispy chicken burger",
+      "meta": "DEMO",
+      "short": "Crispy chicken burger."
+     },
+     "vegetal": {
+      "name": "Veggie burger",
+      "meta": "DEMO",
+      "short": "Veggie burger."
+     },
+     "bbq-bacon": {
+      "name": "BBQ bacon burger",
+      "meta": "DEMO",
+      "short": "BBQ bacon burger."
+     }
+    }
+   }
+  },
+  "dishes": [
+   {
+    "id": "clasica",
+    "name": "Hamburguesa clásica",
+    "meta": "DEMO",
+    "short": "Hamburguesa clásica.",
+    "price": "13 €",
+    "image": "assets/biblioteca/hamburgueseria/clasica.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "doble-cheese",
+    "name": "Doble cheeseburger",
+    "meta": "DEMO",
+    "short": "Doble cheeseburger.",
+    "price": "13 €",
+    "image": "assets/biblioteca/hamburgueseria/doble-cheese.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "pollo-crispy",
+    "name": "Hamburguesa de pollo crujiente",
+    "meta": "DEMO",
+    "short": "Hamburguesa de pollo crujiente.",
+    "price": "13 €",
+    "image": "assets/biblioteca/hamburgueseria/pollo-crispy.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "vegetal",
+    "name": "Hamburguesa vegetal",
+    "meta": "DEMO",
+    "short": "Hamburguesa vegetal.",
+    "price": "13 €",
+    "image": "assets/biblioteca/hamburgueseria/vegetal.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "bbq-bacon",
+    "name": "Hamburguesa BBQ y bacon",
+    "meta": "DEMO",
+    "short": "Hamburguesa BBQ y bacon.",
+    "price": "13 €",
+    "image": "assets/biblioteca/hamburgueseria/bbq-bacon.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   }
+  ],
+  "modules": {
+   "turntable": {
+    "enabled": true,
+    "eyebrow": "Burgers · DEMO",
+    "title": "Una vuelta por la plancha",
+    "fromMenu": 5,
+    "table": {
+     "tilt": 0.36,
+     "depth": 0.38,
+     "blur": 1.6,
+     "auto": 0,
+     "rim": "#c9a26b",
+     "surface": "#1c1714",
+     "crop": "none"
+    },
+    "items": []
+   }
+  }
+ }
+}

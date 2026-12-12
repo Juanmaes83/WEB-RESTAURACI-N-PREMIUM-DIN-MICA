@@ -1,0 +1,1761 @@
+{
+ "generado": "scripts/build-demo-presets.py",
+ "modelo": "Nano Banana 2 (nano_banana_flash), Higgsfield",
+ "demo": true,
+ "familias": {
+  "rayos-x": [
+   {
+    "id": "hamburguesa-fuera",
+    "es": "Hamburguesa",
+    "en": "Burger",
+    "file": "assets/biblioteca/rayos-x/hamburguesa-fuera.webp",
+    "sha256": "e02ba339316b2559c2e8462c795cc0fdf1d1e3d540a68c2123de0d310c006007",
+    "job": "d35dab83-0522-46dc-b40d-61dd3f6b98ea",
+    "motor": "xray"
+   },
+   {
+    "id": "hamburguesa-dentro",
+    "es": "Hamburguesa (por dentro)",
+    "en": "Burger (inside)",
+    "file": "assets/biblioteca/rayos-x/hamburguesa-dentro.webp",
+    "sha256": "ff91e46113cb51bc9f8c580996c7838149207f46d8b5e9f8f5925384e958bc37",
+    "job": "8abfde33-995a-4bb9-9851-61316adfdc08",
+    "motor": "xray"
+   },
+   {
+    "id": "croqueta-fuera",
+    "es": "Croqueta de jamón",
+    "en": "Ham croquette",
+    "file": "assets/biblioteca/rayos-x/croqueta-fuera.webp",
+    "sha256": "724218693a37896cb595c4fdf2a7c4e556032d221a399f25201598c337dca2c8",
+    "job": "fcfd6296-c4c9-489d-ba4b-a82e177121ab",
+    "motor": "xray"
+   },
+   {
+    "id": "croqueta-dentro",
+    "es": "Croqueta de jamón (por dentro)",
+    "en": "Ham croquette (inside)",
+    "file": "assets/biblioteca/rayos-x/croqueta-dentro.webp",
+    "sha256": "9bde739d0fe783d49b834b01c90750c2b675bf3259f6f2f361c07dad9d02e464",
+    "job": "eace222f-ca0b-47b7-8986-574437ec1dc2",
+    "motor": "xray"
+   },
+   {
+    "id": "coulant-fuera",
+    "es": "Coulant de chocolate",
+    "en": "Chocolate lava cake",
+    "file": "assets/biblioteca/rayos-x/coulant-fuera.webp",
+    "sha256": "9c0a2af6407cc4db5f0cf52e1e52c114e145683be750790cb1ee6d7db9f46d04",
+    "job": "d550e1e0-5a5a-4308-9993-d6b2961dee47",
+    "motor": "xray"
+   },
+   {
+    "id": "coulant-dentro",
+    "es": "Coulant de chocolate (por dentro)",
+    "en": "Chocolate lava cake (inside)",
+    "file": "assets/biblioteca/rayos-x/coulant-dentro.webp",
+    "sha256": "e0667465089b549987856769f87eb25f75b3fa0565b685f879f6c293263734f1",
+    "job": "900a22ea-675a-47f1-961f-19bb034136d6",
+    "motor": "xray"
+   },
+   {
+    "id": "bao-fuera",
+    "es": "Bao de panceta",
+    "en": "Pork belly bao",
+    "file": "assets/biblioteca/rayos-x/bao-fuera.webp",
+    "sha256": "a04fa7ec463e52a56ff81e83b6cd0b0f4de796f37784f239b1a1dbf1b8694e0e",
+    "job": "c667c691-a28d-48c5-bd69-4eea24413fa3",
+    "motor": "xray"
+   },
+   {
+    "id": "bao-dentro",
+    "es": "Bao de panceta (por dentro)",
+    "en": "Pork belly bao (inside)",
+    "file": "assets/biblioteca/rayos-x/bao-dentro.webp",
+    "sha256": "dd46bc00dd05b97d83d1ada8750f7c20ba79d2d3c4b37ba794b8ae7af2a38129",
+    "job": "f8d8c917-8fef-4461-a340-f26208ad067a",
+    "motor": "xray"
+   }
+  ],
+  "picante": [
+   {
+    "id": "ensalada-verde",
+    "es": "Ensalada verde",
+    "en": "Green salad",
+    "file": "assets/biblioteca/picante/ensalada-verde.webp",
+    "sha256": "6803c89dbf7687af9f735949e34aec415535a9b5bda541a1917e8ff31eed1587",
+    "job": "6eee52a3-b88f-45fd-8be4-5397d23d59a0",
+    "motor": "meter"
+   },
+   {
+    "id": "patatas-bravas",
+    "es": "Patatas bravas",
+    "en": "Patatas bravas",
+    "file": "assets/biblioteca/picante/patatas-bravas.webp",
+    "sha256": "0996258500fe4b1cc131514a0a9aa8c646a3f48169b311abb47f38a12308b1b8",
+    "job": "96e6471d-fc16-47f4-9628-885f818e3b21",
+    "motor": "meter"
+   },
+   {
+    "id": "alitas-bufalo",
+    "es": "Alitas búfalo",
+    "en": "Buffalo wings",
+    "file": "assets/biblioteca/picante/alitas-bufalo.webp",
+    "sha256": "e456fd59bb5ece72a09f3f1d6011e8c999d9faa4756a0535d288f4e272da8d81",
+    "job": "6c060617-87e4-4c28-a0e1-b344ca527c72",
+    "motor": "meter"
+   },
+   {
+    "id": "tacos-pastor",
+    "es": "Tacos al pastor",
+    "en": "Tacos al pastor",
+    "file": "assets/biblioteca/picante/tacos-pastor.webp",
+    "sha256": "f5e9792a40eeeef08d12a0b5c55d612b7e899955a3df6bab293bd899e7f98d14",
+    "job": "e4c0369b-f294-4def-a883-4dc358cc964f",
+    "motor": "meter"
+   },
+   {
+    "id": "curry-rojo",
+    "es": "Curry rojo tailandés",
+    "en": "Thai red curry",
+    "file": "assets/biblioteca/picante/curry-rojo.webp",
+    "sha256": "7910a7cca19b5e8587126df1f07ac081bb61cac072863850e7b1cae4cacbf7f4",
+    "job": "7e054fdf-263d-41ac-aeba-aa46131a4fec",
+    "motor": "meter"
+   },
+   {
+    "id": "habanero",
+    "es": "Salsa de habanero",
+    "en": "Habanero salsa",
+    "file": "assets/biblioteca/picante/habanero.webp",
+    "sha256": "042e11020575e77542887432b223b03db8b039f1de4b6c7bb07dd6d1227a72ac",
+    "job": "50333a6f-6c6f-404f-a866-0f76d743d237",
+    "motor": "meter"
+   }
+  ],
+  "sushi": [
+   {
+    "id": "nigiri-salmon",
+    "es": "Nigiri de salmón",
+    "en": "Salmon nigiri",
+    "file": "assets/biblioteca/sushi/nigiri-salmon.webp",
+    "sha256": "9af3a6235a7382d04d1b3e56a3173e015cf3db96e43b629cbb8cf7b756668e63",
+    "job": "14431bc0-31dd-438f-9a9d-c965b6e8da1c",
+    "motor": "conveyor"
+   },
+   {
+    "id": "nigiri-atun",
+    "es": "Nigiri de atún",
+    "en": "Tuna nigiri",
+    "file": "assets/biblioteca/sushi/nigiri-atun.webp",
+    "sha256": "41b375d14fc759a27b727897593b864be8abbb77a33768d07c0e6b739e2736de",
+    "job": "8498b9dd-0298-4310-81b9-aee47cf7e107",
+    "motor": "conveyor"
+   },
+   {
+    "id": "uramaki-california",
+    "es": "Uramaki California",
+    "en": "California uramaki",
+    "file": "assets/biblioteca/sushi/uramaki-california.webp",
+    "sha256": "84e1214e8d74c9d3de7e203695f847896d68bd875a1fb9a6aa7a332f1b9ddbd1",
+    "job": "53229cce-8dc6-405a-ac28-b95993945d2c",
+    "motor": "conveyor"
+   },
+   {
+    "id": "maki-pepino",
+    "es": "Maki de pepino",
+    "en": "Cucumber maki",
+    "file": "assets/biblioteca/sushi/maki-pepino.webp",
+    "sha256": "97fa89b7e70fa4b988f87ddba8d12cd81f5ebb9412d6859663aa5789658c48c5",
+    "job": "87905a92-c860-4b11-b97f-0a2e87d27f61",
+    "motor": "conveyor"
+   },
+   {
+    "id": "sashimi",
+    "es": "Sashimi variado",
+    "en": "Assorted sashimi",
+    "file": "assets/biblioteca/sushi/sashimi.webp",
+    "sha256": "a454cec36c6f0a90aa0c94bdd98da98c95b8a8f1d31a86befbec33cb5f294eae",
+    "job": "e62c3147-1ef1-45fc-95eb-c9d3b348c1de",
+    "motor": "conveyor"
+   },
+   {
+    "id": "gunkan-ikura",
+    "es": "Gunkan de ikura",
+    "en": "Ikura gunkan",
+    "file": "assets/biblioteca/sushi/gunkan-ikura.webp",
+    "sha256": "56fa704075e9d77c5d1b7ea97a9eed28680216af66f8bbc1abf88b9d4ccfc460",
+    "job": "43d1f05e-4f40-46ff-babc-43c38a83131c",
+    "motor": "conveyor"
+   }
+  ],
+  "pasteleria-piezas": [
+   {
+    "id": "trufa-cacao",
+    "es": "Trufa de cacao",
+    "en": "Cocoa truffle",
+    "file": "assets/biblioteca/pasteleria-piezas/trufa-cacao.webp",
+    "sha256": "03a80008bff998033b97f05554095813b77be8377c116aa1b3b4b3411fa3b4b1",
+    "job": "0108aba3-c314-4ba5-9359-64caa20db70f",
+    "motor": "composer-box"
+   },
+   {
+    "id": "praline-avellana",
+    "es": "Praliné de avellana",
+    "en": "Hazelnut praline",
+    "file": "assets/biblioteca/pasteleria-piezas/praline-avellana.webp",
+    "sha256": "c191faf023564a6e60405a609eb56c83cd82a64a209510716a9ce9dc765bea43",
+    "job": "ddbd01d9-5d59-4a1c-b962-402c40264c63",
+    "motor": "composer-box"
+   },
+   {
+    "id": "macaron-frambuesa",
+    "es": "Macaron de frambuesa",
+    "en": "Raspberry macaron",
+    "file": "assets/biblioteca/pasteleria-piezas/macaron-frambuesa.webp",
+    "sha256": "adcdd02762dbebe029ab0faf6a6662534bbd510af218615480906d8d44eb3597",
+    "job": "1f536d4b-8778-4ea6-96a9-6917fbe78861",
+    "motor": "composer-box"
+   },
+   {
+    "id": "macaron-pistacho",
+    "es": "Macaron de pistacho",
+    "en": "Pistachio macaron",
+    "file": "assets/biblioteca/pasteleria-piezas/macaron-pistacho.webp",
+    "sha256": "83c73184c44da788dc7895f8f27cd9b8a1e0059664b56e2c3b42e439fab4224a",
+    "job": "65591f1a-9ceb-4102-8cbb-71790415ab52",
+    "motor": "composer-box"
+   },
+   {
+    "id": "tartaleta-limon",
+    "es": "Tartaleta de limón",
+    "en": "Lemon tartlet",
+    "file": "assets/biblioteca/pasteleria-piezas/tartaleta-limon.webp",
+    "sha256": "f18b81bbb50bc17b7f8abd8295428dc885088b265d6076b9907654f5b2c3cca1",
+    "job": "5cc25f4a-4b0b-4671-ba85-0cdad4109adc",
+    "motor": "composer-box"
+   },
+   {
+    "id": "tartaleta-frutos-rojos",
+    "es": "Tartaleta de frutos rojos",
+    "en": "Berry tartlet",
+    "file": "assets/biblioteca/pasteleria-piezas/tartaleta-frutos-rojos.webp",
+    "sha256": "83c6242f70e8f551991a66a17995c0385af4289e9265b8a33d8d3c1773f6712e",
+    "job": "95d54e00-cbce-478b-9a82-9b44e87bb274",
+    "motor": "composer-box"
+   },
+   {
+    "id": "bombon-cafe",
+    "es": "Bombón de café",
+    "en": "Coffee bonbon",
+    "file": "assets/biblioteca/pasteleria-piezas/bombon-cafe.webp",
+    "sha256": "2b48cd4d158ff3a2292e7965af985c36f1cdfda7e61fdbe1aba948365d6b55f1",
+    "job": "ba49fe44-d98f-471d-acff-b457d5017f06",
+    "motor": "composer-box"
+   },
+   {
+    "id": "bombon-maracuya",
+    "es": "Bombón de maracuyá",
+    "en": "Passion fruit bonbon",
+    "file": "assets/biblioteca/pasteleria-piezas/bombon-maracuya.webp",
+    "sha256": "a1406674266618e5f593eeab755c690ca0ed3e84af3e53f0924d462c914e3b6d",
+    "job": "761af9ae-6bda-4c5f-93cc-a4a84bcd3de7",
+    "motor": "composer-box"
+   }
+  ],
+  "chocolateria": [
+   {
+    "id": "chocolate-negro-entera",
+    "es": "Chocolate negro 70 %",
+    "en": "70% dark chocolate",
+    "file": "assets/biblioteca/chocolateria/chocolate-negro-entera.webp",
+    "sha256": "6f561975927d2977c08e7ae8d16e2d521d436f58e4bcc3a9f4c292de102c1a4a",
+    "job": "7fad92d2-cfbe-455d-ac52-94f037a55fa0",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-negro-partida",
+    "es": "Chocolate negro 70 % (partida)",
+    "en": "70% dark chocolate (broken)",
+    "file": "assets/biblioteca/chocolateria/chocolate-negro-partida.webp",
+    "sha256": "9dae4ed6e5684532dc7f616bd8422a40463a8d0ea0fcff27b6d9d46b0fe45600",
+    "job": "68d4d8a8-385e-45a3-bebd-e457e334eb41",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-leche-avellana-entera",
+    "es": "Chocolate con leche y avellanas",
+    "en": "Milk chocolate with hazelnuts",
+    "file": "assets/biblioteca/chocolateria/chocolate-leche-avellana-entera.webp",
+    "sha256": "f75a18e0db4d7d049561719060192c6873783e62827885728d31bbc7be04cd93",
+    "job": "bc9d561b-2312-44b7-a595-c2678fb376a2",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-leche-avellana-partida",
+    "es": "Chocolate con leche y avellanas (partida)",
+    "en": "Milk chocolate with hazelnuts (broken)",
+    "file": "assets/biblioteca/chocolateria/chocolate-leche-avellana-partida.webp",
+    "sha256": "66a2d716f97f0e851e39c9a9d6ebb489be4fde266925fc642eb1d5e9aa8b53bf",
+    "job": "74246d34-2fd7-4d8b-909e-9f10545bdbf2",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-blanco-frambuesa-entera",
+    "es": "Chocolate blanco y frambuesa",
+    "en": "White chocolate and raspberry",
+    "file": "assets/biblioteca/chocolateria/chocolate-blanco-frambuesa-entera.webp",
+    "sha256": "0b1c0da8295ef53bcaf2a2bb68c8910b33c86a3a371a300b40e7d7207aa9576b",
+    "job": "5ad21c82-7feb-45ad-9b9d-cc306d14adc4",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-blanco-frambuesa-partida",
+    "es": "Chocolate blanco y frambuesa (partida)",
+    "en": "White chocolate and raspberry (broken)",
+    "file": "assets/biblioteca/chocolateria/chocolate-blanco-frambuesa-partida.webp",
+    "sha256": "eb76b5e73e94c150f8fd31e6284025fd73add9441fc79121dd3dc887b7c066b6",
+    "job": "c8565c92-e1f6-4c2f-92b2-8d5e36535fda",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-naranja-entera",
+    "es": "Chocolate negro con naranja",
+    "en": "Dark chocolate with orange",
+    "file": "assets/biblioteca/chocolateria/chocolate-naranja-entera.webp",
+    "sha256": "44fb982c8e84a57fda8edbce2b0a5c842db3453fda4f4e4f91393ee40d223465",
+    "job": "82575410-ecd9-463c-8519-e404b35b0898",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-naranja-partida",
+    "es": "Chocolate negro con naranja (partida)",
+    "en": "Dark chocolate with orange (broken)",
+    "file": "assets/biblioteca/chocolateria/chocolate-naranja-partida.webp",
+    "sha256": "7f727f23aef89a72b79c2a16f82ce3062c2eced053f7e31cc6d8b76baecc5a88",
+    "job": "7d61ab11-f053-49a2-be28-059c468ca00d",
+    "motor": "split"
+   },
+   {
+    "id": "turron-alicante-entera",
+    "es": "Turrón de Alicante",
+    "en": "Alicante nougat",
+    "file": "assets/biblioteca/chocolateria/turron-alicante-entera.webp",
+    "sha256": "e4eb1bb0c9010116b09ce950cf61ae18e7850cf71e031dc307b62edf0437a71b",
+    "job": "e1154062-1930-4282-837b-057b24d3403f",
+    "motor": "split"
+   },
+   {
+    "id": "turron-alicante-partida",
+    "es": "Turrón de Alicante (partida)",
+    "en": "Alicante nougat (broken)",
+    "file": "assets/biblioteca/chocolateria/turron-alicante-partida.webp",
+    "sha256": "12f133cc36136c9a70794785062336da6e3ecb028a0fd4970fd85563c9742ee8",
+    "job": "81f6ed5d-1cad-42d5-9fab-ccbbae7801d0",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-sal-entera",
+    "es": "Chocolate negro con sal",
+    "en": "Dark chocolate with sea salt",
+    "file": "assets/biblioteca/chocolateria/chocolate-sal-entera.webp",
+    "sha256": "4d3726c2310bcaa25cf10cea16abebf5a0c4ce1fd7ac9f7d2276c87011477756",
+    "job": "4cdddcd2-8572-44dd-b322-bd3f1cb74868",
+    "motor": "split"
+   },
+   {
+    "id": "chocolate-sal-partida",
+    "es": "Chocolate negro con sal (partida)",
+    "en": "Dark chocolate with sea salt (broken)",
+    "file": "assets/biblioteca/chocolateria/chocolate-sal-partida.webp",
+    "sha256": "08ae721c85e42c154989e631d45dd1274c30bf779609e77e8baa23e1fded3f16",
+    "job": "c2e61f5e-b382-4384-976e-a5f4a0722b0f",
+    "motor": "split"
+   }
+  ],
+  "asiatico-compartir": [
+   {
+    "id": "har-gow",
+    "es": "Har gow",
+    "en": "Har gow",
+    "file": "assets/biblioteca/asiatico-compartir/har-gow.webp",
+    "sha256": "74401eaa5bf16c480da2d755f8690e3bb3599ec787245c9cac6f6280bbd60b21",
+    "job": "a635d6b3-d4aa-4026-b554-8b8adbeee947",
+    "motor": "turntable"
+   },
+   {
+    "id": "gyozas",
+    "es": "Gyozas",
+    "en": "Gyozas",
+    "file": "assets/biblioteca/asiatico-compartir/gyozas.webp",
+    "sha256": "3bc53c59545f779db46cbf30a56f45a14c2480e5a54c899e6224210cc3492051",
+    "job": "f3be1e02-c669-4da1-aa01-9d728e74a7e4",
+    "motor": "turntable"
+   },
+   {
+    "id": "edamame",
+    "es": "Edamame",
+    "en": "Edamame",
+    "file": "assets/biblioteca/asiatico-compartir/edamame.webp",
+    "sha256": "a328a69e0279775a6138ee86d9119fd2fbee7c9a78a1c48952072b28f115c2bc",
+    "job": "152f5382-42c5-4fa9-9957-649cd6fe24aa",
+    "motor": "turntable"
+   },
+   {
+    "id": "pato-laqueado",
+    "es": "Pato laqueado",
+    "en": "Peking duck",
+    "file": "assets/biblioteca/asiatico-compartir/pato-laqueado.webp",
+    "sha256": "81be20990bedb22ec2c62e93913db3752fec36f53420c6c64f5d6416cc149d4e",
+    "job": "c8222cb8-af15-494d-a8ce-c9f2d5d3160e",
+    "motor": "turntable"
+   },
+   {
+    "id": "rollitos-primavera",
+    "es": "Rollitos de primavera",
+    "en": "Spring rolls",
+    "file": "assets/biblioteca/asiatico-compartir/rollitos-primavera.webp",
+    "sha256": "95ac72b8cf2359a40a222543c136df3bac43ac0c98003827045ddddeaf21b972",
+    "job": "e73f2e55-cefa-4fc4-a29e-2af99665a6f2",
+    "motor": "turntable"
+   },
+   {
+    "id": "pollo-kung-pao",
+    "es": "Pollo kung pao",
+    "en": "Kung pao chicken",
+    "file": "assets/biblioteca/asiatico-compartir/pollo-kung-pao.webp",
+    "sha256": "75ce6cea55a130184e4c50387f514d00bef65b7bc1858af92e8d9b11806224fd",
+    "job": "ea7f16b4-6a07-4893-a2c1-ca47e6cd8854",
+    "motor": "turntable"
+   },
+   {
+    "id": "arroz-frito",
+    "es": "Arroz frito",
+    "en": "Fried rice",
+    "file": "assets/biblioteca/asiatico-compartir/arroz-frito.webp",
+    "sha256": "d7663915bef762d05ff2d77ce7a8ed793dfa5599baaa20ef3133b06fa363e417",
+    "job": "3c655152-24a0-433c-8cb9-03a04a002161",
+    "motor": "turntable"
+   },
+   {
+    "id": "siu-mai",
+    "es": "Siu mai",
+    "en": "Siu mai",
+    "file": "assets/biblioteca/asiatico-compartir/siu-mai.webp",
+    "sha256": "7a34cd2d69433762bea966cb0408b6508cfe2f8aa9921ec284d435edd28dbb05",
+    "job": "2296a6d6-6ba5-4409-88b2-dd3346483b4c",
+    "motor": "turntable"
+   }
+  ],
+  "bodega": [
+   {
+    "id": "pared-bodega",
+    "es": "Pared de bodega",
+    "en": "Wine cellar wall",
+    "file": "assets/biblioteca/bodega/pared-bodega.webp",
+    "sha256": "560eb6394d09e32ce3ac4c8e123c19d4ea025c705935630b9b7f00278fd61814",
+    "job": "13eb2bcf-3c2d-4424-a643-9a85935bcd69",
+    "motor": "cellar"
+   },
+   {
+    "id": "botella-tinto",
+    "es": "Vino tinto",
+    "en": "Red wine",
+    "file": "assets/biblioteca/bodega/botella-tinto.webp",
+    "sha256": "b16102bded5c1a80bdb1df496e3b346c2a37ae9cabd5e6ae76d17ef490ee8302",
+    "job": "a37b2efb-89fb-445a-8bd7-9e682ac77353",
+    "motor": "cellar"
+   },
+   {
+    "id": "botella-blanco",
+    "es": "Vino blanco",
+    "en": "White wine",
+    "file": "assets/biblioteca/bodega/botella-blanco.webp",
+    "sha256": "5912e9a68470039cc6463f0c98a9c53f3e6805af8482e04b51afc33fc5356fa0",
+    "job": "25ef2c5a-a981-4944-b597-a59337b55c5d",
+    "motor": "cellar"
+   },
+   {
+    "id": "botella-rosado",
+    "es": "Vino rosado",
+    "en": "Rosé wine",
+    "file": "assets/biblioteca/bodega/botella-rosado.webp",
+    "sha256": "62b08ee5bc9102c66383ab455a88898dfe24b669d644cd224abeb2d3c6dfbcc8",
+    "job": "fb7315e0-6149-4adb-b267-3f8d8d0b6681",
+    "motor": "cellar"
+   },
+   {
+    "id": "botella-cava",
+    "es": "Cava",
+    "en": "Cava",
+    "file": "assets/biblioteca/bodega/botella-cava.webp",
+    "sha256": "9a8e2eeac54913b0e0cf40e5d4bb03d6d5aa27af15e1286a92c381b49b805e7c",
+    "job": "e17dc426-0097-4b1a-a2b1-c08457495248",
+    "motor": "cellar"
+   },
+   {
+    "id": "botella-champagne",
+    "es": "Champagne",
+    "en": "Champagne",
+    "file": "assets/biblioteca/bodega/botella-champagne.webp",
+    "sha256": "5238259af40d21d10b8bbecda50909d1ea58cf9add0abea58e1598cc471c2ac4",
+    "job": "bdf6425b-8a44-4867-9bbe-87a06fdff59d",
+    "motor": "cellar"
+   },
+   {
+    "id": "botella-jerez",
+    "es": "Jerez (generoso)",
+    "en": "Sherry",
+    "file": "assets/biblioteca/bodega/botella-jerez.webp",
+    "sha256": "89737c17f9c59420f3da314b2ebbfd0cf4c9f0c7b0190dd4b41b39bc9ccb88ae",
+    "job": "0617e221-b3eb-42de-bbe6-7b520114fedd",
+    "motor": "cellar"
+   },
+   {
+    "id": "botella-vermut",
+    "es": "Vermut",
+    "en": "Vermouth",
+    "file": "assets/biblioteca/bodega/botella-vermut.webp",
+    "sha256": "ed896ac10027b5baa8ea80d445699a4cf73076b8c86cf76777d74185f1609b57",
+    "job": "10b49628-fb8b-4235-b358-bafb956ed8ca",
+    "motor": "cellar"
+   }
+  ],
+  "asiatico": [
+   {
+    "id": "ramen-tonkotsu",
+    "es": "Ramen tonkotsu",
+    "en": "Tonkotsu ramen",
+    "file": "assets/biblioteca/asiatico/ramen-tonkotsu.webp",
+    "sha256": "69bb855e22fd9a6aa8927cac09c6d623ce6915b5c44ac3cbbc6a637e741a3cba",
+    "job": "5b2391d8-fdee-4283-9699-3ca14a59874c",
+    "motor": null
+   },
+   {
+    "id": "poke-salmon",
+    "es": "Poke de salmón",
+    "en": "Salmon poke",
+    "file": "assets/biblioteca/asiatico/poke-salmon.webp",
+    "sha256": "aad25a32c1f56229252d072b929520891ec08bddc8bc1a002b7cd93b82605029",
+    "job": "40b6b3e8-170d-4f91-b951-e5c3fe56d48c",
+    "motor": null
+   },
+   {
+    "id": "mochi",
+    "es": "Mochis",
+    "en": "Mochi",
+    "file": "assets/biblioteca/asiatico/mochi.webp",
+    "sha256": "af25363ebba6dbfefa5952ad4934296302a9a73a42be2c763bccbccd4755f5d6",
+    "job": "ae1b51b3-8cd0-4958-8d51-a4d36e08d372",
+    "motor": null
+   },
+   {
+    "id": "tempura-langostinos",
+    "es": "Tempura de langostinos",
+    "en": "Prawn tempura",
+    "file": "assets/biblioteca/asiatico/tempura-langostinos.webp",
+    "sha256": "0c13298be2ef84f7a49e5a8d19c2a6c05d4203ac3ed3e0b42d86a313ac93f957",
+    "job": "63cb226b-0282-47d9-96ed-99ee754bf2da",
+    "motor": null
+   }
+  ],
+  "heladeria": [
+   {
+    "id": "cubeta-vainilla",
+    "es": "Helado de vainilla",
+    "en": "Vanilla gelato",
+    "file": "assets/biblioteca/heladeria/cubeta-vainilla.webp",
+    "sha256": "98c09bb3440b4719c9e737b172744f69820b8732ff3855f12b33426b3379a960",
+    "job": "82f6a03a-6f2c-47bf-80c9-68d0dc482634",
+    "motor": "surface-swap"
+   },
+   {
+    "id": "cubeta-chocolate",
+    "es": "Helado de chocolate",
+    "en": "Chocolate gelato",
+    "file": "assets/biblioteca/heladeria/cubeta-chocolate.webp",
+    "sha256": "76eec190a5f2d1790b82fc467017bbe96cb98c18a80bfd8b9eff3d3b7b4cefff",
+    "job": "7f6973d6-7640-4e93-b14b-62750a716ad8",
+    "motor": "surface-swap"
+   },
+   {
+    "id": "cubeta-fresa",
+    "es": "Helado de fresa",
+    "en": "Strawberry gelato",
+    "file": "assets/biblioteca/heladeria/cubeta-fresa.webp",
+    "sha256": "3d417ff1b6d02defaa8a5aa4c86365c4a066b546f031b185dc007bd71037050d",
+    "job": "7b3a83cd-1508-432b-8fbb-3ecf5c51d0f9",
+    "motor": "surface-swap"
+   },
+   {
+    "id": "cubeta-pistacho",
+    "es": "Helado de pistacho",
+    "en": "Pistachio gelato",
+    "file": "assets/biblioteca/heladeria/cubeta-pistacho.webp",
+    "sha256": "6372c820e5e5134c62488b0af1f21a0ac6ce3cc387485b66a09a900acef27e2e",
+    "job": "461440df-d531-4c2e-b8a3-847a698f4d74",
+    "motor": "surface-swap"
+   },
+   {
+    "id": "cubeta-stracciatella",
+    "es": "Stracciatella",
+    "en": "Stracciatella",
+    "file": "assets/biblioteca/heladeria/cubeta-stracciatella.webp",
+    "sha256": "4c759943fe647c9e653aff8ce8028fa2329b635bd0d55f78618a5f9429605862",
+    "job": "44a14fd9-ac08-4898-88d7-f3f50371ad14",
+    "motor": "surface-swap"
+   },
+   {
+    "id": "cubeta-mango",
+    "es": "Sorbete de mango",
+    "en": "Mango sorbet",
+    "file": "assets/biblioteca/heladeria/cubeta-mango.webp",
+    "sha256": "c0dba83527c557293d4c5ea4a14690fab056493aa29e244f6d1a8d2ec4996bb5",
+    "job": "b16288c1-e541-4e0a-a4d3-2f0c67d2564e",
+    "motor": "surface-swap"
+   },
+   {
+    "id": "cucurucho-vainilla",
+    "es": "Cucurucho de vainilla",
+    "en": "Vanilla cone",
+    "file": "assets/biblioteca/heladeria/cucurucho-vainilla.webp",
+    "sha256": "e954a358e9ad864a009f4599cd6d6502f684268c3384c6dd4219aeb831f912b6",
+    "job": "ddeb3896-38d9-4ef9-a9ba-4ecaa02c6abf",
+    "motor": null
+   },
+   {
+    "id": "cucurucho-chocolate",
+    "es": "Cucurucho de chocolate",
+    "en": "Chocolate cone",
+    "file": "assets/biblioteca/heladeria/cucurucho-chocolate.webp",
+    "sha256": "e71d8e8bac62d77fc6227b0df84d529f9f35082172010d70c2c8b83746cb588b",
+    "job": "85661310-a766-4bdb-afed-80a2ab712fb2",
+    "motor": null
+   },
+   {
+    "id": "cucurucho-fresa-pistacho",
+    "es": "Cucurucho de fresa y pistacho",
+    "en": "Strawberry and pistachio cone",
+    "file": "assets/biblioteca/heladeria/cucurucho-fresa-pistacho.webp",
+    "sha256": "24180f1d79b82c6915610c655a4027028af7f431b187d16ea907ae2fe15cebce",
+    "job": "79fa388a-acd6-4580-affa-b8ad12b3e776",
+    "motor": null
+   },
+   {
+    "id": "cucurucho-mango",
+    "es": "Cucurucho de mango",
+    "en": "Mango cone",
+    "file": "assets/biblioteca/heladeria/cucurucho-mango.webp",
+    "sha256": "89b187d9eac232a4ff7501da2694e72c314c72992b24f47a3415bedbc9145b4c",
+    "job": "9ec16d7f-6492-406b-ba8d-2147c15e79a2",
+    "motor": null
+   }
+  ],
+  "pasteleria": [
+   {
+    "id": "tarta-sacher",
+    "es": "Tarta Sacher",
+    "en": "Sacher torte",
+    "file": "assets/biblioteca/pasteleria/tarta-sacher.webp",
+    "sha256": "4d61a09e7e2442a931f46cb1bc62e5faa135e120c573a96cc90bc3618fa6561c",
+    "job": "9deef357-3eb8-4675-8540-f6d374260cbf",
+    "motor": null
+   },
+   {
+    "id": "tarta-fresas",
+    "es": "Tarta de fresas",
+    "en": "Strawberry cake",
+    "file": "assets/biblioteca/pasteleria/tarta-fresas.webp",
+    "sha256": "8dd51389a4aa756cc63a473e15da99dabd50de377b5b2328508d927433ddafca",
+    "job": "6260569e-c4fd-4f48-9553-2bb6fd5a7d15",
+    "motor": null
+   },
+   {
+    "id": "tarta-queso-vasca",
+    "es": "Tarta de queso vasca",
+    "en": "Basque cheesecake",
+    "file": "assets/biblioteca/pasteleria/tarta-queso-vasca.webp",
+    "sha256": "4f27ba69097491f718dce3de16a874552746985070b72b60b2a09080cf8a18c6",
+    "job": "d4e8b502-c867-4e2e-9804-50ab2d437607",
+    "motor": null
+   },
+   {
+    "id": "tarta-zanahoria",
+    "es": "Tarta de zanahoria",
+    "en": "Carrot cake",
+    "file": "assets/biblioteca/pasteleria/tarta-zanahoria.webp",
+    "sha256": "9dada69417e55e698beaa73b2b32a75a6aa11f00dc09a00cdb0fc56a08bff5bb",
+    "job": "90cd548e-dd9a-4795-8db4-dfa7f322f18d",
+    "motor": null
+   }
+  ],
+  "brunch": [
+   {
+    "id": "flat-white",
+    "es": "Flat white",
+    "en": "Flat white",
+    "file": "assets/biblioteca/brunch/flat-white.webp",
+    "sha256": "ef4ad1417a2799160094778c9d1b3cfd8f9adafafb98bc984f85057aad877b36",
+    "job": "7e23a42a-3bb4-4e42-8439-4cfdbf61e093",
+    "motor": null
+   },
+   {
+    "id": "tostada-aguacate",
+    "es": "Tostada de aguacate",
+    "en": "Avocado toast",
+    "file": "assets/biblioteca/brunch/tostada-aguacate.webp",
+    "sha256": "7bb0d4fbde90df555d61247ea4445c767f511e3f60af2c9601fb2222c6044fdc",
+    "job": "f67b20f3-abd4-42ba-98e1-70ed697b8765",
+    "motor": null
+   },
+   {
+    "id": "croissant",
+    "es": "Croissant de mantequilla",
+    "en": "Butter croissant",
+    "file": "assets/biblioteca/brunch/croissant.webp",
+    "sha256": "87200b664aa1666b292f19cb4d54d8c6a7639b7098cec6df4bf818aa92fcc830",
+    "job": "77f86e0f-c73b-44b1-b42c-66497e2d94c1",
+    "motor": null
+   },
+   {
+    "id": "huevos-benedict",
+    "es": "Huevos Benedict",
+    "en": "Eggs Benedict",
+    "file": "assets/biblioteca/brunch/huevos-benedict.webp",
+    "sha256": "22069d13443c03f903d0f7f020de4d29bb3c812390ebed3704127eac440f65a7",
+    "job": "0f2c29e9-a29d-4348-a190-a56f3d42cf91",
+    "motor": null
+   },
+   {
+    "id": "tortitas",
+    "es": "Tortitas con frutos rojos",
+    "en": "Pancakes with berries",
+    "file": "assets/biblioteca/brunch/tortitas.webp",
+    "sha256": "9fdf0b6742d3fb35a4c042a078d87e15b79784c6cdffc12d69e4182fd45d8265",
+    "job": "82130a5b-8072-44bc-bf47-56c2f387f5f2",
+    "motor": null
+   },
+   {
+    "id": "zumo-naranja",
+    "es": "Zumo de naranja",
+    "en": "Orange juice",
+    "file": "assets/biblioteca/brunch/zumo-naranja.webp",
+    "sha256": "ae5858fbcb3616f3cd768eebdf29162416386eabc466aedffd3378634c3ca913",
+    "job": "ba9ec794-5f85-42a8-87af-52f719856166",
+    "motor": null
+   }
+  ],
+  "mexicano": [
+   {
+    "id": "tacos-cochinita",
+    "es": "Tacos de cochinita pibil",
+    "en": "Cochinita pibil tacos",
+    "file": "assets/biblioteca/mexicano/tacos-cochinita.webp",
+    "sha256": "ffce2c14444162f01cca962d91e10227da97546d0cd7d37565206a8f3771f317",
+    "job": "e15ea382-f557-49e5-be99-88b6860993af",
+    "motor": null
+   },
+   {
+    "id": "tacos-pescado",
+    "es": "Tacos de pescado",
+    "en": "Baja fish tacos",
+    "file": "assets/biblioteca/mexicano/tacos-pescado.webp",
+    "sha256": "d9283def2ad4f99c5a28a8cf747de17d673618070edfb7316b4a28c92f7193a9",
+    "job": "ba601b3c-5a67-456c-809d-794925220bbf",
+    "motor": null
+   },
+   {
+    "id": "guacamole",
+    "es": "Guacamole",
+    "en": "Guacamole",
+    "file": "assets/biblioteca/mexicano/guacamole.webp",
+    "sha256": "2648682bc45adeed3c063227aa9a830dfee15c96e9cac41ce107ec2e63d43303",
+    "job": "1ca44e5e-671b-4d99-b5e4-d976da089131",
+    "motor": null
+   },
+   {
+    "id": "nachos",
+    "es": "Nachos",
+    "en": "Nachos",
+    "file": "assets/biblioteca/mexicano/nachos.webp",
+    "sha256": "781264e62476c9f856b479ca9d9f7889b72da389a328d960e8541f5ea41ed750",
+    "job": "8938d53c-8d0a-4449-b043-5650f2947f0a",
+    "motor": null
+   },
+   {
+    "id": "quesadilla",
+    "es": "Quesadilla",
+    "en": "Quesadilla",
+    "file": "assets/biblioteca/mexicano/quesadilla.webp",
+    "sha256": "ee0bd3d795ebd967b15aa4103dcf652a8f15eb3cf7b1f401f2599255d4402c61",
+    "job": "055e2263-8b43-4367-a830-9fe2dcb4b1d2",
+    "motor": null
+   }
+  ],
+  "hamburgueseria": [
+   {
+    "id": "clasica",
+    "es": "Hamburguesa clásica",
+    "en": "Classic burger",
+    "file": "assets/biblioteca/hamburgueseria/clasica.webp",
+    "sha256": "863e59b837ab369ee3657cac149408756140bbd9080b39e82a4c892d77095010",
+    "job": "33d47c32-bf42-4624-a3c8-0d705fb0d314",
+    "motor": null
+   },
+   {
+    "id": "doble-cheese",
+    "es": "Doble cheeseburger",
+    "en": "Double cheeseburger",
+    "file": "assets/biblioteca/hamburgueseria/doble-cheese.webp",
+    "sha256": "65e17666d36809e27c187c21f6218839b27f7f3090357905aef36d2058c3c42d",
+    "job": "129c7ac3-98c1-4d11-a4eb-4525b830b7bd",
+    "motor": null
+   },
+   {
+    "id": "pollo-crispy",
+    "es": "Hamburguesa de pollo crujiente",
+    "en": "Crispy chicken burger",
+    "file": "assets/biblioteca/hamburgueseria/pollo-crispy.webp",
+    "sha256": "af5f17ca3bdb12bdf69f1ca6be250a5f091b6d49fff469a7cd09330e95296a6d",
+    "job": "6960a934-b914-4f9d-aeef-e6a3a3aa3e5b",
+    "motor": null
+   },
+   {
+    "id": "vegetal",
+    "es": "Hamburguesa vegetal",
+    "en": "Veggie burger",
+    "file": "assets/biblioteca/hamburgueseria/vegetal.webp",
+    "sha256": "da1771fb619f8b3c0e7df58b4cfc6c71958db27b1f6bbbc1e21d64cd050381b0",
+    "job": "69c7226c-028c-464c-91e6-7591a849456b",
+    "motor": null
+   },
+   {
+    "id": "bbq-bacon",
+    "es": "Hamburguesa BBQ y bacon",
+    "en": "BBQ bacon burger",
+    "file": "assets/biblioteca/hamburgueseria/bbq-bacon.webp",
+    "sha256": "c61a38107dd35d417376964349b98fb530ae43d65deea3a97d8c952d62a21faa",
+    "job": "e4b6468f-f2b5-4f33-a1ba-3ea00546d7a4",
+    "motor": null
+   }
+  ],
+  "tapas": [
+   {
+    "id": "croquetas-jamon",
+    "es": "Croquetas de jamón",
+    "en": "Ham croquettes",
+    "file": "assets/biblioteca/tapas/croquetas-jamon.webp",
+    "sha256": "992e7f45d1066f6530e467e4f40a1e4a3fd765ebbaeb916d4fdd80c2aae486b4",
+    "job": "f547d45a-0d87-48ed-b653-3bcd230a1c42",
+    "motor": null
+   },
+   {
+    "id": "tortilla-patatas",
+    "es": "Tortilla de patatas",
+    "en": "Spanish omelette",
+    "file": "assets/biblioteca/tapas/tortilla-patatas.webp",
+    "sha256": "88d199c1eaa295dfa358b55ffacd99b923eef02f11b13c7d3378209942791209",
+    "job": "deb3fd29-2569-45f9-a2fa-d3579726e15b",
+    "motor": null
+   },
+   {
+    "id": "pimientos-padron",
+    "es": "Pimientos de Padrón",
+    "en": "Padrón peppers",
+    "file": "assets/biblioteca/tapas/pimientos-padron.webp",
+    "sha256": "126709c3cbc44ffc9b58007aa3c3ee380dd4d564a90d2a5b72d6736d28019b68",
+    "job": "18496301-a269-4506-b683-0c54053ace7e",
+    "motor": null
+   },
+   {
+    "id": "gambas-ajillo",
+    "es": "Gambas al ajillo",
+    "en": "Garlic prawns",
+    "file": "assets/biblioteca/tapas/gambas-ajillo.webp",
+    "sha256": "21653e4001a93c2c1fb46932f571e656006f2ad751b71003e6929cd92bafdfd9",
+    "job": "569574ef-1d6b-48a6-8d6f-cf06babd4f4c",
+    "motor": null
+   },
+   {
+    "id": "ensaladilla-rusa",
+    "es": "Ensaladilla rusa",
+    "en": "Russian salad",
+    "file": "assets/biblioteca/tapas/ensaladilla-rusa.webp",
+    "sha256": "cc45505e6096cc6813448fc9af892064354b0447f816f697134ac47c1a76dab7",
+    "job": "ca4be185-0167-48b9-adb4-68de083b8fb3",
+    "motor": null
+   },
+   {
+    "id": "boquerones-vinagre",
+    "es": "Boquerones en vinagre",
+    "en": "Marinated anchovies",
+    "file": "assets/biblioteca/tapas/boquerones-vinagre.webp",
+    "sha256": "330fd957941f35936ae17aec3a2e8b50221e2ee7c53d14224889625a2ff256c2",
+    "job": "f956ff1c-b620-4427-aaa0-455dcfbaf76b",
+    "motor": null
+   },
+   {
+    "id": "pulpo-gallega",
+    "es": "Pulpo a la gallega",
+    "en": "Galician octopus",
+    "file": "assets/biblioteca/tapas/pulpo-gallega.webp",
+    "sha256": "7bcdba2a9310fa955c0f89ff2aefe882ab6796025de301fd76131f1968fe078d",
+    "job": "7adfd4f1-0752-4609-8b5f-dd3616e17853",
+    "motor": null
+   },
+   {
+    "id": "jamon-iberico",
+    "es": "Jamón ibérico",
+    "en": "Iberian ham",
+    "file": "assets/biblioteca/tapas/jamon-iberico.webp",
+    "sha256": "a0d29b2b8063661d223fc63cc8d03d149f034630bcb3f91151ecbcb2efe2800f",
+    "job": "4da6643b-959c-4dc9-ba41-61cd66fb1529",
+    "motor": null
+   },
+   {
+    "id": "pan-tomate",
+    "es": "Pan con tomate",
+    "en": "Bread with tomato",
+    "file": "assets/biblioteca/tapas/pan-tomate.webp",
+    "sha256": "f36bc2939202d84c534fd7f499fda09f4fbd6292fee6f9f2bc1e6d2633d2b9e4",
+    "job": "0163dccc-33ba-4a80-b9cf-6b5434d9873a",
+    "motor": null
+   },
+   {
+    "id": "chopitos",
+    "es": "Chopitos fritos",
+    "en": "Fried baby squid",
+    "file": "assets/biblioteca/tapas/chopitos.webp",
+    "sha256": "040868c843d484da474dae4fc4eb9e58012a8b913b7ed512712e9333020348f9",
+    "job": "3a059ab5-a34f-48e0-903e-5a3fe16772af",
+    "motor": null
+   },
+   {
+    "id": "calamares-romana",
+    "es": "Calamares a la romana",
+    "en": "Fried calamari rings",
+    "file": "assets/biblioteca/tapas/calamares-romana.webp",
+    "sha256": "05717235930e5839f10874762ae6752454eace827cadbc421771dea125cb9733",
+    "job": "59705d10-2727-4d43-a82f-ca9cc109b93b",
+    "motor": null
+   },
+   {
+    "id": "montaditos",
+    "es": "Montaditos variados",
+    "en": "Assorted montaditos",
+    "file": "assets/biblioteca/tapas/montaditos.webp",
+    "sha256": "90e9eb83107f873231fdf2c9ed7a7461b43c77e35a568b21ed86c3a8909e2301",
+    "job": "c1d65588-d577-4c79-94f1-f0bc0c4dcb6b",
+    "motor": null
+   },
+   {
+    "id": "patatas-alioli",
+    "es": "Patatas alioli",
+    "en": "Potatoes with aioli",
+    "file": "assets/biblioteca/tapas/patatas-alioli.webp",
+    "sha256": "c2a84bc7e9e8ede9ea9908a40aa4697f6329da58c09c552d493d247597001ab5",
+    "job": "fba08401-499c-49be-a34a-856a6fb42507",
+    "motor": null
+   },
+   {
+    "id": "albondigas",
+    "es": "Albóndigas en salsa",
+    "en": "Meatballs in sauce",
+    "file": "assets/biblioteca/tapas/albondigas.webp",
+    "sha256": "801bd76090379fb60ff34364d4053fac1cef114d2fa7149c2cb41d33931124e4",
+    "job": "e5de8b8c-d31f-4831-8194-0ace3c047905",
+    "motor": null
+   },
+   {
+    "id": "queso-manchego",
+    "es": "Queso manchego",
+    "en": "Manchego cheese",
+    "file": "assets/biblioteca/tapas/queso-manchego.webp",
+    "sha256": "e2a8bfdd1e8db30e9efcae66b9e1807ae7c9a48011219640209509a3622f2354",
+    "job": "4f11cae7-4e0d-44f6-adc2-c50b55d0fea1",
+    "motor": null
+   },
+   {
+    "id": "champinones-ajillo",
+    "es": "Champiñones al ajillo",
+    "en": "Garlic mushrooms",
+    "file": "assets/biblioteca/tapas/champinones-ajillo.webp",
+    "sha256": "56d0c200b31f3e296ed3c3b1b011578500cd32bdb6d71df4a3d7c5c0d5695a13",
+    "job": "9bea1b4b-0488-4acd-90e8-85c3067907ee",
+    "motor": null
+   }
+  ],
+  "ensaladas": [
+   {
+    "id": "burrata-tomate",
+    "es": "Burrata con tomate",
+    "en": "Burrata and tomato",
+    "file": "assets/biblioteca/ensaladas/burrata-tomate.webp",
+    "sha256": "2e094e5e4d5346e9214257aba0143cfd9131e97c3be393d7ff14cbce872755e2",
+    "job": "68df9ea9-271f-45b9-b18d-d25efc9d4dce",
+    "motor": null
+   },
+   {
+    "id": "cesar",
+    "es": "Ensalada César",
+    "en": "Caesar salad",
+    "file": "assets/biblioteca/ensaladas/cesar.webp",
+    "sha256": "f8e0e6ae2040bbea3e546d79a1037a7e82f327fcfacb75aedd15212dd7af65d7",
+    "job": "5c699582-d3a5-4ec0-9870-86b1133ad5f6",
+    "motor": null
+   },
+   {
+    "id": "griega",
+    "es": "Ensalada griega",
+    "en": "Greek salad",
+    "file": "assets/biblioteca/ensaladas/griega.webp",
+    "sha256": "b8e121c5f09d9e71008333add568cd8dbd3c5b85e46d3a741373a6f27520bb13",
+    "job": "5711d940-4cc5-4a55-b293-fc36ad84e6b0",
+    "motor": null
+   },
+   {
+    "id": "citricos",
+    "es": "Ensalada de cítricos",
+    "en": "Citrus salad",
+    "file": "assets/biblioteca/ensaladas/citricos.webp",
+    "sha256": "bfd621e052dfa6e5f09bafb0f2e271f5ce2bb040270fe7f11f4043deebae8caa",
+    "job": "2b26a164-0987-4465-b6f4-f573e2d5959b",
+    "motor": null
+   },
+   {
+    "id": "quinoa-aguacate",
+    "es": "Quinoa y aguacate",
+    "en": "Quinoa and avocado",
+    "file": "assets/biblioteca/ensaladas/quinoa-aguacate.webp",
+    "sha256": "af070cef43344fb3ee0558723c5a25a066867f9458b0b5452e065b5940cbc3d5",
+    "job": "1d793422-657f-453b-8ee8-ecde60e279c6",
+    "motor": null
+   },
+   {
+    "id": "salmorejo",
+    "es": "Salmorejo",
+    "en": "Salmorejo",
+    "file": "assets/biblioteca/ensaladas/salmorejo.webp",
+    "sha256": "e312a0799e07d170e7f7f834e6ec158c2a06e1eb75d7b5b94d227f2898adbf62",
+    "job": "cccd7e92-1eff-40a8-a2fb-babd944efedf",
+    "motor": null
+   }
+  ],
+  "pescados": [
+   {
+    "id": "lubina-brasa",
+    "es": "Lubina a la brasa",
+    "en": "Charcoal-grilled sea bass",
+    "file": "assets/biblioteca/pescados/lubina-brasa.webp",
+    "sha256": "39483df5bc08769ba9e9d3116622cbcab51fdeef9f56ab321f061242fa8aeab3",
+    "job": "80877ea8-de86-4405-b470-a551a4031ecc",
+    "motor": null
+   },
+   {
+    "id": "dorada-sal",
+    "es": "Dorada a la sal",
+    "en": "Salt-baked sea bream",
+    "file": "assets/biblioteca/pescados/dorada-sal.webp",
+    "sha256": "cc15c71550b948de37ca56ddc969ebb2c3e75b03e9ae0f1646b8834033521d41",
+    "job": "7b9a67bb-b761-4344-bb7c-8949d7a07772",
+    "motor": null
+   },
+   {
+    "id": "fritura-malaguena",
+    "es": "Fritura malagueña",
+    "en": "Málaga fried fish",
+    "file": "assets/biblioteca/pescados/fritura-malaguena.webp",
+    "sha256": "ff7cd65e1d38d7b0e93a2bf8e035b76a484846bb54b4e2b891307e0982e799e9",
+    "job": "9e26026c-d911-4244-a830-4f397bcd0b82",
+    "motor": null
+   },
+   {
+    "id": "atun-plancha",
+    "es": "Atún a la plancha",
+    "en": "Seared tuna",
+    "file": "assets/biblioteca/pescados/atun-plancha.webp",
+    "sha256": "1cab47d0d751e8a794711939f98920af1cb0a9087454e75d393a7e9a7fa441e7",
+    "job": "d83d9bdc-5779-42b5-bcae-649f062be7f1",
+    "motor": null
+   },
+   {
+    "id": "merluza-verde",
+    "es": "Merluza en salsa verde",
+    "en": "Hake in green sauce",
+    "file": "assets/biblioteca/pescados/merluza-verde.webp",
+    "sha256": "3f9f9f6013a0892d320b71f3b74fcca75fec03d9dde2e3df1abde686f5eb26ef",
+    "job": "99ddbb67-0831-4953-9fff-224ee5dc6b62",
+    "motor": null
+   },
+   {
+    "id": "ceviche",
+    "es": "Ceviche de corvina",
+    "en": "Sea bass ceviche",
+    "file": "assets/biblioteca/pescados/ceviche.webp",
+    "sha256": "c2ce1c20b8773bad43a8912293a9cc6a19418bb02b13e3bd749b852d78b2a502",
+    "job": "7a75b97e-f1a9-4456-9092-110337170989",
+    "motor": null
+   }
+  ],
+  "carnes": [
+   {
+    "id": "chuleton-brasa",
+    "es": "Chuletón a la brasa",
+    "en": "Grilled rib steak",
+    "file": "assets/biblioteca/carnes/chuleton-brasa.webp",
+    "sha256": "ade2ecb262ed815a319b97cbbf6bf9d6c482c7c889ced60be277af02773de512",
+    "job": "8cad4802-9d1b-4401-8bdb-f81501ba6639",
+    "motor": null
+   },
+   {
+    "id": "cordero-horno",
+    "es": "Paletilla de cordero al horno",
+    "en": "Roast lamb shoulder",
+    "file": "assets/biblioteca/carnes/cordero-horno.webp",
+    "sha256": "63c70ad90b1da427215607c475ce2ff6722e04a1677d1f2441518f71684ce5f3",
+    "job": "d0578d16-a7b2-404d-b696-44cd022ff661",
+    "motor": null
+   },
+   {
+    "id": "cachopo",
+    "es": "Cachopo",
+    "en": "Cachopo",
+    "file": "assets/biblioteca/carnes/cachopo.webp",
+    "sha256": "c45b6f9c3d73d14ad9a45513c4c3d67c8ce5ad379b6bec0a6147c4d7ee6a8292",
+    "job": "89557409-bae5-4e3b-a871-69869b50f2e7",
+    "motor": null
+   },
+   {
+    "id": "secreto-plancha",
+    "es": "Secreto ibérico a la plancha",
+    "en": "Grilled Iberian secreto",
+    "file": "assets/biblioteca/carnes/secreto-plancha.webp",
+    "sha256": "0caeae3f3e54ed8acfdbf7ae715c4fd5fc3327c559ce126b3eeb2ac3edd35079",
+    "job": "bca1309e-bc6b-4052-92d5-24d11c2b6a81",
+    "motor": null
+   },
+   {
+    "id": "rabo-toro",
+    "es": "Rabo de toro",
+    "en": "Oxtail stew",
+    "file": "assets/biblioteca/carnes/rabo-toro.webp",
+    "sha256": "db9fab67b9e6fc45b9c089d2970dff05e1f870a97bad14d73e4cc1d084c26e71",
+    "job": "144e4c4c-1ddf-4dde-9d07-33b7762dad66",
+    "motor": null
+   },
+   {
+    "id": "carrillera-vino",
+    "es": "Carrillera al vino tinto",
+    "en": "Braised pork cheeks",
+    "file": "assets/biblioteca/carnes/carrillera-vino.webp",
+    "sha256": "f04a99f9e6fbf2563be9920bc7e1547e35bf8c43caf7417e646522c846cf5ae8",
+    "job": "d95c396d-7c1e-49f5-bf9e-e57dc3bdac1f",
+    "motor": null
+   }
+  ],
+  "internacional": [
+   {
+    "id": "pad-thai",
+    "es": "Pad thai",
+    "en": "Pad thai",
+    "file": "assets/biblioteca/internacional/pad-thai.webp",
+    "sha256": "53d598ad4d1e5340e010239fe7a40d700f51c0660a4ddd1742e08e4680d4f4d0",
+    "job": "cef397e5-28cc-44ce-9fa8-b2addd9f1b72",
+    "motor": null
+   },
+   {
+    "id": "curry-verde",
+    "es": "Curry verde",
+    "en": "Green curry",
+    "file": "assets/biblioteca/internacional/curry-verde.webp",
+    "sha256": "7d5cb14783cd88d6b75309f2f0962cfcd866bfddb64997e591bcdb5ea983d831",
+    "job": "f7c9ee8b-425c-49f9-b7e3-efc6da635c12",
+    "motor": null
+   },
+   {
+    "id": "pho-bo",
+    "es": "Pho bo",
+    "en": "Pho bo",
+    "file": "assets/biblioteca/internacional/pho-bo.webp",
+    "sha256": "673f54611fb14251d9b580e7ea6bca0197d68dcefceabebcd9f9fe37262558eb",
+    "job": "4791553e-8328-400b-95f9-b02f5cfb45cd",
+    "motor": null
+   },
+   {
+    "id": "bibimbap",
+    "es": "Bibimbap",
+    "en": "Bibimbap",
+    "file": "assets/biblioteca/internacional/bibimbap.webp",
+    "sha256": "a250c728c19f1ffe19eb892619fb6f83a4ef190b1afee79d26bdcbdecd7928de",
+    "job": "52dd9b82-bd79-49d5-ac53-8a46ec129829",
+    "motor": null
+   },
+   {
+    "id": "pollo-teriyaki",
+    "es": "Pollo teriyaki",
+    "en": "Chicken teriyaki",
+    "file": "assets/biblioteca/internacional/pollo-teriyaki.webp",
+    "sha256": "887149094bf11b190cd20fa34f7dac9b6e327218db0d43e3c6d4d84f8bc8135d",
+    "job": "376a49a6-319d-4179-8a1f-da509aba2bd7",
+    "motor": null
+   },
+   {
+    "id": "katsu-curry",
+    "es": "Katsu curry",
+    "en": "Katsu curry",
+    "file": "assets/biblioteca/internacional/katsu-curry.webp",
+    "sha256": "d03091f7fd9993f5d769b4d06eb922755bc33baa16bbe8e11b0308c8bc5e4271",
+    "job": "f0a3d22a-5d01-4ca3-8752-45bd3a2280a9",
+    "motor": null
+   },
+   {
+    "id": "risotto-setas",
+    "es": "Risotto de setas",
+    "en": "Mushroom risotto",
+    "file": "assets/biblioteca/internacional/risotto-setas.webp",
+    "sha256": "5d9e7059ffac0d982f9d6bc6b067c432d39c133ad8eab7e4ffe12d3460bbbcc8",
+    "job": "ec536c7c-5f7b-4f09-9dc2-ffab96839bc2",
+    "motor": null
+   },
+   {
+    "id": "pasta-carbonara",
+    "es": "Spaghetti carbonara",
+    "en": "Spaghetti carbonara",
+    "file": "assets/biblioteca/internacional/pasta-carbonara.webp",
+    "sha256": "fed0a7af777be1087a1f95e9210c86b092d6aabf55f2f072305c7e3d8c8c6f68",
+    "job": "f4379a8f-4f3d-489f-a3f7-b9c3f8de1af2",
+    "motor": null
+   },
+   {
+    "id": "moussaka",
+    "es": "Moussaka",
+    "en": "Moussaka",
+    "file": "assets/biblioteca/internacional/moussaka.webp",
+    "sha256": "c8ff67d99c4393b4fa63b0e6841f64df5e6e1e3d7965ba39038288c38ccab869",
+    "job": "87e833d5-2f03-4289-95c4-c51814fa7ebe",
+    "motor": null
+   },
+   {
+    "id": "pizza-napolitana",
+    "es": "Pizza napolitana",
+    "en": "Neapolitan pizza",
+    "file": "assets/biblioteca/internacional/pizza-napolitana.webp",
+    "sha256": "e7d2cac00ef5a182b524a34f7b1a1caf7ef77b7e1e69f6dba43f285ddaf12ac5",
+    "job": "fa0859ad-4432-4c5f-9bd6-c825f9c8f05c",
+    "motor": null
+   }
+  ],
+  "arabe-turca": [
+   {
+    "id": "hummus",
+    "es": "Hummus",
+    "en": "Hummus",
+    "file": "assets/biblioteca/arabe-turca/hummus.webp",
+    "sha256": "1e2806728b205c26782081d2a49830ea7ba96d738a787c1466e6cb7e03dbc9db",
+    "job": "a5aad975-8332-468d-bad8-5fab3f9f71c0",
+    "motor": null
+   },
+   {
+    "id": "falafel",
+    "es": "Falafel",
+    "en": "Falafel",
+    "file": "assets/biblioteca/arabe-turca/falafel.webp",
+    "sha256": "31e409aa9a94b4fc5dc42f1d87454e0f7af917274b84a5407cc0028a71e0f470",
+    "job": "3b977720-6039-4288-91a8-2339afa51848",
+    "motor": null
+   },
+   {
+    "id": "shawarma-pollo",
+    "es": "Shawarma de pollo",
+    "en": "Chicken shawarma",
+    "file": "assets/biblioteca/arabe-turca/shawarma-pollo.webp",
+    "sha256": "60fd626f46efba53011152899d4d80f155e5f8fa47750680020a3beb11fdb55a",
+    "job": "935d5cc1-ef71-4472-8583-f89c47e28155",
+    "motor": null
+   },
+   {
+    "id": "kebab-adana",
+    "es": "Kebab adana",
+    "en": "Adana kebab",
+    "file": "assets/biblioteca/arabe-turca/kebab-adana.webp",
+    "sha256": "8425ec5cd7bcedfec90f81c8aee8a72114bbe34b97f414938ae2a5b53cbc8ce4",
+    "job": "77ec0193-2a89-46d1-93e7-9f98dee3d46d",
+    "motor": null
+   },
+   {
+    "id": "lahmacun",
+    "es": "Lahmacun",
+    "en": "Lahmacun",
+    "file": "assets/biblioteca/arabe-turca/lahmacun.webp",
+    "sha256": "ffd96b4e81810231966694982fa4ba744d5c22db07150d11558213906e40c760",
+    "job": "d7ec4992-e4c5-4aed-adfc-b8f1c21ba1f4",
+    "motor": null
+   },
+   {
+    "id": "pide",
+    "es": "Pide",
+    "en": "Pide",
+    "file": "assets/biblioteca/arabe-turca/pide.webp",
+    "sha256": "8d0f95102b8db0d096364c6c26ecc807344cfb190eac03b17125978d3675428c",
+    "job": "f04ad999-3cd4-419f-83b5-48a491f54b85",
+    "motor": null
+   },
+   {
+    "id": "tajin-cordero",
+    "es": "Tajín de cordero",
+    "en": "Lamb tagine",
+    "file": "assets/biblioteca/arabe-turca/tajin-cordero.webp",
+    "sha256": "7bee812f7bb80b0cc879ebe8dc0e80b1e3cbb7371300a77da659bf336f7ee84a",
+    "job": "de4bf1df-f10d-4f3a-8ef5-e9b266cda112",
+    "motor": null
+   },
+   {
+    "id": "cuscus",
+    "es": "Cuscús de verduras",
+    "en": "Vegetable couscous",
+    "file": "assets/biblioteca/arabe-turca/cuscus.webp",
+    "sha256": "ac1e228783f169333b877c77dddb1a7f43751b27bfd998d47ea4d93e7eacccf8",
+    "job": "c306e11d-b86d-4cc3-9800-3add4a8bd7b6",
+    "motor": null
+   },
+   {
+    "id": "mezze",
+    "es": "Mezze",
+    "en": "Mezze",
+    "file": "assets/biblioteca/arabe-turca/mezze.webp",
+    "sha256": "ff5b3bbd6f1e60e483baa8f01f27fdda633a0282ccf49d5795381fb0dfbdd0ad",
+    "job": "bdba9269-34bb-421b-b2d0-c0e003f07242",
+    "motor": null
+   },
+   {
+    "id": "manti",
+    "es": "Manti",
+    "en": "Manti",
+    "file": "assets/biblioteca/arabe-turca/manti.webp",
+    "sha256": "998d848ff871666246aea082058dd2319b2bba8c57aaacacf5454db82e70eac3",
+    "job": "45b39480-37ee-4c71-abd6-3eb0762248a4",
+    "motor": null
+   },
+   {
+    "id": "kunefe",
+    "es": "Künefe",
+    "en": "Künefe",
+    "file": "assets/biblioteca/arabe-turca/kunefe.webp",
+    "sha256": "de83ba8203641b65db9b71e9522e5a4cdebf7d3abb1ff3be4f41fd7688c35dfb",
+    "job": "afa18a62-6574-4838-a122-81714f578a17",
+    "motor": null
+   },
+   {
+    "id": "baklava",
+    "es": "Baklava",
+    "en": "Baklava",
+    "file": "assets/biblioteca/arabe-turca/baklava.webp",
+    "sha256": "77a084a6dd6438be03832f8135f480ee7223ea7ce08bdc8d6ae6bc3f961a4ae5",
+    "job": "e84cb783-8c5b-4312-a090-064584ef72d9",
+    "motor": null
+   }
+  ],
+  "postres": [
+   {
+    "id": "tarta-queso",
+    "es": "Tarta de queso",
+    "en": "Cheesecake",
+    "file": "assets/biblioteca/postres/tarta-queso.webp",
+    "sha256": "a1c30b70f1b6d92fe94c8ac54631b85fbc9250aa9fe1864ce8aba7266c730670",
+    "job": "0c93f1e5-5296-4580-8cdb-64e62c4245ea",
+    "motor": null
+   },
+   {
+    "id": "coulant",
+    "es": "Coulant",
+    "en": "Lava cake",
+    "file": "assets/biblioteca/postres/coulant.webp",
+    "sha256": "31eef6154bfa63894b5270c247853cd2b4d06fcd59884a2a235ec314dfe7b5fe",
+    "job": "ddd9960a-2192-4a72-961d-88025e3f9cff",
+    "motor": null
+   },
+   {
+    "id": "torrija",
+    "es": "Torrija",
+    "en": "Torrija",
+    "file": "assets/biblioteca/postres/torrija.webp",
+    "sha256": "6de527fe352ff05fd0acce7ed50db07f67451cd04c99f7fdc8b4aa9d26e450c7",
+    "job": "4694228b-27bf-423b-9efc-952036b60be3",
+    "motor": null
+   },
+   {
+    "id": "crema-catalana",
+    "es": "Crema catalana",
+    "en": "Crema catalana",
+    "file": "assets/biblioteca/postres/crema-catalana.webp",
+    "sha256": "a251b1f6c4c44b53374221c6c26874962e8f92473437202164d9b95c0945f009",
+    "job": "8cc3a6f3-6aa9-49b1-9c11-60aef724c937",
+    "motor": null
+   },
+   {
+    "id": "flan",
+    "es": "Flan de huevo",
+    "en": "Egg flan",
+    "file": "assets/biblioteca/postres/flan.webp",
+    "sha256": "88cd2b08b22193cb48d73bfb164ceb94778c42ac4ce3edfbb5549349b7393b1f",
+    "job": "dbf150db-1e86-4e3c-bb56-ae97d39faa74",
+    "motor": null
+   },
+   {
+    "id": "tiramisu",
+    "es": "Tiramisú",
+    "en": "Tiramisu",
+    "file": "assets/biblioteca/postres/tiramisu.webp",
+    "sha256": "2715f39c7d9fca1ac9139d1c4755999652bc51836d288f5de9aab6c2fd998370",
+    "job": "58f52829-80bd-407c-9d6c-a8ddf2cf0bde",
+    "motor": null
+   },
+   {
+    "id": "milhojas",
+    "es": "Milhojas",
+    "en": "Mille-feuille",
+    "file": "assets/biblioteca/postres/milhojas.webp",
+    "sha256": "5607a28be92f1308d04af572c93a045bbd20520a8997a2f13b6f9981cd67b391",
+    "job": "4db0e80e-d539-45cf-86e0-4b7b033461da",
+    "motor": null
+   },
+   {
+    "id": "pavlova",
+    "es": "Pavlova",
+    "en": "Pavlova",
+    "file": "assets/biblioteca/postres/pavlova.webp",
+    "sha256": "0647e57da7fa78dd057db9b20972bd28f59e5ea313829ded731c3c956839def4",
+    "job": "53824eae-ef67-4d99-9d61-ae95328e8df4",
+    "motor": null
+   }
+  ],
+  "bebidas-vinos": [
+   {
+    "id": "copa-tinto",
+    "es": "Copa de vino tinto",
+    "en": "Glass of red wine",
+    "file": "assets/biblioteca/bebidas-vinos/copa-tinto.webp",
+    "sha256": "edc5dec37dc2197f50c199c9f9b5fb7f091e0fa8a78e81e6764b0ea2258bc0a5",
+    "job": "b560317a-eb75-46d2-84bf-801f318628d5",
+    "motor": null
+   },
+   {
+    "id": "copa-blanco",
+    "es": "Copa de vino blanco",
+    "en": "Glass of white wine",
+    "file": "assets/biblioteca/bebidas-vinos/copa-blanco.webp",
+    "sha256": "cc4664e0a33b263ebc93ce7c8512f2904b0a4f42632e04a61292c03e820c0e6d",
+    "job": "a6e3cca6-3727-4c97-9773-0778a7658ea7",
+    "motor": null
+   },
+   {
+    "id": "copa-rosado",
+    "es": "Copa de rosado",
+    "en": "Glass of rosé",
+    "file": "assets/biblioteca/bebidas-vinos/copa-rosado.webp",
+    "sha256": "7de858732dfb4f2adbf11888f365224a2bfba4429c7c1747bf31e11f2034f9fd",
+    "job": "a8e54a36-075a-485a-9a9c-28a7a7afa7cb",
+    "motor": null
+   }
+  ],
+  "bebidas-cocteles": [
+   {
+    "id": "mojito",
+    "es": "Mojito",
+    "en": "Mojito",
+    "file": "assets/biblioteca/bebidas-cocteles/mojito.webp",
+    "sha256": "428d6be237f833fe97054f1c00cf5eab1d89e00ddc82dfc8e88d9470bfcbcbf5",
+    "job": "fc8f2c0d-d883-41bd-8764-9fa20c491e2f",
+    "motor": null
+   },
+   {
+    "id": "margarita",
+    "es": "Margarita",
+    "en": "Margarita",
+    "file": "assets/biblioteca/bebidas-cocteles/margarita.webp",
+    "sha256": "47329dd135bbcb9746614597d919b58570158a4e8fbad8212e0ed0c0ea532b35",
+    "job": "bcab756e-b154-4065-908e-765b781a259f",
+    "motor": null
+   },
+   {
+    "id": "negroni",
+    "es": "Negroni",
+    "en": "Negroni",
+    "file": "assets/biblioteca/bebidas-cocteles/negroni.webp",
+    "sha256": "953a39e347c46654502fb7c61bf35ff2032a261ea99d7bf48bfb03636ab6455f",
+    "job": "f477583a-1e12-4d93-a17f-c6e65679bdc0",
+    "motor": null
+   },
+   {
+    "id": "old-fashioned",
+    "es": "Old fashioned",
+    "en": "Old fashioned",
+    "file": "assets/biblioteca/bebidas-cocteles/old-fashioned.webp",
+    "sha256": "896a33b1a65aafd97de0da248517dbed1066359f52b67241ef1ce5a1537bb905",
+    "job": "4f5f35d0-92fb-458b-83f0-4d0552a37a98",
+    "motor": null
+   },
+   {
+    "id": "espresso-martini",
+    "es": "Espresso martini",
+    "en": "Espresso martini",
+    "file": "assets/biblioteca/bebidas-cocteles/espresso-martini.webp",
+    "sha256": "6260c8b56c9da3744b2caf8fc7fe3540fec9f6558ca0532134e92b50e9cd5570",
+    "job": "89be1802-4497-41ac-a52b-c90e4fbfad00",
+    "motor": null
+   },
+   {
+    "id": "gin-tonic",
+    "es": "Gin tonic",
+    "en": "Gin and tonic",
+    "file": "assets/biblioteca/bebidas-cocteles/gin-tonic.webp",
+    "sha256": "aa009663b82ec2ac26106bcaa937271aaceb2d7ec13dbc011de3faaf4c711b07",
+    "job": "ce119858-c56b-490b-a587-681102356e7d",
+    "motor": null
+   },
+   {
+    "id": "spritz",
+    "es": "Spritz",
+    "en": "Spritz",
+    "file": "assets/biblioteca/bebidas-cocteles/spritz.webp",
+    "sha256": "27d1db104369243b6e110e84e0b7b323fdde8fb1177a34f48992782b916ba0b5",
+    "job": "5ca1a487-71c0-4388-ac9a-0ad1af5612e0",
+    "motor": null
+   },
+   {
+    "id": "pina-colada",
+    "es": "Piña colada",
+    "en": "Piña colada",
+    "file": "assets/biblioteca/bebidas-cocteles/pina-colada.webp",
+    "sha256": "49d1cddc901226538f0a8f4d99b599c4455fd93c1dbfc09161344919b1d624e4",
+    "job": "26398bc5-041b-45db-a5bc-3bfa899d2798",
+    "motor": null
+   }
+  ],
+  "bebidas-copas": [
+   {
+    "id": "ron-cola",
+    "es": "Ron con cola",
+    "en": "Rum and cola",
+    "file": "assets/biblioteca/bebidas-copas/ron-cola.webp",
+    "sha256": "02db32f60608658588781af31c45a428c87c0ecb7a2e9349f9c1ec509ad2c896",
+    "job": "f8849ec6-6071-45d1-a7f4-371db267d7ab",
+    "motor": null
+   },
+   {
+    "id": "whisky-hielo",
+    "es": "Whisky con hielo",
+    "en": "Whisky on the rocks",
+    "file": "assets/biblioteca/bebidas-copas/whisky-hielo.webp",
+    "sha256": "ce72a08fdcbaa7e6330d34880b33247f128cef81aee8ed01db63c842d7d1f72f",
+    "job": "bab1c65d-0915-44f4-a29f-e72faa0bc3bc",
+    "motor": null
+   },
+   {
+    "id": "vodka-tonic",
+    "es": "Vodka tonic",
+    "en": "Vodka tonic",
+    "file": "assets/biblioteca/bebidas-copas/vodka-tonic.webp",
+    "sha256": "fd9b4946696fd0c8ad26a54eeccf91e61755c0604b2a6ad7772279fe60f8c870",
+    "job": "2066a438-bcfa-40b1-bfcd-fc63e2aa61fb",
+    "motor": null
+   },
+   {
+    "id": "conac",
+    "es": "Copa de coñac",
+    "en": "Brandy snifter",
+    "file": "assets/biblioteca/bebidas-copas/conac.webp",
+    "sha256": "35cdade654537e0293f7f3f446aee55a386bb0ee5e0a662e75ff1613ce65e401",
+    "job": "8a0cd2f6-c9ea-4b50-9e01-7decd952e4d7",
+    "motor": null
+   }
+  ],
+  "bebidas-champagne": [
+   {
+    "id": "flauta",
+    "es": "Copa de champagne (flauta)",
+    "en": "Champagne flute",
+    "file": "assets/biblioteca/bebidas-champagne/flauta.webp",
+    "sha256": "b1cfe09e7bae6d26c84f28c4939d550b35b96e8caaff19ba68804a42d8e6ac94",
+    "job": "992b3391-8769-4688-848a-5775a7452434",
+    "motor": null
+   },
+   {
+    "id": "coupe",
+    "es": "Copa de champagne (coupe)",
+    "en": "Champagne coupe",
+    "file": "assets/biblioteca/bebidas-champagne/coupe.webp",
+    "sha256": "d9359d7fd5ca21e62f9ec597f7f71aa9fba43702a11ae6e2154a7efac9700243",
+    "job": "01b5d48c-e9c2-4df7-8ce4-715b4746b944",
+    "motor": null
+   },
+   {
+    "id": "cubitera",
+    "es": "Cubitera con champagne",
+    "en": "Champagne bucket",
+    "file": "assets/biblioteca/bebidas-champagne/cubitera.webp",
+    "sha256": "35609c2f4760a464e4325536ca418e491e94097deb0c1862aece2dbd892c8dfb",
+    "job": "39f93c34-45b0-4c3b-bef6-de36701a85ca",
+    "motor": null
+   }
+  ],
+  "bebidas-cervezas": [
+   {
+    "id": "lager-belga",
+    "es": "Lager belga",
+    "en": "Belgian lager",
+    "file": "assets/biblioteca/bebidas-cervezas/lager-belga.webp",
+    "sha256": "8797a89198ffcb7580f4be4c4a13b2a0fe57aeba8323ecc0cd1019912d658057",
+    "job": "4bbeeaa2-c909-4bb1-824e-4101ae32dfe2",
+    "motor": null
+   },
+   {
+    "id": "ipa",
+    "es": "IPA",
+    "en": "IPA",
+    "file": "assets/biblioteca/bebidas-cervezas/ipa.webp",
+    "sha256": "4c3b7a6c1f672273bb6669a814e579ad0332656e66fa08600f825f2c9cd2c30d",
+    "job": "f7bcaead-9a01-4d80-8b2a-4dfb611f5982",
+    "motor": null
+   },
+   {
+    "id": "stout",
+    "es": "Stout",
+    "en": "Stout",
+    "file": "assets/biblioteca/bebidas-cervezas/stout.webp",
+    "sha256": "c175ac9a7e34b9655ed0b7fc2ee9fabffdb690beef599dfe67b793d6ff9f5cec",
+    "job": "940a8447-d7d3-4920-b115-18b6f9a2768b",
+    "motor": null
+   },
+   {
+    "id": "weissbier",
+    "es": "Weissbier",
+    "en": "Weissbier",
+    "file": "assets/biblioteca/bebidas-cervezas/weissbier.webp",
+    "sha256": "7c19d7740e4516ca561532af26b64beb05ed8d3c2fcb0ca68d89f47ebc0196df",
+    "job": "370c65c3-8bc7-4f8f-9d61-4322d5c6c3f5",
+    "motor": null
+   },
+   {
+    "id": "pilsner-checa",
+    "es": "Pilsner checa",
+    "en": "Czech pilsner",
+    "file": "assets/biblioteca/bebidas-cervezas/pilsner-checa.webp",
+    "sha256": "2c40254a37074ea8d43dbfbf5b1d39b58c909f763ed0f7ce1fdfa5481a9c8bdc",
+    "job": "53e1afd6-b5cb-4405-bd6e-a91a9dd9653e",
+    "motor": null
+   },
+   {
+    "id": "lager-japonesa",
+    "es": "Lager japonesa",
+    "en": "Japanese lager",
+    "file": "assets/biblioteca/bebidas-cervezas/lager-japonesa.webp",
+    "sha256": "f457be2c899a62e95ef60b6abefb2eaeecc2d182a5c9e183ee457a66ad6fd913",
+    "job": "ad574e21-90bf-450a-919f-3a3093cb3f4c",
+    "motor": null
+   }
+  ]
+ },
+ "presets": {
+  "demo-sushi": {
+   "file": "presets/demo/DEMO-SUSHI.json",
+   "modulos": [
+    "conveyor",
+    "splitCompare"
+   ]
+  },
+  "demo-asiatico": {
+   "file": "presets/demo/DEMO-ASIATICO.json",
+   "modulos": [
+    "turntable"
+   ]
+  },
+  "demo-picante": {
+   "file": "presets/demo/DEMO-PICANTE.json",
+   "modulos": [
+    "meter"
+   ]
+  },
+  "demo-rayos-x": {
+   "file": "presets/demo/DEMO-RAYOS-X.json",
+   "modulos": [
+    "xray"
+   ]
+  },
+  "demo-pasteleria": {
+   "file": "presets/demo/DEMO-PASTELERIA.json",
+   "modulos": [
+    "composer",
+    "turntable"
+   ]
+  },
+  "demo-chocolateria": {
+   "file": "presets/demo/DEMO-CHOCOLATERIA.json",
+   "modulos": [
+    "composer"
+   ]
+  },
+  "demo-heladeria": {
+   "file": "presets/demo/DEMO-HELADERIA.json",
+   "modulos": [
+    "turntable"
+   ]
+  },
+  "demo-hamburgueseria": {
+   "file": "presets/demo/DEMO-HAMBURGUESERIA.json",
+   "modulos": [
+    "turntable"
+   ]
+  },
+  "demo-bodega": {
+   "file": "presets/demo/DEMO-BODEGA.json",
+   "modulos": [
+    "cellar",
+    "turntable"
+   ]
+  },
+  "demo-cocteleria": {
+   "file": "presets/demo/DEMO-COCTELERIA.json",
+   "modulos": [
+    "turntable"
+   ]
+  },
+  "demo-brunch": {
+   "file": "presets/demo/DEMO-BRUNCH.json",
+   "modulos": [
+    "splitCompare"
+   ]
+  },
+  "demo-mexicano": {
+   "file": "presets/demo/DEMO-MEXICANO.json",
+   "modulos": [
+    "splitCompare"
+   ]
+  },
+  "demo-tapas": {
+   "file": "presets/demo/DEMO-TAPAS.json",
+   "modulos": [
+    "composer",
+    "splitCompare"
+   ]
+  },
+  "demo-brasa": {
+   "file": "presets/demo/DEMO-BRASA.json",
+   "modulos": [
+    "splitCompare"
+   ]
+  },
+  "demo-internacional": {
+   "file": "presets/demo/DEMO-INTERNACIONAL.json",
+   "modulos": [
+    "splitCompare"
+   ]
+  },
+  "demo-arabe-turca": {
+   "file": "presets/demo/DEMO-ARABE-TURCA.json",
+   "modulos": [
+    "splitCompare"
+   ]
+  }
+ }
+}

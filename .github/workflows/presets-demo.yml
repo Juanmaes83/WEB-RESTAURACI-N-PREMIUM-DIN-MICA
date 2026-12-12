@@ -1,0 +1,40 @@
+name: Presets DEMO de la biblioteca de imágenes
+
+on:
+  pull_request:
+    paths:
+      - 'presets/demo/**'
+      - 'assets/biblioteca/**'
+      - 'scripts/build-demo-presets.py'
+      - 'tests/presets-demo-e2e.mjs'
+      - '.github/workflows/presets-demo.yml'
+
+jobs:
+  presets-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Los presets y el catálogo están al día con la biblioteca
+        run: |
+          python -I scripts/build-demo-presets.py
+          git diff --exit-code -- presets/demo assets/biblioteca/catalogo.json assets/biblioteca/*/PROVENANCE.md
+      - name: Instalar Playwright (Chromium) y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      - name: Presets DEMO · con red
+        run: node tests/presets-demo-e2e.mjs
+      - name: Presets DEMO · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/presets-demo-e2e.mjs
+      - name: Regresión · modelo de proyecto y Preview real del Studio
+        run: |
+          node tests/project-model.mjs
+          node tests/studio-real-preview-e2e.mjs
