@@ -1,0 +1,24 @@
+/* CLASS 47 — Carta en paneles que se apilan (variante 5.12). Ver class47-menu-stack.js. */
+.menu-stack{background:#0b0b0a;color:#efe9dc;padding:14vh 6vw 10vh}
+.ms-head{max-width:900px;margin:0 auto 6vh}
+.ms-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#c9a75a;margin:0 0 12px}
+.ms-title{font-size:clamp(40px,5.4vw,84px);line-height:.95;margin:0}
+.ms-list{list-style:none;margin:0 auto;padding:0;max-width:1100px}
+.ms-card{position:sticky;top:calc(92px + var(--i)*14px);height:72vh;min-height:460px;margin-bottom:8vh}
+.ms-card:last-child{margin-bottom:0}
+/* la separación entre paneles (margin-bottom) también cuenta para el límite del sticky: sin este hueco tras el último,
+   el penúltimo se despega 8vh antes y el mazo nunca llega a apilarse del todo */
+.ms-list::after{content:"";display:block;height:8vh}
+.ms-panel{height:100%;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;padding:4vh 4vw;border-radius:14px;border:1px solid rgba(201,167,90,.22);background:linear-gradient(160deg,#171612,#0f0f0d 60%);box-shadow:0 -18px 50px rgba(0,0,0,.55);transform-origin:50% 0;transform:scale(calc(1 - var(--cover,0)*.06));filter:brightness(calc(1 - var(--cover,0)*.38));will-change:transform}
+.ms-media{display:grid;place-items:center;height:100%}
+.ms-img{width:min(100%,52vh);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.ms-num{font-size:11px;letter-spacing:.2em;color:#c9a75a;margin:0 0 18px}
+.ms-meta{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a59c88;margin:0 0 10px}
+.ms-name{font-size:clamp(28px,3.2vw,50px);line-height:1;margin:0 0 16px;font-weight:400}
+.ms-short{font-size:14px;line-height:1.7;color:#cfc7b6;margin:0 0 26px;max-width:440px}
+.ms-foot{display:flex;align-items:center;gap:22px}
+.ms-price{font-size:18px;color:#c9a75a}
+.ms-open{all:unset;cursor:pointer;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(239,233,220,.4);padding:4px 0}
+.ms-open:focus-visible{outline:2px solid #c9a75a;outline-offset:3px}
+@media (max-width:759px){.menu-stack{padding:10vh 16px 8vh}.ms-card{top:calc(72px + var(--i)*10px);height:auto;min-height:0}.ms-panel{grid-template-columns:1fr;gap:18px;padding:22px}.ms-img{width:min(68vw,34vh)}.ms-short{margin-bottom:18px}}
+@media (prefers-reduced-motion:reduce){.ms-list::after{display:none}.ms-card{position:relative;top:0;height:auto;min-height:0;margin-bottom:22px}.ms-panel{transform:none;filter:none}}
