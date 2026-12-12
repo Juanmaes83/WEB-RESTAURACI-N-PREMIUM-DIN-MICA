@@ -447,17 +447,17 @@
       },
       "verdict": {
         "layers": 8,
-        "squashY": 0.58877,
+        "squashY": 0.58813,
         "widthSpread": 0.2063,
         "widthSpreadOk": true,
         "minCoverage": 0.18576,
         "coverageAdvisory": "ok",
-        "stackHeight": 1.12001,
+        "stackHeight": 1.11999,
         "stackHeightOk": true,
-        "sourceBytes": 16907244,
-        "runtimeBytes": 4117474,
-        "savedBytes": 12789770,
-        "savedPct": 75.6,
+        "sourceBytes": 16958205,
+        "runtimeBytes": 4107578,
+        "savedBytes": 12850627,
+        "savedPct": 75.8,
         "contractIssues": [],
         "contractOk": true,
         "registered": true
@@ -508,9 +508,9 @@
           "layout": {
             "order": 0,
             "width": 0.42723,
-            "height": 0.17463,
+            "height": 0.17444,
             "top": 0,
-            "squashY": 0.58877,
+            "squashY": 0.58813,
             "offsetX": 0,
             "depth": 0
           }
@@ -550,9 +550,9 @@
           "layout": {
             "order": 1,
             "width": 0.45787,
-            "height": 0.16435,
-            "top": 0.16863,
-            "squashY": 0.58877,
+            "height": 0.16418,
+            "top": 0.16844,
+            "squashY": 0.58813,
             "offsetX": 0,
             "depth": 1
           }
@@ -592,9 +592,9 @@
           "layout": {
             "order": 2,
             "width": 0.42426,
-            "height": 0.10573,
-            "top": 0.32698,
-            "squashY": 0.58877,
+            "height": 0.10561,
+            "top": 0.32662,
+            "squashY": 0.58813,
             "offsetX": 0,
             "depth": 2
           }
@@ -634,9 +634,9 @@
           "layout": {
             "order": 3,
             "width": 0.39489,
-            "height": 0.13429,
-            "top": 0.42671,
-            "squashY": 0.58877,
+            "height": 0.13414,
+            "top": 0.42623,
+            "squashY": 0.58813,
             "offsetX": 0,
             "depth": 3
           }
@@ -676,9 +676,9 @@
           "layout": {
             "order": 4,
             "width": 0.44894,
-            "height": 0.13304,
-            "top": 0.555,
-            "squashY": 0.58877,
+            "height": 0.13289,
+            "top": 0.55437,
+            "squashY": 0.58813,
             "offsetX": 0,
             "depth": 4
           }
@@ -718,9 +718,9 @@
           "layout": {
             "order": 5,
             "width": 0.52,
-            "height": 0.12527,
-            "top": 0.68204,
-            "squashY": 0.58877,
+            "height": 0.12513,
+            "top": 0.68126,
+            "squashY": 0.58813,
             "offsetX": 0,
             "depth": 5
           }
@@ -730,39 +730,39 @@
           "label": "Huevo cocido",
           "source": "assets/anatomy/source/club-sandwich/layers/layer-huevo.png",
           "runtimeAsset": "assets/anatomy/runtime/club-sandwich/huevo.png",
-          "sourceBytes": 1794760,
-          "runtimeBytes": 440437,
+          "sourceBytes": 1845721,
+          "runtimeBytes": 430541,
           "canvas": {
             "w": 1536,
             "h": 1024
           },
           "content": {
-            "x0": 271,
-            "y0": 194,
+            "x0": 270,
+            "y0": 189,
             "w": 996,
-            "h": 641,
-            "aspect": 1.55382,
-            "coverage": 0.24955,
-            "cx": 0.50065,
-            "cy": 0.50244
+            "h": 646,
+            "aspect": 1.5418,
+            "coverage": 0.25065,
+            "cx": 0.5,
+            "cy": 0.5
           },
           "alpha": {
             "threshold": 60,
-            "opaquePx": 392503,
+            "opaquePx": 394239,
             "components": 1,
             "componentsKept": 1,
             "discardedPx": 0
           },
           "runtime": {
             "w": 820,
-            "h": 528
+            "h": 532
           },
           "layout": {
             "order": 6,
             "width": 0.42383,
-            "height": 0.1606,
-            "top": 0.80131,
-            "squashY": 0.58877,
+            "height": 0.16167,
+            "top": 0.80039,
+            "squashY": 0.58813,
             "offsetX": 0,
             "depth": 6
           }
@@ -802,9 +802,9 @@
           "layout": {
             "order": 7,
             "width": 0.43106,
-            "height": 0.1641,
-            "top": 0.95591,
-            "squashY": 0.58877,
+            "height": 0.16393,
+            "top": 0.95606,
+            "squashY": 0.58813,
             "offsetX": 0,
             "depth": 7
           }

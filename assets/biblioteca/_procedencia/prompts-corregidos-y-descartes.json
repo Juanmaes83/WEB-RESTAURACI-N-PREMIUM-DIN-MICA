@@ -177,5 +177,28 @@
   },
   "maxSide": 2400,
   "note": "prompt del plan corregido antes de generar: la Bodega (Class 36) despliega la etiqueta en la pared, así que necesita pared libre arriba y baldas abajo"
+ },
+ "club-huevo": {
+  "prompt": "six thick slices of hard-boiled egg with bright yellow yolks, laid in two neat overlapping rows forming one flat square layer the size of a slice of sandwich bread, every slice complete with its full rounded oval white edge visible, no slice cut off or truncated, nothing touching the frame edges, isolated on a seamless plain light grey background, no backdrop, no surface, no scene, single elevated three-quarter view, camera 45 degrees above the horizon, dead centre, same camera, same lens, same distance and same framing as the rest of the set, soft neutral studio lighting from the upper left, identical across the set, subject horizontally and vertically centred in the frame, subject occupies about 80 percent of the frame width, generous empty margin on all four sides, photorealistic food photography, crisp focus edge to edge, natural colour, 3:2 aspect ratio, 1536 by 1024 pixels",
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "resolution": "2k",
+  "aspect": "3:2",
+  "job": "d7b328d5-eb90-4fee-bce7-a4c396fc8fe4",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_122815_d7b328d5-eb90-4fee-bce7-a4c396fc8fe4.png",
+  "image_references": [
+   "020233f0-91e5-4059-9355-1f6c3050be9a"
+  ],
+  "post": "1536x1024, máscara rembg BiRefNet general lite, componentes < 2 % fuera (club.py); ingesta scripts/ingest-anatomy-layers.mjs → REGISTRO OK",
+  "files": {
+   "assets/anatomy/source/club-sandwich/layers/layer-huevo.png": "6d531186ece5843f19dee0810441705b40e2449eb3e53de5e7b458cdbc3d0a20",
+   "assets/anatomy/runtime/club-sandwich/huevo.png": "ad82bafd0bbd872b5569d9640190ca406bf2ecd1249383e4c2e93da9c1550ba7"
+  },
+  "descartes": [
+   {
+    "job": "020233f0-91e5-4059-9355-1f6c3050be9a",
+    "motivo": "la loncha superior quedaba con el borde recto (franja cortada en y=194); visible en la vista despiezada"
+   }
+  ],
+  "demo": true
  }
 }

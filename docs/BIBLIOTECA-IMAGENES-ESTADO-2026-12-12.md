@@ -19,8 +19,7 @@ Recorte local (rembg BiRefNet / isnet + OpenCV); scripts en `_procedencia/`. Cr�
 | heladería (6 cubetas + 2 cucuruchos) | — | generadas; Surface swap 29 NO encaja (necesita etiquetas planas). Probar en caja/Muro |
 
 ## Pendiente
-1. Capa `layer-huevo.png` del club: rehecha (el commit anterior la dejó truncada), ingesta REGISTRO OK. Defecto conocido:
-   la loncha superior queda con el borde recto (corte de la franja fantasma en y=194); visible sólo en vista despiezada. Regenerar si molesta (~2 créditos).
+1. ~~Capa `layer-huevo.png` del club~~ HECHO (12/12): regenerada con Nano Banana 2 (job `d7b328d5…`, 2 créditos), las seis rodajas enteras; REGISTRO OK y validada en Anatomía a 1440 y 390 sin errores. Descarte anotado en `prompts-corregidos-y-descartes.json`.
 2. Generar el resto del manifiesto (2 cucuruchos, tartas, brunch, mexicano, hamburguesería, tapas, ensaladas,
    pescados, carnes, internacional, árabe-turca, postres, bebidas, asiático): ~120 imágenes.
    Regla aprendida: en recortes sobre fondo gris claro pedir vajilla oscura o de color (la blanca se pierde a 35°).
