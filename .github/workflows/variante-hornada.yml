@@ -1,0 +1,39 @@
+name: Variante 5.16 · Pedido · contador de hornada
+
+on:
+  pull_request:
+    paths:
+      - 'class32-order-*.js'
+      - 'styles-v32.css'
+      - 'class4-runtime-guard.js'
+      - 'tests/variant-order-hornada-e2e.mjs'
+      - 'tests/class32-order-e2e.mjs'
+      - '.github/workflows/variante-hornada.yml'
+  push:
+    branches:
+      - feature/hornada-5-16
+
+jobs:
+  hornada:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis
+        run: |
+          for f in class32-order-model.js class32-order-engine.js class32-order-studio.js tests/variant-order-hornada-e2e.mjs; do node --check "$f"; done
+      - name: Instalar Playwright (Chromium)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Variante 5.16 · contador de hornada · con red
+        run: node tests/variant-order-hornada-e2e.mjs
+      - name: Variante 5.16 · contador de hornada · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/variant-order-hornada-e2e.mjs
+      - name: Regresión · Pedido (Class 32)
+        run: node tests/class32-order-e2e.mjs
