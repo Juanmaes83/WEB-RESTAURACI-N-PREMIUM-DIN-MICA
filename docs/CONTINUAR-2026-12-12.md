@@ -6,7 +6,7 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 #97 Class 44 profundidad · #98 clip nocturno de la terraza · #99 variantes 5.5 y 5.9 (titulares) · #100 Class 45 Ruta dorada · #102 Class 47 Carta apilada · #103 Fase G (CLS del hero 0,112 → 0,010) · #104 docs Fases C–H (`docs/FASES-C-H-QUE-HACE-FALTA.md`, con anexo de rendimiento).
 
 ## Abierto, pendiente de fusionar (cuando CI esté en verde y CLEAN)
-- **#101 Class 46 Pantalla partida** (`feature/pantalla-partida`). `main` ya fusionado y conflictos resueltos (commit 7d3b2ee); en local, en verde: 46, 47, 45, 44 y titulares en ambos modos, más class5, studio-real-preview, class6, class38 y hardening-c. La puerta móvil completa no se llegó a ver terminada: repetirla.
+- **#101 Class 46 Pantalla partida** (`feature/pantalla-partida`). `main` ya fusionado y conflictos resueltos (commit 7d3b2ee); en local, en verde: 46, 47, 45, 44 y titulares en ambos modos, más class5, studio-real-preview, class6, class38 y hardening-c. La puerta móvil completa también pasó (rc=0). Sólo falta que CI esté en verde y CLEAN para fusionar.
 - **#105 Variantes 5.3 y 5.11 Chromatic** (`feature/chromatic-letras`): letra a letra con color interpolado, y pincelada; además, Chromatic en el idioma de la página. Prueba 32/32 en ambos modos y regresiones en verde.
 
 ## En curso: variante 5.10, caja de regalo (rama `feature/caja-regalo`, sin PR)
