@@ -64,3 +64,50 @@
 @media (prefers-reduced-motion:reduce){
   .cv-plate{will-change:auto}
 }
+
+/* VARIANTE 5.1 · MODO COLGADO
+   Una barra de latón cruza la escena; de cada gancho cuelga una pieza con su cordel. Sólo se anima
+   el giro de .cv-swing (desde el gancho) y la etiqueta (opacidad según lo cerca que pasa del centro). */
+.cv-bar{display:none}
+.cv-hang .cv-slats,.cv-hang .cv-rail{display:none}
+.cv-hang .cv-bar{
+  display:block;position:absolute;left:-2%;right:-2%;top:0;z-index:2;
+  height:max(7px,calc(var(--cv-d) * .05));border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,var(--cv-bar) 32%,color-mix(in srgb,var(--cv-bar) 55%,#000) 100%);
+  box-shadow:0 10px 18px rgba(0,0,0,.45);
+}
+.cv-hang .cv-plate{display:block}
+.cv-swing{position:absolute;inset:0;transform-origin:50% 0;will-change:transform}
+.cv-cord{
+  position:absolute;left:50%;top:0;width:2px;margin-left:-1px;height:calc(var(--cv-cord) + var(--cv-d) * .06);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cv-cord-color) 70%,#000),var(--cv-cord-color));
+}
+.cv-hook{
+  position:absolute;left:50%;top:calc(var(--cv-d) * -.02);width:calc(var(--cv-d) * .09);aspect-ratio:1;
+  transform:translateX(-50%);border-radius:50%;z-index:3;
+  border:max(2px,calc(var(--cv-d) * .016)) solid color-mix(in srgb,var(--cv-bar) 70%,#000);
+  border-bottom-color:transparent;
+}
+.cv-piece{position:absolute;left:50%;top:var(--cv-cord);width:var(--cv-d);height:var(--cv-d);margin-left:calc(var(--cv-d) / -2);display:grid;place-items:center}
+.cv-hang .cv-copy{top:calc(var(--cv-belt-bottom) + var(--cv-band) * .04)}
+.cv-piece .cv-food{filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
+/* etiqueta de cartón atada al cordel: aparece al pasar por el centro */
+.cv-tag{
+  position:absolute;left:calc(50% + var(--cv-d) * .16);top:calc(var(--cv-cord) * .45);
+  display:grid;gap:1px;padding:6px 10px 7px 16px;min-width:max-content;
+  background:var(--cv-ink);color:var(--cv-table);border-radius:3px 8px 8px 3px;
+  clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);
+  font-size:12px;line-height:1.1;letter-spacing:.04em;
+  opacity:var(--cv-near,0);transform:translateY(calc((1 - var(--cv-near,0)) * -10px)) rotate(-4deg);
+  transform-origin:0 50%;box-shadow:0 6px 12px rgba(0,0,0,.3);pointer-events:none;
+}
+.cv-tag::before{content:'';position:absolute;left:4px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--cv-table)}
+.cv-tag-n{font-size:9px;letter-spacing:.18em;opacity:.65}
+.cv-tag-p{font-weight:600}
+@media (max-width:819px){
+  .cv-tag{font-size:11px;padding:5px 8px 6px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cv-swing{will-change:auto}
+  .cv-tag{transform:rotate(-4deg)}
+}

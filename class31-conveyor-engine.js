@@ -21,6 +21,9 @@
 
   let section=null,settings=null,signature='',mounted=false,refs={},raf=0,lastP=-1,lastActive=-1,io=null,ro=null;
   let urls=[],pool=[],geo=null,passToken=0,chain=Promise.resolve(),last=null;
+  /* 5.1 · modo colgado: un péndulo por pieza (las copias del bucle comparten el suyo) */
+  let swing=[],swingRaf=0,swingT=0,prevPos=null,vel=0;
+  const hanging=()=>settings?.style==='hang';
 
   const settingsNow=()=>M().normalize(cfg()?.get?.(KEY)??window.RestaurantDefaults?.modules?.conveyor);
   const brandSlug=()=>String(cfg()?.get?.('brand.name')||'restaurant').toLowerCase()
@@ -62,13 +65,16 @@
     section.style.setProperty('--cv-length',`${settings.motion.length}svh`);
     section.style.setProperty('--cv-table',b.table);section.style.setProperty('--cv-ink',b.ink);
     section.style.setProperty('--cv-rail',b.rail);
+    section.classList.toggle('cv-hang',hanging());
+    section.style.setProperty('--cv-bar',settings.hang.bar);section.style.setProperty('--cv-cord-color',settings.hang.cord);
     const sticky=el('div','cv-sticky');
     const stage=el('div','cv-stage');
     const belt=el('div','cv-belt');
     const slats=el('div','cv-slats');slats.style.backgroundImage=slatSVG(b);
     const plates=el('div','cv-plates');
     const railT=el('div','cv-rail cv-rail-top'),railB=el('div','cv-rail cv-rail-bottom');
-    belt.append(slats,plates,railT,railB);
+    const bar=el('div','cv-bar');
+    belt.append(slats,plates,railT,railB,bar);
     stage.append(belt);
 
     const head=el('header','cv-head');
@@ -93,7 +99,7 @@
     const anchor=$('#visit')||$('main')?.lastElementChild;
     if(anchor?.parentNode)anchor.parentNode.insertBefore(section,anchor);else ($('main')||document.body).append(section);
 
-    pool=items.map(()=>[]);
+    pool=items.map(()=>[]);swing=items.map(()=>({a:0,w:0}));prevPos=null;vel=0;swingT=0;
     refs={sticky,stage,belt,slats,plates,number,name,desc,price,cta,prev,next};
     measure();
     ro=new ResizeObserver(()=>{measure();lastP=-1;schedule()});ro.observe(stage);
@@ -110,16 +116,21 @@
        en vertical la cinta se estrecha en vez de mostrar un único plato gigante */
     const W=Math.max(1,r.width),H=Math.max(1,Math.min(r.height*L.band,W/(settings.motion.pitch*L.visible*.84)));
     geo=M().geometry(W,H,settings);
+    /* colgado: la banda crece hacia abajo lo que mide el cordel; la pieza conserva el tamaño del plato */
+    let band=H;
+    if(hanging()){geo.piece=geo.D*.85;geo.cord=geo.piece*settings.hang.drop;geo.band=band=geo.cord+geo.piece+H*.08}
     const belt=refs.belt.style;
-    belt.top=`${(L.y*r.height-H/2).toFixed(2)}px`;belt.height=`${H.toFixed(2)}px`;
+    belt.top=`${(L.y*r.height-band/2).toFixed(2)}px`;belt.height=`${band.toFixed(2)}px`;
     refs.slats.style.backgroundSize=`${geo.slat.toFixed(3)}px 100%`;
-    section.style.setProperty('--cv-band',`${H.toFixed(2)}px`);
-    section.style.setProperty('--cv-belt-bottom',`${(L.y*r.height+H/2).toFixed(2)}px`);
-    section.style.setProperty('--cv-belt-top',`${(L.y*r.height-H/2).toFixed(2)}px`);
+    section.style.setProperty('--cv-band',`${band.toFixed(2)}px`);
+    section.style.setProperty('--cv-belt-bottom',`${(L.y*r.height+band/2).toFixed(2)}px`);
+    section.style.setProperty('--cv-belt-top',`${(L.y*r.height-band/2).toFixed(2)}px`);
+    section.style.setProperty('--cv-cord',`${(geo.cord||0).toFixed(2)}px`);
+    section.style.setProperty('--cv-d',`${(geo.piece||geo.D).toFixed(2)}px`);
   }
 
   function unmount(){
-    cancelAnimationFrame(raf);raf=0;io?.disconnect();ro?.disconnect();io=ro=null;
+    cancelAnimationFrame(raf);raf=0;cancelAnimationFrame(swingRaf);swingRaf=0;swing=[];io?.disconnect();ro?.disconnect();io=ro=null;
     section?.remove();section=null;mounted=false;refs={};signature='';pool=[];urls=[];geo=null;sweep();
     document.documentElement.dataset.conveyor='off';
   }
@@ -135,7 +146,15 @@
     }
     const img=el('img','cv-food');img.src=urls[i];img.alt='';img.decoding='async';img.draggable=false;
     img.style.setProperty('--cv-scale',String(it.scale*(it.plate==='ceramic'?.74:1)));
-    node.append(img);refs.plates.append(node);
+    node.append(img);
+    if(hanging()){
+      /* cordel y gancho arriba, la pieza debajo y su etiqueta: todo gira junto desde el gancho */
+      const sw=el('div','cv-swing'),piece=el('div','cv-piece'),tag=el('div','cv-tag');
+      piece.append(...node.childNodes);
+      tag.append(el('span','cv-tag-n',pad(i)),el('span','cv-tag-p',it.price||it.name));
+      sw.append(el('span','cv-cord'),el('span','cv-hook'),piece,tag);node.append(sw);node._swing=sw;
+    }
+    refs.plates.append(node);
     return node;
   }
 
@@ -156,13 +175,14 @@
     if(!mounted||!geo||pool.length!==settings.items.length)return;
     const m=M(),it=settings.items,n=it.length,s=m.stateAt(effective(raw),n,settings.motion.dwell);
     const places=m.placements(s.pos,n,geo,settings.motion.loop);
-    const used=it.map(()=>0),D=geo.D,top=(geo.H-D)/2;
+    const used=it.map(()=>0),D=geo.D,hang=hanging(),top=hang?0:(geo.H-D)/2,tall=hang?geo.band:D;
     for(const pl of places){
       const list=pool[pl.i];let node=list[used[pl.i]];
       if(!node){node=makePlate(pl.i);list.push(node)}
       used[pl.i]++;
-      node.style.width=node.style.height=`${D.toFixed(2)}px`;
+      node.style.width=`${D.toFixed(2)}px`;node.style.height=`${tall.toFixed(2)}px`;
       node.style.transform=`translate3d(${(pl.x-D/2).toFixed(2)}px,${top.toFixed(2)}px,0)`;
+      if(hang)node.style.setProperty('--cv-near',m.nearness(pl.x,geo).toFixed(3));
       node.style.visibility='visible';node.dataset.copy=String(pl.copy);
     }
     pool.forEach((list,i)=>{for(let k=used[i];k<list.length;k++)list[k].style.visibility='hidden'});
@@ -175,7 +195,24 @@
       refs.prev.disabled=s.active===0;refs.next.disabled=s.active===n-1;
       lastActive=s.active;
     }
+    const moved=!last||last.pos!==s.pos;
     last={...s};lastP=raw;
+    if(hang&&(moved||vel))kickSwing();          // sólo si la barra se ha movido de verdad
+  }
+
+  /* 5.1 · el balanceo corre en su propio bucle: sigue moviéndose cuando el scroll ya paró y se
+     apaga solo cuando todas las piezas están quietas. Con movimiento reducido no hay balanceo. */
+  function kickSwing(){if(!swingRaf&&mounted&&hanging())swingRaf=requestAnimationFrame(swingTick)}
+  function swingTick(now){
+    swingRaf=0;if(!mounted||!hanging()||!last)return;
+    const dt=swingT?Math.min(.05,Math.max(.001,(now-swingT)/1000)):1/60;swingT=now;
+    const raw=prevPos==null?0:M().clamp((last.pos-prevPos)/dt,-8,8);prevPos=last.pos;
+    vel+=(raw-vel)*Math.min(1,dt*14);if(Math.abs(vel)<.002)vel=0;
+    const sway=reduced.matches?0:settings.hang.sway;let busy=vel!==0;
+    swing=swing.map((s,i)=>{const n=M().swingStep(s,vel,dt,sway,M().swingFreq(i));
+      if(Math.abs(n.a)>.05||Math.abs(n.w)>.3)busy=true;else{n.a=0;n.w=0}return n});
+    pool.forEach((list,i)=>{const t=`rotate(${swing[i].a.toFixed(2)}deg)`;list.forEach(n=>{if(n._swing)n._swing.style.transform=t})});
+    if(busy)swingRaf=requestAnimationFrame(swingTick);else swingT=0;
   }
   function frame(){raf=0;if(!mounted)return;const p=progress();if(p!==lastP)render(p)}
   function schedule(){if(!raf&&mounted)raf=requestAnimationFrame(frame)}
@@ -220,7 +257,8 @@
       return {mounted:true,progress:p,effective:effective(p),reduced:reduced.matches,count:settings.items.length,
         pos:last.pos,active:section.dataset.active,activeIndex:last.active,moving:section.dataset.moving==='1',
         number:refs.number.textContent,name:refs.name.textContent,price:refs.price.textContent,
-        cta:refs.cta.hidden?null:refs.cta.textContent,loop:settings.motion.loop,
+        cta:refs.cta.hidden?null:refs.cta.textContent,loop:settings.motion.loop,style:settings.style,
+        swing:hanging()?swing.map(s=>+s.a.toFixed(3)):null,swinging:!!swingRaf,
         geometry:{D:geo.D,step:geo.step,slat:geo.slat,centerX:br.left+geo.cx,centerY:br.top+br.height/2},
         belt:{left:br.left,top:br.top,w:br.width,h:br.height},
         slatOffset:parseFloat(refs.slats.style.backgroundPositionX)||0};
@@ -228,7 +266,9 @@
     /* cada plato tal y como está en pantalla — el gate mide la cinta desde aquí */
     plates:()=>pool.flatMap((list,i)=>list.filter(n=>n.style.visibility!=='hidden').map(n=>{
       const r=n.getBoundingClientRect(),img=n.querySelector('.cv-food');
+      const t=n.querySelector('.cv-tag');
       return {i,id:settings.items[i].id,copy:+n.dataset.copy,x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,
+        tag:t?parseFloat(getComputedStyle(t).opacity):null,angle:n._swing?swing[i]?.a??0:null,
         src:img.currentSrc||img.src,ready:img.complete&&img.naturalWidth>0,ceramic:!!n.querySelector('.cv-dish')};
     })),
     mediaNamespace:()=>`project/conveyor/${brandSlug()}`

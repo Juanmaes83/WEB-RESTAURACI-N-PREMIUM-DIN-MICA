@@ -29,6 +29,11 @@
   const LAYOUT={desktop:{y:.5,band:.4,visible:2.4},mobile:{y:.42,band:.3,visible:1.7}};
   const layout=(l,d)=>({y:num(l?.y,d.y,.15,.85),band:num(l?.band,d.band,.12,.7),visible:num(l?.visible,d.visible,1.2,5)});
   const PLATES=new Set(['ceramic','none']);
+  /* VARIANTE 5.1 (12/12/2026) · «Modo colgado» (referencia: vídeo 100001 BRRR). Mismo `pos`, misma
+     parada y mismo bucle; en lugar de la cinta vista desde arriba, una barra con ganchos de la que
+     cuelgan las piezas (platos de frente, panes, embutidos). Cada pieza se balancea con la velocidad
+     de la barra y, al pasar por el centro, enseña su etiqueta. 'belt' sigue siendo el de siempre. */
+  const STYLES=new Set(['belt','hang']);
 
   function normalize(raw){
     const r=raw&&typeof raw==='object'?raw:{};
@@ -38,13 +43,15 @@
       plateColor:hex(s?.plateColor,'#efece6'),plateRim:hex(s?.plateRim,'#d9d4cb'),
       scale:num(s?.scale,1,.4,1.4)
     })).filter(s=>s.image);
-    const b=r.belt||{};
+    const b=r.belt||{},h=r.hang||{};
     return {
       enabled:r.enabled===true,eyebrow:str(r.eyebrow),title:str(r.title),
       cta:{label:str(r.cta?.label),href:str(r.cta?.href)},
       items,
       belt:{slat:hex(b.slat,'#ecebe7'),seam:hex(b.seam,'#8f8e8a'),rail:hex(b.rail,'#c7cad0'),
         table:hex(b.table,'#3a2417'),ink:hex(b.ink,'#f3ece2'),slats:Math.round(num(b.slats,4,2,9))},
+      style:STYLES.has(r.style)?r.style:'belt',
+      hang:{bar:hex(h.bar,'#b08d57'),cord:hex(h.cord,'#d9c9ab'),sway:num(h.sway,14,0,30),drop:num(h.drop,.3,.15,1)},
       layout:{desktop:layout(r.layout?.desktop,LAYOUT.desktop),mobile:layout(r.layout?.mobile,LAYOUT.mobile)},
       motion:{pitch:num(r.motion?.pitch,1.5,1.05,3),dwell:num(r.motion?.dwell,.35,0,.8),
         length:num(r.motion?.length,70,30,160),loop:r.motion?.loop!==false}
@@ -85,5 +92,24 @@
   /* desplazamiento de las lamas: se mueven exactamente con los platos */
   const slatOffset=(pos,g)=>-mod(pos*g.step,g.slat);
 
-  window.RestaurantConveyorModel=Object.freeze({clamp,mod,normalize,ready,stateAt,restAt,geometry,placements,slatOffset,LAYOUT});
+  /* 5.1 · péndulo de cada pieza colgada (ángulo `a` en grados, velocidad angular `w` en °/s).
+     La pieza tiende a quedarse atrás en proporción a la velocidad de la barra `v` (platos/s): si la
+     barra lleva las piezas hacia la izquierda (v>0), el pie se retrasa hacia la derecha y el ángulo
+     es negativo. Alrededor de ese objetivo oscila un muelle poco amortiguado: al parar se pasa de
+     largo, va y vuelve y se queda quieto. Nunca pasa de ±sway. Pasos de 1/240 s: estable con
+     cualquier fotograma. */
+  function swingStep(s,v,dt,sway,f=.85,zeta=.2){
+    if(!(sway>0))return {a:0,w:0};
+    const w0=2*Math.PI*f,target=clamp(-v*sway/2.5,-sway,sway),n=Math.max(1,Math.ceil(dt*240)),h=dt/n;
+    let a=s.a,w=s.w;
+    for(let k=0;k<n;k++){w+=(-w0*w0*(a-target)-2*zeta*w0*w)*h;a+=w*h;
+      if(a>sway){a=sway;if(w>0)w=0}else if(a<-sway){a=-sway;if(w<0)w=0}}
+    return {a,w};
+  }
+  /* cada pieza con su propio ritmo (cordeles de largo distinto): no se mueven en bloque */
+  const swingFreq=i=>.74+.2*mod(i*.618034,1);
+  /* 0..1: cuánto se ve la etiqueta de una pieza según lo cerca que pasa del centro */
+  const nearness=(x,g)=>clamp(1-Math.abs(x-g.cx)/(g.step*.5));
+
+  window.RestaurantConveyorModel=Object.freeze({clamp,mod,normalize,ready,stateAt,restAt,geometry,placements,slatOffset,swingStep,swingFreq,nearness,LAYOUT});
 })();

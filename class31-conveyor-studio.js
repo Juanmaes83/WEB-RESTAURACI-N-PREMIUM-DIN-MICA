@@ -110,9 +110,9 @@
     panel=el('section','studio-panel cv-panel');panel.dataset.panel='conveyor';panel.hidden=true;
     const intro=el('div','panel-intro');
     intro.append(el('p','eyebrow','CLASS 31 · CINTA'),el('h3','','Cinta'),
-      el('p','','La carta desfila en una cinta vista desde arriba. El orden de la lista es el orden de la cinta; el plato que pasa por el centro muestra su nombre, descripción y precio.'));
+      el('p','','La carta desfila en una cinta vista desde arriba o colgada de una barra (charcutería, obrador). El orden de la lista es el orden de la cinta; el plato que pasa por el centro muestra su nombre, descripción y precio.'));
     const g=el('div','cv-globals');g.dataset.cvGlobals='1';
-    const s=M().normalize(get(KEY)),D=s.layout.desktop,Mo=s.layout.mobile,B=s.belt,Mv=s.motion;
+    const s=M().normalize(get(KEY)),D=s.layout.desktop,Mo=s.layout.mobile,B=s.belt,Mv=s.motion,Hg=s.hang;
     g.append(field('Publicar sección',{type:'checkbox',value:s.enabled,path:`${KEY}.enabled`}),
       field('Antetítulo',{value:s.eyebrow,path:`${KEY}.eyebrow`}),
       field('Titular',{value:s.title,path:`${KEY}.title`}),
@@ -123,6 +123,12 @@
       range('Pausa en cada plato',`${KEY}.motion.dwell`,Mv.dwell,0,.8,.01),
       range('Recorrido por plato (scroll)',`${KEY}.motion.length`,Mv.length,30,160,1),
       field('Cinta sin fin (los platos vuelven a pasar)',{type:'checkbox',value:Mv.loop,path:`${KEY}.motion.loop`}),
+      el('p','cv-sub','Estilo'),
+      field('Cómo desfila la carta',{value:s.style,path:`${KEY}.style`,options:[['belt','Cinta vista desde arriba'],['hang','Colgado: barra con ganchos y etiqueta al pasar']]}),
+      field('Barra (colgado)',{type:'color',value:Hg.bar,path:`${KEY}.hang.bar`}),
+      field('Cordel (colgado)',{type:'color',value:Hg.cord,path:`${KEY}.hang.cord`}),
+      range('Balanceo máximo, en grados (0 = sin balanceo)',`${KEY}.hang.sway`,Hg.sway,0,30,1),
+      range('Largo del cordel',`${KEY}.hang.drop`,Hg.drop,.15,1,.01),
       el('p','cv-sub','Cinta y mesa'),
       field('Lamas',{type:'color',value:B.slat,path:`${KEY}.belt.slat`}),
       field('Juntas',{type:'color',value:B.seam,path:`${KEY}.belt.seam`}),
