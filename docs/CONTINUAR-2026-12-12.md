@@ -3,15 +3,14 @@
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
 ## Hecho y fusionado en `main`
-#97 Class 44 profundidad · #98 clip nocturno de la terraza · #99 variantes 5.5 y 5.9 (titulares) · #100 Class 45 Ruta dorada · #101 Class 46 Pantalla partida (fusionado el 12/12 tras relanzar class30/38/40, que fallaron por inestabilidad del CI y pasan en local y en el segundo intento) · #102 Class 47 Carta apilada · #105 variantes 5.3 y 5.11 Chromatic (fusionado el 12/12 con `main` traído y CI en verde) · #103 Fase G (CLS del hero 0,112 → 0,010) · #104 docs Fases C–H.
+#97 Class 44 profundidad · #98 clip nocturno de la terraza · #99 variantes 5.5 y 5.9 (titulares) · #100 Class 45 Ruta dorada · #101 Class 46 Pantalla partida (fusionado el 12/12 tras relanzar class30/38/40, que fallaron por inestabilidad del CI y pasan en local y en el segundo intento) · #102 Class 47 Carta apilada · #105 variantes 5.3 y 5.11 Chromatic (fusionado el 12/12 con `main` traído y CI en verde) · #103 Fase G (CLS del hero 0,112 → 0,010) · #104 docs Fases C–H · #106 variante 5.10 Caja de regalo (fusionado el 12/12 con 15/15 en verde y CLEAN).
 
 ## Abierto, pendiente de fusionar (con CI completa en verde y CLEAN)
-- **Variante 5.10 Caja de regalo** (`feature/caja-regalo`, PR #106): hecha y probada. Arreglo durante la prueba: `state().box.gift` (estaba fuera de `box`). Revisión visual en 1440 y 390: en móvil los pasos se salían por la derecha; ahora son una rejilla de cuatro columnas (comprobado a 360/390/430 y con aserción en la prueba). 35/35 en los dos modos; Class 35 55/55; Pedido 50/50; class5-complete y Preview real del Studio en verde; puerta móvil en verde en Chromium (WebKit no está en local: lo cubre la CI). Workflow `.github/workflows/variante-caja-regalo.yml`.
+- **Variante 5.7 Verter, cuajar y romper** (`feature/chromatic-verter`): cuarto estilo de Chromatic (`pour`). Prueba nueva 28/28 en los dos modos; 5.3/5.11 y Class 25 en verde. La CI encontró que en un equipo lento el motor se saltaba «cuajar» (dura ~180 ms): arreglado en el motor (si el fotograma anterior aún vertía, el siguiente cuaja) y vigilado con un caso de hilo principal bloqueado que falla sin el arreglo.
 - **Observación (no es de 5.10):** en modo «box» la sección conserva el titular y la entradilla del modo menú («Arma tu menú · Elige un entrante…»). Conviene un titular propio para la caja (decisión de contenido: preguntar al usuario).
 
 ## Variantes que faltan por implementar
 - **5.1 Modo colgado:** platos o piezas que cuelgan y se balancean, con etiqueta al pasar. Sobre Class 31 Cinta.
-- **5.7 Verter, cuajar y romper:** transición de Chromatic. Puede añadirse como cuarto `motion.chromaticWipeStyle` sobre el selector de #105.
 - **5.6 Titular con imágenes dentro del texto y bordes que gotean.** Está «por evaluar»: proponerlo al usuario antes de construirlo.
 - **5.2 y 5.4 necesitan vídeo:** estimar el coste y pedir aprobación antes de generar nada.
 

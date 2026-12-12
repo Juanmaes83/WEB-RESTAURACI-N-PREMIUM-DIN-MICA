@@ -50,7 +50,9 @@
      interpola de forma continua, el nombre gigante cambia letra a letra y el producto se inclina hacia el
      cursor) · 'brush' (5.11: el mundo nuevo entra bajo una pincelada, con el mismo nombre letra a letra).
      El estilo se fija al empezar cada transición: cambiarlo a mitad no rompe la que está en curso. */
-  const STYLES=['ingredient','letters','brush'];
+  /* VARIANTE 5.7 (12/12/2026) · 'pour': el color del producto nuevo se VIERTE desde arriba con un borde que
+     gotea, CUAJA cubriendo la escena y se ROMPE en trozos que caen con gravedad y descubren el producto nuevo. */
+  const STYLES=['ingredient','letters','brush','pour'];
   const wipeStyle=()=>{const v=window.RestaurantStudioConfig?.get?.('motion.chromaticWipeStyle');return STYLES.includes(v)?v:'ingredient'};
   /* nombre A → B letra a letra: la letra i cambia cuando el avance pasa por ella, con un pequeño giro */
   const letterMix=(a,b,p)=>{
@@ -67,12 +69,37 @@
     return d<0?`polygon(0% 0%,${pts.join(',')},0% 100%)`:`polygon(100% 0%,${pts.join(',')},100% 100%)`;
   };
 
+  /* 5.7 · borde del vertido: cubre de arriba abajo (b 0→1) con gotas deterministas que cuelgan del frente */
+  const DRIPS=[[6,2.2,6],[19,3,11],[31,1.8,5],[44,2.6,9],[57,2,6],[70,3.2,13],[83,2.1,7],[95,1.6,4]];
+  const dripPath=b=>{
+    const pts=[],N=96,edge=-16+b*130;
+    for(let i=N;i>=0;i--){const x=i/N*100;let y=edge+Math.sin(x*.21)*.9;
+      for(const [dx,w,l] of DRIPS)y+=l*(.6+.4*b)*Math.exp(-(((x-dx)/w)**2));
+      pts.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`)}
+    return `polygon(0% 0%,100% 0%,${pts.join(',')})`;
+  };
+  /* 5.7 · trozos: rejilla 4×3 con vértices desplazados (deterministas), cada celda partida en dos triángulos */
+  const SHARDS=(()=>{
+    const C=4,R=3,h=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
+    const V=(c,r)=>[c/C*100+(c>0&&c<C?(h(c,r)-.5)*14:0),r/R*100+(r>0&&r<R?(h(r,c+7)-.5)*16:0)];
+    const out=[];
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+      const a=V(c,r),b=V(c+1,r),cc=V(c+1,r+1),d=V(c,r+1),flip=(c+r)%2;
+      for(const tri of flip?[[a,b,cc],[a,cc,d]]:[[a,b,d],[b,cc,d]]){
+        const k=out.length,cx=(tri[0][0]+tri[1][0]+tri[2][0])/3;
+        out.push({poly:`polygon(${tri.map(([x,y])=>`${x.toFixed(2)}% ${y.toFixed(2)}%`).join(',')})`,
+          dx:(cx-50)/50*7+(h(k,3)-.5)*4,rot:(h(k,9)-.5)*70,delay:(R-1-r)*.06+h(k,5)*.16});
+      }
+    }
+    return out;
+  })();
+
   const INTENSITY={suave:{sweep:108,peak:1.42,rot:5,heroDip:.90,blur:4},
     cinematica:{sweep:128,peak:1.68,rot:8,heroDip:.84,blur:7},
     intensa:{sweep:150,peak:1.95,rot:12,heroDip:.78,blur:10}};
 
   let section=null,shell=null,stage=null,worldA=null,worldB=null,titleA=null,titleB=null;
-  let heroA=null,heroB=null,heroFloor=null,decorWrap=null,ingredient=null,vignette=null;
+  let heroA=null,heroB=null,heroFloor=null,decorWrap=null,ingredient=null,vignette=null,pour=null,shards=[];
   let runStyle='ingredient',heroWrap=null;
   let sourceBadge=null,meta=null,titleSmall=null,desc=null,counter=null,detailBtn=null,prevBtn=null,nextBtn=null;
   let hint=null,studioCard=null;
@@ -188,6 +215,7 @@
       <div class="cw-decor" aria-hidden="true"></div>
       <div class="cw-hero" aria-hidden="true"><div class="cw-hero-floor"></div>
         <img class="cw-hero-img cw-hero-a" alt=""><img class="cw-hero-img cw-hero-b" alt=""></div>
+      <div class="cw-pour" aria-hidden="true"></div>
       <div class="cw-copy">
         <p class="cw-source"></p><p class="cw-meta"></p>
         <h3 class="cw-name"></h3><p class="cw-desc"></p>
@@ -202,6 +230,7 @@
     worldA=$('.cw-world-a',stage);worldB=$('.cw-world-b',stage);vignette=$('.cw-vignette',stage);
     titleA=$('.cw-giant-a',stage);titleB=$('.cw-giant-b',stage);decorWrap=$('.cw-decor',stage);heroWrap=$('.cw-hero',stage);
     heroA=$('.cw-hero-a',stage);heroB=$('.cw-hero-b',stage);heroFloor=$('.cw-hero-floor',stage);
+    pour=$('.cw-pour',stage);shards=SHARDS.map(sh=>{const e=document.createElement('span');e.className='cw-shard';e.style.clipPath=sh.poly;pour.append(e);return e});
     ingredient=$('.cw-ingredient',stage);sourceBadge=$('.cw-source',stage);meta=$('.cw-meta',stage);
     titleSmall=$('.cw-name',stage);desc=$('.cw-desc',stage);counter=$('.cw-counter',stage);
     detailBtn=$('.cw-detail',stage);prevBtn=$('.cw-prev',stage);nextBtn=$('.cw-next',stage);hint=$('.cw-hint',stage);
@@ -245,7 +274,7 @@
     const fh=frontHero==='a'?heroA:heroB,oh=frontHero==='a'?heroB:heroA;
     setWorld(fw,item);setGiant(ft,item);setHero(fh,item);setDecor(item);setCopy(item,i);
     fw.style.opacity='1';fw.style.transform='scale(1)';ow.style.opacity='0';
-    worldA.style.clipPath='';worldB.style.clipPath='';stage.dataset.cwStyle=wipeStyle();
+    worldA.style.clipPath='';worldB.style.clipPath='';stage.dataset.cwStyle=wipeStyle();resetPour();
     ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';ot.style.opacity='0';
     fh.style.opacity='1';fh.style.transform='translate(-50%,-50%) scale(1)';fh.style.filter='none';oh.style.opacity='0';
     heroFloor.style.opacity='.7';heroFloor.style.transform='translate(-50%,-50%) scale(1)';
@@ -310,7 +339,22 @@
     ingredient.style.opacity='0';
     ft.innerHTML=letterMix(from.word||from.name,to.word||to.name,smooth(.12,.88,p));
     ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';it.style.opacity='0';
-    if(runStyle==='letters'){
+    if(runStyle!=='pour')resetPour();
+    if(runStyle==='pour'){
+      /* verter (.04–.42) → cuajar (hasta .56; el mundo cambia debajo en .5) → romper (.56–.96) */
+      let pourT=smooth(.04,.42,p),brk=clamp((p-.56)/.40,0,1);const swapped=p>=.5;
+      /* nunca se salta «cuajar»: en un equipo lento dos fotogramas seguidos pueden caer antes y
+         después de esa fase (dura ~14 % de la transición); si el anterior aún vertía, éste cuaja */
+      if(brk>0&&pour.dataset.phase==='pour'){pourT=1;brk=0}
+      pour.style.setProperty('--cw-pour',to.accent||'#ff6a3c');pour.style.setProperty('--cw-pour-deep',to.bg||'#0b0b09');
+      pour.style.opacity=p>.02&&brk<1?'1':'0';pour.style.clipPath=pourT<1?dripPath(pourT):'none';
+      pour.dataset.phase=brk>0?'break':pourT>=1?'set':p>.02?'pour':'';
+      fw.style.opacity=swapped?'0':'1';fw.style.transform='scale(1)';
+      iw.style.opacity=swapped?'1':'0';iw.style.transform='scale(1)';iw.style.clipPath='';
+      shards.forEach((e,i)=>{const sh=SHARDS[i],l=clamp((brk-sh.delay)/(1-sh.delay),0,1);
+        e.style.transform=l?`translate(${(sh.dx*l).toFixed(2)}vw,${(l*l*125).toFixed(2)}vh) rotate(${(sh.rot*l).toFixed(1)}deg)`:'none';
+        e.style.opacity=String(1-smooth(.6,1,l))});
+    }else if(runStyle==='letters'){
       const c=smooth(.08,.92,p);
       fw.style.setProperty('--cw-bg',mixColor(from.bg||'#0b0b09',to.bg||'#0b0b09',c));
       fw.style.setProperty('--cw-accent',mixColor(from.accent||'#ff6a3c',to.accent||'#ff6a3c',c));
@@ -321,8 +365,12 @@
     }
   }
 
+  function resetPour(){
+    if(!pour)return;pour.style.opacity='0';pour.style.clipPath='';delete pour.dataset.phase;
+    shards.forEach(e=>{e.style.transform='none';e.style.opacity='1'});
+  }
   function applyFrameReduced(p){
-    const to=items[toIndex],from=items[fromIndex];if(!to||!from)return;
+    const to=items[toIndex],from=items[fromIndex];if(!to||!from)return;resetPour();
     const fw=frontWorld==='a'?worldA:worldB,iw=frontWorld==='a'?worldB:worldA;
     fw.style.opacity=String(1-p);iw.style.opacity=String(p);iw.style.transform='scale(1)';
     const ft=frontTitle==='a'?titleA:titleB,it=frontTitle==='a'?titleB:titleA;
@@ -503,7 +551,7 @@
       <label>Intensidad
         <select class="cw-intensity-select"><option value="suave">Suave</option><option value="cinematica">Cinemática</option><option value="intensa">Intensa</option></select></label>
       <label>Transición
-        <select class="cw-style-select"><option value="ingredient">Ingrediente gigante</option><option value="letters">Nombre letra a letra y color interpolado</option><option value="brush">Pincelada</option></select></label>
+        <select class="cw-style-select"><option value="ingredient">Ingrediente gigante</option><option value="letters">Nombre letra a letra y color interpolado</option><option value="brush">Pincelada</option><option value="pour">Verter, cuajar y romper</option></select></label>
       <label>Duración (ms)
         <input class="cw-duration" type="range" min="600" max="1300" step="50"></label>
       <div class="cw-studio-actions">
@@ -539,7 +587,7 @@
     const dur=$('.cw-duration',studioCard);if(dur&&document.activeElement!==dur)dur.value=String(durationMs());
     const sty=$('.cw-style-select',studioCard);if(sty&&document.activeElement!==sty)sty.value=wipeStyle();
     const st=$('.cw-studio-state',studioCard);if(st)st.textContent=
-      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · ${({ingredient:'barrido de ingrediente',letters:'letra a letra',brush:'pincelada'})[wipeStyle()]}`;
+      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · ${({ingredient:'barrido de ingrediente',letters:'letra a letra',brush:'pincelada',pour:'verter, cuajar y romper'})[wipeStyle()]}`;
     const b=$('.cw-studio-activate',studioCard);if(b)b.textContent=isWipe()?'En uso':'Activar';
   }
   function activateFromStudio(preview){

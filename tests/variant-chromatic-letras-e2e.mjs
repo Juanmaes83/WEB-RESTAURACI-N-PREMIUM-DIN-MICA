@@ -136,7 +136,7 @@ const visibleGiant=page=>page.evaluate(()=>[...document.querySelectorAll('.cw-gi
   ok(!!sel,'el Studio muestra el selector «Transición» en la tarjeta de Chromatic');
   if(sel){
     const opts=await page.$$eval('.cw-style-select option',o=>o.map(x=>x.value));
-    ok(JSON.stringify(opts)===JSON.stringify(['ingredient','letters','brush']),'el selector ofrece ingrediente, letra a letra y pincelada',opts);
+    ok(JSON.stringify(opts)===JSON.stringify(['ingredient','letters','brush','pour']),'el selector ofrece ingrediente, letra a letra, pincelada y verter (5.7)',opts);
     await page.selectOption('.cw-style-select','letters');
     await page.waitForFunction(()=>window.RestaurantStudioConfig.get('motion.chromaticWipeStyle')==='letters',null,{timeout:4000}).catch(()=>{});
     ok(await page.evaluate(()=>window.RestaurantStudioConfig.get('motion.chromaticWipeStyle'))==='letters','elegir en el Studio guarda el estilo');
