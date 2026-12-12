@@ -1125,3 +1125,48 @@ window.RestaurantDefaults.modules.menuStack={enabled:false};
    conserva ahí sus claves). `a` y `b` son ids de platos de la carta. */
 window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
 window.RestaurantDefaults.modules.splitCompare={enabled:false,a:'dish-01',b:'dish-04'};
+/* CLASS 48 — Destapar (`modules.uncover`): apagado por defecto. Fotos de DEMOSTRACIÓN (Nano Banana 2,
+   ver assets/uncover/PROVENANCE.json): tres platos de la carta de LÚMINA llegan tapados (campana de
+   plata, cocotte de hierro y campana de cobre). Cada plato: foto tapada, destapada y la tapa recortada
+   en su caja `lid`; piezas sobre la foto destapada. El Pedido (Class 32) usa el id de la carta. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.uncover={
+  enabled:false,
+  demoMedia:true,
+  trigger:'tap',
+  fresh:true,
+  steam:{on:true,color:'#f4efe6',amount:1},
+  utensil:{media:{src:'assets/uncover/lumina/pinzas.webp'},tip:{x:.0075,y:.9874},width:.3,angle:0},
+  dishes:[
+    {id:'lubina',dishId:'dish-04',name:'Lubina salvaje',vessel:'Campana de plata',accent:'#d9a441',
+      story:'Sale de la cocina bajo campana para que llegue a la mesa con el vapor del azafrán.',
+      en:{vessel:'Silver cloche',story:'It leaves the kitchen under a cloche so it reaches the table with the saffron steam still rising.'},
+      media:{closed:{src:'assets/uncover/lumina/lubina-tapado.webp'},open:{src:'assets/uncover/lumina/lubina-abierto.webp'},lid:{src:'assets/uncover/lumina/lubina-tapa.webp'}},
+      lid:{x:.2517,y:.192,w:.5075,h:.5725},steam:{x:.5,y:.6,w:.36},
+      pieces:[
+        {id:'lomo',name:'Lomo de lubina',text:'Piel crujiente, sellada sólo por un lado.',x:.49,y:.6,en:{name:'Sea bass loin',text:'Crisp skin, seared on one side only.'}},
+        {id:'cebolleta',name:'Cebolleta a la brasa',text:'Tierna por dentro, tostada en las brasas.',x:.31,y:.67,en:{name:'Charred spring onion',text:'Tender inside, toasted over the embers.'}},
+        {id:'hinojo',name:'Hinojo',text:'Láminas finas, aliñadas en crudo.',x:.64,y:.58,en:{name:'Fennel',text:'Thin raw shavings, lightly dressed.'}}
+      ]},
+    {id:'presa',dishId:'dish-05',name:'Presa ibérica',vessel:'Cocotte de hierro',accent:'#c2705a',
+      story:'Reposa tapada en la cocotte: el calor del hierro termina la presa camino de la mesa.',
+      en:{vessel:'Cast-iron cocotte',story:'It rests covered in the cocotte: the heat of the iron finishes the presa on its way to the table.'},
+      media:{closed:{src:'assets/uncover/lumina/presa-tapado.webp'},open:{src:'assets/uncover/lumina/presa-abierto.webp'},lid:{src:'assets/uncover/lumina/presa-tapa.webp'}},
+      lid:{x:.2358,y:.3951,w:.5192,h:.3583},steam:{x:.48,y:.6,w:.34},
+      pieces:[
+        {id:'presa',name:'Presa ibérica',text:'Rosada por dentro: el corte enseña el punto.',x:.4,y:.66,inside:{src:'assets/uncover/lumina/presa-interior.webp'},en:{name:'Iberian presa',text:'Pink inside: the cut shows how it is cooked.'}},
+        {id:'cebolleta',name:'Cebolleta y ajo tierno',text:'Asados junto a la carne.',x:.62,y:.66,en:{name:'Spring onion and green garlic',text:'Roasted next to the meat.'}},
+        {id:'pure',name:'Puré de berenjena ahumada',text:'La base del plato, con humo de encina.',x:.31,y:.73,en:{name:'Smoked aubergine purée',text:'The base of the dish, smoked over holm oak.'}}
+      ]},
+    {id:'alcachofa',dishId:'dish-03',name:'Alcachofa a la brasa',vessel:'Campana de cobre',accent:'#b8873f',
+      story:'La campana guarda el humo de las brasas hasta que se levanta en la mesa.',
+      en:{vessel:'Copper cloche',story:'The cloche holds the smoke from the embers until it is lifted at the table.'},
+      media:{closed:{src:'assets/uncover/lumina/alcachofa-tapado.webp'},open:{src:'assets/uncover/lumina/alcachofa-abierto.webp'},lid:{src:'assets/uncover/lumina/alcachofa-tapa.webp'}},
+      lid:{x:.2283,y:.2746,w:.5442,h:.5335},steam:{x:.5,y:.62,w:.36},
+      pieces:[
+        {id:'alcachofa',name:'Alcachofa a la brasa',text:'Glaseada: las hojas se caramelizan.',x:.42,y:.65,en:{name:'Charred artichoke',text:'Glazed: the leaves caramelise.'}},
+        {id:'avellana',name:'Avellana tostada',text:'Crujiente, en grano.',x:.3,y:.745,en:{name:'Toasted hazelnut',text:'Crunchy, left whole.'}},
+        {id:'flor',name:'Flores comestibles',text:'Violeta y caléndula, para el color.',x:.5,y:.585,en:{name:'Edible flowers',text:'Violet and calendula, for colour.'}}
+      ]}
+  ]
+};

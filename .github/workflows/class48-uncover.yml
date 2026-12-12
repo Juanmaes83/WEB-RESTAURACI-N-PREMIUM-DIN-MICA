@@ -1,0 +1,55 @@
+name: Class 48 Destapar
+
+on:
+  pull_request:
+    paths:
+      - 'class48-uncover-*.js'
+      - 'styles-v48.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'presets/NAMI-DESTAPAR.json'
+      - 'assets/uncover/**'
+      - 'tests/class48-*.mjs'
+      - 'tests/record-uncover-video.mjs'
+      - '.github/workflows/class48-uncover.yml'
+  push:
+    branches:
+      - feature/destapar-class48
+
+jobs:
+  class48:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis y JSON
+        run: |
+          for f in class48-uncover-model.js class48-uncover-engine.js class48-uncover-studio.js class4-runtime-guard.js class4-config.js tests/class48-uncover-e2e.mjs; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('presets/NAMI-DESTAPAR.json','utf8'));JSON.parse(require('fs').readFileSync('assets/uncover/PROVENANCE.json','utf8'))"
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Destapar · con red
+        run: node tests/class48-uncover-e2e.mjs
+      - name: Destapar · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class48-uncover-e2e.mjs
+      - name: Regresión · Pedido, Obrador y Rayos X
+        run: |
+          node tests/class32-order-e2e.mjs
+          node tests/class42-oven-to-box-e2e.mjs
+          node tests/class33-xray-e2e.mjs
+      - name: Regresión · Project State y Preview real del Studio
+        run: |
+          node tests/project-model.mjs
+          node tests/studio-real-preview-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: class48-uncover-evidence
+          path: tests/screenshots/class48-uncover/
