@@ -23,6 +23,7 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - Aprobado por el usuario («Sí, empieza»), con hasta 50 créditos de imagen y **sin vídeo**. Rama `feature/destapar-class48`; documento `docs/CLASS-48-UNCOVER.md`.
 - Hecho: modelo, motor, panel de Studio, carga progresiva, LÚMINA en los valores por defecto (apagado) y NAMI en `presets/NAMI-DESTAPAR.json` (Pedido simulado). 22 imágenes DEMO Nano Banana 2 con `assets/uncover/PROVENANCE.json`. **Gasto: 27 créditos** (saldo 427,25).
 - Pruebas: `tests/class48-uncover-e2e.mjs` 63/63 con red y con recursos locales; regresiones en serie (ver el PR). Evidencia: capturas en `tests/screenshots/class48-uncover/` y MP4 locales en `tests/video/uncover-*.mp4`.
+- PR #127. El primer CI falló en `performance-contract` por una carrera previa de `tests/mobile-first-product-gate.mjs`: la espera nombraba `RestaurantHalfOrbit` sin `window.`, así que lanzaba ReferenceError si el motor aún no había cargado. Corregido en el mismo PR (commit `017d6f1`).
 - Siguiente, si el usuario lo aprueba: 5.14 Vapor, 5.15 Toppings al cursor y 5.16 Contador de hornada (sin medios de pago).
 
 ### Cierre 12/12/2026 (noche): las cuatro tareas aprobadas, en `main`
