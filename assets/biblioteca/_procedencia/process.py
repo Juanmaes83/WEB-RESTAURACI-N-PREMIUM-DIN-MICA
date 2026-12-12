@@ -8,8 +8,8 @@ man={i['id']:i for i in json.load(open(B+'/manifest.json',encoding='utf-8'))}
 jobs=json.load(open(B+'/jobs.json',encoding='utf-8')) if os.path.exists(B+'/jobs.json') else {}
 sess=None
 SESS={}
-ISNET_FAM={'asiatico-compartir':'isnet-general-use'}
-NOPLATE={'hamburgueseria','asiatico-compartir','pasteleria-piezas','chocolateria','bodega','bebidas','anatomia-club','heladeria'}
+ISNET_FAM={k:'isnet-general-use' for k in ('asiatico-compartir','postres','pasteleria','bebidas-vinos','bebidas-cocteles','bebidas-copas','bebidas-champagne','bebidas-cervezas')}  # vistas a 35° y cristal
+NOPLATE={'postres','pasteleria','hamburgueseria','asiatico-compartir','pasteleria-piezas','chocolateria','bodega','bebidas','anatomia-club','heladeria'}
 OVR=json.load(open(B+'/overrides.json')) if os.path.exists(B+'/overrides.json') else {}
 FOODONLY=set(open(B+'/foodonly.txt').read().split()) if os.path.exists(B+'/foodonly.txt') else set()
 for line in open(sys.argv[1]):

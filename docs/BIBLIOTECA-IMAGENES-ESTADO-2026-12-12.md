@@ -44,3 +44,10 @@ Tras el lote 2 quedaban 96.
 Recortes rehechos a mano (la detección Hough del plato falla con soportes no redondos y con bordes oscuros): montaditos, rabo de toro, boquerones y pulpo con isnet conservando el soporte; carrillera y jamón sólo con la comida (su plato no se separa limpio). Anotado en `post` de cada uno.
 Regla nueva: con pizarra, tabla, fuente ovalada o plato rectangular, no usar Hough; isnet de objeto completo.
 Quedan 62: asiático 4, pastelería 4, internacional 10, árabe-turca 12, postres 8, bebidas 24.
+
+## Lote 4 (12/12) · rama `feature/biblioteca-lote4` · MANIFIESTO COMPLETO
+63 trabajos Nano Banana 2 (62 imágenes + 1 regeneración; 94,5 créditos; saldo 463,25): asiático 4, pastelería 4, internacional 10, árabe-turca 12, postres 8, bebidas 24.
+Prompts corregidos antes de generar (en `prompts-corregidos-y-descartes.json`): postres a 35° con plato gris carbón y tartas con soporte de pizarra (la vajilla blanca a 35° se pierde); bebidas sobre fondo carbón con luz de contorno (el cristal arrastraba el gris claro y dejaba halo). Tarta Sacher regenerada: la primera traía el rótulo «Sacher».
+Recorte: isnet para 35° y bebidas; mochi rehecho sin Hough (inventaba un círculo bajo la pizarra).
+Validación (1440 y 390, 0 errores): `split4-*` en Pantalla partida, `tt4-*` en Mesa giratoria (postres, tartas, vinos y champagne, cócteles, copas, cervezas), `box4-varios` en la Caja (soportes no redondos).
+Pendiente siguiente: presets DEMO por bloque, `catalogo.json` y PROVENANCE por familia.

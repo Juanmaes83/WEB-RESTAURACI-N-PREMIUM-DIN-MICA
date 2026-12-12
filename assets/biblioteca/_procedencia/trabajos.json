@@ -1548,5 +1548,873 @@
   ],
   "model": "nano_banana_flash (Nano Banana 2)",
   "demo": true
+ },
+ "poke-salmon": {
+  "job": "40b6b3e8-170d-4f91-b951-e5c3fe56d48c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131514_40b6b3e8-170d-4f91-b951-e5c3fe56d48c.png",
+  "file": "assets/biblioteca/asiatico/poke-salmon.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 119398,
+  "sha256": "aad25a32c1f56229252d072b929520891ec08bddc8bc1a002b7cd93b82605029",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "mochi": {
+  "job": "ae1b51b3-8cd0-4958-8d51-a4d36e08d372",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131513_ae1b51b3-8cd0-4958-8d51-a4d36e08d372.png",
+  "file": "assets/biblioteca/asiatico/mochi.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use, objeto completo con su pizarra, sin detección de plato: Hough inventaba un círculo), componente mayor, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 72016,
+  "sha256": "af25363ebba6dbfefa5952ad4934296302a9a73a42be2c763bccbccd4755f5d6",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tarta-fresas": {
+  "job": "6260569e-c4fd-4f48-9553-2bb6fd5a7d15",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131514_6260569e-c4fd-4f48-9553-2bb6fd5a7d15.png",
+  "file": "assets/biblioteca/pasteleria/tarta-fresas.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 146248,
+  "sha256": "8dd51389a4aa756cc63a473e15da99dabd50de377b5b2328508d927433ddafca",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tarta-zanahoria": {
+  "job": "90cd548e-dd9a-4795-8db4-dfa7f322f18d",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131514_90cd548e-dd9a-4795-8db4-dfa7f322f18d.png",
+  "file": "assets/biblioteca/pasteleria/tarta-zanahoria.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 156566,
+  "sha256": "9dada69417e55e698beaa73b2b32a75a6aa11f00dc09a00cdb0fc56a08bff5bb",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tarta-sacher": {
+  "job": "9deef357-3eb8-4675-8540-f6d374260cbf",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_132228_9deef357-3eb8-4675-8540-f6d374260cbf.png",
+  "file": "assets/biblioteca/pasteleria/tarta-sacher.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 54750,
+  "sha256": "4d61a09e7e2442a931f46cb1bc62e5faa135e120c573a96cc90bc3618fa6561c",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "ramen-tonkotsu": {
+  "job": "5b2391d8-fdee-4283-9699-3ca14a59874c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131519_5b2391d8-fdee-4283-9699-3ca14a59874c.png",
+  "file": "assets/biblioteca/asiatico/ramen-tonkotsu.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 130442,
+  "sha256": "69bb855e22fd9a6aa8927cac09c6d623ce6915b5c44ac3cbbc6a637e741a3cba",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tarta-queso-vasca": {
+  "job": "d4e8b502-c867-4e2e-9804-50ab2d437607",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131519_d4e8b502-c867-4e2e-9804-50ab2d437607.png",
+  "file": "assets/biblioteca/pasteleria/tarta-queso-vasca.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 141636,
+  "sha256": "4f27ba69097491f718dce3de16a874552746985070b72b60b2a09080cf8a18c6",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tempura-langostinos": {
+  "job": "63cb226b-0282-47d9-96ed-99ee754bf2da",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131519_63cb226b-0282-47d9-96ed-99ee754bf2da.png",
+  "file": "assets/biblioteca/asiatico/tempura-langostinos.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 97644,
+  "sha256": "0c13298be2ef84f7a49e5a8d19c2a6c05d4203ac3ed3e0b42d86a313ac93f957",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "curry-verde": {
+  "job": "f7c9ee8b-425c-49f9-b7e3-efc6da635c12",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131527_f7c9ee8b-425c-49f9-b7e3-efc6da635c12.png",
+  "file": "assets/biblioteca/internacional/curry-verde.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 101418,
+  "sha256": "7d5cb14783cd88d6b75309f2f0962cfcd866bfddb64997e591bcdb5ea983d831",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pad-thai": {
+  "job": "cef397e5-28cc-44ce-9fa8-b2addd9f1b72",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131527_cef397e5-28cc-44ce-9fa8-b2addd9f1b72.png",
+  "file": "assets/biblioteca/internacional/pad-thai.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 117532,
+  "sha256": "53d598ad4d1e5340e010239fe7a40d700f51c0660a4ddd1742e08e4680d4f4d0",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "bibimbap": {
+  "job": "52dd9b82-bd79-49d5-ac53-8a46ec129829",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131532_52dd9b82-bd79-49d5-ac53-8a46ec129829.png",
+  "file": "assets/biblioteca/internacional/bibimbap.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 148654,
+  "sha256": "a250c728c19f1ffe19eb892619fb6f83a4ef190b1afee79d26bdcbdecd7928de",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pho-bo": {
+  "job": "4791553e-8328-400b-95f9-b02f5cfb45cd",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131530_4791553e-8328-400b-95f9-b02f5cfb45cd.png",
+  "file": "assets/biblioteca/internacional/pho-bo.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 127406,
+  "sha256": "673f54611fb14251d9b580e7ea6bca0197d68dcefceabebcd9f9fe37262558eb",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "katsu-curry": {
+  "job": "f0a3d22a-5d01-4ca3-8752-45bd3a2280a9",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131535_f0a3d22a-5d01-4ca3-8752-45bd3a2280a9.png",
+  "file": "assets/biblioteca/internacional/katsu-curry.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 105674,
+  "sha256": "d03091f7fd9993f5d769b4d06eb922755bc33baa16bbe8e11b0308c8bc5e4271",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "risotto-setas": {
+  "job": "ec536c7c-5f7b-4f09-9dc2-ffab96839bc2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131535_ec536c7c-5f7b-4f09-9dc2-ffab96839bc2.png",
+  "file": "assets/biblioteca/internacional/risotto-setas.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 130930,
+  "sha256": "5d9e7059ffac0d982f9d6bc6b067c432d39c133ad8eab7e4ffe12d3460bbbcc8",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pasta-carbonara": {
+  "job": "f4379a8f-4f3d-489f-a3f7-b9c3f8de1af2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131536_f4379a8f-4f3d-489f-a3f7-b9c3f8de1af2.png",
+  "file": "assets/biblioteca/internacional/pasta-carbonara.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 112572,
+  "sha256": "fed0a7af777be1087a1f95e9210c86b092d6aabf55f2f072305c7e3d8c8c6f68",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pollo-teriyaki": {
+  "job": "376a49a6-319d-4179-8a1f-da509aba2bd7",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131533_376a49a6-319d-4179-8a1f-da509aba2bd7.png",
+  "file": "assets/biblioteca/internacional/pollo-teriyaki.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 136544,
+  "sha256": "887149094bf11b190cd20fa34f7dac9b6e327218db0d43e3c6d4d84f8bc8135d",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "moussaka": {
+  "job": "87e833d5-2f03-4289-95c4-c51814fa7ebe",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131540_87e833d5-2f03-4289-95c4-c51814fa7ebe.png",
+  "file": "assets/biblioteca/internacional/moussaka.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 82150,
+  "sha256": "c8ff67d99c4393b4fa63b0e6841f64df5e6e1e3d7965ba39038288c38ccab869",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pizza-napolitana": {
+  "job": "fa0859ad-4432-4c5f-9bd6-c825f9c8f05c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131540_fa0859ad-4432-4c5f-9bd6-c825f9c8f05c.png",
+  "file": "assets/biblioteca/internacional/pizza-napolitana.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 164306,
+  "sha256": "e7d2cac00ef5a182b524a34f7b1a1caf7ef77b7e1e69f6dba43f285ddaf12ac5",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "falafel": {
+  "job": "3b977720-6039-4288-91a8-2339afa51848",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131546_3b977720-6039-4288-91a8-2339afa51848.png",
+  "file": "assets/biblioteca/arabe-turca/falafel.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 165832,
+  "sha256": "31e409aa9a94b4fc5dc42f1d87454e0f7af917274b84a5407cc0028a71e0f470",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "hummus": {
+  "job": "a5aad975-8332-468d-bad8-5fab3f9f71c0",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131545_a5aad975-8332-468d-bad8-5fab3f9f71c0.png",
+  "file": "assets/biblioteca/arabe-turca/hummus.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 135060,
+  "sha256": "1e2806728b205c26782081d2a49830ea7ba96d738a787c1466e6cb7e03dbc9db",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "shawarma-pollo": {
+  "job": "935d5cc1-ef71-4472-8583-f89c47e28155",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131548_935d5cc1-ef71-4472-8583-f89c47e28155.png",
+  "file": "assets/biblioteca/arabe-turca/shawarma-pollo.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 184986,
+  "sha256": "60fd626f46efba53011152899d4d80f155e5f8fa47750680020a3beb11fdb55a",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pide": {
+  "job": "f04ad999-3cd4-419f-83b5-48a491f54b85",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131551_f04ad999-3cd4-419f-83b5-48a491f54b85.png",
+  "file": "assets/biblioteca/arabe-turca/pide.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 85726,
+  "sha256": "8d0f95102b8db0d096364c6c26ecc807344cfb190eac03b17125978d3675428c",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "cuscus": {
+  "job": "c306e11d-b86d-4cc3-9800-3add4a8bd7b6",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131553_c306e11d-b86d-4cc3-9800-3add4a8bd7b6.png",
+  "file": "assets/biblioteca/arabe-turca/cuscus.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 186694,
+  "sha256": "ac1e228783f169333b877c77dddb1a7f43751b27bfd998d47ea4d93e7eacccf8",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "lahmacun": {
+  "job": "d7ec4992-e4c5-4aed-adfc-b8f1c21ba1f4",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131553_d7ec4992-e4c5-4aed-adfc-b8f1c21ba1f4.png",
+  "file": "assets/biblioteca/arabe-turca/lahmacun.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 182564,
+  "sha256": "ffd96b4e81810231966694982fa4ba744d5c22db07150d11558213906e40c760",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tajin-cordero": {
+  "job": "de4bf1df-f10d-4f3a-8ef5-e9b266cda112",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131553_de4bf1df-f10d-4f3a-8ef5-e9b266cda112.png",
+  "file": "assets/biblioteca/arabe-turca/tajin-cordero.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 155508,
+  "sha256": "7bee812f7bb80b0cc879ebe8dc0e80b1e3cbb7371300a77da659bf336f7ee84a",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "kebab-adana": {
+  "job": "77ec0193-2a89-46d1-93e7-9f98dee3d46d",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131551_77ec0193-2a89-46d1-93e7-9f98dee3d46d.png",
+  "file": "assets/biblioteca/arabe-turca/kebab-adana.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 190830,
+  "sha256": "8425ec5cd7bcedfec90f81c8aee8a72114bbe34b97f414938ae2a5b53cbc8ce4",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "mezze": {
+  "job": "bdba9269-34bb-421b-b2d0-c0e003f07242",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131559_bdba9269-34bb-421b-b2d0-c0e003f07242.png",
+  "file": "assets/biblioteca/arabe-turca/mezze.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 167224,
+  "sha256": "ff5b3bbd6f1e60e483baa8f01f27fdda633a0282ccf49d5795381fb0dfbdd0ad",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "kunefe": {
+  "job": "afa18a62-6574-4838-a122-81714f578a17",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131604_afa18a62-6574-4838-a122-81714f578a17.png",
+  "file": "assets/biblioteca/arabe-turca/kunefe.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 165332,
+  "sha256": "de83ba8203641b65db9b71e9522e5a4cdebf7d3abb1ff3be4f41fd7688c35dfb",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "baklava": {
+  "job": "e84cb783-8c5b-4312-a090-064584ef72d9",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131606_e84cb783-8c5b-4312-a090-064584ef72d9.png",
+  "file": "assets/biblioteca/arabe-turca/baklava.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 131364,
+  "sha256": "77a084a6dd6438be03832f8135f480ee7223ea7ce08bdc8d6ae6bc3f961a4ae5",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tarta-queso": {
+  "job": "0c93f1e5-5296-4580-8cdb-64e62c4245ea",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131608_0c93f1e5-5296-4580-8cdb-64e62c4245ea.png",
+  "file": "assets/biblioteca/postres/tarta-queso.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 58834,
+  "sha256": "a1c30b70f1b6d92fe94c8ac54631b85fbc9250aa9fe1864ce8aba7266c730670",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "manti": {
+  "job": "45b39480-37ee-4c71-abd6-3eb0762248a4",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131604_45b39480-37ee-4c71-abd6-3eb0762248a4.png",
+  "file": "assets/biblioteca/arabe-turca/manti.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 129022,
+  "sha256": "998d848ff871666246aea082058dd2319b2bba8c57aaacacf5454db82e70eac3",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "torrija": {
+  "job": "4694228b-27bf-423b-9efc-952036b60be3",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131609_4694228b-27bf-423b-9efc-952036b60be3.png",
+  "file": "assets/biblioteca/postres/torrija.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 207094,
+  "sha256": "6de527fe352ff05fd0acce7ed50db07f67451cd04c99f7fdc8b4aa9d26e450c7",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "coulant": {
+  "job": "ddd9960a-2192-4a72-961d-88025e3f9cff",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131609_ddd9960a-2192-4a72-961d-88025e3f9cff.png",
+  "file": "assets/biblioteca/postres/coulant.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 82094,
+  "sha256": "31eef6154bfa63894b5270c247853cd2b4d06fcd59884a2a235ec314dfe7b5fe",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "crema-catalana": {
+  "job": "8cc3a6f3-6aa9-49b1-9c11-60aef724c937",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131610_8cc3a6f3-6aa9-49b1-9c11-60aef724c937.png",
+  "file": "assets/biblioteca/postres/crema-catalana.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 162340,
+  "sha256": "a251b1f6c4c44b53374221c6c26874962e8f92473437202164d9b95c0945f009",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "flan": {
+  "job": "dbf150db-1e86-4e3c-bb56-ae97d39faa74",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131613_dbf150db-1e86-4e3c-bb56-ae97d39faa74.png",
+  "file": "assets/biblioteca/postres/flan.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 86040,
+  "sha256": "88cd2b08b22193cb48d73bfb164ceb94778c42ac4ce3edfbb5549349b7393b1f",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "milhojas": {
+  "job": "4db0e80e-d539-45cf-86e0-4b7b033461da",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131621_4db0e80e-d539-45cf-86e0-4b7b033461da.png",
+  "file": "assets/biblioteca/postres/milhojas.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 86848,
+  "sha256": "5607a28be92f1308d04af572c93a045bbd20520a8997a2f13b6f9981cd67b391",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tiramisu": {
+  "job": "58f52829-80bd-407c-9d6c-a8ddf2cf0bde",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131619_58f52829-80bd-407c-9d6c-a8ddf2cf0bde.png",
+  "file": "assets/biblioteca/postres/tiramisu.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 85844,
+  "sha256": "2715f39c7d9fca1ac9139d1c4755999652bc51836d288f5de9aab6c2fd998370",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "copa-tinto": {
+  "job": "b560317a-eb75-46d2-84bf-801f318628d5",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131623_b560317a-eb75-46d2-84bf-801f318628d5.png",
+  "file": "assets/biblioteca/bebidas-vinos/copa-tinto.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 37264,
+  "sha256": "edc5dec37dc2197f50c199c9f9b5fb7f091e0fa8a78e81e6764b0ea2258bc0a5",
+  "size": [
+   383,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "copa-blanco": {
+  "job": "a6e3cca6-3727-4c97-9773-0778a7658ea7",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131623_a6e3cca6-3727-4c97-9773-0778a7658ea7.png",
+  "file": "assets/biblioteca/bebidas-vinos/copa-blanco.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 37730,
+  "sha256": "cc4664e0a33b263ebc93ce7c8512f2904b0a4f42632e04a61292c03e820c0e6d",
+  "size": [
+   336,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pavlova": {
+  "job": "53824eae-ef67-4d99-9d61-ae95328e8df4",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131623_53824eae-ef67-4d99-9d61-ae95328e8df4.png",
+  "file": "assets/biblioteca/postres/pavlova.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 88818,
+  "sha256": "0647e57da7fa78dd057db9b20972bd28f59e5ea313829ded731c3c956839def4",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "mojito": {
+  "job": "fc8f2c0d-d883-41bd-8764-9fa20c491e2f",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131626_fc8f2c0d-d883-41bd-8764-9fa20c491e2f.png",
+  "file": "assets/biblioteca/bebidas-cocteles/mojito.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 66976,
+  "sha256": "428d6be237f833fe97054f1c00cf5eab1d89e00ddc82dfc8e88d9470bfcbcbf5",
+  "size": [
+   417,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "copa-rosado": {
+  "job": "a8e54a36-075a-485a-9a9c-28a7a7afa7cb",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131624_a8e54a36-075a-485a-9a9c-28a7a7afa7cb.png",
+  "file": "assets/biblioteca/bebidas-vinos/copa-rosado.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 36544,
+  "sha256": "7de858732dfb4f2adbf11888f365224a2bfba4429c7c1747bf31e11f2034f9fd",
+  "size": [
+   321,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "margarita": {
+  "job": "bcab756e-b154-4065-908e-765b781a259f",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131626_bcab756e-b154-4065-908e-765b781a259f.png",
+  "file": "assets/biblioteca/bebidas-cocteles/margarita.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 56878,
+  "sha256": "47329dd135bbcb9746614597d919b58570158a4e8fbad8212e0ed0c0ea532b35",
+  "size": [
+   595,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "negroni": {
+  "job": "f477583a-1e12-4d93-a17f-c6e65679bdc0",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131637_f477583a-1e12-4d93-a17f-c6e65679bdc0.png",
+  "file": "assets/biblioteca/bebidas-cocteles/negroni.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 111616,
+  "sha256": "953a39e347c46654502fb7c61bf35ff2032a261ea99d7bf48bfb03636ab6455f",
+  "size": [
+   612,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "espresso-martini": {
+  "job": "89be1802-4497-41ac-a52b-c90e4fbfad00",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131639_89be1802-4497-41ac-a52b-c90e4fbfad00.png",
+  "file": "assets/biblioteca/bebidas-cocteles/espresso-martini.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 49470,
+  "sha256": "6260c8b56c9da3744b2caf8fc7fe3540fec9f6558ca0532134e92b50e9cd5570",
+  "size": [
+   533,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "gin-tonic": {
+  "job": "ce119858-c56b-490b-a587-681102356e7d",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131639_ce119858-c56b-490b-a587-681102356e7d.png",
+  "file": "assets/biblioteca/bebidas-cocteles/gin-tonic.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 63376,
+  "sha256": "aa009663b82ec2ac26106bcaa937271aaceb2d7ec13dbc011de3faaf4c711b07",
+  "size": [
+   454,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "old-fashioned": {
+  "job": "4f5f35d0-92fb-458b-83f0-4d0552a37a98",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131636_4f5f35d0-92fb-458b-83f0-4d0552a37a98.png",
+  "file": "assets/biblioteca/bebidas-cocteles/old-fashioned.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 163944,
+  "sha256": "896a33b1a65aafd97de0da248517dbed1066359f52b67241ef1ce5a1537bb905",
+  "size": [
+   640,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pina-colada": {
+  "job": "26398bc5-041b-45db-a5bc-3bfa899d2798",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131639_26398bc5-041b-45db-a5bc-3bfa899d2798.png",
+  "file": "assets/biblioteca/bebidas-cocteles/pina-colada.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 46636,
+  "sha256": "49d1cddc901226538f0a8f4d99b599c4455fd93c1dbfc09161344919b1d624e4",
+  "size": [
+   465,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "ron-cola": {
+  "job": "f8849ec6-6071-45d1-a7f4-371db267d7ab",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131643_f8849ec6-6071-45d1-a7f4-371db267d7ab.png",
+  "file": "assets/biblioteca/bebidas-copas/ron-cola.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 67804,
+  "sha256": "02db32f60608658588781af31c45a428c87c0ecb7a2e9349f9c1ec509ad2c896",
+  "size": [
+   457,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "spritz": {
+  "job": "5ca1a487-71c0-4388-ac9a-0ad1af5612e0",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131641_5ca1a487-71c0-4388-ac9a-0ad1af5612e0.png",
+  "file": "assets/biblioteca/bebidas-cocteles/spritz.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 53168,
+  "sha256": "27d1db104369243b6e110e84e0b7b323fdde8fb1177a34f48992782b916ba0b5",
+  "size": [
+   367,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "whisky-hielo": {
+  "job": "bab1c65d-0915-44f4-a29f-e72faa0bc3bc",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131643_bab1c65d-0915-44f4-a29f-e72faa0bc3bc.png",
+  "file": "assets/biblioteca/bebidas-copas/whisky-hielo.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 209802,
+  "sha256": "ce72a08fdcbaa7e6330d34880b33247f128cef81aee8ed01db63c842d7d1f72f",
+  "size": [
+   640,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "vodka-tonic": {
+  "job": "2066a438-bcfa-40b1-bfcd-fc63e2aa61fb",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131649_2066a438-bcfa-40b1-bfcd-fc63e2aa61fb.png",
+  "file": "assets/biblioteca/bebidas-copas/vodka-tonic.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 81752,
+  "sha256": "fd9b4946696fd0c8ad26a54eeccf91e61755c0604b2a6ad7772279fe60f8c870",
+  "size": [
+   320,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "conac": {
+  "job": "8a0cd2f6-c9ea-4b50-9e01-7decd952e4d7",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131652_8a0cd2f6-c9ea-4b50-9e01-7decd952e4d7.png",
+  "file": "assets/biblioteca/bebidas-copas/conac.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 66712,
+  "sha256": "35cdade654537e0293f7f3f446aee55a386bb0ee5e0a662e75ff1613ce65e401",
+  "size": [
+   573,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "coupe": {
+  "job": "01b5d48c-e9c2-4df7-8ce4-715b4746b944",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131652_01b5d48c-e9c2-4df7-8ce4-715b4746b944.png",
+  "file": "assets/biblioteca/bebidas-champagne/coupe.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 73308,
+  "sha256": "d9359d7fd5ca21e62f9ec597f7f71aa9fba43702a11ae6e2154a7efac9700243",
+  "size": [
+   594,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "flauta": {
+  "job": "992b3391-8769-4688-848a-5775a7452434",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131653_992b3391-8769-4688-848a-5775a7452434.png",
+  "file": "assets/biblioteca/bebidas-champagne/flauta.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 42816,
+  "sha256": "b1cfe09e7bae6d26c84f28c4939d550b35b96e8caaff19ba68804a42d8e6ac94",
+  "size": [
+   256,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "ipa": {
+  "job": "f7bcaead-9a01-4d80-8b2a-4dfb611f5982",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131658_f7bcaead-9a01-4d80-8b2a-4dfb611f5982.png",
+  "file": "assets/biblioteca/bebidas-cervezas/ipa.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 53338,
+  "sha256": "4c3b7a6c1f672273bb6669a814e579ad0332656e66fa08600f825f2c9cd2c30d",
+  "size": [
+   808,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "lager-belga": {
+  "job": "4bbeeaa2-c909-4bb1-824e-4101ae32dfe2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131657_4bbeeaa2-c909-4bb1-824e-4101ae32dfe2.png",
+  "file": "assets/biblioteca/bebidas-cervezas/lager-belga.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 75070,
+  "sha256": "8797a89198ffcb7580f4be4c4a13b2a0fe57aeba8323ecc0cd1019912d658057",
+  "size": [
+   555,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "weissbier": {
+  "job": "370c65c3-8bc7-4f8f-9d61-4322d5c6c3f5",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131702_370c65c3-8bc7-4f8f-9d61-4322d5c6c3f5.png",
+  "file": "assets/biblioteca/bebidas-cervezas/weissbier.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 56524,
+  "sha256": "7c19d7740e4516ca561532af26b64beb05ed8d3c2fcb0ca68d89f47ebc0196df",
+  "size": [
+   530,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "stout": {
+  "job": "940a8447-d7d3-4920-b115-18b6f9a2768b",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131700_940a8447-d7d3-4920-b115-18b6f9a2768b.png",
+  "file": "assets/biblioteca/bebidas-cervezas/stout.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 48162,
+  "sha256": "c175ac9a7e34b9655ed0b7fc2ee9fabffdb690beef599dfe67b793d6ff9f5cec",
+  "size": [
+   540,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "cubitera": {
+  "job": "39f93c34-45b0-4c3b-bef6-de36701a85ca",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131655_39f93c34-45b0-4c3b-bef6-de36701a85ca.png",
+  "file": "assets/biblioteca/bebidas-champagne/cubitera.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 95758,
+  "sha256": "35609c2f4760a464e4325536ca418e491e94097deb0c1862aece2dbd892c8dfb",
+  "size": [
+   632,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pilsner-checa": {
+  "job": "53e1afd6-b5cb-4405-bd6e-a91a9dd9653e",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131706_53e1afd6-b5cb-4405-bd6e-a91a9dd9653e.png",
+  "file": "assets/biblioteca/bebidas-cervezas/pilsner-checa.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 58464,
+  "sha256": "2c40254a37074ea8d43dbfbf5b1d39b58c909f763ed0f7ce1fdfa5481a9c8bdc",
+  "size": [
+   619,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "lager-japonesa": {
+  "job": "ad574e21-90bf-450a-919f-3a3093cb3f4c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_131705_ad574e21-90bf-450a-919f-3a3093cb3f4c.png",
+  "file": "assets/biblioteca/bebidas-cervezas/lager-japonesa.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 93298,
+  "sha256": "f457be2c899a62e95ef60b6abefb2eaeecc2d182a5c9e183ee457a66ad6fd913",
+  "size": [
+   812,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
  }
 }
