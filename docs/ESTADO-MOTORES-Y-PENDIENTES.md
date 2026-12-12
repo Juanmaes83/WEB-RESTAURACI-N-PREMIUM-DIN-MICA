@@ -147,6 +147,19 @@ Llegaron con el resto pero no se archivaron ni se analizaron. Se analizan aquí 
 
 Archivo: las dos grabaciones se incorporan a `archive/referencias-video-2026-12-09`, en `VIDEOS REFERENCIAS/2026-12-09/`.
 
+### 3.4 Las 5 grabaciones del 12/12/2026 (PLEAT, GLAZIER y tres repetidas)
+
+Analizadas el 12/12/2026, por la noche, fotograma a fotograma (1 por segundo).
+
+**Repetidas.** Tres son **idénticas byte a byte** a las del archivo, ya analizadas: 204832 SCOOP, 204927 Maison Crumb y 092812 PALA (secciones 1.3 y 3.1). No aportan nada nuevo.
+
+| Grabación | Qué se ve (observado) | Lo que ya lo cubre | Lo que falta (inferido) | ¿Interesa? |
+|---|---|---|---|---|
+| **EMPANADAS** · PLEAT, dim sum (26,6 s) | Cinco cestas de vapor de bambú, una por plato: har gow, xiao long bao, char siu bao, siu mai y liu sha bao. **«Lift the lid»**: la tapa se levanta y deja ver las piezas. Unos **palillos siguen al cursor**, cogen una pieza y la levantan. El bollo de crema **se abre y deja salir la yema líquida**. Un contador **«Fresh out 00:0N»** empieza al destapar. Un **selector de cestas apiladas**, con el nombre en chino, cambia de plato. El cambio de plato se hace con una **nube de vapor** que tapa la escena; después cambian el color de fondo, el carácter gigante y los ingredientes que flotan. También tiene «Add this basket», piezas y precio. | Chromatic (Class 25): mundo de color, nombre gigante e ingredientes flotantes. Rayos X (Class 33) y Anatomy (Class 26): ver dentro. Pedido (Class 32): añadir. Mesa giratoria (Class 34): un selector distinto. | **4.13 «Destapar»** (motor nuevo): tapa → piezas → coger una pieza → abrirla, con el contador «recién salido». **5.14 Vapor**: transición nueva para Chromatic. | **Sí, mucho.** Es restauración pura y no existe en ningún motor: destapar la campana, la cesta de vapor, la cazuela o el tajín es un gesto de servicio de sala. |
+| **DONUTS** · GLAZIER, donuts (24,9 s) | Cinco donuts, uno por sabor, cada uno con su mundo de color y su palabra gigante detrás (STRAWBERRY, MAPLE, YUZU, BRAMBLE, SESAME). Los ingredientes flotan. La transición es un fundido de color, o una **ola de glaseado que sube** (yuzu). **El cursor deja caer toppings** (fideos de colores, nueces, sésamo) que rebotan y desaparecen. **«Today's batch 207 left»** baja a 206 y luego a 205. Selector de miniaturas y precio por media docena («Add a half-dozen»). | Casi todo: Chromatic (Class 25) con nombre gigante (5.3); la ola es «Verter» (5.7); la media docena es la caja de Class 35; el precio y el añadir, Pedido (Class 32). | **5.15 Toppings al cursor**: lluvia de toppings por producto, ligada al cursor. **5.16 Contador de hornada**: unidades que quedan hoy, en Pedido. | **Poco.** Confirma lo que ya tenemos. Solo aporta dos detalles pequeños. |
+
+Archivo: las dos nuevas se incorporan a `archive/referencias-video-2026-12-09`, en `VIDEOS REFERENCIAS/2026-12-12/`, con su `ANALISIS.md`.
+
 ---
 
 ## 4. Pendiente: módulos y motores nuevos (orden aprobado)
@@ -360,6 +373,37 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 
 **Responsable:** Claude Code. Preparar el recorrido, sus controles de Studio y la configuración por restaurante. La validación visual del local depende de disponer de sus fotografías. [Encargo y aceptación](#9-encargo-para-claude-code--visita-inmersiva-al-restaurante)
 
+### 4.13 Destapar — Class 48 (provisional) · **PENDIENTE**, referencia PLEAT (sección 3.4)
+
+- **Qué es:** el plato llega **tapado**: cesta de vapor, campana, cazuela, tajín o caja. Al pulsar o al hacer scroll se destapa, y la tapa sale con vapor. Después:
+  - el visitante **coge una pieza**: el cursor (o el dedo) la levanta y aparece su ficha;
+  - opcionalmente, **la abre** y deja ver el interior (relleno, yema, queso fundido);
+  - un contador **«recién salido»** empieza al destapar.
+- **Reutiliza:**
+  - las piezas recortadas con transparencia de Class 27;
+  - el «interior» de Rayos X (Class 33) y su foto de dentro;
+  - Pedido (Class 32) para «Añadir»;
+  - el mundo de color de Chromatic (Class 25) si se activa.
+- **Nuevo:**
+  - el estado tapa/destapado, con la tapa como capa propia;
+  - el gesto de coger una pieza (con un utensilio opcional que sigue al cursor: palillos, pinzas, tenedor);
+  - la apertura de la pieza (dos imágenes: entera y abierta);
+  - el contador;
+  - un selector de recipientes apilados.
+- **Datos:** `modules.uncover`, apagado por defecto. Por plato, cada uno con su ref de Media Library:
+  - tapa;
+  - base con el fondo;
+  - piezas (posición y recorte);
+  - pieza abierta (opcional);
+  - utensilio (opcional).
+- **Restaurantes:**
+  - **LÚMINA**: campana sobre un plato de la carta.
+  - **NAMI**: cesta de vapor o caja lacada.
+
+  Ninguno de los dos tiene dim sum. Usar PLEAT tal cual sería copiar su contenido, así que se adapta a nuestra carta.
+- **Medios:** imágenes **Nano Banana 2**, marcadas DEMO y con procedencia: recipiente cerrado, recipiente abierto, piezas recortadas y pieza abierta. Estimación **≈ 15–25 créditos por restaurante**. **Sin vídeo**: el vapor se hace con CSS y canvas.
+- **Prueba:** e2e con red y con recursos locales, y regresiones de Class 25, 27, 32 y 33.
+
 ---
 
 ## 5. Pendiente: variantes y mejoras de motores existentes
@@ -367,9 +411,9 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | # | Pieza | Sobre | Referencia |
 |---|---|---|---|
 | 5.1 | ~~**Modo colgado**: platos o piezas que cuelgan y se balancean, con etiqueta al pasar (charcutería, obrador).~~ **HECHO (12/12/2026)** como estilo de la Cinta (`modules.conveyor.style: hang`, Studio «Cómo desfila la carta»): una barra de latón con ganchos; cada pieza cuelga de su cordel y se balancea con la velocidad de la barra (péndulo amortiguado, cada pieza con su ritmo; al parar va y vuelve y se queda quieta; nunca pasa del máximo, ajustable de 0 a 30°). La pieza que pasa por el centro enseña una etiqueta con su precio. Mismo `pos`, misma parada exacta y mismo bucle que la cinta; con movimiento reducido no hay balanceo. Con los platos de LÚMINA un plato colgado se ve de frente, igual que la foto cenital. Para charcutería y obrador hay **10 fotos de piezas colgadas generadas para la demo** (Nano Banana 2, DEMO, `assets/conveyor/colgado/PROVENANCE.json`) y dos presets, `CINTA-COLGADA-CHARCUTERIA` y `CINTA-COLGADA-OBRADOR`; las piezas largas (`hang.tall`) cuelgan enteras desde su cordel y la banda nunca crece más que la cinta. Rama `feature/cinta-colgada`, prueba `tests/variant-cinta-colgada-e2e.mjs` 61/61 con red y con recursos locales (importa los dos presets en escritorio y móvil); Class 31 46/46 en los dos modos. | Class 31 Cinta | Vídeo 100001 BRRR |
-| 5.2 | **Vídeo al pasar** en la ficha: un clip corto por plato que se reproduce al pasar el cursor (la tela que ondea). | Class 21 ficha | Vídeo 095915 (saris) |
+| 5.2 | **APLAZADA por el usuario (12/12/2026): no se genera vídeo por ahora.** **Vídeo al pasar** en la ficha: un clip corto por plato que se reproduce al pasar el cursor (la tela que ondea). | Class 21 ficha | Vídeo 095915 (saris) |
 | 5.3 | ~~**Transición de color con colores interpolados** y **nombre gigante que cambia letra a letra**; producto que se inclina hacia el cursor.~~ **HECHO (12/12/2026)** como transición «Nombre letra a letra y color interpolado» de Chromatic (`motion.chromaticWipeStyle: letters`). Además, Chromatic muestra ya el plato en el idioma de la página (antes salía en inglés en la página en español). Prueba `tests/variant-chromatic-letras-e2e.mjs`. | Class 25 Chromatic | Prompt Aero Drift; vídeo 090142 Strayfoot (nombre detrás del producto) |
-| 5.4 | **Cabecera con vídeo que avanza con el scroll**. Antes de construir, comparar con Scroll Traveler y con la cabecera actual. | Cabecera | Prompt street-drop |
+| 5.4 | **APLAZADA por el usuario (12/12/2026): no se genera vídeo por ahora.** **Cabecera con vídeo que avanza con el scroll**. Antes de construir, comparar con Scroll Traveler y con la cabecera actual. | Cabecera | Prompt street-drop |
 | 5.5 | ~~**Titular que sube palabra a palabra**.~~ **HECHO (12/12/2026)**: estilo de texto «Palabra a palabra» en Filosofía, Origen, Atmósfera, Chef y Visita; el lector de pantalla lee el titular entero. Rama `feature/titular-palabras`, prueba `tests/variant-cabeceras-e2e.mjs`. | Cabeceras de sección | Prompt OBLT |
 | 5.6 | **Detalles por evaluar**: titular con imágenes dentro del texto y bordes que gotean. | Estilos | Vídeo 093104 MOLTEN |
 | 5.7 | ~~**Verter, cuajar y romper**: transición entre productos en la que el color del nuevo se vierte, cuaja y se rompe en trozos que caen.~~ **HECHO (12/12/2026)** como cuarto estilo de Chromatic (`motion.chromaticWipeStyle: pour`, Studio «Verter, cuajar y romper»): el color del producto nuevo cae desde arriba con gotas redondeadas, cubre la escena (el mundo cambia debajo) y se parte en 24 trozos que caen con giro. Con movimiento reducido no aparece. En un equipo lento «cuajar» nunca se salta (si el fotograma anterior aún vertía, el siguiente cuaja; lo encontró la CI). Rama `feature/chromatic-verter`, prueba `tests/variant-chromatic-verter-e2e.mjs` 28/28 con red y con recursos locales, con un caso de hilo principal bloqueado que falla sin el arreglo; 5.3/5.11 32/32 y Class 25 40/40 en los dos modos. | Class 25 Chromatic | Vídeo 180615 VINTERLYS |
@@ -379,6 +423,9 @@ Reiluminar la foto de un plato con un mapa de normales para que la luz responda 
 | 5.11 | ~~**Cambio de mundo con pincelada**, junto al nombre gigante de 5.3.~~ **HECHO (12/12/2026)** como transición «Pincelada» de Chromatic (`motion.chromaticWipeStyle: brush`): el mundo nuevo entra bajo un borde de pincel, en el mismo sentido que el ingrediente. | Class 25 / 5.3 | Vídeo TABIJI |
 | 5.12 | ~~**Carta en paneles que se apilan** con el scroll.~~ **HECHO (12/12/2026)** como Class 47: sección «Un panel por plato» antes de Origen; cada plato es un panel que, con el scroll, se apila sobre el anterior, que se encoge y se oscurece. Abre la ficha; textos en el idioma de la página; con movimiento reducido es una lista normal. Apagada por defecto. Rama `feature/carta-apilada`, prueba `tests/class47-menu-stack-e2e.mjs`. | Carta | Vídeo TABIJI |
 | 5.13 | ~~**Ruta dorada**~~ **HECHO (12/12/2026)** como Class 45: en Origen, una línea dorada se dibuja con el scroll y enciende en orden una parada por plato con su procedencia real; cada parada abre la ficha del plato. Nombres en el idioma de la página. Apagada por defecto (Studio › Motion). Rama `feature/ruta-dorada`, prueba `tests/class45-origin-route-e2e.mjs`. | Sección Origen | Vídeo TABIJI |
+| 5.14 | **Vapor**: transición de Chromatic en la que una nube de vapor tapa la escena y, al disiparse, deja el mundo del plato siguiente. Se haría como quinto estilo en `motion.chromaticWipeStyle: steam`, con canvas y sin vídeo. | Class 25 Chromatic | PLEAT (3.4) |
+| 5.15 | **Toppings al cursor**: cada producto define sus toppings (fideos de colores, sésamo, nueces) y el cursor los deja caer; rebotan y se desvanecen. Respeta reducir movimiento y en el móvil se dispara al tocar. | Class 25 Chromatic | GLAZIER (3.4) |
+| 5.16 | **Contador de hornada**: «Quedan N de hoy». Son las unidades del día por plato, que bajan al añadir; con 0 el plato sale como «Agotado». Primero va guardado en local (nivel 1) y después en el backend. | Class 32 Pedido | GLAZIER (3.4) |
 
 ---
 
