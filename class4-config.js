@@ -1117,3 +1117,7 @@ window.RestaurantDefaults.modules.immersiveVisit={
       cta:{action:'reserve',label:'Reservar en la terraza'}}
   ]
 };
+
+/* CLASS 47 — Carta apilada (variante 5.12): apagada por defecto. Vive en `modules`. */
+window.RestaurantDefaults.modules=window.RestaurantDefaults.modules||{};
+window.RestaurantDefaults.modules.menuStack={enabled:false};
