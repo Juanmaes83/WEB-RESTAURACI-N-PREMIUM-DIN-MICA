@@ -9,6 +9,8 @@ on:
       - 'styles-v31.css'
       - 'tests/variant-cinta-colgada-e2e.mjs'
       - 'tests/class31-conveyor-e2e.mjs'
+      - 'presets/CINTA-COLGADA-*.json'
+      - 'assets/conveyor/colgado/**'
       - '.github/workflows/variante-cinta-colgada.yml'
   push:
     branches:
