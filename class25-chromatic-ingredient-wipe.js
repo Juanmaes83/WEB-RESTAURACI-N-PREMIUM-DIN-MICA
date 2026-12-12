@@ -45,12 +45,35 @@
   const mixColor=(a,b,t)=>{const pa=hex3(a),pb=hex3(b);if(!pa||!pb)return t<.5?a:b;
     return `#${toHex(lerp(pa[0],pb[0],t))}${toHex(lerp(pa[1],pb[1],t))}${toHex(lerp(pa[2],pb[2],t))}`};
 
+  /* VARIANTES 5.3 y 5.11 (12/12/2026) · estilo de transición, en `motion.chromaticWipeStyle`:
+     'ingredient' (por defecto, el barrido de ingrediente de siempre) · 'letters' (5.3: el color del mundo se
+     interpola de forma continua, el nombre gigante cambia letra a letra y el producto se inclina hacia el
+     cursor) · 'brush' (5.11: el mundo nuevo entra bajo una pincelada, con el mismo nombre letra a letra).
+     El estilo se fija al empezar cada transición: cambiarlo a mitad no rompe la que está en curso. */
+  const STYLES=['ingredient','letters','brush'];
+  const wipeStyle=()=>{const v=window.RestaurantStudioConfig?.get?.('motion.chromaticWipeStyle');return STYLES.includes(v)?v:'ingredient'};
+  /* nombre A → B letra a letra: la letra i cambia cuando el avance pasa por ella, con un pequeño giro */
+  const letterMix=(a,b,p)=>{
+    const A=[...String(a||'')],B=[...String(b||'')],n=Math.max(A.length,B.length),k=p*n;let html='';
+    for(let i=0;i<n;i++){const l=clamp(k-i,0,1),ch=(l>=.5?B[i]:A[i])??'',f=Math.sin(l*Math.PI);
+      html+=`<span class="cw-ch" style="--f:${f.toFixed(3)}">${ch===' '?'&nbsp;':esc(ch)}</span>`}
+    return html;
+  };
+  /* borde de pincelada: irregular (determinista) y algo inclinado; b 0→1 cubre de lado a lado.
+     Como el ingrediente, en «siguiente» (d=1) entra por la derecha y en «anterior» por la izquierda. */
+  const brushPath=(b,d)=>{
+    const pts=[],N=16,edge=-16+b*132;
+    for(let i=0;i<=N;i++){const y=i/N*100,x=edge+Math.sin(i*2.3)*3.2+Math.sin(i*5.1+1)*1.6+(y-50)*.18;pts.push(d<0?`${x.toFixed(2)}% ${y.toFixed(1)}%`:`${(100-x).toFixed(2)}% ${y.toFixed(1)}%`)}
+    return d<0?`polygon(0% 0%,${pts.join(',')},0% 100%)`:`polygon(100% 0%,${pts.join(',')},100% 100%)`;
+  };
+
   const INTENSITY={suave:{sweep:108,peak:1.42,rot:5,heroDip:.90,blur:4},
     cinematica:{sweep:128,peak:1.68,rot:8,heroDip:.84,blur:7},
     intensa:{sweep:150,peak:1.95,rot:12,heroDip:.78,blur:10}};
 
   let section=null,shell=null,stage=null,worldA=null,worldB=null,titleA=null,titleB=null;
   let heroA=null,heroB=null,heroFloor=null,decorWrap=null,ingredient=null,vignette=null;
+  let runStyle='ingredient',heroWrap=null;
   let sourceBadge=null,meta=null,titleSmall=null,desc=null,counter=null,detailBtn=null,prevBtn=null,nextBtn=null;
   let hint=null,studioCard=null;
   let items=[],pizzaManifest=null,active=-1,ready=false,mounted=false,tween=null;
@@ -84,12 +107,14 @@
   }
   function dishItems(){
     const list=window.RestaurantOrbit?.getDishes?.()||window.RestaurantStudioConfig?.snapshot?.().dishes||[];
+    /* textos en el idioma de la página (i18n del Project State); sin traducción, los del plato */
+    const loc=(window.RestaurantStudioConfig?.get?.('i18n')??window.RestaurantDefaults?.i18n)?.[(root.lang||'').slice(0,2)]?.dishes||{};
     return list.filter(d=>d&&d.enabled!==false).map((d,i)=>{
-      const dc=d.depthCarousel||{},of=d.orbitalFood||{};
+      const dc=d.depthCarousel||{},of=d.orbitalFood||{},L=loc[d.id]||{};
       const decor=[dc.backgroundDecor,...(dc.foregroundDecor||[])].filter(Boolean).slice(0,3);
-      return {id:d.id||`dish-${i}`,name:d.name||`Plato ${i+1}`,
-        word:(dc.word||of.word||d.name||'').toString().toUpperCase(),
-        meta:d.meta||'',description:d.short||'',ingredients:d.ingredients||'',price:d.price||'',
+      return {id:d.id||`dish-${i}`,name:L.name||d.name||`Plato ${i+1}`,
+        word:(L.word||dc.word||of.word||L.name||d.name||'').toString().toUpperCase(),
+        meta:L.meta||d.meta||'',description:L.short||d.short||'',ingredients:L.ingredients||d.ingredients||'',price:d.price||'',
         image:dc.asset||liveDishImage(d)||d.image||'',accent:dc.accent||of.accent||window.RestaurantStudioConfig?.get?.('brand.accent')||'#ff6a3c',
         bg:dc.backgroundColor||'#0b0b09',decor,transitionMediaRef:d.transitionMediaRef||'',kind:'dish',raw:d};
     });
@@ -175,7 +200,7 @@
       <p class="cw-hint">ARRASTRA · FLECHAS</p>`;
     shell.appendChild(stage);
     worldA=$('.cw-world-a',stage);worldB=$('.cw-world-b',stage);vignette=$('.cw-vignette',stage);
-    titleA=$('.cw-giant-a',stage);titleB=$('.cw-giant-b',stage);decorWrap=$('.cw-decor',stage);
+    titleA=$('.cw-giant-a',stage);titleB=$('.cw-giant-b',stage);decorWrap=$('.cw-decor',stage);heroWrap=$('.cw-hero',stage);
     heroA=$('.cw-hero-a',stage);heroB=$('.cw-hero-b',stage);heroFloor=$('.cw-hero-floor',stage);
     ingredient=$('.cw-ingredient',stage);sourceBadge=$('.cw-source',stage);meta=$('.cw-meta',stage);
     titleSmall=$('.cw-name',stage);desc=$('.cw-desc',stage);counter=$('.cw-counter',stage);
@@ -220,6 +245,7 @@
     const fh=frontHero==='a'?heroA:heroB,oh=frontHero==='a'?heroB:heroA;
     setWorld(fw,item);setGiant(ft,item);setHero(fh,item);setDecor(item);setCopy(item,i);
     fw.style.opacity='1';fw.style.transform='scale(1)';ow.style.opacity='0';
+    worldA.style.clipPath='';worldB.style.clipPath='';stage.dataset.cwStyle=wipeStyle();
     ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';ot.style.opacity='0';
     fh.style.opacity='1';fh.style.transform='translate(-50%,-50%) scale(1)';fh.style.filter='none';oh.style.opacity='0';
     heroFloor.style.opacity='.7';heroFloor.style.transform='translate(-50%,-50%) scale(1)';
@@ -274,6 +300,25 @@
     const vis=p>0.08&&p<0.95?1:0;
     ingredient.style.opacity=String(vis);
     ingredient.style.transform=`translate(-50%,-50%) translateX(${x.toFixed(2)}vw) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+      if(runStyle!=='ingredient')applyStyleFrame(p,from,to);
+  }
+
+  /* 5.3 / 5.11: misma línea de tiempo; sólo cambian el mundo, el nombre gigante y el ingrediente */
+  function applyStyleFrame(p,from,to){
+    const fw=frontWorld==='a'?worldA:worldB,iw=frontWorld==='a'?worldB:worldA;
+    const ft=frontTitle==='a'?titleA:titleB,it=frontTitle==='a'?titleB:titleA;
+    ingredient.style.opacity='0';
+    ft.innerHTML=letterMix(from.word||from.name,to.word||to.name,smooth(.12,.88,p));
+    ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';it.style.opacity='0';
+    if(runStyle==='letters'){
+      const c=smooth(.08,.92,p);
+      fw.style.setProperty('--cw-bg',mixColor(from.bg||'#0b0b09',to.bg||'#0b0b09',c));
+      fw.style.setProperty('--cw-accent',mixColor(from.accent||'#ff6a3c',to.accent||'#ff6a3c',c));
+      fw.style.opacity='1';fw.style.transform='scale(1)';iw.style.opacity='0';
+    }else{
+      fw.style.opacity='1';fw.style.transform='scale(1)';
+      iw.style.opacity='1';iw.style.transform='scale(1)';iw.style.clipPath=brushPath(smooth(.1,.9,p),dir);
+    }
   }
 
   function applyFrameReduced(p){
@@ -304,7 +349,7 @@
     if(to===active){return}
     if(transitioning){pending={target:to,dir:d};if(tween)tween.timeScale(1.35);return}
     fromIndex=active<0?indexAtRest():active;toIndex=to;dir=d||1;
-    transitioning=true;progress=0;
+    transitioning=true;progress=0;runStyle=wipeStyle();stage.dataset.cwStyle=runStyle;
     stage.dataset.transition='1';stage.dataset.direction=dir>0?'next':'prev';
     root.dataset.chromaticWipeTransition='travel';
     setCopy(items[toIndex],toIndex);
@@ -350,7 +395,7 @@
   /* ---------- drag scrubs a constrained part of the transition ---------- */
   function beginScrub(d){
     if(transitioning)return;
-    fromIndex=active<0?indexAtRest():active;toIndex=normalize(fromIndex+d,items.length);dir=d;scrubDir=d;
+    fromIndex=active<0?indexAtRest():active;toIndex=normalize(fromIndex+d,items.length);dir=d;scrubDir=d;runStyle=wipeStyle();stage.dataset.cwStyle=runStyle;
     stage.dataset.transition='1';stage.dataset.direction=d>0?'next':'prev';root.dataset.chromaticWipeTransition='scrub';
     setCopy(items[toIndex],toIndex);prepareIncoming();
   }
@@ -418,11 +463,18 @@
   const onNextClick=e=>{e.stopPropagation();if(performance.now()<suppressArrowClickUntil)return;step(1)};
   const onDetailClick=e=>{e.stopPropagation();window.RestaurantOrbit?.openDetail?.()};
 
+  function onTilt(e){
+    if(!heroWrap)return;
+    if(e.type==='pointerleave'||e.pointerType!=='mouse'||reduced.matches||dragging||wipeStyle()==='ingredient'){heroWrap.style.removeProperty('--cw-tx');heroWrap.style.removeProperty('--cw-ty');return}
+    const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    heroWrap.style.setProperty('--cw-tx',`${(-y*10).toFixed(2)}deg`);heroWrap.style.setProperty('--cw-ty',`${(x*14).toFixed(2)}deg`);
+  }
   function bind(){
     if(mounted||!stage)return;mounted=true;
     stage.addEventListener('pointerdown',onDown);stage.addEventListener('pointermove',onMove);
     stage.addEventListener('pointerup',onUp);stage.addEventListener('pointercancel',onUp);
     stage.addEventListener('wheel',onWheel,{passive:true});stage.addEventListener('keydown',onKey);
+    stage.addEventListener('pointermove',onTilt);stage.addEventListener('pointerleave',onTilt);
     prevBtn.addEventListener('pointerup',onPrevPointer);nextBtn.addEventListener('pointerup',onNextPointer);
     prevBtn.addEventListener('click',onPrevClick);nextBtn.addEventListener('click',onNextClick);
     detailBtn.addEventListener('click',onDetailClick);addEventListener('resize',onResize);
@@ -430,6 +482,7 @@
   function unbind(){
     if(!mounted)return;mounted=false;
     stage?.removeEventListener('pointerdown',onDown);stage?.removeEventListener('pointermove',onMove);
+    stage?.removeEventListener('pointermove',onTilt);stage?.removeEventListener('pointerleave',onTilt);
     stage?.removeEventListener('pointerup',onUp);stage?.removeEventListener('pointercancel',onUp);
     stage?.removeEventListener('wheel',onWheel);stage?.removeEventListener('keydown',onKey);
     prevBtn?.removeEventListener('pointerup',onPrevPointer);nextBtn?.removeEventListener('pointerup',onNextPointer);
@@ -449,6 +502,8 @@
         <select class="cw-source-select"><option value="dishes">Platos del proyecto</option><option value="pizzas">Pizzas del proyecto</option></select></label>
       <label>Intensidad
         <select class="cw-intensity-select"><option value="suave">Suave</option><option value="cinematica">Cinemática</option><option value="intensa">Intensa</option></select></label>
+      <label>Transición
+        <select class="cw-style-select"><option value="ingredient">Ingrediente gigante</option><option value="letters">Nombre letra a letra y color interpolado</option><option value="brush">Pincelada</option></select></label>
       <label>Duración (ms)
         <input class="cw-duration" type="range" min="600" max="1300" step="50"></label>
       <div class="cw-studio-actions">
@@ -461,6 +516,7 @@
     src.addEventListener('change',()=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeSource',src.value));
     int.addEventListener('change',()=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeIntensity',int.value));
     dur.addEventListener('change',()=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeDuration',+dur.value));
+    $('.cw-style-select',studioCard).addEventListener('change',e=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeStyle',e.target.value));
     $('.cw-media-pick',studioCard).addEventListener('click',pickIngredient);
     $('.cw-studio-activate',studioCard).addEventListener('click',()=>activateFromStudio(false));
     $('.cw-studio-preview',studioCard).addEventListener('click',()=>activateFromStudio(true));
@@ -481,8 +537,9 @@
     const src=$('.cw-source-select',studioCard);if(src&&document.activeElement!==src)src.value=source();
     const int=$('.cw-intensity-select',studioCard);if(int&&document.activeElement!==int)int.value=intensityKey();
     const dur=$('.cw-duration',studioCard);if(dur&&document.activeElement!==dur)dur.value=String(durationMs());
+    const sty=$('.cw-style-select',studioCard);if(sty&&document.activeElement!==sty)sty.value=wipeStyle();
     const st=$('.cw-studio-state',studioCard);if(st)st.textContent=
-      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · barrido de ingrediente`;
+      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · ${({ingredient:'barrido de ingrediente',letters:'letra a letra',brush:'pincelada'})[wipeStyle()]}`;
     const b=$('.cw-studio-activate',studioCard);if(b)b.textContent=isWipe()?'En uso':'Activar';
   }
   function activateFromStudio(preview){
@@ -529,14 +586,22 @@
   }
 
   new MutationObserver(()=>activate()).observe(root,{attributes:true,attributeFilter:['data-orbital-motion']});
+  /* cambio de idioma: mismos productos, textos traducidos, sin perder el producto activo */
+  addEventListener('restaurant:locale-change',()=>setTimeout(async()=>{
+    if(!isWipe()||!stage||!items.length)return;
+    if(dragging||transitioning){refreshQueued=true;return}
+    const keep=indexAtRest(),src=source(),next=src==='pizzas'?pizzaItems():dishItems(),sig=signature(next,src);
+    if(sig===lastSignature)return;
+    lastSignature=sig;items=next;await renderImmediate(normalize(keep,items.length));syncStudio();
+  },0));
   document.addEventListener('restaurant:config-applied',async()=>{
-    ensureStudio();
+    ensureStudio();if(stage&&!transitioning)stage.dataset.cwStyle=wipeStyle();
     if(isWipe()){if(dragging||transitioning){refreshQueued=true;return}await loadItems({reset:lastSource!==source()})}
     else syncStudio();
   });
 
   function state(){return {ready:root.dataset.chromaticWipe==='ready',mode:root.dataset.orbitalMotion,
-    source:source(),intensity:intensityKey(),duration:durationMs(),
+    source:source(),intensity:intensityKey(),duration:durationMs(),style:wipeStyle(),runStyle,
     progress:+progress.toFixed(4),transition:transitioning,direction:transitioning?dir:0,
     activeIndex:indexAtRest(),count:items.length,dragging,mounted,pending:!!pending,
     activeId:items[indexAtRest()]?.id||null,activeName:items[indexAtRest()]?.name||null,
