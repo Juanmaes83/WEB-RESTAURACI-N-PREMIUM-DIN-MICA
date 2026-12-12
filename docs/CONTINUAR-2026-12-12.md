@@ -2,6 +2,18 @@
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
+## Actualización 12/12/2026 (tarde): biblioteca de imágenes COMPLETA en `main`
+- Fusionados con CI en verde y CLEAN: #110 (primera tanda + loncha de huevo del club regenerada), #111 (lote 2: mexicano, brunch, hamburguesería, cucuruchos), #112 (lote 3: tapas, ensaladas, pescados, carnes), #113 (lote 4: asiático, pastelería, internacional, árabe-turca, postres, bebidas). **Manifiesto de 186 imágenes completo.**
+- Estado detallado, reglas de recorte aprendidas y veredicto por motor: `docs/BIBLIOTECA-IMAGENES-ESTADO-2026-12-12.md`. Procedencia: `assets/biblioteca/_procedencia/` (`trabajos.json`; `prompts-corregidos-y-descartes.json` manda sobre el manifiesto).
+- Saldo Higgsfield ≈ 463 créditos (se gastaron 174,5 en esta tanda).
+- Scripts y sondas ya portables: `BIB_WORK=<carpeta de trabajo> BIB_OUT=assets/biblioteca python process.py jobs.txt` (venv con rembg + opencv); sondas: `cd tests/probes-biblioteca && node generic.mjs spec.json prefijo`.
+- Detalles observados sin tocar: a 390 px la barra fija tapa la parte alta de la Caja (motor 35); la rama `feature/bodega` (Class 36 WIP antigua) quedó superada por la Bodega de `main` y no debe fusionarse.
+
+### Lo que falta para terminar (en orden)
+1. **Presets DEMO por bloque** (sushi, picante, heladería, chocolatería, pastelería, brunch, mexicano, hamburguesería, tapas, asiático, árabe-turca, bebidas…) que usen estas imágenes en sus motores validados, con `catalogo.json` y un `PROVENANCE` por familia generado desde `trabajos.json`. Una rama y un PR; tests de importación esperando `#undo-btn.onclick`.
+2. **Decisiones del usuario antes de implementar:** variante 5.6; coste de vídeo de 5.2 y 5.4 (no generar sin «sí»); titular propio del modo caja; Fases C–H (`docs/FASES-C-H-QUE-HACE-FALTA.md`: Supabase, login del Studio, almacenamiento, dominio, Search Console/Bing, contenidos de MAREA); selector de medios en el Studio.
+3. Caja con celdas con proporción (chocolatería) y motor para la heladería en cubetas: propuestas a validar con el usuario.
+
 ## Hecho y fusionado en `main`
 #97 Class 44 profundidad · #98 clip nocturno de la terraza · #99 variantes 5.5 y 5.9 (titulares) · #100 Class 45 Ruta dorada · #101 Class 46 Pantalla partida (fusionado el 12/12 tras relanzar class30/38/40, que fallaron por inestabilidad del CI y pasan en local y en el segundo intento) · #102 Class 47 Carta apilada · #105 variantes 5.3 y 5.11 Chromatic (fusionado el 12/12 con `main` traído y CI en verde) · #103 Fase G (CLS del hero 0,112 → 0,010) · #104 docs Fases C–H · #106 variante 5.10 Caja de regalo (fusionado el 12/12 con 15/15 en verde y CLEAN) · #107 variante 5.7 Verter, cuajar y romper (fusionado el 12/12; la CI encontró que en un equipo lento se saltaba «cuajar»: arreglado en el motor y vigilado con un caso de hilo bloqueado).
 
