@@ -1,0 +1,824 @@
+{
+ "ensalada-verde": {
+  "job": "6eee52a3-b88f-45fd-8be4-5397d23d59a0",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111638_6eee52a3-b88f-45fd-8be4-5397d23d59a0.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/picante/ensalada-verde-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "bd1997ae5f5da22b4973477705463e3d66314482960404daa7065c450f94e97b",
+   "bytes": 189900
+  },
+  "file": "assets/biblioteca/picante/ensalada-verde.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 136802,
+  "sha256": "6803c89dbf7687af9f735949e34aec415535a9b5bda541a1917e8ff31eed1587",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "patatas-bravas": {
+  "job": "96e6471d-fc16-47f4-9628-885f818e3b21",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111642_96e6471d-fc16-47f4-9628-885f818e3b21.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/picante/patatas-bravas-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "cd181bd91c9baf21460ac12a372093b3c2c70971e2bf83990e3b61e5bd08ff6c",
+   "bytes": 161248
+  },
+  "file": "assets/biblioteca/picante/patatas-bravas.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 115340,
+  "sha256": "0996258500fe4b1cc131514a0a9aa8c646a3f48169b311abb47f38a12308b1b8",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "alitas-bufalo": {
+  "job": "6c060617-87e4-4c28-a0e1-b344ca527c72",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111639_6c060617-87e4-4c28-a0e1-b344ca527c72.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/picante/alitas-bufalo-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "75749f9333988565cec15e8604d04fb395ed90eaf5c8599a01a9654d7a826a32",
+   "bytes": 155452
+  },
+  "file": "assets/biblioteca/picante/alitas-bufalo.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 117728,
+  "sha256": "e456fd59bb5ece72a09f3f1d6011e8c999d9faa4756a0535d288f4e272da8d81",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "tacos-pastor": {
+  "job": "e4c0369b-f294-4def-a883-4dc358cc964f",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111638_e4c0369b-f294-4def-a883-4dc358cc964f.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/picante/tacos-pastor-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "65327e24e3e66c35e0a21443a9ad2e46ce3b07fbc05cbfee05684087b2edbe45",
+   "bytes": 117060
+  },
+  "file": "assets/biblioteca/picante/tacos-pastor.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 126402,
+  "sha256": "f5e9792a40eeeef08d12a0b5c55d612b7e899955a3df6bab293bd899e7f98d14",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "curry-rojo": {
+  "job": "7e054fdf-263d-41ac-aeba-aa46131a4fec",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111640_7e054fdf-263d-41ac-aeba-aa46131a4fec.png",
+  "file": "assets/biblioteca/picante/curry-rojo.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 89770,
+  "sha256": "7910a7cca19b5e8587126df1f07ac081bb61cac072863850e7b1cae4cacbf7f4",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "habanero": {
+  "job": "50333a6f-6c6f-404f-a866-0f76d743d237",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111640_50333a6f-6c6f-404f-a866-0f76d743d237.png",
+  "file": "assets/biblioteca/picante/habanero.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 104904,
+  "sha256": "042e11020575e77542887432b223b03db8b039f1de4b6c7bb07dd6d1227a72ac",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "nigiri-salmon": {
+  "job": "14431bc0-31dd-438f-9a9d-c965b6e8da1c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111637_14431bc0-31dd-438f-9a9d-c965b6e8da1c.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/sushi/nigiri-salmon-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "3adfcfb54fea2a52fa55fafbb2e5b82cf58c5939b941aab8069beebe5d1904c4",
+   "bytes": 91124
+  },
+  "file": "assets/biblioteca/sushi/nigiri-salmon.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 173436,
+  "sha256": "9af3a6235a7382d04d1b3e56a3173e015cf3db96e43b629cbb8cf7b756668e63",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "nigiri-atun": {
+  "job": "8498b9dd-0298-4310-81b9-aee47cf7e107",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111642_8498b9dd-0298-4310-81b9-aee47cf7e107.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/sushi/nigiri-atun-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "0236935cb1269c76ed46f3a018f4e00367d19f7b06df168b443eb66a81269d28",
+   "bytes": 87334
+  },
+  "file": "assets/biblioteca/sushi/nigiri-atun.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 102162,
+  "sha256": "41b375d14fc759a27b727897593b864be8abbb77a33768d07c0e6b739e2736de",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "uramaki-california": {
+  "job": "53229cce-8dc6-405a-ac28-b95993945d2c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111918_53229cce-8dc6-405a-ac28-b95993945d2c.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/sushi/uramaki-california-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "48e08f6481fafe218ffcd5892f1a661fca8e575c5d0b383a72d8b9b7a20ab72d",
+   "bytes": 148134
+  },
+  "file": "assets/biblioteca/sushi/uramaki-california.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 126726,
+  "sha256": "84e1214e8d74c9d3de7e203695f847896d68bd875a1fb9a6aa7a332f1b9ddbd1",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "maki-pepino": {
+  "job": "87905a92-c860-4b11-b97f-0a2e87d27f61",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111919_87905a92-c860-4b11-b97f-0a2e87d27f61.png",
+  "file": "assets/biblioteca/sushi/maki-pepino.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 94510,
+  "sha256": "97fa89b7e70fa4b988f87ddba8d12cd81f5ebb9412d6859663aa5789658c48c5",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "sashimi": {
+  "job": "e62c3147-1ef1-45fc-95eb-c9d3b348c1de",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111917_e62c3147-1ef1-45fc-95eb-c9d3b348c1de.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/sushi/sashimi-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "0513de0db2751826b9e9ff6f870ea0f5b2c087a3f3a97224551abac2094eff51",
+   "bytes": 118032
+  },
+  "file": "assets/biblioteca/sushi/sashimi.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 68796,
+  "sha256": "a454cec36c6f0a90aa0c94bdd98da98c95b8a8f1d31a86befbec33cb5f294eae",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "gunkan-ikura": {
+  "job": "43d1f05e-4f40-46ff-babc-43c38a83131c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_111919_43d1f05e-4f40-46ff-babc-43c38a83131c.png",
+  "sinPlato": {
+   "file": "assets/biblioteca/sushi/gunkan-ikura-sin-plato.webp",
+   "post": "sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84",
+   "sha256": "a6223cbe58b8b5a9d7d2b9175238d34bd927c0941aa42a71b3d46b22e0a24292",
+   "bytes": 97292
+  },
+  "file": "assets/biblioteca/sushi/gunkan-ikura.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 76426,
+  "sha256": "56fa704075e9d77c5d1b7ea97a9eed28680216af66f8bbc1abf88b9d4ccfc460",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "hamburguesa-fuera": {
+  "job": "d35dab83-0522-46dc-b40d-61dd3f6b98ea",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113424_d35dab83-0522-46dc-b40d-61dd3f6b98ea.png",
+  "file": "assets/biblioteca/rayos-x/hamburguesa-fuera.webp",
+  "post": "sin recorte (fondo de escena), 2000×1493, WebP calidad 84",
+  "bytes": 202960,
+  "sha256": "e02ba339316b2559c2e8462c795cc0fdf1d1e3d540a68c2123de0d310c006007",
+  "size": [
+   2000,
+   1493
+  ]
+ },
+ "croqueta-fuera": {
+  "job": "fcfd6296-c4c9-489d-ba4b-a82e177121ab",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113425_fcfd6296-c4c9-489d-ba4b-a82e177121ab.png",
+  "file": "assets/biblioteca/rayos-x/croqueta-fuera.webp",
+  "post": "sin recorte (fondo de escena), 2000×1493, WebP calidad 84",
+  "bytes": 178232,
+  "sha256": "724218693a37896cb595c4fdf2a7c4e556032d221a399f25201598c337dca2c8",
+  "size": [
+   2000,
+   1493
+  ]
+ },
+ "bao-fuera": {
+  "job": "c667c691-a28d-48c5-bd69-4eea24413fa3",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113425_c667c691-a28d-48c5-bd69-4eea24413fa3.png",
+  "file": "assets/biblioteca/rayos-x/bao-fuera.webp",
+  "post": "sin recorte (fondo de escena), 2000×1493, WebP calidad 84",
+  "bytes": 217812,
+  "sha256": "a04fa7ec463e52a56ff81e83b6cd0b0f4de796f37784f239b1a1dbf1b8694e0e",
+  "size": [
+   2000,
+   1493
+  ]
+ },
+ "hamburguesa-dentro": {
+  "job": "8abfde33-995a-4bb9-9851-61316adfdc08",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113544_8abfde33-995a-4bb9-9851-61316adfdc08.png",
+  "file": "assets/biblioteca/rayos-x/hamburguesa-dentro.webp",
+  "post": "sin recorte (fondo de escena), 2000×1493, WebP calidad 84",
+  "bytes": 205306,
+  "sha256": "ff91e46113cb51bc9f8c580996c7838149207f46d8b5e9f8f5925384e958bc37",
+  "size": [
+   2000,
+   1493
+  ]
+ },
+ "croqueta-dentro": {
+  "job": "eace222f-ca0b-47b7-8986-574437ec1dc2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113542_eace222f-ca0b-47b7-8986-574437ec1dc2.png",
+  "file": "assets/biblioteca/rayos-x/croqueta-dentro.webp",
+  "post": "sin recorte (fondo de escena), 2000×1493, WebP calidad 84",
+  "bytes": 168458,
+  "sha256": "9bde739d0fe783d49b834b01c90750c2b675bf3259f6f2f361c07dad9d02e464",
+  "size": [
+   2000,
+   1493
+  ]
+ },
+ "bao-dentro": {
+  "job": "f8d8c917-8fef-4461-a340-f26208ad067a",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113542_f8d8c917-8fef-4461-a340-f26208ad067a.png",
+  "file": "assets/biblioteca/rayos-x/bao-dentro.webp",
+  "post": "sin recorte (fondo de escena), 2000×1493, WebP calidad 84",
+  "bytes": 220114,
+  "sha256": "dd46bc00dd05b97d83d1ada8750f7c20ba79d2d3c4b37ba794b8ae7af2a38129",
+  "size": [
+   2000,
+   1493
+  ]
+ },
+ "coulant-fuera": {
+  "job": "d550e1e0-5a5a-4308-9993-d6b2961dee47",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113425_d550e1e0-5a5a-4308-9993-d6b2961dee47.png",
+  "file": "assets/biblioteca/rayos-x/coulant-fuera.webp",
+  "post": "sin recorte (fondo de escena), 2000×1493, WebP calidad 84",
+  "bytes": 163568,
+  "sha256": "9c0a2af6407cc4db5f0cf52e1e52c114e145683be750790cb1ee6d7db9f46d04",
+  "size": [
+   2000,
+   1493
+  ]
+ },
+ "trufa-cacao": {
+  "job": "0108aba3-c314-4ba5-9359-64caa20db70f",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_112734_0108aba3-c314-4ba5-9359-64caa20db70f.png",
+  "file": "assets/biblioteca/pasteleria-piezas/trufa-cacao.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 152724,
+  "sha256": "03a80008bff998033b97f05554095813b77be8377c116aa1b3b4b3411fa3b4b1",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "praline-avellana": {
+  "job": "ddbd01d9-5d59-4a1c-b962-402c40264c63",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_112737_ddbd01d9-5d59-4a1c-b962-402c40264c63.png",
+  "file": "assets/biblioteca/pasteleria-piezas/praline-avellana.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 125018,
+  "sha256": "c191faf023564a6e60405a609eb56c83cd82a64a209510716a9ce9dc765bea43",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "macaron-frambuesa": {
+  "job": "1f536d4b-8778-4ea6-96a9-6917fbe78861",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_112843_1f536d4b-8778-4ea6-96a9-6917fbe78861.png",
+  "file": "assets/biblioteca/pasteleria-piezas/macaron-frambuesa.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 91450,
+  "sha256": "adcdd02762dbebe029ab0faf6a6662534bbd510af218615480906d8d44eb3597",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "macaron-pistacho": {
+  "job": "65591f1a-9ceb-4102-8cbb-71790415ab52",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_112842_65591f1a-9ceb-4102-8cbb-71790415ab52.png",
+  "file": "assets/biblioteca/pasteleria-piezas/macaron-pistacho.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 130970,
+  "sha256": "83c73184c44da788dc7895f8f27cd9b8a1e0059664b56e2c3b42e439fab4224a",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "coulant-dentro": {
+  "job": "900a22ea-675a-47f1-961f-19bb034136d6",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113541_900a22ea-675a-47f1-961f-19bb034136d6.png",
+  "file": "assets/biblioteca/rayos-x/coulant-dentro.webp",
+  "post": "sin recorte (fondo de escena), 2000×1493, WebP calidad 84",
+  "bytes": 157194,
+  "sha256": "e0667465089b549987856769f87eb25f75b3fa0565b685f879f6c293263734f1",
+  "size": [
+   2000,
+   1493
+  ]
+ },
+ "tartaleta-limon": {
+  "job": "5cc25f4a-4b0b-4671-ba85-0cdad4109adc",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_112843_5cc25f4a-4b0b-4671-ba85-0cdad4109adc.png",
+  "file": "assets/biblioteca/pasteleria-piezas/tartaleta-limon.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 128040,
+  "sha256": "f18b81bbb50bc17b7f8abd8295428dc885088b265d6076b9907654f5b2c3cca1",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "tartaleta-frutos-rojos": {
+  "job": "95d54e00-cbce-478b-9a82-9b44e87bb274",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_112842_95d54e00-cbce-478b-9a82-9b44e87bb274.png",
+  "file": "assets/biblioteca/pasteleria-piezas/tartaleta-frutos-rojos.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 128880,
+  "sha256": "83c6242f70e8f551991a66a17995c0385af4289e9265b8a33d8d3c1773f6712e",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "bombon-cafe": {
+  "job": "ba49fe44-d98f-471d-acff-b457d5017f06",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_112841_ba49fe44-d98f-471d-acff-b457d5017f06.png",
+  "file": "assets/biblioteca/pasteleria-piezas/bombon-cafe.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 81154,
+  "sha256": "2b48cd4d158ff3a2292e7965af985c36f1cdfda7e61fdbe1aba948365d6b55f1",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "bombon-maracuya": {
+  "job": "761af9ae-6bda-4c5f-93cc-a4a84bcd3de7",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_112842_761af9ae-6bda-4c5f-93cc-a4a84bcd3de7.png",
+  "file": "assets/biblioteca/pasteleria-piezas/bombon-maracuya.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 51334,
+  "sha256": "a1406674266618e5f593eeab755c690ca0ed3e84af3e53f0924d462c914e3b6d",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "chocolate-negro-entera": {
+  "job": "7fad92d2-cfbe-455d-ac52-94f037a55fa0",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113154_7fad92d2-cfbe-455d-ac52-94f037a55fa0.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-negro-entera.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 48148,
+  "sha256": "6f561975927d2977c08e7ae8d16e2d521d436f58e4bcc3a9f4c292de102c1a4a",
+  "size": [
+   900,
+   607
+  ]
+ },
+ "chocolate-leche-avellana-entera": {
+  "job": "bc9d561b-2312-44b7-a595-c2678fb376a2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113154_bc9d561b-2312-44b7-a595-c2678fb376a2.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-leche-avellana-entera.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 78050,
+  "sha256": "f75a18e0db4d7d049561719060192c6873783e62827885728d31bbc7be04cd93",
+  "size": [
+   900,
+   470
+  ]
+ },
+ "chocolate-blanco-frambuesa-entera": {
+  "job": "5ad21c82-7feb-45ad-9b9d-cc306d14adc4",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113155_5ad21c82-7feb-45ad-9b9d-cc306d14adc4.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-blanco-frambuesa-entera.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 72350,
+  "sha256": "0b1c0da8295ef53bcaf2a2bb68c8910b33c86a3a371a300b40e7d7207aa9576b",
+  "size": [
+   900,
+   471
+  ]
+ },
+ "chocolate-naranja-entera": {
+  "job": "82575410-ecd9-463c-8519-e404b35b0898",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113154_82575410-ecd9-463c-8519-e404b35b0898.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-naranja-entera.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 115676,
+  "sha256": "44fb982c8e84a57fda8edbce2b0a5c842db3453fda4f4e4f91393ee40d223465",
+  "size": [
+   900,
+   488
+  ]
+ },
+ "turron-alicante-entera": {
+  "job": "e1154062-1930-4282-837b-057b24d3403f",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113156_e1154062-1930-4282-837b-057b24d3403f.png",
+  "file": "assets/biblioteca/chocolateria/turron-alicante-entera.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 72388,
+  "sha256": "e4eb1bb0c9010116b09ce950cf61ae18e7850cf71e031dc307b62edf0437a71b",
+  "size": [
+   900,
+   343
+  ]
+ },
+ "chocolate-sal-entera": {
+  "job": "4cdddcd2-8572-44dd-b322-bd3f1cb74868",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113157_4cdddcd2-8572-44dd-b322-bd3f1cb74868.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-sal-entera.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 116908,
+  "sha256": "4d3726c2310bcaa25cf10cea16abebf5a0c4ce1fd7ac9f7d2276c87011477756",
+  "size": [
+   900,
+   459
+  ]
+ },
+ "har-gow": {
+  "job": "a635d6b3-d4aa-4026-b554-8b8adbeee947",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113155_a635d6b3-d4aa-4026-b554-8b8adbeee947.png",
+  "file": "assets/biblioteca/asiatico-compartir/har-gow.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 100686,
+  "sha256": "74401eaa5bf16c480da2d755f8690e3bb3599ec787245c9cac6f6280bbd60b21",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "gyozas": {
+  "job": "f3be1e02-c669-4da1-aa01-9d728e74a7e4",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113153_f3be1e02-c669-4da1-aa01-9d728e74a7e4.png",
+  "file": "assets/biblioteca/asiatico-compartir/gyozas.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 106910,
+  "sha256": "3bc53c59545f779db46cbf30a56f45a14c2480e5a54c899e6224210cc3492051",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "chocolate-negro-partida": {
+  "job": "68d4d8a8-385e-45a3-bebd-e457e334eb41",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113503_68d4d8a8-385e-45a3-bebd-e457e334eb41.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-negro-partida.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 60996,
+  "sha256": "9dae4ed6e5684532dc7f616bd8422a40463a8d0ea0fcff27b6d9d46b0fe45600",
+  "size": [
+   900,
+   607
+  ]
+ },
+ "chocolate-leche-avellana-partida": {
+  "job": "74246d34-2fd7-4d8b-909e-9f10545bdbf2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113503_74246d34-2fd7-4d8b-909e-9f10545bdbf2.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-leche-avellana-partida.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 77988,
+  "sha256": "66a2d716f97f0e851e39c9a9d6ebb489be4fde266925fc642eb1d5e9aa8b53bf",
+  "size": [
+   900,
+   470
+  ]
+ },
+ "chocolate-blanco-frambuesa-partida": {
+  "job": "c8565c92-e1f6-4c2f-92b2-8d5e36535fda",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113505_c8565c92-e1f6-4c2f-92b2-8d5e36535fda.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-blanco-frambuesa-partida.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 73846,
+  "sha256": "eb76b5e73e94c150f8fd31e6284025fd73add9441fc79121dd3dc887b7c066b6",
+  "size": [
+   900,
+   471
+  ]
+ },
+ "chocolate-naranja-partida": {
+  "job": "7d61ab11-f053-49a2-be28-059c468ca00d",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113503_7d61ab11-f053-49a2-be28-059c468ca00d.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-naranja-partida.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 108736,
+  "sha256": "7f727f23aef89a72b79c2a16f82ce3062c2eced053f7e31cc6d8b76baecc5a88",
+  "size": [
+   900,
+   488
+  ]
+ },
+ "turron-alicante-partida": {
+  "job": "81f6ed5d-1cad-42d5-9fab-ccbbae7801d0",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113506_81f6ed5d-1cad-42d5-9fab-ccbbae7801d0.png",
+  "file": "assets/biblioteca/chocolateria/turron-alicante-partida.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 65970,
+  "sha256": "12f133cc36136c9a70794785062336da6e3ecb028a0fd4970fd85563c9742ee8",
+  "size": [
+   900,
+   343
+  ]
+ },
+ "chocolate-sal-partida": {
+  "job": "c2e61f5e-b382-4384-976e-a5f4a0722b0f",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113504_c2e61f5e-b382-4384-976e-a5f4a0722b0f.png",
+  "file": "assets/biblioteca/chocolateria/chocolate-sal-partida.webp",
+  "post": "recorte local de fondo (rembg · BiRefNet general lite) con la MISMA caja para la tableta entera y la partida, para que se superpongan; 900 px de ancho, WebP calidad 84 con transparencia",
+  "bytes": 114344,
+  "sha256": "08ae721c85e42c154989e631d45dd1274c30bf779609e77e8baa23e1fded3f16",
+  "size": [
+   900,
+   459
+  ]
+ },
+ "edamame": {
+  "job": "152f5382-42c5-4fa9-9957-649cd6fe24aa",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_113505_152f5382-42c5-4fa9-9957-649cd6fe24aa.png",
+  "file": "assets/biblioteca/asiatico-compartir/edamame.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 109698,
+  "sha256": "a328a69e0279775a6138ee86d9119fd2fbee7c9a78a1c48952072b28f115c2bc",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "pato-laqueado": {
+  "job": "c8222cb8-af15-494d-a8ce-c9f2d5d3160e",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120055_c8222cb8-af15-494d-a8ce-c9f2d5d3160e.png",
+  "file": "assets/biblioteca/asiatico-compartir/pato-laqueado.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 104518,
+  "sha256": "81be20990bedb22ec2c62e93913db3752fec36f53420c6c64f5d6416cc149d4e",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "rollitos-primavera": {
+  "job": "e73f2e55-cefa-4fc4-a29e-2af99665a6f2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120344_e73f2e55-cefa-4fc4-a29e-2af99665a6f2.png",
+  "file": "assets/biblioteca/asiatico-compartir/rollitos-primavera.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 137562,
+  "sha256": "95ac72b8cf2359a40a222543c136df3bac43ac0c98003827045ddddeaf21b972",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "pollo-kung-pao": {
+  "job": "ea7f16b4-6a07-4893-a2c1-ca47e6cd8854",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120344_ea7f16b4-6a07-4893-a2c1-ca47e6cd8854.png",
+  "file": "assets/biblioteca/asiatico-compartir/pollo-kung-pao.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 110738,
+  "sha256": "75ce6cea55a130184e4c50387f514d00bef65b7bc1858af92e8d9b11806224fd",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "arroz-frito": {
+  "job": "3c655152-24a0-433c-8cb9-03a04a002161",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120032_3c655152-24a0-433c-8cb9-03a04a002161.png",
+  "file": "assets/biblioteca/asiatico-compartir/arroz-frito.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 123646,
+  "sha256": "d7663915bef762d05ff2d77ce7a8ed793dfa5599baaa20ef3133b06fa363e417",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "siu-mai": {
+  "job": "2296a6d6-6ba5-4409-88b2-dd3346483b4c",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120029_2296a6d6-6ba5-4409-88b2-dd3346483b4c.png",
+  "file": "assets/biblioteca/asiatico-compartir/siu-mai.webp",
+  "post": "recorte local de fondo (rembg · isnet-general-use), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 115664,
+  "sha256": "7a34cd2d69433762bea966cb0408b6508cfe2f8aa9921ec284d435edd28dbb05",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "pared-bodega": {
+  "job": "13eb2bcf-3c2d-4424-a643-9a85935bcd69",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120245_13eb2bcf-3c2d-4424-a643-9a85935bcd69.png",
+  "file": "assets/biblioteca/bodega/pared-bodega.webp",
+  "post": "sin recorte (fondo de escena), 2400×1340, WebP calidad 84",
+  "bytes": 153122,
+  "sha256": "560eb6394d09e32ce3ac4c8e123c19d4ea025c705935630b9b7f00278fd61814",
+  "size": [
+   2400,
+   1340
+  ]
+ },
+ "botella-tinto": {
+  "job": "a37b2efb-89fb-445a-8bd7-9e682ac77353",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120249_a37b2efb-89fb-445a-8bd7-9e682ac77353.png",
+  "file": "assets/biblioteca/bodega/botella-tinto.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 17644,
+  "sha256": "b16102bded5c1a80bdb1df496e3b346c2a37ae9cabd5e6ae76d17ef490ee8302",
+  "size": [
+   223,
+   900
+  ]
+ },
+ "botella-blanco": {
+  "job": "25ef2c5a-a981-4944-b597-a59337b55c5d",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120247_25ef2c5a-a981-4944-b597-a59337b55c5d.png",
+  "file": "assets/biblioteca/bodega/botella-blanco.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 19396,
+  "sha256": "5912e9a68470039cc6463f0c98a9c53f3e6805af8482e04b51afc33fc5356fa0",
+  "size": [
+   236,
+   900
+  ]
+ },
+ "botella-rosado": {
+  "job": "fb7315e0-6149-4adb-b267-3f8d8d0b6681",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120246_fb7315e0-6149-4adb-b267-3f8d8d0b6681.png",
+  "file": "assets/biblioteca/bodega/botella-rosado.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 17904,
+  "sha256": "62b08ee5bc9102c66383ab455a88898dfe24b669d644cd224abeb2d3c6dfbcc8",
+  "size": [
+   218,
+   900
+  ]
+ },
+ "botella-cava": {
+  "job": "e17dc426-0097-4b1a-a2b1-c08457495248",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120246_e17dc426-0097-4b1a-a2b1-c08457495248.png",
+  "file": "assets/biblioteca/bodega/botella-cava.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 24262,
+  "sha256": "9a8e2eeac54913b0e0cf40e5d4bb03d6d5aa27af15e1286a92c381b49b805e7c",
+  "size": [
+   241,
+   900
+  ]
+ },
+ "botella-champagne": {
+  "job": "bdf6425b-8a44-4867-9bbe-87a06fdff59d",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120250_bdf6425b-8a44-4867-9bbe-87a06fdff59d.png",
+  "file": "assets/biblioteca/bodega/botella-champagne.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 22214,
+  "sha256": "5238259af40d21d10b8bbecda50909d1ea58cf9add0abea58e1598cc471c2ac4",
+  "size": [
+   241,
+   900
+  ]
+ },
+ "botella-jerez": {
+  "job": "0617e221-b3eb-42de-bbe6-7b520114fedd",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120249_0617e221-b3eb-42de-bbe6-7b520114fedd.png",
+  "file": "assets/biblioteca/bodega/botella-jerez.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 20144,
+  "sha256": "89737c17f9c59420f3da314b2ebbfd0cf4c9f0c7b0190dd4b41b39bc9ccb88ae",
+  "size": [
+   223,
+   900
+  ]
+ },
+ "botella-vermut": {
+  "job": "10b49628-fb8b-4235-b358-bafb956ed8ca",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120248_10b49628-fb8b-4235-b358-bafb956ed8ca.png",
+  "file": "assets/biblioteca/bodega/botella-vermut.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 32152,
+  "sha256": "ed896ac10027b5baa8ea80d445699a4cf73076b8c86cf76777d74185f1609b57",
+  "size": [
+   377,
+   900
+  ]
+ },
+ "cubeta-vainilla": {
+  "job": "82f6a03a-6f2c-47bf-80c9-68d0dc482634",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120937_82f6a03a-6f2c-47bf-80c9-68d0dc482634.png",
+  "file": "assets/biblioteca/heladeria/cubeta-vainilla.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 59090,
+  "sha256": "98c09bb3440b4719c9e737b172744f69820b8732ff3855f12b33426b3379a960",
+  "size": [
+   900,
+   524
+  ]
+ },
+ "cubeta-chocolate": {
+  "job": "7f6973d6-7640-4e93-b14b-62750a716ad8",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120937_7f6973d6-7640-4e93-b14b-62750a716ad8.png",
+  "file": "assets/biblioteca/heladeria/cubeta-chocolate.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 109852,
+  "sha256": "76eec190a5f2d1790b82fc467017bbe96cb98c18a80bfd8b9eff3d3b7b4cefff",
+  "size": [
+   900,
+   440
+  ]
+ },
+ "cubeta-fresa": {
+  "job": "7b3a83cd-1508-432b-8fbb-3ecf5c51d0f9",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120938_7b3a83cd-1508-432b-8fbb-3ecf5c51d0f9.png",
+  "file": "assets/biblioteca/heladeria/cubeta-fresa.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 86428,
+  "sha256": "3d417ff1b6d02defaa8a5aa4c86365c4a066b546f031b185dc007bd71037050d",
+  "size": [
+   900,
+   534
+  ]
+ },
+ "cubeta-pistacho": {
+  "job": "461440df-d531-4c2e-b8a3-847a698f4d74",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120936_461440df-d531-4c2e-b8a3-847a698f4d74.png",
+  "file": "assets/biblioteca/heladeria/cubeta-pistacho.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 118386,
+  "sha256": "6372c820e5e5134c62488b0af1f21a0ac6ce3cc387485b66a09a900acef27e2e",
+  "size": [
+   900,
+   466
+  ]
+ },
+ "cubeta-stracciatella": {
+  "job": "44a14fd9-ac08-4898-88d7-f3f50371ad14",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120938_44a14fd9-ac08-4898-88d7-f3f50371ad14.png",
+  "file": "assets/biblioteca/heladeria/cubeta-stracciatella.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 99460,
+  "sha256": "4c759943fe647c9e653aff8ce8028fa2329b635bd0d55f78618a5f9429605862",
+  "size": [
+   900,
+   444
+  ]
+ },
+ "cubeta-mango": {
+  "job": "b16288c1-e541-4e0a-a4d3-2f0c67d2564e",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120937_b16288c1-e541-4e0a-a4d3-2f0c67d2564e.png",
+  "file": "assets/biblioteca/heladeria/cubeta-mango.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 56164,
+  "sha256": "c0dba83527c557293d4c5ea4a14690fab056493aa29e244f6d1a8d2ec4996bb5",
+  "size": [
+   900,
+   459
+  ]
+ },
+ "cucurucho-vainilla": {
+  "job": "ddeb3896-38d9-4ef9-a9ba-4ecaa02c6abf",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120936_ddeb3896-38d9-4ef9-a9ba-4ecaa02c6abf.png",
+  "file": "assets/biblioteca/heladeria/cucurucho-vainilla.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 52206,
+  "sha256": "e954a358e9ad864a009f4599cd6d6502f684268c3384c6dd4219aeb831f912b6",
+  "size": [
+   363,
+   900
+  ]
+ },
+ "cucurucho-chocolate": {
+  "job": "85661310-a766-4bdb-afed-80a2ab712fb2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120936_85661310-a766-4bdb-afed-80a2ab712fb2.png",
+  "file": "assets/biblioteca/heladeria/cucurucho-chocolate.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 60942,
+  "sha256": "e71d8e8bac62d77fc6227b0df84d529f9f35082172010d70c2c8b83746cb588b",
+  "size": [
+   359,
+   900
+  ]
+ }
+}

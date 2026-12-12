@@ -1,0 +1,10 @@
+hero 6fed1ec8-08f1-4e9b-9003-eb422711eccd https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120901_6fed1ec8-08f1-4e9b-9003-eb422711eccd.png
+pan-arriba 07954317-bb02-42f8-85eb-04ad3a135fca https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120859_07954317-bb02-42f8-85eb-04ad3a135fca.png
+pollo 0b98fa0b-f998-4c4d-ae63-3ee23767e2ee https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120858_0b98fa0b-f998-4c4d-ae63-3ee23767e2ee.png
+bacon 3a264df4-5eed-4d15-aff4-a89426eeca34 https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120859_3a264df4-5eed-4d15-aff4-a89426eeca34.png
+pan-medio e25a0970-1916-48ea-b875-6c3dbe6bb440 https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120858_e25a0970-1916-48ea-b875-6c3dbe6bb440.png
+lechuga 92a22cb9-60d3-44a6-a83a-75bb345a49f5 https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_121023_92a22cb9-60d3-44a6-a83a-75bb345a49f5.png
+tomate 0a02e904-67bc-47a7-b02c-8f8a5a098ec9 https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120858_0a02e904-67bc-47a7-b02c-8f8a5a098ec9.png
+huevo d7b328d5-eb90-4fee-bce7-a4c396fc8fe4 https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_122815_d7b328d5-eb90-4fee-bce7-a4c396fc8fe4.png
+# descartado: huevo 020233f0-91e5-4059-9355-1f6c3050be9a https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_121023_020233f0-91e5-4059-9355-1f6c3050be9a.png
+pan-abajo 8138f374-199b-4581-a4f9-4b3a196e0a6b https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_120903_8138f374-199b-4581-a4f9-4b3a196e0a6b.png
