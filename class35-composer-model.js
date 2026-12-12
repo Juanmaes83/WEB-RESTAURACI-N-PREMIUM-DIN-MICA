@@ -31,7 +31,13 @@
   const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v).toLowerCase():d;
   const MODES=['menu','box'];
   const CROPS=['none','round'];
-  const MAX_GROUPS=4,MAX_OPTIONS=6,MAX_ITEMS=8;
+  const MAX_GROUPS=4,MAX_OPTIONS=6,MAX_ITEMS=8,MAX_WRAPS=5;
+  /* papeles de partida si el restaurante no define los suyos: sólo color, sin precio */
+  const DEFAULT_WRAPS=Object.freeze([
+    {id:'kraft',label:'Kraft',paper:'#b4875a',ribbon:'#f3ebdd'},
+    {id:'noche',label:'Noche',paper:'#1d1c1a',ribbon:'#c9a55c'},
+    {id:'granate',label:'Granate',paper:'#7d1f26',ribbon:'#f1e4cc'}
+  ]);
 
   function media(m){
     if(typeof m==='string')return m.trim()?{src:m.trim()}:null;
@@ -53,10 +59,17 @@
       random:'Rellenar al azar',clear:'Vaciar',remove:'Quitar',close:'Cerrar',
       count:'{n} / {max}',pending:'Faltan {n} para completar',full:'Completa',
       added:'Añadido al pedido',unavailable:'Algún plato no se puede pedir ahora',
-      none:'Sin',prev:'Anterior',next:'Siguiente',box:'Tu caja'
+      none:'Sin',prev:'Anterior',next:'Siguiente',box:'Tu caja',
+      stepSize:'Tamaño',stepFill:'Llenar',stepWrap:'Envolver',stepNote:'Nota',
+      sizeOption:'{n} piezas',noWrap:'Sin envolver',noteLabel:'Tarjeta (opcional)',
+      notePlaceholder:'Escribe tu mensaje…',noteLeft:'{n} caracteres',gift:'Regalo',wrapLabel:'Envoltorio',card:'Tarjeta'
     },
     groups:[],
-    box:{size:6,columns:3,requireFull:true,fromMenu:MAX_ITEMS,items:[]},
+    box:{size:6,columns:3,requireFull:true,fromMenu:MAX_ITEMS,items:[],
+      /* VARIANTE 5.10 (12/12/2026) · caja de regalo: tamaños a elegir y pasos «Envolver» y «Nota».
+         `sizes` vacío = tamaño fijo (`size`), como siempre. Sin `gift.enabled` la caja es la de siempre. */
+      sizes:[],
+      gift:{enabled:false,noteMax:160,wraps:[]}},
     stage:{surface:'#efe8dc',rim:'#c9a55c',crop:'none'}
   });
 
@@ -120,6 +133,12 @@
     const fromMenu=int(B.fromMenu,D.box.fromMenu,0,MAX_ITEMS);
     const items=(explicitItems.length?explicitItems:menu.slice(0,fromMenu).map(d=>card({},d))).filter(usable).slice(0,MAX_ITEMS);
     const size=int(B.size,D.box.size,2,12);
+    const sizes=[...new Set((Array.isArray(B.sizes)?B.sizes:[]).map(v=>Math.round(Number(v))).filter(v=>Number.isFinite(v)&&v>=2&&v<=12))].sort((a,b)=>a-b).slice(0,4);
+    const G=B.gift||{},wseen=new Set();
+    const wraps=(Array.isArray(G.wraps)&&G.wraps.length?G.wraps:DEFAULT_WRAPS).map((w,i)=>{
+      let id=str(w?.id)||`papel-${i+1}`,k=id,j=2;while(wseen.has(k))k=`${id}-${j++}`;wseen.add(k);
+      return {id:k,label:str(w?.label)||`Papel ${i+1}`,paper:hex(w?.paper,'#b4875a'),ribbon:hex(w?.ribbon,'#f3ebdd')};
+    }).slice(0,MAX_WRAPS);
     return {
       enabled:r.enabled===true,
       mode:MODES.includes(r.mode)?r.mode:D.mode,
@@ -127,7 +146,9 @@
       labels:Object.fromEntries(Object.keys(D.labels).map(k=>[k,str(L[k])||D.labels[k]])),
       groups,
       box:{size,columns:int(B.columns,Math.min(D.box.columns,size),2,6),requireFull:B.requireFull!==false,
-        fromMenu,explicit:explicitItems.length>0,items},
+        fromMenu,explicit:explicitItems.length>0,items,
+        sizes:sizes.length>=2?sizes:[],
+        gift:{enabled:G.enabled===true,noteMax:int(G.noteMax,D.box.gift.noteMax,20,280),wraps}},
       stage:{surface:hex(S.surface,D.stage.surface),rim:hex(S.rim,D.stage.rim),crop:CROPS.includes(S.crop)?S.crop:D.stage.crop}
     };
   }
@@ -191,10 +212,19 @@
     for(const l of lines){if(l.value===null||l.value===undefined)return null;t+=l.value*(l.n||1)}
     return Math.round(t*100)/100;
   }
+  /* el texto que viaja al Pedido con la caja de regalo */
+  function giftNote(labels,wrap,note){
+    const parts=[labels.gift];
+    if(wrap)parts.push(`${labels.wrapLabel}: ${wrap.label}`);
+    const n=String(note||'').replace(/\s+/g,' ').trim();
+    if(n)parts.push(`${labels.card}: «${n}»`);
+    return parts.join(' · ');
+  }
   const fill_=(tpl,vars)=>String(tpl||'').replace(/\{(\w+)\}/g,(m,k)=>vars[k]!==undefined?String(vars[k]):m);
 
   const api=Object.freeze({DEFAULTS,MODES,CROPS,MAX_GROUPS,MAX_OPTIONS,MAX_ITEMS,clamp,media,dishImage,parsePrice,format,normalize,ready,
-    initialPicks,choose,chosen,layout,boxAdd,boxRemove,boxRandom,boxCounts,sanitizeFill,total,fill:fill_});
+    initialPicks,choose,chosen,layout,boxAdd,boxRemove,boxRandom,boxCounts,sanitizeFill,total,fill:fill_,
+    DEFAULT_WRAPS,MAX_WRAPS,giftNote});
   if(typeof window!=='undefined')window.RestaurantComposerModel=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

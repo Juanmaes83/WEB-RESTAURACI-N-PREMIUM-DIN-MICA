@@ -407,6 +407,13 @@
   window.RestaurantOrder=Object.freeze({
     refresh,open,close,clear,dishes,
     add:(id,opts={})=>add(id,{...opts,from:null}),
+    /* VARIANTE 5.10 · otros módulos (la caja de regalo) dejan su texto en la nota del pedido, sin repetirlo */
+    addNote(text){
+      const v=String(text??'').trim(),ta=nodes.drawer&&$('[data-order-note]',nodes.drawer);if(!v||!ta)return false;
+      if(!ta.value.includes(v))ta.value=(ta.value.trim()?`${ta.value.trim()}\n${v}`:v).slice(0,ta.maxLength>0?ta.maxLength:280);
+      renderCheckout();return true;
+    },
+    note:()=>formValues().note,
     bag:()=>JSON.parse(JSON.stringify(bag)),
     lastOrder:()=>lastOrder&&JSON.parse(JSON.stringify(lastOrder)),
     storageKey:()=>storeKey,
