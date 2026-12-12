@@ -9,7 +9,50 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - Scripts y sondas ya portables: `BIB_WORK=<carpeta de trabajo> BIB_OUT=assets/biblioteca python process.py jobs.txt` (venv con rembg + opencv); sondas: `cd tests/probes-biblioteca && node generic.mjs spec.json prefijo`.
 - Detalles observados sin tocar: a 390 px la barra fija tapa la parte alta de la Caja (motor 35); la rama `feature/bodega` (Class 36 WIP antigua) quedó superada por la Bodega de `main` y no debe fusionarse.
 
-### Lo que falta para terminar (en orden)
+### Balance 12/12/2026 (noche): qué está hecho y qué falta para terminar
+
+**Hecho y en `main`.** Lo comprobado en esta revisión:
+- Motores Class 26–47.
+- Variantes 5.1, 5.3, 5.5 y 5.7–5.13.
+- Corte N (medios de MAREA) y Corte O (profundidad de la home, Class 44).
+- Biblioteca de imágenes completa (#110–#113) y 16 presets DEMO (#115).
+- Textos propios del modo caja (#117).
+- Huecos con forma (`box.cellRatio`) y caja usable a 390 px (#119).
+- No queda ningún PR abierto, salvo los borradores de la Platform Layer (#60, #62 y #63).
+
+**Lo que falta, por bloques.**
+
+A · Motores y variantes. Todas necesitan una decisión:
+- **5.2 Vídeo al pasar** en la ficha (Class 21): un clip por plato, con coste de vídeo. No se genera nada sin «sí».
+- **5.4 Cabecera con vídeo que avanza con el scroll**: comparar antes con Scroll Traveler y con la cabecera actual. Tiene coste de vídeo.
+- **5.6 Titular con imágenes dentro del texto y bordes que gotean**: proponerlo antes de construirlo.
+- **Heladería en cubetas** (6 imágenes ya generadas): o Caja con huecos 3:4 (barato, motor existente) o un motor nuevo de vitrina.
+
+B · Cortes de medios:
+- **Corte NAMI.** `presets/NAMI-CLASS04.json` usa fotos de la carta de LÚMINA (6 referencias `hf_20260824_104106_*`) para otra marca. Quedó fuera del Corte N, anotado. Se arregla igual que MAREA: fotos propias Nano Banana, unos 2 créditos por foto.
+- **Fotos de plato de 2048 px** en la órbita, la Carta apilada y otros motores. Una variante de unos 800 px ahorraría transferencia en móvil. Conviene hacerlo con Cloud Media (Fase C).
+
+C · Studio:
+- **Selector de medios con la biblioteca.** `RestaurantMediaPicker` sólo ofrece las fotos subidas; ningún código lee `assets/biblioteca/catalogo.json`. Falta elegir fotos de la biblioteca DEMO desde el Studio.
+
+D · Deuda operativa:
+- **GitHub Pages** (`pages.yml`) falla en cada push a `main` desde el 18/09/2026: «Create Pages site failed: Resource not accessible by integration». El repositorio es privado y no hay sitio Pages. Producción va por Vercel. Hay que decidir si se borra el workflow o se activa Pages.
+- `ROADMAP-EXECUTION-NEXT.md` sigue citando `main` 9fc3bc8 y no recoge las fases A y B cerradas (13.3 de ESTADO).
+- Intermitentes anotados en la sección 13.5 de ESTADO, sin reproducir de nuevo:
+  - motion-pilot;
+  - class38, por 2 px;
+  - el caso residual de #84, cerrado sin fusionar con la carrera ya arreglada en `main`.
+- Archivar `Grabación 2026-12-09 180615.mp4` y `restaurantes videos.mp4`.
+
+E · Fases canónicas C–H. Todas esperan al usuario; detalle en `docs/FASES-C-H-QUE-HACE-FALTA.md`:
+- **C · Platform Layer:** Supabase (proyecto, región y plan), inicio de sesión, Storage o Blob, y reescribir #60 y #62 sobre `main`.
+- **D · Publish:** dominio y marca comercial.
+- **E · Search Console, Bing e IndexNow:** dominio en producción.
+- **F · MAREA como segundo restaurante:** contenidos reales o permiso DEMO.
+- **G · rendimiento:** medido; hecho lo justificado (#103).
+- **H · Studio en móvil:** va después de V1.
+
+### Lo que falta para terminar (en orden) · lista anterior, sustituida por el balance de arriba
 1. ~~Presets DEMO por bloque~~ **HECHO (#115)**: 16 presets en `presets/demo/` generados por `scripts/build-demo-presets.py` (sólo motores validados), `assets/biblioteca/catalogo.json` (178 imágenes con sha256) y `PROVENANCE.md` por familia; prueba `tests/presets-demo-e2e.mjs` 123/123 en los dos modos y workflow `presets-demo.yml` (falla si los presets no están al día). Si cambia la biblioteca: `python -I scripts/build-demo-presets.py` y commit.
 1b. **HECHO (#117)**: textos propios del modo caja de Class 35 («Arma tu caja», entradilla, «Tu caja», «Añadir la caja al pedido») cuando la config trae los del menú por defecto; lo escrito a mano se respeta. Ya no es una decisión pendiente.
 2. **Decisiones del usuario antes de implementar:** variante 5.6; coste de vídeo de 5.2 y 5.4 (no generar sin «sí»); titular propio del modo caja; Fases C–H (`docs/FASES-C-H-QUE-HACE-FALTA.md`: Supabase, login del Studio, almacenamiento, dominio, Search Console/Bing, contenidos de MAREA); selector de medios en el Studio.
