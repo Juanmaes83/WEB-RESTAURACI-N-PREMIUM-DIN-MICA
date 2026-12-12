@@ -1,0 +1,34 @@
+name: Selector de medios · Biblioteca DEMO
+
+on:
+  pull_request:
+    paths:
+      - 'restaurant-media-picker.js'
+      - 'restaurant-media.js'
+      - 'styles-v23.css'
+      - 'assets/biblioteca/catalogo.json'
+      - 'tests/media-picker-biblioteca-e2e.mjs'
+      - '.github/workflows/media-picker-biblioteca.yml'
+
+jobs:
+  media-picker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis
+        run: for f in restaurant-media-picker.js restaurant-media.js tests/media-picker-biblioteca-e2e.mjs; do node --check "$f"; done
+      - name: Instalar Playwright (Chromium) y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      - name: Selector de medios · con red
+        run: node tests/media-picker-biblioteca-e2e.mjs
+      - name: Selector de medios · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/media-picker-biblioteca-e2e.mjs
+      - name: Regresión · Anatomía (usa el selector)
+        run: node tests/class26-anatomy-e2e.mjs
