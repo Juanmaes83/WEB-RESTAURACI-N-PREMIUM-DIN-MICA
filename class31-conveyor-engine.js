@@ -114,11 +114,15 @@
     const r=refs.stage.getBoundingClientRect(),L=layoutNow();
     /* la banda no crece más de lo que deja ver `visible` platos a lo ancho: en un móvil
        en vertical la cinta se estrecha en vez de mostrar un único plato gigante */
-    const W=Math.max(1,r.width),H=Math.max(1,Math.min(r.height*L.band,W/(settings.motion.pitch*L.visible*.84)));
+    /* colgado: la banda (cordel + pieza) nunca ocupa más alto que `band`; si las piezas son largas,
+       se hacen más estrechas en vez de empujar la ficha fuera de la pantalla. El límite a lo ancho
+       (cuántas piezas caben) no depende del alto de la pieza. */
+    const W=Math.max(1,r.width),hg=hanging()?settings.hang:null,f=hg?Math.max(1,.84*.85*(hg.drop+hg.tall)+.08):1;
+    const H=Math.max(1,Math.min(r.height*L.band/f,W/(settings.motion.pitch*L.visible*.84)));
     geo=M().geometry(W,H,settings);
     /* colgado: la banda crece hacia abajo lo que mide el cordel; la pieza conserva el tamaño del plato */
     let band=H;
-    if(hanging()){geo.piece=geo.D*.85;geo.cord=geo.piece*settings.hang.drop;geo.band=band=geo.cord+geo.piece+H*.08}
+    if(hanging()){geo.piece=geo.D*.85;geo.pieceH=geo.piece*settings.hang.tall;geo.cord=geo.piece*settings.hang.drop;geo.band=band=geo.cord+geo.pieceH+H*.08}
     const belt=refs.belt.style;
     belt.top=`${(L.y*r.height-band/2).toFixed(2)}px`;belt.height=`${band.toFixed(2)}px`;
     refs.slats.style.backgroundSize=`${geo.slat.toFixed(3)}px 100%`;
@@ -127,6 +131,7 @@
     section.style.setProperty('--cv-belt-top',`${(L.y*r.height-band/2).toFixed(2)}px`);
     section.style.setProperty('--cv-cord',`${(geo.cord||0).toFixed(2)}px`);
     section.style.setProperty('--cv-d',`${(geo.piece||geo.D).toFixed(2)}px`);
+    section.style.setProperty('--cv-ph',`${(geo.pieceH||geo.D).toFixed(2)}px`);
   }
 
   function unmount(){

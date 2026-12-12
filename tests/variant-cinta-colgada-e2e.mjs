@@ -13,7 +13,10 @@
    Uso:  node tests/variant-cinta-colgada-e2e.mjs
 */
 import {chromium} from 'playwright';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {startServer} from './static-server.mjs';
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 
 const {server,url}=await startServer(0);
 const browser=await chromium.launch();
@@ -149,6 +152,41 @@ const geometry=page=>page.evaluate(()=>{
   ok(log.every(f=>f.a.every(v=>v===0)),'con movimiento reducido no hay balanceo');
   const s=await S(page);
   ok(s.activeIndex===1,'y salta al plato siguiente',s.activeIndex);
+  ok(errors.length===0,'sin errores en consola',errors);
+  await context.close();
+}
+
+/* 4 · presets de demostración: charcutería y obrador con fotos de piezas colgadas (Nano Banana 2,
+   DEMO, ver assets/conveyor/colgado/PROVENANCE.json), importados con el flujo real del Studio */
+for(const [file,ids] of [['CINTA-COLGADA-CHARCUTERIA','jamon-iberico,chorizo-herradura,salchichon,lomo-embuchado,queso-oveja,morcilla'],['CINTA-COLGADA-OBRADOR','rosca-masa-madre,rosquillas,trenza-aceite,hogaza-payes']])
+for(const vp of [{width:1440,height:900},{width:390,height:844}]){
+  const context=await browser.newContext({viewport:vp});const page=await context.newPage();const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error'&&!/favicon/.test(m.text()))errors.push(m.text())});
+  console.log(`${file} ${vp.width}×${vp.height}`);
+  await page.goto(`${url}/`,{waitUntil:'load',timeout:45000});
+  await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
+  await page.locator('#import-config').setInputFiles(path.join(ROOT,'presets',`${file}.json`));
+  await page.waitForFunction(()=>window.RestaurantConveyor?.state().mounted&&window.RestaurantConveyor.state().style==='hang',null,{timeout:20000});
+  await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(800);
+  await page.evaluate(()=>scrollTo({top:window.RestaurantConveyor.scrollYFor(0),behavior:'instant'}));await still(page);
+  const c=await page.evaluate(()=>window.RestaurantStudioConfig.get('modules.conveyor'));
+  ok(c.items.map(x=>x.id).join()===ids&&c.items.every(x=>x.plate==='none'),'el preset trae sus piezas, sin plato de cerámica',c.items.map(x=>x.id).join());
+  await page.waitForFunction(()=>window.RestaurantConveyor.plates().every(p=>p.ready),null,{timeout:15000}).catch(()=>{});
+  const pl=await page.evaluate(()=>window.RestaurantConveyor.plates());
+  ok(pl.length&&pl.every(p=>p.ready&&/assets\/conveyor\/colgado\//.test(p.src)),'todas las fotos colgadas cargan',pl.filter(p=>!p.ready).map(p=>p.id));
+  const fit=await page.evaluate(()=>{const sec=document.querySelector('#conveyor');
+    const rows=[...sec.querySelectorAll('.cv-plate')].filter(n=>n.style.visibility!=='hidden').map(n=>{
+      const piece=n.querySelector('.cv-piece').getBoundingClientRect(),img=n.querySelector('.cv-food').getBoundingClientRect(),cord=n.querySelector('.cv-cord').getBoundingClientRect();
+      return {imgTop:img.top,imgBottom:img.bottom,pieceTop:piece.top,cordBottom:cord.bottom,cx:img.left+img.width/2,px:piece.left+piece.width/2}});
+    return {rows,copyTop:sec.querySelector('.cv-copy').getBoundingClientRect().top,copyBottom:sec.querySelector('.cv-copy').getBoundingClientRect().bottom,h:innerHeight,ow:document.documentElement.scrollWidth-innerWidth}});
+  ok(fit.rows.every(r=>Math.abs(r.imgTop-r.pieceTop)<1.5&&r.cordBottom>=r.imgTop-1),'cada foto empieza donde acaba el cordel (su propio cordel sigue hacia abajo)',fit.rows[0]);
+  ok(fit.rows.every(r=>Math.abs(r.cx-r.px)<1.5),'cada pieza cuelga centrada bajo su gancho',fit.rows.map(r=>(r.cx-r.px).toFixed(1)));
+  ok(fit.rows.every(r=>r.imgBottom<=fit.copyTop+2)&&fit.copyBottom<=fit.h+1&&fit.ow<=0,'las piezas largas no tapan la ficha, todo cabe y sin desbordamiento',{bottom:Math.max(...fit.rows.map(r=>r.imgBottom)),copyTop:fit.copyTop,copyBottom:fit.copyBottom,h:fit.h});
+  const log=await travel(page,1);
+  ok(Math.max(...log.flatMap(f=>f.a.map(Math.abs)))>2&&log[log.length-1].a.every(v=>v===0),'las piezas se balancean y se quedan quietas');
+  const s=await S(page);
+  ok(s.name===c.items[1].name&&s.price===c.items[1].price,'la ficha es la de la segunda pieza',{name:s.name,price:s.price});
   ok(errors.length===0,'sin errores en consola',errors);
   await context.close();
 }

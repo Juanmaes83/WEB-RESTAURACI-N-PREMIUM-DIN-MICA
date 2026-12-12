@@ -88,12 +88,19 @@
   border:max(2px,calc(var(--cv-d) * .016)) solid color-mix(in srgb,var(--cv-bar) 70%,#000);
   border-bottom-color:transparent;
 }
-.cv-piece{position:absolute;left:50%;top:var(--cv-cord);width:var(--cv-d);height:var(--cv-d);margin-left:calc(var(--cv-d) / -2);display:grid;place-items:center}
+.cv-piece{position:absolute;left:50%;top:var(--cv-cord);width:var(--cv-d);height:var(--cv-ph);margin-left:calc(var(--cv-d) / -2)}
+/* plato de cerámica: un círculo del ancho de la pieza, arriba, con la foto encima y centrada */
+.cv-piece .cv-dish{inset:0 0 auto 0;height:var(--cv-d)}
+.cv-piece .cv-dish + .cv-food{position:absolute;left:50%;top:calc(var(--cv-d) / 2);transform:translate(-50%,-50%);
+  width:calc(var(--cv-d) * var(--cv-scale,1));height:calc(var(--cv-d) * var(--cv-scale,1))}
+/* pieza sin plato (jamón, pan): la foto trae su propio cordel arriba y cuelga entera desde ahí */
+.cv-piece > .cv-food:first-child{position:absolute;left:50%;top:0;transform:translateX(-50%);
+  height:calc(100% * var(--cv-scale,1));width:auto;max-width:none;object-position:50% 0}
 .cv-hang .cv-copy{top:calc(var(--cv-belt-bottom) + var(--cv-band) * .04)}
 .cv-piece .cv-food{filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
 /* etiqueta de cartón atada al cordel: aparece al pasar por el centro */
 .cv-tag{
-  position:absolute;left:calc(50% + var(--cv-d) * .16);top:calc(var(--cv-cord) * .45);
+  position:absolute;left:calc(50% + var(--cv-d) * .12);top:calc(var(--cv-cord) * .45);
   display:grid;gap:1px;padding:6px 10px 7px 16px;min-width:max-content;
   background:var(--cv-ink);color:var(--cv-table);border-radius:3px 8px 8px 3px;
   clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);

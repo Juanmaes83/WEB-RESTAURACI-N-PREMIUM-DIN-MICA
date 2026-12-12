@@ -51,7 +51,9 @@
       belt:{slat:hex(b.slat,'#ecebe7'),seam:hex(b.seam,'#8f8e8a'),rail:hex(b.rail,'#c7cad0'),
         table:hex(b.table,'#3a2417'),ink:hex(b.ink,'#f3ece2'),slats:Math.round(num(b.slats,4,2,9))},
       style:STYLES.has(r.style)?r.style:'belt',
-      hang:{bar:hex(h.bar,'#b08d57'),cord:hex(h.cord,'#d9c9ab'),sway:num(h.sway,14,0,30),drop:num(h.drop,.3,.15,1)},
+      hang:{bar:hex(h.bar,'#b08d57'),cord:hex(h.cord,'#d9c9ab'),sway:num(h.sway,14,0,30),drop:num(h.drop,.3,.1,1),
+        /* alto de la pieza respecto a su ancho: 1 = plato (cuadrado); jamones o salchichones, hasta 2,6 */
+        tall:num(h.tall,1,1,2.6)},
       layout:{desktop:layout(r.layout?.desktop,LAYOUT.desktop),mobile:layout(r.layout?.mobile,LAYOUT.mobile)},
       motion:{pitch:num(r.motion?.pitch,1.5,1.05,3),dwell:num(r.motion?.dwell,.35,0,.8),
         length:num(r.motion?.length,70,30,160),loop:r.motion?.loop!==false}
