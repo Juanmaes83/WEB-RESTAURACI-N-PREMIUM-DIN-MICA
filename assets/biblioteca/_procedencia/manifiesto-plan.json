@@ -1,0 +1,2436 @@
+[
+ {
+  "family": "rayos-x",
+  "id": "hamburguesa-fuera",
+  "es": "Hamburguesa",
+  "en": "Burger",
+  "prompt": "Food photograph of a tall gourmet beef burger with melted cheddar, lettuce and tomato in a glossy brioche bun, seen from the front at a slight angle, on a dark slate surface with a dark moody background, dramatic soft side light from the left, photorealistic, appetizing, centered, filling about 75% of the frame. No text, no hands, no cutlery.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": false,
+  "ref": null,
+  "tags": {
+   "engine": "xray"
+  }
+ },
+ {
+  "family": "rayos-x",
+  "id": "hamburguesa-dentro",
+  "es": "Hamburguesa (por dentro)",
+  "en": "Burger (inside)",
+  "prompt": "The exact same scene as the reference image: same hamburguesa, same plate, same camera angle, same framing, same light and same background, but now the food is cut cleanly in half with a knife so the inside is visible (show the real interior texture and filling). Keep every other pixel the same. Photorealistic. No text.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": false,
+  "ref": "hamburguesa-fuera",
+  "tags": {
+   "engine": "xray"
+  }
+ },
+ {
+  "family": "rayos-x",
+  "id": "croqueta-fuera",
+  "es": "Croqueta de jamón",
+  "en": "Ham croquette",
+  "prompt": "Food photograph of three golden breaded Spanish ham croquettes on a small black plate, seen at a slight angle, on a dark slate surface with a dark moody background, dramatic soft side light from the left, photorealistic, appetizing, centered, filling about 75% of the frame. No text, no hands, no cutlery.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": false,
+  "ref": null,
+  "tags": {
+   "engine": "xray"
+  }
+ },
+ {
+  "family": "rayos-x",
+  "id": "croqueta-dentro",
+  "es": "Croqueta de jamón (por dentro)",
+  "en": "Ham croquette (inside)",
+  "prompt": "The exact same scene as the reference image: same croqueta, same plate, same camera angle, same framing, same light and same background, but now the food is cut cleanly in half with a knife so the inside is visible (show the real interior texture and filling). Keep every other pixel the same. Photorealistic. No text.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": false,
+  "ref": "croqueta-fuera",
+  "tags": {
+   "engine": "xray"
+  }
+ },
+ {
+  "family": "rayos-x",
+  "id": "coulant-fuera",
+  "es": "Coulant de chocolate",
+  "en": "Chocolate lava cake",
+  "prompt": "Food photograph of a chocolate lava cake (coulant) dusted with cocoa on a small white plate, seen at a slight angle, on a dark slate surface with a dark moody background, dramatic soft side light from the left, photorealistic, appetizing, centered, filling about 75% of the frame. No text, no hands, no cutlery.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": false,
+  "ref": null,
+  "tags": {
+   "engine": "xray"
+  }
+ },
+ {
+  "family": "rayos-x",
+  "id": "coulant-dentro",
+  "es": "Coulant de chocolate (por dentro)",
+  "en": "Chocolate lava cake (inside)",
+  "prompt": "The exact same scene as the reference image: same coulant, same plate, same camera angle, same framing, same light and same background, but now the food is cut cleanly in half with a knife so the inside is visible (show the real interior texture and filling). Keep every other pixel the same. Photorealistic. No text.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": false,
+  "ref": "coulant-fuera",
+  "tags": {
+   "engine": "xray"
+  }
+ },
+ {
+  "family": "rayos-x",
+  "id": "bao-fuera",
+  "es": "Bao de panceta",
+  "en": "Pork belly bao",
+  "prompt": "Food photograph of a fluffy steamed bao bun filled with glazed pork belly, pickled cucumber and coriander, seen at a slight angle, on a dark slate surface with a dark moody background, dramatic soft side light from the left, photorealistic, appetizing, centered, filling about 75% of the frame. No text, no hands, no cutlery.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": false,
+  "ref": null,
+  "tags": {
+   "engine": "xray"
+  }
+ },
+ {
+  "family": "rayos-x",
+  "id": "bao-dentro",
+  "es": "Bao de panceta (por dentro)",
+  "en": "Pork belly bao (inside)",
+  "prompt": "The exact same scene as the reference image: same bao, same plate, same camera angle, same framing, same light and same background, but now the food is cut cleanly in half with a knife so the inside is visible (show the real interior texture and filling). Keep every other pixel the same. Photorealistic. No text.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": false,
+  "ref": "bao-fuera",
+  "tags": {
+   "engine": "xray"
+  }
+ },
+ {
+  "family": "picante",
+  "id": "ensalada-verde",
+  "es": "Ensalada verde",
+  "en": "Green salad",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a fresh green leaf salad with cucumber and herbs, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "meter",
+   "picante": 0
+  }
+ },
+ {
+  "family": "picante",
+  "id": "patatas-bravas",
+  "es": "Patatas bravas",
+  "en": "Patatas bravas",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Spanish patatas bravas with spicy red brava sauce and aioli, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "meter",
+   "picante": 1
+  }
+ },
+ {
+  "family": "picante",
+  "id": "alitas-bufalo",
+  "es": "Alitas búfalo",
+  "en": "Buffalo wings",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of glossy spicy buffalo chicken wings with celery sticks and blue cheese dip, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "meter",
+   "picante": 2
+  }
+ },
+ {
+  "family": "picante",
+  "id": "tacos-pastor",
+  "es": "Tacos al pastor",
+  "en": "Tacos al pastor",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of three tacos al pastor with pineapple, onion, coriander and spicy red salsa, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "meter",
+   "picante": 3
+  }
+ },
+ {
+  "family": "picante",
+  "id": "curry-rojo",
+  "es": "Curry rojo tailandés",
+  "en": "Thai red curry",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a Thai red curry with chicken, red chillies and Thai basil in a bowl, with jasmine rice, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "meter",
+   "picante": 4
+  }
+ },
+ {
+  "family": "picante",
+  "id": "habanero",
+  "es": "Salsa de habanero",
+  "en": "Habanero salsa",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a bowl of fiery orange habanero salsa surrounded by whole fresh habanero chillies, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "meter",
+   "picante": 5
+  }
+ },
+ {
+  "family": "sushi",
+  "id": "nigiri-salmon",
+  "es": "Nigiri de salmón",
+  "en": "Salmon nigiri",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of two salmon nigiri, served on a small round indigo-blue glazed ceramic sushi plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "conveyor"
+  }
+ },
+ {
+  "family": "sushi",
+  "id": "nigiri-atun",
+  "es": "Nigiri de atún",
+  "en": "Tuna nigiri",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of two bluefin tuna nigiri, served on a small round red glazed ceramic sushi plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "conveyor"
+  }
+ },
+ {
+  "family": "sushi",
+  "id": "uramaki-california",
+  "es": "Uramaki California",
+  "en": "California uramaki",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of six California uramaki rolls with sesame and tobiko, served on a small round black glazed ceramic sushi plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "conveyor"
+  }
+ },
+ {
+  "family": "sushi",
+  "id": "maki-pepino",
+  "es": "Maki de pepino",
+  "en": "Cucumber maki",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of six cucumber hosomaki rolls, served on a small round green glazed ceramic sushi plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "conveyor"
+  }
+ },
+ {
+  "family": "sushi",
+  "id": "sashimi",
+  "es": "Sashimi variado",
+  "en": "Assorted sashimi",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of assorted sashimi slices of salmon, tuna and sea bream with shiso leaf, served on a small round white glazed ceramic sushi plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "conveyor"
+  }
+ },
+ {
+  "family": "sushi",
+  "id": "gunkan-ikura",
+  "es": "Gunkan de ikura",
+  "en": "Ikura gunkan",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of two salmon roe (ikura) gunkan maki wrapped in nori, served on a small round yellow glazed ceramic sushi plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "conveyor"
+  }
+ },
+ {
+  "family": "pasteleria-piezas",
+  "id": "trufa-cacao",
+  "es": "Trufa de cacao",
+  "en": "Cocoa truffle",
+  "prompt": "Overhead top-down macro photograph shot from directly above of a single dark chocolate truffle dusted with cocoa powder, centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "composer-box"
+  }
+ },
+ {
+  "family": "pasteleria-piezas",
+  "id": "praline-avellana",
+  "es": "Praliné de avellana",
+  "en": "Hazelnut praline",
+  "prompt": "Overhead top-down macro photograph shot from directly above of a single glossy hazelnut praline bonbon topped with a hazelnut, centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "composer-box"
+  }
+ },
+ {
+  "family": "pasteleria-piezas",
+  "id": "macaron-frambuesa",
+  "es": "Macaron de frambuesa",
+  "en": "Raspberry macaron",
+  "prompt": "Overhead top-down macro photograph shot from directly above of a single raspberry pink French macaron, centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "composer-box"
+  }
+ },
+ {
+  "family": "pasteleria-piezas",
+  "id": "macaron-pistacho",
+  "es": "Macaron de pistacho",
+  "en": "Pistachio macaron",
+  "prompt": "Overhead top-down macro photograph shot from directly above of a single pistachio green French macaron, centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "composer-box"
+  }
+ },
+ {
+  "family": "pasteleria-piezas",
+  "id": "tartaleta-limon",
+  "es": "Tartaleta de limón",
+  "en": "Lemon tartlet",
+  "prompt": "Overhead top-down macro photograph shot from directly above of a single mini lemon meringue tartlet with torched meringue, centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "composer-box"
+  }
+ },
+ {
+  "family": "pasteleria-piezas",
+  "id": "tartaleta-frutos-rojos",
+  "es": "Tartaleta de frutos rojos",
+  "en": "Berry tartlet",
+  "prompt": "Overhead top-down macro photograph shot from directly above of a single mini tartlet with fresh raspberries and blueberries on vanilla cream, centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "composer-box"
+  }
+ },
+ {
+  "family": "pasteleria-piezas",
+  "id": "bombon-cafe",
+  "es": "Bombón de café",
+  "en": "Coffee bonbon",
+  "prompt": "Overhead top-down macro photograph shot from directly above of a single glossy dark chocolate coffee bonbon with a gold dust stripe, centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "composer-box"
+  }
+ },
+ {
+  "family": "pasteleria-piezas",
+  "id": "bombon-maracuya",
+  "es": "Bombón de maracuyá",
+  "en": "Passion fruit bonbon",
+  "prompt": "Overhead top-down macro photograph shot from directly above of a single glossy yellow-orange painted passion fruit bonbon, centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "composer-box"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-negro-entera",
+  "es": "Chocolate negro 70 %",
+  "en": "70% dark chocolate",
+  "prompt": "Overhead top-down studio photograph of a thick bar of 70% dark chocolate with deep square segments, lying flat and straight, centered, filling about 80% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-negro-partida",
+  "es": "Chocolate negro 70 % (partida)",
+  "en": "70% dark chocolate (broken)",
+  "prompt": "The exact same chocolate bar as the reference image, same camera, same light, same background and same scale, but now snapped by hand into two halves with a rough natural broken edge, the two halves lying slightly apart. Overhead top-down. Photorealistic. No text, no hands.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": "chocolate-negro-entera",
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-leche-avellana-entera",
+  "es": "Chocolate con leche y avellanas",
+  "en": "Milk chocolate with hazelnuts",
+  "prompt": "Overhead top-down studio photograph of a thick bar of milk chocolate studded with whole roasted hazelnuts, lying flat and straight, centered, filling about 80% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-leche-avellana-partida",
+  "es": "Chocolate con leche y avellanas (partida)",
+  "en": "Milk chocolate with hazelnuts (broken)",
+  "prompt": "The exact same chocolate bar as the reference image, same camera, same light, same background and same scale, but now snapped by hand into two halves with a rough natural broken edge, the two halves lying slightly apart. Overhead top-down. Photorealistic. No text, no hands.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": "chocolate-leche-avellana-entera",
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-blanco-frambuesa-entera",
+  "es": "Chocolate blanco y frambuesa",
+  "en": "White chocolate and raspberry",
+  "prompt": "Overhead top-down studio photograph of a thick bar of white chocolate with freeze-dried raspberry pieces, lying flat and straight, centered, filling about 80% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-blanco-frambuesa-partida",
+  "es": "Chocolate blanco y frambuesa (partida)",
+  "en": "White chocolate and raspberry (broken)",
+  "prompt": "The exact same chocolate bar as the reference image, same camera, same light, same background and same scale, but now snapped by hand into two halves with a rough natural broken edge, the two halves lying slightly apart. Overhead top-down. Photorealistic. No text, no hands.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": "chocolate-blanco-frambuesa-entera",
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-naranja-entera",
+  "es": "Chocolate negro con naranja",
+  "en": "Dark chocolate with orange",
+  "prompt": "Overhead top-down studio photograph of a thick bar of dark chocolate with candied orange peel on top, lying flat and straight, centered, filling about 80% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-naranja-partida",
+  "es": "Chocolate negro con naranja (partida)",
+  "en": "Dark chocolate with orange (broken)",
+  "prompt": "The exact same chocolate bar as the reference image, same camera, same light, same background and same scale, but now snapped by hand into two halves with a rough natural broken edge, the two halves lying slightly apart. Overhead top-down. Photorealistic. No text, no hands.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": "chocolate-naranja-entera",
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "turron-alicante-entera",
+  "es": "Turrón de Alicante",
+  "en": "Alicante nougat",
+  "prompt": "Overhead top-down studio photograph of a bar of hard Spanish Alicante nougat (turrón duro) with whole almonds, lying flat and straight, centered, filling about 80% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "turron-alicante-partida",
+  "es": "Turrón de Alicante (partida)",
+  "en": "Alicante nougat (broken)",
+  "prompt": "The exact same chocolate bar as the reference image, same camera, same light, same background and same scale, but now snapped by hand into two halves with a rough natural broken edge, the two halves lying slightly apart. Overhead top-down. Photorealistic. No text, no hands.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": "turron-alicante-entera",
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-sal-entera",
+  "es": "Chocolate negro con sal",
+  "en": "Dark chocolate with sea salt",
+  "prompt": "Overhead top-down studio photograph of a thick bar of dark chocolate topped with flaky sea salt, lying flat and straight, centered, filling about 80% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "chocolateria",
+  "id": "chocolate-sal-partida",
+  "es": "Chocolate negro con sal (partida)",
+  "en": "Dark chocolate with sea salt (broken)",
+  "prompt": "The exact same chocolate bar as the reference image, same camera, same light, same background and same scale, but now snapped by hand into two halves with a rough natural broken edge, the two halves lying slightly apart. Overhead top-down. Photorealistic. No text, no hands.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": "chocolate-sal-entera",
+  "tags": {
+   "engine": "split"
+  }
+ },
+ {
+  "family": "asiatico-compartir",
+  "id": "har-gow",
+  "es": "Har gow",
+  "en": "Har gow",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of four translucent steamed shrimp dumplings (har gow), served on a small bamboo steamer. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "turntable"
+  }
+ },
+ {
+  "family": "asiatico-compartir",
+  "id": "gyozas",
+  "es": "Gyozas",
+  "en": "Gyozas",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of six pan-fried pork gyozas with a crispy golden lattice, served on a small black ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "turntable"
+  }
+ },
+ {
+  "family": "asiatico-compartir",
+  "id": "edamame",
+  "es": "Edamame",
+  "en": "Edamame",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of steamed edamame with flaky salt, served on a small grey ceramic bowl. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "turntable"
+  }
+ },
+ {
+  "family": "asiatico-compartir",
+  "id": "pato-laqueado",
+  "es": "Pato laqueado",
+  "en": "Peking duck",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of sliced Peking duck with crispy skin, pancakes, cucumber and hoisin, served on a white porcelain plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "turntable"
+  }
+ },
+ {
+  "family": "asiatico-compartir",
+  "id": "rollitos-primavera",
+  "es": "Rollitos de primavera",
+  "en": "Spring rolls",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of four crispy spring rolls with sweet chilli dip, served on a small white plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "turntable"
+  }
+ },
+ {
+  "family": "asiatico-compartir",
+  "id": "pollo-kung-pao",
+  "es": "Pollo kung pao",
+  "en": "Kung pao chicken",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of kung pao chicken with peanuts and dried chillies, served on a white porcelain bowl. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "turntable"
+  }
+ },
+ {
+  "family": "asiatico-compartir",
+  "id": "arroz-frito",
+  "es": "Arroz frito",
+  "en": "Fried rice",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of egg fried rice with spring onion and prawns, served on a white porcelain bowl. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "turntable"
+  }
+ },
+ {
+  "family": "asiatico-compartir",
+  "id": "siu-mai",
+  "es": "Siu mai",
+  "en": "Siu mai",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of four open-top pork and prawn siu mai dumplings, served on a small bamboo steamer. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "turntable"
+  }
+ },
+ {
+  "family": "bodega",
+  "id": "pared-bodega",
+  "es": "Pared de bodega",
+  "en": "Wine cellar wall",
+  "prompt": "Interior photograph of an elegant wine bar wall: dark warm wood shelving with five long empty horizontal shelves spanning the full width, evenly lit by warm hidden LED strips, brick wall behind, no bottles, no people, straight-on frontal view, symmetrical, photorealistic. No text, no logos.",
+  "aspect": "16:9",
+  "resolution": "2k",
+  "cutout": false,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
+  "family": "bodega",
+  "id": "botella-tinto",
+  "es": "Vino tinto",
+  "en": "Red wine",
+  "prompt": "Premium studio product photograph of a Bordeaux-style bottle of red wine with dark glass and a plain cream paper label without any text, centered and fully visible, standing upright, filling about 80% of the frame height. Seamless plain light grey background, soft studio light with subtle reflections and a gentle shadow, photorealistic. No brand names, no logos, no readable text on any label, no props.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
+  "family": "bodega",
+  "id": "botella-blanco",
+  "es": "Vino blanco",
+  "en": "White wine",
+  "prompt": "Premium studio product photograph of a tall Burgundy-style bottle of white wine in pale green glass with a plain white label without any text, centered and fully visible, standing upright, filling about 80% of the frame height. Seamless plain light grey background, soft studio light with subtle reflections and a gentle shadow, photorealistic. No brand names, no logos, no readable text on any label, no props.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
+  "family": "bodega",
+  "id": "botella-rosado",
+  "es": "Vino rosado",
+  "en": "Rosé wine",
+  "prompt": "Premium studio product photograph of a clear glass bottle of pale salmon-pink rosé wine with a plain label without any text, centered and fully visible, standing upright, filling about 80% of the frame height. Seamless plain light grey background, soft studio light with subtle reflections and a gentle shadow, photorealistic. No brand names, no logos, no readable text on any label, no props.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
+  "family": "bodega",
+  "id": "botella-cava",
+  "es": "Cava",
+  "en": "Cava",
+  "prompt": "Premium studio product photograph of a bottle of Spanish cava with gold foil and a plain label without any text, centered and fully visible, standing upright, filling about 80% of the frame height. Seamless plain light grey background, soft studio light with subtle reflections and a gentle shadow, photorealistic. No brand names, no logos, no readable text on any label, no props.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
+  "family": "bodega",
+  "id": "botella-champagne",
+  "es": "Champagne",
+  "en": "Champagne",
+  "prompt": "Premium studio product photograph of a heavy dark green champagne bottle with black foil and a plain label without any text, centered and fully visible, standing upright, filling about 80% of the frame height. Seamless plain light grey background, soft studio light with subtle reflections and a gentle shadow, photorealistic. No brand names, no logos, no readable text on any label, no props.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
+  "family": "bodega",
+  "id": "botella-jerez",
+  "es": "Jerez (generoso)",
+  "en": "Sherry",
+  "prompt": "Premium studio product photograph of a bottle of amber fino sherry with a plain label without any text, centered and fully visible, standing upright, filling about 80% of the frame height. Seamless plain light grey background, soft studio light with subtle reflections and a gentle shadow, photorealistic. No brand names, no logos, no readable text on any label, no props.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
+  "family": "bodega",
+  "id": "botella-vermut",
+  "es": "Vermut",
+  "en": "Vermouth",
+  "prompt": "Premium studio product photograph of a squat bottle of red vermouth with a plain vintage-style label without any text, centered and fully visible, standing upright, filling about 80% of the frame height. Seamless plain light grey background, soft studio light with subtle reflections and a gentle shadow, photorealistic. No brand names, no logos, no readable text on any label, no props.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
+  "family": "anatomia-club",
+  "id": "club-hero",
+  "es": "Sándwich club",
+  "en": "Club sandwich",
+  "prompt": "Straight-on side view at eye level of a tall triple-decker club sandwich cut in half and stacked, showing chicken, bacon, lettuce, tomato and egg layers. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:2",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "anatomy"
+  }
+ },
+ {
+  "family": "anatomia-club",
+  "id": "club-pan-arriba",
+  "es": "Pan de arriba",
+  "en": "Top bread",
+  "prompt": "Straight-on side view at eye level of a single slice of golden toasted white sandwich bread, seen from the side at a slight angle, floating. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:2",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "anatomy"
+  }
+ },
+ {
+  "family": "anatomia-club",
+  "id": "club-pollo",
+  "es": "Pollo a la plancha",
+  "en": "Grilled chicken",
+  "prompt": "Straight-on side view at eye level of a layer of sliced grilled chicken breast, seen from the side at a slight angle, floating. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:2",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "anatomy"
+  }
+ },
+ {
+  "family": "anatomia-club",
+  "id": "club-bacon",
+  "es": "Bacon",
+  "en": "Bacon",
+  "prompt": "Straight-on side view at eye level of three strips of crispy bacon arranged flat, seen from the side at a slight angle, floating. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:2",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "anatomy"
+  }
+ },
+ {
+  "family": "anatomia-club",
+  "id": "club-lechuga",
+  "es": "Lechuga",
+  "en": "Lettuce",
+  "prompt": "Straight-on side view at eye level of a layer of fresh crisp lettuce leaves, seen from the side at a slight angle, floating. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:2",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "anatomy"
+  }
+ },
+ {
+  "family": "anatomia-club",
+  "id": "club-tomate",
+  "es": "Tomate",
+  "en": "Tomato",
+  "prompt": "Straight-on side view at eye level of a layer of three fresh tomato slices, seen from the side at a slight angle, floating. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:2",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "anatomy"
+  }
+ },
+ {
+  "family": "anatomia-club",
+  "id": "club-huevo",
+  "es": "Huevo",
+  "en": "Egg",
+  "prompt": "Straight-on side view at eye level of a layer of sliced hard-boiled egg, seen from the side at a slight angle, floating. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:2",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "anatomy"
+  }
+ },
+ {
+  "family": "anatomia-club",
+  "id": "club-pan-abajo",
+  "es": "Pan de abajo",
+  "en": "Bottom bread",
+  "prompt": "Straight-on side view at eye level of a single slice of golden toasted white sandwich bread with a thin layer of mayonnaise, seen from the side at a slight angle, on a small wooden board. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:2",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "anatomy"
+  }
+ },
+ {
+  "family": "asiatico",
+  "id": "ramen-tonkotsu",
+  "es": "Ramen tonkotsu",
+  "en": "Tonkotsu ramen",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of tonkotsu ramen with chashu pork, soft egg, nori and spring onion, served on a black ceramic ramen bowl. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "asiatico",
+  "id": "poke-salmon",
+  "es": "Poke de salmón",
+  "en": "Salmon poke",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a salmon poke bowl with rice, avocado, edamame, mango and sesame, served on a white ceramic bowl. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "asiatico",
+  "id": "mochi",
+  "es": "Mochis",
+  "en": "Mochi",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of three mochi in pink, green and white, served on a small black slate plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "asiatico",
+  "id": "tempura-langostinos",
+  "es": "Tempura de langostinos",
+  "en": "Prawn tempura",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of crispy prawn tempura with tentsuyu dipping sauce, served on a small black lacquered plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "heladeria",
+  "id": "cubeta-vainilla",
+  "es": "Helado de vainilla",
+  "en": "Vanilla gelato",
+  "prompt": "Overhead top-down photograph of a rectangular stainless steel gelato tub (cubeta) filled with vanilla gelato with visible vanilla seeds, swirled into soft waves, centered, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "surface-swap"
+  }
+ },
+ {
+  "family": "heladeria",
+  "id": "cubeta-chocolate",
+  "es": "Helado de chocolate",
+  "en": "Chocolate gelato",
+  "prompt": "Overhead top-down photograph of a rectangular stainless steel gelato tub (cubeta) filled with dark chocolate gelato with chocolate shavings, swirled into soft waves, centered, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "surface-swap"
+  }
+ },
+ {
+  "family": "heladeria",
+  "id": "cubeta-fresa",
+  "es": "Helado de fresa",
+  "en": "Strawberry gelato",
+  "prompt": "Overhead top-down photograph of a rectangular stainless steel gelato tub (cubeta) filled with strawberry gelato with fresh strawberry pieces, swirled into soft waves, centered, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "surface-swap"
+  }
+ },
+ {
+  "family": "heladeria",
+  "id": "cubeta-pistacho",
+  "es": "Helado de pistacho",
+  "en": "Pistachio gelato",
+  "prompt": "Overhead top-down photograph of a rectangular stainless steel gelato tub (cubeta) filled with pistachio gelato with chopped pistachios, swirled into soft waves, centered, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "surface-swap"
+  }
+ },
+ {
+  "family": "heladeria",
+  "id": "cubeta-stracciatella",
+  "es": "Stracciatella",
+  "en": "Stracciatella",
+  "prompt": "Overhead top-down photograph of a rectangular stainless steel gelato tub (cubeta) filled with stracciatella gelato with dark chocolate flakes, swirled into soft waves, centered, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "surface-swap"
+  }
+ },
+ {
+  "family": "heladeria",
+  "id": "cubeta-mango",
+  "es": "Sorbete de mango",
+  "en": "Mango sorbet",
+  "prompt": "Overhead top-down photograph of a rectangular stainless steel gelato tub (cubeta) filled with bright mango sorbet, swirled into soft waves, centered, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "4:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "surface-swap"
+  }
+ },
+ {
+  "family": "heladeria",
+  "id": "cucurucho-vainilla",
+  "es": "Cucurucho de vainilla",
+  "en": "Vanilla cone",
+  "prompt": "Straight-on side view at eye level of a crisp waffle ice cream cone with a scoop of vanilla ice cream, standing upright. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:4",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "heladeria",
+  "id": "cucurucho-chocolate",
+  "es": "Cucurucho de chocolate",
+  "en": "Chocolate cone",
+  "prompt": "Straight-on side view at eye level of a crisp waffle ice cream cone with a scoop of chocolate ice cream, standing upright. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:4",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "heladeria",
+  "id": "cucurucho-fresa-pistacho",
+  "es": "Cucurucho de fresa y pistacho",
+  "en": "Strawberry and pistachio cone",
+  "prompt": "Straight-on side view at eye level of a crisp waffle ice cream cone with two scoops, strawberry and pistachio, standing upright. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:4",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "heladeria",
+  "id": "cucurucho-mango",
+  "es": "Cucurucho de mango",
+  "en": "Mango cone",
+  "prompt": "Straight-on side view at eye level of a crisp waffle ice cream cone with a scoop of mango sorbet, standing upright. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "3:4",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "pasteleria",
+  "id": "tarta-sacher",
+  "es": "Tarta Sacher",
+  "en": "Sacher torte",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a whole glossy Sacher torte, served on a white cake stand. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "pasteleria",
+  "id": "tarta-fresas",
+  "es": "Tarta de fresas",
+  "en": "Strawberry cake",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a whole strawberry cream cake topped with fresh strawberries, served on a white cake stand. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "pasteleria",
+  "id": "tarta-queso-vasca",
+  "es": "Tarta de queso vasca",
+  "en": "Basque cheesecake",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a whole burnt Basque cheesecake with a caramelized top, served on a white cake stand. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "pasteleria",
+  "id": "tarta-zanahoria",
+  "es": "Tarta de zanahoria",
+  "en": "Carrot cake",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a whole carrot cake with cream cheese frosting and walnuts, served on a white cake stand. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "brunch",
+  "id": "flat-white",
+  "es": "Flat white",
+  "en": "Flat white",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a flat white coffee with latte art, served on a cup and saucer of matte white ceramic. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "brunch",
+  "id": "tostada-aguacate",
+  "es": "Tostada de aguacate",
+  "en": "Avocado toast",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of sourdough avocado toast with poached egg, chilli flakes and microgreens, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "brunch",
+  "id": "croissant",
+  "es": "Croissant de mantequilla",
+  "en": "Butter croissant",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a golden flaky butter croissant, served on a small matte off-white plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "brunch",
+  "id": "huevos-benedict",
+  "es": "Huevos Benedict",
+  "en": "Eggs Benedict",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of eggs Benedict with hollandaise on an English muffin with ham, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "brunch",
+  "id": "tortitas",
+  "es": "Tortitas con frutos rojos",
+  "en": "Pancakes with berries",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a stack of fluffy pancakes with berries and maple syrup, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "brunch",
+  "id": "zumo-naranja",
+  "es": "Zumo de naranja",
+  "en": "Orange juice",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a glass of fresh orange juice next to half an orange, served on a small round wooden board. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "mexicano",
+  "id": "tacos-cochinita",
+  "es": "Tacos de cochinita pibil",
+  "en": "Cochinita pibil tacos",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of three cochinita pibil tacos with pickled red onion, served on a hand-painted Mexican talavera ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "mexicano",
+  "id": "tacos-pescado",
+  "es": "Tacos de pescado",
+  "en": "Baja fish tacos",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of three Baja-style battered fish tacos with cabbage slaw and lime, served on a hand-painted Mexican talavera ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "mexicano",
+  "id": "guacamole",
+  "es": "Guacamole",
+  "en": "Guacamole",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of chunky guacamole with tortilla chips, served on a hand-painted Mexican talavera ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "mexicano",
+  "id": "nachos",
+  "es": "Nachos",
+  "en": "Nachos",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of loaded nachos with melted cheese, jalapeños, beans and sour cream, served on a hand-painted Mexican talavera ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "mexicano",
+  "id": "quesadilla",
+  "es": "Quesadilla",
+  "en": "Quesadilla",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a cheese and chicken quesadilla cut into wedges with pico de gallo, served on a hand-painted Mexican talavera ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "hamburgueseria",
+  "id": "clasica",
+  "es": "Hamburguesa clásica",
+  "en": "Classic burger",
+  "prompt": "Straight-on side view at eye level of a classic beef burger with cheddar, lettuce, tomato and pickles in a sesame bun, on a small wooden board. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "hamburgueseria",
+  "id": "doble-cheese",
+  "es": "Doble cheeseburger",
+  "en": "Double cheeseburger",
+  "prompt": "Straight-on side view at eye level of a double smash cheeseburger with two patties and melted American cheese, on a small wooden board. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "hamburgueseria",
+  "id": "pollo-crispy",
+  "es": "Hamburguesa de pollo crujiente",
+  "en": "Crispy chicken burger",
+  "prompt": "Straight-on side view at eye level of a crispy fried chicken burger with slaw and spicy mayo, on a small wooden board. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "hamburgueseria",
+  "id": "vegetal",
+  "es": "Hamburguesa vegetal",
+  "en": "Veggie burger",
+  "prompt": "Straight-on side view at eye level of a plant-based burger with avocado, rocket and roasted red pepper, on a small wooden board. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "hamburgueseria",
+  "id": "bbq-bacon",
+  "es": "Hamburguesa BBQ y bacon",
+  "en": "BBQ bacon burger",
+  "prompt": "Straight-on side view at eye level of a smoky BBQ bacon burger with onion rings, on a small wooden board. Centered and fully visible, filling about 80% of the frame. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "tapas",
+  "id": "croquetas-jamon",
+  "es": "Croquetas de jamón",
+  "en": "Ham croquettes",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of six golden ham croquettes, served on a small white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "tortilla-patatas",
+  "es": "Tortilla de patatas",
+  "en": "Spanish omelette",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a thick Spanish potato omelette with one wedge cut out, served on a rustic ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "pimientos-padron",
+  "es": "Pimientos de Padrón",
+  "en": "Padrón peppers",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of blistered Padrón peppers with flaky sea salt, served on a small terracotta dish. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "gambas-ajillo",
+  "es": "Gambas al ajillo",
+  "en": "Garlic prawns",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of sizzling garlic prawns in olive oil with chilli and parsley, served on a small round terracotta cazuela. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "ensaladilla-rusa",
+  "es": "Ensaladilla rusa",
+  "en": "Russian salad",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Spanish ensaladilla rusa topped with tuna and olives, served on a small white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "boquerones-vinagre",
+  "es": "Boquerones en vinagre",
+  "en": "Marinated anchovies",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of white anchovies in vinegar with garlic and parsley, served on a small oval white plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "pulpo-gallega",
+  "es": "Pulpo a la gallega",
+  "en": "Galician octopus",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Galician octopus with paprika, olive oil and sea salt on potato slices, served on a round wooden plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "jamon-iberico",
+  "es": "Jamón ibérico",
+  "en": "Iberian ham",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of hand-carved thin slices of Iberian ham, served on a white rectangular plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "pan-tomate",
+  "es": "Pan con tomate",
+  "en": "Bread with tomato",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of toasted rustic bread rubbed with tomato and olive oil, served on a small wooden board. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "chopitos",
+  "es": "Chopitos fritos",
+  "en": "Fried baby squid",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of crispy fried baby squid with a lemon wedge, served on a small white plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "calamares-romana",
+  "es": "Calamares a la romana",
+  "en": "Fried calamari rings",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of golden fried calamari rings with lemon and aioli, served on a small white plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "montaditos",
+  "es": "Montaditos variados",
+  "en": "Assorted montaditos",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of four small montaditos with ham, cheese, anchovy and roasted pepper, served on a slate board. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "patatas-alioli",
+  "es": "Patatas alioli",
+  "en": "Potatoes with aioli",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of potatoes in garlic aioli with parsley, served on a small terracotta dish. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "albondigas",
+  "es": "Albóndigas en salsa",
+  "en": "Meatballs in sauce",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Spanish meatballs in tomato and almond sauce, served on a small round terracotta cazuela. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "queso-manchego",
+  "es": "Queso manchego",
+  "en": "Manchego cheese",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of wedges of aged Manchego cheese with quince paste, served on a small wooden board. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "tapas",
+  "id": "champinones-ajillo",
+  "es": "Champiñones al ajillo",
+  "en": "Garlic mushrooms",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of garlic mushrooms with parsley, served on a small terracotta dish. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "tapa"
+  }
+ },
+ {
+  "family": "ensaladas",
+  "id": "burrata-tomate",
+  "es": "Burrata con tomate",
+  "en": "Burrata and tomato",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of burrata with heirloom tomatoes, basil and olive oil, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "ensaladas",
+  "id": "cesar",
+  "es": "Ensalada César",
+  "en": "Caesar salad",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a Caesar salad with romaine, croutons, parmesan and grilled chicken, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "ensaladas",
+  "id": "griega",
+  "es": "Ensalada griega",
+  "en": "Greek salad",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a Greek salad with feta, olives, cucumber, tomato and red onion, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "ensaladas",
+  "id": "citricos",
+  "es": "Ensalada de cítricos",
+  "en": "Citrus salad",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a seasonal citrus salad with orange, grapefruit, fennel and mint, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "ensaladas",
+  "id": "quinoa-aguacate",
+  "es": "Quinoa y aguacate",
+  "en": "Quinoa and avocado",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a quinoa salad with avocado, cherry tomato and pomegranate, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "ensaladas",
+  "id": "salmorejo",
+  "es": "Salmorejo",
+  "en": "Salmorejo",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Córdoba salmorejo topped with chopped egg and ham, in a shallow bowl, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "pescados",
+  "id": "lubina-brasa",
+  "es": "Lubina a la brasa",
+  "en": "Charcoal-grilled sea bass",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a whole charcoal-grilled sea bass with grill marks and lemon, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "brasa"
+  }
+ },
+ {
+  "family": "pescados",
+  "id": "dorada-sal",
+  "es": "Dorada a la sal",
+  "en": "Salt-baked sea bream",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a whole sea bream baked in a salt crust, crust cracked open, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "horno"
+  }
+ },
+ {
+  "family": "pescados",
+  "id": "fritura-malaguena",
+  "es": "Fritura malagueña",
+  "en": "Málaga fried fish",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a Málaga fried fish platter with anchovies, squid and red mullet, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "frito"
+  }
+ },
+ {
+  "family": "pescados",
+  "id": "atun-plancha",
+  "es": "Atún a la plancha",
+  "en": "Seared tuna",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of seared tuna steak, pink in the centre, with sesame, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "plancha"
+  }
+ },
+ {
+  "family": "pescados",
+  "id": "merluza-verde",
+  "es": "Merluza en salsa verde",
+  "en": "Hake in green sauce",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of hake in Basque green sauce with clams, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "salsa"
+  }
+ },
+ {
+  "family": "pescados",
+  "id": "ceviche",
+  "es": "Ceviche de corvina",
+  "en": "Sea bass ceviche",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Peruvian sea bass ceviche with red onion, sweet potato and corn, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "crudo"
+  }
+ },
+ {
+  "family": "carnes",
+  "id": "chuleton-brasa",
+  "es": "Chuletón a la brasa",
+  "en": "Grilled rib steak",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a charcoal-grilled bone-in rib steak sliced, rare inside, with coarse salt, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "brasa"
+  }
+ },
+ {
+  "family": "carnes",
+  "id": "cordero-horno",
+  "es": "Paletilla de cordero al horno",
+  "en": "Roast lamb shoulder",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a slow-roasted lamb shoulder with potatoes and rosemary, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "horno"
+  }
+ },
+ {
+  "family": "carnes",
+  "id": "cachopo",
+  "es": "Cachopo",
+  "en": "Cachopo",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of an Asturian cachopo, breaded veal filled with ham and cheese, cut to show the melted cheese, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "frito"
+  }
+ },
+ {
+  "family": "carnes",
+  "id": "secreto-plancha",
+  "es": "Secreto ibérico a la plancha",
+  "en": "Grilled Iberian secreto",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of grilled Iberian pork secreto sliced with padrón peppers, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "plancha"
+  }
+ },
+ {
+  "family": "carnes",
+  "id": "rabo-toro",
+  "es": "Rabo de toro",
+  "en": "Oxtail stew",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Córdoba-style oxtail stew in red wine sauce, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "guiso"
+  }
+ },
+ {
+  "family": "carnes",
+  "id": "carrillera-vino",
+  "es": "Carrillera al vino tinto",
+  "en": "Braised pork cheeks",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of braised pork cheeks in red wine with mashed potato, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "coccion": "braseado"
+  }
+ },
+ {
+  "family": "internacional",
+  "id": "pad-thai",
+  "es": "Pad thai",
+  "en": "Pad thai",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of prawn pad thai with peanuts, lime and bean sprouts, served on a white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "curry-verde",
+  "es": "Curry verde",
+  "en": "Green curry",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Thai green chicken curry with jasmine rice, served on a white ceramic bowl. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "pho-bo",
+  "es": "Pho bo",
+  "en": "Pho bo",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Vietnamese beef pho with herbs and lime, served on a large white ceramic bowl. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "bibimbap",
+  "es": "Bibimbap",
+  "en": "Bibimbap",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Korean bibimbap with vegetables, beef and a fried egg, served on a black stone bowl. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "pollo-teriyaki",
+  "es": "Pollo teriyaki",
+  "en": "Chicken teriyaki",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of chicken teriyaki with steamed rice and sesame, served on a black ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "katsu-curry",
+  "es": "Katsu curry",
+  "en": "Katsu curry",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Japanese chicken katsu curry with rice, served on a white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "risotto-setas",
+  "es": "Risotto de setas",
+  "en": "Mushroom risotto",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of creamy wild mushroom risotto with parmesan, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "pasta-carbonara",
+  "es": "Spaghetti carbonara",
+  "en": "Spaghetti carbonara",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of authentic spaghetti carbonara with guanciale and pecorino, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "moussaka",
+  "es": "Moussaka",
+  "en": "Moussaka",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a portion of Greek moussaka, served on a matte off-white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "internacional",
+  "id": "pizza-napolitana",
+  "es": "Pizza napolitana",
+  "en": "Neapolitan pizza",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a Neapolitan margherita pizza with leopard-spotted crust, served on a round wooden board. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "hummus",
+  "es": "Hummus",
+  "en": "Hummus",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of creamy hummus with olive oil, paprika and chickpeas, with pita, served on a hand-painted turquoise ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "falafel",
+  "es": "Falafel",
+  "en": "Falafel",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of crispy falafel with tahini sauce and pickles, served on a hand-painted ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "shawarma-pollo",
+  "es": "Shawarma de pollo",
+  "en": "Chicken shawarma",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of chicken shawarma plate with garlic sauce, salad and pita, served on a hand-painted ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "kebab-adana",
+  "es": "Kebab adana",
+  "en": "Adana kebab",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Turkish Adana kebab skewers with grilled peppers, onions and flatbread, served on a copper platter. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "lahmacun",
+  "es": "Lahmacun",
+  "en": "Lahmacun",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Turkish lahmacun with parsley and lemon, served on a round wooden board. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "pide",
+  "es": "Pide",
+  "en": "Pide",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Turkish boat-shaped pide with minced meat and egg, served on a long wooden board. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "tajin-cordero",
+  "es": "Tajín de cordero",
+  "en": "Lamb tagine",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Moroccan lamb tagine with prunes and almonds in the open tagine pot, served on a terracotta tagine base. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "cuscus",
+  "es": "Cuscús de verduras",
+  "en": "Vegetable couscous",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Moroccan couscous with seven vegetables and chickpeas, served on a hand-painted ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "mezze",
+  "es": "Mezze",
+  "en": "Mezze",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of a mezze spread with tabbouleh, baba ganoush, olives and stuffed vine leaves, served on a large round brass tray. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "manti",
+  "es": "Manti",
+  "en": "Manti",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Turkish manti dumplings with garlic yogurt and chilli butter, served on a white ceramic plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "kunefe",
+  "es": "Künefe",
+  "en": "Künefe",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of Turkish künefe with pistachio, hot and syrupy, served on a small copper plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "arabe-turca",
+  "id": "baklava",
+  "es": "Baklava",
+  "en": "Baklava",
+  "prompt": "Overhead top-down food photograph shot from directly above (90 degrees) of pistachio baklava pieces, served on a small brass plate. The whole plate is centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "postres",
+  "id": "tarta-queso",
+  "es": "Tarta de queso",
+  "en": "Cheesecake",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a slice of creamy cheesecake with red berry coulis, served on a matte off-white ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "postres",
+  "id": "coulant",
+  "es": "Coulant",
+  "en": "Lava cake",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a chocolate lava cake with molten centre flowing and vanilla ice cream, served on a matte off-white ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "postres",
+  "id": "torrija",
+  "es": "Torrija",
+  "en": "Torrija",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a caramelized Spanish torrija with cinnamon, served on a matte off-white ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "postres",
+  "id": "crema-catalana",
+  "es": "Crema catalana",
+  "en": "Crema catalana",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of crema catalana with a crackled burnt sugar top in a terracotta dish, served on a matte off-white ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "postres",
+  "id": "flan",
+  "es": "Flan de huevo",
+  "en": "Egg flan",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a Spanish egg flan with caramel sauce, served on a matte off-white ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "postres",
+  "id": "tiramisu",
+  "es": "Tiramisú",
+  "en": "Tiramisu",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a slice of tiramisu dusted with cocoa, served on a matte off-white ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "postres",
+  "id": "milhojas",
+  "es": "Milhojas",
+  "en": "Mille-feuille",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a cream mille-feuille slice with powdered sugar, served on a matte off-white ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "postres",
+  "id": "pavlova",
+  "es": "Pavlova",
+  "en": "Pavlova",
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of a pavlova with cream, passion fruit and berries, served on a matte off-white ceramic plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no napkins, no text, no props.",
+  "aspect": "1:1",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-vinos",
+  "id": "copa-tinto",
+  "es": "Copa de vino tinto",
+  "en": "Glass of red wine",
+  "prompt": "Premium studio drink photograph of a large Bordeaux wine glass with red wine, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-vinos",
+  "id": "copa-blanco",
+  "es": "Copa de vino blanco",
+  "en": "Glass of white wine",
+  "prompt": "Premium studio drink photograph of a white wine glass with chilled white wine, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-vinos",
+  "id": "copa-rosado",
+  "es": "Copa de rosado",
+  "en": "Glass of rosé",
+  "prompt": "Premium studio drink photograph of a wine glass with pale pink rosé, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cocteles",
+  "id": "mojito",
+  "es": "Mojito",
+  "en": "Mojito",
+  "prompt": "Premium studio drink photograph of a mojito in a highball glass with mint, lime and crushed ice, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cocteles",
+  "id": "margarita",
+  "es": "Margarita",
+  "en": "Margarita",
+  "prompt": "Premium studio drink photograph of a classic margarita in a coupe-style margarita glass with a salted rim and lime, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cocteles",
+  "id": "negroni",
+  "es": "Negroni",
+  "en": "Negroni",
+  "prompt": "Premium studio drink photograph of a negroni in a rocks glass with a large ice cube and orange peel, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cocteles",
+  "id": "old-fashioned",
+  "es": "Old fashioned",
+  "en": "Old fashioned",
+  "prompt": "Premium studio drink photograph of an old fashioned in a crystal rocks glass with a large ice cube and orange twist, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cocteles",
+  "id": "espresso-martini",
+  "es": "Espresso martini",
+  "en": "Espresso martini",
+  "prompt": "Premium studio drink photograph of an espresso martini with crema foam and three coffee beans, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cocteles",
+  "id": "gin-tonic",
+  "es": "Gin tonic",
+  "en": "Gin and tonic",
+  "prompt": "Premium studio drink photograph of a gin and tonic in a balloon copa glass with ice, lime and juniper, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cocteles",
+  "id": "spritz",
+  "es": "Spritz",
+  "en": "Spritz",
+  "prompt": "Premium studio drink photograph of an orange spritz in a large wine glass with ice and an orange slice, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cocteles",
+  "id": "pina-colada",
+  "es": "Piña colada",
+  "en": "Piña colada",
+  "prompt": "Premium studio drink photograph of a piña colada in a hurricane glass with a pineapple wedge, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-copas",
+  "id": "ron-cola",
+  "es": "Ron con cola",
+  "en": "Rum and cola",
+  "prompt": "Premium studio drink photograph of a rum and cola in a highball glass with ice and lime, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-copas",
+  "id": "whisky-hielo",
+  "es": "Whisky con hielo",
+  "en": "Whisky on the rocks",
+  "prompt": "Premium studio drink photograph of whisky on the rocks in a heavy crystal glass, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-copas",
+  "id": "vodka-tonic",
+  "es": "Vodka tonic",
+  "en": "Vodka tonic",
+  "prompt": "Premium studio drink photograph of a vodka tonic in a highball glass with ice and lemon, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-copas",
+  "id": "conac",
+  "es": "Copa de coñac",
+  "en": "Brandy snifter",
+  "prompt": "Premium studio drink photograph of brandy in a snifter glass, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-champagne",
+  "id": "flauta",
+  "es": "Copa de champagne (flauta)",
+  "en": "Champagne flute",
+  "prompt": "Premium studio drink photograph of a champagne flute with fine rising bubbles, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-champagne",
+  "id": "coupe",
+  "es": "Copa de champagne (coupe)",
+  "en": "Champagne coupe",
+  "prompt": "Premium studio drink photograph of a vintage champagne coupe glass with bubbles, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-champagne",
+  "id": "cubitera",
+  "es": "Cubitera con champagne",
+  "en": "Champagne bucket",
+  "prompt": "Premium studio drink photograph of a silver ice bucket with a champagne bottle with plain label without text, and two flutes, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cervezas",
+  "id": "lager-belga",
+  "es": "Lager belga",
+  "en": "Belgian lager",
+  "prompt": "Premium studio drink photograph of a brown glass beer bottle with a plain label without text next to a chalice glass of golden Belgian lager, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cervezas",
+  "id": "ipa",
+  "es": "IPA",
+  "en": "IPA",
+  "prompt": "Premium studio drink photograph of a beer can with a plain matte design without text next to a pint glass of hazy IPA, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cervezas",
+  "id": "stout",
+  "es": "Stout",
+  "en": "Stout",
+  "prompt": "Premium studio drink photograph of a dark glass beer bottle with a plain label without text next to a pint glass of stout with creamy head, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cervezas",
+  "id": "weissbier",
+  "es": "Weissbier",
+  "en": "Weissbier",
+  "prompt": "Premium studio drink photograph of a brown beer bottle with a plain label without text next to a tall weizen glass of cloudy wheat beer, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cervezas",
+  "id": "pilsner-checa",
+  "es": "Pilsner checa",
+  "en": "Czech pilsner",
+  "prompt": "Premium studio drink photograph of a green glass beer bottle with a plain label without text next to a mug of golden pilsner, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ },
+ {
+  "family": "bebidas-cervezas",
+  "id": "lager-japonesa",
+  "es": "Lager japonesa",
+  "en": "Japanese lager",
+  "prompt": "Premium studio drink photograph of a silver beer can with a plain design without text next to a glass of crisp pale lager, centered and fully visible, filling about 75% of the frame height, eye-level slightly from above. Seamless plain light grey background, soft studio light with crisp reflections on the glass and a gentle shadow, photorealistic. No brand names, no logos, no text, no props, no hands.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {}
+ }
+]

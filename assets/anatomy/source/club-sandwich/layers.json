@@ -1,0 +1,39 @@
+{
+  "id": "club-sandwich",
+  "name": "Club sándwich",
+  "product": "club",
+  "layers": [
+    {
+      "file": "layer-pan-arriba.png",
+      "label": "Pan de molde tostado"
+    },
+    {
+      "file": "layer-pollo.png",
+      "label": "Pollo a la plancha"
+    },
+    {
+      "file": "layer-bacon.png",
+      "label": "Bacon crujiente"
+    },
+    {
+      "file": "layer-pan-medio.png",
+      "label": "Pan del piso de en medio"
+    },
+    {
+      "file": "layer-lechuga.png",
+      "label": "Lechuga fresca"
+    },
+    {
+      "file": "layer-tomate.png",
+      "label": "Tomate en rodaja"
+    },
+    {
+      "file": "layer-huevo.png",
+      "label": "Huevo cocido"
+    },
+    {
+      "file": "layer-pan-abajo.png",
+      "label": "Pan base con mayonesa"
+    }
+  ]
+}

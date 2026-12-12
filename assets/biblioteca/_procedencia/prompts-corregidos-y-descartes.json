@@ -1,0 +1,181 @@
+{
+ "coulant-fuera": {
+  "prompt": "Food photograph of a perfectly intact, uncut chocolate lava cake (coulant) with a smooth domed top lightly dusted with cocoa, nothing broken and nothing leaking, on a small white plate, seen at a slight angle, on a dark slate surface with a dark moody restaurant background. The plate is centered and occupies only about 55% of the frame height and 50% of the frame width, with generous dark empty space all around it, fully visible, nothing cropped. Dramatic soft side light from the left, photorealistic, appetizing, ultra sharp detail. No text, no hands, no cutlery.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "4:3",
+   "resolution": "2k"
+  },
+  "maxSide": 2000,
+  "discarded": [
+   {
+    "job": "1787e20a-346a-490b-848d-49e50111d378",
+    "why": "el coulant ya salía roto con el chocolate fundido fuera: estropeaba la revelación de Rayos X"
+   },
+   {
+    "job": "459bb58b-3ea0-4803-9a0a-212eb6357ade",
+    "why": "v1 a 1k y 1:1: el escenario de Rayos X (16:10 en escritorio, 4:5 en móvil) recortaba el plato y lo ampliaba un 15 %; se rehízo a 2k y 4:3 con el plato al 55 % del cuadro"
+   }
+  ]
+ },
+ "hamburguesa-dentro": {
+  "prompt": "The exact same photograph as the reference image: same burger, same slate, same camera angle, same framing, same size and position, same light and same background, but the burger is now cut straight through the middle and the front half removed, so the clean cut face shows the real interior facing the camera: juicy pink-centred beef patty, melted cheddar, crisp lettuce, tomato slice, red onion and the soft crumb of the brioche bun. Keep the outline of the burger in the same place so both images overlay perfectly. Photorealistic, ultra sharp. No text, no knife, no hands.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "4:3",
+   "resolution": "2k"
+  },
+  "maxSide": 2000,
+  "discarded": [
+   {
+    "job": "8d7cca41-5860-46e3-b4dd-3c8a25d960a0",
+    "why": "pareja de la v1 descartada (mismo motivo)"
+   }
+  ]
+ },
+ "croqueta-dentro": {
+  "prompt": "The exact same photograph as the reference image: same three croquettes, same black plate, same slate, same camera angle, same framing, same size and position, same light and same background, but each croquette is now cut cleanly in half in place, showing the real interior facing the camera: creamy white bechamel with small pieces of Iberian ham inside the golden crunchy breadcrumb shell, a little steam. Keep everything else in the same place so both images overlay perfectly. Photorealistic, ultra sharp. No text, no knife, no hands.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "4:3",
+   "resolution": "2k"
+  },
+  "maxSide": 2000,
+  "discarded": [
+   {
+    "job": "74aa1335-ffcf-42c6-aa12-5a48a38ba11f",
+    "why": "pareja de la v1 descartada (mismo motivo)"
+   }
+  ]
+ },
+ "bao-dentro": {
+  "prompt": "The exact same photograph as the reference image: same bao bun, same slate, same camera angle, same framing, same size and position, same light and same background, but the bao is now cut straight through the middle and the front half removed, so the clean cut face shows the real interior facing the camera: layered glazed pork belly with fat and meat stripes, pickled cucumber, coriander, sauce and the fluffy white steamed dough. Keep the outline in the same place so both images overlay perfectly. Photorealistic, ultra sharp. No text, no knife, no hands.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "4:3",
+   "resolution": "2k"
+  },
+  "maxSide": 2000,
+  "discarded": [
+   {
+    "job": "08fd821d-685e-4280-b3a9-bbbbce1dd446",
+    "why": "pareja de la v1 descartada (mismo motivo)"
+   }
+  ]
+ },
+ "coulant-dentro": {
+  "prompt": "The exact same photograph as the reference image: same chocolate lava cake, same white plate, same slate, same camera angle, same framing, same size and position, same light and same background, but the cake is now cut straight through the middle and the front half removed, so the clean cut face shows the real interior facing the camera: a thin baked chocolate sponge shell around a glossy molten dark chocolate centre just starting to flow onto the plate. Keep the outline of the cake in the same place so both images overlay perfectly. Photorealistic, ultra sharp. No text, no spoon, no hands.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "4:3",
+   "resolution": "2k"
+  },
+  "maxSide": 2000,
+  "discarded": [
+   {
+    "job": "d128dc9f-1450-44f7-a928-539eefb50721",
+    "why": "pareja de la v1 descartada (mismo motivo)"
+   }
+  ]
+ },
+ "macaron-frambuesa": {
+  "prompt": "Flat lay photograph taken with the camera pointing straight down at 90 degrees onto a single raspberry pink French macaron lying flat, so only its perfectly round smooth top shell is seen as a circle (the side and the filling are not visible). Centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, high-end patisserie quality. No hands, no props, no text.",
+  "discarded": [
+   {
+    "job": "d97a3be2-6a2b-4daf-9dd9-6374b334b3c8",
+    "why": "salió de perfil pese a pedir vista cenital: no encaja en la caja vista desde arriba"
+   }
+  ]
+ },
+ "macaron-pistacho": {
+  "prompt": "Flat lay photograph taken with the camera pointing straight down at 90 degrees onto a single pistachio green French macaron lying flat, so only its perfectly round smooth top shell with a few crushed pistachio pieces is seen as a circle (the side and the filling are not visible). Centered, filling about 70% of the frame, fully visible. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, high-end patisserie quality. No hands, no props, no text.",
+  "discarded": [
+   {
+    "job": "83a28125-9d5c-47d1-b839-a9cf5be81525",
+    "why": "salió de perfil pese a pedir vista cenital: no encaja en la caja vista desde arriba"
+   }
+  ]
+ },
+ "hamburguesa-fuera": {
+  "prompt": "Food photograph of a tall gourmet beef burger with melted cheddar, lettuce and tomato in a glossy brioche bun, seen from the front at a slight angle, on a dark slate surface with a dark moody restaurant background. The burger is centered and occupies only about 55% of the frame height and 50% of the frame width, with generous dark empty space all around it, fully visible, nothing cropped. Dramatic soft side light from the left, photorealistic, appetizing, ultra sharp detail. No text, no hands, no cutlery.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "4:3",
+   "resolution": "2k"
+  },
+  "maxSide": 2000,
+  "discarded": [
+   {
+    "job": "1e9345b5-ac84-4dbf-8200-e9491338bb79",
+    "why": "v1 a 1k y 1:1: el escenario de Rayos X (16:10 en escritorio, 4:5 en móvil) recortaba el plato y lo ampliaba un 15 %; se rehízo a 2k y 4:3 con el plato al 55 % del cuadro"
+   }
+  ]
+ },
+ "croqueta-fuera": {
+  "prompt": "Food photograph of three golden breaded Spanish ham croquettes on a small black plate, seen at a slight angle, on a dark slate surface with a dark moody restaurant background. The plate is centered and occupies only about 55% of the frame height and 50% of the frame width, with generous dark empty space all around it, fully visible, nothing cropped. Dramatic soft side light from the left, photorealistic, appetizing, ultra sharp detail. No text, no hands, no cutlery.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "4:3",
+   "resolution": "2k"
+  },
+  "maxSide": 2000,
+  "discarded": [
+   {
+    "job": "cce842e0-d613-4170-80d8-a995d975cb3a",
+    "why": "v1 a 1k y 1:1: el escenario de Rayos X (16:10 en escritorio, 4:5 en móvil) recortaba el plato y lo ampliaba un 15 %; se rehízo a 2k y 4:3 con el plato al 55 % del cuadro"
+   }
+  ]
+ },
+ "bao-fuera": {
+  "prompt": "Food photograph of a fluffy steamed bao bun filled with glazed pork belly, pickled cucumber and coriander, seen at a slight angle, on a dark slate surface with a dark moody restaurant background. The bao is centered and occupies only about 55% of the frame height and 50% of the frame width, with generous dark empty space all around it, fully visible, nothing cropped. Dramatic soft side light from the left, photorealistic, appetizing, ultra sharp detail. No text, no hands, no cutlery.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "4:3",
+   "resolution": "2k"
+  },
+  "maxSide": 2000,
+  "discarded": [
+   {
+    "job": "8eb273df-00ed-4bc5-9aa2-c7269e159cc5",
+    "why": "v1 a 1k y 1:1: el escenario de Rayos X (16:10 en escritorio, 4:5 en móvil) recortaba el plato y lo ampliaba un 15 %; se rehízo a 2k y 4:3 con el plato al 55 % del cuadro"
+   }
+  ]
+ },
+ "pato-laqueado": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of sliced Peking duck with glossy crispy skin, thin pancakes, cucumber, spring onion and a small dish of hoisin, served on a round black lacquer plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no chopsticks, no napkins, no text, no props.",
+  "discarded": [
+   {
+    "job": "824ed06a-9ac3-445f-8896-ed9db3aab3be",
+    "why": "plato blanco sobre fondo gris claro: ningún recorte (BiRefNet, isnet, quitafondos de Higgsfield ffcefef5-3dd8-42e1-9957-a08b1dbb0d51) conservaba el plato entero; se rehízo en plato negro"
+   }
+  ]
+ },
+ "rollitos-primavera": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of four crispy golden spring rolls with a small dish of sweet chilli dip, served on a dark charcoal stoneware plate. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no chopsticks, no napkins, no text, no props.",
+  "discarded": [
+   {
+    "job": "e6ac7bc9-16cc-4b99-b132-714dda7409b4",
+    "why": "plato blanco sobre fondo gris claro: el recorte perdía el plato; se rehízo en plato oscuro"
+   }
+  ]
+ },
+ "pollo-kung-pao": {
+  "prompt": "Food photograph from a three-quarter angle, about 35 degrees above the table, of kung pao chicken with roasted peanuts, dried red chillies and spring onion, served in a deep indigo-blue glazed ceramic bowl. Centered and fully visible, filling about 80% of the frame, nothing cropped. Isolated on a seamless plain light grey background, soft diffused studio light from the upper left with a gentle natural shadow. Photorealistic, appetizing, high-end restaurant quality. No hands, no cutlery, no chopsticks, no napkins, no text, no props.",
+  "discarded": [
+   {
+    "job": "753b8276-ed34-4d0f-bbe6-65689691ef32",
+    "why": "bol blanco sobre fondo gris claro: el recorte perdía el bol; se rehízo en bol azul"
+   }
+  ]
+ },
+ "pared-bodega": {
+  "prompt": "Interior photograph, straight-on frontal symmetrical view of the back wall of an elegant intimate wine bar at night: a warm textured lime-plaster wall in deep terracotta and umber tones, softly washed with warm light from above; the upper 60% of the wall is completely empty and calm. In the lower third, two long empty floating shelves of dark smoked oak spanning the central 70% of the width, one at about 70% of the image height and one at about 88%, each with a warm hidden LED strip underneath casting a soft glow on the wall. No bottles, no glasses, no objects, no people, no text, no logos. Photorealistic, cinematic, premium hospitality photography.",
+  "params": {
+   "model": "nano_banana_2",
+   "aspect_ratio": "16:9",
+   "resolution": "2k"
+  },
+  "maxSide": 2400,
+  "note": "prompt del plan corregido antes de generar: la Bodega (Class 36) despliega la etiqueta en la pared, así que necesita pared libre arriba y baldas abajo"
+ }
+}

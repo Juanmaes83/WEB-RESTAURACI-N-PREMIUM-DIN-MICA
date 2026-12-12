@@ -2,7 +2,7 @@
   "project": "CLASS 26 — Anatomy Theater",
   "kind": "real",
   "generatedBy": "scripts/ingest-anatomy-layers.mjs",
-  "generatedAt": "2026-09-10",
+  "generatedAt": "2026-12-12",
   "note": "El registro se mide; no se cablea. Reejecutar tras cambiar cualquier máster.",
   "dishes": [
     {
@@ -425,6 +425,388 @@
             "squashY": 0.47647,
             "offsetX": 0,
             "depth": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "club-sandwich",
+      "name": "Club sándwich",
+      "layout": {
+        "widestFraction": 0.52,
+        "targetStackHeight": 1.12,
+        "gapFraction": -0.006,
+        "alphaThreshold": 60,
+        "specklePart": 0.06,
+        "maxRuntimeWidth": 820
+      },
+      "tolerances": {
+        "widthSpread": 3.2,
+        "minCoverage": 0.04,
+        "maxStackHeight": 1.9
+      },
+      "verdict": {
+        "layers": 8,
+        "squashY": 0.56689,
+        "widthSpread": 0.2063,
+        "widthSpreadOk": true,
+        "minCoverage": 0.18576,
+        "coverageAdvisory": "ok",
+        "stackHeight": 1.12001,
+        "stackHeightOk": true,
+        "sourceBytes": 16910273,
+        "runtimeBytes": 4175057,
+        "savedBytes": 12735216,
+        "savedPct": 75.3,
+        "contractIssues": [],
+        "contractOk": true,
+        "registered": true
+      },
+      "hero": {
+        "source": "assets/anatomy/source/club-sandwich/hero.png",
+        "runtimeAsset": "assets/anatomy/runtime/club-sandwich/hero.png",
+        "sourceBytes": 2296724,
+        "runtimeBytes": 869596,
+        "runtime": {
+          "w": 820,
+          "h": 773
+        }
+      },
+      "layers": [
+        {
+          "id": "pan-arriba",
+          "label": "Pan de molde tostado",
+          "source": "assets/anatomy/source/club-sandwich/layers/layer-pan-arriba.png",
+          "runtimeAsset": "assets/anatomy/runtime/club-sandwich/pan-arriba.png",
+          "sourceBytes": 2296869,
+          "runtimeBytes": 584141,
+          "canvas": {
+            "w": 1536,
+            "h": 1024
+          },
+          "content": {
+            "x0": 268,
+            "y0": 167,
+            "w": 1004,
+            "h": 697,
+            "aspect": 1.44046,
+            "coverage": 0.2515,
+            "cx": 0.5013,
+            "cy": 0.50342
+          },
+          "alpha": {
+            "threshold": 60,
+            "opaquePx": 395578,
+            "components": 1,
+            "componentsKept": 1,
+            "discardedPx": 0
+          },
+          "runtime": {
+            "w": 820,
+            "h": 569
+          },
+          "layout": {
+            "order": 0,
+            "width": 0.42723,
+            "height": 0.16814,
+            "top": 0,
+            "squashY": 0.56689,
+            "offsetX": 0,
+            "depth": 0
+          }
+        },
+        {
+          "id": "pollo",
+          "label": "Pollo a la plancha",
+          "source": "assets/anatomy/source/club-sandwich/layers/layer-pollo.png",
+          "runtimeAsset": "assets/anatomy/runtime/club-sandwich/pollo.png",
+          "sourceBytes": 2176154,
+          "runtimeBytes": 573709,
+          "canvas": {
+            "w": 1536,
+            "h": 1024
+          },
+          "content": {
+            "x0": 223,
+            "y0": 193,
+            "w": 1076,
+            "h": 656,
+            "aspect": 1.64024,
+            "coverage": 0.25333,
+            "cx": 0.49544,
+            "cy": 0.50879
+          },
+          "alpha": {
+            "threshold": 60,
+            "opaquePx": 398457,
+            "components": 1,
+            "componentsKept": 1,
+            "discardedPx": 0
+          },
+          "runtime": {
+            "w": 820,
+            "h": 500
+          },
+          "layout": {
+            "order": 1,
+            "width": 0.45787,
+            "height": 0.15825,
+            "top": 0.16214,
+            "squashY": 0.56689,
+            "offsetX": 0,
+            "depth": 1
+          }
+        },
+        {
+          "id": "bacon",
+          "label": "Bacon crujiente",
+          "source": "assets/anatomy/source/club-sandwich/layers/layer-bacon.png",
+          "runtimeAsset": "assets/anatomy/runtime/club-sandwich/bacon.png",
+          "sourceBytes": 2264798,
+          "runtimeBytes": 544404,
+          "canvas": {
+            "w": 1536,
+            "h": 1024
+          },
+          "content": {
+            "x0": 265,
+            "y0": 310,
+            "w": 997,
+            "h": 422,
+            "aspect": 2.36256,
+            "coverage": 0.20577,
+            "cx": 0.49707,
+            "cy": 0.50879
+          },
+          "alpha": {
+            "threshold": 60,
+            "opaquePx": 323647,
+            "components": 1,
+            "componentsKept": 1,
+            "discardedPx": 0
+          },
+          "runtime": {
+            "w": 820,
+            "h": 347
+          },
+          "layout": {
+            "order": 2,
+            "width": 0.42426,
+            "height": 0.1018,
+            "top": 0.31439,
+            "squashY": 0.56689,
+            "offsetX": 0,
+            "depth": 2
+          }
+        },
+        {
+          "id": "pan-medio",
+          "label": "Pan del piso de en medio",
+          "source": "assets/anatomy/source/club-sandwich/layers/layer-pan-medio.png",
+          "runtimeAsset": "assets/anatomy/runtime/club-sandwich/pan-medio.png",
+          "sourceBytes": 2049412,
+          "runtimeBytes": 505397,
+          "canvas": {
+            "w": 1536,
+            "h": 1024
+          },
+          "content": {
+            "x0": 305,
+            "y0": 244,
+            "w": 928,
+            "h": 536,
+            "aspect": 1.73134,
+            "coverage": 0.18576,
+            "cx": 0.50065,
+            "cy": 0.5
+          },
+          "alpha": {
+            "threshold": 60,
+            "opaquePx": 292171,
+            "components": 1,
+            "componentsKept": 1,
+            "discardedPx": 0
+          },
+          "runtime": {
+            "w": 820,
+            "h": 474
+          },
+          "layout": {
+            "order": 3,
+            "width": 0.39489,
+            "height": 0.1293,
+            "top": 0.41019,
+            "squashY": 0.56689,
+            "offsetX": 0,
+            "depth": 3
+          }
+        },
+        {
+          "id": "lechuga",
+          "label": "Lechuga fresca",
+          "source": "assets/anatomy/source/club-sandwich/layers/layer-lechuga.png",
+          "runtimeAsset": "assets/anatomy/runtime/club-sandwich/lechuga.png",
+          "sourceBytes": 2248606,
+          "runtimeBytes": 549069,
+          "canvas": {
+            "w": 1536,
+            "h": 1024
+          },
+          "content": {
+            "x0": 241,
+            "y0": 241,
+            "w": 1055,
+            "h": 531,
+            "aspect": 1.98682,
+            "coverage": 0.25726,
+            "cx": 0.50033,
+            "cy": 0.49463
+          },
+          "alpha": {
+            "threshold": 60,
+            "opaquePx": 404642,
+            "components": 1,
+            "componentsKept": 1,
+            "discardedPx": 0
+          },
+          "runtime": {
+            "w": 820,
+            "h": 413
+          },
+          "layout": {
+            "order": 4,
+            "width": 0.44894,
+            "height": 0.12809,
+            "top": 0.53349,
+            "squashY": 0.56689,
+            "offsetX": 0,
+            "depth": 4
+          }
+        },
+        {
+          "id": "tomate",
+          "label": "Tomate en rodaja",
+          "source": "assets/anatomy/source/club-sandwich/layers/layer-tomate.png",
+          "runtimeAsset": "assets/anatomy/runtime/club-sandwich/tomate.png",
+          "sourceBytes": 2140026,
+          "runtimeBytes": 459164,
+          "canvas": {
+            "w": 1536,
+            "h": 1024
+          },
+          "content": {
+            "x0": 157,
+            "y0": 269,
+            "w": 1222,
+            "h": 500,
+            "aspect": 2.444,
+            "coverage": 0.30252,
+            "cx": 0.5,
+            "cy": 0.50684
+          },
+          "alpha": {
+            "threshold": 60,
+            "opaquePx": 475815,
+            "components": 2,
+            "componentsKept": 2,
+            "discardedPx": 0
+          },
+          "runtime": {
+            "w": 820,
+            "h": 336
+          },
+          "layout": {
+            "order": 5,
+            "width": 0.52,
+            "height": 0.12061,
+            "top": 0.65558,
+            "squashY": 0.56689,
+            "offsetX": 0,
+            "depth": 5
+          }
+        },
+        {
+          "id": "huevo",
+          "label": "Huevo cocido",
+          "source": "assets/anatomy/source/club-sandwich/layers/layer-huevo.png",
+          "runtimeAsset": "assets/anatomy/runtime/club-sandwich/huevo.png",
+          "sourceBytes": 1797789,
+          "runtimeBytes": 498020,
+          "canvas": {
+            "w": 1536,
+            "h": 1024
+          },
+          "content": {
+            "x0": 271,
+            "y0": 15,
+            "w": 996,
+            "h": 820,
+            "aspect": 1.21463,
+            "coverage": 0.29391,
+            "cx": 0.50065,
+            "cy": 0.41504
+          },
+          "alpha": {
+            "threshold": 60,
+            "opaquePx": 462279,
+            "components": 1,
+            "componentsKept": 1,
+            "discardedPx": 0
+          },
+          "runtime": {
+            "w": 820,
+            "h": 675
+          },
+          "layout": {
+            "order": 6,
+            "width": 0.42383,
+            "height": 0.19781,
+            "top": 0.77019,
+            "squashY": 0.56689,
+            "offsetX": 0,
+            "depth": 6
+          }
+        },
+        {
+          "id": "pan-abajo",
+          "label": "Pan base con mayonesa",
+          "source": "assets/anatomy/source/club-sandwich/layers/layer-pan-abajo.png",
+          "runtimeAsset": "assets/anatomy/runtime/club-sandwich/pan-abajo.png",
+          "sourceBytes": 1936619,
+          "runtimeBytes": 461153,
+          "canvas": {
+            "w": 1536,
+            "h": 1024
+          },
+          "content": {
+            "x0": 262,
+            "y0": 182,
+            "w": 1013,
+            "h": 655,
+            "aspect": 1.54656,
+            "coverage": 0.24037,
+            "cx": 0.50033,
+            "cy": 0.49756
+          },
+          "alpha": {
+            "threshold": 60,
+            "opaquePx": 378074,
+            "components": 1,
+            "componentsKept": 1,
+            "discardedPx": 0
+          },
+          "runtime": {
+            "w": 820,
+            "h": 530
+          },
+          "layout": {
+            "order": 7,
+            "width": 0.43106,
+            "height": 0.15801,
+            "top": 0.962,
+            "squashY": 0.56689,
+            "offsetX": 0,
+            "depth": 7
           }
         }
       ]
