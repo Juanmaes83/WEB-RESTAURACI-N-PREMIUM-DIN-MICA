@@ -78,8 +78,8 @@ def preset(pid, es_name, en_name, es_line, en_line, accent, ids, price, modules)
 def split(a, b): return {"enabled": True, "a": a, "b": b}
 def turn(eyebrow, title, n):
     t = copy.deepcopy(probe('tt-none')['sets']['modules.turntable']); t.update(eyebrow=eyebrow, title=title, fromMenu=n); return t
-def box(eyebrow, title, ids, price, size=6, columns=3):
-    b = copy.deepcopy(probe('box-past')['sets']['modules.composer']); b.update(eyebrow=eyebrow, title=title)
+def box(eyebrow, title, ids, price, size=6, columns=3, lead=''):
+    b = copy.deepcopy(probe('box-past')['sets']['modules.composer']); b.update(eyebrow=eyebrow, title=title, lead=lead)
     b['box'].update(size=size, columns=columns, items=[{"id": i, "label": ITEM[i]['es'], "price": price, "image": {"src": img(i)}} for i in ids]); return b
 
 P_ = {}
@@ -107,10 +107,12 @@ add(preset('demo-rayos-x', 'Por dentro', 'Inside', 'Lo que no se ve también se 
 
 add(preset('demo-pasteleria', 'Obrador DEMO', 'Bakery DEMO', 'Recién salido del obrador.', 'Fresh from the bakery.', '#d9a86b',
            fam('pasteleria') + fam('postres'), '6 €',
-           {"composer": box('Pastelería · DEMO', 'Arma tu caja', fam('pasteleria-piezas'), '2,40 €', 6, 3),
+           {"composer": box('Pastelería · DEMO', 'Arma tu caja', fam('pasteleria-piezas'), '2,40 €', 6, 3,
+                                'Elige seis piezas del obrador hasta llenar la caja. Toca una para ver su ficha.'),
             "turntable": turn('Tartas y postres · DEMO', 'Una vuelta por la vitrina', 8)}))
 
-ch = probe('box-choc')['sets']['modules.composer']
+ch = copy.deepcopy(probe('box-choc')['sets']['modules.composer'])
+ch.update(lead='Elige cuatro tabletas para tu caja. Toca una para ver su ficha.')
 add(preset('demo-chocolateria', 'Chocolatería DEMO', 'Chocolate shop DEMO', 'Tu caja de tabletas.', 'Your box of bars.', '#8a5a3c',
            [i for i in fam('chocolateria') if i.endswith('-entera')], '6 €', {"composer": ch}))
 
@@ -137,7 +139,8 @@ mx = fam('mexicano'); plated('demo-mexicano', 'Taquería DEMO', 'Taqueria DEMO',
 
 tap = fam('tapas'); nr = ['montaditos', 'jamon-iberico', 'boquerones-vinagre', 'pan-tomate', 'queso-manchego', 'pulpo-gallega']
 add(preset('demo-tapas', 'Taberna DEMO', 'Tapas bar DEMO', 'Para picar y compartir.', 'To nibble and share.', '#b5532c',
-           tap, '7 €', {"splitCompare": split('croquetas-jamon', 'tortilla-patatas'), "composer": box('Tapas · DEMO', 'Arma tu tabla', nr, '4 €', 6, 3)}))
+           tap, '7 €', {"splitCompare": split('croquetas-jamon', 'tortilla-patatas'), "composer": box('Tapas · DEMO', 'Arma tu tabla', nr, '4 €', 6, 3,
+                                                                    'Elige seis tapas para la tabla. Toca una para ver su ficha.')}))
 
 med = fam('ensaladas', 'pescados', 'carnes')
 plated('demo-brasa', 'Asador DEMO', 'Grill house DEMO', 'Brasa, mar y huerta.', 'Fire, sea and garden.', '#c9773a', med, '19 €', 'lubina-brasa', 'chuleton-brasa', 'Asador')
