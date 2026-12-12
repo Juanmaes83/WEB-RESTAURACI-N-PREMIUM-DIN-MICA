@@ -1,6 +1,6 @@
-# Plan de imágenes nuevas (12/12/2026) — PROPUESTA, pendiente de aprobación
+# Plan de imágenes nuevas (12/12/2026) — APROBADO por el usuario el 12/12
 
-Nada de esta lista se ha generado todavía. Las únicas imágenes nuevas de hoy son las **10 piezas colgadas**:
+**Aprobado entero el 12/12**, con cuatro familias más que pidió el usuario (apartado 4 bis). Las únicas imágenes nuevas de hoy son las **10 piezas colgadas**:
 - 6 de charcutería y 4 de obrador, para la variante 5.1;
 - generadas con autorización expresa y guardadas en `assets/conveyor/colgado/` con PROVENANCE;
 - han costado unos 30 créditos.
@@ -71,7 +71,28 @@ Mismo estándar para todas: cenital y recortada en transparente, misma luz, plat
 
 Subtotal C: unas 42 imágenes.
 
-## 5. Coste estimado
+
+## 4 bis. Familias añadidas por el usuario al aprobar
+
+Las que ya estaban en A, B o C no se repiten: se amplían.
+
+| Familia | Recetas | Nº |
+|---|---|---|
+| **Tapas españolas** (amplía C) | 8 más que en C: jamón ibérico loncheado, pan con tomate, chopitos, calamares a la romana, montaditos, patatas alioli, albóndigas en salsa, queso manchego | +8 (16 en total) |
+| **Asiáticos e internacionales** (amplía C) | pho bo, bibimbap, pollo teriyaki, katsu curry y tempura de langostinos, que se suman a pad thai, curry verde, risotto, carbonara y moussaka | 10 |
+| **Bodega y bebidas** | **vinos**: copas de tinto, blanco y rosado, más las 7 botellas de A8; **cócteles**: mojito, margarita, negroni, old fashioned, espresso martini, gin tonic, spritz y piña colada; **copas**: ron con cola, whisky con hielo, vodka tonic y coñac; **champagne**: copa flauta, copa coupe y cubitera con botella; **cervezas de importación** sin marca: lager belga, IPA, stout, weissbier, pilsner checa y lager japonesa | 24 + 8 |
+| **Árabe y turca** | hummus, falafel, shawarma de pollo, kebab adana, lahmacun, pide, tajín de cordero, cuscús, mezze (tabulé y baba ganoush), manti, künefe, baklava | 12 |
+
+**Reglas de las bebidas:** ninguna marca, logotipo ni texto legible en etiquetas; todo inventado y marcado DEMO.
+
+## 5 bis. Cómo se hace (decidido al aprobar)
+
+- **Generación:** Nano Banana 2 a **1k** (1,5 créditos por imagen), suficiente para los WebP de unos 900 px. A 2k sólo el fondo de la bodega.
+- **Recorte del fondo:** se hace **aquí**, con BiRefNet (`rembg`), sin coste. La calidad es igual a la del recorte de pago, comprobada con el jamón.
+- **Parejas** (Rayos X dentro/fuera, tabletas enteras/partidas): la segunda se hace **a partir de la primera**, de imagen a imagen, para que encajen.
+- **Total previsto:** unas 185 imágenes y **unos 280 créditos**.
+
+## 5. Coste estimado (propuesta inicial)
 
 Referencia de hoy:
 - Nano Banana 2 a 2k: **2 créditos por imagen**;
