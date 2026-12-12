@@ -52,7 +52,10 @@
      El estilo se fija al empezar cada transición: cambiarlo a mitad no rompe la que está en curso. */
   /* VARIANTE 5.7 (12/12/2026) · 'pour': el color del producto nuevo se VIERTE desde arriba con un borde que
      gotea, CUAJA cubriendo la escena y se ROMPE en trozos que caen con gravedad y descubren el producto nuevo. */
-  const STYLES=['ingredient','letters','brush','pour'];
+  /* VARIANTE 5.14 (13/12/2026) · 'steam': una nube de VAPOR sube y tapa la escena; con la escena tapada cambia el
+     mundo, y al disiparse hacia arriba deja ver el producto siguiente. Canvas a media resolución, sin vídeo.
+     Fases en el canvas (`data-phase`): rise (sube y espesa) → veil (tapa del todo; aquí cambia el mundo) → clear. */
+  const STYLES=['ingredient','letters','brush','pour','steam'];
   const wipeStyle=()=>{const v=window.RestaurantStudioConfig?.get?.('motion.chromaticWipeStyle');return STYLES.includes(v)?v:'ingredient'};
   /* nombre A → B letra a letra: la letra i cambia cuando el avance pasa por ella, con un pequeño giro */
   const letterMix=(a,b,p)=>{
@@ -94,12 +97,18 @@
     return out;
   })();
 
+  /* 5.14 · bocanadas deterministas: columna, velocidad, retraso de salida, tamaño y vaivén */
+  const PUFFS=(()=>{const h=(a,b)=>{const v=Math.sin(a*91.17+b*17.31)*43758.5453;return v-Math.floor(v)};
+    return Array.from({length:34},(_,i)=>({x:(i+.5)/34*1.1-.05+(h(i,1)-.5)*.08,sp:h(i,2),o:h(i,3)*.9,r:.16+h(i,4)*.2,ph:h(i,5)*6.283,a:.55+h(i,6)*.45}))})();
+  const STEAM_BASE='#f2ede4';
+  const rgbOf=c=>hex3(c)||[242,237,228];
+
   const INTENSITY={suave:{sweep:108,peak:1.42,rot:5,heroDip:.90,blur:4},
     cinematica:{sweep:128,peak:1.68,rot:8,heroDip:.84,blur:7},
     intensa:{sweep:150,peak:1.95,rot:12,heroDip:.78,blur:10}};
 
   let section=null,shell=null,stage=null,worldA=null,worldB=null,titleA=null,titleB=null;
-  let heroA=null,heroB=null,heroFloor=null,decorWrap=null,ingredient=null,vignette=null,pour=null,shards=[];
+  let heroA=null,heroB=null,heroFloor=null,decorWrap=null,ingredient=null,vignette=null,pour=null,shards=[],steam=null;
   let runStyle='ingredient',heroWrap=null;
   let sourceBadge=null,meta=null,titleSmall=null,desc=null,counter=null,detailBtn=null,prevBtn=null,nextBtn=null;
   let hint=null,studioCard=null;
@@ -216,6 +225,7 @@
       <div class="cw-hero" aria-hidden="true"><div class="cw-hero-floor"></div>
         <img class="cw-hero-img cw-hero-a" alt=""><img class="cw-hero-img cw-hero-b" alt=""></div>
       <div class="cw-pour" aria-hidden="true"></div>
+      <canvas class="cw-steam" aria-hidden="true"></canvas>
       <div class="cw-copy">
         <p class="cw-source"></p><p class="cw-meta"></p>
         <h3 class="cw-name"></h3><p class="cw-desc"></p>
@@ -231,6 +241,7 @@
     titleA=$('.cw-giant-a',stage);titleB=$('.cw-giant-b',stage);decorWrap=$('.cw-decor',stage);heroWrap=$('.cw-hero',stage);
     heroA=$('.cw-hero-a',stage);heroB=$('.cw-hero-b',stage);heroFloor=$('.cw-hero-floor',stage);
     pour=$('.cw-pour',stage);shards=SHARDS.map(sh=>{const e=document.createElement('span');e.className='cw-shard';e.style.clipPath=sh.poly;pour.append(e);return e});
+    steam=$('.cw-steam',stage);steam.width=steam.height=2; /* sin el lienzo de 300×150 por defecto hasta que haga falta */
     ingredient=$('.cw-ingredient',stage);sourceBadge=$('.cw-source',stage);meta=$('.cw-meta',stage);
     titleSmall=$('.cw-name',stage);desc=$('.cw-desc',stage);counter=$('.cw-counter',stage);
     detailBtn=$('.cw-detail',stage);prevBtn=$('.cw-prev',stage);nextBtn=$('.cw-next',stage);hint=$('.cw-hint',stage);
@@ -246,7 +257,7 @@
   function setGiant(el,item){if(el&&item){el.textContent=item.word||item.name||'';el.dataset.item=item.id}}
   function setHero(el,item){if(el&&item){el.src=item.image||'';el.alt='';el.dataset.item=item.id}}
   function setDecor(item){
-    if(!decorWrap)return;decorWrap.innerHTML='';
+    if(!decorWrap)return;decorWrap.innerHTML='';decorWrap.dataset.item=item?.id||'';
     (item?.decor||[]).slice(0,isMobile()?1:3).forEach((src,i)=>{
       const im=document.createElement('img');im.src=src;im.alt='';im.className='cw-decor-el';
       im.style.setProperty('--cw-d',String(i));decorWrap.appendChild(im);
@@ -274,7 +285,7 @@
     const fh=frontHero==='a'?heroA:heroB,oh=frontHero==='a'?heroB:heroA;
     setWorld(fw,item);setGiant(ft,item);setHero(fh,item);setDecor(item);setCopy(item,i);
     fw.style.opacity='1';fw.style.transform='scale(1)';ow.style.opacity='0';
-    worldA.style.clipPath='';worldB.style.clipPath='';stage.dataset.cwStyle=wipeStyle();resetPour();
+    worldA.style.clipPath='';worldB.style.clipPath='';stage.dataset.cwStyle=wipeStyle();resetPour();resetSteam();
     ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';ot.style.opacity='0';
     fh.style.opacity='1';fh.style.transform='translate(-50%,-50%) scale(1)';fh.style.filter='none';oh.style.opacity='0';
     heroFloor.style.opacity='.7';heroFloor.style.transform='translate(-50%,-50%) scale(1)';
@@ -337,6 +348,8 @@
     const fw=frontWorld==='a'?worldA:worldB,iw=frontWorld==='a'?worldB:worldA;
     const ft=frontTitle==='a'?titleA:titleB,it=frontTitle==='a'?titleB:titleA;
     ingredient.style.opacity='0';
+    if(runStyle==='steam'){resetPour();steamFrame(p,from,to,fw,iw);return}
+    resetSteam();
     ft.innerHTML=letterMix(from.word||from.name,to.word||to.name,smooth(.12,.88,p));
     ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';it.style.opacity='0';
     if(runStyle!=='pour')resetPour();
@@ -365,12 +378,73 @@
     }
   }
 
+  /* 5.14 · vapor. Sube y espesa (.04–.44), tapa (.44–.56) y se disipa hacia arriba (.56–.96).
+     El mundo, el nombre gigante y el producto cambian sólo con la escena tapada. Como en «verter», nunca se salta
+     la fase que tapa: si el fotograma anterior aún subía, éste tapa (en un equipo lento no se ve el cambio). */
+  function steamFrame(p,from,to,fw,iw){
+    if(!steam)return;
+    let ph=p<.44?'rise':p<.56?'veil':'clear';
+    if(ph==='clear'&&steam.dataset.phase==='rise')ph='veil';
+    if(ph==='rise'&&p<.02)ph='';
+    const d=ph==='rise'?smooth(.04,.44,p):ph==='veil'?1:ph==='clear'?1-smooth(.56,.96,p):0;
+    const covered=ph==='veil'||ph==='clear';
+    fw.style.opacity=covered?'0':'1';fw.style.transform='scale(1)';
+    iw.style.opacity=covered?'1':'0';iw.style.transform='scale(1)';iw.style.clipPath='';
+    /* nombre gigante y producto: el saliente se va difuminando mientras sube el vapor; el entrante aparece al disiparse */
+    const ft=frontTitle==='a'?titleA:titleB,it=frontTitle==='a'?titleB:titleA;
+    const fh=frontHero==='a'?heroA:heroB,ih=frontHero==='a'?heroB:heroA;
+    const gone=covered?1:smooth(.10,.44,p),back=ph==='clear'?smooth(.60,.94,p):0;
+    ft.style.opacity=String(1-gone);ft.style.filter=gone?`blur(${(gone*8).toFixed(1)}px)`:'none';
+    ft.style.transform=`translate(-50%,-50%) translateY(${(-gone*3).toFixed(2)}vh)`;
+    it.style.opacity=String(back);it.style.filter=back<1?`blur(${((1-back)*8).toFixed(1)}px)`:'none';
+    it.style.transform=`translate(-50%,-50%) translateY(${((1-back)*3).toFixed(2)}vh)`;
+    fh.style.opacity=String(1-gone);fh.style.filter=gone?`blur(${(gone*6).toFixed(1)}px)`:'none';
+    fh.style.transform=`translate(-50%,-50%) scale(${(1-.04*gone).toFixed(3)})`;
+    ih.style.opacity=String(back);ih.style.filter=back<1?`blur(${((1-back)*6).toFixed(1)}px)`:'none';
+    ih.style.transform=`translate(-50%,-50%) scale(${(.96+.04*back).toFixed(3)})`;
+    /* los adornos también cambian bajo el vapor: los del plato nuevo aparecen al disiparse, no los del anterior */
+    {const want=covered?to:from;if(decorWrap.dataset.item!==want.id)setDecor(want)} /* arrastrando hacia atrás vuelven los de antes */
+    decorWrap.style.opacity=String(covered?back:1-gone);
+    steam.dataset.phase=ph;steam.dataset.density=d.toFixed(3);
+    drawSteam(d,p,ph==='clear',mixColor(STEAM_BASE,to.accent||STEAM_BASE,.12));
+  }
+  function drawSteam(d,p,clearing,tint){
+    const W=stage.clientWidth,H=stage.clientHeight,k=isMobile()?.35:.5;
+    const cw=Math.max(2,Math.round(W*k)),ch=Math.max(2,Math.round(H*k));
+    if(steam.width!==cw||steam.height!==ch){steam.width=cw;steam.height=ch}
+    const ctx=steam.getContext('2d');ctx.clearRect(0,0,cw,ch);
+    if(d<=.001){steam.style.opacity='0';return}
+    steam.style.opacity='1';
+    const [r,g,b]=rgbOf(tint),rgba=a=>`rgba(${r},${g},${b},${clamp(a,0,1).toFixed(3)})`;
+    /* las bocanadas, más claras que el velo: así el vapor tiene volumen y no parece una niebla plana */
+    const [r2,g2,b2]=rgbOf(mixColor(tint,'#ffffff',.6)),puff=a=>`rgba(${r2},${g2},${b2},${clamp(a,0,1).toFixed(3)})`;
+    /* velo: al subir es más denso abajo; al disiparse se aclara primero abajo (el vapor se va hacia arriba) */
+    /* con la escena tapada el velo es casi opaco: el cambio de mundo no se transparenta */
+    const vk=.9+.08*d**4,gr=ctx.createLinearGradient(0,ch,0,0);
+    if(clearing){gr.addColorStop(0,rgba(d*d*vk));gr.addColorStop(1,rgba(d*vk))}
+    else{gr.addColorStop(0,rgba(d*vk));gr.addColorStop(.55,rgba(d*d*vk));gr.addColorStop(1,rgba(d*d*d*vk))}
+    ctx.fillStyle=gr;ctx.fillRect(0,0,cw,ch);
+    /* bocanadas que suben, crecen y se balancean: dan volumen al velo */
+    const big=Math.max(cw,ch),n=isMobile()?18:PUFFS.length;
+    for(let i=0;i<n;i++){const f=PUFFS[i*PUFFS.length/n|0];
+      const y=ch*(1.3+f.o-p*(1.6+.8*f.sp)),x=cw*(f.x+.035*Math.sin(p*6+f.ph));
+      const rad=big*f.r*(.8+.6*p),a=f.a*.85*Math.min(1,d*1.6)*(clearing?d:1);
+      if(y<-rad||y>ch+rad||a<.01)continue;
+      const rg=ctx.createRadialGradient(x,y,0,x,y,rad);
+      rg.addColorStop(0,puff(a));rg.addColorStop(.5,puff(a*.5));rg.addColorStop(1,puff(0));
+      ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,rad,0,6.2832);ctx.fill();
+    }
+  }
+  function resetSteam(){
+    if(!steam)return;steam.style.opacity='0';delete steam.dataset.phase;delete steam.dataset.density;
+    if(steam.width>2){steam.getContext('2d')?.clearRect(0,0,steam.width,steam.height)}
+  }
   function resetPour(){
     if(!pour)return;pour.style.opacity='0';pour.style.clipPath='';delete pour.dataset.phase;
     shards.forEach(e=>{e.style.transform='none';e.style.opacity='1'});
   }
   function applyFrameReduced(p){
-    const to=items[toIndex],from=items[fromIndex];if(!to||!from)return;resetPour();
+    const to=items[toIndex],from=items[fromIndex];if(!to||!from)return;resetPour();resetSteam();
     const fw=frontWorld==='a'?worldA:worldB,iw=frontWorld==='a'?worldB:worldA;
     fw.style.opacity=String(1-p);iw.style.opacity=String(p);iw.style.transform='scale(1)';
     const ft=frontTitle==='a'?titleA:titleB,it=frontTitle==='a'?titleB:titleA;
@@ -551,7 +625,7 @@
       <label>Intensidad
         <select class="cw-intensity-select"><option value="suave">Suave</option><option value="cinematica">Cinemática</option><option value="intensa">Intensa</option></select></label>
       <label>Transición
-        <select class="cw-style-select"><option value="ingredient">Ingrediente gigante</option><option value="letters">Nombre letra a letra y color interpolado</option><option value="brush">Pincelada</option><option value="pour">Verter, cuajar y romper</option></select></label>
+        <select class="cw-style-select"><option value="ingredient">Ingrediente gigante</option><option value="letters">Nombre letra a letra y color interpolado</option><option value="brush">Pincelada</option><option value="pour">Verter, cuajar y romper</option><option value="steam">Vapor</option></select></label>
       <label>Duración (ms)
         <input class="cw-duration" type="range" min="600" max="1300" step="50"></label>
       <div class="cw-studio-actions">
@@ -587,7 +661,7 @@
     const dur=$('.cw-duration',studioCard);if(dur&&document.activeElement!==dur)dur.value=String(durationMs());
     const sty=$('.cw-style-select',studioCard);if(sty&&document.activeElement!==sty)sty.value=wipeStyle();
     const st=$('.cw-studio-state',studioCard);if(st)st.textContent=
-      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · ${({ingredient:'barrido de ingrediente',letters:'letra a letra',brush:'pincelada',pour:'verter, cuajar y romper'})[wipeStyle()]}`;
+      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · ${({ingredient:'barrido de ingrediente',letters:'letra a letra',brush:'pincelada',pour:'verter, cuajar y romper',steam:'vapor'})[wipeStyle()]}`;
     const b=$('.cw-studio-activate',studioCard);if(b)b.textContent=isWipe()?'En uso':'Activar';
   }
   function activateFromStudio(preview){

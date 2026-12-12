@@ -27,6 +27,11 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - En el CI de #127 también falló `class41`, dos veces seguidas y siempre en la misma línea. Causa: la sección 8 («servidor simulado, dos navegadores») usa el reloj real, y en la última media hora antes del cierre el día ya no tiene otra hora libre que pulsar. La prueba ahora cambia de día y vuelve si no queda otra hora. `class40` (con su regresión de Class 38) falló una vez y pasó al relanzarlo.
 - Siguiente, si el usuario lo aprueba: 5.14 Vapor, 5.15 Toppings al cursor y 5.16 Contador de hornada (sin medios de pago).
 
+### 13/12/2026 · 5.14 → 5.15 → 5.16 → heladería con Caja 3:4 (aprobado: «Sí, empieza»)
+- Orden aprobado por el usuario. Todo con 0 créditos; cada pieza en su rama y su PR. 5.6 sigue a la espera de que el usuario apruebe la propuesta (titular con la foto dentro de las letras y goteo SVG en el borde inferior).
+- **5.14 Vapor** (rama `feature/vapor-5-14`): quinto estilo de Chromatic, `motion.chromaticWipeStyle: steam`. Canvas al 50 % (35 % en móvil), fases `rise → veil → clear` en `data-phase` del canvas; el mundo cambia sólo con la escena tapada. Prueba `tests/variant-chromatic-vapor-e2e.mjs` 35/35 en los dos modos. La prueba de 5.3 exigía exactamente cuatro opciones en el selector: ahora comprueba que las cuatro de antes siguen primero y en orden.
+- **Nota:** el balance de abajo está desfasado en cuatro puntos ya hechos: corte NAMI (#124), selector de medios con la biblioteca (#123), workflow de Pages retirado (#122) y roadmap al día (#121).
+
 ### Cierre 12/12/2026 (noche): las cuatro tareas aprobadas, en `main`
 - **#121 Roadmap al día.** `docs/ROADMAP-EXECUTION-NEXT.md` deja cerradas las fases B y A. Lo siguiente es la Platform Layer (fase C).
 - **#122 Workflow de GitHub Pages retirado.** Fallaba en cada push a `main` con «Create Pages site failed… Resource not accessible by integration». Motivo: el repo es privado y no tiene Pages. Su último éxito fue el 18/09/2026.
