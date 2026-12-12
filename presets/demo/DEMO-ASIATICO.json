@@ -1,0 +1,419 @@
+{
+ "id": "demo-asiatico",
+ "schemaVersion": 6,
+ "config": {
+  "brand": {
+   "name": "Para compartir DEMO",
+   "logoText": "PARA COMPARTIR DEMO",
+   "accent": "#c9a26b",
+   "ink": "#081113",
+   "paper": "#eee7dc",
+   "fontDisplay": "Italiana",
+   "fontBody": "DM Sans"
+  },
+  "locale": "es",
+  "hero": {
+   "kicker": "DEMO · biblioteca de imágenes",
+   "line1": "Para compartir DEMO",
+   "line2": "Una vuelta por la mesa.",
+   "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+   "cta": "Ver la carta",
+   "stamp": "DEMO · DEMO ·",
+   "scroll": "DESLIZA"
+  },
+  "visit": {
+   "kicker": "DEMO",
+   "title": "Ven a vernos.",
+   "cta": "Reservar mesa",
+   "addressLabel": "Dirección",
+   "address": "DEMO",
+   "serviceLabel": "Servicio",
+   "service": "DEMO",
+   "contactLabel": "Contacto",
+   "contact": "demo@example.com",
+   "bookingUrl": "#"
+  },
+  "footer": {
+   "left": "Para compartir DEMO",
+   "center": "Preset DEMO · imágenes Nano Banana 2",
+   "right": "Reusable Restaurant Studio"
+  },
+  "motion": {
+   "orbitalStyle": "elegant",
+   "text": {
+    "hero": "cinematic",
+    "philosophy": "soft",
+    "origin": "mask",
+    "atmosphere": "editorial",
+    "chef": "soft",
+    "visit": "rise"
+   },
+   "media": {
+    "hero": "slowZoom",
+    "origin": "parallax",
+    "atmosphere": "slowZoom",
+    "chef": "still"
+   }
+  },
+  "i18n": {
+   "es": {
+    "hero": {
+     "kicker": "DEMO · biblioteca de imágenes",
+     "line1": "Para compartir DEMO",
+     "line2": "Una vuelta por la mesa.",
+     "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+     "cta": "Ver la carta",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "DESLIZA"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "Una vuelta por la mesa.",
+     "body1": "Plantilla de demostración: la estructura, los textos y las fotos son de ejemplo.",
+     "body2": "Cambia nombre, carta y precios en el Studio antes de publicar."
+    },
+    "orbital": {
+     "index": "02 / Carta",
+     "kicker": "Arrastra · rueda · desliza · flechas",
+     "title": "La carta",
+     "explore": "Descubrir plato"
+    },
+    "origin": {
+     "index": "03 / Producto",
+     "title": "Producto de ejemplo",
+     "body": "Contenido DEMO.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Sala",
+     "title": "La sala",
+     "caption": "DEMO",
+     "body": "Contenido DEMO.",
+     "cta": "Reserva tu mesa →"
+    },
+    "chef": {
+     "index": "05 / Cocina",
+     "title": "La cocina",
+     "quote": "«Texto de ejemplo.»",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Ven a vernos.",
+     "cta": "Reservar mesa",
+     "addressLabel": "Dirección",
+     "serviceLabel": "Servicio",
+     "contactLabel": "Contacto"
+    },
+    "ui": {
+     "reserve": "Reservar",
+     "story": "La historia",
+     "elaboration": "Elaboración",
+     "ingredients": "Ingredientes",
+     "origin": "Origen",
+     "technique": "Técnica",
+     "pairing": "Maridaje",
+     "chefNote": "Nota del chef",
+     "allergens": "Alérgenos",
+     "close": "Cerrar ficha",
+     "language": "Idioma"
+    },
+    "dishes": {
+     "har-gow": {
+      "name": "Har gow",
+      "meta": "DEMO",
+      "short": "Har gow."
+     },
+     "gyozas": {
+      "name": "Gyozas",
+      "meta": "DEMO",
+      "short": "Gyozas."
+     },
+     "edamame": {
+      "name": "Edamame",
+      "meta": "DEMO",
+      "short": "Edamame."
+     },
+     "pato-laqueado": {
+      "name": "Pato laqueado",
+      "meta": "DEMO",
+      "short": "Pato laqueado."
+     },
+     "rollitos-primavera": {
+      "name": "Rollitos de primavera",
+      "meta": "DEMO",
+      "short": "Rollitos de primavera."
+     },
+     "pollo-kung-pao": {
+      "name": "Pollo kung pao",
+      "meta": "DEMO",
+      "short": "Pollo kung pao."
+     },
+     "arroz-frito": {
+      "name": "Arroz frito",
+      "meta": "DEMO",
+      "short": "Arroz frito."
+     },
+     "siu-mai": {
+      "name": "Siu mai",
+      "meta": "DEMO",
+      "short": "Siu mai."
+     }
+    }
+   },
+   "en": {
+    "hero": {
+     "kicker": "DEMO · image library",
+     "line1": "Sharing plates DEMO",
+     "line2": "A spin around the table.",
+     "body": "DEMO photos generated to show the engines. Replace them with the restaurant's own from the Studio.",
+     "cta": "See the menu",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "SCROLL"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "A spin around the table.",
+     "body1": "Demonstration template: structure, copy and photos are examples.",
+     "body2": "Change name, menu and prices in the Studio before publishing."
+    },
+    "orbital": {
+     "index": "02 / Menu",
+     "kicker": "Drag · wheel · swipe · arrows",
+     "title": "The menu",
+     "explore": "Discover dish"
+    },
+    "origin": {
+     "index": "03 / Produce",
+     "title": "Example produce",
+     "body": "DEMO content.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Room",
+     "title": "The room",
+     "caption": "DEMO",
+     "body": "DEMO content.",
+     "cta": "Book a table →"
+    },
+    "chef": {
+     "index": "05 / Kitchen",
+     "title": "The kitchen",
+     "quote": "“Example text.”",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Come and see us.",
+     "cta": "Book a table",
+     "addressLabel": "Address",
+     "serviceLabel": "Service",
+     "contactLabel": "Contact"
+    },
+    "ui": {
+     "reserve": "Reserve",
+     "story": "The story",
+     "elaboration": "Preparation",
+     "ingredients": "Ingredients",
+     "origin": "Origin",
+     "technique": "Technique",
+     "pairing": "Pairing",
+     "chefNote": "Chef's note",
+     "allergens": "Allergens",
+     "close": "Close dish",
+     "language": "Language"
+    },
+    "dishes": {
+     "har-gow": {
+      "name": "Har gow",
+      "meta": "DEMO",
+      "short": "Har gow."
+     },
+     "gyozas": {
+      "name": "Gyozas",
+      "meta": "DEMO",
+      "short": "Gyozas."
+     },
+     "edamame": {
+      "name": "Edamame",
+      "meta": "DEMO",
+      "short": "Edamame."
+     },
+     "pato-laqueado": {
+      "name": "Peking duck",
+      "meta": "DEMO",
+      "short": "Peking duck."
+     },
+     "rollitos-primavera": {
+      "name": "Spring rolls",
+      "meta": "DEMO",
+      "short": "Spring rolls."
+     },
+     "pollo-kung-pao": {
+      "name": "Kung pao chicken",
+      "meta": "DEMO",
+      "short": "Kung pao chicken."
+     },
+     "arroz-frito": {
+      "name": "Fried rice",
+      "meta": "DEMO",
+      "short": "Fried rice."
+     },
+     "siu-mai": {
+      "name": "Siu mai",
+      "meta": "DEMO",
+      "short": "Siu mai."
+     }
+    }
+   }
+  },
+  "dishes": [
+   {
+    "id": "har-gow",
+    "name": "Har gow",
+    "meta": "DEMO",
+    "short": "Har gow.",
+    "price": "7 €",
+    "image": "assets/biblioteca/asiatico-compartir/har-gow.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "gyozas",
+    "name": "Gyozas",
+    "meta": "DEMO",
+    "short": "Gyozas.",
+    "price": "7 €",
+    "image": "assets/biblioteca/asiatico-compartir/gyozas.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "edamame",
+    "name": "Edamame",
+    "meta": "DEMO",
+    "short": "Edamame.",
+    "price": "7 €",
+    "image": "assets/biblioteca/asiatico-compartir/edamame.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "pato-laqueado",
+    "name": "Pato laqueado",
+    "meta": "DEMO",
+    "short": "Pato laqueado.",
+    "price": "7 €",
+    "image": "assets/biblioteca/asiatico-compartir/pato-laqueado.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "rollitos-primavera",
+    "name": "Rollitos de primavera",
+    "meta": "DEMO",
+    "short": "Rollitos de primavera.",
+    "price": "7 €",
+    "image": "assets/biblioteca/asiatico-compartir/rollitos-primavera.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "pollo-kung-pao",
+    "name": "Pollo kung pao",
+    "meta": "DEMO",
+    "short": "Pollo kung pao.",
+    "price": "7 €",
+    "image": "assets/biblioteca/asiatico-compartir/pollo-kung-pao.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "arroz-frito",
+    "name": "Arroz frito",
+    "meta": "DEMO",
+    "short": "Arroz frito.",
+    "price": "7 €",
+    "image": "assets/biblioteca/asiatico-compartir/arroz-frito.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "siu-mai",
+    "name": "Siu mai",
+    "meta": "DEMO",
+    "short": "Siu mai.",
+    "price": "7 €",
+    "image": "assets/biblioteca/asiatico-compartir/siu-mai.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   }
+  ],
+  "modules": {
+   "turntable": {
+    "enabled": true,
+    "eyebrow": "Para compartir · DEMO",
+    "title": "Una vuelta por la mesa",
+    "fromMenu": 8,
+    "table": {
+     "tilt": 0.36,
+     "depth": 0.38,
+     "blur": 1.6,
+     "auto": 0,
+     "rim": "#c9a26b",
+     "surface": "#1c1714",
+     "crop": "none"
+    },
+    "items": []
+   }
+  }
+ }
+}

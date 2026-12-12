@@ -1,0 +1,508 @@
+{
+ "id": "demo-arabe-turca",
+ "schemaVersion": 6,
+ "config": {
+  "brand": {
+   "name": "Mezze DEMO",
+   "logoText": "MEZZE DEMO",
+   "accent": "#2f8f9e",
+   "ink": "#081113",
+   "paper": "#eee7dc",
+   "fontDisplay": "Italiana",
+   "fontBody": "DM Sans"
+  },
+  "locale": "es",
+  "hero": {
+   "kicker": "DEMO · biblioteca de imágenes",
+   "line1": "Mezze DEMO",
+   "line2": "De Estambul a Marrakech.",
+   "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+   "cta": "Ver la carta",
+   "stamp": "DEMO · DEMO ·",
+   "scroll": "DESLIZA"
+  },
+  "visit": {
+   "kicker": "DEMO",
+   "title": "Ven a vernos.",
+   "cta": "Reservar mesa",
+   "addressLabel": "Dirección",
+   "address": "DEMO",
+   "serviceLabel": "Servicio",
+   "service": "DEMO",
+   "contactLabel": "Contacto",
+   "contact": "demo@example.com",
+   "bookingUrl": "#"
+  },
+  "footer": {
+   "left": "Mezze DEMO",
+   "center": "Preset DEMO · imágenes Nano Banana 2",
+   "right": "Reusable Restaurant Studio"
+  },
+  "motion": {
+   "orbitalStyle": "elegant",
+   "text": {
+    "hero": "cinematic",
+    "philosophy": "soft",
+    "origin": "mask",
+    "atmosphere": "editorial",
+    "chef": "soft",
+    "visit": "rise"
+   },
+   "media": {
+    "hero": "slowZoom",
+    "origin": "parallax",
+    "atmosphere": "slowZoom",
+    "chef": "still"
+   }
+  },
+  "i18n": {
+   "es": {
+    "hero": {
+     "kicker": "DEMO · biblioteca de imágenes",
+     "line1": "Mezze DEMO",
+     "line2": "De Estambul a Marrakech.",
+     "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+     "cta": "Ver la carta",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "DESLIZA"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "De Estambul a Marrakech.",
+     "body1": "Plantilla de demostración: la estructura, los textos y las fotos son de ejemplo.",
+     "body2": "Cambia nombre, carta y precios en el Studio antes de publicar."
+    },
+    "orbital": {
+     "index": "02 / Carta",
+     "kicker": "Arrastra · rueda · desliza · flechas",
+     "title": "La carta",
+     "explore": "Descubrir plato"
+    },
+    "origin": {
+     "index": "03 / Producto",
+     "title": "Producto de ejemplo",
+     "body": "Contenido DEMO.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Sala",
+     "title": "La sala",
+     "caption": "DEMO",
+     "body": "Contenido DEMO.",
+     "cta": "Reserva tu mesa →"
+    },
+    "chef": {
+     "index": "05 / Cocina",
+     "title": "La cocina",
+     "quote": "«Texto de ejemplo.»",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Ven a vernos.",
+     "cta": "Reservar mesa",
+     "addressLabel": "Dirección",
+     "serviceLabel": "Servicio",
+     "contactLabel": "Contacto"
+    },
+    "ui": {
+     "reserve": "Reservar",
+     "story": "La historia",
+     "elaboration": "Elaboración",
+     "ingredients": "Ingredientes",
+     "origin": "Origen",
+     "technique": "Técnica",
+     "pairing": "Maridaje",
+     "chefNote": "Nota del chef",
+     "allergens": "Alérgenos",
+     "close": "Cerrar ficha",
+     "language": "Idioma"
+    },
+    "dishes": {
+     "hummus": {
+      "name": "Hummus",
+      "meta": "DEMO",
+      "short": "Hummus."
+     },
+     "falafel": {
+      "name": "Falafel",
+      "meta": "DEMO",
+      "short": "Falafel."
+     },
+     "shawarma-pollo": {
+      "name": "Shawarma de pollo",
+      "meta": "DEMO",
+      "short": "Shawarma de pollo."
+     },
+     "kebab-adana": {
+      "name": "Kebab adana",
+      "meta": "DEMO",
+      "short": "Kebab adana."
+     },
+     "lahmacun": {
+      "name": "Lahmacun",
+      "meta": "DEMO",
+      "short": "Lahmacun."
+     },
+     "pide": {
+      "name": "Pide",
+      "meta": "DEMO",
+      "short": "Pide."
+     },
+     "tajin-cordero": {
+      "name": "Tajín de cordero",
+      "meta": "DEMO",
+      "short": "Tajín de cordero."
+     },
+     "cuscus": {
+      "name": "Cuscús de verduras",
+      "meta": "DEMO",
+      "short": "Cuscús de verduras."
+     },
+     "mezze": {
+      "name": "Mezze",
+      "meta": "DEMO",
+      "short": "Mezze."
+     },
+     "manti": {
+      "name": "Manti",
+      "meta": "DEMO",
+      "short": "Manti."
+     },
+     "kunefe": {
+      "name": "Künefe",
+      "meta": "DEMO",
+      "short": "Künefe."
+     },
+     "baklava": {
+      "name": "Baklava",
+      "meta": "DEMO",
+      "short": "Baklava."
+     }
+    }
+   },
+   "en": {
+    "hero": {
+     "kicker": "DEMO · image library",
+     "line1": "Mezze DEMO",
+     "line2": "From Istanbul to Marrakech.",
+     "body": "DEMO photos generated to show the engines. Replace them with the restaurant's own from the Studio.",
+     "cta": "See the menu",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "SCROLL"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "From Istanbul to Marrakech.",
+     "body1": "Demonstration template: structure, copy and photos are examples.",
+     "body2": "Change name, menu and prices in the Studio before publishing."
+    },
+    "orbital": {
+     "index": "02 / Menu",
+     "kicker": "Drag · wheel · swipe · arrows",
+     "title": "The menu",
+     "explore": "Discover dish"
+    },
+    "origin": {
+     "index": "03 / Produce",
+     "title": "Example produce",
+     "body": "DEMO content.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Room",
+     "title": "The room",
+     "caption": "DEMO",
+     "body": "DEMO content.",
+     "cta": "Book a table →"
+    },
+    "chef": {
+     "index": "05 / Kitchen",
+     "title": "The kitchen",
+     "quote": "“Example text.”",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Come and see us.",
+     "cta": "Book a table",
+     "addressLabel": "Address",
+     "serviceLabel": "Service",
+     "contactLabel": "Contact"
+    },
+    "ui": {
+     "reserve": "Reserve",
+     "story": "The story",
+     "elaboration": "Preparation",
+     "ingredients": "Ingredients",
+     "origin": "Origin",
+     "technique": "Technique",
+     "pairing": "Pairing",
+     "chefNote": "Chef's note",
+     "allergens": "Allergens",
+     "close": "Close dish",
+     "language": "Language"
+    },
+    "dishes": {
+     "hummus": {
+      "name": "Hummus",
+      "meta": "DEMO",
+      "short": "Hummus."
+     },
+     "falafel": {
+      "name": "Falafel",
+      "meta": "DEMO",
+      "short": "Falafel."
+     },
+     "shawarma-pollo": {
+      "name": "Chicken shawarma",
+      "meta": "DEMO",
+      "short": "Chicken shawarma."
+     },
+     "kebab-adana": {
+      "name": "Adana kebab",
+      "meta": "DEMO",
+      "short": "Adana kebab."
+     },
+     "lahmacun": {
+      "name": "Lahmacun",
+      "meta": "DEMO",
+      "short": "Lahmacun."
+     },
+     "pide": {
+      "name": "Pide",
+      "meta": "DEMO",
+      "short": "Pide."
+     },
+     "tajin-cordero": {
+      "name": "Lamb tagine",
+      "meta": "DEMO",
+      "short": "Lamb tagine."
+     },
+     "cuscus": {
+      "name": "Vegetable couscous",
+      "meta": "DEMO",
+      "short": "Vegetable couscous."
+     },
+     "mezze": {
+      "name": "Mezze",
+      "meta": "DEMO",
+      "short": "Mezze."
+     },
+     "manti": {
+      "name": "Manti",
+      "meta": "DEMO",
+      "short": "Manti."
+     },
+     "kunefe": {
+      "name": "Künefe",
+      "meta": "DEMO",
+      "short": "Künefe."
+     },
+     "baklava": {
+      "name": "Baklava",
+      "meta": "DEMO",
+      "short": "Baklava."
+     }
+    }
+   }
+  },
+  "dishes": [
+   {
+    "id": "hummus",
+    "name": "Hummus",
+    "meta": "DEMO",
+    "short": "Hummus.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/hummus.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "falafel",
+    "name": "Falafel",
+    "meta": "DEMO",
+    "short": "Falafel.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/falafel.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "shawarma-pollo",
+    "name": "Shawarma de pollo",
+    "meta": "DEMO",
+    "short": "Shawarma de pollo.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/shawarma-pollo.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "kebab-adana",
+    "name": "Kebab adana",
+    "meta": "DEMO",
+    "short": "Kebab adana.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/kebab-adana.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "lahmacun",
+    "name": "Lahmacun",
+    "meta": "DEMO",
+    "short": "Lahmacun.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/lahmacun.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "pide",
+    "name": "Pide",
+    "meta": "DEMO",
+    "short": "Pide.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/pide.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "tajin-cordero",
+    "name": "Tajín de cordero",
+    "meta": "DEMO",
+    "short": "Tajín de cordero.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/tajin-cordero.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "cuscus",
+    "name": "Cuscús de verduras",
+    "meta": "DEMO",
+    "short": "Cuscús de verduras.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/cuscus.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "mezze",
+    "name": "Mezze",
+    "meta": "DEMO",
+    "short": "Mezze.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/mezze.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "manti",
+    "name": "Manti",
+    "meta": "DEMO",
+    "short": "Manti.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/manti.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "kunefe",
+    "name": "Künefe",
+    "meta": "DEMO",
+    "short": "Künefe.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/kunefe.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "baklava",
+    "name": "Baklava",
+    "meta": "DEMO",
+    "short": "Baklava.",
+    "price": "12 €",
+    "image": "assets/biblioteca/arabe-turca/baklava.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   }
+  ],
+  "modules": {
+   "splitCompare": {
+    "enabled": true,
+    "a": "hummus",
+    "b": "falafel"
+   }
+  }
+ }
+}

@@ -1,0 +1,595 @@
+{
+ "id": "demo-pasteleria",
+ "schemaVersion": 6,
+ "config": {
+  "brand": {
+   "name": "Obrador DEMO",
+   "logoText": "OBRADOR DEMO",
+   "accent": "#d9a86b",
+   "ink": "#081113",
+   "paper": "#eee7dc",
+   "fontDisplay": "Italiana",
+   "fontBody": "DM Sans"
+  },
+  "locale": "es",
+  "hero": {
+   "kicker": "DEMO · biblioteca de imágenes",
+   "line1": "Obrador DEMO",
+   "line2": "Recién salido del obrador.",
+   "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+   "cta": "Ver la carta",
+   "stamp": "DEMO · DEMO ·",
+   "scroll": "DESLIZA"
+  },
+  "visit": {
+   "kicker": "DEMO",
+   "title": "Ven a vernos.",
+   "cta": "Reservar mesa",
+   "addressLabel": "Dirección",
+   "address": "DEMO",
+   "serviceLabel": "Servicio",
+   "service": "DEMO",
+   "contactLabel": "Contacto",
+   "contact": "demo@example.com",
+   "bookingUrl": "#"
+  },
+  "footer": {
+   "left": "Obrador DEMO",
+   "center": "Preset DEMO · imágenes Nano Banana 2",
+   "right": "Reusable Restaurant Studio"
+  },
+  "motion": {
+   "orbitalStyle": "elegant",
+   "text": {
+    "hero": "cinematic",
+    "philosophy": "soft",
+    "origin": "mask",
+    "atmosphere": "editorial",
+    "chef": "soft",
+    "visit": "rise"
+   },
+   "media": {
+    "hero": "slowZoom",
+    "origin": "parallax",
+    "atmosphere": "slowZoom",
+    "chef": "still"
+   }
+  },
+  "i18n": {
+   "es": {
+    "hero": {
+     "kicker": "DEMO · biblioteca de imágenes",
+     "line1": "Obrador DEMO",
+     "line2": "Recién salido del obrador.",
+     "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+     "cta": "Ver la carta",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "DESLIZA"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "Recién salido del obrador.",
+     "body1": "Plantilla de demostración: la estructura, los textos y las fotos son de ejemplo.",
+     "body2": "Cambia nombre, carta y precios en el Studio antes de publicar."
+    },
+    "orbital": {
+     "index": "02 / Carta",
+     "kicker": "Arrastra · rueda · desliza · flechas",
+     "title": "La carta",
+     "explore": "Descubrir plato"
+    },
+    "origin": {
+     "index": "03 / Producto",
+     "title": "Producto de ejemplo",
+     "body": "Contenido DEMO.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Sala",
+     "title": "La sala",
+     "caption": "DEMO",
+     "body": "Contenido DEMO.",
+     "cta": "Reserva tu mesa →"
+    },
+    "chef": {
+     "index": "05 / Cocina",
+     "title": "La cocina",
+     "quote": "«Texto de ejemplo.»",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Ven a vernos.",
+     "cta": "Reservar mesa",
+     "addressLabel": "Dirección",
+     "serviceLabel": "Servicio",
+     "contactLabel": "Contacto"
+    },
+    "ui": {
+     "reserve": "Reservar",
+     "story": "La historia",
+     "elaboration": "Elaboración",
+     "ingredients": "Ingredientes",
+     "origin": "Origen",
+     "technique": "Técnica",
+     "pairing": "Maridaje",
+     "chefNote": "Nota del chef",
+     "allergens": "Alérgenos",
+     "close": "Cerrar ficha",
+     "language": "Idioma"
+    },
+    "dishes": {
+     "tarta-sacher": {
+      "name": "Tarta Sacher",
+      "meta": "DEMO",
+      "short": "Tarta Sacher."
+     },
+     "tarta-fresas": {
+      "name": "Tarta de fresas",
+      "meta": "DEMO",
+      "short": "Tarta de fresas."
+     },
+     "tarta-queso-vasca": {
+      "name": "Tarta de queso vasca",
+      "meta": "DEMO",
+      "short": "Tarta de queso vasca."
+     },
+     "tarta-zanahoria": {
+      "name": "Tarta de zanahoria",
+      "meta": "DEMO",
+      "short": "Tarta de zanahoria."
+     },
+     "tarta-queso": {
+      "name": "Tarta de queso",
+      "meta": "DEMO",
+      "short": "Tarta de queso."
+     },
+     "coulant": {
+      "name": "Coulant",
+      "meta": "DEMO",
+      "short": "Coulant."
+     },
+     "torrija": {
+      "name": "Torrija",
+      "meta": "DEMO",
+      "short": "Torrija."
+     },
+     "crema-catalana": {
+      "name": "Crema catalana",
+      "meta": "DEMO",
+      "short": "Crema catalana."
+     },
+     "flan": {
+      "name": "Flan de huevo",
+      "meta": "DEMO",
+      "short": "Flan de huevo."
+     },
+     "tiramisu": {
+      "name": "Tiramisú",
+      "meta": "DEMO",
+      "short": "Tiramisú."
+     },
+     "milhojas": {
+      "name": "Milhojas",
+      "meta": "DEMO",
+      "short": "Milhojas."
+     },
+     "pavlova": {
+      "name": "Pavlova",
+      "meta": "DEMO",
+      "short": "Pavlova."
+     }
+    }
+   },
+   "en": {
+    "hero": {
+     "kicker": "DEMO · image library",
+     "line1": "Bakery DEMO",
+     "line2": "Fresh from the bakery.",
+     "body": "DEMO photos generated to show the engines. Replace them with the restaurant's own from the Studio.",
+     "cta": "See the menu",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "SCROLL"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "Fresh from the bakery.",
+     "body1": "Demonstration template: structure, copy and photos are examples.",
+     "body2": "Change name, menu and prices in the Studio before publishing."
+    },
+    "orbital": {
+     "index": "02 / Menu",
+     "kicker": "Drag · wheel · swipe · arrows",
+     "title": "The menu",
+     "explore": "Discover dish"
+    },
+    "origin": {
+     "index": "03 / Produce",
+     "title": "Example produce",
+     "body": "DEMO content.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Room",
+     "title": "The room",
+     "caption": "DEMO",
+     "body": "DEMO content.",
+     "cta": "Book a table →"
+    },
+    "chef": {
+     "index": "05 / Kitchen",
+     "title": "The kitchen",
+     "quote": "“Example text.”",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Come and see us.",
+     "cta": "Book a table",
+     "addressLabel": "Address",
+     "serviceLabel": "Service",
+     "contactLabel": "Contact"
+    },
+    "ui": {
+     "reserve": "Reserve",
+     "story": "The story",
+     "elaboration": "Preparation",
+     "ingredients": "Ingredients",
+     "origin": "Origin",
+     "technique": "Technique",
+     "pairing": "Pairing",
+     "chefNote": "Chef's note",
+     "allergens": "Allergens",
+     "close": "Close dish",
+     "language": "Language"
+    },
+    "dishes": {
+     "tarta-sacher": {
+      "name": "Sacher torte",
+      "meta": "DEMO",
+      "short": "Sacher torte."
+     },
+     "tarta-fresas": {
+      "name": "Strawberry cake",
+      "meta": "DEMO",
+      "short": "Strawberry cake."
+     },
+     "tarta-queso-vasca": {
+      "name": "Basque cheesecake",
+      "meta": "DEMO",
+      "short": "Basque cheesecake."
+     },
+     "tarta-zanahoria": {
+      "name": "Carrot cake",
+      "meta": "DEMO",
+      "short": "Carrot cake."
+     },
+     "tarta-queso": {
+      "name": "Cheesecake",
+      "meta": "DEMO",
+      "short": "Cheesecake."
+     },
+     "coulant": {
+      "name": "Lava cake",
+      "meta": "DEMO",
+      "short": "Lava cake."
+     },
+     "torrija": {
+      "name": "Torrija",
+      "meta": "DEMO",
+      "short": "Torrija."
+     },
+     "crema-catalana": {
+      "name": "Crema catalana",
+      "meta": "DEMO",
+      "short": "Crema catalana."
+     },
+     "flan": {
+      "name": "Egg flan",
+      "meta": "DEMO",
+      "short": "Egg flan."
+     },
+     "tiramisu": {
+      "name": "Tiramisu",
+      "meta": "DEMO",
+      "short": "Tiramisu."
+     },
+     "milhojas": {
+      "name": "Mille-feuille",
+      "meta": "DEMO",
+      "short": "Mille-feuille."
+     },
+     "pavlova": {
+      "name": "Pavlova",
+      "meta": "DEMO",
+      "short": "Pavlova."
+     }
+    }
+   }
+  },
+  "dishes": [
+   {
+    "id": "tarta-sacher",
+    "name": "Tarta Sacher",
+    "meta": "DEMO",
+    "short": "Tarta Sacher.",
+    "price": "6 €",
+    "image": "assets/biblioteca/pasteleria/tarta-sacher.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "tarta-fresas",
+    "name": "Tarta de fresas",
+    "meta": "DEMO",
+    "short": "Tarta de fresas.",
+    "price": "6 €",
+    "image": "assets/biblioteca/pasteleria/tarta-fresas.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "tarta-queso-vasca",
+    "name": "Tarta de queso vasca",
+    "meta": "DEMO",
+    "short": "Tarta de queso vasca.",
+    "price": "6 €",
+    "image": "assets/biblioteca/pasteleria/tarta-queso-vasca.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "tarta-zanahoria",
+    "name": "Tarta de zanahoria",
+    "meta": "DEMO",
+    "short": "Tarta de zanahoria.",
+    "price": "6 €",
+    "image": "assets/biblioteca/pasteleria/tarta-zanahoria.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "tarta-queso",
+    "name": "Tarta de queso",
+    "meta": "DEMO",
+    "short": "Tarta de queso.",
+    "price": "6 €",
+    "image": "assets/biblioteca/postres/tarta-queso.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "coulant",
+    "name": "Coulant",
+    "meta": "DEMO",
+    "short": "Coulant.",
+    "price": "6 €",
+    "image": "assets/biblioteca/postres/coulant.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "torrija",
+    "name": "Torrija",
+    "meta": "DEMO",
+    "short": "Torrija.",
+    "price": "6 €",
+    "image": "assets/biblioteca/postres/torrija.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "crema-catalana",
+    "name": "Crema catalana",
+    "meta": "DEMO",
+    "short": "Crema catalana.",
+    "price": "6 €",
+    "image": "assets/biblioteca/postres/crema-catalana.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "flan",
+    "name": "Flan de huevo",
+    "meta": "DEMO",
+    "short": "Flan de huevo.",
+    "price": "6 €",
+    "image": "assets/biblioteca/postres/flan.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "tiramisu",
+    "name": "Tiramisú",
+    "meta": "DEMO",
+    "short": "Tiramisú.",
+    "price": "6 €",
+    "image": "assets/biblioteca/postres/tiramisu.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "milhojas",
+    "name": "Milhojas",
+    "meta": "DEMO",
+    "short": "Milhojas.",
+    "price": "6 €",
+    "image": "assets/biblioteca/postres/milhojas.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "pavlova",
+    "name": "Pavlova",
+    "meta": "DEMO",
+    "short": "Pavlova.",
+    "price": "6 €",
+    "image": "assets/biblioteca/postres/pavlova.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   }
+  ],
+  "modules": {
+   "composer": {
+    "enabled": true,
+    "mode": "box",
+    "eyebrow": "Pastelería · DEMO",
+    "title": "Arma tu caja",
+    "box": {
+     "size": 6,
+     "columns": 3,
+     "items": [
+      {
+       "id": "trufa-cacao",
+       "label": "Trufa de cacao",
+       "price": "2,40 €",
+       "image": {
+        "src": "assets/biblioteca/pasteleria-piezas/trufa-cacao.webp"
+       }
+      },
+      {
+       "id": "praline-avellana",
+       "label": "Praliné de avellana",
+       "price": "2,40 €",
+       "image": {
+        "src": "assets/biblioteca/pasteleria-piezas/praline-avellana.webp"
+       }
+      },
+      {
+       "id": "macaron-frambuesa",
+       "label": "Macaron de frambuesa",
+       "price": "2,40 €",
+       "image": {
+        "src": "assets/biblioteca/pasteleria-piezas/macaron-frambuesa.webp"
+       }
+      },
+      {
+       "id": "macaron-pistacho",
+       "label": "Macaron de pistacho",
+       "price": "2,40 €",
+       "image": {
+        "src": "assets/biblioteca/pasteleria-piezas/macaron-pistacho.webp"
+       }
+      },
+      {
+       "id": "tartaleta-limon",
+       "label": "Tartaleta de limón",
+       "price": "2,40 €",
+       "image": {
+        "src": "assets/biblioteca/pasteleria-piezas/tartaleta-limon.webp"
+       }
+      },
+      {
+       "id": "tartaleta-frutos-rojos",
+       "label": "Tartaleta de frutos rojos",
+       "price": "2,40 €",
+       "image": {
+        "src": "assets/biblioteca/pasteleria-piezas/tartaleta-frutos-rojos.webp"
+       }
+      },
+      {
+       "id": "bombon-cafe",
+       "label": "Bombón de café",
+       "price": "2,40 €",
+       "image": {
+        "src": "assets/biblioteca/pasteleria-piezas/bombon-cafe.webp"
+       }
+      },
+      {
+       "id": "bombon-maracuya",
+       "label": "Bombón de maracuyá",
+       "price": "2,40 €",
+       "image": {
+        "src": "assets/biblioteca/pasteleria-piezas/bombon-maracuya.webp"
+       }
+      }
+     ]
+    }
+   },
+   "turntable": {
+    "enabled": true,
+    "eyebrow": "Tartas y postres · DEMO",
+    "title": "Una vuelta por la vitrina",
+    "fromMenu": 8,
+    "table": {
+     "tilt": 0.36,
+     "depth": 0.38,
+     "blur": 1.6,
+     "auto": 0,
+     "rim": "#c9a26b",
+     "surface": "#1c1714",
+     "crop": "none"
+    },
+    "items": []
+   }
+  }
+ }
+}
