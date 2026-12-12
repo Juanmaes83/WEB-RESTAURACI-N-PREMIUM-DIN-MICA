@@ -192,6 +192,8 @@
     boxBox.append(el('h4','','La caja'),
       field('Huecos de la caja',{type:'number',value:B.size,path:`${P}.box.size`,attrs:{min:'2',max:'12',step:'1'},parse:intp(2,12)}),
       field('Columnas',{type:'number',value:B.columns,path:`${P}.box.columns`,attrs:{min:'2',max:'6',step:'1'},parse:intp(2,6)}),
+      field('Forma de los huecos',{value:String(B.cellRatio??1),path:`${P}.box.cellRatio`,parse:Number,
+        options:[['1','Cuadrados (bombones, pasteles)'],['1.33','Apaisados 4:3'],['2','Alargados 2:1 (tabletas)'],['0.75','Verticales 3:4 (botellas, vasos)']]}),
       field('Hay que llenarla para pedir',{type:'checkbox',value:B.requireFull,path:`${P}.box.requireFull`}),
       field('Recuento ({n} = dentro, {max} = huecos)',{value:L.count,path:`${P}.labels.count`}),
       field('Aviso mientras falta ({n} = huecos libres)',{value:L.pending,path:`${P}.labels.pending`}),

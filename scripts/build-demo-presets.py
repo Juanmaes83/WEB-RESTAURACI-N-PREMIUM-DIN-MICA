@@ -113,6 +113,7 @@ add(preset('demo-pasteleria', 'Obrador DEMO', 'Bakery DEMO', 'Recién salido del
 
 ch = copy.deepcopy(probe('box-choc')['sets']['modules.composer'])
 ch.update(lead='Elige cuatro tabletas para tu caja. Toca una para ver su ficha.')
+ch['box']['cellRatio'] = 2  # huecos alargados: las tabletas son apaisadas
 add(preset('demo-chocolateria', 'Chocolatería DEMO', 'Chocolate shop DEMO', 'Tu caja de tabletas.', 'Your box of bars.', '#8a5a3c',
            [i for i in fam('chocolateria') if i.endswith('-entera')], '6 €', {"composer": ch}))
 

@@ -81,6 +81,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     bt.title==='Arma tu caja'&&/llenar la caja/.test(bt.lead)&&bt.labels.total==='Tu caja'&&bt.labels.add==='Añadir la caja al pedido'
     &&bm.title==='Arma tu menú'&&/entrante/.test(bm.lead)&&bm.labels.total==='Tu menú'
     &&bo.title==='Tu surtido'&&bo.lead==='Seis bombones.'&&be.lead==='',`${bt.title} · ${bt.lead}`);
+  const cr=v=>M.normalize({enabled:true,mode:'box',box:{cellRatio:v}},menu).box.cellRatio;
+  check('modelo · forma de los huecos: número, «4/3», «2:1»; fuera de rango se acota; lo que no se entiende, cuadrado',
+    cr(2)===2&&cr('4/3')===1.33&&cr('2:1')===2&&cr('0,75')===.75&&cr(9)===3&&cr(.1)===.5&&cr('ancho')===1&&cr(undefined)===1,
+    [2,'4/3','2:1','0,75',9,.1,'ancho'].map(cr).join());
   const r=M.normalize({enabled:true,mode:'nada',stage:{crop:'cuadrado',rim:'rojo'},box:{size:1}},menu);
   check('modelo · rangos sanos: modo, recorte y colores válidos, caja de 2 a 12',r.mode==='menu'&&r.stage.crop==='none'&&r.stage.rim==='#c9a55c'&&r.box.size===2);
 }

@@ -405,7 +405,8 @@
         "src": "assets/biblioteca/chocolateria/chocolate-sal-entera.webp"
        }
       }
-     ]
+     ],
+     "cellRatio": 2
     },
     "lead": "Elige cuatro tabletas para tu caja. Toca una para ver su ficha."
    }
