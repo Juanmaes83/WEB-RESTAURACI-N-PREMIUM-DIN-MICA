@@ -1,0 +1,50 @@
+name: Class 44 Profundidad de la home
+
+on:
+  pull_request:
+    paths:
+      - 'class44-home-depth.js'
+      - 'styles-v44.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'class5-studio-motion.js'
+      - 'class5-motion-director.js'
+      - 'app-v4.js'
+      - 'assets/home-depth/**'
+      - 'tests/class43-*.mjs'
+      - 'tests/class44-*.mjs'
+      - '.github/workflows/class44-home-depth.yml'
+  push:
+    branches:
+      - feature/home-profundidad
+
+jobs:
+  class44:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis y JSON
+        run: |
+          for f in class44-home-depth.js class4-runtime-guard.js class4-config.js class5-studio-motion.js tests/class44-home-depth-e2e.mjs; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('assets/home-depth/PROVENANCE.json','utf8'))"
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Profundidad · con red
+        run: node tests/class44-home-depth-e2e.mjs
+      - name: Profundidad · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class44-home-depth-e2e.mjs
+      - name: Regresión · Motion Studio, Preview real del Studio y carga progresiva
+        run: |
+          node tests/class5-complete-e2e.mjs
+          node tests/studio-real-preview-e2e.mjs
+          node tests/hardening-c-performance.mjs
+      - name: Regresión · la Visita inmersiva sigue sin descargar fotos con la visita apagada
+        run: node tests/class43-immersive-visit-e2e.mjs
