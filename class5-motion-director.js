@@ -27,12 +27,61 @@
   function qsa(selectors){return selectors.flatMap(sel=>$$(sel)).filter((el,i,a)=>a.indexOf(el)===i)}
   function clearTargets(key){const def=sectionMap[key];if(!def)return;const els=qsa(def.text);if(def.media)els.push(...$$(def.media));if(window.gsap)gsap.killTweensOf(els)}
 
+  /* Variante 5.5 · «Palabra a palabra»: el titular de la sección se parte en palabras y cada una sube
+     desde debajo de su línea, una detrás de otra (referencia: prompt OBLT). El texto completo queda en
+     aria-label y el resto de la sección entra con un Soft Rise corto. Con otro estilo, o con movimiento
+     reducido, el titular vuelve a ser texto normal. */
+  const WORD_TITLES={philosophy:'#philosophy-title',origin:'#origin-title',atmosphere:'#atmosphere-title',chef:'#chef-title',visit:'#visit-title'};
+  function wordStyles(){if(document.getElementById('motion-words-styles'))return;const s=document.createElement('style');s.id='motion-words-styles';s.textContent='.word-rise{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.14em .03em;margin:-.14em -.03em}.word-rise-inner{display:inline-block;will-change:transform}';document.head.appendChild(s)}
+  function splitWords(el){
+    const text=el.textContent;
+    if(el.dataset.wordsSplit===text&&el.querySelector('.word-rise-inner'))return [...el.querySelectorAll('.word-rise-inner')];
+    wordStyles();el.dataset.wordsSplit=text;el.setAttribute('aria-label',text);el.textContent='';
+    text.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){el.appendChild(document.createTextNode(part));return}const w=document.createElement('span');w.className='word-rise';w.setAttribute('aria-hidden','true');const i=document.createElement('span');i.className='word-rise-inner';i.textContent=part;w.appendChild(i);el.appendChild(w)});
+    return [...el.querySelectorAll('.word-rise-inner')];
+  }
+  function unsplitWords(el){if(!el||el.dataset.wordsSplit===undefined)return;const text=el.querySelector('.word-rise-inner')?el.dataset.wordsSplit:el.textContent;delete el.dataset.wordsSplit;el.removeAttribute('aria-label');el.textContent=text}
+  function animateWords(key,els,short,dur,stagger){
+    const title=$(WORD_TITLES[key]);if(!title)return false;
+    const words=splitWords(title),rest=els.filter(e=>e!==title);
+    gsap.killTweensOf(words);gsap.set(title,{opacity:1,x:0,y:0,scale:1,clipPath:'none'});
+    gsap.fromTo(words,{yPercent:118,rotate:short?0:3,opacity:0},{yPercent:0,rotate:0,opacity:1,duration:short?.66:1,stagger:short?.05:.085,ease:'power4.out',overwrite:true});
+    if(rest.length)gsap.fromTo(rest,{opacity:0,y:short?14:26},{opacity:1,x:0,y:0,duration:dur,stagger,delay:short?.12:.22,ease:'power3.out',overwrite:true});
+    return true;
+  }
+
+  /* Variante 5.9 · «Rayos de luz»: detrás del titular se abre un abanico de rayos dorados, como una pieza
+     que se abre y deja salir la luz (referencia: vídeo VINTERLYS); el titular aparece desde un leve
+     desenfoque y los rayos se apagan girando. Los rayos son un <span> vacío y decorativo dentro del
+     titular: el texto no cambia. Con otro estilo, o con movimiento reducido, se quitan. */
+  function raysStyles(){if(document.getElementById('motion-rays-styles'))return;const s=document.createElement('style');s.id='motion-rays-styles';s.textContent='.has-rays{position:relative;isolation:isolate}.rays-burst{position:absolute;left:50%;top:50%;width:max(160%,520px);aspect-ratio:1;translate:-50% -50%;z-index:-1;pointer-events:none;opacity:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,206,120,0) 0deg 7deg,rgba(255,206,120,.5) 8deg 10deg,rgba(255,206,120,0) 11deg 19deg);-webkit-mask:radial-gradient(closest-side,#000 18%,transparent 74%);mask:radial-gradient(closest-side,#000 18%,transparent 74%);mix-blend-mode:screen}.rays-burst::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,170,.75),transparent)}';document.head.appendChild(s)}
+  function removeRays(el){if(!el)return;el.querySelector(':scope > .rays-burst')?.remove();el.classList.remove('has-rays')}
+  function animateRays(key,els,short,dur,stagger){
+    const title=$(WORD_TITLES[key]);if(!title)return false;
+    raysStyles();title.classList.add('has-rays');
+    let burst=title.querySelector(':scope > .rays-burst');
+    if(!burst){burst=document.createElement('span');burst.className='rays-burst';burst.setAttribute('aria-hidden','true');title.prepend(burst)}
+    const rest=els.filter(e=>e!==title);
+    gsap.killTweensOf([burst,title]);
+    gsap.timeline()
+      .fromTo(burst,{opacity:0,scale:.18,rotate:-24},{opacity:1,scale:1.08,rotate:0,duration:short?.5:.7,ease:'power3.out'},0)
+      .fromTo(title,{opacity:0,scale:.9,filter:'blur(10px) brightness(1.7)'},{opacity:1,scale:1,filter:'blur(0px) brightness(1)',duration:short?.7:1,ease:'power3.out',clearProps:'filter'},.08)
+      .to(burst,{opacity:0,rotate:28,scale:1.22,duration:short?1.1:1.6,ease:'power2.inOut'},short?.5:.7);
+    if(rest.length)gsap.fromTo(rest,{opacity:0,y:short?14:26},{opacity:1,x:0,y:0,duration:dur,stagger,delay:short?.3:.45,ease:'power3.out',overwrite:true});
+    return true;
+  }
+
   function animateText(key){
     if(!window.gsap)return;
     const def=sectionMap[key],els=qsa(def?.text||[]);if(!els.length)return;
     gsap.killTweensOf(els);
+    const titleEl=WORD_TITLES[key]&&$(WORD_TITLES[key]);
+    if(titleEl&&(reduced.matches||textPreset(key)!=='words'))unsplitWords(titleEl);
+    if(titleEl&&(reduced.matches||textPreset(key)!=='rays'))removeRays(titleEl);
     if(reduced.matches){gsap.set(els,{clearProps:'all',opacity:1});return}
     const preset=textPreset(key),short=mobile(),dur=short ? .58 : .88,stagger=short ? .035 : .065;
+    if(preset==='words'&&animateWords(key,els,short,dur,stagger))return;
+    if(preset==='rays'&&animateRays(key,els,short,dur,stagger))return;
     let from={opacity:0,y:short?18:34};
     if(preset==='reduced')from={opacity:0};
     else if(preset==='mask')from={opacity:0,y:short?16:28,clipPath:'inset(0 0 100% 0)'};
