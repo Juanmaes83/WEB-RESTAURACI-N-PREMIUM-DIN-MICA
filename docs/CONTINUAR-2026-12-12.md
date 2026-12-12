@@ -11,6 +11,7 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 
 ### Lo que falta para terminar (en orden)
 1. ~~Presets DEMO por bloque~~ **HECHO (#115)**: 16 presets en `presets/demo/` generados por `scripts/build-demo-presets.py` (sólo motores validados), `assets/biblioteca/catalogo.json` (178 imágenes con sha256) y `PROVENANCE.md` por familia; prueba `tests/presets-demo-e2e.mjs` 123/123 en los dos modos y workflow `presets-demo.yml` (falla si los presets no están al día). Si cambia la biblioteca: `python -I scripts/build-demo-presets.py` y commit.
+1b. **HECHO (#117)**: textos propios del modo caja de Class 35 («Arma tu caja», entradilla, «Tu caja», «Añadir la caja al pedido») cuando la config trae los del menú por defecto; lo escrito a mano se respeta. Ya no es una decisión pendiente.
 2. **Decisiones del usuario antes de implementar:** variante 5.6; coste de vídeo de 5.2 y 5.4 (no generar sin «sí»); titular propio del modo caja; Fases C–H (`docs/FASES-C-H-QUE-HACE-FALTA.md`: Supabase, login del Studio, almacenamiento, dominio, Search Console/Bing, contenidos de MAREA); selector de medios en el Studio.
 3. Caja con celdas con proporción (chocolatería) y motor para la heladería en cubetas: propuestas a validar con el usuario.
 
