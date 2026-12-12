@@ -31,11 +31,11 @@ jobs:
         run: |
           for f in class44-home-depth.js class4-runtime-guard.js class4-config.js class5-studio-motion.js tests/class44-home-depth-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('assets/home-depth/PROVENANCE.json','utf8'))"
-      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+      - name: Instalar Playwright (Chromium y WebKit) y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save playwright@1.55.0 gsap@3.13.0
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit   # hardening-c también mide en WebKit
       # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
       - name: Profundidad · con red
         run: node tests/class44-home-depth-e2e.mjs
