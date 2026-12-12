@@ -25,3 +25,16 @@ Recorte local (rembg BiRefNet / isnet + OpenCV); scripts en `_procedencia/`. Cr�
    Regla aprendida: en recortes sobre fondo gris claro pedir vajilla oscura o de color (la blanca se pierde a 35°).
 3. Presets DEMO por bloque y `catalogo.json`; PROVENANCE por familia a partir de `trabajos.json`.
 4. Abrir PR de `feature/biblioteca-imagenes` (CI, fusionar en verde).
+
+## Lote 2 (12/12, tarde) · rama `feature/biblioteca-lote2`
+18 imágenes Nano Banana 2 (27 créditos; saldo 608,75). Validadas con sondas guardadas en `tests/probes-biblioteca/` (1440 y 390, 0 errores):
+
+| Bloque | Motor | Veredicto |
+|---|---|---|
+| mexicano (5, talavera cenital) | Pantalla partida 46 | ✔ el plato de color luce mucho |
+| brunch (6, cenital) | Pantalla partida 46 | ✔ (vajilla clara: bien en cenital con Hough+GrabCut) |
+| hamburguesería (5, perfil; tabla eliminada en el recorte) | Mesa giratoria 34 `crop:none` | ✔ |
+| heladería · 2 cucuruchos que faltaban | Mesa giratoria 34 | ✔ (heladería completa 10/10) |
+
+Scripts y sondas ya no llevan rutas de la sesión en la nube: `process.py` usa `BIB_WORK`/`BIB_OUT`; las sondas importan `playwright` y `../static-server.mjs` (ejecutar desde `tests/probes-biblioteca/`). Hamburguesería añadida a `NOPLATE`.
+Quedan 96 del manifiesto: asiático 4, pastelería 4, tapas 16, ensaladas 6, pescados 6, carnes 6, internacional 10, árabe-turca 12, postres 8, bebidas 24.

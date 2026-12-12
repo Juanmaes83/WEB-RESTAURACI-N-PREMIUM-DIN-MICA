@@ -820,5 +820,257 @@
    359,
    900
   ]
+ },
+ "flat-white": {
+  "job": "7e23a42a-3bb4-4e42-8439-4cfdbf61e093",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124708_7e23a42a-3bb4-4e42-8439-4cfdbf61e093.png",
+  "file": "assets/biblioteca/brunch/flat-white.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 56704,
+  "sha256": "ef4ad1417a2799160094778c9d1b3cfd8f9adafafb98bc984f85057aad877b36",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "croissant": {
+  "job": "77f86e0f-c73b-44b1-b42c-66497e2d94c1",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124707_77f86e0f-c73b-44b1-b42c-66497e2d94c1.png",
+  "file": "assets/biblioteca/brunch/croissant.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 69330,
+  "sha256": "87200b664aa1666b292f19cb4d54d8c6a7639b7098cec6df4bf818aa92fcc830",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "huevos-benedict": {
+  "job": "0f2c29e9-a29d-4348-a190-a56f3d42cf91",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124706_0f2c29e9-a29d-4348-a190-a56f3d42cf91.png",
+  "file": "assets/biblioteca/brunch/huevos-benedict.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 73254,
+  "sha256": "22069d13443c03f903d0f7f020de4d29bb3c812390ebed3704127eac440f65a7",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tostada-aguacate": {
+  "job": "f67b20f3-abd4-42ba-98e1-70ed697b8765",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124707_f67b20f3-abd4-42ba-98e1-70ed697b8765.png",
+  "file": "assets/biblioteca/brunch/tostada-aguacate.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 92166,
+  "sha256": "7bb0d4fbde90df555d61247ea4445c767f511e3f60af2c9601fb2222c6044fdc",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tortitas": {
+  "job": "82130a5b-8072-44bc-bf47-56c2f387f5f2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124706_82130a5b-8072-44bc-bf47-56c2f387f5f2.png",
+  "file": "assets/biblioteca/brunch/tortitas.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 117700,
+  "sha256": "9fdf0b6742d3fb35a4c042a078d87e15b79784c6cdffc12d69e4182fd45d8265",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "cucurucho-mango": {
+  "job": "9ec16d7f-6492-406b-ba8d-2147c15e79a2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124706_9ec16d7f-6492-406b-ba8d-2147c15e79a2.png",
+  "file": "assets/biblioteca/heladeria/cucurucho-mango.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 50858,
+  "sha256": "89b187d9eac232a4ff7501da2694e72c314c72992b24f47a3415bedbc9145b4c",
+  "size": [
+   346,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "pollo-crispy": {
+  "job": "6960a934-b914-4f9d-aeef-e6a3a3aa3e5b",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124726_6960a934-b914-4f9d-aeef-e6a3a3aa3e5b.png",
+  "file": "assets/biblioteca/hamburgueseria/pollo-crispy.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 132882,
+  "sha256": "af5f17ca3bdb12bdf69f1ca6be250a5f091b6d49fff469a7cd09330e95296a6d",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "vegetal": {
+  "job": "69c7226c-028c-464c-91e6-7591a849456b",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124729_69c7226c-028c-464c-91e6-7591a849456b.png",
+  "file": "assets/biblioteca/hamburgueseria/vegetal.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 131546,
+  "sha256": "da1771fb619f8b3c0e7df58b4cfc6c71958db27b1f6bbbc1e21d64cd050381b0",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tacos-cochinita": {
+  "job": "e15ea382-f557-49e5-be99-88b6860993af",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124732_e15ea382-f557-49e5-be99-88b6860993af.png",
+  "file": "assets/biblioteca/mexicano/tacos-cochinita.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 181770,
+  "sha256": "ffce2c14444162f01cca962d91e10227da97546d0cd7d37565206a8f3771f317",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "cucurucho-fresa-pistacho": {
+  "job": "79fa388a-acd6-4580-affa-b8ad12b3e776",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124705_79fa388a-acd6-4580-affa-b8ad12b3e776.png",
+  "file": "assets/biblioteca/heladeria/cucurucho-fresa-pistacho.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 58934,
+  "sha256": "24180f1d79b82c6915610c655a4027028af7f431b187d16ea907ae2fe15cebce",
+  "size": [
+   346,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "doble-cheese": {
+  "job": "129c7ac3-98c1-4d11-a4eb-4525b830b7bd",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124723_129c7ac3-98c1-4d11-a4eb-4525b830b7bd.png",
+  "file": "assets/biblioteca/hamburgueseria/doble-cheese.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 128568,
+  "sha256": "65e17666d36809e27c187c21f6218839b27f7f3090357905aef36d2058c3c42d",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "tacos-pescado": {
+  "job": "ba601b3c-5a67-456c-809d-794925220bbf",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124739_ba601b3c-5a67-456c-809d-794925220bbf.png",
+  "file": "assets/biblioteca/mexicano/tacos-pescado.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 178580,
+  "sha256": "d9283def2ad4f99c5a28a8cf747de17d673618070edfb7316b4a28c92f7193a9",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "bbq-bacon": {
+  "job": "e4b6468f-f2b5-4f33-a1ba-3ea00546d7a4",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124732_e4b6468f-f2b5-4f33-a1ba-3ea00546d7a4.png",
+  "file": "assets/biblioteca/hamburgueseria/bbq-bacon.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 151302,
+  "sha256": "c61a38107dd35d417376964349b98fb530ae43d65deea3a97d8c952d62a21faa",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "quesadilla": {
+  "job": "055e2263-8b43-4367-a830-9fe2dcb4b1d2",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124745_055e2263-8b43-4367-a830-9fe2dcb4b1d2.png",
+  "file": "assets/biblioteca/mexicano/quesadilla.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 177298,
+  "sha256": "ee0bd3d795ebd967b15aa4103dcf652a8f15eb3cf7b1f401f2599255d4402c61",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "clasica": {
+  "job": "33d47c32-bf42-4624-a3c8-0d705fb0d314",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124721_33d47c32-bf42-4624-a3c8-0d705fb0d314.png",
+  "file": "assets/biblioteca/hamburgueseria/clasica.webp",
+  "post": "recorte local de fondo (rembg · birefnet-general-lite), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 124374,
+  "sha256": "863e59b837ab369ee3657cac149408756140bbd9080b39e82a4c892d77095010",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "guacamole": {
+  "job": "1ca44e5e-671b-4d99-b5e4-d976da089131",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124742_1ca44e5e-671b-4d99-b5e4-d976da089131.png",
+  "file": "assets/biblioteca/mexicano/guacamole.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 189546,
+  "sha256": "2648682bc45adeed3c063227aa9a830dfee15c96e9cac41ce107ec2e63d43303",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "zumo-naranja": {
+  "job": "ba9ec794-5f85-42a8-87af-52f719856166",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124706_ba9ec794-5f85-42a8-87af-52f719856166.png",
+  "file": "assets/biblioteca/brunch/zumo-naranja.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 103150,
+  "sha256": "ae5858fbcb3616f3cd768eebdf29162416386eabc466aedffd3378634c3ca913",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
+ },
+ "nachos": {
+  "job": "8938d53c-8d0a-4449-b043-5650f2947f0a",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_124745_8938d53c-8d0a-4449-b043-5650f2947f0a.png",
+  "file": "assets/biblioteca/mexicano/nachos.webp",
+  "post": "recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia",
+  "bytes": 169212,
+  "sha256": "781264e62476c9f856b479ca9d9f7889b72da389a328d960e8541f5ea41ed750",
+  "size": [
+   900,
+   900
+  ],
+  "model": "nano_banana_flash (Nano Banana 2)",
+  "demo": true
  }
 }

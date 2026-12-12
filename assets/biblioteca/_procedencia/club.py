@@ -1,7 +1,8 @@
 import numpy as np,cv2,os
 from PIL import Image
 from rembg import new_session,remove
-B='/tmp/claude-0/s/783702363390/scratchpad/bib';D='/tmp/claude-0/s/783702363390/scratchpad/wt-bib/assets/anatomy/source/club-sandwich'
+import os as _o
+B=_o.environ.get('BIB_WORK','bib-work')  # carpeta de trabajo (raw/, manifest.json, jobs.json);D='assets/anatomy/source/club-sandwich'
 os.makedirs(D+'/layers',exist_ok=True);s=new_session('birefnet-general-lite')
 for l in open(B+'/club.txt'):
     n=l.split()[0];im=Image.open(f'{B}/raw/club/{n}.png').convert('RGB').resize((1536,1024),Image.LANCZOS)

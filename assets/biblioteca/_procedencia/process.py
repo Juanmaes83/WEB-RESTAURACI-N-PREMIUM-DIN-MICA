@@ -1,14 +1,15 @@
 # uso: python -I process.py JOBSFILE  (JOBSFILE: líneas "id job_id url")
 import sys,json,os,hashlib,urllib.request
 from PIL import Image
-B='/tmp/claude-0/s/783702363390/scratchpad/bib'
-OUT='/tmp/claude-0/s/783702363390/scratchpad/wt-bib/assets/biblioteca'
-man={i['id']:i for i in json.load(open(B+'/manifest.json'))}
-jobs=json.load(open(B+'/jobs.json')) if os.path.exists(B+'/jobs.json') else {}
+import os as _o
+B=_o.environ.get('BIB_WORK','bib-work')  # carpeta de trabajo (raw/, manifest.json, jobs.json)
+OUT=_o.environ.get('BIB_OUT','assets/biblioteca')
+man={i['id']:i for i in json.load(open(B+'/manifest.json',encoding='utf-8'))}
+jobs=json.load(open(B+'/jobs.json',encoding='utf-8')) if os.path.exists(B+'/jobs.json') else {}
 sess=None
 SESS={}
 ISNET_FAM={'asiatico-compartir':'isnet-general-use'}
-NOPLATE={'asiatico-compartir','pasteleria-piezas','chocolateria','bodega','bebidas','anatomia-club','heladeria'}
+NOPLATE={'hamburgueseria','asiatico-compartir','pasteleria-piezas','chocolateria','bodega','bebidas','anatomia-club','heladeria'}
 OVR=json.load(open(B+'/overrides.json')) if os.path.exists(B+'/overrides.json') else {}
 FOODONLY=set(open(B+'/foodonly.txt').read().split()) if os.path.exists(B+'/foodonly.txt') else set()
 for line in open(sys.argv[1]):
@@ -43,7 +44,7 @@ for line in open(sys.argv[1]):
             save(pm,dst); post='recorte local: plato detectado (círculo de Hough + GrabCut con OpenCV) unido a la máscara de comida de rembg · BiRefNet general lite; ajuste al contenido, lienzo cuadrado con margen del 2 %, 900×900, WebP calidad 84 con transparencia'
             if iid in FOODONLY:
                 fd=dst.replace('.webp','-sin-plato.webp'); save(food,fd)
-                jobs[iid]['sinPlato']={'file':fd.split('wt-bib/')[1],'post':'sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84','sha256':hashlib.sha256(open(fd,'rb').read()).hexdigest(),'bytes':os.path.getsize(fd)}
+                jobs[iid]['sinPlato']={'file':fd.replace('\\','/').split('assets/biblioteca/')[-1].join(['assets/biblioteca/','']),'post':'sólo la comida (máscara rembg · BiRefNet general lite, sin plato), 900×900, WebP calidad 84','sha256':hashlib.sha256(open(fd,'rb').read()).hexdigest(),'bytes':os.path.getsize(fd)}
         else:
             save(food,dst); post=f'recorte local de fondo (rembg · {mname}), ajuste al contenido, margen del 2 %, 900 px en el lado mayor, WebP calidad 84 con transparencia'
     else:
@@ -51,6 +52,6 @@ for line in open(sys.argv[1]):
         im.save(dst,'WEBP',quality=84,method=6)
         post=f'sin recorte (fondo de escena), {im.width}×{im.height}, WebP calidad 84'
     data=open(dst,'rb').read()
-    jobs[iid].update({'file':dst.split('wt-bib/')[1],'post':post,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'size':list(Image.open(dst).size)})
+    jobs[iid].update({'file':dst.replace('\\','/').split('assets/biblioteca/')[-1].join(['assets/biblioteca/','']),'post':post,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'size':list(Image.open(dst).size)})
     print(iid,jobs[iid]['size'],len(data))
-json.dump(jobs,open(B+'/jobs.json','w'),indent=1,ensure_ascii=False)
+json.dump(jobs,open(B+'/jobs.json','w',encoding='utf-8'),indent=1,ensure_ascii=False)
