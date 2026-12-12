@@ -572,7 +572,8 @@
        }
       }
      ]
-    }
+    },
+    "lead": "Elige seis piezas del obrador hasta llenar la caja. Toca una para ver su ficha."
    },
    "turntable": {
     "enabled": true,

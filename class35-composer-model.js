@@ -73,6 +73,16 @@
     stage:{surface:'#efe8dc',rim:'#c9a55c',crop:'none'}
   });
 
+  /* Textos propios del modo caja (12/12/2026). Una caja que hereda los del modo menú («Arma tu menú»,
+     «Elige un entrante, un principal y el postre…») habla de platos que no tiene: si el titular o la
+     entradilla son EXACTAMENTE los del menú por defecto, en modo caja se usan estos. Lo que el
+     restaurante haya escrito a mano no se toca (tampoco una entradilla vaciada a propósito). */
+  const MENU_TEXTS=Object.freeze({title:['Arma tu menú'],total:['Tu menú'],add:['Añadir el menú al pedido'],
+    lead:['Elige un entrante, un principal y el postre. Cada plato se sienta en la bandeja; tócalo para ver su ficha.']});
+  const BOX_TEXTS=Object.freeze({title:'Arma tu caja',total:'Tu caja',add:'Añadir la caja al pedido',
+    lead:'Elige tus piezas hasta llenar la caja. Toca una para ver su ficha.'});
+  const boxText=(k,v)=>MENU_TEXTS[k].includes(v)?BOX_TEXTS[k]:v;
+
   /* ---------- precio ----------
      Lo que escribe un restaurante: «€28», «28 €», «28,50 €», «1.250,00 €» o un número.
      El separador decimal es el ÚLTIMO de los dos si aparecen ambos; si sólo aparece uno,
@@ -142,8 +152,11 @@
     return {
       enabled:r.enabled===true,
       mode:MODES.includes(r.mode)?r.mode:D.mode,
-      eyebrow:str(r.eyebrow,D.eyebrow),title:str(r.title,D.title),lead:str(r.lead),
-      labels:Object.fromEntries(Object.keys(D.labels).map(k=>[k,str(L[k])||D.labels[k]])),
+      eyebrow:str(r.eyebrow,D.eyebrow),
+      title:(MODES.includes(r.mode)&&r.mode==='box')?boxText('title',str(r.title,D.title)):str(r.title,D.title),
+      lead:(MODES.includes(r.mode)&&r.mode==='box')?boxText('lead',str(r.lead)):str(r.lead),
+      labels:Object.fromEntries(Object.keys(D.labels).map(k=>{const v=str(L[k])||D.labels[k];
+        return [k,(r.mode==='box'&&MENU_TEXTS[k])?boxText(k,v):v]})),
       groups,
       box:{size,columns:int(B.columns,Math.min(D.box.columns,size),2,6),requireFull:B.requireFull!==false,
         fromMenu,explicit:explicitItems.length>0,items,

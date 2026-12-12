@@ -64,6 +64,8 @@ for(const file of files){
       const [sel,fn]=READY[m]||[];if(!sel){ok(false,`${tag} · motor conocido`,m);continue}
       const up=await page.waitForFunction(fn,null,{timeout:20000}).then(()=>true).catch(()=>false);
       ok(up,`${tag} · ${m} montado`);
+      if(up&&m==='composer'){const h=await page.evaluate(()=>[...document.querySelectorAll('#composer .cp-head > *, #composer .cp-sum-label')].map(n=>n.textContent).join(' | '));
+        ok(!/entrante|principal|postre|menú/i.test(h)&&/caja|tabla/i.test(h),`${tag} · la caja tiene sus propios textos`,h)}
       if(up){await page.locator(sel).scrollIntoViewIfNeeded().catch(()=>{});await page.waitForTimeout(900);
         await page.locator(sel).screenshot({path:path.join(OUT,`${file.replace('.json','')}-${vp.width}-${m}.png`)}).catch(()=>{})}
     }

@@ -73,6 +73,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     b.box.size===12&&b.box.columns===2&&b.box.items.map(i=>i.id).join()==='a,c,e'&&full.join()==='a,c,a'&&M.boxRemove(full,1).join()==='a,a'
     &&rnd.join()==='c,e,e,e'&&M.boxCounts(['e','a','a'],b.box.items).map(x=>`${x.item.id}${x.n}`).join()==='a2,e1'&&M.sanitizeFill(['a','q','c','a'],b.box.items,2).join()==='a,c',
     `${full} · ${rnd}`);
+  /* la caja no hereda los textos del menú por defecto; lo escrito a mano se respeta */
+  const bt=M.normalize({enabled:true,mode:'box',labels:{total:'Tu menú',add:'Añadir el menú al pedido'},title:'Arma tu menú',lead:'Elige un entrante, un principal y el postre. Cada plato se sienta en la bandeja; tócalo para ver su ficha.'},menu),
+    bm=M.normalize({enabled:true,mode:'menu',labels:{total:'Tu menú'},title:'Arma tu menú',lead:'Elige un entrante, un principal y el postre. Cada plato se sienta en la bandeja; tócalo para ver su ficha.'},menu),
+    bo=M.normalize({enabled:true,mode:'box',title:'Tu surtido',lead:'Seis bombones.'},menu),be=M.normalize({enabled:true,mode:'box',lead:''},menu);
+  check('modelo · modo caja: titular y entradilla propios en vez de los del menú; lo escrito a mano no se toca',
+    bt.title==='Arma tu caja'&&/llenar la caja/.test(bt.lead)&&bt.labels.total==='Tu caja'&&bt.labels.add==='Añadir la caja al pedido'
+    &&bm.title==='Arma tu menú'&&/entrante/.test(bm.lead)&&bm.labels.total==='Tu menú'
+    &&bo.title==='Tu surtido'&&bo.lead==='Seis bombones.'&&be.lead==='',`${bt.title} · ${bt.lead}`);
   const r=M.normalize({enabled:true,mode:'nada',stage:{crop:'cuadrado',rim:'rojo'},box:{size:1}},menu);
   check('modelo · rangos sanos: modo, recorte y colores válidos, caja de 2 a 12',r.mode==='menu'&&r.stage.crop==='none'&&r.stage.rim==='#c9a55c'&&r.box.size===2);
 }
@@ -418,6 +426,8 @@ const clearOrder=(page,real)=>page.evaluate(real=>{if(real)window.RestaurantOrde
   await page.waitForFunction(()=>{const s=window.RestaurantComposer.state();return s.mode==='box'&&s.box.size===4},null,{timeout:8000}).catch(()=>{});
   s=await st(page);
   check('Studio · modo caja y número de huecos llegan a la página',s.mode==='box'&&s.box.cells.length===4,`${s.mode} · ${s.box?.cells.length}`);
+  const heads=await page.evaluate(()=>[...document.querySelectorAll('#composer .cp-head > *')].map(n=>n.hidden?'':n.textContent).join(' | '));
+  check('Studio · la caja de LÚMINA no habla de entrante, principal y postre',/Arma tu caja/.test(heads)&&/llenar la caja/.test(heads)&&!/entrante/i.test(heads),heads);
   await page.evaluate(()=>window.RestaurantStudioShell.close());
 
   await sleep(1200);
