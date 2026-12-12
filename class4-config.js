@@ -7,21 +7,23 @@ window.RestaurantDefaults={
   philosophy:{index:'01 / Philosophy',title:'La cocina entra en escena como un objeto de deseo, no como una lista.',body1:'Hemos diseñado cada plato bajo el mismo contrato fotográfico: encuadre, distancia, vajilla, fondo y luz. Esa disciplina hace posible la ilusión de volumen sin recurrir a 3D real.',body2:'El movimiento añade jerarquía; la fotografía aporta credibilidad. El resultado debe sentirse físico aunque todo siga siendo HTML, CSS, imágenes y GSAP.'},
   orbital:{index:'02 / Signature plates',kicker:'Drag · wheel · swipe · arrows',title:'The Orbital Menu',explore:'Explore dish'},
   origin:{index:'03 / Origin',title:'Before the plate, there is a place.',body:'La procedencia también forma parte de la interfaz. Ingrediente, productor y técnica aparecen como información de valor, no como letra pequeña.',caption:'Santa Pola · 07:20'},
-  atmosphere:{index:'04 / Atmosphere',title:'Dinner becomes memory.',caption:'Dining room · Alicante',body:'Materia, temperatura, luz y sonido se diseñan con la misma intención que el plato.',cta:'Reserve your table →'},
+  atmosphere:{index:'04 / Atmosphere',title:'Dinner becomes memory.',caption:'Terrace · Alicante',body:'Materia, temperatura, luz y sonido se diseñan con la misma intención que el plato.',cta:'Reserve your table →'},
   chef:{index:'05 / Chef',title:'Precision without noise.',quote:'“La técnica desaparece cuando el plato parece inevitable.”',badges:['Seasonal menu','Local producers','Fire-led kitchen']},
   visit:{kicker:'Alicante · Tue — Sat',title:'Take your seat.',cta:'Reservar mesa',addressLabel:'Address',address:'Muelle 08 · Alicante',serviceLabel:'Service',service:'19:30 — 00:30',contactLabel:'Contact',contact:'hello@lumina.demo',bookingUrl:'#'},
   footer:{left:'LÚMINA',center:'Class 05 · Motion Direction Premium',right:'Educational prototype'},
   motion:{
     orbitalStyle:'elegant',
     text:{hero:'cinematic',philosophy:'line',origin:'soft',atmosphere:'editorial',chef:'mask',visit:'rise'},
-    media:{hero:'cinematic',origin:'parallax',atmosphere:'slowZoom',chef:'parallax'},
+    media:{hero:'cinematic',origin:'depth',atmosphere:'depth',chef:'depth'},
     /* Class 45 · Ruta dorada en Origen (variante 5.13): 'on' | 'off'. Opcional; se elige en Studio › Motion. */
     originRoute:'off'
   },
   media:{
     hero:{type:'image',url:'https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_2a0413f3-7a7a-45a4-9fc3-1d63d737b488.png',fit:'cover',position:'50% 50%'},
     origin:{type:'image',url:'https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_5e88ce28-a269-420c-ac0f-fbaf6f0c7573.png',fit:'cover',position:'50% 50%'},
-    atmosphere:{type:'image',url:'https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_2a0413f3-7a7a-45a4-9fc3-1d63d737b488.png',fit:'cover',position:'50% 50%'},
+    /* Class 44: la Atmósfera ya no repite la foto del hero; es la terraza «después del sol» (DEMO). Copia propia en
+       assets/home-depth/ para no descargar fotos de la Visita inmersiva con la visita apagada (ver su PROVENANCE.json). */
+    atmosphere:{type:'image',url:'assets/home-depth/atmosfera.webp',fit:'cover',position:'50% 50%'},
     chef:{type:'image',url:'https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_7aca7ce4-b18c-49b5-a54c-c64cae3aefbc.png',fit:'cover',position:'50% 50%'}
   },
   dishes:[
