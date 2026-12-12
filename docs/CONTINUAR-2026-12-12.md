@@ -9,6 +9,28 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - Scripts y sondas ya portables: `BIB_WORK=<carpeta de trabajo> BIB_OUT=assets/biblioteca python process.py jobs.txt` (venv con rembg + opencv); sondas: `cd tests/probes-biblioteca && node generic.mjs spec.json prefijo`.
 - Detalles observados sin tocar: a 390 px la barra fija tapa la parte alta de la Caja (motor 35); la rama `feature/bodega` (Class 36 WIP antigua) quedó superada por la Bodega de `main` y no debe fusionarse.
 
+### Cierre 12/12/2026 (noche): las cuatro tareas aprobadas, en `main`
+- **#121 Roadmap al día.** `docs/ROADMAP-EXECUTION-NEXT.md` deja cerradas las fases B y A. Lo siguiente es la Platform Layer (fase C).
+- **#122 Workflow de GitHub Pages retirado.** Fallaba en cada push a `main` con «Create Pages site failed… Resource not accessible by integration». Motivo: el repo es privado y no tiene Pages. Su último éxito fue el 18/09/2026.
+- **#123 Biblioteca en el selector de medios del Studio.** `restaurant-media-picker.js` gana dos pestañas: «Mis archivos» y «Biblioteca DEMO», con 178 fotos, filtro por familia y búsqueda en ES/EN.
+  - Al elegir una foto, se copia a la Media Library como `biblioteca/<id>`; el sha256 es exacto.
+  - Pruebas: `tests/media-picker-biblioteca-e2e.mjs` da 24/24 en los dos modos, con su workflow.
+  - En CI fallaron **class5** (medición de animación de Urban) y **performance-contract** (DNS de jsdelivr en el runner). Ninguna toca el selector; se relanzaron una vez y pasaron.
+- **#124 Corte NAMI.** Seis fotos propias Nano Banana 2 en `assets/nami/platos`, con PROVENANCE.
+  - Coste: **9 créditos** (6 × 1,5 a 1k). Saldo: 463,25 → 454,25. Lo aprobado eran «unos 6»: se pasó en 3.
+  - Se añadió `i18n` es/en con los textos de NAMI. Hasta ahora, el español mostraba LÚMINA: «LÚMINA · después del sol» y «Gamba roja salvaje».
+  - Pruebas: `tests/nami-media-coherence.mjs` da 14/14 en los dos modos. Detalle en `docs/CORTE-NAMI-MEDIOS.md`.
+- **Conocido, previo a todo esto:** `tests/class23-memories-e2e.mjs` da 66/67 («41.56 · no hay segundo Studio»). Da lo mismo en `origin/main` sin el cambio del selector y no está en ningún workflow.
+- **Pendiente** (lo decide el usuario):
+  - 5.2 y 5.4 (vídeo);
+  - 5.6;
+  - tarrinas de heladería;
+  - fases C–H.
+- **Deuda menor:**
+  - el campo `usedIn` del manifiesto de fixtures sigue citando NAMI (es informativo);
+  - variantes de foto a 2048 px;
+  - el piloto de motion intermitente.
+
 ### Balance 12/12/2026 (noche): qué está hecho y qué falta para terminar
 
 **Hecho y en `main`.** Lo comprobado en esta revisión:
