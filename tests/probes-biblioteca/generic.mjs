@@ -1,6 +1,6 @@
 // uso: node generic.mjs spec.json prefijo · spec: {sets:{ruta:valor}, ready:"js", selector:"#id", steps:[{click?:sel, js?:"...", wait?:ms, shot:"nombre"}]}
-import {chromium} from '/home/user/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/node_modules/playwright/index.mjs';
-import {startServer} from '/tmp/claude-0/s/783702363390/scratchpad/wt-bib/tests/static-server.mjs';
+import {chromium} from 'playwright';
+import {startServer} from '../static-server.mjs';
 import fs from 'node:fs';
 const [,,specFile,out]=process.argv;const spec=JSON.parse(fs.readFileSync(specFile,'utf8'));
 const {server,url}=await startServer(0);const browser=await chromium.launch();

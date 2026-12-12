@@ -1,6 +1,6 @@
 // uso: node probes/conveyor.mjs items.json salida-prefijo
-import {chromium} from '/home/user/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/node_modules/playwright/index.mjs';
-import {startServer} from '/tmp/claude-0/s/783702363390/scratchpad/wt-bib/tests/static-server.mjs';
+import {chromium} from 'playwright';
+import {startServer} from '../static-server.mjs';
 import fs from 'node:fs';
 const [,,itemsFile,out]=process.argv;
 const cfg=JSON.parse(fs.readFileSync(itemsFile,'utf8'));

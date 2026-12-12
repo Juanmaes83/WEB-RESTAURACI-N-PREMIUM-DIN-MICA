@@ -3,7 +3,8 @@ import sys,json,os,hashlib
 import numpy as np,cv2
 from PIL import Image
 from rembg import new_session,remove
-B='/tmp/claude-0/s/783702363390/scratchpad/bib';OUT='/tmp/claude-0/s/783702363390/scratchpad/wt-bib/assets/biblioteca/chocolateria'
+import os as _o
+B=_o.environ.get('BIB_WORK','bib-work')  # carpeta de trabajo (raw/, manifest.json, jobs.json);OUT='assets/biblioteca/chocolateria'
 jobs=json.load(open(B+'/jobs.json'));s=new_session('birefnet-general-lite')
 for base in ['chocolate-negro','chocolate-leche-avellana','chocolate-blanco-frambuesa','chocolate-naranja','turron-alicante','chocolate-sal']:
     ims={k:Image.open(f'{B}/raw/{base}-{k}.png').convert('RGB') for k in ('entera','partida')}

@@ -1,5 +1,5 @@
-import {chromium} from '/home/user/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/node_modules/playwright/index.mjs';
-import {startServer} from '/tmp/claude-0/s/783702363390/scratchpad/wt-bib/tests/static-server.mjs';
+import {chromium} from 'playwright';
+import {startServer} from '../static-server.mjs';
 const out=process.argv[2];const ID=process.argv[3]||'club-sandwich';
 const {server,url}=await startServer(0);const browser=await chromium.launch();
 for(const [w,h] of [[1440,900],[390,844]]){
