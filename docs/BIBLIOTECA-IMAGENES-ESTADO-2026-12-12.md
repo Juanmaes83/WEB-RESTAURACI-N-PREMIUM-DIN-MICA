@@ -37,4 +37,10 @@ Recorte local (rembg BiRefNet / isnet + OpenCV); scripts en `_procedencia/`. Cr�
 | heladería · 2 cucuruchos que faltaban | Mesa giratoria 34 | ✔ (heladería completa 10/10) |
 
 Scripts y sondas ya no llevan rutas de la sesión en la nube: `process.py` usa `BIB_WORK`/`BIB_OUT`; las sondas importan `playwright` y `../static-server.mjs` (ejecutar desde `tests/probes-biblioteca/`). Hamburguesería añadida a `NOPLATE`.
-Quedan 96 del manifiesto: asiático 4, pastelería 4, tapas 16, ensaladas 6, pescados 6, carnes 6, internacional 10, árabe-turca 12, postres 8, bebidas 24.
+Tras el lote 2 quedaban 96.
+
+## Lote 3 (12/12) · rama `feature/biblioteca-lote3`
+34 imágenes Nano Banana 2 (51 créditos; saldo 557,75): tapas 16, ensaladas 6, pescados 6, carnes 6. Sondas `split3-*` (Pantalla partida, platos redondos) y `box3-tapas` (Caja, soportes no redondos): 1440 y 390, 0 errores.
+Recortes rehechos a mano (la detección Hough del plato falla con soportes no redondos y con bordes oscuros): montaditos, rabo de toro, boquerones y pulpo con isnet conservando el soporte; carrillera y jamón sólo con la comida (su plato no se separa limpio). Anotado en `post` de cada uno.
+Regla nueva: con pizarra, tabla, fuente ovalada o plato rectangular, no usar Hough; isnet de objeto completo.
+Quedan 62: asiático 4, pastelería 4, internacional 10, árabe-turca 12, postres 8, bebidas 24.
