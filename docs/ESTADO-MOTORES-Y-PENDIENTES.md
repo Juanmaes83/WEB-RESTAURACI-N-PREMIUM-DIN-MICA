@@ -1026,3 +1026,30 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 - **Regresiones en local, en serie (12/12/2026):** puerta móvil completa (Chromium y WebKit), hardening-c, class5-complete, studio-real-preview, motion-race, project-model, class19 (41/41), class6, class14 (81/81), remote-resources, SEO Studio A–D, class20 y class43 (125/125): todo en verde.
 
 **Fusión:** el usuario dio su «sí» explícito a los merges el 12/12/2026. Se fusiona cuando la CI del PR esté en verde.
+
+
+---
+
+## 15. Encargo aprobado (13/12/2026, noche) · Horno (Class 52) y Kebab (Class 53) · **PENDIENTE**
+
+El usuario aprobó la propuesta («LO APRUEBO») con dos condiciones: seguir la metodología del proyecto (sección 6) y usar las técnicas de paralaje de la skill `nano-banana-parallax` del repositorio de Google `google-gemini/demolab` (copia en `Juanmaes83/demolab`, ver sección 6.2 y `docs/RUBIK-DESIGN-DNA-SCROLL-MOTION-RESEARCH.md`): planificar planos y punto de vista antes de generar, capas RGBA con Nano Banana, revisión de transparencias y QA con capturas deterministas por progreso de scroll. Imágenes nuevas: autorizadas por el usuario. **Vídeo: ninguno sin un «sí» expreso.**
+
+### 15.1 Horno · «Del obrador al horno» (Class 52, `modules.ovenJourney`)
+
+- **Qué es:** una sección fija (sticky) que avanza con el scroll nativo, con el producto registrado (mismo punto y tamaño) entre etapas, como Relato de proceso (Class 30), y con «Añadir al pedido» al final como Del obrador a la caja (Class 42).
+- **Etapas:** 1 ingredientes · 2 preparación (montado en crudo) · 3 entrada al horno (puerta, resplandor, pala o bandeja) · 4 horneado (calor que ondula el aire, luz naranja creciente, fundido crudo → dorado al ritmo del scroll) · 5 salida humeante (vapor en canvas, se para fuera de pantalla) · 6 final (nombre, precio, variantes, Pedido).
+- **Familias:** pizza (reutiliza `assets/oven-to-box`), pan, repostería, plato al horno, ingredientes asados. El Studio elige qué productos salen, sus textos y su id de carta.
+- **Paralaje (demolab):** cada etapa con planos separados (fondo de obrador u horno, producto, primer plano) en RGBA; los planos se mueven a distinta velocidad con el scroll. Con movimiento reducido: sin paralaje ni fundidos, todas las etapas visibles.
+
+### 15.2 Kebab · «Del asador al rollo» (Class 53, `modules.doner`)
+
+- **Etapas:** 1 el asador vertical con el rollo girando delante de las resistencias (giro de 360° continuo sin vídeo: una tira de textura de la carne se desplaza dentro de un cilindro con sombreado; el ritmo sigue al scroll) · 2 el corte (cuchillo y láminas que caen) · 3 el pan (pita abierta o durum extendido) · 4 la ensalada por capas (como Anatomía, Class 26) · 5 las salsas, trazadas con el scroll · 6 el cierre (pita cerrada o durum enrollado y cortado) · 7 final con «Añadir al pedido».
+- **Negocio:** pan (pita / durum / plato), carne (pollo / ternera / mixto) y salsas (blanca, picante, ajo) son variantes y extras del Pedido (Class 32): el recorrido termina en un pedido ya configurado.
+
+### 15.3 Metodología y orden
+
+1. Rama y PR por motor (`feature/horno-class52`, luego `feature/kebab-class53`); todo aditivo; `push` normal; fusión a `main` sólo con CI en verde y CLEAN.
+2. Modelo puro, motor y Studio; `modules.<clave>` apagado por defecto; carga diferida desde `class4-runtime-guard.js`; sin ids ni textos fijos; Media Library.
+3. LÚMINA y MAREA; prueba e2e con red y con recursos locales (`--import ./tests/support/local-resources.mjs`) y su workflow; regresiones de los vecinos (Class 30, 42, 32).
+4. Imágenes: consultar saldo y coste antes de generar; procedencia en `PROVENANCE.json`; recorte y peso adecuados por pantalla.
+5. Este documento y `CONTINUAR` se actualizan en cada PR.
