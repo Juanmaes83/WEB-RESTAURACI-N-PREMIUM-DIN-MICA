@@ -20,7 +20,7 @@
     world.style.width=`${WORLD}px`;world.style.height=`${PH}px`;
     if(reduced)scene.classList.add('is-reduced');
     s.plan.zones.forEach(z=>{
-      const d=el('div',`r3-zone is-${z.kind}${z.bookable?'':' is-off'}`);d.dataset.r3Zone=z.id;
+      const d=el('div',`r3-zone is-${z.kind}${z.bookable?'':' is-off'}${z.shape==='round'?' is-round':''}`);d.dataset.r3Zone=z.id;
       Object.assign(d.style,{left:`${z.x*k}px`,top:`${z.y*k}px`,width:`${z.w*k}px`,height:`${z.h*k}px`});
       d.append(el('span','r3-zname',z.name));
       if(z.kind!=='terraza')['n','s','e','w'].forEach(side=>d.append(el('i',`r3-wall is-${side}`)));
