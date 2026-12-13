@@ -195,7 +195,8 @@
        invented one, and every demo product ships with price null. */
     if(elPrice){
       const hasPrice=product.price!==null&&product.price!==undefined&&String(product.price).trim()!=='';
-      elPrice.textContent=hasPrice?String(product.price):'';
+      /* «14,50» → «14,50 €» con el mismo criterio que la ficha (Class 21); sin ella, tal cual */
+      elPrice.textContent=hasPrice?(window.RestaurantProductDetail?.priceLabel?.(product.price)||String(product.price)):'';
       elPrice.hidden=!hasPrice;
     }
     if(editorial)editorial.dataset.demo=product.demoContent?'1':'0';
