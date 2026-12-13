@@ -42,6 +42,13 @@ const check=(name,ok,detail='')=>{results.push({name,ok});
 const IDS=['circular-dish-rotator','dish-stage','cinematic-product-rail'];
 const PRESETS=['elegant','urban','editorial-flow','depth-carousel','anchor-scenes',
   'orbital-food','pizza-slice-orbit'];
+/* La Motion Library creció a propósito después de la fase 1C (11 → 18). La puerta ya no
+   exige «exactamente 11»: exige que NINGUNO de los 18 se pierda, en su orden. Añadir un
+   motor obliga a añadirlo aquí; quitar uno hace fallar la puerta. */
+const ENGINES=['elegant','urban','editorial-flow','depth-carousel','anchor-scenes','orbital-food',
+  'circular-dish-rotator','pizza-slice-orbit','scroll-traveler','dish-stage','cinematic-product-rail',
+  'half-orbit','circular-product','dish-stage-product','cinematic-rail-product','circular-radial-product',
+  'kinetic-product-selector','chromatic-ingredient-wipe'];
 
 async function boot(page){
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
@@ -94,14 +101,17 @@ async function openExp(page,id){
     state:window.RestaurantMotionLibrary.state(),
     engines:window.RestaurantMotionLibrary.engines().map(e=>({n:e.n,id:e.id,kind:e.kind})),
     presets:[...document.querySelectorAll('#motion-orbital-style option')].map(o=>o.value)}));
-  check('1 · la Motion Library sigue siendo exactamente 11',
-    lib.state.count===11&&lib.engines.length===11
-    &&lib.engines.map(e=>e.n).join(',')==='01,02,03,04,05,06,07,08,09,10,11',
-    `${lib.state.count} motores, ${lib.state.available} disponibles`);
-  check('2 · los siete presets de producto siguen disponibles',
-    PRESETS.every(p=>lib.presets.includes(p))
-    &&lib.engines.filter(e=>e.kind==='preset').length===7,
-    lib.presets.join(', '));
+  const nums=ENGINES.map((_,i)=>String(i+1).padStart(2,'0')).join(',');
+  check(`1 · la Motion Library conserva sus ${ENGINES.length} motores, en orden y disponibles`,
+    lib.state.count===ENGINES.length&&lib.state.available===ENGINES.length
+    &&lib.engines.map(e=>e.id).join(',')===ENGINES.join(',')
+    &&lib.engines.map(e=>e.n).join(',')===nums,
+    `${lib.state.count} motores, ${lib.state.available} disponibles`
+    +(lib.engines.map(e=>e.id).join(',')===ENGINES.join(',')?'':` · faltan: ${ENGINES.filter(id=>!lib.engines.some(e=>e.id===id)).join(', ')||'orden distinto'}`));
+  const presetEngines=lib.engines.filter(e=>e.kind==='preset').map(e=>e.id);
+  check('2 · los presets de producto siguen disponibles en el selector',
+    PRESETS.every(p=>lib.presets.includes(p))&&presetEngines.every(p=>lib.presets.includes(p)),
+    `${presetEngines.length} presets · ${lib.presets.join(', ')}`);
   check('3 · Scroll Traveler sigue disponible y transversal',
     lib.engines.some(e=>e.id==='scroll-traveler'&&e.kind==='page')
     &&!lib.presets.includes('scroll-traveler'),
@@ -141,9 +151,11 @@ async function openExp(page,id){
   }
   check('7 · ninguna experiencia abrió una pestaña',newTabs.length===0,
     newTabs.length?newTabs.join(' | '):'0 pestañas');
-  check('8 · la shell declara entrypoints productivos, no labs',
-    !/url:'labs\//.test(SHELL)&&(SHELL.match(/url:'experiences\//g)||[]).length===3,
-    'las tres URLs apuntan a experiences/');
+  {const urls=SHELL.match(/url:'[^']+'/g)||[];
+   const exps=lib.engines.filter(e=>e.kind==='experience').length;
+   check('8 · la shell declara entrypoints productivos, no labs (uno por experiencia)',
+    urls.length===exps&&urls.every(u=>/^url:'experiences\/[a-z-]+\/index\.html'$/.test(u)),
+    `${urls.length} URLs para ${exps} experiencias: ${urls.join(' ')}`)}
 
   /* 12-15 · módulos: se configuran en el Studio y no enlazan a /labs/ */
   await studio(page,'motion');
@@ -268,11 +280,13 @@ async function openExp(page,id){
     sections:['#signature','#experience','.chef-section','#visit']
       .filter(s=>!!document.querySelector(s)).length,
     traveler:window.RestaurantScrollTraveler?.state?.().active,
+    /* desde Class 24 el Traveler es opcional (apagado de serie): se exige activo sólo si está encendido */
+    travelerOn:window.RestaurantStudioConfig?.get?.('scrollTraveler.enabled')===true,
     overflow:document.documentElement.scrollWidth<=innerWidth+1}));
   check('25 · la web pública sigue en pie',
-    publicSite.dishes>=3&&publicSite.sections===4&&publicSite.traveler
+    publicSite.dishes>=3&&publicSite.sections===4&&(publicSite.traveler||!publicSite.travelerOn)
     &&publicSite.overflow,
-    `${publicSite.dishes} platos, ${publicSite.sections} secciones`);
+    `${publicSite.dishes} platos, ${publicSite.sections} secciones, Traveler ${publicSite.travelerOn?(publicSite.traveler?'encendido y activo':'encendido e INACTIVO'):'apagado (opcional)'}, desborde ${!publicSite.overflow}`);
   await page.screenshot({path:path.join(SHOTS,'07-web-publica.png')});
 
   /* ---------- GUARD DOM: ninguna acción productiva interna sale del producto ---------- */

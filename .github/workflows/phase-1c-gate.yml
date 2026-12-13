@@ -1,0 +1,38 @@
+name: Phase 1C Consolidation Gate
+# La puerta de la fase 1C (una sola fuente de proyecto, un solo Studio, sin LAB dentro
+# del producto), la shell de experiencias (Class 22) y Memories (Class 23). Sólo corre cuando cambia algo de lo que vigilan.
+on:
+  pull_request:
+    paths:
+      - 'experience-shell-bridge.js'
+      - 'class22-experience-shell.js'
+      - 'class19-motion-library.js'
+      - 'project06-phase2-premium.js'
+      - 'experiences/**'
+      - 'class23-memories*'
+      - 'studio-real-preview.js'
+      - 'tests/phase-1c-consolidation-gate.mjs'
+      - 'tests/class23-memories-e2e.mjs'
+      - 'tests/class22-experience-shell-e2e.mjs'
+      - '.github/workflows/phase-1c-gate.yml'
+  workflow_dispatch:
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/phase-1c-consolidation-gate.mjs
+      - run: node tests/class22-experience-shell-e2e.mjs
+      - run: node tests/class23-memories-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-1c-browser-evidence
+          path: |
+            output/playwright/phase-1c/
+            output/playwright/class23/
+            output/playwright/class22/
