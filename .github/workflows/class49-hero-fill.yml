@@ -10,9 +10,9 @@ on:
       - 'class5-studio-motion.js'
       - 'tests/class49-*.mjs'
       - '.github/workflows/class49-hero-fill.yml'
-  push:
-    branches:
-      - feature/titular-5-6
+      - 'class21-unified-product-detail.js'
+      - 'class6-product.js'
+  # sin «push»: duplicaba la ejecución del PR y, con el doble de carga, otras pruebas superaban su tiempo
 
 jobs:
   class49:
