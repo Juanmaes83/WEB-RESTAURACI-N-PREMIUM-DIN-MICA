@@ -997,6 +997,8 @@ window.RestaurantDefaults.modules.reservations={
   ],
   "start": "s1",
   "view3d": true,
+  "cover": {"src": "assets/immersive-visit/sala.webp"}, "coverDemo": true,
+  "weather": {"enabled": true, "lat": 38.3452, "lon": -0.481, "place": "Alicante"},
   "demo": {"busy": ["s4"], "free": ["s1", "s3", "b1", "t1", "t2", "r1"], "rate": 28, "holdSeconds": 0}
 };
 

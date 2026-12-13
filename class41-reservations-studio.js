@@ -68,8 +68,8 @@
   }
 
   /* ---------------------------------------------------------------- listas en bruto */
-  const rawList=k=>k==='zones'?(Array.isArray(raw().plan?.zones)?clone(raw().plan.zones):[]):(Array.isArray(raw().tables)?clone(raw().tables):[]);
-  const writeList=(k,l)=>set(k==='zones'?`${KEY}.plan.zones`:`${KEY}.tables`,l);
+  const rawList=k=>{const v=k==='zones'?raw().plan?.zones:k==='features'?raw().plan?.features:raw().tables;return Array.isArray(v)?clone(v):[]};
+  const writeList=(k,l)=>set(k==='zones'?`${KEY}.plan.zones`:k==='features'?`${KEY}.plan.features`:`${KEY}.tables`,l);
   function editAt(k,i,fn){const l=rawList(k);if(!l[i])return;l[i]=fn(clone(l[i]));writeList(k,l)}
   const numIn=(label,val,on,attrs={})=>{const w=el('label','rvs-field'),c=el('input');c.type='number';c.value=String(val);c.step=attrs.step||'1';
     Object.entries(attrs).forEach(([a,v])=>c.setAttribute(a,v));c.addEventListener('change',()=>on(Number(c.value)));w.append(el('span','',label),c);return {w,c}};
@@ -77,20 +77,42 @@
   /* ---------------------------------------------------------------- zonas */
   function renderZones(box){
     const list=rawList('zones');box.replaceChildren();
-    box.append(el('p','studio-help','Cada zona es un rectángulo del plano (de 0 a ancho × 0 a alto). Una zona sin reserva en línea deja sus mesas a la vista, marcadas «No se reserva en línea».'));
+    box.append(el('p','studio-help','Cada zona es un rectángulo o un óvalo del plano (de 0 a ancho × 0 a alto): sala, terraza, barra o reservado. Una zona sin reserva en línea deja sus mesas a la vista, marcadas «No se reserva en línea».'));
     list.forEach((z,i)=>{
       const row=el('div','rvs-zone');row.dataset.rvsZone=z.id||String(i);
       const name=el('input');name.value=z.name||'';name.dataset.rvsZoneField=`${i}:name`;name.addEventListener('change',()=>editAt('zones',i,x=>({...x,name:name.value})));
       const kind=el('select');kind.dataset.rvsZoneField=`${i}:kind`;M().KINDS.forEach(k=>{const o=el('option','',{sala:'Sala',terraza:'Terraza',reservado:'Reservado',barra:'Barra'}[k]);o.value=k;kind.append(o)});
       kind.value=z.kind||'sala';kind.addEventListener('change',()=>editAt('zones',i,x=>({...x,kind:kind.value})));
+      const shape=el('select');shape.dataset.rvsZoneField=`${i}:shape`;[['rect','Rectangular'],['round','Redonda']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;shape.append(o)});
+      shape.value=z.shape==='round'?'round':'rect';shape.title='Forma de la zona';shape.addEventListener('change',()=>editAt('zones',i,x=>({...x,shape:shape.value})));
       const on=el('label','rvs-check'),cb=el('input');cb.type='checkbox';cb.checked=z.bookable!==false;cb.dataset.rvsZoneField=`${i}:bookable`;
       cb.addEventListener('change',()=>editAt('zones',i,x=>({...x,bookable:cb.checked})));on.append(cb,document.createTextNode('En línea'));
       const geo=['x','y','w','h'].map(k=>numIn(k.toUpperCase(),z[k]??0,v=>editAt('zones',i,x=>({...x,[k]:v})),{step:'0.5'}).w);
       const rm=button('Quitar','rvsZoneRemove',String(i));rm.onclick=()=>writeList('zones',rawList('zones').filter((_,k)=>k!==i));
-      row.append(name,kind,on,...geo,rm);box.append(row);
+      row.append(name,kind,shape,on,...geo,rm);box.append(row);
     });
     const add=button('Añadir zona','rvsZoneAdd');add.disabled=list.length>=M().MAX_ZONES;
     add.onclick=()=>writeList('zones',[...rawList('zones'),{id:uid('zona'),name:`Zona ${list.length+1}`,kind:'sala',x:2,y:2,w:30,h:20}]);
+    const r=el('div','rvs-tools');r.append(add);box.append(r);
+  }
+
+  /* ---------------------------------------------------------------- elementos del plano */
+  const FEATS=[['window','Ventana'],['bar','Barra'],['door','Puerta'],['kitchen','Cocina'],['plant','Planta'],['label','Rótulo']];
+  function renderFeatures(box){
+    const list=rawList('features');box.replaceChildren();
+    box.append(el('p','studio-help','Ventanas, barra, puerta y cocina dibujadas en el plano. Deciden qué mesas salen como «Junto a la ventana», «Cerca de la barra» o «Rincón tranquilo» (lejos de barra, cocina y puerta).'));
+    list.forEach((f,i)=>{
+      const row=el('div','rvs-zone rvs-feat');row.dataset.rvsFeature=String(i);
+      const type=el('select');type.dataset.rvsFeatureField=`${i}:type`;FEATS.forEach(([v,t])=>{const o=el('option','',t);o.value=v;type.append(o)});
+      type.value=FEATS.some(([v])=>v===f.type)?f.type:'label';type.addEventListener('change',()=>editAt('features',i,x=>({...x,type:type.value})));
+      const label=el('input');label.value=f.label||'';label.placeholder='Rótulo (opcional)';label.dataset.rvsFeatureField=`${i}:label`;
+      label.addEventListener('change',()=>editAt('features',i,x=>({...x,label:label.value})));
+      const geo=['x','y','w','h'].map(k=>numIn(k.toUpperCase(),f[k]??0,v=>editAt('features',i,x=>({...x,[k]:v})),{step:'0.5'}).w);
+      const rm=button('Quitar','rvsFeatureRemove',String(i));rm.onclick=()=>writeList('features',rawList('features').filter((_,k)=>k!==i));
+      row.append(type,label,...geo,rm);box.append(row);
+    });
+    const add=button('Añadir elemento','rvsFeatureAdd');add.disabled=list.length>=30;
+    add.onclick=()=>writeList('features',[...rawList('features'),{type:'window',x:4,y:2,w:20,h:1.2}]);
     const r=el('div','rvs-tools');r.append(add);box.append(r);
   }
 
@@ -98,7 +120,7 @@
   function renderMini(box){
     const s=norm(),W=s.plan.width,H=s.plan.height;box.replaceChildren();
     const plan=el('div','rvs-mini');plan.style.aspectRatio=`${W}/${H}`;
-    s.plan.zones.forEach(z=>{const d=el('div','rvs-mz',z.name);Object.assign(d.style,{left:`${z.x/W*100}%`,top:`${z.y/H*100}%`,width:`${z.w/W*100}%`,height:`${z.h/H*100}%`});plan.append(d)});
+    s.plan.zones.forEach(z=>{const d=el('div',`rvs-mz is-${z.shape}`,z.name);Object.assign(d.style,{left:`${z.x/W*100}%`,top:`${z.y/H*100}%`,width:`${z.w/W*100}%`,height:`${z.h/H*100}%`});plan.append(d)});
     s.tables.forEach((t,i)=>{
       const d=el('button',`rvs-mt is-${t.shape}`,M().short(t));d.type='button';d.dataset.rvsMini=t.id;d.title=`${t.name} · arrastra para moverla (flechas: 1 unidad)`;
       Object.assign(d.style,{left:`${t.x/W*100}%`,top:`${t.y/H*100}%`,width:`${t.w/W*100}%`,height:`${t.h/H*100}%`});
@@ -145,7 +167,19 @@
       const pid=el('label','rvs-field'),pc=el('input');pc.value=t.provider?.tableId??'';pc.placeholder='p. ej. 12';pc.dataset.rvsTableField=`${i}:provider.tableId`;
       pc.addEventListener('change',()=>editAt('tables',i,x=>({...x,provider:{...(x.provider||{}),tableId:pc.value}})));
       pid.append(el('span','','Id de la mesa en el sistema de reservas (vacío = el de aquí)'),pc);
-      card.append(grid,on,txt('note','Nota en la ficha','Junto al ventanal…'),pid);
+      const prefs=el('div','rvs-prefs');prefs.dataset.rvsPrefs=n?.id||String(i);
+      const have=n?M().prefsOf(s,n):[];
+      prefs.append(el('span','rvs-k','La mesa cumple (sale del plano; marca o desmarca para corregir):'));
+      M().PREFS.forEach(p=>{
+        const w=el('label','rvs-check'),c=el('input');c.type='checkbox';c.checked=have.includes(p);c.dataset.rvsTableField=`${i}:pref.${p}`;
+        c.addEventListener('change',()=>editAt('tables',i,x=>{
+          const tags=new Set(Array.isArray(x.tags)?x.tags:[]),not=new Set(Array.isArray(x.notTags)?x.notTags:[]);
+          if(c.checked){tags.add(p);not.delete(p)}else{not.add(p);tags.delete(p)}
+          return {...x,tags:[...tags],notTags:[...not]};
+        }));
+        w.append(c,document.createTextNode(s.labels[p]));prefs.append(w);
+      });
+      card.append(grid,on,prefs,txt('note','Nota en la ficha','Junto al ventanal…'),pid);
       /* foto desde la mesa */
       const row=el('div','rvs-tools'),pv=el('img','rvs-thumb');pv.alt='';urlOf(M().media(t.photo)).then(u=>{pv.src=u;pv.hidden=!u});
       const up=el('label','upload-btn','Subir foto desde la mesa');const f=el('input');f.type='file';f.accept='image/*';f.hidden=true;f.dataset.rvsUpload=String(i);
@@ -193,6 +227,7 @@
       :server&&!s.provider.endpoint?'Falta la dirección del servidor de reservas.':!s.tables.length?'Faltan mesas.':'Faltan horas de servicio.';
     renderClosed(panel.querySelector('[data-rvs-closed]'));
     renderZones(panel.querySelector('[data-rvs-zones]'));
+    renderFeatures(panel.querySelector('[data-rvs-features]'));
     renderMini(panel.querySelector('[data-rvs-mini-box]'));
     renderTables(panel.querySelector('[data-rvs-tables]'));
   }
@@ -226,8 +261,18 @@
       el('span','rvs-k','Cerrado'),closed,
       field('Comensales: mínimo',{type:'number',value:s.party.min,path:`${P}.party.min`,attrs:{min:'1',max:'40'},parse:v=>Math.max(1,Math.round(Number(v)||1))}),
       field('Comensales: máximo',{type:'number',value:s.party.max,path:`${P}.party.max`,attrs:{min:'1',max:'40'},parse:v=>Math.max(1,Math.round(Number(v)||8))}),
-      field('Vista 3D',{type:'checkbox',value:s.view3d,path:`${P}.view3d`}));
+      field('Vista 3D',{type:'checkbox',value:s.view3d,path:`${P}.view3d`}),
+      el('h4','','Cabecera'),
+      field('Foto del restaurante arriba (ruta o URL)',{value:s.cover?.src||'',path:`${P}.cover`,parse:v=>v.trim()?{src:v.trim()}:null,attrs:{placeholder:'assets/…/sala.webp'}}),
+      field('La foto es de demostración',{type:'checkbox',value:s.coverDemo,path:`${P}.coverDemo`}),
+      el('h4','','Tiempo previsto'),
+      field('Enseñar el tiempo del día y la hora elegidos',{type:'checkbox',value:s.weather.enabled||raw().weather?.enabled===true,path:`${P}.weather.enabled`}),
+      field('Lugar',{value:s.weather.place,path:`${P}.weather.place`,attrs:{placeholder:'Alicante'}}),
+      field('Latitud del restaurante',{type:'number',value:s.weather.lat??'',path:`${P}.weather.lat`,attrs:{step:'0.0001',min:'-90',max:'90'},parse:v=>v===''?null:Number(v)}),
+      field('Longitud del restaurante',{type:'number',value:s.weather.lon??'',path:`${P}.weather.lon`,attrs:{step:'0.0001',min:'-180',max:'180'},parse:v=>v===''?null:Number(v)}),
+      el('p','studio-help','Previsión de Open-Meteo (open-meteo.com), datos CC BY 4.0: se cita en el diálogo. Sólo se envían las coordenadas del restaurante y la fecha, al abrir las reservas. Llega hasta 16 días; más allá, se dice que aún no hay previsión. Open-Meteo pide licencia de pago para uso comercial: revisa sus condiciones antes de publicarlo.'));
     const zones=el('div','rvs-list');zones.dataset.rvsZones='1';
+    const feats=el('div','rvs-list');feats.dataset.rvsFeatures='1';
     const mini=el('div','rvs-minibox');mini.dataset.rvsMiniBox='1';
     const tables=el('div','rvs-list');tables.dataset.rvsTables='1';
     const note=el('p','studio-help');note.dataset.rvsStatus='1';note.setAttribute('aria-live','polite');
@@ -251,8 +296,15 @@
       .rvs-panel .rvs-mz{position:absolute;border:1px dashed #3d3b37;font-size:9px;padding:2px 4px;opacity:.7;pointer-events:none}
       .rvs-panel .rvs-mt{position:absolute;padding:0;border:0;background:#efe9dc;color:#121110;font:700 9px/1 sans-serif;border-radius:3px;cursor:grab}
       .rvs-panel .rvs-mt.is-round{border-radius:50%}
+      .rvs-panel .rvs-mz.is-round{border-radius:50%}
+      .rvs-panel .rvs-feat{grid-template-columns:repeat(4,minmax(0,1fr)) auto;padding:8px 0;border-top:1px solid #2f2e2a}
+      .rvs-panel .rvs-feat>select,.rvs-panel .rvs-feat>input{grid-column:span 2;min-width:0}
+      .rvs-panel .rvs-feat input[type=number]{width:100%}
+      .rvs-panel .rvs-feat>label,.rvs-panel .rvs-feat>button{grid-row:2}
+      .rvs-panel .rvs-prefs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+      .rvs-panel .rvs-prefs .rvs-k{flex-basis:100%}
       .rvs-panel .rvs-mt:focus-visible{outline:2px solid #d8ff4f;outline-offset:2px}`;
-    panel.append(intro,g,el('h4','','Zonas'),zones,el('h4','','Plano'),mini,el('h4','','Mesas'),tables,note,st);
+    panel.append(intro,g,el('h4','','Zonas'),zones,el('h4','','Elementos del plano'),feats,el('h4','','Plano'),mini,el('h4','','Mesas'),tables,note,st);
     document.querySelector('#studio-scroll')?.append(panel);
     render();
   }
@@ -276,7 +328,7 @@
     cancelAnimationFrame(pending);
     pending=requestAnimationFrame(()=>{
       const a=document.activeElement;
-      if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.rvsPath||a.dataset.rvsTableField||a.dataset.rvsZoneField||a.dataset.rvsMini))return;
+      if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.rvsPath||a.dataset.rvsTableField||a.dataset.rvsZoneField||a.dataset.rvsFeatureField||a.dataset.rvsMini))return;
       render();
     });
   });

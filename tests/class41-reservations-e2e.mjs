@@ -57,6 +57,7 @@ const check=(n,ok,d='')=>{const row={name:n,ok:!!ok,detail:d||''};checks.push(ro
 const KEY='modules.reservations';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shot=(page,name)=>page.screenshot({path:path.join(OUT,name)});
+let LUMINA_RESERVATIONS=null;   // copia de los valores por defecto (sección 1) para la sección 10
 
 /* ------------------------------------------------------------------ 1 · modelo */
 {
@@ -86,12 +87,17 @@ const shot=(page,name)=>page.screenshot({path:path.join(OUT,name)});
   check('modelo · ocupación de la demo determinista y con mesas siempre libres / siempre ocupadas',
     M.demoBusy(s,'2026-12-12','20:00','s4')&&!M.demoBusy(s,'2026-12-12','20:00','s1')&&M.demoBusy(s,'2026-12-12','21:00','s7')===M.demoBusy(s,'2026-12-12','21:00','s7'));
   check('modelo · dos franjas se pisan si distan menos que la duración',M.overlaps({date:'2026-12-12',time:'20:00'},{date:'2026-12-12',time:'21:30'},105)&&!M.overlaps({date:'2026-12-12',time:'20:00'},{date:'2026-12-12',time:'22:00'},105));
-  delete global.window;
+  LUMINA_RESERVATIONS=JSON.parse(JSON.stringify(window.RestaurantDefaults.modules.reservations));
+delete global.window;
 }
 
 /* ------------------------------------------------------------------ utilidades */
-async function boot(page,{enable=true}={}){
+async function boot(page,{enable=true,weather=true}={}){
   const errors=[];
+  /* el tiempo de las reservas (Open-Meteo) nunca sale a la red en las pruebas: previsión fija y despejada */
+  if(weather&&!page.__rvWx){page.__rvWx=true;await page.route('**/api.open-meteo.com/**',r=>{const d=new URL(r.request().url()).searchParams.get('start_date');
+    r.fulfill({json:{hourly:{time:Array.from({length:24},(_,h)=>`${d}T${String(h).padStart(2,'0')}:00`),temperature_2m:Array(24).fill(18),
+      precipitation_probability:Array(24).fill(0),weather_code:Array(24).fill(0),wind_speed_10m:Array(24).fill(8)}}})})}
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource|reservations\] .*3D|net::ERR/.test(m.text()))errors.push(m.text())});
   await page.goto(`${BASE}/`,{waitUntil:'load',timeout:45000});
@@ -571,6 +577,131 @@ let consoleErrors=[];
     check('MAREA · móvil: el diálogo abre con la mesa pedida',s.open&&s.selected==='p1');
   }else check('MAREA · móvil: reservas montadas tras importar',false);
   check('MAREA móvil · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+
+/* ------------------------------------------------------------------ 10 · rediseño: foto, tiempo, pasos, preferencias, zonas redondas */
+{
+  /* modelo: preferencias que salen del plano y corrección a mano */
+  const s=M.normalize({...LUMINA_RESERVATIONS,enabled:true});
+  const P=id=>M.prefsOf(s,s.tables.find(t=>t.id===id));
+  check('modelo · preferencias del plano: Mesa 1 junto a la ventana y tranquila; barra; terraza al aire libre',
+    P('s1').join()==='ventana,tranquila'&&P('b1').join()==='barra'&&P('t1').join()==='terraza'&&!P('s5').includes('ventana'),
+    `s1=${P('s1')} b1=${P('b1')} t1=${P('t1')} s5=${P('s5')}`);
+  const fixed=M.normalize({...LUMINA_RESERVATIONS,enabled:true,
+    tables:LUMINA_RESERVATIONS.tables.map(t=>t.id==='s5'?{...t,tags:['ventana','nada']}:t.id==='s1'?{...t,notTags:['tranquila']}:t)});
+  const F=id=>M.prefsOf(fixed,fixed.tables.find(t=>t.id===id));
+  check('modelo · a mano manda: «tags» añade, «notTags» quita, lo desconocido se ignora',F('s5').includes('ventana')&&!F('s1').includes('tranquila')&&F('s1').includes('ventana'));
+  const z=M.normalize({enabled:true,plan:{zones:[{id:'a',shape:'round'},{id:'b',shape:'hexagono'}]},tables:[{id:'m',zone:'a'}]});
+  check('modelo · zonas redondas o rectangulares (otra forma → rectangular)',z.plan.zones[0].shape==='round'&&z.plan.zones[1].shape==='rect');
+  const w=M.normalize({enabled:true,weather:{enabled:true,lat:'38,3452',lon:-0.481,endpoint:'http://inseguro'}}).weather,
+    off=M.normalize({enabled:true,weather:{enabled:true,lat:200,lon:0}}).weather;
+  check('modelo · tiempo: coordenadas con coma valen; sin coordenadas válidas no se enciende; sólo endpoint https',
+    w.enabled&&w.lat===38.3452&&w.endpoint===''&&!off.enabled,JSON.stringify(w));
+  const W=createRequire(import.meta.url)(path.join(ROOT,'class41-reservations-weather.js'));
+  const fake=async()=>({ok:true,json:async()=>({hourly:{time:Array.from({length:24},(_,h)=>`2026-12-09T${String(h).padStart(2,'0')}:00`),
+    temperature_2m:Array.from({length:24},(_,h)=>10+h/4),precipitation_probability:Array.from({length:24},(_,h)=>h>=20?80:0),
+    weather_code:Array.from({length:24},(_,h)=>h>=20?63:1),wind_speed_10m:Array(24).fill(9)}})});
+  const r=await W.forecast({lat:38.34,lon:-0.48,date:'2026-12-09',time:'21:30',fetchImpl:fake,now:DEMO_NOW});
+  const far=await W.forecast({lat:38.34,lon:-0.48,date:'2027-01-20',time:'21:30',fetchImpl:fake,now:DEMO_NOW});
+  check('tiempo · la hora elegida (21:30 → 21:00): temperatura, cielo y lluvia; más de 16 días → «aún no hay previsión»',
+    r?.kind==='forecast'&&r.hour==='21:00'&&r.temp===15&&r.text==='Lluvia'&&r.rain===80&&far?.kind==='far',JSON.stringify(r));
+}
+{
+  const ctx=await demoClock(await browser.newContext({viewport:{width:1440,height:900}}));
+  const page=await ctx.newPage();
+  const asked=[];
+  await page.route('**/api.open-meteo.com/**',route=>{
+    const u=new URL(route.request().url());asked.push(u.search);
+    const d=u.searchParams.get('start_date');
+    route.fulfill({json:{hourly:{time:Array.from({length:24},(_,h)=>`${d}T${String(h).padStart(2,'0')}:00`),
+      temperature_2m:Array.from({length:24},()=>14.4),precipitation_probability:Array.from({length:24},(_,h)=>h>=20?75:5),
+      weather_code:Array.from({length:24},(_,h)=>h>=20?61:2),wind_speed_10m:Array(24).fill(11)}}});
+  });
+  const errors=await boot(page,{weather:false});
+  check('tiempo · al cargar la página no se pide nada a Open-Meteo',asked.length===0);
+  await openDialog(page);await idle(page);
+  await page.waitForFunction(()=>['forecast','far','none'].includes(window.RestaurantReservations.state().weatherState),null,{timeout:10000}).catch(()=>{});
+  let s=await st(page);
+  check('cabecera · la foto del restaurante (DEMO) y los tres pasos, en el paso 1',/immersive-visit\/sala\.webp$/.test(s.cover)&&s.step===1&&
+    await page.evaluate(()=>{const i=document.querySelector('#reservations .rv-cover img');return i.complete&&i.naturalWidth>0&&document.querySelectorAll('#reservations .rv-stepn').length===3}),s.cover);
+  check('cabecera · el aviso de demo sigue diciendo SIMULADA, ahora como etiqueta',/SIMULADA/.test(s.notice)&&
+    await page.evaluate(()=>document.querySelector('#reservations .rv-notice').getBoundingClientRect().height<40));
+  check('tiempo · al abrir, la previsión de ese día y esa hora, sólo con las coordenadas del restaurante',
+    s.weatherState==='forecast'&&s.weather?.temp===14&&asked.length>=1&&/latitude=38\.3452&longitude=-0\.4810/.test(asked[0])&&!/name|email|phone/i.test(asked.join()),
+    `${s.weatherState} ${JSON.stringify(s.weather)} ${asked[0]||''}`);
+  const credit=await page.evaluate(()=>{const a=document.querySelector('#reservations .rv-wx-src');return a&&/open-meteo\.com/.test(a.href)&&/Open-Meteo/.test(a.textContent)});
+  check('tiempo · cita la fuente (Open-Meteo, enlace) y dice que es una previsión',credit&&/Previsión/.test(await page.locator('#reservations .rv-weather').textContent()));
+  const late=await page.evaluate(()=>[...document.querySelectorAll('#reservations .rv-time')].map(b=>b.dataset.rvTime).find(t=>+t.slice(0,2)>=20));
+  const early=await page.evaluate(()=>[...document.querySelectorAll('#reservations .rv-time')].map(b=>b.dataset.rvTime).find(t=>+t.slice(0,2)<20));
+  if(early){await page.locator(`#reservations .rv-time[data-rv-time="${early}"]`).click();await idle(page)}
+  await page.waitForFunction(()=>window.RestaurantReservations.state().weather?.rain===5,null,{timeout:8000}).catch(()=>{});
+  const dry=(await st(page)).weather;
+  if(late){await page.locator(`#reservations .rv-time[data-rv-time="${late}"]`).click();await idle(page)}
+  await page.waitForFunction(()=>window.RestaurantReservations.state().weather?.rain===75,null,{timeout:8000}).catch(()=>{});
+  s=await st(page);
+  check('tiempo · cambiar la hora cambia la previsión (mediodía seco, noche con lluvia)',dry?.rain===5&&s.weather?.rain===75&&s.weather?.text==='Lluvia débil',`${early}:${dry?.rain} ${late}:${s.weather?.rain}`);
+  await shot(page,'r-01-cabecera-tiempo.png');
+  /* preferencias */
+  check('preferencias · se ofrecen las cuatro que cumple alguna mesa',s.prefs.join()==='ventana,barra,tranquila,terraza'&&
+    await page.locator('#reservations .rv-pref').count()===5,s.prefs.join());
+  await page.locator('#reservations .rv-pref[data-rv-pref="ventana"]').click();await idle(page);
+  s=await st(page);
+  const marks=await page.evaluate(()=>({pref:[...document.querySelectorAll('#reservations .rv-ptable.is-pref')].map(b=>b.dataset.rvTable),
+    no:document.querySelectorAll('#reservations .rv-ptable.is-nopref').length,first:document.querySelector('#reservations .rv-ltable')?.dataset.rvTable,
+    tags:document.querySelector('#reservations .rv-ltable .rv-ltags')?.textContent||''}));
+  check('preferencias · «Junto a la ventana» resalta esas mesas (plano) y las pone primero (lista), sin esconder las demás',
+    s.pref==='ventana'&&marks.pref.includes('s1')&&!marks.pref.includes('t1')&&marks.no>0&&['s1','s2','s3','s4'].includes(marks.first)&&/ventana/i.test(marks.tags)&&s.visible.length===19,JSON.stringify(marks));
+  await plan(page,'t2').click();await idle(page);
+  s=await st(page);
+  check('preferencias · una mesa sin esa preferencia se sigue pudiendo elegir',s.selected==='t2'&&s.step===2);
+  check('tiempo · la ficha de una mesa de terraza avisa si a esa hora es probable la lluvia',s.terraceRain&&s.tags.join()==='terraza'&&
+    /lluvia/i.test(await page.locator('#reservations .rv-card-wx').textContent()));
+  await plan(page,'s1').click();await idle(page);
+  s=await st(page);
+  check('preferencias · la ficha dice qué cumple la mesa; en sala no hay aviso de lluvia',s.tags.join()==='ventana,tranquila'&&!s.terraceRain&&
+    (await page.locator('#reservations .rv-card-tags').textContent()).includes('Junto a la ventana'));
+  await shot(page,'r-02-preferencia-ventana.png');
+  await page.locator('#reservations .rv-pref[data-rv-pref="any"]').click();await idle(page);
+  check('preferencias · «Me da igual» quita el resalte',(await st(page)).pref==='any'&&await page.locator('#reservations .rv-ptable.is-nopref').count()===0);
+  /* el plano entero se ve sin desplazar el diálogo (escritorio 1440×900) */
+  const fit=await page.evaluate(()=>{const p=document.querySelector('#reservations .rv-plan').getBoundingClientRect(),sh=document.querySelector('#reservations .rv-sheet');
+    return {bottom:Math.round(p.bottom),h:Math.round(p.height),vh:innerHeight,scroll:sh.scrollTop}});
+  check('escritorio · con el diálogo arriba, el plano cabe hasta la terraza',fit.bottom<=fit.vh-10&&fit.h>=300,JSON.stringify(fit));
+  /* zona redonda: en el plano (SVG) y en 3D */
+  await page.evaluate(k=>{const C=window.RestaurantStudioConfig,z=C.get(`${k}.plan.zones`).map(z=>z.id==='terraza'?{...z,shape:'round'}:z);C.set(`${k}.plan.zones`,z)},KEY);
+  await ready(page);await idle(page);await sleep(300);
+  const round=await page.evaluate(()=>{const g=document.querySelector('#reservations .rv-z[data-rv-zone-shape="terraza"]');return !!g?.querySelector('ellipse')&&g.classList.contains('is-round')});
+  await page.locator('#reservations [data-rv-view="3d"]').click();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().three.mounted,null,{timeout:10000}).catch(()=>{});
+  const round3d=await page.evaluate(()=>!!document.querySelector('#reservations .r3-zone.is-round[data-r3-zone="terraza"]'));
+  check('zonas · una terraza redonda se dibuja redonda en el plano y en la vista 3D',round&&round3d);
+  await page.locator('#reservations [data-rv-view="plan"]').click();
+  /* sin coordenadas: sin tiempo y sin peticiones */
+  const before=asked.length;
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.weather.enabled`,false),KEY);await ready(page);await idle(page);
+  await page.locator('#reservations .rv-time').first().click();await idle(page);await sleep(400);
+  s=await st(page);
+  check('tiempo · apagado en el Studio: no se ve ni se pide',s.weatherState==='off'&&asked.length===before&&await page.locator('#reservations .rv-weather').isHidden());
+  check('rediseño · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+{
+  /* móvil: la foto y el tiempo arriba, las preferencias deslizables, nada desborda */
+  const ctx=await demoClock(await browser.newContext({...devices['iPhone 13'],deviceScaleFactor:2}));
+  const page=await ctx.newPage();
+  await page.route('**/api.open-meteo.com/**',route=>route.fulfill({status:503,body:'no'}));
+  const errors=await boot(page,{weather:false});
+  await page.locator('.reserve-open:visible').first().tap();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().open,null,{timeout:8000});await idle(page);
+  await page.waitForFunction(()=>['none','far','forecast'].includes(window.RestaurantReservations.state().weatherState),null,{timeout:10000}).catch(()=>{});
+  const m=await page.evaluate(()=>{const c=document.querySelector('#reservations .rv-cover').getBoundingClientRect(),pr=[...document.querySelectorAll('#reservations .rv-pref')].map(b=>b.getBoundingClientRect().height);
+    return {coverW:Math.round(c.width),vw:innerWidth,pref:Math.min(...pr),doc:document.documentElement.scrollWidth<=innerWidth+1,wx:window.RestaurantReservations.state().weatherState}});
+  check('móvil · la foto ocupa el ancho, preferencias de 44 px, nada desborda; si Open-Meteo falla no se ve el tiempo',
+    m.coverW>=m.vw-40&&m.pref>=43&&m.doc&&m.wx==='none',JSON.stringify(m));
+  await shot(page,'r-03-movil.png');
+  check('móvil (rediseño) · sin errores de JS',errors.length===0,errors.join(' | '));
   await ctx.close();
 }
 

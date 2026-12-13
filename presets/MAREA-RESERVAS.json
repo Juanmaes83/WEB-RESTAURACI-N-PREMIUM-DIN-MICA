@@ -786,6 +786,9 @@
           }
         ],
         "start": "p1",
+        "cover": {"src": "assets/immersive-visit/marea-terraza.webp"},
+        "coverDemo": true,
+        "weather": {"enabled": true, "lat": 38.8408, "lon": 0.1057, "place": "Dénia"},
         "view3d": true,
         "demo": {
           "busy": [

@@ -16,6 +16,12 @@
 
    Proveedores en class41-reservations-provider.js (demo simulada o servidor del
    restaurante). La demo se anuncia en pantalla.
+
+   Encima del plano: la foto del restaurante (si la hay) con el TIEMPO PREVISTO para el día
+   y la hora elegidos (Open-Meteo, a demanda: class41-reservations-weather.js) y los pasos
+   (cuándo, tu mesa, tus datos). Junto a las zonas, las PREFERENCIAS del cliente (ventana,
+   barra, rincón tranquilo, aire libre): resaltan las mesas que las cumplen sin ocultar las
+   demás. Si llueve a esa hora, la ficha de una mesa de terraza lo avisa.
 */
 (() => {
   'use strict';
@@ -27,7 +33,8 @@
   const KEY='modules.reservations';
 
   let settings=null,signature='',mounted=false,refs={},provider=null,passToken=0,chain=Promise.resolve();
-  let view={open:false,date:'',time:'',party:2,zone:'all',mode:'plan',selected:'',focusPlan:'',focusList:''};
+  let view={open:false,date:'',time:'',party:2,zone:'all',pref:'any',mode:'plan',selected:'',focusPlan:'',focusList:''};
+  let wx=null,wxSeq=0,coverUrl='',weatherPromise=null;
   let busy=new Set(),stats={},availSeq=0,loading=false;
   let phase='idle',hold=null,booking=null,message='',formError='',pickNote='',tick=0,pending=false,key='';
   let photos=new Map(),three={loaded:false,failed:false,api:null,promise:null},trigger=null;
@@ -50,16 +57,18 @@
     d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','rv-title');
     d.innerHTML=`<div class="rv-backdrop" data-rv-close></div>
 <div class="rv-sheet" tabindex="-1">
-  <header class="rv-head"><div><p class="rv-eyebrow"></p><h2 class="rv-title" id="rv-title"></h2><p class="rv-lead"></p></div>
+  <header class="rv-head"><div class="rv-head-text"><p class="rv-eyebrow"></p><h2 class="rv-title" id="rv-title"></h2><p class="rv-lead"></p>
+      <div class="rv-meta"><p class="rv-notice"></p><ol class="rv-steps" aria-label="Pasos de la reserva"></ol></div></div>
+    <figure class="rv-cover" hidden><img alt="" decoding="async"><figcaption class="rv-cover-note"></figcaption>
+      <div class="rv-weather" hidden aria-live="polite"></div></figure>
     <button type="button" class="rv-close" data-rv-close aria-label="Cerrar reservas">×</button></header>
-  <p class="rv-notice"></p>
   <div class="rv-controls">
     <label class="rv-field"><span class="rv-k" data-rv-l="date"></span><select class="rv-date"></select></label>
     <div class="rv-field"><span class="rv-k" id="rv-time-k" data-rv-l="time"></span><div class="rv-times" role="radiogroup" aria-labelledby="rv-time-k"></div></div>
     <div class="rv-field"><span class="rv-k" id="rv-party-k" data-rv-l="party"></span>
       <div class="rv-party" role="group" aria-labelledby="rv-party-k"><button type="button" class="rv-step" data-rv-party="-1" aria-label="Un comensal menos">−</button><output class="rv-party-n" aria-live="polite"></output><button type="button" class="rv-step" data-rv-party="1" aria-label="Un comensal más">+</button></div></div>
   </div>
-  <div class="rv-zones" role="group" aria-label="Zona"></div>
+  <div class="rv-filters"><div class="rv-zones" role="group" aria-label="Zona"></div><div class="rv-prefs" role="group" aria-label="Preferencia"></div></div>
   <div class="rv-body">
     <div class="rv-stage">
       <div class="rv-views"><button type="button" class="rv-view" data-rv-view="plan"></button><button type="button" class="rv-view" data-rv-view="3d"></button></div>
@@ -72,7 +81,7 @@
       <div class="rv-list" role="listbox" aria-labelledby="rv-list-k"></div>
       <p class="rv-pick" hidden></p>
       <article class="rv-card" hidden aria-live="polite">
-        <p class="rv-card-zone"></p><h3 class="rv-card-name"></h3><p class="rv-card-meta"></p><p class="rv-card-note"></p>
+        <p class="rv-card-zone"></p><h3 class="rv-card-name"></h3><p class="rv-card-meta"></p><p class="rv-card-note"></p><p class="rv-card-tags"></p><p class="rv-card-wx" hidden></p>
         <p class="rv-badge"></p>
         <figure class="rv-photo" hidden><img alt="" decoding="async"><figcaption></figcaption></figure>
         <p class="rv-msg" role="status"></p>
@@ -96,7 +105,9 @@
       plan:$('.rv-plan',d),floor:$('.rv-floor',d),three:$('.rv-3d',d),legend:$('.rv-legend',d),list:$('.rv-list',d),
       card:$('.rv-card',d),cZone:$('.rv-card-zone',d),cName:$('.rv-card-name',d),cMeta:$('.rv-card-meta',d),cNote:$('.rv-card-note',d),
       badge:$('.rv-badge',d),photo:$('.rv-photo',d),msg:$('.rv-msg',d),actions:$('.rv-actions',d),form:$('.rv-form',d),
-      formErr:$('.rv-form-err',d),submit:$('.rv-submit',d),live:$('.rv-live',d),pick:$('.rv-pick',d)};
+      formErr:$('.rv-form-err',d),submit:$('.rv-submit',d),live:$('.rv-live',d),pick:$('.rv-pick',d),
+      cover:$('.rv-cover',d),coverNote:$('.rv-cover-note',d),weather:$('.rv-weather',d),steps:$('.rv-steps',d),prefs:$('.rv-prefs',d),
+      cTags:$('.rv-card-tags',d),cWx:$('.rv-card-wx',d)};
     d.addEventListener('click',onClick);
     d.addEventListener('keydown',onKey);
     refs.date.addEventListener('change',()=>change({date:refs.date.value}));
@@ -129,6 +140,7 @@
     }
     if(id&&table(id)){view.zone='all';paintZones()}
     refreshAvailability().then(()=>{if(id)select(id,{say:true})});
+    paintWeather();fitPlan();
     setTimeout(()=>(id?$(`.rv-ltable[data-rv-table="${CSS.escape(id)}"]`,refs.list):refs.date)?.focus({preventScroll:true}),30);
     return true;
   }
@@ -147,6 +159,38 @@
     $('[data-rv-view="plan"]',refs.views).textContent=L.plan;$('[data-rv-view="3d"]',refs.views).textContent=L.view3d;
     $('[data-rv-view="3d"]',refs.views).hidden=!s.view3d;
     refs.legend.replaceChildren(...['free','busy','capacity','closed'].map(k=>{const li=el('li',`rv-lg is-${k}`);li.append(el('i'),el('span','',L[k]));return li}));
+    refs.steps.replaceChildren(...L.steps.split('|').slice(0,3).map((t,i)=>{const li=el('li','rv-stepn');li.append(el('b','',String(i+1)),el('span','',t.trim()));return li}));
+    paintCover();
+  }
+  /* la foto del restaurante arriba (con su aviso si es de demostración) */
+  async function paintCover(){
+    const s=settings,url=await resolve(s.cover);
+    if(s!==settings)return;
+    coverUrl=url||'';
+    const im=$('img',refs.cover);if(coverUrl&&im.getAttribute('src')!==coverUrl)im.src=coverUrl;
+    refs.coverNote.textContent=coverUrl?[s.weather.place,s.coverDemo?s.labels.coverDemo:''].filter(Boolean).join(' · '):'';
+    syncCover();
+  }
+  const syncCover=()=>{refs.cover.hidden=!coverUrl&&refs.weather.hidden;refs.cover.classList.toggle('is-bare',!coverUrl);fitPlan()};
+  /* escritorio: el plano entero cabe bajo los controles sin desplazar el diálogo (con un mínimo
+     tocable: en pantallas muy bajas, el diálogo se desplaza). En móvil manda el plano deslizable. */
+  function fitPlan(){
+    if(!refs.plan||!view.open)return;
+    const sh=refs.sheet;
+    if(innerWidth<=820){sh.style.removeProperty('--rv-plan-max');return}
+    requestAnimationFrame(()=>{
+      const W=settings.plan.width,H=settings.plan.height,top=refs.plan.getBoundingClientRect().top-sh.getBoundingClientRect().top+sh.scrollTop;
+      const room=sh.clientHeight-top-(refs.legend.offsetHeight||0)-34;
+      sh.style.setProperty('--rv-plan-max',`${Math.round(Math.max(300,room)*W/H)}px`);
+    });
+  }
+  addEventListener('resize',()=>{clearTimeout(fitPlan.t);fitPlan.t=setTimeout(fitPlan,120)});
+  /* pasos: 1 cuándo · 2 tu mesa · 3 tus datos (hecho: todos marcados) */
+  function paintSteps(){
+    const n=phase==='confirmed'||phase==='requested'?4:phase==='holding'||phase==='requesting'?3:view.selected?2:1;
+    $$('li',refs.steps).forEach((li,i)=>{li.classList.toggle('is-on',i+1===n);li.classList.toggle('is-done',i+1<n);
+      if(i+1===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+    refs.steps.dataset.rvStep=String(n);
   }
   function paintDates(){
     const list=M().dates(settings);
@@ -174,16 +218,35 @@
     refs.zones.replaceChildren(...opts.map(z=>{const b=el('button','rv-zone',z.name);b.type='button';b.dataset.rvZone=z.id;b.setAttribute('aria-pressed',view.zone===z.id?'true':'false');return b}));
     refs.zones.hidden=zs.length<2;
   }
+  /* preferencias: sólo las que cumple alguna mesa; «Me da igual» las apaga */
+  function paintPrefs(){
+    const L=settings.labels,offered=M().prefsOffered(settings);
+    if(view.pref!=='any'&&!offered.includes(view.pref))view.pref='any';
+    refs.prefs.replaceChildren(el('span','rv-prefs-k',L.prefs),...['any',...offered].map(p=>{
+      const b=el('button','rv-pref',p==='any'?L.anyPref:L[p]);b.type='button';b.dataset.rvPref=p;
+      b.setAttribute('aria-pressed',view.pref===p?'true':'false');return b}));
+    refs.prefs.hidden=!offered.length;
+  }
+  function setPref(p){
+    view.pref=p==='any'||M().prefsOffered(settings).includes(p)?p:'any';
+    paintPrefs();paintList();paintStates();
+    if(view.pref==='any'){say(settings.labels.anyPref);return}
+    const n=M().visible(settings,view.zone).filter(t=>stats[t.id]==='free'&&M().matches(settings,t,view.pref)).length;
+    say(n?`${n} ${n===1?'mesa libre':'mesas libres'}: ${settings.labels[view.pref].toLowerCase()}`:settings.labels.noPref);
+  }
+  const prefText=t=>M().prefsOf(settings,t).map(p=>settings.labels[p]);
+
   /* el plano: zonas y elementos en SVG, mesas como opciones HTML encima (en %) */
   function paintPlan(){
     const s=settings,W=s.plan.width,H=s.plan.height,NS='http://www.w3.org/2000/svg';
-    refs.plan.style.setProperty('--rv-ar',`${W}/${H}`);
+    refs.plan.style.setProperty('--rv-ar',`${W}/${H}`);refs.plan.style.setProperty('--rv-arn',String(W/H));refs.dialog.style.setProperty('--rv-arn',String(W/H));
     const svg=refs.floor;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.replaceChildren();
     const mk=(tag,a)=>{const n=document.createElementNS(NS,tag);Object.entries(a).forEach(([k,v])=>n.setAttribute(k,v));return n};
     s.plan.zones.forEach(z=>{
       const g=mk('g',{class:`rv-z is-${z.kind}${z.bookable?'':' is-off'}`,'data-rv-zone-shape':z.id});
-      g.append(mk('rect',{x:z.x,y:z.y,width:z.w,height:z.h,rx:1.2}));
-      const t=mk('text',{x:z.x+1.6,y:z.y+3.2});t.textContent=z.name.toUpperCase();g.append(t);svg.append(g);
+      g.classList.add(`is-${z.shape}`);
+      g.append(z.shape==='round'?mk('ellipse',{cx:z.x+z.w/2,cy:z.y+z.h/2,rx:z.w/2,ry:z.h/2}):mk('rect',{x:z.x,y:z.y,width:z.w,height:z.h,rx:1.2}));
+      const t=mk('text',z.shape==='round'?{x:z.x+z.w/2,y:z.y+3.6,'text-anchor':'middle'}:{x:z.x+1.6,y:z.y+3.2});t.textContent=z.name.toUpperCase();g.append(t);svg.append(g);
     });
     s.plan.features.forEach(f=>{
       const g=mk('g',{class:`rv-f is-${f.type}`});
@@ -204,9 +267,11 @@
   }
   function paintList(){
     const s=settings;
-    refs.list.replaceChildren(...M().visible(s,view.zone).map(t=>{
+    const vis=M().visible(s,view.zone),on=t=>M().matches(s,t,view.pref)?0:1;
+    refs.list.replaceChildren(...(view.pref==='any'?vis:vis.slice().sort((a,b)=>on(a)-on(b))).map(t=>{
       const b=el('button','rv-ltable');b.type='button';b.setAttribute('role','option');b.dataset.rvTable=t.id;b.tabIndex=-1;
       b.append(el('span','rv-lname',t.name),el('span','rv-lmeta',[zoneName(t.zone),M().seatsText(t)].filter(Boolean).join(' · ')),el('span','rv-lstate'));
+      const tg=prefText(t);if(tg.length)b.append(el('span','rv-ltags',tg.join(' · ')));
       return b;
     }));
     if(!refs.list.children.length)refs.list.append(el('p','rv-none',s.labels.none));
@@ -218,7 +283,8 @@
     const sel=view.selected;
     const mark=(b,id)=>{
       const st=stats[id],on=id===sel;
-      b.className=b.className.replace(/\bis-(free|busy|capacity|closed|sel|held|done|dim)\b/g,'').replace(/\s+/g,' ').trim();
+      b.className=b.className.replace(/\bis-(free|busy|capacity|closed|sel|held|done|dim|pref|nopref)\b/g,'').replace(/\s+/g,' ').trim();
+      if(view.pref!=='any')b.classList.add(M().matches(s,table(id),view.pref)?'is-pref':'is-nopref');
       b.classList.add(`is-${st}`);if(on)b.classList.add('is-sel');
       if(on&&phase==='holding')b.classList.add('is-held');
       if(on&&(phase==='confirmed'||phase==='requested'))b.classList.add('is-done');
@@ -241,15 +307,20 @@
   }
   async function paintCard(){
     const s=settings,L=s.labels,t=table(view.selected);
-    refs.card.hidden=!t;
+    refs.card.hidden=!t;paintSteps();
     /* sin mesa elegida, la columna lo dice (y, si se soltó al cambiar de zona, por qué) */
     refs.pick.hidden=!!t;
-    if(!t){refs.pick.textContent=pickNote||(view.zone==='all'?'Elige una mesa en el plano o en la lista.':`Elige una mesa de ${zoneName(view.zone)} en el plano o en la lista.`);
+    const prefNone=view.pref!=='any'&&!M().visible(s,view.zone).some(x=>stats[x.id]==='free'&&M().matches(s,x,view.pref));
+    if(!t){refs.pick.textContent=pickNote||(prefNone?L.noPref:view.zone==='all'?'Elige una mesa en el plano o en la lista.':`Elige una mesa de ${zoneName(view.zone)} en el plano o en la lista.`);
       refs.actions.replaceChildren();refs.form.hidden=true;return}
     const st=stats[t.id];
     refs.card.dataset.rvTable=t.id;
     refs.cZone.textContent=zoneName(t.zone);refs.cName.textContent=t.name;refs.cMeta.textContent=M().seatsText(t)+(t.mode==='request'||!M().canBook(s,t)?' · la asigna el personal':'');
     refs.cNote.textContent=t.note;refs.cNote.hidden=!t.note;
+    const tg=prefText(t);refs.cTags.replaceChildren(...tg.map(x=>el('span','rv-tag',x)));refs.cTags.hidden=!tg.length;
+    const kind=s.plan.zones.find(z=>z.id===t.zone)?.kind;
+    const wet=wx?.kind==='forecast'&&kind==='terraza'&&((wx.rain??0)>=50||wx.code>=61);
+    refs.cWx.textContent=wet?L.weatherRain:'';refs.cWx.hidden=!wet;
     const badge={selected:L.selected,holding:`${L.holding} · ${hold?M().countdown(hold.expiresAt-Date.now()):''}`,confirmed:L.confirmed,requested:L.requested,expired:L.expired,requesting:L.selected}[phase]||L.selected;
     refs.badge.textContent=badge;refs.badge.className=`rv-badge is-${phase}`;
     refs.msg.textContent=message;refs.msg.hidden=!message;
@@ -308,6 +379,7 @@
     if('time' in next)$$('.rv-time',refs.times).forEach(b=>{const on=b.dataset.rvTime===view.time;b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=on?0:-1});
     if('party' in next)paintParty();
     message='';formError='';
+    if('date' in next||'time' in next)paintWeather();
     await refreshAvailability();
   }
 
@@ -418,6 +490,42 @@
     finally{pending=false;await refreshAvailability()}
   }
 
+  /* ------------------------------------------------------------------ el tiempo, a demanda */
+  function loadWeather(){
+    if(window.RestaurantReservationsWeather)return Promise.resolve(true);
+    return weatherPromise??=(async()=>{
+      const src='class41-reservations-weather.js',rt=window.RestaurantProgressiveRuntime;
+      if(rt?.script)await rt.script(src,'reservationsWeatherRuntime');
+      else await new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.append(s)});
+      if(!window.RestaurantReservationsWeather)throw new Error('tiempo no disponible');
+      return true;
+    })().catch(e=>{weatherPromise=null;throw e});
+  }
+  /* sólo con el diálogo abierto y las coordenadas del restaurante; si falla, no se ve nada */
+  async function paintWeather(){
+    const W=settings?.weather,box=refs.weather;if(!box)return;
+    const seq=++wxSeq;
+    if(!W?.enabled||!view.open||!view.date){wx=null;box.hidden=true;box.dataset.rvWx='off';syncCover();return}
+    box.hidden=false;box.dataset.rvWx='loading';box.classList.add('is-loading');syncCover();
+    let r=null;
+    try{await loadWeather();r=await window.RestaurantReservationsWeather.forecast({lat:W.lat,lon:W.lon,date:view.date,time:view.time||'20:00',endpoint:W.endpoint||undefined})}
+    catch(e){r=null}
+    if(seq!==wxSeq||!refs.weather)return;
+    wx=r;box.classList.remove('is-loading');box.replaceChildren();
+    const L=settings.labels;
+    if(!r){box.hidden=true;box.dataset.rvWx='none'}
+    else if(r.kind==='far'){box.append(el('span','rv-wx-far',L.weatherFar));box.dataset.rvWx='far'}
+    else{
+      const ic=el('span','rv-wx-icon');ic.innerHTML=window.RestaurantReservationsWeather.icon(r.icon);
+      const main=el('span','rv-wx-main');main.append(el('strong','rv-wx-temp',`${r.temp}°`),el('span','rv-wx-text',r.text));
+      const sub=el('span','rv-wx-sub',[`${L.weather} · ${M().dateLabel(view.date)} · ${r.hour}`,r.rain!=null?`lluvia ${r.rain} %`:''].filter(Boolean).join(' · '));
+      const src=el('a','rv-wx-src',L.weatherSource);src.href='https://open-meteo.com/';src.target='_blank';src.rel='noopener noreferrer';
+      box.append(ic,main,sub,src);box.dataset.rvWx='forecast';
+      box.setAttribute('aria-label',`${L.weather}: ${r.temp} grados, ${r.text}${r.rain!=null?`, lluvia ${r.rain} %`:''}`);
+    }
+    syncCover();paintCard();
+  }
+
   /* ------------------------------------------------------------------ 3D a demanda */
   function load3d(){
     if(window.RestaurantReservations3D)return Promise.resolve(true);
@@ -453,6 +561,7 @@
     const tm=e.target.closest('.rv-time');if(tm){change({time:tm.dataset.rvTime});return}
     const pa=e.target.closest('[data-rv-party]');if(pa){change({party:M().clamp(view.party+Number(pa.dataset.rvParty),settings.party.min,settings.party.max)});return}
     const z=e.target.closest('.rv-zone');if(z){setZone(z.dataset.rvZone,{speak:true});return}
+    const pr=e.target.closest('.rv-pref');if(pr){setPref(pr.dataset.rvPref);return}
     const v=e.target.closest('.rv-view');if(v){setMode(v.dataset.rvView);return}
     const t=e.target.closest('.rv-ptable,.rv-ltable');if(t){select(t.dataset.rvTable,{say:true});return}
     const a=e.target.closest('[data-rv-act]');
@@ -521,7 +630,8 @@
       if(phase==='holding'&&!table(view.selected)){await releaseHold(true)}
       if(view.selected&&!table(view.selected)){view.selected='';phase='idle'}
       three.api?.destroy?.();three.api=null;if(view.mode==='3d')view.mode='plan';
-      paintTexts();paintDates();paintTimes();paintParty();paintZones();paintPlan();paintList();paintModes();
+      paintTexts();paintDates();paintTimes();paintParty();paintZones();paintPrefs();paintPlan();paintList();paintModes();
+      if(view.open)paintWeather();
       if(next.start&&!view.selected&&fresh)view.focusPlan=view.focusList=next.start;
       await refreshAvailability();
     }).catch(err=>{console.error('[reservations]',err);signature=''});
@@ -535,13 +645,17 @@
     select:id=>select(id,{say:true}),
     set:next=>mounted&&change(next),
     zone:id=>mounted&&setZone(id,{speak:true}),
+    pref:p=>mounted&&setPref(p),
     mode:m=>mounted&&setMode(m),
     mediaNamespace:()=>`project/reservations/${brandSlug()}`,
     state(){
       if(!mounted)return {mounted:false,enabled:!!settings?.enabled};
       const sel=id=>$$(`[aria-selected="true"]`,id).map(b=>b.dataset.rvTable);
       return {mounted:true,open:view.open,provider:{kind:provider.kind,simulated:provider.simulated},notice:refs.notice.textContent,
-        date:view.date,time:view.time,party:view.party,zone:view.zone,mode:view.mode,loading,
+        date:view.date,time:view.time,party:view.party,zone:view.zone,pref:view.pref,mode:view.mode,loading,
+        prefs:M().prefsOffered(settings),matching:M().visible(settings,view.zone).filter(t=>M().matches(settings,t,view.pref)).map(t=>t.id),
+        weather:wx?{...wx}:null,weatherState:refs.weather.dataset.rvWx||'off',cover:coverUrl,step:Number(refs.steps.dataset.rvStep||1),
+        tags:view.selected?M().prefsOf(settings,table(view.selected)):[],terraceRain:!refs.cWx.hidden,
         selected:view.selected,phase,message,flash:refs.dialog.dataset.rvFlash||'',
         hold:hold?{id:hold.id,remaining:Math.max(0,hold.expiresAt-Date.now())}:null,booking:booking?{...booking}:null,
         statuses:{...stats},busy:[...busy],visible:M().visible(settings,view.zone).map(t=>t.id),

@@ -206,3 +206,78 @@ html.rv-lock{overflow:hidden}
   .rv-sheet,.rv-backdrop,.rv-ptable .rv-top,.r3-world,.r3-top{transition:none!important}
   .rv-ptable.is-held .rv-top{animation:none}
 }
+
+/* ---------- rediseño 2026-12: cabecera con foto y tiempo, pasos, preferencias ---------- */
+.rv-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:stretch}
+.rv-head-text{min-width:0;display:grid;align-content:start}
+.rv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+/* el aviso de demo pasa de franja a etiqueta: sigue a la vista, sin gritar */
+.rv-head .rv-notice{margin:0;padding:4px 10px;border-radius:999px;font-size:11.5px;line-height:1.3}
+.rv-head .rv-notice.is-demo::before{content:'';display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:currentColor;vertical-align:1px}
+.rv-steps{display:flex;gap:4px;margin:0;padding:0;list-style:none;font-size:12px;color:var(--rv-mute)}
+.rv-stepn{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px}
+.rv-stepn b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--rv-line);font:600 11px/1 var(--sans,'DM Sans',sans-serif)}
+.rv-stepn+.rv-stepn::before{content:'';width:14px;height:1px;background:var(--rv-line);margin:0 4px 0 -2px}
+.rv-stepn.is-on{color:var(--rv-ink)}
+.rv-stepn.is-on b{background:var(--rv-acc);border-color:var(--rv-acc);color:var(--rv-acc-ink)}
+.rv-stepn.is-done b{background:var(--rv-ink);border-color:var(--rv-ink);color:var(--rv-bg)}
+/* la foto del restaurante, con el tiempo encima */
+.rv-cover{position:relative;margin:0;width:clamp(260px,30vw,380px);min-height:132px;border-radius:12px;overflow:hidden;background:#0d0c0b;border:1px solid var(--rv-line)}
+.rv-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,7,0) 30%,rgba(8,8,7,.78));pointer-events:none}
+.rv-cover.is-bare{min-height:0;background:var(--rv-panel)}
+.rv-cover.is-bare img,.rv-cover.is-bare::after,.rv-cover.is-bare .rv-cover-note{display:none}
+.rv-cover-note{position:absolute;right:8px;top:8px;z-index:1;padding:3px 8px;border-radius:999px;background:rgba(8,8,7,.62);font-size:10.5px;color:rgba(243,239,230,.8)}
+.rv-cover-note:empty{display:none}
+.rv-weather{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;padding:10px 12px;color:var(--rv-ink)}
+.rv-cover.is-bare .rv-weather{position:static}
+.rv-wx-icon{grid-row:1/3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(243,239,230,.12)}
+.rv-wx-icon svg{width:22px;height:22px}
+.rv-wx-main{display:flex;align-items:baseline;gap:8px;min-width:0}
+.rv-wx-temp{font:500 24px/1 var(--sans,'DM Sans',sans-serif)}
+.rv-wx-text{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-wx-sub{grid-column:2;font-size:11.5px;color:rgba(243,239,230,.72)}
+.rv-wx-src{grid-column:1/-1;justify-self:end;margin-top:4px;font-size:10px;color:rgba(243,239,230,.55);text-decoration:underline;text-underline-offset:2px}
+.rv-wx-far{grid-column:1/-1;font-size:12px;color:rgba(243,239,230,.8)}
+.rv-weather.is-loading{opacity:.55}
+/* zonas y preferencias en la misma fila */
+.rv-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:14px}
+.rv-filters .rv-zones{margin-top:0}
+.rv-prefs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rv-prefs-k{font:600 11px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--rv-mute);margin-right:2px}
+.rv-pref{min-height:36px;padding:6px 12px;border-radius:999px;border:1px dashed var(--rv-line);background:transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.rv-pref:hover{border-color:var(--rv-ink)}
+.rv-pref[aria-pressed="true"]{border-style:solid;border-color:var(--rv-acc);color:var(--rv-acc);background:color-mix(in srgb,var(--rv-acc) 10%,transparent)}
+.rv-pref[data-rv-pref="any"][aria-pressed="true"]{color:var(--rv-ink);border-color:var(--rv-line);background:transparent;border-style:dashed}
+/* la preferencia resalta, no esconde: las demás mesas siguen elegibles */
+.rv-ptable.is-nopref .rv-top{opacity:.38}
+.rv-ptable.is-nopref .rv-chair{opacity:.38}
+.rv-ptable.is-pref.is-free .rv-top{box-shadow:0 0 0 2px var(--rv-acc),0 0 18px color-mix(in srgb,var(--rv-acc) 45%,transparent)}
+.rv-ltable.is-nopref{opacity:.55}
+.rv-ltable.is-pref.is-free{border-color:color-mix(in srgb,var(--rv-acc) 60%,transparent)}
+.rv-ltags{grid-column:1;font-size:11.5px;color:color-mix(in srgb,var(--rv-acc) 75%,var(--rv-ink))}
+.rv-card-tags{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0}
+.rv-card-tags:empty{display:none}
+.rv-tag{padding:3px 9px;border-radius:999px;font-size:11.5px;border:1px solid var(--rv-line);color:var(--rv-ink)}
+.rv-card-wx{margin:0;padding:8px 10px;border-radius:8px;font-size:12.5px;color:#9cc3d5;background:rgba(156,195,213,.1);border:1px solid rgba(156,195,213,.3)}
+/* zonas redondas: en el plano (SVG) y en el 3D */
+.rv-z ellipse{fill:#191816;stroke:rgba(243,239,230,.18);stroke-width:.25}
+.rv-z.is-terraza ellipse{fill:#141a14;stroke-dasharray:1 .8}
+.rv-z.is-reservado ellipse{fill:#1d1914}
+.rv-z.is-barra ellipse{fill:#171615}
+.rv-z.is-off ellipse{fill:#121110;stroke-dasharray:.6 .6}
+.r3-zone.is-round{border-radius:50%}
+/* escritorio: el plano entero a la vista (no más alto que lo que cabe bajo los controles) */
+@media (min-width:821px){
+  .rv-plan,.rv-3d{max-width:var(--rv-plan-max,none);margin-inline:auto}
+}
+@media (max-width:820px){
+  .rv-head{grid-template-columns:minmax(0,1fr) auto}
+  .rv-cover{grid-column:1/-1;grid-row:2;width:auto;min-height:118px}
+  .rv-filters{display:grid;gap:8px;min-width:0}
+  .rv-prefs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .rv-pref{flex:none;min-height:44px}
+  .rv-steps{flex-wrap:nowrap;gap:2px;font-size:11.5px}
+  .rv-stepn{padding-right:4px;gap:5px}
+  .rv-stepn+.rv-stepn::before{width:8px;margin:0 2px 0 0}
+}
