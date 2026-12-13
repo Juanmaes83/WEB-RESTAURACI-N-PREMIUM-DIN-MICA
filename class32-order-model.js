@@ -51,7 +51,15 @@
     },
     commonExtras:[],
     dishExtras:{},
-    unavailable:[]
+    unavailable:[],
+    /* VARIANTE 5.16 · contador de hornada: unidades del día por plato. `items` es una LISTA [{dishId, units}]
+       (como dishExtras: al importar otro restaurante se sustituye entera). Un plato sin unidades no tiene límite. */
+    batch:{
+      enabled:false,
+      low:3,
+      labels:{left:'Quedan {n} de hoy',low:'¡Últimas {n} de hoy!',soldOut:'Agotado por hoy'},
+      items:[]
+    }
   });
 
   /* ---------- precio ----------
@@ -125,8 +133,67 @@
       },
       commonExtras:(Array.isArray(c.commonExtras)?c.commonExtras:[]).map(normExtra).filter(Boolean),
       dishExtras,
-      unavailable:(Array.isArray(c.unavailable)?c.unavailable:[]).map(text).filter(Boolean)
+      unavailable:(Array.isArray(c.unavailable)?c.unavailable:[]).map(text).filter(Boolean),
+      batch:normBatch(c.batch,base.batch)
     };
+  }
+
+  /* ---------- 5.16 · hornada del día ----------
+     Quedan = unidades de hoy − vendidas hoy − las que ya están en la bolsa. Así el número baja al añadir y vuelve
+     si se quita de la bolsa. «Vendidas» lo lleva el motor (nivel 1: en el navegador, por día); aquí sólo se cuenta. */
+  const units=v=>{if(v===''||v===null||v===undefined)return null;const n=Math.floor(Number(v));return Number.isFinite(n)&&n>=0?n:null};
+  function normBatch(b,base){
+    const x=b&&typeof b==='object'?b:{};
+    const map={};
+    const pairs=Array.isArray(x.items)?x.items.map(e=>[text(e?.dishId),e?.units]):Object.entries(x.items&&typeof x.items==='object'?x.items:{});
+    pairs.forEach(([id,u])=>{const n=units(u);if(id&&n!==null)map[id]=n});
+    return {enabled:x.enabled===true,low:Math.max(0,Math.floor(num(x.low,base.low))),
+      labels:{...base.labels,...Object.fromEntries(Object.entries(x.labels||{}).filter(([,v])=>text(v)))},units:map};
+  }
+  const pad2=n=>String(n).padStart(2,'0');
+  const dayKey=(d=new Date())=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+  const inBag=(bag,dishId)=>(Array.isArray(bag)?bag:[]).reduce((s,l)=>s+(l&&l.dishId===dishId?Math.max(0,Math.floor(num(l.qty,0))):0),0);
+  /* null = sin límite (hornada apagada o plato sin unidades) */
+  function batchLeft(cfg,dishId,{sold={},bag=[]}={}){
+    const c=cfg&&cfg.batch?cfg:normalize(cfg);const b=c.batch;
+    if(!b.enabled||!(dishId in b.units))return null;
+    return Math.max(0,b.units[dishId]-Math.max(0,Math.floor(num(sold?.[dishId],0)))-inBag(bag,dishId));
+  }
+  function batchInfo(cfg,dishId,{sold={},bag=[]}={}){
+    const c=cfg&&cfg.batch?cfg:normalize(cfg);const b=c.batch;
+    const left=batchLeft(c,dishId,{sold,bag});
+    if(left===null)return {limited:false,left:null,soldOut:false,low:false,text:''};
+    const n=b.units[dishId],s=Math.max(0,Math.floor(num(sold?.[dishId],0)));
+    /* agotado = no se puede añadir más. Lo que ya está en la bolsa sigue valiendo */
+    const soldOut=left===0,low=!soldOut&&left<=b.low;
+    return {limited:true,units:n,sold:s,inBag:inBag(bag,dishId),left,soldOut,low,
+      text:soldOut?b.labels.soldOut:fill(low?b.labels.low:b.labels.left,{n:left})};
+  }
+  /* si bajan las unidades (o ya se vendieron), la bolsa no puede pasarse: se recorta desde la última línea */
+  function clampBag(bag,cfg,sold={}){
+    const c=cfg&&cfg.batch?cfg:normalize(cfg);const b=c.batch;
+    let list=Array.isArray(bag)?clone(bag):[];
+    if(!b.enabled)return list;
+    for(const id of Object.keys(b.units)){
+      let room=Math.max(0,b.units[id]-Math.max(0,Math.floor(num(sold?.[id],0)))),total=inBag(list,id);
+      for(let i=list.length-1;i>=0&&total>room;i--){
+        if(list[i].dishId!==id)continue;
+        const cut=Math.min(list[i].qty,total-room);list[i]={...list[i],qty:list[i].qty-cut};total-=cut;
+      }
+    }
+    return list.filter(l=>l.qty>0);
+  }
+  /* lo vendido en un pedido confirmado se suma a lo vendido hoy */
+  function addSold(sold,lines){
+    const out={...(sold&&typeof sold==='object'?sold:{})};
+    (lines||[]).forEach(l=>{if(l&&l.dishId)out[l.dishId]=Math.max(0,Math.floor(num(out[l.dishId],0)))+Math.max(0,Math.floor(num(l.qty,0)))});
+    return out;
+  }
+  /* lista guardada → la lista con las unidades de un plato cambiadas (vacío = sin límite: sale de la lista) */
+  function withBatchUnits(items,dishId,value){
+    const list=(Array.isArray(items)?items:Object.entries(items&&typeof items==='object'?items:{}).map(([d,u])=>({dishId:d,units:u}))).filter(e=>e&&e.dishId!==dishId);
+    const n=units(value);
+    return n===null?list:[...list,{dishId,units:n}];
   }
 
   /* ---------- carta ----------
@@ -239,7 +306,8 @@
   }
 
   const api=Object.freeze({rawDishExtras,withDishExtras,DEFAULTS,MODES,parsePrice,format,normalize,catalog,extrasFor,lineKey,add,setQty,remove,
-    sanitize,unitPrice,totals,orderText,phoneDigits,validPhone,whatsappUrl,validLink,reference,fill});
+    sanitize,unitPrice,totals,orderText,phoneDigits,validPhone,whatsappUrl,validLink,reference,fill,
+    dayKey,inBag,batchLeft,batchInfo,clampBag,addSold,withBatchUnits});
   if(typeof window!=='undefined')window.RestaurantOrderModel=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();
