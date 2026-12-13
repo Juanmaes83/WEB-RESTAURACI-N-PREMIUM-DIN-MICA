@@ -84,6 +84,14 @@ try{
   check('ficha de Pizza · el bloque va en la ficha propia, tras la descripción, con la pizza que enseña',b.dish===ids[0]&&b.product===ids[0]&&b.inCopy&&b.afterDesc&&b.shared===0,JSON.stringify(b));
   check('ficha de Pizza · «Añadir al pedido» con su precio (14,50 €) y en tinta sobre la ficha clara',norm(b.add).includes(euro(14.5))&&/rgb\(21, 21, 19\)/.test(b.color),`${norm(b.add)} · ${b.color}`);
   check('ficha de Pizza · el botón de la bolsa está visible en la ficha',b.bagVisible);
+  const shown=await page.evaluate(()=>document.querySelector('#product-detail [data-upd="price"]')?.textContent||'');
+  check('ficha de Pizza · el precio escrito «14,50» se enseña con su moneda (14,50 €)',norm(shown)===euro(14.5),norm(shown));
+  await closePizza();
+  await page.evaluate(()=>window.RestaurantStudioConfig.set('pizzaSliceOrbit.products.0.price','14,50'));
+  await page.waitForTimeout(400);
+  const stage=await page.evaluate(()=>{const p=document.querySelector('.pp-price');return {t:p?.textContent||'',hidden:!!p?.hidden}});
+  check('escaparate de Pizza · el precio de la pizza activa también lleva su moneda',norm(stage.t)===euro(14.5)&&!stage.hidden,JSON.stringify(stage));
+  await openPizza();
   await page.screenshot({path:path.join(OUT,'01-ficha-pizza.png')});
   await page.locator('#product-detail [data-order-inc]').click();
   await page.locator('#product-detail [data-order-add]').click();
@@ -96,12 +104,16 @@ try{
   check('cerrar · el Pedido deja de seguir la ficha (sin plato en el bloque)',(await page.evaluate(()=>window.RestaurantOrder.state().block))===null);
   await goTo(1);await openPizza();
   b=await blk();
+  const shown12=await page.evaluate(()=>document.querySelector('#product-detail [data-upd="price"]')?.textContent||'');
+  check('ficha de Pizza · el precio «12» se enseña como 12,00 €',norm(shown12)===euro(12),norm(shown12));
   check('otra pizza · al reabrir, el bloque es de la nueva (12 €)',b.dish===ids[1]&&norm(b.add).includes(euro(12)),`${b.dish} · ${norm(b.add)}`);
   await closePizza();
 
   /* 3 · sin precio */
   await goTo(2);await openPizza();
   b=await blk();
+  const shownNull=await page.evaluate(()=>{const p=document.querySelector('#product-detail [data-upd="price"]');return {t:p?.textContent||'',hidden:!!p?.hidden}});
+  check('ficha de Pizza · sin precio, la ficha no enseña ninguna cifra',shownNull.t===''&&shownNull.hidden,JSON.stringify(shownNull));
   check('sin precio · «a consultar» y sin «Añadir»',b.dish===ids[2]&&b.reason==='ask'&&!b.add,JSON.stringify(b));
   await closePizza();
 

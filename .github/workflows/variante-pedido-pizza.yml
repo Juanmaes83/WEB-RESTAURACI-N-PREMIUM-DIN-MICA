@@ -8,6 +8,7 @@ on:
       - 'class21-unified-product-detail.js'
       - 'styles-v21.css'
       - 'class11-pizza-slice-orbit.js'
+      - 'class12-pizza-premium.js'
       - 'tests/variant-order-pizza-e2e.mjs'
       - '.github/workflows/variante-pedido-pizza.yml'
 
