@@ -17,13 +17,15 @@ html:not([data-dish-detail="open"]) .ord-bag-detail{display:none}
 
 /* bloque de la ficha */
 .ord-block{margin:22px 0 6px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:14px;color:var(--paper,#ece6da)}
-.ord-extras{border:0;margin:0;padding:0;display:grid;gap:8px}
-.ord-extras legend{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
-.ord-extra{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid rgba(255,255,255,.14);
+.ord-extras,.ord-variants{border:0;margin:0;padding:0;display:grid;gap:8px}
+.ord-extras legend,.ord-variants legend{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.ord-extra,.ord-variant{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid rgba(255,255,255,.14);
   border-radius:12px;cursor:pointer;font-size:14px}
-.ord-extra:has(input:checked){border-color:var(--accent,#d8ff4f);background:rgba(255,255,255,.05)}
-.ord-extra input{accent-color:var(--accent,#d8ff4f);width:16px;height:16px}
-.ord-extra b{font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+.ord-extra:has(input:checked),.ord-variant:has(input:checked){border-color:var(--accent,#d8ff4f);background:rgba(255,255,255,.05)}
+.ord-extra input,.ord-variant input{accent-color:var(--accent,#d8ff4f);width:16px;height:16px}
+.ord-extra b,.ord-variant b{font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+.ord-variants{margin-bottom:4px}
+.ord-variant-label{display:block;font-size:12px;opacity:.85}
 .ord-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ord-qty{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
 .ord-qty button{width:40px;height:44px;border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer}

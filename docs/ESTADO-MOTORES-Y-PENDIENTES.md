@@ -202,7 +202,7 @@ Un foco sigue al cursor y deja ver una segunda foto alineada bajo la primera: el
 
 > Hecho el 10/12/2026: 49/49 en la prueba, y vídeos en `tests/video/turntable-*.mp4`. Detalle en `docs/CLASS-34-TURNTABLE.md`.
 > **Conectado con Pedido:** en la rama de revisión, las raciones elegidas en la ficha llegan a la bolsa real de Class 32.
-> **Pendiente:** las raciones son cantidades (1, 2, 3); para «media / entera» con precio propio, antes hay que añadir variantes de precio al Pedido.
+> ~~**Pendiente:** las raciones son cantidades (1, 2, 3); para «media / entera» con precio propio, antes hay que añadir variantes de precio al Pedido.~~ **HECHO (13/12/2026):** el Pedido tiene variantes de precio por plato (`modules.order.variants`) y la ficha de la Mesa giratoria deja elegir la variante además de las raciones (ver `docs/CLASS-32-ORDER.md`, «Variantes de precio»).
 
 Bandeja giratoria (lazy Susan) vista en tres cuartos, con los platos alrededor. El plato de delante da su ficha. Con un clic, la mesa se desenfoca y el plato pasa a una ficha con opciones, enlazada con Pedido.
 

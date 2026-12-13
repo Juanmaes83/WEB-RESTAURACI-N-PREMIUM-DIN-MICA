@@ -125,3 +125,8 @@ Lo que prueba:
 
 - Las raciones son cantidad (1, 2, 3…), no tamaños con precio distinto, porque Class 32 no tiene variantes de precio. Si se quieren «media / entera» con precio propio, hay que ampliar antes el Pedido.
 - Con más de 8 platos, los del fondo quedan pequeños. El máximo es 12.
+
+## Variantes de precio del Pedido (13/12/2026)
+
+Si el plato tiene variantes en el Pedido (`modules.order.variants`), la ficha de la mesa muestra una fila con cada variante y su precio, encima de las raciones. La primera viene elegida y «Añadir al pedido» lleva la elegida. El estado público (`RestaurantTurntable.state().panel`) incluye `variants` y `varSel`.
+

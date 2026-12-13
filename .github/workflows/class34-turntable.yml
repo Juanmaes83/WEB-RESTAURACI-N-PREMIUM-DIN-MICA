@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'class34-turntable-*.js'
+      - 'class32-order-*.js'
       - 'styles-v34.css'
       - 'class4-runtime-guard.js'
       - 'class4-config.js'

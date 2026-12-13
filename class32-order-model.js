@@ -29,6 +29,7 @@
       title:'Tu pedido',
       add:'Añadir al pedido',
       extras:'Extras',
+      variant:'Ración',
       quantity:'Cantidad',
       total:'Total',
       empty:'Todavía no has añadido ningún plato.',
@@ -53,6 +54,10 @@
     drinks:{enabled:true},
     commonExtras:[],
     dishExtras:{},
+    /* VARIANTES DE PRECIO (media / entera, copa / botella de la casa…): por plato, una LISTA
+       [{dishId, options:[{id,label,price}]}]. Con variantes, el precio de la línea es el de la
+       variante elegida (el de la carta deja de contar) y los extras se suman encima. */
+    variants:{},
     unavailable:[],
     /* VARIANTE 5.16 · contador de hornada: unidades del día por plato. `items` es una LISTA [{dishId, units}]
        (como dishExtras: al importar otro restaurante se sustituye entera). Un plato sin unidades no tiene límite. */
@@ -102,6 +107,13 @@
     if(!label||price===null)return null;
     return {id:text(x.id)||`extra-${i+1}`,label,price};
   }
+  function normVariant(x,i){
+    if(!x||typeof x!=='object')return null;
+    const label=text(x.label);
+    const price=parsePrice(x.price);
+    if(!label||price===null)return null;
+    return {id:text(x.id)||`variante-${i+1}`,label,price};
+  }
   function normalize(input){
     const c=input&&typeof input==='object'?input:{};
     const base=clone(DEFAULTS);
@@ -115,6 +127,14 @@
     const src=c.dishExtras;
     const pairs=Array.isArray(src)?src.map(e=>[text(e?.dishId),e?.extras]):Object.entries(src&&typeof src==='object'?src:{});
     pairs.forEach(([id,list])=>{if(id&&Array.isArray(list))dishExtras[id]=list.map(normExtra).filter(Boolean)});
+    const variants={};
+    const vsrc=c.variants;
+    const vpairs=Array.isArray(vsrc)?vsrc.map(e=>[text(e?.dishId),e?.options]):Object.entries(vsrc&&typeof vsrc==='object'?vsrc:{});
+    vpairs.forEach(([id,list])=>{
+      if(!id||!Array.isArray(list))return;
+      const seen=new Set(),opts=list.map(normVariant).filter(v=>v&&!seen.has(v.id)&&seen.add(v.id));
+      if(opts.length)variants[id]=opts;
+    });
     return {
       enabled:c.enabled===true,
       currency:text(c.currency)||base.currency,
@@ -136,6 +156,7 @@
       drinks:{enabled:c.drinks?.enabled!==false},
       commonExtras:(Array.isArray(c.commonExtras)?c.commonExtras:[]).map(normExtra).filter(Boolean),
       dishExtras,
+      variants,
       unavailable:(Array.isArray(c.unavailable)?c.unavailable:[]).map(text).filter(Boolean),
       batch:normBatch(c.batch,base.batch)
     };
@@ -242,27 +263,39 @@
       if(!d||!d.id||d.enabled===false)return;
       const price=parsePrice(d.price);
       if(isDrink(d.id))return;
+      const variants=c.variants?.[d.id]||[];
+      const priced=variants.length>0||price!==null;
       map.set(d.id,{
         id:d.id,name:text(d.name)||d.id,price,
         image:typeof d.image==='string'?d.image:(d.image?.src||d.depthCarousel?.asset||''),
-        orderable:price!==null&&!c.unavailable.includes(d.id),
-        reason:price===null?'ask':c.unavailable.includes(d.id)?'unavailable':'',
-        extras:[...c.commonExtras,...(c.dishExtras[d.id]||[])]
+        orderable:priced&&!c.unavailable.includes(d.id),
+        reason:!priced?'ask':c.unavailable.includes(d.id)?'unavailable':'',
+        extras:[...c.commonExtras,...(c.dishExtras[d.id]||[])],
+        variants
       });
     });
     return map;
   }
   const extrasFor=(cat,dishId)=>cat.get(dishId)?.extras||[];
+  const variantsFor=(cat,dishId)=>cat.get(dishId)?.variants||[];
+  /* la variante válida para un plato: la pedida si existe; si no, la primera; '' si no tiene */
+  function variantOf(cat,dishId,variant){
+    const vs=variantsFor(cat,dishId);
+    if(!vs.length)return '';
+    return vs.some(v=>v.id===variant)?variant:vs[0].id;
+  }
 
   /* ---------- bolsa ---------- */
-  const lineKey=(dishId,extras=[])=>[dishId,...[...new Set(extras)].sort()].join('|');
-  function add(bag,{dishId,qty=1,extras=[]}){
+  /* sin variante, la clave es la de siempre (las bolsas guardadas siguen valiendo) */
+  const lineKey=(dishId,extras=[],variant='')=>[variant?`${dishId}@${variant}`:dishId,...[...new Set(extras)].sort()].join('|');
+  function add(bag,{dishId,qty=1,extras=[],variant=''}){
     const list=Array.isArray(bag)?clone(bag):[];
     const q=Math.max(1,Math.floor(num(qty,1)));
     const ex=[...new Set(extras)].sort();
-    const key=lineKey(dishId,ex);
+    const v=text(variant);
+    const key=lineKey(dishId,ex,v);
     const hit=list.find(l=>l.key===key);
-    if(hit)hit.qty+=q;else list.push({key,dishId,extras:ex,qty:q});
+    if(hit)hit.qty+=q;else list.push({key,dishId,extras:ex,qty:q,...(v?{variant:v}:{})});
     return list;
   }
   function setQty(bag,key,qty){
@@ -276,15 +309,19 @@
     return (Array.isArray(bag)?bag:[]).filter(l=>l&&cat.get(l.dishId)?.orderable&&num(l.qty,0)>0).map(l=>{
       const valid=new Set(extrasFor(cat,l.dishId).map(x=>x.id));
       const extras=[...new Set(l.extras||[])].filter(id=>valid.has(id)).sort();
-      return {key:lineKey(l.dishId,extras),dishId:l.dishId,extras,qty:Math.floor(num(l.qty,1))};
+      const variant=variantOf(cat,l.dishId,text(l.variant));
+      return {key:lineKey(l.dishId,extras,variant),dishId:l.dishId,extras,qty:Math.floor(num(l.qty,1)),...(variant?{variant}:{})};
     }).reduce((acc,l)=>{const hit=acc.find(a=>a.key===l.key);if(hit)hit.qty+=l.qty;else acc.push(l);return acc},[]);
   }
 
-  function unitPrice(cat,dishId,extras=[]){
+  function unitPrice(cat,dishId,extras=[],variant=''){
     const d=cat.get(dishId);
-    if(!d||d.price===null)return null;
+    if(!d)return null;
+    const vs=d.variants||[];
+    const base=vs.length?vs.find(v=>v.id===variantOf(cat,dishId,variant)).price:d.price;
+    if(base===null)return null;
     const ex=extrasFor(cat,dishId);
-    return round2(d.price+extras.reduce((s,id)=>s+(ex.find(x=>x.id===id)?.price||0),0));
+    return round2(base+extras.reduce((s,id)=>s+(ex.find(x=>x.id===id)?.price||0),0));
   }
 
   function fill(tpl,vars){return String(tpl).replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m)}
@@ -293,9 +330,10 @@
     const c=cfg&&cfg.labels?cfg:normalize(cfg);
     const lines=sanitize(bag,cat).map(l=>{
       const d=cat.get(l.dishId),ex=extrasFor(cat,l.dishId);
-      const unit=unitPrice(cat,l.dishId,l.extras);
+      const unit=unitPrice(cat,l.dishId,l.extras,l.variant);
+      const variantLabel=l.variant?(d.variants||[]).find(v=>v.id===l.variant)?.label||'':'';
       return {...l,name:d.name,image:d.image,extraLabels:l.extras.map(id=>ex.find(x=>x.id===id)?.label).filter(Boolean),
-        unit,total:round2(unit*l.qty)};
+        variantLabel,unit,total:round2(unit*l.qty)};
     });
     const subtotal=round2(lines.reduce((s,l)=>s+l.total,0));
     const count=lines.reduce((s,l)=>s+l.qty,0);
@@ -313,7 +351,7 @@
     const c=cfg&&cfg.labels?cfg:normalize(cfg);
     const out=[c.output.whatsapp.intro,''];
     t.lines.forEach(l=>{
-      out.push(`${l.qty} × ${l.name} — ${format(l.total,c)}`);
+      out.push(`${l.qty} × ${l.name}${l.variantLabel?` (${l.variantLabel})`:''} — ${format(l.total,c)}`);
       if(l.extraLabels.length)out.push(`   + ${l.extraLabels.join(', ')}`);
     });
     out.push('',`${c.labels.total}: ${format(t.subtotal,c)}`);
@@ -341,8 +379,14 @@
     const list=Array.isArray(src)?src.filter(e=>e?.dishId!==id):Object.entries(src&&typeof src==='object'?src:{}).filter(([k])=>k!==id).map(([dishId,ex])=>({dishId,extras:ex}));
     return [...list,{dishId:id,extras}];
   }
+  /* lo mismo para las variantes: una lista vacía quita el plato de la lista */
+  const rawDishVariants=(src,id)=>(Array.isArray(src)?src.find(e=>e?.dishId===id)?.options:src?.[id])||[];
+  function withDishVariants(src,id,options){
+    const list=Array.isArray(src)?src.filter(e=>e?.dishId!==id):Object.entries(src&&typeof src==='object'?src:{}).filter(([k])=>k!==id).map(([dishId,o])=>({dishId,options:o}));
+    return Array.isArray(options)&&options.length?[...list,{dishId:id,options}]:list;
+  }
 
-  const api=Object.freeze({rawDishExtras,withDishExtras,DEFAULTS,MODES,parsePrice,format,normalize,catalog,extrasFor,lineKey,add,setQty,remove,
+  const api=Object.freeze({rawDishExtras,withDishExtras,rawDishVariants,withDishVariants,variantsFor,variantOf,DEFAULTS,MODES,parsePrice,format,normalize,catalog,extrasFor,lineKey,add,setQty,remove,
     sanitize,unitPrice,totals,orderText,phoneDigits,validPhone,whatsappUrl,validLink,reference,fill,
     dayKey,inBag,batchLeft,batchInfo,clampBag,addSold,withBatchUnits,
     DRINK_PREFIX,SERVINGS,drinkId,isDrink,drinks});

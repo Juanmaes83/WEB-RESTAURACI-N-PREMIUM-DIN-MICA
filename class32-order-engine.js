@@ -143,6 +143,7 @@
     const dish=cat.get(id);
     let block=$('[data-order-block]',copy);
     const prevExtras=block&&block.dataset.dish===id?new Set($$('[data-order-extra]:checked',block).map(i=>i.value)):new Set();
+    const prevVariant=block&&block.dataset.dish===id?blockVariant(block):'';
     /* junto al precio y la descripción: en una ficha larga, al final quedaría escondido */
     if(!block){block=el('div','ord-block');block.dataset.orderBlock='1';
       const anchor=$('#detail-description',copy);
@@ -164,6 +165,17 @@
     }
     delete block.dataset.orderSoldOut;
     blockQty=Math.max(1,hb.limited?Math.min(blockQty,hb.left):blockQty);
+    /* variantes de precio (media / entera…): una sola elegida, la primera por defecto */
+    if(dish.variants?.length){
+      const fs=el('fieldset','ord-variants');fs.append(el('legend','',c.labels.variant));
+      const chosen=M.variantOf(cat,id,prevVariant);
+      dish.variants.forEach(v=>{
+        const l=el('label','ord-variant');const i=el('input');i.type='radio';i.name=`ord-variant-${id}`;i.value=v.id;i.dataset.orderVariant=v.id;i.checked=v.id===chosen;
+        i.addEventListener('change',updateBlockTotal);
+        l.append(i,el('span','',v.label),el('b','',M.format(v.price,c)));fs.append(l);
+      });
+      block.append(fs);
+    }
     if(dish.extras.length){
       const fs=el('fieldset','ord-extras');fs.append(el('legend','',c.labels.extras));
       dish.extras.forEach(x=>{
@@ -189,18 +201,19 @@
     updateBlockTotal();
   }
   function blockExtras(block=$('[data-order-block]')){return block?$$('[data-order-extra]:checked',block).map(i=>i.value):[]}
+  function blockVariant(block=$('[data-order-block]')){return block?$('[data-order-variant]:checked',block)?.value||'':''}
   function updateBlockTotal(){
     const block=$('[data-order-block]');if(!block||!blockDish)return;
-    const unit=M.unitPrice(cat,blockDish,blockExtras(block));
+    const unit=M.unitPrice(cat,blockDish,blockExtras(block),blockVariant(block));
     const out=$('[data-order-qty]',block);if(out)out.textContent=String(blockQty);
     const dec=$('[data-order-dec]',block);if(dec)dec.disabled=blockQty<=1;
     const hb=batchOf(blockDish),inc=$('[data-order-inc]',block);if(inc)inc.disabled=hb.limited&&blockQty>=hb.left;
     const t=$('[data-order-line-total]',block);if(t)t.textContent=unit===null?'':` · ${M.format(unit*blockQty,c)}`;
   }
   function addFromBlock(block){
-    const id=block.dataset.dish,qty=blockQty,extras=blockExtras(block);
+    const id=block.dataset.dish,qty=blockQty,extras=blockExtras(block),variant=blockVariant(block);
     const from=$('#detail-visual img')||$('#detail-visual .orbit-dish')||block;
-    if(!add(id,{qty,extras,from}))return;
+    if(!add(id,{qty,extras,variant,from}))return;
     blockQty=1;
     $$('[data-order-extra]',block).forEach(i=>{i.checked=false});
     updateBlockTotal();
@@ -239,6 +252,7 @@
     const li=el('li','ord-line');li.dataset.orderLine=l.key;
     const th=el('img','ord-thumb');th.alt='';if(l.image)th.src=l.image;else th.hidden=true;
     const info=el('div','ord-info');info.append(el('strong','',l.name));
+    if(l.variantLabel){const v=el('small','ord-variant-label',l.variantLabel);v.dataset.orderLineVariant=l.variant;info.append(v)}
     if(l.extraLabels.length)info.append(el('small','',`+ ${l.extraLabels.join(', ')}`));
     info.append(el('small','ord-unit',`${M.format(l.unit,c)} / ud.`));
     const q=el('div','ord-qty ord-qty-sm');q.setAttribute('role','group');q.setAttribute('aria-label',`${c.labels.quantity}: ${l.name}`);
@@ -326,17 +340,19 @@
 
   /* ---------- acciones ---------- */
   function announce(t){if(nodes.live){nodes.live.textContent='';requestAnimationFrame(()=>{if(nodes.live)nodes.live.textContent=t})}}
-  function add(dishId,{qty=1,extras=[],from=null}={}){
+  function add(dishId,{qty=1,extras=[],variant='',from=null}={}){
     if(!mounted)return false;
     const dish=cat.get(dishId);
     if(!dish?.orderable)return false;
     const valid=new Set(dish.extras.map(x=>x.id));
     const hb=batchOf(dishId);
     if(hb.limited){if(hb.left<=0){announce(`${dish.name}: ${hb.text}`);return false}qty=Math.min(Math.max(1,Math.floor(Number(qty)||1)),hb.left)}
-    bag=M.add(bag,{dishId,qty,extras:extras.filter(x=>valid.has(x))});
+    const v=M.variantOf(cat,dishId,String(variant||''));
+    bag=M.add(bag,{dishId,qty,extras:extras.filter(x=>valid.has(x)),variant:v});
     sent=false;
     commit();
-    announce(`Añadido: ${qty} × ${dish.name}`);
+    const vl=v?dish.variants.find(x=>x.id===v)?.label:'';
+    announce(`Añadido: ${qty} × ${dish.name}${vl?` (${vl})`:''}`);
     fly(from,dish.image);
     return true;
   }
@@ -352,7 +368,7 @@
     const t=M.totals(bag,cat,c);if(!t.lines.length)return;
     const ref=M.reference();
     lastOrder={ref,mode:'simulated',at:new Date().toISOString(),count:t.count,total:t.subtotal,
-      lines:t.lines.map(l=>({dishId:l.dishId,name:l.name,qty:l.qty,extras:l.extraLabels,total:l.total})),
+      lines:t.lines.map(l=>({dishId:l.dishId,name:l.name,qty:l.qty,extras:l.extraLabels,...(l.variantLabel?{variant:l.variantLabel}:{}),total:l.total})),
       text:M.orderText(t,c,{...formValues(),ref})};
     /* 5.16 · el pedido confirmado cuenta como vendido hoy */
     if(c.batch.enabled){sold=M.addSold(soldToday(),t.lines);saveSold()}
@@ -472,6 +488,8 @@
     add:(id,opts={})=>add(id,{...opts,from:opts.from instanceof Element?opts.from:null}),
     /* ¿se puede pedir ahora este plato o bebida? (para que otros motores enseñen o no su botón) */
     orderable:id=>mounted&&cat.get(id)?.orderable===true,
+    /* variantes de precio de un plato [{id,label,price}] (vacío = sin variantes) */
+    variants:id=>JSON.parse(JSON.stringify(cat.get(id)?.variants||[])),
     /* VARIANTE 5.10 · otros módulos (la caja de regalo) dejan su texto en la nota del pedido, sin repetirlo */
     addNote(text){
       const v=String(text??'').trim(),ta=nodes.drawer&&$('[data-order-note]',nodes.drawer);if(!v||!ta)return false;
@@ -488,7 +506,7 @@
     resetBatchDay(){sold={};soldDay=M.dayKey();saveSold();if(mounted)commit();return true},
     state(){
       const t=M.totals(bag,cat,c),info=mounted?checkoutInfo(t):null;
-      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras})),
+      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{})})),
         goal:t.goal,mode:c.output.mode,open:!!nodes.drawer?.classList.contains('is-open'),block:blockDish,
         checkout:info&&{mode:info.mode,href:info.href,disabled:info.disabled},sent,reduced:reduced.matches,
         batch:{enabled:c.batch.enabled,day:soldDay,sold:{...soldToday()},

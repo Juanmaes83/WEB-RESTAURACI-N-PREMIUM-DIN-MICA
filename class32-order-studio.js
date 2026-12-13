@@ -48,6 +48,25 @@
     return box;
   }
 
+  /* variantes de precio de un plato (media / entera…): etiqueta y precio; vacío = sin variantes */
+  function variantsEditor(dishId,list,write){
+    const box=el('div','ord-s-extras ord-s-variants');box.dataset.ordVariants=dishId;
+    list.forEach((x,i)=>{
+      const row=el('div','ord-s-extra');
+      const label=el('input');label.type='text';label.value=x.label||'';label.placeholder='Variante';label.dataset.ordVariantLabel=`${dishId}:${i}`;
+      const price=el('input');price.type='text';price.inputMode='decimal';price.value=x.price??'';price.placeholder='Precio';price.dataset.ordVariantPrice=`${dishId}:${i}`;
+      const rm=el('button','','Quitar');rm.type='button';rm.dataset.ordVariantRemove=`${dishId}:${i}`;
+      const commit=()=>{const l=clone(list);l[i]={...l[i],label:label.value,price:M().parsePrice(price.value)??price.value};write(l)};
+      label.addEventListener('change',commit);price.addEventListener('change',commit);
+      rm.onclick=()=>write(list.filter((_,k)=>k!==i));
+      row.append(label,price,rm);box.append(row);
+    });
+    const add=el('button','','Añadir variante');add.type='button';add.dataset.ordVariantAdd=dishId;
+    add.onclick=()=>write([...list,{id:`variante-${Date.now().toString(36)}`,label:list.length?'Entera':'Media',price:list.length?(list[list.length-1].price||0):1}]);
+    box.append(add);
+    return box;
+  }
+
   /* 5.16 · lo vendido hoy vive en el navegador (nivel 1): para probar, se puede empezar el día de nuevo */
   function batchReset(){
     const w=el('div','ord-s-field');
@@ -92,6 +111,9 @@
       const hint=el('small','ord-s-hint',info?.price===null?'Sin precio legible el plato queda «a consultar» y no se puede añadir. El precio se edita en «Platos».':'El precio se edita en «Platos».');
       const dishList=clone(M().rawDishExtras(raw.dishExtras,d.id))||[];
       const ed=extrasEditor(d.id,dishList,l=>set(`${KEY}.dishExtras`,M().withDishExtras(clone(get(`${KEY}.dishExtras`)),d.id,l)));
+      const varList=clone(M().rawDishVariants(raw.variants,d.id))||[];
+      const ved=variantsEditor(d.id,varList,l=>set(`${KEY}.variants`,M().withDishVariants(clone(get(`${KEY}.variants`)),d.id,l)));
+      const vhint=el('small','ord-s-hint','Con variantes, el precio es el de la variante elegida (el de la carta deja de contar); los extras se suman encima.');
       const see=el('button','','Ver la ficha ↗');see.type='button';see.dataset.ordShow=d.id;see.onclick=()=>show(d.id);
       /* 5.16 · unidades de hoy (vacío = sin límite) y lo que queda ahora */
       const bw=el('label','ord-s-field');const bi=el('input');bi.type='number';bi.min='0';bi.step='1';bi.inputMode='numeric';bi.placeholder='Sin límite';
@@ -101,7 +123,7 @@
       bw.append(el('span','','Unidades de hoy (hornada)'),bi);
       const bh=el('small','ord-s-hint',!s.batch.enabled?'El contador de hornada está apagado (arriba).':bnow?.limited?`Ahora: ${bnow.text} · vendidas hoy ${bnow.sold} · en la bolsa ${bnow.inBag}`:'Sin límite: no se muestra contador.');
       bh.dataset.ordBatchNow=d.id;
-      card.append(sum,orderable,hint,el('p','ord-s-sub','Extras de este plato'),ed,bw,bh,see);
+      card.append(sum,orderable,hint,el('p','ord-s-sub','Variantes de precio (media / entera…)'),ved,vhint,el('p','ord-s-sub','Extras de este plato'),ed,bw,bh,see);
       body.append(card);
     });
     const st=panel.querySelector('[data-ord-status]');
@@ -144,6 +166,7 @@
       el('p','ord-s-sub','Textos'),
       field('Botón «Pedido»',{value:s.labels.bag,path:`${KEY}.labels.bag`}),
       field('Título de la bolsa',{value:s.labels.title,path:`${KEY}.labels.title`}),
+      field('Nombre de las variantes en la ficha',{value:s.labels.variant,path:`${KEY}.labels.variant`}),
       field('Botón de añadir',{value:s.labels.add,path:`${KEY}.labels.add`}));
     const common=el('div');common.dataset.ordCommon='1';
     const body=el('div','ord-s-body');body.dataset.ordBody='1';

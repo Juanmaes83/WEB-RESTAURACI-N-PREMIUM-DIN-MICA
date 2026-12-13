@@ -74,6 +74,22 @@ const priceOf=s=>Number(String(s).replace(/[^0-9,.]/g,'').replace(',','.'));
   const off=M.catalog([],M.normalize({drinks:{enabled:false}}),dr);
   check('modelo · sin bebidas en el pedido (Studio) o sin Bodega: salen del catálogo y de la bolsa',
     off.size===0&&M.sanitize([{key:'bodega:v1:copa',dishId:'bodega:v1:copa',extras:[],qty:1}],off).length===0&&M.normalize({}).drinks.enabled===true);
+  /* VARIANTES DE PRECIO: media / entera con precio propio; los extras se suman encima */
+  const cfgV=M.normalize({variants:[{dishId:'p',options:[{id:'media',label:'Media',price:'9 €'},{id:'entera',label:'Entera',price:16},{label:'',price:3},{id:'media',label:'Repetida',price:1}]}],
+    dishExtras:[{dishId:'p',extras:[{id:'bur',label:'Burrata',price:3}]}]});
+  const catV=M.catalog([{id:'p',name:'Pizza',price:'según tamaño'},{id:'a',name:'Plato A',price:10}],cfgV);
+  check('modelo · variantes: se quedan las válidas, sin repetir id, y con variantes se puede pedir aunque la carta no tenga precio legible',
+    cfgV.variants.p.map(v=>v.id).join()==='media,entera'&&catV.get('p').orderable&&catV.get('p').variants.length===2&&catV.get('a').variants.length===0,JSON.stringify(cfgV.variants));
+  let bagV=M.add([],{dishId:'p',variant:'entera',extras:['bur']});bagV=M.add(bagV,{dishId:'p'});bagV=M.add(bagV,{dishId:'a',variant:'zz'});bagV=M.add(bagV,{dishId:'p',variant:'entera',extras:['bur']});
+  const tV=M.totals(bagV,catV,cfgV);
+  check('modelo · variantes: precio de la variante + extras, una línea por variante, sin variante → la primera, variante falsa en un plato sin variantes → fuera',
+    JSON.stringify(tV.lines.map(l=>[l.key,l.variant||'',l.unit,l.qty]))===JSON.stringify([['p@entera|bur','entera',19,2],['p@media','media',9,1],['a','',10,1]])&&tV.subtotal===57,
+    JSON.stringify(tV.lines.map(l=>[l.key,l.unit,l.qty])));
+  check('modelo · variantes: el texto del pedido dice cuál y una bolsa guardada sin variantes sigue igual',
+    M.orderText(tV,cfgV).includes('2 × Pizza (Entera)')&&M.lineKey('a',['x'])==='a|x'&&M.sanitize([{key:'a',dishId:'a',extras:[],qty:2}],catV)[0].key==='a');
+  check('modelo · variantes: la lista guardada se edita plato a plato y vacía quita el plato',
+    JSON.stringify(M.withDishVariants([{dishId:'p',options:[{id:'m'}]},{dishId:'q',options:[{id:'n'}]}],'p',[]))==='[{"dishId":"q","options":[{"id":"n"}]}]'
+    &&M.rawDishVariants([{dishId:'q',options:[{id:'n'}]}],'q')[0].id==='n'&&M.withDishVariants(null,'r',[{id:'x'}]).length===1);
   check('modelo · un plato cuyo id empieza por «bodega:» no se cuela como bebida',!M.catalog([{id:'bodega:x:copa',name:'x',price:5}],M.normalize({}),[]).has('bodega:x:copa'));
 }
 
@@ -298,6 +314,62 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
   const r=await page.evaluate(()=>({ghosts:window.__ghosts,count:window.RestaurantOrder.state().count}));
   check('movimiento reducido · sin vuelo, el contador sube igual',r.ghosts===0&&r.count===1,JSON.stringify(r));
   check('movimiento reducido · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+/* ------------------------------------------- 3b · variantes de precio (media / entera) */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage(),errors=await boot(page,{enable:false});
+  await page.locator('.studio-open').first().click();
+  await page.waitForFunction(()=>document.body.classList.contains('studio-open'),null,{timeout:20000});
+  await page.waitForSelector('#studio .studio-nav [data-panel="order"]',{timeout:20000});
+  await page.locator('#studio .studio-nav [data-panel="order"]').click();
+  await page.waitForSelector('#studio section.ord-s-panel:not([hidden])');
+  await page.locator(`#studio [data-ord-path="${KEY}.enabled"]`).check();
+  await ready(page);
+  const A=await page.evaluate(()=>window.RestaurantStudioConfig.get('dishes').filter(d=>d.enabled!==false)[0].id);
+  const card=page.locator(`#studio details[data-ord-dish="${A}"]`);
+  if(!await card.evaluate(d=>d.open))await card.locator('summary').click();
+  await card.locator(`[data-ord-variant-add="${A}"]`).click();
+  await page.waitForFunction(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id).length===1,[KEY,A]);
+  await card.locator(`[data-ord-variant-add="${A}"]`).click();
+  await page.waitForFunction(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id).length===2,[KEY,A]);
+  await card.locator(`[data-ord-variant-price="${A}:0"]`).fill('12,50');await card.locator(`[data-ord-variant-price="${A}:0"]`).dispatchEvent('change');
+  await card.locator(`[data-ord-variant-label="${A}:1"]`).fill('Entera');await card.locator(`[data-ord-variant-label="${A}:1"]`).dispatchEvent('change');
+  await card.locator(`[data-ord-variant-price="${A}:1"]`).fill('21');await card.locator(`[data-ord-variant-price="${A}:1"]`).dispatchEvent('change');
+  await page.waitForFunction(([k,id])=>{const v=window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id);return v[0]?.price===12.5&&v[1]?.label==='Entera'&&v[1]?.price===21},[KEY,A],{timeout:5000}).catch(()=>{});
+  const saved=await page.evaluate(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id),[KEY,A]);
+  check('variantes · Studio: «Añadir variante» dos veces, etiqueta y precio se guardan en la configuración',
+    saved.length===2&&saved[0].label==='Media'&&saved[0].price===12.5&&saved[1].label==='Entera'&&saved[1].price===21,JSON.stringify(saved));
+  await card.locator(`[data-ord-show="${A}"]`).click();
+  await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector(`[data-order-block][data-dish="${id}"] [data-order-variant]`),A,{timeout:15000}).catch(()=>{});
+  const vb=await page.evaluate(()=>{const b=document.querySelector('[data-order-block]');return b&&{dish:b.dataset.dish,legend:b.querySelector('.ord-variants legend')?.textContent,
+    opts:[...b.querySelectorAll('[data-order-variant]')].map(i=>({id:i.value,checked:i.checked,text:i.closest('label').textContent})),total:b.querySelector('[data-order-add]')?.textContent||''}});
+  check('variantes · la ficha ofrece las dos con su precio, la primera elegida y el total con su precio',
+    vb&&vb.dish===A&&vb.legend===M.DEFAULTS.labels.variant&&vb.opts.length===2&&vb.opts[0].checked&&vb.opts[0].text.includes(euro(12.5))&&vb.opts[1].text.includes(euro(21))&&vb.total.includes(euro(12.5)),JSON.stringify(vb));
+  await page.locator('[data-order-block] [data-order-variant]').nth(1).check();
+  const t2=await page.evaluate(()=>document.querySelector('[data-order-block] [data-order-add]').textContent);
+  check('variantes · elegir «Entera» cambia el total del botón',t2.includes(euro(21)),t2);
+  await page.locator('[data-order-block] [data-order-add]').click();
+  await page.waitForFunction(()=>window.RestaurantOrder.state().count>0,null,{timeout:5000}).catch(()=>{});
+  const s1=await st(page);
+  const ln=s1.lines.find(l=>l.dishId===A);
+  check('variantes · «Añadir» lleva ESA variante a la bolsa con su precio',ln&&ln.variant===saved[1].id&&ln.variantLabel==='Entera'&&ln.unit===21&&s1.subtotal===21,JSON.stringify(s1.lines));
+  await page.evaluate(()=>window.RestaurantOrder.open());
+  await page.waitForFunction(()=>document.querySelector('.ord-drawer.is-open [data-order-line-variant]'),null,{timeout:5000}).catch(()=>{});
+  const shown=await page.evaluate(()=>document.querySelector('.ord-drawer [data-order-line-variant]')?.textContent||'');
+  check('variantes · la bolsa dice qué variante es',shown==='Entera',shown);
+  await page.evaluate(()=>window.RestaurantOrder.close());
+  await page.evaluate(()=>window.RestaurantStudioConfig.flush?.());
+  await page.reload({waitUntil:'load'});
+  await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
+  await ready(page);
+  const s2=await st(page);
+  check('variantes · recarga: la variante y su precio siguen en la configuración y en la bolsa',
+    s2.lines.some(l=>l.dishId===A&&l.variant===saved[1].id&&l.unit===21)&&await page.evaluate(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id).length===2,[KEY,A]),
+    JSON.stringify(s2.lines));
+  check('variantes · cero errores',errors.length===0,errors.slice(0,3).join(' | '));
   await ctx.close();
 }
 
