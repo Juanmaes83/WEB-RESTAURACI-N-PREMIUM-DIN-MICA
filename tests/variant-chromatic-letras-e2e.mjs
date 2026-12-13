@@ -33,21 +33,24 @@ async function setStyle(page,v){
   await settled(page);
 }
 const goTo=async(page,i)=>{await page.evaluate(n=>window.RestaurantChromaticWipe.goTo(n),i);await settled(page)};
-/* lanza «siguiente» y muestrea la transición */
+/* lanza «siguiente» y muestrea la transición DENTRO de la página, un fotograma por requestAnimationFrame.
+   Antes se muestreaba con page.evaluate cada 25 ms: en un CI cargado cada ida y vuelta tarda mucho más y en la
+   mitad de la transición podía caer una sola muestra (falso «no se interpola», #129). */
 async function sample(page){
-  await page.evaluate(()=>window.RestaurantChromaticWipe.step(1));
-  const frames=[];
-  for(let i=0;i<60;i++){
-    const f=await page.evaluate(()=>{
+  const frames=await page.evaluate(()=>new Promise(done=>{
+    const grab=()=>{
       const s=window.RestaurantChromaticWipe.state(),st=document.querySelector('.cw-stage');
       const giants=[...document.querySelectorAll('.cw-giant')].filter(g=>parseFloat(getComputedStyle(g).opacity)>.5);
       const worlds=[...document.querySelectorAll('.cw-world')].map(w=>({op:parseFloat(getComputedStyle(w).opacity),clip:w.style.clipPath,bg:w.style.getPropertyValue('--cw-bg').trim()}));
       return {p:s.progress,t:s.transition,run:s.runStyle,style:st.dataset.cwStyle,
         text:giants.map(g=>g.textContent.replace(/\u00a0/g,' ')).join('|'),chars:document.querySelectorAll('.cw-giant .cw-ch').length,
         ing:parseFloat(getComputedStyle(document.querySelector('.cw-ingredient')).opacity),worlds};
-    });
-    frames.push(f);if(!f.t&&i>3)break;await page.waitForTimeout(25);
-  }
+    };
+    const frames=[];
+    window.RestaurantChromaticWipe.step(1);
+    const tick=()=>{const f=grab();frames.push(f);if((!f.t&&frames.length>3)||frames.length>=900)done(frames);else requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  }));
   await settled(page);
   return frames;
 }
