@@ -2416,5 +2416,17 @@
   ],
   "model": "nano_banana_flash (Nano Banana 2)",
   "demo": true
+ },
+ "botella-cerveza": {
+  "job": "ff6ed351-6a75-4fed-b709-c3dc791d19ec",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261213_183031_ff6ed351-6a75-4fed-b709-c3dc791d19ec.png",
+  "file": "assets/biblioteca/bodega/botella-cerveza.webp",
+  "post": "recorte local sin modelo (rembg y OpenCV no instalados en esta máquina): silueta por filas a partir del cristal oscuro, ancho del cuerpo interpolado bajo la etiqueta, chapa por contraste con el fondo, contorno suavizado (mediana de 11 filas) y antialias 4×; ajuste al contenido, 900 px en el lado mayor, WebP calidad 84 con transparencia",
+  "bytes": 27526,
+  "sha256": "dbe3a057c110d2409ee430ff69523a88bfd623cc94203bd8cd1cfe3dd40d70e1",
+  "size": [
+   237,
+   900
+  ]
  }
 }

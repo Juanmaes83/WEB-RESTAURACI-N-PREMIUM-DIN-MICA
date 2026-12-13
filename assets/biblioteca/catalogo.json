@@ -609,6 +609,15 @@
     "sha256": "ed896ac10027b5baa8ea80d445699a4cf73076b8c86cf76777d74185f1609b57",
     "job": "10b49628-fb8b-4235-b358-bafb956ed8ca",
     "motor": "cellar"
+   },
+   {
+    "id": "botella-cerveza",
+    "es": "Cerveza",
+    "en": "Beer",
+    "file": "assets/biblioteca/bodega/botella-cerveza.webp",
+    "sha256": "dbe3a057c110d2409ee430ff69523a88bfd623cc94203bd8cd1cfe3dd40d70e1",
+    "job": "ff6ed351-6a75-4fed-b709-c3dc791d19ec",
+    "motor": "cellar"
    }
   ],
   "asiatico": [

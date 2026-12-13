@@ -157,3 +157,7 @@ Lo que prueba:
 - **Idiomas:** los nombres de los platos de «Marida con» sí cambian a inglés; los textos y los vinos de la Bodega no (solo hay un juego de textos por restaurante).
 - Hasta 24 vinos y 3 baldas.
 - El sonido es un ambiente de sala, no una música: el de la referencia era una pieza musical por disco, y aquí no tiene sentido una por vino.
+
+## Actualización 13/12/2026 · la cerveza de MAREA con foto
+
+La cerveza de MAREA salía dibujada: no había foto de botella de cerveza en la biblioteca. Con el «sí» del usuario se generó `assets/biblioteca/bodega/botella-cerveza.webp` (DEMO, Nano Banana 2 `nano_banana_flash`, mismo estilo de prompt que las otras siete botellas). Su procedencia está en `_procedencia/manifiesto-plan.json` y `trabajos.json`, y se regeneraron el catálogo y `bodega/PROVENANCE.md`. `class36-cellar-model.js` asigna ahora la foto al tipo `cerveza`. El recorte del fondo se hizo con un método local sin modelo, porque en esta máquina no hay rembg ni OpenCV: está descrito en `trabajos.json`. Prueba nueva en `tests/class36-cellar-e2e.mjs`: falla sin el cambio y pasa con él.

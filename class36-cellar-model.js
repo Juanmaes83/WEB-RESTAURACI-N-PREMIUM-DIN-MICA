@@ -157,7 +157,7 @@
      bodega nunca sale con botellas dibujadas por descuido, tampoco en un proyecto ya
      guardado. El restaurante puede pedir las dibujadas con bottle.photos='drawn'. */
   const LIBRARY_BOTTLES=Object.freeze({tinto:'botella-tinto',blanco:'botella-blanco',rosado:'botella-rosado',
-    espumoso:'botella-cava',generoso:'botella-jerez',dulce:'botella-jerez'});
+    espumoso:'botella-cava',generoso:'botella-jerez',dulce:'botella-jerez',cerveza:'botella-cerveza'});
   const libraryBottle=type=>LIBRARY_BOTTLES[type]?{src:`assets/biblioteca/bodega/${LIBRARY_BOTTLES[type]}.webp`,library:true}:null;
 
   function normalize(raw,dishes=[]){
