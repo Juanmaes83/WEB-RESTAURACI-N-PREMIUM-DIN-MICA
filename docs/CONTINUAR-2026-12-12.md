@@ -1,6 +1,34 @@
-# Continuar el trabajo (estado al 13/12/2026)
+# Continuar el trabajo (estado al 13/12/2026, noche)
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
+
+## Actualización 13/12/2026 (noche): los cuatro encargos del usuario
+
+El usuario pidió, en este orden:
+1. Class 9, escenas 3 y 4;
+2. la foto de la botella de cerveza de MAREA;
+3. el tiempo sin pagar;
+4. la puerta de la fase 1C sin perder ninguno de los 18 motores, y arreglar todos los errores encontrados.
+
+Supabase quedaba para el final.
+
+| PR | Qué | Estado |
+|---|---|---|
+| #146 | **Class 9 · escenas 3 y 4 con su plato.** Dos ediciones DEMO con Nano Banana de los másteres de mano: el pulpo pasa a alcachofas a la brasa y el poke a lubina sellada. Procedencia en `MANO+OBJETO/PROVENANCE-DEMO.md`. Dedo: 9,0/1,72 % y 16,1/4,68 %, dentro del umbral. SCENE_CONSISTENCY_PASS. | fusionada, en producción |
+| #147 | **MAREA · botella de cerveza con foto.** DEMO Nano Banana, recortada en local; `LIBRARY_BOTTLES.cerveza`. La prueba de Class 50 ya cuenta las botellas en el catálogo y no a mano. | fusionada, en producción |
+| #148 | **Tiempo gratis también para uso comercial: MET Norway** (`api.met.no`, CC BY 4.0, sin clave), ahora la fuente de serie. Open-Meteo se puede elegir en el Studio, también con un servidor Open-Meteo propio (AGPL). | fusionada, en producción (comprobado: fuente de serie `met-norway`, 0 errores) |
+| #149 | **Puerta 1C 50/50 con los 18 motores.** Fallo real: Circular seguía guardando su perfil en `localStorage` dentro de la shell. El puente ahora intercepta en `Storage.prototype`, con contraprueba. Expectativas caducadas actualizadas. Class 22 47/47 y Memories 67/67 (41.56: solo se admite el iframe de la Preview real). Workflow nuevo `phase-1c-gate.yml`, filtrado por rutas (su job `gate` pasó en CI). | fusionada, en producción |
+
+**Lo que decide el usuario**
+- **Condiciones de MET Norway:** las debe leer y aceptar una persona (no un agente) antes de publicar: https://api.met.no/doc/TermsOfService
+  - Piden menos de 20 peticiones por segundo en total y la atribución, que ya sale en el diálogo.
+  - Si el tráfico crece, piden un servidor intermedio con caché, que se configura en «Servidor de la previsión».
+- **Supabase #60/#62** (borradores, sin tocar):
+  - #60 (migración de proyectos privados) se fusiona con `main` sin conflictos.
+  - #62 (persistencia en Studio y Preview) tiene conflictos en `app-v4.js` y `class8-depth-carousel.js` (424 commits detrás).
+  - **No hay un proyecto Supabase de Restauración.** `rubik-preview` existe, pero no es de este producto y no debe usarse.
+  - Hace falta crear un proyecto dedicado (decisión y posible coste del usuario) antes de aplicar las migraciones y probar en dos equipos.
+- **Créditos Higgsfield:** tres generaciones Nano Banana (dos ediciones y la botella). El saldo era de unos 427 antes.
 
 ## Actualización 13/12/2026 (tarde): pendientes del 13/12, en `main`
 
