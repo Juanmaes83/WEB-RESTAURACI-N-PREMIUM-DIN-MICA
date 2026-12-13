@@ -1,6 +1,60 @@
-# Continuar el trabajo (estado al 12/12/2026, noche)
+# Continuar el trabajo (estado al 13/12/2026)
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
+
+## Actualización 13/12/2026: Studio completo, Reservas rediseñadas y la causa de las fichas que no abrían
+
+**Encargo del usuario (13/12).** Quería ver y personalizar en el Studio todo lo desarrollado: presets DEMO y de laboratorio, Heladería/Composer, helados, bombones, cajas, Visita 2.5D y Bodega con botellas reales. También que la Carta sincronizada enseñe la foto de su plato y que Reservas se rediseñe: botón, mapa de mesas configurable, tiempo de Open-Meteo y foto.
+
+| PR | Qué | Estado |
+|---|---|---|
+| #134 | Carta sincronizada: cada plato con su foto, más la traza `data-class6-open-trace` | Fusionado |
+| #136 | Studio: **Galería** con los 37 presets (DEMO y Laboratorio, «Cargar» con copia), **Módulos de esta web** (20 interruptores + «Editar»), **Biblioteca** (187 imágenes, 25 familias, «Poner en el plato…»), y en Arma tu plato el **surtido de ejemplo** (heladería, pastelería, chocolatería, tapas) | Fusionado |
+| #135 | Bodega: al activarla se ven las botellas reales | Fusionado |
+| #137 | Fichas que no abrían en el CI: causa encontrada y arreglada (ver abajo) | Abierta: CI sin presupuesto |
+| #138 | Reservas: foto, pasos, tiempo de Open-Meteo, preferencias de mesa, zonas redondas y editores en el Studio | Abierta: necesita #137 y CI |
+| #139 | Órbita de carta (de #63) en `main`, sin la capa de plataforma, con prueba propia (15/15 en los dos modos) | Abierta: CI sin presupuesto |
+
+**Por qué fallaban las fichas de vez en cuando (class32/38/40/48)**
+
+Había dos causas distintas.
+
+1. **Plato sin id en la órbita de respaldo.** `class4-runtime-guard` ponía la órbita de respaldo a los 500 ms si `app-v4` no había enganchado la suya, y esos platos no llevaban `data-id` (traza `dish-05:4s-sin-plato`). Ahora el guard espera hasta 3 s y el respaldo sí lleva `data-id`.
+2. **Ficha pedida antes de que la órbita monte sus platos.** Justo tras recargar, se aplica el proyecto guardado y la órbita se vuelve a montar: durante un momento hay 0 platos. En ese momento ningún adaptador encaja, así que `RestaurantProductDetail.open(id)` devolvía `false` y no reintentaba (traza vacía).
+   - Ahora guarda la petición y la repite en cuanto un adaptador encaja (hasta 8 s).
+   - Reproducido con la CPU 6× más lenta: sin el arreglo, `ret:false`, traza vacía y ficha cerrada en 2 de 2 intentos; con él, la ficha se abre en 4 de 4.
+
+Además, 20 pruebas aceptaban los avisos con `d.accept()` sin capturar: un aviso tardío tumbaba el proceso (class35). Ahora llevan `.catch`.
+
+**Reservas (#138)**
+- Lo que tiene ahora:
+  - cabecera con foto (DEMO), aviso de demo como etiqueta y tres pasos;
+  - previsión de Open-Meteo para día y hora, con sólo las coordenadas del restaurante, al abrir, citando la fuente; hasta 16 días;
+  - preferencias calculadas del plano (ventana, barra, tranquilo, terraza), corregibles por mesa en el Studio;
+  - aviso de lluvia en terraza;
+  - zonas redondas en plano y 3D;
+  - en escritorio, el plano se ve entero.
+- Studio: forma de zona, **elementos del plano** (ventana, barra, puerta, cocina, planta, rótulo), preferencias por mesa, foto y tiempo.
+- **Open-Meteo**: gratis sólo para uso no comercial. Para una web de restaurante en producción hay que revisar su licencia comercial; el campo `endpoint` (https) permite apuntar a su API de pago.
+- Sin prueba automática de los editores nuevos del Studio: comprobados en pantalla.
+
+**Ramas sin integrar (auditoría 13/12)**
+- **#60 y #62 (Platform Layer: Supabase, cuentas, borradores privados).** No son visuales. Para integrarlas hace falta un proyecto Supabase real y que el usuario decida. Siguen en borrador.
+- **#63 (Órbita de carta).** Portada a `main` en #139, sin Platform Layer. Al fusionar #139, se cierra #63.
+
+**Pendiente visto en esta revisión**
+- **Studio en móvil:** la barra tiene 33 pestañas en 8 filas. Conviene agruparlas.
+- **Class 9 (escenas ancla):** las escenas 3 y 4 no corresponden a su plato.
+- **MAREA-CELLAR:** no hay foto de botella de cerveza; hay que generarla, con OK del usuario.
+
+**BLOQUEO (13/12, mediodía): presupuesto de GitHub Actions agotado.**
+- Todos los jobs fallan en 2–3 s sin ejecutar ningún paso. La anotación dice: «The job was not started because an Actions budget is preventing further use».
+- No es un fallo de código. Mientras dure, no se fusiona nada, porque la regla exige CI en verde.
+- Lo resuelve el dueño de la cuenta: GitHub → Settings → Billing → Budgets, o esperar a que se renueve el ciclo.
+- Después, en este orden:
+  1. relanzar el CI de #137 y fusionarla;
+  2. traer `main` a #138 y #139 (update-branch) y fusionarlas;
+  3. cerrar #63.
 
 ## Actualización 12/12/2026 (tarde): biblioteca de imágenes COMPLETA en `main`
 - Fusionados con CI en verde y CLEAN: #110 (primera tanda + loncha de huevo del club regenerada), #111 (lote 2: mexicano, brunch, hamburguesería, cucuruchos), #112 (lote 3: tapas, ensaladas, pescados, carnes), #113 (lote 4: asiático, pastelería, internacional, árabe-turca, postres, bebidas). **Manifiesto de 186 imágenes completo.**
