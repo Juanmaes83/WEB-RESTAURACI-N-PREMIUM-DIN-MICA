@@ -1698,6 +1698,7 @@
   "demo-heladeria": {
    "file": "presets/demo/DEMO-HELADERIA.json",
    "modulos": [
+    "composer",
     "turntable"
    ]
   },

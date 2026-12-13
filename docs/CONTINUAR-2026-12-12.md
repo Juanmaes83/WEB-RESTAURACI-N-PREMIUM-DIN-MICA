@@ -35,6 +35,9 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
   - CI de #129: falló una vez la prueba de 5.3 con recursos locales («el color del mundo se interpola», un solo tono). Causa: muestreaba con `page.evaluate` cada 25 ms y, con el runner cargado, sólo caía una muestra a mitad de la transición. Ahora muestrea dentro de la página con `requestAnimationFrame` (32/32 en los dos modos). No es un fallo del motor.
 - **5.15 fusionado** (#129, 15/15 en verde y CLEAN tras arreglar la prueba de 5.3).
 - **5.16 Contador de hornada** (rama `feature/hornada-5-16`): nivel 1 en Pedido (`modules.order.batch`, apagado por defecto); vendido hoy en `restaurant-batch:<slug>`. Prueba `tests/variant-order-hornada-e2e.mjs` 40/40 en los dos modos. Nivel 2 (backend compartido) queda para la Fase C.
+- **5.16 fusionado** (#130, 15/15 en verde y CLEAN). En CI falló dos veces: (1) la prueba esperaba 160 ms fijos tras los cambios del Studio (ahora espera al estado del contador); (2) el bloque de Pedido de la ficha se quedaba con el plato anterior si el plato entraba en la ficha después del aviso de apertura: **arreglado en el motor** con un observador de `#detail-visual`; (3) el workflow no instalaba `gsap` para el modo con recursos locales.
+- **Heladería con caja de sabores** (rama `feature/heladeria-caja`): `DEMO-HELADERIA` gana Composer en modo caja, «Tu tarrina de sabores», 4 huecos en 2 columnas con las 6 cubetas de la biblioteca (0 créditos). **Huecos 2:1, no 3:4:** las cubetas, vistas desde arriba, miden ≈1,9:1 y en huecos verticales 3:4 quedaban pequeñas (capturas en `tests/screenshots/heladeria-caja/`). Textos «Tu tarrina» y «Añadir la tarrina al pedido». presets-demo 145/145 en los dos modos; Class 35 58/58. El motor nuevo de vitrina queda descartado por ahora (la caja cubre el caso).
+- **5.6 aprobada** por el usuario («Sí, apruébala»): va en su rama después de la heladería.
 - **Nota:** el balance de abajo está desfasado en cuatro puntos ya hechos: corte NAMI (#124), selector de medios con la biblioteca (#123), workflow de Pages retirado (#122) y roadmap al día (#121).
 
 ### Cierre 12/12/2026 (noche): las cuatro tareas aprobadas, en `main`
@@ -76,7 +79,7 @@ A · Motores y variantes. Todas necesitan una decisión:
 - **5.2 Vídeo al pasar** en la ficha (Class 21): un clip por plato, con coste de vídeo. No se genera nada sin «sí».
 - **5.4 Cabecera con vídeo que avanza con el scroll**: comparar antes con Scroll Traveler y con la cabecera actual. Tiene coste de vídeo.
 - **5.6 Titular con imágenes dentro del texto y bordes que gotean**: proponerlo antes de construirlo.
-- **Heladería en cubetas** (6 imágenes ya generadas): o Caja con huecos 3:4 (barato, motor existente) o un motor nuevo de vitrina.
+- ~~**Heladería en cubetas** (6 imágenes ya generadas): o Caja con huecos 3:4 (barato, motor existente) o un motor nuevo de vitrina.~~ **Hecho 13/12/2026 con la Caja** (ver arriba); huecos 2:1, no 3:4.
 
 B · Cortes de medios:
 - **Corte NAMI.** `presets/NAMI-CLASS04.json` usa fotos de la carta de LÚMINA (6 referencias `hf_20260824_104106_*`) para otra marca. Quedó fuera del Corte N, anotado. Se arregla igual que MAREA: fotos propias Nano Banana, unos 2 créditos por foto.
