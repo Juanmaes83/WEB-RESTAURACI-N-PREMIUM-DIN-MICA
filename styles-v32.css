@@ -13,7 +13,8 @@
 @keyframes ord-pop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 /* dentro de la ficha (la ficha tapa la barra superior) */
 .ord-bag-detail{position:fixed;top:22px;left:22px;z-index:6;background:rgba(8,8,7,.7);backdrop-filter:blur(12px)}
-html:not([data-dish-detail="open"]) .ord-bag-detail{display:none}
+html:not([data-dish-detail="open"]):not([data-product-detail="open"]) .ord-bag-detail{display:none}
+html[data-product-detail="open"]:not([data-dish-detail="open"]) #dish-detail .ord-bag-detail{display:none}
 
 /* bloque de la ficha */
 .ord-block{margin:22px 0 6px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:14px;color:var(--paper,#ece6da)}
@@ -35,6 +36,14 @@ html:not([data-dish-detail="open"]) .ord-bag-detail{display:none}
   font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .ord-add-total{font-variant-numeric:tabular-nums}
 .ord-reason{margin:0;font-size:14px;opacity:.75}
+/* la ficha propia de Pizza (Class 21) es clara: el bloque se pinta en tinta, no en papel */
+.upd-copy .ord-block{color:#151513;border-top-color:rgba(0,0,0,.12)}
+.upd-copy .ord-extra,.upd-copy .ord-variant{border-color:rgba(0,0,0,.14)}
+.upd-copy .ord-extra:has(input:checked),.upd-copy .ord-variant:has(input:checked){border-color:#151513;background:rgba(0,0,0,.04)}
+.upd-copy .ord-extra input,.upd-copy .ord-variant input{accent-color:#151513}
+.upd-copy .ord-qty{border-color:rgba(0,0,0,.2)}
+.upd-copy .ord-add{background:#151513;color:#faf7f1}
+#product-detail .ord-bag-detail{z-index:3}
 
 /* bolsa */
 .ord-drawer{position:fixed;inset:0;z-index:220;visibility:hidden;pointer-events:none}

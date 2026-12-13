@@ -15,7 +15,7 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - **Usuario:** aceptar las condiciones de MET Norway (https://api.met.no/doc/TermsOfService), porque ya es la fuente de serie en producción.
 - **Siguiente, por orden:**
   1. fusionar `feature/pedido-variantes`;
-  2. llevar el bloque de pedido a las fichas de Pizza, Dish Stage y Product Rail;
+  2. llevar el bloque de pedido a las fichas de Pizza (hecho el 13/12, rama `feature/pedido-ficha-pizza`), Dish Stage y Product Rail;
   3. ~~poner el medidor de picante en escala logarítmica~~ — hecho el 13/12 (rama `feature/medidor-log`);
   4. después, lo que dependa del restaurante (fotos y precios reales).
 

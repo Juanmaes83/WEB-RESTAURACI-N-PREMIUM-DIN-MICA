@@ -170,7 +170,8 @@ Cada pieza sigue la **metodología de la sección 6**. La numeración «Class» 
 ### 4.1 Módulo «Pedido» — Class 32 · **HECHO**, PR #71 (rama `feature/pedido`)
 
 > Hecho el 10/12/2026: 50/50 en la prueba y vídeos en `tests/video/order-*.mp4`. Detalle en `docs/CLASS-32-ORDER.md`.
-> Queda pendiente: llevar el bloque a las fichas propias de Pizza, Dish Stage y Product Rail. Hoy se puede pedir desde ellas por la API `RestaurantOrder.add`.
+> **Pizza, hecho (13/12):** la ficha propia de Pizza (`#product-detail`, Class 21) lleva el bloque de pedido. Las pizzas entran en el catálogo del pedido por su id (`pizzaSliceOrbit.products`), con su precio y la foto de su porción. Admiten variantes y extras por id; sin precio, quedan «a consultar». Prueba: `tests/variant-order-pizza-e2e.mjs`, 16/16 en los dos modos. Limitación: el panel «Pedido» del Studio aún no lista las pizzas (sus extras y variantes se ponen por configuración). Detalle visto al probar, anterior a este cambio: la ficha de Pizza enseña el precio tal cual lo escribe el Studio («14,50», sin «€»).
+> Queda pendiente: Dish Stage y Product Rail (experiencias en iframe; la bolsa está en la página madre).
 
 Es la base que usarán los demás motores. Hoy el proyecto enseña muy bien los platos, pero no permite pedir: no hay carrito en el código y la ficha compartida (Class 21) solo informa.
 

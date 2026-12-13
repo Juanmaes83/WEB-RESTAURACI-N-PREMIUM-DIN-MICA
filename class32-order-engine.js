@@ -40,6 +40,15 @@
     return list.map(d=>d&&names[d.id]?.name?{...d,name:names[d.id].name}:d);
   };
   /* los vinos de la Bodega (Class 36), si está publicada */
+  /* Pizza (Class 11) tiene su propio modelo de producto (`pizzaSliceOrbit.products`): entran en el catálogo del
+     pedido con su id, nombre, precio e imagen, sin volverse platos de la carta (un id que ya está en la carta manda). */
+  const pizzas=()=>{
+    const list=window.RestaurantStudioConfig?.get?.('pizzaSliceOrbit.products')??window.RestaurantDefaults?.pizzaSliceOrbit?.products??[];
+    return (Array.isArray(list)?list:[]).filter(p=>p&&p.id).map(p=>({id:p.id,name:p.name||p.id,price:p.price??null,
+      /* su foto es la porción que el motor ya enseña (viene de su manifiesto), no una fuente nueva */
+      image:p.image||document.querySelector(`.ps-slice[data-id="${CSS.escape(p.id)}"] .ps-slice-img`)?.getAttribute('src')||''}));
+  };
+  const catalogDishes=()=>{const d=dishes(),ids=new Set(d.map(x=>x?.id));return d.concat(pizzas().filter(p=>!ids.has(p.id)))};
   const cellar=()=>window.RestaurantStudioConfig?.get?.('modules.cellar')??window.RestaurantDefaults?.modules?.cellar;
   const brand=()=>window.RestaurantStudioConfig?.get?.('brand.name')??window.RestaurantDefaults?.brand?.name??'restaurant';
   const slug=s=>String(s||'restaurant').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'restaurant';
@@ -92,6 +101,8 @@
     document.body.append(nodes.drawer,nodes.live);
     window.addEventListener('restaurant:dish-detail-open',onDetailOpen);
     window.addEventListener('restaurant:dish-detail-close',onDetailClose);
+    window.addEventListener('restaurant:product-detail-open',onDetailOpen);
+    window.addEventListener('restaurant:product-detail-close',onDetailClose);
     document.addEventListener('keydown',onKey,true);
     watchVisual();
     root.dataset.order='ready';
@@ -101,6 +112,8 @@
     close(true);
     window.removeEventListener('restaurant:dish-detail-open',onDetailOpen);
     window.removeEventListener('restaurant:dish-detail-close',onDetailClose);
+    window.removeEventListener('restaurant:product-detail-open',onDetailOpen);
+    window.removeEventListener('restaurant:product-detail-close',onDetailClose);
     document.removeEventListener('keydown',onKey,true);
     visualObs?.disconnect();visualObs=null;
     Object.values(nodes).forEach(n=>n?.remove?.());
@@ -111,9 +124,24 @@
   }
 
   /* ---------- la ficha compartida ---------- */
-  const detail=()=>$('#dish-detail');
-  const detailOpen=()=>root.dataset.dishDetail==='open'||detail()?.getAttribute('aria-hidden')==='false';
-  const detailDishId=()=>$('#detail-visual .orbit-dish')?.dataset.id||null;
+  /* Fichas donde va el bloque. La compartida (`#dish-detail`, GROUP A) y la propia de Pizza (`#product-detail`,
+     el diálogo de Class 21). Gana la primera abierta. Cada una dice dónde va el bloque y de dónde vuela la foto. */
+  const HOSTS=[
+    {key:'shared',root:()=>$('#dish-detail'),
+      open:r=>root.dataset.dishDetail==='open'||r.getAttribute('aria-hidden')==='false',
+      copy:r=>$('.detail-copy',r),anchor:c=>$('#detail-description',c),before:c=>$('.detail-bottom',c),
+      id:()=>$('#detail-visual .orbit-dish')?.dataset.id||null,
+      from:()=>$('#detail-visual img')||$('#detail-visual .orbit-dish')},
+    {key:'pizza',root:()=>$('#product-detail.upd-dialog'),
+      open:r=>r.getAttribute('aria-hidden')==='false',
+      copy:r=>$('.upd-copy',r),anchor:c=>$('[data-upd="description"]',c),before:c=>$('.upd-grid',c),
+      id:r=>r.dataset.product||null,
+      from:r=>$('.upd-image',r)}
+  ];
+  const openHost=()=>{for(const h of HOSTS){const r=h.root();if(r&&h.open(r))return {h,r}}return null};
+  const detail=()=>openHost()?.r||$('#dish-detail');
+  const detailOpen=()=>!!openHost();
+  const detailDishId=()=>{const o=openHost();return o?o.h.id(o.r):null};
   function onDetailOpen(e){
     const id=e?.detail?.id||detailDishId();
     blockQty=1;
@@ -133,10 +161,11 @@
     const d=detail();
     if(!d)return null;
     if(!nodes.inDetail||!nodes.inDetail.isConnected){nodes.inDetail=bagButton('detail');d.append(nodes.inDetail);paintButtons(M.totals(bag,cat,c))}
+    else if(nodes.inDetail.parentNode!==d)d.append(nodes.inDetail);   // otra ficha abierta (Pizza): el botón va con ella
     return nodes.inDetail;
   }
   function renderBlock(id){
-    const d=detail(),copy=d&&$('.detail-copy',d);
+    const o=openHost(),d=o?.r||$('#dish-detail'),copy=d&&(o?o.h.copy(d):$('.detail-copy',d));
     $$('[data-order-block]').forEach(n=>{if(!copy||!copy.contains(n)||n.dataset.dish!==id)n.remove()});
     if(!copy||!id){blockDish=null;return}
     ensureDetailBag();
@@ -146,8 +175,8 @@
     const prevVariant=block&&block.dataset.dish===id?blockVariant(block):'';
     /* junto al precio y la descripción: en una ficha larga, al final quedaría escondido */
     if(!block){block=el('div','ord-block');block.dataset.orderBlock='1';
-      const anchor=$('#detail-description',copy);
-      if(anchor)anchor.after(block);else copy.insertBefore(block,$('.detail-bottom',copy)||null)}
+      const h=o?.h||HOSTS[0],anchor=h.anchor(copy);
+      if(anchor)anchor.after(block);else{const b=h.before(copy);copy.insertBefore(block,b&&b.parentNode===copy?b:null)}}
     block.dataset.dish=id;blockDish=id;
     block.replaceChildren();
     if(!dish){block.hidden=true;return}
@@ -212,7 +241,7 @@
   }
   function addFromBlock(block){
     const id=block.dataset.dish,qty=blockQty,extras=blockExtras(block),variant=blockVariant(block);
-    const from=$('#detail-visual img')||$('#detail-visual .orbit-dish')||block;
+    const o=openHost(),from=(o&&o.h.from(o.r))||block;
     if(!add(id,{qty,extras,variant,from}))return;
     blockQty=1;
     $$('[data-order-extra]',block).forEach(i=>{i.checked=false});
@@ -469,7 +498,7 @@
     if(!c.enabled){unmount();ready();return}
     mount();
     if(keyFor()!==storeKey)load();          // otro restaurante, otra bolsa
-    cat=M.catalog(dishes(),c,M.drinks(cellar()));
+    cat=M.catalog(catalogDishes(),c,M.drinks(cellar()));
     bag=M.clampBag(M.sanitize(bag,cat),c,soldToday());save();
     paint();
     if(detailOpen())renderBlock(detailDishId()||blockDish);
@@ -481,6 +510,8 @@
   const schedule=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(refresh)};
   document.addEventListener('restaurant:config-applied',schedule);
   window.addEventListener('restaurant:locale-change',schedule);
+  /* Pizza monta sus porciones después: entonces el catálogo ya puede llevar su foto */
+  new MutationObserver(()=>{if(mounted&&root.dataset.pizzaSliceOrbit==='ready')schedule()}).observe(root,{attributes:true,attributeFilter:['data-pizza-slice-orbit']});
   window.addEventListener('storage',e=>{if(mounted&&(e.key===storeKey||e.key===batchKey())){load();commit()}});
 
   window.RestaurantOrder=Object.freeze({

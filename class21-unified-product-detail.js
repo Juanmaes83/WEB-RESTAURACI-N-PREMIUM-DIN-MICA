@@ -285,6 +285,8 @@
     dialog.setAttribute('aria-hidden','false');
     document.body.classList.add('detail-open');
     root.dataset.productDetail='open';
+    /* otros módulos (el Pedido) ponen su bloque en esta ficha: aviso con el producto */
+    try{window.dispatchEvent(new CustomEvent('restaurant:product-detail-open',{detail:{id:product.id||'',source:product.source||''}}))}catch(e){}
     requestAnimationFrame(()=>$('[data-upd-close]',dialog)?.focus());
     return true;
   }
@@ -294,6 +296,7 @@
     dialog.setAttribute('aria-hidden','true');
     document.body.classList.remove('detail-open');
     delete root.dataset.productDetail;
+    try{window.dispatchEvent(new CustomEvent('restaurant:product-detail-close',{detail:{id:dialog.dataset.product||''}}))}catch(e){}
     /* el foco vuelve a quien abrió */
     if(dialogTrigger&&dialogTrigger.isConnected)dialogTrigger.focus();
     dialogTrigger=null;
