@@ -47,6 +47,9 @@ async function boot(page){
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,
     null,{timeout:30000});
+  /* La shell de experiencias es superficie del Studio: desde la carga progresiva sólo se carga
+     con el Studio (class4-runtime-guard, loadStudioCapabilities). Se carga igual que él. */
+  await page.evaluate(()=>window.RestaurantProgressiveRuntime?.script?.('class22-experience-shell.js','experienceShellRuntime'));
   await page.waitForFunction(()=>document.documentElement.dataset.experienceShellReady==='ready',
     null,{timeout:25000});
   await page.waitForFunction(()=>document.documentElement.dataset.productDetailReady==='ready',
@@ -435,6 +438,7 @@ async function openExp(page,id){
 
   const page=await (await browser.newContext({viewport:{width:1440,height:960}})).newPage();
   await page.goto(`${BASE}/`,{waitUntil:'domcontentloaded',timeout:45000});
+  await page.evaluate(()=>window.RestaurantProgressiveRuntime?.script?.('class22-experience-shell.js','experienceShellRuntime'));
   await page.waitForFunction(()=>document.documentElement.dataset.experienceShellReady==='ready',
     null,{timeout:30000});
   await page.evaluate(()=>{document.querySelector('.studio-open')?.click()});
@@ -514,6 +518,7 @@ async function openExp(page,id){
 
   async function openCircular(){
     await page.goto(`${BASE}/`,{waitUntil:'domcontentloaded',timeout:45000});
+    await page.evaluate(()=>window.RestaurantProgressiveRuntime?.script?.('class22-experience-shell.js','experienceShellRuntime'));
     await page.waitForFunction(()=>document.documentElement.dataset.experienceShellReady==='ready',
       null,{timeout:30000});
     await page.evaluate(()=>{document.querySelector('.studio-open')?.click()});

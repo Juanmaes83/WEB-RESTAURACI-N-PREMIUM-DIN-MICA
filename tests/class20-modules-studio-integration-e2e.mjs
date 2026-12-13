@@ -59,6 +59,9 @@ try{
   await page.emulateMedia({reducedMotion:'reduce'});check('reduced motion module transitions disabled',await page.locator('.wa-launcher').evaluate(n=>getComputedStyle(n).transitionDuration==='0s'));
   for(const key of ['location','social','whatsapp']){await modules(key);await toggle(key+'.enabled',false)}
   await page.reload({waitUntil:'domcontentloaded'});await waitSave();{const m=(await state()).modules,dom=await page.locator('[data-public-module],iframe').count();check('OFF persists and removes all public module DOM',['location','social','whatsapp'].every(k=>!m?.[k]?.enabled)&&dom===0)}
+  /* configuración parcial (un import o un preset sin «maps» ni «platforms»): el panel no debe romperse en cada «config-applied» */
+  {const before=errors.length;await page.evaluate(()=>{RestaurantStudioConfig.set('modules.location',{enabled:false,title:'Parcial'});RestaurantStudioConfig.set('modules.social',{enabled:false})});
+   await modules();await page.waitForTimeout(600);check('partial module config (no maps / no platforms) does not throw',errors.length===before,errors.slice(before).join(' | '))}
   check('no module storage implementation',!/(localStorage|indexedDB|sessionStorage)/.test(fs.readFileSync('class20-modules-studio.js','utf8')));
   check('no JavaScript runtime errors',errors.length===0);
 }finally{fs.writeFileSync(path.join(shots,process.env.BASE_URL?'live-results.json':'results.json'),JSON.stringify({url,passed:results.length,results,errors},null,2));await browser.close();local?.server.close()}

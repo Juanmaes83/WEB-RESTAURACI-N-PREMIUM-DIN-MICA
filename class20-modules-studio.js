@@ -94,8 +94,8 @@
     for(const key of Object.keys(specs)){
       const c=read('modules.'+key);panel.querySelector(`[data-module-state="${key}"]`).textContent=c?.enabled?'ON':'OFF';
       let message=key==='location'?'Click-to-load: no se crea iframe ni se contacta con Google antes de pulsar el botón.':key==='social'?'Introduce sólo perfiles reales y datos de reputación verificables.':'8–15 dígitos. Un teléfono inválido no genera destino externo.';
-      if(key==='location'&&c?.maps.mode!=='address'){const url=c.maps.mode==='embed'?c.maps.embedUrl:c.maps.googleMapsUrl;if(!L.isAllowedGoogleMapUrl(url,{embedOnly:c.maps.mode==='embed'}))message='URL no permitida. Se mantiene dirección + CTA seguros como alternativa.'}
-      if(key==='social'&&c?.platforms.some(p=>p.enabled&&!S.isAllowedPlatformUrl(p.id,p.url)))message='Hay perfiles activos con URL inválida: no se publicarán esos enlaces.';
+      if(key==='location'&&c?.maps&&c.maps.mode!=='address'){const url=c.maps.mode==='embed'?c.maps.embedUrl:c.maps.googleMapsUrl;if(!L.isAllowedGoogleMapUrl(url,{embedOnly:c.maps.mode==='embed'}))message='URL no permitida. Se mantiene dirección + CTA seguros como alternativa.'}
+      if(key==='social'&&Array.isArray(c?.platforms)&&c.platforms.some(p=>p.enabled&&!S.isAllowedPlatformUrl(p.id,p.url)))message='Hay perfiles activos con URL inválida: no se publicarán esos enlaces.';
       if(key==='whatsapp'&&c?.enabled&&!W.isValidPhone(c.phone))message='Teléfono inválido: el CTA no tiene destino externo.';
       panel.querySelector(`[data-module-help="${key}"]`).textContent=message;
     }
