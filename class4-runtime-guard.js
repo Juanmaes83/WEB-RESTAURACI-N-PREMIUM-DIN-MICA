@@ -20,7 +20,12 @@
   async function install(){
     const nextBtn=$('#next-dish'),prevBtn=$('#prev-dish'),shell=$('.orbit-shell');
     if(!nextBtn||!prevBtn||!shell)return;
-    if(typeof nextBtn.onclick==='function'&&typeof prevBtn.onclick==='function'){document.documentElement.dataset.orbitRuntime='primary';return;}
+    /* El arranque principal (app-v4) puede tardar más de medio segundo en una máquina lenta: se le da
+       hasta 3 s antes de sustituir la órbita. Sustituirla antes dejaba la órbita sin `data-id` y la ficha
+       pedida por id (Muro, Pedido, Comparar…) no encontraba el plato: «4s-sin-plato». */
+    const primary=()=>typeof nextBtn.onclick==='function'&&typeof prevBtn.onclick==='function';
+    for(let t=0;t<30&&!primary();t++)await new Promise(r=>setTimeout(r,100));
+    if(primary()){document.documentElement.dataset.orbitRuntime='primary';return;}
 
     console.warn('Class 04 primary interaction boot incomplete — restoring Class 03 orbital fallback.');
     document.documentElement.dataset.orbitRuntime='fallback';
@@ -29,7 +34,7 @@
     const dishes=()=>cfg.dishes.filter(d=>d.enabled!==false);
     let progress=0,active=0,tween=null,drag=false,startX=0,startP=0,lastX=0,velocity=0;
 
-    function build(){const stage=$('#orbit-stage');if(!stage||!dishes().length)return;stage.innerHTML='';dishes().forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='orbit-dish';b.dataset.guardIndex=i;b.innerHTML=`<img src="${d.image||''}" alt="${String(d.name||'Dish').replace(/"/g,'&quot;')}">`;b.onclick=()=>i===active?openDetail():go(i);stage.appendChild(b)});render();copy(true);}
+    function build(){const stage=$('#orbit-stage');if(!stage||!dishes().length)return;stage.innerHTML='';dishes().forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='orbit-dish';b.dataset.guardIndex=i;if(d.id)b.dataset.id=d.id;b.innerHTML=`<img src="${d.image||''}" alt="${String(d.name||'Dish').replace(/"/g,'&quot;')}">`;b.onclick=()=>i===active?openDetail():go(i);stage.appendChild(b)});render();copy(true);}
     function dist(i){const n=dishes().length;let d=i-progress;if(d>n/2)d-=n;if(d<-n/2)d+=n;return d;}
     function render(){const n=dishes().length;if(!n)return;const mobile=innerWidth<620,rx=(mobile?.47:.40)*shell.clientWidth,ry=(mobile?.25:.27)*shell.clientHeight;$$('.orbit-dish').forEach((el,i)=>{const d=dist(i),a=d*Math.PI*2/n,front=(Math.cos(a)+1)/2,x=Math.sin(a)*rx,y=-(1-front)*ry*.85+Math.abs(Math.sin(a))*ry*.20,scale=.42+Math.pow(front,1.4)*(mobile?.76:.72),opacity=.22+front*.78,blur=(1-front)*4,brightness=.54+front*.50,rot=Math.sin(a)*5,z=Math.round(front*100);if(window.gsap)gsap.set(el,{xPercent:-50,yPercent:-50,x,y,scale,rotation:rot,opacity,filter:`blur(${blur}px) brightness(${brightness})`,zIndex:z});else{el.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) scale(${scale}) rotate(${rot}deg)`;el.style.opacity=opacity;el.style.filter=`blur(${blur}px) brightness(${brightness})`;el.style.zIndex=z;}});}
     function nearest(){const n=dishes().length;return n?((Math.round(progress)%n)+n)%n:0;}

@@ -300,13 +300,34 @@
     return true;
   }
 
+  let earlyOpen=null;
+  function waitForAdapter(id,options){
+    if(earlyOpen){earlyOpen.id=id;earlyOpen.options=options;return}
+    const t0=performance.now();
+    earlyOpen={id,options};
+    const tick=()=>{
+      if(!earlyOpen)return;
+      if(current()){const {id:next,options:o}=earlyOpen;earlyOpen=null;open(next,o);return}
+      if(performance.now()-t0>8000){earlyOpen=null;return}
+      setTimeout(tick,120);
+    };
+    setTimeout(tick,120);
+  }
+
   /* ---------- el contrato ---------- */
   function open(product,options={}){
     if(!enabled())return false;
     if(options.via==='button'&&!allowButton())return false;
     if(options.via==='product'&&!allowProductClick())return false;
     const a=current();
-    if(!a)return false;
+    /* Una ficha pedida por id antes de que la órbita haya montado sus platos (justo tras cargar o
+       recargar: ningún adaptador encaja todavía) se perdía sin error. Visto en CI (class32, «trace» vacío).
+       Se guarda la última petición y se repite en cuanto un adaptador encaja; pasados 8 s se olvida. */
+    if(!a){
+      if(typeof product!=='string'||!product)return false;
+      waitForAdapter(product,options);
+      return true;
+    }
     const resolved=typeof product==='string'?describeDish(product)
       :(product&&product.id?product:a.activeProduct?.());
     if(!resolved)return false;

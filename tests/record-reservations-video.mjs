@@ -29,7 +29,7 @@ async function record(name,viewport,isMobile,{preset=null,table='s1',other='t1'}
   const ctx=await browser.newContext({viewport,isMobile,hasTouch:isMobile,deviceScaleFactor:1,recordVideo:{dir:tmp,size:viewport}});
   const t0=Date.now();
   const page=await ctx.newPage();
-  page.on('dialog',d=>d.accept());
+  page.on('dialog',d=>d.accept().catch(()=>{}));   // un aviso que llega con el contexto ya cerrado no tumba la prueba
   await page.goto(`${BASE}/`,{waitUntil:'load'});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   if(preset){

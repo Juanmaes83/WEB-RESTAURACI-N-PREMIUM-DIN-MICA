@@ -229,7 +229,7 @@ const menuFirst=(page,n)=>page.evaluate(n=>window.RestaurantStudioConfig.get('di
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await ctx.newPage(),errors=await boot(page,{enable:false});
-  page.on('dialog',d=>d.accept());
+  page.on('dialog',d=>d.accept().catch(()=>{}));   // un aviso que llega con el contexto ya cerrado no tumba la prueba
   const CAP='Pie escrito en el Studio';
   await page.locator('.studio-open').first().click();
   await page.waitForFunction(()=>document.body.classList.contains('studio-open'),null,{timeout:20000});
