@@ -311,6 +311,11 @@ for(const brand of (process.env.ONLY==='studio'?[]:['LÚMINA','MAREA']))for(cons
   await page.evaluate(d=>{window.__vf=[];const t0=performance.now();const log=x=>window.__vf.push(Math.round(performance.now()-t0)+':'+x);
     window.addEventListener('restaurant:class6-open-dish',e=>{const el=document.querySelector(`#orbit-stage .orbit-dish[data-id="${e.detail.id}"]`);log('pide '+e.detail.id+' existe='+!!el+' frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id))},true);
     log('adaptador='+window.RestaurantProductDetail?.activeAdapter?.()+' plato='+d+' botón oculto='+document.querySelector('#relight .lr-open')?.hidden);
+    /* y qué contesta la ficha compartida al pulsar, con las marcas de arranque de Class 06 */
+    const R=document.documentElement,PD=window.RestaurantProductDetail,orig=PD.open;
+    log('class6='+(R.dataset.class6||'-')+' class6Open='+(R.dataset.class6Open||'-')+' describe='+!!PD.describe?.(d));
+    PD.open=function(...a){const r=orig.apply(this,a);log('open('+a[0]+')='+r+' class6Open='+(R.dataset.class6Open||'-'));PD.open=orig;return r};
+    document.querySelector('#relight .lr-open')?.addEventListener('click',()=>log('clic en el botón'),{once:true,capture:true});
     let n=0;const iv=setInterval(()=>{log('frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id)+' ficha='+document.documentElement.dataset.dishDetail);if(++n>20)clearInterval(iv)},200)},dish);
   await press(page,P.how,'#relight .lr-open');
   await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id,dish,{timeout:15000}).catch(()=>{});
