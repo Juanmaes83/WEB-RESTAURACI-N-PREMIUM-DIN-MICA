@@ -45,9 +45,10 @@
   }
   const cache=new Map();
   async function day({lat,lon,date,endpoint=ENDPOINT,fetchImpl}){
-    const key=`${(+lat).toFixed(3)},${(+lon).toFixed(3)},${date}`;
+    const key=`${endpoint}|${(+lat).toFixed(3)},${(+lon).toFixed(3)},${date}`;   // con la dirección: cambiarla en el Studio vuelve a pedir
     if(cache.has(key))return cache.get(key);
-    const url=`${endpoint}?latitude=${(+lat).toFixed(4)}&longitude=${(+lon).toFixed(4)}`+
+    /* una dirección propia puede traer ya sus parámetros (?x=…): se añade con «&» */
+    const url=`${endpoint}${endpoint.includes('?')?'&':'?'}latitude=${(+lat).toFixed(4)}&longitude=${(+lon).toFixed(4)}`+
       `&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&timezone=auto&start_date=${date}&end_date=${date}`;
     const p=(async()=>{
       const ctl=typeof AbortController!=='undefined'?new AbortController():null;
