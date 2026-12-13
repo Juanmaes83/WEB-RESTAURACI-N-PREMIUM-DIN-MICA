@@ -790,6 +790,20 @@
   }
  },
  {
+  "family": "bodega",
+  "id": "botella-cerveza",
+  "es": "Cerveza",
+  "en": "Beer",
+  "prompt": "Premium studio product photograph of a 33 cl long-neck craft beer bottle in amber-brown glass with a metal crown cap and a plain cream paper label without any text, centered and fully visible, standing upright, filling about 80% of the frame height. Seamless plain light grey background, soft studio light with subtle reflections and a gentle shadow, photorealistic. No brand names, no logos, no readable text on any label, no props.",
+  "aspect": "2:3",
+  "resolution": "1k",
+  "cutout": true,
+  "ref": null,
+  "tags": {
+   "engine": "cellar"
+  }
+ },
+ {
   "family": "anatomia-club",
   "id": "club-hero",
   "es": "Sándwich club",

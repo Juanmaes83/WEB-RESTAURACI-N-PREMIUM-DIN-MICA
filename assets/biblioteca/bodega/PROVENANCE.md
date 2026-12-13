@@ -14,3 +14,4 @@ Postproceso, URL y sha256 completos: `_procedencia/trabajos.json`.
 | botella-champagne | `bdf6425b-8a44-4867-9bbe-87a06fdff59d` | `5238259af40d` | manifiesto |
 | botella-jerez | `0617e221-b3eb-42de-bbe6-7b520114fedd` | `89737c17f9c5` | manifiesto |
 | botella-vermut | `10b49628-fb8b-4235-b358-bafb956ed8ca` | `ed896ac10027` | manifiesto |
+| botella-cerveza | `ff6ed351-6a75-4fed-b709-c3dc791d19ec` | `dbe3a057c110` | manifiesto |

@@ -500,6 +500,9 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   check('MAREA · su barra: sus botellas (con la cerveza), sus textos y sus colores',
     ms.bottles.map(b=>b.id).join()===mc.wines.map(x=>x.id).join()&&ms.bottles.some(b=>b.shape==='beer')&&ms.title===mc.title&&wallVar===mc.scene.wallColor,
     `${ms.bottles.map(b=>`${b.id}/${b.shape}`).join(' ')} · ${wallVar}`);
+  {const beer=await page.evaluate(()=>{const b=document.querySelector('#cellar .bd-bottle[data-type="cerveza"]');const i=b?.querySelector('img.bd-bottle-img');
+     return {img:!!i,src:i?.getAttribute('src')||'',svg:!!b?.querySelector('svg'),loaded:!!i&&i.complete&&i.naturalWidth>0}});
+   check('MAREA · la cerveza sale con su foto DEMO de la biblioteca, no dibujada',beer.img&&!beer.svg&&/assets\/biblioteca\/bodega\/botella-cerveza\.webp$/.test(beer.src)&&beer.loaded,JSON.stringify(beer))}
   {const bad=await collisions(page);check('MAREA · con cada bebida fuera, nada se pisa ni se sale de la pared',bad.length===0,bad.join(' | '))}
   check('MAREA · nada de LÚMINA',!JSON.stringify(await page.evaluate(k=>window.RestaurantStudioConfig.get(k),KEY)).includes(NAME));
   check('MAREA · el sonido está disponible pero no suena (ni existe) hasta pulsarlo',ms.sound.available&&!ms.sound.on&&!ms.sound.context);
