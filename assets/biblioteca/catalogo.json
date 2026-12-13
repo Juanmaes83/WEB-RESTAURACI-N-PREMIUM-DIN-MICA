@@ -88,6 +88,16 @@
     "motor": "meter"
    },
    {
+    "id": "ensalada-verde-sin-plato",
+    "es": "Ensalada verde (sin plato)",
+    "en": "Green salad (no plate)",
+    "file": "assets/biblioteca/picante/ensalada-verde-sin-plato.webp",
+    "sha256": "bd1997ae5f5da22b4973477705463e3d66314482960404daa7065c450f94e97b",
+    "job": "6eee52a3-b88f-45fd-8be4-5397d23d59a0",
+    "motor": "meter",
+    "de": "ensalada-verde"
+   },
+   {
     "id": "patatas-bravas",
     "es": "Patatas bravas",
     "en": "Patatas bravas",
@@ -95,6 +105,16 @@
     "sha256": "0996258500fe4b1cc131514a0a9aa8c646a3f48169b311abb47f38a12308b1b8",
     "job": "96e6471d-fc16-47f4-9628-885f818e3b21",
     "motor": "meter"
+   },
+   {
+    "id": "patatas-bravas-sin-plato",
+    "es": "Patatas bravas (sin plato)",
+    "en": "Patatas bravas (no plate)",
+    "file": "assets/biblioteca/picante/patatas-bravas-sin-plato.webp",
+    "sha256": "cd181bd91c9baf21460ac12a372093b3c2c70971e2bf83990e3b61e5bd08ff6c",
+    "job": "96e6471d-fc16-47f4-9628-885f818e3b21",
+    "motor": "meter",
+    "de": "patatas-bravas"
    },
    {
     "id": "alitas-bufalo",
@@ -106,6 +126,16 @@
     "motor": "meter"
    },
    {
+    "id": "alitas-bufalo-sin-plato",
+    "es": "Alitas búfalo (sin plato)",
+    "en": "Buffalo wings (no plate)",
+    "file": "assets/biblioteca/picante/alitas-bufalo-sin-plato.webp",
+    "sha256": "75749f9333988565cec15e8604d04fb395ed90eaf5c8599a01a9654d7a826a32",
+    "job": "6c060617-87e4-4c28-a0e1-b344ca527c72",
+    "motor": "meter",
+    "de": "alitas-bufalo"
+   },
+   {
     "id": "tacos-pastor",
     "es": "Tacos al pastor",
     "en": "Tacos al pastor",
@@ -113,6 +143,16 @@
     "sha256": "f5e9792a40eeeef08d12a0b5c55d612b7e899955a3df6bab293bd899e7f98d14",
     "job": "e4c0369b-f294-4def-a883-4dc358cc964f",
     "motor": "meter"
+   },
+   {
+    "id": "tacos-pastor-sin-plato",
+    "es": "Tacos al pastor (sin plato)",
+    "en": "Tacos al pastor (no plate)",
+    "file": "assets/biblioteca/picante/tacos-pastor-sin-plato.webp",
+    "sha256": "65327e24e3e66c35e0a21443a9ad2e46ce3b07fbc05cbfee05684087b2edbe45",
+    "job": "e4c0369b-f294-4def-a883-4dc358cc964f",
+    "motor": "meter",
+    "de": "tacos-pastor"
    },
    {
     "id": "curry-rojo",
@@ -144,6 +184,16 @@
     "motor": "conveyor"
    },
    {
+    "id": "nigiri-salmon-sin-plato",
+    "es": "Nigiri de salmón (sin plato)",
+    "en": "Salmon nigiri (no plate)",
+    "file": "assets/biblioteca/sushi/nigiri-salmon-sin-plato.webp",
+    "sha256": "3adfcfb54fea2a52fa55fafbb2e5b82cf58c5939b941aab8069beebe5d1904c4",
+    "job": "14431bc0-31dd-438f-9a9d-c965b6e8da1c",
+    "motor": "conveyor",
+    "de": "nigiri-salmon"
+   },
+   {
     "id": "nigiri-atun",
     "es": "Nigiri de atún",
     "en": "Tuna nigiri",
@@ -153,6 +203,16 @@
     "motor": "conveyor"
    },
    {
+    "id": "nigiri-atun-sin-plato",
+    "es": "Nigiri de atún (sin plato)",
+    "en": "Tuna nigiri (no plate)",
+    "file": "assets/biblioteca/sushi/nigiri-atun-sin-plato.webp",
+    "sha256": "0236935cb1269c76ed46f3a018f4e00367d19f7b06df168b443eb66a81269d28",
+    "job": "8498b9dd-0298-4310-81b9-aee47cf7e107",
+    "motor": "conveyor",
+    "de": "nigiri-atun"
+   },
+   {
     "id": "uramaki-california",
     "es": "Uramaki California",
     "en": "California uramaki",
@@ -160,6 +220,16 @@
     "sha256": "84e1214e8d74c9d3de7e203695f847896d68bd875a1fb9a6aa7a332f1b9ddbd1",
     "job": "53229cce-8dc6-405a-ac28-b95993945d2c",
     "motor": "conveyor"
+   },
+   {
+    "id": "uramaki-california-sin-plato",
+    "es": "Uramaki California (sin plato)",
+    "en": "California uramaki (no plate)",
+    "file": "assets/biblioteca/sushi/uramaki-california-sin-plato.webp",
+    "sha256": "48e08f6481fafe218ffcd5892f1a661fca8e575c5d0b383a72d8b9b7a20ab72d",
+    "job": "53229cce-8dc6-405a-ac28-b95993945d2c",
+    "motor": "conveyor",
+    "de": "uramaki-california"
    },
    {
     "id": "maki-pepino",
@@ -180,6 +250,16 @@
     "motor": "conveyor"
    },
    {
+    "id": "sashimi-sin-plato",
+    "es": "Sashimi variado (sin plato)",
+    "en": "Assorted sashimi (no plate)",
+    "file": "assets/biblioteca/sushi/sashimi-sin-plato.webp",
+    "sha256": "0513de0db2751826b9e9ff6f870ea0f5b2c087a3f3a97224551abac2094eff51",
+    "job": "e62c3147-1ef1-45fc-95eb-c9d3b348c1de",
+    "motor": "conveyor",
+    "de": "sashimi"
+   },
+   {
     "id": "gunkan-ikura",
     "es": "Gunkan de ikura",
     "en": "Ikura gunkan",
@@ -187,6 +267,16 @@
     "sha256": "56fa704075e9d77c5d1b7ea97a9eed28680216af66f8bbc1abf88b9d4ccfc460",
     "job": "43d1f05e-4f40-46ff-babc-43c38a83131c",
     "motor": "conveyor"
+   },
+   {
+    "id": "gunkan-ikura-sin-plato",
+    "es": "Gunkan de ikura (sin plato)",
+    "en": "Ikura gunkan (no plate)",
+    "file": "assets/biblioteca/sushi/gunkan-ikura-sin-plato.webp",
+    "sha256": "a6223cbe58b8b5a9d7d2b9175238d34bd927c0941aa42a71b3d46b22e0a24292",
+    "job": "43d1f05e-4f40-46ff-babc-43c38a83131c",
+    "motor": "conveyor",
+    "de": "gunkan-ikura"
    }
   ],
   "pasteleria-piezas": [
