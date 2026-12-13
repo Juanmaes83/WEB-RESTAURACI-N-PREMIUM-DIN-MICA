@@ -29,7 +29,7 @@ jobs:
           node-version: 22
       - name: Comprobación de sintaxis y JSON
         run: |
-          for f in class41-reservations-model.js class41-reservations-provider.js class41-reservations-engine.js class41-reservations-3d.js class41-reservations-studio.js tests/support/reservations-mock-server.mjs class4-runtime-guard.js class4-config.js tests/class41-reservations-e2e.mjs tests/record-reservations-video.mjs; do node --check "$f"; done
+          for f in class41-reservations-model.js class41-reservations-provider.js class41-reservations-engine.js class41-reservations-3d.js class41-reservations-studio.js tests/support/reservations-mock-server.mjs class4-runtime-guard.js class4-config.js tests/class41-reservations-e2e.mjs tests/class41-reservations-studio-editors-e2e.mjs tests/record-reservations-video.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-RESERVAS.json','utf8'));JSON.parse(require('fs').readFileSync('assets/reservations/PROVENANCE.json','utf8'))"
       - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
         run: |
@@ -41,6 +41,10 @@ jobs:
         run: node tests/class41-reservations-e2e.mjs
       - name: Reservas · con recursos locales (GSAP de npm y fotos de tests/fixtures)
         run: node --import ./tests/support/local-resources.mjs tests/class41-reservations-e2e.mjs
+      - name: Reservas · editores del Studio (zonas, elementos, preferencias, días, foto, tiempo) · con red
+        run: node tests/class41-reservations-studio-editors-e2e.mjs
+      - name: Reservas · editores del Studio · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class41-reservations-studio-editors-e2e.mjs
       - name: Regresión · Muro de la carta (la rama sale de feature/muro-carta)
         run: node tests/class38-menu-wall-e2e.mjs
       - name: Regresión · Project State, ficha compartida y Preview real del Studio (con red)
@@ -56,4 +60,6 @@ jobs:
         if: always()
         with:
           name: class41-reservations-evidence
-          path: tests/screenshots/class41-reservations/
+          path: |
+            tests/screenshots/class41-reservations/
+            tests/screenshots/class41-studio-editors/
