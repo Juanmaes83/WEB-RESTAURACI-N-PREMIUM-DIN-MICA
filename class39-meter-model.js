@@ -33,6 +33,9 @@
       bands:[{upTo:3,label:'Tierno'},{upTo:9,label:'Semicurado'},{upTo:18,label:'Curado'},{upTo:36,label:'Añejo'}]},
     maduracion:{attribute:{key:'maduracion',label:'Maduración',unit:'días'},scale:{min:0,max:90,step:1,decimals:0},
       bands:[{upTo:14,label:'Fresca'},{upTo:30,label:'Madurada'},{upTo:60,label:'Larga'},{upTo:90,label:'Extrema'}]},
+    /* Scoville real: de 0 a millones; sólo se lee bien en escala logarítmica */
+    scoville:{attribute:{key:'scoville',label:'Picante (Scoville)',unit:'SHU'},scale:{min:0,max:3000000,step:1,decimals:0,type:'log'},
+      bands:[{upTo:0,label:'Sin picante'},{upTo:2500,label:'Suave'},{upTo:30000,label:'Medio'},{upTo:300000,label:'Picante'},{upTo:3000000,label:'Extremo'}]},
     graduacion:{attribute:{key:'graduacion',label:'Graduación',unit:'% vol.'},scale:{min:0,max:20,step:.5,decimals:1},
       bands:[{upTo:0,label:'Sin alcohol'},{upTo:6,label:'Ligera'},{upTo:12,label:'Media'},{upTo:20,label:'Alta'}]}
   });
@@ -52,14 +55,16 @@
     values:{}
   });
 
-  /* la escala: mín < máx; paso > 0; de 0 a 2 decimales */
+  /* la escala: mín < máx; paso > 0; de 0 a 2 decimales; tipo lineal o logarítmico
+     (log10(1+v), así el 0 cabe; necesita mínimo ≥ 0: con negativos vuelve a lineal) */
   function scaleOf(S={}){
     const D=DEFAULTS.scale;
     let min=fin(S.min)?Number(S.min):D.min,max=fin(S.max)?Number(S.max):D.max;
     if(!(max>min)){min=D.min;max=D.max}
     const step=fin(S.step)&&Number(S.step)>0?Math.min(Number(S.step),max-min):D.step;
     const decimals=fin(S.decimals)?Math.round(clamp(Number(S.decimals),0,2)):D.decimals;
-    return {min,max,step,decimals};
+    const type=S.type==='log'&&min>=0?'log':'linear';
+    return {min,max,step,decimals,type};
   }
   /* los tramos: límites superiores crecientes dentro de la escala; el último llega al
      máximo para que todo valor tenga tramo. Tramo i = (límite i−1, límite i]; el primero
@@ -111,9 +116,26 @@
 
   /* posición en la escala (0–1) y ángulo de la aguja: −90° (mínimo, a la izquierda) a
      +90° (máximo, a la derecha). Sin dato: la aguja descansa en el mínimo. */
-  const ratio=(s,v)=>v===null||!fin(v)?0:clamp((Number(v)-s.scale.min)/(s.scale.max-s.scale.min));
+  const L=x=>Math.log10(1+Math.max(0,x)),Linv=y=>10**y-1;
+  const isLog=s=>s?.scale?.type==='log';
+  function ratio(s,v){
+    if(v===null||!fin(v))return 0;
+    const {min,max}=s.scale,x=clamp(Number(v),min,max);
+    return isLog(s)?clamp((L(x)-L(min))/(L(max)-L(min))):clamp((x-min)/(max-min));
+  }
   const angle=(s,v)=>-90+180*ratio(s,v);
-  const valueAt=(s,a)=>s.scale.min+clamp((a+90)/180)*(s.scale.max-s.scale.min);
+  function valueAt(s,a){
+    const t=clamp((a+90)/180),{min,max}=s.scale;
+    return isLog(s)?clamp(Linv(L(min)+t*(L(max)-L(min))),min,max):min+t*(max-min);
+  }
+  /* la cifra mientras gira la aguja: al paso en lineal; en logarítmica, a dos cifras
+     significativas (de 0 a millones, redondear al paso enseñaría ruido) */
+  function spinValue(s,v){
+    if(!fin(v))return v;
+    if(!isLog(s))return Math.round(v/s.scale.step)*s.scale.step;
+    if(Math.abs(v)<10)return Math.round(v/s.scale.step)*s.scale.step;
+    const k=10**(Math.floor(Math.log10(Math.abs(v)))-1);return Math.round(v/k)*k;
+  }
   /* el tramo de un valor (índice) o −1 sin dato */
   function bandOf(s,v){
     if(v===null||!fin(v))return -1;
@@ -134,7 +156,10 @@
   /* la cifra: con los decimales de la escala y coma decimal */
   function format(s,v,lang='es'){
     if(v===null||!fin(v))return s.labels.noData;
-    const n=Number(v).toFixed(s.scale.decimals);
+    const d=s.scale.decimals,x=Number(v);
+    /* de diez mil en adelante, con separador de miles (3.000.000 SHU) */
+    if(Math.abs(x)>=10000)return x.toLocaleString(/^en/.test(lang)?'en-US':'es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+    const n=x.toFixed(d);
     return /^en/.test(lang)?n:n.replace('.',',');
   }
   /* el plato que queda activo tras filtrar: el mismo si sigue visible; si no, el primero */
@@ -158,7 +183,7 @@
   }
 
   const api=Object.freeze({DEFAULTS,TEMPLATES,MAX_ITEMS,MAX_BANDS,NEEDLE,
-    clamp,slug,normalize,ready,ratio,angle,valueAt,bandOf,rangeOf,filter,counts,format,keepActive,firstActive,mix,spring});
+    clamp,slug,normalize,ready,ratio,angle,valueAt,spinValue,isLog,bandOf,rangeOf,filter,counts,format,keepActive,firstActive,mix,spring});
   if(typeof window!=='undefined')window.RestaurantMeterModel=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

@@ -59,7 +59,18 @@ const near=(a,b,t=.01)=>Math.abs(a-b)<=t;
     M.filter(s,3).map(i=>i.id).join()==='a,c'&&M.filter(s,'all').length===4&&M.counts(s).join()==='0,0,0,2'&&M.keepActive(M.filter(s,3),'c')==='c'&&M.keepActive(M.filter(s,0),'a')===''&&M.keepActive(M.filter(s,3),'e')==='a');
   const g=M.normalize({...M.TEMPLATES.graduacion},menu);
   check('modelo · la cifra: decimales de la escala, coma en español, «Sin dato» sin valor',M.format(g,12.5)==='12,5'&&M.format(g,12.5,'en')==='12.5'&&M.format(d,3)==='3'&&M.format(d,null)==='Sin dato');
-  check('modelo · plantillas válidas (picante, curación, maduración, graduación)',Object.values(M.TEMPLATES).every(t=>{const n=M.normalize(t,[]);return n.bands.length===t.bands.length&&n.bands.at(-1).upTo===n.scale.max}));
+  {
+    const sc=M.normalize({...M.TEMPLATES.scoville,enabled:true},[]),lin=M.normalize({scale:{min:0,max:5,step:1}},[]);
+    const back=[0,1,2500,50000,2200000,3000000].every(v=>near(M.valueAt(sc,M.angle(sc,v)),v,Math.max(.01,v*1e-9)));
+    check('modelo · escala logarítmica (Scoville): 0 en −90°, 3.000.000 en +90°, 50.000 pasada la mitad; la lectura inversa recupera el valor',
+      sc.scale.type==='log'&&M.angle(sc,0)===-90&&near(M.angle(sc,3e6),90)&&M.angle(sc,50000)>0&&M.angle(sc,2500)>0&&M.angle(sc,2500)<M.angle(sc,50000)&&back,
+      [0,2500,50000,2200000].map(v=>`${v}→${M.angle(sc,v).toFixed(1)}°`).join(' '));
+    check('modelo · la lineal sigue igual (sin tipo = lineal) y una logarítmica con mínimo negativo vuelve a lineal',
+      lin.scale.type==='linear'&&M.angle(lin,2.5)===0&&M.normalize({scale:{min:-5,max:5,type:'log'}},[]).scale.type==='linear');
+    check('modelo · cifras grandes con separador de miles; durante el giro, dos cifras significativas en logarítmica',
+      M.format(sc,2200000)==='2.200.000'&&M.format(sc,2200000,'en')==='2,200,000'&&M.format(sc,2500)==='2500'&&M.spinValue(sc,123456)===120000&&M.spinValue(lin,2.4)===2);
+  }
+  check('modelo · plantillas válidas (picante, curación, maduración, Scoville, graduación)',Object.values(M.TEMPLATES).every(t=>{const n=M.normalize(t,[]);return n.bands.length===t.bands.length&&n.bands.at(-1).upTo===n.scale.max}));
   let x=-90,v=0,n=0,dn=false,peak=-90;while(!dn&&n<600){({x,v,done:dn}=M.spring(x,v,54,M.NEEDLE,1/60));peak=Math.max(peak,x);n++}
   check('modelo · la aguja llega y se para, pasándose un poco antes (como la referencia)',dn&&x===54&&peak>54&&peak<70,`${n} fotogramas · pico ${peak.toFixed(1)}°`);
 }
@@ -349,8 +360,22 @@ for(const brand of (process.env.ONLY==='studio'?[]:['LÚMINA','MAREA']))for(cons
   const warn=await page.locator('#studio [data-mts-ready]').textContent();
   const off=await page.evaluate(()=>({m:window.RestaurantMeter.state().mounted,sec:!!document.querySelector('#meter')}));
   check('Studio · con «Curación» y sin valores de curación la sección se retira y el Studio lo avisa',!off.m&&!off.sec&&/al menos un plato/.test(warn),`${JSON.stringify(off)} · «${warn}»`);
+  /* Scoville en escala logarítmica: la plantilla pone el tipo, el Studio lo enseña y la aguja va donde dice el modelo */
+  await page.locator('#studio [data-mts-template]').selectOption('scoville');
+  await page.evaluate(([a,b])=>window.RestaurantStudioConfig.set('modules.meter.values.scoville',{[a]:{v:2200000,demo:true},[b]:{v:2500,demo:true}}),[none.id,some.id]);
+  await ready(page);
+  const tySel=await page.locator('#studio [data-mts-scale-type]').inputValue();
+  await closeStudio();await toMeter(page);
+  await page.evaluate(id=>window.RestaurantMeter.select(id),none.id);await settle(page);
+  const EL=await expected(page),rl=await agree(page,EL,none.id),sl=await st(page);
+  check('Studio → página · Scoville: escala logarítmica (selector y estado), aguja en su ángulo logarítmico y cifra «2.200.000 SHU»',
+    tySel==='log'&&sl.scale.type==='log'&&rl.ok&&sl.figure==='2.200.000'&&sl.unit==='SHU'&&near(sl.needle.angle,M.angle(EL,2200000),.6),
+    `${tySel} · ${sl.figure} ${sl.unit} · ${sl.needle.angle.toFixed(1)}° ${rl.why}`);
+  await page.screenshot({path:path.join(OUT,'s-03-scoville-log.png')});
+  await openPanel();
   await page.locator('#studio [data-mts-template]').selectOption('picante');
   await ready(page);
+  await page.waitForFunction(n=>{const s=window.RestaurantMeter.state();return s.attribute?.key==='picante'&&s.bands.length===n},M.TEMPLATES.picante.bands.length,{timeout:8000}).catch(()=>{});
   s=await st(page);
   check('Studio · al volver al picante, sus valores siguen ahí y la plantilla repone sus tramos',s.items.find(i=>i.id===none.id).value===3&&s.attribute.key==='picante'&&
     s.bands.map(b=>b.label).join()===M.TEMPLATES.picante.bands.map(b=>b.label).join(),s.bands.map(b=>b.label).join(' / '));

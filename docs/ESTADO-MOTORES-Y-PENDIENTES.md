@@ -289,7 +289,7 @@ Todos los platos en un muro infinito que se arrastra por filas y columnas. Al pa
 > 3. Pulsa un tramo («Suave», «Picante»…): si el plato activo queda fuera, pasa a activo el primero visible; «Ver la ficha» abre la ficha de ESE plato.
 > 4. En el Studio, cambia el valor de un plato o el atributo (Curación, Maduración, Graduación) y pulsa «Ver en el medidor ↗».
 > 5. Importa `presets/MAREA-MEDIDOR.json` (MAREA; «Pescado de lonja» queda sin dato a propósito). Repite en móvil y con movimiento reducido (la aguja salta).
-> **Pendiente:** escala logarítmica (Scoville real); textos del medidor sin versión en inglés.
+> **Hecho (13/12):** escala logarítmica y plantilla Scoville (0–3.000.000 SHU). **Pendiente:** textos del medidor sin versión en inglés.
 
 Un dial semicircular que traduce un atributo del plato (picante, curación, maduración o grado) y anima la aguja y la cifra al cambiar de plato. Sirve también como filtro por intensidad.
 
