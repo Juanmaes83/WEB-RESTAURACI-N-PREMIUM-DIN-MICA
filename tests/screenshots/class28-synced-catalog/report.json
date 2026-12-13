@@ -1,0 +1,367 @@
+{
+  "passed": 72,
+  "total": 72,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "escritorio · layout desktop",
+      "ok": true,
+      "detail": "desktop"
+    },
+    {
+      "name": "escritorio · 6 platos en la carta (los del Project State)",
+      "ok": true,
+      "detail": "dish-01,dish-02,dish-03,dish-04,dish-05,dish-06"
+    },
+    {
+      "name": "escritorio · a mitad de tramo la lista va por la mitad y la vista apenas ha salido",
+      "ok": true,
+      "detail": "lista 0.500 · vista 0.029"
+    },
+    {
+      "name": "escritorio · las dos avanzan en el mismo sentido; la vista espera y luego adelanta",
+      "ok": true,
+      "detail": "L 0.00 0.00 0.20 0.50 0.80 0.99 1.00 1.00 · V 0.00 0.00 0.00 0.03 0.87 1.00 1.00 1.00"
+    },
+    {
+      "name": "escritorio · y la distancia entre ellas es real (> 0,3 platos)",
+      "ok": true,
+      "detail": "0.471"
+    },
+    {
+      "name": "escritorio · el recorte de dish-02 sube por la lista paso a paso",
+      "ok": true,
+      "detail": "730 → 695 → 592 → 558"
+    },
+    {
+      "name": "escritorio · su vista cruza en horizontal y en su propio momento",
+      "ok": true,
+      "detail": "1795 → 1795 → 1047 → 936"
+    },
+    {
+      "name": "escritorio · ejes distintos: la lista no se mueve en x y la vista no se mueve en y",
+      "ok": true,
+      "detail": "0.00 / 0.14"
+    },
+    {
+      "name": "escritorio · a mitad de tramo el recorte ya está casi centrado y su foto aún no entra",
+      "ok": true,
+      "detail": "foto left 1353 · caja 518–1354"
+    },
+    {
+      "name": "escritorio · en reposo la foto de dish-02 llena la vista",
+      "ok": true,
+      "detail": "518.4–1353.6 vs 518.4–1353.6"
+    },
+    {
+      "name": "escritorio · siempre UN recorte seleccionado y es el plato activo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · nombre y contador son del plato activo",
+      "ok": true,
+      "detail": "Wild Red Prawn / Bluefin / Blood Orange / Charred Artichoke"
+    },
+    {
+      "name": "escritorio · a mitad de tramo la selección sigue a la VISTA, no a la lista",
+      "ok": true,
+      "detail": "dish-01 · dish-02"
+    },
+    {
+      "name": "escritorio · en reposo lista y vista coinciden en el mismo plato",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · ida y vuelta: cada pista vuelve exactamente a su sitio",
+      "ok": true,
+      "detail": "0.000 px"
+    },
+    {
+      "name": "escritorio · continuidad: sin saltos entre pasos de 1/40 de tramo",
+      "ok": true,
+      "detail": "0.115"
+    },
+    {
+      "name": "escritorio · durante el cruce la vista se desenfoca",
+      "ok": true,
+      "detail": "10.92 px"
+    },
+    {
+      "name": "escritorio · parado a mitad de cruce, la imagen se aclara",
+      "ok": true,
+      "detail": "blur(10.92px) → none · vista 0.50"
+    },
+    {
+      "name": "escritorio · click en un recorte lleva a ese plato (con scroll nativo)",
+      "ok": true,
+      "detail": "dish-03"
+    },
+    {
+      "name": "escritorio · REGRESIÓN · enfocar un recorte no desplaza el escenario",
+      "ok": true,
+      "detail": "0,0,0,0"
+    },
+    {
+      "name": "escritorio · «siguiente» avanza uno",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · scroll nativo: sin listeners de rueda/táctiles que bloqueen",
+      "ok": true,
+      "detail": "scroll(p),resize(p),change,restaurant:config-applied,click,click,click,click,click,click,click,click"
+    },
+    {
+      "name": "escritorio · LÚMINA usa las fotos de escena del Project State",
+      "ok": true,
+      "detail": "img,img,img,img,img,img"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · layout mobile",
+      "ok": true,
+      "detail": "mobile"
+    },
+    {
+      "name": "móvil · 6 platos en la carta (los del Project State)",
+      "ok": true,
+      "detail": "dish-01,dish-02,dish-03,dish-04,dish-05,dish-06"
+    },
+    {
+      "name": "móvil · a mitad de tramo la lista va por la mitad y la vista apenas ha salido",
+      "ok": true,
+      "detail": "lista 0.500 · vista 0.029"
+    },
+    {
+      "name": "móvil · las dos avanzan en el mismo sentido; la vista espera y luego adelanta",
+      "ok": true,
+      "detail": "L 0.00 0.00 0.20 0.50 0.80 0.99 1.00 1.00 · V 0.00 0.00 0.00 0.03 0.87 1.00 1.00 1.00"
+    },
+    {
+      "name": "móvil · y la distancia entre ellas es real (> 0,3 platos)",
+      "ok": true,
+      "detail": "0.471"
+    },
+    {
+      "name": "móvil · el recorte de dish-02 sube por la lista paso a paso",
+      "ok": true,
+      "detail": "328 → 301 → 221 → 195"
+    },
+    {
+      "name": "móvil · su vista cruza en horizontal y en su propio momento",
+      "ok": true,
+      "detail": "560 → 560 → 243 → 195"
+    },
+    {
+      "name": "móvil · a mitad de tramo el recorte ya está casi centrado y su foto aún no entra",
+      "ok": true,
+      "detail": "foto left 374 · caja 20–371"
+    },
+    {
+      "name": "móvil · en reposo la foto de dish-02 llena la vista",
+      "ok": true,
+      "detail": "19.5–370.5 vs 19.5–370.5"
+    },
+    {
+      "name": "móvil · siempre UN recorte seleccionado y es el plato activo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · nombre y contador son del plato activo",
+      "ok": true,
+      "detail": "Wild Red Prawn / Bluefin / Blood Orange / Charred Artichoke"
+    },
+    {
+      "name": "móvil · a mitad de tramo la selección sigue a la VISTA, no a la lista",
+      "ok": true,
+      "detail": "dish-01 · dish-02"
+    },
+    {
+      "name": "móvil · en reposo lista y vista coinciden en el mismo plato",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · ida y vuelta: cada pista vuelve exactamente a su sitio",
+      "ok": true,
+      "detail": "0.000 px"
+    },
+    {
+      "name": "móvil · continuidad: sin saltos entre pasos de 1/40 de tramo",
+      "ok": true,
+      "detail": "0.118"
+    },
+    {
+      "name": "móvil · durante el cruce la vista se desenfoca",
+      "ok": true,
+      "detail": "10.92 px"
+    },
+    {
+      "name": "móvil · parado a mitad de cruce, la imagen se aclara",
+      "ok": true,
+      "detail": "blur(10.92px) → none · vista 0.50"
+    },
+    {
+      "name": "móvil · click en un recorte lleva a ese plato (con scroll nativo)",
+      "ok": true,
+      "detail": "dish-03"
+    },
+    {
+      "name": "móvil · REGRESIÓN · enfocar un recorte no desplaza el escenario",
+      "ok": true,
+      "detail": "0,0,0,0"
+    },
+    {
+      "name": "móvil · «siguiente» avanza uno",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · scroll nativo: sin listeners de rueda/táctiles que bloqueen",
+      "ok": true,
+      "detail": "scroll(p),resize(p),change,restaurant:config-applied,click,click,click,click,click,click,click,click"
+    },
+    {
+      "name": "móvil · LÚMINA usa las fotos de escena del Project State",
+      "ok": true,
+      "detail": "img,img,img,img,img,img"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · sin tránsito: lista y vista saltan juntas de plato en plato",
+      "ok": true,
+      "detail": "0/0 · 1/1 · 1/1"
+    },
+    {
+      "name": "reduced-motion · nunca hay desenfoque",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "reduced-motion · «siguiente» salta sin animar",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "reduced-motion · nombre visible del plato activo",
+      "ok": true,
+      "detail": "Charred Artichoke"
+    },
+    {
+      "name": "reduced-motion · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagada · no hay sección ni se descarga el motor",
+      "ok": true,
+      "detail": "{\"sec\":0,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último texto",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Prueba 11\"}"
+    },
+    {
+      "name": "el orden y la selección de platos salen del Project State",
+      "ok": true,
+      "detail": "dish-03,dish-01"
+    },
+    {
+      "name": "con un solo plato no hay nada que sincronizar: la sección no se monta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagarla desde el Studio la retira",
+      "ok": true,
+      "detail": "{\"n\":0,\"flag\":\"off\"}"
+    },
+    {
+      "name": "apagada/tormenta · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Carta sincronizada» existe una sola vez",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Studio · «Retardo de la vista» cambia la trayectoria de la vista y no la de la lista",
+      "ok": true,
+      "detail": "vista 0.029 → 0.351"
+    },
+    {
+      "name": "Studio → página · el titular editado aparece",
+      "ok": true,
+      "detail": "La carta, desde el Studio."
+    },
+    {
+      "name": "Studio → página · el vídeo subido es la vista de ese plato (Media Library)",
+      "ok": true,
+      "detail": "video · project/synced-catalog/lumina/dish-02/view-mxgqda60"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo muestra el titular editado",
+      "ok": true,
+      "detail": "child"
+    },
+    {
+      "name": "Studio → Preview real · y el vídeo subido, con la curva editada",
+      "ok": true,
+      "detail": "video · lag 0.1"
+    },
+    {
+      "name": "recarga · titular, curva y vídeo de la Media Library siguen ahí",
+      "ok": true,
+      "detail": "{\"t\":\"La carta, desde el Studio.\",\"lag\":0.1,\"tag\":\"video\"}"
+    },
+    {
+      "name": "MAREA · su carta: tres platos suyos, en su orden",
+      "ok": true,
+      "detail": "m-01,m-02,m-03"
+    },
+    {
+      "name": "MAREA · su segunda vista es vídeo y sus recortes son los suyos",
+      "ok": true,
+      "detail": "assets/memories-review/servicio-cocina.webm,assets/memories-review/brasa.webm,assets/memories-review/sala-noche.webm"
+    },
+    {
+      "name": "MAREA · su paleta y su curva (lag .55, sin desenfoque)",
+      "ok": true,
+      "detail": "rgb(12, 26, 29) · vista a mitad 0.000"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA: ni su titular ni sus platos ni su vídeo subido",
+      "ok": true,
+      "detail": "refs 0"
+    },
+    {
+      "name": "MAREA · su espacio de medios es otro",
+      "ok": true,
+      "detail": "project/synced-catalog/marea"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su titular, su curva y su vídeo",
+      "ok": true,
+      "detail": "La carta, desde el Studio. · project/synced-catalog/lumina/dish-02/view-mxgqda60"
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

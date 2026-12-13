@@ -1,0 +1,47 @@
+name: Class 46 Pantalla partida (variante 5.8)
+
+on:
+  pull_request:
+    paths:
+      - 'class46-split-compare.js'
+      - 'class46-split-compare-studio.js'
+      - 'styles-v46.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'class5-studio-motion.js'
+      - 'app-v4.js'
+      - 'tests/class46-*.mjs'
+      - '.github/workflows/class46-split-compare.yml'
+  push:
+    branches:
+      - feature/pantalla-partida
+
+jobs:
+  class46:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis
+        run: |
+          for f in class46-split-compare.js class46-split-compare-studio.js class4-runtime-guard.js class4-config.js tests/class46-split-compare-e2e.mjs; do node --check "$f"; done
+      - name: Instalar Playwright (Chromium y WebKit) y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium webkit   # hardening-c también mide en WebKit
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Pantalla partida · con red
+        run: node tests/class46-split-compare-e2e.mjs
+      - name: Pantalla partida · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class46-split-compare-e2e.mjs
+      - name: Regresión · Motion Studio, Preview real del Studio y carga progresiva
+        run: |
+          node tests/class5-complete-e2e.mjs
+          node tests/studio-real-preview-e2e.mjs
+          node tests/class6-product-e2e.mjs
+          node tests/project-model.mjs
+          node tests/hardening-c-performance.mjs

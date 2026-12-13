@@ -58,3 +58,8 @@ Después:
 ## Regla de continuidad
 
 No abrir nuevos motores visuales ni crear otro Studio, Store, CMS, Media Library o Project State. La siguiente implementación debe extender el producto canónico ya fusionado en `main`.
+
+## Addendum 11/12/2026: la regla de continuidad, ampliada por el usuario
+
+El usuario decidió abrir después de este cierre una línea de motores visuales nuevos (Class 27 a 43, con Pedido, Reservas, Del obrador a la caja y la Visita inmersiva). La regla «no abrir nuevos motores visuales» queda sustituida por esa decisión. Lo que se mantiene: los motores nuevos extienden el producto canónico (mismo Studio, Project State v5, `modules.<clave>`, apagados por defecto) y no crean otro Studio, Store, CMS, Media Library ni Project State. Orden vigente y estado: `docs/ROADMAP-EXECUTION-NEXT.md` y `docs/ESTADO-MOTORES-Y-PENDIENTES.md` (sección 13).
+

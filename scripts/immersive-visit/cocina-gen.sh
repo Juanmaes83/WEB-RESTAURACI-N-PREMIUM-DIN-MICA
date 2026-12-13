@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Corte O · cocina de LÚMINA (Nano Banana 2.1, 2 créditos), con la sala como referencia de estilo
+cd "$(dirname "$0")"
+P='Photorealistic interior photo of the open kitchen of the same contemporary Mediterranean fine-dining restaurant as the reference image, in the evening, with the same limestone walls, warm low light and brass lamps. Composition for a layered parallax scene, eye level, 28mm lens: Foreground: the end of a long stainless-steel and oak pass counter in the lower part of the frame with one finished plated dish (a small fish course on a white ceramic plate) under a warm heat lamp, clearly separated from the background. Middle ground: two chefs in dark aprons working calmly at the stoves and a plating station, one slightly turned towards the pass, flames gently visible under a copper pan. Background: limestone wall with open shelves of ceramic plates and copper pans, a stone arch on the left opening onto the warmly lit dining room. Natural colours, no readable text, no logos, no people looking at the camera.'
+higgsfield generate create nano_banana_2_1 --prompt "$P" --image ./sala-ref.png --aspect_ratio 16:9 --resolution 2k --wait --json > cocina.json 2>&1
+url=$(python -c "import json;d=json.load(open('cocina.json'));d=d[0] if isinstance(d,list) else d;print(d.get('result_url',''))")
+[ -n "$url" ] && curl -s -o cocina.png "$url" && echo OK || { echo FALLO; tail -5 cocina.json; }

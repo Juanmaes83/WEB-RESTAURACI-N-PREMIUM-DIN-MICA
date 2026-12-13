@@ -1,0 +1,194 @@
+/* CLASS 32 — PEDIDO · STUDIO
+   Un panel más dentro del Restaurant Studio ACTUAL. Escribe sólo por
+   `RestaurantStudioConfig.set` (Project State `modules.order`).
+
+   Lo propio de este módulo: la salida del pedido (prueba, WhatsApp o enlace), el
+   objetivo de la bolsa, los extras comunes a toda la carta y, plato a plato, si se
+   puede pedir y qué extras lleva. Los platos y sus precios siguen editándose en
+   «Platos»: aquí sólo se leen. */
+(() => {
+  'use strict';
+  const M=()=>window.RestaurantOrderModel,cfg=()=>window.RestaurantStudioConfig;
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+  const KEY='modules.order';
+  const get=p=>cfg()?.get?.(p),set=(p,v)=>cfg()?.set?.(p,v);
+  const clone=v=>JSON.parse(JSON.stringify(v??null));
+  let panel=null,button=null,built=false;
+
+  function field(label,{type='text',value='',path,rows=0,attrs={},options=null,parse=null}={}){
+    const wrap=el('label',type==='checkbox'?'ord-s-field ord-s-check':'ord-s-field');
+    let c;
+    if(options){c=el('select');options.forEach(([v,t])=>{const o=el('option','',t);o.value=v;c.append(o)})}
+    else{c=rows?el('textarea'):el('input');if(rows)c.rows=rows;else c.type=type}
+    if(type==='checkbox')c.checked=!!value;else c.value=value??'';
+    Object.entries(attrs).forEach(([k,v])=>c.setAttribute(k,v));
+    c.dataset.ordPath=path;
+    const write=()=>set(path,type==='checkbox'?c.checked:parse?parse(c.value):c.value);
+    c.addEventListener(type==='checkbox'||options?'change':'input',write);
+    if(type==='checkbox')wrap.append(c,document.createTextNode(label));else wrap.append(el('span','',label),c);
+    return wrap;
+  }
+
+  /* editor de una lista de extras: `scope` es 'common' o el id del plato */
+  function extrasEditor(scope,list,write){
+    const box=el('div','ord-s-extras');box.dataset.ordExtras=scope;
+    list.forEach((x,i)=>{
+      const row=el('div','ord-s-extra');
+      const label=el('input');label.type='text';label.value=x.label||'';label.placeholder='Extra';label.dataset.ordExtraLabel=`${scope}:${i}`;
+      const price=el('input');price.type='text';price.inputMode='decimal';price.value=x.price??'';price.placeholder='Precio';price.dataset.ordExtraPrice=`${scope}:${i}`;
+      const rm=el('button','','Quitar');rm.type='button';rm.dataset.ordExtraRemove=`${scope}:${i}`;
+      const commit=()=>{const l=clone(list);l[i]={...l[i],label:label.value,price:M().parsePrice(price.value)??price.value};write(l)};
+      label.addEventListener('change',commit);price.addEventListener('change',commit);
+      rm.onclick=()=>write(list.filter((_,k)=>k!==i));
+      row.append(label,price,rm);box.append(row);
+    });
+    const add=el('button','','Añadir extra');add.type='button';add.dataset.ordExtraAdd=scope;
+    add.onclick=()=>write([...list,{id:`extra-${Date.now().toString(36)}`,label:'Nuevo extra',price:1}]);
+    box.append(add);
+    return box;
+  }
+
+  /* 5.16 · lo vendido hoy vive en el navegador (nivel 1): para probar, se puede empezar el día de nuevo */
+  function batchReset(){
+    const w=el('div','ord-s-field');
+    const b=el('button','','Empezar el día de nuevo (vendidas a 0)');b.type='button';b.dataset.ordBatchReset='1';
+    b.onclick=()=>{window.RestaurantOrder?.resetBatchDay?.();render()};
+    w.append(b,el('small','ord-s-hint','Las unidades vendidas se guardan en este navegador y vuelven a 0 cada día. Compartirlas entre clientes necesita el backend (Fase C).'));
+    return w;
+  }
+  function show(id){
+    window.RestaurantStudioShell?.close?.();
+    setTimeout(()=>window.RestaurantProductDetail?.open?.(id),160);
+  }
+
+  function render(){
+    if(!built||!panel)return;
+    panel.querySelectorAll('[data-ord-path]').forEach(c=>{
+      if(document.activeElement===c)return;
+      const v=get(c.dataset.ordPath);
+      if(c.type==='checkbox')c.checked=c.dataset.ordPath.endsWith('.fly')?v!==false:!!v;else if(v!==undefined&&v!==null)c.value=v;
+    });
+    const raw=get(KEY)||{},s=M().normalize(raw);
+    const common=panel.querySelector('[data-ord-common]');
+    common.replaceChildren(extrasEditor('common',clone(raw.commonExtras)||[],l=>set(`${KEY}.commonExtras`,l)));
+    const open=new Set([...panel.querySelectorAll('details[data-ord-dish][open]')].map(d=>d.dataset.ordDish));
+    const body=panel.querySelector('[data-ord-body]');body.replaceChildren();
+    const list=window.RestaurantOrder?.dishes?.()||get('dishes')||[];
+    const cat=M().catalog(list,s);
+    list.filter(d=>d&&d.id&&d.enabled!==false).forEach(d=>{
+      const info=cat.get(d.id);
+      const card=el('details','ord-s-card');card.dataset.ordDish=d.id;card.open=open.has(d.id);
+      const sum=el('summary');
+      const th=el('img','ord-s-thumb');th.alt='';th.src=info?.image||'';
+      const price=info?.price===null?'Precio a consultar':M().format(info.price,s);
+      sum.append(th,el('strong','',d.name||d.id),el('span','ord-s-price',price));
+      const orderable=el('label','ord-s-field ord-s-check');
+      const cb=el('input');cb.type='checkbox';cb.checked=!s.unavailable.includes(d.id);cb.dataset.ordOrderable=d.id;
+      cb.addEventListener('change',()=>{
+        const l=(clone(raw.unavailable)||[]).filter(x=>x!==d.id);
+        set(`${KEY}.unavailable`,cb.checked?l:[...l,d.id]);
+      });
+      orderable.append(cb,document.createTextNode('Se puede pedir desde la web'));
+      const hint=el('small','ord-s-hint',info?.price===null?'Sin precio legible el plato queda «a consultar» y no se puede añadir. El precio se edita en «Platos».':'El precio se edita en «Platos».');
+      const dishList=clone(M().rawDishExtras(raw.dishExtras,d.id))||[];
+      const ed=extrasEditor(d.id,dishList,l=>set(`${KEY}.dishExtras`,M().withDishExtras(clone(get(`${KEY}.dishExtras`)),d.id,l)));
+      const see=el('button','','Ver la ficha ↗');see.type='button';see.dataset.ordShow=d.id;see.onclick=()=>show(d.id);
+      /* 5.16 · unidades de hoy (vacío = sin límite) y lo que queda ahora */
+      const bw=el('label','ord-s-field');const bi=el('input');bi.type='number';bi.min='0';bi.step='1';bi.inputMode='numeric';bi.placeholder='Sin límite';
+      bi.value=d.id in s.batch.units?String(s.batch.units[d.id]):'';bi.dataset.ordBatchUnits=d.id;
+      bi.addEventListener('change',()=>set(`${KEY}.batch.items`,M().withBatchUnits(clone(get(`${KEY}.batch.items`)),d.id,bi.value)));
+      const bnow=window.RestaurantOrder?.batch?.(d.id);
+      bw.append(el('span','','Unidades de hoy (hornada)'),bi);
+      const bh=el('small','ord-s-hint',!s.batch.enabled?'El contador de hornada está apagado (arriba).':bnow?.limited?`Ahora: ${bnow.text} · vendidas hoy ${bnow.sold} · en la bolsa ${bnow.inBag}`:'Sin límite: no se muestra contador.');
+      bh.dataset.ordBatchNow=d.id;
+      card.append(sum,orderable,hint,el('p','ord-s-sub','Extras de este plato'),ed,bw,bh,see);
+      body.append(card);
+    });
+    const st=panel.querySelector('[data-ord-status]');
+    const t=window.RestaurantOrder?.state?.();
+    if(st)st.textContent=s.enabled?`Publicado · salida: ${({simulated:'prueba',whatsapp:'WhatsApp',link:'enlace'})[s.output.mode]}${t?` · en la bolsa ahora: ${t.count}`:''}`:'Sin publicar: la web no muestra la bolsa ni el bloque de pedido.';
+  }
+
+  function build(){
+    if(built)return;built=true;
+    panel=el('section','studio-panel ord-s-panel');panel.dataset.panel='order';panel.hidden=true;
+    const intro=el('div','panel-intro');
+    intro.append(el('p','eyebrow','CLASS 32 · PEDIDO'),el('h3','','Pedido'),
+      el('p','','La ficha de cada plato permite elegir extras y cantidad y añadirlo a una bolsa. La bolsa se guarda en el navegador del cliente. Sin pagos: el pedido sale en prueba, por WhatsApp o hacia tu página de pedidos.'));
+    const s=M().normalize(get(KEY));
+    const g=el('div','ord-s-globals');
+    const num=v=>{const n=M().parsePrice(v);return n===null?v:n};
+    g.append(
+      field('Publicar el pedido',{type:'checkbox',value:s.enabled,path:`${KEY}.enabled`}),
+      field('Salida del pedido',{value:s.output.mode,path:`${KEY}.output.mode`,options:[['simulated','Prueba: se registra en el navegador, sin envío ni cobro'],['whatsapp','WhatsApp: se abre con el pedido escrito'],['link','Enlace: a la página de pedidos del restaurante']]}),
+      field('Teléfono de WhatsApp (vacío = el del módulo WhatsApp)',{value:s.output.whatsapp.phone,path:`${KEY}.output.whatsapp.phone`,attrs:{inputmode:'tel',placeholder:'+34 …'}}),
+      field('Primera línea del mensaje',{value:s.output.whatsapp.intro,path:`${KEY}.output.whatsapp.intro`}),
+      field('Enlace de pedidos (https)',{value:s.output.link.url,path:`${KEY}.output.link.url`,attrs:{placeholder:'https://'}}),
+      field('Texto del botón de enlace',{value:s.output.link.label,path:`${KEY}.output.link.label`}),
+      field('Moneda',{value:s.currency,path:`${KEY}.currency`,options:[['EUR','Euro (€)'],['USD','Dólar ($)'],['GBP','Libra (£)'],['MXN','Peso mexicano']]}),
+      field('Vuelo del plato a la bolsa',{type:'checkbox',value:s.fly,path:`${KEY}.fly`}),
+      el('p','ord-s-sub','Objetivo de la bolsa'),
+      field('Mostrar objetivo',{type:'checkbox',value:s.goal.enabled,path:`${KEY}.goal.enabled`}),
+      field('Importe',{value:s.goal.amount,path:`${KEY}.goal.amount`,attrs:{inputmode:'decimal'},parse:num}),
+      field('Premio',{value:s.goal.reward,path:`${KEY}.goal.reward`}),
+      field('Texto mientras falta ({rest}, {reward})',{value:s.goal.pending,path:`${KEY}.goal.pending`}),
+      field('Texto al conseguirlo ({reward})',{value:s.goal.reached,path:`${KEY}.goal.reached`}),
+      el('p','ord-s-sub','Hornada del día (5.16)'),
+      field('Contar las unidades del día («Quedan N de hoy»)',{type:'checkbox',value:s.batch.enabled,path:`${KEY}.batch.enabled`}),
+      field('Avisar de «últimas» desde',{type:'number',value:s.batch.low,path:`${KEY}.batch.low`,attrs:{min:'0',step:'1',inputmode:'numeric'},parse:v=>Math.max(0,Math.floor(Number(v)||0))}),
+      field('Texto ({n} = las que quedan)',{value:s.batch.labels.left,path:`${KEY}.batch.labels.left`}),
+      field('Texto de las últimas ({n})',{value:s.batch.labels.low,path:`${KEY}.batch.labels.low`}),
+      field('Texto de agotado',{value:s.batch.labels.soldOut,path:`${KEY}.batch.labels.soldOut`}),
+      batchReset(),
+      el('p','ord-s-sub','Textos'),
+      field('Botón «Pedido»',{value:s.labels.bag,path:`${KEY}.labels.bag`}),
+      field('Título de la bolsa',{value:s.labels.title,path:`${KEY}.labels.title`}),
+      field('Botón de añadir',{value:s.labels.add,path:`${KEY}.labels.add`}));
+    const common=el('div');common.dataset.ordCommon='1';
+    const body=el('div','ord-s-body');body.dataset.ordBody='1';
+    const note=el('p','studio-help');note.dataset.ordStatus='1';
+    const st=el('style');st.textContent=`
+      .ord-s-panel .ord-s-globals{display:grid;gap:10px;margin:14px 0}
+      .ord-s-panel .ord-s-field{display:grid;gap:6px;font-size:12px}
+      .ord-s-panel .ord-s-check{display:flex;gap:8px;align-items:center}
+      .ord-s-panel .ord-s-sub{margin:10px 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+      .ord-s-panel .ord-s-card{border:1px solid #2f2e2a;border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;gap:8px}
+      .ord-s-panel .ord-s-card summary{display:flex;gap:10px;align-items:center;cursor:pointer}
+      .ord-s-panel .ord-s-price{margin-left:auto;font-size:12px;opacity:.75}
+      .ord-s-panel .ord-s-thumb{width:36px;height:36px;object-fit:cover;border-radius:50%;background:#1d1c1a}
+      .ord-s-panel .ord-s-hint{font-size:11px;opacity:.65}
+      .ord-s-panel .ord-s-extras{display:grid;gap:6px}
+      .ord-s-panel .ord-s-extra{display:grid;grid-template-columns:1fr 84px auto;gap:6px}
+      .ord-s-panel .ord-s-extras>button,.ord-s-panel .ord-s-card>button{justify-self:start}`;
+    panel.append(intro,note,g,el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
+    document.querySelector('#studio-scroll')?.append(panel);
+    render();
+  }
+
+  function install(){
+    const nav=document.querySelector('#studio .studio-nav');
+    if(!nav||button)return !!button;
+    button=el('button','','Pedido');button.type='button';button.dataset.panel='order';
+    nav.insertBefore(button,nav.querySelector('[data-panel="project"]')||null);
+    button.addEventListener('click',()=>{
+      build();
+      nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button));
+      document.querySelectorAll('#studio .studio-panel').forEach(p=>p.hidden=p!==panel);
+      render();
+    });
+    document.documentElement.dataset.orderStudio='ready';
+    return true;
+  }
+  let pending=0;
+  document.addEventListener('restaurant:config-applied',()=>{
+    cancelAnimationFrame(pending);
+    pending=requestAnimationFrame(()=>{
+      const a=document.activeElement;
+      if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.ordPath||a.dataset.ordExtraLabel||a.dataset.ordExtraPrice))return;
+      render();
+    });
+  });
+  const timer=setInterval(()=>{if(install()&&cfg()?.get)clearInterval(timer)},120);
+  setTimeout(()=>clearInterval(timer),30000);
+  window.RestaurantOrderStudio=Object.freeze({open(){install();button?.click()},render});
+})();

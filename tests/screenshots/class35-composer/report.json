@@ -1,0 +1,282 @@
+{
+  "passed": 55,
+  "total": 55,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · grupos con los platos de la carta que existen, encendidos y con foto (la recortada si la hay)",
+      "ok": true,
+      "detail": "g1:x,z g1-2:w"
+    },
+    {
+      "name": "modelo · ids de grupo únicos, nombre y foto propios, precio de la carta",
+      "ok": true,
+      "detail": "g1-2 · 12.5"
+    },
+    {
+      "name": "modelo · empieza con el primero de cada grupo; elegir cambia; repetir en un grupo opcional lo vacía, en uno obligatorio no",
+      "ok": true,
+      "detail": "{\"p\":{\"g1\":\"x\",\"g1-2\":\"w\"},\"p3\":{\"g1\":\"x\",\"g1-2\":\"\"}}"
+    },
+    {
+      "name": "modelo · total de la carta; un precio que no se entiende deja el total «a consultar»",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · cada grupo tiene su sitio en la bandeja, dentro de ella y sin repetir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · hace falta algo que elegir: dos grupos, o un grupo con dos platos; la caja, dos platos",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · caja: llena hasta el último hueco, quita por hueco, rellena al azar, cuenta por plato y sanea",
+      "ok": true,
+      "detail": "a,c,a · c,e,e,e"
+    },
+    {
+      "name": "modelo · rangos sanos: modo, recorte y colores válidos, caja de 2 a 12",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagado · sin sección, sin motor, sin estilos",
+      "ok": true,
+      "detail": "{\"sec\":false,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "apagado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "menú · grupos y platos son los de la configuración y la carta, a izquierda y derecha",
+      "ok": true,
+      "detail": "entrante:3 principal:2 postre:1 · izq entrante,postre · der principal"
+    },
+    {
+      "name": "montaje · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "menú · empieza con el primero de cada grupo en la bandeja, con su foto recortada; el pie y el total, de la carta",
+      "ok": true,
+      "detail": "Entrante:Gamba roja salvaje · Principal:Lubina salvaje · Postre:Cítricos y miel quemada · 78 €"
+    },
+    {
+      "name": "menú · sin Pedido no hay botón de pedir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "elegir · un clic real en otro plato lo hace volar a su sitio en la bandeja",
+      "ok": true,
+      "detail": "vuelos 1 · atun"
+    },
+    {
+      "name": "elegir · la bandeja cambia de verdad (píxeles distintos)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "elegir · el pie y el total cambian con el plato elegido",
+      "ok": true,
+      "detail": "Atún rojo / Naranja sanguina · 81 €"
+    },
+    {
+      "name": "opcional · «Sin» deja su sitio vacío y quita su precio; volver a elegirlo lo trae",
+      "ok": true,
+      "detail": "65 € → 81 €"
+    },
+    {
+      "name": "ficha · clic en un plato de la bandeja: su grupo «0k / 0n», nombre, precio y foto; el foco va a la ficha",
+      "ok": true,
+      "detail": "Entrante · 02 / 03 · Atún rojo / Naranja sanguina · {\"id\":\"cp-p-name\",\"hidden\":\"false\"}"
+    },
+    {
+      "name": "ficha · → cambia el plato de ESE grupo en la bandeja y en la ficha",
+      "ok": true,
+      "detail": "Alcachofa a la brasa"
+    },
+    {
+      "name": "«Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-03\"}"
+    },
+    {
+      "name": "Escape cierra la ficha y devuelve el foco a ese plato de la bandeja",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado · Intro sobre un plato lo elige",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Pedido (contrato público de Class 32) · «Añadir» mete el menú entero, un plato de cada grupo",
+      "ok": true,
+      "detail": "{\"dish-01\":1,\"dish-04\":1,\"dish-06\":1} · «Añadido al pedido · 3 platos»"
+    },
+    {
+      "name": "caja · los platos son los de la carta y la caja tiene sus huecos, vacía",
+      "ok": true,
+      "detail": "6 platos · 6 huecos · 0 / 6"
+    },
+    {
+      "name": "caja · con el Pedido, vacía no se puede pedir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "caja · cada clic real vuela al siguiente hueco libre; recuento y total de la carta",
+      "ok": true,
+      "detail": "dish-01,dish-01,dish-02,,, · 3 / 6 · 87 €"
+    },
+    {
+      "name": "caja · tocar un hueco lo vacía y los demás se recolocan",
+      "ok": true,
+      "detail": "dish-01,dish-02,,,,"
+    },
+    {
+      "name": "caja · «Rellenar al azar» llena los huecos libres con platos de la carta y la caja queda completa",
+      "ok": true,
+      "detail": "dish-01,dish-02,dish-02,dish-04,dish-06,dish-01 · 168 €"
+    },
+    {
+      "name": "Pedido (contrato público) · la caja llena entra entera: cada plato con las raciones que hay dentro",
+      "ok": true,
+      "detail": "{\"dish-01\":2,\"dish-02\":2,\"dish-04\":1,\"dish-06\":1}"
+    },
+    {
+      "name": "caja · «Vaciar» la deja vacía y el total a cero",
+      "ok": true,
+      "detail": "0 €"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · la bandeja arriba y ancha, los grupos debajo en el orden del menú; nada se sale de la pantalla",
+      "ok": true,
+      "detail": "{\"fit\":true,\"w\":350,\"trayFirst\":true,\"order\":[\"entrante\",\"principal\",\"postre\"],\"scroll\":true}"
+    },
+    {
+      "name": "móvil · tocar un plato lo pone en la bandeja",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · tocar el plato de la bandeja abre su ficha debajo, dentro de la pantalla",
+      "ok": true,
+      "detail": "{\"below\":true,\"fit\":true,\"h\":517.59375}"
+    },
+    {
+      "name": "móvil · caja: tocar los platos la va llenando y cabe en la pantalla",
+      "ok": true,
+      "detail": "dish-01,dish-02,dish-03"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · sin vuelos: el plato aparece en su sitio al momento",
+      "ok": true,
+      "detail": "{\"fly\":0,\"arriving\":0,\"opt\":\"atun\"}"
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último titular",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Titular 11\",\"slots\":3,\"g\":3}"
+    },
+    {
+      "name": "apagar lo retira todo",
+      "ok": true,
+      "detail": "{\"n\":0,\"flag\":\"off\"}"
+    },
+    {
+      "name": "ráfaga/apagar · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Arma tu plato» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · el nombre del grupo llega a la página (lado y pie de la bandeja)",
+      "ok": true,
+      "detail": "Grupo escrito en el Studio,Principal,Postre"
+    },
+    {
+      "name": "Studio · cambiar el plato de una opción cambia su foto, su nombre y el total en la página",
+      "ok": true,
+      "detail": "gamba → Atún rojo / Naranja sanguina"
+    },
+    {
+      "name": "Studio · «Añadir grupo» añade un sitio en la bandeja y un grupo al lado que toca",
+      "ok": true,
+      "detail": "4 grupos"
+    },
+    {
+      "name": "Studio → página · «Ver en la página» abre la ficha de ESE grupo con su nombre nuevo",
+      "ok": true,
+      "detail": "Grupo escrito en el Studio · 01 / 03"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo muestra el grupo con su nombre nuevo",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"labels\":[\"Grupo escrito en el Studio\",\"Principal\",\"Postre\",\"Grupo 4\"]}"
+    },
+    {
+      "name": "Studio · modo caja y número de huecos llegan a la página",
+      "ok": true,
+      "detail": "box · 4"
+    },
+    {
+      "name": "recarga · el modo caja, sus huecos y el grupo renombrado siguen ahí",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · su caja: sus platos con sus fotos, sus huecos, sus textos y platos en círculo",
+      "ok": true,
+      "detail": "3 · 0 de 6 raciones · round"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · «Que elija la cocina» llena la bandeja",
+      "ok": true,
+      "detail": "arroz,gamba,limon,gamba,arroz,arroz"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su grupo renombrado, su caja y sus fotos recortadas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -108,3 +108,13 @@ body:has(dialog[open],.xs-shell[aria-hidden="false"],.upd-dialog.is-open) .mobil
   body .topbar .brand {font-size:11px;gap:6px;letter-spacing:.04em}
   body .topbar .pill {padding-inline:9px}
 }
+
+/* Fase G · C2 Performance (12/12/2026). El texto del hero llega por JS desde el Project State: en el primer pintado
+   el bloque está vacío (115 px) y al rellenarse crece hasta ~346 px y sube, lo que daba un CLS de 0,11 en móvil.
+   Mientras TODOS los textos del hero sigan vacíos, el bloque no se pinta, así que su crecimiento al llegar el texto
+   no es un salto visible. Si el restaurante deja sólo el título vacío, el resto se ve igual que antes.
+   13/12/2026: antes era `.hero-grid:has(#hero-kicker:empty):has(#hero-line1:empty)…`, pero Chromium a veces no
+   recalculaba el estilo al llegar el texto y el hero se quedaba invisible con el título puesto (visto en CI: ninguna
+   regla casaba y aun así `visibility:hidden`). Ahora lo marca un atributo: viene puesto en el HTML (sin JS sigue sin
+   pintarse) y app-v4.js lo quita en cuanto alguno de los cuatro textos tiene contenido. */
+.hero-grid[data-hero-empty="1"]{visibility:hidden}

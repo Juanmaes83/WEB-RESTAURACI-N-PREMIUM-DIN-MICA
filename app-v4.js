@@ -1,6 +1,11 @@
 /* LÚMINA · CLASS 04 · durable Restaurant Studio */
 (() => {
   'use strict';
+  /* el hero no se pinta mientras sus cuatro textos estén vacíos (ver styles-mobile-first.css, Fase G · C2):
+     quien escriba esos textos —este archivo, el idioma, Class 06, un preset— actualiza la marca */
+  (()=>{const g=document.querySelector('.hero-grid');if(!g)return;const ids=['hero-kicker','hero-line1','hero-line2','hero-body'];
+    const sync=()=>{const empty=ids.every(i=>!document.getElementById(i)?.textContent.trim());if(empty)g.dataset.heroEmpty='1';else delete g.dataset.heroEmpty};
+    new MutationObserver(sync).observe(g,{childList:true,characterData:true,subtree:true});sync()})();
   if(!window.RestaurantDefaults||!window.RestaurantStore){console.error('Class 04 dependencies missing');return;}
   if(window.gsap&&window.ScrollTrigger&&window.Observer&&window.Flip) gsap.registerPlugin(ScrollTrigger,Observer,Flip);
 
@@ -245,9 +250,22 @@
   async function removeMedia(slot){try{await RestaurantStore.deleteMedia(slot);if(objectUrls[slot]){URL.revokeObjectURL(objectUrls[slot]);delete objectUrls[slot]}if(config.media?.[slot]){config.media[slot].local=false;delete config.media[slot].name}applyAll();await saveNow(++saveRevision)}catch(err){console.error(err)}}
 
   function renderDishList(){const list=$('#studio-dish-list');if(!list)return;list.innerHTML='';config.dishes.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='studio-dish-item'+(i===editIndex?' active':'');b.innerHTML=`<img src="${resolveDishMedia(d)}" alt=""><span><strong>${String(i+1).padStart(2,'0')} · ${escapeHtml(d.name)}</strong><small>${escapeHtml(d.price)} · ${d.enabled===false?'oculto':'visible'}${d.localMedia?' · media guardada':''}</small></span>`;safeImage($('img',b),d.name);b.onclick=()=>{editIndex=i;renderDishList()};list.appendChild(b)});loadDishEditor()}
-  function loadDishEditor(){const d=config.dishes[editIndex];if(!d)return;const fields={name:'dish-name',meta:'dish-meta-edit',short:'dish-short-edit',price:'dish-price',ingredients:'dish-ingredients',origin:'dish-origin-edit',technique:'dish-technique',pairing:'dish-pairing',note:'dish-note',allergens:'dish-allergens'};Object.entries(fields).forEach(([k,id])=>{if($('#'+id))$('#'+id).value=d[k]||''});if($('#dish-enabled'))$('#dish-enabled').checked=d.enabled!==false;const p=$('#dish-media-preview');if(p){p.innerHTML=`<img src="${resolveDishMedia(d)}" alt="">`;safeImage($('img',p),d.name)}}
+  function loadDishEditor(){const d=config.dishes[editIndex];if(!d)return;const fields={name:'dish-name',meta:'dish-meta-edit',short:'dish-short-edit',price:'dish-price',ingredients:'dish-ingredients',origin:'dish-origin-edit',technique:'dish-technique',pairing:'dish-pairing',note:'dish-note',allergens:'dish-allergens'};Object.entries(fields).forEach(([k,id])=>{if($('#'+id))$('#'+id).value=d[k]||''});if($('#dish-enabled'))$('#dish-enabled').checked=d.enabled!==false;$('#dish-orbit-title').value=d.menuOrbit?.title||'';$('#dish-orbit-color').value=d.menuOrbit?.color||'';const p=$('#dish-media-preview');if(p){p.innerHTML=`<img src="${resolveDishMedia(d)}" alt="">`;safeImage($('img',p),d.name)}}
   function readDishFields(d){d.name=$('#dish-name').value;d.meta=$('#dish-meta-edit').value;d.short=$('#dish-short-edit').value;d.price=$('#dish-price').value;d.ingredients=$('#dish-ingredients').value;d.origin=$('#dish-origin-edit').value;d.technique=$('#dish-technique').value;d.pairing=$('#dish-pairing').value;d.note=$('#dish-note').value;d.allergens=$('#dish-allergens').value;d.enabled=$('#dish-enabled').checked}
-  function saveDishFields(){mutate(()=>readDishFields(config.dishes[editIndex]),{immediate:true})}
+  function saveDishFields(){
+    const colorInput=$('#dish-orbit-color');
+    const color=colorInput.value.trim();
+    const isMenuOrbit=config.motion?.orbitalStyle==='menu-orbit';
+    if(isMenuOrbit&&color&&!/^#[0-9a-f]{6}$/i.test(color)){
+      colorInput.reportValidity();
+      return;
+    }
+    mutate(()=>{
+      const dish=config.dishes[editIndex];
+      readDishFields(dish);
+      if(isMenuOrbit) dish.menuOrbit={title:$('#dish-orbit-title').value.trim(),color};
+    },{immediate:true});
+  }
   function addDish(){mutate(()=>{const n=config.dishes.length+1;config.dishes.push({id:`dish-${Date.now()}`,name:`New Dish ${n}`,meta:'Origin · Technique · Accent',short:'Describe the dish.',price:'€00',image:RestaurantDefaults.dishes[0].image,ingredients:'Ingredients',origin:'Origin',technique:'Technique',pairing:'Pairing',note:'Chef note',allergens:'Allergens',enabled:true});editIndex=config.dishes.length-1});showPanel('dishes')}
   function duplicateDish(){const d=config.dishes[editIndex];if(!d)return;mutate(()=>{const copy=clone(d);copy.id=`dish-${Date.now()}`;copy.name=`${copy.name} — copy`;copy.localMedia=false;config.dishes.splice(editIndex+1,0,copy);editIndex++})}
   async function deleteDish(){if(config.dishes.length<=3){alert('Mantén al menos 3 platos para conservar la experiencia orbital.');return}const d=config.dishes[editIndex];if(!confirm(`Eliminar ${d.name}?`))return;await RestaurantStore.deleteMedia(d.id).catch(()=>{});if(objectUrls[d.id]){URL.revokeObjectURL(objectUrls[d.id]);delete objectUrls[d.id]}mutate(()=>{config.dishes.splice(editIndex,1);editIndex=Math.max(0,Math.min(editIndex,config.dishes.length-1))},{immediate:true})}
@@ -257,7 +275,7 @@
   function undo(){if(!history.length)return;future.push(JSON.stringify(config));config=JSON.parse(history.pop());applyAll();scheduleSave(0)}
   function redo(){if(!future.length)return;history.push(JSON.stringify(config));config=JSON.parse(future.pop());applyAll();scheduleSave(0)}
   function exportConfig(){const blob=new Blob([RestaurantStore.exportJSON({id:'restaurant-class4',config})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${slug(config.brand.name)}-restaurant-config.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-  async function importConfig(e){const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text()),incoming=data.project?.config||data.config||data;snapshot();config=merge(clone(RestaurantDefaults),incoming);applyAll();await saveNow(++saveRevision);alert('Configuración importada y guardada.')}catch(err){console.error(err);alert('JSON no válido.')}e.target.value=''}
+  async function importConfig(e){const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text()),model=window.RestaurantProjectModel,incoming=model&&data?.format===model.FORMAT&&data.project?model.importJSON(data).config:data.project?.config||data.config||data;/* Exportar JSON writes the canonical v5 project: read it back through the same model and keep its runtime config, exactly as boot() does with the stored project. */snapshot();config=merge(clone(RestaurantDefaults),incoming);applyAll();await saveNow(++saveRevision);alert('Configuración importada y guardada.')}catch(err){console.error(err);alert('JSON no válido.')}e.target.value=''}
   async function resetProject(){if(!confirm('Restaurar LÚMINA y eliminar media local?'))return;await RestaurantStore.clearMedia();await RestaurantStore.clearProject();Object.values(objectUrls).forEach(URL.revokeObjectURL);objectUrls={};config=clone(RestaurantDefaults);history=[];future=[];editIndex=0;applyAll();await saveNow(++saveRevision)}
 
   function setupReserve(){const dlg=$('#reserve-dialog');$$('.reserve-open').forEach(b=>b.onclick=()=>{if(config.visit.bookingUrl&&config.visit.bookingUrl!=='#'){window.open(config.visit.bookingUrl,'_blank','noopener');return}dlg?.showModal?.()});if($('.modal-close'))$('.modal-close').onclick=()=>dlg?.close?.();const date=dlg?$('input[type=date]',dlg):null;if(date)date.min=new Date().toISOString().split('T')[0];if($('#reserve-form'))$('#reserve-form').onsubmit=e=>{e.preventDefault();$('#reserve-form').style.display='none';$('#reserve-success').style.display='block'}}

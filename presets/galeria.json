@@ -1,0 +1,439 @@
+{
+ "generado": "scripts/build-preset-gallery.mjs",
+ "modules": {
+  "surfaceSwap": "Superficie",
+  "processStory": "Proceso",
+  "conveyor": "Cinta",
+  "order": "Pedido",
+  "xray": "Rayos X",
+  "turntable": "Mesa giratoria",
+  "composer": "Arma tu plato",
+  "cellar": "Bodega",
+  "loupe": "Lupa",
+  "menuWall": "Muro",
+  "meter": "Medidor",
+  "relight": "Luz",
+  "reservations": "Reservas",
+  "ovenToBox": "Obrador",
+  "immersiveVisit": "Visita 2.5D",
+  "menuStack": "Carta apilada",
+  "splitCompare": "Comparar",
+  "uncover": "Destapar",
+  "syncedCatalog": "Carta sincronizada",
+  "stagedPlating": "Emplatado"
+ },
+ "presets": [
+  {
+   "file": "presets/demo/DEMO-ARABE-TURCA.json",
+   "id": "DEMO-ARABE-TURCA",
+   "kind": "demo",
+   "title": "Mezze",
+   "modules": [
+    "splitCompare"
+   ],
+   "cover": "assets/biblioteca/arabe-turca/hummus.webp",
+   "images": 12
+  },
+  {
+   "file": "presets/demo/DEMO-ASIATICO.json",
+   "id": "DEMO-ASIATICO",
+   "kind": "demo",
+   "title": "Para compartir",
+   "modules": [
+    "turntable"
+   ],
+   "cover": "assets/biblioteca/asiatico-compartir/har-gow.webp",
+   "images": 8
+  },
+  {
+   "file": "presets/demo/DEMO-BODEGA.json",
+   "id": "DEMO-BODEGA",
+   "kind": "demo",
+   "title": "Bodega",
+   "modules": [
+    "cellar",
+    "turntable"
+   ],
+   "cover": "assets/biblioteca/bodega/botella-tinto.webp",
+   "images": 14
+  },
+  {
+   "file": "presets/demo/DEMO-BRASA.json",
+   "id": "DEMO-BRASA",
+   "kind": "demo",
+   "title": "Asador",
+   "modules": [
+    "splitCompare"
+   ],
+   "cover": "assets/biblioteca/ensaladas/burrata-tomate.webp",
+   "images": 18
+  },
+  {
+   "file": "presets/demo/DEMO-BRUNCH.json",
+   "id": "DEMO-BRUNCH",
+   "kind": "demo",
+   "title": "Brunch",
+   "modules": [
+    "splitCompare"
+   ],
+   "cover": "assets/biblioteca/brunch/flat-white.webp",
+   "images": 6
+  },
+  {
+   "file": "presets/demo/DEMO-CHOCOLATERIA.json",
+   "id": "DEMO-CHOCOLATERIA",
+   "kind": "demo",
+   "title": "Chocolatería",
+   "modules": [
+    "composer"
+   ],
+   "cover": "assets/biblioteca/chocolateria/chocolate-negro-entera.webp",
+   "images": 6
+  },
+  {
+   "file": "presets/demo/DEMO-COCTELERIA.json",
+   "id": "DEMO-COCTELERIA",
+   "kind": "demo",
+   "title": "Coctelería",
+   "modules": [
+    "turntable"
+   ],
+   "cover": "assets/biblioteca/bebidas-cocteles/mojito.webp",
+   "images": 18
+  },
+  {
+   "file": "presets/demo/DEMO-HAMBURGUESERIA.json",
+   "id": "DEMO-HAMBURGUESERIA",
+   "kind": "demo",
+   "title": "Hamburguesería",
+   "modules": [
+    "turntable"
+   ],
+   "cover": "assets/biblioteca/hamburgueseria/clasica.webp",
+   "images": 5
+  },
+  {
+   "file": "presets/demo/DEMO-HELADERIA.json",
+   "id": "DEMO-HELADERIA",
+   "kind": "demo",
+   "title": "Heladería",
+   "modules": [
+    "turntable",
+    "composer"
+   ],
+   "cover": "assets/biblioteca/heladeria/cubeta-vainilla.webp",
+   "images": 10
+  },
+  {
+   "file": "presets/demo/DEMO-INTERNACIONAL.json",
+   "id": "DEMO-INTERNACIONAL",
+   "kind": "demo",
+   "title": "Cocina del mundo",
+   "modules": [
+    "splitCompare"
+   ],
+   "cover": "assets/biblioteca/internacional/pad-thai.webp",
+   "images": 10
+  },
+  {
+   "file": "presets/demo/DEMO-MEXICANO.json",
+   "id": "DEMO-MEXICANO",
+   "kind": "demo",
+   "title": "Taquería",
+   "modules": [
+    "splitCompare"
+   ],
+   "cover": "assets/biblioteca/mexicano/tacos-cochinita.webp",
+   "images": 5
+  },
+  {
+   "file": "presets/demo/DEMO-PASTELERIA.json",
+   "id": "DEMO-PASTELERIA",
+   "kind": "demo",
+   "title": "Obrador",
+   "modules": [
+    "composer",
+    "turntable"
+   ],
+   "cover": "assets/biblioteca/pasteleria-piezas/trufa-cacao.webp",
+   "images": 20
+  },
+  {
+   "file": "presets/demo/DEMO-PICANTE.json",
+   "id": "DEMO-PICANTE",
+   "kind": "demo",
+   "title": "Casa del picante",
+   "modules": [
+    "meter"
+   ],
+   "cover": "assets/biblioteca/picante/ensalada-verde.webp",
+   "images": 6
+  },
+  {
+   "file": "presets/demo/DEMO-RAYOS-X.json",
+   "id": "DEMO-RAYOS-X",
+   "kind": "demo",
+   "title": "Por dentro",
+   "modules": [
+    "xray"
+   ],
+   "cover": "assets/biblioteca/rayos-x/hamburguesa-fuera.webp",
+   "images": 8
+  },
+  {
+   "file": "presets/demo/DEMO-SUSHI.json",
+   "id": "DEMO-SUSHI",
+   "kind": "demo",
+   "title": "Barra de sushi",
+   "modules": [
+    "conveyor",
+    "splitCompare"
+   ],
+   "cover": "assets/biblioteca/sushi/nigiri-salmon.webp",
+   "images": 10
+  },
+  {
+   "file": "presets/demo/DEMO-TAPAS.json",
+   "id": "DEMO-TAPAS",
+   "kind": "demo",
+   "title": "Taberna",
+   "modules": [
+    "splitCompare",
+    "composer"
+   ],
+   "cover": "assets/biblioteca/tapas/montaditos.webp",
+   "images": 16
+  },
+  {
+   "file": "presets/CINTA-COLGADA-CHARCUTERIA.json",
+   "id": "CINTA-COLGADA-CHARCUTERIA",
+   "kind": "laboratorio",
+   "title": "MAREA · Cinta",
+   "modules": [
+    "conveyor"
+   ],
+   "cover": "assets/conveyor/colgado/charcuteria/jamon-iberico.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/CINTA-COLGADA-OBRADOR.json",
+   "id": "CINTA-COLGADA-OBRADOR",
+   "kind": "laboratorio",
+   "title": "MAREA · Cinta",
+   "modules": [
+    "conveyor"
+   ],
+   "cover": "assets/conveyor/colgado/obrador/rosca-masa-madre.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-CELLAR.json",
+   "id": "MAREA-CELLAR",
+   "kind": "laboratorio",
+   "title": "MAREA · Bodega",
+   "modules": [
+    "cellar"
+   ],
+   "cover": "assets/marea/platos/gamba-blanca.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-CLASS06.json",
+   "id": "MAREA-CLASS06",
+   "kind": "laboratorio",
+   "title": "MAREA · class06",
+   "modules": [],
+   "cover": "assets/marea/platos/gamba-blanca.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-COMPOSER.json",
+   "id": "MAREA-COMPOSER",
+   "kind": "laboratorio",
+   "title": "MAREA · Arma tu plato",
+   "modules": [
+    "composer"
+   ],
+   "cover": "assets/depth-carousel/dish-01.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-CONVEYOR.json",
+   "id": "MAREA-CONVEYOR",
+   "kind": "laboratorio",
+   "title": "MAREA · Cinta",
+   "modules": [
+    "conveyor"
+   ],
+   "cover": "assets/conveyor/marea/almejas.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-LOUPE.json",
+   "id": "MAREA-LOUPE",
+   "kind": "laboratorio",
+   "title": "MAREA · Lupa",
+   "modules": [
+    "loupe"
+   ],
+   "cover": "assets/loupe/marea-arroz-a-banda.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-LUZ-RASANTE.json",
+   "id": "MAREA-LUZ-RASANTE",
+   "kind": "laboratorio",
+   "title": "MAREA · Luz",
+   "modules": [
+    "relight"
+   ],
+   "cover": "assets/menu-wall/marea/almejas.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-MEDIDOR.json",
+   "id": "MAREA-MEDIDOR",
+   "kind": "laboratorio",
+   "title": "MAREA · Medidor",
+   "modules": [
+    "meter"
+   ],
+   "cover": "assets/menu-wall/marea/almejas.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-MENU-WALL.json",
+   "id": "MAREA-MENU-WALL",
+   "kind": "laboratorio",
+   "title": "MAREA · Muro + Visita 2.5D",
+   "modules": [
+    "menuWall",
+    "immersiveVisit"
+   ],
+   "cover": "assets/menu-wall/marea/almejas.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-ORDER.json",
+   "id": "MAREA-ORDER",
+   "kind": "laboratorio",
+   "title": "MAREA · Pedido",
+   "modules": [
+    "order"
+   ],
+   "cover": "assets/marea/platos/gamba-blanca.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-PROCESS-STORY.json",
+   "id": "MAREA-PROCESS-STORY",
+   "kind": "laboratorio",
+   "title": "MAREA · Proceso",
+   "modules": [
+    "processStory"
+   ],
+   "cover": "assets/process-story/marea/arroz-a-banda.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-RESERVAS.json",
+   "id": "MAREA-RESERVAS",
+   "kind": "laboratorio",
+   "title": "MAREA · Muro + Reservas",
+   "modules": [
+    "menuWall",
+    "reservations"
+   ],
+   "cover": "assets/menu-wall/marea/almejas.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-STAGED-PLATING.json",
+   "id": "MAREA-STAGED-PLATING",
+   "kind": "laboratorio",
+   "title": "MAREA · Emplatado",
+   "modules": [
+    "stagedPlating"
+   ],
+   "cover": "assets/marea/platos/gamba-blanca.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-SURFACE-SWAP.json",
+   "id": "MAREA-SURFACE-SWAP",
+   "kind": "laboratorio",
+   "title": "MAREA · Superficie",
+   "modules": [
+    "surfaceSwap"
+   ],
+   "cover": "assets/surface-swap/objects/tin.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-SYNCED-CATALOG.json",
+   "id": "MAREA-SYNCED-CATALOG",
+   "kind": "laboratorio",
+   "title": "MAREA · Carta sincronizada",
+   "modules": [
+    "syncedCatalog"
+   ],
+   "cover": "assets/synced-catalog/marea/almejas.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-TURNTABLE.json",
+   "id": "MAREA-TURNTABLE",
+   "kind": "laboratorio",
+   "title": "MAREA · Mesa giratoria",
+   "modules": [
+    "turntable"
+   ],
+   "cover": "assets/marea/platos/gamba-blanca.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/MAREA-XRAY.json",
+   "id": "MAREA-XRAY",
+   "kind": "laboratorio",
+   "title": "MAREA · Rayos X",
+   "modules": [
+    "xray"
+   ],
+   "cover": "assets/marea/platos/gamba-blanca.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/NAMI-CLASS04.json",
+   "id": "NAMI-CLASS04",
+   "kind": "laboratorio",
+   "title": "NAMI · class04",
+   "modules": [],
+   "cover": "assets/nami/platos/akami-dashi-tomate.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/NAMI-DESTAPAR.json",
+   "id": "NAMI-DESTAPAR",
+   "kind": "laboratorio",
+   "title": "NAMI · Pedido + Destapar",
+   "modules": [
+    "order",
+    "uncover"
+   ],
+   "cover": "assets/uncover/nami/palillos.webp",
+   "images": 0
+  },
+  {
+   "file": "presets/OBRADOR-PRUEBA.json",
+   "id": "OBRADOR-PRUEBA",
+   "kind": "laboratorio",
+   "title": "MAREA · Pedido + Obrador",
+   "modules": [
+    "order",
+    "ovenToBox"
+   ],
+   "cover": "assets/oven-to-box/caja-vacia.webp",
+   "images": 0
+  }
+ ]
+}

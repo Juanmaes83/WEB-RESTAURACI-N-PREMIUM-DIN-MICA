@@ -848,11 +848,13 @@ const HERO = (await memoriesConfig(page)).items[0];
     drawers: document.querySelectorAll('#studio').length,
     panelInside: !!document.querySelector('#studio .mem-panel'),
     tabs: document.querySelectorAll('.studio-nav [data-panel="memories"]').length,
-    iframes: document.querySelectorAll('iframe').length
+    /* el único iframe permitido es la «Preview real» del propio Studio (studio-real-preview.js,
+       posterior a esta prueba): enseña la web, no es un segundo editor */
+    iframes: [...document.querySelectorAll('iframe')].filter(f => f.id !== 'studio-preview-frame').map(f => f.id || f.src || 'sin id')
   }));
   check('41.56 · no hay segundo Studio',
-    studio.drawers === 1 && studio.panelInside && studio.tabs === 1 && studio.iframes === 0,
-    `${studio.drawers} cajón · panel dentro ${studio.panelInside}`);
+    studio.drawers === 1 && studio.panelInside && studio.tabs === 1 && studio.iframes.length === 0,
+    `${studio.drawers} cajón · panel dentro ${studio.panelInside} · iframes ajenos: ${studio.iframes.join(', ') || 'ninguno'}`);
 
   const labs = await page.evaluate(() => [...document.querySelectorAll('a[href], iframe[src]')]
     .map(n => n.getAttribute('href') || n.getAttribute('src'))

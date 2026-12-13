@@ -136,8 +136,8 @@ fotografía. Cinco lo son.
 |---|---|---|---|---|
 | 1 | `affdb8f4-8d6…` | Gamba roja salvaje | `scene-01-gamba-roja.webp` | 0.000 / 0.000 / 1 |
 | 2 | `5faa56e1-c9e…` | Atún rojo / Naranja sanguina | `scene-02-atun-rojo.webp` | 0.000 / 0.000 / 1 |
-| 3 | `e8522199-d6d…` | Alcachofa a la brasa | `scene-03-brasa-pulpo.webp` | 0.000 / 0.000 / 1 |
-| 4 | `88a2a7a6-51f…` | Lubina salvaje | `scene-04-lubina-salvaje.webp` | 0.000 / 0.000 / 1 |
+| 3 | `DEMO-nb-alcachofa-brasa.png` (edición DEMO de `e8522199`, 13/12/2026) | Alcachofa a la brasa | `scene-03-alcachofa-brasa.webp` | 0.000 / 0.000 / 1 |
+| 4 | `DEMO-nb-lubina-salvaje.png` (edición DEMO de `88a2a7a6`, 13/12/2026) | Lubina salvaje | `scene-04-lubina-salvaje.webp` | 0.000 / 0.000 / 1 |
 | 5 | `c4e5577e-ae4…` | Presa ibérica | `scene-05-presa-iberica.webp` | 0.000 / 0.000 / 1 |
 
 Las cinco salieron con **offset 0 y escala 1**: la mano ya venía registrada al píxel.
@@ -504,3 +504,7 @@ ya nos costó una vez.
    alcance de esta iteración.)
 4. Decidir si el pipeline de ingest pasa a ser capacidad de producto: un restaurante
    sube su sesión de fotos y obtiene su set auditado, registrado y desplegado.
+
+## Actualización 13/12/2026 · escenas 3 y 4 con su plato
+
+Las tomas `e8522199` (pulpo) y `88a2a7a6` (crudo de salmón) no eran el plato de su ficha. Con el «sí» del usuario se editaron esas mismas fotografías con Nano Banana: solo cambia la comida del cuenco. Ahora la escena 3 es alcachofa a la brasa y la 4, lubina salvaje. Son imágenes **DEMO**; procedencia, prompts y sha256 en `MANO+OBJETO/PROVENANCE-DEMO.md`. El ingest las selecciona con el mismo filtro de registro que al resto, y la auditoría da SCENE_CONSISTENCY_PASS. Cuando haya fotos maestras reales del restaurante, basta con dejarlas en `MANO+OBJETO/` y cambiar la tabla de curación.

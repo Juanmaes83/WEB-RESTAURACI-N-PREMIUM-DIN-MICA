@@ -1,0 +1,297 @@
+{
+  "passed": 58,
+  "total": 58,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · sólo se publican platos con foto (propia o de la carta) y algún elemento; ids únicos",
+      "ok": true,
+      "detail": "a:uno.webp a-2:propia.webp plato-5:s.webp"
+    },
+    {
+      "name": "modelo · el plato toma nombre y texto de la carta; un plato apagado de la carta no enlaza",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · elementos: sin nombre o sin sitio fuera; ids únicos; radio acotado; rasgos sin repetir y como mucho cuatro",
+      "ok": true,
+      "detail": "zona-1/0.07 zona-1-2/0.07 zona-5/0.3"
+    },
+    {
+      "name": "modelo · hace falta un plato publicable y estar encendida",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · lente saneada (aumento ×1,5–×4, tamaño, color) y textos por defecto",
+      "ok": true,
+      "detail": "{\"size\":0.18,\"zoom\":4,\"rim\":\"#c9a55c\",\"follow\":0.24,\"engraving\":\"\"}"
+    },
+    {
+      "name": "modelo · radio de la lente: fracción del lado corto, con un mínimo táctil",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · aumento honesto: nunca más que los píxeles de la foto (mínimo ×1,5)",
+      "ok": true,
+      "detail": "1.500 · 2.4 · 1.5"
+    },
+    {
+      "name": "modelo · el cristal centra el punto mirado: fondo ×aumento desplazado",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · bajo la lente: el elemento más cercano (en proporción a su radio); en un hueco, ninguno",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · el centro de la lente no se sale de la foto ni se pega al borde (margen = EDGE × radio)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · el muelle llega y se para",
+      "ok": true,
+      "detail": "21 fotogramas"
+    },
+    {
+      "name": "modelo · grabado: el texto en mayúsculas da la vuelta al aro; en lentes pequeñas, nada",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagado · sin sección, sin motor, sin estilos y sin descargar nada de la Lupa",
+      "ok": true,
+      "detail": "{\"sec\":false,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "apagado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "montaje · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "textos · titular, pestañas (una por plato) y lista (un elemento por zona) de la configuración",
+      "ok": true,
+      "detail": "«Lo que sólo se ve de cerca» · Gamba roja salvaje / Alcachofa a la brasa / Presa ibérica · Gamba roja / Almendra ahumada / Beurre blanc de cítricos / Hinojo marino"
+    },
+    {
+      "name": "foto · la del plato (de la configuración o de la carta), con su proporción",
+      "ok": true,
+      "detail": "dish-01-food.webp · 629×666"
+    },
+    {
+      "name": "aumento honesto · el cristal amplía lo que dan los píxeles de la foto, ni más ni menos",
+      "ok": true,
+      "detail": "pide ×2.4 · foto 850 px a 629 px → ×1.50 (limitado) · fondo 943.5px 999px"
+    },
+    {
+      "name": "aro · grabado con el nombre del restaurante (grabado vacío en la configuración)",
+      "ok": true,
+      "detail": "R 107 · «LÚMINA · LÚMINA · LÚMINA · LÚM…»"
+    },
+    {
+      "name": "ratón real · sobre cada elemento: la lente lo nombra, la lista lo marca y despliega SU texto, la marca de la foto se apaga",
+      "ok": true,
+      "detail": "gamba:gamba/Gamba roja/gamba/gamba · almendra:almendra/Almendra ahumada/almendra/almendra · beurre-blanc:beurre-blanc/Beurre blanc de cítricos/beurre-blanc/beurre-blanc · hinojo:hinojo/Hinojo marino/hinojo/hinojo"
+    },
+    {
+      "name": "EL CRISTAL ENSEÑA LA FOTO AUMENTADA · el centro de la lente es la foto de debajo ampliada ×aumento (píxeles)",
+      "ok": true,
+      "detail": "diferencia con la foto ×1.50: 1.4 · con la foto sin aumentar: 40.5 (96 px)"
+    },
+    {
+      "name": "hueco · la etiqueta de la lente se esconde y la lista conserva el último elemento (no salta ni se vacía)",
+      "ok": true,
+      "detail": "(0.150, 0.150) · lista «almendra»"
+    },
+    {
+      "name": "ratón real · al salir de la foto hacia la lista, la lupa no invade la columna de texto",
+      "ok": true,
+      "detail": "aro hasta x 799 · texto desde x 804 · lupa en fx 0.923"
+    },
+    {
+      "name": "lista · pulsar un elemento lleva la lupa hasta él",
+      "ok": true,
+      "detail": "hinojo (0.830, 0.450)"
+    },
+    {
+      "name": "teclado · Intro en la lista lleva la lupa; las flechas la mueven sobre la foto",
+      "ok": true,
+      "detail": "(403, 346) → (497, 378) · paso 31"
+    },
+    {
+      "name": "pestañas · otro plato: su foto, su lista y la lupa sobre su primer elemento",
+      "ok": true,
+      "detail": "alcachofa · Alcachofa / Yema ahumada / Avellana tostada / Aceite de perejil · false,true,false"
+    },
+    {
+      "name": "«Ver la ficha» abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "{\"open\":\"open\",\"id\":\"dish-03\"}"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "alta · lejos de la pantalla, la foto en alta NO se descarga",
+      "ok": true,
+      "detail": "a 5150 px · 0 peticiones"
+    },
+    {
+      "name": "alta · al acercarse se descarga y la lente la usa: más aumento real que con la foto normal",
+      "ok": true,
+      "detail": "normal 900 px → ×1.50 · alta 1448 px → ×2.22 (a 652 px)"
+    },
+    {
+      "name": "alta · el cristal enseña la foto en alta aumentada (píxeles)",
+      "ok": true,
+      "detail": "4.7 frente a 52.1"
+    },
+    {
+      "name": "alta · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · táctil: el aviso de tocar; la foto y la página dentro de la pantalla",
+      "ok": true,
+      "detail": "«Toca el plato o arrastra la lupa» · foto 20–370 · ancho 390"
+    },
+    {
+      "name": "móvil · grabado sólo si la lente es grande (aquí R 60)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · tocar el plato lleva la lupa a ese punto y la lista a ese elemento",
+      "ok": true,
+      "detail": "almendra"
+    },
+    {
+      "name": "móvil · arrastrar la lupa la mueve con el dedo y NO desplaza la página",
+      "ok": true,
+      "detail": "Δ (-105, 74) de (-105, 74) · scroll 6174→6174"
+    },
+    {
+      "name": "móvil · deslizar por la foto fuera de la lupa desplaza la página y la lupa se queda donde estaba",
+      "ok": true,
+      "detail": "scroll 6174→6379 · lupa (0.460, 0.500) → (0.460, 0.500)"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido · la lupa salta (sin muelle) y la lista no anima",
+      "ok": true,
+      "detail": "{\"fx\":0.8,\"fy\":0.25,\"settled\":true,\"reduced\":true,\"d\":\"0s\"}"
+    },
+    {
+      "name": "movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último titular",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Titular 11\",\"lens\":1}"
+    },
+    {
+      "name": "apagar lo retira todo",
+      "ok": true,
+      "detail": "{\"n\":0,\"flag\":\"off\"}"
+    },
+    {
+      "name": "ráfaga/apagar · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Lupa» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · titular y nombre de un elemento llegan a la página",
+      "ok": true,
+      "detail": "«Titular escrito en el Studio» · Gamba roja / Elemento escrito en el Studio / Beurre blanc de cítricos / Hinojo marino"
+    },
+    {
+      "name": "Studio · «Añadir elemento» pone otro en la lista y en la foto",
+      "ok": true,
+      "detail": "5 elementos"
+    },
+    {
+      "name": "Studio · «Usar la posición de la lupa» coloca el elemento donde se dejó la lupa",
+      "ok": true,
+      "detail": "(0.21, 0.79)"
+    },
+    {
+      "name": "Studio · foto en alta a la Media Library del proyecto; el panel dice el aumento que permite",
+      "ok": true,
+      "detail": "project/loupe/lumina/gamba-roja-hires-mxhuxwl8 · «Foto en alta: 1700×1800 px. A 629 px de ancho, la lupa aumenta ×2,4.»"
+    },
+    {
+      "name": "Studio → página · «Ver en la página» lleva la lupa a ESE elemento",
+      "ok": true,
+      "detail": "beurre-blanc"
+    },
+    {
+      "name": "Studio → página · con la foto en alta la lupa ya no está limitada (×2.40, antes ×1.50)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · pedir ×4: la lente da lo que permite la foto y el panel lo avisa",
+      "ok": true,
+      "detail": "×2.70 · aviso 1"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo enseña la Lupa con el titular y el elemento nuevos",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"title\":\"Titular escrito en el Studio\",\"rows\":[\"Gamba roja\",\"Elemento escrito en el Studio\",\"Beurre blanc de cítricos\",\"Hinojo marino\",\"Elemento 5\"]}"
+    },
+    {
+      "name": "recarga · titular, elemento renombrado y colocado, elemento nuevo y foto en alta siguen ahí",
+      "ok": true,
+      "detail": "«Titular escrito en el Studio» · 5 · alta true"
+    },
+    {
+      "name": "MAREA · sus arroces, sus elementos, sus textos, su aro y su grabado",
+      "ok": true,
+      "detail": "Arroz seco de sepia / Arroz de vieiras · «El grano, de cerca» · #aab4b8 · «MAREA · DÉNIA · MAREA · …»"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · un arroz que no está en la carta se enseña igual, sin enlace a una ficha",
+      "ok": true,
+      "detail": "arroz-vieiras · enlace false · 4/4"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su titular, su elemento renombrado y el nuevo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

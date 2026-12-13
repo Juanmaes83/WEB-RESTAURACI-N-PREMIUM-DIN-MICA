@@ -1,0 +1,669 @@
+{
+ "id": "demo-cocteleria",
+ "schemaVersion": 6,
+ "config": {
+  "brand": {
+   "name": "Coctelería DEMO",
+   "logoText": "COCTELERÍA DEMO",
+   "accent": "#c46a3a",
+   "ink": "#081113",
+   "paper": "#eee7dc",
+   "fontDisplay": "Italiana",
+   "fontBody": "DM Sans"
+  },
+  "locale": "es",
+  "hero": {
+   "kicker": "DEMO · biblioteca de imágenes",
+   "line1": "Coctelería DEMO",
+   "line2": "La barra, de noche.",
+   "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+   "cta": "Ver la carta",
+   "stamp": "DEMO · DEMO ·",
+   "scroll": "DESLIZA"
+  },
+  "visit": {
+   "kicker": "DEMO",
+   "title": "Ven a vernos.",
+   "cta": "Reservar mesa",
+   "addressLabel": "Dirección",
+   "address": "DEMO",
+   "serviceLabel": "Servicio",
+   "service": "DEMO",
+   "contactLabel": "Contacto",
+   "contact": "demo@example.com",
+   "bookingUrl": "#"
+  },
+  "footer": {
+   "left": "Coctelería DEMO",
+   "center": "Preset DEMO · imágenes Nano Banana 2",
+   "right": "Reusable Restaurant Studio"
+  },
+  "motion": {
+   "orbitalStyle": "elegant",
+   "text": {
+    "hero": "cinematic",
+    "philosophy": "soft",
+    "origin": "mask",
+    "atmosphere": "editorial",
+    "chef": "soft",
+    "visit": "rise"
+   },
+   "media": {
+    "hero": "slowZoom",
+    "origin": "parallax",
+    "atmosphere": "slowZoom",
+    "chef": "still"
+   }
+  },
+  "i18n": {
+   "es": {
+    "hero": {
+     "kicker": "DEMO · biblioteca de imágenes",
+     "line1": "Coctelería DEMO",
+     "line2": "La barra, de noche.",
+     "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+     "cta": "Ver la carta",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "DESLIZA"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "La barra, de noche.",
+     "body1": "Plantilla de demostración: la estructura, los textos y las fotos son de ejemplo.",
+     "body2": "Cambia nombre, carta y precios en el Studio antes de publicar."
+    },
+    "orbital": {
+     "index": "02 / Carta",
+     "kicker": "Arrastra · rueda · desliza · flechas",
+     "title": "La carta",
+     "explore": "Descubrir plato"
+    },
+    "origin": {
+     "index": "03 / Producto",
+     "title": "Producto de ejemplo",
+     "body": "Contenido DEMO.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Sala",
+     "title": "La sala",
+     "caption": "DEMO",
+     "body": "Contenido DEMO.",
+     "cta": "Reserva tu mesa →"
+    },
+    "chef": {
+     "index": "05 / Cocina",
+     "title": "La cocina",
+     "quote": "«Texto de ejemplo.»",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Ven a vernos.",
+     "cta": "Reservar mesa",
+     "addressLabel": "Dirección",
+     "serviceLabel": "Servicio",
+     "contactLabel": "Contacto"
+    },
+    "ui": {
+     "reserve": "Reservar",
+     "story": "La historia",
+     "elaboration": "Elaboración",
+     "ingredients": "Ingredientes",
+     "origin": "Origen",
+     "technique": "Técnica",
+     "pairing": "Maridaje",
+     "chefNote": "Nota del chef",
+     "allergens": "Alérgenos",
+     "close": "Cerrar ficha",
+     "language": "Idioma"
+    },
+    "dishes": {
+     "mojito": {
+      "name": "Mojito",
+      "meta": "DEMO",
+      "short": "Mojito."
+     },
+     "margarita": {
+      "name": "Margarita",
+      "meta": "DEMO",
+      "short": "Margarita."
+     },
+     "negroni": {
+      "name": "Negroni",
+      "meta": "DEMO",
+      "short": "Negroni."
+     },
+     "old-fashioned": {
+      "name": "Old fashioned",
+      "meta": "DEMO",
+      "short": "Old fashioned."
+     },
+     "espresso-martini": {
+      "name": "Espresso martini",
+      "meta": "DEMO",
+      "short": "Espresso martini."
+     },
+     "gin-tonic": {
+      "name": "Gin tonic",
+      "meta": "DEMO",
+      "short": "Gin tonic."
+     },
+     "spritz": {
+      "name": "Spritz",
+      "meta": "DEMO",
+      "short": "Spritz."
+     },
+     "pina-colada": {
+      "name": "Piña colada",
+      "meta": "DEMO",
+      "short": "Piña colada."
+     },
+     "ron-cola": {
+      "name": "Ron con cola",
+      "meta": "DEMO",
+      "short": "Ron con cola."
+     },
+     "whisky-hielo": {
+      "name": "Whisky con hielo",
+      "meta": "DEMO",
+      "short": "Whisky con hielo."
+     },
+     "vodka-tonic": {
+      "name": "Vodka tonic",
+      "meta": "DEMO",
+      "short": "Vodka tonic."
+     },
+     "conac": {
+      "name": "Copa de coñac",
+      "meta": "DEMO",
+      "short": "Copa de coñac."
+     },
+     "lager-belga": {
+      "name": "Lager belga",
+      "meta": "DEMO",
+      "short": "Lager belga."
+     },
+     "ipa": {
+      "name": "IPA",
+      "meta": "DEMO",
+      "short": "IPA."
+     },
+     "stout": {
+      "name": "Stout",
+      "meta": "DEMO",
+      "short": "Stout."
+     },
+     "weissbier": {
+      "name": "Weissbier",
+      "meta": "DEMO",
+      "short": "Weissbier."
+     },
+     "pilsner-checa": {
+      "name": "Pilsner checa",
+      "meta": "DEMO",
+      "short": "Pilsner checa."
+     },
+     "lager-japonesa": {
+      "name": "Lager japonesa",
+      "meta": "DEMO",
+      "short": "Lager japonesa."
+     }
+    }
+   },
+   "en": {
+    "hero": {
+     "kicker": "DEMO · image library",
+     "line1": "Cocktail bar DEMO",
+     "line2": "The bar, at night.",
+     "body": "DEMO photos generated to show the engines. Replace them with the restaurant's own from the Studio.",
+     "cta": "See the menu",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "SCROLL"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "The bar, at night.",
+     "body1": "Demonstration template: structure, copy and photos are examples.",
+     "body2": "Change name, menu and prices in the Studio before publishing."
+    },
+    "orbital": {
+     "index": "02 / Menu",
+     "kicker": "Drag · wheel · swipe · arrows",
+     "title": "The menu",
+     "explore": "Discover dish"
+    },
+    "origin": {
+     "index": "03 / Produce",
+     "title": "Example produce",
+     "body": "DEMO content.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Room",
+     "title": "The room",
+     "caption": "DEMO",
+     "body": "DEMO content.",
+     "cta": "Book a table →"
+    },
+    "chef": {
+     "index": "05 / Kitchen",
+     "title": "The kitchen",
+     "quote": "“Example text.”",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Come and see us.",
+     "cta": "Book a table",
+     "addressLabel": "Address",
+     "serviceLabel": "Service",
+     "contactLabel": "Contact"
+    },
+    "ui": {
+     "reserve": "Reserve",
+     "story": "The story",
+     "elaboration": "Preparation",
+     "ingredients": "Ingredients",
+     "origin": "Origin",
+     "technique": "Technique",
+     "pairing": "Pairing",
+     "chefNote": "Chef's note",
+     "allergens": "Allergens",
+     "close": "Close dish",
+     "language": "Language"
+    },
+    "dishes": {
+     "mojito": {
+      "name": "Mojito",
+      "meta": "DEMO",
+      "short": "Mojito."
+     },
+     "margarita": {
+      "name": "Margarita",
+      "meta": "DEMO",
+      "short": "Margarita."
+     },
+     "negroni": {
+      "name": "Negroni",
+      "meta": "DEMO",
+      "short": "Negroni."
+     },
+     "old-fashioned": {
+      "name": "Old fashioned",
+      "meta": "DEMO",
+      "short": "Old fashioned."
+     },
+     "espresso-martini": {
+      "name": "Espresso martini",
+      "meta": "DEMO",
+      "short": "Espresso martini."
+     },
+     "gin-tonic": {
+      "name": "Gin and tonic",
+      "meta": "DEMO",
+      "short": "Gin and tonic."
+     },
+     "spritz": {
+      "name": "Spritz",
+      "meta": "DEMO",
+      "short": "Spritz."
+     },
+     "pina-colada": {
+      "name": "Piña colada",
+      "meta": "DEMO",
+      "short": "Piña colada."
+     },
+     "ron-cola": {
+      "name": "Rum and cola",
+      "meta": "DEMO",
+      "short": "Rum and cola."
+     },
+     "whisky-hielo": {
+      "name": "Whisky on the rocks",
+      "meta": "DEMO",
+      "short": "Whisky on the rocks."
+     },
+     "vodka-tonic": {
+      "name": "Vodka tonic",
+      "meta": "DEMO",
+      "short": "Vodka tonic."
+     },
+     "conac": {
+      "name": "Brandy snifter",
+      "meta": "DEMO",
+      "short": "Brandy snifter."
+     },
+     "lager-belga": {
+      "name": "Belgian lager",
+      "meta": "DEMO",
+      "short": "Belgian lager."
+     },
+     "ipa": {
+      "name": "IPA",
+      "meta": "DEMO",
+      "short": "IPA."
+     },
+     "stout": {
+      "name": "Stout",
+      "meta": "DEMO",
+      "short": "Stout."
+     },
+     "weissbier": {
+      "name": "Weissbier",
+      "meta": "DEMO",
+      "short": "Weissbier."
+     },
+     "pilsner-checa": {
+      "name": "Czech pilsner",
+      "meta": "DEMO",
+      "short": "Czech pilsner."
+     },
+     "lager-japonesa": {
+      "name": "Japanese lager",
+      "meta": "DEMO",
+      "short": "Japanese lager."
+     }
+    }
+   }
+  },
+  "dishes": [
+   {
+    "id": "mojito",
+    "name": "Mojito",
+    "meta": "DEMO",
+    "short": "Mojito.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cocteles/mojito.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "margarita",
+    "name": "Margarita",
+    "meta": "DEMO",
+    "short": "Margarita.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cocteles/margarita.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "negroni",
+    "name": "Negroni",
+    "meta": "DEMO",
+    "short": "Negroni.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cocteles/negroni.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "old-fashioned",
+    "name": "Old fashioned",
+    "meta": "DEMO",
+    "short": "Old fashioned.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cocteles/old-fashioned.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "espresso-martini",
+    "name": "Espresso martini",
+    "meta": "DEMO",
+    "short": "Espresso martini.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cocteles/espresso-martini.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "gin-tonic",
+    "name": "Gin tonic",
+    "meta": "DEMO",
+    "short": "Gin tonic.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cocteles/gin-tonic.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "spritz",
+    "name": "Spritz",
+    "meta": "DEMO",
+    "short": "Spritz.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cocteles/spritz.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "pina-colada",
+    "name": "Piña colada",
+    "meta": "DEMO",
+    "short": "Piña colada.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cocteles/pina-colada.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "ron-cola",
+    "name": "Ron con cola",
+    "meta": "DEMO",
+    "short": "Ron con cola.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-copas/ron-cola.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "whisky-hielo",
+    "name": "Whisky con hielo",
+    "meta": "DEMO",
+    "short": "Whisky con hielo.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-copas/whisky-hielo.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "vodka-tonic",
+    "name": "Vodka tonic",
+    "meta": "DEMO",
+    "short": "Vodka tonic.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-copas/vodka-tonic.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "conac",
+    "name": "Copa de coñac",
+    "meta": "DEMO",
+    "short": "Copa de coñac.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-copas/conac.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "lager-belga",
+    "name": "Lager belga",
+    "meta": "DEMO",
+    "short": "Lager belga.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cervezas/lager-belga.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "ipa",
+    "name": "IPA",
+    "meta": "DEMO",
+    "short": "IPA.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cervezas/ipa.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "stout",
+    "name": "Stout",
+    "meta": "DEMO",
+    "short": "Stout.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cervezas/stout.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "weissbier",
+    "name": "Weissbier",
+    "meta": "DEMO",
+    "short": "Weissbier.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cervezas/weissbier.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "pilsner-checa",
+    "name": "Pilsner checa",
+    "meta": "DEMO",
+    "short": "Pilsner checa.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cervezas/pilsner-checa.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "lager-japonesa",
+    "name": "Lager japonesa",
+    "meta": "DEMO",
+    "short": "Lager japonesa.",
+    "price": "10 €",
+    "image": "assets/biblioteca/bebidas-cervezas/lager-japonesa.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   }
+  ],
+  "modules": {
+   "turntable": {
+    "enabled": true,
+    "eyebrow": "Cócteles · DEMO",
+    "title": "Una vuelta por la barra",
+    "fromMenu": 8,
+    "table": {
+     "tilt": 0.36,
+     "depth": 0.38,
+     "blur": 1.6,
+     "auto": 0,
+     "rim": "#c9a26b",
+     "surface": "#1c1714",
+     "crop": "none"
+    },
+    "items": []
+   }
+  }
+ }
+}

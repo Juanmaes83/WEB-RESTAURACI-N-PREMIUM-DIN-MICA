@@ -1,0 +1,624 @@
+{
+  "mode": "recursos locales",
+  "commit": "2a5af18",
+  "passed": 123,
+  "total": 123,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "modelo · los platos son los de la carta (apagados fuera); sin valor = null; valor fuera de escala acotado; demo sólo si hay valor",
+      "ok": true,
+      "detail": "a:4* c:5 d:null e:null"
+    },
+    {
+      "name": "modelo · los valores van por atributo: con «Curación» el picante no se reinterpreta",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · sin ningún valor el medidor no se publica",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · escala saneada (mín < máx, paso > 0, 0–2 decimales); tramos crecientes con nombre y el último llega al máximo",
+      "ok": true,
+      "detail": "[{\"upTo\":3,\"label\":\"B\"},{\"upTo\":5,\"label\":\"D\"}]"
+    },
+    {
+      "name": "modelo · tramos por defecto (picante 0–5): 0 «Sin picante», 1–2 «Suave», 3 «Medio», 4–5 «Picante»; sin dato = −1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · ángulo: mínimo −90°, centro 0°, máximo +90°; sin dato en el mínimo; la lectura inversa coincide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · filtro por tramo, recuento y plato que queda activo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · la cifra: decimales de la escala, coma en español, «Sin dato» sin valor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · plantillas válidas (picante, curación, maduración, graduación)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · la aguja llega y se para, pasándose un poco antes (como la referencia)",
+      "ok": true,
+      "detail": "57 fotogramas · pico 61.9°"
+    },
+    {
+      "name": "apagado · sin sección, sin motor, sin estilos y sin descargar nada del medidor",
+      "ok": true,
+      "detail": "{\"sec\":false,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "apagado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · ratón · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "LÚMINA · ratón · al entrar: el plato inicial y aguja, cifra y ficha de ese plato (la aguja sube desde el mínimo)",
+      "ok": true,
+      "detail": "Gamba roja salvaje · 4 · -90°→54.0° "
+    },
+    {
+      "name": "LÚMINA · ratón · encuadre: dial y ficha lado a lado, la página no desborda",
+      "ok": true,
+      "detail": "dial 520 px · ficha desde 769 · ancho 1440/1440"
+    },
+    {
+      "name": "LÚMINA · ratón · cada plato (6): aguja, cifra, tramo, aviso de ejemplo, meter accesible y ficha corta son los de ESE plato",
+      "ok": true,
+      "detail": "Gamba roja salvaje=4 · Atún rojo / Naranja sanguina=1 · Alcachofa a la brasa=0 · Lubina salvaje=0 · Presa ibérica=1 · Cítricos y miel quemada=Sin dato"
+    },
+    {
+      "name": "LÚMINA · ratón · durante el giro la cifra es la lectura de la aguja (fotograma a fotograma)",
+      "ok": true,
+      "detail": "54 fotogramas · 4→3→2→1"
+    },
+    {
+      "name": "LÚMINA · ratón · un plato sin valor: «Sin dato», aguja en el mínimo y apagada, sin tramo ni aviso",
+      "ok": true,
+      "detail": "Cítricos y miel quemada · Sin dato "
+    },
+    {
+      "name": "LÚMINA · ratón · un valor de ejemplo lo dice en la página",
+      "ok": true,
+      "detail": "Valor de ejemplo"
+    },
+    {
+      "name": "LÚMINA · ratón · dos cambios seguidos sin esperar: aguja, cifra y ficha del ÚLTIMO",
+      "ok": true,
+      "detail": "Cítricos y miel quemada · Sin dato "
+    },
+    {
+      "name": "LÚMINA · ratón · flechas siguiente / anterior (dan la vuelta)",
+      "ok": true,
+      "detail": " "
+    },
+    {
+      "name": "LÚMINA · ratón · filtro «Sin picante»: sólo sus platos; el activo pasa al primero que queda y aguja, cifra y ficha lo siguen",
+      "ok": true,
+      "detail": "Cítricos y miel quemada → Alcachofa a la brasa · 2 platos "
+    },
+    {
+      "name": "LÚMINA · ratón · un tramo sin platos no se puede elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · ratón · «Ver la ficha» (con el filtro puesto) abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "dish-03 · Alcachofa a la brasa La Vega Baja entra en la carta sin pedir"
+    },
+    {
+      "name": "LÚMINA · ratón · «Todos»: vuelven todos y el plato activo se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · ratón · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · teclado · al entrar: el plato inicial y aguja, cifra y ficha de ese plato (la aguja sube desde el mínimo)",
+      "ok": true,
+      "detail": "Gamba roja salvaje · 4 · -90°→54.0° "
+    },
+    {
+      "name": "LÚMINA · teclado · encuadre: dial y ficha lado a lado, la página no desborda",
+      "ok": true,
+      "detail": "dial 520 px · ficha desde 769 · ancho 1440/1440"
+    },
+    {
+      "name": "LÚMINA · teclado · cada plato (6): aguja, cifra, tramo, aviso de ejemplo, meter accesible y ficha corta son los de ESE plato; el foco va con él",
+      "ok": true,
+      "detail": "Gamba roja salvaje=4 · Atún rojo / Naranja sanguina=1 · Alcachofa a la brasa=0 · Lubina salvaje=0 · Presa ibérica=1 · Cítricos y miel quemada=Sin dato"
+    },
+    {
+      "name": "LÚMINA · teclado · durante el giro la cifra es la lectura de la aguja (fotograma a fotograma)",
+      "ok": true,
+      "detail": "55 fotogramas · 4→3→2→1"
+    },
+    {
+      "name": "LÚMINA · teclado · un plato sin valor: «Sin dato», aguja en el mínimo y apagada, sin tramo ni aviso",
+      "ok": true,
+      "detail": "Cítricos y miel quemada · Sin dato "
+    },
+    {
+      "name": "LÚMINA · teclado · un valor de ejemplo lo dice en la página",
+      "ok": true,
+      "detail": "Valor de ejemplo"
+    },
+    {
+      "name": "LÚMINA · teclado · dos cambios seguidos sin esperar: aguja, cifra y ficha del ÚLTIMO",
+      "ok": true,
+      "detail": "Cítricos y miel quemada · Sin dato "
+    },
+    {
+      "name": "LÚMINA · teclado · filtro «Sin picante»: sólo sus platos; el activo pasa al primero que queda y aguja, cifra y ficha lo siguen",
+      "ok": true,
+      "detail": "Cítricos y miel quemada → Alcachofa a la brasa · 2 platos "
+    },
+    {
+      "name": "LÚMINA · teclado · un tramo sin platos no se puede elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · teclado · «Ver la ficha» (con el filtro puesto) abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "dish-03 · Alcachofa a la brasa La Vega Baja entra en la carta sin pedir"
+    },
+    {
+      "name": "LÚMINA · teclado · «Todos»: vuelven todos y el plato activo se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · teclado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · móvil · al entrar: el plato inicial y aguja, cifra y ficha de ese plato (la aguja sube desde el mínimo)",
+      "ok": true,
+      "detail": "Gamba roja salvaje · 4 · -90°→54.0° "
+    },
+    {
+      "name": "LÚMINA · móvil · encuadre: dial arriba a lo ancho, filtros y tira justo debajo, ficha al final y la página no desborda",
+      "ok": true,
+      "detail": "dial 330 px · ficha a 866 (dial acaba en 533) · ancho 390/390"
+    },
+    {
+      "name": "LÚMINA · móvil · cada plato (6): aguja, cifra, tramo, aviso de ejemplo, meter accesible y ficha corta son los de ESE plato",
+      "ok": true,
+      "detail": "Gamba roja salvaje=4 · Atún rojo / Naranja sanguina=1 · Alcachofa a la brasa=0 · Lubina salvaje=0 · Presa ibérica=1 · Cítricos y miel quemada=Sin dato"
+    },
+    {
+      "name": "LÚMINA · móvil · durante el giro la cifra es la lectura de la aguja (fotograma a fotograma)",
+      "ok": true,
+      "detail": "55 fotogramas · 4→3→2→1"
+    },
+    {
+      "name": "LÚMINA · móvil · un plato sin valor: «Sin dato», aguja en el mínimo y apagada, sin tramo ni aviso",
+      "ok": true,
+      "detail": "Cítricos y miel quemada · Sin dato "
+    },
+    {
+      "name": "LÚMINA · móvil · un valor de ejemplo lo dice en la página",
+      "ok": true,
+      "detail": "Valor de ejemplo"
+    },
+    {
+      "name": "LÚMINA · móvil · dos cambios seguidos sin esperar: aguja, cifra y ficha del ÚLTIMO",
+      "ok": true,
+      "detail": "Cítricos y miel quemada · Sin dato "
+    },
+    {
+      "name": "LÚMINA · móvil · filtro «Sin picante»: sólo sus platos; el activo pasa al primero que queda y aguja, cifra y ficha lo siguen",
+      "ok": true,
+      "detail": "Cítricos y miel quemada → Alcachofa a la brasa · 2 platos "
+    },
+    {
+      "name": "LÚMINA · móvil · un tramo sin platos no se puede elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · móvil · «Ver la ficha» (con el filtro puesto) abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "dish-03 · Alcachofa a la brasa La Vega Baja entra en la carta sin pedir"
+    },
+    {
+      "name": "LÚMINA · móvil · «Todos»: vuelven todos y el plato activo se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · al entrar: el plato inicial y aguja, cifra y ficha de ese plato",
+      "ok": true,
+      "detail": "Gamba roja salvaje · 4 · 54°→54.0° "
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · encuadre: dial y ficha lado a lado, la página no desborda",
+      "ok": true,
+      "detail": "dial 520 px · ficha desde 769 · ancho 1440/1440"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · cada plato (6): aguja, cifra, tramo, aviso de ejemplo, meter accesible y ficha corta son los de ESE plato",
+      "ok": true,
+      "detail": "Gamba roja salvaje=4 · Atún rojo / Naranja sanguina=1 · Alcachofa a la brasa=0 · Lubina salvaje=0 · Presa ibérica=1 · Cítricos y miel quemada=Sin dato"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · un plato sin valor: «Sin dato», aguja en el mínimo y apagada, sin tramo ni aviso",
+      "ok": true,
+      "detail": "Cítricos y miel quemada · Sin dato "
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · un valor de ejemplo lo dice en la página",
+      "ok": true,
+      "detail": "Valor de ejemplo"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · dos cambios seguidos sin esperar: aguja, cifra y ficha del ÚLTIMO",
+      "ok": true,
+      "detail": "Cítricos y miel quemada · Sin dato "
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · filtro «Sin picante»: sólo sus platos; el activo pasa al primero que queda y aguja, cifra y ficha lo siguen",
+      "ok": true,
+      "detail": "Cítricos y miel quemada → Alcachofa a la brasa · 2 platos "
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · un tramo sin platos no se puede elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · «Ver la ficha» (con el filtro puesto) abre la ficha compartida de ESE plato",
+      "ok": true,
+      "detail": "dish-03 · Alcachofa a la brasa La Vega Baja entra en la carta sin pedir"
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · «Todos»: vuelven todos y el plato activo se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "LÚMINA · movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · ratón · la carta de MAREA y sus ids, sin nada de LÚMINA",
+      "ok": true,
+      "detail": "m-01:1 m-02:3 m-03:0 m-04:— m-05:0 m-06:2"
+    },
+    {
+      "name": "MAREA · ratón · UNA sección, antes de «Visita»",
+      "ok": true,
+      "detail": "{\"before\":true,\"n\":1}"
+    },
+    {
+      "name": "MAREA · ratón · al entrar: el plato inicial y aguja, cifra y ficha de ese plato (la aguja sube desde el mínimo)",
+      "ok": true,
+      "detail": "Pulpo a la brasa · 3 · -90°→18.0° "
+    },
+    {
+      "name": "MAREA · ratón · encuadre: dial y ficha lado a lado, la página no desborda",
+      "ok": true,
+      "detail": "dial 520 px · ficha desde 769 · ancho 1440/1440"
+    },
+    {
+      "name": "MAREA · ratón · cada plato (6): aguja, cifra, tramo, aviso de ejemplo, meter accesible y ficha corta son los de ESE plato",
+      "ok": true,
+      "detail": "Almejas a la marinera=1 · Pulpo a la brasa=3 · Calamar a la romana=0 · Pescado de lonja a la plancha=Sin dato · Croquetas de la casa=0 · Tartar de atún=2"
+    },
+    {
+      "name": "MAREA · ratón · durante el giro la cifra es la lectura de la aguja (fotograma a fotograma)",
+      "ok": true,
+      "detail": "53 fotogramas · 3→2→1"
+    },
+    {
+      "name": "MAREA · ratón · un plato sin valor: «Sin dato», aguja en el mínimo y apagada, sin tramo ni aviso",
+      "ok": true,
+      "detail": "Pescado de lonja a la plancha · Sin dato "
+    },
+    {
+      "name": "MAREA · ratón · un valor de ejemplo lo dice en la página",
+      "ok": true,
+      "detail": "Valor de ejemplo"
+    },
+    {
+      "name": "MAREA · ratón · dos cambios seguidos sin esperar: aguja, cifra y ficha del ÚLTIMO",
+      "ok": true,
+      "detail": "Tartar de atún · 2 "
+    },
+    {
+      "name": "MAREA · ratón · flechas siguiente / anterior (dan la vuelta)",
+      "ok": true,
+      "detail": " "
+    },
+    {
+      "name": "MAREA · ratón · filtro «Sin picante»: sólo sus platos; el activo pasa al primero que queda y aguja, cifra y ficha lo siguen",
+      "ok": true,
+      "detail": "Tartar de atún → Calamar a la romana · 2 platos "
+    },
+    {
+      "name": "MAREA · ratón · un tramo sin platos no se puede elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · ratón · «Ver la ficha» (con el filtro puesto) abre la ficha compartida de ESE plato, con su historia",
+      "ok": true,
+      "detail": "m-03 · Calamar a la romana El calamar de potera, cortado en anillas"
+    },
+    {
+      "name": "MAREA · ratón · «Todos»: vuelven todos y el plato activo se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · ratón · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · teclado · la carta de MAREA y sus ids, sin nada de LÚMINA",
+      "ok": true,
+      "detail": "m-01:1 m-02:3 m-03:0 m-04:— m-05:0 m-06:2"
+    },
+    {
+      "name": "MAREA · teclado · al entrar: el plato inicial y aguja, cifra y ficha de ese plato (la aguja sube desde el mínimo)",
+      "ok": true,
+      "detail": "Pulpo a la brasa · 3 · -90°→18.0° "
+    },
+    {
+      "name": "MAREA · teclado · encuadre: dial y ficha lado a lado, la página no desborda",
+      "ok": true,
+      "detail": "dial 520 px · ficha desde 769 · ancho 1440/1440"
+    },
+    {
+      "name": "MAREA · teclado · cada plato (6): aguja, cifra, tramo, aviso de ejemplo, meter accesible y ficha corta son los de ESE plato; el foco va con él",
+      "ok": true,
+      "detail": "Almejas a la marinera=1 · Pulpo a la brasa=3 · Calamar a la romana=0 · Pescado de lonja a la plancha=Sin dato · Croquetas de la casa=0 · Tartar de atún=2"
+    },
+    {
+      "name": "MAREA · teclado · durante el giro la cifra es la lectura de la aguja (fotograma a fotograma)",
+      "ok": true,
+      "detail": "52 fotogramas · 3→2→1"
+    },
+    {
+      "name": "MAREA · teclado · un plato sin valor: «Sin dato», aguja en el mínimo y apagada, sin tramo ni aviso",
+      "ok": true,
+      "detail": "Pescado de lonja a la plancha · Sin dato "
+    },
+    {
+      "name": "MAREA · teclado · un valor de ejemplo lo dice en la página",
+      "ok": true,
+      "detail": "Valor de ejemplo"
+    },
+    {
+      "name": "MAREA · teclado · dos cambios seguidos sin esperar: aguja, cifra y ficha del ÚLTIMO",
+      "ok": true,
+      "detail": "Tartar de atún · 2 "
+    },
+    {
+      "name": "MAREA · teclado · filtro «Sin picante»: sólo sus platos; el activo pasa al primero que queda y aguja, cifra y ficha lo siguen",
+      "ok": true,
+      "detail": "Tartar de atún → Calamar a la romana · 2 platos "
+    },
+    {
+      "name": "MAREA · teclado · un tramo sin platos no se puede elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · teclado · «Ver la ficha» (con el filtro puesto) abre la ficha compartida de ESE plato, con su historia",
+      "ok": true,
+      "detail": "m-03 · Calamar a la romana El calamar de potera, cortado en anillas"
+    },
+    {
+      "name": "MAREA · teclado · «Todos»: vuelven todos y el plato activo se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · teclado · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · móvil · la carta de MAREA y sus ids, sin nada de LÚMINA",
+      "ok": true,
+      "detail": "m-01:1 m-02:3 m-03:0 m-04:— m-05:0 m-06:2"
+    },
+    {
+      "name": "MAREA · móvil · al entrar: el plato inicial y aguja, cifra y ficha de ese plato (la aguja sube desde el mínimo)",
+      "ok": true,
+      "detail": "Pulpo a la brasa · 3 · -90°→18.0° "
+    },
+    {
+      "name": "MAREA · móvil · encuadre: dial arriba a lo ancho, filtros y tira justo debajo, ficha al final y la página no desborda",
+      "ok": true,
+      "detail": "dial 330 px · ficha a 865 (dial acaba en 533) · ancho 390/390"
+    },
+    {
+      "name": "MAREA · móvil · cada plato (6): aguja, cifra, tramo, aviso de ejemplo, meter accesible y ficha corta son los de ESE plato",
+      "ok": true,
+      "detail": "Almejas a la marinera=1 · Pulpo a la brasa=3 · Calamar a la romana=0 · Pescado de lonja a la plancha=Sin dato · Croquetas de la casa=0 · Tartar de atún=2"
+    },
+    {
+      "name": "MAREA · móvil · durante el giro la cifra es la lectura de la aguja (fotograma a fotograma)",
+      "ok": true,
+      "detail": "53 fotogramas · 3→2→1"
+    },
+    {
+      "name": "MAREA · móvil · un plato sin valor: «Sin dato», aguja en el mínimo y apagada, sin tramo ni aviso",
+      "ok": true,
+      "detail": "Pescado de lonja a la plancha · Sin dato "
+    },
+    {
+      "name": "MAREA · móvil · un valor de ejemplo lo dice en la página",
+      "ok": true,
+      "detail": "Valor de ejemplo"
+    },
+    {
+      "name": "MAREA · móvil · dos cambios seguidos sin esperar: aguja, cifra y ficha del ÚLTIMO",
+      "ok": true,
+      "detail": "Tartar de atún · 2 "
+    },
+    {
+      "name": "MAREA · móvil · filtro «Sin picante»: sólo sus platos; el activo pasa al primero que queda y aguja, cifra y ficha lo siguen",
+      "ok": true,
+      "detail": "Tartar de atún → Calamar a la romana · 2 platos "
+    },
+    {
+      "name": "MAREA · móvil · un tramo sin platos no se puede elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · móvil · «Ver la ficha» (con el filtro puesto) abre la ficha compartida de ESE plato, con su historia",
+      "ok": true,
+      "detail": "m-03 · Calamar a la romana El calamar de potera, cortado en anillas"
+    },
+    {
+      "name": "MAREA · móvil · «Todos»: vuelven todos y el plato activo se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · movimiento reducido · la carta de MAREA y sus ids, sin nada de LÚMINA",
+      "ok": true,
+      "detail": "m-01:1 m-02:3 m-03:0 m-04:— m-05:0 m-06:2"
+    },
+    {
+      "name": "MAREA · movimiento reducido · al entrar: el plato inicial y aguja, cifra y ficha de ese plato",
+      "ok": true,
+      "detail": "Pulpo a la brasa · 3 · 18°→18.0° "
+    },
+    {
+      "name": "MAREA · movimiento reducido · encuadre: dial y ficha lado a lado, la página no desborda",
+      "ok": true,
+      "detail": "dial 520 px · ficha desde 769 · ancho 1440/1440"
+    },
+    {
+      "name": "MAREA · movimiento reducido · cada plato (6): aguja, cifra, tramo, aviso de ejemplo, meter accesible y ficha corta son los de ESE plato",
+      "ok": true,
+      "detail": "Almejas a la marinera=1 · Pulpo a la brasa=3 · Calamar a la romana=0 · Pescado de lonja a la plancha=Sin dato · Croquetas de la casa=0 · Tartar de atún=2"
+    },
+    {
+      "name": "MAREA · movimiento reducido · un plato sin valor: «Sin dato», aguja en el mínimo y apagada, sin tramo ni aviso",
+      "ok": true,
+      "detail": "Pescado de lonja a la plancha · Sin dato "
+    },
+    {
+      "name": "MAREA · movimiento reducido · un valor de ejemplo lo dice en la página",
+      "ok": true,
+      "detail": "Valor de ejemplo"
+    },
+    {
+      "name": "MAREA · movimiento reducido · dos cambios seguidos sin esperar: aguja, cifra y ficha del ÚLTIMO",
+      "ok": true,
+      "detail": "Tartar de atún · 2 "
+    },
+    {
+      "name": "MAREA · movimiento reducido · filtro «Sin picante»: sólo sus platos; el activo pasa al primero que queda y aguja, cifra y ficha lo siguen",
+      "ok": true,
+      "detail": "Tartar de atún → Calamar a la romana · 2 platos "
+    },
+    {
+      "name": "MAREA · movimiento reducido · un tramo sin platos no se puede elegir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · movimiento reducido · «Ver la ficha» (con el filtro puesto) abre la ficha compartida de ESE plato, con su historia",
+      "ok": true,
+      "detail": "m-03 · Calamar a la romana El calamar de potera, cortado en anillas"
+    },
+    {
+      "name": "MAREA · movimiento reducido · «Todos»: vuelven todos y el plato activo se queda",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MAREA · movimiento reducido · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Medidor» existe una sola vez",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · titular, valor de un plato, «valor de ejemplo» y nombre de un tramo llegan a la página (y al filtro)",
+      "ok": true,
+      "detail": "«Titular escrito en el Studio» · Cítricos y miel quemada=3 · Gamba roja salvaje sin demo · filtro «Muy suave»"
+    },
+    {
+      "name": "Studio → página · «Ver en el medidor» cierra el Studio y activa ese plato con su nuevo valor (aguja, cifra y ficha)",
+      "ok": true,
+      "detail": "3 · foco dish-06 "
+    },
+    {
+      "name": "Studio · con «Curación» y sin valores de curación la sección se retira y el Studio lo avisa",
+      "ok": true,
+      "detail": "{\"m\":false,\"sec\":false} · «La sección no se publica hasta que al menos un plato tenga valor.»"
+    },
+    {
+      "name": "Studio · al volver al picante, sus valores siguen ahí y la plantilla repone sus tramos",
+      "ok": true,
+      "detail": "Sin picante / Suave / Medio / Picante"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo enseña el medidor con el titular y el valor nuevos",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"title\":\"Titular escrito en el Studio\",\"v\":3}"
+    },
+    {
+      "name": "recarga tras «Guardado» · titular, valor, marca de ejemplo y nombre del tramo siguen ahí",
+      "ok": true,
+      "detail": "«Titular escrito en el Studio» · dish-06=3 · demo false · «Muy suave» · estado saved"
+    },
+    {
+      "name": "apagar desde la configuración retira la sección",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

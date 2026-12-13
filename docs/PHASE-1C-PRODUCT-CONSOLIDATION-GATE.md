@@ -301,3 +301,26 @@ gratuitas. Ningún LAB ni rama se ha borrado.
 Siguiente frontera, ya con el producto consolidado: **Memories** y **Beverages**, cada
 una con panel de personalización, imagen y vídeo desde la misma Media Library y el mismo
 Project State.
+
+## Actualización 13/12/2026 · la puerta vuelve a 50/50 con los 18 motores
+
+La puerta no estaba en ningún workflow, y desde la fase 1C había bajado a 45/50. Ahora pasa 50/50 en los dos modos. Se arreglaron un fallo real y cuatro expectativas caducadas, sin quitar ningún motor:
+
+| Comprobación | Qué pasaba | Arreglo |
+|---|---|---|
+| 2 · el perfil sale del proyecto | **Fallo real.** Dentro de la shell, Circular seguía guardando su perfil en `localStorage` (`cdr.project06.*`). `Object.defineProperty(localStorage,'getItem',…)` no sustituye el método en Chromium 140: lo guarda como un dato más. | `experience-shell-bridge.js` intercepta en `Storage.prototype`, solo para ese documento y solo para las claves propias del motor. Contraprueba: con el puente anterior la comprobación vuelve a fallar. |
+| 1 · Motion Library | Exigía «exactamente 11», pero ya son 18. | Exige que estén **los 18, por id y en orden, todos disponibles**. Si se pierde uno, falla. |
+| 2 · presets de producto | Exigía 7 presets. | Exige los 7 originales **y** que cada motor de tipo preset esté en el selector. |
+| 8 · entrypoints | Exigía 3 URLs, pero Kinetic añadió la cuarta. | Una URL `experiences/…/index.html` por cada experiencia de la Motion Library, ninguna en `labs/`. |
+| 25 · web pública | Exigía el Scroll Traveler activo, que es opcional y está apagado de serie. | Si está encendido, debe estar activo; si no, no se exige. |
+
+**Fuera de la puerta:**
+- `tests/class22-experience-shell-e2e.mjs` estaba caído.
+  - Esperaba la shell sin pedirla: ahora la pide como hace el runtime.
+  - Esperaba 3 experiencias: ahora, una por cada experiencia declarada.
+  - Esperaba 12 motores: ahora 18.
+  - Los módulos de Class 20 sin configurar valen `undefined`, que equivale a apagados.
+  - Resultado: 47/47.
+- `tests/class23-memories-e2e.mjs` 41.56 fallaba por el iframe de la «Preview real» del Studio (`#studio-preview-frame`), posterior a esa prueba. Ese iframe muestra la web, no es un segundo editor, así que se admite solo ese. Resultado: 67/67.
+
+Las tres pruebas van en el workflow nuevo `phase-1c-gate.yml`. Solo se ejecuta si cambian los archivos que vigila, para no gastar Actions en el resto de PR.

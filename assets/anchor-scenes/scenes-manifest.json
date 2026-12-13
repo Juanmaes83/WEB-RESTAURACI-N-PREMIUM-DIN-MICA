@@ -2,12 +2,12 @@
   "kind": "real",
   "source": "MANO+OBJETO/",
   "generatedBy": "scripts/ingest-anchor-scenes.mjs",
-  "generatedAt": "2026-09-07",
+  "generatedAt": "2026-12-13",
   "canvas": {
     "w": 1122,
     "h": 1402
   },
-  "referenceTake": "MANO+OBJETO/5faa56e1-c9e1-48fb-bc5b-81e7ef683715.png",
+  "referenceTake": "MANO+OBJETO/e8522199-d6d1-489f-a446-c440e5b97c9b.png",
   "selectionThresholds": {
     "objectScale": 0.045,
     "objectShift": 0.045,
@@ -69,16 +69,16 @@
       },
       "anchor": {
         "fingers": {
-          "mean": 13.81,
-          "pct": 4.45
+          "mean": 16.22,
+          "pct": 6.19
         },
         "palm": {
-          "mean": 6.78,
-          "pct": 0.2
+          "mean": 6.13,
+          "pct": 0.32
         },
         "wrist": {
-          "mean": 6.67,
-          "pct": 0.15
+          "mean": 5.5,
+          "pct": 0.25
         },
         "registrationGain": 0
       },
@@ -118,55 +118,6 @@
       },
       "anchor": {
         "fingers": {
-          "mean": 0,
-          "pct": 0
-        },
-        "palm": {
-          "mean": 0,
-          "pct": 0
-        },
-        "wrist": {
-          "mean": 0,
-          "pct": 0
-        },
-        "registrationGain": 0
-      },
-      "note": "seared bluefin, avocado, edamame, radish"
-    },
-    {
-      "dishIndex": 2,
-      "dishId": "dish-03",
-      "product": "Alcachofa a la brasa",
-      "sourceOriginal": "MANO+OBJETO/e8522199-d6d1-489f-a446-c440e5b97c9b.png",
-      "runtimeAsset": "assets/anchor-scenes/runtime/scene-03-brasa-pulpo.webp",
-      "bytes": 176686,
-      "canvas": {
-        "w": 1122,
-        "h": 1402
-      },
-      "registration": {
-        "scale": 1,
-        "offsetX": 0,
-        "offsetY": 0,
-        "objectPosition": {
-          "x": 0.4982,
-          "y": 0.3445
-        }
-      },
-      "object": {
-        "x": 203,
-        "y": 214,
-        "w": 712,
-        "h": 538
-      },
-      "hit": {
-        "x": 0.1809,
-        "y": 0.1526,
-        "w": 0.6346,
-        "h": 0.3837
-      },
-      "anchor": {
-        "fingers": {
           "mean": 11.31,
           "pct": 4.71
         },
@@ -180,15 +131,15 @@
         },
         "registrationGain": 0
       },
-      "note": "charred octopus, tomato, potato"
+      "note": "seared bluefin, avocado, edamame, radish"
     },
     {
-      "dishIndex": 3,
-      "dishId": "dish-04",
-      "product": "Lubina salvaje",
-      "sourceOriginal": "MANO+OBJETO/88a2a7a6-51f9-4c8b-869c-bb66eefa0a25.png",
-      "runtimeAsset": "assets/anchor-scenes/runtime/scene-04-lubina-salvaje.webp",
-      "bytes": 172790,
+      "dishIndex": 2,
+      "dishId": "dish-03",
+      "product": "Alcachofa a la brasa",
+      "sourceOriginal": "MANO+OBJETO/DEMO-nb-alcachofa-brasa.png",
+      "runtimeAsset": "assets/anchor-scenes/runtime/scene-03-alcachofa-brasa.webp",
+      "bytes": 183720,
       "canvas": {
         "w": 1122,
         "h": 1402
@@ -196,40 +147,89 @@
       "registration": {
         "scale": 1,
         "offsetX": 0,
-        "offsetY": 0,
+        "offsetY": 0.00143,
         "objectPosition": {
-          "x": 0.4942,
-          "y": 0.3541
+          "x": 0.4987,
+          "y": 0.3409
         }
       },
       "object": {
-        "x": 199,
-        "y": 220,
-        "w": 711,
-        "h": 553
+        "x": 205,
+        "y": 210,
+        "w": 709,
+        "h": 536
       },
       "hit": {
-        "x": 0.1774,
-        "y": 0.1569,
-        "w": 0.6337,
-        "h": 0.3944
+        "x": 0.1827,
+        "y": 0.1498,
+        "w": 0.6319,
+        "h": 0.3823
       },
       "anchor": {
         "fingers": {
-          "mean": 13.8,
-          "pct": 3.65
+          "mean": 9,
+          "pct": 1.72
         },
         "palm": {
-          "mean": 8.96,
-          "pct": 0.55
+          "mean": 5.76,
+          "pct": 0.2
         },
         "wrist": {
-          "mean": 6.35,
-          "pct": 0.09
+          "mean": 6.48,
+          "pct": 0.28
         },
-        "registrationGain": 0
+        "registrationGain": 1.03
       },
-      "note": "raw fish cubes, avocado, radish"
+      "note": "DEMO · grilled artichoke hearts, romesco, herbs"
+    },
+    {
+      "dishIndex": 3,
+      "dishId": "dish-04",
+      "product": "Lubina salvaje",
+      "sourceOriginal": "MANO+OBJETO/DEMO-nb-lubina-salvaje.png",
+      "runtimeAsset": "assets/anchor-scenes/runtime/scene-04-lubina-salvaje.webp",
+      "bytes": 164566,
+      "canvas": {
+        "w": 1122,
+        "h": 1402
+      },
+      "registration": {
+        "scale": 1,
+        "offsetX": 0,
+        "offsetY": 0.00143,
+        "objectPosition": {
+          "x": 0.4951,
+          "y": 0.3577
+        }
+      },
+      "object": {
+        "x": 202,
+        "y": 236,
+        "w": 707,
+        "h": 531
+      },
+      "hit": {
+        "x": 0.18,
+        "y": 0.1683,
+        "w": 0.6301,
+        "h": 0.3787
+      },
+      "anchor": {
+        "fingers": {
+          "mean": 16.1,
+          "pct": 4.68
+        },
+        "palm": {
+          "mean": 9.13,
+          "pct": 0.32
+        },
+        "wrist": {
+          "mean": 8.58,
+          "pct": 0.46
+        },
+        "registrationGain": 1.13
+      },
+      "note": "DEMO · seared sea bass fillet, fennel, herb oil"
     },
     {
       "dishIndex": 4,
@@ -265,16 +265,16 @@
       },
       "anchor": {
         "fingers": {
-          "mean": 12.3,
-          "pct": 4.95
+          "mean": 12.7,
+          "pct": 5.44
         },
         "palm": {
-          "mean": 4.16,
-          "pct": 0.12
+          "mean": 3.89,
+          "pct": 0.22
         },
         "wrist": {
-          "mean": 4.11,
-          "pct": 0.02
+          "mean": 3.71,
+          "pct": 0.01
         },
         "registrationGain": 0
       },
@@ -289,25 +289,77 @@
       "measured": {
         "rimW": 646,
         "rimY": 486,
-        "objectScaleOff": 0.094,
+        "objectScaleOff": 0.0927,
         "objectShiftOff": 0.0899,
         "fingers": {
-          "mean": 24.34,
-          "pct": 14.03
+          "mean": 21.78,
+          "pct": 10.62
         },
         "palm": {
-          "mean": 8.53,
-          "pct": 0.49
+          "mean": 7.53,
+          "pct": 0.17
         },
         "wrist": {
-          "mean": 6.39,
-          "pct": 0.24
+          "mean": 6.04,
+          "pct": 0.3
         }
       },
       "reasons": [
-        "object scale 9.4% off the take",
+        "object scale 9.3% off the take",
         "object sits 9.0% of the frame away",
-        "fingers move (24.34 mean, 14.03% of pixels)"
+        "fingers move (21.78 mean, 10.62% of pixels)"
+      ]
+    },
+    {
+      "sourceOriginal": "MANO+OBJETO/88a2a7a6-51f9-4c8b-869c-bb66eefa0a25.png",
+      "product": "(not in the curation table)",
+      "dishId": null,
+      "measured": {
+        "rimW": 711,
+        "rimY": 382,
+        "objectScaleOff": 0.0014,
+        "objectShiftOff": 0.0157,
+        "fingers": {
+          "mean": 15.08,
+          "pct": 4.64
+        },
+        "palm": {
+          "mean": 7.64,
+          "pct": 0.18
+        },
+        "wrist": {
+          "mean": 4.72,
+          "pct": 0.08
+        }
+      },
+      "reasons": [
+        "not in the curation table"
+      ]
+    },
+    {
+      "sourceOriginal": "MANO+OBJETO/e8522199-d6d1-489f-a446-c440e5b97c9b.png",
+      "product": "(not in the curation table)",
+      "dishId": null,
+      "measured": {
+        "rimW": 712,
+        "rimY": 360,
+        "objectScaleOff": 0,
+        "objectShiftOff": 0,
+        "fingers": {
+          "mean": 0,
+          "pct": 0
+        },
+        "palm": {
+          "mean": 0,
+          "pct": 0
+        },
+        "wrist": {
+          "mean": 0,
+          "pct": 0
+        }
+      },
+      "reasons": [
+        "not in the curation table"
       ]
     }
   ],

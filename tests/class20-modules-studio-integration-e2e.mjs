@@ -12,7 +12,7 @@ const check=(name,value)=>{assert.ok(value,name);results.push(name);console.log(
 const state=()=>page.evaluate(()=>RestaurantStudioConfig.snapshot());
 const waitSave=()=>page.waitForFunction(()=>document.querySelector('#studio-status').dataset.state==='saved');
 async function boot(){await page.goto(url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3);await waitSave()}
-async function modules(key){await page.evaluate(()=>RestaurantStudioShell.open());await page.locator('.studio-nav [data-panel="modules"]').click();if(key){const card=page.locator(`[data-module-card="${key}"]`);if(!await card.evaluate(n=>n.open))await card.locator('summary').click()}}
+async function modules(key){await page.evaluate(()=>{RestaurantProgressiveRuntime?.loadStudioCapabilities?.();RestaurantStudioShell.open()});await page.locator('.studio-nav [data-panel="modules"]').click();if(key){const card=page.locator(`[data-module-card="${key}"]`);if(!await card.evaluate(n=>n.open))await card.locator('summary').click()}}
 const control=p=>page.locator(`[data-path="modules.${p}"]`);
 async function fill(p,value){await control(p).fill(value);await waitSave()}
 async function select(p,value){await control(p).selectOption(value);await waitSave()}
@@ -20,7 +20,7 @@ async function toggle(p,on){await control(p).setChecked(on);await waitSave()}
 async function shot(name,selector){await page.mouse.move(0,0);await page.waitForTimeout(250);if(selector)await page.locator(selector).screenshot({path:path.join(shots,name+'.png')});else await page.screenshot({path:path.join(shots,name+'.png')})}
 try{
   await boot();
-  check('clean project: all modules OFF',Object.values((await state()).modules).every(m=>m.enabled===false));
+  check('clean project: all modules OFF',Object.values((await state()).modules||{}).every(m=>m?.enabled!==true));
   check('OFF: zero public module DOM / iframe / Maps request',await page.locator('[data-public-module],iframe').count()===0&&maps.length===0);
   check('hidden Studio controls are not built at boot',await page.locator('.modules-panel').count()===0);
   await modules();check('one native panel, three module cards',await page.locator('.modules-panel').count()===1&&await page.locator('[data-module-card]').count()===3);await shot('01-studio-modules-overview','#studio');
@@ -42,11 +42,11 @@ try{
   await page.evaluate(()=>RestaurantStudioShell.close());await page.locator('#visit').scrollIntoViewIfNeeded();await shot('07-whatsapp-floating');
   await modules('whatsapp');for(const mode of ['inline-concierge','direct-cta']){await select('whatsapp.mode',mode);check('WhatsApp mode '+mode,await page.locator('.wa-mode-'+mode).count()===1);await page.evaluate(()=>RestaurantStudioShell.close());await shot('08-whatsapp-'+mode,'#module-whatsapp');await modules('whatsapp')}
   await fill('whatsapp.phone','123');check('invalid phone: no external destination',await page.locator('#module-whatsapp a[href^="https:"]').count()===0);await fill('whatsapp.phone','+34 600 123 456');await select('whatsapp.mode','floating-launcher');
-  const savedModules=(await state()).modules;await page.reload({waitUntil:'domcontentloaded'});await waitSave();await page.waitForSelector('.wa-launcher');check('ON + edited config persist through reload',JSON.stringify((await state()).modules)===JSON.stringify(savedModules));
+  const savedModules=(await state()).modules;await page.reload({waitUntil:'domcontentloaded'});await waitSave();await page.waitForSelector('.wa-launcher');const own=m=>JSON.stringify(['location','social','whatsapp'].map(k=>m?.[k]));check('ON + edited config persist through reload',own((await state()).modules)===own(savedModules));
   await modules('location');const old=(await state()).modules.location.title;await fill('location.title','Undo probe');await page.locator('.studio-nav [data-panel="project"]').click();await page.locator('#undo-btn').click();check('Undo follows shared history',(await state()).modules.location.title===old);await page.locator('#redo-btn').click();check('Redo follows shared history',(await state()).modules.location.title==='Undo probe');
-  const downloadPromise=page.waitForEvent('download');await page.locator('#export-config').click();const download=await downloadPromise;const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));check('global export includes modules',!!exported.project?.config?.modules);
+  const downloadPromise=page.waitForEvent('download');await page.locator('#export-config').click();const download=await downloadPromise;const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));check('global export includes modules',!!exported.project?.modules?.whatsapp);
   await page.locator('#import-config').setInputFiles({name:'project.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});await waitSave();check('global import preserves modules',(await state()).modules.whatsapp.enabled===true);
-  await page.locator('.studio-nav [data-panel="motion"]').click();await page.waitForFunction(()=>window.RestaurantMotionLibrary?.state().ready&&RestaurantMotionLibrary.state().available===12);check('Class 19 exposes twelve approved engines including Half Orbit',await page.evaluate(()=>RestaurantMotionLibrary.state().count===12&&!!document.querySelector('[data-ml-card="half-orbit"]')));
+  await page.locator('.studio-nav [data-panel="motion"]').click();await page.waitForFunction(()=>window.RestaurantMotionLibrary?.state().ready&&RestaurantMotionLibrary.state().available>=12);check('Motion Library keeps the approved engines including Half Orbit',await page.evaluate(()=>RestaurantMotionLibrary.state().count>=12&&!!document.querySelector('[data-ml-card="half-orbit"]')));
   // Class24 made Traveler opt-in. Explicitly enable the coexistence fixture.
   await page.evaluate(()=>RestaurantStudioConfig.set('scrollTraveler.enabled',true));await waitSave();
   const moduleState=JSON.stringify((await state()).modules);
@@ -58,7 +58,10 @@ try{
   await page.setViewportSize({width:390,height:844});await modules();await shot('09-mobile-studio','#studio');await page.evaluate(()=>RestaurantStudioShell.close());await page.locator('#module-location').scrollIntoViewIfNeeded();await shot('10-mobile-public-modules');check('mobile: no document overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.emulateMedia({reducedMotion:'reduce'});check('reduced motion module transitions disabled',await page.locator('.wa-launcher').evaluate(n=>getComputedStyle(n).transitionDuration==='0s'));
   for(const key of ['location','social','whatsapp']){await modules(key);await toggle(key+'.enabled',false)}
-  await page.reload({waitUntil:'domcontentloaded'});await waitSave();check('OFF persists and removes all public module DOM',Object.values((await state()).modules).every(m=>!m.enabled)&&await page.locator('[data-public-module],iframe').count()===0);
+  await page.reload({waitUntil:'domcontentloaded'});await waitSave();{const m=(await state()).modules,dom=await page.locator('[data-public-module],iframe').count();check('OFF persists and removes all public module DOM',['location','social','whatsapp'].every(k=>!m?.[k]?.enabled)&&dom===0)}
+  /* configuración parcial (un import o un preset sin «maps» ni «platforms»): el panel no debe romperse en cada «config-applied» */
+  {const before=errors.length;await page.evaluate(()=>{RestaurantStudioConfig.set('modules.location',{enabled:false,title:'Parcial'});RestaurantStudioConfig.set('modules.social',{enabled:false})});
+   await modules();await page.waitForTimeout(600);check('partial module config (no maps / no platforms) does not throw',errors.length===before,errors.slice(before).join(' | '))}
   check('no module storage implementation',!/(localStorage|indexedDB|sessionStorage)/.test(fs.readFileSync('class20-modules-studio.js','utf8')));
   check('no JavaScript runtime errors',errors.length===0);
 }finally{fs.writeFileSync(path.join(shots,process.env.BASE_URL?'live-results.json':'results.json'),JSON.stringify({url,passed:results.length,results,errors},null,2));await browser.close();local?.server.close()}

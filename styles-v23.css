@@ -494,6 +494,19 @@
 .rmp-thumb img,.rmp-thumb video{width:100%;height:100%;object-fit:cover}
 .rmp-name{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rmp-kind{font-size:8px;letter-spacing:.16em;color:#7d776e}
+/* 12/12/2026 · pestañas «Mis archivos» / «Biblioteca DEMO» */
+.rmp-tabs{display:flex;gap:0;padding:0 20px;border-bottom:1px solid #d6cfc1;background:#f7f3eb}
+.rmp-tab{border:0;border-bottom:2px solid transparent;background:none;padding:11px 14px 9px;font-size:10px;letter-spacing:.08em;cursor:pointer;color:#6f6a62}
+.rmp-tab[aria-selected="true"]{border-bottom-color:#171714;color:#151512}
+.rmp-tab:focus-visible{outline:1px solid #171714;outline-offset:-3px}
+.rmp-libbar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 0}
+.rmp-libfam,.rmp-libq{border:1px solid #bfb7a8;background:#fffdf8;padding:8px 10px;font-size:11px;color:inherit;min-width:0}
+.rmp-libq{flex:1 1 180px}
+.rmp-libnote{margin:8px 20px 0;font-size:10px;line-height:1.5;color:#7d776e}
+.rmp-libstatus{margin:6px 20px 0;font-size:10px;color:#151512;min-height:1em}
+.rmp-sheet[aria-busy="true"] .rmp-grid{opacity:.5;pointer-events:none}
+.rmp-thumb-lib{background:#1a1916}
+.rmp-thumb-lib img{object-fit:contain}
 
 /* ---------- panel del Studio ---------- */
 .mem-panel-head{display:flex;align-items:center;gap:10px;margin:0 0 6px}
