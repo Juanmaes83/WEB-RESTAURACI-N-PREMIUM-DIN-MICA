@@ -47,11 +47,20 @@ async function boot({viewport={width:1440,height:900},mobile=false,ctx=null}={})
 }
 const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.order==='ready'&&window.RestaurantOrder?.state().mounted,null,{timeout:20000});
 const settle=page=>page.waitForTimeout(160);
+/* abre la ficha del plato y espera al bloque de ESE plato; si no llega, dice qué faltaba (para el CI) */
 async function openDetail(page,id){
+  await page.waitForFunction(()=>window.RestaurantProductDetail?.open,null,{timeout:20000});
   await page.evaluate(id=>window.RestaurantProductDetail.open(id),id);
-  await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id&&document.querySelector('[data-order-block]')?.dataset.dish===id,id,{timeout:15000});
+  const ok=await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id&&document.querySelector('[data-order-block]')?.dataset.dish===id,id,{timeout:15000}).then(()=>true).catch(()=>false);
+  if(!ok){
+    const why=await page.evaluate(()=>({detail:document.documentElement.dataset.dishDetail,visual:document.querySelector('#detail-visual .orbit-dish')?.dataset.id||null,
+      block:document.querySelector('[data-order-block]')?.dataset.dish||null,order:document.documentElement.dataset.order,pd:window.RestaurantProductDetail?.state?.()}));
+    throw new Error(`la ficha de ${id} no llegó: ${JSON.stringify(why)}`);
+  }
   await settle(page);
 }
+/* espera a que el contador del plato cumpla una condición (los cambios del Studio pasan por un retardo y un fotograma) */
+const until=(page,id,fn)=>page.waitForFunction(([id,src])=>{const b=window.RestaurantOrder?.batch?.(id);return !!b&&(0,eval)(src)(b)},[id,fn.toString()],{timeout:8000}).then(()=>true).catch(()=>false);
 async function closeDetail(page){
   await page.evaluate(()=>window.RestaurantProductDetail.close());
   await page.waitForFunction(()=>document.documentElement.dataset.dishDetail!=='open',null,{timeout:8000}).catch(()=>{});
@@ -66,7 +75,9 @@ const pickDishes=async page=>(await page.evaluate(()=>window.RestaurantStudioCon
 async function enable(page,ids,{units=[4,1],low=2}={}){
   await page.evaluate(({k,ids,units,low})=>{const C=window.RestaurantStudioConfig;C.set(`${k}.enabled`,true);
     C.set(`${k}.batch`,{enabled:true,low,items:units.map((u,i)=>({dishId:ids[i],units:u}))})},{k:KEY,ids,units,low});
-  await ready(page);await settle(page);
+  await ready(page);
+  await page.waitForFunction(([id,n])=>window.RestaurantOrder?.batch?.(id)?.units===n,[ids[0],units[0]],{timeout:8000}).catch(()=>{});
+  await settle(page);
 }
 
 /* 2 · escritorio: el contador en la ficha y en la bolsa */
@@ -150,7 +161,7 @@ let A,Bd,Cd;
   ok(!(await page.evaluate(()=>window.RestaurantOrder.bag())).some(l=>l.dishId===Bd),'si el restaurante baja las unidades a 0, ese plato sale de la bolsa');
 
   /* apagar la hornada quita el límite */
-  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.batch.enabled`,false),KEY);await settle(page);
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.batch.enabled`,false),KEY);await until(page,A,b=>b.limited===false);
   for(let i=0;i<6;i++)await page.evaluate(id=>window.RestaurantOrder.add(id),A);
   ok((await page.evaluate(id=>window.RestaurantOrder.bag().filter(l=>l.dishId===id).reduce((s,l)=>s+l.qty,0),A))===6&&!(await page.evaluate(()=>document.documentElement.dataset.orderSoldOut)),'con la hornada apagada no hay límite ni agotados');
   await page.evaluate(()=>window.RestaurantOrder.clear());
@@ -173,14 +184,14 @@ let A,Bd,Cd;
   ok(await page.inputValue(`#studio [data-ord-batch-units="${A}"]`)==='4','cada plato muestra sus unidades de hoy');
   ok(/Quedan 4 de hoy/.test(await page.textContent(`#studio [data-ord-batch-now="${A}"]`)),'y lo que queda ahora',await page.textContent(`#studio [data-ord-batch-now="${A}"]`));
   await page.evaluate(id=>{const d=document.querySelector(`#studio details[data-ord-dish="${id}"]`);if(d)d.open=true},Cd);
-  await page.fill(`#studio [data-ord-batch-units="${Cd}"]`,'7');await page.press(`#studio [data-ord-batch-units="${Cd}"]`,'Tab');await settle(page);
+  await page.fill(`#studio [data-ord-batch-units="${Cd}"]`,'7');await page.press(`#studio [data-ord-batch-units="${Cd}"]`,'Tab');await until(page,Cd,b=>b.left===7);
   ok((await B(page,Cd)).left===7,'escribir 7 unidades en un plato sin límite lo limita a 7',await B(page,Cd));
-  await page.fill(`#studio [data-ord-batch-units="${Cd}"]`,'');await page.press(`#studio [data-ord-batch-units="${Cd}"]`,'Tab');await settle(page);
+  await page.fill(`#studio [data-ord-batch-units="${Cd}"]`,'');await page.press(`#studio [data-ord-batch-units="${Cd}"]`,'Tab');await until(page,Cd,b=>b.limited===false);
   ok((await B(page,Cd)).limited===false,'dejarlo vacío le quita el límite');
   await page.evaluate(id=>window.RestaurantOrder.add(id),A);
-  await page.evaluate(()=>{window.RestaurantOrder.open();document.querySelector('[data-order-checkout="simulated"]').click();window.RestaurantOrder.close()});await settle(page);
+  await page.evaluate(()=>{window.RestaurantOrder.open();document.querySelector('[data-order-checkout="simulated"]').click();window.RestaurantOrder.close()});await until(page,A,b=>b.sold===1);
   ok((await B(page,A)).sold===1,'(vende 1)');
-  await page.click('#studio [data-ord-batch-reset]');await settle(page);
+  await page.click('#studio [data-ord-batch-reset]');await until(page,A,b=>b.sold===0);
   ok((await B(page,A)).sold===0,'«Empezar el día de nuevo» pone las vendidas a 0');
   ok(errors.length===0,'sin errores de JavaScript',errors.slice(0,3));
   await page.close();

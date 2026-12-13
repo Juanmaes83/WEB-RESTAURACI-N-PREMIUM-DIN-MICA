@@ -91,6 +91,7 @@
     window.addEventListener('restaurant:dish-detail-open',onDetailOpen);
     window.addEventListener('restaurant:dish-detail-close',onDetailClose);
     document.addEventListener('keydown',onKey,true);
+    watchVisual();
     root.dataset.order='ready';
   }
   function unmount(){
@@ -99,6 +100,7 @@
     window.removeEventListener('restaurant:dish-detail-open',onDetailOpen);
     window.removeEventListener('restaurant:dish-detail-close',onDetailClose);
     document.removeEventListener('keydown',onKey,true);
+    visualObs?.disconnect();visualObs=null;
     Object.values(nodes).forEach(n=>n?.remove?.());
     $$('[data-order-block],.ord-ghost').forEach(n=>n.remove());
     nodes={};blockDish=null;mounted=false;
@@ -116,6 +118,15 @@
     renderBlock(id);
   }
   function onDetailClose(){blockDish=null}
+  /* El aviso de «ficha abierta» lleva el plato que hay en #detail-visual EN ESE INSTANTE. Según el motor que la
+     abre, el plato puede entrar en la ficha un poco después (en un equipo lento, fotogramas después): el bloque se
+     quedaba con el plato anterior o sin plato. Si cambia el plato de la ficha abierta, el bloque se rehace. */
+  let visualObs=null;
+  function watchVisual(){
+    const v=$('#detail-visual');if(!v||visualObs)return;
+    visualObs=new MutationObserver(()=>{const id=detailDishId();if(id&&id!==blockDish&&detailOpen()){blockQty=1;renderBlock(id)}});
+    visualObs.observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['data-id']});
+  }
   function ensureDetailBag(){
     const d=detail();
     if(!d)return null;
