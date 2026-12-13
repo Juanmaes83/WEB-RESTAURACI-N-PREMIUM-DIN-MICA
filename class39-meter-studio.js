@@ -131,6 +131,8 @@
     panel.querySelectorAll('.mts-color').forEach(w=>w.paint?.());
     const s=norm(),tpl=panel.querySelector('[data-mts-template]');
     if(tpl&&document.activeElement!==tpl)tpl.value=M().TEMPLATES[s.attribute.key]?s.attribute.key:'propio';
+    /* el tipo que se ve es el que vale (una plantilla lineal o un mínimo negativo lo vuelven lineal) */
+    const ty=panel.querySelector('[data-mts-scale-type]');if(ty&&document.activeElement!==ty)ty.value=s.scale.type;
     const start=panel.querySelector('[data-mts-start]');
     if(start&&document.activeElement!==start){
       start.replaceChildren(...[['','El primero con valor'],...s.items.map(i=>[i.id,i.name])].map(([v,t])=>{const o=el('option','',t);o.value=v;return o}));
@@ -158,6 +160,11 @@
     const numField=(label,k,parse)=>field(label,{type:'number',value:s.scale[k],path:`${P}.scale.${k}`,attrs:{step:'any'},parse});
     scale.append(numField('Mínimo','min',v=>num(v)??0),numField('Máximo','max',v=>num(v)??5),
       numField('Paso','step',v=>Math.max(.01,num(v)??1)),numField('Decimales (0–2)','decimals',v=>Math.round(Math.max(0,Math.min(2,num(v)??0)))));
+    /* tipo de escala: lineal (0–5, meses, días…) o logarítmica (Scoville: de 0 a millones) */
+    const typeWrap=el('label','mts-field');const typ=el('select');typ.dataset.mtsPath=`${P}.scale.type`;typ.dataset.mtsScaleType='1';
+    [['linear','Lineal'],['log','Logarítmica (de 0 a millones, p. ej. Scoville)']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;typ.append(o)});
+    typ.value=s.scale.type;typ.addEventListener('change',()=>set(`${P}.scale.type`,typ.value));
+    typeWrap.append(el('span','','Escala'),typ);scale.append(typeWrap);
     const startWrap=el('label','mts-field');const start=el('select');start.dataset.mtsStart='1';
     start.addEventListener('change',()=>set(`${P}.start`,start.value));startWrap.append(el('span','','Plato al abrir la página'),start);
     const brand=k=>()=>/^#[0-9a-f]{6}$/i.test(get(`brand.${k}`)||'')?get(`brand.${k}`):'#ece6da';
