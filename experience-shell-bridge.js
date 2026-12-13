@@ -89,24 +89,30 @@
     return Object.keys(out).length?JSON.stringify(out):null;
   };
 
+  /* El almacén propio del motor se intercepta en Storage.prototype, no en el objeto
+     localStorage: en un Storage, Object.defineProperty(localStorage,'getItem',…) no cambia
+     el método en todos los navegadores (en Chromium 140 lo guarda como un dato más,
+     «getItem» = el texto de la función) y el motor seguía escribiendo su perfil. En el
+     prototipo, el método se sustituye igual en todos. Sólo afecta a ESTE documento
+     (la experiencia dentro de la shell) y sólo a sus propias claves. */
   const store=window.localStorage;
-  if(store){
-    const getItem=store.getItem.bind(store);
-    const setItem=store.setItem.bind(store);
-    const removeItem=store.removeItem.bind(store);
+  const S=window.Storage&&window.Storage.prototype;
+  if(store&&S){
+    const getItem=S.getItem,setItem=S.setItem,removeItem=S.removeItem;
+    const mine=(self,key)=>self===store&&owns(key,OWN_PROFILE_KEYS);
     try{
-      Object.defineProperties(window.localStorage,{
-        getItem:{configurable:true,value(key){
-          if(owns(key,OWN_PROFILE_KEYS))return brandProfile();
-          return getItem(key);
+      Object.defineProperties(S,{
+        getItem:{configurable:true,writable:true,value(key){
+          if(mine(this,key))return brandProfile();
+          return getItem.call(this,key);
         }},
-        setItem:{configurable:true,value(key,value){
-          if(owns(key,OWN_PROFILE_KEYS))return;      /* nada se persiste */
-          return setItem(key,value);
+        setItem:{configurable:true,writable:true,value(key,value){
+          if(mine(this,key))return;      /* nada se persiste */
+          return setItem.call(this,key,value);
         }},
-        removeItem:{configurable:true,value(key){
-          if(owns(key,OWN_PROFILE_KEYS))return;
-          return removeItem(key);
+        removeItem:{configurable:true,writable:true,value(key){
+          if(mine(this,key))return;
+          return removeItem.call(this,key);
         }}
       });
     }catch(e){/* si el motor no puede envolverse, se deja como está: nunca romperlo */}
