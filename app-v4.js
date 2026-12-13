@@ -250,9 +250,22 @@
   async function removeMedia(slot){try{await RestaurantStore.deleteMedia(slot);if(objectUrls[slot]){URL.revokeObjectURL(objectUrls[slot]);delete objectUrls[slot]}if(config.media?.[slot]){config.media[slot].local=false;delete config.media[slot].name}applyAll();await saveNow(++saveRevision)}catch(err){console.error(err)}}
 
   function renderDishList(){const list=$('#studio-dish-list');if(!list)return;list.innerHTML='';config.dishes.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.className='studio-dish-item'+(i===editIndex?' active':'');b.innerHTML=`<img src="${resolveDishMedia(d)}" alt=""><span><strong>${String(i+1).padStart(2,'0')} · ${escapeHtml(d.name)}</strong><small>${escapeHtml(d.price)} · ${d.enabled===false?'oculto':'visible'}${d.localMedia?' · media guardada':''}</small></span>`;safeImage($('img',b),d.name);b.onclick=()=>{editIndex=i;renderDishList()};list.appendChild(b)});loadDishEditor()}
-  function loadDishEditor(){const d=config.dishes[editIndex];if(!d)return;const fields={name:'dish-name',meta:'dish-meta-edit',short:'dish-short-edit',price:'dish-price',ingredients:'dish-ingredients',origin:'dish-origin-edit',technique:'dish-technique',pairing:'dish-pairing',note:'dish-note',allergens:'dish-allergens'};Object.entries(fields).forEach(([k,id])=>{if($('#'+id))$('#'+id).value=d[k]||''});if($('#dish-enabled'))$('#dish-enabled').checked=d.enabled!==false;const p=$('#dish-media-preview');if(p){p.innerHTML=`<img src="${resolveDishMedia(d)}" alt="">`;safeImage($('img',p),d.name)}}
+  function loadDishEditor(){const d=config.dishes[editIndex];if(!d)return;const fields={name:'dish-name',meta:'dish-meta-edit',short:'dish-short-edit',price:'dish-price',ingredients:'dish-ingredients',origin:'dish-origin-edit',technique:'dish-technique',pairing:'dish-pairing',note:'dish-note',allergens:'dish-allergens'};Object.entries(fields).forEach(([k,id])=>{if($('#'+id))$('#'+id).value=d[k]||''});if($('#dish-enabled'))$('#dish-enabled').checked=d.enabled!==false;$('#dish-orbit-title').value=d.menuOrbit?.title||'';$('#dish-orbit-color').value=d.menuOrbit?.color||'';const p=$('#dish-media-preview');if(p){p.innerHTML=`<img src="${resolveDishMedia(d)}" alt="">`;safeImage($('img',p),d.name)}}
   function readDishFields(d){d.name=$('#dish-name').value;d.meta=$('#dish-meta-edit').value;d.short=$('#dish-short-edit').value;d.price=$('#dish-price').value;d.ingredients=$('#dish-ingredients').value;d.origin=$('#dish-origin-edit').value;d.technique=$('#dish-technique').value;d.pairing=$('#dish-pairing').value;d.note=$('#dish-note').value;d.allergens=$('#dish-allergens').value;d.enabled=$('#dish-enabled').checked}
-  function saveDishFields(){mutate(()=>readDishFields(config.dishes[editIndex]),{immediate:true})}
+  function saveDishFields(){
+    const colorInput=$('#dish-orbit-color');
+    const color=colorInput.value.trim();
+    const isMenuOrbit=config.motion?.orbitalStyle==='menu-orbit';
+    if(isMenuOrbit&&color&&!/^#[0-9a-f]{6}$/i.test(color)){
+      colorInput.reportValidity();
+      return;
+    }
+    mutate(()=>{
+      const dish=config.dishes[editIndex];
+      readDishFields(dish);
+      if(isMenuOrbit) dish.menuOrbit={title:$('#dish-orbit-title').value.trim(),color};
+    },{immediate:true});
+  }
   function addDish(){mutate(()=>{const n=config.dishes.length+1;config.dishes.push({id:`dish-${Date.now()}`,name:`New Dish ${n}`,meta:'Origin · Technique · Accent',short:'Describe the dish.',price:'€00',image:RestaurantDefaults.dishes[0].image,ingredients:'Ingredients',origin:'Origin',technique:'Technique',pairing:'Pairing',note:'Chef note',allergens:'Allergens',enabled:true});editIndex=config.dishes.length-1});showPanel('dishes')}
   function duplicateDish(){const d=config.dishes[editIndex];if(!d)return;mutate(()=>{const copy=clone(d);copy.id=`dish-${Date.now()}`;copy.name=`${copy.name} — copy`;copy.localMedia=false;config.dishes.splice(editIndex+1,0,copy);editIndex++})}
   async function deleteDish(){if(config.dishes.length<=3){alert('Mantén al menos 3 platos para conservar la experiencia orbital.');return}const d=config.dishes[editIndex];if(!confirm(`Eliminar ${d.name}?`))return;await RestaurantStore.deleteMedia(d.id).catch(()=>{});if(objectUrls[d.id]){URL.revokeObjectURL(objectUrls[d.id]);delete objectUrls[d.id]}mutate(()=>{config.dishes.splice(editIndex,1);editIndex=Math.max(0,Math.min(editIndex,config.dishes.length-1))},{immediate:true})}
