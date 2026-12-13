@@ -16,6 +16,11 @@
     'brand','content','media','menu','motion','productDetail',
     'modules','experiences','seoGeo','publish'
   ];
+  /* Espacios que sólo existen en el proyecto v5 (no en el config de runtime que lee la app). */
+  const CANONICAL_ONLY=['content','menu','format'];
+  const RUNTIME_WINS={scrollTraveler:['motion','scrollTraveler'],beverages:['modules','beverages'],
+    anatomy:['modules','anatomy'],pizzaSliceOrbit:['experiences','pizzaSliceOrbit'],
+    circularDishRotator:['experiences','circularDishRotator']};
   const LEGACY_KEYS=new Set([
     'id','projectId','ownerId','name','slug','status','version','schemaVersion',
     'createdAt','updatedAt','lastOpenedAt','persistenceMode','brand','header',
@@ -55,6 +60,17 @@
       for(const key of ['id','projectId','ownerId','name','slug','status','version','schemaVersion','createdAt','updatedAt']){
         if(envelope[key]!==undefined)source[key]=envelope[key];
       }
+      /* Un config de runtime nunca es dueño de los espacios v5: si trae content/menu/format son
+         la copia de la carga anterior, y ganarían a hero/dishes… (las ediciones de verdad). */
+      for(const key of CANONICAL_ONLY)delete source[key];
+      /* Valores que el config de runtime lleva dos veces (clave propia y copia v5): gana la copia
+         que edita la app. Studio y motores escriben scrollTraveler.*, beverages.*, anatomy.*,
+         pizzaSliceOrbit.*, circularDishRotator.* y seo.*; Memories escribe modules.memories y
+         Kinetic experiences.kineticProductSelector (esas dos siguen ganando desde v5). */
+      for(const [key,[ns,sub]] of Object.entries(RUNTIME_WINS)){
+        if(source[key]!==undefined)source[ns]={...object(source[ns]),[sub]:source[key]};
+      }
+      if(source.seo!==undefined)delete source.seoGeo;
     }
     const contentSource=object(source.content);
     const content={
@@ -85,10 +101,11 @@
       kineticProductSelector:clone(experienceSource.kineticProductSelector||source.kineticProductSelector||{}),
       pizzaSliceOrbit:clone(experienceSource.pizzaSliceOrbit||source.pizzaSliceOrbit||{})
     };
-    const extensions=object(source.extensions);
+    const extensions={...object(source.extensions)};
     Object.keys(source).forEach(key=>{
-      if(!LEGACY_KEYS.has(key))extensions[key]=clone(source[key]);
+      if(!LEGACY_KEYS.has(key)&&!CANONICAL_ONLY.includes(key))extensions[key]=clone(source[key]);
     });
+    for(const key of CANONICAL_ONLY)delete extensions[key];
     const now=source.updatedAt||source.createdAt||'';
     return {
       schemaVersion:SCHEMA_VERSION,
@@ -186,7 +203,7 @@
        locale…). Sin esto se guardaban bien pero se perdían al recargar (la app sólo lee config). */
     const filled=v=>!!v&&typeof v==='object'&&Object.keys(v).length>0;
     const restored={};
-    Object.entries(object(project.extensions)).forEach(([key,value])=>{if(key!=='config')restored[key]=clone(value)});
+    Object.entries(object(project.extensions)).forEach(([key,value])=>{if(key!=='config'&&!CANONICAL_ONLY.includes(key))restored[key]=clone(value)});
     ['circularDishRotator','dishStage','cinematicProductRail','kineticProductSelector','pizzaSliceOrbit'].forEach(key=>{
       if(filled(project.experiences?.[key]))restored[key]=clone(project.experiences[key]);
     });

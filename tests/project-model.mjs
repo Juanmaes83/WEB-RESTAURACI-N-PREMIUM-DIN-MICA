@@ -51,5 +51,53 @@ const oldV1=Model.migrate({schemaVersion:1,id:'old',brand:{name:'Old'},dishes:[]
 assert.equal(oldV1.schemaVersion,5);
 assert.equal(oldV1.projectId,'old');
 
+/* REGRESIÓN (13/12/2026): editar → guardar → recargar, varias veces, como la app.
+   El store guarda {config:<runtime>} y la app lee toRuntime(guardado).config. Desde 61f94e8 los
+   espacios v5 (menu, content, format) se colaban en config con la copia ANTERIOR, y en el
+   siguiente guardado ganaban a dishes/hero: las ediciones se perdían a partir de la 2.ª recarga. */
+{
+  const wrap=config=>({id:'restaurant-class4',schemaVersion:4,status:'draft',config});
+  let config=Model.toRuntime(Model.normalize(wrap({...legacy,orbital:{style:'x'}}))).config;
+  for(let i=1;i<=3;i++){
+    config=JSON.parse(JSON.stringify(config));
+    config.dishes[0].name='Plato '+i;config.hero.line1='Titular '+i;config.scrollTraveler={enabled:i%2===1};
+    config=Model.toRuntime(Model.normalize(wrap(config))).config;
+    assert.equal(config.dishes[0].name,'Plato '+i,`plato tras la recarga ${i}`);
+    assert.equal(config.hero.line1,'Titular '+i,`titular tras la recarga ${i}`);
+    assert.equal(config.scrollTraveler.enabled,i%2===1,`Scroll Traveler tras la recarga ${i}`);
+    assert.deepEqual(config.orbital,{style:'x'},'las extensiones siguen volviendo (61f94e8)');
+    for(const k of ['menu','content','format'])assert.equal(k in config,false,`config no lleva el espacio v5 «${k}» (recarga ${i})`);
+  }
+  /* cada valor que el config lleva dos veces se guarda por la ruta que edita la app */
+  const J=o=>JSON.parse(JSON.stringify(o));
+  const cases={
+    'scrollTraveler.enabled':c=>{c.scrollTraveler={...c.scrollTraveler,enabled:false};return c=>c.scrollTraveler.enabled===false},
+    'beverages.enabled':c=>{c.beverages={...c.beverages,enabled:true};return c=>c.beverages.enabled===true},
+    'anatomy.dishId':c=>{c.anatomy={...c.anatomy,dishId:'dish-01'};return c=>c.anatomy.dishId==='dish-01'},
+    'pizzaSliceOrbit.mode':c=>{c.pizzaSliceOrbit={enabled:true,mode:'ring'};return c=>c.pizzaSliceOrbit?.mode==='ring'},
+    'circularDishRotator.enabled':c=>{c.circularDishRotator={enabled:true};return c=>c.circularDishRotator?.enabled===true},
+    'seo.title':c=>{c.seo={...c.seo,title:'SEO nuevo'};return c=>c.seo.title==='SEO nuevo'},
+    'modules.memories.enabled':c=>{c.modules.memories={...c.modules.memories,enabled:true};return c=>c.modules.memories.enabled===true},
+    'experiences.kineticProductSelector':c=>{c.experiences={...c.experiences,kineticProductSelector:{enabled:true}};return c=>c.experiences.kineticProductSelector?.enabled===true}
+  };
+  for(const [path,edit] of Object.entries(cases)){
+    let c=Model.toRuntime(Model.normalize(wrap(J(config)))).config;   // ya recargado una vez
+    const ok=edit(c);c=Model.toRuntime(Model.normalize(wrap(J(c)))).config;
+    assert.ok(ok(c),`«${path}» se conserva al recargar`);
+  }
+  /* una pestaña abierta con el config ya contaminado (copia vieja en menu/content) guarda lo que ve */
+  const dirty=JSON.parse(JSON.stringify(config));
+  dirty.menu={dishes:[{id:'dish-01',name:'COPIA VIEJA'}]};dirty.content={hero:{line1:'COPIA VIEJA'}};dirty.format='restaurant-project';
+  dirty.dishes[0].name='Lo que se ve';dirty.hero.line1='Lo que se ve';
+  const saved=Model.normalize(wrap(dirty));
+  assert.equal(saved.menu.dishes[0].name,'Lo que se ve');
+  assert.equal(saved.content.hero.line1,'Lo que se ve');
+  for(const k of ['menu','content','format'])assert.equal(k in saved.extensions,false,`extensions no guarda «${k}»`);
+  /* y un proyecto ya guardado con esa copia en extensions no la devuelve a config */
+  const stored=Model.normalize(wrap(config));stored.extensions={...stored.extensions,menu:{dishes:[{id:'dish-01',name:'COPIA VIEJA'}]},content:{hero:{line1:'COPIA VIEJA'}},format:'restaurant-project'};
+  const back=Model.toRuntime(stored).config;
+  for(const k of ['menu','content','format'])assert.equal(k in back,false,`un guardado antiguo no devuelve «${k}» a config`);
+  assert.equal(back.dishes[0].name,'Plato 3');
+}
 assert.throws(()=>Model.migrate({schemaVersion:6}),/Unsupported project schemaVersion/);
 console.log('PROJECT_MODEL_PASS');
