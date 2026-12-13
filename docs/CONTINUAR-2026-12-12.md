@@ -16,7 +16,7 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - **Siguiente, por orden:**
   1. fusionar `feature/pedido-variantes`;
   2. llevar el bloque de pedido a las fichas de Pizza, Dish Stage y Product Rail;
-  3. poner el medidor de picante en escala logarítmica;
+  3. ~~poner el medidor de picante en escala logarítmica~~ — hecho el 13/12 (rama `feature/medidor-log`);
   4. después, lo que dependa del restaurante (fotos y precios reales).
 
 ## Actualización 13/12/2026 (noche): los cuatro encargos del usuario

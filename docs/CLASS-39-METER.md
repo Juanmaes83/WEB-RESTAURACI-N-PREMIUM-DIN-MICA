@@ -119,5 +119,5 @@ Vídeos: `tests/video/meter-desktop.mp4`, `meter-mobile.mp4` y `meter-marea-desk
 
 - Los valores de picante son de ejemplo: el restaurante los confirma o corrige en el Studio.
 - Los textos del medidor no tienen versión en inglés; los nombres de los platos sí.
-- La escala es lineal. Para Scoville real (de 0 a millones) haría falta una escala logarítmica: queda como mejora.
+- **Escala logarítmica (13/12/2026).** `scale.type` admite `linear` (por defecto: los datos existentes no cambian) y `log`. La curva es log10(1+v), así que el 0 cabe; con un mínimo negativo vuelve a lineal. La plantilla **«Picante (Scoville)»** va de 0 a 3.000.000 SHU, con tramos Sin picante / Suave (≤2.500) / Medio (≤30.000) / Picante (≤300.000) / Extremo. Las cifras de 10.000 en adelante llevan separador de miles. Mientras gira la aguja, la cifra va a dos cifras significativas y, al pararse, da el valor exacto. En una escala logarítmica, el dial marca sólo los límites de los tramos. El Studio tiene un selector «Escala» (lineal o logarítmica). Prueba: 127/127 en red y en local.
 - En una escala entera, la aguja de un valor que cierra tramo cae justo en el borde entre dos colores. Es correcto, porque el tramo incluye su límite.
