@@ -49,6 +49,8 @@
       pending:'Te faltan {rest} para {reward}.',
       reached:'Conseguido: {reward} va de nuestra parte.'
     },
+    /* los vinos de la Bodega (Class 36) por copa y por botella; sólo si la Bodega está publicada */
+    drinks:{enabled:true},
     commonExtras:[],
     dishExtras:{},
     unavailable:[],
@@ -131,6 +133,7 @@
         pending:text(goal.pending)||base.goal.pending,
         reached:text(goal.reached)||base.goal.reached
       },
+      drinks:{enabled:c.drinks?.enabled!==false},
       commonExtras:(Array.isArray(c.commonExtras)?c.commonExtras:[]).map(normExtra).filter(Boolean),
       dishExtras,
       unavailable:(Array.isArray(c.unavailable)?c.unavailable:[]).map(text).filter(Boolean),
@@ -196,15 +199,49 @@
     return n===null?list:[...list,{dishId,units:n}];
   }
 
+  /* ---------- bebidas de la Bodega (Class 36) ----------
+     Cada vino da hasta dos productos: la copa y la botella, con el precio que escribe el
+     restaurante en la Bodega. El id es `bodega:<vino>:copa|botella`. Sin Bodega publicada
+     no hay bebidas, y lo que hubiera en la bolsa sale al recalcular (regla de `sanitize`). */
+  const DRINK_PREFIX='bodega:';
+  const SERVINGS=['copa','botella'];
+  const drinkId=(wineId,serving)=>`${DRINK_PREFIX}${wineId}:${serving}`;
+  const isDrink=id=>String(id||'').startsWith(DRINK_PREFIX);
+  function drinks(cellar){
+    const c=cellar&&typeof cellar==='object'?cellar:{};
+    if(c.enabled!==true)return [];
+    const L=c.labels||{},names={copa:text(L.glass)||'Copa',botella:text(L.bottle)||'Botella'};
+    const out=[];
+    (Array.isArray(c.wines)?c.wines:[]).slice(0,24).forEach((w,i)=>{
+      if(!w||typeof w!=='object')return;
+      const id=text(w.id)||`vino-${i+1}`,name=text(w.name)||id;
+      const image=typeof w.image==='string'?w.image:(w.image?.src||'');
+      SERVINGS.forEach(s=>{
+        const price=text(s==='copa'?w.glass:w.bottle);
+        if(price)out.push({id:drinkId(id,s),name:`${name} · ${names[s]}`,price,image,drink:true,wineId:id,serving:s});
+      });
+    });
+    return out;
+  }
+
   /* ---------- carta ----------
      El catálogo es la carta del restaurante tal y como está: un plato apagado no se
-     puede pedir y un plato sin precio legible queda «a consultar». */
-  function catalog(dishes,cfg){
+     puede pedir y un plato sin precio legible queda «a consultar». Las bebidas de la
+     Bodega se suman si el pedido las admite; no llevan extras. */
+  function catalog(dishes,cfg,drinkList=[]){
     const c=cfg&&cfg.labels?cfg:normalize(cfg);
     const map=new Map();
+    if(c.drinks?.enabled!==false)(Array.isArray(drinkList)?drinkList:[]).forEach(d=>{
+      if(!d||!isDrink(d.id))return;
+      const price=parsePrice(d.price);
+      map.set(d.id,{id:d.id,name:text(d.name)||d.id,price,image:d.image||'',drink:true,
+        orderable:price!==null&&!c.unavailable.includes(d.id),
+        reason:price===null?'ask':c.unavailable.includes(d.id)?'unavailable':'',extras:[]});
+    });
     (Array.isArray(dishes)?dishes:[]).forEach(d=>{
       if(!d||!d.id||d.enabled===false)return;
       const price=parsePrice(d.price);
+      if(isDrink(d.id))return;
       map.set(d.id,{
         id:d.id,name:text(d.name)||d.id,price,
         image:typeof d.image==='string'?d.image:(d.image?.src||d.depthCarousel?.asset||''),
@@ -307,7 +344,8 @@
 
   const api=Object.freeze({rawDishExtras,withDishExtras,DEFAULTS,MODES,parsePrice,format,normalize,catalog,extrasFor,lineKey,add,setQty,remove,
     sanitize,unitPrice,totals,orderText,phoneDigits,validPhone,whatsappUrl,validLink,reference,fill,
-    dayKey,inBag,batchLeft,batchInfo,clampBag,addSold,withBatchUnits});
+    dayKey,inBag,batchLeft,batchInfo,clampBag,addSold,withBatchUnits,
+    DRINK_PREFIX,SERVINGS,drinkId,isDrink,drinks});
   if(typeof window!=='undefined')window.RestaurantOrderModel=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();

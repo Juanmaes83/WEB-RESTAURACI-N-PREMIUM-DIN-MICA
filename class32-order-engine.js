@@ -39,6 +39,8 @@
     const names=i18n?.[lang]?.dishes||{};
     return list.map(d=>d&&names[d.id]?.name?{...d,name:names[d.id].name}:d);
   };
+  /* los vinos de la Bodega (Class 36), si está publicada */
+  const cellar=()=>window.RestaurantStudioConfig?.get?.('modules.cellar')??window.RestaurantDefaults?.modules?.cellar;
   const brand=()=>window.RestaurantStudioConfig?.get?.('brand.name')??window.RestaurantDefaults?.brand?.name??'restaurant';
   const slug=s=>String(s||'restaurant').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'restaurant';
 
@@ -448,15 +450,18 @@
   /* ---------- configuración ---------- */
   function refresh(){
     c=M.normalize(raw());
-    if(!c.enabled){unmount();return}
+    if(!c.enabled){unmount();ready();return}
     mount();
     if(keyFor()!==storeKey)load();          // otro restaurante, otra bolsa
-    cat=M.catalog(dishes(),c);
+    cat=M.catalog(dishes(),c,M.drinks(cellar()));
     bag=M.clampBag(M.sanitize(bag,cat),c,soldToday());save();
     paint();
     if(detailOpen())renderBlock(detailDishId()||blockDish);
     else $$('[data-order-block]').forEach(n=>n.remove());
+    ready();
   }
+  /* otros motores (la Bodega) pintan su botón «Añadir» cuando el pedido está listo o cambia */
+  const ready=()=>window.dispatchEvent(new CustomEvent('restaurant:order-ready',{detail:{mounted}}));
   const schedule=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(refresh)};
   document.addEventListener('restaurant:config-applied',schedule);
   window.addEventListener('restaurant:locale-change',schedule);
@@ -464,7 +469,9 @@
 
   window.RestaurantOrder=Object.freeze({
     refresh,open,close,clear,dishes,
-    add:(id,opts={})=>add(id,{...opts,from:null}),
+    add:(id,opts={})=>add(id,{...opts,from:opts.from instanceof Element?opts.from:null}),
+    /* ¿se puede pedir ahora este plato o bebida? (para que otros motores enseñen o no su botón) */
+    orderable:id=>mounted&&cat.get(id)?.orderable===true,
     /* VARIANTE 5.10 · otros módulos (la caja de regalo) dejan su texto en la nota del pedido, sin repetirlo */
     addNote(text){
       const v=String(text??'').trim(),ta=nodes.drawer&&$('[data-order-note]',nodes.drawer);if(!v||!ta)return false;

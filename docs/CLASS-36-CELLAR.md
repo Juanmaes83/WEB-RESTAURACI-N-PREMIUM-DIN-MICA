@@ -161,3 +161,8 @@ Lo que prueba:
 ## Actualización 13/12/2026 · la cerveza de MAREA con foto
 
 La cerveza de MAREA salía dibujada: no había foto de botella de cerveza en la biblioteca. Con el «sí» del usuario se generó `assets/biblioteca/bodega/botella-cerveza.webp` (DEMO, Nano Banana 2 `nano_banana_flash`, mismo estilo de prompt que las otras siete botellas). Su procedencia está en `_procedencia/manifiesto-plan.json` y `trabajos.json`, y se regeneraron el catálogo y `bodega/PROVENANCE.md`. `class36-cellar-model.js` asigna ahora la foto al tipo `cerveza`. El recorte del fondo se hizo con un método local sin modelo, porque en esta máquina no hay rembg ni OpenCV: está descrito en `trabajos.json`. Prueba nueva en `tests/class36-cellar-e2e.mjs`: falla sin el cambio y pasa con él.
+
+## Pedido (13/12/2026)
+
+Con el Pedido (Class 32) publicado, la ficha del vino lleva «Añadir» junto al precio de la copa y al de la botella. El texto del botón se cambia en `labels.add` y su descripción accesible en `labels.addAria` (`{serving}`, `{name}`). Detalle en `docs/CLASS-32-ORDER.md`, «Bebidas de la Bodega».
+

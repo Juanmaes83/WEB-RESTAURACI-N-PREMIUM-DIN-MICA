@@ -108,6 +108,9 @@
 .bd-price{display:grid;gap:2px}
 .bd-price dt{font-size:10px;letter-spacing:.2em;opacity:.6}
 .bd-price dd{margin:0;font-family:var(--serif,var(--font-display,Georgia,serif));font-size:28px;line-height:1}
+/* Class 32 · Pedido: añadir la copa o la botella a la bolsa */
+.bd-add{justify-self:start;margin-top:6px;padding:5px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bd-text) 40%,transparent);background:transparent;color:inherit;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.bd-add:hover,.bd-add:focus-visible{background:var(--bd-accent,#c9a55c);border-color:var(--bd-accent,#c9a55c);color:#111}
 .bd-notes{margin:0;font-size:14px;line-height:1.45;opacity:.85}
 .bd-pairs{display:grid;gap:7px}
 .bd-pairs-label{font-size:10px;letter-spacing:.2em;opacity:.6}

@@ -130,3 +130,16 @@ Las capturas están en `tests/screenshots/class32-order/`.
 - El bloque vive en la ficha **compartida** (`#dish-detail`), que usan los motores del GROUP A. Pizza (diálogo propio de Class 21), Dish Stage y Product Rail tienen su propia ficha. En ellos se puede pedir por la API (`RestaurantOrder.add(id)`), pero todavía no muestran el bloque.
 - No hay pagos ni recepción de pedidos en servidor: eso llegará con la Platform Layer.
 - La bolsa es por navegador: no se comparte entre dispositivos.
+
+## Bebidas de la Bodega (13/12/2026)
+
+Los vinos de la Bodega (Class 36) se pueden pedir por copa y por botella.
+
+- **Cuándo.** Con el Pedido y la Bodega publicados. En el Studio del Pedido, «Vinos de la Bodega por copa y botella» viene encendido; apagado, las bebidas salen del catálogo y de la bolsa.
+- **Dónde.** En la ficha del vino que se saca de la estantería: un botón «Añadir» junto a cada precio. Sin Pedido publicado no aparece.
+- **Ids.** `bodega:<vino>:copa` y `bodega:<vino>:botella`. Un vino sin id se numera como en la Bodega (`vino-N`).
+- **Precio.** El que escribe el restaurante en la Bodega, leído con las mismas reglas que el de los platos: si no se entiende, la bebida queda «a consultar» y no se puede añadir. Las bebidas no llevan extras y se pueden marcar como no disponibles con su id.
+- **Bolsa.** La bolsa sigue guardando referencias, no precios: si la Bodega se apaga o el vino desaparece, la línea sale al recalcular.
+- **API.** `RestaurantOrder.orderable(id)` dice si algo se puede pedir ahora; `RestaurantOrder.add(id,{from})` acepta el botón de origen; el evento `restaurant:order-ready` avisa a otros motores cuando el Pedido cambia.
+- **Pruebas.** `tests/class32-order-e2e.mjs` (modelo: copa y botella, «a consultar», no disponibles, total con plato y botella, apagado) y `tests/class36-cellar-e2e.mjs` 6b (botones solo con Pedido, la bebida entra en la bolsa, la bolsa la muestra con su precio, apagar los vinos la saca). La contraprueba con el motor anterior de la Bodega falla.
+

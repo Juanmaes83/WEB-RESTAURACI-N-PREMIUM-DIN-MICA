@@ -40,6 +40,7 @@ const browser=await chromium.launch();
 const checks=[];
 const check=(n,ok,d='')=>{const row={name:n,ok:!!ok,detail:d||''};checks.push(row);console.log(`${row.ok?'PASS':'FAIL'} ${n}${d?` — ${d}`:''}`)};
 const KEY='modules.cellar';
+const M_ORDER=createRequire(import.meta.url)(path.join(ROOT,'class32-order-model.js'));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const near=(a,b,t=1.5)=>Math.abs(a-b)<=t;
 
@@ -417,6 +418,41 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   const off=await page.evaluate(()=>({n:document.querySelectorAll('#cellar').length,flag:document.documentElement.dataset.cellar}));
   check('apagar lo retira todo',off.n===0&&off.flag==='off',JSON.stringify(off));
   check('ráfaga/apagar · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
+/* --------------------------------------- 6b · Pedido (Class 32): la copa y la botella, a la bolsa */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage(),errors=await boot(page);
+  const E=await expected(page);
+  const w=E.wines.find(x=>x.glass&&x.bottle)||E.wines.find(x=>x.glass||x.bottle);
+  await toCellar(page);
+  await page.evaluate(id=>window.RestaurantCellar.pull(id),w.id);await settle(page);
+  const noOrder=await page.evaluate(()=>document.querySelectorAll('#cellar .bd-add').length);
+  check('pedido · sin Pedido publicado, la ficha del vino no tiene «Añadir»',noOrder===0,`${noOrder} botones`);
+  await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.order.enabled',true));
+  await page.waitForFunction(()=>document.documentElement.dataset.order==='ready'&&document.querySelectorAll('#cellar .bd-add').length>0,null,{timeout:20000}).catch(()=>{});
+  const want=[w.glass&&'copa',w.bottle&&'botella'].filter(Boolean);
+  const btns=await page.evaluate(()=>[...document.querySelectorAll('#cellar .bd-add')].map(b=>({id:b.dataset.bdOrder,aria:b.getAttribute('aria-label'),serving:b.closest('.bd-price')?.dataset.bdServing})));
+  check('pedido · con el Pedido publicado, un «Añadir» por cada precio del vino',
+    btns.map(b=>b.id).join()===want.map(s=>`bodega:${w.id}:${s}`).join()&&btns.every(b=>b.aria.includes(w.name)),JSON.stringify(btns));
+  const first=want[0],price=M_ORDER.parsePrice(first==='copa'?w.glass:w.bottle);
+  await page.locator(`#cellar .bd-add[data-bd-order="bodega:${w.id}:${first}"]`).click();
+  await page.waitForFunction(()=>window.RestaurantOrder.bag().length>0,null,{timeout:5000}).catch(()=>{});
+  const bag=await page.evaluate(()=>({bag:window.RestaurantOrder.bag(),count:document.documentElement.dataset.orderCount}));
+  check('pedido · al pulsar, la bebida entra en la bolsa con su precio',
+    bag.bag.length===1&&bag.bag[0].dishId===`bodega:${w.id}:${first}`&&bag.bag[0].qty===1&&bag.count==='1',JSON.stringify(bag));
+  await page.evaluate(()=>window.RestaurantOrder.open());
+  await page.waitForFunction(()=>document.querySelector('.ord-drawer.is-open'),null,{timeout:5000}).catch(()=>{});
+  const drawer=await page.evaluate(()=>document.querySelector('.ord-drawer')?.textContent||'');
+  check('pedido · la bolsa muestra el vino, la copa o botella y el total',drawer.includes(w.name)&&drawer.includes(new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(price)),drawer.replace(/\s+/g,' ').slice(0,160));
+  await page.evaluate(()=>window.RestaurantOrder.close());
+  await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.order.drinks.enabled',false));
+  await page.waitForFunction(()=>!document.querySelector('#cellar .bd-add')&&window.RestaurantOrder.bag().length===0,null,{timeout:5000}).catch(()=>{});
+  const off=await page.evaluate(()=>({btn:document.querySelectorAll('#cellar .bd-add').length,bag:window.RestaurantOrder.bag().length}));
+  check('pedido · sin vinos en el Pedido (Studio): se van los botones y la bebida sale de la bolsa',off.btn===0&&off.bag===0,JSON.stringify(off));
+  check('pedido · cero errores',errors.length===0,errors.slice(0,3).join(' | '));
   await ctx.close();
 }
 

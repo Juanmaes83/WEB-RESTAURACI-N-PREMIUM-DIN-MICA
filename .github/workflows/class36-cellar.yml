@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'class36-cellar-*.js'
+      - 'class32-order-*.js'
+      - 'styles-v32.css'
       - 'styles-v36.css'
       - 'class4-runtime-guard.js'
       - 'class4-config.js'
