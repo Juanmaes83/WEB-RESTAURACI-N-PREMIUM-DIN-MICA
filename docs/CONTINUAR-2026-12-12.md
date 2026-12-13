@@ -1,6 +1,23 @@
-# Continuar el trabajo (estado al 13/12/2026, noche)
+# Continuar el trabajo (estado al 13/12/2026, tarde)
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
+
+## Actualización 13/12/2026 (tarde): pendientes técnicos
+
+| PR | Qué | Estado |
+|---|---|---|
+| #151 | Fallo en producción: las ediciones del Studio se perdían desde la 2.ª recarga (`project-model.js`, desde `61f94e8`). | fusionada |
+| #152 | Vinos de la Bodega en el Pedido, por copa y botella (`bodega:<vino>:copa/botella`). | fusionada |
+| rama `feature/pedido-variantes` | Variantes de precio (media/entera) en el Pedido y en la Mesa giratoria. Con red: Pedido 66/66 y Mesa 50/50. | PR abierta. Falta confirmar el modo local y CI verde y CLEAN para fusionar |
+
+- **Supabase #60 y #62:** al día con `main` (incluida #151), conflictos de #62 resueltos, SQL probado en PGlite, CI verde y CLEAN. Siguen en borrador. Falta lo que decide el usuario: un proyecto Supabase dedicado (no usar `rubik-preview`), las variables de Vercel Preview `RESTAURANT_SANDBOX_URL` y `RESTAURANT_SANDBOX_PUBLISHABLE_KEY`, y una prueba entre dos equipos.
+- **CI intermitente de Studio Real Preview: cerrada.** Fallaba el 9 % (14 de 156 ejecuciones, 9–11/12), siempre al cambiar a Half Orbit. Desde el 11/12 a las 21:39 lleva 103 ejecuciones en verde, más 12 locales.
+- **Usuario:** aceptar las condiciones de MET Norway (https://api.met.no/doc/TermsOfService), porque ya es la fuente de serie en producción.
+- **Siguiente, por orden:**
+  1. fusionar `feature/pedido-variantes`;
+  2. llevar el bloque de pedido a las fichas de Pizza, Dish Stage y Product Rail;
+  3. poner el medidor de picante en escala logarítmica;
+  4. después, lo que dependa del restaurante (fotos y precios reales).
 
 ## Actualización 13/12/2026 (noche): los cuatro encargos del usuario
 

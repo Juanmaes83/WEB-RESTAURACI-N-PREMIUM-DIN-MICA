@@ -143,3 +143,16 @@ Los vinos de la Bodega (Class 36) se pueden pedir por copa y por botella.
 - **API.** `RestaurantOrder.orderable(id)` dice si algo se puede pedir ahora; `RestaurantOrder.add(id,{from})` acepta el botón de origen; el evento `restaurant:order-ready` avisa a otros motores cuando el Pedido cambia.
 - **Pruebas.** `tests/class32-order-e2e.mjs` (modelo: copa y botella, «a consultar», no disponibles, total con plato y botella, apagado) y `tests/class36-cellar-e2e.mjs` 6b (botones solo con Pedido, la bebida entra en la bolsa, la bolsa la muestra con su precio, apagar los vinos la saca). La contraprueba con el motor anterior de la Bodega falla.
 
+## Variantes de precio (13/12/2026)
+
+Un plato puede tener variantes con precio propio: media y entera, ración y media ración, 6 o 12 unidades…
+
+- **Configuración.** `modules.order.variants` es una LISTA `[{dishId, options:[{id,label,price}]}]`, como `dishExtras`: al importar otro restaurante se sustituye entera. Una opción sin etiqueta o sin precio legible se descarta, y un id repetido también.
+- **Precio.** Con variantes, el precio de la línea es el de la variante elegida; el de la carta deja de contar. Por eso un plato con variantes se puede pedir aunque su precio en la carta no se entienda («según tamaño»). Los extras se suman encima.
+- **Ficha.** Un grupo «Ración» (texto en `labels.variant`) con una opción por variante y su precio; la primera viene elegida y el total del botón sigue a la elegida.
+- **Bolsa.** Una línea por plato y variante (clave `plato@variante|extras`). La bolsa dice la variante y el texto del pedido la pone entre paréntesis: «2 × Pizza (Entera)». Sin variante, la clave es la de siempre, así que las bolsas guardadas antes siguen valiendo. Si la variante guardada ya no existe, la línea pasa a la primera; si el plato ya no tiene variantes, la línea vuelve al precio de la carta.
+- **Hornada (5.16).** Cuenta por plato, sume la variante que sea.
+- **Studio.** En la tarjeta de cada plato, «Variantes de precio»: «Añadir variante», etiqueta, precio y «Quitar». La lista vacía quita el plato de `variants`.
+- **Otros motores.** `RestaurantOrder.add(id,{variant})` y `RestaurantOrder.variants(id)`. La Mesa giratoria (Class 34) enseña las variantes en su ficha, encima de las raciones.
+- **Pruebas.** `tests/class32-order-e2e.mjs`: 4 comprobaciones del modelo y el recorrido 3b (Studio → ficha → bolsa → recarga, 7 comprobaciones). `tests/class34-turntable-e2e.mjs`: elegir «Entera» en la mesa y que llegue esa, con su precio.
+

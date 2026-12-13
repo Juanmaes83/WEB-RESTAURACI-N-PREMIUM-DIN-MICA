@@ -217,6 +217,24 @@ const itemPoint=(s,i)=>{const it=s.items[i];return {x:s.stage.left+it.x,y:s.stag
   const ps=(await st(page)).panel.status;
   check(`Pedido ${real?'(Class 32 real)':'(contrato público de Class 32)'} · raciones + «Añadir al pedido» añade ESE plato con ESAS raciones`,
     qtyOk&&added===s.panel.qty[1]&&ps.includes(s.panel.name),`${s.dishId} × ${added} · «${ps}»`);
+  /* variantes de precio del Pedido (media / entera): la ficha de la mesa deja elegir cuál */
+  if(real){
+    const vid=s.dishId;
+    await page.evaluate(id=>window.RestaurantStudioConfig.set('modules.order.variants',[{dishId:id,options:[{id:'media',label:'Media',price:8},{id:'entera',label:'Entera',price:15}]}]),vid);
+    await page.waitForFunction(id=>window.RestaurantOrder.variants(id).length===2,vid,{timeout:5000}).catch(()=>{});
+    await page.locator('#turntable [data-tt-back]').click();await sleep(250);
+    await page.evaluate(()=>window.RestaurantTurntable.open());await sleep(400);
+    const sv=await st(page);
+    await page.locator('#turntable [data-tt-variant="entera"]').click().catch(()=>{});
+    await page.evaluate(()=>window.RestaurantOrder.clear());
+    await page.locator('#turntable [data-tt-add]').click().catch(()=>{});
+    await sleep(300);
+    const lv=await page.evaluate(id=>window.RestaurantOrder.state().lines.find(l=>l.dishId===id),vid);
+    const ps2=(await st(page)).panel.status;
+    check('Pedido · variantes: la ficha de la mesa deja elegir media o entera y «Añadir» lleva ESA, con su precio',
+      sv.panel.variants?.join()==='media,entera'&&sv.panel.varSel==='media'&&lv?.variant==='entera'&&lv?.unit===15&&ps2.includes('(Entera)'),
+      `${JSON.stringify(sv.panel.variants)} · ${JSON.stringify(lv)} · «${ps2}»`);
+  }
   await page.screenshot({path:path.join(OUT,'d-03-ficha-con-pedido.png')});
   check('escritorio · sin errores de JS',errors.length===0,errors.join(' | '));
   await ctx.close();
