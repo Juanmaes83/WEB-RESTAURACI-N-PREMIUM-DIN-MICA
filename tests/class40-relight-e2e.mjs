@@ -322,7 +322,7 @@ for(const brand of (process.env.ONLY==='studio'?[]:['LÚMINA','MAREA']))for(cons
   /* diagnóstico: «Ver la ficha» falló alguna vez en la CI sin poder reproducirse en local; si vuelve a
      fallar, la salida dice qué adaptador había, si el plato existía y quién estaba al frente de la órbita */
   await page.evaluate(d=>{window.__vf=[];const t0=performance.now();const log=x=>window.__vf.push(Math.round(performance.now()-t0)+':'+x);
-    window.addEventListener('restaurant:class6-open-dish',e=>{const el=document.querySelector(`#orbit-stage .orbit-dish[data-id="${e.detail.id}"]`);log('pide '+e.detail.id+' existe='+!!el+' frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id))},true);
+    window.addEventListener('restaurant:class6-open-dish',e=>{const el=document.querySelector(`#orbit-stage .orbit-dish[data-id="${e.detail.id}"]`);log('pide '+e.detail.id+' existe='+!!el+' frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id)+' órbita=['+[...document.querySelectorAll('.orbit-dish')].map(x=>(x.closest('#orbit-stage')?'':'fuera:')+x.dataset.id).join(',')+']'+' stage='+!!document.getElementById('orbit-stage')+' motor='+(document.documentElement.dataset.orbitalMotion||'-')+' activos='+(window.RestaurantStudioConfig?.get?.('dishes')||[]).filter(d=>d.enabled!==false).map(d=>d.id).join(','))},true);
     log('adaptador='+window.RestaurantProductDetail?.activeAdapter?.()+' plato='+d+' botón oculto='+document.querySelector('#relight .lr-open')?.hidden);
     /* y qué contesta la ficha compartida al pulsar, con las marcas de arranque de Class 06 */
     const R=document.documentElement,PD=window.RestaurantProductDetail,orig=PD.open;
