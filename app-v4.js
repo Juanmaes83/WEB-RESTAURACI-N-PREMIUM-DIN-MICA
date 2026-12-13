@@ -1,6 +1,11 @@
 /* LÚMINA · CLASS 04 · durable Restaurant Studio */
 (() => {
   'use strict';
+  /* el hero no se pinta mientras sus cuatro textos estén vacíos (ver styles-mobile-first.css, Fase G · C2):
+     quien escriba esos textos —este archivo, el idioma, Class 06, un preset— actualiza la marca */
+  (()=>{const g=document.querySelector('.hero-grid');if(!g)return;const ids=['hero-kicker','hero-line1','hero-line2','hero-body'];
+    const sync=()=>{const empty=ids.every(i=>!document.getElementById(i)?.textContent.trim());if(empty)g.dataset.heroEmpty='1';else delete g.dataset.heroEmpty};
+    new MutationObserver(sync).observe(g,{childList:true,characterData:true,subtree:true});sync()})();
   if(!window.RestaurantDefaults||!window.RestaurantStore){console.error('Class 04 dependencies missing');return;}
   if(window.gsap&&window.ScrollTrigger&&window.Observer&&window.Flip) gsap.registerPlugin(ScrollTrigger,Observer,Flip);
 

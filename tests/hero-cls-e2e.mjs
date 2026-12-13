@@ -24,7 +24,14 @@ for(const [eng,w,h] of [[chromium,390,844],[chromium,1440,900],[webkit,390,844]]
     await page.waitForTimeout(1000);
     vals.push(await page.evaluate(()=>window.__cls));
     if(k===0){
-      const hero=await page.evaluate(()=>{const g=document.querySelector('.hero-grid');return{vis:getComputedStyle(g).visibility,line1:document.getElementById('hero-line1').textContent.trim()}});
+      /* con diagnóstico: qué cuatro textos ve vacíos el navegador y qué estilo lleva el bloque (falló en CI con el título puesto) */
+      const hero=await page.evaluate(()=>{const g=document.querySelector('.hero-grid'),ids=['hero-kicker','hero-line1','hero-line2','hero-body'];
+        return{vis:getComputedStyle(g).visibility,line1:document.getElementById('hero-line1').textContent.trim(),
+          empty:ids.map(i=>i+':'+(document.getElementById(i)?.matches(':empty')??'x')).join(' '),hasRule:g.matches(':has(#hero-kicker:empty):has(#hero-line1:empty):has(#hero-line2:empty):has(#hero-body:empty)'),
+          inline:g.getAttribute('style')||'',parentVis:getComputedStyle(g.parentElement).visibility,
+          transition:getComputedStyle(g).transition,anims:g.getAnimations().map(a=>(a.animationName||a.transitionProperty||'?')+'@'+Math.round(a.currentTime||0)),
+          rules:[...document.styleSheets].flatMap(sh=>{try{return [...sh.cssRules].flatMap(function walk(r){return r.cssRules?[...r.cssRules].flatMap(walk):[r]})}catch{return []}})
+            .filter(r=>r.style?.visibility&&(()=>{try{return g.matches(r.selectorText)}catch{return false}})()).map(r=>r.selectorText.slice(0,120)+' → '+r.style.visibility)}});
       ok(hero.vis==='visible'&&hero.line1.length>0,'el hero se ve con su texto',hero);
       /* sólo el título vacío: el resto del hero sigue visible */
       const partial=await page.evaluate(()=>{const l=document.getElementById('hero-line1'),keep=l.textContent;l.textContent='';const v=getComputedStyle(document.querySelector('.hero-grid')).visibility;l.textContent=keep;return v});

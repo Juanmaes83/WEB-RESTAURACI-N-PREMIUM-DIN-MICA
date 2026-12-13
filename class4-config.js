@@ -16,7 +16,11 @@ window.RestaurantDefaults={
     text:{hero:'cinematic',philosophy:'line',origin:'soft',atmosphere:'editorial',chef:'mask',visit:'rise'},
     media:{hero:'cinematic',origin:'depth',atmosphere:'depth',chef:'depth'},
     /* Class 45 · Ruta dorada en Origen (variante 5.13): 'on' | 'off'. Opcional; se elige en Studio › Motion. */
-    originRoute:'off'
+    originRoute:'off',
+    /* Class 49 · Titular relleno (variante 5.6): 'off' | 'photo'. Foto dentro de las letras del hero y gotas que
+       caen del borde inferior. `heroFillImage` vacío = la foto del primer plato activo. Studio › Motion › Hero. */
+    heroFill:'off',
+    heroFillImage:''
   },
   media:{
     hero:{type:'image',url:'https://d8j0ntlcm91z4.cloudfront.net/user_32Z72jiRnAYwuEpbVNGYFa3wWSz/hf_20260824_104220_2a0413f3-7a7a-45a4-9fc3-1d63d737b488.png',fit:'cover',position:'50% 50%'},

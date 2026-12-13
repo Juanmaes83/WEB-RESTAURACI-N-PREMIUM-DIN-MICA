@@ -79,7 +79,7 @@
      persisted project mode, otherwise deferred boot can briefly activate the
      capability and then restore the saved default (usually elegant). */
   const reviewMode=review==='half-orbit'||review==='anatomy'?'half-orbit':review==='chromatic-wipe'?'chromatic-ingredient-wipe':'';
-  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,xrayPromise=null,xrayStudioPromise=null,turntablePromise=null,turntableStudioPromise=null,composerPromise=null,composerStudioPromise=null,cellarPromise=null,cellarStudioPromise=null,loupePromise=null,loupeStudioPromise=null,orderPromise=null,orderStudioPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,surfacePromise=null,surfaceStudioPromise=null,processPromise=null,processStudioPromise=null,conveyorPromise=null,conveyorStudioPromise=null,menuWallPromise=null,menuWallStudioPromise=null,immersiveVisitPromise=null,immersiveVisitStudioPromise=null,meterPromise=null,meterStudioPromise=null,relightPromise=null,relightStudioPromise=null,reservationsPromise=null,reservationsStudioPromise=null,ovenToBoxPromise=null,ovenToBoxStudioPromise=null,uncoverPromise=null,uncoverStudioPromise=null,homeDepthPromise=null,originRoutePromise=null,menuStackPromise=null,menuStackStudioPromise=null,modulesPromise=null,seoStudioPromise=null,splitComparePromise=null,splitCompareStudioPromise=null;
+  let studioPromise=null,sharedMediaPromise=null,memoriesPromise=null,anatomyPromise=null,xrayPromise=null,xrayStudioPromise=null,turntablePromise=null,turntableStudioPromise=null,composerPromise=null,composerStudioPromise=null,cellarPromise=null,cellarStudioPromise=null,loupePromise=null,loupeStudioPromise=null,orderPromise=null,orderStudioPromise=null,platingPromise=null,platingStudioPromise=null,catalogPromise=null,catalogStudioPromise=null,surfacePromise=null,surfaceStudioPromise=null,processPromise=null,processStudioPromise=null,conveyorPromise=null,conveyorStudioPromise=null,menuWallPromise=null,menuWallStudioPromise=null,immersiveVisitPromise=null,immersiveVisitStudioPromise=null,meterPromise=null,meterStudioPromise=null,relightPromise=null,relightStudioPromise=null,reservationsPromise=null,reservationsStudioPromise=null,ovenToBoxPromise=null,ovenToBoxStudioPromise=null,uncoverPromise=null,uncoverStudioPromise=null,homeDepthPromise=null,originRoutePromise=null,heroFillPromise=null,menuStackPromise=null,menuStackStudioPromise=null,modulesPromise=null,seoStudioPromise=null,splitComparePromise=null,splitCompareStudioPromise=null;
 
   const loadSharedMedia=()=>sharedMediaPromise??=(async()=>{
     await script('restaurant-media.js','sharedMediaRuntime');
@@ -192,6 +192,7 @@
     if(cfg('modules.immersiveVisit.enabled')===true)loadImmersiveVisit();
     if(wantsHomeDepth())loadHomeDepth();
     if(cfg('motion.originRoute')==='on')loadOriginRoute();
+    if(cfg('motion.heroFill')==='photo')loadHeroFill();
     if(cfg('modules.menuStack.enabled')===true)loadMenuStack();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
@@ -230,6 +231,11 @@
     await script('class44-home-depth.js','homeDepthRuntime');
   })().catch(e=>{homeDepthPromise=null;root.dataset.homeDepth='error';console.error('[progressive] home depth',e)});
   addEventListener('restaurant:motion-change',()=>{if(wantsHomeDepth())loadHomeDepth()});
+  /* Class 49 · Titular relleno (variante 5.6): sólo con `motion.heroFill = 'photo'`. */
+  const loadHeroFill=()=>heroFillPromise??=(async()=>{
+    style('styles-v49.css','hero-fill-styles');
+    await script('class49-hero-fill.js','heroFillRuntime');
+  })().catch(e=>{heroFillPromise=null;root.dataset.heroFillRuntime='error';console.error('[progressive] hero fill',e)});
   /* Class 45 · Ruta dorada en Origen (variante 5.13): sólo con `motion.originRoute = 'on'`. */
   const loadOriginRoute=()=>originRoutePromise??=(async()=>{
     style('styles-v45.css','origin-route-styles');

@@ -191,6 +191,8 @@
     });
     window.addEventListener('restaurant:locale-request',e=>setLocale(e.detail?.lang||'es',true));
     window.addEventListener('restaurant:class6-open-dish',e=>openDish(e.detail?.id,e.detail?.lang));
+    /* desde aquí ya se oye la petición de ficha (Class 21 espera a esta marca para no perder ninguna) */
+    document.documentElement.dataset.class6Open='ready';
     window.addEventListener('restaurant:motion-change',()=>scheduleApply(50));
   }
 

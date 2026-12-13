@@ -34,6 +34,8 @@
   const $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const NS='productDetail';
   const root=document.documentElement;
+  let pendingClass6=null,class6Wait=null;   // una petición de ficha anterior al arranque de Class 06
+  const class6Listening=()=>root.dataset.class6Open==='ready'||root.dataset.class6==='product-final';
 
   const cfg=()=>window.RestaurantStudioConfig?.get?.(NS)
     ||window.RestaurantDefaults?.[NS]||{};
@@ -126,8 +128,22 @@
     open(product){
       const id=product?.id;
       if(!id)return false;
-      /* Class 06 decide: si ya es el héroe abre, y si no navega primero */
-      window.dispatchEvent(new CustomEvent('restaurant:class6-open-dish',{detail:{id}}));
+      /* Class 06 decide: si ya es el héroe abre, y si no navega primero.
+         Class 06 se carga tarde (tras DOMContentLoaded + 140 ms y su descarga) y escucha este aviso sólo
+         desde que lo marca con `data-class6-open="ready"` (antes de `data-class6="product-final"`). Un aviso anterior se perdía sin error y la ficha
+         no se abría nunca (visto en CI, justo tras recargar): se guarda la última petición y se envía al arrancar. */
+      const send=()=>window.dispatchEvent(new CustomEvent('restaurant:class6-open-dish',{detail:{id}}));
+      if(class6Listening()){send();return true}
+      pendingClass6=id;
+      if(!class6Wait){
+        class6Wait=new MutationObserver(()=>{
+          if(!class6Listening())return;
+          class6Wait.disconnect();class6Wait=null;
+          const next=pendingClass6;pendingClass6=null;
+          if(next)window.dispatchEvent(new CustomEvent('restaurant:class6-open-dish',{detail:{id:next}}));
+        });
+        class6Wait.observe(root,{attributes:true,attributeFilter:['data-class6-open','data-class6']});
+      }
       return true;
     },
     close(){$('#detail-close')?.click();return true},

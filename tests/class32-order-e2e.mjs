@@ -81,7 +81,14 @@ const bagFor=(page,file)=>page.waitForFunction(k=>window.RestaurantOrder?.storag
 async function openDetail(page,id=null){
   await page.waitForFunction(()=>window.RestaurantProductDetail?.open,null,{timeout:20000});
   await page.evaluate(id=>window.RestaurantProductDetail.open(id||undefined),id);
-  await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&(!id||document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id),id,{timeout:15000});
+  const ok=await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&(!id||document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id),id,{timeout:15000}).then(()=>true).catch(()=>false);
+  if(!ok){
+    /* si no llega, que diga en qué estado estaba (antes sólo daba «Timeout 15000ms») */
+    const why=await page.evaluate(()=>({detail:document.documentElement.dataset.dishDetail,class6:document.documentElement.dataset.class6||null,
+      visual:document.querySelector('#detail-visual .orbit-dish')?.dataset.id||null,adapter:window.RestaurantProductDetail?.activeAdapter?.(),
+      active:window.RestaurantProductDetail?.activeProduct?.()?.id||null,dishes:document.querySelectorAll('#orbit-stage .orbit-dish').length}));
+    throw new Error(`la ficha${id?' de '+id:''} no llegó: ${JSON.stringify(why)}`);
+  }
   return page.evaluate(()=>document.querySelector('#detail-visual .orbit-dish').dataset.id);
 }
 async function closeDetail(page){

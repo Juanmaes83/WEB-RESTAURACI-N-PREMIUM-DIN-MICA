@@ -167,7 +167,20 @@ async function press(page,how,sel){
   const b=page.locator(sel);
   if(how==='keyboard'){await b.focus();await page.keyboard.press('Enter');return}
   await b.scrollIntoViewIfNeeded();
-  if(how==='touch')await b.tap();else await b.click();
+  if(how!=='touch'){await b.click();return}
+  /* en la CI, en móvil, el toque llegó a veces sin que el botón recibiera el clic (la página aún se
+     movía tras el desplazamiento): se toca cuando el botón lleva quieto unos fotogramas, se comprueba que
+     el clic llegó y, si no, se apunta qué había bajo el dedo y se toca otra vez */
+  const still=()=>page.waitForFunction(s=>new Promise(res=>{const el=document.querySelector(s);let last='',n=0;
+    const f=()=>{const r=el.getBoundingClientRect(),k=Math.round(r.left)+','+Math.round(r.top);n=k===last?n+1:0;last=k;n>=4?res(true):requestAnimationFrame(f)};f()}),sel,{timeout:5000}).catch(()=>{});
+  for(let i=0;i<2;i++){
+    await still();
+    await page.evaluate(s=>{window.__tapHit=false;document.querySelector(s)?.addEventListener('click',()=>{window.__tapHit=true},{once:true,capture:true})},sel);
+    await b.tap();
+    if(await page.waitForFunction(()=>window.__tapHit,null,{timeout:1200}).then(()=>true).catch(()=>false))return;
+    console.log('DIAG toque sin clic',sel,JSON.stringify(await page.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+      return {rect:[r.left,r.top,r.width,r.height].map(Math.round),under:e?(e.tagName+'.'+[...e.classList].join('.')):null,scrollY:Math.round(scrollY)}},sel)));
+  }
 }
 /* ficha corta y tira = plato activo */
 async function agree(page,E,id){
@@ -309,8 +322,13 @@ for(const brand of (process.env.ONLY==='studio'?[]:['LÚMINA','MAREA']))for(cons
   /* diagnóstico: «Ver la ficha» falló alguna vez en la CI sin poder reproducirse en local; si vuelve a
      fallar, la salida dice qué adaptador había, si el plato existía y quién estaba al frente de la órbita */
   await page.evaluate(d=>{window.__vf=[];const t0=performance.now();const log=x=>window.__vf.push(Math.round(performance.now()-t0)+':'+x);
-    window.addEventListener('restaurant:class6-open-dish',e=>{const el=document.querySelector(`#orbit-stage .orbit-dish[data-id="${e.detail.id}"]`);log('pide '+e.detail.id+' existe='+!!el+' frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id))},true);
+    window.addEventListener('restaurant:class6-open-dish',e=>{const el=document.querySelector(`#orbit-stage .orbit-dish[data-id="${e.detail.id}"]`);log('pide '+e.detail.id+' existe='+!!el+' frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id)+' órbita=['+[...document.querySelectorAll('.orbit-dish')].map(x=>(x.closest('#orbit-stage')?'':'fuera:')+x.dataset.id).join(',')+']'+' stage='+!!document.getElementById('orbit-stage')+' motor='+(document.documentElement.dataset.orbitalMotion||'-')+' activos='+(window.RestaurantStudioConfig?.get?.('dishes')||[]).filter(d=>d.enabled!==false).map(d=>d.id).join(','))},true);
     log('adaptador='+window.RestaurantProductDetail?.activeAdapter?.()+' plato='+d+' botón oculto='+document.querySelector('#relight .lr-open')?.hidden);
+    /* y qué contesta la ficha compartida al pulsar, con las marcas de arranque de Class 06 */
+    const R=document.documentElement,PD=window.RestaurantProductDetail,orig=PD.open;
+    log('class6='+(R.dataset.class6||'-')+' class6Open='+(R.dataset.class6Open||'-')+' describe='+!!PD.describe?.(d));
+    PD.open=function(...a){const r=orig.apply(this,a);log('open('+a[0]+')='+r+' class6Open='+(R.dataset.class6Open||'-'));PD.open=orig;return r};
+    document.querySelector('#relight .lr-open')?.addEventListener('click',()=>log('clic en el botón'),{once:true,capture:true});
     let n=0;const iv=setInterval(()=>{log('frente='+(document.querySelector('#orbit-stage .orbit-dish[data-orbit-hero="1"]')?.dataset.id)+' ficha='+document.documentElement.dataset.dishDetail);if(++n>20)clearInterval(iv)},200)},dish);
   await press(page,P.how,'#relight .lr-open');
   await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id,dish,{timeout:15000}).catch(()=>{});
