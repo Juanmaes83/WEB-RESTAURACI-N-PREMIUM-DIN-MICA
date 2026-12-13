@@ -90,7 +90,8 @@ console.log('1 · Escritorio');
   ok(L.lines.every(l=>/linear-gradient/.test(l.img)),'con una veladura clara encima (la letra es fina y va sobre la foto del hero)');
   ok(L.text===before.text&&L.label===before.label,'el titular sigue siendo el mismo texto (h1 real, legible por lectores de pantalla)',{before:before.text,after:L.text});
   ok(L.svg&&L.hidden==='true','las gotas son un SVG decorativo (aria-hidden)');
-  ok(L.drops.length>=4&&L.drops.length<=11,`cuelgan entre 4 y 11 gotas (${L.drops.length})`);
+  /* cuántas depende de los pies de la letra (con fuentes vacías, en el modo con recursos locales, salen menos) */
+  ok(L.drops.length>=3&&L.drops.length<=11,`cuelgan entre 3 y 11 gotas (${L.drops.length})`);
   ok(L.drops.every(d=>/url\(#hf-photo\)/.test(d.fill)),'las gotas llevan la misma foto');
   ok(fellOk,'las gotas caen');
   /* caen sólo cuando la primera línea ya está revelada (la entrada la recorta de abajo arriba) */
@@ -141,6 +142,12 @@ console.log('2 · Recarga');
   const {context,page,errors}=await open();
   await page.evaluate(()=>window.RestaurantStudioConfig.set('motion.heroFill','photo'));
   await ready(page);
+  /* el proyecto se guarda de forma asíncrona: se recarga cuando lo guardado ya lleva la elección */
+  /* (no vale waitForFunction con una función async: una promesa siempre cuenta como «verdadero») */
+  await page.waitForFunction(()=>document.getElementById('studio-status')?.dataset.state==='saved',null,{timeout:10000}).catch(()=>{});
+  let saved=false;
+  for(let i=0;i<40&&!saved;i++){saved=await page.evaluate(async()=>(await window.RestaurantStore?.loadProject?.())?.config?.motion?.heroFill==='photo');if(!saved)await page.waitForTimeout(250)}
+  ok(saved,'la elección queda guardada en el proyecto');
   await page.reload({waitUntil:'domcontentloaded'});
   ok(await ready(page),'la elección se guarda con el proyecto y sobrevive a la recarga');
   ok(errors.length===0,'sin errores en consola',errors);
