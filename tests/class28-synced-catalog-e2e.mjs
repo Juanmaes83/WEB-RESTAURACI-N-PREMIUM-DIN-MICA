@@ -263,7 +263,7 @@ await journey('móvil',{width:390,height:844},{isMobile:true});
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await ctx.newPage(),errors=await boot(page,{enable:false});
-  page.on('dialog',d=>d.accept());
+  page.on('dialog',d=>d.accept().catch(()=>{}));   // un aviso que llega con el contexto ya cerrado no tumba la prueba
   const NEW_TITLE='La carta, desde el Studio.';
 
   await page.locator('.studio-open').first().click();

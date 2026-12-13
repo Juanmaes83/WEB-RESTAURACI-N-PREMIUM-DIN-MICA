@@ -79,7 +79,7 @@ async function boot(page,{enable=true,marea=false}={}){
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource/.test(m.text()))errors.push(m.text())});
-  page.on('dialog',d=>d.accept());
+  page.on('dialog',d=>d.accept().catch(()=>{}));   // un aviso que llega con el contexto ya cerrado no tumba la prueba
   await page.goto(`${BASE}/`,{waitUntil:'load',timeout:45000});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   if(marea){
