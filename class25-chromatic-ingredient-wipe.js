@@ -152,7 +152,7 @@
         word:(L.word||dc.word||of.word||L.name||d.name||'').toString().toUpperCase(),
         meta:L.meta||d.meta||'',description:L.short||d.short||'',ingredients:L.ingredients||d.ingredients||'',price:d.price||'',
         image:dc.asset||liveDishImage(d)||d.image||'',accent:dc.accent||of.accent||window.RestaurantStudioConfig?.get?.('brand.accent')||'#ff6a3c',
-        bg:dc.backgroundColor||'#0b0b09',decor,transitionMediaRef:d.transitionMediaRef||'',kind:'dish',raw:d};
+        bg:dc.backgroundColor||'#0b0b09',decor,transitionMediaRef:d.transitionMediaRef||'',toppings:d.toppings||'',kind:'dish',raw:d};
     });
   }
   function pizzaItems(){
@@ -164,11 +164,11 @@
         word:(p.name||s.name||'').toString().toUpperCase(),
         meta:p.descriptor||p.mood||'',description:p.headlineTail||'',ingredients:p.ingredients||'',
         price:p.price??'',image:s.runtimeAsset||'',accent:p.accent||c.brand?.accent||'#f0c96a',
-        bg:bg.a||'#140d06',decor:[],transitionMediaRef:p.transitionMediaRef||'',kind:'pizza',raw:p};
+        bg:bg.a||'#140d06',decor:[],transitionMediaRef:p.transitionMediaRef||'',toppings:p.toppings||'',kind:'pizza',raw:p};
     });
   }
   function signature(list,src){
-    return `${src}|${intensityKey()}|${list.map(x=>[x.id,x.name,x.word,x.meta,x.description,x.price,x.image,x.accent,x.bg,x.transitionMediaRef,(x.decor||[]).join(',')].join('~')).join('|')}`;
+    return `${src}|${intensityKey()}|${list.map(x=>[x.id,x.name,x.word,x.meta,x.description,x.price,x.image,x.accent,x.bg,x.transitionMediaRef,(x.decor||[]).join(','),JSON.stringify(x.toppings||'')].join('~')).join('|')}`;
   }
   async function resolveMedia(ref,fallback){
     if(!ref)return fallback||'';
@@ -186,10 +186,14 @@
     const next=src==='pizzas'?pizzaItems():dishItems();
     const sig=signature(next,src);
     if(!reset&&sig===lastSignature)return false;
+    /* 13/12/2026 · un cambio en el Studio (ingrediente, topping, textos) recarga la lista: se conserva el producto
+       activo por su id. Antes volvía siempre al primero, y lo que se editaba dejaba de estar a la vista. */
+    const keepId=reset?null:items[indexAtRest()]?.id;
     lastSignature=sig;lastSource=src;items=next;
     if(reset||!items.length)progress=0;
     active=-1;
-    await renderImmediate(indexAtRest());syncStudio();
+    const kept=keepId?items.findIndex(x=>x.id===keepId):-1;
+    await renderImmediate(kept>=0?kept:indexAtRest());syncStudio();
     return true;
   }
   /* `progress` is the TRANSITION scalar (0→1 per wipe), never a position. The committed
@@ -197,6 +201,22 @@
   const indexAtRest=()=>active>=0?normalize(active,items.length):normalize(Math.round(progress),items.length);
 
   /* ---------- stage ---------- */
+  /* 5.15 · toppings al cursor: archivo aparte que sólo se descarga si `motion.chromaticToppings` está encendido */
+  const TOPPING_KINDS=[['auto','Automático (según ingredientes)'],['sprinkles','Fideos de colores'],['sesame','Sésamo'],['nuts','Nueces y frutos secos'],
+    ['herbs','Hierbas'],['flakes','Sal en escamas'],['pepper','Pimienta y chile'],['cocoa','Cacao']];
+  const toppingsOn=()=>window.RestaurantStudioConfig?.get?.('motion.chromaticToppings')===true;
+  /* ruta del topping del producto en el Project State, buscando por id (la lista de la carta omite los platos apagados) */
+  const toppingsPath=item=>{
+    if(!item)return '';const C=window.RestaurantStudioConfig;
+    const list=item.kind==='pizza'?C?.get?.('pizzaSliceOrbit.products'):C?.get?.('dishes');
+    const i=Array.isArray(list)?list.findIndex(x=>x&&x.id===item.id):-1;
+    return i<0?'':item.kind==='pizza'?`pizzaSliceOrbit.products.${i}.toppings`:`dishes.${i}.toppings`;
+  };
+  function ensureToppings(){
+    if(!toppingsOn()||!isWipe()||$('script[data-chromatic-toppings]'))return;
+    const sc=document.createElement('script');sc.src='class25-chromatic-toppings.js';sc.defer=true;sc.dataset.chromaticToppings='1';
+    document.head.appendChild(sc);
+  }
   function ensureStyles(){
     if($('link[data-chromatic-wipe-styles]'))return;
     const l=document.createElement('link');l.rel='stylesheet';l.href='styles-v25.css';
@@ -626,6 +646,9 @@
         <select class="cw-intensity-select"><option value="suave">Suave</option><option value="cinematica">Cinemática</option><option value="intensa">Intensa</option></select></label>
       <label>Transición
         <select class="cw-style-select"><option value="ingredient">Ingrediente gigante</option><option value="letters">Nombre letra a letra y color interpolado</option><option value="brush">Pincelada</option><option value="pour">Verter, cuajar y romper</option><option value="steam">Vapor</option></select></label>
+      <label class="cw-toppings-row"><input type="checkbox" class="cw-toppings-toggle"> Toppings al cursor (con ratón caen al pasar; en el móvil, al tocar)</label>
+      <label>Topping del producto activo
+        <select class="cw-toppings-kind">${TOPPING_KINDS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>
       <label>Duración (ms)
         <input class="cw-duration" type="range" min="600" max="1300" step="50"></label>
       <div class="cw-studio-actions">
@@ -639,6 +662,11 @@
     int.addEventListener('change',()=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeIntensity',int.value));
     dur.addEventListener('change',()=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeDuration',+dur.value));
     $('.cw-style-select',studioCard).addEventListener('change',e=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeStyle',e.target.value));
+    $('.cw-toppings-toggle',studioCard).addEventListener('change',e=>window.RestaurantStudioConfig?.set?.('motion.chromaticToppings',e.target.checked));
+    $('.cw-toppings-kind',studioCard).addEventListener('change',e=>{
+      const path=toppingsPath(items[active<0?indexAtRest():active]);if(!path)return;
+      window.RestaurantStudioConfig?.set?.(path,e.target.value==='auto'?'':e.target.value);
+    });
     $('.cw-media-pick',studioCard).addEventListener('click',pickIngredient);
     $('.cw-studio-activate',studioCard).addEventListener('click',()=>activateFromStudio(false));
     $('.cw-studio-preview',studioCard).addEventListener('click',()=>activateFromStudio(true));
@@ -660,8 +688,12 @@
     const int=$('.cw-intensity-select',studioCard);if(int&&document.activeElement!==int)int.value=intensityKey();
     const dur=$('.cw-duration',studioCard);if(dur&&document.activeElement!==dur)dur.value=String(durationMs());
     const sty=$('.cw-style-select',studioCard);if(sty&&document.activeElement!==sty)sty.value=wipeStyle();
+    const tg=$('.cw-toppings-toggle',studioCard);if(tg&&document.activeElement!==tg)tg.checked=toppingsOn();
+    /* se lee del Project State (no de `items`, que se recarga después): si no, tras elegir uno el selector mostraría el anterior */
+    const tk=$('.cw-toppings-kind',studioCard);if(tk&&document.activeElement!==tk){const path=toppingsPath(items[indexAtRest()]),t=path?window.RestaurantStudioConfig?.get?.(path):'',k=typeof t==='string'?t:t?.kind;
+      tk.value=TOPPING_KINDS.some(([v])=>v===k)?k:'auto'}
     const st=$('.cw-studio-state',studioCard);if(st)st.textContent=
-      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · ${({ingredient:'barrido de ingrediente',letters:'letra a letra',brush:'pincelada',pour:'verter, cuajar y romper',steam:'vapor'})[wipeStyle()]}`;
+      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · ${({ingredient:'barrido de ingrediente',letters:'letra a letra',brush:'pincelada',pour:'verter, cuajar y romper',steam:'vapor'})[wipeStyle()]}${toppingsOn()?' · toppings al cursor':''}`;
     const b=$('.cw-studio-activate',studioCard);if(b)b.textContent=isWipe()?'En uso':'Activar';
   }
   function activateFromStudio(preview){
@@ -678,7 +710,7 @@
       shell.style.touchAction='pan-y';stage.hidden=false;bind();
       await loadItems({reset:lastSource!==source()});
       root.dataset.chromaticWipe='ready';root.dataset.orbitalChoreography='chromatic-ingredient-wipe';
-      syncStudio();
+      ensureToppings();syncStudio();
     }else{
       tween?.kill?.();tween=null;transitioning=false;dir=0;pending=null;dragging=false;pointerId=null;
       delete root.dataset.chromaticWipeDrag;unbind();
@@ -717,7 +749,7 @@
     lastSignature=sig;items=next;await renderImmediate(normalize(keep,items.length));syncStudio();
   },0));
   document.addEventListener('restaurant:config-applied',async()=>{
-    ensureStudio();if(stage&&!transitioning)stage.dataset.cwStyle=wipeStyle();
+    ensureStudio();ensureToppings();if(stage&&!transitioning)stage.dataset.cwStyle=wipeStyle();
     if(isWipe()){if(dragging||transitioning){refreshQueued=true;return}await loadItems({reset:lastSource!==source()})}
     else syncStudio();
   });
