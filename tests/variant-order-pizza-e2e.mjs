@@ -139,6 +139,49 @@ try{
   await page.screenshot({path:path.join(OUT,'03-bolsa-sobre-pizza.png')});
   await page.evaluate(()=>window.RestaurantOrder.close());
 
+  /* 5b · Studio «Pedido»: las pizzas tienen su tarjeta (variantes, extras, hornada) como un plato */
+  await closePizza();
+  await page.locator('.studio-open').first().click();
+  await page.waitForFunction(()=>document.body.classList.contains('studio-open'),null,{timeout:20000});
+  await page.waitForSelector('#studio .studio-nav [data-panel="order"]',{timeout:20000});
+  await page.locator('#studio .studio-nav [data-panel="order"]').click();
+  await page.waitForSelector('#studio section.ord-s-panel:not([hidden])');
+  const studio=await page.evaluate(ids=>({
+    group:!!document.querySelector('#studio [data-ord-pizzas]'),
+    cards:ids.map(id=>!!document.querySelector(`#studio details[data-ord-pizza][data-ord-dish="${id}"]`)),
+    api:window.RestaurantOrder.pizzas().map(p=>p.id),
+    price:document.querySelector(`#studio details[data-ord-dish="${ids[1]}"] .ord-s-price`)?.textContent||'',
+    none:document.querySelector(`#studio details[data-ord-dish="${ids[2]}"] .ord-s-price`)?.textContent||'',
+    hint:document.querySelector(`#studio details[data-ord-dish="${ids[1]}"] .ord-s-hint`)?.textContent||''}),ids);
+  check('Studio · «Pedido» lista las pizzas en su propio grupo, una tarjeta por pizza',
+    studio.group&&studio.cards.every(Boolean)&&ids.every(id=>studio.api.includes(id)),JSON.stringify(studio));
+  check('Studio · tarjeta de pizza: precio con «€», «a consultar» sin precio y dónde se edita',
+    norm(studio.price)===euro(12)&&studio.none==='Precio a consultar'&&/Las ocho porciones/.test(studio.hint),`${studio.price} · ${studio.none} · ${studio.hint}`);
+  const P=ids[1],pcard=page.locator(`#studio details[data-ord-dish="${P}"]`);
+  if(!await pcard.evaluate(d=>d.open))await pcard.locator('summary').click();
+  await pcard.locator(`[data-ord-variant-add="${P}"]`).click();
+  await page.waitForFunction(id=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get('modules.order.variants'),id).length===1,P,{timeout:8000}).catch(()=>{});
+  await pcard.locator(`[data-ord-variant-label="${P}:0"]`).waitFor({timeout:10000});
+  await pcard.locator(`[data-ord-variant-label="${P}:0"]`).fill('Familiar');await pcard.locator(`[data-ord-variant-label="${P}:0"]`).dispatchEvent('change');
+  await pcard.locator(`[data-ord-variant-price="${P}:0"]`).fill('19');await pcard.locator(`[data-ord-variant-price="${P}:0"]`).dispatchEvent('change');
+  await pcard.locator(`[data-ord-extra-add="${P}"]`).click();
+  await pcard.locator(`[data-ord-extra-label="${P}:0"]`).waitFor({timeout:10000});
+  await pcard.locator(`[data-ord-extra-label="${P}:0"]`).fill('Borde relleno');await pcard.locator(`[data-ord-extra-label="${P}:0"]`).dispatchEvent('change');
+  await pcard.locator(`[data-ord-extra-price="${P}:0"]`).fill('2,5');await pcard.locator(`[data-ord-extra-price="${P}:0"]`).dispatchEvent('change');
+  await page.waitForFunction(id=>{const M=window.RestaurantOrderModel,C=window.RestaurantStudioConfig,v=M.rawDishVariants(C.get('modules.order.variants'),id),x=M.rawDishExtras(C.get('modules.order.dishExtras'),id);
+    return v[0]?.label==='Familiar'&&v[0]?.price===19&&x[0]?.label==='Borde relleno'&&x[0]?.price===2.5},P,{timeout:8000}).catch(()=>{});
+  const pSaved=await page.evaluate(id=>{const M=window.RestaurantOrderModel,C=window.RestaurantStudioConfig;
+    return {v:M.rawDishVariants(C.get('modules.order.variants'),id),x:M.rawDishExtras(C.get('modules.order.dishExtras'),id)}},P);
+  check('Studio · variante y extra de una pizza se guardan desde su tarjeta (sin tocar la configuración a mano)',
+    pSaved.v[0]?.label==='Familiar'&&pSaved.v[0]?.price===19&&pSaved.x[0]?.label==='Borde relleno'&&pSaved.x[0]?.price===2.5,JSON.stringify(pSaved));
+  await pcard.locator(`[data-ord-show="${P}"]`).click();
+  await page.waitForFunction(id=>document.querySelector('#product-detail')?.getAttribute('aria-hidden')==='false'&&document.querySelector('#product-detail').dataset.product===id,P,{timeout:15000}).catch(()=>{});
+  await page.waitForFunction(id=>document.querySelector(`#product-detail [data-order-block][data-dish="${id}"] [data-order-variant]`),P,{timeout:8000}).catch(()=>{});
+  const fromStudio=await blk();
+  check('Studio · «Ver la ficha» de una pizza lleva la órbita a esa porción y abre su ficha con la variante y el extra nuevos',
+    fromStudio.product===P&&fromStudio.dish===P&&fromStudio.variants.length===1&&fromStudio.extras.length>=1,JSON.stringify(fromStudio));
+  await closePizza();
+
   /* 6 · apagar */
   await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.order.enabled',false));
   await page.waitForFunction(()=>!window.RestaurantOrder.state().mounted,null,{timeout:8000}).catch(()=>{});

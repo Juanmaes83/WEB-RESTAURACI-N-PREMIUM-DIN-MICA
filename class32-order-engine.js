@@ -538,6 +538,8 @@
 
   window.RestaurantOrder=Object.freeze({
     refresh,open,close,clear,dishes,
+    /* las pizzas de Pizza Slice Orbit que entran en el pedido [{id,name,price,image}] (las que no son platos de la carta) */
+    pizzas:()=>{const ids=new Set(dishes().map(x=>x?.id));return JSON.parse(JSON.stringify(pizzas().filter(p=>!ids.has(p.id))))},
     add:(id,opts={})=>add(id,{...opts,from:opts.from instanceof Element?opts.from:null}),
     /* ¿se puede pedir ahora este plato o bebida? (para que otros motores enseñen o no su botón) */
     orderable:id=>mounted&&cat.get(id)?.orderable===true,
