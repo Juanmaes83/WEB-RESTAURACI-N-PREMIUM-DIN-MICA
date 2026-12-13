@@ -32,14 +32,18 @@ const SHEET=path.join(ROOT,'tests','screenshots','anchor-scenes-real-alignment-s
 const CURATION={
   '5faa56e1-c9e1-48fb-bc5b-81e7ef683715.png':
     {dishId:'dish-02',slug:'atun-rojo',product:'Atún rojo / Naranja sanguina',note:'seared bluefin, avocado, edamame, radish'},
-  '88a2a7a6-51f9-4c8b-869c-bb66eefa0a25.png':
-    {dishId:'dish-04',slug:'lubina-salvaje',product:'Lubina salvaje',note:'raw fish cubes, avocado, radish'},
+  'DEMO-nb-lubina-salvaje.png':
+    {dishId:'dish-04',slug:'lubina-salvaje',product:'Lubina salvaje',note:'DEMO · seared sea bass fillet, fennel, herb oil'},
   'affdb8f4-8d67-4b7e-a010-f9cb028b4d38 (1).png':
     {dishId:'dish-01',slug:'gamba-roja',product:'Gamba roja salvaje',note:'prawns with tail, rice, micro herbs'},
   'c4e5577e-ae4b-484d-8afd-a6fd25df9660.png':
     {dishId:'dish-05',slug:'presa-iberica',product:'Presa ibérica',note:'sliced meat, truffle, creamed grain'},
-  'e8522199-d6d1-489f-a446-c440e5b97c9b.png':
-    {dishId:'dish-03',slug:'brasa-pulpo',product:'Alcachofa a la brasa',note:'charred octopus, tomato, potato'},
+  /* 13/12/2026: las tomas e8522199 (pulpo) y 88a2a7a6 (crudo de salmón) no eran el plato
+     de su ficha. Se sustituyen por ediciones DEMO de esas mismas tomas (Nano Banana, sólo
+     cambia la comida del cuenco; mano y cuenco pasan el filtro de registro). Los originales
+     siguen en la carpeta, fuera de la tabla. Procedencia: MANO+OBJETO/PROVENANCE-DEMO.md */
+  'DEMO-nb-alcachofa-brasa.png':
+    {dishId:'dish-03',slug:'alcachofa-brasa',product:'Alcachofa a la brasa',note:'DEMO · grilled artichoke hearts, romesco, herbs'},
   '22285005-1749-47d7-9274-a45ad6f267f1 (1).png':
     {dishId:'dish-06',slug:'citricos-miel',product:'Cítricos y miel quemada',note:'dessert, honeycomb tuile'}
 };
