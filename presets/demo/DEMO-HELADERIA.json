@@ -463,6 +463,72 @@
      "crop": "none"
     },
     "items": []
+   },
+   "composer": {
+    "enabled": true,
+    "mode": "box",
+    "eyebrow": "Heladería · DEMO",
+    "title": "Tu tarrina de sabores",
+    "box": {
+     "size": 4,
+     "columns": 2,
+     "items": [
+      {
+       "id": "cubeta-vainilla",
+       "label": "Helado de vainilla",
+       "price": "1,80 €",
+       "image": {
+        "src": "assets/biblioteca/heladeria/cubeta-vainilla.webp"
+       }
+      },
+      {
+       "id": "cubeta-chocolate",
+       "label": "Helado de chocolate",
+       "price": "1,80 €",
+       "image": {
+        "src": "assets/biblioteca/heladeria/cubeta-chocolate.webp"
+       }
+      },
+      {
+       "id": "cubeta-fresa",
+       "label": "Helado de fresa",
+       "price": "1,80 €",
+       "image": {
+        "src": "assets/biblioteca/heladeria/cubeta-fresa.webp"
+       }
+      },
+      {
+       "id": "cubeta-pistacho",
+       "label": "Helado de pistacho",
+       "price": "1,80 €",
+       "image": {
+        "src": "assets/biblioteca/heladeria/cubeta-pistacho.webp"
+       }
+      },
+      {
+       "id": "cubeta-stracciatella",
+       "label": "Stracciatella",
+       "price": "1,80 €",
+       "image": {
+        "src": "assets/biblioteca/heladeria/cubeta-stracciatella.webp"
+       }
+      },
+      {
+       "id": "cubeta-mango",
+       "label": "Sorbete de mango",
+       "price": "1,80 €",
+       "image": {
+        "src": "assets/biblioteca/heladeria/cubeta-mango.webp"
+       }
+      }
+     ],
+     "cellRatio": 2
+    },
+    "lead": "Elige cuatro sabores de la vitrina para tu tarrina. Toca uno para ver su ficha.",
+    "labels": {
+     "total": "Tu tarrina",
+     "add": "Añadir la tarrina al pedido"
+    }
    }
   }
  }

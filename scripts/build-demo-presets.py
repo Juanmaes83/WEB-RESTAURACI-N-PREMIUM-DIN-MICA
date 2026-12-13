@@ -117,9 +117,15 @@ ch['box']['cellRatio'] = 2  # huecos alargados: las tabletas son apaisadas
 add(preset('demo-chocolateria', 'Chocolatería DEMO', 'Chocolate shop DEMO', 'Tu caja de tabletas.', 'Your box of bars.', '#8a5a3c',
            [i for i in fam('chocolateria') if i.endswith('-entera')], '6 €', {"composer": ch}))
 
-hel = fam('heladeria'); con = [i for i in hel if i.startswith('cucurucho')]
+hel = fam('heladeria'); con = [i for i in hel if i.startswith('cucurucho')]; cub = [i for i in hel if i.startswith('cubeta')]
+# Caja de sabores: las cubetas (vistas desde arriba, apaisadas) van en huecos con forma, no cuadrados
+hb = box('Heladería · DEMO', 'Tu tarrina de sabores', cub, '1,80 €', 4, 2,
+         'Elige cuatro sabores de la vitrina para tu tarrina. Toca uno para ver su ficha.')
+hb['labels'] = {**hb.get('labels', {}), 'total': 'Tu tarrina', 'add': 'Añadir la tarrina al pedido'}
+hb['box']['cellRatio'] = 2  # medido: las cubetas son ≈1,9:1; en huecos 3:4 verticales quedaban pequeñas
 add(preset('demo-heladeria', 'Heladería DEMO', 'Gelato DEMO', 'Helado del día.', 'Gelato of the day.', '#e9a7b8',
-           con + [i for i in hel if i not in con], '4 €', {"turntable": turn('Cucuruchos · DEMO', 'Elige el tuyo', len(con))}))
+           con + [i for i in hel if i not in con], '4 €', {"turntable": turn('Cucuruchos · DEMO', 'Elige el tuyo', len(con)),
+                                                          "composer": hb}))
 
 add(preset('demo-hamburgueseria', 'Hamburguesería DEMO', 'Burger joint DEMO', 'A la plancha, con todo.', 'Off the grill, with everything.', '#e0a23a',
            fam('hamburgueseria'), '13 €', {"turntable": turn('Burgers · DEMO', 'Una vuelta por la plancha', 5)}))

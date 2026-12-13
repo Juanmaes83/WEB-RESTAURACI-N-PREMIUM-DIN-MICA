@@ -65,7 +65,7 @@ for(const file of files){
       const up=await page.waitForFunction(fn,null,{timeout:20000}).then(()=>true).catch(()=>false);
       ok(up,`${tag} · ${m} montado`);
       if(up&&m==='composer'){const h=await page.evaluate(()=>[...document.querySelectorAll('#composer .cp-head > *, #composer .cp-sum-label')].map(n=>n.textContent).join(' | '));
-        ok(!/entrante|principal|postre|menú/i.test(h)&&/caja|tabla/i.test(h),`${tag} · la caja tiene sus propios textos`,h)}
+        ok(!/entrante|principal|postre|menú/i.test(h)&&/caja|tabla|tarrina/i.test(h),`${tag} · la caja tiene sus propios textos`,h)}
       if(up&&m==='composer'){const want=C.modules.composer.box?.cellRatio||1;
         const L=await page.evaluate(()=>{const q=s=>document.querySelector(s),c=q('#composer .cp-cell').getBoundingClientRect(),p=q('#composer .cp-picker');
           const top=q('header.topbar')?.getBoundingClientRect().height||0,dock=[...document.querySelectorAll('nav.mobile-actions')].find(n=>n.offsetHeight)?.offsetHeight||0;
