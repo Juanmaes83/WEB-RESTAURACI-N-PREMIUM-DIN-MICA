@@ -22,7 +22,7 @@ El usuario pidió avanzar en bucle con lo pendiente mientras estaba fuera. Todo 
 - **Open-Meteo en producción:** contratar su plan comercial y montar un servidor propio que añada la clave (la clave nunca va en la página), o apagar «Enseñar el tiempo».
 - **Puerta de la fase 1C** (`tests/phase-1c-consolidation-gate.mjs`, fuera de los workflows). Quedan 5 fallos:
   - 2 son cifras superadas a propósito: la Motion Library tiene 18 motores, no 11, y hay más presets;
-  - 3 están sin investigar: «8 · entrypoints de la shell», «25 · web pública» y «2 · el perfil… escritura descartada: false», que podría ser de comportamiento.
+  - 3 están sin investigar: «8 · entrypoints de la shell», «25 · web pública» y «2 · el perfil… escritura descartada: false». Este último depende probablemente de la versión del navegador: el propio comentario de la prueba dice que la interceptación de `localStorage` sólo funciona desde Chromium 153, y aquí Playwright 1.55 trae Chromium 140.
   - Actualizar o revisar esa puerta es decisión del usuario.
 - **#60 y #62 (Platform Layer, Supabase):** necesitan un proyecto Supabase real y una decisión.
 
