@@ -54,7 +54,7 @@
   const slug=s=>String(s||'restaurant').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'restaurant';
 
   let c=M.normalize(raw()),cat=new Map(),bag=[],storeKey='',mounted=false,lastOrder=null,sent=false;
-  let nodes={},blockDish=null,blockQty=1,drawerTrigger=null,pending=0;
+  let nodes={},blockDish=null,blockEl=null,blockQty=1,drawerTrigger=null,pending=0;
 
   /* ---------- guardado local (una bolsa por restaurante) ---------- */
   const keyFor=()=>`restaurant-order:${slug(brand())}`;
@@ -118,6 +118,9 @@
     visualObs?.disconnect();visualObs=null;
     Object.values(nodes).forEach(n=>n?.remove?.());
     $$('[data-order-block],.ord-ghost').forEach(n=>n.remove());
+    try{if(blockEl?.isConnected)blockEl.remove()}catch(e){}
+    try{if(nodes.inDetail?.isConnected)nodes.inDetail.remove()}catch(e){}
+    blockEl=null;
     nodes={};blockDish=null;mounted=false;
     delete root.dataset.orderCount;
     root.dataset.order='off';
@@ -138,7 +141,20 @@
       id:r=>r.dataset.product||null,
       from:r=>$('.upd-image',r)}
   ];
-  const openHost=()=>{for(const h of HOSTS){const r=h.root();if(r&&h.open(r))return {h,r}}return null};
+  /* Fichas de las experiencias que la shell abre en un iframe (Dish Stage, Product Rail): el puente del hijo
+     (`class32-order-frame.js`) registra la suya aquí. Una sola bolsa y un solo catálogo, los de esta página.
+     Si el iframe ya no existe, su ficha se olvida sin error. */
+  const frameHosts=new Set();
+  /* un nodo de un iframe ya cerrado sigue «conectado» a su documento muerto (sin ventana) y Chrome le quita las
+     escuchas: no vale como vivo */
+  const alive=n=>{try{return !!n&&n.isConnected&&!!n.ownerDocument?.defaultView}catch(e){return false}};
+  const openHost=()=>{
+    for(const h of HOSTS){const r=h.root();if(r&&h.open(r))return {h,r}}
+    for(const h of [...frameHosts]){
+      try{const r=h.root();if(alive(r)&&h.open(r))return {h,r}}catch(e){frameHosts.delete(h)}
+    }
+    return null;
+  };
   const detail=()=>openHost()?.r||$('#dish-detail');
   const detailOpen=()=>!!openHost();
   const detailDishId=()=>{const o=openHost();return o?o.h.id(o.r):null};
@@ -160,15 +176,17 @@
   function ensureDetailBag(){
     const d=detail();
     if(!d)return null;
-    if(!nodes.inDetail||!nodes.inDetail.isConnected){nodes.inDetail=bagButton('detail');d.append(nodes.inDetail);paintButtons(M.totals(bag,cat,c))}
+    if(!alive(nodes.inDetail)){nodes.inDetail=bagButton('detail');d.append(nodes.inDetail);paintButtons(M.totals(bag,cat,c))}
     else if(nodes.inDetail.parentNode!==d)d.append(nodes.inDetail);   // otra ficha abierta (Pizza): el botón va con ella
     return nodes.inDetail;
   }
   function renderBlock(id){
     const o=openHost(),d=o?.r||$('#dish-detail'),copy=d&&(o?o.h.copy(d):$('.detail-copy',d));
     $$('[data-order-block]').forEach(n=>{if(!copy||!copy.contains(n)||n.dataset.dish!==id)n.remove()});
-    if(!copy||!id){blockDish=null;return}
-    ensureDetailBag();
+    /* el bloque de otra ficha (la de un iframe) no está en este documento: se quita a mano */
+    if(alive(blockEl)&&(!copy||!copy.contains(blockEl)||blockEl.dataset.dish!==id))blockEl.remove();
+    if(!copy||!id){blockDish=null;blockEl=null;return}
+    if(o?.h.bag!==false)ensureDetailBag();
     const dish=cat.get(id);
     let block=$('[data-order-block]',copy);
     const prevExtras=block&&block.dataset.dish===id?new Set($$('[data-order-extra]:checked',block).map(i=>i.value)):new Set();
@@ -177,7 +195,7 @@
     if(!block){block=el('div','ord-block');block.dataset.orderBlock='1';
       const h=o?.h||HOSTS[0],anchor=h.anchor(copy);
       if(anchor)anchor.after(block);else{const b=h.before(copy);copy.insertBefore(block,b&&b.parentNode===copy?b:null)}}
-    block.dataset.dish=id;blockDish=id;
+    block.dataset.dish=id;blockDish=id;blockEl=block;
     block.replaceChildren();
     if(!dish){block.hidden=true;return}
     block.hidden=false;
@@ -229,10 +247,11 @@
     row.append(q,add);block.append(row);
     updateBlockTotal();
   }
-  function blockExtras(block=$('[data-order-block]')){return block?$$('[data-order-extra]:checked',block).map(i=>i.value):[]}
-  function blockVariant(block=$('[data-order-block]')){return block?$('[data-order-variant]:checked',block)?.value||'':''}
+  const curBlock=()=>alive(blockEl)?blockEl:$('[data-order-block]');
+  function blockExtras(block=curBlock()){return block?$$('[data-order-extra]:checked',block).map(i=>i.value):[]}
+  function blockVariant(block=curBlock()){return block?$('[data-order-variant]:checked',block)?.value||'':''}
   function updateBlockTotal(){
-    const block=$('[data-order-block]');if(!block||!blockDish)return;
+    const block=curBlock();if(!block||!blockDish)return;
     const unit=M.unitPrice(cat,blockDish,blockExtras(block),blockVariant(block));
     const out=$('[data-order-qty]',block);if(out)out.textContent=String(blockQty);
     const dec=$('[data-order-dec]',block);if(dec)dec.disabled=blockQty<=1;
@@ -241,7 +260,8 @@
   }
   function addFromBlock(block){
     const id=block.dataset.dish,qty=blockQty,extras=blockExtras(block),variant=blockVariant(block);
-    const o=openHost(),from=(o&&o.h.from(o.r))||block;
+    /* desde un iframe no vuela nada: sus coordenadas no son las de esta página */
+    const o=openHost(),from=o?(o.h.from(o.r)||(frameHosts.has(o.h)?null:block)):block;
     if(!add(id,{qty,extras,variant,from}))return;
     blockQty=1;
     $$('[data-order-extra]',block).forEach(i=>{i.checked=false});
@@ -462,7 +482,9 @@
   }
 
   function paintButtons(t){
-    $$('[data-order-open]').forEach(b=>{
+    /* el botón de la ficha de un iframe no está en este documento: se pinta también */
+    const list=$$('[data-order-open]');if(alive(nodes.inDetail)&&!list.includes(nodes.inDetail))list.push(nodes.inDetail);
+    list.forEach(b=>{
       $('.ord-bag-label',b).textContent=c.labels.bag;
       $('[data-order-count]',b).textContent=String(t.count);
       b.classList.toggle('has-items',t.count>0);
@@ -479,7 +501,7 @@
   }
   /* 5.16 · la ficha abierta sigue al contador: «Quedan N» baja al añadir y pasa a «Agotado» en 0 */
   function paintBatch(){
-    const block=$('[data-order-block]');
+    const block=curBlock();
     if(block&&blockDish&&detailOpen()){
       const hb=batchOf(blockDish),p=$('[data-order-batch]',block);
       if(!!p!==hb.limited||(p&&(p.dataset.orderBatch!==String(hb.left)))||(!!block.dataset.orderSoldOut)!==hb.soldOut)renderBlock(blockDish);
@@ -502,7 +524,7 @@
     bag=M.clampBag(M.sanitize(bag,cat),c,soldToday());save();
     paint();
     if(detailOpen())renderBlock(detailDishId()||blockDish);
-    else $$('[data-order-block]').forEach(n=>n.remove());
+    else{$$('[data-order-block]').forEach(n=>n.remove());if(blockEl?.isConnected)blockEl.remove();blockEl=null}
     ready();
   }
   /* otros motores (la Bodega) pintan su botón «Añadir» cuando el pedido está listo o cambia */
@@ -521,6 +543,20 @@
     orderable:id=>mounted&&cat.get(id)?.orderable===true,
     /* variantes de precio de un plato [{id,label,price}] (vacío = sin variantes) */
     variants:id=>JSON.parse(JSON.stringify(cat.get(id)?.variants||[])),
+    /* ficha de una experiencia en iframe: {key, root(), open(r), copy(r), anchor(c), before(c), id(r), from()}.
+       Devuelve la función que la retira. `sync()` se llama cuando esa ficha se abre, se cierra o cambia de plato. */
+    attachFrameHost(h){
+      if(!h||typeof h.root!=='function')return ()=>{};
+      const host={bag:true,from:()=>null,...h};frameHosts.add(host);
+      return ()=>{frameHosts.delete(host);try{if(blockEl?.isConnected&&host.root()?.contains(blockEl)){blockEl.remove();blockEl=null;blockDish=null}}catch(e){blockEl=null;blockDish=null}};
+    },
+    sync(){
+      if(!mounted)return false;
+      const id=detailDishId();
+      if(detailOpen()&&id){if(id!==blockDish||!alive(blockEl)){blockQty=1;renderBlock(id)}}
+      else blockDish=null;
+      return true;
+    },
     /* VARIANTE 5.10 · otros módulos (la caja de regalo) dejan su texto en la nota del pedido, sin repetirlo */
     addNote(text){
       const v=String(text??'').trim(),ta=nodes.drawer&&$('[data-order-note]',nodes.drawer);if(!v||!ta)return false;

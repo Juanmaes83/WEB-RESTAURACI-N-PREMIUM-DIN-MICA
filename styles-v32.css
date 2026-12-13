@@ -44,6 +44,11 @@ html[data-product-detail="open"]:not([data-dish-detail="open"]) #dish-detail .or
 .upd-copy .ord-qty{border-color:rgba(0,0,0,.2)}
 .upd-copy .ord-add{background:#151513;color:#faf7f1}
 #product-detail .ord-bag-detail{z-index:3}
+/* experiencias en la shell (Dish Stage, Product Rail): la bolsa se abre por encima de la shell, y en la ficha del
+   iframe el botón de la bolsa se ve (allí no hay #dish-detail) */
+html[data-experience-shell] .ord-drawer{z-index:320}
+html[data-experience-shell] .ord-ghost{z-index:330}
+html[data-order-frame] .ord-bag-detail.ord-bag-detail{display:inline-flex}
 
 /* bolsa */
 .ord-drawer{position:fixed;inset:0;z-index:220;visibility:hidden;pointer-events:none}
