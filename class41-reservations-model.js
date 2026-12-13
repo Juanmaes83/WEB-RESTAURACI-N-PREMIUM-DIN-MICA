@@ -13,6 +13,11 @@
      closed    no se reserva en línea (mesa o zona cerrada por el restaurante).
    Fases de la selección (motor): selected → holding → confirmed | expired; o
    selected → requested (la asignación la hace el personal).
+
+   Preferencias del cliente (junto a la ventana, cerca de la barra, rincón tranquilo, al aire
+   libre): salen del PLANO, midiendo la distancia de cada mesa a las ventanas, la barra, la
+   cocina y la puerta dibujadas. Cada mesa puede añadir (`tags`) o quitar (`notTags`) a mano.
+   Las zonas pueden ser rectangulares o redondas (`shape`), en el plano y en la vista 3D.
 */
 (function(root,factory){
   const api=factory();
@@ -29,6 +34,7 @@
   const KINDS=['sala','terraza','reservado','barra'];
   const SHAPES=['round','rect'];
   const MODES=['book','request'];
+  const PREFS=['ventana','barra','tranquila','terraza'];
   const STATUSES=['free','busy','capacity','closed'];
 
   function media(m){
@@ -56,7 +62,12 @@
       demo:'Disponibilidad SIMULADA (demo): no se reserva nada real.',
       server:'Disponibilidad del servidor de reservas.',
       requestHelp:'El personal asigna esta mesa: tu solicitud queda pendiente hasta que la confirmen.',
-      name:'Nombre',email:'Email',phone:'Teléfono',notes:'Notas',none:'No hay mesas libres con esos datos.'
+      name:'Nombre',email:'Email',phone:'Teléfono',notes:'Notas',none:'No hay mesas libres con esos datos.',
+      prefs:'Prefiero',anyPref:'Me da igual',ventana:'Junto a la ventana',barra:'Cerca de la barra',tranquila:'Rincón tranquilo',terraza:'Al aire libre',
+      noPref:'Ninguna mesa libre con esa preferencia a esta hora: prueba otra hora o zona.',
+      weather:'Previsión',weatherFar:'Aún no hay previsión para ese día: llega 16 días antes.',
+      weatherRain:'Probable lluvia a esa hora: la terraza podría no abrir.',weatherSource:'Previsión de Open-Meteo',
+      steps:'Cuándo|Tu mesa|Tus datos',coverDemo:'Imagen de demostración'
     },
     provider:{type:'demo',endpoint:'',restaurantId:'',exactTable:true,holdMinutes:5},
     service:{days:21,times:['13:30','14:00','14:30','15:00','20:30','21:00','21:30','22:00'],closed:[],duration:105},
@@ -65,14 +76,19 @@
     tables:[],
     start:'',
     view3d:true,
+    cover:null,coverDemo:false,
+    /* el tiempo del día y la hora elegidos, en las coordenadas DEL RESTAURANTE (Open-Meteo) */
+    weather:{enabled:false,lat:null,lon:null,place:'',endpoint:''},
     demo:{busy:[],free:[],rate:28,holdSeconds:0}
   });
 
   function zoneOf(z,i){
     const id=str(z?.id)||`zona-${i+1}`;
     return {id:slug(id)||`zona-${i+1}`,name:str(z?.name)||`Zona ${i+1}`,kind:KINDS.includes(z?.kind)?z.kind:'sala',
-      x:num(z?.x,0),y:num(z?.y,0),w:Math.max(1,num(z?.w,10)),h:Math.max(1,num(z?.h,10)),bookable:z?.bookable!==false};
+      x:num(z?.x,0),y:num(z?.y,0),w:Math.max(1,num(z?.w,10)),h:Math.max(1,num(z?.h,10)),bookable:z?.bookable!==false,
+      shape:z?.shape==='round'?'round':'rect'};
   }
+  const tagList=v=>[...new Set((Array.isArray(v)?v:typeof v==='string'?v.split(/[,\s]+/):[]).map(x=>slug(x)).filter(x=>PREFS.includes(x)))];
   function tableOf(t,i,zones,W,H){
     const zone=zones.find(z=>z.id===slug(t?.zone))||zones[0];
     let min=int(t?.seats?.min??t?.min,1,1,40),max=int(t?.seats?.max??t?.max??t?.seats,Math.max(2,min),1,40);
@@ -84,10 +100,18 @@
       x:clamp(num(t?.x,0),0,W-w),y:clamp(num(t?.y,0),0,H-h),w,h,rot:num(t?.rot,0)%360,
       mode:MODES.includes(t?.mode)?t.mode:'book',bookable:t?.bookable!==false,
       provider:{tableId:str(String(t?.provider?.tableId??'')),sectionId:str(String(t?.provider?.sectionId??''))},
-      photo:media(t?.photo),photoDemo:!!media(t?.photo)&&t?.photoDemo===true,photoCaption:str(t?.photoCaption),note:str(t?.note)
+      photo:media(t?.photo),photoDemo:!!media(t?.photo)&&t?.photoDemo===true,photoCaption:str(t?.photoCaption),note:str(t?.note),
+      tags:tagList(t?.tags),notTags:tagList(t?.notTags)
     };
   }
 
+  function weatherOf(w){
+    const o=w&&typeof w==='object'?w:{};
+    const lat=num(o.lat,NaN),lon=num(o.lon,NaN),ok=Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
+    const ep=str(o.endpoint);
+    return {enabled:o.enabled===true&&ok,lat:ok?+lat.toFixed(4):null,lon:ok?+lon.toFixed(4):null,place:str(o.place),
+      endpoint:/^https:\/\/[^\s]+$/.test(ep)?ep.replace(/\/+$/,''):''};
+  }
   function normalize(raw){
     const r=raw&&typeof raw==='object'?raw:{},D=DEFAULTS;
     const LB=r.labels||{},P=r.provider||{},S=r.service||{},PA=r.party||{},PL=r.plan||{},DM=r.demo||{};
@@ -112,6 +136,8 @@
       tables,
       start:tables.some(t=>t.id===slug(r.start))?slug(r.start):'',
       view3d:r.view3d!==false,
+      cover:media(r.cover),coverDemo:!!media(r.cover)&&r.coverDemo===true,
+      weather:weatherOf(r.weather),
       demo:{busy:(Array.isArray(DM.busy)?DM.busy:[]).map(slug),free:(Array.isArray(DM.free)?DM.free:[]).map(slug),
         rate:clamp(num(DM.rate,D.demo.rate),0,100),holdSeconds:clamp(num(DM.holdSeconds,0),0,3600)}
     };
@@ -175,6 +201,31 @@
     const st=statusOf(s,t,party,busy);
     return {keep:st==='free',why:st==='free'?'':s.labels.gone,status:st};
   }
+  /* ---------------------------------------------------------------- preferencias */
+  /* distancia (en unidades del plano) entre la caja de la mesa y la de un elemento */
+  function gap(t,f){
+    const dx=Math.max(f.x-(t.x+t.w),t.x-(f.x+(f.w||0)),0),dy=Math.max(f.y-(t.y+t.h),t.y-(f.y+(f.h||0)),0);
+    return Math.hypot(dx,dy);
+  }
+  /* las preferencias que cumple una mesa: ventana a menos del 8 % del plano; barra en su zona o a
+     menos del 12 %; tranquila si no tiene cerca (14 %) barra ni cocina, ni la puerta (8 %), y no es
+     terraza ni barra; terraza si su zona lo es. Lo que la mesa diga a mano manda. */
+  function prefsOf(s,t){
+    if(!t)return [];
+    const z=s.plan.zones.find(x=>x.id===t.zone),F=s.plan.features,R=Math.max(s.plan.width,s.plan.height);
+    const near=(types,k)=>F.some(f=>types.includes(f.type)&&gap(t,f)<=R*k);
+    const out=new Set();
+    if(near(['window'],.08))out.add('ventana');
+    if(z?.kind==='barra'||near(['bar'],.12))out.add('barra');
+    if(z?.kind==='terraza')out.add('terraza');
+    if(z?.kind!=='terraza'&&z?.kind!=='barra'&&!near(['bar','kitchen'],.14)&&!near(['door'],.08))out.add('tranquila');
+    (t.tags||[]).forEach(x=>out.add(x));(t.notTags||[]).forEach(x=>out.delete(x));
+    return PREFS.filter(p=>out.has(p));
+  }
+  /* las preferencias que tiene al menos una mesa (sólo esas se ofrecen) */
+  const prefsOffered=s=>PREFS.filter(p=>s.tables.some(t=>prefsOf(s,t).includes(p)));
+  const matches=(s,t,pref)=>!pref||pref==='any'||prefsOf(s,t).includes(pref);
+
   /* filtro por zona: 'all' o id de zona */
   const visible=(s,zone)=>s.tables.filter(t=>zone==='all'||!zone||t.zone===zone);
 
@@ -221,7 +272,7 @@
     return `${first}${d}`||'·';
   }
 
-  return Object.freeze({DEFAULTS,MAX_TABLES,MAX_ZONES,KINDS,SHAPES,MODES,STATUSES,clamp,slug,media,normalize,ready,canBook,
+  return Object.freeze({DEFAULTS,MAX_TABLES,MAX_ZONES,KINDS,SHAPES,MODES,STATUSES,PREFS,clamp,slug,media,normalize,ready,canBook,prefsOf,prefsOffered,matches,
     iso,parse,dates,times,dateLabel,at,overlaps,fits,statusOf,statuses,reason,describe,seatsText,revalidate,visible,
     hash,demoBusy,holdMs,countdown,neighbour,chairs,short});
 });
