@@ -48,6 +48,7 @@
   /* ---------- guardado local (una bolsa por restaurante) ---------- */
   const keyFor=()=>`restaurant-order:${slug(brand())}`;
   function load(){
+    loadSold();
     storeKey=keyFor();
     try{const v=JSON.parse(localStorage.getItem(storeKey)||'{}');bag=Array.isArray(v.bag)?v.bag:[];lastOrder=v.last||null}
     catch{bag=[];lastOrder=null}
@@ -55,6 +56,18 @@
   function save(){
     try{localStorage.setItem(storeKey,JSON.stringify({bag,last:lastOrder}))}catch{}
   }
+  /* 5.16 · hornada: lo vendido HOY, por restaurante (nivel 1: este navegador). Otro día empieza de cero.
+     Nivel 2 (Fase C): el mismo contador en el backend, compartido por todos los clientes. */
+  let sold={},soldDay='';
+  const batchKey=()=>`restaurant-batch:${slug(brand())}`;
+  function loadSold(){
+    const today=M.dayKey();
+    try{const v=JSON.parse(localStorage.getItem(batchKey())||'{}');sold=v.day===today&&v.sold&&typeof v.sold==='object'?v.sold:{}}catch{sold={}}
+    soldDay=today;
+  }
+  function saveSold(){try{localStorage.setItem(batchKey(),JSON.stringify({day:soldDay,sold}))}catch{}}
+  function soldToday(){if(soldDay!==M.dayKey())loadSold();return sold}
+  const batchOf=id=>M.batchInfo(c,id,{sold:soldToday(),bag});
 
   /* ---------- montaje ---------- */
   const BAG_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
@@ -78,6 +91,7 @@
     window.addEventListener('restaurant:dish-detail-open',onDetailOpen);
     window.addEventListener('restaurant:dish-detail-close',onDetailClose);
     document.addEventListener('keydown',onKey,true);
+    watchVisual();
     root.dataset.order='ready';
   }
   function unmount(){
@@ -86,6 +100,7 @@
     window.removeEventListener('restaurant:dish-detail-open',onDetailOpen);
     window.removeEventListener('restaurant:dish-detail-close',onDetailClose);
     document.removeEventListener('keydown',onKey,true);
+    visualObs?.disconnect();visualObs=null;
     Object.values(nodes).forEach(n=>n?.remove?.());
     $$('[data-order-block],.ord-ghost').forEach(n=>n.remove());
     nodes={};blockDish=null;mounted=false;
@@ -103,6 +118,15 @@
     renderBlock(id);
   }
   function onDetailClose(){blockDish=null}
+  /* El aviso de «ficha abierta» lleva el plato que hay en #detail-visual EN ESE INSTANTE. Según el motor que la
+     abre, el plato puede entrar en la ficha un poco después (en un equipo lento, fotogramas después): el bloque se
+     quedaba con el plato anterior o sin plato. Si cambia el plato de la ficha abierta, el bloque se rehace. */
+  let visualObs=null;
+  function watchVisual(){
+    const v=$('#detail-visual');if(!v||visualObs)return;
+    visualObs=new MutationObserver(()=>{const id=detailDishId();if(id&&id!==blockDish&&detailOpen()){blockQty=1;renderBlock(id)}});
+    visualObs.observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['data-id']});
+  }
   function ensureDetailBag(){
     const d=detail();
     if(!d)return null;
@@ -129,6 +153,15 @@
       const p=el('p','ord-reason',dish.reason==='ask'?c.labels.ask:c.labels.unavailable);p.dataset.orderReason=dish.reason;
       block.append(p);return;
     }
+    const hb=batchOf(id);
+    if(hb.limited){
+      const p=el('p','ord-batch',hb.text);p.dataset.orderBatch=String(hb.left);p.classList.toggle('is-low',hb.low);p.classList.toggle('is-out',hb.soldOut);
+      block.append(p);
+      /* agotado: ni extras ni cantidad ni «Añadir» (lo que ya está en la bolsa sigue ahí) */
+      if(hb.soldOut){block.dataset.orderSoldOut='1';return}
+    }
+    delete block.dataset.orderSoldOut;
+    blockQty=Math.max(1,hb.limited?Math.min(blockQty,hb.left):blockQty);
     if(dish.extras.length){
       const fs=el('fieldset','ord-extras');fs.append(el('legend','',c.labels.extras));
       dish.extras.forEach(x=>{
@@ -144,7 +177,7 @@
     const out=el('output','',String(blockQty));out.dataset.orderQty='1';
     const inc=el('button','','+');inc.type='button';inc.dataset.orderInc='1';inc.setAttribute('aria-label','Uno más');
     dec.onclick=()=>{blockQty=Math.max(1,blockQty-1);updateBlockTotal()};
-    inc.onclick=()=>{blockQty=Math.min(99,blockQty+1);updateBlockTotal()};
+    inc.onclick=()=>{const hb=batchOf(id);blockQty=Math.min(99,hb.limited?Math.max(1,hb.left):99,blockQty+1);updateBlockTotal()};
     q.append(dec,out,inc);
     const add=el('button','ord-add');add.type='button';add.dataset.orderAdd='1';
     add.append(el('span','',c.labels.add),el('span','ord-add-total'));
@@ -159,6 +192,7 @@
     const unit=M.unitPrice(cat,blockDish,blockExtras(block));
     const out=$('[data-order-qty]',block);if(out)out.textContent=String(blockQty);
     const dec=$('[data-order-dec]',block);if(dec)dec.disabled=blockQty<=1;
+    const hb=batchOf(blockDish),inc=$('[data-order-inc]',block);if(inc)inc.disabled=hb.limited&&blockQty>=hb.left;
     const t=$('[data-order-line-total]',block);if(t)t.textContent=unit===null?'':` · ${M.format(unit*blockQty,c)}`;
   }
   function addFromBlock(block){
@@ -210,6 +244,7 @@
     const out=el('output','',String(l.qty));
     const inc=el('button','','+');inc.type='button';inc.dataset.orderLineInc=l.key;inc.setAttribute('aria-label','Uno más');
     dec.onclick=()=>setQty(l.key,l.qty-1);inc.onclick=()=>setQty(l.key,Math.min(99,l.qty+1));
+    const hb=batchOf(l.dishId);if(hb.limited&&hb.left<=0){inc.disabled=true;inc.title=hb.text}
     q.append(dec,out,inc);
     const tot=el('b','ord-line-total',M.format(l.total,c));
     const rm=el('button','ord-remove','Quitar');rm.type='button';rm.dataset.orderRemove=l.key;rm.onclick=()=>removeLine(l.key);
@@ -294,6 +329,8 @@
     const dish=cat.get(dishId);
     if(!dish?.orderable)return false;
     const valid=new Set(dish.extras.map(x=>x.id));
+    const hb=batchOf(dishId);
+    if(hb.limited){if(hb.left<=0){announce(`${dish.name}: ${hb.text}`);return false}qty=Math.min(Math.max(1,Math.floor(Number(qty)||1)),hb.left)}
     bag=M.add(bag,{dishId,qty,extras:extras.filter(x=>valid.has(x))});
     sent=false;
     commit();
@@ -301,16 +338,22 @@
     fly(from,dish.image);
     return true;
   }
-  function setQty(key,qty){bag=M.setQty(bag,key,qty);commit()}
+  function setQty(key,qty){
+    const l=bag.find(x=>x.key===key),hb=l&&batchOf(l.dishId);
+    if(hb?.limited&&qty>l.qty)qty=Math.min(qty,l.qty+hb.left);
+    bag=M.setQty(bag,key,qty);commit();
+  }
   function removeLine(key){bag=M.remove(bag,key);commit()}
   function clear(){bag=[];sent=false;commit()}
-  function commit(){bag=M.sanitize(bag,cat);save();paint()}
+  function commit(){bag=M.clampBag(M.sanitize(bag,cat),c,soldToday());save();paint()}
   function confirmSimulated(){
     const t=M.totals(bag,cat,c);if(!t.lines.length)return;
     const ref=M.reference();
     lastOrder={ref,mode:'simulated',at:new Date().toISOString(),count:t.count,total:t.subtotal,
       lines:t.lines.map(l=>({dishId:l.dishId,name:l.name,qty:l.qty,extras:l.extraLabels,total:l.total})),
       text:M.orderText(t,c,{...formValues(),ref})};
+    /* 5.16 · el pedido confirmado cuenta como vendido hoy */
+    if(c.batch.enabled){sold=M.addSold(soldToday(),t.lines);saveSold()}
     bag=[];save();paint();
     showDone('simulated',{ref,count:t.count,total:t.subtotal});
     announce(`Pedido de prueba ${ref} registrado.`);
@@ -385,6 +428,21 @@
     const t=M.totals(bag,cat,c);
     paintButtons(t);
     renderDrawer(t);
+    paintBatch();
+  }
+  /* 5.16 · la ficha abierta sigue al contador: «Quedan N» baja al añadir y pasa a «Agotado» en 0 */
+  function paintBatch(){
+    const block=$('[data-order-block]');
+    if(block&&blockDish&&detailOpen()){
+      const hb=batchOf(blockDish),p=$('[data-order-batch]',block);
+      if(!!p!==hb.limited||(p&&(p.dataset.orderBatch!==String(hb.left)))||(!!block.dataset.orderSoldOut)!==hb.soldOut)renderBlock(blockDish);
+    }
+    const out=c.batch.enabled?Object.keys(c.batch.units).filter(id=>batchOf(id).soldOut):[];
+    if(out.join(',')!==(root.dataset.orderSoldOut||'')){
+      if(out.length)root.dataset.orderSoldOut=out.join(',');else delete root.dataset.orderSoldOut;
+      /* otros motores pueden marcar sus tarjetas: la lista de platos agotados hoy viaja en el evento */
+      window.dispatchEvent(new CustomEvent('restaurant:batch-change',{detail:{soldOut:out}}));
+    }
   }
 
   /* ---------- configuración ---------- */
@@ -394,7 +452,7 @@
     mount();
     if(keyFor()!==storeKey)load();          // otro restaurante, otra bolsa
     cat=M.catalog(dishes(),c);
-    bag=M.sanitize(bag,cat);save();
+    bag=M.clampBag(M.sanitize(bag,cat),c,soldToday());save();
     paint();
     if(detailOpen())renderBlock(detailDishId()||blockDish);
     else $$('[data-order-block]').forEach(n=>n.remove());
@@ -402,7 +460,7 @@
   const schedule=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(refresh)};
   document.addEventListener('restaurant:config-applied',schedule);
   window.addEventListener('restaurant:locale-change',schedule);
-  window.addEventListener('storage',e=>{if(mounted&&e.key===storeKey){load();commit()}});
+  window.addEventListener('storage',e=>{if(mounted&&(e.key===storeKey||e.key===batchKey())){load();commit()}});
 
   window.RestaurantOrder=Object.freeze({
     refresh,open,close,clear,dishes,
@@ -417,11 +475,17 @@
     bag:()=>JSON.parse(JSON.stringify(bag)),
     lastOrder:()=>lastOrder&&JSON.parse(JSON.stringify(lastOrder)),
     storageKey:()=>storeKey,
+    /* 5.16 · hornada */
+    batch:id=>batchOf(id),
+    batchKey:()=>batchKey(),
+    resetBatchDay(){sold={};soldDay=M.dayKey();saveSold();if(mounted)commit();return true},
     state(){
       const t=M.totals(bag,cat,c),info=mounted?checkoutInfo(t):null;
       return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras})),
         goal:t.goal,mode:c.output.mode,open:!!nodes.drawer?.classList.contains('is-open'),block:blockDish,
-        checkout:info&&{mode:info.mode,href:info.href,disabled:info.disabled},sent,reduced:reduced.matches};
+        checkout:info&&{mode:info.mode,href:info.href,disabled:info.disabled},sent,reduced:reduced.matches,
+        batch:{enabled:c.batch.enabled,day:soldDay,sold:{...soldToday()},
+          items:Object.fromEntries(Object.keys(c.batch.units).map(id=>{const b=batchOf(id);return [id,{units:b.units,sold:b.sold,inBag:b.inBag,left:b.left,soldOut:b.soldOut,low:b.low,text:b.text}]}))}};
     }
   });
   refresh();

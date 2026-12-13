@@ -33,6 +33,8 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 - **5.14 fusionado** (#128, 15/15 en verde y CLEAN).
 - **5.15 Toppings al cursor** (rama `feature/toppings-5-15`): módulo aparte `class25-chromatic-toppings.js`, apagado por defecto (`motion.chromaticToppings`); topping por producto en `dishes.N.toppings` o automático según ingredientes. Prueba `tests/variant-chromatic-toppings-e2e.mjs` 35/35 en los dos modos. Arreglo previo encontrado: un cambio en el Studio devolvía Chromatic al primer producto (ahora conserva el activo por id).
   - CI de #129: falló una vez la prueba de 5.3 con recursos locales («el color del mundo se interpola», un solo tono). Causa: muestreaba con `page.evaluate` cada 25 ms y, con el runner cargado, sólo caía una muestra a mitad de la transición. Ahora muestrea dentro de la página con `requestAnimationFrame` (32/32 en los dos modos). No es un fallo del motor.
+- **5.15 fusionado** (#129, 15/15 en verde y CLEAN tras arreglar la prueba de 5.3).
+- **5.16 Contador de hornada** (rama `feature/hornada-5-16`): nivel 1 en Pedido (`modules.order.batch`, apagado por defecto); vendido hoy en `restaurant-batch:<slug>`. Prueba `tests/variant-order-hornada-e2e.mjs` 40/40 en los dos modos. Nivel 2 (backend compartido) queda para la Fase C.
 - **Nota:** el balance de abajo está desfasado en cuatro puntos ya hechos: corte NAMI (#124), selector de medios con la biblioteca (#123), workflow de Pages retirado (#122) y roadmap al día (#121).
 
 ### Cierre 12/12/2026 (noche): las cuatro tareas aprobadas, en `main`
