@@ -333,8 +333,12 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
   if(!await card.evaluate(d=>d.open))await card.locator('summary').click();
   await card.locator(`[data-ord-variant-add="${A}"]`).click();
   await page.waitForFunction(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id).length===1,[KEY,A]);
+  /* el Studio se repinta en el siguiente frame (restaurant:config-applied → rAF): esperar al campo, no sólo a la configuración */
+  await card.locator(`[data-ord-variant-label="${A}:0"]`).waitFor({timeout:10000});
   await card.locator(`[data-ord-variant-add="${A}"]`).click();
   await page.waitForFunction(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id).length===2,[KEY,A]);
+  /* el Studio se repinta en el siguiente frame (restaurant:config-applied → rAF): esperar al campo, no sólo a la configuración */
+  await card.locator(`[data-ord-variant-label="${A}:1"]`).waitFor({timeout:10000});
   await card.locator(`[data-ord-variant-price="${A}:0"]`).fill('12,50');await card.locator(`[data-ord-variant-price="${A}:0"]`).dispatchEvent('change');
   await card.locator(`[data-ord-variant-label="${A}:1"]`).fill('Entera');await card.locator(`[data-ord-variant-label="${A}:1"]`).dispatchEvent('change');
   await card.locator(`[data-ord-variant-price="${A}:1"]`).fill('21');await card.locator(`[data-ord-variant-price="${A}:1"]`).dispatchEvent('change');
