@@ -10,6 +10,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
+- **13/12/2026:** fusionados #134 (Carta sincronizada con la foto de cada plato), #135 (Bodega con botellas reales) y #136 (Galería de presets, Biblioteca y surtidos de Arma tu plato). Abiertos #137 (fichas que no abrían en CI: dos causas, arregladas), #138 (Reservas rediseñadas con Open-Meteo) y #139 (Órbita de carta en `main`). **La CI está parada por el presupuesto de GitHub Actions agotado.** Detalle y orden de fusión en `docs/CONTINUAR-2026-12-12.md`.
 - **(Corregido 11/12, noche)** PR de esta línea: #64 a #87 abiertas en borrador (#79 lista, sin fallos), #88 y #89 cerradas por GitHub al quedar sus commits en `review/motores-27-30` (13.1). Ninguna fusionada en `main`, nada en Producción.
   - Motores: Class 27 a 43.
   - Además: el arreglo de «Módulos» (#68), este documento (#70), las pruebas con red y con recursos locales (#77) y el arreglo del guardado obsoleto en la Preview del Studio (#84).
