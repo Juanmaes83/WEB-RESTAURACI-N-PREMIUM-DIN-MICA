@@ -135,7 +135,7 @@ const cfg=(page,k)=>page.evaluate(k=>window.RestaurantStudioConfig.get(k),k);
   await page.locator('.sg-panel [data-sg-family=""]').click();
   await page.locator('.sg-panel .sg-search').fill('botella');
   const bot=await page.evaluate(()=>[...document.querySelectorAll('.sg-panel [data-sg-image]')].map(b=>b.dataset.sgImage));
-  check('biblioteca · buscar «botella» da las botellas de la bodega',bot.length===7&&bot.every(f=>/bodega\/botella-/.test(f)),bot.map(f=>f.split('/').pop()).join(','));
+  check('biblioteca · buscar «botella» da las botellas de la bodega',bot.length===CAT.familias.bodega.filter(x=>x.id.startsWith('botella-')).length&&bot.length>=8&&bot.every(f=>/bodega\/botella-/.test(f)),bot.map(f=>f.split('/').pop()).join(','));
   await page.locator('.sg-panel .sg-search').fill('');
   const pickFile=CAT.familias.pescados.find(x=>x.id==='lubina-brasa').file;
   await page.locator(`.sg-panel [data-sg-image="${pickFile}"]`).click();
