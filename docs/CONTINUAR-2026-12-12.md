@@ -11,9 +11,9 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 | #134 | Carta sincronizada: cada plato con su foto, más la traza `data-class6-open-trace` | Fusionado |
 | #136 | Studio: **Galería** con los 37 presets (DEMO y Laboratorio, «Cargar» con copia), **Módulos de esta web** (20 interruptores + «Editar»), **Biblioteca** (187 imágenes, 25 familias, «Poner en el plato…»), y en Arma tu plato el **surtido de ejemplo** (heladería, pastelería, chocolatería, tapas) | Fusionado |
 | #135 | Bodega: al activarla se ven las botellas reales | Fusionado |
-| #137 | Fichas que no abrían en el CI: causa encontrada y arreglada (ver abajo) | Abierta: CI sin presupuesto |
-| #138 | Reservas: foto, pasos, tiempo de Open-Meteo, preferencias de mesa, zonas redondas y editores en el Studio | Abierta: necesita #137 y CI |
-| #139 | Órbita de carta (de #63) en `main`, sin la capa de plataforma, con prueba propia (15/15 en los dos modos) | Abierta: CI sin presupuesto |
+| #137 | Fichas que no abrían en el CI: causa encontrada y arreglada (ver abajo) | **Fusionado 13/12** (42/42) |
+| #138 | Reservas: foto, pasos, tiempo de Open-Meteo, preferencias de mesa, zonas redondas y editores en el Studio | **Fusionado 13/12** (34/34; `class40` ya en verde con #137) |
+| #139 | Órbita de carta (de #63) en `main`, sin la capa de plataforma, con prueba propia (15/15 en los dos modos) | **Fusionado 13/12** (47/47); #63 cerrada |
 
 **Por qué fallaban las fichas de vez en cuando (class32/38/40/48)**
 
@@ -47,7 +47,9 @@ Además, 20 pruebas aceptaban los avisos con `d.accept()` sin capturar: un aviso
 - **Class 9 (escenas ancla):** las escenas 3 y 4 no corresponden a su plato.
 - **MAREA-CELLAR:** no hay foto de botella de cerveza; hay que generarla, con OK del usuario.
 
-**BLOQUEO (13/12, mediodía): presupuesto de GitHub Actions agotado.**
+**RESUELTO (13/12, tarde).** El usuario subió el presupuesto de Actions a 85 USD, de los que había gastados 70. Se relanzó el CI de #137 y se fusionaron #137, #138 y #139, todas con la CI completa en verde. Se cerró #63. Lo que queda del presupuesto es poco: si los jobs vuelven a fallar en 2–3 s, parar y avisar (ver la memoria `github-actions-budget`).
+
+~~**BLOQUEO (13/12, mediodía): presupuesto de GitHub Actions agotado.**~~ (histórico)
 - Todos los jobs fallan en 2–3 s sin ejecutar ningún paso. La anotación dice: «The job was not started because an Actions budget is preventing further use».
 - No es un fallo de código. Mientras dure, no se fusiona nada, porque la regla exige CI en verde.
 - Lo resuelve el dueño de la cuenta: GitHub → Settings → Billing → Budgets, o esperar a que se renueve el ciclo.
