@@ -184,6 +184,26 @@
       field('Fotos de los platos',{value:S.crop,path:`${P}.stage.crop`,options:[['none','Recortadas (fondo transparente)'],['round','Con fondo: recortar en círculo']]}),
       field('Color de la bandeja',{type:'color',value:S.surface,path:`${P}.stage.surface`}),
       field('Color del borde',{type:'color',value:S.rim,path:`${P}.stage.rim`}));
+    /* Surtido de ejemplo: llena la caja (o el menú) con un surtido DEMO de la biblioteca, el mismo
+       de su preset. Así la heladería, los bombones o las tapas se prueban desde aquí, sin importar nada. */
+    const SURTIDOS=[['','Elige un surtido…'],['DEMO-HELADERIA','Heladería · tarrinas y cucuruchos'],['DEMO-PASTELERIA','Pastelería · bombones, macarons y trufas'],
+      ['DEMO-CHOCOLATERIA','Chocolatería · tabletas'],['DEMO-TAPAS','Taberna · caja de tapas']];
+    const sample=el('label','cps-field cps-sample');sample.append(el('span','','Surtido de ejemplo (fotos DEMO de la biblioteca)'));
+    const pick=el('select');pick.dataset.cpsSample='1';SURTIDOS.forEach(([v,t])=>{const o=el('option','',t);o.value=v;pick.append(o)});
+    const sampleNote=el('small','cps-sample-note','');sample.append(pick,sampleNote);
+    pick.addEventListener('change',async()=>{
+      const id=pick.value;if(!id)return;pick.disabled=true;sampleNote.textContent='Cargando…';
+      try{
+        const j=await (await fetch(`presets/demo/${id}.json`,{cache:'no-cache'})).json();
+        const src=j?.config?.modules?.composer;if(!src)throw new Error('sin composer');
+        const now=window.RestaurantStudioConfig.get(KEY)||{};
+        window.RestaurantStudioConfig.set(KEY,{...now,...JSON.parse(JSON.stringify(src)),enabled:true});
+        sampleNote.textContent=`Cargado: ${pick.selectedOptions[0].textContent}. Puedes cambiar cada pieza abajo.`;
+        document.documentElement.dataset.composerSample=id;
+      }catch(e){console.error('[composer] surtido',e);sampleNote.textContent='No se pudo cargar el surtido.'}
+      finally{pick.disabled=false;pick.value='';render()}
+    });
+    g.append(sample);
     const menuBox=el('div','cps-mode cps-mode-menu');
     menuBox.append(el('h4','','Grupos del menú'),field('Texto para «sin plato» en un grupo opcional',{value:L.none,path:`${P}.labels.none`}));
     const groups=el('div','cps-list');groups.dataset.cpsGroups='1';menuBox.append(groups);

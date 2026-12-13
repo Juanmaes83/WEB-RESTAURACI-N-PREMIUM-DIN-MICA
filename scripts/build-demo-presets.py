@@ -166,6 +166,9 @@ for it in man:
     j = jobs[it['id']]; f = it['family']
     cat['familias'].setdefault(f, []).append({"id": it['id'], "es": it['es'], "en": it['en'], "file": j.get('file'), "sha256": j.get('sha256'),
                                               "job": j.get('job'), "motor": it.get('tags', {}).get('engine')})
+    sp = j.get('sinPlato')  # versión recortada sin plato (Medidor, Rayos X): también va a la biblioteca
+    if sp: cat['familias'][f].append({"id": it['id'] + '-sin-plato', "es": it['es'] + ' (sin plato)', "en": it['en'] + ' (no plate)', "file": sp['file'],
+                                      "sha256": sp['sha256'], "job": j.get('job'), "motor": it.get('tags', {}).get('engine'), "de": it['id']})
 cat['presets'] = {pid: {"file": f"presets/demo/{pid.upper()}.json", "modulos": sorted(p['config']['modules'])} for pid, p in P_.items()}
 json.dump(cat, open(P('assets', 'biblioteca', 'catalogo.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 

@@ -245,7 +245,7 @@ const hoverUi=page=>page.evaluate(()=>{
   const cid=s.order[1][4],cit=E.items.find(i=>i.id===cid);
   await page.mouse.click(at(s,1,4).x,at(s,1,4).y);
   await page.waitForFunction(id=>document.documentElement.dataset.dishDetail==='open'&&document.querySelector('#detail-visual .orbit-dish')?.dataset.id===id,cit.dishId,{timeout:15000}).catch(()=>{});
-  const opened=await page.evaluate(()=>({open:document.documentElement.dataset.dishDetail,id:document.querySelector('#detail-visual .orbit-dish')?.dataset.id,moving:window.RestaurantMenuWall.state().moving}));
+  const opened=await page.evaluate(()=>({open:document.documentElement.dataset.dishDetail,id:document.querySelector('#detail-visual .orbit-dish')?.dataset.id,moving:window.RestaurantMenuWall.state().moving,trace:document.documentElement.dataset.class6OpenTrace||null}));
   check('clic · sin arrastrar abre la ficha compartida de ESE plato (y no mueve nada)',opened.open==='open'&&opened.id===cit.dishId&&!opened.moving,JSON.stringify(opened));
   await page.screenshot({path:path.join(OUT,'d-04-ficha.png')});
   await page.keyboard.press('Escape');
