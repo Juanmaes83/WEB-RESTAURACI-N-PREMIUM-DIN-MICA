@@ -87,6 +87,9 @@ async function journey(label,viewport,{isMobile=false}={}){
 
   check(`${label} · layout ${isMobile?'mobile':'desktop'}`,s0.layout===(isMobile?'mobile':'desktop'),s0.layout);
   check(`${label} · ${n} platos en la carta (los del Project State)`,n>=3,names.join(','));
+  const own=await page.evaluate(()=>{const s=window.RestaurantSyncedCatalog.state(),D=window.RestaurantStudioConfig.get('dishes');
+    return s.frames.map(f=>{const d=D.find(x=>x.id===f.id);return {id:f.id,ok:!!d&&(d.catalog?.view?.src?f.src===d.catalog.view.src:f.src===d.image)}})});
+  check(`${label} · cada vista es la foto de SU plato, no una escena de otro`,own.length===n&&own.every(o=>o.ok),own.filter(o=>!o.ok).map(o=>o.id).join(',')||'todas');
 
   /* 1 · dos trayectorias */
   check(`${label} · a mitad de tramo la lista va por la mitad y la vista apenas ha salido`,

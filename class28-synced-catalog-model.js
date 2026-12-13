@@ -19,7 +19,9 @@
                               motion{lag, blur}}
      dishes[i].catalog     = {caption, packshot:{src|ref,alt}, view:{src|ref,kind,alt}}
    Con `catalog` ausente se usan campos que el plato ya tiene: depthCarousel.asset o
-   image para el recorte; anchorScene.image o image para la vista.
+   image para el recorte; image (la foto del plato, la que el restaurante edita en
+   Platos) para la vista, y anchorScene.image sólo si el plato no tiene foto. Las escenas
+   de mano y bol no siempre son ese plato: la 3 es un pulpo y la 4 un poke.
 */
 (function(root,factory){
   const api=factory();
@@ -74,7 +76,7 @@
     return pick.map(d=>{
       const c=d.catalog||{};
       const packshot=media(c.packshot,d.depthCarousel&&d.depthCarousel.asset||d.image);
-      const view=media(c.view,d.anchorScene&&d.anchorScene.image||d.image);
+      const view=media(c.view,d.image||d.anchorScene&&d.anchorScene.image);
       if(!packshot||!view)return null;
       return {id:d.id,name:str(d.name),meta:str(d.meta),price:str(d.price),
         caption:typeof c.caption==='string'?c.caption:str(d.short),packshot,view};
