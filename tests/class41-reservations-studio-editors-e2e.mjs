@@ -46,6 +46,12 @@ const wxCalls=[],ownCalls=[],OWN='https://prevision.restaurante.test/tiempo';
 await page.route('https://prevision.restaurante.test/**',r=>{ownCalls.push(r.request().url());const d=new URL(r.request().url()).searchParams.get('start_date');
   r.fulfill({json:{hourly:{time:Array.from({length:24},(_,h)=>`${d}T${String(h).padStart(2,'0')}:00`),temperature_2m:Array(24).fill(21),
     precipitation_probability:Array(24).fill(0),weather_code:Array(24).fill(0),wind_speed_10m:Array(24).fill(6)}}})});
+/* MET Norway (la fuente de serie): serie horaria UTC fija, «lluvia débil» a 17 °C */
+const metCalls=[];
+await page.route('**/api.met.no/**',r=>{const u=new URL(r.request().url());metCalls.push({lat:u.searchParams.get('lat'),lon:u.searchParams.get('lon'),path:u.pathname,headers:r.request().headers()});
+  const h0=Math.floor(Date.now()/36e5)*36e5-36e5*24;
+  r.fulfill({json:{properties:{timeseries:Array.from({length:24*12},(_,i)=>({time:new Date(h0+i*36e5).toISOString().replace('.000Z','Z'),
+    data:{instant:{details:{air_temperature:17.2,wind_speed:2}},next_1_hours:{summary:{symbol_code:'lightrain'},details:{precipitation_amount:0.4}}}}))}}})});
 await page.route('**/api.open-meteo.com/**',r=>{const u=new URL(r.request().url());wxCalls.push({lat:u.searchParams.get('latitude'),lon:u.searchParams.get('longitude')});
   const d=u.searchParams.get('start_date');
   r.fulfill({json:{hourly:{time:Array.from({length:24},(_,h)=>`${d}T${String(h).padStart(2,'0')}:00`),temperature_2m:Array(24).fill(19),
@@ -162,7 +168,7 @@ const LAT=40.4168,LON=-3.7038,PLACE='Madrid';
   wxCalls.length=0;
   await openDialog();await sleep(600);
   let s=await st();
-  check('tiempo · apagado en el Studio: no se pide nada a Open-Meteo y no se ve',s.weatherState==='off'&&wxCalls.length===0,`${s.weatherState} · ${wxCalls.length} peticiones`);
+  check('tiempo · apagado en el Studio: no se pide nada a ninguna fuente y no se ve',s.weatherState==='off'&&wxCalls.length===0&&metCalls.length===0,`${s.weatherState} · ${wxCalls.length+metCalls.length} peticiones`);
   await closeDialog();
   await openPanel();
   await toggle(`[data-rvs-path="${KEY}.weather.enabled"]`,true);
@@ -170,9 +176,26 @@ const LAT=40.4168,LON=-3.7038,PLACE='Madrid';
   await typeIn(`[data-rvs-path="${KEY}.weather.lat"]`,LAT);
   await typeIn(`[data-rvs-path="${KEY}.weather.lon"]`,LON);
   const w=await cfg('.weather');
+  const provUi=await S(`[data-rvs-path="${KEY}.weather.provider"]`).inputValue();
   await closeStudio();
+  /* de serie: MET Norway, gratis también para uso comercial */
   await openDialog();
   await page.waitForFunction(()=>['forecast','far','none'].includes(window.RestaurantReservations.state().weatherState),null,{timeout:10000}).catch(()=>{});
+  s=await st();
+  const met=metCalls.at(-1)||{};
+  const credit=await page.evaluate(()=>{const a=document.querySelector('#reservations .rv-wx-src');return a?{text:a.textContent,href:a.href}:null});
+  check('tiempo · fuente de serie MET Norway: se pide con ESAS coordenadas (4 decimales), petición simple, y se cita «MET Norway» con enlace',
+    provUi==='met-norway'&&s.weatherState==='forecast'&&Number(met.lat)===LAT&&Number(met.lon)===LON&&/locationforecast\/2\.0\/compact$/.test(met.path||'')&&
+    !Object.keys(met.headers||{}).some(h=>/^x-|authorization/i.test(h))&&s.weather?.temp===17&&s.weather?.text==='Lluvia débil'&&s.weather?.mm===0.4&&
+    /MET Norway/.test(credit?.text||'')&&/^https:\/\/api\.met\.no\/?$/.test(credit?.href||'')&&wxCalls.length===0,
+    JSON.stringify({provUi,state:s.weatherState,met:{lat:met.lat,lon:met.lon,path:met.path},w:s.weather,credit}));
+  await closeDialog();
+  /* Open-Meteo, a elegir en el Studio */
+  await openPanel();
+  await S(`[data-rvs-path="${KEY}.weather.provider"]`).selectOption('open-meteo');await settle();
+  await closeStudio();
+  await openDialog();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().weather?.provider==='open-meteo',null,{timeout:10000}).catch(()=>{});
   s=await st();
   const asked=wxCalls.at(-1)||{};
   check('tiempo · encendido con lugar y coordenadas del Studio: se pide con ESAS coordenadas y se enseña la previsión',
@@ -192,7 +215,8 @@ const LAT=40.4168,LON=-3.7038,PLACE='Madrid';
   check('tiempo · aviso de licencia en el Studio y «Servidor de la previsión» propio: se le pide a ESE servidor, con sus parámetros y las coordenadas',
     /no comercial/i.test(lic)&&(await cfg('.weather')).endpoint===OWN+'?plan=pro'&&s.weatherState==='forecast'&&/[?]plan=pro&latitude=40\.4168&longitude=-3\.7038/.test(own),own);
   await closeDialog();
-  await openPanel();await typeIn(`[data-rvs-path="${KEY}.weather.endpoint"]`,'');await closeStudio();
+  await openPanel();await typeIn(`[data-rvs-path="${KEY}.weather.endpoint"]`,'');
+  await S(`[data-rvs-path="${KEY}.weather.provider"]`).selectOption('met-norway');await settle();await closeStudio();
   await openDialog();
   /* la ficha de la mesa enseña las preferencias corregidas */
   await page.evaluate(()=>window.RestaurantReservations.select('s2'));await settle();
@@ -214,7 +238,7 @@ const LAT=40.4168,LON=-3.7038,PLACE='Madrid';
   const r=await page.evaluate(([k,id])=>{const c=window.RestaurantStudioConfig.get(k),M=window.RestaurantReservationsModel,s=M.normalize(c);
     return {shape:c.plan.zones[0].shape,closed:c.service.closed,cover:c.cover?.src,wx:c.weather,prefs:M.prefsOf(s,s.tables.find(t=>t.id===id))}},[KEY,'s2']);
   check('recarga · forma de zona, día cerrado, foto, tiempo y preferencias siguen guardados',
-    r.shape==='round'&&r.closed.includes(CLOSED)&&r.cover===COVER&&r.wx.enabled===true&&Number(r.wx.lat)===LAT&&r.prefs.includes(PREF_ON)&&!r.prefs.includes(PREF_OFF),JSON.stringify(r));
+    r.shape==='round'&&r.closed.includes(CLOSED)&&r.cover===COVER&&r.wx.enabled===true&&Number(r.wx.lat)===LAT&&r.wx.provider==='met-norway'&&r.prefs.includes(PREF_ON)&&!r.prefs.includes(PREF_OFF),JSON.stringify(r));
   await openPanel();
   const ui=await page.evaluate(k=>({shape:document.querySelector('#studio [data-rvs-zone-field="0:shape"]')?.value,
     lat:document.querySelector(`#studio [data-rvs-path="${k}.weather.lat"]`)?.value,

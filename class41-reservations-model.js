@@ -65,7 +65,7 @@
       name:'Nombre',email:'Email',phone:'Teléfono',notes:'Notas',none:'No hay mesas libres con esos datos.',
       prefs:'Prefiero',anyPref:'Me da igual',ventana:'Junto a la ventana',barra:'Cerca de la barra',tranquila:'Rincón tranquilo',terraza:'Al aire libre',
       noPref:'Ninguna mesa libre con esa preferencia a esta hora: prueba otra hora o zona.',
-      weather:'Previsión',weatherFar:'Aún no hay previsión para ese día: llega 16 días antes.',
+      weather:'Previsión',weatherFar:'Aún no hay previsión para ese día: llega {dias} días antes.',
       weatherRain:'Probable lluvia a esa hora: la terraza podría no abrir.',weatherSource:'Previsión de Open-Meteo',
       steps:'Cuándo|Tu mesa|Tus datos',coverDemo:'Imagen de demostración'
     },
@@ -77,8 +77,9 @@
     start:'',
     view3d:true,
     cover:null,coverDemo:false,
-    /* el tiempo del día y la hora elegidos, en las coordenadas DEL RESTAURANTE (Open-Meteo) */
-    weather:{enabled:false,lat:null,lon:null,place:'',endpoint:''},
+    /* el tiempo del día y la hora elegidos, en las coordenadas DEL RESTAURANTE. Fuente de serie:
+       MET Norway (gratis también para uso comercial); Open-Meteo, a elegir en el Studio */
+    weather:{enabled:false,lat:null,lon:null,place:'',endpoint:'',provider:'met-norway'},
     demo:{busy:[],free:[],rate:28,holdSeconds:0}
   });
 
@@ -110,7 +111,8 @@
     const lat=num(o.lat,NaN),lon=num(o.lon,NaN),ok=Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
     const ep=str(o.endpoint);
     return {enabled:o.enabled===true&&ok,lat:ok?+lat.toFixed(4):null,lon:ok?+lon.toFixed(4):null,place:str(o.place),
-      endpoint:/^https:\/\/[^\s]+$/.test(ep)?ep.replace(/\/+$/,''):''};
+      endpoint:/^https:\/\/[^\s]+$/.test(ep)?ep.replace(/\/+$/,''):'',
+      provider:o.provider==='open-meteo'?'open-meteo':'met-norway'};
   }
   function normalize(raw){
     const r=raw&&typeof raw==='object'?raw:{},D=DEFAULTS;

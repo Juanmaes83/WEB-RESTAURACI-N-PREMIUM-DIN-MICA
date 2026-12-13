@@ -508,18 +508,22 @@
     if(!W?.enabled||!view.open||!view.date){wx=null;box.hidden=true;box.dataset.rvWx='off';syncCover();return}
     box.hidden=false;box.dataset.rvWx='loading';box.classList.add('is-loading');syncCover();
     let r=null;
-    try{await loadWeather();r=await window.RestaurantReservationsWeather.forecast({lat:W.lat,lon:W.lon,date:view.date,time:view.time||'20:00',endpoint:W.endpoint||undefined})}
+    try{await loadWeather();r=await window.RestaurantReservationsWeather.forecast({lat:W.lat,lon:W.lon,date:view.date,time:view.time||'20:00',endpoint:W.endpoint||undefined,provider:W.provider||'met-norway'})}
     catch(e){r=null}
     if(seq!==wxSeq||!refs.weather)return;
     wx=r;box.classList.remove('is-loading');box.replaceChildren();
     const L=settings.labels;
     if(!r){box.hidden=true;box.dataset.rvWx='none'}
-    else if(r.kind==='far'){box.append(el('span','rv-wx-far',L.weatherFar));box.dataset.rvWx='far'}
+    /* «llega N días antes»: N es el alcance de la fuente elegida (también en textos guardados con «16») */
+    else if(r.kind==='far'){const H=window.RestaurantReservationsWeather.source?.(W.provider)?.horizon??16;
+      box.append(el('span','rv-wx-far',String(L.weatherFar).replace('{dias}',H).replace(/\b16 días\b/,`${H} días`)));box.dataset.rvWx='far'}
     else{
       const ic=el('span','rv-wx-icon');ic.innerHTML=window.RestaurantReservationsWeather.icon(r.icon);
       const main=el('span','rv-wx-main');main.append(el('strong','rv-wx-temp',`${r.temp}°`),el('span','rv-wx-text',r.text));
-      const sub=el('span','rv-wx-sub',[`${L.weather} · ${M().dateLabel(view.date)} · ${r.hour}`,r.rain!=null?`lluvia ${r.rain} %`:''].filter(Boolean).join(' · '));
-      const src=el('a','rv-wx-src',L.weatherSource);src.href='https://open-meteo.com/';src.target='_blank';src.rel='noopener noreferrer';
+      const sub=el('span','rv-wx-sub',[`${L.weather} · ${M().dateLabel(view.date)} · ${r.hour}`,r.rain!=null?`lluvia ${r.rain} %`:r.mm>0?`lluvia ${String(r.mm).replace('.',',')} mm`:''].filter(Boolean).join(' · '));
+      /* la atribución la exige la licencia de cada fuente (CC BY 4.0): no se puede quitar */
+      const SRC=window.RestaurantReservationsWeather.source?.(r.provider||W.provider)||{text:L.weatherSource,href:'https://open-meteo.com/'};
+      const src=el('a','rv-wx-src',r.provider==='met-norway'?SRC.text:L.weatherSource);src.href=SRC.href;src.target='_blank';src.rel='noopener noreferrer';
       box.append(ic,main,sub,src);box.dataset.rvWx='forecast';
       box.setAttribute('aria-label',`${L.weather}: ${r.temp} grados, ${r.text}${r.rain!=null?`, lluvia ${r.rain} %`:''}`);
     }

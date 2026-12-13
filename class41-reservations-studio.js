@@ -270,9 +270,10 @@
       field('Lugar',{value:s.weather.place,path:`${P}.weather.place`,attrs:{placeholder:'Alicante'}}),
       field('Latitud del restaurante',{type:'number',value:s.weather.lat??'',path:`${P}.weather.lat`,attrs:{step:'0.0001',min:'-90',max:'90'},parse:v=>v===''?null:Number(v)}),
       field('Longitud del restaurante',{type:'number',value:s.weather.lon??'',path:`${P}.weather.lon`,attrs:{step:'0.0001',min:'-180',max:'180'},parse:v=>v===''?null:Number(v)}),
+      field('Fuente de la previsión',{value:s.weather.provider,path:`${P}.weather.provider`,options:[['met-norway','MET Norway · gratis, también para uso comercial (recomendada)'],['open-meteo','Open-Meteo · gratis sólo NO comercial, o tu propio servidor Open-Meteo']]}),
       field('Servidor de la previsión (opcional, https)',{value:s.weather.endpoint,path:`${P}.weather.endpoint`,attrs:{placeholder:'https://api.open-meteo.com/v1/forecast',inputmode:'url'}}),
-      el('p','studio-help','Previsión de Open-Meteo (open-meteo.com), datos CC BY 4.0: se cita en el diálogo. Sólo se envían las coordenadas del restaurante y la fecha, al abrir las reservas. Llega hasta 16 días; más allá, se dice que aún no hay previsión.'),
-      el('p','studio-help rvs-licence','Licencia: la API gratuita de Open-Meteo es sólo para uso NO comercial, y la web de un restaurante suele contar como comercial. Para publicarlo, contrata su plan comercial y pon aquí la dirección de un servidor tuyo que llame a su API con tu clave. La clave nunca va en la página: quien la vea podría gastar tu plan. Vacío = la API gratuita (válida para la demo).'));
+      el('p','studio-help','MET Norway (Instituto Meteorológico de Noruega, api.met.no): gratis y sin clave también para una web comercial; datos CC BY 4.0, se cita en el diálogo. Llega hasta 9 días. Sólo se envían las coordenadas del restaurante, al abrir las reservas.'),
+      el('p','studio-help rvs-licence','Licencia: la API gratuita de Open-Meteo es sólo para uso NO comercial. Open-Meteo es código abierto: con un servidor Open-Meteo propio (o un plan comercial detrás de tu servidor, sin clave en la página) pon su dirección arriba. MET Norway pide que su tráfico desde webs sea poco (si crece, un servidor intermedio con caché) y que se le cite: el diálogo ya lo hace.'));
     const zones=el('div','rvs-list');zones.dataset.rvsZones='1';
     const feats=el('div','rvs-list');feats.dataset.rvsFeatures='1';
     const mini=el('div','rvs-minibox');mini.dataset.rvsMiniBox='1';

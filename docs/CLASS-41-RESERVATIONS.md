@@ -151,3 +151,26 @@ Fuentes: https://open-meteo.com/en/terms, https://open-meteo.com/en/pricing y ht
   - cambiar la dirección vuelve a pedir la previsión;
   - vacío, se usa la API gratuita, válida para la demo.
 - **Decisión pendiente del dueño:** contratar el plan comercial y montar el servidor, o apagar «Enseñar el tiempo» en producción.
+
+## Tiempo previsto sin pagar: MET Norway (13/12/2026)
+
+El usuario no quiere pagar el plan comercial de Open-Meteo. La fuente de serie pasa a ser **MET Norway** (`api.met.no`, Instituto Meteorológico de Noruega, Locationforecast 2.0 compact). Sus condiciones las leí el 13/12/2026:
+
+- **Gratis y sin clave, también para uso comercial.** Datos con licencia NLOD 2.0 y CC BY 4.0.
+- **Atribución obligatoria.** El diálogo enseña «Datos de MET Norway (CC BY 4.0)» con enlace a `https://api.met.no/`.
+- **Identificación.** Una web de poco tráfico puede llamar desde el navegador con peticiones simples; se identifica con la cabecera `Origin`, que pone el navegador. No admiten preflight ni cabeceras propias, y la petición no lleva ninguna.
+- **Límites.** Menos de 20 peticiones por segundo en total, y no repetir antes de `Expires`. Aquí se hace una petición por restaurante y visita, y solo al abrir las reservas. Si el tráfico crece, piden un servidor intermedio con caché; su dirección va en «Servidor de la previsión».
+- **Alcance.** Unos 9 días. Más allá, el diálogo dice «llega 9 días antes».
+- **Sus condiciones las acepta una persona responsable**, no un agente. **El dueño debe leerlas y aceptarlas antes de publicar:** https://api.met.no/doc/TermsOfService
+
+**Open-Meteo sigue disponible** en el Studio («Fuente de la previsión»). Su API gratuita es solo para uso no comercial, pero su **código es abierto (AGPL)**: un servidor Open-Meteo propio se pone en «Servidor de la previsión».
+
+**Diferencias con Open-Meteo**
+- MET da horas UTC. Se elige la entrada más cercana a la hora pedida, con un máximo de 3 h; pasados ~2,5 días, la serie es de 6 en 6 horas.
+- La hora pedida se interpreta en el reloj de quien reserva.
+- La versión compact no trae probabilidad de lluvia: se enseña la lluvia prevista en mm.
+- El aviso de lluvia en terraza usa el mismo código WMO equivalente, así que funciona igual con las dos fuentes.
+
+**Pruebas**
+- `tests/class41-reservations-e2e.mjs`: adaptador de MET (hora UTC → local, símbolo → texto/icono/código, mm, viento en km/h, alcance, fallo → nada). Las páginas simulan las dos fuentes.
+- `tests/class41-reservations-studio-editors-e2e.mjs`: fuente de serie MET con las coordenadas del Studio, petición simple y cita con enlace; cambio a Open-Meteo y servidor propio; persistencia de la fuente.
