@@ -1,0 +1,44 @@
+name: Variante 5.10 · Caja de regalo (Caja mixta + Pedido)
+
+on:
+  pull_request:
+    paths:
+      - 'class35-composer-model.js'
+      - 'class35-composer-engine.js'
+      - 'class35-composer-studio.js'
+      - 'class32-order-engine.js'
+      - 'styles-v35.css'
+      - 'tests/variant-caja-regalo-e2e.mjs'
+      - 'tests/class35-composer-e2e.mjs'
+      - 'tests/class32-order-e2e.mjs'
+      - '.github/workflows/variante-caja-regalo.yml'
+  push:
+    branches:
+      - feature/caja-regalo
+
+jobs:
+  caja-regalo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis
+        run: |
+          for f in class35-composer-model.js class35-composer-engine.js class35-composer-studio.js class32-order-engine.js tests/variant-caja-regalo-e2e.mjs; do node --check "$f"; done
+      - name: Instalar Playwright (Chromium) y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Variante 5.10 · con red
+        run: node tests/variant-caja-regalo-e2e.mjs
+      - name: Variante 5.10 · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/variant-caja-regalo-e2e.mjs
+      - name: Regresión · Arma tu plato y Caja mixta (Class 35)
+        run: node tests/class35-composer-e2e.mjs
+      - name: Regresión · Pedido (Class 32)
+        run: node tests/class32-order-e2e.mjs

@@ -41,7 +41,7 @@
     'assets/anchor-scenes/runtime/scene-01-gamba-roja.webp',
     'assets/depth-carousel/dish-03-food.webp',
     'assets/depth-carousel/dish-05-food.webp',
-    'assets/anchor-scenes/runtime/scene-03-brasa-pulpo.webp',
+    'assets/anchor-scenes/runtime/scene-03-alcachofa-brasa.webp',
     'assets/depth-carousel/dish-02-food.webp',
     'assets/depth-carousel/dish-06-food.webp',
     'assets/anchor-scenes/runtime/scene-05-presa-iberica.webp',

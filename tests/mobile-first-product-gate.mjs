@@ -114,7 +114,7 @@ for(const engine of (process.env.BROWSERS||'chromium,webkit').split(',')){
   if(engine==='chromium'&&mobile)for(const mode of ['elegant','half-orbit','urban','orbital-food'])await step(`${mode} gestures`,async()=>{
     await page.evaluate(mode=>{RestaurantStudioConfig.set('motion.orbitalStyle',mode);RestaurantMotionStudio.publish()},mode);
     await page.waitForTimeout(650);
-    if(mode==='half-orbit')await page.waitForFunction(()=>RestaurantHalfOrbit.state().ready);
+    if(mode==='half-orbit')await page.waitForFunction(()=>window.RestaurantHalfOrbit?.state?.().ready);
     for(const [name,dx,dy] of [['vertical',5,-240],['horizontal',-175,5],['diagonal',-8,-220]]){
       const evidence=await touch(page,dx,dy);(run.gestures??=[]).push({mode,name,...evidence});
       check(`${mode} ${name}`,name==='horizontal'?evidence.after.index!==evidence.before.index&&Math.abs(evidence.after.scroll-evidence.before.scroll)<8:evidence.after.scroll-evidence.before.scroll>100&&evidence.after.index===evidence.before.index,evidence);

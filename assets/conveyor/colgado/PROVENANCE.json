@@ -1,0 +1,258 @@
+{
+  "note": "IMÁGENES GENERADAS PARA DEMOSTRACIÓN (DEMO). No son fotos de un comercio real ni de su producto. Una charcutería u obrador real debe usar sus propias fotos.",
+  "generatedOn": "2026-12-12",
+  "authorizedBy": "el usuario autorizó en la sesión generar fotos de piezas de charcutería y obrador con Nano Banana 2",
+  "cost": "2 créditos por imagen a 2k (10 imágenes · 20 créditos) + recorte de fondo (~1 crédito cada uno)",
+  "items": [
+    {
+      "file": "assets/conveyor/colgado/charcuteria/jamon-iberico.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a whole Spanish acorn-fed Iberian ham leg (jamón ibérico de bellota) with its black hoof pointing up, hanging vertically from a short natural cotton string loop tied around the hoof at the top center; the string rises straight up and is cut off exactly at the top edge of the frame. Golden-amber fat, deep red cured skin, natural texture. The entire piece fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no rail, no text, no labels.",
+      "generationJob": "b47cf295-6803-4427-8849-1379b306406c",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104636_b47cf295-6803-4427-8849-1379b306406c.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "61ff4ac5-9d50-4a68-ba67-857bbff0e21d",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104743_61ff4ac5-9d50-4a68-ba67-857bbff0e21d.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        260,
+        900
+      ],
+      "bytes": 54760,
+      "sha256": "b0bb90deade40bf96123cd46b4454ffe84e130214fa829dd7de77d22ea97d3b0"
+    },
+    {
+      "file": "assets/conveyor/colgado/charcuteria/chorizo-herradura.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a Spanish Iberian chorizo sausage in a horseshoe shape (chorizo en herradura / sarta), deep paprika red with natural casing and white marbling, hanging from a short natural cotton string loop tied at the top center where both ends meet; the string rises straight up and is cut off exactly at the top edge of the frame. Entire piece fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "4058c270-4aab-4662-ae61-cdec1bcb6321",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104633_4058c270-4aab-4662-ae61-cdec1bcb6321.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "358ec5e0-7f9c-46de-882e-bb599d698a21",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104815_358ec5e0-7f9c-46de-882e-bb599d698a21.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        456,
+        900
+      ],
+      "bytes": 64400,
+      "sha256": "44f3c52eced9e7bca436bc04c49eaf60568488a8bb090afd1ed666c70134eee9"
+    },
+    {
+      "file": "assets/conveyor/colgado/charcuteria/salchichon.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a long Spanish cured salchichón sausage with a dusty white bloom on its casing and visible peppercorns, tied with natural cotton twine netting, hanging vertically from a short twine loop at the top center; the twine rises straight up and is cut off exactly at the top edge of the frame. Entire piece fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "858ef27d-9818-4a9e-b89c-f0777aa40666",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104636_858ef27d-9818-4a9e-b89c-f0777aa40666.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "0f7ecbc8-63ef-43cf-9c54-b22546df5d14",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104816_0f7ecbc8-63ef-43cf-9c54-b22546df5d14.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        157,
+        900
+      ],
+      "bytes": 45612,
+      "sha256": "9b4e2c916f5572fce3cee9b678d3dce4fb04c465eb07811f10a0e482813357bb"
+    },
+    {
+      "file": "assets/conveyor/colgado/charcuteria/lomo-embuchado.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a whole Spanish Iberian lomo embuchado (cured pork loin) coated in paprika, deep red-orange, wrapped in natural casing and tied with cotton twine at intervals, hanging vertically from a short twine loop at the top center; the twine rises straight up and is cut off exactly at the top edge of the frame. Entire piece fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "ac632dc6-edc6-4b14-89c0-f772eb865109",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104633_ac632dc6-edc6-4b14-89c0-f772eb865109.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "05165b92-7aed-4d4d-b3d2-29eb858b63e3",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104817_05165b92-7aed-4d4d-b3d2-29eb858b63e3.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        179,
+        900
+      ],
+      "bytes": 56698,
+      "sha256": "a05c7fbe1a3ae724c7561c01712cd668c076388fcba1d457eb3c31b533d57213"
+    },
+    {
+      "file": "assets/conveyor/colgado/charcuteria/queso-oveja.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a cured Spanish sheep's milk cheese wheel with a natural pleita-patterned rind, held in a loose natural cotton net bag, hanging vertically from a short cotton string at the top center; the string rises straight up and is cut off exactly at the top edge of the frame. Entire piece fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "09120d53-882f-4c45-876b-f172f7ae6a60",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104634_09120d53-882f-4c45-876b-f172f7ae6a60.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "75286907-fb62-4e54-ba17-06d7ee2d8b53",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104818_75286907-fb62-4e54-ba17-06d7ee2d8b53.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        481,
+        900
+      ],
+      "bytes": 90040,
+      "sha256": "4c534a059e0b0643e7d929646e26cf88fc90404c9304a6b9ec810838bc0fcb33"
+    },
+    {
+      "file": "assets/conveyor/colgado/charcuteria/morcilla.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a Spanish morcilla de cebolla (dark blood sausage) bent in a gentle U shape, glossy deep burgundy-black casing, tied with cotton twine, hanging from a short natural twine loop at the top center; the twine rises straight up and is cut off exactly at the top edge of the frame. Entire piece fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "199043de-9dc5-491f-9849-c19fa4b80caf",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104635_199043de-9dc5-491f-9849-c19fa4b80caf.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "1ce216d2-4a4b-464a-9271-2519c445e1ad",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104820_1ce216d2-4a4b-464a-9271-2519c445e1ad.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        380,
+        900
+      ],
+      "bytes": 56640,
+      "sha256": "63e5ca2a0bbcf8dc833768de5ec43388420125c53159d1666fbd0fa71d6ac164"
+    },
+    {
+      "file": "assets/conveyor/colgado/obrador/rosca-masa-madre.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a rustic sourdough bread ring (rosca de pan de masa madre) with a deeply caramelized crackled crust and flour dusting, hanging from a short natural cotton string loop threaded through the ring at the top center; the string rises straight up and is cut off exactly at the top edge of the frame. Entire bread fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "a7bcd002-9cbb-4189-af2c-5d8be922df3d",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104636_a7bcd002-9cbb-4189-af2c-5d8be922df3d.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "12c94b52-f61f-4d6c-abb0-58d94f17d908",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104821_12c94b52-f61f-4d6c-abb0-58d94f17d908.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        613,
+        900
+      ],
+      "bytes": 129058,
+      "sha256": "836e370f8a6b79c975454350b9bcefe30e2eca94f7d109349cc2898ab30f2c86"
+    },
+    {
+      "file": "assets/conveyor/colgado/obrador/rosquillas.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a vertical string of small golden glazed Spanish bread rings (rosquillas) threaded on a natural cotton string, about seven rings stacked loosely, hanging from the top center; the string rises straight up and is cut off exactly at the top edge of the frame. Entire string fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "d6f44ce1-836b-44f5-b16c-b7feff485702",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104634_d6f44ce1-836b-44f5-b16c-b7feff485702.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "43bad2c8-4f90-4a11-ae1a-6f80d173224b",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104822_43bad2c8-4f90-4a11-ae1a-6f80d173224b.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        187,
+        900
+      ],
+      "bytes": 43868,
+      "sha256": "424f449e93aad1216f73c66480e1d26bf060ea8e8ec9df0013e3247ab071831c"
+    },
+    {
+      "file": "assets/conveyor/colgado/obrador/trenza-aceite.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a braided Spanish olive-oil bread loaf (trenza de aceite) with shiny golden crust and sesame seeds, hanging vertically from a short natural cotton string loop tied at its top end at the top center; the string rises straight up and is cut off exactly at the top edge of the frame. Entire loaf fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "64b99043-aae1-429d-a540-d9d8305df78a",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104636_64b99043-aae1-429d-a540-d9d8305df78a.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "f33d1bb3-56be-43b7-a80c-77e10d2a28d7",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104823_f33d1bb3-56be-43b7-a80c-77e10d2a28d7.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        282,
+        900
+      ],
+      "bytes": 67626,
+      "sha256": "118545910fe9160113c5341285106aaa4fd0bb38d37340cb171125fa1adeb110"
+    },
+    {
+      "file": "assets/conveyor/colgado/obrador/hogaza-payes.webp",
+      "role": "pieza colgada de la Cinta en modo colgado (variante 5.1)",
+      "generator": "Higgsfield · Nano Banana 2 (id servido: nano_banana_flash)",
+      "params": {
+        "model": "nano_banana_2",
+        "aspect_ratio": "3:4",
+        "resolution": "2k"
+      },
+      "prompt": "Photorealistic studio product photograph of a round rustic country bread loaf (hogaza de payés) with a scored, flour-dusted crust, held in a loose natural jute net, hanging vertically from a short jute cord at the top center; the cord rises straight up and is cut off exactly at the top edge of the frame. Entire loaf fully visible and centered, isolated on a seamless plain light grey background, soft diffused top light, no props, no hook, no text.",
+      "generationJob": "d977380f-fce7-4e3d-87c0-3de362fae14f",
+      "generationResult": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104634_d977380f-fce7-4e3d-87c0-3de362fae14f.png",
+      "backgroundRemoval": {
+        "tool": "Higgsfield · image_background_remover",
+        "job": "2d9c2316-b7c6-4a6f-8aea-65b9105658fe",
+        "result": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261212_104842_2d9c2316-b7c6-4a6f-8aea-65b9105658fe.png"
+      },
+      "postprocess": "recorte al contenido, cordel centrado en el eje horizontal, 900 px de alto, WebP calidad 84 con transparencia",
+      "size": [
+        514,
+        900
+      ],
+      "bytes": 106930,
+      "sha256": "96b59f3592c785aeaab4a57e7bbc106effc538e73efc693a476429d44f6531aa"
+    }
+  ]
+}

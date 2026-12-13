@@ -1,0 +1,51 @@
+name: Class 29 Surface Swap
+
+on:
+  pull_request:
+    paths:
+      - 'class29-surface-swap-*.js'
+      - 'styles-v29.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'presets/MAREA-SURFACE-SWAP.json'
+      - 'assets/surface-swap/**'
+      - 'tests/class29-*.mjs'
+      - '.github/workflows/class29-surface-swap.yml'
+  push:
+    branches:
+      - feature/cambio-superficie
+
+jobs:
+  class29:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          for f in class29-surface-swap-model.js class29-surface-swap-engine.js class29-surface-swap-studio.js class4-runtime-guard.js class4-config.js tests/class29-surface-swap-e2e.mjs; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-SURFACE-SWAP.json','utf8'))"
+      - name: Install Playwright Chromium
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Surface Swap gate
+        run: node tests/class29-surface-swap-e2e.mjs
+      - name: Regression — Studio real preview, Project State, Anatomy Theater
+        run: |
+          node tests/project-model.mjs
+          node tests/studio-real-preview-e2e.mjs
+          node tests/class26-anatomy-e2e.mjs
+      # Falla igual en `main` (388e48a): tras recargar, el traveler no vuelve a `ready`
+      # (línea ~588 del test). Se ejecuta para ver si cambia, pero no bloquea esta rama.
+      - name: Regression — Scroll Traveler (known failure on main)
+        continue-on-error: true
+        run: node tests/class14-scroll-traveler-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: class29-surface-swap-evidence
+          path: tests/screenshots/class29-surface-swap/

@@ -45,12 +45,71 @@
   const mixColor=(a,b,t)=>{const pa=hex3(a),pb=hex3(b);if(!pa||!pb)return t<.5?a:b;
     return `#${toHex(lerp(pa[0],pb[0],t))}${toHex(lerp(pa[1],pb[1],t))}${toHex(lerp(pa[2],pb[2],t))}`};
 
+  /* VARIANTES 5.3 y 5.11 (12/12/2026) · estilo de transición, en `motion.chromaticWipeStyle`:
+     'ingredient' (por defecto, el barrido de ingrediente de siempre) · 'letters' (5.3: el color del mundo se
+     interpola de forma continua, el nombre gigante cambia letra a letra y el producto se inclina hacia el
+     cursor) · 'brush' (5.11: el mundo nuevo entra bajo una pincelada, con el mismo nombre letra a letra).
+     El estilo se fija al empezar cada transición: cambiarlo a mitad no rompe la que está en curso. */
+  /* VARIANTE 5.7 (12/12/2026) · 'pour': el color del producto nuevo se VIERTE desde arriba con un borde que
+     gotea, CUAJA cubriendo la escena y se ROMPE en trozos que caen con gravedad y descubren el producto nuevo. */
+  /* VARIANTE 5.14 (13/12/2026) · 'steam': una nube de VAPOR sube y tapa la escena; con la escena tapada cambia el
+     mundo, y al disiparse hacia arriba deja ver el producto siguiente. Canvas a media resolución, sin vídeo.
+     Fases en el canvas (`data-phase`): rise (sube y espesa) → veil (tapa del todo; aquí cambia el mundo) → clear. */
+  const STYLES=['ingredient','letters','brush','pour','steam'];
+  const wipeStyle=()=>{const v=window.RestaurantStudioConfig?.get?.('motion.chromaticWipeStyle');return STYLES.includes(v)?v:'ingredient'};
+  /* nombre A → B letra a letra: la letra i cambia cuando el avance pasa por ella, con un pequeño giro */
+  const letterMix=(a,b,p)=>{
+    const A=[...String(a||'')],B=[...String(b||'')],n=Math.max(A.length,B.length),k=p*n;let html='';
+    for(let i=0;i<n;i++){const l=clamp(k-i,0,1),ch=(l>=.5?B[i]:A[i])??'',f=Math.sin(l*Math.PI);
+      html+=`<span class="cw-ch" style="--f:${f.toFixed(3)}">${ch===' '?'&nbsp;':esc(ch)}</span>`}
+    return html;
+  };
+  /* borde de pincelada: irregular (determinista) y algo inclinado; b 0→1 cubre de lado a lado.
+     Como el ingrediente, en «siguiente» (d=1) entra por la derecha y en «anterior» por la izquierda. */
+  const brushPath=(b,d)=>{
+    const pts=[],N=16,edge=-16+b*132;
+    for(let i=0;i<=N;i++){const y=i/N*100,x=edge+Math.sin(i*2.3)*3.2+Math.sin(i*5.1+1)*1.6+(y-50)*.18;pts.push(d<0?`${x.toFixed(2)}% ${y.toFixed(1)}%`:`${(100-x).toFixed(2)}% ${y.toFixed(1)}%`)}
+    return d<0?`polygon(0% 0%,${pts.join(',')},0% 100%)`:`polygon(100% 0%,${pts.join(',')},100% 100%)`;
+  };
+
+  /* 5.7 · borde del vertido: cubre de arriba abajo (b 0→1) con gotas deterministas que cuelgan del frente */
+  const DRIPS=[[6,2.2,6],[19,3,11],[31,1.8,5],[44,2.6,9],[57,2,6],[70,3.2,13],[83,2.1,7],[95,1.6,4]];
+  const dripPath=b=>{
+    const pts=[],N=96,edge=-16+b*130;
+    for(let i=N;i>=0;i--){const x=i/N*100;let y=edge+Math.sin(x*.21)*.9;
+      for(const [dx,w,l] of DRIPS)y+=l*(.6+.4*b)*Math.exp(-(((x-dx)/w)**2));
+      pts.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`)}
+    return `polygon(0% 0%,100% 0%,${pts.join(',')})`;
+  };
+  /* 5.7 · trozos: rejilla 4×3 con vértices desplazados (deterministas), cada celda partida en dos triángulos */
+  const SHARDS=(()=>{
+    const C=4,R=3,h=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
+    const V=(c,r)=>[c/C*100+(c>0&&c<C?(h(c,r)-.5)*14:0),r/R*100+(r>0&&r<R?(h(r,c+7)-.5)*16:0)];
+    const out=[];
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+      const a=V(c,r),b=V(c+1,r),cc=V(c+1,r+1),d=V(c,r+1),flip=(c+r)%2;
+      for(const tri of flip?[[a,b,cc],[a,cc,d]]:[[a,b,d],[b,cc,d]]){
+        const k=out.length,cx=(tri[0][0]+tri[1][0]+tri[2][0])/3;
+        out.push({poly:`polygon(${tri.map(([x,y])=>`${x.toFixed(2)}% ${y.toFixed(2)}%`).join(',')})`,
+          dx:(cx-50)/50*7+(h(k,3)-.5)*4,rot:(h(k,9)-.5)*70,delay:(R-1-r)*.06+h(k,5)*.16});
+      }
+    }
+    return out;
+  })();
+
+  /* 5.14 · bocanadas deterministas: columna, velocidad, retraso de salida, tamaño y vaivén */
+  const PUFFS=(()=>{const h=(a,b)=>{const v=Math.sin(a*91.17+b*17.31)*43758.5453;return v-Math.floor(v)};
+    return Array.from({length:34},(_,i)=>({x:(i+.5)/34*1.1-.05+(h(i,1)-.5)*.08,sp:h(i,2),o:h(i,3)*.9,r:.16+h(i,4)*.2,ph:h(i,5)*6.283,a:.55+h(i,6)*.45}))})();
+  const STEAM_BASE='#f2ede4';
+  const rgbOf=c=>hex3(c)||[242,237,228];
+
   const INTENSITY={suave:{sweep:108,peak:1.42,rot:5,heroDip:.90,blur:4},
     cinematica:{sweep:128,peak:1.68,rot:8,heroDip:.84,blur:7},
     intensa:{sweep:150,peak:1.95,rot:12,heroDip:.78,blur:10}};
 
   let section=null,shell=null,stage=null,worldA=null,worldB=null,titleA=null,titleB=null;
-  let heroA=null,heroB=null,heroFloor=null,decorWrap=null,ingredient=null,vignette=null;
+  let heroA=null,heroB=null,heroFloor=null,decorWrap=null,ingredient=null,vignette=null,pour=null,shards=[],steam=null;
+  let runStyle='ingredient',heroWrap=null;
   let sourceBadge=null,meta=null,titleSmall=null,desc=null,counter=null,detailBtn=null,prevBtn=null,nextBtn=null;
   let hint=null,studioCard=null;
   let items=[],pizzaManifest=null,active=-1,ready=false,mounted=false,tween=null;
@@ -84,14 +143,16 @@
   }
   function dishItems(){
     const list=window.RestaurantOrbit?.getDishes?.()||window.RestaurantStudioConfig?.snapshot?.().dishes||[];
+    /* textos en el idioma de la página (i18n del Project State); sin traducción, los del plato */
+    const loc=(window.RestaurantStudioConfig?.get?.('i18n')??window.RestaurantDefaults?.i18n)?.[(root.lang||'').slice(0,2)]?.dishes||{};
     return list.filter(d=>d&&d.enabled!==false).map((d,i)=>{
-      const dc=d.depthCarousel||{},of=d.orbitalFood||{};
+      const dc=d.depthCarousel||{},of=d.orbitalFood||{},L=loc[d.id]||{};
       const decor=[dc.backgroundDecor,...(dc.foregroundDecor||[])].filter(Boolean).slice(0,3);
-      return {id:d.id||`dish-${i}`,name:d.name||`Plato ${i+1}`,
-        word:(dc.word||of.word||d.name||'').toString().toUpperCase(),
-        meta:d.meta||'',description:d.short||'',ingredients:d.ingredients||'',price:d.price||'',
+      return {id:d.id||`dish-${i}`,name:L.name||d.name||`Plato ${i+1}`,
+        word:(L.word||dc.word||of.word||L.name||d.name||'').toString().toUpperCase(),
+        meta:L.meta||d.meta||'',description:L.short||d.short||'',ingredients:L.ingredients||d.ingredients||'',price:d.price||'',
         image:dc.asset||liveDishImage(d)||d.image||'',accent:dc.accent||of.accent||window.RestaurantStudioConfig?.get?.('brand.accent')||'#ff6a3c',
-        bg:dc.backgroundColor||'#0b0b09',decor,transitionMediaRef:d.transitionMediaRef||'',kind:'dish',raw:d};
+        bg:dc.backgroundColor||'#0b0b09',decor,transitionMediaRef:d.transitionMediaRef||'',toppings:d.toppings||'',kind:'dish',raw:d};
     });
   }
   function pizzaItems(){
@@ -103,11 +164,11 @@
         word:(p.name||s.name||'').toString().toUpperCase(),
         meta:p.descriptor||p.mood||'',description:p.headlineTail||'',ingredients:p.ingredients||'',
         price:p.price??'',image:s.runtimeAsset||'',accent:p.accent||c.brand?.accent||'#f0c96a',
-        bg:bg.a||'#140d06',decor:[],transitionMediaRef:p.transitionMediaRef||'',kind:'pizza',raw:p};
+        bg:bg.a||'#140d06',decor:[],transitionMediaRef:p.transitionMediaRef||'',toppings:p.toppings||'',kind:'pizza',raw:p};
     });
   }
   function signature(list,src){
-    return `${src}|${intensityKey()}|${list.map(x=>[x.id,x.name,x.word,x.meta,x.description,x.price,x.image,x.accent,x.bg,x.transitionMediaRef,(x.decor||[]).join(',')].join('~')).join('|')}`;
+    return `${src}|${intensityKey()}|${list.map(x=>[x.id,x.name,x.word,x.meta,x.description,x.price,x.image,x.accent,x.bg,x.transitionMediaRef,(x.decor||[]).join(','),JSON.stringify(x.toppings||'')].join('~')).join('|')}`;
   }
   async function resolveMedia(ref,fallback){
     if(!ref)return fallback||'';
@@ -125,10 +186,14 @@
     const next=src==='pizzas'?pizzaItems():dishItems();
     const sig=signature(next,src);
     if(!reset&&sig===lastSignature)return false;
+    /* 13/12/2026 · un cambio en el Studio (ingrediente, topping, textos) recarga la lista: se conserva el producto
+       activo por su id. Antes volvía siempre al primero, y lo que se editaba dejaba de estar a la vista. */
+    const keepId=reset?null:items[indexAtRest()]?.id;
     lastSignature=sig;lastSource=src;items=next;
     if(reset||!items.length)progress=0;
     active=-1;
-    await renderImmediate(indexAtRest());syncStudio();
+    const kept=keepId?items.findIndex(x=>x.id===keepId):-1;
+    await renderImmediate(kept>=0?kept:indexAtRest());syncStudio();
     return true;
   }
   /* `progress` is the TRANSITION scalar (0→1 per wipe), never a position. The committed
@@ -136,6 +201,22 @@
   const indexAtRest=()=>active>=0?normalize(active,items.length):normalize(Math.round(progress),items.length);
 
   /* ---------- stage ---------- */
+  /* 5.15 · toppings al cursor: archivo aparte que sólo se descarga si `motion.chromaticToppings` está encendido */
+  const TOPPING_KINDS=[['auto','Automático (según ingredientes)'],['sprinkles','Fideos de colores'],['sesame','Sésamo'],['nuts','Nueces y frutos secos'],
+    ['herbs','Hierbas'],['flakes','Sal en escamas'],['pepper','Pimienta y chile'],['cocoa','Cacao']];
+  const toppingsOn=()=>window.RestaurantStudioConfig?.get?.('motion.chromaticToppings')===true;
+  /* ruta del topping del producto en el Project State, buscando por id (la lista de la carta omite los platos apagados) */
+  const toppingsPath=item=>{
+    if(!item)return '';const C=window.RestaurantStudioConfig;
+    const list=item.kind==='pizza'?C?.get?.('pizzaSliceOrbit.products'):C?.get?.('dishes');
+    const i=Array.isArray(list)?list.findIndex(x=>x&&x.id===item.id):-1;
+    return i<0?'':item.kind==='pizza'?`pizzaSliceOrbit.products.${i}.toppings`:`dishes.${i}.toppings`;
+  };
+  function ensureToppings(){
+    if(!toppingsOn()||!isWipe()||$('script[data-chromatic-toppings]'))return;
+    const sc=document.createElement('script');sc.src='class25-chromatic-toppings.js';sc.defer=true;sc.dataset.chromaticToppings='1';
+    document.head.appendChild(sc);
+  }
   function ensureStyles(){
     if($('link[data-chromatic-wipe-styles]'))return;
     const l=document.createElement('link');l.rel='stylesheet';l.href='styles-v25.css';
@@ -163,6 +244,8 @@
       <div class="cw-decor" aria-hidden="true"></div>
       <div class="cw-hero" aria-hidden="true"><div class="cw-hero-floor"></div>
         <img class="cw-hero-img cw-hero-a" alt=""><img class="cw-hero-img cw-hero-b" alt=""></div>
+      <div class="cw-pour" aria-hidden="true"></div>
+      <canvas class="cw-steam" aria-hidden="true"></canvas>
       <div class="cw-copy">
         <p class="cw-source"></p><p class="cw-meta"></p>
         <h3 class="cw-name"></h3><p class="cw-desc"></p>
@@ -175,8 +258,10 @@
       <p class="cw-hint">ARRASTRA · FLECHAS</p>`;
     shell.appendChild(stage);
     worldA=$('.cw-world-a',stage);worldB=$('.cw-world-b',stage);vignette=$('.cw-vignette',stage);
-    titleA=$('.cw-giant-a',stage);titleB=$('.cw-giant-b',stage);decorWrap=$('.cw-decor',stage);
+    titleA=$('.cw-giant-a',stage);titleB=$('.cw-giant-b',stage);decorWrap=$('.cw-decor',stage);heroWrap=$('.cw-hero',stage);
     heroA=$('.cw-hero-a',stage);heroB=$('.cw-hero-b',stage);heroFloor=$('.cw-hero-floor',stage);
+    pour=$('.cw-pour',stage);shards=SHARDS.map(sh=>{const e=document.createElement('span');e.className='cw-shard';e.style.clipPath=sh.poly;pour.append(e);return e});
+    steam=$('.cw-steam',stage);steam.width=steam.height=2; /* sin el lienzo de 300×150 por defecto hasta que haga falta */
     ingredient=$('.cw-ingredient',stage);sourceBadge=$('.cw-source',stage);meta=$('.cw-meta',stage);
     titleSmall=$('.cw-name',stage);desc=$('.cw-desc',stage);counter=$('.cw-counter',stage);
     detailBtn=$('.cw-detail',stage);prevBtn=$('.cw-prev',stage);nextBtn=$('.cw-next',stage);hint=$('.cw-hint',stage);
@@ -192,7 +277,7 @@
   function setGiant(el,item){if(el&&item){el.textContent=item.word||item.name||'';el.dataset.item=item.id}}
   function setHero(el,item){if(el&&item){el.src=item.image||'';el.alt='';el.dataset.item=item.id}}
   function setDecor(item){
-    if(!decorWrap)return;decorWrap.innerHTML='';
+    if(!decorWrap)return;decorWrap.innerHTML='';decorWrap.dataset.item=item?.id||'';
     (item?.decor||[]).slice(0,isMobile()?1:3).forEach((src,i)=>{
       const im=document.createElement('img');im.src=src;im.alt='';im.className='cw-decor-el';
       im.style.setProperty('--cw-d',String(i));decorWrap.appendChild(im);
@@ -220,6 +305,7 @@
     const fh=frontHero==='a'?heroA:heroB,oh=frontHero==='a'?heroB:heroA;
     setWorld(fw,item);setGiant(ft,item);setHero(fh,item);setDecor(item);setCopy(item,i);
     fw.style.opacity='1';fw.style.transform='scale(1)';ow.style.opacity='0';
+    worldA.style.clipPath='';worldB.style.clipPath='';stage.dataset.cwStyle=wipeStyle();resetPour();resetSteam();
     ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';ot.style.opacity='0';
     fh.style.opacity='1';fh.style.transform='translate(-50%,-50%) scale(1)';fh.style.filter='none';oh.style.opacity='0';
     heroFloor.style.opacity='.7';heroFloor.style.transform='translate(-50%,-50%) scale(1)';
@@ -274,10 +360,111 @@
     const vis=p>0.08&&p<0.95?1:0;
     ingredient.style.opacity=String(vis);
     ingredient.style.transform=`translate(-50%,-50%) translateX(${x.toFixed(2)}vw) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+      if(runStyle!=='ingredient')applyStyleFrame(p,from,to);
   }
 
+  /* 5.3 / 5.11: misma línea de tiempo; sólo cambian el mundo, el nombre gigante y el ingrediente */
+  function applyStyleFrame(p,from,to){
+    const fw=frontWorld==='a'?worldA:worldB,iw=frontWorld==='a'?worldB:worldA;
+    const ft=frontTitle==='a'?titleA:titleB,it=frontTitle==='a'?titleB:titleA;
+    ingredient.style.opacity='0';
+    if(runStyle==='steam'){resetPour();steamFrame(p,from,to,fw,iw);return}
+    resetSteam();
+    ft.innerHTML=letterMix(from.word||from.name,to.word||to.name,smooth(.12,.88,p));
+    ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';it.style.opacity='0';
+    if(runStyle!=='pour')resetPour();
+    if(runStyle==='pour'){
+      /* verter (.04–.42) → cuajar (hasta .56; el mundo cambia debajo en .5) → romper (.56–.96) */
+      let pourT=smooth(.04,.42,p),brk=clamp((p-.56)/.40,0,1);const swapped=p>=.5;
+      /* nunca se salta «cuajar»: en un equipo lento dos fotogramas seguidos pueden caer antes y
+         después de esa fase (dura ~14 % de la transición); si el anterior aún vertía, éste cuaja */
+      if(brk>0&&pour.dataset.phase==='pour'){pourT=1;brk=0}
+      pour.style.setProperty('--cw-pour',to.accent||'#ff6a3c');pour.style.setProperty('--cw-pour-deep',to.bg||'#0b0b09');
+      pour.style.opacity=p>.02&&brk<1?'1':'0';pour.style.clipPath=pourT<1?dripPath(pourT):'none';
+      pour.dataset.phase=brk>0?'break':pourT>=1?'set':p>.02?'pour':'';
+      fw.style.opacity=swapped?'0':'1';fw.style.transform='scale(1)';
+      iw.style.opacity=swapped?'1':'0';iw.style.transform='scale(1)';iw.style.clipPath='';
+      shards.forEach((e,i)=>{const sh=SHARDS[i],l=clamp((brk-sh.delay)/(1-sh.delay),0,1);
+        e.style.transform=l?`translate(${(sh.dx*l).toFixed(2)}vw,${(l*l*125).toFixed(2)}vh) rotate(${(sh.rot*l).toFixed(1)}deg)`:'none';
+        e.style.opacity=String(1-smooth(.6,1,l))});
+    }else if(runStyle==='letters'){
+      const c=smooth(.08,.92,p);
+      fw.style.setProperty('--cw-bg',mixColor(from.bg||'#0b0b09',to.bg||'#0b0b09',c));
+      fw.style.setProperty('--cw-accent',mixColor(from.accent||'#ff6a3c',to.accent||'#ff6a3c',c));
+      fw.style.opacity='1';fw.style.transform='scale(1)';iw.style.opacity='0';
+    }else{
+      fw.style.opacity='1';fw.style.transform='scale(1)';
+      iw.style.opacity='1';iw.style.transform='scale(1)';iw.style.clipPath=brushPath(smooth(.1,.9,p),dir);
+    }
+  }
+
+  /* 5.14 · vapor. Sube y espesa (.04–.44), tapa (.44–.56) y se disipa hacia arriba (.56–.96).
+     El mundo, el nombre gigante y el producto cambian sólo con la escena tapada. Como en «verter», nunca se salta
+     la fase que tapa: si el fotograma anterior aún subía, éste tapa (en un equipo lento no se ve el cambio). */
+  function steamFrame(p,from,to,fw,iw){
+    if(!steam)return;
+    let ph=p<.44?'rise':p<.56?'veil':'clear';
+    if(ph==='clear'&&steam.dataset.phase==='rise')ph='veil';
+    if(ph==='rise'&&p<.02)ph='';
+    const d=ph==='rise'?smooth(.04,.44,p):ph==='veil'?1:ph==='clear'?1-smooth(.56,.96,p):0;
+    const covered=ph==='veil'||ph==='clear';
+    fw.style.opacity=covered?'0':'1';fw.style.transform='scale(1)';
+    iw.style.opacity=covered?'1':'0';iw.style.transform='scale(1)';iw.style.clipPath='';
+    /* nombre gigante y producto: el saliente se va difuminando mientras sube el vapor; el entrante aparece al disiparse */
+    const ft=frontTitle==='a'?titleA:titleB,it=frontTitle==='a'?titleB:titleA;
+    const fh=frontHero==='a'?heroA:heroB,ih=frontHero==='a'?heroB:heroA;
+    const gone=covered?1:smooth(.10,.44,p),back=ph==='clear'?smooth(.60,.94,p):0;
+    ft.style.opacity=String(1-gone);ft.style.filter=gone?`blur(${(gone*8).toFixed(1)}px)`:'none';
+    ft.style.transform=`translate(-50%,-50%) translateY(${(-gone*3).toFixed(2)}vh)`;
+    it.style.opacity=String(back);it.style.filter=back<1?`blur(${((1-back)*8).toFixed(1)}px)`:'none';
+    it.style.transform=`translate(-50%,-50%) translateY(${((1-back)*3).toFixed(2)}vh)`;
+    fh.style.opacity=String(1-gone);fh.style.filter=gone?`blur(${(gone*6).toFixed(1)}px)`:'none';
+    fh.style.transform=`translate(-50%,-50%) scale(${(1-.04*gone).toFixed(3)})`;
+    ih.style.opacity=String(back);ih.style.filter=back<1?`blur(${((1-back)*6).toFixed(1)}px)`:'none';
+    ih.style.transform=`translate(-50%,-50%) scale(${(.96+.04*back).toFixed(3)})`;
+    /* los adornos también cambian bajo el vapor: los del plato nuevo aparecen al disiparse, no los del anterior */
+    {const want=covered?to:from;if(decorWrap.dataset.item!==want.id)setDecor(want)} /* arrastrando hacia atrás vuelven los de antes */
+    decorWrap.style.opacity=String(covered?back:1-gone);
+    steam.dataset.phase=ph;steam.dataset.density=d.toFixed(3);
+    drawSteam(d,p,ph==='clear',mixColor(STEAM_BASE,to.accent||STEAM_BASE,.12));
+  }
+  function drawSteam(d,p,clearing,tint){
+    const W=stage.clientWidth,H=stage.clientHeight,k=isMobile()?.35:.5;
+    const cw=Math.max(2,Math.round(W*k)),ch=Math.max(2,Math.round(H*k));
+    if(steam.width!==cw||steam.height!==ch){steam.width=cw;steam.height=ch}
+    const ctx=steam.getContext('2d');ctx.clearRect(0,0,cw,ch);
+    if(d<=.001){steam.style.opacity='0';return}
+    steam.style.opacity='1';
+    const [r,g,b]=rgbOf(tint),rgba=a=>`rgba(${r},${g},${b},${clamp(a,0,1).toFixed(3)})`;
+    /* las bocanadas, más claras que el velo: así el vapor tiene volumen y no parece una niebla plana */
+    const [r2,g2,b2]=rgbOf(mixColor(tint,'#ffffff',.6)),puff=a=>`rgba(${r2},${g2},${b2},${clamp(a,0,1).toFixed(3)})`;
+    /* velo: al subir es más denso abajo; al disiparse se aclara primero abajo (el vapor se va hacia arriba) */
+    /* con la escena tapada el velo es casi opaco: el cambio de mundo no se transparenta */
+    const vk=.9+.08*d**4,gr=ctx.createLinearGradient(0,ch,0,0);
+    if(clearing){gr.addColorStop(0,rgba(d*d*vk));gr.addColorStop(1,rgba(d*vk))}
+    else{gr.addColorStop(0,rgba(d*vk));gr.addColorStop(.55,rgba(d*d*vk));gr.addColorStop(1,rgba(d*d*d*vk))}
+    ctx.fillStyle=gr;ctx.fillRect(0,0,cw,ch);
+    /* bocanadas que suben, crecen y se balancean: dan volumen al velo */
+    const big=Math.max(cw,ch),n=isMobile()?18:PUFFS.length;
+    for(let i=0;i<n;i++){const f=PUFFS[i*PUFFS.length/n|0];
+      const y=ch*(1.3+f.o-p*(1.6+.8*f.sp)),x=cw*(f.x+.035*Math.sin(p*6+f.ph));
+      const rad=big*f.r*(.8+.6*p),a=f.a*.85*Math.min(1,d*1.6)*(clearing?d:1);
+      if(y<-rad||y>ch+rad||a<.01)continue;
+      const rg=ctx.createRadialGradient(x,y,0,x,y,rad);
+      rg.addColorStop(0,puff(a));rg.addColorStop(.5,puff(a*.5));rg.addColorStop(1,puff(0));
+      ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,rad,0,6.2832);ctx.fill();
+    }
+  }
+  function resetSteam(){
+    if(!steam)return;steam.style.opacity='0';delete steam.dataset.phase;delete steam.dataset.density;
+    if(steam.width>2){steam.getContext('2d')?.clearRect(0,0,steam.width,steam.height)}
+  }
+  function resetPour(){
+    if(!pour)return;pour.style.opacity='0';pour.style.clipPath='';delete pour.dataset.phase;
+    shards.forEach(e=>{e.style.transform='none';e.style.opacity='1'});
+  }
   function applyFrameReduced(p){
-    const to=items[toIndex],from=items[fromIndex];if(!to||!from)return;
+    const to=items[toIndex],from=items[fromIndex];if(!to||!from)return;resetPour();resetSteam();
     const fw=frontWorld==='a'?worldA:worldB,iw=frontWorld==='a'?worldB:worldA;
     fw.style.opacity=String(1-p);iw.style.opacity=String(p);iw.style.transform='scale(1)';
     const ft=frontTitle==='a'?titleA:titleB,it=frontTitle==='a'?titleB:titleA;
@@ -304,7 +491,7 @@
     if(to===active){return}
     if(transitioning){pending={target:to,dir:d};if(tween)tween.timeScale(1.35);return}
     fromIndex=active<0?indexAtRest():active;toIndex=to;dir=d||1;
-    transitioning=true;progress=0;
+    transitioning=true;progress=0;runStyle=wipeStyle();stage.dataset.cwStyle=runStyle;
     stage.dataset.transition='1';stage.dataset.direction=dir>0?'next':'prev';
     root.dataset.chromaticWipeTransition='travel';
     setCopy(items[toIndex],toIndex);
@@ -350,7 +537,7 @@
   /* ---------- drag scrubs a constrained part of the transition ---------- */
   function beginScrub(d){
     if(transitioning)return;
-    fromIndex=active<0?indexAtRest():active;toIndex=normalize(fromIndex+d,items.length);dir=d;scrubDir=d;
+    fromIndex=active<0?indexAtRest():active;toIndex=normalize(fromIndex+d,items.length);dir=d;scrubDir=d;runStyle=wipeStyle();stage.dataset.cwStyle=runStyle;
     stage.dataset.transition='1';stage.dataset.direction=d>0?'next':'prev';root.dataset.chromaticWipeTransition='scrub';
     setCopy(items[toIndex],toIndex);prepareIncoming();
   }
@@ -418,11 +605,18 @@
   const onNextClick=e=>{e.stopPropagation();if(performance.now()<suppressArrowClickUntil)return;step(1)};
   const onDetailClick=e=>{e.stopPropagation();window.RestaurantOrbit?.openDetail?.()};
 
+  function onTilt(e){
+    if(!heroWrap)return;
+    if(e.type==='pointerleave'||e.pointerType!=='mouse'||reduced.matches||dragging||wipeStyle()==='ingredient'){heroWrap.style.removeProperty('--cw-tx');heroWrap.style.removeProperty('--cw-ty');return}
+    const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    heroWrap.style.setProperty('--cw-tx',`${(-y*10).toFixed(2)}deg`);heroWrap.style.setProperty('--cw-ty',`${(x*14).toFixed(2)}deg`);
+  }
   function bind(){
     if(mounted||!stage)return;mounted=true;
     stage.addEventListener('pointerdown',onDown);stage.addEventListener('pointermove',onMove);
     stage.addEventListener('pointerup',onUp);stage.addEventListener('pointercancel',onUp);
     stage.addEventListener('wheel',onWheel,{passive:true});stage.addEventListener('keydown',onKey);
+    stage.addEventListener('pointermove',onTilt);stage.addEventListener('pointerleave',onTilt);
     prevBtn.addEventListener('pointerup',onPrevPointer);nextBtn.addEventListener('pointerup',onNextPointer);
     prevBtn.addEventListener('click',onPrevClick);nextBtn.addEventListener('click',onNextClick);
     detailBtn.addEventListener('click',onDetailClick);addEventListener('resize',onResize);
@@ -430,6 +624,7 @@
   function unbind(){
     if(!mounted)return;mounted=false;
     stage?.removeEventListener('pointerdown',onDown);stage?.removeEventListener('pointermove',onMove);
+    stage?.removeEventListener('pointermove',onTilt);stage?.removeEventListener('pointerleave',onTilt);
     stage?.removeEventListener('pointerup',onUp);stage?.removeEventListener('pointercancel',onUp);
     stage?.removeEventListener('wheel',onWheel);stage?.removeEventListener('keydown',onKey);
     prevBtn?.removeEventListener('pointerup',onPrevPointer);nextBtn?.removeEventListener('pointerup',onNextPointer);
@@ -449,6 +644,11 @@
         <select class="cw-source-select"><option value="dishes">Platos del proyecto</option><option value="pizzas">Pizzas del proyecto</option></select></label>
       <label>Intensidad
         <select class="cw-intensity-select"><option value="suave">Suave</option><option value="cinematica">Cinemática</option><option value="intensa">Intensa</option></select></label>
+      <label>Transición
+        <select class="cw-style-select"><option value="ingredient">Ingrediente gigante</option><option value="letters">Nombre letra a letra y color interpolado</option><option value="brush">Pincelada</option><option value="pour">Verter, cuajar y romper</option><option value="steam">Vapor</option></select></label>
+      <label class="cw-toppings-row"><input type="checkbox" class="cw-toppings-toggle"> Toppings al cursor (con ratón caen al pasar; en el móvil, al tocar)</label>
+      <label>Topping del producto activo
+        <select class="cw-toppings-kind">${TOPPING_KINDS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>
       <label>Duración (ms)
         <input class="cw-duration" type="range" min="600" max="1300" step="50"></label>
       <div class="cw-studio-actions">
@@ -461,6 +661,12 @@
     src.addEventListener('change',()=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeSource',src.value));
     int.addEventListener('change',()=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeIntensity',int.value));
     dur.addEventListener('change',()=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeDuration',+dur.value));
+    $('.cw-style-select',studioCard).addEventListener('change',e=>window.RestaurantStudioConfig?.set?.('motion.chromaticWipeStyle',e.target.value));
+    $('.cw-toppings-toggle',studioCard).addEventListener('change',e=>window.RestaurantStudioConfig?.set?.('motion.chromaticToppings',e.target.checked));
+    $('.cw-toppings-kind',studioCard).addEventListener('change',e=>{
+      const path=toppingsPath(items[active<0?indexAtRest():active]);if(!path)return;
+      window.RestaurantStudioConfig?.set?.(path,e.target.value==='auto'?'':e.target.value);
+    });
     $('.cw-media-pick',studioCard).addEventListener('click',pickIngredient);
     $('.cw-studio-activate',studioCard).addEventListener('click',()=>activateFromStudio(false));
     $('.cw-studio-preview',studioCard).addEventListener('click',()=>activateFromStudio(true));
@@ -481,8 +687,13 @@
     const src=$('.cw-source-select',studioCard);if(src&&document.activeElement!==src)src.value=source();
     const int=$('.cw-intensity-select',studioCard);if(int&&document.activeElement!==int)int.value=intensityKey();
     const dur=$('.cw-duration',studioCard);if(dur&&document.activeElement!==dur)dur.value=String(durationMs());
+    const sty=$('.cw-style-select',studioCard);if(sty&&document.activeElement!==sty)sty.value=wipeStyle();
+    const tg=$('.cw-toppings-toggle',studioCard);if(tg&&document.activeElement!==tg)tg.checked=toppingsOn();
+    /* se lee del Project State (no de `items`, que se recarga después): si no, tras elegir uno el selector mostraría el anterior */
+    const tk=$('.cw-toppings-kind',studioCard);if(tk&&document.activeElement!==tk){const path=toppingsPath(items[indexAtRest()]),t=path?window.RestaurantStudioConfig?.get?.(path):'',k=typeof t==='string'?t:t?.kind;
+      tk.value=TOPPING_KINDS.some(([v])=>v===k)?k:'auto'}
     const st=$('.cw-studio-state',studioCard);if(st)st.textContent=
-      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · barrido de ingrediente`;
+      `${source()==='pizzas'?'Pizzas':'Platos'} · ${items.length||'—'} productos · ${intensityKey()} · ${durationMs()}ms · ${({ingredient:'barrido de ingrediente',letters:'letra a letra',brush:'pincelada',pour:'verter, cuajar y romper',steam:'vapor'})[wipeStyle()]}${toppingsOn()?' · toppings al cursor':''}`;
     const b=$('.cw-studio-activate',studioCard);if(b)b.textContent=isWipe()?'En uso':'Activar';
   }
   function activateFromStudio(preview){
@@ -499,7 +710,7 @@
       shell.style.touchAction='pan-y';stage.hidden=false;bind();
       await loadItems({reset:lastSource!==source()});
       root.dataset.chromaticWipe='ready';root.dataset.orbitalChoreography='chromatic-ingredient-wipe';
-      syncStudio();
+      ensureToppings();syncStudio();
     }else{
       tween?.kill?.();tween=null;transitioning=false;dir=0;pending=null;dragging=false;pointerId=null;
       delete root.dataset.chromaticWipeDrag;unbind();
@@ -515,24 +726,36 @@
       sel.value=MODE;window.RestaurantMotionStudio?.publish?.();await activate();
       setTimeout(()=>section?.scrollIntoView({behavior:'auto',block:'start'}),80);return;
     }
+    /* A saved choice is applied only if nobody chose another engine while this runtime
+       waited for storage: the select changing meanwhile means the save is stale (e.g. the
+       Studio Preview moved on to another engine), and restoring it would mount the old one. */
+    const chosen=$('#motion-orbital-style')?.value;
     try{
       const saved=await window.RestaurantStore?.loadProject?.();
       const sel=$('#motion-orbital-style');
-      if(saved?.config?.motion?.orbitalStyle!==MODE||!sel||sel.value===MODE)return;
+      if(saved?.config?.motion?.orbitalStyle!==MODE||!sel||sel.value===MODE||sel.value!==chosen)return;
       sel.value=MODE;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}));
       window.RestaurantMotionStudio?.publish?.();
     }catch{}
   }
 
   new MutationObserver(()=>activate()).observe(root,{attributes:true,attributeFilter:['data-orbital-motion']});
+  /* cambio de idioma: mismos productos, textos traducidos, sin perder el producto activo */
+  addEventListener('restaurant:locale-change',()=>setTimeout(async()=>{
+    if(!isWipe()||!stage||!items.length)return;
+    if(dragging||transitioning){refreshQueued=true;return}
+    const keep=indexAtRest(),src=source(),next=src==='pizzas'?pizzaItems():dishItems(),sig=signature(next,src);
+    if(sig===lastSignature)return;
+    lastSignature=sig;items=next;await renderImmediate(normalize(keep,items.length));syncStudio();
+  },0));
   document.addEventListener('restaurant:config-applied',async()=>{
-    ensureStudio();
+    ensureStudio();ensureToppings();if(stage&&!transitioning)stage.dataset.cwStyle=wipeStyle();
     if(isWipe()){if(dragging||transitioning){refreshQueued=true;return}await loadItems({reset:lastSource!==source()})}
     else syncStudio();
   });
 
   function state(){return {ready:root.dataset.chromaticWipe==='ready',mode:root.dataset.orbitalMotion,
-    source:source(),intensity:intensityKey(),duration:durationMs(),
+    source:source(),intensity:intensityKey(),duration:durationMs(),style:wipeStyle(),runStyle,
     progress:+progress.toFixed(4),transition:transitioning,direction:transitioning?dir:0,
     activeIndex:indexAtRest(),count:items.length,dragging,mounted,pending:!!pending,
     activeId:items[indexAtRest()]?.id||null,activeName:items[indexAtRest()]?.name||null,

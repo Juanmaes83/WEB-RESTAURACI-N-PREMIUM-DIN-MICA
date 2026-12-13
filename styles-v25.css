@@ -119,3 +119,21 @@ html[data-orbital-motion="chromatic-ingredient-wipe"] .orbit-shell{margin-top:0;
   .cw-world,.cw-hero-img,.cw-giant,.cw-ingredient,.cw-decor{transition:none!important}
   .cw-ingredient{display:none}
 }
+
+/* VARIANTES 5.3 y 5.11 (12/12/2026) · nombre gigante letra a letra, color interpolado y pincelada.
+   Cada letra se levanta y gira un poco mientras cambia (--f 0→1→0); el producto se inclina hacia el cursor
+   con --cw-tx / --cw-ty (sólo ratón, sin movimiento reducido). La pincelada es un clip-path del mundo nuevo. */
+.cw-ch{display:inline-block;transform:translateY(calc(var(--f,0) * -.12em)) rotateX(calc(var(--f,0) * 70deg));opacity:calc(1 - var(--f,0) * .45);will-change:transform}
+.cw-stage[data-cw-style="letters"] .cw-hero,.cw-stage[data-cw-style="brush"] .cw-hero{transform:translate(-50%,-50%) rotateX(var(--cw-tx,0deg)) rotateY(var(--cw-ty,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cw-stage[data-cw-style="brush"] .cw-world{will-change:opacity,transform,clip-path}
+@media (prefers-reduced-motion: reduce){.cw-ch{transform:none;opacity:1}.cw-stage .cw-hero{transform:translate(-50%,-50%)!important;transition:none!important}}
+/* VARIANTE 5.7 · verter, cuajar y romper: capa de color sobre el producto (bajo el texto y las flechas) */
+.cw-pour{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0;will-change:clip-path,opacity;background:linear-gradient(170deg,var(--cw-pour,#ff6a3c) 0%,color-mix(in srgb,var(--cw-pour,#ff6a3c) 72%,var(--cw-pour-deep,#0b0b09)) 100%)}
+/* mientras vierte y cuaja es una sola masa: el fondo tapa las juntas entre trozos; al romper desaparece */
+.cw-pour[data-phase="break"]{background:none}
+.cw-shard{position:absolute;inset:0;will-change:transform,opacity;background:radial-gradient(ellipse at 30% 18%,color-mix(in srgb,var(--cw-pour,#ff6a3c) 70%,#fff) 0,transparent 42%),linear-gradient(170deg,var(--cw-pour,#ff6a3c) 0%,color-mix(in srgb,var(--cw-pour,#ff6a3c) 72%,var(--cw-pour-deep,#0b0b09)) 100%)}
+.cw-pour[data-phase="break"] .cw-shard{filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+@media (prefers-reduced-motion:reduce){.cw-pour{display:none}}
+/* VARIANTE 5.14 · vapor: canvas a media resolución estirado al escenario (el vapor es blando: no necesita más) */
+.cw-steam{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;opacity:0;display:block}
+@media (prefers-reduced-motion:reduce){.cw-steam{display:none}}

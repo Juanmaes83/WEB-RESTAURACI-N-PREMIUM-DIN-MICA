@@ -36,9 +36,11 @@
         padding:12px 16px;border-bottom:1px solid #302f2b;background:#171714}
       .studio-preview-head strong{font:500 12px/1.2 var(--sans,Arial,sans-serif);letter-spacing:.08em;text-transform:uppercase}
       .studio-preview-head span{display:block;margin-top:4px;font:400 10px/1.2 var(--sans,Arial,sans-serif);color:#aaa69c}
-      .studio-preview-head-actions{display:flex;align-items:center;gap:8px}
-      .studio-preview-head button{min-height:38px;border:1px solid #4a4842;border-radius:999px;background:#22221f;color:#f3efe6;
+      .studio-preview-head-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+      .studio-preview-head button,.studio-preview-head select{min-height:44px;border:1px solid #4a4842;border-radius:999px;background:#22221f;color:#f3efe6;
         padding:7px 11px;font:500 10px/1 var(--sans,Arial,sans-serif);cursor:pointer}
+      .studio-preview-head select{max-width:100%;color-scheme:dark}
+      .studio-preview-head :is(button,select):focus-visible{outline:2px solid #d8ff4f;outline-offset:2px}
       .studio-preview-stage{flex:1;min-height:0;overflow:auto;display:flex;justify-content:center;align-items:flex-start;
         padding:18px;background:radial-gradient(circle at 50% 20%,#292924,#0d0d0c 64%)}
       .studio-preview-device{flex:0 0 auto;transform-origin:top center;border:1px solid #4a4842;border-radius:18px;
@@ -190,8 +192,9 @@
     if(title)title.textContent='Preview real';
     if(description)description.textContent='Viewport real del navegador: media queries, innerWidth y unidades de viewport se evalúan dentro del frame.';
     select.dataset.realPreview='1';
-    select.innerHTML=Object.entries(PRESETS).map(([value,p])=>
-      `<option value="${value}"${value==='mobile-m'?' selected':''}>${p.label} · ${p.width}×${p.height}</option>`).join('');
+    const presetOptions=(showDimensions=false)=>Object.entries(PRESETS).map(([value,p])=>
+      `<option value="${value}">${p.label}${showDimensions?` · ${p.width}×${p.height}`:''}</option>`).join('');
+    select.innerHTML=presetOptions(true);
     const meta=document.createElement('p');
     meta.className='studio-preview-meta';
     meta.textContent='Un único Project State · preview de solo lectura · sin segundo Studio persistente.';
@@ -199,7 +202,7 @@
 
     const dock=document.createElement('section');
     dock.className='studio-preview-dock';dock.id='studio-preview-dock';dock.setAttribute('aria-label','Preview real del restaurante');
-    dock.innerHTML=`<div class="studio-preview-head"><div><strong>Preview real</strong><span id="studio-preview-status">Esperando Studio…</span></div><div class="studio-preview-head-actions"><button id="studio-preview-reload" type="button">Recargar frame</button></div></div><div class="studio-preview-stage" id="studio-preview-stage"><div class="studio-preview-device" id="studio-preview-device"><iframe id="studio-preview-frame" class="studio-preview-frame" title="Preview real del restaurante" loading="eager"></iframe></div></div>`;
+    dock.innerHTML=`<div class="studio-preview-head"><div><strong>Preview real</strong><span id="studio-preview-status">Esperando Studio…</span></div><div class="studio-preview-head-actions"><select id="studio-preview-viewport" aria-label="Dispositivo de previsualización" aria-controls="studio-preview-frame">${presetOptions()}</select><button id="studio-preview-reload" type="button">Recargar frame</button></div></div><div class="studio-preview-stage" id="studio-preview-stage"><div class="studio-preview-device" id="studio-preview-device"><iframe id="studio-preview-frame" class="studio-preview-frame" title="Preview real del restaurante" loading="eager"></iframe></div></div>`;
     document.body.appendChild(dock);
 
     const frame=dock.querySelector('#studio-preview-frame');
@@ -207,7 +210,26 @@
     const device=dock.querySelector('#studio-preview-device');
     const status=dock.querySelector('#studio-preview-status');
     const reload=dock.querySelector('#studio-preview-reload');
+    const viewportSelect=dock.querySelector('#studio-preview-viewport');
     let current='mobile-m',ready=false,lastMediaSignature=null,postTimer=null,epoch=0;
+    let menuRequested=false;
+
+    const menuSection=()=>{
+      try{return frame.contentDocument?.getElementById('signature')}catch{return null}
+    };
+    const revealRequestedMenu=()=>{
+      if(!menuRequested||!ready||!document.body.classList.contains('studio-open'))return;
+      const menu=menuSection();
+      if(!menu||menu.ownerDocument.documentElement.dataset.previewState!=='parent')return;
+      menuRequested=false;
+      menu.scrollIntoView({block:'start',behavior:'instant'});
+    };
+    const showMenu=()=>{
+      if(!document.body.classList.contains('studio-open'))return;
+      menuRequested=true;
+      ensureFrame();
+      revealRequestedMenu();
+    };
 
     const childUrl=()=>{
       const url=new URL(location.href);
@@ -256,10 +278,21 @@
       ready=false;status.textContent='Cargando preview real…';frame.src=childUrl();
     };
     const setPreset=value=>{
-      current=PRESETS[value]?value:'mobile-m';select.value=current;fit();
+      const next=Object.hasOwn(PRESETS,value)?value:'mobile-m';
+      const menu=next===current?null:menuSection();
+      if(menu){
+        const padding=parseFloat(frame.contentWindow.getComputedStyle(menu.ownerDocument.documentElement).scrollPaddingTop)||0;
+        menuRequested ||= Math.abs(menu.getBoundingClientRect().top-padding)<=24;
+      }
+      current=next;
+      select.value=current;
+      viewportSelect.value=current;
+      fit();
+      if(menuRequested)requestAnimationFrame(revealRequestedMenu);
     };
 
     select.addEventListener('change',()=>setPreset(select.value));
+    viewportSelect.addEventListener('change',()=>setPreset(viewportSelect.value));
     reload.addEventListener('click',()=>{epoch++;ready=false;status.textContent='Recargando preview…';frame.src=childUrl()});
     frame.addEventListener('load',()=>{fit()});
     document.addEventListener('restaurant:config-applied',queueSnapshot);
@@ -267,11 +300,12 @@
     window.addEventListener('message',event=>{
       if(event.origin!==location.origin||event.source!==frame.contentWindow)return;
       if(event.data?.type===READY){ready=true;fit();sendSnapshot({allowReload:false})}
-      if(event.data?.type===SYNCED){ready=true;fit()}
+      if(event.data?.type===SYNCED){ready=true;fit();revealRequestedMenu()}
     });
 
     const observeStudio=()=>{
       if(document.body.classList.contains('studio-open')){ensureFrame();requestAnimationFrame(fit)}
+      else menuRequested=false;
     };
     new MutationObserver(observeStudio).observe(document.body,{attributes:true,attributeFilter:['class']});
     observeStudio();setPreset('mobile-m');
@@ -283,7 +317,8 @@
       setPreset,
       sendSnapshot:()=>sendSnapshot({allowReload:false}),
       getMeasurement:measurement,
-      getPreset:()=>current
+      getPreset:()=>current,
+      showMenu
     };
   }
 

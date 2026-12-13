@@ -1,0 +1,45 @@
+name: Class 49 Titular relleno (variante 5.6)
+
+on:
+  pull_request:
+    paths:
+      - 'class49-hero-fill.js'
+      - 'styles-v49.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'class5-studio-motion.js'
+      - 'tests/class49-*.mjs'
+      - '.github/workflows/class49-hero-fill.yml'
+      - 'class21-unified-product-detail.js'
+      - 'class6-product.js'
+  # sin «push»: duplicaba la ejecución del PR y, con el doble de carga, otras pruebas superaban su tiempo
+
+jobs:
+  class49:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis
+        run: |
+          for f in class49-hero-fill.js class4-runtime-guard.js class4-config.js class5-studio-motion.js tests/class49-hero-fill-e2e.mjs; do node --check "$f"; done
+      - name: Instalar Playwright (Chromium y WebKit) y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium webkit   # hardening-c también mide en WebKit
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Titular relleno · con red
+        run: node tests/class49-hero-fill-e2e.mjs
+      - name: Titular relleno · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class49-hero-fill-e2e.mjs
+      - name: Regresión · hero, Motion Studio y carga progresiva
+        run: |
+          node tests/hero-cls-e2e.mjs
+          node tests/class45-origin-route-e2e.mjs
+          node tests/class5-complete-e2e.mjs
+          node tests/studio-real-preview-e2e.mjs
+          node tests/hardening-c-performance.mjs

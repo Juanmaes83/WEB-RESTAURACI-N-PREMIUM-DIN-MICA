@@ -34,6 +34,8 @@
   const $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const NS='productDetail';
   const root=document.documentElement;
+  let pendingClass6=null,class6Wait=null;   // una petición de ficha anterior al arranque de Class 06
+  const class6Listening=()=>root.dataset.class6Open==='ready'||root.dataset.class6==='product-final';
 
   const cfg=()=>window.RestaurantStudioConfig?.get?.(NS)
     ||window.RestaurantDefaults?.[NS]||{};
@@ -126,8 +128,22 @@
     open(product){
       const id=product?.id;
       if(!id)return false;
-      /* Class 06 decide: si ya es el héroe abre, y si no navega primero */
-      window.dispatchEvent(new CustomEvent('restaurant:class6-open-dish',{detail:{id}}));
+      /* Class 06 decide: si ya es el héroe abre, y si no navega primero.
+         Class 06 se carga tarde (tras DOMContentLoaded + 140 ms y su descarga) y escucha este aviso sólo
+         desde que lo marca con `data-class6-open="ready"` (antes de `data-class6="product-final"`). Un aviso anterior se perdía sin error y la ficha
+         no se abría nunca (visto en CI, justo tras recargar): se guarda la última petición y se envía al arrancar. */
+      const send=()=>window.dispatchEvent(new CustomEvent('restaurant:class6-open-dish',{detail:{id}}));
+      if(class6Listening()){send();return true}
+      pendingClass6=id;
+      if(!class6Wait){
+        class6Wait=new MutationObserver(()=>{
+          if(!class6Listening())return;
+          class6Wait.disconnect();class6Wait=null;
+          const next=pendingClass6;pendingClass6=null;
+          if(next)window.dispatchEvent(new CustomEvent('restaurant:class6-open-dish',{detail:{id:next}}));
+        });
+        class6Wait.observe(root,{attributes:true,attributeFilter:['data-class6-open','data-class6']});
+      }
       return true;
     },
     close(){$('#detail-close')?.click();return true},
@@ -284,13 +300,34 @@
     return true;
   }
 
+  let earlyOpen=null;
+  function waitForAdapter(id,options){
+    if(earlyOpen){earlyOpen.id=id;earlyOpen.options=options;return}
+    const t0=performance.now();
+    earlyOpen={id,options};
+    const tick=()=>{
+      if(!earlyOpen)return;
+      if(current()){const {id:next,options:o}=earlyOpen;earlyOpen=null;open(next,o);return}
+      if(performance.now()-t0>8000){earlyOpen=null;return}
+      setTimeout(tick,120);
+    };
+    setTimeout(tick,120);
+  }
+
   /* ---------- el contrato ---------- */
   function open(product,options={}){
     if(!enabled())return false;
     if(options.via==='button'&&!allowButton())return false;
     if(options.via==='product'&&!allowProductClick())return false;
     const a=current();
-    if(!a)return false;
+    /* Una ficha pedida por id antes de que la órbita haya montado sus platos (justo tras cargar o
+       recargar: ningún adaptador encaja todavía) se perdía sin error. Visto en CI (class32, «trace» vacío).
+       Se guarda la última petición y se repite en cuanto un adaptador encaja; pasados 8 s se olvida. */
+    if(!a){
+      if(typeof product!=='string'||!product)return false;
+      waitForAdapter(product,options);
+      return true;
+    }
     const resolved=typeof product==='string'?describeDish(product)
       :(product&&product.id?product:a.activeProduct?.());
     if(!resolved)return false;

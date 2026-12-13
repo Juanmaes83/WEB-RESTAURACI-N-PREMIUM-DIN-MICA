@@ -1,0 +1,35 @@
+name: Recursos remotos (red y local)
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'presets/MAREA-CLASS06.json'
+      - 'tests/support/local-resources.mjs'
+      - 'tests/fixtures/remote-media/**'
+      - 'tests/remote-resources-e2e.mjs'
+      - 'scripts/build-remote-media-fixtures.py'
+      - '.github/workflows/remote-resources.yml'
+  push:
+    branches:
+      - test/recursos-locales
+
+jobs:
+  remote-resources:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      - name: Con red — GSAP de cdn.jsdelivr.net y fotos de cloudfront
+        run: node tests/remote-resources-e2e.mjs
+      - name: Con recursos locales — GSAP de npm y fotos de tests/fixtures
+        run: node --import ./tests/support/local-resources.mjs tests/remote-resources-e2e.mjs
+      - name: Ficha de producto con recursos locales (regresión)
+        run: node --import ./tests/support/local-resources.mjs tests/class21-unified-product-detail-e2e.mjs

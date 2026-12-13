@@ -1,0 +1,40 @@
+name: Class 50 · Galería y Biblioteca del Studio
+
+on:
+  pull_request:
+    paths:
+      - 'presets/**'
+      - 'assets/biblioteca/**'
+      - 'scripts/build-preset-gallery.mjs'
+      - 'scripts/build-demo-presets.py'
+      - 'class50-studio-gallery.js'
+      - 'class35-composer-studio.js'
+      - 'class4-runtime-guard.js'
+      - 'app-v4.js'
+      - 'tests/class50-studio-gallery-e2e.mjs'
+      - '.github/workflows/class50-studio-gallery.yml'
+
+jobs:
+  class50-studio-gallery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: El índice de la Galería está al día con los presets
+        run: node scripts/build-preset-gallery.mjs --check
+      - name: Instalar Playwright (Chromium) y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      - name: Galería y Biblioteca · con red
+        run: node tests/class50-studio-gallery-e2e.mjs
+      - name: Galería y Biblioteca · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class50-studio-gallery-e2e.mjs
+      - name: Regresión · Arma tu plato y Preview real del Studio
+        run: |
+          node tests/class35-composer-e2e.mjs
+          node tests/studio-real-preview-e2e.mjs

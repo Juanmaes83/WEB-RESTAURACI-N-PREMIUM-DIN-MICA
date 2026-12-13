@@ -41,6 +41,9 @@ async function boot(page){
   await page.goto(BASE,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#orbit-stage .orbit-dish').length>=3,
     null,{timeout:30000});
+  /* desde la carga progresiva la shell se descarga cuando hace falta (al abrir una experiencia
+     desde la Motion Library); la prueba la pide igual que lo hace el runtime */
+  await page.evaluate(()=>window.RestaurantProgressiveRuntime?.script?.('class22-experience-shell.js','experienceShellRuntime'));
   await page.waitForFunction(()=>document.documentElement.dataset.experienceShellReady==='ready',
     null,{timeout:25000});
   // Coexistence fixture: Traveler is deliberately OFF in a clean public project.
@@ -88,13 +91,15 @@ const childOf=page=>page.frames().find(f=>/\/experiences\//.test(f.url()))||null
   /* 5. nadie tiene que ir a /labs/: la tarjeta ya no es un enlace */
   const cards=await page.evaluate(()=>({
     buttons:[...document.querySelectorAll('[data-experience-open]')].map(b=>b.dataset.experienceOpen),
+    /* las experiencias que declara la Motion Library (tres en Class 22; Kinetic llegó después) */
+    experiences:window.RestaurantMotionLibrary.engines().filter(e=>e.kind==='experience').map(e=>e.id),
     experienceAnchors:[...document.querySelectorAll('[data-ml-grid] a')].length,
     visibleLabPaths:[...document.querySelectorAll('[data-ml-grid] *')]
       .filter(el=>/labs\//.test(el.textContent||'')).length}));
-  check('5 · las tres experiencias se abren con un botón, no con un enlace a /labs/',
-    cards.buttons.length===3&&IDS.every(i=>cards.buttons.includes(i))
-    &&cards.experienceAnchors===0,
-    `${cards.buttons.length} botones, ${cards.experienceAnchors} enlaces en la rejilla de motores`);
+  check('5 · cada experiencia (las tres de Class 22 incluidas) se abre con un botón, no con un enlace a /labs/',
+    cards.buttons.length===cards.experiences.length&&cards.experiences.every(i=>cards.buttons.includes(i))
+    &&IDS.every(i=>cards.buttons.includes(i))&&cards.experienceAnchors===0,
+    `${cards.buttons.length} botones para ${cards.experiences.length} experiencias, ${cards.experienceAnchors} enlaces en la rejilla de motores`);
   check('5 · la ruta del lab no se muestra al usuario',cards.visibleLabPaths===0,
     'ningún texto con /labs/');
   await page.evaluate(()=>document.querySelector('.ml-library')?.scrollIntoView({block:'start'}));
@@ -270,18 +275,21 @@ const childOf=page=>page.frames().find(f=>/\/experiences\//.test(f.url()))||null
   /* 20-24 · nada de lo aprobado se movió */
   const intact=await page.evaluate(()=>({
     library:window.RestaurantMotionLibrary?.state?.(),
+    halfOrbit:!!window.RestaurantMotionLibrary?.engines?.().some(e=>e.id==='half-orbit'),
     detail:window.RestaurantProductDetail?.state?.(),
     traveler:window.RestaurantScrollTraveler?.state?.(),
     modules:['location','social','whatsapp'].map(m=>
       window.RestaurantStudioConfig?.get(`modules.${m}.enabled`))}));
-  check('22 · Class 19 cuenta doce motores con Half Orbit',
-    intact.library?.count===12&&intact.library?.available===12,
+  /* Class 19 creció a propósito (12 → 18): ninguno se pierde y todos siguen disponibles */
+  check('22 · Class 19 conserva sus 18 motores, Half Orbit incluido, todos disponibles',
+    intact.library?.count===18&&intact.library?.available===18&&intact.halfOrbit,
     `${intact.library?.count} motores, ${intact.library?.available} disponibles`);
   check('20 · Class 21 sigue en pie con su adaptador',
     !!intact.detail&&intact.detail.enabled!==undefined&&!!intact.detail.adapter,
     `adaptador ${intact.detail?.adapter}`);
+  /* sin configurar, el módulo no existe en el proyecto (undefined): eso es «apagado» */
   check('21 · Class 20 sigue con sus módulos y OFF por defecto',
-    intact.modules.every(v=>v===false||v===true),
+    intact.modules.length===3&&intact.modules.every(v=>v!==true),
     `modules: ${intact.modules.join(', ')}`);
   check('23 · Scroll Traveler sigue intacto',
     intact.traveler?.active===true&&intact.traveler?.anchors?.length===5,

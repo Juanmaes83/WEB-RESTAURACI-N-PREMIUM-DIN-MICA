@@ -1,0 +1,43 @@
+name: Variantes 5.5 y 5.9 · Cabeceras de sección
+
+on:
+  pull_request:
+    paths:
+      - 'class5-motion-director.js'
+      - 'class5-studio-motion.js'
+      - 'app-v4.js'
+      - 'tests/variant-cabeceras-e2e.mjs'
+      - '.github/workflows/variantes-cabeceras.yml'
+  push:
+    branches:
+      - feature/titular-palabras
+
+jobs:
+  cabeceras:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis
+        run: |
+          for f in class5-motion-director.js class5-studio-motion.js tests/variant-cabeceras-e2e.mjs; do node --check "$f"; done
+      - name: Instalar Playwright (Chromium y WebKit) y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium webkit   # hardening-c también mide en WebKit
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Palabra a palabra y rayos de luz · con red
+        run: node tests/variant-cabeceras-e2e.mjs
+      - name: Palabra a palabra y rayos de luz · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/variant-cabeceras-e2e.mjs
+      - name: Regresión · Motion Studio, Preview real del Studio y carga progresiva
+        run: |
+          node tests/class5-complete-e2e.mjs
+          node tests/studio-real-preview-e2e.mjs
+          node tests/class19-motion-library-e2e.mjs
+          node tests/studio-preview-motion-race-e2e.mjs
+          node tests/hardening-c-performance.mjs

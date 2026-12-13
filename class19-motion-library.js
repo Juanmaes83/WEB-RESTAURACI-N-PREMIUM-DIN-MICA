@@ -256,6 +256,8 @@
             sitio. Las coreografías se activan sobre la carta; el movimiento de página
             convive con cualquiera de ellas; las experiencias completas se abren en su
             propia pantalla.</p>
+          <button type="button" class="ml-action ml-preview-menu" data-ml-preview-menu
+            aria-controls="studio-preview-frame">Ver carta en preview</button>
         </div>
       </header>
       <div class="ml-filters" role="tablist" aria-label="Filtrar motores">
@@ -285,6 +287,10 @@
 
   function wire(){
     library.addEventListener('click',e=>{
+      if(e.target.closest('[data-ml-preview-menu]')){
+        window.RestaurantStudioPreview?.showMenu();
+        return;
+      }
       const f=e.target.closest('[data-ml-filter]');
       if(f){
         filter=f.dataset.mlFilter;

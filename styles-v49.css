@@ -1,0 +1,16 @@
+/* CLASS 49 · Variante 5.6 · Titular relleno: foto dentro de las letras y gotas que caen del borde inferior.
+   Sólo con html[data-hero-fill="ready"] (la foto ya está cargada): antes, el titular se ve como siempre. */
+.hero h1.display.hf-on{position:relative}
+html[data-hero-fill="ready"] .hero h1.display.hf-on > span,
+html[data-hero-fill="ready"] .hero h1.display.hf-on > em{
+  background-image:var(--hf-bg);background-size:var(--hf-size);background-position:var(--hf-pos);background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  /* la letra es fina: una sombra mínima la separa de la foto del hero */
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.hf-drip{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1}
+.hf-drop{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.hf-falling .hf-drop{animation:hf-fall var(--hf-len,1.4s) cubic-bezier(.55,0,.75,.4) var(--hf-delay,0s) both}
+@keyframes hf-fall{0%{transform:scaleY(0)}70%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){
+  .hf-drop,.hf-falling .hf-drop{animation:none;transform:none}
+}

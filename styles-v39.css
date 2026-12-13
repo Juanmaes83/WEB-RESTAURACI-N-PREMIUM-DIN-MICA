@@ -1,0 +1,117 @@
+/* CLASS 39 — MEDIDOR. Hereda la marca del sitio: fondo --paper (o --mt-ground), texto --ink
+   (o --mt-ink). Los tramos del dial van del color frío (--mt-cool) al caliente (--mt-hot);
+   el motor pinta cada tramo con su mezcla. Nada se mueve por CSS salvo la entrada: la
+   aguja la mueve el motor con su muelle. */
+
+.mt-section{--mt-g:var(--mt-ground,var(--paper,#ece6da));--mt-i:var(--mt-ink,var(--ink,#080807));
+  position:relative;background:var(--mt-g);color:var(--mt-i);
+  padding:clamp(72px,9vw,128px) 0 clamp(64px,8vw,112px);overflow:hidden;isolation:isolate}
+.mt-section [hidden]{display:none!important}
+.mt-section button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+
+/* ---------- cabecera ---------- */
+.mt-head,.mt-body,.mt-controls{max-width:1280px;margin-inline:auto;padding-inline:clamp(20px,5vw,72px)}
+.mt-head{margin-bottom:clamp(28px,4vw,52px)}
+.mt-eyebrow{margin:0;font:600 11px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.mt-title{margin:.3em 0 0;font:400 clamp(40px,5.4vw,84px)/.94 var(--serif,'Italiana',serif);letter-spacing:-.01em;text-wrap:balance}
+.mt-lead{margin:16px 0 0;max-width:56ch;font:400 16px/1.55 var(--sans,'DM Sans',sans-serif);opacity:.8}
+
+/* ---------- dial + ficha ---------- */
+.mt-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.mt-gauge{position:relative;display:grid;justify-items:center;outline:none}
+.mt-dial{display:block;width:100%;max-width:520px;height:auto;overflow:visible}
+.mt-track{stroke:color-mix(in srgb,var(--mt-i) 9%,transparent)}
+.mt-arc{opacity:.38;transition:opacity .35s ease}
+.mt-arc.is-on{opacity:1}
+.mt-tick{stroke:var(--mt-i);stroke-width:1.2;opacity:.35}
+.mt-end{fill:var(--mt-i);opacity:.55;font:500 9px/1 var(--sans,'DM Sans',sans-serif);letter-spacing:.06em}
+.mt-needle-hand{fill:var(--mt-i)}
+.mt-needle-cap{fill:var(--mt-i)}
+.mt-needle-pin{fill:var(--mt-g)}
+.mt-section.is-empty .mt-needle{opacity:.28}
+.mt-section.is-empty .mt-arc{opacity:.22}
+
+.mt-readout{margin-top:clamp(10px,1.4vw,18px);text-align:center;display:grid;justify-items:center;gap:4px}
+.mt-attr{margin:0;font:600 11px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.2em;text-transform:uppercase;opacity:.62}
+.mt-figure{margin:0;display:flex;align-items:baseline;gap:.35em;font-variant-numeric:tabular-nums}
+.mt-value{font:400 clamp(56px,7vw,104px)/.9 var(--serif,'Italiana',serif);letter-spacing:-.02em}
+.mt-section.is-empty .mt-value{font-size:clamp(34px,4vw,56px);opacity:.6}
+.mt-unit{font:500 14px/1 var(--sans,'DM Sans',sans-serif);letter-spacing:.04em;opacity:.6}
+.mt-band{margin:2px 0 0;font:600 13px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.08em;text-transform:uppercase}
+.mt-demo{margin:6px 0 0;padding:4px 10px;border:1px dashed color-mix(in srgb,var(--mt-i) 45%,transparent);border-radius:999px;
+  font:500 11px/1.2 var(--sans,'DM Sans',sans-serif);letter-spacing:.04em;opacity:.75}
+
+.mt-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);align-items:center}
+.mt-photo{aspect-ratio:1;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--mt-i) 6%,transparent)}
+.mt-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.mt-info{display:grid;gap:10px;align-content:center}
+.mt-meta{margin:0;font:600 11px/1.3 var(--sans,'DM Sans',sans-serif);letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.mt-name{margin:0;font:400 clamp(28px,3vw,44px)/1 var(--serif,'Italiana',serif);text-wrap:balance}
+.mt-short{margin:0;font:400 15px/1.55 var(--sans,'DM Sans',sans-serif);opacity:.78;max-width:42ch}
+.mt-price{margin:0;font:500 15px/1 var(--sans,'DM Sans',sans-serif);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.mt-open{justify-self:start;margin-top:6px;padding:11px 18px;border:1px solid var(--mt-i);border-radius:999px;background:transparent;cursor:pointer;
+  font:600 12px/1 var(--sans,'DM Sans',sans-serif)!important;letter-spacing:.1em;text-transform:uppercase}
+.mt-open:hover{background:var(--mt-i);color:var(--mt-g)}
+
+/* ---------- filtro y tira ---------- */
+.mt-controls{margin-top:clamp(32px,4.5vw,64px);display:grid;gap:18px}
+.mt-filters{display:flex;flex-wrap:wrap;gap:8px}
+.mt-filter{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid color-mix(in srgb,var(--mt-i) 30%,transparent);
+  border-radius:999px;background:transparent;cursor:pointer;font:600 12px/1 var(--sans,'DM Sans',sans-serif)!important;letter-spacing:.06em}
+.mt-filter-count{font-weight:500;opacity:.55;font-variant-numeric:tabular-nums}
+.mt-filter.is-active{background:var(--mt-i);color:var(--mt-g);border-color:var(--mt-i)}
+.mt-filter:disabled{opacity:.35;cursor:default}
+.mt-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.mt-step{width:42px;height:42px;border-radius:50%;border:1px solid color-mix(in srgb,var(--mt-i) 30%,transparent);background:transparent;cursor:pointer;font-size:22px!important;line-height:1}
+.mt-step:disabled{opacity:.3;cursor:default}
+.mt-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;scroll-snap-type:x proximity}
+.mt-strip::-webkit-scrollbar{display:none}
+.mt-dish{flex:0 0 auto;display:grid;grid-template-columns:44px auto;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center;
+  min-width:150px;max-width:220px;padding:8px 14px 8px 8px;border:1px solid color-mix(in srgb,var(--mt-i) 16%,transparent);border-radius:999px;
+  background:transparent;cursor:pointer;text-align:left;scroll-snap-align:center}
+.mt-thumb{grid-row:1/3;width:44px;height:44px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--mt-i) 6%,transparent)}
+.mt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mt-dish-name{font:600 12px/1.2 var(--sans,'DM Sans',sans-serif)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-dish-value{font:500 11px/1.2 var(--sans,'DM Sans',sans-serif)!important;opacity:.6;font-variant-numeric:tabular-nums}
+.mt-dish.is-active{border-color:var(--mt-i);background:color-mix(in srgb,var(--mt-i) 7%,transparent)}
+.mt-dish.is-empty .mt-dish-value{font-style:italic}
+.mt-empty{margin:0;font:400 14px/1.5 var(--sans,'DM Sans',sans-serif);opacity:.7}
+.mt-section :is(.mt-dish,.mt-filter,.mt-step,.mt-open):focus-visible{outline:2px solid var(--mt-i);outline-offset:3px}
+
+.mt-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- entrada ---------- */
+.mt-section .mt-body,.mt-section .mt-controls{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease,ease),transform .9s var(--ease,ease)}
+.mt-section.is-in .mt-body,.mt-section.is-in .mt-controls{opacity:1;transform:none}
+
+/* ---------- móvil: dial arriba, ficha debajo, tira deslizable ---------- */
+@media (max-width:820px){
+  .mt-body{grid-template-columns:1fr;gap:28px}
+  .mt-dial{max-width:420px}
+  .mt-readout{margin-top:6px;gap:2px}
+  .mt-card{grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+  .mt-short{font-size:14px}
+}
+/* en móvil la tira va justo debajo del dial: al tocar un plato se ve subir la aguja; la
+   ficha corta queda debajo */
+@media (max-width:820px){
+  .mt-section{display:grid}
+  .mt-body{display:contents}
+  .mt-head{order:0}.mt-gauge{order:1}.mt-controls{order:2;margin-top:22px}.mt-card{order:3;margin-top:28px}
+  .mt-gauge,.mt-card{padding-inline:clamp(20px,5vw,72px)}
+  .mt-section .mt-gauge,.mt-section .mt-card{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease,ease),transform .9s var(--ease,ease)}
+  .mt-section.is-in .mt-gauge,.mt-section.is-in .mt-card{opacity:1;transform:none}
+}
+@media (max-width:520px){
+  .mt-section{padding:64px 0 56px}
+  .mt-dial{max-width:330px}
+  .mt-value{font-size:56px}
+  .mt-nav{grid-template-columns:minmax(0,1fr)}
+  .mt-step{display:none}
+  .mt-dish{min-width:136px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mt-arc{transition:none}
+  .mt-section .mt-body,.mt-section .mt-controls,.mt-section .mt-gauge,.mt-section .mt-card{transition:none;opacity:1;transform:none}
+}

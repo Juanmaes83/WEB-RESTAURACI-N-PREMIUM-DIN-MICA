@@ -33,16 +33,16 @@
       "w": 1122,
       "h": 1402,
       "orientation": "portrait",
-      "bandMean": 0.5272,
-      "frameMean": 0.5213
+      "bandMean": 0.5299,
+      "frameMean": 0.5183
     },
     {
       "i": 3,
       "w": 1122,
       "h": 1402,
       "orientation": "portrait",
-      "bandMean": 0.5374,
-      "frameMean": 0.5442
+      "bandMean": 0.5449,
+      "frameMean": 0.5634
     },
     {
       "i": 4,
@@ -61,13 +61,13 @@
     },
     {
       "i": 2,
-      "mean": 5.39,
-      "ratio": 0.002
+      "mean": 6.84,
+      "ratio": 0.0011
     },
     {
       "i": 3,
-      "mean": 4.1,
-      "ratio": 0.0013
+      "mean": 7.45,
+      "ratio": 0.0008
     },
     {
       "i": 4,
@@ -84,17 +84,17 @@
   "verdict": {
     "sameCanvas": true,
     "sameOrientation": true,
-    "lumaSpread": 0.0229,
+    "lumaSpread": 0.0451,
     "lumaOk": true,
-    "anchorWorst": 6.75,
+    "anchorWorst": 7.45,
     "anchorOk": true,
-    "anchorWorstRatio": 0.002,
+    "anchorWorstRatio": 0.0012,
     "anchorRatioOk": true
   },
   "object": {
-    "scaleSpread": 0.0234,
+    "scaleSpread": 0.0288,
     "scaleOk": true,
-    "centreSpread": 0.0271,
+    "centreSpread": 0.0289,
     "centreOk": true
   }
 }

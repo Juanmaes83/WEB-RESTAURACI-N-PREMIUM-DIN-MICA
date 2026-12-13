@@ -1,0 +1,358 @@
+{
+ "id": "demo-brunch",
+ "schemaVersion": 6,
+ "config": {
+  "brand": {
+   "name": "Brunch DEMO",
+   "logoText": "BRUNCH DEMO",
+   "accent": "#e8c06a",
+   "ink": "#081113",
+   "paper": "#eee7dc",
+   "fontDisplay": "Italiana",
+   "fontBody": "DM Sans"
+  },
+  "locale": "es",
+  "hero": {
+   "kicker": "DEMO · biblioteca de imágenes",
+   "line1": "Brunch DEMO",
+   "line2": "Desayunos sin prisa.",
+   "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+   "cta": "Ver la carta",
+   "stamp": "DEMO · DEMO ·",
+   "scroll": "DESLIZA"
+  },
+  "visit": {
+   "kicker": "DEMO",
+   "title": "Ven a vernos.",
+   "cta": "Reservar mesa",
+   "addressLabel": "Dirección",
+   "address": "DEMO",
+   "serviceLabel": "Servicio",
+   "service": "DEMO",
+   "contactLabel": "Contacto",
+   "contact": "demo@example.com",
+   "bookingUrl": "#"
+  },
+  "footer": {
+   "left": "Brunch DEMO",
+   "center": "Preset DEMO · imágenes Nano Banana 2",
+   "right": "Reusable Restaurant Studio"
+  },
+  "motion": {
+   "orbitalStyle": "elegant",
+   "text": {
+    "hero": "cinematic",
+    "philosophy": "soft",
+    "origin": "mask",
+    "atmosphere": "editorial",
+    "chef": "soft",
+    "visit": "rise"
+   },
+   "media": {
+    "hero": "slowZoom",
+    "origin": "parallax",
+    "atmosphere": "slowZoom",
+    "chef": "still"
+   }
+  },
+  "i18n": {
+   "es": {
+    "hero": {
+     "kicker": "DEMO · biblioteca de imágenes",
+     "line1": "Brunch DEMO",
+     "line2": "Desayunos sin prisa.",
+     "body": "Fotos DEMO generadas para enseñar los motores. Sustitúyelas por las del restaurante desde el Studio.",
+     "cta": "Ver la carta",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "DESLIZA"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "Desayunos sin prisa.",
+     "body1": "Plantilla de demostración: la estructura, los textos y las fotos son de ejemplo.",
+     "body2": "Cambia nombre, carta y precios en el Studio antes de publicar."
+    },
+    "orbital": {
+     "index": "02 / Carta",
+     "kicker": "Arrastra · rueda · desliza · flechas",
+     "title": "La carta",
+     "explore": "Descubrir plato"
+    },
+    "origin": {
+     "index": "03 / Producto",
+     "title": "Producto de ejemplo",
+     "body": "Contenido DEMO.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Sala",
+     "title": "La sala",
+     "caption": "DEMO",
+     "body": "Contenido DEMO.",
+     "cta": "Reserva tu mesa →"
+    },
+    "chef": {
+     "index": "05 / Cocina",
+     "title": "La cocina",
+     "quote": "«Texto de ejemplo.»",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Ven a vernos.",
+     "cta": "Reservar mesa",
+     "addressLabel": "Dirección",
+     "serviceLabel": "Servicio",
+     "contactLabel": "Contacto"
+    },
+    "ui": {
+     "reserve": "Reservar",
+     "story": "La historia",
+     "elaboration": "Elaboración",
+     "ingredients": "Ingredientes",
+     "origin": "Origen",
+     "technique": "Técnica",
+     "pairing": "Maridaje",
+     "chefNote": "Nota del chef",
+     "allergens": "Alérgenos",
+     "close": "Cerrar ficha",
+     "language": "Idioma"
+    },
+    "dishes": {
+     "flat-white": {
+      "name": "Flat white",
+      "meta": "DEMO",
+      "short": "Flat white."
+     },
+     "tostada-aguacate": {
+      "name": "Tostada de aguacate",
+      "meta": "DEMO",
+      "short": "Tostada de aguacate."
+     },
+     "croissant": {
+      "name": "Croissant de mantequilla",
+      "meta": "DEMO",
+      "short": "Croissant de mantequilla."
+     },
+     "huevos-benedict": {
+      "name": "Huevos Benedict",
+      "meta": "DEMO",
+      "short": "Huevos Benedict."
+     },
+     "tortitas": {
+      "name": "Tortitas con frutos rojos",
+      "meta": "DEMO",
+      "short": "Tortitas con frutos rojos."
+     },
+     "zumo-naranja": {
+      "name": "Zumo de naranja",
+      "meta": "DEMO",
+      "short": "Zumo de naranja."
+     }
+    }
+   },
+   "en": {
+    "hero": {
+     "kicker": "DEMO · image library",
+     "line1": "Brunch DEMO",
+     "line2": "Unhurried breakfasts.",
+     "body": "DEMO photos generated to show the engines. Replace them with the restaurant's own from the Studio.",
+     "cta": "See the menu",
+     "stamp": "DEMO · DEMO ·",
+     "scroll": "SCROLL"
+    },
+    "philosophy": {
+     "index": "01 / Idea",
+     "title": "Unhurried breakfasts.",
+     "body1": "Demonstration template: structure, copy and photos are examples.",
+     "body2": "Change name, menu and prices in the Studio before publishing."
+    },
+    "orbital": {
+     "index": "02 / Menu",
+     "kicker": "Drag · wheel · swipe · arrows",
+     "title": "The menu",
+     "explore": "Discover dish"
+    },
+    "origin": {
+     "index": "03 / Produce",
+     "title": "Example produce",
+     "body": "DEMO content.",
+     "caption": "DEMO"
+    },
+    "atmosphere": {
+     "index": "04 / Room",
+     "title": "The room",
+     "caption": "DEMO",
+     "body": "DEMO content.",
+     "cta": "Book a table →"
+    },
+    "chef": {
+     "index": "05 / Kitchen",
+     "title": "The kitchen",
+     "quote": "“Example text.”",
+     "badges": [
+      "DEMO",
+      "DEMO",
+      "DEMO"
+     ]
+    },
+    "visit": {
+     "kicker": "DEMO",
+     "title": "Come and see us.",
+     "cta": "Book a table",
+     "addressLabel": "Address",
+     "serviceLabel": "Service",
+     "contactLabel": "Contact"
+    },
+    "ui": {
+     "reserve": "Reserve",
+     "story": "The story",
+     "elaboration": "Preparation",
+     "ingredients": "Ingredients",
+     "origin": "Origin",
+     "technique": "Technique",
+     "pairing": "Pairing",
+     "chefNote": "Chef's note",
+     "allergens": "Allergens",
+     "close": "Close dish",
+     "language": "Language"
+    },
+    "dishes": {
+     "flat-white": {
+      "name": "Flat white",
+      "meta": "DEMO",
+      "short": "Flat white."
+     },
+     "tostada-aguacate": {
+      "name": "Avocado toast",
+      "meta": "DEMO",
+      "short": "Avocado toast."
+     },
+     "croissant": {
+      "name": "Butter croissant",
+      "meta": "DEMO",
+      "short": "Butter croissant."
+     },
+     "huevos-benedict": {
+      "name": "Eggs Benedict",
+      "meta": "DEMO",
+      "short": "Eggs Benedict."
+     },
+     "tortitas": {
+      "name": "Pancakes with berries",
+      "meta": "DEMO",
+      "short": "Pancakes with berries."
+     },
+     "zumo-naranja": {
+      "name": "Orange juice",
+      "meta": "DEMO",
+      "short": "Orange juice."
+     }
+    }
+   }
+  },
+  "dishes": [
+   {
+    "id": "flat-white",
+    "name": "Flat white",
+    "meta": "DEMO",
+    "short": "Flat white.",
+    "price": "9 €",
+    "image": "assets/biblioteca/brunch/flat-white.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "tostada-aguacate",
+    "name": "Tostada de aguacate",
+    "meta": "DEMO",
+    "short": "Tostada de aguacate.",
+    "price": "9 €",
+    "image": "assets/biblioteca/brunch/tostada-aguacate.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "croissant",
+    "name": "Croissant de mantequilla",
+    "meta": "DEMO",
+    "short": "Croissant de mantequilla.",
+    "price": "9 €",
+    "image": "assets/biblioteca/brunch/croissant.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "huevos-benedict",
+    "name": "Huevos Benedict",
+    "meta": "DEMO",
+    "short": "Huevos Benedict.",
+    "price": "9 €",
+    "image": "assets/biblioteca/brunch/huevos-benedict.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "tortitas",
+    "name": "Tortitas con frutos rojos",
+    "meta": "DEMO",
+    "short": "Tortitas con frutos rojos.",
+    "price": "9 €",
+    "image": "assets/biblioteca/brunch/tortitas.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   },
+   {
+    "id": "zumo-naranja",
+    "name": "Zumo de naranja",
+    "meta": "DEMO",
+    "short": "Zumo de naranja.",
+    "price": "9 €",
+    "image": "assets/biblioteca/brunch/zumo-naranja.webp",
+    "ingredients": "",
+    "origin": "DEMO",
+    "technique": "",
+    "pairing": "",
+    "note": "Imagen generada (DEMO).",
+    "allergens": "",
+    "enabled": true
+   }
+  ],
+  "modules": {
+   "splitCompare": {
+    "enabled": true,
+    "a": "tostada-aguacate",
+    "b": "huevos-benedict"
+   }
+  }
+ }
+}

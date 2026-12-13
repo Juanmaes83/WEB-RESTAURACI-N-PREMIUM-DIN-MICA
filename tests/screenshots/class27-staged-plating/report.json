@@ -1,0 +1,307 @@
+{
+  "passed": 60,
+  "total": 60,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "escritorio · layout desktop",
+      "ok": true,
+      "detail": "desktop"
+    },
+    {
+      "name": "escritorio · ida: suspendido → despiece → servido",
+      "ok": true,
+      "detail": "suspended/decomposed/served"
+    },
+    {
+      "name": "escritorio · vuelta: servido → despiece → suspendido",
+      "ok": true,
+      "detail": "served/decomposed/suspended"
+    },
+    {
+      "name": "escritorio · el texto visible es el de la etapa",
+      "ok": true,
+      "detail": "[1,1,1]"
+    },
+    {
+      "name": "escritorio · citrus-a existe con la misma identidad en las tres etapas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · citrus-a cambia de posición entre 4 puntos intermedios",
+      "ok": true,
+      "detail": "38.9 / 106.4 / 64.1 px"
+    },
+    {
+      "name": "escritorio · citrus-a aterriza dentro del plato",
+      "ok": true,
+      "detail": "centro 753,543 · plato 610–1089 × 382–705"
+    },
+    {
+      "name": "escritorio · reversible: mismo progreso ⇒ misma posición (todas las piezas)",
+      "ok": true,
+      "detail": "máx 0.00 px · segunda ida 0.00 px"
+    },
+    {
+      "name": "escritorio · continuidad: con pasos de 1% la pieza se desplaza < 6% de la caja",
+      "ok": true,
+      "detail": "máx 5.72%"
+    },
+    {
+      "name": "escritorio · una etiqueta por ingrediente rotulado, con su texto",
+      "ok": true,
+      "detail": "citrus-a:Naranja sanguina, fish-a:Atún rojo, leaf-a:Hoja de alcaparra"
+    },
+    {
+      "name": "escritorio · en el despiece las etiquetas están visibles",
+      "ok": true,
+      "detail": "1.00,1.00,1.00"
+    },
+    {
+      "name": "escritorio · cada etiqueta está pegada a SU pieza",
+      "ok": true,
+      "detail": "-28 / -26 / -27 px"
+    },
+    {
+      "name": "escritorio · etiquetas dentro de la ventana y fuera de la navegación de etapas",
+      "ok": true,
+      "detail": "970–1170 952–1160 946–1149"
+    },
+    {
+      "name": "escritorio · en suspendido y servido no hay etiquetas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio · sin listeners de rueda/táctiles ni scroll no pasivo",
+      "ok": true,
+      "detail": "[{\"type\":\"scroll\",\"passive\":true}]"
+    },
+    {
+      "name": "escritorio · UNA sección #staged-plating",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "escritorio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · layout mobile",
+      "ok": true,
+      "detail": "mobile"
+    },
+    {
+      "name": "móvil · ida: suspendido → despiece → servido",
+      "ok": true,
+      "detail": "suspended/decomposed/served"
+    },
+    {
+      "name": "móvil · vuelta: servido → despiece → suspendido",
+      "ok": true,
+      "detail": "served/decomposed/suspended"
+    },
+    {
+      "name": "móvil · el texto visible es el de la etapa",
+      "ok": true,
+      "detail": "[1,1,1]"
+    },
+    {
+      "name": "móvil · citrus-a existe con la misma identidad en las tres etapas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · citrus-a cambia de posición entre 4 puntos intermedios",
+      "ok": true,
+      "detail": "25.1 / 68.7 / 41.2 px"
+    },
+    {
+      "name": "móvil · citrus-a aterriza dentro del plato",
+      "ok": true,
+      "detail": "centro 133,634 · plato 41–349 × 529–738"
+    },
+    {
+      "name": "móvil · reversible: mismo progreso ⇒ misma posición (todas las piezas)",
+      "ok": true,
+      "detail": "máx 0.00 px · segunda ida 0.00 px"
+    },
+    {
+      "name": "móvil · continuidad: con pasos de 1% la pieza se desplaza < 6% de la caja",
+      "ok": true,
+      "detail": "máx 5.72%"
+    },
+    {
+      "name": "móvil · una etiqueta por ingrediente rotulado, con su texto",
+      "ok": true,
+      "detail": "citrus-a:Naranja sanguina, fish-a:Atún rojo, leaf-a:Hoja de alcaparra"
+    },
+    {
+      "name": "móvil · en el despiece las etiquetas están visibles",
+      "ok": true,
+      "detail": "1.00,1.00,1.00"
+    },
+    {
+      "name": "móvil · cada etiqueta está pegada a SU pieza",
+      "ok": true,
+      "detail": "-16 / -27 / -8 px"
+    },
+    {
+      "name": "móvil · etiquetas dentro de la ventana y fuera de la navegación de etapas",
+      "ok": true,
+      "detail": "189–295 198–255 183–292"
+    },
+    {
+      "name": "móvil · en suspendido y servido no hay etiquetas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil · sin listeners de rueda/táctiles ni scroll no pasivo",
+      "ok": true,
+      "detail": "[{\"type\":\"scroll\",\"passive\":true}]"
+    },
+    {
+      "name": "móvil · UNA sección #staged-plating",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "móvil · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · el progreso salta a etapas completas, sin tránsito",
+      "ok": true,
+      "detail": "0.04/0.54/0.96"
+    },
+    {
+      "name": "reduced-motion · se conservan las tres etapas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · etiquetas visibles en el despiece",
+      "ok": true,
+      "detail": "Naranja sanguina, Atún rojo, Hoja de alcaparra"
+    },
+    {
+      "name": "reduced-motion · el texto de cada etapa se lee entero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · dentro de una etapa las piezas no se mueven",
+      "ok": true,
+      "detail": "0.00 px"
+    },
+    {
+      "name": "reduced-motion · el botón de etapa 03 lleva al servido sin animación",
+      "ok": true,
+      "detail": "served"
+    },
+    {
+      "name": "reduced-motion · la reserva está visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · «Reservar mesa» abre la reserva canónica del sitio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced-motion · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "apagada · no hay sección ni se descarga el motor",
+      "ok": true,
+      "detail": "{\"sec\":0,\"engine\":false,\"css\":false}"
+    },
+    {
+      "name": "REGRESIÓN · doce cambios seguidos dejan UNA sección con el último texto",
+      "ok": true,
+      "detail": "{\"n\":1,\"t\":\"Prueba 11\"}"
+    },
+    {
+      "name": "apagarla desde el Studio la retira",
+      "ok": true,
+      "detail": "{\"n\":0,\"flag\":\"off\"}"
+    },
+    {
+      "name": "apagada/tormenta · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Studio · la pestaña «Emplatado» existe una sola vez",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "Studio → página · el titular editado aparece",
+      "ok": true,
+      "detail": "Pieza a pieza, desde el Studio."
+    },
+    {
+      "name": "Studio → página · la imagen subida sustituye a la pieza (Media Library)",
+      "ok": true,
+      "detail": "project/staged-plating/lumina/dish-02/citrus-a-mxgo49s8"
+    },
+    {
+      "name": "Studio → Preview real · el iframe hijo muestra el titular editado",
+      "ok": true,
+      "detail": "{\"child\":\"child\",\"persist\":\"readonly\"}"
+    },
+    {
+      "name": "Studio → Preview real · y la imagen subida",
+      "ok": true,
+      "detail": "blob:http://127.0.0.1:55472/25"
+    },
+    {
+      "name": "recarga · la sección sigue publicada con el titular editado",
+      "ok": true,
+      "detail": "Pieza a pieza, desde el Studio."
+    },
+    {
+      "name": "recarga · la pieza sigue usando la imagen de la Media Library",
+      "ok": true,
+      "detail": "project/staged-plating/lumina/dish-02/citrus-a-mxgo49s8"
+    },
+    {
+      "name": "MAREA · el motor monta el plato que elige ESE restaurante (dish-04)",
+      "ok": true,
+      "detail": "dish-04"
+    },
+    {
+      "name": "MAREA · sus piezas son las suyas (assets/staged-plating/marea)",
+      "ok": true,
+      "detail": "assets/staged-plating/marea/citrus-a.webp"
+    },
+    {
+      "name": "MAREA · nada de LÚMINA: ni el titular editado ni sus etiquetas ni su imagen subida",
+      "ok": true,
+      "detail": "Sal, cítrico y hoja. · refs 0"
+    },
+    {
+      "name": "MAREA · su espacio de medios es otro",
+      "ok": true,
+      "detail": "project/staged-plating/marea"
+    },
+    {
+      "name": "LÚMINA reimportada · conserva su edición y su imagen",
+      "ok": true,
+      "detail": "Pieza a pieza, desde el Studio. · project/staged-plating/lumina/dish-02/citrus-a-mxgo49s8"
+    },
+    {
+      "name": "Studio · sin errores de JS",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -277,6 +277,25 @@ const RECIPES = {
     ]
   },
 
+  /* BIBLIOTECA DEMO (12/12/2026) · club sándwich de tres pisos, generado con Nano Banana 2.
+     Nano Banana no devuelve transparencia: se pidió fondo gris liso en lugar de la frase
+     «fully transparent background» y el fondo se quitó en local; el resto del invariante, igual. */
+  club: {
+    id: 'club-sandwich',
+    name: 'Club sándwich',
+    dish: 'a classic triple-decker club sandwich, one whole square sandwich, not cut',
+    layers: [
+      ['pan-arriba', 'Pan de molde tostado', 'a single square slice of golden toasted white sandwich bread, lying flat'],
+      ['pollo',      'Pollo a la plancha',   'sliced grilled chicken breast arranged in one flat even square layer'],
+      ['bacon',      'Bacon crujiente',      'three strips of crisp streaky bacon, slightly rippled and overlapping'],
+      ['pan-medio',  'Pan del piso de en medio', 'a single square slice of golden toasted white sandwich bread, lying flat, slightly thinner'],
+      ['lechuga',    'Lechuga fresca',       'two ruffled green lettuce leaves, loose and airy'],
+      ['tomate',     'Tomate en rodaja',     'two thick slices of ripe tomato, side by side'],
+      ['huevo',      'Huevo cocido',         'slices of hard-boiled egg arranged in one flat even layer'],
+      ['pan-abajo',  'Pan base con mayonesa','a single square slice of golden toasted white sandwich bread with a thin layer of mayonnaise, lying flat']
+    ]
+  },
+
   tiramisu: {
     id: 'tiramisu',
     name: 'Tiramisú',
