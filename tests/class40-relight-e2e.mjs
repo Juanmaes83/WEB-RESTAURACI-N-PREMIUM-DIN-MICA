@@ -167,7 +167,20 @@ async function press(page,how,sel){
   const b=page.locator(sel);
   if(how==='keyboard'){await b.focus();await page.keyboard.press('Enter');return}
   await b.scrollIntoViewIfNeeded();
-  if(how==='touch')await b.tap();else await b.click();
+  if(how!=='touch'){await b.click();return}
+  /* en la CI, en móvil, el toque llegó a veces sin que el botón recibiera el clic (la página aún se
+     movía tras el desplazamiento): se toca cuando el botón lleva quieto unos fotogramas, se comprueba que
+     el clic llegó y, si no, se apunta qué había bajo el dedo y se toca otra vez */
+  const still=()=>page.waitForFunction(s=>new Promise(res=>{const el=document.querySelector(s);let last='',n=0;
+    const f=()=>{const r=el.getBoundingClientRect(),k=Math.round(r.left)+','+Math.round(r.top);n=k===last?n+1:0;last=k;n>=4?res(true):requestAnimationFrame(f)};f()}),sel,{timeout:5000}).catch(()=>{});
+  for(let i=0;i<2;i++){
+    await still();
+    await page.evaluate(s=>{window.__tapHit=false;document.querySelector(s)?.addEventListener('click',()=>{window.__tapHit=true},{once:true,capture:true})},sel);
+    await b.tap();
+    if(await page.waitForFunction(()=>window.__tapHit,null,{timeout:1200}).then(()=>true).catch(()=>false))return;
+    console.log('DIAG toque sin clic',sel,JSON.stringify(await page.evaluate(s=>{const r=document.querySelector(s).getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+      return {rect:[r.left,r.top,r.width,r.height].map(Math.round),under:e?(e.tagName+'.'+[...e.classList].join('.')):null,scrollY:Math.round(scrollY)}},sel)));
+  }
 }
 /* ficha corta y tira = plato activo */
 async function agree(page,E,id){
