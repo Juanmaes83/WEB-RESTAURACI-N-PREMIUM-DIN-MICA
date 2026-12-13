@@ -2,6 +2,41 @@
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
+## Actualización 13/12/2026 (tarde): pendientes del 13/12, en `main`
+
+El usuario pidió avanzar en bucle con lo pendiente mientras estaba fuera. Todo lo que sigue se fusionó con la CI completa en verde y la PR CLEAN. Se comprobó en producción: los archivos se sirven, y la prueba de Class 51 pasa contra la URL de producción (30/30).
+
+| PR | Qué | CI |
+|---|---|---|
+| #140 | Documentación del 13/12 | 10/10 |
+| #141 | **Prueba automática de los editores de Reservas** del Studio (`tests/class41-reservations-studio-editors-e2e.mjs`). Cubre: zona redonda, elementos del plano, preferencias por mesa, días cerrados, foto de cabecera, tiempo encendido/apagado y recarga | 11/11 |
+| #142 | **Class 51 · Secciones del Studio agrupadas.** Una sola fila (58 px; antes 8 filas y 345 px en móvil) más «Secciones», que abre una hoja agrupada con buscador. Ver `docs/CLASS-51-STUDIO-NAV-GROUPS.md` | 42/42 (*) |
+| #143 | **Licencia de Open-Meteo:** aviso en el Studio y «Servidor de la previsión (opcional, https)». Ver la sección nueva de `docs/CLASS-41-RESERVATIONS.md` | 12/12 |
+| #144 | **Fallo real en Módulos:** `c?.maps.mode` lanzaba un TypeError con una configuración parcial. La puerta de la fase 1C ya recorre todo el camino (45/50) | 12/12 |
+
+(*) En #142, `studio-preview` falló una vez en la CI: el Studio no llegó a abrirse en 30 s. En local pasa 4/4 y ese workflow es estable. No se encontró la causa ni relación con el cambio, y pasó en el único relanzamiento permitido. Si vuelve a pasar, mirar si algo cierra el Studio o recarga la página justo después del clic.
+
+**Bloqueado, a la espera del usuario**
+- **Class 9 (escenas ancla), escenas 3 y 4.** Las fotos son pulpo a la brasa y un crudo de salmón, pero el texto dice Alcachofa y Lubina. Según `docs/PROJECT-02-ANCHOR-SCENES-PIVOT.md` §16.2, las fotos maestras las produce el usuario con el mismo encuadre. La alternativa es generarlas con Nano Banana, lo que necesita su «sí» a los créditos.
+- **MAREA-CELLAR:** falta la foto de la botella de cerveza. Generarla también necesita su «sí».
+- **Open-Meteo en producción:** contratar su plan comercial y montar un servidor propio que añada la clave (la clave nunca va en la página), o apagar «Enseñar el tiempo».
+- **Puerta de la fase 1C** (`tests/phase-1c-consolidation-gate.mjs`, fuera de los workflows). Quedan 5 fallos:
+  - 2 son cifras superadas a propósito: la Motion Library tiene 18 motores, no 11, y hay más presets;
+  - 3 están sin investigar: «8 · entrypoints de la shell», «25 · web pública» y «2 · el perfil… escritura descartada: false», que podría ser de comportamiento.
+  - Actualizar o revisar esa puerta es decisión del usuario.
+- **#60 y #62 (Platform Layer, Supabase):** necesitan un proyecto Supabase real y una decisión.
+
+**Notas de trabajo**
+- `scripts/gh-pr-helpers.sh`, que cita el prompt de continuación, **no existe** en el repositorio. Se usa `gh api` REST directamente:
+  - estado de la PR: `pulls/N`;
+  - checks: `commits/SHA/check-runs`;
+  - relanzar: `actions/runs/ID/rerun-failed-jobs`;
+  - traer `main`: `pulls/N/update-branch`;
+  - fusionar: `pulls/N/merge`.
+- **Presupuesto de Actions:** el usuario lo subió a 85 USD con 70 gastados. Esta tarde se han lanzado unas 200 tareas más. Si los jobs fallan en 2–3 s, el presupuesto se ha vuelto a agotar: parar y avisar.
+- **Copias de trabajo en Windows:** `git worktree remove` borra a través de la *junction* de `node_modules`. Antes hay que quitar el enlace con `cmd //c rmdir <copia>\node_modules`.
+- **Class 40 en móvil** («el plato pedido no estaba en la órbita», visto en la CI de #132): es lo que arregló #137 (respaldo con `data-id` y petición repetida hasta que la órbita monta sus platos).
+
 ## Actualización 13/12/2026: Studio completo, Reservas rediseñadas y la causa de las fichas que no abrían
 
 **Encargo del usuario (13/12).** Quería ver y personalizar en el Studio todo lo desarrollado: presets DEMO y de laboratorio, Heladería/Composer, helados, bombones, cajas, Visita 2.5D y Bodega con botellas reales. También que la Carta sincronizada enseñe la foto de su plato y que Reservas se rediseñe: botón, mapa de mesas configurable, tiempo de Open-Meteo y foto.
