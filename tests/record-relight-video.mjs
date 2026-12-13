@@ -32,7 +32,7 @@ async function record(name,viewport,isMobile,{preset=null}={}){
   const t0=Date.now();
   const page=await ctx.newPage();
   const cdp=isMobile?await ctx.newCDPSession(page):null;
-  page.on('dialog',d=>d.accept());
+  page.on('dialog',d=>d.accept().catch(()=>{}));   // un aviso que llega con el contexto ya cerrado no tumba la prueba
   await page.goto(`${BASE}/`,{waitUntil:'load'});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   if(preset){

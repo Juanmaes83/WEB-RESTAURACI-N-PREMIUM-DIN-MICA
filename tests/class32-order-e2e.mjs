@@ -305,7 +305,7 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await ctx.newPage(),errors=await boot(page,{enable:false});
-  page.on('dialog',d=>d.accept());
+  page.on('dialog',d=>d.accept().catch(()=>{}));   // un aviso que llega con el contexto ya cerrado no tumba la prueba
   const NEW='Extra del Studio';
   await page.locator('.studio-open').first().click();
   await page.waitForFunction(()=>document.body.classList.contains('studio-open'),null,{timeout:20000});
