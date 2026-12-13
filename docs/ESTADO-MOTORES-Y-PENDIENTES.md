@@ -231,7 +231,7 @@ Idea original: el cliente elige base, proteína y extras (bowl, hamburguesa, piz
 > **Pendiente:**
 > - los precios por copa y por botella de LÚMINA son **de ejemplo**: hay que poner los reales en el Studio;
 > - no hay ninguna foto de la sala en el repositorio: la pared y la balda se dibujan con los colores de cada restaurante hasta que se suba una;
-> - los vinos no entran en el Pedido (Class 32): haría falta que el Pedido acepte productos que no son platos;
+> - ~~los vinos no entran en el Pedido (Class 32)~~ **HECHO (13/12/2026):** con el Pedido publicado, la ficha de cada vino lleva «Añadir» junto a la copa y a la botella (ver `docs/CLASS-32-ORDER.md`, «Bebidas de la Bodega»);
 > - los textos y vinos de la Bodega no tienen versión en inglés.
 
 La carta de vinos como estantería sobre una foto del local. Al sacar una botella, se despliega su etiqueta con D.O., añada y precio por copa o botella.

@@ -58,6 +58,23 @@ const priceOf=s=>Number(String(s).replace(/[^0-9,.]/g,'').replace(',','.'));
   check('modelo · WhatsApp sólo con teléfono válido; enlace sólo https',
     M.whatsappUrl('+34 600 11 22 33','hola')==='https://wa.me/34600112233?text=hola'&&M.whatsappUrl('123','x')===''&&M.validLink('http://x.com')===''&&M.validLink('https://x.com/p')==='https://x.com/p');
   check('modelo · referencia de prueba legible',/^P-[0-9A-Z]{4}$/.test(M.reference()));
+  /* Bodega (Class 36): cada vino por copa y por botella, sólo con la Bodega publicada */
+  const cellar={enabled:true,labels:{glass:'Copa'},wines:[{id:'v1',name:'Albariño',glass:'6 €',bottle:'32 €'},{id:'v2',name:'Fino',glass:'4,50 €'},{name:'Sin id',bottle:'según añada'}]};
+  const dr=M.drinks(cellar);
+  check('modelo · bebidas: copa y botella de cada vino con su precio, sin id se numera como en la Bodega',
+    dr.map(d=>d.id).join()==='bodega:v1:copa,bodega:v1:botella,bodega:v2:copa,bodega:vino-3:botella'&&dr[0].name==='Albariño · Copa'&&dr[1].name==='Albariño · Botella'&&M.drinks({...cellar,enabled:false}).length===0,
+    dr.map(d=>`${d.id}=${d.price}`).join(' '));
+  const cfgD=M.normalize({unavailable:['bodega:v2:copa']}),catD=M.catalog([{id:'a',name:'Plato A',price:'€28'}],cfgD,dr);
+  check('modelo · el catálogo suma las bebidas: sin extras, «a consultar» y no disponibles como los platos',
+    catD.get('bodega:v1:copa').orderable&&catD.get('bodega:v1:copa').price===6&&catD.get('bodega:v1:copa').extras.length===0
+    &&!catD.get('bodega:vino-3:botella').orderable&&catD.get('bodega:vino-3:botella').reason==='ask'
+    &&!catD.get('bodega:v2:copa').orderable&&catD.get('bodega:v2:copa').reason==='unavailable'&&catD.get('a').orderable);
+  const tD=M.totals(M.add(M.add([],{dishId:'a'}),{dishId:'bodega:v1:botella',qty:2}),catD,cfgD);
+  check('modelo · plato y botella en la misma bolsa: total y texto del pedido',tD.subtotal===92&&M.orderText(tD,cfgD).includes('2 × Albariño · Botella'),`${tD.subtotal}`);
+  const off=M.catalog([],M.normalize({drinks:{enabled:false}}),dr);
+  check('modelo · sin bebidas en el pedido (Studio) o sin Bodega: salen del catálogo y de la bolsa',
+    off.size===0&&M.sanitize([{key:'bodega:v1:copa',dishId:'bodega:v1:copa',extras:[],qty:1}],off).length===0&&M.normalize({}).drinks.enabled===true);
+  check('modelo · un plato cuyo id empieza por «bodega:» no se cuela como bebida',!M.catalog([{id:'bodega:x:copa',name:'x',price:5}],M.normalize({}),[]).has('bodega:x:copa'));
 }
 
 /* ------------------------------------------------------------------ utilidades */

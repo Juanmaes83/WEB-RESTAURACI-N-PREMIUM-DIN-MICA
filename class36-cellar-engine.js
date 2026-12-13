@@ -256,14 +256,38 @@
     refs.tName.textContent=w.name;
     const meta=[w.vintage,w.grape,w.glass&&`${L.glass} ${w.glass}`,w.bottle&&`${L.bottle} ${w.bottle}`].filter(Boolean);
     refs.tMeta.textContent=meta.join(' · ');refs.tMeta.hidden=!meta.length;
-    const row=(k,v)=>{const d=el('div','bd-price');d.append(el('dt','',k),el('dd','',v||L.ask));return d};
-    refs.prices.replaceChildren(...[w.glass&&row(L.glass,w.glass),w.bottle&&row(L.bottle,w.bottle)].filter(Boolean));
+    const row=(k,v,serving)=>{const d=el('div','bd-price');d.dataset.bdServing=serving;d.append(el('dt','',k),el('dd','',v||L.ask));return d};
+    refs.prices.replaceChildren(...[w.glass&&row(L.glass,w.glass,'copa'),w.bottle&&row(L.bottle,w.bottle,'botella')].filter(Boolean));
+    paintOrder(w);
     refs.prices.hidden=!w.glass&&!w.bottle;
     refs.notes.textContent=w.notes;refs.notes.hidden=!w.notes;
     refs.pairs.replaceChildren(...w.dishes.map(id=>{const b=btn('bd-pair',dishName(id));b.dataset.bdDish=id;
       b.addEventListener('click',()=>window.RestaurantProductDetail?.open?.(id));return b}));
     refs.pairsWrap.hidden=!w.dishes.length;
   }
+  /* PEDIDO (Class 32): «Añadir» junto a la copa y a la botella, sólo cuando el Pedido está
+     publicado y el precio se entiende. El id de la bebida lo da el modelo del Pedido. */
+  function drinkOf(w,serving){
+    const OM=window.RestaurantOrderModel;
+    return OM?.drinkId?OM.drinkId(w.id,serving):`bodega:${w.id}:${serving}`;
+  }
+  function paintOrder(w=out&&wineById(out)){
+    if(!refs.prices)return;
+    const L=settings.labels,O=window.RestaurantOrder;
+    refs.prices.querySelectorAll('.bd-price').forEach(row=>{
+      row.querySelector('.bd-add')?.remove();
+      if(!w)return;
+      const id=drinkOf(w,row.dataset.bdServing);
+      if(!O?.orderable?.(id))return;
+      const serving=row.dataset.bdServing==='copa'?L.glass:L.bottle;
+      const b=btn('bd-add',L.add);b.dataset.bdOrder=id;
+      b.setAttribute('aria-label',L.addAria.replace('{serving}',serving.toLowerCase()).replace('{name}',w.name));
+      b.addEventListener('click',()=>{if(O.add(id,{qty:1,from:b}))announce(`${w.name} · ${serving}`)});
+      row.append(b);
+    });
+  }
+  window.addEventListener('restaurant:order-ready',()=>paintOrder());
+
   function glassSVG(t){
     const svg=document.createElementNS(SVGNS,'svg');svg.setAttribute('viewBox','0 0 120 220');svg.classList.add('bd-glass-svg');
     const tall=t.shape==='beer';

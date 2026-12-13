@@ -66,7 +66,7 @@
     panel.querySelectorAll('[data-ord-path]').forEach(c=>{
       if(document.activeElement===c)return;
       const v=get(c.dataset.ordPath);
-      if(c.type==='checkbox')c.checked=c.dataset.ordPath.endsWith('.fly')?v!==false:!!v;else if(v!==undefined&&v!==null)c.value=v;
+      if(c.type==='checkbox')c.checked=c.dataset.ordPath.endsWith('.fly')||c.dataset.ordPath.endsWith('.drinks.enabled')?v!==false:!!v;else if(v!==undefined&&v!==null)c.value=v;
     });
     const raw=get(KEY)||{},s=M().normalize(raw);
     const common=panel.querySelector('[data-ord-common]');
@@ -127,6 +127,7 @@
       field('Texto del botón de enlace',{value:s.output.link.label,path:`${KEY}.output.link.label`}),
       field('Moneda',{value:s.currency,path:`${KEY}.currency`,options:[['EUR','Euro (€)'],['USD','Dólar ($)'],['GBP','Libra (£)'],['MXN','Peso mexicano']]}),
       field('Vuelo del plato a la bolsa',{type:'checkbox',value:s.fly,path:`${KEY}.fly`}),
+      field('Vinos de la Bodega por copa y botella (si la Bodega está publicada)',{type:'checkbox',value:s.drinks.enabled,path:`${KEY}.drinks.enabled`}),
       el('p','ord-s-sub','Objetivo de la bolsa'),
       field('Mostrar objetivo',{type:'checkbox',value:s.goal.enabled,path:`${KEY}.goal.enabled`}),
       field('Importe',{value:s.goal.amount,path:`${KEY}.goal.amount`,attrs:{inputmode:'decimal'},parse:num}),
