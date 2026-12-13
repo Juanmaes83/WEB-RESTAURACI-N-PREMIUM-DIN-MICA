@@ -143,8 +143,8 @@
   }
 
   function openOwnedDetail(dish){
-    if(!dish||ownedDetailSource||!dish.closest('#orbit-stage'))return;
-    const detail=$('#dish-detail'),visual=$('#detail-visual');if(!detail||!visual)return;
+    if(!dish||ownedDetailSource||!dish.closest('#orbit-stage')){document.documentElement.dataset.class6OpenTrace+=':no-abre';return}
+    const detail=$('#dish-detail'),visual=$('#detail-visual');if(!detail||!visual){document.documentElement.dataset.class6OpenTrace+=':sin-ficha';return}
     document.documentElement.dataset.class6LastHeroClick=dish.dataset.id||'unknown';
     ownedDetailSource={node:dish,parent:dish.parentNode,next:dish.nextSibling};
     const state=window.Flip?Flip.getState(dish):null;
@@ -205,15 +205,19 @@
      - pasados ~4 s se abre la ficha de ESE plato igualmente: el visitante pidió ese plato.
      Una petición nueva anula la anterior; si la ficha ya está abierta, no se hace nada. */
   let openToken=0;
+  /* Rastro de la última petición (data-class6-open-trace): una ficha que no se abre dice dónde se quedó
+     en vez de callar. Lo leen los tests al fallar; no cambia nada para el visitante. */
+  const trace=(id,what)=>{document.documentElement.dataset.class6OpenTrace=`${id}:${what}:${Math.round(performance.now())}`};
   function openDish(id,lang){
     if(lang)setLocale(lang,true);if(!id)return;
     const token=++openToken,t0=performance.now(),find=()=>$(`#orbit-stage .orbit-dish[data-id="${id}"]`);
-    let asks=0;
+    let asks=0;trace(id,'pedida');
     const step=()=>{
-      if(token!==openToken||ownedDetailSource)return;
+      if(token!==openToken){trace(id,'sustituida');return}
+      if(ownedDetailSource){trace(id,`ocupada-por-${ownedDetailSource.node?.dataset?.id||'?'}`);return}
       const dish=find();
-      if(dish&&isVisualHero(dish)){openOwnedDetail(dish);return}
-      if(performance.now()-t0>=4000){if(dish)openOwnedDetail(dish);return}
+      if(dish&&isVisualHero(dish)){trace(id,'al-frente');openOwnedDetail(dish);return}
+      if(performance.now()-t0>=4000){trace(id,dish?'4s-abre':'4s-sin-plato');if(dish)openOwnedDetail(dish);return}
       if(dish&&asks<3){asks++;dish.click();setTimeout(step,920);return}
       setTimeout(step,200);
     };

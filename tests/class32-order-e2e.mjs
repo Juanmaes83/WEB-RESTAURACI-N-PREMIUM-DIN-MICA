@@ -86,7 +86,8 @@ async function openDetail(page,id=null){
     /* si no llega, que diga en qué estado estaba (antes sólo daba «Timeout 15000ms») */
     const why=await page.evaluate(()=>({detail:document.documentElement.dataset.dishDetail,class6:document.documentElement.dataset.class6||null,
       visual:document.querySelector('#detail-visual .orbit-dish')?.dataset.id||null,adapter:window.RestaurantProductDetail?.activeAdapter?.(),
-      active:window.RestaurantProductDetail?.activeProduct?.()?.id||null,dishes:document.querySelectorAll('#orbit-stage .orbit-dish').length}));
+      active:window.RestaurantProductDetail?.activeProduct?.()?.id||null,dishes:document.querySelectorAll('#orbit-stage .orbit-dish').length,
+      trace:document.documentElement.dataset.class6OpenTrace||null}));
     throw new Error(`la ficha${id?' de '+id:''} no llegó: ${JSON.stringify(why)}`);
   }
   return page.evaluate(()=>document.querySelector('#detail-visual .orbit-dish').dataset.id);
