@@ -51,6 +51,11 @@ const browser=await chromium.launch();
    sin fijarlas, el resultado cambiaba según el día de la CI (el 11/12/2026 «Barra 2» salía ocupada).
    En las secciones de demo el reloj de la página arranca en un momento fijo y luego corre con normalidad. */
 const DEMO_NOW=new Date(2026,11,8,10,0);   // martes 08/12/2026, 10:00
+/* serie de MET Norway (horas UTC) alrededor de una fecha: f(fecha local) → {t,sym,mm} */
+const metFake=(center,f,until=center)=>{const h0=Math.floor(center.getTime()/36e5)*36e5-36e5*48,n=Math.ceil((until.getTime()-h0)/36e5)+24*12;
+  return {properties:{timeseries:Array.from({length:n},(_,i)=>{const d=new Date(h0+i*36e5),v=f(d);
+    return {time:d.toISOString().replace('.000Z','Z'),data:{instant:{details:{air_temperature:v.t,wind_speed:2.5}},
+      next_1_hours:{summary:{symbol_code:v.sym},details:{precipitation_amount:v.mm}}}}})}}};
 const demoClock=async(ctx,now=DEMO_NOW)=>{await ctx.addInitScript(t=>{const D=Date,off=t-D.now();class F extends D{constructor(...a){if(a.length)super(...a);else super(D.now()+off)}static now(){return D.now()+off}}window.Date=F},now.getTime());return ctx};   // sólo desplaza Date; los temporizadores siguen reales
 const checks=[];
 const check=(n,ok,d='')=>{const row={name:n,ok:!!ok,detail:d||''};checks.push(row);console.log(`${row.ok?'PASS':'FAIL'} ${n}${d?` — ${d}`:''}`)};
@@ -97,7 +102,8 @@ async function boot(page,{enable=true,weather=true}={}){
   /* el tiempo de las reservas (Open-Meteo) nunca sale a la red en las pruebas: previsión fija y despejada */
   if(weather&&!page.__rvWx){page.__rvWx=true;await page.route('**/api.open-meteo.com/**',r=>{const d=new URL(r.request().url()).searchParams.get('start_date');
     r.fulfill({json:{hourly:{time:Array.from({length:24},(_,h)=>`${d}T${String(h).padStart(2,'0')}:00`),temperature_2m:Array(24).fill(18),
-      precipitation_probability:Array(24).fill(0),weather_code:Array(24).fill(0),wind_speed_10m:Array(24).fill(8)}}})})}
+      precipitation_probability:Array(24).fill(0),weather_code:Array(24).fill(0),wind_speed_10m:Array(24).fill(8)}}})});
+    await page.route('**/api.met.no/**',r=>r.fulfill({json:metFake(DEMO_NOW,()=>({t:18,sym:'clearsky_day',mm:0}),new Date(Math.max(Date.now(),DEMO_NOW.getTime())))}))}
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource|reservations\] .*3D|net::ERR/.test(m.text()))errors.push(m.text())});
   await page.goto(`${BASE}/`,{waitUntil:'load',timeout:45000});
@@ -607,6 +613,17 @@ let consoleErrors=[];
   const far=await W.forecast({lat:38.34,lon:-0.48,date:'2027-01-20',time:'21:30',fetchImpl:fake,now:DEMO_NOW});
   check('tiempo · la hora elegida (21:30 → 21:00): temperatura, cielo y lluvia; más de 16 días → «aún no hay previsión»',
     r?.kind==='forecast'&&r.hour==='21:00'&&r.temp===15&&r.text==='Lluvia'&&r.rain===80&&far?.kind==='far',JSON.stringify(r));
+  {/* MET Norway: horas UTC → la hora local pedida; símbolo → texto, icono y código WMO; m/s → km/h; alcance 9 días */
+   const mf=async()=>({ok:true,json:async()=>metFake(new Date(2026,11,9,12),d=>d.getHours()>=20&&d.getDate()===9?{t:13.6,sym:'rain_night',mm:1.26}:{t:11,sym:'fair_day',mm:0})});
+   W._cache.clear();
+   const m=await W.forecast({provider:'met-norway',lat:38.34,lon:-0.48,date:'2026-12-09',time:'21:30',fetchImpl:mf,now:DEMO_NOW});
+   const m2=await W.forecast({provider:'met-norway',lat:38.34,lon:-0.48,date:'2026-12-09',time:'13:00',fetchImpl:mf,now:DEMO_NOW});
+   const mfar=await W.forecast({provider:'met-norway',lat:38.34,lon:-0.48,date:'2026-12-18',time:'21:30',fetchImpl:mf,now:DEMO_NOW});
+   const nonet=await W.forecast({provider:'met-norway',lat:1,lon:1,date:'2026-12-09',time:'21:30',fetchImpl:async()=>({ok:false,status:429}),now:DEMO_NOW});
+   check('tiempo · MET Norway: la hora local pedida, «Lluvia» (código 63, avisa en terraza), mm y viento en km/h; a 10 días «aún no»; si falla, nada',
+     m?.kind==='forecast'&&m.provider==='met-norway'&&m.hour==='21:00'&&m.temp===14&&m.text==='Lluvia'&&m.code===63&&m.mm===1.3&&m.wind===9&&m.rain===null&&
+     m2?.text==='Casi despejado'&&m2.code===1&&mfar?.kind==='far'&&nonet===null&&W.describeMet('heavyrainshowersandthunder_day').icon==='storm'&&W.source('met-norway').horizon===9,
+     JSON.stringify({m,m2:m2?.text,mfar})) }
 }
 {
   const ctx=await demoClock(await browser.newContext({viewport:{width:1440,height:900}}));
@@ -620,6 +637,8 @@ let consoleErrors=[];
       weather_code:Array.from({length:24},(_,h)=>h>=20?61:2),wind_speed_10m:Array(24).fill(11)}}});
   });
   const errors=await boot(page,{weather:false});
+  /* este bloque prueba Open-Meteo, que hay que elegir (la de serie es MET Norway) */
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.weather.provider`,'open-meteo'),KEY);await ready(page);
   check('tiempo · al cargar la página no se pide nada a Open-Meteo',asked.length===0);
   await openDialog(page);await idle(page);
   await page.waitForFunction(()=>['forecast','far','none'].includes(window.RestaurantReservations.state().weatherState),null,{timeout:10000}).catch(()=>{});
@@ -692,6 +711,7 @@ let consoleErrors=[];
   const ctx=await demoClock(await browser.newContext({...devices['iPhone 13'],deviceScaleFactor:2}));
   const page=await ctx.newPage();
   await page.route('**/api.open-meteo.com/**',route=>route.fulfill({status:503,body:'no'}));
+  await page.route('**/api.met.no/**',route=>route.fulfill({status:503,body:'no'}));
   const errors=await boot(page,{weather:false});
   await page.locator('.reserve-open:visible').first().tap();
   await page.waitForFunction(()=>window.RestaurantReservations.state().open,null,{timeout:8000});await idle(page);
