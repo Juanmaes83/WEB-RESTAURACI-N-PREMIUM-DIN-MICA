@@ -134,3 +134,20 @@ Se ejecuta con red y con recursos locales (`--import ./tests/support/local-resou
 - La demo guarda en `localStorage`: sólo «compite» entre pestañas del mismo navegador. Dos dispositivos reales necesitan el servidor.
 - El plano es propio y simplificado. No se ha hecho el adaptador de importación desde Rubik SOTA Floor Plan, Floorist u OpenCovers (sección 10, «Arquitectura»): queda como pieza aparte si se decide.
 - Las horas y las mesas de LÚMINA y MAREA son de demostración.
+
+## Tiempo previsto: licencia de Open-Meteo (revisado el 13/12/2026)
+
+Fuentes: https://open-meteo.com/en/terms, https://open-meteo.com/en/pricing y https://open-meteo.com/en/licence.
+
+- **La API gratuita es sólo para uso no comercial.** Sus términos sólo cuentan como no comerciales las webs privadas o sin ánimo de lucro, sin suscripciones ni publicidad. Una web de restaurante, que es promoción de un negocio, casi seguro cuenta como comercial. Los términos no nombran a los restaurantes: en caso de duda, preguntar a Open-Meteo.
+- **Plan comercial.** El más pequeño es «API Standard»: 1 millón de llamadas al mes, a precio fijo mensual (el precio no se ha leído; está en su página de precios). Usa `customer-api.open-meteo.com` con el parámetro `&apikey=`, y la sintaxis es la misma que la de la API gratuita.
+- **Atribución.** Es obligatoria también en el plan de pago: un enlace junto a los datos. El diálogo ya enseña «Open-Meteo» con enlace a open-meteo.com.
+- **Límites de la API gratuita:** 600 llamadas por minuto, 5.000 por hora, 10.000 al día y 300.000 al mes, por IP.
+- **Qué hace el producto:**
+  - el Studio avisa de la licencia y ofrece «Servidor de la previsión (opcional, https)»;
+  - para producción, ese servidor es del restaurante y llama a `customer-api.open-meteo.com` con la clave;
+  - **la clave nunca va en la página**: cualquiera podría verla y gastar el plan;
+  - una dirección con parámetros propios (`?x=…`) se respeta y los del tiempo se añaden con `&`;
+  - cambiar la dirección vuelve a pedir la previsión;
+  - vacío, se usa la API gratuita, válida para la demo.
+- **Decisión pendiente del dueño:** contratar el plan comercial y montar el servidor, o apagar «Enseñar el tiempo» en producción.

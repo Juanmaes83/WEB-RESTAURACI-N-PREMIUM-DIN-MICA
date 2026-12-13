@@ -42,7 +42,10 @@ page.on('pageerror',e=>errors.push(e.message));
 page.on('console',m=>{if(m.type()==='error'&&!/favicon|Failed to load resource|reservations\] .*3D|net::ERR/.test(m.text()))errors.push(m.text())});
 page.on('dialog',d=>d.accept().catch(()=>{}));
 /* Open-Meteo nunca sale a la red: previsión fija y se anota cada petición */
-const wxCalls=[];
+const wxCalls=[],ownCalls=[],OWN='https://prevision.restaurante.test/tiempo';
+await page.route('https://prevision.restaurante.test/**',r=>{ownCalls.push(r.request().url());const d=new URL(r.request().url()).searchParams.get('start_date');
+  r.fulfill({json:{hourly:{time:Array.from({length:24},(_,h)=>`${d}T${String(h).padStart(2,'0')}:00`),temperature_2m:Array(24).fill(21),
+    precipitation_probability:Array(24).fill(0),weather_code:Array(24).fill(0),wind_speed_10m:Array(24).fill(6)}}})});
 await page.route('**/api.open-meteo.com/**',r=>{const u=new URL(r.request().url());wxCalls.push({lat:u.searchParams.get('latitude'),lon:u.searchParams.get('longitude')});
   const d=u.searchParams.get('start_date');
   r.fulfill({json:{hourly:{time:Array.from({length:24},(_,h)=>`${d}T${String(h).padStart(2,'0')}:00`),temperature_2m:Array(24).fill(19),
@@ -175,6 +178,22 @@ const LAT=40.4168,LON=-3.7038,PLACE='Madrid';
   check('tiempo · encendido con lugar y coordenadas del Studio: se pide con ESAS coordenadas y se enseña la previsión',
     w.enabled===true&&w.place===PLACE&&Number(w.lat)===LAT&&Number(w.lon)===LON&&s.weatherState==='forecast'&&Number(asked.lat)===LAT&&Number(asked.lon)===LON&&s.weather?.temp===19,
     JSON.stringify({state:s.weatherState,asked,temp:s.weather?.temp}));
+  /* servidor propio de la previsión (plan comercial detrás de un servidor del restaurante) */
+  await closeDialog();
+  await openPanel();
+  const lic=await page.evaluate(()=>document.querySelector('#studio .rvs-licence')?.textContent||'');
+  await typeIn(`[data-rvs-path="${KEY}.weather.endpoint"]`,OWN+'?plan=pro');
+  await closeStudio();
+  ownCalls.length=0;
+  await openDialog();
+  await page.waitForFunction(()=>window.RestaurantReservations.state().weatherState==='forecast',null,{timeout:10000}).catch(()=>{});
+  s=await st();
+  const own=ownCalls.at(-1)||'';
+  check('tiempo · aviso de licencia en el Studio y «Servidor de la previsión» propio: se le pide a ESE servidor, con sus parámetros y las coordenadas',
+    /no comercial/i.test(lic)&&(await cfg('.weather')).endpoint===OWN+'?plan=pro'&&s.weatherState==='forecast'&&/[?]plan=pro&latitude=40\.4168&longitude=-3\.7038/.test(own),own);
+  await closeDialog();
+  await openPanel();await typeIn(`[data-rvs-path="${KEY}.weather.endpoint"]`,'');await closeStudio();
+  await openDialog();
   /* la ficha de la mesa enseña las preferencias corregidas */
   await page.evaluate(()=>window.RestaurantReservations.select('s2'));await settle();
   s=await st();
