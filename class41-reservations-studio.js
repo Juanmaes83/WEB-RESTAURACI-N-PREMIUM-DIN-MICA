@@ -297,7 +297,10 @@
       .rvs-panel .rvs-mt{position:absolute;padding:0;border:0;background:#efe9dc;color:#121110;font:700 9px/1 sans-serif;border-radius:3px;cursor:grab}
       .rvs-panel .rvs-mt.is-round{border-radius:50%}
       .rvs-panel .rvs-mz.is-round{border-radius:50%}
-      .rvs-panel .rvs-feat{grid-template-columns:1fr 1.4fr repeat(4,52px) auto}
+      .rvs-panel .rvs-feat{grid-template-columns:repeat(4,minmax(0,1fr)) auto;padding:8px 0;border-top:1px solid #2f2e2a}
+      .rvs-panel .rvs-feat>select,.rvs-panel .rvs-feat>input{grid-column:span 2;min-width:0}
+      .rvs-panel .rvs-feat input[type=number]{width:100%}
+      .rvs-panel .rvs-feat>label,.rvs-panel .rvs-feat>button{grid-row:2}
       .rvs-panel .rvs-prefs{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
       .rvs-panel .rvs-prefs .rvs-k{flex-basis:100%}
       .rvs-panel .rvs-mt:focus-visible{outline:2px solid #d8ff4f;outline-offset:2px}`;

@@ -57,6 +57,7 @@ const check=(n,ok,d='')=>{const row={name:n,ok:!!ok,detail:d||''};checks.push(ro
 const KEY='modules.reservations';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shot=(page,name)=>page.screenshot({path:path.join(OUT,name)});
+let LUMINA_RESERVATIONS=null;   // copia de los valores por defecto (sección 1) para la sección 10
 
 /* ------------------------------------------------------------------ 1 · modelo */
 {
@@ -86,7 +87,8 @@ const shot=(page,name)=>page.screenshot({path:path.join(OUT,name)});
   check('modelo · ocupación de la demo determinista y con mesas siempre libres / siempre ocupadas',
     M.demoBusy(s,'2026-12-12','20:00','s4')&&!M.demoBusy(s,'2026-12-12','20:00','s1')&&M.demoBusy(s,'2026-12-12','21:00','s7')===M.demoBusy(s,'2026-12-12','21:00','s7'));
   check('modelo · dos franjas se pisan si distan menos que la duración',M.overlaps({date:'2026-12-12',time:'20:00'},{date:'2026-12-12',time:'21:30'},105)&&!M.overlaps({date:'2026-12-12',time:'20:00'},{date:'2026-12-12',time:'22:00'},105));
-  delete global.window;
+  LUMINA_RESERVATIONS=JSON.parse(JSON.stringify(window.RestaurantDefaults.modules.reservations));
+delete global.window;
 }
 
 /* ------------------------------------------------------------------ utilidades */
@@ -582,13 +584,13 @@ let consoleErrors=[];
 /* ------------------------------------------------------------------ 10 · rediseño: foto, tiempo, pasos, preferencias, zonas redondas */
 {
   /* modelo: preferencias que salen del plano y corrección a mano */
-  const s=M.normalize({...window.RestaurantDefaults.modules.reservations,enabled:true});
+  const s=M.normalize({...LUMINA_RESERVATIONS,enabled:true});
   const P=id=>M.prefsOf(s,s.tables.find(t=>t.id===id));
   check('modelo · preferencias del plano: Mesa 1 junto a la ventana y tranquila; barra; terraza al aire libre',
     P('s1').join()==='ventana,tranquila'&&P('b1').join()==='barra'&&P('t1').join()==='terraza'&&!P('s5').includes('ventana'),
     `s1=${P('s1')} b1=${P('b1')} t1=${P('t1')} s5=${P('s5')}`);
-  const fixed=M.normalize({...window.RestaurantDefaults.modules.reservations,enabled:true,
-    tables:window.RestaurantDefaults.modules.reservations.tables.map(t=>t.id==='s5'?{...t,tags:['ventana','nada']}:t.id==='s1'?{...t,notTags:['tranquila']}:t)});
+  const fixed=M.normalize({...LUMINA_RESERVATIONS,enabled:true,
+    tables:LUMINA_RESERVATIONS.tables.map(t=>t.id==='s5'?{...t,tags:['ventana','nada']}:t.id==='s1'?{...t,notTags:['tranquila']}:t)});
   const F=id=>M.prefsOf(fixed,fixed.tables.find(t=>t.id===id));
   check('modelo · a mano manda: «tags» añade, «notTags» quita, lo desconocido se ignora',F('s5').includes('ventana')&&!F('s1').includes('tranquila')&&F('s1').includes('ventana'));
   const z=M.normalize({enabled:true,plan:{zones:[{id:'a',shape:'round'},{id:'b',shape:'hexagono'}]},tables:[{id:'m',zone:'a'}]});

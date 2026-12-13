@@ -269,7 +269,7 @@ html.rv-lock{overflow:hidden}
 .r3-zone.is-round{border-radius:50%}
 /* escritorio: el plano entero a la vista (no más alto que lo que cabe bajo los controles) */
 @media (min-width:821px){
-  .rv-plan,.rv-3d{max-width:calc((100dvh - 360px) * var(--rv-arn,1.5625));margin-inline:auto}
+  .rv-plan,.rv-3d{max-width:var(--rv-plan-max,none);margin-inline:auto}
 }
 @media (max-width:820px){
   .rv-head{grid-template-columns:minmax(0,1fr) auto}
@@ -277,5 +277,7 @@ html.rv-lock{overflow:hidden}
   .rv-filters{display:grid;gap:8px;min-width:0}
   .rv-prefs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .rv-pref{flex:none;min-height:44px}
-  .rv-steps{flex-wrap:wrap}
+  .rv-steps{flex-wrap:nowrap;gap:2px;font-size:11.5px}
+  .rv-stepn{padding-right:4px;gap:5px}
+  .rv-stepn+.rv-stepn::before{width:8px;margin:0 2px 0 0}
 }

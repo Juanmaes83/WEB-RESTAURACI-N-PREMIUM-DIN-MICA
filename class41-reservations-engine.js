@@ -140,7 +140,7 @@
     }
     if(id&&table(id)){view.zone='all';paintZones()}
     refreshAvailability().then(()=>{if(id)select(id,{say:true})});
-    paintWeather();
+    paintWeather();fitPlan();
     setTimeout(()=>(id?$(`.rv-ltable[data-rv-table="${CSS.escape(id)}"]`,refs.list):refs.date)?.focus({preventScroll:true}),30);
     return true;
   }
@@ -171,7 +171,20 @@
     refs.coverNote.textContent=coverUrl?[s.weather.place,s.coverDemo?s.labels.coverDemo:''].filter(Boolean).join(' · '):'';
     syncCover();
   }
-  const syncCover=()=>{refs.cover.hidden=!coverUrl&&refs.weather.hidden;refs.cover.classList.toggle('is-bare',!coverUrl)};
+  const syncCover=()=>{refs.cover.hidden=!coverUrl&&refs.weather.hidden;refs.cover.classList.toggle('is-bare',!coverUrl);fitPlan()};
+  /* escritorio: el plano entero cabe bajo los controles sin desplazar el diálogo (con un mínimo
+     tocable: en pantallas muy bajas, el diálogo se desplaza). En móvil manda el plano deslizable. */
+  function fitPlan(){
+    if(!refs.plan||!view.open)return;
+    const sh=refs.sheet;
+    if(innerWidth<=820){sh.style.removeProperty('--rv-plan-max');return}
+    requestAnimationFrame(()=>{
+      const W=settings.plan.width,H=settings.plan.height,top=refs.plan.getBoundingClientRect().top-sh.getBoundingClientRect().top+sh.scrollTop;
+      const room=sh.clientHeight-top-(refs.legend.offsetHeight||0)-34;
+      sh.style.setProperty('--rv-plan-max',`${Math.round(Math.max(300,room)*W/H)}px`);
+    });
+  }
+  addEventListener('resize',()=>{clearTimeout(fitPlan.t);fitPlan.t=setTimeout(fitPlan,120)});
   /* pasos: 1 cuándo · 2 tu mesa · 3 tus datos (hecho: todos marcados) */
   function paintSteps(){
     const n=phase==='confirmed'||phase==='requested'?4:phase==='holding'||phase==='requesting'?3:view.selected?2:1;
