@@ -114,7 +114,9 @@
           const ch=tn.data[i];if(!/\S/.test(ch))continue;
           range.setStart(tn,i);range.setEnd(tn,i+1);const cr=range.getBoundingClientRect();if(!cr.width)continue;
           const m=ctx.measureText(ch),base2=sp.offsetTop+(cr.top-sr.top)+(m.fontBoundingBoxAscent||f2*.8);
-          below.push({l:sp.offsetLeft+(cr.left-sr.left)-f2*.05,r:sp.offsetLeft+(cr.right-sr.left)+f2*.05,top:base2-(m.actualBoundingBoxAscent||f2*.7)});
+          /* la tinta real, no la caja: en cursiva la letra se sale de su caja por arriba (más aún con la fuente de reserva) */
+          const x0=sp.offsetLeft+(cr.left-sr.left),inkL=x0-(m.actualBoundingBoxLeft||0),inkR=x0+(m.actualBoundingBoxRight||cr.width);
+          below.push({l:Math.min(x0,inkL)-f2*.05,r:Math.max(x0+cr.width,inkR)+f2*.05,top:base2-(m.actualBoundingBoxAscent||f2*.7)});
         }
       });
       /* un pie muy ancho (la base de la L) da sitio a una gota en cualquier punto de su tramo */
@@ -123,7 +125,7 @@
         if(pick()>.72)continue;
         const w=Math.max(fs*.035,Math.min(f.run*.8,fs*.085)),jit=f.run>w*3?(pick()-.5)*(f.run-w*2):0,x=f.x+jit,r=w*.6;
         let L=fs*(.12+pick()*.42);
-        const under=below.filter(b=>b.r>x-r*1.2&&b.l<x+r*1.2);
+        const under=below.filter(b=>b.r>x-w*1.1&&b.l<x+w*1.1);   // todo lo ancho que es la gota (el ensanche del pie mide 1,05·w)
         if(under.length)L=Math.min(L,Math.min(...under.map(b=>b.top))-f.base-fs*.05);
         if(L<fs*.1)continue;
         out.push({x,y:f.base,w,L,delay:+(out.length*.12+pick()*.3).toFixed(2),ch:f.ch});
