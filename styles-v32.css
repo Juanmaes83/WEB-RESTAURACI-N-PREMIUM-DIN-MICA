@@ -97,3 +97,9 @@ html:not([data-dish-detail="open"]) .ord-bag-detail{display:none}
   .ord-panel,.ord-scrim,.ord-goal-bar i{transition:none}
   .ord-bag-btn.is-pop{animation:none}
 }
+/* VARIANTE 5.16 · contador de hornada en la ficha: «Quedan N de hoy», «¡Últimas N!» y «Agotado por hoy» */
+.ord-batch{margin:0;display:inline-flex;align-items:center;gap:8px;justify-self:start;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid currentColor;opacity:.9}
+.ord-batch::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.ord-batch.is-low{color:var(--accent,#e8b04a);opacity:1}
+.ord-batch.is-out{color:#e46d5a;opacity:1}
+.ord-batch.is-out::before{background:none;border:1.5px solid currentColor;width:6px;height:6px}

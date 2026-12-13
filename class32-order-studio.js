@@ -48,6 +48,14 @@
     return box;
   }
 
+  /* 5.16 · lo vendido hoy vive en el navegador (nivel 1): para probar, se puede empezar el día de nuevo */
+  function batchReset(){
+    const w=el('div','ord-s-field');
+    const b=el('button','','Empezar el día de nuevo (vendidas a 0)');b.type='button';b.dataset.ordBatchReset='1';
+    b.onclick=()=>{window.RestaurantOrder?.resetBatchDay?.();render()};
+    w.append(b,el('small','ord-s-hint','Las unidades vendidas se guardan en este navegador y vuelven a 0 cada día. Compartirlas entre clientes necesita el backend (Fase C).'));
+    return w;
+  }
   function show(id){
     window.RestaurantStudioShell?.close?.();
     setTimeout(()=>window.RestaurantProductDetail?.open?.(id),160);
@@ -85,7 +93,15 @@
       const dishList=clone(M().rawDishExtras(raw.dishExtras,d.id))||[];
       const ed=extrasEditor(d.id,dishList,l=>set(`${KEY}.dishExtras`,M().withDishExtras(clone(get(`${KEY}.dishExtras`)),d.id,l)));
       const see=el('button','','Ver la ficha ↗');see.type='button';see.dataset.ordShow=d.id;see.onclick=()=>show(d.id);
-      card.append(sum,orderable,hint,el('p','ord-s-sub','Extras de este plato'),ed,see);
+      /* 5.16 · unidades de hoy (vacío = sin límite) y lo que queda ahora */
+      const bw=el('label','ord-s-field');const bi=el('input');bi.type='number';bi.min='0';bi.step='1';bi.inputMode='numeric';bi.placeholder='Sin límite';
+      bi.value=d.id in s.batch.units?String(s.batch.units[d.id]):'';bi.dataset.ordBatchUnits=d.id;
+      bi.addEventListener('change',()=>set(`${KEY}.batch.items`,M().withBatchUnits(clone(get(`${KEY}.batch.items`)),d.id,bi.value)));
+      const bnow=window.RestaurantOrder?.batch?.(d.id);
+      bw.append(el('span','','Unidades de hoy (hornada)'),bi);
+      const bh=el('small','ord-s-hint',!s.batch.enabled?'El contador de hornada está apagado (arriba).':bnow?.limited?`Ahora: ${bnow.text} · vendidas hoy ${bnow.sold} · en la bolsa ${bnow.inBag}`:'Sin límite: no se muestra contador.');
+      bh.dataset.ordBatchNow=d.id;
+      card.append(sum,orderable,hint,el('p','ord-s-sub','Extras de este plato'),ed,bw,bh,see);
       body.append(card);
     });
     const st=panel.querySelector('[data-ord-status]');
@@ -117,6 +133,13 @@
       field('Premio',{value:s.goal.reward,path:`${KEY}.goal.reward`}),
       field('Texto mientras falta ({rest}, {reward})',{value:s.goal.pending,path:`${KEY}.goal.pending`}),
       field('Texto al conseguirlo ({reward})',{value:s.goal.reached,path:`${KEY}.goal.reached`}),
+      el('p','ord-s-sub','Hornada del día (5.16)'),
+      field('Contar las unidades del día («Quedan N de hoy»)',{type:'checkbox',value:s.batch.enabled,path:`${KEY}.batch.enabled`}),
+      field('Avisar de «últimas» desde',{type:'number',value:s.batch.low,path:`${KEY}.batch.low`,attrs:{min:'0',step:'1',inputmode:'numeric'},parse:v=>Math.max(0,Math.floor(Number(v)||0))}),
+      field('Texto ({n} = las que quedan)',{value:s.batch.labels.left,path:`${KEY}.batch.labels.left`}),
+      field('Texto de las últimas ({n})',{value:s.batch.labels.low,path:`${KEY}.batch.labels.low`}),
+      field('Texto de agotado',{value:s.batch.labels.soldOut,path:`${KEY}.batch.labels.soldOut`}),
+      batchReset(),
       el('p','ord-s-sub','Textos'),
       field('Botón «Pedido»',{value:s.labels.bag,path:`${KEY}.labels.bag`}),
       field('Título de la bolsa',{value:s.labels.title,path:`${KEY}.labels.title`}),
