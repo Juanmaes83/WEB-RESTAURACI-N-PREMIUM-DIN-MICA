@@ -248,6 +248,22 @@
     return dialog;
   }
   /* un campo que el producto no tiene se OCULTA; jamás se rellena */
+  /* El Studio guarda el precio de Pizza tal como se escribe («14,50»). Si es sólo un número, se enseña con la
+     moneda y el formato del restaurante (los del Pedido: `modules.order.currency/locale`, EUR y es-ES por defecto).
+     Un texto con su propia moneda o con palabras («€12», «12 € la porción») se respeta tal cual. */
+  function priceLabel(value){
+    if(value===null||value===undefined)return '';
+    const raw=String(value).trim();
+    if(!raw)return '';
+    const m=raw.match(/^(\d{1,3}(?:[.\s]\d{3})*|\d+)(?:[,.](\d{1,2}))?$/);
+    if(typeof value!=='number'&&!m)return raw;
+    const n=typeof value==='number'?value:Number(`${m[1].replace(/[.\s]/g,'')}.${m[2]||0}`);
+    if(!Number.isFinite(n))return raw;
+    const order=window.RestaurantStudioConfig?.get?.('modules.order')||window.RestaurantDefaults?.modules?.order||{};
+    const lang=(root.lang||'es').slice(0,2);
+    const locale=order.locale||(lang==='en'?'en-GB':'es-ES'),currency=order.currency||'EUR';
+    try{return new Intl.NumberFormat(locale,{style:'currency',currency}).format(n)}catch(e){return raw}
+  }
   function fill(product){
     const set=(name,value)=>{
       const el=$(`[data-upd="${name}"]`,dialog);
@@ -261,8 +277,8 @@
     };
     set('name',product.name);
     set('meta',product.meta);
-    /* price:null no se renderiza como 0 ni como "—" */
-    set('price',product.price===null||product.price===undefined?'':product.price);
+    /* price:null no se renderiza como 0 ni como "—"; un número suelto («14,50», 12) lleva su moneda */
+    set('price',priceLabel(product.price));
     set('description',product.short);
     ['ingredients','origin','technique','pairing','allergens']
       .forEach(f=>set(f,product[f]));
@@ -538,6 +554,8 @@
     activeAdapter:()=>current()?.id||null,
     activeProduct:()=>current()?.activeProduct?.()||null,
     describe:describeDish,
+    /* el precio de un producto, con su moneda si es sólo un número (lo usa también el escaparate de Pizza) */
+    priceLabel,
     fields,
     /* seam de prueba: forzar una reevaluación del gateado sin esperar al observador */
     applyFields:applyFieldGates,
