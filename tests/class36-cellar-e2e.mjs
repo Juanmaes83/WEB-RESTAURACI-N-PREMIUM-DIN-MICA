@@ -150,6 +150,38 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   await ctx.close();
 }
 
+/* ------------------------------------------- 2b · botellas reales, también guardadas */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}});
+  const page=await ctx.newPage(),errors=await boot(page);
+  await toCellar(page);
+  const lib=src=>/^assets\/biblioteca\/bodega\/(botella-[a-z]+|pared-bodega)\.webp$/.test(src||'');
+  const shelf=()=>page.evaluate(()=>[...document.querySelectorAll('#cellar img')].map(i=>({src:i.getAttribute('src')||'',ok:i.complete&&i.naturalWidth>0})));
+  await page.waitForFunction(()=>[...document.querySelectorAll('#cellar img')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:15000}).catch(()=>{});
+  let imgs=await shelf();const n=(await st(page)).bottles.length;
+  check('bodega por defecto · pared y botellas son las fotos de la biblioteca, cargadas',
+    imgs.length===n+1&&imgs.every(i=>lib(i.src)&&i.ok),imgs.map(i=>i.src.split('/').pop()).join(','));
+  /* un proyecto guardado antes de esto: vinos sin foto, una balda, pared dibujada, botellas de 210 */
+  await page.evaluate(k=>{const C=window.RestaurantStudioConfig;
+    C.set(`${k}.wines`,C.get(`${k}.wines`).map(w=>{const x={...w};delete x.image;return x}));
+    C.set(`${k}.scene.wall`,{x:0.1,y:0.1,w:0.8,h:0.52});C.set(`${k}.scene.ledges`,[{x0:0.24,x1:0.76,y:0.86}]);C.set(`${k}.bottle.height`,210)},KEY);
+  await sleep(900);await ready(page);await settle(page);
+  await page.waitForFunction(()=>[...document.querySelectorAll('#cellar img')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:15000}).catch(()=>{});
+  imgs=await shelf();const s=await st(page),sec=await secRect(page);
+  const g=expectedGeo(sec,M.normalize(await page.evaluate(k=>window.RestaurantStudioConfig.get(k),KEY),[]).scene,s.geo.H);
+  check('proyecto guardado sin fotos · cada vino sale con la botella real de su tipo',
+    imgs.filter(i=>/botella-/.test(i.src)).length===n&&imgs.every(i=>lib(i.src)&&i.ok),imgs.map(i=>i.src.split('/').pop()).join(','));
+  check('proyecto guardado · la pared de la foto trae su balda y cada pie cae en ella',
+    g.ledges.length===1&&s.bottles.every(b=>g.ledges.some(y=>near(b.rect.y+b.rect.h,y,2))),`${g.ledges.length} balda(s) · y ${g.ledges.map(Math.round)}`);
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.bottle.photos`,'drawn'),KEY);
+  await sleep(900);await ready(page);await settle(page);
+  imgs=await shelf();
+  check('«dibujadas» en el Studio · las botellas vuelven a dibujarse',imgs.filter(i=>/botella-/.test(i.src)).length===0,imgs.map(i=>i.src.split('/').pop()).join(',')||'ninguna foto de botella');
+  await page.screenshot({path:path.join(OUT,'d-00-botellas-reales.png')});
+  check('botellas reales · sin errores de JS',errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+
 /* --------------------------------------------------------- 3 · escritorio */
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
@@ -166,10 +198,10 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   const types=M.types(E.types).map(t=>t.id).filter(id=>E.wines.some(w=>w.type===id));
   check('estantería · un filtro por cada tipo que hay, en el orden de la carta, más «Todos»',s.filters.length===types.length+1&&s.filters.slice(1).map(f=>f.type).join()===types.join(),s.filters.map(f=>f.label).join(' · '));
   const sec=await secRect(page);
-  const g=expectedGeo(sec,M.normalize(E,[]).scene,900);
+  const g=expectedGeo(sec,M.normalize(E,[]).scene,s.geo.H);   // con foto, el alto del lienzo es el de la foto
   check('lienzo · la pared en pantalla es la que dice la geometría del modelo',
     near(s.wall.x,g.wall.x)&&near(s.wall.y,g.wall.y)&&near(s.wall.w,g.wall.w)&&near(s.wall.h,g.wall.h),`${JSON.stringify(s.wall)} ≈ ${JSON.stringify(g.wall)}`);
-  check('lienzo · cada botella tiene el pie en la balda',s.bottles.every(b=>near(b.rect.y+b.rect.h,g.ledges[0],2)),`${Math.round(s.bottles[0].rect.y+s.bottles[0].rect.h)} ≈ ${Math.round(g.ledges[0])}`);
+  check('lienzo · cada botella tiene el pie en una balda',s.bottles.every(b=>g.ledges.some(y=>near(b.rect.y+b.rect.h,y,2))),`${Math.round(s.bottles[0].rect.y+s.bottles[0].rect.h)} ≈ ${Math.round(g.ledges[0])}`);
   check('sin sonido configurado: ni botón ni audio',!s.sound.available&&!s.sound.context);
   await page.screenshot({path:path.join(OUT,'d-01-estanteria.png')});
 
@@ -249,6 +281,8 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   const seen=[];for(let i=0;i<inType.length+1;i++){seen.push((await st(page)).out);await page.locator('#cellar [data-bd-next]').click();await settle(page);await sleep(150)}
   check('filtro · → recorre sólo los de ese tipo',seen.every(id=>inType.includes(id))&&new Set(seen).size===inType.length,seen.join(' → '));
   await page.screenshot({path:path.join(OUT,'d-03-filtro.png')});
+  /* con la pared de foto, la ficha de la botella fuera cubre los filtros: se devuelve antes */
+  await page.evaluate(()=>window.RestaurantCellar.back());await settle(page);await sleep(300);
   await page.locator('#cellar .bd-filter[data-bd-type=""]').click();await sleep(300);
   check('filtro · «Todos» vuelve a encender la balda entera',(await st(page)).bottles.every(b=>!b.dim));
   await page.evaluate(()=>window.RestaurantCellar.back());await settle(page);await sleep(900);
