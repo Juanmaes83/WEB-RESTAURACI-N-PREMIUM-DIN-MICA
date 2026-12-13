@@ -488,7 +488,7 @@ let consoleErrors=[];
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await ctx.newPage(),errors=await boot(page,{enable:false});
-  page.on('dialog',d=>d.accept());
+  page.on('dialog',d=>d.accept().catch(()=>{}));   // un aviso que llega con el contexto ya cerrado no tumba la prueba
   const TITLE='Mesas escritas en el Studio',NAME='Mesa 2 · rincón';
   const openPanel=async()=>{
     await page.locator('.studio-open').first().click();

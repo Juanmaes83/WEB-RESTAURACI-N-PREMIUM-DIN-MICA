@@ -112,8 +112,29 @@
     };
   }
   function frac(v,d){return num(v,d,0,1)}
+  /* Una foto de pared de la biblioteca trae sus baldas medidas. En pared-bodega las
+     botellas van en la balda de abajo (entre baldas no cabe una de más de 130) y la pared
+     libre, sobre la de arriba, es para la que se saca: etiqueta, copa y ficha. Un proyecto guardado con
+     la pared dibujada de antes (una balda) que recibe esa foto usa las baldas de la foto:
+     si no, las botellas quedan flotando delante de la pared. Si el restaurante ya movió
+     sus baldas, mandan las suyas. */
+  const PHOTO_GEOMETRY=Object.freeze({'assets/biblioteca/bodega/pared-bodega.webp':Object.freeze({
+    wall:{x:0.12,y:0.03,w:0.76,h:0.54},ledges:[{x0:0.11,x1:0.89,y:0.742}],bottle:130})});
+  /* las geometrías que había antes: la pared dibujada de LÚMINA, la del modelo y la primera
+     de DEMO-BODEGA (dos baldas llenas: la ficha de la botella sacada pisaba su etiqueta) */
+  const LEGACY_GEOMETRY=[{wall:{x:0.1,y:0.1,w:0.8,h:0.52},ledges:[{x0:0.24,x1:0.76,y:0.86}]},
+    {wall:{x:0.1,y:0.06,w:0.8,h:0.54},ledges:[{x0:0.2,x1:0.8,y:0.86}]},
+    {wall:{x:0.16,y:0.06,w:0.68,h:0.36},ledges:[{x0:0.11,x1:0.89,y:0.585},{x0:0.11,x1:0.89,y:0.742}]}];
+  const same=(a,b)=>!!a&&typeof a==='object'&&Object.keys(b).every(k=>Math.abs(+a[k]-b[k])<1e-6);
+  function legacyGeometry(r){
+    const ls=Array.isArray(r.ledges)?r.ledges:[];
+    return LEGACY_GEOMETRY.some(g=>(!r.wall||same(r.wall,g.wall))&&(!ls.length||ls.length===g.ledges.length&&g.ledges.every((l,k)=>same(ls[k],l))));
+  }
   function scene(raw){
-    const r=raw&&typeof raw==='object'?raw:{},D=DEFAULTS.scene;
+    let r=raw&&typeof raw==='object'?raw:{};const D=DEFAULTS.scene;
+    const shot=media(r.photo),fit=shot&&shot.src&&PHOTO_GEOMETRY[shot.src];
+    const fitted=!!fit&&legacyGeometry(r);
+    if(fitted)r={...r,wall:fit.wall,ledges:fit.ledges};
     const W=r.wall||{};
     const wall={x:frac(W.x,D.wall.x),y:frac(W.y,D.wall.y),w:frac(W.w,D.wall.w),h:frac(W.h,D.wall.h)};
     wall.w=Math.min(wall.w,1-wall.x);wall.h=Math.min(wall.h,1-wall.y);
@@ -127,9 +148,17 @@
       aspect:num(r.aspect,D.aspect,.3,1.6),
       wall,ledges:ledges.sort((a,b)=>a.y-b.y),
       wallColor:hex(r.wallColor,D.wallColor),ledgeColor:hex(r.ledgeColor,D.ledgeColor),accent:hex(r.accent,D.accent),
-      light:r.light!==false
+      light:r.light!==false,
+      fitted
     };
   }
+
+  /* Botella sin foto propia: la fotografía DEMO de su tipo, de la biblioteca. Así la
+     bodega nunca sale con botellas dibujadas por descuido, tampoco en un proyecto ya
+     guardado. El restaurante puede pedir las dibujadas con bottle.photos='drawn'. */
+  const LIBRARY_BOTTLES=Object.freeze({tinto:'botella-tinto',blanco:'botella-blanco',rosado:'botella-rosado',
+    espumoso:'botella-cava',generoso:'botella-jerez',dulce:'botella-jerez'});
+  const libraryBottle=type=>LIBRARY_BOTTLES[type]?{src:`assets/biblioteca/bodega/${LIBRARY_BOTTLES[type]}.webp`,library:true}:null;
 
   function normalize(raw,dishes=[]){
     const r=raw&&typeof raw==='object'?raw:{};
@@ -138,7 +167,12 @@
     const byId=new Map(menu.map(d=>[d.id,d]));
     const T=types(r.types);
     const seen=new Set();
-    const wines=(Array.isArray(r.wines)?r.wines:[]).map((w,i)=>wine(w,i,T,byId)).filter(w=>w.name).map(w=>{
+    const photos=r.bottle?.photos==='drawn'?'drawn':'library';
+    const sc=scene(r.scene),fit=sc.fitted&&PHOTO_GEOMETRY[sc.photo.src];
+    const h=r.bottle?.height;
+    const height=fit&&(h==null||+h===210||+h===200)?fit.bottle:Math.round(num(h,D.bottle.height,120,280));
+    const wines=(Array.isArray(r.wines)?r.wines:[]).map((w,i)=>wine(w,i,T,byId)).filter(w=>w.name).map(w=>
+      w.image||photos==='drawn'?w:{...w,image:libraryBottle(w.type)}).map(w=>{
       let k=w.id,j=2;while(seen.has(k))k=`${w.id}-${j++}`;seen.add(k);return {...w,id:k};
     }).slice(0,MAX_WINES);
     return {
@@ -147,8 +181,8 @@
       labels:Object.fromEntries(Object.keys(D.labels).map(k=>[k,str(L[k])||D.labels[k]])),
       types:T.filter(t=>wines.some(w=>w.type===t.id)),
       wines,
-      scene:scene(r.scene),
-      bottle:{height:Math.round(num(r.bottle?.height,D.bottle.height,120,280))},
+      scene:sc,
+      bottle:{height,photos},
       sound:{enabled:r.sound?.enabled===true}
     };
   }
@@ -201,7 +235,7 @@
   const matches=(w,type)=>!type||w.type===type;
   const fill=(tpl,vars)=>String(tpl||'').replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m);
 
-  const api={DEFAULTS,TYPES,SHAPES,MAX_WINES,MAX_LEDGES,CANVAS_W,media,types,luminance,inkFor,normalize,ready,cover,visible,wallBox,shelf,step,matches,fill};
+  const api={DEFAULTS,TYPES,LIBRARY_BOTTLES,libraryBottle,SHAPES,MAX_WINES,MAX_LEDGES,CANVAS_W,media,types,luminance,inkFor,normalize,ready,cover,visible,wallBox,shelf,step,matches,fill};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   if(typeof window!=='undefined')window.RestaurantCellarModel=Object.freeze(api);
 })();

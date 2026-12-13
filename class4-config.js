@@ -806,26 +806,26 @@ window.RestaurantDefaults.modules.cellar={
     "hint": "Saca una botella de la estantería"
   },
   "wines": [
-    {"id": "moscatel-seco", "name": "Moscatel seco", "type": "blanco", "do": "Alicante DOP", "grape": "Moscatel",
+    {"id": "moscatel-seco", "image": {"src": "assets/biblioteca/bodega/botella-blanco.webp"}, "name": "Moscatel seco", "type": "blanco", "do": "Alicante DOP", "grape": "Moscatel",
      "notes": "Seco, floral y salino.", "glass": "€7", "bottle": "€32", "dishes": ["dish-01"], "label": {"color": "#efe6cf"}},
-    {"id": "brut-nature-rose", "name": "Brut nature rosé", "type": "espumoso",
+    {"id": "brut-nature-rose", "image": {"src": "assets/biblioteca/bodega/botella-cava.webp"}, "name": "Brut nature rosé", "type": "espumoso",
      "notes": "Burbuja fina y sin azúcar añadido.", "glass": "€8", "bottle": "€38", "dishes": ["dish-02"], "label": {"color": "#f1d5cf"}},
-    {"id": "vermut-fondillon", "name": "Vermut al estilo Fondillón", "type": "generoso", "do": "Alicante",
+    {"id": "vermut-fondillon", "image": {"src": "assets/biblioteca/bodega/botella-vermut.webp"}, "name": "Vermut al estilo Fondillón", "type": "generoso", "do": "Alicante",
      "notes": "Rancio, especiado, de aperitivo.", "glass": "€6", "dishes": ["dish-03"], "label": {"color": "#1f1a16", "ink": "#e6c98a"}},
-    {"id": "blanco-marina-alta", "name": "Blanco de la Marina Alta", "type": "blanco", "do": "Marina Alta",
+    {"id": "blanco-marina-alta", "image": {"src": "assets/biblioteca/bodega/botella-blanco.webp"}, "name": "Blanco de la Marina Alta", "type": "blanco", "do": "Marina Alta",
      "notes": "Fresco y mediterráneo.", "glass": "€7", "bottle": "€30", "dishes": ["dish-04"], "label": {"color": "#dfe7e1"}},
-    {"id": "monastrell", "name": "Monastrell", "type": "tinto", "do": "Alicante DOP",
+    {"id": "monastrell", "image": {"src": "assets/biblioteca/bodega/botella-tinto.webp"}, "name": "Monastrell", "type": "tinto", "do": "Alicante DOP",
      "notes": "Fruta negra y tanino amable.", "glass": "€8", "bottle": "€36", "dishes": ["dish-05"], "label": {"color": "#6b1224"}},
-    {"id": "moscatel-tardio", "name": "Moscatel de vendimia tardía", "type": "dulce", "grape": "Moscatel",
+    {"id": "moscatel-tardio", "image": {"src": "assets/biblioteca/bodega/botella-jerez.webp"}, "name": "Moscatel de vendimia tardía", "type": "dulce", "grape": "Moscatel",
      "notes": "Miel, piel de cítrico y flor blanca.", "glass": "€6", "bottle": "€28", "dishes": ["dish-06"], "label": {"color": "#e7c46a"}}
   ],
   "scene": {
-    "photo": null,
-    "wall": {"x": 0.1, "y": 0.1, "w": 0.8, "h": 0.52},
-    "ledges": [{"x0": 0.24, "x1": 0.76, "y": 0.86}],
-    "wallColor": "#1c1613", "ledgeColor": "#6e4a2c", "accent": "#c9a55c", "light": true
+    "photo": {"src": "assets/biblioteca/bodega/pared-bodega.webp"},
+    "wall": {"x": 0.12, "y": 0.03, "w": 0.76, "h": 0.54},
+    "ledges": [{"x0": 0.11, "x1": 0.89, "y": 0.742}],
+    "wallColor": "#1c1613", "ledgeColor": "#6e4a2c", "accent": "#e8b27a", "light": true
   },
-  "bottle": {"height": 210},
+  "bottle": {"height": 130, "photos": "library"},
   "sound": {"enabled": false}
 };
 

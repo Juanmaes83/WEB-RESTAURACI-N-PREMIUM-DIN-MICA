@@ -404,7 +404,7 @@ async function magnification(page){
 {
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await ctx.newPage(),errors=await boot(page,{enable:false});
-  page.on('dialog',d=>d.accept());
+  page.on('dialog',d=>d.accept().catch(()=>{}));   // un aviso que llega con el contexto ya cerrado no tumba la prueba
   const TITLE='Titular escrito en el Studio',NAME='Elemento escrito en el Studio';
   const openPanel=async()=>{
     await page.locator('.studio-open').first().click();

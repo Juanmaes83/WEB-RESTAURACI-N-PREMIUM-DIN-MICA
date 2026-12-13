@@ -195,6 +195,8 @@
       field('Botón para devolverla',{value:L.back,path:`${P}.labels.back`}),
       field('Alto de las botellas (px del lienzo)',{type:'number',value:s.bottle.height,path:`${P}.bottle.height`,attrs:{min:'120',max:'280',step:'5'},
         parse:v=>Math.max(120,Math.min(280,parseInt(v,10)||200))}),
+      field('Botellas sin foto propia',{value:s.bottle.photos,path:`${P}.bottle.photos`,
+        options:[['library','Fotografía de la biblioteca según el tipo'],['drawn','Dibujadas con el color de la etiqueta']]}),
       field('Sonido de sala (apagado hasta que el cliente lo pulse)',{type:'checkbox',value:s.sound.enabled,path:`${P}.sound.enabled`}),
       field('Color de la pared (también decide si el texto va claro u oscuro)',{type:'color',value:S.wallColor,path:`${P}.scene.wallColor`}),
       field('Color de las baldas',{type:'color',value:S.ledgeColor,path:`${P}.scene.ledgeColor`}),
