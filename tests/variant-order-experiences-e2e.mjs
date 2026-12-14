@@ -85,6 +85,8 @@ try{
   },[EXP[id].root,EXP[id].isOpen,EXP[id].engine]);
   const priceOf=id=>page.evaluate(id=>{const d=(window.RestaurantStudioConfig.get('dishes')||[]).find(x=>x.id===id);return d?.price??null},id);
 
+  /* el proyecto de la página llega a la experiencia: un precio cambiado aquí se ve allí */
+  await page.evaluate(()=>{const C=window.RestaurantStudioConfig,l=JSON.parse(JSON.stringify(C.get('dishes')));l[0].price='€31';C.set('dishes',l)});
   let before=0;
   for(const id of Object.keys(EXP)){
     const X=EXP[id];
@@ -94,6 +96,12 @@ try{
     let r=await read(f,id);
     check(`${X.name} · el bloque del Pedido está en su ficha, tras la descripción, con el plato que enseña`,r.open&&r.dish&&r.dish===r.active&&r.afterDesc&&r.styles&&r.blocks===1,JSON.stringify(r));
     const price=await priceOf(r.dish);
+    /* el nombre de la ficha es el de la web en su idioma (el mismo que dice la bolsa), no el texto base */
+    const names=await f.evaluate(sel=>{const r=document.querySelector(sel);return (r.querySelector('[data-detail-title],#cpr-detail-title')?.textContent||'').trim()},X.root);
+    const bagName=await page.evaluate(id=>(window.RestaurantOrder.dishes().find(d=>d.id===id)?.name||'').trim(),r.dish);
+    check(`${X.name} · la ficha dice el nombre del plato en el idioma de la web, el mismo que la bolsa`,names&&names===bagName,`ficha «${names}» · bolsa «${bagName}»`);
+    const shownPrice=await f.evaluate(()=>(document.querySelector('[data-detail-price]')?.textContent||document.getElementById('cpr-price')?.textContent||'').trim());
+    check(`${X.name} · enseña la carta del proyecto (el precio cambiado en la web, €31), no la de serie`,shownPrice==='€31'&&norm(r.add).includes(euro(31)),`${shownPrice} · ${norm(r.add)}`);
     check(`${X.name} · «Añadir al pedido» con el precio de la carta`,!!price&&norm(r.add).includes('Añadir'),`${r.dish} · ${price} · ${norm(r.add)}`);
     check(`${X.name} · el botón de la bolsa se ve en la ficha`,r.bagVisible);
     await page.screenshot({path:path.join(OUT,`${id}-01-ficha.png`)});

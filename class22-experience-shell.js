@@ -55,9 +55,20 @@
   function project(){
     const cfg=window.RestaurantStudioConfig;
     const snap=cfg?.snapshot?.()||window.RestaurantDefaults||{};
+    /* La carta en el idioma que está enseñando la web (Class 06 traduce con `i18n[idioma].dishes` y lo marca en
+       <html data-locale>). Antes el hijo recibía los textos base («Wild Red Prawn») mientras la página y la bolsa
+       decían «Gamba roja salvaje». Sólo se superponen los textos traducidos que existen; lo demás queda igual. */
+    const locale=root.dataset.locale||(root.lang||'es').slice(0,2)||'es';
+    const tr=(snap.i18n||window.RestaurantDefaults?.i18n||{})?.[locale]?.dishes||{};
+    const TEXT=['name','meta','short','story','ingredients','origin','technique','pairing','note','allergens','elaboration','word'];
+    const dishes=(snap.dishes||[]).map(d=>{
+      const t=d&&tr[d.id];if(!t)return d;
+      const over={};TEXT.forEach(k=>{if(typeof t[k]==='string'&&t[k].trim())over[k]=t[k]});
+      return {...d,...over};
+    });
     return {
       brand:snap.brand||{},
-      dishes:snap.dishes||[],
+      dishes,
       media:snap.media||{},
       productDetail:snap.productDetail||{},
       /* Circular lee del proyecto sus ocho productos (auditado: los de `pizzaSliceOrbit`,
