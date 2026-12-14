@@ -5,13 +5,17 @@ on:
     paths:
       - 'class52-oven-journey-*.js'
       - 'styles-v52.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'class51-studio-nav-groups.js'
       - 'assets/oven-journey/**'
       - 'scripts/oven-journey/**'
       - 'tests/class52-*.mjs'
       - '.github/workflows/class52-oven-journey.yml'
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class52:
@@ -26,6 +30,11 @@ jobs:
         run: |
           for f in class52-oven-journey-model.js class52-oven-journey-engine.js class52-oven-journey-studio.js class4-runtime-guard.js class4-config.js class51-studio-nav-groups.js tests/class52-oven-journey-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('assets/oven-journey/PROVENANCE.json','utf8'));JSON.parse(require('fs').readFileSync('assets/oven-journey/registro.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

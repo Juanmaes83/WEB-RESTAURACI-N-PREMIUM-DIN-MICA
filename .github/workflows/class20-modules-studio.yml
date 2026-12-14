@@ -1,7 +1,5 @@
 name: Class 20 Modules Studio Integration
 on:
-  push:
-    branches: [feat/modules-studio-integration]
   pull_request:
     paths:
       - 'class20-modules-studio.js'
@@ -12,6 +10,12 @@ on:
       - 'tests/class20*'
       - '.github/workflows/class20-modules-studio.yml'
   workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   integration:
     runs-on: ubuntu-latest
@@ -20,6 +24,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save playwright postcss
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-flotante-chromium
       - run: npx playwright install --with-deps chromium
       - run: node scripts/build-module-styles.mjs && git diff --exit-code styles-v20-public.css
       - run: node tests/class16-location-maps-contract.mjs && node tests/class17-social-reputation-contract.mjs && node tests/class18-whatsapp-contact-contract.mjs

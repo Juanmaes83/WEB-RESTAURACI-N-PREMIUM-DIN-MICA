@@ -1,10 +1,9 @@
 name: Class 25 Beverage Experience + Half Orbit Regression
 
 on:
-  push:
-    branches: [feat/class25-beverage-half-orbit]
   pull_request:
-    branches: [main]
+    branches:
+      - 'main'
     paths:
       - 'class25-*'
       - 'styles-v25.css'
@@ -13,6 +12,12 @@ on:
       - 'tests/capture-scroll-traveler.mjs'
       - 'class24-motion-governance.js'
       - '.github/workflows/class25-beverage.yml'
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -40,6 +45,11 @@ jobs:
           grep -q "RestaurantMedia" class25-beverage-loader.js
           ! grep -Eqi "from ['\"](react|next|zustand|lenis)" class25-*.js
           for f in 1 2 3 4 8 11 12 13 15 17 18; do test -f "assets/half-orbit/dishes-transparent/HELADO $f.jpg"; done
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Install Playwright Chromium
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

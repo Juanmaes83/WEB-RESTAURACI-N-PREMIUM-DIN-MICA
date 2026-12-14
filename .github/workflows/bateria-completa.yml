@@ -1,0 +1,39 @@
+name: Batería completa (a mano)
+
+# Lanza TODOS los workflows (los que admiten «workflow_dispatch») sobre una rama, en una sola
+# acción. Se usa antes de fusionar un PR a main. Cuesta lo que costaba antes cada push (unos
+# 150–190 minutos de Actions): no programarla a diario, el plan gratuito no da para ello.
+# Desde la web: Actions → «Batería completa (a mano)» → Run workflow → rama.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Rama a probar (la del PR)'
+        required: true
+        default: 'main'
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Lanzar cada workflow sobre la rama
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref }}
+        run: |
+          n=0
+          for f in .github/workflows/*.yml; do
+            w=$(basename "$f")
+            [ "$w" = "bateria-completa.yml" ] && continue
+            grep -q "workflow_dispatch" "$f" || continue
+            if gh workflow run "$w" --ref "$REF"; then n=$((n+1)); echo "lanzado: $w"; else echo "::warning::no se pudo lanzar $w (¿aún no está en main?)"; fi
+          done
+          echo "### Batería completa: $n workflows lanzados sobre \`$REF\`" >> "$GITHUB_STEP_SUMMARY"

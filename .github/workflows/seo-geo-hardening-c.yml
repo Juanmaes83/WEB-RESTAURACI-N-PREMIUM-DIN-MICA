@@ -2,10 +2,9 @@ name: SEO GEO Hardening C
 
 on:
   pull_request:
-    branches: [main]
+    branches:
+      - 'main'
     paths:
-      - 'index.html'
-      - 'app-v4.js'
       - 'class4-store.js'
       - 'public-progressive-loader.js'
       - 'class*.js'
@@ -38,6 +37,11 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium-webkit
       - name: Install browsers
         run: |
           npm install --no-save playwright@1.55.0

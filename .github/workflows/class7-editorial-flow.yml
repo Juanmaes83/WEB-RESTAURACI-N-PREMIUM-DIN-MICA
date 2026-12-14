@@ -1,15 +1,18 @@
 name: Class 07 Editorial Flow checks
 
 on:
-  push:
-    branches:
-      - feat/third-orbital-editorial-flow
   pull_request:
     paths:
       - 'class5-elegant-orbit.js'
       - 'class7-editorial-flow.js'
       - 'tests/class7-editorial-flow-static.mjs'
       - 'docs/CLASS-07-THIRD-CHOREOGRAPHY-EDITORIAL-FLOW.md'
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   editorial-flow-static:

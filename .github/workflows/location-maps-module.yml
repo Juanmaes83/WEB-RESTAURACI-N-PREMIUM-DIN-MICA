@@ -1,16 +1,6 @@
 name: Location / Google Maps Module
 
 on:
-  push:
-    branches:
-      - feat/location-maps-module-lab
-    paths:
-      - 'class16-location-maps.js'
-      - 'styles-v16.css'
-      - 'labs/module-location-maps/**'
-      - 'docs/MODULE-LOCATION-MAPS.md'
-      - 'tests/class16-location-maps-contract.mjs'
-      - '.github/workflows/location-maps-module.yml'
   pull_request:
     paths:
       - 'class16-location-maps.js'
@@ -20,6 +10,11 @@ on:
       - 'tests/class16-location-maps-contract.mjs'
       - '.github/workflows/location-maps-module.yml'
   workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   contract:

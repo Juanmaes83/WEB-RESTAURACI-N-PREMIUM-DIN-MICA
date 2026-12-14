@@ -1,8 +1,12 @@
 name: Class 05 Motion Studio
 
 on:
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -22,6 +26,11 @@ jobs:
           node --check class5-elegant-orbit.js
           node --check class5-urban-harmony.js
           node --check tests/class5-complete-e2e.mjs
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Install browser test runtime
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

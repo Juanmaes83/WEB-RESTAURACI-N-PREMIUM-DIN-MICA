@@ -5,15 +5,16 @@ on:
     paths:
       - 'class27-staged-plating-*.js'
       - 'styles-v27.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'presets/MAREA-STAGED-PLATING.json'
       - 'assets/staged-plating/**'
       - 'tests/class27-*.mjs'
       - '.github/workflows/class27-staged-plating.yml'
-  push:
-    branches:
-      - feature/emplatado-por-etapas
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class27:
@@ -27,6 +28,11 @@ jobs:
         run: |
           for f in class27-staged-plating-model.js class27-staged-plating-engine.js class27-staged-plating-studio.js class4-runtime-guard.js class4-config.js tests/class27-staged-plating-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-STAGED-PLATING.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Install Playwright Chromium
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

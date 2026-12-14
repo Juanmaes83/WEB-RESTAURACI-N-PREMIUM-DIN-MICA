@@ -2,9 +2,17 @@ name: Class 04 smoke checks
 
 on:
   push:
-    branches: [main, fix/class-04-restore-class3-engine]
+    branches:
+      - 'main'
   pull_request:
-    branches: [main]
+    branches:
+      - 'main'
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
