@@ -1,0 +1,45 @@
+name: Humo de PR (rápido)
+
+# Corre en TODOS los PR a main, en unos 2–3 minutos. Comprueba lo común: sintaxis, contrato
+# estático y que la portada, el Studio y los 25 módulos del cargador (publicados a la vez) no dan
+# errores. Cada motor tiene su propio workflow, que sólo corre si el PR toca sus archivos; la
+# batería completa se lanza a mano antes de fusionar (workflow «Batería completa (a mano)»).
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  humo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sintaxis de todos los .js de la raíz y del contrato estático
+        run: |
+          for f in *.js; do node --check "$f" || exit 1; done
+          node scripts/class4-static-check.mjs
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      - name: Humo · con red
+        run: node tests/pr-smoke.mjs
+      - name: Humo · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/pr-smoke.mjs

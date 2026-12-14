@@ -4,13 +4,14 @@ on:
   pull_request:
     paths:
       - 'styles-mobile-first.css'
-      - 'index.html'
-      - 'app-v4.js'
       - 'tests/hero-cls-e2e.mjs'
       - '.github/workflows/hero-cls.yml'
-  push:
-    branches:
-      - perf/hero-cls
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   hero-cls:
@@ -21,6 +22,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium-webkit
       - name: Instalar Playwright (Chromium y WebKit) y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

@@ -1,15 +1,16 @@
 name: SEO GEO Release E
 on:
   pull_request:
-    branches: [main]
+    branches:
+      - 'main'
     paths:
       - 'rubik-seo-geo-release-e.js'
       - 'rubik-seo-geo-release-e-studio.js'
       - 'tests/seo-geo-release-e.test.cjs'
-      - 'class4-runtime-guard.js'
       - 'docs/SEO-GEO-RELEASE-E-AUTHORITY-CITATIONS-INDEXATION.md'
       - '.github/workflows/seo-geo-release-e.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 concurrency:

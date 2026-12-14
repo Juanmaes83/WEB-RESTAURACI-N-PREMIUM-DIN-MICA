@@ -5,14 +5,16 @@ on:
     paths:
       - 'class28-synced-catalog-*.js'
       - 'styles-v28.css'
-      - 'class4-runtime-guard.js'
       - 'presets/MAREA-SYNCED-CATALOG.json'
       - 'assets/synced-catalog/**'
       - 'tests/class28-*.mjs'
       - '.github/workflows/class28-synced-catalog.yml'
-  push:
-    branches:
-      - feature/carta-sincronizada
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class28:
@@ -26,6 +28,11 @@ jobs:
         run: |
           for f in class28-synced-catalog-model.js class28-synced-catalog-engine.js class28-synced-catalog-studio.js class4-runtime-guard.js tests/class28-synced-catalog-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-SYNCED-CATALOG.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Install Playwright Chromium
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

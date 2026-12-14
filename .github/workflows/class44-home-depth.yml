@@ -5,18 +5,18 @@ on:
     paths:
       - 'class44-home-depth.js'
       - 'styles-v44.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'class5-studio-motion.js'
       - 'class5-motion-director.js'
-      - 'app-v4.js'
       - 'assets/home-depth/**'
       - 'tests/class43-*.mjs'
       - 'tests/class44-*.mjs'
       - '.github/workflows/class44-home-depth.yml'
-  push:
-    branches:
-      - feature/home-profundidad
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class44:
@@ -31,6 +31,11 @@ jobs:
         run: |
           for f in class44-home-depth.js class4-runtime-guard.js class4-config.js class5-studio-motion.js tests/class44-home-depth-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('assets/home-depth/PROVENANCE.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium-webkit
       - name: Instalar Playwright (Chromium y WebKit) y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

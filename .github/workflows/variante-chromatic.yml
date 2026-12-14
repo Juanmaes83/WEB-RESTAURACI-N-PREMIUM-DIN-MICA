@@ -7,19 +7,18 @@ on:
       - 'class25-chromatic-toppings.js'
       - 'styles-v25.css'
       - 'class5-studio-motion.js'
-      - 'class4-runtime-guard.js'
       - 'tests/variant-chromatic-letras-e2e.mjs'
       - 'tests/variant-chromatic-verter-e2e.mjs'
       - 'tests/variant-chromatic-vapor-e2e.mjs'
       - 'tests/variant-chromatic-toppings-e2e.mjs'
       - 'tests/class25-chromatic-ingredient-wipe-e2e.mjs'
       - '.github/workflows/variante-chromatic.yml'
-  push:
-    branches:
-      - feature/chromatic-letras
-      - feature/chromatic-verter
-      - feature/vapor-5-14
-      - feature/toppings-5-15
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   chromatic:
@@ -33,6 +32,11 @@ jobs:
       - name: Comprobación de sintaxis
         run: |
           for f in class25-chromatic-ingredient-wipe.js class25-chromatic-toppings.js tests/variant-chromatic-toppings-e2e.mjs class5-studio-motion.js tests/variant-chromatic-letras-e2e.mjs tests/variant-chromatic-verter-e2e.mjs tests/variant-chromatic-vapor-e2e.mjs; do node --check "$f"; done
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Instalar Playwright (Chromium) y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
