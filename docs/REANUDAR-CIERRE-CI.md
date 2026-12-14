@@ -26,7 +26,7 @@ En a7b2a41 de #162 está incorporado 961c565 de #169. Las pruebas de Superficie 
 | main 3a4e4ce | red | 82 | 4 | 0 |
 | kebab 58e9786 | común | 72 | 3 | 0 |
 | kebab 58e9786 | local | 83 | 4 | 0 |
-| kebab 58e9786 | red | 48 | 3 | 36 |
+| kebab 58e9786 | red | 51 | 3 | 33 |
 
 ## Continuidad en Cloud
 
@@ -69,7 +69,7 @@ main:presets-demo-e2e:red 0
 
 ## Corte de la reanudación
 
-Esta máquina registró 5 comandos con red sobre Kebab histórico `58e9786`: 5 PASS y 0 FAIL. El corte remoto incorporado tenía 36 pendientes y la matriz actual conserva 36. Se preservaron los resultados ya publicados.
+Esta máquina registró 8 comandos con red sobre Kebab histórico `58e9786`: 8 PASS y 0 FAIL. El corte remoto incorporado tenía 36 pendientes y la matriz actual conserva 33. Se preservaron los resultados ya publicados.
 
 Chromium Headless Shell 156 con Playwright 1.55 superó la comprobación de escritura en un campo y la descarga HTTPS de GSAP. Las ejecuciones se registran en serie.
 
@@ -80,6 +80,9 @@ Chromium Headless Shell 156 con Playwright 1.55 superó la comprobación de escr
 | `58e9786` | red | `node tests/hero-cls-e2e.mjs` | PASS |
 | `58e9786` | red | `node tests/class5-complete-e2e.mjs` | PASS |
 | `58e9786` | red | `node tests/class50-studio-gallery-e2e.mjs` | PASS |
+| `58e9786` | red | `node tests/class6-product-e2e.mjs` | PASS |
+| `58e9786` | red | `node tests/class7-editorial-flow-static.mjs` | PASS |
+| `58e9786` | red | `node tests/class8-menu-orbit-e2e.mjs` | PASS |
 | `ff346bc` | común | `for f in *.js; do node --check "$f"; done; node scripts/class4-static-check.mjs` | PASS |
 | `ff346bc` | red | `node tests/pr-smoke.mjs` | PASS |
 | `ff346bc` | local | `node tests/pr-smoke.mjs` | PASS |
@@ -105,3 +108,7 @@ Chromium Headless Shell 156 con Playwright 1.55 superó la comprobación de escr
 | `ff346bc` | local | `node tests/project06-circular-dish-rotator-contract.mjs` | PASS |
 | `ff346bc` | red | `node tests/class15-cinematic-product-rail-contract.mjs` | PASS |
 | `ff346bc` | local | `node tests/class15-cinematic-product-rail-contract.mjs` | PASS |
+| `ff346bc` | red | `node tests/class42-oven-to-box-e2e.mjs` | PASS |
+| `ff346bc` | local | `node tests/class42-oven-to-box-e2e.mjs` | PASS |
+| `ff346bc` | red | `node tests/presets-demo-e2e.mjs` | PASS |
+| `ff346bc` | local | `node tests/presets-demo-e2e.mjs` | PASS |
