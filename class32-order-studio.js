@@ -83,6 +83,12 @@
     setTimeout(()=>window.RestaurantProductDetail?.open?.(id),160);
   }
 
+  function showPizza(id){
+    window.RestaurantStudioShell?.close?.();
+    const P=window.RestaurantPizzaSliceOrbit,i=(get('pizzaSliceOrbit.products')||[]).findIndex(p=>p&&p.id===id);
+    if(P&&i>=0)P.goTo(i);
+    setTimeout(()=>window.RestaurantProductDetail?.open?.(null,{via:'api'}),i>=0?900:160);
+  }
   function render(){
     if(!built||!panel)return;
     panel.querySelectorAll('[data-ord-path]').forEach(c=>{
@@ -96,10 +102,16 @@
     const open=new Set([...panel.querySelectorAll('details[data-ord-dish][open]')].map(d=>d.dataset.ordDish));
     const body=panel.querySelector('[data-ord-body]');body.replaceChildren();
     const list=window.RestaurantOrder?.dishes?.()||get('dishes')||[];
-    const cat=M().catalog(list,s);
-    list.filter(d=>d&&d.id&&d.enabled!==false).forEach(d=>{
+    /* Las pizzas de Pizza Slice Orbit también se piden (Class 32 · #155): sus variantes, extras y hornada se
+       configuran aquí igual que los de un plato. Sólo se listan con esa órbita activa: sin ella no tienen ficha. */
+    const ids=new Set(list.map(d=>d?.id));
+    const pizzaList=get('motion.orbitalStyle')==='pizza-slice-orbit'
+      ?(window.RestaurantOrder?.pizzas?.()||(get('pizzaSliceOrbit.products')||[]).filter(p=>p&&p.id&&!ids.has(p.id)).map(p=>({id:p.id,name:p.name||p.id,price:p.price??null,image:p.image||''})))
+      :[];
+    const cat=M().catalog(list.concat(pizzaList),s);
+    const card=(d,pizza)=>{
       const info=cat.get(d.id);
-      const card=el('details','ord-s-card');card.dataset.ordDish=d.id;card.open=open.has(d.id);
+      const box=el('details','ord-s-card');box.dataset.ordDish=d.id;box.open=open.has(d.id);if(pizza)box.dataset.ordPizza='1';
       const sum=el('summary');
       const th=el('img','ord-s-thumb');th.alt='';th.src=info?.image||'';
       const price=info?.price===null?'Precio a consultar':M().format(info.price,s);
@@ -111,13 +123,14 @@
         set(`${KEY}.unavailable`,cb.checked?l:[...l,d.id]);
       });
       orderable.append(cb,document.createTextNode('Se puede pedir desde la web'));
-      const hint=el('small','ord-s-hint',info?.price===null?'Sin precio legible el plato queda «a consultar» y no se puede añadir. El precio se edita en «Platos».':'El precio se edita en «Platos».');
+      const where=pizza?'El precio se edita en «Motion» → «Pizza Slice Orbit» → «Las ocho porciones».':'El precio se edita en «Platos».';
+      const hint=el('small','ord-s-hint',info?.price===null?`Sin precio legible ${pizza?'la pizza':'el plato'} queda «a consultar» y no se puede añadir. ${where}`:where);
       const dishList=clone(M().rawDishExtras(raw.dishExtras,d.id))||[];
       const ed=extrasEditor(d.id,dishList,l=>set(`${KEY}.dishExtras`,M().withDishExtras(clone(get(`${KEY}.dishExtras`)),d.id,l)),()=>M().rawDishExtras(get(`${KEY}.dishExtras`),d.id));
       const varList=clone(M().rawDishVariants(raw.variants,d.id))||[];
       const ved=variantsEditor(d.id,varList,l=>set(`${KEY}.variants`,M().withDishVariants(clone(get(`${KEY}.variants`)),d.id,l)),()=>M().rawDishVariants(get(`${KEY}.variants`),d.id));
       const vhint=el('small','ord-s-hint','Con variantes, el precio es el de la variante elegida (el de la carta deja de contar); los extras se suman encima.');
-      const see=el('button','','Ver la ficha ↗');see.type='button';see.dataset.ordShow=d.id;see.onclick=()=>show(d.id);
+      const see=el('button','','Ver la ficha ↗');see.type='button';see.dataset.ordShow=d.id;see.onclick=()=>pizza?showPizza(d.id):show(d.id);
       /* 5.16 · unidades de hoy (vacío = sin límite) y lo que queda ahora */
       const bw=el('label','ord-s-field');const bi=el('input');bi.type='number';bi.min='0';bi.step='1';bi.inputMode='numeric';bi.placeholder='Sin límite';
       bi.value=d.id in s.batch.units?String(s.batch.units[d.id]):'';bi.dataset.ordBatchUnits=d.id;
@@ -126,9 +139,15 @@
       bw.append(el('span','','Unidades de hoy (hornada)'),bi);
       const bh=el('small','ord-s-hint',!s.batch.enabled?'El contador de hornada está apagado (arriba).':bnow?.limited?`Ahora: ${bnow.text} · vendidas hoy ${bnow.sold} · en la bolsa ${bnow.inBag}`:'Sin límite: no se muestra contador.');
       bh.dataset.ordBatchNow=d.id;
-      card.append(sum,orderable,hint,el('p','ord-s-sub','Variantes de precio (media / entera…)'),ved,vhint,el('p','ord-s-sub','Extras de este plato'),ed,bw,bh,see);
-      body.append(card);
-    });
+      box.append(sum,orderable,hint,el('p','ord-s-sub','Variantes de precio (media / entera…)'),ved,vhint,el('p','ord-s-sub','Extras de este plato'),ed,bw,bh,see);
+      return box;
+    };
+    list.filter(d=>d&&d.id&&d.enabled!==false).forEach(d=>body.append(card(d,false)));
+    if(pizzaList.length){
+      const h=el('h4','ord-s-group','Pizzas (Pizza Slice Orbit)');h.dataset.ordPizzas='1';
+      body.append(h);
+      pizzaList.forEach(d=>body.append(card(d,true)));
+    }
     const st=panel.querySelector('[data-ord-status]');
     const t=window.RestaurantOrder?.state?.();
     if(st)st.textContent=s.enabled?`Publicado · salida: ${({simulated:'prueba',whatsapp:'WhatsApp',link:'enlace'})[s.output.mode]}${t?` · en la bolsa ahora: ${t.count}`:''}`:'Sin publicar: la web no muestra la bolsa ni el bloque de pedido.';
