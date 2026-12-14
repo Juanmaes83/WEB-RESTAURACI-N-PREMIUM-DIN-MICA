@@ -1,13 +1,18 @@
 # Avisos rojos de la CI · 14/12/2026 (para corregir en la otra cuenta)
 
-## Corte de la validación en Codex Cloud · 14/12/2026
+## Reanudación del 14/12/2026
 
-[Consultar los resultados por workflow y modo](MATRIZ-CI-LOCAL-2026-12-14.md). El corte corresponde a `main` en `3a4e4ce`; la batería de `feature/kebab-class53` en `58e9786` queda pendiente de completar después de `main`. Los 157 avisos conservan el estado **pendiente de CI**. La anotación de presupuesto volvió a confirmarse mediante la API de GitHub.
+[Resultados por workflow](MATRIZ-CI-LOCAL-2026-12-14.md) para main 3a4e4ce y Kebab 58e9786. El check 151634150425 confirma el bloqueo de presupuesto antes de arrancar. Los 157 avisos siguen pendientes de CI. Los resultados locales no cambian ese estado.
 
-En `main`, la comprobación estática y el humo pasaron (5/5 con red y 5/5 con recursos locales). La compilación de estilos de Class 20 pasó al instalar `postcss`, dependencia declarada por su workflow. Los resultados iniciales usaron Chromium del sistema. Tras aplicar el cambio de red en Codex Cloud, se instalaron Chromium 140 y WebKit 26 de Playwright 1.55.0. WebKit arrancó con bibliotecas Debian en el espacio de trabajo. Chromium pudo descargar GSAP con un proxy explícito y la CA temporal sin cambiar el almacén persistente. Las pruebas completas con red aún registran fallos y está pendiente confirmar su causa.
+| Hallazgo | Evidencia y corrección en borrador |
+|---|---|
+| Project 06 | Dos rutas obsoletas tras mover el motor a la raíz. El control de colisiones también exigía cambios en el LAB en ramas ajenas. #165 valida sintaxis, contrato y rechazo de un cambio mixto. |
+| Project 11 | La comprobación de aislamiento rechazaba los archivos de Kebab aunque Rail no cambiase. #166 conserva la detección de colisiones en cambios de Rail. |
+| Kebab | 41/41 local. Red 40/41 por el 404 de /favicon.ico, identificado por la URL de consola. En 58e9786 más el archivo de #167, 41/41 con red. |
+| Pedido | Chromium 140 ignoró fill y teclado en un HTML mínimo. Chromium 156 escribió los importes, los conservó tras recargar y pasó los extras. En Kebab dio 66/66 local. En main dio 65/66 con red por un 404. Con #167 el 404 desapareció y se registró un error HTTP/2 en móvil. Sin cambios en el modelo ni en Studio. |
+| Controles de los módulos 16, 17 y 18 | Sus condiciones de GitHub restringen cada control de aislamiento a una rama específica. No aplican a main ni a Kebab. Se mantienen los contratos. |
 
-La matriz refleja únicamente comandos registrados hasta este corte. Se ejecutan las pruebas en serie. Quedan pendientes el diagnóstico y los PR de corrección, la batería de ambas ramas y la aprobación individual de cualquier fusión sin CI. El procedimiento sigue en [PROMPT-CODEX-CIERRE-CI.md](PROMPT-CODEX-CIERRE-CI.md).
-
+El navegador oficial debe verificarse escribiendo en un campo y leyendo su valor antes de atribuir un fallo al producto. Las pruebas de esta reanudación usan Playwright 1.55, Chromium del sistema y WebKit 26. La red de Cloud requiere proxy con exclusión de localhost. Tras observar ERR_HTTP2_PROTOCOL_ERROR se prueba HTTP/1.1 en Chromium. No se suprimen errores de consola.
 
 Petición del usuario (14/12): anotar **todos** los avisos rojos encontrados para corregirlos y que la
 plataforma no herede errores.

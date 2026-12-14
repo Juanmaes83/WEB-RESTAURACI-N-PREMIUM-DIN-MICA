@@ -10,6 +10,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
+**14/12/2026.** La base de validación es main 3a4e4ce con Horno. Kebab sigue separado en #162. Consultar la [matriz](MATRIZ-CI-LOCAL-2026-12-14.md) y el [diagnóstico](AVISOS-ROJOS-CI-2026-12-14.md) antes de interpretar los cortes históricos.
+
 - **13/12/2026:** fusionados #134 (Carta sincronizada con la foto de cada plato), #135 (Bodega con botellas reales) y #136 (Galería de presets, Biblioteca y surtidos de Arma tu plato). Abiertos #137 (fichas que no abrían en CI: dos causas, arregladas), #138 (Reservas rediseñadas con Open-Meteo) y #139 (Órbita de carta en `main`). **La CI está parada por el presupuesto de GitHub Actions agotado.** Detalle y orden de fusión en `docs/CONTINUAR-2026-12-12.md`.
 - **(Corregido 11/12, noche)** PR de esta línea: #64 a #87 abiertas en borrador (#79 lista, sin fallos), #88 y #89 cerradas por GitHub al quedar sus commits en `review/motores-27-30` (13.1). Ninguna fusionada en `main`, nada en Producción.
   - Motores: Class 27 a 43.
@@ -1030,7 +1032,7 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 
 ---
 
-## 15. Encargo aprobado (13/12/2026, noche) · Horno (Class 52) y Kebab (Class 53) · **PENDIENTE**
+## 15. Encargo aprobado (13/12/2026, noche) · Horno (Class 52) y Kebab (Class 53) · **EN VALIDACIÓN**
 
 El usuario aprobó la propuesta («LO APRUEBO») con dos condiciones: seguir la metodología del proyecto (sección 6) y usar las técnicas de paralaje de la skill `nano-banana-parallax` del repositorio de Google `google-gemini/demolab` (copia en `Juanmaes83/demolab`, ver sección 6.2 y `docs/RUBIK-DESIGN-DNA-SCROLL-MOTION-RESEARCH.md`): planificar planos y punto de vista antes de generar, capas RGBA con Nano Banana, revisión de transparencias y QA con capturas deterministas por progreso de scroll. Imágenes nuevas: autorizadas por el usuario. **Vídeo: ninguno sin un «sí» expreso.**
 
@@ -1042,6 +1044,9 @@ El usuario aprobó la propuesta («LO APRUEBO») con dos condiciones: seguir la 
 - **Paralaje (demolab):** cada etapa con planos separados (fondo de obrador u horno, producto, primer plano) en RGBA; los planos se mueven a distinta velocidad con el scroll. Con movimiento reducido: sin paralaje ni fundidos, todas las etapas visibles.
 
 ### 15.2 Kebab · «Del asador al rollo» (Class 53, `modules.doner`)
+
+**PR #162, 58e9786.** 41/41 con recursos locales y 40/41 con red. Con el icono de #167 añadido a esa revisión, 41/41 con red. El piloto comprobado tiene dos panes y tres carnes. El alcance solicitado se conserva debajo para compararlo con la implementación.
+
 
 - **Etapas:** 1 el asador vertical con el rollo girando delante de las resistencias (giro de 360° continuo sin vídeo: una tira de textura de la carne se desplaza dentro de un cilindro con sombreado; el ritmo sigue al scroll) · 2 el corte (cuchillo y láminas que caen) · 3 el pan (pita abierta o durum extendido) · 4 la ensalada por capas (como Anatomía, Class 26) · 5 las salsas, trazadas con el scroll · 6 el cierre (pita cerrada o durum enrollado y cortado) · 7 final con «Añadir al pedido».
 - **Negocio:** pan (pita / durum / plato), carne (pollo / ternera / mixto) y salsas (blanca, picante, ajo) son variantes y extras del Pedido (Class 32): el recorrido termina en un pedido ya configurado.
