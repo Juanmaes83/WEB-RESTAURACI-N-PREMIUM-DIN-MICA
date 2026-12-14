@@ -1,0 +1,48 @@
+name: Class 52 Del obrador al horno
+
+on:
+  pull_request:
+    paths:
+      - 'class52-oven-journey-*.js'
+      - 'styles-v52.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'class51-studio-nav-groups.js'
+      - 'assets/oven-journey/**'
+      - 'scripts/oven-journey/**'
+      - 'tests/class52-*.mjs'
+      - '.github/workflows/class52-oven-journey.yml'
+
+jobs:
+  class52:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis y JSON
+        run: |
+          for f in class52-oven-journey-model.js class52-oven-journey-engine.js class52-oven-journey-studio.js class4-runtime-guard.js class4-config.js class51-studio-nav-groups.js tests/class52-oven-journey-e2e.mjs; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('assets/oven-journey/PROVENANCE.json','utf8'));JSON.parse(require('fs').readFileSync('assets/oven-journey/registro.json','utf8'))"
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Horno · con red
+        run: node tests/class52-oven-journey-e2e.mjs
+      - name: Horno · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class52-oven-journey-e2e.mjs
+      - name: Regresión · Obrador, Pedido y grupos del Studio
+        run: |
+          node tests/class42-oven-to-box-e2e.mjs
+          node tests/class32-order-e2e.mjs
+          node tests/class51-studio-nav-groups-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: class52-oven-journey-evidence
+          path: tests/screenshots/class52-oven-journey/

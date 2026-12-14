@@ -1,0 +1,252 @@
+{
+  "module": "modules.ovenJourney (Class 52 · Del obrador al horno)",
+  "status": "DEMO — imágenes generadas, no son fotos del restaurante",
+  "generated": "2026-12-14",
+  "method": "Planos según la skill nano-banana-parallax (demolab): fondos opacos 16:9 y producto en recorte RGBA; el horneado se genera con el crudo como referencia para quedar registrado (IoU de siluetas ≥ 0,99). Preparación: scripts/oven-journey/build-assets.py.",
+  "totalCredits": 11.25,
+  "items": [
+    {
+      "file": "assets/oven-journey/mesa.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "bca556db-f276-4c5d-854d-a2f959df175a",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Empty rustic bakery workbench, dark walnut dusted with flour, 35-degree elevation, empty centre, warm side light, dark stone wall out of focus.",
+      "credits": 0.75,
+      "sha256Png": "5a8384bc6389e7755dd16c5392e13832bee9527f5b82a1894fa5d19f26b9513d",
+      "bytesWebp": 183620
+    },
+    {
+      "file": "assets/oven-journey/boca.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "53ba8759-2d1d-4427-8842-13ed9ac0838d",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Front view of a wood-fired brick oven mouth glowing with embers, empty stone landing in front.",
+      "credits": 0.75,
+      "sha256Png": "979f0afa50041524d71d302ac862abe3f30f1102058442c73ec13f7e5dcdd804",
+      "bytesWebp": 192910
+    },
+    {
+      "file": "assets/oven-journey/interior.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "41f2ff63-b5cf-4971-986c-3ac655d0b037",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Inside a wood-fired oven, hot stone floor at 35 degrees, flames at the back left, empty centre, heat haze.",
+      "credits": 0.75,
+      "sha256Png": "9d23c7dd37b3998e9901a38478b4e07934efe52f1016ce895b9e1912e833055a",
+      "bytesWebp": 141070
+    },
+    {
+      "file": "assets/oven-journey/pizza-ingredientes.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "601b57a8-1857-4372-b797-f3e67536ee1b",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Pizza ingredients on the same walnut workbench: dough ball, tomato, mozzarella, basil, oil, salt.",
+      "credits": 0.75,
+      "sha256Png": "ab416e9709e758b11ea47f153f2655263d4642edd116fc6ea4fe7f9949ce5c4c",
+      "bytesWebp": 202992
+    },
+    {
+      "file": "assets/oven-journey/pan-ingredientes.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "d2f9d291-fb55-41d8-95e6-80f56a728bb1",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Bread ingredients on the walnut workbench: flour well, sourdough starter, water, salt, wheat ears.",
+      "credits": 0.75,
+      "sha256Png": "8b591158247535190b65a5be8f7eb54b5992174971a0610e61742fab86a5918e",
+      "bytesWebp": 221468
+    },
+    {
+      "file": "assets/oven-journey/croissant-ingredientes.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "2e7669bf-2fa1-42d1-a76a-456af5098800",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Croissant ingredients: laminated dough, rolling pin, butter, sugar, eggs, brush.",
+      "credits": 0.75,
+      "sha256Png": "5fd7963a430492ac870c7c3831b5621808ff76cc005d8c088eb7890fd86977ea",
+      "bytesWebp": 169706
+    },
+    {
+      "file": "assets/oven-journey/lasana-ingredientes.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "4dd3f6a7-9c44-4f0f-8137-2f6d3c324c4d",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Lasagna ingredients: pasta sheets, ragu, bechamel, Parmigiano, basil.",
+      "credits": 0.75,
+      "sha256Png": "a9e8354acb2fe6d31314074b1f35d7b6e17b24d1290128666f7d8e065359d1f2",
+      "bytesWebp": 186466
+    },
+    {
+      "file": "assets/oven-journey/pizza-crudo.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "80f7bd2b-5fc5-439b-ad60-0a275a8d0305",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Raw Neapolitan pizza Margherita ready for the oven, 35-degree elevation, centred, alpha.",
+      "credits": 0.75,
+      "sha256Png": "49265b04ef8e73d1e3bfc711560c1299ae11ad42e333e88312271aa9bbef96e8",
+      "bytesWebp": 120404,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.502,
+        "size": 0.93
+      },
+      "iouCrudoHorneado": 0.9959
+    },
+    {
+      "file": "assets/oven-journey/pan-crudo.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "67b7093e-3e9b-49d5-8633-1bf7d6d83a9e",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Raw scored sourdough boule ready for the oven, alpha.",
+      "credits": 0.75,
+      "sha256Png": "359b5dadab269bacaef6ef0830fdf2c5fb0798fb8df4340d24bff6dfb0305f5b",
+      "bytesWebp": 94732,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.499,
+        "size": 0.928
+      },
+      "iouCrudoHorneado": 0.9938
+    },
+    {
+      "file": "assets/oven-journey/croissant-crudo.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "fc4d1fb8-ac1d-455f-a036-483e9939bfe9",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Six raw croissants on a dark steel tray, alpha.",
+      "credits": 0.75,
+      "sha256Png": "ddee35d326d6067f8b6a8ca5d2f3ed32f8dfc6d5c5953b55028c0f949fee2d38",
+      "bytesWebp": 54968,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.499,
+        "size": 0.937
+      },
+      "iouCrudoHorneado": 0.9999
+    },
+    {
+      "file": "assets/oven-journey/lasana-crudo.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "d585d939-0c8e-488a-9909-2e541d567f48",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Unbaked lasagna in a white ceramic dish, alpha.",
+      "credits": 0.75,
+      "sha256Png": "5d001c2ec47bdfb8d8755db0d280f7f747b373b858f88394e006a201177dfba7",
+      "bytesWebp": 73468,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "size": 0.937
+      },
+      "iouCrudoHorneado": 0.9999
+    },
+    {
+      "file": "assets/oven-journey/pizza-horneado.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "1bac048e-32dd-467e-85d9-4b02455c7e27",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": "80f7bd2b-5fc5-439b-ad60-0a275a8d0305",
+      "prompt": "Edit: the same pizza freshly baked (leopard-charred rim, melted mozzarella). Keep exactly the same position, size, shape, perspective and framing as the reference so it lines up pixel for pixel.",
+      "credits": 0.75,
+      "sha256Png": "a054b1ccc1f46ad5b527711bb8902d8fc1d887d3709c9f631458c69b4c085efe",
+      "bytesWebp": 136794,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.502,
+        "size": 0.93
+      },
+      "iouCrudoHorneado": 0.9959
+    },
+    {
+      "file": "assets/oven-journey/pan-horneado.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "108ce504-63ec-476d-a332-236eadc73b7e",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": "67b7093e-3e9b-49d5-8633-1bf7d6d83a9e",
+      "prompt": "Edit: the same loaf fully baked, crackly caramelised crust, open ears. Keep exactly the same position, size, shape, perspective and framing as the reference so it lines up pixel for pixel.",
+      "credits": 0.75,
+      "sha256Png": "8678e085577861288e8afebcd3b593b2bcf43d2a7480d5defaeea3ca70787839",
+      "bytesWebp": 171458,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.499,
+        "size": 0.928
+      },
+      "iouCrudoHorneado": 0.9938
+    },
+    {
+      "file": "assets/oven-journey/croissant-horneado.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "ecb003ad-de53-46c8-8c0e-6417c228cb0c",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": "fc4d1fb8-ac1d-455f-a036-483e9939bfe9",
+      "prompt": "Edit: the same croissants fully baked, glossy golden layers. Keep exactly the same position, size, shape, perspective and framing as the reference so it lines up pixel for pixel.",
+      "credits": 0.75,
+      "sha256Png": "1741a7a3d7877885a6ec69fac8de3a1b76cd8e827ea5d64b776e7a68a8419055",
+      "bytesWebp": 72070,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.499,
+        "size": 0.937
+      },
+      "iouCrudoHorneado": 0.9999
+    },
+    {
+      "file": "assets/oven-journey/lasana-horneado.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "f280117a-78b2-400e-b064-c51f8e257303",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": "d585d939-0c8e-488a-9909-2e541d567f48",
+      "prompt": "Edit: the same lasagna freshly baked, gratinated golden top. Keep exactly the same position, size, shape, perspective and framing as the reference so it lines up pixel for pixel.",
+      "credits": 0.75,
+      "sha256Png": "971811e5cc099b3bc56f828f6d377656f27910a04236a79f0e6470f8e21a1384",
+      "bytesWebp": 99914,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "size": 0.937
+      },
+      "iouCrudoHorneado": 0.9999
+    }
+  ]
+}

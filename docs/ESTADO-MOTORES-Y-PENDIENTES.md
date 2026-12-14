@@ -1034,7 +1034,7 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 
 El usuario aprobó la propuesta («LO APRUEBO») con dos condiciones: seguir la metodología del proyecto (sección 6) y usar las técnicas de paralaje de la skill `nano-banana-parallax` del repositorio de Google `google-gemini/demolab` (copia en `Juanmaes83/demolab`, ver sección 6.2 y `docs/RUBIK-DESIGN-DNA-SCROLL-MOTION-RESEARCH.md`): planificar planos y punto de vista antes de generar, capas RGBA con Nano Banana, revisión de transparencias y QA con capturas deterministas por progreso de scroll. Imágenes nuevas: autorizadas por el usuario. **Vídeo: ninguno sin un «sí» expreso.**
 
-### 15.1 Horno · «Del obrador al horno» (Class 52, `modules.ovenJourney`)
+### 15.1 Horno · «Del obrador al horno» (Class 52, `modules.ovenJourney`) · **HECHO (14/12/2026, piloto con imágenes DEMO)**, rama `feature/horno-class52`. Detalle: `docs/CLASS-52-OVEN-JOURNEY.md`. Prueba 28/28 con red y con recursos locales; 15 imágenes Nano Banana 3 (11,25 créditos).
 
 - **Qué es:** una sección fija (sticky) que avanza con el scroll nativo, con el producto registrado (mismo punto y tamaño) entre etapas, como Relato de proceso (Class 30), y con «Añadir al pedido» al final como Del obrador a la caja (Class 42).
 - **Etapas:** 1 ingredientes · 2 preparación (montado en crudo) · 3 entrada al horno (puerta, resplandor, pala o bandeja) · 4 horneado (calor que ondula el aire, luz naranja creciente, fundido crudo → dorado al ritmo del scroll) · 5 salida humeante (vapor en canvas, se para fuera de pantalla) · 6 final (nombre, precio, variantes, Pedido).
