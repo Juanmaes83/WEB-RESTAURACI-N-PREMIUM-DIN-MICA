@@ -1,0 +1,153 @@
+{
+  "mesa": {
+    "file": "assets/oven-journey/mesa.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 183620,
+    "sha256Png": "5a8384bc6389e7755dd16c5392e13832bee9527f5b82a1894fa5d19f26b9513d"
+  },
+  "boca": {
+    "file": "assets/oven-journey/boca.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 192910,
+    "sha256Png": "979f0afa50041524d71d302ac862abe3f30f1102058442c73ec13f7e5dcdd804"
+  },
+  "interior": {
+    "file": "assets/oven-journey/interior.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 141070,
+    "sha256Png": "9d23c7dd37b3998e9901a38478b4e07934efe52f1016ce895b9e1912e833055a"
+  },
+  "pizza-ingredientes": {
+    "file": "assets/oven-journey/pizza-ingredientes.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 202992,
+    "sha256Png": "ab416e9709e758b11ea47f153f2655263d4642edd116fc6ea4fe7f9949ce5c4c"
+  },
+  "pizza": {
+    "crudo": {
+      "file": "assets/oven-journey/pizza-crudo.webp",
+      "bytes": 120404,
+      "sha256Png": "49265b04ef8e73d1e3bfc711560c1299ae11ad42e333e88312271aa9bbef96e8"
+    },
+    "horneado": {
+      "file": "assets/oven-journey/pizza-horneado.webp",
+      "bytes": 136794,
+      "sha256Png": "a054b1ccc1f46ad5b527711bb8902d8fc1d887d3709c9f631458c69b4c085efe"
+    },
+    "size": [
+      1100,
+      822
+    ],
+    "anchor": {
+      "x": 0.5,
+      "y": 0.502,
+      "size": 0.93
+    },
+    "iou": 0.9959
+  },
+  "pan-ingredientes": {
+    "file": "assets/oven-journey/pan-ingredientes.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 221468,
+    "sha256Png": "8b591158247535190b65a5be8f7eb54b5992174971a0610e61742fab86a5918e"
+  },
+  "pan": {
+    "crudo": {
+      "file": "assets/oven-journey/pan-crudo.webp",
+      "bytes": 94732,
+      "sha256Png": "359b5dadab269bacaef6ef0830fdf2c5fb0798fb8df4340d24bff6dfb0305f5b"
+    },
+    "horneado": {
+      "file": "assets/oven-journey/pan-horneado.webp",
+      "bytes": 171458,
+      "sha256Png": "8678e085577861288e8afebcd3b593b2bcf43d2a7480d5defaeea3ca70787839"
+    },
+    "size": [
+      1100,
+      826
+    ],
+    "anchor": {
+      "x": 0.5,
+      "y": 0.499,
+      "size": 0.928
+    },
+    "iou": 0.9938
+  },
+  "croissant-ingredientes": {
+    "file": "assets/oven-journey/croissant-ingredientes.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 169706,
+    "sha256Png": "5fd7963a430492ac870c7c3831b5621808ff76cc005d8c088eb7890fd86977ea"
+  },
+  "croissant": {
+    "crudo": {
+      "file": "assets/oven-journey/croissant-crudo.webp",
+      "bytes": 54968,
+      "sha256Png": "ddee35d326d6067f8b6a8ca5d2f3ed32f8dfc6d5c5953b55028c0f949fee2d38"
+    },
+    "horneado": {
+      "file": "assets/oven-journey/croissant-horneado.webp",
+      "bytes": 72070,
+      "sha256Png": "1741a7a3d7877885a6ec69fac8de3a1b76cd8e827ea5d64b776e7a68a8419055"
+    },
+    "size": [
+      1100,
+      536
+    ],
+    "anchor": {
+      "x": 0.5,
+      "y": 0.499,
+      "size": 0.937
+    },
+    "iou": 0.9999
+  },
+  "lasana-ingredientes": {
+    "file": "assets/oven-journey/lasana-ingredientes.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 186466,
+    "sha256Png": "a9e8354acb2fe6d31314074b1f35d7b6e17b24d1290128666f7d8e065359d1f2"
+  },
+  "lasana": {
+    "crudo": {
+      "file": "assets/oven-journey/lasana-crudo.webp",
+      "bytes": 73468,
+      "sha256Png": "5d001c2ec47bdfb8d8755db0d280f7f747b373b858f88394e006a201177dfba7"
+    },
+    "horneado": {
+      "file": "assets/oven-journey/lasana-horneado.webp",
+      "bytes": 99914,
+      "sha256Png": "971811e5cc099b3bc56f828f6d377656f27910a04236a79f0e6470f8e21a1384"
+    },
+    "size": [
+      1100,
+      637
+    ],
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.937
+    },
+    "iou": 0.9999
+  }
+}

@@ -10,6 +10,9 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 | #158 | Dish Stage y Product Rail muestran el nombre traducido (como la bolsa); Dish Stage por fin lee la carta del proyecto (orden de scripts en `experiences/_source/dish-stage.html`). | abierta, CI en curso |
 | #159 | Studio «Pedido»: grupo «Pizzas (Pizza Slice Orbit)» con variantes, extras y hornada por pizza; `RestaurantOrder.pizzas()`. | abierta, CI en curso |
 
+- **#157, #158 (con la prueba phase-1c endurecida: esperaba 800 ms fijos a la pestaña «Motion»), #159 y #160: fusionadas** con CI en verde y CLEAN (13–14/12).
+- **Horno (Class 52): fusionado** (PR #161, 14/12; ver `docs/CLASS-52-OVEN-JOURNEY.md`). El primer rojo de CI destapó un fallo real del Studio: al repintar el panel se cerraban las fichas abiertas; arreglado.
+- **Kebab (Class 53): hecho** en `feature/kebab-class53` (ver `docs/CLASS-53-DONER-JOURNEY.md`): PR abierto, se fusiona con CI en verde y CLEAN. **Decide el usuario:** cómo elegir la carne (pollo / ternera / mixto) además del pan: un segundo selector o una variante del plato por combinación.
 - **Aprobado por el usuario (13/12, noche): dos motores nuevos, PENDIENTES.** Horno (Class 52) y Kebab / asador vertical (Class 53), en scroll y aditivos, con la skill `nano-banana-parallax` (demolab de Google) para el paralaje. Detalle y orden en `ESTADO-MOTORES-Y-PENDIENTES.md`, sección 15. Primero el Horno.
 
 ## Actualización 13/12/2026 (tarde): pendientes técnicos

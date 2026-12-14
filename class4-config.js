@@ -1071,6 +1071,39 @@ window.RestaurantDefaults.modules.doner={
   ]
 };
 
+/* CLASS 52 — Del obrador al horno (`modules.ovenJourney`). Apagado por defecto. Imágenes de
+   DEMOSTRACIÓN (Nano Banana 3, planos RGBA según la skill nano-banana-parallax; ver
+   assets/oven-journey/PROVENANCE.json). Los productos no están en la carta de LÚMINA: su
+   `dishId` va vacío y «Añadir al pedido» lo explica. Al ponerlos en la carta, su id entra en el
+   Pedido (Class 32). */
+window.RestaurantDefaults.modules.ovenJourney={
+  enabled:false,
+  demoMedia:true,
+  eyebrow:'Del obrador al horno',
+  title:'Así sale del horno',
+  lead:'Baja despacio: de los ingredientes a la mesa, pasando por el fuego.',
+  scenes:{mesa:{src:'assets/oven-journey/mesa.webp'},boca:{src:'assets/oven-journey/boca.webp'},interior:{src:'assets/oven-journey/interior.webp'}},
+  start:'pizza',
+  products:[
+    {id:'pizza',dishId:'',name:'Pizza Margarita',family:'pizza',temp:'450 °C',time:'90 s',accent:'#e8553f',
+      ingredients:['masa de 48 horas','tomate San Marzano','fior di latte','albahaca','aceite de oliva'],
+      anchor:{x:.5,y:.502,size:.93},
+      media:{ingredientes:{src:'assets/oven-journey/pizza-ingredientes.webp'},crudo:{src:'assets/oven-journey/pizza-crudo.webp'},horneado:{src:'assets/oven-journey/pizza-horneado.webp'}}},
+    {id:'pan',dishId:'',name:'Hogaza de masa madre',family:'pan',temp:'240 °C',time:'45 min',accent:'#c98a3e',
+      ingredients:['harina de trigo','masa madre','agua','sal'],
+      anchor:{x:.5,y:.499,size:.928},
+      media:{ingredientes:{src:'assets/oven-journey/pan-ingredientes.webp'},crudo:{src:'assets/oven-journey/pan-crudo.webp'},horneado:{src:'assets/oven-journey/pan-horneado.webp'}}},
+    {id:'croissant',dishId:'',name:'Croissants de mantequilla',family:'reposteria',temp:'190 °C',time:'18 min',accent:'#e0a84a',
+      ingredients:['masa hojaldrada','mantequilla','azúcar','huevo'],
+      anchor:{x:.5,y:.499,size:.937},
+      media:{ingredientes:{src:'assets/oven-journey/croissant-ingredientes.webp'},crudo:{src:'assets/oven-journey/croissant-crudo.webp'},horneado:{src:'assets/oven-journey/croissant-horneado.webp'}}},
+    {id:'lasana',dishId:'',name:'Lasaña al horno',family:'plato',temp:'200 °C',time:'35 min',accent:'#d8743a',
+      ingredients:['pasta fresca','ragú de ternera','bechamel','Parmigiano'],
+      anchor:{x:.5,y:.5,size:.937},
+      media:{ingredientes:{src:'assets/oven-journey/lasana-ingredientes.webp'},crudo:{src:'assets/oven-journey/lasana-crudo.webp'},horneado:{src:'assets/oven-journey/lasana-horneado.webp'}}}
+  ]
+};
+
 /* CLASS 43 — Visita inmersiva por zonas. Apagada por defecto. Escenas DEMO (fotos con Nano
    Banana 2.1; paquetes de capas con Nano Banana 3, ver assets/immersive-visit/PROVENANCE.json):
    fachada con portal en la puerta → sala con portal en el arco → terraza, las tres en capas
