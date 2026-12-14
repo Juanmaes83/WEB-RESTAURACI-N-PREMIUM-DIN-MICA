@@ -1036,6 +1036,48 @@ window.RestaurantDefaults.modules.ovenToBox={
   ]
 };
 
+/* CLASS 53 — Del asador al rollo (`modules.doner`). Apagado por defecto. Imágenes de
+   DEMOSTRACIÓN (Nano Banana 3, planos RGBA según la skill nano-banana-parallax; ver
+   assets/kebab/PROVENANCE.json). El cono de carne es un cilindro CSS con la textura, colocado
+   sobre el espetón de la foto (`spit`). Los panes no están en la carta de LÚMINA: su `dishId`
+   va vacío y «Añadir al pedido» lo explica. Con el plato en la carta, cada pan × carne es UNA
+   variante del plato (p. ej. «Pita · Pollo»): la de `variants[carne]` del pan o la que lleve la
+   carne en su id o nombre; el `extra` de cada salsa, su extra (Class 32). */
+window.RestaurantDefaults.modules.doner={
+  enabled:false,
+  demoMedia:true,
+  eyebrow:'Del asador al rollo',
+  title:'Así se hace tu kebab',
+  lead:'Baja despacio: la carne gira, se corta al momento y se cierra delante de ti.',
+  scenes:{asador:{src:'assets/kebab/asador.webp'},encimera:{src:'assets/kebab/encimera.webp'}},
+  spit:{x:.5,top:.165,bottom:.765,topWidth:.15,bottomWidth:.088},
+  meat:{texture:{src:'assets/kebab/textura.webp'},slices:{src:'assets/kebab/laminas.webp'},knife:{src:'assets/kebab/cuchillo.webp'},color:'#7a4a2a'},
+  salad:[
+    {id:'lechuga',name:'Lechuga',media:{src:'assets/kebab/lechuga.webp'}},
+    {id:'tomate',name:'Tomate',media:{src:'assets/kebab/tomate.webp'}},
+    {id:'cebolla',name:'Cebolla',media:{src:'assets/kebab/cebolla.webp'}},
+    {id:'lombarda',name:'Lombarda',media:{src:'assets/kebab/lombarda.webp'}}
+  ],
+  sauces:[
+    {id:'yogur',name:'Salsa de yogur',color:'#f3eee2',extra:'',on:true},
+    {id:'picante',name:'Salsa picante',color:'#c63a1e',extra:'',on:true},
+    {id:'tahini',name:'Tahini',color:'#c9a265',extra:'',on:false}
+  ],
+  meats:[
+    {id:'pollo',name:'Pollo',tone:.55,on:true},
+    {id:'ternera',name:'Ternera',tone:-.25,on:true},
+    {id:'mixto',name:'Mixto',tone:.15,on:true}
+  ],
+  start:'pita',
+  startMeat:'pollo',
+  products:[
+    {id:'pita',dishId:'',variant:'',variants:{},name:'Kebab en pan de pita',shape:'pocket',registered:true,accent:'#e2a03f',
+      media:{abierto:{src:'assets/kebab/pita-abierta.webp'},cerrado:{src:'assets/kebab/pita-cerrada.webp'}}},
+    {id:'durum',dishId:'',variant:'',variants:{},name:'Dürüm enrollado',shape:'flat',registered:false,accent:'#d98b3a',
+      media:{abierto:{src:'assets/kebab/durum-abierto.webp'},cerrado:{src:'assets/kebab/durum-cerrado.webp'}}}
+  ]
+};
+
 /* CLASS 52 — Del obrador al horno (`modules.ovenJourney`). Apagado por defecto. Imágenes de
    DEMOSTRACIÓN (Nano Banana 3, planos RGBA según la skill nano-banana-parallax; ver
    assets/oven-journey/PROVENANCE.json). Los productos no están en la carta de LÚMINA: su
