@@ -138,7 +138,13 @@ const alignDiff=(page,a,b)=>page.evaluate(async([a,b])=>{const load=s=>new Promi
     const v=s/n;if(v<best.mean)best={mean:+v.toFixed(2),dx:dx*2,dy:dy*2}}
   return best},[a,b]);
 const shot=async(page,clip)=>(await page.screenshot({clip})).toString('base64');
-const layerShift=t=>{const m=/translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(t||'');return m?{x:+m[1],y:+m[2]}:{x:NaN,y:NaN}};
+// Chromium serializa desplazamientos cercanos a cero en notación científica.
+const layerShift=t=>{
+  const m=/translate3d\(\s*([^,\s]+)px,\s*([^,\s]+)px,/.exec(t||'');
+  return m?{x:Number(m[1]),y:Number(m[2])}:{x:NaN,y:NaN};
+};
+const tiny=layerShift('translate3d(-9.31856e-05px, 1.2e-6px, 0px) scale(1.10889)');
+if(tiny.x!==-9.31856e-05||tiny.y!==1.2e-6)throw new Error('No se leyó el desplazamiento subpíxel');
 async function frame(page){await page.evaluate(()=>{const v=document.querySelector('#immersive-visit .ivs-viewer');scrollTo({top:scrollY+v.getBoundingClientRect().top-90,behavior:'instant'})});await sleep(150)}
 
 /* ------------------------------------------------------------------ 2 · OFF */
