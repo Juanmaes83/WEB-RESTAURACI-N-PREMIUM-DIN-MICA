@@ -63,6 +63,19 @@ async function boot(page){
     null,{timeout:25000});
   await page.waitForTimeout(900);
 }
+/* Abrir el Studio en «Motion» esperando al DOM, no a un tiempo fijo: en un runner lento la pestaña
+   «Motion» aún no existe a los 800 ms y el clic se perdía (CI de #158: timeout esperando la Motion Library). */
+async function openMotionLibrary(page){
+  await page.waitForFunction(()=>{
+    const root=document.documentElement;
+    if(root.dataset.motionLibrary==='ready')return true;
+    const st=document.getElementById('studio');
+    if(st?.getAttribute('aria-hidden')!=='false'){document.querySelector('.studio-open')?.click();return false}
+    const tab=document.querySelector('#studio [data-panel="motion"]');
+    if(tab&&!tab.classList.contains('active'))tab.click();
+    return false;
+  },null,{timeout:30000,polling:500});
+}
 async function studio(page,panel){
   await page.evaluate(async p=>{
     if(document.getElementById('studio')?.getAttribute('aria-hidden')!=='false')
@@ -455,11 +468,7 @@ async function openExp(page,id){
   await page.evaluate(()=>window.RestaurantProgressiveRuntime?.script?.('class22-experience-shell.js','experienceShellRuntime'));
   await page.waitForFunction(()=>document.documentElement.dataset.experienceShellReady==='ready',
     null,{timeout:30000});
-  await page.evaluate(()=>{document.querySelector('.studio-open')?.click()});
-  await page.waitForTimeout(800);
-  await page.evaluate(()=>document.querySelector('#studio [data-panel="motion"]')?.click());
-  await page.waitForFunction(()=>document.documentElement.dataset.motionLibrary==='ready',
-    null,{timeout:20000});
+  await openMotionLibrary(page);
   await page.evaluate(()=>
     document.querySelector('[data-experience-open="circular-dish-rotator"]')?.click());
   await page.waitForFunction(()=>
@@ -535,11 +544,7 @@ async function openExp(page,id){
     await page.evaluate(()=>window.RestaurantProgressiveRuntime?.script?.('class22-experience-shell.js','experienceShellRuntime'));
     await page.waitForFunction(()=>document.documentElement.dataset.experienceShellReady==='ready',
       null,{timeout:30000});
-    await page.evaluate(()=>{document.querySelector('.studio-open')?.click()});
-    await page.waitForTimeout(800);
-    await page.evaluate(()=>document.querySelector('#studio [data-panel="motion"]')?.click());
-    await page.waitForFunction(()=>document.documentElement.dataset.motionLibrary==='ready',
-      null,{timeout:20000});
+    await openMotionLibrary(page);
     await page.evaluate(()=>
       document.querySelector('[data-experience-open="circular-dish-rotator"]')?.click());
     await page.waitForFunction(()=>
