@@ -66,3 +66,23 @@ main:presets-demo-e2e:red 0
 - Kebab tras 71aebbb, local 41/41.
 
 - Kebab tras 71aebbb, red 41/41.
+
+## Corte de la reanudación
+
+Esta máquina registró 5 comandos con red sobre Kebab histórico `58e9786`: 5 PASS y 0 FAIL. El corte remoto incorporado tenía 36 pendientes y la matriz actual conserva 36. Se preservaron los resultados ya publicados.
+
+Chromium Headless Shell 156 con Playwright 1.55 superó la comprobación de escritura en un campo y la descarga HTTPS de GSAP. Las ejecuciones se registran en serie.
+
+| Revisión | Modo | Comando | Resultado |
+|---|---|---|---|
+| `58e9786` | red | `node tests/class48-uncover-e2e.mjs` | PASS |
+| `58e9786` | red | `node tests/class49-hero-fill-e2e.mjs` | PASS |
+| `58e9786` | red | `node tests/hero-cls-e2e.mjs` | PASS |
+| `58e9786` | red | `node tests/class5-complete-e2e.mjs` | PASS |
+| `58e9786` | red | `node tests/class50-studio-gallery-e2e.mjs` | PASS |
+| `ff346bc` | común | `for f in *.js; do node --check "$f"; done; node scripts/class4-static-check.mjs` | PASS |
+| `ff346bc` | red | `node tests/pr-smoke.mjs` | PASS |
+| `ff346bc` | local | `node tests/pr-smoke.mjs` | PASS |
+| `ff346bc` | red | `node tests/class53-doner-journey-e2e.mjs` | PASS |
+| `ff346bc` | local | `node tests/class53-doner-journey-e2e.mjs` | PASS |
+| `ff346bc` | red | `node tests/class32-order-e2e.mjs` | PASS |
