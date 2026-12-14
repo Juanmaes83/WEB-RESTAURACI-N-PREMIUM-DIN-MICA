@@ -10,6 +10,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
+**14/12/2026.** La base de validación es main 3a4e4ce con Horno. Kebab sigue separado en #162. Consultar la [matriz](MATRIZ-CI-LOCAL-2026-12-14.md) y el [diagnóstico](AVISOS-ROJOS-CI-2026-12-14.md) antes de interpretar los cortes históricos.
+
 - **13/12/2026:** fusionados #134 (Carta sincronizada con la foto de cada plato), #135 (Bodega con botellas reales) y #136 (Galería de presets, Biblioteca y surtidos de Arma tu plato). Abiertos #137 (fichas que no abrían en CI: dos causas, arregladas), #138 (Reservas rediseñadas con Open-Meteo) y #139 (Órbita de carta en `main`). **La CI está parada por el presupuesto de GitHub Actions agotado.** Detalle y orden de fusión en `docs/CONTINUAR-2026-12-12.md`.
 - **(Corregido 11/12, noche)** PR de esta línea: #64 a #87 abiertas en borrador (#79 lista, sin fallos), #88 y #89 cerradas por GitHub al quedar sus commits en `review/motores-27-30` (13.1). Ninguna fusionada en `main`, nada en Producción.
   - Motores: Class 27 a 43.
@@ -31,7 +33,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 - **23 de 26 ramas con PR abierta** (#58–#83) están incorporadas por historial Git en `review/motores-27-30`. A los motores ya revisados se sumaron Design DNA (#58), el selector de dispositivo y el acceso a Carta (#59), el piloto LÚMINA → MAREA (#61), este documento (#70), la corrección de CI de Muro y Ubuntu 24.04 (#78 y #79) y la punta de Medidor (#80). Los nueve archivos que faltaban en el historial de Medidor ya coincidían byte a byte.
 - **Validación del código integrado** en `25cca47`, desplegado en la Preview conjunta. En Chrome se comprobaron Carta, escritorio 1440 × 900, horizontal 844 × 390, móvil 390 × 844, sincronización entre Proyecto y visor, Módulos y cambio entre Depth Carousel, Half Orbit y Elegant Orbit. En el piloto de MAREA se comprobaron sus tres imágenes en móvil, avance de plato, ficha y vuelta a Órbita.
-- **Pendientes para cerrar.** La comprobación de navegador cubre los recorridos anteriores. La incidencia intermitente de la CI de Studio Real Preview sigue abierta. Platform Layer (#60 y #62) y Órbita de carta (#63) requieren un entorno de pruebas de Restauración para validar acceso y guardado. Los despliegues de #62 y #63 figuran como `BLOCKED` en Vercel. Reservas conserva el estado de piloto simulado y Visita inmersiva, el de preparación de medios.
+- **Pendientes para cerrar.** La comprobación de navegador cubre los recorridos anteriores. La incidencia intermitente de CI de Studio Real Preview se dio por cerrada el 13/12 tras 103 ejecuciones en verde y 12 locales (véase CONTINUAR-2026-12-12.md). La validación del cierre del 14/12 se registra por separado en AVISOS-ROJOS-CI-2026-12-14.md. Platform Layer (#60 y #62) y Órbita de carta (#63) requieren un entorno de pruebas de Restauración para validar acceso y guardado. Los despliegues de #62 y #63 figuran como `BLOCKED` en Vercel. Reservas conserva el estado de piloto simulado y Visita inmersiva, el de preparación de medios.
 - **Destino de la integración** `review/motores-27-30`. Las PR conservan su estado original. `main` y Producción seguían en `388e48a` al cerrar la auditoría.
 
 ### 1.1 Hecho
@@ -1042,6 +1044,9 @@ El usuario aprobó la propuesta («LO APRUEBO») con dos condiciones: seguir la 
 - **Paralaje (demolab):** cada etapa con planos separados (fondo de obrador u horno, producto, primer plano) en RGBA; los planos se mueven a distinta velocidad con el scroll. Con movimiento reducido: sin paralaje ni fundidos, todas las etapas visibles.
 
 ### 15.2 Kebab · «Del asador al rollo» (Class 53, `modules.doner`) · **HECHO (14/12/2026, piloto con imágenes DEMO)**, rama `feature/kebab-class53`. Detalle y diferencias con este plan: `docs/CLASS-53-DONER-JOURNEY.md`. Prueba 41/41 con red y con recursos locales; 13 imágenes Nano Banana 3 (9,75 créditos). **Carne (14/12):** segundo selector (pollo / ternera / mixto) y cada pan × carne es UNA variante del plato en el Pedido («Pita · Pollo»), como decidió el usuario; una combinación que no está en la carta no se puede añadir.
+
+**PR #162, 58e9786.** 41/41 con recursos locales y 40/41 con red. Con el icono de #167 añadido a esa revisión, 41/41 con red. El piloto comprobado tiene dos panes y tres carnes. El alcance solicitado se conserva debajo para compararlo con la implementación.
+
 
 - **Etapas:** 1 el asador vertical con el rollo girando delante de las resistencias (giro de 360° continuo sin vídeo: una tira de textura de la carne se desplaza dentro de un cilindro con sombreado; el ritmo sigue al scroll) · 2 el corte (cuchillo y láminas que caen) · 3 el pan (pita abierta o durum extendido) · 4 la ensalada por capas (como Anatomía, Class 26) · 5 las salsas, trazadas con el scroll · 6 el cierre (pita cerrada o durum enrollado y cortado) · 7 final con «Añadir al pedido».
 - **Negocio:** pan (pita / durum / plato), carne (pollo / ternera / mixto) y salsas (blanca, picante, ajo) son variantes y extras del Pedido (Class 32): el recorrido termina en un pedido ya configurado.

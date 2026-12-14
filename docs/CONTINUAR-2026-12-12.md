@@ -1,4 +1,10 @@
-# Continuar el trabajo (estado al 13/12/2026, tarde)
+# Continuar el trabajo (estado al 14/12/2026)
+
+## Corte de la validación local · 14/12/2026
+
+Consultar la [matriz](MATRIZ-CI-LOCAL-2026-12-14.md) y el [diagnóstico](AVISOS-ROJOS-CI-2026-12-14.md). Hay correcciones separadas en #165 (Circular), #166 (Rail) y #167 (icono). La matriz identifica la revisión probada. Los resultados de una corrección se anotan por separado. Mantener los borradores sin fusionar y no despachar Actions.
+
+En el entorno que conserva /workspace/ci, revisar primero el proceso python3 run.py, progress, results.jsonl y logs/. El ejecutor reanuda con el registro y base.md desde ese directorio tras cargar source ./env. No iniciar una segunda copia. Si se pierde el entorno, recuperar la última matriz publicada en #164. El corte f9628a5 es anterior a esta reanudación.
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
