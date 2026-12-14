@@ -1,15 +1,6 @@
 name: Social / Reputation Module
 
 on:
-  push:
-    branches: [feat/social-reputation-module-lab]
-    paths:
-      - 'class17-social-reputation.js'
-      - 'styles-v17.css'
-      - 'labs/module-social-reputation/**'
-      - 'docs/MODULE-SOCIAL-REPUTATION.md'
-      - 'tests/class17-social-reputation-contract.mjs'
-      - '.github/workflows/social-reputation-module.yml'
   pull_request:
     paths:
       - 'class17-social-reputation.js'
@@ -19,6 +10,11 @@ on:
       - 'tests/class17-social-reputation-contract.mjs'
       - '.github/workflows/social-reputation-module.yml'
   workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   contract:

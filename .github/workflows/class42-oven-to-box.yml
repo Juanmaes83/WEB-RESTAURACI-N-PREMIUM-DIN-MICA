@@ -5,16 +5,17 @@ on:
     paths:
       - 'class42-oven-to-box-*.js'
       - 'styles-v42.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'presets/OBRADOR-PRUEBA.json'
       - 'assets/oven-to-box/**'
       - 'tests/class42-*.mjs'
       - 'tests/record-oven-to-box-video.mjs'
       - '.github/workflows/class42-oven-to-box.yml'
-  push:
-    branches:
-      - feature/obrador
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class42:
@@ -29,6 +30,11 @@ jobs:
         run: |
           for f in class42-oven-to-box-model.js class42-oven-to-box-engine.js class42-oven-to-box-studio.js class4-runtime-guard.js class4-config.js tests/class42-oven-to-box-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/OBRADOR-PRUEBA.json','utf8'));JSON.parse(require('fs').readFileSync('assets/oven-to-box/PROVENANCE.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

@@ -2,6 +2,12 @@
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
+## Actualización 14/12/2026: CI recortada (repo privado) y Kebab en su PR
+
+- **CI con menos minutos** (aprobado por el usuario: «APOSTAMOS POR LA OPCIÓN 2, Seguir privado»): en cada PR sólo el workflow del motor tocado, el humo (`tests/pr-smoke.mjs`) y class4-smoke; un push nuevo cancela el anterior; Chromium en caché; **batería completa a mano** antes de fusionar (Actions → «Batería completa (a mano)»). Detalle en `docs/CI-RECORTE.md`. Rama `ci/recorte-minutos`.
+- **Kebab (Class 53): PR #162**, sin CI por el presupuesto de Actions agotado (14/12). Pendiente: el selector de carne híbrido (pan × carne → una variante de Class 32, p. ej. «Pita · Pollo»), decidido por el usuario.
+- **Horno (Class 52): fusionado** en #161.
+
 ## Actualización 13/12/2026 (noche, 2): tres arreglos y dos motores nuevos aprobados
 
 | PR | Qué | Estado |

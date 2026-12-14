@@ -5,14 +5,15 @@ on:
     paths:
       - 'class32-order-*.js'
       - 'styles-v32.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'presets/MAREA-ORDER.json'
       - 'tests/class32-*.mjs'
       - '.github/workflows/class32-order.yml'
-  push:
-    branches:
-      - feature/pedido
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class32:
@@ -26,6 +27,11 @@ jobs:
         run: |
           for f in class32-order-model.js class32-order-engine.js class32-order-studio.js class4-runtime-guard.js class4-config.js tests/class32-order-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-ORDER.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Install Playwright Chromium
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

@@ -1,7 +1,12 @@
 name: SEO GEO Release D Multi-vertical
 on:
-  pull_request:
   workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   release-d:
     runs-on: ubuntu-24.04
@@ -19,6 +24,11 @@ jobs:
           node --check rubik-seo-geo-release-d-studio.js
           node --check rubik-seo-geo-studio.js
           node --check rubik-seo-geo-release-c-studio.js
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright@1.55.0

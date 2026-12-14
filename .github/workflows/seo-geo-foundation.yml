@@ -1,7 +1,12 @@
 name: SEO GEO Foundation
 on:
-  pull_request:
   workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   seo-foundation:
     runs-on: ubuntu-24.04
@@ -17,6 +22,11 @@ jobs:
           node --check rubik-seo-geo-publisher.js
           node --check rubik-seo-geo-media.js
           node --check rubik-seo-geo-release-b.js
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium-webkit
       - run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium webkit

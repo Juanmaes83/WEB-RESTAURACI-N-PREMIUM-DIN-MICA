@@ -6,15 +6,15 @@ on:
       - 'class46-split-compare.js'
       - 'class46-split-compare-studio.js'
       - 'styles-v46.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'class5-studio-motion.js'
-      - 'app-v4.js'
       - 'tests/class46-*.mjs'
       - '.github/workflows/class46-split-compare.yml'
-  push:
-    branches:
-      - feature/pantalla-partida
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class46:
@@ -28,6 +28,11 @@ jobs:
       - name: Comprobación de sintaxis
         run: |
           for f in class46-split-compare.js class46-split-compare-studio.js class4-runtime-guard.js class4-config.js tests/class46-split-compare-e2e.mjs; do node --check "$f"; done
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium-webkit
       - name: Instalar Playwright (Chromium y WebKit) y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

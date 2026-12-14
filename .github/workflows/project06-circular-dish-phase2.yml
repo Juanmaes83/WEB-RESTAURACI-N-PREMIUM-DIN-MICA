@@ -2,18 +2,18 @@ name: Project 06 — Circular Dish Rotator Phase 2
 
 on:
   pull_request:
-    branches: [main]
-    paths:
-      - 'labs/project06-circular-dish-rotator/**'
-      - 'tests/project06-circular-dish-rotator-contract.mjs'
-      - '.github/workflows/project06-circular-dish-phase2.yml'
-  push:
-    branches: ['feat/circular-dish-rotator-lab']
+    branches:
+      - 'main'
     paths:
       - 'labs/project06-circular-dish-rotator/**'
       - 'tests/project06-circular-dish-rotator-contract.mjs'
       - '.github/workflows/project06-circular-dish-phase2.yml'
   workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
