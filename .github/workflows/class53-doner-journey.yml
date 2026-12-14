@@ -5,13 +5,17 @@ on:
     paths:
       - 'class53-doner-journey-*.js'
       - 'styles-v53.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'class51-studio-nav-groups.js'
       - 'assets/kebab/**'
       - 'scripts/kebab/**'
       - 'tests/class53-*.mjs'
       - '.github/workflows/class53-doner-journey.yml'
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class53:
@@ -26,6 +30,11 @@ jobs:
         run: |
           for f in class53-doner-journey-model.js class53-doner-journey-engine.js class53-doner-journey-studio.js class4-runtime-guard.js class4-config.js class51-studio-nav-groups.js tests/class53-doner-journey-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('assets/kebab/PROVENANCE.json','utf8'));JSON.parse(require('fs').readFileSync('assets/kebab/registro.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
