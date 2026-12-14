@@ -30,7 +30,6 @@ const MODE=globalThis.__RESTAURANT_LOCAL_RESOURCES?'recursos locales':'red';
 let COMMIT='';try{COMMIT=execSync('git rev-parse --short HEAD',{cwd:ROOT}).toString().trim()}catch{}
 const checks=[];
 const check=(n,ok,d='')=>{const row={name:n,ok:!!ok,detail:d||''};checks.push(row);console.log(`${row.ok?'PASS':'FAIL'} ${n}${d?` — ${d}`:''}`)};
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const browser=await chromium.launch();
 
 async function run(label,opts){
@@ -87,11 +86,14 @@ async function run(label,opts){
   /* 4 · elegir en la hoja */
   await page.locator('#studio .snav-go[data-snav-go="anatomy"]').scrollIntoViewIfNeeded();
   await page.locator('#studio .snav-go[data-snav-go="anatomy"]').click();
-  await page.waitForFunction(()=>!window.RestaurantStudioNavGroups.state().open,null,{timeout:5000}).catch(()=>{});
-  /* la barra se desplaza con suavidad hasta la pestaña: esperar a que llegue, no un tiempo fijo */
-  await page.waitForFunction(()=>{const b=document.querySelector('#studio .studio-nav [data-panel="anatomy"]'),n=document.querySelector('#studio .studio-nav').getBoundingClientRect(),r=b.getBoundingClientRect();
-    return r.left>=n.left-1&&r.right<=n.right+1},null,{timeout:5000,polling:100}).catch(()=>{});
-  await sleep(200);
+  // La barra se desplaza con scroll suave. Esperar al destino, también con movimiento reducido.
+  await page.waitForFunction(()=>{
+    const nav=document.querySelector('#studio .studio-nav');
+    const tab=nav?.querySelector('[data-panel="anatomy"].active');
+    if(!tab||window.RestaurantStudioNavGroups.state().open)return false;
+    const n=nav.getBoundingClientRect(),r=tab.getBoundingClientRect();
+    return r.width>0&&r.left>=n.left-1&&r.right<=n.right+1;
+  },null,{timeout:5000});
   const picked=await page.evaluate(()=>{const b=document.querySelector('#studio .studio-nav [data-panel="anatomy"]'),n=document.querySelector('#studio .studio-nav').getBoundingClientRect(),r=b.getBoundingClientRect();
     return {active:b.classList.contains('active'),inView:r.left>=n.left-1&&r.right<=n.right+1,shown:[...document.querySelectorAll('#studio .studio-panel')].filter(p=>!p.hidden).map(p=>p.dataset.panel).join(),
       open:window.RestaurantStudioNavGroups.state().open,focus:document.activeElement?.dataset?.panel||''}});
@@ -109,7 +111,8 @@ async function run(label,opts){
   check(`${label} · sin coincidencias lo dice`,/ninguna/i.test(none),none);
   await page.locator('#studio .snav-search').fill('reservas');
   await page.locator('#studio .snav-search').press('Enter');
-  await sleep(500);
+  await page.waitForFunction(()=>!window.RestaurantStudioNavGroups.state().open&&
+    document.querySelector('#studio .studio-nav button.active')?.dataset.panel==='reservations',null,{timeout:5000});
   const viaEnter=await page.evaluate(()=>({active:document.querySelector('#studio .studio-nav button.active')?.dataset.panel,open:window.RestaurantStudioNavGroups.state().open}));
   check(`${label} · Intro en el buscador va a la primera coincidencia`,viaEnter.active==='reservations'&&!viaEnter.open,JSON.stringify(viaEnter));
   await page.locator('#studio .snav-all').click();
