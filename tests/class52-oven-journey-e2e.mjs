@@ -142,7 +142,12 @@ try{
     scenes:document.querySelectorAll('#studio [data-ovjs-scenes] .ovjs-media').length,ready:document.querySelector('#studio [data-ovjs-ready]')?.textContent||''}));
   check('Studio · panel «Horno» con 4 productos, 5 etapas y 3 escenas',studio.cards===4&&studio.stages===5&&studio.scenes===3&&/Publicado con 4/.test(studio.ready),JSON.stringify(studio));
   const temp=page.locator('#studio [data-ovjs-product-field="1:temp"]');
-  await page.evaluate(()=>{const d=document.querySelector('#studio details[data-ovjs-product="pan"]');if(d)d.open=true});
+  /* abrir la ficha como lo haría una persona y esperar a que el campo se vea */
+  await page.locator('#studio details[data-ovjs-product="pan"] > summary').click();
+  await temp.waitFor({state:'visible',timeout:10000});
+  await page.waitForTimeout(300);
+  const kept=await temp.isVisible();
+  check('Studio · una ficha abierta sigue abierta cuando el panel se vuelve a pintar',kept&&await page.evaluate(()=>{window.RestaurantOvenJourneyStudio.render();return document.querySelector('#studio details[data-ovjs-product="pan"]').open}));
   await temp.fill('250 °C');await temp.dispatchEvent('change');
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('modules.ovenJourney.products')[1].temp==='250 °C',null,{timeout:5000}).catch(()=>{});
   await page.evaluate(()=>window.RestaurantOvenJourney.select('pan'));

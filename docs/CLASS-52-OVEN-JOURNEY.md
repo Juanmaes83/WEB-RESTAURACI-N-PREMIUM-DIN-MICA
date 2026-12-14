@@ -70,4 +70,4 @@ Las 15 imágenes son de **demostración** y se generaron con Nano Banana 3 por 1
 
 ## Prueba
 
-`tests/class52-oven-journey-e2e.mjs` tiene 27 comprobaciones y pasó 27/27 con red y 27/27 con recursos locales. Workflow: `.github/workflows/class52-oven-journey.yml`, con regresión de Obrador (Class 42), Pedido (Class 32) y grupos del Studio (Class 51).
+`tests/class52-oven-journey-e2e.mjs` tiene 28 comprobaciones y pasó 28/28 con red y 28/28 con recursos locales. La 28.ª se añadió tras un rojo en CI: al repintarse el panel del Studio (cada cambio de configuración lo repinta) las fichas de producto abiertas se cerraban y el campo que se estaba editando desaparecía; ahora el panel recuerda qué fichas estaban abiertas. Workflow: `.github/workflows/class52-oven-journey.yml`, con regresión de Obrador (Class 42), Pedido (Class 32) y grupos del Studio (Class 51).

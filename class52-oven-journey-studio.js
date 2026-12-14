@@ -101,12 +101,16 @@
     return [['','— sin plato de la carta —'],...dishes.map(d=>[d.id,`${d.name||d.id}${d.price?` · ${d.price}`:' · sin precio'}`]),
       ...pizzas.map(p=>[p.id,`Pizza · ${p.name||p.id}${p.price!==null&&p.price!==undefined&&p.price!==''?` · ${p.price}`:' · sin precio'}`])];
   }
+  /* las fichas abiertas siguen abiertas al volver a pintar (cada cambio de config repinta) */
+  let opened=null;
   function renderProducts(){
     const box=panel.querySelector('[data-ovjs-products]');if(!box)return;
     const s=norm(),rawList=productsRaw(),opts=dishOptions();
+    const cards=[...box.querySelectorAll('details[data-ovjs-product]')];
+    if(cards.length)opened=new Set(cards.filter(d=>d.open).map(d=>d.dataset.ovjsProduct));
     box.replaceChildren(...s.products.map((p,i)=>{
       const r=rawList[i]||{};
-      const card=el('details','ovjs-card');card.dataset.ovjsProduct=p.id;card.open=i===0;
+      const card=el('details','ovjs-card');card.dataset.ovjsProduct=p.id;card.open=opened?opened.has(p.id):i===0;
       const sum=el('summary');const dot=el('span','ovjs-dot');dot.style.background=p.accent;
       const ok=!!(p.media.crudo&&p.media.horneado);
       sum.append(dot,el('strong','',p.name),el('span','ovjs-badge',p.dishId?`carta: ${p.dishId}`:'sin plato de la carta'),el('span','ovjs-badge',ok?'crudo y horneado':'faltan fotos'));
