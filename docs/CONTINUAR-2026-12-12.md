@@ -2,16 +2,14 @@
 
 ## Corte de la validación local · 14/12/2026
 
-Consultar la [matriz](MATRIZ-CI-LOCAL-2026-12-14.md) y el [diagnóstico](AVISOS-ROJOS-CI-2026-12-14.md). Hay correcciones separadas en #165 (Circular), #166 (Rail) y #167 (icono). La matriz identifica la revisión probada. Los resultados de una corrección se anotan por separado. Mantener los borradores sin fusionar y no despachar Actions.
-
-En el entorno que conserva /workspace/ci, revisar primero el proceso python3 run.py, progress, results.jsonl y logs/. El ejecutor reanuda con el registro y base.md desde ese directorio tras cargar source ./env. No iniciar una segunda copia. Si se pierde el entorno, recuperar la última matriz publicada en #164. El corte f9628a5 es anterior a esta reanudación.
+**Matriz completa.** Consultar el [registro final](REANUDAR-CIERRE-CI.md), la [matriz por rama](MATRIZ-CI-LOCAL-2026-12-14.md) y los [diagnósticos](AVISOS-ROJOS-CI-2026-12-14.md). No reiniciar la batería histórica. Los controles de #165 y #166 ya están en main. El PR de integración es #162, con las correcciones y documentación de #164 y #167–#170. El estado remoto de #162 y el despliegue de su SHA son la referencia para el cierre. Los apartados siguientes son notas históricas.
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
 ## Actualización 14/12/2026: CI recortada (repo privado) y Kebab en su PR
 
 - **CI con menos minutos** (aprobado por el usuario: «APOSTAMOS POR LA OPCIÓN 2, Seguir privado»): en cada PR sólo el workflow del motor tocado, el humo (`tests/pr-smoke.mjs`) y class4-smoke; un push nuevo cancela el anterior; Chromium en caché; **batería completa a mano** antes de fusionar (Actions → «Batería completa (a mano)»). Detalle en `docs/CI-RECORTE.md`. Rama `ci/recorte-minutos`.
-- **Kebab (Class 53): PR #162**, sin CI por el presupuesto de Actions agotado (14/12). Pendiente: el selector de carne híbrido (pan × carne → una variante de Class 32, p. ej. «Pita · Pollo»), decidido por el usuario.
+- **Kebab (Class 53): PR #162**, sin CI por el presupuesto de Actions agotado (14/12). El selector de carne híbrido está implementado en #162 (pan × carne → una variante de Class 32, p. ej. «Pita · Pollo»). Sigue pendiente la fusión tras validar la integración.
 - **Horno (Class 52): fusionado** en #161.
 
 ## Actualización 13/12/2026 (noche, 2): tres arreglos y dos motores nuevos aprobados

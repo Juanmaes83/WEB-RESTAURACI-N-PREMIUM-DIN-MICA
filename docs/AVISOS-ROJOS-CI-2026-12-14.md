@@ -1,10 +1,12 @@
 # Avisos rojos de la CI · 14/12/2026 (para corregir en la otra cuenta)
 
-## Reanudación del 14/12/2026
+## Cierre local del 14/12/2026
+
+[Registro final](REANUDAR-CIERRE-CI.md). Las dos revisiones históricas suman 478 PASS y 17 FAIL. Los casos corregidos o repetidos tienen evidencia separada. 29/29 verificaciones dirigidas sobre ff346bc.
 
 [Resultados por workflow](MATRIZ-CI-LOCAL-2026-12-14.md) para main 3a4e4ce y Kebab 58e9786. El check 151634150425 confirma el bloqueo de presupuesto antes de arrancar. Los 157 avisos siguen pendientes de CI. Los resultados locales no cambian ese estado.
 
-| Hallazgo | Evidencia y corrección en borrador |
+| Hallazgo | Evidencia y corrección |
 |---|---|
 | Project 06 | Dos rutas obsoletas tras mover el motor a la raíz. El control de colisiones también exigía cambios en el LAB en ramas ajenas. #165 valida sintaxis, contrato y rechazo de un cambio mixto. |
 | Project 11 | La comprobación de aislamiento rechazaba los archivos de Kebab aunque Rail no cambiase. #166 conserva la detección de colisiones en cambios de Rail. |
@@ -14,6 +16,11 @@
 | Lata de MAREA | En main con red, 52/53. La comparación de sardinas no posicionaba el scroll antes de leer el píxel. #169 fija la posición de reposo y espera a la lata. 53/53 por modo, sardinas con residuo 0,152 en ambos. |
 | Visita inmersiva | En main con red, 124/125. La lectura de -9.31856e-05px daba NaN. #170 admite exponentes y añade un caso de regresión. 125/125 en ambos modos con la tolerancia original. |
 | Giro fuera de pantalla | Integración de Kebab con red, 40/41 al comprobar a los 700 ms. En #162 se sitúa la ventana en el inicio y se espera a la salida física de la sección y la parada del bucle. 41/41 local y con red. |
+| Rendimiento de Superficie | #169, 961c565 integrado en #162. De 17,4 a 9,2 ms de mediana en escritorio con red. 53/53 por modo. 35.481.600 píxeles comparados sin diferencias. |
+| Presets DEMO | Timeout de navegación durante una desconexión. Pasó en serie en main con red sin cambios de código. |
+| Class 24 | Kebab local original, 13/15. En los seis frames en movimiento no se observó el cruce de imágenes. Repetición sobre integración 15/15 por modo, con tres transiciones para NEXT en local. Riesgo intermitente con pocos fotogramas, sin rebajar umbrales. |
+| Catálogo | En Kebab local el filtro seguía activo tras 700 ms. Decae por fotograma. La prueba espera hasta 20 fotogramas y exige que desaparezca a mitad del cruce. 74/74 en ambos modos en la integración. |
+| Reservas | En Kebab local la solicitud no quedó pendiente. El formulario programa el foco al abrir. La prueba ahora espera al campo de nombre activo antes de escribir. 113/113 en ambos modos. No se modificó el proveedor. |
 | Controles de los módulos 16, 17 y 18 | Sus condiciones de GitHub restringen cada control de aislamiento a una rama específica. No aplican a main ni a Kebab. Se mantienen los contratos. |
 
 El navegador oficial debe verificarse escribiendo en un campo y leyendo su valor antes de atribuir un fallo al producto. Las pruebas de esta reanudación usan Playwright 1.55 y WebKit 26 cuando corresponde. Chromium de Debian 156 se usó en Kebab y Pedido, y a partir del humo de Kebab se usó Chromium Headless Shell 156 de Debian (misma versión, sin petición automática del icono). El humo de Kebab dio 5/5 en cada modo. La red de Cloud requiere proxy con exclusión de localhost. Tras observar ERR_HTTP2_PROTOCOL_ERROR se prueba HTTP/1.1 en Chromium. No se suprimen errores de consola.
@@ -74,7 +81,7 @@ Verificado en local (Playwright, en los dos modos salvo donde se indica), 14/12:
 Desde entonces sólo han cambiado: el Kebab (archivos nuevos `class53-*`, `styles-v53.css`,
 `assets/kebab/`), `class4-config.js` y `class4-runtime-guard.js` (añadidos), y los workflows.
 
-## Qué hacer en la otra cuenta (en orden)
+## Plan anterior a la validación (histórico)
 
 1. Con presupuesto disponible: **Actions → «Batería completa (a mano)» → rama `feature/kebab-class53`**.
    Lanza todos los workflows; cuesta ~150–190 min una vez.
