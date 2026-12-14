@@ -1,5 +1,14 @@
 # Avisos rojos de la CI · 14/12/2026 (para corregir en la otra cuenta)
 
+## Corte de la validación en Codex Cloud · 14/12/2026
+
+[Consultar los resultados por workflow y modo](MATRIZ-CI-LOCAL-2026-12-14.md). El corte corresponde a `main` en `3a4e4ce`; la batería de `feature/kebab-class53` en `58e9786` queda pendiente de completar después de `main`. Los 157 avisos conservan el estado **pendiente de CI**. La anotación de presupuesto volvió a confirmarse mediante la API de GitHub.
+
+En `main`, la comprobación estática y el humo pasaron (5/5 con red y 5/5 con recursos locales). La compilación de estilos de Class 20 pasó al instalar `postcss`, dependencia declarada por su workflow. Los resultados iniciales usaron Chromium del sistema. Tras aplicar el cambio de red en Codex Cloud, se instalaron Chromium 140 y WebKit 26 de Playwright 1.55.0. WebKit arrancó con bibliotecas Debian en el espacio de trabajo. Chromium pudo descargar GSAP con un proxy explícito y la CA temporal sin cambiar el almacén persistente. Las pruebas completas con red aún registran fallos y está pendiente confirmar su causa.
+
+La matriz refleja únicamente comandos registrados hasta este corte. Se ejecutan las pruebas en serie. Quedan pendientes el diagnóstico y los PR de corrección, la batería de ambas ramas y la aprobación individual de cualquier fusión sin CI. El procedimiento sigue en [PROMPT-CODEX-CIERRE-CI.md](PROMPT-CODEX-CIERRE-CI.md).
+
+
 Petición del usuario (14/12): anotar **todos** los avisos rojos encontrados para corregirlos y que la
 plataforma no herede errores.
 

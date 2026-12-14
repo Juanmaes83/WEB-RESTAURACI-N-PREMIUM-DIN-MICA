@@ -1,5 +1,10 @@
 # Continuar el trabajo (estado al 13/12/2026, tarde)
 
+## Corte de la validación local · 14/12/2026
+
+La prioridad es terminar la batería local de `main` (#163), repetirla en `feature/kebab-class53` (#162) y corregir los fallos confirmados en ramas `fix/*`. [Registro de avisos y punto de reanudación](AVISOS-ROJOS-CI-2026-12-14.md) · [Matriz parcial con resultados por workflow](MATRIZ-CI-LOCAL-2026-12-14.md).
+
+
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
 ## Actualización 14/12/2026: CI recortada (repo privado) y Kebab en su PR
