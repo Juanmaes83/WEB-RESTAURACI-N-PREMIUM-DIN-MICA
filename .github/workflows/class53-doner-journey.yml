@@ -1,0 +1,48 @@
+name: Class 53 Del asador al rollo
+
+on:
+  pull_request:
+    paths:
+      - 'class53-doner-journey-*.js'
+      - 'styles-v53.css'
+      - 'class4-runtime-guard.js'
+      - 'class4-config.js'
+      - 'class51-studio-nav-groups.js'
+      - 'assets/kebab/**'
+      - 'scripts/kebab/**'
+      - 'tests/class53-*.mjs'
+      - '.github/workflows/class53-doner-journey.yml'
+
+jobs:
+  class53:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Comprobación de sintaxis y JSON
+        run: |
+          for f in class53-doner-journey-model.js class53-doner-journey-engine.js class53-doner-journey-studio.js class4-runtime-guard.js class4-config.js class51-studio-nav-groups.js tests/class53-doner-journey-e2e.mjs; do node --check "$f"; done
+          node -e "JSON.parse(require('fs').readFileSync('assets/kebab/PROVENANCE.json','utf8'));JSON.parse(require('fs').readFileSync('assets/kebab/registro.json','utf8'))"
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          npx playwright install --with-deps chromium
+      # Una prueba detrás de otra: en paralelo y con carga, otras clases superan su tiempo de espera.
+      - name: Kebab · con red
+        run: node tests/class53-doner-journey-e2e.mjs
+      - name: Kebab · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/class53-doner-journey-e2e.mjs
+      - name: Regresión · Obrador, Pedido y grupos del Studio
+        run: |
+          node tests/class42-oven-to-box-e2e.mjs
+          node tests/class32-order-e2e.mjs
+          node tests/class51-studio-nav-groups-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: class53-doner-journey-evidence
+          path: tests/screenshots/class53-doner-journey/

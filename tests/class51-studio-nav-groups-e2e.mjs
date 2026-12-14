@@ -88,7 +88,10 @@ async function run(label,opts){
   await page.locator('#studio .snav-go[data-snav-go="anatomy"]').scrollIntoViewIfNeeded();
   await page.locator('#studio .snav-go[data-snav-go="anatomy"]').click();
   await page.waitForFunction(()=>!window.RestaurantStudioNavGroups.state().open,null,{timeout:5000}).catch(()=>{});
-  await sleep(700);
+  /* la barra se desplaza con suavidad hasta la pestaña: esperar a que llegue, no un tiempo fijo */
+  await page.waitForFunction(()=>{const b=document.querySelector('#studio .studio-nav [data-panel="anatomy"]'),n=document.querySelector('#studio .studio-nav').getBoundingClientRect(),r=b.getBoundingClientRect();
+    return r.left>=n.left-1&&r.right<=n.right+1},null,{timeout:5000,polling:100}).catch(()=>{});
+  await sleep(200);
   const picked=await page.evaluate(()=>{const b=document.querySelector('#studio .studio-nav [data-panel="anatomy"]'),n=document.querySelector('#studio .studio-nav').getBoundingClientRect(),r=b.getBoundingClientRect();
     return {active:b.classList.contains('active'),inView:r.left>=n.left-1&&r.right<=n.right+1,shown:[...document.querySelectorAll('#studio .studio-panel')].filter(p=>!p.hidden).map(p=>p.dataset.panel).join(),
       open:window.RestaurantStudioNavGroups.state().open,focus:document.activeElement?.dataset?.panel||''}});
