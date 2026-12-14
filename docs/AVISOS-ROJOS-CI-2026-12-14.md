@@ -12,6 +12,13 @@ La matriz refleja únicamente comandos registrados hasta este corte. Se ejecutan
 Petición del usuario (14/12): anotar **todos** los avisos rojos encontrados para corregirlos y que la
 plataforma no herede errores.
 
+### Reanudar en Codex Cloud
+
+- Fijar `playwright@1.55.0` y `gsap@3.13.0`; añadir `postcss` para el generador de Class 20. Usar `PLAYWRIGHT_BROWSERS_PATH` en una ruta escribible del área de trabajo e instalar `chromium webkit` con el CLI del propio Playwright.
+- En Debian 13, si faltan bibliotecas, los paquetes probados son `libgtk-4-1`, `libgraphene-1.0-0`, `libwoff1`, `libharfbuzz-icu0`, `libhyphen0`, `libmanette-0.2-0`, `libgles2`, `libcairo-script-interpreter2`, `libhidapi-hidraw0`, `liblzo2-2` y `libglvnd0`. Se pueden extraer de paquetes Debian verificados al área de trabajo y enlazar las bibliotecas desde la carpeta `lib` de cada MiniBrowser del entorno. Verificar que WebKit abre una página antes de correr su suite. En esa instalación local, la comprobación de `ldconfig` de Playwright no ve `libGLESv2`. Se usó `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1` tras comprobar la carga de la biblioteca y el arranque real. Las aserciones e2e se conservaron.
+- Chromium necesita la CA del proxy de Codex en un almacén NSS temporal. En esta máquina funcionó montarlo con `bwrap` sobre el almacén visible al proceso, sin cambiar el perfil persistente; usar `process.env.HTTPS_PROXY` en Playwright y excluir `127.0.0.1,localhost`. Con Playwright 1.55.0 hay que fijar `PLAYWRIGHT_DISABLE_FORCED_CHROMIUM_PROXIED_LOOPBACK=1` para que su servidor de pruebas local no pase por el proxy. La comprobación de arranque recibió la portada local y HTTP 200 para GSAP y sus tres extensiones con validación TLS activa.
+- En esta máquina los registros y el ejecutor están en `/workspace/scratch/cierre-ci`. El archivo `resultados.jsonl` de cada rama conserva la orden, el modo, el código de salida y el archivo de log. La matriz publicada permite recuperar los resultados aunque se pierda la máquina.
+
 ## Resumen honrado
 
 - **157 comprobaciones en rojo** en 5 commits. Revisadas **una a una** por la API de GitHub
