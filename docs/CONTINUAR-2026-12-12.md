@@ -1,5 +1,9 @@
 # Continuar el trabajo (estado al 14/12/2026)
 
+## Verificación de main 7c7f7c9
+
+Horno (#161), Kebab (#162) y Platform Layer (#60 y #62) están integrados. Platform Layer se validó en Preview y el backend sigue limitado a ese ámbito. La [batería de main](VERIFICACION-LOCAL-MAIN-2026-12-14.md) registra el estado por workflow y modo.
+
 ## Corte de la validación local · 14/12/2026
 
 **Matriz completa.** Consultar el [registro final](REANUDAR-CIERRE-CI.md), la [matriz por rama](MATRIZ-CI-LOCAL-2026-12-14.md) y los [diagnósticos](AVISOS-ROJOS-CI-2026-12-14.md). No reiniciar la batería histórica. Los controles de #165 y #166 ya están en main. El PR de integración es #162, con las correcciones y documentación de #164 y #167–#170. El estado remoto de #162 y el despliegue de su SHA son la referencia para el cierre. Los apartados siguientes son notas históricas.

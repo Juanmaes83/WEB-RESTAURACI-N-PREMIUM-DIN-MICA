@@ -1,5 +1,9 @@
 # Avisos rojos de la CI · 14/12/2026 (para corregir en la otra cuenta)
 
+## Validación de main 7c7f7c9
+
+La nueva batería local corresponde a main con Horno, Kebab y Platform Layer. Sus resultados y pendientes están en la [matriz de main](VERIFICACION-LOCAL-MAIN-2026-12-14.md). El registro histórico del presupuesto se conserva.
+
 ## Cierre local del 14/12/2026
 
 [Registro final](REANUDAR-CIERRE-CI.md). Las dos revisiones históricas suman 478 PASS y 17 FAIL. Los casos corregidos o repetidos tienen evidencia separada. 29/29 verificaciones dirigidas sobre ff346bc.
