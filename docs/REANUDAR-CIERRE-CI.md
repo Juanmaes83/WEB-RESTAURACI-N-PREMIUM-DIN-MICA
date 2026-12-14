@@ -11,6 +11,10 @@ El usuario autorizó expresamente fusionar sin Actions tras validar localmente, 
 - #164 sigue recibiendo cortes. Integrar su último HEAD en #162 al terminar. No aplicar por duplicado los otros PR. Verificar los ancestros con git merge-base --is-ancestor para cada HEAD remoto. Confirmar que main no ha cambiado fuera del alcance.
 - Al validar la integración, hacer push normal a feature/kebab-class53, comprobar el SHA remoto de #162 y fusionar con merge commit para conservar los ancestros. Confirmar en GitHub la inclusión de cada PR y el estado del despliegue. Si ya está fusionado, revisar primero el historial y no repetir operaciones.
 
+## Verificación posterior a a2c7756
+
+En a7b2a41 de #162 está incorporado 961c565 de #169. Las pruebas de Superficie fallaron inicialmente por tiempo de pintado. En serie con red se midieron 17,4 ms frente al presupuesto de 16. Se precalculan filas por altura y se mezcla la base sólo en bordes. Resultado definitivo, 53/53 por modo. Medianas escritorio/móvil con red 9,2/9,1 ms y locales 12,0/9,6 ms. Comparación de RGBA contra 3a4e4ce, 21 posiciones de cada objeto, cero diferencias en 35.481.600 píxeles. La prueba de Pedido y los presets agotaron el tiempo de navegación durante la incidencia de conexión. Pasaron en serie. Los códigos 1 iniciales de la tabla de registros de integración quedan explicados por estos resultados y la corrección del giro.
+
 ## Matriz de los dos puntos de partida
 
 [Comandos por workflow y modo](MATRIZ-CI-LOCAL-2026-12-14.md) · [diagnósticos y pruebas de las correcciones](AVISOS-ROJOS-CI-2026-12-14.md) · [157 avisos históricos](DETALLE-AVISOS-CI-2026-12-14.md). Los FAIL originales se conservan. Se deduplican comandos dentro de cada modo y rama. Los tres controles de ramas ajenas se excluyen por su condición YAML.
@@ -19,7 +23,7 @@ El usuario autorizó expresamente fusionar sin Actions tras validar localmente, 
 |---|---|---:|---:|---:|
 | main 3a4e4ce | común | 72 | 2 | 0 |
 | main 3a4e4ce | local | 85 | 1 | 0 |
-| main 3a4e4ce | red | 68 | 4 | 14 |
+| main 3a4e4ce | red | 71 | 4 | 11 |
 | kebab 58e9786 | común | 72 | 3 | 0 |
 | kebab 58e9786 | local | 3 | 0 | 84 |
 | kebab 58e9786 | red | 1 | 2 | 84 |
@@ -48,6 +52,15 @@ class32-order-e2e local 0
 class32-order-e2e red 1
 class29-surface-swap-e2e local 1
 class29-surface-swap-e2e red 1
+class43-immersive-visit-e2e local 0
+class43-immersive-visit-e2e red 0
+```
+
+```text
+unificar:class29-surface-swap-e2e:local 0
+unificar:class29-surface-swap-e2e:red 1
+unificar:class32-order-e2e:red 0
+main:presets-demo-e2e:red 0
 ```
 
 - Kebab tras 71aebbb, local 41/41.
