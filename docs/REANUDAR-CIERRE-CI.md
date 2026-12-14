@@ -23,9 +23,9 @@ En a7b2a41 de #162 está incorporado 961c565 de #169. Las pruebas de Superficie 
 |---|---|---:|---:|---:|
 | main 3a4e4ce | común | 72 | 2 | 0 |
 | main 3a4e4ce | local | 85 | 1 | 0 |
-| main 3a4e4ce | red | 71 | 4 | 11 |
+| main 3a4e4ce | red | 82 | 4 | 0 |
 | kebab 58e9786 | común | 72 | 3 | 0 |
-| kebab 58e9786 | local | 3 | 0 | 84 |
+| kebab 58e9786 | local | 10 | 1 | 76 |
 | kebab 58e9786 | red | 1 | 2 | 84 |
 
 ## Continuidad en Cloud
