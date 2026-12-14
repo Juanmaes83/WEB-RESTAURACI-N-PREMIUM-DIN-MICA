@@ -296,7 +296,8 @@ await journey('móvil',{width:390,height:844},{isMobile:true});
   fs.writeFileSync(luminaFile,lumina);
   await page.locator('#import-config').setInputFiles(PRESET);
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('brand.name')==='MAREA',null,{timeout:15000});
-  await ready(page);await page.waitForTimeout(500);
+  await ready(page);
+  await page.waitForFunction(()=>window.RestaurantSurfaceSwap.state().geometry?.band[1]===.8,null,{timeout:10000});
   const marea=await page.evaluate(()=>{const S=window.RestaurantSurfaceSwap,s=S.state(),c=window.RestaurantStudioConfig.get('modules.surfaceSwap');
     return {ids:c.items.map(i=>i.id),obj:c.object.image.src,turns:c.motion.turns,band:s.geometry.band,text:document.querySelector('#surface-swap').innerText,
       refs:c.items.map(i=>i.label.ref).filter(Boolean),ns:S.mediaNamespace(),mid:S.stateAt(.25)}});
@@ -304,8 +305,14 @@ await journey('móvil',{width:390,height:844},{isMobile:true});
   check('MAREA · su curva: media vuelta por cambio',marea.turns===.5&&Math.abs(marea.mid.rot-Math.PI/2)<1e-6,`${marea.mid.rot.toFixed(3)} rad`);
   check('MAREA · nada de LÚMINA (titular, productos, etiqueta subida)',!marea.text.includes(NEW_TITLE)&&!/Avellana|Limón/.test(marea.text)&&marea.refs.length===0);
   check('MAREA · su espacio de medios es otro',/\/marea$/.test(marea.ns)&&!ref.startsWith(marea.ns+'/'),marea.ns);
+  // La importación conserva el scroll. Medir la primera etiqueta en reposo, igual que en la captura 06.
+  await page.evaluate(()=>scrollTo({top:window.RestaurantSurfaceSwap.scrollYFor(0),behavior:'instant'}));
+  await page.waitForFunction(()=>{
+    const s=window.RestaurantSurfaceSwap.state();
+    return s.mounted&&s.progress<.001&&s.active==='sardinas'&&s.rot===0;
+  },null,{timeout:5000});
   const m=await readSurface(page,0,.87);
-  check('MAREA · la etiqueta en la lata cumple la geometría de la lata',m.best==='sardinas'&&m.spread<2,`${m.spread}`);
+  check('MAREA · la etiqueta en la lata cumple la geometría de la lata',m.best==='sardinas'&&m.spread<2,`${m.best} · ${m.spread}`);
   for(const [p,name] of [[0,'06-marea-reposo'],[.25,'07-marea-costura']]){await at(page,p);await page.screenshot({path:path.join(OUT,`${name}.png`)})}
 
   await page.locator('#import-config').setInputFiles(luminaFile);
