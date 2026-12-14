@@ -2,6 +2,16 @@
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
 
+## Actualización 13/12/2026 (noche, 2): tres arreglos y dos motores nuevos aprobados
+
+| PR | Qué | Estado |
+|---|---|---|
+| #157 | Precio de Pizza con «€» en la ficha y en la vitrina (`RestaurantProductDetail.priceLabel`). | fusionada |
+| #158 | Dish Stage y Product Rail muestran el nombre traducido (como la bolsa); Dish Stage por fin lee la carta del proyecto (orden de scripts en `experiences/_source/dish-stage.html`). | abierta, CI en curso |
+| #159 | Studio «Pedido»: grupo «Pizzas (Pizza Slice Orbit)» con variantes, extras y hornada por pizza; `RestaurantOrder.pizzas()`. | abierta, CI en curso |
+
+- **Aprobado por el usuario (13/12, noche): dos motores nuevos, PENDIENTES.** Horno (Class 52) y Kebab / asador vertical (Class 53), en scroll y aditivos, con la skill `nano-banana-parallax` (demolab de Google) para el paralaje. Detalle y orden en `ESTADO-MOTORES-Y-PENDIENTES.md`, sección 15. Primero el Horno.
+
 ## Actualización 13/12/2026 (tarde): pendientes técnicos
 
 | PR | Qué | Estado |
