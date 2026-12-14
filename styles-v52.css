@@ -1,0 +1,88 @@
+/* CLASS 52 — DEL OBRADOR AL HORNO */
+.ovj{position:relative;height:calc(var(--ovj-len,560) * 1vh);background:#0d0a08;color:#f6efe6;--ovj-accent:#e0893a;isolation:isolate}
+.ovj-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ovj-stage{position:absolute;inset:0;overflow:hidden;contain:layout paint}
+.ovj-bg{position:absolute;inset:-4%;opacity:0;will-change:opacity,transform}
+.ovj-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.ovj-bg[data-ovj-bg="ingredientes"]{opacity:1}
+.ovj-haze.is-hot img{filter:url(#ovj-haze-filter)}
+.ovj-glow{position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(60% 55% at 50% 62%,rgba(255,138,48,.55),rgba(255,92,20,.18) 45%,transparent 75%)}
+.ovj-product{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0;filter:drop-shadow(0 18px 22px rgba(0,0,0,.45))}
+.ovj-product img{display:block;width:100%;height:auto}
+.ovj-product .ovj-baked{position:absolute;inset:0;opacity:0}
+.ovj-steam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ovj-vignette{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(10,7,5,.82) 0,rgba(10,7,5,.35) 34%,transparent 55%),
+  linear-gradient(0deg,rgba(10,7,5,.7) 0,transparent 30%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.5))}
+.ovj-defs{position:absolute;width:0;height:0}
+
+.ovj-head{position:absolute;left:clamp(18px,5vw,72px);top:clamp(72px,11vh,120px);max-width:min(440px,42vw);z-index:2}
+.ovj-eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ovj-accent);margin:0 0 8px}
+.ovj-title{font-size:clamp(28px,3.4vw,50px);line-height:1.02;margin:0 0 10px;font-weight:600}
+.ovj-lead{margin:0 0 10px;opacity:.78;font-size:14px;line-height:1.5}
+.ovj-demo{display:inline-block;margin:0 0 12px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid rgba(246,239,230,.3);border-radius:99px;opacity:.7}
+.ovj-picker{display:flex;flex-wrap:wrap;gap:8px}
+.ovj-pick{appearance:none;border:1px solid rgba(246,239,230,.28);background:rgba(13,10,8,.45);color:inherit;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:36px;backdrop-filter:blur(6px)}
+.ovj-pick[aria-checked="true"]{background:var(--ovj-accent);border-color:var(--ovj-accent);color:#170e07}
+.ovj-pick:focus-visible,.ovj-step:focus-visible,.ovj-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.ovj-card{position:absolute;left:clamp(18px,5vw,72px);bottom:clamp(28px,9vh,96px);max-width:min(400px,40vw);z-index:2}
+.ovj-kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ovj-accent);margin:0 0 6px}
+.ovj-name{font-size:clamp(24px,2.6vw,38px);line-height:1.05;margin:0 0 8px;font-weight:600}
+.ovj-text{margin:0;opacity:.85;font-size:15px;line-height:1.55}
+.ovj-facts{display:flex;gap:18px;margin:12px 0 0}
+.ovj-facts dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.ovj-facts dd{margin:2px 0 0;font-size:15px}
+.ovj-facts>dt+dd{margin-right:6px}
+.ovj-order{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;opacity:0;visibility:hidden;transition:visibility 0s .2s}
+.ovj-order.is-on{visibility:visible;transition:none}
+.ovj-price{font-size:20px;font-weight:600}
+.ovj-btn{appearance:none;border:0;border-radius:99px;padding:12px 20px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.ovj-add{background:var(--ovj-accent);color:#170e07}
+.ovj-add:disabled{opacity:.45;cursor:not-allowed}
+.ovj-link{background:transparent;color:inherit;text-decoration:underline;padding:12px 6px}
+.ovj-status{flex-basis:100%;margin:0;font-size:13px;opacity:.8;min-height:1.2em}
+
+.ovj-rail{position:absolute;right:clamp(14px,3vw,40px);top:50%;transform:translateY(-50%);z-index:2}
+.ovj-rail ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ovj-step{appearance:none;border:0;background:none;color:inherit;font:inherit;display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 4px;min-height:32px;opacity:.55;text-align:right;justify-content:flex-end;width:100%}
+.ovj-step.is-on{opacity:1}
+.ovj-step-n{order:2;width:26px;height:26px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:12px}
+.ovj-step.is-on .ovj-step-n{background:var(--ovj-accent);border-color:var(--ovj-accent);color:#170e07}
+.ovj-step-t{font-size:12px;letter-spacing:.08em}
+.ovj-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);margin:0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:calc(.7 - var(--ovj-p,0) * 1.4);z-index:2;pointer-events:none}
+.ovj-all{display:none}
+.ovj .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* móvil: el texto abajo, el producto arriba; el raíl en horizontal */
+@media (max-width:819px){
+  .ovj-head{top:84px;max-width:none;right:18px}
+  .ovj-title{font-size:26px}
+  .ovj-lead{display:none}
+  .ovj-card{max-width:none;right:18px;left:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(13,10,8,.9),rgba(13,10,8,.62));padding:12px 14px;border-radius:16px;backdrop-filter:blur(6px)}
+  .ovj-name{font-size:22px;margin-bottom:4px}
+  .ovj-text{font-size:13px;line-height:1.45}
+  .ovj-facts{margin-top:8px}
+  .ovj-order{margin-top:10px}
+  .ovj-rail{display:none}
+  .ovj-picker{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}
+  .ovj-pick{flex:none}
+  .ovj-order:not(.is-on){display:none}
+  .ovj-hint{display:none}
+  .ovj-vignette{background:linear-gradient(0deg,rgba(10,7,5,.75) 0,transparent 45%),linear-gradient(180deg,rgba(10,7,5,.7) 0,transparent 32%)}
+}
+
+/* movimiento reducido: sin sticky ni animación; las cinco etapas en lista */
+.ovj.is-reduced{height:auto;padding:clamp(72px,10vh,120px) clamp(18px,5vw,72px)}
+.ovj.is-reduced .ovj-sticky{position:relative;height:auto;overflow:visible}
+.ovj.is-reduced .ovj-stage,.ovj.is-reduced .ovj-rail,.ovj.is-reduced .ovj-hint,.ovj.is-reduced .ovj-card .ovj-kicker,
+.ovj.is-reduced .ovj-card .ovj-name,.ovj.is-reduced .ovj-card .ovj-text{display:none}
+.ovj.is-reduced .ovj-head,.ovj.is-reduced .ovj-card{position:relative;inset:auto;max-width:640px}
+.ovj.is-reduced .ovj-card{order:3;margin-top:24px}
+.ovj.is-reduced .ovj-order{opacity:1!important;visibility:visible}
+.ovj.is-reduced .ovj-all{display:grid;gap:28px;list-style:none;margin:24px 0 0;padding:0;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ovj-all-fig{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#1a1410}
+.ovj-all-bg{width:100%;height:100%;object-fit:cover;display:block}
+.ovj-all-prod{position:absolute;left:22%;top:18%;width:56%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.ovj-all-step .ovj-kicker{margin-top:12px}
