@@ -160,7 +160,7 @@ for pid, p in P_.items():
     p['config']['modules'] = {k: v for k, v in p['config']['modules'].items() if v}
     json.dump(p, open(P('presets', 'demo', pid.upper() + '.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 
-cat = {"generado": "scripts/build-demo-presets.py", "modelo": "Nano Banana 2 (nano_banana_flash), Higgsfield", "demo": True, "familias": {}}
+cat = {"generado": "scripts/build-demo-presets.py", "modelo": "Nano Banana 2 (nano_banana_flash), Higgsfield · y las imágenes de los motores del proyecto (familias motor-*)", "demo": True, "familias": {}}
 for it in man:
     if it['id'] not in jobs: continue
     j = jobs[it['id']]; f = it['family']
@@ -169,6 +169,37 @@ for it in man:
     sp = j.get('sinPlato')  # versión recortada sin plato (Medidor, Rayos X): también va a la biblioteca
     if sp: cat['familias'][f].append({"id": it['id'] + '-sin-plato', "es": it['es'] + ' (sin plato)', "en": it['en'] + ' (no plate)', "file": sp['file'],
                                       "sha256": sp['sha256'], "job": j.get('job'), "motor": it.get('tags', {}).get('engine'), "de": it['id']})
+# ---------------------------------------------------------------- imágenes de los motores (14/12/2026)
+# La biblioteca también ofrece TODAS las imágenes que usan los motores del proyecto (pizzas, horno, kebab,
+# media órbita, sala inmersiva...), una familia por motor: «motor-<carpeta>». Quedan fuera sólo las piezas
+# técnicas que no sirven solas: capas de profundidad (-fondo/-medio/-primer/-huecos/-mueble/-sujeto),
+# decorados sueltos (-decor-), fuentes y auditorías, previsualizaciones (_preview) y capturas de pantalla.
+import re
+SKIP_DIR = re.compile(r'/(sources?|_procedencia|audit)/', re.I)
+SKIP_FILE = re.compile(r'(^_preview|-(fondo|medio|primer|huecos|mueble|sujeto)\.|-decor-|^captura de pantalla)', re.I)
+IMG = ('.webp', '.png', '.jpg', '.jpeg', '.avif')
+def pretty(s):
+    s = re.sub(r'\.(webp|png|jpe?g|avif)$', '', s, flags=re.I)
+    s = re.sub(r'\.(webp|png|jpe?g|avif)$', '', s, flags=re.I)
+    s = re.sub(r'[-_]+', ' ', s).strip()
+    return s[:1].upper() + s[1:].lower() if s.isupper() else s[:1].upper() + s[1:]
+def slug(s): return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+for top in sorted(os.listdir(P('assets'))):
+    base = P('assets', top)
+    if top == 'biblioteca' or not os.path.isdir(base): continue
+    found = []
+    for root, dirs, files in os.walk(base):
+        dirs.sort()
+        rel_root = os.path.relpath(root, ROOT).replace(os.sep, '/')
+        if SKIP_DIR.search(rel_root + '/'): continue
+        for fn in sorted(files):
+            if not fn.lower().endswith(IMG) or SKIP_FILE.search(fn): continue
+            rel = rel_root + '/' + fn
+            sub = [x for x in rel_root.split('/')[2:] if x not in ('runtime',)]
+            name = pretty(fn) + (f" ({' · '.join(sub)})" if sub else '')
+            found.append({"id": slug(rel[len('assets/'):]), "es": name, "en": name, "file": rel,
+                          "sha256": hashlib.sha256(open(P(rel), 'rb').read()).hexdigest(), "motor": top, "origen": "motor"})
+    if found: cat['familias']['motor-' + top] = found
 cat['presets'] = {pid: {"file": f"presets/demo/{pid.upper()}.json", "modulos": sorted(p['config']['modules'])} for pid, p in P_.items()}
 json.dump(cat, open(P('assets', 'biblioteca', 'catalogo.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 
