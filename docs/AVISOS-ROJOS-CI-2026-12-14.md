@@ -40,6 +40,8 @@ plataforma no herede errores.
 
 ## Lista completa por commit
 
+[Detalle de los 157 trabajos con identificador, workflow, enlace y estado](DETALLE-AVISOS-CI-2026-12-14.md).
+
 | Commit | PR | Rojos | Comprobaciones |
 |---|---|---|---|
 | `218dd27` | #162 Kebab (merge de main) | 43 | anatomy, chromatic, class5, class6, class8-menu-orbit, class27–class53 (todas), class50-studio-gallery, class51-studio-nav, contract, hornada, intelligence, motion-race, native-product-engines, performance-contract, public-product, release-d, seo-foundation, smoke, studio-preview |
