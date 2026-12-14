@@ -1040,8 +1040,9 @@ window.RestaurantDefaults.modules.ovenToBox={
    DEMOSTRACIÓN (Nano Banana 3, planos RGBA según la skill nano-banana-parallax; ver
    assets/kebab/PROVENANCE.json). El cono de carne es un cilindro CSS con la textura, colocado
    sobre el espetón de la foto (`spit`). Los panes no están en la carta de LÚMINA: su `dishId`
-   va vacío y «Añadir al pedido» lo explica. Con el plato en la carta, `variant` elige su
-   variante de precio y el `extra` de cada salsa, su extra (Class 32). */
+   va vacío y «Añadir al pedido» lo explica. Con el plato en la carta, cada pan × carne es UNA
+   variante del plato (p. ej. «Pita · Pollo»): la de `variants[carne]` del pan o la que lleve la
+   carne en su id o nombre; el `extra` de cada salsa, su extra (Class 32). */
 window.RestaurantDefaults.modules.doner={
   enabled:false,
   demoMedia:true,
@@ -1062,11 +1063,17 @@ window.RestaurantDefaults.modules.doner={
     {id:'picante',name:'Salsa picante',color:'#c63a1e',extra:'',on:true},
     {id:'tahini',name:'Tahini',color:'#c9a265',extra:'',on:false}
   ],
+  meats:[
+    {id:'pollo',name:'Pollo',tone:.55,on:true},
+    {id:'ternera',name:'Ternera',tone:-.25,on:true},
+    {id:'mixto',name:'Mixto',tone:.15,on:true}
+  ],
   start:'pita',
+  startMeat:'pollo',
   products:[
-    {id:'pita',dishId:'',variant:'',name:'Kebab en pan de pita',shape:'pocket',registered:true,accent:'#e2a03f',
+    {id:'pita',dishId:'',variant:'',variants:{},name:'Kebab en pan de pita',shape:'pocket',registered:true,accent:'#e2a03f',
       media:{abierto:{src:'assets/kebab/pita-abierta.webp'},cerrado:{src:'assets/kebab/pita-cerrada.webp'}}},
-    {id:'durum',dishId:'',variant:'',name:'Dürüm enrollado',shape:'flat',registered:false,accent:'#d98b3a',
+    {id:'durum',dishId:'',variant:'',variants:{},name:'Dürüm enrollado',shape:'flat',registered:false,accent:'#d98b3a',
       media:{abierto:{src:'assets/kebab/durum-abierto.webp'},cerrado:{src:'assets/kebab/durum-cerrado.webp'}}}
   ]
 };

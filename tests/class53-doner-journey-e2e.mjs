@@ -2,7 +2,7 @@
    Apagado por defecto (sin DOM ni descargas) → publicado: recorrido con el scroll en seis etapas,
    el cono gira (bucle sólo en el asador y con la sección a la vista) y está sobre el espetón,
    cuchillo y virutas en el corte, pan, relleno, salsas elegibles que se dibujan, cierre, Pedido
-   (plato de la carta + pan como variante + salsas como extras), movimiento reducido, móvil,
+   (plato de la carta + pan × carne como UNA variante + salsas como extras), selector de carne, movimiento reducido, móvil,
    Studio y apagado.
    Con red:             node tests/class53-doner-journey-e2e.mjs
    Con recursos locales: node --import ./tests/support/local-resources.mjs tests/class53-doner-journey-e2e.mjs */
@@ -105,7 +105,21 @@ try{
   s=await st();
   check('teclado · el selector es un grupo de radio y la flecha pasa al otro pan',s.product==='pita'&&await page.evaluate(()=>document.querySelector('#doner-journey .dnj-picker').getAttribute('role')==='radiogroup'&&document.querySelector('[data-dnj-product="pita"]').getAttribute('aria-checked')==='true'),s.product);
 
-  /* 6 · Pedido (Class 32): plato, variante del pan y salsas como extras */
+  /* 5b · la carne: segundo selector (pollo, ternera, mixto) */
+  s=await at(3.5);
+  check('carne · segundo selector con 3 carnes, pollo marcada y nombrada en el relleno',s.meats.join()==='pollo,ternera,mixto'&&!s.meatsHidden&&s.meat==='pollo'&&s.card.title==='Pollo y ensalada'&&await page.evaluate(()=>document.querySelector('#doner-journey .dnj-meats').getAttribute('role')==='radiogroup'),JSON.stringify({m:s.meats,meat:s.meat,t:s.card.title}));
+  const tonePollo=s.coneFilter;
+  await page.locator('#doner-journey [data-dnj-meat="ternera"]').click();
+  s=await at(3.5);
+  const s0b=await at(.5);
+  check('carne · «Ternera» cambia el título del relleno y el tono del cono',s.meat==='ternera'&&s.card.title==='Ternera y ensalada'&&s0b.coneFilter!==tonePollo&&/brightness\(0\.9/.test(s0b.coneFilter),JSON.stringify({t:s.card.title,pollo:tonePollo,ternera:s0b.coneFilter}));
+  await page.locator('#doner-journey [data-dnj-meat="ternera"]').focus();
+  await page.keyboard.press('ArrowRight');
+  s=await st();
+  check('teclado · la flecha pasa a la carne siguiente sin tocar el pan',s.meat==='mixto'&&s.product==='pita',JSON.stringify({meat:s.meat,p:s.product}));
+  await page.evaluate(()=>window.RestaurantDonerJourney.meat('pollo'));
+
+  /* 6 · Pedido (Class 32): cada pan × carne es UNA variante del plato; salsas como extras */
   await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.order.enabled',true));
   await page.waitForFunction(()=>window.RestaurantOrder?.state?.().mounted,null,{timeout:20000});
   await page.waitForFunction(()=>window.RestaurantDonerJourney.state().order.reason==='noDish'&&/carta/.test(document.querySelector('#doner-journey .dnj-status').textContent),null,{timeout:8000}).catch(()=>{});
@@ -115,25 +129,38 @@ try{
     const C=window.RestaurantStudioConfig,d=JSON.parse(JSON.stringify(C.get('dishes')));
     d.push({...JSON.parse(JSON.stringify(d[0])),id:'doner-kebab',name:'Döner kebab',price:'7,50',enabled:true});
     C.set('dishes',d);
-    C.set('modules.order.variants',[{dishId:'doner-kebab',options:[{id:'pan-pita',label:'Pan de pita',price:'7,50'},{id:'durum',label:'Dürüm',price:'8,20'}]}]);
+    /* sin «mixto» a propósito; la del dürüm con pollo tiene un id que no dice «pollo» (mapa explícito) */
+    C.set('modules.order.variants',[{dishId:'doner-kebab',options:[{id:'pita-pollo',label:'Pita · Pollo',price:'7,50'},{id:'pita-ternera',label:'Pita · Ternera',price:'7,90'},
+      {id:'dp1',label:'Dürüm de la casa',price:'8,20'},{id:'durum-ternera',label:'Dürüm · Ternera',price:'8,60'}]}]);
     C.set('modules.order.dishExtras',[{dishId:'doner-kebab',extras:[{id:'salsa-yogur',label:'Salsa de yogur',price:'0,40'},{id:'salsa-picante',label:'Salsa picante',price:'0,40'}]}]);
-    const p=JSON.parse(JSON.stringify(C.get('modules.doner.products')));p[0].dishId='doner-kebab';p[0].variant='pan-pita';p[1].dishId='doner-kebab';p[1].variant='durum';C.set('modules.doner.products',p);
+    const p=JSON.parse(JSON.stringify(C.get('modules.doner.products')));p[0].dishId='doner-kebab';p[1].dishId='doner-kebab';p[1].variants={pollo:'dp1'};C.set('modules.doner.products',p);
     const x=JSON.parse(JSON.stringify(C.get('modules.doner.sauces')));x[0].extra='salsa-yogur';x[1].extra='salsa-picante';C.set('modules.doner.sauces',x);
   });
   await page.waitForFunction(()=>window.RestaurantDonerJourney.state().order.ok,null,{timeout:8000}).catch(()=>{});
   s=await at(5.8);
-  check('pedido · el pan elige la variante y su precio (pita · 7,50 €)',s.order.ok&&s.order.variant==='pan-pita'&&norm(s.order.text)==='7,50 €'&&s.order.dish==='doner-kebab',JSON.stringify(s.order));
+  check('pedido · pan × carne elige la variante y su precio (Pita · Pollo · 7,50 €)',s.order.ok&&s.order.variant==='pita-pollo'&&s.order.variantLabel==='Pita · Pollo'&&norm(s.order.text)==='7,50 €'&&s.order.dish==='doner-kebab',JSON.stringify(s.order));
   check('pedido · sólo las salsas elegidas que el plato admite van como extras (yogur; tahini no es extra)',s.order.extras.join()==='salsa-yogur',JSON.stringify(s.order.extras));
   await page.locator('#doner-journey [data-dnj-act="add"]').click();
   await page.waitForTimeout(300);
   let bag=await page.evaluate(()=>window.RestaurantOrder.state());
   s=await st();
   const line=bag.lines[0]||{};
-  check('pedido · «Añadir» mete el kebab con su variante y su extra (7,90 €) y lo anuncia',bag.count===1&&line.dishId==='doner-kebab'&&line.variant==='pan-pita'&&line.extras.join()==='salsa-yogur'&&Math.abs(line.unit-7.9)<.001&&/Añadido/.test(s.order.status),JSON.stringify({line,status:s.order.status}));
-  await page.evaluate(()=>window.RestaurantDonerJourney.select('durum'));
-  await page.waitForFunction(()=>window.RestaurantDonerJourney.state().order.variant==='durum',null,{timeout:8000}).catch(()=>{});
+  check('pedido · «Añadir» mete el kebab con su variante y su extra (7,90 €) y lo anuncia con la carne',bag.count===1&&line.dishId==='doner-kebab'&&line.variant==='pita-pollo'&&line.extras.join()==='salsa-yogur'&&Math.abs(line.unit-7.9)<.001&&/Añadido.*Pollo/.test(s.order.status),JSON.stringify({line,status:s.order.status}));
+  await page.evaluate(()=>window.RestaurantDonerJourney.meat('ternera'));
   s=await st();
-  check('pedido · el dürüm es la otra variante del mismo plato (8,20 €)',s.order.ok&&s.order.variant==='durum'&&norm(s.order.text)==='8,20 €',JSON.stringify(s.order));
+  check('pedido · Pita · Ternera es otra variante (7,90 €)',s.order.ok&&s.order.variant==='pita-ternera'&&norm(s.order.text)==='7,90 €',JSON.stringify(s.order));
+  await page.evaluate(()=>window.RestaurantDonerJourney.meat('mixto'));
+  s=await st();
+  const addOff=await page.locator('#doner-journey [data-dnj-act="add"]').isDisabled();
+  check('pedido · una combinación que no está en la carta (Pita · Mixto) no se puede añadir y lo explica',!s.order.ok&&s.order.reason==='noVariant'&&addOff&&/combinación/.test(s.order.status),JSON.stringify(s.order));
+  await page.evaluate(()=>{window.RestaurantDonerJourney.meat('pollo');window.RestaurantDonerJourney.select('durum')});
+  await page.waitForFunction(()=>window.RestaurantDonerJourney.state().order.variant==='dp1',null,{timeout:8000}).catch(()=>{});
+  s=await st();
+  check('pedido · el mapa del Studio manda: Dürüm · Pollo es «dp1» (8,20 €)',s.order.ok&&s.order.variant==='dp1'&&norm(s.order.text)==='8,20 €',JSON.stringify(s.order));
+  await page.evaluate(()=>window.RestaurantDonerJourney.meat('ternera'));
+  s=await st();
+  check('pedido · y sin mapa la busca por el nombre: Dürüm · Ternera (8,60 €)',s.order.ok&&s.order.variant==='durum-ternera'&&norm(s.order.text)==='8,60 €',JSON.stringify(s.order));
+  await page.evaluate(()=>window.RestaurantDonerJourney.meat('pollo'));
   await page.evaluate(()=>{window.RestaurantOrder.clear?.();window.RestaurantOrder.close?.();window.RestaurantDonerJourney.select('pita')});
 
   /* 7 · fuera de pantalla no corre nada */
@@ -151,10 +178,15 @@ try{
   const studio=await page.evaluate(()=>({cards:document.querySelectorAll('#studio [data-dnjs-product]').length,stages:document.querySelectorAll('#studio [data-dnjs-stage]').length,
     salad:document.querySelectorAll('#studio [data-dnjs-salad]').length,sauces:document.querySelectorAll('#studio [data-dnjs-sauce]').length,spit:document.querySelectorAll('#studio [data-dnjs-spit-field]').length,
     ready:document.querySelector('#studio [data-dnjs-ready]')?.textContent||'',
-    variants:[...document.querySelectorAll('#studio [data-dnjs-product-field="0:variant"] option')].map(o=>o.value).join(),
+    variants:[...document.querySelectorAll('#studio [data-dnjs-product-field="0:variants:pollo"] option')].map(o=>o.value).join(),
+    meats:document.querySelectorAll('#studio [data-dnjs-meat]').length,
+    perMeat:document.querySelectorAll('#studio [data-dnjs-product="durum"] [data-dnjs-product-field^="1:variants:"]').length,
+    durumPollo:document.querySelector('#studio [data-dnjs-product-field="1:variants:pollo"]')?.value||'',
+    badge:document.querySelector('#studio details[data-dnjs-product="pita"] summary')?.textContent||'',
     extras:[...document.querySelectorAll('#studio [data-dnjs-sauce-field="0:extra"] option')].map(o=>o.value).join()}));
   check('Studio · panel «Kebab» con 2 panes, 6 etapas, 4 ingredientes, 3 salsas y el espetón',studio.cards===2&&studio.stages===6&&studio.salad===4&&studio.sauces===3&&studio.spit===5&&/Publicado con 2/.test(studio.ready),JSON.stringify(studio));
-  check('Studio · ofrece las variantes del plato y los extras del Pedido',studio.variants===',pan-pita,durum'&&studio.extras.includes('salsa-yogur')&&studio.extras.includes('salsa-picante'),JSON.stringify({v:studio.variants,e:studio.extras}));
+  check('Studio · 3 carnes; cada pan elige su variante por carne (dürüm · pollo = dp1) y avisa de las que faltan (pita: 2/3)',studio.meats===3&&studio.perMeat===3&&studio.durumPollo==='dp1'&&/2\/3 carnes/.test(studio.badge),JSON.stringify({m:studio.meats,per:studio.perMeat,dp:studio.durumPollo,b:studio.badge}));
+  check('Studio · ofrece las variantes del plato y los extras del Pedido',studio.variants===',pita-pollo,pita-ternera,dp1,durum-ternera'&&studio.extras.includes('salsa-yogur')&&studio.extras.includes('salsa-picante'),JSON.stringify({v:studio.variants,e:studio.extras}));
   const shape=page.locator('#studio [data-dnjs-product-field="1:shape"]');
   await page.locator('#studio details[data-dnjs-product="durum"] > summary').click();
   await shape.waitFor({state:'visible',timeout:10000});

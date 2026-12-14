@@ -12,7 +12,7 @@ Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: 
 
 - **#157, #158 (con la prueba phase-1c endurecida: esperaba 800 ms fijos a la pestaña «Motion»), #159 y #160: fusionadas** con CI en verde y CLEAN (13–14/12).
 - **Horno (Class 52): fusionado** (PR #161, 14/12; ver `docs/CLASS-52-OVEN-JOURNEY.md`). El primer rojo de CI destapó un fallo real del Studio: al repintar el panel se cerraban las fichas abiertas; arreglado.
-- **Kebab (Class 53): hecho** en `feature/kebab-class53` (ver `docs/CLASS-53-DONER-JOURNEY.md`): PR abierto, se fusiona con CI en verde y CLEAN. **Decide el usuario:** cómo elegir la carne (pollo / ternera / mixto) además del pan: un segundo selector o una variante del plato por combinación.
+- **Kebab (Class 53): hecho** en `feature/kebab-class53` (ver `docs/CLASS-53-DONER-JOURNEY.md`): PR abierto, se fusiona con CI en verde y CLEAN. **Carne, hecho el 14/12** (decisión del usuario): segundo selector (pollo / ternera / mixto) y cada pan × carne es UNA variante del plato en el Pedido («Pita · Pollo»); una combinación sin variante no se añade. 41/41 en los dos modos; Class 32 66/66, Class 52 28/28, Class 51 30/30, estática PASS. PR #162 sin CI hasta que se renueve el presupuesto de Actions.
 - **Aprobado por el usuario (13/12, noche): dos motores nuevos, PENDIENTES.** Horno (Class 52) y Kebab / asador vertical (Class 53), en scroll y aditivos, con la skill `nano-banana-parallax` (demolab de Google) para el paralaje. Detalle y orden en `ESTADO-MOTORES-Y-PENDIENTES.md`, sección 15. Primero el Horno.
 
 ## Actualización 13/12/2026 (tarde): pendientes técnicos

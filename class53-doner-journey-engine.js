@@ -29,7 +29,7 @@
   const N=6,SHAVINGS=14;
 
   let s=null,signature='',mounted=false,refs={},passToken=0,chain=Promise.resolve();
-  let current='',near=false,visible=false,io=null,io2=null,raf=0,loop=0,lastP=-1,progress=0,status='',orderWait=0,orderTries=0;
+  let current='',meat='',near=false,visible=false,io=null,io2=null,raf=0,loop=0,lastP=-1,progress=0,status='',orderWait=0,orderTries=0;
   let held=null,spinT=0,lastT=0,chosen=new Set(),texW=0,texH=0,breadRatio=0;
   const urls=new Map();
 
@@ -39,10 +39,14 @@
     return m.src||'';
   }
   const product=()=>M().usable(s).find(p=>p.id===current)||null;
+  const meatNow=()=>M().matchMeat(s,meat);
+  /* tono de la carne: más clara (pollo) o más oscura (ternera) que la textura */
+  const toneFilter=(extra=0)=>{const t=meatNow()?.tone||0;
+    return `brightness(${(1+.16*t+.14*extra).toFixed(3)}) saturate(${((1-.16*t)*(1+.12*extra)).toFixed(3)})${t>0?` sepia(${(.18*t).toFixed(3)})`:''}`};
   const reduced=()=>reducedQ.matches;
   const say=t=>{if(refs.live){refs.live.textContent='';requestAnimationFrame(()=>{if(refs.live)refs.live.textContent=t})}};
   const chosenSauces=()=>s.sauces.filter(x=>chosen.has(x.id));
-  const ctx=()=>({salad:s.salad,sauces:chosenSauces(),noSauce:s.labels.noSauce});
+  const ctx=()=>({salad:s.salad,sauces:chosenSauces(),noSauce:s.labels.noSauce,meat:meatNow()});
   const fill=t=>M().fill(t,product(),ctx());
 
   /* ------------------------------------------------------------------ montaje */
@@ -70,7 +74,8 @@
   </div>
   <header class="dnj-head">
     <p class="dnj-eyebrow"></p><h2 class="dnj-title" id="dnj-title"></h2><p class="dnj-lead"></p><p class="dnj-demo"></p>
-    <div class="dnj-picker" role="radiogroup"></div>
+    <div class="dnj-picker dnj-breads" role="radiogroup"></div>
+    <div class="dnj-picker dnj-meats" role="radiogroup"></div>
   </header>
   <div class="dnj-card">
     <p class="dnj-kicker"></p><h3 class="dnj-name"></h3><p class="dnj-text"></p>
@@ -90,7 +95,7 @@
     refs={sec,stage:$('.dnj-stage',sec),scene:Object.fromEntries($$('[data-dnj-scene]',sec).map(n=>[n.dataset.dnjScene,n])),
       fire:$('.dnj-fire',sec),cone:$('.dnj-cone',sec),cap:$('.dnj-cap',sec),shavings:$('.dnj-shavings',sec),knife:$('.dnj-knife',sec),
       build:$('.dnj-build',sec),open:$('.dnj-open',sec),closed:$('.dnj-closed',sec),fillings:$('.dnj-fillings',sec),sauce:$('.dnj-sauce',sec),
-      eyebrow:$('.dnj-eyebrow',sec),title:$('.dnj-title',sec),lead:$('.dnj-lead',sec),demo:$('.dnj-demo',sec),picker:$('.dnj-picker',sec),
+      eyebrow:$('.dnj-eyebrow',sec),title:$('.dnj-title',sec),lead:$('.dnj-lead',sec),demo:$('.dnj-demo',sec),picker:$('.dnj-breads',sec),meats:$('.dnj-meats',sec),
       card:$('.dnj-card',sec),kicker:$('.dnj-kicker',sec),name:$('.dnj-name',sec),text:$('.dnj-text',sec),sauces:$('.dnj-sauces',sec),
       order:$('.dnj-order',sec),price:$('.dnj-price',sec),add:$('.dnj-add',sec),openOrder:$('[data-dnj-act="order"]',sec),status:$('.dnj-status',sec),
       rail:$('.dnj-rail ol',sec),railNav:$('.dnj-rail',sec),hint:$('.dnj-hint',sec),all:$('.dnj-all',sec),live:$('.dnj-live',sec)};
@@ -123,7 +128,7 @@
     refs.eyebrow.textContent=s.eyebrow;refs.title.textContent=s.title;
     refs.lead.textContent=s.lead;refs.lead.hidden=!s.lead;
     refs.demo.textContent=s.labels.demo;refs.demo.hidden=!s.demoMedia;
-    refs.picker.setAttribute('aria-label',s.labels.choose);refs.railNav.setAttribute('aria-label',s.labels.stages);
+    refs.picker.setAttribute('aria-label',s.labels.choose);refs.meats.setAttribute('aria-label',s.labels.chooseMeat);refs.railNav.setAttribute('aria-label',s.labels.stages);
     refs.sauces.setAttribute('aria-label',s.labels.sauces);
     refs.hint.textContent=s.labels.scroll;
     refs.sec.style.setProperty('--dnj-len',String(Math.round((N+.6)*100*s.pace)));
@@ -146,6 +151,16 @@
       return b;
     }));
     refs.picker.hidden=list.length<2;
+  }
+  /* segundo selector: la carne (cada pan × carne es una variante del plato en el Pedido) */
+  function paintMeats(){
+    const list=M().meats(s);
+    refs.meats.replaceChildren(...list.map(m=>{
+      const b=el('button','dnj-pick',m.name);b.type='button';b.setAttribute('role','radio');
+      b.dataset.dnjMeat=m.id;b.setAttribute('aria-checked',String(m.id===meat));b.tabIndex=m.id===meat?0:-1;
+      return b;
+    }));
+    refs.meats.hidden=list.length<2;
   }
   function paintSauceChips(){
     refs.sauces.replaceChildren(...s.sauces.map(x=>{
@@ -176,6 +191,7 @@
       const w=i===0?(flat?.46:.5):(flat?.32:.36);
       img.style.left=`${((x-w/2)*100).toFixed(2)}%`;img.style.width=`${(w*100).toFixed(2)}%`;
       img.dataset.cy=String(y);img.style.zIndex=String(i+1);
+      if(it.id==='carne')img.style.filter=toneFilter();
       return img;
     });
     refs.fillings.replaceChildren(...refs.fill);
@@ -224,7 +240,7 @@
     return {enabled:true,catalog:OM.catalog(list,oc),fmt:v=>OM.format(v,oc)};
   }
   function orderInfo(){
-    const p=product(),o=orderCatalog(),info=M().orderInfo(p,o.catalog,o.enabled);
+    const p=product(),o=orderCatalog(),info=M().orderInfo(p,o.catalog,o.enabled,meatNow());
     const extras=info.ok?M().extrasFor(chosenSauces(),o.catalog.get(p.dishId)):[];
     return {...info,extras,text:info.price!==null&&info.price!==undefined?o.fmt(info.price):''};
   }
@@ -244,7 +260,8 @@
   function addToOrder(){
     const p=product(),info=orderInfo();if(!p||!info.ok)return false;
     const ok=window.RestaurantOrder.add(p.dishId,{variant:info.variant||'',extras:info.extras,from:refs.add});
-    status=ok?`${s.labels.added}: ${p.name}`:s.labels.noOrder;
+    const m=meatNow();
+    status=ok?`${s.labels.added}: ${p.name}${m?` · ${m.name}`:''}`:s.labels.noOrder;
     refs.openOrder.hidden=!ok;
     paintOrder();say(status);
     return ok;
@@ -298,7 +315,7 @@
     refs.fire.style.opacity=(F.fire*S.asador).toFixed(3);
     /* cono y cuchillo */
     refs.cone.style.opacity=C.opacity.toFixed(3);refs.cap.style.opacity=C.opacity.toFixed(3);
-    refs.cone.style.filter=`brightness(${(1+.14*C.shave).toFixed(3)}) saturate(${(1+.12*C.shave).toFixed(3)})`;
+    refs.cone.style.filter=toneFilter(C.shave);
     paintCone(p);
     const sp=s.spit,coneH=sp.bottom-sp.top;
     const yAt=t=>sp.top+coneH*t,halfAt=t=>(sp.topWidth+(sp.bottomWidth-sp.topWidth)*t)/2;
@@ -412,6 +429,15 @@
     say(p.name);
     return true;
   }
+  function selectMeat(id){
+    const m=M().matchMeat(s,id);if(!m)return false;
+    if(m.id===meat)return true;
+    meat=m.id;status='';refs.openOrder.hidden=true;lastP=-1;
+    paintMeats();paintRail();paintFillings();paintOrder();
+    if(reduced())paintAll();else onScroll();
+    say(m.name);
+    return true;
+  }
   function toggleSauce(id){
     if(!s.sauces.some(x=>x.id===id))return false;
     if(chosen.has(id))chosen.delete(id);else chosen.add(id);
@@ -426,6 +452,7 @@
   }
   function onClick(e){
     const pick=e.target.closest('[data-dnj-product]');if(pick){select(pick.dataset.dnjProduct);return}
+    const mp=e.target.closest('[data-dnj-meat]');if(mp){selectMeat(mp.dataset.dnjMeat);return}
     const chip=e.target.closest('[data-dnj-sauce]');if(chip){toggleSauce(chip.dataset.dnjSauce);return}
     const step=e.target.closest('[data-dnj-step]');if(step){goTo(Number(step.dataset.dnjStep));return}
     const act=e.target.closest('[data-dnj-act]')?.dataset.dnjAct;
@@ -438,10 +465,15 @@
     if(reduced()){stopLoop();paintAll()}else{lastP=-1;onScroll()}
   }
   document.addEventListener('keydown',e=>{
-    if(!mounted||!e.target.closest?.('.dnj-picker'))return;
+    const group=mounted&&e.target.closest?.('.dnj-picker');if(!group)return;
     if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;
     e.preventDefault();
-    const list=M().usable(s),i=list.findIndex(p=>p.id===current),d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;
+    const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;
+    if(group===refs.meats){
+      const list=M().meats(s),i=list.findIndex(m=>m.id===meat);if(!list.length)return;
+      const n=list[(i+d+list.length)%list.length];selectMeat(n.id);$(`[data-dnj-meat="${n.id}"]`,refs.meats)?.focus();return;
+    }
+    const list=M().usable(s),i=list.findIndex(p=>p.id===current);
     const n=list[(i+d+list.length)%list.length];select(n.id);$(`[data-dnj-product="${n.id}"]`,refs.picker)?.focus();
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopLoop();else onScroll()});
@@ -462,8 +494,9 @@
       else chosen=new Set([...chosen].filter(id=>s.sauces.some(x=>x.id===id)));
       refs.sec.classList.toggle('is-reduced',reduced());
       current=(M().match(s,current)||M().match(s,s.start)||M().usable(s)[0]).id;
+      meat=(M().matchMeat(s,meat)||M().matchMeat(s,s.startMeat)||M().meats(s)[0])?.id||'';
       lastP=-1;
-      paintTexts();paintPicker();paintSauceChips();paintRail();paintFillings();paintSauce();paintOrder();
+      paintTexts();paintPicker();paintMeats();paintSauceChips();paintRail();paintFillings();paintSauce();paintOrder();
       if(reduced())paintAll();
       if(near)await loadImages();
       onScroll();
@@ -475,7 +508,7 @@
 
   window.RestaurantDonerJourney=Object.freeze({
     refresh,select:id=>mounted&&select(id),goTo:i=>mounted&&goTo(i),add:()=>mounted&&addToOrder(),
-    sauce:id=>mounted&&toggleSauce(id),
+    sauce:id=>mounted&&toggleSauce(id),meat:id=>mounted&&selectMeat(id),
     /* prueba: pintar un progreso concreto sin desplazar la página (null lo suelta) */
     paintAt:p=>{if(!mounted)return false;if(p===null||p===undefined){held=null;onScroll();return true}
       held=progress=Math.max(0,Math.min(N,Number(p)||0));paint(progress);return true},
@@ -485,7 +518,7 @@
       const p=product(),info=orderInfo(),i=M().stageAt(progress);
       const op=n=>Number(n?.style.opacity||0);
       const sh=refs.shave.filter(d=>Number(d.style.opacity||0)>.05).length;
-      return {mounted:true,product:p.id,dishId:p.dishId,variant:p.variant,name:p.name,progress,stage:s.stages[i].id,stageIndex:i,
+      return {mounted:true,product:p.id,dishId:p.dishId,variant:p.variant,name:p.name,meat,meats:$$('.dnj-pick',refs.meats).map(b=>b.dataset.dnjMeat),meatsHidden:refs.meats.hidden,coneFilter:refs.cone.style.filter,progress,stage:s.stages[i].id,stageIndex:i,
         scenes:{asador:op(refs.scene.asador),encimera:op(refs.scene.encimera)},
         cone:{opacity:op(refs.cone),offset:refs.cone.style.backgroundPosition,tex:texW>0},knife:op(refs.knife),shavings:sh,
         bread:{opacity:op(refs.build),open:op(refs.open),closed:op(refs.closed)},
@@ -495,7 +528,7 @@
         card:{kicker:refs.kicker.textContent,title:refs.name.textContent,text:refs.text.textContent},
         picker:$$('.dnj-pick',refs.picker).map(b=>b.dataset.dnjProduct),rail:$$('.dnj-step',refs.rail).length,
         src:{open:refs.open.getAttribute('src')||'',closed:refs.closed.getAttribute('src')||'',knife:refs.knife.getAttribute('src')||''},
-        order:{ok:info.ok,reason:info.reason,price:info.price,text:info.text,variant:info.variant||'',extras:info.extras,dish:refs.add.dataset.dnjDish,status:refs.status.textContent,on:refs.order.classList.contains('is-on')},
+        order:{ok:info.ok,reason:info.reason,price:info.price,text:info.text,variant:info.variant||'',variantLabel:info.variantLabel||'',extras:info.extras,dish:refs.add.dataset.dnjDish,status:refs.status.textContent,on:refs.order.classList.contains('is-on')},
         reduced:reduced(),near,visible,loaded:[...urls.keys()],demo:!refs.demo.hidden};
     }
   });

@@ -18,8 +18,9 @@ Una sección sticky que avanza con el **scroll nativo**. Su contenido sale de un
 Otros elementos de la sección:
 - **Raíl de etapas:** cada botón lleva el scroll al centro de su etapa, que queda marcada con `aria-current="step"`.
 - **Selector de pan:** es un `radiogroup` que se maneja con las flechas.
+- **Selector de carne** (segundo selector, debajo y en claro): pollo, ternera o mixto. También es un `radiogroup` con flechas. Cambia el título del relleno («Pollo y ensalada»), el tono del cono y de la carne cortada, y la variante que entra en el Pedido. Con menos de dos carnes no se muestra.
 - **Salsas:** botones con `aria-pressed`. Quitar o poner una salsa cambia el dibujo, el texto de la etapa y lo que entra en el Pedido.
-- **Textos de cada etapa:** admiten `{nombre}`, `{ensalada}` y `{salsas}`. Las listas se escriben en castellano («lechuga, tomate y cebolla»).
+- **Textos de cada etapa:** admiten `{nombre}`, `{carne}`, `{ensalada}` y `{salsas}`. Las listas se escriben en castellano («lechuga, tomate y cebolla»).
 
 ## El cono que gira (sin vídeo)
 
@@ -56,9 +57,12 @@ Otros elementos de la sección:
   - `meat {texture, slices, knife, color}`.
 - **Listas:**
   - `salad[]` (hasta 6): `{id, name, media}`;
-  - `sauces[]` (hasta 5): `{id, name, color, extra, on}`. `extra` es el id de un extra del plato en el Pedido; `on` dice si sale marcada.
+  - `sauces[]` (hasta 5): `{id, name, color, extra, on}`. `extra` es el id de un extra del plato en el Pedido; `on` dice si sale marcada;
+  - `meats[]` (hasta 4): `{id, name, tone, on}`. `tone` va de −1 (más oscura) a 1 (más clara) y tiñe el cono y la carne cortada; `on` dice si se ofrece. `startMeat` es la que sale marcada.
 - **`products[]`** (panes, hasta 6). Cada uno lleva:
-  - `id`, `dishId`, `variant` (el id de la variante de precio del plato), `name`;
+  - `id`, `dishId`, `name`;
+  - `variants {<carne>: <id de variante>}`: la variante del plato para cada carne con este pan;
+  - `variant`: la variante del pan cuando no hay carnes;
   - `shape` (`pocket` para pita, `flat` para dürüm o wrap), `registered`, `accent`, `enabled`;
   - `media {abierto, cerrado}`.
 
@@ -67,9 +71,13 @@ La sección solo existe si hay foto del asador, textura de la carne y al menos u
 ## Pedido (Class 32)
 
 - **Plato:** `dishId` es el plato de la carta.
-- **Pan:** el pan elegido pasa como **variante** de precio (`variant`). Si el plato no la tiene, se usa la primera.
+- **Pan × carne = una variante** (decisión del usuario, 14/12: «una variante del plato por cada combinación, como «pita · pollo»»). La variante se elige así:
+  1. la de `variants[carne]` del pan, si está (la elige el Studio);
+  2. si no, la **única** variante del plato cuyo id o nombre lleva la carne («pita-pollo», «Pita · Pollo»); si hay varias, la que además lleva el pan;
+  3. si no hay ninguna, **no se puede añadir**: «Esta combinación no está en la carta». Nunca entra en el Pedido una carne distinta de la elegida.
+- **Sin carnes** (lista vacía o todas apagadas): como antes, el pan pasa su `variant` o la primera.
 - **Salsas:** las elegidas pasan como **extras**, pero solo las que tienen `extra` y el plato admite. Por ejemplo, el tahini sin extra se dibuja pero no cobra.
-- **Comprobación:** la prueba mete «Döner kebab · Pan de pita» con «Salsa de yogur» por 7,90 € (7,50 + 0,40) y comprueba que el dürüm es la otra variante (8,20 €).
+- **Comprobación:** la prueba mete «Döner kebab · Pita · Pollo» con «Salsa de yogur» por 7,90 € (7,50 + 0,40); comprueba Pita · Ternera (7,90 €), que Pita · Mixto (que no está en la carta) no se puede añadir, que el mapa del Studio manda (Dürüm · Pollo = «dp1», 8,20 €) y que sin mapa se busca por el nombre (Dürüm · Ternera, 8,60 €).
 - **Sin plato:** el botón explica «No está en la carta». Sin precio: «Sin precio en la carta».
 
 ## Rendimiento y accesibilidad
@@ -91,13 +99,15 @@ La sección solo existe si hay foto del asador, textura de la carne y al menos u
 - El asador, la encimera y los cinco números del espetón; la textura, la carne cortada y el cuchillo.
 - Ensalada: nombre y recorte de cada ingrediente; ordenar, quitar y añadir.
 - Salsas: nombre, color, extra del Pedido (desplegable con los extras del plato) y si sale marcada.
-- Panes: nombre, plato de la carta, variante de precio (desplegable con las del plato), forma, color, si los recortes están registrados, si se muestra y sus dos fotos. «Ver en el asador ↗» lleva al pan elegido.
+- Carnes: nombre, tono del cono, si se ofrece y cuál sale marcada; ordenar, quitar y añadir.
+- Panes: nombre, plato de la carta, **una variante por carne** («Variante con Pollo», «… con Ternera»…; «automática» la busca por el nombre) y el resumen avisa de cuántas carnes tienen variante («2/3 carnes con variante»); sin carnes, la variante de precio del pan. Además forma, color, si los recortes están registrados, si se muestra y sus dos fotos. «Ver en el asador ↗» lleva al pan elegido.
 - Las fichas abiertas siguen abiertas cuando el panel se repinta. Es el mismo arreglo que en el Horno, donde lo destapó la CI.
 
 ## Diferencias con el plan aprobado (sección 15.2 de ESTADO)
 
 - **Etapas:** son seis, no siete. El «final con Añadir al pedido» va dentro de «Listo», como en el Horno, para no alargar el recorrido con una pantalla vacía.
-- **Carne (pollo, ternera o mixto):** no tiene selector propio. Hoy la variante del Pedido la elige el pan. Para elegir pan y carne a la vez hace falta un segundo selector o una variante por combinación (por ejemplo «pita · pollo»). Queda **pendiente** y es decisión del usuario cuál prefiere.
+- **Carne (pollo, ternera o mixto):** hecho el 14/12 con las dos ideas del usuario a la vez: un **segundo selector** en la web y **una variante del plato por combinación** en el Pedido («Pita · Pollo»).
+- **Límite honrado:** el cono es la misma foto de carne para las tres; el pollo sólo se **tiñe** más claro (`tone`). Una textura propia de pollo necesitaría una imagen nueva (créditos de Nano Banana: decide el usuario).
 - **Relleno:** la ensalada «por capas» son montones recortados que caen sobre el pan, no capas de corte como Anatomía (Class 26). Con la pita, el relleno queda encima del borde del pan, no dentro del bolsillo, hasta que el fundido al pan cerrado lo resuelve.
 
 ## Medios
@@ -106,6 +116,6 @@ Las 13 imágenes son de **demostración** y se generaron con Nano Banana 3 por 9
 
 ## Prueba
 
-`tests/class53-doner-journey-e2e.mjs` tiene 34 comprobaciones y pasó 34/34 con red y 34/34 con recursos locales. Workflow: `.github/workflows/class53-doner-journey.yml`, con regresión de Obrador (Class 42), Pedido (Class 32) y grupos del Studio (Class 51).
+`tests/class53-doner-journey-e2e.mjs` tiene 41 comprobaciones y pasó 41/41 con red y 41/41 con recursos locales (14/12, con el selector de carne). Workflow: `.github/workflows/class53-doner-journey.yml`, con regresión de Obrador (Class 42), Pedido (Class 32) y grupos del Studio (Class 51).
 
 En la prueba de grupos del Studio (Class 51) se cambió una espera fija de 700 ms por esperar a que la pestaña elegida quede a la vista. Con la espera fija falló 1 de 3 veces en local, porque la barra se desplaza con suavidad.

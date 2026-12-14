@@ -5,13 +5,15 @@
 
    Lo propio de este motor:
      · PUBLICAR, textos, largo del recorrido, paralaje y velocidad de giro del cono;
-     · las SEIS ETAPAS: antetítulo, título y texto con {nombre}, {ensalada} y {salsas};
+     · las SEIS ETAPAS: antetítulo, título y texto con {nombre}, {carne}, {ensalada} y {salsas};
+     · las CARNES (segundo selector): nombre, tono del cono y si se ofrece;
      · el ASADOR (foto del aparato vacío) y dónde está su espetón (centro, alto y anchos del cono),
        la textura de la carne, la carne cortada, el cuchillo y la encimera;
      · la ENSALADA (cada ingrediente con su recorte) y las SALSAS (color, si sale marcada y el id
        del extra del plato que añade en el Pedido);
-     · los PANES (variantes): nombre, plato de la carta y su variante de precio, forma (bolsillo o
-       enrollado) y sus dos recortes (abierto y cerrado). «Ver en el asador ↗» lleva a ese pan. */
+     · los PANES: nombre, plato de la carta, la variante del plato para CADA carne (pan × carne
+       = una variante, p. ej. «Pita · Pollo»; «automática» la busca por el nombre), forma
+       (bolsillo o enrollado) y sus dos recortes (abierto y cerrado). «Ver en el asador ↗». */
 (() => {
   'use strict';
   const M=()=>window.RestaurantDonerModel,cfg=()=>window.RestaurantStudioConfig,
@@ -96,6 +98,7 @@
   /* variantes y extras del plato, tal y como los guarda el Pedido (Class 32) */
   function orderCfg(){return window.RestaurantOrderModel?.normalize?.(get('modules.order')??window.RestaurantDefaults?.modules?.order)||null}
   function variantOptions(dishId){const v=orderCfg()?.variants?.[dishId]||[];return [['','— la primera / sin variantes —'],...v.map(x=>[x.id,`${x.label||x.id}${x.price!==null&&x.price!==undefined?` · ${x.price}`:''}`])]}
+  function autoOptions(dishId){const o=variantOptions(dishId);o[0]=['','— automática (por el nombre de la carne) —'];return o}
   function extraOptions(){
     const o=orderCfg();if(!o)return [['','— sin extra —']];
     const ids=new Set(norm().products.map(p=>p.dishId).filter(Boolean));
@@ -111,7 +114,7 @@
       const w=(k,v)=>{const x=stagesRaw();x[i]={...x[i],[k]:v};set(`${KEY}.stages`,x.map(({id,kicker,title,text})=>({id,kicker,title,text})))};
       const mk=(label,k,rows=0)=>{const lab=el('label','dnjs-field');const c=rows?el('textarea'):el('input');if(rows)c.rows=rows;c.value=st[k]||'';c.dataset.dnjsStageField=`${st.id}:${k}`;
         c.addEventListener('change',()=>w(k,c.value));lab.append(el('span','',label),c);return lab};
-      card.append(el('strong','',st.kicker),mk('Antetítulo','kicker'),mk('Título','title'),mk('Texto ({nombre}, {ensalada}, {salsas})','text',2));
+      card.append(el('strong','',st.kicker),mk('Antetítulo','kicker'),mk('Título','title'),mk('Texto ({nombre}, {carne}, {ensalada}, {salsas})','text',2));
       return card;
     }));
   }
@@ -157,11 +160,28 @@
     add.onclick=()=>writeList('sauces',[...listRaw('sauces'),{id:`salsa-${Date.now().toString(36).slice(-4)}`,name:'Nueva salsa',color:'#e8d9b8',on:false}]);
     box.append(add);
   }
+  function renderMeats(){
+    const box=panel.querySelector('[data-dnjs-meats]');if(!box)return;
+    const s=norm();
+    box.replaceChildren(...s.meats.map((x,i)=>{
+      const card=el('div','dnjs-card');card.dataset.dnjsMeat=x.id;
+      const grid=el('div','dnjs-grid');
+      grid.append(text('Carne',x.name,v=>editItem('meats',i,o=>({...o,name:v})),{dnjsMeatField:`${i}:name`}),
+        text('Tono del cono (−1 oscura … 1 clara)',x.tone,v=>{const n=num(v);if(n!==undefined)editItem('meats',i,o=>({...o,tone:Math.max(-1,Math.min(1,n))}))},{dnjsMeatField:`${i}:tone`}),
+        check('Se ofrece',x.on,v=>editItem('meats',i,o=>({...o,on:v})),{dnjsMeatField:`${i}:on`}),
+        check('Marcada al empezar',s.startMeat===x.id,v=>set(`${KEY}.startMeat`,v?x.id:''),{dnjsMeatField:`${i}:start`}));
+      card.append(grid,tools('meats',i,s.meats.length));
+      return card;
+    }));
+    const add=button('Añadir carne','dnjsAddMeat');
+    add.onclick=()=>writeList('meats',[...listRaw('meats'),{id:`carne-${Date.now().toString(36).slice(-4)}`,name:'Nueva carne',tone:0,on:true}]);
+    box.append(add);
+  }
   /* las fichas abiertas siguen abiertas al volver a pintar (cada cambio de config repinta) */
   let opened=null;
   function renderProducts(){
     const box=panel.querySelector('[data-dnjs-products]');if(!box)return;
-    const s=norm(),rawList=listRaw('products'),opts=dishOptions();
+    const s=norm(),rawList=listRaw('products'),opts=dishOptions(),meatsOn=M().meats(s);
     const cards=[...box.querySelectorAll('details[data-dnjs-product]')];
     if(cards.length)opened=new Set(cards.filter(d=>d.open).map(d=>d.dataset.dnjsProduct));
     box.replaceChildren(...s.products.map((p,i)=>{
@@ -169,13 +189,17 @@
       const card=el('details','dnjs-card');card.dataset.dnjsProduct=p.id;card.open=opened?opened.has(p.id):i===0;
       const sum=el('summary');const dot=el('span','dnjs-dot');dot.style.background=p.accent;
       const ok=!!(p.media.abierto&&p.media.cerrado);
-      sum.append(dot,el('strong','',p.name),el('span','dnjs-badge',p.dishId?`carta: ${p.dishId}${p.variant?` · ${p.variant}`:''}`:'sin plato de la carta'),el('span','dnjs-badge',ok?'abierto y cerrado':'faltan fotos'));
+      /* qué carnes de este pan entran de verdad en el Pedido (la misma regla que el motor) */
+      const vs=orderCfg()?.variants?.[p.dishId]||[];
+      const fine=meatsOn.filter(m=>M().variantFor(p,m,vs).ok).length;
+      sum.append(dot,el('strong','',p.name),el('span','dnjs-badge',p.dishId?`carta: ${p.dishId}${meatsOn.length?` · ${fine}/${meatsOn.length} carnes con variante`:p.variant?` · ${p.variant}`:''}`:'sin plato de la carta'),el('span','dnjs-badge',ok?'abierto y cerrado':'faltan fotos'));
       const color=el('label','dnjs-field');const ci=el('input');ci.type='color';ci.value=p.accent;ci.dataset.dnjsProductField=`${i}:accent`;
       ci.onchange=()=>editItem('products',i,x=>({...x,accent:ci.value}));color.append(el('span','','Color'),ci);
       const grid=el('div','dnjs-grid');
       grid.append(text('Nombre',p.name,v=>editItem('products',i,x=>({...x,name:v})),{dnjsProductField:`${i}:name`}),
         select('Plato de la carta (su precio y su id van al Pedido)',opts,p.dishId,v=>editItem('products',i,x=>({...x,dishId:v,variant:''})),{dnjsProductField:`${i}:dishId`}),
-        select('Variante de precio del plato',variantOptions(p.dishId),p.variant,v=>editItem('products',i,x=>({...x,variant:v})),{dnjsProductField:`${i}:variant`}),
+        ...(meatsOn.length?meatsOn.map(m=>select(`Variante con ${m.name}`,autoOptions(p.dishId),p.variants[m.id]||'',v=>editItem('products',i,x=>{const vs={...(x.variants||{})};if(v)vs[m.id]=v;else delete vs[m.id];return {...x,variants:vs}}),{dnjsProductField:`${i}:variants:${m.id}`}))
+          :[select('Variante de precio del plato',variantOptions(p.dishId),p.variant,v=>editItem('products',i,x=>({...x,variant:v})),{dnjsProductField:`${i}:variant`})]),
         select('Forma',SHAPE,p.shape,v=>editItem('products',i,x=>({...x,shape:v})),{dnjsProductField:`${i}:shape`}),
         color,
         check('Abierto y cerrado con el mismo encuadre',p.registered,v=>editItem('products',i,x=>({...x,registered:v})),{dnjsProductField:`${i}:registered`}),
@@ -204,7 +228,7 @@
       :M().ready(n)?`Publicado con ${M().usable(n).length} pan(es).`
       :!n.scenes.asador||!n.meat.texture?'Publicado, pero falta la foto del asador o la textura de la carne: no se muestra.'
       :'Publicado, pero ningún pan tiene sus fotos abierto y cerrado: no se muestra.';
-    renderStages();renderScene();renderSalad();renderSauces();renderProducts();
+    renderStages();renderScene();renderSalad();renderSauces();renderMeats();renderProducts();
   }
 
   function build(){
@@ -212,7 +236,7 @@
     panel=el('section','studio-panel dnjs-panel');panel.dataset.panel='doner-journey';panel.hidden=true;
     const intro=el('div','panel-intro');
     intro.append(el('p','eyebrow','CLASS 53 · KEBAB'),el('h3','','Del asador al rollo'),
-      el('p','','Un recorrido con el scroll: la carne gira en vertical, se corta, cae en el pan con la ensalada, se añaden las salsas y se cierra. El cono gira de verdad (textura en un cilindro), sin vídeo. Al final se añade al Pedido con el plato, el pan como variante y las salsas como extras.'));
+      el('p','','Un recorrido con el scroll: la carne gira en vertical, se corta, cae en el pan con la ensalada, se añaden las salsas y se cierra. El cono gira de verdad (textura en un cilindro), sin vídeo. Al final se añade al Pedido con el plato, el pan y la carne como una variante («Pita · Pollo») y las salsas como extras.'));
     const P=KEY,s=norm();
     const g=el('div','dnjs-globals');
     const ready=el('p','studio-help dnjs-ready');ready.dataset.dnjsReady='1';
@@ -243,7 +267,9 @@
       .dnjs-panel .dnjs-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#1d1c1a}
       .dnjs-panel .dnjs-tools{display:flex;flex-wrap:wrap;gap:8px}`;
     panel.append(intro,g,el('h4','','Etapas'),mk('dnjsStages'),el('h4','','Asador, carne y encimera'),mk('dnjsScenes',''),
-      el('h4','','Ensalada'),mk('dnjsSalads'),el('h4','','Salsas'),mk('dnjsSauces'),el('h4','','Panes'),mk('dnjsProducts'),note,st);
+      el('h4','','Ensalada'),mk('dnjsSalads'),el('h4','','Salsas'),mk('dnjsSauces'),
+      el('h4','','Carnes'),el('p','studio-help','Segundo selector. Cada pan × carne es una variante del plato en el Pedido (p. ej. «Pita · Pollo»): elígela en cada pan. Si la combinación no está en la carta, no se puede añadir. Sin carnes, el selector no aparece.'),mk('dnjsMeats'),
+      el('h4','','Panes'),mk('dnjsProducts'),note,st);
     document.querySelector('#studio-scroll')?.append(panel);
     render();
   }
