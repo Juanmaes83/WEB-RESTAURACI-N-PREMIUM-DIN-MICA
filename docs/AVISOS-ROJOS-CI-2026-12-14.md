@@ -1,0 +1,58 @@
+# Avisos rojos de la CI · 14/12/2026 (para corregir en la otra cuenta)
+
+Petición del usuario (14/12): anotar **todos** los avisos rojos encontrados para corregirlos y que la
+plataforma no herede errores.
+
+## Resumen honrado
+
+- **151 comprobaciones en rojo** en 4 commits. Revisadas **una a una** por la API de GitHub
+  (`check-runs/{id}/annotations`): las 151 dicen lo mismo:
+  > «The job was not started because an Actions budget is preventing further use.»
+- Es decir: **ningún trabajo llegó a ejecutarse**. 0 pasos, ~2 s. No hay un solo fallo de código
+  demostrado por la CI… pero **tampoco hay prueba de que estén en verde**. Que no fallen no
+  significa que pasen: hay que relanzarlas cuando haya presupuesto.
+- **Causa:** presupuesto de GitHub Actions del plan agotado (repo privado, ~2.000 min/mes). No lo
+  arregla el código ni Claude: se renueva con el ciclo de facturación o subiendo el límite de gasto
+  (GitHub → Settings → Billing and plans → Spending limits / Budgets).
+- **Lo que sí se ha hecho para que no vuelva a pasar:** #163 (fusionado en `main` el 14/12 sin CI,
+  con permiso expreso del usuario) recorta cada push de ~43 trabajos (~190 min) a ~5–6.
+
+## Lista completa por commit
+
+| Commit | PR | Rojos | Comprobaciones |
+|---|---|---|---|
+| `218dd27` | #162 Kebab (merge de main) | 43 | anatomy, chromatic, class5, class6, class8-menu-orbit, class27–class53 (todas), class50-studio-gallery, class51-studio-nav, contract, hornada, intelligence, motion-race, native-product-engines, performance-contract, public-product, release-d, seo-foundation, smoke, studio-preview |
+| `dd65437` | #162 Kebab (selector de carne) | 43 | las mismas 43 |
+| `778e2a3` | #162 Kebab (CI ya recortada) | 6 | humo, smoke, class51-studio-nav, class52, class53, performance-contract |
+| `dc01531` | #163 Recorte de CI (fusionado) | 59 | anatomy, beverage, cabeceras, caja-regalo, chromatic, cinta-colgada, class24, class25, class27–class52, class50-studio-gallery, class51-studio-nav, class8-menu-orbit, contract, gate, hero-cls, hornada, humo, integration, kinetic-clean-port, media-picker, nami, native-product-engines, page-seo-contract, pedido-experiencias, pedido-pizza, performance-contract, presets-demo, project06-phase2, raw-html-http-contract, remote-resources, smoke |
+
+(`Vercel Preview Comments` en verde en los cuatro; las vistas previas de Vercel se despliegan bien.)
+
+## Qué está verificado en LOCAL y qué NO
+
+Verificado en local (Playwright, en los dos modos salvo donde se indica), 14/12:
+
+| Prueba | Resultado |
+|---|---|
+| `tests/pr-smoke.mjs` (26 módulos a la vez, portada escritorio/móvil, Studio) | 5/5 |
+| `tests/class53-doner-journey-e2e.mjs` (Kebab) | 41/41 |
+| `tests/class52-oven-journey-e2e.mjs` (Horno) | 28/28 (red) |
+| `tests/class51-studio-nav-groups-e2e.mjs` | 30/30 (recursos locales) |
+| `tests/class32-order-e2e.mjs` (Pedido) | 66/66 (red) |
+| `scripts/class4-static-check.mjs` | PASS |
+
+**NO verificado en local en esta sesión** (≈50 workflows restantes): todo lo demás de la tabla. Su
+último verde conocido es el de #161 (43/43 en verde el 13–14/12, antes de agotarse el presupuesto).
+Desde entonces sólo han cambiado: el Kebab (archivos nuevos `class53-*`, `styles-v53.css`,
+`assets/kebab/`), `class4-config.js` y `class4-runtime-guard.js` (añadidos), y los workflows.
+
+## Qué hacer en la otra cuenta (en orden)
+
+1. Con presupuesto disponible: **Actions → «Batería completa (a mano)» → rama `feature/kebab-class53`**.
+   Lanza todos los workflows; cuesta ~150–190 min una vez.
+2. Cada rojo que salga **con pasos ejecutados** (no «budget») es un fallo real: causa raíz, arreglo,
+   prueba en los dos modos. Nunca saltar ni desactivar pruebas; relanzar un trabajo como mucho una vez.
+3. Mismo paso sobre `main` (para cubrir #163, fusionado sin CI).
+4. Si no hay presupuesto: correr en local, en serie y en los dos modos, los `tests/*.mjs` de cada
+   workflow (cada `.github/workflows/*.yml` dice cuáles).
+5. Fusionar #162 sólo con todo en verde y CLEAN.
