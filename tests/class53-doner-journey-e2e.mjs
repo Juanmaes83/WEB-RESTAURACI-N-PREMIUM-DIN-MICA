@@ -164,8 +164,16 @@ try{
   await page.evaluate(()=>{window.RestaurantOrder.clear?.();window.RestaurantOrder.close?.();window.RestaurantDonerJourney.select('pita')});
 
   /* 7 · fuera de pantalla no corre nada */
-  await page.evaluate(()=>{window.RestaurantDonerJourney.paintAt(null);window.scrollTo(0,0)});
-  await page.waitForTimeout(700);
+  await page.evaluate(()=>{
+    window.RestaurantDonerJourney.paintAt(null);
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+  // El observador de intersección se entrega después del desplazamiento.
+  await page.waitForFunction(()=>{
+    const section=document.getElementById('doner-journey');
+    const state=window.RestaurantDonerJourney.state();
+    return section&&section.getBoundingClientRect().top>=innerHeight&&!state.visible&&!state.looping;
+  },null,{timeout:5000});
   s=await st();
   check('rendimiento · con la sección fuera de la vista el bucle de giro está parado',!s.visible&&!s.looping,JSON.stringify({visible:s.visible,looping:s.looping}));
 
