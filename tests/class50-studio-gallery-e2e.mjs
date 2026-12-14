@@ -36,8 +36,13 @@ const onDisk=(function walk(d){return fs.readdirSync(d,{withFileTypes:true}).fla
 const CAT=JSON.parse(fs.readFileSync(path.join(ROOT,'assets','biblioteca','catalogo.json'),'utf8'));
 const catFiles=Object.values(CAT.familias).flat().map(x=>x.file);
 check('catálogo · cada imagen del disco está catalogada y cada entrada existe',
-  onDisk.every(f=>catFiles.includes(f))&&catFiles.every(f=>onDisk.includes(f))&&new Set(catFiles).size===catFiles.length,
-  `${catFiles.length} catalogadas · ${onDisk.length} en disco`);
+  onDisk.every(f=>catFiles.includes(f))&&catFiles.every(f=>fs.existsSync(path.join(ROOT,f)))&&new Set(catFiles).size===catFiles.length,
+  `${catFiles.length} catalogadas · ${onDisk.length} de la biblioteca en disco`);
+/* 14/12/2026 · la biblioteca también ofrece las imágenes de los motores (familias motor-*), p. ej. las pizzas */
+const motorFams=Object.keys(CAT.familias).filter(f=>f.startsWith('motor-'));
+check('catálogo · incluye las imágenes de los motores (pizzas, horno, kebab)',
+  ['motor-pizza-motion','motor-oven-journey','motor-kebab'].every(f=>CAT.familias[f]?.length)&&CAT.familias['motor-pizza-motion'].some(x=>/margarita/.test(x.file)),
+  `${motorFams.length} familias de motor`);
 
 async function boot(page){
   const errors=[];

@@ -102,6 +102,14 @@
     return copy;
   }
 
+  /* imágenes base de MAREA (portada, origen, ambiente, chef): fotos propias de MAREA del proyecto */
+  const MAREA_MEDIA = {
+    hero: '/assets/immersive-visit/marea-terraza.webp',
+    origin: '/assets/process-story/marea/arroz-a-banda.webp',
+    atmosphere: '/assets/immersive-visit/marea-barra.webp',
+    chef: '/assets/immersive-visit/marea-cocina.webp'
+  };
+
   async function seed(name) {
     if (name === 'LÚMINA') return structuredClone(window.RestaurantDefaults);
     const response = await fetch('/presets/MAREA-CLASS06.json');
@@ -117,7 +125,7 @@
       depthCarousel: {...dish.depthCarousel, ...direction[index]}
     }));
     config.media = Object.fromEntries(Object.keys(window.RestaurantDefaults.media)
-      .map(slot => [slot, {type:'image', url:'', ...config.media?.[slot]}]));
+      .map(slot => [slot, {type:'image', url:MAREA_MEDIA[slot] || '', ...config.media?.[slot]}]));
     return config;
   }
 

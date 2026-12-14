@@ -106,6 +106,14 @@ try {
   for (const [name, motion] of [['LÚMINA', 'depth-carousel'], ['MAREA', 'elegant']]) {
     await first.getByRole('button', {name:'Crear ' + name}).click();
     await first.waitForURL(/restaurant=[^&]+/);
+    if (name === 'MAREA') {
+      /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA */
+      const media = await first.evaluate(async () => Promise.all(['hero', 'origin', 'atmosphere', 'chef'].map(async slot => {
+        const url = window.RestaurantStudioConfig.get('media')?.[slot]?.url || '';
+        return {slot, url, ok: !!url && (await fetch(url)).ok};
+      })));
+      for (const m of media) assert.ok(m.ok && /marea/.test(m.url), `MAREA · imagen base de ${m.slot}: ${m.url || 'vacía'}`);
+    }
     await studio(first, 'motion');
     await first.locator('#motion-orbital-style').selectOption(motion);
     if (name === 'LÚMINA') {
