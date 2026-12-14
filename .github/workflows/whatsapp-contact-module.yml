@@ -1,15 +1,6 @@
 name: WhatsApp Contact Module
 
 on:
-  push:
-    branches: [feat/whatsapp-contact-module-lab]
-    paths:
-      - 'class18-whatsapp-contact.js'
-      - 'styles-v18.css'
-      - 'labs/module-whatsapp-contact/**'
-      - 'docs/MODULE-WHATSAPP-CONTACT.md'
-      - 'tests/class18-whatsapp-contact-contract.mjs'
-      - '.github/workflows/whatsapp-contact-module.yml'
   pull_request:
     paths:
       - 'class18-whatsapp-contact.js'
@@ -19,6 +10,11 @@ on:
       - 'tests/class18-whatsapp-contact-contract.mjs'
       - '.github/workflows/whatsapp-contact-module.yml'
   workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   contract:

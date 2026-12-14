@@ -5,17 +5,18 @@ on:
     paths:
       - 'class40-relight-*.js'
       - 'styles-v40.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'presets/MAREA-LUZ-RASANTE.json'
       - 'assets/relight/**'
       - 'tests/class40-*.mjs'
       - 'tests/record-relight-video.mjs'
       - 'tests/support/local-resources.mjs'
       - '.github/workflows/class40-relight.yml'
-  push:
-    branches:
-      - feature/luz-rasante
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class40:
@@ -30,6 +31,11 @@ jobs:
         run: |
           for f in class40-relight-model.js class40-relight-engine.js class40-relight-studio.js class4-runtime-guard.js class4-config.js tests/class40-relight-e2e.mjs tests/record-relight-video.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-LUZ-RASANTE.json','utf8'));JSON.parse(require('fs').readFileSync('assets/relight/PROVENANCE.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

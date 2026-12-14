@@ -56,7 +56,8 @@
     labels:{
       hint:'Saca una botella de la estantería',all:'Todos',back:'Volver a la estantería',
       prev:'Anterior',next:'Siguiente',glass:'Copa',bottle:'Botella',vintage:'Añada',grape:'Uva',
-      pairs:'Marida con',sound:'Sonido',count:'{n} referencias',ask:'Consultar',pull:'Sacar {name}'
+      pairs:'Marida con',sound:'Sonido',count:'{n} referencias',ask:'Consultar',pull:'Sacar {name}',
+      add:'Añadir',addAria:'Añadir {serving} de {name} al pedido'
     },
     types:[],
     wines:[],

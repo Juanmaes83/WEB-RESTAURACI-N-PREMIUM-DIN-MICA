@@ -156,7 +156,7 @@
     });
     /* marcas: cada paso si son pocos; si no, los límites de los tramos */
     const steps=Math.round((s.scale.max-s.scale.min)/s.scale.step);
-    const marks=steps<=20?Array.from({length:steps+1},(_,k)=>s.scale.min+k*s.scale.step):[s.scale.min,...s.bands.map(b=>b.upTo)];
+    const marks=steps<=20&&!X.isLog(s)?Array.from({length:steps+1},(_,k)=>s.scale.min+k*s.scale.step):[s.scale.min,...s.bands.map(b=>b.upTo)];
     marks.forEach(v=>{const a=X.angle(s,v),[x0,y0]=pt(a,R-W/2-4),[x1,y1]=pt(a,R-W/2-10);
       refs.ticks.append(svg('line',{class:'mt-tick',x1:x0.toFixed(2),y1:y0.toFixed(2),x2:x1.toFixed(2),y2:y1.toFixed(2)}))});
     [[s.scale.min,'start'],[s.scale.max,'end']].forEach(([v,anchor])=>{
@@ -241,7 +241,7 @@
     if(!it||it.value===null){refs.num.textContent=s.labels.noData;return}
     const settled=needle.a===needle.target;
     const v=settled?it.value:Math.min(s.scale.max,Math.max(s.scale.min,X.valueAt(s,needle.a)));
-    refs.num.textContent=X.format(s,settled?v:Math.round(v/s.scale.step)*s.scale.step,lang());
+    refs.num.textContent=X.format(s,settled?v:X.spinValue(s,v),lang());
   }
   function aim(){
     const it=item(active);

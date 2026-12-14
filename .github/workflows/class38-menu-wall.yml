@@ -5,16 +5,17 @@ on:
     paths:
       - 'class38-menu-wall-*.js'
       - 'styles-v38.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'presets/MAREA-MENU-WALL.json'
       - 'assets/menu-wall/**'
       - 'tests/class38-*.mjs'
       - 'tests/support/local-resources.mjs'
       - '.github/workflows/class38-menu-wall.yml'
-  push:
-    branches:
-      - feature/muro-carta
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class38:
@@ -29,6 +30,11 @@ jobs:
         run: |
           for f in class38-menu-wall-model.js class38-menu-wall-engine.js class38-menu-wall-studio.js class4-runtime-guard.js class4-config.js tests/class38-menu-wall-e2e.mjs tests/record-menu-wall-video.mjs; do node --check "$f"; done
           for j in presets/MAREA-MENU-WALL.json assets/menu-wall/marea/PROVENANCE.json assets/menu-wall/lumina/PROVENANCE.json; do node -e "JSON.parse(require('fs').readFileSync('$j','utf8'))"; done
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

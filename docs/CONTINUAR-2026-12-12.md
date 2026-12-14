@@ -1,6 +1,46 @@
-# Continuar el trabajo (estado al 13/12/2026, noche)
+# Continuar el trabajo (estado al 14/12/2026)
+
+## Corte de la validación local · 14/12/2026
+
+**Matriz completa.** Consultar el [registro final](REANUDAR-CIERRE-CI.md), la [matriz por rama](MATRIZ-CI-LOCAL-2026-12-14.md) y los [diagnósticos](AVISOS-ROJOS-CI-2026-12-14.md). No reiniciar la batería histórica. Los controles de #165 y #166 ya están en main. El PR de integración es #162, con las correcciones y documentación de #164 y #167–#170. El estado remoto de #162 y el despliegue de su SHA son la referencia para el cierre. Los apartados siguientes son notas históricas.
 
 Nota de continuidad para retomar en otra sesión o cuenta de Claude Code. Repo: `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`. Producción (`main`): https://restaurant-class20-review.vercel.app
+
+## Actualización 14/12/2026: CI recortada (repo privado) y Kebab en su PR
+
+- **CI con menos minutos** (aprobado por el usuario: «APOSTAMOS POR LA OPCIÓN 2, Seguir privado»): en cada PR sólo el workflow del motor tocado, el humo (`tests/pr-smoke.mjs`) y class4-smoke; un push nuevo cancela el anterior; Chromium en caché; **batería completa a mano** antes de fusionar (Actions → «Batería completa (a mano)»). Detalle en `docs/CI-RECORTE.md`. Rama `ci/recorte-minutos`.
+- **Kebab (Class 53): PR #162**, sin CI por el presupuesto de Actions agotado (14/12). El selector de carne híbrido está implementado en #162 (pan × carne → una variante de Class 32, p. ej. «Pita · Pollo»). Sigue pendiente la fusión tras validar la integración.
+- **Horno (Class 52): fusionado** en #161.
+
+## Actualización 13/12/2026 (noche, 2): tres arreglos y dos motores nuevos aprobados
+
+| PR | Qué | Estado |
+|---|---|---|
+| #157 | Precio de Pizza con «€» en la ficha y en la vitrina (`RestaurantProductDetail.priceLabel`). | fusionada |
+| #158 | Dish Stage y Product Rail muestran el nombre traducido (como la bolsa); Dish Stage por fin lee la carta del proyecto (orden de scripts en `experiences/_source/dish-stage.html`). | abierta, CI en curso |
+| #159 | Studio «Pedido»: grupo «Pizzas (Pizza Slice Orbit)» con variantes, extras y hornada por pizza; `RestaurantOrder.pizzas()`. | abierta, CI en curso |
+
+- **#157, #158 (con la prueba phase-1c endurecida: esperaba 800 ms fijos a la pestaña «Motion»), #159 y #160: fusionadas** con CI en verde y CLEAN (13–14/12).
+- **Horno (Class 52): fusionado** (PR #161, 14/12; ver `docs/CLASS-52-OVEN-JOURNEY.md`). El primer rojo de CI destapó un fallo real del Studio: al repintar el panel se cerraban las fichas abiertas; arreglado.
+- **Kebab (Class 53): hecho** en `feature/kebab-class53` (ver `docs/CLASS-53-DONER-JOURNEY.md`): PR abierto, se fusiona con CI en verde y CLEAN. **Carne, hecho el 14/12** (decisión del usuario): segundo selector (pollo / ternera / mixto) y cada pan × carne es UNA variante del plato en el Pedido («Pita · Pollo»); una combinación sin variante no se añade. 41/41 en los dos modos; Class 32 66/66, Class 52 28/28, Class 51 30/30, estática PASS. PR #162 sin CI hasta que se renueve el presupuesto de Actions.
+- **Aprobado por el usuario (13/12, noche): dos motores nuevos, PENDIENTES.** Horno (Class 52) y Kebab / asador vertical (Class 53), en scroll y aditivos, con la skill `nano-banana-parallax` (demolab de Google) para el paralaje. Detalle y orden en `ESTADO-MOTORES-Y-PENDIENTES.md`, sección 15. Primero el Horno.
+
+## Actualización 13/12/2026 (tarde): pendientes técnicos
+
+| PR | Qué | Estado |
+|---|---|---|
+| #151 | Fallo en producción: las ediciones del Studio se perdían desde la 2.ª recarga (`project-model.js`, desde `61f94e8`). | fusionada |
+| #152 | Vinos de la Bodega en el Pedido, por copa y botella (`bodega:<vino>:copa/botella`). | fusionada |
+| rama `feature/pedido-variantes` | Variantes de precio (media/entera) en el Pedido y en la Mesa giratoria. Con red: Pedido 66/66 y Mesa 50/50. | PR abierta. Falta confirmar el modo local y CI verde y CLEAN para fusionar |
+
+- **Supabase #60 y #62:** al día con `main` (incluida #151), conflictos de #62 resueltos, SQL probado en PGlite, CI verde y CLEAN. Siguen en borrador. Falta lo que decide el usuario: un proyecto Supabase dedicado (no usar `rubik-preview`), las variables de Vercel Preview `RESTAURANT_SANDBOX_URL` y `RESTAURANT_SANDBOX_PUBLISHABLE_KEY`, y una prueba entre dos equipos.
+- **CI intermitente de Studio Real Preview: cerrada.** Fallaba el 9 % (14 de 156 ejecuciones, 9–11/12), siempre al cambiar a Half Orbit. Desde el 11/12 a las 21:39 lleva 103 ejecuciones en verde, más 12 locales.
+- **Usuario:** aceptar las condiciones de MET Norway (https://api.met.no/doc/TermsOfService), porque ya es la fuente de serie en producción.
+- **Siguiente, por orden:**
+  1. fusionar `feature/pedido-variantes`;
+  2. ~~llevar el bloque de pedido a las fichas de Pizza, Dish Stage y Product Rail~~ — hecho el 13/12 (Pizza: PR #155; Dish Stage y Product Rail: rama `feature/pedido-ficha-experiencias`);
+  3. ~~poner el medidor de picante en escala logarítmica~~ — hecho el 13/12 (rama `feature/medidor-log`);
+  4. después, lo que dependa del restaurante (fotos y precios reales).
 
 ## Actualización 13/12/2026 (noche): los cuatro encargos del usuario
 

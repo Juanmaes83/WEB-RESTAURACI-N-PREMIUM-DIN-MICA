@@ -1,0 +1,194 @@
+{
+  "asador": {
+    "file": "assets/kebab/asador.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 89402,
+    "sha256Png": "c7da1fbbd89aa9cbb5479eebb23e4c202c1fa8f7d3bcf4daa03f051f96caa34a"
+  },
+  "encimera": {
+    "file": "assets/kebab/encimera.webp",
+    "size": [
+      1920,
+      1080
+    ],
+    "bytes": 77718,
+    "sha256Png": "94a87a638ba0312dda449f6520e033b9fe21957a1d1cfb9fd12ae9634cd2dc08"
+  },
+  "textura": {
+    "file": "assets/kebab/textura.webp",
+    "size": [
+      933,
+      640
+    ],
+    "bytes": 172538,
+    "seamless": "x",
+    "sha256Png": "c451fd9da07d522114b6d7b7dd62563aaa483c40ba6aaafdf62a69ff07ca59cd"
+  },
+  "cuchillo": {
+    "file": "assets/kebab/cuchillo.webp",
+    "size": [
+      278,
+      1946
+    ],
+    "bytes": 32030,
+    "anchor": {
+      "x": 0.498,
+      "y": 0.5,
+      "size": 0.629,
+      "h": 0.947
+    },
+    "sha256Png": "a156c6889d4b12c3c7b0bbd1efec507e2ba91420974b3cbee49942051f1b6a5e"
+  },
+  "laminas": {
+    "file": "assets/kebab/laminas.webp",
+    "size": [
+      900,
+      524
+    ],
+    "bytes": 82936,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.943,
+      "h": 0.902
+    },
+    "sha256Png": "2380504026fa35b55ff3bf6f936831f1c319733ee0e1e9482a7702788c2375bb"
+  },
+  "lechuga": {
+    "file": "assets/kebab/lechuga.webp",
+    "size": [
+      760,
+      459
+    ],
+    "bytes": 48270,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.944,
+      "h": 0.907
+    },
+    "sha256Png": "f7678d0dad82b2e8a25433a0f11ac329b606161c4a8d6c293cee3439f8bc463f"
+  },
+  "tomate": {
+    "file": "assets/kebab/tomate.webp",
+    "size": [
+      760,
+      463
+    ],
+    "bytes": 43794,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.499,
+      "size": 0.933,
+      "h": 0.89
+    },
+    "sha256Png": "57f53e8c48d37007d0b99b1f0dc788aa1355ffeaa3533964527fb14e4e6c4026"
+  },
+  "cebolla": {
+    "file": "assets/kebab/cebolla.webp",
+    "size": [
+      760,
+      445
+    ],
+    "bytes": 51216,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.499,
+      "size": 0.923,
+      "h": 0.868
+    },
+    "sha256Png": "2f64a4804c2b311e117eb2f36d9ad9f1f056f318d083fe1d049a684e69e46999"
+  },
+  "lombarda": {
+    "file": "assets/kebab/lombarda.webp",
+    "size": [
+      760,
+      438
+    ],
+    "bytes": 62282,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.499,
+      "size": 0.935,
+      "h": 0.887
+    },
+    "sha256Png": "178d21b42671a535dd38f133399c6343379ed9148febc8a1f537d77f5da5c520"
+  },
+  "pita-abierta": {
+    "file": "assets/kebab/pita-abierta.webp",
+    "size": [
+      1000,
+      517
+    ],
+    "bytes": 76274,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.499,
+      "size": 0.947,
+      "h": 0.896
+    },
+    "sha256Png": "dc86f91403a9c94c510b22732723ec7ae3d795900f765ac020546c9ff69c7cd3"
+  },
+  "pita-cerrada": {
+    "file": "assets/kebab/pita-cerrada.webp",
+    "size": [
+      1000,
+      517
+    ],
+    "bytes": 86502,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.947,
+      "h": 0.898
+    },
+    "sha256Png": "9db9a396904c41f37cb15bf87d5d34a40fd800d8985a9eacbc64cde6540351a4"
+  },
+  "pita": {
+    "pair": [
+      "pita-abierta",
+      "pita-cerrada"
+    ],
+    "iou": 0.9982
+  },
+  "durum-abierto": {
+    "file": "assets/kebab/durum-abierto.webp",
+    "size": [
+      1000,
+      729
+    ],
+    "bytes": 74194,
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5,
+      "size": 0.947,
+      "h": 0.927
+    },
+    "sha256Png": "820e0e0b25749a2950ea06047b4d377cb1a6f16504b36d29e8b6120bc448d21d"
+  },
+  "durum-cerrado": {
+    "file": "assets/kebab/durum-cerrado.webp",
+    "size": [
+      1000,
+      729
+    ],
+    "bytes": 78700,
+    "anchor": {
+      "x": 0.503,
+      "y": 0.51,
+      "size": 0.881,
+      "h": 0.812
+    },
+    "sha256Png": "e4da5b179abdcf7319398657d080a158774ab2260bc9714615631121b1cfd901"
+  },
+  "durum": {
+    "pair": [
+      "durum-abierto",
+      "durum-cerrado"
+    ],
+    "iou": 0.63
+  }
+}

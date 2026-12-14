@@ -6,12 +6,16 @@ on:
       - 'rubik-seo-geo-*.js'
       - 'scripts/seo-geo-materialize-public.cjs'
       - 'tests/seo-geo-*.cjs'
-      - 'index.html'
       - 'vercel.json'
       - 'docs/SEO-GEO-*.md'
       - 'docs/ROADMAP-RESTAURANT-EXPERIENCE-ENGINE.md'
       - '.github/workflows/seo-geo-hardening-a.yml'
   workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   raw-html-http-contract:

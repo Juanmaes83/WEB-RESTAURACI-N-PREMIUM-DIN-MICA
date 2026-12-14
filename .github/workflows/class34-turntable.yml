@@ -4,15 +4,17 @@ on:
   pull_request:
     paths:
       - 'class34-turntable-*.js'
+      - 'class32-order-*.js'
       - 'styles-v34.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'presets/MAREA-TURNTABLE.json'
       - 'tests/class34-*.mjs'
       - '.github/workflows/class34-turntable.yml'
-  push:
-    branches:
-      - feature/mesa-giratoria
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class34:
@@ -26,6 +28,11 @@ jobs:
         run: |
           for f in class34-turntable-model.js class34-turntable-engine.js class34-turntable-studio.js class4-runtime-guard.js class4-config.js tests/class34-turntable-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-TURNTABLE.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Install Playwright Chromium
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

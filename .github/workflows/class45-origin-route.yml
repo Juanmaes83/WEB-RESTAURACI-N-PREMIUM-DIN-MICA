@@ -5,15 +5,15 @@ on:
     paths:
       - 'class45-origin-route.js'
       - 'styles-v45.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'class5-studio-motion.js'
-      - 'app-v4.js'
       - 'tests/class45-*.mjs'
       - '.github/workflows/class45-origin-route.yml'
-  push:
-    branches:
-      - feature/ruta-dorada
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class45:
@@ -27,6 +27,11 @@ jobs:
       - name: Comprobación de sintaxis
         run: |
           for f in class45-origin-route.js class4-runtime-guard.js class4-config.js class5-studio-motion.js tests/class45-origin-route-e2e.mjs; do node --check "$f"; done
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium-webkit
       - name: Instalar Playwright (Chromium y WebKit) y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

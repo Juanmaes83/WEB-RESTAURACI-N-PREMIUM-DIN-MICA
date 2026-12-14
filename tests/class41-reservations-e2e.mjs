@@ -273,6 +273,9 @@ let consoleErrors=[];
   s=await st(page);
   check('solicitud · el reservado ofrece «Solicitar esta mesa», no «Reservar»',s.selected==='r1'&&s.actions.includes('request')&&!s.actions.includes('hold'));
   await act(page,'request').click();
+  // El formulario programa el foco al abrir. Esperarlo antes de escribir en los dos campos.
+  await page.waitForFunction(()=>window.RestaurantReservations.state().phase==='requesting'&&
+    document.activeElement?.matches('#reservations .rv-form input[name="name"]'),null,{timeout:5000});
   await fillForm(page,{name:'Grupo Prueba',email:'grupo@example.com'});await phase(page,'requested');
   s=await st(page);
   check('solicitud · queda pendiente con referencia',s.phase==='requested'&&s.booking?.status==='pending');

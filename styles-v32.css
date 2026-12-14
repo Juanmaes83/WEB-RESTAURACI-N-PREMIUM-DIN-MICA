@@ -13,17 +13,20 @@
 @keyframes ord-pop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 /* dentro de la ficha (la ficha tapa la barra superior) */
 .ord-bag-detail{position:fixed;top:22px;left:22px;z-index:6;background:rgba(8,8,7,.7);backdrop-filter:blur(12px)}
-html:not([data-dish-detail="open"]) .ord-bag-detail{display:none}
+html:not([data-dish-detail="open"]):not([data-product-detail="open"]) .ord-bag-detail{display:none}
+html[data-product-detail="open"]:not([data-dish-detail="open"]) #dish-detail .ord-bag-detail{display:none}
 
 /* bloque de la ficha */
 .ord-block{margin:22px 0 6px;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:14px;color:var(--paper,#ece6da)}
-.ord-extras{border:0;margin:0;padding:0;display:grid;gap:8px}
-.ord-extras legend{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
-.ord-extra{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid rgba(255,255,255,.14);
+.ord-extras,.ord-variants{border:0;margin:0;padding:0;display:grid;gap:8px}
+.ord-extras legend,.ord-variants legend{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.ord-extra,.ord-variant{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid rgba(255,255,255,.14);
   border-radius:12px;cursor:pointer;font-size:14px}
-.ord-extra:has(input:checked){border-color:var(--accent,#d8ff4f);background:rgba(255,255,255,.05)}
-.ord-extra input{accent-color:var(--accent,#d8ff4f);width:16px;height:16px}
-.ord-extra b{font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+.ord-extra:has(input:checked),.ord-variant:has(input:checked){border-color:var(--accent,#d8ff4f);background:rgba(255,255,255,.05)}
+.ord-extra input,.ord-variant input{accent-color:var(--accent,#d8ff4f);width:16px;height:16px}
+.ord-extra b,.ord-variant b{font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
+.ord-variants{margin-bottom:4px}
+.ord-variant-label{display:block;font-size:12px;opacity:.85}
 .ord-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .ord-qty{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
 .ord-qty button{width:40px;height:44px;border:0;background:transparent;color:inherit;font-size:18px;cursor:pointer}
@@ -33,6 +36,19 @@ html:not([data-dish-detail="open"]) .ord-bag-detail{display:none}
   font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .ord-add-total{font-variant-numeric:tabular-nums}
 .ord-reason{margin:0;font-size:14px;opacity:.75}
+/* la ficha propia de Pizza (Class 21) es clara: el bloque se pinta en tinta, no en papel */
+.upd-copy .ord-block{color:#151513;border-top-color:rgba(0,0,0,.12)}
+.upd-copy .ord-extra,.upd-copy .ord-variant{border-color:rgba(0,0,0,.14)}
+.upd-copy .ord-extra:has(input:checked),.upd-copy .ord-variant:has(input:checked){border-color:#151513;background:rgba(0,0,0,.04)}
+.upd-copy .ord-extra input,.upd-copy .ord-variant input{accent-color:#151513}
+.upd-copy .ord-qty{border-color:rgba(0,0,0,.2)}
+.upd-copy .ord-add{background:#151513;color:#faf7f1}
+#product-detail .ord-bag-detail{z-index:3}
+/* experiencias en la shell (Dish Stage, Product Rail): la bolsa se abre por encima de la shell, y en la ficha del
+   iframe el botón de la bolsa se ve (allí no hay #dish-detail) */
+html[data-experience-shell] .ord-drawer{z-index:320}
+html[data-experience-shell] .ord-ghost{z-index:330}
+html[data-order-frame] .ord-bag-detail.ord-bag-detail{display:inline-flex}
 
 /* bolsa */
 .ord-drawer{position:fixed;inset:0;z-index:220;visibility:hidden;pointer-events:none}

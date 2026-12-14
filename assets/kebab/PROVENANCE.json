@@ -1,0 +1,295 @@
+{
+  "module": "modules.doner (Class 53 · Del asador al rollo)",
+  "status": "DEMO — imágenes generadas, no son fotos del restaurante",
+  "generated": "2026-12-14",
+  "method": "Planos según la skill nano-banana-parallax (demolab): fondos opacos 16:9 (asador VACÍO: el cono de carne se dibuja en CSS con la textura), recortes RGBA limpiados de motas y la pita cerrada generada con la abierta como referencia. Preparación: scripts/kebab/build-assets.py.",
+  "registration": {
+    "pita": 0.9982,
+    "durum": 0.63,
+    "note": "La pita cerrada está registrada con la abierta (IoU de siluetas ≈ 1): se funden en sitio. El dürüm cerrado es otra composición (enrollado y cortado): el cierre es un fundido."
+  },
+  "totalCredits": 9.75,
+  "items": [
+    {
+      "file": "assets/kebab/asador.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "a8a72cd0-8d93-472a-870d-ea806feef887",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Kebab shop vertical rotisserie grill at night, front view: stainless-steel vertical grill, glowing infrared burners, vertical skewer in the exact centre with NO meat, drip tray, dark tiled wall.",
+      "credits": 0.75,
+      "sha256Png": "c7da1fbbd89aa9cbb5479eebb23e4c202c1fa8f7d3bcf4daa03f051f96caa34a",
+      "size": [
+        1920,
+        1080
+      ],
+      "bytesWebp": 89402
+    },
+    {
+      "file": "assets/kebab/textura.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "2ac550bd-bbbc-4a9d-bfe5-4b497bdd9636",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Flat orthographic close-up texture of the surface of a roasted doner meat cone, edge to edge, even light, horizontally seamless (made continuous in build-assets.py).",
+      "credits": 0.75,
+      "sha256Png": "c451fd9da07d522114b6d7b7dd62563aaa483c40ba6aaafdf62a69ff07ca59cd",
+      "size": [
+        933,
+        640
+      ],
+      "bytesWebp": 172538
+    },
+    {
+      "file": "assets/kebab/laminas.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "2af95169-f4db-4e6a-97d6-9c7f44ccb587",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Small loose pile of freshly shaved thin doner meat slices, 35-degree elevation. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "2380504026fa35b55ff3bf6f936831f1c319733ee0e1e9482a7702788c2375bb",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "size": 0.943,
+        "h": 0.902
+      },
+      "size": [
+        900,
+        524
+      ],
+      "bytesWebp": 82936
+    },
+    {
+      "file": "assets/kebab/cuchillo.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "298610ff-a986-4620-86fc-86b1c82df568",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Long doner carving knife, vertical, blade down, no hand. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "a156c6889d4b12c3c7b0bbd1efec507e2ba91420974b3cbee49942051f1b6a5e",
+      "anchor": {
+        "x": 0.498,
+        "y": 0.5,
+        "size": 0.629,
+        "h": 0.947
+      },
+      "size": [
+        278,
+        1946
+      ],
+      "bytesWebp": 32030
+    },
+    {
+      "file": "assets/kebab/encimera.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "6c737272-2859-49b9-b816-0f11fc4f5e7d",
+      "background": "opaque",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Empty stainless-steel kebab prep counter, 35-degree elevation, salad trays and sauces out of focus behind.",
+      "credits": 0.75,
+      "sha256Png": "94a87a638ba0312dda449f6520e033b9fe21957a1d1cfb9fd12ae9634cd2dc08",
+      "size": [
+        1920,
+        1080
+      ],
+      "bytesWebp": 77718
+    },
+    {
+      "file": "assets/kebab/pita-abierta.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "6c90bdb8-2cc7-4fcc-a18f-a6badf6f122b",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Turkish pide pita opened like a pocket, empty, 35-degree elevation. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "dc86f91403a9c94c510b22732723ec7ae3d795900f765ac020546c9ff69c7cd3",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.499,
+        "size": 0.947,
+        "h": 0.896
+      },
+      "size": [
+        1000,
+        517
+      ],
+      "bytesWebp": 76274
+    },
+    {
+      "file": "assets/kebab/durum-abierto.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "f9a3ba18-aa1d-4ace-8498-4c6cbe4d83b6",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Round lavash durum flatbread laid flat and empty, 35-degree elevation. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "820e0e0b25749a2950ea06047b4d377cb1a6f16504b36d29e8b6120bc448d21d",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "size": 0.947,
+        "h": 0.927
+      },
+      "size": [
+        1000,
+        729
+      ],
+      "bytesWebp": 74194
+    },
+    {
+      "file": "assets/kebab/lechuga.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "f7065eca-fad2-4a1b-98c2-0fd03c1e97e3",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Small pile of shredded iceberg lettuce. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "f7678d0dad82b2e8a25433a0f11ac329b606161c4a8d6c293cee3439f8bc463f",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "size": 0.944,
+        "h": 0.907
+      },
+      "size": [
+        760,
+        459
+      ],
+      "bytesWebp": 48270
+    },
+    {
+      "file": "assets/kebab/tomate.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "3ccb3736-f8c9-4ced-912d-2429bac5ad4d",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Small pile of diced tomato. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "57f53e8c48d37007d0b99b1f0dc788aa1355ffeaa3533964527fb14e4e6c4026",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.499,
+        "size": 0.933,
+        "h": 0.89
+      },
+      "size": [
+        760,
+        463
+      ],
+      "bytesWebp": 43794
+    },
+    {
+      "file": "assets/kebab/cebolla.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "4c918bf8-3584-4826-acfd-c6036337bb42",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Small pile of thin red onion rings. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "2f64a4804c2b311e117eb2f36d9ad9f1f056f318d083fe1d049a684e69e46999",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.499,
+        "size": 0.923,
+        "h": 0.868
+      },
+      "size": [
+        760,
+        445
+      ],
+      "bytesWebp": 51216
+    },
+    {
+      "file": "assets/kebab/lombarda.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "88788ede-cf8a-4cc9-9e71-b368b91e9f43",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Small pile of shredded red cabbage. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "178d21b42671a535dd38f133399c6343379ed9148febc8a1f537d77f5da5c520",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.499,
+        "size": 0.935,
+        "h": 0.887
+      },
+      "size": [
+        760,
+        438
+      ],
+      "bytesWebp": 62282
+    },
+    {
+      "file": "assets/kebab/pita-cerrada.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "8f4b38df-2a66-475f-a196-2a48507cde77",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": "6c90bdb8-2cc7-4fcc-a18f-a6badf6f122b",
+      "prompt": "Edit the reference: the same pita, filled with doner meat, salad and white and red sauces. Keep exactly the same bread, position, size, perspective and framing. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "9db9a396904c41f37cb15bf87d5d34a40fd800d8985a9eacbc64cde6540351a4",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5,
+        "size": 0.947,
+        "h": 0.898
+      },
+      "size": [
+        1000,
+        517
+      ],
+      "bytesWebp": 86502
+    },
+    {
+      "file": "assets/kebab/durum-cerrado.webp",
+      "demo": true,
+      "model": "nano_banana_3 (Higgsfield «Nano Banana 3»)",
+      "job": "b95fb1d3-6f4c-403a-87ae-33a7b572af18",
+      "background": "transparent",
+      "resolution": "2k",
+      "reference": null,
+      "prompt": "Doner durum wrap rolled tight and cut in half diagonally, cross-section visible. Everything else fully transparent. Photorealistic, clean anti-aliased edges, no text.",
+      "credits": 0.75,
+      "sha256Png": "e4da5b179abdcf7319398657d080a158774ab2260bc9714615631121b1cfd901",
+      "anchor": {
+        "x": 0.503,
+        "y": 0.51,
+        "size": 0.881,
+        "h": 0.812
+      },
+      "size": [
+        1000,
+        729
+      ],
+      "bytesWebp": 78700
+    }
+  ]
+}

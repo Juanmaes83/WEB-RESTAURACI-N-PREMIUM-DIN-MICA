@@ -26,7 +26,7 @@
 
   let section=null,settings=null,signature='',mounted=false,refs={},nodes=[],srcs=[],io=null,ro=null;
   let cur=0,target=0,settled=true,raf=0,lastT=0,drag=null,detail=false,inView=false,hovering=false,spinning=false;
-  let geo={w:1,h:1,cx:0,cy:0,rx:1,ry:1,size:1},frontIdx=-1,qtySel=1,passToken=0,chain=Promise.resolve(),painted=[];
+  let geo={w:1,h:1,cx:0,cy:0,rx:1,ry:1,size:1},frontIdx=-1,qtySel=1,varSel='',varList=[],passToken=0,chain=Promise.resolve(),painted=[];
 
   const dishes=()=>{
     const list=cfg()?.get?.('dishes')??window.RestaurantDefaults?.dishes??[];
@@ -70,15 +70,18 @@
     const pmeta=el('p','tt-p-meta'),facts=el('dl','tt-p-facts');
     const qty=el('div','tt-p-qty'),qtyLabel=el('span','tt-p-qty-label'),qtyBtns=el('div','tt-p-qty-btns');
     qtyBtns.setAttribute('role','group');qty.append(qtyLabel,qtyBtns);
+    /* variantes de precio del Pedido (media / entera…), si el plato las tiene */
+    const vars=el('div','tt-p-qty tt-p-var'),varLabel=el('span','tt-p-qty-label'),varBtns=el('div','tt-p-qty-btns');
+    varBtns.setAttribute('role','group');vars.append(varLabel,varBtns);vars.hidden=true;
     const actions=el('div','tt-p-actions'),add=btn('tt-p-add','','ttAdd'),dish=btn('tt-p-dish','','ttDish');
     actions.append(add,dish);
     const pstatus=el('p','tt-p-status');pstatus.setAttribute('aria-live','polite');
-    panel.append(back,pnav,ptitle,pmeta,facts,qty,actions,pstatus);
+    panel.append(back,pnav,ptitle,pmeta,facts,vars,qty,actions,pstatus);
     body.append(stage,hero,panel);
     const live=el('p','tt-live');live.setAttribute('aria-live','polite');
     wrap.append(head,body,live);section.append(wrap);
     refs={wrap,eyebrow,title,lead,body,stage,shadow,tray,items,count,meta,frontBox,num,name,price,hint,prev,next,hero,panel,back,
-      pcount,pprev,pnext,pname,pprice,pmeta,facts,qty,qtyLabel,qtyBtns,add,dish,pstatus,live};
+      pcount,pprev,pnext,pname,pprice,pmeta,facts,qty,qtyLabel,qtyBtns,vars,varLabel,varBtns,add,dish,pstatus,live};
     setPanel(false);
 
     const anchor=$('#visit')||$('main')?.lastElementChild;
@@ -137,6 +140,7 @@
     refs.stage.dataset.crop=T.crop;refs.hero.dataset.crop=T.crop;
     refs.stage.setAttribute('aria-label',[s.title,s.labels.hint].filter(Boolean).join('. '));
   }
+  const markVar=()=>refs.varBtns&&[...refs.varBtns.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ttVariant===varSel)));
   const markQty=()=>refs.qtyBtns&&[...refs.qtyBtns.children].forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ttQty===qtySel)));
   async function paintItems(){
     const s=settings,token=passToken;
@@ -287,7 +291,8 @@
       const OM=window.RestaurantOrderModel;
       if(OM?.catalog&&OM?.normalize){
         const c=OM.normalize(cfg()?.get?.('modules.order')??window.RestaurantDefaults?.modules?.order);
-        return {can:!!OM.catalog(list,c)?.get?.(dishId)?.orderable};
+        const d2=OM.catalog(list,c)?.get?.(dishId);
+        return {can:!!d2?.orderable,variants:d2?.variants||[],label:c.labels?.variant||'',fmt:p=>OM.format(p,c)};
       }
       return {can:d.orderable!==false};
     }catch{return {can:false}}
@@ -301,6 +306,14 @@
     refs.facts.hidden=!it.facts.length;
     const o=orderInfo(it.dishId);
     refs.add.hidden=!o.can;refs.qty.hidden=!o.can||s.qty.options.length<2;
+    varList=o.can?o.variants||[]:[];
+    if(!varList.some(v=>v.id===varSel))varSel=varList[0]?.id||'';
+    refs.vars.hidden=!varList.length;refs.varLabel.textContent=o.label||'';refs.varBtns.setAttribute('aria-label',o.label||'');
+    refs.varBtns.replaceChildren(...varList.map(v=>{
+      const b=btn('tt-p-q',`${v.label} · ${o.fmt?o.fmt(v.price):v.price}`);b.dataset.ttVariant=v.id;
+      b.addEventListener('click',()=>{varSel=v.id;markVar()});return b;
+    }));
+    markVar();
     refs.dish.hidden=!(it.dishId&&window.RestaurantProductDetail?.open);
     refs.dish.classList.toggle('is-primary',!o.can);
     refs.pstatus.textContent='';
@@ -325,8 +338,9 @@
   }
   function addToOrder(){
     const it=settings.items[frontIdx];if(!it)return false;
-    const ok=window.RestaurantOrder?.add?.(it.dishId,{qty:qtySel});
-    refs.pstatus.textContent=ok?`${settings.labels.added} · ${qtySel} × ${it.label}`:settings.labels.unavailable;
+    const ok=window.RestaurantOrder?.add?.(it.dishId,{qty:qtySel,...(varSel?{variant:varSel}:{})});
+    const vl=varList.find(v=>v.id===varSel)?.label;
+    refs.pstatus.textContent=ok?`${settings.labels.added} · ${qtySel} × ${it.label}${vl?` (${vl})`:''}`:settings.labels.unavailable;
     return !!ok;
   }
 
@@ -379,6 +393,7 @@
         panel:{open:detail,count:refs.pcount.textContent,name:refs.pname.textContent,price:refs.pprice.textContent,
           facts:[...refs.facts.querySelectorAll('dt')].map(dt=>[dt.textContent,dt.nextElementSibling?.textContent||'']),
           qty:refs.qty.hidden?[]:[...refs.qtyBtns.children].map(b=>+b.dataset.ttQty),qtySel,
+          variants:refs.vars?.hidden!==false?[]:[...refs.varBtns.children].map(b=>b.dataset.ttVariant),varSel,
           canAdd:!refs.add.hidden,dish:!refs.dish.hidden,hero:refs.hero.getAttribute('src')||'',status:refs.pstatus.textContent},
         explicit:settings.explicit};
     },

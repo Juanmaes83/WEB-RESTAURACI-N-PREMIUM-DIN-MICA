@@ -161,7 +161,8 @@ async function journey(label,viewport,{isMobile=false}={}){
     scrollTo({top:S.scrollYFor(mc*.97),behavior:'instant'});await raf();await raf();
     scrollTo({top:S.scrollYFor(mc),behavior:'instant'});await raf();
     const during=S.state().blur;
-    await new Promise(r=>setTimeout(r,700));
+    // El filtro decae por fotograma (0,78 por paso), incluso si el navegador dibuja pocos por segundo.
+    for(let i=0;i<20&&S.state().blur!=='none';i++)await raf();
     return {max:Math.max(...seen.map(b=>+(/blur\(([\d.]+)px\)/.exec(b)?.[1]||0))),during,after:S.state().blur,view:S.state().view};
   },[seg,midCross]);
   check(`${label} · durante el cruce la vista se desenfoca`,blur.max>1,`${blur.max.toFixed(2)} px`);

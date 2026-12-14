@@ -9,10 +9,14 @@ on:
       - 'scripts/build-demo-presets.py'
       - 'class50-studio-gallery.js'
       - 'class35-composer-studio.js'
-      - 'class4-runtime-guard.js'
-      - 'app-v4.js'
       - 'tests/class50-studio-gallery-e2e.mjs'
       - '.github/workflows/class50-studio-gallery.yml'
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class50-studio-gallery:
@@ -25,6 +29,11 @@ jobs:
           node-version: 22
       - name: El índice de la Galería está al día con los presets
         run: node scripts/build-preset-gallery.mjs --check
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Instalar Playwright (Chromium) y GSAP 3.13.0 (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

@@ -5,15 +5,16 @@ on:
     paths:
       - 'class31-conveyor-*.js'
       - 'styles-v31.css'
-      - 'class4-runtime-guard.js'
-      - 'class4-config.js'
       - 'presets/MAREA-CONVEYOR.json'
       - 'assets/conveyor/**'
       - 'tests/class31-*.mjs'
       - '.github/workflows/class31-conveyor.yml'
-  push:
-    branches:
-      - feature/cinta
+  workflow_dispatch:
+
+# Un push nuevo cancela la ejecución anterior del mismo PR o rama.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   class31:
@@ -27,6 +28,11 @@ jobs:
         run: |
           for f in class31-conveyor-model.js class31-conveyor-engine.js class31-conveyor-studio.js class4-runtime-guard.js class4-config.js tests/class31-conveyor-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-CONVEYOR.json','utf8'))"
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Install Playwright Chromium
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1

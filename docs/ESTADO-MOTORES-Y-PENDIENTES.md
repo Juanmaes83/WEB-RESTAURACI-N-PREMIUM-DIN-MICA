@@ -10,6 +10,8 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 ## 1. Dónde estamos
 
+**14/12/2026.** La base de validación es main 3a4e4ce con Horno. Kebab sigue separado en #162. Consultar la [matriz](MATRIZ-CI-LOCAL-2026-12-14.md) y el [diagnóstico](AVISOS-ROJOS-CI-2026-12-14.md) antes de interpretar los cortes históricos.
+
 - **13/12/2026:** fusionados #134 (Carta sincronizada con la foto de cada plato), #135 (Bodega con botellas reales) y #136 (Galería de presets, Biblioteca y surtidos de Arma tu plato). Abiertos #137 (fichas que no abrían en CI: dos causas, arregladas), #138 (Reservas rediseñadas con Open-Meteo) y #139 (Órbita de carta en `main`). **La CI está parada por el presupuesto de GitHub Actions agotado.** Detalle y orden de fusión en `docs/CONTINUAR-2026-12-12.md`.
 - **(Corregido 11/12, noche)** PR de esta línea: #64 a #87 abiertas en borrador (#79 lista, sin fallos), #88 y #89 cerradas por GitHub al quedar sus commits en `review/motores-27-30` (13.1). Ninguna fusionada en `main`, nada en Producción.
   - Motores: Class 27 a 43.
@@ -31,7 +33,7 @@ Este documento es la lista única de lo hecho y de lo pendiente en la línea «m
 
 - **23 de 26 ramas con PR abierta** (#58–#83) están incorporadas por historial Git en `review/motores-27-30`. A los motores ya revisados se sumaron Design DNA (#58), el selector de dispositivo y el acceso a Carta (#59), el piloto LÚMINA → MAREA (#61), este documento (#70), la corrección de CI de Muro y Ubuntu 24.04 (#78 y #79) y la punta de Medidor (#80). Los nueve archivos que faltaban en el historial de Medidor ya coincidían byte a byte.
 - **Validación del código integrado** en `25cca47`, desplegado en la Preview conjunta. En Chrome se comprobaron Carta, escritorio 1440 × 900, horizontal 844 × 390, móvil 390 × 844, sincronización entre Proyecto y visor, Módulos y cambio entre Depth Carousel, Half Orbit y Elegant Orbit. En el piloto de MAREA se comprobaron sus tres imágenes en móvil, avance de plato, ficha y vuelta a Órbita.
-- **Pendientes para cerrar.** La comprobación de navegador cubre los recorridos anteriores. La incidencia intermitente de la CI de Studio Real Preview sigue abierta. Platform Layer (#60 y #62) y Órbita de carta (#63) requieren un entorno de pruebas de Restauración para validar acceso y guardado. Los despliegues de #62 y #63 figuran como `BLOCKED` en Vercel. Reservas conserva el estado de piloto simulado y Visita inmersiva, el de preparación de medios.
+- **Pendientes para cerrar.** La comprobación de navegador cubre los recorridos anteriores. La incidencia intermitente de CI de Studio Real Preview se dio por cerrada el 13/12 tras 103 ejecuciones en verde y 12 locales (véase CONTINUAR-2026-12-12.md). La validación del cierre del 14/12 se registra por separado en AVISOS-ROJOS-CI-2026-12-14.md. Platform Layer (#60 y #62) y Órbita de carta (#63) requieren un entorno de pruebas de Restauración para validar acceso y guardado. Los despliegues de #62 y #63 figuran como `BLOCKED` en Vercel. Reservas conserva el estado de piloto simulado y Visita inmersiva, el de preparación de medios.
 - **Destino de la integración** `review/motores-27-30`. Las PR conservan su estado original. `main` y Producción seguían en `388e48a` al cerrar la auditoría.
 
 ### 1.1 Hecho
@@ -170,7 +172,8 @@ Cada pieza sigue la **metodología de la sección 6**. La numeración «Class» 
 ### 4.1 Módulo «Pedido» — Class 32 · **HECHO**, PR #71 (rama `feature/pedido`)
 
 > Hecho el 10/12/2026: 50/50 en la prueba y vídeos en `tests/video/order-*.mp4`. Detalle en `docs/CLASS-32-ORDER.md`.
-> Queda pendiente: llevar el bloque a las fichas propias de Pizza, Dish Stage y Product Rail. Hoy se puede pedir desde ellas por la API `RestaurantOrder.add`.
+> **Pizza, hecho (13/12):** la ficha propia de Pizza (`#product-detail`, Class 21) lleva el bloque de pedido. Las pizzas entran en el catálogo del pedido por su id (`pizzaSliceOrbit.products`), con su precio y la foto de su porción. Admiten variantes y extras por id; sin precio, quedan «a consultar». Prueba: `tests/variant-order-pizza-e2e.mjs`, 16/16 en los dos modos. Limitación: el panel «Pedido» del Studio aún no lista las pizzas (sus extras y variantes se ponen por configuración). Detalle visto al probar, anterior a este cambio: la ficha de Pizza enseña el precio tal cual lo escribe el Studio («14,50», sin «€»).
+> **Dish Stage y Product Rail, hecho (13/12):** se abren dentro de la shell en un iframe del mismo origen. El puente del hijo, `class32-order-frame.js` (sólo en la puerta de producto de `experiences/`), registra su ficha en el Pedido de la página madre (`RestaurantOrder.attachFrameHost` / `sync`), que pone ahí su mismo bloque y el botón de la bolsa. Hay una sola bolsa y un solo catálogo, y la bolsa se abre por encima de la shell. Sin shell o con el Pedido apagado, la experiencia queda como siempre. Desde el iframe no vuela la foto, porque sus coordenadas no son las de la madre. Arreglado de paso: un nodo de un iframe cerrado sigue «conectado» a su documento muerto y Chrome le quita las escuchas, así que ya no se reutiliza. Prueba: `tests/variant-order-experiences-e2e.mjs`, 18/18 en los dos modos. Visto al probar, anterior a este cambio: las experiencias enseñan el nombre base del plato («Wild Red Prawn»), no el traducido que enseña la bolsa («Gamba roja salvaje»).
 
 Es la base que usarán los demás motores. Hoy el proyecto enseña muy bien los platos, pero no permite pedir: no hay carrito en el código y la ficha compartida (Class 21) solo informa.
 
@@ -202,7 +205,7 @@ Un foco sigue al cursor y deja ver una segunda foto alineada bajo la primera: el
 
 > Hecho el 10/12/2026: 49/49 en la prueba, y vídeos en `tests/video/turntable-*.mp4`. Detalle en `docs/CLASS-34-TURNTABLE.md`.
 > **Conectado con Pedido:** en la rama de revisión, las raciones elegidas en la ficha llegan a la bolsa real de Class 32.
-> **Pendiente:** las raciones son cantidades (1, 2, 3); para «media / entera» con precio propio, antes hay que añadir variantes de precio al Pedido.
+> ~~**Pendiente:** las raciones son cantidades (1, 2, 3); para «media / entera» con precio propio, antes hay que añadir variantes de precio al Pedido.~~ **HECHO (13/12/2026):** el Pedido tiene variantes de precio por plato (`modules.order.variants`) y la ficha de la Mesa giratoria deja elegir la variante además de las raciones (ver `docs/CLASS-32-ORDER.md`, «Variantes de precio»).
 
 Bandeja giratoria (lazy Susan) vista en tres cuartos, con los platos alrededor. El plato de delante da su ficha. Con un clic, la mesa se desenfoca y el plato pasa a una ficha con opciones, enlazada con Pedido.
 
@@ -231,7 +234,7 @@ Idea original: el cliente elige base, proteína y extras (bowl, hamburguesa, piz
 > **Pendiente:**
 > - los precios por copa y por botella de LÚMINA son **de ejemplo**: hay que poner los reales en el Studio;
 > - no hay ninguna foto de la sala en el repositorio: la pared y la balda se dibujan con los colores de cada restaurante hasta que se suba una;
-> - los vinos no entran en el Pedido (Class 32): haría falta que el Pedido acepte productos que no son platos;
+> - ~~los vinos no entran en el Pedido (Class 32)~~ **HECHO (13/12/2026):** con el Pedido publicado, la ficha de cada vino lleva «Añadir» junto a la copa y a la botella (ver `docs/CLASS-32-ORDER.md`, «Bebidas de la Bodega»);
 > - los textos y vinos de la Bodega no tienen versión en inglés.
 
 La carta de vinos como estantería sobre una foto del local. Al sacar una botella, se despliega su etiqueta con D.O., añada y precio por copa o botella.
@@ -288,7 +291,7 @@ Todos los platos en un muro infinito que se arrastra por filas y columnas. Al pa
 > 3. Pulsa un tramo («Suave», «Picante»…): si el plato activo queda fuera, pasa a activo el primero visible; «Ver la ficha» abre la ficha de ESE plato.
 > 4. En el Studio, cambia el valor de un plato o el atributo (Curación, Maduración, Graduación) y pulsa «Ver en el medidor ↗».
 > 5. Importa `presets/MAREA-MEDIDOR.json` (MAREA; «Pescado de lonja» queda sin dato a propósito). Repite en móvil y con movimiento reducido (la aguja salta).
-> **Pendiente:** escala logarítmica (Scoville real); textos del medidor sin versión en inglés.
+> **Hecho (13/12):** escala logarítmica y plantilla Scoville (0–3.000.000 SHU). **Pendiente:** textos del medidor sin versión en inglés.
 
 Un dial semicircular que traduce un atributo del plato (picante, curación, maduración o grado) y anima la aguja y la cifra al cambiar de plato. Sirve también como filtro por intensidad.
 
@@ -1025,3 +1028,33 @@ Cada rojo se arregla en la rama donde nace y se prueba que la prueba nueva **fal
 - **Regresiones en local, en serie (12/12/2026):** puerta móvil completa (Chromium y WebKit), hardening-c, class5-complete, studio-real-preview, motion-race, project-model, class19 (41/41), class6, class14 (81/81), remote-resources, SEO Studio A–D, class20 y class43 (125/125): todo en verde.
 
 **Fusión:** el usuario dio su «sí» explícito a los merges el 12/12/2026. Se fusiona cuando la CI del PR esté en verde.
+
+
+---
+
+## 15. Encargo aprobado (13/12/2026, noche) · Horno (Class 52) y Kebab (Class 53) · **HECHOS** (Horno fusionado en #161; Kebab en su PR)
+
+El usuario aprobó la propuesta («LO APRUEBO») con dos condiciones: seguir la metodología del proyecto (sección 6) y usar las técnicas de paralaje de la skill `nano-banana-parallax` del repositorio de Google `google-gemini/demolab` (copia en `Juanmaes83/demolab`, ver sección 6.2 y `docs/RUBIK-DESIGN-DNA-SCROLL-MOTION-RESEARCH.md`): planificar planos y punto de vista antes de generar, capas RGBA con Nano Banana, revisión de transparencias y QA con capturas deterministas por progreso de scroll. Imágenes nuevas: autorizadas por el usuario. **Vídeo: ninguno sin un «sí» expreso.**
+
+### 15.1 Horno · «Del obrador al horno» (Class 52, `modules.ovenJourney`) · **HECHO (14/12/2026, piloto con imágenes DEMO)**, rama `feature/horno-class52`. Detalle: `docs/CLASS-52-OVEN-JOURNEY.md`. Prueba 28/28 con red y con recursos locales; 15 imágenes Nano Banana 3 (11,25 créditos).
+
+- **Qué es:** una sección fija (sticky) que avanza con el scroll nativo, con el producto registrado (mismo punto y tamaño) entre etapas, como Relato de proceso (Class 30), y con «Añadir al pedido» al final como Del obrador a la caja (Class 42).
+- **Etapas:** 1 ingredientes · 2 preparación (montado en crudo) · 3 entrada al horno (puerta, resplandor, pala o bandeja) · 4 horneado (calor que ondula el aire, luz naranja creciente, fundido crudo → dorado al ritmo del scroll) · 5 salida humeante (vapor en canvas, se para fuera de pantalla) · 6 final (nombre, precio, variantes, Pedido).
+- **Familias:** pizza (reutiliza `assets/oven-to-box`), pan, repostería, plato al horno, ingredientes asados. El Studio elige qué productos salen, sus textos y su id de carta.
+- **Paralaje (demolab):** cada etapa con planos separados (fondo de obrador u horno, producto, primer plano) en RGBA; los planos se mueven a distinta velocidad con el scroll. Con movimiento reducido: sin paralaje ni fundidos, todas las etapas visibles.
+
+### 15.2 Kebab · «Del asador al rollo» (Class 53, `modules.doner`) · **HECHO (14/12/2026, piloto con imágenes DEMO)**, rama `feature/kebab-class53`. Detalle y diferencias con este plan: `docs/CLASS-53-DONER-JOURNEY.md`. Prueba 41/41 con red y con recursos locales; 13 imágenes Nano Banana 3 (9,75 créditos). **Carne (14/12):** segundo selector (pollo / ternera / mixto) y cada pan × carne es UNA variante del plato en el Pedido («Pita · Pollo»), como decidió el usuario; una combinación que no está en la carta no se puede añadir.
+
+**PR #162, 58e9786.** 41/41 con recursos locales y 40/41 con red. Con el icono de #167 añadido a esa revisión, 41/41 con red. El piloto comprobado tiene dos panes y tres carnes. El alcance solicitado se conserva debajo para compararlo con la implementación.
+
+
+- **Etapas:** 1 el asador vertical con el rollo girando delante de las resistencias (giro de 360° continuo sin vídeo: una tira de textura de la carne se desplaza dentro de un cilindro con sombreado; el ritmo sigue al scroll) · 2 el corte (cuchillo y láminas que caen) · 3 el pan (pita abierta o durum extendido) · 4 la ensalada por capas (como Anatomía, Class 26) · 5 las salsas, trazadas con el scroll · 6 el cierre (pita cerrada o durum enrollado y cortado) · 7 final con «Añadir al pedido».
+- **Negocio:** pan (pita / durum / plato), carne (pollo / ternera / mixto) y salsas (blanca, picante, ajo) son variantes y extras del Pedido (Class 32): el recorrido termina en un pedido ya configurado.
+
+### 15.3 Metodología y orden
+
+1. Rama y PR por motor (`feature/horno-class52`, luego `feature/kebab-class53`); todo aditivo; `push` normal; fusión a `main` sólo con CI en verde y CLEAN.
+2. Modelo puro, motor y Studio; `modules.<clave>` apagado por defecto; carga diferida desde `class4-runtime-guard.js`; sin ids ni textos fijos; Media Library.
+3. LÚMINA y MAREA; prueba e2e con red y con recursos locales (`--import ./tests/support/local-resources.mjs`) y su workflow; regresiones de los vecinos (Class 30, 42, 32).
+4. Imágenes: consultar saldo y coste antes de generar; procedencia en `PROVENANCE.json`; recorte y peso adecuados por pantalla.
+5. Este documento y `CONTINUAR` se actualizan en cada PR.
