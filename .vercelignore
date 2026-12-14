@@ -13,3 +13,6 @@ VIDEOS REFERENCIAS
 Grabación*.mp4
 assets/**/source/**
 assets/**/sources/**
+
+# Database migrations and integration fixtures are deployment inputs, not public assets.
+supabase/
