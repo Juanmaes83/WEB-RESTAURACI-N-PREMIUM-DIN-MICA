@@ -57,7 +57,7 @@
     const n=idx.length,sorted=Float32Array.from(lum).sort();
     const ref=Math.max(1,sorted[Math.floor(n*.90)]||220);       // «blanco de papel» del render
     const bandPx=(geo.band[1]-geo.band[0])*geo.pxPerUnit*Math.cos(geo.elevation);
-    lut={n,idx:Int32Array.from(idx),theta:Float32Array.from(th),v:Float32Array.from(vv),
+    lut={n,idx:Int32Array.from(idx),theta:Float32Array.from(th),
       diffuse:new Float32Array(n),spec:new Float32Array(n),cover:new Float32Array(n)};
     for(let j=0;j<n;j++){
       lut.diffuse[j]=Math.min(lum[j],ref)/ref;
@@ -66,33 +66,46 @@
     }
     /* cada etiqueta, a la densidad del centro del cilindro: 1 texel ≈ 1 píxel de frente */
     const Lw=Math.round(M().TAU*geo.radius*geo.pxPerUnit);
+    // El giro sólo cambia la columna. Compartir la fila precalculada entre etiquetas de igual altura.
+    const rowsByHeight=new Map(),v=Float32Array.from(vv);
     labels=labelImgs.map(img=>{
       const Lh=Math.max(2,Math.round(Lw*img.naturalHeight/img.naturalWidth));
       const lc=document.createElement('canvas');lc.width=Lw;lc.height=Lh;
       const l2=lc.getContext('2d',{willReadFrequently:true});l2.imageSmoothingQuality='high';l2.drawImage(img,0,0,Lw,Lh);
-      return {w:Lw,h:Lh,data:l2.getImageData(0,0,Lw,Lh).data};
+      let rows=rowsByHeight.get(Lh);
+      if(!rows){
+        rows=new Int32Array(n);
+        for(let j=0;j<n;j++)rows[j]=Math.min(Lh-1,((1-v[j])*Lh)|0)*Lw;
+        rowsByHeight.set(Lh,rows);
+      }
+      return {w:Lw,h:Lh,rows,data:l2.getImageData(0,0,Lw,Lh).data};
     });
     out=new ImageData(new Uint8ClampedArray(base.data),W,H);
   }
 
   function paint(s){
     if(!lut)return;
-    const d=out.data,b=base.data,{n,idx,theta,v,diffuse,spec,cover}=lut,model=M();
+    const d=out.data,b=base.data,{n,idx,theta,diffuse,spec,cover}=lut,model=M();
     const A=labels[s.from],B=labels[s.to],moving=s.t>0&&s.t<1&&A!==B;
     const seamOn=moving&&settings.motion.seam&&!reduced.matches,SW=.022;
-    const TAU=model.TAU,rot=s.rot;
+    const TAU=model.TAU,rot=s.rot,front=s.t>=1?B:A,seam=s.seam;
     for(let j=0;j<n;j++){
       const th=theta[j];
-      const L=moving&&th>s.seam?B:(s.t>=1?B:A);
+      const L=moving&&th>seam?B:front;
       let u=.5+(th+rot)/TAU;u-=Math.floor(u);
-      const col=Math.min(L.w-1,(u*L.w)|0),row=Math.min(L.h-1,((1-v[j])*L.h)|0);
-      const k=(row*L.w+col)*4,i=idx[j];
+      const col=Math.min(L.w-1,(u*L.w)|0);
+      const k=(L.rows[j]+col)*4,i=idx[j],data=L.data;
       let f=diffuse[j];
-      if(seamOn){const dd=Math.abs(th-s.seam);if(dd<SW)f*=th>s.seam?1-.28*(1-dd/SW):1-.5*(1-dd/SW)}   // canto del papel
+      if(seamOn){const dd=Math.abs(th-seam);if(dd<SW)f*=th>seam?1-.28*(1-dd/SW):1-.5*(1-dd/SW)}   // canto del papel
       const sp=spec[j]*110,c=cover[j];            // brillo del barniz, contenido: más deslumbra
-      d[i]  =b[i]  +((L.data[k]  *f+sp)-b[i]  )*c;
-      d[i+1]=b[i+1]+((L.data[k+1]*f+sp)-b[i+1])*c;
-      d[i+2]=b[i+2]+((L.data[k+2]*f+sp)-b[i+2])*c;
+      const r=data[k]*f+sp,g=data[k+1]*f+sp,blue=data[k+2]*f+sp;
+      // Sólo el borde semitransparente necesita mezclar con la foto de base.
+      if(c===1){d[i]=r;d[i+1]=g;d[i+2]=blue}
+      else{
+        d[i]=b[i]+(r-b[i])*c;
+        d[i+1]=b[i+1]+(g-b[i+1])*c;
+        d[i+2]=b[i+2]+(blue-b[i+2])*c;
+      }
     }
     ctx.putImageData(out,0,0);
   }
