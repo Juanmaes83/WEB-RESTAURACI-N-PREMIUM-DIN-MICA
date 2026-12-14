@@ -18,9 +18,9 @@ Entorno Codex Cloud. Node 24, Playwright 1.55, GSAP 3.13 y Chromium Headless She
 | `class28-synced-catalog` | `for f in class28-synced-catalog-model.js class28-synced-catalog-engine.js class28-synced-catalog-studio.js class4-runtime-guard.js tests/class28-synced-catalog-e2e.mjs; do node --check "$f"; done ↵ node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-SYNCED-CATALOG.json','utf8'))"` · **PASS** | `node tests/class28-synced-catalog-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class26-anatomy-e2e.mjs` · **PASS**<br>`node tests/class14-scroll-traveler-e2e.mjs` · **PASS** | `node tests/class28-synced-catalog-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class26-anatomy-e2e.mjs` · **PASS**<br>`node tests/class14-scroll-traveler-e2e.mjs` · **PASS** |
 | `class29-surface-swap` | `for f in class29-surface-swap-model.js class29-surface-swap-engine.js class29-surface-swap-studio.js class4-runtime-guard.js class4-config.js tests/class29-surface-swap-e2e.mjs; do node --check "$f"; done ↵ node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-SURFACE-SWAP.json','utf8'))"` · **PASS** | `node tests/class29-surface-swap-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class26-anatomy-e2e.mjs` · **PASS**<br>`node tests/class14-scroll-traveler-e2e.mjs` · **PASS** | `node tests/class29-surface-swap-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class26-anatomy-e2e.mjs` · **PASS**<br>`node tests/class14-scroll-traveler-e2e.mjs` · **PASS** |
 | `class30-process-story` | `for f in class30-process-story-model.js class30-process-story-engine.js class30-process-story-studio.js class4-runtime-guard.js class4-config.js tests/class30-process-story-e2e.mjs; do node --check "$f"; done ↵ node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-PROCESS-STORY.json','utf8'))"` · **PASS** | `node tests/class30-process-story-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class26-anatomy-e2e.mjs` · **PASS**<br>`node tests/class14-scroll-traveler-e2e.mjs` · **PASS** | `node tests/class30-process-story-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class26-anatomy-e2e.mjs` · **PASS**<br>`node tests/class14-scroll-traveler-e2e.mjs` · **PASS** |
-| `class31-conveyor` | `for f in class31-conveyor-model.js class31-conveyor-engine.js class31-conveyor-studio.js class4-runtime-guard.js class4-config.js tests/class31-conveyor-e2e.mjs; do node --check "$f"; done ↵ node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-CONVEYOR.json','utf8'))"` · **PASS** | `node tests/class31-conveyor-e2e.mjs` · **PASS** | — |
-| `class32-order` | Pendiente | Pendiente | Pendiente |
-| `class33-xray` | Pendiente | Pendiente | Pendiente |
+| `class31-conveyor` | `for f in class31-conveyor-model.js class31-conveyor-engine.js class31-conveyor-studio.js class4-runtime-guard.js class4-config.js tests/class31-conveyor-e2e.mjs; do node --check "$f"; done ↵ node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-CONVEYOR.json','utf8'))"` · **PASS** | `node tests/class31-conveyor-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class26-anatomy-e2e.mjs` · **PASS**<br>`node tests/class14-scroll-traveler-e2e.mjs` · **PASS** | `node tests/class31-conveyor-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class26-anatomy-e2e.mjs` · **PASS**<br>`node tests/class14-scroll-traveler-e2e.mjs` · **PASS** |
+| `class32-order` | `for f in class32-order-model.js class32-order-engine.js class32-order-studio.js class4-runtime-guard.js class4-config.js tests/class32-order-e2e.mjs; do node --check "$f"; done ↵ node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-ORDER.json','utf8'))"` · **PASS** | `node tests/class32-order-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/class21-unified-product-detail-e2e.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class20-modules-studio-integration-e2e.mjs` · **PASS** | `node tests/class32-order-e2e.mjs` · **PASS**<br>`node tests/project-model.mjs` · **PASS**<br>`node tests/class21-unified-product-detail-e2e.mjs` · **PASS**<br>`node tests/studio-real-preview-e2e.mjs` · **PASS**<br>`node tests/class20-modules-studio-integration-e2e.mjs` · **PASS** |
+| `class33-xray` | `for f in class33-xray-model.js class33-xray-engine.js class33-xray-studio.js class4-runtime-guard.js class4-config.js tests/class33-xray-e2e.mjs; do node --check "$f"; done ↵ node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-XRAY.json','utf8'))"` · **PASS** | — | — |
 | `class34-turntable` | Pendiente | Pendiente | Pendiente |
 | `class35-composer` | Pendiente | Pendiente | Pendiente |
 | `class36-cellar` | Pendiente | Pendiente | Pendiente |
@@ -83,15 +83,17 @@ Entorno Codex Cloud. Node 24, Playwright 1.55, GSAP 3.13 y Chromium Headless She
 
 ## Resultados registrados
 
-- común: 13 PASS, 0 FAIL.
-- red: 22 PASS, 1 FAIL.
-- local: 22 PASS, 0 FAIL.
+- común: 15 PASS, 0 FAIL.
+- red: 24 PASS, 1 FAIL.
+- local: 25 PASS, 0 FAIL.
 
 ## Fallos registrados
 
 - `class25-chromatic-ingredient-wipe` · red · `node tests/class25-chromatic-ingredient-wipe-e2e.mjs` · salida 1.
 
 Class 25 falló sólo con red en la medida del tamaño del barrido cerca de la mitad. La prueba tomaba muestras a intervalos fijos de 30 ms desde Playwright. El muestreo por fotograma corrigió el fallo sin cambiar los umbrales. El barrido pasó 40/40 en ambos modos en 0107697. Las regresiones de Motion Library, Half Orbit, gobernanza, transición y humo también pasaron. [PR #172 y tabla](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/172).
+
+La comprobación adicional de Variante cromática en #172 detectó 27/28 con recursos locales en Verter. La única repetición pasó 28/28. Una contraprueba controlada con el motor de main confirmó que un primer fotograma tardío dejaba la fase en `set` sin pintar `pour`. Se valida el arreglo por separado en `fix/verter-primer-fotograma`.
 
 Producción en 7c7f7c9: Vercel confirmó el despliegue. Portada HTTP 200 y /api/restaurant-preview-config HTTP 404.
 
