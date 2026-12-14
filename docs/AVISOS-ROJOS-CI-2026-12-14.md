@@ -5,8 +5,8 @@ plataforma no herede errores.
 
 ## Resumen honrado
 
-- **151 comprobaciones en rojo** en 4 commits. Revisadas **una a una** por la API de GitHub
-  (`check-runs/{id}/annotations`): las 151 dicen lo mismo:
+- **157 comprobaciones en rojo** en 5 commits. Revisadas **una a una** por la API de GitHub
+  (`check-runs/{id}/annotations`): las 157 dicen lo mismo:
   > «The job was not started because an Actions budget is preventing further use.»
 - Es decir: **ningún trabajo llegó a ejecutarse**. 0 pasos, ~2 s. No hay un solo fallo de código
   demostrado por la CI… pero **tampoco hay prueba de que estén en verde**. Que no fallen no
@@ -24,6 +24,7 @@ plataforma no herede errores.
 | `218dd27` | #162 Kebab (merge de main) | 43 | anatomy, chromatic, class5, class6, class8-menu-orbit, class27–class53 (todas), class50-studio-gallery, class51-studio-nav, contract, hornada, intelligence, motion-race, native-product-engines, performance-contract, public-product, release-d, seo-foundation, smoke, studio-preview |
 | `dd65437` | #162 Kebab (selector de carne) | 43 | las mismas 43 |
 | `778e2a3` | #162 Kebab (CI ya recortada) | 6 | humo, smoke, class51-studio-nav, class52, class53, performance-contract |
+| `58e9786` | #162 Kebab (este documento) | 6 | humo, smoke, class51-studio-nav, class52, class53, performance-contract |
 | `dc01531` | #163 Recorte de CI (fusionado) | 59 | anatomy, beverage, cabeceras, caja-regalo, chromatic, cinta-colgada, class24, class25, class27–class52, class50-studio-gallery, class51-studio-nav, class8-menu-orbit, contract, gate, hero-cls, hornada, humo, integration, kinetic-clean-port, media-picker, nami, native-product-engines, page-seo-contract, pedido-experiencias, pedido-pizza, performance-contract, presets-demo, project06-phase2, raw-html-http-contract, remote-resources, smoke |
 
 (`Vercel Preview Comments` en verde en los cuatro; las vistas previas de Vercel se despliegan bien.)
