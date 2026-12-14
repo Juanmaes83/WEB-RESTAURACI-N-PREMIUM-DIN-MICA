@@ -5,6 +5,10 @@ on:
     branches:
       - 'main'
     paths:
+      - 'project06-circular-dish-rotator.*'
+      - 'project06-phase2-premium.*'
+      - 'experiences/circular-dish-rotator/**'
+      - 'circular-project-adapter.js'
       - 'labs/project06-circular-dish-rotator/**'
       - 'tests/project06-circular-dish-rotator-contract.mjs'
       - '.github/workflows/project06-circular-dish-phase2.yml'
@@ -30,12 +34,21 @@ jobs:
           node-version: 22
       - name: Syntax checks
         run: |
-          node --check labs/project06-circular-dish-rotator/project06-circular-dish-rotator.js
-          node --check labs/project06-circular-dish-rotator/project06-phase2-premium.js
+          node --check project06-circular-dish-rotator.js
+          node --check project06-phase2-premium.js
+          node --check circular-project-adapter.js
           node --check tests/project06-circular-dish-rotator-contract.mjs
       - name: Isolated Project 06 contract
         run: node tests/project06-circular-dish-rotator-contract.mjs
       - name: Shared runtime collision guard
         run: |
-          git diff --name-only origin/main...HEAD | grep -q '^labs/project06-circular-dish-rotator/'
-          ! git diff --name-only origin/main...HEAD | grep -Eq '^(app-v4\.js|class4-config\.js|class4-runtime-guard\.js|class6-product\.js)$'
+          # La batería manual también corre en ramas ajenas a Circular.
+          changed=$(git diff --name-only origin/main...HEAD)
+          if ! grep -Eq '^(labs/project06-circular-dish-rotator/|experiences/circular-dish-rotator/|project06-(circular-dish-rotator|phase2-premium)\.|circular-project-adapter\.js$|tests/project06-circular-dish-rotator-contract\.mjs$|\.github/workflows/project06-circular-dish-phase2\.yml$)' <<< "$changed"; then
+            echo "Sin cambios en Circular"
+            exit 0
+          fi
+          if grep -Eq '^(app-v4\.js|class4-config\.js|class4-runtime-guard\.js|class6-product\.js)$' <<< "$changed"; then
+            echo "Circular modifica el runtime compartido" >&2
+            exit 1
+          fi

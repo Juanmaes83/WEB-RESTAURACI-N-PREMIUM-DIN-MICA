@@ -35,7 +35,12 @@ jobs:
         run: |
           git fetch origin main --quiet
           ALLOWED='^(class15-cinematic-product-rail\.js|styles-v15\.css|labs/project11-cinematic-product-rail/|docs/PROJECT-11-CINEMATIC-PRODUCT-RAIL\.md|tests/class15-cinematic-product-rail-contract\.mjs|\.github/workflows/project11-cinematic-product-rail\.yml)'
-          BAD="$(git diff --name-only origin/main...HEAD | grep -Ev "$ALLOWED" || true)"
+          changed=$(git diff --name-only origin/main...HEAD)
+          if ! grep -Eq "$ALLOWED" <<< "$changed"; then
+            echo "Sin cambios en Project 11"
+            exit 0
+          fi
+          BAD="$(grep -Ev "$ALLOWED" <<< "$changed" || true)"
           if [ -n "$BAD" ]; then
             echo "Unexpected shared/runtime changes detected:"
             echo "$BAD"
