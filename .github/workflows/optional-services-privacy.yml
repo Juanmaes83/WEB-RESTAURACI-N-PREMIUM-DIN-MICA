@@ -2,6 +2,10 @@ name: Optional service privacy
 on:
   pull_request:
     paths:
+      - 'class17-social-reputation.js'
+      - 'labs/module-social-reputation/index.html'
+      - 'styles-v17.css'
+      - 'tests/social-links-privacy-e2e.mjs'
       - 'class16-location-maps.js'
       - 'labs/module-location-maps/index.html'
       - 'tests/class16-location-maps-contract.mjs'
@@ -27,6 +31,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - id: capture
         run: QA_DIR=qa-privacy node tests/location-maps-privacy-e2e.mjs
+      - run: QA_DIR=qa-privacy node tests/social-links-privacy-e2e.mjs
       - uses: actions/upload-artifact@v4
         if: always() && steps.capture.outcome != 'skipped'
         with:
