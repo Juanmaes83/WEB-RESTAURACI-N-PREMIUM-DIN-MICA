@@ -195,6 +195,7 @@
     if(cfg('modules.turntable.enabled')===true)loadTurntable();
     if(cfg('modules.composer.enabled')===true)loadComposer();
     if(cfg('modules.cellar.enabled')===true)loadCellar();
+    if(cfg('modules.producers.enabled')===true)loadProducers();
     if(cfg('modules.loupe.enabled')===true)loadLoupe();
     if(cfg('modules.order.enabled')===true)loadOrder();
     if(cfg('modules.menuWall.enabled')===true)loadMenuWall();
@@ -361,7 +362,7 @@
   const loadCellar=()=>cellarPromise??=(async()=>{
     await loadSharedMedia();
     style('styles-v36.css','cellar-styles');
-    await chain(['class36-cellar-model.js','class36-cellar-engine.js']);
+    await chain(['class36-cellar-model.js','class36-cellar-engine.js','restaurant-pairing.js']);
   })().catch(e=>{cellarPromise=null;root.dataset.cellar='error';console.error('[progressive] cellar',e)});
   const loadCellarStudio=()=>cellarStudioPromise??=(async()=>{
     await loadCellar();
@@ -523,8 +524,18 @@
   const loadStudioNavGroups=()=>studioNavGroupsPromise??=script('class51-studio-nav-groups.js','studioNavGroupsRuntime')
     .catch(e=>{studioNavGroupsPromise=null;console.error('[progressive] studio nav groups',e)});
 
+  /* Ficha 29 · Respuestas a reseñas: panel del Studio, sólo con el Studio abierto. Nunca publica. */
+  let reviewRepliesPromise=null;
+  const loadReviewReplies=()=>reviewRepliesPromise??=script('review-replies.js','reviewRepliesRuntime')
+    .catch(e=>{reviewRepliesPromise=null;console.error('[progressive] review replies',e)});
+
+  /* Ficha 32 · Productores y procedencia: OFF no descarga nada salvo con el Studio abierto. */
+  let producersPromise=null;
+  const loadProducers=()=>producersPromise??=script('restaurant-producers.js','producersRuntime')
+    .catch(e=>{producersPromise=null;console.error('[progressive] producers',e)});
+
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadStudioGallery(),loadStudioNavGroups(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadOvenJourneyStudio(),loadDonerStudio(),loadUncoverStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio(),loadMenuStackStudio(),loadSplitCompareStudio()]);
+    await Promise.all([loadStudioCore(),loadProducers(),loadReviewReplies(),loadStudioGallery(),loadStudioNavGroups(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadOvenJourneyStudio(),loadDonerStudio(),loadUncoverStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio(),loadMenuStackStudio(),loadSplitCompareStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
