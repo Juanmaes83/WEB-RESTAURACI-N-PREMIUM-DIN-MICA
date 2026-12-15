@@ -339,9 +339,13 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
   await page.waitForFunction(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id).length===2,[KEY,A]);
   /* el Studio se repinta en el siguiente frame (restaurant:config-applied → rAF): esperar al campo, no sólo a la configuración */
   await card.locator(`[data-ord-variant-label="${A}:1"]`).waitFor({timeout:10000});
-  await card.locator(`[data-ord-variant-price="${A}:0"]`).fill('12,50');await card.locator(`[data-ord-variant-price="${A}:0"]`).dispatchEvent('change');
-  await card.locator(`[data-ord-variant-label="${A}:1"]`).fill('Entera');await card.locator(`[data-ord-variant-label="${A}:1"]`).dispatchEvent('change');
-  await card.locator(`[data-ord-variant-price="${A}:1"]`).fill('21');await card.locator(`[data-ord-variant-price="${A}:1"]`).dispatchEvent('change');
+  /* cada cambio repinta el Studio en el siguiente frame: si el repintado sustituye el campo entre «fill» y «change», el valor se pierde.
+     Se escribe un campo, se espera a verlo en la configuración y se reintenta (hasta 3 veces) antes de pasar al siguiente. */
+  const variantIs=(i,field,value)=>page.waitForFunction(([k,id,i,field,value])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id)[i]?.[field]===value,[KEY,A,i,field,value],{timeout:2500}).then(()=>true,()=>false);
+  const commitVariant=async(attr,i,text,field,value)=>{for(let n=0;n<3;n++){const f=card.locator(`[${attr}="${A}:${i}"]`);await f.fill(text);await f.dispatchEvent('change');if(await variantIs(i,field,value))return;}};
+  await commitVariant('data-ord-variant-price',0,'12,50','price',12.5);
+  await commitVariant('data-ord-variant-label',1,'Entera','label','Entera');
+  await commitVariant('data-ord-variant-price',1,'21','price',21);
   await page.waitForFunction(([k,id])=>{const v=window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id);return v[0]?.price===12.5&&v[1]?.label==='Entera'&&v[1]?.price===21},[KEY,A],{timeout:5000}).catch(()=>{});
   const saved=await page.evaluate(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id),[KEY,A]);
   check('variantes · Studio: «Añadir variante» dos veces, etiqueta y precio se guardan en la configuración',
