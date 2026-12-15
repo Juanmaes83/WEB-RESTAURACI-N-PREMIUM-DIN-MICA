@@ -34,6 +34,7 @@ jobs:
       - run: node tests/class16-location-maps-contract.mjs && node tests/class17-social-reputation-contract.mjs && node tests/class18-whatsapp-contact-contract.mjs
       - run: node tests/class19-motion-library-e2e.mjs
       - run: node tests/class20-modules-studio-integration-e2e.mjs
+      - run: QA_DIR=output/playwright/class20/contact node tests/class20-contact-privacy-e2e.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
