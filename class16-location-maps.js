@@ -32,7 +32,7 @@
   const safeText = (value) => String(value ?? '').trim();
   const allowedPresets = new Set(['split-editorial', 'full-width', 'minimal']);
   const allowedModes = new Set(['address', 'url', 'embed']);
-  const allowedPrivacy = new Set(['click', 'auto']);
+  const allowedPrivacy = new Set(['click']);
 
   function normalizeConfig(input = {}) {
     const base = clone(DEFAULTS);
@@ -184,14 +184,12 @@
     shell.appendChild(decor);
 
     const mapUrl = deriveEmbedUrl(config);
-    if (config.maps.privacyMode === 'auto') mapLoaded = true;
-
     if (mapLoaded && mapUrl) {
       const frame = document.createElement('iframe');
       frame.className = 'lm-map-frame';
       frame.title = `Mapa de ${config.address.city || 'la ubicación'}`;
       frame.loading = 'lazy';
-      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.referrerPolicy = 'no-referrer';
       frame.src = mapUrl;
       frame.setAttribute('allowfullscreen', '');
       frame.addEventListener('error', () => {
