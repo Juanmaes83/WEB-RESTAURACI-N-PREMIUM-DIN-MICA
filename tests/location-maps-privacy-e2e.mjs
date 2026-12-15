@@ -28,6 +28,24 @@ try{
   assert.equal(await page.locator('iframe').count(),0);
   assert.equal(requests,0,'Google Maps must not receive a request before the visitor acts');
   assert.equal(await page.locator('select[name=privacyMode]').inputValue(),'click');
+  const checkLayout=async()=>{
+    const metrics=await page.locator('.lm-title').evaluate(title=>{
+      const section=title.closest('.lm-location');
+      const map=section.querySelector('.lm-map-shell').getBoundingClientRect();
+      const bounds=title.getBoundingClientRect();
+      return {
+        titleFits:title.scrollWidth<=title.clientWidth+1,
+        separate:bounds.right<=map.left+1 || bounds.bottom<=map.top+1,
+        sectionFits:section.scrollWidth<=section.clientWidth+1
+      };
+    });
+    assert.deepEqual(metrics,{titleFits:true,separate:true,sectionFits:true},
+      'Map layout at '+page.viewportSize().width+'px: '+JSON.stringify(metrics));
+  };
+  for(const width of [1024,1191,1280]){
+    await page.setViewportSize({width,height:800});
+    await checkLayout();
+  }
   if(output) await page.screenshot({path:output+'/04-mapa-bloqueado.png',fullPage:true});
 
   await page.getByRole('button',{name:'Continuar sin mapa'}).click();
@@ -47,6 +65,8 @@ try{
   assert.equal(await page.locator('iframe').count(),0);
   assert.equal(requests,1);
   await page.setViewportSize({width:390,height:844});
+  await checkLayout();
+  if(output) await page.locator('.lm-location').screenshot({path:output+'/04-movil.png'});
   const map=page.locator('.lm-map-shell');
   if(output) await map.screenshot({path:output+'/04-retirado.png'});
   await page.locator('.lm-load-map').click();
