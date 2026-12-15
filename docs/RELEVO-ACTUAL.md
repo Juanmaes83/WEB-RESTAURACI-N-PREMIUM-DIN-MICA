@@ -73,8 +73,8 @@ Cada panel nuevo del Studio añade su cargador antes de `loadStudioCapabilities`
 |16, 17, 18|Voz local simulada, inglés aprobado como idioma, borradores y revalidación por receta, texto ampliado.|Revisión humana de traducciones y accesibilidad real. El idioma aprobado no implica aprobación de los textos.|
 |19 y 20|Aplazadas expresamente.|Mantener pendientes.|
 |21–25|Laboratorio aislado y pruebas, sin reservas reales. Ver documentos FICHA-21 a FICHA-25.|Esperar 05 y proveedor autorizado. No hay envío de correo, escáner, autorización de sala ni garantía de concurrencia distribuida.|
-|26 · PR propia|Implementada: dos bebidas de distinto precio, motivo de sala, copa o botella según el grupo, retirada si se agota y medición local de añadidos. Apagada por defecto.|Revisión de sala de los motivos y de la regla de grupo. Medir 4 semanas.|
-|29 · #181|Implementada: borrador por tono y temas, avisos que bloquean (firma, datos de contacto, importes) y copia al portapapeles. Nunca publica ni llama a servicios externos.|Revisión del tono por el local. Medir 4 semanas.|
+|26 #183 ✅ main|Implementada: dos bebidas de distinto precio, motivo de sala, copa o botella según el grupo, retirada si se agota y medición local de añadidos. Apagada por defecto.|Revisión de sala de los motivos y de la regla de grupo. Medir 4 semanas.|
+|29 #181 ✅ main|Implementada: borrador por tono y temas, avisos que bloquean (firma, datos de contacto, importes) y copia al portapapeles. Nunca publica ni llama a servicios externos.|Revisión del tono por el local. Medir 4 semanas.|
 |27, 28|**Bloqueadas.** 27 (grupos y eventos) va tras la 09 (impresión), que va tras 08 y 05. 28 (encuesta) va tras la 23 real (proveedor de reservas).|Desbloquear la 05.|
 |30+|Siguientes en orden, a partir de la 30. Comprobar en el plan el «Tras» de cada una antes de empezarla.|Ver el siguiente paso de abajo.|
 
