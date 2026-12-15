@@ -27,3 +27,12 @@ La ejecución [Optional service privacy 49539590169](https://github.com/Juanmaes
 Revisión visual realizada a 1280 × 800. El estado bloqueado explica que Google solo se carga por decisión del visitante y presenta un botón visible. El estado autorizado sustituye el marcador por el iframe sin desplazar el panel. El contenido del iframe de la captura es una respuesta ficticia de la prueba, no Google Maps. La grabación original dura 0,76 s y sirve para verificar la transición, mientras que las capturas sirven para leer.
 
 Se eliminó la opción de carga automática del laboratorio. Una configuración antigua con `privacyMode: auto` se normaliza a `click`. Queda pendiente capturar las peticiones del producto completo y comprobar otros servicios opcionales.
+
+## 15 de diciembre · Redes sociales y reseñas
+
+Base cac0715e. La PR #177 ya está integrada. La corrección visual del mapa está separada en #190. La prueba de rechazo de la carta pertenece al piloto #182. Esta rama cubre los enlaces de class17-social-reputation.js.
+
+- Con el módulo desactivado no se generan enlaces públicos. Con el módulo activo, la selección de una red o de las reseñas abre una pestaña independiente. El título y el nombre accesible indican el dominio y la apertura. No se admiten direcciones con usuario o contraseña. Una URL personalizada de reseñas no válida conserva la selección alternativa de la primera plataforma de reseñas válida.
+- Tras la activación, el destino recibe la solicitud de navegación, incluida la ruta configurada y sus parámetros. No incluir identificadores de clientes en ella. Se excluye la referencia de origen y el acceso a la ventana inicial. Juanma debe revisar dominios, condiciones y conservación con cada proveedor antes de aprobar el inventario.
+- CLI con Node 24, sintaxis y comprobaciones de HTTPS, credenciales, URL personalizada y alternativa superadas. Falta el binario local de Chromium. Reproducir con Playwright 1.55.1 y Chromium en Actions mediante `QA_DIR=qa-privacy node tests/social-links-privacy-e2e.mjs`. La prueba monta el componente público en el laboratorio y simula los destinos externos. Registra peticiones HTTP, no consultas DNS. Consultar resultado, capturas y vídeo en la PR.
+- Juanma debe recorrer los enlaces con Tab y lector de pantalla, escuchar el destino, pulsar Intro y volver a la carta. Revisar la presentación en móvil. Siguiente paso independiente, comprobar el enlace de mensajería. La ficha 05 sigue condicionada a la aceptación de 02–04.
