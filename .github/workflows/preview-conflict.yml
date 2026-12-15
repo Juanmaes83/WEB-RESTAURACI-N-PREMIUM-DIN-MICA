@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -22,9 +22,10 @@ jobs:
       - run: node tests/restaurant-cloud-conflict-unit.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.55.1 gsap@3.13.0
       - run: npx playwright install --with-deps chromium
-      - run: QA_DIR=qa-preview node tests/restaurant-cloud-conflict-e2e.mjs
+      - id: capture
+        run: QA_DIR=qa-preview node tests/restaurant-cloud-conflict-e2e.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.capture.outcome != 'skipped'
         with:
           name: preview-conflict
           path: qa-preview/01-*
