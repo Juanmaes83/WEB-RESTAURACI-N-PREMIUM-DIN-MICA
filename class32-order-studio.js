@@ -219,8 +219,13 @@
       .ord-s-panel .ord-s-hint{font-size:11px;opacity:.65}
       .ord-s-panel .ord-s-extras{display:grid;gap:6px}
       .ord-s-panel .ord-s-extra{display:grid;grid-template-columns:1fr 84px auto;gap:6px}
-      .ord-s-panel .ord-s-extras>button,.ord-s-panel .ord-s-card>button{justify-self:start}`;
-    panel.append(intro,note,g,el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
+      .ord-s-panel .ord-s-extras>button,.ord-s-panel .ord-s-card>button{justify-self:start}
+      .ord-s-panel .ord-s-availability-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0 16px}
+      .ord-s-panel .ord-s-availability{min-height:48px;display:grid;gap:3px;text-align:left;border:1px solid #48533b;background:#20251c}
+      .ord-s-panel .ord-s-availability span{font-size:11px;opacity:.72}
+      .ord-s-panel .ord-s-availability.is-unavailable{border-color:#7b453d;background:#2c1e1b}
+      @media(max-width:640px){.ord-s-panel .ord-s-availability-list{grid-template-columns:1fr}}`;
+    panel.append(intro,note,g,el('h4','','Disponibilidad rápida'),availability,el('p','studio-help','Un toque retira o reactiva el plato o vino. La hornada diaria se mantiene separada.'),el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
     document.querySelector('#studio-scroll')?.append(panel);
     render();
   }
