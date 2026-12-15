@@ -60,11 +60,20 @@ grant execute on function public.restaurant_can_publish(uuid) to authenticated;
 drop policy restaurant_projects_select_own on public.restaurant_projects;
 drop policy restaurant_projects_update_own on public.restaurant_projects;
 create policy restaurant_projects_select_member on public.restaurant_projects
-  for select to authenticated using (public.restaurant_can_read(id));
+  for select to authenticated using (
+    (owner_id=auth.uid() and not coalesce((auth.jwt()->>'is_anonymous')::boolean,false))
+    or public.restaurant_can_read(id)
+  );
 create policy restaurant_projects_update_editor on public.restaurant_projects
   for update to authenticated
-  using (public.restaurant_can_edit(id))
-  with check (public.restaurant_can_edit(id));
+  using (
+    (owner_id=auth.uid() and not coalesce((auth.jwt()->>'is_anonymous')::boolean,false))
+    or public.restaurant_can_edit(id)
+  )
+  with check (
+    (owner_id=auth.uid() and not coalesce((auth.jwt()->>'is_anonymous')::boolean,false))
+    or public.restaurant_can_edit(id)
+  );
 
 create policy restaurant_project_members_read on public.restaurant_project_members
   for select to authenticated
