@@ -30,7 +30,22 @@ try{
   await modules('location');
   for(const [preset,cls] of [['full-width-map','full-width'],['minimal-location','minimal'],['split-editorial','split-editorial']]){await select('location.design.preset',preset);check('Location preset '+preset,await page.locator('.lm-preset-'+cls).count()===1)}
   await select('location.maps.mode','embed');await fill('location.maps.embedUrl','https://google.com.evil.test/maps/embed');check('Location rejects hostile embed',await page.evaluate(()=>!LocationMapsModuleUtils.isAllowedGoogleMapUrl(RestaurantStudioConfig.get('modules.location.maps.embedUrl'),{embedOnly:true})));check('invalid embed falls back safely',await page.locator('#module-location iframe').count()===0);
-  await select('location.maps.privacyMode','auto');await page.waitForSelector('#module-location iframe');check('auto uses safe address fallback',!(await page.locator('#module-location iframe').getAttribute('src')).includes('evil.test'));await select('location.maps.privacyMode','click-to-load');await select('location.maps.mode','address');
+  const beforeLegacyMap=maps.length;
+  await page.evaluate(()=>RestaurantStudioConfig.set('modules.location.maps.privacyMode','auto'));
+  await waitSave();
+  await page.evaluate(()=>RestaurantStudioShell.close());
+  await page.waitForFunction(()=>!document.querySelector('#studio').classList.contains('is-open'));
+  const mapButton=page.locator('#module-location .lm-load-map');
+  await mapButton.waitFor();
+  check('legacy auto is normalized to click and makes no request',
+    await page.locator('#module-location iframe').count()===0 && maps.length===beforeLegacyMap);
+  await mapButton.click();
+  await page.waitForSelector('#module-location iframe');
+  const fallback=new URL(await page.locator('#module-location iframe').getAttribute('src'));
+  check('explicit click uses safe address fallback',fallback.origin==='https://www.google.com' && fallback.pathname==='/maps' && !fallback.href.includes('evil.test'));
+  await modules('location');
+  await page.evaluate(()=>RestaurantStudioConfig.set('modules.location.maps.privacyMode','click-to-load'));
+  await waitSave();await select('location.maps.mode','address');
   await fill('location.cta.label','<img src=x onerror=alert(1)>');check('Location CTA text cannot inject HTML',await page.locator('.lm-directions img').count()===0);await fill('location.cta.label','Cómo llegar');
   await modules('social');await fill('social.heading','Sigamos cerca de la mesa');await fill('social.platforms.0.url','https://www.instagram.com/');await toggle('social.platforms.0.enabled',true);await toggle('social.enabled',true);await page.waitForSelector('[data-social-reputation]');await shot('03-social-controls','#studio');
   for(const preset of ['reputation-strip','social-minimal','editorial-footer']){await select('social.preset',preset);check('Social preset '+preset,await page.locator('.sr-'+preset).count()===1)}

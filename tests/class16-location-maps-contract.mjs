@@ -22,7 +22,7 @@ check(U.DEFAULTS.design.preset === 'split-editorial', 'default visual preset mus
 const enabled = U.normalizeConfig({ enabled: true, design: { preset: 'full-width' }, maps: { privacyMode: 'auto' } });
 check(enabled.enabled === true, 'module can be enabled');
 check(enabled.design.preset === 'full-width', 'full-width preset accepted');
-check(enabled.maps.privacyMode === 'auto', 'auto privacy mode accepted');
+check(enabled.maps.privacyMode === 'click', 'automatic third-party loading is normalized to click');
 
 const fallback = U.normalizeConfig({ design: { preset: 'hacked' }, maps: { mode: 'other', privacyMode: 'always' } });
 check(fallback.design.preset === 'split-editorial', 'unknown preset falls back safely');
@@ -58,11 +58,12 @@ check(html.includes('../../styles-v16.css'), 'nested LAB resolves root CSS corre
 check(html.includes('../../class16-location-maps.js'), 'nested LAB resolves root JS correctly');
 check(html.includes('name="enabled"'), 'LAB exposes OFF/ON control');
 check(html.includes('Split Editorial') && html.includes('Full Width Map') && html.includes('Minimal Location'), 'LAB exposes all three visual presets');
-check(html.includes('Cargar al pulsar') && html.includes('Cargar al entrar'), 'LAB exposes both privacy modes');
+check(html.includes('Cargar solo al pulsar') && !html.includes('Cargar al entrar'), 'LAB exposes only explicit map loading');
 
 check(js.includes("if (!config.enabled)"), 'render has explicit OFF branch');
 check(js.includes("document.createElement('iframe')"), 'iframe is created dynamically rather than hard-coded in HTML');
 check(!html.includes('<iframe'), 'HTML contains no eager iframe');
+check(js.includes("frame.referrerPolicy = 'no-referrer'"), 'embedded map omits the page referrer');
 check(js.includes("target = '_blank'") && js.includes("noopener noreferrer"), 'external directions link is hardened');
 check(js.includes('isAllowedGoogleMapUrl'), 'Google URL allow-list validation exists');
 check(js.includes('mount.replaceChildren()'), 'public preview is fully replaced when module toggles');

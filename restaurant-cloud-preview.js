@@ -64,9 +64,8 @@
     const response = await fetch(endpoint.url + path, {method, headers, body: file || JSON.stringify(body)});
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
-      fail(error.code === '40001'
-        ? 'Conflicto de versión. Recarga el borrador para ver los cambios del otro equipo.'
-        : 'No se pudo completar la operación en Preview (' + response.status + ').');
+      if (error.code === '40001' && method === 'PATCH') versionConflict();
+      fail('No se pudo completar la operación en Preview (' + response.status + ').');
     }
     if (binary) return response.blob();
     return response.status === 204 ? undefined : response.json();
@@ -239,6 +238,36 @@
     }
   }
 
+  function versionConflict() {
+    const message = 'Conflicto de versión. Otro equipo ha actualizado este borrador.';
+    if (!dialog.open) {
+      const title = dialog.querySelector('#restaurant-cloud-title');
+      const controls = dialog.querySelector('#restaurant-cloud-projects');
+      title.textContent = 'Hay una versión más reciente';
+      status.textContent = message + ' Tus cambios siguen en esta pestaña. Descarga una copia antes de recargar. El JSON contiene datos de la carta y referencias a los medios, sin los archivos.';
+      controls.replaceChildren(
+        button('Descargar mis cambios (.json)', () => {
+          const config = window.RestaurantStudioConfig.snapshot();
+          const blob = new Blob([model.exportJSON({config})], {type:'application/json'});
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'borrador-local-' + draft.id + '-v' + draft.version + '.json';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+          status.textContent = 'Comprueba la descarga antes de recargar. La copia no incluye los archivos multimedia.';
+        }),
+        button('Volver a mis cambios', () => dialog.close()),
+        button('Recargar versión del otro equipo', () => {
+          if (mediaWrites) { status.textContent = 'Espera a que termine la subida.'; return; }
+          if (window.confirm('Se perderán los cambios locales sin guardar. ¿Recargar el borrador del otro equipo?')) location.reload();
+          else status.textContent = message;
+        })
+      );
+      dialog.showModal();
+    }
+    fail(message);
+  }
+
   async function save(config, revision) {
     if (publication || revision <= savedRevision) return;
     const snapshot = model.normalize({config});
@@ -247,7 +276,7 @@
         snapshot, name:config.brand.name, version:draft.version + 1
       }
     });
-    if (!row) fail('Conflicto de versión. Recarga para recuperar el borrador del otro equipo.');
+    if (!row) versionConflict();
     draft = row;
     savedRevision = revision;
   }
