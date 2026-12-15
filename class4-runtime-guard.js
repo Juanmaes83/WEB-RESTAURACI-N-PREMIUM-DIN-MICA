@@ -195,6 +195,7 @@
     if(cfg('modules.turntable.enabled')===true)loadTurntable();
     if(cfg('modules.composer.enabled')===true)loadComposer();
     if(cfg('modules.cellar.enabled')===true)loadCellar();
+    if(cfg('modules.ambient.enabled')===true)loadAmbient();
     if(cfg('modules.producers.enabled')===true)loadProducers();
     if(cfg('modules.loupe.enabled')===true)loadLoupe();
     if(cfg('modules.order.enabled')===true)loadOrder();
@@ -539,8 +540,13 @@
   const loadOperations=()=>operationsPromise??=script('restaurant-operations.js','operationsRuntime')
     .catch(e=>{operationsPromise=null;console.error('[progressive] operations',e)});
 
+  /* Ficha 61 · Ambiente sonoro: sólo si el local lo activa (y con el Studio abierto, su panel). */
+  let ambientPromise=null;
+  const loadAmbient=()=>ambientPromise??=(async()=>{await loadSharedMedia();await script('restaurant-ambient.js','ambientRuntime')})()
+    .catch(e=>{ambientPromise=null;console.error('[progressive] ambient',e)});
+
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadOperations(),loadProducers(),loadReviewReplies(),loadStudioGallery(),loadStudioNavGroups(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadOvenJourneyStudio(),loadDonerStudio(),loadUncoverStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio(),loadMenuStackStudio(),loadSplitCompareStudio()]);
+    await Promise.all([loadStudioCore(),loadAmbient(),loadOperations(),loadProducers(),loadReviewReplies(),loadStudioGallery(),loadStudioNavGroups(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadOvenJourneyStudio(),loadDonerStudio(),loadUncoverStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio(),loadMenuStackStudio(),loadSplitCompareStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
