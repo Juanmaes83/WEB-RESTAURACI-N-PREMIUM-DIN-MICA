@@ -1,5 +1,7 @@
 # Continuar desde aquí · 15 de diciembre de 2026 (tarde)
 
+> **Prueba local con red:** `variant-order-pizza-e2e` a veces agota el tiempo al arrancar Pizza Slice Orbit (línea 49), también en main sin cambios. Es del entorno local, no del CI.
+
 **Fuente de verdad: `main` y las PR abiertas.** La rama `integracion/piloto-privado` (3a59874) queda como histórico. Su contenido está repartido en main (#176–#180) y en la PR de las fichas 07–25. El repositorio es público: solo datos ficticios, sin credenciales ni datos de clientes.
 
 ## Qué hay en main (15/12/2026, tarde)
@@ -16,11 +18,13 @@
 | #184 | 32 · Productores y procedencia | Ubicación exacta solo si está autorizada |
 | #186 | 37 · Apertura, cierre y averías | Panel privado «Turnos» |
 | #187 | 56 · Interfaz con TPV | **Contrato y libro puro, sin servidor ni TPV** |
+| #185 | 33 · Fotografías desde el móvil | Falta la prueba física con dos equipos |
+| #194 | Arreglo del Pedido | El Studio ya no redibuja mientras se edita una variante (el precio volvía a 1 €) |
 
 ## PR abiertas
 
 - **#182 · Piloto 07, 10, 11, 13, 16–18 y 21–25.** El código que Codex dejó solo en `3a59874`, ahora con CI (`piloto-fichas.yml`). Todo queda tras parámetros de ensayo en la URL. Incluye este relevo.
-- **#185 · 33 · Fotografías desde el móvil.** Pendiente de la prueba física con dos equipos y la Preview en la nube.
+- **#189–#193 (Codex)**: refuerzos de 02, 03 y 04 (sesiones, restauración, mapa, redes, WhatsApp). Son de Codex; no tocarlas sin coordinar.
 - **#188 · 61 · Ambiente sonoro, en BORRADOR.** La ola 5 es «bajo demanda»: no se fusiona sin un cliente piloto y un responsable.
 
 ## Cómo se integra una ficha que toca `class4-runtime-guard.js`
@@ -51,7 +55,7 @@ Cada panel nuevo del Studio añade su cargador antes de `loadStudioCapabilities`
 
 ## Siguiente paso
 
-1. Fusionar #182 y #185 cuando estén en verde.
+1. Fusionar #182 en verde. Revisar las PR de Codex #189–#193.
 2. Prueba física de 33: dos equipos con la Preview en la nube (`?cloud=1`).
 3. Revisión de sala o del local de 26, 29, 32 y 37 en Preview, y medir 4 semanas (ola 3).
 4. Con autorización del usuario, desbloquear 05; eso abre 08 → 09 → 27 y casi toda la ola 4.
