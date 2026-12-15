@@ -273,6 +273,8 @@ async function start(){
   /* FS02: el editor del catálogo se descarga solo al abrir el Studio */
   const onStudio=e=>{if(e.target.closest?.('.studio-open'))Promise.all([import('./catalog-studio.mjs'),import('./blocks-studio.mjs')]).then(([c,b])=>{c.attach();b.attach()}).catch(err=>console.error('[storefront] studio',err))};
   D.addEventListener('click',onStudio,true);
+  /* FS04: pestañas de ingredientes y alérgenos en la ficha */
+  import('./detail-tabs.mjs').then(m=>m.start()).catch(err=>console.error('[storefront] ficha',err));
   /* el selector ES/EN cambia <html lang> sin evento: se observa el atributo */
   const langObs=new MutationObserver(onConfig);langObs.observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
   W.addEventListener('restaurant:motion-change',onConfig);
