@@ -40,7 +40,8 @@ async function start(){
   const title=el('h2','fs-title','Pide en un momento');title.id='fs-title';title.tabIndex=-1;
   const lede=el('p','fs-lede','Busca un plato, filtra por categoría y abre su ficha para elegir opciones.');
   const demo=el('p','fs-demo','Demo de tienda · usa la carta del Studio · no cobra ni envía pedidos');
-  head.append(title,lede,demo);
+  const previewNote=el('p','fs-preview','Vista previa del Studio · sin guardar');previewNote.hidden=true;
+  head.append(title,lede,demo,previewNote);
   const tools=el('div','fs-tools');
   const label=el('label','fs-label','Buscar en la carta');label.htmlFor='fs-search';
   const field=el('div','fs-field');
@@ -60,7 +61,7 @@ async function start(){
 
   /* ---------- estado ---------- */
   let state={query:'',category:'all',...read('state',{})};
-  let cat=null,favs=favRead(),lastTrigger='',watch=0;
+  let cat=null,favs=favRead(),lastTrigger='',watch=0,previewAdmin=null;
   input.value=state.query||'';
 
   const snapshot=()=>{
@@ -69,7 +70,9 @@ async function start(){
     return buildCatalog({
       locationId:locationId(),revision:Number(get('revision'))||0,currency:model.normalize(get('modules.order')).currency||'EUR',
       dishes:get('dishes')||[],pizzas,drinks:model.drinks(get('modules.cellar')),
-      order:get('modules.order'),translations:get('i18n')?.[lang]?.dishes
+      order:get('modules.order'),translations:get('i18n')?.[lang]?.dishes,
+      /* FS02: catálogo administrable (o la copia en vista previa del Studio) */
+      admin:previewAdmin||get('modules.storefront.catalog')||null,lang
     },model);
   };
 
@@ -85,6 +88,7 @@ async function start(){
     if(it.image){const img=el('img');img.src=it.image;img.alt='';img.loading='lazy';img.decoding='async';fig.append(img)}
     else fig.insertAdjacentHTML('beforeend',iconFor(it.categoryId));
     if(it.status==='sold_out')fig.append(el('span','fs-badge','Agotado'));
+    else if(it.featured)fig.append(el('span','fs-badge fs-badge-rec','Recomendado'));
     const body=el('div','fs-body');
     const h=el('h3','fs-name',it.name);
     const p=el('p','fs-short',it.short||it.ingredients||'');
@@ -105,6 +109,7 @@ async function start(){
     const focusCat=active?.dataset?.fsCat||'';
     cat=snapshot();
     root.dataset.location=cat.locationId;
+    root.dataset.preview=String(!!previewAdmin);
     if(!cat.ok){
       blocked.hidden=false;grid.hidden=true;grid.replaceChildren();empty.hidden=true;chips.innerHTML='';
       blocked.textContent=`Esta carta no se puede publicar: hay platos con el mismo identificador (${cat.errors.map(e=>e.id).join(', ')}). Corrígelo en el Studio.`;
@@ -165,6 +170,11 @@ async function start(){
   chips.addEventListener('click',onChips);
   grid.addEventListener('click',onGrid);
   D.addEventListener('restaurant:config-applied',onConfig);
+  /* FS02: el editor del catálogo se descarga solo al abrir el Studio */
+  const onStudio=e=>{if(e.target.closest?.('.studio-open'))import('./catalog-studio.mjs').then(m=>m.attach()).catch(err=>console.error('[storefront] catalog studio',err))};
+  D.addEventListener('click',onStudio,true);
+  /* el selector ES/EN cambia <html lang> sin evento: se observa el atributo */
+  const langObs=new MutationObserver(onConfig);langObs.observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
   W.addEventListener('restaurant:motion-change',onConfig);
   W.addEventListener('restaurant:dish-detail-close',onDetailClose);
 
@@ -175,9 +185,10 @@ async function start(){
     state:()=>({locationId:cat?.locationId,revision:cat?.revision,ok:cat?.ok,query:state.query,category:state.category,
       visible:[...grid.querySelectorAll('[data-fs-id]')].map(n=>n.dataset.fsId)}),
     render,
+    preview(admin){previewAdmin=admin&&typeof admin==='object'?admin:null;previewNote.hidden=!previewAdmin;render()},
     unmount(){
       clearInterval(watch);cancelAnimationFrame(pending);
-      D.removeEventListener('restaurant:config-applied',onConfig);W.removeEventListener('restaurant:motion-change',onConfig);W.removeEventListener('restaurant:dish-detail-close',onDetailClose);
+      D.removeEventListener('restaurant:config-applied',onConfig);D.removeEventListener('click',onStudio,true);langObs.disconnect();W.removeEventListener('restaurant:motion-change',onConfig);W.removeEventListener('restaurant:dish-detail-close',onDetailClose);
       root.remove();delete D.documentElement.dataset.storefront;delete W.RestaurantStorefront;
     }
   });
