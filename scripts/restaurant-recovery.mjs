@@ -14,6 +14,9 @@ export async function recover(rowFile,mediaDir,destination){
   assert.ok(uuid.test(id)&&Number.isSafeInteger(version)&&version>0,'Revisión inválida');
   assert.ok(snapshot?.schemaVersion===5 && Array.isArray(snapshot.menu?.dishes)
     && snapshot.media && typeof snapshot.media==='object' && !Array.isArray(snapshot.media),'Se requiere un proyecto v5');
+  // Older exports may omit these mirrors. When present they must agree with the row.
+  if(Object.hasOwn(snapshot,'projectId')) assert.equal(snapshot.projectId,id,'Proyecto incoherente');
+  if(Object.hasOwn(snapshot,'version')) assert.equal(snapshot.version,version,'Revisión incoherente');
   const refs=new Set();
   for(const item of [...Object.values(snapshot.media),...snapshot.menu.dishes]){
     if(item?.cloudPath==null) continue;
