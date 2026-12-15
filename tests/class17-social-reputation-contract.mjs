@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
 const js = fs.readFileSync('class17-social-reputation.js','utf8');
@@ -11,7 +12,19 @@ check(js.includes("enabled: false"), 'production default OFF');
 check(js.includes("editorial-footer") && js.includes("reputation-strip") && js.includes("social-minimal"), 'three presets present');
 for (const name of ['instagram','facebook','tripadvisor','google','thefork','michelin','tiktok','youtube']) check(js.includes(`${name}:`), `${name} metadata present`);
 check(js.includes('isAllowedPlatformUrl'), 'platform URL validator present');
-check(js.includes("u.protocol !== 'https:'"), 'HTTPS enforcement present');
+const window = {};
+vm.runInNewContext(js, {window, URL});
+const utils = window.SocialReputationModuleUtils;
+const platform = value => utils.isAllowedPlatformUrl('instagram', value);
+assert.equal(platform('https://www.instagram.com/local/'), true);
+assert.equal(platform('http://www.instagram.com/local/'), false);
+assert.equal(platform('https://demo@www.instagram.com/local/'), false);
+assert.equal(platform('https://review.example/'), false);
+const review = reviewCtaUrl => utils.reviewUrl(utils.normalize({reviewCtaUrl}));
+assert.equal(review('https://review.example/'), 'https://review.example/');
+for (const invalid of ['http://review.example/', 'https://demo@review.example/', 'invalid']) {
+  assert.equal(review(invalid), 'https://www.google.com/maps/');
+}
 check(js.includes("rel = 'noopener noreferrer'"), 'external links protected');
 check(js.includes('validPlatforms(config)'), 'invalid/disabled platforms filtered');
 check(js.includes('showRating') && js.includes('reviewCount'), 'rating/review controls present');
