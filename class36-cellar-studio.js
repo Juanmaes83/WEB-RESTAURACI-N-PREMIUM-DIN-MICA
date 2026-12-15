@@ -138,6 +138,12 @@
       dishes().forEach(d=>{const lab=el('label','bds-check'),c=el('input');c.type='checkbox';c.checked=(w.dishes||[]).includes(d.id);c.dataset.bdsWineDish=`${i}:${d.id}`;
         c.addEventListener('change',()=>editWine(i,x=>{const set_=new Set(x.dishes||[]);c.checked?set_.add(d.id):set_.delete(d.id);return {...x,dishes:[...set_]}}));
         lab.append(c,document.createTextNode(d.name||d.id));pairs.append(lab)});
+      /* Ficha 26: el motivo de sala para cada plato marcado */
+      (w.dishes||[]).filter(id=>dishes().some(d=>d.id===id)).forEach(id=>{
+        const d=dishes().find(x=>x.id===id),lab=el('label','bds-field bds-reason'),c=el('input');c.type='text';c.maxLength=140;
+        c.value=(w.reasons||{})[id]||'';c.dataset.bdsWineReason=`${i}:${id}`;c.placeholder='Ej.: la acidez limpia la grasa del arroz';
+        c.addEventListener('change',()=>editWine(i,x=>({...x,reasons:{...(x.reasons||{}),[id]:c.value.trim()}})));
+        lab.append(el('span','',`Por qué con «${d?.name||id}» (motivo de sala)`),c);pairs.append(lab)});
       card.append(pairs);
       /* foto propia de la botella (opcional) */
       const ph=el('div','bds-tools'),th=el('img','bds-thumb');th.alt='';thumbSrc(M().media(w.image)).then(u=>{th.src=u;th.hidden=!u});
@@ -192,6 +198,8 @@
       field('Nombre del precio por copa',{value:L.glass,path:`${P}.labels.glass`}),
       field('Nombre del precio por botella',{value:L.bottle,path:`${P}.labels.bottle`}),
       field('Texto de «Marida con»',{value:L.pairs,path:`${P}.labels.pairs`}),
+      field('Sugerir maridaje en la ficha del plato (ficha 26)',{type:'checkbox',value:s.pairing.enabled,path:`${P}.pairing.enabled`}),
+      field('Título del maridaje sugerido',{value:s.pairing.title,path:`${P}.pairing.title`}),
       field('Botón para devolverla',{value:L.back,path:`${P}.labels.back`}),
       field('Alto de las botellas (px del lienzo)',{type:'number',value:s.bottle.height,path:`${P}.bottle.height`,attrs:{min:'120',max:'280',step:'5'},
         parse:v=>Math.max(120,Math.min(280,parseInt(v,10)||200))}),
