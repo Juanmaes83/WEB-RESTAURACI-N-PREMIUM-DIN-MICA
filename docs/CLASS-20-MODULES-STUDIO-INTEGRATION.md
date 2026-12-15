@@ -18,7 +18,7 @@ Class 19 only adds Location, live module state and Configurar shortcuts. Eleven 
 
 Classes 16/17/18 expose `create(root, mount)` around their existing render functions; LABs still use those functions with their original ON demonstration. Renderer snapshots are applied views, not independent config stores.
 
-- Location mounts after existing `#visit`, preserving the anchor/reservation section. Canonical `full-width-map` / `minimal-location` map to original renderer values `full-width` / `minimal`; `click-to-load` maps to `click`. No iframe before interaction; auto is explicit opt-in. Invalid URLs retain safe address + CTA fallback.
+- Location mounts after existing `#visit`, preserving the anchor/reservation section. Canonical `full-width-map` / `minimal-location` map to original renderer values `full-width` / `minimal`; `click-to-load` maps to `click`. No iframe before interaction; legacy `auto` values normalize to click and the Studio no longer offers automatic loading. Invalid URLs retain safe address + CTA fallback.
 - Social is an additive child of the original footer, without its LAB demo footer. Eight networks retain approved HTTPS/host validation.
 - WhatsApp is fixed only in floating mode; inline/direct mount beside visit/location. Floating UI hides while Studio, dish detail or reservation dialog is open.
 - OFF removes the public host entirely. No links, iframe, placeholder or reserved space. Public CSS loads only after enable. Unrelated Motion updates do not rebuild unchanged module renderers.
