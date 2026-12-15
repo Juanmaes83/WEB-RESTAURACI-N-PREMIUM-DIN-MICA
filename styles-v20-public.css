@@ -148,3 +148,10 @@ body>footer>[data-public-module="social"]{flex:0 0 100%;width:100%;text-transfor
 @media(max-width:900px){[data-public-module="social"] .sr-experience{grid-template-columns:1fr;grid-template-areas:'intro' 'rep' 'social'}}
 @media(max-width:560px){[data-public-module="whatsapp"] .wa-concierge h2{font-size:38px}[data-public-module="whatsapp"] .wa-inline-cta{min-width:0}[data-public-module="social"] .sr-title{font-size:42px}}
 @media(prefers-reduced-motion:reduce){[data-public-module] *,[data-public-module] *:before,[data-public-module] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+[data-public-module="location"] .lm-decline{margin-top:10px}
+
+[data-public-module="location"] .lm-map-shell .lm-revoke{position:absolute;z-index:4;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#161616}
+
+[data-public-module="location"] .lm-map-shell .lm-revoke + iframe{top:64px;height:calc(100% - 64px)}
+[data-public-module="location"] .lm-map-shell[data-map-state="placeholder"] .lm-map-dot{display:none}

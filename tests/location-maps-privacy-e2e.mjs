@@ -30,18 +30,39 @@ try{
   assert.equal(await page.locator('select[name=privacyMode]').inputValue(),'click');
   if(output) await page.screenshot({path:output+'/04-mapa-bloqueado.png',fullPage:true});
 
-  await page.getByRole('button',{name:'Mostrar Google Maps'}).click();
+  await page.getByRole('button',{name:'Continuar sin mapa'}).click();
+  assert.equal(requests,0);
+  assert.equal(await page.locator('iframe').count(),0);
+  assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Mostrar Google Maps');
+  const requested=page.waitForRequest(r=>r.url().startsWith('https://www.google.com/'));
+  await page.keyboard.press('Enter');
+  await requested;
   await page.locator('iframe[title^="Mapa de"]').waitFor();
   await page.waitForFunction(()=>document.querySelector('iframe')?.getAttribute('referrerpolicy')==='no-referrer');
   assert.equal(requests,1,'One request is allowed after explicit activation');
   if(output) await page.screenshot({path:output+'/04-mapa-autorizado.png',fullPage:true});
 
+  assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Cerrar y retirar permiso');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('iframe').count(),0);
+  assert.equal(requests,1);
+  await page.setViewportSize({width:390,height:844});
+  const map=page.locator('.lm-map-shell');
+  if(output) await map.screenshot({path:output+'/04-retirado.png'});
+  await page.locator('.lm-load-map').click();
+  await page.locator('.lm-revoke').click();
+  assert.equal(await page.locator('iframe').count(),0);
+  assert.equal(requests,2);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('.lm-decline').waitFor();
+  assert.equal(await page.locator('iframe').count(),0);
+  assert.equal(requests,2);
   const video=page.video();
   await page.close();
   if(output) await video.saveAs(output+'/04-mapa-privacidad.webm');
   await context.close();
   assert.deepEqual(errors,[]);
-  console.log('PASS optional map: 0 requests before click, 1 after click, no-referrer');
+  console.log('PASS optional map: 0 requests before click, one per activation, rejection, revocation, reload and no-referrer');
 }finally{
   await browser?.close();
   await new Promise(resolve=>server.close(resolve));
