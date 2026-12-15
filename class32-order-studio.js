@@ -89,6 +89,10 @@
     if(P&&i>=0)P.goTo(i);
     setTimeout(()=>window.RestaurantProductDetail?.open?.(null,{via:'api'}),i>=0?900:160);
   }
+  function setAvailability(id,unavailable){
+    set(`${KEY}.unavailable`,M().withUnavailable(get(`${KEY}.unavailable`),id,unavailable));
+  }
+
   function render(){
     if(!built||!panel)return;
     panel.querySelectorAll('[data-ord-path]').forEach(c=>{
@@ -108,7 +112,19 @@
     const pizzaList=get('motion.orbitalStyle')==='pizza-slice-orbit'
       ?(window.RestaurantOrder?.pizzas?.()||(get('pizzaSliceOrbit.products')||[]).filter(p=>p&&p.id&&!ids.has(p.id)).map(p=>({id:p.id,name:p.name||p.id,price:p.price??null,image:p.image||''})))
       :[];
-    const cat=M().catalog(list.concat(pizzaList),s);
+    const drinks=s.drinks.enabled?M().drinks(get('modules.cellar')):[];
+    const cat=M().catalog(list.concat(pizzaList),s,drinks);
+    const quick=panel.querySelector('[data-ord-availability]');quick.replaceChildren();
+    [...list,...pizzaList,...drinks].forEach(item=>{
+      const d=cat.get(item?.id);if(!d)return;
+      const unavailable=s.unavailable.includes(d.id);
+      const b=el('button',`ord-s-availability${unavailable?' is-unavailable':''}`);
+      b.type='button';b.dataset.ordAvailability=d.id;b.setAttribute('aria-pressed',String(unavailable));
+      b.setAttribute('aria-label',`${unavailable?'Reactivar':'Marcar agotado'}: ${d.name}`);
+      b.append(el('strong','',d.name),el('span','',unavailable?'Agotado · reactivar':'Disponible · agotar'));
+      b.onclick=()=>setAvailability(d.id,!unavailable);
+      quick.append(b);
+    });
     const card=(d,pizza)=>{
       const info=cat.get(d.id);
       const box=el('details','ord-s-card');box.dataset.ordDish=d.id;box.open=open.has(d.id);if(pizza)box.dataset.ordPizza='1';
@@ -118,10 +134,7 @@
       sum.append(th,el('strong','',d.name||d.id),el('span','ord-s-price',price));
       const orderable=el('label','ord-s-field ord-s-check');
       const cb=el('input');cb.type='checkbox';cb.checked=!s.unavailable.includes(d.id);cb.dataset.ordOrderable=d.id;
-      cb.addEventListener('change',()=>{
-        const l=(clone(raw.unavailable)||[]).filter(x=>x!==d.id);
-        set(`${KEY}.unavailable`,cb.checked?l:[...l,d.id]);
-      });
+      cb.addEventListener('change',()=>setAvailability(d.id,!cb.checked));
       orderable.append(cb,document.createTextNode('Se puede pedir desde la web'));
       const where=pizza?'El precio se edita en «Motion» → «Pizza Slice Orbit» → «Las ocho porciones».':'El precio se edita en «Platos».';
       const hint=el('small','ord-s-hint',info?.price===null?`Sin precio legible ${pizza?'la pizza':'el plato'} queda «a consultar» y no se puede añadir. ${where}`:where);
@@ -191,6 +204,7 @@
       field('Nombre de las variantes en la ficha',{value:s.labels.variant,path:`${KEY}.labels.variant`}),
       field('Botón de añadir',{value:s.labels.add,path:`${KEY}.labels.add`}));
     const common=el('div');common.dataset.ordCommon='1';
+    const availability=el('div','ord-s-availability-list');availability.dataset.ordAvailability='1';
     const body=el('div','ord-s-body');body.dataset.ordBody='1';
     const note=el('p','studio-help');note.dataset.ordStatus='1';
     const st=el('style');st.textContent=`
@@ -205,8 +219,14 @@
       .ord-s-panel .ord-s-hint{font-size:11px;opacity:.65}
       .ord-s-panel .ord-s-extras{display:grid;gap:6px}
       .ord-s-panel .ord-s-extra{display:grid;grid-template-columns:1fr 84px auto;gap:6px}
-      .ord-s-panel .ord-s-extras>button,.ord-s-panel .ord-s-card>button{justify-self:start}`;
-    panel.append(intro,note,g,el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
+      .ord-s-panel .ord-s-extras>button,.ord-s-panel .ord-s-card>button{justify-self:start}
+      .ord-s-panel .ord-s-availability-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0 16px}
+      .ord-s-panel .ord-s-availability{min-height:48px;display:grid;gap:3px;text-align:left;border:1px solid #48533b;background:#20251c}
+      #studio .ord-s-panel button.ord-s-availability, #studio .ord-s-panel button.ord-s-availability > :is(strong,span){color:#fffaf0;overflow-wrap:anywhere}
+      #studio .ord-s-panel .ord-s-availability span{font-size:12px;opacity:1}
+      .ord-s-panel .ord-s-availability.is-unavailable{border-color:#7b453d;background:#2c1e1b}
+      @media(max-width:640px){.ord-s-panel .ord-s-availability-list{grid-template-columns:1fr}}`;
+    panel.append(intro,note,g,el('h4','','Disponibilidad rápida'),availability,el('p','studio-help','Un toque retira o reactiva el plato o vino. La hornada diaria se mantiene separada.'),el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
     document.querySelector('#studio-scroll')?.append(panel);
     render();
   }

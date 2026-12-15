@@ -220,6 +220,13 @@
     return n===null?list:[...list,{dishId,units:n}];
   }
 
+  /* Disponibilidad manual: independiente del contador de hornada. */
+  function withUnavailable(items,dishId,unavailable=true){
+    const id=text(dishId);
+    const list=[...new Set((Array.isArray(items)?items:[]).map(text).filter(Boolean))].filter(value=>value!==id);
+    return id&&unavailable?[...list,id]:list;
+  }
+
   /* ---------- bebidas de la Bodega (Class 36) ----------
      Cada vino da hasta dos productos: la copa y la botella, con el precio que escribe el
      restaurante en la Bodega. El id es `bodega:<vino>:copa|botella`. Sin Bodega publicada
@@ -388,7 +395,7 @@
 
   const api=Object.freeze({rawDishExtras,withDishExtras,rawDishVariants,withDishVariants,variantsFor,variantOf,DEFAULTS,MODES,parsePrice,format,normalize,catalog,extrasFor,lineKey,add,setQty,remove,
     sanitize,unitPrice,totals,orderText,phoneDigits,validPhone,whatsappUrl,validLink,reference,fill,
-    dayKey,inBag,batchLeft,batchInfo,clampBag,addSold,withBatchUnits,
+    dayKey,inBag,batchLeft,batchInfo,clampBag,addSold,withBatchUnits,withUnavailable,
     DRINK_PREFIX,SERVINGS,drinkId,isDrink,drinks});
   if(typeof window!=='undefined')window.RestaurantOrderModel=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
