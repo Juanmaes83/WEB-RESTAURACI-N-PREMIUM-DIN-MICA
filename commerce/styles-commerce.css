@@ -81,3 +81,39 @@
 .fs-admin [hidden]{display:none!important}
 #studio .fs-admin .fs-admin-feat,.fs-admin .fs-admin-feat{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;margin:0}
 .fs-admin .fs-admin-feat input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:#080807}
+/* FS03 · bloques de la portada de la tienda */
+.fs-block{max-width:1240px;margin:clamp(36px,6vh,64px) auto 0;display:grid;gap:14px}
+.fs-block-title{margin:0;font-family:var(--serif,'Italiana',serif);font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1}
+.fs-block-text{margin:0;max-width:62ch;font-size:16px;line-height:1.5;color:#2a2925}
+.fs-block-note{margin:0;font-size:13px;color:var(--fs-muted)}
+.fs-catalog{margin-top:clamp(28px,4vh,44px)}
+.fs-head+.fs-catalog{margin-top:0}
+.fs-offer-list,.fs-modes,.fs-contact{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fs-offer-list li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--fs-cream);border:1px solid var(--fs-line)}
+.fs-offer-list .fs-open{padding:0 16px}
+.fs-block-offer{padding:clamp(18px,3vw,32px);border-radius:24px;background:var(--fs-ink);color:var(--fs-paper)}
+.fs-block-offer .fs-block-text,.fs-block-offer .fs-block-note{color:#d6d1c6}
+.fs-block-offer .fs-offer-list li{background:#1a1a16;border-color:#33332c;color:var(--fs-paper)}
+.fs-block-offer .fs-offer-list .fs-open{background:var(--fs-accent);color:var(--fs-ink)}
+.fs-ing{margin:0;display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 18px}
+.fs-ing dt{font-weight:600}.fs-ing dd{margin:0;color:#2a2925}
+.fs-modes li{padding:12px 16px;border-radius:12px;background:var(--fs-cream);border:1px solid var(--fs-line);font-weight:500}
+.fs-story-media{width:100%;max-height:520px;object-fit:cover;border-radius:22px;aspect-ratio:16/9;background:#0d0d0b}
+.fs-block-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fs-block-actions .fs-open{padding:0 22px}
+.fs-link{color:var(--fs-ink);font-weight:600;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.fs-contact{grid-auto-flow:column;justify-content:start;gap:18px}
+.fs-rec{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+@media(max-width:620px){.fs-offer-list li{grid-template-columns:1fr auto}.fs-offer-list .fs-open{grid-column:1/-1}.fs-ing{grid-template-columns:1fr}.fs-contact{grid-auto-flow:row}}
+/* editor de bloques en el Studio */
+.fs-blocks-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fs-block-row{border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:10px;padding:8px;display:grid;gap:8px;background:color-mix(in srgb,currentColor 4%,transparent)}
+.fs-block-row.is-drag{opacity:.5}
+.fs-block-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fs-block-bar strong{flex:1 1 140px;font-size:14px}
+.fs-grip{cursor:grab;opacity:.6;padding:0 4px}
+.fs-beditor{display:grid;gap:8px}
+#studio .fs-admin .fs-bfield,.fs-admin .fs-bfield{display:grid!important;gap:4px;text-transform:none;letter-spacing:0;font-size:13px;margin:0}
+.fs-admin textarea{min-height:64px;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;padding:8px;font:inherit;font-size:13px}
+.fs-bdishes{display:flex!important;flex-wrap:wrap;gap:6px 14px}
+#studio .fs-admin .fs-admin-tz,.fs-admin .fs-admin-tz{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px}

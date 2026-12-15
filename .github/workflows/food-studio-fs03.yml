@@ -1,0 +1,45 @@
+name: Food Studio · FS03 portada modular
+on:
+  pull_request:
+    paths:
+      - 'commerce/**'
+      - 'class4-runtime-guard.js'
+      - 'class32-order-model.js'
+      - 'tests/fs0[123]-*.mjs'
+      - '.github/workflows/food-studio-fs03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  portada:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check class4-runtime-guard.js && node --check commerce/storefront.mjs && node --check commerce/catalog.mjs && node --check commerce/catalog-admin.mjs && node --check commerce/catalog-studio.mjs && node --check commerce/blocks.mjs && node --check commerce/blocks-studio.mjs
+      - run: node tests/fs01-catalog.mjs && node tests/fs02-catalog-admin.mjs && node tests/fs03-blocks.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
+      - run: npx playwright install --with-deps chromium
+      - run: QA_DIR=qa-fs03 node tests/fs03-blocks-e2e.mjs
+      - run: FS03_MODE=local node tests/fs03-blocks-e2e.mjs
+      - run: node tests/fs02-catalog-studio-e2e.mjs
+      - run: node tests/fs01-storefront-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: food-studio-fs03
+          path: qa-fs03/
+          retention-days: 7
+          if-no-files-found: ignore
