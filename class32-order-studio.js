@@ -250,7 +250,7 @@
     cancelAnimationFrame(pending);
     pending=requestAnimationFrame(()=>{
       const a=document.activeElement;
-      if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.ordPath||a.dataset.ordExtraLabel||a.dataset.ordExtraPrice))return;
+      if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.ordPath||a.dataset.ordExtraLabel||a.dataset.ordExtraPrice||a.dataset.ordVariantLabel||a.dataset.ordVariantPrice))return;
       render();
     });
   });
