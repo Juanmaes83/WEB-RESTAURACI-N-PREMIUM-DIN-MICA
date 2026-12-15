@@ -24,7 +24,7 @@ try{
   const page=await context.newPage(),errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(url+'/',{waitUntil:'load'});
-  await page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&window.RestaurantOrderModel);
+  await page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&window.RestaurantProductDetail);
   const ids=await page.evaluate(()=>{
     const C=window.RestaurantStudioConfig;
     C.set('modules.order.enabled',true);
@@ -32,25 +32,34 @@ try{
     C.set('modules.cellar',{...current,enabled:true,wines:[{id:'qa-vino',name:'Vino QA',glass:'6 €',bottle:'24 €'}]});
     return C.get('dishes').filter(d=>d.enabled!==false).slice(0,2).map(d=>d.id);
   });
-  await page.waitForFunction(()=>window.RestaurantOrder?.state().mounted);
+  await page.waitForFunction(()=>window.RestaurantOrderModel&&window.RestaurantOrder?.state().mounted);
   await page.locator('.studio-open').first().click();
   await page.locator('#studio .studio-nav [data-panel=order]').click();
+  const capture=async name=>{
+    await page.mouse.move(1,1);
+    const list=page.locator('#studio .ord-s-availability-list');
+    await list.evaluate(el=>el.scrollIntoView({block:'center'}));
+    await list.screenshot({path:path.join(output,name)});
+  };
   const first=page.locator(`#studio [data-ord-availability="${ids[0]}"]`);
   const wine=page.locator('#studio [data-ord-availability="bodega:qa-vino:copa"]');
   await first.waitFor();
   await wine.waitFor();
-  await page.locator('#studio section.ord-s-panel').screenshot({path:path.join(output,'06-disponibles.png')});
+  await capture('06-disponibles.png');
 
   await first.click();
   await page.waitForFunction(id=>document.querySelector(`[data-ord-availability="${id}"]`)?.getAttribute('aria-pressed')==='true',ids[0]);
-  await page.waitForTimeout(500);
   await wine.click();
   await page.waitForFunction(()=>document.querySelector('[data-ord-availability="bodega:qa-vino:copa"]')?.getAttribute('aria-pressed')==='true');
-  await page.locator('#studio section.ord-s-panel').screenshot({path:path.join(output,'06-agotados.png')});
+  await capture('06-agotados.png');
 
   await first.click();
   await page.waitForFunction(id=>document.querySelector(`[data-ord-availability="${id}"]`)?.getAttribute('aria-pressed')==='false',ids[0]);
-  await page.waitForTimeout(500);
+  await page.setViewportSize({width:390,height:844});
+  await wine.scrollIntoViewIfNeeded();
+  await wine.screenshot({path:path.join(output,'06-vino-movil.png')});
+  await page.screenshot({path:path.join(output,'06-movil.png')});
+  assert.equal(await wine.getAttribute('aria-pressed'),'true');
   assert.deepEqual(errors,[]);
   const video=page.video();
   await page.close();

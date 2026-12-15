@@ -222,7 +222,8 @@
       .ord-s-panel .ord-s-extras>button,.ord-s-panel .ord-s-card>button{justify-self:start}
       .ord-s-panel .ord-s-availability-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0 16px}
       .ord-s-panel .ord-s-availability{min-height:48px;display:grid;gap:3px;text-align:left;border:1px solid #48533b;background:#20251c}
-      .ord-s-panel .ord-s-availability span{font-size:11px;opacity:.72}
+      #studio .ord-s-panel button.ord-s-availability, #studio .ord-s-panel button.ord-s-availability > :is(strong,span){color:#fffaf0;overflow-wrap:anywhere}
+      #studio .ord-s-panel .ord-s-availability span{font-size:12px;opacity:1}
       .ord-s-panel .ord-s-availability.is-unavailable{border-color:#7b453d;background:#2c1e1b}
       @media(max-width:640px){.ord-s-panel .ord-s-availability-list{grid-template-columns:1fr}}`;
     panel.append(intro,note,g,el('h4','','Disponibilidad rápida'),availability,el('p','studio-help','Un toque retira o reactiva el plato o vino. La hornada diaria se mantiene separada.'),el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
