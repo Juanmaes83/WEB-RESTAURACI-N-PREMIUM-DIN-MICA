@@ -38,6 +38,16 @@ try {
   await configure({mode:'floating-launcher'});
   const close=panel.getByRole('button',{name:'Cerrar mensaje'});
   await close.focus();
+  const colors=await panel.locator('.wa-prompt .wa-mini').evaluate(label=>[
+    getComputedStyle(label).color,getComputedStyle(label.closest('.wa-prompt')).backgroundColor
+  ]);
+  const luminance=color=>{
+    const linear=color.match(/\d+/g).slice(0,3).map(Number).map(c=>c/255)
+      .map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);
+    return linear[0]*0.2126+linear[1]*0.7152+linear[2]*0.0722;
+  };
+  const [a,b]=colors.map(luminance);
+  assert.ok((Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)>=4.5,'Contraste del aviso: '+colors.join(' / '));
   if(output) await panel.screenshot({path:output+'/04-aviso.png'});
   await close.press('Enter');
   assert.equal(await close.count(),0);
