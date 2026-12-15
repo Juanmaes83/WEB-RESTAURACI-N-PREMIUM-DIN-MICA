@@ -117,3 +117,31 @@
 .fs-admin textarea{min-height:64px;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;padding:8px;font:inherit;font-size:13px}
 .fs-bdishes{display:flex!important;flex-wrap:wrap;gap:6px 14px}
 #studio .fs-admin .fs-admin-tz,.fs-admin .fs-admin-tz{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px}
+/* FS04 · ficha comprable (pestañas, instrucciones por línea, motivos) */
+html[data-fs-allergen-tabs="on"] #dish-detail #detail-allergens{display:none}
+.fs-tabs{margin:18px 0;display:grid;gap:10px}
+.fs-tablist{display:flex;gap:6px;flex-wrap:wrap}
+.fs-tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer;opacity:.75}
+.fs-tab[aria-selected="true"]{opacity:1;background:#d9f24f;color:#0d0d0b;border-color:#d9f24f;font-weight:600}
+.fs-tab:focus-visible,.fs-panel:focus-visible,.fs-note-btn:focus-visible,.fs-line-note textarea:focus-visible{outline:3px solid #d9f24f;outline-offset:2px}
+.fs-panel{font-size:15px;line-height:1.5}
+.fs-panel[hidden]{display:none!important}
+.fs-panel p{margin:0 0 6px}
+.fs-ing-list{margin:0;padding-left:18px}
+.fs-pending{font-weight:600}
+.fs-tab-note{opacity:.7;font-size:13px}
+.fs-ask{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px}
+.fs-line-note{display:grid;gap:4px;margin:10px 0}
+.fs-line-note label{font-size:13px;font-weight:600}
+.fs-line-note textarea{font:inherit;font-size:16px;min-height:52px;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;color:inherit;resize:vertical}
+.fs-note-count,.fs-note-help{font-size:12px;opacity:.7}
+.fs-why{margin:4px 0;font-size:13px;font-weight:600;min-height:1em}
+.fs-why:empty{display:none}
+.ord-add.is-blocked{opacity:.55}
+.fs-req{font-weight:400;opacity:.75}
+.ord-extra.is-off{opacity:.55}
+.fs-line-note-text{font-style:italic}
+.fs-line-edit{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fs-note-btn{background:none;border:0;padding:6px 0;min-height:32px;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;font-size:12px;cursor:pointer}
+.fs-line-edit input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:transparent;color:inherit;width:100%}
+.fs-line-edit input[hidden]{display:none}

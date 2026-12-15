@@ -12,7 +12,10 @@ Guía: `docs/FOOD-STUDIO.md` (rama `codex/auditoria-food-studio`, PR #199). Todo
 |---|---|---|---|
 | FS01 · Carta comercial | **En main** (`228141a`) | #200 | `commerce/catalog.mjs`, `commerce/storefront.mjs`. Doc: `docs/FS01-CARTA-COMERCIAL.md` |
 | FS02 · Catálogo administrable | **En main** (`1b09a37`) | #201 | Bloque en Studio → Pedido. Conflicto solo entre pestañas; entre dispositivos necesita el servidor de 05. Doc: `docs/FS02-CATALOGO-ADMINISTRABLE.md` |
-| FS03 · Portada modular | En PR | rama `claude/fs03-portada-modular` | Bloques ordenables en Studio → Pedido → «Portada de la tienda». Sin lista = tienda de FS01. Doc: `docs/FS03-PORTADA-MODULAR.md` |
+| FS03 · Portada modular | **En main** (`116d674`) | #202 | Bloques ordenables en Studio → Pedido → «Portada de la tienda». Sin lista = tienda de FS01. Doc: `docs/FS03-PORTADA-MODULAR.md` |
+| FS04 · Ficha comprable | En PR | rama `claude/fs04-ficha-comprable` | Pestañas Ingredientes/Alérgenos (alérgenos solo con revisión de cocina vigente), variante obligatoria, extra agotado, instrucciones por línea (200). Opiniones esperan a FS17; la revisión de cocina entre dispositivos espera a 05. Doc: `docs/FS04-FICHA-COMPRABLE.md` |
+
+**Aviso (16/12):** `tests/variant-order-pizza-e2e.mjs` falla de forma intermitente también sobre `main` (en local: 3/3 bien y luego 3/3 mal con el mismo código). Al poner `motion.orbitalStyle='pizza-slice-orbit'`, a veces el motor sigue en `elegant`, sin errores. No lo causa Food Studio. Queda pendiente revisar el cambio de estilo orbital en `class4-runtime-guard.js`.
 
 **Cómo seguir.** Una rama `claude/fsNN-…` y una PR por ficha, en orden. Pruebas en serie con red y con `FSNN_MODE=local`. Capturas fuera de Git (`QA_DIR`).
 

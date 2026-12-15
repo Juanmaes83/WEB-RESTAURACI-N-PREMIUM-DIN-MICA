@@ -1,0 +1,49 @@
+name: Food Studio · FS04 ficha comprable
+on:
+  pull_request:
+    paths:
+      - 'commerce/**'
+      - 'class4-runtime-guard.js'
+      - 'class32-order-model.js'
+      - 'class32-order-engine.js'
+      - 'kitchen-review.mjs'
+      - 'tests/fs0[1234]-*.mjs'
+      - '.github/workflows/food-studio-fs04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  ficha:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check class4-runtime-guard.js && node --check commerce/storefront.mjs && node --check commerce/catalog.mjs && node --check commerce/catalog-admin.mjs && node --check commerce/catalog-studio.mjs && node --check commerce/blocks.mjs && node --check commerce/blocks-studio.mjs && node --check commerce/detail-tabs.mjs && node --check class32-order-model.js && node --check class32-order-engine.js
+      - run: node tests/fs01-catalog.mjs && node tests/fs02-catalog-admin.mjs && node tests/fs03-blocks.mjs && node tests/fs04-line-notes.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
+      - run: npx playwright install --with-deps chromium
+      - run: QA_DIR=qa-fs04 node tests/fs04-ficha-e2e.mjs
+      - run: FS04_MODE=local node tests/fs04-ficha-e2e.mjs
+      - run: node tests/fs03-blocks-e2e.mjs
+      - run: node tests/class32-order-e2e.mjs
+      - run: node tests/fs02-catalog-studio-e2e.mjs
+      - run: node tests/fs01-storefront-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: food-studio-fs04
+          path: qa-fs04/
+          retention-days: 7
+          if-no-files-found: ignore
