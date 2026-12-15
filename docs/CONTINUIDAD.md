@@ -1,5 +1,7 @@
 # Continuidad · Restaurant Studio
 
+> Relevo vigente en [RELEVO-ACTUAL.md](RELEVO-ACTUAL.md). Las entradas siguientes son históricas.
+
 Juanma y ChatGPT trabajan sobre el mismo producto. Claude Code u otra IA debe revisar esta bitácora, main y las PR abiertas antes de tocar una ficha. Usar una rama propia y coordinar cambios coincidentes. No guardar credenciales ni datos de clientes.
 
 ## Protocolo de relevo

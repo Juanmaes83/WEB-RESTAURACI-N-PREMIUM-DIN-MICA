@@ -1,0 +1,30 @@
+#reading-open,#reading-menu button{font:600 15px/1.3 system-ui;background:#fffdf6;color:#242b22;border:1px solid #878a79;border-radius:28px;min-height:44px;padding:10px 18px;cursor:pointer}
+#reading-open{position:fixed;bottom:96px;right:16px;z-index:1000}
+#reading-menu{box-sizing:border-box;margin:auto;width:min(680px,96vw);max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:0 clamp(16px,4vw,36px) 28px;background:#faf7ee;color:#21291f;border:none;border-radius:18px;font:16px/1.55 system-ui;scroll-padding-block:100px 24px;overflow-wrap:anywhere;cursor:auto}
+#reading-menu::backdrop{background:#12150fe6}
+#reading-menu header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#faf7ee;padding:18px 0;gap:10px;z-index:1}
+#reading-menu h1,#reading-menu h2{margin:0;font:normal clamp(27px,5vw,36px)/1.2 Georgia,serif}
+#reading-menu nav{display:flex;gap:8px;flex-wrap:wrap}
+#reading-menu h2{margin-top:24px;padding-bottom:10px;border-bottom:2px solid}
+#reading-menu details{padding-bottom:8px;border-bottom:1px solid #c5c6b7}
+#reading-menu summary{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;padding:16px 3px 8px;cursor:pointer}
+#reading-menu summary span{max-width:30vw;text-align:right}
+#reading-menu summary small{color:#315a37;font-size:15px}
+#reading-menu summary.limited small{color:#8f301f}
+#reading-menu summary::after{content:'＋';justify-self:end}
+#reading-menu details[open] summary::after{content:'−'}
+#reading-menu p{color:inherit;margin:6px 0 16px}
+#reading-menu :focus-visible,#reading-menu h2:focus{outline:3px solid #1759a2;outline-offset:2px}
+#reading-menu .reading-voice{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#reading-menu .reading-voice button:disabled{background:#e8e5da;color:#5a5a52;cursor:default}
+#reading-menu .reading-voice output{flex-basis:100%}
+#reading-menu > button[aria-pressed]{margin-bottom:12px}
+#reading-menu > button[aria-pressed=true]{color:white;background:#243829}
+#reading-menu.reading-large{font:24px/1.55 system-ui}
+#reading-menu.reading-large :is(button,small){font:600 20px/1.45 system-ui;max-width:100%}
+#reading-menu.reading-large summary{grid-template-columns:1fr}
+#reading-menu.reading-large summary span{text-align:left;max-width:none}
+#reading-menu.reading-large summary::after{content:'＋ Ver detalles';font-size:18px}
+#reading-menu.reading-large details[open] summary::after{content:'− Ocultar detalles'}
+#reading-menu header button{flex:none;white-space:nowrap}
+#reading-menu.reading-large header button{padding-inline:10px}

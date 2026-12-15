@@ -27,3 +27,17 @@ La ejecución [Optional service privacy 49539590169](https://github.com/Juanmaes
 Revisión visual realizada a 1280 × 800. El estado bloqueado explica que Google solo se carga por decisión del visitante y presenta un botón visible. El estado autorizado sustituye el marcador por el iframe sin desplazar el panel. El contenido del iframe de la captura es una respuesta ficticia de la prueba, no Google Maps. La grabación original dura 0,76 s y sirve para verificar la transición, mientras que las capturas sirven para leer.
 
 Se eliminó la opción de carga automática del laboratorio. Una configuración antigua con `privacyMode: auto` se normaliza a `click`. Queda pendiente capturar las peticiones del producto completo y comprobar otros servicios opcionales.
+## 15 diciembre 2026 · Rechazo y retirada en la carta
+
+Rama local feat/mapa-opcional-04, a partir de la corrección 00a2a68 de #177. En class16-location-maps.js y styles-v16.css / styles-v20-public.css hay una opción de continuar sin mapa y otra de cerrar y retirar permiso. El iframe se desmonta y el foco vuelve al botón. La activación es temporal. La retirada no borra información ya enviada. El punto decorativo tapaba el aviso móvil y se ocultó en la vista previa del mapa.
+
+Pruebas con Node y Chromium, en serie, con la ejecución ordinaria y con --import ./tests/support/local-resources.mjs antes del archivo de prueba.
+
+| Archivo en tests | Ordinaria | Recursos locales |
+|---|---|---|
+| location-maps-privacy-e2e.mjs | OK | OK |
+| restaurant-privacy-refusal-e2e.mjs | OK | OK |
+
+El laboratorio intercepta Maps. Cero solicitudes al rechazar, una por activación explícita, retirada por teclado y en móvil, recarga sin iframe. La carta completa a 390 × 844 muestra dirección y permite abrir la ficha tras rechazar. Se observaron solicitudes a cdn.jsdelivr.net, fonts.googleapis.com y d8j0ntlcm91z4.cloudfront.net. La prueba registra intentos, no certifica que los recursos remotos hayan llegado ni evalúa todas las rutas. Contrato de mapas 41/41 e inventario estático correctos. Revisar 04-publico.png, 04-carta.png y el vídeo del laboratorio.
+
+Pendientes de producto: clasificar proveedores y decidir alojamiento de recursos, responsables, conservación, licencias, presupuesto por local y necesidad de evaluación de impacto. Revisar los demás servicios y la integración completa con red funcional. No publicar. Para revertir esta entrega recuperar el estado 00a2a68 mediante revert del commit de esta ficha.

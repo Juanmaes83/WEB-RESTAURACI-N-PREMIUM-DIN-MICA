@@ -1,0 +1,64 @@
+name: Piloto · fichas 07–25
+# Fichas del plan de 70 (carta sencilla, especiales, cocina, recorrido, voz, inglés,
+# lectura y laboratorio de reservas). Todo va detrás de parámetros de URL de ensayo.
+on:
+  pull_request:
+    paths:
+      - 'restaurant-reading.*'
+      - 'restaurant-journey.mjs'
+      - 'restaurant-special.mjs'
+      - 'reading-voice.mjs'
+      - 'menu-english.mjs'
+      - 'kitchen-review.mjs'
+      - 'class32-order-studio.js'
+      - 'labs/reservas-piloto/**'
+      - 'index.html'
+      - 'tests/avisos-22.mjs'
+      - 'tests/booking-cycle-21.mjs'
+      - 'tests/espera-25.mjs'
+      - 'tests/llegadas-23.mjs'
+      - 'tests/turno-24.mjs'
+      - 'tests/special-hours*.mjs'
+      - 'tests/kitchen-review*.mjs'
+      - 'tests/journey-e2e.mjs'
+      - 'tests/*reading*-e2e.mjs'
+      - 'tests/menu-english-e2e.mjs'
+      - 'tests/restaurant-privacy-refusal-e2e.mjs'
+      - '.github/workflows/piloto-fichas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  piloto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Modelos (sin navegador)
+        run: |
+          for t in special-hours kitchen-review booking-cycle-21 avisos-22 llegadas-23 turno-24 espera-25; do echo "== $t"; node tests/$t.mjs; done
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
+      - run: npx playwright install --with-deps chromium
+      - name: Navegador
+        run: |
+          mkdir -p qa-piloto
+          for t in reading-menu-e2e large-reading-e2e reading-voice-e2e menu-english-e2e special-hours-e2e kitchen-review-e2e journey-e2e restaurant-privacy-refusal-e2e; do echo "== $t"; QA_DIR=qa-piloto node tests/$t.mjs; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: piloto-fichas
+          path: qa-piloto/
+          retention-days: 7
+          if-no-files-found: ignore
