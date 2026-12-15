@@ -19,11 +19,12 @@
 | #186 | 37 · Apertura, cierre y averías | Panel privado «Turnos» |
 | #187 | 56 · Interfaz con TPV | **Contrato y libro puro, sin servidor ni TPV** |
 | #185 | 33 · Fotografías desde el móvil | Falta la prueba física con dos equipos |
+| #182 | 07, 10, 11, 13, 16–18, 21–25 (piloto) | Tras parámetros de ensayo en la URL; reservas solo en laboratorio |
 | #194 | Arreglo del Pedido | El Studio ya no redibuja mientras se edita una variante (el precio volvía a 1 €) |
 
 ## PR abiertas
 
-- **#182 · Piloto 07, 10, 11, 13, 16–18 y 21–25.** El código que Codex dejó solo en `3a59874`, ahora con CI (`piloto-fichas.yml`). Todo queda tras parámetros de ensayo en la URL. Incluye este relevo.
+
 - **#189–#193 (Codex)**: refuerzos de 02, 03 y 04 (sesiones, restauración, mapa, redes, WhatsApp). Son de Codex; no tocarlas sin coordinar.
 - **#188 · 61 · Ambiente sonoro, en BORRADOR.** La ola 5 es «bajo demanda»: no se fusiona sin un cliente piloto y un responsable.
 
@@ -35,7 +36,7 @@ Cada panel nuevo del Studio añade su cargador antes de `loadStudioCapabilities`
 
 | Ficha | Bloqueo | Quién lo desbloquea |
 |---|---|---|
-| 05 | Aplicar 02 (roles) y 03 en un entorno autorizado; segundo factor, límites y alertas en Vercel y Supabase | El usuario autoriza Supabase y Vercel |
+| 05 | **AUTORIZADA por el usuario el 15/12** (tocar Supabase y Vercel). Pendiente: el conector de Supabase solo ve `rubik-preview` y `rubik-funding-os-preview`, que **no se usan**. Hace falta el proyecto Supabase de Restauración (el de la prueba de 01) o crear uno. Vercel: firewall solo por defecto, sin límites ni alertas. El segundo factor lo activa el usuario en sus cuentas | Usuario: indicar o conectar el proyecto Supabase |
 | 08, 09, 12, 14, 15 | Dependen de 05 o de la aprobación de cocina (11) | 05 y cocina |
 | 11 | Revisión de cocina aplazada por el usuario | Cocina del local piloto |
 | 19, 20 | Aplazadas expresamente | Usuario |
@@ -45,7 +46,7 @@ Cada panel nuevo del Studio añade su cargador antes de `loadStudioCapabilities`
 | 46, 48–53 | Proveedor de WhatsApp o reservas reales (23) | Proveedor |
 | 47 | Tras 31 | 05 |
 | 54 | Tras 21 | Proveedor de reservas |
-| 55 | Probar n8n: crear cuenta y aceptar licencia y costes | **Decisión del usuario** |
+| 55 | **Aplazada por el usuario el 15/12.** No se trabaja hasta que lo reabra | Usuario |
 | 57–60 | Tras 56 con un TPV real | Proveedor de TPV |
 | 61–65 | Ola 5 «bajo demanda» | Cliente piloto y responsable |
 | 66, 67 | APPCC con especialista; priorizar la herramienta que ya use el local | Especialista |
@@ -55,10 +56,10 @@ Cada panel nuevo del Studio añade su cargador antes de `loadStudioCapabilities`
 
 ## Siguiente paso
 
-1. Fusionar #182 en verde. Revisar las PR de Codex #189–#193.
+1. Revisar las PR de Codex #189–#193.
 2. Prueba física de 33: dos equipos con la Preview en la nube (`?cloud=1`).
 3. Revisión de sala o del local de 26, 29, 32 y 37 en Preview, y medir 4 semanas (ola 3).
-4. Con autorización del usuario, desbloquear 05; eso abre 08 → 09 → 27 y casi toda la ola 4.
+4. Ejecutar 05 (autorizada) en cuanto haya proyecto Supabase de Restauración; eso abre 08 → 09 → 27, 14, 31 y, con proveedor, la ola 4.
 
 ## Estado y orden de trabajo
 
