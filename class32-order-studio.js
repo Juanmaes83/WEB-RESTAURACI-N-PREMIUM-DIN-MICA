@@ -227,8 +227,68 @@
       .ord-s-panel .ord-s-availability.is-unavailable{border-color:#7b453d;background:#2c1e1b}
       @media(max-width:640px){.ord-s-panel .ord-s-availability-list{grid-template-columns:1fr}}`;
     panel.append(intro,note,g,el('h4','','Disponibilidad rápida'),availability,el('p','studio-help','Un toque retira o reactiva el plato o vino. La hornada diaria se mantiene separada.'),el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
+    if(new URLSearchParams(location.search).get('idioma')==='en'){
+      st.textContent+='.en-editor{padding:16px;background:#fffaf0;color:#242b22}.en-editor summary{cursor:pointer;font:600 17px system-ui}.en-editor textarea,.en-editor select{width:100%}.en-editor output{display:block;padding:10px 0}';
+      import('./menu-english.mjs').then(m=>m.mount(panel));
+    }
+    if(new URLSearchParams(location.search).get('cocina')==='ensayo'){
+      st.textContent+=`
+        .kitchen-review{background:#fffaf0;color:#242b22;padding:16px;border:1px solid #878a79;border-radius:12px}
+        .kitchen-review summary{font:600 19px system-ui;cursor:pointer}
+        .kitchen-review fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid #bdb8ac;margin:12px 0;padding:10px}
+        #studio .kitchen-review label{display:flex;flex-direction:row;align-items:center;gap:6px;min-height:32px;font:14px system-ui;letter-spacing:normal;text-transform:none;color:#242b22}
+        #studio .kitchen-review input[type=checkbox]{width:18px;height:18px}
+        .kitchen-review output,.kitchen-review small{display:block;margin-top:8px}
+      `;
+      import('./kitchen-review.mjs').then(m=>m.mount(panel));
+    }
+    if(new URLSearchParams(location.search).get('especiales')==='ensayo')specialEditor(availability);
     document.querySelector('#studio-scroll')?.append(panel);
     render();
+  }
+
+  function specialEditor(availability){
+    const box=el('fieldset','ord-s-special');
+    box.append(el('legend','','Especial del día · Ensayo privado'));
+    const controls={};
+    for(const [name,label,type] of [
+      ['id','Plato','select'],['zone','Zona horaria del local','text'],
+      ['start','Inicio','datetime-local'],['end','Fin','datetime-local'],
+      ['restock','Recordatorio de reposición (opcional)','datetime-local']]){
+      const wrap=el('label','ord-s-field',label);
+      const input=el(type==='select'?'select':'input');
+      input.name=name;
+      if(type==='select'){
+        for(const dish of window.RestaurantOrder.dishes().filter(d=>d?.enabled!==false&&d?.id)){
+          input.append(new Option(dish.name,dish.id));
+        }
+      }else input.type=type;
+      if(name==='zone')input.value='Europe/Madrid';
+      controls[name]=input;
+      wrap.append(input);box.append(wrap);
+    }
+    const path=KEY+'.specialPreview';
+    const saved=get(path);
+    for(const [k,input] of Object.entries(controls))if(saved?.[k])input.value=saved[k];
+    const result=el('output'),run=el('button','','Guardar horario'),clear=el('button','','Retirar horario');
+    clear.type='button';
+    clear.onclick=()=>{set(path,null);result.textContent='Horario retirado'};
+    run.type='button';
+    run.onclick=async()=>{
+      try{
+        const {describe}=await import('./restaurant-special.mjs');
+        const plan=Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value]));
+        if(!plan.id)throw new Error('Selecciona un plato.');
+        const status=describe(plan,get(KEY+'.unavailable')||[]);
+        set(path,plan);
+        result.textContent=status;
+      }catch{result.textContent='Revisa el plato, la zona horaria y las fechas.'}
+    };
+    box.oninput=()=>{result.textContent=''};
+    box.append(run,clear,result,el('p','studio-help','Un especial por borrador. Visible en Carta sencilla durante la franja. No reactiva la venta.'));
+    box.style.display='grid';
+    box.style.gap='10px';
+    availability.after(box);
   }
 
   function install(){

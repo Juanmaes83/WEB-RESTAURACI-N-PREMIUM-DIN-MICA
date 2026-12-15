@@ -1,0 +1,41 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {startServer} from './static-server.mjs';
+const {server,url}=await startServer(0);
+const b=await chromium.launch();
+try{
+ const page=await b.newPage({viewport:{width:1280,height:850}});
+ page.setDefaultTimeout(9000);
+ await page.goto(url+'/?especiales=ensayo',{waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&window.RestaurantProductDetail);
+ await page.locator('.studio-open').first().click();
+ await page.locator('#studio [data-panel=order]').click();
+ const panel=page.locator('.ord-s-special');
+ await panel.waitFor();
+ const id=await panel.locator('select').inputValue();
+ await page.locator('#studio button[data-ord-availability="'+id+'"]').click();
+ const field=name=>panel.locator('[name="'+name+'"]');
+ await field('start').fill('2020-01-01T10:00');
+ await field('end').fill('2099-12-31T12:00');
+ await panel.getByText('Guardar horario').click();
+ await panel.getByText('En franja · Agotado',{exact:true}).waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.RestaurantStudioConfig.get('modules.order.unavailable')),[id]);
+ await page.mouse.move(1,1);
+ if(process.env.QA_DIR)await panel.screenshot({path:process.env.QA_DIR+'/10-estudio.png'});
+ await page.waitForFunction(()=>document.querySelector('#studio-status').dataset.state==='saved');
+ await page.goto(url+'/?carta=lectura',{waitUntil:'domcontentloaded'});
+ const special=page.locator('#reading-menu summary').filter({hasText:'Especial del día'});
+ await special.waitFor();
+ await page.waitForFunction(()=>{
+   const row=[...document.querySelectorAll('#reading-menu summary')].find(n=>n.textContent.includes('Especial del día'));
+   if(!row || row.querySelector('small')?.textContent!=='Agotado')return false;
+   if(window.lastSpecialRow===row)return true;
+   window.lastSpecialRow=row;
+   return false;
+ });
+ assert.match(await special.ariaSnapshot(),/Agotado/);
+ await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.order.specialPreview',null));
+ await special.waitFor({state:'detached'});
+ assert.ok(await page.locator('#reading-menu summary').count()>0);
+ console.log('PASS horario en Studio y bloqueo manual');
+}finally{await b.close();server.close()}

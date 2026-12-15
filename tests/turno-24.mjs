@@ -1,0 +1,10 @@
+import {turno} from '../labs/reservas-piloto/turno.mjs';
+import assert from 'node:assert/strict';
+const rows=['confirmed','confirmed','pending','cancelled'].map((status,i)=>({bookingRef:'R'+i,status,seats:i+2,time:'13:00'}));
+assert.deepEqual(turno(rows,[{ref:'R0',status:'presente'},{ref:'R1',status:'ausente'}]),{confirmed:2,covers:5,pending:1,cancelled:1,present:2,absent:3,slots:[{time:'13:00',covers:5}]});
+assert.equal(turno(null),null);
+assert.equal(turno(rows).present,null);
+assert.throws(()=>turno([...rows,rows[0]]));
+delete rows[1].seats;
+assert.equal(turno(rows).covers,null);
+console.log('PASS 24 cubiertos, franjas, ausencias, pendientes y datos incompletos');

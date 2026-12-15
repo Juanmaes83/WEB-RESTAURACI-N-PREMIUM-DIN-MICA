@@ -1,5 +1,7 @@
 # Continuidad · Restaurant Studio
 
+> Relevo vigente en [RELEVO-ACTUAL.md](RELEVO-ACTUAL.md). Las entradas siguientes son históricas.
+
 Juanma y ChatGPT trabajan sobre el mismo producto. Claude Code u otra IA debe revisar esta bitácora, main y las PR abiertas antes de tocar una ficha. Usar una rama propia y coordinar cambios coincidentes. No guardar credenciales ni datos de clientes.
 
 ## Protocolo de relevo
@@ -21,3 +23,16 @@ Implementado en restaurant-cloud-preview.js. La respuesta vacía y el error 4000
 - Juanma · revisar en Preview, /?cloud=1, mismo proyecto en dos equipos. Guardar 19 € y una imagen desde A. Intentar guardar 17 € desde la versión anterior en B. Descargar copia, cancelar y volver a abrir el diálogo. Recargar y verificar 19 € e imagen. La copia debe conservar 17 €. No cerrar la ficha sin esta prueba.
 - 02 y 03 · las pruebas SQL de supabase/tests cubren aislamiento e inmutabilidad. Faltan roles diferenciados, auditoría y restauración en copia aislada con medios. No hay base de pruebas conectada en esta sesión. No aplicar migraciones en producción.
 - 04 · trabajo independiente en codex/ola-0-privacidad-04. Revisar docs/PRIVACIDAD-04.md en esa rama. 05 espera 02–04.
+
+## 15 de diciembre de 2026 · Claude Code (tarde)
+
+Arreglos en las PR de Codex:
+- #180: prueba de vídeo de agotados.
+- #177: el Studio tapaba el clic y el orden del CSS generado.
+
+Fusionadas con todo en verde: #176–#180, #181 (29), #183 (26), #184 (32), #186 (37) y #187 (56).
+
+Abiertas: #182 (piloto 07–25 con CI), #185 (33) y #188 (61, borrador por ser de la ola 5). Cada ficha tiene su `docs/FICHA-NN-*.md` con pruebas en los dos modos (red y `local-resources`) y su workflow. Bloqueos y siguiente paso en [RELEVO-ACTUAL.md](RELEVO-ACTUAL.md).
+
+Fallos de CI vistos que **no eran del código**: la instalación de Chromium (apt, código 100) y «Install browsers» colgado. Se relanzaron integrando main en la rama, sin lanzar Actions a mano.
+
