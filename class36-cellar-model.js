@@ -107,6 +107,9 @@
       glass:str(raw?.glass),
       bottle:str(raw?.bottle),
       dishes:(Array.isArray(raw?.dishes)?raw.dishes:[]).map(x=>str(x)).filter((id,k,a)=>byId.has(id)&&a.indexOf(id)===k).slice(0,4),
+      /* Ficha 26: el motivo de sala para recomendarlo con cada plato (uno por plato que marida) */
+      reasons:Object.fromEntries(Object.entries(raw?.reasons&&typeof raw.reasons==='object'?raw.reasons:{})
+        .map(([id,t])=>[str(id),str(t).slice(0,140)]).filter(([id,t])=>t&&byId.has(id)&&(raw?.dishes||[]).includes(id))),
       label:{color,ink:hex(L.ink,inkFor(color))},
       shape:SHAPES.includes(raw?.shape)?raw.shape:type.shape,
       image:media(raw?.image)
@@ -184,7 +187,9 @@
       wines,
       scene:sc,
       bottle:{height,photos},
-      sound:{enabled:r.sound?.enabled===true}
+      sound:{enabled:r.sound?.enabled===true},
+      /* Ficha 26: maridaje sugerido en la ficha del plato. Apagado hasta que el local lo publique. */
+      pairing:{enabled:r.pairing?.enabled===true,title:str(r.pairing?.title)||'Maridaje sugerido'}
     };
   }
   /* una estantería necesita al menos dos botellas */
