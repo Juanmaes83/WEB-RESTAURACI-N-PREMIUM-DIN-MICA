@@ -9,6 +9,8 @@ on:
       - 'styles-v36.css'
       - 'presets/MAREA-CELLAR.json'
       - 'tests/class36-*.mjs'
+      - 'restaurant-pairing.js'
+      - 'tests/pairing-26*.mjs'
       - '.github/workflows/class36-cellar.yml'
   workflow_dispatch:
 
@@ -27,7 +29,7 @@ jobs:
           node-version: 22
       - name: Syntax checks
         run: |
-          for f in class36-cellar-model.js class36-cellar-engine.js class36-cellar-studio.js class4-runtime-guard.js class4-config.js tests/class36-cellar-e2e.mjs tests/record-cellar-video.mjs; do node --check "$f"; done
+          for f in class36-cellar-model.js class36-cellar-engine.js class36-cellar-studio.js class4-runtime-guard.js class4-config.js tests/class36-cellar-e2e.mjs tests/record-cellar-video.mjs restaurant-pairing.js tests/pairing-26.mjs tests/pairing-26-e2e.mjs; do node --check "$f"; done
           node -e "JSON.parse(require('fs').readFileSync('presets/MAREA-CELLAR.json','utf8'))"
       - name: Caché de los navegadores de Playwright
         uses: actions/cache@v4
@@ -41,6 +43,10 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Cellar gate
         run: node tests/class36-cellar-e2e.mjs
+      - name: Ficha 26 — maridaje desde la Bodega
+        run: |
+          node tests/pairing-26.mjs
+          node tests/pairing-26-e2e.mjs
       - name: Regression — shared product detail, Modules, Studio real preview, Project State
         run: |
           node tests/project-model.mjs
