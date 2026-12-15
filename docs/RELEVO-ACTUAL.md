@@ -105,4 +105,4 @@ Consultar RELEVO-PILOTO-11-18.md y RELEVO-OLAS-2026-12-15.md para pruebas anteri
 
 ## The Table · primera propuesta de reservas
 
-Rama codex/the-table desde 3805cfd. [Reproducción, evidencias y revisión pendiente](THE-TABLE.md). Separada de la ficha 05. No se ha habilitado la disponibilidad simulada por defecto. Próxima propuesta solicitada, The Invitation.
+Rama codex/the-table desde 3805cfd. [Reproducción, evidencias y revisión pendiente](THE-TABLE.md). Separada de la ficha 05. No se ha habilitado la disponibilidad simulada por defecto. En la PR #198 están las cuatro variantes de portada y Visita. Revisar visualmente las cuatro antes de elegir una. La ficha 05 permanece separada.
