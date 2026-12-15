@@ -44,3 +44,12 @@ Do not replace the current Studio, header, footer or reservation controls. Add W
 ## Review checklist
 
 Test OFF/ON, all three modes, left/right position, prompt ON/OFF, phone validation, message encoding, CTA destination, desktop and mobile.
+
+
+## Ficha 04 · Relevo del 15 de diciembre de 2026
+
+Base cac0715e. Al abrir el enlace en la misma pestaña el componente dependía de la política de la página. Ahora ambas opciones omiten la referencia de origen y anuncian el destino. Cerrar el aviso con teclado devuelve el foco al botón de contacto. La apertura solicita wa.me con el número del local y el texto preparado en la URL. Evitar datos personales en ese texto. La apertura no acredita envío ni reserva.
+
+Reproducir con `QA_DIR=output/playwright/class20/contact node tests/class20-contact-privacy-e2e.mjs`. La prueba monta el componente público en el laboratorio y simula toda salida HTTP. Valida estado inicial, número inválido, cierre, foco, texto codificado y navegación en una o dos pestañas. CLI de sintaxis superada. El Chromium local carece de ejecutable. Consultar el resultado y el artefacto class20-browser-evidence en la PR.
+
+Juanma debe comprobar en móvil el cierre del aviso, el foco y el texto predefinido sin enviar mensajes. Revisar la conservación de datos del proveedor antes de aprobar el inventario. Siguiente paso, contrastar las salidas desde el pedido con el registro de ventas, coordinándose con el piloto #182.
