@@ -1,5 +1,7 @@
 # Continuar desde aquí · 15 de diciembre de 2026 (tarde)
 
+**Food Studio** · [Auditoría y plan FS01–FS19](FOOD-STUDIO.md) sobre 328607d. Siguiente paso FS01, búsqueda móvil con apertura de ficha. Solo documentación. Pedido pasó 68/68 en local y 61/68 con red en el reintento. Ver sección 10 antes de implementar. La ficha 05 sigue condicionando la publicación.
+
 > **Prueba local con red:** `variant-order-pizza-e2e` a veces agota el tiempo al arrancar Pizza Slice Orbit (línea 49), también en main sin cambios. Es del entorno local, no del CI.
 
 **Fuente de verdad: `main` y las PR abiertas.** La rama `integracion/piloto-privado` (3a59874) queda como histórico. Su contenido está repartido en main (#176–#180) y en la PR de las fichas 07–25. El repositorio es público: solo datos ficticios, sin credenciales ni datos de clientes.
