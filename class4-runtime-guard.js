@@ -361,7 +361,7 @@
   const loadCellar=()=>cellarPromise??=(async()=>{
     await loadSharedMedia();
     style('styles-v36.css','cellar-styles');
-    await chain(['class36-cellar-model.js','class36-cellar-engine.js']);
+    await chain(['class36-cellar-model.js','class36-cellar-engine.js','restaurant-pairing.js']);
   })().catch(e=>{cellarPromise=null;root.dataset.cellar='error';console.error('[progressive] cellar',e)});
   const loadCellarStudio=()=>cellarStudioPromise??=(async()=>{
     await loadCellar();
