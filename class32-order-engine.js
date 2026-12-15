@@ -330,9 +330,16 @@
     const th=el('img','ord-thumb');th.alt='';if(l.image)th.src=l.image;else th.hidden=true;
     const info=el('div','ord-info');info.append(el('strong','',l.name));
     if(l.variantLabel){const v=el('small','ord-variant-label',l.variantLabel);v.dataset.orderLineVariant=l.variant;info.append(v)}
-    if(l.extraLabels.length)info.append(el('small','',`+ ${l.extraLabels.join(', ')}`));
+    if(l.type&&l.type!=='dish'){
+      /* FS05 · un menú: sus elecciones una por línea y «Cambiar menú» (se edita entero) */
+      l.extraLabels.forEach(t=>info.append(el('small','fs-combo-choice',t)));
+      if(l.saving){const sv=el('small','fs-combo-saving',`Ahorras ${M.format(l.saving,c)}`);info.append(sv)}
+      if(FS04){const e=el('button','fs-note-btn','Cambiar menú');e.type='button';e.dataset.orderLineEdit=l.key;e.setAttribute('aria-label',`Cambiar menú: ${l.name}`);
+        e.onclick=()=>{const raw=bag.find(x=>x.key===l.key);if(raw)window.dispatchEvent(new CustomEvent('restaurant:order-line-edit',{detail:{line:JSON.parse(JSON.stringify(raw))}}))};info.append(e)}
+    }
+    else if(l.extraLabels.length)info.append(el('small','',`+ ${l.extraLabels.join(', ')}`));
     if(l.note){const n=el('small','fs-line-note-text',`«${l.note}»`);n.dataset.orderLineNoteText=l.key;info.append(n)}
-    if(FS04)info.append(noteEditor(l));
+    if(FS04&&!(l.type&&l.type!=='dish'))info.append(noteEditor(l));
     info.append(el('small','ord-unit',`${M.format(l.unit,c)} / ud.`));
     const q=el('div','ord-qty ord-qty-sm');q.setAttribute('role','group');q.setAttribute('aria-label',`${c.labels.quantity}: ${l.name}`);
     const dec=el('button','','−');dec.type='button';dec.dataset.orderLineDec=l.key;dec.setAttribute('aria-label','Uno menos');
@@ -611,6 +618,22 @@
       renderCheckout();return true;
     },
     note:()=>formValues().note,
+    /* FS05 · líneas tipadas (menú combinado), solo en ensayo: el modelo las valida con su adaptador */
+    addLine(line){
+      if(!FS04||!mounted||!line||!line.type)return false;
+      const ok=M.sanitize([line],cat)[0];if(!ok)return false;
+      const hit=bag.find(x=>x.key===ok.key);
+      if(hit)hit.qty+=ok.qty;else bag.push(ok);
+      sent=false;commit();announce(`Añadido: ${ok.qty} × ${M.totals([ok],cat,c).lines[0]?.name||'menú'}`);return true;
+    },
+    replaceLine(key,line){
+      if(!FS04||!mounted||!line||!line.type)return false;
+      const ok=M.sanitize([line],cat)[0];if(!ok)return false;
+      const i=bag.findIndex(x=>x.key===key);if(i<0)return false;
+      bag.splice(i,1);const hit=bag.find(x=>x.key===ok.key);
+      if(hit)hit.qty+=ok.qty;else bag.splice(i,0,ok);
+      sent=false;commit();announce('Menú actualizado');return true;
+    },
     bag:()=>JSON.parse(JSON.stringify(bag)),
     lastOrder:()=>lastOrder&&JSON.parse(JSON.stringify(lastOrder)),
     storageKey:()=>storeKey,
@@ -620,7 +643,7 @@
     resetBatchDay(){sold={};soldDay=M.dayKey();saveSold();if(mounted)commit();return true},
     state(){
       const t=M.totals(bag,cat,c),info=mounted?checkoutInfo(t):null;
-      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{}),...(l.note?{note:l.note}:{})})),
+      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{}),...(l.note?{note:l.note}:{}),...(l.type?{type:l.type,offerId:l.offerId,choices:l.choices,name:l.name}:{})})),
         goal:t.goal,mode:c.output.mode,open:!!nodes.drawer?.classList.contains('is-open'),block:blockDish,
         checkout:info&&{mode:info.mode,href:info.href,disabled:info.disabled},sent,reduced:reduced.matches,
         batch:{enabled:c.batch.enabled,day:soldDay,sold:{...soldToday()},

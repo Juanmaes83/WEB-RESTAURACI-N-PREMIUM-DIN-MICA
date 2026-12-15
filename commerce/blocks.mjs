@@ -7,7 +7,8 @@
 
 export const BLOCK_TYPES={
   hero:'Portada',categories:'Carta y categorías',featured:'Recomendados',offer:'Oferta',
-  composer:'Compositor',ingredients:'Ingredientes',delivery:'Recogida y entrega',story:'Historia',contact:'Contacto'
+  composer:'Compositor',ingredients:'Ingredientes',delivery:'Recogida y entrega',story:'Historia',contact:'Contacto',
+  combo:'Menú combinado'   /* FS05: las ofertas viven en modules.composer.combo */
 };
 export const FEATURED_MAX=8;
 const text=(v,max=280)=>typeof v==='string'?v.trim().slice(0,max):'';
