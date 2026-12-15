@@ -105,59 +105,11 @@ create policy restaurant_draft_objects_create on storage.objects
     bucket_id='restaurant-drafts'
     and name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}$'
     and case
-      when name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}
-
-alter table public.restaurant_preview_publications
-  add column published_by uuid references auth.users(id);
-
-create or replace function public.restaurant_publish_preview(target_id uuid,expected_version integer)
-returns uuid language plpgsql security definer set search_path = '' as $$
-declare
-  draft public.restaurant_projects%rowtype;
-  publication_id uuid;
-begin
-  if auth.uid() is null or coalesce((auth.jwt()->>'is_anonymous')::boolean,false)
-      or not public.restaurant_can_publish(target_id) then
-    raise exception using errcode='42501',message='Publishing permission is required';
-  end if;
-  select * into draft from public.restaurant_projects where id=target_id for update;
-  if not found then
-    raise exception using errcode='42501',message='Restaurant project unavailable';
-  end if;
-  select id into publication_id from public.restaurant_preview_publications
-    where project_id=target_id and draft_version=expected_version;
-  if found then return publication_id; end if;
-  if draft.version<>expected_version then
-    raise exception using errcode='40001',message='Restaurant draft version conflict';
-  end if;
-  if exists (
-    select 1 from (
-      select value->>'cloudPath' as path from pg_catalog.jsonb_each(draft.snapshot->'media')
-      union all
-      select value->>'cloudPath' as path from pg_catalog.jsonb_array_elements(draft.snapshot #> '{menu,dishes}')
-    ) refs
-    where refs.path is not null and (
-      pg_catalog.split_part(refs.path,'/',1)<>target_id::text
-      or not exists (
-        select 1 from storage.objects o
-        where o.bucket_id='restaurant-drafts' and o.name=refs.path
-      )
-    )
-  ) then
-    raise exception using errcode='22023',message='Published media must exist in the restaurant project';
-  end if;
-  insert into public.restaurant_preview_publications(project_id,draft_version,snapshot,published_by)
-    values(target_id,expected_version,draft.snapshot || '{"status":"published"}'::jsonb,auth.uid())
-    returning id into publication_id;
-  return publication_id;
-end;
-$$;
-
+      when name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}$'
       then public.restaurant_can_edit((storage.foldername(objects.name))[1]::uuid)
       else false
     end
   );
-
 alter table public.restaurant_preview_publications
   add column published_by uuid references auth.users(id);
 
