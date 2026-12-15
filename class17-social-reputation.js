@@ -42,14 +42,20 @@
   const text = (v) => String(v ?? '').trim();
   const PRESETS = new Set(['editorial-footer', 'reputation-strip', 'social-minimal']);
 
+  function externalUrl(value) {
+    try {
+      const url = new URL(value);
+      if (url.protocol === 'https:' && !url.username && !url.password) return url;
+    } catch {}
+    return null;
+  }
+
   function isAllowedPlatformUrl(platformId, value) {
     if (!value || !PLATFORM_META[platformId]) return false;
-    try {
-      const u = new URL(value);
-      if (u.protocol !== 'https:') return false;
-      const host = u.hostname.toLowerCase().replace(/^www\./, '');
-      return PLATFORM_META[platformId].hosts.some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
-    } catch { return false; }
+    const u = externalUrl(value);
+    if (!u) return false;
+    const host = u.hostname.toLowerCase().replace(/^www\./, '');
+    return PLATFORM_META[platformId].hosts.some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
   }
 
   function normalize(input = {}) {
@@ -85,12 +91,8 @@
   }
 
   function reviewUrl(config) {
-    if (config.reviewCtaUrl) {
-      try {
-        const u = new URL(config.reviewCtaUrl);
-        if (u.protocol === 'https:') return u.href;
-      } catch {}
-    }
+    const custom = externalUrl(config.reviewCtaUrl);
+    if (custom) return custom.href;
     const preferred = ['google', 'tripadvisor', 'thefork'].map((id) => config.platforms.find((p) => p.id === id)).find((p) => p && p.enabled && isAllowedPlatformUrl(p.id, p.url));
     return preferred?.url || '';
   }
@@ -149,6 +151,18 @@
     return el;
   }
 
+  function externalLink(cls, href, label) {
+    const link = node('a', cls);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.referrerPolicy = 'no-referrer';
+    const notice = `${label} · ${new URL(href).hostname} (se abre en una pestaña nueva)`;
+    link.title = notice;
+    link.setAttribute('aria-label', notice);
+    return link;
+  }
+
   function render() {
     mount.replaceChildren();
     root.dataset.enabled = String(config.enabled);
@@ -171,8 +185,7 @@
     const items = validPlatforms(config);
     items.forEach((p) => {
       const meta = PLATFORM_META[p.id];
-      const a = document.createElement('a');
-      a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'sr-platform';
+      const a = externalLink('sr-platform', p.url, meta.label);
       a.innerHTML = `<span class="sr-mark" aria-hidden="true">${meta.mark}</span><span>${meta.label}</span><i aria-hidden="true">↗</i>`;
       social.appendChild(a);
     });
@@ -183,8 +196,8 @@
       rep.append(node('span', 'sr-rating-label', config.ratingLabel), node('strong', 'sr-rating', config.rating.toFixed(1)), node('span', 'sr-stars', '★★★★★'), node('small', '', `${config.reviewCount.toLocaleString('es-ES')} reseñas`));
       const url = reviewUrl(config);
       if (url) {
-        const a = document.createElement('a');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'sr-review-cta'; a.textContent = `${config.reviewCtaLabel} →`;
+        const a = externalLink('sr-review-cta', url, config.reviewCtaLabel);
+        a.textContent = `${config.reviewCtaLabel} →`;
         rep.appendChild(a);
       }
     }
