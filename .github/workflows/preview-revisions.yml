@@ -1,0 +1,26 @@
+name: Preview revision audit
+on:
+  pull_request:
+    paths:
+      - 'supabase/candidates/restaurant_revision_log.sql'
+      - 'supabase/checks/restaurant_revision_log.sql'
+      - '.github/workflows/preview-revisions.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: supabase
+      - name: Test transaction in disposable PostgreSQL
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createdb restaurant_revision_test
+          cp -R supabase "$RUNNER_TEMP/preview-audit"
+          sudo install -d -o postgres -g postgres /tmp/restaurant-qa
+          sudo cp -R "$RUNNER_TEMP/preview-audit" /tmp/restaurant-qa/supabase
+          sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d restaurant_revision_test -f /tmp/restaurant-qa/supabase/checks/restaurant_revision_log.sql
