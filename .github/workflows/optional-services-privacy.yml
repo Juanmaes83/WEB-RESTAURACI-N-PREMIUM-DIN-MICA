@@ -1,0 +1,36 @@
+name: Optional service privacy
+on:
+  pull_request:
+    paths:
+      - 'class16-location-maps.js'
+      - 'labs/module-location-maps/index.html'
+      - 'tests/class16-location-maps-contract.mjs'
+      - 'tests/location-maps-privacy-e2e.mjs'
+      - 'tests/static-server.mjs'
+      - '.github/workflows/optional-services-privacy.yml'
+permissions:
+  contents: read
+jobs:
+  maps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check class16-location-maps.js
+      - run: node tests/class16-location-maps-contract.mjs
+      - run: npm install --no-save --ignore-scripts playwright@1.55.1
+      - run: npx playwright install --with-deps chromium
+      - id: capture
+        run: QA_DIR=qa-privacy node tests/location-maps-privacy-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.capture.outcome != 'skipped'
+        with:
+          name: optional-map-privacy
+          path: qa-privacy/04-*
+          retention-days: 7
+          if-no-files-found: error
