@@ -102,3 +102,7 @@ Node 24, Playwright 1.55.0, GSAP 3.13.0, Chromium y FFmpeg. Ejecutar en serie ca
 |booking-cycle-21, avisos-22, llegadas-23, turno-24, espera-25|OK simulación local|OK simulación local|
 
 Consultar RELEVO-PILOTO-11-18.md y RELEVO-OLAS-2026-12-15.md para pruebas anteriores. Los fallos de las ramas originales no quedan resueltos en GitHub por guardar aquí las correcciones. Las PR siguen separadas y main no se ha modificado en esta entrega.
+
+## The Table · primera propuesta de reservas
+
+Rama codex/the-table desde 3805cfd. [Reproducción, evidencias y revisión pendiente](THE-TABLE.md). Separada de la ficha 05. No se ha habilitado la disponibilidad simulada por defecto. Próxima propuesta solicitada, The Invitation.
