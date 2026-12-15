@@ -2,28 +2,59 @@
 
 **Fuente de verdad: `main` y las PR abiertas.** La rama `integracion/piloto-privado` (3a59874) queda como histórico. Su contenido está repartido en main (#176–#180) y en la PR de las fichas 07–25. El repositorio es público: solo datos ficticios, sin credenciales ni datos de clientes.
 
-## Qué hay en main
+## Qué hay en main (15/12/2026, tarde)
 
 | PR | Ficha | Nota |
 |---|---|---|
 | #176 | 01 · Conflictos de edición en Preview | Prueba física en dos ordenadores comunicada por el usuario |
-| #179 | 02 · Auditoría y roles | SQL **candidato**: no se ha aplicado en ninguna base |
+| #179 | 02 · Auditoría y roles | SQL **candidato**, sin aplicar en ninguna base |
 | #178 | 03 · Restauración aislada | Script y prueba con datos ficticios |
-| #177 | 04 · Privacidad y servicios externos | Maps con rechazo y retirada. Claude corrigió el CI (Studio tapaba el clic y orden del CSS generado) |
-| #180 | 06 · Agotado en un toque | Claude corrigió la prueba de vídeo (esperaba el modelo antes de activar Pedido) |
+| #177 | 04 · Privacidad y servicios externos | Maps con rechazo y retirada |
+| #180 | 06 · Agotado en un toque | Platos y vinos |
+| #183 | 26 · Maridaje desde la Bodega | Apagado por defecto (Studio → Bodega) |
+| #181 | 29 · Respuestas a reseñas | Borrador en el Studio; nunca publica |
+| #184 | 32 · Productores y procedencia | Ubicación exacta solo si está autorizada |
+| #186 | 37 · Apertura, cierre y averías | Panel privado «Turnos» |
+| #187 | 56 · Interfaz con TPV | **Contrato y libro puro, sin servidor ni TPV** |
 
-## PR abiertas de este relevo
+## PR abiertas
 
-- **Fichas 07, 10, 11, 13, 16–18, 21–25** (rama `claude/piloto-fichas-07-25`). Es el código que Codex había guardado solo en el commit de integración, con `[skip ci]`. Va con el workflow `piloto-fichas.yml`. Todo queda detrás de parámetros de ensayo en la URL.
-- **Ficha 26 · Maridaje desde la Bodega** (rama `claude/ficha-26-maridaje`). Ver `docs/FICHA-26-MARIDAJE.md`.
-- **Ficha 29 · Respuestas a reseñas** (#181, rama `claude/ficha-29-resenas`). Borrador en el Studio que nunca publica. Ver `docs/FICHA-29-RESENAS.md`.
+- **#182 · Piloto 07, 10, 11, 13, 16–18 y 21–25.** El código que Codex dejó solo en `3a59874`, ahora con CI (`piloto-fichas.yml`). Todo queda tras parámetros de ensayo en la URL. Incluye este relevo.
+- **#185 · 33 · Fotografías desde el móvil.** Pendiente de la prueba física con dos equipos y la Preview en la nube.
+- **#188 · 61 · Ambiente sonoro, en BORRADOR.** La ola 5 es «bajo demanda»: no se fusiona sin un cliente piloto y un responsable.
 
-## Reglas que siguen vigentes
+## Cómo se integra una ficha que toca `class4-runtime-guard.js`
 
-- No fusionar sin todas las comprobaciones en verde.
-- No aplicar SQL ni tocar Supabase o Vercel sin autorización.
-- Pruebas en serie, con red y con `--import ./tests/support/local-resources.mjs`.
-- No equiparar una simulación con una validación real.
+Cada panel nuevo del Studio añade su cargador antes de `loadStudioCapabilities` y lo mete en `Promise.all([loadStudioCore(), …])`. Dos PR así chocan siempre en esas líneas. Al integrar main: conservar el bloque de main, añadir el de la rama y poner los dos cargadores en el `Promise.all`. No reescribir el de otra ficha.
+
+## Bloqueos (siguen sin resolverse)
+
+| Ficha | Bloqueo | Quién lo desbloquea |
+|---|---|---|
+| 05 | Aplicar 02 (roles) y 03 en un entorno autorizado; segundo factor, límites y alertas en Vercel y Supabase | El usuario autoriza Supabase y Vercel |
+| 08, 09, 12, 14, 15 | Dependen de 05 o de la aprobación de cocina (11) | 05 y cocina |
+| 11 | Revisión de cocina aplazada por el usuario | Cocina del local piloto |
+| 19, 20 | Aplazadas expresamente | Usuario |
+| 21–25 | Solo laboratorio; sin proveedor de reservas ni de correo | Proveedor autorizado |
+| 27, 28, 30, 31, 34, 35, 36, 38, 39, 40 | Tras 09, 23, 08, 05, 31, 11, 11, 24, 21/24 y 13/24 respectivamente | Las anteriores |
+| 41–45 | Señal o garantía con pagos reales, y sus dependientes | Proveedor de pagos y autorización |
+| 46, 48–53 | Proveedor de WhatsApp o reservas reales (23) | Proveedor |
+| 47 | Tras 31 | 05 |
+| 54 | Tras 21 | Proveedor de reservas |
+| 55 | Probar n8n: crear cuenta y aceptar licencia y costes | **Decisión del usuario** |
+| 57–60 | Tras 56 con un TPV real | Proveedor de TPV |
+| 61–65 | Ola 5 «bajo demanda» | Cliente piloto y responsable |
+| 66, 67 | APPCC con especialista; priorizar la herramienta que ya use el local | Especialista |
+| 68 | Herramienta laboral del local | Local |
+| 69 | Tras 45 | 41 |
+| 70 | Fuera del producto por decisión del plan | — |
+
+## Siguiente paso
+
+1. Fusionar #182 y #185 cuando estén en verde.
+2. Prueba física de 33: dos equipos con la Preview en la nube (`?cloud=1`).
+3. Revisión de sala o del local de 26, 29, 32 y 37 en Preview, y medir 4 semanas (ola 3).
+4. Con autorización del usuario, desbloquear 05; eso abre 08 → 09 → 27 y casi toda la ola 4.
 
 ## Estado y orden de trabajo
 
