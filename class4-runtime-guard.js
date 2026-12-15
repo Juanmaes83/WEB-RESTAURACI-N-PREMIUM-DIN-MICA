@@ -534,8 +534,13 @@
   const loadProducers=()=>producersPromise??=script('restaurant-producers.js','producersRuntime')
     .catch(e=>{producersPromise=null;console.error('[progressive] producers',e)});
 
+  /* Ficha 37 · Turnos (apertura, cierre, averías): panel privado, sólo con el Studio abierto. */
+  let operationsPromise=null;
+  const loadOperations=()=>operationsPromise??=script('restaurant-operations.js','operationsRuntime')
+    .catch(e=>{operationsPromise=null;console.error('[progressive] operations',e)});
+
   const loadStudioCapabilities=()=>studioPromise??=(async()=>{
-    await Promise.all([loadStudioCore(),loadProducers(),loadReviewReplies(),loadStudioGallery(),loadStudioNavGroups(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadOvenJourneyStudio(),loadDonerStudio(),loadUncoverStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio(),loadMenuStackStudio(),loadSplitCompareStudio()]);
+    await Promise.all([loadStudioCore(),loadOperations(),loadProducers(),loadReviewReplies(),loadStudioGallery(),loadStudioNavGroups(),loadMotionLibrary(),loadExperienceShell(),loadMemories(),loadAnatomy(),loadStagedPlatingStudio(),loadSyncedCatalogStudio(),loadSurfaceSwapStudio(),loadProcessStoryStudio(),loadConveyorStudio(),loadOrderStudio(),loadOvenToBoxStudio(),loadOvenJourneyStudio(),loadDonerStudio(),loadUncoverStudio(),loadXrayStudio(),loadTurntableStudio(),loadComposerStudio(),loadCellarStudio(),loadLoupeStudio(),loadMenuWallStudio(),loadMeterStudio(),loadRelightStudio(),loadReservationsStudio(),loadImmersiveVisitStudio(),loadOptionalModules(),loadSEOStudio(),loadMenuStackStudio(),loadSplitCompareStudio()]);
     document.dispatchEvent(new CustomEvent('restaurant:progressive-studio-ready'));
   })().catch(e=>console.error('[progressive] Studio capabilities',e));
 
