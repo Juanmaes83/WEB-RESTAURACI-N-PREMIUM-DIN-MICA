@@ -19,8 +19,8 @@ const readMark=()=>{try{return normalizeAdmin(JSON.parse(localStorage.getItem(ma
 const stored=()=>{const c=normalizeAdmin(get(KEY)),m=readMark();return m.revision>c.revision?m:c};
 
 export function mount(panel){
-  if(panel.querySelector('.fs-admin'))return;
-  const box=el('section','fs-admin');box.setAttribute('aria-labelledby','fs-admin-title');
+  if(panel.querySelector('.fs-catalog-admin'))return;
+  const box=el('section','fs-admin fs-catalog-admin');box.setAttribute('aria-labelledby','fs-admin-title');
   const h=el('h4','fs-admin-title','Carta comercial · ensayo');h.id='fs-admin-title';
   const help=el('p','fs-admin-help','Organiza la tienda de prueba (?tienda=ensayo): categorías, borradores y recomendados. Los precios, extras y agotados se siguen editando arriba, en el Pedido.');
   const status=el('p','fs-admin-status');status.setAttribute('role','status');
@@ -120,7 +120,16 @@ export function mount(panel){
     }));
     if(focus)table.querySelector(`[data-fs-adm="${CSS.escape(focus)}"]`)?.focus();
   }
+  /* al retirar un campo con foco, el navegador dispara su «change» (blur) y este vuelve a
+     guardar y repintar: se evita la reentrada y se repinta una vez al terminar */
+  let painting=false,again=false;
   function render(){
+    if(painting){again=true;return}
+    painting=true;
+    try{paint()}finally{painting=false}
+    if(again){again=false;render()}
+  }
+  function paint(){
     renderCats();renderRows();
     save.disabled=!dirty();discard.disabled=!dirty();undo.disabled=!history.length;
     box.dataset.revision=String(base.revision);box.dataset.dirty=String(dirty());

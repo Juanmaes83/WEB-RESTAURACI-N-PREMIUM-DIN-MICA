@@ -11,7 +11,8 @@ Guía: `docs/FOOD-STUDIO.md` (rama `codex/auditoria-food-studio`, PR #199). Todo
 | Ficha | Estado | PR | Notas |
 |---|---|---|---|
 | FS01 · Carta comercial | **En main** (`228141a`) | #200 | `commerce/catalog.mjs`, `commerce/storefront.mjs`. Doc: `docs/FS01-CARTA-COMERCIAL.md` |
-| FS02 · Catálogo administrable | En PR | ver PR `claude/fs02-catalogo-admin` | Bloque en Studio → Pedido. Conflicto solo entre pestañas; entre dispositivos necesita el servidor de 05. Doc: `docs/FS02-CATALOGO-ADMINISTRABLE.md` |
+| FS02 · Catálogo administrable | **En main** (`1b09a37`) | #201 | Bloque en Studio → Pedido. Conflicto solo entre pestañas; entre dispositivos necesita el servidor de 05. Doc: `docs/FS02-CATALOGO-ADMINISTRABLE.md` |
+| FS03 · Portada modular | En PR | rama `claude/fs03-portada-modular` | Bloques ordenables en Studio → Pedido → «Portada de la tienda». Sin lista = tienda de FS01. Doc: `docs/FS03-PORTADA-MODULAR.md` |
 
 **Cómo seguir.** Una rama `claude/fsNN-…` y una PR por ficha, en orden. Pruebas en serie con red y con `FSNN_MODE=local`. Capturas fuera de Git (`QA_DIR`).
 

@@ -28,11 +28,11 @@ async function openAdmin(page){
   await page.waitForFunction(()=>document.body.classList.contains('studio-open'),null,{timeout:20000});
   await page.waitForSelector('#studio .studio-nav [data-panel="order"]',{timeout:20000});
   await page.locator('#studio .studio-nav [data-panel="order"]').click();
-  await page.locator('.fs-admin').waitFor({timeout:20000});
-  await page.locator('.fs-admin').scrollIntoViewIfNeeded();
+  await page.locator('.fs-catalog-admin').waitFor({timeout:20000});
+  await page.locator('.fs-catalog-admin').scrollIntoViewIfNeeded();
 }
 const visible=p=>p.evaluate(()=>window.RestaurantStorefront.state().visible);
-const admin=p=>p.locator('.fs-admin');
+const admin=p=>p.locator('.fs-catalog-admin');
 
 try{
   const ctx=await browser.newContext({viewport:{width:1280,height:900}});
@@ -45,7 +45,7 @@ try{
   await page.locator('.studio-open').first().click();
   await page.waitForSelector('#studio .studio-nav [data-panel="order"]',{timeout:20000});
   await page.waitForTimeout(800);
-  assert.equal(await page.locator('.fs-admin').count(),0);
+  assert.equal(await page.locator('.fs-catalog-admin').count(),0);
   ok('sin ?tienda=ensayo no hay editor de catálogo');
 
   await page.goto(url+'/?tienda=ensayo',{waitUntil:'domcontentloaded'});
@@ -112,7 +112,7 @@ try{
   assert.equal(await page.locator('[data-fs-id="p1"] .fs-badge-rec').count(),1);
   assert.equal(await page.locator('[data-fs-id="p3"] .fs-badge').innerText(),'Agotado');
   assert.equal(await page.locator('[data-fs-cat="postres"]').count(),0);
-  if(out){await page.locator('.fs-admin').screenshot({path:out+'/fs02-studio.png'})}
+  if(out){await page.locator('.fs-catalog-admin').screenshot({path:out+'/fs02-studio.png'})}
   ok('guardar: revisión 1; tienda sin borrador ni categoría archivada; agotado intacto');
 
   /* inglés: el selector de idioma de la cabecera */
