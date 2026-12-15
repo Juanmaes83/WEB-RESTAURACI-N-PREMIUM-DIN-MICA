@@ -53,3 +53,31 @@
 @media(max-width:339px){.fs-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.fs-card{transition:none}.fs-card:hover{transform:none}}
 .fs-store [hidden]{display:none!important}
+/* FS02 · distintivos y editor del catálogo en el Studio */
+.fs-badge-rec{background:var(--fs-accent);color:var(--fs-ink)}
+.fs-preview{margin:0;justify-self:start;font-size:13px;padding:6px 12px;border-radius:999px;border:1px dashed var(--fs-ink)}
+.fs-admin{margin-top:28px;padding-top:22px;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent);display:grid;gap:14px}
+.fs-admin-title{margin:0;font-size:16px;letter-spacing:.02em}
+.fs-admin-help,.fs-admin-counts,.fs-admin-status{margin:0;font-size:13px;opacity:.82;line-height:1.45}
+.fs-admin fieldset{border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:12px;padding:12px;display:grid;gap:10px;margin:0}
+.fs-admin legend{padding:0 6px;font-size:13px;font-weight:600}
+.fs-admin input,.fs-admin select{min-height:36px;min-width:0;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;padding:0 8px;font:inherit;font-size:13px}
+.fs-admin button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 32%,transparent);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.fs-admin button:disabled{opacity:.4;cursor:default}
+.fs-admin button:focus-visible,.fs-admin input:focus-visible,.fs-admin select:focus-visible{outline:2px solid currentColor;outline-offset:2px;box-shadow:0 0 0 4px #d8ff4f}
+.fs-admin-catlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fs-admin-cat{display:grid;grid-template-columns:1fr 1fr auto auto;gap:6px;align-items:center}
+.fs-admin-cat>select,.fs-admin-cat>button:last-child,.fs-admin-cat>.fs-admin-tag{grid-column:span 2}
+.fs-admin-cat[data-archived=true]{opacity:.6}
+.fs-admin-add,.fs-admin-filters,.fs-admin-actions{display:flex;flex-wrap:wrap;gap:6px}
+.fs-admin-add input,.fs-admin-filters input{flex:1 1 140px}
+.fs-admin-rows{display:grid;gap:8px;max-height:420px;overflow:auto}
+.fs-admin-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center;padding:8px;border-radius:10px;background:color-mix(in srgb,currentColor 5%,transparent)}
+.fs-admin-row strong{grid-column:1/-1;font-size:14px}
+.fs-admin-tag{font-size:12px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent);justify-self:start}
+.fs-admin-save{background:#d8ff4f!important;color:#080807!important;border-color:#d8ff4f!important;font-weight:600}
+.fs-admin-conflict{padding:12px;border-radius:10px;border:1px solid #e0785f;display:grid;gap:8px}
+.fs-admin-conflict p{margin:0;font-size:13px}
+.fs-admin [hidden]{display:none!important}
+#studio .fs-admin .fs-admin-feat,.fs-admin .fs-admin-feat{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;margin:0}
+.fs-admin .fs-admin-feat input{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:#080807}

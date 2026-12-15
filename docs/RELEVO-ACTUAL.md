@@ -4,6 +4,25 @@
 
 **Fuente de verdad: `main` y las PR abiertas.** La rama `integracion/piloto-privado` (3a59874) queda como histórico. Su contenido está repartido en main (#176–#180) y en la PR de las fichas 07–25. El repositorio es público: solo datos ficticios, sin credenciales ni datos de clientes.
 
+## Food Studio (FS01–FS19) · 16/12/2026
+
+Guía: `docs/FOOD-STUDIO.md` (rama `codex/auditoria-food-studio`, PR #199). Todo va tras `?tienda=ensayo`: sin cobros, sin pedidos reales y sin cambios en producción. Ficha 05 sigue siendo requisito de publicación; 55 aplazada.
+
+| Ficha | Estado | PR | Notas |
+|---|---|---|---|
+| FS01 · Carta comercial | **En main** (`228141a`) | #200 | `commerce/catalog.mjs`, `commerce/storefront.mjs`. Doc: `docs/FS01-CARTA-COMERCIAL.md` |
+| FS02 · Catálogo administrable | En PR | ver PR `claude/fs02-catalogo-admin` | Bloque en Studio → Pedido. Conflicto solo entre pestañas; entre dispositivos necesita el servidor de 05. Doc: `docs/FS02-CATALOGO-ADMINISTRABLE.md` |
+
+**Cómo seguir.** Una rama `claude/fsNN-…` y una PR por ficha, en orden. Pruebas en serie con red y con `FSNN_MODE=local`. Capturas fuera de Git (`QA_DIR`).
+
+**Bloqueos previstos (de la guía).**
+- FS10, FS11 y FS13: requieren el servidor y los pagos (fichas 05, 21, 22 y 41).
+- FS14 y FS15: requieren clientes y consentimiento (48 y 52).
+- FS17: requiere los canales reales (46, 47 y 50).
+- FS19: espera permisos y límites.
+
+En estas fichas solo se avanzan contratos y adaptadores de prueba.
+
 ## Qué hay en main (15/12/2026, tarde)
 
 | PR | Ficha | Nota |

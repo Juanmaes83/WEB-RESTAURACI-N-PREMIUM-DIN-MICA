@@ -19,11 +19,15 @@ export const normalizeText=v=>String(v??'').normalize('NFD').replace(/[̀-ͯ]/g,
   .toLowerCase().replace(/\s+/g,' ').trim();
 export const slug=v=>normalizeText(v).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'platos';
 const text=v=>typeof v==='string'?v.trim():'';
+import {publicDishes,categoryOrder} from './catalog-admin.mjs';
 const minor=euros=>euros===null||euros===undefined||!Number.isFinite(euros)?null:Math.round(euros*100);
 
 export function buildCatalog(location,model){
   const L=location&&typeof location==='object'?location:{};
-  const dishes=Array.isArray(L.dishes)?L.dishes:[];
+  /* FS02: con catálogo administrable, los borradores y archivados no llegan a la vista pública */
+  const admin=L.admin&&typeof L.admin==='object'?L.admin:null;
+  const rawDishes=Array.isArray(L.dishes)?L.dishes:[];
+  const dishes=admin?publicDishes(admin,rawDishes,text(L.lang)||'es'):rawDishes;
   const pizzas=Array.isArray(L.pizzas)?L.pizzas:[];
   const drinks=Array.isArray(L.drinks)?L.drinks:[];
   const tr=L.translations&&typeof L.translations==='object'?L.translations:{};
@@ -31,7 +35,7 @@ export function buildCatalog(location,model){
 
   /* id repetido dentro del local: la carta no se publica */
   const seen=new Set(),dup=new Set();
-  dishes.forEach(d=>{if(!d||!d.id)return;if(seen.has(d.id))dup.add(d.id);seen.add(d.id)});
+  rawDishes.forEach(d=>{if(!d||!d.id)return;if(seen.has(d.id))dup.add(d.id);seen.add(d.id)});
   const errors=[...dup].map(id=>({code:'duplicate-id',id}));
 
   /* las pizzas entran con su categoría; un id que ya está en la carta manda (como en el Pedido) */
@@ -48,7 +52,7 @@ export function buildCatalog(location,model){
     const prices=variants.map(v=>model.parsePrice(v.price)).filter(p=>p!==null);
     const base=prices.length?Math.min(...prices):c.price;
     const status=c.reason==='unavailable'?'sold_out':c.reason==='ask'||base===null?'ask':'available';
-    const categoryId=slug(label);
+    const categoryId=d.categoryKey||slug(label);
     const shown=text(t.category)||label;
     if(!cats.has(categoryId))cats.set(categoryId,{id:categoryId,label:shown,count:0});
     cats.get(categoryId).count++;
@@ -62,6 +66,7 @@ export function buildCatalog(location,model){
       fromPrice:prices.length>1,
       status,orderable:c.orderable===true,
       hasOptions:variants.length>0,
+      featured:d.featured===true,
       drink:drink===true,
       search:normalizeText([name,d.name,short,ingredients,shown,label].join(' '))
     });
@@ -73,9 +78,15 @@ export function buildCatalog(location,model){
     locationId:text(L.locationId)||'local',
     revision:Number.isInteger(L.revision)?L.revision:0,
     currency,ok:errors.length===0,errors,
-    categories:[...cats.values()],
+    categories:admin?sortBy(cats,categoryOrder(admin)):[...cats.values()],
     items
   };
+}
+
+/* orden de categorías del Studio; las que no están en el catálogo van detrás en su orden editorial */
+function sortBy(cats,order){
+  const pos=new Map(order.map((id,i)=>[id,i]));
+  return [...cats.values()].map((c,i)=>({c,i})).sort((a,b)=>(pos.get(a.c.id)??1e3+a.i)-(pos.get(b.c.id)??1e3+b.i)).map(x=>x.c);
 }
 
 /* texto y categoría a la vez; mantiene el orden editorial */
