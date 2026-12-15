@@ -7,6 +7,7 @@
    - Volumen, y SILENCIO PERSISTENTE: si el visitante la silencia, sigue silenciada en las
      siguientes visitas (localStorage, sin datos personales).
    - Se pausa al cambiar de pestaña y se reanuda solo si estaba sonando.
+   - Se DETIENE al iniciar la carta sonora (lectura en voz alta).
    - Archivo propio de la marca: `assets/…`, `https://…` o una referencia de la Media Library
      (`media:…`). Ningún servicio de streaming de terceros (ficha 04).
 
@@ -86,6 +87,16 @@
     box.append(play,mute,vol,credit);document.body.append(box);
     document.documentElement.dataset.ambient='ready';
   }
+  /* Al iniciar la carta sonora (ficha 16, voz local) se detiene la música: cualquier lectura
+     en voz alta del navegador la para. También vale el evento genérico `restaurant:voice-start`. */
+  const stopForVoice=()=>{if(audio&&!audio.paused){audio.pause();wasPlaying=false;document.documentElement.dataset.ambientStoppedBy='voz'}};
+  window.addEventListener('restaurant:voice-start',stopForVoice);
+  const synth=window.speechSynthesis;
+  if(synth&&typeof synth.speak==='function'&&!synth.__ambientWrapped){
+    const speak=synth.speak.bind(synth);
+    try{synth.speak=u=>{stopForVoice();return speak(u)};synth.__ambientWrapped=true}catch{}
+  }
+
   document.addEventListener('visibilitychange',()=>{
     if(!audio)return;
     if(document.hidden){wasPlaying=!audio.paused;audio.pause()}

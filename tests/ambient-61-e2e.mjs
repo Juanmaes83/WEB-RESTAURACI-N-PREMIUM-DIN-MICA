@@ -44,6 +44,12 @@ try{
   await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))});
   await page.waitForFunction(()=>!window.RestaurantAmbient.audio().paused,null,{timeout:8000});
   pass('volumen; se pausa al cambiar de pestaña y se reanuda');
+  await page.evaluate(()=>{try{window.speechSynthesis.speak(new SpeechSynthesisUtterance('Carta sonora'))}catch{};window.speechSynthesis.cancel()});
+  await page.waitForFunction(()=>window.RestaurantAmbient.audio().paused,null,{timeout:5000});
+  pass('al iniciar la carta sonora se detiene la música');
+  assert.equal(await page.evaluate(()=>document.querySelector('[data-mobile-menu],a[href="#signature"]')!==null||document.querySelectorAll('a[href^="#"]').length>0),true);
+  await page.locator('[data-amb-play]').click();
+  await page.waitForFunction(()=>!window.RestaurantAmbient.audio().paused,null,{timeout:8000});
   await page.locator('[data-amb-mute]').click();
   assert.equal(await page.evaluate(()=>window.RestaurantAmbient.audio().muted),true);
   await boot();
@@ -68,5 +74,5 @@ try{
   assert.ok(box.x>=0&&box.x+box.width<=390,JSON.stringify(box));
   pass('cabe en el móvil',`${Math.round(box.width)} px`);
   assert.deepEqual(errors,[]);pass('sin errores de JS');
-  console.log('PASS ficha 61 · ambiente sonoro · 9/9');
+  console.log('PASS ficha 61 · ambiente sonoro · 10/10');
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
