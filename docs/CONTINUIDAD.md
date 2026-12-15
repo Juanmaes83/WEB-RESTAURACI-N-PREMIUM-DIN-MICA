@@ -2,9 +2,17 @@
 
 Juanma y ChatGPT trabajan sobre el mismo producto. Claude Code u otra IA debe revisar esta bitácora, main y las PR abiertas antes de tocar una ficha. Usar una rama propia y coordinar cambios coincidentes. No guardar credenciales ni datos de clientes.
 
+## Relevo del 15 de diciembre de 2026 · base cac0715e
+
+- Leer primero main, sus PR abiertas y la última entrada. Las notas iniciales de la ola 0 son históricas. #176, #177, #178, #179 y #180 ya están integradas. Los resultados de CI corresponden a sus ramas. El commit de integración consultado no tenía ejecuciones propias.
+- 01 pendiente en dos equipos físicos. 02 en codex/02-sesiones-revocacion. El candidato de #179 comprobaba el usuario pero omitía el estado anónimo en los permisos indirectos y en la gestión de miembros. Se mantiene la comprobación directa del dueño para INSERT RETURNING. Las rutas de medios exigen dos UUID canónicos. No hay migración.
+- Ejecutar Preview revision audit en esta PR sobre PostgreSQL desechable. El archivo supabase/checks/restaurant_project_roles.sql simula Auth y Storage con rollback. Comprueba sesiones anónimas para dueño, editor y publicador, alta de medios por editor, rechazo al publicador y pérdida de lectura y escritura tras revocar. Consultar resultado y SHA en la PR. Juanma debe validar la matriz de permisos en un entorno autorizado antes de promover el candidato.
+- 03 pendiente de restauración con medios en copia autorizada. 04 vídeo y PNG de Actions 49559335324 revisados. El título invade el mapa en escritorio. Corregir por separado. 05 espera entorno de pruebas. 06 vídeo y capturas de Actions 49557717311 revisados, se ve el control Agotado · reactivar. Juanma debe confirmar el cambio de disponibilidad en servicio.
+- Coordinar con Claude antes de editar el piloto #182 o la ficha 61 de #188. No cerrar fichas basándose solo en simulaciones.
+
 ## Protocolo de relevo
 
-1. Revisar la rama codex/ola-0-continuidad y la última entrada. Continuar por la primera ficha pendiente con requisitos satisfechos.
+1. Revisar main y la última entrada. Continuar por la primera ficha pendiente con requisitos satisfechos.
 2. Registrar en cada entrega la ficha, archivos, prueba reproducible, resultado, limitaciones, revisión visual y siguiente acción. Un bloqueo se anota y se pasa a la siguiente tarea independiente.
 3. No equiparar dos contextos simulados con dos máquinas reales. No publicar ni fusionar con comprobaciones ausentes, pendientes o fallidas. Mantener el trabajo en la PR para que otra cuenta pueda retomarlo.
 
