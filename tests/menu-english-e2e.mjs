@@ -42,13 +42,19 @@ try{
  assert.match((await page.evaluate(()=>spoken)).join(' '),/^en-GB Reviewed prawn/);
  await first.locator('[lang=en]').scrollIntoViewIfNeeded();
  if(process.env.QA_DIR)await page.screenshot({path:process.env.QA_DIR+'/17-ingles.png'});
+ const oldIngredients=await first.locator('p').filter({hasText:'Ingredientes ·'}).first().innerText();
  await page.evaluate(()=>RestaurantStudioConfig.set('dishes',RestaurantStudioConfig.get('dishes').map((d,i)=>i?d:{...d,ingredients:'Cambio'})));
  await first.getByText('English pending review.',{exact:false}).waitFor();
+ await first.getByText('Receta modificada.',{exact:false}).waitFor();
+ assert.ok(!(await first.innerText()).includes(oldIngredients));
  assert.ok(!(await first.innerText()).includes('Reviewed prawn'));
  await play.click();
  assert.match((await page.evaluate(()=>spoken)).join(' '),/^es-ES Texto original/);
  assert.equal(await page.evaluate(()=>spoken[2]),true);
- assert.doesNotMatch(await page.evaluate(()=>spoken[1]),/Reviewed prawn/);
+ const original=await page.evaluate(()=>spoken[1]);
+ assert.match(original,/Receta modificada/);
+ assert.ok(!original.includes(oldIngredients));
+ assert.doesNotMatch(original,/Reviewed prawn/);
  if(out){
    await page.screenshot({path:out+'/17-receta-cambiada.png'});
    const video=page.video();
