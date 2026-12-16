@@ -1,0 +1,45 @@
+name: Food Studio · FS01 carta comercial
+on:
+  pull_request:
+    paths:
+      - 'commerce/**'
+      - 'class4-runtime-guard.js'
+      - 'class32-order-model.js'
+      - 'tests/fs01-*.mjs'
+      - '.github/workflows/food-studio-fs01.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  carta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check class4-runtime-guard.js && node --check commerce/storefront.mjs && node --check commerce/catalog.mjs
+      - run: node tests/fs01-catalog.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
+      # el runner a veces recibe 403 de packages.microsoft.com y apt falla; esa fuente no hace falta aquí
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+      - run: npx playwright install --with-deps chromium
+      - run: QA_DIR=qa-fs01 node tests/fs01-storefront-e2e.mjs
+      - run: FS01_MODE=local node tests/fs01-storefront-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: food-studio-fs01
+          path: qa-fs01/
+          retention-days: 7
+          if-no-files-found: ignore

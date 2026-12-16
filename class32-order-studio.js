@@ -161,9 +161,13 @@
       body.append(h);
       pizzaList.forEach(d=>body.append(card(d,true)));
     }
-    const st=panel.querySelector('[data-ord-status]');
+    status(s);
+  }
+  /* el estado se actualiza siempre, también mientras el foco sigue en la casilla «Publicar» (antes quedaba «Sin publicar») */
+  function status(s=M().normalize(get(KEY)||{})){
+    const st=panel?.querySelector('[data-ord-status]');
     const t=window.RestaurantOrder?.state?.();
-    if(st)st.textContent=s.enabled?`Publicado · salida: ${({simulated:'prueba',whatsapp:'WhatsApp',link:'enlace'})[s.output.mode]}${t?` · en la bolsa ahora: ${t.count}`:''}`:'Sin publicar: la web no muestra la bolsa ni el bloque de pedido.';
+    if(st)st.textContent=s.enabled?`Publicado · salida: ${({simulated:'prueba',whatsapp:'WhatsApp',link:'enlace',online:'pago online'})[s.output.mode]}${t?` · en la bolsa ahora: ${t.count}`:''}`:'Sin publicar: la web no muestra la bolsa ni el bloque de pedido.';
   }
 
   function build(){
@@ -177,7 +181,7 @@
     const num=v=>{const n=M().parsePrice(v);return n===null?v:n};
     g.append(
       field('Publicar el pedido',{type:'checkbox',value:s.enabled,path:`${KEY}.enabled`}),
-      field('Salida del pedido',{value:s.output.mode,path:`${KEY}.output.mode`,options:[['simulated','Prueba: se registra en el navegador, sin envío ni cobro'],['whatsapp','WhatsApp: se abre con el pedido escrito'],['link','Enlace: a la página de pedidos del restaurante']]}),
+      field('Salida del pedido',{value:s.output.mode,path:`${KEY}.output.mode`,options:[['simulated','Prueba: se registra en el navegador, sin envío ni cobro'],['whatsapp','WhatsApp: se abre con el pedido escrito'],['link','Enlace: a la página de pedidos del restaurante'],['online','Pago online con tarjeta (carta publicada y cobros de Stripe activos)']]}),
       field('Teléfono de WhatsApp (vacío = el del módulo WhatsApp)',{value:s.output.whatsapp.phone,path:`${KEY}.output.whatsapp.phone`,attrs:{inputmode:'tel',placeholder:'+34 …'}}),
       field('Primera línea del mensaje',{value:s.output.whatsapp.intro,path:`${KEY}.output.whatsapp.intro`}),
       field('Enlace de pedidos (https)',{value:s.output.link.url,path:`${KEY}.output.link.url`,attrs:{placeholder:'https://'}}),
@@ -310,6 +314,7 @@
     cancelAnimationFrame(pending);
     pending=requestAnimationFrame(()=>{
       const a=document.activeElement;
+      if(built&&panel)status();
       if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.ordPath||a.dataset.ordExtraLabel||a.dataset.ordExtraPrice||a.dataset.ordVariantLabel||a.dataset.ordVariantPrice))return;
       render();
     });

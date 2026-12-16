@@ -1,0 +1,26 @@
+name: Food Studio · FS18 estudio de imágenes
+on:
+  pull_request:
+    paths:
+      - 'commerce/image-studio.mjs'
+      - 'tests/fs18-*.mjs'
+      - '.github/workflows/food-studio-fs18.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  imagenes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check commerce/image-studio.mjs
+      - run: node tests/fs18-image-studio.mjs

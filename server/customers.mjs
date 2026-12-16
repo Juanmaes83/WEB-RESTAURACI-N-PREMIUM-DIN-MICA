@@ -1,0 +1,63 @@
+/* FS14 en el servidor: perfil del cliente por restaurante. Contrato: commerce/profile.mjs (tests/fs14-profile.mjs).
+   El cliente entra con enlace por correo (Supabase Auth); sus pedidos se vinculan solo con el correo VERIFICADO.
+   Studio: buscar exige customers.read; exportar exige customers.export (dueño, con segundo factor reciente). */
+import {authorize} from '../commerce/access.mjs';
+import {repeatOrder,PURPOSES} from '../commerce/profile.mjs';
+import {rewardsService} from './rewards.mjs';
+
+const UUID=/^[0-9a-f-]{36}$/i;
+export function customersService({rpc,restaurantId,now=()=>Date.now()}){
+  if(!UUID.test(String(restaurantId)))throw new Error('restaurantId no válido');
+  const who=user=>user?.id?user:null;
+  /* FS15: el saldo del club acompaña al perfil (se sincroniza con los pedidos terminados al mirarlo) */
+  const withClub=async(user,me)=>me?{...me,club:await rewardsService({rpc,restaurantId,now}).sync(user.id).catch(()=>null)}:me;
+  return {
+    async enter(user){
+      if(!who(user))return {status:401,ok:false,reason:'session'};
+      if(!user.emailVerified||!user.email)return {status:403,ok:false,reason:'email-unverified'};
+      await rpc('customers_purge_inactive',{}).catch(()=>0);   /* 24 meses sin pedidos: se anonimiza (sin tareas programadas) */
+      const e=await rpc('customer_enter',{p_restaurant:restaurantId,p_user:user.id,p_email:user.email});
+      return {status:200,ok:true,linked:e.linked,me:await withClub(user,await rpc('customer_view',{p_restaurant:restaurantId,p_user:user.id}))};
+    },
+    async me(user){
+      if(!who(user))return {status:401,ok:false,reason:'session'};
+      const v=await rpc('customer_view',{p_restaurant:restaurantId,p_user:user.id});
+      return v?{status:200,ok:true,me:await withClub(user,v)}:{status:404,ok:false,reason:'no-profile'};
+    },
+    /* rectificar y consentimientos; los favoritos solo se guardan con «sync-saved» */
+    async update(user,patch={}){
+      if(!who(user))return {status:401,ok:false,reason:'session'};
+      const p={};
+      if('name' in patch)p.name=String(patch.name||'').trim().slice(0,80);
+      if('phone' in patch){const t=String(patch.phone||'').trim();if(t&&!/^\+?\d[\d\s]{7,20}$/.test(t))return {status:422,ok:false,reason:'phone'};p.phone=t}
+      if(Array.isArray(patch.saved))p.saved=[...new Set(patch.saved.map(x=>String(x).slice(0,60)).filter(Boolean))].slice(0,100);
+      if(patch.consents&&typeof patch.consents==='object'){p.consents={};for(const [k,v] of Object.entries(patch.consents))if(PURPOSES.includes(k))p.consents[k]=v===true}
+      const ok=await rpc('customer_update',{p_restaurant:restaurantId,p_user:user.id,p_patch:p});
+      return ok?this.me(user):{status:404,ok:false,reason:'no-profile'};
+    },
+    async exportMine(user){const r=await this.me(user);return r.ok?{status:200,ok:true,export:{...r.me,exportedAt:new Date(now()).toISOString()}}:r},
+    async erase(user,{confirm}={}){
+      if(!who(user))return {status:401,ok:false,reason:'session'};
+      if(confirm!=='BORRAR')return {status:422,ok:false,reason:'confirm'};
+      return {status:200,...await rpc('customer_erase',{p_restaurant:restaurantId,p_user:user.id})};
+    },
+    /* repetir un pedido: bolsa nueva con el catálogo ACTUAL (lo retirado no vuelve; cambios de precio a la vista) */
+    async repeat(user,ref,catalog){
+      const r=await this.me(user);if(!r.ok)return r;
+      const past=r.me.orders.find(o=>o.ref===ref);if(!past)return {status:404,ok:false};
+      return {status:200,ok:true,...repeatOrder(past,catalog)};
+    },
+    async club(actor){
+      const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
+      if(!tries.some(t=>t.ok))return {status:403,ok:false,reason:'role'};
+      return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local()};
+    },
+    async staffSearch(actor,q,{full=false}={}){
+      /* los clientes son del restaurante entero: vale el permiso en cualquiera de sus sedes */
+      const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,full?'customers.export':'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
+      const a=tries.find(t=>t.ok)||tries[0]||{ok:false,reason:'anonymous'};
+      if(!a.ok)return {status:403,ok:false,reason:a.reason};
+      return {status:200,ok:true,rows:await rpc('customers_search',{p_restaurant:restaurantId,p_q:String(q||'').slice(0,60),p_full:full})};
+    }
+  };
+}

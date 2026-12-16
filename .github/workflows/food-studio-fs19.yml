@@ -1,0 +1,28 @@
+name: Food Studio · FS19 asistente del equipo
+on:
+  pull_request:
+    paths:
+      - 'commerce/assistant.mjs'
+      - 'commerce/access.mjs'
+      - 'kitchen-review.mjs'
+      - 'tests/fs19-*.mjs'
+      - '.github/workflows/food-studio-fs19.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  asistente:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check commerce/assistant.mjs && node --check commerce/access.mjs
+      - run: node tests/fs08-access.mjs && node tests/fs19-assistant.mjs

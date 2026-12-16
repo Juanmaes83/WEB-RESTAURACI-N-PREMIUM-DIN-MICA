@@ -1,0 +1,90 @@
+/* Pago online del pedido (une FS09–FS15 con Connect). Solo en una carta publicada (dataset.restaurantId) y con la
+   salida «online» elegida en Studio → Pedido. Flujo: datos y permisos → presupuesto del SERVIDOR (precios de la carta
+   publicada; si difiere de la bolsa, se enseña antes) → confirmar → pedido → pago en Stripe (cuenta del restaurante).
+   El enlace de seguimiento se guarda en este navegador para seguir el pedido al volver. */
+function h(tag,attrs={},...kids){
+  const n=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n[k]=v;else n.setAttribute(k,v)}
+  for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
+  return n;
+}
+const put=(root,...kids)=>root.replaceChildren(...kids.flat().filter(k=>k!=null&&k!==false));
+const money=(m,c='EUR')=>{try{return (m/100).toLocaleString('es-ES',{style:'currency',currency:c})}catch{return ''}};
+const hour=iso=>{try{return new Date(iso).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}catch{return ''}};
+const store={set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const MSG={contact:'Escribe tu nombre y un correo o teléfono.','not-published':'La carta no está publicada todavía.',empty:'La bolsa está vacía.',
+  'restaurant-not-ready':'El restaurante aún no puede cobrar online. Usa otro modo de pedido.','compra desactivada':'Los pedidos online no están activos ahora.',
+  'clave de Stripe no configurada':'Los pagos online no están activos ahora.','slot-full':'Esa hora se ha llenado. Elige otra.'};
+
+/* bolsa (Class 32) → líneas del servidor: platos por id y menús (combo) por oferta */
+export function serverLines(lines){
+  return (lines||[]).map(l=>l.type==='combo'?{kind:'combo',id:String(l.offerId||''),qty:l.qty}:(!l.type||l.type==='dish')?{kind:'item',id:String(l.dishId),qty:l.qty}:null)
+    .filter(l=>l&&l.id&&l.qty>0);
+}
+export function openCheckout({restaurantId,lines,locationId,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{}}={}){
+  const post=async(path,body,headers={})=>{const r=await fetchImpl(path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify({restaurantId,...body})});
+    return {...await r.json().catch(()=>({})),status:r.status}};
+  const dlg=h('dialog',{class:'oc-dialog','aria-labelledby':'oc-title'});
+  const body=h('div',{class:'oc-body'});
+  const close=h('button',{type:'button',class:'oc-close','aria-label':'Cerrar'},'×');close.onclick=()=>{dlg.close();dlg.remove();onClose()};
+  dlg.append(close,body);document.body.append(dlg);
+  const style=h('style',{},`.oc-dialog{border:0;border-radius:16px;padding:0;width:min(30rem,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:#f6f1e7;color:#1d1a16;font:16px/1.5 system-ui,sans-serif}
+.oc-dialog::backdrop{background:rgba(0,0,0,.55)}.oc-body{padding:20px;display:grid;gap:10px}.oc-close{position:absolute;right:10px;top:8px;border:0;background:none;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
+.oc-body h2{margin:0 0 4px;font-size:1.3rem}.oc-body label{display:grid;gap:4px}.oc-body input[type=text],.oc-body input[type=email],.oc-body input[type=tel],.oc-body select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid #b9b1a3;background:#fff}
+.oc-check{display:flex!important;grid-template-columns:none;gap:10px;align-items:flex-start;font-size:.92rem}.oc-check input{width:22px;height:22px;margin-top:2px}
+.oc-pay{min-height:52px;border-radius:999px;border:0;background:#1d1a16;color:#f6f1e7;font:inherit;font-weight:700;cursor:pointer}.oc-pay[disabled]{opacity:.5}
+.oc-err{color:#a3261b;min-height:1.4em;margin:0}.oc-lines{list-style:none;padding:0;margin:0}.oc-lines li{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.oc-total{display:flex;justify-content:space-between;font-weight:700;border-top:1px solid #b9b1a3;padding-top:6px}.oc-note{font-size:.85rem;color:#5c554b}`);
+  dlg.append(style);
+  const err=h('p',{class:'oc-err',role:'alert'});
+  const why=d=>MSG[d.reason]||(d.status===0?'Sin conexión. Inténtalo de nuevo.':'No se pudo continuar. Inténtalo de nuevo.');
+
+  /* paso 1: datos, modo y permisos */
+  const name=h('input',{type:'text',id:'oc-name',autocomplete:'name',maxlength:'80',required:''});
+  const email=h('input',{type:'email',id:'oc-email',autocomplete:'email',maxlength:'120'});
+  const phone=h('input',{type:'tel',id:'oc-phone',autocomplete:'tel',maxlength:'30'});
+  const review=h('input',{type:'checkbox',id:'oc-review'});
+  const terms=h('input',{type:'checkbox',id:'oc-terms',required:''});
+  const go=h('button',{type:'submit',class:'oc-pay'},'Ver el total');
+  const form=h('form',{novalidate:''},h('h2',{id:'oc-title'},'Tus datos'),
+    h('label',{for:'oc-name'},'Nombre',name),h('label',{for:'oc-email'},'Correo (para el recibo y el seguimiento)',email),h('label',{for:'oc-phone'},'Teléfono (opcional)',phone),
+    h('label',{class:'oc-check',for:'oc-terms'},terms,h('span',{},'Acepto que el restaurante use estos datos para preparar y entregar mi pedido.')),
+    h('label',{class:'oc-check',for:'oc-review'},review,h('span',{},'Opcional: pedidme opinión por correo cuando reciba el pedido.')),
+    err,go,h('p',{class:'oc-note'},'Pago seguro con Stripe en la cuenta del restaurante. Recogida en el local.'));
+  form.onsubmit=async e=>{e.preventDefault();err.textContent='';
+    if(!name.value.trim()||!(email.value.trim()||phone.value.trim())){err.textContent=MSG.contact;return}
+    if(email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){err.textContent='Revisa el correo.';email.focus();return}
+    if(!terms.checked){err.textContent='Marca la casilla para poder preparar tu pedido.';terms.focus();return}
+    go.disabled=true;go.textContent='Calculando…';
+    const contact={name:name.value.trim(),...(email.value.trim()?{email:email.value.trim()}:{}),...(phone.value.trim()?{phone:phone.value.trim()}:{}),...(review.checked?{reviewConsent:true}:{})};
+    let q;try{q=await post('/api/quotes',{action:'create',...(locationId?{locationId}:{}),mode:'pickup',lines:serverLines(lines),contact})}catch{q={status:0}}
+    go.disabled=false;go.textContent='Ver el total';
+    if(q.status!==201||!q.quote){err.textContent=why(q);return}
+    review_(q.quote,contact);
+  };
+  /* paso 2: total del servidor, confirmar y pagar */
+  function review_(quote,contact){
+    const b=quote.breakdown||{};
+    const pay=h('button',{type:'button',class:'oc-pay'},'Pagar '+money(b.totalMinor,quote.currency));
+    const err2=h('p',{class:'oc-err',role:'alert'});
+    pay.onclick=async()=>{pay.disabled=true;pay.textContent='Abriendo el pago…';err2.textContent='';
+      try{
+        const c=await post('/api/quotes',{action:'confirm',quoteId:quote.id,accept:quote.digest});
+        if(!c.ok){throw Object.assign(new Error(),{d:c})}
+        const key='web-'+quote.id;
+        const o=await post('/api/orders',{quoteId:quote.id,lines:[],contact},{'Idempotency-Key':key});
+        if(!o.url){throw Object.assign(new Error(),{d:o})}
+        if(o.trackingToken&&o.order?.ref)store.set('rs-track:'+o.order.ref,o.trackingToken);
+        assign(o.url);
+      }catch(e){pay.disabled=false;pay.textContent='Pagar '+money(b.totalMinor,quote.currency);err2.textContent=why(e.d||{status:0})}};
+    put(body,h('h2',{id:'oc-title'},'Tu pedido'),
+      h('ul',{class:'oc-lines'},(quote.lines||[]).map(l=>h('li',{},h('span',{},l.qty+' × '+l.name),h('span',{},money(l.unitMinor*l.qty,quote.currency))))),
+      b.discountMinor?h('div',{class:'oc-total',style:'font-weight:400;border:0'},h('span',{},'Descuentos'),h('span',{},'−'+money(b.discountMinor,quote.currency))):null,
+      h('div',{class:'oc-total'},h('span',{},'Total'),h('span',{'data-oc-total':''},money(b.totalMinor,quote.currency))),
+      quote.slot?h('p',{},'Recogida a las ',h('strong',{},hour(quote.slot))):null,
+      h('p',{class:'oc-note'},'Precio de la carta publicada (los extras de la bolsa que no estén en la carta online no se cobran). Si cambia algo, te lo enseñamos antes de pagar.'),
+      err2,pay);
+  }
+  put(body,form);dlg.showModal();name.focus();
+  return dlg;
+}
