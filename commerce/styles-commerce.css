@@ -214,3 +214,25 @@ html.fs-combo-open{overflow:hidden}
 .fs-bar-count[hidden]{display:none}
 html[data-fs-keyboard="open"] .mobile-actions,html.fs-combo-open .mobile-actions{visibility:hidden;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.fs-store *{scroll-behavior:auto!important}}
+/* FS07 · cajón: entrega, código, desglose y sugerencias (ensayo) */
+.fs-bag{display:grid;gap:12px;padding:14px 0;border-top:1px solid rgba(8,8,7,.12)}
+.fs-bag-mode{border:0;margin:0;padding:0;display:grid;gap:4px}
+.fs-bag-mode legend{font-weight:700;margin-bottom:4px}
+.fs-bag-opt{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.fs-bag-opt input{width:20px;height:20px}
+.fs-bag-code{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:end}
+.fs-bag-code label{grid-column:1/-1;font-weight:600;font-size:14px}
+.fs-bag-code input{min-height:44px;font-size:16px;padding-inline:12px;border-radius:12px;border:1px solid rgba(8,8,7,.25);text-transform:uppercase}
+.fs-bag-code button,.fs-bag-applied button,.fs-bag-sug button{min-height:44px;padding-inline:14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.fs-bag-applied{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font-weight:600}
+.fs-bag-warn{margin:0;font-size:14px;color:#8a2a12}
+.fs-bag-live{margin:0;font-size:14px;min-height:1em}
+.fs-bag-sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0}
+.fs-bag-sum dt,.fs-bag-sum dd{margin:0}
+.fs-bag-sum dd{text-align:end;font-variant-numeric:tabular-nums}
+.fs-bag-sum .is-discount{color:#2f6b1f}
+.fs-bag-sum .is-tax{font-size:13px;opacity:.8}
+.fs-bag-sug h3{margin:0 0 6px;font-size:15px}
+.fs-bag-sug ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fs-bag-sug li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+.fs-bag-sug-price{font-variant-numeric:tabular-nums}

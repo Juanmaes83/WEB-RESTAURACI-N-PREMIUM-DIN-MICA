@@ -426,7 +426,8 @@
   }
 
   /* ---------- salida ---------- */
-  function orderText(t,cfg,{name='',note='',ref=''}={}){
+  /* FS07 · `adjust` (opcional): {lines:[[etiqueta,céntimos]], totalLabel, totalMinor, note} → desglose tras el subtotal */
+  function orderText(t,cfg,{name='',note='',ref='',adjust=null}={}){
     const c=cfg&&cfg.labels?cfg:normalize(cfg);
     const out=[c.output.whatsapp.intro,''];
     t.lines.forEach(l=>{
@@ -435,6 +436,11 @@
       if(l.note)out.push(`   · ${l.note}`);
     });
     out.push('',`${c.labels.total}: ${format(t.subtotal,c)}`);
+    if(adjust&&Array.isArray(adjust.lines)){
+      adjust.lines.forEach(([label,minor])=>out.push(`${text(label)}: ${format(minor/100,c)}`));
+      if(adjust.totalLabel)out.push(`${text(adjust.totalLabel)}: ${format(adjust.totalMinor/100,c)}`);
+      if(text(adjust.note))out.push(text(adjust.note));
+    }
     if(t.goal.reached)out.push(t.goal.text);
     if(text(name))out.push(`${c.labels.name.replace(/\s*\(.*\)$/,'')}: ${text(name)}`);
     if(text(note))out.push(`${c.labels.note.replace(/\s*\(.*\)$/,'')}: ${text(note)}`);
