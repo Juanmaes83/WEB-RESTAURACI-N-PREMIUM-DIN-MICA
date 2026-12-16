@@ -80,3 +80,12 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 1. Adaptador Square → `pos_events` (sandbox, firma de Square).
 2. Avisos: Resend (correo) y Web Push, usando una sola función existente (límite de 12).
 3. FS14 perfil y FS15 recompensas: necesitan cuentas de cliente (Supabase Auth con enlace por correo) y que el local decida plazos de conservación y reglas del club.
+
+## Decisiones del propietario (16/12, 18:12)
+
+- **Clientes (FS14):** inicio de sesión con enlace por correo, sin contraseña (Supabase Auth). Datos guardados mientras haya actividad; **anonimización a los 24 meses sin pedidos** (queda el pedido con importe y fecha, sin contacto). Promociones solo con consentimiento aparte y revocable. Pendiente de confirmar con asesoría antes del primer local.
+- **Club (FS15), reglas básicas v1:** 1 punto por euro pagado (redondeo hacia abajo, sin envío); 100 puntos = 5 € de descuento; caducan a los 12 meses; máximo 200 puntos por pedido; las devoluciones restan los puntos de esa parte.
+- **Comisión de plataforma por pedido:** 0 % durante las pruebas. Después, un porcentaje fijo tras estudiar competencia y márgenes.
+- **Aviso de Supabase sobre `restaurant_publish_preview`:** se deja como está; Claude lo revisará con una prueba.
+- **Al final del día (propietario):** 1) plan de Vercel (Hobby o bajar el tope), 2) rotar el bypass de Vercel, 3) protección de contraseñas filtradas en Supabase, 5) repositorio privado (se deja público de momento por el coste de GitHub Actions).
+- Variables de Preview añadidas por el propietario: `RESEND_API_KEY`, `TRACKING_SECRET`, `COMMERCE_ENABLED`. App de Square `restaurant-studio` creada (sandbox); la suscripción de webhooks se hará con el adaptador.
