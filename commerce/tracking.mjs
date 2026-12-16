@@ -17,8 +17,8 @@
 
 const enc=new TextEncoder();
 /* base64url sin Buffer: vale en Node y en el navegador */
-const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const fromB64u=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+export const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+export const fromB64u=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const STEPS={pickup:['received','accepted','preparing','ready','picked_up'],delivery:['received','accepted','preparing','ready','out_for_delivery','delivered']};
 export const LABELS={received:'Recibido',accepted:'Aceptado',preparing:'Preparando',ready:'Listo',picked_up:'Recogido',out_for_delivery:'En reparto',delivered:'Entregado',cancelled:'Cancelado'};
 export const steps=mode=>STEPS[mode==='delivery'?'delivery':'pickup'];
@@ -32,8 +32,8 @@ export function advance(current,next,mode){
 }
 
 /* comparación en tiempo constante */
-const same=(a,b)=>{if(a.length!==b.length)return false;let r=0;for(let i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0};
-async function hmac(secret,data){
+export const same=(a,b)=>{if(a.length!==b.length)return false;let r=0;for(let i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0};
+export async function hmac(secret,data){
   const k=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   return b64u(await crypto.subtle.sign('HMAC',k,enc.encode(data)));
 }
