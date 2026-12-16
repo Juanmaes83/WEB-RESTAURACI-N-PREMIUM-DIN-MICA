@@ -135,3 +135,11 @@
 #studio .rs-pos__ok{color:#16a34a;font-weight:600}
 #studio .rs-pos__diffs{color:#b91c1c;padding-left:1rem}
 #studio .rs-pos h5{margin:1rem 0 .2rem}
+
+/* Mensajes (studio-inbox.mjs) */
+#studio .rs-inbox__list{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:.6rem}
+#studio .rs-inbox__item{border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:.7rem .8rem}
+#studio .rs-inbox__item.is-new{border-left:4px solid #d97706}
+#studio .rs-inbox__top{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem}
+#studio .rs-inbox__msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}
+#studio .rs-inbox__who{font-size:.85rem;opacity:.85;margin:.2rem 0}

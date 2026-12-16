@@ -314,6 +314,8 @@
       .catch(() => { /* sin bandeja, el Studio funciona igual */ });
     import('./studio-pos.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin TPV, el Studio funciona igual */ });
+    import('./studio-inbox.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin buzón, el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {

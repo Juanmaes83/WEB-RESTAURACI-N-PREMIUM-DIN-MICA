@@ -165,3 +165,26 @@ export async function pos(req,res){
     return send(res,await s.status());
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
+
+/* POST /api/contact — FS17. Público: {restaurantId, action:'send', subject, message, name?, reply?, consent, website?}.
+   Equipo (dueño, encargado o atención al cliente, con sesión): {restaurantId, action:'inbox'|'read'|'unread'|'delete', id?}. */
+import {contactService,senderHash} from './contact.mjs';
+const INBOX_ROLES=['owner','manager','attention'];
+export async function contact(req,res){
+  const p=await prepare(req,res);if(!p)return;
+  const b=p.body;
+  try{
+    const s=contactService({rpc:p.rpc,restaurantId:b.restaurantId});
+    if(b.action==='send'){
+      const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';
+      return send(res,await s.submit(b,{sender:senderHash(ip,env('SUPABASE_SECRET_KEY'))}));
+    }
+    const user=await userResolver(req.headers.authorization);
+    if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
+    if(!Object.values(roles).some(r=>INBOX_ROLES.includes(r)))return send(res,{status:403,ok:false,reason:'role'});
+    if(b.action==='read'||b.action==='unread')return send(res,await s.mark(b.id,b.action==='read'));
+    if(b.action==='delete')return send(res,await s.remove(b.id));
+    return send(res,{status:200,ok:true,messages:await s.list()});
+  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}
