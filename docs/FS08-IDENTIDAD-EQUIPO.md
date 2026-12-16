@@ -63,3 +63,7 @@ Diseño de políticas por fila. **Es un documento, no está aplicado:**
 - Pruebas de API con dos cuentas reales de prueba en una copia desechable: las mismas filas de esta tabla.
 
 Sin servidor no hay pantalla de equipo: ocultar un botón no sería seguridad.
+
+## En el servidor (16/12)
+
+Roles por sede en `staff_roles` (el dueño del proyecto es `owner` en todas). `staff_actor` construye el actor en cada petición, así que revocar un rol surte efecto al momento; el segundo factor sale de `aal2` de la sesión de Supabase. Falta la pantalla de invitaciones.

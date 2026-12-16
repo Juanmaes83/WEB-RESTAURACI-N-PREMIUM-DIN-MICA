@@ -25,3 +25,7 @@
 ## Reversión
 
 Módulo puro que la web no importa. Basta con revertir el commit.
+
+## En el servidor (16/12)
+
+`server/kitchen.mjs` + `POST /api/kitchen` + migración `20261216190000_kitchen_fs12.sql`. Los pedidos cobrados pasan de `order_outbox` a `kitchen_orders` una sola vez; la transición es atómica por versión (409 a la segunda persona) y cada cambio queda en `kitchen_events` para recuperar el tiempo real con `since`. Prueba: `tests/fs12-kitchen-pg.mjs` (11/11). Ver `docs/FICHA-05-SERVIDOR.md`.
