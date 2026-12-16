@@ -143,3 +143,9 @@
 #studio .rs-inbox__top{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem}
 #studio .rs-inbox__msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0}
 #studio .rs-inbox__who{font-size:.85rem;opacity:.85;margin:.2rem 0}
+
+/* Resumen del día (studio-summary.mjs) */
+#studio .rs-summary__table{width:100%;border-collapse:collapse;margin:.6rem 0}
+#studio .rs-summary__table caption{text-align:left;font-size:.85rem;opacity:.8;padding-bottom:.3rem}
+#studio .rs-summary__table th,#studio .rs-summary__table td{padding:.35rem .2rem;border-bottom:1px solid rgba(127,127,127,.25);text-align:left}
+#studio .rs-summary__table td{text-align:right;font-variant-numeric:tabular-nums}
