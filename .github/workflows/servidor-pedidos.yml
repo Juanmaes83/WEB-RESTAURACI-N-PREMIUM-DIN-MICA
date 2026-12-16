@@ -49,3 +49,4 @@ jobs:
         run: node tests/fs11-orders-pg.mjs
       - name: Connect · cobro de pedidos (Stripe simulado, Postgres)
         run: node tests/connect-pg.mjs
+        run: node tests/fs12-kitchen-pg.mjs

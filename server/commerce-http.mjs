@@ -104,3 +104,21 @@ export async function connectRoute(req,res){
     return send(res,r.location?{status:200,ok:true,url:r.location}:r);
   }catch{return send(res,{status:502,ok:false,reason:'stripe'})}
 }
+
+/* POST /api/kitchen  {restaurantId, action:'list'|'transition'|'since', ...} · personal con sesión de Supabase (FS08+FS12) */
+import {kitchenService} from './kitchen.mjs';
+import {pricingFromSnapshot} from './quotes.mjs';
+export async function kitchen(req,res){
+  const p=await prepare(req,res);if(!p)return;
+  try{
+    const user=await userResolver(req.headers.authorization);
+    if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    const ctx=await p.rpc('quotes_context',{p_restaurant:p.body.restaurantId});
+    const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
+    const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid'});
+    const b=p.body;
+    if(b.action==='transition')return send(res,await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')}));
+    if(b.action==='since')return send(res,await k.since(user,String(b.locationId||''),Number(b.lastSeq)||0));
+    return send(res,await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null}));
+  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}
