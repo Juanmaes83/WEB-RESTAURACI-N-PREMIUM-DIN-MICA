@@ -275,20 +275,44 @@
     const saved=get(path);
     for(const [k,input] of Object.entries(controls))if(saved?.[k])input.value=saved[k];
     const result=el('output'),run=el('button','','Guardar horario'),clear=el('button','','Retirar horario');
+    let describe, timer, editing=false;
+    const invalid='Revisa el plato, la zona horaria y las fechas.';
+    function refreshSpecial(){
+      clearTimeout(timer);
+      const plan=get(path);
+      if(editing||!describe||!plan)return;
+      try{
+        const status=describe(plan,get(KEY+'.unavailable')||[]);
+        if(result.textContent!==status)result.textContent=status;
+        timer=setTimeout(refreshSpecial,60020-Date.now()%60000);
+      }catch{result.textContent=invalid}
+    }
+    document.addEventListener('restaurant:config-applied',refreshSpecial);
+    document.addEventListener('visibilitychange',refreshSpecial);
+    import('./restaurant-special.mjs').then(module=>{
+      describe=module.describe;
+      refreshSpecial();
+    }).catch(()=>{result.textContent='No se pudo cargar el horario. Vuelve a intentarlo.'});
     clear.type='button';
-    clear.onclick=()=>{set(path,null);result.textContent='Horario retirado'};
+    clear.onclick=()=>{
+      clearTimeout(timer);
+      editing=false;
+      set(path,null);
+      result.textContent='Horario retirado';
+    };
     run.type='button';
     run.onclick=async()=>{
       try{
-        const {describe}=await import('./restaurant-special.mjs');
+        if(!describe)describe=(await import('./restaurant-special.mjs')).describe;
         const plan=Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value]));
         if(!plan.id)throw new Error('Selecciona un plato.');
-        const status=describe(plan,get(KEY+'.unavailable')||[]);
+        describe(plan,get(KEY+'.unavailable')||[]);
+        editing=false;
         set(path,plan);
-        result.textContent=status;
-      }catch{result.textContent='Revisa el plato, la zona horaria y las fechas.'}
+        refreshSpecial();
+      }catch{result.textContent=invalid}
     };
-    box.oninput=()=>{result.textContent=''};
+    box.oninput=()=>{editing=true;clearTimeout(timer);result.textContent='Cambios sin guardar'};
     box.append(run,clear,result,el('p','studio-help','Un especial por borrador. Visible en Carta sencilla durante la franja. No reactiva la venta.'));
     box.style.display='grid';
     box.style.gap='10px';
