@@ -30,6 +30,10 @@ export function supabaseBillingStore({url,secretKey,fetchImpl=globalThis.fetch})
       return o?{key:o.op_key,restaurantId:o.restaurant_id,params:o.params,...(o.result?{result:o.result}:{})}:null},
     async putOp(op){await call('POST','/rest/v1/billing_operations?on_conflict=op_key',
       {op_key:op.key,restaurant_id:op.restaurantId,params:op.params,result:op.result??null},{Prefer:'resolution=merge-duplicates,return=minimal'})},
+    async latestCheckoutOp(id){
+      if(!UUID.test(String(id)))return null;
+      const [o]=await call('GET',`/rest/v1/billing_operations?select=*&restaurant_id=eq.${q(id)}&op_key=like.checkout%3A*&result=not.is.null&order=created_at.desc&limit=1`);
+      return o?{key:o.op_key,restaurantId:o.restaurant_id,params:o.params,result:o.result}:null},
     async isProcessed(id){const r=await call('GET',`/rest/v1/billing_stripe_events?select=event_id&event_id=eq.${q(id)}`);return r.length>0},
     async applyBilling(id,snap,eventId){
       try{await call('POST','/rest/v1/rpc/billing_apply',{p_restaurant:id,p_snapshot:snap,p_event:eventId})}

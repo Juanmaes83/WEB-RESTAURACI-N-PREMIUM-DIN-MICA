@@ -30,7 +30,7 @@ export const setUserResolver=f=>{userResolver=f};
 
 const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');
   res.statusCode=r.status===303?200:(r.status||200);
-  res.end(JSON.stringify({ok:r.status<400,...(r.location?{url:r.location}:{}),...(r.error?{error:r.error}:{})}))};
+  res.end(JSON.stringify({ok:r.status<400,...(r.location?{url:r.location}:{}),...(r.error?{error:r.error}:{}),...(r.detail?{detail:r.detail}:{})}))};
 const readRaw=req=>new Promise((ok,ko)=>{const c=[];req.on('data',d=>c.push(d));req.on('end',()=>ok(Buffer.concat(c)));req.on('error',ko)});
 const json=raw=>{try{return JSON.parse(raw.toString('utf8')||'{}')}catch{return {}}};
 
@@ -66,11 +66,29 @@ export async function portal(req,res){
     return send(res,await service(o.store).openPortal({restaurantId:o.restaurantId}));
   }catch{return send(res,{status:502,error:'stripe'})}
 }
+export async function sync(req,res){
+  if(req.method!=='POST')return send(res,{status:405,error:'method'});
+  const g=gate();if(g)return send(res,{status:503,error:g});
+  const body=json(await readRaw(req));
+  try{
+    const o=await owner(req,body);if(o.err)return send(res,o.err);
+    const r=await service(o.store).syncCheckout({restaurantId:o.restaurantId});
+    res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.statusCode=r.status;
+    return res.end(JSON.stringify({ok:r.status<300,...(r.access?{access:r.access}:{}),...(r.pending?{pending:true}:{}),...(r.error?{error:r.error}:{})}));
+  }catch{return send(res,{status:502,error:'stripe'})}
+}
 export async function webhook(req,res){
   if(req.method!=='POST')return send(res,{status:405,error:'method'});
   const g=gate();if(g)return send(res,{status:503,error:g});
   const store=storeFactory();if(!store)return send(res,{status:503,error:'almacenamiento duradero no configurado'});
   const raw=await readRaw(req);
-  let event;try{event=verifyWebhook(raw,req.headers['stripe-signature'],env('STRIPE_WEBHOOK_SECRET'))}catch{return send(res,{status:400,error:'signature'})}
+  let event;
+  try{event=verifyWebhook(raw,req.headers['stripe-signature'],env('STRIPE_WEBHOOK_SECRET'))}
+  catch(e){
+    /* causa sin secretos: qué falló y tamaños, para diagnosticar desde Stripe y los registros de Vercel */
+    const code=e.code||'signature';
+    console.warn('[billing] webhook rechazado',JSON.stringify({code,bodyBytes:raw.length,hasHeader:!!req.headers['stripe-signature'],secretLen:String(env('STRIPE_WEBHOOK_SECRET')||'').trim().length}));
+    return send(res,{status:400,error:'signature',detail:code});
+  }
   try{return send(res,await service(store).handleEvent(event))}catch{return send(res,{status:500,error:'retry'})}
 }

@@ -71,6 +71,20 @@ export function billingService({stripe,store,baseUrl,trialDays=14}){
       return {status:303,location:session.url};
     },
 
+    /* POST /api/billing/sync · al volver de Checkout: lee el alta en Stripe sin esperar al webhook.
+       Mismas comprobaciones que el webhook (sesión propia, suscripción fresca, producto del catálogo). */
+    async syncCheckout({restaurantId}){
+      const op=await store.latestCheckoutOp(restaurantId);
+      if(!op?.result?.sessionId)return {status:404,error:'no-checkout'};
+      const s=await stripe.checkout.sessions.retrieve(op.result.sessionId);
+      if(text(s.client_reference_id)!==restaurantId||text(s.metadata?.op)!==op.key)return {status:409,error:'mismatch'};
+      if(s.status!=='complete'||!s.subscription)return {status:202,pending:true};
+      const a=await applySubscription(restaurantId,typeof s.subscription==='string'?s.subscription:s.subscription.id);
+      if(!a.ok)return {status:422,error:a.reason};
+      await store.applyBilling(restaurantId,a.snapshot,`sync:${s.id}:${Date.now()}`);
+      return {status:200,access:a.snapshot.access};
+    },
+
     /* POST /api/billing/portal */
     async openPortal({restaurantId}){
       const rec=await store.getRestaurant(restaurantId);

@@ -49,15 +49,18 @@ export function stripeRest({secretKey,fetchImpl=globalThis.fetch,apiVersion=null
 
 /* devuelve el evento parseado o lanza; now en segundos */
 export function verifyWebhook(rawBody,header,secret,{toleranceSec=300,now=()=>Math.floor(Date.now()/1000)}={}){
-  if(!secret)throw new Error('STRIPE_WEBHOOK_SECRET no configurada');
+  secret=String(secret||'').trim();                                   /* un espacio pegado sin querer no rompe la firma */
+  if(!secret)throw Object.assign(new Error('STRIPE_WEBHOOK_SECRET no configurada'),{code:'secret-missing'});
+  if(!secret.startsWith('whsec_'))throw Object.assign(new Error('STRIPE_WEBHOOK_SECRET no empieza por whsec_'),{code:'secret-format'});
   const parts=String(header||'').split(',').map(p=>p.split('=')).filter(p=>p.length===2);
   const t=Number(parts.find(([k])=>k==='t')?.[1]);
   const sigs=parts.filter(([k])=>k==='v1').map(([,v])=>v);
-  if(!Number.isFinite(t)||!sigs.length)throw Object.assign(new Error('firma ausente'),{status:400});
-  if(Math.abs(now()-t)>toleranceSec)throw Object.assign(new Error('firma caducada'),{status:400});
+  if(!Number.isFinite(t)||!sigs.length)throw Object.assign(new Error('firma ausente'),{status:400,code:'signature-missing'});
+  if(Math.abs(now()-t)>toleranceSec)throw Object.assign(new Error('firma caducada'),{status:400,code:'signature-expired'});
   const raw=Buffer.isBuffer(rawBody)?rawBody.toString('utf8'):String(rawBody);
+  if(!raw)throw Object.assign(new Error('cuerpo vacío'),{status:400,code:'body-empty'});
   const expected=Buffer.from(createHmac('sha256',secret).update(`${t}.${raw}`).digest('hex'));
-  if(!sigs.some(s=>{const b=Buffer.from(s);return b.length===expected.length&&timingSafeEqual(b,expected)}))throw Object.assign(new Error('firma no válida'),{status:400});
+  if(!sigs.some(s=>{const b=Buffer.from(s);return b.length===expected.length&&timingSafeEqual(b,expected)}))throw Object.assign(new Error('firma no válida'),{status:400,code:'signature-mismatch'});
   return JSON.parse(raw);
 }
 /* solo para pruebas: genera la cabecera como lo haría Stripe */

@@ -156,8 +156,8 @@ try {
     await studio(second, 'project');
     const frame = second.frameLocator('#studio-preview-frame');
     await frame.locator('html[data-orbital-motion="' + motion + '"]').waitFor({state:'attached'});
-    await second.locator('[data-billing] .studio-billing-state').filter({hasText:'Sin plan contratado.'}).waitFor();
-    assert.equal(await second.getByRole('button', {name:'Contratar (14 días gratis)'}).isVisible(), true);
+    await second.locator('[data-billing] .rs-bill__badge').filter({hasText:'Sin plan'}).waitFor();
+    assert.equal(await second.getByRole('button', {name:'Empezar 14 días gratis · Pro'}).isVisible(), true);
     await second.getByRole('button', {name:'Publicar en Preview'}).click();
     await second.getByRole('link', {name:'Abrir versión publicada'}).click();
     await second.waitForURL(/restaurantPublication=/);

@@ -33,7 +33,7 @@ const SUB=(id,status,plan='pro',rid='lumina')=>({id,status,customer:'cus_test_1'
 const setup=()=>{const stripe=fakeStripe(),store=memoryBillingStore([{id:'lumina'},{id:'marea'}]);
   return {stripe,store,svc:billingService({stripe,store,baseUrl:BASE})}};
 /* simula que el cliente pagó en Checkout: la sesión ya tiene suscripción */
-const complete=(stripe,sessionId,subId,status='trialing')=>{stripe.sessions.get(sessionId).subscription=subId;stripe.subs.set(subId,SUB(subId,status))};
+const complete=(stripe,sessionId,subId,status='trialing')=>{Object.assign(stripe.sessions.get(sessionId),{subscription:subId,status:'complete'});stripe.subs.set(subId,SUB(subId,status))};
 
 await ok('Checkout: plan válido → 303 a la página alojada con prueba de 14 días, IVA automático y referencia propia',async()=>{
   const {stripe,store,svc}=setup();
@@ -115,6 +115,20 @@ await ok('desajustes: suscripción de otro restaurante o con otro producto no se
   assert.equal((await svc.handleEvent({id:'e3',type:'charge.refunded',data:{object:{}}})).ignored,true);
 });
 
+await ok('vuelta de Checkout: el servidor confirma el alta leyendo Stripe, sin esperar al webhook',async()=>{
+  const {stripe,store,svc}=setup();
+  assert.equal((await svc.syncCheckout({restaurantId:'lumina'})).error,'no-checkout');
+  const r=await svc.startCheckout({restaurantId:'lumina',plan:'pro',requestKey:'clic-sync-0001'});
+  const sid=[...stripe.sessions.keys()][0];
+  assert.equal((await svc.syncCheckout({restaurantId:'lumina'})).pending,true);          /* aún sin pagar */
+  complete(stripe,sid,'sub_sync');
+  const ok1=await svc.syncCheckout({restaurantId:'lumina'});
+  assert.equal(ok1.status,200);assert.equal(ok1.access,'enabled');
+  assert.equal((await store.getRestaurant('lumina')).billing.status,'trialing');
+  assert.equal((await svc.syncCheckout({restaurantId:'marea'})).error,'no-checkout'); /* otro restaurante no ve ese alta */
+  assert.equal(r.status,303);
+});
+
 await ok('cambio de plan en el portal: el plan sale del producto actual, no de los metadatos de alta',async()=>{
   const {stripe,store,svc}=setup();
   const s=SUB('sub_up','active','pro');s.items.data[0].price={id:'price_premium',product:PLANS.premium};stripe.subs.set('sub_up',s);
@@ -142,6 +156,9 @@ await ok('firma del webhook: válida, alterada, caducada y sin cabecera',()=>{
   assert.throws(()=>verifyWebhook(body,h,secret,{now:()=>t+301}),/caducada/);
   assert.throws(()=>verifyWebhook(body,'',secret),/ausente/);
   assert.throws(()=>verifyWebhook(body,h,'whsec_otra',{now:()=>t}),/no válida/);
+  assert.equal(verifyWebhook(body,h,' '+secret+'\n',{now:()=>t}).id,'evt_s');                 /* espacios pegados sin querer */
+  assert.throws(()=>verifyWebhook(body,h,'sk_test_no',{now:()=>t}),e=>e.code==='secret-format');
+  assert.throws(()=>verifyWebhook('',h,secret,{now:()=>t}),e=>e.code==='body-empty');
 });
 
 const RID='11111111-2222-4333-8444-555555555555',OWNER='aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';

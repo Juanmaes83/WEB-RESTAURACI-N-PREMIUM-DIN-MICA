@@ -5,6 +5,7 @@
 
    getRestaurant(id)            → {id, billing?} | null
    getOp(key) / putOp(op)       → operación con sus parámetros y su resultado
+   latestCheckoutOp(id)         → último Checkout con resultado de ese restaurante
    isProcessed(eventId)         → boolean
    applyBilling(id,snap,eventId) → guarda el estado y marca el evento en la MISMA transacción */
 export function memoryBillingStore(seed=[]){
@@ -12,7 +13,8 @@ export function memoryBillingStore(seed=[]){
   return {
     async getRestaurant(id){const r=restaurants.get(id);return r?structuredClone(r):null},
     async getOp(key){const o=ops.get(key);return o?structuredClone(o):null},
-    async putOp(op){ops.set(op.key,structuredClone(op))},
+    async putOp(op){ops.set(op.key,structuredClone({...op,at:ops.get(op.key)?.at??ops.size}))},
+    async latestCheckoutOp(id){const l=[...ops.values()].filter(o=>o.restaurantId===id&&o.key.startsWith('checkout:')&&o.result).sort((a,b)=>b.at-a.at)[0];return l?structuredClone(l):null},
     async isProcessed(id){return events.has(id)},
     async applyBilling(id,snap,eventId){
       const r=restaurants.get(id);if(!r)throw new Error('restaurant');
