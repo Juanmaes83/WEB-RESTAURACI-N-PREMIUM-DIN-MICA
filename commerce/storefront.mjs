@@ -313,7 +313,9 @@ async function start(){
   };
   let pending=0;
   const onDetailClose=()=>{if(watch)restore()};
-  const onConfig=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{favs=favRead();render()})};
+  /* FS09: localizador de sedes (solo si hay `modules.storefront.locations`; se reintenta al cambiar la configuración) */
+  const startLocator=()=>{if(!W.RestaurantLocator&&Array.isArray(get('modules.storefront.locations')))import('./locator.mjs').then(m=>m.start()).catch(err=>console.error('[storefront] localizador',err))};
+  const onConfig=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{favs=favRead();render();startLocator()})};
   /* FS06: flechas entre categorías; en RTL la flecha izquierda avanza */
   const onChipKey=e=>{
     const keys=['ArrowLeft','ArrowRight','Home','End'];if(!keys.includes(e.key))return;
@@ -333,6 +335,7 @@ async function start(){
   const bar=startBar();
   /* FS07: recogida/entrega, código promocional, desglose y sugerencias en el cajón */
   startBag();
+  startLocator();
   input.addEventListener('input',onInput);
   clear.addEventListener('click',onClear);
   chips.addEventListener('click',onChips);
@@ -362,7 +365,7 @@ async function start(){
     catalog:()=>cat?.ok?JSON.parse(JSON.stringify(cat.items)):[],
     preview(admin){previewAdmin=admin&&typeof admin==='object'?admin:null;previewNote.hidden=!previewAdmin;render()},
     unmount(){
-      clearInterval(watch);cancelAnimationFrame(pending);bar?.stop();mq?.removeEventListener?.('change',onConfig);
+      W.RestaurantLocator?.stop?.();clearInterval(watch);cancelAnimationFrame(pending);bar?.stop();mq?.removeEventListener?.('change',onConfig);
       D.removeEventListener('restaurant:config-applied',onConfig);D.removeEventListener('click',onStudio,true);langObs.disconnect();W.removeEventListener('restaurant:motion-change',onConfig);W.removeEventListener('restaurant:dish-detail-close',onDetailClose);
       root.remove();delete D.documentElement.dataset.storefront;delete W.RestaurantStorefront;
     }
