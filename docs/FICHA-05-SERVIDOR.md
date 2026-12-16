@@ -23,7 +23,8 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | FS13 · Seguimiento | enlace de invitado firmado, vista sin datos personales, `seguimiento.html` | **En `main` (#227) y aplicada en el sandbox** (16/12) | 7/7 memoria · 6/6 Postgres · 4/4 Chrome |
 | FS09 · Franjas reales | ocupación desde `quote_slot_bookings` para el localizador (sin código postal) | **En `main` (#228)** (sin migración nueva) | 5/5 Postgres · e2e 14/14 |
 | FS16 · Resumen del dueño | `owner_day` + libro del TPV, `action:'summary'` en `/api/pos`, «Resumen del día» en Studio | **En `main` (#230) y aplicada en el sandbox** (16/12) | 6/6 modelo · 5/5 Postgres · Chrome |
-| FS14–FS15 · Perfil y recompensas | — | Pendiente | — |
+| FS14 · Perfil del cliente | `customers`, consentimientos, «Mi cuenta», Studio → Clientes | **PR en curso** | 7/7 memoria · 8/8 Postgres · Chrome |
+| FS15 · Recompensas | — | Siguiente | — |
 | Ficha 56 · TPV | avisos firmados (`pos_events`), enlace por restaurante (`pos_connections`), conciliación del cierre Z | **En `main` (#226) y aplicada en el sandbox** (16/12); TPV real pendiente de proveedor | 9/9 Postgres · Chrome |
 | FS17 · Formulario de contacto | buzón del restaurante (`contact_messages`), límite por remitente, «Mensajes» en Studio | **En `main` (#228) y aplicada en el sandbox** (16/12) | 5/5 modelo · 6/6 Postgres · Chrome |
 
@@ -127,3 +128,5 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - Avisos: listo, en reparto, recogido, entregado, cancelado (al cambiar en la bandeja de cocina).
 - Variables del propietario (solo Preview): `VAPID_PUBLIC_KEY` y `VAPID_PRIVATE_KEY` (entregadas en un archivo; no se escriben en el chat).
 - Pruebas: `tests/webpush-pg.mjs` 4/4 y `tests/order-tracking-ui.mjs` 5/5.
+
+- Nota 17/12: `humo` (modo recursos locales) falló una vez en CI en la PR #239 con «13 pestañas» del Studio; en local pasa 5/5 con 38 pestañas dos veces seguidas. Se considera inestable por tiempo de carga; vigilar.

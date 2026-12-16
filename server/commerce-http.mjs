@@ -63,6 +63,24 @@ const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLI
    Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
 export async function orders(req,res){
   const p=await prepare(req,res);if(!p)return;
+  /* FS14: cuenta del cliente (sesión de Supabase con enlace por correo) y búsqueda de clientes en Studio */
+  if(String(p.body.action||'').startsWith('me')||p.body.action==='customers'){
+    try{
+      const user=await userResolver(req.headers.authorization);
+      const c=customersService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
+      if(b.action==='me-enter')return send(res,await c.enter(user));
+      if(b.action==='me-update')return send(res,await c.update(user,b.patch||{}));
+      if(b.action==='me-export')return send(res,await c.exportMine(user));
+      if(b.action==='me-erase')return send(res,await c.erase(user,{confirm:b.confirm}));
+      if(b.action==='customers'){
+        if(!user)return send(res,{status:401,ok:false,reason:'session'});
+        const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
+        const actor={kind:'staff',userId:user.id,orgId:b.restaurantId,roles,mfaAt:user.aal==='aal2'?Date.now():null};
+        return send(res,await c.staffSearch(actor,b.q,{full:b.full===true}));
+      }
+      return send(res,await c.me(user));
+    }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }
   /* FS13: {restaurantId, action:'track', ref, token} — seguimiento del cliente; no necesita Stripe */
   if(p.body.action==='track'){
     const secret=env('TRACKING_SECRET');if(!secret)return send(res,{status:503,ok:false,reason:'seguimiento no configurado'});
@@ -82,6 +100,8 @@ export async function orders(req,res){
     const {quoteId,lines,contact}=p.body;
     const r=await s.create({quoteId},{idempotencyKey:req.headers['idempotency-key'],body:{lines,contact}});
     if(!r.ok||r.order?.payment!=='pending')return send(res,r);
+    /* comprador con sesión (FS14): el pedido queda en su cuenta si el correo coincide con el verificado */
+    if(req.headers.authorization){try{const u=await userResolver(req.headers.authorization);if(u?.emailVerified)await customersService({rpc:p.rpc,restaurantId:p.body.restaurantId}).enter(u)}catch{}}
     const tsecret=env('TRACKING_SECRET');
     const trackingToken=tsecret?await trackingService({rpc:p.rpc,secret:tsecret}).token(r.order.ref):null;
     const back=env('PUBLIC_BASE_URL')+'/seguimiento.html?r='+encodeURIComponent(p.body.restaurantId)+'&pedido='+encodeURIComponent(r.order.ref);
@@ -162,6 +182,7 @@ export async function kitchen(req,res){
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
 import {posService} from './pos.mjs';
+import {customersService} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
 import {notifier,resendClient,pushStatus,pushClient} from './notify.mjs';
