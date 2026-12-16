@@ -35,7 +35,7 @@ Todo lo visible va tras `?tienda=ensayo` y su propia configuración. Fuera de es
 
 Todo lo que queda depende de servidor, pagos, clientes, canales o decisiones del local:
 
-1. **Ficha 05 (servidor, Codex).** Desbloquea las pantallas y persistencias de FS08 y FS10–FS16, la ocupación real de franjas de FS09 y el envío de FS17. Cada contrato fija ya qué debe cumplir la API: probar el servidor contra los mismos tests.
+1. **Ficha 05 (servidor) — en curso con Claude, seguimiento en `docs/FICHA-05-SERVIDOR.md`.** FS11 en `main` y aplicada en el sandbox; FS10 en PR. Desbloquea las pantallas y persistencias de FS08 y FS10–FS16, la ocupación real de franjas de FS09 y el envío de FS17. Cada contrato fija ya qué debe cumplir la API: probar el servidor contra los mismos tests.
 2. **Fichas 21 y 22, 39, 41 y 45, 46, 47, 48 y 50, 52, 56.** Reservas y franjas, ritmo de cocina, pagos y recogida, canales, clientes, club y TPV, según la tabla del relevo.
 3. **FS09:** conservar las líneas válidas al cambiar de sede necesita la bolsa por sede en el motor del pedido (`scopeKey`). Hoy, al confirmar el cambio, el pedido se vacía.
 4. **FS18:** montar el comparador en Studio sobre el editor de la ficha 33.

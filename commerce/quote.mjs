@@ -40,12 +40,19 @@ const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h
 
 /* catalogs: Map locationId → {revision, currency, items: Map id→{priceMinor, orderable, name}, offers?: Map id→{priceMinor, orderable, name}}
    sites: sedes normalizadas (locations.mjs) · promos: normalizadas (promotions.mjs) · redemptions: memoryRedemptions() */
-export function memoryQuotes({catalogs,sites,promos=[],taxPercent=0,redemptions,booked=new Map(),now=()=>Date.now(),ttlMs=10*60000,ids=null}){
-  const quotes=new Map(),confirmed=new Map();
-  let seq=0;const newId=ids||(()=>'q_'+hash(String(now())+':'+(++seq)+':'+Math.random()));
-  const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
+const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
+export const quoteDigest=q=>hash(digestOf(q));
+/* diferencias que ve el cliente cuando el presupuesto cambió al confirmar */
+export function quoteDiff(before,after){
+  const prev=new Map(before.lines.map(l=>[l.kind+':'+l.id,l.unitMinor]));
+  return {lines:after.lines.filter(l=>prev.get(l.kind+':'+l.id)!==l.unitMinor).map(l=>({id:l.id,fromMinor:prev.get(l.kind+':'+l.id),toMinor:l.unitMinor})),
+    slot:after.slot!==before.slot?{from:before.slot,to:after.slot}:null,revision:after.revision!==before.revision?{from:before.revision,to:after.revision}:null,
+    totalMinor:{from:before.breakdown.totalMinor,to:after.breakdown.totalMinor}};
+}
 
-  function price(body){
+/* Cálculo puro de un presupuesto: lo usan el adaptador en memoria y el servidor (server/quotes.mjs).
+   usedCount(code): canjes ya hechos del cupón (para los cupones de usos limitados). */
+export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=new Map(),now=()=>Date.now(),usedCount=()=>0}){
     const site=sites.find(s=>s.id===body.locationId);
     const cat=catalogs.get(body.locationId);
     if(!site||!cat)return fail(422,'location');
@@ -72,11 +79,16 @@ export function memoryQuotes({catalogs,sites,promos=[],taxPercent=0,redemptions,
     if(!slot)return fail(409,'no-slot',{reason2:ev.reason});
     const d=breakdown({lines:lines.map(l=>({...l,dishId:l.id})),promos,codes:body.coupon?[body.coupon]:[],fulfilment:body.mode,
       deliveryFeeMinor:site.delivery.feeMinor??0,taxPercent,
-      context:{today:localParts(now(),site.timezone).date,locationId:site.id,usedCount:c=>redemptions.count(c)}});
+      context:{today:localParts(now(),site.timezone).date,locationId:site.id,usedCount}});
     if(body.coupon&&!d.applied.length)return fail(422,'coupon',{detail:d.rejected[0]});
     return {ok:true,site,cat,q:{locationId:site.id,revision:cat.revision,currency:site.currency,mode:body.mode,slot,lines,breakdown:d,
       contact:body.contact,...(body.mode==='delivery'?{address:body.address}:{}),coupon:body.coupon}};
-  }
+}
+
+export function memoryQuotes({catalogs,sites,promos=[],taxPercent=0,redemptions,booked=new Map(),now=()=>Date.now(),ttlMs=10*60000,ids=null}){
+  const quotes=new Map(),confirmed=new Map();
+  let seq=0;const newId=ids||(()=>'q_'+hash(String(now())+':'+(++seq)+':'+Math.random()));
+  const price=body=>priceQuote(body,{catalogs,sites,promos,taxPercent,booked,now,usedCount:c=>redemptions.count(c)});
 
   return {
     /* POST /api/quotes */
@@ -98,10 +110,7 @@ export function memoryQuotes({catalogs,sites,promos=[],taxPercent=0,redemptions,
       if(!fresh.ok)return fresh;
       const nq={...e.q,...fresh.q,id,expiresAt:e.q.expiresAt};nq.digest=hash(digestOf(nq));
       if(nq.digest!==accept){
-        const before=new Map(e.q.lines.map(l=>[l.kind+':'+l.id,l.unitMinor]));
-        const diff={lines:nq.lines.filter(l=>before.get(l.kind+':'+l.id)!==l.unitMinor).map(l=>({id:l.id,fromMinor:before.get(l.kind+':'+l.id),toMinor:l.unitMinor})),
-          slot:nq.slot!==e.q.slot?{from:e.q.slot,to:nq.slot}:null,revision:nq.revision!==e.q.revision?{from:e.q.revision,to:nq.revision}:null,
-          totalMinor:{from:e.q.breakdown.totalMinor,to:nq.breakdown.totalMinor}};
+        const diff=quoteDiff(e.q,nq);
         quotes.set(id,{body:e.body,q:nq});
         return fail(409,'changed',{diff,quote:structuredClone(nq)});
       }
