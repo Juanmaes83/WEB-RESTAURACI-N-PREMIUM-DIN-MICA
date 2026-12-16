@@ -44,6 +44,28 @@ try{
    order.add(dish.id,{qty:1});
    order.open();
  });
+ // El botón puede estar listo antes de que Chromium decodifique la foto.
+ // Cada cambio de configuración puede sustituir la fila y su imagen.
+ async function checkThumbnail(stage,expectedPath){
+   const thumb=page.locator('[data-order-lines] img.ord-thumb').first();
+   await thumb.waitFor({state:'visible'});
+   const started=Date.now();
+   const readyAtStart=await thumb.evaluate(img=>img.complete && img.naturalWidth>0);
+   await page.waitForFunction(path=>{
+     const img=document.querySelector('[data-order-lines] img.ord-thumb');
+     return img?.complete && img.naturalWidth>0 && img.naturalHeight>0 &&
+       (!path || new URL(img.currentSrc).pathname===path);
+   },expectedPath||null);
+   const image=await thumb.evaluate(async img=>{
+     await img.decode();
+     const rect=img.getBoundingClientRect();
+     return {connected:img.isConnected,width:img.naturalWidth,height:img.naturalHeight,
+       visible:rect.width>0 && rect.height>0,local:new URL(img.currentSrc).origin===location.origin};
+   });
+   assert.ok(image.connected && image.visible && image.width>0 && image.height>0);
+   if(expectedPath)assert.ok(image.local);
+   console.log('Miniatura',stage,JSON.stringify({readyAtStart,elapsedMs:Date.now()-started,...image}));
+ }
  const disabled=page.locator('button[data-order-checkout="whatsapp"]:disabled');
  await disabled.waitFor();
  const launch=page.locator('#reading-open');
@@ -52,6 +74,7 @@ try{
  const snapshot=()=>page.evaluate(()=>window.restaurantJourneyReport());
  assert.deepEqual(await snapshot(),{carta:1,plato:1,reserva:0,salidaPedido:0,salidaWhatsApp:0,ventas:null,reservasConfirmadas:null});
  assert.equal(exits.length,0);
+ await checkThumbnail('sin-telefono');
  if(out)await page.screenshot({path:out+'/13-sin-telefono.png'});
  await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.order.output.whatsapp.phone','+1 202 555 0142'));
  const checkout=page.locator('a[data-order-checkout="whatsapp"]');
@@ -60,6 +83,7 @@ try{
    if(i)await page.evaluate(()=>window.RestaurantOrder.open());
    await checkout.waitFor();
    assert.equal(await launch.isVisible(),false);
+   await checkThumbnail('whatsapp-'+i);
    if(!i && out)await page.screenshot({path:out+'/13-salida.png'});
    const popup=ctx.waitForEvent('page',{timeout:8000});
    const [tab]=await Promise.all([popup,checkout.click()]);
@@ -112,6 +136,7 @@ try{
  await link.focus();
  assert.equal(await launch.isVisible(),false);
  assert.deepEqual(destinations,[]);
+ await checkThumbnail('enlace-movil');
  if(out)await page.screenshot({path:out+'/13-enlace-movil.png'});
  const opened=ctx.waitForEvent('page',{timeout:8000});
  const [orders]=await Promise.all([opened,link.press('Enter')]);
@@ -126,6 +151,25 @@ try{
  if(out)await page.screenshot({path:out+'/13-enlace-regreso.png'});
  await back.click();
  await launch.waitFor({state:'visible'});
+ // Cambiar la fotografía en el borrador local sin alterar el pedido.
+ const asset='assets/depth-carousel/dish-01-food.webp';
+ const original=await page.evaluate(()=>{
+   const order=window.RestaurantOrder;
+   return {id:order.state().lines[0].dishId,subtotal:order.state().subtotal,qty:order.state().count};
+ });
+ assert.ok(original.subtotal>0 && original.qty===1);
+ await page.evaluate(({asset,id})=>{
+   const c=window.RestaurantStudioConfig;
+   c.set('dishes',c.get('dishes').map(d=>d?.id===id?{...d,image:{src:asset}}:d));
+   window.RestaurantOrder.open();
+ },{asset,id:original.id});
+ await checkThumbnail('foto-local','/'+asset);
+ assert.deepEqual(await page.evaluate(()=>{
+   const order=window.RestaurantOrder;
+   return {id:order.state().lines[0].dishId,subtotal:order.state().subtotal,qty:order.state().count};
+ }),original);
+ assert.equal(destinations.length,1);
+ if(out)await page.screenshot({path:out+'/13-foto-local.png'});
  await page.goto(url);
  assert.equal(await page.evaluate(()=>typeof window.restaurantJourneyReport),'undefined');
  assert.deepEqual(errors,[]);
