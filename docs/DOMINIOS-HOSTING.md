@@ -1,0 +1,54 @@
+# Dominio y hosting en marca blanca
+
+**Estado:** fase 0 hecha en modo de prueba (17/12/2026). Fases 1–5 pendientes. Decisión del dueño: **seguimos en Vercel Pro** (Hobby no permite uso comercial).
+
+**Qué es:** el profesional compra su dominio y el hosting desde Studio, con nuestro margen. La plataforma compra el dominio al registrador (DonDominio, saldo prepago), lo apunta a nuestra infraestructura (un solo proyecto de Vercel para todas las webs) y Vercel emite el SSL. La renovación del dominio va ligada a la suscripción de Stripe.
+
+## Inspección (16/12/2026)
+- **No es Next.js:** es una web estática con `api/*.js` y no había middleware. Las rutas van como `action` en funciones existentes.
+- **La «tabla de webs»** es `restaurant_projects` (borrador) y `restaurant_preview_publications` (publicada).
+- **Bloqueo:** las webs publicadas solo se veían en Preview y con sesión, y en Producción no hay base de datos. Por eso existe la fase 0.
+- **Stripe:** ya tenemos dos webhooks (`api/billing/webhook.js` y `api/payments/events.js`). Los avisos de dominios entrarán por uno de ellos, separados por `metadata.module='domains'`.
+
+## Fases
+| Fase | Contenido | Estado |
+|---|---|---|
+| 0 | Web publicada visible en público (solo la versión publicada) y enrutado por dominio, en modo de prueba | ✅ 17/12/2026 |
+| 1 | Tablas aditivas `domain_contacts`, `domains`, `provisioning_logs` (RLS; enlace a `restaurant_projects`) | pendiente |
+| 2 | Servicios `server/domains/`: proveedor simulado por defecto, DonDominio y la API de dominios de Vercel; margen solo en el servidor; sin premium; reintentos por pasos | pendiente |
+| 3 | Buscar, pagar y aprovisionar: acciones en funciones existentes y aviso de Stripe sin duplicados; `ENABLE_DOMAIN_PROVISIONING=false` por defecto | pendiente |
+| 4 | Renovación y baja ligadas a la suscripción; alerta de saldo; comprobación de SSL | pendiente |
+| 5 | Pruebas en modo simulado y apagado en 10 segundos | pendiente |
+
+## Lo que pone el dueño (más adelante)
+- Cuenta de revendedor en DonDominio con saldo y alerta de saldo mínimo.
+- Precios y márgenes por extensión.
+- Condiciones de contratación: el titular es el profesional, con su NIF (obligatorio en `.es`).
+- Correo corporativo como extra (DonDominio, Google Workspace o Zoho).
+
+## Fase 0 · hecha (modo de prueba)
+**Web pública:** `/?restaurantSite=<id del restaurante>`.
+- Carga la **última versión publicada** sin pedir sesión, en solo lectura y sin Studio.
+- Las fotos del bucket privado se sirven con URLs firmadas de 1 hora, y solo las de ese restaurante.
+- Sin publicar: muestra «Esta web todavía no está publicada».
+- Código: `restaurant-cloud-preview.js` (modo `site`) y `server/site.mjs` (`POST /api/quotes {action:'site'}`; no es una función nueva).
+
+**Enrutado por dominio** (`middleware.js` y `server/site-host.mjs`, Routing Middleware de Vercel):
+- Solo actúa en `/` y `/index.html`, y está **apagado salvo `SITE_HOSTS_ENABLED=1`**.
+- `localhost`, `*.vercel.app` y `PLATFORM_HOSTS` (lista separada por comas) pasan siempre sin consultar nada.
+- Otro dominio se busca en `site_for_host` y se reescribe por dentro a `/?restaurantSite=<id>`; el cliente sigue viendo su dominio.
+- Si el dominio es desconocido, la web no está publicada o hay un fallo, pasa sin cambios.
+
+**Base de datos:** migración `20261217130000_site_hosts.sql`, aplicada en el sandbox.
+- `restaurant_site_hosts` guarda el dominio en minúsculas y sin `www`, en modo `test` o `live`.
+- `site_for_host` y `site_publication` solo las puede ejecutar el servidor.
+
+**Pruebas:** `tests/site-public-pg.mjs` (8 comprobaciones, Postgres real) y `tests/site-public-ui.mjs` (Chrome), en el CI «servidor-pedidos».
+
+**Antes de Producción, pendiente:**
+- Base de datos de Producción.
+- `COMMERCE_ALLOW_PRODUCTION` o separar el permiso de «web pública» del de comercio.
+- Poner `PLATFORM_HOSTS` y `SITE_HOSTS_ENABLED=1`.
+- Añadir los dominios al proyecto de Vercel (fase 3).
+
+**Apagado en 10 segundos:** quitar `SITE_HOSTS_ENABLED` en Vercel.
