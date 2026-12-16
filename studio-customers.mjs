@@ -29,4 +29,6 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
   box.append(h('header',{class:'rs-bill__head'},h('h4',{id:'rs-customers-title'},'Clientes')),
     h('p',{class:'rs-bill__lead'},'Clientes que han entrado en «Mi cuenta». Solo para atenderles; las promociones, solo a quien las aceptó.'),f,list,exp,live);
   search();
+  const club=h('p',{class:'rs-bill__note','data-club-local':''});box.insertBefore(club,live);
+  call({club:true}).then(d=>{if(d.ok)club.textContent=`Club de puntos: ${d.club.customers} clientes con saldo · ${d.club.points} puntos vivos · ${d.club.earned} ganados · ${d.club.redeemed} canjeados.`}).catch(()=>0);
 }

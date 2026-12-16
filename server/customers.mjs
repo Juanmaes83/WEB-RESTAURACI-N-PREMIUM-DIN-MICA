@@ -3,23 +3,26 @@
    Studio: buscar exige customers.read; exportar exige customers.export (dueño, con segundo factor reciente). */
 import {authorize} from '../commerce/access.mjs';
 import {repeatOrder,PURPOSES} from '../commerce/profile.mjs';
+import {rewardsService} from './rewards.mjs';
 
 const UUID=/^[0-9a-f-]{36}$/i;
 export function customersService({rpc,restaurantId,now=()=>Date.now()}){
   if(!UUID.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const who=user=>user?.id?user:null;
+  /* FS15: el saldo del club acompaña al perfil (se sincroniza con los pedidos terminados al mirarlo) */
+  const withClub=async(user,me)=>me?{...me,club:await rewardsService({rpc,restaurantId,now}).sync(user.id).catch(()=>null)}:me;
   return {
     async enter(user){
       if(!who(user))return {status:401,ok:false,reason:'session'};
       if(!user.emailVerified||!user.email)return {status:403,ok:false,reason:'email-unverified'};
       await rpc('customers_purge_inactive',{}).catch(()=>0);   /* 24 meses sin pedidos: se anonimiza (sin tareas programadas) */
       const e=await rpc('customer_enter',{p_restaurant:restaurantId,p_user:user.id,p_email:user.email});
-      return {status:200,ok:true,linked:e.linked,me:await rpc('customer_view',{p_restaurant:restaurantId,p_user:user.id})};
+      return {status:200,ok:true,linked:e.linked,me:await withClub(user,await rpc('customer_view',{p_restaurant:restaurantId,p_user:user.id}))};
     },
     async me(user){
       if(!who(user))return {status:401,ok:false,reason:'session'};
       const v=await rpc('customer_view',{p_restaurant:restaurantId,p_user:user.id});
-      return v?{status:200,ok:true,me:v}:{status:404,ok:false,reason:'no-profile'};
+      return v?{status:200,ok:true,me:await withClub(user,v)}:{status:404,ok:false,reason:'no-profile'};
     },
     /* rectificar y consentimientos; los favoritos solo se guardan con «sync-saved» */
     async update(user,patch={}){
@@ -43,6 +46,11 @@ export function customersService({rpc,restaurantId,now=()=>Date.now()}){
       const r=await this.me(user);if(!r.ok)return r;
       const past=r.me.orders.find(o=>o.ref===ref);if(!past)return {status:404,ok:false};
       return {status:200,ok:true,...repeatOrder(past,catalog)};
+    },
+    async club(actor){
+      const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
+      if(!tries.some(t=>t.ok))return {status:403,ok:false,reason:'role'};
+      return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local()};
     },
     async staffSearch(actor,q,{full=false}={}){
       /* los clientes son del restaurante entero: vale el permiso en cualquiera de sus sedes */
