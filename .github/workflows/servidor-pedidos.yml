@@ -1,10 +1,17 @@
-name: Servidor · pedidos FS11 (Postgres real en memoria)
+name: Servidor · presupuesto y pedidos FS10–FS11 (Postgres real en memoria)
 on:
   pull_request:
     paths:
       - 'server/orders.mjs'
-      - 'commerce/orders.mjs'
+      - 'server/quotes.mjs'
+      - 'server/commerce-http.mjs'
+      - 'api/quotes.js'
+      - 'api/orders.js'
+      - 'commerce/**'
+      - 'project-model.js'
+      - 'class32-order-model.js'
       - 'supabase/migrations/**'
+      - 'tests/fs10-*.mjs'
       - 'tests/fs11-*.mjs'
       - 'tests/support/pg-sandbox.mjs'
       - '.github/workflows/servidor-pedidos.yml'
@@ -29,8 +36,10 @@ jobs:
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save @electric-sql/pglite@0.6.3
-      - run: node --check server/orders.mjs
-      - name: Contrato en memoria (sin cambios)
-        run: node tests/fs11-orders.mjs
-      - name: Mismo contrato contra Postgres con todas las migraciones
+      - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js; do node --check "$f"; done
+      - name: Contratos en memoria (sin cambios)
+        run: node tests/fs10-quote.mjs && node tests/fs11-orders.mjs
+      - name: FS10 contra Postgres con la carta publicada, rutas HTTP incluidas
+        run: node tests/fs10-quote-pg.mjs
+      - name: FS11 contra Postgres con todas las migraciones
         run: node tests/fs11-orders-pg.mjs

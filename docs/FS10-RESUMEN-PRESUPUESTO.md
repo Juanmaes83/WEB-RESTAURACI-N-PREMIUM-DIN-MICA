@@ -1,6 +1,6 @@
 # FS10 · Resumen y presupuesto (contrato)
 
-**Estado: contrato y adaptador en memoria.** El presupuesto real lo crea el servidor (`POST /api/quotes`, guía §9). Depende de la ficha 05 (servidor, Codex), de 21/22 (franjas reales) y, para cobrar, de 41. Hasta entonces la web no carga este módulo: no hay pantalla de pasos, y la tienda de ensayo sigue usando el simulador, el enlace y WhatsApp de Class 32.
+**Estado: contrato, adaptador en memoria y servidor en Postgres (ficha 05).** El presupuesto real lo crea el servidor (`POST /api/quotes`, guía §9). Depende de la ficha 05 (servidor, Codex), de 21/22 (franjas reales) y, para cobrar, de 41. Hasta entonces la web no carga este módulo: no hay pantalla de pasos, y la tienda de ensayo sigue usando el simulador, el enlace y WhatsApp de Class 32.
 
 ## Qué fija (`commerce/quote.mjs`)
 
@@ -33,3 +33,12 @@
 ## Reversión
 
 Módulo puro que la web no importa. Basta con revertir el commit.
+
+## Servidor (ficha 05, 16/12)
+
+- **Precio con la carta publicada.** `server/quotes.mjs` lee la última versión publicada del restaurante (`restaurant_preview_publications`), la convierte con `project-model.js` y calcula con los mismos módulos que pintan la carta: `class32-order-model.js` y `commerce/catalog.mjs` (artículos, agotados), `commerce/combo.mjs` (menús), `commerce/locations.mjs` (sedes y franjas) y `commerce/promotions.mjs` (cupones e impuestos). Sin versión publicada, 422 `not-published`.
+- `commerce/quote.mjs` exporta ahora `priceQuote`, `quoteDigest` y `quoteDiff`; el adaptador en memoria los usa igual (10/10 sin cambios).
+- `supabase/migrations/20261216170000_quotes_fs10.sql`: `quotes`, `quote_slot_bookings` y `coupon_redemptions`. `quotes_confirm` es **una sola operación**: aforo de la franja con bloqueo de fila, cupón de usos limitados con bloqueo por código, alta en `order_quotes` (el total que cobra FS11) y resultado guardado para que repetir devuelva lo mismo.
+- Ruta `POST /api/quotes` (apagada por defecto, ver `docs/FICHA-05-SERVIDOR.md`).
+- `node tests/fs10-quote-pg.mjs` → 15/15: los casos del contrato contra Postgres real con la carta publicada (publicar otra carta antes de confirmar da 409 con diferencias), aislamiento entre restaurantes, FS10 → FS11 (el total confirmado es el que se cobra) y las rutas HTTP.
+- Límites: todas las sedes venden la misma carta publicada; las pizzas de la órbita no entran todavía.
