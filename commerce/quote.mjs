@@ -28,6 +28,7 @@ const ADDRESS=['street','postcode','floor','notes'];
 export function requestBody(raw={}){
   const mode=raw.mode==='delivery'?'delivery':'pickup';
   const contact={};for(const k of CONTACT){const v=text(raw.contact?.[k]);if(v)contact[k]=v.slice(0,120)}
+  if(raw.contact?.reviewConsent===true)contact.reviewConsent=true;   /* casilla aparte: acepta que le pidamos opinión tras el pedido */
   const body={locationId:text(raw.locationId),revision:Number.isInteger(raw.revision)?raw.revision:null,mode,slot:text(raw.slot)||null,
     lines:(Array.isArray(raw.lines)?raw.lines:[]).map(l=>({kind:l?.kind==='combo'?'combo':'item',id:text(l?.id),qty:l?.qty})),
     coupon:codeOf(raw.coupon)||null,contact};

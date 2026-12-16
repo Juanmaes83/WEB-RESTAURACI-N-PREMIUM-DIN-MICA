@@ -90,7 +90,12 @@ export async function paymentEvents(req,res){
   const g=gate()||stripeGate();if(g)return send(res,{status:503,ok:false,reason:g});
   const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
   const raw=await new Promise(ok=>{const c=[];req.on('data',d=>c.push(d));req.on('end',()=>ok(Buffer.concat(c)));req.on('error',()=>ok(Buffer.alloc(0)))});
-  try{return send(res,await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET')))}
+  try{
+    const r=await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET'));
+    /* pedido recién cobrado → correo de confirmación con seguimiento (no bloquea: si falla, se anota) */
+    if(r?.ok&&r.order?.payment==='captured'&&!r.duplicate&&!r.repeat)await notify(rpc).confirmation(r.order.ref).catch(()=>null);
+    return send(res,r);
+  }
   catch{return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
 }
 
@@ -126,7 +131,12 @@ export async function kitchen(req,res){
     const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
     const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
     const b=p.body;
-    if(b.action==='transition')return send(res,await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')}));
+    if(b.action==='transition'){
+      const r=await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
+      /* recogido o entregado → petición de opinión, solo si el cliente la aceptó */
+      if(r.ok&&['picked_up','delivered'].includes(r.order?.status))await notify(p.rpc).review(r.order.ref).catch(()=>null);
+      return send(res,r);
+    }
     if(b.action==='places'){   /* Studio: sugerencias de Google para dar de alta un productor (dueño, encargado o editor) */
       const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
       if(!Object.values(roles).some(r=>['owner','manager','editor'].includes(r)))return send(res,{status:403,ok:false,reason:'role'});
@@ -145,6 +155,9 @@ export async function kitchen(req,res){
 import {posService} from './pos.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
+import {notifier,resendClient} from './notify.mjs';
+export let notify=rpc=>notifier({rpc,send:resendClient({apiKey:env('RESEND_API_KEY'),from:env('RESEND_FROM')}),baseUrl:env('PUBLIC_BASE_URL'),trackingSecret:env('TRACKING_SECRET')});
+export const setNotify=f=>{notify=f};
 export let placesFetch=(...a)=>globalThis.fetch(...a);
 export const setPlacesFetch=f=>{placesFetch=f};
 import {trackingService} from './tracking.mjs';
