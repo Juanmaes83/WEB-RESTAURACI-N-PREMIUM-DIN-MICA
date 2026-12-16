@@ -301,6 +301,9 @@
     const info = panel.querySelector('[role=status]');
     const link = panel.querySelector('a');
     panel.hidden = false;
+    /* Plan del restaurante (Stripe, modo de prueba): módulo aparte, solo en esta vista con sesión */
+    import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
+      .catch(() => { /* sin facturación, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());

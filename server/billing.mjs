@@ -38,10 +38,10 @@ export function billingService({stripe,store,baseUrl,trialDays=14}){
   }
 
   return {
-    /* POST /api/billing/checkout · requestKey: la que manda el navegador para esta pulsación */
+    /* POST /api/billing/checkout · requestKey: la que manda el navegador para esta pulsación (la conserva hasta tener respuesta) */
     async startCheckout({restaurantId,plan,requestKey,email}){
       if(!PLANS[plan])return {status:422,error:'plan'};
-      if(!/^[a-z0-9-]{3,64}$/.test(text(restaurantId)))return {status:422,error:'restaurant'};
+      if(!/^[a-z0-9-]{3,64}$/.test(text(restaurantId)))return {status:422,error:'restaurant'};   /* uuid de restaurant_projects */
       if(!/^[A-Za-z0-9_-]{8,80}$/.test(text(requestKey)))return {status:400,error:'request-key'};
       const rec=await store.getRestaurant(restaurantId);
       if(!rec)return {status:404,error:'restaurant'};
@@ -59,8 +59,9 @@ export function billingService({stripe,store,baseUrl,trialDays=14}){
           metadata:{restaurant_id:restaurantId,plan,op:key},
           automatic_tax:{enabled:true},tax_id_collection:{enabled:true},billing_address_collection:'required',
           ...(rec.billing?.customerId?{customer:rec.billing.customerId,customer_update:{address:'auto',name:'auto'}}:(email?{customer_email:email}:{})),
-          success_url:`${baseUrl}/?studio=facturacion&estado=vuelta&s={CHECKOUT_SESSION_ID}`,
-          cancel_url:`${baseUrl}/?studio=facturacion&estado=cancelado`}};
+          /* vuelta al Studio del restaurante; la página NO da el pago por hecho: espera al webhook */
+          success_url:`${baseUrl}/?cloud=1&restaurant=${encodeURIComponent(restaurantId)}&facturacion=vuelta`,
+          cancel_url:`${baseUrl}/?cloud=1&restaurant=${encodeURIComponent(restaurantId)}&facturacion=cancelada`}};
         await store.putOp(op);                                             /* antes de llamar a Stripe */
       }
       const session=await stripe.checkout.sessions.create(op.params,{idempotencyKey:key});   /* mismos parámetros en cada reintento */
@@ -72,7 +73,7 @@ export function billingService({stripe,store,baseUrl,trialDays=14}){
     async openPortal({restaurantId}){
       const rec=await store.getRestaurant(restaurantId);
       if(!rec?.billing?.customerId)return {status:409,error:'no-customer'};
-      const s=await stripe.billingPortal.sessions.create({customer:rec.billing.customerId,return_url:`${baseUrl}/?studio=facturacion`});
+      const s=await stripe.billingPortal.sessions.create({customer:rec.billing.customerId,return_url:`${baseUrl}/?cloud=1&restaurant=${encodeURIComponent(restaurantId)}`});
       return {status:303,location:s.url};
     },
 

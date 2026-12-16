@@ -67,6 +67,10 @@ async function session() {
       return ok(id ? [publications.get(id)].filter(Boolean) :
         [...publications.values()].filter(row => row.project_id === searchParams.get('project_id')?.slice(3)));
     }
+    if (pathname === '/rest/v1/billing_restaurants') {          /* plan del restaurante: aún sin contratar */
+      assert.equal(method, 'GET');
+      return ok([]);
+    }
     const key = pathname.split('/restaurant-drafts/')[1];
     if (method === 'POST') {
       objects.set(key, body);
@@ -152,6 +156,8 @@ try {
     await studio(second, 'project');
     const frame = second.frameLocator('#studio-preview-frame');
     await frame.locator('html[data-orbital-motion="' + motion + '"]').waitFor({state:'attached'});
+    await second.locator('[data-billing] .studio-billing-state').filter({hasText:'Sin plan contratado.'}).waitFor();
+    assert.equal(await second.getByRole('button', {name:'Contratar (14 días gratis)'}).isVisible(), true);
     await second.getByRole('button', {name:'Publicar en Preview'}).click();
     await second.getByRole('link', {name:'Abrir versión publicada'}).click();
     await second.waitForURL(/restaurantPublication=/);

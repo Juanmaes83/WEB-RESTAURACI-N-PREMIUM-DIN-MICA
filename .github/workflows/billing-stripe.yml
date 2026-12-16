@@ -5,6 +5,8 @@ on:
       - 'server/**'
       - 'api/billing/**'
       - 'tests/billing-*.mjs'
+      - 'studio-billing.mjs'
+      - 'supabase/migrations/*billing*'
       - '.github/workflows/billing-stripe.yml'
   workflow_dispatch:
 permissions:

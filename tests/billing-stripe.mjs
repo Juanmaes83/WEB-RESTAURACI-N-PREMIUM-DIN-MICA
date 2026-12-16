@@ -1,12 +1,13 @@
 /* Facturación del SaaS con Stripe SIMULADO (sin red ni dinero). node tests/billing-stripe.mjs
    Casos del plan de Stripe: petición reintentada, reintento tras completar, webhook duplicado,
-   webhook antiguo tras uno nuevo, webhook antes de que el guardado termine; más firma, sesión y
-   formulario. Datos ficticios. */
+   webhook antiguo tras uno nuevo, webhook antes de que el guardado termine; más firma, dueño del
+   restaurante (Supabase Auth simulado) y almacenamiento en Supabase simulado. Datos ficticios. */
 import assert from 'node:assert/strict';
 import {billingService,PLANS} from '../server/billing.mjs';
 import {memoryBillingStore} from '../server/billing-store-memory.mjs';
 import {verifyWebhook,signForTest,formEncode,stripeRest} from '../server/stripe-rest.mjs';
-import {signSession,readSession,canManageBilling} from '../server/session.mjs';
+import {supabaseBillingStore,supabaseUser} from '../server/billing-store-supabase.mjs';
+import {Readable} from 'node:stream';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const BASE='https://restaurant.example.invalid';
@@ -42,7 +43,7 @@ await ok('Checkout: plan válido → 303 a la página alojada con prueba de 14 d
   assert.equal(op.params.mode,'subscription');assert.deepEqual(op.params.line_items,[{price:'price_pro',quantity:1}]);
   assert.equal(op.params.subscription_data.trial_period_days,14);assert.deepEqual(op.params.automatic_tax,{enabled:true});
   assert.equal(op.params.client_reference_id,'lumina');assert.equal(op.params.subscription_data.metadata.restaurant_id,'lumina');
-  assert.match(op.params.success_url,/\{CHECKOUT_SESSION_ID\}/);
+  assert.match(op.params.success_url,/^https:\/\/restaurant\.example\.invalid\/\?cloud=1&restaurant=lumina&facturacion=vuelta$/);   /* la vuelta no da el pago por hecho */
   for(const [p,e] of [['oro','plan'],['pro','restaurant']])assert.equal((await svc.startCheckout({restaurantId:e==='plan'?'lumina':'X!',plan:p,requestKey:'clic-0002-abcd'})).error,e);
   assert.equal((await svc.startCheckout({restaurantId:'nadie',plan:'pro',requestKey:'clic-0003-abcd'})).status,404);
 });
@@ -134,14 +135,46 @@ await ok('firma del webhook: válida, alterada, caducada y sin cabecera',()=>{
   assert.throws(()=>verifyWebhook(body,h,'whsec_otra',{now:()=>t}),/no válida/);
 });
 
-await ok('sesión del personal: firmada, caducable; solo propietario o responsable contratan',()=>{
-  const sec='s'.repeat(32),now=()=>1000;
-  const c=`rs_session=${signSession({sub:'u1',restaurantId:'lumina',role:'owner',exp:2000},sec)}`;
-  assert.equal(readSession(c,sec,{now}).restaurantId,'lumina');assert.equal(canManageBilling(readSession(c,sec,{now})),true);
-  assert.equal(readSession(c,sec,{now:()=>3000}),null);assert.equal(readSession(c,'otra'.repeat(8),{now}),null);
-  const [pl,sg]=c.slice(11).split('.');const forged=Buffer.from(JSON.stringify({sub:'u1',restaurantId:'marea',role:'owner',exp:2000})).toString('base64url');
-  assert.equal(readSession(`rs_session=${forged}.${sg}`,sec,{now}),null);assert.ok(pl!==forged);
-  assert.equal(canManageBilling(readSession(`rs_session=${signSession({sub:'u2',restaurantId:'lumina',role:'editor',exp:2000},sec)}`,sec,{now})),false);
+const RID='11111111-2222-4333-8444-555555555555',OWNER='aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
+/* PostgREST simulado: solo lo que usa el adaptador */
+function fakeSupabase(){
+  const db={projects:[{id:RID,owner_id:OWNER}],billing:[],ops:[],events:[]},seen=[];
+  const reply=(status,data)=>({ok:status<400,status,text:async()=>data===undefined?'':JSON.stringify(data),json:async()=>data});
+  const fetchImpl=async(url,o)=>{seen.push({url,o});const u=new URL(url),q=k=>(u.searchParams.get(k)||'').replace(/^eq\./,'');
+    const body=o.body?JSON.parse(o.body):null;
+    if(u.pathname==='/rest/v1/restaurant_projects')return reply(200,db.projects.filter(r=>r.id===q('id')));
+    if(u.pathname==='/rest/v1/billing_restaurants')return reply(200,db.billing.filter(r=>r.restaurant_id===q('restaurant_id')));
+    if(u.pathname==='/rest/v1/billing_operations'&&o.method==='GET')return reply(200,db.ops.filter(r=>r.op_key===q('op_key')));
+    if(u.pathname==='/rest/v1/billing_operations'){db.ops=db.ops.filter(r=>r.op_key!==body.op_key).concat(body);return reply(201)}
+    if(u.pathname==='/rest/v1/billing_stripe_events')return reply(200,db.events.filter(e=>e.event_id===q('event_id')));
+    if(u.pathname==='/rest/v1/rpc/billing_apply'){if(db.events.some(e=>e.event_id===body.p_event))return reply(409,{code:'23505'});
+      db.events.push({event_id:body.p_event});db.billing=[{restaurant_id:body.p_restaurant,customer_id:body.p_snapshot.customerId,status:body.p_snapshot.status,access:body.p_snapshot.access,plan:body.p_snapshot.plan}];return reply(204)}
+    return reply(404,{})};
+  return {db,seen,fetchImpl};
+}
+
+await ok('almacenamiento Supabase: lee dueño y plan, guarda la operación y aplica cada evento una sola vez',async()=>{
+  const f=fakeSupabase();const st=supabaseBillingStore({url:'https://abcdefgh.supabase.co',secretKey:'sb_secret_ficticia',fetchImpl:f.fetchImpl});
+  assert.deepEqual(await st.getRestaurant(RID),{id:RID,ownerId:OWNER});
+  assert.equal(await st.getRestaurant('lumina'),null);                                  /* no uuid: ni consulta */
+  await st.putOp({key:'checkout:x:clic-0001',restaurantId:RID,params:{plan:'pro'}});
+  assert.deepEqual((await st.getOp('checkout:x:clic-0001')).params,{plan:'pro'});
+  await st.applyBilling(RID,{customerId:'cus_1',status:'trialing',access:'enabled',plan:'pro'},'evt_1');
+  await st.applyBilling(RID,{customerId:'cus_1',status:'canceled',access:'disabled',plan:'pro'},'evt_1');   /* repetido: sin efecto */
+  assert.equal((await st.getRestaurant(RID)).billing.access,'enabled');assert.equal(await st.isProcessed('evt_1'),true);
+  assert.equal(f.seen[0].o.headers.apikey,'sb_secret_ficticia');assert.equal('Authorization' in f.seen[0].o.headers,false);
+  assert.equal(f.seen.some(s=>s.url.includes('sb_secret')),false);
+  assert.throws(()=>supabaseBillingStore({url:'http://evil.example',secretKey:'x'}),/no válida/);
+});
+
+await ok('usuario de Supabase: token validado por Supabase; anónimo o inválido no pasa',async()=>{
+  const tok=a=>['h',Buffer.from(JSON.stringify({aal:a})).toString('base64url'),'firma'.repeat(5)].join('.');
+  const fx=user=>async(url,o)=>({ok:!!user,json:async()=>user,_:url+o.headers.Authorization});
+  const o={url:'https://abcdefgh.supabase.co',apikey:'sb_publishable_x'};
+  assert.deepEqual(await supabaseUser('Bearer '+tok('aal2'),{...o,fetchImpl:fx({id:OWNER,email:'dueno@example.invalid'})}),{id:OWNER,email:'dueno@example.invalid',aal:'aal2'});
+  assert.equal(await supabaseUser('Bearer '+tok('aal1'),{...o,fetchImpl:fx(null)}),null);
+  assert.equal(await supabaseUser('Bearer '+tok('aal1'),{...o,fetchImpl:fx({id:'x',is_anonymous:true})}),null);
+  assert.equal(await supabaseUser('Basic abc',{...o,fetchImpl:fx({id:OWNER})}),null);
 });
 
 await ok('cliente REST: formulario anidado, Idempotency-Key, sin versión inventada y la clave nunca en la URL',async()=>{
@@ -154,15 +187,25 @@ await ok('cliente REST: formulario anidado, Idempotency-Key, sin versión invent
   assert.doesNotThrow(()=>stripeRest({secretKey:'rk_test_ficticia'}));
 });
 
-await ok('puerta HTTP: apagada por defecto; en Preview solo claves de prueba',async()=>{
+await ok('puerta HTTP: apagada por defecto; solo pruebas en Preview; solo el dueño contrata',async()=>{
   const H=await import('../server/billing-http.mjs');
   const res=()=>{const r={headers:{},statusCode:0,body:'',setHeader:(k,v)=>{r.headers[k]=v},end:b=>{r.body=b||''}};return r};
-  const call=async(envs)=>{const keep={...process.env};Object.assign(process.env,envs);const r=res();
-    await H.checkout({method:'POST',headers:{}},r);for(const k of Object.keys(envs))if(k in keep)process.env[k]=keep[k];else delete process.env[k];return JSON.parse(r.body)};
+  const req=(body,auth)=>Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:auth?{authorization:auth}:{}});
+  const call=async(envs,body={},auth,fn='checkout')=>{const keep={...process.env};Object.assign(process.env,envs);const r=res();
+    await H[fn](req(body,auth),r);for(const k of Object.keys(envs))if(k in keep)process.env[k]=keep[k];else delete process.env[k];return {status:r.statusCode,...JSON.parse(r.body)}};
+  const ON={BILLING_ENABLED:'1',VERCEL_ENV:'preview',STRIPE_SECRET_KEY:'rk_test_x',PUBLIC_BASE_URL:BASE};
   assert.equal((await call({})).error,'facturación desactivada');
-  assert.equal((await call({BILLING_ENABLED:'1',VERCEL_ENV:'preview',STRIPE_SECRET_KEY:'rk_live_x'})).error,'en Preview solo se admiten claves de prueba');
-  assert.equal((await call({BILLING_ENABLED:'1',VERCEL_ENV:'production',STRIPE_SECRET_KEY:'rk_test_x'})).error,'facturación no autorizada en producción');
-  assert.equal((await call({BILLING_ENABLED:'1',VERCEL_ENV:'preview',STRIPE_SECRET_KEY:'rk_test_x'})).error,'session');
+  assert.equal((await call({...ON,STRIPE_SECRET_KEY:'rk_live_x'})).error,'en Preview solo se admiten claves de prueba');
+  assert.equal((await call({...ON,VERCEL_ENV:'production'})).error,'facturación no autorizada en producción');
+  H.setUserResolver(async h=>h==='Bearer dueno'?{id:OWNER,email:null,aal:'aal1'}:h==='Bearer otro'?{id:'otro',aal:'aal2'}:null);
+  assert.equal((await call(ON,{restaurantId:RID})).error,'session');
+  assert.equal((await call(ON,{restaurantId:RID},'Bearer dueno')).error,'almacenamiento duradero no configurado');
+  const f=fakeSupabase();H.setStoreFactory(()=>supabaseBillingStore({url:'https://abcdefgh.supabase.co',secretKey:'sb_secret_x',fetchImpl:f.fetchImpl}));
+  const other=await call(ON,{restaurantId:RID,plan:'pro',requestKey:'clic-0001-abcd'},'Bearer otro');
+  assert.equal(other.status,404);assert.equal(other.error,'restaurant');                 /* restaurante ajeno = inexistente */
+  assert.equal((await call({...ON,BILLING_REQUIRE_MFA:'1'},{restaurantId:RID},'Bearer dueno')).error,'mfa-required');
+  assert.equal((await call(ON,{restaurantId:RID},'Bearer dueno','portal')).error,'no-customer');
+  assert.equal(f.db.ops.length,0);                                                       /* nada llegó a Stripe */
 });
 
 console.log(`PASS Facturación SaaS con Stripe simulado · ${n}/${n}`);

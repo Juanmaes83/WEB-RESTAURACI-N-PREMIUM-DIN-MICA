@@ -1,59 +1,76 @@
 /* Adaptador HTTP para las funciones de Vercel (api/billing/*.js).
-   Apagado por defecto: sin BILLING_ENABLED=1, sin claves o sin almacenamiento duradero responde
-   503 y no llama a Stripe. En Production además exige BILLING_ALLOW_PRODUCTION=1 (no se activa
-   desde aquí). Los secretos solo se leen de process.env y nunca se devuelven ni se registran. */
+   Apagado por defecto: sin BILLING_ENABLED=1, sin clave de Stripe o sin almacenamiento duradero
+   responde 503 y no llama a Stripe. En Preview solo admite claves de prueba; en Production exige
+   además BILLING_ALLOW_PRODUCTION=1 (no se activa desde aquí).
+
+   Quién puede contratar: un usuario de Supabase Auth (el mismo inicio de sesión del Studio con
+   ?cloud=1) que sea DUEÑO del restaurante (restaurant_projects.owner_id). El navegador manda su
+   token en Authorization; el servidor lo valida con Supabase. Con BILLING_REQUIRE_MFA=1 exige
+   además segundo factor (aal2). Los secretos solo se leen de process.env. */
 import {stripeRest,verifyWebhook} from './stripe-rest.mjs';
 import {billingService} from './billing.mjs';
-import {readSession,canManageBilling} from './session.mjs';
+import {supabaseBillingStore,supabaseUser} from './billing-store-supabase.mjs';
 
 const env=k=>process.env[k];
+const supaUrl=()=>env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');
 function gate(){
   if(env('BILLING_ENABLED')!=='1')return 'facturación desactivada';
   if(env('VERCEL_ENV')==='production'&&env('BILLING_ALLOW_PRODUCTION')!=='1')return 'facturación no autorizada en producción';
   const k=env('STRIPE_SECRET_KEY')||'';
   if(!/^(sk|rk)_(test|live)_/.test(k))return 'clave de Stripe no configurada';
-  /* fuera de Production solo claves de prueba: Preview nunca mueve dinero real */
   if(env('VERCEL_ENV')!=='production'&&!/^(sk|rk)_test_/.test(k))return 'en Preview solo se admiten claves de prueba';
+  if(!/^https:\/\//.test(env('PUBLIC_BASE_URL')||''))return 'PUBLIC_BASE_URL no configurada';
   return null;
 }
-/* almacenamiento duradero: llega con la ficha 05 (Supabase). Hasta entonces, ninguno. */
-export let storeFactory=()=>null;
+/* almacenamiento duradero: Supabase si hay URL y clave secreta; si no, ninguno (503). Sustituible en pruebas. */
+export let storeFactory=()=>{try{return supaUrl()&&env('SUPABASE_SECRET_KEY')?supabaseBillingStore({url:supaUrl(),secretKey:env('SUPABASE_SECRET_KEY')}):null}catch{return null}};
 export const setStoreFactory=f=>{storeFactory=f};
+export let userResolver=h=>supabaseUser(h,{url:supaUrl(),apikey:env('RESTAURANT_SANDBOX_PUBLISHABLE_KEY')||env('SUPABASE_PUBLISHABLE_KEY')});
+export const setUserResolver=f=>{userResolver=f};
 
-const send=(res,r)=>{res.setHeader('Cache-Control','no-store');
-  if(r.status===303&&r.location){res.statusCode=303;res.setHeader('Location',r.location);return res.end()}
-  res.statusCode=r.status||200;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({ok:r.status<400,...(r.error?{error:r.error}:{})}))};
+const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');
+  res.statusCode=r.status===303?200:(r.status||200);
+  res.end(JSON.stringify({ok:r.status<400,...(r.location?{url:r.location}:{}),...(r.error?{error:r.error}:{})}))};
 const readRaw=req=>new Promise((ok,ko)=>{const c=[];req.on('data',d=>c.push(d));req.on('end',()=>ok(Buffer.concat(c)));req.on('error',ko)});
-const form=raw=>Object.fromEntries(new URLSearchParams(raw.toString('utf8')));
+const json=raw=>{try{return JSON.parse(raw.toString('utf8')||'{}')}catch{return {}}};
 
-function service(){
-  const store=storeFactory();if(!store)return {error:'almacenamiento duradero no configurado'};
-  return {svc:billingService({stripe:stripeRest({secretKey:env('STRIPE_SECRET_KEY'),apiVersion:env('STRIPE_API_VERSION')||null}),store,baseUrl:env('PUBLIC_BASE_URL')})};
+function service(store){
+  return billingService({stripe:stripeRest({secretKey:env('STRIPE_SECRET_KEY'),apiVersion:env('STRIPE_API_VERSION')||null}),store,baseUrl:env('PUBLIC_BASE_URL')});
+}
+/* dueño del restaurante, con su token; devuelve {store,user,restaurantId} o una respuesta de error */
+async function owner(req,body){
+  const user=await userResolver(req.headers.authorization);
+  if(!user)return {err:{status:401,error:'session'}};
+  if(env('BILLING_REQUIRE_MFA')==='1'&&user.aal!=='aal2')return {err:{status:403,error:'mfa-required'}};
+  const store=storeFactory();if(!store)return {err:{status:503,error:'almacenamiento duradero no configurado'}};
+  const rec=await store.getRestaurant(String(body.restaurantId||''));
+  if(!rec||rec.ownerId!==user.id)return {err:{status:404,error:'restaurant'}};   /* ajeno o inexistente: misma respuesta */
+  return {store,user,restaurantId:rec.id};
 }
 
 export async function checkout(req,res){
   if(req.method!=='POST')return send(res,{status:405,error:'method'});
   const g=gate();if(g)return send(res,{status:503,error:g});
-  const s=readSession(req.headers.cookie,env('SESSION_SECRET'));
-  if(!canManageBilling(s))return send(res,{status:401,error:'session'});
-  const {svc,error}=service();if(error)return send(res,{status:503,error});
-  const body=form(await readRaw(req));            /* formulario HTML: la respuesta es una redirección 303 a Checkout */
-  try{return send(res,await svc.startCheckout({restaurantId:s.restaurantId,plan:body.plan,requestKey:body.request_key,email:s.email}))}
-  catch(e){return send(res,{status:502,error:'stripe'})}
+  const body=json(await readRaw(req));
+  try{
+    const o=await owner(req,body);if(o.err)return send(res,o.err);
+    return send(res,await service(o.store).startCheckout({restaurantId:o.restaurantId,plan:body.plan,requestKey:body.requestKey,email:o.user.email}));
+  }catch{return send(res,{status:502,error:'stripe'})}
 }
 export async function portal(req,res){
   if(req.method!=='POST')return send(res,{status:405,error:'method'});
   const g=gate();if(g)return send(res,{status:503,error:g});
-  const s=readSession(req.headers.cookie,env('SESSION_SECRET'));
-  if(!canManageBilling(s))return send(res,{status:401,error:'session'});
-  const {svc,error}=service();if(error)return send(res,{status:503,error});
-  try{return send(res,await svc.openPortal({restaurantId:s.restaurantId}))}catch{return send(res,{status:502,error:'stripe'})}
+  const body=json(await readRaw(req));
+  try{
+    const o=await owner(req,body);if(o.err)return send(res,o.err);
+    return send(res,await service(o.store).openPortal({restaurantId:o.restaurantId}));
+  }catch{return send(res,{status:502,error:'stripe'})}
 }
 export async function webhook(req,res){
   if(req.method!=='POST')return send(res,{status:405,error:'method'});
   const g=gate();if(g)return send(res,{status:503,error:g});
-  const {svc,error}=service();if(error)return send(res,{status:503,error});
+  const store=storeFactory();if(!store)return send(res,{status:503,error:'almacenamiento duradero no configurado'});
   const raw=await readRaw(req);
   let event;try{event=verifyWebhook(raw,req.headers['stripe-signature'],env('STRIPE_WEBHOOK_SECRET'))}catch{return send(res,{status:400,error:'signature'})}
-  try{return send(res,await svc.handleEvent(event))}catch{return send(res,{status:500,error:'retry'})}
+  try{return send(res,await service(store).handleEvent(event))}catch{return send(res,{status:500,error:'retry'})}
 }

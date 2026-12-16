@@ -25,13 +25,16 @@ El código busca el precio vigente con el `default_price` del producto: para cam
 
 - `server/stripe-rest.mjs`: cliente REST mínimo **sin dependencias** (el repositorio no tiene `package.json`). Envía Idempotency-Key en cada escritura y no fija una versión de API inventada (usa `STRIPE_API_VERSION` si se configura). Verifica la firma del webhook sobre el cuerpo original, con HMAC, tolerancia de 300 s y comparación en tiempo constante. Se puede sustituir por el SDK oficial sin cambiar `billing.mjs`.
 - `server/billing.mjs`: `startCheckout`, `openPortal` y `handleEvent`. Cada operación se guarda antes de llamar a Stripe y se reenvía con los mismos parámetros. En los webhooks, la suscripción se vuelve a leer de Stripe, se comprueba la referencia propia y el producto, y el evento se marca procesado en la misma operación. Si el registro aún no está listo, responde 500 para que Stripe reintente.
-- `server/session.mjs`: verifica la cookie `rs_session`. La emisión, con inicio de sesión y segundo factor, corresponde a la ficha 05. Solo el propietario o el responsable pueden contratar.
-- `server/billing-http.mjs` y `api/billing/{checkout,portal,webhook}.js`: **apagados por defecto**. Responden 503 sin `BILLING_ENABLED=1`, sin una clave `sk_` o `rk_` (fuera de Production, solo de prueba: `_test_`) o **sin almacenamiento duradero**, que hoy no existe (llega con la ficha 05). En Production exigen además `BILLING_ALLOW_PRODUCTION=1`.
-- `supabase/candidates/billing-saas.sql`: tablas y la función `billing_apply` (evento y estado en una transacción). **Sin aplicar.**
+- `server/billing-store-supabase.mjs`: almacenamiento duradero en Supabase (PostgREST, sin dependencias) con la clave secreta del servidor `SUPABASE_SECRET_KEY`, que nunca va al navegador. Aplicar un evento repetido no tiene efecto (clave única en `billing_stripe_events`).
+- **Quién puede contratar:** el usuario de Supabase Auth con el que se entra al Studio en modo nube (`?cloud=1`), y solo si es el **dueño** del restaurante (`restaurant_projects.owner_id`). El navegador envía su token; el servidor lo valida con Supabase. Un restaurante ajeno responde igual que uno inexistente (404). Con `BILLING_REQUIRE_MFA=1` exige además segundo factor (`aal2`).
+- `server/billing-http.mjs` y `api/billing/{checkout,portal,webhook}.js`: **apagados por defecto**. Responden 503 sin `BILLING_ENABLED=1`, sin una clave `sk_` o `rk_` (fuera de Production, solo de prueba: `_test_`), sin `PUBLIC_BASE_URL` https o sin almacenamiento duradero. En Production exigen además `BILLING_ALLOW_PRODUCTION=1`. Devuelven JSON `{url}` con la página de Stripe.
+- `studio-billing.mjs`: bloque «Plan del restaurante» dentro del panel Proyecto del Studio en modo nube. Muestra el estado (leído de Supabase con RLS: solo el dueño), abre Checkout o el portal, y al volver de Checkout espera a que el webhook confirme; volver no da el pago por hecho.
+- `supabase/migrations/20261216130000_billing_saas.sql`: tablas `billing_restaurants`, `billing_operations` y `billing_stripe_events`, y la función `billing_apply` (evento y estado en una transacción, solo `service_role`). **Aplicada en el proyecto de pruebas `rvkfzqdyjclfmnxwmuga`** con autorización del propietario; RLS activado y el navegador solo puede leer el plan de sus restaurantes.
 
 ## Pruebas
 
-- `node tests/billing-stripe.mjs` → 11/11 con Stripe simulado: petición reintentada, reintento tras completar, webhook duplicado, webhook antiguo tras uno nuevo, webhook antes de terminar el guardado, desajustes, firma, sesión y cliente REST.
+- `node tests/billing-stripe.mjs` → 13/13 con Stripe y Supabase simulados: petición reintentada, reintento tras completar, webhook duplicado, webhook antiguo tras uno nuevo, webhook antes de terminar el guardado, desajustes, firma, almacenamiento Supabase, usuario de Supabase, cliente REST y puerta HTTP (solo el dueño contrata).
+- `tests/restaurant-cloud-preview-e2e.mjs` comprueba además que el bloque «Plan del restaurante» aparece en el Studio en modo nube.
 - **Verificación real en modo de prueba:** se creó con el MCP de Stripe una sesión de Checkout con exactamente los parámetros que genera el código. Stripe la aceptó: `mode=subscription`, 14 días de prueba, `automatic_tax` activado, `client_reference_id` y metadatos propios.
 
 ## Observado en la cuenta (por decidir)
@@ -41,20 +44,22 @@ El código busca el precio vigente con el `default_price` del producto: para cam
 
 ## Lo que tiene que hacer el propietario (nunca pegar claves en el chat)
 
-1. En Vercel, **solo en Preview**, añadir las variables:
-   - `STRIPE_SECRET_KEY`: clave **restringida** de prueba `rk_test_…` con Checkout Sessions (escritura), Products y Prices (lectura), Subscriptions (lectura) y Customer portal (escritura);
-   - `SESSION_SECRET`: 32 o más caracteres aleatorios;
+1. En Vercel, **solo en Preview**, estas variables (hechas salvo las dos últimas):
+   - `STRIPE_SECRET_KEY`: clave **restringida** de prueba `rk_test_…`;
    - `PUBLIC_BASE_URL`: la URL https de Preview;
-   - `BILLING_ENABLED=1`.
-2. En el Dashboard de Stripe (modo de prueba), crear un endpoint de webhook apuntando a `<PUBLIC_BASE_URL>/api/billing/webhook` con los eventos siguientes, y guardar su secreto en `STRIPE_WEBHOOK_SECRET`:
+   - `BILLING_ENABLED=1`;
+   - `SUPABASE_SECRET_KEY` (Secret): clave secreta del proyecto `rvkfzqdyjclfmnxwmuga`;
+   - `STRIPE_WEBHOOK_SECRET` (Secret): `whsec_…` del paso 2.
+   - `SESSION_SECRET` ya no se usa: se puede borrar.
+2. En el Dashboard de Stripe (modo de prueba), crear un endpoint de webhook apuntando a `<PUBLIC_BASE_URL>/api/billing/webhook` con estos eventos:
    - `checkout.session.completed`;
    - `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` y `customer.subscription.trial_will_end`;
    - `invoice.paid` e `invoice.payment_failed`.
+   Si Preview está protegido por Vercel Authentication, Stripe no puede entrar: hace falta el bypass gratuito de «Protection Bypass for Automation» añadido a la URL del webhook.
 3. Activar el portal de cliente: Dashboard → Settings → Billing → Customer portal.
-4. Dar acceso al proyecto Supabase `rvkfzqdyjclfmnxwmuga` (el conector actual no tiene permiso) y autorizar que se aplique el SQL candidato en una base de pruebas.
 
 ## Siguiente
 
-1. Ficha 05: inicio de sesión del personal con segundo factor (emite `rs_session`) y adaptador Supabase del almacenamiento. Con eso, las rutas dejan de responder 503 en Preview.
+1. Prueba completa en Preview con la tarjeta 4242 4242 4242 4242.
 2. Connect: alta de restaurantes con Accounts v2 y onboarding integrado. Después, FS11 con cargos directos.
 3. Extras por uso (mensajes, generación de contenido) con contadores de Billing.
