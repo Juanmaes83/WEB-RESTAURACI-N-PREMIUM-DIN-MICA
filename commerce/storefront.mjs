@@ -10,6 +10,9 @@
 import {buildCatalog,filterCatalog,formatPrice,slug} from './catalog.mjs';
 import {activeBlocks,featuredIds} from './blocks.mjs';
 import * as Combo from './combo-order.mjs';
+import {t,lang as shopLang,dir as dirOf,intlLocale,setDemoLang,siteLang} from './i18n.mjs';
+import {tokens as themeTokens} from './theme.mjs';
+import {start as startBar} from './mobile-bar.mjs';
 
 const W=window,D=document;
 const wait=async(test,ms=20000)=>{const t0=performance.now();while(!test()){if(performance.now()-t0>ms)return false;await new Promise(r=>setTimeout(r,80))}return true};
@@ -39,18 +42,25 @@ async function start(){
   /* ---------- estructura ---------- */
   const root=el('section','fs-store');root.id='fs-tienda';root.setAttribute('aria-labelledby','fs-title');root.dataset.fs01='mounted';
   const head=el('header','fs-head');
-  const title=el('h2','fs-title','Pide en un momento');title.id='fs-title';title.tabIndex=-1;
-  const lede=el('p','fs-lede','Busca un plato, filtra por categoría y abre su ficha para elegir opciones.');
-  const demo=el('p','fs-demo','Demo de tienda · usa la carta del Studio · no cobra ni envía pedidos');
-  const previewNote=el('p','fs-preview','Vista previa del Studio · sin guardar');previewNote.hidden=true;
-  head.append(title,lede,demo,previewNote);
+  const title=el('h2','fs-title');title.id='fs-title';title.tabIndex=-1;
+  const lede=el('p','fs-lede');
+  const demo=el('p','fs-demo');
+  const previewNote=el('p','fs-preview');previewNote.hidden=true;
+  /* FS06: idioma de la tienda (ES/EN siguen al sitio; árabe = demostración solo de la tienda) */
+  const langBox=el('div','fs-lang');
+  const langLabel=el('label','fs-lang-label');langLabel.htmlFor='fs-lang';
+  const langSel=el('select','fs-lang-select');langSel.id='fs-lang';
+  [['es','Español'],['en','English'],['ar','العربية · demo']].forEach(([v,txt])=>{const o=el('option','',txt);o.value=v;o.lang=v;langSel.append(o)});
+  langBox.append(langLabel,langSel);
+  const arNote=el('p','fs-demo-lang');arNote.hidden=true;
+  head.append(title,lede,demo,previewNote,langBox,arNote);
   const tools=el('div','fs-tools');
-  const label=el('label','fs-label','Buscar en la carta');label.htmlFor='fs-search';
+  const label=el('label','fs-label');label.htmlFor='fs-search';
   const field=el('div','fs-field');
-  const input=el('input','fs-search');input.id='fs-search';input.type='search';input.autocomplete='off';input.placeholder='Pizza, rúcula, vino…';input.setAttribute('enterkeyhint','search');
-  const clear=el('button','fs-clear','Limpiar');clear.type='button';clear.hidden=true;
+  const input=el('input','fs-search');input.id='fs-search';input.type='search';input.autocomplete='off';input.setAttribute('enterkeyhint','search');
+  const clear=el('button','fs-clear');clear.type='button';clear.hidden=true;
   field.append(input,clear);
-  const chips=el('div','fs-chips');chips.setAttribute('role','group');chips.setAttribute('aria-label','Categorías');
+  const chips=el('div','fs-chips');chips.setAttribute('role','group');
   const count=el('p','fs-count');count.setAttribute('aria-live','polite');count.id='fs-count';
   tools.append(label,field,chips,count);
   const grid=el('ul','fs-grid');grid.setAttribute('aria-describedby','fs-count');
@@ -60,7 +70,30 @@ async function start(){
   const catWrap=el('div','fs-catalog');catWrap.id='fs-b-carta';
   catWrap.append(tools,blocked,grid,empty);
   root.append(head,catWrap);
-  const defaultTitle=title.textContent,defaultLede=lede.textContent;
+  const defaultTitle=()=>t('Pide en un momento'),defaultLede=()=>t('Busca un plato, filtra por categoría y abre su ficha para elegir opciones.');
+  /* FS06: textos, idioma, dirección y tema se aplican en cada pintado */
+  const mq=W.matchMedia?.('(prefers-color-scheme: dark)');
+  function applyChrome(){
+    const L=shopLang();
+    root.lang=L;root.dir=dirOf(L);root.dataset.lang=L;
+    demo.textContent=t('Demo de tienda · usa la carta del Studio · no cobra ni envía pedidos');
+    previewNote.textContent=t('Vista previa del Studio · sin guardar');
+    label.textContent=t('Buscar en la carta');input.placeholder=t('Pizza, rúcula, vino…');clear.textContent=t('Limpiar');
+    chips.setAttribute('aria-label',t('Categorías'));
+    langLabel.textContent=t('Idioma de la tienda');
+    if(langSel.value!==L)langSel.value=L;
+    arNote.hidden=L!=='ar';arNote.textContent=t('Demostración en árabe pendiente de revisión nativa');
+    const th=get('modules.storefront.theme');
+    const host=D.documentElement;
+    if(th&&typeof th==='object'){
+      const tk=themeTokens(th,!!mq?.matches);
+      Object.entries(tk.vars).forEach(([k,v])=>host.style.setProperty(k.replace('--fs-','--fs-t-'),v));
+      root.dataset.theme=tk.scheme;host.dataset.fsTheme=tk.scheme;
+    }else{
+      ['paper','cream','ink','muted','line','accent','on-accent','accent-text','focus','radius'].forEach(k=>host.style.removeProperty(`--fs-t-${k}`));
+      delete root.dataset.theme;delete host.dataset.fsTheme;
+    }
+  }
   let blockSig='',blockNodes=new Map();
 
   const anchor=D.querySelector('main > section, main .hero, .hero');
@@ -84,7 +117,7 @@ async function start(){
   };
 
   function renderChips(){
-    const all=[{id:'all',label:'Todo',count:cat.items.length},...cat.categories];
+    const all=[{id:'all',label:t('Todo'),count:cat.items.length},...cat.categories];
     if(!all.some(c=>c.id===state.category))state.category='all';
     chips.innerHTML=all.map(c=>`<button type="button" class="fs-chip" data-fs-cat="${c.id}" aria-pressed="${c.id===state.category}">${c.id==='all'?'':iconFor(c.id)}<span></span><small>${c.count}</small></button>`).join('');
     chips.querySelectorAll('.fs-chip').forEach((b,i)=>{b.querySelector('span').textContent=all[i].label});
@@ -94,17 +127,17 @@ async function start(){
     const fig=el('div','fs-media');
     if(it.image){const img=el('img');img.src=it.image;img.alt='';img.loading='lazy';img.decoding='async';fig.append(img)}
     else fig.insertAdjacentHTML('beforeend',iconFor(it.categoryId));
-    if(it.status==='sold_out')fig.append(el('span','fs-badge','Agotado'));
-    else if(it.featured)fig.append(el('span','fs-badge fs-badge-rec','Recomendado'));
+    if(it.status==='sold_out')fig.append(el('span','fs-badge',t('Agotado')));
+    else if(it.featured)fig.append(el('span','fs-badge fs-badge-rec',t('Recomendado')));
     const body=el('div','fs-body');
     const h=el('h3','fs-name',it.name);
     const p=el('p','fs-short',it.short||it.ingredients||'');
     const row=el('div','fs-row');
-    const price=el('strong','fs-price',formatPrice(it,cat.currency));
+    const price=el('strong','fs-price');price.append(el('bdi','',formatPrice(it,cat.currency,intlLocale(shopLang()))));
     const fav=el('button','fs-fav');fav.type='button';fav.innerHTML=HEART;fav.dataset.fsFav=it.id;
-    fav.setAttribute('aria-pressed',String(favs.has(it.id)));fav.setAttribute('aria-label',`Guardar ${it.name}`);
+    fav.setAttribute('aria-pressed',String(favs.has(it.id)));fav.setAttribute('aria-label',t('Guardar {name}',{name:it.name}));
     row.append(price,fav);
-    const open=el('button','fs-open',it.status==='sold_out'?'Ver ficha':it.hasOptions?'Ver opciones':'Ver ficha');
+    const open=el('button','fs-open',it.status==='sold_out'?t('Ver ficha'):it.hasOptions?t('Ver opciones'):t('Ver ficha'));
     open.type='button';open.dataset.fsOpen=it.id;open.setAttribute('aria-label',`${open.textContent}: ${it.name}`);
     body.append(h,p,row,open);
     li.append(fig,body);
@@ -115,23 +148,24 @@ async function start(){
     const focusKind=active?.dataset?.fsFav?'fav':active?.dataset?.fsOpen?'open':active?.dataset?.fsCat?'cat':active===input?'input':'';
     const focusCat=active?.dataset?.fsCat||'';
     cat=snapshot();
+    applyChrome();
     root.dataset.location=cat.locationId;
     root.dataset.preview=String(!!previewAdmin);
     if(!cat.ok){
       blocked.hidden=false;grid.hidden=true;grid.replaceChildren();empty.hidden=true;chips.innerHTML='';
-      blocked.textContent=`Esta carta no se puede publicar: hay platos con el mismo identificador (${cat.errors.map(e=>e.id).join(', ')}). Corrígelo en el Studio.`;
+      blocked.textContent=t('Esta carta no se puede publicar: hay platos con el mismo identificador ({ids}). Corrígelo en el Studio.',{ids:cat.errors.map(e=>e.id).join(', ')});
       count.textContent='';renderBlocks();return;
     }
     blocked.hidden=true;grid.hidden=false;
     renderChips();
     const list=filterCatalog(cat,state);
     grid.replaceChildren(...list.map(card));
-    count.textContent=list.length===1?'1 resultado':`${list.length} resultados`;
+    count.textContent=list.length===1?t('1 resultado'):t('{n} resultados',{n:list.length});
     clear.hidden=!state.query;
     empty.hidden=list.length>0;
     if(!list.length){
-      empty.replaceChildren(el('p','',state.query?`No hay nada que coincida con «${state.query}».`:'Esta categoría no tiene platos ahora mismo.'));
-      const b=el('button','fs-reset','Ver toda la carta');b.type='button';b.onclick=()=>{state={query:'',category:'all'};input.value='';save();render();input.focus()};
+      empty.replaceChildren(el('p','',state.query?t('No hay nada que coincida con «{q}».',{q:state.query}):t('Esta categoría no tiene platos ahora mismo.')));
+      const b=el('button','fs-reset',t('Ver toda la carta'));b.type='button';b.onclick=()=>{state={query:'',category:'all'};input.value='';save();render();input.focus()};
       empty.append(b);
     }
     renderBlocks();
@@ -147,7 +181,7 @@ async function start(){
 
   /* ---------- FS03 · bloques de la portada de la tienda ---------- */
   const byId=id=>cat?.items.find(i=>i.id===id);
-  const openBtn=(it,label)=>{const b=el('button','fs-open',label||(it.hasOptions?'Ver opciones':'Ver ficha'));b.type='button';b.dataset.fsOpen=it.id;b.setAttribute('aria-label',`${b.textContent}: ${it.name}`);return b};
+  const openBtn=(it,label)=>{const b=el('button','fs-open',label||(it.hasOptions?t('Ver opciones'):t('Ver ficha')));b.type='button';b.dataset.fsOpen=it.id;b.setAttribute('aria-label',`${b.textContent}: ${it.name}`);return b};
   function section(b,heading){
     const s=el('section',`fs-block fs-block-${b.type}`);s.id=`fs-b-${b.id}`;s.dataset.block=b.type;
     if(heading){const h=el('h3','fs-block-title',heading);h.id=`fs-b-${b.id}-t`;s.setAttribute('aria-labelledby',h.id);s.append(h)}
@@ -157,47 +191,47 @@ async function start(){
     featured(b){
       const list=featuredIds(cat).map(byId).filter(Boolean);
       if(!list.length)return null;
-      const s=section(b,'Recomendados');const ul=el('ul','fs-grid fs-rec');ul.append(...list.map(card));s.append(ul);return s;
+      const s=section(b,t('Recomendados'));const ul=el('ul','fs-grid fs-rec');ul.append(...list.map(card));s.append(ul);return s;
     },
     offer(b){
-      const s=section(b,b.title||'Oferta');if(b.text)s.append(el('p','fs-block-text',b.text));
+      const s=section(b,b.title||t('Oferta'));if(b.text)s.append(el('p','fs-block-text',b.text));
       const its=b.dishIds.map(byId).filter(Boolean);
-      if(its.length){const ul=el('ul','fs-offer-list');its.forEach(it=>{const li=el('li');li.append(el('span','',it.name),el('strong','',formatPrice(it,cat.currency)),openBtn(it));ul.append(li)});s.append(ul)}
-      if(b.until)s.append(el('p','fs-block-note',`Hasta el ${b.until.split('-').reverse().join('/')}`));
+      if(its.length){const ul=el('ul','fs-offer-list');its.forEach(it=>{const li=el('li');const pr=el('strong');pr.append(el('bdi','',formatPrice(it,cat.currency,intlLocale(shopLang()))));li.append(el('span','',it.name),pr,openBtn(it));ul.append(li)});s.append(ul)}
+      if(b.until)s.append(el('p','fs-block-note',t('Hasta el {d}',{d:b.until.split('-').reverse().join('/')})));
       return s;
     },
     combo(b){
       const list=Combo.activeOffers();
       if(!list.length)return null;
-      const s=section(b,'Menú combinado');const ul=el('ul','fs-combo-offers');
+      const s=section(b,t('Menú combinado'));const ul=el('ul','fs-combo-offers');
       list.forEach(o=>{
         const li=el('li','fs-combo-offer');
-        li.append(el('strong','',o.name),el('span','fs-combo-groups',o.groups.map(g=>g.label).join(' · ')),el('span','fs-price',`Desde ${new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(o.baseMinor/100)}`));
-        const go=el('button','fs-open','Elegir menú');go.type='button';go.dataset.fsComboOpen=o.id;go.setAttribute('aria-label',`Elegir menú: ${o.name}`);
+        li.append(el('strong','',o.name),el('span','fs-combo-groups',o.groups.map(g=>g.label).join(' · ')),el('span','fs-price',t('Desde {p}',{p:new Intl.NumberFormat(intlLocale(shopLang()),{style:'currency',currency:'EUR'}).format(o.baseMinor/100)})));
+        const go=el('button','fs-open',t('Elegir menú'));go.type='button';go.dataset.fsComboOpen=o.id;go.setAttribute('aria-label',t('Elegir menú: {name}',{name:o.name}));
         go.onclick=()=>Combo.open(o.id);
         li.append(go);ul.append(li);
       });
       s.append(ul);return s;
     },
     composer(b){
-      const s=section(b,'Compón tu plato');s.append(el('p','fs-block-text','Elige base, acompañamientos y extras paso a paso.'));
-      const go=el('button','fs-open','Empezar a componer');go.type='button';go.onclick=()=>W.RestaurantComposer?.open?.();s.append(go);return s;
+      const s=section(b,t('Compón tu plato'));s.append(el('p','fs-block-text',t('Elige base, acompañamientos y extras paso a paso.')));
+      const go=el('button','fs-open',t('Empezar a componer'));go.type='button';go.onclick=()=>W.RestaurantComposer?.open?.();s.append(go);return s;
     },
     ingredients(b){
       const its=b.dishIds.map(byId).filter(it=>it&&it.ingredients);
       if(!its.length)return null;
-      const s=section(b,'Ingredientes');const dl=el('dl','fs-ing');
+      const s=section(b,t('Ingredientes'));const dl=el('dl','fs-ing');
       its.forEach(it=>dl.append(el('dt','',it.name),el('dd','',it.ingredients)));s.append(dl);return s;
     },
     delivery(b){
-      const s=section(b,'Recogida y entrega');const ul=el('ul','fs-modes');
-      if(b.pickup)ul.append(el('li','','Recogida en el local'));
-      if(b.delivery)ul.append(el('li','','Entrega a domicilio · zonas y horarios por confirmar'));
+      const s=section(b,t('Recogida y entrega'));const ul=el('ul','fs-modes');
+      if(b.pickup)ul.append(el('li','',t('Recogida en el local')));
+      if(b.delivery)ul.append(el('li','',t('Entrega a domicilio · zonas y horarios por confirmar')));
       if(!ul.children.length)return null;
       s.append(ul);if(b.text)s.append(el('p','fs-block-text',b.text));return s;
     },
     story(b){
-      const s=section(b,b.title||'Nuestra historia');
+      const s=section(b,b.title||t('Nuestra historia'));
       if(b.media){
         const m=b.media.kind==='video'?el('video'):el('img');
         if(b.media.kind==='video'){m.muted=true;m.playsInline=true;m.controls=true;m.preload='none';m.src=b.media.src;if(b.media.alt)m.setAttribute('aria-label',b.media.alt)}
@@ -206,14 +240,14 @@ async function start(){
       }
       if(b.text)s.append(el('p','fs-block-text',b.text));
       const row=el('div','fs-block-actions');
-      const more=el('a','fs-link','Conoce la historia');more.href=b.link;row.append(more);
-      const res=el('button','fs-open','Reservar mesa');res.type='button';
+      const more=el('a','fs-link',t('Conoce la historia'));more.href=b.link;row.append(more);
+      const res=el('button','fs-open',t('Reservar mesa'));res.type='button';
       res.onclick=()=>D.querySelector('.reserve-open:not(.fs-store *)')?.click();
       row.append(res);s.append(row);return s;
     },
     contact(b){
       if(!b.links.length)return null;
-      const s=section(b,'Contacto');const ul=el('ul','fs-contact');
+      const s=section(b,t('Contacto'));const ul=el('ul','fs-contact');
       b.links.forEach(l=>{const li=el('li');const a=el('a','fs-link',l.label);a.href=l.href;if(/^https:/.test(l.href)){a.target='_blank';a.rel='noopener noreferrer'}li.append(a);ul.append(li)});
       s.append(ul);return s;
     }
@@ -222,13 +256,13 @@ async function start(){
     const blocks=activeBlocks(get('modules.storefront.blocks'),{tz:get('modules.storefront.timezone')||'Europe/Madrid',composer:!!W.RestaurantComposer?.open});
     root.dataset.blocks=blocks?'custom':'default';
     if(!blocks){
-      title.textContent=defaultTitle;lede.textContent=defaultLede;
+      title.textContent=defaultTitle();lede.textContent=defaultLede();
       blockNodes.forEach(n=>n.remove());blockNodes=new Map();
       if(head.parentNode!==root||catWrap.parentNode!==root||root.firstElementChild!==head)root.replaceChildren(head,catWrap);
       blockSig='';return;
     }
     const hero=blocks.find(b=>b.type==='hero');
-    title.textContent=hero?.title||defaultTitle;lede.textContent=hero?.text||defaultLede;
+    title.textContent=hero?.title||defaultTitle();lede.textContent=hero?.text||defaultLede();
     const next=new Map(),order=[];
     for(const b of blocks){
       if(b.type==='hero'){order.push(head);continue}
@@ -279,13 +313,30 @@ async function start(){
   let pending=0;
   const onDetailClose=()=>{if(watch)restore()};
   const onConfig=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{favs=favRead();render()})};
+  /* FS06: flechas entre categorías; en RTL la flecha izquierda avanza */
+  const onChipKey=e=>{
+    const keys=['ArrowLeft','ArrowRight','Home','End'];if(!keys.includes(e.key))return;
+    const list=[...chips.querySelectorAll('.fs-chip')];const i=list.indexOf(D.activeElement);if(i<0)return;
+    const rtl=root.dir==='rtl',next=e.key==='Home'?0:e.key==='End'?list.length-1:(e.key==='ArrowRight')!==rtl?Math.min(list.length-1,i+1):Math.max(0,i-1);
+    e.preventDefault();list[next].focus();
+  };
+  chips.addEventListener('keydown',onChipKey);
+  const onLang=()=>{
+    const v=langSel.value;
+    if(v==='ar'){setDemoLang('ar');render()}
+    else{setDemoLang('');if(v!==siteLang())W.dispatchEvent(new CustomEvent('restaurant:locale-request',{detail:{lang:v}}));render()}
+    langSel.focus();
+  };
+  langSel.addEventListener('change',onLang);
+  mq?.addEventListener?.('change',onConfig);
+  const bar=startBar();
   input.addEventListener('input',onInput);
   clear.addEventListener('click',onClear);
   chips.addEventListener('click',onChips);
   root.addEventListener('click',onGrid);
   D.addEventListener('restaurant:config-applied',onConfig);
   /* FS02: el editor del catálogo se descarga solo al abrir el Studio */
-  const onStudio=e=>{if(e.target.closest?.('.studio-open'))Promise.all([import('./catalog-studio.mjs'),import('./blocks-studio.mjs'),import('./combo-studio.mjs')]).then(([c,b,m])=>{c.attach();b.attach();m.attach()}).catch(err=>console.error('[storefront] studio',err))};
+  const onStudio=e=>{if(e.target.closest?.('.studio-open'))Promise.all([import('./catalog-studio.mjs'),import('./blocks-studio.mjs'),import('./combo-studio.mjs'),import('./theme-studio.mjs')]).then(([c,b,m,th])=>{c.attach();b.attach();m.attach();th.attach()}).catch(err=>console.error('[storefront] studio',err))};
   D.addEventListener('click',onStudio,true);
   /* FS04: pestañas de ingredientes y alérgenos en la ficha */
   import('./detail-tabs.mjs').then(m=>m.start()).catch(err=>console.error('[storefront] ficha',err));
@@ -306,7 +357,7 @@ async function start(){
     render,
     preview(admin){previewAdmin=admin&&typeof admin==='object'?admin:null;previewNote.hidden=!previewAdmin;render()},
     unmount(){
-      clearInterval(watch);cancelAnimationFrame(pending);
+      clearInterval(watch);cancelAnimationFrame(pending);bar?.stop();mq?.removeEventListener?.('change',onConfig);
       D.removeEventListener('restaurant:config-applied',onConfig);D.removeEventListener('click',onStudio,true);langObs.disconnect();W.removeEventListener('restaurant:motion-change',onConfig);W.removeEventListener('restaurant:dish-detail-close',onDetailClose);
       root.remove();delete D.documentElement.dataset.storefront;delete W.RestaurantStorefront;
     }
