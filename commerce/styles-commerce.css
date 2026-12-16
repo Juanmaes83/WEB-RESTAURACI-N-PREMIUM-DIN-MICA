@@ -266,3 +266,24 @@ html[data-fs-keyboard="open"] .mobile-actions,html.fs-combo-open .mobile-actions
 .fs-loc-dialog[hidden]{display:none}
 .fs-loc-dialog ul{margin:0;padding-left:1.2em}
 @media (max-width:520px){.fs-loc{padding:14px}.fs-loc-form{display:grid}.fs-loc-cp{width:100%}}
+
+/* FS17 · Contacto de ensayo (no envía nada) */
+.fs-cform{max-width:1240px;margin:0 auto 26px;padding:20px;border:1px solid var(--fs-line);border-radius:20px;background:var(--fs-cream);display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.fs-contact-title{margin:0;font-size:20px}
+.fs-contact-demo{margin:0;font-weight:600}
+.fs-contact-form{display:grid;gap:14px;max-width:640px}
+.fs-contact-field{display:grid;gap:4px}
+.fs-contact-field label{font-size:14px}
+.fs-contact-field :is(input,select,textarea){font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--fs-ink);border-radius:12px;background:var(--fs-paper);color:var(--fs-ink);width:100%}
+.fs-contact-field textarea{resize:vertical}
+.fs-contact-field [aria-invalid="true"],.fs-contact-consent [aria-invalid="true"]{border-width:2px;border-color:#a3261c;outline-color:#a3261c}
+.fs-contact-hint{margin:0;font-size:13px;color:var(--fs-muted)}
+.fs-contact-err{margin:0;font-size:14px;color:#a3261c;font-weight:600}
+.fs-contact-consent{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:start}
+.fs-contact-consent input{width:22px;height:22px;margin-top:2px}
+.fs-contact-consent .fs-contact-err{grid-column:1/-1}
+.fs-contact-info{color:var(--fs-muted)}
+.fs-contact-send{justify-self:start;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--fs-ink);background:var(--fs-ink);color:var(--fs-paper);font:inherit;cursor:pointer}
+:is(.fs-contact-send,.fs-contact-field :is(input,select,textarea),.fs-contact-consent input):focus-visible{outline:3px solid var(--fs-ink);outline-offset:2px}
+.fs-contact-status{margin:0;min-height:1.4em;max-width:640px}
+.fs-contact-status[data-state="demo"]{padding:10px 12px;border-radius:12px;background:var(--fs-paper);border:1px dashed var(--fs-ink)}
