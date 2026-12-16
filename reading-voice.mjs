@@ -8,7 +8,7 @@ export function attachVoice(dialog,content){
   const message=panel.querySelector('output');
   let index=0,active,paused=false;
   const rows=()=>[...content.querySelectorAll('details')];
-  function reset(){
+  function cancelSpeech(){
     if(active){
       active.onend=active.onerror=null;
       synth.cancel();
@@ -17,17 +17,23 @@ export function attachVoice(dialog,content){
     active=null;
     paused=false;
     pause.textContent='Pausar';
-    pause.disabled=stop.disabled=repeat.disabled=next.disabled=true;
     message.textContent='';
   }
+  function reset(){
+    cancelSpeech();
+    // Al detener la voz, conservar una posición útil sin quitar el foco a la carta.
+    if(dialog.open && [pause,stop,repeat,next].includes(document.activeElement))start.focus();
+    pause.disabled=stop.disabled=repeat.disabled=next.disabled=true;
+  }
   function speak(pos){
-    reset();
     const row=rows()[pos];
-    if(!row)return;
+    if(!row){reset();return}
     const english=row.querySelector('[data-approved="en"]');
     const language=english?'en':'es';
     const voice=synth?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===language);
-    if(!voice){message.textContent='No hay voz local en '+(english?'inglés':'español')+'. La carta sigue disponible en texto.';return}
+    if(!voice){reset();message.textContent='No hay voz local en '+(english?'inglés':'español')+'. La carta sigue disponible en texto.';return}
+    // Repetir y avanzar no deben desactivar momentáneamente el control enfocado.
+    cancelSpeech();
     const title=row.closest('section').querySelector('h2').textContent;
     const text=english?english.textContent:[row.querySelector('[lang=en]')?'Texto original en español.':'',title,...Array.from(row.querySelectorAll('strong,span,small,p:not([lang=en])'),n=>n.textContent)].filter(Boolean).join('. ');
     index=pos;
@@ -37,7 +43,9 @@ export function attachVoice(dialog,content){
     active.onend=()=>speak(pos+1);
     active.onerror=()=>{reset();message.textContent='No se pudo leer este plato.'};
     pause.disabled=stop.disabled=repeat.disabled=false;
-    next.disabled=!row.closest('section').nextElementSibling;
+    const last=!row.closest('section').nextElementSibling;
+    if(last && document.activeElement===next)pause.focus();
+    next.disabled=last;
     message.textContent=title+' · '+row.querySelector('strong').textContent;
     synth.speak(active);
   }
@@ -48,7 +56,12 @@ export function attachVoice(dialog,content){
     pause.textContent=paused?'Continuar':'Pausar';
   };
   repeat.onclick=()=>speak(index);
-  next.onclick=()=>speak(rows().indexOf(rows()[index].closest('section').nextElementSibling.querySelector('details')));
+  next.onclick=()=>{
+    const list=rows();
+    const target=list[index]?.closest('section')?.nextElementSibling?.querySelector('details');
+    if(target)speak(list.indexOf(target));
+    else reset();
+  };
   stop.onclick=reset;
   dialog.addEventListener('close',reset);
   new MutationObserver(reset).observe(content,{childList:true});
