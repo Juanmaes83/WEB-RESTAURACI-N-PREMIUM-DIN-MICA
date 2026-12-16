@@ -4,7 +4,7 @@ import {normalizeBlocks,activeBlocks,moveBlock,moveBlockTo,patchBlock,addBlock,r
 
 let n=0;const ok=(name,fn)=>{fn();n++;console.log('PASS',name)};
 
-ok('nueve tipos de bloque',()=>assert.deepEqual(Object.keys(BLOCK_TYPES),['hero','categories','featured','offer','composer','ingredients','delivery','story','contact']));
+ok('nueve tipos de bloque (y el menú combinado de FS05 al final)',()=>assert.deepEqual(Object.keys(BLOCK_TYPES),['hero','categories','featured','offer','composer','ingredients','delivery','story','contact','combo']));
 ok('sin configuración: null (la tienda es la de FS01)',()=>{assert.equal(normalizeBlocks(undefined),null);assert.equal(activeBlocks(null),null)});
 ok('normaliza: tipos desconocidos fuera, ids únicos, sin precios',()=>{
   const b=normalizeBlocks([{type:'hero',id:'a'},{type:'raro'},{type:'offer',id:'a',dishIds:['p1','p1',3],price:99},{type:'story'}]);

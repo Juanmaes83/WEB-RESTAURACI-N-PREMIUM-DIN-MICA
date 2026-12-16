@@ -9,6 +9,7 @@
    al título. `window.RestaurantStorefront.unmount()` lo retira y suelta los listeners. */
 import {buildCatalog,filterCatalog,formatPrice,slug} from './catalog.mjs';
 import {activeBlocks,featuredIds} from './blocks.mjs';
+import * as Combo from './combo-order.mjs';
 
 const W=window,D=document;
 const wait=async(test,ms=20000)=>{const t0=performance.now();while(!test()){if(performance.now()-t0>ms)return false;await new Promise(r=>setTimeout(r,80))}return true};
@@ -165,6 +166,19 @@ async function start(){
       if(b.until)s.append(el('p','fs-block-note',`Hasta el ${b.until.split('-').reverse().join('/')}`));
       return s;
     },
+    combo(b){
+      const list=Combo.activeOffers();
+      if(!list.length)return null;
+      const s=section(b,'Menú combinado');const ul=el('ul','fs-combo-offers');
+      list.forEach(o=>{
+        const li=el('li','fs-combo-offer');
+        li.append(el('strong','',o.name),el('span','fs-combo-groups',o.groups.map(g=>g.label).join(' · ')),el('span','fs-price',`Desde ${new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(o.baseMinor/100)}`));
+        const go=el('button','fs-open','Elegir menú');go.type='button';go.dataset.fsComboOpen=o.id;go.setAttribute('aria-label',`Elegir menú: ${o.name}`);
+        go.onclick=()=>Combo.open(o.id);
+        li.append(go);ul.append(li);
+      });
+      s.append(ul);return s;
+    },
     composer(b){
       const s=section(b,'Compón tu plato');s.append(el('p','fs-block-text','Elige base, acompañamientos y extras paso a paso.'));
       const go=el('button','fs-open','Empezar a componer');go.type='button';go.onclick=()=>W.RestaurantComposer?.open?.();s.append(go);return s;
@@ -271,10 +285,13 @@ async function start(){
   root.addEventListener('click',onGrid);
   D.addEventListener('restaurant:config-applied',onConfig);
   /* FS02: el editor del catálogo se descarga solo al abrir el Studio */
-  const onStudio=e=>{if(e.target.closest?.('.studio-open'))Promise.all([import('./catalog-studio.mjs'),import('./blocks-studio.mjs')]).then(([c,b])=>{c.attach();b.attach()}).catch(err=>console.error('[storefront] studio',err))};
+  const onStudio=e=>{if(e.target.closest?.('.studio-open'))Promise.all([import('./catalog-studio.mjs'),import('./blocks-studio.mjs'),import('./combo-studio.mjs')]).then(([c,b,m])=>{c.attach();b.attach();m.attach()}).catch(err=>console.error('[storefront] studio',err))};
   D.addEventListener('click',onStudio,true);
   /* FS04: pestañas de ingredientes y alérgenos en la ficha */
   import('./detail-tabs.mjs').then(m=>m.start()).catch(err=>console.error('[storefront] ficha',err));
+  /* FS05: el pedido aprende a leer menús combinados (si aún no estaba montado, se reintenta) */
+  const regCombo=()=>{if(Combo.register())W.RestaurantOrder?.refresh?.()};regCombo();
+  const comboTry=setInterval(()=>{if(Combo.register()){clearInterval(comboTry);W.RestaurantOrder?.refresh?.()}},500);setTimeout(()=>clearInterval(comboTry),15000);
   /* el selector ES/EN cambia <html lang> sin evento: se observa el atributo */
   const langObs=new MutationObserver(onConfig);langObs.observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
   W.addEventListener('restaurant:motion-change',onConfig);
