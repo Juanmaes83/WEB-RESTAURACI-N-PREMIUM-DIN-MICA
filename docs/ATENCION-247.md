@@ -7,8 +7,8 @@ Asistente de mensajes del restaurante. Vive en un proyecto aparte (fork de ZernF
 |---|---|
 | 1 · Fork, seguridad y despliegue de prueba | ✅ 16/12/2026 |
 | 2 · Datos reales y asistente que solo responde con ellos | ✅ 16/12/2026 |
-| 3 · Botón «Conectar WhatsApp e Instagram» en Studio y un espacio por restaurante | pendiente |
-| 4 · Español, marca y botón «Apagar bot» | pendiente |
+| 3 · Botón «Conectar WhatsApp e Instagram» en Studio y un espacio por restaurante | ✅ 16/12/2026 |
+| 4 · Español, marca y botón «Apagar bot» | ✅ 16/12/2026 (pantallas del dueño; faltan por dentro el editor de flujos y las secciones avanzadas) |
 | 5 · Piloto en un local | pendiente (número de WhatsApp y cuenta de Instagram de empresa) |
 
 ## Fase 2 · Datos reales
@@ -28,3 +28,19 @@ Asistente de mensajes del restaurante. Vive en un proyecto aparte (fork de ZernF
 - Si no se pueden leer, **no responde**.
 - Para leer una web en Preview protegida, se pone `RESTAURANT_WEB_BYPASS` en el proyecto `restaurant-atencion-247`. Es secreto y lo pone el dueño.
 - **Pruebas:** `lib/restaurant-facts.test.ts` (vitest, 6 comprobaciones).
+
+## Fase 3 · Conectar desde Studio
+- **Studio** (`studio-atencion.mjs`, en el panel del restaurante con sesión): el botón «Conectar WhatsApp e Instagram» abre en otra pestaña `restaurant-atencion-247.vercel.app/dashboard/conectar?restaurant=<id>&web=<esta web>&name=<marca>`. Por aquí no pasa ninguna clave.
+- **Atención 24/7** (`/dashboard/conectar`, en el fork):
+  - Si no hay sesión, pide entrar y vuelve solo a esa ruta (no redirige a otros sitios).
+  - Después decide el espacio, siempre uno por restaurante: usa el suyo si ya existe; si no, enlaza el actual si está libre; si no, crea uno nuevo en el servidor. Nunca mezcla dos restaurantes.
+  - Acaba en Canales con un aviso, para conectar WhatsApp o Instagram.
+- **Webs admitidas:** solo `https`. Opcionalmente, la lista `RESTAURANT_WEB_ORIGINS` del proyecto `restaurant-atencion-247` (recomendada antes de Producción).
+- **Pruebas:** `tests/atencion-247-ui.mjs` (Chrome) y, en el fork, `lib/restaurant-connect.test.ts`.
+- **Cuidado:** cualquiera con cuenta en Atención 24/7 podría enlazar un id de restaurante ajeno, pero solo vería datos que ya son públicos. Para Producción conviene un enlace firmado desde Studio (pendiente).
+
+## Fase 4 · Español, marca y «Apagar bot»
+- El interruptor «Apagar bot» está arriba del todo en Ajustes y se guarda al momento. Apagado: los mensajes llegan a la Bandeja, pero no responde nadie automáticamente.
+- Marca «Atención 24/7 · Restaurant Studio», sin portada pública y fuera de los buscadores.
+- En español: entrar y registrarse (también los errores), menú, Ajustes, Equipo, Canales, Bandeja y lista de flujos. Fechas en formato español.
+- **Pendiente:** traducir por dentro el editor de flujos, Difusiones, Secuencias, Estadísticas, Captación y Plantillas.
