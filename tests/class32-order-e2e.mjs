@@ -331,6 +331,8 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
   await page.waitForSelector('#studio section.ord-s-panel:not([hidden])');
   await page.locator(`#studio [data-ord-path="${KEY}.enabled"]`).check();
   await ready(page);
+  /* el estado deja de decir «Sin publicar» aunque el foco siga en la casilla (fallo visto en Preview el 16/12) */
+  await page.waitForFunction(()=>/^Publicado/.test(document.querySelector('#studio [data-ord-status]')?.textContent||''),null,{timeout:8000});
   const A=await page.evaluate(()=>window.RestaurantStudioConfig.get('dishes').filter(d=>d.enabled!==false)[0].id);
   const card=page.locator(`#studio details[data-ord-dish="${A}"]`);
   if(!await card.evaluate(d=>d.open))await card.locator('summary').click();

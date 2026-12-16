@@ -89,3 +89,8 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - **Aviso de Supabase sobre `restaurant_publish_preview`:** se deja como está; Claude lo revisará con una prueba.
 - **Al final del día (propietario):** 1) plan de Vercel (Hobby o bajar el tope), 2) rotar el bypass de Vercel, 3) protección de contraseñas filtradas en Supabase, 5) repositorio privado (se deja público de momento por el coste de GitHub Actions).
 - Variables de Preview añadidas por el propietario: `RESEND_API_KEY`, `TRACKING_SECRET`, `COMMERCE_ENABLED`. App de Square `restaurant-studio` creada (sandbox); la suscripción de webhooks se hará con el adaptador.
+
+## Fallos vistos por el propietario en Preview (16/12, 18:26) y corregidos
+
+1. **Turnos (ficha 37):** los 3 avisos eran del **cierre de ayer**, no del de hoy, pero la pantalla no permitía completarlo y el aviso no se podía quitar. Ahora el aviso tiene «Completar el cierre de ayer» y «Volver a hoy»; las fechas salen como «ayer (15/12)»; «hoy» se calcula en la hora de España (antes en UTC: a las 00:30 contaba el día anterior); el ejemplo de evidencia depende de la tarea (antes siempre «cámara 2: 3 °C»). Prueba: `tests/operations-37-e2e.mjs` 10/10.
+2. **Pedido (Class 32):** con «Publicar el pedido» marcado seguía diciendo «Sin publicar». El estado no se repintaba mientras el foco seguía en la casilla. Ahora se actualiza siempre. Prueba añadida en `tests/class32-order-e2e.mjs`.
