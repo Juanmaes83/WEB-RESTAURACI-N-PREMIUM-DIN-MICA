@@ -1,50 +1,58 @@
-# Food Studio · continuidad (16/12/2026, noche)
+# Food Studio · continuidad (16/12/2026, cierre FS01–FS19)
 
 ## Qué tenemos
 
-| Ficha | Dónde | Pruebas |
-|---|---|---|
-| FS01 Carta comercial | main (#200) | modelo 12/12 · e2e 16/16 |
-| FS02 Catálogo administrable | main (#201) | modelo 12/12 · e2e 12/12 |
-| FS03 Portada modular | main (#202) | modelo 11/11 · e2e 10/10 |
-| FS04 Ficha comprable | main (#203) | modelo 8/8 · e2e 14/14 |
-| FS05 Menú combinado | main (#204) | modelo 10/10 · e2e 13/13 |
-| FS06 Móvil, temas e idiomas | PR #205 (sin fusionar) | modelo 7/7 · e2e 11/11 (con red y local) |
-| FS07 Bolsa, promociones y sugerencias | rama `claude/fs07-bolsa-promociones` (PR en borrador, base FS06) | modelo 10/10 · e2e 10/10 (con red y local) |
-| FS08 Identidad y equipo | rama `claude/fs08-identidad-equipo` (PR en borrador, base FS07) | contrato 11/11; servidor bloqueado por la ficha 05 |
+Todo lo visible va tras `?tienda=ensayo` y su propia configuración. Fuera de esa vista, la web es la de siempre. Datos ficticios, sin cobros ni pedidos reales.
 
-La regresión en serie de la rama FS07 (16/12) pasa entera:
-- modelos FS01–FS07 y e2e FS01–FS07;
-- `class32-order-e2e` 68/68;
-- `pr-smoke` 5/0;
-- `reading-menu-e2e`.
+| Ficha | Dónde | Tipo | Pruebas (16/12) |
+|---|---|---|---|
+| FS01 Carta comercial | main #200 | Vista | modelo 12/12 · e2e 16/16 |
+| FS02 Catálogo administrable | main #201 | Vista | 12/12 · 12/12 |
+| FS03 Portada modular | main #202 | Vista | 11/11 · 10/10 |
+| FS04 Ficha comprable | main #203 | Vista | 8/8 · 14/14 |
+| FS05 Menú combinado | main #204 | Vista | 10/10 · 13/13 |
+| FS06 Móvil, temas e idiomas | main #205 | Vista | 7/7 · 11/11 · doble cierre 2/2 |
+| FS07 Bolsa, promociones y sugerencias | main #206 | Vista | 10/10 · 10/10 |
+| FS08 Identidad y equipo | main #207 | Contrato | 11/11 |
+| FS09 Localizador y capacidad | main #208 | Vista + modelo | 13/13 · 14/14 |
+| FS10 Resumen y presupuesto | main #209 | Contrato | 10/10 |
+| FS11 Pago y alta de la orden | main #210 | Contrato (sin dinero) | 10/10 |
+| FS12 Bandeja de pedidos | main #211 | Contrato | 9/9 |
+| FS13 Seguimiento del cliente | main #212 | Contrato | 7/7 |
+| FS14 Perfil, guardados y clientes | main #213 | Contrato | 7/7 |
+| FS15 Club y recompensas | main #214 | Modelo | 6/6 |
+| FS16 Panel del propietario | main #216 | Modelo (libro de 56) | 6/6 |
+| FS17 Contacto y reputación | main #217 | Vista sin envío + modelo | 5/5 · 9/9 |
+| FS18 Estudio de imágenes | main #218 | Modelo | 6/6 |
+| FS19 Asistente del equipo | PR de esta rama | Contrato sin IA | 6/6 |
+| CI · evitar 403 de packages.microsoft.com | main #215 | Workflows FS | — |
 
-Todo lo nuevo es aditivo y solo actúa con `?tienda=ensayo`. Fuera de esa vista, la web es la de siempre.
+**Regresión final (16/12, local y en serie):** modelos FS01–FS19, e2e FS01–FS17 con red y con `FSNN_MODE=local`, `class32-order-e2e` 68/68, `pr-smoke` 5/0 y `reading-menu-e2e`, todo en verde. Las CI de cada PR (con red real) salieron en verde antes de fusionar.
+
+**Entorno de esta sesión.** Las e2e se ejecutaron con Chrome for Testing 158 y recursos locales, porque la CDN y la descarga de Chromium de Playwright están bloqueadas aquí. La prueba con red real es la CI de cada PR.
 
 ## Qué falta
 
-1. **Fusionar FS06 (#205).** Antes hay que resolver una comprobación roja (ver «Problemas»).
-2. **Fusionar FS07 y FS08.** Ambas PR están en borrador. Antes de fusionar, actualizarlas con `main` y esperar CI en verde.
-3. **FS09–FS19**, en orden, según `docs/FOOD-STUDIO.md` (rama `codex/auditoria-food-studio`, PR #199):
-   - **FS09 Localizador y capacidad:** sedes con huso IANA, horario, excepciones y capacidad. Búsqueda por código postal y separación de recogida y reparto. Reutilizar el consentimiento de Class 16 (`class16-location-maps.js`, botón «Cerrar y retirar permiso»). Aplicar `commerce/bag-scope.mjs` (`scopeKey` y `switchLoss`) al cambiar de sede. Probar medianoche, festivo, cambio de hora, código no cubierto y geolocalización denegada.
-   - **FS10–FS13 (resumen, pago, cocina, seguimiento):** necesitan servidor y pagos (fichas 05, 21, 22 y 41). Sin ellos, solo contratos y adaptadores en memoria con pruebas. El canje transaccional de códigos va en FS10.
-   - **FS14 y FS15:** necesitan clientes y consentimiento (fichas 48 y 52).
-   - **FS16:** según la guía.
-   - **FS17:** necesita los canales reales (fichas 46, 47 y 50).
-   - **FS18:** según la guía.
-   - **FS19:** espera permisos y límites.
-   - **Cierre:** actualizar `docs/RELEVO-ACTUAL.md`, ejecutar la regresión final completa y volver a poner el repositorio en **privado**.
+Todo lo que queda depende de servidor, pagos, clientes, canales o decisiones del local:
+
+1. **Ficha 05 (servidor, Codex).** Desbloquea las pantallas y persistencias de FS08 y FS10–FS16, la ocupación real de franjas de FS09 y el envío de FS17. Cada contrato fija ya qué debe cumplir la API: probar el servidor contra los mismos tests.
+2. **Fichas 21 y 22, 39, 41 y 45, 46, 47, 48 y 50, 52, 56.** Reservas y franjas, ritmo de cocina, pagos y recogida, canales, clientes, club y TPV, según la tabla del relevo.
+3. **FS09:** conservar las líneas válidas al cambiar de sede necesita la bolsa por sede en el motor del pedido (`scopeKey`). Hoy, al confirmar el cambio, el pedido se vacía.
+4. **FS18:** montar el comparador en Studio sobre el editor de la ficha 33.
+5. **Decisiones del local:** política de neto (impuestos, cancelaciones y cierres nocturnos), reglas del club, proveedor de pago y de imágenes, y plazos de conservación.
+6. **Pruebas físicas:** teclado virtual y permiso de ubicación en un móvil real (FS06 y FS09).
+7. **Repositorio:** volver a ponerlo en **privado**.
 
 ## Problemas encontrados
 
-- **PR #205, comprobación `movil`:**
-  - Primero falló `fs05-combo-e2e` con «Execution context was destroyed». Ya está corregido con un reintento en el arranque de la prueba.
-  - Después falló `fs04-ficha-e2e` con el error de consola «Cannot read properties of null (reading 'next')». Ocurre en el caso **sin** `?tienda=ensayo` (línea 194 de la prueba). En local pasa.
-  - `.next` no aparece en el código de Food Studio. Aparece en motores antiguos: `app-v3.js`, `app-v4.js`, class15, 28, 29, 31, 33, 34, 35 y 36. Es probablemente una condición de carrera previa. **Falta localizarla** (capturar `pageerror` con `e.stack` en la prueba) y corregirla con una guarda nula aditiva.
-- `tests/variant-order-pizza-e2e.mjs` es intermitente también en `main` (estilo orbital pizza, `class4-runtime-guard.js`). No lo causa Food Studio.
-- **Pendiente de prueba real:** el teclado virtual en un móvil físico.
-- Los textos internos del diálogo de menú combinado solo están en español.
-- **FS08:** no hay pantalla de equipo a propósito. Sin servidor sería seguridad aparente.
+- **Resuelto · #205, «reading 'next'».** Venía de `class6-product.js:159`: un doble cierre de la ficha en menos de 0,62 s. `Flip.getState()` completaba el cierre anterior. Se corrigió con una guarda aditiva y la prueba `fs06-doble-cierre-e2e`.
+- **Inferido, sin confirmar:** `app-v4.js` (`closeDetail`) tiene el mismo patrón; allí el error sería «reading 'parent'». No se ha visto en CI.
+- **`fs05-combo-e2e` intermitente en CI** («Execution context was destroyed»). Ahora reintenta hasta tres veces y escribe `· navegación inesperada: URL`. Si vuelve, mirar esa línea en el log. En local no se reproduce.
+- **CI:** `apt` recibió un 403 de packages.microsoft.com al instalar Chromium (dos veces). Está corregido en los workflows de Food Studio (#215). Los otros 66 workflows con `--with-deps` siguen igual.
+- **FS17:** `.fs-contact` chocaba con la lista de contacto de FS03. Se corrigió con `.fs-cform`.
+- **Ficha 56 (sin cambiar):** `reconcile()` lista los productos sin mapear de todas las sedes del día, no solo los de la pedida.
+- **`variant-order-pizza-e2e`** sigue intermitente también en main (`class4-runtime-guard.js`). No lo causa Food Studio.
+- Los textos internos del diálogo del menú combinado siguen solo en español.
 
 ## Reglas que siguen en vigor
 
@@ -53,37 +61,28 @@ Todo lo nuevo es aditivo y solo actúa con `?tienda=ensayo`. Fuera de esa vista,
 - No lanzar Actions a mano, no desplegar en Production, no cambiar variables ni aplicar SQL o migraciones. No usar los proyectos Supabase `rubik-preview` ni `rubik-funding-os-preview`. No mostrar credenciales. TLS siempre activa.
 - Datos ficticios. Sin capturas en Git: `git checkout -- tests/screenshots output` antes de cada commit; las capturas van a `QA_DIR`, fuera del repositorio.
 - Ficheros CRLF: editarlos con Python y `newline=''`.
-- No ejecutar `playwright install` en local. Las pruebas temporales van en `tests/` y se borran después.
+- No ejecutar `playwright install` en el ordenador del propietario. Las pruebas temporales van en `tests/` y se borran después.
 - Antes de `git worktree remove`: si `node_modules` es un junction, quitarlo primero con `cmd /c rmdir`.
+- Un contrato no es una validación real: no dar por aceptado nada que solo se haya probado en memoria.
 - El cierre de cada commit y de cada PR lo indica la sesión.
 
 ## Prompt de continuidad
 
 ```text
 Continúa Food Studio en Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA. Lee primero
-docs/FOOD-STUDIO-CONTINUIDAD.md y docs/RELEVO-ACTUAL.md (sección «Food Studio») de la rama
-claude/fs08-identidad-equipo, y la guía docs/FOOD-STUDIO.md de la rama codex/auditoria-food-studio.
+docs/FOOD-STUDIO-CONTINUIDAD.md y docs/RELEVO-ACTUAL.md (sección «Food Studio») en main,
+y la guía docs/FOOD-STUDIO.md de la rama codex/auditoria-food-studio (PR #199).
+
+FS01–FS19 están entregadas (FS19 en su PR si aún no se ha fusionado: CI en verde y merge normal).
+Lo que queda depende de la ficha 05 (Codex) y de otras fichas o decisiones del local.
 
 Orden de trabajo:
-1. PR #205 (FS06): localiza el error «Cannot read properties of null (reading 'next')» que salió
-   en CI en tests/fs04-ficha-e2e.mjs (caso sin ?tienda=ensayo). Captura e.stack en pageerror,
-   corrige con una guarda aditiva en el motor que lo lance, sube a la rama de #205, espera CI
-   verde y fusiona (merge normal). Actualiza la fila FS06 del relevo a «En main».
-2. FS07 (rama claude/fs07-bolsa-promociones): actualízala con main, pasa la regresión en serie
-   (modelos FS01–FS07, e2e FS01–FS07 con red y FS07_MODE=local, class32-order-e2e 68/68,
-   pr-smoke, reading-menu-e2e), saca la PR de borrador, espera verde y fusiona.
-3. FS08 (rama claude/fs08-identidad-equipo): igual. Es contrato + prueba; el servidor
-   queda bloqueado por la ficha 05 (de Codex) y así debe constar.
-4. FS09 → FS19 en orden con el bucle: auditar, implementar (solo con ?tienda=ensayo, aditivo,
-   sin duplicar lo existente), probar en serie con red y en local, revisión visual con Chromium
-   de Playwright, documentar docs/FSNN-*.md, workflow .github/workflows/food-studio-fsNN.yml,
-   fila en el relevo, una rama y una PR por ficha, fusionar solo con todo en verde.
-   Las fichas bloqueadas (servidor, pagos, clientes, canales o permisos) avanzan solo como
-   contrato y adaptador en memoria con pruebas, y el bloqueo se anota en el relevo.
-5. Cierre: regresión final completa, relevo actualizado y aviso al usuario para que vuelva
-   a poner el repositorio en privado.
+1. Si 05 ya está en main: implementar en servidor los contratos de FS08, FS10–FS16
+   probándolos contra los tests existentes (tests/fs08…fs16-*.mjs), una PR por ficha.
+2. Si no: FS09 bolsa por sede en el motor del pedido (scopeKey) y FS18 comparador en Studio
+   sobre el editor de la ficha 33, aditivo, solo con ?tienda=ensayo.
+3. Revisar los «Problemas encontrados» del documento de continuidad.
 
-Respeta todas las reglas de la sección «Reglas que siguen en vigor» del documento de continuidad.
-Si encuentras un bloqueo, anótalo en el relevo y continúa con la siguiente ficha.
-Responde en español y separa lo observado de lo inferido.
+Respeta las «Reglas que siguen en vigor». Si encuentras un bloqueo, anótalo en el relevo y
+continúa con la siguiente tarea. Responde en español y separa lo observado de lo inferido.
 ```
