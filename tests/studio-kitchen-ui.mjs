@@ -91,5 +91,33 @@ await ok('equipo (dueño): sin cuenta explica qué hacer; añade y quita',async(
   await page.close();
 });
 
+await ok('TPV (dueño): enlaza, muestra el secreto una vez y concilia con diferencias en euros',async()=>{
+  const page=await browser.newPage({viewport:{width:390,height:900}});
+  const st={connected:false};let last;
+  await page.route('http://t/**',async r=>{
+    const u=new URL(r.request().url());
+    if(u.pathname==='/api/pos'){const b=JSON.parse(r.request().postData());last=b;
+      const j=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,...o})});
+      if(b.action==='status')return j(st);
+      if(b.action==='connect'){st.connected=true;st.source=b.source;return j({source:b.source,secret:'pos_ficticio'})}
+      return j({match:false,totals:{sales:6500,refunds:0,tickets:2},differences:[{kind:'importe',field:'sales',tpv:9000,libro:6500,diff:2500}]});}
+    const f=u.pathname==='/'?'<!doctype html><meta charset=utf-8><div id=studio><div id=p></div></div>':await readFile(new URL('..'+u.pathname,import.meta.url),'utf8');
+    return r.fulfill({status:200,contentType:u.pathname.endsWith('.mjs')?'text/javascript':'text/html',body:f});
+  });
+  await page.goto('http://t/');
+  await page.evaluate(()=>import('/studio-pos.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1',origin:'https://demo.invalid'})));
+  await page.getByText('Sin enlazar').waitFor();
+  await page.getByLabel('Proveedor del TPV').fill('Mi TPV');await page.getByRole('button',{name:'Enlazar TPV'}).click();
+  await page.locator('[data-secret]').waitFor();
+  assert.equal(last.source,'tpv:mi-tpv');
+  assert.ok(await page.getByText('https://demo.invalid/api/pos?restaurant=r1').isVisible());
+  await page.getByLabel('Ventas del cierre (€)').fill('90,00');await page.getByLabel('Tickets del cierre').fill('2');
+  await page.getByRole('button',{name:'Conciliar'}).click();
+  await page.getByText('1 diferencia(s).').waitFor();
+  assert.equal(last.close.sales,9000);assert.equal(last.close.tickets,2);
+  assert.ok(await page.getByText(/Ventas TPV 90,00/).isVisible());
+  await page.close();
+});
+
 await browser.close();
 console.log(`PASS Studio · bandeja y equipo en Chrome · ${n}/${n}`);
