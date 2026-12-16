@@ -11,8 +11,8 @@
 #reading-menu summary span{max-width:30vw;text-align:right}
 #reading-menu summary small{color:#315a37;font-size:15px}
 #reading-menu summary.limited small{color:#8f301f}
-#reading-menu summary::after{content:'＋';justify-self:end}
-#reading-menu details[open] summary::after{content:'−'}
+#reading-menu summary::after{content:'＋ Ver detalles';justify-self:end;grid-column:1/-1;font-size:15px}
+#reading-menu details[open] summary::after{content:'− Ocultar detalles'}
 #reading-menu p{color:inherit;margin:6px 0 16px}
 #reading-menu :focus-visible,#reading-menu h2:focus{outline:3px solid #1759a2;outline-offset:2px}
 #reading-menu .reading-voice{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
@@ -24,7 +24,6 @@
 #reading-menu.reading-large :is(button,small){font:600 20px/1.45 system-ui;max-width:100%}
 #reading-menu.reading-large summary{grid-template-columns:1fr}
 #reading-menu.reading-large summary span{text-align:left;max-width:none}
-#reading-menu.reading-large summary::after{content:'＋ Ver detalles';font-size:18px}
-#reading-menu.reading-large details[open] summary::after{content:'− Ocultar detalles'}
+#reading-menu.reading-large summary::after{font-size:18px}
 #reading-menu header button{flex:none;white-space:nowrap}
 #reading-menu.reading-large header button{padding-inline:10px}
