@@ -11,6 +11,13 @@ const fingerprint=id=>JSON.stringify([recipe(source(id)),source(id).pairing,get(
 function read(id){
   try{return JSON.parse(sessionStorage.getItem(key(id)))}catch{return null}
 }
+// La copia española puede seguir describiendo la receta anterior.
+export function recipeChanged(id){
+  const record=read(id);
+  if(!record||!source(id))return false;
+  try{return JSON.parse(record.version)[0]!==recipe(source(id))}
+  catch{return true}
+}
 export function approved(id){
   const record=read(id);
   if(!record?.approved||!source(id)||record.version!==fingerprint(id))return null;
