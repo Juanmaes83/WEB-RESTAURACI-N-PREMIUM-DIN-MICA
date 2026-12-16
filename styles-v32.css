@@ -91,7 +91,7 @@ html[data-order-frame] .ord-bag-detail.ord-bag-detail{display:inline-flex}
 .ord-checkout:disabled{opacity:.35;cursor:not-allowed}
 .ord-mode-note{margin:0;font-size:12px;opacity:.7}
 .ord-drawer.is-done :is(.ord-goal,.ord-lines,.ord-empty,.ord-form,.ord-foot,.ord-level){display:none}
-.ord-done{display:grid;gap:10px;align-content:start}
+.ord-done:not([hidden]){display:grid;gap:10px;align-content:start}
 .ord-done h3{margin:0;font-size:34px;font-family:var(--serif,inherit);font-weight:400}
 .ord-done p{margin:0}
 .ord-done-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
