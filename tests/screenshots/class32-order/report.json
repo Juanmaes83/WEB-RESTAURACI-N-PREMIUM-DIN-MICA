@@ -1,7 +1,7 @@
 {
-  "passed": 50,
-  "total": 50,
-  "status": "PASS",
+  "passed": 60,
+  "total": 68,
+  "status": "FAIL",
   "checks": [
     {
       "name": "modelo · precios escritos como los escribe un restaurante",
@@ -15,6 +15,11 @@
     },
     {
       "name": "modelo · «a consultar», no disponible y apagado no se pueden pedir",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · disponibilidad manual sin duplicados y separada de hornada",
       "ok": true,
       "detail": ""
     },
@@ -39,14 +44,59 @@
       "detail": ""
     },
     {
+      "name": "modelo · bebidas: copa y botella de cada vino con su precio, sin id se numera como en la Bodega",
+      "ok": true,
+      "detail": "bodega:v1:copa=6 € bodega:v1:botella=32 € bodega:v2:copa=4,50 € bodega:vino-3:botella=según añada"
+    },
+    {
+      "name": "modelo · el catálogo suma las bebidas: sin extras, «a consultar» y no disponibles como los platos",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · plato y botella en la misma bolsa: total y texto del pedido",
+      "ok": true,
+      "detail": "92"
+    },
+    {
+      "name": "modelo · sin bebidas en el pedido (Studio) o sin Bodega: salen del catálogo y de la bolsa",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · variantes: se quedan las válidas, sin repetir id, y con variantes se puede pedir aunque la carta no tenga precio legible",
+      "ok": true,
+      "detail": "{\"p\":[{\"id\":\"media\",\"label\":\"Media\",\"price\":9},{\"id\":\"entera\",\"label\":\"Entera\",\"price\":16}]}"
+    },
+    {
+      "name": "modelo · variantes: precio de la variante + extras, una línea por variante, sin variante → la primera, variante falsa en un plato sin variantes → fuera",
+      "ok": true,
+      "detail": "[[\"p@entera|bur\",19,2],[\"p@media\",9,1],[\"a\",10,1]]"
+    },
+    {
+      "name": "modelo · variantes: el texto del pedido dice cuál y una bolsa guardada sin variantes sigue igual",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · variantes: la lista guardada se edita plato a plato y vacía quita el plato",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modelo · un plato cuyo id empieza por «bodega:» no se cuela como bebida",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "apagado · sin botón, sin bloque en la ficha, sin estilos ni motor",
       "ok": true,
       "detail": "{\"btn\":0,\"block\":0,\"engine\":false,\"css\":false}"
     },
     {
       "name": "apagado · sin errores de JS",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "name": "escritorio · un botón «Pedido» en la barra, a cero",
@@ -105,7 +155,7 @@
     },
     {
       "name": "Escape cierra la bolsa y deja la ficha abierta",
-      "ok": true,
+      "ok": false,
       "detail": ""
     },
     {
@@ -116,7 +166,7 @@
     {
       "name": "PRUEBA · registra el pedido con referencia, vacía la bolsa y dice que no se envía ni se cobra",
       "ok": true,
-      "detail": "P-1A6B · 0"
+      "detail": "P-NY63 · 0"
     },
     {
       "name": "WHATSAPP · sin teléfono no hay envío y la bolsa dice qué falta",
@@ -155,8 +205,8 @@
     },
     {
       "name": "escritorio · sin errores de JS",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "name": "móvil · el botón «Pedido» se ve y se puede pulsar en la barra",
@@ -170,8 +220,8 @@
     },
     {
       "name": "móvil · sin errores de JS",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "name": "movimiento reducido · sin vuelo, el contador sube igual",
@@ -180,8 +230,43 @@
     },
     {
       "name": "movimiento reducido · sin errores de JS",
+      "ok": false,
+      "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "name": "variantes · Studio: «Añadir variante» dos veces, etiqueta y precio se guardan en la configuración",
       "ok": true,
-      "detail": ""
+      "detail": "[{\"id\":\"variante-mxqeo6zi\",\"label\":\"Media\",\"price\":12.5},{\"id\":\"variante-mxqeo7d4\",\"label\":\"Entera\",\"price\":21}]"
+    },
+    {
+      "name": "variantes · la ficha ofrece las dos con su precio, la primera elegida y el total con su precio",
+      "ok": true,
+      "detail": "{\"dish\":\"dish-01\",\"legend\":\"Ración\",\"opts\":[{\"id\":\"variante-mxqeo6zi\",\"checked\":true,\"text\":\"Media12,50 €\"},{\"id\":\"variante-mxqeo7d4\",\"checked\":false,\"text\":\"Entera21,00 €\"}],\"total\":\"Añadir al pedido · 12,50 €\"}"
+    },
+    {
+      "name": "variantes · elegir «Entera» cambia el total del botón",
+      "ok": true,
+      "detail": "Añadir al pedido · 21,00 €"
+    },
+    {
+      "name": "variantes · «Añadir» lleva ESA variante a la bolsa con su precio",
+      "ok": true,
+      "detail": "[{\"key\":\"dish-01@variante-mxqeo7d4\",\"dishId\":\"dish-01\",\"qty\":1,\"unit\":21,\"total\":21,\"extras\":[],\"variant\":\"variante-mxqeo7d4\",\"variantLabel\":\"Entera\"}]"
+    },
+    {
+      "name": "variantes · la bolsa dice qué variante es",
+      "ok": true,
+      "detail": "Entera"
+    },
+    {
+      "name": "variantes · recarga: la variante y su precio siguen en la configuración y en la bolsa",
+      "ok": true,
+      "detail": "[{\"key\":\"dish-01@variante-mxqeo7d4\",\"dishId\":\"dish-01\",\"qty\":1,\"unit\":21,\"total\":21,\"extras\":[],\"variant\":\"variante-mxqeo7d4\",\"variantLabel\":\"Entera\"}]"
+    },
+    {
+      "name": "variantes · cero errores",
+      "ok": false,
+      "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "name": "REGRESIÓN · doce cambios seguidos dejan UN botón y UNA bolsa con el último texto",
@@ -195,8 +280,8 @@
     },
     {
       "name": "ráfaga/apagar · sin errores de JS",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     },
     {
       "name": "Studio · la pestaña «Pedido» existe una sola vez",
@@ -204,9 +289,14 @@
       "detail": ""
     },
     {
-      "name": "Studio · extra común, extra propio (4,5 → 4.5) y plato no disponible",
+      "name": "Studio · preparación: el plato disponible entra en la bolsa",
       "ok": true,
-      "detail": "dish-02 no disponible · dish-03 + «Extra del Studio»"
+      "detail": "dish-02"
+    },
+    {
+      "name": "Studio · un toque retira plato y vino; una cesta abierta se limpia",
+      "ok": true,
+      "detail": "dish-02 y bodega:qa-vino:copa no disponibles · dish-03 + «Extra del Studio»"
     },
     {
       "name": "Studio → página · «Ver la ficha» abre ESE plato con el extra nuevo",
@@ -250,8 +340,8 @@
     },
     {
       "name": "Studio · sin errores de JS",
-      "ok": true,
-      "detail": ""
+      "ok": false,
+      "detail": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED | Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
     }
   ]
 }

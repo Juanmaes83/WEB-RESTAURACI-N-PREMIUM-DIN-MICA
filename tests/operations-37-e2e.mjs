@@ -25,7 +25,7 @@ try{
   const panel=page.locator('#studio section.op-panel');await panel.waitFor();
   const alertsText=()=>panel.locator('[data-op-alerts]').innerText();
   assert.match(await alertsText(),/Incidencia vencida: Cámara 2 no enfría \(Jefe de cocina, plazo 2026-12-13\)/);
-  assert.match(await alertsText(),/Cierre del 2026-12-14 incompleto: «Fuegos y gas cerrados» — Jefe de cocina/);
+  assert.match(await alertsText(),/Cierre de ayer \(14\/12\) incompleto: «Fuegos y gas cerrados» — Jefe de cocina/);
   pass('avisos: incidencia vencida y cierre de ayer incompleto');
 
   await panel.locator('[data-op-shift=cierre]').click();
@@ -45,6 +45,18 @@ try{
   assert.equal((await panel.locator('[data-op-missing]').innerText()).trim(),'');
   pass('con tareas y evidencias, cierre completo','3/3');
   if(output)await panel.screenshot({path:path.join(output,'37-cierre.png')});
+
+  /* el aviso del cierre de AYER se puede completar desde el propio aviso (antes no había forma y no se quitaba) */
+  await panel.locator('[data-op-yesterday]').click();
+  await page.waitForFunction(()=>/Cierre de ayer \(14\/12\)/.test(document.querySelector('[data-op-summary]').textContent));
+  for(const [id,note] of [['ci-alarma',''],['ci-caja','Cuadra con el Z'],['ci-fuegos','Llave cerrada']]){
+    await panel.locator(`[data-op-check=${id}]`).check();
+    if(note){await panel.locator(`[data-op-note=${id}]`).fill(note);await panel.locator(`[data-op-note=${id}]`).press('Tab')}
+  }
+  await page.waitForFunction(()=>!/Cierre de ayer/.test(document.querySelector('[data-op-alerts]').textContent),null,{timeout:8000});
+  await panel.locator('[data-op-today]').click();
+  await page.waitForFunction(()=>/de hoy \(15\/12\): 3\/3/.test(document.querySelector('[data-op-summary]').textContent));
+  pass('completar el cierre de ayer desde el aviso lo quita; «Volver a hoy» conserva el de hoy');
 
   await panel.locator('[data-op-resolve=inc-qa]').click();
   await page.waitForFunction(()=>!/Incidencia vencida/.test(document.querySelector('[data-op-alerts]').textContent));
@@ -66,5 +78,5 @@ try{
   if(output)await page.screenshot({path:path.join(output,'37-movil.png')});
   pass('cabe en el móvil');
   assert.deepEqual(errors,[]);pass('sin errores de JS');
-  console.log('PASS ficha 37 · turnos · 9/9');
+  console.log('PASS ficha 37 · turnos · 10/10');
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

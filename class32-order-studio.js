@@ -161,7 +161,11 @@
       body.append(h);
       pizzaList.forEach(d=>body.append(card(d,true)));
     }
-    const st=panel.querySelector('[data-ord-status]');
+    status(s);
+  }
+  /* el estado se actualiza siempre, también mientras el foco sigue en la casilla «Publicar» (antes quedaba «Sin publicar») */
+  function status(s=M().normalize(get(KEY)||{})){
+    const st=panel?.querySelector('[data-ord-status]');
     const t=window.RestaurantOrder?.state?.();
     if(st)st.textContent=s.enabled?`Publicado · salida: ${({simulated:'prueba',whatsapp:'WhatsApp',link:'enlace'})[s.output.mode]}${t?` · en la bolsa ahora: ${t.count}`:''}`:'Sin publicar: la web no muestra la bolsa ni el bloque de pedido.';
   }
@@ -310,6 +314,7 @@
     cancelAnimationFrame(pending);
     pending=requestAnimationFrame(()=>{
       const a=document.activeElement;
+      if(built&&panel)status();
       if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.ordPath||a.dataset.ordExtraLabel||a.dataset.ordExtraPrice||a.dataset.ordVariantLabel||a.dataset.ordVariantPrice))return;
       render();
     });
