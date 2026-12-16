@@ -160,18 +160,16 @@
   }
 
   async function openProjects() {
-    const projects = await request(table('restaurant_projects', 'select=id,name&order=updated_at.desc'));
+    const {loadRestaurants, restaurantRow} = await import('./studio-restaurants.mjs');
+    const projects = await loadRestaurants(request, table);
     const controls = dialog.querySelector('#restaurant-cloud-projects');
     controls.replaceChildren();
-    for (const project of projects) {
-      const link = document.createElement('a');
-      link.textContent = project.name;
-      link.href = nav({restaurant:project.id});
-      controls.append(link);
-    }
+    if (projects.length) controls.append(Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Tus restaurantes'}));
+    for (const project of projects) controls.append(restaurantRow(project, {href:nav({restaurant:project.id})}));
     controls.append(
-      button('Crear LÚMINA', () => createProject('LÚMINA')),
-      button('Crear MAREA', () => createProject('MAREA')),
+      Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Crear uno nuevo desde una plantilla'}),
+      button('Nuevo restaurante · plantilla LÚMINA', () => createProject('LÚMINA')),
+      button('Nuevo restaurante · plantilla MAREA', () => createProject('MAREA')),
       button('Cerrar sesión', signOut)
     );
   }
@@ -226,6 +224,8 @@
         : table('restaurant_projects', 'id=eq.' + id));
       if (!row) fail('Esta cuenta no tiene acceso al restaurante.');
       draft = publication ? null : row;
+      /* FS09: la carta publicada conoce su restaurante para pedir la ocupación real de las franjas */
+      if (publication && idPattern.test(row.project_id || '')) document.documentElement.dataset.restaurantId = row.project_id;
       const config = model.toRuntime(row.snapshot).config;
       await downloadMedia(config, publication ? row.project_id : row.id);
       if (!publication) installProjectActions();
@@ -301,6 +301,31 @@
     const info = panel.querySelector('[role=status]');
     const link = panel.querySelector('a');
     panel.hidden = false;
+    /* Selector de restaurante en la cabecera del Studio, visible desde cualquier panel */
+    import('./studio-restaurants.mjs').then(m => m.mountSwitcher(document.querySelector('#studio .studio-titleline'), {
+      request, table, nav, currentId:draft.id,
+      beforeLeave: async () => !mediaWrites && await window.RestaurantStudioConfig.flush(),
+      onAll: async () => { if (!mediaWrites && await window.RestaurantStudioConfig.flush()) location.assign(nav()); }
+    })).catch(() => { /* sin selector, «Mis restaurantes» sigue en Proyecto */ });
+    /* Plan del restaurante (Stripe, modo de prueba): módulo aparte, solo en esta vista con sesión */
+    import('./studio-connect.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
+      .catch(() => { /* sin cobros, el Studio funciona igual */ });
+    import('./studio-kitchen.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin bandeja, el Studio funciona igual */ });
+    import('./studio-pos.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin TPV, el Studio funciona igual */ });
+    import('./studio-inbox.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin buzón, el Studio funciona igual */ });
+    import('./studio-summary.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin resumen, el Studio funciona igual */ });
+    import('./studio-reviews.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin QR de reseñas, el Studio funciona igual */ });
+    import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin clientes, el Studio funciona igual */ });
+    import('./studio-atencion.mjs').then(m => m.mount(panel, {projectId:draft.id}))
+      .catch(() => { /* sin Atención 24/7, el Studio funciona igual */ });
+    import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
+      .catch(() => { /* sin facturación, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());
@@ -331,6 +356,8 @@
   dialog.addEventListener('cancel', event => event.preventDefault());
   window.RestaurantCloudPreview = {
     publication, boot, save, upload, projectUrls,
+    /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
+    token, projectId:() => draft?.id || null,
     url:ref => mediaUrls.get(ref),
     changed:() => { changeRevision++; },
     revision:() => changeRevision

@@ -1,0 +1,266 @@
+/* Rutas públicas de compra (ficha 05): POST /api/quotes y POST /api/orders.
+   Apagadas por defecto: sin COMMERCE_ENABLED=1 o sin Supabase del servidor responden 503 y no tocan nada.
+   En Production exigen además COMMERCE_ALLOW_PRODUCTION=1 (no se activa desde aquí).
+   El cliente es un visitante sin cuenta: el restaurante va en el cuerpo y solo se vende su versión PUBLICADA.
+   Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
+   del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
+import {factsService} from './facts.mjs';
+import {quotesService} from './quotes.mjs';
+import {ordersService,rpcSupabase} from './orders.mjs';
+import {stripeConnect,connectService} from './connect.mjs';
+import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
+
+const env=k=>process.env[k];
+const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+function gate(){
+  if(env('COMMERCE_ENABLED')!=='1')return 'compra desactivada';
+  if(env('VERCEL_ENV')==='production'&&env('COMMERCE_ALLOW_PRODUCTION')!=='1')return 'compra no autorizada en producción';
+  return null;
+}
+export let rpcFactory=()=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');const key=env('SUPABASE_SECRET_KEY');
+  try{return url&&key?rpcSupabase({url,secretKey:key}):null}catch{return null}};
+export const setRpcFactory=f=>{rpcFactory=f};
+
+const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.statusCode=r?.status||500;res.end(JSON.stringify(r))};
+const MAX=32*1024;   /* un presupuesto no necesita más */
+const readJson=req=>new Promise(ok=>{let n=0;const c=[];
+  req.on('data',d=>{n+=d.length;if(n<=MAX)c.push(d)});req.on('end',()=>{if(n>MAX)return ok({__tooLarge:true});try{ok(JSON.parse(Buffer.concat(c).toString('utf8')||'{}'))}catch{ok(null)}});req.on('error',()=>ok(null))});
+
+async function prepare(req,res){
+  if(req.method!=='POST'){send(res,{status:405,ok:false,reason:'method'});return null}
+  const g=gate();if(g){send(res,{status:503,ok:false,reason:g});return null}
+  const rpc=rpcFactory();if(!rpc){send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});return null}
+  const body=await readJson(req);
+  if(body?.__tooLarge){send(res,{status:413,ok:false,reason:'too-large'});return null}
+  if(!body||typeof body!=='object'){send(res,{status:400,ok:false,reason:'body'});return null}
+  if(!UUID.test(String(body.restaurantId||''))){send(res,{status:422,ok:false,reason:'restaurant'});return null}
+  return {rpc,body};
+}
+
+/* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
+export async function quotes(req,res){
+  const p=await prepare(req,res);if(!p)return;
+  try{
+    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+    if(p.body.action==='occupancy')return send(res,await s.occupancy());
+    /* Atención 24/7 (fase 2): datos reales publicados para el asistente de WhatsApp e Instagram */
+    if(p.body.action==='facts')return send(res,await factsService({rpc:p.rpc,restaurantId:p.body.restaurantId,baseUrl:env('PUBLIC_BASE_URL')}).facts());
+    if(p.body.action==='confirm')return send(res,await s.confirm(String(p.body.quoteId||''),{accept:String(p.body.accept||'')}));
+    return send(res,await s.create(p.body));
+  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}
+
+/* Stripe: en Preview solo claves de prueba (como la facturación) */
+function stripeGate(){
+  const k=env('STRIPE_SECRET_KEY')||'';
+  if(!/^(sk|rk)_(test|live)_/.test(k))return 'clave de Stripe no configurada';
+  if(env('VERCEL_ENV')!=='production'&&!/^(sk|rk)_test_/.test(k))return 'en Preview solo se admiten claves de prueba';
+  if(!/^https:\/\//.test(env('PUBLIC_BASE_URL')||''))return 'PUBLIC_BASE_URL no configurada';
+  return null;
+}
+export let stripeFactory=()=>stripeConnect({secretKey:env('STRIPE_SECRET_KEY')});
+export const setStripeFactory=f=>{stripeFactory=f};
+const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLIC_BASE_URL')});
+
+/* POST /api/orders  {restaurantId, quoteId, lines, contact, successUrl?, cancelUrl?} · cabecera Idempotency-Key
+   Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
+export async function orders(req,res){
+  const p=await prepare(req,res);if(!p)return;
+  /* FS14: cuenta del cliente (sesión de Supabase con enlace por correo) y búsqueda de clientes en Studio */
+  if(String(p.body.action||'').startsWith('me')||p.body.action==='customers'){
+    try{
+      const user=await userResolver(req.headers.authorization);
+      const c=customersService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
+      if(b.action==='me-enter')return send(res,await c.enter(user));
+      if(b.action==='me-update')return send(res,await c.update(user,b.patch||{}));
+      if(b.action==='me-export')return send(res,await c.exportMine(user));
+      if(b.action==='me-erase')return send(res,await c.erase(user,{confirm:b.confirm}));
+      if(b.action==='customers'){
+        if(!user)return send(res,{status:401,ok:false,reason:'session'});
+        const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
+        const actor={kind:'staff',userId:user.id,orgId:b.restaurantId,roles,mfaAt:user.aal==='aal2'?Date.now():null};
+        if(b.club)return send(res,await c.club(actor));
+        return send(res,await c.staffSearch(actor,b.q,{full:b.full===true}));
+      }
+      return send(res,await c.me(user));
+    }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }
+  /* FS13: {restaurantId, action:'track', ref, token} — seguimiento del cliente; no necesita Stripe */
+  if(p.body.action==='track'){
+    const secret=env('TRACKING_SECRET');if(!secret)return send(res,{status:503,ok:false,reason:'seguimiento no configurado'});
+    try{const r=await trackingService({rpc:p.rpc,secret}).view(String(p.body.ref||''),String(p.body.token||''),{restaurantId:p.body.restaurantId});
+      if(!r.ok)return send(res,r);
+      /* Web Push: con el mismo enlace válido, el cliente puede activar avisos en su móvil */
+      if(p.body.subscribe){
+        const sub=p.body.subscribe;
+        if(!/^https:\/\//.test(String(sub?.endpoint||''))||!sub?.keys?.p256dh||!sub?.keys?.auth)return send(res,{status:422,ok:false,reason:'subscription'});
+        return send(res,await p.rpc('push_subscribe',{p_ref:r.order.ref,p_sub:{endpoint:String(sub.endpoint).slice(0,1000),keys:{p256dh:String(sub.keys.p256dh),auth:String(sub.keys.auth)}}}));
+      }
+      return send(res,{...r,pushKey:env('VAPID_PUBLIC_KEY')||null})}catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }
+  const sg=stripeGate();if(sg)return send(res,{status:503,ok:false,reason:sg});
+  try{
+    const s=ordersService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+    const {quoteId,lines,contact}=p.body;
+    const r=await s.create({quoteId},{idempotencyKey:req.headers['idempotency-key'],body:{lines,contact}});
+    if(!r.ok||r.order?.payment!=='pending')return send(res,r);
+    /* comprador con sesión (FS14): el pedido queda en su cuenta si el correo coincide con el verificado */
+    if(req.headers.authorization){try{const u=await userResolver(req.headers.authorization);if(u?.emailVerified)await customersService({rpc:p.rpc,restaurantId:p.body.restaurantId}).enter(u)}catch{}}
+    const tsecret=env('TRACKING_SECRET');
+    const trackingToken=tsecret?await trackingService({rpc:p.rpc,secret:tsecret}).token(r.order.ref):null;
+    const back=env('PUBLIC_BASE_URL')+'/seguimiento.html?r='+encodeURIComponent(p.body.restaurantId)+'&pedido='+encodeURIComponent(r.order.ref);
+    const pay=await connect(p.rpc).checkout({attemptId:r.attempt.id,successUrl:back+'&pago=vuelta',cancelUrl:back+'&pago=cancelado'});
+    if(!pay.ok)return send(res,{...r,status:409,ok:false,reason:pay.reason});
+    return send(res,{...r,url:pay.location,...(trackingToken?{trackingToken}:{})});
+  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}
+
+/* POST /api/payments/events · webhook de «Cuentas conectadas» de Stripe (cuerpo original) */
+export async function paymentEvents(req,res){
+  if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
+  const g=gate()||stripeGate();if(g)return send(res,{status:503,ok:false,reason:g});
+  const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+  const raw=await new Promise(ok=>{const c=[];req.on('data',d=>c.push(d));req.on('end',()=>ok(Buffer.concat(c)));req.on('error',()=>ok(Buffer.alloc(0)))});
+  try{
+    const r=await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET'));
+    /* pedido recién cobrado → correo de confirmación con seguimiento (no bloquea: si falla, se anota) */
+    if(r?.ok&&r.order?.payment==='captured'&&!r.duplicate&&!r.repeat)await notify(rpc).confirmation(r.order.ref).catch(()=>null);
+    return send(res,r);
+  }
+  catch{return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
+}
+
+/* POST /api/connect  {restaurantId, action:'onboard'|'status'} · solo el DUEÑO del restaurante (token de Supabase) */
+export let userResolver=h=>supabaseUser(h,{url:env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL'),apikey:env('RESTAURANT_SANDBOX_PUBLISHABLE_KEY')||env('SUPABASE_PUBLISHABLE_KEY')});
+export const setUserResolver=f=>{userResolver=f};
+export let ownerLookup=id=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');return supabaseBillingStore({url,secretKey:env('SUPABASE_SECRET_KEY')}).getRestaurant(id)};
+export const setOwnerLookup=f=>{ownerLookup=f};
+export async function connectRoute(req,res){
+  const p=await prepare(req,res);if(!p)return;
+  const sg=stripeGate();if(sg)return send(res,{status:503,ok:false,reason:sg});
+  try{
+    const user=await userResolver(req.headers.authorization);
+    if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    const rec=await ownerLookup(p.body.restaurantId);
+    if(!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});   /* ajeno = inexistente */
+    const c=connect(p.rpc);
+    if(p.body.action==='status')return send(res,await c.refresh({restaurantId:rec.id}));
+    const r=await c.onboard({restaurantId:rec.id,email:user.email,name:String(p.body.name||'').slice(0,80)||null});
+    return send(res,r.location?{status:200,ok:true,url:r.location}:r);
+  }catch{return send(res,{status:502,ok:false,reason:'stripe'})}
+}
+
+/* POST /api/kitchen  {restaurantId, action:'list'|'transition'|'since', ...} · personal con sesión de Supabase (FS08+FS12) */
+import {kitchenService} from './kitchen.mjs';
+import {pricingFromSnapshot} from './quotes.mjs';
+export async function kitchen(req,res){
+  const p=await prepare(req,res);if(!p)return;
+  try{
+    const user=await userResolver(req.headers.authorization);
+    if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    const ctx=await p.rpc('quotes_context',{p_restaurant:p.body.restaurantId});
+    const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
+    const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
+    const b=p.body;
+    if(b.action==='transition'){
+      const r=await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
+      /* recogido o entregado → petición de opinión, solo si el cliente la aceptó */
+      if(r.ok&&['picked_up','delivered'].includes(r.order?.status))await notify(p.rpc).review(r.order.ref).catch(()=>null);
+      if(r.ok)await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,
+        url:`/seguimiento.html?r=${encodeURIComponent(b.restaurantId)}&pedido=${encodeURIComponent(r.order.ref)}`}).catch(()=>null);
+      return send(res,r);
+    }
+    if(b.action==='places'){   /* Studio: sugerencias de Google para dar de alta un productor (dueño, encargado o editor) */
+      const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
+      if(!Object.values(roles).some(r=>['owner','manager','editor'].includes(r)))return send(res,{status:403,ok:false,reason:'role'});
+      return send(res,await placesClient({apiKey:env('GOOGLE_PLACES_API_KEY'),fetchImpl:placesFetch}).search(b.q));
+    }
+    if(b.action==='locations')return send(res,await k.locations(user));
+    if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));
+    if(b.action==='since')return send(res,await k.since(user,String(b.locationId||''),Number(b.lastSeq)||0));
+    return send(res,await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null}));
+  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}
+
+/* POST /api/pos — ficha 56. Dos usos en una sola función (límite de funciones de Vercel):
+   · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
+   · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
+import {posService} from './pos.mjs';
+import {customersService} from './customers.mjs';
+import {placesClient} from './places.mjs';
+import {verifySquare,toLedgerEvent} from './square.mjs';
+import {notifier,resendClient,pushStatus,pushClient} from './notify.mjs';
+export let push=()=>pushClient({publicKey:env('VAPID_PUBLIC_KEY'),privateKey:env('VAPID_PRIVATE_KEY')});
+export const setPush=f=>{push=f};
+export let notify=rpc=>notifier({rpc,send:resendClient({apiKey:env('RESEND_API_KEY'),from:env('RESEND_FROM')}),baseUrl:env('PUBLIC_BASE_URL'),trackingSecret:env('TRACKING_SECRET')});
+export const setNotify=f=>{notify=f};
+export let placesFetch=(...a)=>globalThis.fetch(...a);
+export const setPlacesFetch=f=>{placesFetch=f};
+import {trackingService} from './tracking.mjs';
+const MAX_POS=64*1024;
+export async function pos(req,res){
+  if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
+  /* Square (sandbox): POST /api/pos?restaurant=<id>&x-vercel-protection-bypass=… con su propia firma */
+  const sqSig=req.headers['x-square-hmacsha256-signature'];
+  if(sqSig){
+    const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
+    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const u=new URL(req.url||'/','http://x'),rid=u.searchParams.get('restaurant')||'';
+    if(!UUID.test(rid))return send(res,{status:422,ok:false,reason:'restaurant'});
+    const raw=await new Promise(ok=>{const c=[];let n=0;req.on('data',d=>{n+=d.length;if(n<=MAX_POS)c.push(d)});req.on('end',()=>ok(n>MAX_POS?null:Buffer.concat(c).toString('utf8')));req.on('error',()=>ok(''))});
+    if(raw===null)return send(res,{status:413,ok:false,reason:'too-large'});
+    /* la URL firmada es la que está dada de alta en Square (SQUARE_WEBHOOK_URL), tal cual */
+    if(!verifySquare({signatureKey:env('SQUARE_WEBHOOK_SIGNATURE_KEY'),notificationUrl:env('SQUARE_WEBHOOK_URL')||'',body:raw,signature:String(sqSig)}))
+      return send(res,{status:401,ok:false,reason:'signature'});
+    let ev;try{ev=JSON.parse(raw)}catch{return send(res,{status:400,ok:false,reason:'json'})}
+    const e=toLedgerEvent(ev);
+    if(!e)return send(res,{status:200,ok:true,ignored:ev?.type||'unknown'});   /* Square solo necesita un 2xx */
+    try{return send(res,await posService({rpc,restaurantId:rid}).ingestTranslated(e))}catch{return send(res,{status:500,ok:false,reason:'retry'})}
+  }
+  const sig=req.headers['x-signature'];
+  if(sig){
+    const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
+    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const rid=new URL(req.url||'/','http://x').searchParams.get('restaurant')||'';
+    if(!UUID.test(rid))return send(res,{status:422,ok:false,reason:'restaurant'});
+    const raw=await new Promise(ok=>{const c=[];let n=0;req.on('data',d=>{n+=d.length;if(n<=MAX_POS)c.push(d)});req.on('end',()=>ok(n>MAX_POS?null:Buffer.concat(c).toString('utf8')));req.on('error',()=>ok(''))});
+    if(raw===null)return send(res,{status:413,ok:false,reason:'too-large'});
+    try{return send(res,await posService({rpc,restaurantId:rid}).event(raw,String(sig)))}
+    catch{return send(res,{status:500,ok:false,reason:'retry'})}
+  }
+  const p=await prepare(req,res);if(!p)return;
+  try{
+    const user=await userResolver(req.headers.authorization);
+    if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    const roles=await p.rpc('staff_actor',{p_restaurant:p.body.restaurantId,p_user:user.id})||{};
+    if(roles['*']!=='owner')return send(res,{status:403,ok:false,reason:'owner-only'});
+    const s=posService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
+    if(b.action==='connect')return send(res,await s.connect({source:b.source,mapping:b.mapping,rotate:b.rotate===true}));
+    if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
+    if(b.action==='summary')return send(res,await s.summary({businessDate:String(b.businessDate||'')}));
+    return send(res,await s.status());
+  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}
+
+/* POST /api/contact — FS17. Público: {restaurantId, action:'send', subject, message, name?, reply?, consent, website?}.
+   Equipo (dueño, encargado o atención al cliente, con sesión): {restaurantId, action:'inbox'|'read'|'unread'|'delete', id?}. */
+import {contactService,senderHash} from './contact.mjs';
+const INBOX_ROLES=['owner','manager','attention'];
+export async function contact(req,res){
+  const p=await prepare(req,res);if(!p)return;
+  const b=p.body;
+  try{
+    const s=contactService({rpc:p.rpc,restaurantId:b.restaurantId});
+    if(b.action==='send'){
+      const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';
+      return send(res,await s.submit(b,{sender:senderHash(ip,env('SUPABASE_SECRET_KEY'))}));
+    }
+    const user=await userResolver(req.headers.authorization);
+    if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
+    if(!Object.values(roles).some(r=>INBOX_ROLES.includes(r)))return send(res,{status:403,ok:false,reason:'role'});
+    if(b.action==='read'||b.action==='unread')return send(res,await s.mark(b.id,b.action==='read'));
+    if(b.action==='delete')return send(res,await s.remove(b.id));
+    return send(res,{status:200,ok:true,messages:await s.list()});
+  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}

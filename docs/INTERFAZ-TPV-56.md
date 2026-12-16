@@ -2,7 +2,7 @@
 
 **Ola 4 · Impacto alto · Esfuerzo 3 de 5 · Integraciones · Tras 02, 04**
 
-> **Estado:** contrato documentado y libro de eventos probado con **datos ficticios**. **No hay servidor ni TPV conectado.** Conectar un TPV real requiere elegir el proveedor que ya usa el local, un servidor proxy del local y autorización para tocar Supabase y Vercel.
+> **Estado (16/12):** servidor y pantalla en Studio hechos y probados con **datos ficticios**; falta enlazar un **TPV real**. Conectar un TPV real requiere elegir el proveedor que ya usa el local, un servidor proxy del local y autorización para tocar Supabase y Vercel.
 
 ## Identificadores
 
@@ -53,3 +53,22 @@ Los ids del TPV se traducen con una tabla por local (`mapping.products`, `mappin
 1. **Proveedor de TPV**: hay que saber cuál usa el local piloto y si ofrece webhooks o exportación del cierre.
 2. **Servidor**: una función del local (por ejemplo en Vercel o Supabase) que reciba, verifique y guarde. Tocar Supabase o Vercel requiere autorización expresa.
 3. **Fichas 57–60** dependen de esta interfaz con datos reales.
+
+## En el servidor (16/12)
+
+- Migración `20261216210000_pos_ledger_56.sql`: `pos_connections` (origen, traducción de ids y secreto HMAC, solo servidor) y `pos_events` (un aviso por restaurante + `source` + `eventId`).
+- `server/pos.mjs` + `POST /api/pos` (una sola función, apagada salvo `COMMERCE_ENABLED=1`):
+  - **Aviso del TPV**: `POST /api/pos?restaurant=<id>` con `X-Signature: sha256=<HMAC del cuerpo>`. 401 firma, 422 validación (con detalle), 409 conflicto sin sobrescribir, 200 guardado o duplicado. Avisa de productos sin traducir.
+  - **Dueño** (sesión de Supabase): `status`, `connect` (el secreto nuevo se devuelve una sola vez; `rotate:true` lo cambia) y `reconcile` con el cierre Z.
+- Studio (`studio-pos.mjs`, solo el dueño): enlazar el TPV, ver dirección y secreto una vez, y conciliar el día en euros.
+- Pruebas: `tests/pos-56-pg.mjs` (9/9 Postgres) y `tests/studio-kitchen-ui.mjs` (pantalla, 6/6).
+
+**Sigue bloqueado:** elegir el proveedor de TPV del local piloto y que admita avisos (webhooks). Sin eso no hay datos reales. La tabla de traducción de productos aún se guarda por API (`mapping`), sin pantalla.
+
+## Adaptador Square (sandbox, 16/12)
+
+- `server/square.mjs`: verifica `x-square-hmacsha256-signature` (HMAC-SHA256 en base64 de URL de notificación + cuerpo) y traduce `payment.updated` / `refund.updated` **COMPLETED** al libro (`sq-pay-<id>`, `sq-ref-<id>`, `source: tpv:square`). Fecha comercial en hora de Madrid. Se guarda el evento traducido: los reenvíos de Square con otra hora no duplican ni crean conflicto. Lo demás responde 200 «ignored».
+- Mismo `POST /api/pos?restaurant=<id>` (sin función nueva). El restaurante debe tener el TPV enlazado (Studio → TPV del local, origen `square`).
+- Variables del propietario (solo Preview): `SQUARE_WEBHOOK_SIGNATURE_KEY` (Signature key de la suscripción) y `SQUARE_WEBHOOK_URL` (la URL exacta dada de alta en Square, que entra en la firma).
+- Prueba: `tests/square-56-pg.mjs` 4/4 (firma, solo COMPLETED, reenvíos, devolución, conciliación y resumen del día).
+- Límite: Square no manda las líneas en `payment.updated`; la venta entra como una línea «square:venta». El detalle por producto necesitará leer el pedido con la API de Orders (token de sandbox).

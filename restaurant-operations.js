@@ -81,30 +81,35 @@
   const get=p=>{try{return window.RestaurantStudioConfig?.get?.(p)}catch{return undefined}};
   const set=(p,v)=>window.RestaurantStudioConfig?.set?.(p,v);
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-  const today=()=>window.__operationsToday||new Date().toISOString().slice(0,10);
+  /* «hoy» en la hora de España (no UTC): a las 00:30 en Madrid ya es el día siguiente */
+  const today=()=>window.__operationsToday||new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+  const fmtDay=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
   /* copia de trabajo: dos cambios seguidos no se pisan aunque la configuración se aplique después */
   let working=null;
   const conf=()=>working||normalize(get(KEY));
   const save=c=>{working=prune(c,today());set(KEY,working)};
-  let panel=null,navButton=null,shift='apertura';
+  let panel=null,navButton=null,shift='apertura',viewDate=null;   /* viewDate: completar el cierre de ayer desde el aviso */
   function render(){
     if(!panel)return;
-    const c=conf(),t=today();
+    const c=conf(),t=today(),d=viewDate&&viewDate<t?viewDate:t;
     const intro=el('div','panel-intro');
     intro.append(el('p','eyebrow','FICHA 37 · OPERACIONES'),el('h3','','Turnos: apertura, cierre y averías'),
       el('p','','Privado del equipo: no se publica en la web. Responsables por puesto, sin nombres de personas.'));
     const yesterday=day(new Date(t).getTime()-864e5);
     const al=alerts(c,t,{closeOf:yesterday});
     const alertBox=el('div','op-alerts');alertBox.dataset.opAlerts='';alertBox.setAttribute('role','status');
-    if(al.length){alertBox.append(el('h4','',`Avisos (${al.length})`));const ul=el('ul');al.forEach(a=>{const li=el('li','',a.text);li.dataset.opAlert=a.kind;ul.append(li)});alertBox.append(ul)}
+    if(al.length){alertBox.append(el('h4','',`Avisos (${al.length})`));const ul=el('ul');al.forEach(a=>{const li=el('li','',a.text.replace('del '+yesterday,'de ayer ('+fmtDay(yesterday)+')'));li.dataset.opAlert=a.kind;ul.append(li)});alertBox.append(ul);
+      if(al.some(a=>a.kind==='cierre')&&d!==yesterday){const go=el('button','','Completar el cierre de ayer');go.type='button';go.dataset.opYesterday='';
+        go.onclick=()=>{viewDate=yesterday;shift='cierre';render()};alertBox.append(go)}}
     else alertBox.append(el('p','','Sin avisos pendientes.'));
 
     const tabs=el('div','op-tabs');
+    if(d!==t){const back=el('button','','Volver a hoy');back.type='button';back.dataset.opToday='';back.onclick=()=>{viewDate=null;render()};tabs.append(back)}
     SHIFTS.forEach(s=>{const b=el('button',s===shift?'active':'',s==='apertura'?'Apertura':'Cierre');b.type='button';b.dataset.opShift=s;b.setAttribute('aria-pressed',String(s===shift));b.onclick=()=>{shift=s;render()};tabs.append(b)});
-    const st=shiftStatus(c,t,shift);
-    const head=el('p','op-summary',`${shift==='apertura'?'Apertura':'Cierre'} de hoy (${t}): ${st.done}/${st.total}`);head.dataset.opSummary='';
+    const st=shiftStatus(c,d,shift);
+    const head=el('p','op-summary',`${shift==='apertura'?'Apertura':'Cierre'} de ${d===t?'hoy':'ayer'} (${fmtDay(d)}): ${st.done}/${st.total}`);head.dataset.opSummary='';
     const list=el('ul','op-tasks');
-    const run=c.runs[`${t}:${shift}`]||{};
+    const run=c.runs[`${d}:${shift}`]||{};
     for(const task of c.tasks.filter(x=>x.shift===shift)){
       const li=el('li','op-task'+(isDone(task,run[task.id])?' is-done':''));li.dataset.opTask=task.id;
       const cb=el('input');cb.type='checkbox';cb.checked=!!run[task.id];cb.id='op-'+task.id;cb.dataset.opCheck=task.id;
@@ -112,9 +117,9 @@
       const who=el('small','',` · ${task.owner}${task.evidence?' · pide evidencia':''}`);
       const top=el('div','op-task-top');top.append(cb,lab,who);li.append(top);
       let note=null;
-      if(task.evidence){note=el('input');note.type='text';note.maxLength=200;note.placeholder='Evidencia: qué se comprobó (p. ej. «cámara 2: 3 °C»)';note.value=run[task.id]?.note||'';note.dataset.opNote=task.id;
-        note.onchange=()=>{if(cb.checked)save(mark(conf(),t,shift,task.id,note.value))};li.append(note)}
-      cb.onchange=()=>save(cb.checked?mark(conf(),t,shift,task.id,note?.value||''):unmark(conf(),t,shift,task.id));
+      if(task.evidence){note=el('input');note.type='text';note.maxLength=200;note.placeholder='Evidencia: qué se comprobó'+(/c[áa]mara|temperatura/i.test(task.label)?' (p. ej. «cámara 2: 3 °C»)':/caja/i.test(task.label)?' (p. ej. «cuadra con el cierre Z»)':' (breve)');note.value=run[task.id]?.note||'';note.dataset.opNote=task.id;
+        note.onchange=()=>{if(cb.checked)save(mark(conf(),d,shift,task.id,note.value))};li.append(note)}
+      cb.onchange=()=>save(cb.checked?mark(conf(),d,shift,task.id,note?.value||''):unmark(conf(),d,shift,task.id));
       list.append(li);
     }
     const missing=el('div','op-missing');missing.dataset.opMissing='';
