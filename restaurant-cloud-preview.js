@@ -224,6 +224,8 @@
         : table('restaurant_projects', 'id=eq.' + id));
       if (!row) fail('Esta cuenta no tiene acceso al restaurante.');
       draft = publication ? null : row;
+      /* FS09: la carta publicada conoce su restaurante para pedir la ocupación real de las franjas */
+      if (publication && idPattern.test(row.project_id || '')) document.documentElement.dataset.restaurantId = row.project_id;
       const config = model.toRuntime(row.snapshot).config;
       await downloadMedia(config, publication ? row.project_id : row.id);
       if (!publication) installProjectActions();

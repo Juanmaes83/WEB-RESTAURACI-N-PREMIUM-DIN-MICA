@@ -20,8 +20,8 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | FS10 · Presupuesto | presupuestos, ocupación de franjas, canjes de cupón; confirmación → `order_quotes` | **En `main` (#222) y aplicada en el sandbox** (16/12) | 10/10 memoria · 15/15 Postgres |
 | Connect · Cobro de pedidos | cuenta conectada por restaurante, pago en su cuenta, avisos → FS11 | **En `main` (#223) y aplicada en el sandbox** (16/12) | 9/9 Stripe simulado + Postgres |
 | FS08 + FS12 · Equipo y cocina | roles por sede (`staff_roles`), bandeja (`kitchen_orders`) desde `order_outbox`, eventos numerados (`kitchen_events`) | **En `main` (#224) y aplicada en el sandbox** (16/12). Pantallas de Bandeja y Equipo en Studio: en `main` (#225) | 11/11 + 9/9 memoria · 12/12 Postgres · 5/5 Chrome |
-| FS13 · Seguimiento | enlace de invitado firmado, vista sin datos personales, `seguimiento.html` | **PR en curso** | 7/7 memoria · 6/6 Postgres · 4/4 Chrome |
-| FS09 · Franjas reales | ocupación desde `quote_slot_bookings` | Parcial (FS10 ya reserva y lee aforo) | — |
+| FS13 · Seguimiento | enlace de invitado firmado, vista sin datos personales, `seguimiento.html` | **En `main` (#227) y aplicada en el sandbox** (16/12) | 7/7 memoria · 6/6 Postgres · 4/4 Chrome |
+| FS09 · Franjas reales | ocupación desde `quote_slot_bookings` para el localizador (sin código postal) | **PR en curso** | 5/5 Postgres · e2e 14/14 |
 | FS14–FS16 · Perfil, recompensas, resumen del dueño | — | Pendiente | — |
 | Ficha 56 · TPV | avisos firmados (`pos_events`), enlace por restaurante (`pos_connections`), conciliación del cierre Z | **En `main` (#226) y aplicada en el sandbox** (16/12); TPV real pendiente de proveedor | 9/9 Postgres · Chrome |
 | FS17 · Formulario de contacto | envío | Pendiente | — |
@@ -47,7 +47,7 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 
 1. Connect: prueba real del propietario (pasos en `docs/CONNECT-COBROS.md`).
 2. Propietario: añadir `TRACKING_SECRET` en Preview (seguimiento).
-3. FS09 franjas reales, FS17, FS16, FS14–FS15. TPV real: cuando se elija el proveedor.
+3. FS17, FS16, FS14–FS15. TPV real: cuando se elija el proveedor.
 
 ## Decisiones del propietario pendientes (al final del día)
 

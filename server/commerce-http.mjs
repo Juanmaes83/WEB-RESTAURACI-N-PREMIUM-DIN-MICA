@@ -41,6 +41,7 @@ export async function quotes(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+    if(p.body.action==='occupancy')return send(res,await s.occupancy());
     if(p.body.action==='confirm')return send(res,await s.confirm(String(p.body.quoteId||''),{accept:String(p.body.accept||'')}));
     return send(res,await s.create(p.body));
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}

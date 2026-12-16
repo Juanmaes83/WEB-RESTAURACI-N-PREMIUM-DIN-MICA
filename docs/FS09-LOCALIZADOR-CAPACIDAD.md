@@ -51,7 +51,7 @@ La e2e usa hora fija (`page.clock.setFixedTime`, miércoles 16/12/2026 21:00 en 
 
 ## Límites y bloqueos
 
-- **Ocupación de franjas:** aquí está vacía, en memoria. La real vendrá del servidor (fichas 05, 21 y 39). Sin ella, el aforo no está garantizado entre clientes.
+- **Ocupación de franjas:** resuelto en el servidor (16/12, ver abajo). En el ensayo sin carta publicada sigue vacía.
 - **Bolsa por sede:** al confirmar el cambio, el pedido se vacía entero. Conservar las líneas que sí se sirven en la nueva sede necesita la bolsa por sede en el motor del pedido (`scopeKey`), que queda pendiente.
 - **Consola multisede (ficha 54):** sigue dependiendo de 02 y 21.
 - **Revisión pendiente en un móvil físico:** teclado numérico y permiso de ubicación del sistema.
@@ -59,3 +59,10 @@ La e2e usa hora fija (`page.clock.setFixedTime`, miércoles 16/12/2026 21:00 en 
 ## Reversión
 
 Quitar `modules.storefront.locations` de la configuración apaga la vista. Para retirar el código, revertir el commit de la PR: no hay datos persistidos salvo la sede elegida en `sessionStorage` (`restaurant.fs09.<local>`).
+
+## Ocupación real (16/12)
+
+- `POST /api/quotes {restaurantId, action:'occupancy'}` devuelve las plazas ocupadas por sede y franja (de `quote_slot_bookings`, que llena la confirmación de FS10). Sin datos de clientes.
+- `commerce/occupancy.mjs`: en una carta publicada (`?restaurantPublication=…`) el localizador la pide al abrirse y cada minuto. **El código postal no sale del navegador**: la búsqueda se sigue haciendo en local con esas cifras. Sin red, se queda la última cifra.
+- El servidor garantiza el aforo al confirmar (bloqueo por franja) aunque la cifra del navegador esté un minuto atrasada: si la franja se llena, el presupuesto pasa a la siguiente libre.
+- Prueba: `tests/fs09-occupancy-pg.mjs` (5/5). La e2e del localizador sigue en 14/14.
