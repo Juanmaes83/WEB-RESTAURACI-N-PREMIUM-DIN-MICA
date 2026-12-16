@@ -26,7 +26,7 @@ El código busca el precio vigente con el `default_price` del producto: para cam
 - `server/stripe-rest.mjs`: cliente REST mínimo **sin dependencias** (el repositorio no tiene `package.json`). Envía Idempotency-Key en cada escritura y no fija una versión de API inventada (usa `STRIPE_API_VERSION` si se configura). Verifica la firma del webhook sobre el cuerpo original, con HMAC, tolerancia de 300 s y comparación en tiempo constante. Se puede sustituir por el SDK oficial sin cambiar `billing.mjs`.
 - `server/billing.mjs`: `startCheckout`, `openPortal` y `handleEvent`. Cada operación se guarda antes de llamar a Stripe y se reenvía con los mismos parámetros. En los webhooks, la suscripción se vuelve a leer de Stripe, se comprueba la referencia propia y el producto, y el evento se marca procesado en la misma operación. Si el registro aún no está listo, responde 500 para que Stripe reintente.
 - `server/session.mjs`: verifica la cookie `rs_session`. La emisión, con inicio de sesión y segundo factor, corresponde a la ficha 05. Solo el propietario o el responsable pueden contratar.
-- `server/billing-http.mjs` y `api/billing/{checkout,portal,webhook}.js`: **apagados por defecto**. Responden 503 sin `BILLING_ENABLED=1`, sin una clave `sk_` o **sin almacenamiento duradero**, que hoy no existe (llega con la ficha 05). En Production exigen además `BILLING_ALLOW_PRODUCTION=1`.
+- `server/billing-http.mjs` y `api/billing/{checkout,portal,webhook}.js`: **apagados por defecto**. Responden 503 sin `BILLING_ENABLED=1`, sin una clave `sk_` o `rk_` (fuera de Production, solo de prueba: `_test_`) o **sin almacenamiento duradero**, que hoy no existe (llega con la ficha 05). En Production exigen además `BILLING_ALLOW_PRODUCTION=1`.
 - `supabase/candidates/billing-saas.sql`: tablas y la función `billing_apply` (evento y estado en una transacción). **Sin aplicar.**
 
 ## Pruebas
@@ -42,7 +42,7 @@ El código busca el precio vigente con el `default_price` del producto: para cam
 ## Lo que tiene que hacer el propietario (nunca pegar claves en el chat)
 
 1. En Vercel, **solo en Preview**, añadir las variables:
-   - `STRIPE_SECRET_KEY`: `sk_test_…`, o mejor una clave restringida de prueba;
+   - `STRIPE_SECRET_KEY`: clave **restringida** de prueba `rk_test_…` con Checkout Sessions (escritura), Products y Prices (lectura), Subscriptions (lectura) y Customer portal (escritura);
    - `SESSION_SECRET`: 32 o más caracteres aleatorios;
    - `PUBLIC_BASE_URL`: la URL https de Preview;
    - `BILLING_ENABLED=1`.

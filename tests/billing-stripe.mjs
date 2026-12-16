@@ -151,6 +151,18 @@ await ok('cliente REST: formulario anidado, Idempotency-Key, sin versión invent
   assert.equal(seen[0].o.headers['Idempotency-Key'],'k1');assert.equal('Stripe-Version' in seen[0].o.headers,false);
   assert.equal(seen[0].url.includes('sk_test'),false);
   assert.throws(()=>stripeRest({secretKey:'pk_test_x'}),/no configurada/);
+  assert.doesNotThrow(()=>stripeRest({secretKey:'rk_test_ficticia'}));
+});
+
+await ok('puerta HTTP: apagada por defecto; en Preview solo claves de prueba',async()=>{
+  const H=await import('../server/billing-http.mjs');
+  const res=()=>{const r={headers:{},statusCode:0,body:'',setHeader:(k,v)=>{r.headers[k]=v},end:b=>{r.body=b||''}};return r};
+  const call=async(envs)=>{const keep={...process.env};Object.assign(process.env,envs);const r=res();
+    await H.checkout({method:'POST',headers:{}},r);for(const k of Object.keys(envs))if(k in keep)process.env[k]=keep[k];else delete process.env[k];return JSON.parse(r.body)};
+  assert.equal((await call({})).error,'facturación desactivada');
+  assert.equal((await call({BILLING_ENABLED:'1',VERCEL_ENV:'preview',STRIPE_SECRET_KEY:'rk_live_x'})).error,'en Preview solo se admiten claves de prueba');
+  assert.equal((await call({BILLING_ENABLED:'1',VERCEL_ENV:'production',STRIPE_SECRET_KEY:'rk_test_x'})).error,'facturación no autorizada en producción');
+  assert.equal((await call({BILLING_ENABLED:'1',VERCEL_ENV:'preview',STRIPE_SECRET_KEY:'rk_test_x'})).error,'session');
 });
 
 console.log(`PASS Facturación SaaS con Stripe simulado · ${n}/${n}`);

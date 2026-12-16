@@ -10,7 +10,10 @@ const env=k=>process.env[k];
 function gate(){
   if(env('BILLING_ENABLED')!=='1')return 'facturación desactivada';
   if(env('VERCEL_ENV')==='production'&&env('BILLING_ALLOW_PRODUCTION')!=='1')return 'facturación no autorizada en producción';
-  if(!/^sk_(test|live)_/.test(env('STRIPE_SECRET_KEY')||''))return 'clave de Stripe no configurada';
+  const k=env('STRIPE_SECRET_KEY')||'';
+  if(!/^(sk|rk)_(test|live)_/.test(k))return 'clave de Stripe no configurada';
+  /* fuera de Production solo claves de prueba: Preview nunca mueve dinero real */
+  if(env('VERCEL_ENV')!=='production'&&!/^(sk|rk)_test_/.test(k))return 'en Preview solo se admiten claves de prueba';
   return null;
 }
 /* almacenamiento duradero: llega con la ficha 05 (Supabase). Hasta entonces, ninguno. */

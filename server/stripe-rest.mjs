@@ -1,5 +1,5 @@
 /* Cliente REST mínimo de Stripe, SIN dependencias (el repositorio no tiene package.json y
-   desplegar en Vercel no debe cambiar por esto). Cubre solo lo que usa server/billing.mjs.
+   desplegar en Vercel no debe cambiar por esto). Cubre solo lo que usa server/billing.mjs. Acepta claves secretas (sk_) y restringidas (rk_).
    Se puede sustituir por el SDK oficial (`stripe` en npm) sin tocar billing.mjs: misma forma.
 
    · La clave secreta se lee de la configuración del servidor (STRIPE_SECRET_KEY); nunca va al
@@ -27,7 +27,7 @@ export function formEncode(obj,prefix=''){
 
 /* apiVersion: STRIPE_API_VERSION si se configura; si no, la versión por defecto de la cuenta */
 export function stripeRest({secretKey,fetchImpl=globalThis.fetch,apiVersion=null}){
-  if(!/^sk_(test|live)_/.test(String(secretKey||'')))throw new Error('STRIPE_SECRET_KEY no configurada');
+  if(!/^(sk|rk)_(test|live)_/.test(String(secretKey||'')))throw new Error('STRIPE_SECRET_KEY no configurada');
   const call=async(method,path,params,{idempotencyKey}={})=>{
     const headers={Authorization:`Bearer ${secretKey}`};if(apiVersion)headers['Stripe-Version']=apiVersion;
     let url=API+path,body;
