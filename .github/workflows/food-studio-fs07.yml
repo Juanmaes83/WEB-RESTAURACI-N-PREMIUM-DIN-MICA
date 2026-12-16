@@ -34,6 +34,8 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-1.55.0-chromium
       - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
+      # el runner a veces recibe 403 de packages.microsoft.com y apt falla; esa fuente no hace falta aquí
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
       - run: npx playwright install --with-deps chromium
       - run: QA_DIR=qa-fs07 node tests/fs07-bolsa-e2e.mjs
       - run: FS07_MODE=local node tests/fs07-bolsa-e2e.mjs
