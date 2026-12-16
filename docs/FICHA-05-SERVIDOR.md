@@ -128,3 +128,5 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - Avisos: listo, en reparto, recogido, entregado, cancelado (al cambiar en la bandeja de cocina).
 - Variables del propietario (solo Preview): `VAPID_PUBLIC_KEY` y `VAPID_PRIVATE_KEY` (entregadas en un archivo; no se escriben en el chat).
 - Pruebas: `tests/webpush-pg.mjs` 4/4 y `tests/order-tracking-ui.mjs` 5/5.
+
+- Nota 17/12: `humo` (modo recursos locales) falló una vez en CI en la PR #239 con «13 pestañas» del Studio; en local pasa 5/5 con 38 pestañas dos veces seguidas. Se considera inestable por tiempo de carga; vigilar.
