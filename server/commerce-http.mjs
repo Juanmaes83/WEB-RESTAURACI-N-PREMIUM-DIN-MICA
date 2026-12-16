@@ -62,16 +62,24 @@ const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLI
    Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
 export async function orders(req,res){
   const p=await prepare(req,res);if(!p)return;
+  /* FS13: {restaurantId, action:'track', ref, token} — seguimiento del cliente; no necesita Stripe */
+  if(p.body.action==='track'){
+    const secret=env('TRACKING_SECRET');if(!secret)return send(res,{status:503,ok:false,reason:'seguimiento no configurado'});
+    try{const r=await trackingService({rpc:p.rpc,secret}).view(String(p.body.ref||''),String(p.body.token||''),{restaurantId:p.body.restaurantId});
+      return send(res,r)}catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }
   const sg=stripeGate();if(sg)return send(res,{status:503,ok:false,reason:sg});
   try{
     const s=ordersService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     const {quoteId,lines,contact}=p.body;
     const r=await s.create({quoteId},{idempotencyKey:req.headers['idempotency-key'],body:{lines,contact}});
     if(!r.ok||r.order?.payment!=='pending')return send(res,r);
-    const back=env('PUBLIC_BASE_URL')+'/?pedido='+encodeURIComponent(r.order.ref);
+    const tsecret=env('TRACKING_SECRET');
+    const trackingToken=tsecret?await trackingService({rpc:p.rpc,secret:tsecret}).token(r.order.ref):null;
+    const back=env('PUBLIC_BASE_URL')+'/seguimiento.html?r='+encodeURIComponent(p.body.restaurantId)+'&pedido='+encodeURIComponent(r.order.ref);
     const pay=await connect(p.rpc).checkout({attemptId:r.attempt.id,successUrl:back+'&pago=vuelta',cancelUrl:back+'&pago=cancelado'});
     if(!pay.ok)return send(res,{...r,status:409,ok:false,reason:pay.reason});
-    return send(res,{...r,url:pay.location});
+    return send(res,{...r,url:pay.location,...(trackingToken?{trackingToken}:{})});
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
 
@@ -129,6 +137,7 @@ export async function kitchen(req,res){
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
 import {posService} from './pos.mjs';
+import {trackingService} from './tracking.mjs';
 const MAX_POS=64*1024;
 export async function pos(req,res){
   if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
