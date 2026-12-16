@@ -20,6 +20,7 @@ on:
       - 'tests/facts-247-*.mjs'
       - 'tests/atencion-247-*.mjs'
       - 'studio-atencion.mjs'
+      - 'server/atencion-link.mjs'
       - 'tests/fs11-*.mjs'
       - 'tests/fs12-*.mjs'
       - 'tests/studio-kitchen-*.mjs'
@@ -142,4 +143,6 @@ jobs:
       - name: Pago online desde la bolsa en Chrome
         run: node tests/online-checkout-ui.mjs
       - name: Atención 24/7 · botón Conectar en Studio (Chrome)
-        run: node tests/atencion-247-ui.mjs
+        run: |
+          node tests/atencion-247-link.mjs
+          node tests/atencion-247-ui.mjs

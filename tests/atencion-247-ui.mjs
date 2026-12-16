@@ -1,31 +1,51 @@
-/* Atención 24/7 · fase 3: botón «Conectar WhatsApp e Instagram» de Studio (Chrome, página real).
-   node tests/atencion-247-ui.mjs */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
 const {server,url}=await startServer(0);let browser;
 const R='4b62fea3-26d2-4e49-baaf-cfbb987b692f';
 try{
-  browser=await chromium.launch();const page=await browser.newPage(),errors=[];
+  browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined});
+  const out=process.env.QA_DIR;
+  const ctx=await browser.newContext({viewport:{width:390,height:844},...(out?{recordVideo:{dir:out}}:{})});
+  const page=await ctx.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(url+'/',{waitUntil:'load'});
-  const r=await page.evaluate(async R=>{
+  let allow=false;
+  await ctx.route('https://restaurant-atencion-247.vercel.app/**',r=>r.fulfill({body:'Atención de prueba'}));
+  await page.route('**/api/kitchen',r=>{
+    const req=r.request();
+    assert.equal(req.headers().authorization,'Bearer prueba');
+    assert.deepEqual(req.postDataJSON(),{action:'atencion-link',restaurantId:R,name:'Café'});
+    return allow?r.fulfill({json:{link:{restaurant:R,web:'https://prueba.example',name:'Café',exp:'1800000000',sig:'simulada'}}}):r.fulfill({status:404,json:{ok:false}});
+  });
+  await page.goto(url+'/',{waitUntil:'domcontentloaded'});
+  await page.evaluate(async R=>{
     const m=await import('/studio-atencion.mjs');
-    const panel=document.createElement('div');document.body.append(panel);
-    m.mount(panel,{projectId:R,origin:'https://web.example.com',name:'MAREA <Puerto>'});
-    m.mount(panel,{projectId:R,origin:'https://web.example.com',name:'x'});
-    const bad=document.createElement('div');m.mount(bad,{projectId:'nope'});
-    const a=panel.querySelector('[data-atencion] a');
-    return {n:panel.querySelectorAll('[data-atencion]').length,href:a.href,text:a.textContent,target:a.target,rel:a.rel,bad:bad.children.length,
-      dflt:new URL(m.connectUrl({projectId:R,origin:'https://w.es',name:''})).searchParams.get('name')};
+    const panel=document.createElement('dialog');document.body.append(panel);
+    panel.style.cssText='max-width:90vw;background:white;color:black;padding:20px;cursor:auto';
+    const opts={projectId:R,token:async()=>'prueba',name:'Café'};
+    m.mount(panel,{projectId:'nope'});
+    if(panel.children.length)throw Error('id inválido');
+    m.mount(panel,opts);m.mount(panel,opts);panel.showModal();
   },R);
-  assert.equal(r.n,1);assert.equal(r.bad,0);
-  const u=new URL(r.href);
-  assert.equal(u.origin+u.pathname,'https://restaurant-atencion-247.vercel.app/dashboard/conectar');
-  assert.equal(u.searchParams.get('restaurant'),R);assert.equal(u.searchParams.get('web'),'https://web.example.com');
-  assert.equal(u.searchParams.get('name'),'MAREA <Puerto>');assert.equal(r.dflt,'Mi restaurante');
-  assert.equal(r.text,'Conectar WhatsApp e Instagram');assert.equal(r.target,'_blank');assert.match(r.rel,/noopener/);
+  const button=page.locator('[data-atencion] button');
+  assert.equal(await button.count(),1);
+  await button.click();
+  await page.getByText('No se pudo conectar.',{exact:false}).waitFor();
+  if(out)await page.screenshot({path:out+'/permiso.png'});
+  allow=true;
+  const popup=page.waitForEvent('popup');
+  await button.click();
+  const tab=await popup;
+  await tab.waitForURL('https://restaurant-atencion-247.vercel.app/dashboard/conectar?*');
+  assert.equal(await tab.evaluate(()=>window.opener===null),true);
+  const q=new URL(tab.url()).searchParams;
+  assert.equal(q.get('restaurant'),R);
+  assert.equal(q.get('sig'),'simulada');
+  assert.equal(q.get('name'),'Café');
+  assert.equal(q.has('token'),false);
   assert.deepEqual(errors,[]);
-  console.log('PASS botón Conectar: enlace con restaurante, web y nombre; una sola vez; id raro no pinta nada');
-  console.log('atencion-247-ui: OK');
-}finally{await browser?.close();server.close();}
+  if(out)await page.screenshot({path:out+'/continua.png'});
+  await ctx.close();
+  if(out)await page.video().saveAs(out+'/atencion.webm');
+  console.log('PASS denegación, reintento y pestaña aislada');
+}finally{await browser?.close();server.close()}
