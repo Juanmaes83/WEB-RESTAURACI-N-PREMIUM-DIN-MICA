@@ -82,6 +82,7 @@ try{
  for(let i=0;i<2;i++){
    if(i)await page.evaluate(()=>window.RestaurantOrder.open());
    await checkout.waitFor();
+   assert.equal(await back.isVisible(),false,'La salida anterior no debe acompañar al pedido');
    assert.equal(await launch.isVisible(),false);
    await checkThumbnail('whatsapp-'+i);
    if(!i && out)await page.screenshot({path:out+'/13-salida.png'});
@@ -164,6 +165,10 @@ try{
    window.RestaurantOrder.open();
  },{asset,id:original.id});
  await checkThumbnail('foto-local','/'+asset);
+ const previousExit=page.locator('[data-order-done]');
+ assert.equal(await previousExit.evaluate(n=>n.hidden),true);
+ assert.equal(await previousExit.isVisible(),false,'El aviso oculto no debe ocupar espacio');
+ assert.equal(await back.isVisible(),false);
  assert.deepEqual(await page.evaluate(()=>{
    const order=window.RestaurantOrder;
    return {id:order.state().lines[0].dishId,subtotal:order.state().subtotal,qty:order.state().count};
