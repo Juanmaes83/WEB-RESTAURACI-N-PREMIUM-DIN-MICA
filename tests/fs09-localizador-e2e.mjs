@@ -161,7 +161,7 @@ try{
     await p.locator('#fs-locator').waitFor();
     assert.equal(await p.locator('#fs-locator .fs-loc-item').count(),0,'no se pide la ubicación sin pulsar');
     await p.locator('#fs-locator .fs-loc-geo').click();
-    await p.waitForFunction(()=>/cercanía/.test(document.getElementById('fs-loc-msg').textContent));
+    await p.waitForFunction(()=>/cercanía/.test(document.getElementById('fs-loc-msg').textContent),null,{timeout:30000});   /* la ubicación simulada tarda más en CI */
     const ids=await p.locator('#fs-locator [data-loc-id]').evaluateAll(n=>n.map(x=>x.dataset.locId));
     assert.deepEqual(ids,['puerto','centro','playa']);
     assert.equal(await p.locator('#fs-locator [data-loc-id="puerto"] .fs-loc-km').count(),1);
