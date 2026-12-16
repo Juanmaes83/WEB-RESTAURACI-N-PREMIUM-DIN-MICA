@@ -89,6 +89,10 @@
     if(P&&i>=0)P.goTo(i);
     setTimeout(()=>window.RestaurantProductDetail?.open?.(null,{via:'api'}),i>=0?900:160);
   }
+  function setAvailability(id,unavailable){
+    set(`${KEY}.unavailable`,M().withUnavailable(get(`${KEY}.unavailable`),id,unavailable));
+  }
+
   function render(){
     if(!built||!panel)return;
     panel.querySelectorAll('[data-ord-path]').forEach(c=>{
@@ -108,7 +112,19 @@
     const pizzaList=get('motion.orbitalStyle')==='pizza-slice-orbit'
       ?(window.RestaurantOrder?.pizzas?.()||(get('pizzaSliceOrbit.products')||[]).filter(p=>p&&p.id&&!ids.has(p.id)).map(p=>({id:p.id,name:p.name||p.id,price:p.price??null,image:p.image||''})))
       :[];
-    const cat=M().catalog(list.concat(pizzaList),s);
+    const drinks=s.drinks.enabled?M().drinks(get('modules.cellar')):[];
+    const cat=M().catalog(list.concat(pizzaList),s,drinks);
+    const quick=panel.querySelector('[data-ord-availability]');quick.replaceChildren();
+    [...list,...pizzaList,...drinks].forEach(item=>{
+      const d=cat.get(item?.id);if(!d)return;
+      const unavailable=s.unavailable.includes(d.id);
+      const b=el('button',`ord-s-availability${unavailable?' is-unavailable':''}`);
+      b.type='button';b.dataset.ordAvailability=d.id;b.setAttribute('aria-pressed',String(unavailable));
+      b.setAttribute('aria-label',`${unavailable?'Reactivar':'Marcar agotado'}: ${d.name}`);
+      b.append(el('strong','',d.name),el('span','',unavailable?'Agotado · reactivar':'Disponible · agotar'));
+      b.onclick=()=>setAvailability(d.id,!unavailable);
+      quick.append(b);
+    });
     const card=(d,pizza)=>{
       const info=cat.get(d.id);
       const box=el('details','ord-s-card');box.dataset.ordDish=d.id;box.open=open.has(d.id);if(pizza)box.dataset.ordPizza='1';
@@ -118,10 +134,7 @@
       sum.append(th,el('strong','',d.name||d.id),el('span','ord-s-price',price));
       const orderable=el('label','ord-s-field ord-s-check');
       const cb=el('input');cb.type='checkbox';cb.checked=!s.unavailable.includes(d.id);cb.dataset.ordOrderable=d.id;
-      cb.addEventListener('change',()=>{
-        const l=(clone(raw.unavailable)||[]).filter(x=>x!==d.id);
-        set(`${KEY}.unavailable`,cb.checked?l:[...l,d.id]);
-      });
+      cb.addEventListener('change',()=>setAvailability(d.id,!cb.checked));
       orderable.append(cb,document.createTextNode('Se puede pedir desde la web'));
       const where=pizza?'El precio se edita en «Motion» → «Pizza Slice Orbit» → «Las ocho porciones».':'El precio se edita en «Platos».';
       const hint=el('small','ord-s-hint',info?.price===null?`Sin precio legible ${pizza?'la pizza':'el plato'} queda «a consultar» y no se puede añadir. ${where}`:where);
@@ -148,9 +161,13 @@
       body.append(h);
       pizzaList.forEach(d=>body.append(card(d,true)));
     }
-    const st=panel.querySelector('[data-ord-status]');
+    status(s);
+  }
+  /* el estado se actualiza siempre, también mientras el foco sigue en la casilla «Publicar» (antes quedaba «Sin publicar») */
+  function status(s=M().normalize(get(KEY)||{})){
+    const st=panel?.querySelector('[data-ord-status]');
     const t=window.RestaurantOrder?.state?.();
-    if(st)st.textContent=s.enabled?`Publicado · salida: ${({simulated:'prueba',whatsapp:'WhatsApp',link:'enlace'})[s.output.mode]}${t?` · en la bolsa ahora: ${t.count}`:''}`:'Sin publicar: la web no muestra la bolsa ni el bloque de pedido.';
+    if(st)st.textContent=s.enabled?`Publicado · salida: ${({simulated:'prueba',whatsapp:'WhatsApp',link:'enlace',online:'pago online'})[s.output.mode]}${t?` · en la bolsa ahora: ${t.count}`:''}`:'Sin publicar: la web no muestra la bolsa ni el bloque de pedido.';
   }
 
   function build(){
@@ -164,7 +181,7 @@
     const num=v=>{const n=M().parsePrice(v);return n===null?v:n};
     g.append(
       field('Publicar el pedido',{type:'checkbox',value:s.enabled,path:`${KEY}.enabled`}),
-      field('Salida del pedido',{value:s.output.mode,path:`${KEY}.output.mode`,options:[['simulated','Prueba: se registra en el navegador, sin envío ni cobro'],['whatsapp','WhatsApp: se abre con el pedido escrito'],['link','Enlace: a la página de pedidos del restaurante']]}),
+      field('Salida del pedido',{value:s.output.mode,path:`${KEY}.output.mode`,options:[['simulated','Prueba: se registra en el navegador, sin envío ni cobro'],['whatsapp','WhatsApp: se abre con el pedido escrito'],['link','Enlace: a la página de pedidos del restaurante'],['online','Pago online con tarjeta (carta publicada y cobros de Stripe activos)']]}),
       field('Teléfono de WhatsApp (vacío = el del módulo WhatsApp)',{value:s.output.whatsapp.phone,path:`${KEY}.output.whatsapp.phone`,attrs:{inputmode:'tel',placeholder:'+34 …'}}),
       field('Primera línea del mensaje',{value:s.output.whatsapp.intro,path:`${KEY}.output.whatsapp.intro`}),
       field('Enlace de pedidos (https)',{value:s.output.link.url,path:`${KEY}.output.link.url`,attrs:{placeholder:'https://'}}),
@@ -191,6 +208,7 @@
       field('Nombre de las variantes en la ficha',{value:s.labels.variant,path:`${KEY}.labels.variant`}),
       field('Botón de añadir',{value:s.labels.add,path:`${KEY}.labels.add`}));
     const common=el('div');common.dataset.ordCommon='1';
+    const availability=el('div','ord-s-availability-list');availability.dataset.ordAvailability='1';
     const body=el('div','ord-s-body');body.dataset.ordBody='1';
     const note=el('p','studio-help');note.dataset.ordStatus='1';
     const st=el('style');st.textContent=`
@@ -205,10 +223,76 @@
       .ord-s-panel .ord-s-hint{font-size:11px;opacity:.65}
       .ord-s-panel .ord-s-extras{display:grid;gap:6px}
       .ord-s-panel .ord-s-extra{display:grid;grid-template-columns:1fr 84px auto;gap:6px}
-      .ord-s-panel .ord-s-extras>button,.ord-s-panel .ord-s-card>button{justify-self:start}`;
-    panel.append(intro,note,g,el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
+      .ord-s-panel .ord-s-extras>button,.ord-s-panel .ord-s-card>button{justify-self:start}
+      .ord-s-panel .ord-s-availability-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0 16px}
+      .ord-s-panel .ord-s-availability{min-height:48px;display:grid;gap:3px;text-align:left;border:1px solid #48533b;background:#20251c}
+      #studio .ord-s-panel button.ord-s-availability, #studio .ord-s-panel button.ord-s-availability > :is(strong,span){color:#fffaf0;overflow-wrap:anywhere}
+      #studio .ord-s-panel .ord-s-availability span{font-size:12px;opacity:1}
+      .ord-s-panel .ord-s-availability.is-unavailable{border-color:#7b453d;background:#2c1e1b}
+      @media(max-width:640px){.ord-s-panel .ord-s-availability-list{grid-template-columns:1fr}}`;
+    panel.append(intro,note,g,el('h4','','Disponibilidad rápida'),availability,el('p','studio-help','Un toque retira o reactiva el plato o vino. La hornada diaria se mantiene separada.'),el('h4','','Extras para toda la carta'),common,el('h4','','Plato a plato'),body,st);
+    if(new URLSearchParams(location.search).get('idioma')==='en'){
+      st.textContent+='.en-editor{padding:16px;background:#fffaf0;color:#242b22}.en-editor summary{cursor:pointer;font:600 17px system-ui}.en-editor textarea,.en-editor select{width:100%}.en-editor output{display:block;padding:10px 0}';
+      import('./menu-english.mjs').then(m=>m.mount(panel));
+    }
+    if(new URLSearchParams(location.search).get('cocina')==='ensayo'){
+      st.textContent+=`
+        .kitchen-review{background:#fffaf0;color:#242b22;padding:16px;border:1px solid #878a79;border-radius:12px}
+        .kitchen-review summary{font:600 19px system-ui;cursor:pointer}
+        .kitchen-review fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid #bdb8ac;margin:12px 0;padding:10px}
+        #studio .kitchen-review label{display:flex;flex-direction:row;align-items:center;gap:6px;min-height:32px;font:14px system-ui;letter-spacing:normal;text-transform:none;color:#242b22}
+        #studio .kitchen-review input[type=checkbox]{width:18px;height:18px}
+        .kitchen-review output,.kitchen-review small{display:block;margin-top:8px}
+      `;
+      import('./kitchen-review.mjs').then(m=>m.mount(panel));
+    }
+    if(new URLSearchParams(location.search).get('especiales')==='ensayo')specialEditor(availability);
     document.querySelector('#studio-scroll')?.append(panel);
     render();
+  }
+
+  function specialEditor(availability){
+    const box=el('fieldset','ord-s-special');
+    box.append(el('legend','','Especial del día · Ensayo privado'));
+    const controls={};
+    for(const [name,label,type] of [
+      ['id','Plato','select'],['zone','Zona horaria del local','text'],
+      ['start','Inicio','datetime-local'],['end','Fin','datetime-local'],
+      ['restock','Recordatorio de reposición (opcional)','datetime-local']]){
+      const wrap=el('label','ord-s-field',label);
+      const input=el(type==='select'?'select':'input');
+      input.name=name;
+      if(type==='select'){
+        for(const dish of window.RestaurantOrder.dishes().filter(d=>d?.enabled!==false&&d?.id)){
+          input.append(new Option(dish.name,dish.id));
+        }
+      }else input.type=type;
+      if(name==='zone')input.value='Europe/Madrid';
+      controls[name]=input;
+      wrap.append(input);box.append(wrap);
+    }
+    const path=KEY+'.specialPreview';
+    const saved=get(path);
+    for(const [k,input] of Object.entries(controls))if(saved?.[k])input.value=saved[k];
+    const result=el('output'),run=el('button','','Guardar horario'),clear=el('button','','Retirar horario');
+    clear.type='button';
+    clear.onclick=()=>{set(path,null);result.textContent='Horario retirado'};
+    run.type='button';
+    run.onclick=async()=>{
+      try{
+        const {describe}=await import('./restaurant-special.mjs');
+        const plan=Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value]));
+        if(!plan.id)throw new Error('Selecciona un plato.');
+        const status=describe(plan,get(KEY+'.unavailable')||[]);
+        set(path,plan);
+        result.textContent=status;
+      }catch{result.textContent='Revisa el plato, la zona horaria y las fechas.'}
+    };
+    box.oninput=()=>{result.textContent=''};
+    box.append(run,clear,result,el('p','studio-help','Un especial por borrador. Visible en Carta sencilla durante la franja. No reactiva la venta.'));
+    box.style.display='grid';
+    box.style.gap='10px';
+    availability.after(box);
   }
 
   function install(){
@@ -230,7 +314,8 @@
     cancelAnimationFrame(pending);
     pending=requestAnimationFrame(()=>{
       const a=document.activeElement;
-      if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.ordPath||a.dataset.ordExtraLabel||a.dataset.ordExtraPrice))return;
+      if(built&&panel)status();
+      if(panel&&!panel.hidden&&a&&panel.contains(a)&&(a.dataset.ordPath||a.dataset.ordExtraLabel||a.dataset.ordExtraPrice||a.dataset.ordVariantLabel||a.dataset.ordVariantPrice))return;
       render();
     });
   });

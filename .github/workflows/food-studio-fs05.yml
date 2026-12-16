@@ -1,0 +1,52 @@
+name: Food Studio · FS05 menú combinado
+on:
+  pull_request:
+    paths:
+      - 'commerce/**'
+      - 'class4-runtime-guard.js'
+      - 'class32-order-model.js'
+      - 'class32-order-engine.js'
+      - 'kitchen-review.mjs'
+      - 'tests/fs0[12345]-*.mjs'
+      - '.github/workflows/food-studio-fs05.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  combo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check class4-runtime-guard.js && node --check commerce/storefront.mjs && node --check commerce/catalog.mjs && node --check commerce/catalog-admin.mjs && node --check commerce/catalog-studio.mjs && node --check commerce/blocks.mjs && node --check commerce/blocks-studio.mjs && node --check commerce/detail-tabs.mjs && node --check class32-order-model.js && node --check class32-order-engine.js && node --check commerce/combo.mjs && node --check commerce/combo-order.mjs && node --check commerce/combo-studio.mjs
+      - run: node tests/fs01-catalog.mjs && node tests/fs02-catalog-admin.mjs && node tests/fs03-blocks.mjs && node tests/fs04-line-notes.mjs && node tests/fs05-combo.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
+      # el runner a veces recibe 403 de packages.microsoft.com y apt falla; esa fuente no hace falta aquí
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+      - run: npx playwright install --with-deps chromium
+      - run: QA_DIR=qa-fs05 node tests/fs05-combo-e2e.mjs
+      - run: FS05_MODE=local node tests/fs05-combo-e2e.mjs
+      - run: node tests/fs04-ficha-e2e.mjs
+      - run: node tests/fs03-blocks-e2e.mjs
+      - run: node tests/class32-order-e2e.mjs
+      - run: node tests/fs02-catalog-studio-e2e.mjs
+      - run: node tests/fs01-storefront-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: food-studio-fs05
+          path: qa-fs05/
+          retention-days: 7
+          if-no-files-found: ignore

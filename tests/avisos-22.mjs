@@ -1,0 +1,12 @@
+import {plan} from '../labs/reservas-piloto/avisos.mjs';
+import assert from 'node:assert/strict';
+const start=Date.UTC(2030,6,14,11,30);
+const booking={reference:'QA-22',status:'confirmed',start,end:start+5400000,zone:'Europe/Madrid'};
+const result=plan(booking,start-7200000,[1440,60]);
+assert.deepEqual(result.reminders,[start-3600000]);
+assert.match(result.text,/13:30/);
+assert.match(result.calendar,/DTSTART:20300714T113000Z/);
+assert.equal(plan({...booking,status:'cancelled'},start-7200000),null);
+assert.deepEqual(plan(booking,start-30000,[60]),{...plan(booking,start-30000),reminders:[]});
+assert.throws(()=>plan(booking,start-1,[1,2,3]));
+console.log('PASS 22 calendario UTC, hora local, cancelación y avisos tardíos');

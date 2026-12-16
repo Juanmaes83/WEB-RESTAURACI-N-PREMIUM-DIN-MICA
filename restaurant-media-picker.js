@@ -139,7 +139,7 @@
     q.dataset.mediaPickerSearch = '1';
     bar.append(fam, q);
     const note = el('p', 'rmp-libnote',
-      'Fotos DEMO generadas con Nano Banana 2 para enseñar los motores; no son de un restaurante real. Al elegir una se copia a tu Media Library.');
+      'Fotos DEMO generadas con Nano Banana 2 y las imágenes de los motores del proyecto (familias «Motor …»); no son de un restaurante real. Al elegir una se copia a tu Media Library.');
     const status = el('p', 'rmp-libstatus');
     status.setAttribute('role', 'status');
     const grid = el('div', 'rmp-grid');

@@ -18,7 +18,7 @@
   const num=(v,d)=>{const n=Number(v);return Number.isFinite(n)?n:d};
   const round2=n=>Math.round((n+Number.EPSILON)*100)/100;
 
-  const MODES=['simulated','whatsapp','link'];
+  const MODES=['simulated','whatsapp','link','online'];
   const DEFAULTS=Object.freeze({
     enabled:false,
     currency:'EUR',
@@ -176,7 +176,24 @@
   }
   const pad2=n=>String(n).padStart(2,'0');
   const dayKey=(d=new Date())=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
-  const inBag=(bag,dishId)=>(Array.isArray(bag)?bag:[]).reduce((s,l)=>s+(l&&l.dishId===dishId?Math.max(0,Math.floor(num(l.qty,0))):0),0);
+  /* FS05 · tipos de línea (menú combinado…). Una línea con `type` no es un plato: su adaptador
+     la valida, le pone precio y dice qué platos consume. Sin adaptador registrado la línea se
+     CONSERVA tal cual (no se descarta ni se cobra) hasta que alguien sepa leerla. */
+  const LINE_TYPES=new Map();
+  const typed=l=>!!(l&&l.type&&l.type!=='dish');
+  function registerLineType(type,adapter){
+    if(!type||type==='dish'||!adapter||typeof adapter.price!=='function')return false;
+    LINE_TYPES.set(String(type),adapter);return true;
+  }
+  const lineType=type=>LINE_TYPES.get(String(type))||null;
+  /* platos que consume una línea: un plato se consume a sí mismo; un combo, sus componentes */
+  function consumes(l){
+    if(!l)return [];
+    if(!typed(l))return l.dishId?[{dishId:l.dishId,qty:Math.max(0,Math.floor(num(l.qty,0)))}]:[];
+    const a=lineType(l.type);
+    return a&&typeof a.components==='function'?a.components(l):[];
+  }
+  const inBag=(bag,dishId)=>(Array.isArray(bag)?bag:[]).reduce((s,l)=>s+consumes(l).filter(x=>x.dishId===dishId).reduce((a,x)=>a+Math.max(0,Math.floor(num(x.qty,0))),0),0);
   /* null = sin límite (hornada apagada o plato sin unidades) */
   function batchLeft(cfg,dishId,{sold={},bag=[]}={}){
     const c=cfg&&cfg.batch?cfg:normalize(cfg);const b=c.batch;
@@ -201,6 +218,12 @@
     for(const id of Object.keys(b.units)){
       let room=Math.max(0,b.units[id]-Math.max(0,Math.floor(num(sold?.[id],0)))),total=inBag(list,id);
       for(let i=list.length-1;i>=0&&total>room;i--){
+        if(typed(list[i])){
+          /* un menú pierde unidades enteras: nunca queda medio menú */
+          const per=consumes({...list[i],qty:1}).filter(x=>x.dishId===id).reduce((a,x)=>a+x.qty,0);
+          if(!per)continue;
+          const cut=Math.min(list[i].qty,Math.ceil((total-room)/per));list[i]={...list[i],qty:list[i].qty-cut};total-=cut*per;continue;
+        }
         if(list[i].dishId!==id)continue;
         const cut=Math.min(list[i].qty,total-room);list[i]={...list[i],qty:list[i].qty-cut};total-=cut;
       }
@@ -210,7 +233,7 @@
   /* lo vendido en un pedido confirmado se suma a lo vendido hoy */
   function addSold(sold,lines){
     const out={...(sold&&typeof sold==='object'?sold:{})};
-    (lines||[]).forEach(l=>{if(l&&l.dishId)out[l.dishId]=Math.max(0,Math.floor(num(out[l.dishId],0)))+Math.max(0,Math.floor(num(l.qty,0)))});
+    (lines||[]).forEach(l=>consumes(l).forEach(x=>{out[x.dishId]=Math.max(0,Math.floor(num(out[x.dishId],0)))+Math.max(0,Math.floor(num(x.qty,0)))}));
     return out;
   }
   /* lista guardada → la lista con las unidades de un plato cambiadas (vacío = sin límite: sale de la lista) */
@@ -218,6 +241,13 @@
     const list=(Array.isArray(items)?items:Object.entries(items&&typeof items==='object'?items:{}).map(([d,u])=>({dishId:d,units:u}))).filter(e=>e&&e.dishId!==dishId);
     const n=units(value);
     return n===null?list:[...list,{dishId,units:n}];
+  }
+
+  /* Disponibilidad manual: independiente del contador de hornada. */
+  function withUnavailable(items,dishId,unavailable=true){
+    const id=text(dishId);
+    const list=[...new Set((Array.isArray(items)?items:[]).map(text).filter(Boolean))].filter(value=>value!==id);
+    return id&&unavailable?[...list,id]:list;
   }
 
   /* ---------- bebidas de la Bodega (Class 36) ----------
@@ -287,15 +317,25 @@
 
   /* ---------- bolsa ---------- */
   /* sin variante, la clave es la de siempre (las bolsas guardadas siguen valiendo) */
-  const lineKey=(dishId,extras=[],variant='')=>[variant?`${dishId}@${variant}`:dishId,...[...new Set(extras)].sort()].join('|');
-  function add(bag,{dishId,qty=1,extras=[],variant=''}){
+  /* FS04 · instrucción opcional por línea («sin cebolla»): una línea, 200 caracteres como
+     máximo, sin caracteres de control. Dos líneas iguales con notas distintas son dos líneas.
+     Sin nota la clave no cambia. La nota no va a analítica ni al proyecto: vive en la bolsa. */
+  const NOTE_MAX=200;
+  const lineNote=v=>String(v??'').replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,NOTE_MAX).trim();
+  const noteTag=n=>{let h=2166136261;for(const ch of n){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+  const lineKey=(dishId,extras=[],variant='',note='')=>{
+    const k=[variant?`${dishId}@${variant}`:dishId,...[...new Set(extras)].sort()].join('|');
+    const n=lineNote(note);return n?`${k}#${noteTag(n)}`:k;
+  };
+  function add(bag,{dishId,qty=1,extras=[],variant='',note=''}){
     const list=Array.isArray(bag)?clone(bag):[];
     const q=Math.max(1,Math.floor(num(qty,1)));
     const ex=[...new Set(extras)].sort();
     const v=text(variant);
-    const key=lineKey(dishId,ex,v);
+    const n=lineNote(note);
+    const key=lineKey(dishId,ex,v,n);
     const hit=list.find(l=>l.key===key);
-    if(hit)hit.qty+=q;else list.push({key,dishId,extras:ex,qty:q,...(v?{variant:v}:{})});
+    if(hit)hit.qty+=q;else list.push({key,dishId,extras:ex,qty:q,...(v?{variant:v}:{}),...(n?{note:n}:{})});
     return list;
   }
   function setQty(bag,key,qty){
@@ -303,14 +343,47 @@
     return (bag||[]).map(l=>l.key===key?{...l,qty:q}:l).filter(l=>l.qty>0);
   }
   const remove=(bag,key)=>(bag||[]).filter(l=>l.key!==key);
+  /* cambia la nota de una línea; si coincide con otra línea igual, se juntan */
+  function setNote(bag,key,note){
+    const list=Array.isArray(bag)?clone(bag):[];
+    const i=list.findIndex(l=>l.key===key);
+    if(i<0)return list;
+    const l=list[i],n=lineNote(note);
+    const nk=lineKey(l.dishId,l.extras||[],l.variant||'',n);
+    const next={...l,key:nk};if(n)next.note=n;else delete next.note;
+    const j=list.findIndex((x,k)=>k!==i&&x.key===nk);
+    if(j>=0){list[j]={...list[j],qty:list[j].qty+l.qty};list.splice(i,1)}else list[i]=next;
+    return list;
+  }
+  /* ¿se puede añadir esta combinación? Variante obligatoria sin elegir, extra agotado,
+     plato a consultar o apagado: se dice por qué y no se añade */
+  function canAdd(cat,{dishId,variant='',extras=[],requireVariant=false},cfg){
+    const d=cat.get(dishId);
+    if(!d)return {ok:false,reason:'missing'};
+    if(!d.orderable)return {ok:false,reason:d.reason||'unavailable'};
+    const vs=d.variants||[];
+    if(vs.length&&requireVariant&&!vs.some(v=>v.id===variant))return {ok:false,reason:'variant-required'};
+    const off=new Set((cfg&&cfg.labels?cfg:normalize(cfg)).unavailable);
+    const valid=new Set((d.extras||[]).map(x=>x.id));
+    const bad=[...new Set(extras)].find(id=>!valid.has(id)||off.has(id));
+    if(bad)return {ok:false,reason:'extra-unavailable',extra:bad};
+    if(unitPrice(cat,dishId,extras,variantOf(cat,dishId,variant))===null)return {ok:false,reason:'ask'};
+    return {ok:true,reason:''};
+  }
 
   /* lo que ya no está en la carta (o ya no se puede pedir) sale de la bolsa */
   function sanitize(bag,cat){
+    const list=Array.isArray(bag)?bag:[];
+    const kept=list.filter(typed).map(l=>{const a=lineType(l.type);return a&&typeof a.sanitize==='function'?a.sanitize(l,cat):l}).filter(l=>l&&num(l.qty,0)>0);
+    return sanitizeDishes(list.filter(l=>!typed(l)),cat).concat(kept);
+  }
+  function sanitizeDishes(bag,cat){
     return (Array.isArray(bag)?bag:[]).filter(l=>l&&cat.get(l.dishId)?.orderable&&num(l.qty,0)>0).map(l=>{
       const valid=new Set(extrasFor(cat,l.dishId).map(x=>x.id));
       const extras=[...new Set(l.extras||[])].filter(id=>valid.has(id)).sort();
       const variant=variantOf(cat,l.dishId,text(l.variant));
-      return {key:lineKey(l.dishId,extras,variant),dishId:l.dishId,extras,qty:Math.floor(num(l.qty,1)),...(variant?{variant}:{})};
+      const note=lineNote(l.note);
+      return {key:lineKey(l.dishId,extras,variant,note),dishId:l.dishId,extras,qty:Math.floor(num(l.qty,1)),...(variant?{variant}:{}),...(note?{note}:{})};
     }).reduce((acc,l)=>{const hit=acc.find(a=>a.key===l.key);if(hit)hit.qty+=l.qty;else acc.push(l);return acc},[]);
   }
 
@@ -329,12 +402,18 @@
   function totals(bag,cat,cfg){
     const c=cfg&&cfg.labels?cfg:normalize(cfg);
     const lines=sanitize(bag,cat).map(l=>{
+      if(typed(l)){
+        const a=lineType(l.type),p=a?a.price(l,cat,c):null;
+        if(!p||p.unit===null||p.unit===undefined)return null;   /* sin adaptador o sin precio: se guarda, no se cobra */
+        return {...l,name:p.name,image:p.image||'',extraLabels:p.labels||[],variantLabel:'',unit:round2(p.unit),total:round2(p.unit*l.qty),
+          ...(p.saving?{saving:round2(p.saving*l.qty)}:{})};
+      }
       const d=cat.get(l.dishId),ex=extrasFor(cat,l.dishId);
       const unit=unitPrice(cat,l.dishId,l.extras,l.variant);
       const variantLabel=l.variant?(d.variants||[]).find(v=>v.id===l.variant)?.label||'':'';
       return {...l,name:d.name,image:d.image,extraLabels:l.extras.map(id=>ex.find(x=>x.id===id)?.label).filter(Boolean),
         variantLabel,unit,total:round2(unit*l.qty)};
-    });
+    }).filter(Boolean);
     const subtotal=round2(lines.reduce((s,l)=>s+l.total,0));
     const count=lines.reduce((s,l)=>s+l.qty,0);
     const g=c.goal;
@@ -347,14 +426,21 @@
   }
 
   /* ---------- salida ---------- */
-  function orderText(t,cfg,{name='',note='',ref=''}={}){
+  /* FS07 · `adjust` (opcional): {lines:[[etiqueta,céntimos]], totalLabel, totalMinor, note} → desglose tras el subtotal */
+  function orderText(t,cfg,{name='',note='',ref='',adjust=null}={}){
     const c=cfg&&cfg.labels?cfg:normalize(cfg);
     const out=[c.output.whatsapp.intro,''];
     t.lines.forEach(l=>{
       out.push(`${l.qty} × ${l.name}${l.variantLabel?` (${l.variantLabel})`:''} — ${format(l.total,c)}`);
       if(l.extraLabels.length)out.push(`   + ${l.extraLabels.join(', ')}`);
+      if(l.note)out.push(`   · ${l.note}`);
     });
     out.push('',`${c.labels.total}: ${format(t.subtotal,c)}`);
+    if(adjust&&Array.isArray(adjust.lines)){
+      adjust.lines.forEach(([label,minor])=>out.push(`${text(label)}: ${format(minor/100,c)}`));
+      if(adjust.totalLabel)out.push(`${text(adjust.totalLabel)}: ${format(adjust.totalMinor/100,c)}`);
+      if(text(adjust.note))out.push(text(adjust.note));
+    }
     if(t.goal.reached)out.push(t.goal.text);
     if(text(name))out.push(`${c.labels.name.replace(/\s*\(.*\)$/,'')}: ${text(name)}`);
     if(text(note))out.push(`${c.labels.note.replace(/\s*\(.*\)$/,'')}: ${text(note)}`);
@@ -386,9 +472,9 @@
     return Array.isArray(options)&&options.length?[...list,{dishId:id,options}]:list;
   }
 
-  const api=Object.freeze({rawDishExtras,withDishExtras,rawDishVariants,withDishVariants,variantsFor,variantOf,DEFAULTS,MODES,parsePrice,format,normalize,catalog,extrasFor,lineKey,add,setQty,remove,
+  const api=Object.freeze({rawDishExtras,withDishExtras,rawDishVariants,withDishVariants,variantsFor,variantOf,DEFAULTS,MODES,parsePrice,format,normalize,catalog,extrasFor,lineKey,add,setQty,remove,NOTE_MAX,lineNote,setNote,canAdd,registerLineType,lineType,consumes,
     sanitize,unitPrice,totals,orderText,phoneDigits,validPhone,whatsappUrl,validLink,reference,fill,
-    dayKey,inBag,batchLeft,batchInfo,clampBag,addSold,withBatchUnits,
+    dayKey,inBag,batchLeft,batchInfo,clampBag,addSold,withBatchUnits,withUnavailable,
     DRINK_PREFIX,SERVINGS,drinkId,isDrink,drinks});
   if(typeof window!=='undefined')window.RestaurantOrderModel=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;

@@ -1,0 +1,131 @@
+/* FS10 · Resumen y presupuesto — CONTRATO y ADAPTADOR EN MEMORIA (puro, sin red).
+
+   El presupuesto real lo crea el servidor (POST /api/quotes, docs/FOOD-STUDIO.md §9) y depende
+   de la ficha 05 (servidor), de 21/22 (franjas) y de 41 (pagos). Este módulo fija qué debe
+   hacer ese servidor, para que la API se pruebe contra lo mismo:
+
+   · Precios, tarifas y descuentos salen SIEMPRE del catálogo y de la sede, nunca del cliente.
+   · Solo los datos necesarios: contacto mínimo; la dirección solo con reparto. Pasar de
+     reparto a recogida quita tarifa y dirección de la solicitud.
+   · Un reparto sin tarifa conocida no se puede confirmar (422).
+   · El presupuesto tiene id opaco, caducidad, moneda, revisión del catálogo y un resumen
+     (`digest`) de lo que el cliente ha visto. Si al confirmar cambió el precio, la revisión o la
+     franja, responde 409 con las diferencias y un digest nuevo: el cliente acepta y repite.
+   · El cupón se canjea al confirmar, dentro de la misma operación que reserva la franja; si
+     algo falla no queda nada a medias. Confirmar dos veces el mismo presupuesto devuelve lo
+     mismo y no canjea ni reserva otra vez.
+   · Códigos: 201 creado · 200 confirmado · 409 cambio o conflicto · 410 caducado ·
+     422 elección imposible. (429 y 503 son del servidor real.) */
+import {breakdown,codeOf} from './promotions.mjs';
+import {evaluate,nextSlot,localParts} from './locations.mjs';
+
+const text=v=>String(v??'').trim();
+const MAX_QTY=50;
+const CONTACT=['name','phone','email'];
+const ADDRESS=['street','postcode','floor','notes'];
+
+/* solicitud mínima: recorta todo lo que el servidor no necesita */
+export function requestBody(raw={}){
+  const mode=raw.mode==='delivery'?'delivery':'pickup';
+  const contact={};for(const k of CONTACT){const v=text(raw.contact?.[k]);if(v)contact[k]=v.slice(0,120)}
+  if(raw.contact?.reviewConsent===true)contact.reviewConsent=true;   /* casilla aparte: acepta que le pidamos opinión tras el pedido */
+  const body={locationId:text(raw.locationId),revision:Number.isInteger(raw.revision)?raw.revision:null,mode,slot:text(raw.slot)||null,
+    lines:(Array.isArray(raw.lines)?raw.lines:[]).map(l=>({kind:l?.kind==='combo'?'combo':'item',id:text(l?.id),qty:l?.qty})),
+    coupon:codeOf(raw.coupon)||null,contact};
+  if(mode==='delivery'){const a={};for(const k of ADDRESS){const v=text(raw.address?.[k]);if(v)a[k]=v.slice(0,k==='notes'?120:160)}body.address=a}
+  return body;   /* sin precios ni tarifas: si el cliente los manda, aquí desaparecen */
+}
+
+const digestOf=q=>JSON.stringify([q.locationId,q.revision,q.mode,q.slot,q.lines.map(l=>[l.kind,l.id,l.qty,l.unitMinor]),q.breakdown.totalMinor,q.breakdown.applied.map(a=>a.code)]);
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+
+/* catalogs: Map locationId → {revision, currency, items: Map id→{priceMinor, orderable, name}, offers?: Map id→{priceMinor, orderable, name}}
+   sites: sedes normalizadas (locations.mjs) · promos: normalizadas (promotions.mjs) · redemptions: memoryRedemptions() */
+const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
+export const quoteDigest=q=>hash(digestOf(q));
+/* diferencias que ve el cliente cuando el presupuesto cambió al confirmar */
+export function quoteDiff(before,after){
+  const prev=new Map(before.lines.map(l=>[l.kind+':'+l.id,l.unitMinor]));
+  return {lines:after.lines.filter(l=>prev.get(l.kind+':'+l.id)!==l.unitMinor).map(l=>({id:l.id,fromMinor:prev.get(l.kind+':'+l.id),toMinor:l.unitMinor})),
+    slot:after.slot!==before.slot?{from:before.slot,to:after.slot}:null,revision:after.revision!==before.revision?{from:before.revision,to:after.revision}:null,
+    totalMinor:{from:before.breakdown.totalMinor,to:after.breakdown.totalMinor}};
+}
+
+/* Cálculo puro de un presupuesto: lo usan el adaptador en memoria y el servidor (server/quotes.mjs).
+   usedCount(code): canjes ya hechos del cupón (para los cupones de usos limitados). */
+export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=new Map(),now=()=>Date.now(),usedCount=()=>0}){
+    const site=sites.find(s=>s.id===body.locationId);
+    const cat=catalogs.get(body.locationId);
+    if(!site||!cat)return fail(422,'location');
+    if(!body.lines.length)return fail(422,'empty');
+    const lines=[];
+    for(const l of body.lines){
+      if(!Number.isInteger(l.qty)||l.qty<1||l.qty>MAX_QTY)return fail(422,'qty',{id:l.id});
+      const src=(l.kind==='combo'?cat.offers:cat.items)?.get(l.id);
+      if(!src)return fail(422,'unknown-item',{id:l.id});
+      if(!src.orderable||!Number.isInteger(src.priceMinor))return fail(422,'not-orderable',{id:l.id});
+      lines.push({kind:l.kind,id:l.id,name:src.name||l.id,qty:l.qty,unitMinor:src.priceMinor,totalMinor:src.priceMinor*l.qty});
+    }
+    const ev=evaluate(site,{postcode:body.address?.postcode||[...site.postcodes][0]||'',mode:body.mode,now:now(),booked});
+    if(body.mode==='delivery'){
+      if(!body.address?.street||!body.address?.postcode)return fail(422,'address');
+      if(!ev.available&&['mode-off','no-delivery-zone','no-fee'].includes(ev.reason))return fail(422,ev.reason);
+    }
+    if(!CONTACT.some(k=>body.contact[k]))return fail(422,'contact');
+    /* franja: la pedida si sigue libre, o la primera libre */
+    const slotOk=s=>{if(!s)return false;const t=Date.parse(s);if(!Number.isFinite(t)||t<now()+site.prepMinutes*60000)return false;
+      const lp=localParts(t,site.timezone);if(lp.minutes%site.slotMinutes)return false;
+      return evaluate({...site,prepMinutes:0},{postcode:'',mode:'pickup',now:t,booked}).nextSlot?.start===new Date(t).toISOString()};
+    const slot=slotOk(body.slot)?new Date(Date.parse(body.slot)).toISOString():ev.nextSlot?.start||null;
+    if(!slot)return fail(409,'no-slot',{reason2:ev.reason});
+    const d=breakdown({lines:lines.map(l=>({...l,dishId:l.id})),promos,codes:body.coupon?[body.coupon]:[],fulfilment:body.mode,
+      deliveryFeeMinor:site.delivery.feeMinor??0,taxPercent,
+      context:{today:localParts(now(),site.timezone).date,locationId:site.id,usedCount}});
+    if(body.coupon&&!d.applied.length)return fail(422,'coupon',{detail:d.rejected[0]});
+    return {ok:true,site,cat,q:{locationId:site.id,revision:cat.revision,currency:site.currency,mode:body.mode,slot,lines,breakdown:d,
+      contact:body.contact,...(body.mode==='delivery'?{address:body.address}:{}),coupon:body.coupon}};
+}
+
+export function memoryQuotes({catalogs,sites,promos=[],taxPercent=0,redemptions,booked=new Map(),now=()=>Date.now(),ttlMs=10*60000,ids=null}){
+  const quotes=new Map(),confirmed=new Map();
+  let seq=0;const newId=ids||(()=>'q_'+hash(String(now())+':'+(++seq)+':'+Math.random()));
+  const price=body=>priceQuote(body,{catalogs,sites,promos,taxPercent,booked,now,usedCount:c=>redemptions.count(c)});
+
+  return {
+    /* POST /api/quotes */
+    create(raw){
+      const body=requestBody(raw);
+      const cat=catalogs.get(body.locationId);
+      if(cat&&body.revision!==null&&body.revision!==cat.revision)return fail(409,'revision',{revision:cat.revision});
+      const r=price(body);if(!r.ok)return r;
+      const id=newId(),q={...r.q,id,expiresAt:new Date(now()+ttlMs).toISOString()};
+      q.digest=hash(digestOf(q));quotes.set(id,{body,q});
+      return {status:201,ok:true,quote:structuredClone(q)};
+    },
+    /* POST /api/quotes/{id}/confirm — accept: el digest que el cliente ha visto */
+    confirm(id,{accept}={}){
+      if(confirmed.has(id))return structuredClone(confirmed.get(id));          /* repetir no duplica */
+      const e=quotes.get(id);if(!e)return fail(404,'not-found');
+      if(now()>Date.parse(e.q.expiresAt))return fail(410,'expired');
+      const fresh=price({...e.body,revision:null,slot:e.q.slot});
+      if(!fresh.ok)return fresh;
+      const nq={...e.q,...fresh.q,id,expiresAt:e.q.expiresAt};nq.digest=hash(digestOf(nq));
+      if(nq.digest!==accept){
+        const diff=quoteDiff(e.q,nq);
+        quotes.set(id,{body:e.body,q:nq});
+        return fail(409,'changed',{diff,quote:structuredClone(nq)});
+      }
+      /* operación única: comprobar todo y después escribir (cupón + franja) */
+      const site=sites.find(s=>s.id===nq.locationId),slots=booked.get(site.id)||new Map();
+      if((slots.get(nq.slot)||0)>=site.capacityPerSlot)return fail(409,'slot-full');
+      const promo=nq.coupon&&promos.find(p=>p.code===nq.breakdown.applied[0]?.code);
+      if(promo&&promo.maxUses&&redemptions.count(promo.code)>=promo.maxUses)return fail(409,'coupon-used');
+      if(promo){const r=redemptions.redeem(promo.code,id,promo.maxUses||0);if(!r.ok)return fail(409,'coupon-used')}
+      slots.set(nq.slot,(slots.get(nq.slot)||0)+1);booked.set(site.id,slots);
+      const res={status:200,ok:true,confirmation:{quoteId:id,totalMinor:nq.breakdown.totalMinor,currency:nq.currency,slot:nq.slot,mode:nq.mode}};
+      confirmed.set(id,res);quotes.delete(id);
+      return structuredClone(res);
+    },
+    peek:id=>quotes.get(id)&&structuredClone(quotes.get(id).q)
+  };
+}

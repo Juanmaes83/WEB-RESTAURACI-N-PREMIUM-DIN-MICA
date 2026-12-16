@@ -52,6 +52,9 @@ const priceOf=s=>Number(String(s).replace(/[^0-9,.]/g,'').replace(',','.'));
     t.lines.length===2&&t.lines[0].qty===3&&t.lines[0].unit===37&&t.lines[1].qty===2&&t.subtotal===167&&t.count===5,
     JSON.stringify(t.lines.map(l=>[l.key,l.qty,l.unit])));
   check('modelo · «a consultar», no disponible y apagado no se pueden pedir',!cat.get('b').orderable&&cat.get('b').reason==='ask'&&!cat.get('c').orderable&&cat.get('c').reason==='unavailable'&&!cat.has('d'));
+  check('modelo · disponibilidad manual sin duplicados y separada de hornada',
+    JSON.stringify(M.withUnavailable(['a','a','b'],'a',true))==='["b","a"]'
+    &&JSON.stringify(M.withUnavailable(['a','b'],'a',false))==='["b"]');
   check('modelo · objetivo alcanzado y texto',t.goal.reached&&/postre/.test(t.goal.text)&&M.totals([{key:'a',dishId:'a',extras:[],qty:1}],cat,cfg).goal.text.includes(euro(32)));
   const txt=M.orderText(t,cfg,{name:'Ana',note:'Sin cebolla',ref:'P-0001'});
   check('modelo · el texto del pedido lleva líneas, extras, total, nombre y nota',/3 × Plato A/.test(txt)&&/\+ Extra/.test(txt)&&txt.includes(euro(167))&&/Ana/.test(txt)&&/Sin cebolla/.test(txt));
@@ -328,6 +331,8 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
   await page.waitForSelector('#studio section.ord-s-panel:not([hidden])');
   await page.locator(`#studio [data-ord-path="${KEY}.enabled"]`).check();
   await ready(page);
+  /* el estado deja de decir «Sin publicar» aunque el foco siga en la casilla (fallo visto en Preview el 16/12) */
+  await page.waitForFunction(()=>/^Publicado/.test(document.querySelector('#studio [data-ord-status]')?.textContent||''),null,{timeout:8000});
   const A=await page.evaluate(()=>window.RestaurantStudioConfig.get('dishes').filter(d=>d.enabled!==false)[0].id);
   const card=page.locator(`#studio details[data-ord-dish="${A}"]`);
   if(!await card.evaluate(d=>d.open))await card.locator('summary').click();
@@ -339,9 +344,13 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
   await page.waitForFunction(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id).length===2,[KEY,A]);
   /* el Studio se repinta en el siguiente frame (restaurant:config-applied → rAF): esperar al campo, no sólo a la configuración */
   await card.locator(`[data-ord-variant-label="${A}:1"]`).waitFor({timeout:10000});
-  await card.locator(`[data-ord-variant-price="${A}:0"]`).fill('12,50');await card.locator(`[data-ord-variant-price="${A}:0"]`).dispatchEvent('change');
-  await card.locator(`[data-ord-variant-label="${A}:1"]`).fill('Entera');await card.locator(`[data-ord-variant-label="${A}:1"]`).dispatchEvent('change');
-  await card.locator(`[data-ord-variant-price="${A}:1"]`).fill('21');await card.locator(`[data-ord-variant-price="${A}:1"]`).dispatchEvent('change');
+  /* cada cambio repinta el Studio en el siguiente frame: si el repintado sustituye el campo entre «fill» y «change», el valor se pierde.
+     Se escribe un campo, se espera a verlo en la configuración y se reintenta (hasta 3 veces) antes de pasar al siguiente. */
+  const variantIs=(i,field,value)=>page.waitForFunction(([k,id,i,field,value])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id)[i]?.[field]===value,[KEY,A,i,field,value],{timeout:2500}).then(()=>true,()=>false);
+  const commitVariant=async(attr,i,text,field,value)=>{for(let n=0;n<3;n++){const f=card.locator(`[${attr}="${A}:${i}"]`);await f.fill(text);await f.dispatchEvent('change');if(await variantIs(i,field,value))return;}};
+  await commitVariant('data-ord-variant-price',0,'12,50','price',12.5);
+  await commitVariant('data-ord-variant-label',1,'Entera','label','Entera');
+  await commitVariant('data-ord-variant-price',1,'21','price',21);
   await page.waitForFunction(([k,id])=>{const v=window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id);return v[0]?.price===12.5&&v[1]?.label==='Entera'&&v[1]?.price===21},[KEY,A],{timeout:5000}).catch(()=>{});
   const saved=await page.evaluate(([k,id])=>window.RestaurantOrderModel.rawDishVariants(window.RestaurantStudioConfig.get(`${k}.variants`),id),[KEY,A]);
   check('variantes · Studio: «Añadir variante» dos veces, etiqueta y precio se guardan en la configuración',
@@ -426,11 +435,23 @@ const block=page=>page.evaluate(()=>{const b=document.querySelector('[data-order
   await card.locator(`[data-ord-extra-price="${B}:${nB}"]`).fill('4,5');
   await card.locator(`[data-ord-extra-price="${B}:${nB}"]`).dispatchEvent('change');
   await page.waitForFunction(([k,id,t])=>window.RestaurantOrderModel.rawDishExtras(window.RestaurantStudioConfig.get(`${k}.dishExtras`),id).some(x=>x.label===t&&x.price===4.5),[KEY,B,NEW]);
-  {const cA=page.locator(`#studio details[data-ord-dish="${A}"]`);if(!await cA.evaluate(d=>d.open))await cA.locator('summary').click()}
-  await page.locator(`#studio [data-ord-orderable="${A}"]`).uncheck();
-  await page.waitForFunction(([k,id])=>(window.RestaurantStudioConfig.get(`${k}.unavailable`)||[]).includes(id),[KEY,A]);
+  await page.evaluate(id=>window.RestaurantOrder.add(id),A);
+  check('Studio · preparación: el plato disponible entra en la bolsa',(await st(page)).count===1,A);
+  await page.locator(`#studio [data-ord-availability="${A}"]`).click();
+  await page.waitForFunction(([k,id])=>(window.RestaurantStudioConfig.get(`${k}.unavailable`)||[]).includes(id)&&window.RestaurantOrder.state().count===0,[KEY,A]);
+  await page.evaluate(()=>{
+    const C=window.RestaurantStudioConfig,current=C.get('modules.cellar')||{};
+    C.set('modules.cellar',{...current,enabled:true,wines:[{id:'qa-vino',name:'Vino QA',glass:'6 €',bottle:'24 €'}]});
+  });
+  const wine='bodega:qa-vino:copa';
+  await page.locator(`#studio [data-ord-availability="${wine}"]`).waitFor();
+  await page.locator(`#studio [data-ord-availability="${wine}"]`).click();
+  await page.waitForFunction(([k,id])=>(window.RestaurantStudioConfig.get(`${k}.unavailable`)||[]).includes(id),[KEY,wine]);
   await page.locator('#studio section.ord-s-panel').screenshot({path:path.join(OUT,'s-01-studio-control.png')});
-  check('Studio · extra común, extra propio (4,5 → 4.5) y plato no disponible',true,`${A} no disponible · ${B} + «${NEW}»`);
+  check('Studio · un toque retira plato y vino; una cesta abierta se limpia',
+    await page.locator(`#studio [data-ord-availability="${A}"][aria-pressed="true"]`).isVisible()
+    &&await page.locator(`#studio [data-ord-availability="${wine}"][aria-pressed="true"]`).isVisible(),
+    `${A} y ${wine} no disponibles · ${B} + «${NEW}»`);
 
   await page.locator(`#studio [data-ord-show="${B}"]`).click();
   await page.waitForFunction(id=>!document.body.classList.contains('studio-open')&&document.documentElement.dataset.dishDetail==='open'&&document.querySelector('[data-order-block]')?.dataset.dish===id,B,{timeout:15000}).catch(()=>{});

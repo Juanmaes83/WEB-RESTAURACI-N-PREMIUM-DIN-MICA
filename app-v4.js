@@ -33,7 +33,7 @@
   }
   function scheduleSave(delay=450){cloud?.changed();clearTimeout(saveTimer);const revision=++saveRevision;setStatus('saving','Guardando…');saveTimer=setTimeout(()=>saveNow(revision),delay)}
   function snapshot(){history.push(JSON.stringify(config));if(history.length>50)history.shift();future=[];}
-  function mutate(fn,{immediate=false}={}){snapshot();fn();applyAll();if(immediate){cloud?.changed();const revision=++saveRevision;saveNow(revision)}else scheduleSave()}
+  function mutate(fn,{immediate=false,history=true}={}){if(history!==false)snapshot();fn();applyAll();if(immediate){cloud?.changed();const revision=++saveRevision;saveNow(revision)}else scheduleSave()}
 
   async function boot(){
     setStatus('saving','Cargando proyecto…');
@@ -217,7 +217,7 @@
   window.RestaurantStudioConfig={
     get:path=>pathGet(config,path),
     set(path,value){mutate(()=>pathSet(config,path,value))},
-    patch(entries,{immediate=false}={}){mutate(()=>{for(const [path,value] of Object.entries(entries||{}))pathSet(config,path,value)},{immediate})},
+    patch(entries,{immediate=false,history=true}={}){mutate(()=>{for(const [path,value] of Object.entries(entries||{}))pathSet(config,path,value)},{immediate,history})},
     /* Preview/import hydration contract: replace the whole Project State in memory,
        reconcile derived state once and render once. This prevents transient mixed
        snapshots (brand from N+1 with SEO from N) without creating a second store. */

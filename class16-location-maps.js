@@ -32,7 +32,7 @@
   const safeText = (value) => String(value ?? '').trim();
   const allowedPresets = new Set(['split-editorial', 'full-width', 'minimal']);
   const allowedModes = new Set(['address', 'url', 'embed']);
-  const allowedPrivacy = new Set(['click', 'auto']);
+  const allowedPrivacy = new Set(['click']);
 
   function normalizeConfig(input = {}) {
     const base = clone(DEFAULTS);
@@ -103,7 +103,13 @@
   /* Class 20: same renderer; config is an applied snapshot, never a store. */
   if (!root || !mount) return;
   let config = normalizeConfig({ ...clone(DEFAULTS), enabled: !production });
-  let mapLoaded = false;
+  let mapLoaded = false, declined = false;
+  function chooseMap(show) {
+    mapLoaded = show;
+    declined = !show;
+    render();
+    mount.querySelector(show ? '.lm-revoke' : '.lm-load-map')?.focus({preventScroll:true});
+  }
   const fields = form ? {
     enabled: form.querySelector('[name="enabled"]'),
     title: form.querySelector('[name="title"]'),
@@ -184,36 +190,40 @@
     shell.appendChild(decor);
 
     const mapUrl = deriveEmbedUrl(config);
-    if (config.maps.privacyMode === 'auto') mapLoaded = true;
-
     if (mapLoaded && mapUrl) {
       const frame = document.createElement('iframe');
       frame.className = 'lm-map-frame';
       frame.title = `Mapa de ${config.address.city || 'la ubicación'}`;
       frame.loading = 'lazy';
-      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.referrerPolicy = 'no-referrer';
       frame.src = mapUrl;
       frame.setAttribute('allowfullscreen', '');
       frame.addEventListener('error', () => {
         mapLoaded = false;
         render();
       });
-      shell.appendChild(frame);
+      const revoke = el('button', 'lm-load-map lm-revoke', 'Cerrar y retirar permiso');
+      revoke.type = 'button';
+      revoke.addEventListener('click', () => chooseMap(false));
+      shell.append(revoke, frame);
     } else {
       const placeholder = el('div', 'lm-map-placeholder');
       placeholder.append(
         el('span', 'lm-map-city', (config.address.city || 'UBICACIÓN').toUpperCase()),
         el('strong', '', 'Tu mesa está más cerca de lo que parece.'),
-        el('p', '', config.maps.privacyMode === 'click' ? 'El mapa de Google sólo se carga cuando tú lo decides.' : 'Mapa disponible cuando la ubicación está completa.')
+        el('p', '', declined ? 'Google Maps está desactivado. Puedes consultar la dirección sin cargar el mapa.' : 'Al mostrar el mapa, Google recibirá tu dirección IP. Puedes seguir sin cargarlo.')
       );
       if (mapUrl) {
         const load = el('button', 'lm-load-map', 'Mostrar Google Maps');
         load.type = 'button';
-        load.addEventListener('click', () => {
-          mapLoaded = true;
-          render();
-        });
+        load.addEventListener('click', () => chooseMap(true));
         placeholder.appendChild(load);
+        if (!declined) {
+          const decline = el('button', 'lm-load-map lm-decline', 'Continuar sin mapa');
+          decline.type = 'button';
+          decline.addEventListener('click', () => chooseMap(false));
+          placeholder.appendChild(decline);
+        }
       }
       shell.appendChild(placeholder);
     }
