@@ -4,6 +4,7 @@ on:
     paths:
       - 'commerce/**'
       - 'class4-runtime-guard.js'
+      - 'class6-product.js'
       - 'class32-order-model.js'
       - 'class32-order-engine.js'
       - 'kitchen-review.mjs'
@@ -37,6 +38,7 @@ jobs:
       - run: QA_DIR=qa-fs07 node tests/fs07-bolsa-e2e.mjs
       - run: FS07_MODE=local node tests/fs07-bolsa-e2e.mjs
       - run: node tests/fs06-movil-e2e.mjs
+      - run: node tests/fs06-doble-cierre-e2e.mjs
       - run: node tests/fs05-combo-e2e.mjs
       - run: node tests/fs04-ficha-e2e.mjs
       - run: node tests/fs03-blocks-e2e.mjs

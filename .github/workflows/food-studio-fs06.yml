@@ -4,6 +4,7 @@ on:
     paths:
       - 'commerce/**'
       - 'class4-runtime-guard.js'
+      - 'class6-product.js'
       - 'class32-order-model.js'
       - 'class32-order-engine.js'
       - 'kitchen-review.mjs'
@@ -26,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check class4-runtime-guard.js && node --check commerce/storefront.mjs && node --check commerce/catalog.mjs && node --check commerce/catalog-admin.mjs && node --check commerce/catalog-studio.mjs && node --check commerce/blocks.mjs && node --check commerce/blocks-studio.mjs && node --check commerce/detail-tabs.mjs && node --check class32-order-model.js && node --check class32-order-engine.js && node --check commerce/combo.mjs && node --check commerce/combo-order.mjs && node --check commerce/combo-studio.mjs && node --check commerce/theme.mjs && node --check commerce/theme-studio.mjs && node --check commerce/i18n.mjs && node --check commerce/mobile-bar.mjs
+      - run: node --check class4-runtime-guard.js && node --check class6-product.js && node --check commerce/storefront.mjs && node --check commerce/catalog.mjs && node --check commerce/catalog-admin.mjs && node --check commerce/catalog-studio.mjs && node --check commerce/blocks.mjs && node --check commerce/blocks-studio.mjs && node --check commerce/detail-tabs.mjs && node --check class32-order-model.js && node --check class32-order-engine.js && node --check commerce/combo.mjs && node --check commerce/combo-order.mjs && node --check commerce/combo-studio.mjs && node --check commerce/theme.mjs && node --check commerce/theme-studio.mjs && node --check commerce/i18n.mjs && node --check commerce/mobile-bar.mjs
       - run: node tests/fs01-catalog.mjs && node tests/fs02-catalog-admin.mjs && node tests/fs03-blocks.mjs && node tests/fs04-line-notes.mjs && node tests/fs05-combo.mjs && node tests/fs06-theme-i18n.mjs
       - uses: actions/cache@v4
         with:
@@ -36,6 +37,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: QA_DIR=qa-fs06 node tests/fs06-movil-e2e.mjs
       - run: FS06_MODE=local node tests/fs06-movil-e2e.mjs
+      - run: node tests/fs06-doble-cierre-e2e.mjs
       - run: node tests/fs05-combo-e2e.mjs
       - run: node tests/fs04-ficha-e2e.mjs
       - run: node tests/fs03-blocks-e2e.mjs

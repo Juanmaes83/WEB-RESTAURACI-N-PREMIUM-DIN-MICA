@@ -155,7 +155,10 @@
   }
   function closeOwnedDetail(){
     if(!ownedDetailSource)return false;
-    const detail=$('#dish-detail'),source=ownedDetailSource.node,state=window.Flip?Flip.getState(source):null,record=ownedDetailSource;
+    const detail=$('#dish-detail'),record=ownedDetailSource,source=record.node,state=window.Flip?Flip.getState(source):null;
+    /* Flip.getState completa al instante un Flip que siga en curso sobre el plato: si era un cierre
+       anterior (doble Escape o clic + Escape en menos de 0,62 s), su `done` ya cerró la ficha. */
+    if(ownedDetailSource!==record)return true;
     if(record.next&&record.next.parentNode===record.parent)record.parent.insertBefore(source,record.next);else record.parent.appendChild(source);
     const done=()=>{detail.classList.remove('is-open');detail.setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');ownedDetailSource=null;publishDetailState(detail);scheduleApply(40);bindDishButtons()};
     if(state&&window.Flip)Flip.from(state,{duration:.62,ease:'power3.inOut',absolute:true,scale:true,onComplete:done});else done();
