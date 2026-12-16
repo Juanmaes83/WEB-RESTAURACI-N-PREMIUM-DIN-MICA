@@ -35,6 +35,8 @@ on:
       - 'studio-summary.mjs'
       - 'server/places.mjs'
       - 'studio-reviews.mjs'
+      - 'server/square.mjs'
+      - 'tests/square-*.mjs'
       - 'opinion.html'
       - 'opinion.mjs'
       - 'vendor/qrcode-generator.js'
@@ -69,7 +71,7 @@ jobs:
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save @electric-sql/pglite@0.6.3
-      - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs server/places.mjs studio-reviews.mjs opinion.mjs; do node --check "$f"; done
+      - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs server/places.mjs studio-reviews.mjs opinion.mjs server/square.mjs; do node --check "$f"; done
       - name: Contratos en memoria (sin cambios)
         run: node tests/fs10-quote.mjs && node tests/fs11-orders.mjs
       - name: FS10 contra Postgres con la carta publicada, rutas HTTP incluidas
@@ -90,6 +92,8 @@ jobs:
         run: node tests/fs16-owner-summary.mjs && node tests/fs16-summary-pg.mjs
       - name: FS13 · seguimiento del cliente (contrato + Postgres)
         run: node tests/fs13-tracking.mjs && node tests/fs13-tracking-pg.mjs
+      - name: Square (sandbox) → libro del TPV (Postgres)
+        run: node tests/square-56-pg.mjs
       - name: Ficha 56 · TPV (avisos firmados y cierre, Postgres)
         run: node tests/pos-56-pg.mjs
       - uses: actions/cache@v4

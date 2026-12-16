@@ -64,3 +64,11 @@ Los ids del TPV se traducen con una tabla por local (`mapping.products`, `mappin
 - Pruebas: `tests/pos-56-pg.mjs` (9/9 Postgres) y `tests/studio-kitchen-ui.mjs` (pantalla, 6/6).
 
 **Sigue bloqueado:** elegir el proveedor de TPV del local piloto y que admita avisos (webhooks). Sin eso no hay datos reales. La tabla de traducción de productos aún se guarda por API (`mapping`), sin pantalla.
+
+## Adaptador Square (sandbox, 16/12)
+
+- `server/square.mjs`: verifica `x-square-hmacsha256-signature` (HMAC-SHA256 en base64 de URL de notificación + cuerpo) y traduce `payment.updated` / `refund.updated` **COMPLETED** al libro (`sq-pay-<id>`, `sq-ref-<id>`, `source: tpv:square`). Fecha comercial en hora de Madrid. Se guarda el evento traducido: los reenvíos de Square con otra hora no duplican ni crean conflicto. Lo demás responde 200 «ignored».
+- Mismo `POST /api/pos?restaurant=<id>` (sin función nueva). El restaurante debe tener el TPV enlazado (Studio → TPV del local, origen `square`).
+- Variables del propietario (solo Preview): `SQUARE_WEBHOOK_SIGNATURE_KEY` (Signature key de la suscripción) y `SQUARE_WEBHOOK_URL` (la URL exacta dada de alta en Square, que entra en la firma).
+- Prueba: `tests/square-56-pg.mjs` 4/4 (firma, solo COMPLETED, reenvíos, devolución, conciliación y resumen del día).
+- Límite: Square no manda las líneas en `payment.updated`; la venta entra como una línea «square:venta». El detalle por producto necesitará leer el pedido con la API de Orders (token de sandbox).
