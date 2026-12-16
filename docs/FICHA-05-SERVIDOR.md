@@ -102,3 +102,10 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - **Alta desde Google** (Places API New, Text Search): «Añadir desde Google» busca por nombre y pueblo y crea el productor con nombre, zona y dirección para revisar. Sin ficha en Google, alta manual. No se copian fotos de Google (licencia). Va como `action:'places'` en `/api/kitchen` (dueño, encargado o editor) para no pasar de 12 funciones. Variable del propietario: `GOOGLE_PLACES_API_KEY` (solo Preview); sin ella el Studio lo explica y sigue el alta manual.
 - Pruebas: `tests/producers-32-e2e.mjs` 10/10 y `tests/places-google.mjs` 3/3.
 - **Google Business Profile:** solicitud de acceso a la API en manos del propietario (pasos dados el 16/12). Cuando la aprueben: lectura de reseñas y publicación de respuestas aprobadas.
+
+## Más reseñas: QR y página de opinión (16/12, tarde)
+
+- Studio → Proyecto → **«Conseguir más reseñas»** (`studio-reviews.mjs`): busca la ficha de Google del restaurante (misma búsqueda de Places) o pega su Place ID; se guarda en `modules.reviews.googlePlaceId`. Genera un **QR descargable (PNG)** para mesas, tickets y bolsas (`vendor/qrcode-generator.js`, MIT).
+- El QR abre **`opinion.html`**: a todos se les ofrece lo mismo —**«Dejar una reseña en Google»** o **«Escribir al restaurante en privado»** (llega al buzón «Mensajes» con consentimiento)—. Cumple las normas de Google: sin filtrar por valoración («review gating») y sin premios ni descuentos.
+- Pruebas: `tests/studio-kitchen-ui.mjs` 11/11 (QR, enlace con la ficha y página de opinión).
+- Siguiente en reseñas: petición por correo (Resend) tras pedido entregado **solo con consentimiento**, y lectura/respuesta automática cuando Google apruebe Business Profile.
