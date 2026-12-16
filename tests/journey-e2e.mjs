@@ -46,6 +46,8 @@ try{
  });
  const disabled=page.locator('button[data-order-checkout="whatsapp"]:disabled');
  await disabled.waitFor();
+ const launch=page.locator('#reading-open');
+ assert.equal(await launch.isVisible(),false,'La carta no debe tapar el total ni la salida');
  await disabled.evaluate(button=>button.click());
  const snapshot=()=>page.evaluate(()=>window.restaurantJourneyReport());
  assert.deepEqual(await snapshot(),{carta:1,plato:1,reserva:0,salidaPedido:0,salidaWhatsApp:0,ventas:null,reservasConfirmadas:null});
@@ -57,6 +59,7 @@ try{
  for(let i=0;i<2;i++){
    if(i)await page.evaluate(()=>window.RestaurantOrder.open());
    await checkout.waitFor();
+   assert.equal(await launch.isVisible(),false);
    if(!i && out)await page.screenshot({path:out+'/13-salida.png'});
    const popup=ctx.waitForEvent('page',{timeout:8000});
    const [tab]=await Promise.all([popup,checkout.click()]);
@@ -68,6 +71,7 @@ try{
    assert.deepEqual(await snapshot(),{carta:1,plato:1,reserva:0,salidaPedido:1,salidaWhatsApp:1,ventas:null,reservasConfirmadas:null});
    if(!i && out)await page.screenshot({path:out+'/13-tras-salida.png'});
    await back.click();
+   await launch.waitFor({state:'visible'});
  }
  assert.equal(exits.length,2);
  await page.locator('.reserve-open:visible').first().click();
