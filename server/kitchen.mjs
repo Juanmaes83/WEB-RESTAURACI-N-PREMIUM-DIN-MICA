@@ -24,7 +24,7 @@ function ingestRow(p,{tzOf}){
     contact:q.contact||b.contact||{},...(q.address?{address:q.address}:{}),kitchenNote:text(b.kitchenNote).slice(0,200)};
 }
 
-export function kitchenService({rpc,restaurantId,tzOf=()=>'Europe/Madrid',now=()=>Date.now()}){
+export function kitchenService({rpc,restaurantId,tzOf=()=>'Europe/Madrid',sites=[],now=()=>Date.now()}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   async function actorOf(user){
     if(!user?.id)return {kind:'anon'};
@@ -66,6 +66,31 @@ export function kitchenService({rpc,restaurantId,tzOf=()=>'Europe/Madrid',now=()
       if(!allowed(o.status,to,o.mode))return {status:422,ok:false,reason:'transition',from:o.status};
       const r=await rpc('kitchen_transition',{p_restaurant:restaurantId,p_order:o.id,p_expected:expectedVersion,p_to:to,p_actor:user.id});
       return r.ok?{status:200,ok:true,order:project(fromRow(r.order),role)}:r;
+    },
+    /* sedes que esta persona puede ver (para el selector de la bandeja) */
+    async locations(user){
+      const actor=await actorOf(user);if(actor.kind!=='staff')return {status:401,ok:false,reason:'anonymous'};
+      const keys=Object.keys(actor.roles||{});
+      if(!keys.length)return {status:403,ok:false,reason:'other-location'};
+      const rows=sites.filter(s=>keys.includes('*')||keys.includes(s.id)).map(s=>({id:s.id,name:s.name||s.id,role:actor.roles[s.id]||actor.roles['*']}));
+      return {status:200,ok:true,locations:rows};
+    },
+    /* equipo (solo el dueño): listar, añadir por email, retirar */
+    async team(user,{op,email,locationId,role,userId}={}){
+      const actor=await actorOf(user);
+      if(actor.kind!=='staff')return {status:401,ok:false,reason:'anonymous'};
+      if(actor.roles['*']!=='owner')return {status:403,ok:false,reason:'owner-only'};
+      if(op==='add'){
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(text(email)))return {status:422,ok:false,reason:'email'};
+        const loc=text(locationId)||'*';
+        if(loc!=='*'&&!sites.some(s=>s.id===loc))return {status:422,ok:false,reason:'location'};
+        const r=await rpc('staff_grant',{p_restaurant:restaurantId,p_email:text(email),p_location:loc,p_role:text(role)});
+        if(!r.ok)return r;
+      }else if(op==='remove'){
+        const r=await rpc('staff_revoke',{p_restaurant:restaurantId,p_user:text(userId),p_location:text(locationId)});
+        if(!r.ok)return r;
+      }
+      return {status:200,ok:true,team:await rpc('staff_list',{p_restaurant:restaurantId})||[]};
     },
     /* tras un corte del tiempo real: eventos de la sede desde el último confirmado */
     async since(user,locationId,lastSeq){
