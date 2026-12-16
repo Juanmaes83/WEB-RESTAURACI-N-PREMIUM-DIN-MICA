@@ -17,11 +17,14 @@ const OWNER='aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',R1='11111111-2222-4333-8444-5
 const BASE='https://restaurant.example.invalid',WHSEC='whsec_prueba_connect';
 const {db,rpc}=await pgSandbox();
 
-/* restaurante publicado con un horario que siempre tiene franja */
+/* restaurante publicado con un horario que siempre tiene franja: el tramo se calcula alrededor de la hora REAL
+   (las rutas HTTP usan el reloj real); antes era 00:00–23:59 y fallaba de noche (siguiente franja = otro día de servicio) */
 const WEEK=h=>({mon:h,tue:h,wed:h,thu:h,fri:h,sat:h,sun:h});
+const hm=ms=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(ms));
+const AROUND_NOW=[[hm(Date.now()-2*3600e3),hm(Date.now()+8*3600e3)]];
 const CONFIG={dishes:[{id:'p1',name:'Arroz',price:'12,00 €'}],modules:{order:{enabled:true},
   storefront:{locations:[{id:'local-a',timezone:'Europe/Madrid',currency:'EUR',prepMinutes:0,slotMinutes:15,capacityPerSlot:50,
-    hours:WEEK([['00:00','23:59']]),postcodes:['03001']}],checkout:{taxPercent:0}}}};
+    hours:WEEK(AROUND_NOW),postcodes:['03001']}],checkout:{taxPercent:0}}}};
 const snap=JSON.stringify(projectModel.normalize({config:CONFIG}));
 await db.query(`insert into auth.users(id,email) values ($1,'dueno@example.invalid')`,[OWNER]);
 await db.exec(`alter table public.restaurant_projects disable trigger user; alter table public.restaurant_preview_publications disable trigger user`);
