@@ -13,6 +13,7 @@ import * as Combo from './combo-order.mjs';
 import {t,lang as shopLang,dir as dirOf,intlLocale,setDemoLang,siteLang} from './i18n.mjs';
 import {tokens as themeTokens} from './theme.mjs';
 import {start as startBar} from './mobile-bar.mjs';
+import {start as startBag} from './bag-extras.mjs';
 
 const W=window,D=document;
 const wait=async(test,ms=20000)=>{const t0=performance.now();while(!test()){if(performance.now()-t0>ms)return false;await new Promise(r=>setTimeout(r,80))}return true};
@@ -330,6 +331,8 @@ async function start(){
   langSel.addEventListener('change',onLang);
   mq?.addEventListener?.('change',onConfig);
   const bar=startBar();
+  /* FS07: recogida/entrega, código promocional, desglose y sugerencias en el cajón */
+  startBag();
   input.addEventListener('input',onInput);
   clear.addEventListener('click',onClear);
   chips.addEventListener('click',onChips);
@@ -355,6 +358,8 @@ async function start(){
     state:()=>({locationId:cat?.locationId,revision:cat?.revision,ok:cat?.ok,query:state.query,category:state.category,
       visible:[...grid.querySelectorAll('[data-fs-id]')].map(n=>n.dataset.fsId)}),
     render,
+    /* FS07: artículos del catálogo (para sugerencias), copia */
+    catalog:()=>cat?.ok?JSON.parse(JSON.stringify(cat.items)):[],
     preview(admin){previewAdmin=admin&&typeof admin==='object'?admin:null;previewNote.hidden=!previewAdmin;render()},
     unmount(){
       clearInterval(watch);cancelAnimationFrame(pending);bar?.stop();mq?.removeEventListener?.('change',onConfig);

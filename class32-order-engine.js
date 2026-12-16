@@ -357,7 +357,7 @@
     const o=c.output,empty=!t.lines.length;
     if(o.mode==='whatsapp'){
       const phone=o.whatsapp.phone||window.RestaurantStudioConfig?.get?.('modules.whatsapp.phone')||'';
-      const href=empty?'':M.whatsappUrl(phone,M.orderText(t,c,formValues()));
+      const href=empty?'':M.whatsappUrl(phone,M.orderText(t,c,{...formValues(),adjust:adjustOf(t)}));
       return {mode:'whatsapp',label:'Enviar el pedido por WhatsApp',href,
         disabled:empty||!M.validPhone(phone),
         note:M.validPhone(phone)?'Se abre WhatsApp con el pedido escrito. Se envía cuando tú lo mandes; no se cobra nada aquí.':'Falta el teléfono de WhatsApp del restaurante (Studio → Pedido).'};
@@ -371,6 +371,8 @@
       note:'Modo de prueba: el pedido se registra sólo en este navegador. No llega a cocina ni se cobra nada.'};
   }
   const LEVEL={simulated:'Prueba · sin envío ni cobro',whatsapp:'Envío real · WhatsApp',link:'Envío real · página de pedidos'};
+  /* FS07 · desglose de la bolsa (descuentos, entrega, IVA) que aporta la tienda de ensayo */
+  const adjustOf=t=>{if(!FS04)return null;try{return window.RestaurantOrderExtras?.adjust?.(t)||null}catch(e){return null}};
   function formValues(){return {name:$('[data-order-name]',nodes.drawer)?.value||'',note:$('[data-order-note]',nodes.drawer)?.value||''}}
   function renderDrawer(t){
     const d=nodes.drawer;if(!d)return;
@@ -388,6 +390,7 @@
     $('[data-order-total-label]',d).textContent=c.labels.total;
     $('[data-order-subtotal]',d).textContent=M.format(t.subtotal,c);
     renderCheckout(t);
+    if(FS04)window.dispatchEvent(new CustomEvent('restaurant:order-paint',{detail:{count:t.count}}));
   }
   function renderCheckout(t=M.totals(bag,cat,c)){
     const d=nodes.drawer;if(!d)return;
@@ -468,13 +471,15 @@
   function confirmSimulated(){
     const t=M.totals(bag,cat,c);if(!t.lines.length)return;
     const ref=M.reference();
-    lastOrder={ref,mode:'simulated',at:new Date().toISOString(),count:t.count,total:t.subtotal,
+    const adj=adjustOf(t);
+    lastOrder={ref,mode:'simulated',at:new Date().toISOString(),count:t.count,total:adj?adj.totalMinor/100:t.subtotal,
       lines:t.lines.map(l=>({dishId:l.dishId,name:l.name,qty:l.qty,extras:l.extraLabels,...(l.variantLabel?{variant:l.variantLabel}:{}),total:l.total})),
-      text:M.orderText(t,c,{...formValues(),ref})};
+      text:M.orderText(t,c,{...formValues(),ref,adjust:adj})};
+    if(FS04)window.dispatchEvent(new CustomEvent('restaurant:order-confirmed',{detail:{ref,mode:'simulated'}}));
     /* 5.16 · el pedido confirmado cuenta como vendido hoy */
     if(c.batch.enabled){sold=M.addSold(soldToday(),t.lines);saveSold()}
     bag=[];save();paint();
-    showDone('simulated',{ref,count:t.count,total:t.subtotal});
+    showDone('simulated',{ref,count:t.count,total:adj?adj.totalMinor/100:t.subtotal});
     announce(`Pedido de prueba ${ref} registrado.`);
   }
   function afterExternal(mode){sent=true;setTimeout(()=>showDone(mode,{}),60)}

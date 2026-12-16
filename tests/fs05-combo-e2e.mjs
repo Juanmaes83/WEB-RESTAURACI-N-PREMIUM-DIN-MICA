@@ -25,11 +25,13 @@ async function boot(ctx,q,{blocks=true}={}){
   await page.waitForFunction(()=>window.RestaurantStudioConfig&&window.RestaurantProductDetail);
   /* CI: en una ejecución el documento se sustituyó justo al arrancar («Execution context was
      destroyed»); se reintenta una vez sobre el documento nuevo */
-  const setup=fn=>page.evaluate(fn,[PRICES,OFFER,blocks]).catch(async e=>{
-    if(!/Execution context was destroyed/.test(e.message))throw e;
-    await page.waitForLoadState('load');await page.waitForFunction(()=>window.RestaurantStudioConfig&&window.RestaurantProductDetail);
-    return page.evaluate(fn,[PRICES,OFFER,blocks]);
-  });
+  /* 16/12: con un solo reintento volvió a fallar en CI (FS05_MODE=local). Hasta tres intentos, y se
+     registra la URL de cada navegación inesperada para diagnosticar quién sustituye el documento */
+  page.on('framenavigated',f=>{if(f===page.mainFrame())console.log('· navegación inesperada:',f.url())});
+  const setup=async fn=>{for(let i=0;;i++){try{return await page.evaluate(fn,[PRICES,OFFER,blocks])}catch(e){
+    if(i>=2||!/Execution context was destroyed/.test(e.message))throw e;
+    await page.waitForTimeout(400);await page.waitForLoadState('load');await page.waitForFunction(()=>window.RestaurantStudioConfig&&window.RestaurantProductDetail);
+  }}};
   await setup(async([P,O,blocks])=>{
     const C=window.RestaurantStudioConfig;
     const ds=C.get('dishes').map(d=>P[d.id]?{...d,price:P[d.id],enabled:true}:d);
