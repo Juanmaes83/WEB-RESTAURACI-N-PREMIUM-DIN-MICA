@@ -40,6 +40,8 @@ on:
       - 'server/webpush.mjs'
       - 'server/customers.mjs'
       - 'server/rewards.mjs'
+      - 'online-checkout.mjs'
+      - 'tests/online-checkout-*.mjs'
       - 'tests/fs15-*.mjs'
       - 'customer-account.mjs'
       - 'cuenta.html'
@@ -131,3 +133,5 @@ jobs:
         run: node tests/order-tracking-ui.mjs
       - name: FS14 · «Mi cuenta» en Chrome
         run: node tests/customer-account-ui.mjs
+      - name: Pago online desde la bolsa en Chrome
+        run: node tests/online-checkout-ui.mjs
