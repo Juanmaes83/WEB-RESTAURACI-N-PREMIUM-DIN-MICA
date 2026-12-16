@@ -3,6 +3,7 @@
    El TPV del local llama a POST /api/pos?restaurant=<id> con X-Signature: sha256=<HMAC del cuerpo>. */
 import {validate,mapEvent,reconcile,toReservation,verifySignature,emptyLedger} from '../integrations/pos-ledger.mjs';
 import {randomBytes} from 'node:crypto';
+import {summarize} from '../commerce/owner-summary.mjs';
 
 const text=v=>String(v??'').trim();
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(text(s));
@@ -35,6 +36,23 @@ export function posService({rpc,restaurantId}){
     async status(){
       const c=await rpc('pos_connection',{p_restaurant:restaurantId});
       return {status:200,ok:true,connected:!!c,...(c?{source:c.source,mapping:c.mapping,updatedAt:c.updated_at}:{})};
+    },
+    /* FS16 · resumen del día para el dueño: TPV (libro de la ficha 56) + pedidos online cobrados (FS11), sin doble
+       conteo por ref; en preparación (FS12) y presupuestos aparte (interacciones, no dinero). «Sin datos» ≠ cero. */
+    async summary({businessDate,now=Date.now()}={}){
+      if(!isDay(businessDate))return {status:422,ok:false,reason:'businessDate'};
+      const [rows,day]=await Promise.all([rpc('pos_day',{p_restaurant:restaurantId,p_date:businessDate}),rpc('owner_day',{p_restaurant:restaurantId,p_date:businessDate})]);
+      const ledger=emptyLedger();
+      for(const {raw,e} of rows||[])if(e.businessDate===businessDate)ledger.events[raw.source+'|'+raw.eventId]={raw,e:{...e,restaurantId}};
+      for(const o of day?.online||[]){
+        const base={source:'online:pedidos',restaurantId,businessDate,currency:o.currency,orderRef:o.ref};
+        ledger.events['online|'+o.ref]={raw:{},e:{...base,eventId:o.ref,type:'sale',total:o.totalMinor,lines:[{productId:'online',qty:1,amount:o.totalMinor}]}};
+        if(o.refundedMinor>0)ledger.events['online-r|'+o.ref]={raw:{},e:{...base,orderRef:undefined,eventId:o.ref+'-dev',type:'refund',refundOf:o.ref,total:o.refundedMinor,lines:[{productId:'online',qty:1,amount:o.refundedMinor}]}};
+      }
+      const s=summarize({ledger,restaurantId,businessDate,cutoff:new Date(now).toISOString(),
+        categories:new Map([['online','Pedidos online']]),inPreparation:day?Number(day.inPreparation):null,
+        interactions:day?{quotes:Number(day.quotes)}:null});
+      return {...s,state:s.status,status:200,ok:true};   /* state: 'ok' | 'no-data' */
     },
     /* dueño: conciliar el día con el cierre Z del TPV; cada diferencia identificada */
     async reconcile(close={}){

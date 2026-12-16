@@ -1,6 +1,6 @@
 # FS16 · Panel del propietario (modelo)
 
-**Estado: modelo del resumen sobre el libro de la ficha 56.** Los datos reales llegan al libro desde el TPV y desde los avisos de pago en el servidor (05, 56, FS11), y los pedidos en preparación vienen de FS12. Sin esos datos, un panel visible enseñaría cifras inventadas, así que la web no carga este módulo.
+**Estado (16/12): servidor y bloque en Studio hechos** (ver abajo). Base: modelo del resumen sobre el libro de la ficha 56. Los datos reales llegan al libro desde el TPV y desde los avisos de pago en el servidor (05, 56, FS11), y los pedidos en preparación vienen de FS12. Sin esos datos, un panel visible enseñaría cifras inventadas, así que la web no carga este módulo.
 
 ## Qué fija (`commerce/owner-summary.mjs`)
 
@@ -28,3 +28,11 @@ Dos ventas de 2000 y 3000, una devolución parcial de 500, un pago fallido y un 
 ## Reversión
 
 Módulo puro que la web no importa. Basta con revertir el commit.
+
+## En el servidor y en Studio (16/12)
+
+- Migración `20261216240000_owner_summary_fs16.sql`: `owner_day(restaurante, fecha)` con los pedidos online cobrados (fecha comercial de cocina o, si no llegó, la de Madrid), los pedidos en preparación ahora y los presupuestos del día. Solo `service_role`.
+- `POST /api/pos {action:'summary', businessDate}` (solo el dueño; sin función nueva de Vercel). Junta el libro del TPV y los pedidos online y llama a `summarize()`: un pedido online que el TPV también registra con la misma `orderRef` se cuenta una vez; las devoluciones parciales se restan del neto y se muestran aparte; «sin datos» es `null`, no 0. El campo `state` es `ok` o `no-data`.
+- Studio (`studio-summary.mjs`): «Resumen del día» con selector de fecha, tabla accesible, pedidos en preparación, presupuestos (no son ventas) y fuentes.
+- Pruebas: `tests/fs16-summary-pg.mjs` (5/5, Postgres con pedidos reales y TPV firmado) y `tests/studio-kitchen-ui.mjs` (9/9 en Chrome).
+- Sigue pendiente acordar con el local: impuestos, gastos, cancelaciones completas y cierres después de medianoche.

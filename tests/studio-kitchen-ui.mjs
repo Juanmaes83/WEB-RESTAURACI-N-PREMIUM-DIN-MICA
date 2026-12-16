@@ -166,5 +166,18 @@ await ok('formulario de la web: en carta publicada envía y solo dice «enviado�
   await page.close();
 });
 
+await ok('resumen del día: tabla accesible y «sin datos» sin 0 €',async()=>{
+  let empty=false;
+  const page=await stage({'/api/pos':(r,b)=>J(r,empty?{ok:true,state:'no-data',interactions:{quotes:2},inPreparation:0}:{ok:true,state:'ok',businessDate:b.businessDate,inPreparation:2,interactions:{quotes:3},
+    sources:['online:pedidos','tpv:demo'],table:{head:['Concepto','Importe'],rows:[['Ventas cobradas','58,00 €'],['Neto','53,00 €']]}})},
+    ()=>import('/studio-summary.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1',date:'2026-12-16'})));
+  await page.getByRole('table').waitFor();
+  assert.equal(await page.locator('th[scope=row]').first().textContent(),'Ventas cobradas');
+  assert.ok(await page.getByText('Fuentes: Pedidos online, TPV demo').isVisible());
+  empty=true;await page.locator('[data-summary] input[type=date]').fill('2026-12-01');await page.getByText('Sin ventas registradas').waitFor();
+  assert.equal(await page.getByText('0,00').count(),0);
+  await page.close();
+});
+
 await browser.close();
 console.log(`PASS Studio · bandeja y equipo en Chrome · ${n}/${n}`);

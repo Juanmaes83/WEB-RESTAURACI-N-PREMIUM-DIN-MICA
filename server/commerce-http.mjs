@@ -162,6 +162,7 @@ export async function pos(req,res){
     const s=posService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
     if(b.action==='connect')return send(res,await s.connect({source:b.source,mapping:b.mapping,rotate:b.rotate===true}));
     if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
+    if(b.action==='summary')return send(res,await s.summary({businessDate:String(b.businessDate||'')}));
     return send(res,await s.status());
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
