@@ -1,0 +1,28 @@
+name: Food Studio · FS10 resumen y presupuesto
+on:
+  pull_request:
+    paths:
+      - 'commerce/quote.mjs'
+      - 'commerce/promotions.mjs'
+      - 'commerce/locations.mjs'
+      - 'tests/fs10-*.mjs'
+      - '.github/workflows/food-studio-fs10.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  presupuesto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check commerce/quote.mjs && node --check commerce/promotions.mjs && node --check commerce/locations.mjs
+      - run: node tests/fs07-promotions.mjs && node tests/fs09-locations.mjs && node tests/fs10-quote.mjs
