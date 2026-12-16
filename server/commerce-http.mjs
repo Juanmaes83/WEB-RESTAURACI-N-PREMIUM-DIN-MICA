@@ -124,3 +124,34 @@ export async function kitchen(req,res){
     return send(res,await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null}));
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
+
+/* POST /api/pos — ficha 56. Dos usos en una sola función (límite de funciones de Vercel):
+   · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
+   · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
+import {posService} from './pos.mjs';
+const MAX_POS=64*1024;
+export async function pos(req,res){
+  if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
+  const sig=req.headers['x-signature'];
+  if(sig){
+    const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
+    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const rid=new URL(req.url||'/','http://x').searchParams.get('restaurant')||'';
+    if(!UUID.test(rid))return send(res,{status:422,ok:false,reason:'restaurant'});
+    const raw=await new Promise(ok=>{const c=[];let n=0;req.on('data',d=>{n+=d.length;if(n<=MAX_POS)c.push(d)});req.on('end',()=>ok(n>MAX_POS?null:Buffer.concat(c).toString('utf8')));req.on('error',()=>ok(''))});
+    if(raw===null)return send(res,{status:413,ok:false,reason:'too-large'});
+    try{return send(res,await posService({rpc,restaurantId:rid}).event(raw,String(sig)))}
+    catch{return send(res,{status:500,ok:false,reason:'retry'})}
+  }
+  const p=await prepare(req,res);if(!p)return;
+  try{
+    const user=await userResolver(req.headers.authorization);
+    if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    const roles=await p.rpc('staff_actor',{p_restaurant:p.body.restaurantId,p_user:user.id})||{};
+    if(roles['*']!=='owner')return send(res,{status:403,ok:false,reason:'owner-only'});
+    const s=posService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
+    if(b.action==='connect')return send(res,await s.connect({source:b.source,mapping:b.mapping,rotate:b.rotate===true}));
+    if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
+    return send(res,await s.status());
+  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}

@@ -128,3 +128,10 @@
 #studio .rs-team__list li{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
 #studio .rs-team__form{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
 #studio .rs-team__form input{flex:1 1 12rem;min-height:40px}
+
+/* TPV (studio-pos.mjs) */
+#studio .rs-pos__secret{border:1px dashed currentColor;border-radius:10px;padding:.6rem .8rem;margin:.5rem 0;font-size:.9rem}
+#studio .rs-pos__secret code{word-break:break-all;user-select:all}
+#studio .rs-pos__ok{color:#16a34a;font-weight:600}
+#studio .rs-pos__diffs{color:#b91c1c;padding-left:1rem}
+#studio .rs-pos h5{margin:1rem 0 .2rem}

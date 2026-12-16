@@ -19,10 +19,11 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | FS11 · Pago y alta de la orden | pedidos, intentos, avisos, stock, outbox de cocina, historial | **En `main` (#221) y aplicada en el sandbox** (16/12) | 10/10 memoria · 15/15 Postgres |
 | FS10 · Presupuesto | presupuestos, ocupación de franjas, canjes de cupón; confirmación → `order_quotes` | **En `main` (#222) y aplicada en el sandbox** (16/12) | 10/10 memoria · 15/15 Postgres |
 | Connect · Cobro de pedidos | cuenta conectada por restaurante, pago en su cuenta, avisos → FS11 | **En `main` (#223) y aplicada en el sandbox** (16/12) | 9/9 Stripe simulado + Postgres |
-| FS08 + FS12 · Equipo y cocina | roles por sede (`staff_roles`), bandeja (`kitchen_orders`) desde `order_outbox`, eventos numerados (`kitchen_events`) | **En `main` (#224) y aplicada en el sandbox** (16/12). Pantallas de Bandeja y Equipo en Studio: PR en curso | 11/11 + 9/9 memoria · 12/12 Postgres · 5/5 Chrome |
+| FS08 + FS12 · Equipo y cocina | roles por sede (`staff_roles`), bandeja (`kitchen_orders`) desde `order_outbox`, eventos numerados (`kitchen_events`) | **En `main` (#224) y aplicada en el sandbox** (16/12). Pantallas de Bandeja y Equipo en Studio: en `main` (#225) | 11/11 + 9/9 memoria · 12/12 Postgres · 5/5 Chrome |
 | FS13 · Seguimiento | estado visible para el cliente | Pendiente | — |
 | FS09 · Franjas reales | ocupación desde `quote_slot_bookings` | Parcial (FS10 ya reserva y lee aforo) | — |
 | FS14–FS16 · Perfil, recompensas, resumen del dueño | — | Pendiente | — |
+| Ficha 56 · TPV | avisos firmados (`pos_events`), enlace por restaurante (`pos_connections`), conciliación del cierre Z | **PR en curso** (`docs/INTERFAZ-TPV-56.md`) | 9/9 Postgres · Chrome |
 | FS17 · Formulario de contacto | envío | Pendiente | — |
 
 ## Rutas HTTP (apagadas por defecto)
@@ -31,6 +32,7 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 - `POST /api/orders` — `{restaurantId, quoteId, lines, contact}` con cabecera `Idempotency-Key`. El importe sale del presupuesto confirmado.
 - Variables (solo Preview): `COMMERCE_ENABLED=1`; para cobros, además, `STRIPE_SECRET_KEY` (de prueba), `PUBLIC_BASE_URL` y `STRIPE_CONNECT_WEBHOOK_SECRET`. En Production exigen `COMMERCE_ALLOW_PRODUCTION=1`.
 - `POST /api/kitchen` — personal con sesión de Supabase: `{restaurantId, action:'list', locationId, q?, status?, mode?, date?}`, `{action:'transition', orderId, expectedVersion, to}` o `{action:'since', locationId, lastSeq}`; `{action:'locations'}` (sedes visibles) y `{action:'team', op:'list'|'add'|'remove', email?, locationId?, role?, userId?}` (solo el dueño). Permisos con `commerce/access.mjs`; cocina no ve contacto ni importe y no cancela; dos cambios a la vez → 409.
+- `POST /api/pos` — avisos firmados del TPV y panel del dueño: ver `docs/INTERFAZ-TPV-56.md`.
 - `POST /api/connect` (alta y estado, solo el dueño) y `POST /api/payments/events` (avisos de cuentas conectadas): ver `docs/CONNECT-COBROS.md`. `/api/orders` abre el pago en la cuenta del restaurante.
 
 ## Límites conocidos
@@ -44,7 +46,7 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 
 1. Connect: prueba real del propietario (pasos en `docs/CONNECT-COBROS.md`).
 2. FS13 (seguimiento del cliente) sobre `kitchen_events`.
-3. FS09 franjas reales, FS14–FS16, FS17; TPV (ficha 56) en el servidor con datos ficticios.
+3. FS09 franjas reales, FS17, FS16, FS14–FS15. TPV real: cuando se elija el proveedor.
 
 ## Decisiones del propietario pendientes (al final del día)
 
