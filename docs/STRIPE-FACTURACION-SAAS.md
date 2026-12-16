@@ -72,3 +72,9 @@ El código busca el precio vigente con el `default_price` del producto: para cam
 - Con **Managed Payments** activado Stripe no admite `custom_text` ni `automatic_tax.address_collection_precision`: el mensaje «hoy 0 €, cancela cuando quieras» va en el Studio, junto al botón.
 - Portal: un cambio de plan durante la prueba **mantiene la prueba** (`trial_update_behavior: continue_trial`); cabecera «Restaurant Studio · Tu plan, facturas y tarjeta».
 - Pendiente del propietario: logo e icono (Configuración → Marca en Stripe) y decidir Managed Payments.
+
+## Studio · cambio de restaurante (16 dic 2026)
+
+- `studio-restaurants.mjs`: selector «Cambiar de restaurante» en la cabecera del Studio (modo nube), visible desde cualquier panel; guarda antes de salir. Escape cierra solo la lista.
+- La lista de inicio y el selector muestran el plan de cada restaurante y la última edición; si dos se llaman igual, también la fecha de creación. Los botones de creación dicen «Nuevo restaurante · plantilla …».
+- Los botones de Plan y del selector se anclan bajo `#studio`, porque la regla `#studio button` los dejaba blanco sobre blanco.

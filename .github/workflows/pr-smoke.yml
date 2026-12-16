@@ -38,6 +38,8 @@ jobs:
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save playwright@1.55.0 gsap@3.13.0
+          # el repositorio apt de Microsoft del runner devuelve 403 a ratos y rompe --with-deps (igual que en food-studio-fs0*)
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           npx playwright install --with-deps chromium
       - name: Humo · con red
         run: node tests/pr-smoke.mjs

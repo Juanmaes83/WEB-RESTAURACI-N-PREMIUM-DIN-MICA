@@ -160,18 +160,16 @@
   }
 
   async function openProjects() {
-    const projects = await request(table('restaurant_projects', 'select=id,name&order=updated_at.desc'));
+    const {loadRestaurants, restaurantRow} = await import('./studio-restaurants.mjs');
+    const projects = await loadRestaurants(request, table);
     const controls = dialog.querySelector('#restaurant-cloud-projects');
     controls.replaceChildren();
-    for (const project of projects) {
-      const link = document.createElement('a');
-      link.textContent = project.name;
-      link.href = nav({restaurant:project.id});
-      controls.append(link);
-    }
+    if (projects.length) controls.append(Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Tus restaurantes'}));
+    for (const project of projects) controls.append(restaurantRow(project, {href:nav({restaurant:project.id})}));
     controls.append(
-      button('Crear LÚMINA', () => createProject('LÚMINA')),
-      button('Crear MAREA', () => createProject('MAREA')),
+      Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Crear uno nuevo desde una plantilla'}),
+      button('Nuevo restaurante · plantilla LÚMINA', () => createProject('LÚMINA')),
+      button('Nuevo restaurante · plantilla MAREA', () => createProject('MAREA')),
       button('Cerrar sesión', signOut)
     );
   }
@@ -301,6 +299,12 @@
     const info = panel.querySelector('[role=status]');
     const link = panel.querySelector('a');
     panel.hidden = false;
+    /* Selector de restaurante en la cabecera del Studio, visible desde cualquier panel */
+    import('./studio-restaurants.mjs').then(m => m.mountSwitcher(document.querySelector('#studio .studio-titleline'), {
+      request, table, nav, currentId:draft.id,
+      beforeLeave: async () => !mediaWrites && await window.RestaurantStudioConfig.flush(),
+      onAll: async () => { if (!mediaWrites && await window.RestaurantStudioConfig.flush()) location.assign(nav()); }
+    })).catch(() => { /* sin selector, «Mis restaurantes» sigue en Proyecto */ });
     /* Plan del restaurante (Stripe, modo de prueba): módulo aparte, solo en esta vista con sesión */
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
