@@ -21,16 +21,23 @@ async function boot(ctx,q,{blocks=true}={}){
   const page=await ctx.newPage();page.setDefaultTimeout(9000);
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|net::ERR_/.test(m.text()))errors.push(m.text())});
-  await page.goto(url+'/'+q,{waitUntil:'domcontentloaded'});
+  await page.goto(url+'/'+q,{waitUntil:'load'});
   await page.waitForFunction(()=>window.RestaurantStudioConfig&&window.RestaurantProductDetail);
-  await page.evaluate(async([P,O,blocks])=>{
+  /* CI: en una ejecución el documento se sustituyó justo al arrancar («Execution context was
+     destroyed»); se reintenta una vez sobre el documento nuevo */
+  const setup=fn=>page.evaluate(fn,[PRICES,OFFER,blocks]).catch(async e=>{
+    if(!/Execution context was destroyed/.test(e.message))throw e;
+    await page.waitForLoadState('load');await page.waitForFunction(()=>window.RestaurantStudioConfig&&window.RestaurantProductDetail);
+    return page.evaluate(fn,[PRICES,OFFER,blocks]);
+  });
+  await setup(async([P,O,blocks])=>{
     const C=window.RestaurantStudioConfig;
     const ds=C.get('dishes').map(d=>P[d.id]?{...d,price:P[d.id],enabled:true}:d);
     const patch={dishes:ds,'modules.order.enabled':true,'modules.order.variants':[],'modules.order.unavailable':[],'modules.order.commonExtras':[],
       'modules.order.batch':{enabled:true,items:[{dishId:'dish-05',units:1}]},'modules.composer.combo':{enabled:true,offers:[O]}};
     if(blocks){const B=await import('/commerce/blocks.mjs');patch['modules.storefront.blocks']=B.addBlock(B.starterBlocks(),'combo').map(b=>b.type==='combo'?{...b,visible:true}:b)}
     C.patch(patch,{immediate:true});
-  },[PRICES,OFFER,blocks]);
+  });
   await page.waitForFunction(()=>window.RestaurantOrder?.state?.().enabled,null,{timeout:15000});
   return page;
 }
