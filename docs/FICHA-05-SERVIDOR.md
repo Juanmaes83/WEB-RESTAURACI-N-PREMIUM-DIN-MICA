@@ -94,3 +94,11 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 
 1. **Turnos (ficha 37):** los 3 avisos eran del **cierre de ayer**, no del de hoy, pero la pantalla no permitía completarlo y el aviso no se podía quitar. Ahora el aviso tiene «Completar el cierre de ayer» y «Volver a hoy»; las fechas salen como «ayer (15/12)»; «hoy» se calcula en la hora de España (antes en UTC: a las 00:30 contaba el día anterior); el ejemplo de evidencia depende de la tarea (antes siempre «cámara 2: 3 °C»). Prueba: `tests/operations-37-e2e.mjs` 10/10.
 2. **Pedido (Class 32):** con «Publicar el pedido» marcado seguía diciendo «Sin publicar». El estado no se repintaba mientras el foco seguía en la casilla. Ahora se actualiza siempre. Prueba añadida en `tests/class32-order-e2e.mjs`.
+
+## Productores más ágiles (16/12, tarde)
+
+- **Foto en un paso:** arrastrar o elegir (también la cámara del móvil). Se reduce en el navegador a WebP de 640 px y se guarda en la ficha (menos de ~120 KB); botón «Quitar foto».
+- **Formulario corto:** ubicación exacta, autorización e historia van plegadas en «Más datos».
+- **Alta desde Google** (Places API New, Text Search): «Añadir desde Google» busca por nombre y pueblo y crea el productor con nombre, zona y dirección para revisar. Sin ficha en Google, alta manual. No se copian fotos de Google (licencia). Va como `action:'places'` en `/api/kitchen` (dueño, encargado o editor) para no pasar de 12 funciones. Variable del propietario: `GOOGLE_PLACES_API_KEY` (solo Preview); sin ella el Studio lo explica y sigue el alta manual.
+- Pruebas: `tests/producers-32-e2e.mjs` 10/10 y `tests/places-google.mjs` 3/3.
+- **Google Business Profile:** solicitud de acceso a la API en manos del propietario (pasos dados el 16/12). Cuando la aprueben: lectura de reseñas y publicación de respuestas aprobadas.

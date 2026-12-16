@@ -33,6 +33,8 @@ on:
       - 'api/contact.js'
       - 'studio-inbox.mjs'
       - 'studio-summary.mjs'
+      - 'server/places.mjs'
+      - 'tests/places-*.mjs'
       - 'tests/fs16-*.mjs'
       - 'tests/fs17-contact-*.mjs'
       - 'tests/order-tracking-*.mjs'
@@ -63,7 +65,7 @@ jobs:
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save @electric-sql/pglite@0.6.3
-      - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs; do node --check "$f"; done
+      - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs server/places.mjs; do node --check "$f"; done
       - name: Contratos en memoria (sin cambios)
         run: node tests/fs10-quote.mjs && node tests/fs11-orders.mjs
       - name: FS10 contra Postgres con la carta publicada, rutas HTTP incluidas
@@ -78,6 +80,8 @@ jobs:
         run: node tests/fs09-occupancy-pg.mjs
       - name: FS17 · contacto al buzón del restaurante (Postgres)
         run: node tests/fs17-reputation.mjs && node tests/fs17-contact-pg.mjs
+      - name: Productores · alta rápida desde Google (Google simulado)
+        run: node tests/places-google.mjs
       - name: FS16 · resumen del día del dueño (contrato + Postgres)
         run: node tests/fs16-owner-summary.mjs && node tests/fs16-summary-pg.mjs
       - name: FS13 · seguimiento del cliente (contrato + Postgres)
