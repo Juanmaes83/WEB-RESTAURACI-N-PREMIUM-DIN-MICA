@@ -13,7 +13,8 @@ function h(tag,attrs={},...kids){
 const put=(root,...kids)=>root.replaceChildren(...kids.flat().filter(k=>k!=null&&k!==false));
 const money=(m,c)=>{try{return (m/100).toLocaleString('es-ES',{style:'currency',currency:c||'EUR'})}catch{return ''}};
 const hour=iso=>{try{return new Date(iso).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}catch{return ''}};
-const store={get:k=>{try{return sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}}};
+/* el enlace (2 h, sin datos personales) se recuerda en este navegador para que el aviso del móvil reabra la página */
+const store={get:k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{try{sessionStorage.setItem(k,v)}catch{}}}};
 
 export function start({root=document.getElementById('app'),fetchImpl=fetch,every=20000,loc=location}={}){
   const q=new URLSearchParams(loc.search),ref=q.get('pedido')||'',rid=q.get('r')||'';
@@ -42,15 +43,34 @@ export function start({root=document.getElementById('app'),fetchImpl=fetch,every
         h('div',{class:'total'},h('ul',{},h('li',{},h('span',{},'Total'),h('span',{},money(o.totalMinor,o.currency))))),
         o.refundedMinor?h('p',{class:'note'},'Devuelto: '+money(o.refundedMinor,o.currency)):null),
       r.offline?[h('p',{class:'note'},'Sin conexión. Última actualización a las '+hour(r.lastUpdate)+'.'),retry()]
-        :h('p',{class:'note'},'Actualizado a las '+hour(o.updatedAt)+'. Esta página se actualiza sola.'));
+        :[pushButton(o.status),h('p',{class:'note'},'Actualizado a las '+hour(o.updatedAt)+'. Esta página se actualiza sola.')]);
   }
+  let pushKey=null;
+  const pushOk=()=>typeof navigator!=='undefined'&&'serviceWorker' in navigator&&typeof PushManager!=='undefined'&&typeof Notification!=='undefined';
+  const pushButton=status=>{
+    if(!pushKey||!pushOk()||['picked_up','delivered','cancelled','payment_failed'].includes(status))return null;
+    if(Notification.permission==='granted'&&store.get('rs-push:'+ref))return h('p',{class:'note'},'Te avisaremos en este dispositivo cuando cambie tu pedido.');
+    const b=h('button',{type:'button','data-push':''},'Avisarme en este móvil');
+    b.onclick=async()=>{b.disabled=true;b.textContent='Activando…';
+      try{
+        const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error('denied');
+        const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+        const key=Uint8Array.from(atob(pushKey.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-pushKey.length%4)%4)),c=>c.charCodeAt(0));
+        const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+        const res=await fetchImpl('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:rid,action:'track',ref,token,subscribe:sub.toJSON()})});
+        const d=await res.json();if(!d.ok)throw new Error('server');
+        store.set('rs-push:'+ref,'1');b.replaceWith(h('p',{class:'note'},'Listo: te avisaremos en este dispositivo.'));
+      }catch(e){b.disabled=false;b.textContent='Avisarme en este móvil';
+        b.after(h('p',{class:'note'},e.message==='denied'?'Has bloqueado los avisos. Puedes permitirlos en los ajustes del navegador.':'No se pudieron activar los avisos. En iPhone, primero añade esta página a la pantalla de inicio.'))}};
+    return b;
+  };
   const retry=()=>{const b=h('button',{type:'button'},'Reintentar');b.onclick=()=>load();return b};
   async function load(){
     clearTimeout(timer);
     const r=await fetchWithFallback(async()=>{
       const res=await fetchImpl('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({restaurantId:rid,action:'track',ref,token})});
-      return res.json();
+      const d=await res.json();if(d?.pushKey)pushKey=d.pushKey;return d;
     },cache);
     paint(r);
     const final=['picked_up','delivered','cancelled','payment_failed'].includes(r.order?.status);

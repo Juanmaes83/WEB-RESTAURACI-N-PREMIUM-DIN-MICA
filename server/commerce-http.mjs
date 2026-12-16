@@ -67,7 +67,14 @@ export async function orders(req,res){
   if(p.body.action==='track'){
     const secret=env('TRACKING_SECRET');if(!secret)return send(res,{status:503,ok:false,reason:'seguimiento no configurado'});
     try{const r=await trackingService({rpc:p.rpc,secret}).view(String(p.body.ref||''),String(p.body.token||''),{restaurantId:p.body.restaurantId});
-      return send(res,r)}catch{return send(res,{status:502,ok:false,reason:'retry'})}
+      if(!r.ok)return send(res,r);
+      /* Web Push: con el mismo enlace válido, el cliente puede activar avisos en su móvil */
+      if(p.body.subscribe){
+        const sub=p.body.subscribe;
+        if(!/^https:\/\//.test(String(sub?.endpoint||''))||!sub?.keys?.p256dh||!sub?.keys?.auth)return send(res,{status:422,ok:false,reason:'subscription'});
+        return send(res,await p.rpc('push_subscribe',{p_ref:r.order.ref,p_sub:{endpoint:String(sub.endpoint).slice(0,1000),keys:{p256dh:String(sub.keys.p256dh),auth:String(sub.keys.auth)}}}));
+      }
+      return send(res,{...r,pushKey:env('VAPID_PUBLIC_KEY')||null})}catch{return send(res,{status:502,ok:false,reason:'retry'})}
   }
   const sg=stripeGate();if(sg)return send(res,{status:503,ok:false,reason:sg});
   try{
@@ -135,6 +142,8 @@ export async function kitchen(req,res){
       const r=await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
       /* recogido o entregado → petición de opinión, solo si el cliente la aceptó */
       if(r.ok&&['picked_up','delivered'].includes(r.order?.status))await notify(p.rpc).review(r.order.ref).catch(()=>null);
+      if(r.ok)await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,
+        url:`/seguimiento.html?r=${encodeURIComponent(b.restaurantId)}&pedido=${encodeURIComponent(r.order.ref)}`}).catch(()=>null);
       return send(res,r);
     }
     if(b.action==='places'){   /* Studio: sugerencias de Google para dar de alta un productor (dueño, encargado o editor) */
@@ -155,7 +164,9 @@ export async function kitchen(req,res){
 import {posService} from './pos.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
-import {notifier,resendClient} from './notify.mjs';
+import {notifier,resendClient,pushStatus,pushClient} from './notify.mjs';
+export let push=()=>pushClient({publicKey:env('VAPID_PUBLIC_KEY'),privateKey:env('VAPID_PRIVATE_KEY')});
+export const setPush=f=>{push=f};
 export let notify=rpc=>notifier({rpc,send:resendClient({apiKey:env('RESEND_API_KEY'),from:env('RESEND_FROM')}),baseUrl:env('PUBLIC_BASE_URL'),trackingSecret:env('TRACKING_SECRET')});
 export const setNotify=f=>{notify=f};
 export let placesFetch=(...a)=>globalThis.fetch(...a);

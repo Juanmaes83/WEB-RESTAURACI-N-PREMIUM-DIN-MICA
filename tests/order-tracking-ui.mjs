@@ -10,13 +10,13 @@ const view=s=>({ok:true,order:{ref:'R-7K2',mode:'pickup',slot:'2026-12-16T20:30:
 async function open(handler,hash='#t=tok123'){
   const page=await browser.newPage({viewport:{width:390,height:844}});
   const seen=[];
-  await page.route('http://t/**',async r=>{
+  await page.route('https://t/**',async r=>{
     const u=new URL(r.request().url());
     if(u.pathname==='/api/orders'){seen.push({url:u.href,body:JSON.parse(r.request().postData())});return handler(r,seen)}
     const f=await readFile(new URL('..'+u.pathname,import.meta.url),'utf8');
     return r.fulfill({status:200,contentType:u.pathname.endsWith('.html')?'text/html':'text/javascript',body:f});
   });
-  await page.goto('http://t/seguimiento.html?r=11111111-2222-4333-8444-555555555555&pedido=R-7K2'+hash);
+  await page.goto('https://t/seguimiento.html?r=11111111-2222-4333-8444-555555555555&pedido=R-7K2'+hash);
   return {page,seen};
 }
 const json=(r,o,status=200)=>r.fulfill({status,contentType:'application/json',body:JSON.stringify(o)});
@@ -57,6 +57,14 @@ await ok('estados finales y de pago: recogido, pago fallido',async()=>{
   assert.equal(await page.locator('ol.steps li.done').count(),5);await page.close();
   const p2=await open(r=>json(r,{ok:true,order:{...view('received').order,status:'payment_failed',label:'Pago no completado',progress:null}}));
   await p2.page.getByText('No se ha cobrado nada').waitFor();await p2.page.close();
+});
+
+await ok('Web Push: con clave del servidor aparece «Avisarme en este móvil»; en estado final no',async()=>{
+  const {page}=await open(r=>json(r,{...view('preparing'),pushKey:'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U'}));
+  await page.getByRole('button',{name:'Avisarme en este móvil'}).waitFor();
+  await page.close();
+  const p2=await open(r=>json(r,{...view('picked_up'),pushKey:'x'}));
+  assert.equal(await p2.page.getByRole('button',{name:'Avisarme en este móvil'}).count(),0);await p2.page.close();
 });
 
 await browser.close();
