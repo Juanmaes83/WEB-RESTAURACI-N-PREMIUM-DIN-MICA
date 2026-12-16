@@ -224,6 +224,8 @@
         : table('restaurant_projects', 'id=eq.' + id));
       if (!row) fail('Esta cuenta no tiene acceso al restaurante.');
       draft = publication ? null : row;
+      /* FS09: la carta publicada conoce su restaurante para pedir la ocupación real de las franjas */
+      if (publication && idPattern.test(row.project_id || '')) document.documentElement.dataset.restaurantId = row.project_id;
       const config = model.toRuntime(row.snapshot).config;
       await downloadMedia(config, publication ? row.project_id : row.id);
       if (!publication) installProjectActions();
@@ -312,6 +314,8 @@
       .catch(() => { /* sin bandeja, el Studio funciona igual */ });
     import('./studio-pos.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin TPV, el Studio funciona igual */ });
+    import('./studio-inbox.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin buzón, el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {

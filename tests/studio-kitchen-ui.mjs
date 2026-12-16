@@ -119,5 +119,52 @@ await ok('TPV (dueño): enlaza, muestra el secreto una vez y concilia con difere
   await page.close();
 });
 
+async function stage(routes,script){
+  const page=await browser.newPage({viewport:{width:390,height:900}});
+  page.on('dialog',d=>d.accept());
+  await page.route('http://t/**',async r=>{
+    const u=new URL(r.request().url());
+    if(routes[u.pathname])return routes[u.pathname](r,JSON.parse(r.request().postData()||'{}'));
+    const f=u.pathname==='/'?'<!doctype html><meta charset=utf-8><div id=studio><div id=p></div></div><div id=fs-tienda><div class=fs-head></div></div>':await readFile(new URL('..'+u.pathname,import.meta.url),'utf8');
+    return r.fulfill({status:200,contentType:u.pathname.endsWith('.mjs')?'text/javascript':'text/html',body:f});
+  });
+  await page.goto('http://t/');await page.evaluate(script);return page;
+}
+const J=(r,o,status=200)=>r.fulfill({status,contentType:'application/json',body:JSON.stringify(o)});
+
+await ok('buzón: muestra mensajes como texto, marca leído y borra',async()=>{
+  const msgs=[{id:'m1',subject:'alergenos',message:'<b>¿Lleva marisco?</b>',name:'Cliente ficticio',reply:'ficticio@example.invalid',createdAt:'2026-12-16T19:00:00Z',read:false}];
+  const page=await stage({'/api/contact':(r,b)=>b.action==='inbox'?J(r,{ok:true,messages:msgs}):J(r,{ok:true})},
+    ()=>import('/studio-inbox.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
+  await page.getByText('1 sin leer').waitFor();
+  assert.ok(await page.getByText('<b>¿Lleva marisco?</b>').isVisible());   /* literal, no HTML */
+  assert.equal(await page.locator('.rs-inbox__msg b').count(),0);
+  assert.equal(await page.locator('a[href^="mailto:"]').count(),1);
+  await page.getByRole('button',{name:'Marcar leído'}).click();await page.getByText('Al día').waitFor();
+  await page.getByRole('button',{name:'Borrar'}).click();await page.getByText('Todavía no has recibido mensajes').waitFor();
+  await page.close();
+});
+
+await ok('formulario de la web: en carta publicada envía y solo dice «enviado» si el servidor lo confirma',async()=>{
+  let mode='ok',last;
+  const page=await stage({'/api/contact':(r,b)=>{last=b;return mode==='ok'?J(r,{ok:true,id:'x'},201):mode==='limit'?J(r,{ok:false,reason:'limited'},429):r.abort()}},
+    ()=>{document.documentElement.dataset.restaurantId='11111111-2222-4333-8444-555555555555';
+      window.RestaurantStudioConfig={get:k=>k==='modules.storefront.contact'?{enabled:true}:undefined};
+      return import('/commerce/contact-form.mjs').then(m=>m.start())});
+  assert.equal(await page.getByText('Ensayo: este formulario no envía nada').isVisible(),false);
+  const fill=async()=>{await page.locator('#fs-contact-subject').selectOption('reserva');await page.locator('#fs-contact-msg').fill('Quería reservar para seis personas el viernes.');
+    await page.locator('#fs-contact-consent').check()};
+  await fill();await page.getByRole('button',{name:'Enviar mensaje'}).click();
+  await page.getByText('Mensaje enviado al restaurante').waitFor();
+  assert.equal(last.action,'send');assert.equal(last.consent,true);assert.equal(last.website,'');
+  assert.equal(await page.locator('#fs-contact-msg').inputValue(),'');
+  mode='limit';await fill();await page.getByRole('button',{name:'Enviar mensaje'}).click();
+  await page.getByText('varios mensajes seguidos').waitFor();
+  mode='down';await page.getByRole('button',{name:'Enviar mensaje'}).click();
+  await page.getByText('No se ha podido enviar').waitFor();
+  assert.ok((await page.locator('#fs-contact-msg').inputValue()).length>10);   /* no se pierde el texto */
+  await page.close();
+});
+
 await browser.close();
 console.log(`PASS Studio · bandeja y equipo en Chrome · ${n}/${n}`);

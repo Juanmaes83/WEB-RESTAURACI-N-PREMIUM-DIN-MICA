@@ -316,7 +316,7 @@ async function start(){
   /* FS09: localizador de sedes (solo si hay `modules.storefront.locations`; se reintenta al cambiar la configuración) */
   /* FS17: formulario de contacto de ensayo (solo con `modules.storefront.contact.enabled`; no envía nada) */
   const startContact=()=>{if(!W.RestaurantContactForm&&get('modules.storefront.contact')?.enabled===true)import('./contact-form.mjs').then(m=>m.start()).catch(err=>console.error('[storefront] contacto',err))};
-  const startLocator=()=>{if(!W.RestaurantLocator&&Array.isArray(get('modules.storefront.locations')))import('./locator.mjs').then(m=>m.start()).catch(err=>console.error('[storefront] localizador',err))};
+  const startLocator=()=>{if(!W.RestaurantLocator&&Array.isArray(get('modules.storefront.locations')))Promise.all([import('./locator.mjs'),import('./occupancy.mjs')]).then(([m,o])=>{let feed=null;const occ=()=>{const rid=D.documentElement.dataset.restaurantId;if(!feed&&rid){feed=o.occupancyFeed({restaurantId:rid});feed.refresh()}return feed?feed.booked():new Map()};occ();m.start({booked:occ})}).catch(err=>console.error('[storefront] localizador',err))};
   const onConfig=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{favs=favRead();render();startLocator();startContact()})};
   /* FS06: flechas entre categorías; en RTL la flecha izquierda avanza */
   const onChipKey=e=>{

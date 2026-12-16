@@ -53,6 +53,14 @@ export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,newId=()
     return {...p,booked,usedCount:code=>used[code]||0,now:clock};
   }
   return {
+    /* FS09: ocupación real de las franjas por sede (sin datos del cliente: el código postal no se envía;
+       la búsqueda se hace en el navegador con estas cifras) */
+    async occupancy(){
+      const ctx=await context();if(!ctx)return fail(422,'not-published');
+      const out={};
+      for(const [loc,m] of ctx.booked)out[loc]=Object.fromEntries(m);
+      return {status:200,ok:true,booked:out,at:new Date(clock()).toISOString()};
+    },
     /* POST /api/quotes */
     async create(raw){
       const body=requestBody(raw);
