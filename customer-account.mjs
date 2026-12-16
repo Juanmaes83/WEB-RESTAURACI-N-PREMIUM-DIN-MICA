@@ -65,6 +65,8 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
     put(root,h('h1',{},'Hola'+(me.profile.name?', '+me.profile.name:'')),h('p',{},me.profile.email),status,
       h('h2',{},'Mis pedidos'),me.orders.length?h('ul',{class:'orders'},me.orders.map(o=>h('li',{},h('span',{},h('strong',{},o.ref),' · '+day(o.at)),h('span',{},money(o.totalMinor,o.currency)))))
         :h('p',{},'Todavía no hay pedidos con este correo.'),
+      me.club?[h('h2',{},'Mi club'),h('p',{'data-club':''},h('strong',{},me.club.balance+' puntos'),me.club.valueMinor?' · equivalen a '+money(me.club.valueMinor,'EUR')+' de descuento':''),
+        h('p',{class:'note'},'Ganas 1 punto por cada euro de tus pedidos recogidos o entregados (máximo 200 por pedido). Cada '+me.club.redeem.points+' puntos son '+money(me.club.redeem.valueMinor,'EUR')+' de descuento. Caducan a los 12 meses.')]:null,
       h('h2',{},'Mis datos'),data,
       h('h2',{},'Permisos'),h('p',{class:'note'},'Cada permiso es aparte y puedes retirarlo cuando quieras. Los avisos de tus pedidos no dependen de esto.'),consents,
       h('h2',{},'Privacidad'),h('div',{class:'row'},exp,del,logout),

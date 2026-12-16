@@ -5,7 +5,7 @@ import {chromium} from 'playwright';
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const browser=await chromium.launch(process.env.RESTAURANT_CHROMIUM?{executablePath:process.env.RESTAURANT_CHROMIUM}:{});
 const RID='11111111-2222-4333-8444-555555555555';
-const ME={profile:{name:'Cliente',email:'cliente@example.invalid',phone:''},consents:{},saved:[],orders:[{ref:'R-7K2',totalMinor:2900,currency:'EUR',at:'2026-12-16T20:00:00Z'}]};
+const ME={club:{balance:236,valueMinor:1000,redeem:{points:100,valueMinor:500},moves:[]},profile:{name:'Cliente',email:'cliente@example.invalid',phone:''},consents:{},saved:[],orders:[{ref:'R-7K2',totalMinor:2900,currency:'EUR',at:'2026-12-16T20:00:00Z'}]};
 async function open(hash=''){
   const page=await browser.newPage({viewport:{width:390,height:844}});const calls=[];
   page.on('dialog',d=>d.accept('BORRAR'));
@@ -33,6 +33,7 @@ await ok('sin sesión: pide el correo y envía el enlace de Supabase de vuelta a
 await ok('vuelta del enlace: entra, enseña pedidos, guarda datos y permisos uno a uno; el token no queda en el URL',async()=>{
   const {page,calls}=await open('#access_token=tok-ficticio&type=magiclink');
   await page.getByText('R-7K2').waitFor();
+  assert.match(await page.locator('[data-club]').innerText(),/236 puntos · equivalen a 10,00/);
   assert.equal(new URL(page.url()).hash,'');assert.equal(calls[0].action,'me-enter');assert.equal(calls[0].auth,'Bearer tok-ficticio');
   await page.locator('#acc-name').fill('Cliente Ficticio');await page.getByRole('button',{name:'Guardar cambios'}).click();
   await page.getByText('Datos guardados.').waitFor();

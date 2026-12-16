@@ -23,8 +23,8 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | FS13 · Seguimiento | enlace de invitado firmado, vista sin datos personales, `seguimiento.html` | **En `main` (#227) y aplicada en el sandbox** (16/12) | 7/7 memoria · 6/6 Postgres · 4/4 Chrome |
 | FS09 · Franjas reales | ocupación desde `quote_slot_bookings` para el localizador (sin código postal) | **En `main` (#228)** (sin migración nueva) | 5/5 Postgres · e2e 14/14 |
 | FS16 · Resumen del dueño | `owner_day` + libro del TPV, `action:'summary'` en `/api/pos`, «Resumen del día» en Studio | **En `main` (#230) y aplicada en el sandbox** (16/12) | 6/6 modelo · 5/5 Postgres · Chrome |
-| FS14 · Perfil del cliente | `customers`, consentimientos, «Mi cuenta», Studio → Clientes | **PR en curso** | 7/7 memoria · 8/8 Postgres · Chrome |
-| FS15 · Recompensas | — | Siguiente | — |
+| FS14 · Perfil del cliente | `customers`, consentimientos, «Mi cuenta», Studio → Clientes | **En `main` (#239) y aplicada en el sandbox** (17/12) | 7/7 memoria · 8/8 Postgres · Chrome |
+| FS15 · Club de puntos | `reward_moves`, reglas v1, saldo en «Mi cuenta» | **PR en curso** (canje en la compra: pendiente) | 6/6 memoria · 6/6 Postgres |
 | Ficha 56 · TPV | avisos firmados (`pos_events`), enlace por restaurante (`pos_connections`), conciliación del cierre Z | **En `main` (#226) y aplicada en el sandbox** (16/12); TPV real pendiente de proveedor | 9/9 Postgres · Chrome |
 | FS17 · Formulario de contacto | buzón del restaurante (`contact_messages`), límite por remitente, «Mensajes» en Studio | **En `main` (#228) y aplicada en el sandbox** (16/12) | 5/5 modelo · 6/6 Postgres · Chrome |
 
