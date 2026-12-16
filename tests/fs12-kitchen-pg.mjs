@@ -126,6 +126,25 @@ await ok('el navegador no ve equipo, bandeja ni eventos; funciones solo service_
   assert.equal((await db.query(`select has_function_privilege('authenticated','public.kitchen_transition(uuid,uuid,integer,text,uuid)','execute') e`)).rows[0].e,false);
 });
 
+await ok('equipo: el dueño añade por email, cambia rol y retira; nadie más puede; sin cuenta → no-account',async()=>{
+  const k=kitchenService({rpc,restaurantId:R1,now,sites:[{id:'centro',name:'Centro'},{id:'puerto',name:'Puerto'}]});
+  assert.equal((await k.team(user(U.man),{op:'list'})).reason,'owner-only');
+  assert.equal((await k.team(user(U.owner),{op:'add',email:'nadie@example.invalid',locationId:'centro',role:'kitchen'})).reason,'no-account');
+  assert.equal((await k.team(user(U.owner),{op:'add',email:'owner@example.invalid',locationId:'centro',role:'kitchen'})).reason,'is-owner');
+  assert.equal((await k.team(user(U.owner),{op:'add',email:'x@example.invalid',locationId:'luna',role:'kitchen'})).reason,'location');
+  assert.equal((await k.team(user(U.owner),{op:'add',email:'x@example.invalid',locationId:'centro',role:'owner'})).reason,'role');
+  let t=await k.team(user(U.owner),{op:'add',email:'X@example.invalid',locationId:'puerto',role:'attention'});
+  assert.ok(t.team.some(m=>m.email==='x@example.invalid'&&m.role==='attention'&&m.locationId==='puerto'));
+  assert.deepEqual((await k.locations(user(U.x))).locations.map(l=>[l.id,l.role]),[['puerto','attention']]);
+  t=await k.team(user(U.owner),{op:'add',email:'x@example.invalid',locationId:'puerto',role:'manager'});
+  assert.equal(t.team.filter(m=>m.email==='x@example.invalid').length,1);
+  t=await k.team(user(U.owner),{op:'remove',userId:U.x,locationId:'puerto'});
+  assert.ok(!t.team.some(m=>m.email==='x@example.invalid'));
+  assert.equal((await k.locations(user(U.x))).status,403);
+  assert.deepEqual((await k.locations(user(U.owner))).locations.map(l=>l.id),['centro','puerto']);
+  assert.equal((await db.query(`select has_function_privilege('authenticated','public.staff_grant(uuid,text,text,text)','execute') e`)).rows[0].e,false);
+});
+
 await ok('ruta HTTP /api/kitchen: apagada por defecto; sin sesión 401; el encargado lista su sede',async()=>{
   H.setRpcFactory(()=>rpc);H.setUserResolver(async h=>h==='Bearer man'?{id:U.man,aal:'aal2'}:null);
   const call=async(body,{headers={},envs={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'}}={})=>{const keep={...process.env};Object.assign(process.env,envs);
