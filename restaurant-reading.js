@@ -70,18 +70,26 @@
       if(!groups.has(key))groups.set(key,[]);
       groups.get(key).push(d);
     }
-    const active=document.activeElement?.dataset.readingId;
+    // Cambios de precio y disponibilidad reconstruyen el contenido del diálogo.
+    // Conservar la acción y su identidad, aunque cambie la posición de la fila.
+    const focused=document.activeElement;
+    const restore=content.contains(focused);
+    const active=focused.closest('details')?.querySelector('summary')?.dataset.readingId;
+    const category=focused.closest('section')?.querySelector('h2')?.textContent;
+    const onJump=focused.matches('nav button');
     const expanded=new Set([...content.querySelectorAll('details[open] summary')].map(n=>n.dataset.readingId));
     const nav=make('nav');
     nav.setAttribute('aria-label','Categorías');
     const draft=make('div');
     draft.append(nav);
     if(!groups.size)draft.append(make('p','No hay platos disponibles en esta carta.'));
-    let next;
+    let next, fallback;
     for(const [name,rows] of groups){
       const section=make('section'), heading=make('h2',name), jump=make('button',name);
       heading.tabIndex=-1;
       jump.onclick=()=>heading.focus();
+      if(onJump && focused.textContent===name)next=jump;
+      if(category===name)fallback=heading;
       nav.append(jump);
       section.append(heading);
       for(const d of rows){
@@ -119,7 +127,7 @@
         for(const line of kitchen.summary(source,source?kitchen.read(source):null))details.append(make('p',line));
         details.append(back);
         details.open=expanded.has(d.id);
-        if(d.id===active)next=summary;
+        if(d.id===active)next=focused.matches('button') && details.open ? back : summary;
         section.append(details);
       }
       draft.append(section);
@@ -127,7 +135,7 @@
     // No perder el foco ni interrumpir una lectura por eventos ajenos a la carta.
     if(content.isEqualNode(draft))return;
     content.replaceChildren(...draft.childNodes);
-    if(active)(next||close).focus();
+    if(restore)(next||fallback||close).focus();
   }
   launch.onclick=()=>{render();dialog.showModal()};
   close.onclick=()=>dialog.close();
