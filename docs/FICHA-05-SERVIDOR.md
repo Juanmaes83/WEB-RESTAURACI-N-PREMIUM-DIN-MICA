@@ -109,3 +109,12 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - El QR abre **`opinion.html`**: a todos se les ofrece lo mismo —**«Dejar una reseña en Google»** o **«Escribir al restaurante en privado»** (llega al buzón «Mensajes» con consentimiento)—. Cumple las normas de Google: sin filtrar por valoración («review gating») y sin premios ni descuentos.
 - Pruebas: `tests/studio-kitchen-ui.mjs` 11/11 (QR, enlace con la ficha y página de opinión).
 - Siguiente en reseñas: petición por correo (Resend) tras pedido entregado **solo con consentimiento**, y lectura/respuesta automática cuando Google apruebe Business Profile.
+
+## Avisos por correo con Resend (17/12)
+
+- Migración `20261217090000_notifications.sql`: `order_notifications` (un aviso por pedido y tipo) y `notify_claim` / `notify_done`. Solo `service_role`.
+- `server/notify.mjs`: **confirmación** al cobrarse el pedido (aviso de Stripe Connect) con enlace de seguimiento de 2 h; **petición de opinión** al marcar «Recogido» o «Entregado» en la bandeja, **solo si el cliente marcó `contact.reviewConsent`** (casilla aparte en la compra), con enlace a `opinion.html` (Google o privado, sin premios). Nunca bloquea el pedido; los fallos quedan anotados.
+- Variables: `RESEND_API_KEY` (ya en Preview), `RESEND_FROM` opcional (hasta verificar un dominio en Resend, se usa `onboarding@resend.dev`, que solo entrega al correo de tu cuenta), `PUBLIC_BASE_URL` y `TRACKING_SECRET`.
+- Prueba: `tests/notify-pg.mjs` 5/5.
+- **Preview estable** para webhooks de prueba: rama `preview-estable` → https://restaurant-class20-review-git-c7ece1-juanma-espinosas-projects.vercel.app (se actualiza solo cuando hace falta probar).
+- Pendiente: notificaciones del navegador (Web Push) y la pantalla de compra del cliente con las casillas de consentimiento.
