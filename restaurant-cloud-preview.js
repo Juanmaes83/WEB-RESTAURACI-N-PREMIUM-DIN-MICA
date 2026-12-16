@@ -322,6 +322,8 @@
       .catch(() => { /* sin QR de reseñas, el Studio funciona igual */ });
     import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin clientes, el Studio funciona igual */ });
+    import('./studio-atencion.mjs').then(m => m.mount(panel, {projectId:draft.id}))
+      .catch(() => { /* sin Atención 24/7, el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {

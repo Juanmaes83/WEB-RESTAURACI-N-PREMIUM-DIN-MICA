@@ -155,3 +155,6 @@
 #studio .rs-reviews__qr{display:grid;justify-items:start;gap:.5rem;margin:.6rem 0}
 #studio .rs-reviews__qr canvas{width:180px;height:180px;image-rendering:pixelated;border-radius:8px;background:#fff}
 #studio .rs-reviews input{min-height:40px;width:100%}
+
+/* Atención 24/7: el botón es un enlace */
+a.rs-bill__cta{display:inline-block;text-decoration:none;min-height:44px;box-sizing:border-box}
