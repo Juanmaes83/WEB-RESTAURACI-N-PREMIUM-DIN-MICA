@@ -100,3 +100,14 @@ await ok('enrutado: la plataforma nunca se toca; un dominio conocido se reescrib
   assert.equal(cleanHost('WWW.Marea-Prueba.ES:443.'),'marea-prueba.es');assert.equal(isPlatformHost('x.vercel.app'),true);
 });
 console.log(`site-public-pg: ${n} OK`);
+
+/* middleware.js debe ser autocontenido (sin import: Vercel lo compila a CommonJS) y con la misma lógica */
+{
+  const fs=await import('node:fs');
+  const mw=fs.readFileSync(new URL('../middleware.js',import.meta.url),'utf8');
+  assert.doesNotMatch(mw,/^\s*import\s/m,'middleware.js no puede importar módulos');
+  const strip=s=>s.replace(/\/\*[\s\S]*?\*\//g,'').replace(/export\s+/g,'').replace(/\s+/g,'');
+  const lib=strip(fs.readFileSync(new URL('../server/site-host.mjs',import.meta.url),'utf8'));
+  assert.ok(strip(mw).includes(lib.slice(lib.indexOf('constUUID='))),'middleware.js y server/site-host.mjs deben coincidir');
+  console.log('PASS middleware.js autocontenido e idéntico a server/site-host.mjs');
+}

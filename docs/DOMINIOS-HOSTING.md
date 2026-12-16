@@ -54,3 +54,8 @@
 **Apagado en 10 segundos:** quitar `SITE_HOSTS_ENABLED` en Vercel.
 
 **Arreglo de pruebas incluido en esta PR:** varias pruebas del servidor (`connect-pg`, FS09, FS13, FS15 y FS16) mezclaban su reloj fijo del 16/12/2026 con la hora real y empezaron a fallar esa noche. Ahora no dependen del día: comprobado ejecutándolas con el reloj adelantado 2 y 40 días.
+
+**Incidente (17/12/2026, 00:20):** el primer `middleware.js` importaba `server/site-host.mjs`. Vercel lo compila a CommonJS, ese import falló y **la portada dio error 500 en Producción y en la Preview** (`MIDDLEWARE_INVOCATION_FAILED`) durante unos minutos.
+- Se volvió atrás en Producción a #251 (vuelta atrás de Vercel) y se rehízo el middleware **autocontenido**. Una prueba comprueba que no importa nada y que coincide con `server/site-host.mjs`.
+- **Regla desde ahora:** todo cambio de middleware se comprueba en la Preview de la PR (portada con 200) antes de fusionar.
+- **Tras fusionar:** deshacer la vuelta atrás en Vercel para que Producción vuelva a seguir a `main`.
