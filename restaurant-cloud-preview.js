@@ -64,9 +64,8 @@
     const response = await fetch(endpoint.url + path, {method, headers, body: file || JSON.stringify(body)});
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
-      fail(error.code === '40001'
-        ? 'Conflicto de versión. Recarga el borrador para ver los cambios del otro equipo.'
-        : 'No se pudo completar la operación en Preview (' + response.status + ').');
+      if (error.code === '40001' && method === 'PATCH') versionConflict();
+      fail('No se pudo completar la operación en Preview (' + response.status + ').');
     }
     if (binary) return response.blob();
     return response.status === 204 ? undefined : response.json();
@@ -102,6 +101,14 @@
     return copy;
   }
 
+  /* imágenes base de MAREA (portada, origen, ambiente, chef): fotos propias de MAREA del proyecto */
+  const MAREA_MEDIA = {
+    hero: '/assets/immersive-visit/marea-terraza.webp',
+    origin: '/assets/process-story/marea/arroz-a-banda.webp',
+    atmosphere: '/assets/immersive-visit/marea-barra.webp',
+    chef: '/assets/immersive-visit/marea-cocina.webp'
+  };
+
   async function seed(name) {
     if (name === 'LÚMINA') return structuredClone(window.RestaurantDefaults);
     const response = await fetch('/presets/MAREA-CLASS06.json');
@@ -117,7 +124,7 @@
       depthCarousel: {...dish.depthCarousel, ...direction[index]}
     }));
     config.media = Object.fromEntries(Object.keys(window.RestaurantDefaults.media)
-      .map(slot => [slot, {type:'image', url:'', ...config.media?.[slot]}]));
+      .map(slot => [slot, {type:'image', url:MAREA_MEDIA[slot] || '', ...config.media?.[slot]}]));
     return config;
   }
 
@@ -153,18 +160,16 @@
   }
 
   async function openProjects() {
-    const projects = await request(table('restaurant_projects', 'select=id,name&order=updated_at.desc'));
+    const {loadRestaurants, restaurantRow} = await import('./studio-restaurants.mjs');
+    const projects = await loadRestaurants(request, table);
     const controls = dialog.querySelector('#restaurant-cloud-projects');
     controls.replaceChildren();
-    for (const project of projects) {
-      const link = document.createElement('a');
-      link.textContent = project.name;
-      link.href = nav({restaurant:project.id});
-      controls.append(link);
-    }
+    if (projects.length) controls.append(Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Tus restaurantes'}));
+    for (const project of projects) controls.append(restaurantRow(project, {href:nav({restaurant:project.id})}));
     controls.append(
-      button('Crear LÚMINA', () => createProject('LÚMINA')),
-      button('Crear MAREA', () => createProject('MAREA')),
+      Object.assign(document.createElement('p'), {className:'rs-proj-title', textContent:'Crear uno nuevo desde una plantilla'}),
+      button('Nuevo restaurante · plantilla LÚMINA', () => createProject('LÚMINA')),
+      button('Nuevo restaurante · plantilla MAREA', () => createProject('MAREA')),
       button('Cerrar sesión', signOut)
     );
   }
@@ -219,6 +224,8 @@
         : table('restaurant_projects', 'id=eq.' + id));
       if (!row) fail('Esta cuenta no tiene acceso al restaurante.');
       draft = publication ? null : row;
+      /* FS09: la carta publicada conoce su restaurante para pedir la ocupación real de las franjas */
+      if (publication && idPattern.test(row.project_id || '')) document.documentElement.dataset.restaurantId = row.project_id;
       const config = model.toRuntime(row.snapshot).config;
       await downloadMedia(config, publication ? row.project_id : row.id);
       if (!publication) installProjectActions();
@@ -231,6 +238,36 @@
     }
   }
 
+  function versionConflict() {
+    const message = 'Conflicto de versión. Otro equipo ha actualizado este borrador.';
+    if (!dialog.open) {
+      const title = dialog.querySelector('#restaurant-cloud-title');
+      const controls = dialog.querySelector('#restaurant-cloud-projects');
+      title.textContent = 'Hay una versión más reciente';
+      status.textContent = message + ' Tus cambios siguen en esta pestaña. Descarga una copia antes de recargar. El JSON contiene datos de la carta y referencias a los medios, sin los archivos.';
+      controls.replaceChildren(
+        button('Descargar mis cambios (.json)', () => {
+          const config = window.RestaurantStudioConfig.snapshot();
+          const blob = new Blob([model.exportJSON({config})], {type:'application/json'});
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'borrador-local-' + draft.id + '-v' + draft.version + '.json';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+          status.textContent = 'Comprueba la descarga antes de recargar. La copia no incluye los archivos multimedia.';
+        }),
+        button('Volver a mis cambios', () => dialog.close()),
+        button('Recargar versión del otro equipo', () => {
+          if (mediaWrites) { status.textContent = 'Espera a que termine la subida.'; return; }
+          if (window.confirm('Se perderán los cambios locales sin guardar. ¿Recargar el borrador del otro equipo?')) location.reload();
+          else status.textContent = message;
+        })
+      );
+      dialog.showModal();
+    }
+    fail(message);
+  }
+
   async function save(config, revision) {
     if (publication || revision <= savedRevision) return;
     const snapshot = model.normalize({config});
@@ -239,7 +276,7 @@
         snapshot, name:config.brand.name, version:draft.version + 1
       }
     });
-    if (!row) fail('Conflicto de versión. Recarga para recuperar el borrador del otro equipo.');
+    if (!row) versionConflict();
     draft = row;
     savedRevision = revision;
   }
@@ -264,6 +301,31 @@
     const info = panel.querySelector('[role=status]');
     const link = panel.querySelector('a');
     panel.hidden = false;
+    /* Selector de restaurante en la cabecera del Studio, visible desde cualquier panel */
+    import('./studio-restaurants.mjs').then(m => m.mountSwitcher(document.querySelector('#studio .studio-titleline'), {
+      request, table, nav, currentId:draft.id,
+      beforeLeave: async () => !mediaWrites && await window.RestaurantStudioConfig.flush(),
+      onAll: async () => { if (!mediaWrites && await window.RestaurantStudioConfig.flush()) location.assign(nav()); }
+    })).catch(() => { /* sin selector, «Mis restaurantes» sigue en Proyecto */ });
+    /* Plan del restaurante (Stripe, modo de prueba): módulo aparte, solo en esta vista con sesión */
+    import('./studio-connect.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
+      .catch(() => { /* sin cobros, el Studio funciona igual */ });
+    import('./studio-kitchen.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin bandeja, el Studio funciona igual */ });
+    import('./studio-pos.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin TPV, el Studio funciona igual */ });
+    import('./studio-inbox.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin buzón, el Studio funciona igual */ });
+    import('./studio-summary.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin resumen, el Studio funciona igual */ });
+    import('./studio-reviews.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin QR de reseñas, el Studio funciona igual */ });
+    import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin clientes, el Studio funciona igual */ });
+    import('./studio-atencion.mjs').then(m => m.mount(panel, {projectId:draft.id}))
+      .catch(() => { /* sin Atención 24/7, el Studio funciona igual */ });
+    import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
+      .catch(() => { /* sin facturación, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());
@@ -294,6 +356,8 @@
   dialog.addEventListener('cancel', event => event.preventDefault());
   window.RestaurantCloudPreview = {
     publication, boot, save, upload, projectUrls,
+    /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
+    token, projectId:() => draft?.id || null,
     url:ref => mediaUrls.get(ref),
     changed:() => { changeRevision++; },
     revision:() => changeRevision

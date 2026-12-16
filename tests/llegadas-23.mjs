@@ -1,0 +1,16 @@
+import {sala} from '../labs/reservas-piloto/llegadas.mjs';
+import assert from 'node:assert/strict';
+const s=sala([{id:'A',seats:4},{id:'B',seats:2}]);
+const b={bookingRef:'QA',seats:2,status:'confirmed'};
+assert.throws(()=>s.register({...b,status:'cancelled'}));
+assert.equal(s.register(b).table,'B');
+s.register(b);
+assert.equal(s.log().length,1);
+assert.throws(()=>s.register(b,{table:'A'}));
+s.register(b,{table:'A',manager:true});
+assert.ok(s.log()[1].manual);
+assert.equal(s.list().length,1);
+assert.throws(()=>s.register({...b,bookingRef:'otro',seats:4}));
+s.register(b,{absent:true,manager:true});
+assert.equal(s.list()[0].table,null);
+console.log('PASS 23 duplicado, cancelada, capacidad, corrección y ausencia');

@@ -1,0 +1,22 @@
+name: Ficha 56 · Interfaz con TPV
+on:
+  pull_request:
+    paths:
+      - 'integrations/**'
+      - 'tests/pos-ledger-56.mjs'
+      - '.github/workflows/pos-ledger-56.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tpv:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/pos-ledger-56.mjs

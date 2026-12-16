@@ -1,0 +1,5 @@
+# 17 · Inglés aprobado como idioma del piloto
+
+Rama feat/ingles-17. Abrir /?idioma=en → Studio → Pedido → Inglés. El glosario orienta sobre platos, técnicas y maridajes. Los textos existentes son borradores, no aprobaciones. Revisar y guardar en la misma pestaña. Leer /?carta=lectura&idioma=en&voz=local. La ficha incluye el original. Si cambia la receta o la fuente lingüística se invalida la revisión y se indica el idioma original. No se traduce ni certifica la revisión de cocina. El resto de la interfaz sigue en español.
+
+menu-english.mjs, restaurant-reading.js, reading-voice.mjs y class32-order-studio.js. tests/menu-english-e2e.mjs falló al sobrescribir el nombre editado al abrir el panel. Retirada la segunda recarga del formulario y comprobado el nombre antes de guardar. Pasó en ambos modos, síntesis simulada. Captura 17-ingles.png con texto ficticio. Falta revisión lingüística del local, voz real y registro servidor de aprobaciones. El ensayo usa sessionStorage. Revertir el commit 17 para retirar.

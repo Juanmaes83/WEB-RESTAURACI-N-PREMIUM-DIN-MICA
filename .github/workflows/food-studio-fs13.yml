@@ -1,0 +1,26 @@
+name: Food Studio · FS13 seguimiento del cliente
+on:
+  pull_request:
+    paths:
+      - 'commerce/tracking.mjs'
+      - 'tests/fs13-*.mjs'
+      - '.github/workflows/food-studio-fs13.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  seguimiento:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check commerce/tracking.mjs
+      - run: node tests/fs13-tracking.mjs

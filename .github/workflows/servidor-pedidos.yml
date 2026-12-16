@@ -1,0 +1,145 @@
+name: Servidor · presupuesto y pedidos FS10–FS11 (Postgres real en memoria)
+on:
+  pull_request:
+    paths:
+      - 'server/orders.mjs'
+      - 'server/quotes.mjs'
+      - 'server/facts.mjs'
+      - 'server/commerce-http.mjs'
+      - 'server/connect.mjs'
+      - 'api/connect.js'
+      - 'api/payments/**'
+      - 'tests/connect-*.mjs'
+      - 'api/quotes.js'
+      - 'api/orders.js'
+      - 'commerce/**'
+      - 'project-model.js'
+      - 'class32-order-model.js'
+      - 'supabase/migrations/**'
+      - 'tests/fs10-*.mjs'
+      - 'tests/facts-247-*.mjs'
+      - 'tests/atencion-247-*.mjs'
+      - 'studio-atencion.mjs'
+      - 'tests/fs11-*.mjs'
+      - 'tests/fs12-*.mjs'
+      - 'tests/studio-kitchen-*.mjs'
+      - 'server/kitchen.mjs'
+      - 'api/kitchen.js'
+      - 'studio-kitchen.mjs'
+      - 'studio-pos.mjs'
+      - 'server/tracking.mjs'
+      - 'order-tracking.mjs'
+      - 'seguimiento.html'
+      - 'tests/fs13-*.mjs'
+      - 'tests/fs09-occupancy-*.mjs'
+      - 'commerce/occupancy.mjs'
+      - 'server/contact.mjs'
+      - 'api/contact.js'
+      - 'studio-inbox.mjs'
+      - 'studio-summary.mjs'
+      - 'server/places.mjs'
+      - 'studio-reviews.mjs'
+      - 'server/square.mjs'
+      - 'server/notify.mjs'
+      - 'server/webpush.mjs'
+      - 'server/customers.mjs'
+      - 'server/rewards.mjs'
+      - 'online-checkout.mjs'
+      - 'tests/online-checkout-*.mjs'
+      - 'tests/fs15-*.mjs'
+      - 'customer-account.mjs'
+      - 'cuenta.html'
+      - 'studio-customers.mjs'
+      - 'tests/fs14-*.mjs'
+      - 'tests/customer-account-*.mjs'
+      - 'sw.js'
+      - 'tests/webpush-*.mjs'
+      - 'tests/notify-*.mjs'
+      - 'tests/square-*.mjs'
+      - 'opinion.html'
+      - 'opinion.mjs'
+      - 'vendor/qrcode-generator.js'
+      - 'tests/places-*.mjs'
+      - 'tests/fs16-*.mjs'
+      - 'tests/fs17-contact-*.mjs'
+      - 'tests/order-tracking-*.mjs'
+      - 'server/pos.mjs'
+      - 'api/pos.js'
+      - 'integrations/pos-ledger.mjs'
+      - 'tests/pos-56-pg.mjs'
+      - 'tests/support/pg-sandbox.mjs'
+      - '.github/workflows/servidor-pedidos.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  pedidos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: PGlite 0.6.3 (Postgres en WebAssembly, npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save @electric-sql/pglite@0.6.3
+      - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs server/places.mjs studio-reviews.mjs opinion.mjs server/square.mjs server/notify.mjs server/webpush.mjs sw.js server/customers.mjs customer-account.mjs studio-customers.mjs server/rewards.mjs server/facts.mjs studio-atencion.mjs; do node --check "$f"; done
+      - name: Contratos en memoria (sin cambios)
+        run: node tests/fs10-quote.mjs && node tests/fs11-orders.mjs
+      - name: FS10 contra Postgres con la carta publicada, rutas HTTP incluidas
+        run: node tests/fs10-quote-pg.mjs
+      - name: Atención 24/7 · datos reales publicados para el asistente
+        run: node tests/facts-247-pg.mjs
+      - name: FS11 contra Postgres con todas las migraciones
+        run: node tests/fs11-orders-pg.mjs
+      - name: Connect · cobro de pedidos (Stripe simulado, Postgres)
+        run: node tests/connect-pg.mjs
+      - name: FS08+FS12 · equipo y bandeja de cocina (Postgres)
+        run: node tests/fs12-kitchen-pg.mjs
+      - name: FS09 · ocupación real de las franjas (Postgres)
+        run: node tests/fs09-occupancy-pg.mjs
+      - name: FS17 · contacto al buzón del restaurante (Postgres)
+        run: node tests/fs17-reputation.mjs && node tests/fs17-contact-pg.mjs
+      - name: Productores · alta rápida desde Google (Google simulado)
+        run: node tests/places-google.mjs
+      - name: FS16 · resumen del día del dueño (contrato + Postgres)
+        run: node tests/fs16-owner-summary.mjs && node tests/fs16-summary-pg.mjs
+      - name: FS13 · seguimiento del cliente (contrato + Postgres)
+        run: node tests/fs13-tracking.mjs && node tests/fs13-tracking-pg.mjs
+      - name: Avisos por correo (Resend simulado, Postgres)
+        run: node tests/notify-pg.mjs
+      - name: FS14 · perfil del cliente (contrato + Postgres)
+        run: node tests/fs14-profile.mjs && node tests/fs14-customers-pg.mjs
+      - name: FS15 · club de puntos (contrato + Postgres)
+        run: node tests/fs15-rewards.mjs && node tests/fs15-club-pg.mjs
+      - name: Web Push del seguimiento (Postgres, cifrado comprobado)
+        run: node tests/webpush-pg.mjs
+      - name: Square (sandbox) → libro del TPV (Postgres)
+        run: node tests/square-56-pg.mjs
+      - name: Ficha 56 · TPV (avisos firmados y cierre, Postgres)
+        run: node tests/pos-56-pg.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Chromium para la pantalla del Studio
+        run: |
+          npm install --no-save playwright@1.55.0 @electric-sql/pglite@0.6.3
+          npx playwright install --with-deps chromium
+      - name: Studio · bandeja y equipo en Chrome (servidor simulado)
+        run: node tests/studio-kitchen-ui.mjs
+      - name: FS13 · pantalla de seguimiento en Chrome
+        run: node tests/order-tracking-ui.mjs
+      - name: FS14 · «Mi cuenta» en Chrome
+        run: node tests/customer-account-ui.mjs
+      - name: Pago online desde la bolsa en Chrome
+        run: node tests/online-checkout-ui.mjs
+      - name: Atención 24/7 · botón Conectar en Studio (Chrome)
+        run: node tests/atencion-247-ui.mjs

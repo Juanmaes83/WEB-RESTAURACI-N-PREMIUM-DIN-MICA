@@ -181,7 +181,7 @@
     }
     const q=state.query.trim().toLowerCase();
     const list=all.filter(x=>(!state.family||x.fam===state.family)&&(!q||`${x.id} ${x.es} ${x.en} ${x.fam}`.toLowerCase().includes(q)));
-    count.textContent=`${list.length} de ${all.length} imágenes · ${fams.length} familias · DEMO generadas con Nano Banana, con su procedencia`;
+    count.textContent=`${list.length} de ${all.length} imágenes · ${fams.length} familias · DEMO (Nano Banana) y de los motores del proyecto, con su procedencia`;
     shots.replaceChildren();
     for(const x of list){
       const b=el('button','sg-shot');b.type='button';b.dataset.sgImage=x.file;b.setAttribute('aria-pressed',String(state.picked?.file===x.file));

@@ -29,8 +29,14 @@ try{
    assert.equal(await title.inputValue(),'Mi título personal');
    await page.locator('[data-seo-mode="title"]').click();assert.equal(await title.inputValue(),'Mar Nuevo | Restaurante en Valencia');
    await page.locator('.studio-nav [data-panel="project"]').click();
-   await page.locator('#undo-btn').click();assert.equal(await title.inputValue(),'Mi título personal');
-   await page.locator('#redo-btn').click();assert.equal(await title.inputValue(),'Mar Nuevo | Restaurante en Valencia');
+   /* deshacer/rehacer repintan el panel SEO al recibir restaurant:config-applied: se espera al repintado antes de leer (WebKit puede tardar un fotograma) */
+   const titleIs=async value=>{await page.waitForFunction(v=>document.querySelector('#seo-seo-pages-home-seo-title-value')?.value===v,value,{timeout:5000}).catch(()=>{});assert.equal(await title.inputValue(),value);};
+   await page.locator('#undo-btn').click();await titleIs('Mi título personal');
+   await page.locator('#redo-btn').click();await titleIs('Mar Nuevo | Restaurante en Valencia');
+   /* una escritura automática (p. ej. medidas de imágenes) no es un paso de «Deshacer»: deshacer vuelve al último cambio de la persona */
+   await page.evaluate(()=>RestaurantStudioConfig.patch({'seo.media.hero.width':1234,'seo.media.hero.height':567},{history:false}));
+   await page.locator('#undo-btn').click();await titleIs('Mi título personal');
+   await page.locator('#redo-btn').click();await titleIs('Mar Nuevo | Restaurante en Valencia');
    await page.locator('.studio-nav [data-panel="seo-geo"]').click();
    await edit('seo.site.baseUrl','https://restaurant.example.org/');
    await page.locator('.seo-card summary').filter({hasText:'Revisión y privacidad'}).click();

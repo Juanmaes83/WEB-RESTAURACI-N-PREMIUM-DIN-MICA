@@ -1,0 +1,14 @@
+import {espera} from '../labs/reservas-piloto/espera.mjs';
+import assert from 'node:assert/strict';
+const groups=[{id:'Grande',seats:6},{id:'A',seats:2},{id:'B',seats:3}];
+const q=espera(groups,4,100);
+assert.equal(q.offer(0).id,'A');
+assert.equal(q.accept('B',99),false);
+assert.equal(q.accept('A',100),false);
+assert.equal(q.offer(100).id,'B');
+const results=await Promise.all(['A','B','B'].map(async id=>q.accept(id,101)));
+assert.deepEqual(results,[false,true,false]);
+assert.equal(q.reassigned(),1);
+assert.equal(q.offer(999),null);
+assert.throws(()=>espera([...groups,groups[0]],2,100));
+console.log('PASS 25 prioridad, plazo, aceptación única en memoria y repetición');

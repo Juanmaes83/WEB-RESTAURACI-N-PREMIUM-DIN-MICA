@@ -1,6 +1,6 @@
 {
  "generado": "scripts/build-demo-presets.py",
- "modelo": "Nano Banana 2 (nano_banana_flash), Higgsfield",
+ "modelo": "Nano Banana 2 (nano_banana_flash), Higgsfield · y las imágenes de los motores del proyecto (familias motor-*)",
  "demo": true,
  "familias": {
   "rayos-x": [
@@ -1752,6 +1752,2675 @@
     "sha256": "f457be2c899a62e95ef60b6abefb2eaeecc2d182a5c9e183ee457a66ad6fd913",
     "job": "ad574e21-90bf-450a-919f-3a3093cb3f4c",
     "motor": null
+   }
+  ],
+  "motor-anatomy": [
+   {
+    "id": "anatomy-runtime-burger-clasica-bacon-png",
+    "es": "Bacon (burger-clasica)",
+    "en": "Bacon (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/bacon.png",
+    "sha256": "757d179ad2c6c1a998f447d30d664e1ac12f071d1abc3005eb5227a30ecee91f",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-bottom-bun-board-png",
+    "es": "Bottom bun board (burger-clasica)",
+    "en": "Bottom bun board (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/bottom-bun-board.png",
+    "sha256": "266459c66d9c450fc8b9a698beba9e490badfa50f2add2b050f8f9c36c4ad17c",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-cheese-png",
+    "es": "Cheese (burger-clasica)",
+    "en": "Cheese (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/cheese.png",
+    "sha256": "d5a8fefb62998e894db585c9bd70562fbe98e38419cb93a93eda7e0d77905fda",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-hero-png",
+    "es": "Hero (burger-clasica)",
+    "en": "Hero (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/hero.png",
+    "sha256": "efbd69c7a812b3ab63db5862ae25c0d87aac1bd4a9f897d15bd4ecc3dac1b5e0",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-lettuce-png",
+    "es": "Lettuce (burger-clasica)",
+    "en": "Lettuce (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/lettuce.png",
+    "sha256": "7cd62050917d6a7da32d79d98edc33701e6aac2f33ac93f27910954b53c34671",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-onion-tomato-png",
+    "es": "Onion tomato (burger-clasica)",
+    "en": "Onion tomato (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/onion-tomato.png",
+    "sha256": "5af2d48b436717cdc437c8ded635c7325662ba36b984744e8917dbebeec24662",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-patty-png",
+    "es": "Patty (burger-clasica)",
+    "en": "Patty (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/patty.png",
+    "sha256": "fcf4d44740bb13ae3591812d276601efaa4d3b769b6999ed6aed1cf8f51ab439",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-sauce-png",
+    "es": "Sauce (burger-clasica)",
+    "en": "Sauce (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/sauce.png",
+    "sha256": "cddcfd3201f5676e5edb5d96c500516b49f8aa8d7d0f743cf94e15d718da5481",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-tomato-png",
+    "es": "Tomato (burger-clasica)",
+    "en": "Tomato (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/tomato.png",
+    "sha256": "697ec721d49bcb293c7793e1faeb1424107fb317c0f0557a5d6247af819d71f0",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-burger-clasica-top-bun-png",
+    "es": "Top bun (burger-clasica)",
+    "en": "Top bun (burger-clasica)",
+    "file": "assets/anatomy/runtime/burger-clasica/top-bun.png",
+    "sha256": "5d21f62399c16e58b6a5e67716cf7e6363ed774712fa56cbe0a1aaa9840f8f06",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-club-sandwich-bacon-png",
+    "es": "Bacon (club-sandwich)",
+    "en": "Bacon (club-sandwich)",
+    "file": "assets/anatomy/runtime/club-sandwich/bacon.png",
+    "sha256": "e4f01ad3e62bf60d8f515e33b2c94911d20a7514ab53c824bef5a061748c57b8",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-club-sandwich-hero-png",
+    "es": "Hero (club-sandwich)",
+    "en": "Hero (club-sandwich)",
+    "file": "assets/anatomy/runtime/club-sandwich/hero.png",
+    "sha256": "efcfc0858554b9c0cbc312d4ea964151af6f04a221fc64600a41a64dce73f8b9",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-club-sandwich-huevo-png",
+    "es": "Huevo (club-sandwich)",
+    "en": "Huevo (club-sandwich)",
+    "file": "assets/anatomy/runtime/club-sandwich/huevo.png",
+    "sha256": "ad82bafd0bbd872b5569d9640190ca406bf2ecd1249383e4c2e93da9c1550ba7",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-club-sandwich-lechuga-png",
+    "es": "Lechuga (club-sandwich)",
+    "en": "Lechuga (club-sandwich)",
+    "file": "assets/anatomy/runtime/club-sandwich/lechuga.png",
+    "sha256": "ec8a91fd6daf993f0648cb52930aa3e19fb0b0a7505770f8f86339a5c3fd768e",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-club-sandwich-pan-abajo-png",
+    "es": "Pan abajo (club-sandwich)",
+    "en": "Pan abajo (club-sandwich)",
+    "file": "assets/anatomy/runtime/club-sandwich/pan-abajo.png",
+    "sha256": "e99d7ead9fb2f2b40ac4d6dfe0665287c93f0ebee749a77381399b797e301300",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-club-sandwich-pan-arriba-png",
+    "es": "Pan arriba (club-sandwich)",
+    "en": "Pan arriba (club-sandwich)",
+    "file": "assets/anatomy/runtime/club-sandwich/pan-arriba.png",
+    "sha256": "5077a67e8160b26fae78af1b4b0b0f659c3ee5d8eaab588771667023fd82a769",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-club-sandwich-pollo-png",
+    "es": "Pollo (club-sandwich)",
+    "en": "Pollo (club-sandwich)",
+    "file": "assets/anatomy/runtime/club-sandwich/pollo.png",
+    "sha256": "e7d4c6805c83e2261277389135d41150a4a4183ce4eb9d5e64d5d88c2a525cef",
+    "motor": "anatomy",
+    "origen": "motor"
+   },
+   {
+    "id": "anatomy-runtime-club-sandwich-tomate-png",
+    "es": "Tomate (club-sandwich)",
+    "en": "Tomate (club-sandwich)",
+    "file": "assets/anatomy/runtime/club-sandwich/tomate.png",
+    "sha256": "592eb06951e70d2905e364531d9fec4fe8efd480207af5e05de8521d13c6bfb0",
+    "motor": "anatomy",
+    "origen": "motor"
+   }
+  ],
+  "motor-anchor-scenes": [
+   {
+    "id": "anchor-scenes-runtime-scene-01-gamba-roja-webp",
+    "es": "Scene 01 gamba roja",
+    "en": "Scene 01 gamba roja",
+    "file": "assets/anchor-scenes/runtime/scene-01-gamba-roja.webp",
+    "sha256": "18d9f0d3dd4e1aec1f8af61f2fb4fc7800b286bba1ec5ee6e87150a2b2ebbeeb",
+    "motor": "anchor-scenes",
+    "origen": "motor"
+   },
+   {
+    "id": "anchor-scenes-runtime-scene-02-atun-rojo-webp",
+    "es": "Scene 02 atun rojo",
+    "en": "Scene 02 atun rojo",
+    "file": "assets/anchor-scenes/runtime/scene-02-atun-rojo.webp",
+    "sha256": "e61988c8f09c22e7fa2a8646d0b65a8d8e274e6af8467eade7c78ada8adbde7b",
+    "motor": "anchor-scenes",
+    "origen": "motor"
+   },
+   {
+    "id": "anchor-scenes-runtime-scene-03-alcachofa-brasa-webp",
+    "es": "Scene 03 alcachofa brasa",
+    "en": "Scene 03 alcachofa brasa",
+    "file": "assets/anchor-scenes/runtime/scene-03-alcachofa-brasa.webp",
+    "sha256": "e1a8b66eb87b2771f2a232c9fdbaed2a4f9bd4965d1a940fb8ed8d2728146e9c",
+    "motor": "anchor-scenes",
+    "origen": "motor"
+   },
+   {
+    "id": "anchor-scenes-runtime-scene-04-lubina-salvaje-webp",
+    "es": "Scene 04 lubina salvaje",
+    "en": "Scene 04 lubina salvaje",
+    "file": "assets/anchor-scenes/runtime/scene-04-lubina-salvaje.webp",
+    "sha256": "3be2eca6d337b576b51f2225e860c9717d6d6a45a1566a491ad8f80eb437949b",
+    "motor": "anchor-scenes",
+    "origen": "motor"
+   },
+   {
+    "id": "anchor-scenes-runtime-scene-05-presa-iberica-webp",
+    "es": "Scene 05 presa iberica",
+    "en": "Scene 05 presa iberica",
+    "file": "assets/anchor-scenes/runtime/scene-05-presa-iberica.webp",
+    "sha256": "fe4e5a8be17c9dd6f5e2e4975751fdd5519e50ae2de9c2c1c3956694824dc0ac",
+    "motor": "anchor-scenes",
+    "origen": "motor"
+   }
+  ],
+  "motor-conveyor": [
+   {
+    "id": "conveyor-colgado-charcuteria-chorizo-herradura-webp",
+    "es": "Chorizo herradura (colgado · charcuteria)",
+    "en": "Chorizo herradura (colgado · charcuteria)",
+    "file": "assets/conveyor/colgado/charcuteria/chorizo-herradura.webp",
+    "sha256": "44f3c52eced9e7bca436bc04c49eaf60568488a8bb090afd1ed666c70134eee9",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-charcuteria-jamon-iberico-webp",
+    "es": "Jamon iberico (colgado · charcuteria)",
+    "en": "Jamon iberico (colgado · charcuteria)",
+    "file": "assets/conveyor/colgado/charcuteria/jamon-iberico.webp",
+    "sha256": "b0bb90deade40bf96123cd46b4454ffe84e130214fa829dd7de77d22ea97d3b0",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-charcuteria-lomo-embuchado-webp",
+    "es": "Lomo embuchado (colgado · charcuteria)",
+    "en": "Lomo embuchado (colgado · charcuteria)",
+    "file": "assets/conveyor/colgado/charcuteria/lomo-embuchado.webp",
+    "sha256": "a05c7fbe1a3ae724c7561c01712cd668c076388fcba1d457eb3c31b533d57213",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-charcuteria-morcilla-webp",
+    "es": "Morcilla (colgado · charcuteria)",
+    "en": "Morcilla (colgado · charcuteria)",
+    "file": "assets/conveyor/colgado/charcuteria/morcilla.webp",
+    "sha256": "63e5ca2a0bbcf8dc833768de5ec43388420125c53159d1666fbd0fa71d6ac164",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-charcuteria-queso-oveja-webp",
+    "es": "Queso oveja (colgado · charcuteria)",
+    "en": "Queso oveja (colgado · charcuteria)",
+    "file": "assets/conveyor/colgado/charcuteria/queso-oveja.webp",
+    "sha256": "4c534a059e0b0643e7d929646e26cf88fc90404c9304a6b9ec810838bc0fcb33",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-charcuteria-salchichon-webp",
+    "es": "Salchichon (colgado · charcuteria)",
+    "en": "Salchichon (colgado · charcuteria)",
+    "file": "assets/conveyor/colgado/charcuteria/salchichon.webp",
+    "sha256": "9b4e2c916f5572fce3cee9b678d3dce4fb04c465eb07811f10a0e482813357bb",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-obrador-hogaza-payes-webp",
+    "es": "Hogaza payes (colgado · obrador)",
+    "en": "Hogaza payes (colgado · obrador)",
+    "file": "assets/conveyor/colgado/obrador/hogaza-payes.webp",
+    "sha256": "96b59f3592c785aeaab4a57e7bbc106effc538e73efc693a476429d44f6531aa",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-obrador-rosca-masa-madre-webp",
+    "es": "Rosca masa madre (colgado · obrador)",
+    "en": "Rosca masa madre (colgado · obrador)",
+    "file": "assets/conveyor/colgado/obrador/rosca-masa-madre.webp",
+    "sha256": "836e370f8a6b79c975454350b9bcefe30e2eca94f7d109349cc2898ab30f2c86",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-obrador-rosquillas-webp",
+    "es": "Rosquillas (colgado · obrador)",
+    "en": "Rosquillas (colgado · obrador)",
+    "file": "assets/conveyor/colgado/obrador/rosquillas.webp",
+    "sha256": "424f449e93aad1216f73c66480e1d26bf060ea8e8ec9df0013e3247ab071831c",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-colgado-obrador-trenza-aceite-webp",
+    "es": "Trenza aceite (colgado · obrador)",
+    "en": "Trenza aceite (colgado · obrador)",
+    "file": "assets/conveyor/colgado/obrador/trenza-aceite.webp",
+    "sha256": "118545910fe9160113c5341285106aaa4fd0bb38d37340cb171125fa1adeb110",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-marea-almejas-webp",
+    "es": "Almejas (marea)",
+    "en": "Almejas (marea)",
+    "file": "assets/conveyor/marea/almejas.webp",
+    "sha256": "7e53d541d369d9af5376c1e466e52a86abf0c8ff0bc21ee33f7a8ecc79b06cef",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-marea-calamar-webp",
+    "es": "Calamar (marea)",
+    "en": "Calamar (marea)",
+    "file": "assets/conveyor/marea/calamar.webp",
+    "sha256": "bfc710ac832226c8f515649096af606358fefbb9d9b60522a1518c27a740e290",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-marea-pescado-webp",
+    "es": "Pescado (marea)",
+    "en": "Pescado (marea)",
+    "file": "assets/conveyor/marea/pescado.webp",
+    "sha256": "89acd471f7a1f7cbdd21124695a9236e2a469606dc024e294b591473bf9d99e6",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-marea-pulpo-webp",
+    "es": "Pulpo (marea)",
+    "en": "Pulpo (marea)",
+    "file": "assets/conveyor/marea/pulpo.webp",
+    "sha256": "341b8ff2d8b0b8b34d17d6ad7c12058a18528b82396e9b9e3ac257e2b8e986f0",
+    "motor": "conveyor",
+    "origen": "motor"
+   },
+   {
+    "id": "conveyor-marea-tartar-atun-webp",
+    "es": "Tartar atun (marea)",
+    "en": "Tartar atun (marea)",
+    "file": "assets/conveyor/marea/tartar-atun.webp",
+    "sha256": "8525ba27da98ff896184c571cb997b232325d68d07c61c165d82e16180259ce6",
+    "motor": "conveyor",
+    "origen": "motor"
+   }
+  ],
+  "motor-depth-carousel": [
+   {
+    "id": "depth-carousel-dish-01-food-webp",
+    "es": "Dish 01 food",
+    "en": "Dish 01 food",
+    "file": "assets/depth-carousel/dish-01-food.webp",
+    "sha256": "75f33ed5e5f98bf54a03732104d9957889b27a952343e5f3def078647c4b931f",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-01-webp",
+    "es": "Dish 01",
+    "en": "Dish 01",
+    "file": "assets/depth-carousel/dish-01.webp",
+    "sha256": "fae1417a3a17bb00a88c81a93f6b111ae4c72cfd678d54a35f0b017d625b4947",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-02-food-webp",
+    "es": "Dish 02 food",
+    "en": "Dish 02 food",
+    "file": "assets/depth-carousel/dish-02-food.webp",
+    "sha256": "bc4e91ddce3b36b490fe78cdded3d70dbaf6f7cc2fc20555561ae8e3fad90ce4",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-02-webp",
+    "es": "Dish 02",
+    "en": "Dish 02",
+    "file": "assets/depth-carousel/dish-02.webp",
+    "sha256": "bb285d63d3bca228ec8f3890f9373ddd799210b2037c79dec2424d24d4310985",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-03-food-webp",
+    "es": "Dish 03 food",
+    "en": "Dish 03 food",
+    "file": "assets/depth-carousel/dish-03-food.webp",
+    "sha256": "657e3b12460f00306db7ded11de7bcdb34fc362a691a0d4968684cdf73b4cafe",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-03-webp",
+    "es": "Dish 03",
+    "en": "Dish 03",
+    "file": "assets/depth-carousel/dish-03.webp",
+    "sha256": "e00727828ee4e457b2ccb55c0a3ec48db67b7eb0f72daee05f401ce821efa2b5",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-04-food-webp",
+    "es": "Dish 04 food",
+    "en": "Dish 04 food",
+    "file": "assets/depth-carousel/dish-04-food.webp",
+    "sha256": "3fbb859cd955d6173515bc5d88750c9389480fa9b886c9b2026294fd812927c0",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-04-webp",
+    "es": "Dish 04",
+    "en": "Dish 04",
+    "file": "assets/depth-carousel/dish-04.webp",
+    "sha256": "ed39a924d2928ad19ff24cedc1535b2b322d05122f12808998efc9c16a7f8a5f",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-05-food-webp",
+    "es": "Dish 05 food",
+    "en": "Dish 05 food",
+    "file": "assets/depth-carousel/dish-05-food.webp",
+    "sha256": "88d46c1fc62ec2261522c73c1d29f1ed6e8f70573f5d8185c162dc02c8f7ef58",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-05-webp",
+    "es": "Dish 05",
+    "en": "Dish 05",
+    "file": "assets/depth-carousel/dish-05.webp",
+    "sha256": "2c092d45f82fdd941e346e39dae02f8bb2ec179176a229234a06e57b02df2b55",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-06-food-webp",
+    "es": "Dish 06 food",
+    "en": "Dish 06 food",
+    "file": "assets/depth-carousel/dish-06-food.webp",
+    "sha256": "c8c8de7579c887f422f815683df56c6c423cc2f9f4e449a3ad6bdec0cf07d805",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   },
+   {
+    "id": "depth-carousel-dish-06-webp",
+    "es": "Dish 06",
+    "en": "Dish 06",
+    "file": "assets/depth-carousel/dish-06.webp",
+    "sha256": "3a32db112fdc118c33181169438ae95db2b908bd53d71a58cb47facc65f1f742",
+    "motor": "depth-carousel",
+    "origen": "motor"
+   }
+  ],
+  "motor-half-orbit": [
+   {
+    "id": "half-orbit-dishes-transparent-2319581-jpg",
+    "es": "2319581 (dishes-transparent)",
+    "en": "2319581 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/2319581.jpg",
+    "sha256": "d33c8810dda4261e9abc71a60ac151a3aa46b60f4cb239e6da67235816397988",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-almejas-a-la-marinera-png",
+    "es": "Almejas a la marinera (dishes-transparent)",
+    "en": "Almejas a la marinera (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ALMEJAS A LA MARINERA.png",
+    "sha256": "7c2aace602fa9e5782b3f6f3cd71c6e2195b9966029114f9c938a4c945b950bf",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-anuncio-banner-hamburguesa-jpg",
+    "es": "Anuncio banner hamburguesa (dishes-transparent)",
+    "en": "Anuncio banner hamburguesa (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ANUNCIO BANNER HAMBURGUESA.jpg",
+    "sha256": "e077cd2e88d32f3cc6d07e02e8d65db7ca6ae0e367c17fa13632f450e8eda61e",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-anuncio-banner-kebab-jpg",
+    "es": "Anuncio banner kebab (dishes-transparent)",
+    "en": "Anuncio banner kebab (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ANUNCIO BANNER KEBAB.jpg",
+    "sha256": "c963d47f8c4792b0a414ef9a0048dd5be1fb0d4c3542ef0a29705bac856019d1",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-anuncio-banner-patatas-jpg",
+    "es": "Anuncio banner patatas (dishes-transparent)",
+    "en": "Anuncio banner patatas (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ANUNCIO BANNER PATATAS.jpg",
+    "sha256": "d1b4f3dd95e35885da01cd98063c969716de0e8448d6f268d98350e3e3438b3c",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-anuncio-banner-pizza-jpg",
+    "es": "Anuncio banner pizza (dishes-transparent)",
+    "en": "Anuncio banner pizza (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ANUNCIO BANNER PIZZA.jpg",
+    "sha256": "65462db007c9b60632ff0bfd49a75783259836962087e8ec405532dbf24bff50",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-arroz-a-banda-png",
+    "es": "Arroz a banda (dishes-transparent)",
+    "en": "Arroz a banda (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ARROZ A BANDA.png",
+    "sha256": "6ca65d6aeb43aba5583aca8a9d03a8d6e31f37fdd7c7211a48f72ce00f1ca736",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-arroz-pollo-y-conejo-png",
+    "es": "Arroz pollo y conejo (dishes-transparent)",
+    "en": "Arroz pollo y conejo (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ARROZ POLLO Y CONEJO.png",
+    "sha256": "de73d2212134867c92fa30eec7bc81659c13fce1b83e98638ec9bd5afdf7235c",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-asiatico-1-png",
+    "es": "Asiatico 1 (dishes-transparent)",
+    "en": "Asiatico 1 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ASIATICO 1.png",
+    "sha256": "590262b64ba4d942edbe5f753687eb52467312611892c2f6d1404efcaf853552",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-calamar-a-la-romana-png",
+    "es": "Calamar a la romana (dishes-transparent)",
+    "en": "Calamar a la romana (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/CALAMAR A LA ROMANA.png",
+    "sha256": "986841d42404b32313e8d1ed43ff6ca255fb393fe2b32cab29f2ef6dd9d41761",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-calamar-andaluza-png",
+    "es": "Calamar andaluza (dishes-transparent)",
+    "en": "Calamar andaluza (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/CALAMAR ANDALUZA.png",
+    "sha256": "4ebbb344bc99886b44ee73bbb0a3726f582cabb7bfb1ca9742edbd576222477d",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-carne-en-salsa-png",
+    "es": "Carne en salsa (dishes-transparent)",
+    "en": "Carne en salsa (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/CARNE EN SALSA.png",
+    "sha256": "59edb5520bf00321afdf2ab5d3f13e4266be24497b01e6421c56f08b0a3534f9",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-carta-menu-2-jpg",
+    "es": "Carta menu 2 (dishes-transparent)",
+    "en": "Carta menu 2 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/CARTA MENU 2.jpg",
+    "sha256": "0c8d9da7b3cadc607aac40faa71ca16ccb1bfdd9ff05acd50996ab14cd134811",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-carta-menu3-jpg",
+    "es": "Carta menu3 (dishes-transparent)",
+    "en": "Carta menu3 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/CARTA MENU3.jpg",
+    "sha256": "84015dc345905e514dc2066cc59181a1a91bed91f679f940737e1725c6dfcc01",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-cartas-menu-jpg",
+    "es": "Cartas menu (dishes-transparent)",
+    "en": "Cartas menu (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/CARTAS MENU.jpg",
+    "sha256": "79e72ebefe50fd2a5e024be06b62a4f0f694f4bcd3bfbc3dfd3869ec12648c27",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-chulet-n-jpeg",
+    "es": "Chuletón (dishes-transparent)",
+    "en": "Chuletón (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/CHULETÓN.jpeg",
+    "sha256": "c6116e94275e1dbc50e5da325cc3ec0cff1e6e999f9d9391053a0702d434bf24",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-croquetas-png",
+    "es": "Croquetas (dishes-transparent)",
+    "en": "Croquetas (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/CROQUETAS.png",
+    "sha256": "ac687762927b6d2861d5c44eab9ad58edafb9ab76a04c949ed2721ce93f44193",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-chatgpt-image-27-may-2026-10-17-17-png",
+    "es": "ChatGPT Image 27 may 2026, 10 17 17 (dishes-transparent)",
+    "en": "ChatGPT Image 27 may 2026, 10 17 17 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ChatGPT Image 27 may 2026, 10_17_17.png",
+    "sha256": "b0f2a60e545c26ebe32ee1712323c7c6ff90a71df7929d16e525fa9f691bf80d",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-espaguetti-bolo-esa-png",
+    "es": "Espaguetti boloñesa (dishes-transparent)",
+    "en": "Espaguetti boloñesa (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ESPAGUETTI BOLOÑESA.png",
+    "sha256": "981bfd97f732deb21692980fb1f42f748dee726e2138946966d14e58e068d92d",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-espaguetti-carbonara-png",
+    "es": "Espaguetti carbonara (dishes-transparent)",
+    "en": "Espaguetti carbonara (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ESPAGUETTI CARBONARA.png",
+    "sha256": "a39a1a8685a20fec2f29e018bfaf596f4fb1e81888658451fdc4098bd4844fe4",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-estofado-png",
+    "es": "Estofado (dishes-transparent)",
+    "en": "Estofado (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/ESTOFADO.png",
+    "sha256": "e8c52c12f874fd591d05f16abab2ac8a72cac3dc0fb021b663e39bbd583d897e",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-fabada-astuariana-png",
+    "es": "Fabada astuariana (dishes-transparent)",
+    "en": "Fabada astuariana (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/FABADA ASTUARIANA.png",
+    "sha256": "dc767300475de2423b56743594ac3ea70ce0275b13e572343b856581615bf8cf",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-guiso-png",
+    "es": "Guiso (dishes-transparent)",
+    "en": "Guiso (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/GUISO.png",
+    "sha256": "3f02b0401b7cc9ace1f2edde0732b0be8249a60b3f5e5697a2addd9926544f10",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-hamburguesa-cl-sica-con-queso-png",
+    "es": "Hamburguesa clásica con queso (dishes-transparent)",
+    "en": "Hamburguesa clásica con queso (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HAMBURGUESA CLÁSICA CON QUESO.png",
+    "sha256": "5c4c46003258baefbb2a8adb1003369841be1f154f86c564149c39eee22c5232",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-hamburguesa-premium-2-jpeg",
+    "es": "Hamburguesa premium 2 (dishes-transparent)",
+    "en": "Hamburguesa premium 2 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HAMBURGUESA PREMIUM 2.jpeg",
+    "sha256": "e4435305044710d1ccf25fbf06b16ecef43d53436a87df553bd12ef782852d34",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-hamburguesa-png",
+    "es": "Hamburguesa (dishes-transparent)",
+    "en": "Hamburguesa (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HAMBURGUESA.png",
+    "sha256": "0712813a7bbfad552be1eaff8e5132a413b7c704cc5e4798188898b49900f50e",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-1-jpg",
+    "es": "Helado 1 (dishes-transparent)",
+    "en": "Helado 1 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 1.jpg",
+    "sha256": "d0eaf6cc6871bd2111b3cf1461a2afbfb41ab1dd1391c699bbab34c7b4bc7c27",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-11-jpg",
+    "es": "Helado 11 (dishes-transparent)",
+    "en": "Helado 11 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 11.jpg",
+    "sha256": "263f3744cb6ff99d51cfe5a797d1718154e7c9cdd70ee5cd6bc1bf77d73b9496",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-12-jpg",
+    "es": "Helado 12 (dishes-transparent)",
+    "en": "Helado 12 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 12.jpg",
+    "sha256": "4fd66f72597678a8afc64145ef957fa600dd5b95e76f27323c2a7254c9f7e800",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-13-jpg",
+    "es": "Helado 13 (dishes-transparent)",
+    "en": "Helado 13 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 13.jpg",
+    "sha256": "18e040177544f5c51045ee19d0387dce3aec709dfeb15314483190c831ef799a",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-15-jpg",
+    "es": "Helado 15 (dishes-transparent)",
+    "en": "Helado 15 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 15.jpg",
+    "sha256": "2aeaaa6bc961ee95d4b6dc1c642f42c8481318987578b4da800b33a3c91943eb",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-17-jpg",
+    "es": "Helado 17 (dishes-transparent)",
+    "en": "Helado 17 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 17.jpg",
+    "sha256": "1357b15dcb30a5bacf9bee503902b80e80bd565617d572ec02d113196987f197",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-18-jpg",
+    "es": "Helado 18 (dishes-transparent)",
+    "en": "Helado 18 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 18.jpg",
+    "sha256": "174edff8f4501e34c358ad77a74647e7c9d6e4584d9931d048080bbf40d1670a",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-2-jpg",
+    "es": "Helado 2 (dishes-transparent)",
+    "en": "Helado 2 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 2.jpg",
+    "sha256": "146e0da599ef0c279d5273378d2ec5e34767ceccbcdf296dc2f3f2db74c076aa",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-3-jpg",
+    "es": "Helado 3 (dishes-transparent)",
+    "en": "Helado 3 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 3.jpg",
+    "sha256": "2b0e394ee07adcb17dfd737f89291cdaa2bab732aa59158b2d58f1b07dba0ee5",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-4-jpg",
+    "es": "Helado 4 (dishes-transparent)",
+    "en": "Helado 4 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 4.jpg",
+    "sha256": "383b21a61315e79fe575ebeae265c3b81aa953569ef29c53381a2653fab1630e",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-helado-8-jpg",
+    "es": "Helado 8 (dishes-transparent)",
+    "en": "Helado 8 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HELADO 8.jpg",
+    "sha256": "dde1a62cefd8888d29030d7128018eafa681ee054f5f5df1476d26f6856f1739",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-hjjvqrvaaaazmyu-jpg",
+    "es": "HJJvQRVaAAAzmYu (dishes-transparent)",
+    "en": "HJJvQRVaAAAzmYu (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/HJJvQRVaAAAzmYu.jpg",
+    "sha256": "dc60ab459006ef193c567f5caf0102c8004534014c469b6764294e2940edd917",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-paella-con-vieras-png",
+    "es": "Paella con vieras (dishes-transparent)",
+    "en": "Paella con vieras (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PAELLA CON VIERAS.png",
+    "sha256": "8d0f0d0a5bb43eee8896b55fa0a28541382ad2524a4af161f75b13bdd18e9808",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-pasta-4-jpeg",
+    "es": "Pasta 4 (dishes-transparent)",
+    "en": "Pasta 4 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PASTA 4.jpeg",
+    "sha256": "bc2bd42cacd4134bdcfcd0b00944905f1852fd96c0699f2a612a8bd07b206896",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-pescado-png",
+    "es": "Pescado (dishes-transparent)",
+    "en": "Pescado (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PESCADO.png",
+    "sha256": "2f574472b1d4fc2169143c2ef709029bcbfa78a099ebeda3e5226a366d423c4a",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-pinchos-morunos-jpeg",
+    "es": "Pinchos morunos (dishes-transparent)",
+    "en": "Pinchos morunos (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PINCHOS MORUNOS.jpeg",
+    "sha256": "bac50ddc417eb5d2f8212bbff7538a11ca5d8a55fb6ff34ba18a29038e9ae860",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-pizza-1-png",
+    "es": "Pizza 1 (dishes-transparent)",
+    "en": "Pizza 1 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PIZZA 1.png",
+    "sha256": "975ea1dff970067f331d6c023467a6d95fc39a39f0cb2c92cb5774c2ffc61494",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-pizza-webp",
+    "es": "Pizza (dishes-transparent)",
+    "en": "Pizza (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PIZZA.webp",
+    "sha256": "c1beff9fcafddf8a351813b8feccff703f2e5e4bcef29c60e40bf44f35bb2b91",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-pizza8-png",
+    "es": "Pizza8 (dishes-transparent)",
+    "en": "Pizza8 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PIZZA8.png",
+    "sha256": "b0f2a60e545c26ebe32ee1712323c7c6ff90a71df7929d16e525fa9f691bf80d",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-pizza9-jpg",
+    "es": "Pizza9 (dishes-transparent)",
+    "en": "Pizza9 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PIZZA9.jpg",
+    "sha256": "be83231f44069adda50702d5a8f47d1111553a51c5a07bf231627a65b4c0ddc1",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-postres-cremas-jpg",
+    "es": "Postres cremas (dishes-transparent)",
+    "en": "Postres cremas (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/POSTRES CREMAS.jpg",
+    "sha256": "bf4e0270c7b15eb05909fdc68f4f9adc6685d58241cc3168321ec5259a66ea56",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-postre-tiramiss-png",
+    "es": "Postre tiramissú (dishes-transparent)",
+    "en": "Postre tiramissú (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/POSTRE_TIRAMISSÚ.png",
+    "sha256": "1db9ec2d38b142cc6d474b0703b6d07f718d0c3a71d0ff6c89a126d6e9b1a941",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-pulgo-a-la-gallega-png",
+    "es": "Pulgo a la gallega (dishes-transparent)",
+    "en": "Pulgo a la gallega (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/PULGO A LA GALLEGA.png",
+    "sha256": "ed53ebf0e8c75f1d41ec682eb12a458ddea06a8aec18d72d013c0fae325554c1",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-rabo-de-toro-png",
+    "es": "Rabo de toro (dishes-transparent)",
+    "en": "Rabo de toro (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/RABO DE TORO.png",
+    "sha256": "b81c73069c5ed5a6d097762f8c8f65e7423968b59861250343d5ae1a5cfb91f6",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-solomillo-a-la-pimienta-png",
+    "es": "Solomillo a la pimienta (dishes-transparent)",
+    "en": "Solomillo a la pimienta (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/SOLOMILLO A LA PIMIENTA.png",
+    "sha256": "8e3b01452d0fc1c07bf4e8613313fa688de50d46484bd840d898a4ace9871487",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-solomillo-al-roquefort-jpeg",
+    "es": "Solomillo al roquefort (dishes-transparent)",
+    "en": "Solomillo al roquefort (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/SOLOMILLO AL ROQUEFORT.jpeg",
+    "sha256": "4864848f33f8da9c1e52b13207f7777f953b9c51c66a9e7adb9a3f45a748f3ff",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-steak-tartar-png",
+    "es": "Steak tartar (dishes-transparent)",
+    "en": "Steak tartar (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/STEAK TARTAR.png",
+    "sha256": "2aee6495a4401056ae8b5edbfddd1d61d604d86906fb1f3de67590d3063e5ae2",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-sushi-4-jpeg",
+    "es": "Sushi 4 (dishes-transparent)",
+    "en": "Sushi 4 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/SUSHI 4.jpeg",
+    "sha256": "db5514f616adedeba8e5757245cf7942dd12878d9084b3fd8ad37cfcf962875d",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-sushi-premium-1-png",
+    "es": "Sushi premium 1 (dishes-transparent)",
+    "en": "Sushi premium 1 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/SUSHI PREMIUM 1.png",
+    "sha256": "65ebd59a3943a12a3e68fecfcf812ea06a9310fb88a6e1b8c02545579b2cbd0d",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-sushi-premium-2-png",
+    "es": "Sushi premium 2 (dishes-transparent)",
+    "en": "Sushi premium 2 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/SUSHI PREMIUM 2.png",
+    "sha256": "3a94f3dffe85d506c2fc2441a2545b8bf5690078e4c643ec5775cdb2a3b9eac0",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-sushi3-jpeg",
+    "es": "Sushi3 (dishes-transparent)",
+    "en": "Sushi3 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/SUSHI3.jpeg",
+    "sha256": "ebfbd39590fec76660f2557fc4a1cb69581d7687bbb7be0f926f58b1c7f7f20b",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-tacos-mexicano-webp",
+    "es": "Tacos mexicano (dishes-transparent)",
+    "en": "Tacos mexicano (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/TACOS MEXICANO.webp",
+    "sha256": "3f680eddb41bee4bd5c5c4c1997f2fa54d2f1b8219ddc32be9fe35d40e51ee82",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-tacos-jpeg",
+    "es": "Tacos (dishes-transparent)",
+    "en": "Tacos (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/TACOS.jpeg",
+    "sha256": "c23f24210aa7eca45af31710ba54a6e889aafe4cc9acb11f4e6d77b7490267af",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-tartar-de-atun-png",
+    "es": "Tartar de atun (dishes-transparent)",
+    "en": "Tartar de atun (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/TARTAR DE ATUN.png",
+    "sha256": "381cbc9f5bbfb4b88332f41ea51f00030fb570f002326b6c5124492fe85489c1",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-arroz-con-pulpo-y-gamba7-jpg",
+    "es": "Arroz con pulpo y gamba7 (dishes-transparent)",
+    "en": "Arroz con pulpo y gamba7 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/arroz con pulpo y gamba7.jpg",
+    "sha256": "1241641bc40847a53484244bbcd06c355697f86a7355d807a2c55a7cd2492a34",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-hf-20260325-085253-5b78d124-28e5-44c0-a245-fb8266a64d62-jpeg",
+    "es": "Hf 20260325 085253 5b78d124 28e5 44c0 a245 fb8266a64d62 (dishes-transparent)",
+    "en": "Hf 20260325 085253 5b78d124 28e5 44c0 a245 fb8266a64d62 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/hf_20260325_085253_5b78d124-28e5-44c0-a245-fb8266a64d62.jpeg",
+    "sha256": "6500b349d0409cdea399fb147b96fa420289149c4dcb0da45538eba53c2e2643",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-hf-20260325-085418-709d1505-21f6-4b30-b172-6f418aad0eeb-jpeg",
+    "es": "Hf 20260325 085418 709d1505 21f6 4b30 b172 6f418aad0eeb (dishes-transparent)",
+    "en": "Hf 20260325 085418 709d1505 21f6 4b30 b172 6f418aad0eeb (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/hf_20260325_085418_709d1505-21f6-4b30-b172-6f418aad0eeb.jpeg",
+    "sha256": "624b9049774138e54ac7629fce7b931d9dc7ad894eb01a2ba4c2c03852490d7a",
+    "motor": "half-orbit",
+    "origen": "motor"
+   },
+   {
+    "id": "half-orbit-dishes-transparent-paella-de-pulpo-asado-766x1024-jpg",
+    "es": "Paella de pulpo asado 766x1024 (dishes-transparent)",
+    "en": "Paella de pulpo asado 766x1024 (dishes-transparent)",
+    "file": "assets/half-orbit/dishes-transparent/paella-de-pulpo-asado-766x1024.jpg",
+    "sha256": "e5537cc9dcd923a53ea40f5ecbdbb24ddcdda89f0b5be1ee09795444d854d44e",
+    "motor": "half-orbit",
+    "origen": "motor"
+   }
+  ],
+  "motor-home-depth": [
+   {
+    "id": "home-depth-atmosfera-webp",
+    "es": "Atmosfera",
+    "en": "Atmosfera",
+    "file": "assets/home-depth/atmosfera.webp",
+    "sha256": "df716608ddb59a4de9e361a2ffe15df2b79a7c62ec2f89e1e31998de712efdb1",
+    "motor": "home-depth",
+    "origen": "motor"
+   }
+  ],
+  "motor-immersive-visit": [
+   {
+    "id": "immersive-visit-cocina-webp",
+    "es": "Cocina",
+    "en": "Cocina",
+    "file": "assets/immersive-visit/cocina.webp",
+    "sha256": "626e708cdae49eb7071a35c5ef6fe567017cc6b1ed62977934ce49912444fc50",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   },
+   {
+    "id": "immersive-visit-fachada-webp",
+    "es": "Fachada",
+    "en": "Fachada",
+    "file": "assets/immersive-visit/fachada.webp",
+    "sha256": "6b629093547acf3d56b1372222be765b1d57b0b85444c73fa0ae9517b690104d",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   },
+   {
+    "id": "immersive-visit-marea-barra-webp",
+    "es": "Marea barra",
+    "en": "Marea barra",
+    "file": "assets/immersive-visit/marea-barra.webp",
+    "sha256": "d02ce79b76ca51407aa94381e71756df4f0d821a593fb89e208dd498a2861a97",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   },
+   {
+    "id": "immersive-visit-marea-cocina-webp",
+    "es": "Marea cocina",
+    "en": "Marea cocina",
+    "file": "assets/immersive-visit/marea-cocina.webp",
+    "sha256": "b91e080e79e83af187bd3620b73253381b031f651e68904dad3ad896b6e8e0ef",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   },
+   {
+    "id": "immersive-visit-marea-terraza-webp",
+    "es": "Marea terraza",
+    "en": "Marea terraza",
+    "file": "assets/immersive-visit/marea-terraza.webp",
+    "sha256": "9472413137b6625f5bc0249215d2c6f41f28b6ba3fd7385021620723c3f569d5",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   },
+   {
+    "id": "immersive-visit-sala-webp",
+    "es": "Sala",
+    "en": "Sala",
+    "file": "assets/immersive-visit/sala.webp",
+    "sha256": "ff554a72e1d94d2f65914da0573a7da4392528e9a96e5dae912fa4d2f39edf1d",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   },
+   {
+    "id": "immersive-visit-terraza-mesa-webp",
+    "es": "Terraza mesa",
+    "en": "Terraza mesa",
+    "file": "assets/immersive-visit/terraza-mesa.webp",
+    "sha256": "12ec4fccc79628913cfc61ce9c154a6fb219d9f45b09816e803ffe4d2166ee40",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   },
+   {
+    "id": "immersive-visit-terraza-noche-webp",
+    "es": "Terraza noche",
+    "en": "Terraza noche",
+    "file": "assets/immersive-visit/terraza-noche.webp",
+    "sha256": "d2de07d9ca3b1b507cb5721440426ed5b115f30826b82655fb6c019480c7a6d0",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   },
+   {
+    "id": "immersive-visit-terraza-webp",
+    "es": "Terraza",
+    "en": "Terraza",
+    "file": "assets/immersive-visit/terraza.webp",
+    "sha256": "df716608ddb59a4de9e361a2ffe15df2b79a7c62ec2f89e1e31998de712efdb1",
+    "motor": "immersive-visit",
+    "origen": "motor"
+   }
+  ],
+  "motor-kebab": [
+   {
+    "id": "kebab-asador-webp",
+    "es": "Asador",
+    "en": "Asador",
+    "file": "assets/kebab/asador.webp",
+    "sha256": "35bcf5a3e7c3b695c66736073514d40949692f9ffa52bb20a9ee6a53473a4f3b",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-cebolla-webp",
+    "es": "Cebolla",
+    "en": "Cebolla",
+    "file": "assets/kebab/cebolla.webp",
+    "sha256": "6366a3e246ca0e16d8e5fea72e7fd8696fb2b6dec1457725b6d090ab63db8f1a",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-cuchillo-webp",
+    "es": "Cuchillo",
+    "en": "Cuchillo",
+    "file": "assets/kebab/cuchillo.webp",
+    "sha256": "bc20dd18e1880b195525783643accdca30e040daedc96e18b7619d95c5411d4f",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-durum-abierto-webp",
+    "es": "Durum abierto",
+    "en": "Durum abierto",
+    "file": "assets/kebab/durum-abierto.webp",
+    "sha256": "346ab2c8eab7b5325a5770b5f8e3b0437d5d9e1df85c09b92647fcc232b75d50",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-durum-cerrado-webp",
+    "es": "Durum cerrado",
+    "en": "Durum cerrado",
+    "file": "assets/kebab/durum-cerrado.webp",
+    "sha256": "75b87f813cc95ce9248d6481ba37dfeece43e4d2e685c3271bcd1a5cd771cd96",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-encimera-webp",
+    "es": "Encimera",
+    "en": "Encimera",
+    "file": "assets/kebab/encimera.webp",
+    "sha256": "29a7f31dfbe022b1d77a3640808dbfa48ca10174721db0ee882b7b4a317cd335",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-laminas-webp",
+    "es": "Laminas",
+    "en": "Laminas",
+    "file": "assets/kebab/laminas.webp",
+    "sha256": "a5197069a9022d02da3d829c3382524e8b0a267d3dddcb4570eedcfbb555d8b7",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-lechuga-webp",
+    "es": "Lechuga",
+    "en": "Lechuga",
+    "file": "assets/kebab/lechuga.webp",
+    "sha256": "7f71732b8123508fdad4686a46ff4b922e428b118eec3b7866b1312c45cfb8de",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-lombarda-webp",
+    "es": "Lombarda",
+    "en": "Lombarda",
+    "file": "assets/kebab/lombarda.webp",
+    "sha256": "5b563635ee9fb6d7e1266491b11da0fb9952b38f99ba68a7ea8c5b0d59712c5a",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-pita-abierta-webp",
+    "es": "Pita abierta",
+    "en": "Pita abierta",
+    "file": "assets/kebab/pita-abierta.webp",
+    "sha256": "8695fab1211bd95c00ca291c104718764abdc72474097e9bd45314803d086b5d",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-pita-cerrada-webp",
+    "es": "Pita cerrada",
+    "en": "Pita cerrada",
+    "file": "assets/kebab/pita-cerrada.webp",
+    "sha256": "35ad9cc3276746d58fdd4bb7cc211b45323aaad8391fdb00a01bae583e891ef9",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-textura-webp",
+    "es": "Textura",
+    "en": "Textura",
+    "file": "assets/kebab/textura.webp",
+    "sha256": "d6a35081d9f54e843767cb84b64fb5fb97145131accf463a332533b797bfcf39",
+    "motor": "kebab",
+    "origen": "motor"
+   },
+   {
+    "id": "kebab-tomate-webp",
+    "es": "Tomate",
+    "en": "Tomate",
+    "file": "assets/kebab/tomate.webp",
+    "sha256": "bd451ef146bd08f674a336d9f0eeff390737a21f9ff2677f91befdc6c994ed5d",
+    "motor": "kebab",
+    "origen": "motor"
+   }
+  ],
+  "motor-kinetic-product-selector": [
+   {
+    "id": "kinetic-product-selector-01-midnight-wagyu-webp-png",
+    "es": "01 midnight wagyu",
+    "en": "01 midnight wagyu",
+    "file": "assets/kinetic-product-selector/01-midnight-wagyu.webp.png",
+    "sha256": "8af6fa173c0439e2757b755fde74ab610e967496f7723f192029763875ed9bc7",
+    "motor": "kinetic-product-selector",
+    "origen": "motor"
+   },
+   {
+    "id": "kinetic-product-selector-02-ramen-riot-webp-png",
+    "es": "02 ramen riot",
+    "en": "02 ramen riot",
+    "file": "assets/kinetic-product-selector/02-ramen-riot.webp.png",
+    "sha256": "1f56051b2d9c0def9f369e727909f62f6e777317817aaeeccf0220a095d4d9bb",
+    "motor": "kinetic-product-selector",
+    "origen": "motor"
+   },
+   {
+    "id": "kinetic-product-selector-03-glazed-outlaw-webp-png",
+    "es": "03 glazed outlaw",
+    "en": "03 glazed outlaw",
+    "file": "assets/kinetic-product-selector/03-glazed-outlaw.webp.png",
+    "sha256": "ba34a566ea7ccd1569b0cba2d61584e160d374d2bc16083167eeb5f9f5928cf9",
+    "motor": "kinetic-product-selector",
+    "origen": "motor"
+   },
+   {
+    "id": "kinetic-product-selector-04-beet-royale-webp-png",
+    "es": "04 beet royale",
+    "en": "04 beet royale",
+    "file": "assets/kinetic-product-selector/04-beet-royale.webp.png",
+    "sha256": "256a75f75c2b08504beba8cd53b98555cf31e26cb30a52528d92a0b233d46020",
+    "motor": "kinetic-product-selector",
+    "origen": "motor"
+   },
+   {
+    "id": "kinetic-product-selector-05-tidal-gold-webp-png",
+    "es": "05 tidal gold",
+    "en": "05 tidal gold",
+    "file": "assets/kinetic-product-selector/05-tidal-gold.webp.png",
+    "sha256": "b1cf85c782fd7fd6e9e2217a080465cbbf2942807ca2b4309acda6b47c7ec7bb",
+    "motor": "kinetic-product-selector",
+    "origen": "motor"
+   },
+   {
+    "id": "kinetic-product-selector-06-lava-brisket-webp-png",
+    "es": "06 lava brisket",
+    "en": "06 lava brisket",
+    "file": "assets/kinetic-product-selector/06-lava-brisket.webp.png",
+    "sha256": "7d0d648439c93c93ce01035898d6f82dce2ff9a807543185e7db7627266b367c",
+    "motor": "kinetic-product-selector",
+    "origen": "motor"
+   }
+  ],
+  "motor-loupe": [
+   {
+    "id": "loupe-marea-arroz-a-banda-hd-webp",
+    "es": "Marea arroz a banda hd",
+    "en": "Marea arroz a banda hd",
+    "file": "assets/loupe/marea-arroz-a-banda-hd.webp",
+    "sha256": "d7bf3a8629d196ddb572db05e121bddf976f73b69eadbb654f002918eec656ac",
+    "motor": "loupe",
+    "origen": "motor"
+   },
+   {
+    "id": "loupe-marea-arroz-a-banda-webp",
+    "es": "Marea arroz a banda",
+    "en": "Marea arroz a banda",
+    "file": "assets/loupe/marea-arroz-a-banda.webp",
+    "sha256": "742b2b4ca64ceba0d9875ae2fe4a7e736a1ad98cc18ad73ec3e4893ccc35c091",
+    "motor": "loupe",
+    "origen": "motor"
+   },
+   {
+    "id": "loupe-marea-arroz-de-vieiras-hd-webp",
+    "es": "Marea arroz de vieiras hd",
+    "en": "Marea arroz de vieiras hd",
+    "file": "assets/loupe/marea-arroz-de-vieiras-hd.webp",
+    "sha256": "6a7a05e71a63bc417f4126de02bf305b9721d851ae506e8b1c523f3b2f33d739",
+    "motor": "loupe",
+    "origen": "motor"
+   },
+   {
+    "id": "loupe-marea-arroz-de-vieiras-webp",
+    "es": "Marea arroz de vieiras",
+    "en": "Marea arroz de vieiras",
+    "file": "assets/loupe/marea-arroz-de-vieiras.webp",
+    "sha256": "b6b6158b17e71a90b81fc3ae073d1ade7f928ac57a0933110cb5f747a2268cc1",
+    "motor": "loupe",
+    "origen": "motor"
+   }
+  ],
+  "motor-marea": [
+   {
+    "id": "marea-platos-arroz-sepia-webp",
+    "es": "Arroz sepia (platos)",
+    "en": "Arroz sepia (platos)",
+    "file": "assets/marea/platos/arroz-sepia.webp",
+    "sha256": "a594a1a4f62fedc674bc8ac87dd00513f5ad7577e60f5f94977449b29ed10e86",
+    "motor": "marea",
+    "origen": "motor"
+   },
+   {
+    "id": "marea-platos-gamba-blanca-webp",
+    "es": "Gamba blanca (platos)",
+    "en": "Gamba blanca (platos)",
+    "file": "assets/marea/platos/gamba-blanca.webp",
+    "sha256": "4c3e402ef0756a763f63349e9c4d5eb93c1e5560b297b843574ed7398f0b335e",
+    "motor": "marea",
+    "origen": "motor"
+   },
+   {
+    "id": "marea-platos-limon-almendra-webp",
+    "es": "Limon almendra (platos)",
+    "en": "Limon almendra (platos)",
+    "file": "assets/marea/platos/limon-almendra.webp",
+    "sha256": "d83a99a19f87c048efc41272e3cf671a4e63b44fc829b910e6907d893ed5c244",
+    "motor": "marea",
+    "origen": "motor"
+   }
+  ],
+  "motor-menu-wall": [
+   {
+    "id": "menu-wall-lumina-dish-01-plato-webp",
+    "es": "Dish 01 plato (lumina)",
+    "en": "Dish 01 plato (lumina)",
+    "file": "assets/menu-wall/lumina/dish-01-plato.webp",
+    "sha256": "982a0ac77f0f636b052f6133c6a0488e21e0cb6f9aa8fec79d7f383f1c838ee5",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-lumina-dish-02-plato-webp",
+    "es": "Dish 02 plato (lumina)",
+    "en": "Dish 02 plato (lumina)",
+    "file": "assets/menu-wall/lumina/dish-02-plato.webp",
+    "sha256": "30644d499d4b43a7244433da6ee9557bf9677c1792912b52b1f410a3d6c97776",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-lumina-dish-03-plato-webp",
+    "es": "Dish 03 plato (lumina)",
+    "en": "Dish 03 plato (lumina)",
+    "file": "assets/menu-wall/lumina/dish-03-plato.webp",
+    "sha256": "388d8f93b2d86437b420dd8ed51ad8e42f2e1ea5fa6c904f13a0e78a8c9a769c",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-lumina-dish-04-plato-webp",
+    "es": "Dish 04 plato (lumina)",
+    "en": "Dish 04 plato (lumina)",
+    "file": "assets/menu-wall/lumina/dish-04-plato.webp",
+    "sha256": "bcad2912da55695dcc88b6cfda73b97ca270610fbb0194c4505ee142163febfb",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-lumina-dish-05-plato-webp",
+    "es": "Dish 05 plato (lumina)",
+    "en": "Dish 05 plato (lumina)",
+    "file": "assets/menu-wall/lumina/dish-05-plato.webp",
+    "sha256": "371283d22f50b1c5b0789cf1f84e540ff867a8045cc82f9843a08cbd48aa47e6",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-lumina-dish-06-plato-webp",
+    "es": "Dish 06 plato (lumina)",
+    "en": "Dish 06 plato (lumina)",
+    "file": "assets/menu-wall/lumina/dish-06-plato.webp",
+    "sha256": "2e19ce10a7666000b077b35e7d16a9cc20a608e33958a14ef73d57a6a86326c3",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-almejas-tres-cuartos-webp",
+    "es": "Almejas tres cuartos (marea)",
+    "en": "Almejas tres cuartos (marea)",
+    "file": "assets/menu-wall/marea/almejas-tres-cuartos.webp",
+    "sha256": "6efd29ff2cfc39670d5d0e3bdb4c78eaf62271c5863649489d0d64fd68a2e47a",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-almejas-webp",
+    "es": "Almejas (marea)",
+    "en": "Almejas (marea)",
+    "file": "assets/menu-wall/marea/almejas.webp",
+    "sha256": "ef552329fb21bbf7fa1f72476556736215be8dc5d009483b160dfda33376afac",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-calamar-tres-cuartos-webp",
+    "es": "Calamar tres cuartos (marea)",
+    "en": "Calamar tres cuartos (marea)",
+    "file": "assets/menu-wall/marea/calamar-tres-cuartos.webp",
+    "sha256": "f2f5f5a090122ea3666c1e4ac05ab1e6699459a5f082e006ebe12b44a598575d",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-calamar-webp",
+    "es": "Calamar (marea)",
+    "en": "Calamar (marea)",
+    "file": "assets/menu-wall/marea/calamar.webp",
+    "sha256": "80f2bee11fdf75e52994056abc0434f460b9a874573b07795a55c780512b9fd4",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-croquetas-tres-cuartos-webp",
+    "es": "Croquetas tres cuartos (marea)",
+    "en": "Croquetas tres cuartos (marea)",
+    "file": "assets/menu-wall/marea/croquetas-tres-cuartos.webp",
+    "sha256": "5951ba9978aa3baa07523a161d0c8bc8bb7091a72e99af9a7ad6dc9b4796e92a",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-croquetas-webp",
+    "es": "Croquetas (marea)",
+    "en": "Croquetas (marea)",
+    "file": "assets/menu-wall/marea/croquetas.webp",
+    "sha256": "4b2d57529c8034e464f8465370556b0611c32cf5a7ddf097df0a09416ac9e81b",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-pescado-tres-cuartos-webp",
+    "es": "Pescado tres cuartos (marea)",
+    "en": "Pescado tres cuartos (marea)",
+    "file": "assets/menu-wall/marea/pescado-tres-cuartos.webp",
+    "sha256": "8efd7deb4a68ff5a663ca8afd40730f09954dc31d0fb275dc213efb79a01830e",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-pescado-webp",
+    "es": "Pescado (marea)",
+    "en": "Pescado (marea)",
+    "file": "assets/menu-wall/marea/pescado.webp",
+    "sha256": "8a0739657bd63643a531dab6ec1dabb694dd6adc7608f7c77e604bc91be43e68",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-pulpo-tres-cuartos-webp",
+    "es": "Pulpo tres cuartos (marea)",
+    "en": "Pulpo tres cuartos (marea)",
+    "file": "assets/menu-wall/marea/pulpo-tres-cuartos.webp",
+    "sha256": "450807fc230cfc68ba9ee1a88cc6897146076ec3079a35028f99c767e88a5fa0",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-pulpo-webp",
+    "es": "Pulpo (marea)",
+    "en": "Pulpo (marea)",
+    "file": "assets/menu-wall/marea/pulpo.webp",
+    "sha256": "e75f922cd024b27b97ff4d89d3cf26353a1da28655bec719af23f9abed69a08a",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-tartar-atun-tres-cuartos-webp",
+    "es": "Tartar atun tres cuartos (marea)",
+    "en": "Tartar atun tres cuartos (marea)",
+    "file": "assets/menu-wall/marea/tartar-atun-tres-cuartos.webp",
+    "sha256": "256657cd489c35a1543ca6271e88c99bc64c4c6296ffffa56eafd5c8842de5e6",
+    "motor": "menu-wall",
+    "origen": "motor"
+   },
+   {
+    "id": "menu-wall-marea-tartar-atun-webp",
+    "es": "Tartar atun (marea)",
+    "en": "Tartar atun (marea)",
+    "file": "assets/menu-wall/marea/tartar-atun.webp",
+    "sha256": "8525ba27da98ff896184c571cb997b232325d68d07c61c165d82e16180259ce6",
+    "motor": "menu-wall",
+    "origen": "motor"
+   }
+  ],
+  "motor-nami": [
+   {
+    "id": "nami-platos-akami-dashi-tomate-webp",
+    "es": "Akami dashi tomate (platos)",
+    "en": "Akami dashi tomate (platos)",
+    "file": "assets/nami/platos/akami-dashi-tomate.webp",
+    "sha256": "a63ce6f155083eee4d0818d9c2b5e3bacb059230e717539e97a31fe1e39e2de6",
+    "motor": "nami",
+    "origen": "motor"
+   },
+   {
+    "id": "nami-platos-berenjena-miso-webp",
+    "es": "Berenjena miso (platos)",
+    "en": "Berenjena miso (platos)",
+    "file": "assets/nami/platos/berenjena-miso.webp",
+    "sha256": "708aa0f69229f58bb390068c4c1d71e4914e9b7f18bd0391f1c36dd22815d8b6",
+    "motor": "nami",
+    "origen": "motor"
+   },
+   {
+    "id": "nami-platos-chawanmushi-gamba-roja-webp",
+    "es": "Chawanmushi gamba roja (platos)",
+    "en": "Chawanmushi gamba roja (platos)",
+    "file": "assets/nami/platos/chawanmushi-gamba-roja.webp",
+    "sha256": "bd40d186e072a928d350c4c1a56b459a180556d45cb6d816e56589461ee7fa36",
+    "motor": "nami",
+    "origen": "motor"
+   },
+   {
+    "id": "nami-platos-lubina-shio-koji-webp",
+    "es": "Lubina shio koji (platos)",
+    "en": "Lubina shio koji (platos)",
+    "file": "assets/nami/platos/lubina-shio-koji.webp",
+    "sha256": "f9559e5bb11534e8033232fece90a4d3398e134234386cd389f26cd04dc345e6",
+    "motor": "nami",
+    "origen": "motor"
+   },
+   {
+    "id": "nami-platos-presa-iberica-sansho-webp",
+    "es": "Presa iberica sansho (platos)",
+    "en": "Presa iberica sansho (platos)",
+    "file": "assets/nami/platos/presa-iberica-sansho.webp",
+    "sha256": "0c9dc81890edd1ad01e5d33accbd223279510b38ee79534a5a2f39074d463efc",
+    "motor": "nami",
+    "origen": "motor"
+   },
+   {
+    "id": "nami-platos-yuzu-miel-quemada-webp",
+    "es": "Yuzu miel quemada (platos)",
+    "en": "Yuzu miel quemada (platos)",
+    "file": "assets/nami/platos/yuzu-miel-quemada.webp",
+    "sha256": "ce4b66138a2f8f94d8b1ea503a4699ce2f4945e9fa72329f6cab9101d1f369cb",
+    "motor": "nami",
+    "origen": "motor"
+   }
+  ],
+  "motor-oven-journey": [
+   {
+    "id": "oven-journey-boca-webp",
+    "es": "Boca",
+    "en": "Boca",
+    "file": "assets/oven-journey/boca.webp",
+    "sha256": "f5071dfa62ea9441ce04fa03a53c9e3f1164631f032a6d50ce653e1e7d366886",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-croissant-crudo-webp",
+    "es": "Croissant crudo",
+    "en": "Croissant crudo",
+    "file": "assets/oven-journey/croissant-crudo.webp",
+    "sha256": "bca730e2ce19be368fffaf7c92be60ce7c434602ccaef12e80c8be76b1e87ad6",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-croissant-horneado-webp",
+    "es": "Croissant horneado",
+    "en": "Croissant horneado",
+    "file": "assets/oven-journey/croissant-horneado.webp",
+    "sha256": "ee3a24d31f1bea99d8b0528f46ffbd770a28c63c9c4d9af94cc469a4015f6929",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-croissant-ingredientes-webp",
+    "es": "Croissant ingredientes",
+    "en": "Croissant ingredientes",
+    "file": "assets/oven-journey/croissant-ingredientes.webp",
+    "sha256": "76109e3394825c1af28848af01a4a67605d003e928db923915f40a15fcceadc3",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-interior-webp",
+    "es": "Interior",
+    "en": "Interior",
+    "file": "assets/oven-journey/interior.webp",
+    "sha256": "9f67b9af8f2d0f4375037515c8e92a588e3140e647563f8f2b0210a092743660",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-lasana-crudo-webp",
+    "es": "Lasana crudo",
+    "en": "Lasana crudo",
+    "file": "assets/oven-journey/lasana-crudo.webp",
+    "sha256": "dacde3d29b1ed44b709d33feb4285fc93df8b54516b27fc500dc291dc65edd76",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-lasana-horneado-webp",
+    "es": "Lasana horneado",
+    "en": "Lasana horneado",
+    "file": "assets/oven-journey/lasana-horneado.webp",
+    "sha256": "472bfef87fe44df0294adcc55e01e1e47acf1c8e6ed823eb107a2a6ae7e28c12",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-lasana-ingredientes-webp",
+    "es": "Lasana ingredientes",
+    "en": "Lasana ingredientes",
+    "file": "assets/oven-journey/lasana-ingredientes.webp",
+    "sha256": "39b01da335d60603787d5af9c445b7c9bde05c711bbcea03f8d9e245e67e1f3c",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-mesa-webp",
+    "es": "Mesa",
+    "en": "Mesa",
+    "file": "assets/oven-journey/mesa.webp",
+    "sha256": "4bfb92129c823ec5b7a9746d92c7bfb54c6cce966f2baa2f08d2cf2ef24f1a67",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-pan-crudo-webp",
+    "es": "Pan crudo",
+    "en": "Pan crudo",
+    "file": "assets/oven-journey/pan-crudo.webp",
+    "sha256": "beb0280ee6fa032fbadd82575a0857bdec36fc3c2d9ae48ae9a1b2dc11775111",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-pan-horneado-webp",
+    "es": "Pan horneado",
+    "en": "Pan horneado",
+    "file": "assets/oven-journey/pan-horneado.webp",
+    "sha256": "98d8ba43bf7404f63a6fa004332de59b9f98aa3979d5c68515809e351dbffced",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-pan-ingredientes-webp",
+    "es": "Pan ingredientes",
+    "en": "Pan ingredientes",
+    "file": "assets/oven-journey/pan-ingredientes.webp",
+    "sha256": "c26a80ee9f75b74fb9494e6e24b1e5c769aa1c8fa356a897dc6b03d071d48322",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-pizza-crudo-webp",
+    "es": "Pizza crudo",
+    "en": "Pizza crudo",
+    "file": "assets/oven-journey/pizza-crudo.webp",
+    "sha256": "cf88fd48ad41cb41c5993045d4a48420d22bae5b0fff87ad8a95685729893244",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-pizza-horneado-webp",
+    "es": "Pizza horneado",
+    "en": "Pizza horneado",
+    "file": "assets/oven-journey/pizza-horneado.webp",
+    "sha256": "1c1b62b08aa4b583a2753bfaa36eedcabda467cebcdc6ef596c220d422fde762",
+    "motor": "oven-journey",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-journey-pizza-ingredientes-webp",
+    "es": "Pizza ingredientes",
+    "en": "Pizza ingredientes",
+    "file": "assets/oven-journey/pizza-ingredientes.webp",
+    "sha256": "6737e271df8abcedacacf1d9b419e4688a5fe40e9143cce326af3aeb8d5ffb19",
+    "motor": "oven-journey",
+    "origen": "motor"
+   }
+  ],
+  "motor-oven-to-box": [
+   {
+    "id": "oven-to-box-caja-vacia-webp",
+    "es": "Caja vacia",
+    "en": "Caja vacia",
+    "file": "assets/oven-to-box/caja-vacia.webp",
+    "sha256": "7e51e61ce54fe8ba513887991b47d80f1990d8056ae540b307508196dd9a01eb",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-diavola-caja-webp",
+    "es": "Diavola caja",
+    "en": "Diavola caja",
+    "file": "assets/oven-to-box/diavola-caja.webp",
+    "sha256": "b93ea44acc73a569ec7a9df700a5133b9f16ef983185ae76080fb169721152c4",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-diavola-corte-webp",
+    "es": "Diavola corte",
+    "en": "Diavola corte",
+    "file": "assets/oven-to-box/diavola-corte.webp",
+    "sha256": "2efff53d63f46edd7ce995907d7f88a4627ae1f5f72a8b3ff8a3e3b11a69c22e",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-diavola-horno-webp",
+    "es": "Diavola horno",
+    "en": "Diavola horno",
+    "file": "assets/oven-to-box/diavola-horno.webp",
+    "sha256": "dfee88ce9c0feb680f1bf39ba95d6ff4dafaf5e7f7324d1b8f4124489b0c8b23",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-diavola-ingredientes-webp",
+    "es": "Diavola ingredientes",
+    "en": "Diavola ingredientes",
+    "file": "assets/oven-to-box/diavola-ingredientes.webp",
+    "sha256": "64bffd16499019582d4cb32b4c9f35abf270ebddecaecbfdcbb116f0ee2fd663",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-margarita-caja-webp",
+    "es": "Margarita caja",
+    "en": "Margarita caja",
+    "file": "assets/oven-to-box/margarita-caja.webp",
+    "sha256": "af317e67a8c135d1d10deb2a77696c0109265142561b4852e68f94ca2423c657",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-margarita-corte-webp",
+    "es": "Margarita corte",
+    "en": "Margarita corte",
+    "file": "assets/oven-to-box/margarita-corte.webp",
+    "sha256": "b98534b653675fcccc658420cd7ceee37593cabc3635752c18cd99256ba25ce8",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-margarita-horno-webp",
+    "es": "Margarita horno",
+    "en": "Margarita horno",
+    "file": "assets/oven-to-box/margarita-horno.webp",
+    "sha256": "9ad5e71f70c5b545cf3ed153a6796031a0574cff013ff083da5e56fe39990b32",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-margarita-ingredientes-webp",
+    "es": "Margarita ingredientes",
+    "en": "Margarita ingredientes",
+    "file": "assets/oven-to-box/margarita-ingredientes.webp",
+    "sha256": "a4a0377377b61f5ee576dee3e8e9261412b7786fcf877937640d0ca18d6b4bc5",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   },
+   {
+    "id": "oven-to-box-masa-webp",
+    "es": "Masa",
+    "en": "Masa",
+    "file": "assets/oven-to-box/masa.webp",
+    "sha256": "6d37f69827dec87e19ac6aed4842e7e53386a9cba775b9b834ef058e62853454",
+    "motor": "oven-to-box",
+    "origen": "motor"
+   }
+  ],
+  "motor-pizza-motion": [
+   {
+    "id": "pizza-motion-runtime-full-pizza-pizza-completa-de-8-trozos-png",
+    "es": "Pizza completa de 8 trozos (full-pizza)",
+    "en": "Pizza completa de 8 trozos (full-pizza)",
+    "file": "assets/pizza-motion/runtime/full-pizza/PIZZA COMPLETA DE 8 TROZOS.png",
+    "sha256": "d2b7c33e98a8a663905d09218073852c5b1f411f6f06fa8e021b2cd629fb580a",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-full-pizza-full-pizza-png",
+    "es": "Full pizza (full-pizza)",
+    "en": "Full pizza (full-pizza)",
+    "file": "assets/pizza-motion/runtime/full-pizza/full-pizza.png",
+    "sha256": "d2b7c33e98a8a663905d09218073852c5b1f411f6f06fa8e021b2cd629fb580a",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-slices-barbacoa-webp",
+    "es": "Barbacoa (slices)",
+    "en": "Barbacoa (slices)",
+    "file": "assets/pizza-motion/runtime/slices/barbacoa.webp",
+    "sha256": "72e7f4768ebbbe32e4de97e51968c82e30885f556a5d87704457985e5da5448f",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-slices-carbonara-webp",
+    "es": "Carbonara (slices)",
+    "en": "Carbonara (slices)",
+    "file": "assets/pizza-motion/runtime/slices/carbonara.webp",
+    "sha256": "77058eed89c1ae0142ba4d162d8b30f64b992061c438533d9bbce673c010a21e",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-slices-diavola-webp",
+    "es": "Diavola (slices)",
+    "en": "Diavola (slices)",
+    "file": "assets/pizza-motion/runtime/slices/diavola.webp",
+    "sha256": "f2034ef80a8c07866e35692fa49316778712c1f4cb26731fb6d503435f9f4722",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-slices-margarita-webp",
+    "es": "Margarita (slices)",
+    "en": "Margarita (slices)",
+    "file": "assets/pizza-motion/runtime/slices/margarita.webp",
+    "sha256": "eb56b34371d598fbf557c155bd06ca2d0d270c18e94e24954839972194dfec17",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-slices-mortadela-pistacho-webp",
+    "es": "Mortadela pistacho (slices)",
+    "en": "Mortadela pistacho (slices)",
+    "file": "assets/pizza-motion/runtime/slices/mortadela-pistacho.webp",
+    "sha256": "040fe0b49b489071b0ab83587181a52a8c76729e21513eadc521a32ba49d05d2",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-slices-prosciutto-funghi-webp",
+    "es": "Prosciutto funghi (slices)",
+    "en": "Prosciutto funghi (slices)",
+    "file": "assets/pizza-motion/runtime/slices/prosciutto-funghi.webp",
+    "sha256": "92f5fa42a808a35b506826e1a90218f027a795bc963c5dd6f141b3d9ef6650c4",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-slices-quattro-formaggi-webp",
+    "es": "Quattro formaggi (slices)",
+    "en": "Quattro formaggi (slices)",
+    "file": "assets/pizza-motion/runtime/slices/quattro-formaggi.webp",
+    "sha256": "3f32048140ccca865cac924d5afbfb01b3458e2d5669517f7743e542ce7d65fa",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   },
+   {
+    "id": "pizza-motion-runtime-slices-verduras-webp",
+    "es": "Verduras (slices)",
+    "en": "Verduras (slices)",
+    "file": "assets/pizza-motion/runtime/slices/verduras.webp",
+    "sha256": "d40f7541a7a6043cd1b4a4291834a6b58c7eae853ba0b0073ed169d150b41ebb",
+    "motor": "pizza-motion",
+    "origen": "motor"
+   }
+  ],
+  "motor-platform": [
+   {
+    "id": "platform-marea-dish-01-webp",
+    "es": "Dish 01 (marea)",
+    "en": "Dish 01 (marea)",
+    "file": "assets/platform/marea/dish-01.webp",
+    "sha256": "c592df0b5387dfa9628dc5d94cb3659cc16fac447adbeb3e883c3a4ab2cf8866",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-marea-dish-02-webp",
+    "es": "Dish 02 (marea)",
+    "en": "Dish 02 (marea)",
+    "file": "assets/platform/marea/dish-02.webp",
+    "sha256": "c7d59dd9c48a0c834871d5024d12abeb8d277735c98cde9fdeb582ee516de7ed",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
+    "id": "platform-marea-dish-03-webp",
+    "es": "Dish 03 (marea)",
+    "en": "Dish 03 (marea)",
+    "file": "assets/platform/marea/dish-03.webp",
+    "sha256": "76e2de15ed675eb25ea58163ea05daeec25b998dcd53d908ed145e9bbba76891",
+    "motor": "platform",
+    "origen": "motor"
+   }
+  ],
+  "motor-process-story": [
+   {
+    "id": "process-story-layers-onion-rings-png",
+    "es": "Onion rings (layers)",
+    "en": "Onion rings (layers)",
+    "file": "assets/process-story/layers/onion-rings.png",
+    "sha256": "3eeb6788538ceb9d0d3bd345969dd451f6ce0a10234a1c6ae66df4f9f3fd72db",
+    "motor": "process-story",
+    "origen": "motor"
+   },
+   {
+    "id": "process-story-layers-tomato-slices-png",
+    "es": "Tomato slices (layers)",
+    "en": "Tomato slices (layers)",
+    "file": "assets/process-story/layers/tomato-slices.png",
+    "sha256": "ffe4fd7ea9b907485f8b26194953c4ceddec66c5f3763ba03de01a735aacc9f5",
+    "motor": "process-story",
+    "origen": "motor"
+   },
+   {
+    "id": "process-story-lumina-01-elegir-webp",
+    "es": "01 elegir (lumina)",
+    "en": "01 elegir (lumina)",
+    "file": "assets/process-story/lumina/01-elegir.webp",
+    "sha256": "4455e20262a5f48139e7df723d055d74cbd5933127fe4f0119b817039c25e9dd",
+    "motor": "process-story",
+    "origen": "motor"
+   },
+   {
+    "id": "process-story-lumina-02-marcar-webp",
+    "es": "02 marcar (lumina)",
+    "en": "02 marcar (lumina)",
+    "file": "assets/process-story/lumina/02-marcar.webp",
+    "sha256": "04dd6f922fe7ba76bad21fc5cb73f4620c151b6ea852b188a55006bdba848bc6",
+    "motor": "process-story",
+    "origen": "motor"
+   },
+   {
+    "id": "process-story-lumina-03-fundir-webp",
+    "es": "03 fundir (lumina)",
+    "en": "03 fundir (lumina)",
+    "file": "assets/process-story/lumina/03-fundir.webp",
+    "sha256": "98327af189dd1a95d3aae43e2f392a39ea6408719afd59fd1932518773d2e166",
+    "motor": "process-story",
+    "origen": "motor"
+   },
+   {
+    "id": "process-story-lumina-04-montar-webp",
+    "es": "04 montar (lumina)",
+    "en": "04 montar (lumina)",
+    "file": "assets/process-story/lumina/04-montar.webp",
+    "sha256": "7170cd9e541047d2662c1428647b1d06a13e6de311e2a7437c44c5c6a5f7fa89",
+    "motor": "process-story",
+    "origen": "motor"
+   },
+   {
+    "id": "process-story-lumina-05-servir-webp",
+    "es": "05 servir (lumina)",
+    "en": "05 servir (lumina)",
+    "file": "assets/process-story/lumina/05-servir.webp",
+    "sha256": "6a28ac5ec6b2f7ed834ec9c1dc3b6d5b54a6226b2e17e5046fc22dc0136ab43a",
+    "motor": "process-story",
+    "origen": "motor"
+   },
+   {
+    "id": "process-story-marea-arroz-a-banda-webp",
+    "es": "Arroz a banda (marea)",
+    "en": "Arroz a banda (marea)",
+    "file": "assets/process-story/marea/arroz-a-banda.webp",
+    "sha256": "5d23c160de1c6356942f25dd04f544c0ab09884a1c724de562a5714a175681b0",
+    "motor": "process-story",
+    "origen": "motor"
+   },
+   {
+    "id": "process-story-marea-paella-vieiras-webp",
+    "es": "Paella vieiras (marea)",
+    "en": "Paella vieiras (marea)",
+    "file": "assets/process-story/marea/paella-vieiras.webp",
+    "sha256": "4d6b76cc07bf0718b228492affa82d1b2832a78c8491798549f3f025236d9464",
+    "motor": "process-story",
+    "origen": "motor"
+   }
+  ],
+  "motor-relight": [
+   {
+    "id": "relight-lumina-dish-01-normal-webp",
+    "es": "Dish 01 normal (lumina)",
+    "en": "Dish 01 normal (lumina)",
+    "file": "assets/relight/lumina/dish-01-normal.webp",
+    "sha256": "43a76c4779f6d5423fad9d9671b687931982f7259f0e402e89fd8f98f1c68260",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-lumina-dish-02-normal-webp",
+    "es": "Dish 02 normal (lumina)",
+    "en": "Dish 02 normal (lumina)",
+    "file": "assets/relight/lumina/dish-02-normal.webp",
+    "sha256": "e1f250b5031de24ad738c02287dc718ea203245c7fe85f5371162713045e0f5f",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-lumina-dish-03-normal-webp",
+    "es": "Dish 03 normal (lumina)",
+    "en": "Dish 03 normal (lumina)",
+    "file": "assets/relight/lumina/dish-03-normal.webp",
+    "sha256": "34de1ca9668ef66ebeaa573bdaf4dd68f2a06b2eb15695c2303cbdc406e087fa",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-lumina-dish-04-normal-webp",
+    "es": "Dish 04 normal (lumina)",
+    "en": "Dish 04 normal (lumina)",
+    "file": "assets/relight/lumina/dish-04-normal.webp",
+    "sha256": "bd61305d033c6f664ed8260a3fff9a9797fa87c022c3ff0b6e669d51082a0651",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-lumina-dish-05-normal-webp",
+    "es": "Dish 05 normal (lumina)",
+    "en": "Dish 05 normal (lumina)",
+    "file": "assets/relight/lumina/dish-05-normal.webp",
+    "sha256": "07bbb5a13f356f09b9189b69c4ffb360a3afb9cebc8274e9af83a93358ccefeb",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-lumina-dish-06-normal-webp",
+    "es": "Dish 06 normal (lumina)",
+    "en": "Dish 06 normal (lumina)",
+    "file": "assets/relight/lumina/dish-06-normal.webp",
+    "sha256": "2adcfe4795cd164836f7d1b09c4acad7314b0befa4b6c8fb18eae68cf8256a8c",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-marea-almejas-normal-webp",
+    "es": "Almejas normal (marea)",
+    "en": "Almejas normal (marea)",
+    "file": "assets/relight/marea/almejas-normal.webp",
+    "sha256": "6ae7eed1c187bb17f7fb0a9e48b860fc11a3833fee05776a0fa4f49b795b8fdc",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-marea-calamar-normal-webp",
+    "es": "Calamar normal (marea)",
+    "en": "Calamar normal (marea)",
+    "file": "assets/relight/marea/calamar-normal.webp",
+    "sha256": "631373aabac2cc15b389312260f093798150f955d54adb8efcb982e8340faaf1",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-marea-croquetas-normal-webp",
+    "es": "Croquetas normal (marea)",
+    "en": "Croquetas normal (marea)",
+    "file": "assets/relight/marea/croquetas-normal.webp",
+    "sha256": "af22f0cff9525ce580b92bc45aa7987f0817cef3dc239e7f502d0bd437eb18e6",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-marea-pescado-normal-webp",
+    "es": "Pescado normal (marea)",
+    "en": "Pescado normal (marea)",
+    "file": "assets/relight/marea/pescado-normal.webp",
+    "sha256": "ebfa8639805a04a079e87e4fbb4ec34b7ca3751c2c7d55e1a160d10b459b9e35",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-marea-pulpo-normal-webp",
+    "es": "Pulpo normal (marea)",
+    "en": "Pulpo normal (marea)",
+    "file": "assets/relight/marea/pulpo-normal.webp",
+    "sha256": "383208cdb968c7ad42d5bd0b5b0d4d31d9c7c6583b9cef683d4775c2322ed060",
+    "motor": "relight",
+    "origen": "motor"
+   },
+   {
+    "id": "relight-marea-tartar-atun-normal-webp",
+    "es": "Tartar atun normal (marea)",
+    "en": "Tartar atun normal (marea)",
+    "file": "assets/relight/marea/tartar-atun-normal.webp",
+    "sha256": "7e034df179dad531adbc2bb1b8ac055ac79a770d59d5553ef6bbc1ef8d192dc8",
+    "motor": "relight",
+    "origen": "motor"
+   }
+  ],
+  "motor-reservations": [
+   {
+    "id": "reservations-lumina-barra-webp",
+    "es": "Barra (lumina)",
+    "en": "Barra (lumina)",
+    "file": "assets/reservations/lumina/barra.webp",
+    "sha256": "aec9418187ac0cbfd36d52aeac0a6ab36cd7f4b83ab434ca6cec3c14795626b7",
+    "motor": "reservations",
+    "origen": "motor"
+   },
+   {
+    "id": "reservations-lumina-terraza-webp",
+    "es": "Terraza (lumina)",
+    "en": "Terraza (lumina)",
+    "file": "assets/reservations/lumina/terraza.webp",
+    "sha256": "349a0e6d7ef66fd79101b9e2e5301651e967f08c45a32e9ab5e6eb23b4101469",
+    "motor": "reservations",
+    "origen": "motor"
+   },
+   {
+    "id": "reservations-lumina-ventana-webp",
+    "es": "Ventana (lumina)",
+    "en": "Ventana (lumina)",
+    "file": "assets/reservations/lumina/ventana.webp",
+    "sha256": "96e830339f8065ea687f7ca768a7ec3fbe0d18d6fdde3482a3d5286418317d0e",
+    "motor": "reservations",
+    "origen": "motor"
+   },
+   {
+    "id": "reservations-marea-reservado-webp",
+    "es": "Reservado (marea)",
+    "en": "Reservado (marea)",
+    "file": "assets/reservations/marea/reservado.webp",
+    "sha256": "a1bc38a23aef55fce0e140f634f3498e47ef648cc387ec864752d44bdcf36bc0",
+    "motor": "reservations",
+    "origen": "motor"
+   },
+   {
+    "id": "reservations-marea-sala-webp",
+    "es": "Sala (marea)",
+    "en": "Sala (marea)",
+    "file": "assets/reservations/marea/sala.webp",
+    "sha256": "64ff64e6ed84d6e6caad407aa7ae2791fb149688fe2c447dabd94bb11f6289f5",
+    "motor": "reservations",
+    "origen": "motor"
+   },
+   {
+    "id": "reservations-marea-terraza-webp",
+    "es": "Terraza (marea)",
+    "en": "Terraza (marea)",
+    "file": "assets/reservations/marea/terraza.webp",
+    "sha256": "a93d93246806fe6048d74ed73e0fbbf222cd65158106581e653f893f406ddbf6",
+    "motor": "reservations",
+    "origen": "motor"
+   }
+  ],
+  "motor-scroll-traveler": [
+   {
+    "id": "scroll-traveler-runtime-dish-01-prawn-webp",
+    "es": "Dish 01 prawn",
+    "en": "Dish 01 prawn",
+    "file": "assets/scroll-traveler/runtime/dish-01-prawn.webp",
+    "sha256": "820b62b649617dc9722a776ed2878c531be03c27b96e1d9aa083649c859bb927",
+    "motor": "scroll-traveler",
+    "origen": "motor"
+   }
+  ],
+  "motor-staged-plating": [
+   {
+    "id": "staged-plating-lumina-citrus-a-webp",
+    "es": "Citrus a (lumina)",
+    "en": "Citrus a (lumina)",
+    "file": "assets/staged-plating/lumina/citrus-a.webp",
+    "sha256": "5e4acc7558b6990c8fcc86edd0f525b251b285966084c223310195b8ad5713db",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-lumina-citrus-b-webp",
+    "es": "Citrus b (lumina)",
+    "en": "Citrus b (lumina)",
+    "file": "assets/staged-plating/lumina/citrus-b.webp",
+    "sha256": "92cb610bb9bd73af834fc19865c9398a276b91932c483079c983b649fa5316bd",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-lumina-fish-a-webp",
+    "es": "Fish a (lumina)",
+    "en": "Fish a (lumina)",
+    "file": "assets/staged-plating/lumina/fish-a.webp",
+    "sha256": "312f5f0a9dcc33b52bd9cb5ac1553d3c19f007bac7cadd0636d3b3fabf44edc3",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-lumina-fish-b-webp",
+    "es": "Fish b (lumina)",
+    "en": "Fish b (lumina)",
+    "file": "assets/staged-plating/lumina/fish-b.webp",
+    "sha256": "bffa180ecd6509aa8af6eb6c2c8e30edc2677db45fbd560370f9eadd785f65dc",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-lumina-fish-c-webp",
+    "es": "Fish c (lumina)",
+    "en": "Fish c (lumina)",
+    "file": "assets/staged-plating/lumina/fish-c.webp",
+    "sha256": "03560280ac5a7c84e3673ff3be43b338b4b323aead89df64aa6be2853d5a2afc",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-lumina-leaf-a-webp",
+    "es": "Leaf a (lumina)",
+    "en": "Leaf a (lumina)",
+    "file": "assets/staged-plating/lumina/leaf-a.webp",
+    "sha256": "26989b48e13f70d65ba36b4321b9a10064abe4c15f5b90b6a9132a982d83345f",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-lumina-leaf-b-webp",
+    "es": "Leaf b (lumina)",
+    "en": "Leaf b (lumina)",
+    "file": "assets/staged-plating/lumina/leaf-b.webp",
+    "sha256": "8f2f7706f3f42799bdff9bb28651868e4d29c839eb5f99e210460662de4f5fd6",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-lumina-plate-webp",
+    "es": "Plate (lumina)",
+    "en": "Plate (lumina)",
+    "file": "assets/staged-plating/lumina/plate.webp",
+    "sha256": "508fd6926814776a52b3a059f7071e63ee113bf1264959ef34c59ca663081232",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-marea-citrus-a-webp",
+    "es": "Citrus a (marea)",
+    "en": "Citrus a (marea)",
+    "file": "assets/staged-plating/marea/citrus-a.webp",
+    "sha256": "18c6853fed1b17653fd59de1c7236af5e3818968fef266ab499cf4b19325ac01",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-marea-citrus-b-webp",
+    "es": "Citrus b (marea)",
+    "en": "Citrus b (marea)",
+    "file": "assets/staged-plating/marea/citrus-b.webp",
+    "sha256": "fdab27fbcff71c414ee7163bf5edd3743aeaf93b6893dac41029f99171a4d2c1",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-marea-fish-a-webp",
+    "es": "Fish a (marea)",
+    "en": "Fish a (marea)",
+    "file": "assets/staged-plating/marea/fish-a.webp",
+    "sha256": "fa01bba32e8e635d922eba28b3300dff2bcd17f049df4b2a81f0057e88bffdd8",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-marea-fish-b-webp",
+    "es": "Fish b (marea)",
+    "en": "Fish b (marea)",
+    "file": "assets/staged-plating/marea/fish-b.webp",
+    "sha256": "1a3c2c0b21f2d726668ae8b9974bb1f02852f6cd1c285d1535050dab7e99a1d8",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-marea-fish-c-webp",
+    "es": "Fish c (marea)",
+    "en": "Fish c (marea)",
+    "file": "assets/staged-plating/marea/fish-c.webp",
+    "sha256": "01f4fb90494a22aa90b07afdba6d9422a4a19f5b5cfe01fd422e90b701be0bee",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-marea-leaf-a-webp",
+    "es": "Leaf a (marea)",
+    "en": "Leaf a (marea)",
+    "file": "assets/staged-plating/marea/leaf-a.webp",
+    "sha256": "c5f2418e7b9a1f711393ff1f2b6a43dfa1410aac5c7580d5cd8346c4d75da1c3",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-marea-leaf-b-webp",
+    "es": "Leaf b (marea)",
+    "en": "Leaf b (marea)",
+    "file": "assets/staged-plating/marea/leaf-b.webp",
+    "sha256": "157a942d3b1839bb00aa99a0e185fdba427f159c26945a5fd7cfb0e1c3514df4",
+    "motor": "staged-plating",
+    "origen": "motor"
+   },
+   {
+    "id": "staged-plating-marea-plate-webp",
+    "es": "Plate (marea)",
+    "en": "Plate (marea)",
+    "file": "assets/staged-plating/marea/plate.webp",
+    "sha256": "3228ecd092e674b3270b08de4b9a047dd06d26d5a75da5c939fa55ecceae4f04",
+    "motor": "staged-plating",
+    "origen": "motor"
+   }
+  ],
+  "motor-surface-swap": [
+   {
+    "id": "surface-swap-lumina-avellana-webp",
+    "es": "Avellana (lumina)",
+    "en": "Avellana (lumina)",
+    "file": "assets/surface-swap/lumina/avellana.webp",
+    "sha256": "893f997bf41f3ad0b81f863f3257589e9ba5d595826fe0f5d9c0d69bee3392f5",
+    "motor": "surface-swap",
+    "origen": "motor"
+   },
+   {
+    "id": "surface-swap-lumina-cacao-webp",
+    "es": "Cacao (lumina)",
+    "en": "Cacao (lumina)",
+    "file": "assets/surface-swap/lumina/cacao.webp",
+    "sha256": "d0de96b04f429a6cfdfb482f37c73ba943ddcd1ef73a7976469f26a007d3a8c1",
+    "motor": "surface-swap",
+    "origen": "motor"
+   },
+   {
+    "id": "surface-swap-lumina-limon-webp",
+    "es": "Limon (lumina)",
+    "en": "Limon (lumina)",
+    "file": "assets/surface-swap/lumina/limon.webp",
+    "sha256": "3af4b31c40bd990d929475494ae806eb1d810141d43105759057976acc9d2745",
+    "motor": "surface-swap",
+    "origen": "motor"
+   },
+   {
+    "id": "surface-swap-marea-bonito-webp",
+    "es": "Bonito (marea)",
+    "en": "Bonito (marea)",
+    "file": "assets/surface-swap/marea/bonito.webp",
+    "sha256": "3c13a18ddc08ee1642d7f2188845a9663209ae046d0d05369bbbd7879b101565",
+    "motor": "surface-swap",
+    "origen": "motor"
+   },
+   {
+    "id": "surface-swap-marea-mejillones-webp",
+    "es": "Mejillones (marea)",
+    "en": "Mejillones (marea)",
+    "file": "assets/surface-swap/marea/mejillones.webp",
+    "sha256": "d6544ba6d791a638a47ac57977b5a9dafab4d8bd03e0844599bc416fdad0ed1b",
+    "motor": "surface-swap",
+    "origen": "motor"
+   },
+   {
+    "id": "surface-swap-marea-sardinas-webp",
+    "es": "Sardinas (marea)",
+    "en": "Sardinas (marea)",
+    "file": "assets/surface-swap/marea/sardinas.webp",
+    "sha256": "d0f9b8ccc8ceb5fb0f99a28841015a216e1d14c072f3e51e237c65e223ff461f",
+    "motor": "surface-swap",
+    "origen": "motor"
+   },
+   {
+    "id": "surface-swap-objects-tin-webp",
+    "es": "Tin (objects)",
+    "en": "Tin (objects)",
+    "file": "assets/surface-swap/objects/tin.webp",
+    "sha256": "af404eb7efbdce8dfc68d6a05e3cfe21867b0e183acaa7a81037f5f40a32b9d7",
+    "motor": "surface-swap",
+    "origen": "motor"
+   },
+   {
+    "id": "surface-swap-objects-tub-webp",
+    "es": "Tub (objects)",
+    "en": "Tub (objects)",
+    "file": "assets/surface-swap/objects/tub.webp",
+    "sha256": "99a3d5f8999bf164f5e6686501f8269fd4343938934a48cd51b416509dafb7a1",
+    "motor": "surface-swap",
+    "origen": "motor"
+   }
+  ],
+  "motor-synced-catalog": [
+   {
+    "id": "synced-catalog-marea-almejas-webp",
+    "es": "Almejas (marea)",
+    "en": "Almejas (marea)",
+    "file": "assets/synced-catalog/marea/almejas.webp",
+    "sha256": "ef552329fb21bbf7fa1f72476556736215be8dc5d009483b160dfda33376afac",
+    "motor": "synced-catalog",
+    "origen": "motor"
+   },
+   {
+    "id": "synced-catalog-marea-calamar-webp",
+    "es": "Calamar (marea)",
+    "en": "Calamar (marea)",
+    "file": "assets/synced-catalog/marea/calamar.webp",
+    "sha256": "80f2bee11fdf75e52994056abc0434f460b9a874573b07795a55c780512b9fd4",
+    "motor": "synced-catalog",
+    "origen": "motor"
+   },
+   {
+    "id": "synced-catalog-marea-croquetas-webp",
+    "es": "Croquetas (marea)",
+    "en": "Croquetas (marea)",
+    "file": "assets/synced-catalog/marea/croquetas.webp",
+    "sha256": "4b2d57529c8034e464f8465370556b0611c32cf5a7ddf097df0a09416ac9e81b",
+    "motor": "synced-catalog",
+    "origen": "motor"
+   },
+   {
+    "id": "synced-catalog-marea-pescado-webp",
+    "es": "Pescado (marea)",
+    "en": "Pescado (marea)",
+    "file": "assets/synced-catalog/marea/pescado.webp",
+    "sha256": "8a0739657bd63643a531dab6ec1dabb694dd6adc7608f7c77e604bc91be43e68",
+    "motor": "synced-catalog",
+    "origen": "motor"
+   },
+   {
+    "id": "synced-catalog-marea-pulpo-webp",
+    "es": "Pulpo (marea)",
+    "en": "Pulpo (marea)",
+    "file": "assets/synced-catalog/marea/pulpo.webp",
+    "sha256": "e75f922cd024b27b97ff4d89d3cf26353a1da28655bec719af23f9abed69a08a",
+    "motor": "synced-catalog",
+    "origen": "motor"
+   }
+  ],
+  "motor-uncover": [
+   {
+    "id": "uncover-lumina-alcachofa-abierto-webp",
+    "es": "Alcachofa abierto (lumina)",
+    "en": "Alcachofa abierto (lumina)",
+    "file": "assets/uncover/lumina/alcachofa-abierto.webp",
+    "sha256": "4068bedc9ccaf1bbef72cb62dd611e7e2fd2722666be7264306d78b766232eab",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-alcachofa-tapa-webp",
+    "es": "Alcachofa tapa (lumina)",
+    "en": "Alcachofa tapa (lumina)",
+    "file": "assets/uncover/lumina/alcachofa-tapa.webp",
+    "sha256": "ec1a247f8b6eaa4dc70ca2c3daef482b92539e0bd42c254a46598fe7c6ec7717",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-alcachofa-tapado-webp",
+    "es": "Alcachofa tapado (lumina)",
+    "en": "Alcachofa tapado (lumina)",
+    "file": "assets/uncover/lumina/alcachofa-tapado.webp",
+    "sha256": "16b820713e717704309def94156d27373fd572a66565f9388ef149ab741ee3d3",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-lubina-abierto-webp",
+    "es": "Lubina abierto (lumina)",
+    "en": "Lubina abierto (lumina)",
+    "file": "assets/uncover/lumina/lubina-abierto.webp",
+    "sha256": "3e68498719a7bd3270b875eb2192c5c5e6f08f69bb060fd3f01218f98baeddd6",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-lubina-tapa-webp",
+    "es": "Lubina tapa (lumina)",
+    "en": "Lubina tapa (lumina)",
+    "file": "assets/uncover/lumina/lubina-tapa.webp",
+    "sha256": "595b8f1df55f0a9257b8858dbf9751f1eb830c3b9665a97f2e548d9c3d728e6b",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-lubina-tapado-webp",
+    "es": "Lubina tapado (lumina)",
+    "en": "Lubina tapado (lumina)",
+    "file": "assets/uncover/lumina/lubina-tapado.webp",
+    "sha256": "f0dcd53c3d7e26d71e6e6682003fc96708d2dcfc6553165e470fa782f75a1e28",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-pinzas-webp",
+    "es": "Pinzas (lumina)",
+    "en": "Pinzas (lumina)",
+    "file": "assets/uncover/lumina/pinzas.webp",
+    "sha256": "70caacde6c29e06f1dde66668766c2cbdb37bbde6999e2f9e8e45c80ca65dedc",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-presa-abierto-webp",
+    "es": "Presa abierto (lumina)",
+    "en": "Presa abierto (lumina)",
+    "file": "assets/uncover/lumina/presa-abierto.webp",
+    "sha256": "66090aa722c6a9b5c8b7095f9b89558a98545626c2e8d32b6882fbd4256ae02f",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-presa-interior-webp",
+    "es": "Presa interior (lumina)",
+    "en": "Presa interior (lumina)",
+    "file": "assets/uncover/lumina/presa-interior.webp",
+    "sha256": "514b8810a994fcadbba04de33dad6007589e67949f8fc4107d986e6f123df2f2",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-presa-tapa-webp",
+    "es": "Presa tapa (lumina)",
+    "en": "Presa tapa (lumina)",
+    "file": "assets/uncover/lumina/presa-tapa.webp",
+    "sha256": "2089bc6d866543ffb5e3357182c9a3d3afbbc288ec776ddb99d03871acdf65e4",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-lumina-presa-tapado-webp",
+    "es": "Presa tapado (lumina)",
+    "en": "Presa tapado (lumina)",
+    "file": "assets/uncover/lumina/presa-tapado.webp",
+    "sha256": "64b53546cf24c55168a092a2dee3c93e8b1f89483d057636eba42d1ac583356a",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-berenjena-abierto-webp",
+    "es": "Berenjena abierto (nami)",
+    "en": "Berenjena abierto (nami)",
+    "file": "assets/uncover/nami/berenjena-abierto.webp",
+    "sha256": "62b089339dd87312347c32ddf1c55e6e629baf72066b597e5279abe59ce56e79",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-berenjena-tapa-webp",
+    "es": "Berenjena tapa (nami)",
+    "en": "Berenjena tapa (nami)",
+    "file": "assets/uncover/nami/berenjena-tapa.webp",
+    "sha256": "89e3270e65e5d2bc9ad44ca076b136e1b2ac35b5a943610d720a54dd9d6c02c6",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-berenjena-tapado-webp",
+    "es": "Berenjena tapado (nami)",
+    "en": "Berenjena tapado (nami)",
+    "file": "assets/uncover/nami/berenjena-tapado.webp",
+    "sha256": "f2e6311cbdd69f01efb56ee88e54c66d60afaaceef8c1632f5d81db556c93f70",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-chawanmushi-abierto-webp",
+    "es": "Chawanmushi abierto (nami)",
+    "en": "Chawanmushi abierto (nami)",
+    "file": "assets/uncover/nami/chawanmushi-abierto.webp",
+    "sha256": "8ef1d0b9a6666ae403567521012f691be82bd01627e049f7e340beb0e7564171",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-chawanmushi-interior-webp",
+    "es": "Chawanmushi interior (nami)",
+    "en": "Chawanmushi interior (nami)",
+    "file": "assets/uncover/nami/chawanmushi-interior.webp",
+    "sha256": "7dcb876a71ce05de08d06fffcb9bd4c85000669daad2147b8d6623ed073c77fa",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-chawanmushi-tapa-webp",
+    "es": "Chawanmushi tapa (nami)",
+    "en": "Chawanmushi tapa (nami)",
+    "file": "assets/uncover/nami/chawanmushi-tapa.webp",
+    "sha256": "d979df830df81efe72aaee6d8fdafe465cf589d3b16fc5d46f72801452c50476",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-chawanmushi-tapado-webp",
+    "es": "Chawanmushi tapado (nami)",
+    "en": "Chawanmushi tapado (nami)",
+    "file": "assets/uncover/nami/chawanmushi-tapado.webp",
+    "sha256": "41f30cd7f423358ec582cd9965d4b9a03c051ae2a6990c704d29f471a574a399",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-lubina-abierto-webp",
+    "es": "Lubina abierto (nami)",
+    "en": "Lubina abierto (nami)",
+    "file": "assets/uncover/nami/lubina-abierto.webp",
+    "sha256": "b4bee7f88ef7e1f848b2a2032ce14eae1219530502b0746d0b451d4da13b7560",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-lubina-tapa-webp",
+    "es": "Lubina tapa (nami)",
+    "en": "Lubina tapa (nami)",
+    "file": "assets/uncover/nami/lubina-tapa.webp",
+    "sha256": "9f68fb105306d323817091bc4c3de4f8f1ebbd346a7044ddeabeec256b81ce0e",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-lubina-tapado-webp",
+    "es": "Lubina tapado (nami)",
+    "en": "Lubina tapado (nami)",
+    "file": "assets/uncover/nami/lubina-tapado.webp",
+    "sha256": "b889152c6961a80dd6882ba39b6b035679d6ad65d4aa7ad70d8b5aa8b71a708e",
+    "motor": "uncover",
+    "origen": "motor"
+   },
+   {
+    "id": "uncover-nami-palillos-webp",
+    "es": "Palillos (nami)",
+    "en": "Palillos (nami)",
+    "file": "assets/uncover/nami/palillos.webp",
+    "sha256": "575710f3fe0d03d03c4d4074f818e897c0697f0d51383eb6fed596cb796021fd",
+    "motor": "uncover",
+    "origen": "motor"
    }
   ]
  },

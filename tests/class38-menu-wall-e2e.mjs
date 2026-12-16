@@ -121,7 +121,7 @@ const at=(s,r,c)=>({x:s.grid.left+(c+.5)*s.cell,y:s.grid.top+(r+.5)*s.cell});
 /* arrastre con el ratón real: `ms` entre pasos; `hold` ms quieto antes de soltar */
 async function mouseDrag(page,from,dx,dy,{steps=16,ms=16,hold=180,mid=null}={}){
   await page.mouse.move(from.x,from.y);await page.mouse.down();
-  for(let i=1;i<=steps;i++){await page.mouse.move(from.x+dx*i/steps,from.y+dy*i/steps);await sleep(ms);if(mid&&i===Math.round(steps*.6))await mid()}
+  for(let i=1;i<=steps;i++){await page.mouse.move(from.x+dx*i/steps,from.y+dy*i/steps);await sleep(ms);if(mid&&i>=Math.round(steps*.5)&&i<=Math.round(steps*.8))await mid()}
   if(hold)await sleep(hold);
   await page.mouse.up();
 }
@@ -211,7 +211,8 @@ const hoverUi=page=>page.evaluate(()=>{
       /* el plato que sale por un borde es el que entra por el otro */
       seam:(left.l<0&&right.l+s.cell>W)?els.filter(e=>e.id===left.id).length>1||els.filter(e=>e.id===right.id).length>1:true}}));
     await page.screenshot({path:path.join(OUT,'d-03-arrastre.png')})}});
-  const gm=mids[0];
+  /* varias muestras: se usa la primera que cae entre dos celdas (si el arrastre va con retraso, una sola muestra puede caer justo en el borde) */
+  const gm=mids.find(m=>m.moving&&Math.abs(m.x%1)>.1&&Math.abs(m.x%1)<.9)||mids[0];
   check('arrastre · mientras se sujeta: la fila se mueve sin etiqueta ni segunda vista y da la vuelta sin huecos (lo que sale por la derecha entra por la izquierda)',
     gm?.moving&&gm.held&&gm.axis==='x'&&!gm.hover&&gm.tag<.05&&gm.ghost&&gm.first<=0.5&&gm.last+gm.cell>=gm.W-.5&&gm.gaps.every(g=>Math.abs(g-gm.cell)<=1.5)&&gm.seam&&Math.abs(gm.x%1)>.05,
     gm?`desplazada ${gm.x.toFixed(2)} celdas · de ${Math.round(gm.first)} a ${Math.round(gm.last+gm.cell)} px de ${Math.round(gm.W)} · saltos ${[...new Set(gm.gaps)].join('/')} px · copia ${gm.ghost}`:'sin muestra');

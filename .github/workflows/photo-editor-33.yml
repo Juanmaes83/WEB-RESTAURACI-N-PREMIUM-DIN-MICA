@@ -1,0 +1,41 @@
+name: Ficha 33 · Fotos desde el móvil
+on:
+  pull_request:
+    paths:
+      - 'restaurant-photo-editor.js'
+      - 'class4-runtime-guard.js'
+      - 'tests/photo-editor-33*.mjs'
+      - '.github/workflows/photo-editor-33.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  fotos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check restaurant-photo-editor.js && node --check class4-runtime-guard.js
+      - run: node tests/photo-editor-33.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
+      - run: npx playwright install --with-deps chromium
+      - run: QA_DIR=qa-fotos node tests/photo-editor-33-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos-33
+          path: qa-fotos/
+          retention-days: 7
+          if-no-files-found: ignore

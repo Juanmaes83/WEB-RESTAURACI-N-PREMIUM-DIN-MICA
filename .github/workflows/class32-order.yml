@@ -35,10 +35,12 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
-          npm install --no-save playwright@1.55.0
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
           npx playwright install --with-deps chromium
       - name: Order gate
         run: node tests/class32-order-e2e.mjs
+      - name: Availability visual evidence
+        run: node tests/record-availability-video.mjs
       - name: Regression — shared product detail, Modules, Studio real preview, Project State
         run: |
           node tests/project-model.mjs

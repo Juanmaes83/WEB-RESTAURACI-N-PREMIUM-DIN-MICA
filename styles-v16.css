@@ -118,3 +118,9 @@ button,a{touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+.lm-decline{margin-top:10px}
+
+.lm-map-shell .lm-revoke{position:absolute;z-index:4;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#161616}
+
+.lm-map-shell .lm-revoke + iframe{top:64px;height:calc(100% - 64px)}
+.lm-map-shell[data-map-state="placeholder"] .lm-map-dot{display:none}
