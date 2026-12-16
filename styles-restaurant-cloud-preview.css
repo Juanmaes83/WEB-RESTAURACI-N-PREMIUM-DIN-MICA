@@ -63,3 +63,5 @@
 .rs-bill__live{color:#1d4f91;font-weight:600}
 @keyframes rs-bill-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.rs-bill__spinner{animation:none}}
+.rs-bill__trust{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:0;padding:0;list-style:none;font-size:.74rem;color:#3d6b48}
+.rs-bill__trust li::before{content:"\2713\00a0";font-weight:700}

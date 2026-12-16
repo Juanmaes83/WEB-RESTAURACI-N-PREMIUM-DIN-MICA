@@ -21,6 +21,8 @@ export const ACCESS={trialing:'enabled',active:'enabled',past_due:'grace',unpaid
 const RELEVANT=new Set(['checkout.session.completed','customer.subscription.created','customer.subscription.updated','customer.subscription.deleted',
   'customer.subscription.trial_will_end','invoice.paid','invoice.payment_failed']);
 const text=v=>String(v??'').trim();
+/* marca provisional de la página de pago (Stripe la acepta en modo de prueba; logo e icono, cuando existan) */
+export const BRANDING={display_name:'Restaurant Studio',button_color:'#1d1b17',background_color:'#fffdf8',border_style:'rounded'};
 
 export function billingService({stripe,store,baseUrl,trialDays=14}){
   if(!/^https:\/\//.test(String(baseUrl||'')))throw new Error('baseUrl https requerido');
@@ -59,7 +61,10 @@ export function billingService({stripe,store,baseUrl,trialDays=14}){
           line_items:[{price:priceId,quantity:1}],
           subscription_data:{trial_period_days:trialDays,metadata:{restaurant_id:restaurantId,plan}},
           metadata:{restaurant_id:restaurantId,plan,op:key},
-          automatic_tax:{enabled:true},tax_id_collection:{enabled:true},billing_address_collection:'required',
+          automatic_tax:{enabled:true},tax_id_collection:{enabled:true},
+          /* embudo: solo los campos de dirección que el impuesto necesita, en español y con la marca del SaaS
+             (custom_text y address_collection_precision no se admiten con Managed Payments activado) */
+          billing_address_collection:'auto',locale:'es',branding_settings:BRANDING,
           ...(rec.billing?.customerId?{customer:rec.billing.customerId,customer_update:{address:'auto',name:'auto'}}:(email?{customer_email:email}:{})),
           /* vuelta al Studio del restaurante; la página NO da el pago por hecho: espera al webhook */
           success_url:`${baseUrl}/?cloud=1&restaurant=${encodeURIComponent(restaurantId)}&facturacion=vuelta`,

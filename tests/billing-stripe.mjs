@@ -43,7 +43,10 @@ await ok('Checkout: plan válido → 303 a la página alojada con prueba de 14 d
   assert.equal(op.params.mode,'subscription');assert.deepEqual(op.params.line_items,[{price:'price_pro',quantity:1}]);
   assert.equal(op.params.subscription_data.trial_period_days,14);assert.deepEqual(op.params.automatic_tax,{enabled:true});
   assert.equal(op.params.client_reference_id,'lumina');assert.equal(op.params.subscription_data.metadata.restaurant_id,'lumina');
-  assert.match(op.params.success_url,/^https:\/\/restaurant\.example\.invalid\/\?cloud=1&restaurant=lumina&facturacion=vuelta$/);   /* la vuelta no da el pago por hecho */
+  assert.match(op.params.success_url,/^https:\/\/restaurant\.example\.invalid\/\?cloud=1&restaurant=lumina&facturacion=vuelta$/);
+  assert.equal(op.params.billing_address_collection,'auto');assert.equal(op.params.locale,'es');
+  assert.equal(op.params.branding_settings.display_name,'Restaurant Studio');
+  assert.equal('custom_text' in op.params,false);                                   /* no admitido con Managed Payments */   /* la vuelta no da el pago por hecho */
   for(const [p,e] of [['oro','plan'],['pro','restaurant']])assert.equal((await svc.startCheckout({restaurantId:e==='plan'?'lumina':'X!',plan:p,requestKey:'clic-0002-abcd'})).error,e);
   assert.equal((await svc.startCheckout({restaurantId:'nadie',plan:'pro',requestKey:'clic-0003-abcd'})).status,404);
 });

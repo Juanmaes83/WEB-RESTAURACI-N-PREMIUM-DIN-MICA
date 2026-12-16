@@ -60,7 +60,10 @@ export function mount(panel,{request,token,projectId}){
     const cta=h('button',{type:'button',class:'rs-bill__cta',onclick:startCheckout},`Empezar ${TRIAL_DAYS} días gratis · ${p.name}`);
     return [head(['Sin plan','none']),
       h('p',{class:'rs-bill__lead'},`Hoy pagas 0 €. Durante ${TRIAL_DAYS} días tienes todo el plan ${p.name} sin cargo; después, ${eur(p.price)} + IVA al mes. Puedes cancelar antes sin coste.`),
-      grid,cta,live,testNote()];
+      grid,cta,
+      h('ul',{class:'rs-bill__trust','aria-label':'Garantías'},
+        h('li',{},'Pago seguro con Stripe'),h('li',{},'Sin permanencia: cancela con un clic'),h('li',{},'Factura con IVA a nombre de tu empresa')),
+      live,testNote()];
   }
 
   function viewActivating(slow){

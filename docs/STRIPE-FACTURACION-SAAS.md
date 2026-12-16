@@ -65,3 +65,10 @@ El código busca el precio vigente con el `default_price` del producto: para cam
 1. Prueba completa en Preview con la tarjeta 4242 4242 4242 4242.
 2. Connect: alta de restaurantes con Accounts v2 y onboarding integrado. Después, FS11 con cargos directos.
 3. Extras por uso (mensajes, generación de contenido) con contadores de Billing.
+
+## Embudo de pago (16 dic 2026)
+
+- Página de pago: `locale: es`, marca provisional «Restaurant Studio» (colores del Studio, `branding_settings`), `billing_address_collection: auto` (solo los datos que el impuesto necesita). Probado en modo de prueba con el MCP de Stripe.
+- Con **Managed Payments** activado Stripe no admite `custom_text` ni `automatic_tax.address_collection_precision`: el mensaje «hoy 0 €, cancela cuando quieras» va en el Studio, junto al botón.
+- Portal: un cambio de plan durante la prueba **mantiene la prueba** (`trial_update_behavior: continue_trial`); cabecera «Restaurant Studio · Tu plan, facturas y tarjeta».
+- Pendiente del propietario: logo e icono (Configuración → Marca en Stripe) y decidir Managed Payments.
