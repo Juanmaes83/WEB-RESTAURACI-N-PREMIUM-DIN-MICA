@@ -5,6 +5,7 @@
    verificar un dominio). */
 import {createRequire} from 'node:module';
 import {trackingService} from './tracking.mjs';
+import {pushClient} from './webpush.mjs';
 const require=createRequire(import.meta.url);
 const projectModel=require('../project-model.js');
 
@@ -24,6 +25,18 @@ export function resendClient({apiKey,from,fetchImpl=globalThis.fetch}){
     return r.ok&&d.id?{ok:true,id:d.id}:{ok:false,reason:'resend-'+r.status};
   };
 }
+/* aviso al móvil del cliente cuando cambia su pedido (ready / out_for_delivery / picked_up / delivered / cancelled) */
+const PUSH_TEXT={ready:['¡Tu pedido está listo!','Pasa a recogerlo cuando quieras.'],out_for_delivery:['Tu pedido va de camino','El repartidor ya ha salido.'],
+  delivered:['Pedido entregado','¡Que aproveche!'],picked_up:['Pedido recogido','¡Que aproveche!'],cancelled:['Pedido cancelado','El restaurante ha cancelado tu pedido. Si pagaste, recibirás la devolución.']};
+export async function pushStatus({rpc,push,ref,status,url}){
+  const t=PUSH_TEXT[status];if(!t)return {ok:true,skipped:'status'};
+  const subs=await rpc('push_targets',{p_ref:ref})||[];let sent=0;
+  for(const s of subs){const r=await push(s,{title:t[0],body:`${t[1]} (${ref})`,url,tag:'pedido-'+ref}).catch(()=>({ok:false}));
+    if(r.ok)sent++;else if(r.gone)await rpc('push_forget',{p_ref:ref,p_endpoint:s.endpoint})}
+  if(['picked_up','delivered','cancelled'].includes(status))await rpc('push_forget',{p_ref:ref,p_endpoint:''});   /* pedido terminado: se borran */
+  return {ok:true,sent};
+}
+export {pushClient};
 export function notifier({rpc,send,baseUrl,trackingSecret}){
   async function run(ref,kind,build){
     const t=await rpc('notify_claim',{p_ref:ref,p_kind:kind});

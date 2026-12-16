@@ -118,3 +118,12 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - Prueba: `tests/notify-pg.mjs` 5/5.
 - **Preview estable** para webhooks de prueba: rama `preview-estable` → https://restaurant-class20-review-git-c7ece1-juanma-espinosas-projects.vercel.app (se actualiza solo cuando hace falta probar).
 - Pendiente: notificaciones del navegador (Web Push) y la pantalla de compra del cliente con las casillas de consentimiento.
+
+## Notificaciones del navegador (Web Push, 17/12)
+
+- `server/webpush.mjs` sin dependencias: firma VAPID (ES256) y cifrado aes128gcm (RFC 8291) con `node:crypto`; la prueba descifra el mensaje como lo haría el navegador.
+- Migración `20261217100000_push_subscriptions.sql`: `order_push_subscriptions` (máx. 3 dispositivos por pedido) y `push_subscribe` / `push_targets` / `push_forget`. Se borran al terminar el pedido o si el servicio de push responde 404/410.
+- `seguimiento.html`: botón **«Avisarme en este móvil»** (solo en conexión segura y con pedido en curso) + `sw.js` mínimo (solo notificaciones, sin caché). En iPhone hace falta añadir la página a la pantalla de inicio. El enlace de seguimiento se recuerda en este navegador para que el aviso reabra la página.
+- Avisos: listo, en reparto, recogido, entregado, cancelado (al cambiar en la bandeja de cocina).
+- Variables del propietario (solo Preview): `VAPID_PUBLIC_KEY` y `VAPID_PRIVATE_KEY` (entregadas en un archivo; no se escriben en el chat).
+- Pruebas: `tests/webpush-pg.mjs` 4/4 y `tests/order-tracking-ui.mjs` 5/5.

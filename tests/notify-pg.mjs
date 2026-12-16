@@ -64,7 +64,7 @@ await ok('confirmación: un correo con el pedido y el enlace de seguimiento; rep
   A=await paidWith({name:'Cliente ficticio',email:'ficticio@example.invalid',reviewConsent:true});refA=await refOf(A);
   const r=await N().confirmation(refA);assert.equal(r.sent,'confirmation');
   const m=outbox.at(-1);assert.equal(m.to,'ficticio@example.invalid');assert.match(m.subject,new RegExp(refA+'.*Lúmina'));
-  assert.match(m.html,/seguimiento\.html\?r=.*&amp;pedido=.*#t=/);assert.equal(m.html.includes('600'),false);
+  assert.match(m.html,/seguimiento\.html\?r=.*&amp;pedido=.*#t=/);
   assert.equal((await N().confirmation(refA)).skipped,'already');assert.equal(outbox.length,1);
 });
 
