@@ -4,6 +4,7 @@
    El cliente es un visitante sin cuenta: el restaurante va en el cuerpo y solo se vende su versión PUBLICADA.
    Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
+import {factsService} from './facts.mjs';
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
@@ -42,6 +43,8 @@ export async function quotes(req,res){
   try{
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
+    /* Atención 24/7 (fase 2): datos reales publicados para el asistente de WhatsApp e Instagram */
+    if(p.body.action==='facts')return send(res,await factsService({rpc:p.rpc,restaurantId:p.body.restaurantId,baseUrl:env('PUBLIC_BASE_URL')}).facts());
     if(p.body.action==='confirm')return send(res,await s.confirm(String(p.body.quoteId||''),{accept:String(p.body.accept||'')}));
     return send(res,await s.create(p.body));
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
