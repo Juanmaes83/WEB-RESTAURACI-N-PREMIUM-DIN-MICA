@@ -67,6 +67,10 @@ async function session() {
       return ok(id ? [publications.get(id)].filter(Boolean) :
         [...publications.values()].filter(row => row.project_id === searchParams.get('project_id')?.slice(3)));
     }
+    if (pathname === '/rest/v1/billing_restaurants') {          /* plan del restaurante: aún sin contratar */
+      assert.equal(method, 'GET');
+      return ok([]);
+    }
     const key = pathname.split('/restaurant-drafts/')[1];
     if (method === 'POST') {
       objects.set(key, body);
@@ -83,7 +87,7 @@ async function login(page) {
   await page.locator('#restaurant-cloud-dialog').getByLabel('Email', {exact:true}).fill('studio@example.test');
   await page.getByLabel('Contraseña', {exact:true}).fill('test-password');
   await page.getByRole('button', {name:'Iniciar sesión'}).click();
-  await page.getByRole('button', {name:'Crear LÚMINA'}).waitFor();
+  await page.getByRole('button', {name:'Nuevo restaurante · plantilla LÚMINA'}).waitFor();
 }
 
 async function studio(page, panel) {
@@ -104,7 +108,7 @@ try {
   const first = await session();
   await login(first);
   for (const [name, motion] of [['LÚMINA', 'depth-carousel'], ['MAREA', 'elegant']]) {
-    await first.getByRole('button', {name:'Crear ' + name}).click();
+    await first.getByRole('button', {name:'Nuevo restaurante · plantilla ' + name}).click();
     await first.waitForURL(/restaurant=[^&]+/);
     if (name === 'MAREA') {
       /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA */
@@ -134,14 +138,14 @@ try {
     }
     await first.locator('.studio-nav [data-panel="project"]').click();
     await first.getByRole('button', {name:'Mis restaurantes'}).click();
-    await first.getByRole('button', {name:'Crear MAREA'}).waitFor();
+    await first.getByRole('button', {name:'Nuevo restaurante · plantilla MAREA'}).waitFor();
   }
   assert.equal(objects.size, 2);
 
   const second = await session();
   await login(second);
   for (const [name, motion] of [['LÚMINA', 'depth-carousel'], ['MAREA', 'elegant']]) {
-    await second.getByRole('link', {name, exact:true}).click();
+    await second.locator('a.rs-proj', {has:second.locator('.rs-proj__name', {hasText:new RegExp('^' + name + '$')})}).click();
     await rendered(second, name, motion);
     for (const {key} of integratedModules) {
       await second.waitForFunction(
@@ -152,6 +156,14 @@ try {
     await studio(second, 'project');
     const frame = second.frameLocator('#studio-preview-frame');
     await frame.locator('html[data-orbital-motion="' + motion + '"]').waitFor({state:'attached'});
+    await second.locator('[data-billing] .rs-bill__badge').filter({hasText:'Sin plan'}).waitFor();
+    /* selector de restaurante en la cabecera: lista los dos, marca el abierto y lleva al otro */
+    await second.locator('#studio .rs-switch__btn').click();
+    await second.locator('#studio .rs-switch a.rs-proj').nth(1).waitFor();
+    assert.equal(await second.locator('#studio .rs-switch a.rs-proj').count(), 2);
+    assert.equal(await second.locator('#studio .rs-switch a.rs-proj[aria-current="true"] .rs-proj__name').textContent(), name);
+    await second.keyboard.press('Escape');
+    assert.equal(await second.getByRole('button', {name:'Empezar 14 días gratis · Pro'}).isVisible(), true);
     await second.getByRole('button', {name:'Publicar en Preview'}).click();
     await second.getByRole('link', {name:'Abrir versión publicada'}).click();
     await second.waitForURL(/restaurantPublication=/);
@@ -170,7 +182,7 @@ try {
     assert.deepEqual(Buffer.from(bytes), images.get(name));
     assert.equal(await second.locator('.topbar .studio-open').isVisible(), false);
     await second.goto(url + '/?cloud=1', {waitUntil:'domcontentloaded'});
-    await second.getByRole('link', {name, exact:true}).waitFor();
+    await second.locator('a.rs-proj', {has:second.locator('.rs-proj__name', {hasText:new RegExp('^' + name + '$')})}).waitFor();
   }
   assert.equal(publications.size, 2);
   assert.deepEqual(errors, []);

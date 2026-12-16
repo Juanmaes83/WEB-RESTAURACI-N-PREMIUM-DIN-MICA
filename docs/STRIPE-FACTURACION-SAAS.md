@@ -1,0 +1,80 @@
+# Stripe · Facturación del SaaS a los restaurantes (16/12/2026)
+
+## Plan (generado con `stripe_implementation_planner`, modo de prueba)
+
+Cuenta de la plataforma: `acct_1UnFLh5odAZluPeZ` (**solo modo de prueba**). Productos pedidos: Billing, Connect e Invoicing.
+
+| Pieza | Decisión | Estado |
+|---|---|---|
+| Cobro del SaaS a cada restaurante | Billing con **Checkout alojado**, prueba gratuita de 14 días con tarjeta, portal de cliente y recobro automático | **Código en esta rama** |
+| IVA | Stripe Tax: precios sin IVA (`exclusive`) y `txcd_10103001` (SaaS para empresas), confirmado por el propietario | Configurado en la cuenta |
+| Cobros del restaurante a sus clientes | Connect **SaaS con cargos directos**: cuentas **Accounts v2** con `configuration.merchant`, onboarding integrado y Dashboard completo. Precios, fraude y pérdidas los gestiona Stripe. Comisión opcional con `application_fee_amount` | Siguiente PR (FS11 y fichas 41, 43, 44, 45) |
+| Servicios puntuales (campañas, diseño) | Invoicing desde el Dashboard con plantilla de marca, página de pago alojada con recordatorios y transferencia SEPA. Sincronización por webhooks | Sin código: se puede usar ya desde el Dashboard |
+
+## Catálogo en modo de prueba
+
+| Producto | Precio mensual (sin IVA) | Price |
+|---|---|---|
+| `rubik-plan-basico` · Restaurant Studio · Básico | 49 € | `price_1UnFo65odAZluPeZMlHD7pQU` |
+| `rubik-plan-pro` · Restaurant Studio · Pro | 99 € | `price_1UnFo65odAZluPeZtJrjaTDm` |
+| `rubik-plan-premium` · Restaurant Studio · Premium | 199 € | `price_1UnFo75odAZluPeZMexdvL5X` |
+
+El código busca el precio vigente con el `default_price` del producto: para cambiar un precio basta con crear uno nuevo y marcarlo por defecto.
+
+## Código
+
+- `server/stripe-rest.mjs`: cliente REST mínimo **sin dependencias** (el repositorio no tiene `package.json`). Envía Idempotency-Key en cada escritura y no fija una versión de API inventada (usa `STRIPE_API_VERSION` si se configura). Verifica la firma del webhook sobre el cuerpo original, con HMAC, tolerancia de 300 s y comparación en tiempo constante. Se puede sustituir por el SDK oficial sin cambiar `billing.mjs`.
+- `server/billing.mjs`: `startCheckout`, `openPortal` y `handleEvent`. Cada operación se guarda antes de llamar a Stripe y se reenvía con los mismos parámetros. En los webhooks, la suscripción se vuelve a leer de Stripe, se comprueba la referencia propia y el producto, y el evento se marca procesado en la misma operación. Si el registro aún no está listo, responde 500 para que Stripe reintente.
+- `server/billing-store-supabase.mjs`: almacenamiento duradero en Supabase (PostgREST, sin dependencias) con la clave secreta del servidor `SUPABASE_SECRET_KEY`, que nunca va al navegador. Aplicar un evento repetido no tiene efecto (clave única en `billing_stripe_events`).
+- **Quién puede contratar:** el usuario de Supabase Auth con el que se entra al Studio en modo nube (`?cloud=1`), y solo si es el **dueño** del restaurante (`restaurant_projects.owner_id`). El navegador envía su token; el servidor lo valida con Supabase. Un restaurante ajeno responde igual que uno inexistente (404). Con `BILLING_REQUIRE_MFA=1` exige además segundo factor (`aal2`).
+- `server/billing-http.mjs` y `api/billing/{checkout,portal,webhook}.js`: **apagados por defecto**. Responden 503 sin `BILLING_ENABLED=1`, sin una clave `sk_` o `rk_` (fuera de Production, solo de prueba: `_test_`), sin `PUBLIC_BASE_URL` https o sin almacenamiento duradero. En Production exigen además `BILLING_ALLOW_PRODUCTION=1`. Devuelven JSON `{url}` con la página de Stripe.
+- `api/billing/sync.js`: al volver de Checkout, el Studio pide al servidor que lea el alta directamente en Stripe (misma comprobación que el webhook: sesión propia, suscripción fresca y producto del catálogo). No depende de que el webhook llegue; el webhook mantiene el estado después (renovaciones, cambios de plan, cancelaciones, impagos).
+- Webhook rechazado: la respuesta y los registros de Vercel indican la causa sin mostrar secretos (`secret-missing`, `secret-format`, `signature-missing`, `signature-expired`, `body-empty`, `signature-mismatch`).
+- `studio-billing.mjs`: bloque «Plan del restaurante» dentro del panel Proyecto del Studio en modo nube. Muestra el estado (leído de Supabase con RLS: solo el dueño), abre Checkout o el portal, y al volver de Checkout espera a que el webhook confirme; volver no da el pago por hecho.
+- `supabase/migrations/20261216130000_billing_saas.sql`: tablas `billing_restaurants`, `billing_operations` y `billing_stripe_events`, y la función `billing_apply` (evento y estado en una transacción, solo `service_role`). **Aplicada en el proyecto de pruebas `rvkfzqdyjclfmnxwmuga`** con autorización del propietario; RLS activado y el navegador solo puede leer el plan de sus restaurantes.
+
+## Pruebas
+
+- `node tests/billing-stripe.mjs` → 15/15 con Stripe y Supabase simulados (incluye cambio de plan desde el portal y confirmación al volver de Checkout): petición reintentada, reintento tras completar, webhook duplicado, webhook antiguo tras uno nuevo, webhook antes de terminar el guardado, desajustes, firma, almacenamiento Supabase, usuario de Supabase, cliente REST y puerta HTTP (solo el dueño contrata).
+- `tests/restaurant-cloud-preview-e2e.mjs` comprueba además que el bloque «Plan del restaurante» aparece en el Studio en modo nube.
+- **Verificación real en modo de prueba:** se creó con el MCP de Stripe una sesión de Checkout con exactamente los parámetros que genera el código. Stripe la aceptó: `mode=subscription`, 14 días de prueba, `automatic_tax` activado, `client_reference_id` y metadatos propios.
+
+## Observado en la cuenta (por decidir)
+
+- **Managed Payments aparece activado** en la sesión de Checkout (`managed_payments.enabled: true`). En ese modo Stripe actúa como vendedor oficial: asume el IVA y el fraude de las ventas del SaaS. El plan se generó con el modelo clásico y Stripe Tax. Hay que decidir cuál se quiere antes de cobrar de verdad.
+- Adaptive Pricing está activado (precio local para compradores de otros países).
+
+## Lo que tiene que hacer el propietario (nunca pegar claves en el chat)
+
+1. En Vercel, **solo en Preview**, estas variables (hechas salvo las dos últimas):
+   - `STRIPE_SECRET_KEY`: clave **restringida** de prueba `rk_test_…`;
+   - `PUBLIC_BASE_URL`: la URL https de Preview;
+   - `BILLING_ENABLED=1`;
+   - `SUPABASE_SECRET_KEY` (Secret): clave secreta del proyecto `rvkfzqdyjclfmnxwmuga`;
+   - `STRIPE_WEBHOOK_SECRET` (Secret): `whsec_…` del paso 2.
+   - `SESSION_SECRET` ya no se usa: se puede borrar.
+2. En el Dashboard de Stripe (modo de prueba), crear un endpoint de webhook apuntando a `<PUBLIC_BASE_URL>/api/billing/webhook` con estos eventos:
+   - `checkout.session.completed`;
+   - `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted` y `customer.subscription.trial_will_end`;
+   - `invoice.paid` e `invoice.payment_failed`.
+   Si Preview está protegido por Vercel Authentication, Stripe no puede entrar: hace falta el bypass gratuito de «Protection Bypass for Automation» añadido a la URL del webhook.
+3. Activar el portal de cliente: Dashboard → Settings → Billing → Customer portal.
+
+## Siguiente
+
+1. Prueba completa en Preview con la tarjeta 4242 4242 4242 4242.
+2. Connect: alta de restaurantes con Accounts v2 y onboarding integrado. Después, FS11 con cargos directos.
+3. Extras por uso (mensajes, generación de contenido) con contadores de Billing.
+
+## Embudo de pago (16 dic 2026)
+
+- Página de pago: `locale: es`, marca provisional «Restaurant Studio» (colores del Studio, `branding_settings`), `billing_address_collection: auto` (solo los datos que el impuesto necesita). Probado en modo de prueba con el MCP de Stripe.
+- Con **Managed Payments** activado Stripe no admite `custom_text` ni `automatic_tax.address_collection_precision`: el mensaje «hoy 0 €, cancela cuando quieras» va en el Studio, junto al botón.
+- Portal: un cambio de plan durante la prueba **mantiene la prueba** (`trial_update_behavior: continue_trial`); cabecera «Restaurant Studio · Tu plan, facturas y tarjeta».
+- Pendiente del propietario: logo e icono (Configuración → Marca en Stripe) y decidir Managed Payments.
+
+## Studio · cambio de restaurante (16 dic 2026)
+
+- `studio-restaurants.mjs`: selector «Cambiar de restaurante» en la cabecera del Studio (modo nube), visible desde cualquier panel; guarda antes de salir. Escape cierra solo la lista.
+- La lista de inicio y el selector muestran el plan de cada restaurante y la última edición; si dos se llaman igual, también la fecha de creación. Los botones de creación dicen «Nuevo restaurante · plantilla …».
+- Los botones de Plan y del selector se anclan bajo `#studio`, porque la regla `#studio button` los dejaba blanco sobre blanco.
