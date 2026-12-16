@@ -14,7 +14,6 @@ const same=(a,b)=>{if(a.length!==b.length)return false;let r=0;for(let i=0;i<a.l
 const iso=ms=>ms==null?null:new Date(ms).toISOString();
 
 export function ordersService({rpc,secret,account,restaurantId,now=null,toleranceMs=5*60000}){
-  if(!secret||!account)throw new Error('secret y account requeridos');
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const clock=()=>now?now():Date.now();
   const at=()=>now?iso(now()):null;               /* en producción la hora la pone Postgres */
@@ -28,6 +27,7 @@ export function ordersService({rpc,secret,account,restaurantId,now=null,toleranc
     },
     /* POST /api/payments/events · rawBody tal cual llegó · header "t=…,v1=…" */
     async event(rawBody,header){
+      if(!secret||!account)return {status:503,ok:false,reason:'pago no configurado'};
       const h=Object.fromEntries(text(header).split(',').map(p=>p.split('=').map(text)));
       const t=+h.t;
       if(!Number.isFinite(t)||!h.v1)return {status:400,ok:false,reason:'signature'};

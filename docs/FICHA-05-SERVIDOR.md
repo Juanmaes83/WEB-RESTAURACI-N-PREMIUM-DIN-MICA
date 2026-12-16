@@ -17,7 +17,8 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | Ficha | Qué guarda el servidor | Estado | Pruebas |
 |---|---|---|---|
 | FS11 · Pago y alta de la orden | pedidos, intentos, avisos, stock, outbox de cocina, historial | **En `main` (#221) y aplicada en el sandbox** (16/12) | 10/10 memoria · 15/15 Postgres |
-| FS10 · Presupuesto | presupuestos, ocupación de franjas, canjes de cupón; confirmación → `order_quotes` | **PR en curso** | 10/10 memoria · 15/15 Postgres |
+| FS10 · Presupuesto | presupuestos, ocupación de franjas, canjes de cupón; confirmación → `order_quotes` | **En `main` (#222) y aplicada en el sandbox** (16/12) | 10/10 memoria · 15/15 Postgres |
+| Connect · Cobro de pedidos | cuenta conectada por restaurante, pago en su cuenta, avisos → FS11 | **PR en curso** (`docs/CONNECT-COBROS.md`) | 9/9 Stripe simulado + Postgres |
 | FS12 · Cocina | consumir `order_outbox` | Pendiente | — |
 | FS13 · Seguimiento | estado visible para el cliente | Pendiente | — |
 | FS09 · Franjas reales | ocupación desde `quote_slot_bookings` | Parcial (FS10 ya reserva y lee aforo) | — |
@@ -29,8 +30,8 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 
 - `POST /api/quotes` — `{restaurantId, action:'create', …}` o `{restaurantId, action:'confirm', quoteId, accept}`. Vende solo la **versión publicada** del restaurante; sin publicación, 422 `not-published`.
 - `POST /api/orders` — `{restaurantId, quoteId, lines, contact}` con cabecera `Idempotency-Key`. El importe sale del presupuesto confirmado.
-- Variables (solo Preview): `COMMERCE_ENABLED=1`; para pedidos, además, `ORDERS_WEBHOOK_SECRET` y `ORDERS_PAYMENT_ACCOUNT` del proveedor de pago. En Production exigen `COMMERCE_ALLOW_PRODUCTION=1`.
-- Pendiente: `POST /api/payments/events` (avisos del proveedor) con **Connect** (ficha 41).
+- Variables (solo Preview): `COMMERCE_ENABLED=1`; para cobros, además, `STRIPE_SECRET_KEY` (de prueba), `PUBLIC_BASE_URL` y `STRIPE_CONNECT_WEBHOOK_SECRET`. En Production exigen `COMMERCE_ALLOW_PRODUCTION=1`.
+- `POST /api/connect` (alta y estado, solo el dueño) y `POST /api/payments/events` (avisos de cuentas conectadas): ver `docs/CONNECT-COBROS.md`. `/api/orders` abre el pago en la cuenta del restaurante.
 
 ## Límites conocidos
 
@@ -40,9 +41,9 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 
 ## Siguiente
 
-1. FS10: fusionar y aplicar `20261216170000_quotes_fs10.sql` en el sandbox (requiere autorización).
-2. **Connect** (cobro de pedidos en la cuenta de cada restaurante): alta del restaurante desde el Studio, cargos directos, `POST /api/payments/events`. Con eso el flujo presupuesto → pedido → cobro → cocina queda completo.
-3. FS12 y FS13 (cocina y seguimiento) sobre `order_outbox`.
+1. Connect: fusionar, aplicar `20261216180000_connect_accounts.sql` y la prueba real del propietario (pasos en `docs/CONNECT-COBROS.md`).
+2. FS12 y FS13 (cocina y seguimiento) sobre `order_outbox`.
+3. FS09 franjas reales, FS14–FS16, FS17 y FS08 en el servidor.
 
 ## Decisiones del propietario pendientes (al final del día)
 

@@ -2,9 +2,12 @@
    Apagadas por defecto: sin COMMERCE_ENABLED=1 o sin Supabase del servidor responden 503 y no tocan nada.
    En Production exigen además COMMERCE_ALLOW_PRODUCTION=1 (no se activa desde aquí).
    El cliente es un visitante sin cuenta: el restaurante va en el cuerpo y solo se vende su versión PUBLICADA.
-   Los importes nunca se leen del cuerpo. Los avisos del proveedor de pago llegan con Connect (ficha 41). */
+   Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
+   del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
+import {stripeConnect,connectService} from './connect.mjs';
+import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
 
 const env=k=>process.env[k];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -43,14 +46,61 @@ export async function quotes(req,res){
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
 
-/* POST /api/orders  {restaurantId, quoteId, lines, contact} · cabecera Idempotency-Key */
+/* Stripe: en Preview solo claves de prueba (como la facturación) */
+function stripeGate(){
+  const k=env('STRIPE_SECRET_KEY')||'';
+  if(!/^(sk|rk)_(test|live)_/.test(k))return 'clave de Stripe no configurada';
+  if(env('VERCEL_ENV')!=='production'&&!/^(sk|rk)_test_/.test(k))return 'en Preview solo se admiten claves de prueba';
+  if(!/^https:\/\//.test(env('PUBLIC_BASE_URL')||''))return 'PUBLIC_BASE_URL no configurada';
+  return null;
+}
+export let stripeFactory=()=>stripeConnect({secretKey:env('STRIPE_SECRET_KEY')});
+export const setStripeFactory=f=>{stripeFactory=f};
+const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLIC_BASE_URL')});
+
+/* POST /api/orders  {restaurantId, quoteId, lines, contact, successUrl?, cancelUrl?} · cabecera Idempotency-Key
+   Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
 export async function orders(req,res){
   const p=await prepare(req,res);if(!p)return;
-  const secret=env('ORDERS_WEBHOOK_SECRET'),account=env('ORDERS_PAYMENT_ACCOUNT');
-  if(!secret||!account)return send(res,{status:503,ok:false,reason:'pago no configurado'});
+  const sg=stripeGate();if(sg)return send(res,{status:503,ok:false,reason:sg});
   try{
-    const s=ordersService({rpc:p.rpc,secret,account,restaurantId:p.body.restaurantId});
+    const s=ordersService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     const {quoteId,lines,contact}=p.body;
-    return send(res,await s.create({quoteId},{idempotencyKey:req.headers['idempotency-key'],body:{lines,contact}}));
+    const r=await s.create({quoteId},{idempotencyKey:req.headers['idempotency-key'],body:{lines,contact}});
+    if(!r.ok||r.order?.payment!=='pending')return send(res,r);
+    const back=env('PUBLIC_BASE_URL')+'/?pedido='+encodeURIComponent(r.order.ref);
+    const pay=await connect(p.rpc).checkout({attemptId:r.attempt.id,successUrl:back+'&pago=vuelta',cancelUrl:back+'&pago=cancelado'});
+    if(!pay.ok)return send(res,{...r,status:409,ok:false,reason:pay.reason});
+    return send(res,{...r,url:pay.location});
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+}
+
+/* POST /api/payments/events · webhook de «Cuentas conectadas» de Stripe (cuerpo original) */
+export async function paymentEvents(req,res){
+  if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
+  const g=gate()||stripeGate();if(g)return send(res,{status:503,ok:false,reason:g});
+  const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+  const raw=await new Promise(ok=>{const c=[];req.on('data',d=>c.push(d));req.on('end',()=>ok(Buffer.concat(c)));req.on('error',()=>ok(Buffer.alloc(0)))});
+  try{return send(res,await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET')))}
+  catch{return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
+}
+
+/* POST /api/connect  {restaurantId, action:'onboard'|'status'} · solo el DUEÑO del restaurante (token de Supabase) */
+export let userResolver=h=>supabaseUser(h,{url:env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL'),apikey:env('RESTAURANT_SANDBOX_PUBLISHABLE_KEY')||env('SUPABASE_PUBLISHABLE_KEY')});
+export const setUserResolver=f=>{userResolver=f};
+export let ownerLookup=id=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');return supabaseBillingStore({url,secretKey:env('SUPABASE_SECRET_KEY')}).getRestaurant(id)};
+export const setOwnerLookup=f=>{ownerLookup=f};
+export async function connectRoute(req,res){
+  const p=await prepare(req,res);if(!p)return;
+  const sg=stripeGate();if(sg)return send(res,{status:503,ok:false,reason:sg});
+  try{
+    const user=await userResolver(req.headers.authorization);
+    if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    const rec=await ownerLookup(p.body.restaurantId);
+    if(!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});   /* ajeno = inexistente */
+    const c=connect(p.rpc);
+    if(p.body.action==='status')return send(res,await c.refresh({restaurantId:rec.id}));
+    const r=await c.onboard({restaurantId:rec.id,email:user.email,name:String(p.body.name||'').slice(0,80)||null});
+    return send(res,r.location?{status:200,ok:true,url:r.location}:r);
+  }catch{return send(res,{status:502,ok:false,reason:'stripe'})}
 }

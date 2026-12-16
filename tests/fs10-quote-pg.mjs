@@ -180,11 +180,8 @@ await ok('rutas HTTP: apagadas por defecto; con permiso, presupuesto → confirm
   assert.equal(q.status,201,JSON.stringify(q));assert.equal(q.quote.breakdown.totalMinor,4380);
   const c=await call('quotes',{restaurantId:R1,action:'confirm',quoteId:q.quote.id,accept:q.quote.digest},{envs:ON});
   assert.equal(c.status,200,JSON.stringify(c));
-  assert.equal((await call('orders',{restaurantId:R1,quoteId:q.quote.id},{envs:ON,headers:{'idempotency-key':'http-1'}})).reason,'pago no configurado');
-  const PAY={...ON,ORDERS_WEBHOOK_SECRET:'s',ORDERS_PAYMENT_ACCOUNT:'acct_ficticia'};
-  const o=await call('orders',{restaurantId:R1,quoteId:q.quote.id,lines:[{id:'menu-1',qty:2}],totalMinor:1},{envs:PAY,headers:{'idempotency-key':'http-1'}});
-  assert.equal(o.status,201);assert.equal(o.order.amountMinor,4380);
-  assert.equal((await call('orders',{restaurantId:R1,quoteId:q.quote.id},{envs:PAY})).reason,'idempotency-key');
+  /* el pedido y su pago en la cuenta del restaurante se prueban en tests/connect-pg.mjs */
+  assert.equal((await call('orders',{restaurantId:R1,quoteId:q.quote.id},{envs:ON,headers:{'idempotency-key':'http-1'}})).reason,'clave de Stripe no configurada');
   assert.ok(realNow);
 });
 
