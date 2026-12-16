@@ -24,7 +24,7 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | FS09 · Franjas reales | ocupación desde `quote_slot_bookings` para el localizador (sin código postal) | **En `main` (#228)** (sin migración nueva) | 5/5 Postgres · e2e 14/14 |
 | FS16 · Resumen del dueño | `owner_day` + libro del TPV, `action:'summary'` en `/api/pos`, «Resumen del día» en Studio | **En `main` (#230) y aplicada en el sandbox** (16/12) | 6/6 modelo · 5/5 Postgres · Chrome |
 | FS14 · Perfil del cliente | `customers`, consentimientos, «Mi cuenta», Studio → Clientes | **En `main` (#239) y aplicada en el sandbox** (17/12) | 7/7 memoria · 8/8 Postgres · Chrome |
-| FS15 · Club de puntos | `reward_moves`, reglas v1, saldo en «Mi cuenta» | **PR en curso** (canje en la compra: pendiente) | 6/6 memoria · 6/6 Postgres |
+| FS15 · Club de puntos | `reward_moves`, reglas v1, saldo en «Mi cuenta» | **En `main` (#240) y aplicada en el sandbox** (canje en la compra: pendiente) | 6/6 memoria · 6/6 Postgres |
 | Ficha 56 · TPV | avisos firmados (`pos_events`), enlace por restaurante (`pos_connections`), conciliación del cierre Z | **En `main` (#226) y aplicada en el sandbox** (16/12); TPV real pendiente de proveedor | 9/9 Postgres · Chrome |
 | FS17 · Formulario de contacto | buzón del restaurante (`contact_messages`), límite por remitente, «Mensajes» en Studio | **En `main` (#228) y aplicada en el sandbox** (16/12) | 5/5 modelo · 6/6 Postgres · Chrome |
 
@@ -130,3 +130,11 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - Pruebas: `tests/webpush-pg.mjs` 4/4 y `tests/order-tracking-ui.mjs` 5/5.
 
 - Nota 17/12: `humo` (modo recursos locales) falló una vez en CI en la PR #239 con «13 pestañas» del Studio; en local pasa 5/5 con 38 pestañas dos veces seguidas. Se considera inestable por tiempo de carga; vigilar.
+
+## Pago online desde la bolsa (17/12)
+
+- Nueva salida del pedido **«Pago online con tarjeta»** (Studio → Pedido → Salida). Solo funciona en la **carta publicada** (se conoce el restaurante) y con los cobros de Stripe Connect activos; si no, el botón lo explica.
+- `online-checkout.mjs`: datos (nombre + correo o teléfono), casilla obligatoria de uso de datos para el pedido y casilla **opcional** de petición de opinión (`reviewConsent`) → presupuesto del **servidor** (FS10, precios de la carta publicada) → confirmar → pedido (FS11, `Idempotency-Key`) → pago en Stripe. Guarda el enlace de seguimiento (FS13) en el navegador.
+- Las líneas de la bolsa se envían como platos (`item`) y menús (`combo`); los extras/variantes que la carta online no cobra no se envían y el total que se paga es el del servidor, enseñado antes.
+- Prueba: `tests/online-checkout-ui.mjs` 3/3.
+- Pendiente: elegir hora y reparto en el diálogo (hoy, recogida en la primera hora libre que asigna el servidor) y canjear puntos (FS15).

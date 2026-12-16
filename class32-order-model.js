@@ -18,7 +18,7 @@
   const num=(v,d)=>{const n=Number(v);return Number.isFinite(n)?n:d};
   const round2=n=>Math.round((n+Number.EPSILON)*100)/100;
 
-  const MODES=['simulated','whatsapp','link'];
+  const MODES=['simulated','whatsapp','link','online'];
   const DEFAULTS=Object.freeze({
     enabled:false,
     currency:'EUR',

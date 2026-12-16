@@ -367,10 +367,16 @@
       return {mode:'link',label:o.link.label,href,disabled:empty||!href,
         note:href?'Te llevamos a la página de pedidos del restaurante.':'Falta un enlace https a la página de pedidos (Studio → Pedido).'};
     }
+    if(o.mode==='online'){
+      /* pago online: solo en una carta publicada (el restaurante se conoce) */
+      const rid=document.documentElement.dataset.restaurantId||'';
+      return {mode:'online',label:'Pagar online',href:'',disabled:empty||!rid,
+        note:rid?'Pago con tarjeta en la cuenta del restaurante (Stripe). Te enseñamos el total antes de pagar.':'El pago online funciona en la carta publicada del restaurante.'};
+    }
     return {mode:'simulated',label:'Confirmar pedido (prueba)',href:'',disabled:empty,
       note:'Modo de prueba: el pedido se registra sólo en este navegador. No llega a cocina ni se cobra nada.'};
   }
-  const LEVEL={simulated:'Prueba · sin envío ni cobro',whatsapp:'Envío real · WhatsApp',link:'Envío real · página de pedidos'};
+  const LEVEL={simulated:'Prueba · sin envío ni cobro',whatsapp:'Envío real · WhatsApp',link:'Envío real · página de pedidos',online:'Pago online · tarjeta'};
   /* FS07 · desglose de la bolsa (descuentos, entrega, IVA) que aporta la tienda de ensayo */
   const adjustOf=t=>{if(!FS04)return null;try{return window.RestaurantOrderExtras?.adjust?.(t)||null}catch(e){return null}};
   function formValues(){return {name:$('[data-order-name]',nodes.drawer)?.value||'',note:$('[data-order-note]',nodes.drawer)?.value||''}}
@@ -402,6 +408,8 @@
     }else{
       b=el('button','ord-checkout',info.label);b.type='button';b.disabled=info.disabled;
       if(info.mode==='simulated')b.addEventListener('click',confirmSimulated);
+      if(info.mode==='online')b.addEventListener('click',()=>import('./online-checkout.mjs').then(m=>m.openCheckout({restaurantId:document.documentElement.dataset.restaurantId,
+        lines:t.lines,locationId:window.RestaurantLocator?.state?.().selected?.id})).catch(()=>announce('No se pudo abrir el pago.')));
     }
     b.dataset.orderCheckout=info.mode;
     slot.replaceChildren(b);
