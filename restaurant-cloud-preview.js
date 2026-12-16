@@ -306,6 +306,8 @@
       onAll: async () => { if (!mediaWrites && await window.RestaurantStudioConfig.flush()) location.assign(nav()); }
     })).catch(() => { /* sin selector, «Mis restaurantes» sigue en Proyecto */ });
     /* Plan del restaurante (Stripe, modo de prueba): módulo aparte, solo en esta vista con sesión */
+    import('./studio-connect.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
+      .catch(() => { /* sin cobros, el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {

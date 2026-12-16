@@ -106,3 +106,4 @@
 #studio .rs-switch .rs-proj__meta{font-size:.72rem}
 #studio .rs-switch .rs-proj__plan{font-size:.66rem}
 #studio .rs-switch .rs-proj__top{flex-direction:row}
+#studio .rs-connect .rs-connect__link{display:inline-block;text-decoration:none;padding:.55rem .9rem;border:1px solid #1d1b17;border-radius:.6rem;color:#1d1b17}
