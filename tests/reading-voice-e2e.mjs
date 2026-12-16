@@ -73,9 +73,20 @@ try{
  await page.locator('#reading-menu summary').first().focus();
  await page.evaluate(()=>window.currentVoice.onerror());
  assert.ok(await page.locator('#reading-menu summary').first().evaluate(n=>n===document.activeElement));
+ // Simular el fin de todas las locuciones. No se debe reiniciar la lista.
+ await button('Leer carta').focus();
+ await key('Enter');
+ await key('Tab');
+ await focused('Pausar');
+ const count=await page.locator('#reading-menu details').count();
+ for(let i=0;i<count;i++)await page.evaluate(()=>window.currentVoice.onend());
+ await focused('Leer carta');
+ assert.ok(await button('Detener').isDisabled());
  await key('Escape');
  await page.locator('#reading-menu').waitFor({state:'hidden'});
- assert.ok(await page.locator('#reading-open').evaluate(n=>n===document.activeElement));
+ // El evento close se entrega después de que el diálogo deje de estar visible.
+ await page.locator('#reading-open:focus').waitFor({state:'visible'});
+ if(out)await page.screenshot({path:out+'/16-retorno.png'});
  assert.deepEqual(errors,[]);
  const video=page.video();
  await page.close();
