@@ -210,5 +210,19 @@ await ok('opinion.html: mismo trato para todos (Google y privado), el privado ll
   await page.close();
 });
 
+await ok('clientes: buscar y exportar CSV; sin segundo factor lo explica; el CSV neutraliza fórmulas',async()=>{
+  let mfa=false;
+  const page=await stage({'/api/orders':(r,b)=>b.full?(mfa?J(r,{ok:true,rows:[{name:'=HYPERLINK("x")',email:'c@example.invalid',phone:'',orders:2,marketingEmail:true,since:'2026-12-16T00:00:00Z'}]}):J(r,{ok:false,reason:'mfa-required'},403))
+      :J(r,{ok:true,rows:[{name:'Cliente',email:'c@example.invalid',orders:2}]})},
+    ()=>import('/studio-customers.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
+  await page.getByText('2 pedidos').waitFor();
+  await page.locator('[data-customers-export]').click();await page.getByText('verificación en dos pasos').waitFor();
+  const csv=await page.evaluate(()=>import('/studio-customers.mjs').then(m=>m.toCsv([{name:'=1+1',email:'a@b.c',orders:1}])));
+  assert.match(csv.split('\n')[1],/^'=1\+1;/);
+  mfa=true;const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('[data-customers-export]').click()]);
+  assert.equal(dl.suggestedFilename(),'clientes.csv');
+  await page.close();
+});
+
 await browser.close();
 console.log(`PASS Studio · bandeja y equipo en Chrome · ${n}/${n}`);

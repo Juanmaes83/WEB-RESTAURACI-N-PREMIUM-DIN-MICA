@@ -63,11 +63,37 @@ const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLI
    Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
 export async function orders(req,res){
   const p=await prepare(req,res);if(!p)return;
+  /* FS14: cuenta del cliente (sesión de Supabase con enlace por correo) y búsqueda de clientes en Studio */
+  if(String(p.body.action||'').startsWith('me')||p.body.action==='customers'){
+    try{
+      const user=await userResolver(req.headers.authorization);
+      const c=customersService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
+      if(b.action==='me-enter')return send(res,await c.enter(user));
+      if(b.action==='me-update')return send(res,await c.update(user,b.patch||{}));
+      if(b.action==='me-export')return send(res,await c.exportMine(user));
+      if(b.action==='me-erase')return send(res,await c.erase(user,{confirm:b.confirm}));
+      if(b.action==='customers'){
+        if(!user)return send(res,{status:401,ok:false,reason:'session'});
+        const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
+        const actor={kind:'staff',userId:user.id,orgId:b.restaurantId,roles,mfaAt:user.aal==='aal2'?Date.now():null};
+        if(b.club)return send(res,await c.club(actor));
+        return send(res,await c.staffSearch(actor,b.q,{full:b.full===true}));
+      }
+      return send(res,await c.me(user));
+    }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }
   /* FS13: {restaurantId, action:'track', ref, token} — seguimiento del cliente; no necesita Stripe */
   if(p.body.action==='track'){
     const secret=env('TRACKING_SECRET');if(!secret)return send(res,{status:503,ok:false,reason:'seguimiento no configurado'});
     try{const r=await trackingService({rpc:p.rpc,secret}).view(String(p.body.ref||''),String(p.body.token||''),{restaurantId:p.body.restaurantId});
-      return send(res,r)}catch{return send(res,{status:502,ok:false,reason:'retry'})}
+      if(!r.ok)return send(res,r);
+      /* Web Push: con el mismo enlace válido, el cliente puede activar avisos en su móvil */
+      if(p.body.subscribe){
+        const sub=p.body.subscribe;
+        if(!/^https:\/\//.test(String(sub?.endpoint||''))||!sub?.keys?.p256dh||!sub?.keys?.auth)return send(res,{status:422,ok:false,reason:'subscription'});
+        return send(res,await p.rpc('push_subscribe',{p_ref:r.order.ref,p_sub:{endpoint:String(sub.endpoint).slice(0,1000),keys:{p256dh:String(sub.keys.p256dh),auth:String(sub.keys.auth)}}}));
+      }
+      return send(res,{...r,pushKey:env('VAPID_PUBLIC_KEY')||null})}catch{return send(res,{status:502,ok:false,reason:'retry'})}
   }
   const sg=stripeGate();if(sg)return send(res,{status:503,ok:false,reason:sg});
   try{
@@ -75,6 +101,8 @@ export async function orders(req,res){
     const {quoteId,lines,contact}=p.body;
     const r=await s.create({quoteId},{idempotencyKey:req.headers['idempotency-key'],body:{lines,contact}});
     if(!r.ok||r.order?.payment!=='pending')return send(res,r);
+    /* comprador con sesión (FS14): el pedido queda en su cuenta si el correo coincide con el verificado */
+    if(req.headers.authorization){try{const u=await userResolver(req.headers.authorization);if(u?.emailVerified)await customersService({rpc:p.rpc,restaurantId:p.body.restaurantId}).enter(u)}catch{}}
     const tsecret=env('TRACKING_SECRET');
     const trackingToken=tsecret?await trackingService({rpc:p.rpc,secret:tsecret}).token(r.order.ref):null;
     const back=env('PUBLIC_BASE_URL')+'/seguimiento.html?r='+encodeURIComponent(p.body.restaurantId)+'&pedido='+encodeURIComponent(r.order.ref);
@@ -90,7 +118,12 @@ export async function paymentEvents(req,res){
   const g=gate()||stripeGate();if(g)return send(res,{status:503,ok:false,reason:g});
   const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
   const raw=await new Promise(ok=>{const c=[];req.on('data',d=>c.push(d));req.on('end',()=>ok(Buffer.concat(c)));req.on('error',()=>ok(Buffer.alloc(0)))});
-  try{return send(res,await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET')))}
+  try{
+    const r=await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET'));
+    /* pedido recién cobrado → correo de confirmación con seguimiento (no bloquea: si falla, se anota) */
+    if(r?.ok&&r.order?.payment==='captured'&&!r.duplicate&&!r.repeat)await notify(rpc).confirmation(r.order.ref).catch(()=>null);
+    return send(res,r);
+  }
   catch{return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
 }
 
@@ -126,7 +159,14 @@ export async function kitchen(req,res){
     const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
     const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
     const b=p.body;
-    if(b.action==='transition')return send(res,await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')}));
+    if(b.action==='transition'){
+      const r=await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')});
+      /* recogido o entregado → petición de opinión, solo si el cliente la aceptó */
+      if(r.ok&&['picked_up','delivered'].includes(r.order?.status))await notify(p.rpc).review(r.order.ref).catch(()=>null);
+      if(r.ok)await pushStatus({rpc:p.rpc,push:push(),ref:r.order.ref,status:r.order.status,
+        url:`/seguimiento.html?r=${encodeURIComponent(b.restaurantId)}&pedido=${encodeURIComponent(r.order.ref)}`}).catch(()=>null);
+      return send(res,r);
+    }
     if(b.action==='places'){   /* Studio: sugerencias de Google para dar de alta un productor (dueño, encargado o editor) */
       const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
       if(!Object.values(roles).some(r=>['owner','manager','editor'].includes(r)))return send(res,{status:403,ok:false,reason:'role'});
@@ -143,8 +183,14 @@ export async function kitchen(req,res){
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
 import {posService} from './pos.mjs';
+import {customersService} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
+import {notifier,resendClient,pushStatus,pushClient} from './notify.mjs';
+export let push=()=>pushClient({publicKey:env('VAPID_PUBLIC_KEY'),privateKey:env('VAPID_PRIVATE_KEY')});
+export const setPush=f=>{push=f};
+export let notify=rpc=>notifier({rpc,send:resendClient({apiKey:env('RESEND_API_KEY'),from:env('RESEND_FROM')}),baseUrl:env('PUBLIC_BASE_URL'),trackingSecret:env('TRACKING_SECRET')});
+export const setNotify=f=>{notify=f};
 export let placesFetch=(...a)=>globalThis.fetch(...a);
 export const setPlacesFetch=f=>{placesFetch=f};
 import {trackingService} from './tracking.mjs';

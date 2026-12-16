@@ -49,5 +49,5 @@ export async function supabaseUser(authorization,{url,apikey,fetchImpl=globalThi
   if(!r.ok)return null;
   const u=await r.json().catch(()=>null);if(!u?.id||u.is_anonymous)return null;
   let aal='aal1';try{aal=JSON.parse(Buffer.from(m[1].split('.')[1],'base64url').toString()).aal||'aal1'}catch{}   /* el token ya lo validó Supabase */
-  return {id:u.id,email:u.email||null,aal};
+  return {id:u.id,email:u.email||null,emailVerified:!!u.email_confirmed_at,aal};
 }

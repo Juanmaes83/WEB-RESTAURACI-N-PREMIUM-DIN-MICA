@@ -200,7 +200,8 @@ await ok('usuario de Supabase: token validado por Supabase; anónimo o inválido
   const tok=a=>['h',Buffer.from(JSON.stringify({aal:a})).toString('base64url'),'firma'.repeat(5)].join('.');
   const fx=user=>async(url,o)=>({ok:!!user,json:async()=>user,_:url+o.headers.Authorization});
   const o={url:'https://abcdefgh.supabase.co',apikey:'sb_publishable_x'};
-  assert.deepEqual(await supabaseUser('Bearer '+tok('aal2'),{...o,fetchImpl:fx({id:OWNER,email:'dueno@example.invalid'})}),{id:OWNER,email:'dueno@example.invalid',aal:'aal2'});
+  assert.deepEqual(await supabaseUser('Bearer '+tok('aal2'),{...o,fetchImpl:fx({id:OWNER,email:'dueno@example.invalid'})}),{id:OWNER,email:'dueno@example.invalid',emailVerified:false,aal:'aal2'});
+  assert.equal((await supabaseUser('Bearer '+tok('aal1'),{...o,fetchImpl:fx({id:OWNER,email:'d@x.invalid',email_confirmed_at:'2026-12-16T10:00:00Z'})})).emailVerified,true);
   assert.equal(await supabaseUser('Bearer '+tok('aal1'),{...o,fetchImpl:fx(null)}),null);
   assert.equal(await supabaseUser('Bearer '+tok('aal1'),{...o,fetchImpl:fx({id:'x',is_anonymous:true})}),null);
   assert.equal(await supabaseUser('Basic abc',{...o,fetchImpl:fx({id:OWNER})}),null);

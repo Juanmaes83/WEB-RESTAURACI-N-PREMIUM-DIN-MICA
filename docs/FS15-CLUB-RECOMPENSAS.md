@@ -1,6 +1,6 @@
 # FS15 · Club y recompensas (modelo)
 
-**Estado: modelo del libro de puntos y adaptador en memoria.** El club real necesita el servidor (05) y los clientes de FS14 (fichas 48 y 52). Los puntos se ganan con ventas finalizadas, que confirma FS11. No se mezcla con bonos monetarios (43) ni activa captación (49, 51 y 53). La web no carga este módulo.
+**Estado (17/12): libro de puntos en el servidor con las reglas v1 del propietario; saldo en «Mi cuenta» y resumen en Studio** (ver abajo). Base: modelo en memoria. El club real necesita el servidor (05) y los clientes de FS14 (fichas 48 y 52). Los puntos se ganan con ventas finalizadas, que confirma FS11. No se mezcla con bonos monetarios (43) ni activa captación (49, 51 y 53). La web no carga este módulo.
 
 ## Qué fija (`commerce/rewards.mjs`)
 
@@ -25,3 +25,12 @@
 ## Reversión
 
 Módulo puro que la web no importa. Basta con revertir el commit.
+
+## En el servidor (17/12)
+
+- **Reglas básicas v1** (propietario, 16/12): 1 punto por euro pagado (redondeo hacia abajo, sin envío); **100 puntos = 5 €**; caducan a los **12 meses**; máximo **200 por pedido**; las devoluciones restan la parte proporcional. En `server/rewards.mjs` (`CLUB_V1`), versionadas (`club@1`).
+- Migración `20261217120000_rewards_fs15.sql`: `reward_moves` (un movimiento por cliente, programa, tipo y evento) y `rewards_moves` / `rewards_put` / `rewards_redeem` (canje con bloqueo por cliente: nunca saldo negativo) / `rewards_orders` / `rewards_local`. Solo `service_role`.
+- Se ganan puntos con pedidos **recogidos o entregados** de clientes con cuenta (FS14); la sincronización es idempotente y se hace al mirar el saldo.
+- «Mi cuenta» muestra el saldo y su valor en euros; Studio → Clientes muestra el resumen del club (mismo libro).
+- Prueba: `tests/fs15-club-pg.mjs` 6/6 (pedido sin recoger no suma, tope, devolución, canje doble a la vez, caducidad FIFO).
+- **Pendiente:** aplicar el canje como descuento en el presupuesto (FS10) desde la pantalla de compra del cliente; `rewards_redeem` ya está listo con el id del presupuesto como evento.

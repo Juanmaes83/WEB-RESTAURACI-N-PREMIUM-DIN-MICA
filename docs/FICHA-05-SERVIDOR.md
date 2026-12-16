@@ -23,7 +23,8 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | FS13 · Seguimiento | enlace de invitado firmado, vista sin datos personales, `seguimiento.html` | **En `main` (#227) y aplicada en el sandbox** (16/12) | 7/7 memoria · 6/6 Postgres · 4/4 Chrome |
 | FS09 · Franjas reales | ocupación desde `quote_slot_bookings` para el localizador (sin código postal) | **En `main` (#228)** (sin migración nueva) | 5/5 Postgres · e2e 14/14 |
 | FS16 · Resumen del dueño | `owner_day` + libro del TPV, `action:'summary'` en `/api/pos`, «Resumen del día» en Studio | **En `main` (#230) y aplicada en el sandbox** (16/12) | 6/6 modelo · 5/5 Postgres · Chrome |
-| FS14–FS15 · Perfil y recompensas | — | Pendiente | — |
+| FS14 · Perfil del cliente | `customers`, consentimientos, «Mi cuenta», Studio → Clientes | **En `main` (#239) y aplicada en el sandbox** (17/12) | 7/7 memoria · 8/8 Postgres · Chrome |
+| FS15 · Club de puntos | `reward_moves`, reglas v1, saldo en «Mi cuenta» | **En `main` (#240) y aplicada en el sandbox** (canje en la compra: pendiente) | 6/6 memoria · 6/6 Postgres |
 | Ficha 56 · TPV | avisos firmados (`pos_events`), enlace por restaurante (`pos_connections`), conciliación del cierre Z | **En `main` (#226) y aplicada en el sandbox** (16/12); TPV real pendiente de proveedor | 9/9 Postgres · Chrome |
 | FS17 · Formulario de contacto | buzón del restaurante (`contact_messages`), límite por remitente, «Mensajes» en Studio | **En `main` (#228) y aplicada en el sandbox** (16/12) | 5/5 modelo · 6/6 Postgres · Chrome |
 
@@ -109,3 +110,31 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - El QR abre **`opinion.html`**: a todos se les ofrece lo mismo —**«Dejar una reseña en Google»** o **«Escribir al restaurante en privado»** (llega al buzón «Mensajes» con consentimiento)—. Cumple las normas de Google: sin filtrar por valoración («review gating») y sin premios ni descuentos.
 - Pruebas: `tests/studio-kitchen-ui.mjs` 11/11 (QR, enlace con la ficha y página de opinión).
 - Siguiente en reseñas: petición por correo (Resend) tras pedido entregado **solo con consentimiento**, y lectura/respuesta automática cuando Google apruebe Business Profile.
+
+## Avisos por correo con Resend (17/12)
+
+- Migración `20261217090000_notifications.sql`: `order_notifications` (un aviso por pedido y tipo) y `notify_claim` / `notify_done`. Solo `service_role`.
+- `server/notify.mjs`: **confirmación** al cobrarse el pedido (aviso de Stripe Connect) con enlace de seguimiento de 2 h; **petición de opinión** al marcar «Recogido» o «Entregado» en la bandeja, **solo si el cliente marcó `contact.reviewConsent`** (casilla aparte en la compra), con enlace a `opinion.html` (Google o privado, sin premios). Nunca bloquea el pedido; los fallos quedan anotados.
+- Variables: `RESEND_API_KEY` (ya en Preview), `RESEND_FROM` opcional (hasta verificar un dominio en Resend, se usa `onboarding@resend.dev`, que solo entrega al correo de tu cuenta), `PUBLIC_BASE_URL` y `TRACKING_SECRET`.
+- Prueba: `tests/notify-pg.mjs` 5/5.
+- **Preview estable** para webhooks de prueba: rama `preview-estable` → https://restaurant-class20-review-git-c7ece1-juanma-espinosas-projects.vercel.app (se actualiza solo cuando hace falta probar).
+- Pendiente: notificaciones del navegador (Web Push) y la pantalla de compra del cliente con las casillas de consentimiento.
+
+## Notificaciones del navegador (Web Push, 17/12)
+
+- `server/webpush.mjs` sin dependencias: firma VAPID (ES256) y cifrado aes128gcm (RFC 8291) con `node:crypto`; la prueba descifra el mensaje como lo haría el navegador.
+- Migración `20261217100000_push_subscriptions.sql`: `order_push_subscriptions` (máx. 3 dispositivos por pedido) y `push_subscribe` / `push_targets` / `push_forget`. Se borran al terminar el pedido o si el servicio de push responde 404/410.
+- `seguimiento.html`: botón **«Avisarme en este móvil»** (solo en conexión segura y con pedido en curso) + `sw.js` mínimo (solo notificaciones, sin caché). En iPhone hace falta añadir la página a la pantalla de inicio. El enlace de seguimiento se recuerda en este navegador para que el aviso reabra la página.
+- Avisos: listo, en reparto, recogido, entregado, cancelado (al cambiar en la bandeja de cocina).
+- Variables del propietario (solo Preview): `VAPID_PUBLIC_KEY` y `VAPID_PRIVATE_KEY` (entregadas en un archivo; no se escriben en el chat).
+- Pruebas: `tests/webpush-pg.mjs` 4/4 y `tests/order-tracking-ui.mjs` 5/5.
+
+- Nota 17/12: `humo` (modo recursos locales) falló una vez en CI en la PR #239 con «13 pestañas» del Studio; en local pasa 5/5 con 38 pestañas dos veces seguidas. Se considera inestable por tiempo de carga; vigilar.
+
+## Pago online desde la bolsa (17/12)
+
+- Nueva salida del pedido **«Pago online con tarjeta»** (Studio → Pedido → Salida). Solo funciona en la **carta publicada** (se conoce el restaurante) y con los cobros de Stripe Connect activos; si no, el botón lo explica.
+- `online-checkout.mjs`: datos (nombre + correo o teléfono), casilla obligatoria de uso de datos para el pedido y casilla **opcional** de petición de opinión (`reviewConsent`) → presupuesto del **servidor** (FS10, precios de la carta publicada) → confirmar → pedido (FS11, `Idempotency-Key`) → pago en Stripe. Guarda el enlace de seguimiento (FS13) en el navegador.
+- Las líneas de la bolsa se envían como platos (`item`) y menús (`combo`); los extras/variantes que la carta online no cobra no se envían y el total que se paga es el del servidor, enseñado antes.
+- Prueba: `tests/online-checkout-ui.mjs` 3/3.
+- Pendiente: elegir hora y reparto en el diálogo (hoy, recogida en la primera hora libre que asigna el servidor) y canjear puntos (FS15).

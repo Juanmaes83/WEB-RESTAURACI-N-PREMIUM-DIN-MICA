@@ -36,6 +36,21 @@ on:
       - 'server/places.mjs'
       - 'studio-reviews.mjs'
       - 'server/square.mjs'
+      - 'server/notify.mjs'
+      - 'server/webpush.mjs'
+      - 'server/customers.mjs'
+      - 'server/rewards.mjs'
+      - 'online-checkout.mjs'
+      - 'tests/online-checkout-*.mjs'
+      - 'tests/fs15-*.mjs'
+      - 'customer-account.mjs'
+      - 'cuenta.html'
+      - 'studio-customers.mjs'
+      - 'tests/fs14-*.mjs'
+      - 'tests/customer-account-*.mjs'
+      - 'sw.js'
+      - 'tests/webpush-*.mjs'
+      - 'tests/notify-*.mjs'
       - 'tests/square-*.mjs'
       - 'opinion.html'
       - 'opinion.mjs'
@@ -71,7 +86,7 @@ jobs:
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save @electric-sql/pglite@0.6.3
-      - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs server/places.mjs studio-reviews.mjs opinion.mjs server/square.mjs; do node --check "$f"; done
+      - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs server/places.mjs studio-reviews.mjs opinion.mjs server/square.mjs server/notify.mjs server/webpush.mjs sw.js server/customers.mjs customer-account.mjs studio-customers.mjs server/rewards.mjs; do node --check "$f"; done
       - name: Contratos en memoria (sin cambios)
         run: node tests/fs10-quote.mjs && node tests/fs11-orders.mjs
       - name: FS10 contra Postgres con la carta publicada, rutas HTTP incluidas
@@ -92,6 +107,14 @@ jobs:
         run: node tests/fs16-owner-summary.mjs && node tests/fs16-summary-pg.mjs
       - name: FS13 · seguimiento del cliente (contrato + Postgres)
         run: node tests/fs13-tracking.mjs && node tests/fs13-tracking-pg.mjs
+      - name: Avisos por correo (Resend simulado, Postgres)
+        run: node tests/notify-pg.mjs
+      - name: FS14 · perfil del cliente (contrato + Postgres)
+        run: node tests/fs14-profile.mjs && node tests/fs14-customers-pg.mjs
+      - name: FS15 · club de puntos (contrato + Postgres)
+        run: node tests/fs15-rewards.mjs && node tests/fs15-club-pg.mjs
+      - name: Web Push del seguimiento (Postgres, cifrado comprobado)
+        run: node tests/webpush-pg.mjs
       - name: Square (sandbox) → libro del TPV (Postgres)
         run: node tests/square-56-pg.mjs
       - name: Ficha 56 · TPV (avisos firmados y cierre, Postgres)
@@ -108,3 +131,7 @@ jobs:
         run: node tests/studio-kitchen-ui.mjs
       - name: FS13 · pantalla de seguimiento en Chrome
         run: node tests/order-tracking-ui.mjs
+      - name: FS14 · «Mi cuenta» en Chrome
+        run: node tests/customer-account-ui.mjs
+      - name: Pago online desde la bolsa en Chrome
+        run: node tests/online-checkout-ui.mjs
