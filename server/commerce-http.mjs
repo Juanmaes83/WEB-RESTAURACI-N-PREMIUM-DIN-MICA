@@ -127,6 +127,11 @@ export async function kitchen(req,res){
     const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
     const b=p.body;
     if(b.action==='transition')return send(res,await k.transition(user,String(b.orderId||''),{expectedVersion:Number(b.expectedVersion),to:String(b.to||'')}));
+    if(b.action==='places'){   /* Studio: sugerencias de Google para dar de alta un productor (dueño, encargado o editor) */
+      const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
+      if(!Object.values(roles).some(r=>['owner','manager','editor'].includes(r)))return send(res,{status:403,ok:false,reason:'role'});
+      return send(res,await placesClient({apiKey:env('GOOGLE_PLACES_API_KEY'),fetchImpl:placesFetch}).search(b.q));
+    }
     if(b.action==='locations')return send(res,await k.locations(user));
     if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));
     if(b.action==='since')return send(res,await k.since(user,String(b.locationId||''),Number(b.lastSeq)||0));
@@ -138,6 +143,9 @@ export async function kitchen(req,res){
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
 import {posService} from './pos.mjs';
+import {placesClient} from './places.mjs';
+export let placesFetch=(...a)=>globalThis.fetch(...a);
+export const setPlacesFetch=f=>{placesFetch=f};
 import {trackingService} from './tracking.mjs';
 const MAX_POS=64*1024;
 export async function pos(req,res){

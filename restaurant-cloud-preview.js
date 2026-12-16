@@ -350,6 +350,8 @@
   dialog.addEventListener('cancel', event => event.preventDefault());
   window.RestaurantCloudPreview = {
     publication, boot, save, upload, projectUrls,
+    /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
+    token, projectId:() => draft?.id || null,
     url:ref => mediaUrls.get(ref),
     changed:() => { changeRevision++; },
     revision:() => changeRevision
