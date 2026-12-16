@@ -8,6 +8,7 @@
    · El constructor: un grupo por fieldset (radio si se elige uno, casillas si varios), bandeja
      con las fotos apiladas, total anunciado, sustituciones que hay que aceptar, cantidad.
      Editar un menú de la bolsa reabre el constructor con sus elecciones y lo cambia entero. */
+import {lang as shopLang,dir as dirOf} from './i18n.mjs';
 import {normalizeOffer,offerActive,quote,comboLine,orderChoices,availability,substitute,selectionErrors,components,adaptLine} from './combo.mjs';
 
 const W=window,D=document;
@@ -95,6 +96,7 @@ export function open(offerId,{choices=[],qty=1,replaceKey=''}={}){
 
 function paint(focusSel){
   const {o}=state,cat=catalog(),pf=priceOfFor(cat);
+  {const L=shopLang();dlg.lang=L;dlg.dir=dirOf(L)}   /* FS06: el diálogo sigue el idioma y la dirección de la tienda */
   const card=el('div','fs-combo-card');
   const h=el('h2','fs-combo-title',o.name);h.id='fs-combo-title';
   const x=el('button','fs-combo-x','×');x.type='button';x.setAttribute('aria-label','Cerrar el menú');x.onclick=close;
