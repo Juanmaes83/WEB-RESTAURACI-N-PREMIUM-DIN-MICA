@@ -24,6 +24,13 @@ export function posService({rpc,restaurantId}){
       const unmapped=(mapped.lines||[]).filter(l=>!l.productId).map(l=>l.externalId);
       return {...r,...(unmapped.length?{unmapped}:{}),...(e.type==='reservation'&&r.ok?{reservation:toReservation(mapped)}:{})};
     },
+    /* aviso de Square ya verificado y traducido (server/square.mjs): mismo libro, misma idempotencia */
+    async ingestTranslated(e){
+      const c=await rpc('pos_connection',{p_restaurant:restaurantId});
+      if(!c)return {status:404,ok:false,reason:'not-connected'};
+      const errors=validate(e);if(errors.length)return {status:422,ok:false,reason:'invalid',errors};
+      return rpc('pos_ingest',{p_restaurant:restaurantId,p_raw:e,p_mapped:mapEvent(e,c.mapping)});
+    },
     /* dueño: crear o actualizar el enlace. El secreto nuevo se devuelve UNA vez. */
     async connect({source,mapping,rotate}={}){
       if(!/^(tpv|reservas):[a-z0-9-]+$/.test(text(source)))return {status:422,ok:false,reason:'source'};

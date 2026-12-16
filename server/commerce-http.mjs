@@ -144,12 +144,30 @@ export async function kitchen(req,res){
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
 import {posService} from './pos.mjs';
 import {placesClient} from './places.mjs';
+import {verifySquare,toLedgerEvent} from './square.mjs';
 export let placesFetch=(...a)=>globalThis.fetch(...a);
 export const setPlacesFetch=f=>{placesFetch=f};
 import {trackingService} from './tracking.mjs';
 const MAX_POS=64*1024;
 export async function pos(req,res){
   if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
+  /* Square (sandbox): POST /api/pos?restaurant=<id>&x-vercel-protection-bypass=… con su propia firma */
+  const sqSig=req.headers['x-square-hmacsha256-signature'];
+  if(sqSig){
+    const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
+    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const u=new URL(req.url||'/','http://x'),rid=u.searchParams.get('restaurant')||'';
+    if(!UUID.test(rid))return send(res,{status:422,ok:false,reason:'restaurant'});
+    const raw=await new Promise(ok=>{const c=[];let n=0;req.on('data',d=>{n+=d.length;if(n<=MAX_POS)c.push(d)});req.on('end',()=>ok(n>MAX_POS?null:Buffer.concat(c).toString('utf8')));req.on('error',()=>ok(''))});
+    if(raw===null)return send(res,{status:413,ok:false,reason:'too-large'});
+    /* la URL firmada es la que está dada de alta en Square (SQUARE_WEBHOOK_URL), tal cual */
+    if(!verifySquare({signatureKey:env('SQUARE_WEBHOOK_SIGNATURE_KEY'),notificationUrl:env('SQUARE_WEBHOOK_URL')||'',body:raw,signature:String(sqSig)}))
+      return send(res,{status:401,ok:false,reason:'signature'});
+    let ev;try{ev=JSON.parse(raw)}catch{return send(res,{status:400,ok:false,reason:'json'})}
+    const e=toLedgerEvent(ev);
+    if(!e)return send(res,{status:200,ok:true,ignored:ev?.type||'unknown'});   /* Square solo necesita un 2xx */
+    try{return send(res,await posService({rpc,restaurantId:rid}).ingestTranslated(e))}catch{return send(res,{status:500,ok:false,reason:'retry'})}
+  }
   const sig=req.headers['x-signature'];
   if(sig){
     const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
