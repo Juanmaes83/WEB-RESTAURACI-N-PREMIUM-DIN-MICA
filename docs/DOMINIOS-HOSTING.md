@@ -52,3 +52,5 @@
 - Añadir los dominios al proyecto de Vercel (fase 3).
 
 **Apagado en 10 segundos:** quitar `SITE_HOSTS_ENABLED` en Vercel.
+
+**Arreglo de pruebas incluido en esta PR:** varias pruebas del servidor (`connect-pg`, FS09, FS13, FS15 y FS16) mezclaban su reloj fijo del 16/12/2026 con la hora real y empezaron a fallar esa noche. Ahora no dependen del día: comprobado ejecutándolas con el reloj adelantado 2 y 40 días.
