@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Tu pedido</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080807;--fg:#f4efe6;--mute:#b9b1a3;--line:rgba(244,239,230,.16);--ok:#7bd88f;--warn:#f0b35a;--bad:#ff8a7a}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:start center}
+    main{width:min(34rem,100%);padding:max(1.25rem,env(safe-area-inset-top)) 1.25rem 2.5rem}
+    h1{font-size:1.15rem;font-weight:600;margin:0 0 .25rem;letter-spacing:.01em}
+    .ref{font-size:2rem;font-weight:700;letter-spacing:.04em;margin:.25rem 0}
+    .state{display:inline-block;padding:.2rem .7rem;border-radius:999px;border:1px solid var(--line);font-weight:600}
+    .state[data-s=cancelled],.state[data-s=payment_failed]{color:var(--bad);border-color:currentColor}
+    .state[data-s=ready],.state[data-s=picked_up],.state[data-s=delivered]{color:var(--ok);border-color:currentColor}
+    .state[data-s=awaiting_payment]{color:var(--warn);border-color:currentColor}
+    ol.steps{list-style:none;margin:1.5rem 0;padding:0;display:grid;gap:.1rem}
+    ol.steps li{position:relative;padding:.45rem 0 .45rem 2rem;color:var(--mute)}
+    ol.steps li::before{content:"";position:absolute;left:.35rem;top:.75rem;width:.75rem;height:.75rem;border-radius:50%;border:2px solid var(--line)}
+    ol.steps li.done{color:var(--fg)}
+    ol.steps li.done::before{background:var(--ok);border-color:var(--ok)}
+    ol.steps li.now{font-weight:700}
+    .card{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0}
+    .card ul{list-style:none;margin:0;padding:0}
+    .card li{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
+    .total{border-top:1px solid var(--line);margin-top:.5rem;padding-top:.5rem;font-weight:700}
+    .meta,.note{color:var(--mute);font-size:.92rem}
+    button{font:inherit;min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer}
+    @media (prefers-reduced-motion:no-preference){ol.steps li.now::before{animation:pulse 1.6s ease-in-out infinite}}
+    @keyframes pulse{50%{box-shadow:0 0 0 .35rem rgba(123,216,143,.18)}}
+  </style>
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <h1>Tu pedido</h1>
+    <p class="meta">Cargando…</p>
+  </main>
+  <script type="module" src="./order-tracking.mjs"></script>
+</body>
+</html>

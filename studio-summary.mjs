@@ -1,0 +1,40 @@
+/* Studio · Resumen del día para el dueño (FS16). POST /api/pos {action:'summary', businessDate}.
+   Ventas cobradas (online + TPV, sin doble conteo), devoluciones aparte, neto, órdenes, ticket medio,
+   pedidos en preparación y presupuestos (interacciones, no dinero). «Sin datos» no se pinta como 0 €. */
+function h(tag,attrs={},...kids){
+  const n=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n[k]=v;else n.setAttribute(k,v)}
+  for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
+  return n;
+}
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+const SRC={'online:pedidos':'Pedidos online'};
+export function mount(panel,{token,projectId,fetchImpl=fetch,date=today()}){
+  if(!panel||panel.querySelector('[data-summary]'))return;
+  const call=async body=>{
+    const r=await fetchImpl('/api/pos',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},body:JSON.stringify({restaurantId:projectId,...body})});
+    return {...await r.json().catch(()=>({})),status:r.status};
+  };
+  const box=h('section',{class:'rs-bill rs-summary','data-summary':'1','aria-labelledby':'rs-summary-title'});
+  panel.append(box);
+  const day=h('input',{type:'date','aria-label':'Día',value:date});
+  const body=h('div',{'aria-live':'polite'});
+  box.append(h('header',{class:'rs-bill__head'},h('h4',{id:'rs-summary-title'},'Resumen del día')),day,body);
+  async function load(){
+    body.replaceChildren(h('p',{class:'rs-bill__note'},'Cargando…'));
+    const d=await call({action:'summary',businessDate:day.value});
+    if(d.status===403||d.status===401){box.remove();return}
+    if(!d.ok){body.replaceChildren(h('p',{class:'rs-bill__lead'},'No se pudo cargar el resumen.'));return}
+    const extra=[d.inPreparation!=null?h('p',{},'En preparación ahora: '+d.inPreparation):null,
+      d.interactions?h('p',{class:'rs-bill__note'},'Presupuestos pedidos: '+d.interactions.quotes+' (no son ventas).'):null];
+    if(d.state==='no-data'){body.replaceChildren(h('p',{class:'rs-bill__lead'},'Sin ventas registradas este día.'),...extra.filter(Boolean));return}
+    body.replaceChildren(
+      h('table',{class:'rs-summary__table'},h('caption',{},'Resumen del '+d.businessDate),
+        h('thead',{},h('tr',{},d.table.head.map(c=>h('th',{scope:'col'},c)))),
+        h('tbody',{},d.table.rows.map(([a,b])=>h('tr',{},h('th',{scope:'row'},a),h('td',{},b))))),
+      ...extra.filter(Boolean),
+      h('p',{class:'rs-bill__note'},'Fuentes: '+d.sources.map(s=>SRC[s]||s.replace(/^tpv:/,'TPV ')).join(', ')+'. Cuentan los pedidos cobrados; las devoluciones se restan del neto.'));
+  }
+  day.onchange=load;
+  return load();
+}

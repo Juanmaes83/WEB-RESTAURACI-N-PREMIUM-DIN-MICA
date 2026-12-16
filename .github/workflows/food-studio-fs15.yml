@@ -1,0 +1,26 @@
+name: Food Studio · FS15 club y recompensas
+on:
+  pull_request:
+    paths:
+      - 'commerce/rewards.mjs'
+      - 'tests/fs15-*.mjs'
+      - '.github/workflows/food-studio-fs15.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  club:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check commerce/rewards.mjs
+      - run: node tests/fs15-rewards.mjs

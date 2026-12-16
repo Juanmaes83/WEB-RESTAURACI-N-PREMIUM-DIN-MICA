@@ -68,6 +68,20 @@ try{
   await page.waitForFunction(()=>!document.getElementById('producers'));
   pass('apagar retira la sección');
 
+  /* Studio: la foto se elige/arrastra y se guarda reducida a WebP; lo opcional va en «Más datos» */
+  await page.setViewportSize({width:1280,height:900});
+  await page.locator('.studio-open').first().click();
+  await page.locator('#studio .studio-nav [data-panel=producers]').click();
+  const sp=page.locator('#studio section.pr-panel');await sp.waitFor();
+  await sp.locator('[data-pr-photo-input="0"]').setInputFiles('assets/half-orbit/dishes-transparent/2319581.jpg');
+  await page.waitForFunction(()=>/^data:image\/webp;base64,/.test(window.RestaurantStudioConfig.get('modules.producers').list[0].photo||''),null,{timeout:10000});
+  await sp.locator('[data-pr-photo="0"] img').waitFor();
+  assert.equal(await sp.locator('details.pr-more').count()>=1,true);
+  await sp.locator('[data-pr-photo-remove="0"]').click();
+  await page.waitForFunction(()=>!window.RestaurantStudioConfig.get('modules.producers').list[0].photo);
+  pass('Studio: foto subida en un paso (WebP reducido) y se puede quitar; datos opcionales plegados');
+  await page.keyboard.press('Escape');
+
   await page.setViewportSize({width:390,height:844});
   await page.evaluate(()=>{const C=window.RestaurantStudioConfig;C.set('modules.producers',{...C.get('modules.producers'),enabled:true})});
   await page.waitForFunction(()=>document.getElementById('producers'));
@@ -76,5 +90,5 @@ try{
   if(output)await page.locator('#producers').screenshot({path:path.join(output,'32-movil.png')});
   pass('cabe en móvil',`${w.cw} px`);
   assert.deepEqual(errors,[]);pass('sin errores de JS');
-  console.log('PASS ficha 32 · productores y procedencia · 9/9');
+  console.log('PASS ficha 32 · productores y procedencia · 10/10');
 }finally{await browser?.close();await new Promise(r=>server.close(r))}

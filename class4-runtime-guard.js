@@ -552,6 +552,16 @@
   /* Public product detail is part of the visitor journey and remains early. */
   const loadProductDetail=()=>script('class21-unified-product-detail.js','productDetailRuntime');
 
+  /* FS01 · Carta comercial: SOLO con ?tienda=ensayo (demo sobre la carta del Studio; sin cobros ni pedidos).
+     Sin el parámetro no se descarga nada ni cambia la portada. */
+  let storefrontPromise=null;
+  const loadStorefront=()=>storefrontPromise??=(async()=>{
+    await loadOrder();
+    style('commerce/styles-commerce.css','commerce-styles');
+    await import('./commerce/storefront.mjs');
+  })().catch(e=>{storefrontPromise=null;root.dataset.storefront='error';console.error('[progressive] storefront',e)});
+  if(new URLSearchParams(location.search).get('tienda')==='ensayo'&&window.top===window)loadStorefront();
+
   window.RestaurantProgressiveRuntime=Object.freeze({
     script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadXray,loadXrayStudio,loadTurntable,loadTurntableStudio,loadComposer,loadComposerStudio,loadCellar,loadCellarStudio,loadLoupe,loadLoupeStudio,loadOrder,loadOrderStudio,loadOvenToBox,loadOvenToBoxStudio,loadOvenJourney,loadOvenJourneyStudio,loadDoner,loadDonerStudio,loadUncover,loadUncoverStudio,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadMenuWall,loadMenuWallStudio,loadMeter,loadMeterStudio,loadRelight,loadRelightStudio,loadReservations,loadReservationsStudio,loadImmersiveVisit,loadImmersiveVisitStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
