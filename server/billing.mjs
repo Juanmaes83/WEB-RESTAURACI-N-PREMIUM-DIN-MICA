@@ -28,10 +28,12 @@ export function billingService({stripe,store,baseUrl,trialDays=14}){
   async function applySubscription(restaurantId,subId){
     const sub=await stripe.subscriptions.retrieve(subId);              /* estado fresco, no el del evento */
     if(text(sub.metadata?.restaurant_id)!==restaurantId)return {ok:false,reason:'mismatch'};
-    const plan=text(sub.metadata?.plan);
+    /* el plan sale del producto que Stripe tiene ahora (el cliente puede cambiarlo en el portal);
+       los metadatos solo sirven si Stripe no devuelve el producto */
     const price=sub.items?.data?.[0]?.price;
-    const expected=PLANS[plan];
-    if(!expected||(price?.product&&price.product!==expected))return {ok:false,reason:'plan-mismatch'};
+    const product=typeof price?.product==='string'?price.product:price?.product?.id;
+    const plan=product?Object.keys(PLANS).find(k=>PLANS[k]===product):text(sub.metadata?.plan);
+    if(!PLANS[plan])return {ok:false,reason:'plan-mismatch'};      /* producto ajeno al catálogo del SaaS */
     return {ok:true,snapshot:{subscriptionId:sub.id,customerId:typeof sub.customer==='string'?sub.customer:sub.customer?.id,
       status:sub.status,access:ACCESS[sub.status]||'disabled',plan,priceId:price?.id||null,
       trialEnd:sub.trial_end||null,cancelAtPeriodEnd:!!sub.cancel_at_period_end}};

@@ -115,6 +115,15 @@ await ok('desajustes: suscripción de otro restaurante o con otro producto no se
   assert.equal((await svc.handleEvent({id:'e3',type:'charge.refunded',data:{object:{}}})).ignored,true);
 });
 
+await ok('cambio de plan en el portal: el plan sale del producto actual, no de los metadatos de alta',async()=>{
+  const {stripe,store,svc}=setup();
+  const s=SUB('sub_up','active','pro');s.items.data[0].price={id:'price_premium',product:PLANS.premium};stripe.subs.set('sub_up',s);
+  const r=await svc.handleEvent({id:'e_up',type:'customer.subscription.updated',data:{object:{id:'sub_up',metadata:{restaurant_id:'lumina'}}}});
+  assert.equal(r.status,200);
+  const b=(await store.getRestaurant('lumina')).billing;
+  assert.equal(b.plan,'premium');assert.equal(b.priceId,'price_premium');assert.equal(b.access,'enabled');
+});
+
 await ok('ya suscrito: no se abre otro Checkout; el portal exige cliente y redirige',async()=>{
   const {stripe,svc}=setup();
   assert.equal((await svc.openPortal({restaurantId:'lumina'})).status,409);
