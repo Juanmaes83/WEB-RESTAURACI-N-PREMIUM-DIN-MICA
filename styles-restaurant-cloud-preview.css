@@ -149,3 +149,9 @@
 #studio .rs-summary__table caption{text-align:left;font-size:.85rem;opacity:.8;padding-bottom:.3rem}
 #studio .rs-summary__table th,#studio .rs-summary__table td{padding:.35rem .2rem;border-bottom:1px solid rgba(127,127,127,.25);text-align:left}
 #studio .rs-summary__table td{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Conseguir más reseñas (studio-reviews.mjs) */
+#studio .rs-reviews__results{list-style:none;padding:0;margin:.3rem 0;display:grid;gap:.4rem}
+#studio .rs-reviews__qr{display:grid;justify-items:start;gap:.5rem;margin:.6rem 0}
+#studio .rs-reviews__qr canvas{width:180px;height:180px;image-rendering:pixelated;border-radius:8px;background:#fff}
+#studio .rs-reviews input{min-height:40px;width:100%}

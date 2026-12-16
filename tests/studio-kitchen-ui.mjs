@@ -39,7 +39,7 @@ async function open(role){
       }
     }
     const f=u.pathname==='/'?'<!doctype html><meta charset=utf-8><div id=studio><div id=p></div></div>':await readFile(new URL('..'+u.pathname,import.meta.url),'utf8');
-    return r.fulfill({status:200,contentType:u.pathname.endsWith('.mjs')?'text/javascript':'text/html',body:f});
+    return r.fulfill({status:200,contentType:/\.m?js$/.test(u.pathname)?'text/javascript':'text/html',body:f});
   });
   page.on('dialog',d=>d.accept());
   await page.goto('http://t/');
@@ -102,7 +102,7 @@ await ok('TPV (dueño): enlaza, muestra el secreto una vez y concilia con difere
       if(b.action==='connect'){st.connected=true;st.source=b.source;return j({source:b.source,secret:'pos_ficticio'})}
       return j({match:false,totals:{sales:6500,refunds:0,tickets:2},differences:[{kind:'importe',field:'sales',tpv:9000,libro:6500,diff:2500}]});}
     const f=u.pathname==='/'?'<!doctype html><meta charset=utf-8><div id=studio><div id=p></div></div>':await readFile(new URL('..'+u.pathname,import.meta.url),'utf8');
-    return r.fulfill({status:200,contentType:u.pathname.endsWith('.mjs')?'text/javascript':'text/html',body:f});
+    return r.fulfill({status:200,contentType:/\.m?js$/.test(u.pathname)?'text/javascript':'text/html',body:f});
   });
   await page.goto('http://t/');
   await page.evaluate(()=>import('/studio-pos.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1',origin:'https://demo.invalid'})));
@@ -126,7 +126,7 @@ async function stage(routes,script){
     const u=new URL(r.request().url());
     if(routes[u.pathname])return routes[u.pathname](r,JSON.parse(r.request().postData()||'{}'));
     const f=u.pathname==='/'?'<!doctype html><meta charset=utf-8><div id=studio><div id=p></div></div><div id=fs-tienda><div class=fs-head></div></div>':await readFile(new URL('..'+u.pathname,import.meta.url),'utf8');
-    return r.fulfill({status:200,contentType:u.pathname.endsWith('.mjs')?'text/javascript':'text/html',body:f});
+    return r.fulfill({status:200,contentType:/\.m?js$/.test(u.pathname)?'text/javascript':'text/html',body:f});
   });
   await page.goto('http://t/');await page.evaluate(script);return page;
 }
@@ -176,6 +176,37 @@ await ok('resumen del día: tabla accesible y «sin datos» sin 0 €',async()=>
   assert.ok(await page.getByText('Fuentes: Pedidos online, TPV demo').isVisible());
   empty=true;await page.locator('[data-summary] input[type=date]').fill('2026-12-01');await page.getByText('Sin ventas registradas').waitFor();
   assert.equal(await page.getByText('0,00').count(),0);
+  await page.close();
+});
+
+await ok('reseñas: QR que abre opinion.html con el restaurante y la ficha de Google; búsqueda enlaza la ficha',async()=>{
+  const page=await stage({'/api/kitchen':(r,b)=>J(r,{ok:true,results:[{placeId:'ChIJ_ficticio_123',name:'Lúmina',address:'Alicante'}]})},
+    ()=>{const st={'brand.name':'Lúmina'};window.RestaurantStudioConfig={get:k=>st[k],set:(k,v)=>{st[k]=v}};
+      return import('/studio-reviews.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'11111111-2222-4333-8444-555555555555',origin:'https://demo.invalid'}))});
+  await page.locator('[data-reviews-qr-canvas]').waitFor();
+  await page.getByRole('button',{name:'Buscar en Google'}).click();
+  await page.locator('[data-reviews-pick]').click();
+  await page.getByText('Google enlazado').waitFor();
+  const href=await page.locator('[data-reviews-link]').getAttribute('href');
+  const u=new URL(href);assert.equal(u.pathname,'/opinion.html');assert.equal(u.searchParams.get('g'),'ChIJ_ficticio_123');assert.equal(u.searchParams.get('n'),'Lúmina');
+  assert.match(await page.locator('[data-reviews-download]').getAttribute('href'),/^data:image\/png/);
+  await page.close();
+});
+
+await ok('opinion.html: mismo trato para todos (Google y privado), el privado llega al buzón',async()=>{
+  let last;
+  const page=await stage({'/api/contact':(r,b)=>{last=b;return J(r,{ok:true,id:'x'},201)}},()=>0);
+  await page.goto('http://t/opinion.html?r=11111111-2222-4333-8444-555555555555&n=L%C3%BAmina&g=ChIJ_ficticio_123');
+  await page.getByText('¿Qué tal en Lúmina?').waitFor();
+  assert.equal(await page.locator('a[href*="writereview?placeid=ChIJ_ficticio_123"]').count(),1);
+  await page.getByRole('button',{name:'Escribir al restaurante en privado'}).click();
+  await page.locator('#op-msg').fill('La comida muy bien pero tardaron en traer la cuenta.');
+  await page.getByRole('button',{name:'Enviar al restaurante'}).click();
+  await page.getByText('Marca la casilla').waitFor();
+  await page.locator('#op-consent').check();await page.getByRole('button',{name:'Enviar al restaurante'}).click();
+  await page.getByText('ha llegado al restaurante').waitFor();
+  assert.equal(last.subject,'otro');assert.match(last.message,/^\[Opinión tras la visita\]/);assert.equal(last.consent,true);
+  assert.equal(await page.getByText(/descuento|premio/).count(),1);   /* solo el aviso de que NO hay premios */
   await page.close();
 });
 
