@@ -24,7 +24,7 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | FS09 · Franjas reales | ocupación desde `quote_slot_bookings` para el localizador (sin código postal) | **PR en curso** | 5/5 Postgres · e2e 14/14 |
 | FS14–FS16 · Perfil, recompensas, resumen del dueño | — | Pendiente | — |
 | Ficha 56 · TPV | avisos firmados (`pos_events`), enlace por restaurante (`pos_connections`), conciliación del cierre Z | **En `main` (#226) y aplicada en el sandbox** (16/12); TPV real pendiente de proveedor | 9/9 Postgres · Chrome |
-| FS17 · Formulario de contacto | envío | Pendiente | — |
+| FS17 · Formulario de contacto | buzón del restaurante (`contact_messages`), límite por remitente, «Mensajes» en Studio | **PR en curso (#228, junto a FS09)** | 5/5 modelo · 6/6 Postgres · Chrome |
 
 ## Rutas HTTP (apagadas por defecto)
 
@@ -33,6 +33,7 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 - Variables (solo Preview): `COMMERCE_ENABLED=1`; para cobros, además, `STRIPE_SECRET_KEY` (de prueba), `PUBLIC_BASE_URL` y `STRIPE_CONNECT_WEBHOOK_SECRET`. En Production exigen `COMMERCE_ALLOW_PRODUCTION=1`.
 - `POST /api/kitchen` — personal con sesión de Supabase: `{restaurantId, action:'list', locationId, q?, status?, mode?, date?}`, `{action:'transition', orderId, expectedVersion, to}` o `{action:'since', locationId, lastSeq}`; `{action:'locations'}` (sedes visibles) y `{action:'team', op:'list'|'add'|'remove', email?, locationId?, role?, userId?}` (solo el dueño). Permisos con `commerce/access.mjs`; cocina no ve contacto ni importe y no cancela; dos cambios a la vez → 409.
 - `POST /api/orders` con `action:'track'`: seguimiento del cliente (FS13, `docs/FS13-SEGUIMIENTO-CLIENTE.md`).
+- `POST /api/contact` — formulario de contacto y buzón del restaurante (FS17).
 - `POST /api/pos` — avisos firmados del TPV y panel del dueño: ver `docs/INTERFAZ-TPV-56.md`.
 - `POST /api/connect` (alta y estado, solo el dueño) y `POST /api/payments/events` (avisos de cuentas conectadas): ver `docs/CONNECT-COBROS.md`. `/api/orders` abre el pago en la cuenta del restaurante.
 
@@ -47,7 +48,7 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 
 1. Connect: prueba real del propietario (pasos en `docs/CONNECT-COBROS.md`).
 2. Propietario: añadir `TRACKING_SECRET` en Preview (seguimiento).
-3. FS17, FS16, FS14–FS15. TPV real: cuando se elija el proveedor.
+3. FS16, FS14–FS15 (sin funciones nuevas: el proyecto ya tiene 12, el máximo de Hobby). TPV real: cuando se elija el proveedor.
 
 ## Decisiones del propietario pendientes (al final del día)
 
