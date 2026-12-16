@@ -236,3 +236,33 @@ html[data-fs-keyboard="open"] .mobile-actions,html.fs-combo-open .mobile-actions
 .fs-bag-sug ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .fs-bag-sug li{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
 .fs-bag-sug-price{font-variant-numeric:tabular-nums}
+
+/* FS09 · Localizador y capacidad (ensayo) */
+.fs-loc{max-width:1240px;margin:0 auto 26px;padding:20px;border:1px solid var(--fs-line);border-radius:20px;background:var(--fs-cream);display:grid;gap:12px}
+.fs-loc-title{margin:0;font-size:20px}
+.fs-loc-current{margin:0;font-weight:600}
+.fs-loc-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.fs-loc-field{display:grid;gap:4px}
+.fs-loc-label{font-size:14px}
+.fs-loc-cp{font-size:16px;min-height:44px;width:8.5em;padding:8px 12px;border:1px solid var(--fs-ink);border-radius:12px;background:var(--fs-paper);color:var(--fs-ink)}
+.fs-loc-cp[aria-invalid="true"]{border-width:2px;border-color:#a3261c}
+.fs-loc-modes{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.fs-loc-legend{font-size:14px;padding:0;margin-bottom:4px}
+.fs-loc-mode{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.fs-loc-go,.fs-loc-geo,.fs-loc-pick,.fs-loc-yes,.fs-loc-no{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--fs-ink);background:var(--fs-paper);color:var(--fs-ink);font:inherit;cursor:pointer}
+.fs-loc-go,.fs-loc-yes{background:var(--fs-ink);color:var(--fs-paper)}
+.fs-loc-pick[disabled]{opacity:.55;cursor:not-allowed}
+.fs-loc-pick[aria-pressed="true"]{background:var(--fs-accent);color:var(--fs-ink)}
+:is(.fs-loc-go,.fs-loc-geo,.fs-loc-pick,.fs-loc-yes,.fs-loc-no,.fs-loc-cp):focus-visible{outline:3px solid var(--fs-ink);outline-offset:2px}
+.fs-loc-msg{margin:0;min-height:1.4em}
+.fs-loc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.fs-loc-item{display:grid;gap:4px;padding:14px;border-radius:16px;background:var(--fs-paper);border:1px solid var(--fs-line)}
+.fs-loc-item[data-available="false"]{opacity:.85}
+.fs-loc-name{margin:0;font-size:17px}
+.fs-loc-state,.fs-loc-next,.fs-loc-km{margin:0;font-size:14px}
+.fs-loc-state[data-open="true"]::before{content:"● ";color:#1d6b35}
+.fs-loc-state[data-open="false"]::before{content:"○ "}
+.fs-loc-dialog{border:2px solid var(--fs-ink);border-radius:16px;padding:16px;background:var(--fs-paper);display:grid;gap:8px}
+.fs-loc-dialog[hidden]{display:none}
+.fs-loc-dialog ul{margin:0;padding-left:1.2em}
+@media (max-width:520px){.fs-loc{padding:14px}.fs-loc-form{display:grid}.fs-loc-cp{width:100%}}
