@@ -96,16 +96,22 @@
         if(d.id===plan?.id)summary.firstElementChild.dataset.specialLabel=item.name;
         if(!item.orderable||status!=='Disponible')summary.className='limited';
         const translation=en?.approved(d.id);
+        const changed=en?.recipeChanged(d.id);
         const back=make('button','Volver a '+name);
         back.onclick=()=>{details.open=false;heading.focus()};
-        details.append(summary,make('p',d.short||d.description||d.meta||'Consulta los detalles en sala.'));
-        const ingredients=make('p',d.ingredients||'Sin información. Pregunta en sala.');
-        ingredients.prepend(make('b','Ingredientes · '));
-        details.append(ingredients);
+        details.append(summary);
+        if(changed){
+          details.append(make('p','Receta modificada. Consulta los ingredientes en sala.'));
+        }else{
+          details.append(make('p',d.short||d.description||d.meta||'Consulta los detalles en sala.'));
+          const ingredients=make('p',d.ingredients||'Sin información. Pregunta en sala.');
+          ingredients.prepend(make('b','Ingredientes · '));
+          details.append(ingredients);
+        }
         if(en){
           const english=make('p',translation?
             [translation.name,translation.short,translation.ingredients,translation.technique,translation.pairing].filter(Boolean).join(' · '):
-            'English pending review. Original text shown.');
+            changed?'English pending review. Recipe changed. Ask staff about ingredients.':'English pending review. Original text shown.');
           english.lang='en';
           if(translation){
             const state={'Agotado':'Sold out','Hornada agotada':'Batch sold out','Disponible':'Available','Consultar en sala':'Ask staff'}[status];
@@ -114,7 +120,7 @@
           }
           details.insertBefore(english,summary.nextSibling);
         }
-        if(d.allergens)details.append(make('p','Texto original · '+d.allergens));
+        if(!changed&&d.allergens)details.append(make('p','Texto original · '+d.allergens));
         const source=get('dishes').find(row=>row?.id===d.id);
         for(const line of kitchen.summary(source,source?kitchen.read(source):null))details.append(make('p',line));
         details.append(back);
