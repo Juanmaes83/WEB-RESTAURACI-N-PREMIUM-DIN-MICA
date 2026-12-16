@@ -21,10 +21,10 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 | Connect · Cobro de pedidos | cuenta conectada por restaurante, pago en su cuenta, avisos → FS11 | **En `main` (#223) y aplicada en el sandbox** (16/12) | 9/9 Stripe simulado + Postgres |
 | FS08 + FS12 · Equipo y cocina | roles por sede (`staff_roles`), bandeja (`kitchen_orders`) desde `order_outbox`, eventos numerados (`kitchen_events`) | **En `main` (#224) y aplicada en el sandbox** (16/12). Pantallas de Bandeja y Equipo en Studio: en `main` (#225) | 11/11 + 9/9 memoria · 12/12 Postgres · 5/5 Chrome |
 | FS13 · Seguimiento | enlace de invitado firmado, vista sin datos personales, `seguimiento.html` | **En `main` (#227) y aplicada en el sandbox** (16/12) | 7/7 memoria · 6/6 Postgres · 4/4 Chrome |
-| FS09 · Franjas reales | ocupación desde `quote_slot_bookings` para el localizador (sin código postal) | **PR en curso** | 5/5 Postgres · e2e 14/14 |
+| FS09 · Franjas reales | ocupación desde `quote_slot_bookings` para el localizador (sin código postal) | **En `main` (#228)** (sin migración nueva) | 5/5 Postgres · e2e 14/14 |
 | FS14–FS16 · Perfil, recompensas, resumen del dueño | — | Pendiente | — |
 | Ficha 56 · TPV | avisos firmados (`pos_events`), enlace por restaurante (`pos_connections`), conciliación del cierre Z | **En `main` (#226) y aplicada en el sandbox** (16/12); TPV real pendiente de proveedor | 9/9 Postgres · Chrome |
-| FS17 · Formulario de contacto | buzón del restaurante (`contact_messages`), límite por remitente, «Mensajes» en Studio | **PR en curso (#228, junto a FS09)** | 5/5 modelo · 6/6 Postgres · Chrome |
+| FS17 · Formulario de contacto | buzón del restaurante (`contact_messages`), límite por remitente, «Mensajes» en Studio | **En `main` (#228) y aplicada en el sandbox** (16/12) | 5/5 modelo · 6/6 Postgres · Chrome |
 
 ## Rutas HTTP (apagadas por defecto)
 
@@ -58,3 +58,11 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 - Volver a poner el repositorio en privado.
 
 Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
+
+## Estado al cierre del 16/12 (para retomar)
+
+- En `main` y aplicado en el sandbox: FS08+FS12 (#224), Studio Bandeja y Equipo (#225), TPV 56 (#226), FS13 (#227), FS09+FS17 (#228).
+- **Funciones de Vercel: 12 de 12** (máximo de Hobby). FS16 irá como `action:'summary'` en `/api/pos`; FS14–FS15 deben reutilizar rutas.
+- **Siguiente:** FS16 resumen del dueño (libro del TPV + pedidos online cobrados de `orders` con `orderRef`, en preparación desde `kitchen_orders`, presupuestos como interacciones; `commerce/owner-summary.mjs`). Luego FS14 perfil y FS15 recompensas.
+- **Pendiente del propietario:** `TRACKING_SECRET` y `COMMERCE_ENABLED=1` en Preview; pasos reales de Connect (`docs/CONNECT-COBROS.md`); elegir proveedor de TPV; decidir proveedor de correo para avisos (FS13/FS17); decisiones «al final del día» (Vercel Hobby o presupuesto, rotar el bypass, protección de contraseñas filtradas en Supabase, repo privado, comisión por pedido).
+- Lección: un `sed` dejó un paso de workflow con dos `run:` y el workflow no se ejecutó en #224 sin que nada fallara. Ahora se valida el YAML antes de subir.
