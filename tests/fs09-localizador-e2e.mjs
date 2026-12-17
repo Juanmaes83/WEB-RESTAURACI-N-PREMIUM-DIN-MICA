@@ -162,12 +162,19 @@ try{
     assert.equal(await p.locator('#fs-locator .fs-loc-item').count(),0,'no se pide la ubicación sin pulsar');
     await p.locator('#fs-locator .fs-loc-geo').click();
     await p.waitForFunction(()=>/cercanía/.test(document.getElementById('fs-loc-msg').textContent),null,{timeout:30000});   /* la ubicación simulada tarda más en CI */
+    // Una actualización de Studio sin cambios de sedes no debe borrar el orden por distancia.
+    await p.evaluate(()=>document.dispatchEvent(new CustomEvent('restaurant:config-applied')));
     const ids=await p.locator('#fs-locator [data-loc-id]').evaluateAll(n=>n.map(x=>x.dataset.locId));
     assert.deepEqual(ids,['puerto','centro','playa']);
     assert.equal(await p.locator('#fs-locator [data-loc-id="puerto"] .fs-loc-km').count(),1);
     assert.match(await p.locator('#fs-locator [data-loc-id="puerto"] .fs-loc-km').innerText(),/^A \d+ m$/);
     if(out)await shot(p.locator('#fs-locator'),out+'/fs09-cercania.png');
     ok('ubicación concedida: solo al pulsar, distancia en cada local y sin guardarla');
+    const moved=SITES({centroClosed:false});
+    moved[0].lat+=0.1;
+    await p.evaluate(L=>window.RestaurantStudioConfig.patch({'modules.storefront.locations':L},{immediate:true}),moved);
+    await p.getByText(/Han cambiado los locales/).waitFor({timeout:5000});
+    assert.equal(await p.locator('#fs-locator [data-loc-id]').count(),0);
     await ctx3.close();
   }
 

@@ -90,16 +90,19 @@ export function start({now=()=>Date.now(),booked=()=>new Map(),geo=()=>W.navigat
   function run(){paint(search(sites,{postcode:cp.value,mode:mode(),now:now(),booked:booked()}))}
 
   /* ---------- ubicación: solo por acción del visitante ---------- */
+  function paintNearby(order){
+    const results=order.map(({site,km})=>({...evaluate(site,{postcode:[...site.postcodes][0]||'',mode:'pickup',now:now(),booked:booked()}),km}));
+    paint({nearby:true,ok:true,reason:results.some(r=>r.available)?null:'none-available',results});
+    [...list.children].forEach((li,i)=>{const km=order[i].km;if(Number.isFinite(km)){const d=el('p','fs-loc-km',`A ${km<1?Math.round(km*1000)+' m':km.toFixed(1).replace('.',',')+' km'}`);li.querySelector('.fs-loc-state').after(d)}});
+    msg.textContent+=' Ordenados por cercanía (para recoger). Tu ubicación no se guarda.';
+  }
   function locate(){
     const g=geo();
     if(!g?.getCurrentPosition){msg.textContent='Este navegador no puede dar tu ubicación. Escribe tu código postal.';return}
     msg.textContent='Buscando los locales más cercanos…';
     g.getCurrentPosition(p=>{
       const order=byDistance(sites,{lat:p.coords.latitude,lon:p.coords.longitude});
-      const results=order.map(({site,km})=>({...evaluate(site,{postcode:[...site.postcodes][0]||'',mode:'pickup',now:now(),booked:booked()}),km}));
-      paint({ok:true,reason:results.some(r=>r.available)?null:'none-available',results});
-      [...list.children].forEach((li,i)=>{const km=order[i].km;if(Number.isFinite(km)){const d=el('p','fs-loc-km',`A ${km<1?Math.round(km*1000)+' m':km.toFixed(1).replace('.',',')+' km'}`);li.querySelector('.fs-loc-state').after(d)}});
-      msg.textContent+=' Ordenados por cercanía (para recoger). Tu ubicación no se guarda.';
+      paintNearby(order);
     },()=>{
       msg.textContent='No tenemos permiso para usar tu ubicación. Escribe tu código postal: la lista sigue disponible.';
     },{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
@@ -145,7 +148,29 @@ export function start({now=()=>Date.now(),booked=()=>new Map(),geo=()=>W.navigat
   const onSubmit=e=>{e.preventDefault();run()};
   const onClick=e=>{const b=e.target.closest('[data-loc-pick]');if(b&&!b.disabled)choose(b.dataset.locPick,b)};
   const onMode=e=>{if(e.target.name==='fs-loc-mode'&&cp.value)run()};
-  const onConfig=()=>{const r=get('modules.storefront.locations');if(Array.isArray(r)){sites=normalizeSites(r);r.forEach(x=>unavailable.set(String(x?.id||'').toLowerCase(),new Set(x?.unavailable||[])));paintCurrent();if(last)run()}};
+  const onConfig=()=>{
+    const r=get('modules.storefront.locations');
+    if(!Array.isArray(r))return;
+    const previous=sites;
+    sites=normalizeSites(r);
+    unavailable.clear();
+    r.forEach(x=>unavailable.set(String(x?.id||'').toLowerCase(),new Set(x?.unavailable||[])));
+    paintCurrent();
+    if(!last)return;
+    if(!last.nearby){run();return}
+    // Recalcular capacidad sin pedir otra vez la ubicación ni guardar coordenadas del visitante.
+    const current=new Map(sites.map(s=>[s.id,s]));
+    if(previous.length!==sites.length||previous.some(s=>{
+      const next=current.get(s.id);
+      return !next||s.lat!==next.lat||s.lon!==next.lon;
+    })){
+      last=null;
+      list.replaceChildren();
+      msg.textContent='Han cambiado los locales. Vuelve a buscar por ubicación o código postal.';
+      return;
+    }
+    paintNearby(last.results.map(({id,km})=>({site:current.get(id),km})));
+  };
   form.addEventListener('submit',onSubmit);list.addEventListener('click',onClick);modes.addEventListener('change',onMode);geoBtn.addEventListener('click',locate);
   D.addEventListener('restaurant:config-applied',onConfig);
   paintCurrent();
