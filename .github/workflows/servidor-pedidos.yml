@@ -154,4 +154,15 @@ jobs:
       - name: Atención 24/7 · botón Conectar en Studio (Chrome)
         run: |
           node tests/atencion-247-link.mjs
-          node tests/atencion-247-ui.mjs
+          mkdir -p qa-atencion
+          QA_DIR=qa-atencion node tests/atencion-247-ui.mjs
+      - name: Evidencias de Atención con datos ficticios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atencion-247
+          path: |
+            qa-atencion/*.png
+            qa-atencion/atencion.webm
+          retention-days: 7
+          if-no-files-found: warn
