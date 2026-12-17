@@ -41,3 +41,13 @@ Siguiente paso de la fase 2: preparar las pruebas de registro y conciliación co
 Ver [roadmap consolidado](ROADMAP-STUDIO.md). El nuevo ensayo persiste started antes del alta y recupera por consulta. Si la primera petición nunca salió, exige conciliación, sin reenvío automático. El proveedor por defecto devuelve datos sintéticos. No prueba la titularidad real. No aplicar sobre una base ya migrada sin versionar la nueva firma SQL. Se conserva el historial anterior como referencia.
 
 node tests/domains-recovery.mjs cubre respuesta perdida, estados pendientes, referencia ajena, finalización concurrente y permisos de publicación. Pasaron localmente también pg, model, reserve y http. Juanma debe revisar el tratamiento de una reserva sin confirmación. Próximo paso en Studio, mostrar pendiente y consultar sin repetir la compra. Sin cambios remotos en proveedores.
+
+## Panel de Studio · 17/12/2026
+
+En un entorno de ensayo con las migraciones de esta rama, sesión del propietario y las dos opciones del servidor habilitadas, añadir &dominios=1 a la URL de Studio que ya contiene cloud=1 y restaurant. No activar en producción. El módulo studio-domains.mjs se monta en restaurant-cloud-actions. Usa el token de sesión actual y /api/quotes. Si falta el titular se crea uno ficticio por proyecto. No se piden datos personales.
+
+Consultar marea.es, revisar 25 €/año, 15 €/mes y 205 € el primer año. Simular contratación y recargar antes de comprobar el estado. La operación list recupera solicitudes de ensayo del proyecto, también en otra sesión autorizada. Las reservas sin avanzar permiten continuar mientras estén vigentes. La primera alta HTTP devuelve registro pendiente. Comprobar estado consulta la operación. El proveedor de ensayo devuelve activo en la consulta. Si falta confirmación no reenviar el alta.
+
+Pasaron localmente pg, model, reserve, recovery y http. node tests/domains-studio.mjs prueba el módulo en una página aislada con el manejador HTTP real, Auth simulado y PGlite. A 390 y 1280 px se verificó un pago simulado y un solo inicio de alta tras recargar. Ocho PNG y dos vídeos revisados. No se ha aplicado SQL remoto.
+
+Juanma puede revisar precio, pendiente, recuperación y final en studio-*. Siguiente aceptación en el Studio completo con estilos, selector de restaurante y sesión de sandbox. Pendientes titular real y Stripe en pruebas. No fusionar hasta aceptación.

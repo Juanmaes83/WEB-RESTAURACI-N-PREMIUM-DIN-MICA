@@ -16,6 +16,14 @@ begin
   perform 1 from public.restaurant_projects where id=p_project and owner_id=p_user for share;
   if not found then return '{"status":403,"reason":"owner"}'; end if;
 
+  if p_action='list' then
+    return jsonb_build_object('status',200,'items',coalesce((
+      select jsonb_agg(jsonb_build_object('id',id,'host',host,'state',status) order by created_at desc)
+      from public.domains where project_id=p_project and mode='test'
+        and status not in ('expired','cancelled')
+        and (status<>'pending' or expires_at>clock_timestamp())
+    ),'[]'::jsonb));
+  end if;
   if p_action in ('quote','reserve') then
     update public.domains set status='expired'
       where mode='test' and host=p_host and status='pending'
@@ -24,6 +32,12 @@ begin
       if exists(select from public.domains where mode='test' and host=p_host and status<>'expired')
       then return '{"status":409,"reason":"taken"}'; end if;
       return '{"status":200,"state":"free"}';
+    end if;
+    if p_contact is null then
+      insert into public.domain_contacts(id,project_id,holder,email)
+        values(p_project,p_project,'Titular de ensayo','studio@example.invalid')
+        on conflict (id) do nothing;
+      p_contact:=p_project;
     end if;
     perform 1 from public.domain_contacts where id=p_contact and project_id=p_project for share;
     if not found then return '{"status":403,"reason":"contact"}'; end if;

@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'server/domains/**'
+      - 'studio-domains.mjs'
+      - 'restaurant-cloud-preview.js'
       - 'server/commerce-http.mjs'
       - 'server/billing-store-supabase.mjs'
       - 'supabase/migrations/**'
@@ -31,12 +33,14 @@ jobs:
       - run: bash tests/domains-race.sh
       - run: npx playwright install --with-deps chromium
       - run: node tests/domains-ui.mjs
+      - run: node tests/domains-studio.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dominios-ensayo
           path: |
             qa-domains/*.png
+            qa-domains/studio-*.webm
             qa-domains/390.webm
             qa-domains/1280.webm
           retention-days: 7

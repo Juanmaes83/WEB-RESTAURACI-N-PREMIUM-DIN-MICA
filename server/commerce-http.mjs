@@ -49,7 +49,8 @@ export async function quotes(req,res){
       if(env('ENABLE_DOMAIN_PROVISIONING')!=='1'||env('VERCEL_ENV')==='production')
         return send(res,{status:503,ok:false,reason:'disabled'});
       const {domainDemo}=await import('./domains/persistent.mjs');
-      return send(res,await domainDemo({rpc:p.rpc,userResolver},req.headers.authorization,p.body));
+      return send(res,await domainDemo({rpc:p.rpc,userResolver,
+        registrar:async r=>({...r,domainID:r.operation,status:r.state==='create'?'register-pending':'active'})},req.headers.authorization,p.body));
     }
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());

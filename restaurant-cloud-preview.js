@@ -330,6 +330,9 @@
       onAll: async () => { if (!mediaWrites && await window.RestaurantStudioConfig.flush()) location.assign(nav()); }
     })).catch(() => { /* sin selector, «Mis restaurantes» sigue en Proyecto */ });
     /* Plan del restaurante (Stripe, modo de prueba): módulo aparte, solo en esta vista con sesión */
+    if(params.get('dominios')==='1') import('./studio-domains.mjs')
+      .then(m=>m.mount(panel,{token,projectId:draft.id}))
+      .catch(()=>{ /* El resto de Studio sigue disponible */ });
     import('./studio-connect.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin cobros, el Studio funciona igual */ });
     import('./studio-kitchen.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))

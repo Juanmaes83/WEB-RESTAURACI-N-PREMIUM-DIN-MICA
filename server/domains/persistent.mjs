@@ -15,6 +15,7 @@ export async function domainDemo({rpc,userResolver,failOnceAt,attachment=simulat
   const {restaurantId,operation,contactId,requestId,id,host}=body;
   if(!uuid(restaurantId))return invalid;
   const args={p_project:restaurantId,p_user:user.id,p_action:operation};
+  if(operation==='list')return rpc('domain_demo',args);
   if(operation==='advance'){
     if(!uuid(id))return invalid;
     for(let i=0;i<7;i++){
@@ -42,8 +43,8 @@ export async function domainDemo({rpc,userResolver,failOnceAt,attachment=simulat
   if(offer.status!=='free')return {status:422,reason:offer.status};
   args.p_host=offer.host;
   if(operation==='reserve'){
-    if(!uuid(contactId)||!uuid(requestId))return invalid;
-    args.p_contact=contactId;
+    if((contactId!==undefined&&!uuid(contactId))||!uuid(requestId))return invalid;
+    if(contactId)args.p_contact=contactId;
     args.p_request=requestId;
   }
   const result=await rpc('domain_demo',args);
