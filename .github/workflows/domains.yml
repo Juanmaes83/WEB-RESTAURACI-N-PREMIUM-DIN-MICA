@@ -31,6 +31,7 @@ jobs:
       - run: node tests/domains-model.mjs
       - run: node tests/domains-reserve.mjs
       - run: node tests/domains-infra.mjs
+      - run: node tests/domains-cycles.mjs
       - run: node tests/domains-recovery.mjs
       - run: node tests/domains-http.mjs
       - run: node tests/domains-stripe.mjs
@@ -39,6 +40,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/domains-ui.mjs
       - run: node tests/domains-studio.mjs
+      - run: node tests/domains-margin.mjs
       - run: node tests/domains-full.mjs
       - uses: actions/upload-artifact@v4
         if: always()

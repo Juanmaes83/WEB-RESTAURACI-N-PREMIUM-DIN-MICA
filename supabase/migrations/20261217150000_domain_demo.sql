@@ -7,6 +7,8 @@ alter table public.domain_contacts add column demo_profile text check (demo_prof
 
 alter table public.domains add column stripe_test boolean not null default false,
   add column checkout_ref text unique;
+alter table public.domains add column demo_renew boolean not null default false,
+  add column demo_tls_until timestamptz;
 -- El servidor obtiene p_user de Auth en cada petición. Solo simulación.
 create function public.domain_demo(p_project uuid,p_user uuid,p_action text,
   p_host text default null,p_contact uuid default null,p_request uuid default null,
@@ -25,9 +27,10 @@ begin
     return jsonb_build_object('status',200,'items',coalesce((
       select jsonb_agg(jsonb_build_object('id',id,'host',host,'state',case when status='configured' and exists(
         select from public.provisioning_logs l where l.domain_id=domains.id and l.step='attach' and l.outcome='succeeded'
-      ) then 'certificate' else status end,'stripe',stripe_test) order by created_at desc)
+      ) then 'certificate' else status end,'stripe',stripe_test,
+        'renew',demo_renew,'until',expires_at,'sslUntil',demo_tls_until) order by created_at desc)
       from public.domains where project_id=p_project and mode='test'
-        and status not in ('expired','cancelled')
+        and status<>'expired'
         and (status<>'pending' or expires_at is null or expires_at>clock_timestamp())
     ),'[]'::jsonb));
   end if;
@@ -126,7 +129,8 @@ begin
   insert into public.provisioning_logs(domain_id,step,operation_id,attempt,outcome)
     values(d.id,step_name,d.request_id,attempt_no,case when failed then 'failed' else 'succeeded' end);
   if failed then return jsonb_build_object('status',200,'state','retry','failed',step_name); end if;
-  update public.domains set expires_at=null,status=case step_name
+  update public.domains set expires_at=case when step_name='ssl' then now()+interval '1 year' end,
+    demo_tls_until=case when step_name='ssl' then now()+interval '90 days' end,status=case step_name
     when 'payment' then 'paid' when 'register' then 'registered' when 'ssl' then 'active'
     else 'configured' end where id=d.id;
   return jsonb_build_object('status',200,'completed',step_name,'state',case when step_name='ssl' then 'simulated' else 'next' end);

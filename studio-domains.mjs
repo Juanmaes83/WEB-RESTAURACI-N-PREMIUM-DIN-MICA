@@ -68,7 +68,24 @@ export function mount(panel,{token,projectId}){
      title.textContent=item.host;
      state.textContent=({active:'Simulación completada. Sin publicación real.',pending:'Reserva temporal sin completar.',paid:'Registro pendiente de confirmación.',registered:'DNS pendiente de propagación.',configured:'Alojamiento pendiente de verificación.',certificate:'Certificado SSL pendiente de validación.'})[item.state]||'Configuración pendiente.';
      card.append(title,state);
-     if(item.state!=='active'){
+     if(item.state==='cancelled'){
+       state.textContent='Servicio de prueba vencido. El nombre sigue reservado.';
+     }else if(item.state==='active'){
+       const date=value=>new Date(value).toLocaleDateString('es-ES',{timeZone:'UTC'});
+       const note=document.createElement('p'),control=document.createElement('button');
+       const due=Date.parse(item.until),ssl=Date.parse(item.sslUntil),now=Date.now();
+       note.textContent=(item.renew?'Renovación anual simulada · 25 € el ':'Fin del servicio de prueba · ')+date(item.until);
+       if(due-now<=30*86400000)note.textContent+=due<=now?' · Vencido':' · Vence pronto';
+       if(ssl-now<=14*86400000)note.textContent+=ssl<=now?' · SSL caducado':' · SSL próximo a caducar';
+       control.textContent=item.renew?'Desactivar renovación':'Activar renovación de prueba';
+       control.onclick=()=>run(async()=>{
+         await call('renewal',{id:item.id,enable:!item.renew});
+         await refresh();
+         live.textContent=item.renew?'Baja al vencimiento. Conservas el servicio hasta esa fecha.':'Renovación de prueba activada. Sin cargo real.';
+       });
+       card.append(note);
+       if(due>now)card.append(control);
+     }else{
        const resume=document.createElement('button');
        resume.textContent=item.state==='pending'?(item.stripe?'Consultar pago de prueba':'Continuar simulación'):'Comprobar estado';
        resume.onclick=()=>run(()=>advance(item.id));

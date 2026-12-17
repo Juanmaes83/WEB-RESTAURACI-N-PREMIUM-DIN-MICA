@@ -18,6 +18,10 @@ export async function domainDemo({rpc,userResolver,failOnceAt,stripe,interactive
   if(!uuid(restaurantId))return invalid;
   const args={p_project:restaurantId,p_user:user.id,p_action:operation};
   if(operation==='list')return {...await rpc('domain_demo',args),stripeEnabled:!!stripe};
+  if(operation==='renewal'){
+    if(!uuid(id)||typeof body.enable!=='boolean')return invalid;
+    return rpc('domain_cycle',{p_project:restaurantId,p_user:user.id,p_id:id,p_enable:body.enable});
+  }
   if(operation==='advance'){
     if(!uuid(id))return invalid;
     for(let i=0;i<14;i++){

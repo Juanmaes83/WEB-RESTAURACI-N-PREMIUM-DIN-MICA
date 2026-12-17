@@ -113,6 +113,13 @@ try{
    await page.locator('[data-domains]').getByText(/Simulación completada/).waitFor();await shot('final');
    assert.equal((await q("select * from public.provisioning_logs where step='register' and outcome='started'")).rows.length,1);
    assert.equal((await q("select * from public.provisioning_logs where step='payment' and outcome='succeeded'")).rows.length,1);
+   const card=page.locator('[data-domains] article');
+   await card.getByText('Activar renovación de prueba').click();
+   await card.getByText(/Renovación anual simulada/).waitFor();
+   await shot('renovacion');
+   await card.getByText('Desactivar renovación').click();
+   await page.getByText(/Baja al vencimiento/).waitFor();
+   await shot('baja');
    assert.deepEqual(errors,[]);
    const video=page.video();await page.close();await video.saveAs(out+'/full-'+width+'.webm');
    console.log('PASS Studio',width,'pendiente, recarga y recuperación sin duplicados');

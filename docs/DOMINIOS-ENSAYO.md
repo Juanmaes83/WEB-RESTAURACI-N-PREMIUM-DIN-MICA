@@ -90,3 +90,15 @@ El ensayo interactivo avanza con Comprobar estado. DNS debe coincidir con el nom
 Probar node tests/domains-infra.mjs y revisar en Actions full-390 y full-1280 con sufijos dns, hosting y ssl. Verificar que se puede continuar sin repetir el pago ni el alta. Un reinicio del entorno interrumpió la primera grabación y se repitió la prueba. Siguiente paso independiente: simular vencimiento, renovación y alertas.
 
 Bloqueos confirmados. Supabase sigue denegando acceso. Verificar la organización y volver a autorizar solo el sandbox. Vercel sirve 934c5d4e en el destino de prueba. Tras rotar la protección y autorizar una vista previa con domainWebhook, actualizar el destino conservando eventos y añadir checkout.session.async_payment_succeeded. Stripe Tax tiene cero registros en pruebas. Configurar España solo en sandbox y validar cuota y domicilio antes de activar la integración. No modificar producción.
+
+## Ciclo anual y margen · 17/12/2026
+
+Fase 4 en modo de prueba. En Proyecto, al terminar el ensayo, el titular puede activar la renovación anual o dar de baja al vencimiento. Por defecto no se renueva. Se conserva el nombre tras una baja. El contrato de prueba dura un año y el SSL ficticio 90 días. Avisos a 30 y 14 días respectivamente. Criterios de simulación, no condiciones comerciales.
+
+La RPC interna domain_tick recibe un instante de prueba. Procesa solo filas test bajo bloqueo, avanza un año si hay saldo y renovación habilitada, y devuelve avisos de vencimiento, saldo inferior a dos renovaciones y certificados. Si el período ha vencido con saldo insuficiente, marca baja y avisa para revisión. No recupera varios años atrasados. Los avisos se calculan al consultar. No envía mensajes, programa tareas, inicia cobros ni cancela suscripciones de Stripe. No ejecutar con fechas simuladas fuera de una base desechable.
+
+node tests/domains-cycles.mjs verifica dos ejecuciones, un descuento, permisos, baja, saldo insuficiente y avisos. Prueba completa en tests/domains-full.mjs. Revisar full-390-renovacion y full-1280-baja. Las columnas de ensayo se añaden en 150000, la función interna en 170000. Aplicar siempre el conjunto en orden sobre base desechable.
+
+Para el informe interno ejecutar node server/domains/margin.mjs > margen.html fuera de la carpeta publicada y abrir localmente. Con 10 € anuales de dominio, 4 € mensuales de alojamiento y 6 € anuales de comisiones ficticias, margen de 105,46 € antes de gastos generales. IVA redondeado por factura. No se lee información de clientes. Los costes son editables y no se guardan. tests/domains-margin.mjs cubre beneficio, pérdida y entradas inválidas.
+
+Revisión de Juanma: probar que desactivar conserva acceso hasta vencimiento y revisar hipótesis del coste. Siguiente tarea independiente: modelar impagos y recuperación de la mensualidad con eventos ficticios, sin confundir alojamiento mensual con renovación anual.

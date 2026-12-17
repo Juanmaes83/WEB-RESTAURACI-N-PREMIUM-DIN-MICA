@@ -16,8 +16,9 @@ Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación,
 - [ ] Fase 1 en #255. Tablas, RLS y reserva exclusiva probadas en PostgreSQL desechable. Falta validación en sandbox remoto.
 - [ ] Fase 2 en #255. Alta simulada con intento persistido antes de enviar. Tras perder respuesta solo consultar. Contrastar titular, dominio, operación y referencia. No pasar a DNS hasta active. DNS, asociación y vigencia SSL comprobados por separado en simulación. Faltan transportes externos.
 - [ ] Fase 3. Panel de ensayo en #255 con selección y confirmación de titular ficticio (sociedad o autónomo), buscador, contratación simulada y recuperación. Recorrido local de Studio completo probado. Checkout de prueba integrado en /api/quotes. Webhook firmado sin retorno probado con Stripe simulado. Falta prueba conectada, titular real y conciliación de sesiones caducadas.
-- [ ] Fase 4. Renovación, baja, impago y alertas de saldo y certificado.
-- [ ] Fase 5. Recorrido completo, apagado y validación visual. Panel profesional y panel interno de margen con costes verificados.
+- [x] Fase 4 en simulación. Renovación anual opcional, baja al vencimiento y alertas internas de saldo y SSL.
+- [ ] Programación periódica, notificaciones e impagos mensuales.
+- [ ] Fase 5. Recorrido completo, apagado y validación visual. Panel profesional probado con datos ficticios. Calculadora interna local. Pendiente rentabilidad con costes verificados.
 
 ## P2 · Facturación
 - [x] Precio provisional de .es y .com aprobado. 25 €/año y alojamiento 15 €/mes. Total 205 € el primer año.
