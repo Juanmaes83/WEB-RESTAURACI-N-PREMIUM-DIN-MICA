@@ -13,9 +13,11 @@ export function attachVoice(dialog,content){
     const update=()=>{
       if(!dialog.open)return;
       const lang=language==='en'?'inglés':'español';
-      message.textContent=localVoice(language)
+      const notice=localVoice(language)
         ? 'Voz local disponible en '+lang+'. Pulsa «Leer carta» para empezar.'
         : 'No hay voz local en '+lang+'. La carta sigue disponible en texto.';
+      // Cada escritura en output puede activar un anuncio del lector de pantalla.
+      if(message.textContent!==notice)message.textContent=notice;
     };
     update();
     // Una voz puede aparecer después de abrir la carta. Nunca iniciar el audio por ese evento.

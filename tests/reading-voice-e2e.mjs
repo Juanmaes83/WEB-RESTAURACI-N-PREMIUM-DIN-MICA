@@ -22,6 +22,9 @@ try{
  await page.getByText('No hay voz local',{exact:false}).waitFor();
  assert.deepEqual(await page.evaluate(()=>events),[]);
  await page.evaluate(()=>{
+   window.announcements=[];
+   const output=document.querySelector('.reading-voice output');
+   new MutationObserver(records=>records.forEach(()=>announcements.push(output.textContent))).observe(output,{childList:true});
    voices.push({localService:true,lang:'en-US'});
    speechSynthesis.dispatchEvent(new Event('voiceschanged'));
  });
@@ -30,7 +33,12 @@ try{
    voices.push({localService:true,lang:'es-ES'});
    speechSynthesis.dispatchEvent(new Event('voiceschanged'));
  });
- assert.match(await page.locator('.reading-voice output').innerText(),/Voz local disponible/);
+ await page.evaluate(()=>{
+   for(let i=0;i<3;i++)speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+ });
+ const available=await page.locator('.reading-voice output').innerText();
+ assert.match(available,/Voz local disponible en español/);
+ assert.deepEqual(await page.evaluate(()=>announcements),[available]);
  assert.deepEqual(await page.evaluate(()=>events),[]);
  assert.ok(await page.getByRole('button',{name:'Leer carta',exact:true}).evaluate(n=>n===document.activeElement));
  if(out)await page.screenshot({path:out+'/16-voz-disponible.png'});
