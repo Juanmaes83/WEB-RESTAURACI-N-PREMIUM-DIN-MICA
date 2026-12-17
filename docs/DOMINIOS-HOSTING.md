@@ -1,6 +1,6 @@
 # Dominio y hosting en marca blanca
 
-**Estado:** fase 0 hecha en modo de prueba (17/12/2026). Fases 1–5 pendientes. Decisión del dueño: **seguimos en Vercel Pro** (Hobby no permite uso comercial).
+**Estado:** fase 0 hecha en modo de prueba (17/12/2026). Fase 1 en pruebas y fases 2–3 parciales en [PR #255](DOMINIOS-ENSAYO.md). Fases 4–5 pendientes. Decisión del dueño: **seguimos en Vercel Pro** (Hobby no permite uso comercial).
 
 **Qué es:** el profesional compra su dominio y el hosting desde Studio, con nuestro margen. La plataforma compra el dominio al registrador (DonDominio, saldo prepago), lo apunta a nuestra infraestructura (un solo proyecto de Vercel para todas las webs) y Vercel emite el SSL. La renovación del dominio va ligada a la suscripción de Stripe.
 
@@ -14,15 +14,15 @@
 | Fase | Contenido | Estado |
 |---|---|---|
 | 0 | Web publicada visible en público (solo la versión publicada) y enrutado por dominio, en modo de prueba | ✅ 17/12/2026 |
-| 1 | Tablas aditivas `domain_contacts`, `domains`, `provisioning_logs` (RLS; enlace a `restaurant_projects`) | pendiente |
-| 2 | Servicios `server/domains/`: proveedor simulado por defecto, DonDominio y la API de dominios de Vercel; margen solo en el servidor; sin premium; reintentos por pasos | pendiente |
-| 3 | Buscar, pagar y aprovisionar: acciones en funciones existentes y aviso de Stripe sin duplicados; `ENABLE_DOMAIN_PROVISIONING=false` por defecto | pendiente |
+| 1 | Tablas aditivas `domain_contacts`, `domains`, `provisioning_logs` (RLS; enlace a `restaurant_projects`) | probada en PGlite |
+| 2 | Servicios `server/domains/`: proveedor simulado por defecto, DonDominio y la API de dominios de Vercel; margen solo en el servidor; sin premium; reintentos por pasos | simulación persistente, proveedores pendientes |
+| 3 | Buscar, pagar y aprovisionar: acciones en funciones existentes y aviso de Stripe sin duplicados; `ENABLE_DOMAIN_PROVISIONING=false` por defecto | acción de ensayo, Stripe pendiente |
 | 4 | Renovación y baja ligadas a la suscripción; alerta de saldo; comprobación de SSL | pendiente |
 | 5 | Pruebas en modo simulado y apagado en 10 segundos | pendiente |
 
 ## Lo que pone el dueño (más adelante)
 - Cuenta de revendedor en DonDominio con saldo y alerta de saldo mínimo.
-- Precios y márgenes por extensión.
+- Precio provisional aprobado el 17/12 para el ensayo de .es y .com, 25 €/año y 15 €/mes de alojamiento. Verificar costes y márgenes antes de vender.
 - Condiciones de contratación: el titular es el profesional, con su NIF (obligatorio en `.es`).
 - Correo corporativo como extra (DonDominio, Google Workspace o Zoho).
 

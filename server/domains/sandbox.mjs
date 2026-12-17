@@ -1,6 +1,5 @@
 // Laboratorio en memoria. No importa clientes externos ni lee credenciales.
 import {randomUUID} from 'node:crypto';
-const rates=new Map([['es',900],['com',1200]]);
 export function sandbox({failOnceAt=null}={}){
   const orders=new Map(),claimed=new Set(),done=new Set();
   function quote(input){
@@ -8,8 +7,7 @@ export function sandbox({failOnceAt=null}={}){
     if(!/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?[.](es|com)$/.test(host)||host.startsWith('xn--'))return {status:'invalid'};
     if(host.startsWith('premium.'))return {status:'premium'};
     if(host.startsWith('ocupado.')||claimed.has(host))return {status:'taken'};
-    const cost=rates.get(host.split('.')[1]);
-    return {status:'free',host,annualCents:cost+1600,monthlyCents:1500,currency:'EUR'};
+    return {status:'free',host,annualCents:2500,monthlyCents:1500,currency:'EUR'};
   }
   function begin(input){
     const offer=quote(input);

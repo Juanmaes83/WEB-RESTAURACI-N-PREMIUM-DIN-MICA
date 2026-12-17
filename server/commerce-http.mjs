@@ -45,6 +45,12 @@ async function prepare(req,res){
 export async function quotes(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
+    if(p.body.action==='domain-demo'){
+      if(env('ENABLE_DOMAIN_PROVISIONING')!=='1'||env('VERCEL_ENV')==='production')
+        return send(res,{status:503,ok:false,reason:'disabled'});
+      const {domainDemo}=await import('./domains/persistent.mjs');
+      return send(res,await domainDemo({rpc:p.rpc,userResolver},req.headers.authorization,p.body));
+    }
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */

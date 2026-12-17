@@ -1,0 +1,38 @@
+import {Readable} from 'node:stream';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {fixture} from './domains-fixture.mjs';
+import {quotes,setRpcFactory,setUserResolver} from '../server/commerce-http.mjs';
+
+const {db,owners:[a,b],rpc,userResolver}=await fixture();
+setRpcFactory(()=>rpc);
+setUserResolver(userResolver);
+const body={action:'domain-demo',operation:'reserve',restaurantId:a.restaurantId,contactId:a.contactId,
+  host:'marea.es',requestId:randomUUID()};
+async function post(authorization,patch={}){
+ const req=Readable.from([Buffer.from(JSON.stringify({...body,...patch}))]);
+ req.method='POST';
+ req.headers={authorization};
+ let result;
+ await quotes(req,{setHeader(){},end(s){result=JSON.parse(s)}});
+ return result;
+}
+try{
+ process.env.COMMERCE_ENABLED='1';
+ process.env.VERCEL_ENV='preview';
+ delete process.env.ENABLE_DOMAIN_PROVISIONING;
+ assert.equal((await post(a.authorization)).status,503);
+ process.env.ENABLE_DOMAIN_PROVISIONING='1';
+ process.env.VERCEL_ENV='production';
+ process.env.COMMERCE_ALLOW_PRODUCTION='1';
+ assert.equal((await post(a.authorization)).status,503);
+ process.env.VERCEL_ENV='preview';
+ assert.equal((await post()).status,401);
+ assert.equal((await post(b.authorization,{userId:a.user})).status,403);
+ const r=await post(a.authorization);
+ assert.equal(r.status,200);
+ assert.equal((await post(a.authorization,{operation:'advance',id:r.id})).state,'simulated');
+ delete process.env.ENABLE_DOMAIN_PROVISIONING;
+ assert.equal((await post(a.authorization)).status,503);
+ console.log('PASS /api/quotes acceso de dueño, producción bloqueada y apagado inmediato');
+}finally{await db.close()}

@@ -1,0 +1,69 @@
+-- No se eliminan reservas en caso de conflicto con datos antiguos.
+create unique index domains_exclusive_test on public.domains(host)
+  where mode='test' and status <> 'expired';
+
+-- El servidor obtiene p_user de Auth en cada petición. Solo simulación.
+create function public.domain_demo(p_project uuid,p_user uuid,p_action text,
+  p_host text default null,p_contact uuid default null,p_request uuid default null,
+  p_id uuid default null,p_fail text default null)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  d public.domains;
+  step_name text;
+  attempt_no integer;
+  failed boolean;
+begin
+  perform 1 from public.restaurant_projects where id=p_project and owner_id=p_user for share;
+  if not found then return '{"status":403,"reason":"owner"}'; end if;
+
+  if p_action in ('quote','reserve') then
+    update public.domains set status='expired'
+      where mode='test' and host=p_host and status='pending'
+        and expires_at<=clock_timestamp();
+    if p_action='quote' then
+      if exists(select from public.domains where mode='test' and host=p_host and status<>'expired')
+      then return '{"status":409,"reason":"taken"}'; end if;
+      return '{"status":200,"state":"free"}';
+    end if;
+    perform 1 from public.domain_contacts where id=p_contact and project_id=p_project for share;
+    if not found then return '{"status":403,"reason":"contact"}'; end if;
+    insert into public.domains(project_id,contact_id,host,request_id,annual_cents,monthly_cents,expires_at,mode)
+      values(p_project,p_contact,p_host,p_request,2500,1500,clock_timestamp()+interval '15 minutes','test')
+      on conflict do nothing returning * into d;
+    if not found then
+      select * into d from public.domains where mode='test' and project_id=p_project
+        and request_id=p_request and host=p_host and contact_id=p_contact for update;
+      if not found then return '{"status":409,"reason":"taken"}'; end if;
+    end if;
+  elsif p_action='advance' then
+    select * into d from public.domains where id=p_id and project_id=p_project and mode='test' for update;
+    if not found then return '{"status":404,"reason":"missing"}'; end if;
+  else return '{"status":422,"reason":"action"}';
+  end if;
+  if d.status='pending' and d.expires_at<=clock_timestamp() then
+    update public.domains set status='expired' where id=d.id;
+    d.status:='expired';
+  end if;
+  if d.status in ('expired','cancelled') then return '{"status":409,"reason":"closed"}'; end if;
+  if p_action='reserve' then
+    return jsonb_build_object('status',200,'id',d.id,'state',d.status,'until',d.expires_at);
+  end if;
+
+  -- Un paso por transacción. Ninguna llamada a proveedores.
+  step_name:=case d.status when 'pending' then 'payment' when 'paid' then 'register'
+    when 'registered' then 'dns' when 'configured' then
+      case when exists(select from public.provisioning_logs where domain_id=d.id and step='attach'
+        and outcome='succeeded') then 'ssl' else 'attach' end end;
+  if step_name is null then return '{"status":200,"state":"simulated"}'; end if;
+  select count(*)+1 into attempt_no from public.provisioning_logs where domain_id=d.id and step=step_name;
+  failed:=coalesce(p_fail=step_name,false) and attempt_no=1;
+  insert into public.provisioning_logs(domain_id,step,operation_id,attempt,outcome)
+    values(d.id,step_name,d.request_id,attempt_no,case when failed then 'failed' else 'succeeded' end);
+  if failed then return jsonb_build_object('status',200,'state','retry','failed',step_name); end if;
+  update public.domains set expires_at=null,status=case step_name
+    when 'payment' then 'paid' when 'register' then 'registered' when 'ssl' then 'active'
+    else 'configured' end where id=d.id;
+  return jsonb_build_object('status',200,'state',case when step_name='ssl' then 'simulated' else 'next' end);
+end $$;
+revoke all on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text) from public,anon,authenticated;
+grant execute on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text) to service_role;

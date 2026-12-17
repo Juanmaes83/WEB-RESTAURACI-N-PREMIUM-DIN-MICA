@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'server/domains/**'
+      - 'server/commerce-http.mjs'
+      - 'server/billing-store-supabase.mjs'
       - 'supabase/migrations/**'
       - 'tests/domains-*'
       - 'tests/support/pg-sandbox.mjs'
@@ -23,6 +25,9 @@ jobs:
       - run: npm install --no-save --ignore-scripts @electric-sql/pglite@0.6.3 playwright@1.55.0
       - run: node tests/domains-pg.mjs
       - run: node tests/domains-model.mjs
+      - run: node tests/domains-reserve.mjs
+      - run: node tests/domains-http.mjs
+      - run: bash tests/domains-race.sh
       - run: npx playwright install --with-deps chromium
       - run: node tests/domains-ui.mjs
       - uses: actions/upload-artifact@v4

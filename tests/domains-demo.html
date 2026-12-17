@@ -7,10 +7,10 @@
 <p>Simulación local. No se registra ningún dominio ni se cobra dinero.</p>
 <form><label>Dominio de prueba<input required placeholder="marea.es" autocomplete="off"></label><button>Consultar disponibilidad</button></form>
 <section role="status"></section><button id="go" hidden>Simular contratación</button>
-<small>Precios ficticios. El alojamiento es mensual y el dominio se renueva cada año.</small></main>
+<small>Precios provisionales. El alojamiento es mensual y el dominio se renueva cada año.</small></main>
 <script>
 const form=document.querySelector('form'),input=document.querySelector('input'),panel=document.querySelector('section'),go=document.querySelector('#go');
-let id,host;
+let id,host,requestId;
 const euro=n=>(n/100).toFixed(2).replace('.',',')+' €';
 async function call(data){
  const r=await fetch('/demo',{method:'POST',body:JSON.stringify(data)});
@@ -29,15 +29,22 @@ form.onsubmit=e=>{
  run(async()=>{
   const q=await call({host:input.value});
   if(q.status!=='free'){panel.textContent={taken:'Dominio ocupado. Prueba otro nombre.',invalid:'Escribe un dominio .es o .com sin www.',premium:'Los dominios premium quedan excluidos.'}[q.status];return}
-  host=q.host;
+  host=q.host;requestId=crypto.randomUUID();
   panel.textContent=host+' disponible en el ensayo. Dominio '+euro(q.annualCents)+'/año · Alojamiento '+euro(q.monthlyCents)+'/mes. Primer año '+euro(q.annualCents+12*q.monthlyCents)+'.';
   go.hidden=false;
  });
 };
 go.onclick=()=>run(async()=>{
- if(!id)id=(await call({begin:host})).id;
+ if(!id){
+  const reservation=await call({begin:host,requestId});
+  if(!reservation.id){
+   reset();panel.textContent='Otro cliente ya ha reservado este dominio. Prueba otro nombre.';return;
+  }
+  id=reservation.id;
+ }
  const r=await call({id});
  if(r.status==='retry'){panel.textContent='El registro simulado se completó. Falló la configuración DNS. Puedes continuar sin repetir el pago.';go.textContent='Reintentar configuración';return}
+ if(r.status!=='simulated')throw Error();
  panel.textContent=host+' · Simulación completada. Pago, registro, DNS, alojamiento y SSL verificados en el simulador. La web no se ha publicado.';
  go.hidden=true;
 });

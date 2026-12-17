@@ -1,27 +1,29 @@
 # Dominios y alojamiento · Relevo del 17 de diciembre de 2026
 
-Base b815aa85. Complementa DOMINIOS-HOSTING.md. Esta rama no cambia la portada, el middleware ni las funciones API. No aplicar en producción.
+PR #255 sobre b815aa85. El segundo avance sustituye el ensayo solo en memoria de 3f074e04. Sin despliegue, migraciones remotas, contratación ni cobros.
 
-## Fase 1 · PostgreSQL desechable
+## Decisión de Juanma
 
-20261217140000_domains.sql añade titulares, dominios y eventos. La clave compuesta impide mezclar un titular con otro restaurante. RLS activo. Sin permisos de cliente. El rol de servicio puede añadir y consultar eventos, sin borrarlos. No se crean funciones SQL ni se modifica el enrutado. Los importes se expresan en céntimos de euro. La migración no está aplicada en Supabase.
+25 €/año por dominio y 15 €/mes de alojamiento, 205 € el primer año completo. Aplicado provisionalmente a .es y .com. Se corrigió el anterior precio simulado de 28 € para .com. El cliente no elige importes ni modo. Verificar coste del registrador, margen, fiscalidad y renovación antes de vender.
 
-PGlite pasó las pruebas con las migraciones previas. Comprobados permisos, dominios inválidos, duplicados, separación de proyectos y ausencia de publicación. Antes de usar datos reales revisar retención de titulares y el bloqueo de borrado de proyectos con contratos.
+## Fases 1 y 2
 
-## Fase 2 · Simulación parcial
+Las migraciones 140000 y 150000 del 17/12 añaden titulares, dominios y eventos con RLS y la RPC domain_demo, solo service_role. El índice anterior dejaba pasar dos pendientes. El nuevo índice único reserva un nombre por modo de ensayo hasta que expire. Revisar duplicados antes de migrar una base previa. No elimina datos para resolver conflictos.
 
-server/domains/sandbox.mjs calcula precios ficticios y simula pago, registro, DNS, asociación y SSL. No consulta disponibilidad real ni usa claves. La simulación local mantiene estado en memoria. Al reiniciar pierde el historial. No demuestra idempotencia distribuida. El navegador recibe el precio de venta. No se aprueban tarifas.
+La reserva dura 15 minutos como criterio de ensayo. Caduca al consultar, reservar o intentar avanzar. Tras el pago simulado deja de caducar. Una cancelación no libera el dominio. La petición se identifica por proyecto y requestId. Repetirla con los mismos datos devuelve la misma reserva vigente. Una fila bloqueada por operación protege los avances y el registro en una transacción por paso. Esto solo cubre la simulación local. Ningún efecto externo es transaccional.
 
-En la raíz, con Node 22 y las dependencias de .github/workflows/domains.yml, ejecutar:
+## Fase 3 parcial
 
-    node tests/domains-pg.mjs
-    node tests/domains-model.mjs
-    node tests/domains-ui.mjs
+POST /api/quotes con action domain-demo, restaurantId y operation. El servidor usa supabaseUser en cada solicitud y comprueba correo confirmado. La RPC comprueba owner_id y titular del proyecto. No se admite un usuario declarado en el cuerpo. Requiere COMMERCE_ENABLED y ENABLE_DOMAIN_PROVISIONING a 1 en ensayo. Producción bloqueada. Retirar el segundo indicador apaga la acción. No cambiar variables remotas.
 
-El HTML de prueba solo funciona con el interceptor de Playwright. No es una pantalla integrada en Studio. Se probaron dominios inválidos, ocupados y premium, y un fallo por cada paso. En Chromium se comprobó el presupuesto, error DNS y reintento a 390 y 1280 px. La primera grabación era demasiado rápida y se añadió una pausa tras cada comprobación. Ver el artefacto dominios-ensayo.
+- quote recibe host. La disponibilidad es ficticia.
+- reserve recibe host, contactId y requestId UUID. Requiere un titular de prueba preexistente. Devuelve id y vencimiento.
+- advance recibe id y reanuda pago, registro, DNS, asociación y SSL simulados. No publica la web.
 
-Juanma puede revisar el desglose de 25 € al año y 15 € al mes, que suma 205 € el primer año, y confirmar el mensaje tras el reintento. Todo es ficticio.
+## Validación y relevo
 
-## Continuación
+Con Node 22 y dependencias de .github/workflows/domains.yml ejecutar node tests/domains-pg.mjs, node tests/domains-model.mjs, node tests/domains-reserve.mjs, node tests/domains-http.mjs y node tests/domains-ui.mjs. Pasaron localmente. Auth simulado. Se restauró una copia de PGlite tras fallo DNS y se completó sin duplicar pasos. PGlite serializa peticiones. La prueba bash tests/domains-race.sh necesita Docker, ausente localmente. Ver resultado PostgreSQL 16 en Actions de esta PR.
 
-Conectar el simulador a una transacción persistente con autorización del dueño. Antes de cobrar, reservar el dominio de forma atómica y definir cómo liberar solicitudes abandonadas. Comprobar concurrencia, reinicio y conciliación de respuestas inciertas. Preparar adaptadores de DonDominio y Vercel con contratos verificados. En fase 3 reutilizar rutas existentes y verificar los eventos de Stripe sin duplicarlos. Mantener el servicio desactivado. No registrar dominios, contratar servicios ni desplegar. Fases 4 y 5 pendientes.
+Playwright intercepta /demo en tests/domains-demo.html y usa el servicio con PGlite. La prueba HTTP cubre el manejador por separado. Revisar en dominios-ensayo los PNG y WebM de 390 y 1280 px. Juanma puede revisar el aviso de reserva ajena, el plazo provisional y el reintento DNS. La interfaz aún no está integrada en Studio.
+
+Siguiente por orden de DOMINIOS-HOSTING.md: verificar contratos de DonDominio y Vercel con dobles de prueba, completar titular y pantalla de Studio, después webhook Stripe idempotente y conciliación ante respuesta incierta. Impedir que expire una reserva con pago real en curso. Faltan renovaciones, baja, alertas y SSL real. No habilitar ventas.

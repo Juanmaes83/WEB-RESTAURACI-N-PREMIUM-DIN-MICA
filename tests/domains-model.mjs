@@ -4,7 +4,7 @@ for(const step of ['payment','register','dns','attach','ssl']){
  const s=sandbox({failOnceAt:step});
  for(const host of ['premium.es','ocupado.com','www.ejemplo.es','https://sitio.es','xn--a.es','a-.com','a.eu','a.es/'])assert.throws(()=>s.begin(host));
  assert.deepEqual(s.quote(' DEMO.ES '),{host:'demo.es',status:'free',annualCents:2500,monthlyCents:1500,currency:'EUR'});
- assert.equal(s.quote('demo.com').annualCents,2800);
+ assert.equal(s.quote('demo.com').annualCents,2500);
  const id=s.begin('demo.es');
  assert.throws(()=>s.begin('DEMO.ES'));
  assert.throws(()=>s.advance('inexistente'));
