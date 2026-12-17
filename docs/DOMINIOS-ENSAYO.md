@@ -108,3 +108,11 @@ Revisión de Juanma: probar que desactivar conserva acceso hasta vencimiento y r
 La ruta de facturación firmada distingue los eventos invoice.payment_failed e invoice.paid de las mensualidades de alojamiento. Solo se aceptan pruebas de 15 € en EUR con metadatos de dominio, proyecto y suscripción vinculados. La primera factura se resuelve en Checkout. No se repiten cargos. Un impago posterior al pago de la misma factura no vuelve a generar deuda. Dos facturas pendientes se cuentan por separado. Sin suspensión del servicio ni modificación de la fecha de renovación.
 
 Pruebas en tests/domains-webhook.mjs y tests/domains-full.mjs. Revisar impago y al-dia en ambos tamaños. Actualizar solicitudes refleja el estado de la base de prueba. La migración 180000 se aplica después de 170000 en base desechable. La próxima entrega puede cubrir conciliación de facturas rectificadas, prorrateos y reglas de aviso. No se envían correos.
+
+## P2 · Prorrateos y anulaciones en ensayo
+
+El webhook firmado acepta mensualidades de 15 € y cambios de suscripción con línea de prorrateo explícita y saldo positivo de hasta 15 €. Se usa el importe de la factura, sin calcular períodos. Se rechazan importes modificados para la misma referencia y estados incompatibles. Una factura anulada sale del saldo y un aviso antiguo no la reabre. La anulación no emite una factura rectificativa ni procesa devoluciones.
+
+Prueba tests/domains-webhook.mjs con 7,50 € de ajuste y 15 € de mensualidad. Total pendiente 22,50 €. Tras anular el ajuste quedan 15 €. Al pagarse vuelve a cero. Studio muestra importe y número de facturas. Revisar impago y al-dia en móvil y escritorio. Para una base que ya ejecutó la versión anterior preparar una migración incremental antes de actualizar la firma de domain_invoice. Este ensayo parte de base desechable.
+
+Siguiente tarea: cubrir abonos parciales y notas de crédito con pruebas de eventos duplicados. Para el ensayo conectado revisar la suscripción al evento invoice.voided. No cambiar el entorno de la web a la base del asistente sin verificar el esquema y el proyecto en uso.

@@ -70,7 +70,7 @@ export function mount(panel,{token,projectId}){
      card.append(title,state);
      if(item.unpaid>0){
        const warning=document.createElement('p');
-       warning.textContent='Mensualidades de alojamiento pendientes en el ensayo: '+item.unpaid+'. El dominio conserva su vencimiento.';
+       warning.textContent='Facturas de alojamiento pendientes en el ensayo: '+item.unpaid+' · '+(item.debtCents/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'})+'. El dominio conserva su vencimiento.';
        card.append(warning);
      }
      if(item.state==='cancelled'){

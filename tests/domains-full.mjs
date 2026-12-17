@@ -121,9 +121,10 @@ try{
    await page.getByText(/Baja al vencimiento/).waitFor();
    await shot('baja');
    for(const p_paid of [false,true]){
-     assert.equal((await rpc('domain_invoice',{p_order:order,p_project:owner.restaurantId,p_subscription:'sub_demo',p_invoice:'in_demo',p_paid})).status,200);
+     assert.equal((await rpc('domain_invoice',{p_order:order,p_project:owner.restaurantId,p_subscription:'sub_demo',p_invoice:'in_demo',p_paid,p_amount:750})).status,200);
      await page.locator('[data-domains]').getByText('Actualizar solicitudes').click();
-     await card.getByText(/Mensualidades de alojamiento pendientes/).waitFor({state:p_paid?'hidden':'visible'});
+     await card.getByText(/Facturas de alojamiento pendientes/).waitFor({state:p_paid?'hidden':'visible'});
+     if(!p_paid)await card.getByText(/7,50/).waitFor();
      await shot(p_paid?'al-dia':'impago');
    }
    assert.deepEqual(errors,[]);

@@ -7,7 +7,7 @@ alter table public.domain_contacts add column demo_profile text check (demo_prof
 
 alter table public.domains add column stripe_test boolean not null default false,
   add column checkout_ref text unique;
-alter table public.domains add column demo_unpaid integer not null default 0, add column demo_renew boolean not null default false,
+alter table public.domains add column demo_debt integer not null default 0, add column demo_unpaid integer not null default 0, add column demo_renew boolean not null default false,
   add column demo_tls_until timestamptz;
 -- El servidor obtiene p_user de Auth en cada petición. Solo simulación.
 create function public.domain_demo(p_project uuid,p_user uuid,p_action text,
@@ -28,7 +28,7 @@ begin
       select jsonb_agg(jsonb_build_object('id',id,'host',host,'state',case when status='configured' and exists(
         select from public.provisioning_logs l where l.domain_id=domains.id and l.step='attach' and l.outcome='succeeded'
       ) then 'certificate' else status end,'stripe',stripe_test,
-        'unpaid',demo_unpaid,'renew',demo_renew,'until',expires_at,'sslUntil',demo_tls_until) order by created_at desc)
+        'debtCents',demo_debt,'unpaid',demo_unpaid,'renew',demo_renew,'until',expires_at,'sslUntil',demo_tls_until) order by created_at desc)
       from public.domains where project_id=p_project and mode='test'
         and status<>'expired'
         and (status<>'pending' or expires_at is null or expires_at>clock_timestamp())

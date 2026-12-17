@@ -21,7 +21,7 @@ Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación,
 - [ ] Fase 5. Recorrido completo, apagado y validación visual. Panel profesional probado con datos ficticios. Calculadora interna local. Pendiente rentabilidad con costes verificados.
 
 ## P2 · Facturación
-- [x] Ensayo de impagos mensuales y recuperación por factura sin duplicados.
+- [x] Ensayo de impagos, recuperación, prorrateos parciales y facturas anuladas sin duplicados.
 - [x] Precio provisional de .es y .com aprobado. 25 €/año y alojamiento 15 €/mes. Total 205 € el primer año.
 - [ ] Validar Stripe Connect en sandbox, compra pública y alta del profesional. Revisar comisión por pedido.
 - [ ] Validar en Stripe la suscripción mensual y el pago inicial con IVA incluido. Revisar registros fiscales y factura. Costes, margen real y panel interno.

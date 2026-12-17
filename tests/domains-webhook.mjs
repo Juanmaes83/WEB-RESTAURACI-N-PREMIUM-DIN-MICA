@@ -61,6 +61,24 @@ try{
  await invoice('in_A',true);
  assert.deepEqual(await account(),before);
  console.log('PASS mensualidades duplicadas, pago posterior y aviso tardío');
+ const adjustment=(type,status,amount=750,proration=true)=>post({type:'invoice.'+type,data:{object:{
+   livemode:false,id:'in_adjust',currency:'eur',billing_reason:'subscription_update',amount_due:amount,
+   amount_paid:status==='paid'?amount:0,status,lines:{data:[{parent:{subscription_item_details:{proration}}}]},
+   parent:{subscription_details:{subscription:'sub_demo',metadata:session.metadata}}}}});
+ assert.equal(await adjustment('payment_failed','open',750,false),409);
+ assert.equal(await adjustment('payment_failed','open',1501),409);
+ assert.equal(await adjustment('payment_failed','open'),200);
+ assert.equal(await adjustment('payment_failed','open',800),409);
+ assert.equal((await account()).debtCents,750);
+ await invoice('in_C',false);
+ assert.equal((await account()).debtCents,2250);
+ assert.equal(await adjustment('voided','void'),200);
+ assert.equal(await adjustment('payment_failed','open'),200);
+ assert.equal(await adjustment('paid','paid'),409);
+ assert.equal((await account()).debtCents,1500);
+ await invoice('in_C',true);
+ assert.deepEqual(await account(),before);
+ console.log('PASS prorrateo, saldo mixto, anulación y eventos tardíos');
  await db.exec('reset role');
  assert.equal((await q('select * from public.domain_test_events')).rows.length,2);
  console.log('PASS firma, IVA, cierre sin retorno, pago diferido y duplicados');
