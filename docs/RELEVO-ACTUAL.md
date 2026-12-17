@@ -1,3 +1,5 @@
+> **17/12/2026 · [Auditoría de 70 fichas y piloto](AUDITORIA-PILOTO.md)**. Prevalece sobre las notas históricas. Acceso al sandbox recuperado. Repetir `node tests/restaurant-recovery.mjs` y revisar 02 antes de aceptar 03. No duplicar #255, #256 ni zernflow #8.
+
 # Continuar desde aquí · 15 de diciembre de 2026 (tarde)
 
 > **Prueba local con red:** `variant-order-pizza-e2e` a veces agota el tiempo al arrancar Pizza Slice Orbit (línea 49), también en main sin cambios. Es del entorno local, no del CI.
