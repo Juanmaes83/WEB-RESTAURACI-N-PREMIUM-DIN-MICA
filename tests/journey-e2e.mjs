@@ -15,6 +15,10 @@ try{
  const ctx=await b.newContext({serviceWorkers:'block',reducedMotion:'reduce',
    viewport:{width:1280,height:850},...(out?{recordVideo:{dir:out}}:{})});
  const exits=[], errors=[];
+ // Solo en el ensayo local sin red. En CI se sigue comprobando la foto real.
+ if(process.env.QA_OFFLINE_PHOTO==='1')await ctx.route('https://d8j0ntlcm91z4.cloudfront.net/**',r=>r.request().resourceType()==='image'
+   ? r.fulfill({path:'assets/depth-carousel/dish-01-food.webp',contentType:'image/webp'}) : r.continue());
+ await ctx.route('**/assets/retirada.webp',r=>r.fulfill({status:404,body:''}));
  await ctx.route('https://wa.me/**',async route=>{
    const request=route.request();
    const target=new URL(request.url());
@@ -159,11 +163,24 @@ try{
    return {id:order.state().lines[0].dishId,subtotal:order.state().subtotal,qty:order.state().count};
  });
  assert.ok(original.subtotal>0 && original.qty===1);
- await page.evaluate(({asset,id})=>{
+ const changePhoto=asset=>page.evaluate(({asset,id})=>{
    const c=window.RestaurantStudioConfig;
    c.set('dishes',c.get('dishes').map(d=>d?.id===id?{...d,image:{src:asset}}:d));
    window.RestaurantOrder.open();
  },{asset,id:original.id});
+ await changePhoto('assets/retirada.webp');
+ const broken=page.locator('[data-order-lines] img.ord-thumb').first();
+ await page.waitForFunction(()=>{
+   const img=document.querySelector('[data-order-lines] img.ord-thumb');
+   return img?.src.endsWith('/assets/retirada.webp')&&img.complete&&!img.naturalWidth;
+ });
+ if(out)await page.screenshot({path:out+'/13-foto-retirada.png'});
+ assert.equal(await broken.isVisible(),false,'La foto retirada no debe mostrar un icono roto');
+ assert.deepEqual(await page.evaluate(()=>{
+   const state=window.RestaurantOrder.state();
+   return {id:state.lines[0].dishId,subtotal:state.subtotal,qty:state.count};
+ }),original);
+ await changePhoto(asset);
  await checkThumbnail('foto-local','/'+asset);
  const previousExit=page.locator('[data-order-done]');
  assert.equal(await previousExit.evaluate(n=>n.hidden),true);
