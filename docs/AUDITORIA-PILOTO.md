@@ -64,7 +64,7 @@ Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/
 | 02 Permisos y registro de cambios | 🟡 | #257 · Studio y dos pruebas SQL aisladas | Equipo · validar roles y retirada en Preview con cuentas de prueba. |
 | 03 Copia y restauración por local | 🧪 | #178, restauración local en 5 ms | Equipo · repetir con copia del piloto y cotejar ambos locales. |
 | 04 Privacidad y servicios externos | 🟡 | #177 · rechazo y acceso a dirección verificados | Juanma · revisar inventario de proveedores y licencias. |
-| 05 Publicación pública controlada | 🟡 | #196 abierta, publicación de prueba | Equipo · comprobar visitante anónimo, caché, reversión y middleware. |
+| 05 Publicación pública controlada | 🟡 | #196 · anonimato y reversión local, middleware 6/6 | Equipo · verificar caché y reversión en Preview conectado. |
 | 06 Agotado en un toque | 🧪 | #257 · 68/68 dos veces y vídeo de disponibilidad | Equipo · verificar CI y aceptar el cambio de Escape en la bolsa. |
 | 07 Carta sencilla y navegable | 🧪 | Seis platos, teclado, precio y agotado correctos | Equipo · validar lector de pantalla en dispositivo. |
 | 08 QR estable por carta y plato | 🔴 | Depende de publicación y navegación | Equipo · conservar QR al cambiar precios y retirar platos. |
@@ -138,3 +138,8 @@ Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/
 - 03–05. Recuperación y rechazo de Maps correctos en pruebas. Verificar publicación anónima, aislamiento, caché y reversión en #196.
 - 06. Repetir con node tests/class32-order-e2e.mjs y node tests/record-availability-video.mjs. Mantener todos los controles de consola. No se comprobó la disponibilidad de los CDN. Revisar Escape con la bolsa sobre la ficha en escritorio.
 - 07–15. Pasaron reading-menu, special-hours, kitchen-review, journey y seo-geo-core. 08, 09, 12 y 15 siguen condicionadas por las dependencias del índice. No se han certificado QR, impresión ni carta del local.
+
+### Segunda pasada · 17/12
+
+- 05. Ensayo de #196 (55bd089) con permisos de #257 en PGlite. Adaptados los metacomandos de psql. Pasaron proyección sin notas privadas, visitante anónimo, local ajeno, cambio de versión, reversión y apagado. Middleware 6/6 con respuestas ficticias y protocolo Preview en Chromium. Falta validar caché y reversión en Preview conectado.
+- FS09. CI 50168327185 en a62e327 devolvió lista vacía al ordenar por distancia. Se reprodujo enviando restaurant:config-applied tras geolocalizar. El localizador repetía la búsqueda con código postal vacío. Ahora recalcula capacidad con las distancias ya mostradas y pide una búsqueda nueva si cambian las sedes o coordenadas. Sin persistir la ubicación. Pasan 13/13 del modelo y 14/14 en Chromium, incluyendo ambas regresiones. Revisar la nueva CI antes de fusionar.
