@@ -250,12 +250,14 @@ export async function pos(req,res){
 
 /* POST /api/contact — FS17. Público: {restaurantId, action:'send', subject, message, name?, reply?, consent, website?}.
    Equipo (dueño, encargado o atención al cliente, con sesión): {restaurantId, action:'inbox'|'read'|'unread'|'delete', id?}. */
+import {receiveAttention} from './attention-sync.mjs';
 import {contactService,senderHash} from './contact.mjs';
 const INBOX_ROLES=['owner','manager','attention'];
 export async function contact(req,res){
   const p=await prepare(req,res);if(!p)return;
   const b=p.body;
   try{
+    if(b.action==='attention-sync')return send(res,await receiveAttention(p));
     const s=contactService({rpc:p.rpc,restaurantId:b.restaurantId});
     if(b.action==='send'){
       const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';

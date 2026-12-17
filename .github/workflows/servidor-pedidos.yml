@@ -39,6 +39,8 @@ on:
       - 'tests/fs09-occupancy-*.mjs'
       - 'commerce/occupancy.mjs'
       - 'server/contact.mjs'
+      - 'server/attention-sync.mjs'
+      - 'tests/attention-sync.mjs'
       - 'api/contact.js'
       - 'studio-inbox.mjs'
       - 'studio-summary.mjs'
@@ -113,7 +115,7 @@ jobs:
       - name: FS09 · ocupación real de las franjas (Postgres)
         run: node tests/fs09-occupancy-pg.mjs
       - name: FS17 · contacto al buzón del restaurante (Postgres)
-        run: node tests/fs17-reputation.mjs && node tests/fs17-contact-pg.mjs
+        run: node tests/fs17-reputation.mjs && node tests/fs17-contact-pg.mjs && node tests/attention-sync.mjs
       - name: Productores · alta rápida desde Google (Google simulado)
         run: node tests/places-google.mjs
       - name: FS16 · resumen del día del dueño (contrato + Postgres)
