@@ -116,3 +116,11 @@ El webhook firmado acepta mensualidades de 15 € y cambios de suscripción con 
 Prueba tests/domains-webhook.mjs con 7,50 € de ajuste y 15 € de mensualidad. Total pendiente 22,50 €. Tras anular el ajuste quedan 15 €. Al pagarse vuelve a cero. Studio muestra importe y número de facturas. Revisar impago y al-dia en móvil y escritorio. Para una base que ya ejecutó la versión anterior preparar una migración incremental antes de actualizar la firma de domain_invoice. Este ensayo parte de base desechable.
 
 Siguiente tarea: cubrir abonos parciales y notas de crédito con pruebas de eventos duplicados. Para el ensayo conectado revisar la suscripción al evento invoice.voided. No cambiar el entorno de la web a la base del asistente sin verificar el esquema y el proyecto en uso.
+
+## P2 · Abonos de ensayo y baja
+
+domain_credit aplica notas internas en céntimos a facturas de prueba abiertas. Solo servicio, sin ruta pública. Referencias únicas, sin exceder el saldo. No emite notas fiscales en Stripe ni devuelve dinero. En el ensayo el importe original se conserva y el pago neto debe coincidir con el saldo pendiente. El indicador de notas refleja el acumulado por dominio. Falta integrar los eventos de notas externas y abonos sobre facturas ya cobradas.
+
+La baja exige confirmación y mantiene el servicio hasta la fecha indicada. Se puede volver atrás. Es una regla del ensayo del dominio y no cancela mensualidades ni genera reembolsos. No constituye un contrato legal.
+
+Pruebas domains-webhook y domains-full. Revisar condiciones y abono en móvil y escritorio. Una factura de 7,50 € con abono de 2,50 € deja 5 € pendientes. Se probaron duplicados, exceso, pago neto, abono total y rechazo a clientes directos. No aplicar las migraciones modificadas sobre versiones previas sin actualización incremental.

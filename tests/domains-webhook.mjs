@@ -79,6 +79,25 @@ try{
  await invoice('in_C',true);
  assert.deepEqual(await account(),before);
  console.log('PASS prorrateo, saldo mixto, anulación y eventos tardíos');
+ const credit=(p_note,p_amount,p_invoice='in_D')=>rpc('domain_credit',{p_project:a.restaurantId,p_order:id,p_invoice,p_note,p_amount});
+ await invoice('in_D',false);
+ assert.equal((await credit('cn_zero',0)).status,422);
+ assert.equal((await credit('cn_other',100,'in_A')).status,409);
+ await Promise.all([credit('cn_partial',500),credit('cn_partial',500)]);
+ assert.equal((await account()).debtCents,1000);
+ assert.equal((await credit('cn_partial',400)).status,409);
+ assert.equal((await credit('cn_over',1001)).status,409);
+ assert.equal(await invoice('in_D',true),409);
+ assert.equal(await post({type:'invoice.paid',data:{object:{livemode:false,id:'in_D',currency:'eur',billing_reason:'subscription_cycle',
+   amount_due:1500,amount_paid:1000,status:'paid',parent:{subscription_details:{subscription:'sub_demo',metadata:session.metadata}}}}}),200);
+ assert.equal((await account()).debtCents,0);
+ await invoice('in_E',false);
+ assert.equal((await credit('cn_full',1500,'in_E')).status,200);
+ assert.equal((await account()).unpaid,0);
+ assert.equal((await account()).creditCents,2000);
+ await db.exec('set role authenticated');
+ await assert.rejects(credit('cn_block',10),{code:'42501'});
+ console.log('PASS abono parcial, duplicado, exceso, pago neto, abono total y acceso restringido');
  await db.exec('reset role');
  assert.equal((await q('select * from public.domain_test_events')).rows.length,2);
  console.log('PASS firma, IVA, cierre sin retorno, pago diferido y duplicados');

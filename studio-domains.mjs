@@ -68,6 +68,11 @@ export function mount(panel,{token,projectId}){
      title.textContent=item.host;
      state.textContent=({active:'Simulación completada. Sin publicación real.',pending:'Reserva temporal sin completar.',paid:'Registro pendiente de confirmación.',registered:'DNS pendiente de propagación.',configured:'Alojamiento pendiente de verificación.',certificate:'Certificado SSL pendiente de validación.'})[item.state]||'Configuración pendiente.';
      card.append(title,state);
+     if(item.creditCents>0){
+       const credit=document.createElement('p');
+       credit.textContent='Notas de crédito aplicadas · '+(item.creditCents/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+       card.append(credit);
+     }
      if(item.unpaid>0){
        const warning=document.createElement('p');
        warning.textContent='Facturas de alojamiento pendientes en el ensayo: '+item.unpaid+' · '+(item.debtCents/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'})+'. El dominio conserva su vencimiento.';
@@ -83,12 +88,24 @@ export function mount(panel,{token,projectId}){
        if(due-now<=30*86400000)note.textContent+=due<=now?' · Vencido':' · Vence pronto';
        if(ssl-now<=14*86400000)note.textContent+=ssl<=now?' · SSL caducado':' · SSL próximo a caducar';
        control.textContent=item.renew?'Desactivar renovación':'Activar renovación de prueba';
-       control.onclick=()=>run(async()=>{
+       const conditions=document.createElement('div'),confirm=document.createElement('button'),back=document.createElement('button');
+       conditions.hidden=true;
+       conditions.textContent='Condiciones del ensayo. La baja desactiva la renovación anual del dominio. Mantienes el servicio hasta el '+date(item.until)+'. Puedes reactivarla antes del vencimiento. No cancela el alojamiento mensual ni genera un reembolso.';
+       confirm.textContent='Confirmar baja al vencimiento';
+       back.textContent='Mantener renovación';
+       conditions.append(confirm,back);
+       back.onclick=()=>{conditions.hidden=true;control.hidden=false;control.focus()};
+       const change=()=>run(async()=>{
          await call('renewal',{id:item.id,enable:!item.renew});
          await refresh();
          live.textContent=item.renew?'Baja al vencimiento. Conservas el servicio hasta esa fecha.':'Renovación de prueba activada. Sin cargo real.';
        });
-       card.append(note);
+       control.onclick=()=>{
+         if(!item.renew)return change();
+         control.hidden=true;conditions.hidden=false;back.focus();
+       };
+       confirm.onclick=change;
+       card.append(note,conditions);
        if(due>now)card.append(control);
      }else{
        const resume=document.createElement('button');

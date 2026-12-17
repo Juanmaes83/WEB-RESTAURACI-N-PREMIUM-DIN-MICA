@@ -23,9 +23,9 @@ export async function domainWebhook(event,env){
       return {status:409,error:'invoice-review'};
     const sub=details.subscription||s.subscription,paid=event.type==='invoice.paid';
     if(!/^in_[a-zA-Z0-9_]+$/.test(s.id)||!/^sub_/.test(sub)||s.currency!=='eur'||
-       !details.metadata.restaurant||(paid&&(s.status!=='paid'||s.amount_paid!==amount)))return {status:409,error:'invoice'};
+       !details.metadata.restaurant||(paid&&(s.status!=='paid'||!Number.isSafeInteger(s.amount_paid)||s.amount_paid<0||s.amount_paid>amount)))return {status:409,error:'invoice'};
     const rpc=rpcSupabase({url:env.SUPABASE_URL||env.RESTAURANT_SANDBOX_URL,secretKey:env.SUPABASE_SECRET_KEY});
-    return rpc('domain_invoice',{p_order:invoice,p_project:details.metadata.restaurant,p_subscription:sub,p_invoice:s.id,p_paid:paid,p_amount:amount,p_voided:voided});
+    return rpc('domain_invoice',{p_order:invoice,p_project:details.metadata.restaurant,p_subscription:sub,p_invoice:s.id,p_paid:paid,p_amount:amount,p_voided:voided,p_received:paid?s.amount_paid:null});
   }
   const id=s.metadata.domain_order,projectId=s.metadata.restaurant;
   if(!/^cs_test_/.test(s.id)||!event.id||!projectId||s.client_reference_id!==id)

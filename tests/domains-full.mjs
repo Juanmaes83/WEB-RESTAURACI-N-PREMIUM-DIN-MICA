@@ -118,6 +118,11 @@ try{
    await card.getByText(/Renovación anual simulada/).waitFor();
    await shot('renovacion');
    await card.getByText('Desactivar renovación').click();
+   await card.getByText('Mantener renovación').click();
+   await card.getByText('Desactivar renovación').click();
+   await card.getByText(/Condiciones del ensayo/).waitFor();
+   await shot('condiciones');
+   await card.getByText('Confirmar baja al vencimiento').click();
    await page.getByText(/Baja al vencimiento/).waitFor();
    await shot('baja');
    for(const p_paid of [false,true]){
@@ -126,6 +131,13 @@ try{
      await card.getByText(/Facturas de alojamiento pendientes/).waitFor({state:p_paid?'hidden':'visible'});
      if(!p_paid)await card.getByText(/7,50/).waitFor();
      await shot(p_paid?'al-dia':'impago');
+     if(!p_paid){
+       assert.equal((await rpc('domain_credit',{p_project:owner.restaurantId,p_order:order,p_invoice:'in_demo',p_note:'cn_demo',p_amount:250})).status,200);
+       await page.locator('[data-domains]').getByText('Actualizar solicitudes').click();
+       await card.getByText(/Notas de crédito.*2,50/).waitFor();
+       await card.getByText(/pendientes.*5,00/).waitFor();
+       await shot('abono');
+     }
    }
    assert.deepEqual(errors,[]);
    const video=page.video();await page.close();await video.saveAs(out+'/full-'+width+'.webm');
