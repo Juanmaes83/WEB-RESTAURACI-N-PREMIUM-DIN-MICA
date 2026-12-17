@@ -7,8 +7,8 @@ import {quotes,setRpcFactory,setUserResolver} from '../server/commerce-http.mjs'
 const {db,owners:[a,b],rpc,userResolver}=await fixture();
 setRpcFactory(()=>rpc);
 setUserResolver(userResolver);
-const body={action:'domain-demo',operation:'reserve',restaurantId:a.restaurantId,contactId:a.contactId,
-  host:'marea.es',requestId:randomUUID()};
+const body={action:'domain-demo',operation:'reserve',restaurantId:a.restaurantId,
+  host:'marea.es',profile:'company',confirmHolder:true,requestId:randomUUID()};
 async function post(authorization,patch={}){
  const req=Readable.from([Buffer.from(JSON.stringify({...body,...patch}))]);
  req.method='POST';
@@ -29,7 +29,13 @@ try{
  process.env.VERCEL_ENV='preview';
  assert.equal((await post()).status,401);
  assert.equal((await post(b.authorization,{userId:a.user})).status,403);
+ for(const patch of [{confirmHolder:false},{profile:'unknown'},{contactId:a.contactId}]){
+   assert.equal((await post(a.authorization,patch)).status,422);
+ }
  const r=await post(a.authorization);
+ assert.equal((await post(a.authorization)).id,r.id);
+ assert.equal((await post(a.authorization,{profile:'individual'})).status,409);
+ assert.equal((await db.query("select demo_tax_id from public.domain_contacts where demo_profile='company'")).rows[0].demo_tax_id,'DEMO-SL');
  assert.equal(r.status,200);
  assert.equal((await post(a.authorization,{operation:'advance',id:r.id})).state,'registration-pending');
  assert.equal((await post(a.authorization,{operation:'list'})).items[0].id,r.id);

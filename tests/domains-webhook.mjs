@@ -12,7 +12,7 @@ Object.assign(process.env,{BILLING_ENABLED:'1',DOMAIN_STRIPE_TEST:'1',ENABLE_DOM
  PUBLIC_BASE_URL:'https://studio.invalid',SUPABASE_URL:'https://fixture.supabase.co',SUPABASE_SECRET_KEY:'fixture'});
 setStoreFactory(()=>({}));
 const run=(operation,id)=>domainDemo({rpc,userResolver,stripe:{session:async()=>({id:'cs_test_demo',url:'https://checkout.stripe.com/demo'})}},
- a.authorization,{operation,restaurantId:a.restaurantId,host:'marea.es',requestId:randomUUID(),id});
+ a.authorization,{operation,restaurantId:a.restaurantId,host:'marea.es',profile:'company',confirmHolder:true,requestId:randomUUID(),id});
 try{
  const {id}=await run('reserve');
  assert.equal((await run('advance',id)).state,'checkout');

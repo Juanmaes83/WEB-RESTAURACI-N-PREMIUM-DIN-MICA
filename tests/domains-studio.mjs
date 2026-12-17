@@ -45,6 +45,15 @@ try{
    };
    await input.fill('marea.es');await input.press('Enter');
    await page.getByText(/205,00/).waitFor();await shot('precio');
+   const panel=page.locator('[data-domains]');
+   await panel.locator('select').selectOption('individual');
+   await panel.getByRole('checkbox').check();
+   await panel.locator('select').selectOption('company');
+   assert.ok(await panel.locator('[data-buy]').isDisabled());
+   await panel.getByRole('checkbox').check();
+   await panel.getByText(/DEMO-SL/).waitFor();
+   await panel.locator('[data-buy]').scrollIntoViewIfNeeded();
+   await shot('titular');
    await page.getByText('Simular contratación').click();
    await page.getByText(/Registro pendiente/).waitFor();await shot('pendiente');
    await page.reload();

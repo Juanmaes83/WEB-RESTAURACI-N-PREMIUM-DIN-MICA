@@ -48,6 +48,7 @@ export async function quotes(req,res){
     if(p.body.action==='domain-demo'){
       if(env('ENABLE_DOMAIN_PROVISIONING')!=='1'||env('VERCEL_ENV')==='production')
         return send(res,{status:503,ok:false,reason:'disabled'});
+      if(p.body.operation==='reserve'&&p.body.contactId!==undefined)return send(res,{status:422,reason:'holder'});
       const {domainDemo}=await import('./domains/persistent.mjs');
       const {testCheckout}=await import('./domains/checkout.mjs');
       const stripe=env('DOMAIN_STRIPE_TEST')==='1'?testCheckout(env('STRIPE_SECRET_KEY'),env('PUBLIC_BASE_URL')):null;

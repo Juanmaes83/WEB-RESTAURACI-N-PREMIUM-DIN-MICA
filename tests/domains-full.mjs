@@ -77,7 +77,7 @@ try{
      await page.locator('[data-domains]').scrollIntoViewIfNeeded();
    };
    await open();
-   const input=page.locator('[data-domains] input');
+   const input=page.locator('[data-domains] input:not([type=checkbox])');
    const shot=async label=>{
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
      await page.locator('[data-domains]').evaluate(el=>el.scrollIntoView({block:'center'}));await page.waitForTimeout(1200);
@@ -85,6 +85,15 @@ try{
    };
    await input.fill('marea.es');await input.press('Enter');
    await page.locator('[data-domains]').getByText(/205,00/).waitFor();await shot('precio');
+   const panel=page.locator('[data-domains]');
+   await panel.locator('select').selectOption('individual');
+   await panel.getByRole('checkbox').check();
+   await panel.locator('select').selectOption('company');
+   assert.ok(await panel.locator('[data-buy]').isDisabled());
+   await panel.getByRole('checkbox').check();
+   await panel.getByText(/DEMO-SL/).waitFor();
+   await panel.locator('[data-buy]').scrollIntoViewIfNeeded();
+   await shot('titular');
    const back=page.url();
    await page.locator('[data-domains]').getByText('Ir a Stripe de prueba').click();
    await page.waitForURL('https://checkout.stripe.com/test');

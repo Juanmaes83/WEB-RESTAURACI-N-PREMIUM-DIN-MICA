@@ -19,12 +19,27 @@ export function mount(panel,{token,projectId}){
  <p>Titular ficticio. No se cobra ni se registra un dominio real.</p>
  <form><label>Busca tu dominio<input required maxlength="67" placeholder="marea.es" autocapitalize="none"></label>
  <button>Consultar disponibilidad</button></form>
- <p role="status" aria-live="polite"></p><button hidden data-buy>Simular contratación</button>
+ <p role="status" aria-live="polite"></p>
+ <fieldset hidden data-holder style="min-width:0;margin:12px 0;padding:12px;border:1px solid #cad7d1;border-radius:10px">
+ <legend>Titular de prueba</legend>
+ <label>Tipo de titular<select style="width:100%;min-height:44px;font:inherit;color:#163d34;background:white">
+ <option value="">Elige un perfil</option><option value="company">Sociedad</option><option value="individual">Autónomo</option></select></label>
+ <div data-details></div>
+ <label><input type="checkbox" style="display:inline;width:18px;min-height:18px;vertical-align:middle"> Confirmo el titular ficticio</label>
+ </fieldset><button hidden data-buy>Simular contratación</button>
  <div data-orders></div><button data-refresh>Actualizar solicitudes</button>`;
  panel.append(box);
  const find=s=>box.querySelector(s),input=find('input'),live=find('[role=status]'),buy=find('[data-buy]'),orders=find('[data-orders]');
  let offer,busy=false,stripe=false;
- const reset=()=>{offer=null;buy.hidden=true;live.textContent=''};
+ const holder=find('[data-holder]'),profile=find('select'),confirmed=find('[type=checkbox]'),details=find('[data-details]');
+ const ready=()=>{buy.disabled=busy||!profile.value||!confirmed.checked};
+ profile.onchange=()=>{
+   confirmed.checked=false;
+   details.textContent=({company:'Marea Demo SL · NIF DEMO-SL · company@example.invalid',individual:'Alex Demo · NIF DEMO-AUT · individual@example.invalid'})[profile.value]||'';
+   ready();
+ };
+ confirmed.onchange=ready;
+ const reset=()=>{holder.hidden=true;profile.value='';profile.onchange();offer=null;buy.hidden=true;live.textContent=''};
  input.oninput=reset;
  async function call(operation,data={}){
    const response=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},
@@ -37,12 +52,12 @@ export function mount(panel,{token,projectId}){
  async function run(fn){
    if(busy)return;
    busy=true;
-   const lock=value=>box.querySelectorAll('input,button').forEach(el=>el.disabled=value);
+   const lock=value=>box.querySelectorAll('input,button,select').forEach(el=>el.disabled=value);
    lock(true);
    try{await fn()}catch(e){
      reset();orders.replaceChildren();
      live.textContent=errors[e.message]||'No se pudo confirmar el estado. Actualiza las solicitudes antes de continuar.';
-   }finally{busy=false;lock(false)}
+   }finally{busy=false;lock(false);ready()}
  }
  async function refresh(){
    const {items,stripeEnabled}=await call('list');stripe=stripeEnabled;
@@ -77,10 +92,10 @@ export function mount(panel,{token,projectId}){
      live.textContent=q.host+' disponible en el ensayo. Dominio '+euro(q.annualCents)+'/año · Alojamiento '+euro(q.monthlyCents)+'/mes. Primer año '+euro(q.annualCents+12*q.monthlyCents)+'.';
      if(stripe)live.textContent+=' Hoy 40 € de prueba, IVA del 21 % incluido (Península y Baleares). Después 15 € al mes. Renovación anual aparte.';
      offer={host:q.host,requestId:crypto.randomUUID()};
-     buy.hidden=false;
+     holder.hidden=false;buy.hidden=false;
    });
  };
- buy.onclick=()=>run(async()=>{if(offer)await advance((await call('reserve',offer)).id)});
+ buy.onclick=()=>run(async()=>{if(offer)await advance((await call('reserve',{...offer,profile:profile.value,confirmHolder:confirmed.checked})).id)});
  find('[data-refresh]').onclick=()=>run(async()=>{reset();await refresh()});
  return run(refresh);
 }

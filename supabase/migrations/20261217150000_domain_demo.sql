@@ -2,12 +2,15 @@
 create unique index domains_exclusive_test on public.domains(host)
   where mode='test' and status <> 'expired';
 
+alter table public.domain_contacts add column demo_profile text check (demo_profile in ('company','individual')),
+  add column demo_tax_id text, add unique(project_id,demo_profile);
+
 alter table public.domains add column stripe_test boolean not null default false,
   add column checkout_ref text unique;
 -- El servidor obtiene p_user de Auth en cada petición. Solo simulación.
 create function public.domain_demo(p_project uuid,p_user uuid,p_action text,
   p_host text default null,p_contact uuid default null,p_request uuid default null,
-  p_id uuid default null,p_fail text default null,p_ref text default null,p_active boolean default false)
+  p_id uuid default null,p_fail text default null,p_ref text default null,p_active boolean default false,p_profile text default null)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
   d public.domains;
@@ -36,10 +39,17 @@ begin
       return '{"status":200,"state":"free"}';
     end if;
     if p_contact is null then
-      insert into public.domain_contacts(id,project_id,holder,email)
-        values(p_project,p_project,'Titular de ensayo','studio@example.invalid')
-        on conflict (id) do nothing;
-      p_contact:=p_project;
+      if p_profile is null or p_profile not in ('company','individual') then
+        return '{"status":422,"reason":"holder"}';
+      end if;
+      insert into public.domain_contacts(project_id,holder,email,demo_profile,demo_tax_id)
+        values(p_project,case p_profile when 'company' then 'Marea Demo SL' else 'Alex Demo' end,
+          p_profile||'@example.invalid',p_profile,
+          case p_profile when 'company' then 'DEMO-SL' else 'DEMO-AUT' end)
+        on conflict (project_id,demo_profile) do nothing;
+      select id into p_contact from public.domain_contacts where project_id=p_project and demo_profile=p_profile;
+    elsif not exists(select from public.domain_contacts where id=p_contact and project_id=p_project and demo_profile is null) then
+      return '{"status":403,"reason":"contact"}';
     end if;
     perform 1 from public.domain_contacts where id=p_contact and project_id=p_project for share;
     if not found then return '{"status":403,"reason":"contact"}'; end if;
@@ -116,5 +126,5 @@ begin
     else 'configured' end where id=d.id;
   return jsonb_build_object('status',200,'state',case when step_name='ssl' then 'simulated' else 'next' end);
 end $$;
-revoke all on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text,text,boolean) from public,anon,authenticated;
-grant execute on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text,text,boolean) to service_role;
+revoke all on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text,text,boolean,text) from public,anon,authenticated;
+grant execute on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text,text,boolean,text) to service_role;

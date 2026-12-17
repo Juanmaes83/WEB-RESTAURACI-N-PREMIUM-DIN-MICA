@@ -72,3 +72,13 @@ Hipótesis de ensayo nacional. Se conservan 25 € y 15 € como precios finales
 Fuentes: [AEAT, tipos](https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html) y [territorio](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-02-introduccion/territorio-que-se-aplica-impuesto.html).
 
 node tests/domains-webhook.mjs usa firma local, HTTP real, Stripe simulado y PGlite. Primer intento rechazado por prefijo del secreto ficticio. Corregida la prueba. Pasaron firma falsa, modo real rechazado, pago pendiente, impuesto inesperado, Canarias, suscripción distinta, duplicados concurrentes y aviso diferido sin navegador. Pasaron también stripe, http, reserve, recovery y pg. Juanma puede revisar el desglose y el mensaje de IVA. Siguiente paso: prueba conjunta en sandbox sin retorno, verificando el aviso real y la cuota antes de dar por aceptada la fase.
+
+## Titular y revisión de dependencias · 17/12/2026
+
+Supabase no permitió consultar el proyecto autorizado ni listar sus migraciones. El navegador volvió a Organizaciones. Sin SQL remoto. Revalidar acceso al sandbox de Restaurant Studio y cotejar las migraciones antes de aplicar nada. No usar otros proyectos.
+
+Stripe sandbox tiene un destino de facturación activo. La versión que sirve Vercel, 934c5d4e, no contiene domainWebhook. Recibe checkout.session.completed pero falta checkout.session.async_payment_succeeded. Stripe Tax activo sin registros de prueba. No se modificaron destinos ni impuestos. Antes de probar en cuenta, verificar el destino autorizado con la versión correcta tras rotar el bypass, conservar los eventos existentes, añadir el diferido y validar fiscalidad. No desplegar desde este ensayo.
+
+Studio exige elegir sociedad o autónomo y confirmar después de cada cambio. El navegador solo envía el identificador de perfil y la confirmación. El servidor genera nombre, NIF de muestra no válido y correo ficticio. No introducir datos reales. Un perfil por tipo y proyecto. El servidor impide enviar un contactId por HTTP y rechaza reservas sin confirmación. Las migraciones de esta PR son para base desechable nueva. No reutilizar la firma SQL anterior.
+
+Validación local con PGlite, HTTP, Stripe simulado, webhook y Playwright. Juanma puede revisar full-390-titular y full-1280-titular, cambiar el perfil y confirmar que se deshabilita la compra. Pendientes validación de datos del registrador, privacidad, retención y datos reales del titular. Siguiente trabajo independiente en fase 2: pruebas de DNS, alojamiento y SSL con respuestas de prueba y sin efectuar escrituras externas.

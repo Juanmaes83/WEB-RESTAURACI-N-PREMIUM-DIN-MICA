@@ -22,7 +22,7 @@ try{
      status:'open',url:'https://checkout.stripe.com/test',...patch});
  });
  const run=(operation,provider=stripe)=>domainDemo({rpc,userResolver,stripe:provider},owner.authorization,{
-   operation,restaurantId:owner.restaurantId,host:'demo.es',requestId:randomUUID(),id:order,paid:true});
+   operation,restaurantId:owner.restaurantId,host:'demo.es',profile:'company',confirmHolder:true,requestId:randomUUID(),id:order,paid:true});
  order=(await run('reserve')).id;
  assert.equal((await run('advance')).state,'checkout');
  assert.equal((await run('advance',null)).status,503);

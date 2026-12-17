@@ -15,7 +15,7 @@ Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación,
 - [x] Fase 0 en pruebas. Publicación por dominio.
 - [ ] Fase 1 en #255. Tablas, RLS y reserva exclusiva probadas en PostgreSQL desechable. Falta validación en sandbox remoto.
 - [ ] Fase 2 en #255. Alta simulada con intento persistido antes de enviar. Tras perder respuesta solo consultar. Contrastar titular, dominio, operación y referencia. No pasar a DNS hasta active. Verificar asociación, alojamiento y SSL por separado. Faltan transportes externos.
-- [ ] Fase 3. Panel de ensayo en #255 con titular ficticio, buscador, contratación simulada y recuperación. Recorrido local de Studio completo probado. Checkout de prueba integrado en /api/quotes. Webhook firmado sin retorno probado con Stripe simulado. Falta prueba conectada, titular y conciliación de sesiones caducadas.
+- [ ] Fase 3. Panel de ensayo en #255 con selección y confirmación de titular ficticio (sociedad o autónomo), buscador, contratación simulada y recuperación. Recorrido local de Studio completo probado. Checkout de prueba integrado en /api/quotes. Webhook firmado sin retorno probado con Stripe simulado. Falta prueba conectada, titular real y conciliación de sesiones caducadas.
 - [ ] Fase 4. Renovación, baja, impago y alertas de saldo y certificado.
 - [ ] Fase 5. Recorrido completo, apagado y validación visual. Panel profesional y panel interno de margen con costes verificados.
 

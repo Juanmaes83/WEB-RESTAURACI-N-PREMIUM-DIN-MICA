@@ -58,6 +58,10 @@ export async function domainDemo({rpc,userResolver,failOnceAt,stripe,attachment=
   if(operation==='reserve'){
     if((contactId!==undefined&&!uuid(contactId))||!uuid(requestId))return invalid;
     if(contactId)args.p_contact=contactId;
+    else{
+      if(!['individual','company'].includes(body.profile)||body.confirmHolder!==true)return {status:422,reason:'holder'};
+      args.p_profile=body.profile;
+    }
     args.p_request=requestId;
     if(stripe)args.p_action='stripe-reserve';
   }
