@@ -27,7 +27,7 @@ export function summary(d,record){
   return [...lines,'Consulta en sala antes de pedir si tienes alergias.'];
 }
 // Piloto aislado por pestaña. No se exportan responsables al Project State.
-const key=d=>JSON.stringify(['kitchen11',new URLSearchParams(location.search).get('restaurant'),window.RestaurantStudioConfig.get('brand.name'),d.id]);
+const key=d=>JSON.stringify(['kitchen11',new URLSearchParams(location.search).get('restaurantSite')||document.documentElement.dataset.restaurantId||new URLSearchParams(location.search).get('restaurant'),window.RestaurantStudioConfig.get('brand.name'),d.id]);
 export function read(d){
   try{return JSON.parse(sessionStorage.getItem(key(d)))}catch{return null}
 }

@@ -1,0 +1,55 @@
+name: Carta, QR y alérgenos
+on:
+  pull_request:
+    paths:
+      - 'menu-paper.mjs'
+      - 'restaurant-reading.js'
+      - 'restaurant-reading.css'
+      - 'kitchen-review.mjs'
+      - 'vendor/qrcode-generator.js'
+      - 'tests/menu-paper-e2e.mjs'
+      - '.github/workflows/menu-paper.yml'
+permissions:
+  contents: read
+jobs:
+  paper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      QA_DIR: qa-paper
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.55.1 gsap@3.13.0
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils zbar-tools
+      - run: |
+          node tests/kitchen-review.mjs
+          node tests/kitchen-review-e2e.mjs
+          node tests/reading-menu-e2e.mjs
+          node tests/menu-paper-e2e.mjs
+      - name: Leer los QR y comprobar la confidencialidad del PDF
+        run: |
+          cd qa-paper
+          for pdf in 08-mesa 09-carta 12-hoja; do
+            pdftoppm -scale-to 1500 -png -singlefile "$pdf.pdf" "$pdf"
+            line=1
+            if [ "$pdf" = 08-mesa ]; then line=2; fi
+            test "$(zbarimg -q --raw -Sdisable -Sqrcode.enable "$pdf.png")" = "$(sed -n "${line}p" links.txt)"
+          done
+          pdftotext -layout 12-hoja.pdf hoja.txt
+          grep -q 'Leche' hoja.txt
+          grep -q 'Soja' hoja.txt
+          if grep -q 'PRIVADO-QA' hoja.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carta-qr-a4
+          path: qa-paper/
+          retention-days: 7

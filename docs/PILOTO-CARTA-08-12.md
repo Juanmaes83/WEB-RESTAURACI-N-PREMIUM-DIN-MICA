@@ -1,0 +1,22 @@
+# Piloto de carta · 17/12/2026
+
+[Plan y aceptación](https://docs.google.com/document/d/1ivIPls2qXT_hgPzpilgNg4HEYGT1d4EaSzidJ5KOyvo/edit?tab=t.1hxp8xlzsy0h) · [PDF, capturas, vídeo y registros](https://drive.google.com/file/d/1O-Md9sxcAsW5jkEXW-WUj4VK0YGwa6wz/view?usp=drivesdk)
+
+## 02 y 05 · Permisos y publicación
+
+La PR #257 pasó 22/22 workflows en 878d783. Se comprobó en el sandbox de Studio que existe restaurant_publish_preview y faltan las relaciones restaurant_project_members, restaurant_revision_log y restaurant_public_release. No aplicar candidatos directamente. En esquema transitorio independiente se adaptaron los checks de #257 y #196, sustituyendo las referencias a public, auth y storage por tablas de prueba y variables por identificadores ficticios. Primero pasó PGlite. Después pasó el ensayo en la base conectada con roles authenticated y anon. Se verificaron editor, publicador, tercero, revocación, publicación, cambio de precio, retorno a versión anterior y apagado. Resultado isolated_checks = passed. ROLLBACK confirmado por ausencia del esquema. Sin datos reales, cambios permanentes ni despliegue.
+
+Falta migración compatible con el esquema actual, dos sesiones de prueba en Studio, un visitante sin sesión, comprobación de caché y reversión del sitio servido. En Edge solo se localizó Atención. La proyección de #196 es un ensayo separado de la ruta de sitio. No habilitar ventas ni anunciar aceptación integral.
+
+## 08, 09 y 12 · Carta sencilla
+
+En una web pública de prueba abrir la ruta de la carta con restaurantSite y carta=lectura. En QR e impresión elegir toda la carta o un plato. El enlace para NFC se puede abrir y copiar. QR de mesa usa la selección. Los dos A4 enlazan la carta completa del mismo local. No incluyen parámetros de sesión ni de seguimiento. Los PDF del ZIP usan localhost y carecen de validez comercial.
+
+La revisión impresa identifica el contenido visible mediante una huella corta. La fecha es la de impresión. El aviso sobre comida sobrante es provisional. La hoja recoge todos los platos, incluso si hay filtro en pantalla. El filtro positivo busca presencia o posibles trazas y las preferencias revisadas. No se puede inferir ausencia. Los datos se leen del ensayo de cocina de la pestaña, aislados por restaurante. No hay publicación compartida de aprobaciones entre dispositivos. No usar con comensales hasta verificar la ficha 11, la proyección pública y el aviso.
+
+## Pruebas y relevo
+
+- Ejecutar node tests/menu-paper-e2e.mjs con Playwright y Chromium. El workflow menu-paper.yml comprueba los PDF con Poppler y ZBar. La API de sitio se simula. El enlace conservó el plato tras cambiar de 18 a 23 euros. Al retirarlo apareció la carta del mismo local.
+- Leídos los tres QR desde PDF. Revisado el nombre largo, importe, aviso, fecha y versión. Leche y trazas de soja coinciden con la hoja, el responsable ficticio queda fuera. Al cambiar la receta desaparece la coincidencia.
+- Pasaron las pruebas locales de carta sencilla, cocina, horarios y recorrido. Revisar compatibilidad de las PR #245–248 antes de fusionar. Continuar con validación en segundo diseño, papel físico, lectura en móvil externo y control de revisiones de cocina en servidor.
+- Juanma y cocina validan las recetas y el texto para llevar comida. El equipo técnico conserva el resto de la aceptación.

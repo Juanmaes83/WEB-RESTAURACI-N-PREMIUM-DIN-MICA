@@ -30,6 +30,7 @@
   const {phase}=await import('./restaurant-special.mjs');
   const en=new URLSearchParams(location.search).get('idioma')==='en'?await import('./menu-english.mjs'):null;
   const kitchen=await import('./kitchen-review.mjs');
+  const updatePaper=await import('./menu-paper.mjs').then(m=>m.attach(dialog,content)).catch(()=>()=>{});
   let timer;
   dialog.addEventListener('close',()=>clearTimeout(timer));
   const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
@@ -127,6 +128,7 @@
     // No perder el foco ni interrumpir una lectura por eventos ajenos a la carta.
     if(content.isEqualNode(draft))return;
     content.replaceChildren(...draft.childNodes);
+    updatePaper();
     if(active)(next||close).focus();
   }
   launch.onclick=()=>{render();dialog.showModal()};
