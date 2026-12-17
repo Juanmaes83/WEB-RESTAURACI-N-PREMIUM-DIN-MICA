@@ -3,7 +3,9 @@
   'use strict';
   const params = new URLSearchParams(location.search);
   const publication = params.get('restaurantPublication');
-  if (params.get('studioPreview') === '1' || (params.get('cloud') !== '1' && !publication)) return;
+  /* Dominio y hosting (fase 0): web publicada en público, sin sesión (?restaurantSite=<restaurante>) */
+  const site = params.get('restaurantSite');
+  if (params.get('studioPreview') === '1' || (params.get('cloud') !== '1' && !publication && !site)) return;
 
   const model = window.RestaurantProjectModel;
   const projectId = params.get('restaurant');
@@ -197,7 +199,27 @@
     });
   }
 
+  async function bootSite() {
+    document.documentElement.dataset.restaurantCloud = 'site';
+    try {
+      if (!idPattern.test(site)) fail('Esta dirección no corresponde a ninguna web.');
+      const response = await fetch('/api/quotes', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({restaurantId:site, action:'site'})});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) fail(response.status === 404 ? 'Esta web todavía no está publicada.' : 'La web no está disponible ahora mismo. Inténtalo en unos minutos.');
+      if (idPattern.test(data.projectId || '')) document.documentElement.dataset.restaurantId = data.projectId;
+      for (const [ref, url] of Object.entries(data.media || {})) if (/^https:\/\//.test(url)) mediaUrls.set(ref, url);
+      return {config: model.toRuntime(data.snapshot).config};
+    } catch (error) {
+      dialog.querySelector('#restaurant-cloud-title').textContent = 'Web no disponible';
+      status.textContent = error.message;
+      form.hidden = true;
+      dialog.showModal();
+      return new Promise(() => {});
+    }
+  }
+
   async function boot() {
+    if (site) return bootSite();
     document.documentElement.dataset.restaurantCloud = publication ? 'publication' : 'editor';
     dialog.showModal();
     try {
@@ -269,7 +291,7 @@
   }
 
   async function save(config, revision) {
-    if (publication || revision <= savedRevision) return;
+    if (publication || site || revision <= savedRevision) return;
     const snapshot = model.normalize({config});
     const [row] = await request(table('restaurant_projects', 'id=eq.' + draft.id + '&version=eq.' + draft.version), {
       method:'PATCH', prefer:'return=representation', body:{
@@ -355,7 +377,7 @@
 
   dialog.addEventListener('cancel', event => event.preventDefault());
   window.RestaurantCloudPreview = {
-    publication, boot, save, upload, projectUrls,
+    publication: publication || site, boot, save, upload, projectUrls,
     /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
     token, projectId:() => draft?.id || null,
     url:ref => mediaUrls.get(ref),

@@ -93,10 +93,11 @@ await ok('canje: 100 puntos = 5 €; repetir el mismo presupuesto no descuenta d
 
 await ok('caducan a los 12 meses: se retira lo que quede del alta más antigua (FIFO con canjes)',async()=>{
   const before=(await RW().sync(CU)).balance;                    /* 24 */
-  clock+=366*864e5;
+  /* los movimientos se fechan con la hora real de la base de datos (default now()): se caduca desde ahí */
+  const saved=clock;clock=Date.now()+366*864e5;
   const v=await RW().sync(CU);
   assert.equal(v.balance,0,JSON.stringify(v.moves));assert.ok(v.moves.some(m=>m.kind==='expire'));
-  clock-=366*864e5;assert.equal(before,24);
+  clock=saved;assert.equal(before,24);
 });
 
 await ok('panel del local y del cliente leen el mismo libro; tabla cerrada al navegador',async()=>{
