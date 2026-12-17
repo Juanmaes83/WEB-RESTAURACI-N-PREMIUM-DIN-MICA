@@ -323,6 +323,10 @@
     const info = panel.querySelector('[role=status]');
     const link = panel.querySelector('a');
     panel.hidden = false;
+    if (draft.owner_id && draft.owner_id === session?.user?.id) {
+      import('./studio-permissions.mjs').then(m => m.mount(panel, {request, table, projectId:draft.id, owner:draft.owner_id}))
+        .catch(() => { info.textContent = 'No se pudo cargar la gestión de permisos.'; });
+    }
     /* Selector de restaurante en la cabecera del Studio, visible desde cualquier panel */
     import('./studio-restaurants.mjs').then(m => m.mountSwitcher(document.querySelector('#studio .studio-titleline'), {
       request, table, nav, currentId:draft.id,

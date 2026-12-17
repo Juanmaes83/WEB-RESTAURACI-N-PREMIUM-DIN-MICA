@@ -107,7 +107,7 @@
     window.addEventListener('restaurant:dish-detail-close',onDetailClose);
     window.addEventListener('restaurant:product-detail-open',onDetailOpen);
     window.addEventListener('restaurant:product-detail-close',onDetailClose);
-    document.addEventListener('keydown',onKey,true);
+    window.addEventListener('keydown',onKey,true);
     watchVisual();
     root.dataset.order='ready';
   }
@@ -118,7 +118,7 @@
     window.removeEventListener('restaurant:dish-detail-close',onDetailClose);
     window.removeEventListener('restaurant:product-detail-open',onDetailOpen);
     window.removeEventListener('restaurant:product-detail-close',onDetailClose);
-    document.removeEventListener('keydown',onKey,true);
+    window.removeEventListener('keydown',onKey,true);
     visualObs?.disconnect();visualObs=null;
     Object.values(nodes).forEach(n=>n?.remove?.());
     $$('[data-order-block],.ord-ghost').forEach(n=>n.remove());

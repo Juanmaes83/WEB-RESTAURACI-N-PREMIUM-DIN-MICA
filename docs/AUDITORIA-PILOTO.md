@@ -52,7 +52,7 @@ P2 · 25 €/año más 15 €/mes, 205 € el primer año. Validar Connect, IVA,
 
 En cada avance registrar fecha, ficha, PR y commit, prueba, resultado, incidencia, responsable y siguiente paso. Solo cerrar al acreditar criterio y fusión en main. El código de ramas abiertas sigue pendiente de integración.
 
-17/12 · 01 y 06 con capturas y vídeo. Pedidos 60/68, siete comprobaciones con ERR_EMPTY_RESPONSE y una de Escape. 03 recuperó dos platos y dos imágenes sin modificar el segundo local en la prueba local.
+17/12 · PR #257. Pedidos pasó de 60/68 a 68/68 en dos ejecuciones. La bolsa captura Escape antes de la ficha. La prueba usa GSAP local, fuentes del sistema e imágenes de muestra. Pendiente comprobar recursos externos en Preview. Evidencias https://drive.google.com/file/d/1fjEb6kb-f078zn7nq8I1A5hqFKQXy78H/view?usp=drivesdk
 
 Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/view?usp=drivesdk
 
@@ -61,19 +61,19 @@ Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/
 | Ficha | Estado | Evidencia o dependencia | Responsable y siguiente paso |
 |---|---|---|---|
 | 01 Edición entre dos equipos | ✅ | #176 y RELEVO-ACTUAL, conflicto y copia en Chromium | Equipo · conservar prueba simultánea de precio y foto. |
-| 02 Permisos y registro de cambios | 🟡 | #179, roles SQL | Equipo · probar editor sin permiso de publicación y rastrear autor. |
+| 02 Permisos y registro de cambios | 🟡 | #257 · Studio y dos pruebas SQL aisladas | Equipo · validar roles y retirada en Preview con cuentas de prueba. |
 | 03 Copia y restauración por local | 🧪 | #178, restauración local en 5 ms | Equipo · repetir con copia del piloto y cotejar ambos locales. |
-| 04 Privacidad y servicios externos | 🟡 | #177, retirada del consentimiento de Maps | Juanma · aprobar inventario de servicios, licencias y costes tras revisión técnica. |
+| 04 Privacidad y servicios externos | 🟡 | #177 · rechazo y acceso a dirección verificados | Juanma · revisar inventario de proveedores y licencias. |
 | 05 Publicación pública controlada | 🟡 | #196 abierta, publicación de prueba | Equipo · comprobar visitante anónimo, caché, reversión y middleware. |
-| 06 Agotado en un toque | 🧪 | #180, vídeo de plato y vino correcto, suite 60/68 | Equipo · aislar errores de red y Escape, repetir cesta y reactivación. |
-| 07 Carta sencilla y navegable | 🧪 | #182 y #245 | Equipo · comprobar precio y disponibilidad con teclado y lector. |
+| 06 Agotado en un toque | 🧪 | #257 · 68/68 dos veces y vídeo de disponibilidad | Equipo · verificar CI y aceptar el cambio de Escape en la bolsa. |
+| 07 Carta sencilla y navegable | 🧪 | Seis platos, teclado, precio y agotado correctos | Equipo · validar lector de pantalla en dispositivo. |
 | 08 QR estable por carta y plato | 🔴 | Depende de publicación y navegación | Equipo · conservar QR al cambiar precios y retirar platos. |
 | 09 Impresión A4 y aviso al cliente | 🔴 | Falta QR estable | Equipo · imprimir A4 con nombres largos y comprobar precios y aviso. |
-| 10 Especiales del día y de temporada | 🧪 | #182 y #245 | Sala · probar inicio, caducidad y reposición manual. |
-| 11 Alérgenos y preferencias de dieta | 🔴 | Laboratorio de revisión de cocina | Juanma y cocina · validar recetas, retirar aprobación al editar ingredientes. |
+| 10 Especiales del día y de temporada | 🧪 | Nueve casos y bloqueo manual en Studio correctos | Sala · validar cambio de turno en el local. |
+| 11 Alérgenos y preferencias de dieta | 🔴 | Cambio de receta invalida la revisión en laboratorio | Juanma y cocina · validar ingredientes y alérgenos del local. |
 | 12 Filtros y hoja de alérgenos | 🔴 | Faltan 09 y 11 | Equipo · comparar filtros y hoja impresa en cada diseño. |
-| 13 Recorrido hasta la reserva o pedido | 🧪 | #182 y #245 | Equipo · separar clics de ventas y eliminar eventos repetidos. |
-| 14 Carta visible en buscadores | 🟡 | Modelo SEO y GEO | Equipo · contrastar HTML publicado con carta y precios. |
+| 13 Recorrido hasta la reserva o pedido | 🧪 | Prueba local separa clics, ventas y reservas confirmadas | Equipo · contrastar con el destino de reserva del piloto. |
+| 14 Carta visible en buscadores | 🟡 | SEO y GEO · 9/9 pruebas de núcleo | Equipo · contrastar HTML publicado con carta y precios. |
 | 15 Cartelería y escaparate | 🔴 | Faltan 09 y 10 | Sala · revisar márgenes y desaparición de ofertas caducadas. |
 | 16 Carta sonora por secciones | 🧪 | #182 y #246 | Equipo · recorrer secciones con VoiceOver y TalkBack. |
 | 17 Idiomas y glosario gastronómico | 🧪 | #182 y #247 | Equipo · invalidar traducción y audio al cambiar ingredientes. |
@@ -130,3 +130,11 @@ Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/
 | 68 Turnos y registro horario | ⚪ | Sin entrega localizada | Equipo · definir permisos y correcciones de fichaje. |
 | 69 Pantalla de cocina propia | 🟡 | FS12, studio-kitchen-ui | Cocina · comprobar recepción y alerta por pedido. |
 | 70 TPV y facturación propios | ⚪ | Estudio aplazado | Juanma · decidir viabilidad del TPV propio después del piloto. |
+
+## Relevo técnico · PR #257
+
+- 01. La descarga local se canceló con el directorio por defecto. Con downloadsPath explícito en Chromium pasó el flujo completo de dos contextos, precio, foto y copia JSON. No se alteró la prueba compartida.
+- 02. Proyecto → Equipo y permisos. El dueño asigna por UUID, consulta veinte revisiones y revoca. Un error obliga a consultar de nuevo. Se comprobaron interfaz simulada y PostgreSQL por separado. En PGlite pasaron ambos guiones de supabase/checks con las inclusiones expandidas. Se denegaron publicación del editor, escalada, acceso anónimo, lectura de terceros, escritura de fotos del publicador y acceso tras revocación. Historial por proyecto, autor, hora, versión y sección, sin guardar la carta. Falta acordar conservación. No ejecutar los candidatos en una base existente. Preparar migración revisada contra el esquema actual y comprobar sesiones conectadas, incluida la pérdida de acceso tras revocar.
+- 03–05. Recuperación y rechazo de Maps correctos en pruebas. Verificar publicación anónima, aislamiento, caché y reversión en #196.
+- 06. Repetir con node tests/class32-order-e2e.mjs y node tests/record-availability-video.mjs. Mantener todos los controles de consola. No se comprobó la disponibilidad de los CDN. Revisar Escape con la bolsa sobre la ficha en escritorio.
+- 07–15. Pasaron reading-menu, special-hours, kitchen-review, journey y seo-geo-core. 08, 09, 12 y 15 siguen condicionadas por las dependencias del índice. No se han certificado QR, impresión ni carta del local.
