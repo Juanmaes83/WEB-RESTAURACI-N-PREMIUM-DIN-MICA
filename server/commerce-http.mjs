@@ -159,11 +159,18 @@ export async function connectRoute(req,res){
 /* POST /api/kitchen  {restaurantId, action:'list'|'transition'|'since', ...} · personal con sesión de Supabase (FS08+FS12) */
 import {kitchenService} from './kitchen.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
+import {signAttention} from './atencion-link.mjs';
 export async function kitchen(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    if(p.body.action==='atencion-link'){
+      const rec=await ownerLookup(p.body.restaurantId);
+      if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
+      const link=signAttention(rec.id,p.body.name);
+      return send(res,link?{status:200,ok:true,link}:{status:503,ok:false,reason:'atencion'});
+    }
     const ctx=await p.rpc('quotes_context',{p_restaurant:p.body.restaurantId});
     const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
     const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});

@@ -8,19 +8,36 @@ function h(tag,attrs={},...kids){
   for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
   return n;
 }
-export function connectUrl({projectId,origin,name,base=ATENCION_URL}){
-  const u=new URL('/dashboard/conectar',base);
-  u.searchParams.set('restaurant',String(projectId));
-  u.searchParams.set('web',String(origin));
-  u.searchParams.set('name',String(name||'').trim().slice(0,80)||'Mi restaurante');
-  return u.href;
-}
-export function mount(panel,{projectId,origin=location.origin,name=window.RestaurantStudioConfig?.get?.('brand')?.name}={}){
+export function mount(panel,{projectId,token,name=window.RestaurantStudioConfig?.get?.('brand')?.name}={}){
   if(!panel||panel.querySelector('[data-atencion]')||!/^[0-9a-f-]{36}$/i.test(String(projectId||'')))return;
-  const href=connectUrl({projectId,origin,name});
+  const status=h('p',{role:'status'});
+  const button=h('button',{class:'rs-bill__cta',type:'button'},'Conectar WhatsApp e Instagram');
+  button.onclick=async()=>{
+    const tab=window.open('about:blank','_blank');
+    if(!tab){status.textContent='Permite abrir una pestaña para conectar.';return}
+    tab.opener=null;
+    button.disabled=true;
+    status.textContent='Comprobando permisos…';
+    try{
+      const response=await fetch('/api/kitchen',{
+        method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},
+        body:JSON.stringify({restaurantId:projectId,action:'atencion-link',name})
+      });
+      if(!response.ok)throw Error();
+      const {link}=await response.json();
+      if(!link?.sig||link.restaurant!==projectId)throw Error();
+      const url=new URL('/dashboard/conectar',ATENCION_URL);
+      url.search=new URLSearchParams(link);
+      tab.location.replace(url.href);
+      status.textContent='Continúa en Atención 24/7.';
+    }catch{
+      tab.close();
+      status.textContent='No se pudo conectar. Comprueba la sesión de dueño y la configuración.';
+    }finally{button.disabled=false}
+  };
   panel.append(h('section',{class:'rs-bill rs-atencion','data-atencion':'1','aria-labelledby':'rs-atencion-title'},
     h('header',{class:'rs-bill__head'},h('h4',{id:'rs-atencion-title'},'Atención 24/7 · WhatsApp e Instagram')),
     h('p',{class:'rs-bill__lead'},'Responde a tus clientes a cualquier hora con los datos reales de tu carta publicada: platos, precios, alérgenos, horario y enlaces para pedir o reservar.'),
-    h('a',{class:'rs-bill__cta',href,target:'_blank',rel:'noopener'},'Conectar WhatsApp e Instagram'),
+    button,status,
     h('p',{class:'rs-bill__note'},'Se abre en otra pestaña. La primera vez te pedirá entrar en Atención 24/7. Cada restaurante tiene su propio espacio, su bandeja y su botón para apagar el bot.')));
 }

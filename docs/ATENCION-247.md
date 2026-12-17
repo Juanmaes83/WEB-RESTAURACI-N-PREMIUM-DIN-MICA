@@ -30,17 +30,26 @@ Asistente de mensajes del restaurante. Vive en un proyecto aparte (fork de ZernF
 - **Pruebas:** `lib/restaurant-facts.test.ts` (vitest, 6 comprobaciones).
 
 ## Fase 3 · Conectar desde Studio
-- **Studio** (`studio-atencion.mjs`, en el panel del restaurante con sesión): el botón «Conectar WhatsApp e Instagram» abre en otra pestaña `restaurant-atencion-247.vercel.app/dashboard/conectar?restaurant=<id>&web=<esta web>&name=<marca>`. Por aquí no pasa ninguna clave.
+- **Studio** (`studio-atencion.mjs`, en el panel del restaurante con sesión): el botón «Conectar WhatsApp e Instagram» abre en otra pestaña `restaurant-atencion-247.vercel.app/dashboard/conectar`. Por aquí no pasa ninguna clave.
 - **Atención 24/7** (`/dashboard/conectar`, en el fork):
   - Si no hay sesión, pide entrar y vuelve solo a esa ruta (no redirige a otros sitios).
   - Después decide el espacio, siempre uno por restaurante: usa el suyo si ya existe; si no, enlaza el actual si está libre; si no, crea uno nuevo en el servidor. Nunca mezcla dos restaurantes.
   - Acaba en Canales con un aviso, para conectar WhatsApp o Instagram.
 - **Webs admitidas:** solo `https`. Opcionalmente, la lista `RESTAURANT_WEB_ORIGINS` del proyecto `restaurant-atencion-247` (recomendada antes de Producción).
 - **Pruebas:** `tests/atencion-247-ui.mjs` (Chrome) y, en el fork, `lib/restaurant-connect.test.ts`.
-- **Cuidado:** cualquiera con cuenta en Atención 24/7 podría enlazar un id de restaurante ajeno, pero solo vería datos que ya son públicos. Para Producción conviene un enlace firmado desde Studio (pendiente).
 
 ## Fase 4 · Español, marca y «Apagar bot»
 - El interruptor «Apagar bot» está arriba del todo en Ajustes y se guarda al momento. Apagado: los mensajes llegan a la Bandeja, pero no responde nadie automáticamente.
 - Marca «Atención 24/7 · Restaurant Studio», sin portada pública y fuera de los buscadores.
 - En español: entrar y registrarse (también los errores), menú, Ajustes, Equipo, Canales, Bandeja y lista de flujos. Fechas en formato español.
 - **Pendiente:** traducir por dentro el editor de flujos, Difusiones, Secuencias, Estadísticas, Captación y Plantillas.
+
+## Enlace firmado de prueba · 16/12/2026
+
+El botón pide a /api/kitchen la acción atencion-link con la sesión vigente. Solo se firma para el dueño del restaurante. La web debe tener RESTAURANT_CONNECT_ORIGIN con el origen HTTPS exacto y sin barra final. El dueño configura RESTAURANT_CONNECT_SECRET en ambos servidores con el mismo valor aleatorio de al menos 32 caracteres. En Atención debe incluir el origen en RESTAURANT_WEB_ORIGINS. Mantener el comercio apagado en producción.
+
+HMAC-SHA256 cubre la versión del protocolo, el restaurante, el origen, el nombre y la caducidad. La firma permite completar el acceso durante cinco minutos. No es de un solo uso. No compartir la URL completa ni registrarla en informes. Si caduca durante el inicio de sesión, volver a Studio y pulsar de nuevo. Sin configuración se rechaza la conexión.
+
+Pruebas con datos ficticios. En la web ejecutar node tests/atencion-247-link.mjs y node tests/atencion-247-ui.mjs. En el fork ejecutar npx vitest run, npx tsc --noEmit y npx eslint. Se comprobaron los dos módulos juntos en Node, el rechazo por permisos, el reintento y la pestaña sin acceso a la inicial en Chromium. 110 pruebas del fork pasaron, sin errores de tipos ni de lint. Quedan 45 avisos de lint.
+
+Juanma debe revisar el acceso con dos restaurantes de prueba cuando ambos servidores estén configurados. Verificar que cambiar de cuenta no enlaza espacios ajenos y que el enlace caducado no cambia datos. No conectar canales reales. Siguiente paso, revisar las pantallas pendientes en español.
