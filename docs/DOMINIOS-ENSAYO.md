@@ -124,3 +124,15 @@ domain_credit aplica notas internas en céntimos a facturas de prueba abiertas. 
 La baja exige confirmación y mantiene el servicio hasta la fecha indicada. Se puede volver atrás. Es una regla del ensayo del dominio y no cancela mensualidades ni genera reembolsos. No constituye un contrato legal.
 
 Pruebas domains-webhook y domains-full. Revisar condiciones y abono en móvil y escritorio. Una factura de 7,50 € con abono de 2,50 € deja 5 € pendientes. Se probaron duplicados, exceso, pago neto, abono total y rechazo a clientes directos. No aplicar las migraciones modificadas sobre versiones previas sin actualización incremental.
+
+## Relevo del 17/12/2026 · caducidad y devoluciones
+
+Se recuperaron del historial de restaurant-premium-sandbox las migraciones 20261217210000_domain_checkout_expiry y 20261217220000_domain_refund_receipts, ya aplicadas y verificadas con transacciones revertidas. No repetirlas en ese proyecto. El servidor usa las rutas existentes. Producción y compras quedan fuera del ensayo.
+
+Una reserva pendiente solo se libera si la consulta a Stripe confirma la misma sesión de prueba caducada y sin pago, suscripción, intento de pago ni recuperación. Una respuesta incompleta deja el caso en revisión. Se comprueba al reanudar y al recibir checkout.session.expired. La operación es idempotente y rechaza pedidos ya provisionados.
+
+Para conciliar refund.created y refund.updated se requiere firma, evento de prueba, estado succeeded, euros y metadatos domain_order, restaurant y domain_invoice. La factura debe tener registrado el mismo PaymentIntent por invoice.paid, con un único pago identificable. Se bloquean cruces de factura, reenvíos con importe alterado y exceso sobre el neto. La tabla de recibos no emite devoluciones, no modifica la deuda y no genera documentación fiscal. Las facturas con pagos múltiples o sin referencia verificable requieren revisión.
+
+Pruebas locales con Node, PGlite y datos ficticios en tests/domains-stripe.mjs, domains-webhook.mjs, domains-cycles.mjs y domains-infra.mjs. Se corrigieron las dependencias locales del árbol parcial incluyendo site_hosts y una carpeta temporal escribible. Playwright y Chromium pasaron domains-ui.mjs a 390 y 1280 px. Ocho capturas y dos vídeos revisados. Las pruebas ya forman parte de domains.yml. No se han lanzado Actions a mano.
+
+Juanma debe revisar la reserva en estado incierto y un abono de 5 € sobre una mensualidad de 15 €. Tras cobrar 10 €, dos devoluciones de 4 € y 6 € cubren todo el neto. Un céntimo adicional debe rechazarse. Stripe de prueba mostró la configuración fiscal activa sin registros. La creación del Checkout de ensayo no devolvió una sesión verificable. No se ha cobrado ni reembolsado dinero. Siguiente paso, verificar un Checkout de prueba con IVA, suscripción, factura con referencia de pago y devolución en el mismo entorno antes de fusionar. P3 sigue en las ramas integradas de #256 y zernflow #8.

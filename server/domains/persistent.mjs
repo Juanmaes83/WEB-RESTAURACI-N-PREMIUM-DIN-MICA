@@ -49,6 +49,10 @@ export async function domainDemo({rpc,userResolver,failOnceAt,stripe,interactive
           const saved=await rpc('domain_demo',{...args,p_id:id,p_host:session.id});
           if(saved.state!=='saved')return {status:409,reason:'review'};
         }
+        if(result.state==='verify' && session.expired && result.session===session.id){
+          const closed=await rpc('domain_checkout_expired',{p_project:restaurantId,p_order:id,p_session:session.id});
+          return {status:409,reason:closed.status===200?'closed':'review'};
+        }
         if(session.url)return {status:200,state:'checkout',url:session.url};
         if(!session.subscription)return {status:409,reason:'review'};
         Object.assign(args,{p_host:session.id,p_ref:session.subscription,p_active:true});

@@ -24,6 +24,8 @@ try{
  globalThis.fetch=async(url,options)=>{
    if(url==='https://api.stripe.com/v1/checkout/sessions/cs_test_demo')return Response.json({...session,...patch});
    if(url==='https://fixture.supabase.co/rest/v1/rpc/domain_invoice')return Response.json(await rpc('domain_invoice',JSON.parse(options.body)));
+   if(url==='https://fixture.supabase.co/rest/v1/rpc/domain_payment_receipt')return Response.json(await rpc('domain_payment_receipt',JSON.parse(options.body)));
+   if(url==='https://fixture.supabase.co/rest/v1/rpc/domain_checkout_expired')return Response.json(await rpc('domain_checkout_expired',JSON.parse(options.body)));
    assert.equal(url,'https://fixture.supabase.co/rest/v1/rpc/domain_test_event');
    return Response.json(await rpc('domain_test_event',JSON.parse(options.body)));
  };
@@ -36,6 +38,7 @@ try{
    return res.statusCode;
  };
  assert.equal(await post({},randomUUID()),400);
+ assert.equal(await post({type:'checkout.session.expired'}),409);
  assert.equal(await post({livemode:true}),400);
  assert.equal(await post({data:{object:{...session,payment_status:'unpaid'}}}),200);
  for(patch of [{payment_status:'unpaid'},{total_details:{amount_tax:0}},{customer_details:{address:{country:'ES',postal_code:'35001'}}},{subscription:'sub_other'}]){
@@ -89,8 +92,26 @@ try{
  assert.equal((await credit('cn_over',1001)).status,409);
  assert.equal(await invoice('in_D',true),409);
  assert.equal(await post({type:'invoice.paid',data:{object:{livemode:false,id:'in_D',currency:'eur',billing_reason:'subscription_cycle',
-   amount_due:1500,amount_paid:1000,status:'paid',parent:{subscription_details:{subscription:'sub_demo',metadata:session.metadata}}}}}),200);
+   amount_due:1500,amount_paid:1000,status:'paid',payments:{has_more:false,data:[{status:'paid',amount_paid:1000,payment:{type:'payment_intent',payment_intent:'pi_demo'}}]},parent:{subscription_details:{subscription:'sub_demo',metadata:session.metadata}}}}}),200);
  assert.equal((await account()).debtCents,0);
+ const refund=(changes={},type='refund.updated',key=secret)=>post({type,id:'evt_'+randomUUID(),data:{object:{
+   object:'refund',id:'re_first',status:'succeeded',amount:400,currency:'eur',payment_intent:'pi_demo',
+   metadata:{...session.metadata,domain_invoice:'in_D'},...changes}}},key);
+ assert.equal(await refund({},'refund.created',randomUUID()),400);
+ assert.equal(await refund({livemode:true}),400);
+ assert.equal(await refund({object:'charge'}),400);
+ assert.equal(await refund({status:'pending'}),200);
+ assert.equal(await refund({status:'failed'}),200);
+ assert.equal(await refund({payment_intent:'pi_other'}),409);
+ assert.equal(await refund({currency:'usd'}),409);
+ assert.equal(await refund({metadata:{...session.metadata,domain_invoice:'in_A'}}),409);
+ assert.equal(await refund({},'refund.created'),200);
+ assert.equal(await refund(),200);
+ assert.equal(await refund({amount:300}),409);
+ assert.equal(await refund({id:'re_second',amount:601}),409);
+ assert.equal(await refund({id:'re_second',amount:600}),200);
+ assert.equal((await account()).debtCents,0);
+ console.log('PASS devoluciones parciales y totales, límite neto y reenvío');
  await invoice('in_E',false);
  assert.equal((await credit('cn_full',1500,'in_E')).status,200);
  assert.equal((await account()).unpaid,0);
@@ -99,6 +120,18 @@ try{
  await assert.rejects(credit('cn_block',10),{code:'42501'});
  console.log('PASS abono parcial, duplicado, exceso, pago neto, abono total y acceso restringido');
  await db.exec('reset role');
+ assert.equal((await q('select sum(amount)::int as total from public.domain_test_refunds')).rows[0].total,1000);
  assert.equal((await q('select * from public.domain_test_events')).rows.length,2);
+ const expiryOwner=await domainDemo({rpc,userResolver,stripe:{}},a.authorization,{operation:'reserve',restaurantId:a.restaurantId,host:'vencido.es',profile:'company',confirmHolder:true,requestId:randomUUID()});
+ const expired={...session,id:'cs_test_expired',client_reference_id:expiryOwner.id,
+   metadata:{...session.metadata,domain_order:expiryOwner.id},status:'expired',payment_status:'unpaid',subscription:null,payment_intent:null,after_expiration:null};
+ await domainDemo({rpc,userResolver,stripe:{session:async()=>({id:expired.id,url:'https://checkout.stripe.com/demo'})}},a.authorization,
+   {operation:'advance',restaurantId:a.restaurantId,id:expiryOwner.id});
+ const previousFetch=globalThis.fetch;
+ globalThis.fetch=async(url,options)=>url==='https://api.stripe.com/v1/checkout/sessions/cs_test_expired'?
+   Response.json(expired):previousFetch(url,options);
+ for(let i=0;i<2;i++)assert.equal(await post({type:'checkout.session.expired',id:'evt_expired',data:{object:expired}}),200);
+ assert.equal((await q("select status from public.domains where id=$1",expiryOwner.id)).rows[0].status,'expired');
+ console.log('PASS caducidad por webhook firmado duplicado');
  console.log('PASS firma, IVA, cierre sin retorno, pago diferido y duplicados');
 }finally{await db.close()}

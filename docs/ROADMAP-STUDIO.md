@@ -13,14 +13,15 @@ Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación,
 
 ## P1 · Marca blanca
 - [x] Fase 0 en pruebas. Publicación por dominio.
-- [ ] Fase 1 en #255. Tablas, RLS y reserva exclusiva probadas en PostgreSQL desechable. Falta validación en sandbox remoto.
+- [ ] Fase 1 en #255. Tablas, RLS y reserva exclusiva probadas en PostgreSQL desechable. Migraciones registradas en Supabase de prueba. Falta repetir la carrera con dos propietarios en el entorno integrado.
 - [ ] Fase 2 en #255. Alta simulada con intento persistido antes de enviar. Tras perder respuesta solo consultar. Contrastar titular, dominio, operación y referencia. No pasar a DNS hasta active. DNS, asociación y vigencia SSL comprobados por separado en simulación. Faltan transportes externos.
-- [ ] Fase 3. Panel de ensayo en #255 con selección y confirmación de titular ficticio (sociedad o autónomo), buscador, contratación simulada y recuperación. Recorrido local de Studio completo probado. Checkout de prueba integrado en /api/quotes. Webhook firmado sin retorno probado con Stripe simulado. Falta prueba conectada, titular real y conciliación de sesiones caducadas.
+- [ ] Fase 3. Panel de ensayo en #255 con selección y confirmación de titular ficticio (sociedad o autónomo), buscador, contratación simulada y recuperación. Recorrido local de Studio completo probado. Checkout de prueba integrado en /api/quotes. Webhook firmado sin retorno probado con Stripe simulado. Caducidad verificada por consulta y webhook firmado en simulación. Falta prueba conectada y titular validado.
 - [x] Fase 4 en simulación. Renovación anual opcional, baja al vencimiento y alertas internas de saldo y SSL.
 - [ ] Programación periódica y envío de notificaciones. Impagos mensuales simulados en P2.
 - [ ] Fase 5. Recorrido completo, apagado y validación visual. Panel profesional probado con datos ficticios. Calculadora interna local. Pendiente rentabilidad con costes verificados.
 
 ## P2 · Facturación
+- [x] Conciliación de devoluciones de mensualidades con pago identificable en pruebas. Ver DOMINIOS-ENSAYO.md.
 - [x] Notas internas, abonos parciales y totales en facturas abiertas, confirmación de baja del dominio en ensayo.
 - [x] Ensayo de impagos, recuperación, prorrateos parciales y facturas anuladas sin duplicados.
 - [x] Precio provisional de .es y .com aprobado. 25 €/año y alojamiento 15 €/mes. Total 205 € el primer año.
@@ -29,9 +30,9 @@ Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación,
 - [ ] Conciliación de impagos, reintentos, devoluciones y condiciones de contratación.
 
 ## P3 · Atención 24/7
-- [ ] Probar #252 y [zernflow #7](https://github.com/Juanmaes83/zernflow/pull/7) conjuntamente con dos restaurantes, aislamiento y caducidad.
-- [ ] Traducir editor de flujos, Difusiones, Secuencias, Estadísticas, Captación, Plantillas y ficha de cliente.
-- [ ] Sincronizar clientes con consentimiento y quejas en Mensajes sin duplicados.
+- [ ] #252 y #7 integradas en #256 y [zernflow #8](https://github.com/Juanmaes83/zernflow/pull/8). Falta aceptación conjunta en Preview con las variables de firma y sincronización.
+- [x] En la PR #8 de Atención se tradujeron editor de flujos, Difusiones, Secuencias, Estadísticas, Captación, Plantillas y ficha de cliente.
+- [ ] Clientes con consentimiento y quejas sin duplicados probados localmente. Falta verificar el webhook externo, el reintento programado y dos restaurantes en Preview.
 - [ ] Juanma gestiona WhatsApp e Instagram. Piloto con datos reales autorizados.
 
 ## P4 · Pedidos
