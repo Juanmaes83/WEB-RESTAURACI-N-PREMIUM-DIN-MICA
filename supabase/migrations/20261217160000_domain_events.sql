@@ -41,6 +41,8 @@ begin
     case result->>'state'
       when 'next' then continue;
       when 'create','lookup' then ref_arg:=d.id::text;
+      when 'check-dns' then host_arg:='dns:'||d.host;
+      when 'check-ssl' then host_arg:='ssl:'||d.host;
       when 'check-attachment' then host_arg:=d.host;
       when 'simulated' then
         insert into public.domain_test_events(event_id,domain_id) values(p_event,d.id);

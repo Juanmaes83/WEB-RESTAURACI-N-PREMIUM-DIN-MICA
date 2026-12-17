@@ -30,6 +30,7 @@ jobs:
       - run: node tests/domains-pg.mjs
       - run: node tests/domains-model.mjs
       - run: node tests/domains-reserve.mjs
+      - run: node tests/domains-infra.mjs
       - run: node tests/domains-recovery.mjs
       - run: node tests/domains-http.mjs
       - run: node tests/domains-stripe.mjs

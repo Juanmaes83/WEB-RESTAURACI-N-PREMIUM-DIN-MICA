@@ -35,8 +35,11 @@ try{
  const restored=new PGlite({loadDataDir:await db.dumpDataDir()});
  try{
    await restored.exec('set role service_role');
-   const resume=()=>restored.query("select public.domain_demo($1,$2,'advance',p_id=>$3,p_host=>'demo.com') as r",[winner.restaurantId,winner.user,id]);
-   for(let i=0;i<3;i++)await resume();
+   const resume=(proof=null)=>restored.query("select public.domain_demo($1,$2,'advance',p_id=>$3,p_host=>$4) as r",[winner.restaurantId,winner.user,id,proof]);
+   for(const [stage,proof] of [['dns','dns:demo.com'],['attachment','demo.com'],['ssl','ssl:demo.com']]){
+     assert.equal((await resume()).rows[0].r.state,'check-'+stage);
+     await resume(proof);
+   }
    assert.equal((await resume()).rows[0].r.state,'simulated');
    assert.equal((await restored.query("select count(*)::int n from public.provisioning_logs where outcome='succeeded'")).rows[0].n,5);
  }finally{await restored.close()}

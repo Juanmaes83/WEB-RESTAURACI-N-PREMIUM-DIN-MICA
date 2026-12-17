@@ -66,7 +66,7 @@ export function mount(panel,{token,projectId}){
    for(const item of items){
      const card=document.createElement('article'),title=document.createElement('strong'),state=document.createElement('div');
      title.textContent=item.host;
-     state.textContent=({active:'Simulación completada. Sin publicación real.',pending:'Reserva temporal sin completar.',paid:'Registro pendiente de confirmación.'})[item.state]||'Configuración pendiente.';
+     state.textContent=({active:'Simulación completada. Sin publicación real.',pending:'Reserva temporal sin completar.',paid:'Registro pendiente de confirmación.',registered:'DNS pendiente de propagación.',configured:'Alojamiento pendiente de verificación.',certificate:'Certificado SSL pendiente de validación.'})[item.state]||'Configuración pendiente.';
      card.append(title,state);
      if(item.state!=='active'){
        const resume=document.createElement('button');

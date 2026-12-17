@@ -82,3 +82,11 @@ Stripe sandbox tiene un destino de facturación activo. La versión que sirve Ve
 Studio exige elegir sociedad o autónomo y confirmar después de cada cambio. El navegador solo envía el identificador de perfil y la confirmación. El servidor genera nombre, NIF de muestra no válido y correo ficticio. No introducir datos reales. Un perfil por tipo y proyecto. El servidor impide enviar un contactId por HTTP y rechaza reservas sin confirmación. Las migraciones de esta PR son para base desechable nueva. No reutilizar la firma SQL anterior.
 
 Validación local con PGlite, HTTP, Stripe simulado, webhook y Playwright. Juanma puede revisar full-390-titular y full-1280-titular, cambiar el perfil y confirmar que se deshabilita la compra. Pendientes validación de datos del registrador, privacidad, retención y datos reales del titular. Siguiente trabajo independiente en fase 2: pruebas de DNS, alojamiento y SSL con respuestas de prueba y sin efectuar escrituras externas.
+
+## DNS, alojamiento y SSL · 17/12/2026
+
+El ensayo interactivo avanza con Comprobar estado. DNS debe coincidir con el nombre y destino ficticio y estar propagado. La asociación exige confirmar proyecto y dominio. SSL exige nombre, emisor de ensayo, confianza y fechas válidas. Las comprobaciones son simuladas. El webhook de prueba responde a los tres pasos de forma sintética en SQL sin navegador. No se emiten certificados ni se publica la web.
+
+Probar node tests/domains-infra.mjs y revisar en Actions full-390 y full-1280 con sufijos dns, hosting y ssl. Verificar que se puede continuar sin repetir el pago ni el alta. Un reinicio del entorno interrumpió la primera grabación y se repitió la prueba. Siguiente paso independiente: simular vencimiento, renovación y alertas.
+
+Bloqueos confirmados. Supabase sigue denegando acceso. Verificar la organización y volver a autorizar solo el sandbox. Vercel sirve 934c5d4e en el destino de prueba. Tras rotar la protección y autorizar una vista previa con domainWebhook, actualizar el destino conservando eventos y añadir checkout.session.async_payment_succeeded. Stripe Tax tiene cero registros en pruebas. Configurar España solo en sandbox y validar cuota y domicilio antes de activar la integración. No modificar producción.

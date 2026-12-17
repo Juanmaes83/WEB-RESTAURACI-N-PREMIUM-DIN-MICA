@@ -104,6 +104,11 @@ try{
    await page.locator('[data-domains]').getByText(/Registro pendiente/).waitFor();await shot('pendiente');
    await page.reload({waitUntil:'domcontentloaded'});await open();
    await page.locator('[data-domains]').getByText(/Registro pendiente/).waitFor();await shot('recuperado');
+   for(const [step,label] of [['dns','DNS pendiente'],['hosting','Alojamiento pendiente'],['ssl','Certificado SSL pendiente']]){
+     await page.locator('[data-domains]').getByText('Comprobar estado').click();
+     await page.locator('[data-domains]').getByText(label,{exact:false}).waitFor();
+     await shot(step);
+   }
    await page.locator('[data-domains]').getByText('Comprobar estado').click();
    await page.locator('[data-domains]').getByText(/Simulación completada/).waitFor();await shot('final');
    assert.equal((await q("select * from public.provisioning_logs where step='register' and outcome='started'")).rows.length,1);

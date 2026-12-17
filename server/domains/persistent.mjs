@@ -4,12 +4,14 @@ import {sandbox} from './sandbox.mjs';
 const uuid=v=>typeof v==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(v);
 const invalid={status:422,reason:'invalid'};
 
+const simulatedDNS=async host=>({host,target:'edge.example.invalid',propagated:true});
+const simulatedTLS=async host=>({host,issuer:'demo',trusted:true,validFrom:Date.now()-60000,expires:Date.now()+86400000});
 const simulatedAttachment=async name=>({name,projectId:'demo',verified:true});
 
 // Respuesta normalizada de ensayo. No contactar al registrador.
 const simulatedRegistrar=async ({host,holder,operation})=>({host,holder,operation,domainID:operation,status:'active'});
 
-export async function domainDemo({rpc,userResolver,failOnceAt,stripe,attachment=simulatedAttachment,registrar=simulatedRegistrar},authorization,body){
+export async function domainDemo({rpc,userResolver,failOnceAt,stripe,interactive=false,dns=simulatedDNS,tls=simulatedTLS,attachment=simulatedAttachment,registrar=simulatedRegistrar},authorization,body){
   const user=await userResolver(authorization);
   if(!uuid(user?.id)||!user.emailVerified)return {status:401,reason:'session'};
   const {restaurantId,operation,contactId,requestId,id,host}=body;
@@ -18,9 +20,24 @@ export async function domainDemo({rpc,userResolver,failOnceAt,stripe,attachment=
   if(operation==='list')return {...await rpc('domain_demo',args),stripeEnabled:!!stripe};
   if(operation==='advance'){
     if(!uuid(id))return invalid;
-    for(let i=0;i<10;i++){
+    for(let i=0;i<14;i++){
       const result=await rpc('domain_demo',{...args,p_id:id,p_fail:failOnceAt||null});
       delete args.p_host;delete args.p_active;delete args.p_ref;
+      if(interactive&&['register','dns','attach'].includes(result.completed))
+        return {status:200,state:'provisioning'};
+      if(['check-dns','check-ssl'].includes(result.state)){
+        const step=result.state.slice(6);
+        let report;
+        try{report=await (step==='dns'?dns:tls)(result.host)}catch{return {status:200,state:'unknown',failed:step}}
+        const now=Date.now();
+        const ready=report?.host===result.host&&(step==='dns'
+          ? report.target==='edge.example.invalid'&&report.propagated===true
+          : report.issuer==='demo'&&report.trusted===true&&Number.isFinite(report.validFrom)&&report.validFrom<=now&&
+            Number.isFinite(report.expires)&&report.expires>now);
+        if(!ready)return {status:200,state:'waiting',failed:step};
+        args.p_host=step+':'+result.host;
+        continue;
+      }
       if(['checkout','verify'].includes(result.state)){
         if(!stripe)return {status:503,reason:'disabled'};
         const session=await stripe.session({id,projectId:restaurantId,host:result.host,ref:result.session});

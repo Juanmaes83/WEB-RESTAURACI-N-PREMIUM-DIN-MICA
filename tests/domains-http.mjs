@@ -40,6 +40,10 @@ try{
  assert.equal((await post(a.authorization,{operation:'advance',id:r.id})).state,'registration-pending');
  assert.equal((await post(a.authorization,{operation:'list'})).items[0].id,r.id);
  assert.deepEqual((await post(b.authorization,{operation:'list',restaurantId:b.restaurantId})).items,[]);
+ for(const state of ['registered','configured','certificate']){
+   assert.equal((await post(a.authorization,{operation:'advance',id:r.id})).state,'provisioning');
+   assert.equal((await post(a.authorization,{operation:'list'})).items[0].state,state);
+ }
  assert.equal((await post(a.authorization,{operation:'advance',id:r.id})).state,'simulated');
  delete process.env.ENABLE_DOMAIN_PROVISIONING;
  assert.equal((await post(a.authorization)).status,503);

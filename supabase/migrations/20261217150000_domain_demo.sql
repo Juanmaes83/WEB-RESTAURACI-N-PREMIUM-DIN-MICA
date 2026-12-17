@@ -23,7 +23,9 @@ begin
 
   if p_action='list' then
     return jsonb_build_object('status',200,'items',coalesce((
-      select jsonb_agg(jsonb_build_object('id',id,'host',host,'state',status,'stripe',stripe_test) order by created_at desc)
+      select jsonb_agg(jsonb_build_object('id',id,'host',host,'state',case when status='configured' and exists(
+        select from public.provisioning_logs l where l.domain_id=domains.id and l.step='attach' and l.outcome='succeeded'
+      ) then 'certificate' else status end,'stripe',stripe_test) order by created_at desc)
       from public.domains where project_id=p_project and mode='test'
         and status not in ('expired','cancelled')
         and (status<>'pending' or expires_at is null or expires_at>clock_timestamp())
@@ -113,6 +115,9 @@ begin
     if p_active is not true then return '{"status":200,"state":"registration-pending"}'; end if;
   end if;
   -- p_host solo procede del lector de respuesta del servidor al avanzar.
+  if step_name in ('dns','ssl') and p_host is distinct from (step_name||':'||d.host) then
+    return jsonb_build_object('status',200,'state','check-'||step_name,'host',d.host);
+  end if;
   if step_name='attach' and p_host is distinct from d.host then
     return jsonb_build_object('status',200,'state','check-attachment','host',d.host);
   end if;
@@ -124,7 +129,7 @@ begin
   update public.domains set expires_at=null,status=case step_name
     when 'payment' then 'paid' when 'register' then 'registered' when 'ssl' then 'active'
     else 'configured' end where id=d.id;
-  return jsonb_build_object('status',200,'state',case when step_name='ssl' then 'simulated' else 'next' end);
+  return jsonb_build_object('status',200,'completed',step_name,'state',case when step_name='ssl' then 'simulated' else 'next' end);
 end $$;
 revoke all on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text,text,boolean,text) from public,anon,authenticated;
 grant execute on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text,text,boolean,text) to service_role;
