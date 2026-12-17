@@ -24,22 +24,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save --ignore-scripts @electric-sql/pglite@0.6.3 playwright@1.55.0
+      - run: npm install --no-save --ignore-scripts @electric-sql/pglite@0.6.3 playwright@1.55.0 gsap@3.13.0
       - run: node tests/domains-pg.mjs
       - run: node tests/domains-model.mjs
       - run: node tests/domains-reserve.mjs
       - run: node tests/domains-recovery.mjs
       - run: node tests/domains-http.mjs
+      - run: node tests/domains-stripe.mjs
       - run: bash tests/domains-race.sh
       - run: npx playwright install --with-deps chromium
       - run: node tests/domains-ui.mjs
       - run: node tests/domains-studio.mjs
+      - run: node tests/domains-full.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dominios-ensayo
           path: |
             qa-domains/*.png
+            qa-domains/full-*.webm
             qa-domains/studio-*.webm
             qa-domains/390.webm
             qa-domains/1280.webm

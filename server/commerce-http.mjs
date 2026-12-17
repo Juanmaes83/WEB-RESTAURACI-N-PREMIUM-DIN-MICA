@@ -49,7 +49,10 @@ export async function quotes(req,res){
       if(env('ENABLE_DOMAIN_PROVISIONING')!=='1'||env('VERCEL_ENV')==='production')
         return send(res,{status:503,ok:false,reason:'disabled'});
       const {domainDemo}=await import('./domains/persistent.mjs');
-      return send(res,await domainDemo({rpc:p.rpc,userResolver,
+      const {testCheckout}=await import('./domains/checkout.mjs');
+      const stripe=env('DOMAIN_STRIPE_TEST')==='1'?testCheckout(env('STRIPE_SECRET_KEY'),env('PUBLIC_BASE_URL')):null;
+      if(env('DOMAIN_STRIPE_TEST')==='1'&&!stripe)return send(res,{status:503,reason:'disabled'});
+      return send(res,await domainDemo({rpc:p.rpc,userResolver,stripe,
         registrar:async r=>({...r,domainID:r.operation,status:r.state==='create'?'register-pending':'active'})},req.headers.authorization,p.body));
     }
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});

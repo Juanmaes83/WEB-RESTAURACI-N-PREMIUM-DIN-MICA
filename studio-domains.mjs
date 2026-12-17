@@ -23,7 +23,7 @@ export function mount(panel,{token,projectId}){
  <div data-orders></div><button data-refresh>Actualizar solicitudes</button>`;
  panel.append(box);
  const find=s=>box.querySelector(s),input=find('input'),live=find('[role=status]'),buy=find('[data-buy]'),orders=find('[data-orders]');
- let offer,busy=false;
+ let offer,busy=false,stripe=false;
  const reset=()=>{offer=null;buy.hidden=true;live.textContent=''};
  input.oninput=reset;
  async function call(operation,data={}){
@@ -33,7 +33,7 @@ export function mount(panel,{token,projectId}){
    if(!response.ok)throw Error(result.reason||String(response.status));
    return result;
  }
- const errors={invalid:'Escribe un dominio .es o .com sin www.',premium:'Los dominios premium están excluidos.',taken:'Dominio ocupado. Prueba otro nombre.',disabled:'Ensayo desactivado.',session:'Inicia sesión de nuevo.',owner:'Solo el propietario puede acceder.',closed:'Reserva caducada. Vuelve a buscar el dominio.'};
+ const errors={review:'Pago sin confirmar. No repitas la compra. Solicita revisión.',invalid:'Escribe un dominio .es o .com sin www.',premium:'Los dominios premium están excluidos.',taken:'Dominio ocupado. Prueba otro nombre.',disabled:'Ensayo desactivado.',session:'Inicia sesión de nuevo.',owner:'Solo el propietario puede acceder.',closed:'Reserva caducada. Vuelve a buscar el dominio.'};
  async function run(fn){
    if(busy)return;
    busy=true;
@@ -45,7 +45,8 @@ export function mount(panel,{token,projectId}){
    }finally{busy=false;lock(false)}
  }
  async function refresh(){
-   const {items}=await call('list');
+   const {items,stripeEnabled}=await call('list');stripe=stripeEnabled;
+   buy.textContent=stripe?'Ir a Stripe de prueba':'Simular contratación';
    orders.replaceChildren();
    for(const item of items){
      const card=document.createElement('article'),title=document.createElement('strong'),state=document.createElement('div');
@@ -54,7 +55,7 @@ export function mount(panel,{token,projectId}){
      card.append(title,state);
      if(item.state!=='active'){
        const resume=document.createElement('button');
-       resume.textContent=item.state==='pending'?'Continuar simulación':'Comprobar estado';
+       resume.textContent=item.state==='pending'?(item.stripe?'Consultar pago de prueba':'Continuar simulación'):'Comprobar estado';
        resume.onclick=()=>run(()=>advance(item.id));
        card.append(resume);
      }
@@ -64,6 +65,7 @@ export function mount(panel,{token,projectId}){
  async function advance(id){
    reset();
    const r=await call('advance',{id});
+   if(r.state==='checkout'){location.assign(r.url);return}
    live.textContent=r.state==='simulated'?'Proceso de prueba finalizado.':'Solicitud guardada. Puedes volver sin repetir la contratación.';
    await refresh();
  }
@@ -73,6 +75,7 @@ export function mount(panel,{token,projectId}){
      const q=await call('quote',{host:input.value});
      const euro=c=>(c/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
      live.textContent=q.host+' disponible en el ensayo. Dominio '+euro(q.annualCents)+'/año · Alojamiento '+euro(q.monthlyCents)+'/mes. Primer año '+euro(q.annualCents+12*q.monthlyCents)+'.';
+     if(stripe)live.textContent+=' Hoy 40 € de prueba. Después 15 € al mes. Renovación anual aparte.';
      offer={host:q.host,requestId:crypto.randomUUID()};
      buy.hidden=false;
    });

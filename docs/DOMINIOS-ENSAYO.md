@@ -51,3 +51,13 @@ Consultar marea.es, revisar 25 €/año, 15 €/mes y 205 € el primer año. Si
 Pasaron localmente pg, model, reserve, recovery y http. node tests/domains-studio.mjs prueba el módulo en una página aislada con el manejador HTTP real, Auth simulado y PGlite. A 390 y 1280 px se verificó un pago simulado y un solo inicio de alta tras recargar. Ocho PNG y dos vídeos revisados. No se ha aplicado SQL remoto.
 
 Juanma puede revisar precio, pendiente, recuperación y final en studio-*. Siguiente aceptación en el Studio completo con estilos, selector de restaurante y sesión de sandbox. Pendientes titular real y Stripe en pruebas. No fusionar hasta aceptación.
+
+## Studio completo y Stripe Checkout de prueba · 17/12/2026
+
+El ensayo móvil ocultaba el botón Studio. Se hace visible en el editor de ensayo con dominios=1. Se probaron la página completa y los módulos de Studio con MAREA, plantilla local, Auth y servicios externos simulados. Abrir Proyecto, buscar marea.es, revisar precio, ir a Stripe de prueba, volver y consultar el pago. Recargar con registro pendiente y comprobar estado. Revisar full-390 y full-1280 en Actions.
+
+Con DOMAIN_STRIPE_TEST=1 además de las opciones de ensayo previas, el servidor solo admite claves de prueba y PUBLIC_BASE_URL HTTPS. Sin activar en cuentas ni modificar variables. Sin función Vercel nueva. El titular sigue siendo ficticio. Una suscripción de alojamiento mensual de 15 € y una línea única de 25 € para el primer año del dominio suman 40 € iniciales. Primer año 205 €. La renovación anual no está automatizada. Importes provisionales sin configuración de impuestos.
+
+Una reserva de Stripe no admite el pago simulado aunque se quite la opción. El primer intento detiene la caducidad automática. Clave de idempotencia estable por pedido, sesión guardada y comprobación desde el servidor del importe, moneda, pedido, proyecto, suscripción y pago confirmado. Repetir la consulta no repite el pago. Sesión caducada o intento sin referencia tras 23 horas requiere conciliación. No liberar reservas con pago incierto.
+
+Pasaron node tests/domains-stripe.mjs y node tests/domains-full.mjs con respuestas Stripe simuladas, además de http, pg, reserve, recovery y model. El ensayo local usa GSAP 3.13 y Chromium. No se creó una sesión en la cuenta de Stripe. Falta definir el tratamiento fiscal antes de la prueba conectada. Falta webhook firmado para completar incluso si el usuario no vuelve, conciliación de expiraciones y prueba en sandbox. Sin cambios en producción. No aplicar las migraciones modificadas sobre versiones previas sin migración incremental.

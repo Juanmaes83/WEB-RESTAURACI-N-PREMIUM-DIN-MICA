@@ -9,17 +9,30 @@ const simulatedAttachment=async name=>({name,projectId:'demo',verified:true});
 // Respuesta normalizada de ensayo. No contactar al registrador.
 const simulatedRegistrar=async ({host,holder,operation})=>({host,holder,operation,domainID:operation,status:'active'});
 
-export async function domainDemo({rpc,userResolver,failOnceAt,attachment=simulatedAttachment,registrar=simulatedRegistrar},authorization,body){
+export async function domainDemo({rpc,userResolver,failOnceAt,stripe,attachment=simulatedAttachment,registrar=simulatedRegistrar},authorization,body){
   const user=await userResolver(authorization);
   if(!uuid(user?.id)||!user.emailVerified)return {status:401,reason:'session'};
   const {restaurantId,operation,contactId,requestId,id,host}=body;
   if(!uuid(restaurantId))return invalid;
   const args={p_project:restaurantId,p_user:user.id,p_action:operation};
-  if(operation==='list')return rpc('domain_demo',args);
+  if(operation==='list')return {...await rpc('domain_demo',args),stripeEnabled:!!stripe};
   if(operation==='advance'){
     if(!uuid(id))return invalid;
-    for(let i=0;i<7;i++){
+    for(let i=0;i<10;i++){
       const result=await rpc('domain_demo',{...args,p_id:id,p_fail:failOnceAt||null});
+      delete args.p_host;delete args.p_active;delete args.p_ref;
+      if(['checkout','verify'].includes(result.state)){
+        if(!stripe)return {status:503,reason:'disabled'};
+        const session=await stripe.session({id,projectId:restaurantId,host:result.host,ref:result.session});
+        if(result.state==='checkout'){
+          const saved=await rpc('domain_demo',{...args,p_id:id,p_host:session.id});
+          if(saved.state!=='saved')return {status:409,reason:'review'};
+        }
+        if(session.url)return {status:200,state:'checkout',url:session.url};
+        if(!session.subscription)return {status:409,reason:'review'};
+        Object.assign(args,{p_host:session.id,p_ref:session.subscription,p_active:true});
+        continue;
+      }
       if(['create','lookup'].includes(result.state)){
         const unknown={status:200,state:'unknown',failed:'register'};
         let reply;
@@ -46,6 +59,7 @@ export async function domainDemo({rpc,userResolver,failOnceAt,attachment=simulat
     if((contactId!==undefined&&!uuid(contactId))||!uuid(requestId))return invalid;
     if(contactId)args.p_contact=contactId;
     args.p_request=requestId;
+    if(stripe)args.p_action='stripe-reserve';
   }
   const result=await rpc('domain_demo',args);
   if(result.status!==200)return result;

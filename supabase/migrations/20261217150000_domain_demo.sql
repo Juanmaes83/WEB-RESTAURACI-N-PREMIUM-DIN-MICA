@@ -2,6 +2,8 @@
 create unique index domains_exclusive_test on public.domains(host)
   where mode='test' and status <> 'expired';
 
+alter table public.domains add column stripe_test boolean not null default false,
+  add column checkout_ref text unique;
 -- El servidor obtiene p_user de Auth en cada petición. Solo simulación.
 create function public.domain_demo(p_project uuid,p_user uuid,p_action text,
   p_host text default null,p_contact uuid default null,p_request uuid default null,
@@ -18,13 +20,13 @@ begin
 
   if p_action='list' then
     return jsonb_build_object('status',200,'items',coalesce((
-      select jsonb_agg(jsonb_build_object('id',id,'host',host,'state',status) order by created_at desc)
+      select jsonb_agg(jsonb_build_object('id',id,'host',host,'state',status,'stripe',stripe_test) order by created_at desc)
       from public.domains where project_id=p_project and mode='test'
         and status not in ('expired','cancelled')
-        and (status<>'pending' or expires_at>clock_timestamp())
+        and (status<>'pending' or expires_at is null or expires_at>clock_timestamp())
     ),'[]'::jsonb));
   end if;
-  if p_action in ('quote','reserve') then
+  if p_action in ('quote','reserve','stripe-reserve') then
     update public.domains set status='expired'
       where mode='test' and host=p_host and status='pending'
         and expires_at<=clock_timestamp();
@@ -41,12 +43,12 @@ begin
     end if;
     perform 1 from public.domain_contacts where id=p_contact and project_id=p_project for share;
     if not found then return '{"status":403,"reason":"contact"}'; end if;
-    insert into public.domains(project_id,contact_id,host,request_id,annual_cents,monthly_cents,expires_at,mode)
-      values(p_project,p_contact,p_host,p_request,2500,1500,clock_timestamp()+interval '15 minutes','test')
+    insert into public.domains(project_id,contact_id,host,request_id,annual_cents,monthly_cents,expires_at,mode,stripe_test)
+      values(p_project,p_contact,p_host,p_request,2500,1500,clock_timestamp()+interval '15 minutes','test',p_action='stripe-reserve')
       on conflict do nothing returning * into d;
     if not found then
       select * into d from public.domains where mode='test' and project_id=p_project
-        and request_id=p_request and host=p_host and contact_id=p_contact for update;
+        and stripe_test=(p_action='stripe-reserve') and request_id=p_request and host=p_host and contact_id=p_contact for update;
       if not found then return '{"status":409,"reason":"taken"}'; end if;
     end if;
   elsif p_action='advance' then
@@ -59,10 +61,25 @@ begin
     d.status:='expired';
   end if;
   if d.status in ('expired','cancelled') then return '{"status":409,"reason":"closed"}'; end if;
-  if p_action='reserve' then
+  if p_action in ('reserve','stripe-reserve') then
     return jsonb_build_object('status',200,'id',d.id,'state',d.status,'until',d.expires_at);
   end if;
 
+  if d.status='pending' and d.stripe_test then
+    if d.checkout_ref is null and p_host is null then
+      if d.created_at<clock_timestamp()-interval '23 hours' then return '{"status":409,"reason":"review"}'; end if;
+      update public.domains set expires_at=null where id=d.id;
+      return jsonb_build_object('state','checkout','host',d.host);
+    end if;
+    if d.checkout_ref is null and p_host like 'cs_test_%' then
+      update public.domains set checkout_ref=p_host where id=d.id;
+      return '{"status":200,"state":"saved"}';
+    end if;
+    if p_host is distinct from d.checkout_ref or p_active is not true or p_ref is null then
+      return jsonb_build_object('state','verify','session',d.checkout_ref);
+    end if;
+    update public.domains set stripe_subscription_ref=p_ref where id=d.id;
+  end if;
   -- Un paso por transacción. Ninguna llamada a proveedores.
   step_name:=case d.status when 'pending' then 'payment' when 'paid' then 'register'
     when 'registered' then 'dns' when 'configured' then
@@ -70,6 +87,7 @@ begin
         and outcome='succeeded') then 'ssl' else 'attach' end end;
   if step_name is null then return '{"status":200,"state":"simulated"}'; end if;
   if step_name='register' then
+    if p_host is not null then return '{"status":409,"reason":"review"}'; end if;
     if not exists(select from public.provisioning_logs where domain_id=d.id and step='register' and outcome='started') then
       insert into public.provisioning_logs(domain_id,step,operation_id,attempt,outcome)
         values(d.id,'register',d.request_id,1,'started');

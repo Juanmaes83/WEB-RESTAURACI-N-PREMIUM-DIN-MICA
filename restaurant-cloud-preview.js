@@ -8,6 +8,7 @@
   if (params.get('studioPreview') === '1' || (params.get('cloud') !== '1' && !publication && !site)) return;
 
   const model = window.RestaurantProjectModel;
+  if(params.get('dominios')==='1'&&!publication&&!site)document.querySelector('.topbar .studio-open')?.style.setProperty('display','inline-flex','important');
   const projectId = params.get('restaurant');
   const dialog = document.querySelector('#restaurant-cloud-dialog');
   const form = dialog.querySelector('form');
