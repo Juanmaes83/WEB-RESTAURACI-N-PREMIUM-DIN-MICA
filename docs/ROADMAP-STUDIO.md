@@ -17,14 +17,15 @@ Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación,
 - [ ] Fase 2 en #255. Alta simulada con intento persistido antes de enviar. Tras perder respuesta solo consultar. Contrastar titular, dominio, operación y referencia. No pasar a DNS hasta active. DNS, asociación y vigencia SSL comprobados por separado en simulación. Faltan transportes externos.
 - [ ] Fase 3. Panel de ensayo en #255 con selección y confirmación de titular ficticio (sociedad o autónomo), buscador, contratación simulada y recuperación. Recorrido local de Studio completo probado. Checkout de prueba integrado en /api/quotes. Webhook firmado sin retorno probado con Stripe simulado. Falta prueba conectada, titular real y conciliación de sesiones caducadas.
 - [x] Fase 4 en simulación. Renovación anual opcional, baja al vencimiento y alertas internas de saldo y SSL.
-- [ ] Programación periódica, notificaciones e impagos mensuales.
+- [ ] Programación periódica y envío de notificaciones. Impagos mensuales simulados en P2.
 - [ ] Fase 5. Recorrido completo, apagado y validación visual. Panel profesional probado con datos ficticios. Calculadora interna local. Pendiente rentabilidad con costes verificados.
 
 ## P2 · Facturación
+- [x] Ensayo de impagos mensuales y recuperación por factura sin duplicados.
 - [x] Precio provisional de .es y .com aprobado. 25 €/año y alojamiento 15 €/mes. Total 205 € el primer año.
 - [ ] Validar Stripe Connect en sandbox, compra pública y alta del profesional. Revisar comisión por pedido.
 - [ ] Validar en Stripe la suscripción mensual y el pago inicial con IVA incluido. Revisar registros fiscales y factura. Costes, margen real y panel interno.
-- [ ] Impagos, reintentos, renovación anual, cancelación, devoluciones y condiciones de contratación.
+- [ ] Conciliación de impagos, reintentos, devoluciones y condiciones de contratación.
 
 ## P3 · Atención 24/7
 - [ ] Probar #252 y [zernflow #7](https://github.com/Juanmaes83/zernflow/pull/7) conjuntamente con dos restaurantes, aislamiento y caducidad.

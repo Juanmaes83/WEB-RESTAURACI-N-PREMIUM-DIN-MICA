@@ -23,6 +23,7 @@ try{
  let patch={};
  globalThis.fetch=async(url,options)=>{
    if(url==='https://api.stripe.com/v1/checkout/sessions/cs_test_demo')return Response.json({...session,...patch});
+   if(url==='https://fixture.supabase.co/rest/v1/rpc/domain_invoice')return Response.json(await rpc('domain_invoice',JSON.parse(options.body)));
    assert.equal(url,'https://fixture.supabase.co/rest/v1/rpc/domain_test_event');
    return Response.json(await rpc('domain_test_event',JSON.parse(options.body)));
  };
@@ -46,6 +47,20 @@ try{
  assert.equal(await post({id:'evt_delayed',type:'checkout.session.async_payment_succeeded'}),200);
  assert.equal((await q("select * from public.domains where status='active'")).rows.length,1);
  assert.equal((await q("select * from public.provisioning_logs where outcome='succeeded'")).rows.length,5);
+ const invoice=(ref,paid,sub='sub_demo')=>post({id:'evt_'+randomUUID(),type:paid?'invoice.paid':'invoice.payment_failed',
+   data:{object:{livemode:false,id:ref,currency:'eur',billing_reason:'subscription_cycle',amount_due:1500,
+     amount_paid:paid?1500:0,status:paid?'paid':'open',parent:{subscription_details:{subscription:sub,metadata:session.metadata}}}}});
+ const account=async()=>(await run('list',id)).items[0];
+ const before=await account();
+ assert.equal(await invoice('in_A',false,'sub_other'),503);
+ for(const ref of ['in_A','in_A','in_B'])assert.equal(await invoice(ref,false),200);
+ assert.equal((await account()).unpaid,2);
+ await invoice('in_B',true);
+ await invoice('in_B',false);
+ assert.equal((await account()).unpaid,1);
+ await invoice('in_A',true);
+ assert.deepEqual(await account(),before);
+ console.log('PASS mensualidades duplicadas, pago posterior y aviso tardío');
  await db.exec('reset role');
  assert.equal((await q('select * from public.domain_test_events')).rows.length,2);
  console.log('PASS firma, IVA, cierre sin retorno, pago diferido y duplicados');

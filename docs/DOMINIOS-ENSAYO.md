@@ -102,3 +102,9 @@ node tests/domains-cycles.mjs verifica dos ejecuciones, un descuento, permisos, 
 Para el informe interno ejecutar node server/domains/margin.mjs > margen.html fuera de la carpeta publicada y abrir localmente. Con 10 € anuales de dominio, 4 € mensuales de alojamiento y 6 € anuales de comisiones ficticias, margen de 105,46 € antes de gastos generales. IVA redondeado por factura. No se lee información de clientes. Los costes son editables y no se guardan. tests/domains-margin.mjs cubre beneficio, pérdida y entradas inválidas.
 
 Revisión de Juanma: probar que desactivar conserva acceso hasta vencimiento y revisar hipótesis del coste. Siguiente tarea independiente: modelar impagos y recuperación de la mensualidad con eventos ficticios, sin confundir alojamiento mensual con renovación anual.
+
+## P2 · Mensualidades de ensayo
+
+La ruta de facturación firmada distingue los eventos invoice.payment_failed e invoice.paid de las mensualidades de alojamiento. Solo se aceptan pruebas de 15 € en EUR con metadatos de dominio, proyecto y suscripción vinculados. La primera factura se resuelve en Checkout. No se repiten cargos. Un impago posterior al pago de la misma factura no vuelve a generar deuda. Dos facturas pendientes se cuentan por separado. Sin suspensión del servicio ni modificación de la fecha de renovación.
+
+Pruebas en tests/domains-webhook.mjs y tests/domains-full.mjs. Revisar impago y al-dia en ambos tamaños. Actualizar solicitudes refleja el estado de la base de prueba. La migración 180000 se aplica después de 170000 en base desechable. La próxima entrega puede cubrir conciliación de facturas rectificadas, prorrateos y reglas de aviso. No se envían correos.

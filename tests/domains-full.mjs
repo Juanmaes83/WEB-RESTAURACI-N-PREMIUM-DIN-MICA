@@ -120,6 +120,12 @@ try{
    await card.getByText('Desactivar renovación').click();
    await page.getByText(/Baja al vencimiento/).waitFor();
    await shot('baja');
+   for(const p_paid of [false,true]){
+     assert.equal((await rpc('domain_invoice',{p_order:order,p_project:owner.restaurantId,p_subscription:'sub_demo',p_invoice:'in_demo',p_paid})).status,200);
+     await page.locator('[data-domains]').getByText('Actualizar solicitudes').click();
+     await card.getByText(/Mensualidades de alojamiento pendientes/).waitFor({state:p_paid?'hidden':'visible'});
+     await shot(p_paid?'al-dia':'impago');
+   }
    assert.deepEqual(errors,[]);
    const video=page.video();await page.close();await video.saveAs(out+'/full-'+width+'.webm');
    console.log('PASS Studio',width,'pendiente, recarga y recuperación sin duplicados');

@@ -68,6 +68,11 @@ export function mount(panel,{token,projectId}){
      title.textContent=item.host;
      state.textContent=({active:'Simulación completada. Sin publicación real.',pending:'Reserva temporal sin completar.',paid:'Registro pendiente de confirmación.',registered:'DNS pendiente de propagación.',configured:'Alojamiento pendiente de verificación.',certificate:'Certificado SSL pendiente de validación.'})[item.state]||'Configuración pendiente.';
      card.append(title,state);
+     if(item.unpaid>0){
+       const warning=document.createElement('p');
+       warning.textContent='Mensualidades de alojamiento pendientes en el ensayo: '+item.unpaid+'. El dominio conserva su vencimiento.';
+       card.append(warning);
+     }
      if(item.state==='cancelled'){
        state.textContent='Servicio de prueba vencido. El nombre sigue reservado.';
      }else if(item.state==='active'){

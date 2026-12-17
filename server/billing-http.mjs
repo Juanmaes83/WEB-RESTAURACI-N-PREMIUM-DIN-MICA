@@ -91,7 +91,9 @@ export async function webhook(req,res){
     return send(res,{status:400,error:'signature',detail:code});
   }
   try{
-    if(event.data?.object?.metadata?.domain_order){
+    const obj=event.data?.object;
+    if(obj?.metadata?.domain_order||obj?.parent?.subscription_details?.metadata?.domain_order||
+       obj?.subscription_details?.metadata?.domain_order){
       const {domainWebhook}=await import('./domains/webhook.mjs');
       const handled=await domainWebhook(event,process.env);
       if(handled)return send(res,handled);
