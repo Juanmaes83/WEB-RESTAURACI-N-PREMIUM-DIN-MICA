@@ -136,3 +136,7 @@ Para conciliar refund.created y refund.updated se requiere firma, evento de prue
 Pruebas locales con Node, PGlite y datos ficticios en tests/domains-stripe.mjs, domains-webhook.mjs, domains-cycles.mjs y domains-infra.mjs. Se corrigieron las dependencias locales del árbol parcial incluyendo site_hosts y una carpeta temporal escribible. Playwright y Chromium pasaron domains-ui.mjs a 390 y 1280 px. Ocho capturas y dos vídeos revisados. Las pruebas ya forman parte de domains.yml. No se han lanzado Actions a mano.
 
 Juanma debe revisar la reserva en estado incierto y un abono de 5 € sobre una mensualidad de 15 €. Tras cobrar 10 €, dos devoluciones de 4 € y 6 € cubren todo el neto. Un céntimo adicional debe rechazarse. Stripe de prueba mostró la configuración fiscal activa sin registros. La creación del Checkout de ensayo no devolvió una sesión verificable. No se ha cobrado ni reembolsado dinero. Siguiente paso, verificar un Checkout de prueba con IVA, suscripción, factura con referencia de pago y devolución en el mismo entorno antes de fusionar. P3 sigue en las ramas integradas de #256 y zernflow #8.
+
+### Incidencia CI 50160775671
+
+La prueba de Preview leyó la portada predeterminada de class4-config.js antes de verificar que MAREA estaba cargada. Se espera el proyecto creado, el cierre del diálogo y la marca del editor. Siguen vigentes las cuatro aserciones de imágenes de MAREA. Revisar la creación consecutiva de LÚMINA y MAREA tras iniciar sesión.

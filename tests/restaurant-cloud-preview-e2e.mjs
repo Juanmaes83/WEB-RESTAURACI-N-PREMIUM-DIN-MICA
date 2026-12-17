@@ -110,7 +110,14 @@ try {
   await login(first);
   for (const [name, motion] of [['LÚMINA', 'depth-carousel'], ['MAREA', 'elegant']]) {
     await first.getByRole('button', {name:'Nuevo restaurante · plantilla ' + name}).click();
-    await first.waitForURL(/restaurant=[^&]+/);
+    // El cambio de URL precede a la carga del borrador. No validar la portada por defecto.
+    await first.waitForURL(url => url.searchParams.has('restaurant'));
+    const selected = new URL(first.url()).searchParams.get('restaurant');
+    assert.equal(projects.get(selected)?.name, name);
+    await first.waitForFunction(expected =>
+      document.documentElement.dataset.restaurantCloud === 'editor' &&
+      document.querySelector('#restaurant-cloud-dialog')?.open === false &&
+      window.RestaurantStudioConfig?.get('brand.name') === expected, name);
     if (name === 'MAREA') {
       /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA */
       const media = await first.evaluate(async () => Promise.all(['hero', 'origin', 'atmosphere', 'chef'].map(async slot => {
