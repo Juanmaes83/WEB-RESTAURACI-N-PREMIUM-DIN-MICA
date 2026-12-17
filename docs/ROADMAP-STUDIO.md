@@ -2,12 +2,64 @@
 
 [Plan original](https://docs.google.com/document/d/1ivIPls2qXT_hgPzpilgNg4HEYGT1d4EaSzidJ5KOyvo/edit) · [Ensayo de dominios](DOMINIOS-ENSAYO.md) · [Relevo](RELEVO-ACTUAL.md)
 
-Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación, pruebas y aceptación en main antes de cerrar. Puede haber código parcial. No repetir cambios de ramas activas.
+### Restaurant Studio · Piloto comercial
+
+17 de diciembre de 2026 · Web main b815aa85 · 70 fichas
+
+Aceptación técnica documentada    1/70 (1,43 %)
+
+La 01 reúne fusión, prueba en dos equipos registrada en el relevo y repetición local. El porcentaje mide fichas cerradas con el mismo peso. El piloto aún requiere aceptación en el restaurante.
+
+✅ Terminada y fusionada · 1
+
+🧪 Implementada y pendiente de aceptación · 13
+
+🟡 Parcialmente desarrollada · 22
+
+🔴 Bloqueada · 18
+
+⚪ Sin comenzar · 16
+
+### Criterio de auditoría
+
+Se conserva el plan original. Una PR o un ensayo no bastan para cerrar. Bloqueada indica una dependencia concreta, aunque exista código. Sin comenzar significa que no se localizó entrega verificable en el material revisado.
+
+### Para vender, instalar y mantener
+
+1. Delimitar la oferta. Empezar por una carta mantenible con publicación reversible, QR, impresión y alérgenos revisados. Aplazar automatizaciones avanzadas.
+
+2. Instalar en pruebas. Verificar permisos (02), restauración (03), privacidad (04) y publicación (05). Preparar dos cuentas ficticias y comprobar que cada una solo ve su local.
+
+3. Ensayar el servicio. Repetir 06 y 07. Validar 08–12 con cocina y sala. Medir una retirada en menos de un minuto y diez cambios consecutivos coherentes en web, QR e impresión. Revisar 13–15 según alcance contratado.
+
+4. Entregar. Registrar formación, responsable de soporte, incidencias, copia y reversión. Exigir conformidad del local antes de abrir ventas.
+
+### Decisiones de Juanma
+
+Elegir local, responsables de sala y cocina, alcance y horario de soporte. Confirmar carta, alérgenos y derechos de imágenes. Privatizar ambos repositorios, rotar el bypass, revisar registro público y protección de contraseñas y decidir plan de Vercel antes del 23/12.
+
+Configurar secretos solo en el entorno de prueba correspondiente. Autorizar proveedores y canales cuando proceda. Los precios provisionales ya están aprobados. No se requiere otra aprobación de precios.
+
+### Pendientes técnicos transversales
+
+P3 · #256 de Studio y #8 de Atención incorporan #252 y #7. Verificar firma, dos locales, retirada del consentimiento, cola y reintentos sin duplicados en Preview. Evitar duplicar ramas.
+
+P1 · #255 simula registro, recuperación, DNS, SSL y bajas. Faltan prueba concurrente conectada, proveedores, ejecución periódica y avisos.
+
+P2 · 25 €/año más 15 €/mes, 205 € el primer año. Validar Connect, IVA, factura, renovación, impago y devolución en Stripe de prueba. Los abonos internos no acreditan reembolsos externos.
+
+### Seguimiento del equipo
+
+En cada avance registrar fecha, ficha, PR y commit, prueba, resultado, incidencia, responsable y siguiente paso. Solo cerrar al acreditar criterio y fusión en main. El código de ramas abiertas sigue pendiente de integración.
+
+17/12 · 01 y 06 con capturas y vídeo. Pedidos 60/68, siete comprobaciones con ERR_EMPTY_RESPONSE y una de Escape. 03 recuperó dos platos y dos imágenes sin modificar el segundo local en la prueba local.
+
+Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/view?usp=drivesdk
 
 ## P0 · Seguridad y estabilidad
 - [ ] Juanma conserva la decisión de privatizar ambos repositorios, aún públicos, rotar el bypass de Vercel y revisar la protección de contraseñas filtradas.
 - [ ] Tras rotación, revisar URL de webhooks y confirmar configuración de producción sin activar comercio. No se modificaron cuentas.
-- [ ] Consolidar PR abiertas por separado. Revisar 172, 173, 188, 196, 198, 199, 245–248, 252 y 255. No fusionar borradores.
+- [ ] Consolidar PR abiertas por separado. Revisar 172, 173, 188, 196, 198, 199, 245–248, 252, 255 y 256. No fusionar borradores.
 - [x] Revisar restaurant_publish_preview en migraciones locales. Verifica dueño y versión con bloqueo, referencias de fotos y search_path vacío. La RPC permite authenticated y comprueba identidad dentro. Probar en sandbox antes de cambiar permisos que usa el editor.
 - [ ] Mantener obligatoria la prueba del middleware antes de fusionar. Confirmar regla de rama y comprobar host ajeno, desconocido y web sin publicar.
 
@@ -42,76 +94,76 @@ Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación,
 - [ ] Mis fotos v2, alérgenos filtrables, carta PDF, textos legales, analítica sin cookies, dominio Resend y SMTP Supabase.
 
 ## P6 · Índice de aceptación
-Contrastar cada ficha con main y PR antes de desarrollarla. Adjuntar prueba, revisión de Juanma y siguiente acción antes de marcar. El índice conserva el orden original.
 
-- [ ] 01 Edición entre dos equipos
-- [ ] 02 Permisos y registro de cambios
-- [ ] 03 Copia y restauración por local
-- [ ] 04 Privacidad y servicios externos
-- [ ] 05 Publicación pública controlada
-- [ ] 06 Agotado en un toque
-- [ ] 07 Carta sencilla y navegable
-- [ ] 08 QR estable por carta y plato
-- [ ] 09 Impresión A4 y aviso al cliente
-- [ ] 10 Especiales del día y de temporada
-- [ ] 11 Alérgenos y preferencias de dieta
-- [ ] 12 Filtros y hoja de alérgenos
-- [ ] 13 Recorrido hasta la reserva o pedido
-- [ ] 14 Carta visible en buscadores
-- [ ] 15 Cartelería y escaparate
-- [ ] 16 Carta sonora por secciones
-- [ ] 17 Idiomas y glosario gastronómico
-- [ ] 18 Lectura fácil y pictogramas
-- [ ] 19 Braille bajo demanda
-- [ ] 20 Guía en lengua de signos
-- [ ] 21 Disponibilidad y reserva de mesa
-- [ ] 22 Confirmación y recordatorio
-- [ ] 23 Llegada por QR y asignación
-- [ ] 24 Resumen diario de sala
-- [ ] 25 Lista de espera y turnos alternativos
-- [ ] 26 Maridaje desde la bodega
-- [ ] 27 Grupos, empresas y eventos
-- [ ] 28 Encuesta posterior a la visita
-- [ ] 29 Respuestas a reseñas
-- [ ] 30 Recorrido de degustación y recuerdo
-- [ ] 31 Identidad visual y dossier de prensa
-- [ ] 32 Productores y procedencia
-- [ ] 33 Fotografías desde el móvil
-- [ ] 34 Campañas de temporada y redes
-- [ ] 35 Menú por foto o nota de voz
-- [ ] 36 Guía privada de servicio
-- [ ] 37 Apertura, cierre y averías
-- [ ] 38 Terraza y previsión meteorológica
-- [ ] 39 Ritmo de entrada a cocina
-- [ ] 40 Informe semanal del propietario
-- [ ] 41 Señal o garantía de reserva
-- [ ] 42 Extras antes de la visita
-- [ ] 43 Bonos y tarjetas regalo
-- [ ] 44 Entradas y cierre de eventos
-- [ ] 45 Recogida y tienda gourmet
-- [ ] 46 WhatsApp operativo oficial
-- [ ] 47 Ficha de Google y reseñas
-- [ ] 48 Historial y preferencias de clientes
-- [ ] 49 Boletines y recuperación de turnos
-- [ ] 50 Bandeja de atención unificada
-- [ ] 51 Referidos, hoteles y creadores
-- [ ] 52 Club y tarjeta digital
-- [ ] 53 Captación por NFC y wifi
-- [ ] 54 Consola para varios locales
-- [ ] 55 Automatizaciones internas
-- [ ] 56 Interfaz con TPV y reservas externas
-- [ ] 57 Bodega, compras y mermas
-- [ ] 58 Coste y rentabilidad por plato
-- [ ] 59 Previsión de cubiertos y preparación
-- [ ] 60 Pago en mesa, reparto y propina
-- [ ] 61 Ambiente sonoro en la web
-- [ ] 62 Radio, listas y avisos en sala
-- [ ] 63 Mesas con vista panorámica
-- [ ] 64 Asistente gastronómico y acceso de IA
-- [ ] 65 Agente de voz para reservas
-- [ ] 66 Registros de seguridad alimentaria
-- [ ] 67 Sensores de temperatura
-- [ ] 68 Turnos y registro horario
-- [ ] 69 Pantalla de cocina propia
-- [ ] 70 TPV y facturación propios
-
+| Ficha | Estado | Evidencia o dependencia | Responsable y siguiente paso |
+|---|---|---|---|
+| 01 Edición entre dos equipos | ✅ | #176 y RELEVO-ACTUAL, conflicto y copia en Chromium | Equipo · conservar prueba simultánea de precio y foto. |
+| 02 Permisos y registro de cambios | 🟡 | #179, roles SQL | Equipo · probar editor sin permiso de publicación y rastrear autor. |
+| 03 Copia y restauración por local | 🧪 | #178, restauración local en 5 ms | Equipo · repetir con copia del piloto y cotejar ambos locales. |
+| 04 Privacidad y servicios externos | 🟡 | #177, retirada del consentimiento de Maps | Juanma · aprobar inventario de servicios, licencias y costes tras revisión técnica. |
+| 05 Publicación pública controlada | 🟡 | #196 abierta, publicación de prueba | Equipo · comprobar visitante anónimo, caché, reversión y middleware. |
+| 06 Agotado en un toque | 🧪 | #180, vídeo de plato y vino correcto, suite 60/68 | Equipo · aislar errores de red y Escape, repetir cesta y reactivación. |
+| 07 Carta sencilla y navegable | 🧪 | #182 y #245 | Equipo · comprobar precio y disponibilidad con teclado y lector. |
+| 08 QR estable por carta y plato | 🔴 | Depende de publicación y navegación | Equipo · conservar QR al cambiar precios y retirar platos. |
+| 09 Impresión A4 y aviso al cliente | 🔴 | Falta QR estable | Equipo · imprimir A4 con nombres largos y comprobar precios y aviso. |
+| 10 Especiales del día y de temporada | 🧪 | #182 y #245 | Sala · probar inicio, caducidad y reposición manual. |
+| 11 Alérgenos y preferencias de dieta | 🔴 | Laboratorio de revisión de cocina | Juanma y cocina · validar recetas, retirar aprobación al editar ingredientes. |
+| 12 Filtros y hoja de alérgenos | 🔴 | Faltan 09 y 11 | Equipo · comparar filtros y hoja impresa en cada diseño. |
+| 13 Recorrido hasta la reserva o pedido | 🧪 | #182 y #245 | Equipo · separar clics de ventas y eliminar eventos repetidos. |
+| 14 Carta visible en buscadores | 🟡 | Modelo SEO y GEO | Equipo · contrastar HTML publicado con carta y precios. |
+| 15 Cartelería y escaparate | 🔴 | Faltan 09 y 10 | Sala · revisar márgenes y desaparición de ofertas caducadas. |
+| 16 Carta sonora por secciones | 🧪 | #182 y #246 | Equipo · recorrer secciones con VoiceOver y TalkBack. |
+| 17 Idiomas y glosario gastronómico | 🧪 | #182 y #247 | Equipo · invalidar traducción y audio al cambiar ingredientes. |
+| 18 Lectura fácil y pictogramas | 🧪 | #182 y #248 | Sala · comprobar comprensión sin depender del color. |
+| 19 Braille bajo demanda | ⚪ | Sin entrega localizada | Equipo · validar muestra braille con lectores. |
+| 20 Guía en lengua de signos | ⚪ | Sin entrega localizada | Equipo · probar guía sin sonido con usuarios signantes. |
+| 21 Disponibilidad y reserva de mesa | 🟡 | Laboratorio booking-cycle-21 | Equipo · intentar reservar la última mesa a la vez. |
+| 22 Confirmación y recordatorio | 🟡 | Laboratorio avisos-22 | Equipo · cancelar y verificar que se suprime el recordatorio. |
+| 23 Llegada por QR y asignación | 🟡 | Laboratorio llegadas-23 | Sala · escanear dos veces y verificar una asignación. |
+| 24 Resumen diario de sala | 🟡 | Laboratorio turno-24 | Equipo · conciliar fuentes y permisos por turno. |
+| 25 Lista de espera y turnos alternativos | 🟡 | Laboratorio espera-25 | Equipo · probar dos aceptaciones para una plaza. |
+| 26 Maridaje desde la bodega | 🧪 | #183, apagado por defecto | Sala · retirar vino y medir aceptación de sugerencias. |
+| 27 Grupos, empresas y eventos | 🔴 | Falta 09 | Equipo · verificar cantidades, disponibilidad y presupuesto. |
+| 28 Encuesta posterior a la visita | 🟡 | FS17 y #256, canales de contacto | Equipo · asignar quejas sin repetición y ofrecer reseña por igual. |
+| 29 Respuestas a reseñas | 🧪 | #181, review-replies-29 | Equipo · medir tiempo de respuesta y exigir aprobación. |
+| 30 Recorrido de degustación y recuerdo | 🔴 | Faltan 08 y 26 | Sala · comprobar que el recuerdo conserva el recorrido original. |
+| 31 Identidad visual y dossier de prensa | 🟡 | Identidad de Studio | Juanma · confirmar derechos para completar el dossier. |
+| 32 Productores y procedencia | 🧪 | #184 | Sala · verificar autorizaciones y enlaces de productores. |
+| 33 Fotografías desde el móvil | 🧪 | #185, photo-editor-33 | Equipo · comprobar persistencia en dos dispositivos. |
+| 34 Campañas de temporada y redes | 🔴 | Faltan 10 y 31 | Equipo · retirar campaña caducada y verificar derechos. |
+| 35 Menú por foto o nota de voz | ⚪ | Sin entrega localizada | Equipo · bloquear precios dudosos hasta revisión. |
+| 36 Guía privada de servicio | ⚪ | Sin entrega localizada | Cocina · validar notas privadas y versión de receta. |
+| 37 Apertura, cierre y averías | 🧪 | #186, tareas operativas | Sala · simular cierre incompleto y verificar alerta. |
+| 38 Terraza y previsión meteorológica | ⚪ | Sin entrega localizada | Sala · diseñar alternativa ante mal tiempo. |
+| 39 Ritmo de entrada a cocina | 🔴 | Faltan 21 y 24 | Cocina · impedir 14 más 3 entradas con límite 16. |
+| 40 Informe semanal del propietario | 🟡 | FS16, resumen diario | Equipo · conciliar siete días con el informe semanal. |
+| 41 Señal o garantía de reserva | 🔴 | Faltan 21 y 22 | Equipo · ensayar señal y devolución en Stripe de prueba. |
+| 42 Extras antes de la visita | 🔴 | Faltan 24 y 41 | Sala · cotejar extras al cambiar o cancelar mesa. |
+| 43 Bonos y tarjetas regalo | 🟡 | Diseño de caja regalo | Equipo · validar saldo y doble canje. |
+| 44 Entradas y cierre de eventos | 🔴 | Faltan 27 y 41 | Equipo · conciliar contrato, entradas y cierre. |
+| 45 Recogida y tienda gourmet | 🟡 | FS09 a FS11, pedidos | Equipo · probar franjas, reparto y agotados al pagar. |
+| 46 WhatsApp operativo oficial | 🔴 | #8 de Atención, canal pendiente | Juanma · autorizar WhatsApp empresarial cuando entre en alcance. |
+| 47 Ficha de Google y reseñas | 🔴 | Places sin gestión acreditada | Juanma · autorizar ficha de empresa y probar reseñas. |
+| 48 Historial y preferencias de clientes | 🟡 | FS14 y #256 | Equipo · probar retirada de consentimiento y aislamiento. |
+| 49 Boletines y recuperación de turnos | 🔴 | Faltan 24 y 48 | Equipo · detener envíos al llenar turno o retirar permiso. |
+| 50 Bandeja de atención unificada | 🟡 | FS17, #8 y #256 | Equipo · recuperar cola y evitar respuestas duplicadas. |
+| 51 Referidos, hoteles y creadores | ⚪ | Sin entrega localizada | Equipo · atribuir solo visitas comprobadas. |
+| 52 Club y tarjeta digital | 🟡 | FS15 | Equipo · probar 100 puntos por 5 € y máximo 200 por pedido. |
+| 53 Captación por NFC y wifi | ⚪ | Sin entrega localizada | Equipo · mantener acceso a carta al rechazar captación. |
+| 54 Consola para varios locales | 🟡 | Selector de restaurantes | Equipo · comprobar aislamiento al cambiar de local. |
+| 55 Automatizaciones internas | ⚪ | Automatizaciones aplazadas | Equipo · definir primer flujo y reintentos. |
+| 56 Interfaz con TPV y reservas externas | 🟡 | #187, square-56-pg | Equipo · verificar conciliación y repetición de webhook en pruebas. |
+| 57 Bodega, compras y mermas | 🔴 | Falta 56 | Equipo · impedir duplicar compras al repetir factura. |
+| 58 Coste y rentabilidad por plato | 🔴 | Falta 57 | Cocina · contrastar coste de tres recetas. |
+| 59 Previsión de cubiertos y preparación | ⚪ | Sin entrega localizada | Equipo · comparar previsión con histórico autorizado. |
+| 60 Pago en mesa, reparto y propina | 🔴 | Faltan 41 y 56 | Equipo · conciliar pagos parciales y propinas. |
+| 61 Ambiente sonoro en la web | 🟡 | #188 abierta | Equipo · validar permiso de audio y pausa durante locución. |
+| 62 Radio, listas y avisos en sala | ⚪ | Sin entrega localizada | Juanma · decidir si interesa reproducción con licencia. |
+| 63 Mesas con vista panorámica | ⚪ | Sin entrega localizada | Sala · vincular panorámica a mesa correcta. |
+| 64 Asistente gastronómico y acceso de IA | 🟡 | FS19, facts-247-pg | Equipo · rechazar ingredientes desconocidos y aislar locales. |
+| 65 Agente de voz para reservas | ⚪ | Sin entrega localizada | Equipo · definir derivación a una persona. |
+| 66 Registros de seguridad alimentaria | ⚪ | Sin entrega localizada | Cocina · definir registro de incidencias y correcciones. |
+| 67 Sensores de temperatura | ⚪ | Sin entrega localizada | Equipo · prever registro manual ante sensor averiado. |
+| 68 Turnos y registro horario | ⚪ | Sin entrega localizada | Equipo · definir permisos y correcciones de fichaje. |
+| 69 Pantalla de cocina propia | 🟡 | FS12, studio-kitchen-ui | Cocina · comprobar recepción y alerta por pedido. |
+| 70 TPV y facturación propios | ⚪ | Estudio aplazado | Juanma · decidir viabilidad del TPV propio después del piloto. |
