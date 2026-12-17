@@ -18,7 +18,7 @@ try{
      assert.equal(form.get('line_items[1][price_data][recurring][interval]'),'month');
    }else assert.ok(url.endsWith('/cs_test_demo'));
    return Response.json({id:'cs_test_demo',livemode:false,mode:'subscription',client_reference_id:order,
-     metadata:{restaurant:owner.restaurantId,domain_order:order},currency:'eur',amount_total:4000,
+     metadata:{restaurant:owner.restaurantId,domain_order:order},currency:'eur',amount_total:4000,automatic_tax:{status:'complete'},total_details:{amount_tax:694},customer_details:{address:{country:'ES',postal_code:'28001'}},
      status:'open',url:'https://checkout.stripe.com/test',...patch});
  });
  const run=(operation,provider=stripe)=>domainDemo({rpc,userResolver,stripe:provider},owner.authorization,{

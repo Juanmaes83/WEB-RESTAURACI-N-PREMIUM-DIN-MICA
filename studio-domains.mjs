@@ -75,7 +75,7 @@ export function mount(panel,{token,projectId}){
      const q=await call('quote',{host:input.value});
      const euro=c=>(c/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
      live.textContent=q.host+' disponible en el ensayo. Dominio '+euro(q.annualCents)+'/año · Alojamiento '+euro(q.monthlyCents)+'/mes. Primer año '+euro(q.annualCents+12*q.monthlyCents)+'.';
-     if(stripe)live.textContent+=' Hoy 40 € de prueba. Después 15 € al mes. Renovación anual aparte.';
+     if(stripe)live.textContent+=' Hoy 40 € de prueba, IVA del 21 % incluido (Península y Baleares). Después 15 € al mes. Renovación anual aparte.';
      offer={host:q.host,requestId:crypto.randomUUID()};
      buy.hidden=false;
    });

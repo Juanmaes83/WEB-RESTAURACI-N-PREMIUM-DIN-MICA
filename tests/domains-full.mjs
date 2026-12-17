@@ -32,7 +32,7 @@ try{
        order=new URLSearchParams(body).get('client_reference_id');
      }
      return Response.json({id:'cs_test_demo',livemode:false,mode:'subscription',client_reference_id:order,
-       metadata:{restaurant:owner.restaurantId,domain_order:order},currency:'eur',amount_total:4000,
+       metadata:{restaurant:owner.restaurantId,domain_order:order},currency:'eur',amount_total:4000,automatic_tax:{status:'complete'},total_details:{amount_tax:694},customer_details:{address:{country:'ES',postal_code:'28001'}},
        status:paid?'complete':'open',payment_status:paid?'paid':'unpaid',subscription:paid?'sub_demo':null,
        url:'https://checkout.stripe.com/test'});
    };

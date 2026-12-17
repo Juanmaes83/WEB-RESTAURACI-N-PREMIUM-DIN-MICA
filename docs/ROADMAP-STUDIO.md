@@ -15,16 +15,21 @@ Base b815aa85, PR #255. Una casilla abierta requiere contrastar implementación,
 - [x] Fase 0 en pruebas. Publicación por dominio.
 - [ ] Fase 1 en #255. Tablas, RLS y reserva exclusiva probadas en PostgreSQL desechable. Falta validación en sandbox remoto.
 - [ ] Fase 2 en #255. Alta simulada con intento persistido antes de enviar. Tras perder respuesta solo consultar. Contrastar titular, dominio, operación y referencia. No pasar a DNS hasta active. Verificar asociación, alojamiento y SSL por separado. Faltan transportes externos.
-- [ ] Fase 3. Panel de ensayo en #255 con titular ficticio, buscador, contratación simulada y recuperación. Recorrido local de Studio completo probado. Checkout de prueba integrado en /api/quotes. Pendientes sandbox Stripe, webhook y conciliación sin retorno.
+- [ ] Fase 3. Panel de ensayo en #255 con titular ficticio, buscador, contratación simulada y recuperación. Recorrido local de Studio completo probado. Checkout de prueba integrado en /api/quotes. Webhook firmado sin retorno probado con Stripe simulado. Falta prueba conectada, titular y conciliación de sesiones caducadas.
 - [ ] Fase 4. Renovación, baja, impago y alertas de saldo y certificado.
 - [ ] Fase 5. Recorrido completo, apagado y validación visual. Panel profesional y panel interno de margen con costes verificados.
 
 ## P2 · Facturación
 - [x] Precio provisional de .es y .com aprobado. 25 €/año y alojamiento 15 €/mes. Total 205 € el primer año.
-- [ ] Connect de prueba, suscripción, márgenes reales, impagos, facturas, renovaciones y condiciones de contratación y cancelación.
+- [ ] Validar Stripe Connect en sandbox, compra pública y alta del profesional. Revisar comisión por pedido.
+- [ ] Validar en Stripe la suscripción mensual y el pago inicial con IVA incluido. Revisar registros fiscales y factura. Costes, margen real y panel interno.
+- [ ] Impagos, reintentos, renovación anual, cancelación, devoluciones y condiciones de contratación.
 
 ## P3 · Atención 24/7
-- [ ] Revisar enlace firmado #252 y fork. Traducción, consentimiento de clientes, quejas y mensajes. Juanma gestiona WhatsApp e Instagram. Asistente con datos autorizados solo tras aprobación.
+- [ ] Probar #252 y [zernflow #7](https://github.com/Juanmaes83/zernflow/pull/7) conjuntamente con dos restaurantes, aislamiento y caducidad.
+- [ ] Traducir editor de flujos, Difusiones, Secuencias, Estadísticas, Captación, Plantillas y ficha de cliente.
+- [ ] Sincronizar clientes con consentimiento y quejas en Mensajes sin duplicados.
+- [ ] Juanma gestiona WhatsApp e Instagram. Piloto con datos reales autorizados.
 
 ## P4 · Pedidos
 - [ ] Franja, recogida o reparto, Club a 5 € por 100 puntos y máximo 200, Square, reservas y recordatorios.
