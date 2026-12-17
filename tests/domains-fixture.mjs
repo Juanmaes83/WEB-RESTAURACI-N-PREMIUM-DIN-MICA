@@ -20,7 +20,7 @@ export async function fixture(){
     const owner=owners.find(o=>o.authorization===headers.Authorization);
     return owner?Response.json({id:owner.user,email_confirmed_at:owner.unverified?null:'confirmed',is_anonymous:!!owner.anonymous}):new Response(null,{status:401});
   }});
-  const run=(owner,body,failOnceAt,attachment)=>domainDemo({rpc,userResolver,failOnceAt,attachment},owner.authorization,
+  const run=(owner,body,failOnceAt,attachment,registrar)=>domainDemo({rpc,userResolver,failOnceAt,attachment,registrar},owner.authorization,
     {restaurantId:owner.restaurantId,contactId:owner.contactId,...body});
   return {owners,run,db,q,rpc,userResolver};
 }

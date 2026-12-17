@@ -35,3 +35,9 @@ El paso de dos conexiones a PostgreSQL 16 pasó en la ejecución 50014033533 del
 Se añadieron lectores de respuestas con datos ficticios en server/domains/contracts.mjs y pruebas en domains-model.mjs. Para [DonDominio](https://dondominio.dev/es/api/docs/api/) se comprueba domain/check, un único nombre coincidente, disponibilidad y exclusión explícita de premium. Para [Vercel](https://vercel.com/docs/rest-api/reference/endpoints/projects/add-a-domain-to-a-project) se comprueban dominio, proyecto y verificación booleana. La verificación pendiente no confirma la asociación y la asociación no confirma SSL. Se usan en el simulador de modelo. El flujo persistente también exige la verificación simulada antes de registrar asociación y SSL. Se comprueba que un valor enviado por el navegador no desbloquea este paso.
 
 Siguiente paso de la fase 2: preparar las pruebas de registro y conciliación con respuestas inciertas del registrador, sin claves ni compras. Mantener el modo desconocido ante respuestas ambiguas y probar la conciliación antes de cualquier reenvío. La activación real queda fuera del ensayo.
+
+## Relevo posterior a 429e34b
+
+Ver [roadmap consolidado](ROADMAP-STUDIO.md). El nuevo ensayo persiste started antes del alta y recupera por consulta. Si la primera petición nunca salió, exige conciliación, sin reenvío automático. El proveedor por defecto devuelve datos sintéticos. No prueba la titularidad real. No aplicar sobre una base ya migrada sin versionar la nueva firma SQL. Se conserva el historial anterior como referencia.
+
+node tests/domains-recovery.mjs cubre respuesta perdida, estados pendientes, referencia ajena, finalización concurrente y permisos de publicación. Pasaron localmente también pg, model, reserve y http. Juanma debe revisar el tratamiento de una reserva sin confirmación. Próximo paso en Studio, mostrar pendiente y consultar sin repetir la compra. Sin cambios remotos en proveedores.

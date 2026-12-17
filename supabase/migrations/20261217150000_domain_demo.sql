@@ -5,7 +5,7 @@ create unique index domains_exclusive_test on public.domains(host)
 -- El servidor obtiene p_user de Auth en cada petición. Solo simulación.
 create function public.domain_demo(p_project uuid,p_user uuid,p_action text,
   p_host text default null,p_contact uuid default null,p_request uuid default null,
-  p_id uuid default null,p_fail text default null)
+  p_id uuid default null,p_fail text default null,p_ref text default null,p_active boolean default false)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
   d public.domains;
@@ -55,6 +55,21 @@ begin
       case when exists(select from public.provisioning_logs where domain_id=d.id and step='attach'
         and outcome='succeeded') then 'ssl' else 'attach' end end;
   if step_name is null then return '{"status":200,"state":"simulated"}'; end if;
+  if step_name='register' then
+    if not exists(select from public.provisioning_logs where domain_id=d.id and step='register' and outcome='started') then
+      insert into public.provisioning_logs(domain_id,step,operation_id,attempt,outcome)
+        values(d.id,'register',d.request_id,1,'started');
+      return jsonb_build_object('state','create','host',d.host,'operation',d.id,'holder',d.contact_id);
+    end if;
+    if p_ref is null then
+      return jsonb_build_object('state','lookup','host',d.host,'operation',d.id,'holder',d.contact_id,'ref',d.registrar_ref);
+    end if;
+    if d.registrar_ref is not null and d.registrar_ref<>p_ref then
+      return '{"status":409,"state":"unknown"}';
+    end if;
+    update public.domains set registrar_ref=p_ref where id=d.id;
+    if p_active is not true then return '{"status":200,"state":"registration-pending"}'; end if;
+  end if;
   -- p_host solo procede del lector de respuesta del servidor al avanzar.
   if step_name='attach' and p_host is distinct from d.host then
     return jsonb_build_object('status',200,'state','check-attachment','host',d.host);
@@ -69,5 +84,5 @@ begin
     else 'configured' end where id=d.id;
   return jsonb_build_object('status',200,'state',case when step_name='ssl' then 'simulated' else 'next' end);
 end $$;
-revoke all on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text) from public,anon,authenticated;
-grant execute on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text) to service_role;
+revoke all on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text,text,boolean) from public,anon,authenticated;
+grant execute on function public.domain_demo(uuid,uuid,text,text,uuid,uuid,uuid,text,text,boolean) to service_role;

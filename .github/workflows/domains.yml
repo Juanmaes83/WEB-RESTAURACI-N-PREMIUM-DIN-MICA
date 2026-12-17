@@ -26,6 +26,7 @@ jobs:
       - run: node tests/domains-pg.mjs
       - run: node tests/domains-model.mjs
       - run: node tests/domains-reserve.mjs
+      - run: node tests/domains-recovery.mjs
       - run: node tests/domains-http.mjs
       - run: bash tests/domains-race.sh
       - run: npx playwright install --with-deps chromium
