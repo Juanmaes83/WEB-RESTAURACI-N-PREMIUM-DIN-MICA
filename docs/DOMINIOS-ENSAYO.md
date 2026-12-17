@@ -26,4 +26,12 @@ Con Node 22 y dependencias de .github/workflows/domains.yml ejecutar node tests/
 
 Playwright intercepta /demo en tests/domains-demo.html y usa el servicio con PGlite. La prueba HTTP cubre el manejador por separado. Revisar en dominios-ensayo los PNG y WebM de 390 y 1280 px. Juanma puede revisar el aviso de reserva ajena, el plazo provisional y el reintento DNS. La interfaz aún no está integrada en Studio.
 
-Siguiente por orden de DOMINIOS-HOSTING.md: verificar contratos de DonDominio y Vercel con dobles de prueba, completar titular y pantalla de Studio, después webhook Stripe idempotente y conciliación ante respuesta incierta. Impedir que expire una reserva con pago real en curso. Faltan renovaciones, baja, alertas y SSL real. No habilitar ventas.
+Siguiente por orden de DOMINIOS-HOSTING.md: completar adaptadores de DonDominio y Vercel en pruebas, completar titular y pantalla de Studio, después webhook Stripe idempotente y conciliación ante respuesta incierta. Impedir que expire una reserva con pago real en curso. Faltan renovaciones, baja, alertas y SSL real. No habilitar ventas.
+
+## Contratos de proveedores y resultados de la segunda iteración
+
+El paso de dos conexiones a PostgreSQL 16 pasó en la ejecución 50014033533 del commit 0e94b0c0. Una respuesta 200 y otra 409, una sola fila. El índice es local a la plataforma y no reserva frente a otros registradores.
+
+Se añadieron lectores de respuestas con datos ficticios en server/domains/contracts.mjs y pruebas en domains-model.mjs. Para [DonDominio](https://dondominio.dev/es/api/docs/api/) se comprueba domain/check, un único nombre coincidente, disponibilidad y exclusión explícita de premium. Para [Vercel](https://vercel.com/docs/rest-api/reference/endpoints/projects/add-a-domain-to-a-project) se comprueban dominio, proyecto y verificación booleana. La verificación pendiente no confirma la asociación y la asociación no confirma SSL. Se usan en el simulador de modelo. El flujo persistente también exige la verificación simulada antes de registrar asociación y SSL. Se comprueba que un valor enviado por el navegador no desbloquea este paso.
+
+Siguiente paso de la fase 2: preparar las pruebas de registro y conciliación con respuestas inciertas del registrador, sin claves ni compras. Mantener el modo desconocido ante respuestas ambiguas y probar la conciliación antes de cualquier reenvío. La activación real queda fuera del ensayo.

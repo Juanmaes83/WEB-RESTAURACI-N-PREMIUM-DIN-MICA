@@ -55,6 +55,10 @@ begin
       case when exists(select from public.provisioning_logs where domain_id=d.id and step='attach'
         and outcome='succeeded') then 'ssl' else 'attach' end end;
   if step_name is null then return '{"status":200,"state":"simulated"}'; end if;
+  -- p_host solo procede del lector de respuesta del servidor al avanzar.
+  if step_name='attach' and p_host is distinct from d.host then
+    return jsonb_build_object('status',200,'state','check-attachment','host',d.host);
+  end if;
   select count(*)+1 into attempt_no from public.provisioning_logs where domain_id=d.id and step=step_name;
   failed:=coalesce(p_fail=step_name,false) and attempt_no=1;
   insert into public.provisioning_logs(domain_id,step,operation_id,attempt,outcome)

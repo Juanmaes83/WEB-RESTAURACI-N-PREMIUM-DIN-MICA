@@ -14,3 +14,21 @@ for(const step of ['payment','register','dns','attach','ssl']){
  assert.deepEqual(s.advance(id),result);
 }
 console.log('PASS cinco fallos simulados, recuperación y repetición sin duplicados');
+import {checkDonDominio,checkVercel} from '../server/domains/contracts.mjs';
+const host='demo.es';
+const data={name:host,punycode:host,tld:'es',available:true,premium:false};
+const reply={action:'domain/check',success:true,errorCode:0,responseData:{domains:[data]}};
+assert.equal(checkDonDominio(host,reply),'free');
+for(const patch of [{success:false},{errorCode:1},{action:'domain/create'},{responseData:{domains:[data,data]}},{responseData:null}]){
+ assert.equal(checkDonDominio(host,{...reply,...patch}),'unknown');
+}
+for(const patch of [{name:'otro.es'},{premium:undefined},{available:'true'},{punycode:'otro.es'},{tld:'com'}]){
+ assert.equal(checkDonDominio(host,{...reply,responseData:{domains:[{...data,...patch}]}}),'unknown');
+}
+const attached={name:host,projectId:'p1',verified:true};
+assert.equal(checkVercel(host,'p1',attached),'verified');
+assert.equal(checkVercel(host,'p1',{...attached,verified:false}),'verification-required');
+for(const patch of [{verified:'false'},{projectId:'p2'},{name:'otro.es'},{error:{}}]){
+ assert.equal(checkVercel(host,'p1',{...attached,...patch}),'unknown');
+}
+console.log('PASS contratos simulados, dominio, proyecto, premium y verificación pendiente');
