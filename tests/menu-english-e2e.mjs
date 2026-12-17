@@ -57,6 +57,23 @@ try{
  assert.doesNotMatch(original,/Reviewed prawn/);
  if(out){
    await page.screenshot({path:out+'/17-receta-cambiada.png'});
+ }
+ // Guardar un borrador de traducción no equivale a revisar la nueva receta.
+ await page.evaluate(async()=>{
+   const editor=document.createElement('div');
+   const {mount}=await import('/menu-english.mjs');
+   mount(editor);
+   editor.querySelector('textarea[name=name]').value='Draft prawn';
+   editor.querySelector('button').click();
+   const c=window.RestaurantStudioConfig;
+   c.set('dishes',structuredClone(c.get('dishes')));
+ });
+ assert.ok(await first.getByText('Receta modificada.',{exact:false}).isVisible());
+ assert.ok(!(await first.innerText()).includes(oldIngredients));
+ await play.click();
+ assert.match(await page.evaluate(()=>spoken[1]),/Receta modificada/);
+ if(out){
+   await page.screenshot({path:out+'/17-borrador.png'});
    const video=page.video();
    await page.close();
    await video.saveAs(out+'/17-idiomas.webm');

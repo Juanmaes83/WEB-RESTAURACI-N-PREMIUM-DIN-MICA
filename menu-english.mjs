@@ -68,7 +68,10 @@ export function mount(panel){
     if(!source(id)||version!==fingerprint(id)){refresh();return}
     const text=Object.fromEntries(Object.entries(inputs).map(([k,input])=>[k,input.value.trim()]));
     if(check.checked&&(!text.name||!text.short||!text.ingredients)){status.textContent='Completa nombre, descripción e ingredientes';return}
-    try{sessionStorage.setItem(key(id),JSON.stringify({text,version,approved:check.checked}));refresh()}
+    // Un borrador no valida el cambio de receta. Conservar la referencia anterior.
+    const previous=read(id);
+    const savedVersion=!check.checked&&previous&&recipeChanged(id)?previous.version:version;
+    try{sessionStorage.setItem(key(id),JSON.stringify({text,version:savedVersion,approved:check.checked}));refresh()}
     catch{status.textContent='No se pudo guardar en esta pestaña'}
   };
   document.addEventListener('restaurant:config-applied',()=>{
