@@ -8,7 +8,24 @@ export function attachVoice(dialog,content){
   const message=panel.querySelector('output');
   let index=0,active,paused=false;
   const rows=()=>[...content.querySelectorAll('details')];
+  const localVoice=language=>synth?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===language);
+  function watchVoices(language){
+    const update=()=>{
+      if(!dialog.open)return;
+      const lang=language==='en'?'inglés':'español';
+      message.textContent=localVoice(language)
+        ? 'Voz local disponible en '+lang+'. Pulsa «Leer carta» para empezar.'
+        : 'No hay voz local en '+lang+'. La carta sigue disponible en texto.';
+    };
+    update();
+    // Una voz puede aparecer después de abrir la carta. Nunca iniciar el audio por ese evento.
+    synth?.addEventListener?.('voiceschanged',update);
+    stopWatching=()=>synth?.removeEventListener?.('voiceschanged',update);
+  }
+  let stopWatching;
   function cancelSpeech(){
+    stopWatching?.();
+    stopWatching=null;
     if(active){
       active.onend=active.onerror=null;
       synth.cancel();
@@ -30,8 +47,8 @@ export function attachVoice(dialog,content){
     if(!row){reset();return}
     const english=row.querySelector('[data-approved="en"]');
     const language=english?'en':'es';
-    const voice=synth?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===language);
-    if(!voice){reset();message.textContent='No hay voz local en '+(english?'inglés':'español')+'. La carta sigue disponible en texto.';return}
+    const voice=localVoice(language);
+    if(!voice){reset();watchVoices(language);return}
     // Repetir y avanzar no deben desactivar momentáneamente el control enfocado.
     cancelSpeech();
     const title=row.closest('section').querySelector('h2').textContent;

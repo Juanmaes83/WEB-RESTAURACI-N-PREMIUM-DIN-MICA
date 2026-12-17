@@ -14,7 +14,7 @@ try{
    window.events=[];
    window.voices=[{localService:false,lang:'es-ES'}];
    window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};
-   Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>voices,speak:u=>{window.currentVoice=u;events.push(u.text)},pause:()=>events.push('pausa'),resume:()=>events.push('continúa'),cancel:()=>events.push('fin')}});
+   Object.defineProperty(window,'speechSynthesis',{value:Object.assign(new EventTarget(),{getVoices:()=>voices,speak:u=>{window.currentVoice=u;events.push(u.text)},pause:()=>events.push('pausa'),resume:()=>events.push('continúa'),cancel:()=>events.push('fin')})});
  });
  await page.goto(url+'/?carta=lectura&voz=local');
  const click=name=>page.getByRole('button',{name,exact:true}).click();
@@ -22,11 +22,26 @@ try{
  await page.getByText('No hay voz local',{exact:false}).waitFor();
  assert.deepEqual(await page.evaluate(()=>events),[]);
  await page.evaluate(()=>{
+   voices.push({localService:true,lang:'en-US'});
+   speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+ });
+ assert.match(await page.locator('.reading-voice output').innerText(),/No hay voz local en español/);
+ await page.evaluate(()=>{
    voices.push({localService:true,lang:'es-ES'});
+   speechSynthesis.dispatchEvent(new Event('voiceschanged'));
+ });
+ assert.match(await page.locator('.reading-voice output').innerText(),/Voz local disponible/);
+ assert.deepEqual(await page.evaluate(()=>events),[]);
+ assert.ok(await page.getByRole('button',{name:'Leer carta',exact:true}).evaluate(n=>n===document.activeElement));
+ if(out)await page.screenshot({path:out+'/16-voz-disponible.png'});
+ await page.evaluate(()=>{
    RestaurantStudioConfig.set('dishes',RestaurantStudioConfig.get('dishes').map((d,i)=>i?d:{...d,category:'Entrantes'}));
  });
  await page.locator('#reading-menu h2').nth(1).waitFor();
  await click('Leer carta');
+ const label=await page.locator('.reading-voice output').innerText();
+ await page.evaluate(()=>speechSynthesis.dispatchEvent(new Event('voiceschanged')));
+ assert.equal(await page.locator('.reading-voice output').innerText(),label);
  await click('Pausar');
  if(process.env.QA_DIR)await page.screenshot({path:process.env.QA_DIR+'/16-pausa.png'});
  const button=name=>page.getByRole('button',{name,exact:true});
