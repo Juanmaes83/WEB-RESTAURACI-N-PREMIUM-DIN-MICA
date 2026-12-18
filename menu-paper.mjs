@@ -41,8 +41,8 @@ export function attach(dialog,content){
   const tools=make('div'), label=make('label','Información de cocina '),filter=make('select');
   tools.className='paper-tools';
   filter.add(new Option('Toda la carta',''));
-  for(const name of groups.contains.slice(1))filter.add(new Option('Contiene o puede contener · '+name,name));
-  for(const name of groups.diets.slice(1))filter.add(new Option('Dieta · '+name,name));
+  for(const name of groups.contains.slice(1))filter.add(new Option(name,name));
+  for(const name of groups.diets.slice(1))filter.add(new Option(name,name));
   label.append(filter);
   const info=make('p'),note=make('p'),open=make('button','QR e impresión'),panel=make('div');
   info.setAttribute('role','status');
@@ -66,7 +66,8 @@ export function attach(dialog,content){
     for(const [i,b] of [...content.querySelectorAll('nav button')].entries())b.hidden=!!sections[i]?.hidden;
     const pending=rows.filter(r=>!r.valid).length;
     const count=rows.filter(r=>!r.node.hidden).length;
-    info.textContent=(value?count+(count===1?' coincidencia':' coincidencias')+' · ':'')+pending+(pending===1?' pendiente':' pendientes')+' de revisión. Consulta en sala antes de pedir.';
+    const selection=groups.diets.slice(1).includes(value)?'Dieta · ':'Contiene o puede contener · ';
+    info.textContent=(value?selection+value+' · '+count+(count===1?' coincidencia':' coincidencias')+' · ':'')+pending+(pending===1?' pendiente':' pendientes')+' de revisión. Consulta en sala antes de pedir.';
   }
   filter.onchange=apply;
   async function draw(){

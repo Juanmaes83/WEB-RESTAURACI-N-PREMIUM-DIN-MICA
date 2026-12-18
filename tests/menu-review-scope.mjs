@@ -36,13 +36,18 @@ try{
     sessionStorage.setItem(JSON.stringify(['kitchen11',id,'Bistró de prueba',d.id]),
       JSON.stringify(review(d,{approved:true,owner:'INTERNO',contains:['Leche'],traces:['Soja']})));
   },a);
-  for(const [site,width,count] of [[a,390,1],[b,390,0],[a,1280,1]]){
+  for(const [site,width,count] of [[a,320,1],[a,390,1],[b,390,0],[a,1280,1]]){
     await page.setViewportSize({width,height:844});
     await open(site);
     const menu=page.locator('#reading-menu'),field=menu.locator('.paper-tools select').first();
-    for(const filter of ['Leche','Soja']){
+    if(width===320)await menu.getByRole('button',{name:'Letra grande'}).click();
+    for(const filter of ['Frutos de cáscara','Leche','Soja']){
       await field.selectOption(filter);
-      assert.equal(await menu.locator('summary:visible').count(),count);
+      assert.equal(await menu.locator('summary:visible').count(),filter==='Frutos de cáscara'?0:count);
+      const status=menu.locator('.paper-tools [role=status]');
+      assert.ok((await status.innerText()).includes('Contiene o puede contener · '+filter));
+      assert.ok(await status.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+      assert.ok(await menu.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
     }
     await menu.screenshot({path:out+'/12-'+site.slice(-2)+'-'+width+'.png'});
   }
@@ -58,5 +63,5 @@ try{
   assert.deepEqual(errors,[]);
   await page.close();await ctx.close();
   await page.video().saveAs(out+'/12-aislamiento.webm');
-  console.log('PASS 2 locales, 2 anchos, presencia, trazas y registro dañado');
+  console.log('PASS 2 locales, 3 anchos, presencia, trazas y registro dañado');
 }finally{await browser.close();server.close()}
