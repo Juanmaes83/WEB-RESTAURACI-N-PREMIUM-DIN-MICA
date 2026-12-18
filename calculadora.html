@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Calculadora orientativa editable para estimar el impacto mensual y anual de una plataforma de restauración.">
+  <title>Calculadora de impacto estimado · Restauración</title><link rel="stylesheet" href="legal-pages.css"><link rel="stylesheet" href="calculadora.css"><link rel="stylesheet" href="cookies-consent.css">
+  <script defer src="legal-config.js"></script><script defer src="legal-pages.js"></script><script defer src="cookies-consent.js"></script><script defer src="calculadora.js"></script>
+</head>
+<body>
+<header class="legal-header"><a class="legal-brand" href="index.html" data-legal="BRAND_NAME">[MARCA_DEFINITIVA]</a><nav class="legal-nav" aria-label="Documentos legales"><a href="aviso-legal.html">Aviso legal</a><a href="condiciones.html">Condiciones</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a aria-current="page" href="calculadora.html">Calculadora</a></nav></header>
+<main class="legal-main" style="width:min(1160px,calc(100% - 40px))">
+  <p class="legal-eyebrow">Herramienta editable</p><h1 class="legal-title">Calculadora de impacto estimado</h1><p class="legal-lead">Introduce los datos del local y compara mes y año. No hay tarifas cerradas ni resultados predefinidos como promesa comercial.</p>
+  <div class="calc-layout">
+    <form class="calc-form" id="roi-form">
+      <fieldset><legend>Reservas y marketplaces</legend><div class="calc-fields">
+        <label class="calc-field">Cubiertos/mes con comisión en marketplace<input name="marketplaceCovers" type="number" min="0" step="1" value="600" inputmode="numeric"><small>Solo reservas procedentes de canales con comisión por cubierto.</small></label>
+        <label class="calc-field">Comisión €/cubierto<input name="commissionPerCover" type="number" min="0" step="0.01" value="1.50" inputmode="decimal"><small>Coste medio actual por cubierto.</small></label>
+        <label class="calc-field">Ticket medio (€)<input name="averageTicket" type="number" min="0" step="0.01" value="32" inputmode="decimal"><small>Importe medio estimado por reserva no presentada.</small></label>
+        <label class="calc-field">Reservas no-show/mes<input name="noShows" type="number" min="0" step="1" value="20" inputmode="numeric"><small>Número de reservas que no se presentan.</small></label>
+        <label class="calc-field calc-range"><span class="calc-range-head"><span>Reducción conservadora de no-shows</span><output id="reduction-value" for="noShowReduction">30 %</output></span><input name="noShowReduction" type="range" min="20" max="50" step="1" value="30"><small>Hipótesis editable entre 20 % y 50 %, no una garantía.</small></label>
+      </div></fieldset>
+      <fieldset><legend>Tiempo de operación</legend><div class="calc-fields">
+        <label class="calc-field">Horas/semana actualizando carta y WhatsApp<input name="weeklyHours" type="number" min="0" step="0.5" value="6" inputmode="decimal"><small>Tiempo que podría liberarse para otras tareas.</small></label>
+        <label class="calc-field">Coste hora del equipo (€)<input name="hourlyCost" type="number" min="0" step="0.01" value="18" inputmode="decimal"><small>Coste interno asignado por el local.</small></label>
+      </div></fieldset>
+      <fieldset><legend>Herramientas y cuota</legend><div class="calc-fields">
+        <label class="calc-field">Herramientas sueltas actuales (€/mes)<input name="toolsCost" type="number" min="0" step="0.01" value="90" inputmode="decimal"><small>Solo herramientas que realmente podrían sustituirse.</small></label>
+        <label class="calc-field">Cuota SaaS orientativa (€/mes)<input name="saasFee" type="number" min="0" step="0.01" value="120" inputmode="decimal"><small>Campo editable; no representa una tarifa oficial.</small></label>
+      </div></fieldset>
+      <button class="calc-reset" type="reset">Restaurar valores de ejemplo</button>
+    </form>
+    <section class="calc-results" aria-labelledby="results-title" aria-live="polite">
+      <h2 id="results-title">Resultado estimado</h2><div class="calc-result-head"><span>Concepto</span><span>Mes</span><span>Año</span></div>
+      <div class="calc-result-row"><span>Ahorro comisiones marketplace</span><output data-result="commissions" data-month>0 €</output><output data-result="commissions" data-year>0 €</output></div>
+      <div class="calc-result-row"><span>Ingreso recuperado por no-shows</span><output data-result="noShows" data-month>0 €</output><output data-result="noShows" data-year>0 €</output></div>
+      <div class="calc-result-row"><span>Valor del tiempo liberado</span><output data-result="time" data-month>0 €</output><output data-result="time" data-year>0 €</output></div>
+      <div class="calc-result-row"><span>Diferencia de herramientas</span><output data-result="tools" data-month>0 €</output><output data-result="tools" data-year>0 €</output></div>
+      <div class="calc-result-row calc-total"><strong>Impacto neto estimado</strong><output data-result="net" data-month>0 €</output><output data-result="net" data-year>0 €</output></div>
+      <p class="calc-note">El ahorro de marketplace supone trasladar a reservas propias los cubiertos indicados: <strong>sin comisión por cubierto en reservas propias; tarifa Stripe y comisión tecnológica solo si se habilita cobro online</strong>. Esas tarifas no están incluidas en esta estimación.</p>
+      <p class="calc-note">El valor del tiempo usa 4,33 semanas/mes. La diferencia de herramientas puede ser negativa si la cuota supera el gasto sustituible.</p>
+      <p class="calc-note calc-disclaimer"><strong>Cálculo orientativo basado en los datos introducidos por el propio local; no constituye promesa ni garantía de ingresos o ahorros concretos.</strong></p>
+    </section>
+  </div>
+</main>
+<footer class="legal-footer"><span>© <span data-legal-year></span> <span data-legal="LEGAL_ENTITY">[RAZON_SOCIAL]</span></span><button type="button" onclick="openCookieSettings()">Configurar cookies</button></footer>
+</body></html>
