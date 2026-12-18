@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Configuración y solicitud simulada de señal anti-no-show con importe y política visibles.">
+  <title>Señal anti-no-show · Simulación</title><link rel="stylesheet" href="legal-pages.css"><link rel="stylesheet" href="operations.css"><link rel="stylesheet" href="cookies-consent.css">
+  <script defer src="legal-config.js"></script><script defer src="legal-pages.js"></script><script defer src="cookies-consent.js"></script><script defer src="prepayment.js"></script>
+</head>
+<body>
+<header class="legal-header"><a class="legal-brand" href="index.html" data-legal="BRAND_NAME">[MARCA_DEFINITIVA]</a><nav class="legal-nav" aria-label="Herramientas"><a href="reservas.html">Reservas</a><a aria-current="page" href="prepago.html">Prepago</a><a href="tarifas.html">Tarifas</a><a href="calculadora.html">Calculadora</a><a href="privacidad.html">Privacidad</a></nav></header>
+<main class="legal-main">
+  <p class="legal-eyebrow">Anti-no-show · sin cobros reales</p><h1 class="legal-title">La política, antes que el pago.</h1>
+  <p class="legal-lead">Define una señal fija, por comensal o porcentual. El visitante ve el importe y las condiciones antes de registrar una solicitud simulada.</p>
+  <p class="legal-draft" role="note"><strong>SIMULACIÓN LOCAL.</strong> No se conecta con Stripe, no se solicitan tarjetas y no se cobra ni autoriza dinero. Las solicitudes se guardan únicamente en este navegador.</p>
+  <section class="ops-panel" aria-labelledby="prepayment-title"><h2 id="prepayment-title">Configurar solicitud</h2>
+    <form id="prepayment-form" class="policy-grid">
+      <label>Referencia de reserva<input name="reservationRef" maxlength="80" required placeholder="[REFERENCIA_RESERVA]"></label>
+      <label>Modalidad<select name="mode"><option value="fixed">Importe fijo por reserva</option><option value="per-person">Importe por comensal</option><option value="percent">Porcentaje del ticket estimado</option></select></label>
+      <label>Señal fija por reserva (€)<input name="amount" type="number" min="0" max="10000" step="0.01" value="10" required></label>
+      <label>Comensales<input name="party" type="number" min="1" max="40" step="1" value="2" required></label>
+      <label hidden>Porcentaje (%)<input name="percentage" type="number" min="0" max="100" step="0.01" value="20"></label>
+      <label hidden>Ticket medio estimado (€)<input name="averageTicket" type="number" min="0" max="10000" step="0.01" value="30"></label>
+      <label>Antelación de cancelación (horas)<input name="cancellationHours" type="number" min="0" max="720" step="1" value="24" required></label>
+      <label>Tratamiento de la devolución<select name="refundPolicy"><option value="full">Devolución completa dentro de plazo</option><option value="manual">Revisión manual según condiciones</option><option value="none">Sin devolución automática fuera de plazo</option></select></label>
+      <div class="policy-preview policy-full" aria-live="polite"><span>Importe visible de la señal</span><br><strong id="deposit-amount">10,00 €</strong><p id="policy-preview"></p><small>La cuota SaaS, la tarifa de procesamiento y cualquier comisión tecnológica deben mostrarse por separado antes de una activación real.</small></div>
+      <label class="policy-check policy-full"><input name="accepted" type="checkbox" required><span>Confirmo que he visto el importe, la antelación y la política de devolución. Entiendo que esta solicitud es una simulación y no un cobro.</span></label>
+      <div class="policy-full ops-actions"><button class="legal-action" type="submit">Guardar solicitud simulada</button><a href="condiciones.html">Condiciones y pagos</a><a href="privacidad.html">Privacidad</a></div>
+      <p id="prepayment-feedback" class="policy-full" role="status"></p>
+    </form>
+  </section>
+  <section class="ops-panel" aria-labelledby="requests-title"><h2 id="requests-title">Solicitudes de este navegador</h2><ol id="simulated-requests" class="ops-request-list"></ol><p>Antes de activar cobros reales faltan autenticación, proveedor configurado, consentimiento, idempotencia, conciliación, reembolsos y pruebas del contrato desplegado.</p></section>
+</main>
+<footer class="legal-footer"><span>© <span data-legal-year></span> <span data-legal="LEGAL_ENTITY">[RAZON_SOCIAL]</span></span><button type="button" onclick="openCookieSettings()">Configurar cookies</button></footer>
+</body></html>

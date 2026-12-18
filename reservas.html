@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Libro operativo multicanal y multi-local con mesas, disponibilidad y cancelación de Class 41.">
+  <title>Libro de reservas · Operaciones</title><link rel="stylesheet" href="legal-pages.css"><link rel="stylesheet" href="operations.css"><link rel="stylesheet" href="cookies-consent.css">
+  <script defer src="legal-config.js"></script><script defer src="legal-pages.js"></script><script defer src="cookies-consent.js"></script>
+  <script defer src="class4-config.js"></script><script defer src="class41-reservations-model.js"></script><script defer src="class41-reservations-provider.js"></script><script defer src="reservations-ledger.js"></script><script defer src="reservations-ledger-ui.js"></script>
+</head>
+<body>
+<header class="legal-header"><a class="legal-brand" href="index.html" data-legal="BRAND_NAME">[MARCA_DEFINITIVA]</a><nav class="legal-nav" aria-label="Herramientas"><a aria-current="page" href="reservas.html">Reservas</a><a href="prepago.html">Prepago</a><a href="tarifas.html">Tarifas</a><a href="calculadora.html">Calculadora</a><a href="privacidad.html">Privacidad</a></nav></header>
+<main class="legal-main ops-main">
+  <p class="legal-eyebrow">Operaciones · demo local</p><h1 class="legal-title">Un solo libro. Todos los canales.</h1>
+  <p class="legal-lead">Centraliza web, teléfono, walk-in y marketplace por local. Reutiliza las mesas, la disponibilidad y la cancelación ya implementadas en Class 41.</p>
+  <p class="legal-draft" role="note"><strong>DEMO OPERATIVA.</strong> Los datos se guardan solo en este navegador. No hay sincronización entre dispositivos ni conexión con un proveedor real.</p>
+  <section class="ops-metrics" aria-label="Resumen de reservas filtradas"><article><span>Reservas</span><strong id="metric-total">0</strong></article><article><span>Cubiertos activos</span><strong id="metric-covers">0</strong></article><article><span>Pendientes</span><strong id="metric-pending">0</strong></article><article><span>No-shows</span><strong id="metric-no-shows">0</strong></article></section>
+  <section class="ops-panel" aria-labelledby="new-title"><h2 id="new-title">Nueva reserva</h2>
+    <form id="reservation-form" class="ops-form">
+      <label>Local<select name="location" id="location" required></select></label><label>Canal<select name="channel" id="channel" required></select></label>
+      <label>Fecha<input name="date" type="date" required></label><label>Hora<input name="time" type="time" required value="20:30"></label>
+      <label>Comensales<input name="party" type="number" min="1" max="40" step="1" value="2" required></label><label>Mesa<select name="table" required></select></label>
+      <label>Nombre o alias<input name="guest" maxlength="100" required placeholder="[NOMBRE_CLIENTE]" autocomplete="off"></label><label>Notas operativas<input name="notes" maxlength="300" placeholder="Sin datos de salud"></label>
+      <p id="availability-note" class="ops-wide" role="status">Consulta la disponibilidad antes de guardar.</p>
+      <div class="ops-wide ops-actions"><button class="legal-action" id="save-reservation" type="submit">Guardar reserva demo</button><a class="ops-secondary-link" href="prepago.html">Configurar señal anti-no-show</a></div>
+      <p id="ops-feedback" class="ops-wide" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="ops-panel" aria-labelledby="book-title"><div class="ops-section-head"><div><p class="legal-eyebrow">Visión centralizada</p><h2 id="book-title">Reservas e historial</h2></div><span id="result-count">0 reservas</span></div>
+    <div class="ops-filters"><label>Local<select id="filter-location"></select></label><label>Canal<select id="filter-channel"></select></label><label>Estado<select id="filter-status"></select></label><label>Fecha<input id="filter-date" type="date"></label><label>Buscar<input id="filter-query" type="search" placeholder="Referencia, cliente o mesa"></label><button id="clear-filters" type="button" class="calc-reset">Limpiar</button></div>
+    <div class="legal-table-wrap"><table class="legal-table ops-table"><thead><tr><th>Cliente</th><th>Referencia</th><th>Local</th><th>Fecha y hora</th><th>Cubiertos / mesa</th><th>Canal</th><th>Estado</th><th>Acciones e historial</th></tr></thead><tbody id="reservation-rows"></tbody></table></div>
+    <p id="empty-reservations" hidden>No hay reservas que coincidan con estos filtros.</p>
+  </section>
+</main>
+<footer class="legal-footer"><span>© <span data-legal-year></span> <span data-legal="LEGAL_ENTITY">[RAZON_SOCIAL]</span></span><button type="button" onclick="openCookieSettings()">Configurar cookies</button></footer>
+</body></html>
