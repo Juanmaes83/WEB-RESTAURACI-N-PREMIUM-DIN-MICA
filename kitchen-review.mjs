@@ -137,15 +137,22 @@ export function mount(panel){
     const record=load?null:read(d);
     fingerprint=recipe(d);
     show(record);
-    if(load&&box.open)load(d).then(row=>{
-      if(ticket!==selection||!current()||recipe(current())!==fingerprint||!row)return;
+    const loading=!!load&&box.open;
+    function lock(value){
+      for(const field of box.querySelectorAll('input,button'))field.disabled=value;
+    }
+    lock(loading);
+    if(loading)load(d).then(row=>{
+      if(ticket!==selection||!current()||recipe(current())!==fingerprint)return;
+      lock(false);
+      if(!row){result.textContent=summary(d,null)[0];return}
       show(row);
       result.textContent=summary(current(),row)[0];
     }).catch(()=>{
       if(ticket===selection)result.textContent='No se pudo recuperar la revisión. Comprueba los datos antes de guardar.';
     });
     box.querySelector('p').textContent='Ingredientes · '+(d.ingredients||'Sin datos')+' / Texto original · '+(d.allergens||'Sin datos');
-    result.textContent=summary(d,record)[0];
+    result.textContent=loading?'Recuperando revisión…':summary(d,record)[0];
   }
   box.addEventListener('input',()=>{selection++});
   select.onchange=refresh;
@@ -182,7 +189,11 @@ export function mount(panel){
     }
     if(!current()||recipe(current())!==fingerprint||!box.open)refresh();
   });
-  box.ontoggle=()=>{if(box.open)refresh()};
+  // El evento toggle puede llegar después del primer campo editado.
+  new MutationObserver(()=>{
+    if(box.open)refresh();
+    else selection++;
+  }).observe(box,{attributes:true,attributeFilter:['open']});
   panel.prepend(box);
   refresh();
 }

@@ -89,12 +89,17 @@ try{
   const studio=await context(true),publicPage=await context(false);
   await studio.goto(url+'/?cloud=1&cocina=ensayo&restaurant='+row.id);
   await studio.locator('summary').click();
+  await studio.locator('.kitchen-review input[name=approved]:enabled').waitFor();
   await studio.getByLabel('Responsable de prueba').fill('PRIVADO-QA');
   await studio.getByLabel('Leche',{exact:true}).first().check();
   await studio.locator('[name=traces][value=Soja]').check();
   await studio.locator('[name=approved]').check();
+  assert.equal(await studio.getByLabel('Responsable de prueba').inputValue(),'PRIVADO-QA');
   await studio.getByText('Guardar revisión').click();
-  await studio.getByText(/Revisión guardada/).waitFor();
+  await studio.getByText(/Revisión guardada/).waitFor().catch(async e=>{
+    console.error(await studio.locator('.kitchen-review output').textContent());
+    throw e;
+  });
   await studio.reload();
   await studio.locator('summary').click();
   await studio.locator('[name=approved]:checked').waitFor();
