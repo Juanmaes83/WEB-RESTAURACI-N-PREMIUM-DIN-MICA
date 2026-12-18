@@ -8,6 +8,10 @@ on:
       - 'kitchen-review.mjs'
       - 'vendor/qrcode-generator.js'
       - 'tests/menu-paper-e2e.mjs'
+      - 'tests/menu-review-scope.mjs'
+      - 'tests/kitchen-review.mjs'
+      - 'tests/kitchen-review-e2e.mjs'
+      - 'tests/special-hours-e2e.mjs'
       - '.github/workflows/menu-paper.yml'
 permissions:
   contents: read
@@ -33,6 +37,7 @@ jobs:
           node tests/kitchen-review.mjs
           node tests/kitchen-review-e2e.mjs
           node tests/reading-menu-e2e.mjs
+          node tests/menu-review-scope.mjs
           node tests/menu-paper-e2e.mjs
       - name: Leer los QR y comprobar la confidencialidad del PDF
         run: |

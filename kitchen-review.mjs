@@ -18,8 +18,18 @@ export function review(d,fields){
     throw Error('Para revisar hacen falta ingredientes y un responsable.');
   return {...selection,owner,approved:!!fields.approved,date:new Date().toISOString(),recipe:recipe(d)};
 }
+function wellFormed(record){
+  return typeof record?.owner==='string' && typeof record.approved==='boolean'
+    && typeof record.date==='string' && /^\d{4}-\d{2}-\d{2}T/.test(record.date) && Number.isFinite(Date.parse(record.date))
+    && Object.entries(groups).every(([key,options])=>Array.isArray(record[key])
+      && record[key].every(value=>options.slice(1).includes(value)));
+}
+export function approvedFor(d,record){
+  return !!d && wellFormed(record) && record.approved && !!record.owner.trim()
+    && !!String(d.ingredients||d.recipe||'').trim() && record.recipe===recipe(d);
+}
 export function summary(d,record){
-  if(!record?.approved||record.recipe!==recipe(d)||!record.owner||!record.date)return ['Pendiente de revisión de cocina. Consulta en sala.'];
+  if(!approvedFor(d,record))return ['Pendiente de revisión de cocina. Consulta en sala.'];
   const lines=['Revisión de cocina · '+record.date.slice(0,10)];
   for(const [key,[label]] of Object.entries(groups)){
     if(record[key]?.length)lines.push(label+' · '+record[key].join(', '));
@@ -29,7 +39,10 @@ export function summary(d,record){
 // Piloto aislado por pestaña. No se exportan responsables al Project State.
 const key=d=>JSON.stringify(['kitchen11',new URLSearchParams(location.search).get('restaurantSite')||document.documentElement.dataset.restaurantId||new URLSearchParams(location.search).get('restaurant'),window.RestaurantStudioConfig.get('brand.name'),d.id]);
 export function read(d){
-  try{return JSON.parse(sessionStorage.getItem(key(d)))}catch{return null}
+  try{
+    const record=JSON.parse(sessionStorage.getItem(key(d)));
+    return wellFormed(record)?record:null;
+  }catch{return null}
 }
 export function mount(panel){
   const box=document.createElement('details');

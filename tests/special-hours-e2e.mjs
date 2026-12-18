@@ -9,6 +9,7 @@ try{
  await page.goto(url+'/?especiales=ensayo',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&window.RestaurantProductDetail);
  await page.locator('.studio-open').first().click();
+ await page.locator('html[data-order-studio="ready"]').waitFor({state:'attached',timeout:30000});
  await page.locator('#studio [data-panel=order]').click();
  const panel=page.locator('.ord-s-special');
  await panel.waitFor();

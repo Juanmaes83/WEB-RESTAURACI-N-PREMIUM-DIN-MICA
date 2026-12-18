@@ -20,3 +20,13 @@ La revisión impresa identifica el contenido visible mediante una huella corta. 
 - Leídos los tres QR desde PDF. Revisado el nombre largo, importe, aviso, fecha y versión. Leche y trazas de soja coinciden con la hoja, el responsable ficticio queda fuera. Al cambiar la receta desaparece la coincidencia.
 - Pasaron las pruebas locales de carta sencilla, cocina, horarios y recorrido. Revisar compatibilidad de las PR #245–248 antes de fusionar. Continuar con validación en segundo diseño, papel físico, lectura en móvil externo y control de revisiones de cocina en servidor.
 - Juanma y cocina validan las recetas y el texto para llevar comida. El equipo técnico conserva el resto de la aceptación.
+
+## 18/12/2026 · PR #258 · Relevo
+
+Recuperado 82409d9 tras agotar la cuota en la actualización de la rama. Base main b815aa85. #176 y #177 fusionadas. #257 con 22/22 workflows en 878d783, pendiente aceptación conectada con sesiones de Studio. Evidencias recuperadas de #257 y de la ejecución 50216000146 de #258. [Vídeos, capturas, PDF y resultados](https://drive.google.com/file/d/1O3W7kVDughHFQY9LC7tKt73d9hdXP24T/view?usp=drivesdk).
+
+- 08 y 09 pasan a implementadas, pendientes de aceptación. GitHub leyó los tres códigos desde los PDF y comprobó el contenido de la hoja. Los enlaces de los ejemplos son de prueba.
+- 12 pasa a parcial. Una revisión con trazas mal formadas impedía abrir la carta. Ahora se valida la estructura y las opciones de la revisión antes de mostrarla o filtrar. Un registro mal formado queda pendiente. No se infiere que un producto esté libre de alérgenos.
+- Reproducir con node tests/kitchen-review.mjs y node tests/menu-review-scope.mjs. Pasaron siete casos de datos dañados y aislamiento entre dos locales ficticios con el mismo plato, marca y receta, a 390 y 1280 px. La prueba usa componentes reales de lectura y cocina con un catálogo de prueba. Dos anchos no acreditan dos diseños.
+- CI 50215999901 de 82409d9 agotó 9 s buscando Pedidos en special-hours-e2e. Esperar la señal de instalación de Studio en horarios y cocina antes del clic. Verificar la siguiente ejecución automática. Sin relanzamiento manual.
+- Equipo técnico · verificar dos sesiones y sitio publicado, comprobar otro diseño y sustitución del registro por pestaña por una proyección pública revisada. Juanma y cocina · validar aviso, recetas y legibilidad en papel antes de distribuir. No desplegar ni fusionar con pruebas o aceptación pendientes.

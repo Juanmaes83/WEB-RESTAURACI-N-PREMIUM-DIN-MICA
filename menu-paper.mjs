@@ -1,4 +1,4 @@
-import {groups,read,summary} from './kitchen-review.mjs';
+import {groups,read,summary,approvedFor} from './kitchen-review.mjs';
 
 const make=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
 const params=new URLSearchParams(location.search);
@@ -65,7 +65,8 @@ export function attach(dialog,content){
     const sections=content.querySelectorAll('section');
     for(const [i,b] of [...content.querySelectorAll('nav button')].entries())b.hidden=!!sections[i]?.hidden;
     const pending=rows.filter(r=>!r.valid).length;
-    info.textContent=(value?rows.filter(r=>!r.node.hidden).length+' coincidencias · ':'')+pending+' pendientes de revisión. Consulta en sala antes de pedir.';
+    const count=rows.filter(r=>!r.node.hidden).length;
+    info.textContent=(value?count+(count===1?' coincidencia':' coincidencias')+' · ':'')+pending+(pending===1?' pendiente':' pendientes')+' de revisión. Consulta en sala antes de pedir.';
   }
   filter.onchange=apply;
   async function draw(){
@@ -128,7 +129,7 @@ export function attach(dialog,content){
     rows=[...content.querySelectorAll('summary[data-reading-id]')].map(s=>{
       const id=s.dataset.readingId,d=dishes.find(v=>v?.id===id),record=d?read(d):null;
       const lines=summary(d,record);
-      const valid=lines[0].startsWith('Revisión de cocina')&&['contains','traces','diets'].every(k=>Array.isArray(record[k]));
+      const valid=approvedFor(d,record);
       const name=s.querySelector('strong').textContent;
       target.add(new Option(name,id));
       return {id,node:s.parentElement,name,price:s.querySelector('span').textContent,status:s.querySelector('small').textContent,lines,valid,record};
