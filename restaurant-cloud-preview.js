@@ -213,6 +213,14 @@
           &&Array.isArray(data.kitchen)){
         const kitchen=await import('./kitchen-review.mjs');
         kitchen.bindPublication(config.dishes,data.kitchen);
+        kitchen.watchPublication(async signal=>{
+          const response=await fetch('/api/quotes',{method:'POST',signal,cache:'no-store',
+            headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:site,action:'site'})});
+          if(!response.ok)return [];
+          const next=await response.json();
+          if(!next.ok||next.projectId!==data.projectId||next.version!==data.version)return [];
+          return next.kitchen;
+        },config.dishes);
       }
       return {config};
     } catch (error) {
@@ -385,6 +393,20 @@
   window.RestaurantCloudPreview = {
     publication: publication || site, boot, save, upload, projectUrls,
     /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
+    async loadKitchen(dish){
+      if(!draft||publication||site||params.get('cocina')!=='ensayo'||draft.owner_id!==session?.user?.id)return null;
+      const {recipe}=await import('./kitchen-review.mjs');
+      const saved=model.toRuntime(draft.snapshot).config.dishes.find(d=>d.id===dish.id);
+      if(!saved||recipe(saved)!==recipe(dish))return null;
+      const {id,version}=draft;
+      const query=new URLSearchParams({project_id:'eq.'+id,draft_version:'eq.'+version,
+        dish_id:'eq.'+JSON.stringify(saved.id),order:'seq.desc',limit:'1',
+        select:'approved,allergens,traces,diets,reviewed_at'});
+      const [row]=await request(table('restaurant_kitchen_reviews',query));
+      if(!row||draft?.id!==id||draft.version!==version||draft.owner_id!==session?.user?.id)return null;
+      return {approved:row.approved,contains:row.allergens,traces:row.traces,diets:row.diets,
+        date:row.reviewed_at,recipe:recipe(saved),owner:'Cocina'};
+    },
     async saveKitchen(dish,record){
       if(!draft||publication||site||params.get('cocina')!=='ensayo'||draft.owner_id!==session?.user?.id)
         fail('Solo el propietario puede revisar esta carta de prueba.');

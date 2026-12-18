@@ -50,6 +50,45 @@ export function bindPublication(dishes,rows){
     if(approvedFor(d,record))published.set(d.id,record);
   }
 }
+// Only enabled by the test site response. Never apply a stale request after suspension.
+export function watchPublication(load,dishes){
+  let timer,active,dialog;
+  const recipes=dishes.map(recipe);
+  function update(rows){
+    const previous=JSON.stringify([...published]);
+    bindPublication(dishes,dishes.every((d,i)=>recipe(d)===recipes[i])?rows:[]);
+    if(JSON.stringify([...published])!==previous)window.dispatchEvent(new Event('restaurant:kitchen-change'));
+  }
+  function stop(){
+    clearTimeout(timer);
+    active?.abort();
+    active=null;
+  }
+  async function check(){
+    stop();
+    if(document.hidden||!dialog?.open)return;
+    const controller=active=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),7000);
+    let rows=[];
+    try{rows=await load(controller.signal)}catch{/* No conservar aprobaciones sin verificar. */}
+    finally{clearTimeout(timeout)}
+    if(active!==controller)return;
+    active=null;
+    update(controller.signal.aborted?[]:rows);
+    if(dialog.open&&!document.hidden)timer=setTimeout(check,25000);
+  }
+  function suspend(){stop();update([])}
+  document.addEventListener('visibilitychange',()=>document.hidden?suspend():check());
+  window.addEventListener('pagehide',suspend);
+  window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+  window.addEventListener('restaurant:reading-open',()=>{
+    if(!dialog){
+      dialog=document.getElementById('reading-menu');
+      dialog.addEventListener('close',()=>{if(!dialog.open)suspend()});
+      timer=setTimeout(check,25000);
+    }else check();
+  });
+}
 // Solo el laboratorio y la edición privada conservan una copia temporal.
 const key=d=>JSON.stringify(['kitchen11',new URLSearchParams(location.search).get('restaurantSite')||document.documentElement.dataset.restaurantId||new URLSearchParams(location.search).get('restaurant'),window.RestaurantStudioConfig.get('brand.name'),d.id]);
 export function read(d){
@@ -79,23 +118,36 @@ export function mount(panel){
     });
     owner.parentElement.before(field);
   }
-  let fingerprint;
+  let fingerprint,selection=0;
+  function show(record){
+    const valid=wellFormed(record)&&record.recipe===fingerprint;
+    approved.checked=valid&&record.approved;
+    owner.value=valid?record.owner:'';
+    for(const [name,list] of Object.entries(checks))for(const input of list)input.checked=valid&&record[name].includes(input.value);
+  }
   function refresh(){
+    const ticket=++selection;
     const id=select.value;
     select.replaceChildren(...dishes().map(d=>new Option(d.name,d.id)));
     if(dishes().some(d=>d.id===id))select.value=id;
     const d=current();
     box.querySelector('button').disabled=!d;
     if(!d){result.textContent='Sin platos activos';return}
-    const record=read(d);
+    const load=window.RestaurantCloudPreview?.loadKitchen;
+    const record=load?null:read(d);
     fingerprint=recipe(d);
-    const valid=record?.recipe===fingerprint;
-    approved.checked=valid&&record.approved;
-    owner.value=valid?record.owner:'';
-    for(const [name,list] of Object.entries(checks))for(const input of list)input.checked=valid&&record[name]?.includes(input.value);
+    show(record);
+    if(load&&box.open)load(d).then(row=>{
+      if(ticket!==selection||!current()||recipe(current())!==fingerprint||!row)return;
+      show(row);
+      result.textContent=summary(current(),row)[0];
+    }).catch(()=>{
+      if(ticket===selection)result.textContent='No se pudo recuperar la revisión. Comprueba los datos antes de guardar.';
+    });
     box.querySelector('p').textContent='Ingredientes · '+(d.ingredients||'Sin datos')+' / Texto original · '+(d.allergens||'Sin datos');
     result.textContent=summary(d,record)[0];
   }
+  box.addEventListener('input',()=>{selection++});
   select.onchange=refresh;
   box.onchange=e=>{
     if(e.target!==approved&&e.target!==select){approved.checked=false;result.textContent='Cambios sin guardar';}
@@ -106,6 +158,7 @@ export function mount(panel){
   saveButton.onclick=async()=>{
     const d=current();
     if(!d||recipe(d)!==fingerprint){refresh();return}
+    selection++;
     const fields={owner:owner.value,approved:approved.checked};
     for(const [name,list] of Object.entries(checks))fields[name]=list.filter(i=>i.checked).map(i=>i.value);
     try{

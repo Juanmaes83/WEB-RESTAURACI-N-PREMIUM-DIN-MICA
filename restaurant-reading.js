@@ -131,12 +131,12 @@
     updatePaper();
     if(active)(next||close).focus();
   }
-  launch.onclick=()=>{render();dialog.showModal()};
+  launch.onclick=()=>{render();dialog.showModal();window.dispatchEvent(new Event("restaurant:reading-open"))};
   close.onclick=()=>dialog.close();
   dialog.addEventListener("close",()=>launch.focus());
   dialog.addEventListener('keydown',e=>e.stopPropagation());
   let pending;
-  for(const event of ['restaurant:config-applied','restaurant:batch-change','restaurant:locale-change']){
+  for(const event of ['restaurant:kitchen-change','restaurant:config-applied','restaurant:batch-change','restaurant:locale-change']){
     window.addEventListener(event,()=>{
       cancelAnimationFrame(pending);
       if(dialog.open)pending=requestAnimationFrame(render);

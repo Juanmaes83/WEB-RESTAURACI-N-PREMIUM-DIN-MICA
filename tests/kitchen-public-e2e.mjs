@@ -31,6 +31,7 @@ try{
     await login();return r.food;
   }});
   const errors=[];
+  let offline=false;
   async function context(isOwner){
     const c=await b.newContext({viewport:{width:isOwner?900:390,height:820},recordVideo:{dir:out,size:{width:520,height:740}}});
     const p=await c.newPage();
@@ -57,6 +58,16 @@ try{
       if(path.startsWith('/studio-'))return r.fulfill({contentType:'application/javascript',body:'export function mount(){};export function mountSwitcher(){}'});
       if(path==='/rest/v1/restaurant_kitchen_reviews'){
         assert.ok(isOwner);
+        if(req.method()==='GET'){
+          const q=new URL(req.url()).searchParams;
+          assert.equal(q.get('project_id'),'eq.'+row.id);
+          assert.equal(q.get('dish_id'),'eq."one"');
+          assert.equal(q.get('draft_version'),'eq.1');
+          assert.equal(q.get('order'),'seq.desc');
+          assert.equal(q.get('limit'),'1');
+          const {rows}=await db.query('select approved,allergens,traces,diets,reviewed_at from restaurant_kitchen_reviews where project_id=$1 and draft_version=1 and dish_id=$2 order by seq desc limit 1',[row.id,'one']);
+          return r.fulfill({json:rows});
+        }
         const x=req.postDataJSON();
         assert.equal(x.project_id,row.id);
         assert.deepEqual(Object.keys(x).sort(),['allergens','approved','diets','dish_id','draft_version','project_id','traces']);
@@ -65,6 +76,7 @@ try{
         return r.fulfill({status:204});
       }
       if(path==='/api/quotes'){
+        if(offline)return r.fulfill({status:503,json:{}});
         const data=await service.site(req.postDataJSON().restaurantId);
         assert.ok(!JSON.stringify(data).includes('PRIVADO-QA'));
         assert.ok(!JSON.stringify(data.kitchen).includes(owner));
@@ -83,6 +95,12 @@ try{
   await studio.locator('[name=approved]').check();
   await studio.getByText('Guardar revisión').click();
   await studio.getByText(/Revisión guardada/).waitFor();
+  await studio.reload();
+  await studio.locator('summary').click();
+  await studio.locator('[name=approved]:checked').waitFor();
+  assert.ok(await studio.locator('[name=contains][value=Leche]').isChecked());
+  assert.ok(await studio.locator('[name=traces][value=Soja]').isChecked());
+  assert.equal(await studio.getByLabel('Responsable de prueba').inputValue(),'Cocina');
   await studio.screenshot({path:out+'/11-owner.png'});
   const open=()=>publicPage.goto(url+'/?restaurantSite='+row.id+'&carta=lectura');
   await open();
@@ -95,14 +113,33 @@ try{
   await studio.locator('[name=approved]').uncheck();
   await studio.getByText('Guardar revisión').click();
   await studio.getByText(/Revisión retirada/).waitFor();
-  await open();
-  await publicPage.locator('#reading-menu summary').click();
-  await publicPage.getByText(/Pendiente de revisión de cocina/).waitFor();
+  const withdrawn=Date.now();
+  await publicPage.evaluate(()=>window.sameMenu=true);
+  await publicPage.getByText(/Pendiente de revisión de cocina/).waitFor({timeout:40000});
+  console.log('Retirada visible sin recargar en',Date.now()-withdrawn,'ms');
+  assert.equal(await publicPage.getByText('Contiene · Leche',{exact:true}).count(),0);
+  assert.equal(await publicPage.getByText('Posibles trazas · Soja',{exact:true}).count(),0);
+  assert.equal(await publicPage.evaluate(()=>window.sameMenu),true);
   await publicPage.getByText(/Pendiente de revisión de cocina/).evaluate(n=>n.scrollIntoView({block:'center'}));
   await publicPage.screenshot({path:out+'/12-withdrawn.png'});
+  const revisit=async()=>{
+    await publicPage.locator('#reading-menu').evaluate(d=>d.close());
+    await publicPage.getByRole('button',{name:'Carta sencilla'}).click();
+  };
+  await studio.locator('[name=approved]').check();
+  await studio.getByText('Guardar revisión').click();
+  await studio.getByText(/Revisión guardada/).waitFor();
+  await revisit();
+  await publicPage.getByText('Contiene · Leche',{exact:true}).waitFor();
+  offline=true;
+  const failed=publicPage.waitForResponse(r=>r.status()===503);
+  await revisit();
+  await failed;
+  await publicPage.getByText(/Pendiente de revisión de cocina/).waitFor();
+  assert.equal(await publicPage.getByText('Contiene · Leche',{exact:true}).count(),0);
   assert.deepEqual(errors,[]);
   for(const [p,name] of [[studio,'11-owner'],[publicPage,'12-visitor']]){
     await p.context().close();await p.video().saveAs(out+'/'+name+'.webm');
   }
-  console.log('PASS isolated Studio → PostgreSQL → siteService → visitor in another context → withdrawal on reload');
+  console.log('PASS isolated Studio → PostgreSQL → siteService → visitor in another context → live withdrawal');
 }finally{await b.close();server.close();await db.close()}
