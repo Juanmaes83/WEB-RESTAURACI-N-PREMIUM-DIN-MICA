@@ -27,7 +27,8 @@ try{
   await p.route('**/api/quotes',async r=>{
     const req=r.request().postDataJSON();
     if(req.action!=='site'||req.restaurantId!==site)return r.fulfill({status:404,json:{}});
-    return r.fulfill({json:{ok:true,projectId:site,snapshot,media:{}}});
+    return r.fulfill({json:{ok:true,projectId:site,version:2,snapshot,media:{},
+      kitchen:[{id,date:'2026-12-17T12:00:00Z',contains:['Leche'],traces:['Soja'],diets:[]}]}});
   });
   const base=url+'/?restaurantSite='+site+'&carta=lectura';
   await p.goto(base+'&utm_source=prueba');
@@ -58,11 +59,12 @@ try{
   await menu.locator('details[open] summary').getByText(/23,00/).waitFor();
   await p.evaluate(async()=>{
     const k=await import('/kitchen-review.mjs'),c=window.RestaurantStudioConfig,d=c.get('dishes')[0];
-    const record=k.review(d,{owner:'PRIVADO-QA',approved:true,contains:['Leche'],traces:['Soja']});
+    const record=k.review(d,{owner:'PRIVADO-QA',approved:true,contains:['Mostaza'],traces:[]});
     sessionStorage.setItem(JSON.stringify(['kitchen11',new URLSearchParams(location.search).get('restaurantSite'),c.get('brand.name'),d.id]),JSON.stringify(record));
     document.dispatchEvent(new CustomEvent('restaurant:config-applied'));
   });
   await menu.getByText(/Revisión de cocina/).first().waitFor();
+  assert.equal(await menu.getByText('Contiene · Mostaza',{exact:true}).count(),0);
   const filter=panel.locator('select').first();
   for(const key of ['Leche','Soja']){
     await filter.selectOption(key);

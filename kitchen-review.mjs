@@ -36,9 +36,26 @@ export function summary(d,record){
   }
   return [...lines,'Consulta en sala antes de pedir si tienes alergias.'];
 }
-// Piloto aislado por pestaña. No se exportan responsables al Project State.
+// La carta pública nunca usa el almacenamiento del visitante.
+const published=new Map();
+export function bindPublication(dishes,rows){
+  published.clear();
+  if(!Array.isArray(dishes)||!Array.isArray(rows))return;
+  for(const d of dishes){
+    if(!d?.id||dishes.filter(v=>v?.id===d.id).length!==1)continue;
+    const matches=rows.filter(v=>v?.id===d.id);
+    if(matches.length!==1)continue;
+    const {date,contains,traces,diets}=matches[0];
+    const record={owner:'Cocina',approved:true,recipe:recipe(d),date,contains,traces,diets};
+    if(approvedFor(d,record))published.set(d.id,record);
+  }
+}
+// Solo el laboratorio y la edición privada conservan una copia temporal.
 const key=d=>JSON.stringify(['kitchen11',new URLSearchParams(location.search).get('restaurantSite')||document.documentElement.dataset.restaurantId||new URLSearchParams(location.search).get('restaurant'),window.RestaurantStudioConfig.get('brand.name'),d.id]);
 export function read(d){
+  const search=new URLSearchParams(location.search);
+  if(search.has('restaurantSite')||search.has('restaurantPublication')||document.documentElement.dataset.restaurantCloud==='site')
+    return published.get(d?.id)||null;
   try{
     const record=JSON.parse(sessionStorage.getItem(key(d)));
     return wellFormed(record)?record:null;
@@ -83,15 +100,26 @@ export function mount(panel){
   box.onchange=e=>{
     if(e.target!==approved&&e.target!==select){approved.checked=false;result.textContent='Cambios sin guardar';}
   };
-  box.querySelector('button').onclick=()=>{
+  const saveButton=box.querySelector('button');
+  const remote=window.RestaurantCloudPreview?.saveKitchen;
+  if(remote)box.querySelector('small').textContent='Ensayo por versión. Solo el propietario. Un cambio de carta exige una nueva revisión.';
+  saveButton.onclick=async()=>{
     const d=current();
     if(!d||recipe(d)!==fingerprint){refresh();return}
     const fields={owner:owner.value,approved:approved.checked};
     for(const [name,list] of Object.entries(checks))fields[name]=list.filter(i=>i.checked).map(i=>i.value);
     try{
-      sessionStorage.setItem(key(d),JSON.stringify(review(d,fields)));
+      const record=review(d,fields);
+      if(remote){
+        saveButton.disabled=true;
+        const version=await remote(d,record);
+        result.textContent=(record.approved?'Revisión guardada':'Revisión retirada')+' · versión '+version;
+        return;
+      }
+      sessionStorage.setItem(key(d),JSON.stringify(record));
       refresh();
     }catch(error){result.textContent=error.message}
+    finally{saveButton.disabled=!current()}
   };
   document.addEventListener('restaurant:config-applied',()=>{
     for(const d of dishes()){

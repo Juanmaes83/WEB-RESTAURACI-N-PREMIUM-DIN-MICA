@@ -34,3 +34,15 @@ Recuperado 82409d9 tras agotar la cuota en la actualización de la rama. Base ma
 ### Letra grande y seguimiento del 18/12
 
 La ejecución 50216560262 del commit 50211d6 superó el piloto 07–25 y 50216560329 verificó QR y PDF. Recuperado el artefacto 17191355881. En una segunda revisión a 320 px se detectó que el prefijo del selector ocultaba el alérgeno. El selector ahora empieza por el nombre y el estado indica la selección íntegra, el tipo de coincidencia y los pendientes. Prueba repetida con 320 px y letra grande, 390 y 1280 px, incluyendo frutos de cáscara. Comprobados desbordamiento, trazas, aislamiento y recuperación de datos corruptos. [Capturas y vídeo finales](https://drive.google.com/file/d/1e25ULDSRhrCKrK6LLmcsZaWwjTgsZG8t/view?usp=drivesdk). Verificar CI de esta revisión y después contrastar una segunda plantilla. Las revisiones de cocina aún son por pestaña.
+
+### 18/12 · Fichas 11 y 12 · Revisión por versión en laboratorio
+
+Punto de partida 0479d0d (11/11). [Evidencias de dos contextos](https://drive.google.com/file/d/1JKhJeAj46vM1o4RSSgxGv72x4UcRYBmV/view?usp=drivesdk). La carta con restaurantSite ya no consulta las revisiones de la pestaña del visitante. El laboratorio local sin sitio conserva su ensayo. No se ha aplicado el SQL fuera de PGlite.
+
+La tabla candidata solo permite al dueño autenticado registrar una decisión sobre el plato de su versión guardada. El historial conserva el identificador de sesión del usuario (auth.uid), no el alias escrito. Cada decisión es una fila. La retirada prevalece y una nueva versión exige revisar los platos de nuevo, incluso si solo cambió el precio. No se exportan responsable, identificador de autor ni historial. La función de lectura solo está concedida a service_role y exige una publicación existente de esa versión. La ruta de sitio toma el proyecto y la versión de site_publication. No se añade ninguna función de Vercel.
+
+Con cocina=ensayo en el editor de prueba, guardar tras sincronizar la carta. La lectura del servidor queda desactivada por defecto y excluye Vercel Production. RESTAURANT_KITCHEN_REVIEW_TEST se reserva para pruebas tras revisar la migración. Un error de lectura deja el estado pendiente. Una carta ya abierta requiere recarga tras retirar la aprobación. Falta sincronización en caliente y volver a cargar la selección privada al reabrir el editor.
+
+Ejecutar node tests/kitchen-public-pg.mjs y node tests/kitchen-public-e2e.mjs. Pasaron localmente con PGlite, dos contextos de Chromium y transporte simulado, incluida la retirada tras recarga. Comprobados plato sin ingredientes, aislamiento, falta de publicación, revisión obsoleta y autorizaciones. Se verificó en lectura que el sandbox devuelve projectId y draft_version como version. No equivale a sesiones reales.
+
+Siguiente acción técnica · comprobar la CI nueva y compatibilidad del adaptador con #257. Revisar la migración antes de usarla en Preview. Validar sesiones reales y caché. Juanma y cocina · revisar las recetas y los avisos antes de distribuir. Mantener el piloto cerrado hasta la aceptación.

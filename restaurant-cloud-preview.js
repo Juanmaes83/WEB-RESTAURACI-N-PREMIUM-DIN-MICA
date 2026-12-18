@@ -208,7 +208,13 @@
       if (!response.ok || !data.ok) fail(response.status === 404 ? 'Esta web todavía no está publicada.' : 'La web no está disponible ahora mismo. Inténtalo en unos minutos.');
       if (idPattern.test(data.projectId || '')) document.documentElement.dataset.restaurantId = data.projectId;
       for (const [ref, url] of Object.entries(data.media || {})) if (/^https:\/\//.test(url)) mediaUrls.set(ref, url);
-      return {config: model.toRuntime(data.snapshot).config};
+      const config=model.toRuntime(data.snapshot).config;
+      if(data.projectId?.toLowerCase()===site.toLowerCase()&&Number.isSafeInteger(data.version)&&data.version>0
+          &&Array.isArray(data.kitchen)){
+        const kitchen=await import('./kitchen-review.mjs');
+        kitchen.bindPublication(config.dishes,data.kitchen);
+      }
+      return {config};
     } catch (error) {
       dialog.querySelector('#restaurant-cloud-title').textContent = 'Web no disponible';
       status.textContent = error.message;
@@ -379,6 +385,20 @@
   window.RestaurantCloudPreview = {
     publication: publication || site, boot, save, upload, projectUrls,
     /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
+    async saveKitchen(dish,record){
+      if(!draft||publication||site||params.get('cocina')!=='ensayo'||draft.owner_id!==session?.user?.id)
+        fail('Solo el propietario puede revisar esta carta de prueba.');
+      if(!await window.RestaurantStudioConfig.flush())fail('Guarda la carta antes de revisar.');
+      const {recipe}=await import('./kitchen-review.mjs');
+      const saved=model.toRuntime(draft.snapshot).config.dishes.find(d=>d.id===dish.id);
+      if(!saved||recipe(saved)!==record.recipe)fail('La receta ha cambiado. Vuelve a revisarla.');
+      const version=draft.version;
+      await request('/rest/v1/restaurant_kitchen_reviews',{method:'POST',prefer:'return=minimal',body:{
+        project_id:draft.id,draft_version:version,dish_id:saved.id,approved:record.approved,
+        allergens:record.contains,traces:record.traces,diets:record.diets
+      }});
+      return version;
+    },
     token, projectId:() => draft?.id || null,
     url:ref => mediaUrls.get(ref),
     changed:() => { changeRevision++; },

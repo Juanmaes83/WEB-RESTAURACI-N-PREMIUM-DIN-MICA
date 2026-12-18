@@ -3,6 +3,11 @@ on:
   pull_request:
     paths:
       - 'menu-paper.mjs'
+      - 'restaurant-cloud-preview.js'
+      - 'server/site.mjs'
+      - 'supabase/candidates/restaurant_kitchen_reviews.sql'
+      - 'supabase/checks/restaurant_project_roles.sql'
+      - 'tests/kitchen-public-*.mjs'
       - 'restaurant-reading.js'
       - 'restaurant-reading.css'
       - 'kitchen-review.mjs'
@@ -29,11 +34,13 @@ jobs:
         with:
           node-version: 22
       - run: |
-          npm install --no-save --ignore-scripts playwright@1.55.1 gsap@3.13.0
+          npm install --no-save --ignore-scripts playwright@1.55.1 gsap@3.13.0 @electric-sql/pglite@0.6.3
           npx playwright install --with-deps chromium
           sudo apt-get update -qq
           sudo apt-get install -y poppler-utils zbar-tools
       - run: |
+          node tests/kitchen-public-pg.mjs
+          node tests/kitchen-public-e2e.mjs
           node tests/kitchen-review.mjs
           node tests/kitchen-review-e2e.mjs
           node tests/reading-menu-e2e.mjs

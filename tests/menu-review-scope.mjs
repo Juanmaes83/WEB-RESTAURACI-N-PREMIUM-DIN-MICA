@@ -26,7 +26,7 @@ try{
   });
   const a='00000000-0000-4000-8000-000000000057',b='00000000-0000-4000-8000-000000000058';
   const open=async site=>{
-    await page.goto(url+'/?carta=lectura&restaurantSite='+site);
+    await page.goto(url+'/?carta=lectura&restaurant='+site);
     await page.locator('#reading-menu[open]').waitFor();
   };
   await open(a);
