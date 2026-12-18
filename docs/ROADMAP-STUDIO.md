@@ -95,6 +95,8 @@ Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/
 ## P5 · Studio
 - [ ] Mis fotos v2, alérgenos filtrables, carta PDF, textos legales, analítica sin cookies, dominio Resend y SMTP Supabase.
 
+18/12 · ec2d7fc en #258. El propietario guarda una decisión por versión en pruebas. La carta pública deja de usar datos del visitante y recibe solo información revisada. Probado en aislamiento con el adaptador de #257. Sin migración remota. [Relevo técnico](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ec2d7fc78a4926da44f463ae52cc9e023de6df34/docs/PILOTO-CARTA-08-12.md).
+
 ## P6 · Índice de aceptación
 
 | Ficha | Estado | Evidencia o dependencia | Responsable y siguiente paso |
@@ -109,8 +111,8 @@ Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/
 | 08 QR estable por carta y plato | 🧪 | #258 · QR de carta y plato leídos desde PDF | Equipo · validar lector externo y URL pública estable en Preview. |
 | 09 Impresión A4 y aviso al cliente | 🧪 | #258 · Carta A4 con nombre largo, importe y QR | Juanma · revisar el aviso y la impresión física antes del piloto. |
 | 10 Especiales del día y de temporada | 🧪 | Nueve casos y bloqueo manual en Studio correctos | Sala · validar cambio de turno en el local. |
-| 11 Alérgenos y preferencias de dieta | 🔴 | Cambio de receta invalida la revisión en laboratorio | Juanma y cocina · validar ingredientes y alérgenos del local. |
-| 12 Filtros y hoja de alérgenos | 🟡 | #258 · Filtros, hoja y aislamiento entre dos locales en pruebas | Equipo · validar otro diseño y publicar revisiones aprobadas sin revelar responsables. |
+| 11 Alérgenos y preferencias de dieta | 🔴 | #258 · Historial privado de decisiones en PGlite. Un cambio de versión exige otra revisión. | Juanma y cocina · validar ingredientes y alérgenos del local. |
+| 12 Filtros y hoja de alérgenos | 🟡 | [#258 · Filtros, dos contextos y retirada tras recarga](https://drive.google.com/file/d/1JKhJeAj46vM1o4RSSgxGv72x4UcRYBmV/view?usp=drivesdk) | Equipo · validar migración, sesiones reales y caché en Preview. |
 | 13 Recorrido hasta la reserva o pedido | 🧪 | Prueba local separa clics, ventas y reservas confirmadas | Equipo · contrastar con el destino de reserva del piloto. |
 | 14 Carta visible en buscadores | 🟡 | SEO y GEO · 9/9 pruebas de núcleo | Equipo · contrastar HTML publicado con carta y precios. |
 | 15 Cartelería y escaparate | 🔴 | Faltan 09 y 10 | Sala · revisar márgenes y desaparición de ofertas caducadas. |
