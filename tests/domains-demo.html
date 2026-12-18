@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominio y alojamiento · Ensayo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#143933;font:16px/1.5 system-ui}main{max-width:620px;margin:6vh auto;padding:24px}header{font-weight:bold;letter-spacing:.08em;font-size:12px}h1{font:normal clamp(34px,6vw,50px)/1.1 Georgia;margin:24px 0 12px}input,button{width:100%;padding:14px;border:1px solid #426961;border-radius:10px;font:inherit;margin:6px 0}button{background:#12483e;color:white;font-weight:600;cursor:pointer}section{border-top:1px solid #c9c7bc;margin-top:18px;padding:14px 0}small{color:#585949}p{margin:8px 0 18px}strong{overflow-wrap:anywhere}
+</style>
+<main><header>RESTAURANT STUDIO · ENSAYO</header><h1>Tu dominio y alojamiento</h1>
+<p>Simulación local. No se registra ningún dominio ni se cobra dinero.</p>
+<form><label>Dominio de prueba<input required placeholder="marea.es" autocomplete="off"></label><button>Consultar disponibilidad</button></form>
+<section role="status"></section><button id="go" hidden>Simular contratación</button>
+<small>Precios provisionales. El alojamiento es mensual y el dominio se renueva cada año.</small></main>
+<script>
+const form=document.querySelector('form'),input=document.querySelector('input'),panel=document.querySelector('section'),go=document.querySelector('#go');
+let id,host,requestId;
+const euro=n=>(n/100).toFixed(2).replace('.',',')+' €';
+async function call(data){
+ const r=await fetch('/demo',{method:'POST',body:JSON.stringify(data)});
+ if(!r.ok)throw Error();
+ return r.json();
+}
+function reset(){id=host=null;go.hidden=true;panel.textContent='';go.textContent='Simular contratación'}
+input.oninput=reset;
+async function run(fn){
+ for(const el of [input,form.querySelector('button'),go])el.disabled=true;
+ try{await fn()}catch{panel.textContent='No se pudo completar la simulación.'}
+ finally{for(const el of [input,form.querySelector('button'),go])el.disabled=false}
+}
+form.onsubmit=e=>{
+ e.preventDefault();reset();
+ run(async()=>{
+  const q=await call({host:input.value});
+  if(q.status!=='free'){panel.textContent={taken:'Dominio ocupado. Prueba otro nombre.',invalid:'Escribe un dominio .es o .com sin www.',premium:'Los dominios premium quedan excluidos.'}[q.status];return}
+  host=q.host;requestId=crypto.randomUUID();
+  panel.textContent=host+' disponible en el ensayo. Dominio '+euro(q.annualCents)+'/año · Alojamiento '+euro(q.monthlyCents)+'/mes. Primer año '+euro(q.annualCents+12*q.monthlyCents)+'.';
+  go.hidden=false;
+ });
+};
+go.onclick=()=>run(async()=>{
+ if(!id){
+  const reservation=await call({begin:host,requestId});
+  if(!reservation.id){
+   reset();panel.textContent='Otro cliente ya ha reservado este dominio. Prueba otro nombre.';return;
+  }
+  id=reservation.id;
+ }
+ const r=await call({id});
+ if(r.status==='retry'){panel.textContent='El registro simulado se completó. Falló la configuración DNS. Puedes continuar sin repetir el pago.';go.textContent='Reintentar configuración';return}
+ if(r.status!=='simulated')throw Error();
+ panel.textContent=host+' · Simulación completada. Pago, registro, DNS, alojamiento y SSL verificados en el simulador. La web no se ha publicado.';
+ go.hidden=true;
+});
+</script></html>

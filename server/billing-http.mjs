@@ -90,5 +90,14 @@ export async function webhook(req,res){
     console.warn('[billing] webhook rechazado',JSON.stringify({code,bodyBytes:raw.length,hasHeader:!!req.headers['stripe-signature'],secretLen:String(env('STRIPE_WEBHOOK_SECRET')||'').trim().length}));
     return send(res,{status:400,error:'signature',detail:code});
   }
-  try{return send(res,await service(store).handleEvent(event))}catch{return send(res,{status:500,error:'retry'})}
+  try{
+    const obj=event.data?.object;
+    if(obj?.metadata?.domain_order||obj?.parent?.subscription_details?.metadata?.domain_order||
+       obj?.subscription_details?.metadata?.domain_order){
+      const {domainWebhook}=await import('./domains/webhook.mjs');
+      const handled=await domainWebhook(event,process.env);
+      if(handled)return send(res,handled);
+    }
+    return send(res,await service(store).handleEvent(event))
+  }catch{return send(res,{status:500,error:'retry'})}
 }

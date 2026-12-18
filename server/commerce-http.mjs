@@ -45,6 +45,17 @@ async function prepare(req,res){
 export async function quotes(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
+    if(p.body.action==='domain-demo'){
+      if(env('ENABLE_DOMAIN_PROVISIONING')!=='1'||env('VERCEL_ENV')==='production')
+        return send(res,{status:503,ok:false,reason:'disabled'});
+      if(p.body.operation==='reserve'&&p.body.contactId!==undefined)return send(res,{status:422,reason:'holder'});
+      const {domainDemo}=await import('./domains/persistent.mjs');
+      const {testCheckout}=await import('./domains/checkout.mjs');
+      const stripe=env('DOMAIN_STRIPE_TEST')==='1'?testCheckout(env('STRIPE_SECRET_KEY'),env('PUBLIC_BASE_URL')):null;
+      if(env('DOMAIN_STRIPE_TEST')==='1'&&!stripe)return send(res,{status:503,reason:'disabled'});
+      return send(res,await domainDemo({rpc:p.rpc,userResolver,stripe,interactive:true,
+        registrar:async r=>({...r,domainID:r.operation,status:r.state==='create'?'register-pending':'active'})},req.headers.authorization,p.body));
+    }
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */

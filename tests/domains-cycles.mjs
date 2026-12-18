@@ -1,0 +1,44 @@
+import {fixture} from './domains-fixture.mjs';
+import {randomUUID} from 'node:crypto';
+import assert from 'node:assert/strict';
+const {db,owners:[a,b],run,rpc,q}=await fixture();
+try{
+ const activate=async host=>{
+   const {id}=await run(a,{operation:'reserve',host,requestId:randomUUID()});
+   assert.equal((await run(a,{operation:'advance',id})).state,'simulated');
+   return id;
+ };
+ const id=await activate('demo.es'),other=await activate('otro.es');
+ const change=(owner,id,enable)=>run(owner,{operation:'renewal',id,enable});
+ assert.equal((await change(b,id,true)).status,409);
+ assert.equal((await change(a,id,'true')).status,422);
+ await change(a,id,true);
+ await change(a,other,true);
+ await change(a,other,false);
+ await change(a,other,false);
+ const list=()=>run(a,{operation:'list'});
+ const {items}=await list();
+ assert.equal(items.find(i=>i.id===id).renew,true);
+ assert.ok(!JSON.stringify(items).includes('balance'));
+ const tick=days=>rpc('domain_tick',{p_now:new Date(Date.now()+days*86400000).toISOString()});
+ const soon=await tick(350);
+ assert.ok(soon.alerts.some(x=>x.kind==='expiry'));
+ assert.ok(soon.alerts.some(x=>x.kind==='ssl'));
+ const results=await Promise.all([tick(367),tick(367)]);
+ assert.equal(results[0].renewed+results[1].renewed,1);
+ assert.equal(results[0].closed+results[1].closed,1);
+ assert.equal((await change(a,other,true)).status,409);
+ assert.equal((await run(a,{operation:'quote',host:'otro.es'})).reason,'taken');
+ assert.equal((await q("select * from public.provisioning_logs where step='cancel'")).rows.length,1);
+ await db.exec('set role authenticated');
+ await assert.rejects(tick(368),{code:'42501'});
+ await assert.rejects(q('select * from public.domain_demo_budget'),{code:'42501'});
+ await db.exec('reset role');
+ assert.equal((await q('select balance from public.domain_demo_budget')).rows[0].balance,9000);
+ await db.exec('update public.domain_demo_budget set balance=0;set role service_role');
+ const low=await tick(733);
+ assert.equal(low.lowBalance,true);
+ assert.equal(low.closed,1);
+ assert.equal(low.renewed,0);
+ console.log('PASS renovación única, baja diferida, vencimiento, saldo, SSL y permisos');
+}finally{await db.close()}
