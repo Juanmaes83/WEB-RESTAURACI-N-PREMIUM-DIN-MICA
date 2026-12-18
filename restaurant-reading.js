@@ -30,6 +30,7 @@
   const {phase}=await import('./restaurant-special.mjs');
   const en=new URLSearchParams(location.search).get('idioma')==='en'?await import('./menu-english.mjs'):null;
   const kitchen=await import('./kitchen-review.mjs');
+  const updatePaper=await import('./menu-paper.mjs').then(m=>m.attach(dialog,content)).catch(()=>()=>{});
   let timer;
   dialog.addEventListener('close',()=>clearTimeout(timer));
   const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
@@ -127,14 +128,15 @@
     // No perder el foco ni interrumpir una lectura por eventos ajenos a la carta.
     if(content.isEqualNode(draft))return;
     content.replaceChildren(...draft.childNodes);
+    updatePaper();
     if(active)(next||close).focus();
   }
-  launch.onclick=()=>{render();dialog.showModal()};
+  launch.onclick=()=>{render();dialog.showModal();window.dispatchEvent(new Event("restaurant:reading-open"))};
   close.onclick=()=>dialog.close();
   dialog.addEventListener("close",()=>launch.focus());
   dialog.addEventListener('keydown',e=>e.stopPropagation());
   let pending;
-  for(const event of ['restaurant:config-applied','restaurant:batch-change','restaurant:locale-change']){
+  for(const event of ['restaurant:kitchen-change','restaurant:config-applied','restaurant:batch-change','restaurant:locale-change']){
     window.addEventListener(event,()=>{
       cancelAnimationFrame(pending);
       if(dialog.open)pending=requestAnimationFrame(render);
