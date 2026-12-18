@@ -1,10 +1,10 @@
-# Restaurant Studio · Roadmap consolidado · 17/12/2026
+# Restaurant Studio · Roadmap consolidado · 18/12/2026
 
 [Plan original](https://docs.google.com/document/d/1ivIPls2qXT_hgPzpilgNg4HEYGT1d4EaSzidJ5KOyvo/edit) · [Ensayo de dominios](DOMINIOS-ENSAYO.md) · [Relevo](RELEVO-ACTUAL.md)
 
 ### Restaurant Studio · Piloto comercial
 
-17 de diciembre de 2026 · Web main b815aa85 · 70 fichas
+18 de diciembre de 2026 · Web main b815aa85 · 70 fichas
 
 Aceptación técnica documentada    1/70 (1,43 %)
 
@@ -12,11 +12,11 @@ La 01 reúne fusión, prueba en dos equipos registrada en el relevo y repetició
 
 ✅ Terminada y fusionada · 1
 
-🧪 Implementada y pendiente de aceptación · 13
+🧪 Implementada y pendiente de aceptación · 15
 
-🟡 Parcialmente desarrollada · 22
+🟡 Parcialmente desarrollada · 23
 
-🔴 Bloqueada · 18
+🔴 Bloqueada · 15
 
 ⚪ Sin comenzar · 16
 
@@ -51,6 +51,8 @@ P2 · 25 €/año más 15 €/mes, 205 € el primer año. Validar Connect, IVA,
 ### Seguimiento del equipo
 
 En cada avance registrar fecha, ficha, PR y commit, prueba, resultado, incidencia, responsable y siguiente paso. Solo cerrar al acreditar criterio y fusión en main. El código de ramas abiertas sigue pendiente de integración.
+
+18/12 · PR #258 · 50211d6. El control de PDF leyó los tres QR en 82409d9. Se corrigió el bloqueo de la carta con revisiones dañadas. Pruebas de aislamiento en Chromium con dos locales y dos anchos. Evidencias https://drive.google.com/file/d/1O3W7kVDughHFQY9LC7tKt73d9hdXP24T/view?usp=drivesdk
 
 17/12 · PR #257. Pedidos pasó de 60/68 a 68/68 en dos ejecuciones. La bolsa captura Escape antes de la ficha. La prueba usa GSAP local, fuentes del sistema e imágenes de muestra. Pendiente comprobar recursos externos en Preview. Evidencias https://drive.google.com/file/d/1fjEb6kb-f078zn7nq8I1A5hqFKQXy78H/view?usp=drivesdk
 
@@ -98,17 +100,17 @@ Evidencias · https://drive.google.com/file/d/1GNxbT8_-mFRVCblGDT4DDto1axbfdX_p/
 | Ficha | Estado | Evidencia o dependencia | Responsable y siguiente paso |
 |---|---|---|---|
 | 01 Edición entre dos equipos | ✅ | #176 y RELEVO-ACTUAL, conflicto y copia en Chromium | Equipo · conservar prueba simultánea de precio y foto. |
-| 02 Permisos y registro de cambios | 🟡 | #257 · Studio y dos pruebas SQL aisladas | Equipo · validar roles y retirada en Preview con cuentas de prueba. |
+| 02 Permisos y registro de cambios | 🟡 | #257 · 22/22 y ensayo SQL conectado con reversión | Equipo · validar permisos con dos sesiones de Studio. |
 | 03 Copia y restauración por local | 🧪 | #178, restauración local en 5 ms | Equipo · repetir con copia del piloto y cotejar ambos locales. |
 | 04 Privacidad y servicios externos | 🟡 | #177 · rechazo y acceso a dirección verificados | Juanma · revisar inventario de proveedores y licencias. |
-| 05 Publicación pública controlada | 🟡 | #196 abierta, publicación de prueba | Equipo · comprobar visitante anónimo, caché, reversión y middleware. |
+| 05 Publicación pública controlada | 🟡 | #196 y #257 · publicación y reversión en esquema aislado | Equipo · verificar visitante, caché y reversión con sitio publicado en Preview. |
 | 06 Agotado en un toque | 🧪 | #257 · 68/68 dos veces y vídeo de disponibilidad | Equipo · verificar CI y aceptar el cambio de Escape en la bolsa. |
 | 07 Carta sencilla y navegable | 🧪 | Seis platos, teclado, precio y agotado correctos | Equipo · validar lector de pantalla en dispositivo. |
-| 08 QR estable por carta y plato | 🔴 | Depende de publicación y navegación | Equipo · conservar QR al cambiar precios y retirar platos. |
-| 09 Impresión A4 y aviso al cliente | 🔴 | Falta QR estable | Equipo · imprimir A4 con nombres largos y comprobar precios y aviso. |
+| 08 QR estable por carta y plato | 🧪 | #258 · QR de carta y plato leídos desde PDF | Equipo · validar lector externo y URL pública estable en Preview. |
+| 09 Impresión A4 y aviso al cliente | 🧪 | #258 · Carta A4 con nombre largo, importe y QR | Juanma · revisar el aviso y la impresión física antes del piloto. |
 | 10 Especiales del día y de temporada | 🧪 | Nueve casos y bloqueo manual en Studio correctos | Sala · validar cambio de turno en el local. |
 | 11 Alérgenos y preferencias de dieta | 🔴 | Cambio de receta invalida la revisión en laboratorio | Juanma y cocina · validar ingredientes y alérgenos del local. |
-| 12 Filtros y hoja de alérgenos | 🔴 | Faltan 09 y 11 | Equipo · comparar filtros y hoja impresa en cada diseño. |
+| 12 Filtros y hoja de alérgenos | 🟡 | #258 · Filtros, hoja y aislamiento entre dos locales en pruebas | Equipo · validar otro diseño y publicar revisiones aprobadas sin revelar responsables. |
 | 13 Recorrido hasta la reserva o pedido | 🧪 | Prueba local separa clics, ventas y reservas confirmadas | Equipo · contrastar con el destino de reserva del piloto. |
 | 14 Carta visible en buscadores | 🟡 | SEO y GEO · 9/9 pruebas de núcleo | Equipo · contrastar HTML publicado con carta y precios. |
 | 15 Cartelería y escaparate | 🔴 | Faltan 09 y 10 | Sala · revisar márgenes y desaparición de ofertas caducadas. |
