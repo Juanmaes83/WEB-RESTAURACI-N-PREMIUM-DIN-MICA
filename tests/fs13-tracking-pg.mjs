@@ -117,8 +117,10 @@ await ok('ruta: /api/orders action track; sin TRACKING_SECRET → 503; otro rest
   const E={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'};
   assert.equal((await call({restaurantId:R1,action:'track',ref,token:tok},E)).status,503);
   const ES={...E,TRACKING_SECRET:'secreto-seguimiento'};
-  const r=await call({restaurantId:R1,action:'track',ref,token:tok},ES);assert.equal(r.status,200);assert.equal(r.order.status,'picked_up');
-  assert.equal((await call({restaurantId:R2,action:'track',ref,token:tok},ES)).status,404);
+  /* la ruta usa el reloj real: el enlace se genera ahora (con el reloj fijo caducaba a las 23:00 del 16/12) */
+  const tokNow=await trackingService({rpc,secret:'secreto-seguimiento'}).token(ref);
+  const r=await call({restaurantId:R1,action:'track',ref,token:tokNow},ES);assert.equal(r.status,200);assert.equal(r.order.status,'picked_up');
+  assert.equal((await call({restaurantId:R2,action:'track',ref,token:tokNow},ES)).status,404);
   assert.equal((await db.query(`select has_function_privilege('anon','public.tracking_view(text)','execute') e`)).rows[0].e,false);
 });
 

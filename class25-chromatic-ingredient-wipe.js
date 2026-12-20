@@ -374,6 +374,9 @@
     ft.style.opacity='1';ft.style.transform='translate(-50%,-50%)';ft.style.filter='none';it.style.opacity='0';
     if(runStyle!=='pour')resetPour();
     if(runStyle==='pour'){
+      // El primer fotograma de un equipo lento puede llegar después del vertido.
+      // Pinta el borde del líquido antes de permitir que cuaje o cambie el fondo.
+      if(!pour.dataset.phase&&p>=.42)p=.40;
       /* verter (.04–.42) → cuajar (hasta .56; el mundo cambia debajo en .5) → romper (.56–.96) */
       let pourT=smooth(.04,.42,p),brk=clamp((p-.56)/.40,0,1);const swapped=p>=.5;
       /* nunca se salta «cuajar»: en un equipo lento dos fotogramas seguidos pueden caer antes y

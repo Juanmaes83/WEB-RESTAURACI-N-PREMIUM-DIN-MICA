@@ -64,6 +64,9 @@ await ok('navegador: occupancyFeed pide solo {restaurantId, action} y guarda la 
 
 await ok('ruta: POST /api/quotes {action:"occupancy"}',async()=>{
   H.setRpcFactory(()=>rpc);
+  /* la ruta usa el reloj real: se reserva una franja de ahora (la de la prueba con reloj fijo deja de contar al día siguiente) */
+  const live=new Date(Math.ceil(Date.now()/9e5)*9e5).toISOString();
+  await db.query(`insert into public.quote_slot_bookings(restaurant_id,location_id,slot,booked) values ($1,'local-a',$2,1) on conflict do nothing`,[R1,live]);
   const keep={...process.env};Object.assign(process.env,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'});
   const r={headers:{},statusCode:0,body:'',setHeader:(k,v)=>{r.headers[k]=v},end:b=>{r.body=b||''}};
   await H.quotes(Object.assign(Readable.from([Buffer.from(JSON.stringify({restaurantId:R1,action:'occupancy'}))]),{method:'POST',headers:{}}),r);
