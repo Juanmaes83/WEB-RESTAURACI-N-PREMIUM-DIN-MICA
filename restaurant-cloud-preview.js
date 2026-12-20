@@ -224,7 +224,7 @@
     dialog.showModal();
     try {
       const response = await fetch('/api/restaurant-preview-config', {cache:'no-store'});
-      if (!response.ok) fail('El sandbox de Restaurant Studio necesita configuración de Vercel Preview.');
+      if (!response.ok) fail('Restaurant Studio todavía no está disponible en este entorno.');
       endpoint = await response.json();
       try {
         session = JSON.parse(sessionStorage.getItem(sessionKey));
