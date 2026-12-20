@@ -60,6 +60,46 @@ try{
  assert.match(await first.ariaSnapshot(),/19,00/);
  assert.equal(await menu.locator('nav button').count(),2);
  assert.equal(await menu.evaluate(n=>n.scrollWidth<=n.clientWidth),true);
+ // Una modificación real debe conservar la posición en el recorrido por teclado.
+ const current=locator=>locator.evaluate(n=>document.activeElement===n);
+ const jump=menu.getByRole('button',{name:'Especiales',exact:true});
+ const heading=menu.getByRole('heading',{name:'Especiales',exact:true});
+ const back=menu.getByRole('button',{name:'Volver a Especiales',exact:true});
+ async function availability(soldOut){
+   await page.evaluate(value=>{
+     const c=window.RestaurantStudioConfig;
+     c.set('modules.order.unavailable',value?[c.get('dishes')[0].id]:[]);
+   },soldOut);
+   await first.getByText(soldOut?'Agotado':'Disponible',{exact:true}).waitFor();
+ }
+ await jump.focus();
+ await availability(true);
+ assert.ok(await current(jump),'Foco del botón de categoría');
+ await page.keyboard.press('Enter');
+ await availability(false);
+ assert.ok(await current(heading),'Foco del título');
+ await page.keyboard.press('Tab');
+ assert.ok(await current(first));
+ await page.keyboard.press('Enter');
+ await page.keyboard.press('Tab');
+ assert.ok(await current(back));
+ await page.setViewportSize({width:390,height:844});
+ await availability(true);
+ assert.ok(await current(back),'Foco de retorno tras agotar el plato');
+ assert.ok(await first.evaluate(n=>n.parentElement.open));
+ if(out)await page.screenshot({path:out+'/07-foco-retorno.png'});
+ await page.keyboard.press('Enter');
+ assert.ok(await current(heading));
+ await page.keyboard.press('Tab');
+ await availability(false);
+ assert.ok(await current(first),'Foco del plato tras reactivarlo');
+ await page.evaluate(()=>{
+   const c=window.RestaurantStudioConfig;
+   c.set('dishes',c.get('dishes').map((d,i)=>i?d:{...d,enabled:false}));
+ });
+ await jump.waitFor({state:'detached'});
+ assert.ok(await current(menu.getByRole('button',{name:'Cerrar',exact:true})),'Categoría retirada');
+ if(out)await page.screenshot({path:out+'/07-categoria-retirada.png'});
  await page.keyboard.press('Escape');
  await menu.waitFor({state:'hidden'});
  const video=page.video();
