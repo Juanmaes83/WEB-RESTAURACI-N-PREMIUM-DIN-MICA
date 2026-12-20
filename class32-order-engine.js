@@ -327,7 +327,10 @@
   }
   function line(l){
     const li=el('li','ord-line');li.dataset.orderLine=l.key;
-    const th=el('img','ord-thumb');th.alt='';if(l.image)th.src=l.image;else th.hidden=true;
+    const th=el('img','ord-thumb');th.alt='';
+    // Una foto retirada no debe dejar un marco de imagen rota en el pedido.
+    th.addEventListener('error',()=>{th.hidden=true},{once:true});
+    if(l.image)th.src=l.image;else th.hidden=true;
     const info=el('div','ord-info');info.append(el('strong','',l.name));
     if(l.variantLabel){const v=el('small','ord-variant-label',l.variantLabel);v.dataset.orderLineVariant=l.variant;info.append(v)}
     if(l.type&&l.type!=='dish'){
