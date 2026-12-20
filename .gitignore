@@ -1,5 +1,8 @@
 node_modules/
 package-lock.json
+.env
+.env.*
+!.env.example
 dbg-*.mjs
 .vercel/
 
