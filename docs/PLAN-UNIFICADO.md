@@ -61,7 +61,7 @@ Sin saltar puertas: una fase empieza cuando la anterior cumple su puerta de sali
 
 | Ficha | Qué es | Nivel hoy | Siguiente paso | Quién |
 |---|---|---|---|---|
-| **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | Inventario escrito (PR de M01). **Nada encendido** | PR de R0 (Studio con sesión en Producción), después R1 y R2 | Claude (código), Juan (cuentas y variables) |
+| **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | Inventario escrito (#261). R0 en PR #262 (borrador). **Nada encendido** | Revisar #262; después R1 y R2 | Claude (código), Juan (cuentas y variables) |
 | **M02** Piloto | #256 (con #252), #258 y #257 validadas en Preview conectado y en papel | PR en borrador, CI en verde | #256 con la prueba de 15 minutos (necesita las variables de Juan); #258 impresa; #257 con sesión y decisión sobre las 15 fichas incompletas | Juan valida, Claude prepara |
 | **M16** Legal y cookies | Páginas legales y banner en todo el sitio | Rama `feat/legal-cookies-calc` sin PR, con huecos y BORRADOR; banner solo en las páginas legales | Juan aporta marca, razón social, NIF/CIF, domicilio, correo y dominio, y designa revisor. Después, una PR propia (nunca arrastrada por `feat/reservations-prepaid-pricing`) | Juan, después Claude |
 | Ficha 05 · Publicación controlada (#196) | Ensayo aislado y plan de reversión | PR en borrador | Encaja dentro de M01 y M02 | Juan decide |

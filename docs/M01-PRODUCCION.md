@@ -65,6 +65,7 @@ Lista sacada del código de `main` (`server/`, `api/` y `middleware.js`). Las **
 | Base | `SUPABASE_SECRET_KEY` | Solo servidor | 503 |
 | Base | `SUPABASE_PUBLISHABLE_KEY` | Clave pública | Fallan las llamadas con sesión |
 | Base | `PUBLIC_BASE_URL` (`https://…`) | Enlaces de pago, seguimiento y datos públicos | «PUBLIC_BASE_URL no configurada» |
+| Interruptores | `STUDIO_ALLOW_PRODUCTION=1` | Studio con sesión y «Mi cuenta» en Producción (PR #262) | 404: no se puede entrar en Studio |
 | Interruptores | `COMMERCE_ENABLED=1` | Enciende compra, cocina, contacto y Connect | 503 («compra desactivada») |
 | Interruptores | `COMMERCE_ALLOW_PRODUCTION=1` | Permiso extra en Producción | 503 («no autorizada en producción») |
 | Interruptores | `BILLING_ENABLED`, `BILLING_ALLOW_PRODUCTION`, `BILLING_REQUIRE_MFA` | Cuotas SaaS de Food Studio (Managed Payments, decidido el 16/12) | Facturación apagada |
@@ -113,8 +114,8 @@ Lista sacada del código de `main` (`server/`, `api/` y `middleware.js`). Las **
   - `restaurant-cloud-preview.js` lo necesita para iniciar sesión, editar, publicar y abrir la bandeja de cocina.
   - Solo la web pública `?restaurantSite=<id>` va por otra vía (`/api/quotes {action:'site'}`).
   - **Consecuencia:** hoy, en Producción, el dueño y su equipo no pueden entrar en Studio. Los pasos 4 y 5 de la prueba de humo no se pueden hacer.
-  - **Antídoto propuesto** (PR aparte, con su prueba): que en Producción la configuración pública salga de `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, sin tocar el comportamiento de Preview.
-- **R1 · Producción podría escribir en el sandbox sin avisar.** `server/commerce-http.mjs` usa `SUPABASE_URL || RESTAURANT_SANDBOX_URL`. Si en Producción falta `SUPABASE_URL` y sí está `RESTAURANT_SANDBOX_URL`, los pedidos reales irían a la base de pruebas.
+  - **Antídoto: PR #262** (borrador, 20/12). En Producción la configuración pública sale de `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, **solo con `STUDIO_ALLOW_PRODUCTION=1`**. Nunca usa el sandbox ni una clave que no sea publicable. Preview no cambia.
+- **R1 · Producción podría escribir en el sandbox sin avisar.** Además, `userResolver` (comercio y facturación) toma la URL con prioridad a `SUPABASE_URL` pero la clave con prioridad a `RESTAURANT_SANDBOX_PUBLISHABLE_KEY`: si en Producción quedara la clave del sandbox, las sesiones fallarían. `server/commerce-http.mjs` usa `SUPABASE_URL || RESTAURANT_SANDBOX_URL`. Si en Producción falta `SUPABASE_URL` y sí está `RESTAURANT_SANDBOX_URL`, los pedidos reales irían a la base de pruebas.
   - **Antídoto propuesto** (PR aparte, con su prueba): en Producción, exigir `SUPABASE_URL` y no usar nunca la variable del sandbox.
 - **R2 · No hay interruptor por local.** `COMMERCE_ALLOW_PRODUCTION` enciende el comercio para todos los locales publicados a la vez, y el encendido «como canario» del documento madre pide nadie → un local → pocos.
   - **Antídoto propuesto:** una lista de locales permitidos en Producción, en una PR aparte.
@@ -164,7 +165,7 @@ En cada paso, la señal para seguir y la de apagar.
 - El OK para aplicar migraciones y para cada paso de encendido.
 
 **Claude** (cada punto en su rama y PR, sin fusionar sin OK):
-- PR de R0 (Studio con sesión en Producción) con su prueba. Es la primera, porque sin ella no hay prueba de humo posible.
+- PR de R0 (Studio con sesión en Producción) con su prueba: **#262, en borrador**.
 - PR de R1 (no usar nunca el sandbox en Producción) con su prueba.
 - PR de R2 (lista de locales permitidos) con su prueba.
 - Guion de aplicación de migraciones y comprobación de RLS.
