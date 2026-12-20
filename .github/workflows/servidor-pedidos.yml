@@ -29,6 +29,7 @@ on:
       - 'api/restaurant-preview-config.js'
       - 'tests/studio-config-*.mjs'
       - 'tests/m01-guion-*.mjs'
+      - 'tests/quotes-un-local-*.mjs'
       - 'scripts/m01-*.mjs'
       - 'supabase/checks/**'
       - 'tests/atencion-247-*.mjs'
@@ -124,6 +125,8 @@ jobs:
         run: node tests/commerce-rollout-r2.mjs
       - name: M01 · guion de migraciones de Producción y local de prueba (Postgres vacío)
         run: node tests/m01-guion-pg.mjs
+      - name: M01 · R5 · pedido desde la web publicada con un solo local
+        run: node tests/quotes-un-local-r5.mjs
       - name: Connect · cobro de pedidos (Stripe simulado, Postgres)
         run: node tests/connect-pg.mjs
       - name: FS08+FS12 · equipo y bandeja de cocina (Postgres)

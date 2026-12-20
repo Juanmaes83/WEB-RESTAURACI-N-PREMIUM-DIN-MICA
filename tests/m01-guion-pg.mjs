@@ -82,9 +82,9 @@ await ok('presupuesto del servidor con la carta publicada: 12,00 € con IVA inc
   const svc=quotesService({rpc,restaurantId:LOCAL,now:()=>NOW});
   const p=await svc.create({locationId:LOCATION_ID,mode:'pickup',lines:[{id:'arroz-prueba',qty:1}],contact:{name:'Cliente ficticio',phone:'600000000'}});
   assert.equal(p.status,201,JSON.stringify(p));assert.equal(p.quote.breakdown.totalMinor,1200);assert.equal(p.quote.currency,'EUR');
-  /* R5 (docs/M01-GUION-ENCENDIDO.md): sin local elegido, el servidor no elige solo aunque haya uno */
+  /* R5 (tests/quotes-un-local-r5.mjs): la web publicada no indica local; con uno solo, el servidor usa ese */
   const sin=await svc.create({mode:'pickup',lines:[{id:'arroz-prueba',qty:1}],contact:{name:'Cliente ficticio',phone:'600000000'}});
-  assert.equal(sin.status,422);assert.equal(sin.reason,'location');
+  assert.equal(sin.status,201,JSON.stringify(sin));assert.equal(sin.quote.locationId,LOCATION_ID);assert.equal(sin.quote.breakdown.totalMinor,1200);
 });
 
 await ok('el dueño de prueba entra como dueño en cocina y equipo',async()=>{
