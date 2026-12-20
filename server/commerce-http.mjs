@@ -6,6 +6,7 @@
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
 import {factsService} from './facts.mjs';
 import {siteService,storageSigner} from './site.mjs';
+import {restaurantAllowed} from './commerce-rollout.mjs';
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
@@ -39,6 +40,7 @@ async function prepare(req,res){
   if(body?.__tooLarge){send(res,{status:413,ok:false,reason:'too-large'});return null}
   if(!body||typeof body!=='object'){send(res,{status:400,ok:false,reason:'body'});return null}
   if(!UUID.test(String(body.restaurantId||''))){send(res,{status:422,ok:false,reason:'restaurant'});return null}
+  if(!restaurantAllowed(body.restaurantId)){send(res,{status:503,ok:false,reason:'local no habilitado en producción'});return null}   /* M01 · R2 */
   return {rpc,body};
 }
 
