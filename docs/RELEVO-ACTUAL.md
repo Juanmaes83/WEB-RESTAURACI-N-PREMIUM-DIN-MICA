@@ -1,6 +1,6 @@
 # Continuar desde aquí · 15 de diciembre de 2026 (tarde)
 
-> **20/12/2026 · Para seguir en otra cuenta de Claude Code:** pega el prompt de [`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`](PROMPT-CONTINUAR-CLAUDE-2026-12-20.md). Resume lo cambiado desde el 16/12 (#253, #254) y las PR abiertas (#252, #255–#258).
+> **20/12/2026 · Empieza aquí:** los objetivos están unificados en [`docs/PLAN-UNIFICADO.md`](PLAN-UNIFICADO.md) y el único prompt para otra IA es [`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`](PROMPT-CONTINUAR-CLAUDE-2026-12-20.md). Food Studio FS01–FS19 ya está en `main`: no se vuelve a empezar por FS01.
 
 > **Prueba local con red:** `variant-order-pizza-e2e` a veces agota el tiempo al arrancar Pizza Slice Orbit (línea 49), también en main sin cambios. Es del entorno local, no del CI.
 
@@ -8,7 +8,7 @@
 
 ## Food Studio (FS01–FS19) · 16/12/2026
 
-Guía: `docs/FOOD-STUDIO.md` (rama `codex/auditoria-food-studio`, PR #199). Todo va tras `?tienda=ensayo`: sin cobros, sin pedidos reales y sin cambios en producción. Ficha 05 sigue siendo requisito de publicación; 55 aplazada.
+Guía: `docs/FOOD-STUDIO.md` (en `main` desde el 20/12; antes, en la PR #199). Todo va tras `?tienda=ensayo`: sin cobros, sin pedidos reales y sin cambios en producción. Ficha 05 sigue siendo requisito de publicación; 55 aplazada.
 
 | Ficha | Estado | PR | Notas |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Guía: `docs/FOOD-STUDIO.md` (rama `codex/auditoria-food-studio`, PR #199). Todo
 | FS16 · Panel del propietario | **En main** (#216). Modelo sobre el libro de 56; **panel visible bloqueado por datos reales (05, 56)** | #216 | `commerce/owner-summary.mjs` + `tests/fs16-owner-summary.mjs` 6/6: neto 4500 y media 2250 del caso de la guía, devoluciones aparte, sin doble conteo proveedor/TPV, «sin datos» ≠ 0, interacciones aparte, mezcla y tabla accesible. **Observado:** `reconcile()` de 56 lista productos sin mapear de todas las sedes del día. Doc: `docs/FS16-PANEL-PROPIETARIO.md` |
 | FS17 · Contacto y reputación | **En main** (#217). Formulario de ensayo **sin envío**; envío real **bloqueado por 05 y canales 46/47/50** | #217 | `commerce/contact-form.mjs` + `commerce/reputation.mjs`: errores accesibles, nunca «Enviado», texto literal, reseñas pendientes fuera de la media, insignia solo con compra. Modelo 5/5, e2e 9/9 con red y local. **Corregido:** choque de clase `.fs-contact` con FS03. Doc: `docs/FS17-CONTACTO-REPUTACION.md` |
 | FS18 · Estudio de imágenes | **En main** (#218). Modelo; comparador visual pendiente sobre el editor de la ficha 33; proveedor externo **no autorizado** (servidor, 05) | #218 | `commerce/image-studio.mjs` + `tests/fs18-image-studio.mjs` 6/6: original intacto (huella), derivado en borrador con autor, licencia, fecha y versión, proveedor con cuota, tamaño, coste y metadatos reducidos, sin personas sin base, publicar tras revisión de cocina. Doc: `docs/FS18-ESTUDIO-IMAGENES.md` |
-| FS19 · Asistente del equipo | **En PR** (rama `claude/fs19-asistente-equipo`). Contrato sin IA; **espera permisos y límites (FS08 en servidor, 05)** | ver PR | `commerce/assistant.mjs` + `tests/fs19-assistant.mjs` 6/6: solo borradores y explicaciones, propuesta con diferencias, aplicar con aprobación, revisión vigente y permiso, texto del plato como dato (no ordena), sin otra sede, información alimentaria solo con revisión de cocina vigente. Doc: `docs/FS19-ASISTENTE-EQUIPO.md` |
+| FS19 · Asistente del equipo | **En main** (#219). Contrato sin IA; **espera permisos y límites (FS08 en servidor, 05)** | ver PR | `commerce/assistant.mjs` + `tests/fs19-assistant.mjs` 6/6: solo borradores y explicaciones, propuesta con diferencias, aplicar con aprobación, revisión vigente y permiso, texto del plato como dato (no ordena), sin otra sede, información alimentaria solo con revisión de cocina vigente. Doc: `docs/FS19-ASISTENTE-EQUIPO.md` |
 
 **Aviso (16/12):** `tests/variant-order-pizza-e2e.mjs` falla de forma intermitente también sobre `main` (en local: 3/3 bien y luego 3/3 mal con el mismo código). Al poner `motion.orbitalStyle='pizza-slice-orbit'`, a veces el motor sigue en `elegant`, sin errores. No lo causa Food Studio. Queda pendiente revisar el cambio de estilo orbital en `class4-runtime-guard.js`.
 
