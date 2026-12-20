@@ -116,7 +116,7 @@ Lista sacada del código de `main` (`server/`, `api/` y `middleware.js`). Las **
   - **Consecuencia:** hoy, en Producción, el dueño y su equipo no pueden entrar en Studio. Los pasos 4 y 5 de la prueba de humo no se pueden hacer.
   - **Antídoto: PR #262** (borrador, 20/12). En Producción la configuración pública sale de `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, **solo con `STUDIO_ALLOW_PRODUCTION=1`**. Nunca usa el sandbox ni una clave que no sea publicable. Preview no cambia.
 - **R1 · Producción podría escribir en el sandbox sin avisar.** Además, `userResolver` (comercio y facturación) toma la URL con prioridad a `SUPABASE_URL` pero la clave con prioridad a `RESTAURANT_SANDBOX_PUBLISHABLE_KEY`: si en Producción quedara la clave del sandbox, las sesiones fallarían. `server/commerce-http.mjs` usa `SUPABASE_URL || RESTAURANT_SANDBOX_URL`. Si en Producción falta `SUPABASE_URL` y sí está `RESTAURANT_SANDBOX_URL`, los pedidos reales irían a la base de pruebas.
-  - **Antídoto propuesto** (PR aparte, con su prueba): en Producción, exigir `SUPABASE_URL` y no usar nunca la variable del sandbox.
+  - **Antídoto: PR #263** (borrador, 20/12). En Producción solo `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; si faltan o apuntan al sandbox, cada ruta responde «no configurado» sin llamar a nadie. Preview no cambia.
 - **R2 · No hay interruptor por local.** `COMMERCE_ALLOW_PRODUCTION` enciende el comercio para todos los locales publicados a la vez, y el encendido «como canario» del documento madre pide nadie → un local → pocos.
   - **Antídoto propuesto:** una lista de locales permitidos en Producción, en una PR aparte.
 - **R3 · La regla de 12 funciones venía de Hobby.** Con Pro ese límite no aplica. La regla de no crear funciones y reutilizar rutas con `action` se mantiene hasta que Juan diga otra cosa: evita gasto y superficie.
@@ -129,7 +129,7 @@ En cada paso, la señal para seguir y la de apagar.
 1. **Base de datos de Producción** creada y revisados sus accesos (2.1, puntos 1 y 2).
 2. **Migraciones** aplicadas en orden y comprobación de RLS con dos locales (2.1, puntos 3 y 8).
    - **Señal para seguir:** todas aplicadas y la prueba de aislamiento en verde.
-3. **Variables base** en Producción, con **todos los interruptores apagados**. R0 y R1 deben estar resueltos antes de este paso.
+3. **Variables base** en Producción, con **todos los interruptores apagados**. R0 (#262) y R1 (#263) deben estar fusionadas antes de este paso.
 4. **Web pública de solo lectura:** publicar un **local de prueba con datos ficticios** y abrir `/?restaurantSite=<id>` en Producción.
    - **Señal para seguir:** carta visible sin sesión.
    - **Apagado:** despublicar.
@@ -166,7 +166,7 @@ En cada paso, la señal para seguir y la de apagar.
 
 **Claude** (cada punto en su rama y PR, sin fusionar sin OK):
 - PR de R0 (Studio con sesión en Producción) con su prueba: **#262, en borrador**.
-- PR de R1 (no usar nunca el sandbox en Producción) con su prueba.
+- PR de R1 (no usar nunca el sandbox en Producción) con su prueba: **#263, en borrador**.
 - PR de R2 (lista de locales permitidos) con su prueba.
 - Guion de aplicación de migraciones y comprobación de RLS.
 - Preparar el local de prueba con datos ficticios.
