@@ -50,11 +50,11 @@ Hoja viva del bloque que desbloquea Food Studio FS08–FS17. Se actualiza en cad
 
 1. Connect: prueba real del propietario (pasos en `docs/CONNECT-COBROS.md`).
 2. Propietario: añadir `TRACKING_SECRET` en Preview (seguimiento).
-3. FS16, FS14–FS15 (sin funciones nuevas: el proyecto ya tiene 12, el máximo de Hobby). TPV real: cuando se elija el proveedor.
+3. FS16, FS14–FS15 (sin funciones nuevas: el proyecto tiene 12; el límite venía de Hobby y, ya en Pro, se mantiene la regla de reutilizar rutas). TPV real: cuando se elija el proveedor.
 
 ## Decisiones del propietario pendientes (al final del día)
 
-- Pasar Vercel a Hobby antes del 23/12.
+- ~~Pasar Vercel a Hobby antes del 23/12.~~ **Decidido por Juan (20/12): seguimos en Vercel Pro**, porque Hobby no permite uso comercial. Queda ajustar el presupuesto y las alertas (`docs/M01-PRODUCCION.md`).
 - Cambiar la clave de paso de Vercel y actualizar la URL del webhook en Stripe.
 - Supabase: activar la protección de contraseñas filtradas; revisar si `restaurant_publish_preview` debe seguir abierta a usuarios con sesión (aviso del asesor, anterior a esta ficha).
 - Volver a poner el repositorio en privado.
@@ -64,9 +64,9 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 ## Estado al cierre del 16/12 (para retomar)
 
 - En `main` y aplicado en el sandbox: FS08+FS12 (#224), Studio Bandeja y Equipo (#225), TPV 56 (#226), FS13 (#227), FS09+FS17 (#228).
-- **Funciones de Vercel: 12 de 12** (máximo de Hobby). FS16 irá como `action:'summary'` en `/api/pos`; FS14–FS15 deben reutilizar rutas.
+- **Funciones de Vercel: 12** (era el máximo de Hobby; en Pro, decidido el 20/12, se mantiene la regla de no crear funciones nuevas). FS16 irá como `action:'summary'` en `/api/pos`; FS14–FS15 deben reutilizar rutas.
 - **Siguiente:** FS14 perfil y FS15 recompensas (sin funciones nuevas de Vercel).
-- **Pendiente del propietario:** `TRACKING_SECRET` y `COMMERCE_ENABLED=1` en Preview; pasos reales de Connect (`docs/CONNECT-COBROS.md`); elegir proveedor de TPV; decidir proveedor de correo para avisos (FS13/FS17); decisiones «al final del día» (Vercel Hobby o presupuesto, rotar el bypass, protección de contraseñas filtradas en Supabase, repo privado, comisión por pedido).
+- **Pendiente del propietario:** `TRACKING_SECRET` y `COMMERCE_ENABLED=1` en Preview; pasos reales de Connect (`docs/CONNECT-COBROS.md`); elegir proveedor de TPV; decidir proveedor de correo para avisos (FS13/FS17); decisiones «al final del día» (presupuesto de Vercel —el plan ya está decidido: Pro, 20/12—, rotar el bypass, protección de contraseñas filtradas en Supabase, repo privado, comisión por pedido).
 - Lección: un `sed` dejó un paso de workflow con dos `run:` y el workflow no se ejecutó en #224 sin que nada fallara. Ahora se valida el YAML antes de subir.
 
 ## Decisiones del propietario (16/12, 17:23)
@@ -88,7 +88,7 @@ Decidido: **Managed Payments sí** para las cuotas del SaaS (16/12).
 - **Club (FS15), reglas básicas v1:** 1 punto por euro pagado (redondeo hacia abajo, sin envío); 100 puntos = 5 € de descuento; caducan a los 12 meses; máximo 200 puntos por pedido; las devoluciones restan los puntos de esa parte.
 - **Comisión de plataforma por pedido:** 0 % durante las pruebas. Después, un porcentaje fijo tras estudiar competencia y márgenes.
 - **Aviso de Supabase sobre `restaurant_publish_preview`:** se deja como está; Claude lo revisará con una prueba.
-- **Al final del día (propietario):** 1) plan de Vercel (Hobby o bajar el tope), 2) rotar el bypass de Vercel, 3) protección de contraseñas filtradas en Supabase, 5) repositorio privado (se deja público de momento por el coste de GitHub Actions).
+- **Al final del día (propietario):** 1) presupuesto de Vercel (plan decidido el 20/12: Pro), 2) rotar el bypass de Vercel, 3) protección de contraseñas filtradas en Supabase, 5) repositorio privado (se deja público de momento por el coste de GitHub Actions).
 - Variables de Preview añadidas por el propietario: `RESEND_API_KEY`, `TRACKING_SECRET`, `COMMERCE_ENABLED`. App de Square `restaurant-studio` creada (sandbox); la suscripción de webhooks se hará con el adaptador.
 
 ## Fallos vistos por el propietario en Preview (16/12, 18:26) y corregidos
