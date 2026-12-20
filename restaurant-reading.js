@@ -71,18 +71,26 @@
       if(!groups.has(key))groups.set(key,[]);
       groups.get(key).push(d);
     }
-    const active=document.activeElement?.dataset.readingId;
+    // Cambios de precio y disponibilidad reconstruyen el contenido del diálogo.
+    // Conservar la acción y su identidad, aunque cambie la posición de la fila.
+    const focused=document.activeElement;
+    const restore=content.contains(focused);
+    const active=focused.closest('details')?.querySelector('summary')?.dataset.readingId;
+    const category=focused.closest('section')?.querySelector('h2')?.textContent;
+    const onJump=focused.matches('nav button');
     const expanded=new Set([...content.querySelectorAll('details[open] summary')].map(n=>n.dataset.readingId));
     const nav=make('nav');
     nav.setAttribute('aria-label','Categorías');
     const draft=make('div');
     draft.append(nav);
     if(!groups.size)draft.append(make('p','No hay platos disponibles en esta carta.'));
-    let next;
+    let next, fallback;
     for(const [name,rows] of groups){
       const section=make('section'), heading=make('h2',name), jump=make('button',name);
       heading.tabIndex=-1;
       jump.onclick=()=>heading.focus();
+      if(onJump && focused.textContent===name)next=jump;
+      if(category===name)fallback=heading;
       nav.append(jump);
       section.append(heading);
       for(const d of rows){
@@ -97,16 +105,22 @@
         if(d.id===plan?.id)summary.firstElementChild.dataset.specialLabel=item.name;
         if(!item.orderable||status!=='Disponible')summary.className='limited';
         const translation=en?.approved(d.id);
+        const changed=en?.recipeChanged(d.id);
         const back=make('button','Volver a '+name);
         back.onclick=()=>{details.open=false;heading.focus()};
-        details.append(summary,make('p',d.short||d.description||d.meta||'Consulta los detalles en sala.'));
-        const ingredients=make('p',d.ingredients||'Sin información. Pregunta en sala.');
-        ingredients.prepend(make('b','Ingredientes · '));
-        details.append(ingredients);
+        details.append(summary);
+        if(changed){
+          details.append(make('p','Receta modificada. Consulta los ingredientes en sala.'));
+        }else{
+          details.append(make('p',d.short||d.description||d.meta||'Consulta los detalles en sala.'));
+          const ingredients=make('p',d.ingredients||'Sin información. Pregunta en sala.');
+          ingredients.prepend(make('b','Ingredientes · '));
+          details.append(ingredients);
+        }
         if(en){
           const english=make('p',translation?
             [translation.name,translation.short,translation.ingredients,translation.technique,translation.pairing].filter(Boolean).join(' · '):
-            'English pending review. Original text shown.');
+            changed?'English pending review. Recipe changed. Ask staff about ingredients.':'English pending review. Original text shown.');
           english.lang='en';
           if(translation){
             const state={'Agotado':'Sold out','Hornada agotada':'Batch sold out','Disponible':'Available','Consultar en sala':'Ask staff'}[status];
@@ -115,12 +129,12 @@
           }
           details.insertBefore(english,summary.nextSibling);
         }
-        if(d.allergens)details.append(make('p','Texto original · '+d.allergens));
+        if(!changed&&d.allergens)details.append(make('p','Texto original · '+d.allergens));
         const source=get('dishes').find(row=>row?.id===d.id);
         for(const line of kitchen.summary(source,source?kitchen.read(source):null))details.append(make('p',line));
         details.append(back);
         details.open=expanded.has(d.id);
-        if(d.id===active)next=summary;
+        if(d.id===active)next=focused.matches('button') && details.open ? back : summary;
         section.append(details);
       }
       draft.append(section);
@@ -129,7 +143,7 @@
     if(content.isEqualNode(draft))return;
     content.replaceChildren(...draft.childNodes);
     updatePaper();
-    if(active)(next||close).focus();
+    if(restore)(next||fallback||close).focus();
   }
   launch.onclick=()=>{render();dialog.showModal();window.dispatchEvent(new Event("restaurant:reading-open"))};
   close.onclick=()=>dialog.close();

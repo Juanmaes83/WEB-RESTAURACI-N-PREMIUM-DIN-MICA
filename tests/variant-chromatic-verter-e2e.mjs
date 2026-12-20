@@ -176,6 +176,30 @@ async function sample(page){
   await context.close();
 }
 
+/* El primer fotograma de GSAP llega después del intervalo de vertido. */
+{
+  const {context,page}=await open();
+  await setStyle(page,'pour');await goTo(page,0);
+  const phase=await page.evaluate(()=>new Promise((resolve,reject)=>{
+    const original=gsap.to;
+    const timer=setTimeout(()=>{gsap.to=original;reject(new Error('No arrancó la transición'));},3500);
+    gsap.to=function(target,vars){
+      if(target?.p===0&&vars?.p===1&&typeof vars.onUpdate==='function'){
+        gsap.to=original;
+        clearTimeout(timer);
+        target.p=.5;
+        vars.onUpdate();
+        resolve(document.querySelector('.cw-pour').dataset.phase);
+      }
+      return original.call(this,target,vars);
+    };
+    window.RestaurantChromaticWipe.step(1);
+  }));
+  ok(phase==='pour','el primer fotograma tardío pinta el vertido antes de cuajar',phase);
+  await settled(page);
+  await context.close();
+}
+
 await browser.close();local?.server?.close?.();
 console.log(`\nvariante 5.7 verter, cuajar y romper: ${pass} PASS · ${fail} FAIL`);
 process.exit(fail?1:0);

@@ -155,20 +155,46 @@ try{
 
   /* 10 · ubicación concedida (solo al pulsar): orden por cercanía */
   {
-    const ctx3=await browser.newContext({viewport:{width:1280,height:900},geolocation:{latitude:38.3395,longitude:-0.4765},permissions:['geolocation']});
+    const ctx3=await browser.newContext({...(out?{recordVideo:{dir:out}}:{}),viewport:{width:1280,height:900},geolocation:{latitude:38.3395,longitude:-0.4765},permissions:['geolocation']});
     if(local)await ctx3.route('**/*',r=>r.request().url().startsWith(url)?r.fallback():r.abort());
     const p=await boot(ctx3,'?tienda=ensayo',{locations:SITES({centroClosed:false})});
     await p.locator('#fs-locator').waitFor();
     assert.equal(await p.locator('#fs-locator .fs-loc-item').count(),0,'no se pide la ubicación sin pulsar');
     await p.locator('#fs-locator .fs-loc-geo').click();
-    await p.waitForFunction(()=>/cercanía/.test(document.getElementById('fs-loc-msg').textContent),null,{timeout:30000});   /* la ubicación simulada tarda más en CI */
+    try{await p.waitForFunction(()=>/cercanía/.test(document.getElementById('fs-loc-msg').textContent),null,{timeout:30000});}
+    catch(error){
+      const permission=await p.evaluate(async()=> (await navigator.permissions.query({name:'geolocation'})).state);
+      console.log('FS09 ubicación',permission,'mensaje',await msg(p));
+      if(out)await shot(p.locator('#fs-locator'),out+'/fs09-fallo.png');
+      throw error;
+    }
     const ids=await p.locator('#fs-locator [data-loc-id]').evaluateAll(n=>n.map(x=>x.dataset.locId));
     assert.deepEqual(ids,['puerto','centro','playa']);
     assert.equal(await p.locator('#fs-locator [data-loc-id="puerto"] .fs-loc-km').count(),1);
     assert.match(await p.locator('#fs-locator [data-loc-id="puerto"] .fs-loc-km').innerText(),/^A \d+ m$/);
     if(out)await shot(p.locator('#fs-locator'),out+'/fs09-cercania.png');
     ok('ubicación concedida: solo al pulsar, distancia en cada local y sin guardarla');
+    await p.evaluate(()=>document.dispatchEvent(new Event('restaurant:config-applied')));
+    assert.match(await msg(p),/cercanía/);
+    await p.evaluate(()=>{const c=window.RestaurantStudioConfig;c.set('modules.storefront.locations',c.get('modules.storefront.locations').slice(1))});
+    await p.getByText('Los locales han cambiado.',{exact:false}).waitFor();
+    assert.equal(await p.locator('#fs-locator .fs-loc-item').count(),0);
+    await p.evaluate(()=>{navigator.geolocation.getCurrentPosition=(success,fail)=>{window.pendingGeo={success,fail}}});
+    const geo=p.locator('#fs-locator .fs-loc-geo');
+    await geo.click();
+    await searchCp(p,'03540','pickup');
+    const before=await p.evaluate(()=>window.RestaurantLocator.state());
+    await p.evaluate(()=>window.pendingGeo.success({coords:{latitude:38.34,longitude:-0.48}}));
+    assert.deepEqual(await p.evaluate(()=>window.RestaurantLocator.state()),before);
+    await geo.click();
+    await p.evaluate(()=>window.pendingGeo.fail({code:3}));
+    assert.match(await msg(p),/tiempo/);
+    assert.deepEqual(await p.evaluate(()=>window.RestaurantLocator.state().results),before.results);
+    if(out)await shot(p.locator('#fs-locator'),out+'/fs09-tiempo.png');
+    ok('respuesta tardía descartada y espera agotada sin perder la búsqueda postal');
+    const video=p.video();
     await ctx3.close();
+    if(out)await video.saveAs(out+'/fs09-ubicacion.webm');
   }
 
   /* 11 · fuera del ensayo: la web de siempre */
