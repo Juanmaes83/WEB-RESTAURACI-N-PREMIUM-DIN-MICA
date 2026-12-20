@@ -39,6 +39,8 @@ on:
       - 'tests/fs09-occupancy-*.mjs'
       - 'commerce/occupancy.mjs'
       - 'server/contact.mjs'
+      - 'server/commerce-rollout.mjs'
+      - 'tests/commerce-rollout-*.mjs'
       - 'api/contact.js'
       - 'studio-inbox.mjs'
       - 'studio-summary.mjs'
@@ -106,6 +108,8 @@ jobs:
         run: node tests/facts-247-pg.mjs
       - name: FS11 contra Postgres con todas las migraciones
         run: node tests/fs11-orders-pg.mjs
+      - name: M01 · R2 · en Producción la compra se enciende por locales
+        run: node tests/commerce-rollout-r2.mjs
       - name: Connect · cobro de pedidos (Stripe simulado, Postgres)
         run: node tests/connect-pg.mjs
       - name: FS08+FS12 · equipo y bandeja de cocina (Postgres)
