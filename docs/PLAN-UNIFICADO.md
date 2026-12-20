@@ -101,9 +101,8 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 
 | PR | Estado | Nota |
 |---|---|---|
-| #172, #173, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, y carta en lectura (fichas 16, 17 y 18) |
-| #245 (07, 10 y 13) | En cola de fusión el 20/12 | Aprobada por Juan, con plan de conflictos aprobado. Se fusiona solo con CI en verde y CLEAN |
-| #257, #258 | Borrador | Tras #245: traer `main` con la resolución de conflictos aprobada por Juan. Siguen en borrador hasta validar M02 |
+| #172, #173, #245, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, carta en lectura (fichas 07, 10, 13, 16, 17 y 18) |
+| #257, #258 | Borrador | `main` traído el 20/12 con la resolución aprobada por Juan: #258 conserva la A4 y el foco de lectura, y #257 combina el localizador de las dos PR. Siguen en borrador hasta validar M02 |
 | #256 (contiene #252) | Borrador | M02. Necesita las variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` |
 | #255 | Abierta | M01/M21. La revisión automática la rechazó por riesgo: necesita la decisión de Juan |
 | #196, #198 | Borrador | Ficha 05 (decide Juan) y portada The Table (revisión visual de Juan) |
