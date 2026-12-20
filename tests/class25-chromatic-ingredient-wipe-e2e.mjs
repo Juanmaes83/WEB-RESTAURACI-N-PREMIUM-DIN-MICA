@@ -21,25 +21,30 @@ async function settled(page){
 async function goTo(page,i){await page.evaluate(n=>window.RestaurantChromaticWipe.goTo(n),i);await settled(page);}
 /* Capture the wipe path (centre-x + width) during a transition, bucketed by progress. */
 async function capturePath(page,fire){
-  await fire();
-  const frames=[];
-  for(let i=0;i<30;i++){
-    const f=await page.evaluate(()=>{
-      const s=window.RestaurantChromaticWipe.state();
-      const el=document.querySelector('.cw-ingredient');const r=el.getBoundingClientRect();
-      const wb=document.querySelector('.cw-world-b'),wa=document.querySelector('.cw-world-a');
-      return {p:s.progress,t:s.transition,d:s.direction,
-        cx:r.x+r.width/2,w:r.width,op:parseFloat(getComputedStyle(el).opacity),
-        wbOp:parseFloat(getComputedStyle(wb).opacity),waOp:parseFloat(getComputedStyle(wa).opacity),
-        giantA:document.querySelector('.cw-giant-a')?.textContent,giantB:document.querySelector('.cw-giant-b')?.textContent,
-        heroA:document.querySelector('.cw-hero-a')?.dataset.item,heroB:document.querySelector('.cw-hero-b')?.dataset.item,
-        accent:getComputedStyle(document.documentElement).getPropertyValue('--cw-accent').trim()};
+  await page.evaluate(()=>{
+    window.__wipePath=new Promise(resolve=>{
+      const frames=[];
+      const deadline=performance.now()+3500;
+      let started=false;
+      const sample=()=>{
+        const s=window.RestaurantChromaticWipe.state();
+        const el=document.querySelector('.cw-ingredient');const r=el.getBoundingClientRect();
+        const wb=document.querySelector('.cw-world-b'),wa=document.querySelector('.cw-world-a');
+        frames.push({p:s.progress,t:s.transition,d:s.direction,
+          cx:r.x+r.width/2,w:r.width,op:parseFloat(getComputedStyle(el).opacity),
+          wbOp:parseFloat(getComputedStyle(wb).opacity),waOp:parseFloat(getComputedStyle(wa).opacity),
+          giantA:document.querySelector('.cw-giant-a')?.textContent,giantB:document.querySelector('.cw-giant-b')?.textContent,
+          heroA:document.querySelector('.cw-hero-a')?.dataset.item,heroB:document.querySelector('.cw-hero-b')?.dataset.item,
+          accent:getComputedStyle(document.documentElement).getPropertyValue('--cw-accent').trim()});
+        started||=s.transition;
+        if((started&&!s.transition)||performance.now()>=deadline){resolve(frames);return;}
+        requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
     });
-    frames.push(f);
-    if(!f.t&&i>3)break;
-    await page.waitForTimeout(30);
-  }
-  return frames;
+  });
+  await fire();
+  return page.evaluate(()=>window.__wipePath);
 }
 const near=(frames,p)=>frames.filter(f=>f.t).reduce((a,f)=>Math.abs(f.p-p)<Math.abs((a?.p??9)-p)?f:a,null);
 
