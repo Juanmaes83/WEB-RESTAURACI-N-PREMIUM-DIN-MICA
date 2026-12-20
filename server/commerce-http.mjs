@@ -11,6 +11,7 @@ import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
+import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 
 const env=k=>process.env[k];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -19,10 +20,10 @@ function gate(){
   if(env('VERCEL_ENV')==='production'&&env('COMMERCE_ALLOW_PRODUCTION')!=='1')return 'compra no autorizada en producción';
   return null;
 }
-export let rpcFactory=()=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');const key=env('SUPABASE_SECRET_KEY');
+export let rpcFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   try{return url&&key?rpcSupabase({url,secretKey:key}):null}catch{return null}};
 export const setRpcFactory=f=>{rpcFactory=f};
-export let signerFactory=()=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');const key=env('SUPABASE_SECRET_KEY');
+export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
 export const setSignerFactory=f=>{signerFactory=f};
 
@@ -139,9 +140,9 @@ export async function paymentEvents(req,res){
 }
 
 /* POST /api/connect  {restaurantId, action:'onboard'|'status'} · solo el DUEÑO del restaurante (token de Supabase) */
-export let userResolver=h=>supabaseUser(h,{url:env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL'),apikey:env('RESTAURANT_SANDBOX_PUBLISHABLE_KEY')||env('SUPABASE_PUBLISHABLE_KEY')});
+export let userResolver=h=>supabaseUser(h,{url:serverSupabaseUrl(),apikey:serverPublishableKey()});
 export const setUserResolver=f=>{userResolver=f};
-export let ownerLookup=id=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');return supabaseBillingStore({url,secretKey:env('SUPABASE_SECRET_KEY')}).getRestaurant(id)};
+export let ownerLookup=id=>{const url=serverSupabaseUrl();return supabaseBillingStore({url,secretKey:env('SUPABASE_SECRET_KEY')}).getRestaurant(id)};
 export const setOwnerLookup=f=>{ownerLookup=f};
 export async function connectRoute(req,res){
   const p=await prepare(req,res);if(!p)return;

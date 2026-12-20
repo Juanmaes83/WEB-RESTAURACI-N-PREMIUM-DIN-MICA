@@ -22,7 +22,12 @@ on:
       - 'server/site.mjs'
       - 'server/site-host.mjs'
       - 'middleware.js'
+      - 'server/supabase-env.mjs'
+      - 'server/billing-http.mjs'
+      - 'tests/supabase-env-*.mjs'
       - 'restaurant-cloud-preview.js'
+      - 'api/restaurant-preview-config.js'
+      - 'tests/studio-config-*.mjs'
       - 'tests/atencion-247-*.mjs'
       - 'studio-atencion.mjs'
       - 'tests/fs11-*.mjs'
@@ -98,12 +103,16 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save @electric-sql/pglite@0.6.3
       - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs server/places.mjs studio-reviews.mjs opinion.mjs server/square.mjs server/notify.mjs server/webpush.mjs sw.js server/customers.mjs customer-account.mjs studio-customers.mjs server/rewards.mjs server/facts.mjs studio-atencion.mjs server/site.mjs server/site-host.mjs middleware.js restaurant-cloud-preview.js; do node --check "$f"; done
+      - name: M01 · R0 · configuración de Studio por entorno (Preview igual; Producción solo con permiso)
+        run: node tests/studio-config-env.mjs
       - name: Contratos en memoria (sin cambios)
         run: node tests/fs10-quote.mjs && node tests/fs11-orders.mjs
       - name: FS10 contra Postgres con la carta publicada, rutas HTTP incluidas
         run: node tests/fs10-quote-pg.mjs
       - name: Dominio y hosting · fase 0 · web publicada en público y enrutado por dominio
         run: node tests/site-public-pg.mjs
+      - name: M01 · R1 · en Producción el servidor nunca usa el sandbox
+        run: node tests/supabase-env-r1.mjs
       - name: Atención 24/7 · datos reales publicados para el asistente
         run: node tests/facts-247-pg.mjs
       - name: FS11 contra Postgres con todas las migraciones
