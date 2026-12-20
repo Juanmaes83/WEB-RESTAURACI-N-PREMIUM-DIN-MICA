@@ -5,6 +5,7 @@
    Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
 import {factsService} from './facts.mjs';
+import {siteService,storageSigner} from './site.mjs';
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
@@ -20,6 +21,9 @@ function gate(){
 export let rpcFactory=()=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');const key=env('SUPABASE_SECRET_KEY');
   try{return url&&key?rpcSupabase({url,secretKey:key}):null}catch{return null}};
 export const setRpcFactory=f=>{rpcFactory=f};
+export let signerFactory=()=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');const key=env('SUPABASE_SECRET_KEY');
+  return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
+export const setSignerFactory=f=>{signerFactory=f};
 
 const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.statusCode=r?.status||500;res.end(JSON.stringify(r))};
 const MAX=32*1024;   /* un presupuesto no necesita más */
@@ -43,6 +47,8 @@ export async function quotes(req,res){
   try{
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
+    /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
+    if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* Atención 24/7 (fase 2): datos reales publicados para el asistente de WhatsApp e Instagram */
     if(p.body.action==='facts')return send(res,await factsService({rpc:p.rpc,restaurantId:p.body.restaurantId,baseUrl:env('PUBLIC_BASE_URL')}).facts());
     if(p.body.action==='confirm')return send(res,await s.confirm(String(p.body.quoteId||''),{accept:String(p.body.accept||'')}));
