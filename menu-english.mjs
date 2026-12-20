@@ -11,6 +11,13 @@ const fingerprint=id=>JSON.stringify([recipe(source(id)),source(id).pairing,get(
 function read(id){
   try{return JSON.parse(sessionStorage.getItem(key(id)))}catch{return null}
 }
+// La copia española puede seguir describiendo la receta anterior.
+export function recipeChanged(id){
+  const record=read(id);
+  if(!record||!source(id))return false;
+  try{return JSON.parse(record.version)[0]!==recipe(source(id))}
+  catch{return true}
+}
 export function approved(id){
   const record=read(id);
   if(!record?.approved||!source(id)||record.version!==fingerprint(id))return null;
@@ -61,7 +68,10 @@ export function mount(panel){
     if(!source(id)||version!==fingerprint(id)){refresh();return}
     const text=Object.fromEntries(Object.entries(inputs).map(([k,input])=>[k,input.value.trim()]));
     if(check.checked&&(!text.name||!text.short||!text.ingredients)){status.textContent='Completa nombre, descripción e ingredientes';return}
-    try{sessionStorage.setItem(key(id),JSON.stringify({text,version,approved:check.checked}));refresh()}
+    // Un borrador no valida el cambio de receta. Conservar la referencia anterior.
+    const previous=read(id);
+    const savedVersion=!check.checked&&previous&&recipeChanged(id)?previous.version:version;
+    try{sessionStorage.setItem(key(id),JSON.stringify({text,version:savedVersion,approved:check.checked}));refresh()}
     catch{status.textContent='No se pudo guardar en esta pestaña'}
   };
   document.addEventListener('restaurant:config-applied',()=>{
