@@ -123,8 +123,9 @@ Lista sacada del código de `main` (`server/`, `api/` y `middleware.js`). Las **
 - **R3 · La regla de 12 funciones venía de Hobby.** Con Pro ese límite no aplica. La regla de no crear funciones y reutilizar rutas con `action` se mantiene hasta que Juan diga otra cosa: evita gasto y superficie.
 - **R4 · La portada no se había verificado desde fuera hasta hoy.** El 17/12 dio 500 durante unos minutos por el middleware. La regla de comprobar en la Preview de la PR que la portada da 200 antes de fusionar un cambio de middleware sigue vigente.
 - **R5 · La web publicada no envía el local al pedir.** El selector de local solo se carga con `?tienda=ensayo`; sin él, `online-checkout.mjs` pide presupuesto sin `locationId` y el servidor responde 422 `location`, aunque el local tenga uno solo (lo comprueba `tests/m01-guion-pg.mjs`).
-  - **Consecuencia:** el paso 3 de la prueba de humo no se puede hacer desde la web.
-  - **Antídoto propuesto:** que el servidor use el único local cuando no se elige ninguno, en una PR aparte con su prueba. Necesita el OK de Juan.
+  - **Consecuencia:** el paso 3 de la prueba de humo no se podía hacer desde la web.
+  - **Antídoto: PR #266.** Con un solo local, el servidor usa ese; con varios no adivina (422), y un local indicado nunca se cambia.
+  - **Queda fuera:** con varios locales, la web publicada sigue sin poder pedir (no hay selector fuera del modo ensayo). Es otra decisión, después de M01.
 - **R6 · No existe el pedido sin pago online.** Todo pedido pasa por Stripe Connect. La prueba de humo usa Stripe en **modo de prueba** (tarjeta 4242), sin cobros reales.
 
 ## 4. Orden de encendido
@@ -140,7 +141,7 @@ En cada paso, la señal para seguir y la de apagar.
 4. **Web pública de solo lectura:** publicar un **local de prueba con datos ficticios** y abrir `/?restaurantSite=<id>` en Producción.
    - **Señal para seguir:** carta visible sin sesión.
    - **Apagado:** despublicar.
-5. **Comercio para un único local de prueba.** Necesita R2 (#264, ya en `main`) y `COMMERCE_PRODUCTION_RESTAURANTS` con solo ese local. Pedido con Stripe en modo de prueba (R6) y, antes, R5 arreglado.
+5. **Comercio para un único local de prueba.** Necesita R2 (#264, ya en `main`) y `COMMERCE_PRODUCTION_RESTAURANTS` con solo ese local. Pedido con Stripe en modo de prueba (R6); R5 resuelto en #266.
    - **Apagado en 10 segundos:** quitar `COMMERCE_ENABLED` en Vercel.
 6. **Club:** alta con consentimiento y un canje que no se duplica.
 7. **Dominio propio** (opcional en M01): `SITE_HOSTS_ENABLED=1` con un dominio de prueba.
@@ -153,7 +154,7 @@ En cada paso, la señal para seguir y la de apagar.
 2. Ver un plato con precio y alérgenos. **Esperado:** los alérgenos aparecen solo si están revisados; si no, «sin confirmar».
 3. Hacer un pedido de recogida pagando con la tarjeta de prueba de Stripe (4242…).
    - **Esperado:** número de pedido y enlace de seguimiento.
-   - *Comprobado en el código:* no hay pedido sin pago online (R6), y desde la web publicada hace falta R5.
+   - *Comprobado en el código:* no hay pedido sin pago online (R6); desde la web publicada funciona con un solo local (R5, #266).
 4. Ver el pedido en la bandeja de cocina de Studio con la sesión del dueño de prueba y pasarlo a «listo». **Esperado:** el seguimiento del cliente cambia de estado.
 5. Apuntarse al club con consentimiento y volver a enviar el formulario. **Esperado:** un solo cliente y un solo registro.
 6. Repetir el día siguiente. **Esperado:** el mismo resultado, sin tocar nada por detrás.
@@ -177,5 +178,6 @@ En cada paso, la señal para seguir y la de apagar.
 - PR de R2 (lista de locales permitidos) con su prueba: **#264, fusionada**.
 - Guion de migraciones y comprobación (`scripts/m01-sql-produccion.mjs`, `supabase/checks/m01-produccion.sql`): **hecho, en PR**.
 - Local de prueba con datos ficticios (`scripts/m01-local-prueba.mjs`): **hecho, en PR**.
-- PR de R5 (pedido desde la web publicada con un solo local): pendiente del OK de Juan.
+- Guion de encendido, migraciones y local de prueba: **#265, fusionada**.
+- PR de R5 (pedido desde la web publicada con un solo local): **#266**.
 - Acompañar la prueba de humo y registrar el resultado aquí y en `docs/PLAN-UNIFICADO.md`.

@@ -65,6 +65,9 @@ export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,newId=()
     async create(raw){
       const body=requestBody(raw);
       const ctx=await context();if(!ctx)return fail(422,'not-published');
+      /* M01 · R5: la web publicada no elige local (el selector solo está en ?tienda=ensayo). Con UN solo local,
+         es ese; con varios no se adivina (422 location). Un local indicado nunca se cambia. */
+      if(!body.locationId&&ctx.sites.length===1)body.locationId=ctx.sites[0].id;
       const cat=ctx.catalogs.get(body.locationId);
       if(cat&&body.revision!==null&&body.revision!==cat.revision)return fail(409,'revision',{revision:cat.revision});
       const r=priceQuote(body,ctx);if(!r.ok)return r;

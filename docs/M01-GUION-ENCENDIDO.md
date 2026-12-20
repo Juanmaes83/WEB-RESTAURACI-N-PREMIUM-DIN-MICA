@@ -216,9 +216,9 @@ Después, despliega de nuevo.
 
 **Apagado:** quitar G1, con lo que los pagos online quedan desactivados, y desplegar de nuevo.
 
-> **Bloqueo R5, antes del pedido.**
-> Hoy la web publicada **no envía el local elegido** al pedir: el selector de local solo aparece con `?tienda=ensayo`. El servidor responde 422 `location` aunque solo haya un local. Lo comprueba `tests/m01-guion-pg.mjs`.
-> Hasta arreglar R5, el pedido de la prueba de humo no se puede hacer desde la web. El arreglo propuesto, en una PR aparte, es que el servidor use el único local cuando no se elige ninguno.
+> **R5, resuelto en la PR #266.**
+> La web publicada no envía el local al pedir, porque el selector de local solo aparece con `?tienda=ensayo`. Con **un solo local**, el servidor usa ese; lo comprueban `tests/quotes-un-local-r5.mjs` y `tests/m01-guion-pg.mjs`.
+> Con varios locales sigue sin poder pedirse desde la web publicada. M01 enciende uno solo.
 
 ## Fase H · Prueba de humo: cierre de M01
 
@@ -228,7 +228,7 @@ Después, despliega de nuevo.
 2. **Carta:** `/?restaurantSite=<ID>` muestra Casa Prueba M01 con sus 3 platos y precios.
    - No aparece ningún alérgeno inventado.
    - Dice que los platos son ficticios.
-3. **Pedido de recogida** (necesita R5):
+3. **Pedido de recogida:**
    - Añade «Arroz de prueba».
    - En «Ver el total» deben salir **12,00 €**.
    - Paga con la tarjeta de prueba `4242 4242 4242 4242`, cualquier fecha futura y cualquier CVC.

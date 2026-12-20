@@ -62,7 +62,7 @@ Sin saltar puertas: una fase empieza cuando la anterior cumple su puerta de sali
 
 | Ficha | Qué es | Nivel hoy | Siguiente paso | Quién |
 |---|---|---|---|---|
-| **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | #261–#264 **fusionadas el 20/12** (inventario, R0, R1, R2). Guion de encendido, SQL de migraciones y local de prueba en PR aparte, probados en PGlite. **Nada encendido** | Juan crea la base de Producción con `docs/M01-GUION-ENCENDIDO.md` delante. Antes del pedido de la prueba de humo, arreglar R5 (la web publicada no envía el local) | Claude (código), Juan (cuentas y variables) |
+| **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | #261–#264 **fusionadas el 20/12** (inventario, R0, R1, R2). Guion de encendido, SQL de migraciones y local de prueba fusionados (#265). R5 (pedido desde la web publicada con un solo local) en #266. **Nada encendido** | Juan crea la base de Producción con `docs/M01-GUION-ENCENDIDO.md` delante, cuando lo diga | Claude (código), Juan (cuentas y variables) |
 | **M02** Piloto | #256 (con #252), #258 y #257 validadas en Preview conectado y en papel | PR en borrador, CI en verde | #256 con la prueba de 15 minutos (necesita las variables de Juan); #258 impresa; #257 con sesión y decisión sobre las 15 fichas incompletas | Juan valida, Claude prepara |
 | **M16** Legal y cookies | Páginas legales y banner en todo el sitio | Rama `feat/legal-cookies-calc` sin PR, con huecos y BORRADOR; banner solo en las páginas legales | Juan aporta marca, razón social, NIF/CIF, domicilio, correo y dominio, y designa revisor. Después, una PR propia (nunca arrastrada por `feat/reservations-prepaid-pricing`) | Juan, después Claude |
 | Ficha 05 · Publicación controlada (#196) | Ensayo aislado y plan de reversión | PR en borrador | Encaja dentro de M01 y M02 | Juan decide |
@@ -102,7 +102,8 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 
 | PR | Estado | Nota |
 |---|---|---|
-| #261, #262, #263, #264 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1 y R2, una a una con checks en verde |
+| #266 | Borrador | M01 · R5: con un solo local, el servidor lo usa si la web no indica ninguno. Espera el OK de Juan |
+| #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1, R2 y guion de encendido (#265, tras la auditoría de Muse), una a una con checks en verde |
 | #172, #173, #245, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, carta en lectura (fichas 07, 10, 13, 16, 17 y 18) |
 | #257, #258 | Borrador | `main` traído el 20/12 con la resolución aprobada por Juan: #258 conserva la A4 y el foco de lectura, y #257 combina el localizador de las dos PR. Siguen en borrador hasta validar M02 |
 | #256 (contiene #252) | Borrador | M02. Necesita las variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` |
