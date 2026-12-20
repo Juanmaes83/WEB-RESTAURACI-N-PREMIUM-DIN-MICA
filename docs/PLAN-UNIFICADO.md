@@ -103,7 +103,7 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 | PR | Estado | Nota |
 |---|---|---|
 | #266 | Borrador | M01 · R5: con un solo local, el servidor lo usa si la web no indica ninguno. Espera el OK de Juan |
-| #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1 y R2, una a una con checks en verde |
+| #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1, R2 y guion de encendido (#265, tras la auditoría de Muse), una a una con checks en verde |
 | #172, #173, #245, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, carta en lectura (fichas 07, 10, 13, 16, 17 y 18) |
 | #257, #258 | Borrador | `main` traído el 20/12 con la resolución aprobada por Juan: #258 conserva la A4 y el foco de lectura, y #257 combina el localizador de las dos PR. Siguen en borrador hasta validar M02 |
 | #256 (contiene #252) | Borrador | M02. Necesita las variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` |
