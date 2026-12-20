@@ -22,6 +22,9 @@ on:
       - 'server/site.mjs'
       - 'server/site-host.mjs'
       - 'middleware.js'
+      - 'server/supabase-env.mjs'
+      - 'server/billing-http.mjs'
+      - 'tests/supabase-env-*.mjs'
       - 'restaurant-cloud-preview.js'
       - 'api/restaurant-preview-config.js'
       - 'tests/studio-config-*.mjs'
@@ -106,6 +109,8 @@ jobs:
         run: node tests/fs10-quote-pg.mjs
       - name: Dominio y hosting · fase 0 · web publicada en público y enrutado por dominio
         run: node tests/site-public-pg.mjs
+      - name: M01 · R1 · en Producción el servidor nunca usa el sandbox
+        run: node tests/supabase-env-r1.mjs
       - name: Atención 24/7 · datos reales publicados para el asistente
         run: node tests/facts-247-pg.mjs
       - name: FS11 contra Postgres con todas las migraciones
