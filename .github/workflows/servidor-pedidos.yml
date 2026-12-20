@@ -28,6 +28,9 @@ on:
       - 'restaurant-cloud-preview.js'
       - 'api/restaurant-preview-config.js'
       - 'tests/studio-config-*.mjs'
+      - 'tests/m01-guion-*.mjs'
+      - 'scripts/m01-*.mjs'
+      - 'supabase/checks/**'
       - 'tests/atencion-247-*.mjs'
       - 'studio-atencion.mjs'
       - 'tests/fs11-*.mjs'
@@ -119,6 +122,8 @@ jobs:
         run: node tests/fs11-orders-pg.mjs
       - name: M01 · R2 · en Producción la compra se enciende por locales
         run: node tests/commerce-rollout-r2.mjs
+      - name: M01 · guion de migraciones de Producción y local de prueba (Postgres vacío)
+        run: node tests/m01-guion-pg.mjs
       - name: Connect · cobro de pedidos (Stripe simulado, Postgres)
         run: node tests/connect-pg.mjs
       - name: FS08+FS12 · equipo y bandeja de cocina (Postgres)
