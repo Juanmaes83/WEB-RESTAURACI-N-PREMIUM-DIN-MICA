@@ -62,6 +62,8 @@ await ok('dos pedidos online cobrados + uno sin pagar: cuentan solo los cobrados
   await qs.confirm(q.quote.id,{accept:q.quote.digest});
   await ordersService({rpc,secret:SECRET,account:ACCOUNT,restaurantId:R1,now}).create({quoteId:q.quote.id},{idempotencyKey:'sinpagar',body:{lines:[]}});
   await kitchenService({rpc,restaurantId:R1,now}).ingest();
+  /* los presupuestos se fechan con la hora real (default now()); en la prueba van con el reloj fijo del día D */
+  await db.query(`update public.quotes set created_at=to_timestamp($1/1000.0) where restaurant_id=$2`,[clock,R1]);
   const s=await P.summary({businessDate:D});
   assert.deepEqual([s.salesMinor,s.orders,s.netMinor,s.avgTicketMinor],[5800,2,5800,2900]);
   assert.equal(s.inPreparation,2);assert.equal(s.interactions.quotes,3);
