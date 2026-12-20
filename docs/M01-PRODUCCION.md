@@ -115,16 +115,21 @@ Lista sacada del código de `main` (`server/`, `api/` y `middleware.js`). Las **
   - `restaurant-cloud-preview.js` lo necesita para iniciar sesión, editar, publicar y abrir la bandeja de cocina.
   - Solo la web pública `?restaurantSite=<id>` va por otra vía (`/api/quotes {action:'site'}`).
   - **Consecuencia:** hoy, en Producción, el dueño y su equipo no pueden entrar en Studio. Los pasos 4 y 5 de la prueba de humo no se pueden hacer.
-  - **Antídoto: PR #262** (borrador, 20/12). En Producción la configuración pública sale de `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, **solo con `STUDIO_ALLOW_PRODUCTION=1`**. Nunca usa el sandbox ni una clave que no sea publicable. Preview no cambia.
+  - **Antídoto: PR #262** (fusionada el 20/12). En Producción la configuración pública sale de `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, **solo con `STUDIO_ALLOW_PRODUCTION=1`**. Nunca usa el sandbox ni una clave que no sea publicable. Preview no cambia.
 - **R1 · Producción podría escribir en el sandbox sin avisar.** Además, `userResolver` (comercio y facturación) toma la URL con prioridad a `SUPABASE_URL` pero la clave con prioridad a `RESTAURANT_SANDBOX_PUBLISHABLE_KEY`: si en Producción quedara la clave del sandbox, las sesiones fallarían. `server/commerce-http.mjs` usa `SUPABASE_URL || RESTAURANT_SANDBOX_URL`. Si en Producción falta `SUPABASE_URL` y sí está `RESTAURANT_SANDBOX_URL`, los pedidos reales irían a la base de pruebas.
-  - **Antídoto: PR #263** (borrador, 20/12). En Producción solo `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; si faltan o apuntan al sandbox, cada ruta responde «no configurado» sin llamar a nadie. Preview no cambia.
+  - **Antídoto: PR #263** (fusionada el 20/12). En Producción solo `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; si faltan o apuntan al sandbox, cada ruta responde «no configurado» sin llamar a nadie. Preview no cambia.
 - **R2 · No hay interruptor por local.** `COMMERCE_ALLOW_PRODUCTION` enciende el comercio para todos los locales publicados a la vez, y el encendido «como canario» del documento madre pide nadie → un local → pocos.
-  - **Antídoto: PR #264** (borrador, 20/12). En Producción, el local debe estar además en `COMMERCE_PRODUCTION_RESTAURANTS`; vacía = ninguno. Los avisos firmados de pago no dependen de la lista.
-  - **Antídoto propuesto:** una lista de locales permitidos en Producción, en una PR aparte.
+  - **Antídoto: PR #264** (fusionada el 20/12). En Producción, el local debe estar además en `COMMERCE_PRODUCTION_RESTAURANTS`; vacía = ninguno. Los avisos firmados de pago no dependen de la lista.
 - **R3 · La regla de 12 funciones venía de Hobby.** Con Pro ese límite no aplica. La regla de no crear funciones y reutilizar rutas con `action` se mantiene hasta que Juan diga otra cosa: evita gasto y superficie.
 - **R4 · La portada no se había verificado desde fuera hasta hoy.** El 17/12 dio 500 durante unos minutos por el middleware. La regla de comprobar en la Preview de la PR que la portada da 200 antes de fusionar un cambio de middleware sigue vigente.
+- **R5 · La web publicada no envía el local al pedir.** El selector de local solo se carga con `?tienda=ensayo`; sin él, `online-checkout.mjs` pide presupuesto sin `locationId` y el servidor responde 422 `location`, aunque el local tenga uno solo (lo comprueba `tests/m01-guion-pg.mjs`).
+  - **Consecuencia:** el paso 3 de la prueba de humo no se puede hacer desde la web.
+  - **Antídoto propuesto:** que el servidor use el único local cuando no se elige ninguno, en una PR aparte con su prueba. Necesita el OK de Juan.
+- **R6 · No existe el pedido sin pago online.** Todo pedido pasa por Stripe Connect. La prueba de humo usa Stripe en **modo de prueba** (tarjeta 4242), sin cobros reales.
 
 ## 4. Orden de encendido
+
+**El guion detallado, con cada variable en orden, está en [`M01-GUION-ENCENDIDO.md`](M01-GUION-ENCENDIDO.md).** Aquí queda el resumen.
 
 En cada paso, la señal para seguir y la de apagar.
 
@@ -135,7 +140,7 @@ En cada paso, la señal para seguir y la de apagar.
 4. **Web pública de solo lectura:** publicar un **local de prueba con datos ficticios** y abrir `/?restaurantSite=<id>` en Producción.
    - **Señal para seguir:** carta visible sin sesión.
    - **Apagado:** despublicar.
-5. **Comercio para un único local de prueba.** Necesita R2 (#264) fusionada y `COMMERCE_PRODUCTION_RESTAURANTS` con solo ese local. Pedido sin cobro online.
+5. **Comercio para un único local de prueba.** Necesita R2 (#264, ya en `main`) y `COMMERCE_PRODUCTION_RESTAURANTS` con solo ese local. Pedido con Stripe en modo de prueba (R6) y, antes, R5 arreglado.
    - **Apagado en 10 segundos:** quitar `COMMERCE_ENABLED` en Vercel.
 6. **Club:** alta con consentimiento y un canje que no se duplica.
 7. **Dominio propio** (opcional en M01): `SITE_HOSTS_ENABLED=1` con un dominio de prueba.
@@ -146,9 +151,9 @@ En cada paso, la señal para seguir y la de apagar.
 1. Abrir en el móvil la ficha del local de prueba en Producción.
    - **Esperado:** carga sin error y con la carta del local, no la de demostración.
 2. Ver un plato con precio y alérgenos. **Esperado:** los alérgenos aparecen solo si están revisados; si no, «sin confirmar».
-3. Hacer un pedido de recogida sin pago online.
+3. Hacer un pedido de recogida pagando con la tarjeta de prueba de Stripe (4242…).
    - **Esperado:** número de pedido y enlace de seguimiento.
-   - *Por comprobar:* que el recorrido actual permite pedir sin pago online en Producción.
+   - *Comprobado en el código:* no hay pedido sin pago online (R6), y desde la web publicada hace falta R5.
 4. Ver el pedido en la bandeja de cocina de Studio con la sesión del dueño de prueba y pasarlo a «listo». **Esperado:** el seguimiento del cliente cambia de estado.
 5. Apuntarse al club con consentimiento y volver a enviar el formulario. **Esperado:** un solo cliente y un solo registro.
 6. Repetir el día siguiente. **Esperado:** el mismo resultado, sin tocar nada por detrás.
@@ -167,9 +172,10 @@ En cada paso, la señal para seguir y la de apagar.
 - El OK para aplicar migraciones y para cada paso de encendido.
 
 **Claude** (cada punto en su rama y PR, sin fusionar sin OK):
-- PR de R0 (Studio con sesión en Producción) con su prueba: **#262, en borrador**.
-- PR de R1 (no usar nunca el sandbox en Producción) con su prueba: **#263, en borrador**.
-- PR de R2 (lista de locales permitidos) con su prueba: **#264, en borrador**.
-- Guion de aplicación de migraciones y comprobación de RLS.
-- Preparar el local de prueba con datos ficticios.
+- PR de R0 (Studio con sesión en Producción) con su prueba: **#262, fusionada**.
+- PR de R1 (no usar nunca el sandbox en Producción) con su prueba: **#263, fusionada**.
+- PR de R2 (lista de locales permitidos) con su prueba: **#264, fusionada**.
+- Guion de migraciones y comprobación (`scripts/m01-sql-produccion.mjs`, `supabase/checks/m01-produccion.sql`): **hecho, en PR**.
+- Local de prueba con datos ficticios (`scripts/m01-local-prueba.mjs`): **hecho, en PR**.
+- PR de R5 (pedido desde la web publicada con un solo local): pendiente del OK de Juan.
 - Acompañar la prueba de humo y registrar el resultado aquí y en `docs/PLAN-UNIFICADO.md`.
