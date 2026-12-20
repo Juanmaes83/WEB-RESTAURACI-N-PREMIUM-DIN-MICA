@@ -68,6 +68,7 @@ Lista sacada del código de `main` (`server/`, `api/` y `middleware.js`). Las **
 | Interruptores | `STUDIO_ALLOW_PRODUCTION=1` | Studio con sesión y «Mi cuenta» en Producción (PR #262) | 404: no se puede entrar en Studio |
 | Interruptores | `COMMERCE_ENABLED=1` | Enciende compra, cocina, contacto y Connect | 503 («compra desactivada») |
 | Interruptores | `COMMERCE_ALLOW_PRODUCTION=1` | Permiso extra en Producción | 503 («no autorizada en producción») |
+| Interruptores | `COMMERCE_PRODUCTION_RESTAURANTS` | Locales con compra en Producción: identificadores separados por comas; `*` = todos; vacía = ninguno (PR #264) | 503 («local no habilitado en producción») |
 | Interruptores | `BILLING_ENABLED`, `BILLING_ALLOW_PRODUCTION`, `BILLING_REQUIRE_MFA` | Cuotas SaaS de Food Studio (Managed Payments, decidido el 16/12) | Facturación apagada |
 | Interruptores | `SITE_HOSTS_ENABLED=1`, `PLATFORM_HOSTS` | Web del local en su dominio (`middleware.js`) | Solo funciona `/?restaurantSite=<id>` |
 | Pagos | `STRIPE_SECRET_KEY` | Pedidos y Connect. En Preview solo se aceptan claves de prueba | Pago apagado |
@@ -118,6 +119,7 @@ Lista sacada del código de `main` (`server/`, `api/` y `middleware.js`). Las **
 - **R1 · Producción podría escribir en el sandbox sin avisar.** Además, `userResolver` (comercio y facturación) toma la URL con prioridad a `SUPABASE_URL` pero la clave con prioridad a `RESTAURANT_SANDBOX_PUBLISHABLE_KEY`: si en Producción quedara la clave del sandbox, las sesiones fallarían. `server/commerce-http.mjs` usa `SUPABASE_URL || RESTAURANT_SANDBOX_URL`. Si en Producción falta `SUPABASE_URL` y sí está `RESTAURANT_SANDBOX_URL`, los pedidos reales irían a la base de pruebas.
   - **Antídoto: PR #263** (borrador, 20/12). En Producción solo `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`; si faltan o apuntan al sandbox, cada ruta responde «no configurado» sin llamar a nadie. Preview no cambia.
 - **R2 · No hay interruptor por local.** `COMMERCE_ALLOW_PRODUCTION` enciende el comercio para todos los locales publicados a la vez, y el encendido «como canario» del documento madre pide nadie → un local → pocos.
+  - **Antídoto: PR #264** (borrador, 20/12). En Producción, el local debe estar además en `COMMERCE_PRODUCTION_RESTAURANTS`; vacía = ninguno. Los avisos firmados de pago no dependen de la lista.
   - **Antídoto propuesto:** una lista de locales permitidos en Producción, en una PR aparte.
 - **R3 · La regla de 12 funciones venía de Hobby.** Con Pro ese límite no aplica. La regla de no crear funciones y reutilizar rutas con `action` se mantiene hasta que Juan diga otra cosa: evita gasto y superficie.
 - **R4 · La portada no se había verificado desde fuera hasta hoy.** El 17/12 dio 500 durante unos minutos por el middleware. La regla de comprobar en la Preview de la PR que la portada da 200 antes de fusionar un cambio de middleware sigue vigente.
@@ -133,7 +135,7 @@ En cada paso, la señal para seguir y la de apagar.
 4. **Web pública de solo lectura:** publicar un **local de prueba con datos ficticios** y abrir `/?restaurantSite=<id>` en Producción.
    - **Señal para seguir:** carta visible sin sesión.
    - **Apagado:** despublicar.
-5. **Comercio para un único local de prueba.** Necesita R2 resuelto o aceptado por Juan. Pedido sin cobro online.
+5. **Comercio para un único local de prueba.** Necesita R2 (#264) fusionada y `COMMERCE_PRODUCTION_RESTAURANTS` con solo ese local. Pedido sin cobro online.
    - **Apagado en 10 segundos:** quitar `COMMERCE_ENABLED` en Vercel.
 6. **Club:** alta con consentimiento y un canje que no se duplica.
 7. **Dominio propio** (opcional en M01): `SITE_HOSTS_ENABLED=1` con un dominio de prueba.
@@ -167,7 +169,7 @@ En cada paso, la señal para seguir y la de apagar.
 **Claude** (cada punto en su rama y PR, sin fusionar sin OK):
 - PR de R0 (Studio con sesión en Producción) con su prueba: **#262, en borrador**.
 - PR de R1 (no usar nunca el sandbox en Producción) con su prueba: **#263, en borrador**.
-- PR de R2 (lista de locales permitidos) con su prueba.
+- PR de R2 (lista de locales permitidos) con su prueba: **#264, en borrador**.
 - Guion de aplicación de migraciones y comprobación de RLS.
 - Preparar el local de prueba con datos ficticios.
 - Acompañar la prueba de humo y registrar el resultado aquí y en `docs/PLAN-UNIFICADO.md`.
