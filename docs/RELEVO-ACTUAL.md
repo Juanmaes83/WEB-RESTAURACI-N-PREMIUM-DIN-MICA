@@ -1,5 +1,7 @@
 # Continuar desde aquí · 15 de diciembre de 2026 (tarde)
 
+> **20/12/2026 · Para seguir en otra cuenta de Claude Code:** pega el prompt de [`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`](PROMPT-CONTINUAR-CLAUDE-2026-12-20.md). Resume lo cambiado desde el 16/12 (#253, #254) y las PR abiertas (#252, #255–#258).
+
 > **Prueba local con red:** `variant-order-pizza-e2e` a veces agota el tiempo al arrancar Pizza Slice Orbit (línea 49), también en main sin cambios. Es del entorno local, no del CI.
 
 **Fuente de verdad: `main` y las PR abiertas.** La rama `integracion/piloto-privado` (3a59874) queda como histórico. Su contenido está repartido en main (#176–#180) y en la PR de las fichas 07–25. El repositorio es público: solo datos ficticios, sin credenciales ni datos de clientes.
