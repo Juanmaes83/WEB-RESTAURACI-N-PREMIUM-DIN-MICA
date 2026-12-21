@@ -2,8 +2,10 @@
 -- No se aplica a Producción. SIN cobros: la señal sigue siendo simulada (prepayment.js).
 --
 -- · Lo lleva el equipo del local desde Studio (dueño, por RLS): web, teléfono, sin reserva y marketplace en un solo libro.
--- · Sin huecos dobles: una mesa no puede tener dos reservas ACTIVAS (pendiente, confirmada o sentados) el mismo
---   día y a la misma hora (índice único parcial). Las canceladas y los no-shows liberan la mesa.
+-- · Sin huecos dobles: una mesa se ocupa 90 MINUTOS (decisión de Juan, 21/12). Dos reservas ACTIVAS (pendiente,
+--   confirmada o sentados) de la misma mesa no pueden solaparse, también pasada la medianoche. Lo comprueba el
+--   trigger con un candado por mesa (dos altas a la vez no se cuelan). Las canceladas y los no-shows liberan la mesa.
+--   El índice único parcial queda como segunda red para la misma hora exacta.
 -- · Estados solo por caminos válidos, con historial automático de cada cambio:
 --     pendiente → confirmada | cancelada;  confirmada → sentados | cancelada | no-show;  sentados → completada.
 --   Cancelada, completada y no-show son finales.
@@ -43,10 +45,28 @@ create index restaurant_reservation_events_res_idx on public.restaurant_reservat
 
 create function public.restaurant_reservations_flow()
 returns trigger language plpgsql set search_path = '' as $$
+declare
+  hit record;
 begin
   if tg_op = 'INSERT' then
     if new.status not in ('pending', 'confirmed') then raise exception 'una reserva nace pendiente o confirmada' using errcode = '22023'; end if;
     new.status_at := now();
+    if new.table_label <> '' then
+      /* candado por mesa: dos altas simultáneas de la misma mesa esperan su turno */
+      perform pg_advisory_xact_lock(hashtextextended(new.project_id::text || '|' || new.location_id || '|' || new.table_label, 17));
+      select r.guest, r.day, r.at_time into hit
+        from public.restaurant_reservations r
+       where r.project_id = new.project_id and r.location_id = new.location_id and r.table_label = new.table_label
+         and r.status in ('pending', 'confirmed', 'seated')
+         and r.day between new.day - 1 and new.day + 1
+         and (r.day + r.at_time) < (new.day + new.at_time) + interval '90 minutes'
+         and (new.day + new.at_time) < (r.day + r.at_time) + interval '90 minutes'
+       limit 1;
+      if found then
+        raise exception 'mesa ocupada: % ya tiene reserva el % a las % (la mesa se ocupa 90 minutos)',
+          new.table_label, hit.day, to_char(hit.at_time, 'HH24:MI') using errcode = '23P01';
+      end if;
+    end if;
     return new;
   end if;
   if new.status is distinct from old.status then

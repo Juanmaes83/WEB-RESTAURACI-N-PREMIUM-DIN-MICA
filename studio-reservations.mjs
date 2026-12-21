@@ -17,10 +17,14 @@ export function summarize(rows){
   for(const r of rows||[]){s.total++;if(!['cancelled','no-show'].includes(r.status))s.covers+=r.party;if(r.status==='pending')s.pending++;if(r.status==='no-show')s.noShows++}
   return s;
 }
-/* aviso antes de guardar; la garantía de verdad es el índice único de la base */
+/* una mesa se ocupa 90 minutos (decisión de Juan, 21/12); la garantía de verdad es el trigger de la base */
+export const TABLE_MINUTES=90;
+const mins=t=>{const [h,m]=hhmm(t).split(':').map(Number);return h*60+m};
+export const until=t=>{const e=(mins(t)+TABLE_MINUTES)%1440;return String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0')};
+/* aviso antes de guardar, con las reservas del día que se ve (el cruce de medianoche lo vigila la base) */
 export function conflict(rows,{table,time}){
-  const t=String(table||'').trim();if(!t)return null;
-  return (rows||[]).find(r=>ACTIVE.includes(r.status)&&r.table_label===t&&hhmm(r.at_time)===hhmm(time))||null;
+  const t=String(table||'').trim();if(!t||!time)return null;
+  return (rows||[]).find(r=>ACTIVE.includes(r.status)&&r.table_label===t&&Math.abs(mins(r.at_time)-mins(time))<TABLE_MINUTES)||null;
 }
 /* sin permiso (401/403) no es lo mismo que «la tabla no existe»: lo vio el ensayo en la Preview del 21/12 */
 export function unavailableText(error){
@@ -64,7 +68,7 @@ export function mount(panel,{request,projectId,date=today()}){
   form.onsubmit=async e=>{e.preventDefault();
     const input={table:f.table.value.trim(),time:f.time.value};
     const c=conflict(rows,input);
-    if(c){live.textContent=`${input.table} ya está reservada a las ${hhmm(c.at_time)} (${c.guest}).`;return}
+    if(c){live.textContent=`${input.table} está ocupada de ${hhmm(c.at_time)} a ${until(c.at_time)} (${c.guest}). La mesa se ocupa ${TABLE_MINUTES} minutos.`;return}
     try{await request('/rest/v1/restaurant_reservations',{method:'POST',body:{project_id:projectId,channel:f.channel.value,day:day.value,at_time:f.time.value,
         party:Number(f.party.value),table_label:input.table,guest:f.guest.value.trim(),notes:f.notes.value.trim(),status:f.status.value}});
       live.textContent=`Reserva de ${f.guest.value.trim()} apuntada.`;f.guest.value='';f.notes.value=''}
@@ -72,7 +76,7 @@ export function mount(panel,{request,projectId,date=today()}){
     load()};
   day.onchange=load;
   box.append(h('h3',{id:'rs-res-title'},'Reservas'),
-    h('p',{class:'rs-bill__note'},'Un solo libro para web, teléfono, sin reserva y marketplace. Una mesa no se reserva dos veces a la misma hora. Sin cobros.'),
+    h('p',{class:'rs-bill__note'},'Un solo libro para web, teléfono, sin reserva y marketplace. Cada reserva ocupa la mesa 90 minutos. Sin cobros.'),
     day,sum,list,form,live);
   return load();
 }

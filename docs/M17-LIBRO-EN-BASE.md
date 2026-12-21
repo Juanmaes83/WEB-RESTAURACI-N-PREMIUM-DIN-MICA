@@ -9,7 +9,12 @@
 - **Tabla `restaurant_reservations`:**
   - un solo libro para web, teléfono, sin reserva y marketplace, por local (`location_id`);
   - datos mínimos: nombre o alias y notas para el equipo, **sin teléfono ni correo**.
-- **Sin huecos dobles:** una mesa no puede tener dos reservas activas (pendiente, confirmada o sentados) el mismo día a la misma hora. Lo garantiza un índice único parcial de la base. Cancelar o marcar «no vino» libera la mesa; una reserva sin mesa asignada no choca.
+- **Sin huecos dobles, mesa de 90 minutos** (decisión de Juan, 21/12):
+  - dos reservas activas (pendiente, confirmada o sentados) de la misma mesa no pueden solaparse;
+  - funciona también pasada la medianoche (23:30 bloquea la 00:30 del día siguiente);
+  - lo comprueba el trigger con un candado por mesa (`pg_advisory_xact_lock`), para que dos altas simultáneas no se cuelen;
+  - el índice único parcial queda como segunda red para la misma hora exacta.
+  - Cancelar o marcar «no vino» libera la mesa; una reserva sin mesa asignada no choca.
 - **Estados solo por caminos válidos,** comprobados en la base:
   - pendiente → confirmada o cancelada;
   - confirmada → sentados, cancelada o no vino;
@@ -29,14 +34,15 @@
 ## Validado / Sin probar / Decisión de Juan
 
 **Validado en local (21/12):**
-- `tests/m17-reservas-pg.mjs`: **9/9** sobre las migraciones reales (PGlite). Cubre:
-  - sin huecos dobles;
+- `tests/m17-reservas-pg.mjs`: **11/11** sobre las migraciones reales (PGlite). Cubre:
+  - sin huecos dobles y los 90 minutos: solape rechazado, justo al acabar aceptado, cruce de medianoche;
+  - una segunda alta solapada en otra transacción, rechazada. PGlite tiene una sola conexión: la concurrencia real la protege el candado, **sin probar en paralelo**;
   - la liberación de la mesa al cancelar;
   - los caminos de estado y el historial;
   - las columnas que no se pueden tocar;
   - el aislamiento entre dueños, anónimos y sesiones anónimas;
   - los límites de datos y el borrado en cascada.
-- `tests/m17-reservas-ui.mjs`: **6/6** en Chromium, móvil y escritorio. Comprueba:
+- `tests/m17-reservas-ui.mjs`: **7/7** en Chromium, móvil y escritorio. Comprueba:
   - apuntar una reserva;
   - el aviso de mesa ocupada sin llamar a la base;
   - los botones según el estado;
@@ -71,10 +77,10 @@
 - **No hay prepago real** (C06): necesita lo legal publicado.
 
 **Decisión de Juan:**
-1. **Si probamos en el sandbox y la Preview** (sandbox `rvkfzqdyjclfmnxwmuga` y un bypass temporal que se revoca al acabar).
+1. ~~Ensayo en el sandbox y la Preview~~: hecho el 21/12. La regla de 90 minutos es posterior y **no se ha ensayado en el sandbox**.
 2. **Reserva pública desde la web:**
    - cuántas reservas por franja;
-   - duración de la mesa;
+   - ~~duración de la mesa~~: **90 minutos** (21/12);
    - si se pide teléfono o correo, lo que exige consentimiento.
 3. **Avisos al cliente,** cuyo canal está por decidir. WhatsApp, solo el oficial.
 4. **Cuándo pasa a `migrations/`.**

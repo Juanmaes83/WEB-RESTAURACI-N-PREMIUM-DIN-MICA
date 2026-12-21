@@ -4,19 +4,23 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
-import {summarize,conflict,NEXT,unavailableText} from '../studio-reservations.mjs';
+import {summarize,conflict,until,NEXT,unavailableText} from '../studio-reservations.mjs';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 await ok('resumen: canceladas y no-shows no cuentan cubiertos',async()=>{
   assert.deepEqual(summarize([{party:2,status:'confirmed'},{party:4,status:'cancelled'},{party:3,status:'no-show'},{party:5,status:'pending'}]),
     {total:4,covers:7,pending:1,noShows:1});
 });
-await ok('aviso de mesa ocupada: solo activas, misma mesa y hora; sin mesa no choca',async()=>{
+await ok('aviso de mesa ocupada: 90 minutos, solo activas, misma mesa; sin mesa no choca',async()=>{
   const rows=[{table_label:'Mesa 4',at_time:'20:30:00',status:'confirmed'},{table_label:'Mesa 5',at_time:'20:30:00',status:'cancelled'}];
   assert.ok(conflict(rows,{table:'Mesa 4',time:'20:30'}));
+  assert.ok(conflict(rows,{table:'Mesa 4',time:'21:00'}));
+  assert.ok(conflict(rows,{table:'Mesa 4',time:'19:30'}));
+  assert.equal(conflict(rows,{table:'Mesa 4',time:'22:00'}),null);
+  assert.equal(conflict(rows,{table:'Mesa 4',time:'19:00'}),null);
   assert.equal(conflict(rows,{table:'Mesa 5',time:'20:30'}),null);
-  assert.equal(conflict(rows,{table:'Mesa 4',time:'21:00'}),null);
   assert.equal(conflict(rows,{table:'',time:'20:30'}),null);
+  assert.equal(until('20:30:00'),'22:00');assert.equal(until('23:30'),'01:00');
 });
 await ok('caminos de estado iguales a los de la candidata',async()=>{
   assert.deepEqual(NEXT,{pending:['confirmed','cancelled'],confirmed:['seated','cancelled','no-show'],seated:['completed'],completed:[],cancelled:[],'no-show':[]});
@@ -66,8 +70,8 @@ for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{wi
     assert.equal(await p.locator('[data-res-list] li[data-res]').count(),2);
     const posts=()=>p.evaluate(()=>window.__calls.filter(c=>c.startsWith('POST')).length);
     const before=await posts();
-    await add(p,{guest:'Eva'});                                         /* Mesa 4 a las 20:30, ocupada */
-    assert.match(await p.locator('[data-res-live]').innerText(),/Mesa 4 ya está reservada a las 20:30 \(Ana\)/);
+    await add(p,{guest:'Eva',time:'21:15'});                            /* Mesa 4 ocupada de 20:30 a 22:00 */
+    assert.match(await p.locator('[data-res-live]').innerText(),/Mesa 4 está ocupada de 20:30 a 22:00 \(Ana\)\. La mesa se ocupa 90 minutos\./);
     assert.equal(await posts(),before);
     const ana=p.locator('[data-res]').filter({hasText:'Ana'});
     assert.deepEqual(await ana.getByRole('button').allInnerTexts(),['Sentados','Cancelada','No vino']);
