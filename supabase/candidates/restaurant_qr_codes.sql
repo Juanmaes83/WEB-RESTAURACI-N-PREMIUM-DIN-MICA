@@ -9,7 +9,8 @@
 -- · restaurant_qr_scans: un registro por escaneo (local, mesa, destino, hora). Sin datos del cliente.
 -- · Los códigos no se borran desde el panel: los ya impresos deben seguir funcionando. Si se borra el
 --   local, se borran en cascada.
--- · restaurant_qr_resolve: solo service_role (POST /api/quotes action 'qr').
+-- · restaurant_qr_resolve(código, local): solo service_role (POST /api/quotes action 'qr'). Si el local no
+--   coincide con el del código, no resuelve ni registra escaneo (el papel lleva los dos).
 
 create table public.restaurant_qr_settings (
   project_id uuid primary key references public.restaurant_projects(id) on delete cascade,
@@ -82,14 +83,14 @@ create policy restaurant_qr_scans_own on public.restaurant_qr_scans
     and exists (select 1 from public.restaurant_projects p where p.id = project_id and p.owner_id = (select auth.uid()))
   );
 
-create function public.restaurant_qr_resolve(p_code text)
+create function public.restaurant_qr_resolve(p_code text, p_restaurant uuid)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare
   c public.restaurant_qr_codes;
   d text;
 begin
   if p_code is null or p_code !~ '^[a-z0-9]{10}$' then return null; end if;
-  select * into c from public.restaurant_qr_codes where code = p_code;
+  select * into c from public.restaurant_qr_codes where code = p_code and project_id = p_restaurant;
   if not found then return null; end if;
   d := coalesce(c.destination,
                 (select s.destination from public.restaurant_qr_settings s where s.project_id = c.project_id),
@@ -101,5 +102,5 @@ begin
 end
 $$;
 
-revoke all on function public.restaurant_qr_resolve(text) from public, anon, authenticated;
-grant execute on function public.restaurant_qr_resolve(text) to service_role;
+revoke all on function public.restaurant_qr_resolve(text, uuid) from public, anon, authenticated;
+grant execute on function public.restaurant_qr_resolve(text, uuid) to service_role;

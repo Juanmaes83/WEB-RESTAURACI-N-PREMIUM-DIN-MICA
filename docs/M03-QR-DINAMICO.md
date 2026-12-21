@@ -26,7 +26,17 @@
 
 - `restaurant-cloud-preview-e2e` (Studio completo con el servidor simulado): el simulador ahora conoce `restaurant_qr_*` (solo lectura, sin mesas). Sin eso fallaba la CI `preview` del primer commit.
 
-**Sin probar:** el panel con una sesión real de Studio; la resolución en la Preview desplegada contra el sandbox; leer el QR impreso con varios móviles; volumen de escaneos (sin límite de frecuencia: un escaneo falso repetido infla el contador).
+**Validado en la Preview conectada al sandbox (21/12, con permiso de Juan):** Preview `4fedbe0` (`restaurant-class20-review-pmsabuv5p-…`) y LÚMINA del sandbox. La candidata se aplicó tal cual, con una mesa de prueba.
+- Sin destino → la carta de LÚMINA, en escritorio y en móvil. El botón «atrás» no vuelve al salto.
+- Destino de la mesa «opinión» → `opinion.html` en los dos, sin reimprimir.
+- Destino del local «club», con la mesa sin destino → `cuenta.html`.
+- Código desconocido → 404 y la carta.
+- La API responde siempre `Cache-Control: no-store`.
+- Escaneos registrados: 2 por cada destino.
+- **Defecto encontrado y corregido:** una petición con el código bueno y el id de otro local se rechazaba (404) pero dejaba un escaneo. Ahora `restaurant_qr_resolve(código, local)` no resuelve ni registra si el local no coincide. Probado en PGlite. La versión corregida no se ha vuelto a ensayar en el sandbox.
+- Limpieza: tablas y función quitadas del sandbox (quedan 3 proyectos y 1 publicación, como antes) y bypass revocado (302). Se aplicó con `execute_sql`, sin registro de migración.
+
+**Sin probar:** el panel con una sesión real de Studio (no tengo sesión de dueño en el sandbox); leer el QR impreso con varios móviles; volumen de escaneos (sin límite de frecuencia: un escaneo falso repetido infla el contador).
 
 **Decisión de Juan:**
 1. Cuándo pasa la candidata a `supabase/migrations/` (tras cerrar la fase 1).

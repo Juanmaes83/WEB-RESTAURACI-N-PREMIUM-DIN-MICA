@@ -54,8 +54,8 @@ await ok('cada dueño ve solo sus QR; anónimo no ve nada',async()=>{
 });
 await ok('destino: el de la mesa, si no el del local, si no la carta; valores fuera de lista rechazados',async()=>{
   await asService();
-  assert.equal((await rpc('restaurant_qr_resolve',{p_code:code1})).destination,'carta');
-  assert.equal((await rpc('restaurant_qr_resolve',{p_code:code2})).destination,'opinion');
+  assert.equal((await rpc('restaurant_qr_resolve',{p_code:code1,p_restaurant:R1})).destination,'carta');
+  assert.equal((await rpc('restaurant_qr_resolve',{p_code:code2,p_restaurant:R1})).destination,'opinion');
   await as(OWNER);
   await db.query(`insert into public.restaurant_qr_settings(project_id,destination) values ($1,'cuenta')`,[R1]);
   await assert.rejects(db.query(`update public.restaurant_qr_settings set destination='https://otro.es' where project_id=$1`,[R1]));
@@ -65,8 +65,8 @@ await ok('destino: el de la mesa, si no el del local, si no la carta; valores fu
   await db.query(`insert into public.restaurant_qr_settings(project_id,destination) values ($1,'cuenta') on conflict (project_id) do update set project_id=excluded.project_id, destination=excluded.destination`,[R1]);
   await assert.rejects(db.query(`update public.restaurant_qr_settings set project_id=$2 where project_id=$1`,[R1,R2]));
   await asService();
-  assert.equal((await rpc('restaurant_qr_resolve',{p_code:code1})).destination,'cuenta');
-  assert.equal((await rpc('restaurant_qr_resolve',{p_code:code2})).destination,'opinion');
+  assert.equal((await rpc('restaurant_qr_resolve',{p_code:code1,p_restaurant:R1})).destination,'cuenta');
+  assert.equal((await rpc('restaurant_qr_resolve',{p_code:code2,p_restaurant:R1})).destination,'opinion');
 });
 await ok('cada resolución deja un escaneo; el dueño ve los suyos y no puede escribirlos',async()=>{
   await as(OWNER);
@@ -78,15 +78,18 @@ await ok('cada resolución deja un escaneo; el dueño ve los suyos y no puede es
   await as(OTHER);
   assert.equal((await db.query(`select count(*)::int c from public.restaurant_qr_scans`)).rows[0].c,0);
 });
-await ok('la resolución es solo de service_role; código mal formado o desconocido → nada y sin escaneo',async()=>{
+await ok('la resolución es solo de service_role; código mal formado, desconocido o de otro local → nada y sin escaneo',async()=>{
   await as(OWNER);
-  await assert.rejects(db.query(`select public.restaurant_qr_resolve($1)`,[code1]));
+  await assert.rejects(db.query(`select public.restaurant_qr_resolve($1,$2)`,[code1,R1]));
   await asAnon();
-  await assert.rejects(db.query(`select public.restaurant_qr_resolve($1)`,[code1]));
+  await assert.rejects(db.query(`select public.restaurant_qr_resolve($1,$2)`,[code1,R1]));
   const count=async()=>{await admin();const c=(await db.query(`select count(*)::int c from public.restaurant_qr_scans`)).rows[0].c;await asService();return c};
   await asService();
   const before=await count();
-  for(const bad of ['zzzzzzzzzz','CORTO','DROP TABLE',''])assert.equal(await rpc('restaurant_qr_resolve',{p_code:bad}),null);
+  for(const bad of ['zzzzzzzzzz','CORTO','DROP TABLE',''])assert.equal(await rpc('restaurant_qr_resolve',{p_code:bad,p_restaurant:R1}),null);
+  /* código bueno con otro local (el de otro dueño): nada, y tampoco escaneo */
+  assert.equal(await rpc('restaurant_qr_resolve',{p_code:code1,p_restaurant:R2}),null);
+  assert.equal(await rpc('restaurant_qr_resolve',{p_code:codeOther,p_restaurant:R1}),null);
   assert.equal(await count(),before);
 });
 await ok('servicio: URL del destino, código de otro local rechazado, local sin publicar → 404',async()=>{

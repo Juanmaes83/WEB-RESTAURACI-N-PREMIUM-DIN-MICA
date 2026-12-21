@@ -24,8 +24,9 @@ export function printedUrl(origin,code,projectId){
 export function qrService({rpc}){
   return {async resolve(code,restaurantId){
     if(!CODE.test(String(code||'')))return {status:422,ok:false,reason:'code'};
-    const r=await rpc('restaurant_qr_resolve',{p_code:code});
-    /* un código de otro local no se resuelve con este: el papel lleva los dos */
+    if(!UUID.test(String(restaurantId||'')))return {status:422,ok:false,reason:'restaurant'};
+    /* la base solo resuelve (y registra el escaneo) si el código es de ese local: el papel lleva los dos */
+    const r=await rpc('restaurant_qr_resolve',{p_code:code,p_restaurant:restaurantId});
     if(!r||r.projectId!==restaurantId)return {status:404,ok:false,reason:'unknown'};
     if(!r.published)return {status:404,ok:false,reason:'unpublished'};
     const destination=DESTINATIONS.includes(r.destination)?r.destination:'carta';
