@@ -59,7 +59,9 @@ export function connectService({stripe,rpc,baseUrl}){
       }
       if(row.chargesEnabled)return {status:200,ok:true,ready:true};
       const link=await stripe.createAccountLink({account:row.accountId,use_case:{type:'account_onboarding',account_onboarding:{
-        configurations:['merchant'],collection_options:{fields:'currently_due'},
+        /* API v2 vigente: sin `configurations` (Stripe responde 400 invalid_fields «Unknown field»); el enlace
+           usa las configuraciones de la propia cuenta, que se creó con `merchant` */
+        collection_options:{fields:'currently_due'},
         return_url:`${studio(restaurantId)}&cobros=vuelta`,refresh_url:`${studio(restaurantId)}&cobros=renovar`}}});
       return {status:303,ok:true,location:link.url};
     },
