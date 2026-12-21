@@ -10,6 +10,8 @@ on:
       - 'api/connect.js'
       - 'api/payments/**'
       - 'tests/connect-*.mjs'
+      - 'server/stripe-errors.mjs'
+      - 'tests/stripe-errores-*.mjs'
       - 'api/quotes.js'
       - 'api/orders.js'
       - 'commerce/**'
@@ -134,6 +136,8 @@ jobs:
         run: node tests/quotes-un-local-r5.mjs
       - name: Connect · cobro de pedidos (Stripe simulado, Postgres)
         run: node tests/connect-pg.mjs
+      - name: M01 · fallos de Stripe en el registro, sin datos personales ni claves
+        run: node tests/stripe-errores-log.mjs
       - name: FS08+FS12 · equipo y bandeja de cocina (Postgres)
         run: node tests/fs12-kitchen-pg.mjs
       - name: FS09 · ocupación real de las franjas (Postgres)
