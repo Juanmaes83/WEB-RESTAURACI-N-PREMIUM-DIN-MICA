@@ -1,4 +1,5 @@
--- Reviewed candidate · NOT applied anywhere. Sandbox 'Restaurant Preview' only (rvkfzqdyjclfmnxwmuga).
+-- Reviewed candidate · applied ONLY to sandbox 'Restaurant Preview' (rvkfzqdyjclfmnxwmuga) on 21/12/2026 as
+-- migration restaurant_project_roles_reviewed. NOT applied to Production.
 -- Equivale a candidates/restaurant_revision_log.sql + candidates/restaurant_project_roles.sql, en ese orden
 -- (el historial primero: su política lee restaurant_projects y hereda así los permisos de lectura).
 -- Revisado el 21/12/2026 contra el esquema real del sandbox: nombres de políticas, función de publicación y
