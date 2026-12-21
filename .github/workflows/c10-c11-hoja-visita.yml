@@ -1,0 +1,32 @@
+name: C10 y C11 · hoja de visita (respuestas solo con prueba, sin integraciones inventadas)
+on:
+  pull_request:
+    paths:
+      - 'hoja-visita.html'
+      - 'hoja-visita.mjs'
+      - 'tests/c10-c11-hoja-visita.mjs'
+      - '.github/workflows/c10-c11-hoja-visita.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  hoja:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright (Chromium)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - run: node --check hoja-visita.mjs
+      - run: node tests/c10-c11-hoja-visita.mjs
