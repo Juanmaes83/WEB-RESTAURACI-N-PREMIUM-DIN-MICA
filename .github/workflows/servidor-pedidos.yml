@@ -41,6 +41,8 @@ on:
       - 'api/kitchen.js'
       - 'studio-kitchen.mjs'
       - 'studio-pos.mjs'
+      - 'studio-connect.mjs'
+      - 'tests/studio-connect-*.mjs'
       - 'server/tracking.mjs'
       - 'order-tracking.mjs'
       - 'seguimiento.html'
