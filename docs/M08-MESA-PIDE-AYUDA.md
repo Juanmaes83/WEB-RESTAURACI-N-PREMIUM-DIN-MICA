@@ -53,8 +53,21 @@
   - panel: orden, «En camino» y «Atendido», resumen del día y entorno sin tablas.
 - Sin cambios: `m03-qr-pg` 9/9, `m03-qr-ui` 14/14, Studio completo (e2e) y `site-public-pg`.
 
+**Validado en la Preview conectada al sandbox (21/12, con permiso de Juan):** Preview `a50bd4e` (`restaurant-class20-review-fdk61mf68-…`) y LÚMINA del sandbox. Las candidatas de M03 y M08 se aplicaron tal cual, con una mesa de prueba con destino «mesa». Desde un móvil (Chromium, 390 px):
+- **Salto:** el QR (`q.html`) lleva a `mesa.html?r=…&c=…` con el nombre de la mesa, y deja 1 escaneo con destino «mesa».
+- **Avisos:** la primera pulsación da «Aviso enviado»; la segunda, «Ya está pedido». En la base hay **una sola fila**.
+- **Recordatorio:** con el aviso de hace 4 minutos, una nueva pulsación muestra «…llevas 4 minutos esperando. Lo hemos vuelto a avisar.»
+- **Personal, con RLS real de Supabase** (rol `authenticated` y el id del dueño, por SQL):
+  - otro usuario ve 0 avisos y actualiza 0;
+  - el dueño pasa el aviso a «en camino» (con hora) y el móvil muestra «En camino: el camarero viene a la mesa.»;
+  - después lo marca «atendido», con las horas en orden, y la mesa queda sin avisos abiertos.
+- **API directa:**
+  - 201 al crear y 200 al repetir (el mismo aviso);
+  - 404 con otro local y 422 con un tipo raro.
+- **Limpieza:** tablas y funciones quitadas del sandbox (quedan 3 proyectos y 1 publicación) y bypass revocado (302).
+
 **Sin probar:**
-- la Preview conectada al sandbox (necesita aplicar las dos candidatas y un bypass, con permiso de Juan);
+- el panel de Studio con la sesión real del dueño (los permisos se comprobaron por SQL con su id, no desde el navegador);
 - un servicio real con personal mirando el panel.
 
 El panel se refresca cada 15 s: no es tiempo real ni hace sonar nada.
