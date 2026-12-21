@@ -41,6 +41,7 @@ jobs:
       - run: |
           node tests/kitchen-public-pg.mjs
           node tests/kitchen-public-e2e.mjs
+          node tests/kitchen-public-ten-e2e.mjs
           node tests/kitchen-review.mjs
           node tests/kitchen-review-e2e.mjs
           node tests/reading-menu-e2e.mjs
@@ -59,6 +60,25 @@ jobs:
           grep -q 'Leche' hoja.txt
           grep -q 'Soja' hoja.txt
           if grep -q 'PRIVADO-QA' hoja.txt; then exit 1; fi
+      - name: Validar las diez publicaciones (PDF, texto y QR)
+        run: |
+          cd qa-paper
+          test "$(ls 10-v*.pdf | wc -l)" = 20
+          link="$(sed -n 1p 10-links.txt)"
+          while IFS='|' read -r k n price allergen; do
+            v="$(printf '%02d' "$k")"
+            for kind in carta hoja; do
+              pdf="10-v$v-$kind.pdf"
+              test "$(pdfinfo "$pdf" | awk '/^Pages:/{print $2}')" = 1
+              pdftotext -layout "$pdf" "10-v$v-$kind.txt"
+              grep -Eq "Crema piloto $n( |$)" "10-v$v-$kind.txt"
+              grep -q "$price" "10-v$v-$kind.txt"
+              test "$(grep -Eo 'Revisión [0-9A-F]{8}' "10-v$v-$kind.txt" | wc -l)" = 1
+              pdftoppm -scale-to 1500 -png -singlefile "$pdf" "10-v$v-$kind"
+              test "$(zbarimg -q --raw -Sdisable -Sqrcode.enable "10-v$v-$kind.png")" = "$link"
+            done
+            grep -q "Contiene · $allergen" "10-v$v-hoja.txt"
+          done < 10-versions.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
