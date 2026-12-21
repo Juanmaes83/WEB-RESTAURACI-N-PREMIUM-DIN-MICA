@@ -1,0 +1,108 @@
+/* Piedras C01–C03 · hoja de visita (visita.html), informe de 3 mejoras (menu-audit.js) y oferta
+   provisional (offer-model.js).
+     node tests/piedras-visita.mjs
+   Comprueba:
+     1 · el informe no inventa: cuenta platos reales, alérgenos nunca deducidos, como mucho 3 mejoras, borrador;
+     2 · la oferta es honesta: nada «incluido» sin evidencia, un solo recomendado, precio provisional,
+         planes sin nada nuevo en Producción marcados «Aún no se vende»;
+     3 · en Producción la hoja no se enseña; en local sí, con la carta del local cargada desde /api/quotes. */
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {chromium} from 'playwright';
+import {startServer} from './static-server.mjs';
+
+const require=createRequire(import.meta.url);
+const A=require('../menu-audit.js');
+const O=require('../offer-model.js');
+let pass=0;const ok=(n,f)=>{f();pass++;console.log('PASS',n)};
+
+/* 1 · informe */
+const config={brand:{name:'Casa Ensayo'},dishes:[
+  {id:'a',name:'Arroz',price:'12,00 €',short:'Arroz meloso',image:'x.webp',allergens:'Pescado'},
+  {id:'b',name:'Ensalada',price:'',short:'',allergens:''},
+  {id:'c',name:'Tarta',price:6,short:'',allergens:''},
+  {id:'d',name:'Oculto',price:'',enabled:false},
+  {id:'e',name:'',price:''}
+]};
+const r=A.audit(config);
+ok('informe · solo platos visibles con nombre',()=>assert.equal(r.dishes,3));
+ok('informe · orden precio → alérgenos → foto y como mucho 3',()=>{
+  assert.deepEqual(r.improvements.map(m=>m.id),['precio','alergenos','foto']);
+  assert.equal(r.pendingMore,1);
+});
+ok('informe · cuenta y nombra los platos reales',()=>{
+  assert.equal(r.improvements[0].count,1);assert.deepEqual(r.improvements[0].dishes,['Ensalada']);
+  assert.deepEqual(r.improvements[1].dishes,['Ensalada','Tarta']);
+});
+ok('informe · alérgenos: pide confirmar con cocina, no los deduce',()=>{
+  assert.match(r.improvements[1].action,/Confirmar con cocina/);
+  assert.ok(!JSON.stringify(r).match(/Gluten|Leche|Huevo/));
+});
+ok('informe · sin cifras de resultado inventadas',()=>assert.ok(!JSON.stringify(r).match(/%|€\s*más|más ventas/i)));
+ok('informe · siempre borrador',()=>{assert.equal(r.draft,true);assert.match(r.review,/revisa una persona/)});
+ok('informe · carta vacía no rompe',()=>assert.deepEqual(A.audit({}).improvements,[]));
+
+/* 2 · oferta */
+ok('oferta · comprobación de honestidad sin problemas',()=>assert.deepEqual(O.check(),[]));
+ok('oferta · 29/49/79 provisional, sin comisiones ni alta',()=>{
+  assert.deepEqual(O.PLANS.map(p=>p.price),[29,49,79]);
+  assert.equal(O.TERMS.provisional,true);
+  assert.match(O.TERMS.commissions,/Sin comisiones/);assert.match(O.TERMS.setup,/Sin alta/);
+});
+ok('oferta · solo lo verificado en Producción figura como «Funciona hoy»',()=>{
+  const live=Object.entries(O.ITEMS).filter(([,i])=>i.state==='produccion').map(([k])=>k).sort();
+  assert.deepEqual(live,['carta','studio','web']);
+  assert.equal(O.ITEMS.pedido.state,'prueba');
+  for(const k of ['atencion','club','resenas','reservas','dominio','alergenos'])assert.equal(O.ITEMS[k].state,'proximamente');
+});
+ok('oferta · solo el plan de 29 € se vende hoy: 49 € depende de cobros reales y 79 € de módulos sin hacer',()=>{
+  assert.deepEqual(O.PLANS.map(O.sellable),[true,false,false]);
+});
+ok('oferta · la cifra del rival no se usa hasta aclarar la contradicción',()=>assert.equal(O.COMMISSIONS.rivals[0].usable,false));
+ok('oferta · datos del cliente: pendiente, no se promete',()=>assert.equal(O.COMMISSIONS.data.state,'pendiente'));
+ok('oferta · la hoja no se enseña en Producción',()=>{
+  assert.equal(O.allowedHost('restaurant-class20-review.vercel.app'),false);
+  assert.equal(O.allowedHost('casa-prueba.es'),false);
+  assert.equal(O.allowedHost('restaurant-class20-review-git-abc-juanma-espinosas-projects.vercel.app'),true);
+  assert.equal(O.allowedHost('localhost'),true);
+});
+
+/* 3 · página */
+const ID='25800000-0000-4000-8000-0000000000aa';
+const snapshot={brand:{name:'Casa Ensayo'},dishes:config.dishes};
+const {server,url:BASE}=await startServer(0);
+const browser=await chromium.launch();
+try{
+  for(const [label,opts] of [['escritorio',{viewport:{width:1280,height:900}}],['móvil',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}]]){
+    const ctx=await browser.newContext(opts);const page=await ctx.newPage();
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    let calls=0;
+    await page.route('**/api/quotes',async route=>{
+      calls++;const body=JSON.parse(route.request().postData()||'{}');
+      if(body.action!=='site'||body.restaurantId!==ID)return route.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"reason":"unpublished"}'});
+      route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,projectId:ID,version:1,snapshot,media:{}})});
+    });
+    await page.goto(`${BASE}/visita.html?restaurantSite=${ID}`,{waitUntil:'load'});
+    await page.waitForFunction(()=>document.documentElement.dataset.visit==='loaded',null,{timeout:15000});
+    const t=await page.evaluate(()=>document.body.innerText);
+    ok(`página ${label} · banner provisional y sin errores`,()=>{assert.match(t,/PRECIO PROVISIONAL/);assert.deepEqual(errors,[])});
+    ok(`página ${label} · muestra del local y sus 3 mejoras`,()=>{
+      assert.equal(calls,1);assert.match(t,/Casa Ensayo/);
+      assert.equal(t.match(/Qué haríamos:/g)?.length,3);assert.match(t,/Borrador · revisar antes de entregar/i);
+    });
+    const href=await page.getAttribute('#sample-link','href');
+    ok(`página ${label} · enlace a la carta del propio local`,()=>assert.equal(href,`/?restaurantSite=${ID}&carta=lectura`));
+    ok(`página ${label} · tres planes, un recomendado, 49 € y 79 € «Aún no se vende»`,()=>{
+      assert.match(t,/29 €/);assert.match(t,/49 €/);assert.match(t,/79 €/);
+      assert.equal(t.match(/Recomendado/g)?.length,1);assert.equal(t.match(/Aún no se vende/g)?.length,2);
+    });
+    ok(`página ${label} · lo no validado se dice en voz alta`,()=>assert.match(t,/Próximamente · no incluido todavía/));
+    ok(`página ${label} · sin comisiones y coste externo de Stripe declarado`,()=>{
+      assert.match(t,/Sin comisiones: el cubierto es tuyo/);assert.match(t,/Stripe/);assert.match(t,/no usar aún/);
+    });
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
+    ok(`página ${label} · sin desbordamiento horizontal`,()=>assert.equal(overflow,false));
+    await ctx.close();
+  }
+}finally{await browser.close();server.close()}
+console.log(`PIEDRAS_VISITA_PASS ${pass}`);
