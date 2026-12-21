@@ -5,6 +5,7 @@
    Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
 import {factsService} from './facts.mjs';
+import {waitlistService} from './waitlist.mjs';
 import {siteService,storageSigner} from './site.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
 import {quotesService} from './quotes.mjs';
@@ -53,6 +54,10 @@ export async function quotes(req,res){
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
+    /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
+    if(p.body.action==='wait')return send(res,await waitlistService({rpc:p.rpc}).join(p.body.restaurantId,p.body));
+    if(p.body.action==='waitStatus')return send(res,await waitlistService({rpc:p.rpc}).status(String(p.body.ticket||'')));
+    if(p.body.action==='waitAnswer')return send(res,await waitlistService({rpc:p.rpc}).answer(String(p.body.ticket||''),String(p.body.answer||'')));
     /* Atención 24/7 (fase 2): datos reales publicados para el asistente de WhatsApp e Instagram */
     if(p.body.action==='facts')return send(res,await factsService({rpc:p.rpc,restaurantId:p.body.restaurantId,baseUrl:env('PUBLIC_BASE_URL')}).facts());
     if(p.body.action==='confirm')return send(res,await s.confirm(String(p.body.quoteId||''),{accept:String(p.body.accept||'')}));

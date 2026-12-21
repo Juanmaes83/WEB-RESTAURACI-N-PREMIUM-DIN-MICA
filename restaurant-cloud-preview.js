@@ -387,6 +387,8 @@
       .catch(() => { /* sin Atención 24/7, el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
+    import('./studio-waitlist.mjs').then(m => m.mount(panel, {request, projectId:draft.id}))
+      .catch(() => { /* sin lista de espera, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());
