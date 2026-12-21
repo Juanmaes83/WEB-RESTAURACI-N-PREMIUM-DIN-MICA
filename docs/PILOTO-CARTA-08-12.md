@@ -72,3 +72,15 @@ tests/kitchen-public-e2e.mjs cubre ambos casos: tras un 503 la carta no queda ma
 tests/kitchen-public-ten-e2e.mjs publica las versiones 2 a 11 de la misma carta con PostgreSQL real (PGlite) y abre cada una como visitante en Chromium. Cada versión cambia la receta, el precio (21 a 30 €, «Crema piloto 1» a «Crema piloto 10») y alterna Leche y Soja. La consulta pública toma la última publicación por draft_version descendente con límite 1. Por versión comprueba: la copia abierta de la versión anterior queda marcada como desactualizada, sin impresión y con la hoja vacía; el enlace del QR es el mismo en las diez (sin versión); nombre y precio de la hoja; una sola revisión; el alérgeno de la versión y no el de otra; y que las diez revisiones sean distintas. Guarda 20 PDF A4 (carta y alérgenos).
 
 Resultado local: PASS con las diez publicaciones y 20/20 PDF de una página con el texto esperado. Sin el arreglo de la carta desactualizada la prueba falla en la versión 3. En menu-paper.yml el nuevo paso valida los 20 PDF con pdfinfo, pdftotext y zbarimg contra el enlace permanente. zbarimg no está instalado en el entorno local, así que la lectura de los QR queda para la CI. Pendientes: sesiones reales, caché, migración SQL del sandbox y la revisión de recetas y avisos por Juanma y cocina.
+
+## 21/12 · Sesiones reales y caché · #258
+
+Con permiso de Juan se aplicó el candidato `restaurant_kitchen_reviews.sql` al sandbox como migración con nombre, se crearon dos usuarios ficticios y se retiró todo al terminar (tabla, función, registro, usuarios, proyecto y publicaciones de prueba).
+
+Resultado con sesiones reales: el propietario registra la revisión de un plato con ingredientes y publica; un plato sin ingredientes o una versión futura se deniegan; un tercero no inserta, no lee ni publica; la clave pública sin sesión no lee ni inserta; `restaurant_kitchen_public` solo la ejecuta `service_role`. La sesión anónima no se pudo probar: el proveedor está desactivado en el sandbox.
+
+Caché en la Preview de Studio (con `RESTAURANT_KITCHEN_REVIEW_TEST=1` solo en la rama, ahora a `0`): `/api/quotes` devuelve `no-store` y `MISS`; en tres versiones publicadas la primera petición posterior ya trae la nueva; la retirada se ve en la primera petición; los estáticos llevan `max-age=0, must-revalidate`.
+
+**Fallo encontrado:** con `?carta=lectura` la carta se abre sola antes de que `kitchen-review.mjs` registre su oyente, así que no vigilaba la publicación y la retirada solo llegaba al recargar (60 s sin cambio en la Preview). `watchPublication` ahora arranca si el diálogo ya está abierto; con el módulo corregido la retirada llegó a la carta abierta en unos 27 s. `tests/kitchen-public-e2e.mjs` registra un segundo vigilante tardío y falla sin el arreglo. Commit `f524952`, CI 15/15.
+
+**Falta:** desplegar la Preview con el arreglo y repetir; decidir si la migración pasa a `supabase/migrations/` con su reversión; borrar en Vercel la variable de prueba; recetas, avisos y papel A4 real. Estado general en [ESTADO-2026-12-21.md](ESTADO-2026-12-21.md).
