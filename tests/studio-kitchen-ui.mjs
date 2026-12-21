@@ -179,6 +179,33 @@ await ok('resumen del día: tabla accesible y «sin datos» sin 0 €',async()=>
   await page.close();
 });
 
+await ok('M20 · tu semana: frente a la anterior, cada fila con su origen; sin actividad no pinta ceros; sin la función lo dice',async()=>{
+  const W=(o={})=>({orders:0,netMinor:0,refunded:0,pickup:0,delivery:0,identified:0,repeat:0,redeems:0,quotes:0,...o});
+  let mode='ok';const asked=[];
+  const page=await stage({'/api/pos':(r,b)=>{
+    if(b.action!=='week')return J(r,{ok:true,state:'no-data',interactions:{quotes:0},inPreparation:0});
+    asked.push(b.endDate);
+    if(mode==='missing')return J(r,{ok:false,reason:'unavailable'},503);
+    return J(r,{ok:true,end:b.endDate,currency:'EUR',
+      current:mode==='empty'?W({from:'2026-11-25',to:'2026-12-01'}):W({from:'2026-12-10',to:'2026-12-16',orders:5,netMinor:6150,refunded:1,pickup:3,delivery:2,identified:3,repeat:2,redeems:1,quotes:9}),
+      previous:mode==='empty'?W({from:'2026-11-18',to:'2026-11-24'}):W({from:'2026-12-03',to:'2026-12-09',orders:2,netMinor:2400,pickup:2,identified:1,quotes:4})})}},
+    ()=>import('/studio-summary.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1',date:'2026-12-16'})));
+  const week=page.locator('[data-summary-week]');
+  await week.getByRole('table').waitFor();
+  assert.equal(await week.locator('caption').innerText(),'Del 2026-12-10 al 2026-12-16, frente a la semana anterior');
+  const rows=await week.locator('tbody tr').evaluateAll(t=>t.map(r=>[...r.children].map(c=>c.textContent.replace(/\s/g,' '))));
+  assert.deepEqual(rows[1],['Neto cobrado','61,50 €','24,00 €','Pedidos, menos devoluciones']);
+  assert.deepEqual(rows[5],['De ellos, repiten','2','0','Ya habían pedido antes']);
+  assert.ok(rows.every(r=>r[3].length>0));
+  assert.deepEqual(asked,['2026-12-16']);
+  mode='empty';await page.locator('[data-summary] input[type=date]').fill('2026-12-01');
+  await week.getByText('Sin actividad registrada en estas dos semanas.').waitFor();
+  assert.equal(await week.getByRole('table').count(),0);assert.equal(asked.at(-1),'2026-12-01');
+  mode='missing';await page.locator('[data-summary] input[type=date]').fill('2026-12-02');
+  await week.getByText('aún no está disponible en este entorno').waitFor();
+  await page.close();
+});
+
 await ok('reseñas: QR que abre opinion.html con el restaurante y la ficha de Google; búsqueda enlaza la ficha',async()=>{
   const page=await stage({'/api/kitchen':(r,b)=>J(r,{ok:true,results:[{placeId:'ChIJ_ficticio_123',name:'Lúmina',address:'Alicante'}]})},
     ()=>{const st={'brand.name':'Lúmina'};window.RestaurantStudioConfig={get:k=>st[k],set:(k,v)=>{st[k]=v}};

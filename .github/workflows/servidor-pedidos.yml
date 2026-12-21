@@ -60,6 +60,8 @@ on:
       - 'api/contact.js'
       - 'studio-inbox.mjs'
       - 'studio-summary.mjs'
+      - 'supabase/candidates/owner_week.sql'
+      - 'tests/m20-*.mjs'
       - 'server/places.mjs'
       - 'studio-reviews.mjs'
       - 'server/square.mjs'
@@ -148,6 +150,8 @@ jobs:
         run: node tests/places-google.mjs
       - name: FS16 · resumen del día del dueño (contrato + Postgres)
         run: node tests/fs16-owner-summary.mjs && node tests/fs16-summary-pg.mjs
+      - name: M20 · resumen semanal de valor (función candidata, Postgres)
+        run: node tests/m20-week-pg.mjs
       - name: FS13 · seguimiento del cliente (contrato + Postgres)
         run: node tests/fs13-tracking.mjs && node tests/fs13-tracking-pg.mjs
       - name: Avisos por correo (Resend simulado, Postgres)

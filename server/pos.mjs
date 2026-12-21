@@ -61,6 +61,12 @@ export function posService({rpc,restaurantId}){
         interactions:day?{quotes:Number(day.quotes)}:null});
       return {...s,state:s.status,status:200,ok:true};   /* state: 'ok' | 'no-data' */
     },
+    /* M20 · la semana frente a la anterior, solo con lo registrado (función candidata owner_week) */
+    async week({endDate}={}){
+      if(!isDay(endDate))return {status:422,ok:false,reason:'endDate'};
+      const w=await rpc('owner_week',{p_restaurant:restaurantId,p_end:endDate}).catch(()=>null);
+      return w?{status:200,ok:true,...w}:{status:503,ok:false,reason:'unavailable'};
+    },
     /* dueño: conciliar el día con el cierre Z del TPV; cada diferencia identificada */
     async reconcile(close={}){
       if(!isDay(close.businessDate))return {status:422,ok:false,reason:'businessDate'};
