@@ -60,6 +60,16 @@ ok('oferta · solo el plan de 29 € se vende hoy: 49 € depende de cobros real
 });
 ok('oferta · la cifra del rival no se usa hasta aclarar la contradicción',()=>assert.equal(O.COMMISSIONS.rivals[0].usable,false));
 ok('oferta · datos del cliente: pendiente, no se promete',()=>assert.equal(O.COMMISSIONS.data.state,'pendiente'));
+ok('C10 · solo se responde lo ganado en Producción; lo demás dice qué falta',()=>{
+  const won=O.OBJECTIONS.filter(o=>o.state==='ganada').map(o=>o.id);
+  assert.deepEqual(won,['descargar']);
+  for(const o of O.OBJECTIONS.filter(o=>o.state!=='ganada'))assert.ok(o.missing,o.id);
+});
+ok('C11 · convivir con el TPV sin anunciar integraciones',()=>{
+  assert.equal(O.COEXISTENCE.integrations.length,0);
+  assert.match(O.COEXISTENCE.note,/No hay integración/);
+  assert.ok(!JSON.stringify(O.COEXISTENCE).match(/el TPV no hace/i));
+});
 ok('oferta · la hoja no se enseña en Producción',()=>{
   assert.equal(O.allowedHost('restaurant-class20-review.vercel.app'),false);
   assert.equal(O.allowedHost('casa-prueba.es'),false);
@@ -99,6 +109,11 @@ try{
     ok(`página ${label} · lo no validado se dice en voz alta`,()=>assert.match(t,/Próximamente · no incluido todavía/));
     ok(`página ${label} · sin comisiones y coste externo de Stripe declarado`,()=>{
       assert.match(t,/Sin comisiones: el cubierto es tuyo/);assert.match(t,/Stripe/);assert.match(t,/no usar aún/);
+    });
+    ok(`página ${label} · C11 y C10: convivencia y objeciones sin respuestas por ganar`,()=>{
+      assert.match(t,/Sin cambiar lo que ya tienes/);assert.match(t,/No hay integración/);
+      assert.match(t,/¿Hay que descargar algo\?/);assert.match(t,/Por ganar/i);
+      assert.ok(!t.includes('Convivimos: tu TPV sigue'),'la respuesta del TPV aún no se da');
     });
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
     ok(`página ${label} · sin desbordamiento horizontal`,()=>assert.equal(overflow,false));

@@ -1,4 +1,4 @@
-# Piedras C01–C03 · La visita comercial del piloto (esculpidas el 21/12/2026)
+# Piedras C01–C03, C10 y C11 · La visita comercial del piloto (esculpidas el 21/12/2026)
 
 Origen: piedras extraídas el 18/12 (pack `food-studio-pack/piedras`, fuera del repositorio). Método REA + SCULPT: se aprende el patrón (Restaunia, QuedaMesa, Restoo, contra Last y TheFork) y se construye propio. Sin textos, diseño ni marcas de nadie.
 
@@ -20,7 +20,9 @@ Origen: piedras extraídas el 18/12 (pack `food-studio-pack/piedras`, fuera del 
 | Informe de 3 mejoras de la carta, solo con datos observables y siempre como borrador | `menu-audit.js` | C01 (M05) |
 | Oferta por módulo con el estado real de cada elemento y comprobación de honestidad | `offer-model.js` | C02, C03 |
 | Hoja de visita de una página, imprimible: muestra del local + informe, precio y comisiones | `visita.html` | C01–C03 |
-| Pruebas (28) y workflow propio | `tests/piedras-visita.mjs`, `.github/workflows/piedras-visita.yml` | — |
+| Bloque de objeciones: solo se responde lo ganado en Producción; lo demás, «por ganar» con lo que falta | `offer-model.js` (`OBJECTIONS`), `visita.html` | C10 |
+| Convivir con el TPV: tabla de tres columnas, sin integraciones anunciadas (no existe ninguna) | `offer-model.js` (`COEXISTENCE`), `visita.html` | C11 |
+| Pruebas (32) y workflow propio | `tests/piedras-visita.mjs`, `.github/workflows/piedras-visita.yml` | — |
 
 **Uso en Preview:** `/visita.html?restaurantSite=<id>`. Carga la carta publicada del local por la misma vía que la web pública (`/api/quotes {action:'site'}`), enlaza a `/?restaurantSite=<id>&carta=lectura` y genera el informe. En el dominio de Producción y en dominios propios la hoja solo dice «Hoja interna: solo disponible en Preview».
 
@@ -42,7 +44,7 @@ Todo lo demás (alérgenos revisados por cocina, QR estable y A4, club, reseñas
 
 ## Validado / CI verde sin probar / Decisión de Juan
 
-**Validado (local, 21/12):** 28/28 en `tests/piedras-visita.mjs`, en escritorio y móvil, con la carta servida por una ruta simulada: banner provisional, informe con 3 mejoras reales y orden precio → alérgenos → foto, alérgenos nunca deducidos, enlace a la carta del local, un solo plan recomendado, 49 € y 79 € «Aún no se vende», comisiones con Stripe declarado, sin desbordamiento. Contrato estático de la clase 04 en verde.
+**Validado (local, 21/12):** 32/32 en `tests/piedras-visita.mjs`, en escritorio y móvil, con la carta servida por una ruta simulada: banner provisional, informe con 3 mejoras reales y orden precio → alérgenos → foto, alérgenos nunca deducidos, enlace a la carta del local, un solo plan recomendado, 49 € y 79 € «Aún no se vende», comisiones con Stripe declarado, sin desbordamiento. Contrato estático de la clase 04 en verde.
 
 **Sin probar:** la hoja en la Preview desplegada contra una carta publicada real del sandbox; la impresión en papel; una visita real.
 
@@ -53,8 +55,15 @@ Todo lo demás (alérgenos revisados por cocina, QR estable y A4, club, reseñas
 4. Si se usa la cifra de Last en visita, tras aclarar la contradicción de su página.
 5. **El repositorio es público:** al fusionar, el precio provisional queda visible en el código. Si no se quiere, esta PR espera a que el repositorio vuelva a ser privado.
 
+## C10 y C11 (van con C02 y C03 en la misma hoja)
+
+- **C10:** de 8 objeciones, **solo una está ganada hoy**: «¿Hay que descargar algo?» (la carta se abre en el navegador sin cuenta, M01). Las otras siete (TPV, comisiones, permanencia, datos, carta en foto, ausencias, reimprimir QR) se muestran como «por ganar» con lo que falta; no se responden en visita.
+- **C11:** «Sin cambiar lo que ya tienes». Tabla de convivencia sin nombrar TPV ni integraciones: hoy no existe ninguna integración. Nunca se dice «el TPV no hace eso».
+
 ## «Hecha cuando» de cada piedra (estado)
 
 - **C01:** falta M04 (alta desde la foto de la carta) y una visita real con un local del piloto. Hoy la muestra funciona con locales que ya tienen carta publicada.
 - **C02:** falta la aprobación final del precio y del alcance, y que 49 € tenga cobro real verificado.
+- **C10:** falta ganar 7 de 8 respuestas en Producción.
+- **C11:** falta probar la convivencia en un local del piloto con su TPV real.
 - **C03:** la frase es verdad en el código para el pedido de recogida; falta reconfirmar la cifra del rival y la decisión sobre los datos del cliente.

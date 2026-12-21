@@ -77,6 +77,36 @@
       usable:false}]
   });
 
+  /* C10 · objeciones respondidas en la misma hoja. Regla: una respuesta solo se da si es verdad en
+     Producción (state 'ganada' con evidencia). Las demás se quedan «por ganar», con lo que falta. */
+  const OBJECTIONS=Object.freeze([
+    {id:'descargar',q:'¿Hay que descargar algo?',a:'Ni tú ni tu cliente: la carta se abre en el navegador del móvil, sin cuenta.',
+      state:'ganada',evidence:EVIDENCE.carta},
+    {id:'tpv',q:'Ya tengo TPV.',a:'Convivimos: tu TPV sigue con caja, cocina y facturación; nosotros, la carta y la web que ve tu cliente.',
+      state:'por-ganar',missing:'Convivencia probada en un local del piloto con su TPV real (C11).'},
+    {id:'comisiones',q:'¿Me cobráis comisión por pedido?',a:'No: ni por cubierto ni por pedido. Stripe cobra su tarifa por cada pago con tarjeta, aparte.',
+      state:'por-ganar',missing:'Aprobación final del precio y condiciones escritas (C02, C03).'},
+    {id:'permanencia',q:'¿Hay permanencia?',a:'',state:'por-ganar',missing:'Decisión de Juan sobre la permanencia.'},
+    {id:'datos',q:'¿Mis datos y los de mis clientes se comparten?',a:'',state:'por-ganar',
+      missing:'Legal publicado completo (M16), exportación funcionando y declaración de Juan.'},
+    {id:'foto',q:'Mi carta es un PDF o una foto. ¿Sirve?',a:'',state:'por-ganar',missing:'Alta desde la foto con revisión humana (M04).'},
+    {id:'ausencias',q:'¿Y si el cliente reserva y no viene?',a:'',state:'por-ganar',missing:'Reservas con prepago opcional y lista de espera en Producción (M17, C05, C06).'},
+    {id:'qr',q:'¿Tengo que reimprimir el QR con cada cambio?',a:'',state:'por-ganar',missing:'QR estable y hoja A4 validados en papel (M02, M03).'}
+  ]);
+
+  /* C11 · convivir con el TPV, no sustituirlo. Sin integraciones inventadas: hoy no existe ninguna. */
+  const COEXISTENCE=Object.freeze({
+    phrase:'Sin cambiar lo que ya tienes.',
+    rows:[
+      {need:'Caja, comanderos, cocina, stock y facturación',today:'Tu TPV',fs:'No lo tocamos'},
+      {need:'Web y carta que ve el cliente, siempre al día',today:'PDF, foto o nada',fs:'Food Studio (funciona hoy)'},
+      {need:'Pedido de recogida pagado por adelantado',today:'Teléfono o plataforma con comisión',fs:'Food Studio (en piloto, modo de prueba)'},
+      {need:'Club, reseñas, reservas',today:'Varias herramientas o ninguna',fs:'Próximamente'}
+    ],
+    integrations:Object.freeze([]),
+    note:'No hay integración con ningún TPV. Se reparte el trabajo por local (quién cambia precios y agotados, por dónde llega el pedido) y no se promete sincronización.'
+  });
+
   const plan=id=>PLANS.find(p=>p.id===id)||null;
   const itemsOf=p=>p.items.map(k=>({key:k,...ITEMS[k],stateLabel:STATES[ITEMS[k].state]}));
   /* un plan solo se vende si aporta algo que funciona en Producción, con cobros reales, sobre el
@@ -97,11 +127,16 @@
     if(PLANS.filter(p=>p.recommended).length!==1)problems.push('debe haber exactamente un plan recomendado');
     if(!TERMS.provisional)problems.push('el precio no está aprobado: debe seguir marcado como provisional');
     for(const r of COMMISSIONS.rivals)if(!r.source||!r.checked)problems.push(`${r.name}: cifra sin fuente o fecha`);
+    for(const o of OBJECTIONS){
+      if(o.state==='ganada'&&(!o.evidence||!o.a))problems.push(`objeción ${o.id}: ganada sin evidencia o sin respuesta`);
+      if(o.state!=='ganada'&&!o.missing)problems.push(`objeción ${o.id}: por ganar sin decir qué falta`);
+    }
+    if(COEXISTENCE.integrations.length)problems.push('C11: no se anuncia ninguna integración con TPV sin probarla');
     return problems;
   }
 
   /* solo Preview o local: en Producción la hoja no se enseña hasta la aprobación final */
   const allowedHost=h=>/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/-juanma-espinosas-projects\.vercel\.app$/.test(h);
 
-  return Object.freeze({STATES,ITEMS,PLANS,TERMS,COMMISSIONS,plan,itemsOf,sellable,check,allowedHost});
+  return Object.freeze({STATES,ITEMS,PLANS,TERMS,COMMISSIONS,OBJECTIONS,COEXISTENCE,plan,itemsOf,sellable,check,allowedHost});
 });

@@ -31,7 +31,7 @@
     .badge{font-size:.78rem;font-weight:600;border-radius:999px;padding:.1rem .55rem;background:var(--fg);color:var(--bg)}
     .badge.off{background:transparent;color:var(--soon);border:1px solid var(--soon)}
     table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:.45rem .3rem;text-align:left;vertical-align:top}
-    .status{min-height:1.3em}.status[data-state=bad]{color:#a3352a}
+    .status{min-height:1.3em}dt{font-weight:600;margin-top:.5rem}dd{margin:.1rem 0 0}.status[data-state=bad]{color:#a3352a}
     .blocked{padding:2rem 0}
     @media print{form,button{display:none}body{background:#fff}main{padding:0}.plan{break-inside:avoid}}
   </style>
@@ -64,6 +64,17 @@
   <h2 id="commissions-title"></h2>
   <table id="commissions"><thead><tr><th>Quién</th><th>Por venta</th><th>Nota</th></tr></thead><tbody></tbody></table>
   <p class="small mute" id="data-note"></p>
+
+  <span class="step">4 · Sin cambiar lo que ya tienes (C11)</span>
+  <h2 id="coexistence-title"></h2>
+  <table id="coexistence"><thead><tr><th>Lo que necesita el local</th><th>Quién lo cubre hoy</th><th>Food Studio</th></tr></thead><tbody></tbody></table>
+  <p class="small mute" id="coexistence-note"></p>
+
+  <span class="step">5 · Objeciones (C10)</span>
+  <h2>Preguntas del local</h2>
+  <dl id="objections"></dl>
+  <h3 class="small mute">Por ganar: no se responden todavía</h3>
+  <ul class="small mute" id="objections-pending"></ul>
 </main>
 <script src="project-model.js"></script>
 <script src="menu-audit.js"></script>
@@ -110,6 +121,17 @@
   for(const x of O.COMMISSIONS.external)row(x.label,'Tarifa de Stripe',x.note);
   for(const r of O.COMMISSIONS.rivals)row(`${r.name}${r.usable?'':' (no usar aún)'}`,r.figure,`${r.scope}. Fuente: ${r.source}, consultada el ${r.checked}. ${r.caveat}`);
   $('data-note').textContent=O.COMMISSIONS.data.note;
+
+  /* C11 · convivencia */
+  $('coexistence-title').textContent=O.COEXISTENCE.phrase;
+  for(const r of O.COEXISTENCE.rows)$('coexistence').tBodies[0].append(el('tr',{},el('td',{textContent:r.need}),el('td',{textContent:r.today}),el('td',{textContent:r.fs})));
+  $('coexistence-note').textContent=O.COEXISTENCE.note;
+
+  /* C10 · objeciones: solo las ganadas tienen respuesta */
+  for(const o of O.OBJECTIONS){
+    if(o.state==='ganada'){const d=$('objections');d.append(el('dt',{textContent:o.q}),el('dd',{textContent:o.a}))}
+    else $('objections-pending').append(el('li',{textContent:`${o.q} Falta: ${o.missing}`}));
+  }
 
   /* C01 · muestra del propio local + informe */
   const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
