@@ -216,9 +216,13 @@
         kitchen.watchPublication(async signal=>{
           const response=await fetch('/api/quotes',{method:'POST',signal,cache:'no-store',
             headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:site,action:'site'})});
+          // 404, otro proyecto u otra versión: la copia abierta ya no es la publicada.
+          // Un error temporal (red, 5xx) no la invalida: solo se retiran las aprobaciones.
+          if(response.status===404)return {stale:true};
           if(!response.ok)return [];
-          const next=await response.json();
-          if(!next.ok||next.projectId!==data.projectId||next.version!==data.version)return [];
+          const next=await response.json().catch(()=>null);
+          if(!next?.ok)return [];
+          if(next.projectId!==data.projectId||next.version!==data.version)return {stale:true};
           return next.kitchen;
         },config.dishes);
       }

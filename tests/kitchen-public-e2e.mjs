@@ -31,7 +31,7 @@ try{
     await login();return r.food;
   }});
   const errors=[];
-  let offline=false;
+  let offline=false,gone=false;
   async function context(isOwner){
     const c=await b.newContext({viewport:{width:isOwner?900:390,height:820},recordVideo:{dir:out,size:{width:520,height:740}}});
     const p=await c.newPage();
@@ -76,6 +76,7 @@ try{
         return r.fulfill({status:204});
       }
       if(path==='/api/quotes'){
+        if(gone)return r.fulfill({status:404,json:{}});
         if(offline)return r.fulfill({status:503,json:{}});
         const data=await service.site(req.postDataJSON().restaurantId);
         assert.ok(!JSON.stringify(data).includes('PRIVADO-QA'));
@@ -142,6 +143,31 @@ try{
   await failed;
   await publicPage.getByText(/Pendiente de revisión de cocina/).waitFor();
   assert.equal(await publicPage.getByText('Contiene · Leche',{exact:true}).count(),0);
+  // Un error temporal retira las aprobaciones pero no marca la carta como desactualizada.
+  assert.equal(await publicPage.locator('#reading-menu').evaluate(d=>d.dataset.outdated??null),null);
+  // Carta retirada (404): se bloquea la impresión y solo queda actualizar.
+  offline=false;
+  await revisit();
+  await publicPage.getByText('Contiene · Leche',{exact:true}).waitFor();
+  await publicPage.evaluate(()=>{window.printed=0;window.print=()=>{window.printed++}});
+  await publicPage.getByRole('button',{name:'QR e impresión'}).click();
+  gone=true;
+  await revisit();
+  await publicPage.getByRole('button',{name:'Actualizar carta'}).waitFor();
+  assert.equal(await publicPage.locator('#reading-menu').evaluate(d=>d.dataset.outdated),'true');
+  assert.equal(await publicPage.getByRole('alert').textContent(),'La carta ha cambiado y esta copia ya no es válida. Actualiza la carta antes de imprimir.');
+  assert.equal(await publicPage.getByRole('button',{name:'QR e impresión'}).isDisabled(),true);
+  assert.equal(await publicPage.locator('#reading-menu summary[data-reading-id]').first().isVisible(),false);
+  assert.equal(await publicPage.locator('#menu-paper').evaluate(n=>n.childElementCount),0);
+  assert.equal(await publicPage.evaluate(()=>document.body.classList.contains('printing-menu')),false);
+  assert.equal(await publicPage.evaluate(()=>window.printed),0);
+  await publicPage.screenshot({path:out+'/13-outdated.png'});
+  gone=false;
+  await publicPage.getByRole('button',{name:'Actualizar carta'}).click();
+  await open();
+  await publicPage.locator('#reading-menu summary').first().click();
+  await publicPage.getByText('Contiene · Leche',{exact:true}).waitFor();
+  assert.equal(await publicPage.locator('#reading-menu').evaluate(d=>d.dataset.outdated??null),null);
   assert.deepEqual(errors,[]);
   for(const [p,name] of [[studio,'11-owner'],[publicPage,'12-visitor']]){
     await p.context().close();await p.video().saveAs(out+'/'+name+'.webm');

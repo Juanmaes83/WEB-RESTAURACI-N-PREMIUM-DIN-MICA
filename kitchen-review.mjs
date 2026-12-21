@@ -66,6 +66,7 @@ export function watchPublication(load,dishes){
   }
   async function check(){
     stop();
+    if(dialog?.dataset.outdated==='true')return;
     if(document.hidden||!dialog?.open)return;
     const controller=active=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),7000);
@@ -74,7 +75,14 @@ export function watchPublication(load,dishes){
     finally{clearTimeout(timeout)}
     if(active!==controller)return;
     active=null;
-    update(controller.signal.aborted?[]:rows);
+    if(!controller.signal.aborted&&rows?.stale){
+      // La publicación cambió o se retiró: no se vuelve a consultar hasta recargar.
+      update([]);
+      dialog.dataset.outdated='true';
+      window.dispatchEvent(new Event('restaurant:publication-changed'));
+      return;
+    }
+    update(controller.signal.aborted||!Array.isArray(rows)?[]:rows);
     if(dialog.open&&!document.hidden)timer=setTimeout(check,25000);
   }
   function suspend(){stop();update([])}

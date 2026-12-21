@@ -87,17 +87,36 @@ export function attach(dialog,content){
   const sheet=make('article');
   sheet.id='menu-paper';
   document.body.append(sheet);
+  const outdated=make('p','La carta ha cambiado y esta copia ya no es válida. Actualiza la carta antes de imprimir.');
+  const reload=make('button','Actualizar carta');
+  outdated.setAttribute('role','alert');
+  outdated.hidden=reload.hidden=true;
+  reload.onclick=()=>location.reload();
+  tools.append(outdated,reload);
+  const isOutdated=()=>dialog.dataset.outdated==='true';
+  function expire(){
+    if(!isOutdated())return;
+    turn++;
+    content.hidden=true;panel.hidden=true;
+    open.disabled=filter.disabled=true;
+    sheet.replaceChildren();
+    document.body.classList.remove('printing-menu');
+    outdated.hidden=reload.hidden=false;
+  }
+  window.addEventListener('restaurant:publication-changed',expire);
+  expire();
   for(const kind of ['Carta A4','Alérgenos A4','QR de mesa']){
     const b=make('button',kind);
     actions.append(b);
     b.onclick=async()=>{
+      if(isOutdated())return;
       const table=kind==='QR de mesa', food=kind==='Alérgenos A4';
       const url=linkFor(table?target.value:'');
       if(!url){code.textContent='Abre la web pública para imprimir con QR.';return}
       const original=stamp,selected=target.value;
       let img;
       try{img=await qr(url)}catch{code.textContent='No se pudo preparar el QR.';return}
-      if(stamp!==original||selected!==target.value||!dialog.open)return;
+      if(stamp!==original||selected!==target.value||!dialog.open||isOutdated())return;
       const title=make('h1',window.RestaurantStudioConfig.get('brand.name')||'Carta');
       const heading=make('header');
       heading.append(img,title,make('p',stamp));
