@@ -11,6 +11,8 @@ on:
       - 'offer-model.js'
       - 'project-model.js'
       - 'tests/piedras-visita.mjs'
+      - 'audit-review.js'
+      - 'tests/m05-informe.mjs'
       - '.github/workflows/piedras-visita.yml'
   workflow_dispatch:
 
@@ -43,3 +45,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Piedras C01–C03
         run: node tests/piedras-visita.mjs
+      - name: M05 · revisión humana e informe de una página
+        run: node tests/m05-informe.mjs
