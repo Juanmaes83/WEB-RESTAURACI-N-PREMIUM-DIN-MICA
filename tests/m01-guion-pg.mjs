@@ -34,7 +34,7 @@ await ok('aplicado sobre una base vacía: todas las migraciones y la comprobaci�
   const rows=await q(`select version,name from supabase_migrations.schema_migrations order by version`);
   assert.deepEqual(rows.map(r=>`${r.version}_${r.name}.sql`),files);
   const checks=await q(await readFile(new URL('../supabase/checks/m01-produccion.sql',import.meta.url),'utf8'));
-  assert.equal(checks.length,8);
+  assert.equal(checks.length,9);
   for(const c of checks)assert.equal(c.ok,true,`${c.comprobacion}: ${c.detalle}`);
   assert.match(checks[0].detalle,new RegExp(`^${files.length} · última ${files.at(-1).slice(0,14)}$`));
 });
