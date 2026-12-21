@@ -80,7 +80,7 @@ node scripts/m01-sql-produccion.mjs --salida=..\m01-migraciones-produccion.sql
 2. Abre el archivo con el Bloc de notas, copia **todo** y pégalo.
 3. Pulsa **Run**.
 
-**Comprobación:** abajo sale una tabla de **8 filas** y todas tienen `ok = true`:
+**Comprobación:** abajo sale una tabla de **9 filas** y todas tienen `ok = true`:
 
 | Comprobación | Esperado |
 |---|---|
@@ -271,7 +271,7 @@ Cada una tiene su propia decisión.
 
 **Comprobado el 20/12, en PGlite con las migraciones reales:**
 - el SQL de migraciones y el del local de prueba;
-- la comprobación de 8 filas;
+- la comprobación de 9 filas;
 - que repetir no duplica;
 - la publicación con los disparadores activos;
 - el presupuesto de 12,00 €;
@@ -279,7 +279,7 @@ Cada una tiene su propia decisión.
 
 Lo cubre `tests/m01-guion-pg.mjs`. Los permisos esperados coinciden con los del sandbox, consultado en modo de solo lectura.
 
-**Aislamiento entre locales** (un dueño no ve ni toca lo de otro): lo prueban, con estas mismas migraciones, `site-public-pg`, `facts-247-pg`, `connect-pg`, `fs10-quote-pg`, `fs11-orders-pg` y `fs17-contact-pg`, en cada PR. En la base real se comprueba con la estructura (las 8 filas: RLS en todas las tablas y nada abierto a anon), no con dos locales reales: M01 enciende uno solo.
+**Aislamiento entre locales** (un dueño no ve ni toca lo de otro): lo prueban, con estas mismas migraciones, `site-public-pg`, `facts-247-pg`, `connect-pg`, `fs10-quote-pg`, `fs11-orders-pg` y `fs17-contact-pg`, en cada PR. En la base real se comprueba con la estructura (las 9 filas: RLS en todas las tablas y nada abierto a anon), no con dos locales reales: M01 enciende uno solo.
 
 **Clave de Stripe:** Producción acepta claves de prueba (`rk_test_…`) y reales; Preview solo de prueba (`server/commerce-http.mjs`). Pasar a clave real es otra decisión, fuera de M01.
 
