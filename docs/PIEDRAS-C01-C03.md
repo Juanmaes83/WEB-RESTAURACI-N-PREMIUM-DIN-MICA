@@ -46,7 +46,9 @@ Todo lo demás (alérgenos revisados por cocina, QR estable y A4, club, reseñas
 
 **Validado (local, 21/12):** 32/32 en `tests/piedras-visita.mjs`, en escritorio y móvil, con la carta servida por una ruta simulada: banner provisional, informe con 3 mejoras reales y orden precio → alérgenos → foto, alérgenos nunca deducidos, enlace a la carta del local, un solo plan recomendado, 49 € y 79 € «Aún no se vende», comisiones con Stripe declarado, sin desbordamiento. Contrato estático de la clase 04 en verde.
 
-**Sin probar:** la hoja en la Preview desplegada contra una carta publicada real del sandbox; la impresión en papel; una visita real.
+**Validado en la Preview desplegada (21/12, `e8d81c9`, acceso temporal ya revocado):** con la carta publicada de LÚMINA del sandbox, la hoja carga «LÚMINA · 6 platos visibles», enlaza a su carta en lectura, marca 49 € y 79 € «Aún no se vende» y responde solo la objeción ganada. El informe dice «No se ven mejoras con los datos de la carta»: LÚMINA tiene precio, alérgenos, foto y descripción en los 6 platos. Es el comportamiento esperado, pero muestra el límite: con cartas completas, las 4 reglas no encuentran nada y la visita necesita revisión en persona.
+
+**Sin probar:** la impresión en papel y una visita real con un local que tenga huecos en su carta.
 
 **Decisión de Juan:**
 1. Aprobar o cambiar el reparto de módulos por plan y sus nombres.
