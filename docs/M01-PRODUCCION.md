@@ -181,3 +181,53 @@ En cada paso, la señal para seguir y la de apagar.
 - Guion de encendido, migraciones y local de prueba: **#265, fusionada**.
 - PR de R5 (pedido desde la web publicada con un solo local): **#266**.
 - Acompañar la prueba de humo y registrar el resultado aquí y en `docs/PLAN-UNIFICADO.md`.
+
+## 7. Registro del encendido y de la prueba de humo (21/12/2026)
+
+### 7.1 Encendido por fases (guion `docs/M01-GUION-ENCENDIDO.md`)
+
+| Fase | Resultado | Evidencia |
+|---|---|---|
+| A · Base de Producción | `food-studio-production` (`qebhhilp…`), Pro, Frankfurt, Postgres 17 | Panel de Supabase (Juan) |
+| B · Migraciones | 17 + 1 (`20261221090000`, permiso de lectura de `service_role`, #267). Comprobación: **9/9 filas ok** | SQL de la comprobación tras cada paso |
+| C · Auth | Altas cerradas | Juan |
+| D · Variables base | `SUPABASE_*`, `TRACKING_SECRET`, `PUBLIC_BASE_URL` | Vercel (sin descifrar) |
+| E · Studio en Producción | `STUDIO_ALLOW_PRODUCTION=1`. El dueño de prueba entra y ve «Casa Prueba M01» | `/api/restaurant-preview-config` → 200 |
+| F · Compra de un solo local | `COMMERCE_*` con un solo local permitido. Su presupuesto: 12,00 €. Cualquier otro local → 503 | Llamadas sin sesión |
+| G · Stripe (modo de prueba) | Clave restringida `rk_test_…` y webhook de cuentas conectadas. Cuenta conectada v2: `card_payments` **active**, sin requisitos | Stripe y `connect_accounts.charges_enabled = true` |
+
+**Fallos encontrados y corregidos durante el encendido:**
+- **#267:** en una base nueva, `service_role` no tenía permiso de lectura en `public`, y Cobros daba 403. Se dio permiso de lectura solo a las columnas necesarias.
+- **#268:** Account Links v2 ya no acepta `configurations` (Stripe respondía 400 `invalid_fields`).
+- **#269 (abierta):** Stripe activa los cobros segundos después de terminar el alta, y las cuentas v2 no emiten `account.updated`. Studio se quedaba en «Alta pendiente». Se desbloqueó volviendo a abrir la URL de vuelta. La PR hace que el bloque vuelva a preguntar a Stripe.
+
+### 7.2 Prueba de humo (21/12/2026, la hizo Juan)
+
+| Paso | Resultado | Comprobado en la base |
+|---|---|---|
+| 1 · Portada | Carga sin error | — |
+| 2 · Carta | Los 3 platos ficticios, sin alérgenos | — |
+| 3 · Pedido de recogida y pago con 4242 | Pedido `R0D5BC5A693` (con cero), 12,00 €, **cobrado** | `orders.payment = captured`; un intento de pago `captured 1200`. **Un solo** aviso de Stripe en `payment_events` (09:16:14 UTC). Sin errores en Vercel |
+| 4 · Cocina | Aceptado → en preparación → listo → recogido | `kitchen_orders` `picked_up` v5; **una sola** entrada en cocina; aviso a cocina entregado en 4 s (09:16:14 → 09:16:18) |
+| 5 · Club | **No probado:** las altas están cerradas | — |
+| 6 · Repetición al día siguiente | **Pendiente** (22/12) | — |
+
+**Otros datos de la prueba:**
+- Antes hubo otro pedido (`R324EA91014`) que se quedó sin pagar y ya caducó. No se cobró nada y no llegó a cocina.
+- **Diferencia con el guion:** la prueba la hizo Juan, que tiene acceso técnico, no una persona sin él.
+
+### 7.3 Estado de M01
+
+**Encendido para un solo local y con cobro de prueba de punta a punta: comprobado el 21/12.**
+
+**No está cerrado según el criterio de la ficha.** Falta:
+- el paso 6, repetir al día siguiente;
+- el paso 5, Club, que necesita abrir altas;
+- que la prueba la repita una persona sin acceso técnico;
+- la revisión de #269.
+
+**Riesgos que quedan:**
+- **Relleno de la plantilla:** una web publicada rellena los campos vacíos con datos de la plantilla (marca LUMINA, horario y correo de ejemplo). Con un local real, esto es un riesgo. Va en su propia PR.
+- **Rótulos «Preview»:** Studio aún dice «Preview» en Producción. Cambiar los rótulos va en su propia PR.
+- **Errores de Stripe sin registrar:** `connectRoute` no registra el código de error de Stripe. Hubo que leerlo en el panel de Stripe. Va en su propia PR.
+- **Clave de prueba:** Stripe sigue en modo de prueba. Pasar a clave real es otra decisión, fuera de M01.
