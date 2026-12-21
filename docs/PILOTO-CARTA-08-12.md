@@ -84,3 +84,16 @@ Caché en la Preview de Studio (con `RESTAURANT_KITCHEN_REVIEW_TEST=1` solo en l
 **Fallo encontrado:** con `?carta=lectura` la carta se abre sola antes de que `kitchen-review.mjs` registre su oyente, así que no vigilaba la publicación y la retirada solo llegaba al recargar (60 s sin cambio en la Preview). `watchPublication` ahora arranca si el diálogo ya está abierto; con el módulo corregido la retirada llegó a la carta abierta en unos 27 s. `tests/kitchen-public-e2e.mjs` registra un segundo vigilante tardío y falla sin el arreglo. Commit `f524952`, CI 15/15.
 
 **Falta:** desplegar la Preview con el arreglo y repetir; decidir si la migración pasa a `supabase/migrations/` con su reversión; borrar en Vercel la variable de prueba; recetas, avisos y papel A4 real. Estado general en [ESTADO-2026-12-21.md](ESTADO-2026-12-21.md).
+
+## 21/12 noche · Carta abierta por URL en la Preview redesplegada · #258
+
+Con permiso de Juan: el candidato `restaurant_kitchen_reviews.sql` se aplicó al sandbox solo durante la prueba, `RESTAURANT_KITCHEN_REVIEW_TEST=1` en la rama y la Preview se redesplegó desde `0545217` (incluye el arreglo `f524952`). Restaurante, usuario y publicación ficticios, aparte del restaurante de prueba de Juan. Los dictámenes se escribieron con la identidad del propietario ficticio, pasando por la política de la tabla.
+
+**Validado**
+- Con `?restaurantSite=…&carta=lectura` la carta se abre sola. El plato aprobado muestra «Contiene · Leche» y «Posibles trazas · Soja»; los otros cinco, «Pendiente de revisión de cocina».
+- **Retirada sin recargar, con la carta abierta por URL:** dos veces, a unos 8,5 s y 22,5 s. La nueva aprobación apareció a unos 16,5 s. La página no se recargó en ningún momento (marca en `window` intacta). Antes del arreglo no llegaba nunca sin recargar.
+- Los tiempos dependen del momento del ciclo de consulta y comparan el reloj de la base con el del navegador: son aproximados.
+
+**Retirado al terminar:** tabla, función y los dos registros de migración; restaurante, publicación, dictámenes y usuario ficticios; bypass temporal de Vercel (revocado y comprobado); variable de la rama otra vez a `0` y Preview redesplegada con ella. El sandbox vuelve a 3 proyectos, 1 publicación y 2 usuarios.
+
+**No probado:** revisión de recetas y avisos por Juanma y cocina; papel A4 real; visitante en otra región o detrás de un proxy. Sigue pendiente decidir si la migración pasa a `supabase/migrations/` y borrar la variable de la rama.
