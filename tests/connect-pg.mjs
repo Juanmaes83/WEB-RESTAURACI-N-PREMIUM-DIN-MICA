@@ -34,13 +34,23 @@ for(const id of [R1,R2]){
 }
 
 /* Stripe simulado: Accounts v2, Account Links, Checkout en la cuenta conectada, cargos */
+/* Contrato vigente de POST /v2/core/account_links (docs.stripe.com/api/v2/core/account-links/create, 21/12/2026):
+   use_case.account_onboarding solo acepta return_url, refresh_url y collection_options. Cualquier otro campo
+   Stripe lo rechaza con 400 invalid_fields («Unknown field»), como pasó en Producción con `configurations`. */
+function accountLinkContract(p){
+  const unknown=(o,allowed,path)=>{for(const k of Object.keys(o||{}))if(!allowed.includes(k))
+    throw Object.assign(new Error(`invalid_fields: ${path}${k}: Unknown field`),{status:400,code:'invalid_fields'})};
+  unknown(p,['account','use_case'],'');unknown(p.use_case,['type','account_onboarding','account_update'],'use_case.');
+  unknown(p.use_case?.account_onboarding,['return_url','refresh_url','collection_options'],'use_case.account_onboarding.');
+  unknown(p.use_case?.account_onboarding?.collection_options,['fields','future_requirements'],'use_case.account_onboarding.collection_options.');
+}
 function fakeStripe(){
-  const accounts=new Map(),idem=new Map(),sessions=new Map(),charges=new Map(),calls=[];let seq=0;
-  return {calls,accounts,sessions,charges,
+  const accounts=new Map(),idem=new Map(),sessions=new Map(),charges=new Map(),calls=[],links=[];let seq=0;
+  return {calls,accounts,sessions,charges,links,
     async createAccount(p,key){calls.push(['createAccount',key]);if(idem.has(key))return idem.get(key);
       const a={id:'acct_test'+(++seq),...p,configuration:{merchant:{capabilities:{card_payments:{status:'pending'}}}}};accounts.set(a.id,a);idem.set(key,a);return a},
     async retrieveAccount(id){calls.push(['retrieveAccount',id]);return structuredClone(accounts.get(id))},
-    async createAccountLink(p){calls.push(['createAccountLink',p.account]);return {url:`https://connect.stripe.com/setup/${p.account}`}},
+    async createAccountLink(p){calls.push(['createAccountLink',p.account]);links.push(structuredClone(p));accountLinkContract(p);return {url:`https://connect.stripe.com/setup/${p.account}`}},
     async createCheckout(p,{account,idempotencyKey}){calls.push(['createCheckout',account,idempotencyKey]);
       const s={id:'cs_test'+(++seq),url:`https://checkout.stripe.com/c/pay/${seq}`,currency:p.line_items[0].price_data.currency,
         amount_total:p.line_items[0].price_data.unit_amount,metadata:p.metadata,status:'open',payment_status:'unpaid',account};
@@ -89,6 +99,18 @@ await ok('alta: solo el dueño; una sola cuenta por restaurante (doble pulsació
   assert.equal(acct.dashboard,'full');assert.equal(acct.configuration.merchant.capabilities.card_payments.status,'pending');
   const st=await call('connectRoute',{restaurantId:R1,action:'status'},{headers:{authorization:'Bearer dueno'}});
   assert.deepEqual([st.connected,st.ready],[true,false]);
+});
+
+await ok('enlace de alta: el cuerpo cumple la API v2 vigente de Account Links (sin «configurations»)',async()=>{
+  const r=await call('connectRoute',{restaurantId:R2,action:'onboard'},{headers:{authorization:'Bearer dueno'}});
+  assert.equal(r.status,200,'Stripe rechazaría el enlace: '+JSON.stringify(r));
+  const l=stripe.links.at(-1);
+  assert.equal(l.use_case.type,'account_onboarding');
+  assert.deepEqual(Object.keys(l.use_case.account_onboarding).sort(),['collection_options','refresh_url','return_url']);
+  assert.deepEqual(l.use_case.account_onboarding.collection_options,{fields:'currently_due'});
+  assert.ok(l.use_case.account_onboarding.return_url.startsWith(BASE+'/')&&l.use_case.account_onboarding.return_url.endsWith('&cobros=vuelta'));
+  assert.ok(l.use_case.account_onboarding.refresh_url.endsWith('&cobros=renovar'));
+  stripe.links.length=0;
 });
 
 await ok('restaurante aún sin poder cobrar: el pedido se crea pero no se abre el pago (409 restaurant-not-ready)',async()=>{
