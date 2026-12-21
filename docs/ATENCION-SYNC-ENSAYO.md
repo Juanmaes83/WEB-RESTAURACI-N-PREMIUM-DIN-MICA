@@ -55,3 +55,21 @@ Pasaron 141 pruebas Vitest, TypeScript y ESLint con 45 avisos previos. En Studio
 Juanma debe revisar el destino de prueba y la cuenta de propietario. Abrir Proyecto en Studio con el restaurante ficticio configurado. Conectar, comprobar el espacio de Atención y enviar mensajes de ensayo por el webhook verificado. Confirmar una ficha y una queja. Reintentar, retirar y verificar que no reaparece la ficha. Repetir con otro restaurante y comprobar el rechazo. Verificar la recuperación programada sin activar producción. Las sesiones anteriores eran de las ramas previas. Ninguna prueba local acredita esta aceptación remota.
 
 P1 y P2 siguen en la PR #255 de Studio. Quedan proveedores conectados, ciclo programado, márgenes y verificación de Stripe en pruebas. P3 requiere esta aceptación, canales de empresa y piloto autorizado. No conectar canales reales durante este ensayo.
+
+## Reintento y respuesta perdida en Preview conectado · 21/12/2026 (noche)
+
+Con permiso de Juan, solo en los sandbox y con datos ficticios. Entrada real por el webhook firmado de la Preview de Atención (`dc4ce58`) y entrega real a la Preview de Studio de esta rama. Firmas calculadas dentro de PostgreSQL: el secreto del espacio no salió de la base. Bypass de Vercel propio y temporal, revocado al terminar (comprobado: ya no da acceso).
+
+**Validado**
+- Vínculo: un solo espacio de Atención enlazado al restaurante de prueba de Studio; cola, fichas y recibos a cero antes de empezar.
+- Alta: la autorización entra por el webhook, crea el contacto y la pone en cola. La primera entrega a Studio **no se confirmó** (límite de 2 s por entrega; probable arranque en frío) y quedó para reintento a los 60 s. El siguiente mensaje del contacto la entregó: ficha creada (nombre; correo vacío porque el contacto de Zernio no lo trae).
+- Queja: una sola bajo «Otro».
+- Reenvío idéntico desde Zernio: descartado (`duplicate_event`). Firma alterada: 401.
+- **Respuesta perdida:** con Studio ya aplicado, las filas de Atención se devolvieron a «pendiente». El reintento las reenvió con el mismo identificador y Studio no duplicó nada (1 ficha, quejas distintas sin repetir).
+- Retirada: Studio borra nombre y correo. Una autorización anterior devuelta a «pendiente» se descarta y no los restaura.
+- Limpieza: canal, contacto, conversación, cola y eventos de Atención; ficha, recibos y quejas de Studio. Todo a cero.
+
+**No probado**
+- Recuperación programada: Vercel solo ejecuta crons en Producción y `/api/cron/jobs` exige `CRON_SECRET`. Falta lanzarla a mano en Preview o con «Reintentar» desde la ficha con la sesión del propietario.
+- Entrega real de Zernio, separación con un segundo espacio con datos, y la aceptación de Juan en el navegador (prueba A).
+- Riesgo a vigilar: el límite de 2 s hizo fallar la primera entrega. El reintento lo cubre, pero con el cron diario de las 04:07 UTC un aviso podría esperar horas si el cliente no vuelve a escribir.
