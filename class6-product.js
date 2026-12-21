@@ -85,7 +85,8 @@
     const nav=$$('.desktop-nav a');const navCopy=locale==='es'?['Carta','Historia','Experiencia','Visita']:['Menu','Story','Experience','Visit'];nav.forEach((a,i)=>{if(navCopy[i])a.textContent=navCopy[i]});
     const reserve=d.ui?.reserve||'Reserve';$$('.reserve-open').forEach(b=>{if(b.classList.contains('detail-reserve'))b.textContent=reserve+' →';else if(b.closest('.nav-actions')||b.id==='visit-cta')b.textContent=b.id==='visit-cta'?(d.visit?.cta||reserve):reserve});
     const lang=$('#class6-language');if(lang){lang.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===locale;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))})}
-    setText('footer-center',locale==='es'?'Class 06 · Producto Final':'Class 06 · Product Final');
+    /* rótulo de la demo: no en un restaurante de la nube (M01) */
+    if(!window.RestaurantCloudPreview)setText('footer-center',locale==='es'?'Class 06 · Producto Final':'Class 06 · Product Final');
     applyOrbitCopy();applyDetail();applyReservation();updateSEO();
   }
 
