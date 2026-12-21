@@ -5,6 +5,7 @@ on:
       - 'scripts/restaurant-recovery.mjs'
       - 'tests/restaurant-recovery.mjs'
       - 'restaurant-cloud-preview.js'
+      - 'tests/restaurant-cloud-preview-e2e.mjs'
       - 'studio-permissions.mjs'
       - 'tests/restaurant-permissions-e2e.mjs'
       - 'tests/restaurant-cloud-conflict-*.mjs'
