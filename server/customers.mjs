@@ -50,7 +50,9 @@ export function customersService({rpc,restaurantId,now=()=>Date.now()}){
     async club(actor){
       const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
       if(!tries.some(t=>t.ok))return {status:403,ok:false,reason:'role'};
-      return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local()};
+      /* M06: clientes que vuelven (función candidata club_repeat); si aún no existe, el panel sigue sin ese dato */
+      const repeat=await rpc('club_repeat',{p_restaurant:restaurantId}).catch(()=>null);
+      return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local(),repeat:repeat||null};
     },
     async staffSearch(actor,q,{full=false}={}){
       /* los clientes son del restaurante entero: vale el permiso en cualquiera de sus sedes */
