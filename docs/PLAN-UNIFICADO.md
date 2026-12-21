@@ -1,4 +1,4 @@
-# Plan unificado · objetivos y relevo (actualizado el 20/12/2026, noche)
+# Plan unificado · objetivos y relevo (actualizado el 21/12/2026)
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
@@ -62,7 +62,7 @@ Sin saltar puertas: una fase empieza cuando la anterior cumple su puerta de sali
 
 | Ficha | Qué es | Nivel hoy | Siguiente paso | Quién |
 |---|---|---|---|---|
-| **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | #261–#264 **fusionadas el 20/12** (inventario, R0, R1, R2). Guion de encendido, SQL de migraciones y local de prueba fusionados (#265). R5 (pedido desde la web publicada con un solo local) en #266. **Nada encendido** | Juan crea la base de Producción con `docs/M01-GUION-ENCENDIDO.md` delante, cuando lo diga | Claude (código), Juan (cuentas y variables) |
+| **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | **Encendido el 21/12 para un solo local (Casa Prueba M01) y con Stripe en modo de prueba.** Prueba de humo pasos 1–4 superada: pedido `R0D5BC5A693` cobrado 12,00 € y recogido; un solo aviso de Stripe y una sola entrada en cocina. Corregido por el camino: #267 (permiso de lectura de `service_role`) y #268 (Account Links v2). Registro en `docs/M01-PRODUCCION.md` §7 | Repetir la prueba el 22/12 (paso 6). Club (paso 5) cuando se abran altas. Revisar #269. PR aparte para el relleno con la plantilla LUMINA, los rótulos «Preview» y el registro de errores de Stripe | Claude (código), Juan (cuentas y variables) |
 | **M02** Piloto | #256 (con #252), #258 y #257 validadas en Preview conectado y en papel | PR en borrador, CI en verde | #256 con la prueba de 15 minutos (necesita las variables de Juan); #258 impresa; #257 con sesión y decisión sobre las 15 fichas incompletas | Juan valida, Claude prepara |
 | **M16** Legal y cookies | Páginas legales y banner en todo el sitio | Rama `feat/legal-cookies-calc` sin PR, con huecos y BORRADOR; banner solo en las páginas legales | Juan aporta marca, razón social, NIF/CIF, domicilio, correo y dominio, y designa revisor. Después, una PR propia (nunca arrastrada por `feat/reservations-prepaid-pricing`) | Juan, después Claude |
 | Ficha 05 · Publicación controlada (#196) | Ensayo aislado y plan de reversión | PR en borrador | Encaja dentro de M01 y M02 | Juan decide |
@@ -98,11 +98,12 @@ Las 19 fichas están en **código en `main`**, con pruebas. Ninguna está en pro
 
 Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 
-## 5. Bandeja de PR (20/12, noche)
+## 5. Bandeja de PR (21/12)
 
 | PR | Estado | Nota |
 |---|---|---|
-| #266 | Borrador | M01 · R5: con un solo local, el servidor lo usa si la web no indica ninguno. Espera el OK de Juan |
+| #269 | Abierta, CI en verde | M01 · Cobros: si la cuenta sigue pendiente, Studio vuelve a preguntar a Stripe. Espera el OK de Juan |
+| #266, #267, #268 | **Fusionadas el 21/12** | R5 (un solo local), permiso de lectura de `service_role` y Account Links v2 |
 | #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1, R2 y guion de encendido (#265, tras la auditoría de Muse), una a una con checks en verde |
 | #172, #173, #245, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, carta en lectura (fichas 07, 10, 13, 16, 17 y 18) |
 | #257, #258 | Borrador | `main` traído el 20/12 con la resolución aprobada por Juan: #258 conserva la A4 y el foco de lectura, y #257 combina el localizador de las dos PR. Siguen en borrador hasta validar M02 |
@@ -113,7 +114,7 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 
 ## 6. Pendiente de Juan (ninguna IA lo hace)
 
-- **M01:** seguir `docs/M01-GUION-ENCENDIDO.md` fase a fase (base de Producción, migraciones, local de prueba, variables en orden, Stripe en modo de prueba). Reparto en `docs/M01-PRODUCCION.md`, sección 6.
+- **M01:** encendido el 21/12 (fases A–G y humo 1–4). Falta: repetir la prueba el 22/12; Club al abrir altas; prueba por una persona sin acceso técnico; decidir cuándo pasar a clave real de Stripe.
 - **M02:** variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` en Preview; papel e impresora para la A4; decidir qué hacer con las 15 fichas incompletas.
 - **M16:** datos legales del titular y quién revisa los textos.
 - **Vercel:** plan **decidido el 20/12 (Pro)**; queda el presupuesto y las alertas, y rotar el «bypass».
