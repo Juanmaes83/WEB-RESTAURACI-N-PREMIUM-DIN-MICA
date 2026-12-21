@@ -106,7 +106,7 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 | #266, #267, #268 | **Fusionadas el 21/12** | R5 (un solo local), permiso de lectura de `service_role` y Account Links v2 |
 | #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1, R2 y guion de encendido (#265, tras la auditoría de Muse), una a una con checks en verde |
 | #172, #173, #245, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, carta en lectura (fichas 07, 10, 13, 16, 17 y 18) |
-| #257, #258 | Borrador | 21/12: #257 limpia con `main` y CI 23/23; #258 CI 15/15 con el arreglo de la carta abierta por URL. Siguen en borrador hasta validar M02 (ver [`ESTADO-2026-12-21.md`](ESTADO-2026-12-21.md)) |
+| #257, #258 | Borrador | 21/12 noche: #257 en auditoría de Muse, migración de permisos aplicada solo al sandbox (44/44 con sesiones reales) y fallo intermitente de la ficha corregido en el motor (CI 24/24, una pasada); #258 CI en verde con el arreglo de la carta abierta por URL, falta repetir en la Preview redesplegada. Siguen en borrador hasta validar M02 (ver [`ESTADO-2026-12-21.md`](ESTADO-2026-12-21.md)) |
 | #256 (contiene #252) | Borrador | M02. Prueba A pasada el 21/12; `main` fusionado el 21/12 (CI 6/6, limpia). Necesita las variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` |
 | #255 | Abierta | M01/M21. La revisión automática la rechazó por riesgo: necesita la decisión de Juan |
 | #196, #198 | Borrador | Ficha 05 (decide Juan) y portada The Table (revisión visual de Juan) |
