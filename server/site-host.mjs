@@ -24,7 +24,8 @@ export async function siteRewrite(request,{env=globalThis.process?.env||{},fetch
     if(url.searchParams.has('restaurantSite'))return pass();
     const host=cleanHost(request.headers.get('host')||url.host);
     if(isPlatformHost(host,env.PLATFORM_HOSTS)||!HOST.test(host))return pass();
-    const base=env.SUPABASE_URL||env.RESTAURANT_SANDBOX_URL,key=env.SUPABASE_SECRET_KEY;
+    /* en Producción, nunca el sandbox (M01 · R1) */
+    const base=env.VERCEL_ENV==='production'?(env.SUPABASE_URL!==env.RESTAURANT_SANDBOX_URL?env.SUPABASE_URL:''):(env.SUPABASE_URL||env.RESTAURANT_SANDBOX_URL),key=env.SUPABASE_SECRET_KEY;
     if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(String(base||''))||!key)return pass();
     const auth=String(key).startsWith('sb_secret_')?{}:{Authorization:`Bearer ${key}`};
     const r=await fetchImpl(`${base}/rest/v1/rpc/site_for_host`,{method:'POST',

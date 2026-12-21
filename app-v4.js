@@ -18,6 +18,32 @@
   const slug=s=>String(s||'restaurant').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
   const cloud=window.RestaurantCloudPreview;
+  /* M01 · un restaurante de la nube (Studio, vista publicada y web pública) no hereda los DATOS de la demo LÚMINA:
+     marca, dirección, horario, correo, lugares, citas y textos de marca de la plantilla. Lo que el restaurante no ha
+     escrito queda vacío (y lo vacío no se pinta), nunca con datos de otro. Se conservan los rótulos de interfaz
+     (índices, botones, enlaces) y el diseño. La demo local (sin nube) sigue igual. */
+  const TEMPLATE_FACTS=['hero','philosophy','origin','atmosphere','chef','visit','footer'];
+  const UI_KEYS=/^(index|cta|explore|scroll|bookingUrl)$/;
+  const blankFacts=copy=>{for(const section of TEMPLATE_FACTS)for(const key of Object.keys(copy?.[section]||{})){
+    if(UI_KEYS.test(key)||/Label$/.test(key))continue;
+    const v=copy[section][key];copy[section][key]=Array.isArray(v)?[]:typeof v==='string'?'':v;
+  }};
+  function cloudBase(defaults){
+    const base=clone(defaults);
+    base.brand.name='';base.brand.logoText='';
+    blankFacts(base);
+    /* la traducción (Class 06) vuelve a escribir estos textos al cambiar de idioma: también sin datos de la demo */
+    for(const copy of Object.values(base.i18n||{})){blankFacts(copy);if(copy.dishes)copy.dishes={}}
+    return base;
+  }
+  /* un rótulo («Dirección», «Horario»…) sin su dato no se muestra solo, en ningún idioma */
+  function dropOrphanLabels(cfg){
+    for(const section of TEMPLATE_FACTS)for(const copy of [cfg,...Object.values(cfg.i18n||{})])for(const key of Object.keys(copy?.[section]||{})){
+      const m=/^(.+)Label$/.exec(key);
+      if(m&&m[1] in (cfg[section]||{})&&!String(cfg[section][m[1]]??'').trim())copy[section][key]='';
+    }
+    return cfg;
+  }
   let config=clone(window.RestaurantDefaults), objectUrls={}, history=[], future=[], editIndex=0;
   let active=0,orbitProgress=0,orbitTween=null,dragging=false,dragStartX=0,lastPointerX=0,dragStartProgress=0,velocity=0,detailSource=null;
   let saveTimer=null, savingPromise=Promise.resolve(), saveRevision=0, persistedRevision=0;
@@ -39,7 +65,7 @@
     setStatus('saving','Cargando proyecto…');
     try{
       const saved=await (cloud ? cloud.boot() : RestaurantStore.loadProject());
-      if(saved?.config)config=merge(clone(RestaurantDefaults),saved.config);
+      if(saved?.config)config=cloud?dropOrphanLabels(merge(cloudBase(RestaurantDefaults),saved.config)):merge(clone(RestaurantDefaults),saved.config);
       if(window.RubikSEOGeoIntelligence?.defaults){const d=window.RubikSEOGeoIntelligence.defaults();config.seo=merge(d,config.seo||{});}
       if(!cloud && !new URLSearchParams(location.search).has('cloudFrame'))await hydrateMedia();
       if(!cloud?.publication){bindStudio();bindGlobal();}applyAll();setupOrbitInteraction();setupDetail();setupReserve();setupScroll();setupCursor();

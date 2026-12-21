@@ -24,7 +24,10 @@ export function stripeConnect({secretKey,fetchImpl=globalThis.fetch}){
     else if(form){headers['Content-Type']='application/x-www-form-urlencoded';body=formEncode(form)}
     const r=await fetchImpl(API+path,{method,headers,body});
     const data=await r.json().catch(()=>({}));
-    if(!r.ok){const e=new Error(data?.error?.message||`Stripe ${r.status}`);e.status=r.status;e.code=data?.error?.code;throw e}
+    if(!r.ok){const e=new Error(data?.error?.message||`Stripe ${r.status}`);e.status=r.status;e.code=data?.error?.code;
+      /* para el registro de fallos (server/stripe-errors.mjs): sin clave, cuerpo ni cabeceras */
+      e.stripe=true;e.type=data?.error?.type;e.param=data?.error?.param;e.requestId=r.headers?.get?.('request-id')||null;
+      e.op=`${method} ${path.split('?')[0]}`;throw e}
     return data;
   };
   return {
@@ -59,7 +62,9 @@ export function connectService({stripe,rpc,baseUrl}){
       }
       if(row.chargesEnabled)return {status:200,ok:true,ready:true};
       const link=await stripe.createAccountLink({account:row.accountId,use_case:{type:'account_onboarding',account_onboarding:{
-        configurations:['merchant'],collection_options:{fields:'currently_due'},
+        /* API v2 vigente: sin `configurations` (Stripe responde 400 invalid_fields «Unknown field»); el enlace
+           usa las configuraciones de la propia cuenta, que se creó con `merchant` */
+        collection_options:{fields:'currently_due'},
         return_url:`${studio(restaurantId)}&cobros=vuelta`,refresh_url:`${studio(restaurantId)}&cobros=renovar`}}});
       return {status:303,ok:true,location:link.url};
     },

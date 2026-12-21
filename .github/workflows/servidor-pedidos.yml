@@ -10,6 +10,8 @@ on:
       - 'api/connect.js'
       - 'api/payments/**'
       - 'tests/connect-*.mjs'
+      - 'server/stripe-errors.mjs'
+      - 'tests/stripe-errores-*.mjs'
       - 'api/quotes.js'
       - 'api/orders.js'
       - 'commerce/**'
@@ -22,7 +24,16 @@ on:
       - 'server/site.mjs'
       - 'server/site-host.mjs'
       - 'middleware.js'
+      - 'server/supabase-env.mjs'
+      - 'server/billing-http.mjs'
+      - 'tests/supabase-env-*.mjs'
       - 'restaurant-cloud-preview.js'
+      - 'api/restaurant-preview-config.js'
+      - 'tests/studio-config-*.mjs'
+      - 'tests/m01-guion-*.mjs'
+      - 'tests/quotes-un-local-*.mjs'
+      - 'scripts/m01-*.mjs'
+      - 'supabase/checks/**'
       - 'tests/atencion-247-*.mjs'
       - 'studio-atencion.mjs'
       - 'server/atencion-link.mjs'
@@ -33,6 +44,11 @@ on:
       - 'api/kitchen.js'
       - 'studio-kitchen.mjs'
       - 'studio-pos.mjs'
+      - 'studio-connect.mjs'
+      - 'app-v4.js'
+      - 'class6-product.js'
+      - 'tests/site-sin-demo-*.mjs'
+      - 'tests/studio-connect-*.mjs'
       - 'server/tracking.mjs'
       - 'order-tracking.mjs'
       - 'seguimiento.html'
@@ -42,6 +58,8 @@ on:
       - 'server/contact.mjs'
       - 'server/attention-sync.mjs'
       - 'tests/attention-sync.mjs'
+      - 'server/commerce-rollout.mjs'
+      - 'tests/commerce-rollout-*.mjs'
       - 'api/contact.js'
       - 'studio-inbox.mjs'
       - 'studio-summary.mjs'
@@ -99,18 +117,30 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save @electric-sql/pglite@0.6.3
       - run: for f in server/orders.mjs server/quotes.mjs server/commerce-http.mjs api/quotes.js api/orders.js server/connect.mjs api/connect.js api/payments/events.js server/kitchen.mjs api/kitchen.js studio-kitchen.mjs server/pos.mjs api/pos.js studio-pos.mjs server/tracking.mjs order-tracking.mjs server/contact.mjs api/contact.js studio-inbox.mjs commerce/contact-form.mjs studio-summary.mjs server/places.mjs studio-reviews.mjs opinion.mjs server/square.mjs server/notify.mjs server/webpush.mjs sw.js server/customers.mjs customer-account.mjs studio-customers.mjs server/rewards.mjs server/facts.mjs studio-atencion.mjs server/site.mjs server/site-host.mjs middleware.js restaurant-cloud-preview.js; do node --check "$f"; done
+      - name: M01 · R0 · configuración de Studio por entorno (Preview igual; Producción solo con permiso)
+        run: node tests/studio-config-env.mjs
       - name: Contratos en memoria (sin cambios)
         run: node tests/fs10-quote.mjs && node tests/fs11-orders.mjs
       - name: FS10 contra Postgres con la carta publicada, rutas HTTP incluidas
         run: node tests/fs10-quote-pg.mjs
       - name: Dominio y hosting · fase 0 · web publicada en público y enrutado por dominio
         run: node tests/site-public-pg.mjs
+      - name: M01 · R1 · en Producción el servidor nunca usa el sandbox
+        run: node tests/supabase-env-r1.mjs
       - name: Atención 24/7 · datos reales publicados para el asistente
         run: node tests/facts-247-pg.mjs
       - name: FS11 contra Postgres con todas las migraciones
         run: node tests/fs11-orders-pg.mjs
+      - name: M01 · R2 · en Producción la compra se enciende por locales
+        run: node tests/commerce-rollout-r2.mjs
+      - name: M01 · guion de migraciones de Producción y local de prueba (Postgres vacío)
+        run: node tests/m01-guion-pg.mjs
+      - name: M01 · R5 · pedido desde la web publicada con un solo local
+        run: node tests/quotes-un-local-r5.mjs
       - name: Connect · cobro de pedidos (Stripe simulado, Postgres)
         run: node tests/connect-pg.mjs
+      - name: M01 · fallos de Stripe en el registro, sin datos personales ni claves
+        run: node tests/stripe-errores-log.mjs
       - name: FS08+FS12 · equipo y bandeja de cocina (Postgres)
         run: node tests/fs12-kitchen-pg.mjs
       - name: FS09 · ocupación real de las franjas (Postgres)
@@ -145,6 +175,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Studio · bandeja y equipo en Chrome (servidor simulado)
         run: node tests/studio-kitchen-ui.mjs
+      - name: Studio · Cobros se actualiza tras el alta de Stripe (Chrome, servidor simulado)
+        run: node tests/studio-connect-ui.mjs
       - name: FS13 · pantalla de seguimiento en Chrome
         run: node tests/order-tracking-ui.mjs
       - name: FS14 · «Mi cuenta» en Chrome
@@ -153,6 +185,8 @@ jobs:
         run: node tests/online-checkout-ui.mjs
       - name: Dominio y hosting · fase 0 · web pública en Chrome
         run: node tests/site-public-ui.mjs
+      - name: M01 · la web publicada no muestra datos de la demo LÚMINA (Chrome)
+        run: node tests/site-sin-demo-ui.mjs
       - name: Atención 24/7 · botón Conectar en Studio (Chrome)
         run: |
           node tests/atencion-247-link.mjs

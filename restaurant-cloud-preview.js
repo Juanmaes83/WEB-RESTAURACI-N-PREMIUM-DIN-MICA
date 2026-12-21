@@ -42,7 +42,7 @@
       headers: {apikey: endpoint.key, 'Content-Type': 'application/json'},
       body: JSON.stringify(credentials)
     });
-    if (!response.ok) fail('No se pudo iniciar o renovar la sesión de Preview.');
+    if (!response.ok) fail('No se pudo iniciar o renovar la sesión.');
     const next = await response.json();
     if (!next.user?.id || next.user.is_anonymous) fail('Inicia sesión con una cuenta de prueba.');
     setSession(next);
@@ -67,7 +67,7 @@
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
       if (error.code === '40001' && method === 'PATCH') versionConflict();
-      fail('No se pudo completar la operación en Preview (' + response.status + ').');
+      fail('No se pudo completar la operación (' + response.status + ').');
     }
     if (binary) return response.blob();
     return response.status === 204 ? undefined : response.json();
@@ -129,6 +129,40 @@
       .map(slot => [slot, {type:'image', url:MAREA_MEDIA[slot] || '', ...config.media?.[slot]}]));
     return config;
   }
+
+  /* M01 · aviso antes de publicar: las plantillas LÚMINA y MAREA traen datos de un restaurante inventado (nombre,
+     dirección, horario, correo, lugares, cita del chef). Al crear desde plantilla esos datos se guardan como propios
+     y se publicarían si el dueño no los cambia. Aquí se comparan los datos con los de las dos plantillas. */
+  const TEMPLATE_FIELDS = [
+    ['brand.name', 'Nombre del restaurante'], ['visit.address', 'Dirección'], ['visit.service', 'Horario'],
+    ['visit.contact', 'Contacto'], ['visit.kicker', 'Lugar y días (Visita)'], ['hero.kicker', 'Entradilla del inicio'],
+    ['origin.caption', 'Pie de foto de Origen'], ['atmosphere.caption', 'Pie de foto de Atmósfera'],
+    ['chef.quote', 'Cita del chef'], ['footer.left', 'Pie de página']
+  ];
+  let templatesPromise;
+  const templates = () => templatesPromise ||= Promise.all([
+    Promise.resolve(['LÚMINA', structuredClone(window.RestaurantDefaults)]),
+    seed('MAREA').then(config => ['MAREA', config]).catch(() => null)
+  ]).then(list => list.filter(Boolean));
+  const read = (obj, path) => path.split('.').reduce((a, k) => a?.[k], obj);
+  const same = (a, b) => typeof a === 'string' && a.trim() !== '' && a.trim() === String(b ?? '').trim();
+  async function templateLeftovers(config) {
+    const hits = [];
+    for (const [template, base] of await templates()) {
+      for (const [path, label] of TEMPLATE_FIELDS) {
+        const copies = [[config, base, '']];
+        for (const lang of Object.keys(config?.i18n || {})) copies.push([config.i18n[lang], base.i18n?.[lang], ' (' + lang.toUpperCase() + ')']);
+        for (const [mine, theirs, suffix] of copies)
+          if (same(read(mine, path), read(theirs, path)) && !hits.some(h => h.label === label + suffix)) hits.push({template, label:label + suffix});
+      }
+    }
+    return hits;
+  }
+  const leftoversText = hits => {
+    const names = [...new Set(hits.map(h => h.template))].join(' y ');
+    return 'Estos datos siguen siendo de la plantilla ' + names + ' y no de tu restaurante:\n' +
+      hits.map(h => '· ' + h.label).join('\n');
+  };
 
   async function createProject(name) {
     const config = await seed(name);
@@ -224,7 +258,7 @@
     dialog.showModal();
     try {
       const response = await fetch('/api/restaurant-preview-config', {cache:'no-store'});
-      if (!response.ok) fail('El sandbox de Restaurant Studio necesita configuración de Vercel Preview.');
+      if (!response.ok) fail('Restaurant Studio todavía no está disponible en este entorno.');
       endpoint = await response.json();
       try {
         session = JSON.parse(sessionStorage.getItem(sessionKey));
@@ -240,7 +274,7 @@
       }
 
       const id = publication || projectId;
-      if (!idPattern.test(id)) fail('El identificador de Preview no es válido.');
+      if (!idPattern.test(id)) fail('El identificador del restaurante no es válido.');
       const [row] = await request(publication
         ? table('restaurant_preview_publications', 'id=eq.' + id)
         : table('restaurant_projects', 'id=eq.' + id));
@@ -250,7 +284,7 @@
       if (publication && idPattern.test(row.project_id || '')) document.documentElement.dataset.restaurantId = row.project_id;
       const config = model.toRuntime(row.snapshot).config;
       await downloadMedia(config, publication ? row.project_id : row.id);
-      if (!publication) installProjectActions();
+      if (!publication) installProjectActions(config);
       dialog.close();
       return {config};
     } catch (error) {
@@ -318,11 +352,16 @@
     }
   }
 
-  function installProjectActions() {
+  function installProjectActions(saved) {
     const panel = document.querySelector('#restaurant-cloud-actions');
     const info = panel.querySelector('[role=status]');
     const link = panel.querySelector('a');
     panel.hidden = false;
+    /* el aviso se ve también al abrir, sin esperar a publicar (con lo guardado: el Studio aún no ha mezclado nada) */
+    templateLeftovers(saved).then(hits => {
+      if (hits.length && !info.textContent) info.textContent = 'Aviso: ' + hits.length + (hits.length === 1 ? ' dato sigue' : ' datos siguen') +
+        ' siendo de la plantilla ' + [...new Set(hits.map(h => h.template))].join(' y ') + '. Cámbialos antes de publicar.';
+    }).catch(() => {});
     /* Selector de restaurante en la cabecera del Studio, visible desde cualquier panel */
     import('./studio-restaurants.mjs').then(m => m.mountSwitcher(document.querySelector('#studio .studio-titleline'), {
       request, table, nav, currentId:draft.id,
@@ -362,11 +401,16 @@
       control.disabled = true;
       try {
         if (!await window.RestaurantStudioConfig.flush()) fail('Resuelve el error de guardado para publicar.');
+        const leftovers = await templateLeftovers(window.RestaurantStudioConfig.snapshot());
+        if (leftovers.length && !window.confirm(leftoversText(leftovers) + '\n\nSi publicas, tu web los mostrará. ¿Publicar igualmente?')) {
+          info.textContent = 'Publicación cancelada. Cambia en Studio los datos de la plantilla.';
+          return;
+        }
         const id = await request('/rest/v1/rpc/restaurant_publish_preview', {method:'POST', body:{
           target_id:draft.id, expected_version:draft.version
         }});
         publishedLink(id);
-        info.textContent = 'Versión publicada en Preview.';
+        info.textContent = 'Web publicada.';
       } catch (error) {
         info.textContent = error.message;
       } finally {
@@ -380,6 +424,8 @@
     publication: publication || site, boot, save, upload, projectUrls,
     /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
     token, projectId:() => draft?.id || null,
+    /* M01 · comprobación de datos de plantilla (la usa el aviso al publicar; expuesta para pruebas) */
+    templateLeftovers,
     url:ref => mediaUrls.get(ref),
     changed:() => { changeRevision++; },
     revision:() => changeRevision
