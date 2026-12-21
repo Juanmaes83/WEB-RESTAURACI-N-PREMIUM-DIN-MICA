@@ -89,13 +89,16 @@ export function watchPublication(load,dishes){
   document.addEventListener('visibilitychange',()=>document.hidden?suspend():check());
   window.addEventListener('pagehide',suspend);
   window.addEventListener('pageshow',e=>{if(e.persisted)check()});
-  window.addEventListener('restaurant:reading-open',()=>{
+  function opened(){
     if(!dialog){
       dialog=document.getElementById('reading-menu');
       dialog.addEventListener('close',()=>{if(!dialog.open)suspend()});
       timer=setTimeout(check,25000);
     }else check();
-  });
+  }
+  window.addEventListener('restaurant:reading-open',opened);
+  // La carta se abre sola con ?carta=lectura y este módulo se carga después: sin esto no vigilaría nunca.
+  if(document.getElementById('reading-menu')?.open)opened();
 }
 // Solo el laboratorio y la edición privada conservan una copia temporal.
 const key=d=>JSON.stringify(['kitchen11',new URLSearchParams(location.search).get('restaurantSite')||document.documentElement.dataset.restaurantId||new URLSearchParams(location.search).get('restaurant'),window.RestaurantStudioConfig.get('brand.name'),d.id]);

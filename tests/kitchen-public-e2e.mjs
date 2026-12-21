@@ -168,6 +168,12 @@ try{
   await publicPage.locator('#reading-menu summary').first().click();
   await publicPage.getByText('Contiene · Leche',{exact:true}).waitFor();
   assert.equal(await publicPage.locator('#reading-menu').evaluate(d=>d.dataset.outdated??null),null);
+  // Con red real la carta se abre sola (?carta=lectura) antes de que este módulo se registre: debe vigilar igual.
+  await publicPage.evaluate(async()=>{
+    window.lateChecks=0;
+    (await import('/kitchen-review.mjs?late')).watchPublication(async()=>{window.lateChecks++;return []},[]);
+  });
+  await publicPage.waitForFunction(()=>window.lateChecks>0,null,{timeout:40000});
   assert.deepEqual(errors,[]);
   for(const [p,name] of [[studio,'11-owner'],[publicPage,'12-visitor']]){
     await p.context().close();await p.video().saveAs(out+'/'+name+'.webm');
