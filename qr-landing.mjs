@@ -4,7 +4,7 @@
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const CODE=/^[a-z0-9]{10}$/;
 export const TIMEOUT=4000;
-const ALLOWED=/^\/(?:\?restaurantSite=[0-9a-f-]{36}&carta=lectura|opinion\.html\?r=[0-9a-f-]{36}|cuenta\.html\?r=[0-9a-f-]{36})$/i;
+const ALLOWED=/^\/(?:\?restaurantSite=[0-9a-f-]{36}&carta=lectura|opinion\.html\?r=[0-9a-f-]{36}|cuenta\.html\?r=[0-9a-f-]{36}|mesa\.html\?r=[0-9a-f-]{36}&c=[a-z0-9]{10})$/i;
 
 export const cartaUrl=r=>`/?restaurantSite=${encodeURIComponent(r)}&carta=lectura`;
 

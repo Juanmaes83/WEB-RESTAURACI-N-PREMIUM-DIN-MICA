@@ -1,0 +1,69 @@
+/* M08 · Pantalla de mesa (mesa.html?r=<local>&c=<código>). En rama, sin fusionar.
+   Dos botones, sin registro: «Llamar al camarero» y «Pedir la cuenta». El cliente ve «Aviso enviado» y
+   después «En camino» cuando el personal lo marca. Pulsar otra vez no crea otro aviso: se le recuerda
+   cuánto lleva esperando (y a los 3 minutos el aviso se reitera una vez, lo decide la base).
+   Enlaces a la carta y a opinar del mismo local. Solo textContent. */
+const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+const CODE=/^[a-z0-9]{10}$/;
+export const POLL=10000;
+const NAMES={camarero:'Llamar al camarero',cuenta:'Pedir la cuenta'};
+
+export function minutes(s){const m=Math.floor((Number(s)||0)/60);return m<1?'menos de un minuto':m===1?'1 minuto':`${m} minutos`}
+export function describe(kind,c){
+  if(!c)return '';
+  if(c.status==='en_camino')return `En camino: ${kind==='cuenta'?'te traen la cuenta':'el camarero viene a la mesa'}.`;
+  if(c.fresh)return 'Aviso enviado. Te avisamos aquí cuando esté en camino.';
+  if(c.repeat)return `Ya está pedido: llevas ${minutes(c.waitingSeconds)} esperando.${c.reminded?' Lo hemos vuelto a avisar.':''}`;
+  return `Aviso enviado hace ${minutes(c.waitingSeconds)}. Te avisamos aquí cuando esté en camino.`;
+}
+
+function h(tag,props={},...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(props)){if(k==='dataset')Object.assign(n.dataset,v);else n[k]=v}for(const k of kids)if(k!=null)n.append(k);return n}
+
+export function start({root=document.getElementById('app'),loc=location,fetchImpl=fetch,poll=POLL,doc=document}={}){
+  const q=new URLSearchParams(loc.search),r=q.get('r')||'',code=q.get('c')||'';
+  if(!UUID.test(r)||!CODE.test(code)){root.replaceChildren(h('p',{textContent:'Este código de mesa no es válido. Pide ayuda al personal.'}));doc.documentElement.dataset.mesa='invalid';return null}
+  const api=body=>fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:r,code,...body})})
+    .then(async res=>({status:res.status,...(await res.json().catch(()=>({})))}));
+  const state={camarero:null,cuenta:null};
+  const title=h('h1',{textContent:'Tu mesa'});
+  const live=h('p',{className:'live',role:'status'});live.setAttribute('aria-live','polite');
+  const notes={};const buttons={};
+  const row=kind=>{
+    buttons[kind]=h('button',{type:'button',className:'call',textContent:NAMES[kind],dataset:{call:kind}});
+    notes[kind]=h('p',{className:'note',dataset:{note:kind}});
+    buttons[kind].onclick=()=>press(kind);
+    return h('div',{className:'row'},buttons[kind],notes[kind]);
+  };
+  const enc=encodeURIComponent(r);
+  root.replaceChildren(title,
+    h('a',{className:'menu',href:`/?restaurantSite=${enc}&carta=lectura`,textContent:'Ver la carta'}),
+    row('camarero'),row('cuenta'),live,
+    h('a',{className:'opinion',href:`/opinion.html?r=${enc}`,textContent:'Dejar tu opinión'}));
+  const paint=()=>{for(const k of ['camarero','cuenta'])notes[k].textContent=describe(k,state[k])};
+  let timer=null;
+  const schedule=()=>{clearTimeout(timer);if((state.camarero||state.cuenta)&&!doc.hidden)timer=setTimeout(refresh,poll)};
+  async function refresh(){
+    try{
+      const d=await api({action:'table'});
+      if(!d.ok){if(d.status===404)live.textContent='Esta mesa ya no está activa. Pide ayuda al personal.';return}
+      if(d.label)title.textContent=d.label;
+      const open=Object.fromEntries((d.calls||[]).map(c=>[c.kind,c]));
+      for(const k of ['camarero','cuenta'])state[k]=open[k]?{...open[k],fresh:false,repeat:false,reminded:state[k]?.reminded||false}:null;
+      paint();
+    }catch{}finally{schedule()}
+  }
+  async function press(kind){
+    buttons[kind].disabled=true;
+    try{
+      const d=await api({action:'call',kind});
+      if(!d.ok){live.textContent=d.status===404?'Esta mesa no está activa. Pide ayuda al personal.':d.status===503?'Los avisos no están activados en este local.':'No se pudo enviar el aviso. Vuelve a intentarlo.';return}
+      if(d.label)title.textContent=d.label;
+      state[kind]={...d.call,repeat:!d.call.fresh};live.textContent='';paint();schedule();
+    }catch{live.textContent='Sin conexión: el aviso no se ha enviado. Vuelve a intentarlo.'}
+    finally{buttons[kind].disabled=false}
+  }
+  doc.addEventListener?.('visibilitychange',()=>{if(!doc.hidden)refresh()});
+  doc.documentElement.dataset.mesa='ready';
+  refresh();
+  return {press,refresh,state};
+}

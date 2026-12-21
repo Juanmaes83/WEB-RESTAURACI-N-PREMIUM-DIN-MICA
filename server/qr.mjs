@@ -5,11 +5,13 @@
    deja un escaneo registrado (restaurant_qr_resolve, solo service_role). */
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const CODE=/^[a-z0-9]{10}$/;
-export const DESTINATIONS=Object.freeze(['carta','opinion','cuenta']);
+export const DESTINATIONS=Object.freeze(['carta','opinion','cuenta','mesa']);
 
-export function destinationUrl(destination,projectId){
+export function destinationUrl(destination,projectId,code){
   if(!UUID.test(String(projectId||'')))return null;
   const id=encodeURIComponent(projectId);
+  /* M08 · la pantalla de mesa es el único destino que lleva el código: sin él no se sabe qué mesa llama */
+  if(destination==='mesa'&&CODE.test(String(code||'')))return `/mesa.html?r=${id}&c=${code}`;
   if(destination==='opinion')return `/opinion.html?r=${id}`;
   if(destination==='cuenta')return `/cuenta.html?r=${id}`;
   return `/?restaurantSite=${id}&carta=lectura`;
@@ -30,6 +32,6 @@ export function qrService({rpc}){
     if(!r||r.projectId!==restaurantId)return {status:404,ok:false,reason:'unknown'};
     if(!r.published)return {status:404,ok:false,reason:'unpublished'};
     const destination=DESTINATIONS.includes(r.destination)?r.destination:'carta';
-    return {status:200,ok:true,projectId:r.projectId,label:r.label,destination,url:destinationUrl(destination,r.projectId)};
+    return {status:200,ok:true,projectId:r.projectId,label:r.label,destination,url:destinationUrl(destination,r.projectId,code)};
   }};
 }
