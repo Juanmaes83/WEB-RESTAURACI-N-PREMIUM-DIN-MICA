@@ -15,6 +15,7 @@ on:
       - 'studio-qr.mjs'
       - 'restaurant-cloud-preview.js'
       - 'tests/m03-qr-*.mjs'
+      - 'tests/m15-*.mjs'
       - '.github/workflows/m03-qr.yml'
   workflow_dispatch:
 
@@ -51,3 +52,5 @@ jobs:
         run: node tests/m03-qr-pg.mjs
       - name: Página de salto y panel (Chromium)
         run: node tests/m03-qr-ui.mjs
+      - name: M15 · etiqueta NFC con la misma dirección del QR (Chromium, NFC simulado)
+        run: node tests/m15-nfc-ui.mjs
