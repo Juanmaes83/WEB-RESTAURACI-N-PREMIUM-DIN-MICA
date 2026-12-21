@@ -67,6 +67,10 @@ async function session() {
       return ok(id ? [publications.get(id)].filter(Boolean) :
         [...publications.values()].filter(row => row.project_id === searchParams.get('project_id')?.slice(3)));
     }
+    if (pathname.startsWith('/rest/v1/restaurant_qr_')) {    /* QR de mesa (M03): aún sin mesas */
+      assert.equal(method, 'GET');
+      return ok([]);
+    }
     if (pathname === '/rest/v1/connect_accounts') return ok([]);   /* cobros de pedidos: aún sin conectar */
     if (pathname === '/rest/v1/billing_restaurants') {          /* plan del restaurante: aún sin contratar */
       assert.equal(method, 'GET');

@@ -24,6 +24,8 @@
 - `m03-qr-pg` 9/9 sobre las migraciones reales en PGlite: el dueño crea y cambia solo lo suyo; no elige el código; otro dueño y anónimo no ven nada; destino mesa → local → carta; valores fuera de lista rechazados; el «upsert» del panel funciona y no puede mover el ajuste a otro local; cada resolución deja un escaneo y nadie puede escribirlos; la resolución es solo de `service_role`; código raro o desconocido no deja escaneo; código de otro local o local sin publicar → 404; la ruta está apagada sin `COMMERCE_ENABLED` y responde `no-store`; cascada al borrar el local.
 - `m03-qr-ui` 14/14: salto correcto; siete fallos distintos (503, 502, 404, otro local, dominio ajeno, `//` ajeno, red) y tiempo agotado → carta; código mal formado → carta sin preguntar; local no válido → aviso sin salto; `q.html` en escritorio y móvil salta y no queda en el historial; panel: crear mesa, destino del local y de la mesa, escaneos de 30 días, PNG descargable con la dirección fija, sin botón de borrar, y aviso si el entorno no tiene las tablas.
 
+- `restaurant-cloud-preview-e2e` (Studio completo con el servidor simulado): el simulador ahora conoce `restaurant_qr_*` (solo lectura, sin mesas). Sin eso fallaba la CI `preview` del primer commit.
+
 **Sin probar:** el panel con una sesión real de Studio; la resolución en la Preview desplegada contra el sandbox; leer el QR impreso con varios móviles; volumen de escaneos (sin límite de frecuencia: un escaneo falso repetido infla el contador).
 
 **Decisión de Juan:**
