@@ -42,6 +42,9 @@ on:
       - 'studio-kitchen.mjs'
       - 'studio-pos.mjs'
       - 'studio-connect.mjs'
+      - 'app-v4.js'
+      - 'class6-product.js'
+      - 'tests/site-sin-demo-*.mjs'
       - 'tests/studio-connect-*.mjs'
       - 'server/tracking.mjs'
       - 'order-tracking.mjs'
@@ -175,5 +178,7 @@ jobs:
         run: node tests/online-checkout-ui.mjs
       - name: Dominio y hosting · fase 0 · web pública en Chrome
         run: node tests/site-public-ui.mjs
+      - name: M01 · la web publicada no muestra datos de la demo LÚMINA (Chrome)
+        run: node tests/site-sin-demo-ui.mjs
       - name: Atención 24/7 · botón Conectar en Studio (Chrome)
         run: node tests/atencion-247-ui.mjs
