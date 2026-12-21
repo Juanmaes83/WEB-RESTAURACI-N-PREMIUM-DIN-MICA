@@ -122,7 +122,11 @@ try {
     await first.getByRole('button', {name:'Nuevo restaurante · plantilla ' + name}).click();
     await first.waitForURL(u => { const id = new URL(u).searchParams.get('restaurant'); return !!id && id !== before; });
     if (name === 'MAREA') {
-      /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA */
+      /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA.
+         Esperar a que la configuración cargada sea la de MAREA: con la URL nueva, el Studio aún podía
+         tener las fotos de LÚMINA un instante (fallo intermitente en CI, 21/12). */
+      await first.waitForFunction(() => ['hero', 'origin', 'atmosphere', 'chef'].every(slot =>
+        /marea/.test(window.RestaurantStudioConfig?.get('media')?.[slot]?.url || '')), null, {timeout:15000}).catch(() => {});
       const media = await first.evaluate(async () => Promise.all(['hero', 'origin', 'atmosphere', 'chef'].map(async slot => {
         const url = window.RestaurantStudioConfig.get('media')?.[slot]?.url || '';
         return {slot, url, ok: !!url && (await fetch(url)).ok};
