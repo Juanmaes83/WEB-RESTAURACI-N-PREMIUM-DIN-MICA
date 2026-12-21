@@ -117,8 +117,10 @@ try {
   const hits = await first.evaluate(c => window.RestaurantCloudPreview.templateLeftovers(c), mixed);
   assert.deepEqual(hits.map(h => h.template + ':' + h.label).sort(), ['LÚMINA:Cita del chef (EN)', 'MAREA:Contacto']);
   for (const [name, motion] of [['LÚMINA', 'depth-carousel'], ['MAREA', 'elegant']]) {
+    /* esperar a un restaurante NUEVO: tras LÚMINA la URL ya tiene restaurant=… y leer al instante daba sus fotos */
+    const before = new URL(first.url()).searchParams.get('restaurant');
     await first.getByRole('button', {name:'Nuevo restaurante · plantilla ' + name}).click();
-    await first.waitForURL(/restaurant=[^&]+/);
+    await first.waitForURL(u => { const id = new URL(u).searchParams.get('restaurant'); return !!id && id !== before; });
     if (name === 'MAREA') {
       /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA */
       const media = await first.evaluate(async () => Promise.all(['hero', 'origin', 'atmosphere', 'chef'].map(async slot => {
