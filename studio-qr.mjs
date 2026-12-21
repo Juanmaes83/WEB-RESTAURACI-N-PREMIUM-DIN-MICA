@@ -1,0 +1,85 @@
+/* Studio · M03 · QR de mesa (en rama, sin fusionar). El dueño crea un QR por mesa, elige a dónde lleva
+   (carta, opinión o club) para todo el local o para una mesa, y ve los escaneos de los últimos 30 días.
+   El QR impreso no cambia nunca: cambiar el destino no obliga a reimprimir. No hay botón de borrar:
+   los QR ya impresos deben seguir funcionando. Datos en restaurant_qr_* con la sesión del dueño (RLS). */
+function h(tag,attrs={},...kids){
+  const n=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n[k]=v;else n.setAttribute(k,v)}
+  for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
+  return n;
+}
+export const LABELS=Object.freeze({carta:'La carta',opinion:'Dejar opinión',cuenta:'El club (mi cuenta)'});
+export function printedUrl(origin,code,projectId){
+  const u=new URL('/q.html',origin);u.searchParams.set('c',code);u.searchParams.set('r',projectId);return u.toString();
+}
+export function countScans(rows){const out={};for(const r of rows||[])out[r.code]=(out[r.code]||0)+1;return out}
+
+function loadQr(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((ok,ko)=>{const s=document.createElement('script');s.src='./vendor/qrcode-generator.js';s.onload=()=>ok(window.qrcode);s.onerror=ko;document.head.append(s)})}
+function qrCanvas(qrcode,text,label,size=480){
+  const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=4,cell=Math.floor(size/(n+m*2));
+  const side=cell*(n+m*2),c=document.createElement('canvas');c.width=side;c.height=side+56;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*cell,(r+m)*cell,cell,cell);
+  x.font='600 28px system-ui,sans-serif';x.textAlign='center';x.fillText(label,side/2,side+36);
+  return c;
+}
+
+export function mount(panel,{request,projectId,origin=location.origin,now=()=>Date.now()}){
+  if(!panel||panel.querySelector('[data-qr-tables]'))return;
+  const box=h('section',{class:'rs-bill rs-qr','data-qr-tables':'1','aria-labelledby':'rs-qr-title'});
+  const live=h('p',{class:'rs-bill__live',role:'status','aria-live':'polite'});
+  panel.append(box);
+  const pid=encodeURIComponent(projectId);
+  const select=(value,withDefault)=>{
+    const s=h('select',{});
+    if(withDefault)s.append(h('option',{value:''},'Como todo el local'));
+    for(const [k,v] of Object.entries(LABELS))s.append(h('option',{value:k},v));
+    s.value=value||'';return s;
+  };
+  async function render(){
+    let codes=[],setting=null,scans=[];
+    try{
+      [codes,[setting],scans]=await Promise.all([
+        request(`/rest/v1/restaurant_qr_codes?select=code,label,destination,created_at&project_id=eq.${pid}&order=created_at.asc`),
+        request(`/rest/v1/restaurant_qr_settings?select=destination&project_id=eq.${pid}`),
+        request(`/rest/v1/restaurant_qr_scans?select=code&project_id=eq.${pid}&scanned_at=gte.${new Date(now()-30*864e5).toISOString()}&limit=10000`)
+      ]);
+    }catch{box.replaceChildren(h('h3',{id:'rs-qr-title'},'QR de mesa'),h('p',{class:'rs-bill__lead'},'Los QR de mesa aún no están activados en este entorno.'));return}
+    const counts=countScans(scans);
+    const local=select(setting?.destination||'carta',false);local.setAttribute('aria-label','A dónde llevan los QR del local');
+    local.onchange=async()=>{
+      try{await request(`/rest/v1/restaurant_qr_settings?on_conflict=project_id`,{method:'POST',prefer:'resolution=merge-duplicates',
+        body:{project_id:projectId,destination:local.value}});live.textContent='Destino del local guardado. Los QR impresos ya llevan ahí.';render()}
+      catch{live.textContent='No se pudo guardar el destino.'}
+    };
+    const name=h('input',{type:'text',maxlength:'40','aria-label':'Nombre de la mesa',placeholder:'Mesa 1, Barra, Terraza 3…'});
+    const add=h('form',{class:'rs-team__form'},name,h('button',{type:'submit',class:'rs-bill__ghost'},'Crear QR'));
+    add.onsubmit=async e=>{e.preventDefault();const label=name.value.trim();
+      if(!label){live.textContent='Pon un nombre a la mesa.';return}
+      if(codes.some(c=>c.label===label)){live.textContent='Ya hay un QR con ese nombre.';return}
+      try{await request('/rest/v1/restaurant_qr_codes',{method:'POST',body:{project_id:projectId,label}});live.textContent=`QR de «${label}» creado.`;render()}
+      catch{live.textContent='No se pudo crear el QR.'}};
+    const list=h('ul',{class:'rs-qr__list'});
+    for(const c of codes){
+      const own=select(c.destination,true);own.setAttribute('aria-label',`A dónde lleva el QR de ${c.label}`);
+      own.onchange=async()=>{
+        try{await request(`/rest/v1/restaurant_qr_codes?code=eq.${encodeURIComponent(c.code)}`,{method:'PATCH',body:{destination:own.value||null}});
+          live.textContent=`«${c.label}» guardado.`}catch{live.textContent='No se pudo guardar.'}};
+      const img=h('div',{class:'rs-qr__img'});
+      const show=h('button',{type:'button',class:'rs-bill__ghost'},'Ver QR');
+      show.onclick=async()=>{
+        try{const qr=await loadQr();const cv=qrCanvas(qr,printedUrl(origin,c.code,projectId),c.label);
+          const a=h('a',{download:`qr-${c.label.replace(/[^\p{L}\p{N}]+/gu,'-')}.png`,href:cv.toDataURL('image/png'),class:'rs-bill__ghost'},'Descargar para imprimir');
+          img.replaceChildren(cv,a)}catch{live.textContent='No se pudo generar el QR.'}};
+      list.append(h('li',{'data-qr-code':c.code},h('strong',{},c.label),' ',
+        h('span',{class:'rs-qr__count'},`${counts[c.code]||0} escaneos en 30 días`),own,show,img));
+    }
+    box.replaceChildren(
+      h('h3',{id:'rs-qr-title'},'QR de mesa'),
+      h('p',{class:'rs-bill__lead'},'Un QR por mesa que no se reimprime: cambia a dónde lleva desde aquí. Si algo falla, abre la carta.'),
+      h('label',{},'Todos los QR llevan a ',local),
+      add,codes.length?list:h('p',{},'Aún no hay QR de mesa.'),live);
+  }
+  render();
+  return {render};
+}

@@ -1,0 +1,105 @@
+-- M03 · QR dinámico por mesa y local. CANDIDATA: no está en supabase/migrations/ y no se aplica a
+-- Producción. Se adelanta en rama por decisión de Juan del 21/12/2026, sin fusionar.
+--
+-- · restaurant_qr_codes: un código por mesa (o por hoja A4). El papel lleva /q.html?c=<código>&r=<local>.
+--   El código no cambia nunca; lo que cambia es el destino.
+-- · restaurant_qr_settings: destino por defecto del local. Cada mesa puede tener el suyo.
+-- · Destinos cerrados (carta, opinion, cuenta): páginas propias del local, nunca una URL libre
+--   (sin redirecciones abiertas). Si no hay destino, la carta.
+-- · restaurant_qr_scans: un registro por escaneo (local, mesa, destino, hora). Sin datos del cliente.
+-- · Los códigos no se borran desde el panel: los ya impresos deben seguir funcionando. Si se borra el
+--   local, se borran en cascada.
+-- · restaurant_qr_resolve: solo service_role (POST /api/quotes action 'qr').
+
+create table public.restaurant_qr_settings (
+  project_id uuid primary key references public.restaurant_projects(id) on delete cascade,
+  destination text not null default 'carta' check (destination in ('carta', 'opinion', 'cuenta')),
+  updated_at timestamptz not null default now()
+);
+
+create table public.restaurant_qr_codes (
+  code text primary key default substr(md5(gen_random_uuid()::text), 1, 10) check (code ~ '^[a-z0-9]{10}$'),
+  project_id uuid not null references public.restaurant_projects(id) on delete cascade,
+  label text not null check (char_length(btrim(label)) between 1 and 40),
+  destination text check (destination in ('carta', 'opinion', 'cuenta')),
+  created_at timestamptz not null default now(),
+  unique (project_id, label)
+);
+create index restaurant_qr_codes_project_idx on public.restaurant_qr_codes (project_id);
+
+create table public.restaurant_qr_scans (
+  id bigint generated always as identity primary key,
+  code text not null references public.restaurant_qr_codes(code) on delete cascade,
+  project_id uuid not null references public.restaurant_projects(id) on delete cascade,
+  destination text not null,
+  scanned_at timestamptz not null default now()
+);
+create index restaurant_qr_scans_project_idx on public.restaurant_qr_scans (project_id, scanned_at desc);
+create index restaurant_qr_scans_code_idx on public.restaurant_qr_scans (code);
+
+alter table public.restaurant_qr_settings enable row level security;
+alter table public.restaurant_qr_codes enable row level security;
+alter table public.restaurant_qr_scans enable row level security;
+revoke all on public.restaurant_qr_settings, public.restaurant_qr_codes, public.restaurant_qr_scans from public, anon, authenticated;
+
+-- el dueño: lee y cambia lo suyo; no elige el código ni toca los escaneos
+grant select, delete on public.restaurant_qr_settings to authenticated;
+grant insert (project_id, destination) on public.restaurant_qr_settings to authenticated;
+-- project_id también: el «upsert» de PostgREST (on_conflict) lo reescribe con el mismo valor; la política
+-- impide moverlo a un local ajeno.
+grant update (project_id, destination, updated_at) on public.restaurant_qr_settings to authenticated;
+grant select on public.restaurant_qr_codes to authenticated;
+grant insert (project_id, label, destination) on public.restaurant_qr_codes to authenticated;
+grant update (label, destination) on public.restaurant_qr_codes to authenticated;
+grant select on public.restaurant_qr_scans to authenticated;
+
+create policy restaurant_qr_settings_own on public.restaurant_qr_settings
+  for all to authenticated
+  using (
+    not coalesce((select (auth.jwt()->>'is_anonymous')::boolean), false)
+    and exists (select 1 from public.restaurant_projects p where p.id = project_id and p.owner_id = (select auth.uid()))
+  )
+  with check (
+    not coalesce((select (auth.jwt()->>'is_anonymous')::boolean), false)
+    and exists (select 1 from public.restaurant_projects p where p.id = project_id and p.owner_id = (select auth.uid()))
+  );
+
+create policy restaurant_qr_codes_own on public.restaurant_qr_codes
+  for all to authenticated
+  using (
+    not coalesce((select (auth.jwt()->>'is_anonymous')::boolean), false)
+    and exists (select 1 from public.restaurant_projects p where p.id = project_id and p.owner_id = (select auth.uid()))
+  )
+  with check (
+    not coalesce((select (auth.jwt()->>'is_anonymous')::boolean), false)
+    and exists (select 1 from public.restaurant_projects p where p.id = project_id and p.owner_id = (select auth.uid()))
+  );
+
+create policy restaurant_qr_scans_own on public.restaurant_qr_scans
+  for select to authenticated
+  using (
+    not coalesce((select (auth.jwt()->>'is_anonymous')::boolean), false)
+    and exists (select 1 from public.restaurant_projects p where p.id = project_id and p.owner_id = (select auth.uid()))
+  );
+
+create function public.restaurant_qr_resolve(p_code text)
+returns jsonb language plpgsql volatile security definer set search_path = '' as $$
+declare
+  c public.restaurant_qr_codes;
+  d text;
+begin
+  if p_code is null or p_code !~ '^[a-z0-9]{10}$' then return null; end if;
+  select * into c from public.restaurant_qr_codes where code = p_code;
+  if not found then return null; end if;
+  d := coalesce(c.destination,
+                (select s.destination from public.restaurant_qr_settings s where s.project_id = c.project_id),
+                'carta');
+  insert into public.restaurant_qr_scans (code, project_id, destination) values (c.code, c.project_id, d);
+  return jsonb_build_object(
+    'projectId', c.project_id, 'label', c.label, 'destination', d,
+    'published', exists (select 1 from public.restaurant_preview_publications p where p.project_id = c.project_id));
+end
+$$;
+
+revoke all on function public.restaurant_qr_resolve(text) from public, anon, authenticated;
+grant execute on function public.restaurant_qr_resolve(text) to service_role;
