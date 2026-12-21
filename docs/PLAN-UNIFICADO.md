@@ -1,124 +1,123 @@
-# Plan unificado · objetivos y relevo (20/12/2026)
+# Plan unificado · objetivos y relevo (actualizado el 21/12/2026)
 
-**Este es el único documento de objetivos.** Sustituye, como punto de entrada, a los dos prompts que circulaban el 20/12:
+**Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
-- el de **Food Studio** («implementar FS01–FS19, empezar por FS01»);
-- el de **relevo a otra cuenta de Claude Code** (`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`).
+**Reparto de autoridad** (decidido por Juan el 20/12):
+- **El repo manda en ESTADO:** qué existe y en qué nivel.
+- **El documento madre de Food Studio manda en INTENCIÓN:** producto, orden de fases, competencia, precios y líneas rojas. Vive **fuera del repo**: carpeta hermana `../food-studio-pack/`, Drive y Google Docs. No se copia aquí.
+- Cada contradicción entre los dos se señala, no se resuelve en silencio.
+- Al cerrar cada sesión: actualizar este plan en la PR y proponer a Juan la fila para el registro del documento madre.
 
-Los documentos de detalle siguen vigentes y se enlazan abajo. Si alguno contradice este plan, gana el de fecha más reciente. Quien termine una tarea actualiza este archivo en la misma PR.
+Prompt único para cualquier IA: [`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`](PROMPT-CONTINUAR-CLAUDE-2026-12-20.md). En la primera sesión con Food Studio, Juan pega además el prompt de arranque del pack.
 
-## 1. Por qué se unifica
+## 1. Niveles de evidencia (usarlos siempre)
 
-El prompt de Food Studio describe trabajo **ya hecho**. Comprobado en `main` (e50b9b6, 20/12):
+| Nivel | Significa |
+|---|---|
+| **Producción verificada** | Probado en vivo con datos y sesión reales. **Hoy: solo M01 con un local de prueba** (Casa Prueba M01): web publicada, pedido de recogida cobrado con Stripe en modo de prueba y bandeja de cocina (21/12) |
+| **Código en `main`** | Existe y tiene pruebas, pero está apagado o sin base de datos de Producción |
+| **PR o rama** | Fuera del producto hasta que Juan la apruebe |
+| **Solo contrato o diseño** | Modelado, sin implementación real |
+| **No existe** | Buscado y no encontrado |
 
-- las 19 fichas tienen su documento `docs/FSNN-*.md`, su módulo en `commerce/` y sus pruebas;
-- FS19 se fusionó en #219;
-- el servidor de FS08–FS17 está en `main` y aplicado en el sandbox (ver `docs/FICHA-05-SERVIDOR.md`).
-
-Empezar otra vez por FS01 incumpliría su propia regla («no dupliques funcionalidades existentes»). Lo que sigue valiendo de ese prompt es **la forma de trabajar** (sección 3) y **sus límites**:
-
-- la ficha 05 es requisito de publicación;
-- la 55 está aplazada;
-- datos ficticios;
-- sin cobros reales;
-- sin cambios en producción.
-
-La guía `docs/FOOD-STUDIO.md` se trae a `main` en esta PR. Así deja de depender de la rama de #199, en borrador y con conflictos.
+Desplegado no es funcionando, y un check en verde no es aceptación.
 
 ## 2. Qué leer, en este orden
 
 1. **Este archivo.**
-2. `docs/PROMPT-CODEX-2026-12-16.md`: reglas de la plataforma, repos, Vercel 12/12 funciones, Supabase y lo pendiente del dueño.
-3. `docs/RELEVO-ACTUAL.md`: tabla de Food Studio (FS01–FS19) y fichas 01–70 en `main`.
-4. `docs/FICHA-05-SERVIDOR.md`: qué guarda el servidor y qué rutas hay (apagadas por defecto).
-5. `docs/FOOD-STUDIO.md`: la guía de producto. Leerla como diseño, no como lista de tareas pendientes.
-6. Si se toca Atención 24/7: `docs/ATENCION-247.md`. Para los motores visuales: `docs/ESTADO-MOTORES-Y-PENDIENTES.md`. Como historial: `docs/CONTINUAR-2026-12-12.md` y `docs/CONTINUIDAD.md`.
+2. [`docs/M01-PRODUCCION.md`](M01-PRODUCCION.md): inventario de producción, riesgos R0–R5, orden de encendido y prueba de humo.
+   - [`docs/M01-GUION-ENCENDIDO.md`](M01-GUION-ENCENDIDO.md): el guion paso a paso para Juan (Supabase, Vercel, Stripe en modo de prueba y prueba de humo).
+3. `docs/PROMPT-CODEX-2026-12-16.md`: reglas de la plataforma, repos y Supabase.
+4. `docs/RELEVO-ACTUAL.md` y `docs/FICHA-05-SERVIDOR.md`: qué hay en `main` y qué guarda el servidor.
+5. `docs/FOOD-STUDIO.md`: la guía de producto del 15/12. Se lee como diseño, no como lista de tareas.
+6. Según el tema: `docs/ATENCION-247.md`, `docs/CONNECT-COBROS.md`, `docs/DOMINIOS-HOSTING.md` y `docs/ESTADO-MOTORES-Y-PENDIENTES.md`.
 
-## 3. Forma de trabajar (común a cualquier IA)
+## 3. Forma de trabajar
 
-Bucle por tarea:
+**Bucle por tarea:**
+1. Auditar qué hay en `main` y en las PR abiertas. Nada se reimplementa.
+2. Implementar reutilizando lo que ya existe.
+3. Probar en serie, con red y con recursos locales.
+4. Revisar visualmente con Playwright y Chromium (320, 390 y 1280 px).
+5. Documentar.
+6. Integrar solo con todos los checks en verde, la PR en estado CLEAN **y el OK de Juan**.
 
-1. **Auditar**: qué hay en `main` y en las PR abiertas. Nada se reimplementa.
-2. **Implementar**: reutilizando motores, ficha compartida, pedido y compositor, con la calidad visual premium de Restaurant Studio.
-3. **Probar**: en serie, nunca en paralelo, con red y con recursos locales.
-4. **Revisar visualmente**: con Playwright y Chromium, a 320, 390 y 1280 px.
-5. **Documentar**: en el `docs/` de la tarea y en este plan.
-6. **Integrar**: solo con todos los checks en verde y la PR en estado CLEAN.
+**«Hecho»:** es el criterio «hecho cuando…» de la ficha, probado en el entorno que pida (Producción, Preview conectado, sesión real o papel impreso), no solo con el CI en verde.
 
-Después, pasar a la siguiente tarea.
-
-Normas del bucle:
-
-- **Ramas y PR**: una rama y una PR por tarea. Push normal: nunca `--force` ni `git stash` a secas.
-- **Bloqueos**: un bloqueo se anota aquí (sección 6) y se pasa a la siguiente tarea independiente.
-- **Prohibido**:
-  - relanzar GitHub Actions a mano;
-  - crear funciones nuevas de Vercel;
+**Normas:**
+- Una rama y una PR por tarea. Push normal: nunca `--force` ni `git stash` a secas.
+- Un bloqueo se anota aquí y se pasa a la siguiente tarea independiente **de la misma fase**.
+- Prohibido:
+  - relanzar Actions a mano;
+  - crear funciones de Vercel (ver R3 en M01);
   - tocar secretos;
-  - activar producción (`COMMERCE_ALLOW_PRODUCTION` y `BILLING_ALLOW_PRODUCTION` siguen apagados);
+  - encender producción sin el OK de Juan;
   - generar imágenes o vídeos sin permiso.
-- El detalle de todas las reglas está en `docs/PROMPT-CODEX-2026-12-16.md` y en `docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`.
 
-## 4. Estado de Food Studio (comprobado el 20/12)
+## 4. Fases (orden del documento madre) y estado
 
-| Ficha | Interfaz o contrato | Servidor | Lo que falta |
-|---|---|---|---|
-| FS01–FS07 · carta, catálogo, portada, ficha, menú combinado, móvil, bolsa | En `main` (#200–#206), tras `?tienda=ensayo` | No aplica | Revisión visual humana en Preview |
-| FS08 · Equipo | En `main` (#207) | En `main` (#224, #225) | Permisos finos: PR #257 (borrador) |
-| FS09 · Localizador | En `main` (#208) | Franjas reales (#228) | — |
-| FS10 · Presupuesto | En `main` (#209) | En `main` (#222) | Elegir franja y entrega en el pago (objetivo B) |
-| FS11 · Pago y orden | En `main` (#210) | En `main` (#221, #223, #242) | Cobro real: lo decide el dueño (Connect) |
-| FS12 · Bandeja | En `main` (#211) | En `main` (#224) | — |
-| FS13 · Seguimiento | En `main` (#212) | En `main` (#227); avisos por correo y push (#237, #238) | Dominio de Resend (dueño) |
-| FS14 · Perfil y clientes | En `main` (#213) | En `main` (#239) | Clientes desde Atención 24/7: PR #256 |
-| FS15 · Club | En `main` (#214) | En `main` (#240) | **Canje de puntos en la compra** (objetivo B) |
-| FS16 · Panel del dueño | En `main` (#216) | En `main` (#230) | — |
-| FS17 · Contacto y reputación | En `main` (#217) | En `main` (#228); reseñas con QR (#235) | Quejas desde Atención 24/7: PR #256 |
-| FS18 · Estudio de imágenes | Modelo en `main` (#218) | — | Comparador visual sobre el editor de la ficha 33; proveedor externo no autorizado |
-| FS19 · Asistente del equipo | Contrato sin IA en `main` (#219) | — | Espera permisos y límites (FS08 en servidor, ficha 05) |
+Sin saltar puertas: una fase empieza cuando la anterior cumple su puerta de salida.
 
-## 5. Objetivos, en orden propuesto
+### Fase 1 · Cierre (en curso)
 
-El orden lo confirma el dueño. Cada objetivo es una o varias PR independientes.
+| Ficha | Qué es | Nivel hoy | Siguiente paso | Quién |
+|---|---|---|---|---|
+| **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | **Encendido el 21/12 para un solo local (Casa Prueba M01) y con Stripe en modo de prueba.** Prueba de humo pasos 1–4 superada: pedido `R0D5BC5A693` cobrado 12,00 € y recogido; un solo aviso de Stripe y una sola entrada en cocina. Corregido por el camino: #267 (permiso de lectura de `service_role`) y #268 (Account Links v2). Después: #269 (Cobros refresca el alta), #271 (la web no hereda la demo LÚMINA), #272 (Studio sin «Preview» y cabecera neutra) y #273 (errores de Stripe en el registro) y #274 (aviso de plantillas), fusionadas. Registro en `docs/M01-PRODUCCION.md` §7 | Repetir la prueba el 22/12 (paso 6). Club (paso 5) cuando se abran altas. Prueba por una persona sin acceso técnico | Claude (código), Juan (cuentas y variables) |
+| **M02** Piloto | #256 (con #252), #258 y #257 validadas en Preview conectado y en papel | PR en borrador, CI en verde | #256 con la prueba de 15 minutos (necesita las variables de Juan); #258 impresa; #257 con sesión y decisión sobre las 15 fichas incompletas | Juan valida, Claude prepara |
+| **M16** Legal y cookies | Páginas legales y banner en todo el sitio | Rama `feat/legal-cookies-calc` sin PR, con huecos y BORRADOR; banner solo en las páginas legales | Juan aporta marca, razón social, NIF/CIF, domicilio, correo y dominio, y designa revisor. Después, una PR propia (nunca arrastrada por `feat/reservations-prepaid-pricing`) | Juan, después Claude |
+| Ficha 05 · Publicación controlada (#196) | Ensayo aislado y plan de reversión | PR en borrador | Encaja dentro de M01 y M02 | Juan decide |
 
-| # | Objetivo | Qué es «terminado» | Depende de |
-|---|---|---|---|
-| A | **Ordenar las PR abiertas** | Cada PR fusionada, actualizada desde `main` o cerrada con motivo. Ninguna PR olvidada | Lectura de cada PR; las de Atención 24/7 necesitan las variables del dueño |
-| B | **Pago completo** (FS10, FS11, FS15) | Franja horaria y modo de entrega elegidos en el pago; canje de puntos (100 pts = 5 €, máximo 200 por pedido) con `rewards_redeem`; pruebas en PGlite y Chromium | Nada nuevo; todo en modo de prueba |
-| C | **Atención 24/7 en español** (repo `zernflow`) | Editor de flujos, Difusiones, Secuencias, Estadísticas, Captación, Plantillas y ficha de cliente en español, con `toLocale*("es-ES")`; vitest, tsc y eslint sin errores | Ninguna |
-| D | **Mis fotos v2** | Biblioteca sincronizada entre dispositivos (bucket `restaurant-drafts` más índice en Supabase), con pruebas | Ninguna |
-| E | **FS18 comparador visual** | Antes y después sobre el editor de la ficha 33, sin proveedor externo | Ninguna |
-| F | **Backlog del producto** | Una PR por punto: alérgenos estructurados y filtrables (revisar antes #258), textos legales, carta en PDF (revisar #258), reservas con recordatorio, analítica sin cookies, webhook de Square y prueba de `restaurant_publish_preview` | Algunos piden decisiones del dueño |
-| G | **Ficha 05 · publicación controlada** (PR #196) | Ensayo aislado y plan de reversión aprobados. Es el requisito para publicar cualquier cosa real | Decisión del dueño |
-| H | **Calidad visual premium** | Revisión con capturas de que Studio deja editar todos los presets y motores (Heladería o Composer, helados, bombones, cajas, Visita 2.5, Bodega con botellas reales, Carta sincronizada, Reservas). Cada fallo, con su PR | Ninguna. Era el encargo del 13/12; parte se cerró con #134–#139 y **falta verificarlo de nuevo sobre `main`** |
+### Fase 2 · Entrar en el local
+M03 QR dinámico · M04 alta desde foto · M05 informe de auditoría. Base existente: el QR estable de #258.
 
-Aplazado o bajo demanda:
+### Fase 3 · Que el cliente vuelva
+M06 club · M07 reseñas · M08 mesa que pide ayuda · M09 estados y repetir pedido · M17 reservas sin huecos · M18 perfil.
 
-- ficha 55;
-- ficha 61, ambiente sonoro (#188);
-- vídeos nuevos;
-- The Table (#198, borrador).
+Va aquí el antiguo **objetivo B (pago completo):**
+- franja horaria y entrega en el pago;
+- canje de puntos con `rewards_redeem`.
 
-## 6. Bandeja de PR abiertas (20/12)
+La rama `feat/reservations-prepaid-pricing` es material de partida de M17, nunca una fusión automática.
 
-| PR | Qué | CI | Nota |
-|---|---|---|---|
-| #252 | Atención 24/7 · firma de la conexión | verde | No fusionar sola: va con #256 |
-| #256 | Atención 24/7 · clientes con consentimiento y quejas | verde | Revisar con `Juanmaes83/zernflow#8`. Falta aceptación en Preview (variables del dueño) |
-| #255 | Dominios · titulares, dominios y eventos | verde | Migraciones ya aplicadas en el sandbox: no repetirlas |
-| #257 | Piloto · permisos, recuperación por local, auditoría 01–70 | verde | Borrador |
-| #258 | Piloto 08, 09 y 12 · QR, impresión A4, alérgenos | verde | Borrador. Cubre parte del objetivo F |
-| #199 | Guía de Food Studio | — | Borrador y en conflicto. Su guía entra en `main` con esta PR, así que se puede cerrar |
-| #172, #173 | Chromatic · barrido y vertido | — | Antiguas: comprobar si siguen haciendo falta |
-| #188, #196, #198, #245–#248 | Fichas 61, 05, The Table, 16–18 y 07/10/13 | — | Borradores: revisar uno a uno en el objetivo A |
+### Fase 4 · Vender
+M10 comparativa y oferta · M11 captación · M12 Atención 24/7 acotada (incluye el antiguo **objetivo C**, Atención 24/7 en español) · M19 canales · M20 panel de valor · M21 dominio, hosting y marketing (#255 es material de partida).
 
-## 7. Pendiente del dueño (ninguna IA lo hace)
+Precios: **19/39/69 €/mes es solo una estimación orientativa, no aprobada por Juan. No se publican.**
 
-- Variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` en Vercel Preview.
-- WhatsApp de empresa e Instagram profesional, clave del AI Gateway y cierre del registro público en Supabase `restaurant-atencion-247`.
-- Plan de Vercel.
-- Rotar el secreto «bypass» y los webhooks.
-- Protección de contraseñas filtradas en Supabase.
-- **Volver a hacer privado el repositorio** (hoy es público).
-- Licencia comercial de la previsión del tiempo (Open-Meteo o MET Norway).
-- Pasos reales de Connect y dominio de Resend.
+### Fase 5 · Escaparate
+M13 configurador · M14 foto a vídeo (incluye el antiguo **objetivo E**, comparador de FS18) · M15 NFC.
+
+También van aquí:
+- el antiguo **objetivo D** (Mis fotos v2);
+- el antiguo **objetivo H** (revisión visual de presets y motores), salvo fallos que bloqueen la fase 1.
+
+### Food Studio FS01–FS19 (nivel real)
+Las 19 fichas están en **código en `main`**, con pruebas. Ninguna está en producción verificada.
+- Las de servidor (FS08–FS17) están aplicadas **solo en el sandbox**.
+- FS19 es solo un contrato, sin IA.
+
+Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
+
+## 5. Bandeja de PR (21/12)
+
+| PR | Estado | Nota |
+|---|---|---|
+| #269, #270, #271, #272, #273, #274 | **Fusionadas el 21/12** | Cobros refresca el alta, registro del encendido, la web sin datos de la demo, Studio sin «Preview» con cabecera neutra, errores de Stripe en el registro y aviso de plantillas LÚMINA/MAREA |
+| #266, #267, #268 | **Fusionadas el 21/12** | R5 (un solo local), permiso de lectura de `service_role` y Account Links v2 |
+| #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1, R2 y guion de encendido (#265, tras la auditoría de Muse), una a una con checks en verde |
+| #172, #173, #245, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, carta en lectura (fichas 07, 10, 13, 16, 17 y 18) |
+| #257, #258 | Borrador | `main` traído el 20/12 con la resolución aprobada por Juan: #258 conserva la A4 y el foco de lectura, y #257 combina el localizador de las dos PR. Siguen en borrador hasta validar M02 |
+| #256 (contiene #252) | Borrador | M02. Necesita las variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` |
+| #255 | Abierta | M01/M21. La revisión automática la rechazó por riesgo: necesita la decisión de Juan |
+| #196, #198 | Borrador | Ficha 05 (decide Juan) y portada The Table (revisión visual de Juan) |
+| #188, #199 | **Cerradas el 20/12** | Ficha 61 aplazada (la rama se conserva). Guía de Food Studio ya en `main` |
+
+## 6. Pendiente de Juan (ninguna IA lo hace)
+
+- **M01:** encendido el 21/12 (fases A–G y humo 1–4) y arreglos #269–#274. Falta: repetir la prueba el 22/12; Club al abrir altas; prueba por una persona sin acceso técnico; decidir cuándo pasar a clave real de Stripe; decidir si el aviso de plantillas debe pasar a bloqueo.
+- **M02:** variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` en Preview; papel e impresora para la A4; decidir qué hacer con las 15 fichas incompletas.
+- **M16:** datos legales del titular y quién revisa los textos.
+- **Vercel:** plan **decidido el 20/12 (Pro)**; queda el presupuesto y las alertas, y rotar el «bypass».
+- **Supabase:** protección de contraseñas filtradas y revisar la app externa autorizada el 17/12.
+- **Repo:** volver a hacerlo privado (hoy es público).
+- **Otros:** licencia comercial de la previsión del tiempo (Open-Meteo o MET Norway); WhatsApp de empresa, Instagram profesional y clave del AI Gateway (M12).

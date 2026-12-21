@@ -83,7 +83,7 @@ Eres el desarrollador de «Restaurant Studio», un SaaS para restaurantes. Respo
   - Cerrar el registro público en Supabase `restaurant-atencion-247`.
   - Poner `RESTAURANT_WEB_BYPASS` después de rotar el secreto «bypass» de Vercel.
 - **Decisiones finales:**
-  - Plan de Vercel: bajar a Hobby antes del 23/12 o reducir el presupuesto.
+  - ~~Plan de Vercel: bajar a Hobby antes del 23/12 o reducir el presupuesto.~~ **Decidido (20/12): seguimos en Vercel Pro.** Queda ajustar el presupuesto y las alertas.
   - Rotar el secreto «bypass» de Vercel y actualizar las URL de los webhooks.
   - Protección de contraseñas filtradas en Supabase.
   - **Hacer el repositorio privado.**
