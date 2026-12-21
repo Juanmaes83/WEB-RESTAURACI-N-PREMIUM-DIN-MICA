@@ -1,0 +1,43 @@
+# M17 · Reservas: extraídas de la rama de reservas sin arrastrar lo legal (21/12/2026)
+
+**Estado:** M17 es de la fase 3. Juan pidió el 21/12 «extrae M17 reservas sin arrastrar legal». La rama `feat/reservations-prepaid-pricing` contenía `feat/legal-cookies-calc` entera. Aquí entra **solo lo de reservas**, en una rama nueva desde `main`, sin fusionar. Las dos ramas de origen **no se tocan**.
+
+## Qué se ha traído y qué no
+
+Vienen de los commits de reservas `145e7cc` y `b514673` (Juan, 18/12):
+
+| Archivo | Qué es | Cómo entra |
+|---|---|---|
+| `reservations-ledger.js`, `reservations-ledger-ui.js` | Libro de reservas multicanal y multilocal sobre las mesas, la disponibilidad y la cancelación de Class 41 | **Tal cual** |
+| `prepayment.js` | Señal antiausencias (fija, por comensal o porcentual), **siempre simulada**: sin `fetch`, sin proveedor, sin tarjeta | **Tal cual** |
+| `reservas.html`, `prepago.html` | Páginas de demo (`noindex`), con los datos guardados en el navegador | **Sin legal:** quitados las hojas y scripts de legal y de cookies, los enlaces a privacidad, condiciones, tarifas y calculadora, y el pie con marcadores de razón social. Llevan su propio estilo base |
+| `operations.css` | Estilos de las demos | Variables y clases renombradas de `legal-*` a `rb-*`. Además, un arreglo: la casilla de consentimiento salía separada de su texto |
+| `reservas-base.css` | Nuevo: solo el estilo genérico que usaban (tipografía, tablas, botones), con prefijo `rb-` | Sin textos legales |
+| `tests/operations.mjs` | 9 pruebas del libro, la integración con Class 41, la señal y las páginas | Sin el caso de `tarifas.html`. Ahora **exige que no haya** nada de legal en las páginas |
+
+**No entra:**
+- `tarifas.html`: página de precios con marcadores. El precio no está decidido y no se publica.
+- Todo `feat/legal-cookies-calc`: aviso legal, privacidad, condiciones, cookies y la calculadora de C12.
+
+El workflow nuevo `m17-reservas.yml` falla si algún archivo de legal aparece en la rama.
+
+## Validado / Sin probar / Decisión de Juan
+
+**Validado en local (21/12):**
+- `node --test tests/operations.mjs` 9/9.
+- **En Chromium, móvil (390 px) y escritorio, las dos páginas:**
+  - se guarda una reserva demo y aparece en el libro;
+  - se guarda una señal simulada («No se ha cobrado ni autorizado ningún importe»);
+  - sin errores, sin desbordar el ancho y **sin pedir ningún archivo de legal ni de cookies**.
+
+**Sin probar / lo que aún no es:**
+- **Es una demo de navegador:** no hay base de datos, sincronización entre dispositivos ni cobro real de la señal.
+- Las piezas de C05 (lista de espera por QR con aviso) y C06 (prepago con reglas del local y cobro real) **no están construidas**. Esto es su material de partida.
+- No se ha probado en la Preview.
+
+**Decisión de Juan:**
+1. **Si estas páginas de demo deben estar en el sitio** al fusionar (`noindex`, sin enlaces desde la portada), o solo en la rama.
+2. **Siguiente paso de M17:**
+   - pasar el libro a la base (como M03 y M08), con avisos por el canal que se decida;
+   - y, para el cobro de la señal, prepago real con Stripe en modo prueba. Eso exige términos y legal publicados, así que no se hace hasta que lo legal esté cerrado.
+3. **Qué hacer con las ramas de origen,** que se quedan como están: `feat/legal-cookies-calc` para M16 y la calculadora; `feat/reservations-prepaid-pricing`, ya extraída.
