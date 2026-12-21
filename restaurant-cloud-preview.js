@@ -42,7 +42,7 @@
       headers: {apikey: endpoint.key, 'Content-Type': 'application/json'},
       body: JSON.stringify(credentials)
     });
-    if (!response.ok) fail('No se pudo iniciar o renovar la sesión de Preview.');
+    if (!response.ok) fail('No se pudo iniciar o renovar la sesión.');
     const next = await response.json();
     if (!next.user?.id || next.user.is_anonymous) fail('Inicia sesión con una cuenta de prueba.');
     setSession(next);
@@ -67,7 +67,7 @@
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
       if (error.code === '40001' && method === 'PATCH') versionConflict();
-      fail('No se pudo completar la operación en Preview (' + response.status + ').');
+      fail('No se pudo completar la operación (' + response.status + ').');
     }
     if (binary) return response.blob();
     return response.status === 204 ? undefined : response.json();
@@ -240,7 +240,7 @@
       }
 
       const id = publication || projectId;
-      if (!idPattern.test(id)) fail('El identificador de Preview no es válido.');
+      if (!idPattern.test(id)) fail('El identificador del restaurante no es válido.');
       const [row] = await request(publication
         ? table('restaurant_preview_publications', 'id=eq.' + id)
         : table('restaurant_projects', 'id=eq.' + id));
@@ -366,7 +366,7 @@
           target_id:draft.id, expected_version:draft.version
         }});
         publishedLink(id);
-        info.textContent = 'Versión publicada en Preview.';
+        info.textContent = 'Web publicada.';
       } catch (error) {
         info.textContent = error.message;
       } finally {

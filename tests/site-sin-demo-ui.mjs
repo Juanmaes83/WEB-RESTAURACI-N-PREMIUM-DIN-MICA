@@ -56,5 +56,12 @@ try{
     await page.close();
   });
 
-  console.log(`site-sin-demo-ui: OK · ${n}/2`);
+  await ok('el HTML de partida (lo que leen buscadores y vistas previas de enlaces, sin JavaScript) no nombra la demo',async()=>{
+    const html=await fetch(url+'/index.html').then(r=>r.text());
+    const head=html.slice(0,html.indexOf('</head>'));
+    assert.deepEqual(leaks(head),[],'cabecera');
+    assert.match(head,/<title[^>]*>Restaurante<\/title>/);
+  });
+
+  console.log(`site-sin-demo-ui: OK · ${n}/3`);
 }finally{await browser?.close();server.close();}
