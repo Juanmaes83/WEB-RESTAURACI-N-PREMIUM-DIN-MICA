@@ -108,6 +108,14 @@ try {
   browser = await chromium.launch({executablePath});
   const first = await session();
   await login(first);
+  /* M01 · aviso de plantilla: datos propios → sin aviso; un dato de MAREA, también en una traducción → aviso */
+  const own = {brand:{name:'Casa Ficticia'}, visit:{address:'Calle Ficticia 1', service:'13:00 — 16:00', contact:'hola@ejemplo.invalid'}};
+  assert.deepEqual(await first.evaluate(c => window.RestaurantCloudPreview.templateLeftovers(c), own), []);
+  const mixed = {...own, visit:{...own.visit, contact:'hola@marea.demo'},
+    i18n:{en:{chef:{quote:''}}}};
+  mixed.i18n.en.chef.quote = await first.evaluate(() => window.RestaurantDefaults.i18n.en.chef.quote);
+  const hits = await first.evaluate(c => window.RestaurantCloudPreview.templateLeftovers(c), mixed);
+  assert.deepEqual(hits.map(h => h.template + ':' + h.label).sort(), ['LÚMINA:Cita del chef (EN)', 'MAREA:Contacto']);
   for (const [name, motion] of [['LÚMINA', 'depth-carousel'], ['MAREA', 'elegant']]) {
     await first.getByRole('button', {name:'Nuevo restaurante · plantilla ' + name}).click();
     await first.waitForURL(/restaurant=[^&]+/);
@@ -167,6 +175,17 @@ try {
     assert.equal(await second.locator('#studio .rs-switch a.rs-proj[aria-current="true"] .rs-proj__name').textContent(), name);
     await second.keyboard.press('Escape');
     assert.equal(await second.getByRole('button', {name:'Empezar 14 días gratis · Pro'}).isVisible(), true);
+    /* M01 · aviso de plantilla: el proyecto sigue con los datos inventados de la plantilla */
+    const status = second.locator('#restaurant-cloud-actions [role=status]');
+    await status.filter({hasText:'siendo de la plantilla ' + name}).waitFor();
+    const before = publications.size, messages = [];
+    second.once('dialog', dialog => { messages.push(dialog.message()); dialog.dismiss(); });
+    await second.getByRole('button', {name:'Publicar la web'}).click();
+    await status.filter({hasText:'Publicación cancelada'}).waitFor();
+    assert.equal(publications.size, before, 'cancelar el aviso no publica');
+    assert.match(messages[0], new RegExp('plantilla ' + name));
+    for (const field of ['Nombre del restaurante', 'Dirección', 'Horario', 'Contacto']) assert.ok(messages[0].includes('· ' + field), field);
+    second.once('dialog', dialog => dialog.accept());
     await second.getByRole('button', {name:'Publicar la web'}).click();
     await second.getByRole('link', {name:'Abrir versión publicada'}).click();
     await second.waitForURL(/restaurantPublication=/);
