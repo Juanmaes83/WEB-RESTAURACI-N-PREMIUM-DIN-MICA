@@ -1,7 +1,8 @@
 /* PIEDRA C01 · M05 · Informe de 3 mejoras de la carta (borrador).
  *
- * Lee SOLO lo observable en la carta publicada del local (nombre, precio, foto, descripción y
- * alérgenos de cada plato) y propone como mucho tres mejoras, en orden de importancia.
+ * Lee SOLO lo observable en la web publicada del local (nombre, precio, foto, descripción y
+ * alérgenos de cada plato; dirección, horario y contacto del local) y propone como mucho tres
+ * mejoras, en orden de importancia.
  * Reglas:
  *  - Sin cifras inventadas: cada mejora dice cuántos platos y cuáles, nada de «+20 % de ventas».
  *  - Alérgenos: nunca se deducen. Si faltan, se pide confirmarlos con cocina.
@@ -37,20 +38,34 @@
       benefit:'Ayuda a elegir y a entender el precio.'}
   ];
 
+  /* datos del local que el cliente busca antes de ir. Un dato de ejemplo (dominio .demo o
+     example) cuenta como que falta: no es del local. */
+  const placeholder=v=>/\.demo\b|example\.|ejemplo\./i.test(text(v));
+  const VISIT=[['service','horario'],['address','dirección'],['contact','contacto']];
+  const visitRule={id:'visita',
+    missing:c=>VISIT.filter(([k])=>!text(c?.visit?.[k])||placeholder(c.visit[k])).map(([,label])=>label),
+    action:'Poner en la web el horario, la dirección y un teléfono o correo del local, los mismos que en la puerta.',
+    benefit:'El cliente sabe cuándo abrís y cómo llegar sin llamar.'};
+
   function audit(config,{limit=3,sample=5}={}){
     const dishes=(Array.isArray(config?.dishes)?config.dishes:[]).filter(visible);
     const findings=[];
+    const gaps=visitRule.missing(config);
     for(const rule of RULES){
+      if(rule.id==='foto'&&gaps.length)findings.push({id:'visita',title:`Falta en la web: ${gaps.join(', ')}`,
+        count:gaps.length,dishes:[],more:0,action:visitRule.action,benefit:visitRule.benefit});
       const hit=dishes.filter(rule.test);
       if(!hit.length)continue;
       findings.push({id:rule.id,title:rule.title(hit.length),count:hit.length,
         dishes:hit.slice(0,sample).map(d=>text(d.name)),more:Math.max(0,hit.length-sample),
         action:rule.action,benefit:rule.benefit});
     }
+    if(gaps.length&&!findings.some(f=>f.id==='visita'))findings.push({id:'visita',title:`Falta en la web: ${gaps.join(', ')}`,
+      count:gaps.length,dishes:[],more:0,action:visitRule.action,benefit:visitRule.benefit});
     return {draft:true,review:'Borrador: lo revisa una persona antes de entregarlo al local.',
       restaurant:text(config?.brand?.name),dishes:dishes.length,
       improvements:findings.slice(0,limit),pendingMore:Math.max(0,findings.length-limit)};
   }
 
-  return Object.freeze({audit,RULES:RULES.map(r=>r.id)});
+  return Object.freeze({audit,RULES:['precio','alergenos','visita','foto','descripcion']});
 });

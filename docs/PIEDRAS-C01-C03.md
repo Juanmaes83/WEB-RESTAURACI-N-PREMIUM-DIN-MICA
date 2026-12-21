@@ -22,7 +22,7 @@ Origen: piedras extraídas el 18/12 (pack `food-studio-pack/piedras`, fuera del 
 | Hoja de visita de una página, imprimible: muestra del local + informe, precio y comisiones | `visita.html` | C01–C03 |
 | Bloque de objeciones: solo se responde lo ganado en Producción; lo demás, «por ganar» con lo que falta | `offer-model.js` (`OBJECTIONS`), `visita.html` | C10 |
 | Convivir con el TPV: tabla de tres columnas, sin integraciones anunciadas (no existe ninguna) | `offer-model.js` (`COEXISTENCE`), `visita.html` | C11 |
-| Pruebas (32) y workflow propio | `tests/piedras-visita.mjs`, `.github/workflows/piedras-visita.yml` | — |
+| Pruebas (33) y workflow propio | `tests/piedras-visita.mjs`, `.github/workflows/piedras-visita.yml` | — |
 
 **Uso en Preview:** `/visita.html?restaurantSite=<id>`. Carga la carta publicada del local por la misma vía que la web pública (`/api/quotes {action:'site'}`), enlaza a `/?restaurantSite=<id>&carta=lectura` y genera el informe. En el dominio de Producción y en dominios propios la hoja solo dice «Hoja interna: solo disponible en Preview».
 
@@ -44,9 +44,11 @@ Todo lo demás (alérgenos revisados por cocina, QR estable y A4, club, reseñas
 
 ## Validado / CI verde sin probar / Decisión de Juan
 
-**Validado (local, 21/12):** 32/32 en `tests/piedras-visita.mjs`, en escritorio y móvil, con la carta servida por una ruta simulada: banner provisional, informe con 3 mejoras reales y orden precio → alérgenos → foto, alérgenos nunca deducidos, enlace a la carta del local, un solo plan recomendado, 49 € y 79 € «Aún no se vende», comisiones con Stripe declarado, sin desbordamiento. Contrato estático de la clase 04 en verde.
+**Validado (local, 21/12):** 33/33 en `tests/piedras-visita.mjs`, en escritorio y móvil, con la carta servida por una ruta simulada: banner provisional, informe con 3 mejoras reales y orden precio → alérgenos → foto, alérgenos nunca deducidos, enlace a la carta del local, un solo plan recomendado, 49 € y 79 € «Aún no se vende», comisiones con Stripe declarado, sin desbordamiento. Contrato estático de la clase 04 en verde.
 
 **Validado en la Preview desplegada (21/12, `e8d81c9`, acceso temporal ya revocado):** con la carta publicada de LÚMINA del sandbox, la hoja carga «LÚMINA · 6 platos visibles», enlaza a su carta en lectura, marca 49 € y 79 € «Aún no se vende» y responde solo la objeción ganada. El informe dice «No se ven mejoras con los datos de la carta»: LÚMINA tiene precio, alérgenos, foto y descripción en los 6 platos. Es el comportamiento esperado, pero muestra el límite: con cartas completas, las 4 reglas no encuentran nada y la visita necesita revisión en persona.
+
+**Arreglo del límite (21/12 noche):** el informe mira también horario, dirección y contacto de la web; si faltan o son de ejemplo (dominio `.demo`), sale «Falta en la web: …» antes que las fotos. Con los datos de la publicación de LÚMINA del sandbox, pasados por `toRuntime` en local, ahora da «Falta en la web: contacto» (`hello@lumina.demo`). No se ha repetido en la Preview desplegada.
 
 **Sin probar:** la impresión en papel y una visita real con un local que tenga huecos en su carta.
 

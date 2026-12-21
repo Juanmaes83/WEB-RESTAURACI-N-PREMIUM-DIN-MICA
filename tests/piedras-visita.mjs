@@ -17,7 +17,7 @@ const O=require('../offer-model.js');
 let pass=0;const ok=(n,f)=>{f();pass++;console.log('PASS',n)};
 
 /* 1 · informe */
-const config={brand:{name:'Casa Ensayo'},dishes:[
+const config={brand:{name:'Casa Ensayo'},visit:{service:'13:00 — 16:00',address:'Calle de prueba 1',contact:'600 000 000'},dishes:[
   {id:'a',name:'Arroz',price:'12,00 €',short:'Arroz meloso',image:'x.webp',allergens:'Pescado'},
   {id:'b',name:'Ensalada',price:'',short:'',allergens:''},
   {id:'c',name:'Tarta',price:6,short:'',allergens:''},
@@ -40,7 +40,16 @@ ok('informe · alérgenos: pide confirmar con cocina, no los deduce',()=>{
 });
 ok('informe · sin cifras de resultado inventadas',()=>assert.ok(!JSON.stringify(r).match(/%|€\s*más|más ventas/i)));
 ok('informe · siempre borrador',()=>{assert.equal(r.draft,true);assert.match(r.review,/revisa una persona/)});
-ok('informe · carta vacía no rompe',()=>assert.deepEqual(A.audit({}).improvements,[]));
+ok('informe · horario, dirección y contacto: faltan o son de ejemplo → mejora antes que las fotos',()=>{
+  const full={visit:{service:'13:00 — 16:00',address:'Calle Mayor 1',contact:'600 000 000'},dishes:[{name:'A',price:9,short:'x',allergens:'Gluten',image:'a.webp'}]};
+  assert.deepEqual(A.audit(full).improvements,[]);
+  const demo={...full,visit:{...full.visit,contact:'hello@lumina.demo',service:''}};
+  const m=A.audit(demo).improvements;
+  assert.equal(m.length,1);assert.equal(m[0].id,'visita');assert.match(m[0].title,/horario, contacto/);
+  const both=A.audit({visit:{},dishes:[{name:'B',price:'',short:'',allergens:''}]}).improvements.map(x=>x.id);
+  assert.deepEqual(both,['precio','alergenos','visita']);
+});
+ok('informe · carta vacía no rompe',()=>assert.deepEqual(A.audit({visit:{service:'x',address:'y',contact:'z'}}).improvements,[]));
 
 /* 2 · oferta */
 ok('oferta · comprobación de honestidad sin problemas',()=>assert.deepEqual(O.check(),[]));
@@ -79,7 +88,7 @@ ok('oferta · la hoja no se enseña en Producción',()=>{
 
 /* 3 · página */
 const ID='25800000-0000-4000-8000-0000000000aa';
-const snapshot={brand:{name:'Casa Ensayo'},dishes:config.dishes};
+const snapshot={brand:{name:'Casa Ensayo'},visit:config.visit,dishes:config.dishes};
 const {server,url:BASE}=await startServer(0);
 const browser=await chromium.launch();
 try{

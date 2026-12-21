@@ -152,7 +152,7 @@
       if(!report.improvements.length)ol.append(el('li',{textContent:'No se ven mejoras con los datos de la carta. Revisarla en persona.'}));
       for(const m of report.improvements){
         const names=m.dishes.join(', ')+(m.more?` y ${m.more} más`:'');
-        ol.append(el('li',{},el('strong',{textContent:m.title}),el('div',{className:'small',textContent:names}),
+        ol.append(el('li',{},el('strong',{textContent:m.title}),...(names?[el('div',{className:'small',textContent:names})]:[]),
           el('div',{textContent:`Qué haríamos: ${m.action}`}),el('div',{className:'small mute',textContent:m.benefit})));
       }
       $('improvements-more').textContent=report.pendingMore?`Hay ${report.pendingMore} ${report.pendingMore===1?'mejora más':'mejoras más'} para otra visita.`:'';
