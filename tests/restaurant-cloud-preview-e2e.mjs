@@ -167,7 +167,7 @@ try {
     assert.equal(await second.locator('#studio .rs-switch a.rs-proj[aria-current="true"] .rs-proj__name').textContent(), name);
     await second.keyboard.press('Escape');
     assert.equal(await second.getByRole('button', {name:'Empezar 14 días gratis · Pro'}).isVisible(), true);
-    await second.getByRole('button', {name:'Publicar en Preview'}).click();
+    await second.getByRole('button', {name:'Publicar la web'}).click();
     await second.getByRole('link', {name:'Abrir versión publicada'}).click();
     await second.waitForURL(/restaurantPublication=/);
     await rendered(second, name, motion);
