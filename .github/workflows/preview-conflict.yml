@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'restaurant-cloud-preview.js'
+      - 'tests/restaurant-cloud-preview-e2e.mjs'
       - 'tests/restaurant-cloud-conflict-*.mjs'
       - '.github/workflows/preview-conflict.yml'
   workflow_dispatch:
