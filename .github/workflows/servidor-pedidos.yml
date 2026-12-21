@@ -41,6 +41,8 @@ on:
       - 'api/kitchen.js'
       - 'studio-kitchen.mjs'
       - 'studio-pos.mjs'
+      - 'studio-connect.mjs'
+      - 'tests/studio-connect-*.mjs'
       - 'server/tracking.mjs'
       - 'order-tracking.mjs'
       - 'seguimiento.html'
@@ -163,6 +165,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Studio · bandeja y equipo en Chrome (servidor simulado)
         run: node tests/studio-kitchen-ui.mjs
+      - name: Studio · Cobros se actualiza tras el alta de Stripe (Chrome, servidor simulado)
+        run: node tests/studio-connect-ui.mjs
       - name: FS13 · pantalla de seguimiento en Chrome
         run: node tests/order-tracking-ui.mjs
       - name: FS14 · «Mi cuenta» en Chrome
