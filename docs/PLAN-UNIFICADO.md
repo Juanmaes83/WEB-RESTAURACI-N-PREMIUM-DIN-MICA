@@ -1,4 +1,4 @@
-# Plan unificado · objetivos y relevo (actualizado el 21/12/2026)
+# Plan unificado · objetivos y relevo (actualizado el 21/12/2026, noche)
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
@@ -63,7 +63,7 @@ Sin saltar puertas: una fase empieza cuando la anterior cumple su puerta de sali
 | Ficha | Qué es | Nivel hoy | Siguiente paso | Quién |
 |---|---|---|---|---|
 | **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | **Encendido el 21/12 para un solo local (Casa Prueba M01) y con Stripe en modo de prueba.** Prueba de humo pasos 1–4 superada: pedido `R0D5BC5A693` cobrado 12,00 € y recogido; un solo aviso de Stripe y una sola entrada en cocina. Corregido por el camino: #267 (permiso de lectura de `service_role`) y #268 (Account Links v2). Después: #269 (Cobros refresca el alta), #271 (la web no hereda la demo LÚMINA), #272 (Studio sin «Preview» y cabecera neutra) y #273 (errores de Stripe en el registro) y #274 (aviso de plantillas), fusionadas. Registro en `docs/M01-PRODUCCION.md` §7 | Repetir la prueba el 22/12 (paso 6). Club (paso 5) cuando se abran altas. Prueba por una persona sin acceso técnico | Claude (código), Juan (cuentas y variables) |
-| **M02** Piloto | #256 (con #252), #258 y #257 validadas en Preview conectado y en papel | PR en borrador. 21/12: #256 prueba A (autorización, alta, retirada, queja, idempotencia, separación) pasa; #258 con sesiones reales y caché pasa tras corregir la vigilancia de la carta abierta por URL (CI 15/15); #257 limpia con `main` (CI 23/23) y migración de permisos preparada en PGlite, sin aplicar. Detalle en [`ESTADO-2026-12-21.md`](ESTADO-2026-12-21.md) | Orden: #258 (Preview con el arreglo, papel), #257 (migración con sesiones reales, ficha 05), #256 (aceptación de Juan en navegador, variables, entrega real). Decisiones de Juan en la sección 3 del estado | Juan valida, Claude prepara |
+| **M02** Piloto | #256 (con #252), #258 y #257 validadas en Preview conectado y en papel | PR en borrador. 21/12 noche, en Preview conectado con datos ficticios retirados al terminar: **#256** reintento y respuesta perdida sin duplicados, firma alterada 401, retirada sin restaurar datos (CI 7/7); **#258** retirada de cocina con la carta abierta por URL sin recargar (~8,5 s y ~22,5 s; CI 16/16); **#257** migración de permisos aplicada solo al sandbox, 44/44 con sesiones reales, en auditoría de Muse (CI 25/25). Detalle en [`ESTADO-2026-12-21.md`](ESTADO-2026-12-21.md) | #257: auditoría de Muse y OK de Juan. #258: revisión de recetas por cocina, papel A4 y destino de la migración. #256: recuperación programada (cron diario, solo en Producción), entrega real por Zernio y segundo espacio con datos. Decisiones de Juan en la sección 3 del estado | Juan valida, Claude prepara |
 | **M16** Legal y cookies | Páginas legales y banner en todo el sitio | Rama `feat/legal-cookies-calc` sin PR, con huecos y BORRADOR; banner solo en las páginas legales | Juan aporta marca, razón social, NIF/CIF, domicilio, correo y dominio, y designa revisor. Después, una PR propia (nunca arrastrada por `feat/reservations-prepaid-pricing`) | Juan, después Claude |
 | Ficha 05 · Publicación controlada (#196) | Ensayo aislado y plan de reversión | PR en borrador | Encaja dentro de M01 y M02 | Juan decide |
 
@@ -106,8 +106,9 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 | #266, #267, #268 | **Fusionadas el 21/12** | R5 (un solo local), permiso de lectura de `service_role` y Account Links v2 |
 | #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1, R2 y guion de encendido (#265, tras la auditoría de Muse), una a una con checks en verde |
 | #172, #173, #245, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, carta en lectura (fichas 07, 10, 13, 16, 17 y 18) |
-| #257, #258 | Borrador | 21/12 noche: #257 en auditoría de Muse, migración de permisos aplicada solo al sandbox (44/44 con sesiones reales) y fallo intermitente de la ficha corregido en el motor (CI 25/25 en `2f680e2`, `contacto` tres pasadas seguidas; #278 arregló una prueba intermitente de plantillas); #258 CI en verde con el arreglo de la carta abierta por URL, falta repetir en la Preview redesplegada. Siguen en borrador hasta validar M02 (ver [`ESTADO-2026-12-21.md`](ESTADO-2026-12-21.md)) |
-| #256 (contiene #252) | Borrador | M02. Prueba A pasada el 21/12; `main` fusionado el 21/12 (CI 6/6, limpia). Necesita las variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` |
+| #277, #278, #279 | **Fusionadas el 21/12** | Estado de la tarde y noche, prueba intermitente de plantillas (MAREA) y validación de #256/#258 |
+| #257, #258 | Borrador | 21/12 noche: #257 en auditoría de Muse, migración de permisos aplicada solo al sandbox (44/44 con sesiones reales) y fallo intermitente de la ficha corregido en el motor (CI 25/25 en `2f680e2`); #258 probada en la Preview redesplegada: la retirada llega a la carta abierta sin recargar (CI 16/16 en `d485228`). Siguen en borrador hasta validar M02 (ver [`ESTADO-2026-12-21.md`](ESTADO-2026-12-21.md)) |
+| #256 (contiene #252) | Borrador | M02. Prueba A, reintento y respuesta perdida pasados el 21/12 en Preview conectado; `main` fusionado otra vez (`8d4acc5`, CI 7/7, limpia). Variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` ya en Preview |
 | #255 | Abierta | M01/M21. La revisión automática la rechazó por riesgo: necesita la decisión de Juan |
 | #196, #198 | Borrador | Ficha 05 (decide Juan) y portada The Table (revisión visual de Juan) |
 | #188, #199 | **Cerradas el 20/12** | Ficha 61 aplazada (la rama se conserva). Guía de Food Studio ya en `main` |
@@ -115,7 +116,7 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 ## 6. Pendiente de Juan (ninguna IA lo hace)
 
 - **M01:** encendido el 21/12 (fases A–G y humo 1–4) y arreglos #269–#274. Falta: repetir la prueba el 22/12; Club al abrir altas; prueba por una persona sin acceso técnico; decidir cuándo pasar a clave real de Stripe; decidir si el aviso de plantillas debe pasar a bloqueo.
-- **M02:** variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` en Preview; papel e impresora para la A4; decidir qué hacer con las 15 fichas incompletas.
+- **M02:** papel e impresora para la A4; revisión de recetas y avisos por cocina; si la migración de cocina pasa a `supabase/migrations/`; cómo lanzar la recuperación programada de Atención (hoy el cron es diario y solo en Producción); decidir qué hacer con las 15 fichas incompletas.
 - **M16:** datos legales del titular y quién revisa los textos.
 - **Vercel:** plan **decidido el 20/12 (Pro)**; queda el presupuesto y las alertas, y rotar el «bypass».
 - **Supabase:** protección de contraseñas filtradas y revisar la app externa autorizada el 17/12.
