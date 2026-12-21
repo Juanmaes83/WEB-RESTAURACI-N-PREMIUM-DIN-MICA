@@ -45,8 +45,27 @@
   - el aviso si falta la tabla.
 - El e2e de Studio sigue en verde; su simulador conoce la tabla nueva.
 
+**Ensayo en el sandbox y la Preview (21/12, con permiso de Juan):** Preview `1403d14`, sandbox `rvkfzqdyjclfmnxwmuga`.
+- **Preview:**
+  - Studio carga sin errores en móvil y escritorio y monta el panel;
+  - `reservas.html` y `prepago.html` funcionan y no piden ningún archivo de legal.
+- **API real sin sesión:** leer, escribir y ver el historial dan 401 (`permission denied`).
+- **Postgres real con la identidad del dueño:**
+  - la referencia sigue el formato `R-XXXXXXXX`;
+  - historial `confirmed>seated>completed` y `pending>confirmed`.
+- **Rechazos que deben rechazarse (10/10):**
+  - doble reserva;
+  - confirmada → pendiente;
+  - cambiar el cliente;
+  - escribir el historial a mano;
+  - otro usuario ve 0, actualiza 0 y no puede escribir;
+  - una sesión anónima ve 0.
+  - Además, cancelar libera la mesa.
+- **Defecto encontrado y corregido:** sin sesión, el panel decía «aún no está activado». Ahora un 401 o 403 dice «No tienes permiso…». Prueba de interfaz 7/7.
+- **Limpieza:** tablas y funciones borradas; el sandbox vuelve a su línea base (3 proyectos y 1 publicación). Bypass `YDem…` revocado (302).
+
 **Sin probar:**
-- **El sandbox de Supabase y la Preview:** necesitan tu permiso, como en #282 y #284.
+- **Studio con sesión real de dueño en la Preview:** no inicio sesión con cuentas reales. La parte del dueño se probó en el Postgres real con su identidad.
 - **No hay reserva pública:** el cliente aún no reserva desde la web.
 - **No hay avisos al cliente** ni lista de espera (C05).
 - **No hay prepago real** (C06): necesita lo legal publicado.

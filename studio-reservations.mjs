@@ -22,6 +22,12 @@ export function conflict(rows,{table,time}){
   const t=String(table||'').trim();if(!t)return null;
   return (rows||[]).find(r=>ACTIVE.includes(r.status)&&r.table_label===t&&hhmm(r.at_time)===hhmm(time))||null;
 }
+/* sin permiso (401/403) no es lo mismo que «la tabla no existe»: lo vio el ensayo en la Preview del 21/12 */
+export function unavailableText(error){
+  return /\b(401|403)\b/.test(String(error&&error.message||''))
+    ? 'No tienes permiso para ver este libro de reservas. Entra con la cuenta del dueño del local.'
+    : 'El libro de reservas aún no está activado en este entorno.';
+}
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
 
 export function mount(panel,{request,projectId,date=today()}){
@@ -44,7 +50,7 @@ export function mount(panel,{request,projectId,date=today()}){
   let rows=[];
   async function load(){
     try{rows=await request(`/rest/v1/restaurant_reservations?project_id=eq.${projectId}&day=eq.${day.value}&order=at_time.asc,id.asc&select=id,ref,channel,at_time,party,table_label,guest,notes,status`)||[]}
-    catch{box.replaceChildren(h('h3',{id:'rs-res-title'},'Reservas'),h('p',{class:'rs-bill__lead'},'El libro de reservas aún no está activado en este entorno.'));return}
+    catch(e){box.replaceChildren(h('h3',{id:'rs-res-title'},'Reservas'),h('p',{class:'rs-bill__lead'},unavailableText(e)));return}
     const s=summarize(rows);
     sum.textContent=`${s.total} reserva${s.total===1?'':'s'} · ${s.covers} cubiertos · ${s.pending} pendiente${s.pending===1?'':'s'} · ${s.noShows} no vino`;
     list.replaceChildren(...(rows.length?rows.map(r=>h('li',{'data-res':r.ref},

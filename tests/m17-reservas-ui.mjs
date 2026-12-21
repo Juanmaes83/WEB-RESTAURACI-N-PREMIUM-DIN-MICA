@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
-import {summarize,conflict,NEXT} from '../studio-reservations.mjs';
+import {summarize,conflict,NEXT,unavailableText} from '../studio-reservations.mjs';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 await ok('resumen: canceladas y no-shows no cuentan cubiertos',async()=>{
@@ -22,6 +22,12 @@ await ok('caminos de estado iguales a los de la candidata',async()=>{
   assert.deepEqual(NEXT,{pending:['confirmed','cancelled'],confirmed:['seated','cancelled','no-show'],seated:['completed'],completed:[],cancelled:[],'no-show':[]});
 });
 
+await ok('sin permiso (401/403) se dice como tal; otro fallo, «aún no está activado»',async()=>{
+  assert.match(unavailableText(new Error('No se pudo completar la operación (401).')),/No tienes permiso/);
+  assert.match(unavailableText(new Error('No se pudo completar la operación (403).')),/No tienes permiso/);
+  assert.match(unavailableText(new Error('No se pudo completar la operación (404).')),/aún no está activado/);
+  assert.match(unavailableText(null),/aún no está activado/);
+});
 const {server,url:BASE}=await startServer(0);
 const b=await chromium.launch();
 async function open(viewport,{missing=false}={}){
