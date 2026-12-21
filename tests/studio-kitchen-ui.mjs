@@ -224,5 +224,24 @@ await ok('clientes: buscar y exportar CSV; sin segundo factor lo explica; el CSV
   await page.close();
 });
 
+await ok('M18 · volver a invitar: la propuesta se pide a mano, copia el texto con el nombre y no envía nada',async()=>{
+  const seen=[];
+  const page=await stage({'/api/orders':(r,b)=>{seen.push(b);return b.reactivation?J(r,{ok:true,days:60,rows:[{name:'Ana',email:'ana@example.invalid',visits:3,daysAway:90}]})
+      :J(r,{ok:true,rows:[]})}},
+    ()=>import('/studio-customers.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
+  await page.locator('[data-reactivation]').waitFor();
+  assert.equal(seen.some(b=>b.reactivation),false);                    /* no se carga sola */
+  await page.locator('[data-reactivation-draft]').fill('Hola {nombre}: te echamos de menos.');
+  await page.locator('[data-reactivation-load]').click();
+  await page.getByText('3 visitas · hace 90 días').waitFor();
+  await page.getByRole('button',{name:'Copiar texto'}).click();
+  /* con portapapeles lo copia; sin él (origen no seguro, como aquí) enseña el texto para copiarlo a mano */
+  const secure=await page.evaluate(()=>!!navigator.clipboard);
+  await page.getByText(secure?'Copiado el texto para Ana.':'Hola Ana: te echamos de menos.',{exact:true}).waitFor();
+  assert.deepEqual(seen.filter(b=>b.reactivation).map(b=>[b.action,b.days]),[['customers',60]]);
+  assert.equal(seen.filter(b=>!b.reactivation&&!b.club&&b.q===undefined).length,0);     /* ninguna llamada de envío */
+  await page.close();
+});
+
 await browser.close();
 console.log(`PASS Studio · bandeja y equipo en Chrome · ${n}/${n}`);

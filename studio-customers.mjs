@@ -7,6 +7,9 @@ function h(tag,attrs={},...kids){
   return n;
 }
 const csvCell=v=>{const s=String(v??'');const t=/^[=+\-@]/.test(s)?"'"+s:s;return /[",\n;]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};   /* evita fórmulas al abrir en Excel */
+/* M18 · borrador para volver a invitar. Lo revisa y envía una persona por su cuenta: desde aquí no sale nada */
+export const REACTIVATION_DRAFT='Hola {nombre}: hace tiempo que no te vemos por aquí y nos encantaría volver a verte. Si no quieres más correos nuestros, puedes darte de baja en «Mi cuenta».';
+export function reactivationText(tpl,row){return String(tpl||'').split('{nombre}').join(String(row?.name||'').trim()||'hola')}
 export function toCsv(rows){return ['nombre;correo;telefono;pedidos;acepta_correo;desde',...rows.map(r=>[r.name,r.email,r.phone,r.orders,r.marketingEmail?'si':'no',String(r.since||'').slice(0,10)].map(csvCell).join(';'))].join('\n')}
 export function mount(panel,{token,projectId,fetchImpl=fetch}){
   if(!panel||panel.querySelector('[data-customers]'))return;
@@ -29,6 +32,23 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
   box.append(h('header',{class:'rs-bill__head'},h('h4',{id:'rs-customers-title'},'Clientes')),
     h('p',{class:'rs-bill__lead'},'Clientes que han entrado en «Mi cuenta». Solo para atenderles; las promociones, solo a quien las aceptó.'),f,list,exp,live);
   search();
+  /* M18 · propuesta de a quién volver a invitar (solo con permiso de correo; nada se envía desde aquí) */
+  const re=h('section',{'data-reactivation':''});
+  const reList=h('ul',{class:'rs-bill__list'}),reLive=h('p',{class:'rs-bill__note','aria-live':'polite'});
+  const tpl=h('textarea',{rows:'3','aria-label':'Borrador del mensaje','data-reactivation-draft':''});tpl.value=REACTIVATION_DRAFT;
+  const reBtn=h('button',{type:'button',class:'rs-bill__ghost','data-reactivation-load':''},'Ver a quién volver a invitar');
+  re.append(h('h5',{},'Volver a invitar (propuesta)'),
+    h('p',{class:'rs-bill__lead'},'Clientes con permiso de correo que llevan más de 60 días sin venir. Revisa el texto, cópialo y envíalo tú: desde aquí no se envía nada. Quien retiró el permiso no aparece.'),
+    reBtn,tpl,reList,reLive);
+  reBtn.onclick=async()=>{const d=await call({reactivation:true,days:60});
+    if(!d.ok){reLive.textContent=d.reason==='unavailable'?'La propuesta aún no está disponible en este entorno.':'No se pudo preparar la propuesta.';return}
+    reList.replaceChildren(...(d.rows.length?d.rows.map(r=>{
+      const copy=h('button',{type:'button',class:'rs-bill__ghost'},'Copiar texto');
+      copy.onclick=async()=>{const t=reactivationText(tpl.value,r);try{await navigator.clipboard.writeText(t);reLive.textContent='Copiado el texto para '+(r.name||r.email)+'.'}catch{reLive.textContent=t}};
+      return h('li',{},h('span',{},r.name||'(sin nombre)'),h('span',{},r.email),h('span',{},`${r.visits} visita${r.visits===1?'':'s'} · hace ${r.daysAway} días`),copy)})
+      :[h('li',{},'Nadie con permiso de correo lleva tanto tiempo sin venir.')]));
+    reLive.textContent=d.rows.length?d.rows.length+' en la propuesta.':''};
+  box.insertBefore(re,live);
   const club=h('p',{class:'rs-bill__note','data-club-local':''});box.insertBefore(club,live);
   call({club:true}).then(d=>{if(d.ok)club.textContent=`Club de puntos: ${d.club.customers} clientes con saldo · ${d.club.points} puntos vivos · ${d.club.earned} ganados · ${d.club.redeemed} canjeados.`}).catch(()=>0);
 }

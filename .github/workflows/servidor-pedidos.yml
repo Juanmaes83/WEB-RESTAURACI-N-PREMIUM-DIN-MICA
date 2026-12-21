@@ -70,6 +70,8 @@ on:
       - 'online-checkout.mjs'
       - 'tests/online-checkout-*.mjs'
       - 'tests/fs15-*.mjs'
+      - 'supabase/candidates/customers_reactivation.sql'
+      - 'tests/m18-*.mjs'
       - 'customer-account.mjs'
       - 'cuenta.html'
       - 'studio-customers.mjs'
@@ -156,6 +158,8 @@ jobs:
         run: node tests/fs14-profile.mjs && node tests/fs14-customers-pg.mjs
       - name: FS15 · club de puntos (contrato + Postgres)
         run: node tests/fs15-rewards.mjs && node tests/fs15-club-pg.mjs
+      - name: M18 · propuesta de reactivación (función candidata, Postgres)
+        run: node tests/m18-reactivation-pg.mjs
       - name: Web Push del seguimiento (Postgres, cifrado comprobado)
         run: node tests/webpush-pg.mjs
       - name: Square (sandbox) → libro del TPV (Postgres)

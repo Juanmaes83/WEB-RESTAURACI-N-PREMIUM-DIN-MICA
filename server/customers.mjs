@@ -58,6 +58,15 @@ export function customersService({rpc,restaurantId,now=()=>Date.now()}){
       const a=tries.find(t=>t.ok)||tries[0]||{ok:false,reason:'anonymous'};
       if(!a.ok)return {status:403,ok:false,reason:a.reason};
       return {status:200,ok:true,rows:await rpc('customers_search',{p_restaurant:restaurantId,p_q:String(q||'').slice(0,60),p_full:full})};
+    },
+    /* M18 · propuesta de a quién volver a invitar: solo con permiso de correo vigente; no envía nada */
+    async reactivation(actor,{days=60}={}){
+      const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
+      const a=tries.find(t=>t.ok)||tries[0]||{ok:false,reason:'anonymous'};
+      if(!a.ok)return {status:403,ok:false,reason:a.reason};
+      const d=Math.min(365,Math.max(30,Number.parseInt(days,10)||60));
+      const rows=await rpc('customers_reactivation',{p_restaurant:restaurantId,p_days:d}).catch(()=>null);
+      return rows?{status:200,ok:true,days:d,rows}:{status:503,ok:false,reason:'unavailable'};
     }
   };
 }
