@@ -224,10 +224,23 @@ En cada paso, la señal para seguir y la de apagar.
 - el paso 6, repetir al día siguiente;
 - el paso 5, Club, que necesita abrir altas;
 - que la prueba la repita una persona sin acceso técnico;
-- la revisión de #269.
 
 **Riesgos que quedan:**
-- **Relleno de la plantilla:** una web publicada rellena los campos vacíos con datos de la plantilla (marca LUMINA, horario y correo de ejemplo). Con un local real, esto es un riesgo. Va en su propia PR.
-- **Rótulos «Preview»:** Studio aún dice «Preview» en Producción. Cambiar los rótulos va en su propia PR.
-- **Errores de Stripe sin registrar:** `connectRoute` no registra el código de error de Stripe. Hubo que leerlo en el panel de Stripe. Va en su propia PR.
 - **Clave de prueba:** Stripe sigue en modo de prueba. Pasar a clave real es otra decisión, fuera de M01.
+
+### 7.4 Arreglos tras la prueba de humo (21/12/2026)
+
+Cada uno salió de un fallo o riesgo visto en el encendido. Todos se fusionaron con OK de Juan y la CI en verde, y llevan una prueba que falla con el código anterior.
+
+| PR | Qué arregla | Comprobado |
+|---|---|---|
+| #269 | **Cobros se quedaba en «Alta pendiente».** Stripe activa los cobros segundos después del alta y las cuentas v2 no emiten `account.updated`. Ahora Studio vuelve a preguntar a Stripe si la cuenta sigue pendiente | Prueba en Chrome. En Producción se desbloqueó a mano; el reintento solo se verá con el alta de otro local |
+| #271 | **La web publicada rellenaba los huecos con la demo LÚMINA** (marca, horario 19:30 — 00:30, `hello@lumina.demo`, Alicante, Santa Pola, pie «Class 06»), también al cambiar de idioma. Ahora lo que el local no ha escrito queda vacío y no se pinta | **En Producción**, en la web de Casa Prueba M01: ningún dato de la demo; título «Casa Prueba M01 \| Restaurante» |
+| #272 | **Studio decía «Preview»** en los rótulos de acceso, de 07 · Proyecto, de publicar y en los errores. Ahora «Restaurant Studio» y «Publicar la web». **Además, la cabecera neutra:** el HTML de partida (título, `og:title`, descripción y JSON-LD) decía «LÚMINA… en Alicante», que es lo que ven los buscadores y las vistas previas de enlaces. Ahora «Restaurante» | Pruebas en Chrome |
+| #273 | **Los fallos de Stripe no dejaban rastro en Vercel.** Ahora `/api/connect`, el pago del pedido y el webhook escriben una línea JSON con la operación, el estado, el código y el `request-id` de Stripe. El mensaje va recortado, con correos, teléfonos, claves y tokens tapados | Prueba con la forma real de los errores de Stripe. Aún no se ha visto una línea real en Vercel |
+| #274 | **Las plantillas LÚMINA y MAREA copian datos inventados al proyecto** (nombre, dirección, horario, correo, cita del chef). Ahora Studio avisa al abrir y pide confirmación al publicar. Cancelar no publica. Es un aviso, no un bloqueo | Prueba e2e en Chrome. **OK de Juan para fusionar con la CI en verde; sin fusionar al escribir esto** |
+
+**Siguen sin cubrir:**
+- las fotos de las plantillas;
+- las secciones vacías siguen mostrando su título (por ejemplo, «01 / Filosofía»);
+- los botones «Reservar» de la web publicada no se han comprobado para el local.
