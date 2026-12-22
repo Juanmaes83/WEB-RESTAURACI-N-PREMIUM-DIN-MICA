@@ -100,7 +100,7 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 
 ## 5. Bandeja de PR (22/12)
 
-**Fusión por lotes del 22/12 (OK de Juan tras la auditoría de Muse). Resultado: 16 de 17 PR fusionadas; #291 parada por el fallo intermitente de cocina.** Orden acordado: #297; Lote B #282 → #284 → #289; Lote C #281 → #283 y #294 → #295; Lote D #286 → #287 (dormida), #288, #290 → #293 → #291 (dormida, tras traer main), #292. Cada PR se revalida contra el `main` nuevo y repite checks antes de fusionarse. Tras cada lote: CI de `main`, despliegue de Producción y humo corto de Casa Prueba M01. **Nada se activa en Producción y ninguna migración se aplica** (las de estas PR van solo como candidatas en `supabase/candidates/`). Fuera: #257, #255, #198 y #196.
+**Fusión por lotes del 22/12 (OK de Juan tras la auditoría de Muse). Resultado: 14 de 15 PR fusionadas; #291 parada por el fallo intermitente de cocina.** Orden acordado: #297; Lote B #282 → #284 → #289; Lote C #281 → #283 y #294 → #295; Lote D #286 → #287 (dormida), #288, #290 → #293 → #291 (dormida, tras traer main), #292. Cada PR se revalida contra el `main` nuevo y repite checks antes de fusionarse. Tras cada lote: CI de `main`, despliegue de Producción y humo corto de Casa Prueba M01. **Nada se activa en Producción y ninguna migración se aplica** (las de estas PR van solo como candidatas en `supabase/candidates/`). Fuera: #257, #255, #198 y #196.
 
 | Paso | Estado (22/12) |
 |---|---|
