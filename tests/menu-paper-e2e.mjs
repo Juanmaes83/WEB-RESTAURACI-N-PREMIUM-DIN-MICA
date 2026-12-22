@@ -17,6 +17,9 @@ try{
   await p.goto(url+'/?carta=lectura');
   const menu=p.locator('#reading-menu');
   await menu.waitFor();
+  /* Interruptor apagado por defecto: sin revisión de cocina del servidor, ni filtro, ni QR, ni A4. */
+  await p.waitForTimeout(300);
+  assert.equal(await menu.locator('.paper-tools').count(),0);
   const snapshot=await p.evaluate(()=>RestaurantProjectModel.normalize({config:RestaurantDefaults}));
   const dishes=snapshot.menu.dishes, id=dishes[0].id;
   dishes[0].name='Arroz de verduras y setas de temporada con caldo de la huerta, hierbas aromáticas y aceite de oliva virgen extra';
@@ -24,13 +27,21 @@ try{
   const translations=snapshot.extensions?.i18n?.es?.dishes;
   if(translations?.[id])translations[id].name=dishes[0].name;
   dishes[0].price='18 €';
+  let withKitchen=false;
   await p.route('**/api/quotes',async r=>{
     const req=r.request().postDataJSON();
     if(req.action!=='site'||req.restaurantId!==site)return r.fulfill({status:404,json:{}});
     return r.fulfill({json:{ok:true,projectId:site,version:2,snapshot,media:{},
-      kitchen:[{id,date:'2026-12-17T12:00:00Z',contains:['Leche'],traces:['Soja'],diets:[]}]}});
+      ...(withKitchen?{kitchen:[{id,date:'2026-12-17T12:00:00Z',contains:['Leche'],traces:['Soja'],diets:[]}]}:{})}});
   });
   const base=url+'/?restaurantSite='+site+'&carta=lectura';
+  /* Como en Producción: el servidor publica la carta sin `kitchen` y la hoja de papel no aparece. */
+  await p.goto(base);
+  await menu.locator('summary').first().getByText(/Arroz de verduras/).waitFor();
+  await p.waitForTimeout(300);
+  assert.equal(await menu.locator('.paper-tools').count(),0);
+  assert.equal(await menu.getByRole('button',{name:'QR e impresión'}).count(),0);
+  withKitchen=true;
   await p.goto(base+'&utm_source=prueba');
   const first=menu.locator('summary').first();
 

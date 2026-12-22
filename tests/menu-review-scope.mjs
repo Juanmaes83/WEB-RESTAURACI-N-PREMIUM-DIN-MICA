@@ -20,6 +20,7 @@ try{
       const dish={id:'sopa',name:'Sopa de temporada',price:'12 €',ingredients:'Verduras y leche'};
       const cfg={'brand.name':'Bistró de prueba','dishes':[dish],'modules.order':{enabled:true}};
       window.RestaurantStudioConfig={get:k=>cfg[k]};
+      window.RestaurantKitchenPaper=true; /* interruptor del ensayo de cocina encendido */
       window.RestaurantProgressiveRuntime={loadOrder:async()=>{}};
       window.RestaurantOrder={dishes:()=>[dish],batch:()=>({soldOut:false})};
       </script><script src="/restaurant-reading.js"></script></body></html>`});

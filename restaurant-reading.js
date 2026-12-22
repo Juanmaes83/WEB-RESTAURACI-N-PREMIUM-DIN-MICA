@@ -30,7 +30,17 @@
   const {phase}=await import('./restaurant-special.mjs');
   const en=new URLSearchParams(location.search).get('idioma')==='en'?await import('./menu-english.mjs'):null;
   const kitchen=await import('./kitchen-review.mjs');
-  const updatePaper=await import('./menu-paper.mjs').then(m=>m.attach(dialog,content)).catch(()=>()=>{});
+  /* Interruptor apagado por defecto: el filtro de cocina, el QR y la impresión A4 solo se montan si la
+     revisión de cocina está encendida (window.RestaurantKitchenPaper, que pone la carta publicada solo cuando
+     el servidor envía `kitchen`: RESTAURANT_KITCHEN_REVIEW_TEST=1 y nunca en Producción). */
+  let updatePaper=()=>{},paper=null;
+  const enablePaper=()=>{
+    if(paper||window.RestaurantKitchenPaper!==true)return paper;
+    paper=import('./menu-paper.mjs').then(m=>{updatePaper=m.attach(dialog,content);if(dialog.open)updatePaper()}).catch(()=>{});
+    return paper;
+  };
+  window.addEventListener('restaurant:kitchen-paper',enablePaper);
+  await enablePaper();
   let timer;
   dialog.addEventListener('close',()=>clearTimeout(timer));
   const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});

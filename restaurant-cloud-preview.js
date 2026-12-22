@@ -213,6 +213,9 @@
           &&Array.isArray(data.kitchen)){
         const kitchen=await import('./kitchen-review.mjs');
         kitchen.bindPublication(config.dishes,data.kitchen);
+        /* Enciende la hoja de papel (filtro de cocina, QR, A4) solo cuando el servidor envía la revisión. */
+        window.RestaurantKitchenPaper=true;
+        window.dispatchEvent(new Event('restaurant:kitchen-paper'));
         kitchen.watchPublication(async signal=>{
           const response=await fetch('/api/quotes',{method:'POST',signal,cache:'no-store',
             headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:site,action:'site'})});

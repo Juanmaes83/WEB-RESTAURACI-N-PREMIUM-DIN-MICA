@@ -97,3 +97,10 @@ Con permiso de Juan: el candidato `restaurant_kitchen_reviews.sql` se aplicó al
 **Retirado al terminar:** tabla, función y los dos registros de migración; restaurante, publicación, dictámenes y usuario ficticios; bypass temporal de Vercel (revocado y comprobado); variable de la rama otra vez a `0` y Preview redesplegada con ella. El sandbox vuelve a 3 proyectos, 1 publicación y 2 usuarios.
 
 **No probado:** revisión de recetas y avisos por Juanma y cocina; papel A4 real; visitante en otra región o detrás de un proxy. Sigue pendiente decidir si la migración pasa a `supabase/migrations/` y borrar la variable de la rama.
+
+## Dormida en Producción (Lote A, 22/12/2026)
+
+- **Interruptor apagado por defecto:** el filtro «Información de cocina», «QR e impresión» y las hojas A4 solo se montan en la carta si `window.RestaurantKitchenPaper` es `true`. Lo pone la carta publicada solo cuando el servidor envía `kitchen`, y eso exige `RESTAURANT_KITCHEN_REVIEW_TEST=1` y no estar en Producción. Se eligió este interruptor y no un parámetro de URL para que el QR impreso no lo arrastre.
+- **Probado:** `tests/menu-paper-e2e.mjs` comprueba que, sin el interruptor (demo y carta publicada sin `kitchen`, como en Producción), no aparece ni la hoja ni el botón.
+- **Sin migración:** `restaurant_kitchen_reviews` sigue como candidata en `supabase/candidates/`. No se aplica en Producción.
+- **Queda a la vista:** en Studio, el ensayo de cocina sigue detrás de `?cocina=ensayo`, como ya está en `main`. En Producción, si el dueño lo abre a propósito, la consulta a la tabla candidata falla con «No se pudo recuperar la revisión» y no se guarda nada. No afecta a la carta pública.
