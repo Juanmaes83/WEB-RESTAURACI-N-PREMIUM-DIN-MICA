@@ -61,6 +61,8 @@ export async function quotes(req,res){
       const on=env('VISITA_TEST')==='1'&&env('VERCEL_ENV')!=='production';
       return send(res,on?{status:200,ok:true,enabled:true,prices:OFFER_PRICES}:{status:200,ok:true,enabled:false});
     }
+    /* M17 · páginas de ensayo de reservas (Lote D): solo con RESERVAS_ENSAYO_TEST y nunca en Producción */
+    if(p.body.action==='reservas-ensayo-status')return send(res,{status:200,ok:true,enabled:env('RESERVAS_ENSAYO_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
     if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled()});
