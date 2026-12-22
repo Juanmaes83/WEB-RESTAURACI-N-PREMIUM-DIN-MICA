@@ -8,7 +8,7 @@ function h(tag,attrs={},...kids){
   for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
   return n;
 }
-export const LABELS=Object.freeze({carta:'La carta',opinion:'Dejar opinión',cuenta:'El club (mi cuenta)'});
+export const LABELS=Object.freeze({carta:'La carta',opinion:'Dejar opinión',cuenta:'El club (mi cuenta)',mesa:'Pantalla de mesa (carta, llamar y cuenta)'});
 export function printedUrl(origin,code,projectId){
   const u=new URL('/q.html',origin);u.searchParams.set('c',code);u.searchParams.set('r',projectId);return u.toString();
 }
