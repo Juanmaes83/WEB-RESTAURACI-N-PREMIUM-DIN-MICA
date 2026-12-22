@@ -71,6 +71,7 @@ async function session() {
       assert.equal(method, 'GET');
       return ok([]);
     }
+    if (pathname.startsWith('/rest/v1/restaurant_waitlist')) return ok([]);   /* C05: lista de espera vacía */
     if (pathname === '/rest/v1/connect_accounts') return ok([]);   /* cobros de pedidos: aún sin conectar */
     if (pathname === '/rest/v1/billing_restaurants') {          /* plan del restaurante: aún sin contratar */
       assert.equal(method, 'GET');
