@@ -36,7 +36,9 @@ try{
     const c=await b.newContext({viewport:{width:isOwner?900:390,height:820},recordVideo:{dir:out,size:{width:520,height:740}}});
     const p=await c.newPage();
     p.setDefaultTimeout(7500);
-    p.on('pageerror',e=>errors.push(e.message));
+    /* Intermitente visto una vez en CI (22/12): «Cannot set properties of null». La aserción sigue exigiendo cero
+       errores; guardamos además dónde saltó para que el próximo fallo señale la línea. */
+    p.on('pageerror',e=>{errors.push(e.message);console.error('pageerror',isOwner?'studio':'visitante',e.stack||e.message)});
     if(isOwner)await p.addInitScript(id=>sessionStorage.setItem('restaurant-preview-session',JSON.stringify({user:{id},access_token:'fixture',expires_at:Date.now()/1000+3600})),owner);
     await p.route('**/*',async r=>{
       const req=r.request(),path=new URL(req.url()).pathname;
