@@ -10,6 +10,7 @@ try{
    await page.goto(url+'/?cocina=ensayo',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&window.RestaurantProductDetail);
    await page.locator('.studio-open').first().click();
+   await page.locator('html[data-order-studio="ready"]').waitFor({state:'attached',timeout:30000});
    await page.locator('#studio [data-panel=order]').click();
    await page.locator('.kitchen-review summary').click();
  };
