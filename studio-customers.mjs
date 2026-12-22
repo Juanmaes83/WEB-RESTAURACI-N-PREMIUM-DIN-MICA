@@ -7,6 +7,13 @@ function h(tag,attrs={},...kids){
   return n;
 }
 const csvCell=v=>{const s=String(v??'');const t=/^[=+\-@]/.test(s)?"'"+s:s;return /[",\n;]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};   /* evita fórmulas al abrir en Excel */
+/* M06 · lo que se enseña al local: clientes que vuelven; las altas solo como denominador */
+export function repeatText(r){
+  if(!r)return '';
+  const part=(w,days)=>w.eligible?`${w.back} de ${w.eligible} (${Math.round(100*w.back/w.eligible)} %) volvieron en ${days} días`:`a ${days} días, aún sin datos`;
+  if(!r.withVisit)return `Clientes que vuelven: ${r.members} en el club, todavía ninguno con una visita terminada.`;
+  return `Clientes que vuelven: ${r.returning} de ${r.withVisit} con visita han repetido · ${part(r.r30,30)} · ${part(r.r60,60)}.`;
+}
 /* M18 · borrador para volver a invitar. Lo revisa y envía una persona por su cuenta: desde aquí no sale nada */
 export const REACTIVATION_DRAFT='Hola {nombre}: hace tiempo que no te vemos por aquí y nos encantaría volver a verte. Si no quieres más correos nuestros, puedes darte de baja en «Mi cuenta».';
 export function reactivationText(tpl,row){return String(tpl||'').split('{nombre}').join(String(row?.name||'').trim()||'hola')}
@@ -49,6 +56,8 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
       :[h('li',{},'Nadie con permiso de correo lleva tanto tiempo sin venir.')]));
     reLive.textContent=d.rows.length?d.rows.length+' en la propuesta.':''};
   const club=h('p',{class:'rs-bill__note','data-club-local':''});box.insertBefore(club,live);
-  /* dormida: la propuesta solo aparece si el servidor la ofrece (REACTIVATION_TEST, nunca en Producción) */
-  call({club:true}).then(d=>{if(d?.reactivation===true&&!re.isConnected)box.insertBefore(re,live);if(d.ok)club.textContent=`Club de puntos: ${d.club.customers} clientes con saldo · ${d.club.points} puntos vivos · ${d.club.earned} ganados · ${d.club.redeemed} canjeados.`}).catch(()=>0);
+  const back=h('p',{class:'rs-bill__note','data-club-repeat':''});box.insertBefore(back,live);
+  /* dormida: la propuesta M18 solo aparece si el servidor la ofrece (REACTIVATION_TEST, nunca en Producción) */
+  call({club:true}).then(d=>{if(d?.reactivation===true&&!re.isConnected)box.insertBefore(re,live);if(!d.ok)return;club.textContent=`Club de puntos: ${d.club.customers} clientes con saldo · ${d.club.points} puntos vivos · ${d.club.earned} ganados · ${d.club.redeemed} canjeados.`;
+    back.textContent=repeatText(d.repeat)}).catch(()=>0);
 }

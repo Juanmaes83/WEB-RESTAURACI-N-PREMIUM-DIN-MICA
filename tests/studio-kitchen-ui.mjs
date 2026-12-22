@@ -255,5 +255,17 @@ await ok('M18 · dormida: si el servidor no la ofrece (lo normal, y siempre en P
   await page.close();
 });
 
+await ok('M06 · el panel de clientes enseña los que vuelven (no las altas) y calla si no hay dato',async()=>{
+  for(const [repeat,want] of [[{members:5,withVisit:4,returning:2,r30:{eligible:3,back:1},r60:{eligible:0,back:0}},
+      'Clientes que vuelven: 2 de 4 con visita han repetido · 1 de 3 (33 %) volvieron en 30 días · a 60 días, aún sin datos.'],[null,'']]){
+    const page=await stage({'/api/orders':(r,b)=>b.club?J(r,{ok:true,club:{customers:2,points:40,earned:60,redeemed:20},repeat})
+        :J(r,{ok:true,rows:[]})},
+      ()=>import('/studio-customers.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
+    await page.locator('[data-club-local]').filter({hasText:'Club de puntos'}).waitFor();
+    assert.equal(await page.locator('[data-club-repeat]').innerText(),want);
+    await page.close();
+  }
+});
+
 await browser.close();
 console.log(`PASS Studio · bandeja y equipo en Chrome · ${n}/${n}`);
