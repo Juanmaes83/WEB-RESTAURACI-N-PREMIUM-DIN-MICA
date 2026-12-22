@@ -193,6 +193,8 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - métrica de la ficha (tiempo y correcciones por carta), guardada en el navegador;
     - QR de la carta pública al terminar si el local tiene web en la nube; si no, se dice y no se inventa.
     - **Fallo real corregido:** «Mis fotos» abría su biblioteca en lugar de la cámara al pulsar el control de M04.
+    - El mismo alta deja el borrador del informe de mejoras de M05.
+    - Corregido el informe: los alérgenos «sin confirmar» ya no cuentan como declarados.
     - Pruebas: `m04-cierre-alta-e2e` 6/6; M04, M13, «Mis fotos», FS01, FS02 y class32, en verde en local.
 - **M07:** casi entero en `main`. **Contradicción con la ficha:** mandar a Google solo las buenas es filtrar reseñas y Google lo prohíbe. Se mantiene «lo mismo para todos».
 - **M10, M11, M12, M14, M19, C09/M21:** auditoría y diseño, sin código. M11 y M19 están bloqueadas por sus propias condiciones.

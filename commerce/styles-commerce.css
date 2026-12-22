@@ -314,4 +314,7 @@ html[data-fs-keyboard="open"] .mobile-actions,html.fs-combo-open .mobile-actions
 .fs-m04-done h5{margin:0;font-size:14px}
 .fs-m04-metric{margin:0;font-weight:600;font-size:13px}
 .fs-m04-qr{display:grid;gap:8px;justify-items:start}
+.fs-m04-report{display:grid;gap:6px}
+.fs-m04-report-title{margin:0;font-weight:600;font-size:13px}
+.fs-m04-report-list{margin:0;padding-left:18px;font-size:13px;display:grid;gap:4px}
 .fs-m04-qr-img{width:200px;height:200px;max-width:100%;background:#fff;border-radius:8px}

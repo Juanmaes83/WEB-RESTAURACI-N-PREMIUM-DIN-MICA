@@ -103,10 +103,20 @@ try{
   assert.match(await done.locator('[data-m04-metric]').innerText(),/^Alta en \d+ s: 3 platos · 2 correcciones · 2 fotos\.$/);
   assert.match(await done.innerText(),/El QR de la carta sale aquí cuando el local tenga su web en la nube/);
   assert.equal(await done.locator('img').count(),0,'sin web en la nube no se inventa un QR');
+  /* M05: el mismo alta deja el borrador del informe de esta carta. Los 3 platos quedan con alérgenos «sin confirmar»,
+     sin foto y sin descripción: el informe lo dice, en ese orden, y no los da por declarados */
+  await page.waitForFunction(()=>document.querySelector('.fs-m04-report-list li'));
+  const rep=done.locator('[data-m04-report]');
+  assert.match(await rep.innerText(),/Primer informe de mejoras de esta carta \(borrador\)/);
+  const items=await rep.locator('li strong').allInnerTexts();
+  assert.equal(items[0],'3 platos no tienen los alérgenos confirmados');
+  assert.ok(items.length<=3&&items.some(t=>/foto/.test(t)));
+  assert.match(await rep.innerText(),/lo revisa y firma una persona en la hoja de visita/);
+  assert.doesNotMatch(await rep.innerText(),/%|más ventas/);
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('restaurant.m04.metrics.local-cierre')));
   assert.equal(saved.length,1);assert.deepEqual([saved[0].dishes,saved[0].corrections,saved[0].photos,saved[0].menuDate],[3,2,2,'2026-12-23']);
   if(out)await page.screenshot({path:`${out}/m04-cierre-sin-nube-1280.png`});
-  ok('al añadir: resumen con la métrica de la ficha (3 platos · 2 correcciones · 2 fotos), guardada en el navegador; sin nube, sin QR inventado');
+  ok('al añadir: métrica de la ficha (3 platos · 2 correcciones · 2 fotos), guardada; borrador del informe M05 de esa carta; sin nube, sin QR inventado');
 
   /* segunda alta, ahora en el Studio con la nube (?cloud=1&restaurant=<id>): sale el QR de la carta pública */
   await page.evaluate(id=>history.replaceState(null,'',`/?cloud=1&restaurant=${id}`),ID);

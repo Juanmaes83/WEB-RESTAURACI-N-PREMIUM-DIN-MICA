@@ -53,6 +53,14 @@
 2. El texto exacto del pie del informe.
 3. Si el informe lleva el logotipo o la marca de Food Studio.
 
+## Desde el alta de M04 (23/12, PR en borrador #307)
+
+- Al terminar el alta desde la foto, el Studio enseña el primer borrador de este informe para esa carta. La firma sigue en la hoja de visita.
+- **Fallo corregido en `menu-audit.js`:**
+  - los alérgenos «sin confirmar» (como los deja M04) y los «pendiente de revisión de cocina» contaban como declarados;
+  - ahora cuentan como mejora, con el título «N platos no tienen los alérgenos confirmados».
+- `piedras-visita` 48/48 (con una prueba nueva) y `m05-informe` 19/19.
+
 ## Dormida en Producción (Lote C, 22/12/2026)
 
 - Va sobre #281 y hereda su interruptor `VISITA_TEST` (apagado por defecto, nunca en Producción): sin él, `visita.html` no pinta ni el informe ni el precio provisional.

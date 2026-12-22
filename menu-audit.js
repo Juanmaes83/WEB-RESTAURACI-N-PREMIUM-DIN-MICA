@@ -17,6 +17,10 @@
   const hasPrice=v=>typeof v==='number'?Number.isFinite(v)&&v>0:/\d/.test(text(v));
   const hasPhoto=d=>!!(text(d?.image)||text(d?.cloudPath)||text(d?.catalog?.view?.src));
   const visible=d=>d&&typeof d==='object'&&d.enabled!==false&&text(d.name);
+  /* alérgenos sin confirmar: vacíos, o marcados así a propósito (M04 los deja «Alérgenos sin confirmar: pregunta al
+     equipo» y la revisión de cocina, «pendiente de revisión»). Un texto así no es una declaración: cuenta como mejora. */
+  const unconfirmed=d=>!text(d.allergens)||d.allergensStatus==='sin-confirmar'||d.allergensStatus==='sin-confirmar-visible'
+    ||/sin confirmar|pendiente de revisi/i.test(text(d.allergens));
 
   /* orden = importancia para el cliente que lee la carta */
   const RULES=[
@@ -24,8 +28,8 @@
       title:n=>`${n} ${n===1?'plato no tiene':'platos no tienen'} precio`,
       action:'Poner el precio de cada plato en la carta digital, igual que en la de papel.',
       benefit:'El cliente decide sin tener que preguntar en sala.'},
-    {id:'alergenos',test:d=>!text(d.allergens),
-      title:n=>`${n} ${n===1?'plato no indica':'platos no indican'} alérgenos`,
+    {id:'alergenos',test:unconfirmed,
+      title:n=>`${n} ${n===1?'plato no tiene':'platos no tienen'} los alérgenos confirmados`,
       action:'Confirmar con cocina, plato a plato, los alérgenos y las posibles trazas. Hasta entonces se muestran como «pendiente de revisión de cocina».',
       benefit:'Quien tiene una alergia sabe qué puede pedir y a quién preguntar.'},
     {id:'foto',test:d=>!hasPhoto(d),

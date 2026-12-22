@@ -133,6 +133,14 @@ La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha 
   - en el Studio con la nube (`?cloud=1&restaurant=<id>`), sale el QR de la carta pública `/?restaurantSite=<id>&carta=lectura`, el mismo enlace fijo que el QR de la carta (#258), con «Abrir la carta pública» y «Descargar el QR para imprimir» (SVG);
   - usa `vendor/qrcode-generator.js`, ya en el repo;
   - sin la nube (ensayo) **no se inventa una dirección**: se dice que el QR sale cuando el local tenga su web en la nube.
+- **El mismo alta deja el informe de mejoras (M05):**
+  - la ficha lo pide: «el mismo alta genera el informe de mejoras»;
+  - el resumen muestra el borrador del informe (`menu-audit.js`, el mismo de la hoja de visita) de los platos recién añadidos, como si ya fueran visibles: como mucho tres mejoras, sin cifras;
+  - es solo un borrador, y una persona lo revisa y firma en la hoja de visita antes de entregarlo.
+- **Fallo del informe corregido:**
+  - el informe daba por declarados los alérgenos que M04 deja «Alérgenos sin confirmar: pregunta al equipo», y también los «pendiente de revisión de cocina», porque solo miraba si el texto estaba vacío;
+  - ahora un texto así, o `allergensStatus` «sin confirmar», cuenta como mejora («N platos no tienen los alérgenos confirmados»);
+  - nueva prueba en `piedras-visita` (48/48), y M05 sigue en 19/19.
 - **Pruebas:**
   - `tests/m04-cierre-alta-e2e.mjs` **6/6** (en CI): modelo de correcciones y tiempo, botón que abre el selector y no «Mis fotos», dos fotos en una carta, métrica guardada, sin QR sin nube, QR con nube y descargable, y 390 px.
   - Siguen en verde: M04 7/7, 8/8 y 8/8.

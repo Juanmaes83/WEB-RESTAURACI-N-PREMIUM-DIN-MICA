@@ -6,7 +6,9 @@
    Foto (22/12): se lee en este dispositivo con tesseract.js (menu-ocr.mjs) y el texto pasa al mismo borrador.
    Cierre del alta (23/12): varias fotos de una vez; al añadir, resumen con la métrica de la ficha (tiempo y correcciones,
    guardada en este navegador) y el QR de la carta pública del local, el mismo enlace estable que el QR de la carta (#258).
-   Sin web en la nube no hay QR: se dice, no se inventa una dirección. */
+   Sin web en la nube no hay QR: se dice, no se inventa una dirección.
+   M05: el mismo alta deja el primer borrador del informe de mejoras (menu-audit.js) de esa carta; una persona lo
+   revisa y firma en la hoja de visita antes de entregarlo. */
 import {draftFromText,review,blockers,toStudio,priceText,metrics,EU_ALLERGENS} from './menu-draft.mjs';
 import {normalizeAdmin} from './catalog-admin.mjs';
 import {slug} from './catalog.mjs';
@@ -30,6 +32,12 @@ export function publicMenuUrl(loc=W.location){
 /* «4 min 05 s», «35 s» */
 export function durationText(s){
   if(!Number.isFinite(s))return '';const m=Math.floor(s/60),r=s%60;return m?`${m} min ${String(r).padStart(2,'0')} s`:`${r} s`;
+}
+let auditLib=null;
+function loadAudit(){
+  if(W.RestaurantMenuAudit)return Promise.resolve(W.RestaurantMenuAudit);
+  auditLib??=new Promise((ok,ko)=>{const s=D.createElement('script');s.src='/menu-audit.js';s.onload=()=>ok(W.RestaurantMenuAudit);s.onerror=e=>{auditLib=null;ko(e)};D.head.append(s)});
+  return auditLib;
 }
 let qrLib=null;
 function loadQr(){
@@ -156,18 +164,27 @@ export function mount(panel){
     history=[...history,{...m,at:new Date().toISOString()}].slice(-20);try{localStorage.setItem(metricsKey(),JSON.stringify(history))}catch{}
     draft=null;keep();render();src.value='';
     say(res.added===1?'1 plato añadido a la carta, oculto y en borrador. Hazlo visible en «Platos» cuando quieras.':`${res.added} platos añadidos a la carta, ocultos y en borrador. Hazlos visibles en «Platos» cuando quieras.`);
-    showDone(m,history);
+    showDone(m,history,res.dishes.slice(-res.added));
   };
   /* resumen del alta: la métrica de la ficha y el QR de la carta pública */
-  function showDone(m,history){
+  function showDone(m,history,added=[]){
     const sum=el('p','fs-m04-metric');sum.dataset.m04Metric='';
     sum.textContent=[`Alta ${m.seconds!==null?'en '+durationText(m.seconds):'terminada'}: ${m.dishes} ${m.dishes===1?'plato':'platos'}`,
       `${m.corrections} ${m.corrections===1?'corrección':'correcciones'}`,m.photos?`${m.photos} ${m.photos===1?'foto':'fotos'}`:'texto pegado'].join(' · ')+'.';
     const prev=history.slice(0,-1).slice(-3).reverse();
     const past=el('p','fs-admin-help');
     past.textContent=prev.length?'Altas anteriores en este navegador: '+prev.map(x=>`${x.dishes} platos, ${x.corrections} corr.${x.seconds!==null?', '+durationText(x.seconds):''}`).join(' · ')+'. Si las correcciones no bajan con el uso, la lectura no está ayudando.':'';
-    const qrBox=el('div','fs-m04-qr');
-    done.replaceChildren(el('h5','','Alta terminada'),sum,...(prev.length?[past]:[]),qrBox);done.hidden=false;
+    const qrBox=el('div','fs-m04-qr');const report=el('div','fs-m04-report');report.dataset.m04Report='';
+    done.replaceChildren(el('h5','','Alta terminada'),sum,...(prev.length?[past]:[]),report,qrBox);done.hidden=false;
+    /* M05 · primer borrador del informe de mejoras de ESTA carta (los platos nuevos, como si ya fueran visibles) */
+    loadAudit().then(A=>{
+      const r=A.audit({brand:{name:get('brand.name')||''},visit:get('visit')||{},dishes:added.map(d=>({...d,enabled:true}))});
+      const ol=el('ol','fs-m04-report-list');
+      for(const x of r.improvements){const li=el('li');li.append(el('strong','',x.title),D.createTextNode(` — ${x.action}`));ol.append(li)}
+      report.replaceChildren(el('p','fs-m04-report-title','Primer informe de mejoras de esta carta (borrador)'),
+        r.improvements.length?ol:el('p','fs-admin-help','No se ven mejoras con los datos de esta carta. Revísala en persona.'),
+        el('p','fs-admin-help','Borrador: lo revisa y firma una persona en la hoja de visita antes de entregarlo al local. Sin cifras inventadas.'));
+    }).catch(()=>{report.remove()});
     const url=publicMenuUrl();
     if(!url){qrBox.append(el('p','fs-admin-help','El QR de la carta sale aquí cuando el local tenga su web en la nube (Studio con cuenta, en «Proyecto»). En ensayo no hay web pública a la que enlazar.'));return}
     const note=el('p','fs-admin-help','QR de la carta pública: es el mismo enlace fijo de siempre, no se reimprime al cambiar la carta. Los platos nuevos aparecen cuando publiques la web y los hagas visibles.');

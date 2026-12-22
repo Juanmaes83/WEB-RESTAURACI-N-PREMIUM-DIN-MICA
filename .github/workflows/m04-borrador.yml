@@ -17,6 +17,7 @@ on:
       - 'commerce/storefront.mjs'
       - 'commerce/styles-commerce.css'
       - 'restaurant-photo-library.js'
+      - 'menu-audit.js'
       - 'tests/m04-*.mjs'
       - '.github/workflows/m04-borrador.yml'
   workflow_dispatch:
