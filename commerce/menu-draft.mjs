@@ -6,6 +6,14 @@
    · el borrador es invisible al público (estado 'draft' de FS02) hasta que una persona lo revisa;
    · si la foto es mala (casi nada legible), el flujo lo dice y pide otra en vez de rellenar. */
 import {slug} from './catalog.mjs';
+import {normalizeAdmin,upsertCategory,setItem,commit} from './catalog-admin.mjs';
+
+/* los 14 alérgenos de declaración obligatoria en la UE (Reglamento 1169/2011). Mismas claves que M13
+   (commerce/configurator.mjs, en #301): al fusionar las dos, que quede una sola lista. */
+export const EU_ALLERGENS=[['gluten','Gluten'],['crustaceos','Crustáceos'],['huevos','Huevos'],['pescado','Pescado'],
+  ['cacahuetes','Cacahuetes'],['soja','Soja'],['lacteos','Lácteos'],['frutos-secos','Frutos de cáscara'],['apio','Apio'],
+  ['mostaza','Mostaza'],['sesamo','Sésamo'],['sulfitos','Sulfitos'],['altramuces','Altramuces'],['moluscos','Moluscos']];
+const ALLERGEN_LABEL=new Map(EU_ALLERGENS);
 
 const PRICE=/(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|eur(?:os)?\b)|€\s*(\d{1,3}(?:[.,]\d{1,2})?)|(?:^|\s)(\d{1,3}[.,]\d{2})\s*$/gi;
 const DAILY=/\b(del d[ií]a|seg[uú]n mercado|s\/m|precio de mercado|consultar)\b/i;
@@ -72,7 +80,7 @@ export function review(draft,itemId,change){
     if(typeof change.description==='string')x.description=change.description.trim().slice(0,240);
     if(change.priceMinor!==undefined){const v=Number(change.priceMinor);x.priceMinor=Number.isInteger(v)&&v>0?v:null;x.priceConfirmed=x.priceMinor!==null}
     if(change.confirmPrice===true&&x.priceMinor!==null)x.priceConfirmed=true;
-    if(Array.isArray(change.allergens)){x.allergens=[...new Set(change.allergens.map(String))];x.allergensStatus='confirmado'}
+    if(Array.isArray(change.allergens)){x.allergens=[...new Set(change.allergens.map(String))].filter(k=>ALLERGEN_LABEL.has(k));x.allergensStatus='confirmado'}
     if(change.keepAllergensUnconfirmed===true){x.allergens=[];x.allergensStatus='sin-confirmar-visible'}
     if(change.removed!==undefined)x.removed=change.removed===true;
     if(change.daily===true){x.flags=[...new Set([...x.flags.filter(f=>f!=='precio-ilegible'),'plato-del-dia'])];x.priceMinor=null;x.priceConfirmed=true}
@@ -90,6 +98,7 @@ export function blockers(draft){
   for(const s of draft.sections)for(const it of s.items){
     if(it.removed)continue;
     if(!it.name)out.push({code:'nombre',itemId:it.id,message:'Plato sin nombre.'});
+    if(it.flags.includes('revisar-texto')&&/\d/.test(it.name))out.push({code:'texto',itemId:it.id,message:`${it.name}: el nombre parece llevar restos del precio; corrígelo.`});
     if(!it.priceConfirmed&&!it.flags.includes('plato-del-dia'))out.push({code:'precio',itemId:it.id,message:`${it.name||'Plato'}: confirma el precio.`});
     if(it.allergensStatus==='sin-confirmar')out.push({code:'alergenos',itemId:it.id,message:`${it.name||'Plato'}: confirma los alérgenos o déjalos marcados «sin confirmar».`});
     if((count.get(slug(it.name))||0)>1)out.push({code:'repetido',itemId:it.id,message:`${it.name}: aparece más de una vez; quita el que sobra o cámbiale el nombre.`});
@@ -112,4 +121,32 @@ export function toCatalog(draft){
     }
   });
   return {catalog:{revision:1,categories,items},dishes,menuDate:draft.menuDate};
+}
+
+/* «Añadir a la carta» del Studio: solo con `blockers` vacío. Los platos entran OCULTOS en la web
+   (`enabled:false`) y en estado 'draft' del catálogo FS02; hacerlos visibles es un paso aparte del dueño.
+   No toca los platos que ya había. Guarda el catálogo con su revisión (si otra sesión guardó antes: conflicto). */
+export const priceText=minor=>minor===null||minor===undefined?'':(minor/100).toFixed(2).replace('.',',')+' €';
+export function allergenText(it){
+  if(it.allergensStatus!=='confirmado')return 'Alérgenos sin confirmar: pregunta al equipo';
+  return it.allergens.length?it.allergens.map(k=>ALLERGEN_LABEL.get(k)).join(', '):'Sin alérgenos declarados';
+}
+export function toStudio(draft,{dishes=[],catalog=null}={}){
+  const pending=blockers(draft);if(pending.length)return {ok:false,blockers:pending};
+  const base=normalizeAdmin(catalog);let admin=base;
+  const taken=new Set((dishes||[]).map(d=>d&&d.id).filter(Boolean));const added=[];
+  for(const s of draft.sections){
+    const live=s.items.filter(it=>!it.removed);if(!live.length)continue;
+    const c=upsertCategory(admin,{id:s.id,labels:{es:s.title}});if(!c.ok)continue;admin=c.value;
+    for(const it of live){
+      let id=`m04-${c.id}-${slug(it.name)}`.slice(0,80),k=2;while(taken.has(id))id=`m04-${c.id}-${slug(it.name)}-${k++}`.slice(0,80);taken.add(id);
+      const daily=it.flags.includes('plato-del-dia');
+      added.push({id,name:it.name,short:it.description,meta:s.title,price:daily?'Según mercado':priceText(it.priceMinor),
+        allergens:allergenText(it),allergenKeys:it.allergensStatus==='confirmado'?[...it.allergens]:[],allergensStatus:it.allergensStatus,
+        enabled:false,source:{module:'M04',menuDate:draft.menuDate}});
+      const r=setItem(admin,id,{categoryId:c.id,state:'draft',featured:false});if(r.ok)admin=r.value;
+    }
+  }
+  const saved=commit(base,admin,base.revision);
+  return {ok:true,dishes:[...(dishes||[]),...added],catalog:saved.value,added:added.length};
 }

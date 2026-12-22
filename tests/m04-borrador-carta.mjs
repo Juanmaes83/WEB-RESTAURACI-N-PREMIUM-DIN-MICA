@@ -65,7 +65,10 @@ t('no se publica hasta revisar: fecha de la carta, precios, alérgenos y repetid
   d=D.review(d,dupe.id,{removed:true});
   for(const it of all){
     if(it.id===dupe.id)continue;
-    if(/Arroz/.test(it.name))d=D.review(d,it.id,{priceMinor:2100});
+    if(/Arroz/.test(it.name)){
+      assert.ok(D.blockers(d).some(x=>x.code==='texto'&&x.itemId===it.id),'restos del precio en el nombre: hay que corregirlo');
+      d=D.review(d,it.id,{priceMinor:2100,name:'Arroz negro'});
+    }
     else if(/Pescado/.test(it.name))d=D.review(d,it.id,{daily:true});
     else if(/Entrecot/.test(it.name))d=D.review(d,it.id,{priceMinor:2200});
     else d=D.review(d,it.id,{confirmPrice:true});
