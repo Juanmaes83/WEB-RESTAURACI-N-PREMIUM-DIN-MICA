@@ -71,3 +71,11 @@ Todo lo demás (alérgenos revisados por cocina, QR estable y A4, club, reseñas
 - **C10:** falta ganar 7 de 8 respuestas en Producción.
 - **C11:** falta probar la convivencia en un local del piloto con su TPV real.
 - **C03:** la frase es verdad en el código para el pedido de recogida; falta reconfirmar la cifra del rival y la decisión sobre los datos del cliente.
+
+## Dormida en Producción (Lote C, 22/12/2026)
+
+- Precio 29/49/79 € aprobado por Juan por ahora, no definitivo: se mantiene en `offer-model.js`, pero **no se pinta en Producción hasta lanzar**.
+- Interruptor de servidor `VISITA_TEST=1`, apagado por defecto y nunca en Producción (`POST /api/quotes {action:'visita-status'}`). Sin él, `visita.html` dice «Hoja interna: no disponible en este entorno», no pinta precios y no carga ninguna carta. Error, sin red o respuesta dudosa → apagada.
+- Se mantiene además el filtro de dominio anterior (`allowedHost`), que por sí solo no bastaba: las direcciones de despliegue de Producción (`…-juanma-espinosas-projects.vercel.app`) lo pasaban.
+- Sin migración.
+- **Queda a la vista:** el archivo `offer-model.js` (con las cifras) se puede descargar a mano en Producción, como todo el código del repositorio, que además es público.

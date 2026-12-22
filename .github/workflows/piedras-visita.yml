@@ -10,6 +10,7 @@ on:
       - 'menu-audit.js'
       - 'offer-model.js'
       - 'project-model.js'
+      - 'server/commerce-http.mjs'
       - 'tests/piedras-visita.mjs'
       - 'audit-review.js'
       - 'tests/m05-informe.mjs'
