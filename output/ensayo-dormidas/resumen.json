@@ -1,0 +1,122 @@
+{
+  "base": "https://restaurant-class20-review-b3xjsc30i-juanma-espinosas-projects.vercel.app",
+  "at": "2026-12-22T15:27:47.045Z",
+  "checks": [
+    {
+      "name": "qr-status encendido",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "espera-status encendido",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "visita-status encendido",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "reservas-ensayo-status encendido",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "M03 qr resuelve",
+      "pass": true,
+      "detail": "{\"status\":200,\"ok\":true,\"projectId\":\"4b62fea3-26d2-4e49-baaf-cfbb987b692f\",\"label\":\"Mesa ensayo 22-12\",\"destination\":\"mesa\",\"url\":\"/mesa.html?r=4b62fea3-26d2-4e49-baaf-cfbb987b692f&c=074da6e12b158ec9\"}"
+    },
+    {
+      "name": "M03 otro local no resuelve",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "name": "M08 primera llamada crea",
+      "pass": true,
+      "detail": "{\"status\":201,\"ok\":true,\"call\":{\"kind\":\"camarero\",\"status\":\"enviado\",\"fresh\":true,\"reminded\":false,\"waitingSeconds\":0},\"label\":\"Mesa ensayo 22-12\"}"
+    },
+    {
+      "name": "M08 segunda llamada no duplica",
+      "pass": true,
+      "detail": "{\"status\":200,\"ok\":true,\"call\":{\"kind\":\"camarero\",\"status\":\"enviado\",\"fresh\":false,\"reminded\":false,\"waitingSeconds\":0},\"label\":\"Mesa ensayo 22-12\"}"
+    },
+    {
+      "name": "M08 la mesa ve su aviso",
+      "pass": true,
+      "detail": "{\"status\":200,\"ok\":true,\"label\":\"Mesa ensayo 22-12\",\"calls\":[{\"kind\":\"camarero\",\"status\":\"enviado\",\"waitingSeconds\":1}]}"
+    },
+    {
+      "name": "C05 apuntarse",
+      "pass": true,
+      "detail": "{\"status\":201,\"ok\":true,\"entry\":{\"ticket\":\"4de92d6f-440d-409f-bda9-96ba35c77d8b\",\"status\":\"waiting\",\"guest\":\"Ensayo ficticio\",\"party\":2,\"ahead\":0,\"table\":null,\"graceSeconds\":null}}"
+    },
+    {
+      "name": "C05 reintento no duplica",
+      "pass": true,
+      "detail": "{\"status\":200,\"ok\":true,\"entry\":{\"ticket\":\"4de92d6f-440d-409f-bda9-96ba35c77d8b\",\"status\":\"waiting\",\"guest\":\"Ensayo ficticio\",\"party\":2,\"ahead\":0,\"table\":null,\"graceSeconds\":null}}"
+    },
+    {
+      "name": "q-mesa 390px sin errores ni desborde",
+      "pass": true,
+      "detail": "/mesa.html?r=4b62fea3-26d2-4e49-baaf-cfbb987b692f&c=074da6e12b158ec9 · Mesa ensayo 22-12 Ver la carta Llamar al camarero Aviso enviado hace menos de un minuto. Te avisamos aquí cuando esté en camino. Pedir la cuenta Dejar tu opinión"
+    },
+    {
+      "name": "q-opinion 390px sin errores ni desborde",
+      "pass": true,
+      "detail": "/opinion.html?r=4b62fea3-26d2-4e49-baaf-cfbb987b692f · ¿Qué tal en el restaurante? Tu opinión nos ayuda a mejorar y ayuda a otras personas a elegir. Escribir al restaurante en privado Cuéntanos qué tal fue Si quieres respuesta Acepto que el restaurante use este mensaje y mi contacto solo para r"
+    },
+    {
+      "name": "espera 390px sin errores ni desborde",
+      "pass": true,
+      "detail": "/espera.html?r=4b62fea3-26d2-4e49-baaf-cfbb987b692f · Lista de espera · el restaurante Si el local está completo, apúntate y te avisamos aquí cuando haya mesa. El orden es el de llegada; no damos horas. null Nombre o alias Personas Apuntarme No pedimos teléfono ni correo. Deja esta página abie"
+    },
+    {
+      "name": "visita 390px sin errores ni desborde",
+      "pass": true,
+      "detail": "/visita.html · PRECIO PROVISIONAL · Decidido el 21/12/2026. No es una oferta: falta la aprobación final. 1 · ENSEÑAR ANTES DE COBRAR (C01) Tu carta, en tu móvil No te vendo una web: te enseño la tuya. Abre la carta publicada del local y el borrador del in"
+    },
+    {
+      "name": "reservas 390px sin errores ni desborde",
+      "pass": true,
+      "detail": "/reservas.html?reservas=ensayo&r=4b62fea3-26d2-4e49-baaf-cfbb987b692f · Food Studio · demo Reservas Señal OPERACIONES · DEMO LOCAL Un solo libro. Todos los canales. Centraliza web, teléfono, walk-in y marketplace por local. Reutiliza las mesas, la disponibilidad y la cancelación ya implementadas en Class 41. DE"
+    },
+    {
+      "name": "prepago 390px sin errores ni desborde",
+      "pass": true,
+      "detail": "/prepago.html?reservas=ensayo&r=4b62fea3-26d2-4e49-baaf-cfbb987b692f · Food Studio · demo Reservas Señal ANTI-NO-SHOW · SIN COBROS REALES La política, antes que el pago. Define una señal fija, por comensal o porcentual. El visitante ve el importe y las condiciones antes de registrar una solicitud simulada. SIM"
+    },
+    {
+      "name": "q-mesa 1280px sin errores ni desborde",
+      "pass": true,
+      "detail": "/mesa.html?r=4b62fea3-26d2-4e49-baaf-cfbb987b692f&c=074da6e12b158ec9 · Mesa ensayo 22-12 Ver la carta Llamar al camarero Aviso enviado hace menos de un minuto. Te avisamos aquí cuando esté en camino. Pedir la cuenta Dejar tu opinión"
+    },
+    {
+      "name": "q-opinion 1280px sin errores ni desborde",
+      "pass": true,
+      "detail": "/opinion.html?r=4b62fea3-26d2-4e49-baaf-cfbb987b692f · ¿Qué tal en el restaurante? Tu opinión nos ayuda a mejorar y ayuda a otras personas a elegir. Escribir al restaurante en privado Cuéntanos qué tal fue Si quieres respuesta Acepto que el restaurante use este mensaje y mi contacto solo para r"
+    },
+    {
+      "name": "espera 1280px sin errores ni desborde",
+      "pass": true,
+      "detail": "/espera.html?r=4b62fea3-26d2-4e49-baaf-cfbb987b692f · Lista de espera · el restaurante Si el local está completo, apúntate y te avisamos aquí cuando haya mesa. El orden es el de llegada; no damos horas. null Nombre o alias Personas Apuntarme No pedimos teléfono ni correo. Deja esta página abie"
+    },
+    {
+      "name": "visita 1280px sin errores ni desborde",
+      "pass": true,
+      "detail": "/visita.html · PRECIO PROVISIONAL · Decidido el 21/12/2026. No es una oferta: falta la aprobación final. 1 · ENSEÑAR ANTES DE COBRAR (C01) Tu carta, en tu móvil No te vendo una web: te enseño la tuya. Abre la carta publicada del local y el borrador del in"
+    },
+    {
+      "name": "reservas 1280px sin errores ni desborde",
+      "pass": true,
+      "detail": "/reservas.html?reservas=ensayo&r=4b62fea3-26d2-4e49-baaf-cfbb987b692f · Food Studio · demo Reservas Señal OPERACIONES · DEMO LOCAL Un solo libro. Todos los canales. Centraliza web, teléfono, walk-in y marketplace por local. Reutiliza las mesas, la disponibilidad y la cancelación ya implementadas en Class 41. DE"
+    },
+    {
+      "name": "prepago 1280px sin errores ni desborde",
+      "pass": true,
+      "detail": "/prepago.html?reservas=ensayo&r=4b62fea3-26d2-4e49-baaf-cfbb987b692f · Food Studio · demo Reservas Señal ANTI-NO-SHOW · SIN COBROS REALES La política, antes que el pago. Define una señal fija, por comensal o porcentual. El visitante ve el importe y las condiciones antes de registrar una solicitud simulada. SIM"
+    }
+  ],
+  "waitTicket": "4de92d6f-440d-409f-bda9-96ba35c77d8b"
+}

@@ -137,3 +137,51 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 - **Supabase:** protección de contraseñas filtradas y revisar la app externa autorizada el 17/12.
 - **Repo:** volver a hacerlo privado (hoy es público).
 - **Otros:** licencia comercial de la previsión del tiempo (Open-Meteo o MET Norway); WhatsApp de empresa, Instagram profesional y clave del AI Gateway (M12).
+
+## 7. Bucle del 22/12/2026, tarde (ensayo de lo dormido y piedras)
+
+Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. Todo lo encendido se apagó y se retiró al terminar.
+
+**#298 y #299:** limpias y con los checks en verde (4/4 y 11/11). **No se fusionan:** faltan la auditoría de Muse y el OK de Juan (decisión de Juan).
+
+**Ensayo de lo dormido en Preview + sandbox** (detalle en `docs/ENSAYO-DORMIDAS-22-12.md`):
+- **Lado público: 23/23** en la Preview `900407e`.
+  - QR por mesa (M03) y llamada al camarero (M08), sin duplicar.
+  - Lista de espera (C05): mismo ticket al repetir.
+  - Hoja de visita.
+  - Reservas de ensayo.
+  - Prepago, a 390 y 1280 px.
+- **Lado del dueño, en Postgres del sandbox con la identidad del dueño:**
+  - M08: pasa a «en camino» y no deja volver atrás.
+  - C05: la oferta de mesa con su plazo, que el cliente vio («Mesa 4 · 4:31»).
+  - M17: la regla de 90 minutos rechaza la doble reserva (primera vez probada) y guarda el historial.
+  - Otro usuario no ve nada.
+  - M06, M18 y M20 se ejecutan, y anon no puede.
+- **Un defecto real:** la página de espera mostraba «null». Arreglado en **#300** (borrador; la prueba falla sin el arreglo).
+- **Limpieza:**
+  - sandbox otra vez en 3 proyectos y 1 publicación, sin tablas ni funciones de ensayo;
+  - las 7 variables de la rama, a «0» con la nota «borrar».
+
+**Piedras** (detalle en `docs/PIEDRAS-PENDIENTES-22-12.md`):
+- **M13 configurador:** **#301** (borrador), con modelo, página dormida (`CONFIGURADOR_TEST`) y 9/9 + 4/4 en local.
+- **M04 alta desde foto:** **#302** (borrador).
+  - Modelo del borrador de carta: 6/6 en local.
+  - **Pantalla de revisión en el Studio** (panel Pedido, `?tienda=ensayo`): 8/8 e2e en el Studio real, en local.
+  - Los platos entran ocultos y en borrador FS02.
+  - Aún no lee fotos.
+- **M07:** casi entero en `main`. **Contradicción con la ficha:** mandar a Google solo las buenas es filtrar reseñas y Google lo prohíbe. Se mantiene «lo mismo para todos».
+- **M10, M11, M12, M14, M19, C09/M21:** auditoría y diseño, sin código. M11 y M19 están bloqueadas por sus propias condiciones.
+- **M16:** la rama `feat/legal-cookies-calc` está preparada, con 9 datos del titular por rellenar. No se publica.
+
+**Decisión de Juan (nueva):**
+1. Fusionar #298, #299, #300, #301 y #302, tras Muse.
+2. M04: lector de texto, `tesseract.js` o un servicio.
+3. M07: corregir la ficha.
+4. M10: oferta piloto y si el precio deja de ser provisional.
+5. M11: base legal de la prospección y Krabat.
+6. M12: cuentas de empresa y clave.
+7. M14: herramienta y permiso para generar.
+8. M19: cuándo se construye la reserva pública.
+9. C09/M21: proveedor de dominios.
+10. M16: datos del titular.
+11. Borrar las 7 variables de ensayo en Vercel.
