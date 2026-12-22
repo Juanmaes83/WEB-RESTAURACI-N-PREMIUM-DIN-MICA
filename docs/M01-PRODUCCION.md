@@ -210,7 +210,15 @@ En cada paso, la señal para seguir y la de apagar.
 | 3 · Pedido de recogida y pago con 4242 | Pedido `R0D5BC5A693` (con cero), 12,00 €, **cobrado** | `orders.payment = captured`; un intento de pago `captured 1200`. **Un solo** aviso de Stripe en `payment_events` (09:16:14 UTC). Sin errores en Vercel |
 | 4 · Cocina | Aceptado → en preparación → listo → recogido | `kitchen_orders` `picked_up` v5; **una sola** entrada en cocina; aviso a cocina entregado en 4 s (09:16:14 → 09:16:18) |
 | 5 · Club | **No probado:** las altas están cerradas | — |
-| 6 · Repetición al día siguiente | **Pendiente** (22/12) | — |
+| 6 · Repetición al día siguiente | **Superado (22/12):** pasos 1 y 2 (Claude, solo lectura) y paso 4 (Juan, solo mirar), con el mismo resultado | Por Juan en la Bandeja: `R0D5BC5A693` sigue en «recogido», sin pedidos nuevos ni duplicados. Claude no pudo consultar la base: el conector no tiene permiso en Producción |
+
+**Repetición del 22/12 (pasos 1 y 2: Claude, navegador de escritorio, solo lectura; paso 4: Juan, con su sesión, solo mirar):**
+- **1 · Portada:** carga sin errores de consola. Muestra la demo LÚMINA, como es de esperar en `/`.
+- **2 · Carta:** «Casa Prueba M01» con 3 platos ficticios: Arroz de prueba 12,00 €, Ensalada de prueba 8,50 €, Tarta de prueba 4,00 €. Sin alérgenos en pantalla y sin errores de consola. El texto visible no muestra datos de la demo. Los nombres y precios de los 3 se leyeron en los datos que sirve `/api/quotes`; en pantalla se vieron el detalle de Arroz y el de Ensalada.
+- **4 · Cocina:** **pasa.** Juan miró la Bandeja de pedidos el 22/12: `R0D5BC5A693` sigue en «recogido», sin pedidos nuevos ni duplicados. No se cambió ningún estado.
+- **No se cumple «sin tocar nada»:** tras la prueba del 21/12 (09:16 UTC) hubo 14 despliegues de Producción, con cambios de código (#269, #271–#274 entre otros). Producción sirve `0214b85` (#285, 21/12 20:26 UTC). El 22/12 no había ninguno nuevo al comprobarlo.
+- **Visto en la carta, fuera del texto visible:** el primer bloque JSON-LD y las etiquetas `twitter:title` y `twitter:description` siguen diciendo «LÚMINA»; `canonical` apunta a la portada y `og:url` vale `undefined`. La página lleva `noindex`. **No hace fallar el paso 6** (lo visible es correcto); va como arreglo aparte, ver §7.5.
+- **Menor:** en el detalle del plato quedan «La historia», «Elaboración» y «Nota del chef» vacíos.
 
 **Otros datos de la prueba:**
 - Antes hubo otro pedido (`R324EA91014`) que se quedó sin pagar y ya caducó. No se cobró nada y no llegó a cocina.
@@ -220,10 +228,12 @@ En cada paso, la señal para seguir y la de apagar.
 
 **Encendido para un solo local y con cobro de prueba de punta a punta: comprobado el 21/12.**
 
-**No está cerrado según el criterio de la ficha.** Falta:
-- el paso 6, repetir al día siguiente;
-- el paso 5, Club, que necesita abrir altas;
-- que la prueba la repita una persona sin acceso técnico;
+**Cerrado el 22/12, también en persistencia** (decisión de Juan): el paso 6 repite los pasos 1, 2 y 4 al día siguiente con el mismo resultado, y el pedido sigue guardado y recogido, sin duplicados.
+
+**Fuera del cierre, a la vista:**
+- el paso 5, Club, sigue sin probar porque las altas están cerradas;
+- la prueba no la ha repetido una persona sin acceso técnico;
+- la persistencia la comprobó Juan en la Bandeja, no una consulta a la base.
 
 **Riesgos que quedan:**
 - **Clave de prueba:** Stripe sigue en modo de prueba. Pasar a clave real es otra decisión, fuera de M01.
@@ -240,7 +250,13 @@ Cada uno salió de un fallo o riesgo visto en el encendido. Todos se fusionaron 
 | #273 | **Los fallos de Stripe no dejaban rastro en Vercel.** Ahora `/api/connect`, el pago del pedido y el webhook escriben una línea JSON con la operación, el estado, el código y el `request-id` de Stripe. El mensaje va recortado, con correos, teléfonos, claves y tokens tapados | Prueba con la forma real de los errores de Stripe. Aún no se ha visto una línea real en Vercel |
 | #274 | **Las plantillas LÚMINA y MAREA copian datos inventados al proyecto** (nombre, dirección, horario, correo, cita del chef). Ahora Studio avisa al abrir y pide confirmación al publicar. Cancelar no publica. Es un aviso, no un bloqueo | Prueba e2e en Chrome |
 
-**Siguen sin cubrir:**
+### 7.5 Arreglo aparte: metadatos de la demo en la carta publicada (visto el 22/12)
+
+- **Qué pasa:** en la carta de Casa Prueba M01 (`?restaurantSite=…`), el primer bloque JSON-LD y `twitter:title` / `twitter:description` siguen diciendo «LÚMINA»; `og:url` vale `undefined` y `canonical` apunta a la portada. Al compartir el enlace, la vista previa puede salir con la marca de la demo. La pestaña dice «LÚMINA» un instante al cargar.
+- **Por qué no lo cubrió #272:** #272 neutralizó el título, `og:title`, la descripción y un JSON-LD del HTML de partida; quedan estas etiquetas.
+- **Estado:** pendiente, en su propia PR. No bloquea M01.
+
+**Siguen sin cubrir (de §7.4):**
 - las fotos de las plantillas;
 - las secciones vacías siguen mostrando su título (por ejemplo, «01 / Filosofía»);
 - los botones «Reservar» de la web publicada no se han comprobado para el local.
