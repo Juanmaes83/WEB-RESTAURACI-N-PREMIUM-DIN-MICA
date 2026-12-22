@@ -149,7 +149,11 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
 
 **Piedras** (detalle en `docs/PIEDRAS-PENDIENTES-22-12.md`):
 - **M13 configurador:** **#301** (borrador), con modelo, página dormida (`CONFIGURADOR_TEST`) y 9/9 + 4/4 en local.
-- **M04 alta desde foto, primer tramo:** **#302** (borrador). Borrador de carta revisable e invisible, 6/6 en local. Aún no lee fotos.
+- **M04 alta desde foto:** **#302** (borrador).
+  - Modelo del borrador de carta: 6/6 en local.
+  - **Pantalla de revisión en el Studio** (panel Pedido, `?tienda=ensayo`): 8/8 e2e en el Studio real, en local.
+  - Los platos entran ocultos y en borrador FS02.
+  - Aún no lee fotos.
 - **M07:** casi entero en `main`. **Contradicción con la ficha:** mandar a Google solo las buenas es filtrar reseñas y Google lo prohíbe. Se mantiene «lo mismo para todos».
 - **M10, M11, M12, M14, M19, C09/M21:** auditoría y diseño, sin código. M11 y M19 están bloqueadas por sus propias condiciones.
 - **M16:** la rama `feat/legal-cookies-calc` está preparada, con 9 datos del titular por rellenar. No se publica.

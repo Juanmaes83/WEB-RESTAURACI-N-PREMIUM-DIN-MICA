@@ -4,7 +4,7 @@ Fichas del documento madre que la tarea de hoy pedía completar: M04, M07, M10, 
 
 | Ficha | Hoy | Dónde |
 |---|---|---|
-| **M04** alta desde foto | **Primer tramo en código:** del texto de la carta a un borrador revisable e invisible (6/6) | #302 · `docs/M04-ALTA-DESDE-FOTO.md` |
+| **M04** alta desde foto | **En código:** del texto de la carta a un borrador revisable (6/6) y **pantalla de revisión en el Studio** (8/8 e2e). Los platos entran ocultos y en borrador. Falta el lector de la foto | #302 · `docs/M04-ALTA-DESDE-FOTO.md` |
 | **M13** configurador | **Modelo y página de ensayo dormida** (9/9 y 4/4) | #301 · `docs/M13-CONFIGURADOR.md` |
 | **M07** reseñas | **Ya existe casi entero en `main`.** Hay una contradicción con la ficha (abajo) | Abajo |
 | **M10** comparativa | Cubierta en parte por la hoja de visita (C01–C03, C10–C12). Falta la tabla de tres columnas | Abajo |
