@@ -57,7 +57,9 @@ for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{wi
     await p.route('**/api/kitchen?herramientas=1',r=>{const a=r.request().postDataJSON();
       return r.fulfill({json:a.action==='list'?{ok:true,tools:[{id:'hoja',label:'Hoja de visita'},{id:'calculadora',label:'Calculadora'}]}:{ok:true,source:SOURCE}})});
     await p.goto(BASE+'/',{waitUntil:'domcontentloaded'});
-    await p.evaluate(async()=>{const m=await import('/studio-herramientas.mjs');const d=document.createElement('div');document.body.prepend(d);await m.mount(d,{token:async()=>'prueba'})});
+    await p.evaluate(async()=>{const m=await import('/studio-herramientas.mjs');const d=document.createElement('div');document.body.prepend(d);await m.mount(d,{token:async()=>'prueba',search:'?herramientas=1'})});
+    /* enlace directo: Studio se abre en «Herramientas comerciales» */
+    await p.waitForFunction(()=>document.querySelector('#studio .studio-nav button[data-panel=sales-tools]')?.classList.contains('active'),null,{timeout:30000});
     await p.getByRole('button',{name:'Calculadora'}).click();
     const d=p.locator('dialog[data-sales-tool=calculadora]');await d.waitFor();
     assert.match(await d.locator('[data-result]').innerText(),/sin ellos no hay cuenta/);
