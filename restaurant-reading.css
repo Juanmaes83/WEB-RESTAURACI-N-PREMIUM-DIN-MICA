@@ -28,3 +28,27 @@ html[data-order-bag="open"] #reading-open{display:none}
 #reading-menu.reading-large summary::after{font-size:18px}
 #reading-menu header button{flex:none;white-space:nowrap}
 #reading-menu.reading-large header button{padding-inline:10px}
+
+#reading-menu .paper-tools{margin:14px 0;padding:16px;border:1px solid #d4d7c8;border-radius:14px;background:#f1f1e7}
+#reading-menu .paper-tools :is(label,select,a){display:block;color:#264d40}
+#reading-menu .paper-tools select{font:inherit;width:100%;margin:6px 0;padding:10px;border:1px solid #949c89;background:white;border-radius:8px}
+#reading-menu .paper-tools button{margin:6px 6px 0 0}
+#reading-menu .paper-tools p{font-size:.9em;margin:8px 0}
+#reading-menu .paper-tools img{width:160px;max-width:100%}
+#reading-menu [hidden],#menu-paper{display:none!important}
+@media print{
+  @page{size:A4;margin:16mm}
+  html:has(body.printing-menu),body.printing-menu{display:block!important;position:static!important;height:auto!important;overflow:visible!important;background:white!important;transform:none!important}
+  body.printing-menu>*:not(#menu-paper){display:none!important}
+  body.printing-menu #menu-paper{display:block!important;position:static;color:#173c33;background:white;font:11pt/1.45 system-ui;overflow-wrap:anywhere}
+  #menu-paper header{display:flow-root;position:static;border-bottom:2pt solid;padding-bottom:4mm}
+  #menu-paper img{float:right;width:35mm;height:35mm}
+  #menu-paper h1{font:28pt Georgia;margin:4mm 0}
+  #menu-paper section{display:grid;grid-template-columns:1fr auto;gap:1mm 5mm;break-inside:avoid;padding:3mm 0;border-bottom:1px solid #abb8ae}
+  #menu-paper section strong{min-width:0}
+  #menu-paper section b{max-width:60mm;text-align:right}
+  #menu-paper section :is(small,p){grid-column:1/-1;margin:0}
+  #menu-paper .takeaway-note{padding:4mm;border:1pt solid #45665d;color:#173c33;background:white;margin-top:8mm;break-inside:avoid}
+  #menu-paper.table-code{text-align:center}
+  #menu-paper.table-code img{float:none;width:95mm;height:95mm}
+}

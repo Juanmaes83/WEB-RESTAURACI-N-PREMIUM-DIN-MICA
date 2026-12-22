@@ -242,7 +242,28 @@
       if (!response.ok || !data.ok) fail(response.status === 404 ? 'Esta web todavía no está publicada.' : 'La web no está disponible ahora mismo. Inténtalo en unos minutos.');
       if (idPattern.test(data.projectId || '')) document.documentElement.dataset.restaurantId = data.projectId;
       for (const [ref, url] of Object.entries(data.media || {})) if (/^https:\/\//.test(url)) mediaUrls.set(ref, url);
-      return {config: model.toRuntime(data.snapshot).config};
+      const config=model.toRuntime(data.snapshot).config;
+      if(data.projectId?.toLowerCase()===site.toLowerCase()&&Number.isSafeInteger(data.version)&&data.version>0
+          &&Array.isArray(data.kitchen)){
+        const kitchen=await import('./kitchen-review.mjs');
+        kitchen.bindPublication(config.dishes,data.kitchen);
+        /* Enciende la hoja de papel (filtro de cocina, QR, A4) solo cuando el servidor envía la revisión. */
+        window.RestaurantKitchenPaper=true;
+        window.dispatchEvent(new Event('restaurant:kitchen-paper'));
+        kitchen.watchPublication(async signal=>{
+          const response=await fetch('/api/quotes',{method:'POST',signal,cache:'no-store',
+            headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:site,action:'site'})});
+          // 404, otro proyecto u otra versión: la copia abierta ya no es la publicada.
+          // Un error temporal (red, 5xx) no la invalida: solo se retiran las aprobaciones.
+          if(response.status===404)return {stale:true};
+          if(!response.ok)return [];
+          const next=await response.json().catch(()=>null);
+          if(!next?.ok)return [];
+          if(next.projectId!==data.projectId||next.version!==data.version)return {stale:true};
+          return next.kitchen;
+        },config.dishes);
+      }
+      return {config};
     } catch (error) {
       dialog.querySelector('#restaurant-cloud-title').textContent = 'Web no disponible';
       status.textContent = error.message;
@@ -385,7 +406,7 @@
       .catch(() => { /* sin QR de mesa (M03, dormido salvo RESTAURANT_QR_TEST), el Studio funciona igual */ });
     import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin clientes, el Studio funciona igual */ });
-    import('./studio-atencion.mjs').then(m => m.mount(panel, {projectId:draft.id}))
+    import('./studio-atencion.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin Atención 24/7, el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
@@ -425,6 +446,34 @@
   window.RestaurantCloudPreview = {
     publication: publication || site, boot, save, upload, projectUrls,
     /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
+    async loadKitchen(dish){
+      if(!draft||publication||site||params.get('cocina')!=='ensayo'||draft.owner_id!==session?.user?.id)return null;
+      const {recipe}=await import('./kitchen-review.mjs');
+      const saved=model.toRuntime(draft.snapshot).config.dishes.find(d=>d.id===dish.id);
+      if(!saved||recipe(saved)!==recipe(dish))return null;
+      const {id,version}=draft;
+      const query=new URLSearchParams({project_id:'eq.'+id,draft_version:'eq.'+version,
+        dish_id:'eq.'+JSON.stringify(saved.id),order:'seq.desc',limit:'1',
+        select:'approved,allergens,traces,diets,reviewed_at'});
+      const [row]=await request(table('restaurant_kitchen_reviews',query));
+      if(!row||draft?.id!==id||draft.version!==version||draft.owner_id!==session?.user?.id)return null;
+      return {approved:row.approved,contains:row.allergens,traces:row.traces,diets:row.diets,
+        date:row.reviewed_at,recipe:recipe(saved),owner:'Cocina'};
+    },
+    async saveKitchen(dish,record){
+      if(!draft||publication||site||params.get('cocina')!=='ensayo'||draft.owner_id!==session?.user?.id)
+        fail('Solo el propietario puede revisar esta carta de prueba.');
+      if(!await window.RestaurantStudioConfig.flush())fail('Guarda la carta antes de revisar.');
+      const {recipe}=await import('./kitchen-review.mjs');
+      const saved=model.toRuntime(draft.snapshot).config.dishes.find(d=>d.id===dish.id);
+      if(!saved||recipe(saved)!==record.recipe)fail('La receta ha cambiado. Vuelve a revisarla.');
+      const version=draft.version;
+      await request('/rest/v1/restaurant_kitchen_reviews',{method:'POST',prefer:'return=minimal',body:{
+        project_id:draft.id,draft_version:version,dish_id:saved.id,approved:record.approved,
+        allergens:record.contains,traces:record.traces,diets:record.diets
+      }});
+      return version;
+    },
     token, projectId:() => draft?.id || null,
     /* M01 · comprobación de datos de plantilla (la usa el aviso al publicar; expuesta para pruebas) */
     templateLeftovers,
