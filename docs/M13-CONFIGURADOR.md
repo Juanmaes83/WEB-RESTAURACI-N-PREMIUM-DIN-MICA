@@ -57,7 +57,7 @@
 
 **Sin probar / lo que no es:**
 - **No está unido al pedido real** (bolsa de FS07, pedido de FS11 ni cocina de FS12). Las líneas `type:'config'` las desconoce hoy `adaptLine` de FS05, que las conserva marcadas como no soportadas: no se pierden ni se cobran.
-- **No hay editor en Studio:** la plantilla es un archivo. La ficha pide que el local la edite sin ayuda técnica.
+- ~~**No hay editor en Studio**~~: hecho el 23/12 en su propia PR, en borrador (ver «Editor de plantillas en Studio»).
 - Sin local del piloto, sin datos reales y sin medición del ticket medio.
 
 ## Segundo tramo (22/12, noche) — el plato montado entra en el pedido · DORMIDO, en borrador
@@ -104,9 +104,58 @@ Rama `m13/tramo-2-pedido`, apilada sobre #310. Sin Producción, sin cobros reale
 - **Retirado al terminar:** los 2 presupuestos de prueba, la publicación, el proyecto y su registro de revisión, borrados. El sandbox vuelve a tener solo LÚMINA publicada, con 0 presupuestos, 0 pedidos y 0 clientes. `CONFIGURADOR_TEST` de la rama de ensayo (`MmfPxb4YtWP3mlvv`) a «0» con la nota «borrar». La rama de ensayo queda para que Juan decida si se borra. Producción sigue en 503 para `configurador-status`, `m09-status` y `m04-status`.
 - **Observación menor (sin arreglar):** en la bolsa, la línea sin foto deja a la izquierda el hueco de la miniatura, igual que los menús sin foto.
 
-**Sin probar:** sin editor en Studio: la plantilla sigue siendo un dato que se escribe a mano.
+**Sin probar:** ~~sin editor en Studio~~: el editor está en su propia PR, en borrador y apilada sobre esta (ver la sección siguiente).
 
 **Decisión de Juan:**
 1. Qué local del piloto y qué plato (pasta, hamburguesa o pizza) serían la primera plantilla real, con precios y alérgenos confirmados por su cocina.
-2. ~~Conexión con bolsa, pedido y cocina~~: hecha en el segundo tramo, en borrador. Queda el editor en Studio (otra PR).
+2. ~~Conexión con bolsa, pedido y cocina~~: hecha en el segundo tramo, en borrador. ~~Queda el editor en Studio~~: hecho el 23/12, en borrador.
 3. Auditoría de Muse y OK para fusionar.
+
+## Editor de plantillas en Studio (23/12) · DORMIDO, en borrador
+
+**REA:** la ficha pide que el local edite su plato para montar **sin ayuda técnica**. Hasta hoy la plantilla era un dato escrito a mano. **Piedra:** el editor de menús combinados (`commerce/combo-studio.mjs`, FS05) y la revisión del alta de M04 (`commerce/menu-draft-studio.mjs`), en el mismo panel Pedido del Studio. **SCULPT:** fuera el JSON. Es un formulario en español, con los errores en palabras del local, y el cálculo sale del mismo contrato que usan el configurador, la bolsa y el servidor.
+
+**Qué hay:**
+- `commerce/configurator-edit.mjs`, el modelo sin DOM:
+  - euros como los escribe un local («1,50», «+0,5 €», vacío = 0);
+  - ids que salen del texto la primera vez y ya no cambian aunque se renombre la opción, porque las bolsas y los pedidos los guardan;
+  - errores que dicen dónde y qué falta: sin nombre, mínimo mayor que el máximo, un paso obligatorio sin opciones libres, opciones repetidas, precios ilegibles;
+  - avisos que no impiden guardar: alérgenos sin confirmar, que el cliente ve como «pendiente de confirmar por el local»;
+  - «desde …» y los alérgenos posibles;
+  - guardar normaliza con `normalizeTemplate` y sube la revisión solo si algo cambia, así la bolsa rehace las líneas viejas con el precio nuevo (`revalidate`).
+- `commerce/configurator-studio.mjs`, en el panel **Pedido** del Studio, con `?tienda=ensayo`:
+  - plantilla nueva, o una copia del ejemplo «Monta tu pasta»;
+  - nombre y precio base;
+  - pasos con «elige de … a …», subir paso y quitar paso;
+  - opciones con suplemento, los 14 alérgenos, «Alérgenos confirmados por el local», «Agotado hoy» y «No combina con»;
+  - una sugerencia final opcional;
+  - un resumen de «así lo verá el cliente»;
+  - quitar una plantilla pide una segunda pulsación.
+  - Guarda `modules.configurator` en el **borrador** del Studio. No publica nada.
+  - Los nombres accesibles van por posición («Paso 2, opción 1 · suplemento»), así no cambian mientras se escribe.
+- **Dormido:** en localhost se monta para las pruebas. Fuera de localhost, solo si el servidor responde `configurador-status` encendido: `CONFIGURADOR_TEST=1` y nunca en Producción. En Producción el servidor contesta 503 y el editor no aparece.
+- Sin migración, sin cambios en el servidor y sin funciones nuevas en Vercel.
+
+**Validado en local (23/12):**
+- `tests/m13-editor.mjs` **6/6** cubre:
+  - los euros;
+  - los errores en español;
+  - que los ids son estables al renombrar;
+  - que una plantilla guardada vale para el configurador, la bolsa y el servidor, con el mismo precio;
+  - que un cambio de precio sube la revisión y la bolsa rehace la línea;
+  - quitar una plantilla y el aviso de agotado.
+- `tests/m13-editor-e2e.mjs` **12/12**, en Chromium sobre el Studio real, a 390 y 1280 px. Cubre:
+  - dormido si el servidor dice que no;
+  - «Guardar» explica qué falta, no guarda, y el error arreglado se quita al momento;
+  - pasos, opciones, suplementos, alérgenos y sugerencia sin JSON;
+  - «no combina con»;
+  - renombrar no cambia el id, y guardar sube la revisión;
+  - la bolsa de la tienda de ensayo cobra la plantilla guardada: 8 + 3 + 2 = 13 €;
+  - quitar pide confirmación;
+  - sin desborde ni errores en la consola.
+- Capturas en local, en `output/m13-editor/`. No se suben al repo.
+- **Fallo visual encontrado y arreglado antes de la PR:** el estilo del Studio para `label` apila en columna, así que los campos salían como cajas de 190 px de alto. Se resolvió con el mismo blindaje que M04 (`#studio .fs-admin …`).
+
+**Sin probar:** en Preview con el interruptor real. Lo siguiente es un ensayo en una rama, retirado al terminar, cuando Juan y Muse den el OK. Sin datos reales.
+
+**Decisión de Juan:** auditoría de Muse y OK por lote, junto a #311 o después de ella, porque esta PR va apilada sobre #311.
