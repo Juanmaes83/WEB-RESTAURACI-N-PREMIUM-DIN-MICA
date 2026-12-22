@@ -51,6 +51,8 @@ on:
       - 'tests/studio-connect-*.mjs'
       - 'server/tracking.mjs'
       - 'order-tracking.mjs'
+      - 'commerce/repeat-order.mjs'
+      - 'tests/m09-*.mjs'
       - 'seguimiento.html'
       - 'tests/fs13-*.mjs'
       - 'tests/fs09-occupancy-*.mjs'
@@ -194,6 +196,8 @@ jobs:
         run: node tests/order-tracking-ui.mjs
       - name: FS14 · «Mi cuenta» en Chrome
         run: node tests/customer-account-ui.mjs
+      - name: M09 · repetir mi pedido y estado honesto (dormido salvo M09_TEST)
+        run: node tests/m09-repetir.mjs
       - name: Pago online desde la bolsa en Chrome
         run: node tests/online-checkout-ui.mjs
       - name: Dominio y hosting · fase 0 · web pública en Chrome

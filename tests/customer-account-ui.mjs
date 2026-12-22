@@ -11,6 +11,7 @@ async function open(hash=''){
   page.on('dialog',d=>d.accept('BORRAR'));
   await page.route('https://t/**',async r=>{
     const u=new URL(r.request().url());const J=(o,s=200)=>r.fulfill({status:s,contentType:'application/json',body:JSON.stringify(o)});
+    if(u.pathname==='/api/quotes')return J({ok:true,enabled:false});
     if(u.pathname==='/api/restaurant-preview-config')return J({url:'https://t/sb',key:'sb_publishable_x'});
     if(u.pathname==='/sb/auth/v1/otp'){calls.push({otp:JSON.parse(r.request().postData())});return J({})}
     if(u.pathname==='/api/orders'){const b=JSON.parse(r.request().postData());calls.push({auth:r.request().headers().authorization,...b});
