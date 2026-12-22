@@ -99,6 +99,42 @@ try{
     await ctx.close();
   });
 
+  /* Muse: respuesta diferida. Mientras el servidor no contesta no hay botones; dormida, nunca llegan a pintarse */
+  for(const [label,reply,expect] of [
+    ['dormida (404 qr)',{status:404,body:{status:404,ok:false,reason:'qr'}},'asleep'],
+    ['encendida',{status:200,body:{ok:true,label:'Mesa 7',calls:[]}},'ready'],
+    ['error del servidor',{status:500,body:{ok:false}},'off']]){
+    await ok(`mesa · respuesta diferida, ${label}: ningún botón de llamada antes de confirmar`,async()=>{
+      const ctx=await browser.newContext({viewport:{width:390,height:800}});const page=await ctx.newPage();
+      const errs=[];page.on('pageerror',e=>errs.push(e.message));
+      let release;const gate=new Promise(r=>release=r);
+      await page.route('**/api/quotes',async route=>{await gate;await route.fulfill({status:reply.status,contentType:'application/json',body:JSON.stringify(reply.body)})});
+      await page.route('**/?restaurantSite=**',route=>route.fulfill({status:200,contentType:'text/html',body:'<p>carta</p>'}));
+      /* cualquier botón de llamada que llegue a existir, aunque sea un instante, queda anotado */
+      await page.addInitScript(()=>{window.__seen=[];new MutationObserver(()=>{for(const b of document.querySelectorAll('button[data-call]'))if(!window.__seen.includes(b.dataset.call))window.__seen.push(b.dataset.call)}).observe(document,{childList:true,subtree:true})});
+      await page.goto(`${BASE}/mesa.html?r=${R}&c=${C}`);
+      await page.waitForFunction(()=>document.documentElement.dataset.mesa==='checking');
+      await page.waitForTimeout(600);
+      assert.equal(await page.locator('button').count(),0);
+      assert.match(await page.textContent('#app'),/Cargando/);
+      assert.deepEqual(await page.evaluate(()=>window.__seen),[]);
+      if(expect==='asleep'){
+        /* antes de salir hacia la carta se mira el estado: nunca hubo botones */
+        await page.evaluate(()=>{addEventListener('beforeunload',()=>sessionStorage.setItem('seen',JSON.stringify(window.__seen)))});
+        release();
+        await page.waitForURL(/restaurantSite=.*carta=lectura/);
+        assert.equal(await page.evaluate(()=>sessionStorage.getItem('seen')),'[]');
+      }else{
+        release();
+        await page.waitForFunction(e=>document.documentElement.dataset.mesa===e,expect);
+        if(expect==='ready'){assert.equal(await page.locator('button[data-call]').count(),2);assert.equal(await page.textContent('h1'),'Mesa 7')}
+        else{assert.equal(await page.locator('button[data-call]').count(),0);assert.match(await page.textContent('#app'),/No se pudo abrir la mesa/);
+          assert.equal(await page.getByRole('button',{name:'Volver a intentarlo'}).count(),1)}
+      }
+      assert.deepEqual(errs,[]);await ctx.close();
+    });
+  }
+
   /* panel del personal con una «base» en memoria que imita PostgREST */
   const ctx=await browser.newContext({viewport:{width:1280,height:900}});const page=await ctx.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

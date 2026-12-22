@@ -2,7 +2,9 @@
    Dos botones, sin registro: «Llamar al camarero» y «Pedir la cuenta». El cliente ve «Aviso enviado» y
    después «En camino» cuando el personal lo marca. Pulsar otra vez no crea otro aviso: se le recuerda
    cuánto lleva esperando (y a los 3 minutos el aviso se reitera una vez, lo decide la base).
-   Enlaces a la carta y a opinar del mismo local. Solo textContent. */
+   Enlaces a la carta y a opinar del mismo local. Solo textContent.
+   Nada se pinta antes de que el servidor confirme la mesa: hasta la primera respuesta solo se ve
+   «Cargando…». Dormida (404 qr) va a la carta sin haber enseñado nunca los botones. */
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const CODE=/^[0-9a-f]{16}$/;
 export const POLL=10000;
@@ -37,22 +39,39 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   const enc=encodeURIComponent(r);
   /* dormido (sin RESTAURANT_QR_TEST, siempre en Producción): la mesa no llama; se va a la carta del local */
   const asleep=d=>{if(d.status===404&&d.reason==='qr'){loc.replace?.(`/?restaurantSite=${enc}&carta=lectura`);return true}return false};
-  root.replaceChildren(title,
-    h('a',{className:'menu',href:`/?restaurantSite=${enc}&carta=lectura`,textContent:'Ver la carta'}),
-    row('camarero'),row('cuenta'),live,
-    h('a',{className:'opinion',href:`/opinion.html?r=${enc}`,textContent:'Dejar tu opinión'}));
-  const paint=()=>{for(const k of ['camarero','cuenta'])notes[k].textContent=describe(k,state[k])};
+  let built=false;
+  const build=()=>{
+    built=true;
+    root.replaceChildren(title,
+      h('a',{className:'menu',href:`/?restaurantSite=${enc}&carta=lectura`,textContent:'Ver la carta'}),
+      row('camarero'),row('cuenta'),live,
+      h('a',{className:'opinion',href:`/opinion.html?r=${enc}`,textContent:'Dejar tu opinión'}));
+    doc.documentElement.dataset.mesa='ready';
+  };
+  /* antes de confirmar: un mensaje, nunca los botones */
+  const notice=(text,retry)=>{
+    const kids=[h('p',{className:'live',textContent:text})];
+    if(retry){const again=h('button',{type:'button',className:'call',textContent:'Volver a intentarlo'});again.onclick=()=>{root.replaceChildren(h('p',{textContent:'Cargando…'}));refresh()};kids.push(again)}
+    root.replaceChildren(...kids);
+  };
+  const paint=()=>{if(built)for(const k of ['camarero','cuenta'])notes[k].textContent=describe(k,state[k])};
   let timer=null;
-  const schedule=()=>{clearTimeout(timer);if((state.camarero||state.cuenta)&&!doc.hidden)timer=setTimeout(refresh,poll)};
+  const schedule=()=>{clearTimeout(timer);if(built&&(state.camarero||state.cuenta)&&!doc.hidden)timer=setTimeout(refresh,poll)};
   async function refresh(){
     try{
       const d=await api({action:'table'});
-      if(!d.ok){if(asleep(d))return;if(d.status===404)live.textContent='Esta mesa ya no está activa. Pide ayuda al personal.';return}
+      if(!d.ok){
+        if(asleep(d)){doc.documentElement.dataset.mesa='asleep';return}
+        const text=d.status===404?'Esta mesa ya no está activa. Pide ayuda al personal.':'No se pudo abrir la mesa. Vuelve a intentarlo.';
+        if(built)live.textContent=text;else{notice(text,d.status!==404);doc.documentElement.dataset.mesa='off'}
+        return;
+      }
+      if(!built)build();
       if(d.label)title.textContent=d.label;
       const open=Object.fromEntries((d.calls||[]).map(c=>[c.kind,c]));
       for(const k of ['camarero','cuenta'])state[k]=open[k]?{...open[k],fresh:false,repeat:false,reminded:state[k]?.reminded||false}:null;
       paint();
-    }catch{}finally{schedule()}
+    }catch{if(!built){notice('Sin conexión. Vuelve a intentarlo.',true);doc.documentElement.dataset.mesa='off'}}finally{schedule()}
   }
   async function press(kind){
     buttons[kind].disabled=true;
@@ -64,8 +83,8 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
     }catch{live.textContent='Sin conexión: el aviso no se ha enviado. Vuelve a intentarlo.'}
     finally{buttons[kind].disabled=false}
   }
-  doc.addEventListener?.('visibilitychange',()=>{if(!doc.hidden)refresh()});
-  doc.documentElement.dataset.mesa='ready';
+  doc.addEventListener?.('visibilitychange',()=>{if(built&&!doc.hidden)refresh()});
+  doc.documentElement.dataset.mesa='checking';
   refresh();
   return {press,refresh,state};
 }
