@@ -51,7 +51,7 @@
 
 ## 3. Decisión de Juan
 
-1. **Lote de documentación** (esta PR), y #257, #196 y #255 cuando Muse las audite.
+1. **#310** (arreglos de M09 y documentación de los ensayos del 23/12): **pendiente de la auditoría de Muse** y después de tu OK. No toca dinero ni la base; la corrección de Muse sobre su descripción está registrada en [`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md). También #257, #196 y #255, cuando Muse las audite. #255 dice en su descripción que no se fusione hasta su aceptación.
 2. **M16, legal y cookies:** razón social, NIF/CIF, domicilio, correo, dominio y quién revisa los textos. Sin eso no se publica.
 3. **M10, oferta:** precio 29/49/79 €/mes provisional (21/12). Faltan IVA, permanencia y qué módulos entran en cada plan.
 4. **Stripe:** cuándo se pasa a clave real, y la cuenta de pagos del local.
