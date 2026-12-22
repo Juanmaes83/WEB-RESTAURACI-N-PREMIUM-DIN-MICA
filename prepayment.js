@@ -48,6 +48,7 @@
 (function () {
   'use strict';
   if (typeof document === 'undefined') return;
+  if (document.documentElement.dataset.ensayo === 'off') return;   /* dormida: sin ?reservas=ensayo */
   const form = document.getElementById('prepayment-form');
   if (!form) return;
   const API = window.RestaurantPrepayment;

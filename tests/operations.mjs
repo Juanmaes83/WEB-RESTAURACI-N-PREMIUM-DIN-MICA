@@ -121,6 +121,19 @@ test('Señal: consentimiento obligatorio y solicitud siempre simulada', () => {
   assert.throws(() => Prepayment.saveRequest(storage, { ...request, paymentRequired: true }), /simuladas sin pago/);
 });
 
+test('Dormidas: reservas-ensayo.js va el primero en las dos páginas y solo ?reservas=ensayo las enciende', () => {
+  const { awake } = require('../reservas-ensayo.js');
+  assert.equal(awake(''), false);assert.equal(awake('?reservas=1'), false);assert.equal(awake('?reservas=Ensayo'), false);
+  assert.equal(awake('?reservas=ensayo'), true);assert.equal(awake('?x=1&reservas=ensayo'), true);
+  for (const page of ['reservas.html', 'prepago.html']) {
+    const head = read(page).split('</head>')[0];
+    assert.match(head, /<meta charset="utf-8"><script src="reservas-ensayo\.js"><\/script>/, page);
+    const first = [...head.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1])[0];
+    assert.equal(first, 'reservas-ensayo.js', `${page}: el interruptor va antes que el resto`);
+  }
+  for (const ui of ['reservations-ledger-ui.js', 'prepayment.js']) assert.match(read(ui), /dataset\.ensayo === 'off'\) return;/, ui);
+});
+
 test('Páginas: estructura responsive, enlaces locales y contrato sin pagos reales', () => {
   for (const page of ['reservas.html', 'prepago.html']) {
     const html = read(page);

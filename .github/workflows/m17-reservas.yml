@@ -7,6 +7,7 @@ on:
       - 'reservations-ledger.js'
       - 'reservations-ledger-ui.js'
       - 'prepayment.js'
+      - 'reservas-ensayo.js'
       - 'operations.css'
       - 'reservas-base.css'
       - 'class41-reservations-*.js'
@@ -33,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: for f in reservations-ledger.js reservations-ledger-ui.js prepayment.js; do node --check "$f"; done
+      - run: for f in reservations-ledger.js reservations-ledger-ui.js prepayment.js reservas-ensayo.js; do node --check "$f"; done
       - name: Ningún archivo de legal entra con M17
         run: |
           ! ls aviso-legal.html privacidad.html condiciones.html cookies.html cookies-consent.js legal-config.js legal-pages.js legal-pages.css calculadora.html tarifas.html 2>/dev/null
