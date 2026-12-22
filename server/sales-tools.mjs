@@ -13,6 +13,7 @@ import {userResolver} from './commerce-http.mjs';
 
 export const TOOLS=Object.freeze({
   hoja:{label:'Hoja de visita',file:'../private/hoja-visita.mjs'},
+  calculadora:{label:'Calculadora',file:'../private/calculadora-valor.mjs'},
 });
 
 export const allowedUsers=(env=process.env)=>new Set(String(env.COMERCIAL_USERS||'').split(',').map(s=>s.trim()).filter(Boolean));

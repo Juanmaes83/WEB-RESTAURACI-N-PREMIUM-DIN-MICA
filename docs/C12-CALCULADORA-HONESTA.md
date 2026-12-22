@@ -4,7 +4,7 @@
 - **El resumen semanal (M20):** ya está en #288, «Tu semana», con cada cifra trazable.
 - **La calculadora:** es esta PR.
 
-`calculadora-valor.html` es **interna** (`noindex,nofollow`, sin enlaces y no enlazada desde el sitio).
+Es una **herramienta comercial de Studio** (desde el 22/12): no hay página pública. Ver «Dentro de Studio».
 
 **No es la calculadora de `feat/legal-cookies-calc`.** Aquella:
 - traía cifras por defecto (600 cubiertos de marketplace, 20 ausencias);
@@ -49,7 +49,14 @@ Nada de eso entra. La piedra pide que la calculadora «se separe y se decida por
 2. **Si la calculadora de la rama de legal se descarta.**
 3. **Cuándo compararla con la cuota (C02).**
 
-## Dormida (Lote C, 22/12/2026)
+## Dentro de Studio, solo con sesión (Lote C, 22/12/2026)
 
-- Interruptor de URL apagado por defecto: solo con `?interna=ensayo` se pinta la calculadora. Sin él, «Página interna. No disponible.».
-- Sin migración, sin precio de Food Studio y sin llamadas a la base. Nadie enlaza a la página.
+Juan rechazó la página suelta con `?interna=ensayo`. Ahora:
+
+- **Uso:** Studio → **«Herramientas comerciales»** → **Calculadora**. Se abre a pantalla completa; se rellenan los números del local y sale el rango con la cuenta entera. «Cerrar» vuelve a Studio.
+- **Misma puerta que la hoja de visita (#294):** `/api/kitchen?herramientas=1`, sesión obligatoria y usuario en `COMERCIAL_USERS`; sin eso, ni la sección ni el JavaScript. El módulo vive en `private/` (no se sirve como archivo).
+- Se retiran `calculadora-valor.html` y el interruptor de URL.
+- Sin precio de Food Studio, como antes: la prueba lo vigila.
+- **Queda a la vista:** el repositorio de GitHub es público; la fórmula se puede leer allí.
+- Va apilada sobre #294: se fusiona después de ella.
+- Prueba `tests/c12-calculadora.mjs` **8/8**: cuenta, puerta y el recorrido dentro de Studio en móvil y escritorio.

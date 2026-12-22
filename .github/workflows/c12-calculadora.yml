@@ -2,8 +2,9 @@ name: C12 · calculadora honesta (sus números, supuestos a la vista, sin precio
 on:
   pull_request:
     paths:
-      - 'calculadora-valor.html'
-      - 'calculadora-valor.mjs'
+      - 'private/calculadora-valor.mjs'
+      - 'server/sales-tools.mjs'
+      - 'studio-herramientas.mjs'
       - 'tests/c12-calculadora.mjs'
       - '.github/workflows/c12-calculadora.yml'
   workflow_dispatch:
@@ -28,5 +29,5 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - run: node --check calculadora-valor.mjs
+      - run: node --check private/calculadora-valor.mjs
       - run: node tests/c12-calculadora.mjs

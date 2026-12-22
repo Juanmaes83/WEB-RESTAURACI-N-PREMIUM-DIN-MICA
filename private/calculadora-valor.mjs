@@ -1,4 +1,5 @@
-/* C12 · Calculadora honesta para la visita (en rama, sin fusionar; interna). NO es la calculadora de la rama de
+/* C12 · Calculadora honesta para la visita · herramienta comercial de Studio (solo con sesión y usuario autorizado:
+   server/sales-tools.mjs; private/ no se sirve como archivo). NO es la calculadora de la rama de
    legal (feat/legal-cookies-calc), que traía cifras por defecto, una reducción de ausencias prometida y un precio propio:
    aquí no hay ningún número nuestro. Solo los que declara el local, supuestos editables a la vista, la fórmula
    completa y un RANGO prudente. Sin precio de Food Studio (no está decidido) y sin promesas. */
@@ -60,9 +61,5 @@ export function mount(root){
     h('p',{class:'warn'},'Interna, para la visita. Sin precio de Food Studio, sin cifras de otros locales y sin porcentajes prometidos.'),form,result);
   update();
 }
-/* Dormida (Lote C, 22/12): sin ?interna=ensayo la página no enseña nada. Interruptor apagado por defecto. */
-export const awake=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('interna')==='ensayo';
-if(typeof document!=='undefined'&&document.getElementById('calc')&&!globalThis.__CALC_TEST__){
-  const root=document.getElementById('calc');
-  if(awake())mount(root);else root.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Página interna. No disponible.'}));
-}
+/* estilos acotados a la herramienta dentro de Studio */
+export const STYLE=`.fs-tool{--fg:#1d1b17;--mute:#5e584d;--line:#d9d3c7;--warn:#8a4b00;--bad:#a1271b;max-width:40rem;margin:0 auto;color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.fs-tool h1{font-size:1.5rem;margin:.6rem 0}.fs-tool fieldset{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:1rem 0;display:grid;gap:.7rem}.fs-tool legend{font-weight:700;padding:0 .3rem}.fs-tool label{display:grid;gap:.25rem;font-size:.95rem}.fs-tool input{font:inherit;font-size:16px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;min-height:44px;width:100%;box-sizing:border-box;background:#fff;color:var(--fg)}.fs-tool .warn{color:var(--warn);border-left:3px solid var(--warn);padding-left:.7rem}.fs-tool .big{font-size:1.6rem;font-weight:700;margin:.4rem 0}.fs-tool .note{color:var(--mute);font-size:.9rem}.fs-tool .bad{color:var(--bad)}`;
