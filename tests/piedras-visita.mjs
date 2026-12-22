@@ -97,7 +97,8 @@ try{
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     let calls=0;
     await page.route('**/api/quotes',async route=>{
-      calls++;const body=JSON.parse(route.request().postData()||'{}');
+      const body=JSON.parse(route.request().postData()||'{}');if(body.action==='site')calls++;
+      if(body.action==='visita-status')return route.fulfill({status:200,contentType:'application/json',body:'{"status":200,"ok":true,"enabled":true}'});
       if(body.action!=='site'||body.restaurantId!==ID)return route.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"reason":"unpublished"}'});
       route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,projectId:ID,version:1,snapshot,media:{}})});
     });
@@ -127,6 +128,35 @@ try{
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
     ok(`página ${label} · sin desbordamiento horizontal`,()=>assert.equal(overflow,false));
     await ctx.close();
+    /* dormida: apagada, con error o con respuesta dudosa, no se pinta precio ni nada de la hoja */
+    for(const [why,reply] of [['apagada',{status:200,body:'{"ok":true,"enabled":false}'}],['Producción (503)',{status:503,body:'{"ok":false,"reason":"local no habilitado en producción"}'}],
+      ['respuesta dudosa',{status:200,body:'{"ok":true,"enabled":"1"}'}],['sin red',null]]){
+      const c2=await browser.newContext(opts);const p2=await c2.newPage();const errs=[];p2.on('pageerror',e=>errs.push(e.message));
+      let sites=0;
+      await p2.route('**/api/quotes',route=>{const b=JSON.parse(route.request().postData()||'{}');if(b.action==='site')sites++;
+        return reply?route.fulfill({...reply,contentType:'application/json'}):route.abort()});
+      await p2.goto(`${BASE}/visita.html?restaurantSite=${ID}`,{waitUntil:'load'});
+      await p2.waitForFunction(()=>document.documentElement.dataset.visit==='asleep',null,{timeout:15000});
+      const tx=await p2.evaluate(()=>document.body.innerText);
+      ok(`dormida ${label} · ${why}: sin precio, sin hoja y sin cargar la carta`,()=>{
+        assert.match(tx,/no disponible en este entorno/);assert.doesNotMatch(tx,/€|PRECIO PROVISIONAL|Recomendado/);
+        assert.equal(sites,0);assert.deepEqual(errs,[]);
+      });
+      await c2.close();
+    }
   }
+  /* la ruta: encendida solo con VISITA_TEST y fuera de Producción */
+  const H=await import('../server/commerce-http.mjs');const {Readable}=await import('node:stream');
+  H.setRpcFactory(()=>async()=>null);
+  const call=async envs=>{const keep={...process.env};Object.assign(process.env,envs);
+    const r={headers:{},statusCode:0,body:'',setHeader(k,v){r.headers[k]=v},end(b){r.body=b}};
+    await H.quotes(Object.assign(Readable.from([Buffer.from(JSON.stringify({restaurantId:ID,action:'visita-status'}))]),{method:'POST',headers:{}}),r);
+    for(const k of Object.keys(envs))if(k in keep)process.env[k]=keep[k];else delete process.env[k];
+    return JSON.parse(r.body)};
+  const pre={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'};
+  ok('ruta · visita-status apagada por defecto, encendida con VISITA_TEST y nunca en Producción',async()=>{});
+  assert.equal((await call(pre)).enabled,false);
+  assert.equal((await call({...pre,VISITA_TEST:'1'})).enabled,true);
+  assert.notEqual((await call({COMMERCE_ENABLED:'1',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTION_RESTAURANTS:ID,VERCEL_ENV:'production',VISITA_TEST:'1'})).enabled,true);
 }finally{await browser.close();server.close()}
 console.log(`PIEDRAS_VISITA_PASS ${pass}`);

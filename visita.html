@@ -80,12 +80,24 @@
 <script src="menu-audit.js"></script>
 <script src="offer-model.js"></script>
 <script>
-(function(){
+(async function(){
   'use strict';
   const O=window.RestaurantOffer,A=window.RestaurantMenuAudit,M=window.RestaurantProjectModel;
   const $=id=>document.getElementById(id);
   const el=(tag,props={},...kids)=>{const n=document.createElement(tag);Object.assign(n,props);for(const k of kids)n.append(k);return n};
 
+  /* Dormida (Lote C, 22/12): el precio provisional no se pinta si el servidor no la enciende (VISITA_TEST,
+     nunca en Producción). Cualquier error o respuesta dudosa → apagada. */
+  const NIL='00000000-0000-4000-8000-000000000000';
+  const site0=new URLSearchParams(location.search).get('restaurantSite');
+  const awake=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(site0||'')?site0:NIL,action:'visita-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!awake){
+    document.getElementById('sheet').replaceChildren(el('p',{className:'blocked',textContent:'Hoja interna: no disponible en este entorno.'}));
+    document.documentElement.dataset.visit='asleep';
+    return;
+  }
   if(!O.allowedHost(location.hostname)){
     document.getElementById('sheet').replaceChildren(el('p',{className:'blocked',textContent:'Hoja interna: solo disponible en Preview.'}));
     document.documentElement.dataset.visit='blocked';
