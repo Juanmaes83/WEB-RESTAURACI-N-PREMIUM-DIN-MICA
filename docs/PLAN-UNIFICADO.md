@@ -102,6 +102,7 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 
 | PR | Estado | Nota |
 |---|---|---|
+| Esta PR (rama `fix/paper-bootsite-aviso`) | Borrador | 22/12: fallo intermitente del check `paper` («Carta, QR y alérgenos», run 51077468905). No estaba en `kitchen-public-pg.mjs` (pasó) sino en `tests/kitchen-public-e2e.mjs`: tras «Actualizar carta» la prueba vuelve a abrir la carta; si `/api/quotes` tarda, Chromium corta esa petición al navegar, `bootSite` cae en su `catch` y la página de prueba no trae `#restaurant-cloud-title`, así que el aviso rompía con `TypeError`. Arreglo en `restaurant-cloud-preview.js`: el aviso crea el título si falta, y una red caída o una petición cortada muestran «La web no está disponible ahora mismo…» en vez del texto del navegador. Caso nuevo determinista (respuesta retenida y nueva navegación; red cortada): falla sin el arreglo y pasa con él. Sin fusionar: espera auditoría de Muse y OK de Juan |
 | #269, #270, #271, #272, #273, #274 | **Fusionadas el 21/12** | Cobros refresca el alta, registro del encendido, la web sin datos de la demo, Studio sin «Preview» con cabecera neutra, errores de Stripe en el registro y aviso de plantillas LÚMINA/MAREA |
 | #266, #267, #268 | **Fusionadas el 21/12** | R5 (un solo local), permiso de lectura de `service_role` y Account Links v2 |
 | #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1, R2 y guion de encendido (#265, tras la auditoría de Muse), una a una con checks en verde |

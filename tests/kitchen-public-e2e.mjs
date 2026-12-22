@@ -31,7 +31,7 @@ try{
     await login();return r.food;
   }});
   const errors=[];
-  let offline=false,gone=false;
+  let offline=false,gone=false,cut=false,slow=null,slowSeen=null;
   async function context(isOwner){
     const c=await b.newContext({viewport:{width:isOwner?900:390,height:820},recordVideo:{dir:out,size:{width:520,height:740}}});
     const p=await c.newPage();
@@ -78,6 +78,13 @@ try{
         return r.fulfill({status:204});
       }
       if(path==='/api/quotes'){
+        if(cut){cut=false;return r.abort('failed')}
+        if(slow){
+          // Respuesta lenta: se retiene hasta que la prueba la suelte; si el visitante ya navegó, no queda a quién responder.
+          const wait=slow,id=req.postDataJSON().restaurantId;
+          slowSeen?.();await wait;
+          return r.fulfill({json:await service.site(id)}).catch(()=>{});
+        }
         if(gone)return r.fulfill({status:404,json:{}});
         if(offline)return r.fulfill({status:503,json:{}});
         const data=await service.site(req.postDataJSON().restaurantId);
@@ -176,6 +183,30 @@ try{
     (await import('/kitchen-review.mjs?late')).watchPublication(async()=>{window.lateChecks++;return []},[]);
   });
   await publicPage.waitForFunction(()=>window.lateChecks>0,null,{timeout:40000});
+  // Respuesta lenta (CI 22/12, run 51077468905): el visitante vuelve a abrir la carta mientras /api/quotes de la
+  // carga anterior sigue sin responder. Chromium corta esa petición, bootSite cae en su catch y esta página no trae
+  // #restaurant-cloud-title: el aviso no puede romper.
+  const visitor=await context(false),site=url+'/?restaurantSite='+row.id+'&carta=lectura';
+  let release;
+  slow=new Promise(r=>release=r);
+  const held=new Promise(r=>slowSeen=r);
+  await visitor.goto(site,{waitUntil:'commit'});
+  await held;
+  slow=slowSeen=null;
+  await visitor.goto(site);
+  release();
+  await visitor.locator('#reading-menu summary').first().click();
+  await visitor.getByText('Contiene · Leche',{exact:true}).waitFor();
+  assert.deepEqual(errors,[]);
+  // Sin red en la primera carga: el visitante ve un aviso claro, no el texto técnico del navegador.
+  cut=true;
+  await visitor.goto(site);
+  const notice=visitor.locator('#restaurant-cloud-dialog');
+  await notice.getByRole('heading',{name:'Web no disponible'}).waitFor();
+  assert.equal(await notice.evaluate(d=>d.open),true);
+  assert.equal(await notice.locator('[role=status]').textContent(),'La web no está disponible ahora mismo. Inténtalo en unos minutos.');
+  await visitor.screenshot({path:out+'/14-unavailable.png'});
+  await visitor.context().close();
   assert.deepEqual(errors,[]);
   for(const [p,name] of [[studio,'11-owner'],[publicPage,'12-visitor']]){
     await p.context().close();await p.video().saveAs(out+'/'+name+'.webm');
