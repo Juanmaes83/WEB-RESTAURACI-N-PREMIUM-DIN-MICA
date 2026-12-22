@@ -121,17 +121,19 @@ test('Señal: consentimiento obligatorio y solicitud siempre simulada', () => {
   assert.throws(() => Prepayment.saveRequest(storage, { ...request, paymentRequired: true }), /simuladas sin pago/);
 });
 
-test('Dormidas: reservas-ensayo.js va el primero en las dos páginas y solo ?reservas=ensayo las enciende', () => {
-  const { awake } = require('../reservas-ensayo.js');
-  assert.equal(awake(''), false);assert.equal(awake('?reservas=1'), false);assert.equal(awake('?reservas=Ensayo'), false);
-  assert.equal(awake('?reservas=ensayo'), true);assert.equal(awake('?x=1&reservas=ensayo'), true);
+test('Dormidas: reservas-ensayo.js va el primero; ?reservas=ensayo solo basta en localhost, fuera manda el servidor', () => {
+  const { asked, local } = require('../reservas-ensayo.js');
+  assert.equal(asked(''), false);assert.equal(asked('?reservas=1'), false);assert.equal(asked('?reservas=Ensayo'), false);
+  assert.equal(asked('?reservas=ensayo'), true);assert.equal(asked('?x=1&reservas=ensayo'), true);
+  assert.equal(local('localhost'), true);assert.equal(local('restaurant-class20-review.vercel.app'), false);
+  assert.match(read('reservas-ensayo.js'), /reservas-ensayo-status/);
   for (const page of ['reservas.html', 'prepago.html']) {
     const head = read(page).split('</head>')[0];
     assert.match(head, /<meta charset="utf-8"><script src="reservas-ensayo\.js"><\/script>/, page);
     const first = [...head.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1])[0];
     assert.equal(first, 'reservas-ensayo.js', `${page}: el interruptor va antes que el resto`);
   }
-  for (const ui of ['reservations-ledger-ui.js', 'prepayment.js']) assert.match(read(ui), /dataset\.ensayo === 'off'\) return;/, ui);
+  for (const ui of ['reservations-ledger-ui.js', 'prepayment.js', 'prepayment-rules.js']) assert.match(read(ui), /dataset\.ensayo !== 'on'\) \{/, ui);
 });
 
 test('Páginas: estructura responsive, enlaces locales y contrato sin pagos reales', () => {

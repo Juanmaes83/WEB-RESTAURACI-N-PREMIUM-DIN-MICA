@@ -1,8 +1,13 @@
 /* Vista operativa demo: combina el libro local con las reservas demo de Class 41. */
-(function () {
+(function main() {
   'use strict';
   const L = window.RestaurantReservationLedger, M = window.RestaurantReservationsModel, P = window.RestaurantReservationsProvider;
-  if (document.documentElement.dataset.ensayo === 'off') return;   /* dormida: sin ?reservas=ensayo */
+  /* dormida salvo confirmación (reservas-ensayo.js): espera a que se decida y arranca solo si está encendida */
+  if (document.documentElement.dataset.ensayo !== 'on') {
+    if (document.documentElement.dataset.ensayo === 'checking') document.addEventListener('reservas:ensayo', (e) => { if (e.detail === true) main(); }, { once: true });
+    return;
+  }
+  document.documentElement.dataset.ensayoStarted = '1';   /* la interfaz arranca solo aquí */
   const form = document.getElementById('reservation-form');
   if (!form || !L || !M || !P) return;
   const $ = (id) => document.getElementById(id);

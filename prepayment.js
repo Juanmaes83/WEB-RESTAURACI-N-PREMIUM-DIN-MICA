@@ -45,10 +45,15 @@
 });
 
 /* La interfaz se inicializa únicamente en prepago.html. */
-(function () {
+(function main() {
   'use strict';
   if (typeof document === 'undefined') return;
-  if (document.documentElement.dataset.ensayo === 'off') return;   /* dormida: sin ?reservas=ensayo */
+  /* dormida salvo confirmación (reservas-ensayo.js): espera a que se decida y arranca solo si está encendida */
+  if (document.documentElement.dataset.ensayo !== 'on') {
+    if (document.documentElement.dataset.ensayo === 'checking') document.addEventListener('reservas:ensayo', (e) => { if (e.detail === true) main(); }, { once: true });
+    return;
+  }
+  document.documentElement.dataset.ensayoStarted = '1';   /* la interfaz arranca solo aquí */
   const form = document.getElementById('prepayment-form');
   if (!form) return;
   const API = window.RestaurantPrepayment;

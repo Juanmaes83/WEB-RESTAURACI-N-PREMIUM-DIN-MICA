@@ -8,6 +8,8 @@ import {summarize} from '../commerce/owner-summary.mjs';
 const text=v=>String(v??'').trim();
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(text(s));
 
+/* M20 dormida (Lote D, 22/12/2026): owner_week es candidata; sin WEEK_SUMMARY_TEST=1, o en Producción, la ruta no existe. */
+export const weekEnabled=(env=process.env)=>env.WEEK_SUMMARY_TEST==='1'&&env.VERCEL_ENV!=='production';
 export function posService({rpc,restaurantId}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   return {
@@ -60,6 +62,12 @@ export function posService({rpc,restaurantId}){
         categories:new Map([['online','Pedidos online']]),inPreparation:day?Number(day.inPreparation):null,
         interactions:day?{quotes:Number(day.quotes)}:null});
       return {...s,state:s.status,status:200,ok:true};   /* state: 'ok' | 'no-data' */
+    },
+    /* M20 · la semana frente a la anterior, solo con lo registrado (función candidata owner_week) */
+    async week({endDate}={}){
+      if(!isDay(endDate))return {status:422,ok:false,reason:'endDate'};
+      const w=await rpc('owner_week',{p_restaurant:restaurantId,p_end:endDate}).catch(()=>null);
+      return w?{status:200,ok:true,...w}:{status:503,ok:false,reason:'unavailable'};
     },
     /* dueño: conciliar el día con el cierre Z del TPV; cada diferencia identificada */
     async reconcile(close={}){

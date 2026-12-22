@@ -7,6 +7,8 @@ on:
       - 'reservations-ledger.js'
       - 'reservations-ledger-ui.js'
       - 'prepayment.js'
+      - 'prepayment-rules.js'
+      - 'tests/c06-*.mjs'
       - 'reservas-ensayo.js'
       - 'server/commerce-http.mjs'
       - 'operations.css'
@@ -17,6 +19,7 @@ on:
       - 'supabase/candidates/restaurant_reservations.sql'
       - 'tests/m17-reservas-*.mjs'
       - 'restaurant-cloud-preview.js'
+      - 'tests/m17-ensayo.mjs'
       - '.github/workflows/m17-reservas.yml'
   workflow_dispatch:
 permissions:
@@ -35,7 +38,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: for f in reservations-ledger.js reservations-ledger-ui.js prepayment.js reservas-ensayo.js; do node --check "$f"; done
+      - run: for f in reservations-ledger.js reservations-ledger-ui.js prepayment.js prepayment-rules.js reservas-ensayo.js; do node --check "$f"; done
       - name: Ningún archivo de legal entra con M17
         run: |
           ! ls aviso-legal.html privacidad.html condiciones.html cookies.html cookies-consent.js legal-config.js legal-pages.js legal-pages.css calculadora.html tarifas.html 2>/dev/null
@@ -51,3 +54,7 @@ jobs:
         run: node tests/m17-reservas-pg.mjs
       - name: M17 · panel de reservas en Studio
         run: node tests/m17-reservas-ui.mjs
+      - name: C06 · reglas de prepago del local (simulación, sin cobros)
+        run: node tests/c06-prepago-reglas.mjs
+      - name: Interruptor de ensayo (nunca en Producción)
+        run: node tests/m17-ensayo.mjs

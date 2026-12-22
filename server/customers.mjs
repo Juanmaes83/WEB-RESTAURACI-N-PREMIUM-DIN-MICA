@@ -7,7 +7,12 @@ import {repeatOrder,PURPOSES} from '../commerce/profile.mjs';
 import {rewardsService} from './rewards.mjs';
 
 const UUID=/^[0-9a-f-]{36}$/i;
-export function customersService({rpc,restaurantId,now=()=>Date.now()}){
+/* M06 dormida (Lote D, 22/12/2026): la función club_repeat es candidata; sin CLUB_REPEAT_TEST=1, o en Producción, ni se llama. */
+export const repeatEnabled=(env=process.env)=>env.CLUB_REPEAT_TEST==='1'&&env.VERCEL_ENV!=='production';
+/* M18 dormida (Lote D, 22/12/2026): customers_reactivation es candidata; sin REACTIVATION_TEST=1, o en Producción,
+   ni se ofrece en Studio ni responde la ruta. */
+export const reactivationEnabled=(env=process.env)=>env.REACTIVATION_TEST==='1'&&env.VERCEL_ENV!=='production';
+export function customersService({rpc,restaurantId,now=()=>Date.now(),env=process.env}){
   if(!UUID.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const who=user=>user?.id?user:null;
   /* FS15: el saldo del club acompaña al perfil (se sincroniza con los pedidos terminados al mirarlo) */
@@ -51,7 +56,9 @@ export function customersService({rpc,restaurantId,now=()=>Date.now()}){
     async club(actor){
       const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
       if(!tries.some(t=>t.ok))return {status:403,ok:false,reason:'role'};
-      return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local()};
+      /* M06: clientes que vuelven (función candidata club_repeat); si aún no existe, el panel sigue sin ese dato */
+      const repeat=repeatEnabled(env)?await rpc('club_repeat',{p_restaurant:restaurantId}).catch(()=>null):null;
+      return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local(),repeat:repeat||null,reactivation:reactivationEnabled(env)};
     },
     async staffSearch(actor,q,{full=false}={}){
       /* los clientes son del restaurante entero: vale el permiso en cualquiera de sus sedes */
@@ -65,6 +72,16 @@ export function customersService({rpc,restaurantId,now=()=>Date.now()}){
         return {status:200,ok:true,rows:[...rows,...extra]};
       }
       return {status:200,ok:true,rows};
+    },
+    /* M18 · propuesta de a quién volver a invitar: solo con permiso de correo vigente; no envía nada */
+    async reactivation(actor,{days=60}={}){
+      const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
+      const a=tries.find(t=>t.ok)||tries[0]||{ok:false,reason:'anonymous'};
+      if(!a.ok)return {status:403,ok:false,reason:a.reason};
+      if(!reactivationEnabled(env))return {status:404,ok:false,reason:'reactivation'};
+      const d=Math.min(365,Math.max(30,Number.parseInt(days,10)||60));
+      const rows=await rpc('customers_reactivation',{p_restaurant:restaurantId,p_days:d}).catch(()=>null);
+      return rows?{status:200,ok:true,days:d,rows}:{status:503,ok:false,reason:'unavailable'};
     }
   };
 }
