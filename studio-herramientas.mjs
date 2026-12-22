@@ -1,0 +1,72 @@
+/* Studio · Herramientas comerciales (Lote C, 22/12/2026). Solo el armazón: sin objeciones, sin cálculos.
+   Pregunta al servidor con la sesión; si el profesional no está autorizado, no se pinta nada.
+   Al pulsar una herramienta, el servidor entrega su módulo (private/), que se abre a pantalla completa. */
+const API='/api/kitchen?herramientas=1';
+
+function h(tag,attrs={},...kids){
+  const n=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n[k]=v;else n.setAttribute(k,v)}
+  for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
+  return n;
+}
+
+export async function call(token,body,fetchImpl=fetch){
+  const t=await token();
+  const r=await fetchImpl(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${t}`},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  return r.ok&&d.ok===true?d:null;
+}
+
+/* el módulo llega como texto y se importa sin dejar copia en una dirección pública */
+async function load(source){
+  const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  try{return await import(url)}finally{URL.revokeObjectURL(url)}
+}
+
+const BASE_CSS='.fs-tools__list{display:flex;flex-wrap:wrap;gap:.6rem}'
+  +'.fs-tools__open{font:inherit;font-weight:600;min-height:48px;padding:.6rem 1.1rem;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}'
+  +'dialog.fs-tool-dialog{width:min(60rem,100vw);max-width:100vw;height:min(100dvh,100%);max-height:100dvh;margin:auto;padding:0;border:0;background:#fbf9f5}'
+  +'dialog.fs-tool-dialog::backdrop{background:rgba(0,0,0,.5)}'
+  +'.fs-tool-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 1rem;background:#1d1b17;color:#fff}'
+  +'.fs-tool-bar button{font:inherit;min-height:44px;padding:.4rem 1rem;border-radius:10px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}'
+  +'.fs-tool-body{padding:1rem 1.25rem 2rem}'
+  +'@media print{body.fs-tool-printing>*:not(dialog.fs-tool-dialog){display:none!important}body.fs-tool-printing dialog.fs-tool-dialog{position:static;width:100%;height:auto;max-height:none}.fs-tool-bar,.fs-tool .no-print{display:none!important}}';
+
+export async function mount(panel,{token,fetchImpl=fetch,doc=document}={}){
+  if(!panel||typeof token!=='function'||panel.dataset.salesTools)return null;
+  panel.dataset.salesTools='checking';
+  const list=await call(token,{action:'list'},fetchImpl).catch(()=>null);
+  if(!list||!Array.isArray(list.tools)||!list.tools.length){delete panel.dataset.salesTools;return null}
+  panel.dataset.salesTools='ready';
+  if(!doc.getElementById('fs-tools-css'))doc.head.append(h('style',{id:'fs-tools-css'},BASE_CSS));
+  const live=h('p',{class:'rs-bill__live',role:'status','aria-live':'polite'});
+  const open=async t=>{
+    live.textContent=`Abriendo ${t.label}…`;
+    try{
+      const d=await call(token,{action:'tool',tool:t.id},fetchImpl);
+      if(!d?.source)throw new Error('sin acceso');
+      const m=await load(d.source);
+      const body=h('div',{class:'fs-tool-body fs-tool'});
+      const dialog=h('dialog',{class:'fs-tool-dialog','aria-label':t.label,'data-sales-tool':t.id},
+        h('div',{class:'fs-tool-bar'},h('strong',{},t.label),h('button',{type:'button',onclick:()=>dialog.close()},'Cerrar')),
+        m.STYLE?h('style',{},m.STYLE):null,body);
+      dialog.addEventListener('close',()=>dialog.remove());
+      doc.body.append(dialog);
+      (m.render||m.mount)(body);
+      dialog.showModal();live.textContent='';
+    }catch{live.textContent=`No se pudo abrir ${t.label}. Vuelve a intentarlo.`}
+  };
+  const box=h('section',{class:'rs-bill','data-sales-tools':'','aria-labelledby':'fs-tools-title'},
+    h('h3',{id:'fs-tools-title'},'Herramientas comerciales'),
+    h('p',{class:'rs-bill__lead'},'Para la visita a un local. Solo las ves tú.'),
+    h('div',{class:'fs-tools__list'},...list.tools.map(t=>h('button',{type:'button',class:'fs-tools__open','data-tool':t.id,onclick:()=>open(t)},t.label))),
+    live);
+  panel.append(box);
+  /* imprimir desde la herramienta: solo sale la herramienta */
+  if(!doc.body.dataset.fsToolPrint){
+    doc.body.dataset.fsToolPrint='1';
+    addEventListener('beforeprint',()=>{if(doc.querySelector('dialog.fs-tool-dialog[open]'))doc.body.classList.add('fs-tool-printing')});
+    addEventListener('afterprint',()=>doc.body.classList.remove('fs-tool-printing'));
+  }
+  return box;
+}
