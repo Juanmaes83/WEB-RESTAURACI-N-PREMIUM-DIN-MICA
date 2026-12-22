@@ -4,6 +4,7 @@
    El cliente es un visitante sin cuenta: el restaurante va en el cuerpo y solo se vende su versión PUBLICADA.
    Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
+import {PRICES as OFFER_PRICES} from '../private/offer-prices.mjs';
 import {factsService} from './facts.mjs';
 import {siteService,storageSigner} from './site.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
@@ -54,6 +55,12 @@ export async function quotes(req,res){
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
+    /* Hoja de visita con precio provisional (Lote C, 22/12): dormida salvo VISITA_TEST, nunca en Producción */
+    if(p.body.action==='visita-status'){
+      /* el precio provisional solo sale del servidor, y solo con la hoja encendida */
+      const on=env('VISITA_TEST')==='1'&&env('VERCEL_ENV')!=='production';
+      return send(res,on?{status:200,ok:true,enabled:true,prices:OFFER_PRICES}:{status:200,ok:true,enabled:false});
+    }
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
     if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled()});

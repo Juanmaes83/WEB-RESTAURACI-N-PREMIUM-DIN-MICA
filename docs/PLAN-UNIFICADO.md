@@ -82,7 +82,7 @@ La rama `feat/reservations-prepaid-pricing` es material de partida de M17, nunca
 ### Fase 4 · Vender
 M10 comparativa y oferta · M11 captación · M12 Atención 24/7 acotada (incluye el antiguo **objetivo C**, Atención 24/7 en español) · M19 canales · M20 panel de valor · M21 dominio, hosting y marketing (#255 es material de partida).
 
-Precios: **19/39/69 €/mes es solo una estimación orientativa, no aprobada por Juan. No se publican.**
+Precios: **29/49/79 €/mes, sin comisiones ni alta: decisión PROVISIONAL de Juan del 21/12** (sustituye a la estimación 19/39/69, nunca aprobada). No es una oferta y no se publica en Producción; IVA, permanencia y reparto de módulos, pendientes. Piedras C01–C03 esculpidas en [`PIEDRAS-C01-C03.md`](PIEDRAS-C01-C03.md).
 
 ### Fase 5 · Escaparate
 M13 configurador · M14 foto a vídeo (incluye el antiguo **objetivo E**, comparador de FS18) · M15 NFC.

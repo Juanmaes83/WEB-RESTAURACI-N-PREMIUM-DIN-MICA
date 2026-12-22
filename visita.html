@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Hoja de visita · borrador interno</title>
+  <!-- Piedras C01–C03 · la visita comercial del piloto. HOJA INTERNA: solo en Preview o en local.
+       Precio PROVISIONAL (21/12/2026): no es una oferta y no se enseña en Producción. -->
+  <style>
+    :root{--bg:#f7f3ec;--fg:#1c1a17;--mute:#6b645a;--line:#d9d1c4;--ok:#2f7a45;--try:#9a6a12;--soon:#8a8378;--accent:#1c1a17}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(52rem,100%);margin:0 auto;padding:1.25rem 1.25rem 3rem}
+    .banner{border:2px solid var(--fg);border-radius:12px;padding:.7rem .9rem;font-weight:600;margin:.5rem 0 1.2rem}
+    h1{font-size:1.6rem;margin:.2rem 0}h2{font-size:1.2rem;margin:2rem 0 .3rem}
+    .step{color:var(--mute);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+    p.lead{margin:.2rem 0 .8rem}.mute{color:var(--mute)}.small{font-size:.88rem}
+    form{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+    input{font:inherit;font-size:16px;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;min-width:min(24rem,100%)}
+    button{font:inherit;padding:.5rem 1rem;border-radius:999px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);cursor:pointer}
+    ol.improvements{padding-left:1.2rem}ol.improvements li{margin:.6rem 0}
+    .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem}
+    .plan{border:1px solid var(--line);border-radius:14px;padding:.9rem;background:#fffdf9}
+    .plan[data-recommended]{border:2px solid var(--accent)}
+    .plan .price{font-size:1.8rem;font-weight:700}.plan h3{margin:.2rem 0}
+    .plan ul{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.35rem}
+    .tag{display:inline-block;font-size:.75rem;border-radius:999px;padding:0 .45rem;border:1px solid currentColor;margin-left:.3rem;white-space:nowrap}
+    [data-state=produccion] .tag{color:var(--ok)}[data-state=prueba] .tag{color:var(--try)}[data-state=proximamente]{color:var(--soon)}
+    .badge{font-size:.78rem;font-weight:600;border-radius:999px;padding:.1rem .55rem;background:var(--fg);color:var(--bg)}
+    .badge.off{background:transparent;color:var(--soon);border:1px solid var(--soon)}
+    table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:.45rem .3rem;text-align:left;vertical-align:top}
+    .status{min-height:1.3em}dt{font-weight:600;margin-top:.5rem}dd{margin:.1rem 0 0}.status[data-state=bad]{color:#a3352a}
+    .blocked{padding:2rem 0}
+    /* hasta que el servidor confirma, la hoja no se ve (ni un instante) */
+    main[hidden]{display:none!important}
+    @media print{form,button{display:none}body{background:#fff}main{padding:0}.plan{break-inside:avoid}}
+  </style>
+</head>
+<body>
+<p class="blocked" id="gate" role="status" style="width:min(52rem,100%);margin:0 auto;padding:2rem 1.25rem">Comprobando…</p>
+<main id="sheet" hidden>
+  <div class="banner" id="provisional"></div>
+
+  <span class="step">1 · Enseñar antes de cobrar (C01)</span>
+  <h1>Tu carta, en tu móvil</h1>
+  <p class="lead">No te vendo una web: te enseño la tuya. Abre la carta publicada del local y el borrador del informe de 3 mejoras.</p>
+  <form id="site-form">
+    <input id="site-id" name="restaurantSite" placeholder="Identificador del restaurante" autocomplete="off" />
+    <button type="submit">Cargar</button>
+  </form>
+  <p class="status" id="site-status" role="status"></p>
+  <section id="sample" hidden>
+    <p>Carta de <strong id="sample-name"></strong>: <a id="sample-link" target="_blank" rel="noopener">abrir en el móvil</a> · <span id="sample-count"></span></p>
+    <h2>Informe de 3 mejoras <span class="badge off">Borrador · revisar antes de entregar</span></h2>
+    <ol class="improvements" id="improvements"></ol>
+    <p class="small mute" id="improvements-more"></p>
+  </section>
+
+  <span class="step">2 · Precio en la primera pantalla (C02)</span>
+  <h2>Cuánto cuesta, por módulo</h2>
+  <p class="small mute" id="terms"></p>
+  <div class="plans" id="plans"></div>
+
+  <span class="step">3 · Sin comisiones (C03)</span>
+  <h2 id="commissions-title"></h2>
+  <table id="commissions"><thead><tr><th>Quién</th><th>Por venta</th><th>Nota</th></tr></thead><tbody></tbody></table>
+  <p class="small mute" id="data-note"></p>
+
+  <span class="step">4 · Sin cambiar lo que ya tienes (C11)</span>
+  <h2 id="coexistence-title"></h2>
+  <table id="coexistence"><thead><tr><th>Lo que necesita el local</th><th>Quién lo cubre hoy</th><th>Food Studio</th></tr></thead><tbody></tbody></table>
+  <p class="small mute" id="coexistence-note"></p>
+
+  <span class="step">5 · Objeciones (C10)</span>
+  <h2>Preguntas del local</h2>
+  <dl id="objections"></dl>
+  <h3 class="small mute">Por ganar: no se responden todavía</h3>
+  <ul class="small mute" id="objections-pending"></ul>
+</main>
+<script src="project-model.js"></script>
+<script src="menu-audit.js"></script>
+<script src="offer-model.js"></script>
+<script>
+(async function(){
+  'use strict';
+  const O=window.RestaurantOffer,A=window.RestaurantMenuAudit,M=window.RestaurantProjectModel;
+  const $=id=>document.getElementById(id);
+  const el=(tag,props={},...kids)=>{const n=document.createElement(tag);Object.assign(n,props);for(const k of kids)n.append(k);return n};
+
+  /* Dormida (Lote C, 22/12): el precio provisional no se pinta si el servidor no la enciende (VISITA_TEST,
+     nunca en Producción). Cualquier error o respuesta dudosa → apagada. */
+  const NIL='00000000-0000-4000-8000-000000000000';
+  const site0=new URLSearchParams(location.search).get('restaurantSite');
+  /* el precio llega del servidor con la confirmación; sin él, la hoja no se enseña */
+  const prices=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(site0||'')?site0:NIL,action:'visita-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true?O.priced(d.prices):null}).catch(()=>null);
+  const gate=$('gate');
+  if(!prices){
+    $('sheet').replaceChildren();gate.textContent='Hoja interna: no disponible en este entorno.';
+    document.documentElement.dataset.visit='asleep';
+    return;
+  }
+  if(!O.allowedHost(location.hostname)){
+    $('sheet').replaceChildren();gate.textContent='Hoja interna: solo disponible en Preview.';
+    document.documentElement.dataset.visit='blocked';
+    return;
+  }
+  gate.remove();$('sheet').hidden=false;
+
+  $('provisional').textContent=`PRECIO PROVISIONAL · ${O.TERMS.note}`;
+  $('terms').textContent=[O.TERMS.currency,O.TERMS.commissions,O.TERMS.setup,O.TERMS.vat,O.TERMS.permanence].join(' · ');
+
+  /* C02 · escalera */
+  for(const p of O.PLANS){
+    const card=el('article',{className:'plan'});
+    if(p.recommended)card.dataset.recommended='';
+    card.dataset.plan=p.id;
+    const head=el('div');
+    if(p.recommended)head.append(el('span',{className:'badge',textContent:'Recomendado'}),' ');
+    if(!O.sellable(p))head.append(el('span',{className:'badge off',textContent:'Aún no se vende'}));
+    const list=el('ul');
+    for(const it of O.itemsOf(p)){
+      const li=el('li',{textContent:it.label});li.dataset.state=it.state;
+      li.append(el('span',{className:'tag',textContent:it.stateLabel}));
+      list.append(li);
+    }
+    card.append(head,el('div',{className:'price',textContent:`${prices[p.id]} €`}),el('h3',{textContent:p.name}),el('p',{className:'small mute',textContent:p.pain}),list);
+    $('plans').append(card);
+  }
+
+  /* C03 · comisiones */
+  $('commissions-title').textContent='Sin comisiones: el cubierto es tuyo';
+  const body=$('commissions').tBodies[0];
+  const row=(a,b,c)=>body.append(el('tr',{},el('td',{textContent:a}),el('td',{textContent:b}),el('td',{textContent:c})));
+  row(O.COMMISSIONS.ours.label,O.COMMISSIONS.ours.perSale,O.COMMISSIONS.ours.note);
+  for(const x of O.COMMISSIONS.external)row(x.label,'Tarifa de Stripe',x.note);
+  for(const r of O.COMMISSIONS.rivals)row(`${r.name}${r.usable?'':' (no usar aún)'}`,r.figure,`${r.scope}. Fuente: ${r.source}, consultada el ${r.checked}. ${r.caveat}`);
+  $('data-note').textContent=O.COMMISSIONS.data.note;
+
+  /* C11 · convivencia */
+  $('coexistence-title').textContent=O.COEXISTENCE.phrase;
+  for(const r of O.COEXISTENCE.rows)$('coexistence').tBodies[0].append(el('tr',{},el('td',{textContent:r.need}),el('td',{textContent:r.today}),el('td',{textContent:r.fs})));
+  $('coexistence-note').textContent=O.COEXISTENCE.note;
+
+  /* C10 · objeciones: solo las ganadas tienen respuesta */
+  for(const o of O.OBJECTIONS){
+    if(o.state==='ganada'){const d=$('objections');d.append(el('dt',{textContent:o.q}),el('dd',{textContent:o.a}))}
+    else $('objections-pending').append(el('li',{textContent:`${o.q} Falta: ${o.missing}`}));
+  }
+
+  /* C01 · muestra del propio local + informe */
+  const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+  async function load(id){
+    const status=$('site-status');status.dataset.state='';
+    if(!UUID.test(id)){status.dataset.state='bad';status.textContent='Identificador no válido.';return}
+    status.textContent='Cargando la carta publicada…';
+    try{
+      const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:id,action:'site'})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.ok){status.dataset.state='bad';status.textContent=j.reason==='unpublished'?'Este local no tiene carta publicada.':'No se pudo cargar la carta.';return}
+      const config=M.toRuntime(j.snapshot).config||{};
+      const report=A.audit(config);
+      $('sample-name').textContent=report.restaurant||'el local';
+      $('sample-link').href=`/?restaurantSite=${encodeURIComponent(id)}&carta=lectura`;
+      $('sample-count').textContent=`${report.dishes} ${report.dishes===1?'plato visible':'platos visibles'}`;
+      const ol=$('improvements');ol.replaceChildren();
+      if(!report.improvements.length)ol.append(el('li',{textContent:'No se ven mejoras con los datos de la carta. Revisarla en persona.'}));
+      for(const m of report.improvements){
+        const names=m.dishes.join(', ')+(m.more?` y ${m.more} más`:'');
+        ol.append(el('li',{},el('strong',{textContent:m.title}),...(names?[el('div',{className:'small',textContent:names})]:[]),
+          el('div',{textContent:`Qué haríamos: ${m.action}`}),el('div',{className:'small mute',textContent:m.benefit})));
+      }
+      $('improvements-more').textContent=report.pendingMore?`Hay ${report.pendingMore} ${report.pendingMore===1?'mejora más':'mejoras más'} para otra visita.`:'';
+      $('sample').hidden=false;status.textContent='';
+      document.documentElement.dataset.visit='loaded';
+    }catch(e){status.dataset.state='bad';status.textContent='No se pudo cargar la carta.'}
+  }
+  $('site-form').addEventListener('submit',e=>{e.preventDefault();const id=$('site-id').value.trim();history.replaceState(null,'',`?restaurantSite=${encodeURIComponent(id)}`);load(id)});
+  const initial=new URLSearchParams(location.search).get('restaurantSite');
+  if(initial){$('site-id').value=initial;load(initial)}
+  document.documentElement.dataset.visit=document.documentElement.dataset.visit||'ready';
+})();
+</script>
+</body>
+</html>
