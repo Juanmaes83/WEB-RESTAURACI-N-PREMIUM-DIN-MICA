@@ -55,5 +55,5 @@ Juan rechazó la página suelta con `?interna=ensayo`. Ahora:
 - **Sin sesión no se sirve ni la página ni su JavaScript:** el módulo vive en `private/`; `vercel.json` redirige `/private/*` a `/` y lo mete solo dentro de la función (`includeFiles`). Studio lo recibe como texto y lo importa en memoria, sin dirección pública.
 - Se retiran `hoja-visita.html` y el interruptor de URL.
 - **Queda a la vista:** el repositorio de GitHub es público, así que el texto de las objeciones se puede leer allí. La puerta protege la web, no el repositorio.
-- **Decisión de Juan:** qué cuentas son «profesional» → `COMERCIAL_USERS` (ids de usuario separados por comas) en Preview y, cuando lo diga, en Producción. Mientras no se ponga, nadie ve la sección.
+- **`COMERCIAL_USERS`** (ids de usuario separados por comas): desde el 22/12, **solo en Preview**, con la cuenta dueña de prueba del sandbox (la única dueña allí, la de LÚMINA y MAREA), por decisión de Juan. **En Producción no hay nada todavía**: allí nadie ve la sección.
 - Prueba `tests/c10-c11-hoja-visita.mjs` **12/12**: contenido, puerta (401/405/lista vacía/404/rutas raras), enrutado en `api/kitchen.js`, configuración de `vercel.json`, y en navegador (móvil y escritorio) el recorrido completo y que sin permiso no aparece nada.
