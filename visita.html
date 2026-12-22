@@ -36,6 +36,16 @@
     /* hasta que el servidor confirma, la hoja no se ve (ni un instante) */
     main[hidden]{display:none!important}
     @media print{form,button{display:none}body{background:#fff}main{padding:0}.plan{break-inside:avoid}}
+    /* M05 · revisión humana e informe de una página */
+    .review{border:1px dashed var(--line);border-radius:14px;padding:.9rem;margin:1rem 0;background:#fffdf9}
+    .review fieldset{border:0;border-top:1px solid var(--line);margin:.6rem 0 0;padding:.6rem 0 0}
+    .review textarea{font:inherit;font-size:16px;width:100%;min-height:3.2rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:8px}
+    .review label{display:block;margin:.3rem 0}.review .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+    .review select{font:inherit;font-size:16px;padding:.45rem;border-radius:8px;border:1px solid var(--line)}
+    button[disabled]{opacity:.45;cursor:not-allowed}button.ghost{background:transparent;color:var(--fg)}
+    #print-report{display:none}
+    #print-report h1{font-size:1.5rem}#print-report ol{padding-left:1.2rem}#print-report li{margin:.7rem 0;break-inside:avoid}
+    @media print{body[data-print=report] main{display:none}body[data-print=report] #print-report{display:block;padding:0 .5rem}@page{size:A4;margin:16mm}}
   </style>
 </head>
 <body>
@@ -56,6 +66,24 @@
     <h2>Informe de 3 mejoras <span class="badge off">Borrador · revisar antes de entregar</span></h2>
     <ol class="improvements" id="improvements"></ol>
     <p class="small mute" id="improvements-more"></p>
+    <section class="review" id="review" aria-labelledby="review-title">
+      <h3 id="review-title">Revisión antes de entregar (M05)</h3>
+      <p class="small mute">Elige qué mejoras entran y reescríbelas en tono de ayuda. Sin cifras. Cualquier cambio quita la firma.</p>
+      <div id="review-items"></div>
+      <div class="row">
+        <input id="reviewer" placeholder="Quién revisa (nombre)" autocomplete="off" aria-label="Quién revisa" />
+        <button type="button" id="sign">Marcar revisado</button>
+        <button type="button" id="print" disabled>Imprimir informe (1 página)</button>
+      </div>
+      <p class="status small" id="review-status" role="status"></p>
+      <div class="row">
+        <select id="answer" aria-label="Respuesta del local"><option value="">Respuesta del local…</option></select>
+        <input id="answer-note" placeholder="Nota (opcional)" autocomplete="off" aria-label="Nota de la respuesta" />
+        <button type="button" id="save-answer" disabled>Guardar respuesta</button>
+        <button type="button" class="ghost" id="download" disabled>Descargar registro</button>
+      </div>
+      <p class="status small" id="answer-status" role="status"></p>
+    </section>
   </section>
 
   <span class="step">2 · Precio en la primera pantalla (C02)</span>
@@ -79,13 +107,15 @@
   <h3 class="small mute">Por ganar: no se responden todavía</h3>
   <ul class="small mute" id="objections-pending"></ul>
 </main>
+<section id="print-report" aria-hidden="true"></section>
 <script src="project-model.js"></script>
 <script src="menu-audit.js"></script>
 <script src="offer-model.js"></script>
+<script src="audit-review.js"></script>
 <script>
 (async function(){
   'use strict';
-  const O=window.RestaurantOffer,A=window.RestaurantMenuAudit,M=window.RestaurantProjectModel;
+  const O=window.RestaurantOffer,A=window.RestaurantMenuAudit,M=window.RestaurantProjectModel,V=window.RestaurantAuditReview;
   const $=id=>document.getElementById(id);
   const el=(tag,props={},...kids)=>{const n=document.createElement(tag);Object.assign(n,props);for(const k of kids)n.append(k);return n};
 
@@ -174,10 +204,70 @@
           el('div',{textContent:`Qué haríamos: ${m.action}`}),el('div',{className:'small mute',textContent:m.benefit})));
       }
       $('improvements-more').textContent=report.pendingMore?`Hay ${report.pendingMore} ${report.pendingMore===1?'mejora más':'mejoras más'} para otra visita.`:'';
+      review(report,id);
       $('sample').hidden=false;status.textContent='';
       document.documentElement.dataset.visit='loaded';
     }catch(e){status.dataset.state='bad';status.textContent='No se pudo cargar la carta.'}
   }
+  /* M05 · revisión humana, informe de una página y respuesta del local */
+  for(const [k,v] of Object.entries(V.ANSWERS))$('answer').append(el('option',{value:k,textContent:v}));
+  let rv=null,rid='';
+  const STORE='fs-visita-registro';
+  function sync(){
+    const ok=V.signed(rv);
+    $('print').disabled=!ok;$('save-answer').disabled=!ok;$('download').disabled=!ok||!rv.response;
+    if(!ok)$('answer-status').textContent='';
+  }
+  function review(report,id){
+    rv=V.start(report);rid=id;$('reviewer').value='';$('review-status').textContent='';
+    const box=$('review-items');box.replaceChildren();
+    rv.items.forEach((it,i)=>{
+      const keep=el('input',{type:'checkbox',checked:true});keep.dataset.reviewKeep=i;
+      const action=el('textarea',{value:it.action});action.dataset.reviewAction=i;action.setAttribute('aria-label',`Qué haríamos, mejora ${i+1}`);
+      const benefit=el('textarea',{value:it.benefit});benefit.dataset.reviewBenefit=i;benefit.setAttribute('aria-label',`Beneficio, mejora ${i+1}`);
+      const changed=patch=>{rv=V.edit(rv,i,patch);$('review-status').dataset.state='';$('review-status').textContent='Cambiado: falta volver a revisar.';sync()};
+      keep.onchange=()=>changed({keep:keep.checked});action.oninput=()=>changed({action:action.value});benefit.oninput=()=>changed({benefit:benefit.value});
+      box.append(el('fieldset',{},el('label',{},keep,` Incluir: ${it.title}`),el('label',{textContent:'Qué haríamos'}),action,el('label',{textContent:'Beneficio, sin cifras'}),benefit));
+    });
+    if(!rv.items.length)box.append(el('p',{className:'small mute',textContent:'Sin mejoras que revisar: no hay informe que entregar.'}));
+    sync();
+  }
+  $('sign').onclick=()=>{
+    if(!rv)return;
+    const r=V.sign(rv,$('reviewer').value);rv=r.state;
+    $('review-status').dataset.state=r.ok?'':'bad';
+    $('review-status').textContent=r.ok?`Revisado por ${rv.reviewer}. Ya se puede imprimir.`:r.problems.join(' ');
+    sync();
+  };
+  $('print').onclick=()=>{
+    const p=V.printable(rv);if(!p)return;
+    const out=$('print-report');
+    const ol=el('ol');
+    for(const m of p.items){
+      const names=m.dishes.join(', ')+(m.more?` y ${m.more} más`:'');
+      ol.append(el('li',{},el('strong',{textContent:m.title}),...(names?[el('div',{textContent:names})]:[]),
+        el('div',{textContent:`Qué haríamos: ${m.action}`}),el('div',{textContent:m.benefit})));
+    }
+    out.replaceChildren(el('h1',{textContent:p.title}),ol,el('p',{className:'small',textContent:`${p.footer} Revisado por ${p.reviewer} el ${p.date}.`}));
+    document.body.dataset.print='report';
+    document.documentElement.dataset.visitPrint='ready';
+    window.print();
+  };
+  window.addEventListener('afterprint',()=>{delete document.body.dataset.print});
+  $('save-answer').onclick=()=>{
+    const r=V.respond(rv,$('answer').value,$('answer-note').value);
+    $('answer-status').dataset.state=r.ok?'':'bad';
+    if(!r.ok){$('answer-status').textContent=r.problem;return}
+    rv=r.state;
+    try{const all=JSON.parse(localStorage.getItem(STORE)||'[]');all.push(V.record(rv,rid));localStorage.setItem(STORE,JSON.stringify(all.slice(-50)))}catch{}
+    $('answer-status').textContent=`Respuesta guardada en este navegador: ${rv.response.label}.`;
+    sync();
+  };
+  $('download').onclick=()=>{
+    const blob=new Blob([JSON.stringify(V.record(rv,rid),null,2)],{type:'application/json'});
+    const a=el('a',{href:URL.createObjectURL(blob),download:`visita-${(rv.restaurant||'local').replace(/[^\p{L}\p{N}]+/gu,'-')}-${rv.reviewedAt.slice(0,10)}.json`});
+    document.body.append(a);a.click();a.remove();
+  };
   $('site-form').addEventListener('submit',e=>{e.preventDefault();const id=$('site-id').value.trim();history.replaceState(null,'',`?restaurantSite=${encodeURIComponent(id)}`);load(id)});
   const initial=new URLSearchParams(location.search).get('restaurantSite');
   if(initial){$('site-id').value=initial;load(initial)}
