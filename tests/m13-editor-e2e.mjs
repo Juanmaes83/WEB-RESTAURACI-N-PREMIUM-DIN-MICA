@@ -17,20 +17,20 @@ let n=0;const ok=name=>{n++;console.log('PASS',name)};
 const errors=[];
 const watch=p=>{p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|net::ERR_/.test(m.text()))errors.push(m.text())})};
 
-async function studio(viewport,{serverOn=true}={}){
+async function studio(viewport,{serverOn=true,path='/?tienda=ensayo',calls=[]}={}){
   const ctx=await browser.newContext({viewport});
   await ctx.route('**/*',async r=>{
     const u=r.request().url();
     if(u.startsWith(url+'/api/quotes')&&r.request().method()==='POST'){
-      const b=JSON.parse(r.request().postData()||'{}');
+      const b=JSON.parse(r.request().postData()||'{}');calls.push(b.action);
       return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({status:200,ok:true,enabled:b.action==='configurador-status'?serverOn:false})});
     }
     return u.startsWith(url)?r.continue():r.abort();
   });
   const page=await ctx.newPage();watch(page);page.setDefaultTimeout(9000);
-  await page.goto(url+'/?tienda=ensayo',{waitUntil:'domcontentloaded'});
+  await page.goto(url+path,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get);
-  await page.waitForFunction(()=>document.documentElement.dataset.storefront==='ready',null,{timeout:20000});
+  if(path.includes('tienda=ensayo'))await page.waitForFunction(()=>document.documentElement.dataset.storefront==='ready',null,{timeout:20000});
   await page.evaluate(()=>{const c=window.RestaurantStudioConfig;c.patch({'brand.name':'Local Editor','modules.order.enabled':true,'modules.configurator':{enabled:false,templates:[]}},{immediate:true})});
   await page.evaluate(()=>document.querySelector('.studio-open').click());
   await page.waitForSelector('#studio .studio-nav [data-panel="order"]',{timeout:20000});
@@ -45,6 +45,25 @@ try{
     const {ctx,page,B}=await studio({width:1280,height:900},{serverOn:false});
     assert.equal(await B.count(),0);await ctx.close();
     ok('dormido: fuera de localhost, si el servidor dice que no, el editor no aparece');
+  }
+  /* Muse 23/12 00:10: la entrada en el Studio no depende de ?tienda=ensayo (como M04) */
+  {
+    const calls=[];const {ctx,page,B}=await studio({width:1280,height:900},{serverOn:false,path:'/',calls});
+    assert.equal(await B.count(),0);assert.equal(calls.filter(a=>a==='configurador-status').length,1);
+    assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/configurator-studio|configurador-demo/.test(r.name))),false,'apagado no se descarga el editor');
+    await ctx.close();
+  }
+  {
+    const calls=[];const {ctx,page,B}=await studio({width:390,height:844},{path:'/',calls});
+    await B.waitFor({timeout:20000});
+    assert.equal(await page.evaluate(()=>new URLSearchParams(location.search).get('tienda')),null);
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.storefront||''),'','sin la tienda de ensayo');
+    await B.locator('[data-m13-demo]').click();await B.locator('[data-m13-save]').click();
+    assert.match(await B.locator('[role=status]').innerText(),/«Monta tu pasta» guardada \(revisión 1\)/);
+    assert.equal((await cfg(page)).templates[0].id,'monta-tu-pasta');
+    if(out){await B.scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/m13-editor-studio-normal-390.png`})}
+    await ctx.close();
+    ok('Studio normal, sin ?tienda=ensayo: apagado ni se descarga; encendido aparece en Pedido y guarda en el borrador');
   }
   for(const viewport of [{width:390,height:844},{width:1280,height:900}]){
     const w=viewport.width;

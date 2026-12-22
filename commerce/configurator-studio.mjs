@@ -1,6 +1,7 @@
-/* M13 · editor de plantillas «plato para montar» en el Studio (panel Pedido, ?tienda=ensayo) — 23/12, DORMIDO.
-   Solo se monta con ?tienda=ensayo y, fuera de localhost, si el servidor lo enciende («configurador-status»:
-   CONFIGURADOR_TEST=1 y nunca en Producción). Formulario en español, sin JSON: nombre, precio base, pasos con
+/* M13 · editor de plantillas «plato para montar» en el Studio (panel Pedido) — 23/12, DORMIDO.
+   Entra en el Studio NORMAL (class4-runtime-guard.js, como M04), sin depender de ?tienda=ensayo: al abrir el Studio se
+   pregunta al servidor («configurador-status»: CONFIGURADOR_TEST=1 y nunca en Producción) y solo entonces se descarga.
+   Con ?tienda=ensayo lo monta la tienda de ensayo, con la misma pregunta fuera de localhost. Formulario en español, sin JSON: nombre, precio base, pasos con
    «elige de … a …», opciones con suplemento, los 14 alérgenos, «confirmado por el local», «agotado» y «no combina con»,
    y una sugerencia final opcional. Guarda `modules.configurator` en el borrador del Studio; no publica nada.
    Todo el cálculo y las reglas salen de commerce/configurator-edit.mjs. */
@@ -34,7 +35,7 @@ export function mount(panel){
   const body=h('div',{class:'fs-m13-body'});
   const pick=h('select',{'aria-label':'Plantilla','data-m13-pick':''});
   const on=h('input',{type:'checkbox','data-m13-on':''});
-  box.append(h('h4',{class:'fs-admin-title',id:'fs-m13-title'},'Plato para montar · ensayo'),
+  box.append(h('h4',{class:'fs-admin-title',id:'fs-m13-title'},'Platos para montar'),
     h('p',{class:'fs-admin-help'},'El cliente elige paso a paso (base, salsa, extras…) y ve el precio y los alérgenos al momento. Aquí lo preparas tú: sin código. Se guarda en el borrador del Studio; nada se publica desde aquí.'),
     h('label',{class:'fs-admin-feat'},on,' Platos para montar activos en la carta'),
     h('div',{class:'fs-admin-actions'},pick,
@@ -156,8 +157,9 @@ export function mount(panel){
   return {get draft(){return draft}};
 }
 
-export async function attach(opts){
-  if(!(await enabled(opts)))return false;
+/* verified: quien llama ya preguntó al servidor (el Studio normal, class4-runtime-guard.js) */
+export async function attach(opts={}){
+  if(!opts.verified&&!(await enabled(opts)))return false;
   const find=()=>D.querySelector('#studio .studio-panel[data-panel="order"]');
   if(find()){mount(find());return true}
   const mo=new MutationObserver(()=>{const p=find();if(p){mount(p);mo.disconnect()}});
