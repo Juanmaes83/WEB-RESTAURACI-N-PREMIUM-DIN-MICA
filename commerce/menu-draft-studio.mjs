@@ -2,10 +2,12 @@
    Se pega el texto de la carta (el lector de la foto aún no está decidido) y una persona revisa plato a plato:
    nombre, precio, alérgenos (los 14 de la UE, nunca adivinados) y repetidos. «Añadir a la carta» solo se habilita
    con todo revisado. Los platos entran OCULTOS en la web (`enabled:false`) y en borrador del catálogo FS02: no se
-   publica nada desde aquí. El borrador de la revisión se guarda en este navegador para no perderlo al recargar. */
+   publica nada desde aquí. El borrador de la revisión se guarda en este navegador para no perderlo al recargar.
+   Foto (22/12): se lee en este dispositivo con tesseract.js (menu-ocr.mjs) y el texto pasa al mismo borrador. */
 import {draftFromText,review,blockers,toStudio,priceText,EU_ALLERGENS} from './menu-draft.mjs';
 import {normalizeAdmin} from './catalog-admin.mjs';
 import {slug} from './catalog.mjs';
+import {readPhoto,confidenceNote} from './menu-ocr.mjs';
 
 const W=globalThis,D=globalThis.document,CAT='modules.storefront.catalog';
 const get=k=>W.RestaurantStudioConfig?.get?.(k);
@@ -27,7 +29,10 @@ export function mount(panel){
   if(!panel||panel.querySelector('.fs-m04-admin'))return;
   const box=el('section','fs-admin fs-m04-admin');box.setAttribute('aria-labelledby','fs-m04-title');box.dataset.m04='';
   const h=el('h4','fs-admin-title','Alta desde la carta · ensayo');h.id='fs-m04-title';
-  const help=el('p','fs-admin-help','Pega el texto de tu carta. Revisa cada plato: nada se inventa y los alérgenos los confirmas tú. Los platos entran ocultos y en borrador; se hacen visibles después, plato a plato.');
+  const help=el('p','fs-admin-help','Haz una foto de tu carta o pega su texto. Revisa cada plato: nada se inventa y los alérgenos los confirmas tú. Los platos entran ocultos y en borrador; se hacen visibles después, plato a plato.');
+  const photoL=el('label','fs-m04-photo');const photo=el('input');photo.type='file';photo.accept='image/*';photo.setAttribute('capture','environment');
+  photo.setAttribute('aria-label','Foto de la carta');photoL.append(el('span','','Leer una foto de la carta'),photo);
+  const photoNote=el('p','fs-admin-help','La foto se lee en este dispositivo y no se sube. La primera vez se descarga el lector (unos MB).');
   const src=el('textarea','fs-m04-text');src.rows=8;src.setAttribute('aria-label','Texto de la carta');src.placeholder='ENTRANTES\nCroquetas de jamón 9,50 €\n…';
   const dateL=el('label','fs-m04-date','¿De cuándo es esta carta? ');const date=el('input');date.type='date';date.setAttribute('aria-label','Fecha de la carta');dateL.append(date);
   const read=el('button','','Leer la carta');read.type='button';
@@ -38,7 +43,7 @@ export function mount(panel){
   const add=el('button','fs-admin-save','Añadir a la carta (oculto, en borrador)');add.type='button';add.disabled=true;
   const status=el('p','fs-admin-status');status.setAttribute('role','status');
   const actions=el('div','fs-admin-actions');actions.append(read);
-  box.append(h,help,src,dateL,actions,quality,list,pendingT,pending,add,status);panel.append(box);
+  box.append(h,help,photoL,photoNote,src,dateL,actions,quality,list,pendingT,pending,add,status);panel.append(box);
   const say=t=>{status.textContent=t};
 
   let draft=null;
@@ -83,11 +88,23 @@ export function mount(panel){
     pending.replaceChildren(...b.slice(0,12).map(x=>el('li','',x.message)),...(b.length>12?[el('li','',`… y ${b.length-12} más.`)]:[]));
     add.disabled=b.length>0;
   }
-  read.onclick=()=>{
+  const readText=(extra='')=>{
     if(draft&&!confirm('Ya hay una carta en revisión. ¿Empezar de nuevo con este texto?'))return;
     draft=draftFromText(src.value,{menuDate:date.value});keep();render();
     const n=draft.sections.reduce((a,s)=>a+s.items.length,0);
-    say(n?`${n} ${n===1?'plato leído':'platos leídos'}. Revísalos uno a uno.`:'No se ha leído ningún plato.');
+    say((n?`${n} ${n===1?'plato leído':'platos leídos'}. Revísalos uno a uno.`:'No se ha leído ningún plato.')+(extra?' '+extra:''));
+  };
+  read.onclick=()=>readText();
+  photo.onchange=async()=>{
+    const f=photo.files&&photo.files[0];if(!f)return;
+    photo.disabled=true;read.disabled=true;say('Leyendo la foto en este dispositivo…');
+    try{
+      const r=await readPhoto(f,{onProgress:p=>say(`Leyendo la foto en este dispositivo… ${p} %`)});
+      src.value=r.text.trim();
+      if(!src.value){say('No se ha leído texto en la foto. Prueba otra con más luz, de frente y con la carta entera.');return}
+      readText(confidenceNote(r.confidence));
+    }catch{say('No se ha podido leer la foto ahora (sin conexión para descargar el lector, o la imagen no es válida). Puedes pegar el texto.')}
+    finally{photo.disabled=false;read.disabled=false;photo.value=''}
   };
   date.onchange=()=>{if(!draft)return;draft={...draft,menuDate:/^\d{4}-\d{2}-\d{2}$/.test(date.value)?date.value:''};keep();render()};
   add.onclick=()=>{

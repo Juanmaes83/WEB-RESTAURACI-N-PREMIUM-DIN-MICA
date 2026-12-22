@@ -562,6 +562,20 @@
   })().catch(e=>{storefrontPromise=null;root.dataset.storefront='error';console.error('[progressive] storefront',e)});
   if(new URLSearchParams(location.search).get('tienda')==='ensayo'&&window.top===window)loadStorefront();
 
+  /* M04 · Alta desde la carta en el Studio normal (sin ?tienda=ensayo): DORMIDA. Al abrir el Studio pregunta al
+     servidor; solo con M04_TEST (nunca en Producción) se descarga el bloque. Con ?tienda=ensayo lo monta la tienda.
+     En localhost no se pregunta: ahí corren las pruebas estáticas, sin /api (evita un 404 en su consola). */
+  let menuDraftPromise=null;
+  const loadMenuDraftStudio=()=>menuDraftPromise??=(async()=>{
+    if(new URLSearchParams(location.search).get('tienda')==='ensayo')return;
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'m04-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    style('commerce/styles-commerce.css','commerce-styles');
+    (await import('./commerce/menu-draft-studio.mjs')).attach();
+  })().catch(()=>{menuDraftPromise=null});
+
   window.RestaurantProgressiveRuntime=Object.freeze({
     script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadXray,loadXrayStudio,loadTurntable,loadTurntableStudio,loadComposer,loadComposerStudio,loadCellar,loadCellarStudio,loadLoupe,loadLoupeStudio,loadOrder,loadOrderStudio,loadOvenToBox,loadOvenToBoxStudio,loadOvenJourney,loadOvenJourneyStudio,loadDoner,loadDonerStudio,loadUncover,loadUncoverStudio,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadMenuWall,loadMenuWallStudio,loadMeter,loadMeterStudio,loadRelight,loadRelightStudio,loadReservations,loadReservationsStudio,loadImmersiveVisit,loadImmersiveVisitStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
@@ -592,7 +606,7 @@
   document.addEventListener('change',releaseReviewMode,true);
   document.addEventListener('input',releaseReviewMode,true);
   document.addEventListener('restaurant:config-applied',enforceReviewMode);
-  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioCapabilities()},true);
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open')){loadStudioCapabilities();loadMenuDraftStudio()}},true);
 
   const setReviewMode=async(mode,runtimeName)=>{
     const select=document.querySelector('#motion-orbital-style');

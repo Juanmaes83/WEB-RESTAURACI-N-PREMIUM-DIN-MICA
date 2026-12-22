@@ -34,6 +34,9 @@ t('nada se inventa: precio ilegible, plato del día, varios precios y repetidos 
   assert.equal(arroz.priceMinor,null);assert.ok(arroz.flags.includes('precio-ilegible'));
   const pescado=D.parseMenuText(CARTA).sections[1].items.find(i=>/Pescado/.test(i.name));
   assert.ok(pescado.flags.includes('plato-del-dia'));assert.equal(pescado.priceMinor,null);
+  assert.equal(pescado.name,'Pescado del día','«según mercado» va al precio; «del día» es parte del nombre');
+  assert.equal(D.parseMenuText('Lubina a la espalda (s/m)').sections[0].items[0].name,'Lubina a la espalda');
+  assert.equal(D.parseMenuText('Consultar').sections[0].items[0].name,'Consultar','si no queda nombre, no se vacía');
   const entrecot=D.parseMenuText(CARTA).sections[1].items.find(i=>/Entrecot/.test(i.name));
   assert.ok(entrecot.flags.includes('varios-precios'));assert.deepEqual(entrecot.prices,[2400,2200]);
   const croq=D.parseMenuText(CARTA).sections.flatMap(s=>s.items).filter(i=>/Croquetas/.test(i.name));
