@@ -81,7 +81,7 @@ await ok('no se sirve como archivo: private/ redirige, entra solo en la función
 /* ── dentro de Studio ── */
 const SOURCE=readFileSync(new URL('../private/hoja-visita.mjs',import.meta.url),'utf8');
 const {server,url:BASE}=await startServer(0);const b=await chromium.launch();
-const studio=async(viewport,{allowed=true,status=200}={})=>{
+const studio=async(viewport,{allowed=true,status=200,search='?herramientas=1'}={})=>{
   const p=await b.newPage({viewport});const errs=[],seen=[];p.on('pageerror',e=>errs.push(e.message));
   await p.route('**/api/kitchen?herramientas=1',r=>{
     const req=r.request();assert.equal(req.headers().authorization,'Bearer prueba');
@@ -91,17 +91,25 @@ const studio=async(viewport,{allowed=true,status=200}={})=>{
     return allowed&&body.tool==='hoja'?r.fulfill({json:{ok:true,source:SOURCE}}):r.fulfill({status:404,json:{ok:false}});
   });
   await p.goto(BASE+'/',{waitUntil:'domcontentloaded'});
-  await p.evaluate(async()=>{
+  await p.evaluate(async search=>{
     const m=await import('/studio-herramientas.mjs');
     const panel=document.createElement('div');panel.id='panel';document.body.prepend(panel);
-    await Promise.all([m.mount(panel,{token:async()=>'prueba'}),m.mount(panel,{token:async()=>'prueba'})]);
-  });
+    await Promise.all([m.mount(panel,{token:async()=>'prueba',search}),m.mount(panel,{token:async()=>'prueba',search})]);
+  },search);
   return {p,errs,seen};
 };
 for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{width:1280,height:900}]]){
   await ok(`${tag} · en Studio: «Herramientas comerciales» → Hoja de visita → interna, para el local, imprimir y cerrar`,async()=>{
     const {p,errs,seen}=await studio(viewport);
-    assert.equal(await p.locator('#panel [data-sales-tools]').count(),1);              /* una sola sección aunque se monte dos veces */
+    await p.waitForFunction(()=>document.querySelector('#studio .studio-nav button[data-panel=sales-tools]')?.classList.contains('active'),null,{timeout:30000});
+    assert.equal(await p.locator('[data-sales-tools]').count(),1);                     /* una sola sección aunque se monte dos veces */
+    /* enlace directo (?herramientas=1): Studio abierto en su propia pestaña, con la sección a la vista */
+    assert.equal(await p.locator('#studio .studio-nav button[data-panel=sales-tools]').count(),1);
+    assert.equal(await p.evaluate(()=>document.body.classList.contains('studio-open')),true);
+    assert.match(await p.locator('#studio .studio-nav button[data-panel=sales-tools]').getAttribute('class'),/active/);
+    assert.equal(await p.locator('#studio .studio-panel[data-panel=sales-tools]').isVisible(),true);
+    assert.equal(await p.locator('#studio .studio-panel[data-panel=project]').isVisible(),false);
+    assert.equal(await p.locator('#panel [data-sales-tools]').count(),0);
     assert.equal(await p.locator('#fs-tools-title').innerText(),'Herramientas comerciales');
     await p.getByRole('button',{name:'Hoja de visita'}).click();
     const d=p.locator('dialog[data-sales-tool=hoja]');await d.waitFor();
@@ -125,10 +133,28 @@ for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{wi
     assert.deepEqual(seen.filter(a=>a==='tool'),['tool']);assert.deepEqual(errs,[]);await p.close();
   });
 }
+await ok('en Studio · sin ?herramientas=1 la pestaña existe pero no se abre sola; «Secciones» la encuentra y la abre',async()=>{
+  const {p,errs}=await studio({width:390,height:844},{search:''});
+  await p.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
+  assert.equal(await p.evaluate(()=>document.body.classList.contains('studio-open')),false);
+  await p.evaluate(()=>document.querySelector('.studio-open').click());
+  await p.waitForFunction(()=>document.documentElement.dataset.studioNavGroups==='ready',null,{timeout:30000});
+  await p.locator('#studio .snav-all').click();
+  await p.locator('#studio .snav-search').fill('herramientas');
+  const go=p.locator('#studio .snav-go[data-snav-go=sales-tools]');
+  assert.equal(await go.innerText(),'Herramientas comerciales');
+  assert.equal(await p.locator('#studio [data-snav-group=sales] h4').textContent(),'Comercial');
+  await go.click();
+  assert.equal(await p.locator('#studio .studio-panel[data-panel=sales-tools]').isVisible(),true);
+  await p.getByRole('button',{name:'Hoja de visita'}).click();await p.locator('dialog[data-sales-tool=hoja]').waitFor();
+  assert.deepEqual(errs,[]);await p.close();
+});
 await ok('en Studio · sin permiso, lista vacía o sin sesión: no aparece la sección ni se pide ningún módulo',async()=>{
   for(const opt of [{allowed:false},{status:401},{status:503}]){
     const {p,errs,seen}=await studio({width:390,height:844},opt);
     assert.equal(await p.locator('[data-sales-tools]').count(),0,JSON.stringify(opt));
+    assert.equal(await p.locator('#studio [data-panel=sales-tools]').count(),0);
+    assert.equal(await p.evaluate(()=>document.body.classList.contains('studio-open')),false);   /* ni se abre Studio */
     assert.equal(await p.getByText('Herramientas comerciales').count(),0);
     assert.equal(seen.includes('tool'),false);assert.deepEqual(errs,[]);await p.close();
   }
