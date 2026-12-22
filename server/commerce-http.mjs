@@ -4,8 +4,11 @@
    El cliente es un visitante sin cuenta: el restaurante va en el cuerpo y solo se vende su versión PUBLICADA.
    Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
+import {PRICES as OFFER_PRICES} from '../private/offer-prices.mjs';
 import {factsService} from './facts.mjs';
 import {siteService,storageSigner} from './site.mjs';
+import {qrService,qrEnabled} from './qr.mjs';
+import {tableService} from './table-calls.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
@@ -52,7 +55,21 @@ export async function quotes(req,res){
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
+    /* Hoja de visita con precio provisional (Lote C, 22/12): dormida salvo VISITA_TEST, nunca en Producción */
+    if(p.body.action==='visita-status'){
+      /* el precio provisional solo sale del servidor, y solo con la hoja encendida */
+      const on=env('VISITA_TEST')==='1'&&env('VERCEL_ENV')!=='production';
+      return send(res,on?{status:200,ok:true,enabled:true,prices:OFFER_PRICES}:{status:200,ok:true,enabled:false});
+    }
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
+    /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
+    if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled()});
+    /* QR de mesa (M03) y mesa que pide ayuda (M08): dormidos salvo RESTAURANT_QR_TEST, nunca en Producción */
+    if(['qr','call','table'].includes(p.body.action)&&!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
+    if(p.body.action==='qr')return send(res,await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId));
+    /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
+    if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
+    if(p.body.action==='table')return send(res,await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId));
     /* Atención 24/7 (fase 2): datos reales publicados para el asistente de WhatsApp e Instagram */
     if(p.body.action==='facts')return send(res,await factsService({rpc:p.rpc,restaurantId:p.body.restaurantId,baseUrl:env('PUBLIC_BASE_URL')}).facts());
     if(p.body.action==='confirm')return send(res,await s.confirm(String(p.body.quoteId||''),{accept:String(p.body.accept||'')}));
