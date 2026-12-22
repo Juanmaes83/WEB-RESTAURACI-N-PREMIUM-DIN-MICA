@@ -64,6 +64,8 @@ on:
       - 'api/contact.js'
       - 'studio-inbox.mjs'
       - 'studio-summary.mjs'
+      - 'supabase/candidates/owner_week.sql'
+      - 'tests/m20-*.mjs'
       - 'server/places.mjs'
       - 'studio-reviews.mjs'
       - 'server/square.mjs'
@@ -74,6 +76,10 @@ on:
       - 'online-checkout.mjs'
       - 'tests/online-checkout-*.mjs'
       - 'tests/fs15-*.mjs'
+      - 'supabase/candidates/club_repeat.sql'
+      - 'tests/m06-*.mjs'
+      - 'supabase/candidates/customers_reactivation.sql'
+      - 'tests/m18-*.mjs'
       - 'customer-account.mjs'
       - 'cuenta.html'
       - 'studio-customers.mjs'
@@ -152,6 +158,8 @@ jobs:
         run: node tests/places-google.mjs
       - name: FS16 · resumen del día del dueño (contrato + Postgres)
         run: node tests/fs16-owner-summary.mjs && node tests/fs16-summary-pg.mjs
+      - name: M20 · resumen semanal de valor (función candidata, Postgres)
+        run: node tests/m20-week-pg.mjs
       - name: FS13 · seguimiento del cliente (contrato + Postgres)
         run: node tests/fs13-tracking.mjs && node tests/fs13-tracking-pg.mjs
       - name: Avisos por correo (Resend simulado, Postgres)
@@ -160,6 +168,10 @@ jobs:
         run: node tests/fs14-profile.mjs && node tests/fs14-customers-pg.mjs
       - name: FS15 · club de puntos (contrato + Postgres)
         run: node tests/fs15-rewards.mjs && node tests/fs15-club-pg.mjs
+      - name: M06 · clientes que vuelven (función candidata, Postgres)
+        run: node tests/m06-repeat-pg.mjs
+      - name: M18 · propuesta de reactivación (función candidata, Postgres)
+        run: node tests/m18-reactivation-pg.mjs
       - name: Web Push del seguimiento (Postgres, cifrado comprobado)
         run: node tests/webpush-pg.mjs
       - name: Square (sandbox) → libro del TPV (Postgres)

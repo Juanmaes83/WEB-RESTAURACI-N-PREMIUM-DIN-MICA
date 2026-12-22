@@ -1,0 +1,51 @@
+name: M17 · libro de reservas y señal simulada (sin legal)
+on:
+  pull_request:
+    paths:
+      - 'reservas.html'
+      - 'prepago.html'
+      - 'reservations-ledger.js'
+      - 'reservations-ledger-ui.js'
+      - 'prepayment.js'
+      - 'prepayment-rules.js'
+      - 'tests/c06-*.mjs'
+      - 'reservas-ensayo.js'
+      - 'operations.css'
+      - 'reservas-base.css'
+      - 'class41-reservations-*.js'
+      - 'tests/operations.mjs'
+      - 'tests/m17-ensayo.mjs'
+      - 'server/commerce-http.mjs'
+      - '.github/workflows/m17-reservas.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  reservas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: for f in reservations-ledger.js reservations-ledger-ui.js prepayment.js prepayment-rules.js reservas-ensayo.js; do node --check "$f"; done
+      - name: Ningún archivo de legal entra con M17
+        run: |
+          ! ls aviso-legal.html privacidad.html condiciones.html cookies.html cookies-consent.js legal-config.js legal-pages.js legal-pages.css calculadora.html tarifas.html 2>/dev/null
+          ! grep -nEi 'legal-|cookie|condiciones\.html|privacidad|tarifas|calculadora' reservas.html prepago.html
+      - run: node --test tests/operations.mjs
+      - name: Playwright (Chromium) para C06
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: C06 · reglas de prepago del local (simulación, sin cobros)
+        run: node tests/c06-prepago-reglas.mjs
+      - name: Interruptor de ensayo (nunca en Producción)
+        run: node tests/m17-ensayo.mjs

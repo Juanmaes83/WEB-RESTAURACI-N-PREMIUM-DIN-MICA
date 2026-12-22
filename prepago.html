@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><script src="reservas-ensayo.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Configuración y solicitud simulada de señal anti-no-show con importe y política visibles.">
+  <title>Señal anti-no-show · Simulación</title><link rel="stylesheet" href="reservas-base.css"><link rel="stylesheet" href="operations.css">
+  <script defer src="prepayment.js"></script><script defer src="prepayment-rules.js"></script>
+</head>
+<body>
+<header class="rb-header"><a class="rb-brand" href="index.html">Food Studio · demo</a><nav class="rb-nav" aria-label="Herramientas"><a href="reservas.html">Reservas</a><a aria-current="page" href="prepago.html">Señal</a></nav></header>
+<main class="rb-main">
+  <p class="rb-eyebrow">Anti-no-show · sin cobros reales</p><h1 class="rb-title">La política, antes que el pago.</h1>
+  <p class="rb-lead">Define una señal fija, por comensal o porcentual. El visitante ve el importe y las condiciones antes de registrar una solicitud simulada.</p>
+  <p class="rb-draft" role="note"><strong>SIMULACIÓN LOCAL.</strong> No se conecta con Stripe, no se solicitan tarjetas y no se cobra ni autoriza dinero. Las solicitudes se guardan únicamente en este navegador.</p>
+  <section class="ops-panel" aria-labelledby="rules-title" data-c06-rules><h2 id="rules-title">Cuándo pide señal tu local</h2>
+    <p>Apagado por defecto: una reserva normal no pide dinero. Actívalo solo en los casos que te cuestan mesas.</p>
+    <form id="rules-form" class="policy-grid">
+      <label class="policy-check policy-full"><input name="groupsOn" type="checkbox"><span>Grupos grandes, desde <input name="groupsFrom" type="number" min="2" max="40" step="1" value="8" aria-label="Personas a partir de las que se pide señal"> personas</span></label>
+      <label class="policy-check policy-full"><input name="peakOn" type="checkbox"><span>Hora punta, de <input name="peakFrom" type="time" value="21:00" aria-label="Inicio de la hora punta"> a <input name="peakTo" type="time" value="22:30" aria-label="Fin de la hora punta"></span></label>
+      <label class="policy-check policy-full"><input name="datesOn" type="checkbox"><span>Fechas señaladas</span></label>
+      <label class="policy-full">Fechas (AAAA-MM-DD, separadas por comas)<input name="dates" placeholder="2026-12-24, 2026-12-31"></label>
+      <label class="policy-check policy-full"><input name="all" type="checkbox"><span>Todas las reservas (no recomendado)</span></label>
+      <p id="rules-state" class="policy-full" role="status"></p>
+      <ul id="rules-warnings" class="policy-full" data-rules-warnings></ul>
+      <div class="policy-full ops-actions"><button class="rb-action" type="submit">Guardar reglas</button></div>
+      <p id="rules-feedback" class="policy-full" role="status"></p>
+    </form>
+    <h3>Prueba una reserva</h3>
+    <form id="rules-check" class="policy-grid">
+      <label>Fecha<input name="date" type="date" value="2026-12-31" required></label>
+      <label>Hora<input name="time" type="time" value="21:30" required></label>
+      <label>Personas<input name="party" type="number" min="1" max="40" value="8" required></label>
+      <label>Señal por persona (€)<input name="amount" type="number" min="1" max="200" step="1" value="10" required></label>
+      <label>Cancelación gratis hasta (horas antes)<input name="hours" type="number" min="0" max="720" value="24" required></label>
+      <div class="policy-full ops-actions"><button class="rb-action" type="submit">Ver lo que vería el cliente</button></div>
+      <div id="rules-check-result" class="policy-preview policy-full" aria-live="polite" data-policy></div>
+      <p id="settle-feedback" class="policy-full" role="status"></p>
+      <p id="settle-summary" class="policy-full" data-settle-summary></p>
+    </form>
+  </section>
+  <section class="ops-panel" aria-labelledby="prepayment-title"><h2 id="prepayment-title">Configurar solicitud</h2>
+    <form id="prepayment-form" class="policy-grid">
+      <label>Referencia de reserva<input name="reservationRef" maxlength="80" required placeholder="[REFERENCIA_RESERVA]"></label>
+      <label>Modalidad<select name="mode"><option value="fixed">Importe fijo por reserva</option><option value="per-person">Importe por comensal</option><option value="percent">Porcentaje del ticket estimado</option></select></label>
+      <label>Señal fija por reserva (€)<input name="amount" type="number" min="0" max="10000" step="0.01" value="10" required></label>
+      <label>Comensales<input name="party" type="number" min="1" max="40" step="1" value="2" required></label>
+      <label hidden>Porcentaje (%)<input name="percentage" type="number" min="0" max="100" step="0.01" value="20"></label>
+      <label hidden>Ticket medio estimado (€)<input name="averageTicket" type="number" min="0" max="10000" step="0.01" value="30"></label>
+      <label>Antelación de cancelación (horas)<input name="cancellationHours" type="number" min="0" max="720" step="1" value="24" required></label>
+      <label>Tratamiento de la devolución<select name="refundPolicy"><option value="full">Devolución completa dentro de plazo</option><option value="manual">Revisión manual según condiciones</option><option value="none">Sin devolución automática fuera de plazo</option></select></label>
+      <div class="policy-preview policy-full" aria-live="polite"><span>Importe visible de la señal</span><br><strong id="deposit-amount">10,00 €</strong><p id="policy-preview"></p><small>La cuota SaaS, la tarifa de procesamiento y cualquier comisión tecnológica deben mostrarse por separado antes de una activación real.</small></div>
+      <label class="policy-check policy-full"><input name="accepted" type="checkbox" required><span>Confirmo que he visto el importe, la antelación y la política de devolución. Entiendo que esta solicitud es una simulación y no un cobro.</span></label>
+      <div class="policy-full ops-actions"><button class="rb-action" type="submit">Guardar solicitud simulada</button></div>
+      <p id="prepayment-feedback" class="policy-full" role="status"></p>
+    </form>
+  </section>
+  <section class="ops-panel" aria-labelledby="requests-title"><h2 id="requests-title">Solicitudes de este navegador</h2><ol id="simulated-requests" class="ops-request-list"></ol><p>Antes de activar cobros reales faltan autenticación, proveedor configurado, consentimiento, idempotencia, conciliación, reembolsos y pruebas del contrato desplegado.</p></section>
+</main>
+<footer class="rb-footer"><span>Demo de Food Studio · los datos se quedan en este navegador.</span></footer>
+</body></html>

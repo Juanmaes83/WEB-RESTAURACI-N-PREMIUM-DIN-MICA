@@ -1,0 +1,40 @@
+name: C05 · lista de espera por QR (candidata, sin contacto del cliente)
+on:
+  pull_request:
+    paths:
+      - 'espera.html'
+      - 'espera.mjs'
+      - 'studio-waitlist.mjs'
+      - 'server/waitlist.mjs'
+      - 'server/commerce-http.mjs'
+      - 'supabase/candidates/restaurant_waitlist.sql'
+      - 'tests/c05-espera-*.mjs'
+      - 'restaurant-cloud-preview.js'
+      - '.github/workflows/c05-espera.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  espera:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: PGlite 0.6.3 y Playwright (Chromium)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save @electric-sql/pglite@0.6.3 playwright
+          npx playwright install --with-deps chromium
+      - run: for f in espera.mjs studio-waitlist.mjs server/waitlist.mjs server/commerce-http.mjs; do node --check "$f"; done
+      - name: C05 · candidata en Postgres (PGlite) y ruta POST /api/quotes
+        run: node tests/c05-espera-pg.mjs
+      - name: C05 · página del cliente y panel del equipo
+        run: node tests/c05-espera-ui.mjs

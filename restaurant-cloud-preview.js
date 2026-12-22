@@ -402,12 +402,23 @@
       .catch(() => { /* sin resumen, el Studio funciona igual */ });
     import('./studio-reviews.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin QR de reseñas, el Studio funciona igual */ });
+    /* QR de mesa (M03) y avisos de mesa (M08): dormidos salvo RESTAURANT_QR_TEST; sin él no se monta nada */
+    import('./studio-qr.mjs').then(async m => {
+      if (!await m.enabled({projectId:draft.id})) return;
+      m.mount(panel, {request, projectId:draft.id});
+      import('./studio-table-calls.mjs').then(t => t.mount(panel, {request, projectId:draft.id}))
+        .catch(() => { /* sin avisos de mesa, el Studio funciona igual */ });
+    }).catch(() => { /* sin QR de mesa, el Studio funciona igual */ });
     import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin clientes, el Studio funciona igual */ });
+    import('./studio-herramientas.mjs').then(m => m.mount(panel, {token}))
+      .catch(() => { /* sin herramientas comerciales (solo profesionales autorizados), el Studio funciona igual */ });
     import('./studio-atencion.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin Atención 24/7, el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
+    import('./studio-waitlist.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
+      .catch(() => { /* sin lista de espera, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());
