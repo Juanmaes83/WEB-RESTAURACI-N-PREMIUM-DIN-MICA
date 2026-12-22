@@ -8,7 +8,8 @@ import {ordersService} from '../server/orders.mjs';
 import {kitchenService} from '../server/kitchen.mjs';
 import {customersService} from '../server/customers.mjs';
 import {readFile} from 'node:fs/promises';
-import {posService} from '../server/pos.mjs';
+import {posService,weekEnabled} from '../server/pos.mjs';
+import {readFileSync} from 'node:fs';
 import {sign} from '../commerce/orders.mjs';
 const require=createRequire(import.meta.url);
 const projectModel=require('../project-model.js');
@@ -103,5 +104,11 @@ await ok('servicio: fecha mal formada 422; con la función, 200; sin ella, 503 s
   const u=await s.week({endDate:E});
   await db.exec(await readFile(new URL('../supabase/candidates/owner_week.sql',import.meta.url),'utf8'));
   assert.deepEqual([u.status,u.reason],[503,'unavailable']);
+});
+await ok('dormida: sin WEEK_SUMMARY_TEST, o en Producción aunque esté puesto, la ruta week responde 404 y no toca la base',async()=>{
+  assert.equal(weekEnabled({}),false);assert.equal(weekEnabled({WEEK_SUMMARY_TEST:'1',VERCEL_ENV:'production'}),false);
+  assert.equal(weekEnabled({WEEK_SUMMARY_TEST:'yes',VERCEL_ENV:'preview'}),false);assert.equal(weekEnabled({WEEK_SUMMARY_TEST:'1',VERCEL_ENV:'preview'}),true);
+  const src=readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
+  assert.match(src,/action==='week'\)return send\(res,weekEnabled\(\)\?await s\.week\(.*\):\{status:404,ok:false,reason:'week'\}\)/);
 });
 console.log(`m20-week-pg: ${n}/${n} PASS`);

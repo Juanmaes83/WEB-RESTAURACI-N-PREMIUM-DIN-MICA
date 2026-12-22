@@ -186,6 +186,7 @@ await ok('M20 · tu semana: frente a la anterior, cada fila con su origen; sin a
     if(b.action!=='week')return J(r,{ok:true,state:'no-data',interactions:{quotes:0},inPreparation:0});
     asked.push(b.endDate);
     if(mode==='missing')return J(r,{ok:false,reason:'unavailable'},503);
+    if(mode==='asleep')return J(r,{ok:false,reason:'week'},404);
     return J(r,{ok:true,end:b.endDate,currency:'EUR',
       current:mode==='empty'?W({from:'2026-11-25',to:'2026-12-01'}):W({from:'2026-12-10',to:'2026-12-16',orders:5,netMinor:6150,refunded:1,pickup:3,delivery:2,identified:3,repeat:2,redeems:1,quotes:9}),
       previous:mode==='empty'?W({from:'2026-11-18',to:'2026-11-24'}):W({from:'2026-12-03',to:'2026-12-09',orders:2,netMinor:2400,pickup:2,identified:1,quotes:4})})}},
@@ -203,6 +204,10 @@ await ok('M20 · tu semana: frente a la anterior, cada fila con su origen; sin a
   assert.equal(await week.getByRole('table').count(),0);assert.equal(asked.at(-1),'2026-12-01');
   mode='missing';await page.locator('[data-summary] input[type=date]').fill('2026-12-02');
   await week.getByText('aún no está disponible en este entorno').waitFor();
+  /* dormida (lo normal, y siempre en Producción): la ruta no existe y no se pinta nada */
+  mode='asleep';await page.locator('[data-summary] input[type=date]').fill('2026-12-03');
+  await page.waitForFunction(()=>!document.querySelector('[data-summary-week]').textContent);
+  assert.equal(asked.at(-1),'2026-12-03');
   await page.close();
 });
 

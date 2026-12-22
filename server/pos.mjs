@@ -8,6 +8,8 @@ import {summarize} from '../commerce/owner-summary.mjs';
 const text=v=>String(v??'').trim();
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(text(s));
 
+/* M20 dormida (Lote D, 22/12/2026): owner_week es candidata; sin WEEK_SUMMARY_TEST=1, o en Producción, la ruta no existe. */
+export const weekEnabled=(env=process.env)=>env.WEEK_SUMMARY_TEST==='1'&&env.VERCEL_ENV!=='production';
 export function posService({rpc,restaurantId}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   return {

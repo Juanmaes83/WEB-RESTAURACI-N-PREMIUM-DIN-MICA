@@ -50,3 +50,10 @@
 1. **Si la semana va de lunes a domingo** o, como ahora, son los 7 días que terminan en el día elegido.
 2. **Si se compara siempre con la semana anterior,** o también con la misma semana del mes pasado.
 3. **La calculadora de C12,** que está en la rama de legal: cuándo se separa y con qué texto y supuestos.
+
+## Dormida en Producción (Lote D, 22/12/2026)
+
+- Interruptor de servidor `WEEK_SUMMARY_TEST=1`, apagado por defecto y nunca en Producción (`weekEnabled` en `server/pos.mjs`).
+- Apagado, la acción `week` de `/api/pos` responde 404 sin tocar la base y en Studio no se pinta nada (ni el aviso «aún no está disponible»). El resumen del día sigue igual.
+- Migración solo candidata (`supabase/candidates/owner_week.sql`); no se aplica en Producción.
+- `m20-week-pg` 8/8; `studio-kitchen-ui` 13/13 (incluye el caso dormido).
