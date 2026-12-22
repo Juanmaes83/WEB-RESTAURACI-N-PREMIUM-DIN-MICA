@@ -1,0 +1,87 @@
+name: Carta, QR y alérgenos
+on:
+  pull_request:
+    paths:
+      - 'menu-paper.mjs'
+      - 'restaurant-cloud-preview.js'
+      - 'server/site.mjs'
+      - 'supabase/candidates/restaurant_kitchen_reviews.sql'
+      - 'supabase/checks/restaurant_project_roles.sql'
+      - 'tests/kitchen-public-*.mjs'
+      - 'restaurant-reading.js'
+      - 'restaurant-reading.css'
+      - 'kitchen-review.mjs'
+      - 'vendor/qrcode-generator.js'
+      - 'tests/menu-paper-e2e.mjs'
+      - 'tests/menu-review-scope.mjs'
+      - 'tests/kitchen-review.mjs'
+      - 'tests/kitchen-review-e2e.mjs'
+      - 'tests/special-hours-e2e.mjs'
+      - '.github/workflows/menu-paper.yml'
+permissions:
+  contents: read
+jobs:
+  paper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      QA_DIR: qa-paper
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.55.1 gsap@3.13.0 @electric-sql/pglite@0.6.3
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils zbar-tools
+      - run: |
+          node tests/kitchen-public-pg.mjs
+          node tests/kitchen-public-e2e.mjs
+          node tests/kitchen-public-ten-e2e.mjs
+          node tests/kitchen-review.mjs
+          node tests/kitchen-review-e2e.mjs
+          node tests/reading-menu-e2e.mjs
+          node tests/menu-review-scope.mjs
+          node tests/menu-paper-e2e.mjs
+      - name: Leer los QR y comprobar la confidencialidad del PDF
+        run: |
+          cd qa-paper
+          for pdf in 08-mesa 09-carta 12-hoja; do
+            pdftoppm -scale-to 1500 -png -singlefile "$pdf.pdf" "$pdf"
+            line=1
+            if [ "$pdf" = 08-mesa ]; then line=2; fi
+            test "$(zbarimg -q --raw -Sdisable -Sqrcode.enable "$pdf.png")" = "$(sed -n "${line}p" links.txt)"
+          done
+          pdftotext -layout 12-hoja.pdf hoja.txt
+          grep -q 'Leche' hoja.txt
+          grep -q 'Soja' hoja.txt
+          if grep -q 'PRIVADO-QA' hoja.txt; then exit 1; fi
+      - name: Validar las diez publicaciones (PDF, texto y QR)
+        run: |
+          cd qa-paper
+          test "$(ls 10-v*.pdf | wc -l)" = 20
+          link="$(sed -n 1p 10-links.txt)"
+          while IFS='|' read -r k n price allergen; do
+            v="$(printf '%02d' "$k")"
+            for kind in carta hoja; do
+              pdf="10-v$v-$kind.pdf"
+              test "$(pdfinfo "$pdf" | awk '/^Pages:/{print $2}')" = 1
+              pdftotext -layout "$pdf" "10-v$v-$kind.txt"
+              grep -Eq "Crema piloto $n( |$)" "10-v$v-$kind.txt"
+              grep -q "$price" "10-v$v-$kind.txt"
+              test "$(grep -Eo 'Revisión [0-9A-F]{8}' "10-v$v-$kind.txt" | wc -l)" = 1
+              pdftoppm -scale-to 1500 -png -singlefile "$pdf" "10-v$v-$kind"
+              test "$(zbarimg -q --raw -Sdisable -Sqrcode.enable "10-v$v-$kind.png")" = "$link"
+            done
+            grep -q "Contiene · $allergen" "10-v$v-hoja.txt"
+          done < 10-versions.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: carta-qr-a4
+          path: qa-paper/
+          retention-days: 7
