@@ -59,9 +59,19 @@
 - Siguen en verde FS13 (5/5 y 7/7) y FS14 (3/3 y 7/7).
 - Las pruebas de pantalla de FS13 y FS14 ahora simulan `/api/quotes` apagado.
 
+**Validado en Preview (23/12)**, con detalle en [`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md):
+- «Repetir» con la carta publicada real del sandbox (LÚMINA): precios y alérgenos de hoy, y lo que ya no está se dice;
+- retraso y cancelación en el seguimiento, con el interruptor real.
+- La sesión del cliente y el pedido anterior están simulados: el sandbox no tiene pedidos.
+
+**Dos fallos que encontró el ensayo, arreglados:**
+1. Con una carta **sin pedidos desde la web** (`modules.order.enabled: false`), no se ofrece la bolsa; se dice que se pida en el local.
+2. Los nombres y alérgenos salen **en el idioma de la carta** (`i18n.es.dishes`), no los datos base en inglés.
+- `tests/m09-repetir.mjs` **12/12**.
+
 **Sin probar:**
-- en una Preview con `M09_TEST`;
-- abrir la carta real con la bolsa repetida (aquí se comprueba con el modelo de la carta, no con la carta pintada);
+- con la sesión real de un cliente: el sandbox no tiene pedidos, y el enlace directo está en el documento del ensayo;
+- abrir la carta con una bolsa repetida **y el pedido encendido** (LÚMINA lo tiene apagado);
 - un cliente real del club.
 
 **Decisión de Juan:**

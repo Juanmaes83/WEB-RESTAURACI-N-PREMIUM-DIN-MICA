@@ -179,8 +179,17 @@ try{
     assert.match(log.repeatPanel,/Con los precios y los alérgenos de hoy/);
     assert.match(T(await panel.locator(`[data-repeat-line="plato-que-ya-no-esta"]`).innerText()),/Ya no está en la carta/);
     const l1=await panel.locator(`[data-repeat-line="${d1.id}"]`).getAttribute('data-state');log.stateD1=l1;
+    const esName=id=>config.i18n?.es?.dishes?.[id]?.name||dishes.find(d=>d.id===id)?.name;
+    assert.ok(log.repeatPanel.includes(esName(d1.id))&&log.repeatPanel.includes(esName(d2.id)),'nombres en el idioma de la carta');
     const go=panel.locator('[data-repeat-go]');
-    if(await go.count()){
+    const orderingOn=config.modules?.order?.enabled!==false;log.orderingOn=orderingOn;
+    if(!orderingOn){
+      assert.equal(await go.count(),0,'sin pedidos desde la web no se ofrece la bolsa');
+      log.repeatNote=T(await panel.locator('[data-repeat-none="ordering-off"]').innerText());
+      assert.match(log.repeatNote,/no admite pedidos desde la web ahora/);
+      assert.equal(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('restaurant-order:')).length),0,'no se guarda ninguna bolsa');
+      ok(`«Repetir» con la carta real (pedido apagado): precios y alérgenos de hoy en español, sin bolsa, y lo dice: «${log.repeatNote.slice(0,60)}…»`);
+    }else if(await go.count()){
       assert.equal(l1,'price-changed','el precio de hoy, con «antes / hoy»');
       ok('«Repetir» con la carta publicada real: precio de hoy con «antes / hoy», lo que ya no está se dice y no entra');
       await go.click();await page.waitForURL(u=>u.searchParams.get('restaurantSite')===RID,{timeout:30000});

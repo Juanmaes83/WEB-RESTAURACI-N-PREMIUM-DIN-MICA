@@ -60,6 +60,7 @@
   - los alérgenos «sin confirmar» (como los deja M04) y los «pendiente de revisión de cocina» contaban como declarados;
   - ahora cuentan como mejora, con el título «N platos no tienen los alérgenos confirmados».
 - `piedras-visita` 48/48 (con una prueba nueva) y `m05-informe` 19/19.
+- **Validado en Preview (23/12):** al terminar un alta de 16 platos sale el borrador, con 3 mejoras: precio que falta, alérgenos sin confirmar y contacto. Lleva la nota de la firma, sin cifras inventadas. Detalle en [`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md).
 
 ## Dormida en Producción (Lote C, 22/12/2026)
 

@@ -26,16 +26,22 @@
   - aislamiento entre dueños;
   - M06, M18 y M20 se ejecutan en el Postgres real, pero solo con `service_role`.
 - **M04, lector de la foto y acceso desde el Studio:** Preview 5/5 con `M04_TEST` (#305); apagado comprobado después.
-- **Lo dormido sigue apagado en Producción:** comprobado el 22/12 (M04) y el 23/12 (M04 y M09).
+- **M04, cierre del alta, y M05 desde el alta (#307):** Preview, 23/12, con detalle en [`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md):
+  - dos fotos con el lector real;
+  - la métrica;
+  - el QR que abre la carta publicada real del sandbox;
+  - el informe M05 en borrador;
+  - 390 px.
+- **M09 (#308 y el arreglo):** Preview, 23/12:
+  - «Repetir» con la carta publicada real;
+  - retraso y cancelación en el seguimiento.
+  - La sesión del cliente y el pedido están simulados, porque el sandbox no tiene pedidos.
+  - El ensayo encontró 2 fallos, ya arreglados: la carta sin pedidos y los nombres en inglés.
+- **Lo dormido sigue apagado en Producción:** comprobado el 22/12 (M04) y el 23/12 (M04 y M09, también después del ensayo, en `e33ebf1`).
 
 ## 2. CI verde (o pruebas en local), sin probar en Preview ni en un local real
 
-- **M04, cierre del alta (#307):**
-  - varias fotos y métrica de la ficha;
-  - QR de la carta pública;
-  - informe M05 desde el alta;
-  - fallos corregidos de «Mis fotos» y de los alérgenos «sin confirmar».
-- **M09, primer tramo (#308):** repetir mi pedido con la carta de hoy, y retraso y cancelación explicados en el seguimiento.
+- **M09 con la sesión real de un cliente** y una carta con el pedido encendido: el sandbox no tiene pedidos. El enlace directo para Juan está en el documento del ensayo.
 - **M13** configurador «monta tu plato» (`CONFIGURADOR_TEST`) y la **lista única de alérgenos** (#306).
 - **Paneles de Studio con sesión de dueño:** QR y NFC (M15), avisos de mesa, lista de espera, libro de reservas, club que vuelve, volver a invitar, resumen semanal, Herramientas comerciales (C10–C12) e informe M05. Las rutas están probadas, los paneles con sesión no.
 - **M06, M18 y M20 con datos:** solo en PGlite, porque el sandbox no tiene pedidos cobrados.
@@ -49,6 +55,7 @@
 3. **M10, oferta:** precio 29/49/79 €/mes provisional (21/12). Faltan IVA, permanencia y qué módulos entran en cada plan.
 4. **Stripe:** cuándo se pasa a clave real, y la cuenta de pagos del local.
 5. **M09:**
+   - si se crea en el sandbox un pedido de prueba a su nombre para probar «Repetir» con su sesión real;
    - si el historial de pedidos necesita un permiso aparte;
    - el pedido desde la mesa (migración de un modo «en mesa»);
    - el estado separado por barra y cocina.
@@ -83,5 +90,6 @@ Sin esto no se puede cobrar a un restaurante real:
 
 ## Siguiente tarea exacta
 
-- **Sin decisión de Juan:** repetir el ensayo de Preview para M04 (cierre del alta), M05 desde el alta y M09, con `M04_TEST` y `M09_TEST` solo en una rama, datos ficticios y limpieza al terminar. Así pasan del punto 2 al 1.
+- **Hecho el 23/12:** el ensayo de Preview de M04 (cierre del alta), M05 desde el alta y M09.
+- **Sin decisión de Juan, lo siguiente:** el ensayo de Preview de M13 (configurador, `CONFIGURADOR_TEST`) con la lista única de alérgenos (#306), del mismo modo: interruptor solo en una rama, datos ficticios y limpieza al terminar.
 - **Con su OK:** el piloto en un local real (punto 4.4).

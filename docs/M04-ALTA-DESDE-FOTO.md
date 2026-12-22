@@ -151,6 +151,14 @@ La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha 
 
 ## Validado / Sin probar / Decisión de Juan
 
+**Validado en Preview (23/12, cierre del alta)**, con detalle en [`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md):
+- dos fotos ficticias con el lector real: 16 platos en una sola carta en 3–5 s;
+- la métrica «Alta en 12 s: 16 platos · 0 correcciones · 2 fotos.»;
+- sin nube no se inventa el QR; con la nube sale el QR, y su destino abre la carta publicada real del sandbox;
+- el informe M05 en borrador;
+- 390 px sin desbordar;
+- `M04_TEST` retirado después.
+
 **Validado en local (22/12):**
 - `tests/m04-borrador-carta.mjs` **6/6** sobre una carta ficticia de 10 líneas con todos los casos de la ficha:
   - precio ilegible («2l,00»);
