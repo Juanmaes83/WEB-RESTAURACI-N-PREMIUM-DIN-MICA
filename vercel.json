@@ -15,5 +15,8 @@
         {"key": "X-Content-Type-Options", "value": "nosniff"}
       ]
     }
+  ],
+  "redirects": [
+    {"source": "/private/:path*", "destination": "/", "permanent": false}
   ]
 }

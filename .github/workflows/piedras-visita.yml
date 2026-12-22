@@ -11,6 +11,8 @@ on:
       - 'offer-model.js'
       - 'project-model.js'
       - 'server/commerce-http.mjs'
+      - 'private/offer-prices.mjs'
+      - 'vercel.json'
       - 'tests/piedras-visita.mjs'
       - '.github/workflows/piedras-visita.yml'
   workflow_dispatch:

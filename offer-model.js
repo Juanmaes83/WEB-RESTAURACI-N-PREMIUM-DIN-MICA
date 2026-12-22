@@ -1,7 +1,9 @@
 /* PIEDRAS C02 y C03 · Oferta por módulo y «sin comisiones» (PROVISIONAL).
  *
- * Decisión de Juan del 21/12/2026: precio PROVISIONAL 29/49/79 €/mes, sin comisiones y sin alta.
+ * Decisión de Juan del 21/12/2026: precio PROVISIONAL por plan, sin comisiones y sin alta.
  * No es una oferta: no se publica en Producción ni se usa en venta hasta su aprobación final.
+ * Este archivo es público y NO lleva el precio: lo entrega el servidor («visita-status»,
+ * private/offer-prices.mjs) solo con la hoja encendida, nunca en Producción.
  * IVA y permanencia: sin decidir; se muestran como pendientes. El reparto de módulos por plan
  * es una PROPUESTA de Claude, pendiente de Juan.
  *
@@ -47,12 +49,12 @@
 
   /* escalera corta por el dolor que quita (patrón de la piedra C02, nombres propios) */
   const PLANS=Object.freeze([
-    {id:'carta',price:29,name:'Que te encuentren',pain:'Tu carta está en papel o en un PDF que nadie actualiza.',
+    {id:'carta',name:'Que te encuentren',pain:'Tu carta está en papel o en un PDF que nadie actualiza.',
       items:['web','carta','studio','alergenos','qrA4']},
-    {id:'pedidos',price:49,name:'Que pidan y vuelvan',recommended:true,
+    {id:'pedidos',name:'Que pidan y vuelvan',recommended:true,
       pain:'Te llaman para pedir y luego no sabes quién vuelve.',
       items:['web','carta','studio','alergenos','qrA4','pedido','club','resenas']},
-    {id:'sala',price:79,name:'Sala sin huecos',pain:'Mesas vacías por ausencias y clientes que se van por la espera.',
+    {id:'sala',name:'Sala sin huecos',pain:'Mesas vacías por ausencias y clientes que se van por la espera.',
       items:['web','carta','studio','alergenos','qrA4','pedido','club','resenas','reservas','espera','atencion','dominio']}
   ]);
 
@@ -116,6 +118,14 @@
     return p.items.some(k=>!prev.has(k)&&ITEMS[k].state==='produccion');
   }
 
+  /* precio del servidor: un número entero positivo para cada plan, o nada (y la hoja no se pinta) */
+  function priced(prices){
+    if(!prices||typeof prices!=='object')return null;
+    const out={};
+    for(const p of PLANS){const v=prices[p.id];if(!Number.isInteger(v)||v<=0||v>999)return null;out[p.id]=v}
+    return Object.freeze(out);
+  }
+
   /* comprobación de honestidad: lista lo que se presentaría como incluido sin evidencia */
   function check(){
     const problems=[];
@@ -138,5 +148,5 @@
   /* solo Preview o local: en Producción la hoja no se enseña hasta la aprobación final */
   const allowedHost=h=>/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)||/-juanma-espinosas-projects\.vercel\.app$/.test(h);
 
-  return Object.freeze({STATES,ITEMS,PLANS,TERMS,COMMISSIONS,OBJECTIONS,COEXISTENCE,plan,itemsOf,sellable,check,allowedHost});
+  return Object.freeze({STATES,ITEMS,PLANS,TERMS,COMMISSIONS,OBJECTIONS,COEXISTENCE,plan,itemsOf,sellable,priced,check,allowedHost});
 });

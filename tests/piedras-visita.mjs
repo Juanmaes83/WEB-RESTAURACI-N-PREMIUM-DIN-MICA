@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
+import {readFileSync} from 'node:fs';
 
 const require=createRequire(import.meta.url);
 const A=require('../menu-audit.js');
@@ -53,8 +54,17 @@ ok('informe · carta vacía no rompe',()=>assert.deepEqual(A.audit({visit:{servi
 
 /* 2 · oferta */
 ok('oferta · comprobación de honestidad sin problemas',()=>assert.deepEqual(O.check(),[]));
-ok('oferta · 29/49/79 provisional, sin comisiones ni alta',()=>{
-  assert.deepEqual(O.PLANS.map(p=>p.price),[29,49,79]);
+ok('oferta · el archivo público no lleva precio; 29/49/79 provisional solo en private/ (Muse)',()=>{
+  assert.deepEqual(O.PLANS.map(p=>p.price),[undefined,undefined,undefined]);
+  for(const f of ['offer-model.js','visita.html','menu-audit.js'])
+    assert.doesNotMatch(readFileSync(new URL('../'+f,import.meta.url),'utf8'),/\b(29|49|79)\s*€|price\s*:\s*\d/,f);
+  assert.match(readFileSync(new URL('../private/offer-prices.mjs',import.meta.url),'utf8'),/carta:29,pedidos:49,sala:79/);
+  const v=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
+  assert.deepEqual(v.redirects.find(r=>r.source==='/private/:path*'),{source:'/private/:path*',destination:'/',permanent:false});
+  assert.doesNotMatch(readFileSync(new URL('../.vercelignore',import.meta.url),'utf8'),/^private/m);
+  /* precio del servidor: o completo y válido, o nada */
+  assert.deepEqual(O.priced({carta:29,pedidos:49,sala:79}),{carta:29,pedidos:49,sala:79});
+  for(const bad of [null,{},{carta:29,pedidos:49},{carta:'29',pedidos:49,sala:79},{carta:0,pedidos:49,sala:79}])assert.equal(O.priced(bad),null);
   assert.equal(O.TERMS.provisional,true);
   assert.match(O.TERMS.commissions,/Sin comisiones/);assert.match(O.TERMS.setup,/Sin alta/);
 });
@@ -98,7 +108,7 @@ try{
     let calls=0;
     await page.route('**/api/quotes',async route=>{
       const body=JSON.parse(route.request().postData()||'{}');if(body.action==='site')calls++;
-      if(body.action==='visita-status')return route.fulfill({status:200,contentType:'application/json',body:'{"status":200,"ok":true,"enabled":true}'});
+      if(body.action==='visita-status')return route.fulfill({status:200,contentType:'application/json',body:'{"status":200,"ok":true,"enabled":true,"prices":{"carta":29,"pedidos":49,"sala":79}}'});
       if(body.action!=='site'||body.restaurantId!==ID)return route.fulfill({status:404,contentType:'application/json',body:'{"ok":false,"reason":"unpublished"}'});
       route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,projectId:ID,version:1,snapshot,media:{}})});
     });
@@ -129,7 +139,23 @@ try{
     ok(`página ${label} · sin desbordamiento horizontal`,()=>assert.equal(overflow,false));
     await ctx.close();
     /* dormida: apagada, con error o con respuesta dudosa, no se pinta precio ni nada de la hoja */
-    for(const [why,reply] of [['apagada',{status:200,body:'{"ok":true,"enabled":false}'}],['Producción (503)',{status:503,body:'{"ok":false,"reason":"local no habilitado en producción"}'}],
+    /* Muse: respuesta diferida. Mientras el servidor no contesta, la hoja no se ve */
+    {
+      const c3=await browser.newContext(opts);const p3=await c3.newPage();const errs=[];p3.on('pageerror',e=>errs.push(e.message));
+      let release;const gate=new Promise(r=>release=r);
+      await p3.route('**/api/quotes',async route=>{await gate;route.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"enabled":false}'})});
+      await p3.goto(`${BASE}/visita.html`,{waitUntil:'load'});
+      await p3.waitForTimeout(500);
+      const before=await p3.evaluate(()=>({sheet:getComputedStyle(document.getElementById('sheet')).display,text:document.body.innerText}));
+      release();
+      await p3.waitForFunction(()=>document.documentElement.dataset.visit==='asleep',null,{timeout:15000});
+      ok(`oculta ${label} · antes de confirmar no se ve la hoja ni su contenido`,()=>{
+        assert.equal(before.sheet,'none');assert.match(before.text,/Comprobando/);
+        assert.doesNotMatch(before.text,/Enseñar antes de cobrar|Cuánto cuesta|€|PRECIO/);assert.deepEqual(errs,[]);
+      });
+      await c3.close();
+    }
+    for(const [why,reply] of [['apagada',{status:200,body:'{"ok":true,"enabled":false}'}],['encendida sin precio',{status:200,body:'{"ok":true,"enabled":true}'}],['Producción (503)',{status:503,body:'{"ok":false,"reason":"local no habilitado en producción"}'}],
       ['respuesta dudosa',{status:200,body:'{"ok":true,"enabled":"1"}'}],['sin red',null]]){
       const c2=await browser.newContext(opts);const p2=await c2.newPage();const errs=[];p2.on('pageerror',e=>errs.push(e.message));
       let sites=0;
@@ -154,9 +180,14 @@ try{
     for(const k of Object.keys(envs))if(k in keep)process.env[k]=keep[k];else delete process.env[k];
     return JSON.parse(r.body)};
   const pre={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'};
-  assert.equal((await call(pre)).enabled,false);
-  assert.equal((await call({...pre,VISITA_TEST:'1'})).enabled,true);
-  assert.notEqual((await call({COMMERCE_ENABLED:'1',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTION_RESTAURANTS:ID,VERCEL_ENV:'production',VISITA_TEST:'1'})).enabled,true);
-  ok('ruta · visita-status apagada por defecto, encendida con VISITA_TEST y nunca en Producción',()=>{});
+  const off=await call(pre),on=await call({...pre,VISITA_TEST:'1'});
+  const prod=await call({COMMERCE_ENABLED:'1',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTION_RESTAURANTS:ID,VERCEL_ENV:'production',VISITA_TEST:'1'});
+  ok('ruta · visita-status apagada por defecto, encendida con VISITA_TEST y nunca en Producción',()=>{
+    assert.equal(off.enabled,false);assert.equal(on.enabled,true);assert.notEqual(prod.enabled,true);
+  });
+  ok('ruta · el precio solo sale con la hoja encendida (apagada y Producción: sin precio)',()=>{
+    assert.deepEqual(on.prices,{carta:29,pedidos:49,sala:79});
+    assert.equal('prices' in off,false);assert.equal('prices' in prod,false);
+  });
 }finally{await browser.close();server.close()}
 console.log(`PIEDRAS_VISITA_PASS ${pass}`);
