@@ -5,7 +5,9 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
 import {positionText,graceText} from '../espera.mjs';
-import {waitedMinutes,graceLeft,doorUrl} from '../studio-waitlist.mjs';
+import {waitedMinutes,graceLeft,doorUrl,enabled} from '../studio-waitlist.mjs';
+import {waitlistEnabled} from '../server/waitlist.mjs';
+import {readFileSync} from 'node:fs';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const R='11111111-2222-4333-8444-555555555555';
@@ -24,7 +26,10 @@ const view=w=>({ticket:w.ticket,status:w.status,guest:w.guest,party:w.party,
   table:['offered','coming'].includes(w.status)?w.offered_table:null,
   graceSeconds:['offered','coming'].includes(w.status)?Math.max(0,Math.round((Date.parse(w.offer_until)-Date.now())/1000)):null});
 const active=w=>['waiting','offered','coming'].includes(w.status);
+let ESPERA_ON=true;const seenActions=[];
 function api(b){
+  seenActions.push(b.action);
+  if(b.action==='espera-status')return [200,{ok:true,enabled:ESPERA_ON}];
   if(b.action==='wait'){
     const ex=L.rows.find(w=>w.key===b.key&&active(w));if(ex)return [200,{ok:true,entry:view(ex)}];
     if(!L.open)return [409,{ok:false,reason:'closed'}];
@@ -124,6 +129,27 @@ await ok('grupo mayor que el máximo y enlace sin local: mensajes claros',async(
   assert.match(await C.p.locator('[role=status]').innerText(),/más de 6 personas, habla con el equipo/);
   await C.p.goto(`${BASE}/espera.html`);assert.match(await C.p.locator('main').innerText(),/no es válido/);
   assert.deepEqual(C.errs,[]);await C.ctx.close();
+});
+await ok('dormida · apagada (lo normal, y siempre en Producción): la página lo dice, no apunta ni guarda nada; Studio no monta el panel',async()=>{
+  assert.equal(waitlistEnabled({}),false);assert.equal(waitlistEnabled({WAITLIST_TEST:'1',VERCEL_ENV:'production'}),false);
+  assert.equal(waitlistEnabled({WAITLIST_TEST:'1',VERCEL_ENV:'preview'}),true);
+  const http=readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
+  assert.match(http,/action==='espera-status'\)return send\(res,\{status:200,ok:true,enabled:waitlistEnabled\(\)\}\)/);
+  assert.match(http,/\['wait','waitStatus','waitAnswer'\]\.includes\(p\.body\.action\)&&!waitlistEnabled\(\)\)return send\(res,\{status:404,ok:false,reason:'espera'\}\)/);
+  assert.match(readFileSync(new URL('../restaurant-cloud-preview.js',import.meta.url),'utf8'),/if \(await m\.enabled\(\{projectId:draft\.id\}\)\) m\.mount\(panel/);
+  const f=(status,body)=>async()=>{if(status==='throw')throw new Error('red');return {ok:status<400,json:async()=>body}};
+  assert.equal(await enabled({projectId:R,fetchImpl:f(200,{ok:true,enabled:true})}),true);
+  for(const [s,x] of [[200,{ok:true,enabled:false}],[200,{ok:true}],[404,{ok:false}],[503,{ok:true,enabled:true}],['throw',null]])
+    assert.equal(await enabled({projectId:R,fetchImpl:f(s,x)}),false,JSON.stringify([s,x]));
+  ESPERA_ON=false;seenActions.length=0;
+  try{
+    const C=await client({width:390,height:844});
+    await C.p.getByText('La lista de espera no está disponible ahora.').waitFor();
+    assert.equal(await C.p.locator('form,#es-guest').count(),0);
+    assert.deepEqual(seenActions,['espera-status']);
+    assert.equal(await C.p.evaluate(()=>localStorage.length),0);
+    assert.deepEqual(C.errs,[]);await C.ctx.close();
+  }finally{ESPERA_ON=true}
 });
 await b.close();server.close();
 console.log(`c05-espera-ui: ${n}/${n} PASS`);

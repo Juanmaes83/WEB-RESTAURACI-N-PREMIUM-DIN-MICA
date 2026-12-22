@@ -62,3 +62,12 @@
 2. **Reglas por defecto:** minutos de gracia (hoy 5), grupo máximo (hoy 8) y tope de la cola (hoy 60).
 3. **Si la mesa ofrecida debe ocupar el libro de reservas de M17** (los 90 minutos).
 4. **Ensayo en el sandbox y la Preview.**
+
+## Dormida en Producción (Lote D, 22/12/2026)
+
+- Interruptor de servidor `WAITLIST_TEST=1`, apagado por defecto y nunca en Producción (`waitlistEnabled` en `server/waitlist.mjs`; acción `espera-status` de `/api/quotes`).
+- Apagada: `wait`, `waitStatus` y `waitAnswer` responden 404 sin tocar la base; `espera.html` dice «La lista de espera no está disponible ahora» sin formulario y sin guardar nada; Studio no monta el panel.
+- En Producción, además, `prepare()` corta antes (local no habilitado → 503).
+- Funciones solo candidatas (`supabase/candidates/restaurant_waitlist.sql`). Trae main (Lote A) sin conflictos.
+- **Queda a la vista:** `espera.html` existe en la web, sin enlaces; sin el interruptor solo enseña el aviso.
+- `c05-espera-pg` 12/12, `c05-espera-ui` 5/5, `restaurant-cloud-preview-e2e` en verde.

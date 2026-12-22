@@ -5,7 +5,7 @@
    Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
 import {factsService} from './facts.mjs';
-import {waitlistService} from './waitlist.mjs';
+import {waitlistService,waitlistEnabled} from './waitlist.mjs';
 import {siteService,storageSigner} from './site.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
 import {quotesService} from './quotes.mjs';
@@ -55,6 +55,8 @@ export async function quotes(req,res){
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
+    if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled()});
+    if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled())return send(res,{status:404,ok:false,reason:'espera'});
     if(p.body.action==='wait')return send(res,await waitlistService({rpc:p.rpc}).join(p.body.restaurantId,p.body));
     if(p.body.action==='waitStatus')return send(res,await waitlistService({rpc:p.rpc}).status(String(p.body.ticket||'')));
     if(p.body.action==='waitAnswer')return send(res,await waitlistService({rpc:p.rpc}).answer(String(p.body.ticket||''),String(p.body.answer||'')));

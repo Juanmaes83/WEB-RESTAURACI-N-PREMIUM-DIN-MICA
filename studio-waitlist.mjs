@@ -14,6 +14,13 @@ export const graceLeft=(until,now=Date.now())=>Math.max(0,Math.round((Date.parse
 export function doorUrl(origin,projectId){return `${origin}/espera.html?r=${encodeURIComponent(projectId)}`}
 const startOfToday=()=>{const d=new Date();d.setHours(0,0,0,0);return d.toISOString()};
 
+/* dormida: el panel solo se monta si el servidor la enciende (WAITLIST_TEST, nunca en Producción) */
+export async function enabled({projectId,fetchImpl=fetch}){
+  try{
+    const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'espera-status',restaurantId:projectId})});
+    const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true;
+  }catch{return false}
+}
 export function mount(panel,{request,projectId,origin=location.origin,refreshMs=REFRESH_MS}){
   if(!panel||panel.querySelector('[data-waitlist]'))return;
   const box=h('section',{class:'rs-bill','data-waitlist':'','aria-labelledby':'rs-wait-title'});panel.append(box);

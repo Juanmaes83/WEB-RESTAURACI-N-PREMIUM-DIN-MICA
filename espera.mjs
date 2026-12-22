@@ -79,7 +79,12 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
     if(r.status===404||r.reason==='unknown'){storage.removeItem(slot);return joinForm()}
     status.textContent='Sin conexión: lo volvemos a intentar.';schedule();
   }
-  if(saved?.ticket){refresh()}else joinForm();
-  return {stop};
+  /* dormida: solo si el servidor la enciende (WAITLIST_TEST, nunca en Producción); ante cualquier duda, no se usa */
+  const asleep=()=>{root.dataset.espera='asleep';root.replaceChildren(h('h1',{},'Lista de espera'),h('p',{},'La lista de espera no está disponible ahora. Pregunta al equipo del local.'));return false};
+  const ready=api({action:'espera-status'}).then(d=>{
+    if(d?.ok!==true||d.enabled!==true)return asleep();
+    if(saved?.ticket)refresh();else joinForm();return true;
+  },asleep);
+  return {stop,ready};
 }
 if(typeof document!=='undefined'&&document.getElementById('app')&&!globalThis.__ESPERA_TEST__)start();

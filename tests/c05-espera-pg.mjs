@@ -104,9 +104,10 @@ await ok('cola llena: más de 60 esperando, no se admiten más',async()=>{
 });
 await ok('ruta POST /api/quotes: wait 201, reintento 200, waitStatus, waitAnswer y entradas malas',async()=>{
   const res=()=>{const r={headers:{},statusCode:0,body:'',setHeader(k,v){r.headers[k.toLowerCase()]=v},end(b){r.body=b}};return r};
-  const call=async body=>{const keep={...process.env};Object.assign(process.env,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'});const r=res();
+  const call=async(body,extra={WAITLIST_TEST:'1'})=>{const keep={...process.env};delete process.env.WAITLIST_TEST;
+    Object.assign(process.env,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview',...extra});const r=res();
     await H.quotes(Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:{}}),r);
-    for(const k of ['COMMERCE_ENABLED','VERCEL_ENV'])if(k in keep)process.env[k]=keep[k];else delete process.env[k];
+    for(const k of ['COMMERCE_ENABLED','VERCEL_ENV','WAITLIST_TEST'])if(k in keep)process.env[k]=keep[k];else delete process.env[k];
     return {status:r.statusCode,cache:r.headers['cache-control'],...JSON.parse(r.body)}};
   H.setRpcFactory(()=>rpc);
   await admin();await db.query(`delete from public.restaurant_waitlist where status='waiting'`);
@@ -119,6 +120,19 @@ await ok('ruta POST /api/quotes: wait 201, reintento 200, waitStatus, waitAnswer
   assert.equal((await call({restaurantId:R1,action:'waitAnswer',ticket:a.entry.ticket,answer:'x'})).status,422);
   assert.equal((await call({restaurantId:R1,action:'waitAnswer',ticket:a.entry.ticket,answer:'leave'})).entry.status,'left');
   assert.equal((await call({restaurantId:R2,action:'wait',key:key('http'),guest:'Web',party:2})).reason,'closed');
+  /* dormida: sin WAITLIST_TEST, o en Producción aunque esté puesto, las tres rutas dan 404 sin tocar la base */
+  const before=(await db.query(`select count(*)::int c from public.restaurant_waitlist`)).rows[0].c;
+  for(const extra of [{},{WAITLIST_TEST:'1',VERCEL_ENV:'production'}]){
+    /* en Producción, prepare() ya corta antes (local no habilitado → 503): también cerrado */
+    const prod=extra.VERCEL_ENV==='production';
+    const st=await call({restaurantId:R1,action:'espera-status'},extra);assert.equal(st.enabled===true,false);assert.equal(st.status,prod?503:200);
+    for(const body of [{action:'wait',key:key('dormida'),guest:'X',party:2},{action:'waitStatus',ticket:a.entry.ticket},{action:'waitAnswer',ticket:a.entry.ticket,answer:'leave'}]){
+      const r=await call({restaurantId:R1,...body},extra);assert.equal(r.ok,false);assert.equal(r.entry,undefined);
+      assert.equal(r.status,prod?503:404,JSON.stringify([extra,body.action]));if(!prod)assert.equal(r.reason,'espera');
+    }
+  }
+  assert.equal((await db.query(`select count(*)::int c from public.restaurant_waitlist`)).rows[0].c,before);
+  assert.equal((await call({restaurantId:R1,action:'espera-status'})).enabled,true);
 });
 await ok('borrar el local borra su lista y sus reglas',async()=>{
   await admin();await db.query(`delete from public.restaurant_projects where id=$1`,[R1]);

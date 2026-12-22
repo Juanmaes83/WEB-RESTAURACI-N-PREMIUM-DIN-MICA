@@ -6,6 +6,8 @@ const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const KEY=/^[A-Za-z0-9_-]{16,64}$/;
 const REASONS={closed:409,full:409,party:422,guest:422,key:422,state:409};
 
+/* Dormida (Lote D, 22/12/2026): las funciones son candidatas; sin WAITLIST_TEST=1, o en Producción, ni página ni panel ni rutas. */
+export const waitlistEnabled=(env=process.env)=>env.WAITLIST_TEST==='1'&&env.VERCEL_ENV!=='production';
 export function waitlistService({rpc}){
   const shape=r=>({ticket:r.ticket,status:r.status,guest:r.guest,party:r.party,ahead:r.ahead??null,table:r.table??null,graceSeconds:r.graceSeconds??null});
   const out=(r,ok)=>{
