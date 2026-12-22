@@ -210,7 +210,15 @@ En cada paso, la señal para seguir y la de apagar.
 | 3 · Pedido de recogida y pago con 4242 | Pedido `R0D5BC5A693` (con cero), 12,00 €, **cobrado** | `orders.payment = captured`; un intento de pago `captured 1200`. **Un solo** aviso de Stripe en `payment_events` (09:16:14 UTC). Sin errores en Vercel |
 | 4 · Cocina | Aceptado → en preparación → listo → recogido | `kitchen_orders` `picked_up` v5; **una sola** entrada en cocina; aviso a cocina entregado en 4 s (09:16:14 → 09:16:18) |
 | 5 · Club | **No probado:** las altas están cerradas | — |
-| 6 · Repetición al día siguiente | **Pendiente** (22/12) | — |
+| 6 · Repetición al día siguiente | **Parcial (22/12, Claude):** pasos 1 y 2 pasan, ver abajo. Paso 4 **pendiente de Juan** | No se consultó la base |
+
+**Repetición del 22/12 (Claude, navegador de escritorio, solo lectura):**
+- **1 · Portada:** carga sin errores de consola. Muestra la demo LÚMINA, como es de esperar en `/`.
+- **2 · Carta:** «Casa Prueba M01» con 3 platos ficticios: Arroz de prueba 12,00 €, Ensalada de prueba 8,50 €, Tarta de prueba 4,00 €. Sin alérgenos en pantalla y sin errores de consola. El texto visible no muestra datos de la demo. Los nombres y precios de los 3 se leyeron en los datos que sirve `/api/quotes`; en pantalla se vieron el detalle de Arroz y el de Ensalada.
+- **4 · Cocina:** pendiente. Juan debe mirar en la Bandeja de pedidos que `R0D5BC5A693` sigue en «recogido», sin pedidos nuevos ni duplicados.
+- **No se cumple «sin tocar nada»:** tras la prueba del 21/12 (09:16 UTC) hubo 14 despliegues de Producción, con cambios de código (#269, #271–#274 entre otros). Producción sirve `0214b85` (#285, 21/12 20:26 UTC). El 22/12 no había ninguno nuevo al comprobarlo.
+- **Visto en la carta, fuera del texto visible:** el primer bloque JSON-LD y las etiquetas `twitter:title` y `twitter:description` siguen diciendo «LÚMINA»; `canonical` apunta a la portada y `og:url` vale `undefined`. La página lleva `noindex`.
+- **Menor:** en el detalle del plato quedan «La historia», «Elaboración» y «Nota del chef» vacíos.
 
 **Otros datos de la prueba:**
 - Antes hubo otro pedido (`R324EA91014`) que se quedó sin pagar y ya caducó. No se cobró nada y no llegó a cocina.
