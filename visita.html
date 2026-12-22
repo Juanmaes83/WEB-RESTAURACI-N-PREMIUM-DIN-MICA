@@ -33,6 +33,8 @@
     table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border-bottom:1px solid var(--line);padding:.45rem .3rem;text-align:left;vertical-align:top}
     .status{min-height:1.3em}dt{font-weight:600;margin-top:.5rem}dd{margin:.1rem 0 0}.status[data-state=bad]{color:#a3352a}
     .blocked{padding:2rem 0}
+    /* hasta que el servidor confirma, la hoja no se ve (ni un instante) */
+    main[hidden]{display:none!important}
     @media print{form,button{display:none}body{background:#fff}main{padding:0}.plan{break-inside:avoid}}
     /* M05 · revisión humana e informe de una página */
     .review{border:1px dashed var(--line);border-radius:14px;padding:.9rem;margin:1rem 0;background:#fffdf9}
@@ -47,7 +49,8 @@
   </style>
 </head>
 <body>
-<main id="sheet">
+<p class="blocked" id="gate" role="status" style="width:min(52rem,100%);margin:0 auto;padding:2rem 1.25rem">Comprobando…</p>
+<main id="sheet" hidden>
   <div class="banner" id="provisional"></div>
 
   <span class="step">1 · Enseñar antes de cobrar (C01)</span>
@@ -120,19 +123,22 @@
      nunca en Producción). Cualquier error o respuesta dudosa → apagada. */
   const NIL='00000000-0000-4000-8000-000000000000';
   const site0=new URLSearchParams(location.search).get('restaurantSite');
-  const awake=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+  /* el precio llega del servidor con la confirmación; sin él, la hoja no se enseña */
+  const prices=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({restaurantId:/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(site0||'')?site0:NIL,action:'visita-status'})})
-    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
-  if(!awake){
-    document.getElementById('sheet').replaceChildren(el('p',{className:'blocked',textContent:'Hoja interna: no disponible en este entorno.'}));
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true?O.priced(d.prices):null}).catch(()=>null);
+  const gate=$('gate');
+  if(!prices){
+    $('sheet').replaceChildren();gate.textContent='Hoja interna: no disponible en este entorno.';
     document.documentElement.dataset.visit='asleep';
     return;
   }
   if(!O.allowedHost(location.hostname)){
-    document.getElementById('sheet').replaceChildren(el('p',{className:'blocked',textContent:'Hoja interna: solo disponible en Preview.'}));
+    $('sheet').replaceChildren();gate.textContent='Hoja interna: solo disponible en Preview.';
     document.documentElement.dataset.visit='blocked';
     return;
   }
+  gate.remove();$('sheet').hidden=false;
 
   $('provisional').textContent=`PRECIO PROVISIONAL · ${O.TERMS.note}`;
   $('terms').textContent=[O.TERMS.currency,O.TERMS.commissions,O.TERMS.setup,O.TERMS.vat,O.TERMS.permanence].join(' · ');
@@ -151,7 +157,7 @@
       li.append(el('span',{className:'tag',textContent:it.stateLabel}));
       list.append(li);
     }
-    card.append(head,el('div',{className:'price',textContent:`${p.price} €`}),el('h3',{textContent:p.name}),el('p',{className:'small mute',textContent:p.pain}),list);
+    card.append(head,el('div',{className:'price',textContent:`${prices[p.id]} €`}),el('h3',{textContent:p.name}),el('p',{className:'small mute',textContent:p.pain}),list);
     $('plans').append(card);
   }
 

@@ -11,6 +11,8 @@ on:
       - 'offer-model.js'
       - 'project-model.js'
       - 'server/commerce-http.mjs'
+      - 'private/offer-prices.mjs'
+      - 'vercel.json'
       - 'tests/piedras-visita.mjs'
       - 'audit-review.js'
       - 'tests/m05-informe.mjs'

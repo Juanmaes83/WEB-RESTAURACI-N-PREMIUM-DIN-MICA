@@ -79,3 +79,10 @@ Todo lo demás (alérgenos revisados por cocina, QR estable y A4, club, reseñas
 - Se mantiene además el filtro de dominio anterior (`allowedHost`), que por sí solo no bastaba: las direcciones de despliegue de Producción (`…-juanma-espinosas-projects.vercel.app`) lo pasaban.
 - Sin migración.
 - **Queda a la vista:** el archivo `offer-model.js` (con las cifras) se puede descargar a mano en Producción, como todo el código del repositorio, que además es público.
+
+## Corrección tras la auditoría de Muse (22/12/2026)
+
+- **El precio ya no está en ningún archivo público.** `offer-model.js` (público) no lleva cifras. El precio provisional vive en `private/offer-prices.mjs`: `/private/*` redirige a la portada (`vercel.json`) y el módulo solo entra en la función porque lo importa `server/commerce-http.mjs`.
+- **El servidor lo entrega solo con la hoja encendida**: `visita-status` responde `{enabled:true, prices}` con `VISITA_TEST=1` fuera de Producción; apagada o en Producción, `{enabled:false}` y sin `prices`.
+- **`visita.html` no se ve hasta confirmar**: `main` empieza `hidden` y solo se ve «Comprobando…». Si el servidor no confirma, o confirma sin un precio válido para los tres planes, la hoja no se enseña.
+- Prueba con respuesta diferida: antes de la respuesta, la hoja está oculta y no hay ni «€» ni «PRECIO».
