@@ -88,7 +88,23 @@ Rama `m13/tramo-2-pedido`, apilada sobre #310. Sin Producción, sin cobros reale
 - `tests/m13-configurador-ui.mjs` **6/6** (antes 4/4): con local, plantilla publicada → bolsa → vuelta a la carta; local sin plantilla.
 - Sin regresiones: `m13-configurador` 10/10, `fs10-quote` 10/10, `fs12-kitchen-board` 9/9, `quotes-un-local-r5` 6/6, `online-checkout-ui` 3/3, `m09-repetir` 12/12, `studio-kitchen-ui` 16/16.
 
-**Sin probar:** en Preview con el interruptor real (siguiente paso, en una rama de ensayo y retirado al terminar). Sin editor en Studio: la plantilla sigue siendo un dato que se escribe a mano.
+**Validado en Preview (22/12, noche) · 5/5** con OK de Juan y de Muse (23:42), interruptor real y datos ficticios:
+- **Dónde:** rama de ensayo `ensayo/m13-tramo2-22-12`, con `CONFIGURADOR_TEST=1` solo en esa rama (nunca en Producción). Preview `co5akof7n` (antes `899sb5cou`).
+- **Carta:** «Ensayo M13 ficticio», copia de LÚMINA en el sandbox (`e5a13000-2212-4000-8000-000000000013`), con el pedido encendido, un local de prueba y la plantilla «Monta tu pasta». LÚMINA no se tocó.
+- **Recorrido**, a 390 y 1280 px, con `tests/ensayo-m13-tramo2-preview.mjs`:
+  - el interruptor real está encendido en esa rama;
+  - el configurador carga la plantilla publicada del local («Ensayo · pedido de prueba»); con rigatoni, carbonara, parmesano y limonada son 15,50 €;
+  - «Añadir al pedido» lleva a la carta de ensayo del local; la bolsa real enseña el plato a 15,50 €, con pasos y alérgenos (Gluten, Huevos, Lácteos), y la bolsa guardada no lleva precio;
+  - el servidor de la Preview recalcula 1550 × 2 = 3100 con la plantilla publicada e ignora el precio que manda el navegador; guarda los pasos y alérgenos para cocina;
+  - la pasta sin gluten con carbonara se rechaza con 422 `not-orderable`;
+  - sin desborde ni errores en la consola.
+- **Fallo encontrado y arreglado:** la línea del plato montado enseñaba «Cambiar menú», un botón de los menús combinados que en un plato montado no hacía nada. Ahora solo sale en los menús (`class32-order-engine.js`), con prueba en `m13-bolsa-e2e` (7/7). Repetido en Preview: 5/5 y sin el botón.
+- **Lo que NO se probó en Preview:** confirmar, pedido, cobro y cocina. Eso exige un cobro, y aquí no se cobra nada. Lo cubre `m13-pedido-pg` (Postgres real, cobro de prueba firmado).
+- **Nota del ensayo:** a las 23:47 el primer intento devolvió `409 no-slot / closed-now`: el local ficticio cerraba a las 23:59 y no quedaba franja. No es un fallo de M13. Se puso el local ficticio en la zona horaria `America/Los_Angeles`.
+- **Retirado al terminar:** los 2 presupuestos de prueba, la publicación, el proyecto y su registro de revisión, borrados. El sandbox vuelve a tener solo LÚMINA publicada, con 0 presupuestos, 0 pedidos y 0 clientes. `CONFIGURADOR_TEST` de la rama de ensayo (`MmfPxb4YtWP3mlvv`) a «0» con la nota «borrar». La rama de ensayo queda para que Juan decida si se borra. Producción sigue en 503 para `configurador-status`, `m09-status` y `m04-status`.
+- **Observación menor (sin arreglar):** en la bolsa, la línea sin foto deja a la izquierda el hueco de la miniatura, igual que los menús sin foto.
+
+**Sin probar:** sin editor en Studio: la plantilla sigue siendo un dato que se escribe a mano.
 
 **Decisión de Juan:**
 1. Qué local del piloto y qué plato (pasta, hamburguesa o pizza) serían la primera plantilla real, con precios y alérgenos confirmados por su cocina.

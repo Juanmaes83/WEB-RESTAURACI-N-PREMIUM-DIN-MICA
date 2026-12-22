@@ -13,13 +13,18 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 
 | 23:23 | Excepción única a «no relanzar Actions a mano»: relanzar «movil» de #310 una sola vez, por la cancelación de infraestructura al instalar Chromium. Si sale verde, #310 apta para el OK de Juan; si vuelve a fallar, parar y anotar. #311 sigue en borrador, pendiente de auditoría de Muse y del ensayo en Preview. | «movil» relanzado **una sola vez** (`gh run rerun 51180564942 --failed`, intento 2): **verde** en 2 min 12 s. #310: **20/20 en verde** sobre `b27ccf1`, sin conflictos. Descripción de #310 actualizada. #310 **apta para el OK de Juan**; no se fusiona sin él. #311 sigue en borrador. | Este archivo, descripción de #310 |
 
+| 23:33 | #310 20/20 en verde, apta. OK de Juan para fusionar #310, revalidando contra `main`. Después, #311 sigue en borrador, pendiente de la auditoría de Muse y del ensayo en Preview; seguir el bucle sin Producción ni cobros reales. | Revalidado: #310 al día con `main`, sin conflictos (`CLEAN`), 20/20. Fusionada con el OK de Juan (`ef026b0`). Producción lista; lo dormido en 503. | Este archivo |
+| 23:42 | #310 fusionada, Producción dormida. OK al ensayo en Preview de #311 con datos ficticios, retirando las variables al terminar, sin cobros reales. Después, paquete para la auditoría de Muse y el OK de Juan antes de fusionar. | Ensayo hecho: 5/5 en Preview con el interruptor real y una carta ficticia. Fallo encontrado («Cambiar menú» en el plato montado), arreglado y repetido. Datos ficticios borrados; variable a «0». #311 queda como paquete para la auditoría de Muse y el OK de Juan. | `docs/M13-CONFIGURADOR.md`, este archivo |
+
 ## Estado de #310 (22/12) — FUSIONADA
 
 - 20/20 en verde sobre `b27ccf1`. «movil» se relanzó una vez por la excepción de Muse de las 23:23 y salió verde.
 - **Fusionada** con la auditoría de Muse (23:23) y el OK de Juan («Fusiona #310»): commit de fusión `ef026b0` en `main`.
 - Producción `ef026b0` lista. `m04-status`, `m09-status` y `configurador-status` responden 503 («local no habilitado en producción»); la portada responde 200.
 
-## Estado de #311 (22/12)
+## Estado de #311 (22/12, noche)
 
-- M13 segundo tramo, en borrador. Su base pasa a `main` tras fusionar #310.
-- Pendiente de la auditoría de Muse y del ensayo en Preview.
+- M13 segundo tramo, en borrador, con base `main`.
+- Ensayo en Preview hecho (5/5), con el arreglo de «Cambiar menú».
+- **Paquete para la auditoría de Muse y el OK de Juan.** No se fusiona sin los dos.
+

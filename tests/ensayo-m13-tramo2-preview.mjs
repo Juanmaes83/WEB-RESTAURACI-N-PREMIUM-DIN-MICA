@@ -52,9 +52,11 @@ try{
     assert.deepEqual(line.picks.map(x=>x.optionId),['rigatoni','carbonara','parmesano']);assert.equal(line.suggestion,true);
     const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem(window.RestaurantOrder.storageKey())).bag.find(l=>l.type==='config'));
     assert.equal('unit' in stored||'unitMinor' in stored,false);
-    /* la bolsa abierta, para la captura: se pulsa el botón de la bolsa si está visible */
-    const bagBtn=p.locator('[data-order-open], .rs-order-fab, [aria-controls*="order"]').first();
-    if(await bagBtn.count()&&await bagBtn.isVisible().catch(()=>false)){await bagBtn.click().catch(()=>{});await p.waitForTimeout(800)}
+    /* la bolsa abierta: pasos y alérgenos a la vista y sin «Cambiar menú» (eso es de los menús; fallo del primer pase) */
+    await p.evaluate(()=>window.RestaurantOrder.open());await p.waitForTimeout(800);
+    const row=p.locator(`[data-order-line="${stored.key}"]`);await row.waitFor();
+    assert.equal(await row.locator('[data-order-line-edit]').count(),0,'sin «Cambiar menú» en un plato montado');
+    assert.match(await row.innerText(),/Alérgenos: Gluten, Huevos, Lácteos/);
     await p.screenshot({path:`${out}/carta-bolsa-${width}.png`});
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     assert.deepEqual(errs,[],errs.join('\n'));
