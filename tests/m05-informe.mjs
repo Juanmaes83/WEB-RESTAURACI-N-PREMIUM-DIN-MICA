@@ -73,8 +73,10 @@ try{
     const ctx=await browser.newContext({...opts,acceptDownloads:true});const page=await ctx.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(()=>{window.__prints=0;window.print=()=>{window.__prints++}});
+    /* la hoja está dormida salvo que el servidor la encienda (VISITA_TEST): aquí, encendida */
     await page.route('**/api/quotes',route=>route.fulfill({status:200,contentType:'application/json',
-      body:JSON.stringify({ok:true,projectId:ID,version:1,snapshot:config,media:{}})}));
+      body:JSON.parse(route.request().postData()||'{}').action==='visita-status'?'{"status":200,"ok":true,"enabled":true}'
+        :JSON.stringify({ok:true,projectId:ID,version:1,snapshot:config,media:{}})}));
     await page.goto(`${BASE}/visita.html?restaurantSite=${ID}`,{waitUntil:'load'});
     await page.waitForFunction(()=>document.documentElement.dataset.visit==='loaded',null,{timeout:15000});
 

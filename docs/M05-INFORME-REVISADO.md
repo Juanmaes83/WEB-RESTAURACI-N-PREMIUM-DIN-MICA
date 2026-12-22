@@ -52,3 +52,8 @@
 1. Si el registro de visitas debe ir a la base de datos (hoy queda en el navegador y en un JSON descargado).
 2. El texto exacto del pie del informe.
 3. Si el informe lleva el logotipo o la marca de Food Studio.
+
+## Dormida en Producción (Lote C, 22/12/2026)
+
+- Va sobre #281 y hereda su interruptor `VISITA_TEST` (apagado por defecto, nunca en Producción): sin él, `visita.html` no pinta ni el informe ni el precio provisional.
+- Sin migración. `m05-informe` 19/19 con la hoja encendida en la prueba.
