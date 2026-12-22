@@ -67,6 +67,7 @@ async function session() {
       return ok(id ? [publications.get(id)].filter(Boolean) :
         [...publications.values()].filter(row => row.project_id === searchParams.get('project_id')?.slice(3)));
     }
+    if (pathname === '/rest/v1/restaurant_reservations') return ok([]);   /* M17: libro de reservas vacío */
     if (pathname.startsWith('/rest/v1/restaurant_qr_') || pathname === '/rest/v1/restaurant_table_calls') {    /* QR y avisos de mesa (M03, M08): aún sin mesas */
       assert.equal(method, 'GET');
       return ok([]);
