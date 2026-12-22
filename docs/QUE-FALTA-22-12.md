@@ -79,7 +79,7 @@ Sin esto no se puede cobrar a un restaurante real:
 
 1. **Legal (M16):** páginas legales y banner de cookies con los datos reales del titular, revisados. Hoy está en la rama `feat/legal-cookies-calc`, con 9 datos por rellenar.
 2. **Oferta cerrada (M10):** precio definitivo con IVA, permanencia y módulos por plan. Hoy es provisional y no se publica.
-3. **Cobro real:** Stripe con clave real y alta de la cuenta de pagos del local. Además, factura, renovación, impago y devolución, probados en Stripe de prueba (P2 de la auditoría de #257).
+3. **Cobro real:** Stripe con clave real y alta de la cuenta de pagos del local. P2 de la auditoría de #257 **probado el 23/12 en Stripe de prueba**: factura pagada, impago con reintento y periodo de gracia, devolución y cancelación, más 7/7 sin red con esos estados reales (ver `docs/STRIPE-FACTURACION-SAAS.md`). Queda ver la renovación mensual en Stripe, que necesita avanzar el reloj de prueba desde el Dashboard, y el webhook de punta a punta en la Preview.
 4. **Aceptación del piloto en un local real (M02 y fichas 01–15):**
    - permisos (02), restauración (03), privacidad (04) y publicación controlada (05, #196);
    - una retirada en menos de un minuto;

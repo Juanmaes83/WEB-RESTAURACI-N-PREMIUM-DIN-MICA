@@ -39,6 +39,39 @@ El código busca el precio vigente con el `default_price` del producto: para cam
 - `tests/restaurant-cloud-preview-e2e.mjs` comprueba además que el bloque «Plan del restaurante» aparece en el Studio en modo nube.
 - **Verificación real en modo de prueba:** se creó con el MCP de Stripe una sesión de Checkout con exactamente los parámetros que genera el código. Stripe la aceptó: `mode=subscription`, 14 días de prueba, `automatic_tax` activado, `client_reference_id` y metadatos propios.
 
+## Ensayo P2 en modo de prueba (23/12/2026) · factura, renovación, impago y devolución
+
+Se ha hecho con el conector de Stripe sobre la cuenta de prueba `acct_1UnFLh5odAZluPeZ` (`livemode: false`). No se han usado claves reales, cobros reales ni Producción, y la Preview no se ha tocado. Para aislarlo todo se creó un reloj de prueba, `clock_1UpcoO5odAZluPeZFoCgWISv`.
+
+| Caso | Qué se hizo | Qué contestó Stripe |
+|---|---|---|
+| Alta con prueba | Dos clientes ficticios con prueba de 14 días en el plan Básico (49 €/mes): A con la tarjeta `pm_card_visa`, B con `pm_card_chargeCustomerFail` | Las dos suscripciones nacen en `trialing` (`sub_1Upcp45…`, `sub_1Upcp65…`) |
+| Factura pagada | Se adelantó el fin de la prueba (`trial_end=now`) | A pasa a `active`. Su factura `AHQY0N7T-0003` sale `paid`: 49,00 €, 1 intento |
+| Impago | Lo mismo con B | B pasa a `past_due`. Su factura `AHQY0N7T-0004` queda `open` con 1 intento fallido y el siguiente intento programado: Stripe reintenta solo |
+| Devolución | Devolución completa del pago de A (`re_3Upcpc5…`) | `succeeded` por 49,00 €. **La suscripción sigue `active`**: devolver dinero no la cancela |
+| Cancelación | Cancelación inmediata de A y B | Las dos pasan a `canceled` |
+| Renovación | `billing_cycle_anchor=now` sobre A | Stripe no emitió una factura nueva, porque el ciclo acababa de empezar. **La renovación de un mes a otro no se ha visto en Stripe**: hace falta avanzar el reloj de prueba, y este conector no tiene esa operación |
+
+Después, `tests/billing-ciclo-prueba.mjs` (7/7, sin red) pasa esos estados reales por `billingService.handleEvent`, en el orden en que llegarían los webhooks, y comprueba qué acceso queda en el Studio:
+
+- prueba → con acceso;
+- factura pagada → con acceso;
+- renovación → con acceso, y el aviso repetido no se aplica dos veces;
+- impago → `grace` (periodo de gracia);
+- cancelación → sin acceso, y un `invoice.paid` antiguo que llegue tarde no lo reabre;
+- devolución → se ignora y el acceso no cambia;
+- una suscripción ajena → no toca el acceso.
+
+El paso va en el workflow «Facturación SaaS · Stripe (simulado)».
+
+**Lo que queda sin probar o pide decisión:**
+
+- **Renovación real:** está probada en la simulación, pero no en Stripe. Para verla, alguien con acceso al Dashboard en modo de prueba avanza el reloj `clock_1UpcoO5…` un mes. Con la clave restringida de la Preview tampoco se puede.
+- **Webhook de punta a punta en la Preview:** no está hecho. Hace falta el endpoint de webhook en el Dashboard de prueba, con el bypass de la Preview (ver «Lo que tiene que hacer el propietario») y el almacenamiento de facturación en el sandbox.
+- **Decisión de Juan: ¿una devolución debe quitar el acceso?** Ahora no lo hace: el acceso solo depende de la suscripción. Recomendación: dejarlo así. Una devolución de cortesía no debe cortar el servicio; si es una baja, se cancela la suscripción en el portal o en el Dashboard.
+- **Decisión de Juan: cuánto dura la gracia de un impago.** Lo decide la configuración de reintentos de Stripe («Manage failed payments» en el Dashboard), no el código. Recomendación: 4 reintentos en 2 semanas y luego cancelar la suscripción. Mientras tanto el Studio muestra el aviso de gracia.
+- **Limpieza:** las dos suscripciones están canceladas. El conector no puede borrar el reloj de prueba; Stripe lo borra solo hacia el 22/01/2027 (`deletes_after`), y con él los tres clientes ficticios. También se puede borrar antes desde el Dashboard de prueba.
+
 ## Observado en la cuenta (por decidir)
 
 - **Managed Payments aparece activado** en la sesión de Checkout (`managed_payments.enabled: true`). En ese modo Stripe actúa como vendedor oficial: asume el IVA y el fraude de las ventas del SaaS. El plan se generó con el modelo clásico y Stripe Tax. Hay que decidir cuál se quiere antes de cobrar de verdad.
