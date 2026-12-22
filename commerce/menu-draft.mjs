@@ -18,6 +18,8 @@ const ALLERGEN_LABEL=new Map(EU_ALLERGENS);
 const PRICE=/(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|eur(?:os)?\b)|€\s*(\d{1,3}(?:[.,]\d{1,2})?)|(?:^|\s)(\d{1,3}[.,]\d{2})\s*$/gi;
 const DAILY=/\b(del d[ií]a|seg[uú]n mercado|s\/m|precio de mercado|consultar)\b/i;
 const NOISE=/^[\s\-–—_.·•*=|]+$/;
+/* coletilla de precio al final del nombre («Lubina según mercado»): va al precio, no al nombre. «del día» sí es nombre */
+const MARKET_TAIL=/[\s\-–—:,(]*(seg[uú]n mercado|s\/m|precio de mercado|consultar)\)?\s*$/i;
 
 const toMinor=s=>{const n=Number(String(s).replace(',','.'));return Number.isFinite(n)&&n>0&&n<1000?Math.round(n*100):null};
 const clean=s=>String(s||'').replace(/[\t ]+/g,' ').replace(/\s*[.·…]{2,}\s*/g,' ').trim();
@@ -27,6 +29,7 @@ const isHeading=l=>l.length<=40&&!/\d/.test(l)&&(l===l.toUpperCase()&&/[A-ZÁÉ�
 function parseItem(line){
   const prices=[...line.matchAll(PRICE)].map(m=>toMinor(m[1]||m[2]||m[3])).filter(v=>v!==null);
   let rest=line.replace(PRICE,' ').replace(/\s{2,}/g,' ').trim().replace(/[-–—:,.]+$/,'').trim();
+  if(!prices.length&&MARKET_TAIL.test(rest)&&rest.replace(MARKET_TAIL,'').trim())rest=rest.replace(MARKET_TAIL,'').trim();
   let name=rest,description='';
   const cut=rest.match(/^(.{2,60}?)\s+[-–—:]\s+(.+)$/);if(cut){name=cut[1].trim();description=cut[2].trim()}
   const flags=[];

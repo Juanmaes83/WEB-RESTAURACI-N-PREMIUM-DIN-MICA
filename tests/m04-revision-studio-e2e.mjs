@@ -99,7 +99,7 @@ try{
   await item(B,3).getByRole('button',{name:'Dejar «sin confirmar» a la vista'}).click();
   await allergens(B,4,['gluten','huevos','lacteos']);
   assert.equal(await B.getByRole('button',{name:/Añadir a la carta/}).isDisabled(),true,'el pescado sigue sin alérgenos revisados');
-  assert.match(await B.locator('.fs-m04-blockers').innerText(),/Pescado según mercado: confirma los alérgenos/);
+  assert.match(await B.locator('.fs-m04-blockers').innerText(),/Pescado: confirma los alérgenos/);
   await allergens(B,6,['pescado']);
   assert.match(await B.locator('[data-m04-pending]').innerText(),/Todo revisado/);
   assert.equal(await B.getByRole('button',{name:/Añadir a la carta/}).isDisabled(),false);
@@ -113,7 +113,7 @@ try{
   assert.equal(cfg.dishes.length,6);assert.deepEqual(cfg.dishes[0],{id:'p1',name:'Pizza de rúcula',short:'Rúcula',category:'Pizzas',price:'18'});
   const added=cfg.dishes.slice(1);
   assert.ok(added.every(d=>d.enabled===false&&d.source.module==='M04'&&d.source.menuDate==='2026-12-22'));
-  assert.deepEqual(added.map(d=>d.name),['Croquetas de jamón','Pulpo a la gallega','Ensalada de temporada','Tarta de queso','Pescado según mercado']);
+  assert.deepEqual(added.map(d=>d.name),['Croquetas de jamón','Pulpo a la gallega','Ensalada de temporada','Tarta de queso','Pescado']);
   assert.deepEqual(added.map(d=>d.price),['9,50 €','18,50 €','21,00 €','6,00 €','Según mercado']);
   assert.equal(added[0].allergens,'Gluten, Huevos, Lácteos');
   assert.match(added[2].allergens,/sin confirmar/);
