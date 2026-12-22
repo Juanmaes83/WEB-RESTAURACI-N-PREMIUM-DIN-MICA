@@ -9,25 +9,38 @@ try{
   const ctx=await browser.newContext({viewport:{width:390,height:844},...(out?{recordVideo:{dir:out}}:{})});
   const page=await ctx.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  let allow=false,restaurant=R,requests=0,visits=0;
+  let allow=false,restaurant=R,requests=0,visits=0,on=false,probes=0;
   await ctx.route('https://atencion.invalid/**',r=>{visits++;return r.fulfill({body:'Atención de prueba'})});
   await page.route('**/api/kitchen',r=>{
-    requests++;
     const req=r.request();
     assert.equal(req.headers().authorization,'Bearer prueba');
+    if(req.postDataJSON().action==='atencion-status'){
+      probes++;assert.deepEqual(req.postDataJSON(),{action:'atencion-status',restaurantId:R});
+      return on?r.fulfill({json:{ok:true,enabled:true}}):r.fulfill({json:{ok:true,enabled:false}});
+    }
+    requests++;
     assert.deepEqual(req.postDataJSON(),{action:'atencion-link',restaurantId:R,name:'Café'});
     return allow?r.fulfill({json:{destination:'https://atencion.invalid',link:{restaurant,web:'https://prueba.example',name:'Café',exp:'1800000000',sig:'simulada'}}}):r.fulfill({status:404,json:{ok:false}});
   });
   await page.goto(url+'/',{waitUntil:'domcontentloaded'});
-  await page.evaluate(async R=>{
+  /* Interruptor apagado (lo normal, y siempre en Producción): no aparece nada en Studio. */
+  const mount=()=>page.evaluate(async R=>{
     const m=await import('/studio-atencion.mjs');
+    document.querySelector('dialog')?.remove();
     const panel=document.createElement('dialog');document.body.append(panel);
     panel.style.cssText='max-width:90vw;background:white;color:black;padding:20px;cursor:auto';
     const opts={projectId:R,token:async()=>'prueba',name:'Café'};
-    m.mount(panel,{projectId:'nope'});
+    await m.mount(panel,{projectId:'nope',token:opts.token});
     if(panel.children.length)throw Error('id inválido');
-    m.mount(panel,opts);m.mount(panel,opts);panel.showModal();
+    await Promise.all([m.mount(panel,opts),m.mount(panel,opts)]);panel.showModal();
+    return panel.querySelectorAll('[data-atencion]').length;
   },R);
+  assert.equal(await mount(),0);
+  assert.equal(await page.locator('[data-atencion]').count(),0);
+  assert.equal(requests,0);
+  /* Encendido solo para el ensayo: el panel aparece una vez aunque se monte dos veces seguidas. */
+  on=true;
+  assert.equal(await mount(),1);
   const button=page.locator('[data-atencion] button');
   assert.equal(await button.count(),1);
   await page.evaluate(()=>{window.originalOpen=window.open;window.open=()=>null});
@@ -47,6 +60,7 @@ try{
   if(!rejected.isClosed())await rejected.waitForEvent('close');
   assert.equal(requests,2);
   assert.equal(visits,0);
+  assert.ok(probes>=2);
   assert.ok(await button.isEnabled());
   restaurant=R;
   const popup=page.waitForEvent('popup');
@@ -64,5 +78,5 @@ try{
   if(out)await page.screenshot({path:out+'/continua.png'});
   await ctx.close();
   if(out)await page.video().saveAs(out+'/atencion.webm');
-  console.log('PASS denegación, reintento y pestaña aislada');
+  console.log('PASS apagado por defecto, denegación, reintento y pestaña aislada');
 }finally{await browser?.close();server.close()}

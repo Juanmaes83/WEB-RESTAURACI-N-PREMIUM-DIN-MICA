@@ -58,6 +58,7 @@ on:
       - 'server/contact.mjs'
       - 'server/attention-sync.mjs'
       - 'tests/attention-sync.mjs'
+      - 'supabase/candidates/attention_sync.sql'
       - 'server/commerce-rollout.mjs'
       - 'tests/commerce-rollout-*.mjs'
       - 'api/contact.js'

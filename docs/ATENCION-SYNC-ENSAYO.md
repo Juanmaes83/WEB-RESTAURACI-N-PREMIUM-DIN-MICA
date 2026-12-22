@@ -4,7 +4,7 @@ Solo pruebas con datos ficticios. Migraciones aplicadas en los proyectos de prue
 
 ## Cómo verificar
 
-1. En un entorno aislado que ya tenga 00021_studio_outbox.sql en Atención y la migración 20261217200000_attention_sync.sql, configurar en ambos servidores ATTENTION_SYNC_TEST=1, ATTENTION_WORKSPACE_ID, ATTENTION_RESTAURANT_ID y ATTENTION_SYNC_SECRET de al menos 32 caracteres solo en servidor. En Atención indicar ATTENTION_STUDIO_ORIGIN HTTPS. Studio requiere COMMERCE_ENABLED. Producción bloqueada.
+1. En un entorno aislado que ya tenga 00021_studio_outbox.sql en Atención y la candidata supabase/candidates/attention_sync.sql (antes migración 20261217200000_attention_sync.sql; ya no está en supabase/migrations para que no se aplique al fusionar), configurar en ambos servidores ATTENTION_SYNC_TEST=1, ATTENTION_WORKSPACE_ID, ATTENTION_RESTAURANT_ID y ATTENTION_SYNC_SECRET de al menos 32 caracteres solo en servidor. En Atención indicar ATTENTION_STUDIO_ORIGIN HTTPS. Studio requiere COMMERCE_ENABLED. Producción bloqueada.
 2. Como cliente ficticio enviar «Autorizo compartir mi nombre y correo con Studio». Esperar el alta automática. Buscar en Clientes. Una suscripción por sí sola no autoriza la transferencia. La ficha no crea cuenta ni permiso comercial.
 3. Enviar «Enviar queja al restaurante: Faltaba un plato del menú». Sincronizar dos veces. En Mensajes debe aparecer una sola queja bajo Otro. Borrar y repetir. El comprobante por restaurante, espacio y mensaje impide que reaparezca. El texto libre puede contener datos personales.
 4. Enviar «Retiro mi autorización para Studio». Comprobar que desaparecen nombre y correo. Prevalece la decisión más reciente y en empate la retirada. Reenviar una autorización anterior no debe restaurarlos.

@@ -169,15 +169,17 @@ export async function kitchen(req,res){
   try{
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
-    if(p.body.action==='atencion-link'){
+    if(p.body.action==='atencion-link'||p.body.action==='atencion-status'){
       const rec=await ownerLookup(p.body.restaurantId);
       if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
+      /* Interruptor apagado por defecto: sin ATTENTION_APP_ORIGIN válido, o en Producción, no hay Atención 24/7. */
       const destination=process.env.ATTENTION_APP_ORIGIN;
-      if(process.env.VERCEL_ENV==='production'||!destination?.startsWith('https://')||
+      const ready=!(process.env.VERCEL_ENV==='production'||!destination?.startsWith('https://')||
         !URL.canParse(destination)||new URL(destination).origin!==destination||
         destination==='https://restaurant-atencion-247.vercel.app'||
-        (process.env.ATTENTION_SYNC_TEST==='1'&&rec.id!==process.env.ATTENTION_RESTAURANT_ID))
-        return send(res,{status:503,ok:false,reason:'atencion'});
+        (process.env.ATTENTION_SYNC_TEST==='1'&&rec.id!==process.env.ATTENTION_RESTAURANT_ID));
+      if(p.body.action==='atencion-status')return send(res,{status:200,ok:true,enabled:ready});
+      if(!ready)return send(res,{status:503,ok:false,reason:'atencion'});
       const link=signAttention(rec.id,p.body.name);
       return send(res,link?{status:200,ok:true,link,destination}:{status:503,ok:false,reason:'atencion'});
     }

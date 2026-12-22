@@ -10,8 +10,8 @@ Object.assign(process.env,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview',COMMERCE_AL
 setOwnerLookup(async()=>({id,ownerId:'dueno'}));
 setUserResolver(async auth=>auth?{id:auth}:null);
 setRpcFactory(()=>()=>{throw Error('RPC inesperada')});
-async function post(authorization){
-  const req=Readable.from([Buffer.from(JSON.stringify({action:'atencion-link',restaurantId:id,
+async function post(authorization,action='atencion-link'){
+  const req=Readable.from([Buffer.from(JSON.stringify({action,restaurantId:id,
     name:'Café & Sol',web:'https://otro.example',exp:'9999999999'}))]);
   Object.assign(req,{method:'POST',headers:{authorization}});
   let body;
@@ -22,6 +22,10 @@ async function post(authorization){
 assert.equal((await post()).status,401);
 assert.equal((await post('otro')).status,404);
 assert.equal((await post('dueno')).status,503);
+/* Interruptor apagado por defecto: sin ATTENTION_APP_ORIGIN, el estado dice «apagado» y solo al dueño. */
+assert.equal((await post(undefined,'atencion-status')).status,401);
+assert.equal((await post('otro','atencion-status')).status,404);
+assert.deepEqual(await post('dueno','atencion-status'),{status:200,ok:true,enabled:false});
 process.env.RESTAURANT_CONNECT_SECRET=key;
 for(const destination of ['','https://restaurant-atencion-247.vercel.app','http://test.invalid','https://test.invalid/path']){
   process.env.ATTENTION_APP_ORIGIN=destination;
@@ -32,6 +36,7 @@ process.env.ATTENTION_SYNC_TEST='1';
 process.env.ATTENTION_RESTAURANT_ID='other';
 assert.equal((await post('dueno')).status,503);
 process.env.ATTENTION_RESTAURANT_ID=id;
+assert.deepEqual(await post('dueno','atencion-status'),{status:200,ok:true,enabled:true});
 const {link,destination}=await post('dueno');
 assert.equal(destination,'https://atencion.invalid');
 assert.equal(link.web,web);
@@ -44,4 +49,5 @@ assert.equal((await post('dueno')).status,503);
 process.env.RESTAURANT_CONNECT_ORIGIN=web;
 process.env.VERCEL_ENV='production';
 assert.equal((await post('dueno')).status,503);
+assert.notEqual((await post('dueno','atencion-status')).enabled,true);   /* en Producción, nunca encendida */
 console.log('PASS firma de dueño, origen fijo, caducidad y producción cerrada');

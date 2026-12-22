@@ -8,8 +8,23 @@ function h(tag,attrs={},...kids){
   for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
   return n;
 }
-export function mount(panel,{projectId,token,name=window.RestaurantStudioConfig?.get?.('brand')?.name}={}){
-  if(!panel||panel.querySelector('[data-atencion]')||!/^[0-9a-f-]{36}$/i.test(String(projectId||'')))return;
+/* Interruptor apagado por defecto: el panel solo aparece si el servidor dice que Atención 24/7 está
+   encendida para este local (nunca en Producción). Sin respuesta clara, no se pinta nada. */
+export async function enabled({projectId,token,fetchImpl=fetch}){
+  try{
+    const response=await fetchImpl('/api/kitchen',{method:'POST',headers:{'Content-Type':'application/json',
+      Authorization:'Bearer '+await token()},body:JSON.stringify({restaurantId:projectId,action:'atencion-status'})});
+    if(!response.ok)return false;
+    return (await response.json())?.enabled===true;
+  }catch{return false}
+}
+export async function mount(panel,{projectId,token,name=window.RestaurantStudioConfig?.get?.('brand')?.name,fetchImpl=fetch}={}){
+  if(!panel||panel.querySelector('[data-atencion]')||!/^[0-9a-f-]{36}$/i.test(String(projectId||''))||typeof token!=='function')return;
+  if(panel.dataset.atencionChecking)return;
+  panel.dataset.atencionChecking='1';
+  const on=await enabled({projectId,token,fetchImpl});
+  delete panel.dataset.atencionChecking;
+  if(!on||panel.querySelector('[data-atencion]'))return;
   const status=h('p',{role:'status'});
   const button=h('button',{class:'rs-bill__cta',type:'button'},'Conectar WhatsApp e Instagram');
   button.onclick=async()=>{

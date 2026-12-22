@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {randomBytes,randomUUID,createHmac} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import {Readable} from 'node:stream';
 import {pgSandbox} from './support/pg-sandbox.mjs';
 import {contact,setRpcFactory} from '../server/commerce-http.mjs';
@@ -11,6 +12,8 @@ const key=randomBytes(32).toString('hex');
 Object.assign(process.env,{VERCEL_ENV:'preview',COMMERCE_ENABLED:'1',ATTENTION_SYNC_TEST:'1',
   ATTENTION_WORKSPACE_ID:workspace,ATTENTION_RESTAURANT_ID:restaurantId,ATTENTION_SYNC_SECRET:key});
 const {db,rpc}=await pgSandbox();
+/* La proyección de Atención es candidata (no está en supabase/migrations): se carga solo en esta prueba. */
+await db.exec(await readFile(new URL('../supabase/candidates/attention_sync.sql',import.meta.url),'utf8'));
 setRpcFactory(()=>rpc);
 const base={workspace,contact:id,id:randomUUID(),at:new Date(Date.now()-10000).toISOString()};
 const grant={...base,kind:'grant',consent:'studio-profile-v1',name:'Ana',email:'ana@example.invalid'};
