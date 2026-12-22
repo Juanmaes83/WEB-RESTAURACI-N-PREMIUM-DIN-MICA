@@ -133,7 +133,7 @@ test('Dormidas: reservas-ensayo.js va el primero; ?reservas=ensayo solo basta en
     const first = [...head.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => m[1])[0];
     assert.equal(first, 'reservas-ensayo.js', `${page}: el interruptor va antes que el resto`);
   }
-  for (const ui of ['reservations-ledger-ui.js', 'prepayment.js']) assert.match(read(ui), /dataset\.ensayo !== 'on'\) \{/, ui);
+  for (const ui of ['reservations-ledger-ui.js', 'prepayment.js', 'prepayment-rules.js']) assert.match(read(ui), /dataset\.ensayo !== 'on'\) \{/, ui);
 });
 
 test('Páginas: estructura responsive, enlaces locales y contrato sin pagos reales', () => {
