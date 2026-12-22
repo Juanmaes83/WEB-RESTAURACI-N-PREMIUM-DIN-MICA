@@ -8,7 +8,7 @@ function h(tag,attrs={},...kids){
   return n;
 }
 
-export function mount(panel,{request,token,projectId}){
+export function mount(panel,{request,token,projectId,retryMs=4000}){
   if(!panel||panel.querySelector('[data-connect]'))return;
   const box=h('section',{class:'rs-bill rs-connect','data-connect':'1','aria-labelledby':'rs-connect-title'});
   const live=h('p',{class:'rs-bill__live',role:'status','aria-live':'polite'});
@@ -47,7 +47,18 @@ export function mount(panel,{request,token,projectId}){
     if(back){params.delete('cobros');history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash)}
     if(back==='renovar'){try{const d=await call('onboard');if(d.url)return location.assign(d.url)}catch(e){say(e)}}
     if(back==='vuelta'){live.textContent='Comprobando tu alta en Stripe…';try{await call('status')}catch(e){say(e)}}
-    render(await read().catch(()=>null),!!back);
+    let row=await read().catch(()=>null);
+    render(row,!!back);
+    /* Stripe activa los cobros unos segundos DESPUÉS de terminar el alta (21/12: 11 s), y no hay aviso que lo traiga.
+       Si la cuenta sigue pendiente, se vuelve a preguntar a Stripe: al volver del alta, hasta 3 veces con pausa;
+       al abrir el bloque en cualquier otro momento, una vez. */
+    const tries=back==='vuelta'?3:1;
+    for(let i=0;i<tries&&row&&row.charges_enabled!==true&&!live.textContent.startsWith('No');i++){
+      if(back==='vuelta'){live.textContent='Comprobando tu alta en Stripe…';await new Promise(r=>setTimeout(r,retryMs))}
+      try{await call('status')}catch(e){say(e);break}
+      row=await read().catch(()=>row);
+      render(row,back==='vuelta');
+    }
     if(back==='vuelta'&&!live.textContent.startsWith('No'))live.textContent='';
   })();
 }

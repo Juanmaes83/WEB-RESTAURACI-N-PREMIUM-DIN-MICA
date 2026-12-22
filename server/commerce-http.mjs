@@ -6,10 +6,13 @@
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
 import {factsService} from './facts.mjs';
 import {siteService,storageSigner} from './site.mjs';
+import {restaurantAllowed} from './commerce-rollout.mjs';
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
+import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
+import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 
 const env=k=>process.env[k];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -18,10 +21,10 @@ function gate(){
   if(env('VERCEL_ENV')==='production'&&env('COMMERCE_ALLOW_PRODUCTION')!=='1')return 'compra no autorizada en producción';
   return null;
 }
-export let rpcFactory=()=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');const key=env('SUPABASE_SECRET_KEY');
+export let rpcFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   try{return url&&key?rpcSupabase({url,secretKey:key}):null}catch{return null}};
 export const setRpcFactory=f=>{rpcFactory=f};
-export let signerFactory=()=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');const key=env('SUPABASE_SECRET_KEY');
+export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
 export const setSignerFactory=f=>{signerFactory=f};
 
@@ -38,6 +41,7 @@ async function prepare(req,res){
   if(body?.__tooLarge){send(res,{status:413,ok:false,reason:'too-large'});return null}
   if(!body||typeof body!=='object'){send(res,{status:400,ok:false,reason:'body'});return null}
   if(!UUID.test(String(body.restaurantId||''))){send(res,{status:422,ok:false,reason:'restaurant'});return null}
+  if(!restaurantAllowed(body.restaurantId)){send(res,{status:503,ok:false,reason:'local no habilitado en producción'});return null}   /* M01 · R2 */
   return {rpc,body};
 }
 
@@ -118,7 +122,7 @@ export async function orders(req,res){
     const pay=await connect(p.rpc).checkout({attemptId:r.attempt.id,successUrl:back+'&pago=vuelta',cancelUrl:back+'&pago=cancelado'});
     if(!pay.ok)return send(res,{...r,status:409,ok:false,reason:pay.reason});
     return send(res,{...r,url:pay.location,...(trackingToken?{trackingToken}:{})});
-  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }catch(e){logFailure('orders',e,{restaurantId:p.body.restaurantId});return send(res,{status:502,ok:false,reason:'retry'})}
 }
 
 /* POST /api/payments/events · webhook de «Cuentas conectadas» de Stripe (cuerpo original) */
@@ -133,13 +137,13 @@ export async function paymentEvents(req,res){
     if(r?.ok&&r.order?.payment==='captured'&&!r.duplicate&&!r.repeat)await notify(rpc).confirmation(r.order.ref).catch(()=>null);
     return send(res,r);
   }
-  catch{return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
+  catch(e){logFailure('payments/events',e);return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
 }
 
 /* POST /api/connect  {restaurantId, action:'onboard'|'status'} · solo el DUEÑO del restaurante (token de Supabase) */
-export let userResolver=h=>supabaseUser(h,{url:env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL'),apikey:env('RESTAURANT_SANDBOX_PUBLISHABLE_KEY')||env('SUPABASE_PUBLISHABLE_KEY')});
+export let userResolver=h=>supabaseUser(h,{url:serverSupabaseUrl(),apikey:serverPublishableKey()});
 export const setUserResolver=f=>{userResolver=f};
-export let ownerLookup=id=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');return supabaseBillingStore({url,secretKey:env('SUPABASE_SECRET_KEY')}).getRestaurant(id)};
+export let ownerLookup=id=>{const url=serverSupabaseUrl();return supabaseBillingStore({url,secretKey:env('SUPABASE_SECRET_KEY')}).getRestaurant(id)};
 export const setOwnerLookup=f=>{ownerLookup=f};
 export async function connectRoute(req,res){
   const p=await prepare(req,res);if(!p)return;
@@ -153,17 +157,32 @@ export async function connectRoute(req,res){
     if(p.body.action==='status')return send(res,await c.refresh({restaurantId:rec.id}));
     const r=await c.onboard({restaurantId:rec.id,email:user.email,name:String(p.body.name||'').slice(0,80)||null});
     return send(res,r.location?{status:200,ok:true,url:r.location}:r);
-  }catch{return send(res,{status:502,ok:false,reason:'stripe'})}
+  }catch(e){logFailure('connect',e,{restaurantId:p.body.restaurantId,action:p.body.action});return send(res,{status:502,ok:false,reason:'stripe'})}
 }
 
 /* POST /api/kitchen  {restaurantId, action:'list'|'transition'|'since', ...} · personal con sesión de Supabase (FS08+FS12) */
 import {kitchenService} from './kitchen.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
+import {signAttention} from './atencion-link.mjs';
 export async function kitchen(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    if(p.body.action==='atencion-link'||p.body.action==='atencion-status'){
+      const rec=await ownerLookup(p.body.restaurantId);
+      if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
+      /* Interruptor apagado por defecto: sin ATTENTION_APP_ORIGIN válido, o en Producción, no hay Atención 24/7. */
+      const destination=process.env.ATTENTION_APP_ORIGIN;
+      const ready=!(process.env.VERCEL_ENV==='production'||!destination?.startsWith('https://')||
+        !URL.canParse(destination)||new URL(destination).origin!==destination||
+        destination==='https://restaurant-atencion-247.vercel.app'||
+        (process.env.ATTENTION_SYNC_TEST==='1'&&rec.id!==process.env.ATTENTION_RESTAURANT_ID));
+      if(p.body.action==='atencion-status')return send(res,{status:200,ok:true,enabled:ready});
+      if(!ready)return send(res,{status:503,ok:false,reason:'atencion'});
+      const link=signAttention(rec.id,p.body.name);
+      return send(res,link?{status:200,ok:true,link,destination}:{status:503,ok:false,reason:'atencion'});
+    }
     const ctx=await p.rpc('quotes_context',{p_restaurant:p.body.restaurantId});
     const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
     const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
@@ -250,12 +269,14 @@ export async function pos(req,res){
 
 /* POST /api/contact — FS17. Público: {restaurantId, action:'send', subject, message, name?, reply?, consent, website?}.
    Equipo (dueño, encargado o atención al cliente, con sesión): {restaurantId, action:'inbox'|'read'|'unread'|'delete', id?}. */
+import {receiveAttention} from './attention-sync.mjs';
 import {contactService,senderHash} from './contact.mjs';
 const INBOX_ROLES=['owner','manager','attention'];
 export async function contact(req,res){
   const p=await prepare(req,res);if(!p)return;
   const b=p.body;
   try{
+    if(b.action==='attention-sync')return send(res,await receiveAttention(p));
     const s=contactService({rpc:p.rpc,restaurantId:b.restaurantId});
     if(b.action==='send'){
       const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';
