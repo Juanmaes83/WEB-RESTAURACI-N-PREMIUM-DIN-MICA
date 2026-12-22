@@ -67,6 +67,10 @@ async function session() {
       return ok(id ? [publications.get(id)].filter(Boolean) :
         [...publications.values()].filter(row => row.project_id === searchParams.get('project_id')?.slice(3)));
     }
+    if (pathname.startsWith('/rest/v1/restaurant_qr_') || pathname === '/rest/v1/restaurant_table_calls') {    /* QR y avisos de mesa (M03, M08): aún sin mesas */
+      assert.equal(method, 'GET');
+      return ok([]);
+    }
     if (pathname.startsWith('/rest/v1/restaurant_waitlist')) return ok([]);   /* C05: lista de espera vacía */
     if (pathname === '/rest/v1/connect_accounts') return ok([]);   /* cobros de pedidos: aún sin conectar */
     if (pathname === '/rest/v1/billing_restaurants') {          /* plan del restaurante: aún sin contratar */
@@ -175,6 +179,7 @@ try {
     await second.locator('[data-billing] .rs-bill__badge').filter({hasText:'Sin plan'}).waitFor();
     await second.locator('[data-connect] .rs-bill__badge').filter({hasText:'Sin conectar'}).waitFor();
     assert.equal(await second.getByRole('button', {name:'Conectar con Stripe'}).isVisible(), true);
+    assert.equal(await second.locator('[data-qr-tables]').count(), 0, 'QR de mesa dormido: sin interruptor no hay panel');
     /* selector de restaurante en la cabecera: lista los dos, marca el abierto y lleva al otro */
     await second.locator('#studio .rs-switch__btn').click();
     await second.locator('#studio .rs-switch a.rs-proj').nth(1).waitFor();
