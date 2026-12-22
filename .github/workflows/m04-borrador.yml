@@ -1,0 +1,32 @@
+name: M04 · borrador de carta
+
+# Modelo puro commerce/menu-draft.mjs: del texto de la carta a un borrador revisable.
+# Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'commerce/menu-draft.mjs'
+      - 'commerce/catalog.mjs'
+      - 'tests/m04-borrador-carta.mjs'
+      - '.github/workflows/m04-borrador.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  borrador:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: M04 · borrador de carta
+        run: node tests/m04-borrador-carta.mjs
