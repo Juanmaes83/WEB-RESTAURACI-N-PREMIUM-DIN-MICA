@@ -53,13 +53,14 @@
 2. El texto exacto del pie del informe.
 3. Si el informe lleva el logotipo o la marca de Food Studio.
 
-## Desde el alta de M04 (#307, fusionada el 23/12)
+## Desde el alta de M04 (#307, fusionada el 22/12)
 
 - Al terminar el alta desde la foto, el Studio enseña el primer borrador de este informe para esa carta. La firma sigue en la hoja de visita.
 - **Fallo corregido en `menu-audit.js`:**
   - los alérgenos «sin confirmar» (como los deja M04) y los «pendiente de revisión de cocina» contaban como declarados;
   - ahora cuentan como mejora, con el título «N platos no tienen los alérgenos confirmados».
 - `piedras-visita` 48/48 (con una prueba nueva) y `m05-informe` 19/19.
+- **Validado en Preview (22/12):** al terminar un alta de 16 platos sale el borrador, con 3 mejoras: precio que falta, alérgenos sin confirmar y contacto. Lleva la nota de la firma, sin cifras inventadas. Detalle en [`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md).
 
 ## Dormida en Producción (Lote C, 22/12/2026)
 

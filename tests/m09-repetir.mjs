@@ -65,6 +65,22 @@ await ok('modelo: la bolsa es la de la carta (misma clave) y la carta la acepta 
   const cat=OM.catalog(config.dishes,OM.normalize(config.modules.order));
   assert.deepEqual(OM.sanitize(saved.bag,cat).map(l=>[l.dishId,l.qty]),[['arroz',3],['croq',1],['pizza',1]]);
 });
+await ok('modelo: carta sin pedidos desde la web → se enseña lo de hoy pero nada va a la bolsa (fallo visto en Preview, 22/12)',()=>{
+  const off=P.toRuntime({...SNAP,modules:{order:{...SNAP.modules.order,enabled:false}}}).config;
+  const m=R.menuFromConfig(off,{buildCatalog,orderModel:OM});
+  assert.equal(m.ordering,false);assert.equal(menu.ordering,true);
+  const p=R.rebuildOrder(PAST,m);
+  assert.equal(p.ordering,false);assert.equal(p.repeatable,false);assert.deepEqual(p.bag,[]);assert.equal(p.totalMinor,0);
+  assert.equal(p.lines.find(l=>l.id==='arroz').unitMinor,1400,'el precio de hoy se sigue enseñando');
+});
+await ok('modelo: nombres y alérgenos en el idioma de la carta (i18n.es), como los ve el cliente (fallo visto en Preview, 22/12)',()=>{
+  const en=P.toRuntime({...SNAP,dishes:SNAP.dishes.map(d=>d.id==='arroz'?{...d,name:'Creamy rice',allergens:'Fish, Crustaceans'}:d),
+    i18n:{es:{dishes:{arroz:{name:'Arroz meloso',allergens:'Pescado · crustáceos'}}}}}).config;
+  const m=R.menuFromConfig(en,{buildCatalog,orderModel:OM});
+  assert.equal(m.items.get('arroz').name,'Arroz meloso');assert.deepEqual(m.items.get('arroz').allergens,{confirmed:true,text:'Pescado · crustáceos'});
+  assert.equal(R.menuFromConfig(en,{buildCatalog,orderModel:OM,lang:'en'}).items.get('arroz').name,'Creamy rice');
+  assert.equal(m.items.get('croq').name,'Croquetas','sin traducción, el nombre de siempre');
+});
 await ok('estado honesto: retraso tras la hora prevista, cancelación explicada; nada que decir si va a tiempo o ya está',()=>{
   const slot='2026-12-16T20:30:00Z',t=Date.parse(slot),o=(status,extra={})=>({status,slot,mode:'pickup',...extra});
   assert.equal(R.statusNote(o('preparing'),t+5*60000),null,'dentro de margen');
@@ -84,14 +100,14 @@ await ok('servidor: interruptor M09_TEST, nunca en Producción',async()=>{
 /* ---------- Chromium ---------- */
 const browser=await chromium.launch(process.env.RESTAURANT_CHROMIUM?{executablePath:process.env.RESTAURANT_CHROMIUM}:{});
 const ME={club:null,profile:{name:'Cliente',email:'cliente@example.invalid',phone:''},consents:{},saved:[],orders:[PAST,{ref:'R-OLD',totalMinor:900,currency:'EUR',at:'2026-11-01T20:00:00Z',lines:[]}]};
-async function open(file,{m09,viewport={width:390,height:844},track}={}){
+async function open(file,{m09,viewport={width:390,height:844},track,snap=SNAP}={}){
   const page=await browser.newPage({viewport});const calls=[],errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('https://t/**',async r=>{
     const u=new URL(r.request().url());const J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
     if(u.pathname==='/api/quotes'){const b=JSON.parse(r.request().postData());calls.push(b.action);
       if(b.action==='m09-status')return J({status:200,ok:true,enabled:m09});
-      if(b.action==='site')return J({ok:true,projectId:RID,version:3,snapshot:SNAP,media:{}});
+      if(b.action==='site')return J({ok:true,projectId:RID,version:3,snapshot:snap,media:{}});
       return J({ok:false})}
     if(u.pathname==='/api/orders'){const b=JSON.parse(r.request().postData());calls.push(b.action);return J(b.action==='track'?track:{ok:true,me:ME})}
     if(u.pathname==='/'){calls.push('site-open:'+u.search);return r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>carta</title>'})}
@@ -134,6 +150,16 @@ try{
     assert.deepEqual(bag.bag.map(l=>[l.dishId,l.qty]),[['arroz',2],['croq',1],['pizza',1]]);
     assert.deepEqual(errors,[]);
     await page.close();
+  });
+  await ok('Mi cuenta con M09 y la carta sin pedidos: se ven los precios de hoy, pero no se ofrece la bolsa',async()=>{
+    const OFF={...SNAP,modules:{order:{...SNAP.modules.order,enabled:false}}};
+    const {page,errors,go}=await open('cuenta.html',{m09:true,snap:OFF});await go('?r='+RID+'#access_token=tok');
+    await page.getByRole('button',{name:'Repetir el pedido R-9Q1'}).click();
+    const none=page.locator('[data-repeat-none="ordering-off"]');await none.waitFor();
+    assert.match(await T(none),/no admite pedidos desde la web ahora/);
+    assert.equal(await page.locator('[data-repeat-go]').count(),0);
+    assert.match(await T(page.locator('[data-repeat-line="arroz"]')),/28,00 € hoy/);
+    assert.deepEqual(errors,[]);await page.close();
   });
   const view=(status,extra={})=>({ok:true,order:{ref:'R-9Q1',mode:'pickup',slot:'2026-12-16T20:30:00Z',status,label:{preparing:'Preparando',cancelled:'Cancelado'}[status],
     createdAt:'2026-12-16T19:50:00Z',updatedAt:'2026-12-16T20:40:00Z',progress:status==='cancelled'?null:{steps:[{id:'received',label:'Recibido',done:true},{id:'preparing',label:'Preparando',done:true},{id:'ready',label:'Listo',done:false}]},

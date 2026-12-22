@@ -53,6 +53,8 @@
   - el cuarto extra no se puede marcar;
   - sin errores ni desborde.
 
+**Validado en Preview (22/12):** 4/4 con el interruptor real `CONFIGURADOR_TEST`, solo en una rama y retirado después. Las etiquetas de alérgenos son las de la lista única de #306. Detalle en [`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md).
+
 **Sin probar / lo que no es:**
 - **No está unido al pedido real** (bolsa de FS07, pedido de FS11 ni cocina de FS12). Las líneas `type:'config'` las desconoce hoy `adaptLine` de FS05, que las conserva marcadas como no soportadas: no se pierden ni se cobran.
 - **No hay editor en Studio:** la plantilla es un archivo. La ficha pide que el local la edite sin ayuda técnica.

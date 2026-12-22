@@ -109,7 +109,7 @@ Lo decidió Juan el 22/12: lector **local con `tesseract.js`**, en ensayo. Un se
 - Capturas en local, sin subir: `output/m04-preview/` (foto leída, revisada, añadida y 390 px).
 - **Pulido pendiente:** el botón nativo de archivo sale en el idioma del navegador («Choose File» en la prueba). Se puede cambiar por un botón propio en español.
 
-## Cierre del alta (cuarto tramo, #307, fusionada el 23/12)
+## Cierre del alta (cuarto tramo, #307, fusionada el 22/12)
 
 La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha nazca con su QR listo para imprimir», la métrica «tiempo desde la foto hasta la ficha publicada y número de correcciones por carta», y el botón en español.
 
@@ -150,6 +150,14 @@ La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha 
   - fotos reales de varias páginas.
 
 ## Validado / Sin probar / Decisión de Juan
+
+**Validado en Preview (22/12, cierre del alta)**, con detalle en [`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md):
+- dos fotos ficticias con el lector real: 16 platos en una sola carta en 3–5 s;
+- la métrica «Alta en 12 s: 16 platos · 0 correcciones · 2 fotos.»;
+- sin nube no se inventa el QR; con la nube sale el QR, y su destino abre la carta publicada real del sandbox;
+- el informe M05 en borrador;
+- 390 px sin desbordar;
+- `M04_TEST` retirado después.
 
 **Validado en local (22/12):**
 - `tests/m04-borrador-carta.mjs` **6/6** sobre una carta ficticia de 10 líneas con todos los casos de la ficha:

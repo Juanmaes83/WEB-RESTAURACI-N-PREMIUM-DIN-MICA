@@ -24,14 +24,20 @@ export function allergensNow(dish){
 }
 
 /* carta publicada (configuración de la web) → lo que hace falta para repetir. Usa el mismo catálogo que cobra el
-   servidor (commerce/catalog.mjs + class32-order-model.js), así que «se puede pedir» y el precio coinciden. */
-export function menuFromConfig(config,{buildCatalog,orderModel}){
+   servidor (commerce/catalog.mjs + class32-order-model.js), así que «se puede pedir» y el precio coinciden.
+   · Nombres y alérgenos en el idioma de la carta (i18n.<lang>.dishes), como los ve el cliente en la web.
+   · Si la carta no admite pedidos desde la web (modules.order.enabled false), no hay bolsa a la que llevar nada:
+     ordering:false (ensayo en Preview del 22/12: LÚMINA tiene el pedido apagado y se ofrecía la bolsa igualmente). */
+export function menuFromConfig(config,{buildCatalog,orderModel,lang='es'}={}){
   const mods=config?.modules||{},sf=mods.storefront||{};
   const dishes=Array.isArray(config?.dishes)?config.dishes:[];
-  const cat=buildCatalog({dishes,pizzas:[],drinks:orderModel.drinks(mods.cellar),order:mods.order,admin:sf.catalog||null,lang:'es'},orderModel);
+  const tr=config?.i18n?.[lang]?.dishes&&typeof config.i18n[lang].dishes==='object'?config.i18n[lang].dishes:{};
+  const cat=buildCatalog({dishes,pizzas:[],drinks:orderModel.drinks(mods.cellar),order:mods.order,translations:tr,admin:sf.catalog||null,lang},orderModel);
   const raw=new Map(dishes.filter(d=>d&&d.id).map(d=>[d.id,d]));
-  return {currency:cat.currency||'EUR',items:new Map(cat.items.map(i=>[i.id,{name:i.name,priceMinor:i.priceMinor,status:i.status,
-    orderable:i.orderable===true,hasOptions:i.hasOptions===true,drink:i.drink===true,allergens:allergensNow(raw.get(i.id))}]))};
+  const local=id=>{const d=raw.get(id);const t=tr[id];return d&&t&&text(t.allergens)?{...d,allergens:t.allergens}:d};
+  return {currency:cat.currency||'EUR',ordering:orderModel.normalize(mods.order).enabled!==false,
+    items:new Map(cat.items.map(i=>[i.id,{name:i.name,priceMinor:i.priceMinor,status:i.status,
+    orderable:i.orderable===true,hasOptions:i.hasOptions===true,drink:i.drink===true,allergens:allergensNow(local(i.id))}]))};
 }
 
 const NOTE={removed:'Ya no está en la carta.','sold-out':'Ahora no se puede pedir desde la web (agotado o retirado por el local).',ask:'Precio a consultar en el restaurante: pídelo en el local.',
@@ -52,11 +58,13 @@ export function rebuildOrder(past,menu){
     lines.push({id:l.id,name:now.name||was,qty,unitMinor:now.priceMinor,...(changed?{fromMinor}:{}),state:changed?'price-changed':'ok',
       options:now.hasOptions,allergens:now.allergens});
   }
-  const ok=lines.filter(l=>l.state==='ok'||l.state==='price-changed');
+  /* carta sin pedidos desde la web: se enseña lo de hoy, pero nada va a la bolsa */
+  const ordering=menu?.ordering!==false;
+  const ok=ordering?lines.filter(l=>l.state==='ok'||l.state==='price-changed'):[];
   const bag=ok.map(l=>({dishId:l.id,qty:l.qty,extras:[]}));
   const totalMinor=ok.reduce((s,l)=>s+l.unitMinor*l.qty,0);
   const warnings=lines.filter(l=>l.state!=='ok'||l.options||l.allergens?.confirmed===false).length;
-  return {ref:text(past?.ref),lines,bag,totalMinor,currency:menu?.currency||'EUR',repeatable:bag.length>0,
+  return {ref:text(past?.ref),lines,bag,totalMinor,currency:menu?.currency||'EUR',ordering,repeatable:bag.length>0,
     needsConfirmation:warnings>0,left:lines.length-ok.length};
 }
 

@@ -4,7 +4,7 @@
    con todo revisado. Los platos entran OCULTOS en la web (`enabled:false`) y en borrador del catálogo FS02: no se
    publica nada desde aquí. El borrador de la revisión se guarda en este navegador para no perderlo al recargar.
    Foto (22/12): se lee en este dispositivo con tesseract.js (menu-ocr.mjs) y el texto pasa al mismo borrador.
-   Cierre del alta (23/12): varias fotos de una vez; al añadir, resumen con la métrica de la ficha (tiempo y correcciones,
+   Cierre del alta (22/12): varias fotos de una vez; al añadir, resumen con la métrica de la ficha (tiempo y correcciones,
    guardada en este navegador) y el QR de la carta pública del local, el mismo enlace estable que el QR de la carta (#258).
    Sin web en la nube no hay QR: se dice, no se inventa una dirección.
    M05: el mismo alta deja el primer borrador del informe de mejoras (menu-audit.js) de esa carta; una persona lo
