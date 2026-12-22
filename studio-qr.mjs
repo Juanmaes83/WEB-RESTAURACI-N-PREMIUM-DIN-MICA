@@ -12,6 +12,12 @@ export const LABELS=Object.freeze({carta:'La carta',opinion:'Dejar opinión',cue
 export function printedUrl(origin,code,projectId){
   const u=new URL('/q.html',origin);u.searchParams.set('c',code);u.searchParams.set('r',projectId);return u.toString();
 }
+/* dormido por defecto: el panel solo se monta si el servidor dice que el QR de mesa está encendido */
+export async function enabled({projectId,fetchImpl=fetch}={}){
+  try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:projectId,action:'qr-status'})});
+    const d=await r.json();return r.ok&&d.ok===true&&d.enabled===true}catch{return false}
+}
 export function countScans(rows){const out={};for(const r of rows||[])out[r.code]=(out[r.code]||0)+1;return out}
 
 function loadQr(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((ok,ko)=>{const s=document.createElement('script');s.src='./vendor/qrcode-generator.js';s.onload=()=>ok(window.qrcode);s.onerror=ko;document.head.append(s)})}

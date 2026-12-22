@@ -111,11 +111,19 @@ await ok('servicio y ruta · 201 al crear, 200 al repetir, 422 tipo raro, 404 me
   assert.equal((await s.call(T2,R1,'propina')).status,422);
   assert.equal((await s.table('b000000000000001',R1)).status,404);
   const res=()=>{const r={headers:{},statusCode:0,body:'',setHeader(k,v){r.headers[k.toLowerCase()]=v},end(b){r.body=b}};return r};
-  const call=async body=>{const keep={...process.env};Object.assign(process.env,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'});const r=res();
+  const call=async(body,envs={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview',RESTAURANT_QR_TEST:'1'})=>{const keep={...process.env};Object.assign(process.env,envs);const r=res();
     await H.quotes(Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:{}}),r);
-    for(const k of ['COMMERCE_ENABLED','VERCEL_ENV'])if(k in keep)process.env[k]=keep[k];else delete process.env[k];
+    for(const k of Object.keys(envs))if(k in keep)process.env[k]=keep[k];else delete process.env[k];
     return {status:r.statusCode,cache:r.headers['cache-control'],...JSON.parse(r.body)}};
   H.setRpcFactory(()=>rpc);
+  /* dormido: sin RESTAURANT_QR_TEST, o en Producción aunque esté, ni llama ni lee la mesa, y no toca la base */
+  const before=(await rpc('restaurant_table_status',{p_code:T2,p_restaurant:R1})).calls.length;
+  for(const envs of [{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'},
+    {COMMERCE_ENABLED:'1',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTION_RESTAURANTS:R1,VERCEL_ENV:'production',RESTAURANT_QR_TEST:'1'}]){
+    for(const body of [{restaurantId:R1,action:'call',code:T2,kind:'camarero'},{restaurantId:R1,action:'table',code:T2}])
+      assert.notEqual((await call(body,envs)).status,201),assert.notEqual((await call(body,envs)).ok,true);
+  }
+  assert.equal((await rpc('restaurant_table_status',{p_code:T2,p_restaurant:R1})).calls.length,before);
   const a=await call({restaurantId:R1,action:'call',code:T2,kind:'camarero'});
   assert.deepEqual([a.status,a.call.status,a.cache],[201,'enviado','no-store']);
   const t=await call({restaurantId:R1,action:'table',code:T2});

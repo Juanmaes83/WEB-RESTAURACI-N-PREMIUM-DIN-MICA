@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
 import {resolveQr,cartaUrl} from '../qr-landing.mjs';
-import {countScans,printedUrl} from '../studio-qr.mjs';
+import {countScans,printedUrl,enabled} from '../studio-qr.mjs';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const R='11111111-2222-4333-8444-555555555555',OTHER='22222222-3333-4444-8555-666666666666',C='a1b2c3d4e5f60718';
@@ -44,6 +44,19 @@ await ok('salto · código mal formado → la carta sin preguntar; local no vál
   const l=loc(`?c=MAL&r=${R}`);await resolveQr({loc:l,msg,fetchImpl:f});assert.equal(l.to,cartaUrl(R));assert.equal(asked,0);
   const m={textContent:''},l2=loc(`?c=${C}&r=nope`);await resolveQr({loc:l2,msg:m,fetchImpl:f});
   assert.equal(l2.to,null);assert.match(m.textContent,/no es válido/);
+});
+await ok('panel · dormido: solo con enabled:true del servidor; error, apagado o Producción → sin panel',async()=>{
+  const sent=[];const f=(status,body)=>async(u,o)=>{sent.push([u,JSON.parse(o.body)]);return {ok:status<300,json:async()=>body}};
+  assert.equal(await enabled({projectId:R,fetchImpl:f(200,{ok:true,enabled:true})}),true);
+  assert.deepEqual(sent[0],['/api/quotes',{restaurantId:R,action:'qr-status'}]);
+  assert.equal(await enabled({projectId:R,fetchImpl:f(200,{ok:true,enabled:false})}),false);
+  assert.equal(await enabled({projectId:R,fetchImpl:f(503,{ok:false,reason:'compra no autorizada en producción'})}),false);
+  assert.equal(await enabled({projectId:R,fetchImpl:f(200,{ok:true,enabled:'1'})}),false);
+  assert.equal(await enabled({projectId:R,fetchImpl:async()=>{throw new Error('red')}}),false);
+});
+await ok('q.html · con el interruptor apagado (404 qr) abre la carta',async()=>{
+  const l=loc(`?c=${C}&r=${R}`);const r=await resolveQr({loc:l,msg,fetchImpl:reply(404,{ok:false,reason:'qr'})});
+  assert.equal(l.to,cartaUrl(R));assert.equal(r.reason,'qr');
 });
 await ok('panel · utilidades',async()=>{
   assert.deepEqual(countScans([{code:'a'},{code:'b'},{code:'a'}]),{a:2,b:1});

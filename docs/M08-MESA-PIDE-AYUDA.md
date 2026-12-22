@@ -77,3 +77,11 @@ El panel se refresca cada 15 s: no es tiempo real ni hace sonar nada.
 2. **Tiempo del recordatorio:** 3 minutos, fijo en la base.
 3. **Límite de frecuencia.** Quien tenga la foto del QR puede llamar desde fuera del local, aunque solo deja un aviso abierto por tipo.
 4. **El código de la mesa en la URL** del destino «mesa». Ya figuraba como decisión pendiente de M03.
+
+## Dormida en Producción (Lote B, 22/12/2026)
+
+- Mismo interruptor que M03: `RESTAURANT_QR_TEST=1`, apagado por defecto y **nunca en Producción**.
+- Sin él, `POST /api/quotes` con `action:'call'` o `'table'` responde 404 `qr` sin tocar la base. `mesa.html` lleva a la carta del local (en el primer momento se ven los botones, sin que se envíe nada). Studio no monta el panel de avisos.
+- Migraciones solo candidatas (`restaurant_qr_codes`, `restaurant_table_calls`): fusionar no aplica nada.
+- Una mesa retirada (M03) no llama.
+- Pruebas: `m08-mesa-pg` 11/11 (apagado y Producción no llaman ni escriben), `m08-mesa-ui` 15/15 (dormida va a la carta) y el e2e de Studio (sin panel).

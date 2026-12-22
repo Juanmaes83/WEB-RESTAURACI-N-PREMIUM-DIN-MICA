@@ -84,6 +84,21 @@ try{
     await ctx.close();
   }
 
+  await ok('mesa dormida · con el interruptor apagado (404 qr) va a la carta del local, sin botones de llamada',async()=>{
+    const ctx=await browser.newContext({viewport:{width:390,height:800}});const page=await ctx.newPage();
+    const errs=[];page.on('pageerror',e=>errs.push(e.message));
+    const sent=[];
+    await page.route('**/api/quotes',async route=>{sent.push(JSON.parse(route.request().postData()));
+      await route.fulfill({status:404,contentType:'application/json',body:JSON.stringify({status:404,ok:false,reason:'qr'})})});
+    await page.route('**/?restaurantSite=**',route=>route.fulfill({status:200,contentType:'text/html',body:'<p>carta</p>'}));
+    await page.goto(`${BASE}/mesa.html?r=${R}&c=${C}`);
+    await page.waitForURL(/restaurantSite=.*carta=lectura/);
+    assert.equal(new URL(page.url()).searchParams.get('restaurantSite'),R);
+    assert.deepEqual(sent.map(s=>s.action),['table']);
+    assert.deepEqual(errs,[]);
+    await ctx.close();
+  });
+
   /* panel del personal con una «base» en memoria que imita PostgREST */
   const ctx=await browser.newContext({viewport:{width:1280,height:900}});const page=await ctx.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

@@ -381,10 +381,13 @@
       .catch(() => { /* sin resumen, el Studio funciona igual */ });
     import('./studio-reviews.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin QR de reseñas, el Studio funciona igual */ });
-    import('./studio-qr.mjs').then(m => m.mount(panel, {request, projectId:draft.id}))
-      .catch(() => { /* sin QR de mesa (M03, en rama), el Studio funciona igual */ });
-    import('./studio-table-calls.mjs').then(m => m.mount(panel, {request, projectId:draft.id}))
-      .catch(() => { /* sin avisos de mesa (M08, en rama), el Studio funciona igual */ });
+    /* QR de mesa (M03) y avisos de mesa (M08): dormidos salvo RESTAURANT_QR_TEST; sin él no se monta nada */
+    import('./studio-qr.mjs').then(async m => {
+      if (!await m.enabled({projectId:draft.id})) return;
+      m.mount(panel, {request, projectId:draft.id});
+      import('./studio-table-calls.mjs').then(t => t.mount(panel, {request, projectId:draft.id}))
+        .catch(() => { /* sin avisos de mesa, el Studio funciona igual */ });
+    }).catch(() => { /* sin QR de mesa, el Studio funciona igual */ });
     import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin clientes, el Studio funciona igual */ });
     import('./studio-atencion.mjs').then(m => m.mount(panel, {projectId:draft.id}))

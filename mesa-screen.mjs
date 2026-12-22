@@ -35,6 +35,8 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
     return h('div',{className:'row'},buttons[kind],notes[kind]);
   };
   const enc=encodeURIComponent(r);
+  /* dormido (sin RESTAURANT_QR_TEST, siempre en Producción): la mesa no llama; se va a la carta del local */
+  const asleep=d=>{if(d.status===404&&d.reason==='qr'){loc.replace?.(`/?restaurantSite=${enc}&carta=lectura`);return true}return false};
   root.replaceChildren(title,
     h('a',{className:'menu',href:`/?restaurantSite=${enc}&carta=lectura`,textContent:'Ver la carta'}),
     row('camarero'),row('cuenta'),live,
@@ -45,7 +47,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   async function refresh(){
     try{
       const d=await api({action:'table'});
-      if(!d.ok){if(d.status===404)live.textContent='Esta mesa ya no está activa. Pide ayuda al personal.';return}
+      if(!d.ok){if(asleep(d))return;if(d.status===404)live.textContent='Esta mesa ya no está activa. Pide ayuda al personal.';return}
       if(d.label)title.textContent=d.label;
       const open=Object.fromEntries((d.calls||[]).map(c=>[c.kind,c]));
       for(const k of ['camarero','cuenta'])state[k]=open[k]?{...open[k],fresh:false,repeat:false,reminded:state[k]?.reminded||false}:null;
@@ -56,7 +58,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
     buttons[kind].disabled=true;
     try{
       const d=await api({action:'call',kind});
-      if(!d.ok){live.textContent=d.status===404?'Esta mesa no está activa. Pide ayuda al personal.':d.status===503?'Los avisos no están activados en este local.':'No se pudo enviar el aviso. Vuelve a intentarlo.';return}
+      if(!d.ok){if(asleep(d))return;live.textContent=d.status===404?'Esta mesa no está activa. Pide ayuda al personal.':d.status===503?'Los avisos no están activados en este local.':'No se pudo enviar el aviso. Vuelve a intentarlo.';return}
       if(d.label)title.textContent=d.label;
       state[kind]={...d.call,repeat:!d.call.fresh};live.textContent='';paint();schedule();
     }catch{live.textContent='Sin conexión: el aviso no se ha enviado. Vuelve a intentarlo.'}
