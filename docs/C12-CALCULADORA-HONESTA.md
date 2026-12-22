@@ -48,3 +48,8 @@ Nada de eso entra. La piedra pide que la calculadora «se separe y se decida por
 1. **El texto exacto y los supuestos** que se enseñan (hoy, del 25 % al 50 %).
 2. **Si la calculadora de la rama de legal se descarta.**
 3. **Cuándo compararla con la cuota (C02).**
+
+## Dormida (Lote C, 22/12/2026)
+
+- Interruptor de URL apagado por defecto: solo con `?interna=ensayo` se pinta la calculadora. Sin él, «Página interna. No disponible.».
+- Sin migración, sin precio de Food Studio y sin llamadas a la base. Nadie enlaza a la página.

@@ -60,4 +60,9 @@ export function mount(root){
     h('p',{class:'warn'},'Interna, para la visita. Sin precio de Food Studio, sin cifras de otros locales y sin porcentajes prometidos.'),form,result);
   update();
 }
-if(typeof document!=='undefined'&&document.getElementById('calc')&&!globalThis.__CALC_TEST__)mount(document.getElementById('calc'));
+/* Dormida (Lote C, 22/12): sin ?interna=ensayo la página no enseña nada. Interruptor apagado por defecto. */
+export const awake=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('interna')==='ensayo';
+if(typeof document!=='undefined'&&document.getElementById('calc')&&!globalThis.__CALC_TEST__){
+  const root=document.getElementById('calc');
+  if(awake())mount(root);else root.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Página interna. No disponible.'}));
+}

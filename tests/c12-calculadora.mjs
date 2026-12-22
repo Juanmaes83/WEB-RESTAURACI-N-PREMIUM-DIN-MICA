@@ -34,7 +34,7 @@ const {server,url:BASE}=await startServer(0);const b=await chromium.launch();
 for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{width:1280,height:900}]]){
   await ok(`${tag} · vacía pide sus números; con ellos, rango y cuenta entera; error claro`,async()=>{
     const p=await b.newPage({viewport});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-    await p.goto(BASE+'/calculadora-valor.html');
+    await p.goto(BASE+'/calculadora-valor.html?interna=ensayo');
     assert.match(await p.locator('[data-result]').innerText(),/sin ellos no hay cuenta/);
     await p.getByLabel('Mesas que no aparecen al mes').fill('20');await p.getByLabel('Personas por mesa, de media').fill('2.5');
     await p.getByLabel('Ticket medio por persona (€)').fill('30');
@@ -47,5 +47,14 @@ for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{wi
     assert.deepEqual(errs,[]);await p.close();
   });
 }
+await ok('dormida · sin ?interna=ensayo no enseña la calculadora',async()=>{
+  for(const q of ['','?interna=1']){
+    const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+    await p.goto(BASE+'/calculadora-valor.html'+q);
+    await p.getByText('Página interna. No disponible.').waitFor();
+    assert.equal(await p.locator('form,input,[data-result]').count(),0);
+    assert.deepEqual(errs,[]);await p.close();
+  }
+});
 await b.close();server.close();
 console.log(`c12-calculadora: ${n}/${n} PASS`);
