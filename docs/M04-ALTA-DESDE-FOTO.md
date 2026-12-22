@@ -1,4 +1,4 @@
-# M04 · Alta de local desde la foto de su carta (22/12/2026) — modelo y pantalla de revisión, en rama
+# M04 · Alta de local desde la foto de su carta (22/12/2026) — modelo, pantalla de revisión y lector de la foto, en `main` (dormida)
 
 **Ficha:** M04 del documento madre (fase 2). «Hecho cuando…» un local queda dado de alta en una sola sesión, con alérgenos revisados por una persona y QR funcionando. **Este tramo no lo cumple todavía:** es la base del flujo.
 
@@ -25,6 +25,7 @@
 **Dónde:**
 - `commerce/menu-draft-studio.mjs`, bloque «Alta desde la carta · ensayo» del panel **Pedido**.
 - Solo aparece con `?tienda=ensayo`, igual que el catálogo FS02 y el menú combinado FS05. En la web normal no existe.
+  - Desde #305 también aparece en el Studio normal, pero solo con `M04_TEST` y nunca en Producción (tercer tramo).
 - Se carga al abrir el Studio (`commerce/storefront.mjs`). Los estilos están en `commerce/styles-commerce.css`.
 
 **Flujo:**
@@ -134,23 +135,29 @@ Lo decidió Juan el 22/12: lector **local con `tesseract.js`**, en ensayo. Un se
 - Siguen en verde, en local: FS02 (12/12) y las pruebas de la tienda que cargan `storefront.mjs`.
 
 **Sin probar / lo que no es:**
-- **No lee fotos todavía.** Falta el lector de texto (OCR). La entrada de hoy es el texto de la carta, pegado o de cualquier lector. Se vende como «alta en una sesión, sin teclear tu carta» solo cuando exista ese paso; nunca como «alta automática».
+- **Lee fotos desde #305**, con el lector local del tercer tramo.
+  - Se vende como «alta en una sesión, sin teclear tu carta», nunca como «alta automática»: la revisión de una persona sigue siendo obligatoria.
 - Sin QR al terminar.
-- Sin probar en una Preview de Vercel, ni en un móvil real, ni con una carta real.
+- Probada en una Preview con una carta ficticia (#305, 5/5). Sin probar en un móvil real ni con una carta real.
 - Cartas manuscritas, a dos columnas o con fotos: sin probar.
 - Sin medir el tiempo de foto a ficha publicada ni las correcciones por carta (métricas de la ficha).
 - **La lista de los 14 alérgenos está también en M13** (`commerce/configurator.mjs`, #301), con las mismas claves. Al fusionar las dos, que quede una sola.
 - **Si el editor FS02 está abierto a la vez,** no se refresca solo: al guardar verá el conflicto de revisión (recuperable), como con dos pestañas.
 
-## Siguiente paso propuesto (REA + SCULPT)
+## Siguiente paso (decidido por Juan el 22/12)
 
-- **Lector de texto, piedra candidata:** `tesseract.js` (Apache-2.0, en el navegador; la foto no sale del dispositivo). Solo entraría la lectura; el borrador sigue siendo este modelo.
-- **Alternativa:** un servicio externo de lectura (con coste y datos fuera).
-- **Probarla en una Preview** con una carta real del piloto, y medir el tiempo y las correcciones.
+- **Lector de texto:** **`tesseract.js` en local**, solo en ensayo. **Hecho en #305.**
+  - Un servicio externo solo si la calidad no basta, medida con cartas reales.
+- **Acceso desde el Studio sin `?tienda=ensayo`:** **hecho en #305**, dormido con `M04_TEST`.
+- **Probarla con una carta real del piloto**, y medir el tiempo y las correcciones. Con la carta ficticia ya está probada en una Preview (#305).
 - **Al terminar:** el QR del local (M03).
 
 ## Decisión de Juan
 
-1. **Lector de texto:** `tesseract.js` en el navegador o un servicio externo (coste y privacidad).
-2. **Primera carta real del piloto** con la que medir la sesión de alta.
-3. Auditoría de Muse y OK para fusionar #302 (modelo y pantalla de revisión).
+- **Hecho (22/12, noche):**
+  - #302 fusionada (`57e340f`) tras la auditoría de Muse;
+  - lector local con `tesseract.js` en ensayo;
+  - M04 sigue dormida hasta tener el acceso sin `?tienda=ensayo` y la prueba en Preview.
+  - Las dos condiciones se cumplieron en ensayo con **#305**, fusionada el 22/12 (`991444e`) tras volver a lanzar su check «visita».
+  - M04 sigue dormida: solo se enciende con `M04_TEST`.
+- **Abierto:** la primera carta real del piloto con la que medir la sesión de alta.
