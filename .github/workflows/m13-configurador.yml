@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'commerce/configurator.mjs'
+      - 'commerce/allergens.mjs'
       - 'configurador.html'
       - 'configurador-page.mjs'
       - 'configurador-ensayo.js'

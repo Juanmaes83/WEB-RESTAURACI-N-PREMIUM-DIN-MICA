@@ -1,6 +1,8 @@
 /* M13 · configurador «monta tu plato» — modelo. node tests/m13-configurador.mjs (sin navegador, datos ficticios) */
 import assert from 'node:assert/strict';
 import * as K from '../commerce/configurator.mjs';
+import * as A from '../commerce/allergens.mjs';
+import * as M04 from '../commerce/menu-draft.mjs';
 import {PASTA_DEMO} from '../configurador-demo.mjs';
 
 let n=0;const t=(name,fn)=>{fn();n++;console.log('PASS',name)};
@@ -70,4 +72,11 @@ t('el servidor revalida: precio del navegador ignorado, plantilla antigua rechaz
   assert.equal(K.validateLine(tpl,K.configLine(tpl,pick('salsa=tomate'))).reason,'selection');
 });
 
+t('una sola lista de los 14 alérgenos: M13 y M04 usan la de commerce/allergens.mjs, inmutable',()=>{
+  assert.equal(A.ALLERGEN_KEYS.length,14);assert.equal(new Set(A.ALLERGEN_KEYS).size,14);
+  assert.equal(K.ALLERGENS,A.ALLERGEN_KEYS);assert.equal(K.ALLERGEN_LABELS,A.ALLERGEN_LABELS);assert.equal(M04.EU_ALLERGENS,A.ALLERGEN_LIST);
+  assert.ok(Object.isFrozen(A.ALLERGEN_KEYS)&&Object.isFrozen(A.ALLERGEN_LABELS)&&A.ALLERGEN_LIST.every(Object.isFrozen));
+  assert.deepEqual(A.ALLERGEN_KEYS,['gluten','crustaceos','huevos','pescado','cacahuetes','soja','lacteos','frutos-secos','apio','mostaza','sesamo','sulfitos','altramuces','moluscos'],'las claves no se renombran: están en datos guardados');
+  assert.equal(A.allergenLabel('frutos-secos'),'Frutos de cáscara');assert.equal(A.allergenLabel('inventado'),'');assert.equal(A.isAllergen('soja'),true);
+});
 console.log(`m13-configurador: ${n}/${n} PASS`);

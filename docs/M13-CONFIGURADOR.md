@@ -19,6 +19,10 @@
   - `kitchenText`: una línea por paso, más acompañamiento y alérgenos;
   - `validateLine`: el servidor recalcula y rechaza plantillas antiguas.
 - **Alérgenos:** los 14 del Reglamento (UE) 1169/2011, calculados siempre desde las opciones elegidas. **Si una opción no está confirmada por el local, el conjunto sale «pendiente», nunca «sin alérgenos».**
+  - **Lista única (22/12, noche):** las claves y las etiquetas salen de `commerce/allergens.mjs`, compartido con M04.
+    - Siguen los nombres `ALLERGENS` y `ALLERGEN_LABELS`.
+    - La lista es inmutable y sus claves no se renombran, porque se guardan en datos del local.
+    - `m13-configurador` pasa 10/10, con una prueba nueva que comprueba que M13 y M04 usan la misma lista.
 - **Plantilla de demostración** `configurador-demo.mjs` (ficticia): «Monta tu pasta», con 3 pasos (pasta, salsa y hasta 3 extras) y una limonada como sugerencia.
 - **Página de ensayo** `configurador.html`, **dormida** con el interruptor de tres llaves de M17:
   - `?configurador=ensayo`;

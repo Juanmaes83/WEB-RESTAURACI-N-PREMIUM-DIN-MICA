@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - 'commerce/menu-draft.mjs'
+      - 'commerce/allergens.mjs'
       - 'commerce/menu-draft-studio.mjs'
       - 'commerce/catalog.mjs'
       - 'commerce/catalog-admin.mjs'
