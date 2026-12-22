@@ -79,6 +79,12 @@ Va aquí el antiguo **objetivo B (pago completo):**
 
 La rama `feat/reservations-prepaid-pricing` es material de partida de M17, nunca una fusión automática.
 
+**M09, primer tramo (23/12, PR en borrador, rama `m09/repetir-pedido`, dormido con `M09_TEST`):**
+- «Repetir mi pedido» en «Mi cuenta», con los precios y los alérgenos de hoy;
+- en el seguimiento, el retraso se dice con honestidad y la cancelación se explica;
+- sin migraciones; detalle en [`M09-REPETIR-Y-ESTADO.md`](M09-REPETIR-Y-ESTADO.md);
+- falta el pedido desde la mesa (necesita migración) y decidir el consentimiento del historial.
+
 ### Fase 4 · Vender
 M10 comparativa y oferta · M11 captación · M12 Atención 24/7 acotada (incluye el antiguo **objetivo C**, Atención 24/7 en español) · M19 canales · M20 panel de valor · M21 dominio, hosting y marketing (#255 es material de partida).
 
