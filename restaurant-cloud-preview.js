@@ -402,6 +402,8 @@
       .catch(() => { /* sin resumen, el Studio funciona igual */ });
     import('./studio-reviews.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin QR de reseñas, el Studio funciona igual */ });
+    import('./studio-qr.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
+      .catch(() => { /* sin QR de mesa (M03, dormido salvo RESTAURANT_QR_TEST), el Studio funciona igual */ });
     import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin clientes, el Studio funciona igual */ });
     import('./studio-atencion.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
