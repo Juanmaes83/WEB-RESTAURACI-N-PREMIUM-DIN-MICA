@@ -1,7 +1,7 @@
 # Plan unificado · objetivos y relevo (actualizado el 23/12/2026)
 
 > **23/12:** #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09, primer tramo) **fusionadas** (`6aac308`, `bb2ba76`), dormidas. **Qué falta para terminar y para vender:** [`QUE-FALTA-23-12.md`](QUE-FALTA-23-12.md).
-> **23/12, tarde:** M04 (cierre del alta), M05 desde el alta y M09 **validados en Preview** con datos ficticios ([`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md)). El ensayo encontró 2 fallos de M09 (carta sin pedidos y nombres en inglés), arreglados en la PR del arreglo. Interruptores retirados; Producción apagada.
+> **23/12, tarde:** M04 (cierre del alta), M05 desde el alta y M09 **validados en Preview** con datos ficticios ([`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md)). El ensayo encontró 2 fallos de M09 (carta sin pedidos y nombres en inglés), arreglados en la PR del arreglo. M13 (configurador) con la lista única de alérgenos, también validado en Preview (4/4). Interruptores retirados; Producción apagada.
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 

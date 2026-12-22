@@ -37,12 +37,13 @@
   - retraso y cancelación en el seguimiento.
   - La sesión del cliente y el pedido están simulados, porque el sandbox no tiene pedidos.
   - El ensayo encontró 2 fallos, ya arreglados: la carta sin pedidos y los nombres en inglés.
-- **Lo dormido sigue apagado en Producción:** comprobado el 22/12 (M04) y el 23/12 (M04 y M09, también después del ensayo, en `e33ebf1`).
+- **M13, configurador, con la lista única de alérgenos (#306):** Preview, 23/12, 4/4, con el interruptor real. No envía pedidos.
+- **Lo dormido sigue apagado en Producción:** comprobado el 22/12 (M04) y el 23/12 (M04, M09 y M13, también después de los ensayos, en `e33ebf1`).
 
 ## 2. CI verde (o pruebas en local), sin probar en Preview ni en un local real
 
 - **M09 con la sesión real de un cliente** y una carta con el pedido encendido: el sandbox no tiene pedidos. El enlace directo para Juan está en el documento del ensayo.
-- **M13** configurador «monta tu plato» (`CONFIGURADOR_TEST`) y la **lista única de alérgenos** (#306).
+- **M13 unido al pedido real** (bolsa, pedido y cocina) y su editor en Studio: aún no existen.
 - **Paneles de Studio con sesión de dueño:** QR y NFC (M15), avisos de mesa, lista de espera, libro de reservas, club que vuelve, volver a invitar, resumen semanal, Herramientas comerciales (C10–C12) e informe M05. Las rutas están probadas, los paneles con sesión no.
 - **M06, M18 y M20 con datos:** solo en PGlite, porque el sandbox no tiene pedidos cobrados.
 - **FS01–FS19:** código en `main` con pruebas; las de servidor, solo en el sandbox. FS19 es solo un contrato.
@@ -62,7 +63,8 @@
 6. **M04:** fotos de cartas reales del piloto, para medir el lector y las correcciones.
 7. **M11** (base legal de la prospección y Krabat), **M12** (cuentas de empresa de WhatsApp e Instagram, y clave del AI Gateway), **M14** (herramienta y permiso para generar vídeo) y **M19** (cuándo se construye la reserva pública).
 8. **Limpieza:**
-   - borrar en Vercel `M04_TEST` y las 7 variables del ensayo, que están a `0` con la nota «borrar»;
+   - borrar en Vercel `M04_TEST`, las 7 variables del ensayo del 22/12 y las 3 del 23/12 (`M04_TEST` y `M09_TEST` de la rama `ensayo/m04-m09-23-12`, y `CONFIGURADOR_TEST` de `ensayo/m13-23-12`), todas a `0` con la nota «borrar»;
+   - borrar las ramas de ensayo `ensayo/m04-m09-23-12` y `ensayo/m13-23-12`;
    - rotar el «bypass»;
    - volver a hacer privado el repositorio;
    - activar la protección de contraseñas filtradas en Supabase;
@@ -91,5 +93,6 @@ Sin esto no se puede cobrar a un restaurante real:
 ## Siguiente tarea exacta
 
 - **Hecho el 23/12:** el ensayo de Preview de M04 (cierre del alta), M05 desde el alta y M09.
-- **Sin decisión de Juan, lo siguiente:** el ensayo de Preview de M13 (configurador, `CONFIGURADOR_TEST`) con la lista única de alérgenos (#306), del mismo modo: interruptor solo en una rama, datos ficticios y limpieza al terminar.
+- **Hecho el 23/12:** el ensayo de Preview de M13 con la lista única de alérgenos (4/4).
+- **Sin decisión de Juan, lo siguiente:** M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
 - **Con su OK:** el piloto en un local real (punto 4.4).
