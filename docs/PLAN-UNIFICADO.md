@@ -209,5 +209,9 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
 9. C09/M21: proveedor de dominios.
 10. M16: datos del titular.
 11. Borrar las 7 variables de ensayo en Vercel, y `M04_TEST` de la rama `m04/lector-foto` (vale «0»).
-13. #305 (M04, lector y acceso): auditoría de Muse y OK para fusionar. También hacen falta fotos de cartas reales del piloto para medir el lector.
-12. M04 y M13 tienen cada uno su lista de los 14 alérgenos, con las mismas claves. Queda dejar una sola (tarea técnica, sin decisión).
+12. ~~Una sola lista de alérgenos para M04 y M13~~: hecho en **#306** (en borrador), con `commerce/allergens.mjs`.
+13. #305 (M04, lector y acceso): OK de Juan para fusionar #305 y después #304. **Lote parado el 22/12 a las 20:05 UTC.**
+    - Motivo: el check «visita» de #305 se canceló al pasar su límite de 10 minutos, atascado instalando Chromium. Sus pruebas ni se ejecutaron; los otros 24 checks estaban en verde.
+    - En local, sobre `main` + #305: visita 47, M05 19, y las de M04 8/8, 8/8 y 6/6.
+    - Decide Juan: relanzar «visita» una vez o aceptar la prueba local.
+    - Faltan fotos de cartas reales del piloto para medir el lector.
