@@ -74,6 +74,8 @@ on:
       - 'online-checkout.mjs'
       - 'tests/online-checkout-*.mjs'
       - 'tests/fs15-*.mjs'
+      - 'supabase/candidates/club_repeat.sql'
+      - 'tests/m06-*.mjs'
       - 'customer-account.mjs'
       - 'cuenta.html'
       - 'studio-customers.mjs'
@@ -160,6 +162,8 @@ jobs:
         run: node tests/fs14-profile.mjs && node tests/fs14-customers-pg.mjs
       - name: FS15 · club de puntos (contrato + Postgres)
         run: node tests/fs15-rewards.mjs && node tests/fs15-club-pg.mjs
+      - name: M06 · clientes que vuelven (función candidata, Postgres)
+        run: node tests/m06-repeat-pg.mjs
       - name: Web Push del seguimiento (Postgres, cifrado comprobado)
         run: node tests/webpush-pg.mjs
       - name: Square (sandbox) → libro del TPV (Postgres)

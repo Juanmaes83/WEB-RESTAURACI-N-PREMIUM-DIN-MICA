@@ -7,6 +7,13 @@ function h(tag,attrs={},...kids){
   return n;
 }
 const csvCell=v=>{const s=String(v??'');const t=/^[=+\-@]/.test(s)?"'"+s:s;return /[",\n;]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};   /* evita fórmulas al abrir en Excel */
+/* M06 · lo que se enseña al local: clientes que vuelven; las altas solo como denominador */
+export function repeatText(r){
+  if(!r)return '';
+  const part=(w,days)=>w.eligible?`${w.back} de ${w.eligible} (${Math.round(100*w.back/w.eligible)} %) volvieron en ${days} días`:`a ${days} días, aún sin datos`;
+  if(!r.withVisit)return `Clientes que vuelven: ${r.members} en el club, todavía ninguno con una visita terminada.`;
+  return `Clientes que vuelven: ${r.returning} de ${r.withVisit} con visita han repetido · ${part(r.r30,30)} · ${part(r.r60,60)}.`;
+}
 export function toCsv(rows){return ['nombre;correo;telefono;pedidos;acepta_correo;desde',...rows.map(r=>[r.name,r.email,r.phone,r.orders,r.marketingEmail?'si':'no',String(r.since||'').slice(0,10)].map(csvCell).join(';'))].join('\n')}
 export function mount(panel,{token,projectId,fetchImpl=fetch}){
   if(!panel||panel.querySelector('[data-customers]'))return;
@@ -30,5 +37,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
     h('p',{class:'rs-bill__lead'},'Las promociones requieren permiso. Los perfiles de Atención 24/7 solo se usan para atender al cliente y quedan fuera del CSV.'),f,list,exp,live);
   search();
   const club=h('p',{class:'rs-bill__note','data-club-local':''});box.insertBefore(club,live);
-  call({club:true}).then(d=>{if(d.ok)club.textContent=`Club de puntos: ${d.club.customers} clientes con saldo · ${d.club.points} puntos vivos · ${d.club.earned} ganados · ${d.club.redeemed} canjeados.`}).catch(()=>0);
+  const back=h('p',{class:'rs-bill__note','data-club-repeat':''});box.insertBefore(back,live);
+  call({club:true}).then(d=>{if(!d.ok)return;club.textContent=`Club de puntos: ${d.club.customers} clientes con saldo · ${d.club.points} puntos vivos · ${d.club.earned} ganados · ${d.club.redeemed} canjeados.`;
+    back.textContent=repeatText(d.repeat)}).catch(()=>0);
 }
