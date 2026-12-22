@@ -48,6 +48,51 @@
 - La revisión a medias se guarda en este navegador (`restaurant.m04.draft.<local>`). Recargar no la pierde.
 - No se guarda en la base de datos ni sale a la red.
 
+## Lector de la foto y acceso desde el Studio normal (tercer tramo, 22/12 noche)
+
+Lo decidió Juan el 22/12: lector **local con `tesseract.js`**, en ensayo. Un servicio externo, solo si la calidad no basta con cartas reales. M04 sigue **dormida**.
+
+**Lector de la foto** (`commerce/menu-ocr.mjs`):
+- **Piedra:** `tesseract.js` **7.0.0**, Apache-2.0 (github.com/naptha/tesseract.js). Versión fijada y cargada como módulo desde jsDelivr **solo al elegir una foto**.
+- **La foto no se sube:** se lee en el navegador. Lo que se descarga la primera vez es el lector y el idioma español (unos MB, de jsDelivr). La pantalla lo dice.
+- La foto se reduce a 2000 px por el lado largo para leer más rápido en móviles.
+- El texto leído pasa **al mismo borrador revisable**. Las reglas no cambian: nada se inventa, los alérgenos los confirma una persona y los platos entran ocultos.
+- **Avisos según la confianza del lector:** por debajo de 55, «se ha leído con dificultad»; por debajo de 75, «lectura aceptable: revisa».
+- Sin texto legible pide otra foto. Sin red para descargar el lector, lo dice y deja pegar el texto.
+- **Mejora del modelo:** «según mercado», «s/m», «precio de mercado» o «consultar» al final del nombre pasan al precio. «Del día» sigue en el nombre: «Pescado del día» es un nombre.
+
+**Acceso desde el Studio sin `?tienda=ensayo`** (`class4-runtime-guard.js`). **Dormido.**
+- Al abrir el Studio se pregunta al servidor `m04-status`. Solo con **`M04_TEST=1` y nunca en Producción** (`VERCEL_ENV!=='production'`) se descargan el bloque y sus estilos.
+- Apagado, no se descarga nada.
+- En `localhost` ni se pregunta: ahí corren las pruebas estáticas, sin `/api`, y un 404 ensuciaba su consola (class32 lo detectó).
+- Con `?tienda=ensayo` lo sigue montando la tienda, como antes.
+
+**Medición real del lector, en local** (`tests/m04-ocr-real.mjs`, con red, fuera de CI). Carta ficticia de 12 platos en 3 secciones, dibujada por el navegador:
+
+| Versión | Confianza | Nombres exactos | Precios exactos | «Según mercado» |
+|---|---|---|---|---|
+| Limpia | 95 | 12/12 | 11/11 | 1/1 |
+| «Foto» (girada 1,5°, borrosa y con poco contraste) | 95 | 11/12 | 10/11 | 1/1 |
+| Letra pequeña (15 px) | 94 | 11/12 | 10/11 | 1/1 |
+
+- El único fallo en las dos últimas: «Pulpo ala gallega». La persona lo corrige en la revisión.
+- **No es una foto real:** falta medir con cartas del piloto (papel, luz, dos columnas, letra manuscrita).
+
+**Pruebas:**
+- `m04-lector-foto-e2e` **8/8**, en CI y con un lector falso servido en la misma URL:
+  - versión fijada;
+  - interruptor nunca en Producción;
+  - en localhost ni pregunta;
+  - apagada no monta ni descarga nada;
+  - encendida aparece sin `?tienda=ensayo`, y el lector no se descarga hasta elegir foto;
+  - la foto llega al borrador, en español, y el lector se cierra;
+  - «añadir» deja los platos ocultos;
+  - una foto sin texto pide otra;
+  - sin red, mensaje claro;
+  - a 390 px cabe.
+- Siguen en verde, en local: `m04-borrador-carta` 6/6 (con casos nuevos), `m04-revision-studio-e2e` 8/8, FS02 12/12, FS01 16/16, FS05 13/13, class32 68/68, M13 4/4, visita 47, C05 5/5, M03 17 y M17 8/8.
+- `tests/m04-preview.mjs`: el guion para la Preview (resultado abajo).
+
 ## Validado / Sin probar / Decisión de Juan
 
 **Validado en local (22/12):**
