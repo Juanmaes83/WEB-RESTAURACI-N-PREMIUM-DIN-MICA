@@ -154,9 +154,9 @@ try{
     for(const k of Object.keys(envs))if(k in keep)process.env[k]=keep[k];else delete process.env[k];
     return JSON.parse(r.body)};
   const pre={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'};
-  ok('ruta · visita-status apagada por defecto, encendida con VISITA_TEST y nunca en Producción',async()=>{});
   assert.equal((await call(pre)).enabled,false);
   assert.equal((await call({...pre,VISITA_TEST:'1'})).enabled,true);
   assert.notEqual((await call({COMMERCE_ENABLED:'1',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTION_RESTAURANTS:ID,VERCEL_ENV:'production',VISITA_TEST:'1'})).enabled,true);
+  ok('ruta · visita-status apagada por defecto, encendida con VISITA_TEST y nunca en Producción',()=>{});
 }finally{await browser.close();server.close()}
 console.log(`PIEDRAS_VISITA_PASS ${pass}`);
