@@ -53,3 +53,11 @@
 2. **El umbral de 60 días** y el máximo de 50 por tanda.
 3. **Alergias en el perfil.** C07 las pide, pero FS14 decidió el 16/12 no guardar datos de salud en el perfil. No se ha tocado.
 4. **Propiedad y exportación de la base de clientes** (C07, pieza 6). Sigue pendiente; no se promete.
+
+## Dormida en Producción (Lote D, 22/12/2026)
+
+- Interruptor de servidor `REACTIVATION_TEST=1`, apagado por defecto y nunca en Producción (`reactivationEnabled` en `server/customers.mjs`).
+- Apagado, la ruta responde 404 sin tocar la base y Studio no enseña la sección «Volver a invitar»: el servidor la ofrece en la respuesta del club (`reactivation:true`) y solo entonces se monta.
+- Migración solo candidata (`supabase/candidates/customers_reactivation.sql`). Nada se envía: el texto se copia y lo manda una persona.
+- Se trae main (Lote A): conflicto en `server/customers.mjs` resuelto conservando la búsqueda con Atención 24/7 de main y la propuesta.
+- `m18-reactivation-pg` 11/11; `studio-kitchen-ui` 14/14 (incluye el caso dormido).

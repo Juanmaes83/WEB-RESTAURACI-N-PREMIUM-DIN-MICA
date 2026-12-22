@@ -6,7 +6,7 @@ import {pgSandbox} from './support/pg-sandbox.mjs';
 import {quotesService} from '../server/quotes.mjs';
 import {ordersService} from '../server/orders.mjs';
 import {kitchenService} from '../server/kitchen.mjs';
-import {customersService} from '../server/customers.mjs';
+import {customersService,reactivationEnabled} from '../server/customers.mjs';
 import {readFile} from 'node:fs/promises';
 import {reactivationText,REACTIVATION_DRAFT} from '../studio-customers.mjs';
 import {sign} from '../commerce/orders.mjs';
@@ -93,8 +93,20 @@ await ok('solo service_role: authenticated y anon no pueden llamarla',async()=>{
     await assert.rejects(db.exec(`reset role; set role ${role}; select public.customers_reactivation('${R1}',60)`),/permission denied/);
   await db.exec('reset role');
 });
+const ON={REACTIVATION_TEST:'1',VERCEL_ENV:'preview'};
+await ok('dormida: sin REACTIVATION_TEST, o en Producción aunque esté puesto, ni se ofrece ni responde (404 sin tocar la base)',async()=>{
+  assert.equal(reactivationEnabled({}),false);assert.equal(reactivationEnabled({REACTIVATION_TEST:'1',VERCEL_ENV:'production'}),false);
+  assert.equal(reactivationEnabled(ON),true);
+  for(const env of [{},{REACTIVATION_TEST:'1',VERCEL_ENV:'production'}]){
+    let calls=0;const spy=(f,a)=>{if(f==='customers_reactivation')calls++;return rpc(f,a)};
+    const c=customersService({rpc:spy,restaurantId:R1,now,env});
+    const r=await c.reactivation(await actor(U.man));assert.deepEqual([r.status,r.reason,r.rows],[404,'reactivation',undefined]);
+    const club=await c.club(await actor(U.man));assert.equal(club.status,200);assert.equal(club.reactivation,false);assert.equal(calls,0);
+  }
+  assert.equal((await customersService({rpc,restaurantId:R1,now,env:ON}).club(await actor(U.man))).reactivation,true);
+});
 await ok('ruta: el encargado recibe la propuesta (días acotados); cocina 403; sin la función, 503 sin error',async()=>{
-  const c=customersService({rpc,restaurantId:R1,now});
+  const c=customersService({rpc,restaurantId:R1,now,env:ON});
   const d=await c.reactivation(await actor(U.man),{days:'7'});assert.equal(d.status,200);assert.equal(d.days,30);assert.equal(d.rows.length,2);
   const k=await c.reactivation(await actor(U.k));assert.equal(k.status,403);assert.equal(k.rows,undefined);
   await db.exec('drop function public.customers_reactivation(uuid, integer)');

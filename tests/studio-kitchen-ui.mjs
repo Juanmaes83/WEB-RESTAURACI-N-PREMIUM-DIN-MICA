@@ -227,7 +227,7 @@ await ok('clientes: buscar y exportar CSV; sin segundo factor lo explica; el CSV
 await ok('M18 · volver a invitar: la propuesta se pide a mano, copia el texto con el nombre y no envía nada',async()=>{
   const seen=[];
   const page=await stage({'/api/orders':(r,b)=>{seen.push(b);return b.reactivation?J(r,{ok:true,days:60,rows:[{name:'Ana',email:'ana@example.invalid',visits:3,daysAway:90}]})
-      :J(r,{ok:true,rows:[]})}},
+      :J(r,{ok:true,rows:[],...(b.club?{reactivation:true}:{})})}},
     ()=>import('/studio-customers.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
   await page.locator('[data-reactivation]').waitFor();
   assert.equal(seen.some(b=>b.reactivation),false);                    /* no se carga sola */
@@ -240,6 +240,18 @@ await ok('M18 · volver a invitar: la propuesta se pide a mano, copia el texto c
   await page.getByText(secure?'Copiado el texto para Ana.':'Hola Ana: te echamos de menos.',{exact:true}).waitFor();
   assert.deepEqual(seen.filter(b=>b.reactivation).map(b=>[b.action,b.days]),[['customers',60]]);
   assert.equal(seen.filter(b=>!b.reactivation&&!b.club&&b.q===undefined).length,0);     /* ninguna llamada de envío */
+  await page.close();
+});
+
+await ok('M18 · dormida: si el servidor no la ofrece (lo normal, y siempre en Producción), no aparece ni se pide',async()=>{
+  const seen=[];
+  const page=await stage({'/api/orders':(r,b)=>{seen.push(b);return J(r,{ok:true,rows:[],...(b.club?{reactivation:false}:{})})}},
+    ()=>import('/studio-customers.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
+  await page.locator('[data-customers]').waitFor();
+  for(let i=0;i<60&&!seen.some(x=>x.club);i++)await page.waitForTimeout(50);
+  await page.waitForTimeout(200);                                   /* deja pintar la respuesta del club */
+  assert.ok(seen.some(b=>b.club));assert.equal(await page.locator('[data-reactivation]').count(),0);
+  assert.equal(await page.getByText('Volver a invitar').count(),0);assert.equal(seen.some(b=>b.reactivation),false);
   await page.close();
 });
 
