@@ -182,6 +182,13 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
   - **Pantalla de revisión en el Studio** (panel Pedido, `?tienda=ensayo`): 8/8 e2e en el Studio real, en local.
   - Los platos entran ocultos y en borrador FS02.
   - Aún no lee fotos.
+  - **Tercer tramo, #305 (en borrador, sin fusionar):**
+    - lector local de la foto con `tesseract.js` 7.0.0;
+    - acceso desde el Studio **sin** `?tienda=ensayo`, dormido con `M04_TEST` y nunca en Producción.
+    - Pruebas en CI: `m04-lector-foto-e2e` 8/8.
+    - Lector real en local, con una carta ficticia: limpia 12/12 nombres y 11/11 precios; con «foto» mala, 11/12 y 10/11.
+    - **Preview 5/5** con el lector real y `M04_TEST` solo en la rama: 12 platos leídos en unos 2 s y añadidos ocultos y en borrador. Después, `M04_TEST=0` y comprobado que vuelve a estar apagada.
+    - Las dos condiciones de Juan para usarla están cumplidas en ensayo. Falta medir con cartas reales del piloto.
 - **M07:** casi entero en `main`. **Contradicción con la ficha:** mandar a Google solo las buenas es filtrar reseñas y Google lo prohíbe. Se mantiene «lo mismo para todos».
 - **M10, M11, M12, M14, M19, C09/M21:** auditoría y diseño, sin código. M11 y M19 están bloqueadas por sus propias condiciones.
 - **M16:** la rama `feat/legal-cookies-calc` está preparada, con 9 datos del titular por rellenar. No se publica.
@@ -201,5 +208,6 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
 8. M19: cuándo se construye la reserva pública.
 9. C09/M21: proveedor de dominios.
 10. M16: datos del titular.
-11. Borrar las 7 variables de ensayo en Vercel.
+11. Borrar las 7 variables de ensayo en Vercel, y `M04_TEST` de la rama `m04/lector-foto` (vale «0»).
+13. #305 (M04, lector y acceso): auditoría de Muse y OK para fusionar. También hacen falta fotos de cartas reales del piloto para medir el lector.
 12. M04 y M13 tienen cada uno su lista de los 14 alérgenos, con las mismas claves. Queda dejar una sola (tarea técnica, sin decisión).
