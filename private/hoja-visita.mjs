@@ -1,4 +1,5 @@
-/* C10 + C11 · Hoja de visita de M10 (en rama, sin fusionar). Interna: no se enlaza ni se indexa.
+/* C10 + C11 · Hoja de visita · herramienta comercial de Studio (privada: private/ no se sirve como archivo;
+   la entrega /api/kitchen?herramientas=1 solo con sesión y usuario autorizado, ver server/sales-tools.mjs).
    C10: cada respuesta a una objeción lleva su PRUEBA. Solo se enseña al local la que está verificada en producción;
         si una prueba cae, la respuesta sale del bloque. Hoy (21/12/2026) ninguna lo está: el bloque «para el local» va vacío.
    C11: «sin cambiar lo que ya tienes». Comparativa de tres columnas y mapa de convivencia con el TPV, sin integraciones
@@ -72,9 +73,5 @@ export function render(root,{mode='interna'}={}){
       h('table',{},h('thead',{},h('tr',{},h('th',{},'Qué'),h('th',{},'Dónde se toca'),h('th',{},'Quién lo actualiza'))),
         h('tbody',{},...COEXISTENCE.map(c=>h('tr',{},h('td',{},c),h('td',{class:'fill'},'\u00a0'),h('td',{class:'fill'},'\u00a0')))))));
 }
-/* Dormida (Lote C, 22/12): sin ?interna=ensayo la página no enseña nada. Interruptor apagado por defecto. */
-export const awake=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('interna')==='ensayo';
-if(typeof document!=='undefined'&&document.getElementById('hoja')&&!globalThis.__HOJA_TEST__){
-  const root=document.getElementById('hoja');
-  if(awake())render(root);else root.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Página interna. No disponible.'}));
-}
+/* estilos acotados a la herramienta dentro de Studio; al imprimir solo sale la herramienta */
+export const STYLE=`.fs-tool{--fg:#1d1b17;--mute:#5e584d;--line:#d9d3c7;--warn:#8a4b00;color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.fs-tool h1{font-size:1.5rem;margin:.6rem 0}.fs-tool h2{font-size:1.1rem;margin:1.4rem 0 .5rem}.fs-tool .tabs{display:flex;flex-wrap:wrap;gap:.5rem}.fs-tool .tab{font:inherit;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--fg);cursor:pointer;min-height:44px}.fs-tool .tab[aria-pressed=true]{background:var(--fg);color:#fff}.fs-tool .warn{color:var(--warn);border-left:3px solid var(--warn);padding-left:.7rem}.fs-tool dt{font-weight:700;margin-top:1rem}.fs-tool dd{margin:.2rem 0 0}.fs-tool .proof{color:var(--mute);font-size:.85rem;margin:.25rem 0 0}.fs-tool table{width:100%;border-collapse:collapse;table-layout:fixed}.fs-tool th,.fs-tool td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.fs-tool td.fill{min-height:2.2em}.fs-tool .note{color:var(--mute);font-size:.9rem}`;

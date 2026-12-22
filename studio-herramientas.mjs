@@ -1,6 +1,6 @@
-/* Studio · Herramientas comerciales (Lote C, 22/12/2026). Solo el armazón: sin objeciones, sin cálculos.
+/* Studio · Herramientas comerciales (Lote C, 22/12/2026). Solo el armazón: aquí no va el contenido de ninguna herramienta.
    Pregunta al servidor con la sesión; si el profesional no está autorizado, no se pinta nada.
-   Al pulsar una herramienta, el servidor entrega su módulo (private/), que se abre a pantalla completa. */
+   Al pulsar una herramienta, el servidor entrega su módulo (solo con sesión), que se abre a pantalla completa. */
 const API='/api/kitchen?herramientas=1';
 
 function h(tag,attrs={},...kids){

@@ -1,9 +1,13 @@
-name: C10 y C11 · hoja de visita (respuestas solo con prueba, sin integraciones inventadas)
+name: C10 y C11 · hoja de visita en Studio (con sesión; respuestas solo con prueba)
 on:
   pull_request:
     paths:
-      - 'hoja-visita.html'
-      - 'hoja-visita.mjs'
+      - 'private/hoja-visita.mjs'
+      - 'server/sales-tools.mjs'
+      - 'studio-herramientas.mjs'
+      - 'api/kitchen.js'
+      - 'vercel.json'
+      - 'restaurant-cloud-preview.js'
       - 'tests/c10-c11-hoja-visita.mjs'
       - '.github/workflows/c10-c11-hoja-visita.yml'
   workflow_dispatch:
@@ -28,5 +32,5 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save playwright
           npx playwright install --with-deps chromium
-      - run: node --check hoja-visita.mjs
+      - run: for f in private/hoja-visita.mjs server/sales-tools.mjs studio-herramientas.mjs api/kitchen.js; do node --check "$f"; done
       - run: node tests/c10-c11-hoja-visita.mjs

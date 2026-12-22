@@ -1,10 +1,10 @@
 # C10 y C11 · Hoja de visita de M10 (21/12/2026) — en rama, interna, sin fusionar
 
 **Estado:** son las piedras C10 (objeciones respondidas en la misma página) y C11 (convivir con el TPV, no sustituirlo), material de M10 (fase 4, «Vender»).
-- `hoja-visita.html` es **interna**: `noindex,nofollow`, sin enlaces y no enlazada desde el sitio.
+- Es una **herramienta comercial de Studio** (desde el 22/12): no hay página pública. Ver «Dentro de Studio».
 - No se publica nada comercial: no hay precio decidido y lo legal (M16) no está publicado.
 
-## Qué hace (`hoja-visita.mjs`)
+## Qué hace (`private/hoja-visita.mjs`)
 
 - **C10 · Objeciones con su prueba.** Las 8 preguntas de la piedra, cada una con:
   - su respuesta en una o dos frases;
@@ -43,8 +43,17 @@
 3. **Precio y permanencia (C02):** sin ellos, esas dos respuestas no existen.
 4. **Si la hoja se imprime para el piloto.**
 
-## Dormida (Lote C, 22/12/2026)
+## Dentro de Studio, solo con sesión (Lote C, 22/12/2026)
 
-- Interruptor de URL apagado por defecto: solo con `?interna=ensayo` se pinta la hoja. Sin él, «Página interna. No disponible.» y nada más.
-- Sin migración, sin precios y sin llamadas a la base. Nadie enlaza a la página (la prueba lo comprueba en `index.html`).
-- Queda a la vista: el archivo `hoja-visita.mjs` se puede descargar a mano con sus textos de objeciones, todos marcados «por ganar».
+Juan rechazó la página suelta con `?interna=ensayo`. Ahora:
+
+- **Uso:** entrar en Studio → sección **«Herramientas comerciales»** → **Hoja de visita**. Se abre a pantalla completa, con «Interna (con pruebas)», «Para el local», «Imprimir» (solo sale la hoja) y «Cerrar».
+- **Puerta de servidor** (`server/sales-tools.mjs`, por la misma función `/api/kitchen?herramientas=1`; no hay función nueva):
+  - sin sesión → 401; sesión anónima o usuario que no está en `COMERCIAL_USERS` → lista vacía y 404 al pedir el módulo;
+  - `COMERCIAL_USERS` vacío o sin definir → nadie la ve (cerrada por defecto);
+  - respuestas `Cache-Control: no-store, private` y `X-Robots-Tag: noindex`.
+- **Sin sesión no se sirve ni la página ni su JavaScript:** el módulo vive en `private/`; `vercel.json` redirige `/private/*` a `/` y lo mete solo dentro de la función (`includeFiles`). Studio lo recibe como texto y lo importa en memoria, sin dirección pública.
+- Se retiran `hoja-visita.html` y el interruptor de URL.
+- **Queda a la vista:** el repositorio de GitHub es público, así que el texto de las objeciones se puede leer allí. La puerta protege la web, no el repositorio.
+- **Decisión de Juan:** qué cuentas son «profesional» → `COMERCIAL_USERS` (ids de usuario separados por comas) en Preview y, cuando lo diga, en Producción. Mientras no se ponga, nadie ve la sección.
+- Prueba `tests/c10-c11-hoja-visita.mjs` **12/12**: contenido, puerta (401/405/lista vacía/404/rutas raras), enrutado en `api/kitchen.js`, configuración de `vercel.json`, y en navegador (móvil y escritorio) el recorrido completo y que sin permiso no aparece nada.
