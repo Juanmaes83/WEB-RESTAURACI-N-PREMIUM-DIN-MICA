@@ -11,14 +11,16 @@ import {buildCatalog} from '../commerce/catalog.mjs';
 import {normalizeSites,localParts} from '../commerce/locations.mjs';
 import {normalizePromos} from '../commerce/promotions.mjs';
 import {normalizeOffer,offerActive} from '../commerce/combo.mjs';
+import {templatesFrom} from '../commerce/configurator.mjs';
 
 const require=createRequire(import.meta.url);
 const projectModel=require('../project-model.js');
 const orderModel=require('../class32-order-model.js');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 
-/* configuración publicada → lo que el cálculo necesita. Todas las sedes venden la misma carta publicada. */
-export function pricingFromSnapshot(snapshot,{version=0,now=Date.now()}={}){
+/* configuración publicada → lo que el cálculo necesita. Todas las sedes venden la misma carta publicada.
+   configurator (M13): solo si el interruptor CONFIGURADOR_TEST lo enciende; si no, un plato montado no tiene precio. */
+export function pricingFromSnapshot(snapshot,{version=0,now=Date.now(),configurator=false}={}){
   const config=projectModel.toRuntime(snapshot).config||{};
   const mods=config.modules||{},sf=mods.storefront||{};
   const sites=normalizeSites(sf.locations);
@@ -26,6 +28,7 @@ export function pricingFromSnapshot(snapshot,{version=0,now=Date.now()}={}){
   const promos=normalizePromos(checkout.promos);
   const taxPercent=Math.max(0,Number(checkout.taxPercent)||0);
   const combo=mods.composer?.combo||{};
+  const configs=new Map(configurator?templatesFrom(config).map(t=>[t.id,t]):[]);
   const catalogs=new Map();
   for(const site of sites){
     const cat=buildCatalog({locationId:site.id,revision:version,currency:site.currency,dishes:config.dishes||[],pizzas:[],
@@ -33,20 +36,20 @@ export function pricingFromSnapshot(snapshot,{version=0,now=Date.now()}={}){
     const day=localParts(now,site.timezone).date;
     const offers=new Map((combo.enabled===false?[]:(combo.offers||[])).map(normalizeOffer).filter(Boolean)
       .map(o=>[o.id,{priceMinor:o.baseMinor,orderable:offerActive(o,day),name:o.name}]));
-    catalogs.set(site.id,{revision:version,currency:site.currency,offers,
+    catalogs.set(site.id,{revision:version,currency:site.currency,offers,configs,
       items:new Map(cat.items.map(i=>[i.id,{priceMinor:i.priceMinor,orderable:i.orderable&&i.status==='available',name:i.name}]))});
   }
   return {catalogs,sites,promos,taxPercent};
 }
 
 /* rpc(nombre,args) → jsonb (server/orders.mjs: rpcSupabase en Vercel, PGlite en pruebas) */
-export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,newId=()=>'q_'+randomBytes(12).toString('base64url')}){
+export function quotesService({rpc,restaurantId,now=null,ttlMs=10*60000,configurator=false,newId=()=>'q_'+randomBytes(12).toString('base64url')}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const clock=()=>now?now():Date.now();
   async function context(){
     const c=await rpc('quotes_context',{p_restaurant:restaurantId,p_now:now?new Date(clock()).toISOString():null});
     if(!c?.publication)return null;                                    /* sin versión publicada no se vende */
-    const p=pricingFromSnapshot(c.publication.snapshot,{version:c.publication.version,now:clock()});
+    const p=pricingFromSnapshot(c.publication.snapshot,{version:c.publication.version,now:clock(),configurator});
     const booked=new Map();
     for(const b of c.bookings||[]){if(!booked.has(b.locationId))booked.set(b.locationId,new Map());booked.get(b.locationId).set(b.slot,b.booked)}
     const used=c.redemptions||{};

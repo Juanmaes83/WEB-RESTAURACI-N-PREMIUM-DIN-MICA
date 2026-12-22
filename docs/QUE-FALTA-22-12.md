@@ -45,7 +45,7 @@
 ## 2. CI verde (o pruebas en local), sin probar en Preview ni en un local real
 
 - **M09 con la sesión real de un cliente** y una carta con el pedido encendido: el sandbox no tiene pedidos. El enlace directo para Juan está en el documento del ensayo.
-- **M13 unido al pedido real** (bolsa, pedido y cocina) y su editor en Studio: aún no existen.
+- **M13 unido al pedido real (segundo tramo, 22/12 noche, en borrador):** bolsa, presupuesto del servidor y cocina, dormido con `CONFIGURADOR_TEST`. En local: `m13-pedido` 8/8, `m13-pedido-pg` 3/3, `m13-bolsa-e2e` 6/6 y `m13-configurador-ui` 6/6. Falta el ensayo en Preview. El editor en Studio aún no existe.
 - **Paneles de Studio con sesión de dueño:** QR y NFC (M15), avisos de mesa, lista de espera, libro de reservas, club que vuelve, volver a invitar, resumen semanal, Herramientas comerciales (C10–C12) e informe M05. Las rutas están probadas, los paneles con sesión no.
 - **M06, M18 y M20 con datos:** solo en PGlite, porque el sandbox no tiene pedidos cobrados.
 - **FS01–FS19:** código en `main` con pruebas; las de servidor, solo en el sandbox. FS19 es solo un contrato.
@@ -96,5 +96,7 @@ Sin esto no se puede cobrar a un restaurante real:
 
 - **Hecho el 22/12:** el ensayo de Preview de M04 (cierre del alta), M05 desde el alta y M09.
 - **Hecho el 22/12:** el ensayo de Preview de M13 con la lista única de alérgenos (4/4).
-- **Sin decisión de Juan, lo siguiente:** M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
+- **Hecho el 22/12 (noche), en borrador:** M13, segundo tramo (ver `docs/M13-CONFIGURADOR.md`). Buzón de Muse registrado en `docs/BUZON-MUSE.md`.
+- **Decisión de Juan:** relanzar una sola vez «movil» de #310, como pide Muse (23:14). No se relanza sin su sí.
+- **Sin decisión de Juan, lo siguiente:** el ensayo en Preview del segundo tramo de M13, en una rama de ensayo y retirado al terminar. Antes era: M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
 - **Con su OK:** el piloto en un local real (punto 4.4).

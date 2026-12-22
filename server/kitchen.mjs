@@ -20,7 +20,8 @@ function ingestRow(p,{tzOf}){
   const loc=text(q.locationId||b.locationId);
   return {orderId:p.orderId,locationId:loc,mode:q.mode==='delivery'?'delivery':'pickup',
     promisedAt:q.slot||p.createdAt,businessDate:businessDate(Date.parse(q.slot||p.createdAt),tzOf(loc)),
-    lines:(q.lines||[]).map(l=>({kind:l.kind,id:l.id,name:l.name||l.id,qty:l.qty|0,...(l.choices?{choices:l.choices}:{})})),
+    lines:(q.lines||[]).map(l=>({kind:l.kind,id:l.id,name:l.name||l.id,qty:l.qty|0,...(l.choices?{choices:l.choices}:{}),
+      ...(Array.isArray(l.detail)&&l.detail.length?{detail:l.detail.slice(0,12).map(x=>text(x).slice(0,160))}:{})})),
     contact:q.contact||b.contact||{},...(q.address?{address:q.address}:{}),kitchenNote:text(b.kitchenNote).slice(0,200)};
 }
 

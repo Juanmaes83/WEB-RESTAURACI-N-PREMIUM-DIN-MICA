@@ -659,7 +659,7 @@
     resetBatchDay(){sold={};soldDay=M.dayKey();saveSold();if(mounted)commit();return true},
     state(){
       const t=M.totals(bag,cat,c),info=mounted?checkoutInfo(t):null;
-      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{}),...(l.note?{note:l.note}:{}),...(l.type?{type:l.type,offerId:l.offerId,choices:l.choices,name:l.name}:{})})),
+      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{}),...(l.note?{note:l.note}:{}),...(l.type?{type:l.type,offerId:l.offerId,choices:l.choices,name:l.name}:{}),...(l.type==='config'?{templateId:l.templateId,picks:l.picks,suggestion:l.suggestion}:{})})),
         goal:t.goal,mode:c.output.mode,open:!!nodes.drawer?.classList.contains('is-open'),block:blockDish,
         checkout:info&&{mode:info.mode,href:info.href,disabled:info.disabled},sent,reduced:reduced.matches,
         batch:{enabled:c.batch.enabled,day:soldDay,sold:{...soldToday()},

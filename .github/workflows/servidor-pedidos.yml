@@ -38,6 +38,7 @@ on:
       - 'studio-atencion.mjs'
       - 'server/atencion-link.mjs'
       - 'tests/fs11-*.mjs'
+      - 'tests/m13-pedido*.mjs'
       - 'tests/fs12-*.mjs'
       - 'tests/studio-kitchen-*.mjs'
       - 'server/kitchen.mjs'
@@ -152,6 +153,8 @@ jobs:
         run: node tests/stripe-errores-log.mjs
       - name: FS08+FS12 · equipo y bandeja de cocina (Postgres)
         run: node tests/fs12-kitchen-pg.mjs
+      - name: M13 · plato montado por el camino real del pedido, sin migración nueva (Postgres)
+        run: node tests/m13-pedido-pg.mjs
       - name: FS09 · ocupación real de las franjas (Postgres)
         run: node tests/fs09-occupancy-pg.mjs
       - name: FS17 · contacto al buzón del restaurante (Postgres)
