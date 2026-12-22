@@ -345,7 +345,7 @@ async function start(){
   root.addEventListener('click',onGrid);
   D.addEventListener('restaurant:config-applied',onConfig);
   /* FS02: el editor del catálogo se descarga solo al abrir el Studio */
-  const onStudio=e=>{if(e.target.closest?.('.studio-open'))Promise.all([import('./catalog-studio.mjs'),import('./blocks-studio.mjs'),import('./combo-studio.mjs'),import('./theme-studio.mjs')]).then(([c,b,m,th])=>{c.attach();b.attach();m.attach();th.attach()}).catch(err=>console.error('[storefront] studio',err))};
+  const onStudio=e=>{if(e.target.closest?.('.studio-open'))Promise.all([import('./catalog-studio.mjs'),import('./blocks-studio.mjs'),import('./combo-studio.mjs'),import('./theme-studio.mjs'),import('./menu-draft-studio.mjs')]).then(([c,b,m,th,m04])=>{c.attach();b.attach();m.attach();th.attach();m04.attach()}).catch(err=>console.error('[storefront] studio',err))};
   D.addEventListener('click',onStudio,true);
   /* FS04: pestañas de ingredientes y alérgenos en la ficha */
   import('./detail-tabs.mjs').then(m=>m.start()).catch(err=>console.error('[storefront] ficha',err));
