@@ -228,7 +228,7 @@ export async function kitchen(req,res){
 /* POST /api/pos — ficha 56. Dos usos en una sola función (límite de funciones de Vercel):
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
-import {posService} from './pos.mjs';
+import {posService,weekEnabled} from './pos.mjs';
 import {customersService} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
@@ -280,6 +280,7 @@ export async function pos(req,res){
     const s=posService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
     if(b.action==='connect')return send(res,await s.connect({source:b.source,mapping:b.mapping,rotate:b.rotate===true}));
     if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
+    if(b.action==='week')return send(res,weekEnabled()?await s.week({endDate:String(b.endDate||'')}):{status:404,ok:false,reason:'week'});
     if(b.action==='summary')return send(res,await s.summary({businessDate:String(b.businessDate||'')}));
     return send(res,await s.status());
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
