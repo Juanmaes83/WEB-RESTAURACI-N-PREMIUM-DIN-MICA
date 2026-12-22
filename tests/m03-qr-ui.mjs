@@ -11,7 +11,7 @@ import {resolveQr,cartaUrl} from '../qr-landing.mjs';
 import {countScans,printedUrl} from '../studio-qr.mjs';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
-const R='11111111-2222-4333-8444-555555555555',OTHER='22222222-3333-4444-8555-666666666666',C='a1b2c3d4e5';
+const R='11111111-2222-4333-8444-555555555555',OTHER='22222222-3333-4444-8555-666666666666',C='a1b2c3d4e5f60718';
 const loc=search=>{const l={search,to:null,replace(u){l.to=u}};return l};
 const reply=(status,body)=>async()=>({ok:status<400,status,json:async()=>body});
 const msg={textContent:''};
@@ -80,8 +80,8 @@ try{
     const request=async(path,{method='GET',body,prefer}={})=>{
       db.calls.push({path,method,body,prefer});
       if(path.startsWith('/rest/v1/restaurant_qr_codes')){
-        if(method==='POST'){db.codes.push({code:'code'+String(++seq).padStart(6,'0'),label:body.label,destination:null,created_at:new Date(seq).toISOString()});return undefined}
-        if(method==='PATCH'){const c=db.codes.find(x=>path.includes(x.code));c.destination=body.destination;return undefined}
+        if(method==='POST'){db.codes.push({code:'c0de'+String(++seq).padStart(12,'0'),label:body.label,destination:null,created_at:new Date(seq).toISOString(),retired_at:null});return undefined}
+        if(method==='PATCH'){const c=db.codes.find(x=>path.includes(x.code));Object.assign(c,body);return undefined}
         return db.codes.map(x=>({...x}));
       }
       if(path.startsWith('/rest/v1/restaurant_qr_settings')){
@@ -125,6 +125,23 @@ try{
     const href=await box.getByRole('link',{name:'Descargar para imprimir'}).getAttribute('href');
     assert.match(href,/^data:image\/png;base64,/);
     assert.equal(await box.getByRole('button',{name:/Borrar|Eliminar/}).count(),0);
+    assert.deepEqual(errors,[]);
+  });
+  await ok('panel · retirar una mesa no la borra; se ve aparte y se recupera',async()=>{
+    await box.getByRole('button',{name:'Retirar mesa'}).click();
+    await box.getByText('Mesas retiradas (1)').waitFor();
+    const c=await page.evaluate(()=>window.__db.codes[0]);
+    assert.ok(c.retired_at);assert.equal(await page.evaluate(()=>window.__db.codes.length),1);
+    assert.match(await box.locator('[role=status]').innerText(),/sigue abriendo la carta/);
+    await box.getByText('Aún no hay QR de mesa').waitFor();
+    /* otra «Mesa 4» activa: recuperar la retirada se impide con aviso */
+    await box.getByRole('textbox',{name:'Nombre de la mesa'}).fill('Mesa 4');
+    await box.getByRole('button',{name:'Crear QR'}).click();
+    await box.locator('ul.rs-qr__list [data-qr-code]').first().waitFor();
+    await box.getByText('Mesas retiradas (1)').click();
+    await box.getByRole('button',{name:'Recuperar'}).click();
+    await box.getByText(/Ya hay una mesa activa «Mesa 4»/).waitFor();
+    assert.ok(await page.evaluate(()=>window.__db.codes[0].retired_at));
     assert.deepEqual(errors,[]);
   });
   await ok('panel · sin tablas en el entorno: aviso y Studio sigue',async()=>{

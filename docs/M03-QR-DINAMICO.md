@@ -4,7 +4,7 @@
 
 ## Qué hace
 
-- **Un QR por mesa** (u hoja A4). El papel lleva `/q.html?c=<código>&r=<local>`. El código lo genera la base (10 caracteres) y no cambia nunca.
+- **Un QR por mesa** (u hoja A4). El papel lleva `/q.html?c=<código>&r=<local>`. El código lo genera la base (16 caracteres hexadecimales, desde el 22/12) y no cambia nunca.
 - **El destino se cambia desde Studio**, para todo el local o para una mesa: la carta, «Dejar opinión» (`opinion.html`) o el club (`cuenta.html`). Destinos cerrados: siempre páginas propias del local, nunca una dirección libre (sin redirecciones abiertas).
 - **Destino seguro:** si la API falla, tarda más de 4 s, el código no existe, es de otro local o la respuesta no es un destino propio del mismo local, `q.html` abre **la carta del local**. Nunca una página muerta. `location.replace`: el salto no queda en el historial.
 - **Registro de escaneos:** cada resolución guarda local, mesa, destino y hora, sin datos del cliente. El panel muestra los escaneos de los últimos 30 días por mesa.
@@ -43,3 +43,11 @@
 2. Si añadir destinos de promoción con caducidad (hoy no: exigiría una lista de direcciones permitidas).
 3. Si la mesa debe viajar al destino (p. ej. para M08, «mesa que pide ayuda»).
 4. Límite de frecuencia del registro de escaneos.
+
+## Lote B (22/12/2026): tope del registro, retirar sin borrar y código de 16 hex
+
+- **Código de 16 hexadecimales** (64 bits), puesto por la base. La página de salto y el servidor rechazan cualquier otro formato.
+- **Tope del registro de escaneos:** como mucho 30 por código cada 10 minutos y 5000 por local al día. Pasado el tope, o si el registro falla, el QR **abre igual**: solo deja de anotarse el escaneo (`logged:false`). Probado con un fallo forzado del registro.
+- **Retirar mesa sin borrar:** `retired_at`. La mesa sale de la lista y se ve en «Mesas retiradas». Su papel sigue abriendo, pero siempre la carta del local; su nombre queda libre y se puede recuperar si no hay otra activa con el mismo nombre.
+- **Clasificación para fusionar:** **no está dormida.** Necesita aplicar `restaurant_qr_codes.sql` en Producción para funcionar. Al fusionar, Studio de Producción enseñaría el panel con «Los QR de mesa aún no están activados en este entorno» y `q.html` quedaría publicada (sin códigos, abre la carta).
+- **Sin probar:** la concurrencia real del tope (PGlite es una sola conexión) y la Preview con este commit.

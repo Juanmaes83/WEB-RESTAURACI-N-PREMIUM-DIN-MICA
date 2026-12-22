@@ -3,7 +3,7 @@
    POST /api/quotes {restaurantId, action:'table', code} → avisos abiertos de esa mesa (para el móvil).
    Sin datos del cliente; un aviso abierto por mesa y tipo (lo garantiza la base). */
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-const CODE=/^[a-z0-9]{10}$/;
+const CODE=/^[0-9a-f]{16}$/;
 export const KINDS=Object.freeze(['camarero','cuenta']);
 
 export function tableService({rpc}){

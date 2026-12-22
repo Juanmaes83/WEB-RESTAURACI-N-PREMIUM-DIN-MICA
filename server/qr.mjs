@@ -4,7 +4,7 @@
    Destinos cerrados, siempre páginas propias del local (sin redirecciones abiertas). Cada resolución
    deja un escaneo registrado (restaurant_qr_resolve, solo service_role). */
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-export const CODE=/^[a-z0-9]{10}$/;
+export const CODE=/^[0-9a-f]{16}$/;   /* 16 hex, lo pone la base */
 export const DESTINATIONS=Object.freeze(['carta','opinion','cuenta','mesa']);
 
 export function destinationUrl(destination,projectId,code){
@@ -31,7 +31,8 @@ export function qrService({rpc}){
     const r=await rpc('restaurant_qr_resolve',{p_code:code,p_restaurant:restaurantId});
     if(!r||r.projectId!==restaurantId)return {status:404,ok:false,reason:'unknown'};
     if(!r.published)return {status:404,ok:false,reason:'unpublished'};
-    const destination=DESTINATIONS.includes(r.destination)?r.destination:'carta';
+    /* mesa retirada: siempre la carta del local; el escaneo puede no anotarse (tope), pero el QR abre igual */
+    const destination=!r.retired&&DESTINATIONS.includes(r.destination)?r.destination:'carta';
     return {status:200,ok:true,projectId:r.projectId,label:r.label,destination,url:destinationUrl(destination,r.projectId,code)};
   }};
 }

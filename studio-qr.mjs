@@ -1,7 +1,7 @@
 /* Studio · M03 · QR de mesa (en rama, sin fusionar). El dueño crea un QR por mesa, elige a dónde lleva
    (carta, opinión o club) para todo el local o para una mesa, y ve los escaneos de los últimos 30 días.
    El QR impreso no cambia nunca: cambiar el destino no obliga a reimprimir. No hay botón de borrar:
-   los QR ya impresos deben seguir funcionando. Datos en restaurant_qr_* con la sesión del dueño (RLS). */
+   los QR ya impresos deben seguir funcionando. «Retirar mesa» la aparta sin borrarla: su papel abre la carta. Datos en restaurant_qr_* con la sesión del dueño (RLS). */
 function h(tag,attrs={},...kids){
   const n=document.createElement(tag);
   for(const [k,v] of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n[k]=v;else n.setAttribute(k,v)}
@@ -40,12 +40,14 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
     let codes=[],setting=null,scans=[];
     try{
       [codes,[setting],scans]=await Promise.all([
-        request(`/rest/v1/restaurant_qr_codes?select=code,label,destination,created_at&project_id=eq.${pid}&order=created_at.asc`),
+        request(`/rest/v1/restaurant_qr_codes?select=code,label,destination,created_at,retired_at&project_id=eq.${pid}&order=created_at.asc`),
         request(`/rest/v1/restaurant_qr_settings?select=destination&project_id=eq.${pid}`),
         request(`/rest/v1/restaurant_qr_scans?select=code&project_id=eq.${pid}&scanned_at=gte.${new Date(now()-30*864e5).toISOString()}&limit=10000`)
       ]);
     }catch{box.replaceChildren(h('h3',{id:'rs-qr-title'},'QR de mesa'),h('p',{class:'rs-bill__lead'},'Los QR de mesa aún no están activados en este entorno.'));return}
     const counts=countScans(scans);
+    const retired=codes.filter(c=>c.retired_at);codes=codes.filter(c=>!c.retired_at);
+    const patch=(c,body)=>request(`/rest/v1/restaurant_qr_codes?code=eq.${encodeURIComponent(c.code)}`,{method:'PATCH',body});
     const local=select(setting?.destination||'carta',false);local.setAttribute('aria-label','A dónde llevan los QR del local');
     local.onchange=async()=>{
       try{await request(`/rest/v1/restaurant_qr_settings?on_conflict=project_id`,{method:'POST',prefer:'resolution=merge-duplicates',
@@ -71,14 +73,29 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
         try{const qr=await loadQr();const cv=qrCanvas(qr,printedUrl(origin,c.code,projectId),c.label);
           const a=h('a',{download:`qr-${c.label.replace(/[^\p{L}\p{N}]+/gu,'-')}.png`,href:cv.toDataURL('image/png'),class:'rs-bill__ghost'},'Descargar para imprimir');
           img.replaceChildren(cv,a)}catch{live.textContent='No se pudo generar el QR.'}};
+      /* retirar no borra: el papel impreso sigue abriendo la carta y el nombre queda libre */
+      const retire=h('button',{type:'button',class:'rs-bill__ghost','data-qr-retire':''},'Retirar mesa');
+      retire.onclick=async()=>{
+        try{await patch(c,{retired_at:new Date(now()).toISOString()});
+          live.textContent=`«${c.label}» retirada. Su QR impreso sigue abriendo la carta.`;render()}
+        catch{live.textContent='No se pudo retirar.'}};
       list.append(h('li',{'data-qr-code':c.code},h('strong',{},c.label),' ',
-        h('span',{class:'rs-qr__count'},`${counts[c.code]||0} escaneos en 30 días`),own,show,img));
+        h('span',{class:'rs-qr__count'},`${counts[c.code]||0} escaneos en 30 días`),own,show,retire,img));
     }
+    const old=h('details',{'data-qr-retired':''},h('summary',{},`Mesas retiradas (${retired.length})`),
+      h('ul',{},...retired.map(c=>{
+        const back=h('button',{type:'button',class:'rs-bill__ghost'},'Recuperar');
+        back.onclick=async()=>{
+          if(codes.some(x=>x.label===c.label)){live.textContent=`Ya hay una mesa activa «${c.label}». Cámbiale el nombre antes.`;return}
+          try{await patch(c,{retired_at:null});live.textContent=`«${c.label}» recuperada.`;render()}
+          catch{live.textContent='No se pudo recuperar.'}};
+        return h('li',{'data-qr-code':c.code},h('strong',{},c.label),' ',h('span',{class:'rs-qr__count'},`${counts[c.code]||0} escaneos en 30 días · abre la carta`),back);
+      })));
     box.replaceChildren(
       h('h3',{id:'rs-qr-title'},'QR de mesa'),
       h('p',{class:'rs-bill__lead'},'Un QR por mesa que no se reimprime: cambia a dónde lleva desde aquí. Si algo falla, abre la carta.'),
       h('label',{},'Todos los QR llevan a ',local),
-      add,codes.length?list:h('p',{},'Aún no hay QR de mesa.'),live);
+      add,codes.length?list:h('p',{},'Aún no hay QR de mesa.'),retired.length?old:null,live);
   }
   render();
   return {render};

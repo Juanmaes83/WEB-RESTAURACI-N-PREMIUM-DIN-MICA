@@ -9,6 +9,11 @@
 -- · restaurant_qr_scans: un registro por escaneo (local, mesa, destino, hora). Sin datos del cliente.
 -- · Los códigos no se borran desde el panel: los ya impresos deben seguir funcionando. Si se borra el
 --   local, se borran en cascada.
+-- · Código: 16 caracteres hexadecimales (64 bits), puestos por la base (22/12, Lote B).
+-- · Retirar una mesa no la borra: retired_at. Su QR impreso sigue abriendo, pero siempre la carta del local,
+--   y su nombre queda libre para otra mesa. Se puede recuperar.
+-- · Tope del registro de escaneos (22/12, Lote B): como mucho 30 por código cada 10 minutos y 5000 por local
+--   al día. Pasado el tope, o si el registro falla, el QR abre igual: solo deja de anotarse el escaneo.
 -- · restaurant_qr_resolve(código, local): solo service_role (POST /api/quotes action 'qr'). Si el local no
 --   coincide con el del código, no resuelve ni registra escaneo (el papel lleva los dos).
 
@@ -19,14 +24,16 @@ create table public.restaurant_qr_settings (
 );
 
 create table public.restaurant_qr_codes (
-  code text primary key default substr(md5(gen_random_uuid()::text), 1, 10) check (code ~ '^[a-z0-9]{10}$'),
+  code text primary key default substr(md5(gen_random_uuid()::text), 1, 16) check (code ~ '^[0-9a-f]{16}$'),
   project_id uuid not null references public.restaurant_projects(id) on delete cascade,
   label text not null check (char_length(btrim(label)) between 1 and 40),
   destination text check (destination in ('carta', 'opinion', 'cuenta')),
   created_at timestamptz not null default now(),
-  unique (project_id, label)
+  retired_at timestamptz
 );
 create index restaurant_qr_codes_project_idx on public.restaurant_qr_codes (project_id);
+-- el nombre solo se reserva entre las mesas activas: retirar «Mesa 4» deja crear otra «Mesa 4»
+create unique index restaurant_qr_codes_label_active on public.restaurant_qr_codes (project_id, label) where retired_at is null;
 
 create table public.restaurant_qr_scans (
   id bigint generated always as identity primary key,
@@ -36,7 +43,7 @@ create table public.restaurant_qr_scans (
   scanned_at timestamptz not null default now()
 );
 create index restaurant_qr_scans_project_idx on public.restaurant_qr_scans (project_id, scanned_at desc);
-create index restaurant_qr_scans_code_idx on public.restaurant_qr_scans (code);
+create index restaurant_qr_scans_code_idx on public.restaurant_qr_scans (code, scanned_at desc);
 
 alter table public.restaurant_qr_settings enable row level security;
 alter table public.restaurant_qr_codes enable row level security;
@@ -51,7 +58,7 @@ grant insert (project_id, destination) on public.restaurant_qr_settings to authe
 grant update (project_id, destination, updated_at) on public.restaurant_qr_settings to authenticated;
 grant select on public.restaurant_qr_codes to authenticated;
 grant insert (project_id, label, destination) on public.restaurant_qr_codes to authenticated;
-grant update (label, destination) on public.restaurant_qr_codes to authenticated;
+grant update (label, destination, retired_at) on public.restaurant_qr_codes to authenticated;
 grant select on public.restaurant_qr_scans to authenticated;
 
 create policy restaurant_qr_settings_own on public.restaurant_qr_settings
@@ -88,16 +95,29 @@ returns jsonb language plpgsql volatile security definer set search_path = '' as
 declare
   c public.restaurant_qr_codes;
   d text;
+  logged boolean := false;
 begin
-  if p_code is null or p_code !~ '^[a-z0-9]{10}$' then return null; end if;
+  if p_code is null or p_code !~ '^[0-9a-f]{16}$' then return null; end if;
   select * into c from public.restaurant_qr_codes where code = p_code and project_id = p_restaurant;
   if not found then return null; end if;
-  d := coalesce(c.destination,
+  -- mesa retirada: el papel sigue sirviendo, siempre para la carta
+  d := case when c.retired_at is not null then 'carta' else coalesce(c.destination,
                 (select s.destination from public.restaurant_qr_settings s where s.project_id = c.project_id),
-                'carta');
-  insert into public.restaurant_qr_scans (code, project_id, destination) values (c.code, c.project_id, d);
+                'carta') end;
+  -- tope del registro: pasado el tope o ante un fallo, no se anota, pero el QR resuelve igual
+  begin
+    if (select count(*) from public.restaurant_qr_scans s
+          where s.code = c.code and s.scanned_at > now() - interval '10 minutes') < 30
+       and (select count(*) from public.restaurant_qr_scans s
+          where s.project_id = c.project_id and s.scanned_at > now() - interval '1 day') < 5000 then
+      insert into public.restaurant_qr_scans (code, project_id, destination) values (c.code, c.project_id, d);
+      logged := true;
+    end if;
+  exception when others then
+    logged := false;
+  end;
   return jsonb_build_object(
-    'projectId', c.project_id, 'label', c.label, 'destination', d,
+    'projectId', c.project_id, 'label', c.label, 'destination', d, 'retired', c.retired_at is not null, 'logged', logged,
     'published', exists (select 1 from public.restaurant_preview_publications p where p.project_id = c.project_id));
 end
 $$;

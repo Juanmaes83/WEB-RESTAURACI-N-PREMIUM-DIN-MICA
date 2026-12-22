@@ -9,7 +9,7 @@ import {sortOpen,daySummary,ago} from '../studio-table-calls.mjs';
 import {resolveQr} from '../qr-landing.mjs';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
-const R='11111111-2222-4333-8444-555555555555',C='mesa000001';
+const R='11111111-2222-4333-8444-555555555555',C='a000000000000001';
 
 await ok('textos · aviso nuevo, repetido con espera, ya enviado al refrescar, reiterado y en camino',()=>{
   assert.match(describe('camarero',{fresh:true,status:'enviado'}),/Aviso enviado/);
@@ -91,9 +91,9 @@ try{
   await page.evaluate(async ({R})=>{
     const now=Date.now(),iso=m=>new Date(now-m*60000).toISOString();
     const db={calls:[
-      {id:1,code:'mesa000001',kind:'camarero',status:'enviado',created_at:iso(2),reminded_at:null,on_way_at:null,done_at:null},
-      {id:2,code:'mesa000002',kind:'cuenta',status:'enviado',created_at:iso(5),reminded_at:iso(1),on_way_at:null,done_at:null}],
-      codes:[{code:'mesa000001',label:'Mesa 1'},{code:'mesa000002',label:'Terraza 2'}],log:[]};
+      {id:1,code:'a000000000000001',kind:'camarero',status:'enviado',created_at:iso(2),reminded_at:null,on_way_at:null,done_at:null},
+      {id:2,code:'a000000000000002',kind:'cuenta',status:'enviado',created_at:iso(5),reminded_at:iso(1),on_way_at:null,done_at:null}],
+      codes:[{code:'a000000000000001',label:'Mesa 1'},{code:'a000000000000002',label:'Terraza 2'}],log:[]};
     window.__db=db;
     const request=async(path,{method='GET',body}={})=>{
       db.log.push({path,method,body});
@@ -123,7 +123,7 @@ try{
     const patches=await page.evaluate(()=>window.__db.log.filter(l=>l.method==='PATCH').map(l=>[l.path,l.body.status]));
     assert.deepEqual(patches,[['/rest/v1/restaurant_table_calls?id=eq.1','en_camino'],['/rest/v1/restaurant_table_calls?id=eq.1','atendido']]);
     assert.match(await box.locator('tr[data-kind=camarero]').innerText(),/Llama al camarero\s+1\s+/);
-    assert.equal(await box.locator('tr[data-table=mesa000001]').count(),1);
+    assert.equal(await box.locator('tr[data-table=a000000000000001]').count(),1);
     const q=await page.evaluate(()=>window.__db.log.find(l=>l.path.includes('table_calls')&&l.method==='GET').path);
     assert.match(q,/or=\(status\.neq\.atendido,created_at\.gte\.\d{4}-/);
     assert.deepEqual(errors,[]);

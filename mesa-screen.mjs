@@ -4,7 +4,7 @@
    cuánto lleva esperando (y a los 3 minutos el aviso se reitera una vez, lo decide la base).
    Enlaces a la carta y a opinar del mismo local. Solo textContent. */
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-const CODE=/^[a-z0-9]{10}$/;
+const CODE=/^[0-9a-f]{16}$/;
 export const POLL=10000;
 const NAMES={camarero:'Llamar al camarero',cuenta:'Pedir la cuenta'};
 

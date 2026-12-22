@@ -2,9 +2,9 @@
    Pregunta a POST /api/quotes {action:'qr'} el destino actual y lo abre con location.replace (el botón
    «atrás» no vuelve al salto). Destino seguro: ante cualquier fallo o tras TIMEOUT ms, la carta del local. */
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-const CODE=/^[a-z0-9]{10}$/;
+const CODE=/^[0-9a-f]{16}$/;
 export const TIMEOUT=4000;
-const ALLOWED=/^\/(?:\?restaurantSite=[0-9a-f-]{36}&carta=lectura|opinion\.html\?r=[0-9a-f-]{36}|cuenta\.html\?r=[0-9a-f-]{36}|mesa\.html\?r=[0-9a-f-]{36}&c=[a-z0-9]{10})$/i;
+const ALLOWED=/^\/(?:\?restaurantSite=[0-9a-f-]{36}&carta=lectura|opinion\.html\?r=[0-9a-f-]{36}|cuenta\.html\?r=[0-9a-f-]{36}|mesa\.html\?r=[0-9a-f-]{36}&c=[0-9a-f]{16})$/i;
 
 export const cartaUrl=r=>`/?restaurantSite=${encodeURIComponent(r)}&carta=lectura`;
 

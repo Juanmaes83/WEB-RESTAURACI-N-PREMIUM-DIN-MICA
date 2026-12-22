@@ -21,8 +21,8 @@ for(const [id,who] of [[R1,OWNER],[R2,OTHER],[R3,OWNER]])
   await db.query(`insert into public.restaurant_projects(id,owner_id,name,snapshot) values ($1,$2,'Ficticio','{}'::jsonb)`,[id,who]);
 for(const id of [R1,R2])await db.query(`insert into public.restaurant_preview_publications(project_id,draft_version,snapshot) values ($1,1,'{}'::jsonb)`,[id]);
 await db.query(`insert into public.restaurant_qr_codes(code,project_id,label,destination) values
-  ('mesa000001',$1,'Mesa 1','mesa'),('mesa000002',$1,'Terraza 2',null),('ajena00001',$2,'Barra',null),('nopub00001',$3,'Mesa',null)`,[R1,R2,R3]);
-const T1='mesa000001',T2='mesa000002';
+  ('a000000000000001',$1,'Mesa 1','mesa'),('a000000000000002',$1,'Terraza 2',null),('b000000000000001',$2,'Barra',null),('c000000000000001',$3,'Mesa',null)`,[R1,R2,R3]);
+const T1='a000000000000001',T2='a000000000000002';
 const as=async who=>db.exec(`reset role; set role authenticated; select set_config('request.jwt.claim.sub','${who}',false); select set_config('request.jwt.claims','{"is_anonymous":false}',false)`);
 const asAnon=async()=>db.exec(`reset role; set role anon; select set_config('request.jwt.claim.sub','',false)`);
 const asService=async()=>db.exec(`reset role; set role service_role`);
@@ -59,7 +59,7 @@ await ok('llamar · a los 3 minutos la segunda pulsación lo reitera UNA vez',as
 });
 await ok('llamar · código de otro local, local sin publicar, tipo raro o código mal formado → nada',async()=>{
   await asService();
-  for(const [c,r,k] of [['ajena00001',R1,'camarero'],[T1,R2,'camarero'],['nopub00001',R3,'camarero'],[T1,R1,'propina'],['MAL',R1,'camarero']])
+  for(const [c,r,k] of [['b000000000000001',R1,'camarero'],[T1,R2,'camarero'],['c000000000000001',R3,'camarero'],[T1,R1,'propina'],['MAL',R1,'camarero']])
     assert.equal(await rpc('restaurant_table_call',{p_code:c,p_restaurant:r,p_kind:k}),null,`${c} ${k}`);
   assert.equal((await rows()).length,2);
 });
@@ -109,7 +109,7 @@ await ok('servicio y ruta · 201 al crear, 200 al repetir, 422 tipo raro, 404 me
   assert.equal((await s.call(T2,R1,'cuenta')).status,201);
   const again=await s.call(T2,R1,'cuenta');assert.equal(again.status,200);assert.equal(again.call.fresh,false);
   assert.equal((await s.call(T2,R1,'propina')).status,422);
-  assert.equal((await s.table('ajena00001',R1)).status,404);
+  assert.equal((await s.table('b000000000000001',R1)).status,404);
   const res=()=>{const r={headers:{},statusCode:0,body:'',setHeader(k,v){r.headers[k.toLowerCase()]=v},end(b){r.body=b}};return r};
   const call=async body=>{const keep={...process.env};Object.assign(process.env,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'});const r=res();
     await H.quotes(Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:{}}),r);
@@ -121,6 +121,15 @@ await ok('servicio y ruta · 201 al crear, 200 al repetir, 422 tipo raro, 404 me
   const t=await call({restaurantId:R1,action:'table',code:T2});
   assert.deepEqual(t.calls.map(c=>c.kind).sort(),['camarero','cuenta']);assert.equal(t.label,'Terraza 2');
   assert.equal((await call({restaurantId:R1,action:'call',code:T2,kind:'x'})).status,422);
+});
+await ok('una mesa retirada no llama ni enseña avisos; recuperada, vuelve a llamar',async()=>{
+  await admin();await db.query(`update public.restaurant_qr_codes set retired_at=now() where code=$1`,[T1]);
+  await asService();
+  assert.equal(await rpc('restaurant_table_call',{p_code:T1,p_restaurant:R1,p_kind:'camarero'}),null);
+  assert.equal(await rpc('restaurant_table_status',{p_code:T1,p_restaurant:R1}),null);
+  await admin();await db.query(`update public.restaurant_qr_codes set retired_at=null where code=$1`,[T1]);
+  await asService();
+  assert.ok(await rpc('restaurant_table_status',{p_code:T1,p_restaurant:R1}));
 });
 await ok('borrar el local borra sus avisos (cascada)',async()=>{
   await admin();

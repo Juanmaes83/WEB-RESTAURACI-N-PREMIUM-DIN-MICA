@@ -71,8 +71,9 @@ declare
   t public.restaurant_table_calls;
   fresh boolean := false;
 begin
-  if p_code is null or p_code !~ '^[a-z0-9]{10}$' or p_kind not in ('camarero', 'cuenta') then return null; end if;
-  select * into c from public.restaurant_qr_codes where code = p_code and project_id = p_restaurant;
+  if p_code is null or p_code !~ '^[0-9a-f]{16}$' or p_kind not in ('camarero', 'cuenta') then return null; end if;
+  -- una mesa retirada no llama (su QR ya abre la carta)
+  select * into c from public.restaurant_qr_codes where code = p_code and project_id = p_restaurant and retired_at is null;
   if not found then return null; end if;
   if not exists (select 1 from public.restaurant_preview_publications p where p.project_id = c.project_id) then return null; end if;
   insert into public.restaurant_table_calls (code, project_id, kind) values (c.code, c.project_id, p_kind)
@@ -103,7 +104,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
       from public.restaurant_table_calls t where t.code = c.code and t.status <> 'atendido'), '[]'::jsonb)) end
   from (select 1) one
   left join public.restaurant_qr_codes c on c.code = p_code and c.project_id = p_restaurant
-    and p_code ~ '^[a-z0-9]{10}$';
+    and c.retired_at is null and p_code ~ '^[0-9a-f]{16}$';
 $$;
 
 revoke all on function public.restaurant_table_call(text, uuid, text) from public, anon, authenticated;
