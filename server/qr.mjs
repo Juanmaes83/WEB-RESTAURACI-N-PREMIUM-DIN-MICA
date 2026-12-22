@@ -5,15 +5,17 @@
    deja un escaneo registrado (restaurant_qr_resolve, solo service_role). */
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const CODE=/^[0-9a-f]{16}$/;   /* 16 hex, lo pone la base */
-export const DESTINATIONS=Object.freeze(['carta','opinion','cuenta']);
+export const DESTINATIONS=Object.freeze(['carta','opinion','cuenta','mesa']);
 
 /* Interruptor (Lote B, 22/12): apagado por defecto y nunca en Producción. Sin él, la ruta no resuelve
-   (q.html abre la carta) y Studio no enseña el panel. Las tablas siguen siendo candidatas. */
+   (q.html abre la carta), no hay avisos de mesa y Studio no enseña los paneles. Las tablas siguen siendo candidatas. */
 export const qrEnabled=(env=process.env)=>env.RESTAURANT_QR_TEST==='1'&&env.VERCEL_ENV!=='production';
 
-export function destinationUrl(destination,projectId){
+export function destinationUrl(destination,projectId,code){
   if(!UUID.test(String(projectId||'')))return null;
   const id=encodeURIComponent(projectId);
+  /* M08 · la pantalla de mesa es el único destino que lleva el código: sin él no se sabe qué mesa llama */
+  if(destination==='mesa'&&CODE.test(String(code||'')))return `/mesa.html?r=${id}&c=${code}`;
   if(destination==='opinion')return `/opinion.html?r=${id}`;
   if(destination==='cuenta')return `/cuenta.html?r=${id}`;
   return `/?restaurantSite=${id}&carta=lectura`;
@@ -35,6 +37,6 @@ export function qrService({rpc}){
     if(!r.published)return {status:404,ok:false,reason:'unpublished'};
     /* mesa retirada: siempre la carta del local; el escaneo puede no anotarse (tope), pero el QR abre igual */
     const destination=!r.retired&&DESTINATIONS.includes(r.destination)?r.destination:'carta';
-    return {status:200,ok:true,projectId:r.projectId,label:r.label,destination,url:destinationUrl(destination,r.projectId)};
+    return {status:200,ok:true,projectId:r.projectId,label:r.label,destination,url:destinationUrl(destination,r.projectId,code)};
   }};
 }

@@ -7,6 +7,7 @@
 import {factsService} from './facts.mjs';
 import {siteService,storageSigner} from './site.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
+import {tableService} from './table-calls.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
@@ -56,8 +57,12 @@ export async function quotes(req,res){
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
     if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled()});
-    if(p.body.action==='qr'){if(!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
-      return send(res,await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId))}
+    /* QR de mesa (M03) y mesa que pide ayuda (M08): dormidos salvo RESTAURANT_QR_TEST, nunca en Producción */
+    if(['qr','call','table'].includes(p.body.action)&&!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
+    if(p.body.action==='qr')return send(res,await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId));
+    /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
+    if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
+    if(p.body.action==='table')return send(res,await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId));
     /* Atención 24/7 (fase 2): datos reales publicados para el asistente de WhatsApp e Instagram */
     if(p.body.action==='facts')return send(res,await factsService({rpc:p.rpc,restaurantId:p.body.restaurantId,baseUrl:env('PUBLIC_BASE_URL')}).facts());
     if(p.body.action==='confirm')return send(res,await s.confirm(String(p.body.quoteId||''),{accept:String(p.body.accept||'')}));
@@ -168,11 +173,26 @@ export async function connectRoute(req,res){
 /* POST /api/kitchen  {restaurantId, action:'list'|'transition'|'since', ...} · personal con sesión de Supabase (FS08+FS12) */
 import {kitchenService} from './kitchen.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
+import {signAttention} from './atencion-link.mjs';
 export async function kitchen(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    if(p.body.action==='atencion-link'||p.body.action==='atencion-status'){
+      const rec=await ownerLookup(p.body.restaurantId);
+      if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
+      /* Interruptor apagado por defecto: sin ATTENTION_APP_ORIGIN válido, o en Producción, no hay Atención 24/7. */
+      const destination=process.env.ATTENTION_APP_ORIGIN;
+      const ready=!(process.env.VERCEL_ENV==='production'||!destination?.startsWith('https://')||
+        !URL.canParse(destination)||new URL(destination).origin!==destination||
+        destination==='https://restaurant-atencion-247.vercel.app'||
+        (process.env.ATTENTION_SYNC_TEST==='1'&&rec.id!==process.env.ATTENTION_RESTAURANT_ID));
+      if(p.body.action==='atencion-status')return send(res,{status:200,ok:true,enabled:ready});
+      if(!ready)return send(res,{status:503,ok:false,reason:'atencion'});
+      const link=signAttention(rec.id,p.body.name);
+      return send(res,link?{status:200,ok:true,link,destination}:{status:503,ok:false,reason:'atencion'});
+    }
     const ctx=await p.rpc('quotes_context',{p_restaurant:p.body.restaurantId});
     const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
     const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
@@ -259,12 +279,14 @@ export async function pos(req,res){
 
 /* POST /api/contact — FS17. Público: {restaurantId, action:'send', subject, message, name?, reply?, consent, website?}.
    Equipo (dueño, encargado o atención al cliente, con sesión): {restaurantId, action:'inbox'|'read'|'unread'|'delete', id?}. */
+import {receiveAttention} from './attention-sync.mjs';
 import {contactService,senderHash} from './contact.mjs';
 const INBOX_ROLES=['owner','manager','attention'];
 export async function contact(req,res){
   const p=await prepare(req,res);if(!p)return;
   const b=p.body;
   try{
+    if(b.action==='attention-sync')return send(res,await receiveAttention(p));
     const s=contactService({rpc:p.rpc,restaurantId:b.restaurantId});
     if(b.action==='send'){
       const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';

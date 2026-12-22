@@ -1,4 +1,4 @@
-name: M03 · QR dinámico por mesa (en rama)
+name: M03 + M08 · QR por mesa y mesa que pide ayuda (en rama)
 
 # Candidata restaurant_qr_codes.sql sobre las migraciones reales (PGlite), ruta action 'qr',
 # página de salto q.html y panel studio-qr.mjs. Solo corre si el PR toca estos archivos.
@@ -7,6 +7,12 @@ on:
     branches: [main]
     paths:
       - 'supabase/candidates/restaurant_qr_codes.sql'
+      - 'supabase/candidates/restaurant_table_calls.sql'
+      - 'server/table-calls.mjs'
+      - 'mesa.html'
+      - 'mesa-screen.mjs'
+      - 'studio-table-calls.mjs'
+      - 'tests/m08-mesa-*.mjs'
       - 'supabase/migrations/**'
       - 'server/qr.mjs'
       - 'server/commerce-http.mjs'
@@ -47,10 +53,14 @@ jobs:
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           npx playwright install --with-deps chromium
       - name: Sintaxis
-        run: for f in server/qr.mjs server/commerce-http.mjs qr-landing.mjs studio-qr.mjs restaurant-cloud-preview.js; do node --check "$f"; done
+        run: for f in server/qr.mjs server/table-calls.mjs server/commerce-http.mjs qr-landing.mjs studio-qr.mjs mesa-screen.mjs studio-table-calls.mjs restaurant-cloud-preview.js; do node --check "$f"; done
       - name: Base de datos y ruta (Postgres real en memoria)
         run: node tests/m03-qr-pg.mjs
       - name: Página de salto y panel (Chromium)
         run: node tests/m03-qr-ui.mjs
+      - name: M08 · avisos de mesa (Postgres real en memoria)
+        run: node tests/m08-mesa-pg.mjs
+      - name: M08 · pantalla de mesa y panel del personal (Chromium)
+        run: node tests/m08-mesa-ui.mjs
       - name: M15 · etiqueta NFC con la misma dirección del QR (Chromium, NFC simulado)
         run: node tests/m15-nfc-ui.mjs

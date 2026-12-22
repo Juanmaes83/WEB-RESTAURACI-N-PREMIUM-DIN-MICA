@@ -55,3 +55,5 @@
   - la migración sigue solo como candidata (`supabase/candidates/restaurant_qr_codes.sql`): fusionar no aplica nada.
 - **Queda a la vista al fusionar:** el archivo `q.html` existe en la web, sin enlace desde ningún sitio y sin códigos impresos; quien lo abra a mano va a la carta del local (o a «código no válido» sin local).
 - **Sin probar:** la concurrencia real del tope (PGlite es una sola conexión) y la Preview con este commit.
+
+**22/12/2026 · fusión por lotes:** `main` traído antes de fusionar; el check «humo» se canceló a los 15 min instalando Chromium (lentitud del servidor de paquetes de Ubuntu en GitHub, sin fallo de código). Juan autoriza este commit para repetir los checks.
