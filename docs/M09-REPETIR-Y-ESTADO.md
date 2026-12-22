@@ -1,4 +1,4 @@
-# M09 · Estados del pedido y «repetir mi pedido» (primer tramo, 23/12/2026, dormido)
+# M09 · Estados del pedido y «repetir mi pedido» (primer tramo, #308, en `main` desde el 23/12/2026, dormido)
 
 **Ficha:** M09 del documento madre (fase 3).
 

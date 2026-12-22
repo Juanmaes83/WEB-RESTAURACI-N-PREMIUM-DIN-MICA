@@ -53,7 +53,7 @@
 2. El texto exacto del pie del informe.
 3. Si el informe lleva el logotipo o la marca de Food Studio.
 
-## Desde el alta de M04 (23/12, PR en borrador #307)
+## Desde el alta de M04 (#307, fusionada el 23/12)
 
 - Al terminar el alta desde la foto, el Studio enseña el primer borrador de este informe para esa carta. La firma sigue en la hoja de visita.
 - **Fallo corregido en `menu-audit.js`:**
