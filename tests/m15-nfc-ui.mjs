@@ -8,7 +8,7 @@ import {startServer} from './static-server.mjs';
 import {nfcWrite,printedUrl} from '../studio-qr.mjs';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
-const R='11111111-2222-4333-8444-555555555555',C='a1b2c3d4e5',ORIGIN='https://casa.example';
+const R='11111111-2222-4333-8444-555555555555',C='a1b2c3d4e5f60718',ORIGIN='https://casa.example';
 const URL_=printedUrl(ORIGIN,C,R);
 
 /* contrato en Node */
@@ -17,7 +17,7 @@ await ok('nfcWrite · graba un único registro url con la dirección del QR',asy
   const seen=[];class F{async write(m,o){seen.push([m,!!o.signal])}}
   assert.deepEqual(await nfcWrite(URL_,{NDEF:F}),{ok:true});
   assert.deepEqual(seen,[[{records:[{recordType:'url',data:URL_}]},true]]);
-  assert.match(URL_,/^https:\/\/casa\.example\/q\.html\?c=a1b2c3d4e5&r=11111111-/);
+  assert.match(URL_,/^https:\/\/casa\.example\/q\.html\?c=a1b2c3d4e5f60718&r=11111111-/);
 });
 await ok('nfcWrite · permiso denegado, tiempo agotado y fallo se distinguen',async()=>{
   const mk=name=>class{async write(){const e=new Error(name);e.name=name;throw e}};
