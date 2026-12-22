@@ -26,7 +26,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
   const f=h('form',{class:'rs-team__form'},q,h('button',{type:'submit',class:'rs-bill__ghost'},'Buscar'));
   const exp=h('button',{type:'button',class:'rs-bill__ghost','data-customers-export':''},'Exportar CSV');
   panel.append(box);
-  const paint=rows=>list.replaceChildren(...(rows.length?rows.map(r=>h('li',{},h('span',{},r.name||'(sin nombre)'),h('span',{},r.email),h('span',{},r.orders+' pedido'+(r.orders===1?'':'s'))))
+  const paint=rows=>list.replaceChildren(...(rows.length?rows.map(r=>h('li',{},h('span',{},r.name||'(sin nombre)'),h('span',{},r.email),h('span',{},r.source==='attention'?'Atención 24/7':r.orders+' pedido'+(r.orders===1?'':'s'))))
     :[h('li',{},'Sin clientes con esa búsqueda.')]));
   async function search(){const d=await call({q:q.value});if(d.status===403||d.status===401){box.remove();return}if(d.ok){paint(d.rows);live.textContent=''}else live.textContent='No se pudo buscar.'}
   f.onsubmit=e=>{e.preventDefault();search()};
@@ -34,7 +34,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
     if(!d.ok){live.textContent=d.reason==='mfa-required'?'Para exportar, entra con verificación en dos pasos (seguridad de datos de clientes).':d.reason==='role'?'Solo el dueño puede exportar clientes.':'No se pudo exportar.';return}
     const a=h('a',{href:URL.createObjectURL(new Blob(['\ufeff'+toCsv(d.rows)],{type:'text/csv;charset=utf-8'})),download:'clientes.csv'});document.body.append(a);a.click();a.remove();live.textContent=d.rows.length+' clientes exportados.'};
   box.append(h('header',{class:'rs-bill__head'},h('h4',{id:'rs-customers-title'},'Clientes')),
-    h('p',{class:'rs-bill__lead'},'Clientes que han entrado en «Mi cuenta». Solo para atenderles; las promociones, solo a quien las aceptó.'),f,list,exp,live);
+    h('p',{class:'rs-bill__lead'},'Las promociones requieren permiso. Los perfiles de Atención 24/7 solo se usan para atender al cliente y quedan fuera del CSV.'),f,list,exp,live);
   search();
   const club=h('p',{class:'rs-bill__note','data-club-local':''});box.insertBefore(club,live);
   const back=h('p',{class:'rs-bill__note','data-club-repeat':''});box.insertBefore(back,live);
