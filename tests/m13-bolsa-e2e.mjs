@@ -47,6 +47,13 @@ try{
   assert.equal(stored.find(l=>l.type==='config').key,LINE.key);assert.equal('unit' in stored.find(l=>l.type==='config'),false);
   ok('la bolsa guardada lleva elecciones y clave, nunca un precio');
 
+  /* ensayo en Preview (22/12): la línea enseñaba «Cambiar menú», que en un plato montado no hacía nada */
+  await page.evaluate(()=>window.RestaurantOrder.open());
+  const row=page.locator(`[data-order-line="${LINE.key}"]`);await row.waitFor();
+  const ui={edit:await row.locator('[data-order-line-edit]').count()>0,text:await row.innerText()};
+  assert.equal(ui.edit,false);assert.match(ui.text,/Salsa: Carbonara/);assert.match(ui.text,/Alérgenos: Gluten, Huevos, Lácteos/);
+  ok('en la bolsa se leen pasos y alérgenos, y no aparece «Cambiar menú» (eso es de los menús)');
+
   /* el local agota la carbonara: la línea sale entera de la bolsa */
   await page.evaluate(([tpl])=>{const t=structuredClone(tpl);t.steps[1].options[1].soldOut=true;
     window.RestaurantStudioConfig.patch({'modules.configurator':{enabled:true,templates:[t]}},{immediate:true})},[PASTA_DEMO]);

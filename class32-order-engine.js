@@ -337,7 +337,8 @@
       /* FS05 · un menú: sus elecciones una por línea y «Cambiar menú» (se edita entero) */
       l.extraLabels.forEach(t=>info.append(el('small','fs-combo-choice',t)));
       if(l.saving){const sv=el('small','fs-combo-saving',`Ahorras ${M.format(l.saving,c)}`);info.append(sv)}
-      if(FS04){const e=el('button','fs-note-btn','Cambiar menú');e.type='button';e.dataset.orderLineEdit=l.key;e.setAttribute('aria-label',`Cambiar menú: ${l.name}`);
+      /* M13 (22/12): solo un menú se reabre en su constructor; un plato montado no tiene «Cambiar menú» (el botón no haría nada) */
+      if(FS04&&l.type==='combo'){const e=el('button','fs-note-btn','Cambiar menú');e.type='button';e.dataset.orderLineEdit=l.key;e.setAttribute('aria-label',`Cambiar menú: ${l.name}`);
         e.onclick=()=>{const raw=bag.find(x=>x.key===l.key);if(raw)window.dispatchEvent(new CustomEvent('restaurant:order-line-edit',{detail:{line:JSON.parse(JSON.stringify(raw))}}))};info.append(e)}
     }
     else if(l.extraLabels.length)info.append(el('small','',`+ ${l.extraLabels.join(', ')}`));
