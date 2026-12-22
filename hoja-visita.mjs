@@ -72,4 +72,9 @@ export function render(root,{mode='interna'}={}){
       h('table',{},h('thead',{},h('tr',{},h('th',{},'Qué'),h('th',{},'Dónde se toca'),h('th',{},'Quién lo actualiza'))),
         h('tbody',{},...COEXISTENCE.map(c=>h('tr',{},h('td',{},c),h('td',{class:'fill'},'\u00a0'),h('td',{class:'fill'},'\u00a0')))))));
 }
-if(typeof document!=='undefined'&&document.getElementById('hoja')&&!globalThis.__HOJA_TEST__)render(document.getElementById('hoja'));
+/* Dormida (Lote C, 22/12): sin ?interna=ensayo la página no enseña nada. Interruptor apagado por defecto. */
+export const awake=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('interna')==='ensayo';
+if(typeof document!=='undefined'&&document.getElementById('hoja')&&!globalThis.__HOJA_TEST__){
+  const root=document.getElementById('hoja');
+  if(awake())render(root);else root.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Página interna. No disponible.'}));
+}

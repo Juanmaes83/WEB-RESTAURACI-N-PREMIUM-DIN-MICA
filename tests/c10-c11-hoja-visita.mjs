@@ -37,7 +37,7 @@ const {server,url:BASE}=await startServer(0);const b=await chromium.launch();
 for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{width:1280,height:900}]]){
   await ok(`${tag} · vista interna con pruebas; vista «para el local» sin respuestas por ganar; mapa en blanco`,async()=>{
     const p=await b.newPage({viewport});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-    await p.goto(BASE+'/hoja-visita.html');
+    await p.goto(BASE+'/hoja-visita.html?interna=ensayo');
     assert.equal(await p.locator('[data-proof]').count(),8);
     assert.equal(await p.locator('[data-proof]').filter({hasText:'Por ganar'}).count(),8);
     assert.match(await p.locator('[data-internal-note]').innerText(),/verdad en producción/);
@@ -53,5 +53,14 @@ for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{wi
     assert.deepEqual(errs,[]);await p.close();
   });
 }
+await ok('dormida · sin ?interna=ensayo no enseña nada de la hoja',async()=>{
+  for(const q of ['','?interna=1','?interna=Ensayo']){
+    const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+    await p.goto(BASE+'/hoja-visita.html'+q);
+    await p.getByText('Página interna. No disponible.').waitFor();
+    assert.equal(await p.locator('h1,dl,table,[data-proof]').count(),0);
+    assert.deepEqual(errs,[]);await p.close();
+  }
+});
 await b.close();server.close();
 console.log(`c10-c11-hoja-visita: ${n}/${n} PASS`);

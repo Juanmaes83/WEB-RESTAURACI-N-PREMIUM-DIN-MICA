@@ -42,3 +42,9 @@
 2. **Cuándo se marca una respuesta como verificada,** y quién lo comprueba.
 3. **Precio y permanencia (C02):** sin ellos, esas dos respuestas no existen.
 4. **Si la hoja se imprime para el piloto.**
+
+## Dormida (Lote C, 22/12/2026)
+
+- Interruptor de URL apagado por defecto: solo con `?interna=ensayo` se pinta la hoja. Sin él, «Página interna. No disponible.» y nada más.
+- Sin migración, sin precios y sin llamadas a la base. Nadie enlaza a la página (la prueba lo comprueba en `index.html`).
+- Queda a la vista: el archivo `hoja-visita.mjs` se puede descargar a mano con sus textos de objeciones, todos marcados «por ganar».
