@@ -111,7 +111,7 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
     - #302: M04 6/6 y 8/8, FS02 12/12, FS01 16/16, FS05 13/13, FS06 11/11, class32 68/68 y M13 4/4.
 - **Después:** humo de `main` en verde en cada fusión y Producción READY hasta `0d60fe4`; el despliegue de `cf22349` (solo docs) estaba aún en construcción en la última consulta.
 - Nada se activó en Producción, no se aplicó ninguna migración y no hubo cobros, datos ni envíos reales.
-- Lo nuevo queda dormido: configurador M13 (`CONFIGURADOR_TEST`) y alta de M04 (solo con `?tienda=ensayo`).
+- Lo nuevo queda dormido: configurador M13 (`CONFIGURADOR_TEST`) y alta de M04 (con `?tienda=ensayo`, o en el Studio normal con `M04_TEST` desde #305).
 
 **Fusión por lotes del 22/12 (OK de Juan tras la auditoría de Muse). Resultado: las 15 PR fusionadas, todas dormidas; #291 necesitó repetir sus checks por el fallo intermitente de cocina.** Orden acordado: #297; Lote B #282 → #284 → #289; Lote C #281 → #283 y #294 → #295; Lote D #286 → #287 (dormida), #288, #290 → #293 → #291 (dormida, tras traer main), #292. Cada PR se revalida contra el `main` nuevo y repite checks antes de fusionarse. Tras cada lote: CI de `main`, despliegue de Producción y humo corto de Casa Prueba M01. **Nada se activa en Producción y ninguna migración se aplica** (las de estas PR van solo como candidatas en `supabase/candidates/`). Fuera: #257, #255, #198 y #196.
 
@@ -181,8 +181,7 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
   - Modelo del borrador de carta: 6/6 en local.
   - **Pantalla de revisión en el Studio** (panel Pedido, `?tienda=ensayo`): 8/8 e2e en el Studio real, en local.
   - Los platos entran ocultos y en borrador FS02.
-  - Aún no lee fotos.
-  - **Tercer tramo, #305 (en borrador, sin fusionar):**
+  - **Tercer tramo, #305, fusionada (`991444e`):**
     - lector local de la foto con `tesseract.js` 7.0.0;
     - acceso desde el Studio **sin** `?tienda=ensayo`, dormido con `M04_TEST` y nunca en Producción.
     - Pruebas en CI: `m04-lector-foto-e2e` 8/8.
@@ -197,7 +196,7 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
 - **Lote #298–#303:** fusionado tras la auditoría de Muse (sección 5).
 - **M04:**
   - lector de texto **local con `tesseract.js`**, solo en ensayo; un servicio externo solo si la calidad no basta;
-  - la pantalla sigue **dormida**. Antes de usarla con un local hacen falta dos cosas: acceso desde el Studio **sin** `?tienda=ensayo` y una prueba en una Preview.
+  - la pantalla sigue **dormida**. Antes de usarla con un local hacen falta dos cosas: acceso desde el Studio **sin** `?tienda=ensayo` y una prueba en una Preview. **Las dos se cumplieron en ensayo con #305.**
 - **M07:** **lo mismo para todos**. Publicar en Google o escribir en privado, sin filtrar las buenas hacia Google. Es lo que ya hay en `main`; la ficha del documento madre se corrige en ese sentido.
 
 **Decisión de Juan (sigue abierta):**
@@ -210,8 +209,8 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
 10. M16: datos del titular.
 11. Borrar las 7 variables de ensayo en Vercel, y `M04_TEST` de la rama `m04/lector-foto` (vale «0»).
 12. ~~Una sola lista de alérgenos para M04 y M13~~: hecho en **#306** (en borrador), con `commerce/allergens.mjs`.
-13. #305 (M04, lector y acceso): OK de Juan para fusionar #305 y después #304. **Lote parado el 22/12 a las 20:05 UTC.**
-    - Motivo: el check «visita» de #305 se canceló al pasar su límite de 10 minutos, atascado instalando Chromium. Sus pruebas ni se ejecutaron; los otros 24 checks estaban en verde.
-    - En local, sobre `main` + #305: visita 47, M05 19, y las de M04 8/8, 8/8 y 6/6.
-    - Decide Juan: relanzar «visita» una vez o aceptar la prueba local.
-    - Faltan fotos de cartas reales del piloto para medir el lector.
+13. ~~#305 y #304~~: fusionadas con el OK de Juan.
+    - El lote se paró a las 20:05 UTC: el check «visita» de #305 se había cancelado al pasar su límite de 10 minutos, atascado instalando Chromium.
+    - Con el permiso de Juan se relanzó una sola vez y quedó en verde: 25/25.
+    - Después se fusionaron #305 (`991444e`) y #304.
+    - Sigue abierto: fotos de cartas reales del piloto para medir el lector.

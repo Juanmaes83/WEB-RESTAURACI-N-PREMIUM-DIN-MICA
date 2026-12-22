@@ -4,7 +4,7 @@ Fichas del documento madre que la tarea de hoy pedía completar: M04, M07, M10, 
 
 | Ficha | Hoy | Dónde |
 |---|---|---|
-| **M04** alta desde foto | **En código:** del texto de la carta a un borrador revisable (6/6) y **pantalla de revisión en el Studio** (8/8 e2e). Los platos entran ocultos y en borrador. Falta el lector de la foto | #302, fusionada y dormida. Lector: `tesseract.js` local (Juan, 22/12) · `docs/M04-ALTA-DESDE-FOTO.md` |
+| **M04** alta desde foto | **En código:** del texto de la carta a un borrador revisable (6/6) y **pantalla de revisión en el Studio** (8/8 e2e). Los platos entran ocultos y en borrador. **Lector local de la foto** (`tesseract.js`), con Preview 5/5. Falta medir con cartas reales | #302 y #305, fusionadas y dormidas (`M04_TEST`) · `docs/M04-ALTA-DESDE-FOTO.md` |
 | **M13** configurador | **Modelo y página de ensayo dormida** (9/9 y 4/4) | #301, fusionada · `docs/M13-CONFIGURADOR.md` |
 | **M07** reseñas | **Ya existe casi entero en `main`.** **Decidido por Juan (22/12): lo mismo para todos**, sin filtrar las buenas hacia Google | Abajo |
 | **M10** comparativa | Cubierta en parte por la hoja de visita (C01–C03, C10–C12). Falta la tabla de tres columnas | Abajo |
