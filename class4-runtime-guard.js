@@ -569,7 +569,7 @@
   const loadMenuDraftStudio=()=>menuDraftPromise??=(async()=>{
     if(new URLSearchParams(location.search).get('tienda')==='ensayo')return;
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'m04-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'m04-status'})});   /* la ruta exige un UUID; el nulo, como en las páginas de ensayo */
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     style('commerce/styles-commerce.css','commerce-styles');

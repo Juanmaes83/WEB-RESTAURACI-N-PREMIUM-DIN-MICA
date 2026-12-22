@@ -34,6 +34,8 @@ async function newPage(viewport,{m04=true,ocr='fake',base=url}={}){
     }
     if(u.startsWith(base+'/api/quotes')&&r.request().method()==='POST'){
       const b=JSON.parse(r.request().postData()||'{}');calls.push(b.action);
+      /* como el servidor real: sin un UUID de local la ruta responde 422 antes de mirar la acción */
+      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(b.restaurantId||'')))return r.fulfill({status:422,contentType:'application/json',body:'{"ok":false,"reason":"restaurant"}'});
       if(b.action==='m04-status')return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({status:200,ok:true,enabled:m04})});
       return r.fulfill({status:404,contentType:'application/json',body:'{"ok":false}'});
     }
@@ -59,7 +61,7 @@ try{
   const http=readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
   assert.match(http,/action==='m04-status'\)return send\(res,\{status:200,ok:true,enabled:env\('M04_TEST'\)==='1'&&env\('VERCEL_ENV'\)!=='production'\}\)/);
   const guard=readFileSync(new URL('../class4-runtime-guard.js',import.meta.url),'utf8');
-  assert.match(guard,/action:'m04-status'/);assert.match(guard,/localhost\|127/);assert.match(guard,/closest\?\.\('\.studio-open'\)\)\{loadStudioCapabilities\(\);loadMenuDraftStudio\(\)\}/);
+  assert.match(guard,/restaurantId:'00000000-0000-4000-8000-000000000000',action:'m04-status'/);assert.match(guard,/localhost\|127/);assert.match(guard,/closest\?\.\('\.studio-open'\)\)\{loadStudioCapabilities\(\);loadMenuDraftStudio\(\)\}/);
   ok('versión fijada 7.0.0, avisos de confianza, interruptor M04_TEST nunca en Producción y carga solo al abrir el Studio');
 
   {
