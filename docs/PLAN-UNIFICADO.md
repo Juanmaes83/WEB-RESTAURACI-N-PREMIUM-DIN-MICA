@@ -1,7 +1,7 @@
-# Plan unificado · objetivos y relevo (actualizado el 23/12/2026)
+# Plan unificado · objetivos y relevo (actualizado el 22/12/2026)
 
-> **23/12:** #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09, primer tramo) **fusionadas** (`6aac308`, `bb2ba76`), dormidas. **Qué falta para terminar y para vender:** [`QUE-FALTA-23-12.md`](QUE-FALTA-23-12.md).
-> **23/12, tarde:** M04 (cierre del alta), M05 desde el alta y M09 **validados en Preview** con datos ficticios ([`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md)). El ensayo encontró 2 fallos de M09 (carta sin pedidos y nombres en inglés), arreglados en la PR del arreglo. M13 (configurador) con la lista única de alérgenos, también validado en Preview (4/4). Interruptores retirados; Producción apagada.
+> **22/12:** #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09, primer tramo) **fusionadas** (`6aac308`, `bb2ba76`), dormidas. **Qué falta para terminar y para vender:** [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md).
+> **22/12, tarde:** M04 (cierre del alta), M05 desde el alta y M09 **validados en Preview** con datos ficticios ([`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md)). El ensayo encontró 2 fallos de M09 (carta sin pedidos y nombres en inglés), arreglados en la PR del arreglo. M13 (configurador) con la lista única de alérgenos, también validado en Preview (4/4). Interruptores retirados; Producción apagada.
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
@@ -82,12 +82,12 @@ Va aquí el antiguo **objetivo B (pago completo):**
 
 La rama `feat/reservations-prepaid-pricing` es material de partida de M17, nunca una fusión automática.
 
-**M09, primer tramo (#308, fusionada el 23/12, `bb2ba76`, dormido con `M09_TEST`):**
+**M09, primer tramo (#308, fusionada el 22/12, `bb2ba76`, dormido con `M09_TEST`):**
 - «Repetir mi pedido» en «Mi cuenta», con los precios y los alérgenos de hoy;
 - en el seguimiento, el retraso se dice con honestidad y la cancelación se explica;
 - sin migraciones; detalle en [`M09-REPETIR-Y-ESTADO.md`](M09-REPETIR-Y-ESTADO.md);
 - falta el pedido desde la mesa (necesita migración) y decidir el consentimiento del historial;
-- validado en Preview el 23/12. Arreglos del ensayo: con una carta sin pedidos no se ofrece la bolsa, y los nombres salen en el idioma de la carta.
+- validado en Preview el 22/12. Arreglos del ensayo: con una carta sin pedidos no se ofrece la bolsa, y los nombres salen en el idioma de la carta.
 
 ### Fase 4 · Vender
 M10 comparativa y oferta · M11 captación · M12 Atención 24/7 acotada (incluye el antiguo **objetivo C**, Atención 24/7 en español) · M19 canales · M20 panel de valor · M21 dominio, hosting y marketing (#255 es material de partida).
@@ -198,7 +198,7 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Lector real en local, con una carta ficticia: limpia 12/12 nombres y 11/11 precios; con «foto» mala, 11/12 y 10/11.
     - **Preview 5/5** con el lector real y `M04_TEST` solo en la rama: 12 platos leídos en unos 2 s y añadidos ocultos y en borrador. Después, `M04_TEST=0` y comprobado que vuelve a estar apagada.
     - Las dos condiciones de Juan para usarla están cumplidas en ensayo. Falta medir con cartas reales del piloto.
-  - **Cuarto tramo, cierre del alta (#307, fusionada el 23/12, `6aac308`):**
+  - **Cuarto tramo, cierre del alta (#307, fusionada el 22/12, `6aac308`):**
     - varias fotos de una vez y botón propio en español;
     - métrica de la ficha (tiempo y correcciones por carta), guardada en el navegador;
     - QR de la carta pública al terminar si el local tiene web en la nube; si no, se dice y no se inventa.

@@ -65,7 +65,7 @@ export async function quotes(req,res){
     /* M17 · páginas de ensayo de reservas (Lote D): solo con RESERVAS_ENSAYO_TEST y nunca en Producción */
     /* M13 · configurador de ensayo (22/12): solo con CONFIGURADOR_TEST y nunca en Producción */
     /* M04 · alta desde la carta en el Studio sin ?tienda=ensayo (22/12): solo con M04_TEST y nunca en Producción */
-    /* M09 · «repetir mi pedido» en Mi cuenta y aviso honesto en el seguimiento (23/12): solo con M09_TEST y nunca en Producción */
+    /* M09 · «repetir mi pedido» en Mi cuenta y aviso honesto en el seguimiento (22/12): solo con M09_TEST y nunca en Producción */
     if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});

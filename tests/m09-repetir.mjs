@@ -65,7 +65,7 @@ await ok('modelo: la bolsa es la de la carta (misma clave) y la carta la acepta 
   const cat=OM.catalog(config.dishes,OM.normalize(config.modules.order));
   assert.deepEqual(OM.sanitize(saved.bag,cat).map(l=>[l.dishId,l.qty]),[['arroz',3],['croq',1],['pizza',1]]);
 });
-await ok('modelo: carta sin pedidos desde la web → se enseña lo de hoy pero nada va a la bolsa (fallo visto en Preview, 23/12)',()=>{
+await ok('modelo: carta sin pedidos desde la web → se enseña lo de hoy pero nada va a la bolsa (fallo visto en Preview, 22/12)',()=>{
   const off=P.toRuntime({...SNAP,modules:{order:{...SNAP.modules.order,enabled:false}}}).config;
   const m=R.menuFromConfig(off,{buildCatalog,orderModel:OM});
   assert.equal(m.ordering,false);assert.equal(menu.ordering,true);
@@ -73,7 +73,7 @@ await ok('modelo: carta sin pedidos desde la web → se enseña lo de hoy pero n
   assert.equal(p.ordering,false);assert.equal(p.repeatable,false);assert.deepEqual(p.bag,[]);assert.equal(p.totalMinor,0);
   assert.equal(p.lines.find(l=>l.id==='arroz').unitMinor,1400,'el precio de hoy se sigue enseñando');
 });
-await ok('modelo: nombres y alérgenos en el idioma de la carta (i18n.es), como los ve el cliente (fallo visto en Preview, 23/12)',()=>{
+await ok('modelo: nombres y alérgenos en el idioma de la carta (i18n.es), como los ve el cliente (fallo visto en Preview, 22/12)',()=>{
   const en=P.toRuntime({...SNAP,dishes:SNAP.dishes.map(d=>d.id==='arroz'?{...d,name:'Creamy rice',allergens:'Fish, Crustaceans'}:d),
     i18n:{es:{dishes:{arroz:{name:'Arroz meloso',allergens:'Pescado · crustáceos'}}}}}).config;
   const m=R.menuFromConfig(en,{buildCatalog,orderModel:OM});

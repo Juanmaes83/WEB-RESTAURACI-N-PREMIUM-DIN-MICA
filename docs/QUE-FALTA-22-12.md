@@ -1,6 +1,8 @@
-# Qué falta para terminar Food Studio · lista cerrada (23/12/2026)
+# Qué falta para terminar Food Studio · lista cerrada (22/12/2026)
 
-**Base:** `main` en `bb2ba76`, con #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09) fusionadas el 23/12 con el OK de Juan y la auditoría de Muse. Humo de `main` en verde en las dos fusiones. En el despliegue de Producción de `bb2ba76`, `m04-status` y `m09-status` responden 503 («local no habilitado en producción»): no se ve nada nuevo.
+> **Fecha corregida (auditoría de Muse, 22/12, 22:56):** este archivo se llamaba `QUE-FALTA-23-12.md` y decía «23/12». Todo es del 22/12. Detalle en [`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md).
+
+**Base:** `main` en `bb2ba76`, con #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09) fusionadas el 22/12 con el OK de Juan y la auditoría de Muse. Humo de `main` en verde en las dos fusiones. En el despliegue de Producción de `bb2ba76`, `m04-status` y `m09-status` responden 503 («local no habilitado en producción»): no se ve nada nuevo.
 
 **Fuentes:**
 - [`PLAN-UNIFICADO.md`](PLAN-UNIFICADO.md);
@@ -26,19 +28,19 @@
   - aislamiento entre dueños;
   - M06, M18 y M20 se ejecutan en el Postgres real, pero solo con `service_role`.
 - **M04, lector de la foto y acceso desde el Studio:** Preview 5/5 con `M04_TEST` (#305); apagado comprobado después.
-- **M04, cierre del alta, y M05 desde el alta (#307):** Preview, 23/12, con detalle en [`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md):
+- **M04, cierre del alta, y M05 desde el alta (#307):** Preview, 22/12, con detalle en [`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md):
   - dos fotos con el lector real;
   - la métrica;
   - el QR que abre la carta publicada real del sandbox;
   - el informe M05 en borrador;
   - 390 px.
-- **M09 (#308 y el arreglo):** Preview, 23/12:
+- **M09 (#308 y el arreglo):** Preview, 22/12:
   - «Repetir» con la carta publicada real;
   - retraso y cancelación en el seguimiento.
   - La sesión del cliente y el pedido están simulados, porque el sandbox no tiene pedidos.
   - El ensayo encontró 2 fallos, ya arreglados: la carta sin pedidos y los nombres en inglés.
-- **M13, configurador, con la lista única de alérgenos (#306):** Preview, 23/12, 4/4, con el interruptor real. No envía pedidos.
-- **Lo dormido sigue apagado en Producción:** comprobado el 22/12 (M04) y el 23/12 (M04, M09 y M13, también después de los ensayos, en `e33ebf1`).
+- **M13, configurador, con la lista única de alérgenos (#306):** Preview, 22/12, 4/4, con el interruptor real. No envía pedidos.
+- **Lo dormido sigue apagado en Producción:** comprobado el 22/12 (M04) y el 22/12 (M04, M09 y M13, también después de los ensayos, en `e33ebf1`).
 
 ## 2. CI verde (o pruebas en local), sin probar en Preview ni en un local real
 
@@ -51,7 +53,7 @@
 
 ## 3. Decisión de Juan
 
-1. **#310** (arreglos de M09 y documentación de los ensayos del 23/12): **pendiente de la auditoría de Muse** y después de tu OK. No toca dinero ni la base; la corrección de Muse sobre su descripción está registrada en [`ENSAYO-M04-M09-23-12.md`](ENSAYO-M04-M09-23-12.md). También #257, #196 y #255, cuando Muse las audite. #255 dice en su descripción que no se fusione hasta su aceptación.
+1. **#310** (arreglos de M09 y documentación de los ensayos del 22/12): **pendiente de la auditoría de Muse** y después de tu OK. No toca dinero ni la base; la corrección de Muse sobre su descripción está registrada en [`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md). También #257, #196 y #255, cuando Muse las audite. #255 dice en su descripción que no se fusione hasta su aceptación.
 2. **M16, legal y cookies:** razón social, NIF/CIF, domicilio, correo, dominio y quién revisa los textos. Sin eso no se publica.
 3. **M10, oferta:** precio 29/49/79 €/mes provisional (21/12). Faltan IVA, permanencia y qué módulos entran en cada plan.
 4. **Stripe:** cuándo se pasa a clave real, y la cuenta de pagos del local.
@@ -63,7 +65,7 @@
 6. **M04:** fotos de cartas reales del piloto, para medir el lector y las correcciones.
 7. **M11** (base legal de la prospección y Krabat), **M12** (cuentas de empresa de WhatsApp e Instagram, y clave del AI Gateway), **M14** (herramienta y permiso para generar vídeo) y **M19** (cuándo se construye la reserva pública).
 8. **Limpieza:**
-   - borrar en Vercel `M04_TEST`, las 7 variables del ensayo del 22/12 y las 3 del 23/12 (`M04_TEST` y `M09_TEST` de la rama `ensayo/m04-m09-23-12`, y `CONFIGURADOR_TEST` de `ensayo/m13-23-12`), todas a `0` con la nota «borrar»;
+   - borrar en Vercel `M04_TEST`, las 7 variables del ensayo del 22/12 y las 3 del 22/12 (`M04_TEST` y `M09_TEST` de la rama `ensayo/m04-m09-23-12`, y `CONFIGURADOR_TEST` de `ensayo/m13-23-12`), todas a `0` con la nota «borrar»;
    - borrar las ramas de ensayo `ensayo/m04-m09-23-12` y `ensayo/m13-23-12`;
    - rotar el «bypass»;
    - volver a hacer privado el repositorio;
@@ -92,7 +94,7 @@ Sin esto no se puede cobrar a un restaurante real:
 
 ## Siguiente tarea exacta
 
-- **Hecho el 23/12:** el ensayo de Preview de M04 (cierre del alta), M05 desde el alta y M09.
-- **Hecho el 23/12:** el ensayo de Preview de M13 con la lista única de alérgenos (4/4).
+- **Hecho el 22/12:** el ensayo de Preview de M04 (cierre del alta), M05 desde el alta y M09.
+- **Hecho el 22/12:** el ensayo de Preview de M13 con la lista única de alérgenos (4/4).
 - **Sin decisión de Juan, lo siguiente:** M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
 - **Con su OK:** el piloto en un local real (punto 4.4).

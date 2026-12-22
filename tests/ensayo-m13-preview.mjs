@@ -1,4 +1,4 @@
-/* Ensayo 23/12 · M13 «Monta tu plato» en una Preview con CONFIGURADOR_TEST encendido SOLO en la rama ensayo/m13-23-12
+/* Ensayo 22/12 · M13 «Monta tu plato» en una Preview con CONFIGURADOR_TEST encendido SOLO en la rama ensayo/m13-23-12
    (nunca en Producción). Sin simular el servidor: el interruptor es el real. No envía pedidos: enseña la línea de cocina.
    Comprueba también que las etiquetas de alérgenos son las de la lista única de #306 (commerce/allergens.mjs).
      node tests/ensayo-m13-preview.mjs "<url con _vercel_share>" · QA_DIR=<capturas> */

@@ -27,7 +27,7 @@ export function allergensNow(dish){
    servidor (commerce/catalog.mjs + class32-order-model.js), así que «se puede pedir» y el precio coinciden.
    · Nombres y alérgenos en el idioma de la carta (i18n.<lang>.dishes), como los ve el cliente en la web.
    · Si la carta no admite pedidos desde la web (modules.order.enabled false), no hay bolsa a la que llevar nada:
-     ordering:false (ensayo en Preview del 23/12: LÚMINA tiene el pedido apagado y se ofrecía la bolsa igualmente). */
+     ordering:false (ensayo en Preview del 22/12: LÚMINA tiene el pedido apagado y se ofrecía la bolsa igualmente). */
 export function menuFromConfig(config,{buildCatalog,orderModel,lang='es'}={}){
   const mods=config?.modules||{},sf=mods.storefront||{};
   const dishes=Array.isArray(config?.dishes)?config.dishes:[];

@@ -1,4 +1,4 @@
-/* Ensayo 23/12 en una Preview con M04_TEST y M09_TEST encendidos SOLO en la rama ensayo/m04-m09-23-12 (nunca en Producción).
+/* Ensayo 22/12 en una Preview con M04_TEST y M09_TEST encendidos SOLO en la rama ensayo/m04-m09-23-12 (nunca en Producción).
    A · M04 cierre del alta + M05: Studio normal → Pedido → «Elegir fotos de la carta» (dos fotos ficticias, lector real
        tesseract.js en el navegador) → revisión → añadir → métrica, informe M05 y, con la nube simulada en la URL, QR de la
        carta pública real del sandbox (se abre y se comprueba).
