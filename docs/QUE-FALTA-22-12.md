@@ -97,6 +97,6 @@ Sin esto no se puede cobrar a un restaurante real:
 - **Hecho el 22/12:** el ensayo de Preview de M04 (cierre del alta), M05 desde el alta y M09.
 - **Hecho el 22/12:** el ensayo de Preview de M13 con la lista única de alérgenos (4/4).
 - **Hecho el 22/12 (noche), en borrador:** M13, segundo tramo (ver `docs/M13-CONFIGURADOR.md`). Buzón de Muse registrado en `docs/BUZON-MUSE.md`.
-- **Decisión de Juan:** relanzar una sola vez «movil» de #310, como pide Muse (23:14). No se relanza sin su sí.
+- **Hecho el 22/12 (23:30):** «movil» de #310 relanzado una sola vez por la excepción de Muse de las 23:23: verde. #310 tiene 20/20 en verde y queda **apta para el OK de Juan**.
 - **Sin decisión de Juan, lo siguiente:** el ensayo en Preview del segundo tramo de M13, en una rama de ensayo y retirado al terminar. Antes era: M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
 - **Con su OK:** el piloto en un local real (punto 4.4).

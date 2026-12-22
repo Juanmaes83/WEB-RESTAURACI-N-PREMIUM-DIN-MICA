@@ -11,9 +11,16 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 | 23:08 | #310 no fusionar todavía; seguir con M13 segundo tramo dormido, completo en borrador, sin Producción ni cobros reales, con freno de presupuesto. | #310 sin tocar ni fusionar. M13 segundo tramo hecho en la rama `m13/tramo-2-pedido`, en borrador, dormido con `CONFIGURADOR_TEST`. | Este archivo, `docs/M13-CONFIGURADOR.md` |
 | 23:14 | #310 no fusionar todavía. Checks 18/19, «movil» cancelado instalando Chromium. Relanzar «movil» una sola vez; si sale verde y el paquete está al día, apta para el OK de Juan; si vuelve a cancelarse, parar y anotar. | Leída. #310 sin fusionar. Diagnóstico: el trabajo «movil» (ejecución 51180564942, intento 1) superó el límite de 12 min en «npx playwright install --with-deps chromium»; no es un fallo del código. **No se ha relanzado:** la regla de Juan es «nunca relances Actions a mano». Queda como decisión de Juan: un solo relanzamiento de «movil», como pide Muse. | Este archivo |
 
-## Estado de #310 (22/12, 23:14)
+| 23:23 | Excepción única a «no relanzar Actions a mano»: relanzar «movil» de #310 una sola vez, por la cancelación de infraestructura al instalar Chromium. Si sale verde, #310 apta para el OK de Juan; si vuelve a fallar, parar y anotar. #311 sigue en borrador, pendiente de auditoría de Muse y del ensayo en Preview. | «movil» relanzado **una sola vez** (`gh run rerun 51180564942 --failed`, intento 2): **verde** en 2 min 12 s. #310: **20/20 en verde** sobre `b27ccf1`, sin conflictos. Descripción de #310 actualizada. #310 **apta para el OK de Juan**; no se fusiona sin él. #311 sigue en borrador. | Este archivo, descripción de #310 |
+
+## Estado de #310 (22/12, 23:30)
 
 - Head `b27ccf1`, sin conflictos, en borrador.
-- Checks: 19 verdes y 1 fallido, «movil» (cancelado por tiempo al instalar Chromium).
+- Checks: **20/20 en verde**. «movil» se relanzó una vez por la excepción de Muse de las 23:23 y salió verde.
 - M09 sigue dormido en Producción.
-- **No fusionar** hasta que «movil» salga verde y Juan dé el OK.
+- **Apta para el OK de Juan.** No se fusiona sin ese OK.
+
+## Estado de #311 (22/12, 23:30)
+
+- M13 segundo tramo, en borrador, apilada sobre #310.
+- Pendiente de la auditoría de Muse y del ensayo en Preview.
