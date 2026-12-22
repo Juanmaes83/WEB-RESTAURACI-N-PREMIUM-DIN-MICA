@@ -14,6 +14,8 @@ on:
       - 'reservas-base.css'
       - 'class41-reservations-*.js'
       - 'tests/operations.mjs'
+      - 'tests/m17-ensayo.mjs'
+      - 'server/commerce-http.mjs'
       - '.github/workflows/m17-reservas.yml'
   workflow_dispatch:
 permissions:
@@ -45,3 +47,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: C06 · reglas de prepago del local (simulación, sin cobros)
         run: node tests/c06-prepago-reglas.mjs
+      - name: Interruptor de ensayo (nunca en Producción)
+        run: node tests/m17-ensayo.mjs

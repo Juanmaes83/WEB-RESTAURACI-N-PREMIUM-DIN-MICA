@@ -49,3 +49,11 @@ El workflow nuevo `m17-reservas.yml` falla si algún archivo de legal aparece en
 - Encendida, los enlaces entre las dos páginas conservan el interruptor. Comprobado en navegador.
 - Sin migración, sin red y sin cobros: todo es simulación local. Lo legal no entra.
 - **Queda a la vista:** los archivos existen en la web, sin enlace desde la portada; quien los abra sin el parámetro solo ve el aviso.
+
+## Corrección tras la auditoría de Muse (22/12/2026)
+
+- `?reservas=ensayo` **ya no basta fuera de `localhost`**. En cualquier sitio publicado decide el servidor: `/api/quotes` con `reservas-ensayo-status` responde encendida solo con `RESERVAS_ENSAYO_TEST=1` y **nunca en Producción** (además, en Producción `prepare` ya da 503).
+- Mientras el servidor no contesta, la página está oculta y la interfaz no arranca (`reservations-ledger-ui.js` y `prepayment.js` esperan al evento `reservas:ensayo`). Error, respuesta dudosa o sin red → apagada.
+- `localhost` sigue encendiéndose solo con la dirección, para el desarrollo y las pruebas.
+- Prueba nueva `tests/m17-ensayo.mjs` (16/16): ruta del servidor; localhost; Producción (503), dominio propio, respuesta dudosa y sin red; Preview encendido; respuesta diferida.
+- Para probarla en Preview hace falta poner `RESERVAS_ENSAYO_TEST=1` solo en Preview (decisión de Juan). Sin ella, también en Preview sigue apagada.

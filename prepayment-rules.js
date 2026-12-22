@@ -107,10 +107,14 @@
 });
 
 /* La interfaz de reglas se inicializa únicamente en prepago.html. */
-(function () {
+(function main() {
   'use strict';
   if (typeof document === 'undefined') return;
-  if (document.documentElement.dataset.ensayo === 'off') return;   /* dormida: sin ?reservas=ensayo */
+  /* dormida salvo confirmación (reservas-ensayo.js): espera a que se decida y arranca solo si está encendida */
+  if (document.documentElement.dataset.ensayo !== 'on') {
+    if (document.documentElement.dataset.ensayo === 'checking') document.addEventListener('reservas:ensayo', (e) => { if (e.detail === true) main(); }, { once: true });
+    return;
+  }
   const form = document.getElementById('rules-form');
   if (!form) return;
   const R = window.RestaurantPrepaymentRules, P = window.RestaurantPrepayment;
