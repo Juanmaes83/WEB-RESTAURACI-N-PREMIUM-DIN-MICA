@@ -2,6 +2,7 @@
    POST /api/quotes {restaurantId, action:'site'} → {projectId, version, snapshot, media:{ref:urlFirmada}}.
    Solo la última versión publicada (site_publication); las fotos del bucket privado se sirven con URLs firmadas
    de 1 hora y solo si pertenecen a ese restaurante. */
+import {groups} from '../kitchen-review.mjs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const projectModel=require('../project-model.js');
@@ -33,13 +34,24 @@ export function storageSigner({url,secretKey,fetchImpl=globalThis.fetch,bucket='
   };
 }
 
-export function siteService({rpc,sign=async()=>({})}){
+export function siteService({rpc,sign=async()=>({}),reviews=process.env.RESTAURANT_KITCHEN_REVIEW_TEST==='1'&&process.env.VERCEL_ENV!=='production'}){
   return {async site(restaurantId){
     if(!UUID.test(String(restaurantId||'')))return {status:422,ok:false,reason:'restaurant'};
     const p=await rpc('site_publication',{p_restaurant:restaurantId});
     if(!p?.snapshot)return {status:404,ok:false,reason:'unpublished'};
     const config=projectModel.toRuntime(p.snapshot).config||{};
     const media=await sign(mediaRefs(config,p.projectId)).catch(()=>({}));
-    return {status:200,ok:true,projectId:p.projectId,version:p.version,snapshot:p.snapshot,media};
+    const result={status:200,ok:true,projectId:p.projectId,version:p.version,snapshot:p.snapshot,media};
+    if(reviews&&UUID.test(p.projectId)&&Number.isSafeInteger(p.version)&&p.version>0){
+      result.kitchen=[];
+      try{
+        const rows=await rpc('restaurant_kitchen_public',{p_project:p.projectId,p_version:p.version});
+        if(Array.isArray(rows))result.kitchen=rows.filter(r=>typeof r?.id==='string'&&typeof r.date==='string'
+          && Number.isFinite(Date.parse(r.date)) && Object.entries(groups).every(([k,opts])=>
+            Array.isArray(r[k])&&r[k].every(v=>opts.slice(1).includes(v))))
+          .map(({id,date,contains,traces,diets})=>({id,date,contains,traces,diets}));
+      }catch{ /* Sin dictamen disponible, la carta sigue pendiente. */ }
+    }
+    return result;
   }};
 }

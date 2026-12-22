@@ -67,6 +67,10 @@ async function session() {
       return ok(id ? [publications.get(id)].filter(Boolean) :
         [...publications.values()].filter(row => row.project_id === searchParams.get('project_id')?.slice(3)));
     }
+    if (pathname.startsWith('/rest/v1/restaurant_qr_') || pathname === '/rest/v1/restaurant_table_calls') {    /* QR y avisos de mesa (M03, M08): aún sin mesas */
+      assert.equal(method, 'GET');
+      return ok([]);
+    }
     if (pathname === '/rest/v1/connect_accounts') return ok([]);   /* cobros de pedidos: aún sin conectar */
     if (pathname === '/rest/v1/billing_restaurants') {          /* plan del restaurante: aún sin contratar */
       assert.equal(method, 'GET');
@@ -122,7 +126,11 @@ try {
     await first.getByRole('button', {name:'Nuevo restaurante · plantilla ' + name}).click();
     await first.waitForURL(u => { const id = new URL(u).searchParams.get('restaurant'); return !!id && id !== before; });
     if (name === 'MAREA') {
-      /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA */
+      /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA.
+         Esperar a que la configuración cargada sea la de MAREA: con la URL nueva, el Studio aún podía
+         tener las fotos de LÚMINA un instante (fallo intermitente en CI, 21/12). */
+      await first.waitForFunction(() => ['hero', 'origin', 'atmosphere', 'chef'].every(slot =>
+        /marea/.test(window.RestaurantStudioConfig?.get('media')?.[slot]?.url || '')), null, {timeout:15000}).catch(() => {});
       const media = await first.evaluate(async () => Promise.all(['hero', 'origin', 'atmosphere', 'chef'].map(async slot => {
         const url = window.RestaurantStudioConfig.get('media')?.[slot]?.url || '';
         return {slot, url, ok: !!url && (await fetch(url)).ok};
@@ -170,6 +178,7 @@ try {
     await second.locator('[data-billing] .rs-bill__badge').filter({hasText:'Sin plan'}).waitFor();
     await second.locator('[data-connect] .rs-bill__badge').filter({hasText:'Sin conectar'}).waitFor();
     assert.equal(await second.getByRole('button', {name:'Conectar con Stripe'}).isVisible(), true);
+    assert.equal(await second.locator('[data-qr-tables]').count(), 0, 'QR de mesa dormido: sin interruptor no hay panel');
     /* selector de restaurante en la cabecera: lista los dos, marca el abierto y lleva al otro */
     await second.locator('#studio .rs-switch__btn').click();
     await second.locator('#studio .rs-switch a.rs-proj').nth(1).waitFor();
