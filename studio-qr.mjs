@@ -12,6 +12,16 @@ export const LABELS=Object.freeze({carta:'La carta',opinion:'Dejar opinión',cue
 export function printedUrl(origin,code,projectId){
   const u=new URL('/q.html',origin);u.searchParams.set('c',code);u.searchParams.set('r',projectId);return u.toString();
 }
+/* M15 · la etiqueta NFC lleva la MISMA dirección fija que el QR: cambiar el destino desde Studio vale para las dos.
+   Web NFC solo existe en Chrome para Android; en otro sitio se copia la dirección para grabarla con una app. */
+export async function nfcWrite(url,{NDEF=globalThis.NDEFReader,timeoutMs=30000}={}){
+  if(typeof NDEF!=='function')return {ok:false,reason:'unsupported'};
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),timeoutMs);
+  try{await new NDEF().write({records:[{recordType:'url',data:url}]},{signal:ctl.signal});return {ok:true}}
+  catch(e){return {ok:false,reason:e?.name==='NotAllowedError'?'permission':e?.name==='AbortError'?'timeout':'failed'}}
+  finally{clearTimeout(t)}
+}
+const NFC_MSG={permission:'Sin permiso para usar NFC en este móvil.',timeout:'No se acercó ninguna etiqueta a tiempo.',failed:'No se pudo grabar la etiqueta. ¿Está bloqueada o es de otro tipo?'};
 /* dormido por defecto: el panel solo se monta si el servidor dice que el QR de mesa está encendido */
 export async function enabled({projectId,fetchImpl=fetch}={}){
   try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -79,6 +89,13 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
         try{const qr=await loadQr();const cv=qrCanvas(qr,printedUrl(origin,c.code,projectId),c.label);
           const a=h('a',{download:`qr-${c.label.replace(/[^\p{L}\p{N}]+/gu,'-')}.png`,href:cv.toDataURL('image/png'),class:'rs-bill__ghost'},'Descargar para imprimir');
           img.replaceChildren(cv,a)}catch{live.textContent='No se pudo generar el QR.'}};
+      const url=printedUrl(origin,c.code,projectId),canNfc=typeof globalThis.NDEFReader==='function';
+      const nfc=h('button',{type:'button',class:'rs-bill__ghost','data-qr-nfc':''},canNfc?'Grabar etiqueta NFC':'Copiar dirección para NFC');
+      nfc.onclick=async()=>{
+        if(!canNfc){try{await navigator.clipboard.writeText(url);live.textContent=`Dirección de «${c.label}» copiada: grábala con tu app de NFC.`}catch{live.textContent=url}return}
+        live.textContent=`Acerca la etiqueta de «${c.label}» a la parte de atrás del móvil…`;
+        const r=await nfcWrite(url);
+        live.textContent=r.ok?`Etiqueta de «${c.label}» grabada: lleva al mismo sitio que su QR.`:NFC_MSG[r.reason]||NFC_MSG.failed};
       /* retirar no borra: el papel impreso sigue abriendo la carta y el nombre queda libre */
       const retire=h('button',{type:'button',class:'rs-bill__ghost','data-qr-retire':''},'Retirar mesa');
       retire.onclick=async()=>{
@@ -86,7 +103,7 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
           live.textContent=`«${c.label}» retirada. Su QR impreso sigue abriendo la carta.`;render()}
         catch{live.textContent='No se pudo retirar.'}};
       list.append(h('li',{'data-qr-code':c.code},h('strong',{},c.label),' ',
-        h('span',{class:'rs-qr__count'},`${counts[c.code]||0} escaneos en 30 días`),own,show,retire,img));
+        h('span',{class:'rs-qr__count'},`${counts[c.code]||0} escaneos en 30 días`),own,show,nfc,retire,img));
     }
     const old=h('details',{'data-qr-retired':''},h('summary',{},`Mesas retiradas (${retired.length})`),
       h('ul',{},...retired.map(c=>{
@@ -101,7 +118,11 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
       h('h3',{id:'rs-qr-title'},'QR de mesa'),
       h('p',{class:'rs-bill__lead'},'Un QR por mesa que no se reimprime: cambia a dónde lleva desde aquí. Si algo falla, abre la carta.'),
       h('label',{},'Todos los QR llevan a ',local),
-      add,codes.length?list:h('p',{},'Aún no hay QR de mesa.'),retired.length?old:null,live);
+      add,codes.length?list:h('p',{},'Aún no hay QR de mesa.'),retired.length?old:null,
+      codes.length?h('p',{class:'rs-bill__note','data-qr-nfc-note':''},typeof globalThis.NDEFReader==='function'
+        ?'Cada mesa puede llevar también una etiqueta NFC con la misma dirección: cambiar el destino aquí vale para las dos.'
+        :'Para grabar etiquetas NFC desde aquí hace falta Chrome en Android. En otro móvil, copia la dirección y grábala con una app de NFC.'):null,
+      live);
   }
   render();
   return {render};
