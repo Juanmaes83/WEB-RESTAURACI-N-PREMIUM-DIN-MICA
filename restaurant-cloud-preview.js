@@ -411,6 +411,8 @@
     }).catch(() => { /* sin QR de mesa, el Studio funciona igual */ });
     import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin clientes, el Studio funciona igual */ });
+    import('./studio-herramientas.mjs').then(m => m.mount(panel, {token}))
+      .catch(() => { /* sin herramientas comerciales (solo profesionales autorizados), el Studio funciona igual */ });
     import('./studio-atencion.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin Atención 24/7, el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))

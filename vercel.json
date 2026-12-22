@@ -18,5 +18,8 @@
   ],
   "redirects": [
     {"source": "/private/:path*", "destination": "/", "permanent": false}
-  ]
+  ],
+  "functions": {
+    "api/kitchen.js": {"includeFiles": "private/**"}
+  }
 }
