@@ -1,5 +1,7 @@
 /* Studio · Herramientas comerciales (Lote C, 22/12/2026). Solo el armazón: aquí no va el contenido de ninguna herramienta.
    Pregunta al servidor con la sesión; si el profesional no está autorizado, no se pinta nada.
+   Autorizado: Studio gana una pestaña propia, «Herramientas comerciales» (sale en la barra y en «Secciones»).
+   Con ?herramientas=1 en la dirección, Studio se abre directamente en esa pestaña.
    Al pulsar una herramienta, el servidor entrega su módulo (solo con sesión), que se abre a pantalla completa. */
 const API='/api/kitchen?herramientas=1';
 
@@ -32,12 +34,44 @@ const BASE_CSS='.fs-tools__list{display:flex;flex-wrap:wrap;gap:.6rem}'
   +'.fs-tool-body{padding:1rem 1.25rem 2rem}'
   +'@media print{body.fs-tool-printing>*:not(dialog.fs-tool-dialog){display:none!important}body.fs-tool-printing dialog.fs-tool-dialog{position:static;width:100%;height:auto;max-height:none}.fs-tool-bar,.fs-tool .no-print{display:none!important}}';
 
-export async function mount(panel,{token,fetchImpl=fetch,doc=document}={}){
-  if(!panel||typeof token!=='function'||panel.dataset.salesTools)return null;
-  panel.dataset.salesTools='checking';
+export const TAB='sales-tools';
+export const wantsTools=(search=globalThis.location?.search||'')=>new URLSearchParams(search).get('herramientas')==='1';
+
+/* la pestaña propia, al estilo de los motores (Bebidas): botón en la barra + panel en #studio-scroll */
+function installTab(doc,box){
+  const nav=doc.querySelector('#studio .studio-nav'),scroll=doc.getElementById('studio-scroll');
+  if(!nav||!scroll)return null;
+  const section=h('section',{class:'studio-panel','data-panel':TAB,hidden:''},
+    h('div',{class:'panel-intro'},h('p',{class:'eyebrow'},'Comercial'),h('h3',{},'Herramientas comerciales'),
+      h('p',{},'Para la visita a un local: la hoja de la visita y la calculadora. Solo las ves tú.')),box);
+  scroll.append(section);
+  const button=h('button',{type:'button','data-panel':TAB},'Herramientas comerciales');
+  nav.insertBefore(button,nav.querySelector('[data-panel="project"]'));
+  button.addEventListener('click',()=>{
+    nav.querySelectorAll('button[data-panel]').forEach(b=>b.classList.toggle('active',b===button));
+    doc.querySelectorAll('#studio .studio-panel').forEach(p=>p.hidden=p!==section);
+    const s=doc.getElementById('studio-scroll');if(s)s.scrollTop=0;
+  });
+  return button;
+}
+
+/* enlace directo: espera a que Studio haya arrancado (si no, el botón «Studio» aún no responde), lo abre y va a la pestaña */
+const until=(test,ms=20000)=>new Promise(res=>{const t0=Date.now();(function tick(){if(test())return res(true);if(Date.now()-t0>ms)return res(false);setTimeout(tick,100)})()});
+async function openTab(doc,tab,box){
+  const win=doc.defaultView||globalThis;
+  await until(()=>win.RestaurantStudioConfig?.get);
+  if(!doc.body.classList.contains('studio-open'))doc.querySelector('.studio-open')?.click();
+  await until(()=>doc.body.classList.contains('studio-open'),8000);
+  tab.click();
+  win.requestAnimationFrame(()=>{tab.scrollIntoView?.({block:'nearest',inline:'center'});box.querySelector('.fs-tools__open')?.focus({preventScroll:true})});
+}
+
+export async function mount(panel,{token,fetchImpl=fetch,doc=document,search=globalThis.location?.search||''}={}){
+  if(!panel||typeof token!=='function'||panel.dataset.salesToolsMount)return null;
+  panel.dataset.salesToolsMount='checking';
   const list=await call(token,{action:'list'},fetchImpl).catch(()=>null);
-  if(!list||!Array.isArray(list.tools)||!list.tools.length){delete panel.dataset.salesTools;return null}
-  panel.dataset.salesTools='ready';
+  if(!list||!Array.isArray(list.tools)||!list.tools.length){delete panel.dataset.salesToolsMount;return null}
+  panel.dataset.salesToolsMount='ready';
   if(!doc.getElementById('fs-tools-css'))doc.head.append(h('style',{id:'fs-tools-css'},BASE_CSS));
   const live=h('p',{class:'rs-bill__live',role:'status','aria-live':'polite'});
   const open=async t=>{
@@ -61,7 +95,10 @@ export async function mount(panel,{token,fetchImpl=fetch,doc=document}={}){
     h('p',{class:'rs-bill__lead'},'Para la visita a un local. Solo las ves tú.'),
     h('div',{class:'fs-tools__list'},...list.tools.map(t=>h('button',{type:'button',class:'fs-tools__open','data-tool':t.id,onclick:()=>open(t)},t.label))),
     live);
-  panel.append(box);
+  /* dentro de Studio: pestaña propia; fuera (o si Studio aún no existe), en el panel recibido */
+  const tab=installTab(doc,box);
+  if(!tab)panel.append(box);
+  else if(wantsTools(search))openTab(doc,tab,box);
   /* imprimir desde la herramienta: solo sale la herramienta */
   if(!doc.body.dataset.fsToolPrint){
     doc.body.dataset.fsToolPrint='1';
