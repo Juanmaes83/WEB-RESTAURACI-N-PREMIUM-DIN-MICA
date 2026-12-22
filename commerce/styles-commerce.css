@@ -305,3 +305,5 @@ html[data-fs-keyboard="open"] .mobile-actions,html.fs-combo-open .mobile-actions
 .fs-m04-allergens legend{flex-basis:100%}
 .fs-m04-blockers{margin:0;padding-left:18px;font-size:12px}
 .fs-m04-pending{margin:0;font-size:13px;font-weight:600}
+#studio .fs-admin .fs-m04-photo,.fs-admin .fs-m04-photo{display:grid!important;gap:6px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;margin:0}
+.fs-admin .fs-m04-photo input{min-height:44px;padding:8px}
