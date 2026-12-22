@@ -74,7 +74,9 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
         h('ul',{class:'orders'},rows),
         plan.repeatable?[h('p',{'data-repeat-total':''},h('strong',{},'Total estimado hoy: '+money(plan.totalMinor,cur)),plan.left?' · '+plan.left+(plan.left===1?' plato no entra':' platos no entran'):''),
           h('p',{class:'note'},'El restaurante calcula el precio final al pedir. En la bolsa puedes cambiar cantidades, opciones y extras.'),h('div',{class:'row'},go,cancel)]
-          :[h('p',{},'Nada de este pedido se puede pedir hoy online.'),h('div',{class:'row'},cancel)]);
+          :[h('p',{'data-repeat-none':plan.ordering?'nothing':'ordering-off'},plan.ordering?'Nada de este pedido se puede pedir hoy online.'
+              :'Este restaurante no admite pedidos desde la web ahora. Puedes pedir lo mismo en el local: arriba tienes los precios y los alérgenos de hoy.'),
+            h('div',{class:'row'},cancel)]);
     }catch{put(panel,h('h3',{id:'rep-title'},'Repetir '+o.ref),h('p',{},'No se pudo cargar la carta de hoy. Inténtalo más tarde.'))}
   }
 
