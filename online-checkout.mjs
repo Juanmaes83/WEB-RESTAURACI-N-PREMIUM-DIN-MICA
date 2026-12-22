@@ -16,9 +16,12 @@ const MSG={contact:'Escribe tu nombre y un correo o teléfono.','not-published':
   'restaurant-not-ready':'El restaurante aún no puede cobrar online. Usa otro modo de pedido.','compra desactivada':'Los pedidos online no están activos ahora.',
   'clave de Stripe no configurada':'Los pagos online no están activos ahora.','slot-full':'Esa hora se ha llenado. Elige otra.'};
 
-/* bolsa (Class 32) → líneas del servidor: platos por id y menús (combo) por oferta */
+/* bolsa (Class 32) → líneas del servidor: platos por id, menús (combo) por oferta y platos montados (M13) por
+   plantilla con sus elecciones. Nunca viaja un precio: el servidor lo calcula. */
 export function serverLines(lines){
-  return (lines||[]).map(l=>l.type==='combo'?{kind:'combo',id:String(l.offerId||''),qty:l.qty}:(!l.type||l.type==='dish')?{kind:'item',id:String(l.dishId),qty:l.qty}:null)
+  return (lines||[]).map(l=>l.type==='combo'?{kind:'combo',id:String(l.offerId||''),qty:l.qty}
+    :l.type==='config'?{kind:'config',id:String(l.templateId||''),qty:l.qty,picks:(l.picks||[]).map(p=>({stepId:p.stepId,optionId:p.optionId})),suggestion:l.suggestion===true}
+    :(!l.type||l.type==='dish')?{kind:'item',id:String(l.dishId),qty:l.qty}:null)
     .filter(l=>l&&l.id&&l.qty>0);
 }
 export function openCheckout({restaurantId,lines,locationId,fetchImpl=fetch,assign=u=>location.assign(u),onClose=()=>{}}={}){

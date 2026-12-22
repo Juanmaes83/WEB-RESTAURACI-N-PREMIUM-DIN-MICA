@@ -50,6 +50,23 @@ export function normalizeTemplate(raw){
     suggestion:sug&&!optionIds.has(sug.id)?sug:null};
 }
 
+/* plantillas publicadas del local: `modules.configurator` = {enabled, templates:[…]}; apagado o vacío → ninguna */
+export function templatesFrom(config){
+  const c=config?.modules?.configurator;
+  if(!c||typeof c!=='object'||c.enabled===false)return [];
+  const seen=new Set();
+  return (Array.isArray(c.templates)?c.templates:[]).map(normalizeTemplate).filter(t=>t&&!seen.has(t.id)&&seen.add(t.id));
+}
+
+/* una línea de la bolsa contra la plantilla VIGENTE (como FS05 con los menús): si la elección sigue valiendo, se rehace
+   con la revisión y la clave de hoy; si no, no vale. El precio siempre sale de aquí, nunca de la línea. */
+export function revalidate(t,line){
+  if(!t||!line||line.type!=='config')return {ok:false,reason:'type'};
+  if(int(line.v,1)>CONFIG_VERSION)return {ok:false,reason:'version'};
+  if(line.templateId!==t.id)return {ok:false,reason:'stale'};
+  return validateLine(t,{...line,revision:t.revision});
+}
+
 const find=(t,stepId,optionId)=>t.steps.find(s=>s.id===stepId)?.options.find(o=>o.id===optionId)||null;
 
 /* elecciones en el orden de la plantilla, sin repetir: base de la clave y de la línea */

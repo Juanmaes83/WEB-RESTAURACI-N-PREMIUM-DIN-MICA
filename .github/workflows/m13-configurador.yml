@@ -1,6 +1,7 @@
 name: M13 · configurador
 
 # Modelo (commerce/configurator.mjs) y página de ensayo dormida (configurador.html).
+# Segundo tramo (22/12): bolsa, presupuesto del servidor y cocina, dormido con CONFIGURADOR_TEST.
 # Solo corre si el PR toca estos archivos.
 on:
   pull_request:
@@ -14,6 +15,15 @@ on:
       - 'configurador-demo.mjs'
       - 'tests/m13-configurador.mjs'
       - 'tests/m13-configurador-ui.mjs'
+      - 'commerce/configurator-order.mjs'
+      - 'commerce/quote.mjs'
+      - 'commerce/kitchen-board.mjs'
+      - 'server/quotes.mjs'
+      - 'online-checkout.mjs'
+      - 'tests/m13-pedido.mjs'
+      - 'tests/m13-bolsa-e2e.mjs'
+      - 'commerce/storefront.mjs'
+      - 'class32-order-engine.js'
       - '.github/workflows/m13-configurador.yml'
   workflow_dispatch:
 
@@ -48,3 +58,7 @@ jobs:
         run: node tests/m13-configurador.mjs
       - name: M13 · página de ensayo (390 y 1280 px)
         run: node tests/m13-configurador-ui.mjs
+      - name: M13 · segundo tramo, el plato montado en bolsa, presupuesto y cocina (sin red)
+        run: node tests/m13-pedido.mjs
+      - name: M13 · segundo tramo, el plato montado en la bolsa real de la carta (390 px)
+        run: node tests/m13-bolsa-e2e.mjs

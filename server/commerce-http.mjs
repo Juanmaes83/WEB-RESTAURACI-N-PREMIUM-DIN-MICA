@@ -53,7 +53,8 @@ async function prepare(req,res){
 export async function quotes(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
-    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+    /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
+    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
     /* Hoja de visita con precio provisional (Lote C, 22/12): dormida salvo VISITA_TEST, nunca en Producción */

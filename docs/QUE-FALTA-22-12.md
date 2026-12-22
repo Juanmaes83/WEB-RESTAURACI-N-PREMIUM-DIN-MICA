@@ -45,7 +45,7 @@
 ## 2. CI verde (o pruebas en local), sin probar en Preview ni en un local real
 
 - **M09 con la sesión real de un cliente** y una carta con el pedido encendido: el sandbox no tiene pedidos. El enlace directo para Juan está en el documento del ensayo.
-- **M13 unido al pedido real** (bolsa, pedido y cocina) y su editor en Studio: aún no existen.
+- **M13 unido al pedido real (segundo tramo, 22/12 noche, en borrador):** bolsa, presupuesto del servidor y cocina, dormido con `CONFIGURADOR_TEST`. En local: `m13-pedido` 8/8, `m13-pedido-pg` 3/3, `m13-bolsa-e2e` 6/6 y `m13-configurador-ui` 6/6. **Preview 22/12, noche: 5/5** con el interruptor real y una carta ficticia, retirada después; 1 fallo arreglado («Cambiar menú»). Sin probar en Preview: confirmar, cobro y cocina (no se cobra). El editor en Studio aún no existe.
 - **Paneles de Studio con sesión de dueño:** QR y NFC (M15), avisos de mesa, lista de espera, libro de reservas, club que vuelve, volver a invitar, resumen semanal, Herramientas comerciales (C10–C12) e informe M05. Las rutas están probadas, los paneles con sesión no.
 - **M06, M18 y M20 con datos:** solo en PGlite, porque el sandbox no tiene pedidos cobrados.
 - **FS01–FS19:** código en `main` con pruebas; las de servidor, solo en el sandbox. FS19 es solo un contrato.
@@ -96,5 +96,10 @@ Sin esto no se puede cobrar a un restaurante real:
 
 - **Hecho el 22/12:** el ensayo de Preview de M04 (cierre del alta), M05 desde el alta y M09.
 - **Hecho el 22/12:** el ensayo de Preview de M13 con la lista única de alérgenos (4/4).
-- **Sin decisión de Juan, lo siguiente:** M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
+- **Hecho el 22/12 (noche), en borrador:** M13, segundo tramo (ver `docs/M13-CONFIGURADOR.md`). Buzón de Muse registrado en `docs/BUZON-MUSE.md`.
+- **Hecho el 22/12 (23:30):** «movil» de #310 relanzado una sola vez por la excepción de Muse de las 23:23: verde, 20/20.
+- **Hecho el 22/12:** #310 fusionada con el OK de Juan (`ef026b0`). Producción lista y todo lo dormido responde 503.
+- **Hecho el 22/12 (noche):** ensayo en Preview de #311, 5/5, todo retirado.
+- **Decisión de Juan:** #311, después de la auditoría de Muse. Borrar la rama `ensayo/m13-tramo2-22-12` y la variable a «0».
+- **Sin decisión de Juan, lo siguiente:** el editor de plantillas de M13 en Studio, dormido y en borrador. Antes era: el ensayo en Preview del segundo tramo de M13. Antes era: M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
 - **Con su OK:** el piloto en un local real (punto 4.4).

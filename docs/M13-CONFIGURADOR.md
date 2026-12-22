@@ -1,4 +1,4 @@
-# M13 · Configurador plantilla que sube el ticket (22/12/2026) — en rama, sin fusionar
+# M13 · Configurador plantilla que sube el ticket (22/12/2026) — primer tramo en `main` (#301); segundo tramo en borrador
 
 **Ficha:** M13 del documento madre (fase 5, escaparate). No retrasa producción, piloto, club ni reseñas.
 
@@ -60,7 +60,53 @@
 - **No hay editor en Studio:** la plantilla es un archivo. La ficha pide que el local la edite sin ayuda técnica.
 - Sin local del piloto, sin datos reales y sin medición del ticket medio.
 
+## Segundo tramo (22/12, noche) — el plato montado entra en el pedido · DORMIDO, en borrador
+
+Rama `m13/tramo-2-pedido`, apilada sobre #310. Sin Producción, sin cobros reales, sin migración.
+
+**Qué cambia:**
+- **Plantillas publicadas:** viven en `modules.configurator` = `{enabled, templates:[…]}` de la carta del local. `templatesFrom(config)` las lee; apagado o vacío → ninguna.
+- **Bolsa (Class 32):** `commerce/configurator-order.mjs` registra el tipo de línea `'config'` junto a los menús de FS05.
+  - El precio sale siempre de la plantilla, con la misma `quote`; el precio que traiga la línea se ignora.
+  - En la bolsa se ven los pasos y los alérgenos, como los leerá cocina.
+  - Si la plantilla sube de revisión y la elección sigue valiendo, la línea se rehace; si una opción elegida se agota o la plantilla se retira, la línea sale entera.
+  - No consume platos de la carta: no toca la hornada.
+- **Página de ensayo con local:** `configurador.html?configurador=ensayo&restaurantSite=<id>` usa la plantilla publicada (la primera, o `&plantilla=<id>`). «Añadir al pedido» deja la línea en la bolsa de esa carta y vuelve a `/?restaurantSite=<id>&tienda=ensayo`. Sin plantilla publicada, lo dice y no enseña la de demostración. Sin `restaurantSite`, todo sigue como en el primer tramo.
+- **Pago (`online-checkout.mjs`):** la línea viaja como `{kind:'config', id, qty, picks, suggestion}`. Nunca un precio.
+- **Servidor (`commerce/quote.mjs`, `server/quotes.mjs`):**
+  - recalcula con la plantilla publicada (`revalidate`): base + opciones + sugerencia;
+  - **solo con `CONFIGURADOR_TEST=1` y nunca en Producción**; si no, el plato montado es `422 unknown-item` y el resto del pedido sigue igual;
+  - elección imposible, agotada o incompleta → `422 not-orderable`;
+  - el digest usa la clave de la línea (plantilla, revisión y elecciones): otra elección, otro digest; un cambio de precio del local al confirmar da `409 changed`.
+- **Cocina (`server/kitchen.mjs`, `commerce/kitchen-board.mjs`, `studio-kitchen.mjs`):** una línea con su nota, por ejemplo «Pasta: Rigatoni · Salsa: Carbonara · Extras: Parmesano · Acompañamiento: Limonada de la casa · Alérgenos: Gluten, Huevos, Lácteos».
+- **Base de datos:** sin migración. Las líneas del presupuesto se guardan en `jsonb` y no hay restricción de tipo de línea; lo prueba `m13-pedido-pg` con todas las migraciones.
+
+**Validado en local (22/12):**
+- `tests/m13-pedido.mjs` **8/8** (sin red): plantillas publicadas, adaptador de la bolsa, líneas al pagar, servidor encendido (1550 × 2) y apagado (422), elecciones imposibles, digest, catálogo del servidor y cocina.
+- `tests/m13-pedido-pg.mjs` **3/3** (Postgres real, PGlite): apagado → 422 sin guardar nada; encendido → presupuesto, confirmación, pedido, cobro **de prueba** firmado y cocina con pasos y alérgenos; cambio de precio al confirmar → 409.
+- `tests/m13-bolsa-e2e.mjs` **6/6** (Chromium, 390 px, carta de ensayo): tipo registrado, precio de la plantilla, suma de cantidad, bolsa sin precio, opción agotada fuera, sin desborde ni errores.
+- `tests/m13-configurador-ui.mjs` **6/6** (antes 4/4): con local, plantilla publicada → bolsa → vuelta a la carta; local sin plantilla.
+- Sin regresiones: `m13-configurador` 10/10, `fs10-quote` 10/10, `fs12-kitchen-board` 9/9, `quotes-un-local-r5` 6/6, `online-checkout-ui` 3/3, `m09-repetir` 12/12, `studio-kitchen-ui` 16/16.
+
+**Validado en Preview (22/12, noche) · 5/5** con OK de Juan y de Muse (23:42), interruptor real y datos ficticios:
+- **Dónde:** rama de ensayo `ensayo/m13-tramo2-22-12`, con `CONFIGURADOR_TEST=1` solo en esa rama (nunca en Producción). Preview `co5akof7n` (antes `899sb5cou`).
+- **Carta:** «Ensayo M13 ficticio», copia de LÚMINA en el sandbox (`e5a13000-2212-4000-8000-000000000013`), con el pedido encendido, un local de prueba y la plantilla «Monta tu pasta». LÚMINA no se tocó.
+- **Recorrido**, a 390 y 1280 px, con `tests/ensayo-m13-tramo2-preview.mjs`:
+  - el interruptor real está encendido en esa rama;
+  - el configurador carga la plantilla publicada del local («Ensayo · pedido de prueba»); con rigatoni, carbonara, parmesano y limonada son 15,50 €;
+  - «Añadir al pedido» lleva a la carta de ensayo del local; la bolsa real enseña el plato a 15,50 €, con pasos y alérgenos (Gluten, Huevos, Lácteos), y la bolsa guardada no lleva precio;
+  - el servidor de la Preview recalcula 1550 × 2 = 3100 con la plantilla publicada e ignora el precio que manda el navegador; guarda los pasos y alérgenos para cocina;
+  - la pasta sin gluten con carbonara se rechaza con 422 `not-orderable`;
+  - sin desborde ni errores en la consola.
+- **Fallo encontrado y arreglado:** la línea del plato montado enseñaba «Cambiar menú», un botón de los menús combinados que en un plato montado no hacía nada. Ahora solo sale en los menús (`class32-order-engine.js`), con prueba en `m13-bolsa-e2e` (7/7). Repetido en Preview: 5/5 y sin el botón.
+- **Lo que NO se probó en Preview:** confirmar, pedido, cobro y cocina. Eso exige un cobro, y aquí no se cobra nada. Lo cubre `m13-pedido-pg` (Postgres real, cobro de prueba firmado).
+- **Nota del ensayo:** a las 23:47 el primer intento devolvió `409 no-slot / closed-now`: el local ficticio cerraba a las 23:59 y no quedaba franja. No es un fallo de M13. Se puso el local ficticio en la zona horaria `America/Los_Angeles`.
+- **Retirado al terminar:** los 2 presupuestos de prueba, la publicación, el proyecto y su registro de revisión, borrados. El sandbox vuelve a tener solo LÚMINA publicada, con 0 presupuestos, 0 pedidos y 0 clientes. `CONFIGURADOR_TEST` de la rama de ensayo (`MmfPxb4YtWP3mlvv`) a «0» con la nota «borrar». La rama de ensayo queda para que Juan decida si se borra. Producción sigue en 503 para `configurador-status`, `m09-status` y `m04-status`.
+- **Observación menor (sin arreglar):** en la bolsa, la línea sin foto deja a la izquierda el hueco de la miniatura, igual que los menús sin foto.
+
+**Sin probar:** sin editor en Studio: la plantilla sigue siendo un dato que se escribe a mano.
+
 **Decisión de Juan:**
 1. Qué local del piloto y qué plato (pasta, hamburguesa o pizza) serían la primera plantilla real, con precios y alérgenos confirmados por su cocina.
-2. Si se sigue con el siguiente paso: editor en Studio y conexión con bolsa, pedido y cocina (otra PR).
+2. ~~Conexión con bolsa, pedido y cocina~~: hecha en el segundo tramo, en borrador. Queda el editor en Studio (otra PR).
 3. Auditoría de Muse y OK para fusionar.

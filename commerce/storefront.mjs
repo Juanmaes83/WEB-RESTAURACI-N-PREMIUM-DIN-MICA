@@ -10,6 +10,7 @@
 import {buildCatalog,filterCatalog,formatPrice,slug} from './catalog.mjs';
 import {activeBlocks,featuredIds} from './blocks.mjs';
 import * as Combo from './combo-order.mjs';
+import * as ConfigOrder from './configurator-order.mjs';
 import {t,lang as shopLang,dir as dirOf,intlLocale,setDemoLang,siteLang} from './i18n.mjs';
 import {tokens as themeTokens} from './theme.mjs';
 import {start as startBar} from './mobile-bar.mjs';
@@ -350,8 +351,10 @@ async function start(){
   /* FS04: pestañas de ingredientes y alérgenos en la ficha */
   import('./detail-tabs.mjs').then(m=>m.start()).catch(err=>console.error('[storefront] ficha',err));
   /* FS05: el pedido aprende a leer menús combinados (si aún no estaba montado, se reintenta) */
-  const regCombo=()=>{if(Combo.register())W.RestaurantOrder?.refresh?.()};regCombo();
-  const comboTry=setInterval(()=>{if(Combo.register()){clearInterval(comboTry);W.RestaurantOrder?.refresh?.()}},500);setTimeout(()=>clearInterval(comboTry),15000);
+  /* M13 · y los platos montados (`type:'config'`), con la misma espera */
+  const regLines=()=>{const a=Combo.register(),b=ConfigOrder.register();return a&&b};
+  if(regLines())W.RestaurantOrder?.refresh?.();
+  const comboTry=setInterval(()=>{if(regLines()){clearInterval(comboTry);W.RestaurantOrder?.refresh?.()}},500);setTimeout(()=>clearInterval(comboTry),15000);
   /* el selector ES/EN cambia <html lang> sin evento: se observa el atributo */
   const langObs=new MutationObserver(onConfig);langObs.observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
   W.addEventListener('restaurant:motion-change',onConfig);

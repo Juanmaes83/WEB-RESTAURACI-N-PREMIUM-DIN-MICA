@@ -187,6 +187,8 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
 
 **Piedras** (detalle en `docs/PIEDRAS-PENDIENTES-22-12.md`):
 - **M13 configurador:** **#301**, fusionada, con modelo, página dormida (`CONFIGURADOR_TEST`) y 9/9 + 4/4 en local.
+  - **Segundo tramo (22/12, noche):** **#311**, en borrador, rama `m13/tramo-2-pedido`, con base `main` desde que entró #310. El plato montado entra en la bolsa, el servidor lo recalcula solo con `CONFIGURADOR_TEST` (nunca en Producción) y cocina lee pasos y alérgenos. Sin migración. Local: 8/8, 3/3 (Postgres), 7/7 y 6/6. **Preview 22/12: 5/5**, interruptor real, carta ficticia retirada; 1 fallo arreglado («Cambiar menú» en el plato montado). Paquete para la auditoría de Muse y el OK de Juan.
+  - **Buzón de Muse:** las entradas de 22:53, 22:56, 23:08, 23:14 y 23:23 constan en `docs/BUZON-MUSE.md`. «movil» de #310 se relanzó una vez (excepción de Muse de las 23:23) y salió verde (20/20). **#310 fusionada** con el OK de Juan: `ef026b0` en `main`; Producción lista, M04, M09 y M13 siguen en 503.
 - **M04 alta desde foto:** **#302**, fusionada y dormida.
   - Modelo del borrador de carta: 6/6 en local.
   - **Pantalla de revisión en el Studio** (panel Pedido, `?tienda=ensayo`): 8/8 e2e en el Studio real, en local.
