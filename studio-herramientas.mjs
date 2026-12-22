@@ -43,7 +43,7 @@ function installTab(doc,box){
   if(!nav||!scroll)return null;
   const section=h('section',{class:'studio-panel','data-panel':TAB,hidden:''},
     h('div',{class:'panel-intro'},h('p',{class:'eyebrow'},'Comercial'),h('h3',{},'Herramientas comerciales'),
-      h('p',{},'Para la visita a un local: la hoja de la visita y la calculadora. Solo las ves tú.')),box);
+      h('p',{},'Lo que llevas a la visita de un local. Solo lo ves tú.')),box);
   scroll.append(section);
   const button=h('button',{type:'button','data-panel':TAB},'Herramientas comerciales');
   nav.insertBefore(button,nav.querySelector('[data-panel="project"]'));
