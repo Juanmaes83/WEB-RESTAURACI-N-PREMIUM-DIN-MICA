@@ -1,6 +1,7 @@
 /* FS14 en el servidor: perfil del cliente por restaurante. Contrato: commerce/profile.mjs (tests/fs14-profile.mjs).
    El cliente entra con enlace por correo (Supabase Auth); sus pedidos se vinculan solo con el correo VERIFICADO.
    Studio: buscar exige customers.read; exportar exige customers.export (dueño, con segundo factor reciente). */
+import {attentionEnabled} from './attention-sync.mjs';
 import {authorize} from '../commerce/access.mjs';
 import {repeatOrder,PURPOSES} from '../commerce/profile.mjs';
 import {rewardsService} from './rewards.mjs';
@@ -57,7 +58,13 @@ export function customersService({rpc,restaurantId,now=()=>Date.now()}){
       const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,full?'customers.export':'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
       const a=tries.find(t=>t.ok)||tries[0]||{ok:false,reason:'anonymous'};
       if(!a.ok)return {status:403,ok:false,reason:a.reason};
-      return {status:200,ok:true,rows:await rpc('customers_search',{p_restaurant:restaurantId,p_q:String(q||'').slice(0,60),p_full:full})};
+      const args={p_restaurant:restaurantId,p_q:String(q||'').slice(0,60)};
+      const rows=await rpc('customers_search',{...args,p_full:full});
+      if(!full && attentionEnabled() && restaurantId===process.env.ATTENTION_RESTAURANT_ID){
+        const extra=await rpc('attention_search',{...args,p_workspace:process.env.ATTENTION_WORKSPACE_ID});
+        return {status:200,ok:true,rows:[...rows,...extra]};
+      }
+      return {status:200,ok:true,rows};
     }
   };
 }
