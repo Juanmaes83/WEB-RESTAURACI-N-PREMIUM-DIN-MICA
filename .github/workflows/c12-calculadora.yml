@@ -1,0 +1,33 @@
+name: C12 · calculadora honesta (sus números, supuestos a la vista, sin precio)
+on:
+  pull_request:
+    paths:
+      - 'private/calculadora-valor.mjs'
+      - 'server/sales-tools.mjs'
+      - 'studio-herramientas.mjs'
+      - 'tests/c12-calculadora.mjs'
+      - '.github/workflows/c12-calculadora.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  calculadora:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright (Chromium)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - run: node --check private/calculadora-valor.mjs
+      - run: node tests/c12-calculadora.mjs
