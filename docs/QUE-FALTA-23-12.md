@@ -1,0 +1,87 @@
+# Qué falta para terminar Food Studio · lista cerrada (23/12/2026)
+
+**Base:** `main` en `bb2ba76`, con #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09) fusionadas el 23/12 con el OK de Juan y la auditoría de Muse. Humo de `main` en verde en las dos fusiones. En el despliegue de Producción de `bb2ba76`, `m04-status` y `m09-status` responden 503 («local no habilitado en producción»): no se ve nada nuevo.
+
+**Fuentes:**
+- [`PLAN-UNIFICADO.md`](PLAN-UNIFICADO.md);
+- [`ENSAYO-DORMIDAS-22-12.md`](ENSAYO-DORMIDAS-22-12.md);
+- la auditoría de las fichas 01–70 de la PR #257 (`docs/AUDITORIA-PILOTO.md`, del 17/12, sin fusionar): 1 terminada, 13 hechas y pendientes de aceptación, 22 parciales, 18 bloqueadas y 16 sin empezar.
+
+**Niveles:** los de la sección 1 del plan. Aquí «validado» significa probado en Preview conectada, en el sandbox o en Producción con datos ficticios; una prueba solo en local o en CI no cuenta.
+
+## 1. Validado con evidencia
+
+- **M01 Producción:**
+  - encendido el 21/12 para un solo local (Casa Prueba M01), con Stripe en modo de prueba;
+  - humo 1–4: pedido `R0D5BC5A693` cobrado 12,00 € y recogido, con un solo aviso de Stripe y una sola entrada en cocina.
+- **M02 (partes):**
+  - #256: reintento y respuesta perdida sin duplicados, y firma alterada 401;
+  - #258: retirada de cocina con la carta abierta.
+  - Las dos, en Preview conectada el 21/12.
+- **Ensayo de lo dormido, 22/12, en Preview y sandbox, 23/23:**
+  - M03: QR por mesa con destino actual y escaneo anotado;
+  - M08: mesa que pide ayuda, sin duplicados;
+  - C05: lista de espera;
+  - M17: regla de 90 minutos e historial;
+  - aislamiento entre dueños;
+  - M06, M18 y M20 se ejecutan en el Postgres real, pero solo con `service_role`.
+- **M04, lector de la foto y acceso desde el Studio:** Preview 5/5 con `M04_TEST` (#305); apagado comprobado después.
+- **Lo dormido sigue apagado en Producción:** comprobado el 22/12 (M04) y el 23/12 (M04 y M09).
+
+## 2. CI verde (o pruebas en local), sin probar en Preview ni en un local real
+
+- **M04, cierre del alta (#307):**
+  - varias fotos y métrica de la ficha;
+  - QR de la carta pública;
+  - informe M05 desde el alta;
+  - fallos corregidos de «Mis fotos» y de los alérgenos «sin confirmar».
+- **M09, primer tramo (#308):** repetir mi pedido con la carta de hoy, y retraso y cancelación explicados en el seguimiento.
+- **M13** configurador «monta tu plato» (`CONFIGURADOR_TEST`) y la **lista única de alérgenos** (#306).
+- **Paneles de Studio con sesión de dueño:** QR y NFC (M15), avisos de mesa, lista de espera, libro de reservas, club que vuelve, volver a invitar, resumen semanal, Herramientas comerciales (C10–C12) e informe M05. Las rutas están probadas, los paneles con sesión no.
+- **M06, M18 y M20 con datos:** solo en PGlite, porque el sandbox no tiene pedidos cobrados.
+- **FS01–FS19:** código en `main` con pruebas; las de servidor, solo en el sandbox. FS19 es solo un contrato.
+- **Fichas 01–70:** 13 «hechas, pendientes de aceptación» según la auditoría de #257 (sin fusionar).
+
+## 3. Decisión de Juan
+
+1. **Lote de documentación** (esta PR), y #257, #196 y #255 cuando Muse las audite.
+2. **M16, legal y cookies:** razón social, NIF/CIF, domicilio, correo, dominio y quién revisa los textos. Sin eso no se publica.
+3. **M10, oferta:** precio 29/49/79 €/mes provisional (21/12). Faltan IVA, permanencia y qué módulos entran en cada plan.
+4. **Stripe:** cuándo se pasa a clave real, y la cuenta de pagos del local.
+5. **M09:**
+   - si el historial de pedidos necesita un permiso aparte;
+   - el pedido desde la mesa (migración de un modo «en mesa»);
+   - el estado separado por barra y cocina.
+6. **M04:** fotos de cartas reales del piloto, para medir el lector y las correcciones.
+7. **M11** (base legal de la prospección y Krabat), **M12** (cuentas de empresa de WhatsApp e Instagram, y clave del AI Gateway), **M14** (herramienta y permiso para generar vídeo) y **M19** (cuándo se construye la reserva pública).
+8. **Limpieza:**
+   - borrar en Vercel `M04_TEST` y las 7 variables del ensayo, que están a `0` con la nota «borrar»;
+   - rotar el «bypass»;
+   - volver a hacer privado el repositorio;
+   - activar la protección de contraseñas filtradas en Supabase;
+   - revisar la app externa autorizada el 17/12.
+9. **Piloto:** elegir el local, los responsables de sala y cocina, el alcance y el horario de soporte; confirmar la carta, los alérgenos y los derechos de las imágenes.
+
+## 4. Bloqueante para vender
+
+Sin esto no se puede cobrar a un restaurante real:
+
+1. **Legal (M16):** páginas legales y banner de cookies con los datos reales del titular, revisados. Hoy está en la rama `feat/legal-cookies-calc`, con 9 datos por rellenar.
+2. **Oferta cerrada (M10):** precio definitivo con IVA, permanencia y módulos por plan. Hoy es provisional y no se publica.
+3. **Cobro real:** Stripe con clave real y alta de la cuenta de pagos del local. Además, factura, renovación, impago y devolución, probados en Stripe de prueba (P2 de la auditoría de #257).
+4. **Aceptación del piloto en un local real (M02 y fichas 01–15):**
+   - permisos (02), restauración (03), privacidad (04) y publicación controlada (05, #196);
+   - una retirada en menos de un minuto;
+   - diez cambios seguidos coherentes en la web, el QR y la carta impresa;
+   - alérgenos revisados por cocina;
+   - formación y conformidad del local.
+5. **Encender por local lo que se venda:** cada pieza dormida (M03, M04, M05, M06, M08, M09, M13, M17, M18, M20, C05, C06…) necesita su migración candidata aplicada en Producción, que solo se hace con la orden de Juan, y su interruptor.
+6. **Seguridad de la cuenta:** repositorio privado, «bypass» rotado y protección de contraseñas filtradas activada.
+7. **Soporte:** responsable, horario, registro de incidencias, copia y plan de reversión (05).
+
+**No bloquea la venta del primer plan (carta, QR, impresión y alérgenos):** M11, M12, M14, M15, M19 y M21, el pedido desde la mesa ni el estado por barra. Son de las fases 3 a 5.
+
+## Siguiente tarea exacta
+
+- **Sin decisión de Juan:** repetir el ensayo de Preview para M04 (cierre del alta), M05 desde el alta y M09, con `M04_TEST` y `M09_TEST` solo en una rama, datos ficticios y limpieza al terminar. Así pasan del punto 2 al 1.
+- **Con su OK:** el piloto en un local real (punto 4.4).

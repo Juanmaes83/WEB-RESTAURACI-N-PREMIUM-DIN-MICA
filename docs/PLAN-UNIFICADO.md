@@ -1,4 +1,6 @@
-# Plan unificado · objetivos y relevo (actualizado el 22/12/2026, noche)
+# Plan unificado · objetivos y relevo (actualizado el 23/12/2026)
+
+> **23/12:** #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09, primer tramo) **fusionadas** (`6aac308`, `bb2ba76`), dormidas. **Qué falta para terminar y para vender:** [`QUE-FALTA-23-12.md`](QUE-FALTA-23-12.md).
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
@@ -79,7 +81,7 @@ Va aquí el antiguo **objetivo B (pago completo):**
 
 La rama `feat/reservations-prepaid-pricing` es material de partida de M17, nunca una fusión automática.
 
-**M09, primer tramo (23/12, PR en borrador, rama `m09/repetir-pedido`, dormido con `M09_TEST`):**
+**M09, primer tramo (#308, fusionada el 23/12, `bb2ba76`, dormido con `M09_TEST`):**
 - «Repetir mi pedido» en «Mi cuenta», con los precios y los alérgenos de hoy;
 - en el seguimiento, el retraso se dice con honestidad y la cancelación se explica;
 - sin migraciones; detalle en [`M09-REPETIR-Y-ESTADO.md`](M09-REPETIR-Y-ESTADO.md);
@@ -194,7 +196,7 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Lector real en local, con una carta ficticia: limpia 12/12 nombres y 11/11 precios; con «foto» mala, 11/12 y 10/11.
     - **Preview 5/5** con el lector real y `M04_TEST` solo en la rama: 12 platos leídos en unos 2 s y añadidos ocultos y en borrador. Después, `M04_TEST=0` y comprobado que vuelve a estar apagada.
     - Las dos condiciones de Juan para usarla están cumplidas en ensayo. Falta medir con cartas reales del piloto.
-  - **Cuarto tramo, cierre del alta (23/12, PR en borrador, rama `m04/cierre-alta`):**
+  - **Cuarto tramo, cierre del alta (#307, fusionada el 23/12, `6aac308`):**
     - varias fotos de una vez y botón propio en español;
     - métrica de la ficha (tiempo y correcciones por carta), guardada en el navegador;
     - QR de la carta pública al terminar si el local tiene web en la nube; si no, se dice y no se inventa.

@@ -109,7 +109,7 @@ Lo decidió Juan el 22/12: lector **local con `tesseract.js`**, en ensayo. Un se
 - Capturas en local, sin subir: `output/m04-preview/` (foto leída, revisada, añadida y 390 px).
 - **Pulido pendiente:** el botón nativo de archivo sale en el idioma del navegador («Choose File» en la prueba). Se puede cambiar por un botón propio en español.
 
-## Cierre del alta (cuarto tramo, 23/12, en rama)
+## Cierre del alta (cuarto tramo, #307, fusionada el 23/12)
 
 La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha nazca con su QR listo para imprimir», la métrica «tiempo desde la foto hasta la ficha publicada y número de correcciones por carta», y el botón en español.
 
