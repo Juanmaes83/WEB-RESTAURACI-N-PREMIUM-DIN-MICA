@@ -71,3 +71,9 @@
 - Funciones solo candidatas (`supabase/candidates/restaurant_waitlist.sql`). Trae main (Lote A) sin conflictos.
 - **Queda a la vista:** `espera.html` existe en la web, sin enlaces; sin el interruptor solo enseña el aviso.
 - `c05-espera-pg` 12/12, `c05-espera-ui` 5/5, `restaurant-cloud-preview-e2e` en verde.
+
+## Arreglo tras el ensayo en Preview (22/12/2026)
+
+- En la Preview del ensayo (`ensayo/dormidas-22-12`, sandbox) la página de espera pintaba un «null» suelto bajo la explicación cuando no había mensaje.
+- Causa: `replaceChildren` recibía `null` y lo convertía en texto. Ahora el mensaje solo entra si existe.
+- `c05-espera-ui` comprueba que no aparece: falla sin el arreglo y pasa con él (5/5).

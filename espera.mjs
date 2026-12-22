@@ -51,7 +51,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
       status.dataset.state='failed'};
     root.replaceChildren(h('h1',{},`Lista de espera · ${name}`),
       h('p',{},'Si el local está completo, apúntate y te avisamos aquí cuando haya mesa. El orden es el de llegada; no damos horas.'),
-      message?h('p',{},message):null,form,status);
+      ...(message?[h('p',{},message)]:[]),form,status);
   }
   function show(e){
     status.textContent='';delete status.dataset.state;
