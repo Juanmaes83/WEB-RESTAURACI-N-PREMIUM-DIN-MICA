@@ -34,6 +34,14 @@ export function unavailableText(error){
 }
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
 
+/* dormido: solo se monta si el servidor lo enciende (RESERVATIONS_BOOK_TEST, nunca en Producción); cualquier duda = apagado */
+export async function enabled({token,projectId,fetchImpl=fetch}){
+  try{
+    const r=await fetchImpl('/api/kitchen',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${await token()}`},
+      body:JSON.stringify({action:'reservations-status',restaurantId:projectId})});
+    const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true;
+  }catch{return false}
+}
 export function mount(panel,{request,projectId,date=today()}){
   if(!panel||panel.querySelector('[data-reservations]'))return;
   const box=h('section',{class:'rs-bill','data-reservations':'','aria-labelledby':'rs-res-title'});panel.append(box);

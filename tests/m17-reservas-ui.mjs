@@ -4,7 +4,9 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
-import {summarize,conflict,until,NEXT,unavailableText} from '../studio-reservations.mjs';
+import {summarize,conflict,until,NEXT,unavailableText,enabled} from '../studio-reservations.mjs';
+import {reservationsBookEnabled} from '../server/commerce-http.mjs';
+import {readFileSync} from 'node:fs';
 
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 await ok('resumen: canceladas y no-shows no cuentan cubiertos',async()=>{
@@ -89,6 +91,20 @@ await ok('sin la tabla en el entorno: aviso claro y nada más',async()=>{
   const {p,errs}=await open({width:390,height:844},{missing:true});
   assert.match(await p.locator('[data-reservations]').innerText(),/aún no está activado/);
   assert.equal(await p.locator('[data-res-form]').count(),0);assert.deepEqual(errs,[]);await p.close();
+});
+await ok('dormido: el servidor solo lo enciende con RESERVATIONS_BOOK_TEST=1 fuera de Producción; Studio, ante cualquier duda, no lo monta',async()=>{
+  assert.equal(reservationsBookEnabled({}),false);assert.equal(reservationsBookEnabled({RESERVATIONS_BOOK_TEST:'1',VERCEL_ENV:'production'}),false);
+  assert.equal(reservationsBookEnabled({RESERVATIONS_BOOK_TEST:'true',VERCEL_ENV:'preview'}),false);
+  assert.equal(reservationsBookEnabled({RESERVATIONS_BOOK_TEST:'1',VERCEL_ENV:'preview'}),true);
+  const seen=[];const f=(status,body)=>async(url,init)=>{seen.push([url,JSON.parse(init.body),init.headers.Authorization]);
+    if(status==='throw')throw new Error('red');return {ok:status<400,json:async()=>body}};
+  const T={token:async()=>'tk',projectId:'p1'};
+  assert.equal(await enabled({...T,fetchImpl:f(200,{ok:true,enabled:true})}),true);
+  assert.deepEqual(seen[0],['/api/kitchen',{action:'reservations-status',restaurantId:'p1'},'Bearer tk']);
+  for(const [s,b] of [[200,{ok:true,enabled:false}],[200,{ok:true}],[200,{ok:true,enabled:'true'}],[401,{ok:false}],[503,{ok:true,enabled:true}],['throw',null]])
+    assert.equal(await enabled({...T,fetchImpl:f(s,b)}),false,JSON.stringify([s,b]));
+  assert.match(readFileSync(new URL('../restaurant-cloud-preview.js',import.meta.url),'utf8'),/if \(await m\.enabled\(\{token, projectId:draft\.id\}\)\) m\.mount\(panel/);
+  assert.match(readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8'),/action==='reservations-status'\)return send\(res,\{status:200,ok:true,enabled:reservationsBookEnabled\(\)\}\)/);
 });
 await b.close();server.close();
 console.log(`m17-reservas-ui: ${n}/${n} PASS`);

@@ -8,6 +8,7 @@ on:
       - 'reservations-ledger-ui.js'
       - 'prepayment.js'
       - 'reservas-ensayo.js'
+      - 'server/commerce-http.mjs'
       - 'operations.css'
       - 'reservas-base.css'
       - 'class41-reservations-*.js'

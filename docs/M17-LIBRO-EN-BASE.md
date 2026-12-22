@@ -84,3 +84,11 @@
    - si se pide teléfono o correo, lo que exige consentimiento.
 3. **Avisos al cliente,** cuyo canal está por decidir. WhatsApp, solo el oficial.
 4. **Cuándo pasa a `migrations/`.**
+
+## Dormido en Producción (Lote D, 22/12/2026)
+
+- Interruptor de servidor `RESERVATIONS_BOOK_TEST=1`, apagado por defecto y nunca en Producción (`reservationsBookEnabled` en `server/commerce-http.mjs`, acción `reservations-status` de `/api/kitchen`, con sesión).
+- Studio pregunta antes de montar el panel «Reservas»; ante cualquier duda (apagado, 401, error de red) no lo monta. Ya no aparece el aviso «aún no está activado».
+- El interruptor gobierna la interfaz; los datos los protege la base (RLS de la candidata). La tabla es candidata y no se aplica en Producción.
+- Trae #290 dormida (`?reservas=ensayo`) y main (Lote A), sin conflictos.
+- `m17-reservas-ui` 8/8, `m17-reservas-pg` 11/11, `operations` 10/10, `restaurant-cloud-preview-e2e` en verde.
