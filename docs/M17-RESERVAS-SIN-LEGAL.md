@@ -56,4 +56,4 @@ El workflow nuevo `m17-reservas.yml` falla si algún archivo de legal aparece en
 - Mientras el servidor no contesta, la página está oculta y la interfaz no arranca (`reservations-ledger-ui.js` y `prepayment.js` esperan al evento `reservas:ensayo`). Error, respuesta dudosa o sin red → apagada.
 - `localhost` sigue encendiéndose solo con la dirección, para el desarrollo y las pruebas.
 - Prueba nueva `tests/m17-ensayo.mjs` (16/16): ruta del servidor; localhost; Producción (503), dominio propio, respuesta dudosa y sin red; Preview encendido; respuesta diferida.
-- Para probarla en Preview hace falta poner `RESERVAS_ENSAYO_TEST=1` solo en Preview (decisión de Juan). Sin ella, también en Preview sigue apagada.
+- **`RESERVAS_ENSAYO_TEST=1` puesta solo en Preview** el 22/12, por decisión de Juan. **En Producción no hay nada**: allí sigue apagada aunque se ponga `?reservas=ensayo`.
