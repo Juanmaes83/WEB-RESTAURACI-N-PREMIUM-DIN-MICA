@@ -78,6 +78,8 @@ const join=async(p,guest,party)=>{await p.locator('#es-guest').fill(guest);await
 await ok('flujo completo · cerrada, se abre, dos clientes en cola, oferta única, «voy», sentado y medición',async()=>{
   const S=await staff({width:1280,height:900});
   const A=await client({width:390,height:844}),B=await client({width:390,height:844});
+  /* 22/12: sin mensaje, la página no pinta «null» (visto en la Preview del ensayo) */
+  assert.doesNotMatch(await A.p.locator('main').innerText(),/\bnull\b/);
   await join(A.p,'Ana',2);
   assert.match(await A.p.locator('[role=status]').innerText(),/cerrada/);
   assert.match(await S.p.locator('[data-wait-summary]').innerText(),/Cerrada · 0 esperando/);
