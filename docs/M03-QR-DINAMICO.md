@@ -49,5 +49,9 @@
 - **Código de 16 hexadecimales** (64 bits), puesto por la base. La página de salto y el servidor rechazan cualquier otro formato.
 - **Tope del registro de escaneos:** como mucho 30 por código cada 10 minutos y 5000 por local al día. Pasado el tope, o si el registro falla, el QR **abre igual**: solo deja de anotarse el escaneo (`logged:false`). Probado con un fallo forzado del registro.
 - **Retirar mesa sin borrar:** `retired_at`. La mesa sale de la lista y se ve en «Mesas retiradas». Su papel sigue abriendo, pero siempre la carta del local; su nombre queda libre y se puede recuperar si no hay otra activa con el mismo nombre.
-- **Clasificación para fusionar:** **no está dormida.** Necesita aplicar `restaurant_qr_codes.sql` en Producción para funcionar. Al fusionar, Studio de Producción enseñaría el panel con «Los QR de mesa aún no están activados en este entorno» y `q.html` quedaría publicada (sin códigos, abre la carta).
+- **Dormida (decisión de Juan, 22/12):** interruptor de servidor `RESTAURANT_QR_TEST=1`, apagado por defecto y **nunca en Producción** (`VERCEL_ENV=production` lo ignora). Sin él:
+  - `POST /api/quotes {action:'qr'}` responde 404 `qr` y no toca la base: `q.html` abre la carta del local;
+  - `{action:'qr-status'}` responde `enabled:false` y Studio **no monta** el panel «QR de mesa» (ni pide nada a `restaurant_qr_*`);
+  - la migración sigue solo como candidata (`supabase/candidates/restaurant_qr_codes.sql`): fusionar no aplica nada.
+- **Queda a la vista al fusionar:** el archivo `q.html` existe en la web, sin enlace desde ningún sitio y sin códigos impresos; quien lo abra a mano va a la carta del local (o a «código no válido» sin local).
 - **Sin probar:** la concurrencia real del tope (PGlite es una sola conexión) y la Preview con este commit.

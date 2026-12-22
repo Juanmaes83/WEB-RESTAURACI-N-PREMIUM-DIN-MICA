@@ -7,6 +7,10 @@ const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const CODE=/^[0-9a-f]{16}$/;   /* 16 hex, lo pone la base */
 export const DESTINATIONS=Object.freeze(['carta','opinion','cuenta']);
 
+/* Interruptor (Lote B, 22/12): apagado por defecto y nunca en Producción. Sin él, la ruta no resuelve
+   (q.html abre la carta) y Studio no enseña el panel. Las tablas siguen siendo candidatas. */
+export const qrEnabled=(env=process.env)=>env.RESTAURANT_QR_TEST==='1'&&env.VERCEL_ENV!=='production';
+
 export function destinationUrl(destination,projectId){
   if(!UUID.test(String(projectId||'')))return null;
   const id=encodeURIComponent(projectId);

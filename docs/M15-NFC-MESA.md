@@ -34,3 +34,8 @@
 1. **Contar NFC aparte del QR.** Hoy un toque NFC cuenta como un escaneo más de la mesa, sin distinguirlo. Separarlo exige un dato más en la base de M03.
 2. **Si se vende la etiqueta física** (proveedor, precio, placa con QR y NFC como la de Coloz) o solo se ofrece grabarla.
 3. **Bloquear la etiqueta tras grabarla:** evita que la reescriban, pero ya no se podría corregir.
+
+## Dormida en Producción (Lote B, 22/12/2026)
+
+- El botón NFC vive dentro del panel «QR de mesa» de M03, que solo se monta con `RESTAURANT_QR_TEST=1` (apagado por defecto y nunca en Producción). Sin él, no hay botón ni panel.
+- Sin migración propia: usa la candidata de M03, que no se aplica al fusionar.

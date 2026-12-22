@@ -22,6 +22,12 @@ export async function nfcWrite(url,{NDEF=globalThis.NDEFReader,timeoutMs=30000}=
   finally{clearTimeout(t)}
 }
 const NFC_MSG={permission:'Sin permiso para usar NFC en este móvil.',timeout:'No se acercó ninguna etiqueta a tiempo.',failed:'No se pudo grabar la etiqueta. ¿Está bloqueada o es de otro tipo?'};
+/* dormido por defecto: el panel solo se monta si el servidor dice que el QR de mesa está encendido */
+export async function enabled({projectId,fetchImpl=fetch}={}){
+  try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:projectId,action:'qr-status'})});
+    const d=await r.json();return r.ok&&d.ok===true&&d.enabled===true}catch{return false}
+}
 export function countScans(rows){const out={};for(const r of rows||[])out[r.code]=(out[r.code]||0)+1;return out}
 
 function loadQr(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((ok,ko)=>{const s=document.createElement('script');s.src='./vendor/qrcode-generator.js';s.onload=()=>ok(window.qrcode);s.onerror=ko;document.head.append(s)})}

@@ -105,7 +105,7 @@ await ok('servicio: URL del destino, código de otro local rechazado, local sin 
   assert.equal(destinationUrl('rara',R1),`/?restaurantSite=${R1}&carta=lectura`);
   assert.equal(printedUrl('https://x.es',code1,R1),`https://x.es/q.html?c=${code1}&r=${R1}`);
 });
-await ok('ruta POST /api/quotes action qr: apagada sin COMMERCE_ENABLED; encendida resuelve con no-store',async()=>{
+await ok('ruta POST /api/quotes action qr: apagada sin COMMERCE_ENABLED o sin RESTAURANT_QR_TEST; nunca en Producción; encendida resuelve con no-store',async()=>{
   await asService();
   const res=()=>{const r={headers:{},statusCode:0,body:'',setHeader(k,v){r.headers[k.toLowerCase()]=v},end(b){r.body=b}};return r};
   const call=async(body,envs={})=>{const keep={...process.env};Object.assign(process.env,envs);const r=res();
@@ -114,7 +114,16 @@ await ok('ruta POST /api/quotes action qr: apagada sin COMMERCE_ENABLED; encendi
     return {status:r.statusCode,cache:r.headers['cache-control'],...JSON.parse(r.body)}};
   assert.equal((await call({restaurantId:R1,action:'qr',code:code2})).reason,'compra desactivada');
   H.setRpcFactory(()=>rpc);
-  const on={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'};
+  /* interruptor apagado (por defecto): no resuelve, q.html abre la carta; el estado dice apagado */
+  const off={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'};
+  assert.deepEqual([(await call({restaurantId:R1,action:'qr',code:code2},off)).status,(await call({restaurantId:R1,action:'qr',code:code2},off)).reason],[404,'qr']);
+  assert.equal((await call({restaurantId:R1,action:'qr-status'},off)).enabled,false);
+  /* en Producción, ni con el interruptor */
+  const prod={COMMERCE_ENABLED:'1',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTION_RESTAURANTS:R1,VERCEL_ENV:'production',RESTAURANT_QR_TEST:'1'};
+  assert.notEqual((await call({restaurantId:R1,action:'qr-status'},prod)).enabled,true);
+  assert.notEqual((await call({restaurantId:R1,action:'qr',code:code2},prod)).status,200);
+  const on={COMMERCE_ENABLED:'1',VERCEL_ENV:'preview',RESTAURANT_QR_TEST:'1'};
+  assert.equal((await call({restaurantId:R1,action:'qr-status'},on)).enabled,true);
   const r=await call({restaurantId:R1,action:'qr',code:code2},on);
   assert.deepEqual([r.status,r.ok,r.url,r.cache],[200,true,`/opinion.html?r=${R1}`,'no-store']);
   assert.equal((await call({restaurantId:R2,action:'qr',code:code2},on)).status,404);
