@@ -50,6 +50,17 @@ ok('informe · horario, dirección y contacto: faltan o son de ejemplo → mejor
   const both=A.audit({visit:{},dishes:[{name:'B',price:'',short:'',allergens:''}]}).improvements.map(x=>x.id);
   assert.deepEqual(both,['precio','alergenos','visita']);
 });
+ok('informe · alérgenos «sin confirmar» (M04) o «pendiente de revisión» cuentan como sin confirmar; los confirmados no',()=>{
+  const v={service:'13:00',address:'Calle Mayor 1',contact:'600 000 000'};
+  const dish=(name,extra)=>({name,price:9,short:'x',image:'a.webp',...extra});
+  const m=A.audit({visit:v,dishes:[
+    dish('Croquetas',{allergens:'Alérgenos sin confirmar: pregunta al equipo',allergensStatus:'sin-confirmar-visible'}),
+    dish('Pulpo',{allergens:'Moluscos',allergensStatus:'confirmado'}),
+    dish('Arroz',{allergens:'Pendiente de revisión de cocina'}),
+    dish('Tarta',{allergens:'Gluten, Huevos, Lácteos'})]}).improvements;
+  assert.equal(m.length,1);assert.equal(m[0].id,'alergenos');assert.deepEqual(m[0].dishes,['Croquetas','Arroz']);
+  assert.match(m[0].title,/^2 platos no tienen los alérgenos confirmados$/);
+});
 ok('informe · carta vacía no rompe',()=>assert.deepEqual(A.audit({visit:{service:'x',address:'y',contact:'z'}}).improvements,[]));
 
 /* 2 · oferta */

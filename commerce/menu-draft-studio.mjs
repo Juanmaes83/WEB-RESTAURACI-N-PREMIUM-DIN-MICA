@@ -3,8 +3,13 @@
    nombre, precio, alérgenos (los 14 de la UE, nunca adivinados) y repetidos. «Añadir a la carta» solo se habilita
    con todo revisado. Los platos entran OCULTOS en la web (`enabled:false`) y en borrador del catálogo FS02: no se
    publica nada desde aquí. El borrador de la revisión se guarda en este navegador para no perderlo al recargar.
-   Foto (22/12): se lee en este dispositivo con tesseract.js (menu-ocr.mjs) y el texto pasa al mismo borrador. */
-import {draftFromText,review,blockers,toStudio,priceText,EU_ALLERGENS} from './menu-draft.mjs';
+   Foto (22/12): se lee en este dispositivo con tesseract.js (menu-ocr.mjs) y el texto pasa al mismo borrador.
+   Cierre del alta (23/12): varias fotos de una vez; al añadir, resumen con la métrica de la ficha (tiempo y correcciones,
+   guardada en este navegador) y el QR de la carta pública del local, el mismo enlace estable que el QR de la carta (#258).
+   Sin web en la nube no hay QR: se dice, no se inventa una dirección.
+   M05: el mismo alta deja el primer borrador del informe de mejoras (menu-audit.js) de esa carta; una persona lo
+   revisa y firma en la hoja de visita antes de entregarlo. */
+import {draftFromText,review,blockers,toStudio,priceText,metrics,EU_ALLERGENS} from './menu-draft.mjs';
 import {normalizeAdmin} from './catalog-admin.mjs';
 import {slug} from './catalog.mjs';
 import {readPhoto,confidenceNote} from './menu-ocr.mjs';
@@ -15,6 +20,31 @@ const el=(tag,cls,txt)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(
 const brand=()=>slug(get('brand.name')||'local');
 const draftKey=()=>`restaurant.m04.draft.${brand()}`;
 const catMark=()=>`restaurant.fs02.catalog.${brand()}`;
+const metricsKey=()=>`restaurant.m04.metrics.${brand()}`;
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/* la carta pública del local en la nube (Studio con cuenta: ?cloud=1&restaurant=<id>); en ensayo no hay → null */
+export function publicMenuUrl(loc=W.location){
+  try{const p=new URLSearchParams(loc.search);const id=p.get('restaurant');
+    if(p.get('cloud')!=='1'||!UUID.test(id||''))return null;
+    const u=new URL('/',loc.origin);u.searchParams.set('restaurantSite',id);u.searchParams.set('carta','lectura');return u.href}catch{return null}
+}
+/* «4 min 05 s», «35 s» */
+export function durationText(s){
+  if(!Number.isFinite(s))return '';const m=Math.floor(s/60),r=s%60;return m?`${m} min ${String(r).padStart(2,'0')} s`:`${r} s`;
+}
+let auditLib=null;
+function loadAudit(){
+  if(W.RestaurantMenuAudit)return Promise.resolve(W.RestaurantMenuAudit);
+  auditLib??=new Promise((ok,ko)=>{const s=D.createElement('script');s.src='/menu-audit.js';s.onload=()=>ok(W.RestaurantMenuAudit);s.onerror=e=>{auditLib=null;ko(e)};D.head.append(s)});
+  return auditLib;
+}
+let qrLib=null;
+function loadQr(){
+  if(W.qrcode)return Promise.resolve(W.qrcode);
+  qrLib??=new Promise((ok,ko)=>{const s=D.createElement('script');s.src='/vendor/qrcode-generator.js';s.onload=()=>ok(W.qrcode);s.onerror=e=>{qrLib=null;ko(e)};D.head.append(s)});
+  return qrLib;
+}
 const FLAG={'precio-ilegible':'Precio ilegible','plato-del-dia':'Del día / según mercado','varios-precios':'Dos precios en la línea',
   'revisar-texto':'Revisa el texto','repetido':'Repetido'};
 const STATUS={'sin-confirmar':'Alérgenos sin confirmar','sin-confirmar-visible':'Se mostrará «alérgenos sin confirmar»','confirmado':'Alérgenos confirmados'};
@@ -30,9 +60,14 @@ export function mount(panel){
   const box=el('section','fs-admin fs-m04-admin');box.setAttribute('aria-labelledby','fs-m04-title');box.dataset.m04='';
   const h=el('h4','fs-admin-title','Alta desde la carta · ensayo');h.id='fs-m04-title';
   const help=el('p','fs-admin-help','Haz una foto de tu carta o pega su texto. Revisa cada plato: nada se inventa y los alérgenos los confirmas tú. Los platos entran ocultos y en borrador; se hacen visibles después, plato a plato.');
-  const photoL=el('label','fs-m04-photo');const photo=el('input');photo.type='file';photo.accept='image/*';photo.setAttribute('capture','environment');
-  photo.setAttribute('aria-label','Foto de la carta');photoL.append(el('span','','Leer una foto de la carta'),photo);
-  const photoNote=el('p','fs-admin-help','La foto se lee en este dispositivo y no se sube. La primera vez se descarga el lector (unos MB).');
+  /* botón propio en español: el nativo sale en el idioma del navegador («Choose File»). Es un botón de verdad que abre
+     el selector; el control sigue accesible por su nombre. data-mf-own: la foto de la carta no es una imagen de plato,
+     así que «Mis fotos» (restaurant-photo-library.js) no debe interceptar el clic y abrir su biblioteca en lugar de la cámara */
+  const photoL=el('div','fs-m04-photo');const photo=el('input','fs-m04-file');photo.type='file';photo.accept='image/*';photo.multiple=true;
+  photo.setAttribute('capture','environment');photo.setAttribute('aria-label','Foto de la carta');photo.setAttribute('data-mf-own','');photo.tabIndex=-1;
+  const pick=el('button','fs-m04-photo-btn','Elegir fotos de la carta');pick.type='button';pick.onclick=()=>photo.click();
+  photoL.append(pick,photo);
+  const photoNote=el('p','fs-admin-help','Una o varias fotos (una por página). Se leen en este dispositivo y no se suben. La primera vez se descarga el lector (unos MB).');
   const src=el('textarea','fs-m04-text');src.rows=8;src.setAttribute('aria-label','Texto de la carta');src.placeholder='ENTRANTES\nCroquetas de jamón 9,50 €\n…';
   const dateL=el('label','fs-m04-date','¿De cuándo es esta carta? ');const date=el('input');date.type='date';date.setAttribute('aria-label','Fecha de la carta');dateL.append(date);
   const read=el('button','','Leer la carta');read.type='button';
@@ -42,8 +77,9 @@ export function mount(panel){
   const pending=el('ul','fs-m04-blockers');
   const add=el('button','fs-admin-save','Añadir a la carta (oculto, en borrador)');add.type='button';add.disabled=true;
   const status=el('p','fs-admin-status');status.setAttribute('role','status');
+  const done=el('div','fs-m04-done');done.hidden=true;done.setAttribute('aria-live','polite');
   const actions=el('div','fs-admin-actions');actions.append(read);
-  box.append(h,help,photoL,photoNote,src,dateL,actions,quality,list,pendingT,pending,add,status);panel.append(box);
+  box.append(h,help,photoL,photoNote,src,dateL,actions,quality,list,pendingT,pending,add,status,done);panel.append(box);
   const say=t=>{status.textContent=t};
 
   let draft=null;
@@ -88,36 +124,78 @@ export function mount(panel){
     pending.replaceChildren(...b.slice(0,12).map(x=>el('li','',x.message)),...(b.length>12?[el('li','',`… y ${b.length-12} más.`)]:[]));
     add.disabled=b.length>0;
   }
-  const readText=(extra='')=>{
+  const readText=(extra='',{startedAt=Date.now(),photos=0}={})=>{
     if(draft&&!confirm('Ya hay una carta en revisión. ¿Empezar de nuevo con este texto?'))return;
-    draft=draftFromText(src.value,{menuDate:date.value});keep();render();
+    done.hidden=true;
+    draft=draftFromText(src.value,{menuDate:date.value,startedAt,photos});keep();render();
     const n=draft.sections.reduce((a,s)=>a+s.items.length,0);
     say((n?`${n} ${n===1?'plato leído':'platos leídos'}. Revísalos uno a uno.`:'No se ha leído ningún plato.')+(extra?' '+extra:''));
   };
   read.onclick=()=>readText();
   photo.onchange=async()=>{
-    const f=photo.files&&photo.files[0];if(!f)return;
-    photo.disabled=true;read.disabled=true;say('Leyendo la foto en este dispositivo…');
+    const files=[...(photo.files||[])].slice(0,8);if(!files.length)return;
+    const t0=Date.now();photo.disabled=true;pick.disabled=true;read.disabled=true;
+    const tag=i=>files.length>1?`foto ${i+1} de ${files.length}`:'la foto';
     try{
-      const r=await readPhoto(f,{onProgress:p=>say(`Leyendo la foto en este dispositivo… ${p} %`)});
-      src.value=r.text.trim();
-      if(!src.value){say('No se ha leído texto en la foto. Prueba otra con más luz, de frente y con la carta entera.');return}
-      readText(confidenceNote(r.confidence));
+      /* una tras otra (un solo lector a la vez en el móvil); el texto de cada página va seguido */
+      const texts=[];let conf=100;
+      for(const [i,f] of files.entries()){
+        say(`Leyendo ${tag(i)} en este dispositivo…`);
+        const r=await readPhoto(f,{onProgress:p=>say(`Leyendo ${tag(i)} en este dispositivo… ${p} %`)});
+        if(r.text.trim()){texts.push(r.text.trim());conf=Math.min(conf,Number(r.confidence)||0)}
+      }
+      src.value=texts.join('\n\n');
+      if(!src.value){say(files.length>1?'No se ha leído texto en ninguna foto. Prueba otras con más luz, de frente y con la carta entera.':'No se ha leído texto en la foto. Prueba otra con más luz, de frente y con la carta entera.');return}
+      const lost=files.length-texts.length;
+      readText([confidenceNote(conf),lost?`${lost} ${lost===1?'foto no tenía':'fotos no tenían'} texto legible.`:''].filter(Boolean).join(' '),{startedAt:t0,photos:files.length});
     }catch{say('No se ha podido leer la foto ahora (sin conexión para descargar el lector, o la imagen no es válida). Puedes pegar el texto.')}
-    finally{photo.disabled=false;read.disabled=false;photo.value=''}
+    finally{photo.disabled=false;pick.disabled=false;read.disabled=false;photo.value=''}
   };
   date.onchange=()=>{if(!draft)return;draft={...draft,menuDate:/^\d{4}-\d{2}-\d{2}$/.test(date.value)?date.value:''};keep();render()};
   add.onclick=()=>{
     const mark=(()=>{try{return normalizeAdmin(JSON.parse(localStorage.getItem(catMark())||'null'))}catch{return normalizeAdmin(null)}})();
     const conf=normalizeAdmin(get(CAT));const catalog=mark.revision>conf.revision?mark:conf;
-    const res=toStudio(draft,{dishes:get('dishes')||[],catalog});
+    const res=toStudio(draft,{dishes:get('dishes')||[],catalog});const m=metrics(draft);
     if(!res.ok){render();say('Aún falta revisar algo.');return}
     const C=W.RestaurantStudioConfig;if(!C?.patch){say('El Studio no está listo. Recarga e inténtalo de nuevo.');return}
     C.patch({dishes:res.dishes,[CAT]:res.catalog},{immediate:true});
     try{localStorage.setItem(catMark(),JSON.stringify(res.catalog))}catch{}
+    let history=[];try{history=JSON.parse(localStorage.getItem(metricsKey())||'[]');if(!Array.isArray(history))history=[]}catch{history=[]}
+    history=[...history,{...m,at:new Date().toISOString()}].slice(-20);try{localStorage.setItem(metricsKey(),JSON.stringify(history))}catch{}
     draft=null;keep();render();src.value='';
-    say(`${res.added} ${res.added===1?'plato añadido':'platos añadidos'} a la carta, ocultos y en borrador. Hazlos visibles en «Platos» cuando quieras.`);
+    say(res.added===1?'1 plato añadido a la carta, oculto y en borrador. Hazlo visible en «Platos» cuando quieras.':`${res.added} platos añadidos a la carta, ocultos y en borrador. Hazlos visibles en «Platos» cuando quieras.`);
+    showDone(m,history,res.dishes.slice(-res.added));
   };
+  /* resumen del alta: la métrica de la ficha y el QR de la carta pública */
+  function showDone(m,history,added=[]){
+    const sum=el('p','fs-m04-metric');sum.dataset.m04Metric='';
+    sum.textContent=[`Alta ${m.seconds!==null?'en '+durationText(m.seconds):'terminada'}: ${m.dishes} ${m.dishes===1?'plato':'platos'}`,
+      `${m.corrections} ${m.corrections===1?'corrección':'correcciones'}`,m.photos?`${m.photos} ${m.photos===1?'foto':'fotos'}`:'texto pegado'].join(' · ')+'.';
+    const prev=history.slice(0,-1).slice(-3).reverse();
+    const past=el('p','fs-admin-help');
+    past.textContent=prev.length?'Altas anteriores en este navegador: '+prev.map(x=>`${x.dishes} platos, ${x.corrections} corr.${x.seconds!==null?', '+durationText(x.seconds):''}`).join(' · ')+'. Si las correcciones no bajan con el uso, la lectura no está ayudando.':'';
+    const qrBox=el('div','fs-m04-qr');const report=el('div','fs-m04-report');report.dataset.m04Report='';
+    done.replaceChildren(el('h5','','Alta terminada'),sum,...(prev.length?[past]:[]),report,qrBox);done.hidden=false;
+    /* M05 · primer borrador del informe de mejoras de ESTA carta (los platos nuevos, como si ya fueran visibles) */
+    loadAudit().then(A=>{
+      const r=A.audit({brand:{name:get('brand.name')||''},visit:get('visit')||{},dishes:added.map(d=>({...d,enabled:true}))});
+      const ol=el('ol','fs-m04-report-list');
+      for(const x of r.improvements){const li=el('li');li.append(el('strong','',x.title),D.createTextNode(` — ${x.action}`));ol.append(li)}
+      report.replaceChildren(el('p','fs-m04-report-title','Primer informe de mejoras de esta carta (borrador)'),
+        r.improvements.length?ol:el('p','fs-admin-help','No se ven mejoras con los datos de esta carta. Revísala en persona.'),
+        el('p','fs-admin-help','Borrador: lo revisa y firma una persona en la hoja de visita antes de entregarlo al local. Sin cifras inventadas.'));
+    }).catch(()=>{report.remove()});
+    const url=publicMenuUrl();
+    if(!url){qrBox.append(el('p','fs-admin-help','El QR de la carta sale aquí cuando el local tenga su web en la nube (Studio con cuenta, en «Proyecto»). En ensayo no hay web pública a la que enlazar.'));return}
+    const note=el('p','fs-admin-help','QR de la carta pública: es el mismo enlace fijo de siempre, no se reimprime al cambiar la carta. Los platos nuevos aparecen cuando publiques la web y los hagas visibles.');
+    const img=el('img','fs-m04-qr-img');img.alt='QR de la carta pública';img.width=200;img.height=200;
+    const open=el('a','','Abrir la carta pública');open.href=url;open.target='_blank';open.rel='noopener';
+    const dl=el('a','fs-m04-qr-dl','Descargar el QR para imprimir');dl.download=`qr-carta-${brand()}.svg`;dl.hidden=true;
+    qrBox.append(note,img,open,dl);
+    loadQr().then(q=>{const c=q(0,'M');c.addData(url);c.make();
+      const svg='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.createSvgTag(6,24));img.src=svg;dl.href=svg;dl.hidden=false;img.dataset.qrUrl=url})
+      .catch(()=>{img.remove();qrBox.append(el('p','fs-admin-help','No se ha podido preparar el QR ahora. Abre la carta pública y vuelve a intentarlo.'))});
+  }
   render();
 }
 

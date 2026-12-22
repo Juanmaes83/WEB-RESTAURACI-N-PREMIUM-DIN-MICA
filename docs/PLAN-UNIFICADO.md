@@ -188,6 +188,14 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Lector real en local, con una carta ficticia: limpia 12/12 nombres y 11/11 precios; con «foto» mala, 11/12 y 10/11.
     - **Preview 5/5** con el lector real y `M04_TEST` solo en la rama: 12 platos leídos en unos 2 s y añadidos ocultos y en borrador. Después, `M04_TEST=0` y comprobado que vuelve a estar apagada.
     - Las dos condiciones de Juan para usarla están cumplidas en ensayo. Falta medir con cartas reales del piloto.
+  - **Cuarto tramo, cierre del alta (23/12, PR en borrador, rama `m04/cierre-alta`):**
+    - varias fotos de una vez y botón propio en español;
+    - métrica de la ficha (tiempo y correcciones por carta), guardada en el navegador;
+    - QR de la carta pública al terminar si el local tiene web en la nube; si no, se dice y no se inventa.
+    - **Fallo real corregido:** «Mis fotos» abría su biblioteca en lugar de la cámara al pulsar el control de M04.
+    - El mismo alta deja el borrador del informe de mejoras de M05.
+    - Corregido el informe: los alérgenos «sin confirmar» ya no cuentan como declarados.
+    - Pruebas: `m04-cierre-alta-e2e` 6/6; M04, M13, «Mis fotos», FS01, FS02 y class32, en verde en local.
 - **M07:** casi entero en `main`. **Contradicción con la ficha:** mandar a Google solo las buenas es filtrar reseñas y Google lo prohíbe. Se mantiene «lo mismo para todos».
 - **M10, M11, M12, M14, M19, C09/M21:** auditoría y diseño, sin código. M11 y M19 están bloqueadas por sus propias condiciones.
 - **M16:** la rama `feat/legal-cookies-calc` está preparada, con 9 datos del titular por rellenar. No se publica.
@@ -208,7 +216,7 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
 9. C09/M21: proveedor de dominios.
 10. M16: datos del titular.
 11. Borrar las 7 variables de ensayo en Vercel, y `M04_TEST` de la rama `m04/lector-foto` (vale «0»).
-12. ~~Una sola lista de alérgenos para M04 y M13~~: hecho en **#306** (en borrador), con `commerce/allergens.mjs`.
+12. ~~Una sola lista de alérgenos para M04 y M13~~: hecho en **#306**, fusionada el 22/12 (`5980fa6`), con `commerce/allergens.mjs`.
 13. ~~#305 y #304~~: fusionadas con el OK de Juan.
     - El lote se paró a las 20:05 UTC: el check «visita» de #305 se había cancelado al pasar su límite de 10 minutos, atascado instalando Chromium.
     - Con el permiso de Juan se relanzó una sola vez y quedó en verde: 25/25.

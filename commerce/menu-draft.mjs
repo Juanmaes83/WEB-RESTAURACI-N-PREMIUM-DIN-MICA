@@ -65,17 +65,22 @@ export function parseMenuText(text){
 }
 
 /* el borrador que revisa una persona: cada plato con sus marcas y alérgenos «sin confirmar» */
-export function draftFromText(text,{menuDate=''}={}){
+/* startedAt (ms) y photos: para la métrica de la ficha (tiempo de la foto a la carta y correcciones por carta) */
+export function draftFromText(text,{menuDate='',startedAt=null,photos=0}={}){
   const p=parseMenuText(text);let n=0;
   const sections=p.sections.map(s=>({id:slug(s.title)||'carta',title:s.title,items:s.items.map(it=>({
     id:`borrador-${++n}`,name:it.name,description:it.description,priceMinor:it.priceMinor,prices:it.prices,flags:it.flags,
     allergens:[],allergensStatus:'sin-confirmar',priceConfirmed:false,removed:false}))}));
-  return {quality:p.quality,message:p.message,menuDate:/^\d{4}-\d{2}(-\d{2})?$/.test(menuDate)?menuDate:'',sections,visibility:'draft'};
+  return {quality:p.quality,message:p.message,menuDate:/^\d{4}-\d{2}(-\d{2})?$/.test(menuDate)?menuDate:'',sections,visibility:'draft',
+    startedAt:Number.isFinite(startedAt)?startedAt:null,photos:Math.max(0,Math.trunc(Number(photos)||0)),corrections:0};
 }
 
-/* cambios de la persona revisora: nunca mutan el borrador */
+/* cambios de la persona revisora: nunca mutan el borrador.
+   Cuenta como CORRECCIÓN cambiar lo que se leyó (nombre, descripción, precio), quitar o recuperar un plato y marcarlo
+   «del día». Confirmar precio o alérgenos no es corregir: es la revisión obligatoria. */
 export function review(draft,itemId,change){
-  return {...draft,sections:draft.sections.map(s=>({...s,items:s.items.map(it=>{
+  let fixed=false;
+  const next={...draft,sections:draft.sections.map(s=>({...s,items:s.items.map(it=>{
     if(it.id!==itemId)return it;const x={...it};
     if(typeof change.name==='string')x.name=change.name.trim().slice(0,80);
     if(typeof change.description==='string')x.description=change.description.trim().slice(0,240);
@@ -85,7 +90,17 @@ export function review(draft,itemId,change){
     if(change.keepAllergensUnconfirmed===true){x.allergens=[];x.allergensStatus='sin-confirmar-visible'}
     if(change.removed!==undefined)x.removed=change.removed===true;
     if(change.daily===true){x.flags=[...new Set([...x.flags.filter(f=>f!=='precio-ilegible'),'plato-del-dia'])];x.priceMinor=null;x.priceConfirmed=true}
+    fixed=x.name!==it.name||x.description!==it.description||x.priceMinor!==it.priceMinor||x.removed!==it.removed||
+      (change.daily===true&&!it.flags.includes('plato-del-dia'));
     return x;})}))};
+  return fixed?{...next,corrections:(Number(draft.corrections)||0)+1}:next;
+}
+
+/* métrica de la ficha M04: platos que entran, correcciones y segundos desde que se empezó a leer */
+export function metrics(draft,now=Date.now()){
+  const dishes=draft.sections.reduce((a,s)=>a+s.items.filter(it=>!it.removed).length,0);
+  const seconds=Number.isFinite(draft.startedAt)&&now>=draft.startedAt?Math.round((now-draft.startedAt)/1000):null;
+  return {dishes,corrections:Number(draft.corrections)||0,seconds,photos:Number(draft.photos)||0,menuDate:draft.menuDate||''};
 }
 
 /* ¿se puede publicar? Lista de lo que falta, plato a plato. Sin fecha de la carta no se publica (precios viejos). */

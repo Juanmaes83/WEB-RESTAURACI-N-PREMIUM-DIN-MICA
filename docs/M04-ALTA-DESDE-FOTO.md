@@ -109,6 +109,46 @@ Lo decidió Juan el 22/12: lector **local con `tesseract.js`**, en ensayo. Un se
 - Capturas en local, sin subir: `output/m04-preview/` (foto leída, revisada, añadida y 390 px).
 - **Pulido pendiente:** el botón nativo de archivo sale en el idioma del navegador («Choose File» en la prueba). Se puede cambiar por un botón propio en español.
 
+## Cierre del alta (cuarto tramo, 23/12, en rama)
+
+La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha nazca con su QR listo para imprimir», la métrica «tiempo desde la foto hasta la ficha publicada y número de correcciones por carta», y el botón en español.
+
+- **Varias fotos de una vez** (hasta 8, una por página):
+  - se leen una tras otra, con un solo lector a la vez en el móvil;
+  - el texto de cada página va seguido y forma una sola carta;
+  - si una foto no tiene texto legible, se dice cuántas.
+- **Botón propio «Elegir fotos de la carta»**: el control nativo salía en el idioma del navegador («Choose File»). El control sigue accesible por su nombre.
+- **Fallo real corregido (venía de #305):**
+  - «Mis fotos» (`restaurant-photo-library.js`) intercepta cualquier clic en un control de imagen del Studio y abre su biblioteca.
+  - Por eso, al pulsar el control de M04, el dueño veía la biblioteca de fotos de platos y no la cámara.
+  - Las pruebas no lo cazaban, porque ponían los archivos sin hacer clic.
+  - Ahora el control lleva `data-mf-own`, la forma prevista de quedar fuera, y la prueba hace clic de verdad y exige que se abra el selector y no un diálogo.
+- **Métrica de la ficha** (modelo `metrics()` en `commerce/menu-draft.mjs`):
+  - `review` cuenta como **corrección** cambiar lo leído (nombre, descripción o precio), quitar o recuperar un plato y marcarlo «del día»;
+  - confirmar el precio o los alérgenos **no** cuenta: es la revisión obligatoria;
+  - el tiempo va desde que se empieza a leer (fotos elegidas o «Leer la carta») hasta «añadir»;
+  - se guarda en este navegador (`restaurant.m04.metrics.<local>`, las 20 últimas altas) y se muestran las 3 anteriores. Si las correcciones no bajan con el uso, la lectura no está ayudando, como pide la ficha.
+  - **No se envía a ningún sitio.**
+- **QR al terminar:**
+  - en el Studio con la nube (`?cloud=1&restaurant=<id>`), sale el QR de la carta pública `/?restaurantSite=<id>&carta=lectura`, el mismo enlace fijo que el QR de la carta (#258), con «Abrir la carta pública» y «Descargar el QR para imprimir» (SVG);
+  - usa `vendor/qrcode-generator.js`, ya en el repo;
+  - sin la nube (ensayo) **no se inventa una dirección**: se dice que el QR sale cuando el local tenga su web en la nube.
+- **El mismo alta deja el informe de mejoras (M05):**
+  - la ficha lo pide: «el mismo alta genera el informe de mejoras»;
+  - el resumen muestra el borrador del informe (`menu-audit.js`, el mismo de la hoja de visita) de los platos recién añadidos, como si ya fueran visibles: como mucho tres mejoras, sin cifras;
+  - es solo un borrador, y una persona lo revisa y firma en la hoja de visita antes de entregarlo.
+- **Fallo del informe corregido:**
+  - el informe daba por declarados los alérgenos que M04 deja «Alérgenos sin confirmar: pregunta al equipo», y también los «pendiente de revisión de cocina», porque solo miraba si el texto estaba vacío;
+  - ahora un texto así, o `allergensStatus` «sin confirmar», cuenta como mejora («N platos no tienen los alérgenos confirmados»);
+  - nueva prueba en `piedras-visita` (48/48), y M05 sigue en 19/19.
+- **Pruebas:**
+  - `tests/m04-cierre-alta-e2e.mjs` **6/6** (en CI): modelo de correcciones y tiempo, botón que abre el selector y no «Mis fotos», dos fotos en una carta, métrica guardada, sin QR sin nube, QR con nube y descargable, y 390 px.
+  - Siguen en verde: M04 7/7, 8/8 y 8/8.
+- **Sin probar:**
+  - el QR con una web realmente publicada en Preview conectado (necesita un proyecto en la nube del sandbox);
+  - la métrica con altas reales;
+  - fotos reales de varias páginas.
+
 ## Validado / Sin probar / Decisión de Juan
 
 **Validado en local (22/12):**

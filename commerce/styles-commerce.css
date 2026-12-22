@@ -306,4 +306,15 @@ html[data-fs-keyboard="open"] .mobile-actions,html.fs-combo-open .mobile-actions
 .fs-m04-blockers{margin:0;padding-left:18px;font-size:12px}
 .fs-m04-pending{margin:0;font-size:13px;font-weight:600}
 #studio .fs-admin .fs-m04-photo,.fs-admin .fs-m04-photo{display:grid!important;gap:6px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;margin:0}
-.fs-admin .fs-m04-photo input{min-height:44px;padding:8px}
+/* botón propio para elegir las fotos: el control nativo queda accesible pero sin verse */
+.fs-admin .fs-m04-photo{position:relative}
+.fs-admin .fs-m04-photo .fs-m04-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;border:0}
+.fs-m04-photo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;cursor:pointer;justify-self:start}
+.fs-m04-done{display:grid;gap:8px;padding:12px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.fs-m04-done h5{margin:0;font-size:14px}
+.fs-m04-metric{margin:0;font-weight:600;font-size:13px}
+.fs-m04-qr{display:grid;gap:8px;justify-items:start}
+.fs-m04-report{display:grid;gap:6px}
+.fs-m04-report-title{margin:0;font-weight:600;font-size:13px}
+.fs-m04-report-list{margin:0;padding-left:18px;font-size:13px;display:grid;gap:4px}
+.fs-m04-qr-img{width:200px;height:200px;max-width:100%;background:#fff;border-radius:8px}
