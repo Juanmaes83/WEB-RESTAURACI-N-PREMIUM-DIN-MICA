@@ -1,4 +1,4 @@
-# Plan unificado · objetivos y relevo (actualizado el 21/12/2026, noche)
+# Plan unificado · objetivos y relevo (actualizado el 22/12/2026)
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
@@ -98,7 +98,17 @@ Las 19 fichas están en **código en `main`**, con pruebas. Ninguna está en pro
 
 Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 
-## 5. Bandeja de PR (21/12)
+## 5. Bandeja de PR (22/12)
+
+**Fusión por lotes del 22/12 (OK de Juan tras la auditoría de Muse).** Orden acordado: #297; Lote B #282 → #284 → #289; Lote C #281 → #283 y #294 → #295; Lote D #286 → #287 (dormida), #288, #290 → #293 → #291 (dormida, tras traer main), #292. Cada PR se revalida contra el `main` nuevo y repite checks antes de fusionarse. Tras cada lote: CI de `main`, despliegue de Producción y humo corto de Casa Prueba M01. **Nada se activa en Producción y ninguna migración se aplica** (las de estas PR van solo como candidatas en `supabase/candidates/`). Fuera: #257, #255, #198 y #196.
+
+| Paso | Estado (22/12) |
+|---|---|
+| #297 · registro de la pila del fallo intermitente de cocina | **Fusionada** (`42a38e5`). CI de `main` en verde, Producción READY, humo de Casa Prueba bien (carta con 3 platos; Atención 24/7 sin sesión 401; `/private` no se sirve; nada de lo dormido responde encendido) |
+| #282 · M03 QR por mesa (dormida) | **Parada.** `main` traído (`5e8c141`), 8 de 9 checks en verde; el check «humo» se canceló a los 15 min instalando Chromium (el servidor de paquetes de Ubuntu de GitHub iba lentísimo). No es un fallo del código. No se relanza a mano: espera decisión de Juan |
+| #284, #289, Lote C y Lote D | Pendientes, en el orden de arriba. Correcciones de Muse ya hechas: #284 sin botones hasta confirmar; #281/#283 precio solo desde el servidor y hoja oculta; #290/#293 `?reservas=ensayo` decidido por el servidor; #294/#295 pestaña propia «Herramientas comerciales» |
+
+**Variables puestas solo en Preview el 22/12 (Producción, nada):** `COMERCIAL_USERS` (cuenta dueña de prueba del sandbox, por id de usuario) y `RESERVAS_ENSAYO_TEST=1`.
 
 | PR | Estado | Nota |
 |---|---|---|
