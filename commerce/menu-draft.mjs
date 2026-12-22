@@ -8,11 +8,9 @@
 import {slug} from './catalog.mjs';
 import {normalizeAdmin,upsertCategory,setItem,commit} from './catalog-admin.mjs';
 
-/* los 14 alérgenos de declaración obligatoria en la UE (Reglamento 1169/2011). Mismas claves que M13
-   (commerce/configurator.mjs, en #301): al fusionar las dos, que quede una sola lista. */
-export const EU_ALLERGENS=[['gluten','Gluten'],['crustaceos','Crustáceos'],['huevos','Huevos'],['pescado','Pescado'],
-  ['cacahuetes','Cacahuetes'],['soja','Soja'],['lacteos','Lácteos'],['frutos-secos','Frutos de cáscara'],['apio','Apio'],
-  ['mostaza','Mostaza'],['sesamo','Sésamo'],['sulfitos','Sulfitos'],['altramuces','Altramuces'],['moluscos','Moluscos']];
+/* los 14 alérgenos de la UE: lista única en commerce/allergens.mjs (la misma que usa M13); aquí, con el nombre de siempre */
+import {ALLERGEN_LIST} from './allergens.mjs';
+export const EU_ALLERGENS=ALLERGEN_LIST;
 const ALLERGEN_LABEL=new Map(EU_ALLERGENS);
 
 const PRICE=/(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:€|eur(?:os)?\b)|€\s*(\d{1,3}(?:[.,]\d{1,2})?)|(?:^|\s)(\d{1,3}[.,]\d{2})\s*$/gi;

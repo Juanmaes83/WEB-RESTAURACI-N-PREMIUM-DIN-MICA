@@ -1,6 +1,7 @@
 /* M04 · del texto de la carta a un borrador revisable. node tests/m04-borrador-carta.mjs (datos ficticios) */
 import assert from 'node:assert/strict';
 import * as D from '../commerce/menu-draft.mjs';
+import {ALLERGEN_LIST} from '../commerce/allergens.mjs';
 
 let n=0;const t=(name,fn)=>{fn();n++;console.log('PASS',name)};
 const CARTA=`ENTRANTES
@@ -89,4 +90,7 @@ t('una foto mala bloquea la publicación aunque todo lo demás esté revisado',(
   assert.ok(D.blockers(d).some(x=>x.code==='foto'));
 });
 
+t('los alérgenos son la lista única del proyecto (commerce/allergens.mjs), la misma que M13',()=>{
+  assert.equal(D.EU_ALLERGENS,ALLERGEN_LIST);assert.equal(D.EU_ALLERGENS.length,14);
+});
 console.log(`m04-borrador-carta: ${n}/${n} PASS`);

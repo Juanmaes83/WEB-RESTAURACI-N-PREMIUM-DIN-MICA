@@ -13,11 +13,10 @@
    Si alguna opción elegida no está confirmada por el local, el conjunto sale «pendiente», nunca «sin alérgenos». */
 
 export const CONFIG_VERSION=1;
-export const ALLERGENS=['gluten','crustaceos','huevos','pescado','cacahuetes','soja','lacteos','frutos-secos',
-  'apio','mostaza','sesamo','sulfitos','altramuces','moluscos'];
-export const ALLERGEN_LABELS={gluten:'Gluten',crustaceos:'Crustáceos',huevos:'Huevos',pescado:'Pescado',cacahuetes:'Cacahuetes',
-  soja:'Soja',lacteos:'Lácteos','frutos-secos':'Frutos de cáscara',apio:'Apio',mostaza:'Mostaza',sesamo:'Sésamo',
-  sulfitos:'Sulfitos',altramuces:'Altramuces',moluscos:'Moluscos'};
+/* la lista única de los 14 vive en commerce/allergens.mjs (compartida con M04); aquí se reexporta con los nombres de siempre */
+import {ALLERGEN_KEYS,ALLERGEN_LABELS} from './allergens.mjs';
+export const ALLERGENS=ALLERGEN_KEYS;
+export {ALLERGEN_LABELS};
 
 const txt=v=>String(v??'').trim();
 const int=(v,d=0)=>{const n=Number(v);return Number.isFinite(n)?Math.round(n):d};

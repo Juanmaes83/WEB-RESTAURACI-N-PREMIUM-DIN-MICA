@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'commerce/menu-draft.mjs'
+      - 'commerce/allergens.mjs'
       - 'commerce/menu-draft-studio.mjs'
       - 'commerce/menu-ocr.mjs'
       - 'class4-runtime-guard.js'

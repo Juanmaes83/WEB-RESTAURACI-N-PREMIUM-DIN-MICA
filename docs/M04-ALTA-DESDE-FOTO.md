@@ -141,7 +141,7 @@ Lo decidió Juan el 22/12: lector **local con `tesseract.js`**, en ensayo. Un se
 - Probada en una Preview con una carta ficticia (#305, 5/5). Sin probar en un móvil real ni con una carta real.
 - Cartas manuscritas, a dos columnas o con fotos: sin probar.
 - Sin medir el tiempo de foto a ficha publicada ni las correcciones por carta (métricas de la ficha).
-- **La lista de los 14 alérgenos está también en M13** (`commerce/configurator.mjs`, #301), con las mismas claves. Al fusionar las dos, que quede una sola.
+- **Una sola lista de los 14 alérgenos (22/12, noche):** vive en `commerce/allergens.mjs` y la usan M04 y M13. `EU_ALLERGENS` se mantiene como nombre, así que su comportamiento no cambia. La prueba comprueba que es la misma lista.
 - **Si el editor FS02 está abierto a la vez,** no se refresca solo: al guardar verá el conflicto de revisión (recuperable), como con dos pestañas.
 
 ## Siguiente paso (decidido por Juan el 22/12)
