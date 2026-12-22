@@ -4,9 +4,9 @@ Fichas del documento madre que la tarea de hoy pedía completar: M04, M07, M10, 
 
 | Ficha | Hoy | Dónde |
 |---|---|---|
-| **M04** alta desde foto | **En código:** del texto de la carta a un borrador revisable (6/6) y **pantalla de revisión en el Studio** (8/8 e2e). Los platos entran ocultos y en borrador. Falta el lector de la foto | #302 · `docs/M04-ALTA-DESDE-FOTO.md` |
-| **M13** configurador | **Modelo y página de ensayo dormida** (9/9 y 4/4) | #301 · `docs/M13-CONFIGURADOR.md` |
-| **M07** reseñas | **Ya existe casi entero en `main`.** Hay una contradicción con la ficha (abajo) | Abajo |
+| **M04** alta desde foto | **En código:** del texto de la carta a un borrador revisable (6/6) y **pantalla de revisión en el Studio** (8/8 e2e). Los platos entran ocultos y en borrador. Falta el lector de la foto | #302, fusionada y dormida. Lector: `tesseract.js` local (Juan, 22/12) · `docs/M04-ALTA-DESDE-FOTO.md` |
+| **M13** configurador | **Modelo y página de ensayo dormida** (9/9 y 4/4) | #301, fusionada · `docs/M13-CONFIGURADOR.md` |
+| **M07** reseñas | **Ya existe casi entero en `main`.** **Decidido por Juan (22/12): lo mismo para todos**, sin filtrar las buenas hacia Google | Abajo |
 | **M10** comparativa | Cubierta en parte por la hoja de visita (C01–C03, C10–C12). Falta la tabla de tres columnas | Abajo |
 | **M11** captación | **Bloqueada por su propia ficha** («tras M10 y con el piloto en producción, nunca antes»). Solo diseño | Abajo |
 | **M12** Atención 24/7 | Producto en otro repo (ZernFlow), fases 1–4 hechas. Falta el piloto (cuentas de empresa) | Abajo |
@@ -27,7 +27,7 @@ Fichas del documento madre que la tarea de hoy pedía completar: M04, M07, M10, 
 **Contradicción con el documento madre (no se resuelve en silencio):**
 - La ficha M07 dice: «si la experiencia fue buena, el paso a la reseña pública; si fue mala, en privado».
 - Eso es **filtrar reseñas por la nota** («review gating»), que la política de Google prohíbe. La propia ficha lo pone como riesgo: «incentivar reseñas o esconder las malas puede sancionar la ficha pública».
-- Lo que hay en `main` ofrece **lo mismo a todos**: publicar en Google o escribir en privado. Se recomienda mantenerlo así y **corregir la ficha** en el documento madre.
+- Lo que hay en `main` ofrece **lo mismo a todos**: publicar en Google o escribir en privado. **Decidido por Juan el 22/12: se mantiene así** (lo mismo para todos, sin filtrar las buenas hacia Google) y la ficha del documento madre se corrige en ese sentido.
 
 **Lo que falta de la ficha:**
 - Hasta 3 preguntas rápidas (comida, servicio y espera) con caritas.

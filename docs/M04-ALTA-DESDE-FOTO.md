@@ -1,4 +1,4 @@
-# M04 · Alta de local desde la foto de su carta (22/12/2026) — modelo y pantalla de revisión, en rama
+# M04 · Alta de local desde la foto de su carta (22/12/2026) — modelo y pantalla de revisión, en `main` (dormida)
 
 **Ficha:** M04 del documento madre (fase 2). «Hecho cuando…» un local queda dado de alta en una sola sesión, con alérgenos revisados por una persona y QR funcionando. **Este tramo no lo cumple todavía:** es la base del flujo.
 
@@ -82,15 +82,19 @@
 - **La lista de los 14 alérgenos está también en M13** (`commerce/configurator.mjs`, #301), con las mismas claves. Al fusionar las dos, que quede una sola.
 - **Si el editor FS02 está abierto a la vez,** no se refresca solo: al guardar verá el conflicto de revisión (recuperable), como con dos pestañas.
 
-## Siguiente paso propuesto (REA + SCULPT)
+## Siguiente paso (decidido por Juan el 22/12)
 
-- **Lector de texto, piedra candidata:** `tesseract.js` (Apache-2.0, en el navegador; la foto no sale del dispositivo). Solo entraría la lectura; el borrador sigue siendo este modelo.
-- **Alternativa:** un servicio externo de lectura (con coste y datos fuera).
+- **Lector de texto:** **`tesseract.js` en local** (Apache-2.0, en el navegador; la foto no sale del dispositivo), solo en ensayo.
+  - Solo entra la lectura; el borrador sigue siendo este modelo.
+  - Un servicio externo solo si la calidad no basta, medida con cartas reales.
+- **Acceso desde el Studio sin `?tienda=ensayo`:** hoy el bloque solo aparece en la tienda de ensayo. Hace falta antes de usarlo con un local.
 - **Probarla en una Preview** con una carta real del piloto, y medir el tiempo y las correcciones.
 - **Al terminar:** el QR del local (M03).
 
 ## Decisión de Juan
 
-1. **Lector de texto:** `tesseract.js` en el navegador o un servicio externo (coste y privacidad).
-2. **Primera carta real del piloto** con la que medir la sesión de alta.
-3. Auditoría de Muse y OK para fusionar #302 (modelo y pantalla de revisión).
+- **Hecho (22/12, noche):**
+  - #302 fusionada (`57e340f`) tras la auditoría de Muse;
+  - lector local con `tesseract.js` en ensayo;
+  - M04 sigue dormida hasta tener el acceso sin `?tienda=ensayo` y la prueba en Preview.
+- **Abierto:** la primera carta real del piloto con la que medir la sesión de alta.
