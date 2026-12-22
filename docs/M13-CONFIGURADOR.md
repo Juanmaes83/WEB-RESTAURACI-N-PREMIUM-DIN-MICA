@@ -134,6 +134,7 @@ Rama `m13/tramo-2-pedido`, apilada sobre #310. Sin Producción, sin cobros reale
   - Guarda `modules.configurator` en el **borrador** del Studio. No publica nada.
   - Los nombres accesibles van por posición («Paso 2, opción 1 · suplemento»), así no cambian mientras se escribe.
 - **Dormido:** en localhost se monta para las pruebas. Fuera de localhost, solo si el servidor responde `configurador-status` encendido: `CONFIGURADOR_TEST=1` y nunca en Producción. En Producción el servidor contesta 503 y el editor no aparece.
+- **Entra en el Studio normal (Muse, 23/12 00:10):** no depende de `?tienda=ensayo`. Como M04, `class4-runtime-guard.js` pregunta `configurador-status` al abrir el Studio y solo entonces descarga el editor. Apagado, no se descarga nada. Título «Platos para montar».
 - Sin migración, sin cambios en el servidor y sin funciones nuevas en Vercel.
 
 **Validado en local (23/12):**
@@ -144,7 +145,7 @@ Rama `m13/tramo-2-pedido`, apilada sobre #310. Sin Producción, sin cobros reale
   - que una plantilla guardada vale para el configurador, la bolsa y el servidor, con el mismo precio;
   - que un cambio de precio sube la revisión y la bolsa rehace la línea;
   - quitar una plantilla y el aviso de agotado.
-- `tests/m13-editor-e2e.mjs` **12/12**, en Chromium sobre el Studio real, a 390 y 1280 px. Cubre:
+- `tests/m13-editor-e2e.mjs` **13/13** (con el Studio normal, sin `?tienda=ensayo`), en Chromium sobre el Studio real, a 390 y 1280 px. Cubre:
   - dormido si el servidor dice que no;
   - «Guardar» explica qué falta, no guarda, y el error arreglado se quita al momento;
   - pasos, opciones, suplementos, alérgenos y sugerencia sin JSON;
@@ -156,6 +157,13 @@ Rama `m13/tramo-2-pedido`, apilada sobre #310. Sin Producción, sin cobros reale
 - Capturas en local, en `output/m13-editor/`. No se suben al repo.
 - **Fallo visual encontrado y arreglado antes de la PR:** el estilo del Studio para `label` apila en columna, así que los campos salían como cajas de 190 px de alto. Se resolvió con el mismo blindaje que M04 (`#studio .fs-admin …`).
 
-**Sin probar:** en Preview con el interruptor real. Lo siguiente es un ensayo en una rama, retirado al terminar, cuando Juan y Muse den el OK. Sin datos reales.
+**Validado en Preview (23/12, con la orden de Muse de las 00:15):** rama `ensayo/m13-editor-23-12` con #311 y #312, `CONFIGURADOR_TEST=1` solo en esa rama, Preview `r7fur2yco`.
+- `tests/ensayo-m13-editor-preview.mjs` **4/4**:
+  - a 390 y 1280 px, el Studio normal, sin `?tienda=ensayo`, enseña «Platos para montar» en Pedido; se edita el ejemplo (suplemento a 2,50 €) y se guarda en el borrador;
+  - **sin sesión**, la carta pública del local (`?restaurantSite=…&carta=lectura`) no enseña el botón del Studio, no monta el editor y no lo descarga;
+  - en Producción, `configurador-status` da 503 y el Studio no monta ni descarga el editor.
+- `tests/ensayo-m13-tramo2-preview.mjs` **5/5** otra vez, sobre la misma Preview: el segundo tramo sigue bien con el editor encima.
+- **Matiz honesto:** el Studio de demostración (sin cuenta) se abre en la Preview para quien tenga el enlace protegido de Vercel. Ahí el editor solo guarda en el navegador de quien lo usa. Publicar una plantilla exige el Studio con cuenta (modo nube, dueño del local). En Producción no aparece.
+- **Retirado al terminar:** la carta ficticia `e5a13000-…-000000000013`, su publicación, 1 presupuesto de prueba y su registro de revisión, borrados. El sandbox tiene 3 proyectos, 1 publicación (LÚMINA, versión 5), 0 presupuestos, 0 pedidos y 0 clientes. `CONFIGURADOR_TEST` de la rama (`mEPpqcNt8ezwyl3D`) a «0» con la nota «borrar». La rama queda para que Juan decida si se borra.
 
 **Decisión de Juan:** auditoría de Muse y OK por lote, junto a #311 o después de ella, porque esta PR va apilada sobre #311.

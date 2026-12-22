@@ -15,6 +15,9 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 
 | 23:33 | #310 20/20 en verde, apta. OK de Juan para fusionar #310, revalidando contra `main`. Después, #311 sigue en borrador, pendiente de la auditoría de Muse y del ensayo en Preview; seguir el bucle sin Producción ni cobros reales. | Revalidado: #310 al día con `main`, sin conflictos (`CLEAN`), 20/20. Fusionada con el OK de Juan (`ef026b0`). Producción lista; lo dormido en 503. | Este archivo |
 | 23:42 | #310 fusionada, Producción dormida. OK al ensayo en Preview de #311 con datos ficticios, retirando las variables al terminar, sin cobros reales. Después, paquete para la auditoría de Muse y el OK de Juan antes de fusionar. | Ensayo hecho: 5/5 en Preview con el interruptor real y una carta ficticia. Fallo encontrado («Cambiar menú» en el plato montado), arreglado y repetido. Datos ficticios borrados; variable a «0». #311 queda como paquete para la auditoría de Muse y el OK de Juan. | `docs/M13-CONFIGURADOR.md`, este archivo |
+| 23/12 00:10 | Lote #311 + #312 en auditoría. Mientras tanto, si el sandbox ya tiene claves de Stripe de prueba, probar facturas, renovaciones, impagos y devoluciones solo en prueba, nunca con claves reales ni en Producción. La entrada de M13 en el Studio debe ser profesional y no depender de `?tienda=ensayo`. | Hecho: el editor entra en el Studio **normal** (`class4-runtime-guard.js`, como M04): al abrir el Studio pregunta `configurador-status` y solo con `CONFIGURADOR_TEST` (nunca en Producción) se descarga. Título «Platos para montar», sin «ensayo». Stripe: la Preview tiene una clave restringida **de prueba** (`rk_test_…`, cuenta de prueba `acct_1UnFLh5odAZluPeZ`, según `docs/STRIPE-FACTURACION-SAAS.md`); la prueba de P2 queda como siguiente tarea. | #312, `docs/M13-CONFIGURADOR.md` |
+| 23/12 00:15 | Lote #311 + #312: dormido, sin Producción. #311 en verde; #312 con un check en curso y la CI de M13 sin correr por ir apilada. Orden: ensayo en Preview de #311/#312; confirmar que el botón «Plato para montar» no se alcanza sin sesión; fusionar #311 con el OK de Juan; reapuntar #312 a `main`; CI completa en verde; nueva auditoría de Muse y OK antes de fusionar #312. | Ensayo hecho en una Preview con las dos (rama `ensayo/m13-editor-23-12`): #311 **5/5** y #312 **4/4**. Sin sesión, la carta pública del local no enseña el botón del Studio ni descarga el editor; en Producción `configurador-status` da 503 y el Studio no lo monta. Todo retirado. **Pendiente del OK de Juan:** fusionar #311. Después, reapuntar #312 a `main` y esperar su CI completa. | Este archivo, `docs/M13-CONFIGURADOR.md` |
+| 23/12 00:16 | Prompt del bucle nocturno (orden de trabajo 1 a 7, con las reglas de siempre). | Leído. Se sigue en ese orden: 1 está hecho salvo la fusión de #311, que pide el OK de Juan; luego Stripe de prueba (P2) y el resto. | Este archivo |
 
 ## Estado de #310 (22/12) — FUSIONADA
 
@@ -22,9 +25,15 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 - **Fusionada** con la auditoría de Muse (23:23) y el OK de Juan («Fusiona #310»): commit de fusión `ef026b0` en `main`.
 - Producción `ef026b0` lista. `m04-status`, `m09-status` y `configurador-status` responden 503 («local no habilitado en producción»); la portada responde 200.
 
-## Estado de #311 (22/12, noche)
+## Estado de #311 (23/12)
 
-- M13 segundo tramo, en borrador, con base `main`.
-- Ensayo en Preview hecho (5/5), con el arreglo de «Cambiar menú».
-- **Paquete para la auditoría de Muse y el OK de Juan.** No se fusiona sin los dos.
+- M13 segundo tramo, en borrador, con base `main`. CI **31/31 en verde**, sin conflictos.
+- Ensayo en Preview: 5/5 el 22/12 y otra vez 5/5 el 23/12 sobre la cabeza de #312.
+- **Lista para fusionar con el OK de Juan** (orden de Muse de las 00:15). No se fusiona sin él.
+
+## Estado de #312 (23/12)
+
+- Editor de plantillas de M13 en el Studio, en borrador y apilada sobre #311.
+- Local: `m13-editor` 6/6 y `m13-editor-e2e` 13/13. Preview: 4/4.
+- Siguiente, tras fusionar #311: reapuntar a `main`, CI completa en verde, nueva auditoría de Muse y OK de Juan.
 
