@@ -100,9 +100,10 @@ Sin esto no se puede cobrar a un restaurante real:
 - **Hecho el 22/12 (23:30):** «movil» de #310 relanzado una sola vez por la excepción de Muse de las 23:23: verde, 20/20.
 - **Hecho el 22/12:** #310 fusionada con el OK de Juan (`ef026b0`). Producción lista y todo lo dormido responde 503.
 - **Hecho el 22/12 (noche):** ensayo en Preview de #311, 5/5, todo retirado.
-- **Decisión de Juan:** #311, después de la auditoría de Muse. Borrar la rama `ensayo/m13-tramo2-22-12` y la variable a «0».
+- ~~**Decisión de Juan:** #311, después de la auditoría de Muse~~ (fusionada el 23/12). Borrar la rama `ensayo/m13-tramo2-22-12` y la variable a «0».
 - **Hecho el 23/12:** el editor de plantillas de M13 en Studio, dormido y en borrador: **#312**, apilada sobre #311.
 - **Hecho el 23/12:** ensayo en Preview de #311 + #312 (5/5 y 4/4), todo retirado (orden de Muse de las 00:15).
-- **Decisión de Juan:** OK para fusionar #311. Después: reapuntar #312 a `main`, CI completa, nueva auditoría de Muse y OK. Borrar la rama `ensayo/m13-editor-23-12` y su variable a «0».
+- **Hecho el 23/12:** #311 fusionada con el OK de Juan (`717860c`). #312 reapuntada a `main`.
+- **Decisión de Juan:** #312, después de su CI completa y de la nueva auditoría de Muse. Borrar la rama `ensayo/m13-editor-23-12` y su variable a «0».
 - **Sin decisión de Juan, lo siguiente:** casi todo lo que queda del punto 3 pide una decisión de Juan. La candidata que no la pide es P2 de la auditoría de #257: factura, renovación, impago y devolución en Stripe **de prueba** (Muse 00:10). La Preview ya tiene una clave restringida de prueba (`rk_test_…`) de la cuenta de prueba; sin claves reales ni cobros. Antes era: el editor de plantillas de M13 en Studio. Antes era: el ensayo en Preview del segundo tramo de M13. Antes era: M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
 - **Con su OK:** el piloto en un local real (punto 4.4).

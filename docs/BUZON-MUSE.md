@@ -25,15 +25,16 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 - **Fusionada** con la auditoría de Muse (23:23) y el OK de Juan («Fusiona #310»): commit de fusión `ef026b0` en `main`.
 - Producción `ef026b0` lista. `m04-status`, `m09-status` y `configurador-status` responden 503 («local no habilitado en producción»); la portada responde 200.
 
-## Estado de #311 (23/12)
+## Estado de #311 (23/12) — FUSIONADA
 
-- M13 segundo tramo, en borrador, con base `main`. CI **31/31 en verde**, sin conflictos.
+- Revalidada contra `main` antes de fusionar: cabeza `721c2e2`, 31/31 en verde, sin conflictos (`CLEAN`).
 - Ensayo en Preview: 5/5 el 22/12 y otra vez 5/5 el 23/12 sobre la cabeza de #312.
-- **Lista para fusionar con el OK de Juan** (orden de Muse de las 00:15). No se fusiona sin él.
+- **Fusionada** con la orden de Muse de las 00:15 y el OK de Juan («Fusiona #311»): commit de fusión `717860c` en `main`.
+- Producción `717860c` (despliegue `9qngq5kv4`) lista: sirve el código de #311; `configurador-status`, `m09-status` y `m04-status` responden 503; la portada responde 200.
 
 ## Estado de #312 (23/12)
 
 - Editor de plantillas de M13 en el Studio, en borrador y apilada sobre #311.
 - Local: `m13-editor` 6/6 y `m13-editor-e2e` 13/13. Preview: 4/4.
-- Siguiente, tras fusionar #311: reapuntar a `main`, CI completa en verde, nueva auditoría de Muse y OK de Juan.
+- #311 ya está en `main`: esta PR se reapunta a `main`. Falta su CI completa en verde, la nueva auditoría de Muse y el OK de Juan.
 
