@@ -49,3 +49,8 @@
 2. **Plantilla de política de cancelación,** con revisión legal en M16.
 3. **Valores de ejemplo:** 10 €/persona, 24 h y grupos desde 8. No son recomendaciones.
 4. **Si las reglas pasan a la base** junto al libro de reservas (#291).
+
+## Dormida en Producción (Lote D, 22/12/2026)
+
+- Va sobre #290 y hereda su interruptor `?reservas=ensayo` (apagado por defecto). Sin él, `prepago.html` se oculta y las reglas no arrancan ni guardan nada (prueba en navegador).
+- Sin migración, sin red y sin cobros: simulación local.

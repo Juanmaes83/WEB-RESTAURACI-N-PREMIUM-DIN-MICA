@@ -41,3 +41,11 @@ El workflow nuevo `m17-reservas.yml` falla si algún archivo de legal aparece en
    - pasar el libro a la base (como M03 y M08), con avisos por el canal que se decida;
    - y, para el cobro de la señal, prepago real con Stripe en modo prueba. Eso exige términos y legal publicados, así que no se hace hasta que lo legal esté cerrado.
 3. **Qué hacer con las ramas de origen,** que se quedan como están: `feat/legal-cookies-calc` para M16 y la calculadora; `feat/reservations-prepaid-pricing`, ya extraída.
+
+## Dormida en Producción (Lote D, 22/12/2026)
+
+- Interruptor de URL `?reservas=ensayo`, apagado por defecto (`reservas-ensayo.js`, el primer script de `reservas.html` y `prepago.html`).
+- Sin él, la página se oculta entera y solo dice «Página de ensayo. No disponible.»; los scripts de la interfaz no arrancan ni tocan el almacenamiento del navegador.
+- Encendida, los enlaces entre las dos páginas conservan el interruptor. Comprobado en navegador.
+- Sin migración, sin red y sin cobros: todo es simulación local. Lo legal no entra.
+- **Queda a la vista:** los archivos existen en la web, sin enlace desde la portada; quien los abra sin el parámetro solo ve el aviso.

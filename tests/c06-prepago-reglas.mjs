@@ -64,7 +64,7 @@ const {server,url:BASE}=await startServer(0);const b=await chromium.launch();
 for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{width:1280,height:900}]]){
   await ok(`${tag} · reglas apagadas, se activan grupos, la política se ve y la señal se resuelve una vez`,async()=>{
     const p=await b.newPage({viewport});const errs=[];p.on('pageerror',e=>errs.push(e.message));
-    await p.goto(BASE+'/prepago.html');
+    await p.goto(BASE+'/prepago.html?reservas=ensayo');
     assert.match(await p.locator('#rules-state').innerText(),/Apagado: ninguna reserva pide señal/);
     await p.getByRole('button',{name:'Ver lo que vería el cliente'}).click();
     assert.equal(await p.locator('#rules-check-result').innerText(),'Esta reserva no pide señal.');
@@ -86,5 +86,15 @@ for(const [tag,viewport] of [['móvil',{width:390,height:844}],['escritorio',{wi
     assert.deepEqual(errs,[]);await p.close();
   });
 }
+await ok('dormida · sin ?reservas=ensayo la página se oculta y las reglas no arrancan ni guardan nada',async()=>{
+  const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(BASE+'/prepago.html');
+  assert.equal(await p.evaluate(()=>document.documentElement.dataset.ensayo),'off');
+  assert.equal(await p.locator('main').isVisible(),false);
+  assert.equal(await p.evaluate(()=>getComputedStyle(document.body,'::before').content),'"Página de ensayo. No disponible."');
+  assert.equal(await p.locator('#rules-state').innerText().catch(()=>''),'');
+  assert.equal(await p.evaluate(()=>localStorage.length),0);
+  assert.deepEqual(errs,[]);await p.close();
+});
 await b.close();server.close();
 console.log(`c06-prepago-reglas: ${n}/${n} PASS`);

@@ -110,6 +110,7 @@
 (function () {
   'use strict';
   if (typeof document === 'undefined') return;
+  if (document.documentElement.dataset.ensayo === 'off') return;   /* dormida: sin ?reservas=ensayo */
   const form = document.getElementById('rules-form');
   if (!form) return;
   const R = window.RestaurantPrepaymentRules, P = window.RestaurantPrepayment;

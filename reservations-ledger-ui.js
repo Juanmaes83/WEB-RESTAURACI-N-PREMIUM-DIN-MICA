@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const L = window.RestaurantReservationLedger, M = window.RestaurantReservationsModel, P = window.RestaurantReservationsProvider;
+  if (document.documentElement.dataset.ensayo === 'off') return;   /* dormida: sin ?reservas=ensayo */
   const form = document.getElementById('reservation-form');
   if (!form || !L || !M || !P) return;
   const $ = (id) => document.getElementById(id);
