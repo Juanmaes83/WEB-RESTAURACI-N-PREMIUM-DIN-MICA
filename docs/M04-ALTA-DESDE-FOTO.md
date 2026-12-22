@@ -93,6 +93,21 @@ Lo decidió Juan el 22/12: lector **local con `tesseract.js`**, en ensayo. Un se
 - Siguen en verde, en local: `m04-borrador-carta` 6/6 (con casos nuevos), `m04-revision-studio-e2e` 8/8, FS02 12/12, FS01 16/16, FS05 13/13, class32 68/68, M13 4/4, visita 47, C05 5/5, M03 17 y M17 8/8.
 - `tests/m04-preview.mjs`: el guion para la Preview (resultado abajo).
 
+**Prueba en una Preview de Vercel (22/12 noche): 5/5.**
+- Montaje: `M04_TEST=1` solo para la rama `m04/lector-foto` (Preview); Producción no se tocó.
+- Despliegue `5b5f055` y guion `tests/m04-preview.mjs`, con un navegador limpio:
+  1. el servidor responde `m04-status` encendido;
+  2. el bloque aparece en el Studio normal, **sin `?tienda=ensayo`**;
+  3. la foto ficticia «tipo foto» se lee con el **lector real** en unos 2 s: 12/12 platos, y solo «Pulpo ala gallega» sale mal escrito;
+  4. revisada y añadida: 12 platos **ocultos y en borrador**, solo en ese navegador; los 6 de antes quedan intactos;
+  5. a 390 px cabe, sin errores de JS.
+- El lector se baja de jsDelivr (`tesseract.esm.min.js`, `worker.min.js`, núcleo wasm y `spa.traineddata.gz`). El sitio no tiene CSP que lo bloquee.
+- **Antes, apagada:** en el despliegue `8158de7`, anterior a crear la variable, no aparecía el bloque ni se descargaba nada de M04.
+- **Fallo encontrado y corregido:** la pregunta `m04-status` no llevaba local, y la ruta respondía 422 antes de mirar la acción. Ahora va con el UUID nulo, como las páginas de ensayo M13 y M17. La prueba de CI simula ese 422 para que no vuelva a pasar.
+- **Al terminar:** `M04_TEST` vale `0`, con la nota «borrar». El MCP de Vercel no puede borrar variables, así que la borra Juan desde el panel. En la base de ensayo no hay nada que retirar: M04 no escribe en ella.
+- Capturas en local, sin subir: `output/m04-preview/` (foto leída, revisada, añadida y 390 px).
+- **Pulido pendiente:** el botón nativo de archivo sale en el idioma del navegador («Choose File» en la prueba). Se puede cambiar por un botón propio en español.
+
 ## Validado / Sin probar / Decisión de Juan
 
 **Validado en local (22/12):**
