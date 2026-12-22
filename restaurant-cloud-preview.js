@@ -233,13 +233,28 @@
     });
   }
 
+  /* El título del diálogo, aunque la página no lo traiga en su marcado: un aviso de error no puede romper por eso. */
+  function cloudTitle() {
+    let title = dialog.querySelector('#restaurant-cloud-title');
+    if (!title) {
+      title = Object.assign(document.createElement('h2'), {id:'restaurant-cloud-title'});
+      dialog.prepend(title);
+      dialog.setAttribute('aria-labelledby', title.id);
+    }
+    return title;
+  }
+
   async function bootSite() {
     document.documentElement.dataset.restaurantCloud = 'site';
+    const unavailable = 'La web no está disponible ahora mismo. Inténtalo en unos minutos.';
     try {
       if (!idPattern.test(site)) fail('Esta dirección no corresponde a ninguna web.');
-      const response = await fetch('/api/quotes', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({restaurantId:site, action:'site'})});
+      /* Sin red, o con la petición cortada (el visitante recarga o navega antes de que responda una respuesta
+         lenta), fetch rechaza con un TypeError del navegador: se muestra el aviso normal, no ese texto técnico. */
+      const response = await fetch('/api/quotes', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({restaurantId:site, action:'site'})})
+        .catch(() => fail(unavailable));
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.ok) fail(response.status === 404 ? 'Esta web todavía no está publicada.' : 'La web no está disponible ahora mismo. Inténtalo en unos minutos.');
+      if (!response.ok || !data.ok) fail(response.status === 404 ? 'Esta web todavía no está publicada.' : unavailable);
       if (idPattern.test(data.projectId || '')) document.documentElement.dataset.restaurantId = data.projectId;
       for (const [ref, url] of Object.entries(data.media || {})) if (/^https:\/\//.test(url)) mediaUrls.set(ref, url);
       const config=model.toRuntime(data.snapshot).config;
@@ -265,7 +280,7 @@
       }
       return {config};
     } catch (error) {
-      dialog.querySelector('#restaurant-cloud-title').textContent = 'Web no disponible';
+      cloudTitle().textContent = 'Web no disponible';
       status.textContent = error.message;
       form.hidden = true;
       dialog.showModal();
