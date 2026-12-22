@@ -104,14 +104,14 @@ Rama `m13/tramo-2-pedido`, apilada sobre #310. Sin Producción, sin cobros reale
 - **Retirado al terminar:** los 2 presupuestos de prueba, la publicación, el proyecto y su registro de revisión, borrados. El sandbox vuelve a tener solo LÚMINA publicada, con 0 presupuestos, 0 pedidos y 0 clientes. `CONFIGURADOR_TEST` de la rama de ensayo (`MmfPxb4YtWP3mlvv`) a «0» con la nota «borrar». La rama de ensayo queda para que Juan decida si se borra. Producción sigue en 503 para `configurador-status`, `m09-status` y `m04-status`.
 - **Observación menor (sin arreglar):** en la bolsa, la línea sin foto deja a la izquierda el hueco de la miniatura, igual que los menús sin foto.
 
-**Sin probar:** ~~sin editor en Studio~~: el editor está en su propia PR, en borrador y apilada sobre esta (ver la sección siguiente).
+**Sin probar:** ~~sin editor en Studio~~: el editor está en **#312**, en borrador y apilada sobre esta (ver la sección siguiente).
 
 **Decisión de Juan:**
 1. Qué local del piloto y qué plato (pasta, hamburguesa o pizza) serían la primera plantilla real, con precios y alérgenos confirmados por su cocina.
 2. ~~Conexión con bolsa, pedido y cocina~~: hecha en el segundo tramo, en borrador. ~~Queda el editor en Studio~~: hecho el 23/12, en borrador.
 3. Auditoría de Muse y OK para fusionar.
 
-## Editor de plantillas en Studio (23/12) · DORMIDO, en borrador
+## Editor de plantillas en Studio (23/12) · DORMIDO, en borrador (#312)
 
 **REA:** la ficha pide que el local edite su plato para montar **sin ayuda técnica**. Hasta hoy la plantilla era un dato escrito a mano. **Piedra:** el editor de menús combinados (`commerce/combo-studio.mjs`, FS05) y la revisión del alta de M04 (`commerce/menu-draft-studio.mjs`), en el mismo panel Pedido del Studio. **SCULPT:** fuera el JSON. Es un formulario en español, con los errores en palabras del local, y el cálculo sale del mismo contrato que usan el configurador, la bolsa y el servidor.
 
