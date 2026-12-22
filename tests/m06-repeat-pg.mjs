@@ -6,7 +6,7 @@ import {pgSandbox} from './support/pg-sandbox.mjs';
 import {quotesService} from '../server/quotes.mjs';
 import {ordersService} from '../server/orders.mjs';
 import {kitchenService} from '../server/kitchen.mjs';
-import {customersService} from '../server/customers.mjs';
+import {customersService,repeatEnabled} from '../server/customers.mjs';
 import {readFile} from 'node:fs/promises';
 import {repeatText} from '../studio-customers.mjs';
 import {sign} from '../commerce/orders.mjs';
@@ -80,14 +80,24 @@ await ok('solo service_role: authenticated y anon no pueden llamarla',async()=>{
   }
   await db.exec('reset role');
 });
+const ON={CLUB_REPEAT_TEST:'1',VERCEL_ENV:'preview'};
+await ok('dormida: sin CLUB_REPEAT_TEST, o en Producción aunque esté puesto, ni se llama a club_repeat',async()=>{
+  assert.equal(repeatEnabled({}),false);assert.equal(repeatEnabled({CLUB_REPEAT_TEST:'1',VERCEL_ENV:'production'}),false);
+  assert.equal(repeatEnabled({CLUB_REPEAT_TEST:'true',VERCEL_ENV:'preview'}),false);assert.equal(repeatEnabled(ON),true);
+  for(const env of [{},{CLUB_REPEAT_TEST:'1',VERCEL_ENV:'production'}]){
+    let calls=0;const spy=(f,a)=>{if(f==='club_repeat')calls++;return rpc(f,a)};
+    const d=await customersService({rpc:spy,restaurantId:R1,now,env}).club(await actor(U.man));
+    assert.equal(d.status,200);assert.equal(d.repeat,null);assert.ok(d.club);assert.equal(calls,0);
+  }
+});
 await ok('ruta del panel: el encargado recibe club y repeat; cocina, 403 sin datos',async()=>{
-  const c=customersService({rpc,restaurantId:R1,now});
+  const c=customersService({rpc,restaurantId:R1,now,env:ON});
   const d=await c.club(await actor(U.man));assert.equal(d.status,200);assert.equal(d.repeat.returning,2);assert.ok(d.club);
   const k=await c.club(await actor(U.k));assert.equal(k.status,403);assert.equal(k.repeat,undefined);
 });
 await ok('sin la función candidata aplicada el panel sigue igual (repeat null, sin error)',async()=>{
   await db.exec('drop function public.club_repeat(uuid)');
-  const d=await customersService({rpc,restaurantId:R1,now}).club(await actor(U.man));
+  const d=await customersService({rpc,restaurantId:R1,now,env:ON}).club(await actor(U.man));
   await db.exec(await readFile(new URL('../supabase/candidates/club_repeat.sql',import.meta.url),'utf8'));
   assert.equal(d.status,200);assert.equal(d.repeat,null);assert.ok(d.club);
 });

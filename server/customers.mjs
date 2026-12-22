@@ -6,7 +6,9 @@ import {repeatOrder,PURPOSES} from '../commerce/profile.mjs';
 import {rewardsService} from './rewards.mjs';
 
 const UUID=/^[0-9a-f-]{36}$/i;
-export function customersService({rpc,restaurantId,now=()=>Date.now()}){
+/* M06 dormida (Lote D, 22/12/2026): la función club_repeat es candidata; sin CLUB_REPEAT_TEST=1, o en Producción, ni se llama. */
+export const repeatEnabled=(env=process.env)=>env.CLUB_REPEAT_TEST==='1'&&env.VERCEL_ENV!=='production';
+export function customersService({rpc,restaurantId,now=()=>Date.now(),env=process.env}){
   if(!UUID.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const who=user=>user?.id?user:null;
   /* FS15: el saldo del club acompaña al perfil (se sincroniza con los pedidos terminados al mirarlo) */
@@ -51,7 +53,7 @@ export function customersService({rpc,restaurantId,now=()=>Date.now()}){
       const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
       if(!tries.some(t=>t.ok))return {status:403,ok:false,reason:'role'};
       /* M06: clientes que vuelven (función candidata club_repeat); si aún no existe, el panel sigue sin ese dato */
-      const repeat=await rpc('club_repeat',{p_restaurant:restaurantId}).catch(()=>null);
+      const repeat=repeatEnabled(env)?await rpc('club_repeat',{p_restaurant:restaurantId}).catch(()=>null):null;
       return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local(),repeat:repeat||null};
     },
     async staffSearch(actor,q,{full=false}={}){

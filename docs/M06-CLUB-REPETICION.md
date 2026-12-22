@@ -45,3 +45,10 @@
 **Decisión de Juan:**
 1. **Qué es «volver»:** hoy, otra visita en los 30 / 60 días siguientes a la primera, contando solo pedidos. Con la mesa de M08 o una visita sin pedido no se puede saber todavía.
 2. **Si se enseña el porcentaje con pocos clientes,** porque con 3 miembros un 33 % dice poco. Hoy se enseña siempre junto a «x de y».
+
+## Dormida en Producción (Lote D, 22/12/2026)
+
+- Interruptor de servidor `CLUB_REPEAT_TEST=1`, apagado por defecto y nunca en Producción (`repeatEnabled` en `server/customers.mjs`).
+- Apagado, el servidor ni llama a `club_repeat` y el panel de clientes queda exactamente como hoy (`repeat: null`, línea vacía).
+- Migración solo candidata (`supabase/candidates/club_repeat.sql`); no se aplica en Producción.
+- `m06-repeat-pg` 9/9 (incluye «dormida»: 0 llamadas a la función); `studio-kitchen-ui` 13/13.
