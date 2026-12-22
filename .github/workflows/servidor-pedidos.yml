@@ -36,6 +36,7 @@ on:
       - 'supabase/checks/**'
       - 'tests/atencion-247-*.mjs'
       - 'studio-atencion.mjs'
+      - 'server/atencion-link.mjs'
       - 'tests/fs11-*.mjs'
       - 'tests/fs12-*.mjs'
       - 'tests/studio-kitchen-*.mjs'
@@ -55,6 +56,9 @@ on:
       - 'tests/fs09-occupancy-*.mjs'
       - 'commerce/occupancy.mjs'
       - 'server/contact.mjs'
+      - 'server/attention-sync.mjs'
+      - 'tests/attention-sync.mjs'
+      - 'supabase/candidates/attention_sync.sql'
       - 'server/commerce-rollout.mjs'
       - 'tests/commerce-rollout-*.mjs'
       - 'api/contact.js'
@@ -143,7 +147,7 @@ jobs:
       - name: FS09 · ocupación real de las franjas (Postgres)
         run: node tests/fs09-occupancy-pg.mjs
       - name: FS17 · contacto al buzón del restaurante (Postgres)
-        run: node tests/fs17-reputation.mjs && node tests/fs17-contact-pg.mjs
+        run: node tests/fs17-reputation.mjs && node tests/fs17-contact-pg.mjs && node tests/attention-sync.mjs
       - name: Productores · alta rápida desde Google (Google simulado)
         run: node tests/places-google.mjs
       - name: FS16 · resumen del día del dueño (contrato + Postgres)
@@ -185,4 +189,17 @@ jobs:
       - name: M01 · la web publicada no muestra datos de la demo LÚMINA (Chrome)
         run: node tests/site-sin-demo-ui.mjs
       - name: Atención 24/7 · botón Conectar en Studio (Chrome)
-        run: node tests/atencion-247-ui.mjs
+        run: |
+          node tests/atencion-247-link.mjs
+          mkdir -p qa-atencion
+          QA_DIR=qa-atencion node tests/atencion-247-ui.mjs
+      - name: Evidencias de Atención con datos ficticios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atencion-247
+          path: |
+            qa-atencion/*.png
+            qa-atencion/atencion.webm
+          retention-days: 7
+          if-no-files-found: warn
