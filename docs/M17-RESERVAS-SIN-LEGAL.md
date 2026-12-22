@@ -58,4 +58,4 @@ El workflow nuevo `m17-reservas.yml` falla si algún archivo de legal aparece en
 - Prueba nueva `tests/m17-ensayo.mjs` (16/16): ruta del servidor; localhost; Producción (503), dominio propio, respuesta dudosa y sin red; Preview encendido; respuesta diferida.
 - **`RESERVAS_ENSAYO_TEST=1` puesta solo en Preview** el 22/12, por decisión de Juan. **En Producción no hay nada**: allí sigue apagada aunque se ponga `?reservas=ensayo`.
 
-**22/12/2026 · #291 (libro en la base):** `main` traído con conflictos resueltos; el check `paper` falló una vez en `tests/kitchen-public-pg.mjs` (fallo intermitente de cocina pública registrado en #297, ajeno a #291; 3/3 en verde en local). Juan autoriza este commit para repetir los checks.
+**22/12/2026 · #291 (libro en la base):** `main` traído con conflictos resueltos; el check `paper` falló una vez en `tests/kitchen-public-e2e.mjs` (corregido el 22/12: primero se atribuyó por error a `tests/kitchen-public-pg.mjs`; arreglo en #299) (fallo intermitente de cocina pública registrado en #297, ajeno a #291; 3/3 en verde en local). Juan autoriza este commit para repetir los checks.
