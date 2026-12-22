@@ -105,8 +105,8 @@ Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
 | Paso | Estado (22/12) |
 |---|---|
 | #297 · registro de la pila del fallo intermitente de cocina | **Fusionada** (`42a38e5`). CI de `main` en verde, Producción READY, humo de Casa Prueba bien (carta con 3 platos; Atención 24/7 sin sesión 401; `/private` no se sirve; nada de lo dormido responde encendido) |
-| #282 · M03 QR por mesa (dormida) | **Parada.** `main` traído (`5e8c141`), 8 de 9 checks en verde; el check «humo» se canceló a los 15 min instalando Chromium (el servidor de paquetes de Ubuntu de GitHub iba lentísimo). No es un fallo del código. No se relanza a mano: espera decisión de Juan |
-| #284, #289, Lote C y Lote D | Pendientes, en el orden de arriba. Correcciones de Muse ya hechas: #284 sin botones hasta confirmar; #281/#283 precio solo desde el servidor y hoja oculta; #290/#293 `?reservas=ensayo` decidido por el servidor; #294/#295 pestaña propia «Herramientas comerciales» |
+| Lote B · #282 M03 QR por mesa, #284 M08 mesa que pide ayuda, #289 M15 NFC (dormidas) | **Fusionadas** (`ff13736`, `376ecb9`, `7a44b7a`). #282: el check «humo» se canceló una vez por infraestructura (instalación de Chromium lentísima en GitHub); con el OK de Juan se subió una nota a su documentación y los 9 checks pasaron. #289: conflicto con main en el workflow de M03 resuelto juntando los pasos de M08 y M15 (M03 17/17, M08 18/18 y 11/11, M15 7/7 en local; 5/5 checks). CI de `main` en verde, Producción READY, humo bien: QR (`qr-status` apagado, el salto no da destino) y mesa (`404 qr`) dormidos. Migraciones de QR y avisos de mesa: solo candidatas, sin aplicar |
+| Lote C y Lote D | Pendientes, en el orden de arriba. Correcciones de Muse ya hechas: #284 sin botones hasta confirmar (ya fusionada); #281/#283 precio solo desde el servidor y hoja oculta; #290/#293 `?reservas=ensayo` decidido por el servidor; #294/#295 pestaña propia «Herramientas comerciales» |
 
 **Variables puestas solo en Preview el 22/12 (Producción, nada):** `COMERCIAL_USERS` (cuenta dueña de prueba del sandbox, por id de usuario) y `RESERVAS_ENSAYO_TEST=1`.
 
