@@ -318,3 +318,25 @@ html[data-fs-keyboard="open"] .mobile-actions,html.fs-combo-open .mobile-actions
 .fs-m04-report-title{margin:0;font-weight:600;font-size:13px}
 .fs-m04-report-list{margin:0;padding-left:18px;font-size:13px;display:grid;gap:4px}
 .fs-m04-qr-img{width:200px;height:200px;max-width:100%;background:#fff;border-radius:8px}
+/* M13 · editor de plantillas «plato para montar» (Studio, ensayo). `#studio label` apila en columna: aquí cada campo
+   va en fila (texto + control), como en el alta de M04; si no, el `flex-basis` del campo se vuelve su ALTURA */
+.fs-m13-admin .fs-m13-body{display:grid;gap:12px}
+#studio .fs-admin .fs-m13-field,.fs-admin .fs-m13-field{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px 8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;margin:0}
+.fs-admin .fs-m13-field>input{min-height:40px;height:40px;box-sizing:border-box;margin:0}
+.fs-admin .fs-m13-field>.fs-m13-text{flex:1 1 10rem;min-width:0;width:auto}
+.fs-admin .fs-m13-money{width:6.5rem!important;flex:none}
+.fs-admin .fs-m13-num{width:4.2rem;min-height:40px;height:40px;box-sizing:border-box;flex:none}
+.fs-admin .fs-m13-range{margin:0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fs-admin .fs-m13-options{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fs-admin .fs-m13-option{display:grid;gap:8px;padding:10px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:10px}
+.fs-admin .fs-m13-option>.fs-m13-del{justify-self:start}
+.fs-admin .fs-m13-admin details,.fs-m13-admin details{font-size:13px}
+.fs-m13-admin details summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.fs-m13-admin details[open]{display:flex;flex-wrap:wrap;gap:6px}
+.fs-m13-admin details[open]>summary{flex-basis:100%}
+#studio .fs-admin .fs-m13-allergens label,#studio .fs-admin .fs-m13-excludes label,.fs-admin .fs-m13-allergens label,.fs-admin .fs-m13-excludes label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;padding:2px 8px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:999px;text-transform:none;letter-spacing:0;font-size:12px;margin:0}
+#studio .fs-admin .fs-m13-flag,.fs-admin .fs-m13-flag{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;margin:0}
+.fs-admin .fs-m13-admin input[type=checkbox],.fs-m13-admin input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:#080807}
+.fs-m13-admin .fs-m13-preview{margin:0;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,currentColor 7%,transparent);font-size:13px;line-height:1.45}
+.fs-m13-admin .fs-m13-errors{margin:0;padding-left:18px;color:#9b1c1c;font-size:13px;display:grid;gap:4px}
+.fs-m13-admin .fs-m13-errors:empty{display:none}
