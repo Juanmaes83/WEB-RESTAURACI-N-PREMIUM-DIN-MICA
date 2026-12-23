@@ -114,4 +114,4 @@ Nada se ha ejecutado: todo pide a Juan, dinero o Producción.
 - **Pruebas:** `tests/m07-caritas.mjs` 13/13 en local (390 y 1280 px, dormida, Producción 503, métrica); `studio-kitchen-ui` 16/16, `m03-qr-ui` 17 y `m08-mesa-ui` 18 siguen en verde.
 - **Preview:** `tests/ensayo-m07-preview.mjs` 3/3 con Casa Prueba (rama `ensayo/m07-23-12`, desplegada sin Actions). Producción: `m07-status` 503. **Retirado:** el mensaje ficticio del sandbox, la variable `M07_TEST` de la rama y la rama.
 - **Sin probar:** la métrica en una Preview con sesión real de dueño (necesita a Juan para iniciar sesión).
-- **Pendiente:** auditoría de Muse y OK de Juan para la PR de esta mañana.
+- **Auditoría de Muse (09:38): #314 apta. OK de Juan (09:38):** fusionar revalidando contra `main`, sin activar Producción.
