@@ -57,7 +57,12 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 - **Fusionada** con la re-auditoría de Muse (08:05) y el OK de Juan (08:10): commit de fusión `b5d5476` en `main`.
 - Producción `b5d5476` (despliegue `jj7o6e1jy`) lista: `configurador-status`, `m04-status` y `m09-status` responden 503; la portada responde 200. Nada activado y sin cobros reales.
 
-## Estado de #314 (23/12) — M07, CON OK DE JUAN
+## Estado de #314 (23/12) — FUSIONADA
+
+- **Fusionada** con la auditoría de Muse (09:38) y el OK de Juan (09:38, confirmado en el chat): cabeza `c611b20` (14/14, `CLEAN`), commit de fusión `a95082a` en `main`.
+- Producción `a95082a` (despliegue `aev55ql0j`) lista: sirve el código de M07, y `m07-status`, `configurador-status`, `m04-status` y `m09-status` responden 503; la portada responde 200.
+
+### Antes de fusionar
 
 - Caritas opcionales en la opinión privada y «opiniones por cada 100 escaneos», dormidas con `M07_TEST`. Local 13/13, Preview 3/3 (retirado) y renovación vista en Stripe de prueba.
 - Auditoría de Muse (09:38, apta) y OK de Juan (09:38). Antes de fusionar: puesta al día con `main` `d1d1eb5` (las páginas de `NEWREFERENCES/` de Juan, sin conflictos) y CI nueva. El resultado de la fusión y la comprobación de Producción quedan en la nota de relevo y en la próxima PR del bucle.
