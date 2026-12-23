@@ -50,7 +50,7 @@ Se ha hecho con el conector de Stripe sobre la cuenta de prueba `acct_1UnFLh5odA
 | Impago | Lo mismo con B | B pasa a `past_due`. Su factura `AHQY0N7T-0004` queda `open` con 1 intento fallido y el siguiente intento programado: Stripe reintenta solo |
 | Devolución | Devolución completa del pago de A (`re_3Upcpc5…`) | `succeeded` por 49,00 €. **La suscripción sigue `active`**: devolver dinero no la cancela |
 | Cancelación | Cancelación inmediata de A y B | Las dos pasan a `canceled` |
-| Renovación | `billing_cycle_anchor=now` sobre A | Stripe no emitió una factura nueva, porque el ciclo acababa de empezar. **La renovación de un mes a otro no se ha visto en Stripe**: hace falta avanzar el reloj de prueba, y este conector no tiene esa operación |
+| Renovación | `billing_cycle_anchor=now` sobre A | Stripe no emitió una factura nueva, porque el ciclo acababa de empezar. Primer intento sin renovación. **Vista el 23/12 por la mañana sin reloj:** suscripción C `sub_1UpjuD5odAZluPeZxR2KS6kv` (cliente ficticio `cus_VrSpBCeOWTuX8T`, 49 €/mes) con el ancla del ciclo 2,5 minutos después del alta y `proration_behavior=none`. Al pasar el ancla, Stripe abrió sola la factura del ciclo `AHQY0N7T-0005` (`billing_reason: subscription_cycle`, periodo nuevo de un mes, 49,00 €) y **la cobró sola** con la tarjeta de prueba una hora después (`paid`, 1 intento). La suscripción quedó `active` todo el rato. Después, C cancelada |
 
 Después, `tests/billing-ciclo-prueba.mjs` (7/7, sin red) pasa esos estados reales por `billingService.handleEvent`, en el orden en que llegarían los webhooks, y comprueba qué acceso queda en el Studio:
 
@@ -66,7 +66,7 @@ El paso va en el workflow «Facturación SaaS · Stripe (simulado)».
 
 **Lo que queda sin probar o pide decisión:**
 
-- **Renovación real:** está probada en la simulación, pero no en Stripe. Para verla, alguien con acceso al Dashboard en modo de prueba avanza el reloj `clock_1UpcoO5…` un mes. Con la clave restringida de la Preview tampoco se puede.
+- ~~**Renovación real:** está probada en la simulación, pero no en Stripe.~~ **Vista en Stripe de prueba el 23/12** (suscripción C, arriba): factura del ciclo abierta y cobrada sola, suscripción siempre `active`. Lo que `billingService` hace con esos avisos ya está en `tests/billing-ciclo-prueba.mjs`. Sigue sin probar el webhook de punta a punta en la Preview: Stripe no llega a una Preview protegida sin dejarle un enlace de acceso, y ese enlace no se guarda en Stripe.
 - **Webhook de punta a punta en la Preview:** no está hecho. Hace falta el endpoint de webhook en el Dashboard de prueba, con el bypass de la Preview (ver «Lo que tiene que hacer el propietario») y el almacenamiento de facturación en el sandbox.
 - **Decisión de Juan: ¿una devolución debe quitar el acceso?** Ahora no lo hace: el acceso solo depende de la suscripción. Recomendación: dejarlo así. Una devolución de cortesía no debe cortar el servicio; si es una baja, se cancela la suscripción en el portal o en el Dashboard.
 - **Decisión de Juan: cuánto dura la gracia de un impago.** Lo decide la configuración de reintentos de Stripe («Manage failed payments» en el Dashboard), no el código. Recomendación: 4 reintentos en 2 semanas y luego cancelar la suscripción. Mientras tanto el Studio muestra el aviso de gracia.

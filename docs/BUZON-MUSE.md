@@ -23,6 +23,8 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 | 23/12 07:48 | Comprobado en GitHub, solo lectura: sin fusiones ni cierres tras #311, y `main` en verde. Hay 6 PR abiertas en borrador y en verde; #255 tiene conflictos. #312: re-auditar el paquete (evidencia del ensayo y botón «Plato para montar» fuera del alcance sin sesión); no fusionar ni despertar sin esa re-auditoría y el OK de Juan. #313 no es solo documentación: toca pruebas, un workflow y SQL del sandbox, con Stripe de prueba. Correcciones: 1) `QUE-FALTA-22-12.md` de `main` está desactualizado y su arreglo va en el lote; 2) el buzón de `main` llega a las 23:42 del 22/12: registrar las entradas del 23/12; 3) #255 no se fusiona tal cual, y para #257, #198 y #196 hay que proponer rescatar, rehacer o cerrar. Siguiente: paquete de re-auditoría de #312, resumen de #313 y este buzón en el repo. | Hecho en #312. Buzón con las entradas del 23/12 a las 00:10, 00:15, 00:16, 00:42, 07:19 y 07:48. Llega a `main` cuando entre el lote; hasta entonces, la constancia está en esta PR. Paquete del lote en `docs/LOTE-312-313-23-12.md`. `QUE-FALTA-22-12.md` al día en #312 (#311 fusionada y ensayo de las 07:19); #313 cambia otra línea del mismo archivo. Las dos PR se fusionan entre sí sin conflictos (comprobado con `git merge-tree`). Nada fusionado ni cerrado. | Este archivo, `docs/LOTE-312-313-23-12.md` |
 | 23/12 08:05 | Re-auditoría: lote #312 + #313 **APTO**. #312 21/21, #313 6/6, sin conflictos, dormidas, Stripe solo de prueba. Falta un solo OK de Juan; tras el OK, fusionar #312 y después #313, revalidando contra `main`, sin activar Producción. | Leído y aplicado: revalidadas las dos antes de fusionar. |
 | 23/12 08:10 | **OK de Juan:** fusionar el lote #312 + #313. Primero #312; después revalidar #313 contra el nuevo `main` y fusionarla. Sin activar Producción ni cobros reales. Registrar en el repo y seguir el bucle. | El modo automático pidió la confirmación de Juan en el chat («Sí, fusiona el lote»). #312 fusionada en su cabeza auditada `8588307` → `3673eef`. #313 puesta al día con `main` y fusionada en verde (ver «Estado de #313»). |
+| 23/12 09:38 | Auditoría: #314 (M07) **apta**, checks en verde, caritas opcionales con el mismo trato para todos, dormida y sin Producción. Falta el OK de Juan. | Leído y aplicado: revalidada contra `main` antes de fusionar. |
+| 23/12 09:38 | **OK de Juan:** fusionar #314 revalidando contra `main`, sin activar Producción. Registrar en el repo y seguir el bucle con lo que no pida decisión de Juan. | Aplicado: #314 (cabeza `9bbce15`, 14/14) puesta al día con `main` `d1d1eb5`, CI nueva y fusión en verde (ver «Estado de #314»). |
 
 ## Estado de #310 (22/12) — FUSIONADA
 
@@ -49,9 +51,16 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 - Preview: 4/4 a las 00:15 (rama apilada) y **4/4 el 23/12 por la mañana sobre `main` + #312** (auditoría de las 07:19).
 - Falta: la CI completa sobre `d773a2b`, la auditoría de Muse del lote #312 + #313 y el OK de Juan.
 
-## Estado de #313 (23/12) — LOTE CON #312
+## Estado de #313 (23/12) — FUSIONADA
 
-- Puesta al día con `main` después de #312 (fusión sin conflictos) y revalidada con la CI de esa cabeza antes de fusionar. El resultado está en la propia PR y en el registro del bucle.
+- Puesta al día con `main` después de #312 (fusión sin conflictos) y revalidada: cabeza `c7c822b`, 6/6 en verde, `CLEAN`, sin relanzar nada.
+- **Fusionada** con la re-auditoría de Muse (08:05) y el OK de Juan (08:10): commit de fusión `b5d5476` en `main`.
+- Producción `b5d5476` (despliegue `jj7o6e1jy`) lista: `configurador-status`, `m04-status` y `m09-status` responden 503; la portada responde 200. Nada activado y sin cobros reales.
+
+## Estado de #314 (23/12) — M07, CON OK DE JUAN
+
+- Caritas opcionales en la opinión privada y «opiniones por cada 100 escaneos», dormidas con `M07_TEST`. Local 13/13, Preview 3/3 (retirado) y renovación vista en Stripe de prueba.
+- Auditoría de Muse (09:38, apta) y OK de Juan (09:38). Antes de fusionar: puesta al día con `main` `d1d1eb5` (las páginas de `NEWREFERENCES/` de Juan, sin conflictos) y CI nueva. El resultado de la fusión y la comprobación de Producción quedan en la nota de relevo y en la próxima PR del bucle.
 
 ## PR antiguas (auditoría de Muse, 23/12 07:19): rescatar, rehacer o cerrar
 

@@ -29,6 +29,33 @@ export async function enabled({projectId,fetchImpl=fetch}={}){
     const d=await r.json();return r.ok&&d.ok===true&&d.enabled===true}catch{return false}
 }
 export function countScans(rows){const out={};for(const r of rows||[])out[r.code]=(out[r.code]||0)+1;return out}
+/* M07 · «opiniones por cada 100 escaneos» (dormida salvo M07_TEST, nunca en Producción). Cruza los escaneos de 30 días de los QR
+   que hoy llevan a «Dejar opinión» con los mensajes privados de opinion.html del buzón. Las reseñas en Google no se pueden contar. */
+export const OPINION_PREFIX='[Opinión tras la visita]';
+export const INBOX_LIMIT=200;
+export function opinionRate({codes=[],setting=null,scans=[],messages=[],now=Date.now()}={}){
+  const local=setting?.destination||'carta';
+  const toOpinion=new Set(codes.filter(c=>!c.retired_at&&(c.destination||local)==='opinion').map(c=>c.code));
+  const n=scans.filter(s=>toOpinion.has(s.code)).length;
+  const since=now-30*864e5;
+  const o=messages.filter(m=>String(m.message||'').startsWith(OPINION_PREFIX)&&Date.parse(m.createdAt)>=since).length;
+  return {scans:n,opinions:o,per100:n?Math.round(o*1000/n)/10:null,partial:messages.length>=INBOX_LIMIT};
+}
+export function rateText(r){
+  if(!r.scans)return 'Opiniones desde el QR: aún no hay escaneos de QR que lleven a «Dejar opinión» en 30 días.';
+  const per=String(r.per100).replace('.',',');
+  return `Opiniones desde el QR (30 días): ${r.partial?'al menos ':''}${r.opinions} ${r.opinions===1?'mensaje privado':'mensajes privados'} por ${r.scans} ${r.scans===1?'escaneo':'escaneos'} que llevan a «Dejar opinión», ${r.partial?'al menos ':''}${per} por cada 100. Las reseñas en Google no se pueden contar aquí.`;
+}
+export async function m07Enabled({projectId,fetchImpl=fetch}={}){
+  try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:projectId,action:'m07-status'})});
+    const d=await r.json();return r.ok&&d.ok===true&&d.enabled===true}catch{return false}
+}
+export async function inboxMessages({token,projectId,fetchImpl=fetch}={}){
+  const r=await fetchImpl('/api/contact',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},
+    body:JSON.stringify({restaurantId:projectId,action:'inbox'})});
+  const d=await r.json().catch(()=>({}));return r.ok&&d.ok&&Array.isArray(d.messages)?d.messages:null;
+}
 
 function loadQr(){return window.qrcode?Promise.resolve(window.qrcode):new Promise((ok,ko)=>{const s=document.createElement('script');s.src='./vendor/qrcode-generator.js';s.onload=()=>ok(window.qrcode);s.onerror=ko;document.head.append(s)})}
 function qrCanvas(qrcode,text,label,size=480){
@@ -40,7 +67,7 @@ function qrCanvas(qrcode,text,label,size=480){
   return c;
 }
 
-export function mount(panel,{request,projectId,origin=location.origin,now=()=>Date.now()}){
+export function mount(panel,{request,projectId,origin=location.origin,now=()=>Date.now(),opinions=null}){
   if(!panel||panel.querySelector('[data-qr-tables]'))return;
   const box=h('section',{class:'rs-bill rs-qr','data-qr-tables':'1','aria-labelledby':'rs-qr-title'});
   const live=h('p',{class:'rs-bill__live',role:'status','aria-live':'polite'});
@@ -62,6 +89,8 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
       ]);
     }catch{box.replaceChildren(h('h3',{id:'rs-qr-title'},'QR de mesa'),h('p',{class:'rs-bill__lead'},'Los QR de mesa aún no están activados en este entorno.'));return}
     const counts=countScans(scans);
+    let rate=null;
+    if(opinions){try{const messages=await opinions();if(messages)rate=opinionRate({codes,setting,scans,messages,now:now()})}catch{}}
     const retired=codes.filter(c=>c.retired_at);codes=codes.filter(c=>!c.retired_at);
     const patch=(c,body)=>request(`/rest/v1/restaurant_qr_codes?code=eq.${encodeURIComponent(c.code)}`,{method:'PATCH',body});
     const local=select(setting?.destination||'carta',false);local.setAttribute('aria-label','A dónde llevan los QR del local');
@@ -119,6 +148,7 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
       h('p',{class:'rs-bill__lead'},'Un QR por mesa que no se reimprime: cambia a dónde lleva desde aquí. Si algo falla, abre la carta.'),
       h('label',{},'Todos los QR llevan a ',local),
       add,codes.length?list:h('p',{},'Aún no hay QR de mesa.'),retired.length?old:null,
+      rate?h('p',{class:'rs-bill__note','data-qr-opinion-rate':''},rateText(rate)):null,
       codes.length?h('p',{class:'rs-bill__note','data-qr-nfc-note':''},typeof globalThis.NDEFReader==='function'
         ?'Cada mesa puede llevar también una etiqueta NFC con la misma dirección: cambiar el destino aquí vale para las dos.'
         :'Para grabar etiquetas NFC desde aquí hace falta Chrome en Android. En otro móvil, copia la dirección y grábala con una app de NFC.'):null,
