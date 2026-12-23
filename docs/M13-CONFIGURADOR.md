@@ -166,4 +166,11 @@ Rama `m13/tramo-2-pedido`, apilada sobre #310. Sin Producción, sin cobros reale
 - **Matiz honesto:** el Studio de demostración (sin cuenta) se abre en la Preview para quien tenga el enlace protegido de Vercel. Ahí el editor solo guarda en el navegador de quien lo usa. Publicar una plantilla exige el Studio con cuenta (modo nube, dueño del local). En Producción no aparece.
 - **Retirado al terminar:** la carta ficticia `e5a13000-…-000000000013`, su publicación, 1 presupuesto de prueba y su registro de revisión, borrados. El sandbox tiene 3 proyectos, 1 publicación (LÚMINA, versión 5), 0 presupuestos, 0 pedidos y 0 clientes. `CONFIGURADOR_TEST` de la rama (`mEPpqcNt8ezwyl3D`) a «0» con la nota «borrar». La rama queda para que Juan decida si se borra.
 
+**Validado en Preview otra vez (23/12, mañana; auditoría de Muse de las 07:19):** sobre lo que entraría al fusionar, `main` + #312 (`e1504e7`).
+- Rama `ensayo/m13-editor-23-12-b` con `CONFIGURADOR_TEST=1` solo en esa rama (nunca en Producción). Preview `k3nycxfz2`.
+- `tests/ensayo-m13-editor-preview.mjs` **4/4** con Chromium real, a 390 y 1280 px: el Studio normal enseña «Platos para montar», se edita y se guarda; sin sesión, la carta pública de LÚMINA (`4b62fea3-…`, solo lectura) no enseña el botón del Studio ni descarga el editor; Producción da 503 en `configurador-status`.
+- El primer intento se cortó al hacer la captura de 1280 px (esperaba las fuentes de la Preview). Se repitió una vez: 4/4.
+- No se repitió `ensayo-m13-tramo2-preview.mjs`: crea presupuestos de prueba y Muse pedía el editor. El segundo tramo ya está en `main` con su 5/5.
+- Sin datos nuevos en el sandbox. **Retirado:** `CONFIGURADOR_TEST` de la rama (`AowpELFAhidV0DYW`) a «0» con la nota «borrar», y la rama borrada (recuperable con `e1504e7`).
+
 **Decisión de Juan:** auditoría de Muse y OK por lote, junto a #311 o después de ella, porque esta PR va apilada sobre #311.

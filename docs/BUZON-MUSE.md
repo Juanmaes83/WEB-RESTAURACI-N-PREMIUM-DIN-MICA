@@ -18,6 +18,8 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 | 23/12 00:10 | Lote #311 + #312 en auditoría. Mientras tanto, si el sandbox ya tiene claves de Stripe de prueba, probar facturas, renovaciones, impagos y devoluciones solo en prueba, nunca con claves reales ni en Producción. La entrada de M13 en el Studio debe ser profesional y no depender de `?tienda=ensayo`. | Hecho: el editor entra en el Studio **normal** (`class4-runtime-guard.js`, como M04): al abrir el Studio pregunta `configurador-status` y solo con `CONFIGURADOR_TEST` (nunca en Producción) se descarga. Título «Platos para montar», sin «ensayo». Stripe: la Preview tiene una clave restringida **de prueba** (`rk_test_…`, cuenta de prueba `acct_1UnFLh5odAZluPeZ`, según `docs/STRIPE-FACTURACION-SAAS.md`); la prueba de P2 queda como siguiente tarea. | #312, `docs/M13-CONFIGURADOR.md` |
 | 23/12 00:15 | Lote #311 + #312: dormido, sin Producción. #311 en verde; #312 con un check en curso y la CI de M13 sin correr por ir apilada. Orden: ensayo en Preview de #311/#312; confirmar que el botón «Plato para montar» no se alcanza sin sesión; fusionar #311 con el OK de Juan; reapuntar #312 a `main`; CI completa en verde; nueva auditoría de Muse y OK antes de fusionar #312. | Ensayo hecho en una Preview con las dos (rama `ensayo/m13-editor-23-12`): #311 **5/5** y #312 **4/4**. Sin sesión, la carta pública del local no enseña el botón del Studio ni descarga el editor; en Producción `configurador-status` da 503 y el Studio no lo monta. Todo retirado. **Pendiente del OK de Juan:** fusionar #311. Después, reapuntar #312 a `main` y esperar su CI completa. | Este archivo, `docs/M13-CONFIGURADOR.md` |
 | 23/12 00:16 | Prompt del bucle nocturno (orden de trabajo 1 a 7, con las reglas de siempre). | Leído. Se sigue en ese orden: 1 está hecho salvo la fusión de #311, que pide el OK de Juan; luego Stripe de prueba (P2) y el resto. | Este archivo |
+| 23/12 00:42 | Revisión: sí hay avance. #311 fusionada y `main` en verde; abiertas #312, #255, #198, #257 y #196. Siguiente: reapuntar #312 a `main`, CI completa, ensayo en Preview, paquete para la auditoría de Muse y OK de Juan. Actualizar QUE-FALTA. #255 no se fusiona tal cual (conflictos, migraciones, dinero, RLS). | Leída tarde: se registra el 23/12 por la mañana. #312 ya apuntaba a `main`. #255 sigue en borrador y sin fusionar; su auditoría está en #313 (`docs/BUCLE-NOCHE-23-12.md`, sección 3). | Este archivo |
+| 23/12 07:19 | Avance nocturno en documentos y borradores; sin fusiones desde las 00:42. #312 17/17 y dormida; falta el ensayo con navegador real en Preview y el OK de Juan. #313 propuesta, 6/6. Siguiente: ensayo en Preview de #312, paquete, auditoría de Muse y OK del lote #312 + #313. PR antiguas: decidir rescatar, rehacer o cerrar, sin fusionar ninguna tal cual. | **Ensayo hecho** sobre lo que entraría al fusionar (`main` + #312, `e1504e7`), en la rama `ensayo/m13-editor-23-12-b` con `CONFIGURADOR_TEST=1` solo ahí. Preview `k3nycxfz2`. `tests/ensayo-m13-editor-preview.mjs` **4/4** con Chromium (390 y 1280 px). El primer intento se cortó en la captura de 1280 px esperando fuentes; se repitió una vez, 4/4. Sin datos nuevos: LÚMINA del sandbox solo en lectura. Retirado: variable a «0» con la nota «borrar» y rama borrada. #312 trae `main` (`d773a2b`). **PR antiguas:** propuesta por PR en la sección «PR antiguas» de abajo. No se cierra ni se fusiona nada sin el OK de Juan. | Este archivo, `docs/M13-CONFIGURADOR.md`, #312 |
 
 ## Estado de #310 (22/12) — FUSIONADA
 
@@ -32,9 +34,23 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 - **Fusionada** con la orden de Muse de las 00:15 y el OK de Juan («Fusiona #311»): commit de fusión `717860c` en `main`.
 - Producción `717860c` (despliegue `9qngq5kv4`) lista: sirve el código de #311; `configurador-status`, `m09-status` y `m04-status` responden 503; la portada responde 200.
 
-## Estado de #312 (23/12)
+## Estado de #312 (23/12, mañana) — PAQUETE PARA EL LOTE #312 + #313
 
-- Editor de plantillas de M13 en el Studio, en borrador y apilada sobre #311.
-- Local: `m13-editor` 6/6 y `m13-editor-e2e` 13/13. Preview: 4/4.
-- #311 ya está en `main`: esta PR se reapunta a `main`. Falta su CI completa en verde, la nueva auditoría de Muse y el OK de Juan.
+- Editor de plantillas de M13 en el Studio, en borrador, con base `main`, y al día con `main` (`d773a2b`, sin conflictos).
+- Local: `m13-editor` 6/6 y `m13-editor-e2e` 13/13.
+- Preview: 4/4 a las 00:15 (rama apilada) y **4/4 el 23/12 por la mañana sobre `main` + #312** (auditoría de las 07:19).
+- Falta: la CI completa sobre `d773a2b`, la auditoría de Muse del lote #312 + #313 y el OK de Juan.
+
+## PR antiguas (auditoría de Muse, 23/12 07:19): rescatar, rehacer o cerrar
+
+Ninguna se fusiona tal cual: todas van de 192 a 300 commits por detrás de `main`. Su auditoría técnica está en `docs/BUCLE-NOCHE-23-12.md`, sección 3 (#313). Esto es la propuesta; decide Juan.
+
+| PR | Propuesta | Por qué | Qué haría falta |
+|---|---|---|---|
+| #257 | **Rescatar** | Limpia con `main`; pruebas en verde sobre la fusión local; es la base de los permisos del piloto | Traer `main`, CI nueva, aceptación con sesiones reales en dos dispositivos. La migración de roles sigue candidata (es Producción) |
+| #196 | **Rescatar después de #257** | Limpia y probada; choca con #257 en `supabase/candidates/` y `supabase/checks/` | Rebasar sobre #257 cuando entre; CI nueva |
+| #198 | **Rescatar si Juan aprueba lo visual; si no, cerrar** | Limpia y probada, pero es la portada pública | Revisión visual de Juan; traer `main`; CI nueva |
+| #255 | **Cerrar sin fusionar** y **rehacer** cuando M21 entre | Conflicto con `main`, 7 migraciones reales, dinero y RLS. M21 queda solo en diseño hasta que Juan elija proveedor | Una PR nueva desde `main`, con las migraciones en `supabase/candidates/`. La rama se conserva |
+
+Nada se cierra sin el OK de Juan.
 
