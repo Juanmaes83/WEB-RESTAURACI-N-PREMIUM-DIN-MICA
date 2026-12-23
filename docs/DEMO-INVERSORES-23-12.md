@@ -45,7 +45,7 @@ Antes de cada demo se repite el ensayo con el enlace del día; si algo falla, es
    - **alta desde la carta (M04):** pegar o fotografiar una carta; sale un borrador que el dueño revisa plato a plato, y los platos entran ocultos;
    - **«Platos para montar» (M13):** el dueño edita la plantilla sin código.
    Decir: «este Studio de demostración guarda en el navegador; con cuenta, guarda en la nube».
-7. **Lo que no se ve pero existe (2 min).** Facturación del SaaS probada en Stripe **de prueba** (alta, renovación, impago, devolución y baja), permisos por perfil, y todo lo nuevo apagado en Producción hasta que se active por local.
+7. **Lo que no se ve pero existe (2 min).** Facturación del SaaS probada en Stripe **de prueba** (alta, renovación, impago, devolución y baja); permisos por perfil **en revisión** (#257, aún no está en `main`: se cuenta así, no como hecho), y todo lo nuevo apagado en Producción hasta que se active por local.
 8. **Cierre (1 min).** Siguiente paso: un piloto en un local real. Ver «qué no prometer».
 
 ## Opcional, con Juan con la sesión iniciada
