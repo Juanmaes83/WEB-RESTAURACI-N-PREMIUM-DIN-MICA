@@ -54,6 +54,11 @@ on:
       - 'order-tracking.mjs'
       - 'commerce/repeat-order.mjs'
       - 'tests/m09-*.mjs'
+      - 'tests/servicios-*.mjs'
+      - 'studio-servicios.mjs'
+      - 'server/service-demand.mjs'
+      - 'supabase/candidates/food_studio_service_demand.sql'
+      - 'class4-runtime-guard.js'
       - 'seguimiento.html'
       - 'tests/fs13-*.mjs'
       - 'tests/fs09-occupancy-*.mjs'
@@ -205,6 +210,8 @@ jobs:
         run: node tests/m09-repetir.mjs
       - name: M07 · caritas opcionales en la opinión privada (dormidas salvo M07_TEST)
         run: node tests/m07-caritas.mjs
+      - name: Servicios en desarrollo · fichas del Studio y demanda con clic o contacto consentido (dormidas salvo SERVICIOS_TEST)
+        run: node tests/servicios-en-desarrollo.mjs && node tests/servicios-demanda-pg.mjs
       - name: Pago online desde la bolsa en Chrome
         run: node tests/online-checkout-ui.mjs
       - name: Dominio y hosting · fase 0 · web pública en Chrome
