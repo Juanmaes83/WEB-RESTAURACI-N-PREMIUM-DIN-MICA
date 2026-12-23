@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {quickLine,QUICK,FACES} from '../opinion.mjs';
+import {opinionRate,rateText,m07Enabled,OPINION_PREFIX,INBOX_LIMIT} from '../studio-qr.mjs';
 const out=process.env.QA_DIR||'';if(out)await mkdir(out,{recursive:true});
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const RID='11111111-2222-4333-8444-555555555555';
@@ -20,6 +21,33 @@ await ok('modelo: tres preguntas, tres caritas; la línea solo lleva lo elegido'
 await ok('servidor: interruptor M07_TEST, nunca en Producción',async()=>{
   const http=await readFile(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
   assert.match(http,/action==='m07-status'\)return send\(res,\{status:200,ok:true,enabled:env\('M07_TEST'\)==='1'&&env\('VERCEL_ENV'\)!=='production'\}\)/);
+});
+
+const NOW=Date.parse('2026-12-23T12:00:00Z'),D=864e5,iso=t=>new Date(t).toISOString();
+const CODES=[{code:'a',destination:'opinion'},{code:'b',destination:null},{code:'c',destination:'carta'},{code:'d',destination:'opinion',retired_at:iso(NOW-D)}];
+const SCANS=[...Array(40)].map(()=>({code:'a'})).concat([...Array(9)].map(()=>({code:'c'})),[{code:'d'}]);
+const MSG=(m,days)=>({message:m,createdAt:iso(NOW-days*D)});
+const MESSAGES=[MSG(OPINION_PREFIX+' Valoración rápida · Comida: bien',1),MSG(OPINION_PREFIX+' Muy bien todo, gracias.',3),MSG(OPINION_PREFIX+' Tardaron.',29),
+  MSG(OPINION_PREFIX+' Antigua.',31),MSG('¿Tenéis mesa para 6 el sábado?',2)];
+
+await ok('métrica: solo QR activos que llevan a «Dejar opinión» (también por el destino del local) y opiniones privadas de 30 días',async()=>{
+  assert.deepEqual(opinionRate({codes:CODES,setting:{destination:'carta'},scans:SCANS,messages:MESSAGES,now:NOW}),{scans:40,opinions:3,per100:7.5,partial:false});
+  const all=opinionRate({codes:CODES,setting:{destination:'opinion'},scans:SCANS.concat([{code:'b'},{code:'b'}]),messages:MESSAGES,now:NOW});
+  assert.equal(all.scans,42,'«b» sin destino propio sigue al local');
+  assert.match(rateText(opinionRate({codes:CODES,setting:null,scans:SCANS,messages:MESSAGES,now:NOW})),/^Opiniones desde el QR \(30 días\): 3 mensajes privados por 40 escaneos que llevan a «Dejar opinión», 7,5 por cada 100\. Las reseñas en Google no se pueden contar aquí\.$/);
+  assert.match(rateText(opinionRate({codes:CODES,scans:[],messages:MESSAGES,now:NOW})),/aún no hay escaneos/);
+  const full=opinionRate({codes:CODES,scans:SCANS,messages:Array(INBOX_LIMIT).fill(MSG(OPINION_PREFIX+' x',1)),now:NOW});
+  assert.equal(full.partial,true);assert.match(rateText(full),/al menos 200 mensajes privados.*al menos 500 por cada 100/);
+});
+
+await ok('métrica: interruptor m07-status; apagado, error o Producción → no se pide el buzón',async()=>{
+  const f=(status,body)=>async()=>({ok:status<300,json:async()=>body});
+  assert.equal(await m07Enabled({projectId:'x',fetchImpl:f(200,{ok:true,enabled:true})}),true);
+  assert.equal(await m07Enabled({projectId:'x',fetchImpl:f(200,{ok:true,enabled:false})}),false);
+  assert.equal(await m07Enabled({projectId:'x',fetchImpl:f(503,{ok:false})}),false);
+  assert.equal(await m07Enabled({projectId:'x',fetchImpl:async()=>{throw new Error('red')}}),false);
+  const studio=await readFile(new URL('../restaurant-cloud-preview.js',import.meta.url),'utf8');
+  assert.match(studio,/opinions: m07 \? \(\) => m\.inboxMessages\(\{token, projectId:draft\.id\}\) : null/);
 });
 
 const browser=await chromium.launch(process.env.RESTAURANT_CHROMIUM?{executablePath:process.env.RESTAURANT_CHROMIUM}:{});
@@ -104,5 +132,26 @@ try{
     assert.equal(sent[0].message,'[Opinión tras la visita] Valoración rápida · Servicio: mal\nTardaron mucho en traer la cuenta.');
     await page.close();
   });
+  for(const [label,opinions,expect] of [['dormida (sin M07_TEST)',null,0],['con M07_TEST',MESSAGES,1],['con M07_TEST y buzón sin permiso',false,0]]){
+    await ok(`panel de QR del Studio, ${label}: ${expect?'enseña':'no enseña'} la métrica`,async()=>{
+      const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+      await page.route('https://t/**',async r=>{const u=new URL(r.request().url());
+        if(u.pathname==='/')return r.fulfill({status:200,contentType:'text/html',body:'<!doctype html><meta charset=utf-8><div id=p></div>'});
+        try{return r.fulfill({status:200,contentType:'text/javascript',body:await readFile(new URL('..'+u.pathname,import.meta.url))})}catch{return r.fulfill({status:404,body:''})}});
+      await page.goto('https://t/');
+      await page.evaluate(async ({CODES,SCANS,opinions,NOW})=>{
+        const m=await import('/studio-qr.mjs');
+        const request=async p=>p.includes('restaurant_qr_codes')?CODES.map(c=>({label:'Mesa '+c.code,created_at:'2026-12-01T00:00:00Z',retired_at:null,...c}))
+          :p.includes('restaurant_qr_settings')?[{destination:'carta'}]:SCANS;
+        m.mount(document.getElementById('p'),{request,projectId:'p',now:()=>NOW,
+          opinions:opinions===null?null:async()=>opinions===false?null:opinions});
+      },{CODES,SCANS,opinions,NOW});
+      await page.locator('[data-qr-tables] h3').waitFor();await page.waitForTimeout(150);
+      assert.equal(await page.locator('[data-qr-opinion-rate]').count(),expect);
+      if(expect){assert.match(await page.locator('[data-qr-opinion-rate]').innerText(),/7,5 por cada 100/);
+        if(out)await page.screenshot({path:`${out}/m07-metrica-390.png`,fullPage:true})}
+      assert.deepEqual(errors,[]);await page.close();
+    });
+  }
 }finally{await browser.close()}
 console.log(`m07-caritas: ${n}/${n}`);

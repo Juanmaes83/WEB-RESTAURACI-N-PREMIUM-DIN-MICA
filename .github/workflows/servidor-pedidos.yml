@@ -95,6 +95,7 @@ on:
       - 'opinion.html'
       - 'opinion.mjs'
       - 'tests/m07-*.mjs'
+      - 'studio-qr.mjs'
       - 'vendor/qrcode-generator.js'
       - 'tests/places-*.mjs'
       - 'tests/fs16-*.mjs'
