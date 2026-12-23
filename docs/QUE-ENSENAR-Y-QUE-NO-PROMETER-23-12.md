@@ -20,9 +20,9 @@ Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-I
 - Paneles del Studio con sesión de dueño (QR y NFC, avisos de mesa, libro de reservas, club, resumen semanal): rutas probadas, sin ensayo con sesión real.
 - Métricas del dueño (clientes que vuelven, reactivación, resumen): probadas solo con datos de prueba en CI.
 
-## Mapa de lo que falta (fichas «En desarrollo», #317, en borrador)
+## Mapa de lo que falta (fichas «En desarrollo», #317, fusionada y dormida)
 
-- Cuando #317 se fusione y Juan lo encienda en la Preview de la demo, el Studio enseña una pestaña «Servicios» con seis fichas: reservas desde la web, pedir desde la mesa, barra y cocina, WhatsApp e Instagram, vídeo de platos, y dominio y correo.
+- #317 está en `main`, dormida. Cuando Juan lo encienda en la Preview de la demo (`SERVICIOS_TEST` y la tabla candidata en el sandbox), el Studio enseña una pestaña «Servicios» con seis fichas: reservas desde la web, pedir desde la mesa, barra y cocina, WhatsApp e Instagram, vídeo de platos, y dominio y correo.
 - Cada una dice, en pequeño, «En desarrollo». Se enseñan como lo que son: servicios que estamos preparando, sin fecha.
 
 ## No prometer

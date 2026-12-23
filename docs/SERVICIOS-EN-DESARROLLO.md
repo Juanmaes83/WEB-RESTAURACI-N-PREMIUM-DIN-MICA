@@ -1,5 +1,7 @@
 # Servicios en desarrollo · fichas «En desarrollo» en el Studio (23/12/2026)
 
+**Estado:** **FUSIONADA** en `main` (#317, `384768c`) el 23/12 con la auditoría de Muse de las 12:15 y el OK de Juan en el chat. Dormida: en Producción responde 503; solo se enciende con `SERVICIOS_TEST` en una Preview. La tabla candidata no está aplicada en ninguna base.
+
 **Origen:** auditoría de Muse de las 10:46 y órdenes de Juan de las 10:48, 10:50, 10:51 y 10:53 (buzón en [`BUZON-MUSE.md`](BUZON-MUSE.md)).
 
 Donde falta una función, una ficha visible con:
