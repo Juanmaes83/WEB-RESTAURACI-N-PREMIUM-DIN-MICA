@@ -17,6 +17,7 @@ import {stripeConnect,connectService} from './connect.mjs';
 import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
 import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
+import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
 
 const env=k=>process.env[k];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -72,6 +73,13 @@ export async function quotes(req,res){
     if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    /* Servicios en desarrollo (23/12): fichas «En desarrollo» del Studio y su demanda (clic o contacto consentido).
+       Solo con SERVICIOS_TEST y nunca en Producción: ver docs/SERVICIOS-EN-DESARROLLO.md */
+    if(p.body.action==='servicios-status')return send(res,{status:200,ok:true,enabled:serviciosEnabled(env)});
+    if(p.body.action==='servicio-interes'){
+      if(!serviciosEnabled(env))return send(res,{status:404,ok:false,reason:'servicios'});
+      return send(res,await serviceDemand({rpc:p.rpc,userResolver}).handle(p.body,{authorization:req.headers.authorization}));
+    }
     if(p.body.action==='reservas-ensayo-status')return send(res,{status:200,ok:true,enabled:env('RESERVAS_ENSAYO_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
