@@ -67,7 +67,7 @@ El paso va en el workflow «Facturación SaaS · Stripe (simulado)».
 **Lo que queda sin probar o pide decisión:**
 
 - ~~**Renovación real:** está probada en la simulación, pero no en Stripe.~~ **Vista en Stripe de prueba el 23/12** (suscripción C, arriba): factura del ciclo abierta y cobrada sola, suscripción siempre `active`. Lo que `billingService` hace con esos avisos ya está en `tests/billing-ciclo-prueba.mjs`. Sigue sin probar el webhook de punta a punta en la Preview: Stripe no llega a una Preview protegida sin dejarle un enlace de acceso, y ese enlace no se guarda en Stripe.
-- **Webhook de punta a punta en la Preview:** no está hecho. Hace falta el endpoint de webhook en el Dashboard de prueba, con el bypass de la Preview (ver «Lo que tiene que hacer el propietario») y el almacenamiento de facturación en el sandbox.
+- **Webhook de punta a punta en la Preview:** ~~no está hecho~~ **(corrección del 23/12, mediodía): sí se probó el 16/12.** En el sandbox, `billing_stripe_events` tiene 7 avisos procesados y `billing_restaurants` una suscripción `active` con acceso, el último del 16/12 a las 13:42 UTC. El endpoint de prueba `we_1UnHXL…` («Facturación SaaS en Preview») sigue activo, pero apunta al alias de una rama antigua (`…-git-c28d43-…`), con el bypass de la Preview dentro de la URL. Los avisos de la renovación del 23/12 no cambian el sandbox, porque eran de clientes ficticios sin restaurante allí. Para repetirlo con el código de hoy, el endpoint debe apuntar a una Preview actual: ver «Lo que necesito de Juan en Stripe».
 - **Decisión de Juan: ¿una devolución debe quitar el acceso?** Ahora no lo hace: el acceso solo depende de la suscripción. Recomendación: dejarlo así. Una devolución de cortesía no debe cortar el servicio; si es una baja, se cancela la suscripción en el portal o en el Dashboard.
 - **Decisión de Juan: cuánto dura la gracia de un impago.** Lo decide la configuración de reintentos de Stripe («Manage failed payments» en el Dashboard), no el código. Recomendación: 4 reintentos en 2 semanas y luego cancelar la suscripción. Mientras tanto el Studio muestra el aviso de gracia.
 - **Limpieza:** las dos suscripciones están canceladas. El conector no puede borrar el reloj de prueba; Stripe lo borra solo hacia el 22/01/2027 (`deletes_after`), y con él los tres clientes ficticios. También se puede borrar antes desde el Dashboard de prueba.
@@ -92,6 +92,36 @@ El paso va en el workflow «Facturación SaaS · Stripe (simulado)».
    - `invoice.paid` e `invoice.payment_failed`.
    Si Preview está protegido por Vercel Authentication, Stripe no puede entrar: hace falta el bypass gratuito de «Protection Bypass for Automation» añadido a la URL del webhook.
 3. Activar el portal de cliente: Dashboard → Settings → Billing → Customer portal.
+
+## Lo que necesito de Juan en Stripe (23/12/2026, mediodía)
+
+Comprobado en la cuenta de prueba: el portal de cliente está activado (`bpc_1UnHx5…`), pero sin enlaces de privacidad ni de condiciones; hay dos endpoints de webhook de prueba (`/api/payments/events` de Producción, para Connect, y `we_1UnHXL…` de facturación en una Preview antigua).
+
+**Para seguir en modo de prueba (nada de dinero real):**
+1. ~~**OK para reapuntar el webhook de prueba `we_1UnHXL…`**~~ **Hecho el 23/12 con el OK de Juan en el chat** (ver «Webhook de punta a punta con el código de hoy»). **Queda para Juan (Muse, 23/12 10:19: no dejarlo guardado sin rotar):** rotar el bypass de la Preview en Vercel → Project Settings → Deployment Protection → «Protection Bypass for Automation» → regenerar (lo hace él; el valor nuevo no se pega en el chat ni en el repo). Después avisa y Claude cambia la URL del endpoint de prueba `we_1UnHXL…` con el valor nuevo, que lee del propio Vercel. Mientras tanto, el bypass viejo sigue guardado en ese endpoint de prueba.
+2. **Decisión: ¿una devolución quita el acceso?** Recomendación: no.
+3. **Reintentos de los impagos:** elegir y guardarlo tú en el Dashboard → Billing → «Manage failed payments». Recomendación: 4 reintentos en 2 semanas y luego cancelar.
+4. **Managed Payments** (Stripe como vendedor oficial: IVA y fraude a su cargo) **o el modelo clásico con Stripe Tax.** Decide antes de vender.
+5. **Precios:** 49/99/199 € (catálogo de Stripe) o 19/39/69 € (C08). Hasta que decidas, no se crean precios nuevos.
+6. **Logo e icono** de la marca en Stripe (Configuración → Marca); depende del nombre y dominio.
+
+**Para cobrar de verdad (solo tú, en este orden):**
+7. Activar la cuenta en modo real: datos de la empresa, identidad y cuenta bancaria. Claude no los introduce.
+8. Datos legales de M16 (titular, NIF, dirección): con ellos se ponen los enlaces de privacidad y condiciones en el portal y en Checkout.
+9. Con el precio decidido, crear los productos y precios reales (puedo hacerlo yo con tu OK en el chat).
+10. Clave restringida real (`rk_live_…`) y secreto del webhook real en Vercel, **solo en Production**, pegados por ti en Vercel, nunca en el chat. Y tu decisión expresa de encender la facturación en Producción (`BILLING_ENABLED` y `BILLING_ALLOW_PRODUCTION`).
+
+## Webhook de punta a punta con el código de hoy (23/12/2026, mediodía)
+
+- **OK de Juan en el chat:** «Sí, reapúntalo».
+- **Preview fija:** rama `ensayo/facturacion-23-12` (el código de `main` `a95082a` más un commit vacío, porque Vercel no despliega una rama nueva sobre el mismo commit que `main`). Alias `restaurant-class20-review-git-ea5e89-…`. **La rama se queda** como destino fijo del webhook de prueba: si se borra, Stripe empieza a acumular fallos.
+- **Endpoint de prueba `we_1UnHXL…`** reapuntado a `<alias>/api/billing/webhook`, con el mismo bypass que ya tenía. Sin firma responde 400 `signature-missing`: llega a la función.
+- **Recorrido con Casa Prueba** (`e5a13000-…ca5a`), cliente ficticio `cus_VrUZRsHI3SDnzO`, Básico con 14 días de prueba:
+  - alta → Stripe avisa → el sandbox guarda Casa Prueba `trialing` con acceso **activado**;
+  - cancelación → `canceled` con acceso **desactivado**;
+  - 3 avisos procesados (7 → 10), con la firma verificada y la suscripción releída en Stripe.
+- **Retirado:** la fila de Casa Prueba en `billing_restaurants` y los 3 avisos del ensayo en `billing_stripe_events`. La suscripción quedó cancelada en Stripe.
+- **Sin probar:** el alta desde el botón del Studio (Checkout), porque pide la sesión de un dueño. Lo hace Juan iniciando sesión.
 
 ## Siguiente
 
