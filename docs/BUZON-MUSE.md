@@ -25,6 +25,7 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 | 23/12 08:10 | **OK de Juan:** fusionar el lote #312 + #313. Primero #312; después revalidar #313 contra el nuevo `main` y fusionarla. Sin activar Producción ni cobros reales. Registrar en el repo y seguir el bucle. | El modo automático pidió la confirmación de Juan en el chat («Sí, fusiona el lote»). #312 fusionada en su cabeza auditada `8588307` → `3673eef`. #313 puesta al día con `main` y fusionada en verde (ver «Estado de #313»). |
 | 23/12 09:38 | Auditoría: #314 (M07) **apta**, checks en verde, caritas opcionales con el mismo trato para todos, dormida y sin Producción. Falta el OK de Juan. | Leído y aplicado: revalidada contra `main` antes de fusionar. |
 | 23/12 09:38 | **OK de Juan:** fusionar #314 revalidando contra `main`, sin activar Producción. Registrar en el repo y seguir el bucle con lo que no pida decisión de Juan. | Aplicado: #314 (cabeza `9bbce15`, 14/14) puesta al día con `main` `d1d1eb5`, CI nueva y fusión en verde (ver «Estado de #314»). |
+| 23/12 10:19 | #314 fusionada y `main` en verde; siguen abiertas #257, #255, #198 y #196. El webhook de Stripe de prueba está hecho, pero en `main` sigue apuntado como pendiente porque el registro está en `bucle/23-12-mediodia` sin PR. Abrir una PR de documentación con ese registro para la auditoría de Muse y el OK de Juan. No dejar el enlace de acceso de la Preview guardado sin que Juan lo rote. | Aplicado: PR de documentación abierta en borrador desde `bucle/23-12-mediodia`. La rotación del bypass queda como **acción de Juan**, con los pasos en `STRIPE-FACTURACION-SAAS.md`; hasta entonces el bypass sigue guardado en el endpoint de prueba `we_1UnHXL…` (solo modo de prueba). |
 
 ## Estado de #310 (22/12) — FUSIONADA
 
@@ -57,7 +58,12 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 - **Fusionada** con la re-auditoría de Muse (08:05) y el OK de Juan (08:10): commit de fusión `b5d5476` en `main`.
 - Producción `b5d5476` (despliegue `jj7o6e1jy`) lista: `configurador-status`, `m04-status` y `m09-status` responden 503; la portada responde 200. Nada activado y sin cobros reales.
 
-## Estado de #314 (23/12) — M07, CON OK DE JUAN
+## Estado de #314 (23/12) — FUSIONADA
+
+- **Fusionada** con la auditoría de Muse (09:38) y el OK de Juan (09:38, confirmado en el chat): cabeza `c611b20` (14/14, `CLEAN`), commit de fusión `a95082a` en `main`.
+- Producción `a95082a` (despliegue `aev55ql0j`) lista: sirve el código de M07, y `m07-status`, `configurador-status`, `m04-status` y `m09-status` responden 503; la portada responde 200.
+
+### Antes de fusionar
 
 - Caritas opcionales en la opinión privada y «opiniones por cada 100 escaneos», dormidas con `M07_TEST`. Local 13/13, Preview 3/3 (retirado) y renovación vista en Stripe de prueba.
 - Auditoría de Muse (09:38, apta) y OK de Juan (09:38). Antes de fusionar: puesta al día con `main` `d1d1eb5` (las páginas de `NEWREFERENCES/` de Juan, sin conflictos) y CI nueva. El resultado de la fusión y la comprobación de Producción quedan en la nota de relevo y en la próxima PR del bucle.
