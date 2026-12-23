@@ -1,18 +1,33 @@
 # Demo para inversores y colaboradores · guion (23/12/2026)
 
-Pedido por Juan el 23/12 a las 10:30 («cerrar lo máximo posible hoy… para probar estos días con inversores y colaboradores»). **Solo Preview y sandbox.** Sin Producción real, sin cobros reales, sin datos reales y sin textos legales publicados. Lo que se enseña y lo que no se promete está en [`QUE-ENSENAR-Y-QUE-NO-PROMETER-23-12.md`](QUE-ENSENAR-Y-QUE-NO-PROMETER-23-12.md).
+Pedido por Juan el 23/12 a las 10:30 («cerrar lo máximo posible hoy… para probar estos días con inversores y colaboradores»). **Es una demo honesta en Preview, no el producto en Producción** (condición de Muse, 10:56). **Solo Preview y sandbox.** Sin Producción real, sin cobros reales, sin datos reales y sin textos legales publicados. Lo que se enseña y lo que no se promete está en [`QUE-ENSENAR-Y-QUE-NO-PROMETER-23-12.md`](QUE-ENSENAR-Y-QUE-NO-PROMETER-23-12.md).
 
 ## Montaje (hecho el 23/12, mediodía)
 
 - **Preview fija:** rama `demo/inversores-23-12` (el código de `main` `a95082a`, sin PR; GitHub Actions no corre). Alias de la rama: `restaurant-class20-review-git-716e72-…vercel.app`.
 - **Interruptores encendidos solo en esa rama** (Preview): `CONFIGURADOR_TEST`, `M04_TEST`, `M07_TEST`, `M09_TEST` y `RESERVAS_ENSAYO_TEST`. **Fuera a propósito:** `VISITA_TEST` (la hoja de visita enseña un precio que no está decidido).
 - **Local ficticio:** Casa Prueba (`e5a13000-2312-4000-8000-00000000ca5a`) en el sandbox, copia de la carta de LÚMINA con el pedido y la plantilla «Monta tu pasta».
-- **Acceso:** la Preview está protegida por Vercel. Para cada sesión de demo, Claude pide un enlace de acceso temporal (caduca en 23 h) y se lo da a Juan en el chat; **nunca se guarda en el repo**.
+- **Acceso:** la Preview está protegida por Vercel. **El mismo día de cada demo**, Claude pide un enlace de acceso temporal (caduca en 23 h) y se lo da a Juan en el chat; **nunca se guarda en el repo**. Un enlace de otro día no se usa.
 - **Apagar:** borrar las 5 variables de la rama (comentario «Demo inversores 23/12… Apagar: borrar») y la rama `demo/inversores-23-12`. Hasta que Juan lo diga, se quedan para los días de demo.
 
 ## Ensayo del guion
 
-`node tests/demo-inversores-preview.mjs "<enlace con _vercel_share>"` → **9/9** el 23/12 (capturas en `output/demo-inversores/`, fuera del repo). Solo mira: no envía opiniones, no guarda pedidos y no cobra.
+`node tests/demo-inversores-preview.mjs "<enlace con _vercel_share>"` → **9/9** el 23/12, contra el despliegue `iobhjg56d` de la rama. Solo mira: no envía opiniones, no guarda pedidos y no cobra.
+
+**Registro del ensayo** (23/12; `output/demo-inversores/registro.json` y capturas, fuera del repo porque el repositorio es público):
+
+| Paso | Qué se comprobó | Captura |
+|---|---|---|
+| 0 | Los cinco interruptores responden encendidos solo en esta Preview | — |
+| 1 | Web pública de Casa Prueba con la carta del sandbox | `1-carta-390.png` |
+| 2 | «Monta tu plato» (M13) con la plantilla de Casa Prueba | `2-monta-tu-plato-390.png` |
+| 3 | Opinión con caritas (M07), Google igual para todos, sin enviar | `3-opinion-caritas-390.png` |
+| 4 | Reservas de ensayo (M17) | `4-reservas-390.png` |
+| 5 | Prepago de ensayo (M17) | `5-prepago-390.png` |
+| 6 | Studio de demostración: alta desde la carta (M04) y «Platos para montar» (M13), a 1280 y 390 px | `6-studio-pedido-1280.png`, `6-studio-pedido-390.png` |
+| 7 | Producción sigue dormida (503) | — |
+
+Antes de cada demo se repite el ensayo con el enlace del día; si algo falla, ese paso no se enseña.
 
 ## Guion (15 minutos, en el móvil y luego en el portátil)
 
@@ -30,5 +45,5 @@ Pedido por Juan el 23/12 a las 10:30 («cerrar lo máximo posible hoy… para pr
 
 ## Opcional, con Juan con la sesión iniciada
 
-- **Plan del restaurante y Checkout de prueba (sin probar todavía):** en el Studio en modo nube, «Contratar» con la tarjeta de prueba `4242 4242 4242 4242`. El webhook de prueba apunta a la Preview fija de facturación (`ensayo/facturacion-23-12`), no a esta.
+- **Checkout de Stripe: no se enseña** (Muse, 10:56). No está ensayado en esta Preview: el webhook de prueba apunta a la Preview fija de facturación (`ensayo/facturacion-23-12`), no a esta, y el catálogo de prueba todavía lleva unos precios (49/99/199 €) que no son los aprobados. Se cuenta, no se enseña, que la facturación se probó en Stripe de prueba.
 - **«Repetir mi pedido» (M09):** pide la sesión de un cliente y un pedido de prueba en el sandbox, que hoy no existe.

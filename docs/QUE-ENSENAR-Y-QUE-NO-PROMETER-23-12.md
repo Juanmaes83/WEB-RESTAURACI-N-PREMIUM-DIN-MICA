@@ -1,6 +1,6 @@
 # Qué se puede enseñar y qué no se debe prometer · lista cerrada (23/12/2026)
 
-Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-INVERSORES-23-12.md)). Fuente: [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md), los ensayos en Preview y `main` en `a95082a`.
+Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-INVERSORES-23-12.md)). Es una demo en Preview con datos ficticios, no el producto en Producción. Fuente: [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md), los ensayos en Preview y `main` en `a95082a`.
 
 ## Se puede enseñar (funciona hoy en la Preview de la demo, con datos ficticios)
 
@@ -9,11 +9,13 @@ Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-I
 - Opinión tras la visita con caritas (M07), igual para todos.
 - Páginas de ensayo de reservas y prepago (M17).
 - Studio: alta desde la carta (M04) con revisión plato a plato y editor de «Platos para montar» (M13).
-- Facturación del SaaS en Stripe **de prueba**, de punta a punta (con Juan con sesión).
 - Que lo nuevo está apagado en Producción y se enciende por local.
 
 ## Se puede contar, pero no enseñar en vivo
 
+- **Precio (decisión de Juan, 23/12 11:15):** 29/49/79 €/mes, sin comisiones ni alta. Es el precio provisional del 21/12, que vale como precio actual. Faltan el IVA, la permanencia y qué módulos entran en cada plan.
+- **Soporte (Juan, 23/12 11:16):** correo en días laborables, WhatsApp en horario comercial y urgencias en el plan alto. Es el plan; el correo y el WhatsApp de soporte todavía no existen (falta dominio y número).
+- **Facturación del SaaS:** probada en Stripe **de prueba** (alta, renovación, impago, devolución y baja) en otra Preview. El Checkout no se enseña: no está ensayado en la de la demo (Muse, 10:56).
 - QR por mesa, llamar al camarero y lista de espera: probados en Preview el 22/12, pero sus tablas no están en el sandbox ahora.
 - Paneles del Studio con sesión de dueño (QR y NFC, avisos de mesa, libro de reservas, club, resumen semanal): rutas probadas, sin ensayo con sesión real.
 - Métricas del dueño (clientes que vuelven, reactivación, resumen): probadas solo con datos de prueba en CI.
@@ -25,7 +27,7 @@ Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-I
 
 ## No prometer
 
-- **Precio:** no hay precio decidido. Hay tres juegos distintos: 49/99/199 € (catálogo de Stripe de prueba), 19/39/69 € y 29/49/79 € (hoja de visita, «provisional»). Hablar de «rango por decidir», sin cifras.
+- **Una oferta cerrada:** el precio es 29/49/79 €/mes, pero sin IVA, permanencia ni módulos por plan decididos. El catálogo de Stripe de prueba aún tiene 49/99/199 € y no se enseña. La estimación 19/39/69 € nunca se aprobó.
 - **Fechas de lanzamiento o de piloto:** falta el local piloto, la aceptación en un local real y el soporte.
 - **Cobros reales:** Stripe está solo en modo de prueba; la cuenta real no está activada.
 - **Legal:** las páginas legales y de cookies no están publicadas; faltan los datos del titular (M16).
@@ -39,4 +41,4 @@ Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-I
 ## Antes de enseñarlo a alguien de fuera
 
 - La Preview está protegida: cada enlace de acceso caduca en 23 h y se pide en el chat.
-- El repositorio es **público** ahora mismo: decisión de Juan volver a hacerlo privado antes de compartir nada con terceros.
+- El repositorio es **público** ahora mismo. Juan (23/12 11:15) lo quiere privado, pero lo deja público por ahora para no pagar GitHub. Por eso: **no se comparte el enlace del repositorio con nadie de fuera**, y las capturas y el registro de los ensayos se quedan fuera del repo.
