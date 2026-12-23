@@ -20,7 +20,7 @@ El orden es el del prompt de Muse de las 00:16 (ver `BUZON-MUSE.md`).
   - cancelación.
 - **CI sin red:** `tests/billing-ciclo-prueba.mjs`, 7/7 con esos estados reales.
 - **Sin probar:**
-  - la renovación mensual en Stripe, porque el conector no avanza el reloj de prueba;
+  - ~~la renovación mensual en Stripe~~: **vista el 23/12 por la mañana** (sección 8);
   - el webhook de punta a punta en la Preview.
 - **Decisiones de Juan:**
   - si una devolución debe quitar el acceso (recomendación: no);
@@ -101,3 +101,17 @@ Nada se ha ejecutado: todo pide a Juan, dinero o Producción.
   - `configurador-status`, `m04-status` y `m09-status` responden `enabled: false`: sin un `*_TEST` en la rama, todo sigue dormido.
 - **Para un ensayo:** se crea la rama de ensayo con su `*_TEST=1`, se ensaya sobre Casa Prueba, se borra la variable y la rama, y se borran los presupuestos de prueba (`casa-prueba.down.sql` lo retira todo).
 - **Se deja puesta a propósito** como banco de ensayo del sandbox. No es Producción: allí la «Casa Prueba M01» es otra.
+
+## 8. Mañana del 23/12 · lote fusionado, renovación en Stripe y M07 — EN BORRADOR
+
+- **Lote #312 + #313 fusionado** con la re-auditoría de Muse (08:05) y el OK de Juan (08:10), confirmado en el chat: `3673eef` y `b5d5476`. Producción `jj7o6e1jy`: configurador, M04 y M09 en 503; portada 200. Borrada la última variable de ensayo de #312.
+- **Renovación vista en Stripe de prueba**, sin reloj: suscripción C con el ancla del ciclo a 2,5 minutos; Stripe abrió la factura del ciclo `AHQY0N7T-0005` (49,00 €) y la cobró sola una hora después. Suscripción siempre `active`; después cancelada. Detalle en `STRIPE-FACTURACION-SAAS.md`, «Ensayo P2».
+- **M07 · caritas opcionales** (comida, servicio y espera) **solo dentro del mensaje privado** de `opinion.html`, dormidas con `M07_TEST` (nunca en Producción):
+  - el botón de Google sale igual para todos, elijan lo que elijan (lo decidido por Juan el 22/12);
+  - con caritas se puede enviar sin texto; el mensaje llega al buzón como «Valoración rápida · Comida: bien · …»;
+  - sin el interruptor, la página queda exactamente como antes (texto obligatorio de 10 caracteres).
+- **M07 · «opiniones por cada 100 escaneos»** en el panel «QR de mesa» del Studio, dormida con `M07_TEST`. Cruza los escaneos de 30 días de los QR que llevan a «Dejar opinión» con los mensajes privados del buzón. Dice que las reseñas en Google no se pueden contar. Sin migraciones.
+- **Pruebas:** `tests/m07-caritas.mjs` 13/13 en local (390 y 1280 px, dormida, Producción 503, métrica); `studio-kitchen-ui` 16/16, `m03-qr-ui` 17 y `m08-mesa-ui` 18 siguen en verde.
+- **Preview:** `tests/ensayo-m07-preview.mjs` 3/3 con Casa Prueba (rama `ensayo/m07-23-12`, desplegada sin Actions). Producción: `m07-status` 503. **Retirado:** el mensaje ficticio del sandbox, la variable `M07_TEST` de la rama y la rama.
+- **Sin probar:** la métrica en una Preview con sesión real de dueño (necesita a Juan para iniciar sesión).
+- **Pendiente:** auditoría de Muse y OK de Juan para la PR de esta mañana.
