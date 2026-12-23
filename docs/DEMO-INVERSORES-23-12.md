@@ -32,6 +32,8 @@ Pedido por Juan el 23/12 a las 10:30 («cerrar lo máximo posible hoy… para pr
 
 Antes de cada demo se repite el ensayo con el enlace del día; si algo falla, ese paso no se enseña.
 
+**23/12 tarde (fecha límite de Juan: URL lista para inversores y colaboradores):** enlace directo nuevo sobre el **alias fijo de la rama** (`restaurant-class20-review-git-716e72-…vercel.app`, despliegue `b8vibcitl`). Caduca el **24/12 a las 15:19**. Ensayo con ese enlace: **9/9**; Producción, 503 en servicios, M04 y configurador. El enlace se dio a Juan en el chat; no está aquí.
+
 ## Guion (15 minutos, en el móvil y luego en el portátil)
 
 1. **El problema (1 min).** Un restaurante tiene la carta en PDF, el QR impreso, Google y WhatsApp, y cada cambio es un trabajo. Aquí todo sale de un solo sitio.
