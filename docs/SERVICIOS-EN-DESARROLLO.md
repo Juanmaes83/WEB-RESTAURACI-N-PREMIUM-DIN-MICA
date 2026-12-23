@@ -1,5 +1,7 @@
 # Servicios en desarrollo · fichas «En desarrollo» en el Studio (23/12/2026)
 
+**Estado:** **FUSIONADA** en `main` (#317, `384768c`) el 23/12 con la auditoría de Muse de las 12:15 y el OK de Juan en el chat. Dormida: en Producción responde 503 y la tabla candidata no está en la base de Producción. **Encendida solo en la Preview fija de la demo** (rama `demo/inversores-23-12`, que se conserva), con la tabla aplicada de nuevo en el sandbox `rvkfzqdyjclfmnxwmuga` (orden de Juan del 23/12 por la tarde: todo encendido en la demo).
+
 **Origen:** auditoría de Muse de las 10:46 y órdenes de Juan de las 10:48, 10:50, 10:51 y 10:53 (buzón en [`BUZON-MUSE.md`](BUZON-MUSE.md)).
 
 Donde falta una función, una ficha visible con:
@@ -83,7 +85,8 @@ Por `POST /api/quotes` (no hay función nueva) y la tabla **candidata** [`supaba
     - la pestaña sale con 6 fichas en el Studio real a 390 y 1280 px, sin errores;
     - Producción responde 503.
   - **En la base:** quedó **un clic** sin usuario, local, nota ni consentimiento. Permisos comprobados en el Postgres real: `anon` y `authenticated` no leen, no escriben y no llaman a las funciones; `service_role` sí.
-  - **Retirado:** tabla y funciones borradas del sandbox, la variable borrada en Vercel y la rama borrada.
+  - **Retirado al terminar ese ensayo (23/12, mediodía):** tabla y funciones borradas del sandbox, la variable `SERVICIOS_TEST` de esa rama borrada en Vercel y **solo la rama de ensayo `ensayo/servicios-23-12`** borrada. La rama del código, `servicios/en-desarrollo`, se fusionó en #317; la de la demo, `demo/inversores-23-12`, no se ha borrado.
+  - **Después (23/12, tarde):** la tabla y sus funciones se aplicaron otra vez en el sandbox y `SERVICIOS_TEST` se encendió en la rama de la demo, por orden de Juan. Ensayo allí: 6/6; el clic de prueba se borró de la tabla.
 
 ## Sin probar
 
