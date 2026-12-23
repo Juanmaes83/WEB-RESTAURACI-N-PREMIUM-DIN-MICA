@@ -31,7 +31,8 @@ Fichas del documento madre que la tarea de hoy pedía completar: M04, M07, M10, 
 
 **Lo que falta de la ficha:**
 - ~~Hasta 3 preguntas rápidas (comida, servicio y espera) con caritas.~~ **Hecho el 23/12, dormido y en borrador** (rama `bucle/23-12-manana`, interruptor `M07_TEST`, nunca en Producción): las caritas van **solo dentro del mensaje privado** y son opcionales. El botón de Google sale igual para todos, elijan lo que elijan. Con caritas basta para enviar (sin texto); sin el interruptor, todo queda como antes. `tests/m07-caritas.mjs` 8/8 (390 y 1280 px).
-- La métrica «opiniones por cada 100 escaneos», que cruza los escaneos de M03 con el buzón.
+- ~~La métrica «opiniones por cada 100 escaneos», que cruza los escaneos de M03 con el buzón.~~ **Hecha el 23/12, dormida y en borrador:** sale en el panel «QR de mesa» del Studio solo con `M07_TEST` (además de `RESTAURANT_QR_TEST`). Cuenta los escaneos de 30 días de los QR activos que hoy llevan a «Dejar opinión» (también por el destino del local) y los mensajes privados de `opinion.html` del buzón. Dice en claro que las reseñas en Google no se pueden contar, y pone «al menos» si el buzón llega a su tope de 200. Sin migraciones: usa la lectura del buzón que ya existe, con sus permisos de rol.
+- **Ensayo en Preview (23/12):** `tests/ensayo-m07-preview.mjs`, 3/3, con Casa Prueba: caritas a 390 y 1280 px, Google visible igual tras elegir «mal», envío solo con caritas llega al buzón del sandbox, y Producción responde 503. Retirado: el mensaje ficticio borrado, la variable `M07_TEST` de la rama borrada y la rama `ensayo/m07-23-12` borrada.
 - Ninguna de las dos necesita decisión, salvo la contradicción.
 
 ## M10 · Comparativa honesta contra el TPV y oferta piloto
