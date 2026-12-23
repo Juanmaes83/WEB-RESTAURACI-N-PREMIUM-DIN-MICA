@@ -473,6 +473,8 @@
   dialog.addEventListener('cancel', event => event.preventDefault());
   window.RestaurantCloudPreview = {
     publication: publication || site, boot, save, upload, projectUrls,
+    /* Servicios en desarrollo (studio-servicios.mjs, dormido): la sesión para el contacto consentido de una ficha */
+    servicesSession(){ return draft && session?.user?.id && !publication && !site ? {token, projectId: draft.id} : null; },
     /* para módulos del Studio que llaman a /api con la sesión (p. ej. alta de productores desde Google) */
     async loadKitchen(dish){
       if(!draft||publication||site||params.get('cocina')!=='ensayo'||draft.owner_id!==session?.user?.id)return null;

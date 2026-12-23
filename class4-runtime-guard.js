@@ -590,6 +590,18 @@
     await (await import('./commerce/configurator-studio.mjs')).attach({verified:true});
   })().catch(()=>{configuratorStudioPromise=null});
 
+  /* Servicios en desarrollo (23/12): pestaña «Servicios» del Studio con fichas «En desarrollo». DORMIDA, como M04:
+     al abrir el Studio pregunta al servidor; solo con SERVICIOS_TEST (nunca en Producción) se descarga.
+     En localhost no se pregunta (pruebas estáticas, sin /api). Ver docs/SERVICIOS-EN-DESARROLLO.md. */
+  let servicesStudioPromise=null;
+  const loadServicesStudio=()=>servicesStudioPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'servicios-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    (await import('./studio-servicios.mjs')).mount();
+  })().catch(()=>{servicesStudioPromise=null});
+
   window.RestaurantProgressiveRuntime=Object.freeze({
     script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadXray,loadXrayStudio,loadTurntable,loadTurntableStudio,loadComposer,loadComposerStudio,loadCellar,loadCellarStudio,loadLoupe,loadLoupeStudio,loadOrder,loadOrderStudio,loadOvenToBox,loadOvenToBoxStudio,loadOvenJourney,loadOvenJourneyStudio,loadDoner,loadDonerStudio,loadUncover,loadUncoverStudio,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadMenuWall,loadMenuWallStudio,loadMeter,loadMeterStudio,loadRelight,loadRelightStudio,loadReservations,loadReservationsStudio,loadImmersiveVisit,loadImmersiveVisitStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
@@ -620,7 +632,7 @@
   document.addEventListener('change',releaseReviewMode,true);
   document.addEventListener('input',releaseReviewMode,true);
   document.addEventListener('restaurant:config-applied',enforceReviewMode);
-  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open')){loadStudioCapabilities();loadMenuDraftStudio();loadConfiguratorStudio()}},true);
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open')){loadStudioCapabilities();loadMenuDraftStudio();loadConfiguratorStudio();loadServicesStudio()}},true);
 
   const setReviewMode=async(mode,runtimeName)=>{
     const select=document.querySelector('#motion-orbital-style');
