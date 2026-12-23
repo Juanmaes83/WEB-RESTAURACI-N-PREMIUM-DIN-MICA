@@ -79,7 +79,7 @@ Sin esto no se puede cobrar a un restaurante real:
 
 1. **Legal (M16):** páginas legales y banner de cookies con los datos reales del titular, revisados. Hoy está en la rama `feat/legal-cookies-calc`, con 9 datos por rellenar.
 2. **Oferta cerrada (M10):** precio definitivo con IVA, permanencia y módulos por plan. Hoy es provisional y no se publica.
-3. **Cobro real:** Stripe con clave real y alta de la cuenta de pagos del local. Además, factura, renovación, impago y devolución, probados en Stripe de prueba (P2 de la auditoría de #257).
+3. **Cobro real:** Stripe con clave real y alta de la cuenta de pagos del local. P2 de la auditoría de #257 **probado el 23/12 en Stripe de prueba**: factura pagada, impago con reintento y periodo de gracia, devolución y cancelación, más 7/7 sin red con esos estados reales (ver `docs/STRIPE-FACTURACION-SAAS.md`). Queda ver la renovación mensual en Stripe, que necesita avanzar el reloj de prueba desde el Dashboard, y el webhook de punta a punta en la Preview.
 4. **Aceptación del piloto en un local real (M02 y fichas 01–15):**
    - permisos (02), restauración (03), privacidad (04) y publicación controlada (05, #196);
    - una retirada en menos de un minuto;
@@ -105,6 +105,6 @@ Sin esto no se puede cobrar a un restaurante real:
 - **Hecho el 23/12:** ensayo en Preview de #311 + #312 (5/5 y 4/4), todo retirado (orden de Muse de las 00:15).
 - **Hecho el 23/12:** #311 fusionada con el OK de Juan (`717860c`). #312 reapuntada a `main`.
 - **Hecho el 23/12 (mañana, Muse 07:19):** ensayo en Preview sobre `main` + #312, 4/4, todo retirado. Las ramas y variables de los ensayos anteriores ya se borraron (#313).
-- **Decisión de Juan:** OK del lote #312 + #313 tras la re-auditoría de Muse (07:48). Paquete en [`LOTE-312-313-23-12.md`](LOTE-312-313-23-12.md).
+- **Hecho el 23/12 (mañana):** lote #312 + #313 **fusionado** tras la re-auditoría de Muse (08:05, apto) y el OK de Juan (08:10). #312 entró como `3673eef`; #313, después, revalidada contra el nuevo `main`. Todo sigue dormido y en Producción no se ha activado nada.
 - **Sin decisión de Juan, lo siguiente:** casi todo lo que queda del punto 3 pide una decisión de Juan. La candidata que no la pide es P2 de la auditoría de #257: factura, renovación, impago y devolución en Stripe **de prueba** (Muse 00:10). La Preview ya tiene una clave restringida de prueba (`rk_test_…`) de la cuenta de prueba; sin claves reales ni cobros. Antes era: el editor de plantillas de M13 en Studio. Antes era: el ensayo en Preview del segundo tramo de M13. Antes era: M13, segundo tramo. Unir la línea `type:'config'` a la bolsa (FS07) y al pedido (FS11/FS12) con el precio recalculado en el servidor, dormido con `CONFIGURADOR_TEST` y sin cobros reales. Probado en local y en CI, y después en Preview.
 - **Con su OK:** el piloto en un local real (punto 4.4).

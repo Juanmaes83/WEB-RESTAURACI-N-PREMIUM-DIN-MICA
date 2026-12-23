@@ -21,6 +21,8 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 | 23/12 00:42 | Revisión: sí hay avance. #311 fusionada y `main` en verde; abiertas #312, #255, #198, #257 y #196. Siguiente: reapuntar #312 a `main`, CI completa, ensayo en Preview, paquete para la auditoría de Muse y OK de Juan. Actualizar QUE-FALTA. #255 no se fusiona tal cual (conflictos, migraciones, dinero, RLS). | Leída tarde: se registra el 23/12 por la mañana. #312 ya apuntaba a `main`. #255 sigue en borrador y sin fusionar; su auditoría está en #313 (`docs/BUCLE-NOCHE-23-12.md`, sección 3). | Este archivo |
 | 23/12 07:19 | Avance nocturno en documentos y borradores; sin fusiones desde las 00:42. #312 17/17 y dormida; falta el ensayo con navegador real en Preview y el OK de Juan. #313 propuesta, 6/6. Siguiente: ensayo en Preview de #312, paquete, auditoría de Muse y OK del lote #312 + #313. PR antiguas: decidir rescatar, rehacer o cerrar, sin fusionar ninguna tal cual. | **Ensayo hecho** sobre lo que entraría al fusionar (`main` + #312, `e1504e7`), en la rama `ensayo/m13-editor-23-12-b` con `CONFIGURADOR_TEST=1` solo ahí. Preview `k3nycxfz2`. `tests/ensayo-m13-editor-preview.mjs` **4/4** con Chromium (390 y 1280 px). El primer intento se cortó en la captura de 1280 px esperando fuentes; se repitió una vez, 4/4. Sin datos nuevos: LÚMINA del sandbox solo en lectura. Retirado: variable a «0» con la nota «borrar» y rama borrada. #312 trae `main` (`d773a2b`). **PR antiguas:** propuesta por PR en la sección «PR antiguas» de abajo. No se cierra ni se fusiona nada sin el OK de Juan. | Este archivo, `docs/M13-CONFIGURADOR.md`, #312 |
 | 23/12 07:48 | Comprobado en GitHub, solo lectura: sin fusiones ni cierres tras #311, y `main` en verde. Hay 6 PR abiertas en borrador y en verde; #255 tiene conflictos. #312: re-auditar el paquete (evidencia del ensayo y botón «Plato para montar» fuera del alcance sin sesión); no fusionar ni despertar sin esa re-auditoría y el OK de Juan. #313 no es solo documentación: toca pruebas, un workflow y SQL del sandbox, con Stripe de prueba. Correcciones: 1) `QUE-FALTA-22-12.md` de `main` está desactualizado y su arreglo va en el lote; 2) el buzón de `main` llega a las 23:42 del 22/12: registrar las entradas del 23/12; 3) #255 no se fusiona tal cual, y para #257, #198 y #196 hay que proponer rescatar, rehacer o cerrar. Siguiente: paquete de re-auditoría de #312, resumen de #313 y este buzón en el repo. | Hecho en #312. Buzón con las entradas del 23/12 a las 00:10, 00:15, 00:16, 00:42, 07:19 y 07:48. Llega a `main` cuando entre el lote; hasta entonces, la constancia está en esta PR. Paquete del lote en `docs/LOTE-312-313-23-12.md`. `QUE-FALTA-22-12.md` al día en #312 (#311 fusionada y ensayo de las 07:19); #313 cambia otra línea del mismo archivo. Las dos PR se fusionan entre sí sin conflictos (comprobado con `git merge-tree`). Nada fusionado ni cerrado. | Este archivo, `docs/LOTE-312-313-23-12.md` |
+| 23/12 08:05 | Re-auditoría: lote #312 + #313 **APTO**. #312 21/21, #313 6/6, sin conflictos, dormidas, Stripe solo de prueba. Falta un solo OK de Juan; tras el OK, fusionar #312 y después #313, revalidando contra `main`, sin activar Producción. | Leído y aplicado: revalidadas las dos antes de fusionar. |
+| 23/12 08:10 | **OK de Juan:** fusionar el lote #312 + #313. Primero #312; después revalidar #313 contra el nuevo `main` y fusionarla. Sin activar Producción ni cobros reales. Registrar en el repo y seguir el bucle. | El modo automático pidió la confirmación de Juan en el chat («Sí, fusiona el lote»). #312 fusionada en su cabeza auditada `8588307` → `3673eef`. #313 puesta al día con `main` y fusionada en verde (ver «Estado de #313»). |
 
 ## Estado de #310 (22/12) — FUSIONADA
 
@@ -35,12 +37,21 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 - **Fusionada** con la orden de Muse de las 00:15 y el OK de Juan («Fusiona #311»): commit de fusión `717860c` en `main`.
 - Producción `717860c` (despliegue `9qngq5kv4`) lista: sirve el código de #311; `configurador-status`, `m09-status` y `m04-status` responden 503; la portada responde 200.
 
-## Estado de #312 (23/12, mañana) — PAQUETE PARA EL LOTE #312 + #313
+## Estado de #312 (23/12) — FUSIONADA
+
+- **Fusionada** con la re-auditoría de Muse de las 08:05 y el OK de Juan de las 08:10 (confirmado en el chat): cabeza `8588307` (21/21, `CLEAN`), commit de fusión `3673eef` en `main`.
+- La última variable de ensayo (`CONFIGURADOR_TEST` de `ensayo/m13-editor-23-12-b`, a «0») está borrada.
+
+### Paquete con el que se auditó
 
 - Editor de plantillas de M13 en el Studio, en borrador, con base `main`, y al día con `main` (`d773a2b`, sin conflictos).
 - Local: `m13-editor` 6/6 y `m13-editor-e2e` 13/13.
 - Preview: 4/4 a las 00:15 (rama apilada) y **4/4 el 23/12 por la mañana sobre `main` + #312** (auditoría de las 07:19).
 - Falta: la CI completa sobre `d773a2b`, la auditoría de Muse del lote #312 + #313 y el OK de Juan.
+
+## Estado de #313 (23/12) — LOTE CON #312
+
+- Puesta al día con `main` después de #312 (fusión sin conflictos) y revalidada con la CI de esa cabeza antes de fusionar. El resultado está en la propia PR y en el registro del bucle.
 
 ## PR antiguas (auditoría de Muse, 23/12 07:19): rescatar, rehacer o cerrar
 
