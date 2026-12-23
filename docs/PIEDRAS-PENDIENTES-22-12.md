@@ -30,7 +30,7 @@ Fichas del documento madre que la tarea de hoy pedía completar: M04, M07, M10, 
 - Lo que hay en `main` ofrece **lo mismo a todos**: publicar en Google o escribir en privado. **Decidido por Juan el 22/12: se mantiene así** (lo mismo para todos, sin filtrar las buenas hacia Google) y la ficha del documento madre se corrige en ese sentido.
 
 **Lo que falta de la ficha:**
-- Hasta 3 preguntas rápidas (comida, servicio y espera) con caritas.
+- ~~Hasta 3 preguntas rápidas (comida, servicio y espera) con caritas.~~ **Hecho el 23/12, dormido y en borrador** (rama `bucle/23-12-manana`, interruptor `M07_TEST`, nunca en Producción): las caritas van **solo dentro del mensaje privado** y son opcionales. El botón de Google sale igual para todos, elijan lo que elijan. Con caritas basta para enviar (sin texto); sin el interruptor, todo queda como antes. `tests/m07-caritas.mjs` 8/8 (390 y 1280 px).
 - La métrica «opiniones por cada 100 escaneos», que cruza los escaneos de M03 con el buzón.
 - Ninguna de las dos necesita decisión, salvo la contradicción.
 

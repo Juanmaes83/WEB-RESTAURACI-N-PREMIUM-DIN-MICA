@@ -49,9 +49,11 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 - Preview: 4/4 a las 00:15 (rama apilada) y **4/4 el 23/12 por la mañana sobre `main` + #312** (auditoría de las 07:19).
 - Falta: la CI completa sobre `d773a2b`, la auditoría de Muse del lote #312 + #313 y el OK de Juan.
 
-## Estado de #313 (23/12) — LOTE CON #312
+## Estado de #313 (23/12) — FUSIONADA
 
-- Puesta al día con `main` después de #312 (fusión sin conflictos) y revalidada con la CI de esa cabeza antes de fusionar. El resultado está en la propia PR y en el registro del bucle.
+- Puesta al día con `main` después de #312 (fusión sin conflictos) y revalidada: cabeza `c7c822b`, 6/6 en verde, `CLEAN`, sin relanzar nada.
+- **Fusionada** con la re-auditoría de Muse (08:05) y el OK de Juan (08:10): commit de fusión `b5d5476` en `main`.
+- Producción `b5d5476` (despliegue `jj7o6e1jy`) lista: `configurador-status`, `m04-status` y `m09-status` responden 503; la portada responde 200. Nada activado y sin cobros reales.
 
 ## PR antiguas (auditoría de Muse, 23/12 07:19): rescatar, rehacer o cerrar
 

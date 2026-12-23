@@ -94,6 +94,7 @@ on:
       - 'tests/square-*.mjs'
       - 'opinion.html'
       - 'opinion.mjs'
+      - 'tests/m07-*.mjs'
       - 'vendor/qrcode-generator.js'
       - 'tests/places-*.mjs'
       - 'tests/fs16-*.mjs'
@@ -201,6 +202,8 @@ jobs:
         run: node tests/customer-account-ui.mjs
       - name: M09 · repetir mi pedido y estado honesto (dormido salvo M09_TEST)
         run: node tests/m09-repetir.mjs
+      - name: M07 · caritas opcionales en la opinión privada (dormidas salvo M07_TEST)
+        run: node tests/m07-caritas.mjs
       - name: Pago online desde la bolsa en Chrome
         run: node tests/online-checkout-ui.mjs
       - name: Dominio y hosting · fase 0 · web pública en Chrome

@@ -227,7 +227,7 @@ await ok('reseñas: QR que abre opinion.html con el restaurante y la ficha de Go
 
 await ok('opinion.html: mismo trato para todos (Google y privado), el privado llega al buzón',async()=>{
   let last;
-  const page=await stage({'/api/contact':(r,b)=>{last=b;return J(r,{ok:true,id:'x'},201)}},()=>0);
+  const page=await stage({'/api/contact':(r,b)=>{last=b;return J(r,{ok:true,id:'x'},201)},'/api/quotes':(r,b)=>J(r,{ok:true,enabled:false})},()=>0);
   await page.goto('http://t/opinion.html?r=11111111-2222-4333-8444-555555555555&n=L%C3%BAmina&g=ChIJ_ficticio_123');
   await page.getByText('¿Qué tal en Lúmina?').waitFor();
   assert.equal(await page.locator('a[href*="writereview?placeid=ChIJ_ficticio_123"]').count(),1);

@@ -3,6 +3,7 @@
 > **22/12:** #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09, primer tramo) **fusionadas** (`6aac308`, `bb2ba76`), dormidas. **Qué falta para terminar y para vender:** [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md).
 > **22/12, tarde:** M04 (cierre del alta), M05 desde el alta y M09 **validados en Preview** con datos ficticios ([`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md)). El ensayo encontró 2 fallos de M09 (carta sin pedidos y nombres en inglés), arreglados en la PR del arreglo. M13 (configurador) con la lista única de alérgenos, también validado en Preview (4/4). Interruptores retirados; Producción apagada.
 > **23/12, madrugada (bucle nocturno):** #311 **fusionada** (`717860c`) y #312 reapuntada a `main`. P2 de Stripe en modo de prueba hecho: factura, impago, devolución y cancelación; la renovación mensual queda por ver en Stripe. Registro del bucle: [`BUCLE-NOCHE-23-12.md`](BUCLE-NOCHE-23-12.md).
+> **23/12, mañana:** lote #312 + #313 **fusionado** (`3673eef`, `b5d5476`) con Muse 08:05 y el OK de Juan 08:10; Producción dormida (503). En borrador: M07 caritas dormidas (`M07_TEST`) y la renovación mensual vista en Stripe de prueba ([`BUCLE-NOCHE-23-12.md`](BUCLE-NOCHE-23-12.md), sección 8).
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
