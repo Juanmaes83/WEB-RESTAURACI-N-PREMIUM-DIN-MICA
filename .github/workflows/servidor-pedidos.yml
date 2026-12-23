@@ -36,7 +36,9 @@ on:
       - 'supabase/checks/**'
       - 'tests/atencion-247-*.mjs'
       - 'studio-atencion.mjs'
+      - 'server/atencion-link.mjs'
       - 'tests/fs11-*.mjs'
+      - 'tests/m13-pedido*.mjs'
       - 'tests/fs12-*.mjs'
       - 'tests/studio-kitchen-*.mjs'
       - 'server/kitchen.mjs'
@@ -50,16 +52,23 @@ on:
       - 'tests/studio-connect-*.mjs'
       - 'server/tracking.mjs'
       - 'order-tracking.mjs'
+      - 'commerce/repeat-order.mjs'
+      - 'tests/m09-*.mjs'
       - 'seguimiento.html'
       - 'tests/fs13-*.mjs'
       - 'tests/fs09-occupancy-*.mjs'
       - 'commerce/occupancy.mjs'
       - 'server/contact.mjs'
+      - 'server/attention-sync.mjs'
+      - 'tests/attention-sync.mjs'
+      - 'supabase/candidates/attention_sync.sql'
       - 'server/commerce-rollout.mjs'
       - 'tests/commerce-rollout-*.mjs'
       - 'api/contact.js'
       - 'studio-inbox.mjs'
       - 'studio-summary.mjs'
+      - 'supabase/candidates/owner_week.sql'
+      - 'tests/m20-*.mjs'
       - 'server/places.mjs'
       - 'studio-reviews.mjs'
       - 'server/square.mjs'
@@ -70,6 +79,10 @@ on:
       - 'online-checkout.mjs'
       - 'tests/online-checkout-*.mjs'
       - 'tests/fs15-*.mjs'
+      - 'supabase/candidates/club_repeat.sql'
+      - 'tests/m06-*.mjs'
+      - 'supabase/candidates/customers_reactivation.sql'
+      - 'tests/m18-*.mjs'
       - 'customer-account.mjs'
       - 'cuenta.html'
       - 'studio-customers.mjs'
@@ -81,6 +94,8 @@ on:
       - 'tests/square-*.mjs'
       - 'opinion.html'
       - 'opinion.mjs'
+      - 'tests/m07-*.mjs'
+      - 'studio-qr.mjs'
       - 'vendor/qrcode-generator.js'
       - 'tests/places-*.mjs'
       - 'tests/fs16-*.mjs'
@@ -140,14 +155,18 @@ jobs:
         run: node tests/stripe-errores-log.mjs
       - name: FS08+FS12 · equipo y bandeja de cocina (Postgres)
         run: node tests/fs12-kitchen-pg.mjs
+      - name: M13 · plato montado por el camino real del pedido, sin migración nueva (Postgres)
+        run: node tests/m13-pedido-pg.mjs
       - name: FS09 · ocupación real de las franjas (Postgres)
         run: node tests/fs09-occupancy-pg.mjs
       - name: FS17 · contacto al buzón del restaurante (Postgres)
-        run: node tests/fs17-reputation.mjs && node tests/fs17-contact-pg.mjs
+        run: node tests/fs17-reputation.mjs && node tests/fs17-contact-pg.mjs && node tests/attention-sync.mjs
       - name: Productores · alta rápida desde Google (Google simulado)
         run: node tests/places-google.mjs
       - name: FS16 · resumen del día del dueño (contrato + Postgres)
         run: node tests/fs16-owner-summary.mjs && node tests/fs16-summary-pg.mjs
+      - name: M20 · resumen semanal de valor (función candidata, Postgres)
+        run: node tests/m20-week-pg.mjs
       - name: FS13 · seguimiento del cliente (contrato + Postgres)
         run: node tests/fs13-tracking.mjs && node tests/fs13-tracking-pg.mjs
       - name: Avisos por correo (Resend simulado, Postgres)
@@ -156,6 +175,10 @@ jobs:
         run: node tests/fs14-profile.mjs && node tests/fs14-customers-pg.mjs
       - name: FS15 · club de puntos (contrato + Postgres)
         run: node tests/fs15-rewards.mjs && node tests/fs15-club-pg.mjs
+      - name: M06 · clientes que vuelven (función candidata, Postgres)
+        run: node tests/m06-repeat-pg.mjs
+      - name: M18 · propuesta de reactivación (función candidata, Postgres)
+        run: node tests/m18-reactivation-pg.mjs
       - name: Web Push del seguimiento (Postgres, cifrado comprobado)
         run: node tests/webpush-pg.mjs
       - name: Square (sandbox) → libro del TPV (Postgres)
@@ -178,6 +201,10 @@ jobs:
         run: node tests/order-tracking-ui.mjs
       - name: FS14 · «Mi cuenta» en Chrome
         run: node tests/customer-account-ui.mjs
+      - name: M09 · repetir mi pedido y estado honesto (dormido salvo M09_TEST)
+        run: node tests/m09-repetir.mjs
+      - name: M07 · caritas opcionales en la opinión privada (dormidas salvo M07_TEST)
+        run: node tests/m07-caritas.mjs
       - name: Pago online desde la bolsa en Chrome
         run: node tests/online-checkout-ui.mjs
       - name: Dominio y hosting · fase 0 · web pública en Chrome
@@ -185,4 +212,17 @@ jobs:
       - name: M01 · la web publicada no muestra datos de la demo LÚMINA (Chrome)
         run: node tests/site-sin-demo-ui.mjs
       - name: Atención 24/7 · botón Conectar en Studio (Chrome)
-        run: node tests/atencion-247-ui.mjs
+        run: |
+          node tests/atencion-247-link.mjs
+          mkdir -p qa-atencion
+          QA_DIR=qa-atencion node tests/atencion-247-ui.mjs
+      - name: Evidencias de Atención con datos ficticios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atencion-247
+          path: |
+            qa-atencion/*.png
+            qa-atencion/atencion.webm
+          retention-days: 7
+          if-no-files-found: warn

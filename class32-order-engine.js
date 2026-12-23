@@ -337,7 +337,8 @@
       /* FS05 · un menú: sus elecciones una por línea y «Cambiar menú» (se edita entero) */
       l.extraLabels.forEach(t=>info.append(el('small','fs-combo-choice',t)));
       if(l.saving){const sv=el('small','fs-combo-saving',`Ahorras ${M.format(l.saving,c)}`);info.append(sv)}
-      if(FS04){const e=el('button','fs-note-btn','Cambiar menú');e.type='button';e.dataset.orderLineEdit=l.key;e.setAttribute('aria-label',`Cambiar menú: ${l.name}`);
+      /* M13 (22/12): solo un menú se reabre en su constructor; un plato montado no tiene «Cambiar menú» (el botón no haría nada) */
+      if(FS04&&l.type==='combo'){const e=el('button','fs-note-btn','Cambiar menú');e.type='button';e.dataset.orderLineEdit=l.key;e.setAttribute('aria-label',`Cambiar menú: ${l.name}`);
         e.onclick=()=>{const raw=bag.find(x=>x.key===l.key);if(raw)window.dispatchEvent(new CustomEvent('restaurant:order-line-edit',{detail:{line:JSON.parse(JSON.stringify(raw))}}))};info.append(e)}
     }
     else if(l.extraLabels.length)info.append(el('small','',`+ ${l.extraLabels.join(', ')}`));
@@ -659,7 +660,7 @@
     resetBatchDay(){sold={};soldDay=M.dayKey();saveSold();if(mounted)commit();return true},
     state(){
       const t=M.totals(bag,cat,c),info=mounted?checkoutInfo(t):null;
-      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{}),...(l.note?{note:l.note}:{}),...(l.type?{type:l.type,offerId:l.offerId,choices:l.choices,name:l.name}:{})})),
+      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{}),...(l.note?{note:l.note}:{}),...(l.type?{type:l.type,offerId:l.offerId,choices:l.choices,name:l.name}:{}),...(l.type==='config'?{templateId:l.templateId,picks:l.picks,suggestion:l.suggestion}:{})})),
         goal:t.goal,mode:c.output.mode,open:!!nodes.drawer?.classList.contains('is-open'),block:blockDish,
         checkout:info&&{mode:info.mode,href:info.href,disabled:info.disabled},sent,reduced:reduced.matches,
         batch:{enabled:c.batch.enabled,day:soldDay,sold:{...soldToday()},

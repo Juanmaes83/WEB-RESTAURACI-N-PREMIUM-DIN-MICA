@@ -24,6 +24,13 @@
     .switch input{width:22px;height:22px;margin-top:2px}
     ul.orders{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
     ul.orders li{border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;display:flex;justify-content:space-between;gap:1rem}
+    ul.orders li{flex-wrap:wrap;align-items:center}ul.orders li [data-repeat]{min-height:40px;padding:.35rem .9rem}
+    /* M09 · repetir mi pedido (dormido salvo M09_TEST) */
+    [data-repeat-panel]{border:1px solid var(--line);border-radius:14px;padding:.9rem;margin:.2rem 0 .6rem;display:grid;gap:.6rem}
+    [data-repeat-panel] h3{margin:0;font-size:1rem}[data-repeat-panel] p{margin:0}
+    [data-repeat-panel] ul.orders li{display:grid;gap:.2rem;justify-content:stretch}
+    [data-repeat-line][data-state=removed],[data-repeat-line][data-state=sold-out],[data-repeat-line][data-state=ask],[data-repeat-line][data-state=unavailable],[data-repeat-line][data-state=combo]{opacity:.72}
+    [data-allergens=ask]{color:#ffd27a}.was{color:#ffd27a;font-weight:400}
     .status{min-height:1.4em}.status[data-state=ok]{color:var(--ok)}.status[data-state=bad]{color:var(--bad)}
   </style>
 </head>

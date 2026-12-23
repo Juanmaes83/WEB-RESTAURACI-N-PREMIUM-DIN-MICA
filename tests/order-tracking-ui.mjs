@@ -12,6 +12,7 @@ async function open(handler,hash='#t=tok123'){
   const seen=[];
   await page.route('https://t/**',async r=>{
     const u=new URL(r.request().url());
+    if(u.pathname==='/api/quotes')return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"enabled":false}'});
     if(u.pathname==='/api/orders'){seen.push({url:u.href,body:JSON.parse(r.request().postData())});return handler(r,seen)}
     const f=await readFile(new URL('..'+u.pathname,import.meta.url),'utf8');
     return r.fulfill({status:200,contentType:u.pathname.endsWith('.html')?'text/html':'text/javascript',body:f});

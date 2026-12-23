@@ -9,6 +9,22 @@ function h(tag,attrs={},...kids){
 }
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
 const SRC={'online:pedidos':'Pedidos online'};
+/* M20 · la semana frente a la anterior, solo con lo registrado: cada fila dice de dónde sale */
+export function weekRows(d){
+  const money=m=>(m/100).toLocaleString('es-ES',{style:'currency',currency:d.currency||'EUR'});
+  const c=d.current,p=d.previous;
+  return [
+    ['Pedidos online cobrados',c.orders,p.orders,'Pedidos (cobro confirmado)'],
+    ['Neto cobrado',money(c.netMinor),money(p.netMinor),'Pedidos, menos devoluciones'],
+    ['Devueltos enteros',c.refunded,p.refunded,'Pedidos'],
+    ['Para recoger / a domicilio',c.pickup+' / '+c.delivery,p.pickup+' / '+p.delivery,'Cocina'],
+    ['Clientes identificados',c.identified,p.identified,'«Mi cuenta»'],
+    ['De ellos, repiten',c.repeat,p.repeat,'Ya habían pedido antes'],
+    ['Canjes del club',c.redeems,p.redeems,'Club de puntos'],
+    ['Presupuestos pedidos (no son ventas)',c.quotes,p.quotes,'Carta online'],
+  ];
+}
+export function weekEmpty(d){const z=w=>!w.orders&&!w.quotes&&!w.redeems;return z(d.current)&&z(d.previous)}
 export function mount(panel,{token,projectId,fetchImpl=fetch,date=today()}){
   if(!panel||panel.querySelector('[data-summary]'))return;
   const call=async body=>{
@@ -36,5 +52,18 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,date=today()}){
       h('p',{class:'rs-bill__note'},'Fuentes: '+d.sources.map(s=>SRC[s]||s.replace(/^tpv:/,'TPV ')).join(', ')+'. Cuentan los pedidos cobrados; las devoluciones se restan del neto.'));
   }
   day.onchange=load;
-  return load();
+  /* M20 · debajo, la semana que termina en el día elegido frente a la anterior */
+  const week=h('div',{'data-summary-week':'','aria-live':'polite'});box.append(week);
+  async function loadWeek(){
+    const d=await call({action:'week',endDate:day.value}).catch(()=>({ok:false}));
+    if(!d.ok||!d.current||!d.previous){week.replaceChildren(d.reason==='unavailable'?h('p',{class:'rs-bill__note'},'El resumen de la semana aún no está disponible en este entorno.'):'');return}
+    if(weekEmpty(d)){week.replaceChildren(h('h5',{},'Tu semana'),h('p',{class:'rs-bill__lead'},'Sin actividad registrada en estas dos semanas.'));return}
+    week.replaceChildren(h('h5',{},'Tu semana'),
+      h('table',{class:'rs-summary__table'},h('caption',{},`Del ${d.current.from} al ${d.current.to}, frente a la semana anterior`),
+        h('thead',{},h('tr',{},['Concepto','Esta semana','Anterior','De dónde sale'].map(c=>h('th',{scope:'col'},c)))),
+        h('tbody',{},weekRows(d).map(([a,x,y,src])=>h('tr',{},h('th',{scope:'row'},a),h('td',{},String(x)),h('td',{},String(y)),h('td',{},src))))),
+      h('p',{class:'rs-bill__note'},'Solo lo que Food Studio ha registrado: no se estima ni se añade nada.'));
+  }
+  day.addEventListener('change',loadWeek);
+  return Promise.all([load(),loadWeek()]);
 }

@@ -179,6 +179,38 @@ await ok('resumen del día: tabla accesible y «sin datos» sin 0 €',async()=>
   await page.close();
 });
 
+await ok('M20 · tu semana: frente a la anterior, cada fila con su origen; sin actividad no pinta ceros; sin la función lo dice',async()=>{
+  const W=(o={})=>({orders:0,netMinor:0,refunded:0,pickup:0,delivery:0,identified:0,repeat:0,redeems:0,quotes:0,...o});
+  let mode='ok';const asked=[];
+  const page=await stage({'/api/pos':(r,b)=>{
+    if(b.action!=='week')return J(r,{ok:true,state:'no-data',interactions:{quotes:0},inPreparation:0});
+    asked.push(b.endDate);
+    if(mode==='missing')return J(r,{ok:false,reason:'unavailable'},503);
+    if(mode==='asleep')return J(r,{ok:false,reason:'week'},404);
+    return J(r,{ok:true,end:b.endDate,currency:'EUR',
+      current:mode==='empty'?W({from:'2026-11-25',to:'2026-12-01'}):W({from:'2026-12-10',to:'2026-12-16',orders:5,netMinor:6150,refunded:1,pickup:3,delivery:2,identified:3,repeat:2,redeems:1,quotes:9}),
+      previous:mode==='empty'?W({from:'2026-11-18',to:'2026-11-24'}):W({from:'2026-12-03',to:'2026-12-09',orders:2,netMinor:2400,pickup:2,identified:1,quotes:4})})}},
+    ()=>import('/studio-summary.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1',date:'2026-12-16'})));
+  const week=page.locator('[data-summary-week]');
+  await week.getByRole('table').waitFor();
+  assert.equal(await week.locator('caption').innerText(),'Del 2026-12-10 al 2026-12-16, frente a la semana anterior');
+  const rows=await week.locator('tbody tr').evaluateAll(t=>t.map(r=>[...r.children].map(c=>c.textContent.replace(/\s/g,' '))));
+  assert.deepEqual(rows[1],['Neto cobrado','61,50 €','24,00 €','Pedidos, menos devoluciones']);
+  assert.deepEqual(rows[5],['De ellos, repiten','2','0','Ya habían pedido antes']);
+  assert.ok(rows.every(r=>r[3].length>0));
+  assert.deepEqual(asked,['2026-12-16']);
+  mode='empty';await page.locator('[data-summary] input[type=date]').fill('2026-12-01');
+  await week.getByText('Sin actividad registrada en estas dos semanas.').waitFor();
+  assert.equal(await week.getByRole('table').count(),0);assert.equal(asked.at(-1),'2026-12-01');
+  mode='missing';await page.locator('[data-summary] input[type=date]').fill('2026-12-02');
+  await week.getByText('aún no está disponible en este entorno').waitFor();
+  /* dormida (lo normal, y siempre en Producción): la ruta no existe y no se pinta nada */
+  mode='asleep';await page.locator('[data-summary] input[type=date]').fill('2026-12-03');
+  await page.waitForFunction(()=>!document.querySelector('[data-summary-week]').textContent);
+  assert.equal(asked.at(-1),'2026-12-03');
+  await page.close();
+});
+
 await ok('reseñas: QR que abre opinion.html con el restaurante y la ficha de Google; búsqueda enlaza la ficha',async()=>{
   const page=await stage({'/api/kitchen':(r,b)=>J(r,{ok:true,results:[{placeId:'ChIJ_ficticio_123',name:'Lúmina',address:'Alicante'}]})},
     ()=>{const st={'brand.name':'Lúmina'};window.RestaurantStudioConfig={get:k=>st[k],set:(k,v)=>{st[k]=v}};
@@ -195,7 +227,7 @@ await ok('reseñas: QR que abre opinion.html con el restaurante y la ficha de Go
 
 await ok('opinion.html: mismo trato para todos (Google y privado), el privado llega al buzón',async()=>{
   let last;
-  const page=await stage({'/api/contact':(r,b)=>{last=b;return J(r,{ok:true,id:'x'},201)}},()=>0);
+  const page=await stage({'/api/contact':(r,b)=>{last=b;return J(r,{ok:true,id:'x'},201)},'/api/quotes':(r,b)=>J(r,{ok:true,enabled:false})},()=>0);
   await page.goto('http://t/opinion.html?r=11111111-2222-4333-8444-555555555555&n=L%C3%BAmina&g=ChIJ_ficticio_123');
   await page.getByText('¿Qué tal en Lúmina?').waitFor();
   assert.equal(await page.locator('a[href*="writereview?placeid=ChIJ_ficticio_123"]').count(),1);
@@ -222,6 +254,49 @@ await ok('clientes: buscar y exportar CSV; sin segundo factor lo explica; el CSV
   mfa=true;const [dl]=await Promise.all([page.waitForEvent('download'),page.locator('[data-customers-export]').click()]);
   assert.equal(dl.suggestedFilename(),'clientes.csv');
   await page.close();
+});
+
+await ok('M18 · volver a invitar: la propuesta se pide a mano, copia el texto con el nombre y no envía nada',async()=>{
+  const seen=[];
+  const page=await stage({'/api/orders':(r,b)=>{seen.push(b);return b.reactivation?J(r,{ok:true,days:60,rows:[{name:'Ana',email:'ana@example.invalid',visits:3,daysAway:90}]})
+      :J(r,{ok:true,rows:[],...(b.club?{reactivation:true}:{})})}},
+    ()=>import('/studio-customers.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
+  await page.locator('[data-reactivation]').waitFor();
+  assert.equal(seen.some(b=>b.reactivation),false);                    /* no se carga sola */
+  await page.locator('[data-reactivation-draft]').fill('Hola {nombre}: te echamos de menos.');
+  await page.locator('[data-reactivation-load]').click();
+  await page.getByText('3 visitas · hace 90 días').waitFor();
+  await page.getByRole('button',{name:'Copiar texto'}).click();
+  /* con portapapeles lo copia; sin él (origen no seguro, como aquí) enseña el texto para copiarlo a mano */
+  const secure=await page.evaluate(()=>!!navigator.clipboard);
+  await page.getByText(secure?'Copiado el texto para Ana.':'Hola Ana: te echamos de menos.',{exact:true}).waitFor();
+  assert.deepEqual(seen.filter(b=>b.reactivation).map(b=>[b.action,b.days]),[['customers',60]]);
+  assert.equal(seen.filter(b=>!b.reactivation&&!b.club&&b.q===undefined).length,0);     /* ninguna llamada de envío */
+  await page.close();
+});
+
+await ok('M18 · dormida: si el servidor no la ofrece (lo normal, y siempre en Producción), no aparece ni se pide',async()=>{
+  const seen=[];
+  const page=await stage({'/api/orders':(r,b)=>{seen.push(b);return J(r,{ok:true,rows:[],...(b.club?{reactivation:false}:{})})}},
+    ()=>import('/studio-customers.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
+  await page.locator('[data-customers]').waitFor();
+  for(let i=0;i<60&&!seen.some(x=>x.club);i++)await page.waitForTimeout(50);
+  await page.waitForTimeout(200);                                   /* deja pintar la respuesta del club */
+  assert.ok(seen.some(b=>b.club));assert.equal(await page.locator('[data-reactivation]').count(),0);
+  assert.equal(await page.getByText('Volver a invitar').count(),0);assert.equal(seen.some(b=>b.reactivation),false);
+  await page.close();
+});
+
+await ok('M06 · el panel de clientes enseña los que vuelven (no las altas) y calla si no hay dato',async()=>{
+  for(const [repeat,want] of [[{members:5,withVisit:4,returning:2,r30:{eligible:3,back:1},r60:{eligible:0,back:0}},
+      'Clientes que vuelven: 2 de 4 con visita han repetido · 1 de 3 (33 %) volvieron en 30 días · a 60 días, aún sin datos.'],[null,'']]){
+    const page=await stage({'/api/orders':(r,b)=>b.club?J(r,{ok:true,club:{customers:2,points:40,earned:60,redeemed:20},repeat})
+        :J(r,{ok:true,rows:[]})},
+      ()=>import('/studio-customers.mjs').then(m=>m.mount(document.getElementById('p'),{token:async()=>'tk',projectId:'r1'})));
+    await page.locator('[data-club-local]').filter({hasText:'Club de puntos'}).waitFor();
+    assert.equal(await page.locator('[data-club-repeat]').innerText(),want);
+    await page.close();
+  }
 });
 
 await browser.close();
