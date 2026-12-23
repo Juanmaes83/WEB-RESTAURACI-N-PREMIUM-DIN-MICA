@@ -71,3 +71,33 @@ Sus checks en verde son de hace días: las ramas van de 192 a 300 commits por de
 - **Guion listo:** `tests/m04-cartas-reales.mjs`. Exige que las fotos y los resultados estén fuera del repo.
 - **Probado** con una maqueta: el lector la marca como de calidad «mala», que es lo correcto.
 - **Lo que necesita Juan:** de 3 a 5 fotos de cartas del piloto. Detalle en `M04-ALTA-DESDE-FOTO.md`.
+
+## 5. Propuestas cerradas M10, M11, M12, M14, M19 y C09/M21 — HECHO
+
+En `PROPUESTAS-DECISIONES-23-12.md`: el estado, de dos a tres opciones y una recomendación para cada una. **Nada se ha decidido por Juan.**
+
+**Contradicción señalada:** el catálogo de Stripe en modo de prueba tiene 49/99/199 €; la piedra C08 dice que no hay precio fijado y habla de 19/39/69 €.
+
+## 6. Lista para salir a vender — HECHO
+
+En `CHECKLIST-LANZAMIENTO-23-12.md` están, punto por punto y con quién hace cada paso:
+- legal M16 (los 9 datos de `legal-config.js` en la rama `feat/legal-cookies-calc`);
+- Stripe real;
+- nombre y dominio;
+- SIM, WhatsApp e Instagram;
+- el local piloto.
+
+Nada se ha ejecutado: todo pide a Juan, dinero o Producción.
+
+## 7. Casa Prueba en el sandbox — PREPARADA
+
+- **Siembra:** `supabase/sandbox/casa-prueba.sql`, ejecutado en el **sandbox** `rvkfzqdyjclfmnxwmuga`.
+  - Es una ficha **ficticia**: la carta y la marca son las de LÚMINA, con el mismo dueño de prueba.
+  - Lleva el pedido encendido en la ficha, un local «centro» abierto todo el día (CP 03001) y la plantilla M13 «Monta tu pasta».
+  - Queda publicada como versión 1, con id `e5a13000-2312-4000-8000-00000000ca5a`.
+- **Retirada:** `supabase/sandbox/casa-prueba.down.sql`.
+- **Comprobado en la Preview de #312** (`du31q9rsd`):
+  - `site` devuelve Casa Prueba (versión 1);
+  - `configurador-status`, `m04-status` y `m09-status` responden `enabled: false`: sin un `*_TEST` en la rama, todo sigue dormido.
+- **Para un ensayo:** se crea la rama de ensayo con su `*_TEST=1`, se ensaya sobre Casa Prueba, se borra la variable y la rama, y se borran los presupuestos de prueba (`casa-prueba.down.sql` lo retira todo).
+- **Se deja puesta a propósito** como banco de ensayo del sandbox. No es Producción: allí la «Casa Prueba M01» es otra.
