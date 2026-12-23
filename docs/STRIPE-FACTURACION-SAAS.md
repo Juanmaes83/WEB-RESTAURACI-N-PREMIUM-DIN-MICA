@@ -98,7 +98,7 @@ El paso va en el workflow «Facturación SaaS · Stripe (simulado)».
 Comprobado en la cuenta de prueba: el portal de cliente está activado (`bpc_1UnHx5…`), pero sin enlaces de privacidad ni de condiciones; hay dos endpoints de webhook de prueba (`/api/payments/events` de Producción, para Connect, y `we_1UnHXL…` de facturación en una Preview antigua).
 
 **Para seguir en modo de prueba (nada de dinero real):**
-1. ~~**OK para reapuntar el webhook de prueba `we_1UnHXL…`**~~ **Hecho el 23/12 con el OK de Juan en el chat** (ver «Webhook de punta a punta con el código de hoy»). **Queda para Juan:** rotar el bypass de la Preview en Vercel (lo hace él) y avisar para cambiarlo también en el endpoint.
+1. ~~**OK para reapuntar el webhook de prueba `we_1UnHXL…`**~~ **Hecho el 23/12 con el OK de Juan en el chat** (ver «Webhook de punta a punta con el código de hoy»). **Queda para Juan (Muse, 23/12 10:19: no dejarlo guardado sin rotar):** rotar el bypass de la Preview en Vercel → Project Settings → Deployment Protection → «Protection Bypass for Automation» → regenerar (lo hace él; el valor nuevo no se pega en el chat ni en el repo). Después avisa y Claude cambia la URL del endpoint de prueba `we_1UnHXL…` con el valor nuevo, que lee del propio Vercel. Mientras tanto, el bypass viejo sigue guardado en ese endpoint de prueba.
 2. **Decisión: ¿una devolución quita el acceso?** Recomendación: no.
 3. **Reintentos de los impagos:** elegir y guardarlo tú en el Dashboard → Billing → «Manage failed payments». Recomendación: 4 reintentos en 2 semanas y luego cancelar.
 4. **Managed Payments** (Stripe como vendedor oficial: IVA y fraude a su cargo) **o el modelo clásico con Stripe Tax.** Decide antes de vender.
