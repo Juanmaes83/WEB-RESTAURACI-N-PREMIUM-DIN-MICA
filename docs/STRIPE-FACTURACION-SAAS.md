@@ -98,7 +98,7 @@ El paso va en el workflow «Facturación SaaS · Stripe (simulado)».
 Comprobado en la cuenta de prueba: el portal de cliente está activado (`bpc_1UnHx5…`), pero sin enlaces de privacidad ni de condiciones; hay dos endpoints de webhook de prueba (`/api/payments/events` de Producción, para Connect, y `we_1UnHXL…` de facturación en una Preview antigua).
 
 **Para seguir en modo de prueba (nada de dinero real):**
-1. **OK para reapuntar el webhook de prueba `we_1UnHXL…`** a una Preview de una rama fija, por ejemplo `ensayo/facturacion`, para repetir el alta completa con el código de hoy. Lleva el bypass de la Preview en la URL; ese bypass ya está guardado en Stripe. Recomendación: reapuntarlo y, al terminar, rotar el bypass en Vercel (lo haces tú) y cambiarlo también en el endpoint.
+1. ~~**OK para reapuntar el webhook de prueba `we_1UnHXL…`**~~ **Hecho el 23/12 con el OK de Juan en el chat** (ver «Webhook de punta a punta con el código de hoy»). **Queda para Juan:** rotar el bypass de la Preview en Vercel (lo hace él) y avisar para cambiarlo también en el endpoint.
 2. **Decisión: ¿una devolución quita el acceso?** Recomendación: no.
 3. **Reintentos de los impagos:** elegir y guardarlo tú en el Dashboard → Billing → «Manage failed payments». Recomendación: 4 reintentos en 2 semanas y luego cancelar.
 4. **Managed Payments** (Stripe como vendedor oficial: IVA y fraude a su cargo) **o el modelo clásico con Stripe Tax.** Decide antes de vender.
@@ -110,6 +110,18 @@ Comprobado en la cuenta de prueba: el portal de cliente está activado (`bpc_1Un
 8. Datos legales de M16 (titular, NIF, dirección): con ellos se ponen los enlaces de privacidad y condiciones en el portal y en Checkout.
 9. Con el precio decidido, crear los productos y precios reales (puedo hacerlo yo con tu OK en el chat).
 10. Clave restringida real (`rk_live_…`) y secreto del webhook real en Vercel, **solo en Production**, pegados por ti en Vercel, nunca en el chat. Y tu decisión expresa de encender la facturación en Producción (`BILLING_ENABLED` y `BILLING_ALLOW_PRODUCTION`).
+
+## Webhook de punta a punta con el código de hoy (23/12/2026, mediodía)
+
+- **OK de Juan en el chat:** «Sí, reapúntalo».
+- **Preview fija:** rama `ensayo/facturacion-23-12` (el código de `main` `a95082a` más un commit vacío, porque Vercel no despliega una rama nueva sobre el mismo commit que `main`). Alias `restaurant-class20-review-git-ea5e89-…`. **La rama se queda** como destino fijo del webhook de prueba: si se borra, Stripe empieza a acumular fallos.
+- **Endpoint de prueba `we_1UnHXL…`** reapuntado a `<alias>/api/billing/webhook`, con el mismo bypass que ya tenía. Sin firma responde 400 `signature-missing`: llega a la función.
+- **Recorrido con Casa Prueba** (`e5a13000-…ca5a`), cliente ficticio `cus_VrUZRsHI3SDnzO`, Básico con 14 días de prueba:
+  - alta → Stripe avisa → el sandbox guarda Casa Prueba `trialing` con acceso **activado**;
+  - cancelación → `canceled` con acceso **desactivado**;
+  - 3 avisos procesados (7 → 10), con la firma verificada y la suscripción releída en Stripe.
+- **Retirado:** la fila de Casa Prueba en `billing_restaurants` y los 3 avisos del ensayo en `billing_stripe_events`. La suscripción quedó cancelada en Stripe.
+- **Sin probar:** el alta desde el botón del Studio (Checkout), porque pide la sesión de un dueño. Lo hace Juan iniciando sesión.
 
 ## Siguiente
 
