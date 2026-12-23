@@ -209,3 +209,20 @@ La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha 
   - Las dos condiciones se cumplieron en ensayo con **#305**, fusionada el 22/12 (`991444e`) tras volver a lanzar su check «visita».
   - M04 sigue dormida: solo se enciende con `M04_TEST`.
 - **Abierto:** la primera carta real del piloto con la que medir la sesión de alta.
+
+## Cartas reales (23/12) · PENDIENTE: no hay material
+
+- **Buscado:** en el repo y en el pack no hay fotos de cartas reales de un local. Las tres de `assets/half-orbit/dishes-transparent/CARTA*.jpg` son maquetas de diseño: portadas en chino, sin platos ni precios. No sirven.
+- **Guion listo:** `tests/m04-cartas-reales.mjs` (en local, con red, fuera de CI). Usa el mismo lector real que la Preview.
+  - Las fotos van en una carpeta privada: `CARTAS_DIR=<carpeta>`.
+  - Los resultados van en `QA_DIR=<carpeta>`.
+  - Las dos carpetas tienen que estar **fuera del repositorio**: si no, el guion se niega a correr, porque son datos reales y el repo es público.
+  - Si junto a cada foto hay un `<foto>.esperado.json`, mide nombres, precios y platos «según mercado» igual que `m04-ocr-real`. Si no lo hay, guarda el borrador leído para revisarlo a mano.
+  - Sin `CARTAS_DIR` sale sin hacer nada y avisa de que falta el material.
+- **Comprobado con la maqueta:** 1,9 s, confianza 33, calidad «mala». El aviso de calidad funciona: una foto que no es una carta no pasa como buena.
+- **Qué hace falta (Juan o el local del piloto):** de 3 a 5 fotos de cartas reales, tomadas con el móvil, con:
+  - papel con luz normal;
+  - una carta a dos columnas;
+  - una pizarra o letra a mano.
+
+  Con ellas se decide si basta `tesseract.js` o hace falta un servicio externo, que es la decisión de Juan del 22/12.
