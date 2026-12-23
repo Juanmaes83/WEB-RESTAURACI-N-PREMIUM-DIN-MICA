@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -44,3 +46,24 @@ jobs:
         run: node --import ./tests/support/local-resources.mjs tests/variant-order-hornada-e2e.mjs
       - name: Regresión · Pedido (Class 32)
         run: node tests/class32-order-e2e.mjs
+      # DIAGNÓSTICO 23/12 (rama diag/hornada-23-12, no se fusiona). Una sola ejecución autorizada por Juan.
+      - name: Diag · #257 con recursos locales, repeticiones 2 y 3
+        if: always()
+        continue-on-error: true
+        run: |
+          for i in 2 3; do echo "=== repetición $i"; node --import ./tests/support/local-resources.mjs tests/variant-order-hornada-e2e.mjs | grep -E "✗|PASS ·" || true; done
+      - name: Diag · main actual con la prueba instrumentada (recursos locales)
+        if: always()
+        continue-on-error: true
+        run: |
+          git fetch -q origin main
+          git worktree add -q .wt-main FETCH_HEAD
+          cp tests/variant-order-hornada-e2e.mjs .wt-main/tests/
+          cd .wt-main && git log --oneline -1 && node --import ./tests/support/local-resources.mjs tests/variant-order-hornada-e2e.mjs | grep -E "✗|PASS ·" || true
+      - name: Diag · 8aabc5e (último verde de #257) con la prueba instrumentada (recursos locales)
+        if: always()
+        continue-on-error: true
+        run: |
+          git worktree add -q .wt-old 8aabc5e
+          cp tests/variant-order-hornada-e2e.mjs .wt-old/tests/
+          cd .wt-old && git log --oneline -1 && node --import ./tests/support/local-resources.mjs tests/variant-order-hornada-e2e.mjs | grep -E "✗|PASS ·" || true

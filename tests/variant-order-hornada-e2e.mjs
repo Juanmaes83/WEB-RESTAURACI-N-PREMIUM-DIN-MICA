@@ -188,9 +188,21 @@ let A,Bd,Cd;
   ok((await B(page,Cd)).left===7,'escribir 7 unidades en un plato sin límite lo limita a 7',await B(page,Cd));
   await page.fill(`#studio [data-ord-batch-units="${Cd}"]`,'');await page.press(`#studio [data-ord-batch-units="${Cd}"]`,'Tab');await until(page,Cd,b=>b.limited===false);
   ok((await B(page,Cd)).limited===false,'dejarlo vacío le quita el límite');
+  /* DIAGNÓSTICO 23/12 (rama diag/hornada-23-12, no se fusiona): estado antes y después de confirmar */
+  const snap=(id)=>page.evaluate(id=>{const s=(()=>{try{return window.RestaurantOrder.state()}catch(e){return 'state-error:'+e.message}})();
+    return {bag:window.RestaurantOrder.bag(),batch:window.RestaurantOrder.batch(id),
+      state:JSON.stringify(s).slice(0,600),
+      btn:[...document.querySelectorAll('[data-order-checkout]')].map(b=>({mode:b.dataset.orderCheckout,dis:b.disabled,tag:b.tagName})),
+      cfgBatch:(()=>{try{return JSON.stringify(window.RestaurantStudioConfig.get('modules.order.batch')).slice(0,300)}catch(e){return 'get-error:'+e.message}})(),
+      ls:Object.fromEntries(Object.entries(localStorage).filter(([k])=>/order|batch|sold|hornada/i.test(k)).map(([k,v])=>[k,String(v).slice(0,200)])),
+      html:{order:document.documentElement.dataset.order,soldOut:document.documentElement.dataset.orderSoldOut||null,detail:document.documentElement.dataset.dishDetail||null,studio:document.body.classList.contains('studio-open')}}},id);
+  const pre0=await snap(A);
   await page.evaluate(id=>window.RestaurantOrder.add(id),A);
-  await page.evaluate(()=>{window.RestaurantOrder.open();document.querySelector('[data-order-checkout="simulated"]').click();window.RestaurantOrder.close()});await until(page,A,b=>b.sold===1);
-  ok((await B(page,A)).sold===1,'(vende 1)');
+  const pre=await snap(A);
+  await page.evaluate(()=>{window.RestaurantOrder.open();window.__diagBtn=[...document.querySelectorAll('[data-order-checkout]')].map(b=>({mode:b.dataset.orderCheckout,dis:b.disabled}));document.querySelector('[data-order-checkout="simulated"]').click();window.RestaurantOrder.close()});
+  const waited=await until(page,A,b=>b.sold===1);
+  const post=await snap(A);
+  ok((await B(page,A)).sold===1,'(vende 1)',{waited,pre0,pre,atClick:await page.evaluate(()=>window.__diagBtn),post,errors:errors.slice(0,5)});
   await page.click('#studio [data-ord-batch-reset]');await until(page,A,b=>b.sold===0);
   ok((await B(page,A)).sold===0,'«Empezar el día de nuevo» pone las vendidas a 0');
   ok(errors.length===0,'sin errores de JavaScript',errors.slice(0,3));
