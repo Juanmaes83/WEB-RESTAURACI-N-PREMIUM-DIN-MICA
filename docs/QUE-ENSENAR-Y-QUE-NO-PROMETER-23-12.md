@@ -18,6 +18,11 @@ Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-I
 - Paneles del Studio con sesión de dueño (QR y NFC, avisos de mesa, libro de reservas, club, resumen semanal): rutas probadas, sin ensayo con sesión real.
 - Métricas del dueño (clientes que vuelven, reactivación, resumen): probadas solo con datos de prueba en CI.
 
+## Mapa de lo que falta (fichas «En desarrollo», #317, en borrador)
+
+- Cuando #317 se fusione y Juan lo encienda en la Preview de la demo, el Studio enseña una pestaña «Servicios» con seis fichas: reservas desde la web, pedir desde la mesa, barra y cocina, WhatsApp e Instagram, vídeo de platos, y dominio y correo.
+- Cada una dice, en pequeño, «En desarrollo». Se enseñan como lo que son: servicios que estamos preparando, sin fecha.
+
 ## No prometer
 
 - **Precio:** no hay precio decidido. Hay tres juegos distintos: 49/99/199 € (catálogo de Stripe de prueba), 19/39/69 € y 29/49/79 € (hoja de visita, «provisional»). Hablar de «rango por decidir», sin cifras.
