@@ -16,13 +16,13 @@ Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-I
 - **Precio (decisión de Juan, 23/12 11:15):** 29/49/79 €/mes, sin comisiones ni alta. Es el precio provisional del 21/12, que vale como precio actual. Faltan el IVA, la permanencia y qué módulos entran en cada plan.
 - **Soporte (Juan, 23/12 11:16):** correo en días laborables, WhatsApp en horario comercial y urgencias en el plan alto. Es el plan; el correo y el WhatsApp de soporte todavía no existen (falta dominio y número).
 - **Facturación del SaaS:** probada en Stripe **de prueba** (alta, renovación, impago, devolución y baja) en otra Preview. El Checkout no se enseña: no está ensayado en la de la demo (Muse, 10:56).
-- QR por mesa, llamar al camarero y lista de espera: probados en Preview el 22/12, pero sus tablas no están en el sandbox ahora.
+- QR por mesa, llamar al camarero y lista de espera: encendidos en la Preview de la demo y con sus tablas en el sandbox (23/12 tarde), pero **sin ensayar todavía con la sesión del dueño**: enseñarlos solo después de ensayarlos.
 - Paneles del Studio con sesión de dueño (QR y NFC, avisos de mesa, libro de reservas, club, resumen semanal): rutas probadas, sin ensayo con sesión real.
 - Métricas del dueño (clientes que vuelven, reactivación, resumen): probadas solo con datos de prueba en CI.
 
 ## Mapa de lo que falta (fichas «En desarrollo», #317, fusionada y dormida)
 
-- #317 está en `main`, dormida. Cuando Juan lo encienda en la Preview de la demo (`SERVICIOS_TEST` y la tabla candidata en el sandbox), el Studio enseña una pestaña «Servicios» con seis fichas: reservas desde la web, pedir desde la mesa, barra y cocina, WhatsApp e Instagram, vídeo de platos, y dominio y correo.
+- #317 está en `main`, dormida en Producción y **encendida en la Preview de la demo** (orden de Juan: todo encendido). Allí el Studio enseña una pestaña «Servicios» con seis fichas: reservas desde la web, pedir desde la mesa, barra y cocina, WhatsApp e Instagram, vídeo de platos, y dominio y correo.
 - Cada una dice, en pequeño, «En desarrollo». Se enseñan como lo que son: servicios que estamos preparando, sin fecha.
 
 ## No prometer
