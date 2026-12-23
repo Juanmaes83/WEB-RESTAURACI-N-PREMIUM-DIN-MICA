@@ -37,8 +37,9 @@ Para la demo con inversores y colaboradores ([`DEMO-INVERSORES-23-12.md`](DEMO-I
 - **«Repetir mi pedido» (M09) y pedido completo:** no hay pedidos reales en el sandbox; el pedido por mesa y el estado por barra y cocina no existen.
 - **Dominios propios por local (M21/#255):** solo diseño.
 - **Clientes o restaurantes usando el producto:** no hay ninguno.
+- **Permisos por perfil en el Studio (#257):** en borrador; no está en `main` ni en la Preview de la demo. Se puede contar como «en revisión», no enseñar.
 
 ## Antes de enseñarlo a alguien de fuera
 
-- La Preview está protegida: cada enlace de acceso caduca en 23 h y se pide en el chat.
+- La Preview está protegida: cada enlace de acceso caduca en 23 h y se pide en el chat. El del 23/12 tarde (alias fijo de la rama) caduca el **24/12 a las 15:19** y se ensayó 9/9; está en el chat, no aquí.
 - El repositorio es **público** ahora mismo. Juan (23/12 11:15) lo quiere privado, pero lo deja público por ahora para no pagar GitHub. Por eso: **no se comparte el enlace del repositorio con nadie de fuera**, y las capturas y el registro de los ensayos se quedan fuera del repo.
