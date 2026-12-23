@@ -1,4 +1,12 @@
 // Preview. PostgreSQL verifica al propietario en cada escritura.
+/* Dormido (Muse 23/12 14:05): el panel solo se monta si el servidor lo enciende
+   (EQUIPO_TEST y nunca en Producción). Ante cualquier duda, no se monta. */
+export async function enabled({projectId,fetchImpl=fetch}){
+  try{
+    const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'equipo-status',restaurantId:projectId})});
+    const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true;
+  }catch{return false}
+}
 export function mount(panel,{request,table,projectId,owner}) {
   if (!owner || !projectId || panel.querySelector('[data-team]')) return;
   const box=document.createElement('details');

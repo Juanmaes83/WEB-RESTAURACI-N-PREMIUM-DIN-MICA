@@ -394,8 +394,10 @@
     const link = panel.querySelector('a');
     panel.hidden = false;
     if (draft.owner_id && draft.owner_id === session?.user?.id) {
-      import('./studio-permissions.mjs').then(m => m.mount(panel, {request, table, projectId:draft.id, owner:draft.owner_id}))
-        .catch(() => { info.textContent = 'No se pudo cargar la gestión de permisos.'; });
+      /* «Equipo y permisos»: dormido salvo EQUIPO_TEST (nunca en Producción); sin él no se monta nada */
+      import('./studio-permissions.mjs').then(async m => {
+        if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, table, projectId:draft.id, owner:draft.owner_id});
+      }).catch(() => { info.textContent = 'No se pudo cargar la gestión de permisos.'; });
     }
     /* el aviso se ve también al abrir, sin esperar a publicar (con lo guardado: el Studio aún no ha mezclado nada) */
     templateLeftovers(saved).then(hits => {
