@@ -13,6 +13,7 @@ Encargo: OK de Juan 24/12/2026 18:03 («priorizar hero WOW Portal QR, Levitating
 
 - La página pregunta a `/api/quotes` por `action:'heroes-status'`. Esa acción vive en la función que ya existía, `server/commerce-http.mjs`: no hay función nueva.
 - Solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción: `heroesEnabled = HEROES_WOW_TEST==='1' && VERCEL_ENV!=='production'`.
+- Encendido solo en la Preview de la rama `hero/wow-portal-banquet-cyclone`: variable de Vercel `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 24/12. Hay que borrarla al fusionar o cerrar la PR. Producción no la tiene.
 - Si la respuesta es `enabled:false`, un error o algo dudoso, la página se queda apagada: «Ensayo interno: no disponible en este entorno».
 
 ## Las tres escenas
