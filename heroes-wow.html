@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Heroes WOW · ensayo</title>
+<link rel="stylesheet" href="./heroes-wow.css">
+</head>
+<body>
+<!-- Heroes WOW (24/12/2026): Portal QR, Levitating Banquet y Pizza Cyclone.
+     DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true (HEROES_WOW_TEST=1, nunca en Producción).
+     Pendiente del OK visual de Juan antes de llevarlo al Studio o a la portada. Ver docs/HEROES-WOW.md -->
+<main id="hw" hidden>
+  <span class="hw-badge">Ensayo · Preview</span>
+  <nav class="hw-nav" aria-label="Escenas">
+    <a href="#portal">Portal QR</a><a href="#banquete">Levitating Banquet</a><a href="#ciclon">Pizza Cyclone</a>
+  </nav>
+  <section class="hw-hero" id="portal" data-hero="portal" aria-label="Portal QR">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <p class="hw-scrollhint" aria-hidden="true">Desliza</p>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="banquete" data-hero="banquete" aria-label="Levitating Banquet">
+    <div class="hw-sticky">
+      <div class="hw-banquet" aria-hidden="true">
+        <div class="hw-banquet-bg"></div><div class="hw-table"></div><div class="hw-candles"></div>
+      </div>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="ciclon" data-hero="ciclon" aria-label="Pizza Cyclone">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+</main>
+<div class="hw-gate" id="gate" role="status">Cargando…</div>
+<script src="./vendor/qrcode-generator.js"></script>
+<script src="./heroes-wow.js"></script>
+<script>
+(async()=>{
+  const gate=document.getElementById('gate'),main=document.getElementById('hw');
+  const NIL='00000000-0000-4000-8000-000000000000';
+  /* Cualquier error o respuesta dudosa → apagado. */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:NIL,action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){
+    main.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';
+    document.documentElement.dataset.heroes='asleep';
+    return;
+  }
+  gate.remove();main.hidden=false;document.documentElement.dataset.heroes='awake';
+  const q=new URLSearchParams(location.search);
+  const only=q.get('hero');
+  if(only)document.querySelectorAll('.hw-hero').forEach(s=>{if(s.dataset.hero!==only)s.remove()});
+  const brand=(q.get('nombre')||'Casa Ensayo').slice(0,40);
+  const B='./assets/biblioteca/';
+  const opts={brand,
+    cta:[['Ver la carta','#portal'],['Reservar mesa','#banquete']],
+    qrText:location.origin+'/?carta=lectura',
+    media:{
+      fachada:'./assets/immersive-visit/fachada.webp',sala:'./assets/immersive-visit/sala.webp',
+      dishes:[
+        {src:B+'carnes/chuleton-brasa.webp'},{src:B+'bebidas-vinos/copa-tinto.webp',tall:true},
+        {src:B+'tapas/pulpo-gallega.webp'},{src:B+'ensaladas/burrata-tomate.webp'},
+        {src:B+'pescados/lubina-brasa.webp'},{src:B+'bodega/botella-tinto.webp',tall:true},
+        {src:B+'internacional/risotto-setas.webp'},{src:B+'postres/pavlova.webp'}],
+      /* porciones de pizza-motion; ax/ay = vértice y len = largo, en fracciones de la imagen (medidos en el alfa) */
+      slices:[
+        {id:'margarita',name:'Margarita',src:'./assets/pizza-motion/runtime/slices/margarita.webp',ax:.5045,ay:.921,len:.851},
+        {id:'diavola',name:'Diavola',src:'./assets/pizza-motion/runtime/slices/diavola.webp',ax:.5055,ay:.918,len:.85},
+        {id:'quattro-formaggi',name:'4 Quesos',src:'./assets/pizza-motion/runtime/slices/quattro-formaggi.webp',ax:.492,ay:.977,len:.964},
+        {id:'prosciutto-funghi',name:'Prosciutto e funghi',src:'./assets/pizza-motion/runtime/slices/prosciutto-funghi.webp',ax:.5095,ay:.982,len:.969},
+        {id:'barbacoa',name:'Barbacoa',src:'./assets/pizza-motion/runtime/slices/barbacoa.webp',ax:.491,ay:.982,len:.971},
+        {id:'verduras',name:'Verduras',src:'./assets/pizza-motion/runtime/slices/verduras.webp',ax:.51,ay:.924,len:.857},
+        {id:'carbonara',name:'Carbonara',src:'./assets/pizza-motion/runtime/slices/carbonara.webp',ax:.49,ay:.978,len:.964},
+        {id:'mortadela-pistacho',name:'Mortadela y pistacho',src:'./assets/pizza-motion/runtime/slices/mortadela-pistacho.webp',ax:.4895,ay:.976,len:.961}]
+    }};
+  document.querySelector('.hw-banquet-bg')?.style.setProperty('--hw-room',`url("${opts.media.sala}")`);
+  window.heroesWow=[...document.querySelectorAll('.hw-hero')].map(s=>window.HeroesWow.mount(s,{...opts}));
+  await Promise.all(window.heroesWow.map(h=>h&&h.ready));
+  document.documentElement.dataset.heroesReady='1';
+})();
+</script>
+</body>
+</html>
