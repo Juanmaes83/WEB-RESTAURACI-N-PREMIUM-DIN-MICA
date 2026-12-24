@@ -7,7 +7,7 @@
   const defaults=window.RestaurantDefaults;if(!defaults)return;
   const clone=o=>JSON.parse(JSON.stringify(o));
   const merge=(base,over)=>{if(Array.isArray(base))return Array.isArray(over)?over:base;if(base&&typeof base==='object'){const out={...base};Object.keys(over||{}).forEach(k=>out[k]=k in base?merge(base[k],over[k]):over[k]);return out}return over===undefined?base:over};
-  let config=clone(defaults),locale='es',applyTimer=null,detailOpenState=false,ownedDetailSource=null;
+  let config=clone(defaults),locale='es',applyTimer=null,detailOpenState=false,ownedDetailSource=null,ownedDetailClosing=false;
 
   const publicMap={
     'hero-kicker':'hero.kicker','hero-line1':'hero.line1','hero-line2':'hero.line2','hero-body':'hero.body','hero-cta':'hero.cta','hero-stamp':'hero.stamp','scroll-hint':'hero.scroll',
@@ -161,8 +161,8 @@
        anterior (doble Escape o clic + Escape en menos de 0,62 s), su `done` ya cerró la ficha. */
     if(ownedDetailSource!==record)return true;
     if(record.next&&record.next.parentNode===record.parent)record.parent.insertBefore(source,record.next);else record.parent.appendChild(source);
-    const done=()=>{detail.classList.remove('is-open');detail.setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');ownedDetailSource=null;publishDetailState(detail);scheduleApply(40);bindDishButtons()};
-    if(state&&window.Flip)Flip.from(state,{duration:.62,ease:'power3.inOut',absolute:true,scale:true,onComplete:done});else done();
+    const done=()=>{detail.classList.remove('is-open');detail.setAttribute('aria-hidden','true');document.body.classList.remove('detail-open');ownedDetailSource=null;ownedDetailClosing=false;publishDetailState(detail);scheduleApply(40);bindDishButtons()};
+    if(state&&window.Flip){ownedDetailClosing=true;Flip.from(state,{duration:.62,ease:'power3.inOut',absolute:true,scale:true,onComplete:done})}else done();
     return true;
   }
 
@@ -218,6 +218,9 @@
     let asks=0;trace(id,'pedida');
     const step=()=>{
       if(token!==openToken){trace(id,'sustituida');return}
+      /* Una ficha pedida mientras la anterior aún se cierra (0,62 s de Flip) se perdía sin error:
+         cerrar y pedir otra enseguida dejaba la ficha cerrada. Visto en CI (fs04-ficha-e2e.mjs:152). Se espera al cierre. */
+      if(ownedDetailSource&&ownedDetailClosing&&performance.now()-t0<4000){trace(id,'espera-cierre');setTimeout(step,120);return}
       if(ownedDetailSource){trace(id,`ocupada-por-${ownedDetailSource.node?.dataset?.id||'?'}`);return}
       const dish=find();
       if(dish&&isVisualHero(dish)){trace(id,'al-frente');openOwnedDetail(dish);return}

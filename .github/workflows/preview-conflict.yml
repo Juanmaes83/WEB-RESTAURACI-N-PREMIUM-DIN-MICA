@@ -2,8 +2,12 @@ name: Preview conflict and recovery
 on:
   pull_request:
     paths:
+      - 'scripts/restaurant-recovery.mjs'
+      - 'tests/restaurant-recovery.mjs'
       - 'restaurant-cloud-preview.js'
       - 'tests/restaurant-cloud-preview-e2e.mjs'
+      - 'studio-permissions.mjs'
+      - 'tests/restaurant-permissions-e2e.mjs'
       - 'tests/restaurant-cloud-conflict-*.mjs'
       - '.github/workflows/preview-conflict.yml'
   workflow_dispatch:
@@ -20,16 +24,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tests/restaurant-recovery.mjs
       - run: node tests/restaurant-cloud-conflict-unit.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.55.1 gsap@3.13.0
       - run: npx playwright install --with-deps chromium
+      - run: QA_DIR=qa-preview node tests/restaurant-permissions-e2e.mjs
       - id: capture
         run: QA_DIR=qa-preview node tests/restaurant-cloud-conflict-e2e.mjs
       - uses: actions/upload-artifact@v4
         if: always() && steps.capture.outcome != 'skipped'
         with:
           name: preview-conflict
-          path: qa-preview/01-*
+          path: |
+            qa-preview/01-*
+            qa-preview/02-*
           retention-days: 7
           if-no-files-found: error
       - run: node tests/restaurant-cloud-preview-e2e.mjs

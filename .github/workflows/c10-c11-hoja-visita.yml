@@ -19,7 +19,7 @@ concurrency:
 jobs:
   hoja:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,10 +27,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # 23/12: el check se canceló en #257 al pasar de 10 min instalando Chromium. Mismo arreglo que M13:
+      # versión fija, caché de navegadores y sin el repositorio apt de Microsoft (lentísimo).
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
       - name: Playwright (Chromium)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
-          npm install --no-save playwright
+          npm install --no-save playwright@1.55.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           npx playwright install --with-deps chromium
       - run: for f in private/hoja-visita.mjs server/sales-tools.mjs studio-herramientas.mjs api/kitchen.js; do node --check "$f"; done
       - run: node tests/c10-c11-hoja-visita.mjs

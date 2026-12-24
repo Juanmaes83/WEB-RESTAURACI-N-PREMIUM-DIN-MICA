@@ -1,3 +1,7 @@
+> **17/12 · PR #257**. [Auditoría vigente](AUDITORIA-PILOTO.md). Ficha 02 en Proyecto → Equipo y permisos para el propietario. Probar con dos cuentas y un tercero ajeno antes de aceptar. Candidatos SQL sin aplicar. 06 pasa 68/68 dos veces. Siguiente paso independiente en 05, verificar publicación y reversión con visitante anónimo. Revisar #196 antes de editar.
+
+> **17/12/2026 · [Auditoría de 70 fichas y piloto](AUDITORIA-PILOTO.md)**. Prevalece sobre las notas históricas. Acceso al sandbox recuperado. Restauración aislada repetida en 5 ms. Falta copia autorizada del piloto. No duplicar #255, #256 ni zernflow #8.
+
 # Continuidad · Restaurant Studio
 
 > Relevo vigente en [RELEVO-ACTUAL.md](RELEVO-ACTUAL.md). Las entradas siguientes son históricas.

@@ -33,5 +33,22 @@ try{
   await page.evaluate(()=>window.RestaurantProductDetail.open('dish-01'));
   await page.waitForFunction(()=>window.RestaurantProductDetail.isOpen());
   ok('la ficha vuelve a abrirse después');
+  /* Cerrar y pedir otra ficha mientras dura el cierre (0,62 s de Flip): la petición se perdía y la ficha
+     quedaba cerrada sin error (fs04-ficha-e2e.mjs:152 en CI de #257, rastro «ocupada-por-dish-01»). */
+  for(const gap of [100,300,500]){
+    if(!await page.evaluate(()=>window.RestaurantProductDetail.isOpen())){
+      await page.evaluate(()=>window.RestaurantProductDetail.open('dish-01'));
+      await page.waitForFunction(()=>window.RestaurantProductDetail.isOpen());
+    }
+    await page.waitForTimeout(1000);
+    await page.evaluate(g=>{window.RestaurantProductDetail.close();setTimeout(()=>window.RestaurantProductDetail.open('dish-02'),g)},gap);
+    await page.waitForFunction(()=>window.RestaurantProductDetail.isOpen()&&window.RestaurantProductDetail.state().product==='dish-02',null,{timeout:9000})
+      .catch(async e=>{throw new Error(`cerrar y abrir a ${gap} ms: la segunda ficha no se abre (${await page.evaluate(()=>document.documentElement.dataset.class6OpenTrace)})`)});
+    await page.evaluate(()=>window.RestaurantProductDetail.close());
+    await page.waitForFunction(()=>!window.RestaurantProductDetail.isOpen());
+    await page.waitForTimeout(900);
+  }
+  assert.deepEqual(errors,[]);
+  ok('cerrar y pedir otra ficha durante el cierre (100, 300 y 500 ms) la abre');
   console.log(`PASS FS06 · doble cierre e2e (${local?'recursos locales':'con red'}) · ${n}/${n}`);
 }finally{await browser.close();server.close()}
