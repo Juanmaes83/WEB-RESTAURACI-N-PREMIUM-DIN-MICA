@@ -10,9 +10,10 @@
 import {stripeRest,verifyWebhook} from './stripe-rest.mjs';
 import {billingService} from './billing.mjs';
 import {supabaseBillingStore,supabaseUser} from './billing-store-supabase.mjs';
+import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 
 const env=k=>process.env[k];
-const supaUrl=()=>env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');
+const supaUrl=()=>serverSupabaseUrl();
 function gate(){
   if(env('BILLING_ENABLED')!=='1')return 'facturación desactivada';
   if(env('VERCEL_ENV')==='production'&&env('BILLING_ALLOW_PRODUCTION')!=='1')return 'facturación no autorizada en producción';
@@ -25,7 +26,7 @@ function gate(){
 /* almacenamiento duradero: Supabase si hay URL y clave secreta; si no, ninguno (503). Sustituible en pruebas. */
 export let storeFactory=()=>{try{return supaUrl()&&env('SUPABASE_SECRET_KEY')?supabaseBillingStore({url:supaUrl(),secretKey:env('SUPABASE_SECRET_KEY')}):null}catch{return null}};
 export const setStoreFactory=f=>{storeFactory=f};
-export let userResolver=h=>supabaseUser(h,{url:supaUrl(),apikey:env('RESTAURANT_SANDBOX_PUBLISHABLE_KEY')||env('SUPABASE_PUBLISHABLE_KEY')});
+export let userResolver=h=>supabaseUser(h,{url:supaUrl(),apikey:serverPublishableKey()});
 export const setUserResolver=f=>{userResolver=f};
 
 const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');

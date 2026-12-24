@@ -1,0 +1,63 @@
+name: M04 · alta desde la carta
+# Modelo puro commerce/menu-draft.mjs (del texto de la carta a un borrador revisable) y su pantalla de
+# revisión en el Studio (commerce/menu-draft-studio.mjs, panel Pedido con ?tienda=ensayo, o en el Studio normal con
+# M04_TEST, nunca en Producción) y el lector de la foto (commerce/menu-ocr.mjs, tesseract.js; aquí con un lector falso).
+# Datos ficticios, sin red. La calidad real del lector se mide en local: tests/m04-ocr-real.mjs (no va en CI).
+on:
+  pull_request:
+    paths:
+      - 'commerce/menu-draft.mjs'
+      - 'commerce/allergens.mjs'
+      - 'commerce/menu-draft-studio.mjs'
+      - 'commerce/menu-ocr.mjs'
+      - 'class4-runtime-guard.js'
+      - 'server/commerce-http.mjs'
+      - 'commerce/catalog.mjs'
+      - 'commerce/catalog-admin.mjs'
+      - 'commerce/storefront.mjs'
+      - 'commerce/styles-commerce.css'
+      - 'restaurant-photo-library.js'
+      - 'menu-audit.js'
+      - 'tests/m04-*.mjs'
+      - '.github/workflows/m04-borrador.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  borrador:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check commerce/menu-draft.mjs && node --check commerce/menu-draft-studio.mjs && node --check commerce/menu-ocr.mjs && node --check commerce/storefront.mjs && node --check class4-runtime-guard.js
+      - name: M04 · borrador de carta
+        run: node tests/m04-borrador-carta.mjs
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
+      # el runner a veces recibe 403 de packages.microsoft.com y apt falla; esa fuente no hace falta aquí
+      - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+      - run: npx playwright install --with-deps chromium
+      - name: M04 · pantalla de revisión en el Studio
+        run: QA_DIR=qa-m04 node tests/m04-revision-studio-e2e.mjs
+      - name: M04 · lector de la foto y acceso sin ?tienda=ensayo
+        run: QA_DIR=qa-m04 node tests/m04-lector-foto-e2e.mjs
+      - name: M04 · cierre del alta (varias fotos, métrica y QR de la carta)
+        run: QA_DIR=qa-m04 node tests/m04-cierre-alta-e2e.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m04-revision
+          path: qa-m04/
+          retention-days: 7
+          if-no-files-found: ignore

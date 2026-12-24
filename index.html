@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="robots" content="noindex,nofollow" data-rubik-seo="robots" />
   <meta property="og:type" content="website" data-rubik-seo="og-type" />
-  <meta property="og:title" content="LÚMINA | Restaurante" data-rubik-seo="og-title" />
+  <meta property="og:title" content="Restaurante" data-rubik-seo="og-title" />
   <meta name="twitter:card" content="summary_large_image" data-rubik-seo="twitter-card" />
-  <script type="application/ld+json" data-rubik-seo="schema">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"LÚMINA"},{"@type":"WebPage","name":"LÚMINA"},{"@type":"Restaurant","name":"LÚMINA"}]}</script>
+  <script type="application/ld+json" data-rubik-seo="schema">{"@context":"https://schema.org","@type":"WebPage"}</script>
   <meta name="theme-color" content="#080807" />
-  <meta name="description" content="LÚMINA es un restaurante gastronómico de cocina mediterránea contemporánea en Alicante. Producto local y cocina de fuego." data-rubik-seo="description" />
-  <title data-rubik-seo="title">LÚMINA | Restaurante gastronómico en Alicante</title>
+  <meta name="description" content="Web del restaurante." data-rubik-seo="description" />
+  <title data-rubik-seo="title">Restaurante</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
   <div id="dish-detail" class="dish-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true"><button id="detail-close" class="detail-close" aria-label="Cerrar ficha">×</button><div class="detail-grid"><div id="detail-visual" class="detail-visual"></div><div class="detail-copy"><p id="detail-meta" class="kicker"></p><h2 id="detail-title" class="display"></h2><div class="detail-price" id="detail-price"></div><p id="detail-description" class="detail-description"></p><div class="detail-columns"><div><h4>Ingredients</h4><p id="detail-ingredients"></p></div><div><h4>Origin</h4><p id="detail-origin"></p></div><div><h4>Technique</h4><p id="detail-technique"></p></div><div><h4>Pairing</h4><p id="detail-pairing"></p></div></div><div class="detail-note"><span>Chef's note</span><p id="detail-note"></p></div><div class="detail-bottom"><span id="detail-allergens"></span><button class="reserve-open detail-reserve" type="button">Reserve →</button></div></div></div></div>
   <dialog id="reserve-dialog" class="reserve-dialog"><button class="modal-close" type="button" aria-label="Cerrar">×</button><p class="kicker">Reservation</p><h2 class="display">Your table,<br>after dark.</h2><form id="reserve-form"><label>Nombre<input required name="name" autocomplete="name"></label><label>Email<input required type="email" name="email" autocomplete="email"></label><label>Fecha<input required type="date" name="date"></label><label>Personas<select name="guests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label class="full">Notas<textarea name="notes" rows="3" placeholder="Alergias, celebración, preferencias…"></textarea></label><button type="submit">Solicitar reserva</button><small>Demo académica: no se envían datos a un restaurante real.</small></form><div id="reserve-success" class="reserve-success"><span>✓</span><h3>Solicitud preparada.</h3><p>En producción este paso se conecta al motor de reservas del cliente.</p></div></dialog>
   <dialog id="restaurant-cloud-dialog" aria-labelledby="restaurant-cloud-title">
-    <h2 id="restaurant-cloud-title">Restaurant Studio · Preview</h2>
+    <h2 id="restaurant-cloud-title">Restaurant Studio</h2>
     <form hidden>
       <label>Email <input name="email" type="email" required autocomplete="username"></label>
       <label>Contraseña <input name="password" type="password" required autocomplete="current-password"></label>
@@ -65,10 +65,10 @@
       </fieldset><button id="dish-save" class="studio-primary" type="button">Guardar ficha</button></div></section>
       <section class="studio-panel" data-panel="visit" hidden><div class="panel-intro"><p class="eyebrow">05 · Visita y conversión</p><h3>Reserva, dirección y contacto</h3><p>Edita la última sección comercial. Si añades una URL de reservas, los CTA abrirán ese proveedor externo.</p><button class="panel-preview" data-preview-target="#visit">Ver bloque de reserva ↗</button></div><div class="control-grid"><label class="full">Kicker<input data-path="visit.kicker"></label><label class="full">Titular<input data-path="visit.title"></label><label>CTA<input data-path="visit.cta"></label><label>Booking URL<input data-path="visit.bookingUrl" placeholder="https://..."></label><label>Etiqueta dirección<input data-path="visit.addressLabel"></label><label>Dirección<input data-path="visit.address"></label><label>Etiqueta horario<input data-path="visit.serviceLabel"></label><label>Horario<input data-path="visit.service"></label><label>Etiqueta contacto<input data-path="visit.contactLabel"></label><label>Contacto<input data-path="visit.contact"></label><label>Footer izquierda<input data-path="footer.left"></label><label>Footer centro<input data-path="footer.center"></label><label class="full">Footer derecha<input data-path="footer.right"></label></div></section>
       <section class="studio-panel" data-panel="project" hidden><div class="panel-intro"><p class="eyebrow">07 · Proyecto</p><h3>Persistencia y pruebas</h3><p>Clase 5 conserva la persistencia robusta de Clase 4 y añade presets Motion guardados dentro del proyecto.</p></div><div class="project-grid"><article class="project-card" id="restaurant-cloud-actions" hidden>
-      <h4>Restaurant Studio · Preview</h4>
+      <h4>Restaurant Studio</h4>
       <div class="studio-actions">
         <button type="button" data-cloud-projects>Mis restaurantes</button>
-        <button type="button" data-cloud-publish>Publicar en Preview</button>
+        <button type="button" data-cloud-publish>Publicar la web</button>
         <a hidden>Abrir versión publicada</a>
       </div>
       <p role="status"></p>

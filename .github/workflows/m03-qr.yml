@@ -1,0 +1,66 @@
+name: M03 + M08 · QR por mesa y mesa que pide ayuda (en rama)
+
+# Candidata restaurant_qr_codes.sql sobre las migraciones reales (PGlite), ruta action 'qr',
+# página de salto q.html y panel studio-qr.mjs. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/candidates/restaurant_qr_codes.sql'
+      - 'supabase/candidates/restaurant_table_calls.sql'
+      - 'server/table-calls.mjs'
+      - 'mesa.html'
+      - 'mesa-screen.mjs'
+      - 'studio-table-calls.mjs'
+      - 'tests/m08-mesa-*.mjs'
+      - 'supabase/migrations/**'
+      - 'server/qr.mjs'
+      - 'server/commerce-http.mjs'
+      - 'q.html'
+      - 'qr-landing.mjs'
+      - 'studio-qr.mjs'
+      - 'restaurant-cloud-preview.js'
+      - 'tests/m03-qr-*.mjs'
+      - 'tests/m15-*.mjs'
+      - '.github/workflows/m03-qr.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  qr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Instalar PGlite y Playwright Chromium (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save @electric-sql/pglite@0.6.3 playwright@1.55.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps chromium
+      - name: Sintaxis
+        run: for f in server/qr.mjs server/table-calls.mjs server/commerce-http.mjs qr-landing.mjs studio-qr.mjs mesa-screen.mjs studio-table-calls.mjs restaurant-cloud-preview.js; do node --check "$f"; done
+      - name: Base de datos y ruta (Postgres real en memoria)
+        run: node tests/m03-qr-pg.mjs
+      - name: Página de salto y panel (Chromium)
+        run: node tests/m03-qr-ui.mjs
+      - name: M08 · avisos de mesa (Postgres real en memoria)
+        run: node tests/m08-mesa-pg.mjs
+      - name: M08 · pantalla de mesa y panel del personal (Chromium)
+        run: node tests/m08-mesa-ui.mjs
+      - name: M15 · etiqueta NFC con la misma dirección del QR (Chromium, NFC simulado)
+        run: node tests/m15-nfc-ui.mjs

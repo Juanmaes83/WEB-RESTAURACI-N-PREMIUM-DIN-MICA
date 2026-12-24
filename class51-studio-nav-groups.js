@@ -19,8 +19,9 @@
   if(window.RestaurantStudioNavGroups)return;
   const GROUPS=[
     ['start','Empezar',['gallery','library','project']],
-    ['brand','Tu restaurante',['brand','content','media','dishes','visit','class6','seo-geo']],
-    ['service','Servicio',['reservations','order','beverages']],
+    ['sales','Comercial',['sales-tools']],
+    ['brand','Tu restaurante',['brand','content','media','dishes','producers','visit','class6','seo-geo']],
+    ['service','Servicio',['reservations','order','beverages','operations','reviews']],
     ['engines','Escaparates de la carta',['synced-catalog','menuWall','composer','cellar','staged-plating','process-story','oven-to-box','oven-journey','doner-journey','uncover','conveyor','turntable','surface-swap','xray','loupe','relight','meter','anatomy','immersive-visit','memories']],
     ['settings','Ajustes',['modules','motion']]
   ];

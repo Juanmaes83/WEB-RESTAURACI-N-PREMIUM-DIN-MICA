@@ -98,6 +98,15 @@ const priceOf=s=>Number(String(s).replace(/[^0-9,.]/g,'').replace(',','.'));
 
 /* ------------------------------------------------------------------ utilidades */
 async function boot(page,{enable=true}={}){
+  // Solo sustituimos dependencias visuales externas. Los errores locales siguen fallando.
+  await page.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\/gsap@3\.13\.0\/dist\/(gsap|ScrollTrigger|Observer|Flip)\.min\.js$/,route=>{
+    const file=new URL(route.request().url()).pathname.split('/').pop();
+    return route.fulfill({path:createRequire(import.meta.url).resolve('gsap/dist/'+file),contentType:'application/javascript'});
+  });
+  await page.route('https://fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:'/* system fonts */'}));
+  await page.route('https://d8j0ntlcm91z4.cloudfront.net/**',r=>r.request().resourceType()==='image'
+    ? r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"/>'})
+    : r.continue());
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/favicon/.test(m.text()))errors.push(m.text())});

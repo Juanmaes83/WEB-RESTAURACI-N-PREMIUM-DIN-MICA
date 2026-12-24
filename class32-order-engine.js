@@ -107,7 +107,7 @@
     window.addEventListener('restaurant:dish-detail-close',onDetailClose);
     window.addEventListener('restaurant:product-detail-open',onDetailOpen);
     window.addEventListener('restaurant:product-detail-close',onDetailClose);
-    document.addEventListener('keydown',onKey,true);
+    window.addEventListener('keydown',onKey,true);
     watchVisual();
     root.dataset.order='ready';
   }
@@ -118,7 +118,7 @@
     window.removeEventListener('restaurant:dish-detail-close',onDetailClose);
     window.removeEventListener('restaurant:product-detail-open',onDetailOpen);
     window.removeEventListener('restaurant:product-detail-close',onDetailClose);
-    document.removeEventListener('keydown',onKey,true);
+    window.removeEventListener('keydown',onKey,true);
     visualObs?.disconnect();visualObs=null;
     Object.values(nodes).forEach(n=>n?.remove?.());
     $$('[data-order-block],.ord-ghost').forEach(n=>n.remove());
@@ -327,14 +327,18 @@
   }
   function line(l){
     const li=el('li','ord-line');li.dataset.orderLine=l.key;
-    const th=el('img','ord-thumb');th.alt='';if(l.image)th.src=l.image;else th.hidden=true;
+    const th=el('img','ord-thumb');th.alt='';
+    // Una foto retirada no debe dejar un marco de imagen rota en el pedido.
+    th.addEventListener('error',()=>{th.hidden=true},{once:true});
+    if(l.image)th.src=l.image;else th.hidden=true;
     const info=el('div','ord-info');info.append(el('strong','',l.name));
     if(l.variantLabel){const v=el('small','ord-variant-label',l.variantLabel);v.dataset.orderLineVariant=l.variant;info.append(v)}
     if(l.type&&l.type!=='dish'){
       /* FS05 · un menú: sus elecciones una por línea y «Cambiar menú» (se edita entero) */
       l.extraLabels.forEach(t=>info.append(el('small','fs-combo-choice',t)));
       if(l.saving){const sv=el('small','fs-combo-saving',`Ahorras ${M.format(l.saving,c)}`);info.append(sv)}
-      if(FS04){const e=el('button','fs-note-btn','Cambiar menú');e.type='button';e.dataset.orderLineEdit=l.key;e.setAttribute('aria-label',`Cambiar menú: ${l.name}`);
+      /* M13 (22/12): solo un menú se reabre en su constructor; un plato montado no tiene «Cambiar menú» (el botón no haría nada) */
+      if(FS04&&l.type==='combo'){const e=el('button','fs-note-btn','Cambiar menú');e.type='button';e.dataset.orderLineEdit=l.key;e.setAttribute('aria-label',`Cambiar menú: ${l.name}`);
         e.onclick=()=>{const raw=bag.find(x=>x.key===l.key);if(raw)window.dispatchEvent(new CustomEvent('restaurant:order-line-edit',{detail:{line:JSON.parse(JSON.stringify(raw))}}))};info.append(e)}
     }
     else if(l.extraLabels.length)info.append(el('small','',`+ ${l.extraLabels.join(', ')}`));
@@ -656,7 +660,7 @@
     resetBatchDay(){sold={};soldDay=M.dayKey();saveSold();if(mounted)commit();return true},
     state(){
       const t=M.totals(bag,cat,c),info=mounted?checkoutInfo(t):null;
-      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{}),...(l.note?{note:l.note}:{}),...(l.type?{type:l.type,offerId:l.offerId,choices:l.choices,name:l.name}:{})})),
+      return {enabled:c.enabled,mounted,count:t.count,subtotal:t.subtotal,lines:t.lines.map(l=>({key:l.key,dishId:l.dishId,qty:l.qty,unit:l.unit,total:l.total,extras:l.extras,...(l.variant?{variant:l.variant,variantLabel:l.variantLabel}:{}),...(l.note?{note:l.note}:{}),...(l.type?{type:l.type,offerId:l.offerId,choices:l.choices,name:l.name}:{}),...(l.type==='config'?{templateId:l.templateId,picks:l.picks,suggestion:l.suggestion}:{})})),
         goal:t.goal,mode:c.output.mode,open:!!nodes.drawer?.classList.contains('is-open'),block:blockDish,
         checkout:info&&{mode:info.mode,href:info.href,disabled:info.disabled},sent,reduced:reduced.matches,
         batch:{enabled:c.batch.enabled,day:soldDay,sold:{...soldToday()},
