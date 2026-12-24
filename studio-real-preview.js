@@ -80,6 +80,23 @@
       store.getMode=()=> 'preview-readonly';
       document.documentElement.dataset.previewPersistence='readonly';
     }
+    /* La bolsa del pedido y el contador de hornada se guardan en localStorage, que este marco comparte con la
+       página del Studio. Si el marco los escribe, su copia (con la configuración que aún no le ha llegado)
+       pisa la de la página: el evento «storage» hace que la página recargue una bolsa vacía (fallo de CI del
+       23/12, variante hornada). Aquí esas claves viven solo en memoria: el marco lee lo que haya, pero nunca
+       escribe ni borra lo de la página. */
+    try{
+      const shared=/^restaurant-(order|batch):/,shadow=new Map(),ls=window.localStorage,proto=Object.getPrototypeOf(ls);
+      const get=proto.getItem,set=proto.setItem,del=proto.removeItem;
+      if(!proto.__studioPreviewOrderShadow){
+        proto.__studioPreviewOrderShadow=true;
+        proto.getItem=function(k){return this===ls&&shared.test(String(k))&&shadow.has(String(k))?shadow.get(String(k)):get.call(this,k)};
+        proto.setItem=function(k,v){if(this===ls&&shared.test(String(k))){shadow.set(String(k),String(v));return}return set.call(this,k,v)};
+        proto.removeItem=function(k){if(this===ls&&shared.test(String(k))){shadow.delete(String(k));return}return del.call(this,k)};
+        /* lo que la página cambie después manda sobre la copia en memoria del marco */
+        window.addEventListener('storage',e=>{if(e.key&&shared.test(e.key))shadow.delete(e.key)},true);
+      }
+    }catch{ /* sin localStorage no hay nada que proteger */ }
 
     /* The normal top-level runtime deliberately suppresses framed experiences.
        A Studio preview is not an Experience Shell frame, so restore the same public

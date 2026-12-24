@@ -4,11 +4,20 @@
    El cliente es un visitante sin cuenta: el restaurante va en el cuerpo y solo se vende su versión PUBLICADA.
    Los importes nunca se leen del cuerpo. El cobro es con Connect: el pedido se paga en la cuenta de Stripe
    del restaurante y los avisos llegan por POST /api/payments/events (server/connect.mjs). */
+import {PRICES as OFFER_PRICES} from '../private/offer-prices.mjs';
 import {factsService} from './facts.mjs';
+import {waitlistService,waitlistEnabled} from './waitlist.mjs';
+import {siteService,storageSigner} from './site.mjs';
+import {qrService,qrEnabled} from './qr.mjs';
+import {tableService} from './table-calls.mjs';
+import {restaurantAllowed} from './commerce-rollout.mjs';
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
+import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
+import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
+import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
 
 const env=k=>process.env[k];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -17,9 +26,12 @@ function gate(){
   if(env('VERCEL_ENV')==='production'&&env('COMMERCE_ALLOW_PRODUCTION')!=='1')return 'compra no autorizada en producción';
   return null;
 }
-export let rpcFactory=()=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');const key=env('SUPABASE_SECRET_KEY');
+export let rpcFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   try{return url&&key?rpcSupabase({url,secretKey:key}):null}catch{return null}};
 export const setRpcFactory=f=>{rpcFactory=f};
+export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
+  return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
+export const setSignerFactory=f=>{signerFactory=f};
 
 const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.statusCode=r?.status||500;res.end(JSON.stringify(r))};
 const MAX=32*1024;   /* un presupuesto no necesita más */
@@ -34,6 +46,7 @@ async function prepare(req,res){
   if(body?.__tooLarge){send(res,{status:413,ok:false,reason:'too-large'});return null}
   if(!body||typeof body!=='object'){send(res,{status:400,ok:false,reason:'body'});return null}
   if(!UUID.test(String(body.restaurantId||''))){send(res,{status:422,ok:false,reason:'restaurant'});return null}
+  if(!restaurantAllowed(body.restaurantId)){send(res,{status:503,ok:false,reason:'local no habilitado en producción'});return null}   /* M01 · R2 */
   return {rpc,body};
 }
 
@@ -41,8 +54,50 @@ async function prepare(req,res){
 export async function quotes(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
-    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+    /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
+    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
+    /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
+    /* Hoja de visita con precio provisional (Lote C, 22/12): dormida salvo VISITA_TEST, nunca en Producción */
+    if(p.body.action==='visita-status'){
+      /* el precio provisional solo sale del servidor, y solo con la hoja encendida */
+      const on=env('VISITA_TEST')==='1'&&env('VERCEL_ENV')!=='production';
+      return send(res,on?{status:200,ok:true,enabled:true,prices:OFFER_PRICES}:{status:200,ok:true,enabled:false});
+    }
+    /* M17 · páginas de ensayo de reservas (Lote D): solo con RESERVAS_ENSAYO_TEST y nunca en Producción */
+    /* M13 · configurador de ensayo (22/12): solo con CONFIGURADOR_TEST y nunca en Producción */
+    /* M04 · alta desde la carta en el Studio sin ?tienda=ensayo (22/12): solo con M04_TEST y nunca en Producción */
+    /* M09 · «repetir mi pedido» en Mi cuenta y aviso honesto en el seguimiento (22/12): solo con M09_TEST y nunca en Producción */
+    /* M07 · caritas opcionales (comida, servicio, espera) dentro del mensaje privado de opinion.html (23/12): solo con M07_TEST y nunca en Producción */
+    if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:env('M07_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    /* Servicios en desarrollo (23/12): fichas «En desarrollo» del Studio y su demanda (clic o contacto consentido).
+       Solo con SERVICIOS_TEST y nunca en Producción: ver docs/SERVICIOS-EN-DESARROLLO.md */
+    if(p.body.action==='servicios-status')return send(res,{status:200,ok:true,enabled:serviciosEnabled(env)});
+    if(p.body.action==='servicio-interes'){
+      if(!serviciosEnabled(env))return send(res,{status:404,ok:false,reason:'servicios'});
+      return send(res,await serviceDemand({rpc:p.rpc,userResolver}).handle(p.body,{authorization:req.headers.authorization}));
+    }
+    if(p.body.action==='reservas-ensayo-status')return send(res,{status:200,ok:true,enabled:env('RESERVAS_ENSAYO_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
+    /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
+    if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled()});
+    /* QR de mesa (M03) y mesa que pide ayuda (M08): dormidos salvo RESTAURANT_QR_TEST, nunca en Producción */
+    if(['qr','call','table'].includes(p.body.action)&&!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
+    if(p.body.action==='qr')return send(res,await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId));
+    /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
+    if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
+    if(p.body.action==='table')return send(res,await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId));
+    /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
+    if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled()});
+    /* Panel «Equipo y permisos» (#257): dormido salvo EQUIPO_TEST, nunca en Producción */
+    if(p.body.action==='equipo-status')return send(res,{status:200,ok:true,enabled:teamEnabled()});
+    if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled())return send(res,{status:404,ok:false,reason:'espera'});
+    if(p.body.action==='wait')return send(res,await waitlistService({rpc:p.rpc}).join(p.body.restaurantId,p.body));
+    if(p.body.action==='waitStatus')return send(res,await waitlistService({rpc:p.rpc}).status(String(p.body.ticket||'')));
+    if(p.body.action==='waitAnswer')return send(res,await waitlistService({rpc:p.rpc}).answer(String(p.body.ticket||''),String(p.body.answer||'')));
     /* Atención 24/7 (fase 2): datos reales publicados para el asistente de WhatsApp e Instagram */
     if(p.body.action==='facts')return send(res,await factsService({rpc:p.rpc,restaurantId:p.body.restaurantId,baseUrl:env('PUBLIC_BASE_URL')}).facts());
     if(p.body.action==='confirm')return send(res,await s.confirm(String(p.body.quoteId||''),{accept:String(p.body.accept||'')}));
@@ -80,6 +135,7 @@ export async function orders(req,res){
         const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
         const actor={kind:'staff',userId:user.id,orgId:b.restaurantId,roles,mfaAt:user.aal==='aal2'?Date.now():null};
         if(b.club)return send(res,await c.club(actor));
+        if(b.reactivation)return send(res,await c.reactivation(actor,{days:b.days}));
         return send(res,await c.staffSearch(actor,b.q,{full:b.full===true}));
       }
       return send(res,await c.me(user));
@@ -112,7 +168,7 @@ export async function orders(req,res){
     const pay=await connect(p.rpc).checkout({attemptId:r.attempt.id,successUrl:back+'&pago=vuelta',cancelUrl:back+'&pago=cancelado'});
     if(!pay.ok)return send(res,{...r,status:409,ok:false,reason:pay.reason});
     return send(res,{...r,url:pay.location,...(trackingToken?{trackingToken}:{})});
-  }catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }catch(e){logFailure('orders',e,{restaurantId:p.body.restaurantId});return send(res,{status:502,ok:false,reason:'retry'})}
 }
 
 /* POST /api/payments/events · webhook de «Cuentas conectadas» de Stripe (cuerpo original) */
@@ -127,13 +183,13 @@ export async function paymentEvents(req,res){
     if(r?.ok&&r.order?.payment==='captured'&&!r.duplicate&&!r.repeat)await notify(rpc).confirmation(r.order.ref).catch(()=>null);
     return send(res,r);
   }
-  catch{return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
+  catch(e){logFailure('payments/events',e);return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
 }
 
 /* POST /api/connect  {restaurantId, action:'onboard'|'status'} · solo el DUEÑO del restaurante (token de Supabase) */
-export let userResolver=h=>supabaseUser(h,{url:env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL'),apikey:env('RESTAURANT_SANDBOX_PUBLISHABLE_KEY')||env('SUPABASE_PUBLISHABLE_KEY')});
+export let userResolver=h=>supabaseUser(h,{url:serverSupabaseUrl(),apikey:serverPublishableKey()});
 export const setUserResolver=f=>{userResolver=f};
-export let ownerLookup=id=>{const url=env('SUPABASE_URL')||env('RESTAURANT_SANDBOX_URL');return supabaseBillingStore({url,secretKey:env('SUPABASE_SECRET_KEY')}).getRestaurant(id)};
+export let ownerLookup=id=>{const url=serverSupabaseUrl();return supabaseBillingStore({url,secretKey:env('SUPABASE_SECRET_KEY')}).getRestaurant(id)};
 export const setOwnerLookup=f=>{ownerLookup=f};
 export async function connectRoute(req,res){
   const p=await prepare(req,res);if(!p)return;
@@ -147,17 +203,38 @@ export async function connectRoute(req,res){
     if(p.body.action==='status')return send(res,await c.refresh({restaurantId:rec.id}));
     const r=await c.onboard({restaurantId:rec.id,email:user.email,name:String(p.body.name||'').slice(0,80)||null});
     return send(res,r.location?{status:200,ok:true,url:r.location}:r);
-  }catch{return send(res,{status:502,ok:false,reason:'stripe'})}
+  }catch(e){logFailure('connect',e,{restaurantId:p.body.restaurantId,action:p.body.action});return send(res,{status:502,ok:false,reason:'stripe'})}
 }
 
 /* POST /api/kitchen  {restaurantId, action:'list'|'transition'|'since', ...} · personal con sesión de Supabase (FS08+FS12) */
 import {kitchenService} from './kitchen.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
+import {signAttention} from './atencion-link.mjs';
+/* M17 · libro de reservas dormido (Lote D, 22/12/2026): la tabla es candidata; sin RESERVATIONS_BOOK_TEST=1, o en Producción,
+   Studio no monta el panel. */
+export const reservationsBookEnabled=(e=process.env)=>e.RESERVATIONS_BOOK_TEST==='1'&&e.VERCEL_ENV!=='production';
+/* Panel «Equipo y permisos» (#257) dormido (Muse 23/12 14:05): sin EQUIPO_TEST=1, o en Producción, el Studio no lo monta. */
+export const teamEnabled=(e=process.env)=>e.EQUIPO_TEST==='1'&&e.VERCEL_ENV!=='production';
 export async function kitchen(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
+    if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled()});
+    if(p.body.action==='atencion-link'||p.body.action==='atencion-status'){
+      const rec=await ownerLookup(p.body.restaurantId);
+      if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
+      /* Interruptor apagado por defecto: sin ATTENTION_APP_ORIGIN válido, o en Producción, no hay Atención 24/7. */
+      const destination=process.env.ATTENTION_APP_ORIGIN;
+      const ready=!(process.env.VERCEL_ENV==='production'||!destination?.startsWith('https://')||
+        !URL.canParse(destination)||new URL(destination).origin!==destination||
+        destination==='https://restaurant-atencion-247.vercel.app'||
+        (process.env.ATTENTION_SYNC_TEST==='1'&&rec.id!==process.env.ATTENTION_RESTAURANT_ID));
+      if(p.body.action==='atencion-status')return send(res,{status:200,ok:true,enabled:ready});
+      if(!ready)return send(res,{status:503,ok:false,reason:'atencion'});
+      const link=signAttention(rec.id,p.body.name);
+      return send(res,link?{status:200,ok:true,link,destination}:{status:503,ok:false,reason:'atencion'});
+    }
     const ctx=await p.rpc('quotes_context',{p_restaurant:p.body.restaurantId});
     const sites=ctx?.publication?pricingFromSnapshot(ctx.publication.snapshot).sites:[];
     const k=kitchenService({rpc:p.rpc,restaurantId:p.body.restaurantId,tzOf:id=>sites.find(s=>s.id===id)?.timezone||'Europe/Madrid',sites});
@@ -185,7 +262,7 @@ export async function kitchen(req,res){
 /* POST /api/pos — ficha 56. Dos usos en una sola función (límite de funciones de Vercel):
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
-import {posService} from './pos.mjs';
+import {posService,weekEnabled} from './pos.mjs';
 import {customersService} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
@@ -237,6 +314,7 @@ export async function pos(req,res){
     const s=posService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
     if(b.action==='connect')return send(res,await s.connect({source:b.source,mapping:b.mapping,rotate:b.rotate===true}));
     if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
+    if(b.action==='week')return send(res,weekEnabled()?await s.week({endDate:String(b.endDate||'')}):{status:404,ok:false,reason:'week'});
     if(b.action==='summary')return send(res,await s.summary({businessDate:String(b.businessDate||'')}));
     return send(res,await s.status());
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
@@ -244,12 +322,14 @@ export async function pos(req,res){
 
 /* POST /api/contact — FS17. Público: {restaurantId, action:'send', subject, message, name?, reply?, consent, website?}.
    Equipo (dueño, encargado o atención al cliente, con sesión): {restaurantId, action:'inbox'|'read'|'unread'|'delete', id?}. */
+import {receiveAttention} from './attention-sync.mjs';
 import {contactService,senderHash} from './contact.mjs';
 const INBOX_ROLES=['owner','manager','attention'];
 export async function contact(req,res){
   const p=await prepare(req,res);if(!p)return;
   const b=p.body;
   try{
+    if(b.action==='attention-sync')return send(res,await receiveAttention(p));
     const s=contactService({rpc:p.rpc,restaurantId:b.restaurantId});
     if(b.action==='send'){
       const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';

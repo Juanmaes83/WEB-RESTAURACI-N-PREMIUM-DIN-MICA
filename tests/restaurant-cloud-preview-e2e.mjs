@@ -67,6 +67,12 @@ async function session() {
       return ok(id ? [publications.get(id)].filter(Boolean) :
         [...publications.values()].filter(row => row.project_id === searchParams.get('project_id')?.slice(3)));
     }
+    if (pathname === '/rest/v1/restaurant_reservations') return ok([]);   /* M17: libro de reservas vacío */
+    if (pathname.startsWith('/rest/v1/restaurant_qr_') || pathname === '/rest/v1/restaurant_table_calls') {    /* QR y avisos de mesa (M03, M08): aún sin mesas */
+      assert.equal(method, 'GET');
+      return ok([]);
+    }
+    if (pathname.startsWith('/rest/v1/restaurant_waitlist')) return ok([]);   /* C05: lista de espera vacía */
     if (pathname === '/rest/v1/connect_accounts') return ok([]);   /* cobros de pedidos: aún sin conectar */
     if (pathname === '/rest/v1/billing_restaurants') {          /* plan del restaurante: aún sin contratar */
       assert.equal(method, 'GET');
@@ -108,11 +114,25 @@ try {
   browser = await chromium.launch({executablePath});
   const first = await session();
   await login(first);
+  /* M01 · aviso de plantilla: datos propios → sin aviso; un dato de MAREA, también en una traducción → aviso */
+  const own = {brand:{name:'Casa Ficticia'}, visit:{address:'Calle Ficticia 1', service:'13:00 — 16:00', contact:'hola@ejemplo.invalid'}};
+  assert.deepEqual(await first.evaluate(c => window.RestaurantCloudPreview.templateLeftovers(c), own), []);
+  const mixed = {...own, visit:{...own.visit, contact:'hola@marea.demo'},
+    i18n:{en:{chef:{quote:''}}}};
+  mixed.i18n.en.chef.quote = await first.evaluate(() => window.RestaurantDefaults.i18n.en.chef.quote);
+  const hits = await first.evaluate(c => window.RestaurantCloudPreview.templateLeftovers(c), mixed);
+  assert.deepEqual(hits.map(h => h.template + ':' + h.label).sort(), ['LÚMINA:Cita del chef (EN)', 'MAREA:Contacto']);
   for (const [name, motion] of [['LÚMINA', 'depth-carousel'], ['MAREA', 'elegant']]) {
+    /* esperar a un restaurante NUEVO: tras LÚMINA la URL ya tiene restaurant=… y leer al instante daba sus fotos */
+    const before = new URL(first.url()).searchParams.get('restaurant');
     await first.getByRole('button', {name:'Nuevo restaurante · plantilla ' + name}).click();
-    await first.waitForURL(/restaurant=[^&]+/);
+    await first.waitForURL(u => { const id = new URL(u).searchParams.get('restaurant'); return !!id && id !== before; });
     if (name === 'MAREA') {
-      /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA */
+      /* «Crear MAREA» ya no deja vacías portada, origen, ambiente y chef: usa fotos propias de MAREA.
+         Esperar a que la configuración cargada sea la de MAREA: con la URL nueva, el Studio aún podía
+         tener las fotos de LÚMINA un instante (fallo intermitente en CI, 21/12). */
+      await first.waitForFunction(() => ['hero', 'origin', 'atmosphere', 'chef'].every(slot =>
+        /marea/.test(window.RestaurantStudioConfig?.get('media')?.[slot]?.url || '')), null, {timeout:15000}).catch(() => {});
       const media = await first.evaluate(async () => Promise.all(['hero', 'origin', 'atmosphere', 'chef'].map(async slot => {
         const url = window.RestaurantStudioConfig.get('media')?.[slot]?.url || '';
         return {slot, url, ok: !!url && (await fetch(url)).ok};
@@ -160,6 +180,7 @@ try {
     await second.locator('[data-billing] .rs-bill__badge').filter({hasText:'Sin plan'}).waitFor();
     await second.locator('[data-connect] .rs-bill__badge').filter({hasText:'Sin conectar'}).waitFor();
     assert.equal(await second.getByRole('button', {name:'Conectar con Stripe'}).isVisible(), true);
+    assert.equal(await second.locator('[data-qr-tables]').count(), 0, 'QR de mesa dormido: sin interruptor no hay panel');
     /* selector de restaurante en la cabecera: lista los dos, marca el abierto y lleva al otro */
     await second.locator('#studio .rs-switch__btn').click();
     await second.locator('#studio .rs-switch a.rs-proj').nth(1).waitFor();
@@ -167,7 +188,18 @@ try {
     assert.equal(await second.locator('#studio .rs-switch a.rs-proj[aria-current="true"] .rs-proj__name').textContent(), name);
     await second.keyboard.press('Escape');
     assert.equal(await second.getByRole('button', {name:'Empezar 14 días gratis · Pro'}).isVisible(), true);
-    await second.getByRole('button', {name:'Publicar en Preview'}).click();
+    /* M01 · aviso de plantilla: el proyecto sigue con los datos inventados de la plantilla */
+    const status = second.locator('#restaurant-cloud-actions [role=status]');
+    await status.filter({hasText:'siendo de la plantilla ' + name}).waitFor();
+    const before = publications.size, messages = [];
+    second.once('dialog', dialog => { messages.push(dialog.message()); dialog.dismiss(); });
+    await second.getByRole('button', {name:'Publicar la web'}).click();
+    await status.filter({hasText:'Publicación cancelada'}).waitFor();
+    assert.equal(publications.size, before, 'cancelar el aviso no publica');
+    assert.match(messages[0], new RegExp('plantilla ' + name));
+    for (const field of ['Nombre del restaurante', 'Dirección', 'Horario', 'Contacto']) assert.ok(messages[0].includes('· ' + field), field);
+    second.once('dialog', dialog => dialog.accept());
+    await second.getByRole('button', {name:'Publicar la web'}).click();
     await second.getByRole('link', {name:'Abrir versión publicada'}).click();
     await second.waitForURL(/restaurantPublication=/);
     await rendered(second, name, motion);

@@ -287,3 +287,56 @@ html[data-fs-keyboard="open"] .mobile-actions,html.fs-combo-open .mobile-actions
 :is(.fs-contact-send,.fs-contact-field :is(input,select,textarea),.fs-contact-consent input):focus-visible{outline:3px solid var(--fs-ink);outline-offset:2px}
 .fs-contact-status{margin:0;min-height:1.4em;max-width:640px}
 .fs-contact-status[data-state="demo"]{padding:10px 12px;border-radius:12px;background:var(--fs-paper);border:1px dashed var(--fs-ink)}
+/* M04 · alta desde la carta (Studio, ?tienda=ensayo): una tarjeta por plato, alérgenos en fichas compactas */
+.fs-m04-admin .fs-m04-text{width:100%;box-sizing:border-box}
+#studio .fs-admin .fs-m04-date,.fs-admin .fs-m04-date{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;margin:0}
+.fs-m04-quality{margin:0;padding:8px 10px;border-radius:8px;background:#fff3d6;color:#4a3300;font-size:13px}
+.fs-m04-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fs-m04-section{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.fs-m04-item{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,.8fr);gap:6px;padding:10px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:12px}
+.fs-m04-item>input:nth-of-type(3),.fs-m04-item>.fs-m04-flags,.fs-m04-item>.fs-m04-ops,.fs-m04-item>.fs-m04-allergens{grid-column:1/-1}
+.fs-m04-item.is-removed{opacity:.55}
+.fs-m04-item.is-removed>input{text-decoration:line-through}
+.fs-m04-flags{margin:0;font-size:12px;opacity:.8}
+.fs-m04-ops{display:flex;flex-wrap:wrap;gap:6px}
+.fs-admin .fs-m04-allergens{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+#studio .fs-admin .fs-m04-allergens label,.fs-admin .fs-m04-allergens label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;padding:2px 8px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:999px;text-transform:none;letter-spacing:0;font-size:12px;margin:0}
+.fs-admin .fs-m04-allergens input{width:16px;height:16px;min-height:0;padding:0;margin:0;flex:none;accent-color:#080807}
+.fs-m04-allergens legend{flex-basis:100%}
+.fs-m04-blockers{margin:0;padding-left:18px;font-size:12px}
+.fs-m04-pending{margin:0;font-size:13px;font-weight:600}
+#studio .fs-admin .fs-m04-photo,.fs-admin .fs-m04-photo{display:grid!important;gap:6px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;margin:0}
+/* botón propio para elegir las fotos: el control nativo queda accesible pero sin verse */
+.fs-admin .fs-m04-photo{position:relative}
+.fs-admin .fs-m04-photo .fs-m04-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);margin:0;padding:0;border:0}
+.fs-m04-photo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;cursor:pointer;justify-self:start}
+.fs-m04-done{display:grid;gap:8px;padding:12px;border-radius:12px;border:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.fs-m04-done h5{margin:0;font-size:14px}
+.fs-m04-metric{margin:0;font-weight:600;font-size:13px}
+.fs-m04-qr{display:grid;gap:8px;justify-items:start}
+.fs-m04-report{display:grid;gap:6px}
+.fs-m04-report-title{margin:0;font-weight:600;font-size:13px}
+.fs-m04-report-list{margin:0;padding-left:18px;font-size:13px;display:grid;gap:4px}
+.fs-m04-qr-img{width:200px;height:200px;max-width:100%;background:#fff;border-radius:8px}
+/* M13 · editor de plantillas «plato para montar» (Studio, ensayo). `#studio label` apila en columna: aquí cada campo
+   va en fila (texto + control), como en el alta de M04; si no, el `flex-basis` del campo se vuelve su ALTURA */
+.fs-m13-admin .fs-m13-body{display:grid;gap:12px}
+#studio .fs-admin .fs-m13-field,.fs-admin .fs-m13-field{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px 8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;margin:0}
+.fs-admin .fs-m13-field>input{min-height:40px;height:40px;box-sizing:border-box;margin:0}
+.fs-admin .fs-m13-field>.fs-m13-text{flex:1 1 10rem;min-width:0;width:auto}
+.fs-admin .fs-m13-money{width:6.5rem!important;flex:none}
+.fs-admin .fs-m13-num{width:4.2rem;min-height:40px;height:40px;box-sizing:border-box;flex:none}
+.fs-admin .fs-m13-range{margin:0;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fs-admin .fs-m13-options{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fs-admin .fs-m13-option{display:grid;gap:8px;padding:10px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:10px}
+.fs-admin .fs-m13-option>.fs-m13-del{justify-self:start}
+.fs-admin .fs-m13-admin details,.fs-m13-admin details{font-size:13px}
+.fs-m13-admin details summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.fs-m13-admin details[open]{display:flex;flex-wrap:wrap;gap:6px}
+.fs-m13-admin details[open]>summary{flex-basis:100%}
+#studio .fs-admin .fs-m13-allergens label,#studio .fs-admin .fs-m13-excludes label,.fs-admin .fs-m13-allergens label,.fs-admin .fs-m13-excludes label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;padding:2px 8px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:999px;text-transform:none;letter-spacing:0;font-size:12px;margin:0}
+#studio .fs-admin .fs-m13-flag,.fs-admin .fs-m13-flag{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;margin:0}
+.fs-admin .fs-m13-admin input[type=checkbox],.fs-m13-admin input[type=checkbox]{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:#080807}
+.fs-m13-admin .fs-m13-preview{margin:0;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,currentColor 7%,transparent);font-size:13px;line-height:1.45}
+.fs-m13-admin .fs-m13-errors{margin:0;padding-left:18px;color:#9b1c1c;font-size:13px;display:grid;gap:4px}
+.fs-m13-admin .fs-m13-errors:empty{display:none}

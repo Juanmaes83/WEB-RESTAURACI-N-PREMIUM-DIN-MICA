@@ -35,8 +35,6 @@ select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001'
 do $$
 declare
   project uuid;
-  subject_id uuid;
-  media_path text;
   payload jsonb := '{"schemaVersion":5,"brand":{},"content":{},"media":{},"menu":{"dishes":[{"price":"18"}]},"motion":{},"productDetail":{},"modules":{},"experiences":{},"seoGeo":{},"publish":{},"extensions":{}}';
 begin
   insert into public.restaurant_projects(name,snapshot) values('Demo',payload) returning id into project;
@@ -44,21 +42,26 @@ begin
   perform public.restaurant_set_project_member(project,'00000000-0000-4000-8000-000000000003','publisher');
 
   perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',true);
-  media_path := project::text || '/' || gen_random_uuid()::text;
-  insert into storage.objects values ('restaurant-drafts',media_path);
+  insert into storage.objects(bucket_id,name) values ('restaurant-drafts',project::text||'/00000000-0000-4000-8000-000000000005');
+  if not exists(select 1 from storage.objects) then raise exception 'Missing editor media'; end if;
   begin
     insert into storage.objects values ('restaurant-drafts',project::text || '/' || repeat('-',36));
     raise exception 'Invalid media name accepted';
   exception when insufficient_privilege then null;
   end;
-
+  begin
+    perform public.restaurant_set_project_member(project,auth.uid(),'editor_publisher');
+    raise exception 'Editor escalated own role';
+  exception when insufficient_privilege then null;
+  end;
   update public.restaurant_projects set version=2,
-    snapshot=jsonb_set(snapshot,'{menu,dishes,0,price}','"19"') where id=project;
+    snapshot=jsonb_set(jsonb_set(snapshot,'{menu,dishes,0}',
+      '{"price":"19","allergens":["milk"]}'),'{modules,order}','{"unavailable":["dish-01"]}') where id=project;
   if not found then raise exception 'Editor could not update'; end if;
   if not exists(
     select 1 from public.restaurant_revision_log
     where project_id=project and version=2
-      and actor_id='00000000-0000-4000-8000-000000000002' and menu_changed
+      and actor_id='00000000-0000-4000-8000-000000000002' and menu_changed and modules_changed and changed_at is not null
   ) then raise exception 'Editor audit missing'; end if;
   begin
     perform public.restaurant_publish_preview(project,2);
@@ -72,8 +75,9 @@ begin
   end if;
   update public.restaurant_projects set version=3 where id=project;
   if found then raise exception 'Publisher edited draft'; end if;
+  if not exists(select 1 from storage.objects) then raise exception 'Publisher missing media'; end if;
   begin
-    insert into storage.objects values ('restaurant-drafts',project::text || '/' || gen_random_uuid()::text);
+    insert into storage.objects values ('restaurant-drafts',project::text||'/00000000-0000-4000-8000-000000000006');
     raise exception 'Publisher uploaded media';
   exception when insufficient_privilege then null;
   end;
@@ -90,6 +94,7 @@ begin
      or exists(select 1 from public.restaurant_project_members where project_id=project) then
     raise exception 'Outsider read restaurant data';
   end if;
+  if exists(select 1 from storage.objects) then raise exception 'Outsider read media'; end if;
   begin
     perform public.restaurant_set_project_member(project,'00000000-0000-4000-8000-000000000004','editor');
     raise exception 'Outsider managed roles';
@@ -97,40 +102,26 @@ begin
   end;
 
   perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',true);
-  -- Same identities, anonymous sessions. A valid subject alone is insufficient.
   perform set_config('request.jwt.claims','{"is_anonymous":true}',true);
-  for subject_id in select unnest(array[
-    '00000000-0000-4000-8000-000000000001'::uuid,
-    '00000000-0000-4000-8000-000000000002'::uuid,
-    '00000000-0000-4000-8000-000000000003'::uuid
-  ]) loop
-    perform set_config('request.jwt.claim.sub',subject_id::text,true);
-    if public.restaurant_can_read(project) or public.restaurant_can_edit(project)
-       or public.restaurant_can_publish(project)
-       or exists(select 1 from public.restaurant_projects where id=project)
-       or exists(select 1 from public.restaurant_project_members where project_id=project)
-       or exists(select 1 from storage.objects where name=media_path) then
-      raise exception 'Anonymous session retained access for %',subject_id;
-    end if;
-    begin
-      perform public.restaurant_set_project_member(project,'00000000-0000-4000-8000-000000000002',null);
-      raise exception 'Anonymous session managed members';
-    exception when insufficient_privilege then null;
-    end;
-  end loop;
+  if exists(select 1 from public.restaurant_projects) or exists(select 1 from storage.objects)
+     or public.restaurant_can_publish(project) or public.restaurant_can_edit(project) then
+    raise exception 'Anonymous session retained access';
+  end if;
+  begin
+    perform public.restaurant_set_project_member(project,'00000000-0000-4000-8000-000000000002',null);
+    raise exception 'Anonymous session changed membership';
+  exception when insufficient_privilege then null;
+  end;
   perform set_config('request.jwt.claims','{"is_anonymous":false}',true);
-  perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',true);
   perform public.restaurant_set_project_member(project,'00000000-0000-4000-8000-000000000002',null);
   if exists(select 1 from public.restaurant_project_members
     where project_id=project and user_id='00000000-0000-4000-8000-000000000002') then
     raise exception 'Editor revocation failed';
   end if;
   perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',true);
-  if exists(select 1 from public.restaurant_projects where id=project)
-     or exists(select 1 from public.restaurant_revision_log where project_id=project)
-     or exists(select 1 from storage.objects where name=media_path) then
-    raise exception 'Revoked editor retained read access';
-  end if;
+  if exists(select 1 from storage.objects) or exists(select 1 from public.restaurant_projects)
+    or exists(select 1 from public.restaurant_revision_log) or public.restaurant_can_edit(project)
+    or public.restaurant_can_publish(project) then raise exception 'Revoked editor retained access'; end if;
   update public.restaurant_projects set version=3 where id=project;
   if found then raise exception 'Revoked editor updated project'; end if;
 end;

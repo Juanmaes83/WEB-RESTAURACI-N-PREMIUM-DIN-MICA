@@ -14,8 +14,7 @@ grant select on table public.restaurant_project_members to authenticated;
 
 create function public.restaurant_can_read(target_id uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
-  select not coalesce((auth.jwt()->>'is_anonymous')::boolean,false)
-    and exists (
+  select not coalesce((auth.jwt()->>'is_anonymous')::boolean,false) and exists (
     select 1 from public.restaurant_projects p
     where p.id=target_id and (
       p.owner_id=auth.uid() or exists (
@@ -27,8 +26,7 @@ returns boolean language sql stable security definer set search_path = '' as $$
 $$;
 create function public.restaurant_can_edit(target_id uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
-  select not coalesce((auth.jwt()->>'is_anonymous')::boolean,false)
-    and exists (
+  select not coalesce((auth.jwt()->>'is_anonymous')::boolean,false) and exists (
     select 1 from public.restaurant_projects p
     where p.id=target_id and (
       p.owner_id=auth.uid() or exists (
@@ -41,8 +39,7 @@ returns boolean language sql stable security definer set search_path = '' as $$
 $$;
 create function public.restaurant_can_publish(target_id uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
-  select not coalesce((auth.jwt()->>'is_anonymous')::boolean,false)
-    and exists (
+  select not coalesce((auth.jwt()->>'is_anonymous')::boolean,false) and exists (
     select 1 from public.restaurant_projects p
     where p.id=target_id and (
       p.owner_id=auth.uid() or exists (
@@ -85,8 +82,7 @@ create policy restaurant_project_members_read on public.restaurant_project_membe
 create function public.restaurant_set_project_member(target_id uuid,target_user_id uuid,target_role text)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
-  if auth.uid() is null or coalesce((auth.jwt()->>'is_anonymous')::boolean,false)
-      or not exists (
+  if auth.uid() is null or coalesce((auth.jwt()->>'is_anonymous')::boolean,false) or not exists (
     select 1 from public.restaurant_projects p where p.id=target_id and p.owner_id=auth.uid()
   ) then
     raise exception using errcode='42501',message='Only the restaurant owner can manage members';

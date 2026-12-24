@@ -4,11 +4,14 @@ import {startServer} from './static-server.mjs';
 const {server,url}=await startServer(0);
 const b=await chromium.launch();
 try{
- const page=await b.newPage({viewport:{width:1280,height:850}});
+ const out=process.env.QA_DIR;
+ const ctx=await b.newContext({viewport:{width:1280,height:850},...(out?{recordVideo:{dir:out}}:{})});
+ const page=await ctx.newPage();
  page.setDefaultTimeout(9000);
  await page.goto(url+'/?especiales=ensayo',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&window.RestaurantProductDetail);
  await page.locator('.studio-open').first().click();
+ await page.locator('html[data-order-studio="ready"]').waitFor({state:'attached',timeout:30000});
  await page.locator('#studio [data-panel=order]').click();
  const panel=page.locator('.ord-s-special');
  await panel.waitFor();
@@ -22,6 +25,23 @@ try{
  assert.deepEqual(await page.evaluate(()=>window.RestaurantStudioConfig.get('modules.order.unavailable')),[id]);
  await page.mouse.move(1,1);
  if(process.env.QA_DIR)await panel.screenshot({path:process.env.QA_DIR+'/10-estudio.png'});
+ await page.waitForFunction(()=>document.querySelector('#studio-status').dataset.state==='saved');
+ // Abrir el borrador sin volver a guardar. El estado debe estar actualizado.
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.locator('.studio-open').first().click();
+ await page.locator('#studio [data-panel=order]').click();
+ await panel.getByText('En franja · Agotado',{exact:true}).waitFor();
+ const toggle=page.locator('#studio button[data-ord-availability="'+id+'"]');
+ await toggle.click();
+ await panel.getByText('En franja',{exact:true}).waitFor();
+ await field('restock').fill('2020-01-02T10:00');
+ await toggle.click();
+ await panel.getByText('Cambios sin guardar',{exact:true}).waitFor();
+ assert.equal(await field('restock').inputValue(),'2020-01-02T10:00');
+ await panel.getByText('Guardar horario').click();
+ await panel.getByText('En franja · Agotado · Revisar reposición',{exact:true}).waitFor();
+ assert.deepEqual(await page.evaluate(()=>window.RestaurantStudioConfig.get('modules.order.unavailable')),[id]);
+ if(out)await panel.screenshot({path:out+'/10-reposicion.png'});
  await page.waitForFunction(()=>document.querySelector('#studio-status').dataset.state==='saved');
  await page.goto(url+'/?carta=lectura',{waitUntil:'domcontentloaded'});
  const special=page.locator('#reading-menu summary').filter({hasText:'Especial del día'});
@@ -37,5 +57,9 @@ try{
  await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.order.specialPreview',null));
  await special.waitFor({state:'detached'});
  assert.ok(await page.locator('#reading-menu summary').count()>0);
- console.log('PASS horario en Studio y bloqueo manual');
+ const video=page.video();
+ await page.close();
+ if(out)await video.saveAs(out+'/10-especial.webm');
+ await ctx.close();
+ console.log('PASS horario, recarga, estado dinámico, reposición y bloqueo manual');
 }finally{await b.close();server.close()}

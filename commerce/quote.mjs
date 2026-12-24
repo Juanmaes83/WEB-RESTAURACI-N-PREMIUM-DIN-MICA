@@ -18,11 +18,16 @@
      422 elección imposible. (429 y 503 son del servidor real.) */
 import {breakdown,codeOf} from './promotions.mjs';
 import {evaluate,nextSlot,localParts} from './locations.mjs';
+import {revalidate,kitchenText} from './configurator.mjs';
 
 const text=v=>String(v??'').trim();
 const MAX_QTY=50;
 const CONTACT=['name','phone','email'];
 const ADDRESS=['street','postcode','floor','notes'];
+/* M13: elecciones de un plato montado; solo ids, acotadas (nunca precios) */
+const picksOf=v=>(Array.isArray(v)?v:[]).slice(0,40).map(p=>({stepId:text(p?.stepId).slice(0,60),optionId:text(p?.optionId).slice(0,60)})).filter(p=>p.stepId&&p.optionId);
+const lineOf=l=>l?.kind==='config'?{kind:'config',id:text(l?.id),qty:l?.qty,picks:picksOf(l?.picks),suggestion:l?.suggestion===true}
+  :{kind:l?.kind==='combo'?'combo':'item',id:text(l?.id),qty:l?.qty};
 
 /* solicitud mínima: recorta todo lo que el servidor no necesita */
 export function requestBody(raw={}){
@@ -30,23 +35,26 @@ export function requestBody(raw={}){
   const contact={};for(const k of CONTACT){const v=text(raw.contact?.[k]);if(v)contact[k]=v.slice(0,120)}
   if(raw.contact?.reviewConsent===true)contact.reviewConsent=true;   /* casilla aparte: acepta que le pidamos opinión tras el pedido */
   const body={locationId:text(raw.locationId),revision:Number.isInteger(raw.revision)?raw.revision:null,mode,slot:text(raw.slot)||null,
-    lines:(Array.isArray(raw.lines)?raw.lines:[]).map(l=>({kind:l?.kind==='combo'?'combo':'item',id:text(l?.id),qty:l?.qty})),
+    lines:(Array.isArray(raw.lines)?raw.lines:[]).map(lineOf),
     coupon:codeOf(raw.coupon)||null,contact};
   if(mode==='delivery'){const a={};for(const k of ADDRESS){const v=text(raw.address?.[k]);if(v)a[k]=v.slice(0,k==='notes'?120:160)}body.address=a}
   return body;   /* sin precios ni tarifas: si el cliente los manda, aquí desaparecen */
 }
 
-const digestOf=q=>JSON.stringify([q.locationId,q.revision,q.mode,q.slot,q.lines.map(l=>[l.kind,l.id,l.qty,l.unitMinor]),q.breakdown.totalMinor,q.breakdown.applied.map(a=>a.code)]);
+/* un plato montado se distingue por su clave (plantilla, revisión y elecciones); el resto, por su id, como siempre */
+const lineId=l=>l.key||l.id;
+const digestOf=q=>JSON.stringify([q.locationId,q.revision,q.mode,q.slot,q.lines.map(l=>[l.kind,lineId(l),l.qty,l.unitMinor]),q.breakdown.totalMinor,q.breakdown.applied.map(a=>a.code)]);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
 
-/* catalogs: Map locationId → {revision, currency, items: Map id→{priceMinor, orderable, name}, offers?: Map id→{priceMinor, orderable, name}}
+/* catalogs: Map locationId → {revision, currency, items: Map id→{priceMinor, orderable, name}, offers?: Map id→{priceMinor, orderable, name},
+     configs?: Map id→plantilla normalizada (M13; solo con CONFIGURADOR_TEST: sin ella, un plato montado es 'unknown-item')}
    sites: sedes normalizadas (locations.mjs) · promos: normalizadas (promotions.mjs) · redemptions: memoryRedemptions() */
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});
 export const quoteDigest=q=>hash(digestOf(q));
 /* diferencias que ve el cliente cuando el presupuesto cambió al confirmar */
 export function quoteDiff(before,after){
-  const prev=new Map(before.lines.map(l=>[l.kind+':'+l.id,l.unitMinor]));
-  return {lines:after.lines.filter(l=>prev.get(l.kind+':'+l.id)!==l.unitMinor).map(l=>({id:l.id,fromMinor:prev.get(l.kind+':'+l.id),toMinor:l.unitMinor})),
+  const prev=new Map(before.lines.map(l=>[l.kind+':'+lineId(l),l.unitMinor]));
+  return {lines:after.lines.filter(l=>prev.get(l.kind+':'+lineId(l))!==l.unitMinor).map(l=>({id:l.id,fromMinor:prev.get(l.kind+':'+l.id),toMinor:l.unitMinor})),
     slot:after.slot!==before.slot?{from:before.slot,to:after.slot}:null,revision:after.revision!==before.revision?{from:before.revision,to:after.revision}:null,
     totalMinor:{from:before.breakdown.totalMinor,to:after.breakdown.totalMinor}};
 }
@@ -61,6 +69,16 @@ export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=ne
     const lines=[];
     for(const l of body.lines){
       if(!Number.isInteger(l.qty)||l.qty<1||l.qty>MAX_QTY)return fail(422,'qty',{id:l.id});
+      if(l.kind==='config'){
+        const t=cat.configs?.get(l.id);
+        if(!t)return fail(422,'unknown-item',{id:l.id});
+        const v=revalidate(t,{type:'config',v:1,templateId:t.id,qty:l.qty,picks:l.picks,suggestion:l.suggestion===true});
+        if(!v.ok)return fail(422,'not-orderable',{id:l.id,detail:v.reason});
+        lines.push({kind:'config',id:t.id,key:v.line.key,name:t.name,qty:l.qty,unitMinor:v.unitMinor,totalMinor:v.unitMinor*l.qty,
+          picks:v.line.picks,suggestion:v.line.suggestion,detail:kitchenText(t,v.line).split('\n').slice(1),
+          allergens:{list:v.allergens.list,status:v.allergens.status}});
+        continue;
+      }
       const src=(l.kind==='combo'?cat.offers:cat.items)?.get(l.id);
       if(!src)return fail(422,'unknown-item',{id:l.id});
       if(!src.orderable||!Number.isInteger(src.priceMinor))return fail(422,'not-orderable',{id:l.id});

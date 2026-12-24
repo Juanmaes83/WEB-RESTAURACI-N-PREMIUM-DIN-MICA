@@ -1,0 +1,250 @@
+# Plan unificado · objetivos y relevo (actualizado el 22/12/2026)
+
+> **22/12:** #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09, primer tramo) **fusionadas** (`6aac308`, `bb2ba76`), dormidas. **Qué falta para terminar y para vender:** [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md).
+> **22/12, tarde:** M04 (cierre del alta), M05 desde el alta y M09 **validados en Preview** con datos ficticios ([`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md)). El ensayo encontró 2 fallos de M09 (carta sin pedidos y nombres en inglés), arreglados en la PR del arreglo. M13 (configurador) con la lista única de alérgenos, también validado en Preview (4/4). Interruptores retirados; Producción apagada.
+> **23/12, madrugada (bucle nocturno):** #311 **fusionada** (`717860c`) y #312 reapuntada a `main`. P2 de Stripe en modo de prueba hecho: factura, impago, devolución y cancelación; la renovación mensual queda por ver en Stripe. Registro del bucle: [`BUCLE-NOCHE-23-12.md`](BUCLE-NOCHE-23-12.md).
+> **23/12, mañana:** lote #312 + #313 **fusionado** (`3673eef`, `b5d5476`) con Muse 08:05 y el OK de Juan 08:10; Producción dormida (503). En borrador: M07 caritas dormidas (`M07_TEST`) y la renovación mensual vista en Stripe de prueba ([`BUCLE-NOCHE-23-12.md`](BUCLE-NOCHE-23-12.md), sección 8).
+> **23/12, mediodía:** #314 **fusionada** (`a95082a`), Producción dormida. Webhook de facturación de prueba reapuntado a la Preview fija `ensayo/facturacion-23-12` y probado de punta a punta (alta y baja de Casa Prueba), con el OK de Juan. Falta de Juan: rotar el bypass de la Preview. Lista de lo que Claude necesita de Juan en Stripe: [`STRIPE-FACTURACION-SAAS.md`](STRIPE-FACTURACION-SAAS.md).
+> **23/12, tarde (objetivo de Juan 10:30, demo para inversores):** #315 **fusionada** (`ee32a23`) con la auditoría de Muse y el OK de Juan de las 10:33, confirmado en el chat; Producción dormida. Paquete de las PR antiguas en [`PAQUETE-PR-ANTIGUAS-23-12.md`](PAQUETE-PR-ANTIGUAS-23-12.md); guion de demo con Casa Prueba en una Preview fija en [`DEMO-INVERSORES-23-12.md`](DEMO-INVERSORES-23-12.md) (ensayo 9/9); lista cerrada en [`QUE-ENSENAR-Y-QUE-NO-PROMETER-23-12.md`](QUE-ENSENAR-Y-QUE-NO-PROMETER-23-12.md).
+> **23/12, tarde (Muse 10:46 y Juan 10:48–10:53):** fichas «En desarrollo» para lo que falta: **#317** en borrador, pestaña «Servicios» del Studio con 6 fichas (M19, M03, M09, M12, M14 y M21), dormida con `SERVICIOS_TEST`, demanda solo con clic anónimo o contacto consentido (candidata `food_studio_service_demand`, sin aplicar en Producción). Local 10/10 y 6/6, Preview 6/6, ensayo retirado.
+>
+> **23/12, tarde (Muse 10:56 y 12:15, Juan 10:57–12:16):** #316 corregida (demo honesta en Preview, enlace del mismo día, registro del ensayo, Checkout de Stripe no se enseña) y #317 en 29/29 y revalidada: **las dos FUSIONADAS** con la confirmación de Juan en el chat (#317 `384768c`, #316 `5e8bcfb`); Producción `9rf0pb019` dormida (503 en todo lo nuevo). #257 puesta al día con `main` (`8aabc5e`, un solo push). **Precio actual:** 29/49/79 €/mes sin comisiones ni alta (Juan 11:15; faltan IVA, permanencia y módulos). **Soporte:** correo en laborables, WhatsApp en horario comercial, urgencias en el plan alto (Juan 11:16). Repositorio: sigue público por coste; no se comparte con terceros.
+>
+> **24/12, mañana (Muse 11:11):** sin fusiones nuevas; siguen abiertas #257, #255, #198 y #196, y `main` en verde y dormida. #257 (cabeza `0254425`) tenía 14/35 porque 21 ejecuciones quedaron canceladas el 23/12. Relanzadas solo FS07 (`bolsa`) y FS10–FS11 (`pedidos`, workflow `servidor-pedidos.yml`), sin commit nuevo: las dos **en verde**, y #257 queda en 16/35. Los otros 19 cancelados siguen sin relanzar; #257 no es apta hasta que estén en verde, con la auditoría de Muse y el OK de Juan. Enlace demo nuevo de la Preview fija `demo/inversores-23-12` dado en el chat, no guardado en el repo. Buzón del 23/12 14:05 al 24/12 11:11 registrado en [`BUZON-MUSE.md`](BUZON-MUSE.md).
+> **24/12, mediodía (Muse 11:59 y OK de Juan 12:32):** #319 **fusionada** (`56a4760`); Producción `eth88jp9n` dormida, humo correcto. Regla de Juan: solo se fusiona lo que está todo en verde; #257 no hasta 35/35. **12:42 (OK de Juan):** relanzados los 19 cancelados de #257 sobre `0254425`, sin commit: #257 en **35/35** y `CLEAN`, en borrador; se fusiona solo con el OK de Juan.
+> **24/12, mediodía (Muse 12:56 y OK de Juan 12:56):** **#257 fusionada** (`7a3265e`): permisos en Studio, recuperación por local y pedidos, con el panel «Equipo y permisos» dormido (`EQUIPO_TEST`, nunca en Producción) y la migración de roles solo como candidata. **#320 fusionada** (`55d106c`). Producción `6285ooira` dormida, humo 14/14. Siguen abiertas #255, #198 y #196 (propuesta en [`PAQUETE-PR-ANTIGUAS-23-12.md`](PAQUETE-PR-ANTIGUAS-23-12.md)); #196 se rebasa ahora sobre `main`, que ya trae #257.
+
+**Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
+
+**Reparto de autoridad** (decidido por Juan el 20/12):
+- **El repo manda en ESTADO:** qué existe y en qué nivel.
+- **El documento madre de Food Studio manda en INTENCIÓN:** producto, orden de fases, competencia, precios y líneas rojas. Vive **fuera del repo**: carpeta hermana `../food-studio-pack/`, Drive y Google Docs. No se copia aquí.
+- Cada contradicción entre los dos se señala, no se resuelve en silencio.
+- Al cerrar cada sesión: actualizar este plan en la PR y proponer a Juan la fila para el registro del documento madre.
+
+Prompt único para cualquier IA: [`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`](PROMPT-CONTINUAR-CLAUDE-2026-12-20.md). En la primera sesión con Food Studio, Juan pega además el prompt de arranque del pack.
+
+## 1. Niveles de evidencia (usarlos siempre)
+
+| Nivel | Significa |
+|---|---|
+| **Producción verificada** | Probado en vivo con datos y sesión reales. **Hoy: solo M01 con un local de prueba** (Casa Prueba M01): web publicada, pedido de recogida cobrado con Stripe en modo de prueba y bandeja de cocina (21/12) |
+| **Código en `main`** | Existe y tiene pruebas, pero está apagado o sin base de datos de Producción |
+| **PR o rama** | Fuera del producto hasta que Juan la apruebe |
+| **Solo contrato o diseño** | Modelado, sin implementación real |
+| **No existe** | Buscado y no encontrado |
+
+Desplegado no es funcionando, y un check en verde no es aceptación.
+
+## 2. Qué leer, en este orden
+
+1. **Este archivo.**
+2. [`docs/M01-PRODUCCION.md`](M01-PRODUCCION.md): inventario de producción, riesgos R0–R5, orden de encendido y prueba de humo.
+   - [`docs/M01-GUION-ENCENDIDO.md`](M01-GUION-ENCENDIDO.md): el guion paso a paso para Juan (Supabase, Vercel, Stripe en modo de prueba y prueba de humo).
+3. `docs/PROMPT-CODEX-2026-12-16.md`: reglas de la plataforma, repos y Supabase.
+4. `docs/RELEVO-ACTUAL.md` y `docs/FICHA-05-SERVIDOR.md`: qué hay en `main` y qué guarda el servidor.
+5. `docs/FOOD-STUDIO.md`: la guía de producto del 15/12. Se lee como diseño, no como lista de tareas.
+6. Según el tema: `docs/ATENCION-247.md`, `docs/CONNECT-COBROS.md`, `docs/DOMINIOS-HOSTING.md` y `docs/ESTADO-MOTORES-Y-PENDIENTES.md`.
+
+## 3. Forma de trabajar
+
+**Bucle por tarea:**
+1. Auditar qué hay en `main` y en las PR abiertas. Nada se reimplementa.
+2. Implementar reutilizando lo que ya existe.
+3. Probar en serie, con red y con recursos locales.
+4. Revisar visualmente con Playwright y Chromium (320, 390 y 1280 px).
+5. Documentar.
+6. Integrar solo con todos los checks en verde, la PR en estado CLEAN **y el OK de Juan**.
+
+**«Hecho»:** es el criterio «hecho cuando…» de la ficha, probado en el entorno que pida (Producción, Preview conectado, sesión real o papel impreso), no solo con el CI en verde.
+
+**Normas:**
+- Una rama y una PR por tarea. Push normal: nunca `--force` ni `git stash` a secas.
+- Un bloqueo se anota aquí y se pasa a la siguiente tarea independiente **de la misma fase**.
+- Prohibido:
+  - relanzar Actions a mano;
+  - crear funciones de Vercel (ver R3 en M01);
+  - tocar secretos;
+  - encender producción sin el OK de Juan;
+  - generar imágenes o vídeos sin permiso.
+
+## 4. Fases (orden del documento madre) y estado
+
+Sin saltar puertas: una fase empieza cuando la anterior cumple su puerta de salida.
+
+### Fase 1 · Cierre (en curso)
+
+| Ficha | Qué es | Nivel hoy | Siguiente paso | Quién |
+|---|---|---|---|---|
+| **M01** Producción | Base de datos, variables, Studio en Producción, pagos y prueba de humo | **Encendido el 21/12 para un solo local (Casa Prueba M01) y con Stripe en modo de prueba.** Prueba de humo pasos 1–4 superada: pedido `R0D5BC5A693` cobrado 12,00 € y recogido; un solo aviso de Stripe y una sola entrada en cocina. Corregido por el camino: #267 (permiso de lectura de `service_role`) y #268 (Account Links v2). Después: #269 (Cobros refresca el alta), #271 (la web no hereda la demo LÚMINA), #272 (Studio sin «Preview» y cabecera neutra) y #273 (errores de Stripe en el registro) y #274 (aviso de plantillas), fusionadas. **22/12: paso 6 superado y M01 cerrado también en persistencia** (Juan en la Bandeja: `R0D5BC5A693` sigue recogido, sin duplicados). Registro en `docs/M01-PRODUCCION.md` §7 | Arreglo aparte: metadatos «LÚMINA» en la carta publicada (§7.5). Club (paso 5) cuando se abran altas. Prueba por una persona sin acceso técnico | Claude (código), Juan (cuentas y variables) |
+| **M02** Piloto | #256 (con #252), #258 y #257 validadas en Preview conectado y en papel | PR en borrador. 21/12 noche, en Preview conectado con datos ficticios retirados al terminar: **#256** reintento y respuesta perdida sin duplicados, firma alterada 401, retirada sin restaurar datos (CI 7/7); **#258** retirada de cocina con la carta abierta por URL sin recargar (~8,5 s y ~22,5 s; CI 16/16); **#257** migración de permisos aplicada solo al sandbox, 44/44 con sesiones reales, en auditoría de Muse (CI 25/25). Detalle en [`ESTADO-2026-12-21.md`](ESTADO-2026-12-21.md) | #257: auditoría de Muse y OK de Juan. #258: revisión de recetas por cocina, papel A4 y destino de la migración. #256: recuperación programada (cron diario, solo en Producción), entrega real por Zernio y segundo espacio con datos. Decisiones de Juan en la sección 3 del estado | Juan valida, Claude prepara |
+| **M16** Legal y cookies | Páginas legales y banner en todo el sitio | Rama `feat/legal-cookies-calc` sin PR, con huecos y BORRADOR; banner solo en las páginas legales | Juan aporta marca, razón social, NIF/CIF, domicilio, correo y dominio, y designa revisor. Después, una PR propia (nunca arrastrada por `feat/reservations-prepaid-pricing`) | Juan, después Claude |
+| Ficha 05 · Publicación controlada (#196) | Ensayo aislado y plan de reversión | PR en borrador | Encaja dentro de M01 y M02 | Juan decide |
+
+### Fase 2 · Entrar en el local
+M03 QR dinámico · M04 alta desde foto · M05 informe de auditoría. Base existente: el QR estable de #258.
+
+### Fase 3 · Que el cliente vuelva
+M06 club · M07 reseñas · M08 mesa que pide ayuda · M09 estados y repetir pedido · M17 reservas sin huecos · M18 perfil.
+
+Va aquí el antiguo **objetivo B (pago completo):**
+- franja horaria y entrega en el pago;
+- canje de puntos con `rewards_redeem`.
+
+La rama `feat/reservations-prepaid-pricing` es material de partida de M17, nunca una fusión automática.
+
+**M09, primer tramo (#308, fusionada el 22/12, `bb2ba76`, dormido con `M09_TEST`):**
+- «Repetir mi pedido» en «Mi cuenta», con los precios y los alérgenos de hoy;
+- en el seguimiento, el retraso se dice con honestidad y la cancelación se explica;
+- sin migraciones; detalle en [`M09-REPETIR-Y-ESTADO.md`](M09-REPETIR-Y-ESTADO.md);
+- falta el pedido desde la mesa (necesita migración) y decidir el consentimiento del historial;
+- validado en Preview el 22/12. Arreglos del ensayo: con una carta sin pedidos no se ofrece la bolsa, y los nombres salen en el idioma de la carta.
+
+### Fase 4 · Vender
+M10 comparativa y oferta · M11 captación · M12 Atención 24/7 acotada (incluye el antiguo **objetivo C**, Atención 24/7 en español) · M19 canales · M20 panel de valor · M21 dominio, hosting y marketing (#255 es material de partida).
+
+Precios: **29/49/79 €/mes, sin comisiones ni alta: decisión PROVISIONAL de Juan del 21/12** (sustituye a la estimación 19/39/69, nunca aprobada). No es una oferta y no se publica en Producción; IVA, permanencia y reparto de módulos, pendientes. Piedras C01–C03 esculpidas en [`PIEDRAS-C01-C03.md`](PIEDRAS-C01-C03.md).
+
+### Fase 5 · Escaparate
+M13 configurador · M14 foto a vídeo (incluye el antiguo **objetivo E**, comparador de FS18) · M15 NFC.
+
+También van aquí:
+- el antiguo **objetivo D** (Mis fotos v2);
+- el antiguo **objetivo H** (revisión visual de presets y motores), salvo fallos que bloqueen la fase 1.
+
+### Food Studio FS01–FS19 (nivel real)
+Las 19 fichas están en **código en `main`**, con pruebas. Ninguna está en producción verificada.
+- Las de servidor (FS08–FS17) están aplicadas **solo en el sandbox**.
+- FS19 es solo un contrato, sin IA.
+
+Lo que falta de cada una lo recogen las fichas M de arriba. No se reimplementa.
+
+## 5. Bandeja de PR (22/12)
+
+**Segundo lote del 22/12 (noche), con el OK de Juan tras la auditoría de Muse: #299 → #300 → #301 → #302 → #298 → #303, fusionadas una a una.**
+- Commits: `e2e099a`, `c854dcf`, `2ac0073`, `57e340f`, `0d60fe4` y `cf22349`.
+- **Antes de cada fusión:**
+  - conflicto con el `main` nuevo (`git merge-tree`): ninguno;
+  - estado en GitHub: MERGEABLE CLEAN, con los checks de la PR en verde (11, 5, 20, 15, 4 y 4);
+  - pruebas de la PR y de lo que comparte, **en local** sobre el resultado de la fusión, sin relanzar Actions:
+    - #300: C05 5/5;
+    - #301: M13 9/9 y 4/4, C05, M03 17, M08 18, M17 8/8 y 16, visita 47, M05 19, FS10 y FS11 10/10;
+    - #302: M04 6/6 y 8/8, FS02 12/12, FS01 16/16, FS05 13/13, FS06 11/11, class32 68/68 y M13 4/4.
+- **Después:** humo de `main` en verde en cada fusión y Producción READY hasta `0d60fe4`; el despliegue de `cf22349` (solo docs) estaba aún en construcción en la última consulta.
+- Nada se activó en Producción, no se aplicó ninguna migración y no hubo cobros, datos ni envíos reales.
+- Lo nuevo queda dormido: configurador M13 (`CONFIGURADOR_TEST`) y alta de M04 (con `?tienda=ensayo`, o en el Studio normal con `M04_TEST` desde #305).
+
+**Fusión por lotes del 22/12 (OK de Juan tras la auditoría de Muse). Resultado: las 15 PR fusionadas, todas dormidas; #291 necesitó repetir sus checks por el fallo intermitente de cocina.** Orden acordado: #297; Lote B #282 → #284 → #289; Lote C #281 → #283 y #294 → #295; Lote D #286 → #287 (dormida), #288, #290 → #293 → #291 (dormida, tras traer main), #292. Cada PR se revalida contra el `main` nuevo y repite checks antes de fusionarse. Tras cada lote: CI de `main`, despliegue de Producción y humo corto de Casa Prueba M01. **Nada se activa en Producción y ninguna migración se aplica** (las de estas PR van solo como candidatas en `supabase/candidates/`). Fuera: #257, #255, #198 y #196.
+
+| Paso | Estado (22/12) |
+|---|---|
+| #297 · registro de la pila del fallo intermitente de cocina | **Fusionada** (`42a38e5`). CI de `main` en verde, Producción READY, humo de Casa Prueba bien (carta con 3 platos; Atención 24/7 sin sesión 401; `/private` no se sirve; nada de lo dormido responde encendido) |
+| Lote B · #282 M03 QR por mesa, #284 M08 mesa que pide ayuda, #289 M15 NFC (dormidas) | **Fusionadas** (`ff13736`, `376ecb9`, `7a44b7a`). #282: el check «humo» se canceló una vez por infraestructura (instalación de Chromium lentísima en GitHub); con el OK de Juan se subió una nota a su documentación y los 9 checks pasaron. #289: conflicto con main en el workflow de M03 resuelto juntando los pasos de M08 y M15 (M03 17/17, M08 18/18 y 11/11, M15 7/7 en local; 5/5 checks). CI de `main` en verde, Producción READY, humo bien: QR (`qr-status` apagado, el salto no da destino) y mesa (`404 qr`) dormidos. Migraciones de QR y avisos de mesa: solo candidatas, sin aplicar |
+| Lote C · #281 C01–C03 hoja de visita, #283 M05 informe, #294 C10–C11 Herramientas comerciales, #295 C12 calculadora | **Fusionadas** (`b642993`, `00cc5fe`, `c432a90`, `d85e901`). #294: conflicto en `vercel.json` resuelto dejando una sola redirección de `/private` y la configuración de la función de cocina de #294 (13/13, 47/47, 19/19 y 30/30 en local; 16/16 checks). CI de `main` en verde, Producción READY, humo bien: `visita-status` apagado, `/private` redirige (307), Herramientas comerciales sin sesión 401. Precios 29/49/79 € solo en `private/`, nunca servidos en Producción |
+| Lote D · #286 M06 club que vuelve, #287 M18 volver a invitar, #288 M20 resumen semanal, #290 M17 reservas sin legal, #293 C06 reglas de prepago, #292 C05 lista de espera (dormidas) | **Fusionadas** (`cb74e48`, `f5b6ca4`, `dea14ed`, `35e2a9d`, `5d32269`, `424f321`). Conflictos resueltos conservando las dos partes: #287 con M06 (`server/customers.mjs`, panel de clientes, workflow y prueba de Studio; 9/9, 11/11, 8/8 y 15/15), #290 con la hoja de visita (`visita-status` y `reservas-ensayo-status`; 16, 10, 47, 13, 12 y 18 en local), #292 con QR y mesa (C05 12/12 y 5/5). CI de `main` en verde, Producción READY, humo final bien: `visita-status`, `reservas-ensayo-status`, `espera-status` y `qr-status` responden `enabled:false`; QR y mesa `404`; Herramientas comerciales sin sesión 401; `/private` redirige. Nada se activó y ninguna migración se aplicó (todas siguen como candidatas) |
+| #291 · M17 libro de reservas en la base (dormida) | **Fusionada** (`d0aa347`). La primera vez falló un check (`paper` → `tests/kitchen-public-e2e.mjs`; al principio se atribuyó por error a `tests/kitchen-public-pg.mjs`, que pasó en ese run; el fallo intermitente de cocina pública registrado en #297: `pageerror` en `restaurant-cloud-preview.js:268`, en el bloque de error de `bootSite`, tras una retirada que tardó 24,9 s). #291 no toca esa parte y en local pasó 3 de 3. Con el OK de Juan se subió una nota a `docs/M17-RESERVAS-SIN-LEGAL.md`; al traer de nuevo `main` apareció un conflicto con #292 en `restaurant-cloud-preview.js`, resuelto conservando los dos paneles de Studio (libro de reservas y lista de espera, cada uno con su interruptor). 13/13 checks. CI de `main` en verde, Producción READY, humo bien; el libro sigue apagado (`RESERVATIONS_BOOK_TEST`, nunca en Producción; la ruta sin sesión responde 401) |
+
+**Variables puestas solo en Preview el 22/12 (Producción, nada):** `COMERCIAL_USERS` (cuenta dueña de prueba del sandbox, por id de usuario) y `RESERVAS_ENSAYO_TEST=1`.
+
+| PR | Estado | Nota |
+|---|---|---|
+| #299 (rama `fix/paper-bootsite-aviso`) | **Fusionada el 22/12** (`e2e099a`) | 22/12: fallo intermitente del check `paper` («Carta, QR y alérgenos», run 51077468905). No estaba en `kitchen-public-pg.mjs` (pasó) sino en `tests/kitchen-public-e2e.mjs`: tras «Actualizar carta» la prueba vuelve a abrir la carta; si `/api/quotes` tarda, Chromium corta esa petición al navegar, `bootSite` cae en su `catch` y la página de prueba no trae `#restaurant-cloud-title`, así que el aviso rompía con `TypeError`. Arreglo en `restaurant-cloud-preview.js`: el aviso crea el título si falta, y una red caída o una petición cortada muestran «La web no está disponible ahora mismo…» en vez del texto del navegador. Caso nuevo determinista (respuesta retenida y nueva navegación; red cortada): falla sin el arreglo y pasa con él. Fusionada con el OK de Juan tras la auditoría de Muse |
+| #269, #270, #271, #272, #273, #274 | **Fusionadas el 21/12** | Cobros refresca el alta, registro del encendido, la web sin datos de la demo, Studio sin «Preview» con cabecera neutra, errores de Stripe en el registro y aviso de plantillas LÚMINA/MAREA |
+| #266, #267, #268 | **Fusionadas el 21/12** | R5 (un solo local), permiso de lectura de `service_role` y Account Links v2 |
+| #261, #262, #263, #264, #265 | **Fusionadas el 20/12** | OK de Juan: M01 inventario, R0, R1, R2 y guion de encendido (#265, tras la auditoría de Muse), una a una con checks en verde |
+| #172, #173, #245, #246, #247, #248 | **Fusionadas el 20/12** | Aprobadas por Juan: prueba y arreglo de Chromatic, carta en lectura (fichas 07, 10, 13, 16, 17 y 18) |
+| #277, #278, #279 | **Fusionadas el 21/12** | Estado de la tarde y noche, prueba intermitente de plantillas (MAREA) y validación de #256/#258 |
+| #257, #258 | Borrador | 21/12 noche: #257 en auditoría de Muse, migración de permisos aplicada solo al sandbox (44/44 con sesiones reales) y fallo intermitente de la ficha corregido en el motor (CI 25/25 en `2f680e2`); #258 probada en la Preview redesplegada: la retirada llega a la carta abierta sin recargar (CI 16/16 en `d485228`). Siguen en borrador hasta validar M02 (ver [`ESTADO-2026-12-21.md`](ESTADO-2026-12-21.md)) |
+| #256 (contiene #252) | Borrador | M02. Prueba A, reintento y respuesta perdida pasados el 21/12 en Preview conectado; `main` fusionado otra vez (`8d4acc5`, CI 7/7, limpia). Variables `ATTENTION_*` y `RESTAURANT_CONNECT_*` ya en Preview |
+| #255 | Abierta | M01/M21. La revisión automática la rechazó por riesgo: necesita la decisión de Juan |
+| #196, #198 | Borrador | Ficha 05 (decide Juan) y portada The Table (revisión visual de Juan) |
+| #188, #199 | **Cerradas el 20/12** | Ficha 61 aplazada (la rama se conserva). Guía de Food Studio ya en `main` |
+
+## 6. Pendiente de Juan (ninguna IA lo hace)
+
+- **M01:** encendido el 21/12 (fases A–G y humo 1–4) y arreglos #269–#274. Falta: repetir la prueba el 22/12; Club al abrir altas; prueba por una persona sin acceso técnico; decidir cuándo pasar a clave real de Stripe; decidir si el aviso de plantillas debe pasar a bloqueo.
+- **M02:** papel e impresora para la A4; revisión de recetas y avisos por cocina; si la migración de cocina pasa a `supabase/migrations/`; cómo lanzar la recuperación programada de Atención (hoy el cron es diario y solo en Producción); decidir qué hacer con las 15 fichas incompletas.
+- **M16:** datos legales del titular y quién revisa los textos.
+- **Fusión 22/12:** cerrada, las 15 PR en `main`. Intermitencia de `tests/kitchen-public-e2e.mjs`: arreglada en #299, **fusionada el 22/12** (el bloque de error de `bootSite` daba por hecho el título del diálogo; ahora lo crea si falta y el visitante ve un aviso claro; caso nuevo que falla sin el arreglo). Queda por revisar `versionConflict()` en el editor, que da por hechos el mismo título y la lista de proyectos.
+- **Dormidas en `main`, sin activar:** QR por mesa (M03), mesa que pide ayuda (M08), NFC (M15), hoja de visita y Herramientas comerciales (C01–C03, C10–C12), informe (M05), club que vuelve (M06), volver a invitar (M18), resumen semanal (M20), reservas sin legal y reglas de prepago (M17, C06), libro de reservas en la base (M17) lista de espera (C05), configurador «monta tu plato» (M13) y alta desde la carta (M04, panel Pedido con `?tienda=ensayo`). Sus migraciones siguen como candidatas en `supabase/candidates/`, sin aplicar en ninguna base. Encender cualquiera en Producción necesita el OK de Juan.
+- **Vercel:** plan **decidido el 20/12 (Pro)**; queda el presupuesto y las alertas, y rotar el «bypass».
+- **Supabase:** protección de contraseñas filtradas y revisar la app externa autorizada el 17/12.
+- **Repo:** volver a hacerlo privado (hoy es público).
+- **Otros:** licencia comercial de la previsión del tiempo (Open-Meteo o MET Norway); WhatsApp de empresa, Instagram profesional y clave del AI Gateway (M12).
+
+## 7. Bucle del 22/12/2026, tarde (ensayo de lo dormido y piedras)
+
+Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. Todo lo encendido se apagó y se retiró al terminar.
+
+**#298 y #299:** limpias y en verde. Se fusionaron después, en el segundo lote del 22/12 (ver sección 5).
+
+**Ensayo de lo dormido en Preview + sandbox** (detalle en `docs/ENSAYO-DORMIDAS-22-12.md`):
+- **Lado público: 23/23** en la Preview `900407e`.
+  - QR por mesa (M03) y llamada al camarero (M08), sin duplicar.
+  - Lista de espera (C05): mismo ticket al repetir.
+  - Hoja de visita.
+  - Reservas de ensayo.
+  - Prepago, a 390 y 1280 px.
+- **Lado del dueño, en Postgres del sandbox con la identidad del dueño:**
+  - M08: pasa a «en camino» y no deja volver atrás.
+  - C05: la oferta de mesa con su plazo, que el cliente vio («Mesa 4 · 4:31»).
+  - M17: la regla de 90 minutos rechaza la doble reserva (primera vez probada) y guarda el historial.
+  - Otro usuario no ve nada.
+  - M06, M18 y M20 se ejecutan, y anon no puede.
+- **Un defecto real:** la página de espera mostraba «null». Arreglado en **#300**, fusionada (la prueba falla sin el arreglo).
+- **Limpieza:**
+  - sandbox otra vez en 3 proyectos y 1 publicación, sin tablas ni funciones de ensayo;
+  - las 7 variables de la rama, a «0» con la nota «borrar».
+
+**Piedras** (detalle en `docs/PIEDRAS-PENDIENTES-22-12.md`):
+- **M13 configurador:** **#301**, fusionada, con modelo, página dormida (`CONFIGURADOR_TEST`) y 9/9 + 4/4 en local.
+  - **Segundo tramo (22/12, noche):** **#311, fusionada el 23/12** (`717860c`, con el OK de Juan y la orden de Muse de las 00:15; Producción lista y lo dormido en 503), rama `m13/tramo-2-pedido`, con base `main` desde que entró #310. El plato montado entra en la bolsa, el servidor lo recalcula solo con `CONFIGURADOR_TEST` (nunca en Producción) y cocina lee pasos y alérgenos. Sin migración. Local: 8/8, 3/3 (Postgres), 7/7 y 6/6. **Preview 22/12: 5/5**, interruptor real, carta ficticia retirada; 1 fallo arreglado («Cambiar menú» en el plato montado). Paquete para la auditoría de Muse y el OK de Juan.
+  - **Editor de plantillas en Studio (23/12):** **#312**, en borrador, rama `m13/editor-plantillas`, apilada sobre #311. Formulario en español sin JSON en el panel Pedido; guarda en el borrador del Studio y no publica. Dormido: fuera de localhost solo si `configurador-status` está encendido (nunca en Producción). Sin migración ni servidor. Entra en el Studio normal, sin `?tienda=ensayo` (Muse 00:10). Local: `m13-editor` 6/6 y `m13-editor-e2e` 13/13. **Preview 23/12: 4/4**, y #311 5/5 en la misma Preview; sin sesión no se alcanza; todo retirado. Siguiente: fusionar #311 con el OK de Juan, reapuntar #312 a `main` y su CI completa (orden de Muse de las 00:15).
+  - **Auditoría de Muse del 23/12, 07:48 (aplicada):** buzón del 23/12 registrado en #312 (llega a `main` con el lote). Paquete de re-auditoría de #312 y resumen de #313 en `docs/LOTE-312-313-23-12.md`. #312 y #313 se fusionan entre sí sin conflictos. Nada fusionado ni cerrado.
+  - **Auditoría de Muse del 23/12, 07:19 (aplicada):** ensayo de #312 en Preview sobre `main` + #312, **4/4** con Chromium real y todo retirado; #312 al día con `main`. Propuesta para las PR antiguas: rescatar #257, #196 tras #257 y #198 si Juan aprueba lo visual; cerrar #255 y rehacerla cuando entre M21. Detalle en `docs/BUZON-MUSE.md`. Siguiente: auditoría de Muse y OK de Juan del lote #312 + #313.
+  - **Buzón de Muse:** las entradas de 22:53, 22:56, 23:08, 23:14 y 23:23 constan en `docs/BUZON-MUSE.md`. «movil» de #310 se relanzó una vez (excepción de Muse de las 23:23) y salió verde (20/20). **#310 fusionada** con el OK de Juan: `ef026b0` en `main`; Producción lista, M04, M09 y M13 siguen en 503.
+- **M04 alta desde foto:** **#302**, fusionada y dormida.
+  - Modelo del borrador de carta: 6/6 en local.
+  - **Pantalla de revisión en el Studio** (panel Pedido, `?tienda=ensayo`): 8/8 e2e en el Studio real, en local.
+  - Los platos entran ocultos y en borrador FS02.
+  - **Tercer tramo, #305, fusionada (`991444e`):**
+    - lector local de la foto con `tesseract.js` 7.0.0;
+    - acceso desde el Studio **sin** `?tienda=ensayo`, dormido con `M04_TEST` y nunca en Producción.
+    - Pruebas en CI: `m04-lector-foto-e2e` 8/8.
+    - Lector real en local, con una carta ficticia: limpia 12/12 nombres y 11/11 precios; con «foto» mala, 11/12 y 10/11.
+    - **Preview 5/5** con el lector real y `M04_TEST` solo en la rama: 12 platos leídos en unos 2 s y añadidos ocultos y en borrador. Después, `M04_TEST=0` y comprobado que vuelve a estar apagada.
+    - Las dos condiciones de Juan para usarla están cumplidas en ensayo. Falta medir con cartas reales del piloto.
+  - **Cuarto tramo, cierre del alta (#307, fusionada el 22/12, `6aac308`):**
+    - varias fotos de una vez y botón propio en español;
+    - métrica de la ficha (tiempo y correcciones por carta), guardada en el navegador;
+    - QR de la carta pública al terminar si el local tiene web en la nube; si no, se dice y no se inventa.
+    - **Fallo real corregido:** «Mis fotos» abría su biblioteca en lugar de la cámara al pulsar el control de M04.
+    - El mismo alta deja el borrador del informe de mejoras de M05.
+    - Corregido el informe: los alérgenos «sin confirmar» ya no cuentan como declarados.
+    - Pruebas: `m04-cierre-alta-e2e` 6/6; M04, M13, «Mis fotos», FS01, FS02 y class32, en verde en local.
+- **M07:** casi entero en `main`. **Contradicción con la ficha:** mandar a Google solo las buenas es filtrar reseñas y Google lo prohíbe. Se mantiene «lo mismo para todos».
+- **M10, M11, M12, M14, M19, C09/M21:** auditoría y diseño, sin código. M11 y M19 están bloqueadas por sus propias condiciones.
+- **M16:** la rama `feat/legal-cookies-calc` está preparada, con 9 datos del titular por rellenar. No se publica.
+
+**Decidido por Juan (22/12, noche):**
+- **Lote #298–#303:** fusionado tras la auditoría de Muse (sección 5).
+- **M04:**
+  - lector de texto **local con `tesseract.js`**, solo en ensayo; un servicio externo solo si la calidad no basta;
+  - la pantalla sigue **dormida**. Antes de usarla con un local hacen falta dos cosas: acceso desde el Studio **sin** `?tienda=ensayo` y una prueba en una Preview. **Las dos se cumplieron en ensayo con #305.**
+- **M07:** **lo mismo para todos**. Publicar en Google o escribir en privado, sin filtrar las buenas hacia Google. Es lo que ya hay en `main`; la ficha del documento madre se corrige en ese sentido.
+
+**Decisión de Juan (sigue abierta):**
+4. M10: oferta piloto y si el precio deja de ser provisional.
+5. M11: base legal de la prospección y Krabat.
+6. M12: cuentas de empresa y clave.
+7. M14: herramienta y permiso para generar.
+8. M19: cuándo se construye la reserva pública.
+9. C09/M21: proveedor de dominios.
+10. M16: datos del titular.
+11. Borrar las 7 variables de ensayo en Vercel, y `M04_TEST` de la rama `m04/lector-foto` (vale «0»).
+12. ~~Una sola lista de alérgenos para M04 y M13~~: hecho en **#306**, fusionada el 22/12 (`5980fa6`), con `commerce/allergens.mjs`.
+13. ~~#305 y #304~~: fusionadas con el OK de Juan.
+    - El lote se paró a las 20:05 UTC: el check «visita» de #305 se había cancelado al pasar su límite de 10 minutos, atascado instalando Chromium.
+    - Con el permiso de Juan se relanzó una sola vez y quedó en verde: 25/25.
+    - Después se fusionaron #305 (`991444e`) y #304.
+    - Sigue abierto: fotos de cartas reales del piloto para medir el lector.

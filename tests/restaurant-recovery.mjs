@@ -17,11 +17,24 @@ try{
   await save();
   await assert.rejects(recover(row,media,target),{code:'ENOENT'});
   await writeFile(join(media,file),photo);
+  await mkdir(join(root,other));
+  const neighbour=join(root,other,file);
+  await writeFile(neighbour,'another restaurant');
+  const second=randomUUID();
+  snapshot.menu.dishes.push({price:'€12',cloudPath:id+'/'+second});
+  await writeFile(join(media,second),Buffer.concat([photo,Buffer.from('second')]));
+  await save();
+  const original=JSON.parse(await readFile(row));
+  const started=performance.now();
   const result=await recover(row,media,target);
-  assert.equal(result.media,1);
+  assert.equal(result.media,2);
+  assert.deepEqual(JSON.parse(await readFile(join(target,'project.json'))).snapshot,original.snapshot);
+  assert.deepEqual(await readFile(join(target,id,second)),await readFile(join(media,second)));
+  console.log('Isolated restore and verification (ms)',Math.ceil(performance.now()-started));
   assert.deepEqual(await readFile(join(target,id,file)),photo);
   assert.deepEqual(JSON.parse(await readFile(join(target,'verified.json'))),result);
   dish.price='€17';
+  await writeFile(join(media,file),'changed');
   await save();
   await assert.rejects(recover(row,media,target),{code:'EEXIST'});
   assert.equal(JSON.parse(await readFile(join(target,'project.json'))).snapshot.menu.dishes[0].price,'€19');
@@ -33,6 +46,8 @@ try{
   dish.cloudPath=id+'/'+alias;
   await save();
   await assert.rejects(recover(row,media,target),/Medio inválido/);
+  assert.deepEqual(await readFile(join(target,id,file)),photo);
+  assert.equal(await readFile(neighbour,'utf8'),'another restaurant');
   console.log('PASS isolated recovery, image, price, no overwrite, missing, cross-project and symlink');
 }finally{
   await rm(root,{recursive:true,force:true});
