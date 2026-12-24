@@ -45,6 +45,11 @@ begin
   insert into storage.objects(bucket_id,name) values ('restaurant-drafts',project::text||'/00000000-0000-4000-8000-000000000005');
   if not exists(select 1 from storage.objects) then raise exception 'Missing editor media'; end if;
   begin
+    insert into storage.objects values ('restaurant-drafts',project::text || '/' || repeat('-',36));
+    raise exception 'Invalid media name accepted';
+  exception when insufficient_privilege then null;
+  end;
+  begin
     perform public.restaurant_set_project_member(project,auth.uid(),'editor_publisher');
     raise exception 'Editor escalated own role';
   exception when insufficient_privilege then null;
@@ -117,6 +122,8 @@ begin
   if exists(select 1 from storage.objects) or exists(select 1 from public.restaurant_projects)
     or exists(select 1 from public.restaurant_revision_log) or public.restaurant_can_edit(project)
     or public.restaurant_can_publish(project) then raise exception 'Revoked editor retained access'; end if;
+  update public.restaurant_projects set version=3 where id=project;
+  if found then raise exception 'Revoked editor updated project'; end if;
 end;
 $$;
 rollback;

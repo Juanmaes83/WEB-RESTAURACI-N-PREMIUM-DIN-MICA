@@ -2,6 +2,8 @@ name: Preview revision audit
 on:
   pull_request:
     paths:
+      - 'supabase/candidates/restaurant_public_release.sql'
+      - 'supabase/checks/restaurant_public_release.sql'
       - 'supabase/candidates/restaurant_revision_log.sql'
       - 'supabase/candidates/restaurant_project_roles.sql'
       - 'supabase/checks/restaurant_revision_log.sql'
@@ -30,3 +32,5 @@ jobs:
         run: sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d restaurant_revision_test -f /tmp/restaurant-qa/supabase/checks/restaurant_revision_log.sql
       - name: Test editor and publisher permissions
         run: sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d restaurant_roles_test -f /tmp/restaurant-qa/supabase/checks/restaurant_project_roles.sql
+      - name: Test anonymous access and rollback by restaurant
+        run: sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d restaurant_roles_test -f /tmp/restaurant-qa/supabase/checks/restaurant_public_release.sql
