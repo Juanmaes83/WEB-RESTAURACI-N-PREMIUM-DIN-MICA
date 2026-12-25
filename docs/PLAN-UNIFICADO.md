@@ -28,6 +28,8 @@
 
 > **25/12, noche (4) (orden de Juan):** toda imagen nueva de cualquier lote va a la biblioteca de la plataforma. Las 28 del lote 6 entran en `catalogo.json` (familia `motor-heroes-wow`, 509 imágenes en total), en una PR en borrador. Falta Muse y el OK de Juan.
 
+> **25/12, noche (5) (Muse 21:58 + OK de Juan 22:22):** #332 fusionada: la biblioteca de la plataforma incluye las imágenes nuevas de los heroes WOW (509 en total). Riesgos que anotó Muse a las 21:40, pendientes de decisión: repo privado/público, ramas divergentes, README y workflows.
+
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
 **Reparto de autoridad** (decidido por Juan el 20/12):
