@@ -1,0 +1,54 @@
+name: Heroes WOW · lote 6 · Living Aquarium, Living Orchard y Secret Recipe Book
+
+# Lote 6 en heroes-wow-lote6.html sobre el motor de heroes-wow.js, dormido salvo HEROES_WOW_TEST (nunca en Producción).
+# Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'heroes-wow-lote6.html'
+      - 'heroes-wow-lote6.js'
+      - 'assets/heroes-wow/lote6/**'
+      - 'heroes-wow.js'
+      - 'heroes-wow.css'
+      - 'server/commerce-http.mjs'
+      - 'tests/heroes-wow-lote6-e2e.mjs'
+      - '.github/workflows/heroes-wow-lote6.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  heroes-lote6:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Instalar Playwright Chromium (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps chromium
+      - name: Heroes WOW · lote 6
+        run: node tests/heroes-wow-lote6-e2e.mjs
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: heroes-wow-lote6-capturas
+          path: tests/screenshots/heroes-wow-lote6/
+          retention-days: 7

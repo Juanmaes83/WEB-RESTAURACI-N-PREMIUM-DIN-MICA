@@ -1,0 +1,595 @@
+{
+ "descripcion": "Heroes WOW · lote 6 (Living Aquarium, Living Orchard y Secret Recipe Book). Imágenes DEMO generadas en Higgsfield el 25/12/2026 por encargo de Juan («genera nuevas imágenes más realistas»). No son fotos de un restaurante real ni copian libros existentes.",
+ "herramientas": {
+  "gpt_image_2": "Higgsfield · GPT Image 2",
+  "soul_location": "Higgsfield · Soul Location",
+  "image_background_remover": "Higgsfield · Image Background Remover"
+ },
+ "postproceso_local": "Pillow: recorte al contenido (alfa > 16), lado mayor 900 px para piezas y 1920 px para fondos, WebP calidad 82 (piezas con transparencia)",
+ "piezas": {
+  "abu-1": {
+   "archivo": "assets/heroes-wow/lote6/abu-1.webp",
+   "tamano": [
+    664,
+    876
+   ],
+   "bytes": 41308,
+   "sha256": "ecc010c293833dbab423e3f534809d782e044d798535b482948d608098cae673",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "a2cba875-1678-46c8-b03d-f82807c5f177",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191158_a2cba875-1678-46c8-b03d-f82807c5f177.png",
+    "prompt": "Vintage instant photo print with a white border, faded warm colours, showing only two hands kneading dough on a floured wooden table, no face, slightly curled paper, top-down, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "nota": "el eliminador de fondo de Higgsfield borró parte de la foto; se descartó y se recortó en local el rectángulo de la polaroid sobre la imagen original (Pillow, umbral de color del papel)",
+    "descartado": {
+     "model": "image_background_remover",
+     "job": "d45ea695-179c-4af5-9113-0a178831eaf2",
+     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191337_d45ea695-179c-4af5-9113-0a178831eaf2.png"
+    }
+   }
+  },
+  "abu-2": {
+   "archivo": "assets/heroes-wow/lote6/abu-2.webp",
+   "tamano": [
+    704,
+    900
+   ],
+   "bytes": 86004,
+   "sha256": "20f23f4347abf0897168249193ec5439c2cc447dc552e56d02743c189ca196cf",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f358a31a-f122-45d4-a6be-d609d81cb0f2",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191204_f358a31a-f122-45d4-a6be-d609d81cb0f2.png",
+    "prompt": "Pressed dried lavender sprig and a small pressed daisy, flat, delicate, top-down macro photo, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "7892db9b-9d13-4ef1-90ef-21531758ccc6",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191340_7892db9b-9d13-4ef1-90ef-21531758ccc6.png"
+   }
+  },
+  "abu-3": {
+   "archivo": "assets/heroes-wow/lote6/abu-3.webp",
+   "tamano": [
+    812,
+    527
+   ],
+   "bytes": 37342,
+   "sha256": "6dbc66859fc14cbb0fa05f4e22704205e96de5ae96be62d14d2085ec73d20fe6",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "9a9a447f-2af6-4cd7-9118-54fb01a88721",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191217_9a9a447f-2af6-4cd7-9118-54fb01a88721.png",
+    "prompt": "Old blank recipe index card, yellowed lined paper with a strip of red gingham washi tape at the top, slightly torn corner, no writing, flat top-down photo, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "3:2",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "a284412b-cbe3-4419-b541-3da19a870bea",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191337_a284412b-cbe3-4419-b541-3da19a870bea.png"
+   }
+  },
+  "albahaca": {
+   "archivo": "assets/heroes-wow/lote6/albahaca.webp",
+   "tamano": [
+    846,
+    781
+   ],
+   "bytes": 123180,
+   "sha256": "ba3c751ec4bdf673d2876e1733c785e87efa689ac1c94b9beeaf525275bbb17e",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "013e2ae2-2dd0-4e30-9700-edb731b162d6",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191140_013e2ae2-2dd0-4e30-9700-edb731b162d6.png",
+    "prompt": "Photorealistic single lush basil plant (Ocimum basilicum) with bright green glossy leaves, growing from dark garden soil, full plant visible, side view at ground level, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "701511a1-afb1-406f-aa6c-61240d029ece",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191328_701511a1-afb1-406f-aa6c-61240d029ece.png"
+   }
+  },
+  "brasa": {
+   "archivo": "assets/heroes-wow/lote6/brasa.webp",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 262306,
+   "sha256": "c0e27a9d329ba220318e2d70613324fbcd526ff7ce984cc1954384d93a545ed7",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "fc2bbdf3-2761-443c-821a-75d6712d4991",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190645_fc2bbdf3-2761-443c-821a-75d6712d4991.png",
+    "prompt": "Photorealistic close-up of a whole gilt-head sea bream grilling on a cast-iron charcoal grill over glowing embers, golden crisp skin with dark grill marks, small flames and rising smoke, dark restaurant kitchen background, dramatic warm light, shallow depth of field, food photography, no text",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "caja": {
+   "archivo": "assets/heroes-wow/lote6/caja.webp",
+   "tamano": [
+    800,
+    510
+   ],
+   "bytes": 87892,
+   "sha256": "9b22290e548e9b80322beadabb1edf4985dbcded3af75cfc50cf915ebf62097b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "3da6e93d-c94a-4ced-b100-1547765832df",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191142_3da6e93d-c94a-4ced-b100-1547765832df.png",
+    "prompt": "Photorealistic rustic wooden harvest crate full of freshly picked heirloom tomatoes in red, orange, yellow and green with a few basil sprigs, three-quarter front view, whole crate visible, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "3:2",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "77607c29-5791-47e2-a03b-c114949e240d",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191252_77607c29-5791-47e2-a03b-c114949e240d.png"
+   }
+  },
+  "dorada": {
+   "archivo": "assets/heroes-wow/lote6/dorada.webp",
+   "tamano": [
+    900,
+    391
+   ],
+   "bytes": 71268,
+   "sha256": "496ce61f1196c4ae44c5185c44da1a7bd296757fbf0ac16b5d56d252ac3a60df",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "81477949-e94d-4146-9fd9-159a81b522d1",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_175936_81477949-e94d-4146-9fd9-159a81b522d1.png",
+    "prompt": "Photorealistic live gilt-head sea bream (Sparus aurata) swimming, exact side profile facing right, whole fish fully visible from snout to tail fin, silver body with the golden band between the eyes, natural fins spread, wet scales catching soft underwater light, high detail nature photography, isolated on a fully transparent background, no water, no shadow, no text",
+    "aspect_ratio": "3:2",
+    "resolution": "1k",
+    "background": "transparent"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "6a0291ea-f341-4655-84f8-99910dd8968c",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_180109_6a0291ea-f341-4655-84f8-99910dd8968c.png"
+   }
+  },
+  "fondo-huerta": {
+   "archivo": "assets/heroes-wow/lote6/fondo-huerta.webp",
+   "tamano": [
+    1920,
+    1080
+   ],
+   "bytes": 165892,
+   "sha256": "8cd7af849bc457e9a41649ee512e34246e025495e993c1c0ae8084352f4e520a",
+   "generacion": {
+    "model": "soul_location",
+    "job": "b762b775-2443-4200-b755-0343c86b2a56",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191349_b762b775-2443-4200-b755-0343c86b2a56.png",
+    "prompt": "Organic vegetable garden at sunrise, long rows of freshly tilled dark soil in perspective with tiny seedlings, wooden stakes, distant olive trees and gentle green hills, warm golden low sun, clear sky, no people, no buildings, wide shot, photorealistic",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "fondo-mar": {
+   "archivo": "assets/heroes-wow/lote6/fondo-mar.webp",
+   "tamano": [
+    1920,
+    1080
+   ],
+   "bytes": 127540,
+   "sha256": "9765754791894fb95ada9657be40cda4a8104988d6cebd393792875e8e47bf24",
+   "generacion": {
+    "model": "soul_location",
+    "job": "860ebec2-f6f9-4c17-bd7d-fccc6ad005f4",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191347_860ebec2-f6f9-4c17-bd7d-fccc6ad005f4.png",
+    "prompt": "Underwater Mediterranean seabed seen from inside the water, clear blue water, sunlight rays from the surface, sandy bottom with rocks and swaying posidonia seagrass, depth haze, no fish, no animals, no divers, no people, wide shot, photorealistic",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "gamba": {
+   "archivo": "assets/heroes-wow/lote6/gamba.webp",
+   "tamano": [
+    900,
+    461
+   ],
+   "bytes": 70864,
+   "sha256": "776baa415d22580449f179482ccc5cf5737531ea62cc7e437bec16f4748cb10b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "a546cee5-be9b-4f42-a09b-f6d65f07fd10",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191019_a546cee5-be9b-4f42-a09b-f6d65f07fd10.png",
+    "prompt": "Photorealistic live Mediterranean red prawn (Aristeus antennatus) walking, exact side profile facing right, whole animal fully visible with long antennae and legs, translucent deep red shell, high detail macro nature photography, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "3:2",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "9cf97c8b-1e0a-4723-94a1-8224bcd12d1e",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191128_9cf97c8b-1e0a-4723-94a1-8224bcd12d1e.png"
+   }
+  },
+  "gri-1": {
+   "archivo": "assets/heroes-wow/lote6/gri-1.webp",
+   "tamano": [
+    900,
+    830
+   ],
+   "bytes": 158454,
+   "sha256": "e69e67ed9e9218ffee266657dadad7a8c5f39d8db6e853012eb04e5d823ffc33",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "4f37ee86-9e26-4a31-b18d-a91a9ece19e1",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190638_4f37ee86-9e26-4a31-b18d-a91a9ece19e1.png",
+    "prompt": "Torn piece of black paper with an antique botanical engraving of a cacao pod and leaves drawn in fine gold ink, no lettering, flat top-down photo, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "68dbd070-abae-40a2-9d15-c347e1cdad51",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191314_68dbd070-abae-40a2-9d15-c347e1cdad51.png"
+   }
+  },
+  "gri-2": {
+   "archivo": "assets/heroes-wow/lote6/gri-2.webp",
+   "tamano": [
+    883,
+    881
+   ],
+   "bytes": 173436,
+   "sha256": "f88b5497177256554fc26cd6959c355dff74a4d8cbb726175e6851f226802f36",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "4d7e9a62-9902-476f-a494-ec75ece0f4e3",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190639_4d7e9a62-9902-476f-a494-ec75ece0f4e3.png",
+    "prompt": "Ornate circular gold-foil alchemical seal, geometric rings, stars and moon phases, embossed metallic gold on a small black card disc, no letters, top-down photo, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "9f4c50cd-a46c-4905-9d88-21503e939d1f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191335_9f4c50cd-a46c-4905-9d88-21503e939d1f.png"
+   }
+  },
+  "gri-3": {
+   "archivo": "assets/heroes-wow/lote6/gri-3.webp",
+   "tamano": [
+    862,
+    330
+   ],
+   "bytes": 49890,
+   "sha256": "d4c5883e08f5d9539e7bdc0c379a9ec0d1153100930ee59f5b77b8d15d60b645",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d9dce412-a13e-4ab2-b50b-5963128a8b0a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190641_d9dce412-a13e-4ab2-b50b-5963128a8b0a.png",
+    "prompt": "Photorealistic ornate antique brass skeleton key with filigree bow, lying flat, top-down, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "3:2",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "84ba5d65-7aa2-4454-be64-ab50838bf870",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191342_84ba5d65-7aa2-4454-be64-ab50838bf870.png"
+   }
+  },
+  "libro-abuela": {
+   "archivo": "assets/heroes-wow/lote6/libro-abuela.webp",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 207084,
+   "sha256": "6ab3b5ed173e3296867bc6bb56fc5706bcc80b7dce0b710297fe05f22e1da794",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "96e383c3-a9a2-4f86-b1d8-e57791430c30",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190642_96e383c3-a9a2-4f86-b1d8-e57791430c30.png",
+    "prompt": "Top-down photograph of an open vintage recipe notebook filling the frame, two blank lined pages yellowed with age with a few small food stains, cloth-bound cover edges visible, on a kitchen table with a light dusting of flour, warm morning window light, both pages completely empty with no writing, photorealistic, no text",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "libro-grimorio": {
+   "archivo": "assets/heroes-wow/lote6/libro-grimorio.webp",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 370322,
+   "sha256": "2f76548dc2e9bf51e1088b4f8739228c40e3c244e90b29f63d1ce80428de3126",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "48fdb2b0-678e-46d9-88f1-61cb8b566653",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190642_48fdb2b0-678e-46d9-88f1-61cb8b566653.png",
+    "prompt": "Top-down photograph of an open black leather chef grimoire filling the frame, two blank dark charcoal pages with gilded page edges and small gold corner ornaments, on a black slate surface, dramatic low-key light, both pages completely empty with no writing, photorealistic, no text",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "libro-milenario": {
+   "archivo": "assets/heroes-wow/lote6/libro-milenario.webp",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 251690,
+   "sha256": "ad45af2f59acde426a4c1b90bf0dc7654d82df7e677749b9168d2385b359b32e",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "ade54369-ecf3-4bda-8d57-b2b28ab4dced",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190644_ade54369-ecf3-4bda-8d57-b2b28ab4dced.png",
+    "prompt": "Top-down photograph of a huge ancient open codex filling the frame, two blank aged parchment pages with faint stains and foxing, worn leather binding visible at the edges, lying on a dark oak table lit by warm candle light, both pages completely empty with no writing and no drawings, photorealistic, no text",
+    "aspect_ratio": "16:9"
+   }
+  },
+  "lubina": {
+   "archivo": "assets/heroes-wow/lote6/lubina.webp",
+   "tamano": [
+    900,
+    322
+   ],
+   "bytes": 53632,
+   "sha256": "cffa594845e8135937f0f31151efb558ea426bd73c2f2575137e0c4415fa287d",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "64e8236e-347c-49fc-8ab8-518e4872d96c",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191018_64e8236e-347c-49fc-8ab8-518e4872d96c.png",
+    "prompt": "Photorealistic live European sea bass (Dicentrarchus labrax) swimming, exact side profile facing right, whole fish fully visible from snout to tail fin, silver-grey body, natural spread fins, wet scales, high detail nature photography, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "3:2",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "5d5b5eab-36e5-4cec-946e-4dd159c29525",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191123_5d5b5eab-36e5-4cec-946e-4dd159c29525.png"
+   }
+  },
+  "mil-1": {
+   "archivo": "assets/heroes-wow/lote6/mil-1.webp",
+   "tamano": [
+    803,
+    900
+   ],
+   "bytes": 175214,
+   "sha256": "c8ed225f7efba6056a1b7a1490c362a63f7732d2060ff418fe591870283804a5",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "fff0f1dc-8206-49f9-b0f7-fc734b3a710f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191146_fff0f1dc-8206-49f9-b0f7-fc734b3a710f.png",
+    "prompt": "Torn scrap of aged parchment with deckled edges and an antique sixteenth-century woodcut engraving of rosemary and thyme sprigs in sepia ink, no lettering, flat top-down photo, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "c93e8971-9aef-43c4-94a8-7c658298a36b",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191322_c93e8971-9aef-43c4-94a8-7c658298a36b.png"
+   }
+  },
+  "mil-2": {
+   "archivo": "assets/heroes-wow/lote6/mil-2.webp",
+   "tamano": [
+    874,
+    861
+   ],
+   "bytes": 253578,
+   "sha256": "cceba56018986eb730eed44a9d3a37ab4861f18166169de5579b0e8be8fe20d3",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "1007ecc7-35e0-4ffa-80ba-2308dd4fc0d3",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191148_1007ecc7-35e0-4ffa-80ba-2308dd4fc0d3.png",
+    "prompt": "Torn scrap of aged parchment with deckled edges and an antique woodcut engraving of a clay cooking pot over a wood fire, sepia ink, no lettering, flat top-down photo, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "756de1e8-82b7-42cb-bf6c-999601ede38a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191346_756de1e8-82b7-42cb-bf6c-999601ede38a.png"
+   }
+  },
+  "mil-3": {
+   "archivo": "assets/heroes-wow/lote6/mil-3.webp",
+   "tamano": [
+    818,
+    881
+   ],
+   "bytes": 88306,
+   "sha256": "f651e1ba0429e15b2176836e80389ac042b800db39905c2c5287a1e5d2eebed6",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "624a978c-3641-47c6-a9e8-461a3f9b0ae7",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191153_624a978c-3641-47c6-a9e8-461a3f9b0ae7.png",
+    "prompt": "Photorealistic deep red wax seal with an embossed wheat ear motif and irregular dripped edges, top-down, plain pure white seamless studio background, soft even light, no shadow on the background, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "b5534735-81de-4926-bc68-d18b41ebbcb8",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191330_b5534735-81de-4926-bc68-d18b41ebbcb8.png"
+   }
+  },
+  "pulpo": {
+   "archivo": "assets/heroes-wow/lote6/pulpo.webp",
+   "tamano": [
+    791,
+    828
+   ],
+   "bytes": 106302,
+   "sha256": "4e5ff98613c97cbfe686433aa671eb3bdd8d07ed460e9969ee512cdc3c0b43b6",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "3876821b-ee65-42da-9102-89a0b3549443",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191021_3876821b-ee65-42da-9102-89a0b3549443.png",
+    "prompt": "Photorealistic live common octopus (Octopus vulgaris), natural relaxed pose with eight arms curling outward, full body visible, reddish-brown textured skin with suckers, high detail nature photography, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "adaf9467-e404-4235-84cf-8af3e4f51bb1",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191200_adaf9467-e404-4235-84cf-8af3e4f51bb1.png"
+   }
+  },
+  "salmonete": {
+   "archivo": "assets/heroes-wow/lote6/salmonete.webp",
+   "tamano": [
+    833,
+    334
+   ],
+   "bytes": 36748,
+   "sha256": "80f7458d11ad65d4771301f6de96a7d265c5df0c539a81057c15ed7d3765a759",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "dcf68b1d-0277-4fda-8b5f-fade4e4a6c68",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191019_dcf68b1d-0277-4fda-8b5f-fade4e4a6c68.png",
+    "prompt": "Photorealistic live red mullet (Mullus surmuletus) swimming, exact side profile facing right, whole fish fully visible, pink-red body with golden stripe and barbels, natural fins spread, high detail nature photography, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "3:2",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "ca219c6a-836c-4449-ac77-e5f065ec0927",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191124_ca219c6a-836c-4449-ac77-e5f065ec0927.png"
+   }
+  },
+  "sardina": {
+   "archivo": "assets/heroes-wow/lote6/sardina.webp",
+   "tamano": [
+    900,
+    262
+   ],
+   "bytes": 39840,
+   "sha256": "4564ad61e9700bd4d488d9de04f6599bb0520703bca1a2695390749db739ebe1",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "86b9c33f-69d1-4ce3-9727-f1533e5f09ab",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191020_86b9c33f-69d1-4ce3-9727-f1533e5f09ab.png",
+    "prompt": "Photorealistic live European sardine (Sardina pilchardus) swimming, exact side profile facing right, whole fish fully visible, blue-green back and bright silver belly, high detail nature photography, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "3:2",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "6b1cd77b-ffbe-4a61-bcf5-8a348090b4d2",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191123_6b1cd77b-ffbe-4a61-bcf5-8a348090b4d2.png"
+   }
+  },
+  "tomate": {
+   "archivo": "assets/heroes-wow/lote6/tomate.webp",
+   "tamano": [
+    586,
+    704
+   ],
+   "bytes": 61644,
+   "sha256": "dbe6e087716bacd95c0fb2438cbe8828e05a3383b581971e37e71e244f370edb",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "85d9f1c9-cedf-41bb-94c0-07e759b873c1",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190633_85d9f1c9-cedf-41bb-94c0-07e759b873c1.png",
+    "prompt": "Photorealistic single ripe red cherry tomato with its small green calyx and a short piece of vine, glossy skin with fine water droplets, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "78084bac-53ff-4e98-993e-0f3e99df31a0",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191147_78084bac-53ff-4e98-993e-0f3e99df31a0.png"
+   }
+  },
+  "tomatera-1": {
+   "archivo": "assets/heroes-wow/lote6/tomatera-1.webp",
+   "tamano": [
+    469,
+    848
+   ],
+   "bytes": 52422,
+   "sha256": "a771e2ca6681e7226a73aa4519e6e41e75f526852d1bf891c902ba2a340c851d",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "037098db-eb74-4dc4-94b4-47c278f9d20d",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191019_037098db-eb74-4dc4-94b4-47c278f9d20d.png",
+    "prompt": "Photorealistic single young tomato seedling, about 10 cm tall, two cotyledons and first true leaves, growing straight up from a small mound of dark garden soil, full plant visible, side view at ground level, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "2:3",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "865345d7-92e6-452c-bcb4-a8c0908b0da6",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191128_865345d7-92e6-452c-bcb4-a8c0908b0da6.png"
+   }
+  },
+  "tomatera-2": {
+   "archivo": "assets/heroes-wow/lote6/tomatera-2.webp",
+   "tamano": [
+    535,
+    800
+   ],
+   "bytes": 65386,
+   "sha256": "85eb7df74792169adf3e4bb23ac0bbb8577da04705967e0259c689aaeaed8b3b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "9e708d41-6c24-4c06-a9fa-d64711c70358",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191020_9e708d41-6c24-4c06-a9fa-d64711c70358.png",
+    "prompt": "Photorealistic single young tomato plant, about 40 cm tall, healthy green compound leaves, no flowers yet, growing straight up from dark garden soil, full plant visible from soil to top, side view at ground level, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "2:3",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "f67b3d1b-b9e5-4dbc-ac5b-e4b78bea960c",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191131_f67b3d1b-b9e5-4dbc-ac5b-e4b78bea960c.png"
+   }
+  },
+  "tomatera-3": {
+   "archivo": "assets/heroes-wow/lote6/tomatera-3.webp",
+   "tamano": [
+    501,
+    900
+   ],
+   "bytes": 187422,
+   "sha256": "d95bd4afaa06b959683c82b20585ad4fc04b8b9b9d973ee49e73ec6450bb8a94",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "e1b47e80-ccfb-4853-829e-94a6cda8c57f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191018_e1b47e80-ccfb-4853-829e-94a6cda8c57f.png",
+    "prompt": "Photorealistic single tomato plant, about 80 cm tall, lush green compound leaves, small yellow flowers and clusters of small green unripe cherry tomatoes, growing straight up from dark garden soil, full plant visible from soil to top, side view at ground level, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "2:3",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "5d6281cd-d187-4f93-9b0b-acce35dbc078",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191134_5d6281cd-d187-4f93-9b0b-acce35dbc078.png"
+   }
+  },
+  "tomatera-4": {
+   "archivo": "assets/heroes-wow/lote6/tomatera-4.webp",
+   "tamano": [
+    620,
+    900
+   ],
+   "bytes": 216478,
+   "sha256": "315df8c6baf261ebdef459769da4c8ae4059dbbcccb26fdc8d179e20c3a34e24",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "c9417a15-c9dc-4c79-bc9b-01d050d923b7",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190635_c9417a15-c9dc-4c79-bc9b-01d050d923b7.png",
+    "prompt": "Photorealistic single tomato plant, about 80 cm tall, lush green compound leaves, heavy trusses of glossy ripe red and orange cherry tomatoes, growing straight up from dark garden soil, full plant visible from soil to top, side view at ground level, plain pure white seamless studio background, soft even light, no shadow on the background, no text, no watermark",
+    "aspect_ratio": "2:3",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "c6e00581-4072-4553-ae4e-764126945c4e",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191139_c6e00581-4072-4553-ae4e-764126945c4e.png"
+   }
+  }
+ }
+}

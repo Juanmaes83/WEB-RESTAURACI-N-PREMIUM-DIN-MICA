@@ -24,6 +24,8 @@
 
 > **25/12, noche (2) (documento madre 18:56 y OK de Juan a las 19:06):** el total pasa a 19 heroes WOW con **Secret Recipe Book**. El lote 6 (#331, borrador, dormido) trae Living Aquarium, Living Orchard y Secret Recipe Book con sus presets Milenario, Abuela y Grimorio, y 28 imágenes nuevas de Higgsfield con procedencia. Pendiente: CI, el OK visual de Juan y Muse. Producción sigue dormida.
 
+> **25/12, noche (3) (Muse 21:30 + OK visual de Juan 21:31):** #331 fusionada (main `27dec43`) y revalidada. Los **19 heroes WOW** están en main, dormidos en Producción. Variable de Preview del lote 6 borrada. Sin comprobar: Safari y móviles reales.
+
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
 **Reparto de autoridad** (decidido por Juan el 20/12):

@@ -13,7 +13,7 @@ El lote 1 (Portal QR, Levitating Banquet y Pizza Cyclone) está fusionado y desc
 
 ## Plan de lotes
 
-Son 18 en total, según Juan. La lista de Muse tiene 16. Juan añadió los dos que faltaban el 25/12 (documento madre): **17 Living Aquarium** (acuario o mar vivo con pescados y mariscos en movimiento natural; se pescan, se cocinan y se sirven) y **18 Living Orchard** (huerta y campo vivos: crecimiento, recolección, productor, procedencia, cocina y plato).
+Son 18 en total, según Juan. La lista de Muse tiene 16. Juan añadió los dos que faltaban el 25/12 (documento madre): **17 Living Aquarium** (acuario o mar vivo con pescados y mariscos en movimiento natural; se pescan, se cocinan y se sirven) y **18 Living Orchard** (huerta y campo vivos: crecimiento, recolección, productor, procedencia, cocina y plato). Ese mismo día añadió el **19 Secret Recipe Book** (libro de recetas secretas con recortables y tipografías de época; documento madre, 18:56). El 25/12 a las 19:06 aprobó construir los tres con los presets **Milenario, Abuela y Grimorio**. Total: **19**.
 
 | Lote | Heroes | Estado |
 |---|---|---|
@@ -22,7 +22,7 @@ Son 18 en total, según Juan. La lista de Muse tiene 16. Juan añadió los dos q
 | 3 | Coffee Eclipse, Vermut Solar, Champagne Supernova, Dessert Kaleidoscope | Fusionado (#328), dormido |
 | 4 | Neon Night Market, Four Seasons in a Glass, Bakery Sunrise | Fusionado (#329), dormido |
 | 5 | Fresh Avalanche, Invisible Chef, Liquid Typography | Fusionado (#330), dormido |
-| 6 | Living Aquarium, Living Orchard | Pendiente |
+| 6 | Living Aquarium, Living Orchard, Secret Recipe Book (Milenario, Abuela, Grimorio) | Fusionado (#331), dormido |
 
 ## Motor
 
@@ -173,3 +173,35 @@ Página de ensayo `heroes-wow-lote5.html`, con `noindex`. Admite `?hero=avalanch
 10. Movimiento reducido.
 
 Las capturas salen en `tests/screenshots/heroes-wow-lote5/`.
+
+## Lote 6 · Living Aquarium, Living Orchard y Secret Recipe Book
+
+Página de ensayo `heroes-wow-lote6.html`, con `noindex`. Admite `?hero=acuario|huerta|libro` y `?nombre=…`. Con `?hero=libro` salen las tres pieles del libro. La rama sale de `main` (`972f038`), con los lotes 1 a 5 ya fusionados.
+
+**Encendido solo en la Preview de la rama `hero/wow-lote-6`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12 y borrada al fusionar #331 (25/12, tras la auditoría de Muse de las 21:30 y el OK visual de Juan de las 21:31). Producción no la tiene.
+
+**Imágenes nuevas y más realistas, por orden de Juan (25/12):** 28 piezas demo generadas en Higgsfield. Las piezas y los libros se hicieron con GPT Image 2; los fondos de mar y huerta, con Soul Location. Los recortes se hicieron con su eliminador de fondo. Están en `assets/heroes-wow/lote6/` (3,6 MB en WebP). Cada pieza tiene su prompt, su job, su URL y su sha256 en `PROVENANCE.json`, y hay una tabla en `PROVENANCE.md`. Los libros se pidieron con las páginas en blanco: la receta la escribe el canvas, así que no se copia ningún libro real. Los platos servidos son de `assets/biblioteca`, con su propia procedencia.
+
+| Escena | Para quién | Qué pasa al bajar |
+|---|---|---|
+| **Living Aquarium** | Marisquerías, pescado del día, brasa | Un fondo marino real con rayos de luz y posidonia. Nadan 23 peces recortados (dorada, lubina, sardina y salmonete) moviendo la cola. Los que pasan pegados al cristal se ven desenfocados. Hay una gamba roja en la arena y un pulpo que respira. Baja una red y saca una dorada. La cámara sube a la superficie y la dorada aparece en la brasa, con humo y ascuas. Al final llega el plato servido, con una tarjeta de origen: lonja, hora y kilómetros. |
+| **Living Orchard** | Cocina de producto, km 0, huerta propia | Una huerta real al amanecer. La luz pasa del alba al día. En tres surcos crecen 14 tomateras en cuatro etapas (plántula, mata, flor con tomate verde y maduro) y crece albahaca. En la cosecha, los tomates maduros saltan a la caja del productor y en la mata quedan los verdes. Al final llega el plato servido, con su tarjeta de origen. |
+| **Secret Recipe Book** | Cocina tradicional, recetas de familia, alta cocina | Un libro abierto a pantalla completa. Entran tres recortables en capas, con su sombra, y la receta se escribe línea a línea con una punta de pluma. Se sella el secreto, las capas se apartan y del libro sale el plato firma, con tres llamadas: carta, reserva y pedido. Es un motor con tres pieles (`data-preset`). **Milenario:** códice de pergamino, grabados de hierbas y de olla al fuego, lacre, serif clásica y manuscrita; plato, cordero al horno. **Abuela:** cuaderno de rayas con harina, polaroid de manos amasando, flores secas, ficha con washi, máquina de escribir y letra de mano; plato, croquetas. **Grimorio:** libro negro con cantos dorados, grabado de cacao en oro, sello alquímico, llave, capitulares doradas; plato, coulant. |
+
+- **Datos de ensayo:** las etiquetas de origen y las recetas son ficticias y se configuran por restaurante (`media.acuario.origin`, `media.huerta.origin`, `media.huerta.producer`, `media.libro.presets`). Las tipografías son del sistema, sin descargas.
+- **Móvil:** escena arriba y textos abajo, sin desbordes. Con cinco escenas, el menú va en una sola fila que se desliza, con un estilo propio de la página que no cambia `heroes-wow.css`. En el libro se ve solo la página derecha.
+- **Movimiento reducido:** composición final quieta, con su llamada a la acción.
+
+**Pruebas:** `node tests/heroes-wow-lote6-e2e.mjs`, 11 comprobaciones, que ejecuta el workflow `heroes-wow-lote6.yml` (también vigila `assets/heroes-wow/lote6/**`).
+1. Interruptor.
+2. Apagado con `enabled:false` y con error del servidor.
+3. El registro no pisa escenas existentes.
+4. **Acuario:** mar, pesca, brasa y plato; al menos 20 peces nadando; la dorada se pesca; el plato se sirve.
+5. **Huerta:** siembra, crecimiento y 42 tomates maduros; todo lo maduro acaba en la caja; el plato se sirve.
+6. **Libro:** en cada piel, 0 → 5 líneas y 0 → 3 capas, sellado, revelado y tres llamadas. Milenario y Grimorio se distinguen.
+7. Scroll real.
+8. Sin errores de consola.
+9. Móvil a 390 px, con los cinco enlaces del menú en una fila.
+10. Movimiento reducido (huerta y las tres pieles del libro).
+
+Las capturas salen en `tests/screenshots/heroes-wow-lote6/`. Sin comprobar: Safari y móviles reales.
