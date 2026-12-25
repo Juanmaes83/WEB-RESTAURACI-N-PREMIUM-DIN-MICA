@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Heroes WOW · lote 4 · ensayo</title>
+<link rel="stylesheet" href="./heroes-wow.css">
+</head>
+<body>
+<!-- Heroes WOW · lote 4 (25/12/2026): Neon Night Market, Four Seasons in a Glass y Bakery Sunrise.
+     DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true (HEROES_WOW_TEST=1, nunca en Producción).
+     Pendiente del OK visual de Juan por lote. Ver docs/HEROES-WOW-LOTES.md -->
+<main id="hw" hidden>
+  <span class="hw-badge">Ensayo · Preview · lote 4</span>
+  <nav class="hw-nav" aria-label="Escenas">
+    <a href="#mercado">Neon Night Market</a><a href="#estaciones">Four Seasons in a Glass</a><a href="#amanecer">Bakery Sunrise</a>
+  </nav>
+  <section class="hw-hero" id="mercado" data-hero="mercado" aria-label="Neon Night Market">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <p class="hw-scrollhint" aria-hidden="true">Desliza</p>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="estaciones" data-hero="estaciones" aria-label="Four Seasons in a Glass">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="amanecer" data-hero="amanecer" aria-label="Bakery Sunrise">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+</main>
+<div class="hw-gate" id="gate" role="status">Cargando…</div>
+<script src="./heroes-wow.js"></script>
+<script src="./heroes-wow-lote4.js"></script>
+<script>
+(async()=>{
+  const gate=document.getElementById('gate'),main=document.getElementById('hw');
+  const NIL='00000000-0000-4000-8000-000000000000';
+  /* Cualquier error o respuesta dudosa → apagado. */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:NIL,action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){
+    main.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';
+    document.documentElement.dataset.heroes='asleep';
+    return;
+  }
+  gate.remove();main.hidden=false;document.documentElement.dataset.heroes='awake';
+  const q=new URLSearchParams(location.search);
+  const only=q.get('hero');
+  if(only)document.querySelectorAll('.hw-hero').forEach(s=>{if(s.dataset.hero!==only)s.remove()});
+  const brand=(q.get('nombre')||'Casa Ensayo').slice(0,40);
+  const B='./assets/biblioteca/',O='./assets/oven-journey/';
+  const opts={brand,
+    cta:[['Ver la carta','#mercado'],['Reservar mesa','#estaciones']],
+    media:{
+      /* un plato por rótulo, en el mismo orden: ramen, tacos, gyoza, sushi, dim sum y noodles */
+      mercado:{dishes:[B+'asiatico/ramen-tonkotsu.webp',B+'picante/tacos-pastor-sin-plato.webp',B+'asiatico-compartir/gyozas.webp',
+        B+'sushi/nigiri-salmon-sin-plato.webp',B+'asiatico-compartir/siu-mai.webp',B+'internacional/pad-thai.webp']},
+      /* primavera, verano, otoño, invierno */
+      estaciones:{glasses:[B+'bebidas-cocteles/mojito.webp',B+'bebidas-cocteles/spritz.webp',B+'bebidas-cocteles/old-fashioned.webp',B+'bebidas-cocteles/espresso-martini.webp']},
+      amanecer:{raw:O+'pan-crudo.webp',baked:O+'pan-horneado.webp',tray:O+'croissant-horneado.webp'}
+    }};
+  window.heroesWow=[...document.querySelectorAll('.hw-hero')].map(s=>window.HeroesWow.mount(s,{...opts}));
+  await Promise.all(window.heroesWow.map(h=>h&&h.ready));
+  document.documentElement.dataset.heroesReady='1';
+})();
+</script>
+</body>
+</html>
