@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Heroes WOW · lote 6 · ensayo</title>
+<link rel="stylesheet" href="./heroes-wow.css">
+<style>
+/* lote 6 tiene cinco escenas: en pantallas estrechas el menú va en una sola fila que se desliza, sin tapar el texto */
+@media (max-width:720px){.hw-nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.hw-nav::-webkit-scrollbar{display:none}.hw-nav a{flex:0 0 auto}}
+</style>
+</head>
+<body>
+<!-- Heroes WOW · lote 6 (25/12/2026): Living Aquarium, Living Orchard y Secret Recipe Book (presets Milenario,
+     Abuela y Grimorio). Imágenes demo de Higgsfield en assets/heroes-wow/lote6 (PROVENANCE.json).
+     DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true (HEROES_WOW_TEST=1, nunca en Producción).
+     Pendiente del OK visual de Juan por lote. Ver docs/HEROES-WOW-LOTES.md -->
+<main id="hw" hidden>
+  <span class="hw-badge">Ensayo · Preview · lote 6</span>
+  <nav class="hw-nav" aria-label="Escenas">
+    <a href="#acuario">Acuario</a><a href="#huerta">Huerta</a><a href="#libro-milenario">Libro · Milenario</a><a href="#libro-abuela">Libro · Abuela</a><a href="#libro-grimorio">Libro · Grimorio</a>
+  </nav>
+  <section class="hw-hero" id="acuario" data-hero="acuario" aria-label="Living Aquarium">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <p class="hw-scrollhint" aria-hidden="true">Desliza</p>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="huerta" data-hero="huerta" aria-label="Living Orchard">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="libro-milenario" data-hero="libro" data-preset="milenario" aria-label="Secret Recipe Book · Milenario">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="libro-abuela" data-hero="libro" data-preset="abuela" aria-label="Secret Recipe Book · Abuela">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="libro-grimorio" data-hero="libro" data-preset="grimorio" aria-label="Secret Recipe Book · Grimorio">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+</main>
+<div class="hw-gate" id="gate" role="status">Cargando…</div>
+<script src="./heroes-wow.js"></script>
+<script src="./heroes-wow-lote6.js"></script>
+<script>
+(async()=>{
+  const gate=document.getElementById('gate'),main=document.getElementById('hw');
+  const NIL='00000000-0000-4000-8000-000000000000';
+  /* Cualquier error o respuesta dudosa → apagado. */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:NIL,action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){
+    main.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';
+    document.documentElement.dataset.heroes='asleep';
+    return;
+  }
+  gate.remove();main.hidden=false;document.documentElement.dataset.heroes='awake';
+  const q=new URLSearchParams(location.search);
+  const only=q.get('hero');
+  if(only)document.querySelectorAll('.hw-hero').forEach(s=>{if(s.dataset.hero!==only)s.remove()});
+  const brand=(q.get('nombre')||'Casa Ensayo').slice(0,40);
+  const B='./assets/biblioteca/',L='./assets/heroes-wow/lote6/';
+  const sp=names=>Object.fromEntries(names.map(n=>[n,L+n+'.webp']));
+  /* Etiquetas de origen y recetas: datos ficticios de ensayo; cada restaurante pone su lonja, su productor, sus
+     kilómetros y su receta. */
+  const opts={brand,
+    cta:[['Ver la carta','#acuario'],['Reservar mesa','#huerta'],['Pedir a domicilio','#libro-milenario']],
+    media:{
+      acuario:{sea:L+'fondo-mar.webp',grill:L+'brasa.webp',sprites:sp(['dorada','lubina','salmonete','sardina','gamba','pulpo']),
+        dish:B+'pescados/dorada-sal.webp',origin:['Dorada de estero','Pescada hoy · 06:40','Lonja del puerto · 18 km','En la mesa a las 13:30']},
+      huerta:{field:L+'fondo-huerta.webp',sprites:sp(['tomatera-1','tomatera-2','tomatera-3','tomatera-4','albahaca','caja','tomate']),
+        dish:B+'ensaladas/burrata-tomate.webp',producer:'Huerta de Ensayo',origin:['Tomate y albahaca','Cosechado ayer al atardecer','Huerta de Ensayo · 12 km','Productor: Familia Ensayo']},
+      libro:{presets:{
+        milenario:{book:L+'libro-milenario.webp',cuts:[L+'mil-1.webp',L+'mil-2.webp',L+'mil-3.webp'],dish:B+'carnes/cordero-horno.webp'},
+        abuela:{book:L+'libro-abuela.webp',cuts:[L+'abu-1.webp',L+'abu-3.webp',L+'abu-2.webp'],dish:B+'tapas/croquetas-jamon.webp'},
+        grimorio:{book:L+'libro-grimorio.webp',cuts:[L+'gri-1.webp',L+'gri-2.webp',L+'gri-3.webp'],dish:B+'postres/coulant.webp'}}}
+    }};
+  window.heroesWow=[...document.querySelectorAll('.hw-hero')].map(s=>window.HeroesWow.mount(s,{...opts}));
+  await Promise.all(window.heroesWow.map(h=>h&&h.ready));
+  document.documentElement.dataset.heroesReady='1';
+})();
+</script>
+</body>
+</html>
