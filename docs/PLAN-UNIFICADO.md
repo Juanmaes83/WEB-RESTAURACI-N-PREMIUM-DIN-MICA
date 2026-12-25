@@ -26,6 +26,8 @@
 
 > **25/12, noche (3) (Muse 21:30 + OK visual de Juan 21:31):** #331 fusionada (main `27dec43`) y revalidada. Los **19 heroes WOW** están en main, dormidos en Producción. Variable de Preview del lote 6 borrada. Sin comprobar: Safari y móviles reales.
 
+> **25/12, noche (4) (orden de Juan):** toda imagen nueva de cualquier lote va a la biblioteca de la plataforma. Las 28 del lote 6 entran en `catalogo.json` (familia `motor-heroes-wow`, 509 imágenes en total), en una PR en borrador. Falta Muse y el OK de Juan.
+
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
 **Reparto de autoridad** (decidido por Juan el 20/12):

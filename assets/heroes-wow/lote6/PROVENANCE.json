@@ -30,7 +30,9 @@
      "job": "d45ea695-179c-4af5-9113-0a178831eaf2",
      "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191337_d45ea695-179c-4af5-9113-0a178831eaf2.png"
     }
-   }
+   },
+   "es": "Recortable · polaroid de manos amasando",
+   "en": "Cut-out · polaroid of hands kneading"
   },
   "abu-2": {
    "archivo": "assets/heroes-wow/lote6/abu-2.webp",
@@ -52,7 +54,9 @@
     "model": "image_background_remover",
     "job": "7892db9b-9d13-4ef1-90ef-21531758ccc6",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191340_7892db9b-9d13-4ef1-90ef-21531758ccc6.png"
-   }
+   },
+   "es": "Recortable · lavanda y margarita secas",
+   "en": "Cut-out · pressed lavender and daisy"
   },
   "abu-3": {
    "archivo": "assets/heroes-wow/lote6/abu-3.webp",
@@ -74,7 +78,9 @@
     "model": "image_background_remover",
     "job": "a284412b-cbe3-4419-b541-3da19a870bea",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191337_a284412b-cbe3-4419-b541-3da19a870bea.png"
-   }
+   },
+   "es": "Recortable · ficha de receta con washi",
+   "en": "Cut-out · recipe card with washi tape"
   },
   "albahaca": {
    "archivo": "assets/heroes-wow/lote6/albahaca.webp",
@@ -96,7 +102,9 @@
     "model": "image_background_remover",
     "job": "701511a1-afb1-406f-aa6c-61240d029ece",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191328_701511a1-afb1-406f-aa6c-61240d029ece.png"
-   }
+   },
+   "es": "Albahaca (recorte)",
+   "en": "Basil (cut-out)"
   },
   "brasa": {
    "archivo": "assets/heroes-wow/lote6/brasa.webp",
@@ -112,7 +120,9 @@
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190645_fc2bbdf3-2761-443c-821a-75d6712d4991.png",
     "prompt": "Photorealistic close-up of a whole gilt-head sea bream grilling on a cast-iron charcoal grill over glowing embers, golden crisp skin with dark grill marks, small flames and rising smoke, dark restaurant kitchen background, dramatic warm light, shallow depth of field, food photography, no text",
     "aspect_ratio": "16:9"
-   }
+   },
+   "es": "Dorada a la brasa en parrilla",
+   "en": "Sea bream on a charcoal grill"
   },
   "caja": {
    "archivo": "assets/heroes-wow/lote6/caja.webp",
@@ -134,7 +144,9 @@
     "model": "image_background_remover",
     "job": "77607c29-5791-47e2-a03b-c114949e240d",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191252_77607c29-5791-47e2-a03b-c114949e240d.png"
-   }
+   },
+   "es": "Caja de tomates de huerta (recorte)",
+   "en": "Crate of heirloom tomatoes (cut-out)"
   },
   "dorada": {
    "archivo": "assets/heroes-wow/lote6/dorada.webp",
@@ -157,7 +169,9 @@
     "model": "image_background_remover",
     "job": "6a0291ea-f341-4655-84f8-99910dd8968c",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_180109_6a0291ea-f341-4655-84f8-99910dd8968c.png"
-   }
+   },
+   "es": "Dorada (recorte)",
+   "en": "Sea bream (cut-out)"
   },
   "fondo-huerta": {
    "archivo": "assets/heroes-wow/lote6/fondo-huerta.webp",
@@ -173,7 +187,9 @@
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191349_b762b775-2443-4200-b755-0343c86b2a56.png",
     "prompt": "Organic vegetable garden at sunrise, long rows of freshly tilled dark soil in perspective with tiny seedlings, wooden stakes, distant olive trees and gentle green hills, warm golden low sun, clear sky, no people, no buildings, wide shot, photorealistic",
     "aspect_ratio": "16:9"
-   }
+   },
+   "es": "Huerta al amanecer, surcos vacíos",
+   "en": "Vegetable garden at sunrise, empty furrows"
   },
   "fondo-mar": {
    "archivo": "assets/heroes-wow/lote6/fondo-mar.webp",
@@ -189,7 +205,9 @@
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191347_860ebec2-f6f9-4c17-bd7d-fccc6ad005f4.png",
     "prompt": "Underwater Mediterranean seabed seen from inside the water, clear blue water, sunlight rays from the surface, sandy bottom with rocks and swaying posidonia seagrass, depth haze, no fish, no animals, no divers, no people, wide shot, photorealistic",
     "aspect_ratio": "16:9"
-   }
+   },
+   "es": "Fondo marino con posidonia",
+   "en": "Seabed with seagrass"
   },
   "gamba": {
    "archivo": "assets/heroes-wow/lote6/gamba.webp",
@@ -211,7 +229,9 @@
     "model": "image_background_remover",
     "job": "9cf97c8b-1e0a-4723-94a1-8224bcd12d1e",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191128_9cf97c8b-1e0a-4723-94a1-8224bcd12d1e.png"
-   }
+   },
+   "es": "Gamba roja (recorte)",
+   "en": "Red prawn (cut-out)"
   },
   "gri-1": {
    "archivo": "assets/heroes-wow/lote6/gri-1.webp",
@@ -233,7 +253,9 @@
     "model": "image_background_remover",
     "job": "68dbd070-abae-40a2-9d15-c347e1cdad51",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191314_68dbd070-abae-40a2-9d15-c347e1cdad51.png"
-   }
+   },
+   "es": "Recortable · grabado dorado de cacao",
+   "en": "Cut-out · gold cacao engraving"
   },
   "gri-2": {
    "archivo": "assets/heroes-wow/lote6/gri-2.webp",
@@ -255,7 +277,9 @@
     "model": "image_background_remover",
     "job": "9f4c50cd-a46c-4905-9d88-21503e939d1f",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191335_9f4c50cd-a46c-4905-9d88-21503e939d1f.png"
-   }
+   },
+   "es": "Recortable · sello alquímico dorado",
+   "en": "Cut-out · gold alchemical seal"
   },
   "gri-3": {
    "archivo": "assets/heroes-wow/lote6/gri-3.webp",
@@ -277,7 +301,9 @@
     "model": "image_background_remover",
     "job": "84ba5d65-7aa2-4454-be64-ab50838bf870",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191342_84ba5d65-7aa2-4454-be64-ab50838bf870.png"
-   }
+   },
+   "es": "Recortable · llave antigua de latón",
+   "en": "Cut-out · antique brass key"
   },
   "libro-abuela": {
    "archivo": "assets/heroes-wow/lote6/libro-abuela.webp",
@@ -293,7 +319,9 @@
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190642_96e383c3-a9a2-4f86-b1d8-e57791430c30.png",
     "prompt": "Top-down photograph of an open vintage recipe notebook filling the frame, two blank lined pages yellowed with age with a few small food stains, cloth-bound cover edges visible, on a kitchen table with a light dusting of flour, warm morning window light, both pages completely empty with no writing, photorealistic, no text",
     "aspect_ratio": "16:9"
-   }
+   },
+   "es": "Libro · cuaderno de recetas de la abuela, en blanco",
+   "en": "Book · grandmother's recipe notebook, blank"
   },
   "libro-grimorio": {
    "archivo": "assets/heroes-wow/lote6/libro-grimorio.webp",
@@ -309,7 +337,9 @@
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190642_48fdb2b0-678e-46d9-88f1-61cb8b566653.png",
     "prompt": "Top-down photograph of an open black leather chef grimoire filling the frame, two blank dark charcoal pages with gilded page edges and small gold corner ornaments, on a black slate surface, dramatic low-key light, both pages completely empty with no writing, photorealistic, no text",
     "aspect_ratio": "16:9"
-   }
+   },
+   "es": "Libro · grimorio del chef, en blanco",
+   "en": "Book · chef's grimoire, blank"
   },
   "libro-milenario": {
    "archivo": "assets/heroes-wow/lote6/libro-milenario.webp",
@@ -325,7 +355,9 @@
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_190644_ade54369-ecf3-4bda-8d57-b2b28ab4dced.png",
     "prompt": "Top-down photograph of a huge ancient open codex filling the frame, two blank aged parchment pages with faint stains and foxing, worn leather binding visible at the edges, lying on a dark oak table lit by warm candle light, both pages completely empty with no writing and no drawings, photorealistic, no text",
     "aspect_ratio": "16:9"
-   }
+   },
+   "es": "Libro · códice antiguo abierto, en blanco",
+   "en": "Book · ancient open codex, blank"
   },
   "lubina": {
    "archivo": "assets/heroes-wow/lote6/lubina.webp",
@@ -347,7 +379,9 @@
     "model": "image_background_remover",
     "job": "5d5b5eab-36e5-4cec-946e-4dd159c29525",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191123_5d5b5eab-36e5-4cec-946e-4dd159c29525.png"
-   }
+   },
+   "es": "Lubina (recorte)",
+   "en": "Sea bass (cut-out)"
   },
   "mil-1": {
    "archivo": "assets/heroes-wow/lote6/mil-1.webp",
@@ -369,7 +403,9 @@
     "model": "image_background_remover",
     "job": "c93e8971-9aef-43c4-94a8-7c658298a36b",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191322_c93e8971-9aef-43c4-94a8-7c658298a36b.png"
-   }
+   },
+   "es": "Recortable · grabado de romero y tomillo",
+   "en": "Cut-out · rosemary and thyme engraving"
   },
   "mil-2": {
    "archivo": "assets/heroes-wow/lote6/mil-2.webp",
@@ -391,7 +427,9 @@
     "model": "image_background_remover",
     "job": "756de1e8-82b7-42cb-bf6c-999601ede38a",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191346_756de1e8-82b7-42cb-bf6c-999601ede38a.png"
-   }
+   },
+   "es": "Recortable · grabado de olla al fuego",
+   "en": "Cut-out · pot-on-fire engraving"
   },
   "mil-3": {
    "archivo": "assets/heroes-wow/lote6/mil-3.webp",
@@ -413,7 +451,9 @@
     "model": "image_background_remover",
     "job": "b5534735-81de-4926-bc68-d18b41ebbcb8",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191330_b5534735-81de-4926-bc68-d18b41ebbcb8.png"
-   }
+   },
+   "es": "Recortable · sello de lacre con espiga",
+   "en": "Cut-out · wheat wax seal"
   },
   "pulpo": {
    "archivo": "assets/heroes-wow/lote6/pulpo.webp",
@@ -435,7 +475,9 @@
     "model": "image_background_remover",
     "job": "adaf9467-e404-4235-84cf-8af3e4f51bb1",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191200_adaf9467-e404-4235-84cf-8af3e4f51bb1.png"
-   }
+   },
+   "es": "Pulpo (recorte)",
+   "en": "Octopus (cut-out)"
   },
   "salmonete": {
    "archivo": "assets/heroes-wow/lote6/salmonete.webp",
@@ -457,7 +499,9 @@
     "model": "image_background_remover",
     "job": "ca219c6a-836c-4449-ac77-e5f065ec0927",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191124_ca219c6a-836c-4449-ac77-e5f065ec0927.png"
-   }
+   },
+   "es": "Salmonete (recorte)",
+   "en": "Red mullet (cut-out)"
   },
   "sardina": {
    "archivo": "assets/heroes-wow/lote6/sardina.webp",
@@ -479,7 +523,9 @@
     "model": "image_background_remover",
     "job": "6b1cd77b-ffbe-4a61-bcf5-8a348090b4d2",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191123_6b1cd77b-ffbe-4a61-bcf5-8a348090b4d2.png"
-   }
+   },
+   "es": "Sardina (recorte)",
+   "en": "Sardine (cut-out)"
   },
   "tomate": {
    "archivo": "assets/heroes-wow/lote6/tomate.webp",
@@ -501,7 +547,9 @@
     "model": "image_background_remover",
     "job": "78084bac-53ff-4e98-993e-0f3e99df31a0",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191147_78084bac-53ff-4e98-993e-0f3e99df31a0.png"
-   }
+   },
+   "es": "Tomate (recorte)",
+   "en": "Tomato (cut-out)"
   },
   "tomatera-1": {
    "archivo": "assets/heroes-wow/lote6/tomatera-1.webp",
@@ -523,7 +571,9 @@
     "model": "image_background_remover",
     "job": "865345d7-92e6-452c-bcb4-a8c0908b0da6",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191128_865345d7-92e6-452c-bcb4-a8c0908b0da6.png"
-   }
+   },
+   "es": "Tomatera · plántula (recorte)",
+   "en": "Tomato plant · seedling (cut-out)"
   },
   "tomatera-2": {
    "archivo": "assets/heroes-wow/lote6/tomatera-2.webp",
@@ -545,7 +595,9 @@
     "model": "image_background_remover",
     "job": "f67b3d1b-b9e5-4dbc-ac5b-e4b78bea960c",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191131_f67b3d1b-b9e5-4dbc-ac5b-e4b78bea960c.png"
-   }
+   },
+   "es": "Tomatera · mata joven (recorte)",
+   "en": "Tomato plant · young (cut-out)"
   },
   "tomatera-3": {
    "archivo": "assets/heroes-wow/lote6/tomatera-3.webp",
@@ -567,7 +619,9 @@
     "model": "image_background_remover",
     "job": "5d6281cd-d187-4f93-9b0b-acce35dbc078",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191134_5d6281cd-d187-4f93-9b0b-acce35dbc078.png"
-   }
+   },
+   "es": "Tomatera · flor y tomate verde (recorte)",
+   "en": "Tomato plant · flowers and green fruit (cut-out)"
   },
   "tomatera-4": {
    "archivo": "assets/heroes-wow/lote6/tomatera-4.webp",
@@ -589,7 +643,9 @@
     "model": "image_background_remover",
     "job": "c6e00581-4072-4553-ae4e-764126945c4e",
     "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261225_191139_c6e00581-4072-4553-ae4e-764126945c4e.png"
-   }
+   },
+   "es": "Tomatera · tomate maduro (recorte)",
+   "en": "Tomato plant · ripe fruit (cut-out)"
   }
  }
 }

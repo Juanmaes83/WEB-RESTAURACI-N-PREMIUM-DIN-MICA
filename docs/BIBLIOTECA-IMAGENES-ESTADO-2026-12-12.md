@@ -1,5 +1,7 @@
 # Biblioteca de imágenes DEMO · estado al cortar la sesión (12/12/2026)
 
+> **25/12/2026 (noche), orden de Juan:** cualquier imagen nueva de cualquier lote o motor va a la biblioteca. El catálogo (`catalogo.json`, regenerado con `scripts/build-demo-presets.py`) incluye ya la familia `motor-heroes-wow`: las 28 imágenes de Higgsfield del lote 6 de heroes WOW, con nombre, job, modelo y enlace a su `PROVENANCE.md`. También entra `motor-hero` (dos imágenes de LÚMINA que existían y no estaban catalogadas). Total: 509 imágenes. Si la carpeta de un motor trae `PROVENANCE.json` con `piezas`, el script toma de ahí el job y el nombre.
+
 Todas las imágenes: Nano Banana 2 (Higgsfield), DEMO, prompts exactos y job ids en
 `assets/biblioteca/_procedencia/` (`trabajos.json` = prompt del manifiesto salvo los de
 `prompts-corregidos-y-descartes.json`, que manda; ahí están también las versiones descartadas y por qué).
