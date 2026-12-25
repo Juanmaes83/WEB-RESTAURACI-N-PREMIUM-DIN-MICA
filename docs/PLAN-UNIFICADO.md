@@ -22,6 +22,8 @@
 > **25/12, noche:** los 13 heroes de la lista están en PR en borrador y dormidos: lote 2 **#327**, lote 3 **#328**, lote 4 **#329** y lote 5 **#330**. Las tres últimas salen de la rama de #327, así que se fusiona primero esa. Cada PR está encendida solo en su rama de Preview. Faltan el OK visual de Juan por lote y los 2 heroes por nombrar hasta 18.
 > **25/12, noche (Muse 16:41 + OK visual de Juan):** fusionadas #327, #328, #329 y #330, revalidando tras cada una. Main `972f038`, con los 16 heroes WOW dormidos en Producción. Variables de Preview borradas. Siguiente: lote 6 con Living Aquarium y Living Orchard (los que faltan hasta 18).
 
+> **25/12, noche (2) (documento madre 18:56 y OK de Juan a las 19:06):** el total pasa a 19 heroes WOW con **Secret Recipe Book**. El lote 6 (#331, borrador, dormido) trae Living Aquarium, Living Orchard y Secret Recipe Book con sus presets Milenario, Abuela y Grimorio, y 28 imágenes nuevas de Higgsfield con procedencia. Pendiente: CI, el OK visual de Juan y Muse. Producción sigue dormida.
+
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
 **Reparto de autoridad** (decidido por Juan el 20/12):
