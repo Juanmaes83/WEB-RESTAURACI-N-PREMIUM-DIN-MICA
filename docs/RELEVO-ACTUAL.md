@@ -164,3 +164,7 @@ Consultar RELEVO-PILOTO-11-18.md y RELEVO-OLAS-2026-12-15.md para pruebas anteri
 Autorizada el 15/12/2026. Base main 3805cfd. #189–#193 cerradas sin fusionar y con ramas conservadas. Se recuperó solo el refuerzo SQL de #189. Quedan fuera mapa (#190), coherencia de restauración (#191), redes (#192 con conflictos) y mensajería (#193).
 
 [Pruebas, intervención, reversión y segundo factor](PUBLICACION-05.md). Tres controles y dos pruebas SQL en PostgreSQL desechable correctos. Restauración con medios ficticios y monitor local correctos en ambos modos. Sin acceso administrativo autenticado a Supabase ni Vercel en esta sesión. Próximo paso, verificar el sandbox de 01 y respaldarlo antes de aplicar nada. Pendientes los ensayos reales, avisos, MFA y aprobación visual. 05 abierta. Mantener bloqueadas 08 → 09 → 27, 14, 15 y 31.
+
+## The Table · primera propuesta de reservas
+
+Rama codex/the-table desde 3805cfd. [Reproducción, evidencias y revisión pendiente](THE-TABLE.md). Separada de la ficha 05. No se ha habilitado la disponibilidad simulada por defecto. En la PR #198 están las cuatro variantes de portada y Visita. Revisar visualmente las cuatro antes de elegir una. La ficha 05 permanece separada.
