@@ -13,16 +13,16 @@ El lote 1 (Portal QR, Levitating Banquet y Pizza Cyclone) está fusionado y desc
 
 ## Plan de lotes
 
-Son 18 en total, según Juan. La lista de Muse tiene 16. Los dos que faltan **están por nombrar** (decisión de Juan).
+Son 18 en total, según Juan. La lista de Muse tiene 16. Juan añadió los dos que faltaban el 25/12 (documento madre): **17 Living Aquarium** (acuario o mar vivo con pescados y mariscos en movimiento natural; se pescan, se cocinan y se sirven) y **18 Living Orchard** (huerta y campo vivos: crecimiento, recolección, productor, procedencia, cocina y plato).
 
 | Lote | Heroes | Estado |
 |---|---|---|
 | 1 | Portal QR, Levitating Banquet, Pizza Cyclone | Fusionado (#324) |
-| 2 | Fire Cathedral, Ocean in the Room, Burger Big Bang | En PR, dormido |
-| 3 | Coffee Eclipse, Vermut Solar, Champagne Supernova, Dessert Kaleidoscope | En PR, dormido (apilada sobre el lote 2) |
-| 4 | Neon Night Market, Four Seasons in a Glass, Bakery Sunrise | Pendiente |
+| 2 | Fire Cathedral, Ocean in the Room, Burger Big Bang | Fusionado (#327), dormido |
+| 3 | Coffee Eclipse, Vermut Solar, Champagne Supernova, Dessert Kaleidoscope | Fusionado (#328), dormido |
+| 4 | Neon Night Market, Four Seasons in a Glass, Bakery Sunrise | En PR, dormido (#329) |
 | 5 | Fresh Avalanche, Invisible Chef, Liquid Typography | Pendiente |
-| 6 | Los dos que faltan hasta 18 | Por nombrar |
+| 6 | Living Aquarium, Living Orchard | Pendiente |
 
 ## Motor
 
@@ -36,7 +36,7 @@ Las tres escenas del lote 1 no cambian, y su prueba sigue pasando 10/10.
 
 Página de ensayo `heroes-wow-lote2.html`, con `noindex`. Admite `?hero=catedral|oceano|bigbang` y `?nombre=…`.
 
-**Encendido solo en la Preview de la rama `hero/wow-lote-2`:** variable de Vercel `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar #327. Producción no la tiene.
+**Encendido solo en la Preview de la rama `hero/wow-lote-2`:** variable de Vercel `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Borrada al fusionar #327 (25/12). Producción no la tiene.
 
 | Escena | Para quién | Qué pasa al bajar |
 |---|---|---|
@@ -71,7 +71,7 @@ Las capturas salen en `tests/screenshots/heroes-wow-lote2/`.
 
 Página de ensayo `heroes-wow-lote3.html`, con `noindex`. Admite `?hero=eclipse|vermut|supernova|caleidoscopio` y `?nombre=…`. Usa el registro del motor, así que la rama sale de la del lote 2. Si el lote 2 se fusiona antes, solo queda el diff propio.
 
-**Encendido solo en la Preview de la rama `hero/wow-lote-3`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar. Producción no la tiene.
+**Encendido solo en la Preview de la rama `hero/wow-lote-3`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12 y borrada al fusionar #328 (25/12). Producción no la tiene.
 
 | Escena | Para quién | Qué pasa al bajar |
 |---|---|---|
@@ -105,3 +105,37 @@ Página de ensayo `heroes-wow-lote3.html`, con `noindex`. Admite `?hero=eclipse|
 11. Movimiento reducido.
 
 Las capturas salen en `tests/screenshots/heroes-wow-lote3/`.
+
+## Lote 4 · Neon Night Market, Four Seasons in a Glass y Bakery Sunrise
+
+Página de ensayo `heroes-wow-lote4.html`, con `noindex`. Admite `?hero=mercado|estaciones|amanecer` y `?nombre=…`. La rama sale de la del lote 2, por el registro del motor, y no depende del lote 3.
+
+**Encendido solo en la Preview de la rama `hero/wow-lote-4`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar. Producción no la tiene.
+
+| Escena | Para quién | Qué pasa al bajar |
+|---|---|---|
+| **Neon Night Market** | Comida callejera, asiático, mexicano, cocina hasta tarde | Una calle de noche bajo la lluvia. Los rótulos de neón de seis puestos (ramen, tacos, gyoza, sushi, dim sum y noodles) se encienden uno a uno, con guirnaldas de bombillas, la cocina encendida y su reflejo en el asfalto mojado. La cámara avanza entre los puestos, cada uno lanza su plato hacia nosotros, y al final llegamos al mostrador de la casa: rótulo con su nombre y ramen humeante. |
+| **Four Seasons in a Glass** | Coctelería, barra de temporada | Una copa en el centro y el año pasando alrededor: primavera (pétalos y menta, mojito), verano (sol y destellos, spritz), otoño (hojas que caen, old fashioned) e invierno (nieve, espresso martini). Cada cóctel sube desde la base como un líquido sobre el anterior. Al final, las cuatro copas en fila con su estación. |
+| **Bakery Sunrise** | Panadería, obrador, desayunos | De noche en un campo de trigo. Asoma por el horizonte un sol que es una hogaza: sale cruda y se dora mientras sube y amanece. El cielo pasa de azul noche a naranja y a mañana; las espigas se mecen, cruza una bandada, flota la harina y al final sube al frente la bandeja de croissants recién horneados, con su vapor. |
+
+- **Móvil:** escena arriba, textos abajo, sin desbordes.
+- **Movimiento reducido:** composición final quieta, con su llamada a la acción.
+
+**Medios (ya estaban en el repo, con procedencia; no se ha generado nada para este lote):**
+- `assets/biblioteca/`: `asiatico/ramen-tonkotsu`, `picante/tacos-pastor-sin-plato`, `asiatico-compartir/gyozas` y `siu-mai`, `sushi/nigiri-salmon-sin-plato`, `internacional/pad-thai`, y los cuatro cócteles de `bebidas-cocteles/`. Ver el `PROVENANCE.md` de cada carpeta.
+- `assets/oven-journey/pan-crudo`, `pan-horneado` y `croissant-horneado`: demo generada para Class 52; el horneado está registrado sobre el crudo, por eso el fundido encaja. Ver `assets/oven-journey/PROVENANCE.json`.
+- Neón, puestos, lluvia, estaciones, trigo, pájaros y harina: dibujados en canvas.
+
+**Pruebas:** `node tests/heroes-wow-lote4-e2e.mjs`, 11 comprobaciones, que ejecuta el workflow `heroes-wow-lote4.yml`.
+1. Interruptor.
+2. Apagado con `enabled:false` y con error del servidor.
+3. El registro no pisa escenas existentes.
+4. **Mercado:** 0 y luego 6 rótulos encendidos, y el puesto de la casa al final.
+5. **Estaciones:** las cuatro estaciones en orden y las cuatro copas en fila.
+6. **Amanecer:** de noche a mañana, la hogaza pasa de cruda a horneada, y la bandeja al final.
+7. Scroll real.
+8. Sin errores de consola.
+9. Móvil a 390 px.
+10. Movimiento reducido.
+
+Las capturas salen en `tests/screenshots/heroes-wow-lote4/`.
