@@ -21,7 +21,7 @@ Son 18 en total, según Juan. La lista de Muse tiene 16. Juan añadió los dos q
 | 2 | Fire Cathedral, Ocean in the Room, Burger Big Bang | Fusionado (#327), dormido |
 | 3 | Coffee Eclipse, Vermut Solar, Champagne Supernova, Dessert Kaleidoscope | Fusionado (#328), dormido |
 | 4 | Neon Night Market, Four Seasons in a Glass, Bakery Sunrise | Fusionado (#329), dormido |
-| 5 | Fresh Avalanche, Invisible Chef, Liquid Typography | En PR, dormido (#330) |
+| 5 | Fresh Avalanche, Invisible Chef, Liquid Typography | Fusionado (#330), dormido |
 | 6 | Living Aquarium, Living Orchard | Pendiente |
 
 ## Motor
@@ -144,7 +144,7 @@ Las capturas salen en `tests/screenshots/heroes-wow-lote4/`.
 
 Página de ensayo `heroes-wow-lote5.html`, con `noindex`. Admite `?hero=avalancha|chef|liquido` y `?nombre=…`. La rama sale de la del lote 2, por el registro del motor, y no depende de los lotes 3 y 4.
 
-**Encendido solo en la Preview de la rama `hero/wow-lote-5`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar. Producción no la tiene.
+**Encendido solo en la Preview de la rama `hero/wow-lote-5`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12 y borrada al fusionar #330 (25/12). Producción no la tiene.
 
 | Escena | Para quién | Qué pasa al bajar |
 |---|---|---|

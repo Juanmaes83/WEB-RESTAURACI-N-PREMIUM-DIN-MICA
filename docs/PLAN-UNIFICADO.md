@@ -20,6 +20,7 @@
 > **25/12, tarde (orden de Juan):** Preview de #198 relanzada (5/5 en verde) y **#198 fusionada** (`a0c1b92`): The Table ya está en la portada pública. Producción `j9t9pmdi7` dormida en lo demás, humo 15/15.
 > **25/12, 15:31 (orden de Juan):** se siguen los 13 heroes WOW que faltan, por lotes, dormidos y con OK visual por lote; en total serán 18 (faltan 2 por nombrar). Lote 2 en **#327** y lote 3 en **#328** (apilada), los dos en borrador y encendidos solo en la Preview de su rama ([`HEROES-WOW-LOTES.md`](HEROES-WOW-LOTES.md)).
 > **25/12, noche:** los 13 heroes de la lista están en PR en borrador y dormidos: lote 2 **#327**, lote 3 **#328**, lote 4 **#329** y lote 5 **#330**. Las tres últimas salen de la rama de #327, así que se fusiona primero esa. Cada PR está encendida solo en su rama de Preview. Faltan el OK visual de Juan por lote y los 2 heroes por nombrar hasta 18.
+> **25/12, noche (Muse 16:41 + OK visual de Juan):** fusionadas #327, #328, #329 y #330, revalidando tras cada una. Main `972f038`, con los 16 heroes WOW dormidos en Producción. Variables de Preview borradas. Siguiente: lote 6 con Living Aquarium y Living Orchard (los que faltan hasta 18).
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
