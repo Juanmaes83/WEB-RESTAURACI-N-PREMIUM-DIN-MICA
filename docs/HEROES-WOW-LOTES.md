@@ -71,7 +71,7 @@ Las capturas salen en `tests/screenshots/heroes-wow-lote2/`.
 
 Página de ensayo `heroes-wow-lote3.html`, con `noindex`. Admite `?hero=eclipse|vermut|supernova|caleidoscopio` y `?nombre=…`. Usa el registro del motor, así que la rama sale de la del lote 2. Si el lote 2 se fusiona antes, solo queda el diff propio.
 
-**Encendido solo en la Preview de la rama `hero/wow-lote-3`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama. Se borra al fusionar o cerrar.
+**Encendido solo en la Preview de la rama `hero/wow-lote-3`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar. Producción no la tiene.
 
 | Escena | Para quién | Qué pasa al bajar |
 |---|---|---|
