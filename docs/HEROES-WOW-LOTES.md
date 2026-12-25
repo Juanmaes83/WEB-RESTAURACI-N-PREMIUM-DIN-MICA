@@ -8,6 +8,7 @@ El lote 1 (Portal QR, Levitating Banquet y Pizza Cyclone) está fusionado y desc
 - Va en su propia rama y su propia PR, con sus ficheros: `heroes-wow-loteN.js`, `heroes-wow-loteN.html`, `tests/heroes-wow-loteN-e2e.mjs` y `.github/workflows/heroes-wow-loteN.yml`.
 - Se apaga y se enciende con el mismo interruptor del lote 1, `heroes-status`: solo con `HEROES_WOW_TEST=1` y nunca en Producción. Para la Preview se crea la variable solo para la rama del lote y se borra al fusionar o cerrar.
 - No se fusiona sin el CI oficial en verde **y** el OK visual de Juan sobre ese lote.
+- **Cualquier imagen nueva de cualquier lote va a la biblioteca de la plataforma** (orden de Juan del 25/12, noche). Se guarda en `assets/<motor>/…` con su `PROVENANCE.json`, que lleva prompt, job y nombre en castellano y en inglés. Después se regenera `assets/biblioteca/catalogo.json` con `python -I scripts/build-demo-presets.py`, y así sale en la Biblioteca de imágenes del Studio y en el selector de medios, con su job y su procedencia. Los lotes 1 a 5 no generaron imágenes. Las 28 del lote 6 están en la familia `motor-heroes-wow`.
 
 **Especificación:** Muse dio los nombres y el criterio («nivel espectacular y variado, escena hero a pantalla completa»). El detalle que cita («asignados por negocio en documento madre local») no está en el documento madre ni en el pack ni en el repo. Cada escena se ha diseñado a partir de su nombre y del tipo de local que sugiere.
 
