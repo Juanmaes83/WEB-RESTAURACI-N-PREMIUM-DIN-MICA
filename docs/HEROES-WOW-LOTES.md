@@ -36,6 +36,8 @@ Las tres escenas del lote 1 no cambian, y su prueba sigue pasando 10/10.
 
 Página de ensayo `heroes-wow-lote2.html`, con `noindex`. Admite `?hero=catedral|oceano|bigbang` y `?nombre=…`.
 
+**Encendido solo en la Preview de la rama `hero/wow-lote-2`:** variable de Vercel `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar #327. Producción no la tiene.
+
 | Escena | Para quién | Qué pasa al bajar |
 |---|---|---|
 | **Fire Cathedral** | Asador, brasa | A oscuras, una sola brasa en el altar. El fuego trepa por las columnas y cierra siete arcos apuntados de llama viva, con su reflejo en el suelo de piedra. La cámara recorre la nave, se enciende un rosetón de fuego al fondo y en el altar sube el chuletón sobre la parrilla. |
