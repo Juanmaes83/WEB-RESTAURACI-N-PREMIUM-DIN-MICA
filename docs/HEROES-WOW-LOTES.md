@@ -20,8 +20,8 @@ Son 18 en total, según Juan. La lista de Muse tiene 16. Juan añadió los dos q
 | 1 | Portal QR, Levitating Banquet, Pizza Cyclone | Fusionado (#324) |
 | 2 | Fire Cathedral, Ocean in the Room, Burger Big Bang | Fusionado (#327), dormido |
 | 3 | Coffee Eclipse, Vermut Solar, Champagne Supernova, Dessert Kaleidoscope | Fusionado (#328), dormido |
-| 4 | Neon Night Market, Four Seasons in a Glass, Bakery Sunrise | En PR, dormido (#329) |
-| 5 | Fresh Avalanche, Invisible Chef, Liquid Typography | Pendiente |
+| 4 | Neon Night Market, Four Seasons in a Glass, Bakery Sunrise | Fusionado (#329), dormido |
+| 5 | Fresh Avalanche, Invisible Chef, Liquid Typography | En PR, dormido (#330) |
 | 6 | Living Aquarium, Living Orchard | Pendiente |
 
 ## Motor
@@ -110,7 +110,7 @@ Las capturas salen en `tests/screenshots/heroes-wow-lote3/`.
 
 Página de ensayo `heroes-wow-lote4.html`, con `noindex`. Admite `?hero=mercado|estaciones|amanecer` y `?nombre=…`. La rama sale de la del lote 2, por el registro del motor, y no depende del lote 3.
 
-**Encendido solo en la Preview de la rama `hero/wow-lote-4`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar. Producción no la tiene.
+**Encendido solo en la Preview de la rama `hero/wow-lote-4`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12 y borrada al fusionar #329 (25/12). Producción no la tiene.
 
 | Escena | Para quién | Qué pasa al bajar |
 |---|---|---|
@@ -139,3 +139,37 @@ Página de ensayo `heroes-wow-lote4.html`, con `noindex`. Admite `?hero=mercado|
 10. Movimiento reducido.
 
 Las capturas salen en `tests/screenshots/heroes-wow-lote4/`.
+
+## Lote 5 · Fresh Avalanche, Invisible Chef y Liquid Typography
+
+Página de ensayo `heroes-wow-lote5.html`, con `noindex`. Admite `?hero=avalancha|chef|liquido` y `?nombre=…`. La rama sale de la del lote 2, por el registro del motor, y no depende de los lotes 3 y 4.
+
+**Encendido solo en la Preview de la rama `hero/wow-lote-5`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar. Producción no la tiene.
+
+| Escena | Para quién | Qué pasa al bajar |
+|---|---|---|
+| **Fresh Avalanche** | Ensaladas, bowls, cocina saludable | Una cordillera nevada en calma. De la cumbre se desprende una avalancha, pero de ingredientes: 150 piezas de hoja, tomate cherry, pepino, limón, rábano y granada bajan rodando entre una bruma helada y caen, una a una, en el cuenco. Cuando se asienta la última aparece la ensalada real, con destellos de frescor. |
+| **Invisible Chef** | Alta cocina, cocina de autor, menú degustación | Un pase oscuro con un foco y un plato vacío. La harina en el aire se posa sobre algo que no se ve y dibuja a un cocinero, con gorro, brazos y delantal. Sus manos invisibles colocan las siete piezas en el plato (tres lomos de lubina, dos cítricos y dos hojas). Al terminar, la harina se va con el aire y queda el plato servido. |
+| **Liquid Typography** | Marca de la casa, vinoteca, aceite, chocolate | La palabra «SABOR», enorme y vacía. Se llena de aceite de oliva que sube con su oleaje y sus burbujas; el líquido se agita y se vuelve chocolate, y después vino. Gotea por la base de las letras y, al final, el vino se vacía de la palabra y cae en un hilo hasta la copa. La palabra se configura (`media.liquido.word`). |
+
+- **Móvil:** escena arriba, textos abajo, sin desbordes; la copa queda bajo la palabra.
+- **Movimiento reducido:** composición final quieta, con su llamada a la acción.
+
+**Medios (ya estaban en el repo, con procedencia; no se ha generado nada para este lote):**
+- `assets/biblioteca/picante/ensalada-verde-sin-plato` y `bebidas-vinos/copa-tinto`: demo generada; ver el `PROVENANCE.md` de cada carpeta.
+- `assets/staged-plating/marea/` (plato, tres lomos, dos cítricos y dos hojas): piezas de Class 27 renderizadas en el propio proyecto con Blender (`scripts/staged-plating/render-pieces.py`), con la misma cámara y luz. El tamaño de cada pieza sale de su `manifest.json`, en unidades del plato.
+- Montañas, ingredientes de la avalancha, bruma, harina, foco, líquido y gotas: dibujados en canvas.
+
+**Pruebas:** `node tests/heroes-wow-lote5-e2e.mjs`, 11 comprobaciones, que ejecuta el workflow `heroes-wow-lote5.yml`.
+1. Interruptor.
+2. Apagado con `enabled:false` y con error del servidor.
+3. El registro no pisa escenas existentes.
+4. **Avalancha:** 0, algunas y 150 piezas caídas, y cuenco final.
+5. **Chef:** la figura de harina aparece y se va; 0, algunas y 7 piezas colocadas.
+6. **Líquido:** se llena, aceite, chocolate y vino, y se vacía en la copa.
+7. Scroll real.
+8. Sin errores de consola.
+9. Móvil a 390 px.
+10. Movimiento reducido.
+
+Las capturas salen en `tests/screenshots/heroes-wow-lote5/`.
