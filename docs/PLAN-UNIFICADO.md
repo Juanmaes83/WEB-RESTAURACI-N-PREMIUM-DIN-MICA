@@ -18,6 +18,7 @@
 > **24/12, 23:07 (OK de Juan):** **#323 fusionada** (`fe03c30`), Producción `69vagpk84` dormida, humo 14/14. **Heroes WOW** (Portal QR, Levitating Banquet, Pizza Cyclone) construidos y dormidos en **#324** (borrador, 12/12 en verde), encendidos solo en la Preview de su rama ([`HEROES-WOW.md`](HEROES-WOW.md)). Ningún hero se fusiona sin el OK visual de Juan. Abiertas: #198 (visto visual) y #324 (visto visual).
 > **25/12, 14:22 (Muse 14:20 + OK visual de Juan):** **#324 fusionada** (`fb43899`): Heroes WOW en `main`, dormidos; Producción `p85oc9wtu`, humo 15/15; variable `HEROES_WOW_TEST` borrada. **#325 fusionada** (`8810812`), Producción `jf187ectv`, humo 15/15. **#198** con el conflicto resuelto (`be87639`) y CI en verde, pero su Preview de Vercel falló por infraestructura (`BUILD_EXCEEDED_MAXIMUM_TIME`): no se fusiona ni se relanza sin la orden de Juan. Cambia la portada pública.
 > **25/12, tarde (orden de Juan):** Preview de #198 relanzada (5/5 en verde) y **#198 fusionada** (`a0c1b92`): The Table ya está en la portada pública. Producción `j9t9pmdi7` dormida en lo demás, humo 15/15.
+> **25/12, 15:31 (orden de Juan):** se siguen los 13 heroes WOW que faltan, por lotes, dormidos y con OK visual por lote; en total serán 18 (faltan 2 por nombrar). Lote 2 en **#327** y lote 3 en **#328** (apilada), los dos en borrador y encendidos solo en la Preview de su rama ([`HEROES-WOW-LOTES.md`](HEROES-WOW-LOTES.md)).
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
