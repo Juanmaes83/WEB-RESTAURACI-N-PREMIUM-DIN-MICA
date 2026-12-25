@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Heroes WOW · lote 5 · ensayo</title>
+<link rel="stylesheet" href="./heroes-wow.css">
+</head>
+<body>
+<!-- Heroes WOW · lote 5 (25/12/2026): Fresh Avalanche, Invisible Chef y Liquid Typography.
+     DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true (HEROES_WOW_TEST=1, nunca en Producción).
+     Pendiente del OK visual de Juan por lote. Ver docs/HEROES-WOW-LOTES.md -->
+<main id="hw" hidden>
+  <span class="hw-badge">Ensayo · Preview · lote 5</span>
+  <nav class="hw-nav" aria-label="Escenas">
+    <a href="#avalancha">Fresh Avalanche</a><a href="#chef">Invisible Chef</a><a href="#liquido">Liquid Typography</a>
+  </nav>
+  <section class="hw-hero" id="avalancha" data-hero="avalancha" aria-label="Fresh Avalanche">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <p class="hw-scrollhint" aria-hidden="true">Desliza</p>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="chef" data-hero="chef" aria-label="Invisible Chef">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="liquido" data-hero="liquido" aria-label="Liquid Typography">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+</main>
+<div class="hw-gate" id="gate" role="status">Cargando…</div>
+<script src="./heroes-wow.js"></script>
+<script src="./heroes-wow-lote5.js"></script>
+<script>
+(async()=>{
+  const gate=document.getElementById('gate'),main=document.getElementById('hw');
+  const NIL='00000000-0000-4000-8000-000000000000';
+  /* Cualquier error o respuesta dudosa → apagado. */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:NIL,action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){
+    main.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';
+    document.documentElement.dataset.heroes='asleep';
+    return;
+  }
+  gate.remove();main.hidden=false;document.documentElement.dataset.heroes='awake';
+  const q=new URLSearchParams(location.search);
+  const only=q.get('hero');
+  if(only)document.querySelectorAll('.hw-hero').forEach(s=>{if(s.dataset.hero!==only)s.remove()});
+  const brand=(q.get('nombre')||'Casa Ensayo').slice(0,40);
+  const B='./assets/biblioteca/',P='./assets/staged-plating/marea/';
+  const opts={brand,
+    cta:[['Ver la carta','#avalancha'],['Reservar mesa','#chef']],
+    media:{
+      avalancha:{salad:B+'picante/ensalada-verde-sin-plato.webp'},
+      /* piezas de Class 27 (render propio en Blender): tamaño en unidades del manifiesto y sitio en el plato (u, unidades desde el centro) */
+      chef:{plate:P+'plate.webp',pieces:[
+        {src:P+'fish-a.webp',units:[6.278,2.681],u:[0,-.6]},{src:P+'fish-b.webp',units:[5.764,2.333],u:[-3.2,.9],rot:-.12},
+        {src:P+'fish-c.webp',units:[5.514,2.611],u:[3.1,1.1],rot:.1},{src:P+'citrus-a.webp',units:[5.653,3.764],u:[-6,-1.6]},
+        {src:P+'citrus-b.webp',units:[4.833,3.278],u:[5.8,-1.9]},{src:P+'leaf-a.webp',units:[3.542,3.292],u:[-1.6,-2.8]},
+        {src:P+'leaf-b.webp',units:[3.139,2.792],u:[1.9,-2.6]}]},
+      liquido:{word:'SABOR',glass:B+'bebidas-vinos/copa-tinto.webp'}
+    }};
+  window.heroesWow=[...document.querySelectorAll('.hw-hero')].map(s=>window.HeroesWow.mount(s,{...opts}));
+  await Promise.all(window.heroesWow.map(h=>h&&h.ready));
+  document.documentElement.dataset.heroesReady='1';
+})();
+</script>
+</body>
+</html>
