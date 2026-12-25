@@ -2,7 +2,7 @@
 
 Encargo: OK de Juan 24/12/2026 18:03 («priorizar hero WOW Portal QR, Levitating Banquet y Pizza Cyclone, Preview dormidos, OK visual antes de fusionar») y 23:07 («construir … Preview dormidos»).
 
-**Estado:** primera versión, en rama y **dormida**. No se fusiona sin CI en verde **y** el OK visual de Juan. No toca la portada, el Studio, los cobros ni los datos.
+**Estado:** fusionada en `main` el 25/12 (#324, `fb43899`) tras la auditoría de Muse (25/12 14:20) y el OK visual de Juan (25/12 14:22). Sigue **dormida**: en Producción la página se sirve pero solo muestra el aviso de «no disponible». No toca la portada, el Studio, los cobros ni los datos.
 
 ## Dónde se ve
 
@@ -13,7 +13,7 @@ Encargo: OK de Juan 24/12/2026 18:03 («priorizar hero WOW Portal QR, Levitating
 
 - La página pregunta a `/api/quotes` por `action:'heroes-status'`. Esa acción vive en la función que ya existía, `server/commerce-http.mjs`: no hay función nueva.
 - Solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción: `heroesEnabled = HEROES_WOW_TEST==='1' && VERCEL_ENV!=='production'`.
-- Encendido solo en la Preview de la rama `hero/wow-portal-banquet-cyclone`: variable de Vercel `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 24/12. Hay que borrarla al fusionar o cerrar la PR. Producción no la tiene.
+- Encendido solo en la Preview de la rama `hero/wow-portal-banquet-cyclone`: variable de Vercel `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 24/12 y **borrada el 25/12** al fusionar #324. Ahora no está encendida en ningún entorno; para volver a verla hay que crear de nuevo la variable para una rama de Preview. Producción nunca la ha tenido.
 - Si la respuesta es `enabled:false`, un error o algo dudoso, la página se queda apagada: «Ensayo interno: no disponible en este entorno».
 
 ## Las tres escenas
@@ -66,5 +66,5 @@ Las capturas deterministas por progreso salen en `tests/screenshots/heroes-wow/`
 
 ## Pendiente (no hecho a propósito)
 
-- **OK visual de Juan.** Hasta tenerlo, no se lleva al Studio (`modules.*`) ni a la portada, y no se añaden presets por vertical.
+- **OK visual de Juan:** dado el 25/12 14:22 y fusionada. Todavía no se ha llevado al Studio (`modules.*`) ni a la portada, ni hay presets por vertical: eso necesita un encargo nuevo.
 - **Siguientes de la lista de Muse:** Burger Big Bang, Fire Cathedral y Ocean in the Room.

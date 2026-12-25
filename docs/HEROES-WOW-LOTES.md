@@ -22,7 +22,7 @@ Son 18 en total, según Juan. La lista de Muse tiene 16. Juan añadió los dos q
 | 3 | Coffee Eclipse, Vermut Solar, Champagne Supernova, Dessert Kaleidoscope | Fusionado (#328), dormido |
 | 4 | Neon Night Market, Four Seasons in a Glass, Bakery Sunrise | Fusionado (#329), dormido |
 | 5 | Fresh Avalanche, Invisible Chef, Liquid Typography | Fusionado (#330), dormido |
-| 6 | Living Aquarium, Living Orchard, Secret Recipe Book (Milenario, Abuela, Grimorio) | En PR borrador, dormido; falta el OK visual de Juan |
+| 6 | Living Aquarium, Living Orchard, Secret Recipe Book (Milenario, Abuela, Grimorio) | Fusionado (#331), dormido |
 
 ## Motor
 
@@ -144,7 +144,7 @@ Las capturas salen en `tests/screenshots/heroes-wow-lote4/`.
 
 Página de ensayo `heroes-wow-lote5.html`, con `noindex`. Admite `?hero=avalancha|chef|liquido` y `?nombre=…`. La rama sale de la del lote 2, por el registro del motor, y no depende de los lotes 3 y 4.
 
-**Encendido solo en la Preview de la rama `hero/wow-lote-5`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar. Producción no la tiene.
+**Encendido solo en la Preview de la rama `hero/wow-lote-5`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12 y borrada al fusionar #330 (25/12). Producción no la tiene.
 
 | Escena | Para quién | Qué pasa al bajar |
 |---|---|---|
@@ -178,7 +178,7 @@ Las capturas salen en `tests/screenshots/heroes-wow-lote5/`.
 
 Página de ensayo `heroes-wow-lote6.html`, con `noindex`. Admite `?hero=acuario|huerta|libro` y `?nombre=…`. Con `?hero=libro` salen las tres pieles del libro. La rama sale de `main` (`972f038`), con los lotes 1 a 5 ya fusionados.
 
-**Encendido solo en la Preview de la rama `hero/wow-lote-6`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12. Se borra al fusionar o cerrar. Producción no la tiene.
+**Encendido solo en la Preview de la rama `hero/wow-lote-6`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama, creada el 25/12 y borrada al fusionar #331 (25/12, tras la auditoría de Muse de las 21:30 y el OK visual de Juan de las 21:31). Producción no la tiene.
 
 **Imágenes nuevas y más realistas, por orden de Juan (25/12):** 28 piezas demo generadas en Higgsfield. Las piezas y los libros se hicieron con GPT Image 2; los fondos de mar y huerta, con Soul Location. Los recortes se hicieron con su eliminador de fondo. Están en `assets/heroes-wow/lote6/` (3,6 MB en WebP). Cada pieza tiene su prompt, su job, su URL y su sha256 en `PROVENANCE.json`, y hay una tabla en `PROVENANCE.md`. Los libros se pidieron con las páginas en blanco: la receta la escribe el canvas, así que no se copia ningún libro real. Los platos servidos son de `assets/biblioteca`, con su propia procedencia.
 
