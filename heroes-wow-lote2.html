@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Heroes WOW · lote 2 · ensayo</title>
+<link rel="stylesheet" href="./heroes-wow.css">
+</head>
+<body>
+<!-- Heroes WOW · lote 2 (25/12/2026): Fire Cathedral, Ocean in the Room y Burger Big Bang.
+     DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true (HEROES_WOW_TEST=1, nunca en Producción).
+     Pendiente del OK visual de Juan por lote. Ver docs/HEROES-WOW.md -->
+<main id="hw" hidden>
+  <span class="hw-badge">Ensayo · Preview · lote 2</span>
+  <nav class="hw-nav" aria-label="Escenas">
+    <a href="#catedral">Fire Cathedral</a><a href="#oceano">Ocean in the Room</a><a href="#bigbang">Burger Big Bang</a>
+  </nav>
+  <section class="hw-hero" id="catedral" data-hero="catedral" aria-label="Fire Cathedral">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <p class="hw-scrollhint" aria-hidden="true">Desliza</p>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="oceano" data-hero="oceano" aria-label="Ocean in the Room">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="bigbang" data-hero="bigbang" aria-label="Burger Big Bang">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+</main>
+<div class="hw-gate" id="gate" role="status">Cargando…</div>
+<script src="./heroes-wow.js"></script>
+<script src="./heroes-wow-lote2.js"></script>
+<script>
+(async()=>{
+  const gate=document.getElementById('gate'),main=document.getElementById('hw');
+  const NIL='00000000-0000-4000-8000-000000000000';
+  /* Cualquier error o respuesta dudosa → apagado. */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:NIL,action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){
+    main.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';
+    document.documentElement.dataset.heroes='asleep';
+    return;
+  }
+  gate.remove();main.hidden=false;document.documentElement.dataset.heroes='awake';
+  const q=new URLSearchParams(location.search);
+  const only=q.get('hero');
+  if(only)document.querySelectorAll('.hw-hero').forEach(s=>{if(s.dataset.hero!==only)s.remove()});
+  const brand=(q.get('nombre')||'Casa Ensayo').slice(0,40);
+  const B='./assets/biblioteca/',A='./assets/anatomy/runtime/burger-clasica/';
+  const opts={brand,
+    cta:[['Ver la carta','#catedral'],['Reservar mesa','#oceano']],
+    media:{
+      catedral:{dish:B+'carnes/chuleton-brasa.webp'},
+      oceano:{room:'./assets/immersive-visit/marea-barra.webp',dish:B+'pescados/lubina-brasa.webp'},
+      /* capas de la hamburguesa de Anatomy Theater; w/h/top en unidades de pila, medidos en assets/anatomy/layers-manifest.json */
+      bigbang:{layers:[
+        {id:'top-bun',label:'Pan brioche con sésamo',src:A+'top-bun.png',order:0,w:.4914,h:.1520,top:0},
+        {id:'bacon',label:'Bacon crujiente',src:A+'bacon.png',order:1,w:.4382,h:.1266,top:.1459},
+        {id:'tomato',label:'Tomate en rodaja',src:A+'tomato.png',order:2,w:.3868,h:.1402,top:.2665},
+        {id:'cheese',label:'Cheddar fundido',src:A+'cheese.png',order:3,w:.3813,h:.1395,top:.4008},
+        {id:'patty',label:'Carne a la brasa',src:A+'patty.png',order:4,w:.4239,h:.1388,top:.5343},
+        {id:'sauce',label:'Salsa de la casa',src:A+'sauce.png',order:5,w:.52,h:.0885,top:.6671},
+        {id:'onion-tomato',label:'Cebolla roja',src:A+'onion-tomato.png',order:6,w:.4561,h:.1329,top:.7496},
+        {id:'lettuce',label:'Lechuga fresca',src:A+'lettuce.png',order:7,w:.4862,h:.1397,top:.8765},
+        {id:'bottom-bun-board',label:'Pan base sobre tabla',src:A+'bottom-bun-board.png',order:8,w:.44,h:.1098,top:1.0102}]}
+    }};
+  window.heroesWow=[...document.querySelectorAll('.hw-hero')].map(s=>window.HeroesWow.mount(s,{...opts}));
+  await Promise.all(window.heroesWow.map(h=>h&&h.ready));
+  document.documentElement.dataset.heroesReady='1';
+})();
+</script>
+</body>
+</html>

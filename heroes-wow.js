@@ -405,5 +405,9 @@
       release(){forced=null;kick()}};
   }
 
-  root.HeroesWow={mount,_internals:{smooth,clamp,lerp}};
+  /* Lotes siguientes: cada lote registra sus escenas desde su propio fichero (heroes-wow-loteN.js)
+     con el mismo kit, sin tocar estas tres. */
+  const register=(id,make)=>{if(typeof make==='function'&&!SCENES[id])SCENES[id]=make};
+  const kit={clamp,lerp,smooth,easeOut,easeInOut,rand,loadImage,drawCover,fitCanvas,vignette};
+  root.HeroesWow={mount,register,kit,_internals:{smooth,clamp,lerp}};
 })(typeof window!=='undefined'?window:globalThis);
