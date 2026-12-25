@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Heroes WOW · lote 3 · ensayo</title>
+<link rel="stylesheet" href="./heroes-wow.css">
+</head>
+<body>
+<!-- Heroes WOW · lote 3 (25/12/2026): Coffee Eclipse, Vermut Solar, Champagne Supernova y Dessert Kaleidoscope.
+     DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true (HEROES_WOW_TEST=1, nunca en Producción).
+     Pendiente del OK visual de Juan por lote. Ver docs/HEROES-WOW-LOTES.md -->
+<main id="hw" hidden>
+  <span class="hw-badge">Ensayo · Preview · lote 3</span>
+  <nav class="hw-nav" aria-label="Escenas">
+    <a href="#eclipse">Coffee Eclipse</a><a href="#vermut">Vermut Solar</a><a href="#supernova">Champagne Supernova</a><a href="#caleidoscopio">Dessert Kaleidoscope</a>
+  </nav>
+  <section class="hw-hero" id="eclipse" data-hero="eclipse" aria-label="Coffee Eclipse">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <p class="hw-scrollhint" aria-hidden="true">Desliza</p>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="vermut" data-hero="vermut" aria-label="Vermut Solar">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="supernova" data-hero="supernova" aria-label="Champagne Supernova">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+  <section class="hw-hero" id="caleidoscopio" data-hero="caleidoscopio" aria-label="Dessert Kaleidoscope">
+    <div class="hw-sticky">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hw-beats"></div>
+      <div class="hw-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+</main>
+<div class="hw-gate" id="gate" role="status">Cargando…</div>
+<script src="./heroes-wow.js"></script>
+<script src="./heroes-wow-lote3.js"></script>
+<script>
+(async()=>{
+  const gate=document.getElementById('gate'),main=document.getElementById('hw');
+  const NIL='00000000-0000-4000-8000-000000000000';
+  /* Cualquier error o respuesta dudosa → apagado. */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:NIL,action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){
+    main.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';
+    document.documentElement.dataset.heroes='asleep';
+    return;
+  }
+  gate.remove();main.hidden=false;document.documentElement.dataset.heroes='awake';
+  const q=new URLSearchParams(location.search);
+  const only=q.get('hero');
+  if(only)document.querySelectorAll('.hw-hero').forEach(s=>{if(s.dataset.hero!==only)s.remove()});
+  const brand=(q.get('nombre')||'Casa Ensayo').slice(0,40);
+  const B='./assets/biblioteca/';
+  const opts={brand,
+    cta:[['Ver la carta','#eclipse'],['Reservar mesa','#vermut']],
+    media:{
+      /* cx, cy y r: centro y radio del círculo de café en la foto, en fracciones del ancho (medidos) */
+      eclipse:{cup:B+'brunch/flat-white.webp',cx:.49,cy:.49,r:.288},
+      vermut:{bottle:B+'bodega/botella-vermut.webp',tapas:[
+        {src:B+'tapas/boquerones-vinagre.webp'},{src:B+'tapas/patatas-alioli.webp'},{src:B+'tapas/queso-manchego.webp'},
+        {src:B+'tapas/gambas-ajillo.webp'},{src:B+'tapas/montaditos.webp'},{src:B+'tapas/jamon-iberico.webp'}]},
+      supernova:{flute:B+'bebidas-champagne/flauta.webp',bottle:B+'bodega/botella-champagne.webp'},
+      caleido:{cake:B+'pasteleria/tarta-fresas.webp',pieces:[
+        B+'pasteleria-piezas/macaron-frambuesa.webp',B+'pasteleria-piezas/tartaleta-frutos-rojos.webp',B+'pasteleria-piezas/macaron-pistacho.webp',
+        B+'pasteleria-piezas/bombon-maracuya.webp',B+'pasteleria-piezas/tartaleta-limon.webp',B+'pasteleria-piezas/trufa-cacao.webp',
+        B+'pasteleria-piezas/praline-avellana.webp',B+'pasteleria-piezas/bombon-cafe.webp']}
+    }};
+  window.heroesWow=[...document.querySelectorAll('.hw-hero')].map(s=>window.HeroesWow.mount(s,{...opts}));
+  await Promise.all(window.heroesWow.map(h=>h&&h.ready));
+  document.documentElement.dataset.heroesReady='1';
+})();
+</script>
+</body>
+</html>

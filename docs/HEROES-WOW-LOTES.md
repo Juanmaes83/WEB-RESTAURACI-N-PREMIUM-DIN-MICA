@@ -19,7 +19,7 @@ Son 18 en total, según Juan. La lista de Muse tiene 16. Los dos que faltan **es
 |---|---|---|
 | 1 | Portal QR, Levitating Banquet, Pizza Cyclone | Fusionado (#324) |
 | 2 | Fire Cathedral, Ocean in the Room, Burger Big Bang | En PR, dormido |
-| 3 | Coffee Eclipse, Vermut Solar, Champagne Supernova, Dessert Kaleidoscope | Pendiente |
+| 3 | Coffee Eclipse, Vermut Solar, Champagne Supernova, Dessert Kaleidoscope | En PR, dormido (apilada sobre el lote 2) |
 | 4 | Neon Night Market, Four Seasons in a Glass, Bakery Sunrise | Pendiente |
 | 5 | Fresh Avalanche, Invisible Chef, Liquid Typography | Pendiente |
 | 6 | Los dos que faltan hasta 18 | Por nombrar |
@@ -66,3 +66,42 @@ Página de ensayo `heroes-wow-lote2.html`, con `noindex`. Admite `?hero=catedral
 10. Movimiento reducido.
 
 Las capturas salen en `tests/screenshots/heroes-wow-lote2/`.
+
+## Lote 3 · Coffee Eclipse, Vermut Solar, Champagne Supernova y Dessert Kaleidoscope
+
+Página de ensayo `heroes-wow-lote3.html`, con `noindex`. Admite `?hero=eclipse|vermut|supernova|caleidoscopio` y `?nombre=…`. Usa el registro del motor, así que la rama sale de la del lote 2. Si el lote 2 se fusiona antes, solo queda el diff propio.
+
+**Encendido solo en la Preview de la rama `hero/wow-lote-3`:** variable `HEROES_WOW_TEST=1`, de tipo Preview y limitada a esa rama. Se borra al fusionar o cerrar.
+
+| Escena | Para quién | Qué pasa al bajar |
+|---|---|---|
+| **Coffee Eclipse** | Cafetería, brunch | Un sol de leche en un cielo de mañana. Una luna de café avanza y lo tapa: el cielo se hace de noche, salen las estrellas, la corona y el anillo de diamante. En plena totalidad la crema dibuja un corazón. Al volver la luz, la luna es la taza de verdad, con su vapor. |
+| **Vermut Solar** | Bar de vermut, tapas, terraza | Una rodaja de naranja sale por encima de la barandilla de la terraza y se convierte en sol. Seis tapas y un cinturón de aceitunas entran en órbita a su alrededor, por delante y por detrás. Al final sube la botella de vermut delante del sol y las tapas forman una corona. |
+| **Champagne Supernova** | Coctelería, celebraciones, cava | Una copa alta en la oscuridad, con sus hilos de burbujas. La presión sube, las burbujas se aceleran y en la boca de la copa estalla una supernova (destello, anillos de choque y estrella de cuatro puntas). El polvo de oro se ordena en una galaxia espiral alrededor de la copa. Al final llega la botella para el brindis, entre confeti. |
+| **Dessert Kaleidoscope** | Pastelería, obrador, postres | Un macaron solo, quieto. Al bajar, el mundo se dobla en espejo: macarons, tartaletas y bombones forman un caleidoscopio que gira y pasa de 6 a 12 segmentos. Después el mandala se cierra hacia el centro y queda la tarta servida, con azúcar glas. |
+
+- **Móvil:** escena arriba, textos abajo, sin desbordes.
+- **Movimiento reducido:** composición final quieta, con su llamada a la acción.
+
+**Medios (ya estaban en el repo, con procedencia; no se ha generado nada para este lote):** todos son recortes demo de `assets/biblioteca/`; ver el `PROVENANCE.md` de cada carpeta.
+- `brunch/flat-white`: el centro y el radio del círculo de café están medidos sobre la foto para que la luna encaje con la taza.
+- `bodega/botella-vermut` y `botella-champagne`.
+- `tapas/` (boquerones, patatas, queso, gambas, montaditos, jamón).
+- `bebidas-champagne/flauta`.
+- `pasteleria/tarta-fresas` y `pasteleria-piezas/` (macarons, tartaletas, bombones, trufa, praliné).
+- Sol, corona, naranja, aceitunas, burbujas, polvo de oro y confeti: dibujados en canvas.
+
+**Pruebas:** `node tests/heroes-wow-lote3-e2e.mjs`, 12 comprobaciones, que ejecuta el workflow `heroes-wow-lote3.yml`.
+1. Interruptor.
+2. Apagado con `enabled:false` y con error del servidor.
+3. El registro no pisa escenas existentes.
+4. **Eclipse:** sol, eclipse, totalidad más oscura y taza.
+5. **Vermut:** órbita y alineación final.
+6. **Supernova:** burbujas, estallido más luminoso, galaxia y brindis.
+7. **Caleidoscopio:** 0, 6 y 12 segmentos, y tarta servida.
+8. Scroll real.
+9. Sin errores de consola.
+10. Móvil a 390 px.
+11. Movimiento reducido.
+
+Las capturas salen en `tests/screenshots/heroes-wow-lote3/`.
