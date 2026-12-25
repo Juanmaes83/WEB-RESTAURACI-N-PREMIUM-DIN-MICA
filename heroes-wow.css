@@ -1,0 +1,65 @@
+/* Heroes WOW · Portal QR, Levitating Banquet y Pizza Cyclone (24/12/2026). Dormido: ver docs/HEROES-WOW.md */
+:root{--hw-ink:#fff6e8;--hw-gold:#f1d49a;--hw-bg:#07060a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--hw-bg);color:var(--hw-ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{overflow-x:hidden}
+.hw-nav{position:fixed;inset:12px 12px auto auto;z-index:20;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hw-nav a{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--hw-ink);text-decoration:none;
+  padding:8px 12px;border:1px solid rgba(241,212,154,.35);border-radius:999px;background:rgba(10,8,6,.55);backdrop-filter:blur(8px)}
+.hw-nav a:hover,.hw-nav a:focus-visible{border-color:var(--hw-gold);outline:none}
+.hw-badge{position:fixed;left:12px;top:12px;z-index:20;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 10px;border-radius:999px;background:rgba(241,212,154,.14);border:1px solid rgba(241,212,154,.35);color:var(--hw-gold)}
+.hw-gate{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;color:#cbbfae}
+.hw-hero{position:relative;height:360vh}
+.hw-hero[data-hero="banquete"]{height:380vh}
+.hw-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.hw-sticky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hw-beats{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hw-beat{position:absolute;left:clamp(20px,6vw,88px);right:clamp(20px,6vw,88px);bottom:clamp(36px,9vh,96px);opacity:0;max-width:44rem;
+  text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hw-kicker{margin:0 0 .6rem;font-size:clamp(11px,1.1vw,13px);letter-spacing:.22em;text-transform:uppercase;color:var(--hw-gold)}
+.hw-title{margin:0;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;line-height:.98;
+  font-size:clamp(40px,7.2vw,104px);letter-spacing:-.01em}
+.hw-text{margin:.9rem 0 0;font-size:clamp(15px,1.5vw,19px);line-height:1.45;color:rgba(255,246,232,.86);max-width:32rem}
+.hw-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.4rem;pointer-events:auto}
+.hw-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;
+  color:#1a1208;background:var(--hw-gold);box-shadow:0 10px 30px rgba(241,212,154,.25)}
+.hw-cta a+a{background:rgba(255,246,232,.08);color:var(--hw-ink);border:1px solid rgba(255,246,232,.4);box-shadow:none}
+.hw-cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hw-progress{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:6;background:rgba(255,255,255,.08)}
+.hw-progress span{display:block;height:100%;background:var(--hw-gold);transform-origin:0 50%;transform:scaleX(0)}
+.hw-scrollhint{position:absolute;right:clamp(20px,6vw,88px);bottom:clamp(36px,9vh,96px);z-index:5;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,246,232,.7);opacity:calc(1 - var(--p,0)*12)}
+
+/* Levitating Banquet: sala desenfocada, mesa en perspectiva con mantel y velas, platos como imágenes */
+.hw-banquet{position:absolute;inset:0;--glow:.35;--lift:0}
+.hw-banquet-bg{position:absolute;inset:-4%;background:center/cover no-repeat var(--hw-room);filter:blur(7px) brightness(.42) saturate(1.1);
+  transform:scale(calc(1.04 + var(--lift)*.03))}
+.hw-banquet::before{content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(60% 45% at 50% 38%,rgba(255,196,120,calc(.10 + var(--lift)*.12)),transparent 70%),linear-gradient(180deg,rgba(7,6,10,.5),transparent 35%)}
+.hw-table{position:absolute;left:0;right:0;top:64%;bottom:0;z-index:2;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,#3b2414 0%,#5a3820 40%,#6b4426 100%);box-shadow:0 -40px 80px rgba(0,0,0,.5) inset}
+.hw-table::before{content:"";position:absolute;inset:0;clip-path:polygon(36% 0,64% 0,72% 100%,28% 100%);
+  background:linear-gradient(180deg,#d9cfbd,#f3ecdf 60%,#efe6d6)}
+.hw-table::after{content:"";position:absolute;left:13%;right:13%;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,214,160,.55),transparent)}
+.hw-candles{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(14% 9% at 18% 70%,rgba(255,190,110,calc(var(--glow)*.55)),transparent 70%),
+             radial-gradient(14% 9% at 82% 70%,rgba(255,190,110,calc(var(--glow)*.55)),transparent 70%),
+             radial-gradient(40% 18% at 50% 80%,rgba(255,210,150,calc(var(--glow)*.25)),transparent 70%)}
+.hw-shadow{position:absolute;left:0;top:0;z-index:4;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));will-change:transform,opacity}
+.hw-dish{position:absolute;left:0;top:0;z-index:1004;will-change:transform;transform-origin:50% 70%}
+.hw-dish img{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+.hw-hero[data-hero="banquete"] .hw-beat{top:clamp(64px,11vh,120px);bottom:auto}
+.hw-hero[data-hero="banquete"] .hw-title{font-size:clamp(36px,5.6vw,84px)}
+
+@media (max-width:640px){
+  .hw-nav{inset:auto 8px 8px 8px;justify-content:center}
+  .hw-nav a{padding:7px 10px;font-size:11px}
+  .hw-beat{bottom:76px}
+  .hw-hero[data-hero="banquete"] .hw-beat{top:56px;bottom:auto}
+  .hw-scrollhint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hw-hero{height:100vh}
+  .hw-scrollhint{display:none}
+}
