@@ -9,7 +9,7 @@ Motor de carta nuevo (26/12/2026). La carta entera se toca: el nombre del plato 
 
 Pendientes, solo si esto se valida: Atelier y Origen Premium (esta última necesita campos de procedencia en el Studio; nunca se inventa un origen).
 
-**Estado:** dormida. Solo se ve en Preview con `CARTA_POP_TEST=1`. En Producción se ignora siempre. Falta el OK visual de Juan en móvil, la auditoría de Muse y el OK de Juan para fusionar.
+**Estado:** dormida. Solo se ve en Preview con `CARTA_POP_TEST=1`. En Producción se ignora siempre. Fusionada en #342 (`8efeed9`, 26/12) con la auditoría de Muse y el OK visual de Juan. La variable de la Preview está borrada: para otro ensayo hay que crearla de nuevo, limitada a su rama.
 
 ## Qué hace la pop
 
