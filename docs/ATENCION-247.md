@@ -64,3 +64,7 @@ La configuración y aceptación vigentes están en [Integración de firma y cola
 - **Cambio visible frente a `main`:** hoy `main` enseña en Studio un enlace a Atención 24/7. Con esta PR, en Producción ese panel desaparece, coherente con no prometer Atención 24/7 hasta que funcione en producción verificada.
 - **Sin migración en el camino de fusión:** la proyección de Atención pasa de `supabase/migrations/20261217200000_attention_sync.sql` a `supabase/candidates/attention_sync.sql`. Solo la carga su prueba (`tests/attention-sync.mjs`). Aplicarla en cualquier base es decisión de Juan.
 - **Servidor:** `attention-sync` y la búsqueda ampliada de clientes siguen exigiendo `ATTENTION_SYNC_TEST=1` fuera de Producción.
+
+## M12 · «Probar respuestas» (26/12/2026, dormido)
+
+Motor de respuestas solo con la carta y la web publicadas, y panel de prueba en el Studio. Sin IA generativa, sin red y sin ningún canal conectado. Alérgenos, quejas, pagos y reservas concretas siempre se derivan a una persona. Dormido salvo `ATENCION_RESPUESTAS_TEST=1`, nunca en Producción. Detalle en [M12 · Probar respuestas](M12-RESPUESTAS-PUBLICADAS.md).
