@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Carta Viva · ensayo</title>
+<style>
+body{margin:0;background:#fff;color:#0c0b10;font:16px/1.4 system-ui,sans-serif}
+#gate{padding:24px}
+#bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid #0c0b10}
+#bar strong{font-weight:600}#bar label:not([hidden]){display:flex;gap:6px;align-items:center}
+#bar select{font:inherit;min-height:44px;padding:0 8px;background:#fff;color:inherit;border:1px solid #0c0b10}
+@media (max-width:760px){#bar{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}#bar>*{flex:none}}
+#toast{position:fixed;left:14px;right:14px;bottom:14px;z-index:9;padding:14px 16px;background:#0c0b10;color:#fff;max-width:460px;margin:auto}
+</style>
+</head>
+<body>
+<!-- Carta Viva (26/12/2026): página de ensayo, con las pieles pop y premium (?piel=clasico|editorial|gourmet|noir). Dentro del Studio lee la carta del proyecto abierto; suelta, una carta FICTICIA.
+     DORMIDA: solo se enseña si /api/quotes responde carta-pop-status enabled:true (CARTA_POP_TEST=1, nunca en Producción).
+     Nada de lo que se pulsa aquí envía pedidos, reservas ni datos. Ver docs/CARTA-POP-ART-VIVA.md -->
+<div id="gate" role="status">Cargando…</div>
+<div id="bar" hidden><strong>Ensayo · carta y precios ficticios</strong>
+  <label>Piel <select id="skin"></select></label>
+  <label id="ltf">Transformación <select id="tf"><option value="">Según el plato</option></select></label>
+  <label>Intensidad <select id="int"><option value="0">Suave</option><option value="1" selected>Normal</option><option value="2">Máxima</option></select></label>
+  <label>Fotos <select id="pics"><option value="1">Con fotos</option><option value="0">Sin fotos propias</option></select></label>
+  <label>Sin foto <select id="nop"><option value="">Lo propio de la piel</option><option value="text">Solo texto</option><option value="library">Foto de biblioteca</option></select></label></div>
+<main id="carta" hidden></main>
+<div id="toast" role="status" hidden></div>
+<script src="./carta-pop.js"></script>
+<script>
+const P='assets/carta-pop/plato-',L='assets/biblioteca/';
+const D=(id,category,name,price,short,allergens,image,extra)=>({id,category,name,price,short,allergens:allergens&&allergens+' (DEMO)',image,enabled:true,...extra});
+/* carta FICTICIA de ensayo: nombres, precios y alérgenos inventados */
+window.CARTA_POP_DEMO={brand:{name:'Casa Rayo'},dishes:[
+  D('e1','Entrantes','Croquetas de jamón','9,50 €','Seis unidades, bechamel de jamón ibérico y pan crujiente.','Gluten, lácteos, huevo',P+'croquetas.webp'),
+  D('e2','Entrantes','Jamón ibérico','24 €','Cortado a cuchillo, con pan de masa madre y tomate.','Gluten',P+'jamon.webp'),
+  D('e3','Entrantes','Burrata cremosa','14 €','Tomate de temporada, albahaca y aceite de oliva.','Lácteos',P+'burrata.webp'),
+  D('e4','Entrantes','Patatas bravas','7,50 €','Patata frita, salsa de tomate con guindilla y alioli de ajo. Picante.','Huevo',''),
+  D('m1','Del mar','Gambas al ajillo','18 €','Gamba roja, ajo, guindilla y perejil. Picante.','Crustáceos',P+'gambas.webp'),
+  D('m2','Del mar','Lubina a la brasa','26 €','Entera, con limón asado y romero.','Pescado',P+'lubina.webp'),
+  D('m3','Del mar','Pulpo a la gallega','21 €','Patata, pimentón y aceite de oliva.','Moluscos',''),
+  D('b1','Brasa','Chuletón madurado','64 €/kg','Vaca madurada, sal gruesa y romero. Para compartir.','',P+'chuleton.webp'),
+  D('b2','Brasa','Burger Rayo','15 €','Ternera a la brasa, cheddar, cebolla y tomate en brioche.','Gluten, lácteos, huevo, sésamo',P+'burger.webp'),
+  D('b3','Brasa','Pizza margarita','13 €','Tomate, mozzarella y albahaca, horno de leña.','Gluten, lácteos',P+'pizza.webp'),
+  D('a1','Arroces y pasta','Paella de marisco','22 €','Arroz con gamba, mejillón, pimiento y limón. Para compartir.','Crustáceos, moluscos',P+'paella.webp'),
+  D('a2','Arroces y pasta','Tagliatelle al tomate','14,50 €','Pasta fresca, tomate, albahaca y parmesano.','Gluten, lácteos, huevo',P+'pasta.webp'),
+  D('a3','Arroces y pasta','Ramen de la casa','16 €','Caldo de cerdo, huevo, setas y cebolla.','Gluten, soja, huevo',P+'ramen.webp'),
+  D('p1','Postres','Tarta de queso','7,50 €','Horneada, con frutos rojos.','Gluten, lácteos, huevo',P+'tarta.webp'),
+  D('p2','Postres','Coulant de chocolate','8 €','Chocolate caliente por dentro y frambuesa.','Gluten, lácteos, huevo',P+'coulant.webp'),
+  D('p3','Postres','Helado de pistacho','6,50 €','Pistacho, fresa y vainilla. Tres bolas.','Lácteos, frutos secos',P+'helado.webp'),
+  D('c1','Copas y café','Spritz de naranja','9 €','Aperitivo, cava, naranja y mucho hielo.','Sulfitos',P+'spritz.webp'),
+  D('c2','Copas y café','Vino tinto de la casa','Consultar','Copa o botella; pregunta la añada.','Sulfitos',P+'vino.webp'),
+  D('c3','Copas y café','Café con leche','2,20 €','Tueste natural, leche fresca.','Lácteos',P+'cafe.webp')]};
+/* carta FICTICIA para las pieles premium: los seis platos de la carta demo LÚMINA y otros inventados */
+const A='assets/carta-viva/autor-';
+window.CARTA_VIVA_DEMO={brand:{name:'Lúmina'},dishes:[
+  D('l1','Para empezar','Ostra y manzana verde','7 €','Ostra abierta al momento, manzana verde y aceite de eneldo.','Moluscos',A+'ostra.webp'),
+  D('l2','Para empezar','Alcachofa a la brasa','22 €','Yema ahumada, aceite de perejil y avellana tostada.','Huevo, frutos secos',A+'alcachofa.webp'),
+  D('l3','Para empezar','Pan de masa madre','5 €','Mantequilla tostada y sal de Santa Pola.','Gluten, lácteos',''),
+  D('l4','Mar','Atún rojo y naranja sanguina','31 €','Atún rojo, hoja de alcaparra y polvo de aceituna negra.','Pescado, soja',A+'atun.webp'),
+  D('l5','Mar','Gamba roja','28 €','Almendra ahumada, mantequilla de cítricos e hinojo marino.','Crustáceos, frutos secos, lácteos',A+'gamba.webp'),
+  D('l6','Mar','Vieira y coliflor','26 €','Vieira dorada, crema de coliflor y caviar.','Moluscos, pescado, lácteos',A+'vieira.webp'),
+  D('l7','Mar','Lubina salvaje','34 €','Piel crujiente, salsa de azafrán, puerro e hinojo.','Pescado, lácteos',A+'lubina.webp'),
+  D('l8','Fuego','Presa ibérica','36 €','Berenjena asada, Pedro Ximénez y cebolleta.','Sulfitos',A+'presa.webp'),
+  D('l9','Fuego','Wagyu al carbón','58 €','Jugo oscuro, chalota quemada y sal en escamas.','',A+'wagyu.webp'),
+  D('l10','Fuego','Setas y tomillo','24 €','Boletus y rebozuelos glaseados sobre crema de setas.','Huevo, lácteos',A+'setas.webp'),
+  D('l11','Final','Miel quemada y cítricos','16 €','Helado de miel quemada, bizcocho de aceite y praliné de almendra.','Lácteos, huevo, frutos secos',A+'miel.webp'),
+  D('l12','Final','Cacao y caramelo','15 €','Chocolate negro, tierra de cacao y una hoja de oro.','Lácteos, gluten',A+'cacao.webp'),
+  D('l13','Final','Quesos de la semana','18 €','Tres piezas elegidas esa mañana, con membrillo.','Lácteos',''),
+  D('l14','Barra','Old fashioned','14 €','Whisky, azúcar, amargo de naranja y un solo hielo.','',A+'ahumado.webp'),
+  D('l15','Barra','Martini seco','14 €','Ginebra, vermut seco y una aceituna.','Sulfitos',A+'martini.webp'),
+  D('l16','Barra','Tinto de la sierra','Consultar','Copa o botella; pregunta la añada.','Sulfitos',A+'tinto.webp')]};
+(async()=>{
+  const $=id=>document.getElementById(id),gate=$('gate'),host=$('carta'),CP=window.CartaPop;
+  /* aquí se pregunta también en localhost, como en las demás páginas de ensayo; cualquier error → apagado */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'carta-pop-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){host.remove();$('bar').remove();gate.textContent='Ensayo interno: no disponible en este entorno.';document.documentElement.dataset.cartaPop='asleep';return}
+  let C=null;try{C=window.parent!==window&&window.parent.RestaurantStudioConfig||null}catch(e){}
+  for(const [k,v] of Object.entries(CP.SKINS))$('skin').append(new Option(v.name,k));
+  const want=new URLSearchParams(location.search).get('piel');if(Object.hasOwn(CP.SKINS,want||''))$('skin').value=want;
+  gate.remove();host.hidden=false;
+  let inst=null,tt=0,count=0;const say=t=>{const b=$('toast');b.textContent=t;b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{b.hidden=true},4200)};
+  const actions=()=>[{id:'order',label:'Añadir al pedido',run:d=>say(`Ensayo: «${d.name}» añadido (${++count}). No se envía ningún pedido.`)},{id:'reserve',label:'Reservar mesa',run:()=>say('Ensayo: aquí se abriría la reserva. No se envía nada.')}];
+  if(!C){$('bar').hidden=false;CP.TRANSFORMS.forEach(t=>$('tf').append(new Option(t.name,t.id)))}
+  let turn=0;
+  async function draw(){
+    const mine=++turn;let project,raw;
+    if(C){project=C.snapshot();raw={...(project.modules?.cartaPop||{}),enabled:true}}
+    else{
+      const prem=CP.SKINS[$('skin').value].family==='premium',demo=prem?window.CARTA_VIVA_DEMO:window.CARTA_POP_DEMO,tf=$('tf').value;project={...demo,dishes:demo.dishes.map(d=>$('pics').value==='1'?d:{...d,image:''})};
+      raw={enabled:true,skin:$('skin').value,intensity:+$('int').value,firma:prem?'l5':'b2',noPhoto:$('nop').value,transforms:tf?Object.fromEntries([...new Set(demo.dishes.map(d=>CP.slug(d.category)))].map(c=>[c,tf])):{}};
+    }
+    $('ltf').hidden=CP.SKINS[CP.settings(raw).skin].family==='premium';
+    await CP.styles(raw.skin);if(mine!==turn)return;inst?.destroy();
+    inst=window.cartaPop=CP.mount(host,project,raw,{actions});
+    document.documentElement.dataset.cartaPop='awake';document.documentElement.dataset.cartaPopReady='1';
+  }
+  await draw();window.cartaPopRedraw=draw;
+  $('bar').addEventListener('change',draw);
+})();
+</script>
+</body>
+</html>

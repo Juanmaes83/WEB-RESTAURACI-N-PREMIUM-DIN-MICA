@@ -1,0 +1,332 @@
+{
+ "titulo": "Carta Viva · pieles premium · fotografía DEMO",
+ "fecha": "2026-12-26",
+ "origen": "Generadas en Higgsfield (cuenta del proyecto) por orden de Juan (26/12/2026)",
+ "uso": "Imagen orientativa: no es la foto de ningún restaurante real",
+ "piezas": {
+  "autor-ahumado": {
+   "es": "Old fashioned con un solo hielo",
+   "en": "Old fashioned with one large ice cube",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "b1d1fcf9-32fc-47db-ac3e-079110708263",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122631_b1d1fcf9-32fc-47db-ac3e-079110708263.png",
+    "prompt": "A heavy cut crystal rocks glass of amber old fashioned cocktail with one large perfectly clear ice block and a twist of orange peel. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "79846d27-a89c-4876-a2c2-320ed5120592",
+    "nota": "contorno del recortador; transparencia del cristal calculada de la propia foto (Pillow/NumPy)"
+   },
+   "size": [
+    725,
+    1000
+   ],
+   "bytes": 291344,
+   "sha256": "ab0bfe333761f6a49e2199eec2dbf98c43b422ee4285ae29f2878564a605abde"
+  },
+  "autor-alcachofa": {
+   "es": "Alcachofa a la brasa con yema",
+   "en": "Ember artichoke with egg yolk",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "5bfc7bf5-5f64-43c7-ad33-ebd4ace8ac3f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122011_5bfc7bf5-5f64-43c7-ad33-ebd4ace8ac3f.png",
+    "prompt": "One ember-charred caramelised artichoke heart with a glossy smoked egg yolk in its centre, toasted hazelnuts and vivid parsley oil, on a handmade pale bone stoneware shallow bowl with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    926
+   ],
+   "bytes": 113768,
+   "sha256": "a04ff10c41605b3336724767c023442884798dfd4b11946f8b1586bb86b053ec"
+  },
+  "autor-atun": {
+   "es": "Atún rojo con naranja sanguina",
+   "en": "Bluefin tuna with blood orange",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "617a1af7-5a95-4b43-a8d2-0e83727a02ee",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122012_617a1af7-5a95-4b43-a8d2-0e83727a02ee.png",
+    "prompt": "Folded slices of raw bluefin tuna with blood orange segments, caper leaves and black olive dust, glossy ponzu, on a handmade pale bone stoneware shallow bowl with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    885
+   ],
+   "bytes": 121038,
+   "sha256": "57b200c0437f7c51264b0330d0e6abdadf52e8e558ebd0d8783149fcd0a67a9e"
+  },
+  "autor-cacao": {
+   "es": "Cúpula de cacao y hoja de oro",
+   "en": "Cocoa dome with gold leaf",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "2bb3335b-904b-4436-bc15-4c23dbce940a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122631_2bb3335b-904b-4436-bc15-4c23dbce940a.png",
+    "prompt": "A glossy dark chocolate dome with a flake of gold leaf, cocoa crumble and a drop of warm caramel, on a handmade dark charcoal stoneware plate with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    916
+   ],
+   "bytes": 133978,
+   "sha256": "c7f68815b4763b854b4618d5574ca604b3154901f8a20a2282e934de59c3490d"
+  },
+  "autor-gamba": {
+   "es": "Gambas rojas a la brasa",
+   "en": "Grilled red prawns",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d4beef8f-07d8-4063-a683-e236c1dc213e",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122010_d4beef8f-07d8-4063-a683-e236c1dc213e.png",
+    "prompt": "Three grilled wild Mediterranean red prawns with heads, glistening, on a glossy citrus beurre blanc with smoked almond and sea fennel, on a handmade dark charcoal stoneware plate with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    942
+   ],
+   "bytes": 276138,
+   "sha256": "e464e3e4829a5bbb1c4a84c2e7650c3687593266864bc14204e8a9fdc7342955"
+  },
+  "autor-lubina": {
+   "es": "Lubina con salsa de azafrán",
+   "en": "Sea bass with saffron sauce",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f6d39d44-94c1-4b42-96bb-e4dd41073218",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122011_f6d39d44-94c1-4b42-96bb-e4dd41073218.png",
+    "prompt": "A thick portion of sea bass with crisp golden skin, glossy saffron sauce, charred leek and translucent fennel ribbons, on a handmade pale bone stoneware shallow bowl with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    814
+   ],
+   "bytes": 122288,
+   "sha256": "794fec0906bb46cc5f136258ec0c7abea382653dd257ac30cb74c82f93ec40b4"
+  },
+  "autor-martini": {
+   "es": "Martini seco con aceituna",
+   "en": "Dry martini with olive",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "72574c59-8d3a-4485-bf26-47339525763c",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122632_72574c59-8d3a-4485-bf26-47339525763c.png",
+    "prompt": "A thin elegant crystal martini glass with a crystal clear dry martini, one green olive on a steel pick, fine condensation on the glass. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "3:4",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "9cca1bbc-09ef-4165-abd6-47962103565c",
+    "nota": "contorno del recortador; transparencia del cristal calculada de la propia foto (Pillow/NumPy)"
+   },
+   "size": [
+    782,
+    1300
+   ],
+   "bytes": 210098,
+   "sha256": "b6b8797840c057d8a79244867e89978c500f8e1e5b0e909ab97232516981bf4f"
+  },
+  "autor-miel": {
+   "es": "Helado de miel quemada y cítricos",
+   "en": "Burnt honey ice cream with citrus",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d26edf60-2114-44e1-a224-e8c266607834",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122631_d26edf60-2114-44e1-a224-e8c266607834.png",
+    "prompt": "A quenelle of burnt honey ice cream with blood orange and grapefruit segments, torn olive oil sponge and almond praline, a thread of honey, on a handmade pale bone stoneware shallow bowl with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    1000
+   ],
+   "bytes": 121800,
+   "sha256": "753f13b27682e1229d6d4c46b456bdc2310e83892e74438f82dbc21b6a75f17f"
+  },
+  "autor-ostra": {
+   "es": "Ostra con manzana verde y eneldo",
+   "en": "Oyster with green apple and dill",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "9492bf37-85b3-4ecb-8c48-0fff85d67b4f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122012_9492bf37-85b3-4ecb-8c48-0fff85d67b4f.png",
+    "prompt": "One opened fresh oyster in its shell with tiny green apple cubes, dill and clear green oil drops, resting on wet black pebbles in a handmade dark charcoal stoneware plate with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    923
+   ],
+   "bytes": 187744,
+   "sha256": "b7dc232ed46c687ec8328c1e989c47335c2a98d0f28691176cf2aa759ab29a96"
+  },
+  "autor-presa": {
+   "es": "Presa ibérica al Pedro Ximénez",
+   "en": "Iberian pork presa with Pedro Ximénez",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "78b947bf-c12f-4bc9-9004-4812f932067a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122011_78b947bf-c12f-4bc9-9004-4812f932067a.png",
+    "prompt": "Sliced medium-rare Iberian pork presa with dark crust, glossy Pedro Ximenez reduction, roasted aubergine and a charred spring onion, on a handmade dark charcoal stoneware plate with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    958
+   ],
+   "bytes": 239384,
+   "sha256": "ad68758ab0465b9c1d327e4d9f836e8c75a5901959c8186d1696a4bef923b175"
+  },
+  "autor-setas": {
+   "es": "Setas glaseadas",
+   "en": "Glazed wild mushrooms",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "3f187d8e-2b12-40fa-a168-59877645cb68",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_123154_3f187d8e-2b12-40fa-a168-59877645cb68.png",
+    "prompt": "Wild boletus and chanterelle mushrooms glazed in butter over a silky dark mushroom custard, thyme flowers, on a handmade pale bone stoneware shallow bowl with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    830
+   ],
+   "bytes": 131444,
+   "sha256": "6d796af15d57b290d46eea67cd269c7eaf8940b6753a0e271279be85b6d1094d"
+  },
+  "autor-tinto": {
+   "es": "Copa de vino tinto",
+   "en": "Glass of red wine",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "22590283-f824-4048-8786-06bc5d77b666",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_123442_22590283-f824-4048-8786-06bc5d77b666.png",
+    "prompt": "One single tall thin-stemmed crystal burgundy wine glass one third full of deep red wine, light glowing through the wine, nothing else in the frame. Hyperrealistic premium beverage advertising photography, medium format camera, 90mm lens, eye-level view, tack-sharp, crisp dark-edged glass outline with bright softbox highlights, the whole glass centered and completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no plate, no food, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "3:4",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    441,
+    1300
+   ],
+   "bytes": 94514,
+   "sha256": "ec7938abe41e67975cc4d4ded021c1f506bb7539f9404d2d722f6f3498fdc9dd"
+  },
+  "autor-vieira": {
+   "es": "Vieiras doradas con crema de coliflor",
+   "en": "Seared scallops with cauliflower cream",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f9e173c6-7c05-49b9-a7fe-694749051af8",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122014_f9e173c6-7c05-49b9-a7fe-694749051af8.png",
+    "prompt": "Three seared scallops with deep golden crust, silky cauliflower cream, a small spoon of black caviar and chive oil drops, on a handmade dark charcoal stoneware plate with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    889
+   ],
+   "bytes": 213936,
+   "sha256": "b650385bf6f3bb8a7e0fa904997a8ed291ed937f3f037c8e4d82c768e914a7f4"
+  },
+  "autor-wagyu": {
+   "es": "Wagyu al carbón",
+   "en": "Charcoal-grilled wagyu",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "e8c95e58-fca2-483b-abed-fdf9780961bd",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_122632_e8c95e58-fca2-483b-abed-fdf9780961bd.png",
+    "prompt": "Two thick rectangular pieces of charcoal-grilled wagyu beef showing marbled pink interior, glossy dark jus, coarse salt flakes and one small charred shallot, on a handmade dark charcoal stoneware plate with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate or glass completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "local",
+    "nota": "contorno del plato o de la copa calculado de la propia foto (Pillow/NumPy), sin recortador externo"
+   },
+   "size": [
+    1400,
+    874
+   ],
+   "bytes": 207152,
+   "sha256": "9faaacca1837a2967a646ff6c0e01c02f9bdfc19f41c911c20ec076b80f0d849"
+  }
+ }
+}

@@ -11,6 +11,7 @@
    7 · adaptación: con la carta de un DEMO de la biblioteca, el plato servido y el nombre son los del local; sin ellos, demo y se dice;
    8 · «Portada de siempre» lo quita y la portada vuelve;
    9 · 1440 y 390 sin desbordes ni errores; movimiento reducido = versión estática con su llamada a la acción.
+   10 · convive con Carta Viva (#342): hero y carta a la vez, «Ver la carta» lleva a la carta puesta y cada pestaña enseña lo suyo.
    Capturas en tests/screenshots/hero-studio/. Se navega por http://hero.test:<puerto> (resuelto a 127.0.0.1) porque en
    localhost el Studio no pregunta al servidor, igual que M04. */
 import assert from 'node:assert/strict';
@@ -37,7 +38,7 @@ const PORT=new URL(url).port,BASE=`http://hero.test:${PORT}`;
 const browser=await chromium.launch({args:['--host-resolver-rules=MAP hero.test 127.0.0.1']});
 const LOTE_FILES=['heroes-wow.js','heroes-wow-lote2.js','heroes-wow-lote3.js','heroes-wow-lote4.js','heroes-wow-lote5.js','heroes-wow-lote6.js'];
 
-async function open({viewport={width:1440,height:900},enabled=true,fail=false,reduced=false}={}){
+async function open({viewport={width:1440,height:900},enabled=true,fail=false,reduced=false,carta=false}={}){
   const ctx=await browser.newContext({viewport,reducedMotion:reduced?'reduce':'no-preference',isMobile:viewport.width<600,hasTouch:viewport.width<600});
   const page=await ctx.newPage(),errors=[],requests=[],statusCalls=[];
   page.on('pageerror',e=>errors.push(String(e)));
@@ -48,7 +49,7 @@ async function open({viewport={width:1440,height:900},enabled=true,fail=false,re
     const body=JSON.parse(route.request().postData()||'{}');statusCalls.push(body.action);
     if(fail)return route.fulfill({status:500,body:'x'});
     /* las otras acciones dormidas (M04, M13, servicios) quedan apagadas */
-    return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({status:200,ok:true,enabled:body.action==='heroes-status'?enabled:false})});
+    return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({status:200,ok:true,enabled:body.action==='heroes-status'?enabled:body.action==='carta-pop-status'?carta:false})});
   });
   return {ctx,page,errors,requests,statusCalls};
 }
@@ -302,6 +303,40 @@ for(const mode of ['apagado','error']){
   });
   await page.screenshot({path:path.join(SHOTS,'09-publica-huerta-reducido.png')});
   assert.deepEqual(errors,[]);
+  await ctx.close();
+}
+
+/* 10 · hero y Carta Viva a la vez, en móvil y escritorio: los dos módulos se cargan desde el mismo guard */
+for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+  const w=viewport.width,{ctx,page,errors}=await open({viewport,carta:true});
+  await boot(page);
+  await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.cartaPop',{enabled:true,skin:'gourmet'}));
+  await setHero(page,{hero:'catedral',preset:''});
+  await waitPublic(page,'catedral');
+  await page.waitForFunction(()=>document.documentElement.dataset.cartaPop==='awake'&&!!document.querySelector('#carta-pop .cp-root'),null,{timeout:45000});
+  await ok(`${w} · convive con Carta Viva: hero y carta montados, la portada y la carta de siempre ocultas, sin desbordes`,async()=>{
+    const s=await page.evaluate(()=>({hero:document.querySelector('main .hero').hidden,carta:document.getElementById('signature').hidden,
+      order:!!(document.querySelector('.hp-root').compareDocumentPosition(document.getElementById('carta-pop'))&Node.DOCUMENT_POSITION_FOLLOWING)}));
+    assert.deepEqual(s,{hero:true,carta:true,order:true});assert.ok(await noOverflow(page));
+  });
+  await scrollHero(page,1);
+  await page.locator('.hp-root .hw-cta a[href="#signature"]').last().click();
+  await ok(`${w} · «Ver la carta» del hero lleva a Carta Viva`,async()=>{
+    /* el desplazamiento es suave: se espera a que la página pare antes de medir dónde ha quedado la carta */
+    const s=await page.evaluate(async()=>{let y=-1,quieta=0;for(let i=0;i<80&&quieta<5;i++){await new Promise(r=>setTimeout(r,100));quieta=scrollY===y?quieta+1:0;y=scrollY}
+      return {quieta,top:document.getElementById('carta-pop').getBoundingClientRect().top,bar:document.querySelector('.topbar').getBoundingClientRect().top,hero:document.querySelector('.hp-root').getBoundingClientRect().bottom}});
+    assert.ok(s.quieta>=5&&Math.abs(s.top)<viewport.height*.25,JSON.stringify(s));assert.ok(s.bar>=0&&s.bar<40&&s.hero<=1,JSON.stringify(s));
+  });
+  await page.screenshot({path:path.join(SHOTS,`10-hero-y-carta-${w}.png`)});
+  await openStudioTab(page);
+  await page.waitForFunction(()=>!!document.querySelector('#studio .cps'),null,{timeout:30000});
+  await ok(`${w} · Studio: las dos pestañas, y cada una enseña solo su panel`,async()=>{
+    const vis=()=>page.evaluate(()=>[...document.querySelectorAll('#studio .studio-panel')].filter(p=>!p.hidden).map(p=>p.classList.contains('hs-panel')?'hero':p.classList.contains('cps')?'carta':p.dataset.panel));
+    assert.deepEqual(await vis(),['hero']);
+    await page.evaluate(()=>window.RestaurantCartaPopStudio.show());assert.deepEqual(await vis(),['carta']);
+    await page.evaluate(()=>window.RestaurantHeroStudio.show());assert.deepEqual(await vis(),['hero']);
+  });
+  await ok(`${w} · hero y Carta Viva juntos, sin errores de consola`,()=>assert.deepEqual(errors,[]));
   await ctx.close();
 }
 

@@ -1,0 +1,1112 @@
+{
+ "titulo": "Carta Pop Art Viva · fotografía DEMO",
+ "fecha": "2026-12-26",
+ "origen": "Generadas en Higgsfield (cuenta del proyecto) por orden de Juan (26/12/2026)",
+ "uso": "Imagen orientativa: no es la foto de ningún restaurante real",
+ "piezas": {
+  "pieza-aceituna": {
+   "es": "Aceituna (ingrediente)",
+   "en": "Olive (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "443f1ae4-f8c2-4902-ad03-f87d509e49b1",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114834_443f1ae4-f8c2-4902-ad03-f87d509e49b1.png",
+    "prompt": "One glossy green olive with a drop of olive oil. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "f15ff593-f899-4cae-9942-a77aaf71230a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115005_f15ff593-f899-4cae-9942-a77aaf71230a.png"
+   },
+   "size": [
+    262,
+    340
+   ],
+   "bytes": 13168,
+   "sha256": "2f5e8839677a0651b8f3c04ba7c697aef27ec5fd06a3e7aba6c6fd5b2ff3dedf"
+  },
+  "pieza-aguacate": {
+   "es": "Aguacate (ingrediente)",
+   "en": "Avocado (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "12d96011-120e-4d55-94eb-d43f417d188d",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115213_12d96011-120e-4d55-94eb-d43f417d188d.png",
+    "prompt": "One slice of ripe avocado. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "a320e394-7a1c-41e2-a851-0bab06e6e040",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115336_a320e394-7a1c-41e2-a851-0bab06e6e040.png"
+   },
+   "size": [
+    340,
+    304
+   ],
+   "bytes": 10986,
+   "sha256": "75283d02fd88d21bd85a55cdfd3a6cba61157bd7342d81472eae133b3938d09f"
+  },
+  "pieza-ajo": {
+   "es": "Ajo (ingrediente)",
+   "en": "Garlic (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "430c256b-41e7-497c-8022-17f7e1657cfc",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114834_430c256b-41e7-497c-8022-17f7e1657cfc.png",
+    "prompt": "One peeled garlic clove next to a thin golden fried garlic slice. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "217444f6-bbe3-403d-8151-2cf98a15eeb8",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115001_217444f6-bbe3-403d-8151-2cf98a15eeb8.png"
+   },
+   "size": [
+    340,
+    261
+   ],
+   "bytes": 15296,
+   "sha256": "e4791973889bb86ad57eb7a0d584effb3bdb18d21471ab3b8f8874b24ceb00fb"
+  },
+  "pieza-albahaca": {
+   "es": "Albahaca (ingrediente)",
+   "en": "Basil (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "e2c399db-c156-4f77-89e1-e2905accd50b",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114706_e2c399db-c156-4f77-89e1-e2905accd50b.png",
+    "prompt": "One fresh glossy basil sprig with three leaves. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "a7eb2bfd-5dc4-41d4-b09d-d94d29e495ab",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114832_a7eb2bfd-5dc4-41d4-b09d-d94d29e495ab.png"
+   },
+   "size": [
+    340,
+    301
+   ],
+   "bytes": 19572,
+   "sha256": "805de21003e2808f10b56108653863ddda64cdafbdc80c836a914dae078300cf"
+  },
+  "pieza-almendra": {
+   "es": "Almendra (ingrediente)",
+   "en": "Almond (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "78f1e69a-6d1b-4db2-b1b9-1c0caff6c4f3",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115014_78f1e69a-6d1b-4db2-b1b9-1c0caff6c4f3.png",
+    "prompt": "Two toasted almonds, one split. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "940b8228-cc6d-479d-ba65-d98e9207cf93",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115140_940b8228-cc6d-479d-ba65-d98e9207cf93.png"
+   },
+   "size": [
+    277,
+    340
+   ],
+   "bytes": 21104,
+   "sha256": "5fad31f54ae76e2accb60b4975fd4b554f08ec7cb93a0ecef9de330ae62c1348"
+  },
+  "pieza-arandano": {
+   "es": "Arándano (ingrediente)",
+   "en": "Blueberry (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "53542ee7-5519-4df9-97d6-0be85096d3c0",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115051_53542ee7-5519-4df9-97d6-0be85096d3c0.png",
+    "prompt": "Three ripe blueberries with bloom. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "c0167e0f-7dfa-446b-85c9-69c810ea5018",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115228_c0167e0f-7dfa-446b-85c9-69c810ea5018.png"
+   },
+   "size": [
+    303,
+    340
+   ],
+   "bytes": 20114,
+   "sha256": "2068ebdad2c4b6031d8bfce007399dac6a9b23a6766c4690d9f8fd8a7cb5e2e0"
+  },
+  "pieza-avellana": {
+   "es": "Avellana (ingrediente)",
+   "en": "Hazelnut (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "e1721634-e862-4284-92f4-ce1536babd8e",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115021_e1721634-e862-4284-92f4-ce1536babd8e.png",
+    "prompt": "Two toasted hazelnuts, one split. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "762fea31-bfdb-41f3-95f5-c2a1d8aae52c",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115159_762fea31-bfdb-41f3-95f5-c2a1d8aae52c.png"
+   },
+   "size": [
+    340,
+    186
+   ],
+   "bytes": 14286,
+   "sha256": "c2b4747a7fe94c69efda1a928bd5695c5eeaef2fd7a1b8b72d61534444d85781"
+  },
+  "pieza-cafe": {
+   "es": "Café (ingrediente)",
+   "en": "Coffee (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "e205454c-7b08-48cc-bc88-147d614295ce",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115158_e205454c-7b08-48cc-bc88-147d614295ce.png",
+    "prompt": "Three roasted coffee beans. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "50040aeb-e335-48fc-a4cf-58cb66bc4d71",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115323_50040aeb-e335-48fc-a4cf-58cb66bc4d71.png"
+   },
+   "size": [
+    299,
+    340
+   ],
+   "bytes": 20216,
+   "sha256": "b9d5df8f3be01f0e6740473ee0f01bf4146e062eddc697fda52c0eaa5d5092da"
+  },
+  "pieza-cebolla": {
+   "es": "Cebolla roja (ingrediente)",
+   "en": "Red onion (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "8048cb46-7993-4e6b-ac69-b3d163a90a95",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114912_8048cb46-7993-4e6b-ac69-b3d163a90a95.png",
+    "prompt": "Two rings of raw red onion. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "fecab5c4-4522-457b-b73e-ec2a5e8daee2",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115036_fecab5c4-4522-457b-b73e-ec2a5e8daee2.png"
+   },
+   "size": [
+    340,
+    279
+   ],
+   "bytes": 19990,
+   "sha256": "603b203b395d0020754f1e7d30fe27cab506cb1bd444ab3cf8975446314e91e9"
+  },
+  "pieza-chocolate": {
+   "es": "Chocolate (ingrediente)",
+   "en": "Chocolate (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "ec72a30a-8890-4d91-af9a-2a9776dcf501",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115127_ec72a30a-8890-4d91-af9a-2a9776dcf501.png",
+    "prompt": "Two broken shards of dark chocolate with cocoa dust. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "5a169832-0a4b-4175-aad9-f2ae8b279cd5",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115302_5a169832-0a4b-4175-aad9-f2ae8b279cd5.png"
+   },
+   "size": [
+    293,
+    340
+   ],
+   "bytes": 23604,
+   "sha256": "35f34dd309c3071d41ec8fbc4be67881b12bc3ecb9c18757f471f4a03aa81196"
+  },
+  "pieza-fresa": {
+   "es": "Fresa (ingrediente)",
+   "en": "Strawberry (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "e667b880-0a02-4199-bb53-14bbfc71892f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115042_e667b880-0a02-4199-bb53-14bbfc71892f.png",
+    "prompt": "One ripe strawberry cut in half. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "513832b3-e551-4598-8697-5a4a2182df8f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115215_513832b3-e551-4598-8697-5a4a2182df8f.png"
+   },
+   "size": [
+    236,
+    340
+   ],
+   "bytes": 25820,
+   "sha256": "d757aa23ab2fa81acc37d40e5f7eb8952cc8ab3b4ea45c64933adb2470480893"
+  },
+  "pieza-gamba": {
+   "es": "Gamba pelada (ingrediente)",
+   "en": "Peeled prawn (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "2755dc48-6718-43fd-a4d4-800ba505796a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114849_2755dc48-6718-43fd-a4d4-800ba505796a.png",
+    "prompt": "One cooked peeled prawn curled, with tail. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "2d5e2e7c-cb4c-4141-b275-a2451429ed17",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115018_2d5e2e7c-cb4c-4141-b275-a2451429ed17.png"
+   },
+   "size": [
+    340,
+    317
+   ],
+   "bytes": 19218,
+   "sha256": "936fa44a50b3778e7af9bda7f661addec07a0059333fb5f644d850072ff61fb4"
+  },
+  "pieza-guindilla": {
+   "es": "Guindilla (ingrediente)",
+   "en": "Red chilli (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "5b9f61ee-cab7-4715-b22a-d4f790f76baa",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114726_5b9f61ee-cab7-4715-b22a-d4f790f76baa.png",
+    "prompt": "One shiny red chilli pepper. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "70970a1a-35cb-4d0e-b3af-f98f9b4696b8",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114850_70970a1a-35cb-4d0e-b3af-f98f9b4696b8.png"
+   },
+   "size": [
+    340,
+    336
+   ],
+   "bytes": 13140,
+   "sha256": "8c796ea2aa9bf41398158921499f31be8270882c85b42b86c5d5e6915be91ed1"
+  },
+  "pieza-hielo": {
+   "es": "Hielo (ingrediente)",
+   "en": "Ice cube (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "24c0873d-38a4-4ae8-a2ce-43723c58a30c",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115210_24c0873d-38a4-4ae8-a2ce-43723c58a30c.png",
+    "prompt": "One perfectly clear ice cube with wet melting edges. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "ddb306fb-db59-4e3c-aa59-9b592fe11dd6",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115348_ddb306fb-db59-4e3c-aa59-9b592fe11dd6.png"
+   },
+   "size": [
+    340,
+    337
+   ],
+   "bytes": 27712,
+   "sha256": "2e5e21334a7262a72845447775fe8b307e3afdfd5c49fac3eca484ae187d04be"
+  },
+  "pieza-huevo": {
+   "es": "Huevo (ingrediente)",
+   "en": "Egg (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "9f755448-c740-4d28-8484-71eb73be4153",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115232_9f755448-c740-4d28-8484-71eb73be4153.png",
+    "prompt": "One half of a soft-boiled egg with jammy orange yolk. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "8b069c21-cb2a-4492-91a1-d6733b2400f9",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115409_8b069c21-cb2a-4492-91a1-d6733b2400f9.png"
+   },
+   "size": [
+    340,
+    339
+   ],
+   "bytes": 17910,
+   "sha256": "5660b049cd21f238fe7ab0ff1eabd5427150a4f684a7dbdcc3bd5ba578648c0b"
+  },
+  "pieza-jamon": {
+   "es": "Jamón ibérico (ingrediente)",
+   "en": "Iberian ham (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d5317343-faa9-4fc3-be07-0c117885976d",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114900_d5317343-faa9-4fc3-be07-0c117885976d.png",
+    "prompt": "One thin curled slice of Iberian ham. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "f52edef7-f783-4b54-8839-6f8a2fd95ef9",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115027_f52edef7-f783-4b54-8839-6f8a2fd95ef9.png"
+   },
+   "size": [
+    340,
+    268
+   ],
+   "bytes": 16394,
+   "sha256": "c6a7c078d4a31f493f06fb2b21d4296f88dea0520395544d6a6e9d507ba997c8"
+  },
+  "pieza-lima": {
+   "es": "Lima (ingrediente)",
+   "en": "Lime (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "b9d79144-c5af-4fdc-ae33-e71b6b886f9d",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114725_b9d79144-c5af-4fdc-ae33-e71b6b886f9d.png",
+    "prompt": "One juicy lime wedge with tiny droplets. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "e3681390-18ad-4977-83ff-c8f41b5f584f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114859_e3681390-18ad-4977-83ff-c8f41b5f584f.png"
+   },
+   "size": [
+    340,
+    325
+   ],
+   "bytes": 21806,
+   "sha256": "4aeeeac172cf4ff33f81adc74d20f076a4c72d25ac3a6fdf43834941c000adc9"
+  },
+  "pieza-limon": {
+   "es": "Limón (ingrediente)",
+   "en": "Lemon (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "e870482b-fe35-4f95-98e0-131fab0615bb",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114713_e870482b-fe35-4f95-98e0-131fab0615bb.png",
+    "prompt": "One juicy lemon slice backlit, with tiny droplets. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "7900394e-25d8-4619-ad15-fd963c435d4a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114855_7900394e-25d8-4619-ad15-fd963c435d4a.png"
+   },
+   "size": [
+    326,
+    340
+   ],
+   "bytes": 22620,
+   "sha256": "9454597445ba45aa87735f11eeeadd5fc8ee3d9eb98f516fb9ccb01679a5f0ab"
+  },
+  "pieza-menta": {
+   "es": "Menta (ingrediente)",
+   "en": "Mint (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "120a1090-2ac5-42fe-ba48-fe7c9fe39861",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115052_120a1090-2ac5-42fe-ba48-fe7c9fe39861.png",
+    "prompt": "One fresh mint sprig. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "3b5e5d94-262b-4c36-bad7-0c93023b46d9",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115219_3b5e5d94-262b-4c36-bad7-0c93023b46d9.png"
+   },
+   "size": [
+    288,
+    340
+   ],
+   "bytes": 20956,
+   "sha256": "7febc9002aad5de6d126d04f0f23c3912be5b5f1f11b8ff761e31da8b7c2fb7d"
+  },
+  "pieza-naranja": {
+   "es": "Naranja (ingrediente)",
+   "en": "Orange (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "dfa2fc83-b47a-4405-830d-eca48ddc504d",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114714_dfa2fc83-b47a-4405-830d-eca48ddc504d.png",
+    "prompt": "One juicy orange slice backlit, with tiny droplets. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "8c1c7dba-204d-450b-8a0d-62ff6bcbfc9f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114846_8c1c7dba-204d-450b-8a0d-62ff6bcbfc9f.png"
+   },
+   "size": [
+    340,
+    210
+   ],
+   "bytes": 13168,
+   "sha256": "6d6f21a03221586088e989fa95962dd45208c0eee8be221497f29c6ab1a7c2e1"
+  },
+  "pieza-pan": {
+   "es": "Pan rústico (ingrediente)",
+   "en": "Rustic bread (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "08c3318f-5711-4022-8cba-bc22d5f0764f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115244_08c3318f-5711-4022-8cba-bc22d5f0764f.png",
+    "prompt": "One torn piece of rustic toasted sourdough bread with crumbs. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "e92013c1-f1cd-46cf-97fd-fce504014707",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115441_e92013c1-f1cd-46cf-97fd-fce504014707.png"
+   },
+   "size": [
+    289,
+    340
+   ],
+   "bytes": 23744,
+   "sha256": "ea093d7b1bd811cba06663bc4752d28741516a5302759ff456e0c786a40a3b20"
+  },
+  "pieza-patata": {
+   "es": "Patata frita (ingrediente)",
+   "en": "Fried potato (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "501234b1-eb31-401e-9774-b9ad04f18783",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115236_501234b1-eb31-401e-9774-b9ad04f18783.png",
+    "prompt": "Two golden crispy fried potato wedges. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "8900a9f3-7438-44c8-955e-a9b02d5fe59c",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115405_8900a9f3-7438-44c8-955e-a9b02d5fe59c.png"
+   },
+   "size": [
+    340,
+    333
+   ],
+   "bytes": 21222,
+   "sha256": "81e95157f1d1deab398129f11165bfe89017454ffd4c976166b2c554363d9c4e"
+  },
+  "pieza-perejil": {
+   "es": "Perejil (ingrediente)",
+   "en": "Parsley (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "2ed4887c-65a1-46a2-a79e-c97eb9cd90de",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114734_2ed4887c-65a1-46a2-a79e-c97eb9cd90de.png",
+    "prompt": "One fresh flat parsley sprig. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "fe596412-3a52-434c-9ece-73956e18d7ef",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114910_fe596412-3a52-434c-9ece-73956e18d7ef.png"
+   },
+   "size": [
+    337,
+    340
+   ],
+   "bytes": 30312,
+   "sha256": "3ee8914a292c7066c0a140e6d16019fdfb73bf25645ab85ce28b730ca05f3595"
+  },
+  "pieza-pimiento": {
+   "es": "Pimiento asado (ingrediente)",
+   "en": "Roasted pepper (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "1ce584d8-effe-4cbe-b70f-903788ccce32",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115218_1ce584d8-effe-4cbe-b70f-903788ccce32.png",
+    "prompt": "One curled strip of roasted red pepper. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "62909dbd-3ca6-472f-8e13-b19f114779db",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115347_62909dbd-3ca6-472f-8e13-b19f114779db.png"
+   },
+   "size": [
+    207,
+    340
+   ],
+   "bytes": 17340,
+   "sha256": "09cf6d7362aa619c3283932f9d3a4b11cf28ed5672031a241c4652f39d6088ec"
+  },
+  "pieza-pistacho": {
+   "es": "Pistacho (ingrediente)",
+   "en": "Pistachio (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "2a3cde0d-b996-47e6-aaba-7191dc6cfce0",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115035_2a3cde0d-b996-47e6-aaba-7191dc6cfce0.png",
+    "prompt": "Three peeled green pistachios, one crushed. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "e68bea10-4a53-4e50-bce4-08bd8109896c",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115204_e68bea10-4a53-4e50-bce4-08bd8109896c.png"
+   },
+   "size": [
+    340,
+    334
+   ],
+   "bytes": 20484,
+   "sha256": "46f19bc9d07e76bffd367e9db36f8bfb5a39f480cafdd54c1d9c84ce4e94272c"
+  },
+  "pieza-queso": {
+   "es": "Lascas de parmesano (ingrediente)",
+   "en": "Parmesan shavings (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "772a8c24-4bff-4381-8e87-cc018b429135",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114904_772a8c24-4bff-4381-8e87-cc018b429135.png",
+    "prompt": "Two thin curled shavings of aged parmesan cheese. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "06c30fc9-6375-4205-b00c-6c6e02447207",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115039_06c30fc9-6375-4205-b00c-6c6e02447207.png"
+   },
+   "size": [
+    259,
+    340
+   ],
+   "bytes": 15694,
+   "sha256": "f7573037d891c5fe975b8750215cac845c90ccd2950692e49b7b4ea6bcaf1f09"
+  },
+  "pieza-romero": {
+   "es": "Romero (ingrediente)",
+   "en": "Rosemary (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "ec9942c2-cf62-48cb-b4ca-d4cbea7b0cf4",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114909_ec9942c2-cf62-48cb-b4ca-d4cbea7b0cf4.png",
+    "prompt": "One fresh rosemary sprig. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "9149e254-a080-4edd-89b1-1daf7a0e76a7",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115031_9149e254-a080-4edd-89b1-1daf7a0e76a7.png"
+   },
+   "size": [
+    274,
+    340
+   ],
+   "bytes": 28200,
+   "sha256": "a77de6751591137c30a25b0d0cb16380af7c334679abfda7954b6adcde5fb74e"
+  },
+  "pieza-seta": {
+   "es": "Seta (ingrediente)",
+   "en": "Mushroom (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "3f233fe4-91ab-47a8-800a-4b6c4a5df9e0",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114924_3f233fe4-91ab-47a8-800a-4b6c4a5df9e0.png",
+    "prompt": "One golden sauteed mushroom slice. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "6b5cf7ac-e3db-4981-8e04-6a088a830491",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_115104_6b5cf7ac-e3db-4981-8e04-6a088a830491.png"
+   },
+   "size": [
+    340,
+    327
+   ],
+   "bytes": 29624,
+   "sha256": "88ab9330505fdea89ed4795b1ec793eb2be3e06a004e35516223ded1bc8b2804"
+  },
+  "pieza-tomate": {
+   "es": "Tomate cherry (ingrediente)",
+   "en": "Cherry tomato (ingredient)",
+   "tipo": "pieza",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "b5e36542-d9ef-4b53-a3d5-42be05f08678",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114649_b5e36542-d9ef-4b53-a3d5-42be05f08678.png",
+    "prompt": "One ripe cherry tomato cut in half showing juicy seeds. Hyperrealistic premium commercial food photography, macro lens, tack-sharp, floating in mid-air, real natural texture, crisp studio light with rim light, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no text, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "1k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "3f77941a-1c4a-4903-a5da-9475b988dfb1",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114818_3f77941a-1c4a-4903-a5da-9475b988dfb1.png"
+   },
+   "size": [
+    269,
+    340
+   ],
+   "bytes": 22740,
+   "sha256": "b26424517f6c5a36592765540563a625fa8623f6ed041ceb27b521960b43ad70"
+  },
+  "plato-burger": {
+   "es": "Hamburguesa",
+   "en": "Burger",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "53dadaff-536e-4468-a686-bf3988cdc3c6",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114307_53dadaff-536e-4468-a686-bf3988cdc3c6.png",
+    "prompt": "A tall gourmet burger with glossy brioche bun, thick juicy patty, melted cheddar dripping down in long strands, lettuce and tomato, low eye-level view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "9534c6d4-7a61-42dc-9055-8bf0eda8b876",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114500_9534c6d4-7a61-42dc-9055-8bf0eda8b876.png"
+   },
+   "size": [
+    871,
+    1000
+   ],
+   "bytes": 246664,
+   "sha256": "0ca991142fc99c6cd48dbf3448a2356667cbaeb3b608150ac34aa2648d4f8618"
+  },
+  "plato-burrata": {
+   "es": "Burrata con tomate",
+   "en": "Burrata and tomato",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "a8bc4e68-7402-4881-acba-100bb713a6f8",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114308_a8bc4e68-7402-4881-acba-100bb713a6f8.png",
+    "prompt": "A creamy burrata torn open with cream flowing out over heirloom tomatoes and basil leaves with a glossy thread of olive oil, low three-quarter view, no plate. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "5eb148a1-ddcb-4e06-b867-8fbfa5895a42",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114547_5eb148a1-ddcb-4e06-b867-8fbfa5895a42.png"
+   },
+   "size": [
+    1000,
+    872
+   ],
+   "bytes": 171516,
+   "sha256": "5e220314b5a017c3879cbf1879694960da64c4de5e7d986a80e5775a5fccdb26"
+  },
+  "plato-cafe": {
+   "es": "Café",
+   "en": "Coffee",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "e2f04ea0-c334-4b5e-b569-2af76ef46425",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114639_e2f04ea0-c334-4b5e-b569-2af76ef46425.png",
+    "prompt": "A ceramic cup of cappuccino tilted in mid-air with a dynamic crown splash of coffee and milk foam, a few roasted coffee beans floating, three-quarter view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "761f3c96-e67e-43cb-a8a9-46d5481d5d37",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114817_761f3c96-e67e-43cb-a8a9-46d5481d5d37.png"
+   },
+   "size": [
+    1000,
+    760
+   ],
+   "bytes": 93048,
+   "sha256": "967c4dbf4f17499a824e9c6d572757af510d30a345ba8fb778bedffd90fe9e08"
+  },
+  "plato-chuleton": {
+   "es": "Chuletón",
+   "en": "Rib steak",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "79bb0cfe-922d-4fa7-9bf4-8c0f263f8e10",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114309_79bb0cfe-922d-4fa7-9bf4-8c0f263f8e10.png",
+    "prompt": "A thick aged bone-in ribeye steak grilled over charcoal, sliced to reveal a juicy medium-rare interior, dark crust, coarse salt flakes, rosemary sprig, low three-quarter view, no plate. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "329bf742-5a5d-4de0-a9ad-de3914bb0a46",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114459_329bf742-5a5d-4de0-a9ad-de3914bb0a46.png"
+   },
+   "size": [
+    1000,
+    828
+   ],
+   "bytes": 179138,
+   "sha256": "7b850d74faf438e3c6a7806011861ecdbbd00df5bbc3efcb7f97b9db7a4c950d"
+  },
+  "plato-coulant": {
+   "es": "Coulant de chocolate",
+   "en": "Chocolate fondant",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f4157382-1f45-4cb6-b2ab-1cf5d2be1eb5",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114518_f4157382-1f45-4cb6-b2ab-1cf5d2be1eb5.png",
+    "prompt": "A dark chocolate fondant cut open with shiny molten chocolate pouring out, cocoa dust in the air, a raspberry, low three-quarter view, no plate. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "15d0555f-7c1b-4ef9-aa31-f46df0c018cc",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114711_15d0555f-7c1b-4ef9-aa31-f46df0c018cc.png"
+   },
+   "size": [
+    1000,
+    841
+   ],
+   "bytes": 233138,
+   "sha256": "63ff1cf1a46c801308809ed9cf14ab2820dc7352d54e950783def554a3bfc31b"
+  },
+  "plato-croquetas": {
+   "es": "Croquetas de jamón",
+   "en": "Ham croquettes",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "4e6ae4ea-8250-4001-bdb2-0f89bbbea8f1",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114313_4e6ae4ea-8250-4001-bdb2-0f89bbbea8f1.png",
+    "prompt": "Four golden crispy Spanish ham croquettes stacked, the front one broken open with thick creamy bechamel and diced Iberian ham oozing out, crumbs in the air, low three-quarter view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "d7014a53-1744-46c9-985d-dfd0f5962a61",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114511_d7014a53-1744-46c9-985d-dfd0f5962a61.png"
+   },
+   "size": [
+    920,
+    1000
+   ],
+   "bytes": 273628,
+   "sha256": "16a1bf85c1f7860a6238ce1f07649f3efa839df61e7aa2c8aa90a717fd41b560"
+  },
+  "plato-gambas": {
+   "es": "Gambas a la plancha",
+   "en": "Grilled prawns",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "538440d4-f055-426a-9e73-27e8d51ce268",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114307_538440d4-f055-426a-9e73-27e8d51ce268.png",
+    "prompt": "Five large grilled Mediterranean red prawns with glistening charred shells arranged as a fan, coarse sea salt flakes, drops of olive oil, low three-quarter view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "441e205e-206c-48e9-ae0d-2e420919d8ea",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114505_441e205e-206c-48e9-ae0d-2e420919d8ea.png"
+   },
+   "size": [
+    897,
+    1000
+   ],
+   "bytes": 261022,
+   "sha256": "50f73392bd2488a28ea7161231e08a0474581c2a9891952a266ace744bd71116"
+  },
+  "plato-helado": {
+   "es": "Helado de tres bolas",
+   "en": "Three-scoop ice cream",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "005376e5-50c0-486d-b004-ee1fd5e653f6",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114519_005376e5-50c0-486d-b004-ee1fd5e653f6.png",
+    "prompt": "Three generous scoops of artisan ice cream, pistachio, strawberry and vanilla, stacked in a tower, starting to melt with drips, toasted pistachio pieces, low view, no cup. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "3:4",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "4f27510a-91e0-441f-8f35-cc7161837cf5",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114653_4f27510a-91e0-441f-8f35-cc7161837cf5.png"
+   },
+   "size": [
+    604,
+    1000
+   ],
+   "bytes": 106294,
+   "sha256": "2c3c846452566474a140801d3ad0e6d033ead3c4c23455fa60bd97ac7a6d6de7"
+  },
+  "plato-jamon": {
+   "es": "Jamón ibérico",
+   "en": "Iberian ham",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "dc552e9b-d59c-42d2-a4b6-321b1e5501c4",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114307_dc552e9b-d59c-42d2-a4b6-321b1e5501c4.png",
+    "prompt": "Thin slices of acorn-fed Iberian ham folded in airy waves, translucent marbled fat catching the light, low three-quarter view, no plate. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "61c3baf6-f589-4bf5-98e9-8a1593422df4",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114445_61c3baf6-f589-4bf5-98e9-8a1593422df4.png"
+   },
+   "size": [
+    1000,
+    709
+   ],
+   "bytes": 126770,
+   "sha256": "68ca8efa1139d24dc061cf421962649801c7152fc3c44ebded9b3e237d3ef5d0"
+  },
+  "plato-lubina": {
+   "es": "Lubina a la brasa",
+   "en": "Grilled sea bass",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f656bdf2-8a5b-4223-8b83-edca0440bb1e",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114457_f656bdf2-8a5b-4223-8b83-edca0440bb1e.png",
+    "prompt": "A whole grilled sea bass with crisp charred golden skin, slices of roasted lemon and thyme, a thread of olive oil, dynamic diagonal three-quarter view, no plate. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "a0c8427d-6d73-475c-9d90-f099e44deaaa",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114625_a0c8427d-6d73-475c-9d90-f099e44deaaa.png"
+   },
+   "size": [
+    1000,
+    535
+   ],
+   "bytes": 126782,
+   "sha256": "867281a0cd6dce0fa56e90566feb198cc4687b52a5c6a9494ed69f45e7c76ff7"
+  },
+  "plato-paella": {
+   "es": "Paella",
+   "en": "Paella",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "88b9aed7-1820-4d04-a4a1-f50e3e707c63",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114309_88b9aed7-1820-4d04-a4a1-f50e3e707c63.png",
+    "prompt": "A black steel paella pan tilted toward the camera, saffron rice with socarrat, red prawns, mussels, lemon wedges, three-quarter view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "92fb96bf-5c8d-47e1-af91-780894659cc2",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114442_92fb96bf-5c8d-47e1-af91-780894659cc2.png"
+   },
+   "size": [
+    1000,
+    589
+   ],
+   "bytes": 160618,
+   "sha256": "97c31c7cb64749395119a017f4e9c9261fd36565a11d4aaad7289a831ed78619"
+  },
+  "plato-pasta": {
+   "es": "Tagliatelle al tomate",
+   "en": "Tagliatelle with tomato",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "b0d4b8ad-8d15-4e60-88d3-4f32c67e9c2a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114502_b0d4b8ad-8d15-4e60-88d3-4f32c67e9c2a.png",
+    "prompt": "A tall twirled nest of fresh tagliatelle lifted upward with several strands stretching, glossy tomato sauce, basil leaf, shavings of parmesan, no fork, low view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "3:4",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "5e270263-7faf-4674-8f2a-6c1461c48cab",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114632_5e270263-7faf-4674-8f2a-6c1461c48cab.png"
+   },
+   "size": [
+    748,
+    1000
+   ],
+   "bytes": 135464,
+   "sha256": "19f8a2dc883e1c772a7b3843298dddd927d31a1448a9b02412ea071ece8880cc"
+  },
+  "plato-pizza": {
+   "es": "Porción de pizza margarita",
+   "en": "Margherita slice",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "70bcc0f5-c1ff-469f-88d9-6eaad21867c9",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114310_70bcc0f5-c1ff-469f-88d9-6eaad21867c9.png",
+    "prompt": "One slice of Neapolitan margherita pizza lifted in mid-air with long stretching strings of melted mozzarella, blistered charred crust, basil leaf, dynamic angle. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "1fa2cb4b-5d44-45e5-872a-860ec5e97bc9",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114501_1fa2cb4b-5d44-45e5-872a-860ec5e97bc9.png"
+   },
+   "size": [
+    772,
+    1000
+   ],
+   "bytes": 145846,
+   "sha256": "9dbbf03080c5ec5ea91d6cbf06cd16b5f264f17fbeb7b71ba6898db270262513"
+  },
+  "plato-ramen": {
+   "es": "Ramen",
+   "en": "Ramen",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "79760bee-02aa-4521-affc-091dd2742125",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114514_79760bee-02aa-4521-affc-091dd2742125.png",
+    "prompt": "A dark ceramic bowl of tonkotsu ramen with noodles rising up out of the broth in mid-air, soft marinated egg, chashu pork, spring onion, droplets of broth, low three-quarter view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "c2573065-2261-4a0e-add6-06bc35604e61",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114659_c2573065-2261-4a0e-add6-06bc35604e61.png"
+   },
+   "size": [
+    832,
+    1000
+   ],
+   "bytes": 153748,
+   "sha256": "504714ba45e6b88ddf301d8ae1c640839c0fd89e9a2e698b67186ef84fb2baa2"
+  },
+  "plato-spritz": {
+   "es": "Spritz",
+   "en": "Spritz",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "fee1506e-3bd4-4a5c-bc55-b7cce319ad1f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114531_fee1506e-3bd4-4a5c-bc55-b7cce319ad1f.png",
+    "prompt": "A large balloon wine glass of orange spritz cocktail with big clear ice cubes and an orange slice, a dynamic splash leaping out of the top, condensation droplets on the glass, eye-level view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "3:4",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "7daf4a4d-b758-4c97-aa0f-46baa4925c73",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114652_7daf4a4d-b758-4c97-aa0f-46baa4925c73.png"
+   },
+   "size": [
+    454,
+    1000
+   ],
+   "bytes": 81222,
+   "sha256": "1e9d0afbf283f132a94bc3d372d79532700ff9536b2f075d56316be6e43a446c"
+  },
+  "plato-tarta": {
+   "es": "Tarta de queso",
+   "en": "Cheesecake",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "bd625957-f6f1-478c-b0c8-93a3c17f3b7a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114516_bd625957-f6f1-478c-b0c8-93a3c17f3b7a.png",
+    "prompt": "A tall slice of creamy baked cheesecake with glossy red berry sauce flowing down its side, raspberries and blueberries, low three-quarter view, no plate. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "a4863d75-e609-44be-8257-3c4e08adcd0a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114705_a4863d75-e609-44be-8257-3c4e08adcd0a.png"
+   },
+   "size": [
+    752,
+    1000
+   ],
+   "bytes": 140868,
+   "sha256": "39f762ad1e5ddb44bc1ede0f7bdd6f584a5119a0f0302bb73164f509c43e9a88"
+  },
+  "plato-vino": {
+   "es": "Copa de vino tinto",
+   "en": "Glass of red wine",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "27ec4394-3a1a-4365-ac95-3b3d53b75171",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114604_27ec4394-3a1a-4365-ac95-3b3d53b75171.png",
+    "prompt": "A crystal glass of red wine tilted with a dramatic wave of wine leaping out of the glass, frozen in time, eye-level view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, whole subject inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "3:4",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "d45b4ccf-a58d-4172-ad4d-b7f8677c815f",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_114720_d45b4ccf-a58d-4172-ad4d-b7f8677c815f.png"
+   },
+   "size": [
+    739,
+    1000
+   ],
+   "bytes": 62646,
+   "sha256": "28423e0e9c61943e63277ef30badb410aef8ca749dd3b8b257c9c1b1aa31518e"
+  }
+ }
+}
