@@ -1,5 +1,15 @@
 # RESTAURANT EXPERIENCE ENGINE + RESTAURANT STUDIO
 
+> **Estado a 26/12/2026 (Food Studio / Restaurant Studio).** El único documento de objetivos y relevo es [`docs/PLAN-UNIFICADO.md`](docs/PLAN-UNIFICADO.md); lo que sigue de este README es la visión original (septiembre) y se conserva como contexto.
+>
+> - **Producción** sale de `main` en Vercel. Está encendida para un solo local de prueba, con Stripe en modo de prueba. Ninguna ficha está en «producción verificada».
+> - **Lo nuevo entra dormido:** cada módulo (QR por mesa, club, reservas, alta desde la foto de la carta, Atención 24/7, heroes WOW…) tiene un interruptor de servidor que **nunca se enciende en Producción**. Solo se enseña en Preview.
+> - **Migraciones:** solo como candidatas en `supabase/candidates/`, probadas en PGlite. Fusionar no aplica nada en ninguna base.
+> - **Imágenes:** todas van a la biblioteca de la plataforma (`assets/biblioteca/catalogo.json`, regenerado con `python -I scripts/build-demo-presets.py`), con su procedencia.
+> - **Cómo se trabaja:** una rama y una PR por tramo. Nada se fusiona sin CI en verde, la auditoría de Muse y el OK de Juan. Registro en [`docs/BUZON-MUSE.md`](docs/BUZON-MUSE.md).
+> - **Deuda abierta** (repo público, ramas, workflows): [`docs/DEUDA-26-12.md`](docs/DEUDA-26-12.md).
+> - **El repo es público:** nada personal ni secretos en commits.
+
 ## North Star
 
 Este repositorio no representa una sola web de restaurante. El producto objetivo es una **plataforma única para crear, personalizar, previsualizar y publicar múltiples webs premium de restauración sin tocar código**.
