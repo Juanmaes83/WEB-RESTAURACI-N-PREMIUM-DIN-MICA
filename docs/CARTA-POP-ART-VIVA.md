@@ -84,9 +84,11 @@ En la web pública ocupa el sitio de `#signature`, que queda oculta y no se borr
 
 ## Imágenes
 
-46 fotos hiperrealistas (17 platos y 29 ingredientes) en `assets/carta-pop/`, generadas en Higgsfield, con su procedencia en `PROVENANCE.json` y dadas de alta en la biblioteca como `motor-carta-pop`. Las primeras ilustraciones de cómic las rechazó Juan el 26/12 y no están en el repo. La frambuesa no se pudo generar (503 del proveedor): «frutos rojos» usa fresa y arándano.
+48 fotos hiperrealistas (19 platos y 29 ingredientes) en `assets/carta-pop/`, generadas en Higgsfield, con su procedencia en `PROVENANCE.json` y dadas de alta en la biblioteca como `motor-carta-pop`. Las primeras ilustraciones de cómic las rechazó Juan el 26/12 y no están en el repo. La frambuesa no se pudo generar (503 del proveedor): «frutos rojos» usa fresa y arándano.
 
-Para las premium, 14 fotos hiperrealistas más (11 platos de autor y 3 copas) en `assets/carta-viva/`, familia `motor-carta-viva`, con su procedencia. Las pieles premium no usan las fotos pop, ni al revés.
+Para las premium, 16 fotos hiperrealistas más (13 platos de autor y 3 copas) en `assets/carta-viva/`, familia `motor-carta-viva`, con su procedencia. Las pieles premium no usan las fotos pop, ni al revés.
+
+**27/12:** Juan vio que «Pan de masa madre» no enseñaba foto. Pasaba en cuatro de los 35 platos de la demo: pan y quesos salían solo con texto, y bravas y pulpo con una foto genérica. No era un archivo roto: se dejaron así a propósito para probar «plato sin foto». Ya tienen foto propia, «sin foto» se prueba quitándolas y una prueba falla si un plato de la demo se queda sin la suya. Los quesos llevan almendras en la foto: la ficha lo dice y añade «frutos secos».
 
 ## Accesible
 
@@ -102,7 +104,7 @@ Tiempo hasta el primer plato abierto, y de plato abierto a pedido o reserva. Est
 
 ## Pruebas
 
-`node tests/carta-pop-e2e.mjs` (109 comprobaciones). Admite una o varias partes: `carta`, `accesible`, `studio`, `publica`, `gourmet`, `noir`, `premium`, `estudioPremium`, `publicaPremium`. Workflow: `carta-pop.yml`, en tres trabajos a la vez.
+`node tests/carta-pop-e2e.mjs` (110 comprobaciones). Admite una o varias partes: `carta`, `accesible`, `studio`, `publica`, `gourmet`, `noir`, `premium`, `estudioPremium`, `publicaPremium`. Workflow: `carta-pop.yml`, en tres trabajos a la vez.
 
 ## Sin comprobar
 
