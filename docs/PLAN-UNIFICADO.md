@@ -41,6 +41,7 @@
 > **26/12 (14:15):** fusionada #342 (`8efeed9`) con la auditoría de Muse de las 14:09 y el OK visual de Juan de las 14:13. **Carta Viva** (Pop Clásico, Pop Editorial Premium, Editorial Gourmet y Cine Noir) está en main, dormida en Producción. Humo 15/15. #338 (hero en Studio) entra en conflicto con main y necesita ponerse al día, CI y auditoría nueva. Siguiente lote de la carta, cuando Juan lo pida: Atelier y Origen Premium.
 > **26/12 (14:40):** la demo tiene ya **una portada única para el móvil** (`demo.html`, solo en la rama `demo/inversores-23-12`), con 38 destinos y vuelta a la portada desde cada pantalla. Reservas (M17) y alta al club por QR (M06) funcionan de extremo a extremo en la Preview contra el sandbox, por primera vez. No cambia nada en main ni en Producción, y no añade ninguna promesa de venta.
 > **26/12 (23:13):** fusionada #343 (`a982303`, solo documentación) con la auditoría de Muse de las 14:41 y el OK de Juan de las 18:33. Producción dormida y humo 15/15. Sigue pendiente #338 (hero en Studio): traer main, regenerar el catálogo de la biblioteca, CI, auditoría nueva de Muse y OK de Juan.
+> **26/12 (noche):** #338 (hero en Studio) puesta al día con main y sin conflictos. Hero de portada y Carta Viva funcionan juntos, con prueba propia. Falta auditoría nueva de Muse y OK visual de Juan; hasta entonces, borrador y dormida.
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 

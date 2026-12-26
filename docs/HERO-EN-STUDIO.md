@@ -57,7 +57,7 @@ Ejemplo: con la carta de LÚMINA (fotos fuera de la biblioteca), la catedral sal
 
 ## Pruebas
 
-`node tests/hero-studio-e2e.mjs`: 29 comprobaciones. En CI se lanza con recursos locales (`--import ./tests/support/local-resources.mjs`).
+`node tests/hero-studio-e2e.mjs`: 37 comprobaciones. En CI se lanza con recursos locales (`--import ./tests/support/local-resources.mjs`).
 
 1. El interruptor solo se enciende con `HEROES_WOW_TEST=1` fuera de Producción.
 2. **Catálogo:** 19 heroes distintos de los lotes 1 a 6. Cada uno tiene su script, su miniatura y todos sus medios en el repo. Las 21 miniaturas están en la biblioteca con su procedencia.
@@ -73,10 +73,13 @@ Ejemplo: con la carta de LÚMINA (fotos fuera de la biblioteca), la catedral sal
 12. **«Portada de siempre»** lo quita y la portada vuelve.
 13. **1440 y 390:** sin desbordes ni errores de consola. En 390 el texto final y sus llamadas quedan dentro de pantalla, y el selector enseña las 19.
 14. **Movimiento reducido:** una pantalla, composición final y llamada a la acción.
+15. **Convive con Carta Viva (#342), a 390 y 1440:** hero y carta encendidos a la vez se montan los dos y ocultan la portada y la carta de siempre; «Ver la carta» del hero lleva a Carta Viva; en el Studio cada pestaña enseña solo su panel.
 
 Las capturas salen en `tests/screenshots/hero-studio/`.
 
 **Regresión en local, 26/12, en verde:** heroes lotes 1 a 6 (10, 11, 12, 11, 11 y 11), galería Class 50 (24/24), Preview real del Studio, secciones del Studio Class 51 (30/30) y contrato estático Class 04.
+
+**Puesta al día con main (26/12, noche):** traídas #342 (Carta Viva) y #343. El único conflicto era `class4-runtime-guard.js`: los dos módulos añadían su cargador en el mismo sitio y se conservan los dos. El catálogo de la biblioteca regenerado coincide con el fusionado (598 imágenes). Repetido en local, en verde: hero en Studio 37/37, Carta Viva (carta pública y Studio) 31/31, heroes lotes 1 a 6 (10, 11, 12, 11, 11 y 11), selector de la biblioteca (25), Class 51 (30/30), contrato estático Class 04 y presupuesto de rendimiento.
 
 ## Sin comprobar
 
