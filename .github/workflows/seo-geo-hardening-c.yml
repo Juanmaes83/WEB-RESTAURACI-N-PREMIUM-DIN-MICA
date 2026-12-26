@@ -9,6 +9,7 @@ on:
       - 'public-progressive-loader.js'
       - 'class*.js'
       - 'styles-*.css'
+      - 'the-table.css'
       - 'tests/hardening-c-performance.mjs'
       - 'tests/mobile-first-product-gate.mjs'
       - 'tests/static-server.mjs'
