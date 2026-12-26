@@ -30,6 +30,8 @@
 
 > **25/12, noche (5) (Muse 21:58 + OK de Juan 22:22):** #332 fusionada: la biblioteca de la plataforma incluye las imágenes nuevas de los heroes WOW (509 en total). Riesgos que anotó Muse a las 21:40, pendientes de decisión: repo privado/público, ramas divergentes, README y workflows.
 
+> **26/12 (plan paralelo, orden de Juan 07:20):** seis líneas a la vez, cada una en su rama y su PR en borrador, dormidas y sin fusionar hasta Muse y el OK de Juan: M12 respuestas con datos publicados, M03 hoja A4 y escaneos, M04 banco de cartas sintéticas, M06 alta al club desde el QR, M17 reserva pública y hero en Studio. La deuda está en [`DEUDA-26-12.md`](DEUDA-26-12.md): repo público, ramas, README y workflows; decide Juan. Bloqueos anotados: cartas reales (M04), texto legal (M16) y canal de avisos (M17/M06).
+
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
 **Reparto de autoridad** (decidido por Juan el 20/12):
