@@ -85,7 +85,7 @@
 /* cuerpo óptico menor = trazos finos más gruesos: la lista se lee sin esfuerzo */
 [data-skin=gourmet] .cp-row-name{font:400 clamp(27px,2.7vw,42px)/1.08 var(--display);font-variation-settings:"opsz" 18;letter-spacing:-.012em;transition:color .4s}
 [data-skin=gourmet] li+li .cp-row{border-top:1px solid var(--line)!important}
-[data-skin=gourmet] :is(.cp-name,.cp-fly){font-family:var(--display);font-weight:400;letter-spacing:-.025em;line-height:.98}
+[data-skin=gourmet] :is(.cp-name,.cp-fly){font-family:var(--display);font-weight:400;letter-spacing:-.025em;line-height:1.1}
 /* las cifras, siempre en la letra de texto: en Bodoni un 4 se confunde con un 1 */
 [data-skin=gourmet] .cp-price{font-family:var(--text);font-weight:500;font-variant-numeric:lining-nums tabular-nums}
 [data-skin=gourmet] .cv-light{inset:-30% -20%;filter:blur(26px);opacity:0;will-change:transform,opacity}

@@ -199,7 +199,9 @@ const parts={
         assert.equal(await page.locator('.cp-cat').count(),6);assert.equal(await page.locator('.cp-row').count(),19);
         assert.match(await page.locator('.cp-brand').textContent(),/Casa Rayo/);
       });
-      await page.waitForFunction(()=>document.querySelectorAll('.cp-hoy[data-on],.cp-cat-art[data-on]').length>1);await page.waitForTimeout(900);await shot(page,'01-portada-390');
+      await page.waitForFunction(()=>document.querySelector('.cp-hoy[data-on]'));await page.waitForTimeout(900);await shot(page,'01-portada-390');
+      /* las viñetas bajan su foto al acercarse; cuántas caben al abrir depende de la letra del sistema */
+      await page.locator('[data-cat="entrantes"]').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelector('.cp-cat-art[data-on]'));
       await ok('las fotos de cada plato bajan al tocarlo · antes solo las de los carteles',()=>{const g=requests.filter(r=>/plato-/.test(r));assert.ok(!g.includes('assets/carta-pop/plato-ramen.webp')&&!g.includes('assets/carta-pop/plato-jamon.webp'),g.join(' '))});
       await page.locator('[data-cat="entrantes"] .cp-cat-btn').tap();
       await ok('categoría · se expande, las otras pasan a la barra y su nombre queda a la vista',async()=>{
