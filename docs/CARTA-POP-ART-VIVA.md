@@ -78,7 +78,7 @@ Tiempo hasta el primer plato abierto, y de plato abierto a pedido o reserva. Est
 
 ## Pruebas
 
-`node tests/carta-pop-e2e.mjs` (42 comprobaciones; admite `carta`, `accesible`, `studio` o `publica` para lanzar una parte). Workflow: `carta-pop.yml`.
+`node tests/carta-pop-e2e.mjs` (43 comprobaciones; admite `carta`, `accesible`, `studio` o `publica` para lanzar una parte). Workflow: `carta-pop.yml`.
 
 ## Sin comprobar
 

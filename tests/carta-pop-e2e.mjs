@@ -88,6 +88,12 @@ const parts={
       });
       await ok('honesta · una foto de la biblioteca se dice que es orientativa',()=>assert.match(c.generic,/no es la foto de este plato/));
       await shot(page,'03-croquetas-390');
+      /* la letra de Google llega con la ficha abierta y es más ancha: se simula ensanchándola */
+      await page.evaluate(()=>{const s=document.createElement('style');s.id='wide';s.textContent='.cp-name,.cp-fly{letter-spacing:.3em!important}';document.head.append(s)});
+      const word=()=>page.evaluate(()=>{const n=document.querySelector('.cp-name');return Math.max(...[...n.querySelectorAll('.cp-w')].map(w=>w.offsetWidth))-n.clientWidth});
+      const before=await word();await page.evaluate(()=>document.fonts.dispatchEvent(new Event('loadingdone')));const after=await word();
+      await ok('letra tardía · el nombre se vuelve a ajustar y no se sale de la pantalla',()=>assert.ok(before>0&&after<=1,JSON.stringify([before,after])));
+      await page.evaluate(()=>{document.getElementById('wide').remove();document.fonts.dispatchEvent(new Event('loadingdone'))});
       /* deslizar pasa de plato */
       const a=await page.locator('.cp-art').boundingBox();
       await page.mouse.move(a.x+a.width*.75,a.y+a.height/2);await page.mouse.down();await page.mouse.move(a.x+a.width*.2,a.y+a.height/2,{steps:6});await page.mouse.up();
