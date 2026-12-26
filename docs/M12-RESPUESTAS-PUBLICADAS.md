@@ -53,6 +53,7 @@ Cada derivación acaba con «Esto lo responde una persona del equipo».
 - Apagado: `respuestas-status` dice `enabled:false`, `respuestas-probar` responde 404 y el Studio **no monta el panel**. Si la respuesta no es clara, tampoco se pinta nada.
 - Además, como todo `/api/kitchen`, exige el comercio encendido (`COMMERCE_ENABLED`) y Supabase del servidor. Sin carta publicada, el panel dice «Publica tu carta para probar las respuestas».
 - Mismo patrón que `atencion-status` (`studio-atencion.mjs`) y `heroes-status`.
+- **Encendido solo en la Preview de la rama `m12/respuestas-publicadas`:** variable de Vercel `ATENCION_RESPUESTAS_TEST=1`, de tipo Preview y limitada a esa rama, creada el 26/12. Se borra al fusionar o cerrar la PR. Producción no la tiene.
 
 ## Qué está probado
 
