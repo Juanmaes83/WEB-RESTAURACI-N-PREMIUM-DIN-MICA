@@ -7,6 +7,7 @@
 import {PRICES as OFFER_PRICES} from '../private/offer-prices.mjs';
 import {factsService} from './facts.mjs';
 import {waitlistService,waitlistEnabled} from './waitlist.mjs';
+import {reservasPublicasService,reservasPublicasEnabled} from './reservas-publicas.mjs';
 import {siteService,storageSigner} from './site.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
 import {tableService} from './table-calls.mjs';
@@ -85,8 +86,11 @@ export async function quotes(req,res){
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
     if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled()});
     /* QR de mesa (M03) y mesa que pide ayuda (M08): dormidos salvo RESTAURANT_QR_TEST, nunca en Producción */
-    if(['qr','call','table'].includes(p.body.action)&&!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
-    if(p.body.action==='qr')return send(res,await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId));
+    if(['qr','call','table','club-join'].includes(p.body.action)&&!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
+    /* M06 · alta al club desde el QR (26/12): con CLUB_ALTA_QR_TEST (nunca en Producción) el salto la ofrece; si no, igual que hoy */
+    if(p.body.action==='qr'){const r=await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId);
+      return send(res,r.ok&&clubJoinEnabled()?{...r,club:{join:true}}:r)}
+    if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
     if(p.body.action==='table')return send(res,await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId));
@@ -97,6 +101,12 @@ export async function quotes(req,res){
     /* Heroes WOW (24/12): Portal QR, Levitating Banquet y Pizza Cyclone en heroes-wow.html; dormidos salvo HEROES_WOW_TEST, nunca en Producción */
     if(p.body.action==='heroes-status')return send(res,{status:200,ok:true,enabled:heroesEnabled()});
     if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled())return send(res,{status:404,ok:false,reason:'espera'});
+    /* M17 · reserva pública desde la web del local (26/12): dormida salvo RESERVAS_PUBLICAS_TEST, nunca en Producción. Sin avisos ni cobros */
+    if(p.body.action==='reserva-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
+    if(['reservaSlots','reservaBook','reservaLookup'].includes(p.body.action)&&!reservasPublicasEnabled())return send(res,{status:404,ok:false,reason:'reservas'});
+    if(p.body.action==='reservaSlots')return send(res,await reservasPublicasService({rpc:p.rpc}).slots(p.body.restaurantId,p.body));
+    if(p.body.action==='reservaBook')return send(res,await reservasPublicasService({rpc:p.rpc}).book(p.body.restaurantId,p.body));
+    if(p.body.action==='reservaLookup')return send(res,await reservasPublicasService({rpc:p.rpc}).lookup(p.body.restaurantId,p.body));
     if(p.body.action==='wait')return send(res,await waitlistService({rpc:p.rpc}).join(p.body.restaurantId,p.body));
     if(p.body.action==='waitStatus')return send(res,await waitlistService({rpc:p.rpc}).status(String(p.body.ticket||'')));
     if(p.body.action==='waitAnswer')return send(res,await waitlistService({rpc:p.rpc}).answer(String(p.body.ticket||''),String(p.body.answer||'')));
@@ -212,6 +222,7 @@ export async function connectRoute(req,res){
 import {kitchenService} from './kitchen.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
 import {signAttention} from './atencion-link.mjs';
+import {respuestasService,respuestasEnabled} from './respuestas-publicadas.mjs';
 /* M17 · libro de reservas dormido (Lote D, 22/12/2026): la tabla es candidata; sin RESERVATIONS_BOOK_TEST=1, o en Producción,
    Studio no monta el panel. */
 export const reservationsBookEnabled=(e=process.env)=>e.RESERVATIONS_BOOK_TEST==='1'&&e.VERCEL_ENV!=='production';
@@ -224,6 +235,17 @@ export async function kitchen(req,res){
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
     if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled()});
+    /* M17 · ajustes de la reserva pública en el Studio (26/12): mismo interruptor, con sesión */
+    if(p.body.action==='reservas-publicas-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
+    /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
+       Responde con la carta PUBLICADA; alérgenos, quejas, pagos y reservas concretas se derivan siempre. */
+    if(p.body.action==='respuestas-status'||p.body.action==='respuestas-probar'){
+      const rec=await ownerLookup(p.body.restaurantId);
+      if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
+      if(p.body.action==='respuestas-status')return send(res,{status:200,ok:true,enabled:respuestasEnabled()});
+      if(!respuestasEnabled())return send(res,{status:404,ok:false,reason:'respuestas'});
+      return send(res,await respuestasService({rpc:p.rpc,restaurantId:rec.id,baseUrl:env('PUBLIC_BASE_URL')}).ask(p.body.question));
+    }
     if(p.body.action==='atencion-link'||p.body.action==='atencion-status'){
       const rec=await ownerLookup(p.body.restaurantId);
       if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
@@ -266,7 +288,7 @@ export async function kitchen(req,res){
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
 import {posService,weekEnabled} from './pos.mjs';
-import {customersService} from './customers.mjs';
+import {customersService,clubJoinService,clubJoinEnabled} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
 import {notifier,resendClient,pushStatus,pushClient} from './notify.mjs';

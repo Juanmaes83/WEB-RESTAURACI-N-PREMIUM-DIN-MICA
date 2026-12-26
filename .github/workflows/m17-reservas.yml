@@ -20,6 +20,12 @@ on:
       - 'tests/m17-reservas-*.mjs'
       - 'restaurant-cloud-preview.js'
       - 'tests/m17-ensayo.mjs'
+      - 'reservar.html'
+      - 'reservar.mjs'
+      - 'studio-reservas-publicas.mjs'
+      - 'server/reservas-publicas.mjs'
+      - 'supabase/candidates/restaurant_reservations_public.sql'
+      - 'tests/m17-reserva-publica-*.mjs'
       - '.github/workflows/m17-reservas.yml'
   workflow_dispatch:
 permissions:
@@ -42,7 +48,7 @@ jobs:
       - name: Ningún archivo de legal entra con M17
         run: |
           ! ls aviso-legal.html privacidad.html condiciones.html cookies.html cookies-consent.js legal-config.js legal-pages.js legal-pages.css calculadora.html tarifas.html 2>/dev/null
-          ! grep -nEi 'legal-|cookie|condiciones\.html|privacidad|tarifas|calculadora' reservas.html prepago.html
+          ! grep -nEi 'legal-|cookie|condiciones\.html|privacidad|tarifas|calculadora' reservas.html prepago.html reservar.html
       - run: node --test tests/operations.mjs
       - name: PGlite 0.6.3 y Playwright (Chromium) para el libro en la base
         run: |
@@ -58,3 +64,8 @@ jobs:
         run: node tests/c06-prepago-reglas.mjs
       - name: Interruptor de ensayo (nunca en Producción)
         run: node tests/m17-ensayo.mjs
+      - run: for f in reservar.mjs studio-reservas-publicas.mjs server/reservas-publicas.mjs; do node --check "$f"; done
+      - name: M17 · reserva pública en la base (cupo, solape de 90 min, idempotencia, medianoche, contacto)
+        run: node tests/m17-reserva-publica-pg.mjs
+      - name: M17 · reserva pública de punta a punta (apagada y encendida; pendiente en el panel)
+        run: node tests/m17-reserva-publica-ui.mjs

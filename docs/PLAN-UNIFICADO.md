@@ -30,6 +30,12 @@
 
 > **25/12, noche (5) (Muse 21:58 + OK de Juan 22:22):** #332 fusionada: la biblioteca de la plataforma incluye las imágenes nuevas de los heroes WOW (509 en total). Riesgos que anotó Muse a las 21:40, pendientes de decisión: repo privado/público, ramas divergentes, README y workflows.
 
+> **26/12 (plan paralelo, orden de Juan 07:20):** seis líneas a la vez, cada una en su rama y su PR en borrador, dormidas y sin fusionar hasta Muse y el OK de Juan: M12 respuestas con datos publicados, M03 hoja A4 y escaneos, M04 banco de cartas sintéticas, M06 alta al club desde el QR, M17 reserva pública y hero en Studio. La deuda está en [`DEUDA-26-12.md`](DEUDA-26-12.md): repo público, ramas, README y workflows; decide Juan. Bloqueos anotados: cartas reales (M04), texto legal (M16) y canal de avisos (M17/M06).
+
+> **26/12 (mañana, 2):** las seis líneas tienen su PR en borrador: #334 (M03), #335 (M12), #336 (M06), #337 (M04), #338 (hero en Studio) y #339 (M17), más #333 de docs. Cinco con el CI entero en verde. #338 tiene dos checks parados por infraestructura de GitHub, que no se relanzan sin Juan. Orden de fusión propuesto, por los archivos que comparten: #334 → #337 → #338 → #335 → #336 → #339, trayendo `main` antes de cada una. Falta Muse y el OK de Juan.
+
+> **26/12 (mañana, 3):** con la auditoría de Muse (08:08) y el OK de Juan (10:33) se fusionan #333, #334 (M03), #335 (M12), #336 (M06), #337 (M04) y #339 (M17), revalidando tras cada una; main queda en `ef65cad`, Producción dormida y humo 15/15. #338 (hero en Studio) no entra: 24/25, por una puerta móvil roja en main desde #198 que se arregla en #340 (borrador). Siguiente: Muse y OK para #340, luego #338 con 25/25.
+
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 
 **Reparto de autoridad** (decidido por Juan el 20/12):

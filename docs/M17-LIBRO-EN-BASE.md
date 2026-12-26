@@ -92,3 +92,93 @@
 - El interruptor gobierna la interfaz; los datos los protege la base (RLS de la candidata). La tabla es candidata y no se aplica en Producción.
 - Trae #290 dormida (`?reservas=ensayo`) y main (Lote A), sin conflictos.
 - `m17-reservas-ui` 8/8, `m17-reservas-pg` 11/11, `operations` 10/10, `restaurant-cloud-preview-e2e` en verde.
+
+## Reserva pública desde la web (26/12/2026) — dormida, en borrador, sin fusionar
+
+**Estado:** rama `m17/reserva-publica`, PR en borrador. El cliente pide mesa desde la web del local contra el libro de reservas en la base. La base sigue siendo **candidata**, sin aplicar en ningún entorno. **Sin prepago, sin Stripe, sin texto legal y sin avisos.**
+
+### Qué hace
+
+**`supabase/candidates/restaurant_reservations_public.sql`** (va después de `restaurant_reservations.sql`):
+- **Franjas del local** (`restaurant_reservation_settings`), una fila por local, que solo toca su dueño (RLS):
+  - cerrado por defecto;
+  - franjas por defecto 13:30, 14:00, 14:30, 20:30, 21:00 y 21:30;
+  - **cupo por franja por defecto: 2** (cuántas reservas pueden coincidir);
+  - grupo máximo 6 y 30 días de antelación.
+- **Reutiliza la regla del libro:** una reserva ocupa **90 minutos**. Una franja admite una reserva más solo si coinciden menos reservas activas que el cupo:
+  - activas = pendiente, confirmada o sentados, de cualquier canal (el teléfono también cuenta);
+  - el solape es el mismo que el del trigger del libro, también pasada la medianoche (23:30 cuenta para la 00:30 del día siguiente);
+  - un candado por local impide que dos solicitudes a la vez superen el cupo.
+- **La reserva nace «pendiente»** en el mismo libro, canal «web» y sin mesa. El local la confirma en el panel «Reservas». Los caminos de estado y el historial son los del libro.
+- **Contacto** (`restaurant_reservation_requests`), aparte del libro, que sigue sin teléfono ni correo:
+  - nombre y **un** teléfono o correo;
+  - consentimiento explícito con alcance fijo `aviso-de-esta-reserva` y su fecha;
+  - lo ve solo el dueño y nadie lo escribe a mano;
+  - **se borra cuando la reserva termina** (cancelada, completada o no vino); queda la fecha del consentimiento.
+- **Idempotente:** cada solicitud lleva una clave del navegador, única por local. Reintentar o pulsar dos veces devuelve la misma reserva, aunque cambien los datos.
+- **Funciones solo para el servidor** (`service_role`): `restaurant_reservation_slots`, `restaurant_reservation_book` y `restaurant_reservation_lookup`. Ni anónimo ni sesión de dueño pueden llamarlas.
+- La hora de «hoy» es la de Madrid: no se reservan días pasados, ni horas ya pasadas de hoy, ni más allá de la antelación.
+
+**`server/reservas-publicas.mjs`** y `/api/quotes`:
+- acciones `reserva-status`, `reservaSlots`, `reservaBook` y `reservaLookup`;
+- valida la clave, el día, la franja, las personas, el nombre, el contacto (decide si es teléfono o correo y lo normaliza) y que el consentimiento sea `true`;
+- **no llama a nadie**: ningún aviso, ningún proveedor.
+
+**`reservar.html` + `reservar.mjs`** (`reservar.html?r=<local>&n=<nombre>`, `noindex`):
+- día, personas, franjas libres (las completas se ven tachadas), nombre, teléfono o correo y la casilla de consentimiento, sin marcar;
+- la clave se guarda **antes** de enviar: tras un fallo de red, «Pedir mesa» reintenta sin duplicar;
+- tras enviar: referencia y estado. **No se manda ningún aviso:** el cliente vuelve a la página y ve si está confirmada;
+- **hueco «Información sobre privacidad: pendiente (M16)»**, sin enlaces ni texto legal. La página está apagada en Producción.
+
+**`studio-reservas-publicas.mjs`**, panel «Reservas desde la web» del Studio:
+- abrir o cerrar la reserva en línea;
+- franjas, cupo por franja, grupo máximo y días de antelación;
+- el enlace de la página, para ponerlo como enlace de reservas del botón «Reservar» de la web;
+- el contacto de cada solicitud, «solo para avisar de esta reserva».
+
+**Dormido:** interruptor de servidor nuevo `RESERVAS_PUBLICAS_TEST=1`, nunca en Producción (`reservasPublicasEnabled`; `VERCEL_ENV=production` lo ignora).
+- Apagado, la página solo dice «Las reservas en línea no están disponibles ahora» y no pide franjas; las rutas dan 404.
+- El Studio pregunta (`reservas-publicas-status` en `/api/kitchen`, con sesión) y no monta el panel.
+- La web pública no cambia: ningún archivo de la web enlaza la página nueva. El dueño decide poner el enlace en su botón «Reservar».
+
+### Comprobado / No comprobado / Decisión de Juan
+
+**Comprobado en local (26/12):**
+- `tests/m17-reserva-publica-pg.mjs` **14/14** (PGlite sobre las migraciones reales y las dos candidatas):
+  - cerrado por defecto y local sin publicar;
+  - los valores por defecto y la RLS de las franjas;
+  - nace pendiente, canal web, sin contacto en el libro y con historial;
+  - **idempotencia**: reintento, doble clic simultáneo y clave de otro local;
+  - **cupo lleno**, también con reservas de teléfono;
+  - **solape de 90 minutos** con cupo 1, y cancelar libera;
+  - **medianoche** en los dos sentidos;
+  - dos clientes a la vez por la última plaza: entra uno;
+  - entradas malas (sin consentimiento, contacto raro, grupo grande, franja no abierta, fuera de plazo, hora pasada);
+  - contacto: solo el dueño, borrado al terminar;
+  - funciones solo para el servidor;
+  - la ruta, apagada, en Producción y encendida.
+- `tests/m17-reserva-publica-ui.mjs` **6/6** en Chromium, móvil y escritorio, **contra Postgres de verdad (PGlite)** detrás de la ruta real `/api/quotes`:
+  - apagado: aviso, ninguna petición de franjas, 404 y sin panel;
+  - encendido:
+    - el dueño pone cupo 1 y abre;
+    - el cliente pide mesa; sin la casilla no sale nada;
+    - una respuesta perdida y el reintento con doble clic dejan **una sola** reserva;
+    - otro cliente ve 20:30 y 21:00 completas y 22:00 libre;
+    - la reserva sale **«Pendiente»** en el panel «Reservas»; el dueño la confirma y el cliente lo ve al volver;
+  - sin desbordes ni errores;
+  - ninguna palabra de legal, Stripe ni WhatsApp.
+- Las M17 existentes siguen en verde: `m17-reservas-pg` 11/11, `m17-reservas-ui` 8/8, `m17-ensayo` y `operations`.
+
+**No comprobado:**
+- **Nada en una base real:** ni el sandbox ni la Preview tienen las candidatas. En la Preview, con el interruptor encendido, la página carga pero las franjas no.
+- **El Studio con sesión real de dueño.**
+- **Concurrencia real con varias conexiones:** PGlite tiene una sola. La protege el candado por local, como en el libro.
+- **El botón «Reservar» de la web no se ha tocado:** el dueño pone el enlace a mano (`visit.bookingUrl`).
+- **Avisos al cliente:** no hay ninguno.
+
+**Decisión de Juan:**
+1. **Cupo por defecto: 2** reservas a la vez por franja (contando 90 minutos y todos los canales). Franjas por defecto: 13:30–14:30 y 20:30–21:30; grupo máximo, 6; antelación, 30 días. ¿Valen?
+2. **Contacto que se pide:** nombre y **un** teléfono o correo, con la casilla obligatoria para enviar. M16 debe decir si la casilla puede ser condición para reservar, o si el contacto se guarda para gestionar la reserva y la casilla queda solo para el aviso.
+3. **Canal de avisos:** **ninguno en este tramo.** Correo, SMS o WhatsApp **oficial** (WhatsApp Business), por decidir; el consentimiento ya queda guardado con su alcance.
+4. **Si el botón «Reservar» de la web lleva aquí por sí solo** cuando el módulo esté encendido, o lo sigue poniendo el dueño.
+5. **Cuándo pasan las dos candidatas a `migrations/`**, y un ensayo en el sandbox antes.

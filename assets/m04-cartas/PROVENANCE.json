@@ -1,0 +1,202 @@
+{
+ "descripcion": "M04 · Banco de cartas SINTÉTICAS de prueba para el lector de la foto de la carta. Ocho imágenes generadas en Higgsfield (GPT Image 2) el 26/12/2026 con platos y precios ficticios, en castellano, sin marcas ni nombres de locales. NO son cartas reales: la decisión «tesseract.js o servicio externo» sigue esperando las fotos del piloto (docs/M04-ALTA-DESDE-FOTO.md).",
+ "herramientas": {
+  "gpt_image_2": "Higgsfield · GPT Image 2"
+ },
+ "postproceso_local": "Pillow: lado mayor 2000 px (el mismo tope que aplica el lector, commerce/menu-ocr.mjs), WebP calidad 85",
+ "uso": "tests/m04-banco-medir.mjs (lector real, en local) y tests/m04-banco-sintetico-e2e.mjs (CI, sin red)",
+ "piezas": {
+  "carta-papel-luz": {
+   "archivo": "assets/m04-cartas/carta-papel-luz.webp",
+   "tamano": [
+    1493,
+    2000
+   ],
+   "bytes": 342484,
+   "sha256": "9e23a77faf1aaadf61d83850c60db2e8ce00bf75ce0f0373cdbb893d76540bbe",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "c3142ff7-16b2-487e-b81d-850ae5b854e8",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_062724_c3142ff7-16b2-487e-b81d-850ae5b854e8.png",
+    "prompt": "A realistic smartphone photo, taken from directly above, of a printed restaurant menu on cream paper lying flat on a wooden table, soft natural daylight from a window, sharp focus, the whole sheet visible. Classic serif typography, black ink. The menu text, exactly and only: \"CARTA\" | \"ENTRANTES\" | \"Croquetas caseras de cocido 8,50 €\" | \"Ensalada de burrata y tomate 11,00 €\" | \"Pimientos asados con ventresca 12,50 €\" | \"Sopa de ajo castellana 7,00 €\" | \"PRINCIPALES\" | \"Arroz meloso de setas 15,50 €\" | \"Merluza en salsa verde 18,00 €\" | \"Carrilleras al vino tinto 16,50 €\" | \"Pollo de corral al ajillo 13,50 €\" | \"POSTRES\" | \"Tarta de queso al horno 6,50 €\" | \"Arroz con leche 5,00 €\" | \"Natillas con galleta 4,50 €\". All dishes, prices and text are fictional. No restaurant name, no logo, no brand, no watermark, no extra words. Spanish text must be spelled exactly as given, with accents. Every line clearly legible.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k",
+    "tamano_original": [
+     1744,
+     2336
+    ]
+   },
+   "esperado": "assets/m04-cartas/carta-papel-luz.esperado.json",
+   "es": "Carta sintética · papel con luz normal",
+   "en": "Synthetic menu · paper, normal light"
+  },
+  "carta-torcida-sombra": {
+   "archivo": "assets/m04-cartas/carta-torcida-sombra.webp",
+   "tamano": [
+    1493,
+    2000
+   ],
+   "bytes": 153478,
+   "sha256": "8213a7d3075ef8625f75df584f45cf8f175c71902907ba8ec9bca29d273a4740",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f3996880-14d9-45e5-9650-b7b707cfc9d4",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_062725_f3996880-14d9-45e5-9650-b7b707cfc9d4.png",
+    "prompt": "A casual smartphone photo of a printed bar menu sheet on a marble counter, taken at an angle so the page is rotated about 12 degrees and slightly in perspective, the soft shadow of the phone and a hand falls across the lower left part of the page, warm indoor light, still readable. Simple sans-serif typography. The menu text, exactly and only: \"TAPAS\" | \"Patatas bravas 5,50 €\" | \"Boquerones en vinagre 6,00 €\" | \"Tortilla de patata 4,50 €\" | \"Banderillas variadas 3,00 €\" | \"RACIONES\" | \"Calamares a la romana 12,00 €\" | \"Oreja a la plancha 9,50 €\" | \"Huevos rotos con chistorra 10,50 €\" | \"Chipirones encebollados 13,00 €\" | \"POSTRES\" | \"Flan de huevo 4,00 €\" | \"Helado de turrón 4,50 €\". All dishes, prices and text are fictional. No restaurant name, no logo, no brand, no watermark, no extra words. Spanish text must be spelled exactly as given, with accents. Every line clearly legible.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k",
+    "tamano_original": [
+     1744,
+     2336
+    ]
+   },
+   "esperado": "assets/m04-cartas/carta-torcida-sombra.esperado.json",
+   "es": "Carta sintética · foto torcida con sombra",
+   "en": "Synthetic menu · skewed photo with shadow"
+  },
+  "carta-dos-columnas": {
+   "archivo": "assets/m04-cartas/carta-dos-columnas.webp",
+   "tamano": [
+    1493,
+    2000
+   ],
+   "bytes": 245654,
+   "sha256": "05c0f66f2c57d375dbf77197110af30639377a6c2a237f93e83d9c3219d9402e",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "5089df08-b2d0-4608-9aa7-a20f7ea3c29d",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_062726_5089df08-b2d0-4608-9aa7-a20f7ea3c29d.png",
+    "prompt": "A realistic smartphone photo, from above, of a printed restaurant menu on white card laid out in TWO COLUMNS side by side, slight paper texture, even daylight. Elegant serif typography. Left column: ENTRANTES then ARROCES. Right column: CARNES then PESCADOS. Each dish on its own line with the price at the right of the dish. The menu text, exactly and only: \"ENTRANTES\" | \"Salmorejo cordobés 7,50 €\" | \"Hummus de garbanzo 6,50 €\" | \"Tabla de quesos 14,00 €\" | \"Alcachofas fritas 9,00 €\" | \"ARROCES\" | \"Paella de verduras 14,00 €\" | \"Arroz a banda 16,00 €\" | \"Arroz negro 16,50 €\" | \"CARNES\" | \"Secreto ibérico 17,50 €\" | \"Cordero asado 21,00 €\" | \"Hamburguesa de ternera 13,50 €\" | \"PESCADOS\" | \"Bacalao confitado 19,00 €\" | \"Dorada a la sal 18,50 €\" | \"Atún rojo a la plancha 22,00 €\". All dishes, prices and text are fictional. No restaurant name, no logo, no brand, no watermark, no extra words. Spanish text must be spelled exactly as given, with accents. Every line clearly legible.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k",
+    "tamano_original": [
+     1744,
+     2336
+    ]
+   },
+   "esperado": "assets/m04-cartas/carta-dos-columnas.esperado.json",
+   "es": "Carta sintética · dos columnas",
+   "en": "Synthetic menu · two columns"
+  },
+  "carta-pizarra-tiza": {
+   "archivo": "assets/m04-cartas/carta-pizarra-tiza.webp",
+   "tamano": [
+    1493,
+    2000
+   ],
+   "bytes": 531434,
+   "sha256": "3a5837d25cea3c558723601f029d8915100946d76b71a759d89067867a0e57db",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "7de810c9-6206-41ce-b8ac-9c065480d07a",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_062727_7de810c9-6206-41ce-b8ac-9c065480d07a.png",
+    "prompt": "A realistic photo of a black chalkboard menu hanging on a brick wall inside a tavern, written by hand in white chalk with neat but clearly handwritten letters, some chalk dust smudges, warm light. The chalkboard text, exactly and only: \"SUGERENCIAS\" | \"Sopa de cebolla 6,00 €\" | \"Lentejas estofadas 7,50 €\" | \"Bacalao al pil pil 17,00 €\" | \"Rabo de toro 18,50 €\" | \"Tarta de manzana 5,50 €\". All dishes, prices and text are fictional. No restaurant name, no logo, no brand, no watermark, no extra words. Spanish text must be spelled exactly as given, with accents. Every line clearly legible.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k",
+    "tamano_original": [
+     1744,
+     2336
+    ]
+   },
+   "esperado": "assets/m04-cartas/carta-pizarra-tiza.esperado.json",
+   "es": "Carta sintética · pizarra con tiza",
+   "en": "Synthetic menu · chalkboard"
+  },
+  "carta-letra-a-mano": {
+   "archivo": "assets/m04-cartas/carta-letra-a-mano.webp",
+   "tamano": [
+    1493,
+    2000
+   ],
+   "bytes": 326318,
+   "sha256": "fc12bd6c3534f6a28947983e50473a06a275a635bc48de4d8d6dd28863b642bf",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "ca57ac0c-0f62-4023-997b-65e12c1bc02b",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_062727_ca57ac0c-0f62-4023-997b-65e12c1bc02b.png",
+    "prompt": "A realistic smartphone photo of a handwritten menu on a lined notebook page, written with a blue ballpoint pen in natural cursive-ish handwriting, lying on a kitchen table, normal indoor light. The handwritten text, exactly and only: \"PRIMEROS\" | \"Gazpacho andaluz 6,00 €\" | \"Ensaladilla rusa 6,50 €\" | \"Judías verdes con jamón 7,00 €\" | \"SEGUNDOS\" | \"Albóndigas en salsa 11,00 €\" | \"Pescadilla frita 12,00 €\" | \"Lomo con pimientos 10,50 €\" | \"POSTRES\" | \"Fruta del tiempo 3,50 €\" | \"Yogur casero 3,50 €\". All dishes, prices and text are fictional. No restaurant name, no logo, no brand, no watermark, no extra words. Spanish text must be spelled exactly as given, with accents. Every line clearly legible.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k",
+    "tamano_original": [
+     1744,
+     2336
+    ]
+   },
+   "esperado": "assets/m04-cartas/carta-letra-a-mano.esperado.json",
+   "es": "Carta sintética · letra a mano",
+   "en": "Synthetic menu · handwritten"
+  },
+  "carta-mercado-alergenos": {
+   "archivo": "assets/m04-cartas/carta-mercado-alergenos.webp",
+   "tamano": [
+    1493,
+    2000
+   ],
+   "bytes": 296342,
+   "sha256": "bb67627de37f785ba335047295140949bfaab66a91864bf31d8b2b4e5d7eb1ff",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "4b77a81b-e790-48d2-94d5-3c33553603ed",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_062728_4b77a81b-e790-48d2-94d5-3c33553603ed.png",
+    "prompt": "A realistic smartphone photo, from above, of a printed seafood restaurant menu on light blue-grey paper on a table, daylight. Next to each dish there are two or three tiny round allergen pictogram icons (fish, shrimp, mussel, wheat ear, milk drop, egg). At the bottom a small legend row of the same icons with their words. Some dishes have no number price but the words 'según mercado'. Clean sans-serif typography. The menu text, exactly and only: \"DEL MAR\" | \"Percebes gallegos ... según mercado\" | \"Langostinos a la plancha 19,00 €\" | \"Mejillones al vapor 11,50 €\" | \"Pescado del día ... según mercado\" | \"DE LA HUERTA\" | \"Parrillada de verduras 12,00 €\" | \"Espárragos trigueros 9,50 €\" | \"Alérgenos: Gluten · Crustáceos · Moluscos · Pescado · Lácteos · Huevo\". All dishes, prices and text are fictional. No restaurant name, no logo, no brand, no watermark, no extra words. Spanish text must be spelled exactly as given, with accents. Every line clearly legible.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k",
+    "tamano_original": [
+     1744,
+     2336
+    ]
+   },
+   "esperado": "assets/m04-cartas/carta-mercado-alergenos.esperado.json",
+   "es": "Carta sintética · «según mercado» y alérgenos con iconos",
+   "en": "Synthetic menu · market price and allergen icons"
+  },
+  "carta-descripciones": {
+   "archivo": "assets/m04-cartas/carta-descripciones.webp",
+   "tamano": [
+    1493,
+    2000
+   ],
+   "bytes": 444538,
+   "sha256": "fcca7396b0ef49eb3c123143fa2bfd033570c181a3cd32395f3c86cbcf46fe35",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "20b64ea0-e893-45a9-b6bf-dfe86cbb9818",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_062728_20b64ea0-e893-45a9-b6bf-dfe86cbb9818.png",
+    "prompt": "A realistic smartphone photo, from above, of an elegant printed restaurant menu on off-white textured paper, small serif type, each dish name in bold with its price at the right, and under it a short description in lowercase italic. Soft daylight, slight vignette. The menu text, exactly and only: \"ENTRANTES\" | \"Tartar de salmón 14,50 €\" | \"con aguacate y lima\" | \"Provolone al horno 9,00 €\" | \"con orégano y tomate seco\" | \"Ensalada templada 10,50 €\" | \"de queso de cabra y nueces\" | \"PRINCIPALES\" | \"Risotto de boletus 15,00 €\" | \"con parmesano curado\" | \"Solomillo de cerdo 16,00 €\" | \"con salsa de mostaza antigua\" | \"Lasaña de verduras 12,50 €\" | \"con bechamel ligera\" | \"POSTRES\" | \"Coulant de chocolate 6,50 €\" | \"con helado de vainilla\" | \"Tiramisú de la casa 6,00 €\" | \"con café y cacao\". All dishes, prices and text are fictional. No restaurant name, no logo, no brand, no watermark, no extra words. Spanish text must be spelled exactly as given, with accents. Every line clearly legible.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k",
+    "tamano_original": [
+     1744,
+     2336
+    ]
+   },
+   "esperado": "assets/m04-cartas/carta-descripciones.esperado.json",
+   "es": "Carta sintética · letra pequeña con descripciones",
+   "en": "Synthetic menu · small print with descriptions"
+  },
+  "carta-puntos-sin-euro": {
+   "archivo": "assets/m04-cartas/carta-puntos-sin-euro.webp",
+   "tamano": [
+    1493,
+    2000
+   ],
+   "bytes": 275632,
+   "sha256": "08970b9f7f80350ac61326f523b75eff3fc9a987f1f0957112a3219b2c4f745b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "bed2d1b6-d279-451d-9724-d6c648071e06",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_062729_bed2d1b6-d279-451d-9724-d6c648071e06.png",
+    "prompt": "A realistic smartphone photo of a laminated printed menu of a simple cafe-bar lying on a metal table, slight glare at one corner but the text readable, daylight. Each line is a dish name followed by dot leaders and the price with a decimal point and no currency sign. Bold sans-serif typography. The menu text, exactly and only: \"BOCADILLOS\" | \"Bocadillo de calamares ........ 7.50\" | \"Bocadillo de lomo con queso ........ 6.50\" | \"Pepito de ternera ........ 8.00\" | \"PLATOS COMBINADOS\" | \"Combinado de lomo con huevo ........ 11.00\" | \"Combinado de pollo empanado ........ 10.50\" | \"BEBIDAS\" | \"Caña de cerveza ........ 2.20\" | \"Vino de la casa ........ 2.50\" | \"Agua mineral ........ 1.80\". All dishes, prices and text are fictional. No restaurant name, no logo, no brand, no watermark, no extra words. Spanish text must be spelled exactly as given, with accents. Every line clearly legible.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k",
+    "tamano_original": [
+     1744,
+     2336
+    ]
+   },
+   "esperado": "assets/m04-cartas/carta-puntos-sin-euro.esperado.json",
+   "es": "Carta sintética · puntos guía y precios sin euro",
+   "en": "Synthetic menu · dot leaders, prices without euro sign"
+  }
+ }
+}

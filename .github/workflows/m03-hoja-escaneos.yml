@@ -1,0 +1,50 @@
+name: M03 · hoja A4 de QR y escaneos por mesa (dormido)
+
+# Panel «QR de mesa» de Studio (studio-qr.mjs): hoja A4 imprimible con todos los QR activos y escaneos por mesa en 7 y 30 días,
+# leídos de la candidata restaurant_qr_codes.sql sobre las migraciones reales (PGlite) con la RLS del dueño.
+# Dormido con RESTAURANT_QR_TEST (nunca en Producción). Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'studio-qr.mjs'
+      - 'vendor/qrcode-generator.js'
+      - 'supabase/candidates/restaurant_qr_codes.sql'
+      - 'supabase/migrations/**'
+      - 'server/qr.mjs'
+      - 'server/commerce-http.mjs'
+      - 'tests/m03-hoja-escaneos-e2e.mjs'
+      - '.github/workflows/m03-hoja-escaneos.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hoja-escaneos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Instalar PGlite y Playwright Chromium (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save @electric-sql/pglite@0.6.3 playwright@1.55.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps chromium
+      - name: Sintaxis
+        run: for f in studio-qr.mjs server/qr.mjs server/commerce-http.mjs tests/m03-hoja-escaneos-e2e.mjs; do node --check "$f"; done
+      - name: Hoja A4 y escaneos por mesa (Postgres real en memoria + Chromium)
+        run: node tests/m03-hoja-escaneos-e2e.mjs

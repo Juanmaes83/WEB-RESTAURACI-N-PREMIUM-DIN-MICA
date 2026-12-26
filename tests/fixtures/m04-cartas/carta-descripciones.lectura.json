@@ -1,0 +1,9 @@
+{
+ "carta": "assets/m04-cartas/carta-descripciones.webp",
+ "sha256": "fcca7396b0ef49eb3c123143fa2bfd033570c181a3cd32395f3c86cbcf46fe35",
+ "lector": "tesseract.js 7.0.0",
+ "idioma": "spa",
+ "confianza": 60,
+ "nota": "Texto tal cual lo devolvió el lector real en local (tests/m04-banco-medir.mjs). La prueba de CI lo usa sin red.",
+ "texto": "al \" AE : = ” - E ma\nE E\nE TEN UTE | -_\nE ENTRANTES |\nE | Tartar de salmón 14,50 € ==\nE | con aguacate y lima A\nSEE —\nE e\nE | Provolone al horno 9,00 € a\nPo | con orégano y tomate seco |\nFo y Ensalada templada 10,50 € | ——\nDo | de queso de cabra y nueces |\nNA | |\nE PRINCIPALES E\nE N € |\nE | Risotto de boletus 15,00 € |\n= | con parmesano curado |\n_ | Solomillo de cerdo 16,00 € |\no | con salsa de mostaza antigua | E\nE ES NH E | =\na S |\n_ Lasaña de verduras ANS | J\nll “\nRO con bechamel ligera\nll IE\npuer | 1 A\nRio NC N H E\n—- Eu E\nu | Coulant de chocolate 6,50 € | -\nE N su | E\nu | con helado de vainilla | E\nE | 1 E\n7. Br . E | pa\n=D Tiramisú de la casa 6,00 € 1 E\nnn | 5 |\nTT | con café y cacao | E\n- H |\n"
+}

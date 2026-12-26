@@ -85,3 +85,37 @@ export function customersService({rpc,restaurantId,now=()=>Date.now(),env=proces
     }
   };
 }
+
+/* M06 · alta al club desde el QR de la mesa (tramo 2, 26/12/2026). Dormida: sin CLUB_ALTA_QR_TEST=1, o en Producción,
+   q.html no la ofrece y la ruta responde 404 sin tocar la base. La función club_qr_join es candidata
+   (supabase/candidates/club_qr_join.sql). Pide un nombre y, si se quiere, un contacto; el consentimiento para
+   comunicaciones va aparte, nunca marcado por defecto, y este tramo no envía nada. Reintentos sin duplicar. */
+export const clubJoinEnabled=(env=process.env)=>env.CLUB_ALTA_QR_TEST==='1'&&env.VERCEL_ENV!=='production';
+/* versión del texto de la casilla que se enseña (pendiente de Juan); queda en el registro de cada consentimiento */
+export const CLUB_CONSENT_VERSION='m06-qr-borrador-1';
+const QR_CODE=/^[0-9a-f]{16}$/;
+const JOIN_STATUS={request:422,name:422,contact:422,'consent-contact':422,unknown:404,busy:429};
+export function clubJoinService({rpc,restaurantId,env=process.env}){
+  return {async join(body={}){
+    if(!clubJoinEnabled(env))return {status:404,ok:false,reason:'club-alta'};
+    if(!UUID.test(String(restaurantId||'')))return {status:422,ok:false,reason:'restaurant'};
+    const code=String(body.code||''),request=String(body.requestId||'');
+    if(!QR_CODE.test(code))return {status:422,ok:false,reason:'code'};
+    if(!UUID.test(request))return {status:422,ok:false,reason:'request'};
+    const name=typeof body.name==='string'?body.name.trim():'';
+    if(!name||name.length>40)return {status:422,ok:false,reason:'name'};
+    const contact=typeof body.contact==='string'?body.contact.trim():'';
+    if(contact.length>120)return {status:422,ok:false,reason:'contact'};
+    /* solo un «sí» explícito cuenta como consentimiento: nada de valores por defecto ni de «true» en texto */
+    const consent=body.consent===true;
+    let r;
+    try{r=await rpc('club_qr_join',{p_restaurant:restaurantId,p_code:code,p_request:request,p_name:name,p_contact:contact,
+      p_consent:consent,p_text_version:CLUB_CONSENT_VERSION})}
+    catch{return {status:503,ok:false,reason:'unavailable'}}
+    if(!r||typeof r!=='object')return {status:503,ok:false,reason:'unavailable'};
+    if(!r.ok)return {status:JOIN_STATUS[r.reason]||422,ok:false,reason:r.reason||'request'};
+    /* nunca se devuelve el contacto: solo el código de socio y el nombre que acaba de escribir */
+    if(!r.joined)return {status:200,ok:true,joined:false,reason:'contact-exists'};
+    return {status:r.repeat?200:201,ok:true,joined:true,repeat:r.repeat===true,code:r.code,name:r.name};
+  }};
+}

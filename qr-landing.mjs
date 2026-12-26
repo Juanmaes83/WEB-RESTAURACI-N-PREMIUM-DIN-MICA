@@ -8,7 +8,10 @@ const ALLOWED=/^\/(?:\?restaurantSite=[0-9a-f-]{36}&carta=lectura|opinion\.html\
 
 export const cartaUrl=r=>`/?restaurantSite=${encodeURIComponent(r)}&carta=lectura`;
 
-export async function resolveQr({loc=location,fetchImpl=fetch,msg=document.getElementById('msg'),timeout=TIMEOUT}={}){
+/* M06 · alta al club (dormida): el módulo solo se carga si el servidor la ofrece; apagado, el salto es el de siempre */
+const clubOffer=opts=>import('./club-join-qr.mjs').then(m=>m.maybeOffer(opts));
+
+export async function resolveQr({loc=location,fetchImpl=fetch,msg=document.getElementById('msg'),timeout=TIMEOUT,club=clubOffer}={}){
   const q=new URLSearchParams(loc.search),code=q.get('c')||'',r=q.get('r')||'';
   if(!UUID.test(r)){if(msg)msg.textContent='Este código no es válido. Pide la carta al personal.';return {to:null,reason:'restaurant'}}
   const go=(to,reason)=>{loc.replace(to);return {to,reason}};
@@ -19,7 +22,11 @@ export async function resolveQr({loc=location,fetchImpl=fetch,msg=document.getEl
       body:JSON.stringify({restaurantId:r,action:'qr',code}),signal:ctl.signal});
     const d=await res.json().catch(()=>({}));
     /* solo se sigue un destino propio del mismo local; cualquier otra cosa, a la carta */
-    if(res.ok&&d.ok&&d.projectId===r&&ALLOWED.test(String(d.url||''))&&String(d.url).includes(r))return go(d.url,'ok');
+    if(res.ok&&d.ok&&d.projectId===r&&ALLOWED.test(String(d.url||''))&&String(d.url).includes(r)){
+      /* si algo falla en la oferta del club, se sigue al destino igual */
+      if(d.club?.join===true){clearTimeout(timer);try{await club({r,code,msg,fetchImpl})}catch{}}
+      return go(d.url,'ok');
+    }
     return go(cartaUrl(r),d.reason||'fallback');
   }catch{return go(cartaUrl(r),'network')}
   finally{clearTimeout(timer)}

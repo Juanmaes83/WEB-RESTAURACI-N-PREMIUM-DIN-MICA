@@ -122,7 +122,7 @@
   .tt-finale {grid-area:3/1;--diam:min(52vw,31svh);gap:14px}
   .has-table #visit-cta {grid-area:4/1;justify-self:center;margin-top:24px}
   .has-table #visit .visit-grid {grid-area:5/1;width:100%;margin-top:40px;text-align:center;gap:12px}
-  .has-table #visit .visit-grid p {margin:4px 0}
+  .has-table #visit .visit-grid p {margin:4px 0;font-size:16px}
 }
 
 /* La invitación · la solapa, la tarjeta y el sello se mueven por separado. */

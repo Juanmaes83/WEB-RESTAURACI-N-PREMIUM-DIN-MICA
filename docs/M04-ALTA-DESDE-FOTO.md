@@ -188,6 +188,7 @@ La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha 
 - Sin QR al terminar.
 - Probada en una Preview con una carta ficticia (#305, 5/5). Sin probar en un móvil real ni con una carta real.
 - Cartas manuscritas, a dos columnas o con fotos: sin probar.
+  - Con cartas **sintéticas** (26/12): dos columnas y puntos guía se leen enteros; la pizarra, a medias; la letra a mano, no. Ver «Banco de cartas sintéticas». Con cartas reales sigue sin probar.
 - Sin medir el tiempo de foto a ficha publicada ni las correcciones por carta (métricas de la ficha).
 - **Una sola lista de los 14 alérgenos (22/12, noche):** vive en `commerce/allergens.mjs` y la usan M04 y M13. `EU_ALLERGENS` se mantiene como nombre, así que su comportamiento no cambia. La prueba comprueba que es la misma lista.
 - **Si el editor FS02 está abierto a la vez,** no se refresca solo: al guardar verá el conflicto de revisión (recuperable), como con dos pestañas.
@@ -226,3 +227,57 @@ La ficha pide cuatro cosas que faltaban: «una o varias fotos», que «la ficha 
   - una pizarra o letra a mano.
 
   Con ellas se decide si basta `tesseract.js` o hace falta un servicio externo, que es la decisión de Juan del 22/12.
+
+## Banco de cartas SINTÉTICAS (26/12) · no cierra el pendiente de cartas reales
+
+**Lo que es:** ocho cartas generadas en Higgsfield (`gpt_image_2`) con platos y precios **ficticios**, en castellano, sin marcas ni nombres de locales. Sirven para medir el lector y afinar las reglas mientras no hay fotos del piloto. **No sustituyen a las cartas reales**: el pendiente de arriba sigue abierto y la decisión «`tesseract.js` o servicio externo» sigue esperando esas fotos.
+
+- **Dónde:** `assets/m04-cartas/` (WebP, lado mayor 2000 px, el mismo tope que el lector).
+  - Cada carta lleva su `<carta>.esperado.json`: secciones, platos, precios en céntimos y descripciones. Es lo que pide el prompt; revisado a ojo, cada imagen lo escribe igual.
+  - `PROVENANCE.json` y `PROVENANCE.md`: prompt exacto, job, modelo, URL, sha256 y nombre es/en.
+  - Entran en la biblioteca de la plataforma (`assets/biblioteca/catalogo.json`, familia `motor-m04-cartas`).
+- **Variedad:** papel con luz normal, foto torcida con sombra, dos columnas, pizarra con tiza, letra a mano, «según mercado» con iconos de alérgenos, letra pequeña con descripciones, y puntos guía con precios sin «€».
+- **Iconos de alérgenos:** son decorado de una carta ficticia. No son verdad de ningún plato. **No se puntúan ni se usan nunca**: los alérgenos se proponen «sin confirmar» y los revisa una persona.
+
+**Medición con el lector REAL** (`tesseract.js` 7.0.0, `spa`, en local) con `tests/m04-banco-medir.mjs`. Mismo texto leído antes y después; solo cambian las reglas de `parseMenuText`:
+
+| Carta | Confianza | Nombres antes → después | Precios antes → después | Otros (después) | Sobrantes antes → después | Calidad antes → después |
+|---|---|---|---|---|---|---|
+| Papel con luz normal | 73 | 9/11 → 10/11 | 9/11 → 10/11 | secciones 3/3 | 4 → 1 | ok → ok |
+| Foto torcida con sombra | 63 | 2/10 → 7/10 | 0/10 → 7/10 | secciones 2/3 | 19 → 7 | mala → ok |
+| Dos columnas | 81 | 2/13 → 13/13 | 1/13 → 13/13 | secciones 4/4 | 7 → 0 | ok → ok |
+| Pizarra con tiza | 38 | 0/5 → 1/5 | 0/5 → 1/5 | secciones 1/1 | 13 → 5 | mala → ok |
+| Letra a mano | 26 | 0/8 → 0/8 | 0/8 → 0/8 | — | 32 → 17 | mala → mala |
+| «Según mercado» y alérgenos | 83 | 6/6 → 6/6 | 4/4 → 4/4 | «según mercado» 2/2; secciones 2/2 | 2 → 0 | ok → ok |
+| Letra pequeña con descripciones | 60 | 1/8 → 6/8 | 1/8 → 6/8 | descripciones 0/8 → 6/8 | 22 → 5 | mala → ok |
+| Puntos guía, precios sin «€» | 61 | 0/8 → 8/8 | 0/8 → 8/8 | secciones 2/3 | 10 → 2 | mala → ok |
+| **Total** | | **20/69 → 51/69** | **15/67 → 49/67** | | **109 → 37** | |
+
+- «Sobrantes» son restos del lector que el borrador mostraba como platos (márgenes, bordes, iconos).
+- Cada carta tarda de 0,7 a 1,8 s en este equipo.
+- **Lo que no se arregla con reglas:** el lector cambia letras («Oquerones», «Kabo de toro», «larta»), pierde precios («Lasaña de verduras ANS») o no lee la letra a mano (confianza 26). La persona lo corrige en la revisión.
+- **Letra a mano:** `tesseract.js` no la lee. El flujo hace lo correcto: calidad «mala» y pide otra foto. Si las cartas reales del piloto son manuscritas o de pizarra, es el argumento para un servicio externo. **Lo decide Juan con las fotos reales.**
+
+**Reglas nuevas en `parseMenuText`** (`commerce/menu-draft.mjs`). Solo quitan restos claros del lector o recolocan lo leído; nunca completan un nombre ni un precio:
+- **Bordes «|»:** un trozo de 3 caracteres o menos al lado de la raya es resto del margen.
+- **Al principio:** fuera los signos sueltos y 1–2 letras sueltas delante de una palabra en mayúscula («E ENTRANTES», «ee Sopa»). Se respetan los artículos («La Bomba») y los números («4 Quesos»).
+- **Detrás del precio:** fuera hasta tres restos de 1–2 caracteres («7.50 Z»). Al final, fuera los signos sueltos.
+- **Precio sin coma:** «750€» pegado es 7,50 €, y tras puntos guía «… 650» también. Queda marcado **«precio-sin-coma»** para que se revise.
+- **Precio en otra línea** (foto torcida): va al plato sin precio de al lado y queda marcado **«precio-en-otra-linea»**.
+- **Dos columnas en una línea:** si entre dos precios hay otro nombre, son dos platos. Si lo de en medio es una ración («Tapa 3 € Ración 9 €»), no se parte. Con dos títulos en una línea («ENTRANTES CARNES»), salen dos secciones.
+- **Leyenda de alérgenos:** no es un plato y **nunca** rellena alérgenos.
+- **Restos sin cifras ni palabras de 4 letras** («E e», «SEE —»): no son platos. Con cifras («Cr0q d3») se quedan, porque cuentan para avisar de una foto mala.
+- **Títulos:** necesitan al menos 5 letras en palabras de 3 o más. Una letra suelta detrás («POSTRES l») no estorba.
+
+**Pruebas:**
+- `tests/m04-banco-sintetico-e2e.mjs`, **en CI y sin red**, 4/4 en local. Usa el texto que devolvió el lector real, grabado en `tests/fixtures/m04-cartas/` con el sha256 de cada imagen:
+  1. el banco está entero y trazable;
+  2. el umbral es lo medido después (51 nombres, 49 precios, 2 «según mercado», 6 descripciones, como mucho 37 sobrantes); si baja, falla;
+  3. ningún alérgeno se infiere, la leyenda no es un plato y la carta manuscrita sale «mala»;
+  4. en el Studio real, tres fotos del banco llegan a la revisión con todos sus platos, los alérgenos «sin confirmar» y «Añadir» bloqueado.
+- Va en el workflow `m04-borrador.yml`, que ahora también mira `assets/m04-cartas/**` y `tests/fixtures/m04-cartas/**`.
+- `tests/m04-borrador-carta.mjs` **8/8**, con un caso nuevo por regla (incluido lo que no debe partirse ni quitarse).
+- Siguen en verde, en local: `m04-revision-studio-e2e` 8/8, `m04-lector-foto-e2e` 8/8, `m04-cierre-alta-e2e` 6/6 y `m13-configurador` 10/10.
+- `m04-ocr-real` sale igual que antes: 12/12, 11/12 y 11/12.
+- **Volver a medir:** `GRABAR=1 node tests/m04-banco-medir.mjs` (con red) lee el banco con el lector real y regraba las lecturas. Si cambia el lector, se regraba y se actualiza el umbral con la tabla.
+- **M04 sigue dormida:** solo se enciende con `M04_TEST`, nunca en Producción. Este tramo no toca el interruptor ni el servidor.
