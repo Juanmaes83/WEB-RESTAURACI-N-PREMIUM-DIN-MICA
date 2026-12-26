@@ -7,6 +7,7 @@
 import {PRICES as OFFER_PRICES} from '../private/offer-prices.mjs';
 import {factsService} from './facts.mjs';
 import {waitlistService,waitlistEnabled} from './waitlist.mjs';
+import {reservasPublicasService,reservasPublicasEnabled} from './reservas-publicas.mjs';
 import {siteService,storageSigner} from './site.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
 import {tableService} from './table-calls.mjs';
@@ -100,6 +101,12 @@ export async function quotes(req,res){
     /* Heroes WOW (24/12): Portal QR, Levitating Banquet y Pizza Cyclone en heroes-wow.html; dormidos salvo HEROES_WOW_TEST, nunca en Producción */
     if(p.body.action==='heroes-status')return send(res,{status:200,ok:true,enabled:heroesEnabled()});
     if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled())return send(res,{status:404,ok:false,reason:'espera'});
+    /* M17 · reserva pública desde la web del local (26/12): dormida salvo RESERVAS_PUBLICAS_TEST, nunca en Producción. Sin avisos ni cobros */
+    if(p.body.action==='reserva-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
+    if(['reservaSlots','reservaBook','reservaLookup'].includes(p.body.action)&&!reservasPublicasEnabled())return send(res,{status:404,ok:false,reason:'reservas'});
+    if(p.body.action==='reservaSlots')return send(res,await reservasPublicasService({rpc:p.rpc}).slots(p.body.restaurantId,p.body));
+    if(p.body.action==='reservaBook')return send(res,await reservasPublicasService({rpc:p.rpc}).book(p.body.restaurantId,p.body));
+    if(p.body.action==='reservaLookup')return send(res,await reservasPublicasService({rpc:p.rpc}).lookup(p.body.restaurantId,p.body));
     if(p.body.action==='wait')return send(res,await waitlistService({rpc:p.rpc}).join(p.body.restaurantId,p.body));
     if(p.body.action==='waitStatus')return send(res,await waitlistService({rpc:p.rpc}).status(String(p.body.ticket||'')));
     if(p.body.action==='waitAnswer')return send(res,await waitlistService({rpc:p.rpc}).answer(String(p.body.ticket||''),String(p.body.answer||'')));
@@ -228,6 +235,8 @@ export async function kitchen(req,res){
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
     if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled()});
+    /* M17 · ajustes de la reserva pública en el Studio (26/12): mismo interruptor, con sesión */
+    if(p.body.action==='reservas-publicas-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
        Responde con la carta PUBLICADA; alérgenos, quejas, pagos y reservas concretas se derivan siempre. */
     if(p.body.action==='respuestas-status'||p.body.action==='respuestas-probar'){

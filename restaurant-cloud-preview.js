@@ -447,6 +447,8 @@
       .catch(() => { /* sin lista de espera, el Studio funciona igual */ });
     import('./studio-reservations.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin libro de reservas, el Studio funciona igual */ });
+    import('./studio-reservas-publicas.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
+      .catch(() => { /* sin reservas desde la web, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());

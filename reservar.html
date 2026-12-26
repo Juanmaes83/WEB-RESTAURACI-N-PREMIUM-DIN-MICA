@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Reservar mesa</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080807;--fg:#f4efe6;--mute:#b9b1a3;--line:rgba(244,239,230,.16);--ok:#7bd88f;--bad:#ff8a7a}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:start center}
+    main{width:min(34rem,100%);padding:max(1.5rem,env(safe-area-inset-top)) 1.25rem 2.5rem}
+    h1{font-size:1.6rem;line-height:1.2;margin:.5rem 0 .75rem;overflow-wrap:anywhere}
+    p{color:var(--mute);margin:.4rem 0}
+    form{display:grid;gap:.8rem;margin-top:1rem;border:1px solid var(--line);border-radius:14px;padding:1rem}
+    label{display:grid;gap:.3rem;font-size:.95rem}
+    input[type=text],input[type=date],input[type=number]{font:inherit;font-size:16px;padding:.6rem .7rem;border-radius:10px;border:1px solid var(--line);background:#14130f;color:var(--fg);width:100%}
+    fieldset{border:0;margin:0;padding:0;display:grid;gap:.4rem}
+    legend{font-size:.95rem;margin-bottom:.3rem}
+    .slots{display:flex;flex-wrap:wrap;gap:.5rem}
+    .slot{position:relative}
+    .slot input{position:absolute;opacity:0;inset:0}
+    .slot span{display:inline-flex;min-height:44px;min-width:4.5rem;align-items:center;justify-content:center;padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px}
+    .slot input:checked+span{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+    .slot input:focus-visible+span{outline:2px solid var(--ok);outline-offset:2px}
+    .slot input:disabled+span{opacity:.4;text-decoration:line-through}
+    .consent{display:flex;gap:.6rem;align-items:flex-start;color:var(--mute);font-size:.9rem}
+    .consent input{width:22px;height:22px;margin-top:2px;flex:none}
+    .btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.1rem;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--fg)}
+    .btn.primary{background:var(--fg);color:var(--bg)}
+    .btn.ghost{background:transparent;color:var(--fg)}
+    .btn:disabled{opacity:.6;cursor:wait}
+    .choices{display:grid;gap:.75rem;margin:1.25rem 0}
+    .status{min-height:1.5em}
+    .status[data-state=failed]{color:var(--bad)}
+    .note{font-size:.85rem}
+    .card{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0}
+    .card[data-reserva-estado=confirmed]{border-color:var(--ok)}
+    .big{font-size:1.4rem;font-weight:700;color:var(--fg);margin:.2rem 0}
+  </style>
+</head>
+<body>
+  <main id="app" aria-live="polite"><h1>Reservar mesa</h1><p>Cargando…</p></main>
+  <script type="module" src="./reservar.mjs"></script>
+</body>
+</html>
