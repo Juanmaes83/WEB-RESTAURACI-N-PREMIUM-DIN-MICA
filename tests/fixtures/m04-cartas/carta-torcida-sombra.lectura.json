@@ -1,0 +1,9 @@
+{
+ "carta": "assets/m04-cartas/carta-torcida-sombra.webp",
+ "sha256": "8213a7d3075ef8625f75df584f45cf8f175c71902907ba8ec9bca29d273a4740",
+ "lector": "tesseract.js 7.0.0",
+ "idioma": "spa",
+ "confianza": 63,
+ "nota": "Texto tal cual lo devolvió el lector real en local (tests/m04-banco-medir.mjs). La prueba de CI lo usa sin red.",
+ "texto": "- 9 a\" + Bet\" Mb +i a“ , Pr” 4.\nTZ a ' .\nE; 2 a “ 4»\n- a y EX > si\n* 1 - \"\n- TAPAS .\n-—\n: 7 Patatas bravas Ey\na 4 5,50 € A\nE : Oquerones en vinagre 6,00 € l\np | Tortilla de patata 450€\ny q Banderillas variadas 3,00 €\n“-\n\nRACIONES 7\n> A Calamares a la romana 12,00 € s\nñ Oreja a la plancha 950€\n. Huevos rotos con chistorra 10,50 € r\n\nA Chipirones encebollados 13,00 €\n7 Y\nPOSTRES\n\n4,00€ l\n\nFlan de huevo |\n\n: 450€\nHelado de turrón\nE\n"
+}

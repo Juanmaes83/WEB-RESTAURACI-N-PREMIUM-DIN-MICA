@@ -1,0 +1,9 @@
+{
+ "carta": "assets/m04-cartas/carta-mercado-alergenos.webp",
+ "sha256": "bb67627de37f785ba335047295140949bfaab66a91864bf31d8b2b4e5d7eb1ff",
+ "lector": "tesseract.js 7.0.0",
+ "idioma": "spa",
+ "confianza": 83,
+ "nota": "Texto tal cual lo devolvió el lector real en local (tests/m04-banco-medir.mjs). La prueba de CI lo usa sin red.",
+ "texto": "O DEL MAR\n= - Percebes gallegos ... según mercado\n- | Langostinos a la plancha 19,00 €\n— Mejillones al vapor 11,50 €\n= Pescado del día ... según mercado\nDE LA HUERTA\nParrillada de verduras 12,00 €\nEspárragos trigueros 9,50 €\nAlérgenos: O O O +] (6) O\nGluten + Crustáceos - Moluscos + Pescado + Lácteos + Huevo\n"
+}

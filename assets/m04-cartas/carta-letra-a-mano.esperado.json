@@ -1,0 +1,54 @@
+{
+ "carta": "assets/m04-cartas/carta-letra-a-mano.webp",
+ "sintetico": true,
+ "nota": "Carta SINTÉTICA generada en Higgsfield (gpt_image_2) el 26/12/2026: platos y precios ficticios. Lo esperado es lo que pide el prompt; revisado a ojo, la imagen lo escribe igual. No sustituye a una carta real del piloto.",
+ "secciones": [
+  {
+   "seccion": "PRIMEROS",
+   "platos": [
+    [
+     "Gazpacho andaluz",
+     600
+    ],
+    [
+     "Ensaladilla rusa",
+     650
+    ],
+    [
+     "Judías verdes con jamón",
+     700
+    ]
+   ]
+  },
+  {
+   "seccion": "SEGUNDOS",
+   "platos": [
+    [
+     "Albóndigas en salsa",
+     1100
+    ],
+    [
+     "Pescadilla frita",
+     1200
+    ],
+    [
+     "Lomo con pimientos",
+     1050
+    ]
+   ]
+  },
+  {
+   "seccion": "POSTRES",
+   "platos": [
+    [
+     "Fruta del tiempo",
+     350
+    ],
+    [
+     "Yogur casero",
+     350
+    ]
+   ]
+  }
+ ]
+}

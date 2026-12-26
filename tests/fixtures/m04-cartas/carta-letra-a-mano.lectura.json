@@ -1,0 +1,9 @@
+{
+ "carta": "assets/m04-cartas/carta-letra-a-mano.webp",
+ "sha256": "fc12bd6c3534f6a28947983e50473a06a275a635bc48de4d8d6dd28863b642bf",
+ "lector": "tesseract.js 7.0.0",
+ "idioma": "spa",
+ "confianza": 26,
+ "nota": "Texto tal cual lo devolvió el lector real en local (tests/m04-banco-medir.mjs). La prueba de CI lo usa sin red.",
+ "texto": "— Ae UU e\no e. Eon E\nfren EXA ERRE aurea efes eo Era A\nuo “E EBRA EPA ear\no\nE Fo\nHE NILATEAA — — 10 PAP INDINEONE Ae\nA Es A  — — E\n— P Eee A,\no — er RI MEROS o o N\ndnd T—— Men ea - traer:\n| O\nTi. MBE Mea LM TCA “- — Eat A\no G ——— o\na Mo\n_— Panpacho amdaluz — 600€ — o\n—— E\n_———]——————]——]i_—]—\na : o NN .\nD Emaladilla ea 60 A o\n-- —————\nE , E 7 E\no Judías aendas con jamón Lo0€ Ea\n._ EAT\nne E ca —_Mual\nEE Me A, nani\nE om\n-— :\ne 2074 De re\nEE == LC L rOMALa as en mu “ € \"\nanadir tania\no 0 Ro\no : ue\nPENE r : h\nMe ONCACU Vo Un ALA TA 00 € 5 hi:\nie de\nEr —.\" Es ASIN:\na A AOS DIE |\ne .OMO ON pare o\nca ¿RECI\nMENE\nuna: Hutt\nE D\nMz D Un\n- ha E El\n:\ndl ) 5 DO O € |\ndu: Q En\nTU. JU aL A N\nE E\n2 40€ Y\ndl UTO A E\nhs O au ABE! Ni\ne Hur Aisa ol PRE\nmetio EMS EEN ePERIUUES Reeibuad uo Mer erre E\n"
+}

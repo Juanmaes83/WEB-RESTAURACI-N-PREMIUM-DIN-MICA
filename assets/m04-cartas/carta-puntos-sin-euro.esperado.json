@@ -1,0 +1,54 @@
+{
+ "carta": "assets/m04-cartas/carta-puntos-sin-euro.webp",
+ "sintetico": true,
+ "nota": "Carta SINTÉTICA generada en Higgsfield (gpt_image_2) el 26/12/2026: platos y precios ficticios. Lo esperado es lo que pide el prompt; revisado a ojo, la imagen lo escribe igual. No sustituye a una carta real del piloto.",
+ "secciones": [
+  {
+   "seccion": "BOCADILLOS",
+   "platos": [
+    [
+     "Bocadillo de calamares",
+     750
+    ],
+    [
+     "Bocadillo de lomo con queso",
+     650
+    ],
+    [
+     "Pepito de ternera",
+     800
+    ]
+   ]
+  },
+  {
+   "seccion": "PLATOS COMBINADOS",
+   "platos": [
+    [
+     "Combinado de lomo con huevo",
+     1100
+    ],
+    [
+     "Combinado de pollo empanado",
+     1050
+    ]
+   ]
+  },
+  {
+   "seccion": "BEBIDAS",
+   "platos": [
+    [
+     "Caña de cerveza",
+     220
+    ],
+    [
+     "Vino de la casa",
+     250
+    ],
+    [
+     "Agua mineral",
+     180
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "carta": "assets/m04-cartas/carta-pizarra-tiza.webp",
+ "sha256": "3a5837d25cea3c558723601f029d8915100946d76b71a759d89067867a0e57db",
+ "lector": "tesseract.js 7.0.0",
+ "idioma": "spa",
+ "confianza": 38,
+ "nota": "Texto tal cual lo devolvió el lector real en local (tests/m04-banco-medir.mjs). La prueba de CI lo usa sin red.",
+ "texto": "== i — E AUN A\n| /-—p—— —.— mo MS\n| Ns NS\n. —\nmo SUGERENCIAS\nee Sopa de cebolla 600€\n7 — ae TA : | a\n- ZN Ne\n— es | E\nZe Len ejas esLoTAdas 1,50 € |\neZ. E | E\nua E a\n> A Á ' E\nEA N E\nME Kabo de toro 18,50€\nE larta de manzana 550€\nE e RM a\n: , E ANDE e MTY o E A ES ñ\n"
+}
