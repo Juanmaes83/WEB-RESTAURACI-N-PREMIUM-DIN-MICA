@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Hero de portada · vista previa</title>
+<link rel="stylesheet" href="./heroes-wow.css">
+</head>
+<body>
+<!-- Hero en Studio (26/12/2026): vista previa de UN hero WOW, la que el Studio enseña en su pestaña «Hero de portada».
+     Dentro del Studio lee el nombre y la carta del proyecto abierto (misma web); suelta, usa ?nombre= y las imágenes de demo.
+     ?hero=<clave>&preset=<piel>. DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true
+     (HEROES_WOW_TEST=1, nunca en Producción). Ver docs/HERO-EN-STUDIO.md -->
+<main id="hw" hidden></main>
+<div class="hw-gate" id="gate" role="status">Cargando…</div>
+<script src="./hero-portada.js"></script>
+<script>
+(async()=>{
+  const gate=document.getElementById('gate'),main=document.getElementById('hw');
+  const NIL='00000000-0000-4000-8000-000000000000';
+  /* Cualquier error o respuesta dudosa → apagado (aquí se pregunta también en localhost, como en las demás páginas de ensayo). */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({restaurantId:NIL,action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){main.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';document.documentElement.dataset.heroes='asleep';return}
+  const q=new URLSearchParams(location.search),HP=window.HeroPortada;
+  const key=HP.byKey[q.get('hero')]?q.get('hero'):'portal';
+  let project={brand:{name:(q.get('nombre')||'Casa Ensayo').slice(0,40)},dishes:[]};
+  try{const C=window.parent!==window&&window.parent.RestaurantStudioConfig;if(C&&C.snapshot)project=C.snapshot()}catch(e){}
+  gate.remove();main.hidden=false;document.documentElement.dataset.heroes='awake';
+  const m=await HP.mountInto(main,key,q.get('preset')||'',project);
+  window.heroesWow=[m.instance];window.heroPreview=m;
+  document.documentElement.dataset.heroesReady='1';
+  document.documentElement.dataset.hero=key;
+})();
+</script>
+</body>
+</html>

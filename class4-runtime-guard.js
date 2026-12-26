@@ -210,6 +210,7 @@
     if(wantsHomeDepth())loadHomeDepth();
     if(cfg('motion.originRoute')==='on')loadOriginRoute();
     if(cfg('motion.heroFill')==='photo')loadHeroFill();
+    if(cfg('modules.heroPortada.hero'))loadHeroPortada();
     if(cfg('modules.menuStack.enabled')===true)loadMenuStack();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
@@ -602,6 +603,22 @@
     (await import('./studio-servicios.mjs')).mount();
   })().catch(()=>{servicesStudioPromise=null});
 
+  /* Hero en Studio (26/12): el hero WOW elegido en la portada. DORMIDO. Sin `modules.heroPortada.hero` no se descarga
+     nada. Con él, hero-portada.js pregunta a heroes-status y solo con HEROES_WOW_TEST (nunca en Producción) carga el motor
+     y el script del lote del hero. La pestaña del Studio, igual que M04: al abrir el Studio pregunta al servidor; en
+     localhost no se pregunta (pruebas estáticas, sin /api). Ver docs/HERO-EN-STUDIO.md. */
+  let heroPortadaPromise=null,heroStudioPromise=null;
+  const loadHeroPortada=()=>heroPortadaPromise??=script('hero-portada.js','heroPortadaRuntime')
+    .catch(e=>{heroPortadaPromise=null;console.error('[progressive] hero portada',e)});
+  const loadHeroStudio=()=>heroStudioPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'heroes-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await loadHeroPortada();
+    await script('hero-studio.js','heroStudioRuntime');
+  })().catch(()=>{heroStudioPromise=null});
+
   window.RestaurantProgressiveRuntime=Object.freeze({
     script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadXray,loadXrayStudio,loadTurntable,loadTurntableStudio,loadComposer,loadComposerStudio,loadCellar,loadCellarStudio,loadLoupe,loadLoupeStudio,loadOrder,loadOrderStudio,loadOvenToBox,loadOvenToBoxStudio,loadOvenJourney,loadOvenJourneyStudio,loadDoner,loadDonerStudio,loadUncover,loadUncoverStudio,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadMenuWall,loadMenuWallStudio,loadMeter,loadMeterStudio,loadRelight,loadRelightStudio,loadReservations,loadReservationsStudio,loadImmersiveVisit,loadImmersiveVisitStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
@@ -632,7 +649,7 @@
   document.addEventListener('change',releaseReviewMode,true);
   document.addEventListener('input',releaseReviewMode,true);
   document.addEventListener('restaurant:config-applied',enforceReviewMode);
-  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open')){loadStudioCapabilities();loadMenuDraftStudio();loadConfiguratorStudio();loadServicesStudio()}},true);
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open')){loadStudioCapabilities();loadMenuDraftStudio();loadConfiguratorStudio();loadServicesStudio();loadHeroStudio()}},true);
 
   const setReviewMode=async(mode,runtimeName)=>{
     const select=document.querySelector('#motion-orbital-style');
