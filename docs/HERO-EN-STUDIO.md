@@ -40,7 +40,7 @@ Ejemplo: con la carta de LÚMINA (fotos fuera de la biblioteca), la catedral sal
 - **Web pública:** sin `modules.heroPortada.hero` no se descarga nada ni se pregunta al servidor. Con él, `class4-runtime-guard.js` carga `hero-portada.js` (unos 19 KB), que pregunta una vez. Si la respuesta es `enabled:false`, un error o algo dudoso, la portada es la de siempre y no se descarga el motor.
 - **Studio:** al abrirlo, el cargador pregunta al servidor, igual que M04 y Servicios. Solo con el interruptor encendido se descargan `hero-portada.js` y `hero-studio.js` y aparece la pestaña. En Producción no aparece.
 - En `localhost` no se pregunta (pruebas estáticas sin `/api`, igual que M04): allí queda apagado. Por eso la prueba navega por `http://hero.test:<puerto>`, resuelto a 127.0.0.1.
-- **Preview de esta rama:** variable de Vercel `HEROES_WOW_TEST=1`, de tipo Preview y limitada a la rama `hero/en-studio`, creada el 26/12. Se queda puesta para el OK visual de Juan. Se borra al fusionar o cerrar. Producción no la tiene.
+- **Preview de esta rama:** variable de Vercel `HEROES_WOW_TEST=1`, de tipo Preview y limitada a la rama `hero/en-studio`, creada el 26/12 justo después del primer push; ese primer despliegue no la recogió (respondía `enabled:false`) y por eso hay un segundo push. Se queda puesta para el OK visual de Juan. Se borra al fusionar o cerrar. Producción no la tiene.
 
 ## Archivos
 
