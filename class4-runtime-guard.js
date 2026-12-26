@@ -211,6 +211,7 @@
     if(cfg('motion.originRoute')==='on')loadOriginRoute();
     if(cfg('motion.heroFill')==='photo')loadHeroFill();
     if(cfg('modules.menuStack.enabled')===true)loadMenuStack();
+    if(cfg('modules.cartaPop.enabled')===true)loadCartaPop();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
@@ -602,6 +603,21 @@
     (await import('./studio-servicios.mjs')).mount();
   })().catch(()=>{servicesStudioPromise=null});
 
+  /* Carta Pop Art Viva (26/12): la carta pulsable en lugar de la de siempre. DORMIDA. Sin `modules.cartaPop.enabled` no se
+     descarga nada; con él, carta-pop.js pregunta a carta-pop-status y solo con CARTA_POP_TEST (nunca en Producción) la monta.
+     La pestaña del Studio pregunta al abrir el Studio; en localhost no se pregunta. Ver docs/CARTA-POP-ART-VIVA.md. */
+  let cartaPopPromise=null,cartaPopStudioPromise=null;
+  const loadCartaPop=()=>cartaPopPromise??=script('carta-pop.js','cartaPopRuntime')
+    .catch(e=>{cartaPopPromise=null;console.error('[progressive] carta pop',e)});
+  const loadCartaPopStudio=()=>cartaPopStudioPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'carta-pop-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await loadCartaPop();
+    await script('carta-pop-studio.js','cartaPopStudioRuntime');
+  })().catch(()=>{cartaPopStudioPromise=null});
+
   window.RestaurantProgressiveRuntime=Object.freeze({
     script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadXray,loadXrayStudio,loadTurntable,loadTurntableStudio,loadComposer,loadComposerStudio,loadCellar,loadCellarStudio,loadLoupe,loadLoupeStudio,loadOrder,loadOrderStudio,loadOvenToBox,loadOvenToBoxStudio,loadOvenJourney,loadOvenJourneyStudio,loadDoner,loadDonerStudio,loadUncover,loadUncoverStudio,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadMenuWall,loadMenuWallStudio,loadMeter,loadMeterStudio,loadRelight,loadRelightStudio,loadReservations,loadReservationsStudio,loadImmersiveVisit,loadImmersiveVisitStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities
   });
@@ -632,7 +648,7 @@
   document.addEventListener('change',releaseReviewMode,true);
   document.addEventListener('input',releaseReviewMode,true);
   document.addEventListener('restaurant:config-applied',enforceReviewMode);
-  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open')){loadStudioCapabilities();loadMenuDraftStudio();loadConfiguratorStudio();loadServicesStudio()}},true);
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open')){loadStudioCapabilities();loadMenuDraftStudio();loadConfiguratorStudio();loadServicesStudio();loadCartaPopStudio()}},true);
 
   const setReviewMode=async(mode,runtimeName)=>{
     const select=document.querySelector('#motion-orbital-style');

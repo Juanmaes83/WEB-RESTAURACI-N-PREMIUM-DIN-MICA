@@ -100,6 +100,8 @@ export async function quotes(req,res){
     if(p.body.action==='equipo-status')return send(res,{status:200,ok:true,enabled:teamEnabled()});
     /* Heroes WOW (24/12): Portal QR, Levitating Banquet y Pizza Cyclone en heroes-wow.html; dormidos salvo HEROES_WOW_TEST, nunca en Producción */
     if(p.body.action==='heroes-status')return send(res,{status:200,ok:true,enabled:heroesEnabled()});
+    /* Carta Pop Art Viva (26/12): carta-pop.html, la pestaña del Studio y la carta pública; dormida salvo CARTA_POP_TEST, nunca en Producción */
+    if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled()});
     if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled())return send(res,{status:404,ok:false,reason:'espera'});
     /* M17 · reserva pública desde la web del local (26/12): dormida salvo RESERVAS_PUBLICAS_TEST, nunca en Producción. Sin avisos ni cobros */
     if(p.body.action==='reserva-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
@@ -229,6 +231,7 @@ export const reservationsBookEnabled=(e=process.env)=>e.RESERVATIONS_BOOK_TEST==
 /* Panel «Equipo y permisos» (#257) dormido (Muse 23/12 14:05): sin EQUIPO_TEST=1, o en Producción, el Studio no lo monta. */
 export const teamEnabled=(e=process.env)=>e.EQUIPO_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
 export async function kitchen(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{

@@ -1,0 +1,52 @@
+name: Carta Pop Art Viva · texto, plato vivo y vuelta al texto
+
+# Carta Pop Art Viva (26/12/2026): la carta pulsable, su pestaña del Studio y su sitio en la web pública, dormida salvo
+# CARTA_POP_TEST (nunca en Producción). Ver docs/CARTA-POP-ART-VIVA.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'carta-pop*'
+      - 'assets/carta-pop/**'
+      - 'class4-runtime-guard.js'
+      - 'server/commerce-http.mjs'
+      - 'tests/carta-pop-e2e.mjs'
+      - '.github/workflows/carta-pop.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  carta-pop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Instalar Playwright Chromium y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps chromium
+      - name: Carta Pop Art Viva · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/carta-pop-e2e.mjs
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carta-pop-capturas
+          path: tests/screenshots/carta-pop/
+          retention-days: 7
