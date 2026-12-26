@@ -1,0 +1,66 @@
+{
+ "carta": "assets/m04-cartas/carta-papel-luz.webp",
+ "sintetico": true,
+ "nota": "Carta SINTÉTICA generada en Higgsfield (gpt_image_2) el 26/12/2026: platos y precios ficticios. Lo esperado es lo que pide el prompt; revisado a ojo, la imagen lo escribe igual. No sustituye a una carta real del piloto.",
+ "secciones": [
+  {
+   "seccion": "ENTRANTES",
+   "platos": [
+    [
+     "Croquetas caseras de cocido",
+     850
+    ],
+    [
+     "Ensalada de burrata y tomate",
+     1100
+    ],
+    [
+     "Pimientos asados con ventresca",
+     1250
+    ],
+    [
+     "Sopa de ajo castellana",
+     700
+    ]
+   ]
+  },
+  {
+   "seccion": "PRINCIPALES",
+   "platos": [
+    [
+     "Arroz meloso de setas",
+     1550
+    ],
+    [
+     "Merluza en salsa verde",
+     1800
+    ],
+    [
+     "Carrilleras al vino tinto",
+     1650
+    ],
+    [
+     "Pollo de corral al ajillo",
+     1350
+    ]
+   ]
+  },
+  {
+   "seccion": "POSTRES",
+   "platos": [
+    [
+     "Tarta de queso al horno",
+     650
+    ],
+    [
+     "Arroz con leche",
+     500
+    ],
+    [
+     "Natillas con galleta",
+     450
+    ]
+   ]
+  }
+ ]
+}

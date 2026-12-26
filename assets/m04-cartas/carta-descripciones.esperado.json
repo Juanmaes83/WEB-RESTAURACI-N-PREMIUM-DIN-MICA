@@ -1,0 +1,62 @@
+{
+ "carta": "assets/m04-cartas/carta-descripciones.webp",
+ "sintetico": true,
+ "nota": "Carta SINTÉTICA generada en Higgsfield (gpt_image_2) el 26/12/2026: platos y precios ficticios. Lo esperado es lo que pide el prompt; revisado a ojo, la imagen lo escribe igual. No sustituye a una carta real del piloto.",
+ "secciones": [
+  {
+   "seccion": "ENTRANTES",
+   "platos": [
+    [
+     "Tartar de salmón",
+     1450,
+     "con aguacate y lima"
+    ],
+    [
+     "Provolone al horno",
+     900,
+     "con orégano y tomate seco"
+    ],
+    [
+     "Ensalada templada",
+     1050,
+     "de queso de cabra y nueces"
+    ]
+   ]
+  },
+  {
+   "seccion": "PRINCIPALES",
+   "platos": [
+    [
+     "Risotto de boletus",
+     1500,
+     "con parmesano curado"
+    ],
+    [
+     "Solomillo de cerdo",
+     1600,
+     "con salsa de mostaza antigua"
+    ],
+    [
+     "Lasaña de verduras",
+     1250,
+     "con bechamel ligera"
+    ]
+   ]
+  },
+  {
+   "seccion": "POSTRES",
+   "platos": [
+    [
+     "Coulant de chocolate",
+     650,
+     "con helado de vainilla"
+    ],
+    [
+     "Tiramisú de la casa",
+     600,
+     "con café y cacao"
+    ]
+   ]
+  }
+ ]
+}

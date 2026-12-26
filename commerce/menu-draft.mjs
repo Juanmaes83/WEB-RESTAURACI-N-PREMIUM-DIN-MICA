@@ -21,36 +21,126 @@ const MARKET_TAIL=/[\s\-–—:,(]*(seg[uú]n mercado|s\/m|precio de mercado|con
 
 const toMinor=s=>{const n=Number(String(s).replace(',','.'));return Number.isFinite(n)&&n>0&&n<1000?Math.round(n*100):null};
 const clean=s=>String(s||'').replace(/[\t ]+/g,' ').replace(/\s*[.·…]{2,}\s*/g,' ').trim();
-const isHeading=l=>l.length<=40&&!/\d/.test(l)&&(l===l.toUpperCase()&&/[A-ZÁÉÍÓÚÑ]/.test(l)||/:$/.test(l));
+const pricesOf=l=>[...String(l).matchAll(PRICE)].map(m=>toMinor(m[1]||m[2]||m[3])).filter(v=>v!==null);
+const hasPrice=l=>pricesOf(l).length>0;
+/* letras de las palabras «de verdad» (3 letras o más): lo que distingue un plato o un título de los restos del lector */
+const wordLetters=l=>String(l).split(' ').map(t=>t.replace(/[^\p{L}]/gu,'').length).filter(n=>n>=3).reduce((a,n)=>a+n,0);
+const longWord=l=>String(l).split(' ').some(t=>t.replace(/[^\p{L}]/gu,'').length>=4);
+const heading=l=>l.length<=40&&!/\d/.test(l)&&wordLetters(l)>=5&&(l===l.toUpperCase()&&/[A-ZÁÉÍÓÚÑ]/.test(l)||/:$/.test(l));
+/* un título con una letra suelta detrás («POSTRES l», resto del lector): se mira sin ella */
+const isHeading=l=>heading(l)||(/^\S+(\s\S+)*\s\p{L}$/u.test(l)&&heading(l.replace(/\s\p{L}$/u,'')));
+const headingText=l=>(heading(l)?l:l.replace(/\s\p{L}$/u,'')).replace(/:$/,'').trim();
+
+/* leyenda de alérgenos («Alérgenos: Gluten · Crustáceos · …»): no es un plato y NUNCA se usa para inferir alérgenos */
+const ALLERGEN_WORD=/gluten|crust[aá]ceo|huevo|pescado|cacahuete|soja|l[aá]cteo|c[aá]scara|apio|mostaza|s[eé]samo|sulfito|altramu|molusco/gi;
+const isLegend=l=>/^al[eé]rgenos\b/i.test(l)||!hasPrice(l)&&new Set((l.match(ALLERGEN_WORD)||[]).map(w=>w.toLowerCase().slice(0,4))).size>=3;
+
+/* REGLAS PARA LO QUE DEVUELVE UN LECTOR DE FOTOS (medidas con el banco sintético assets/m04-cartas/, 26/12).
+   Solo quitan restos claros del lector o recolocan lo leído; nunca completan un nombre ni un precio que no está.
+   · bordes «|»: un trozo de 3 caracteres o menos a un lado de la raya es resto del margen («E | Tartar…», «… 2.20 | u»);
+   · al principio, signos sueltos («— », «=>.») y 1–2 letras sueltas delante de una palabra en mayúscula («E ENTRANTES»,
+     «ee Sopa»), salvo artículos y palabras cortas de verdad («La Bomba»);
+     un número suelto NO se quita («4 Quesos» es un nombre);
+   · detrás de un precio, hasta tres restos de 1–2 caracteres («7.50 Z», «6,00 € 1 E»); al final, signos sueltos;
+   · «750€» pegado (sin coma ni espacio) es 7,50 €: el lector pierde la coma; queda marcado «precio-sin-coma» para revisar;
+   · tras puntos guía («Bocadillo ..... 650»), el número final de 3–4 cifras también es un precio sin coma. */
+const SYM=t=>!/[\p{L}\p{N}€]/u.test(t);
+/* 1–2 letras sueltas delante de una palabra en mayúscula («ee Sopa», «mo SUGERENCIAS»), salvo palabras de verdad («La Bomba») */
+const SHORT_WORDS=new Set(['al','de','el','en','la','le','lo','mi','ni','no','se','si','su','te','tu','un','ya','yo']);
+const junkLead=t=>{const w=t.replace(/[^\p{L}]/gu,'');return !/\d/.test(t)&&(w.length===1||w.length===2&&!SHORT_WORDS.has(w.toLowerCase()))};
+function tidy(raw){
+  const leader=/[.·…]{3,}/.test(raw);
+  let l=clean(raw);
+  if(l.includes('|')){
+    const parts=l.split('|');
+    if(parts.length>1&&parts[0].trim().length<=3)parts.shift();
+    if(parts.length>1&&parts[parts.length-1].trim().length<=3)parts.pop();
+    l=parts.join(' ').replace(/\s{2,}/g,' ').trim();
+  }
+  let t=l.split(' ').filter(Boolean);
+  while(t.length>1&&(SYM(t[0])||junkLead(t[0])&&(SYM(t[1])||/^\p{Lu}\p{L}{2,}/u.test(t[1]))))t.shift();
+  let k=-1;t.forEach((x,i)=>{if(/^(\d{1,4}([.,]\d{1,2})?€?|€)$/.test(x)&&(/[€.,]/.test(x)||t[i+1]==='€'))k=i});
+  if(k>=0&&k<t.length-1&&t.length-1-k<=3&&t.slice(k+1).every(x=>x.length<=2&&!/€/.test(x)))t=t.slice(0,k+1);
+  while(t.length>1&&SYM(t[t.length-1]))t.pop();
+  l=t.join(' ');
+  let noComma=false;
+  l=l.replace(/(^|[^\d.,])(\d{1,2})(\d{2})€/g,(m,a,b,c)=>{noComma=true;return `${a}${b},${c} €`});
+  if(leader&&!hasPrice(l))l=l.replace(/(^|\s)(\d{1,2})(\d{2})$/,(m,a,b,c)=>{noComma=true;return `${a}${b},${c}`});
+  return {text:l,noComma};
+}
 
 /* una línea de plato: nombre, descripción opcional tras « - » o «: », y precio(s) */
-function parseItem(line){
-  const prices=[...line.matchAll(PRICE)].map(m=>toMinor(m[1]||m[2]||m[3])).filter(v=>v!==null);
-  let rest=line.replace(PRICE,' ').replace(/\s{2,}/g,' ').trim().replace(/[-–—:,.]+$/,'').trim();
-  if(!prices.length&&MARKET_TAIL.test(rest)&&rest.replace(MARKET_TAIL,'').trim())rest=rest.replace(MARKET_TAIL,'').trim();
+function parseItem(line,{noComma=false}={}){
+  const prices=pricesOf(line);
+  let rest=line.replace(PRICE,' ').replace(/\s{2,}/g,' ').trim().replace(/[-–—:,.+]+$/,'').trim();
+  /* restos de los puntos guía leídos como letras («Agua mineral .e «e «e 1.80»): el nombre acaba antes */
+  if(prices.length){const w=rest.split(' ');const i=w.findIndex((x,j)=>j>0&&/^[.«»·•]/.test(x));if(i>0&&wordLetters(w.slice(0,i).join(' '))>=3)rest=w.slice(0,i).join(' ').replace(/[-–—:,.+]+$/,'').trim()}
+  if(!prices.length&&MARKET_TAIL.test(rest)&&rest.replace(MARKET_TAIL,'').trim())rest=rest.replace(MARKET_TAIL,'').trim().replace(/[-–—:,.+]+$/,'').trim();
   let name=rest,description='';
   const cut=rest.match(/^(.{2,60}?)\s+[-–—:]\s+(.+)$/);if(cut){name=cut[1].trim();description=cut[2].trim()}
   const flags=[];
   if(!prices.length)flags.push(DAILY.test(line)?'plato-del-dia':'precio-ilegible');
   if(prices.length>1)flags.push('varios-precios');
+  if(noComma&&prices.length)flags.push('precio-sin-coma');
   if(/\d/.test(name)&&!prices.length)flags.push('revisar-texto');
   return {name:name.slice(0,80),description:description.slice(0,240),priceMinor:prices.length===1?prices[0]:prices.length>1?prices[prices.length-1]:null,
     prices,flags};
 }
 
+/* dos columnas leídas en una sola línea («Salmorejo 7,50 € Secreto ibérico 17,50 €»): si entre dos precios hay otro
+   nombre, son dos platos. No se parte si lo de en medio es una ración («Tapa 3 € Ración 9 €», «24 € 22 €»). */
+const PORTION=/^(\/|tapa|media|1\/2|raci[oó]n|entera|copa|botella|jarra|ca[ñn]a|peque[ñn]a|grande|individual|para compartir|por persona)\b/i;
+function columns(l){
+  const ms=[...l.matchAll(PRICE)].filter(m=>toMinor(m[1]||m[2]||m[3])!==null);
+  if(ms.length<2)return [l];
+  const out=[];let from=0;
+  for(let i=0;i<ms.length-1;i++){
+    const end=ms[i].index+ms[i][0].length,mid=l.slice(end,ms[i+1].index).trim();
+    if(wordLetters(mid)>=3&&!PORTION.test(mid.replace(/^[-–—:,.+\s]+/,''))){out.push(l.slice(from,end).trim());from=end}
+  }
+  out.push(l.slice(from).trim());
+  return out.filter(Boolean);
+}
+
 export function parseMenuText(text){
-  const lines=String(text||'').split(/\r?\n/).map(clean).filter(l=>l&&!NOISE.test(l));
-  const sections=[];let cur=null;
-  const section=title=>{cur={title,items:[]};sections.push(cur)};
+  const lines=String(text||'').split(/\r?\n/).map(tidy).filter(x=>x.text&&!NOISE.test(x.text));
+  const sections=[];let cur=null,cols=null,pending=null;
+  const section=title=>{cur={title,items:[]};sections.push(cur);return cur};
+  /* precio leído en otra línea (foto torcida): va al plato sin precio de al lado y queda marcado para revisar */
+  const takePrice=(it,p)=>{it.priceMinor=p;it.prices=[p];it.flags=[...it.flags.filter(f=>f!=='precio-ilegible'&&f!=='revisar-texto'),'precio-en-otra-linea']};
+  const lonely=(it)=>it&&it.priceMinor===null&&it.flags.includes('precio-ilegible');
   for(let i=0;i<lines.length;i++){
-    const l=lines[i];
-    if(isHeading(l)){section(l.replace(/:$/,'').trim());continue}
+    const {text:l,noComma}=lines[i];
+    if(isLegend(l))continue;
+    if(isHeading(l)){
+      const title=headingText(l);cols=null;pending=null;
+      /* dos títulos en una línea sobre platos a dos columnas («ENTRANTES CARNES»): dos secciones */
+      const w=title.split(' ');
+      const next=lines.slice(i+1).find(x=>hasPrice(x.text)||longWord(x.text));
+      if(w.length===2&&next&&columns(next.text).length===2){const a=section(w[0]),b=section(w[1]);cols=[a,b];cur=a}
+      else section(title);
+      continue;
+    }
+    const has=hasPrice(l);
+    /* restos del lector sin precio, sin cifras y sin ninguna palabra de 4 letras («E e», «SEE —»): no son platos.
+       Con cifras («Cr0q d3») se queda: puede ser un plato mal leído y cuenta para avisar de que la foto es mala */
+    if(!has&&(!/\p{L}/u.test(l)||!longWord(l)&&!/\d/.test(l)&&!DAILY.test(l)))continue;
     if(!cur)section('Carta');
-    /* descripción en la línea siguiente, sin precio y en minúscula: se une al plato anterior */
     const prev=cur.items[cur.items.length-1];
-    if(prev&&!prev.description&&!PRICE.test(l)&&/^[a-záéíóúñ(]/.test(l)){PRICE.lastIndex=0;prev.description=l.slice(0,240);continue}
-    PRICE.lastIndex=0;
-    cur.items.push(parseItem(l));
+    /* descripción en la línea siguiente, sin precio y en minúscula: se une al plato anterior */
+    if(prev&&!prev.description&&!has&&/^[a-záéíóúñ(]/.test(l)){prev.description=l.replace(/\s\p{Lu}$/u,'').slice(0,240);continue}
+    /* solo un precio en la línea */
+    if(has&&wordLetters(l.replace(PRICE,' '))<3){
+      const p=pricesOf(l);p.length===1&&lonely(prev)?takePrice(prev,p[0]):(pending=p.length===1?p[0]:null);continue;
+    }
+    const parts=columns(l);
+    parts.forEach((part,j)=>{
+      const it=parseItem(part,{noComma});
+      const target=cols?(j===0?cols[0]:cols[1]):cur;
+      if(pending!==null&&lonely(it)){takePrice(it,pending)}
+      target.items.push(it);
+    });
+    pending=null;
   }
   /* platos repetidos (mismo nombre en cualquier sección) */
   const seen=new Map();
