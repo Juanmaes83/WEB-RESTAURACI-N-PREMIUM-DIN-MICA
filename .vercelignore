@@ -4,6 +4,7 @@ node_modules
 tests
 scripts/*
 !scripts/seo-geo-materialize-public.cjs
+!scripts/demo-enlazar.cjs
 docs
 output
 dbg-*.mjs

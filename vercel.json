@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node scripts/seo-geo-materialize-public.cjs --output=. --template=index.html",
+  "buildCommand": "node scripts/seo-geo-materialize-public.cjs --output=. --template=index.html && node scripts/demo-enlazar.cjs .",
   "outputDirectory": ".",
   "rewrites": [
     {

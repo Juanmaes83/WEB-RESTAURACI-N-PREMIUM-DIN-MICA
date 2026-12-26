@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Food Studio · demo</title>
+<!-- Portada de la demo (26/12/2026). Vive SOLO en la rama demo/inversores-23-12: no va a main ni a Producción.
+     Reúne en un enlace lo que hay para enseñar, con datos ficticios (Casa Prueba, sandbox). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181a;--mute:#586164;--line:#dde2e1;--soft:#f1f3f2;--red:#b8321c;--pad:max(20px,calc((100vw - 1120px)/2))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.top{padding:22px var(--pad) 0;display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.top span{color:var(--mute);font-weight:400}
+.hero{padding:34px var(--pad) 40px;display:grid;gap:30px}
+h1{margin:0;font-size:clamp(44px,12.6vw,92px);line-height:.96;letter-spacing:-.045em;font-weight:600;text-wrap:balance;max-width:9ch}
+.hero p{margin:18px 0 0;max-width:36ch;font-size:18px;color:var(--mute)}
+.film{display:block;position:relative;border-radius:22px;overflow:hidden;background:#0d0a07;aspect-ratio:390/700;max-height:76svh;justify-self:center;width:min(100%,360px)}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film b{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:12px;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between}
+.idx{position:sticky;top:0;z-index:5;background:#fff;border-block:1px solid var(--line);display:flex;gap:22px;overflow-x:auto;padding:0 var(--pad);scrollbar-width:none}
+.idx::-webkit-scrollbar{display:none}
+.idx a{flex:none;min-height:52px;display:flex;align-items:center;font-weight:500}
+section{padding:46px 0 0}
+h2{margin:0;padding:0 var(--pad);font-size:clamp(28px,7.4vw,42px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+section>p{margin:10px 0 0;padding:0 var(--pad);color:var(--mute);max-width:calc(56ch + 2*var(--pad))}
+.rail{display:grid;grid-auto-flow:column;gap:12px;overflow-x:auto;padding:20px var(--pad) 8px;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.rail a{scroll-snap-align:start;display:block}
+.rail img{display:block;width:100%;height:auto;border-radius:14px;background:var(--soft)}
+.rail b{display:block;margin-top:9px;font-weight:600;line-height:1.2}
+.rail span{display:block;color:var(--mute);font-size:15px;line-height:1.3;margin-top:2px}
+.cartas{grid-auto-columns:min(62vw,250px)}
+.portadas{grid-template-rows:repeat(2,auto);grid-auto-columns:min(42vw,190px);row-gap:20px}
+.rows{list-style:none;margin:16px 0 0;padding:0 var(--pad)}
+.rows a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:17px 0;border-top:1px solid var(--line);min-height:72px;align-content:center}
+.rows li:last-child a{border-bottom:1px solid var(--line)}
+.rows b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.rows span{grid-column:1;color:var(--mute)}
+.rows i{grid-area:1/2/3/3;align-self:center;font-style:normal;color:var(--red);font-size:22px}
+.rows a:hover b,.rail a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{margin-top:54px;padding:30px var(--pad) 46px;background:var(--soft)}
+footer h2{padding:0;font-size:22px;letter-spacing:-.015em}
+footer p{margin:10px 0 0;max-width:62ch;color:#3f484a}
+@media (min-width:860px){.hero{grid-template-columns:1fr auto;align-items:center;padding-block:44px 56px}.film{width:320px}.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.rows li:nth-last-child(2):nth-child(odd) a{border-bottom:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><b>Food Studio</b><span>Demo</span></div>
+  <div class="hero">
+    <div><h1>Todo el restaurante, en el móvil</h1>
+    <p>La web, la carta, la mesa y el panel del dueño. Toca lo que quieras: los locales, los platos y los precios son inventados y no se cobra nada.</p></div>
+    <a class="film" href="./carta-pop.html?piel=noir"><video src="./assets/demo-portada/carta-viva.mp4" poster="./assets/demo-portada/carta-viva.webp" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><b>Abrir la Carta Viva <span aria-hidden="true">→</span></b></a>
+  </div>
+</header>
+<nav class="idx" aria-label="Secciones de la demo"><a href="#carta">Carta Viva</a><a href="#portadas">Portadas</a><a href="#web">Web y reservas</a><a href="#mesa">En la mesa</a><a href="#dueno">Panel del dueño</a></nav>
+<main>
+  <section id="carta"><h2>La carta que se convierte en plato</h2><p>Toca el nombre de un plato y aparece. El mismo motor con cuatro estilos.</p>
+    <div class="rail cartas">
+      <a href="./carta-pop.html?piel=gourmet"><img src="./assets/demo-portada/piel-gourmet.webp" width="360" height="560" alt=""><b>Editorial Gourmet</b><span>Luz de ventana y papel</span></a>
+      <a href="./carta-pop.html?piel=noir"><img src="./assets/demo-portada/piel-noir.webp" width="360" height="560" alt=""><b>Cine Noir</b><span>Un foco en la oscuridad</span></a>
+      <a href="./carta-pop.html?piel=clasico"><img src="./assets/demo-portada/piel-clasico.webp" width="360" height="560" alt=""><b>Pop Clásico</b><span>Color, trama y golpe</span></a>
+      <a href="./carta-pop.html?piel=editorial"><img src="./assets/demo-portada/piel-editorial.webp" width="360" height="560" alt=""><b>Pop Editorial</b><span>Pop con aire de revista</span></a>
+    </div></section>
+  <section id="portadas"><h2>19 portadas con movimiento</h2><p>Se mueven con el dedo: abre una y desliza hacia abajo.</p><div class="rail portadas" id="heroes"></div></section>
+  <section id="web"><h2>La web del restaurante</h2><p>Lo que ve el cliente antes de venir.</p>
+    <ul class="rows" data-rows="web"></ul></section>
+  <section id="mesa"><h2>En la mesa</h2><p>Lo que pasa al escanear el código. En los formularios, escribe datos inventados.</p>
+    <ul class="rows" data-rows="mesa"></ul></section>
+  <section id="dueno"><h2>El panel del dueño</h2><p>El Studio se abre con un local de muestra y guarda los cambios solo en este navegador. Se ve mejor en un portátil.</p>
+    <ul class="rows" data-rows="dueno"></ul></section>
+</main>
+<footer><h2>Qué es de verdad y qué falta</h2>
+  <p>Es una demo en un entorno de pruebas, no el producto abierto al público. Todo esto sigue apagado en la web de producción.</p>
+  <p>El club, los permisos del equipo, el resumen semanal y las respuestas de atención están construidos, pero piden la sesión de un dueño. Los cobros reales, los avisos por WhatsApp y las páginas legales no están activados.</p></footer>
+<script>
+const R='e5a13000-2312-4000-8000-00000000ca5a',N='Casa%20Prueba',MESA='49d543ba8fc76da0';
+const H=[['','portal','Portal QR'],['','banquete','Levitating Banquet'],['','ciclon','Pizza Cyclone'],['-lote2','catedral','Fire Cathedral'],['-lote2','oceano','Ocean in the Room'],['-lote2','bigbang','Burger Big Bang'],['-lote3','eclipse','Coffee Eclipse'],['-lote3','vermut','Vermut Solar'],['-lote3','supernova','Champagne Supernova'],['-lote3','caleidoscopio','Dessert Kaleidoscope'],['-lote4','mercado','Neon Night Market'],['-lote4','estaciones','Four Seasons in a Glass'],['-lote4','amanecer','Bakery Sunrise'],['-lote5','avalancha','Fresh Avalanche'],['-lote5','chef','Invisible Chef'],['-lote5','liquido','Liquid Typography'],['-lote6','acuario','Living Aquarium'],['-lote6','huerta','Living Orchard'],['-lote6','libro-milenario','Secret Recipe Book']];
+const ROWS={web:[
+  ['Web de Casa Prueba','Portada, carta con alérgenos, historia y visita',`./?restaurantSite=${R}`],
+  ['Reservar mesa','Día, personas y hora; el local confirma',`./reservar.html?r=${R}&n=${N}`],
+  ['Monta tu plato','Elige pasta, salsa y extras: precio y alérgenos se recalculan',`./configurador.html?configurador=ensayo&restaurantSite=${R}`],
+  ['Tu opinión','Reseña en Google o mensaje privado, igual para todos',`./opinion.html?r=${R}&n=${N}&g=ChIJ_ficticio_123`]],
+mesa:[
+  ['Escanear el código de la mesa 4','Abre la carta y ofrece apuntarse al club',`./q.html?c=${MESA}&r=${R}`],
+  ['Llamar al camarero','O pedir la cuenta, sin levantarse',`./mesa.html?c=${MESA}&r=${R}`],
+  ['Lista de espera','Apuntarse en la puerta y ver tu turno',`./espera.html?r=${R}&n=${N}`]],
+dueno:[
+  ['Studio: identidad del local','Nombre, colores y vista previa en vivo','./?abrir=studio'],
+  ['Studio: galería de movimientos','Los motores de plato y de carta ya hechos','./?abrir=studio&panel=gallery'],
+  ['Studio: Carta Viva','Elegir estilo, intensidad y plato firma','./?abrir=studio&panel=carta-pop'],
+  ['Studio: pasar la carta a digital','Pega el texto o haz una foto y revisa plato a plato','./?abrir=studio&panel=order'],
+  ['Studio: servicios en camino','Lo que estamos preparando, sin fecha','./?abrir=studio&panel=services'],
+  ['Libro de reservas','Las mesas del día, en modo ensayo','./reservas.html?reservas=ensayo'],
+  ['Señal para evitar plantones','Simulación: no se cobra','./prepago.html?reservas=ensayo'],
+  ['Planes y precios','29, 49 y 79 € al mes, precio provisional',`./visita.html?restaurantSite=${R}`]]};
+document.getElementById('heroes').innerHTML=H.map(([f,id,n])=>`<a href="./heroes-wow${f}.html#${id}"><img src="./assets/demo-portada/${id}.webp" width="360" height="360" loading="lazy" alt=""><b>${n}</b></a>`).join('');
+for(const u of document.querySelectorAll('[data-rows]'))u.innerHTML=ROWS[u.dataset.rows].map(([t,d,h])=>`<li><a href="${h}"><b>${t}</b><span>${d}</span><i aria-hidden="true">→</i></a></li>`).join('');
+const v=document.querySelector('.film video');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.2}).observe(v);
+</script>
+</body>
+</html>
