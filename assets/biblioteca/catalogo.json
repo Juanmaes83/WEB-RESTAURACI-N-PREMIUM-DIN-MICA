@@ -3455,6 +3455,104 @@
     "origen": "motor"
    }
   ],
+  "motor-m04-cartas": [
+   {
+    "id": "m04-cartas-carta-descripciones-webp",
+    "es": "Carta sintética · letra pequeña con descripciones",
+    "en": "Synthetic menu · small print with descriptions",
+    "file": "assets/m04-cartas/carta-descripciones.webp",
+    "sha256": "fcca7396b0ef49eb3c123143fa2bfd033570c181a3cd32395f3c86cbcf46fe35",
+    "motor": "m04-cartas",
+    "origen": "motor",
+    "job": "20b64ea0-e893-45a9-b6bf-dfe86cbb9818",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/m04-cartas/PROVENANCE.md"
+   },
+   {
+    "id": "m04-cartas-carta-dos-columnas-webp",
+    "es": "Carta sintética · dos columnas",
+    "en": "Synthetic menu · two columns",
+    "file": "assets/m04-cartas/carta-dos-columnas.webp",
+    "sha256": "05c0f66f2c57d375dbf77197110af30639377a6c2a237f93e83d9c3219d9402e",
+    "motor": "m04-cartas",
+    "origen": "motor",
+    "job": "5089df08-b2d0-4608-9aa7-a20f7ea3c29d",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/m04-cartas/PROVENANCE.md"
+   },
+   {
+    "id": "m04-cartas-carta-letra-a-mano-webp",
+    "es": "Carta sintética · letra a mano",
+    "en": "Synthetic menu · handwritten",
+    "file": "assets/m04-cartas/carta-letra-a-mano.webp",
+    "sha256": "fc12bd6c3534f6a28947983e50473a06a275a635bc48de4d8d6dd28863b642bf",
+    "motor": "m04-cartas",
+    "origen": "motor",
+    "job": "ca57ac0c-0f62-4023-997b-65e12c1bc02b",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/m04-cartas/PROVENANCE.md"
+   },
+   {
+    "id": "m04-cartas-carta-mercado-alergenos-webp",
+    "es": "Carta sintética · «según mercado» y alérgenos con iconos",
+    "en": "Synthetic menu · market price and allergen icons",
+    "file": "assets/m04-cartas/carta-mercado-alergenos.webp",
+    "sha256": "bb67627de37f785ba335047295140949bfaab66a91864bf31d8b2b4e5d7eb1ff",
+    "motor": "m04-cartas",
+    "origen": "motor",
+    "job": "4b77a81b-e790-48d2-94d5-3c33553603ed",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/m04-cartas/PROVENANCE.md"
+   },
+   {
+    "id": "m04-cartas-carta-papel-luz-webp",
+    "es": "Carta sintética · papel con luz normal",
+    "en": "Synthetic menu · paper, normal light",
+    "file": "assets/m04-cartas/carta-papel-luz.webp",
+    "sha256": "9e23a77faf1aaadf61d83850c60db2e8ce00bf75ce0f0373cdbb893d76540bbe",
+    "motor": "m04-cartas",
+    "origen": "motor",
+    "job": "c3142ff7-16b2-487e-b81d-850ae5b854e8",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/m04-cartas/PROVENANCE.md"
+   },
+   {
+    "id": "m04-cartas-carta-pizarra-tiza-webp",
+    "es": "Carta sintética · pizarra con tiza",
+    "en": "Synthetic menu · chalkboard",
+    "file": "assets/m04-cartas/carta-pizarra-tiza.webp",
+    "sha256": "3a5837d25cea3c558723601f029d8915100946d76b71a759d89067867a0e57db",
+    "motor": "m04-cartas",
+    "origen": "motor",
+    "job": "7de810c9-6206-41ce-b8ac-9c065480d07a",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/m04-cartas/PROVENANCE.md"
+   },
+   {
+    "id": "m04-cartas-carta-puntos-sin-euro-webp",
+    "es": "Carta sintética · puntos guía y precios sin euro",
+    "en": "Synthetic menu · dot leaders, prices without euro sign",
+    "file": "assets/m04-cartas/carta-puntos-sin-euro.webp",
+    "sha256": "08970b9f7f80350ac61326f523b75eff3fc9a987f1f0957112a3219b2c4f745b",
+    "motor": "m04-cartas",
+    "origen": "motor",
+    "job": "bed2d1b6-d279-451d-9724-d6c648071e06",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/m04-cartas/PROVENANCE.md"
+   },
+   {
+    "id": "m04-cartas-carta-torcida-sombra-webp",
+    "es": "Carta sintética · foto torcida con sombra",
+    "en": "Synthetic menu · skewed photo with shadow",
+    "file": "assets/m04-cartas/carta-torcida-sombra.webp",
+    "sha256": "8213a7d3075ef8625f75df584f45cf8f175c71902907ba8ec9bca29d273a4740",
+    "motor": "m04-cartas",
+    "origen": "motor",
+    "job": "f3996880-14d9-45e5-9650-b7b707cfc9d4",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/m04-cartas/PROVENANCE.md"
+   }
+  ],
   "motor-marea": [
    {
     "id": "marea-platos-arroz-sepia-webp",

@@ -1,0 +1,9 @@
+{
+ "carta": "assets/m04-cartas/carta-papel-luz.webp",
+ "sha256": "9e23a77faf1aaadf61d83850c60db2e8ce00bf75ce0f0373cdbb893d76540bbe",
+ "lector": "tesseract.js 7.0.0",
+ "idioma": "spa",
+ "confianza": 73,
+ "nota": "Texto tal cual lo devolvió el lector real en local (tests/m04-banco-medir.mjs). La prueba de CI lo usa sin red.",
+ "texto": "— CARTA\n\n=>. ENTRANTES =\n— Croquetas caseras de cocido 8,50 €\n\n— Ensalada de burrata y tomate 11,00 €\n\nPimientos asados con ventresca 12,50 € ==\n— Sopa de ajo castellana 7,00 €\n\no PRINCIPALES :\n— Arroz meloso de setas + 15,50 € 7\n— Merluza en salsa verde 18,00 €\n— Carrilleras al vino tinto 16,50 €\n— Pollo E ref ale MO |\n-— POSTRES l\n>\" EA PC pa\n\n- - Tarta de queso al horno — 6,50 € -\n== Arroz con leche 5,00 €\n\n== Natillas con galleta 4,50 € $\n"
+}

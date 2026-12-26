@@ -3,6 +3,8 @@ name: M04 · alta desde la carta
 # revisión en el Studio (commerce/menu-draft-studio.mjs, panel Pedido con ?tienda=ensayo, o en el Studio normal con
 # M04_TEST, nunca en Producción) y el lector de la foto (commerce/menu-ocr.mjs, tesseract.js; aquí con un lector falso).
 # Datos ficticios, sin red. La calidad real del lector se mide en local: tests/m04-ocr-real.mjs (no va en CI).
+# Banco SINTÉTICO de cartas (assets/m04-cartas/, Higgsfield gpt_image_2, 26/12): aquí se usa la lectura real grabada en local
+# (tests/fixtures/m04-cartas/, tests/m04-banco-medir.mjs) contra un umbral medido; no son cartas reales.
 on:
   pull_request:
     paths:
@@ -19,6 +21,8 @@ on:
       - 'restaurant-photo-library.js'
       - 'menu-audit.js'
       - 'tests/m04-*.mjs'
+      - 'tests/fixtures/m04-cartas/**'
+      - 'assets/m04-cartas/**'
       - '.github/workflows/m04-borrador.yml'
   workflow_dispatch:
 permissions:
@@ -54,6 +58,8 @@ jobs:
         run: QA_DIR=qa-m04 node tests/m04-lector-foto-e2e.mjs
       - name: M04 · cierre del alta (varias fotos, métrica y QR de la carta)
         run: QA_DIR=qa-m04 node tests/m04-cierre-alta-e2e.mjs
+      - name: M04 · banco sintético de cartas (lectura real grabada, umbral medido, Studio)
+        run: QA_DIR=qa-m04 node tests/m04-banco-sintetico-e2e.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
