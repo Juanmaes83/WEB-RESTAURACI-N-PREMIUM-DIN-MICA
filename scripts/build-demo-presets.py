@@ -197,8 +197,16 @@ for top in sorted(os.listdir(P('assets'))):
             rel = rel_root + '/' + fn
             sub = [x for x in rel_root.split('/')[2:] if x not in ('runtime',)]
             name = pretty(fn) + (f" ({' · '.join(sub)})" if sub else '')
-            found.append({"id": slug(rel[len('assets/'):]), "es": name, "en": name, "file": rel,
-                          "sha256": hashlib.sha256(open(P(rel), 'rb').read()).hexdigest(), "motor": top, "origen": "motor"})
+            e = {"id": slug(rel[len('assets/'):]), "es": name, "en": name, "file": rel,
+                 "sha256": hashlib.sha256(open(P(rel), 'rb').read()).hexdigest(), "motor": top, "origen": "motor"}
+            # imágenes generadas para un motor (p. ej. heroes WOW, 25/12): su carpeta trae PROVENANCE.json con el job
+            pj = os.path.join(root, 'PROVENANCE.json')
+            if os.path.exists(pj):
+                pz = json.load(open(pj, encoding='utf-8')).get('piezas', {}).get(re.sub(r'\.[a-z]+$', '', fn), {})
+                if pz.get('generacion', {}).get('job'):
+                    e.update({"job": pz['generacion']['job'], "modelo": pz['generacion'].get('model'), "procedencia": rel_root + '/PROVENANCE.md',
+                              "es": pz.get('es') or name, "en": pz.get('en') or name})
+            found.append(e)
     if found: cat['familias']['motor-' + top] = found
 cat['presets'] = {pid: {"file": f"presets/demo/{pid.upper()}.json", "modulos": sorted(p['config']['modules'])} for pid, p in P_.items()}
 json.dump(cat, open(P('assets', 'biblioteca', 'catalogo.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)

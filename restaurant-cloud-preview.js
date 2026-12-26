@@ -393,6 +393,12 @@
     const info = panel.querySelector('[role=status]');
     const link = panel.querySelector('a');
     panel.hidden = false;
+    if (draft.owner_id && draft.owner_id === session?.user?.id) {
+      /* «Equipo y permisos»: dormido salvo EQUIPO_TEST (nunca en Producción); sin él no se monta nada */
+      import('./studio-permissions.mjs').then(async m => {
+        if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, table, projectId:draft.id, owner:draft.owner_id});
+      }).catch(() => { info.textContent = 'No se pudo cargar la gestión de permisos.'; });
+    }
     /* el aviso se ve también al abrir, sin esperar a publicar (con lo guardado: el Studio aún no ha mezclado nada) */
     templateLeftovers(saved).then(hits => {
       if (hits.length && !info.textContent) info.textContent = 'Aviso: ' + hits.length + (hits.length === 1 ? ' dato sigue' : ' datos siguen') +
@@ -432,12 +438,17 @@
       .catch(() => { /* sin herramientas comerciales (solo profesionales autorizados), el Studio funciona igual */ });
     import('./studio-atencion.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin Atención 24/7, el Studio funciona igual */ });
+    /* M12 · «Probar respuestas»: dormido salvo ATENCION_RESPUESTAS_TEST; sin él no se monta nada */
+    import('./studio-respuestas.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
+      .catch(() => { /* sin «Probar respuestas», el Studio funciona igual */ });
     import('./studio-billing.mjs').then(m => m.mount(panel, {request, token, projectId:draft.id}))
       .catch(() => { /* sin facturación, el Studio funciona igual */ });
     import('./studio-waitlist.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin lista de espera, el Studio funciona igual */ });
     import('./studio-reservations.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin libro de reservas, el Studio funciona igual */ });
+    import('./studio-reservas-publicas.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
+      .catch(() => { /* sin reservas desde la web, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());

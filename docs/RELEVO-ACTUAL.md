@@ -1,3 +1,9 @@
+> **21/12 · PR #257**. `main` fusionado (conflicto resuelto en `restaurant-cloud-preview.js`: conserva el aviso de plantilla y el panel de permisos), CI 23/23 y PR limpia. Ficha 02: migración revisada de permisos e historial **probada en PGlite** (`supabase/candidates/restaurant_project_roles_reviewed.{up,down}.sql`, `tests/restaurant-roles-migration-pg.mjs`). **Aplicada al sandbox el 21/12 y probada con sesiones reales (44/44), sin datos de prueba.** Siguiente paso: probar la interfaz de Equipo y permisos desplegada en Preview. Estado de todo el piloto en `docs/ESTADO-2026-12-21.md` (rama `claude/busy-wright-gfpgjx`, pendiente de llevar a `main`).
+
+> **17/12 · PR #257**. [Auditoría vigente](AUDITORIA-PILOTO.md). Ficha 02 en Proyecto → Equipo y permisos para el propietario. Probar con dos cuentas y un tercero ajeno antes de aceptar. Candidatos SQL sin aplicar. 06 pasa 68/68 dos veces. Siguiente paso independiente en 05, verificar publicación y reversión con visitante anónimo. Revisar #196 antes de editar.
+
+> **17/12/2026 · [Auditoría de 70 fichas y piloto](AUDITORIA-PILOTO.md)**. Prevalece sobre las notas históricas. Acceso al sandbox recuperado. Restauración aislada repetida en 5 ms. Falta copia autorizada del piloto. No duplicar #255, #256 ni zernflow #8.
+
 # Continuar desde aquí · 15 de diciembre de 2026 (tarde)
 
 > **20/12/2026 · Empieza aquí:** los objetivos están unificados en [`docs/PLAN-UNIFICADO.md`](PLAN-UNIFICADO.md) y el único prompt para otra IA es [`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`](PROMPT-CONTINUAR-CLAUDE-2026-12-20.md). Food Studio FS01–FS19 ya está en `main`: no se vuelve a empezar por FS01.
@@ -152,3 +158,13 @@ Node 24, Playwright 1.55.0, GSAP 3.13.0, Chromium y FFmpeg. Ejecutar en serie ca
 |booking-cycle-21, avisos-22, llegadas-23, turno-24, espera-25|OK simulación local|OK simulación local|
 
 Consultar RELEVO-PILOTO-11-18.md y RELEVO-OLAS-2026-12-15.md para pruebas anteriores. Los fallos de las ramas originales no quedan resueltos en GitHub por guardar aquí las correcciones. Las PR siguen separadas y main no se ha modificado en esta entrega.
+
+## Actualización 05 · prevalece sobre el estado anterior
+
+Autorizada el 15/12/2026. Base main 3805cfd. #189–#193 cerradas sin fusionar y con ramas conservadas. Se recuperó solo el refuerzo SQL de #189. Quedan fuera mapa (#190), coherencia de restauración (#191), redes (#192 con conflictos) y mensajería (#193).
+
+[Pruebas, intervención, reversión y segundo factor](PUBLICACION-05.md). Tres controles y dos pruebas SQL en PostgreSQL desechable correctos. Restauración con medios ficticios y monitor local correctos en ambos modos. Sin acceso administrativo autenticado a Supabase ni Vercel en esta sesión. Próximo paso, verificar el sandbox de 01 y respaldarlo antes de aplicar nada. Pendientes los ensayos reales, avisos, MFA y aprobación visual. 05 abierta. Mantener bloqueadas 08 → 09 → 27, 14, 15 y 31.
+
+## The Table · primera propuesta de reservas
+
+Rama codex/the-table desde 3805cfd. [Reproducción, evidencias y revisión pendiente](THE-TABLE.md). Separada de la ficha 05. No se ha habilitado la disponibilidad simulada por defecto. En la PR #198 están las cuatro variantes de portada y Visita. Revisar visualmente las cuatro antes de elegir una. La ficha 05 permanece separada.

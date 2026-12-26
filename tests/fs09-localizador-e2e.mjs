@@ -161,7 +161,7 @@ try{
     await p.locator('#fs-locator').waitFor();
     assert.equal(await p.locator('#fs-locator .fs-loc-item').count(),0,'no se pide la ubicación sin pulsar');
     await p.locator('#fs-locator .fs-loc-geo').click();
-    try{await p.waitForFunction(()=>/cercanía/.test(document.getElementById('fs-loc-msg').textContent),null,{timeout:30000});}
+    try{await p.waitForFunction(()=>/cercanía/.test(document.getElementById('fs-loc-msg').textContent),null,{timeout:30000});}   /* la ubicación simulada tarda más en CI */
     catch(error){
       const permission=await p.evaluate(async()=> (await navigator.permissions.query({name:'geolocation'})).state);
       console.log('FS09 ubicación',permission,'mensaje',await msg(p));
@@ -174,11 +174,18 @@ try{
     assert.match(await p.locator('#fs-locator [data-loc-id="puerto"] .fs-loc-km').innerText(),/^A \d+ m$/);
     if(out)await shot(p.locator('#fs-locator'),out+'/fs09-cercania.png');
     ok('ubicación concedida: solo al pulsar, distancia en cada local y sin guardarla');
-    await p.evaluate(()=>document.dispatchEvent(new Event('restaurant:config-applied')));
+    // Una actualización de Studio sin cambios de sedes no debe borrar el orden por distancia (#257 y #245).
+    await p.evaluate(()=>document.dispatchEvent(new CustomEvent('restaurant:config-applied')));
     assert.match(await msg(p),/cercanía/);
-    await p.evaluate(()=>{const c=window.RestaurantStudioConfig;c.set('modules.storefront.locations',c.get('modules.storefront.locations').slice(1))});
-    await p.getByText('Los locales han cambiado.',{exact:false}).waitFor();
-    assert.equal(await p.locator('#fs-locator .fs-loc-item').count(),0);
+    assert.deepEqual(await p.locator('#fs-locator [data-loc-id]').evaluateAll(n=>n.map(x=>x.dataset.locId)),['puerto','centro','playa']);
+    // Si cambian las coordenadas de una sede, la lista por distancia ya no vale.
+    const moved=SITES({centroClosed:false});
+    moved[0].lat+=0.1;
+    await p.evaluate(L=>window.RestaurantStudioConfig.patch({'modules.storefront.locations':L},{immediate:true}),moved);
+    await p.getByText(/Han cambiado los locales/).waitFor({timeout:5000});
+    assert.equal(await p.locator('#fs-locator [data-loc-id]').count(),0);
+    ok('Studio: sin cambios de sedes se conserva el orden; con sedes movidas se pide buscar otra vez');
+    // Respuesta de ubicación que llega tarde y espera agotada (#245).
     await p.evaluate(()=>{navigator.geolocation.getCurrentPosition=(success,fail)=>{window.pendingGeo={success,fail}}});
     const geo=p.locator('#fs-locator .fs-loc-geo');
     await geo.click();

@@ -5,10 +5,13 @@ Pedido por Juan el 23/12 a las 10:30 («cerrar lo máximo posible hoy… para pr
 ## Montaje (hecho el 23/12, mediodía)
 
 - **Preview fija:** rama `demo/inversores-23-12` (el código de `main` `a95082a`, sin PR; GitHub Actions no corre). Alias de la rama: `restaurant-class20-review-git-716e72-…vercel.app`.
-- **Interruptores encendidos solo en esa rama** (Preview): `CONFIGURADOR_TEST`, `M04_TEST`, `M07_TEST`, `M09_TEST` y `RESERVAS_ENSAYO_TEST`. **Fuera a propósito:** `VISITA_TEST` (la hoja de visita enseña un precio que no está decidido).
+- **Todo encendido (orden de Juan, 23/12 tarde: «todo encendido y visible» para ver errores y mejoras).** La rama lleva el código de `main` `5e8bcfb` (commit `ffd69f0`, despliegue `b8vibcitl`) y **14 interruptores encendidos solo en ella**: `CONFIGURADOR_TEST`, `M04_TEST`, `M07_TEST`, `M09_TEST`, `RESERVAS_ENSAYO_TEST`, `SERVICIOS_TEST`, `VISITA_TEST` (ya con el precio aprobado 29/49/79), `WAITLIST_TEST`, `RESTAURANT_QR_TEST`, `RESERVATIONS_BOOK_TEST`, `REACTIVATION_TEST`, `WEEK_SUMMARY_TEST`, `RESTAURANT_KITCHEN_REVIEW_TEST` y `CLUB_REPEAT_TEST`. **Se queda apagado `ATTENTION_SYNC_TEST`:** no es una ficha visible, sino una entrada firmada para que otro sistema mande avisos; necesita un secreto y ese sistema.
+- **Sandbox:** aplicadas las 9 candidatas que esos interruptores necesitan (QR de mesa, avisos de mesa, lista de espera, libro de reservas, revisión de cocina, club, reactivación, resumen semanal y demanda de servicios). Solo sandbox; ninguna en Producción.
+- **Comprobado (23/12):** las 11 acciones de estado responden encendidas en la Preview (las de reservas y atención piden sesión de dueño) y **503 en Producción**; ensayo de la demo 9/9 y de servicios 6/6; el clic de prueba se borró del sandbox.
+- **Antes, solo cinco** (`CONFIGURADOR_TEST`, `M04_TEST`, `M07_TEST`, `M09_TEST` y `RESERVAS_ENSAYO_TEST`). Entonces `VISITA_TEST` quedaba fuera porque el precio no estaba decidido; Juan lo fijó a las 11:15.
 - **Local ficticio:** Casa Prueba (`e5a13000-2312-4000-8000-00000000ca5a`) en el sandbox, copia de la carta de LÚMINA con el pedido y la plantilla «Monta tu pasta».
 - **Acceso:** la Preview está protegida por Vercel. **El mismo día de cada demo**, Claude pide un enlace de acceso temporal (caduca en 23 h) y se lo da a Juan en el chat; **nunca se guarda en el repo**. Un enlace de otro día no se usa.
-- **Apagar:** borrar las 5 variables de la rama (comentario «Demo inversores 23/12… Apagar: borrar») y la rama `demo/inversores-23-12`. Hasta que Juan lo diga, se quedan para los días de demo.
+- **Apagar:** borrar las 14 variables de la rama (comentario «Demo inversores 23/12… Apagar: borrar»), la rama `demo/inversores-23-12` y, si se quiere, las 9 candidatas del sandbox. Hasta que Juan lo diga, se quedan para los días de demo.
 
 ## Ensayo del guion
 

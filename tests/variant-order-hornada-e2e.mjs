@@ -188,7 +188,17 @@ let A,Bd,Cd;
   ok((await B(page,Cd)).left===7,'escribir 7 unidades en un plato sin límite lo limita a 7',await B(page,Cd));
   await page.fill(`#studio [data-ord-batch-units="${Cd}"]`,'');await page.press(`#studio [data-ord-batch-units="${Cd}"]`,'Tab');await until(page,Cd,b=>b.limited===false);
   ok((await B(page,Cd)).limited===false,'dejarlo vacío le quita el límite');
-  await page.evaluate(id=>window.RestaurantOrder.add(id),A);
+  /* el cambio del Studio se aplica con retardo: hasta entonces, «añadir» puede no entrar. Se espera a que entre (add() da true
+     una sola vez; los intentos fallidos no añaden nada) en vez de confirmar una bolsa vacía (fallo de CI del 23/12) */
+  ok(await page.waitForFunction(id=>window.RestaurantOrder.add(id),A,{timeout:8000,polling:100}).then(()=>true).catch(()=>false),'tras el cambio del Studio, el plato entra en la bolsa');
+  /* el «Preview real» del Studio comparte localStorage con la página: no debe poder pisar su bolsa (causa del fallo de CI del 23/12) */
+  const pf=page.frames().find(f=>/studioPreview=1/.test(f.url()));
+  if(pf){
+    await pf.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^restaurant-order:/.test(k))||'restaurant-order:lumina';localStorage.setItem(k,JSON.stringify({bag:[],last:null}));localStorage.removeItem(k)});
+    await settle(page);
+    ok((await page.evaluate(id=>window.RestaurantOrder.bag().some(l=>l.dishId===id),A))&&(await page.evaluate(()=>Object.keys(localStorage).some(k=>/^restaurant-order:/.test(k)&&/dish-/.test(localStorage.getItem(k))))),
+      'el «Preview real» no puede vaciar la bolsa de la página');
+  }else ok(false,'el Studio monta su «Preview real»');
   await page.evaluate(()=>{window.RestaurantOrder.open();document.querySelector('[data-order-checkout="simulated"]').click();window.RestaurantOrder.close()});await until(page,A,b=>b.sold===1);
   ok((await B(page,A)).sold===1,'(vende 1)');
   await page.click('#studio [data-ord-batch-reset]');await until(page,A,b=>b.sold===0);
