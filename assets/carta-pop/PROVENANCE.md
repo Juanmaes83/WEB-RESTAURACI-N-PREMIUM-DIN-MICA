@@ -1,6 +1,6 @@
 # PROVENANCE · Carta Pop Art Viva
 
-Fotografía DEMO hiperrealista generada en Higgsfield el 26/12/2026 por orden de Juan: 17 platos y 29 ingredientes. No son fotos de un restaurante real; la ficha del plato las marca siempre como orientativas.
+Fotografía DEMO hiperrealista generada en Higgsfield el 26/12/2026 por orden de Juan: 17 platos y 29 ingredientes. El 27/12/2026 se añaden 2 platos (bravas y pulpo). No son fotos de un restaurante real; la ficha del plato las marca siempre como orientativas.
 
 - Modelo: GPT Image 2 (`gpt_image_2`), 2k los platos y 1k los ingredientes. Recorte: Image Background Remover (`image_background_remover`).
 - Postproceso local (Pillow): recorte al contenido, lado mayor 1000 px (platos) o 340 px (ingredientes), WebP.
@@ -38,6 +38,7 @@ Fotografía DEMO hiperrealista generada en Higgsfield el 26/12/2026 por orden de
 | pieza-romero | `ec9942c2-cf62-48cb-b4ca-d4cbea7b0cf4` | `a77de6751591` |
 | pieza-seta | `3f233fe4-91ab-47a8-800a-4b6c4a5df9e0` | `88ab9330505f` |
 | pieza-tomate | `b5e36542-d9ef-4b53-a3d5-42be05f08678` | `b26424517f6c` |
+| plato-bravas | `a0da9662-0cef-4c35-b080-bbe8a6b16d58` | `6e8dc07e8eec` |
 | plato-burger | `53dadaff-536e-4468-a686-bf3988cdc3c6` | `0ca991142fc9` |
 | plato-burrata | `a8bc4e68-7402-4881-acba-100bb713a6f8` | `5e220314b5a0` |
 | plato-cafe | `e2f04ea0-c334-4b5e-b569-2af76ef46425` | `967c4dbf4f17` |
@@ -51,6 +52,7 @@ Fotografía DEMO hiperrealista generada en Higgsfield el 26/12/2026 por orden de
 | plato-paella | `88b9aed7-1820-4d04-a4a1-f50e3e707c63` | `97c31c7cb647` |
 | plato-pasta | `b0d4b8ad-8d15-4e60-88d3-4f32c67e9c2a` | `19f8a2dc883e` |
 | plato-pizza | `70bcc0f5-c1ff-469f-88d9-6eaad21867c9` | `9dbbf03080c5` |
+| plato-pulpo | `018b1cef-4ba7-486f-b887-9c87727fd1cf` | `46f2b5bbdca3` |
 | plato-ramen | `79760bee-02aa-4521-affc-091dd2742125` | `504714ba45e6` |
 | plato-spritz | `fee1506e-3bd4-4a5c-bc55-b7cce319ad1f` | `1e9d0afbf283` |
 | plato-tarta | `bd625957-f6f1-478c-b0c8-93a3c17f3b7a` | `39f762ad1e5d` |

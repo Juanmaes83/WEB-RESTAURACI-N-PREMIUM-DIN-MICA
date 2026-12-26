@@ -700,6 +700,29 @@
    "bytes": 22740,
    "sha256": "b26424517f6c5a36592765540563a625fa8623f6ed041ceb27b521960b43ad70"
   },
+  "plato-bravas": {
+   "es": "Patatas bravas con alioli",
+   "en": "Patatas bravas with aioli",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "a0da9662-0cef-4c35-b080-bbe8a6b16d58",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_230949_a0da9662-0cef-4c35-b080-bbe8a6b16d58.png",
+    "prompt": "Generous pile of golden crispy fried potato cubes, Spanish patatas bravas, covered with glossy brick-red spicy tomato bravas sauce and ribbons of thick white garlic aioli, a pinch of smoked paprika, on a round dark cast iron plate, low three-quarter view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, the whole plate completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "f03ac0be-5eeb-4253-b404-7405232172eb"
+   },
+   "size": [
+    1000,
+    772
+   ],
+   "bytes": 173210,
+   "sha256": "6e8dc07e8eecf3f4c25fa8db20e2ce2818d66718e5926f074b2e255d457ccd85"
+  },
   "plato-burger": {
    "es": "Hamburguesa",
    "en": "Burger",
@@ -1012,6 +1035,29 @@
    "bytes": 145846,
    "sha256": "9dbbf03080c5ec5ea91d6cbf06cd16b5f264f17fbeb7b71ba6898db270262513"
   },
+  "plato-pulpo": {
+   "es": "Pulpo a la gallega",
+   "en": "Galician-style octopus",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "018b1cef-4ba7-486f-b887-9c87727fd1cf",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_230949_018b1cef-4ba7-486f-b887-9c87727fd1cf.png",
+    "prompt": "Galician style octopus, thick tender round slices of purple-skinned octopus tentacle with visible suckers on boiled potato slices, sprinkled with smoked paprika and coarse salt, glossy olive oil, on a round light wooden plate, low three-quarter view. Hyperrealistic premium commercial food photography, medium format camera, 100mm macro lens, tack-sharp focus across the whole subject, real natural textures and imperfections, rich natural colour, large softbox key light from upper left and crisp rim light, luxury restaurant advertising campaign, the whole plate completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "89f46cb5-6044-42e3-8df0-b38ac6f12dd6"
+   },
+   "size": [
+    1000,
+    715
+   ],
+   "bytes": 157942,
+   "sha256": "46f2b5bbdca3394c606cbc9990ddae73b531f806021aa4863a8d97323b3cc7e6"
+  },
   "plato-ramen": {
    "es": "Ramen",
    "en": "Ramen",
@@ -1108,5 +1154,6 @@
    "bytes": 62646,
    "sha256": "28423e0e9c61943e63277ef30badb410aef8ca749dd3b8b257c9c1b1aa31518e"
   }
- }
+ },
+ "ampliado": "2026-12-27: plato-bravas, plato-pulpo"
 }
