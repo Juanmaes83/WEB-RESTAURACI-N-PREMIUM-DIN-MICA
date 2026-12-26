@@ -215,6 +215,7 @@ export async function connectRoute(req,res){
 import {kitchenService} from './kitchen.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
 import {signAttention} from './atencion-link.mjs';
+import {respuestasService,respuestasEnabled} from './respuestas-publicadas.mjs';
 /* M17 · libro de reservas dormido (Lote D, 22/12/2026): la tabla es candidata; sin RESERVATIONS_BOOK_TEST=1, o en Producción,
    Studio no monta el panel. */
 export const reservationsBookEnabled=(e=process.env)=>e.RESERVATIONS_BOOK_TEST==='1'&&e.VERCEL_ENV!=='production';
@@ -227,6 +228,15 @@ export async function kitchen(req,res){
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
     if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled()});
+    /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
+       Responde con la carta PUBLICADA; alérgenos, quejas, pagos y reservas concretas se derivan siempre. */
+    if(p.body.action==='respuestas-status'||p.body.action==='respuestas-probar'){
+      const rec=await ownerLookup(p.body.restaurantId);
+      if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
+      if(p.body.action==='respuestas-status')return send(res,{status:200,ok:true,enabled:respuestasEnabled()});
+      if(!respuestasEnabled())return send(res,{status:404,ok:false,reason:'respuestas'});
+      return send(res,await respuestasService({rpc:p.rpc,restaurantId:rec.id,baseUrl:env('PUBLIC_BASE_URL')}).ask(p.body.question));
+    }
     if(p.body.action==='atencion-link'||p.body.action==='atencion-status'){
       const rec=await ownerLookup(p.body.restaurantId);
       if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
