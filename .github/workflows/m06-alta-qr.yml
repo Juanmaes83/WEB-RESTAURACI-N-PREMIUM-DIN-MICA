@@ -1,0 +1,56 @@
+name: M06 · alta al club desde el QR de la mesa (dormida)
+
+# Candidata club_qr_join.sql (con la de M03) sobre las migraciones reales (PGlite), ruta action 'club-join'
+# y q.html en Chromium contra la ruta real, apagada y encendida. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/candidates/club_qr_join.sql'
+      - 'supabase/candidates/restaurant_qr_codes.sql'
+      - 'supabase/migrations/**'
+      - 'server/customers.mjs'
+      - 'server/qr.mjs'
+      - 'server/commerce-http.mjs'
+      - 'q.html'
+      - 'qr-landing.mjs'
+      - 'club-join-qr.mjs'
+      - 'tests/m06-alta-qr-*.mjs'
+      - '.github/workflows/m06-alta-qr.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  alta-qr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Instalar PGlite y Playwright Chromium (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save @electric-sql/pglite@0.6.3 playwright@1.55.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps chromium
+      - name: Sintaxis
+        run: for f in server/customers.mjs server/commerce-http.mjs qr-landing.mjs club-join-qr.mjs; do node --check "$f"; done
+      - name: Base de datos y ruta (Postgres real en memoria)
+        run: node tests/m06-alta-qr-pg.mjs
+      - name: q.html apagado y encendido, reintento sin duplicar (Chromium)
+        run: node tests/m06-alta-qr-ui.mjs
+      - name: M06 existente · clientes que vuelven (sin cambios)
+        run: node tests/m06-repeat-pg.mjs

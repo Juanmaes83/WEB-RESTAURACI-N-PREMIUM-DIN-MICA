@@ -1,0 +1,9 @@
+{
+ "carta": "assets/m04-cartas/carta-puntos-sin-euro.webp",
+ "sha256": "08970b9f7f80350ac61326f523b75eff3fc9a987f1f0957112a3219b2c4f745b",
+ "lector": "tesseract.js 7.0.0",
+ "idioma": "spa",
+ "confianza": 61,
+ "nota": "Texto tal cual lo devolvió el lector real en local (tests/m04-banco-medir.mjs). La prueba de CI lo usa sin red.",
+ "texto": "Eo B 0 CA D | LLO S E\nE Bocadillo de calamares ........ 7.50 Z\nBocadillo de lomo con queso ..... 650\nz Pepito de ternera ............8.00\nPLATOS COMBINADOS |\n\n| Combinado de lomo con huevo ..... 11.00 Ne\n\n— E\nCombinado de pollo empanado ..... 10.50 n\n\ny BEBIDAS\n1 L E\nPl ñ me\nje, Caña de cerveza . eoo0oo00o0o000N0oe 2.20 | u\n| Vino de la casa ............ 2.50 .\n| Agua mineral .e «e «e «e € € € € 6 0 0 OE 1.80 |\n"
+}

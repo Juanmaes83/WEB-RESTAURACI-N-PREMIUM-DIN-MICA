@@ -90,6 +90,24 @@ t('una foto mala bloquea la publicación aunque todo lo demás esté revisado',(
   assert.ok(D.blockers(d).some(x=>x.code==='foto'));
 });
 
+t('lo que devuelve un lector de fotos (banco sintético, 26/12): restos fuera, columnas, precio sin coma o en otra línea, leyenda',()=>{
+  const p=D.parseMenuText(['=>. ENTRANTES =','E | Tartar de salmón 14,50 € ==','Po | con aguacate y lima A','ee Sopa de cebolla 600€','SEE —','4 Quesos 12,00 €','La Bomba 9 €',
+    'Patatas bravas','a 4 5,50 € A','Tapa 3 € Ración 9 €','-— POSTRES l','4,00€ l','Flan de huevo |','Bocadillo de lomo ..... 650','Caña . eoo0oo00 2.20 | u',
+    'Alérgenos: O O O','Gluten · Crustáceos · Moluscos · Pescado','5'].join('\n'));
+  assert.deepEqual(p.sections.map(s=>s.title),['ENTRANTES','POSTRES']);
+  const it=Object.fromEntries(p.sections.flatMap(s=>s.items).map(i=>[i.name,i]));
+  assert.deepEqual(Object.keys(it),['Tartar de salmón','Sopa de cebolla','4 Quesos','La Bomba','Patatas bravas','Tapa Ración','Flan de huevo','Bocadillo de lomo','Caña']);
+  assert.equal(it['Tartar de salmón'].description,'con aguacate y lima');assert.equal(it['Tartar de salmón'].priceMinor,1450);
+  assert.equal(it['Sopa de cebolla'].priceMinor,600);assert.ok(it['Sopa de cebolla'].flags.includes('precio-sin-coma'),'precio sin coma: marcado para revisar');
+  assert.equal(it['Patatas bravas'].priceMinor,550);assert.ok(it['Patatas bravas'].flags.includes('precio-en-otra-linea'));
+  assert.deepEqual(it['Tapa Ración'].prices,[300,900],'una ración no se parte en dos platos');
+  assert.equal(it['Flan de huevo'].priceMinor,400);assert.equal(it['Bocadillo de lomo'].priceMinor,650);assert.equal(it['Caña'].priceMinor,220);
+  assert.ok(Object.values(it).every(i=>!/gluten|crust/i.test(i.name)),'la leyenda de alérgenos no es un plato');
+  assert.ok(D.draftFromText('Gluten · Crustáceos · Moluscos\nMejillones 9 €').sections[0].items.every(i=>i.allergens.length===0&&i.allergensStatus==='sin-confirmar'),'la leyenda nunca rellena alérgenos');
+  const two=D.parseMenuText('ENTRANTES CARNES\nSalmorejo 750€ Secreto ibérico 17,50 €\nAlcachofas fritas 9,00 €');
+  assert.deepEqual(two.sections.map(s=>[s.title,s.items.map(i=>[i.name,i.priceMinor])]),[['ENTRANTES',[['Salmorejo',750],['Alcachofas fritas',900]]],['CARNES',[['Secreto ibérico',1750]]]]);
+});
+
 t('los alérgenos son la lista única del proyecto (commerce/allergens.mjs), la misma que M13',()=>{
   assert.equal(D.EU_ALLERGENS,ALLERGEN_LIST);assert.equal(D.EU_ALLERGENS.length,14);
 });

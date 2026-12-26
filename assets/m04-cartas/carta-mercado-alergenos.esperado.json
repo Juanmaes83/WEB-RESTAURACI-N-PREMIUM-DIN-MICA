@@ -1,0 +1,42 @@
+{
+ "carta": "assets/m04-cartas/carta-mercado-alergenos.webp",
+ "sintetico": true,
+ "nota": "Carta SINTÉTICA generada en Higgsfield (gpt_image_2) el 26/12/2026: platos y precios ficticios. Lo esperado es lo que pide el prompt; revisado a ojo, la imagen lo escribe igual. No sustituye a una carta real del piloto.",
+ "secciones": [
+  {
+   "seccion": "DEL MAR",
+   "platos": [
+    [
+     "Percebes gallegos",
+     null
+    ],
+    [
+     "Langostinos a la plancha",
+     1900
+    ],
+    [
+     "Mejillones al vapor",
+     1150
+    ],
+    [
+     "Pescado del día",
+     null
+    ]
+   ]
+  },
+  {
+   "seccion": "DE LA HUERTA",
+   "platos": [
+    [
+     "Parrillada de verduras",
+     1200
+    ],
+    [
+     "Espárragos trigueros",
+     950
+    ]
+   ]
+  }
+ ],
+ "alergenos": "La imagen trae iconos de alérgenos junto a los platos y una leyenda. Son DECORADO de una carta ficticia (no son verdad de ningún plato) y NO se puntúan: el lector nunca infiere alérgenos; los propone «sin confirmar» y una persona los revisa."
+}

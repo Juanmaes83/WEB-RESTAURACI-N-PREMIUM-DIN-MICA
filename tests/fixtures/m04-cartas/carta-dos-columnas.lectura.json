@@ -1,0 +1,9 @@
+{
+ "carta": "assets/m04-cartas/carta-dos-columnas.webp",
+ "sha256": "05c0f66f2c57d375dbf77197110af30639377a6c2a237f93e83d9c3219d9402e",
+ "lector": "tesseract.js 7.0.0",
+ "idioma": "spa",
+ "confianza": 81,
+ "nota": "Texto tal cual lo devolvió el lector real en local (tests/m04-banco-medir.mjs). La prueba de CI lo usa sin red.",
+ "texto": "ENTRANTES CARNES\nÑ ET y BA TT\nSalmorejo cordobés 750€ Secreto ibérico 17,50 €\nHummus de garbanzo — 6,50€ Cordero asado 21,00 €\nTabla de quesos 14,00 € Hamburguesa de ternera 13,50 €\nAlcachofas fritas 9,00 €\nARROCES PESCADOS\n— $4 —————$\nPaella de verduras 14,00 € Bacalao confitado 19,00 €\nArroz a banda 16,00 € Dorada a la sal 18,50 €\nArroz negro 16,50 € Atún rojo a la plancha — 22,00 €\n"
+}
