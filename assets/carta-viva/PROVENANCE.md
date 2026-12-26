@@ -1,6 +1,6 @@
 # PROVENANCE · Carta Viva, pieles premium
 
-Fotografía DEMO hiperrealista de cocina de autor, generada en Higgsfield el 26/12/2026 por orden de Juan: 11 platos y 3 copas. No son fotos de un restaurante real; la ficha del plato las marca siempre como orientativas.
+Fotografía DEMO hiperrealista de cocina de autor, generada en Higgsfield el 26/12/2026 por orden de Juan: 11 platos y 3 copas. El 27/12/2026 se añaden 2 platos (pan y quesos). No son fotos de un restaurante real; la ficha del plato las marca siempre como orientativas.
 
 - Modelo: GPT Image 2 (`gpt_image_2`), sobre fondo blanco.
 - Recorte: calculado en local a partir de la propia foto (Pillow/NumPy), con el plato entero. En las copas, además, la transparencia del cristal. Para el contorno del old fashioned y del martini se usó Image Background Remover.
@@ -19,7 +19,9 @@ Fotografía DEMO hiperrealista de cocina de autor, generada en Higgsfield el 26/
 | autor-martini | Martini seco con aceituna | `72574c59-8d3a-4485-bf26-47339525763c` | `b6b8797840c0` |
 | autor-miel | Helado de miel quemada y cítricos | `d26edf60-2114-44e1-a224-e8c266607834` | `753f13b27682` |
 | autor-ostra | Ostra con manzana verde y eneldo | `9492bf37-85b3-4ecb-8c48-0fff85d67b4f` | `b7dc232ed46c` |
+| autor-pan | Pan de masa madre con mantequilla tostada | `71fa7668-ba6d-4b40-8916-4c3312be6acf` | `1de97883e85e` |
 | autor-presa | Presa ibérica al Pedro Ximénez | `78b947bf-c12f-4bc9-9004-4812f932067a` | `ad68758ab046` |
+| autor-quesos | Tres quesos con membrillo y almendras | `b91270d7-a3ae-44b6-9739-e724fa10112e` | `2a504dd96d2d` |
 | autor-setas | Setas glaseadas | `3f187d8e-2b12-40fa-a168-59877645cb68` | `6d796af15d57` |
 | autor-tinto | Copa de vino tinto | `22590283-f824-4048-8786-06bc5d77b666` | `ec7938abe41e` |
 | autor-vieira | Vieiras doradas con crema de coliflor | `f9e173c6-7c05-49b9-a7fe-694749051af8` | `b650385bf6f3` |

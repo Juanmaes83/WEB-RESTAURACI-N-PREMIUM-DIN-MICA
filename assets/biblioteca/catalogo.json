@@ -2315,6 +2315,18 @@
     "procedencia": "assets/carta-pop/PROVENANCE.md"
    },
    {
+    "id": "carta-pop-plato-bravas-webp",
+    "es": "Patatas bravas con alioli",
+    "en": "Patatas bravas with aioli",
+    "file": "assets/carta-pop/plato-bravas.webp",
+    "sha256": "6e8dc07e8eecf3f4c25fa8db20e2ce2818d66718e5926f074b2e255d457ccd85",
+    "motor": "carta-pop",
+    "origen": "motor",
+    "job": "a0da9662-0cef-4c35-b080-bbe8a6b16d58",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-pop/PROVENANCE.md"
+   },
+   {
     "id": "carta-pop-plato-burger-webp",
     "es": "Hamburguesa",
     "en": "Burger",
@@ -2467,6 +2479,18 @@
     "motor": "carta-pop",
     "origen": "motor",
     "job": "70bcc0f5-c1ff-469f-88d9-6eaad21867c9",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-pop/PROVENANCE.md"
+   },
+   {
+    "id": "carta-pop-plato-pulpo-webp",
+    "es": "Pulpo a la gallega",
+    "en": "Galician-style octopus",
+    "file": "assets/carta-pop/plato-pulpo.webp",
+    "sha256": "46f2b5bbdca3394c606cbc9990ddae73b531f806021aa4863a8d97323b3cc7e6",
+    "motor": "carta-pop",
+    "origen": "motor",
+    "job": "018b1cef-4ba7-486f-b887-9c87727fd1cf",
     "modelo": "gpt_image_2",
     "procedencia": "assets/carta-pop/PROVENANCE.md"
    },
@@ -2629,6 +2653,18 @@
     "procedencia": "assets/carta-viva/PROVENANCE.md"
    },
    {
+    "id": "carta-viva-autor-pan-webp",
+    "es": "Pan de masa madre con mantequilla tostada",
+    "en": "Sourdough bread with browned butter",
+    "file": "assets/carta-viva/autor-pan.webp",
+    "sha256": "1de97883e85e112884c243560eed3cb51a94333d70fcefca332d8073c293fc97",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "71fa7668-ba6d-4b40-8916-4c3312be6acf",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
     "id": "carta-viva-autor-presa-webp",
     "es": "Presa ibérica al Pedro Ximénez",
     "en": "Iberian pork presa with Pedro Ximénez",
@@ -2637,6 +2673,18 @@
     "motor": "carta-viva",
     "origen": "motor",
     "job": "78b947bf-c12f-4bc9-9004-4812f932067a",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-quesos-webp",
+    "es": "Tres quesos con membrillo y almendras",
+    "en": "Three cheeses with quince paste and almonds",
+    "file": "assets/carta-viva/autor-quesos.webp",
+    "sha256": "2a504dd96d2def1a7442ce6491f087af96014b5bdd2e8d708ed0af08b7f9edd3",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "b91270d7-a3ae-44b6-9739-e724fa10112e",
     "modelo": "gpt_image_2",
     "procedencia": "assets/carta-viva/PROVENANCE.md"
    },
