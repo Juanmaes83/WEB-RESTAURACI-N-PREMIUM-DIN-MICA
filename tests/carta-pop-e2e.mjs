@@ -1,12 +1,14 @@
-/* Carta Pop Art Viva (26/12/2026) · texto → plato vivo → texto.
+/* Carta Viva (26/12/2026) · texto → plato vivo → texto, con pieles pop y premium.
      node tests/carta-pop-e2e.mjs            todas las partes
-     node tests/carta-pop-e2e.mjs carta      solo una: carta | accesible | studio | publica
+     node tests/carta-pop-e2e.mjs carta      una o varias: carta | accesible | studio | publica | gourmet | noir | premium | estudioPremium | publicaPremium
    Con /api/quotes simulado y datos FICTICIOS:
    · interruptor: cartaPopEnabled solo con CARTA_POP_TEST=1 fuera de Producción; apagado o con error no se ve ni se descarga nada;
    · carta: abre en texto sin fotos de platos; categorías, seis transformaciones, ficha siempre completa, pasar de plato, volver a su fila;
    · honestidad: sin precio «Consultar», sin alérgenos «pregunta en sala», foto que no es del local marcada, ingredientes solo si están escritos;
    · accesible: teclado, foco, Escape, lector (dialog + lista), modo calma y movimiento reducido;
    · Studio: pestaña, piel, transformación y color por categoría, plato firma, guardado; web pública: sustituye sin borrar y se quita.
+   · gourmet y noir: sin nada pop a la vista, carta entera legible, de desenfoque a foco, vuelta a su fila, paso de plato, sin destellos;
+   · premium: descarga por familia, solo texto por defecto, contraste de la tinta, calma, Studio y web pública.
    Capturas en tests/screenshots/carta-pop/. El Studio se navega por http://carta.test (→127.0.0.1): en localhost no pregunta al servidor. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,7 +20,7 @@ import {cartaPopEnabled} from '../server/commerce-http.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const SHOTS=path.join(ROOT,'tests','screenshots','carta-pop');fs.mkdirSync(SHOTS,{recursive:true});
-const only=process.argv[2]||'';
+const only=process.argv.slice(2);
 let pass=0;const ok=async(name,fn)=>{await fn();pass++;console.log('PASS',name)};
 const {server,url}=await startServer(0);
 const BASE=`http://carta.test:${new URL(url).port}`;
@@ -38,7 +40,7 @@ async function open({w=1440,h=900,enabled=true,fail=false,reduced=false}={}){
     return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,enabled:b.action==='carta-pop-status'?enabled:false})})});
   return {ctx,page,errors,requests,asked};
 }
-async function demo(opts){const o=await open(opts);await o.page.goto(`${BASE}/carta-pop.html`);await o.page.waitForFunction(()=>document.documentElement.dataset.cartaPopReady==='1',null,{timeout:30000});return o}
+async function demo(opts){const o=await open(opts);await o.page.goto(`${BASE}/carta-pop.html${opts?.piel?'?piel='+opts.piel:''}`);await o.page.waitForFunction(()=>document.documentElement.dataset.cartaPopReady==='1',null,{timeout:30000});return o}
 const state=page=>page.evaluate(()=>window.cartaPop.state());
 const settled=(page,dish)=>page.waitForFunction(d=>{const s=window.cartaPop.state();return s.dish===d&&s.state==='open'},dish,{timeout:15000});
 const photo=page=>page.waitForFunction(()=>document.querySelector('.cp-stage').dataset.photo==='1',null,{timeout:20000});
@@ -51,7 +53,134 @@ const card=page=>page.evaluate(()=>{const D=document.querySelector('.cp-stage'),
 async function ready(page){await page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&!!document.getElementById('undo-btn')?.onclick,null,{timeout:45000})}
 async function boot(page){await page.goto(`${BASE}/`,{waitUntil:'load',timeout:60000});await ready(page)}
 
+const POP=['.cp-star','.cp-pieces','.cp-slash','.cp-ono','.cp-inkc','.cp-fly-b','.cp-pat','.cp-cat-bg','.cp-cat-art'];
+const popSeen=page=>page.evaluate(L=>L.filter(s=>[...document.querySelectorAll('.cp-root '+s)].some(n=>n.getClientRects().length)),POP);
+/* luz media de la pantalla (0–1), para comprobar que no hay destellos */
+async function glow(page){const b=(await page.screenshot({type:'jpeg',quality:60})).toString('base64');return page.evaluate(async b=>{const i=new Image();i.src='data:image/jpeg;base64,'+b;await i.decode();const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.drawImage(i,0,0,24,24);const d=x.getImageData(0,0,24,24).data;let s=0;for(let k=0;k<d.length;k+=4)s+=(d[k]*.3+d[k+1]*.59+d[k+2]*.11)/255;return s/576},b)}
+const contrast=page=>page.evaluate(()=>{const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});const rgb=v=>{c.clearRect(0,0,1,1);c.fillStyle=v;c.fillRect(0,0,1,1);return [...c.getImageData(0,0,1,1).data].slice(0,3)};
+  const L=a=>{const [r,g,b]=a.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b},R=document.querySelector('.cp-root'),P=L(rgb(getComputedStyle(R).getPropertyValue('--paper').trim()));
+  return Object.fromEntries(['.cp-row-name','.cp-row-desc','.cp-row-price','.cp-row-all','.cp-row-tag','.cp-chip'].map(s=>{const n=L(rgb(getComputedStyle(document.querySelector('.cp-root '+s)).color));return [s,+((Math.max(n,P)+.05)/(Math.min(n,P)+.05)).toFixed(2)]}))});
+async function skinPart(piel){
+  const noir=piel==='noir';
+  {
+    const {ctx,page,errors,requests}=await demo({w:390,h:844,piel});await page.waitForFunction(()=>document.querySelector('.cp-hoy[data-on]'));await page.waitForTimeout(900);await shot(page,`p-${piel}-portada-390`);
+    await ok(`${piel} · la carta se lee entera sin tocar nada: 5 categorías y 16 platos con precio y alérgenos`,async()=>{
+      const r=await page.evaluate(()=>({cats:document.querySelectorAll('.cp-cat').length,rows:[...document.querySelectorAll('.cp-row')].filter(n=>n.offsetHeight>40&&n.querySelector('.cp-row-price').textContent&&/^Alérgenos: ./.test(n.querySelector('.cp-row-all').textContent)).length,wide:document.documentElement.scrollWidth<=innerWidth+1}));assert.deepEqual(r,{cats:5,rows:16,wide:true})});
+    await ok(`${piel} · ningún elemento pop a la vista ni fotos pop descargadas`,async()=>{assert.deepEqual(await popSeen(page),[]);assert.deepEqual(requests.filter(r=>r.startsWith('assets/carta-pop/')),[])});
+    await ok(`${piel} · abre en texto: solo baja la foto del plato firma`,()=>assert.deepEqual(requests.filter(r=>/assets\/carta-viva\//.test(r)),['assets/carta-viva/autor-gamba.webp']));
+    await ok(`${piel} · contraste de nombre, precio, descripción, alérgenos y categoría ≥ 4,5`,async()=>{const c=await contrast(page);assert.ok(Object.values(c).every(v=>v>=4.5),JSON.stringify(c))});
+    await page.locator('[data-chip="mar"]').tap();await page.waitForTimeout(1400);
+    await ok(`${piel} · tocar una categoría lleva a ella y atenúa las demás, que siguen en la página`,async()=>{const r=await page.evaluate(()=>{const n=document.querySelector('.cp-nav').getBoundingClientRect(),h=document.querySelector('[data-cat="mar"] .cp-cat-h').getBoundingClientRect();return {cur:[...document.querySelectorAll('.cp-chip[aria-current=true]')].map(x=>x.textContent),below:h.top>=n.bottom-2&&h.top<innerHeight*.5,lists:document.querySelectorAll('.cp-list:not([hidden])').length,dim:+getComputedStyle(document.querySelector('[data-cat="fuego"]')).opacity<.6,on:+getComputedStyle(document.querySelector('[data-cat="mar"]')).opacity}});assert.deepEqual(r,{cur:['Mar'],below:true,lists:5,dim:true,on:1})});
+    await shot(page,`p-${piel}-categoria-390`);
+    await page.locator('[data-dish="l5"]').tap();await photo(page);await settled(page,'l5');await page.waitForTimeout(300);const c=await card(page);
+    await ok(`${piel} · ficha a 390 completa y sin cortar: nombre, precio, descripción, alérgenos y dos acciones`,()=>{assert.equal(c.name,'Gamba roja');assert.equal(c.price,'28 €');assert.match(c.desc,/Almendra/);assert.match(c.all,/Crustáceos/);assert.match(c.generic,/no es la foto/);assert.deepEqual(c.cta,['Añadir al pedido','Reservar mesa']);assert.ok(c.op>.99&&c.nameOp>.99&&c.inX&&c.nameFits&&c.bottom<=c.h+1,JSON.stringify(c))});
+    await shot(page,`p-${piel}-plato-390`);
+    const f=[],lum=[];for(const p of [0,.1,.2,.3,.4,.5,.56,.62,.7,.8,.9,1]){f.push(await page.evaluate(p=>{window.cartaPop.at(p);const o=s=>+document.querySelector('.cp-stage '+s).style.opacity||0;return {p,photo:o('.cp-photo'),soft:Math.max(...[...document.querySelectorAll('.cp-stage .cv-soft')].map(n=>+n.style.opacity||0)),dish:o('.cp-dish'),name:o('.cp-name'),sheet:o('.cp-sheet')}},p));lum.push(await glow(page))}
+    const at=p=>f.find(x=>x.p===p),end=at(1);
+    await ok(`${piel} · de desenfoque a foco: primero la mancha de luz, después la foto nítida, y al final nombre y ficha`,()=>{assert.equal(at(.3).dish,0);assert.ok(f.some(x=>x.soft>.4&&x.photo<.6),JSON.stringify(f));for(let i=1;i<f.length;i++)assert.ok(f[i].photo>=f[i-1].photo);assert.deepEqual([end.photo,end.soft,end.dish,end.name,end.sheet],[1,0,1,1,1])});
+    await ok(`${piel} · sin destellos: la luz de la pantalla cambia poco a poco${noir?' y nunca se va a blanco':''}`,()=>{const j=lum.slice(1).map((v,i)=>Math.abs(v-lum[i]));assert.ok(Math.max(...j)<.2,j.map(x=>x.toFixed(2)).join(' '));if(noir)assert.ok(Math.max(...lum)<.35,lum.map(x=>x.toFixed(2)).join(' '))});
+    await ok(`${piel} · tampoco dentro de la escena hay nada pop`,async()=>assert.deepEqual(await popSeen(page),[]));
+    /* pasar de plato */
+    await page.evaluate(()=>{const w=window.__sw={ghost:0,dark:1};const D=document.querySelector('.cp-stage');const go=()=>{const s=window.cartaPop.state();w.ghost=Math.max(w.ghost,+D.querySelector('.cv-ghost').style.opacity||0);w.dark=Math.min(w.dark,+D.querySelector('.cp-dish').style.opacity||0);if(s.state!=='open'||s.dish==='l5')requestAnimationFrame(go)};window.cartaPop.next();go()});
+    await settled(page,'l6');const sw=await page.evaluate(()=>window.__sw);
+    await ok(noir?'noir · entre platos, fundido a negro':'gourmet · entre platos, fundido cruzado con el anterior',()=>{if(noir){assert.ok(sw.dark<.05,JSON.stringify(sw));assert.equal(sw.ghost,0)}else assert.ok(sw.ghost>.9,JSON.stringify(sw))});
+    await page.locator('.cp-close').tap();await closed(page);
+    await ok(`${piel} · al volver, el plato se pliega en su nombre, en su fila y con el foco`,async()=>assert.deepEqual(await page.evaluate(()=>{const r=document.querySelector('[data-dish="l6"]'),b=r.getBoundingClientRect();return {d:document.activeElement?.dataset.dish,v:getComputedStyle(r.querySelector('.cp-row-t')).visibility,seen:b.top>=0&&b.bottom<=innerHeight,cat:window.cartaPop.state().open}}),{d:'l6',v:'visible',seen:true,cat:'mar'}));
+    /* sin foto: solo texto, sin pedir nada */
+    const before=requests.length;await page.evaluate(()=>window.cartaPop.openDish('l3'));await settled(page,'l3');await page.waitForTimeout(200);const t=await card(page);
+    await ok(`${piel} · plato sin foto: solo texto, sin imagen genérica ni aviso de foto`,async()=>{assert.equal(await page.locator('.cp-stage').getAttribute('data-only'),'text');assert.deepEqual(requests.slice(before).filter(r=>/\.webp/.test(r)),[]);assert.equal(t.generic,'');assert.equal(t.price,'5 €');assert.match(t.all,/Gluten/);assert.ok(t.op>.99&&t.nameOp>.99&&t.cta.length===2&&t.bottom<=t.h+1,JSON.stringify(t))});
+    await shot(page,`p-${piel}-solo-texto-390`);await shut(page);
+    await page.evaluate(()=>window.cartaPop.openDish('l9'));await settled(page,'l9');const w=await card(page);
+    await ok(`${piel} · sin alérgenos escritos manda preguntar en sala`,()=>assert.match(w.all,/pregunta en sala/));await shut(page);
+    assert.deepEqual(errors,[]);await ctx.close();
+  }
+  {
+    const {ctx,page,errors}=await demo({piel});await page.waitForFunction(()=>document.querySelector('.cp-hoy[data-on]'));await page.waitForTimeout(900);await shot(page,`p-${piel}-portada-1440`);
+    await page.evaluate(()=>window.cartaPop.openDish('l4'));await photo(page);await settled(page,'l4');await shut(page);
+    const f=await page.evaluate(()=>new Promise(r=>{const t=[];let l=performance.now();window.cartaPop.openDish('l4');const go=n=>{t.push(n-l);l=n;if(window.cartaPop.state().state==='open')r(t.slice(2));else requestAnimationFrame(go)};requestAnimationFrame(go)}));
+    f.sort((a,b)=>a-b);console.log(`   ${piel} apertura 1440: ${f.length} fotogramas · mediana ${f[f.length>>1].toFixed(1)} ms · p95 ${f[Math.floor(f.length*.95)].toFixed(1)} ms (este equipo, sin GPU)`);
+    await page.waitForTimeout(300);await shot(page,`p-${piel}-plato-1440`);const c=await card(page);
+    await ok(`${piel} · a 1440 la ficha cabe entera sin desplazarse`,()=>assert.ok(c.op>.99&&c.nameOp>.99&&c.inX&&c.nameFits&&c.bottom<=c.h+1,JSON.stringify(c)));
+    await page.evaluate(()=>window.cartaPop.at(.5));await shot(page,`p-${piel}-revelado-1440`);await page.evaluate(()=>window.cartaPop.at(1));await shut(page);
+    await page.evaluate(()=>window.cartaPop.openDish('l16'));await photo(page);await settled(page,'l16');await ok(`${piel} · sin precio dice «Consultar» y cabe en la ficha`,async()=>{const c=await card(page);assert.equal(c.price,'Consultar');assert.ok(c.inX)});
+    await shot(page,`p-${piel}-copa-1440`);assert.deepEqual(errors,[]);await ctx.close();
+  }
+  for(const [w,h] of [[320,568],[740,360]]){const s=await demo({w,h,piel});for(const d of ['l4','l13']){await s.page.evaluate(d=>window.cartaPop.openDish(d),d);await settled(s.page,d);
+    const z=await s.page.evaluate(()=>{const D=document.querySelector('.cp-stage');D.scrollTop=1e5;const b=[...D.querySelectorAll('.cp-cta')].pop().getBoundingClientRect();return {ok:b.bottom<=innerHeight+1&&b.right<=innerWidth+1&&b.left>=0,ov:D.scrollWidth<=D.clientWidth+1}});
+    await ok(`${piel} ${w}×${h} ${d} · se llega a la última acción sin desbordes a lo ancho`,()=>assert.deepEqual(z,{ok:true,ov:true}));await shut(s.page)}await s.ctx.close()}
+}
+
 const parts={
+  gourmet:()=>skinPart('gourmet'),
+  noir:()=>skinPart('noir'),
+
+  async premium(){
+    {
+      const {ctx,page,requests}=await demo();
+      await ok('pop · no baja la hoja, el motor ni las fotos premium',()=>assert.ok(!requests.some(r=>/carta-viva/.test(r))));
+      await page.selectOption('#skin','noir');await page.waitForFunction(()=>document.querySelector('.cp-root')?.dataset.skin==='noir');
+      await ok('cambiar de piel en caliente · baja lo premium una sola vez',async()=>{await page.selectOption('#skin','gourmet');await page.waitForFunction(()=>document.querySelector('.cp-root')?.dataset.skin==='gourmet');assert.equal(requests.filter(r=>r==='carta-viva-premium.js').length,1);assert.equal(requests.filter(r=>r==='carta-viva-premium.css').length,1)});
+      await page.selectOption('#nop','library');await page.evaluate(()=>window.cartaPop.openDish('l3'));await photo(page);await settled(page,'l3');
+      await ok('platos sin foto · el local puede pedir la foto de biblioteca, y la ficha dice que es orientativa',async()=>assert.match((await card(page)).generic,/no es la foto/));await shut(page);
+      const m=await page.evaluate(()=>{const S=window.CartaPop.settings,M=x=>window.CartaPop.model({dishes:[{id:'a',name:'Pan'},{id:'b',name:'Sopa',image:'https://x.test/a.jpg'}]},x).report;
+        return {def:[S({skin:'noir'}).textOnly,S({skin:'clasico'}).textOnly,S({skin:'noir',noPhoto:'library'}).textOnly,S({skin:'clasico',noPhoto:'text'}).textOnly],accent:[S({accent:'rojo'}).accent,S({accent:'#AA3300'}).accent],text:M({skin:'gourmet'}).onlyText,miss:M({skin:'gourmet'}).missing,lib:M({skin:'gourmet',noPhoto:'library'}).missing}});
+      await ok('modelo · en premium, sin foto = solo texto; en pop, foto orientativa; el local manda sobre las dos',()=>assert.deepEqual(m,{def:[true,false,false,true],accent:['','#AA3300'],text:['Pan'],miss:[],lib:['Pan']}));
+      for(const [skin,color] of [['gourmet','#ffee00'],['noir','#101060']]){
+        await page.evaluate(([skin,accent])=>{const h=document.createElement('div');h.id='t-'+skin;document.body.append(h);window.__m=window.CartaPop.mount(h,window.CARTA_VIVA_DEMO,{enabled:true,skin,accent,firma:'l5'},{covers:false})},[skin,color]);
+        const v=await page.evaluate(id=>{const r=document.querySelector(id+' .cp-root'),L=h=>{const [a,b,c]=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*a+.7152*b+.0722*c},x=L(r.style.getPropertyValue('--accent')),y=L(r.style.getPropertyValue('--paper'));window.__m.destroy();return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)},'#t-'+skin);
+        await ok(`${skin} · una tinta ilegible (${color}) se ajusta hasta leerse`,()=>assert.ok(v>=4.5,String(v)));
+      }
+      await ctx.close();
+    }
+    {
+      const {ctx,page,errors}=await demo({piel:'noir'});
+      await page.locator('[data-cat="fuego"] .cp-cat-btn').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>window.cartaPop.state().open==='fuego');await page.keyboard.press('Tab');
+      await ok('teclado · Enter en la categoría y Tab entra en su primer plato',async()=>assert.equal(await page.evaluate(()=>document.activeElement.dataset.dish),'l8'));
+      await page.keyboard.press('Enter');await settled(page,'l8');
+      await ok('lector · diálogo con el nombre del plato, foco en él, luz y humo decorativos, y lista real detrás',async()=>assert.deepEqual(await page.evaluate(()=>{const D=document.querySelector('.cp-stage');return {modal:D.matches(':modal'),label:document.getElementById(D.getAttribute('aria-labelledby')).querySelector('.cp-sr').textContent,focus:document.activeElement.id,out:[...D.querySelectorAll('canvas,[class*=cv-]')].filter(n=>!n.closest('[aria-hidden=true]')).length,items:document.querySelectorAll('.cp-list>li>button').length}}),{modal:true,label:'Presa ibérica',focus:'cp-name',out:0,items:16}));
+      await page.keyboard.press('Escape');await closed(page);await ok('Escape vuelve a su fila',async()=>assert.equal(await page.evaluate(()=>document.activeElement.dataset.dish),'l8'));
+      assert.deepEqual(errors,[]);await ctx.close();
+    }
+    for(const piel of ['gourmet','noir']){
+      const {ctx,page,errors}=await demo({w:390,h:844,reduced:true,piel});await page.evaluate(()=>window.cartaPop.openDish('l5'));await photo(page);await settled(page,'l5');await page.waitForFunction(()=>+document.querySelector('.cp-dish').style.opacity>.99);
+      /* la letra puede llegar tarde y hacer medir otra vez: eso no es movimiento */
+      await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(400);
+      const S=()=>page.evaluate(()=>['.cp-dish','.cv-light','.cv-beam','.cp-front','.cp-frontc'].map(s=>document.querySelector('.cp-stage '+s)?.style.transform||'').join('|')),a=await S();await page.waitForTimeout(700);const b=await S(),c=await card(page);
+      await ok(`${piel} · movimiento reducido: fundido simple, foco y luz quietos, ficha completa`,async()=>{assert.equal(a,b);assert.equal(await page.evaluate(()=>document.querySelector('.cp-fly-a').style.opacity),'0');assert.ok(c.op>.99&&c.nameOp>.99&&c.bottom<=c.h+1)});
+      assert.deepEqual(errors,[]);await ctx.close();
+    }
+    await ok('imágenes · las 14 en la biblioteca y con procedencia',()=>{const C=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/biblioteca/catalogo.json'),'utf8')),lib=(C.familias['motor-carta-viva']||[]).map(x=>x.file),P=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/carta-viva/PROVENANCE.json'),'utf8')),mine=fs.readdirSync(path.join(ROOT,'assets/carta-viva')).filter(x=>x.endsWith('.webp'));assert.equal(mine.length,14);for(const x of mine){assert.ok(lib.includes('assets/carta-viva/'+x),x);assert.ok(P.piezas[x.slice(0,-5)]?.generacion?.job,x)}});
+  },
+
+  async estudioPremium(){
+    const {ctx,page,errors}=await open();
+    await boot(page);await page.evaluate(()=>document.querySelector('.studio-open').click());
+    await page.waitForFunction(()=>document.documentElement.dataset.cartaPopStudio==='ready',null,{timeout:30000});await page.evaluate(()=>window.RestaurantCartaPopStudio.show());
+    const get=()=>page.evaluate(()=>window.RestaurantStudioConfig.get('modules.cartaPop')),inner=()=>page.evaluate(()=>window.RestaurantCartaPopStudio.frame.contentDocument.querySelector('.cp-root')?.dataset.skin);
+    await page.waitForFunction(()=>window.RestaurantCartaPopStudio.frame.contentDocument?.documentElement?.dataset.cartaPopReady==='1',null,{timeout:30000});
+    await ok('Studio · dos familias de piel, pop y premium',async()=>assert.deepEqual([await page.locator('.cps-fam').count(),await page.locator('.cps-skin').count()],[2,4]));
+    await page.locator('[data-cps="skin-noir"]').click();await page.waitForFunction(()=>window.RestaurantCartaPopStudio.frame.contentDocument.querySelector('.cp-root')?.dataset.skin==='noir',null,{timeout:15000});
+    await ok('Studio premium · la previa cambia y desaparecen los controles pop',async()=>{assert.equal(await inner(),'noir');assert.equal(await page.locator('[data-cps="ono"],[data-cps^="tf-"],[data-cps^="color-"]').count(),0);assert.deepEqual(await page.locator('[data-cps="intensity"] option').allTextContents(),['Sutil','Media'])});
+    await page.selectOption('[data-cps="intensity"]','0');await page.selectOption('[data-cps="noPhoto"]','library');await page.locator('[data-cps="accent"]').evaluate(i=>{i.value='#a05a3c';i.dispatchEvent(new Event('change'))});
+    const v=await get();await ok('Studio premium · guarda piel, intensidad, qué hacer sin foto y tinta',()=>{assert.equal(v.skin,'noir');assert.equal(v.intensity,0);assert.equal(v.noPhoto,'library');assert.equal(v.accent,'#a05a3c');assert.equal(v.enabled,false);assert.ok(!('textOnly' in v))});
+    await page.waitForTimeout(1200);await shot(page,'p-studio-noir-1440');
+    await page.evaluate(()=>window.RestaurantStudioConfig.flush?.());await page.reload();await ready(page);await ok('Studio premium · tras recargar, lo elegido sigue',async()=>assert.deepEqual(await get(),v));
+    assert.deepEqual(errors.filter(e=>!/404/.test(e)),[]);await ctx.close();
+  },
+
+  async publicaPremium(){
+    for(const [w,skin] of [[1440,'gourmet'],[390,'noir'],[390,'gourmet'],[1440,'noir']]){
+      const {ctx,page,errors,requests}=await open({w,h:w===390?844:900});await boot(page);
+      await page.evaluate(skin=>{const C=window.RestaurantStudioConfig,D=C.get('dishes');C.set('modules.cartaPop',{enabled:true,skin,firma:D[0].id});C.set('modules.order.enabled',true)},skin);
+      await page.waitForFunction(()=>document.documentElement.dataset.cartaPop==='awake',null,{timeout:30000});await page.evaluate(()=>document.querySelector('#carta-pop').scrollIntoView({behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('.cp-hoy[data-on]'),null,{timeout:20000});await page.waitForTimeout(2000);await shot(page,`p-web-${skin}-${w}`);
+      await ok(`web ${w} ${skin} · sustituye a la carta de siempre sin nada pop ni desbordes`,async()=>{const r=await page.evaluate(()=>{const s=document.getElementById('signature');return [s.hidden,document.querySelector('#carta-pop').offsetHeight>300,document.documentElement.scrollWidth<=innerWidth+1,document.querySelector('#carta-pop .cp-root').dataset.skin]});assert.deepEqual(r,[true,true,true,skin]);assert.deepEqual(await popSeen(page),[]);assert.ok(!requests.some(x=>x.startsWith('assets/carta-pop/')))});
+      const d=await page.evaluate(()=>{const x=window.cartaPop.model.flat.find(y=>!y.id.startsWith('bodega'));window.cartaPop.openDish(x.id);return x});if(!d.textOnly)await photo(page);await settled(page,d.id);await page.waitForTimeout(300);await shot(page,`p-web-plato-${skin}-${w}`);const c=await card(page);
+      await ok(`web ${w} ${skin} · ficha con los datos del proyecto y las acciones de la web`,()=>{assert.equal(c.name,d.name);assert.equal(c.price,d.price);assert.ok(c.cta.length>=1&&c.inX&&c.nameFits,JSON.stringify(c))});
+      await page.keyboard.press('Escape');await closed(page);await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.cartaPop',{enabled:false}));await page.waitForFunction(()=>!document.querySelector('#carta-pop'));
+      await ok(`web ${w} ${skin} · al desmarcarla vuelve la de siempre`,async()=>{assert.equal(await page.evaluate(()=>document.getElementById('signature').hidden),false);assert.deepEqual(errors.filter(e=>!/404/.test(e)),[])});await ctx.close();
+    }
+  },
+
   async carta(){
     await ok('interruptor · solo CARTA_POP_TEST=1 fuera de Producción',()=>{
       assert.equal(cartaPopEnabled({CARTA_POP_TEST:'1',VERCEL_ENV:'preview'}),true);
@@ -248,6 +377,6 @@ const parts={
   }
 };
 try{
-  if(only)await parts[only]();else for(const p of Object.values(parts))await p();
-  console.log(`\nCarta Pop Art Viva: ${pass} comprobaciones en verde`);
+  for(const p of only.length?only:Object.keys(parts))await parts[p]();
+  console.log(`\nCarta Viva: ${pass} comprobaciones en verde`);
 }finally{await browser.close();server.close()}

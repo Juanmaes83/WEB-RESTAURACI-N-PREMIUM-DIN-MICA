@@ -1,13 +1,15 @@
-name: Carta Pop Art Viva · texto, plato vivo y vuelta al texto
+name: Carta Viva · texto, plato vivo y vuelta al texto (pop y premium)
 
-# Carta Pop Art Viva (26/12/2026): la carta pulsable, su pestaña del Studio y su sitio en la web pública, dormida salvo
+# Carta Viva (26/12/2026), pieles pop y premium: la carta pulsable, su pestaña del Studio y su sitio en la web pública, dormida salvo
 # CARTA_POP_TEST (nunca en Producción). Ver docs/CARTA-POP-ART-VIVA.md. Solo corre si el PR toca estos archivos.
 on:
   pull_request:
     branches: [main]
     paths:
       - 'carta-pop*'
+      - 'carta-viva-premium*'
       - 'assets/carta-pop/**'
+      - 'assets/carta-viva/**'
       - 'class4-runtime-guard.js'
       - 'server/commerce-http.mjs'
       - 'tests/carta-pop-e2e.mjs'
@@ -25,6 +27,14 @@ jobs:
   carta-pop:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: pop, pruebas: carta accesible studio publica}
+          - {parte: pieles-premium, pruebas: gourmet noir}
+          - {parte: premium, pruebas: premium estudioPremium publicaPremium}
+    name: carta-pop (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -41,12 +51,12 @@ jobs:
           npm install --no-save playwright@1.55.0 gsap@3.13.0
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           npx playwright install --with-deps chromium
-      - name: Carta Pop Art Viva · con recursos locales
-        run: node --import ./tests/support/local-resources.mjs tests/carta-pop-e2e.mjs
+      - name: Carta Viva · con recursos locales
+        run: node --import ./tests/support/local-resources.mjs tests/carta-pop-e2e.mjs ${{ matrix.pruebas }}
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: carta-pop-capturas
+          name: carta-pop-capturas-${{ matrix.parte }}
           path: tests/screenshots/carta-pop/
           retention-days: 7

@@ -37,6 +37,7 @@
 > **26/12 (mañana, 3):** con la auditoría de Muse (08:08) y el OK de Juan (10:33) se fusionan #333, #334 (M03), #335 (M12), #336 (M06), #337 (M04) y #339 (M17), revalidando tras cada una; main queda en `ef65cad`, Producción dormida y humo 15/15. #338 (hero en Studio) no entra: 24/25, por una puerta móvil roja en main desde #198 que se arregla en #340 (borrador). Siguiente: Muse y OK para #340, luego #338 con 25/25.
 
 > **26/12 (tarde):** fusionadas #340 (`7f90c8d`) y #341 (`103f12f`); main en `103f12f`, Producción dormida y humo 15/15. #338 (hero en Studio) está en 25/25 y espera auditoría nueva de Muse y OK de Juan. Construida **Carta Pop Art Viva** ([`CARTA-POP-ART-VIVA.md`](CARTA-POP-ART-VIVA.md)), dormida en Preview: es el motion 20, los 19 heroes más este. Falta el OK visual de Juan y Muse. Regla de Juan para toda imagen nueva: hiperrealista y premium, nunca ilustración barata.
+> **26/12 (tarde, 2):** la carta pasa a llamarse **Carta Viva**, con dos familias de piel sobre el mismo motor: pop y premium. Construidas las dos primeras premium, **Editorial Gourmet** y **Cine Noir**, en la misma #342, dormidas en Preview. El conteo no cambia: 19 heroes y 1 carta. Siguiente lote, solo si se valida: Atelier y Origen Premium. Falta el OK visual de Juan en móvil y Muse.
 
 **Este es el único documento de objetivos del repo.** Quien termine una tarea lo actualiza en la misma PR.
 

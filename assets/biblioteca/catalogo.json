@@ -2519,6 +2519,176 @@
     "procedencia": "assets/carta-pop/PROVENANCE.md"
    }
   ],
+  "motor-carta-viva": [
+   {
+    "id": "carta-viva-autor-ahumado-webp",
+    "es": "Old fashioned con un solo hielo",
+    "en": "Old fashioned with one large ice cube",
+    "file": "assets/carta-viva/autor-ahumado.webp",
+    "sha256": "ab0bfe333761f6a49e2199eec2dbf98c43b422ee4285ae29f2878564a605abde",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "b1d1fcf9-32fc-47db-ac3e-079110708263",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-alcachofa-webp",
+    "es": "Alcachofa a la brasa con yema",
+    "en": "Ember artichoke with egg yolk",
+    "file": "assets/carta-viva/autor-alcachofa.webp",
+    "sha256": "a04ff10c41605b3336724767c023442884798dfd4b11946f8b1586bb86b053ec",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "5bfc7bf5-5f64-43c7-ad33-ebd4ace8ac3f",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-atun-webp",
+    "es": "Atún rojo con naranja sanguina",
+    "en": "Bluefin tuna with blood orange",
+    "file": "assets/carta-viva/autor-atun.webp",
+    "sha256": "57b200c0437f7c51264b0330d0e6abdadf52e8e558ebd0d8783149fcd0a67a9e",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "617a1af7-5a95-4b43-a8d2-0e83727a02ee",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-cacao-webp",
+    "es": "Cúpula de cacao y hoja de oro",
+    "en": "Cocoa dome with gold leaf",
+    "file": "assets/carta-viva/autor-cacao.webp",
+    "sha256": "c7f68815b4763b854b4618d5574ca604b3154901f8a20a2282e934de59c3490d",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "2bb3335b-904b-4436-bc15-4c23dbce940a",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-gamba-webp",
+    "es": "Gambas rojas a la brasa",
+    "en": "Grilled red prawns",
+    "file": "assets/carta-viva/autor-gamba.webp",
+    "sha256": "e464e3e4829a5bbb1c4a84c2e7650c3687593266864bc14204e8a9fdc7342955",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "d4beef8f-07d8-4063-a683-e236c1dc213e",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-lubina-webp",
+    "es": "Lubina con salsa de azafrán",
+    "en": "Sea bass with saffron sauce",
+    "file": "assets/carta-viva/autor-lubina.webp",
+    "sha256": "794fec0906bb46cc5f136258ec0c7abea382653dd257ac30cb74c82f93ec40b4",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "f6d39d44-94c1-4b42-96bb-e4dd41073218",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-martini-webp",
+    "es": "Martini seco con aceituna",
+    "en": "Dry martini with olive",
+    "file": "assets/carta-viva/autor-martini.webp",
+    "sha256": "b6b8797840c057d8a79244867e89978c500f8e1e5b0e909ab97232516981bf4f",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "72574c59-8d3a-4485-bf26-47339525763c",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-miel-webp",
+    "es": "Helado de miel quemada y cítricos",
+    "en": "Burnt honey ice cream with citrus",
+    "file": "assets/carta-viva/autor-miel.webp",
+    "sha256": "753f13b27682e1229d6d4c46b456bdc2310e83892e74438f82dbc21b6a75f17f",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "d26edf60-2114-44e1-a224-e8c266607834",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-ostra-webp",
+    "es": "Ostra con manzana verde y eneldo",
+    "en": "Oyster with green apple and dill",
+    "file": "assets/carta-viva/autor-ostra.webp",
+    "sha256": "b7dc232ed46c687ec8328c1e989c47335c2a98d0f28691176cf2aa759ab29a96",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "9492bf37-85b3-4ecb-8c48-0fff85d67b4f",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-presa-webp",
+    "es": "Presa ibérica al Pedro Ximénez",
+    "en": "Iberian pork presa with Pedro Ximénez",
+    "file": "assets/carta-viva/autor-presa.webp",
+    "sha256": "ad68758ab0465b9c1d327e4d9f836e8c75a5901959c8186d1696a4bef923b175",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "78b947bf-c12f-4bc9-9004-4812f932067a",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-setas-webp",
+    "es": "Setas glaseadas",
+    "en": "Glazed wild mushrooms",
+    "file": "assets/carta-viva/autor-setas.webp",
+    "sha256": "6d796af15d57b290d46eea67cd269c7eaf8940b6753a0e271279be85b6d1094d",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "3f187d8e-2b12-40fa-a168-59877645cb68",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-tinto-webp",
+    "es": "Copa de vino tinto",
+    "en": "Glass of red wine",
+    "file": "assets/carta-viva/autor-tinto.webp",
+    "sha256": "ec7938abe41e67975cc4d4ded021c1f506bb7539f9404d2d722f6f3498fdc9dd",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "22590283-f824-4048-8786-06bc5d77b666",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-vieira-webp",
+    "es": "Vieiras doradas con crema de coliflor",
+    "en": "Seared scallops with cauliflower cream",
+    "file": "assets/carta-viva/autor-vieira.webp",
+    "sha256": "b650385bf6f3bb8a7e0fa904997a8ed291ed937f3f037c8e4d82c768e914a7f4",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "f9e173c6-7c05-49b9-a7fe-694749051af8",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   },
+   {
+    "id": "carta-viva-autor-wagyu-webp",
+    "es": "Wagyu al carbón",
+    "en": "Charcoal-grilled wagyu",
+    "file": "assets/carta-viva/autor-wagyu.webp",
+    "sha256": "9faaacca1837a2967a646ff6c0e01c02f9bdfc19f41c911c20ec076b80f0d849",
+    "motor": "carta-viva",
+    "origen": "motor",
+    "job": "e8c95e58-fca2-483b-abed-fdf9780961bd",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/carta-viva/PROVENANCE.md"
+   }
+  ],
   "motor-conveyor": [
    {
     "id": "conveyor-colgado-charcuteria-chorizo-herradura-webp",
