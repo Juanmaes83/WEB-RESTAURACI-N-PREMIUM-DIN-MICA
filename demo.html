@@ -101,7 +101,7 @@ dueno:[
   ['Studio: servicios en camino','Lo que estamos preparando, sin fecha','./?abrir=studio&panel=services'],
   ['Libro de reservas','Las mesas del día, en modo ensayo','./reservas.html?reservas=ensayo'],
   ['Señal para evitar plantones','Simulación: no se cobra','./prepago.html?reservas=ensayo'],
-  ['Planes y precios','29, 49 y 79 € al mes, precio provisional',`./visita.html?restaurantSite=${R}`]]};
+  ['Informe de mejoras y precios','Hoja interna de visita: 29, 49 y 79 € al mes, provisionales',`./visita.html?restaurantSite=${R}`]]};
 document.getElementById('heroes').innerHTML=H.map(([f,id,n])=>`<a href="./heroes-wow${f}.html#${id}"><img src="./assets/demo-portada/${id}.webp" width="360" height="360" loading="lazy" alt=""><b>${n}</b></a>`).join('');
 for(const u of document.querySelectorAll('[data-rows]'))u.innerHTML=ROWS[u.dataset.rows].map(([t,d,h])=>`<li><a href="${h}"><b>${t}</b><span>${d}</span><i aria-hidden="true">→</i></a></li>`).join('');
 const v=document.querySelector('.film video');
