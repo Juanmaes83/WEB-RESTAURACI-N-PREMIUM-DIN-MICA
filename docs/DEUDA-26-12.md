@@ -52,6 +52,7 @@ Medido el 26/12 sobre `.github/workflows/`:
 - **116 workflows.** 115 corren en pull request y 113 se pueden lanzar a mano. Solo `class4-smoke.yml` corre también en cada push a `main`. Ninguno está programado. Ninguno apunta a una prueba que no exista.
 - **10 workflows corren en todas las PR, sin filtro de rutas:** `class4-smoke`, `class5-orbital`, `class6-product`, `mobile-first-product`, `pr-smoke`, `seo-geo-foundation`, `seo-geo-intelligence`, `seo-geo-release-d`, `studio-preview-motion-race` y `studio-real-preview`. Cada PR, aunque sea solo de docs, paga esos 10.
 - **Pruebas repetidas:** `tests/studio-real-preview-e2e.mjs` está en 28 workflows. Una PR que toque el Studio la ejecuta muchas veces. Otras 34 pruebas están en 3 o más workflows.
+- **Hueco visto el 26/12 al relanzar #338:** la puerta móvil (`SEO GEO Hardening C`, «functional copy >=16» a 390 px) estaba roja en `main` desde #198 (25/12). `the-table.css` dejaba los datos de la visita en 15 px. Nadie lo vio porque ese workflow solo salta con `class*.js`, `styles-*.css`… y no con `the-table.css`, y `main` solo pasa `class4-smoke`. Arreglo y ruta añadida en **#340** (borrador, 5/5 en verde).
 - **289 archivos de `tests/` no los lanza ningún workflow.** Son pruebas locales, de diagnóstico o con red. No es un fallo, pero conviene marcarlas.
 
 **Propuesta, que espera el OK de Juan porque cambia el CI de todas las PR:**
