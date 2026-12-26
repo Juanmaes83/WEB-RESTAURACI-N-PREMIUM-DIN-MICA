@@ -13,6 +13,18 @@ Pedido por Juan el 23/12 a las 10:30 («cerrar lo máximo posible hoy… para pr
 - **Acceso:** la Preview está protegida por Vercel. **El mismo día de cada demo**, Claude pide un enlace de acceso temporal (caduca en 23 h) y se lo da a Juan en el chat; **nunca se guarda en el repo**. Un enlace de otro día no se usa.
 - **Apagar:** borrar las 14 variables de la rama (comentario «Demo inversores 23/12… Apagar: borrar»), la rama `demo/inversores-23-12` y, si se quiere, las 9 candidatas del sandbox. Hasta que Juan lo diga, se quedan para los días de demo.
 
+## Portada única para el móvil (26/12)
+
+Pedida por Juan el 26/12: un solo enlace para recorrerlo todo en el móvil.
+
+- **Qué es:** `demo.html`, solo en la rama `demo/inversores-23-12` (`f307180`, con `main` `8efeed9`). No va a main ni a Producción (allí responde 404). Reúne 38 destinos: Carta Viva (4 pieles), 19 portadas, web del restaurante, mesa y panel del dueño. `demo-volver.js` pone en cada página una pestaña «Demo» para volver; se añade al construir la Preview y nunca en Producción.
+- **Interruptores añadidos (6, solo en esa rama):** `HEROES_WOW_TEST`, `CARTA_POP_TEST`, `RESERVAS_PUBLICAS_TEST`, `CLUB_ALTA_QR_TEST`, `EQUIPO_TEST` y `ATENCION_RESPUESTAS_TEST`. En total, 20. Sigue apagado `ATTENTION_SYNC_TEST`.
+- **Sandbox:** aplicadas `restaurant_reservations_public.sql` y `club_qr_join.sql`; el cuerpo de las ocho funciones es idéntico al del repo. Casa Prueba tiene reservas y lista de espera abiertas y un QR «Mesa 4».
+- **Comprobado a 390 px:** los 38 destinos abren sin errores ni desbordes y con vuelta a la portada; las 19 portadas abren en su sitio; reserva, alta al club, llamada al camarero, lista de espera, «Monta tu plato», ficha de la carta y galería del Studio responden. Ensayo del guion 9/9 y humo de Producción 15/15. Los cuatro registros de prueba se borraron del sandbox.
+- **Sin comprobar:** móviles reales y Safari. Los paneles que piden sesión de dueño (club, equipo, resumen semanal, atención) no se enseñan desde la portada.
+- **Al enseñarla:** los formularios guardan en el sandbox lo que se escriba; pedir siempre datos inventados. «Informe de mejoras y precios» es una hoja interna.
+- **Apagar:** además de lo anterior, borrar esas 6 variables (comentario «Demo 26/12…») y, si se quiere, las 2 candidatas.
+
 ## Ensayo del guion
 
 `node tests/demo-inversores-preview.mjs "<enlace con _vercel_share>"` → **9/9** el 23/12, contra el despliegue `iobhjg56d` de la rama. Solo mira: no envía opiniones, no guarda pedidos y no cobra.
