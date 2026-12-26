@@ -1,0 +1,59 @@
+name: M12 · Probar respuestas (Atención 24/7 acotada)
+
+# Respuestas solo con la carta publicada (server/respuestas-publicadas.mjs) y panel «Probar respuestas» del Studio
+# (studio-respuestas.mjs), dormidos salvo ATENCION_RESPUESTAS_TEST=1 (nunca en Producción). Sin red ni IA.
+# Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'server/respuestas-publicadas.mjs'
+      - 'server/facts.mjs'
+      - 'server/commerce-http.mjs'
+      - 'studio-respuestas.mjs'
+      - 'restaurant-cloud-preview.js'
+      - 'project-model.js'
+      - 'tests/m12-respuestas-unit.mjs'
+      - 'tests/m12-respuestas-e2e.mjs'
+      - 'tests/support/m12-fixture.mjs'
+      - '.github/workflows/m12-respuestas.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  m12-respuestas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unitaria · motor y puerta de /api/kitchen
+        run: node tests/m12-respuestas-unit.mjs
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Instalar Playwright Chromium (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps chromium
+      - name: E2E · panel «Probar respuestas» en Chromium
+        run: node tests/m12-respuestas-e2e.mjs
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m12-respuestas-capturas
+          path: tests/screenshots/m12-respuestas/
+          retention-days: 7
