@@ -3146,6 +3146,195 @@
     "job": "c9417a15-c9dc-4c79-bc9b-01d050d923b7",
     "modelo": "gpt_image_2",
     "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
+   },
+   {
+    "id": "heroes-wow-miniaturas-acuario-webp",
+    "es": "Acuario (miniaturas)",
+    "en": "Acuario (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/acuario.webp",
+    "sha256": "a4f00dc0b472cee8f4ccea0ef94f0bd982cd194ac56b6d4d4e451ebb55f25e5b",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-amanecer-webp",
+    "es": "Amanecer (miniaturas)",
+    "en": "Amanecer (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/amanecer.webp",
+    "sha256": "d3efcba57abe04a2e7c976cc9913fbd5afa406a1cea565b914aedec21413fa19",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-avalancha-webp",
+    "es": "Avalancha (miniaturas)",
+    "en": "Avalancha (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/avalancha.webp",
+    "sha256": "b8c7830a170d70f610876831c4655b1bee42a9da270323fdb07a7efea112d97b",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-banquete-webp",
+    "es": "Banquete (miniaturas)",
+    "en": "Banquete (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/banquete.webp",
+    "sha256": "e483c95d6e8e4cd2c44e26523ac59e7c4cd57d526513e3d6ffa4f48958fa7059",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-bigbang-webp",
+    "es": "Bigbang (miniaturas)",
+    "en": "Bigbang (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/bigbang.webp",
+    "sha256": "2ebcff47c4da87b5a58c00ea63f9b385e107cc888a4af586aa1e3c9bbdc5140c",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-caleidoscopio-webp",
+    "es": "Caleidoscopio (miniaturas)",
+    "en": "Caleidoscopio (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/caleidoscopio.webp",
+    "sha256": "f4c3160c1083dfced7d077da1a3fda283c006e700f61d518c34a04c102e99eb2",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-catedral-webp",
+    "es": "Catedral (miniaturas)",
+    "en": "Catedral (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/catedral.webp",
+    "sha256": "64b829d58a4bd8cc29effdd02685a67be796392ee77b1e9372a20e5011bebf47",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-chef-webp",
+    "es": "Chef (miniaturas)",
+    "en": "Chef (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/chef.webp",
+    "sha256": "ba37cad91e3bcb97b8f8aa78e3fd6dcaa812eab7f778a315c74913d7f719335a",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-ciclon-webp",
+    "es": "Ciclon (miniaturas)",
+    "en": "Ciclon (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/ciclon.webp",
+    "sha256": "aff91b076d3ee8a4761735ce8db6608adeb7d761834fad816a2fe42e8df6c0c8",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-eclipse-webp",
+    "es": "Eclipse (miniaturas)",
+    "en": "Eclipse (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/eclipse.webp",
+    "sha256": "595f7f196fc4c08acc010e2d2c53fd5ef018c1d108f34021bf279330509ce54d",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-estaciones-webp",
+    "es": "Estaciones (miniaturas)",
+    "en": "Estaciones (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/estaciones.webp",
+    "sha256": "33e10f73e5016ddc1bfe1617dd800f844d5b659f594c8963c2f950a04ac8bb78",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-huerta-webp",
+    "es": "Huerta (miniaturas)",
+    "en": "Huerta (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/huerta.webp",
+    "sha256": "7507bc195c93e257fdadf216d50017bc1e92cc44d82c763d26763df1f5bed34d",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-libro-abuela-webp",
+    "es": "Libro abuela (miniaturas)",
+    "en": "Libro abuela (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/libro-abuela.webp",
+    "sha256": "5d58934265d8e7739cfc9fc49da65dca07ea76bf2a1baea3678a42914f2cb3b5",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-libro-grimorio-webp",
+    "es": "Libro grimorio (miniaturas)",
+    "en": "Libro grimorio (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/libro-grimorio.webp",
+    "sha256": "a6328940c28f3b18ad3d4c2e64669d3ae37a8d96b5f941ee9d5a9d5bad01462b",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-libro-milenario-webp",
+    "es": "Libro milenario (miniaturas)",
+    "en": "Libro milenario (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/libro-milenario.webp",
+    "sha256": "4caeb3d541936f9e5bed7d4d908b4240ce60e070c07b8f51792d40604d67a97f",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-liquido-webp",
+    "es": "Liquido (miniaturas)",
+    "en": "Liquido (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/liquido.webp",
+    "sha256": "408b1ca751cfd485e96940f0278908ed49bedc30657a4e669580e08a86a28cf9",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-mercado-webp",
+    "es": "Mercado (miniaturas)",
+    "en": "Mercado (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/mercado.webp",
+    "sha256": "a134cb3240783acc9c046d829c40effe05bc286610a8e594bb537260c9b7c58d",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-oceano-webp",
+    "es": "Oceano (miniaturas)",
+    "en": "Oceano (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/oceano.webp",
+    "sha256": "12ce9f6256e3bac5462257fb08b2f5037b96e616c419407ae0b5721b36c5d28c",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-portal-webp",
+    "es": "Portal (miniaturas)",
+    "en": "Portal (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/portal.webp",
+    "sha256": "d0bdf335ef263bfa099fee51901eb8121d212696f3fd8bbd3d39df2759bf1ea5",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-supernova-webp",
+    "es": "Supernova (miniaturas)",
+    "en": "Supernova (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/supernova.webp",
+    "sha256": "dbb9e70a3a740bea2608a76f00b2affc6b01d1719979318584d3f1b9d029fcb9",
+    "motor": "heroes-wow",
+    "origen": "motor"
+   },
+   {
+    "id": "heroes-wow-miniaturas-vermut-webp",
+    "es": "Vermut (miniaturas)",
+    "en": "Vermut (miniaturas)",
+    "file": "assets/heroes-wow/miniaturas/vermut.webp",
+    "sha256": "d38a3746b9f9fd1bdbee14d0e19901c77af4cc796e4d2a48822f2470042de1bb",
+    "motor": "heroes-wow",
+    "origen": "motor"
    }
   ],
   "motor-home-depth": [

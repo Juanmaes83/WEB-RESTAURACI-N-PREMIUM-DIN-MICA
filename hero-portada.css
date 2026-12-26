@@ -1,0 +1,57 @@
+/* Hero en Studio (26/12/2026) · el hero WOW elegido, montado en la portada pública. DORMIDO: ver docs/HERO-EN-STUDIO.md.
+   Las mismas reglas de heroes-wow.css, pero dentro de .hp-root: sin tocar html, body ni el resto de la web. */
+.hp-root{--hw-ink:#fff6e8;--hw-gold:#f1d49a;--hw-bg:#07060a;position:relative;background:var(--hw-bg);color:var(--hw-ink);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.hp-root *,.hp-root *::before,.hp-root *::after{box-sizing:border-box}
+.hp-root .hw-hero{position:relative;height:360vh;margin:0}
+.hp-root .hw-hero[data-hero="banquete"]{height:380vh}
+.hp-root .hw-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.hp-root .hw-sticky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hp-root .hw-beats{position:absolute;inset:0;z-index:5;pointer-events:none}
+.hp-root .hw-beat{position:absolute;left:clamp(20px,6vw,88px);right:clamp(20px,6vw,88px);bottom:clamp(36px,9vh,96px);opacity:0;max-width:44rem;
+  text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hp-root .hw-kicker{margin:0 0 .6rem;font-size:clamp(11px,1.1vw,13px);letter-spacing:.22em;text-transform:uppercase;color:var(--hw-gold)}
+.hp-root .hw-title{margin:0;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;line-height:.98;
+  font-size:clamp(40px,7.2vw,104px);letter-spacing:-.01em;color:var(--hw-ink)}
+.hp-root .hw-text{margin:.9rem 0 0;font-size:clamp(15px,1.5vw,19px);line-height:1.45;color:rgba(255,246,232,.86);max-width:32rem}
+.hp-root .hw-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.4rem;pointer-events:auto}
+.hp-root .hw-cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;
+  color:#1a1208;background:var(--hw-gold);box-shadow:0 10px 30px rgba(241,212,154,.25)}
+.hp-root .hw-cta a+a{background:rgba(255,246,232,.08);color:var(--hw-ink);border:1px solid rgba(255,246,232,.4);box-shadow:none}
+.hp-root .hw-cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hp-root .hw-progress{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:6;background:rgba(255,255,255,.08)}
+.hp-root .hw-progress span{display:block;height:100%;background:var(--hw-gold);transform-origin:0 50%;transform:scaleX(0)}
+.hp-root .hw-scrollhint{position:absolute;right:clamp(20px,6vw,88px);bottom:clamp(36px,9vh,96px);z-index:5;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(255,246,232,.7);opacity:calc(1 - var(--p,0)*12);margin:0}
+
+/* Levitating Banquet */
+.hp-root .hw-banquet{position:absolute;inset:0;--glow:.35;--lift:0}
+.hp-root .hw-banquet-bg{position:absolute;inset:-4%;background:center/cover no-repeat var(--hw-room);filter:blur(7px) brightness(.42) saturate(1.1);
+  transform:scale(calc(1.04 + var(--lift)*.03))}
+.hp-root .hw-banquet::before{content:"";position:absolute;inset:0;z-index:1;
+  background:radial-gradient(60% 45% at 50% 38%,rgba(255,196,120,calc(.10 + var(--lift)*.12)),transparent 70%),linear-gradient(180deg,rgba(7,6,10,.5),transparent 35%)}
+.hp-root .hw-table{position:absolute;left:0;right:0;top:64%;bottom:0;z-index:2;clip-path:polygon(13% 0,87% 0,100% 100%,0 100%);
+  background:linear-gradient(180deg,#3b2414 0%,#5a3820 40%,#6b4426 100%);box-shadow:0 -40px 80px rgba(0,0,0,.5) inset}
+.hp-root .hw-table::before{content:"";position:absolute;inset:0;clip-path:polygon(36% 0,64% 0,72% 100%,28% 100%);
+  background:linear-gradient(180deg,#d9cfbd,#f3ecdf 60%,#efe6d6)}
+.hp-root .hw-table::after{content:"";position:absolute;left:13%;right:13%;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,214,160,.55),transparent)}
+.hp-root .hw-candles{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(14% 9% at 18% 70%,rgba(255,190,110,calc(var(--glow)*.55)),transparent 70%),
+             radial-gradient(14% 9% at 82% 70%,rgba(255,190,110,calc(var(--glow)*.55)),transparent 70%),
+             radial-gradient(40% 18% at 50% 80%,rgba(255,210,150,calc(var(--glow)*.25)),transparent 70%)}
+.hp-root .hw-shadow{position:absolute;left:0;top:0;z-index:4;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,0));will-change:transform,opacity}
+.hp-root .hw-dish{position:absolute;left:0;top:0;z-index:1004;will-change:transform;transform-origin:50% 70%}
+.hp-root .hw-dish img{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+.hp-root .hw-hero[data-hero="banquete"] .hw-beat{top:clamp(64px,11vh,120px);bottom:auto}
+.hp-root .hw-hero[data-hero="banquete"] .hw-title{font-size:clamp(36px,5.6vw,84px)}
+
+@media (max-width:640px){
+  /* la barra fija de accesos del móvil (Carta · Reservar · Visita) ocupa el pie: el texto sube por encima */
+  .hp-root .hw-beat{bottom:96px}
+  .hp-root .hw-hero[data-hero="banquete"] .hw-beat{top:64px;bottom:auto}
+  .hp-root .hw-scrollhint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hp-root .hw-hero,.hp-root .hw-hero[data-hero="banquete"]{height:100vh;height:100svh}
+  .hp-root .hw-scrollhint{display:none}
+}
