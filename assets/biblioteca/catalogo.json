@@ -6399,6 +6399,283 @@
     "modelo": "gpt_image_2",
     "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
    }
+  ],
+  "momentos-horas-grupos": [
+   {
+    "id": "momentos-horas-grupos-horas-ancha-desayuno",
+    "es": "La misma mesa bajo el reloj a la hora del desayuno, horizontal",
+    "en": "The same table under the clock at breakfast, landscape",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-ancha-desayuno.webp",
+    "sha256": "87fc691b0994dc895db432282b4105dbbe0afd235360e9745c1c334993aa5a2b",
+    "origen": "biblioteca",
+    "job": "632dd960-2d75-428f-896c-915a96372d8c",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-ancha-vermut",
+    "es": "La misma mesa bajo el reloj a la hora del vermut, horizontal",
+    "en": "The same table under the clock at vermouth hour, landscape",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-ancha-vermut.webp",
+    "sha256": "d599803ce37e9f35af9a33c4378f26a0833eea323e754c9bff86666dd1ad0a44",
+    "origen": "biblioteca",
+    "job": "eb5e07c2-be38-4ca0-b2de-f81e4221ca29",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-ancha-comida",
+    "es": "La misma mesa bajo el reloj a la hora de la comida, horizontal",
+    "en": "The same table under the clock at lunch, landscape",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-ancha-comida.webp",
+    "sha256": "4cbc63ef911d2a881dd1f2bbd193b0fe4d100792e7854e5b84f0dad22202aa8e",
+    "origen": "biblioteca",
+    "job": "8e6b2603-d233-4a55-92ec-a8a20d4369ce",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-ancha-merienda",
+    "es": "La misma mesa bajo el reloj a la hora de la merienda, horizontal",
+    "en": "The same table under the clock at afternoon snack, landscape",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-ancha-merienda.webp",
+    "sha256": "81b6ef1b679237323d91479e4cf0bafb24c1c955590b9c5d5b8dddb07da8b7ce",
+    "origen": "biblioteca",
+    "job": "689ba82b-2901-42a9-a268-138ae4b90762",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-ancha-cena",
+    "es": "La misma mesa bajo el reloj a la hora de la cena, horizontal",
+    "en": "The same table under the clock at dinner, landscape",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-ancha-cena.webp",
+    "sha256": "0a233efaae49a0e3f074e5bd4616bf4365f82011f7e268917a897902360d509e",
+    "origen": "biblioteca",
+    "job": "e359056a-4b2b-4b4f-a49e-e46a1a871855",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-alta-desayuno",
+    "es": "La misma mesa bajo el reloj a la hora del desayuno, vertical",
+    "en": "The same table under the clock at breakfast, portrait",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-alta-desayuno.webp",
+    "sha256": "5acb07f09c978ce9f39b39e4d5018b210b58a4fe8569da0af84af6541cc47192",
+    "origen": "biblioteca",
+    "job": "b28194c3-a936-4f51-a56a-939516a3b6cb",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-alta-vermut",
+    "es": "La misma mesa bajo el reloj a la hora del vermut, vertical",
+    "en": "The same table under the clock at vermouth hour, portrait",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-alta-vermut.webp",
+    "sha256": "056d7266a3542d7a70b74b8bec1828a87d18dd0929e0b3e488c1e04a596c3c02",
+    "origen": "biblioteca",
+    "job": "e6abbf71-1d07-4ab7-ae62-9ecd8677a6b3",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-alta-comida",
+    "es": "La misma mesa bajo el reloj a la hora de la comida, vertical",
+    "en": "The same table under the clock at lunch, portrait",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-alta-comida.webp",
+    "sha256": "cc810a851785b0247199728905429c165705c5c90ce5252ca05533c3913c8aa8",
+    "origen": "biblioteca",
+    "job": "699fa3f9-84c4-4d7b-a55a-5d485160852f",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-alta-merienda",
+    "es": "La misma mesa bajo el reloj a la hora de la merienda, vertical",
+    "en": "The same table under the clock at afternoon snack, portrait",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-alta-merienda.webp",
+    "sha256": "bf306b6a2b600226e6dea765ebae73e0cca4bf179470873560c1abbd612ca5ee",
+    "origen": "biblioteca",
+    "job": "e5e19f24-2493-4719-8d75-d643a9f12ea8",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-horas-alta-cena",
+    "es": "La misma mesa bajo el reloj a la hora de la cena, vertical",
+    "en": "The same table under the clock at dinner, portrait",
+    "file": "assets/biblioteca/momentos-horas-grupos/horas-alta-cena.webp",
+    "sha256": "2b0469f1bc7f2f5d2632859d9e434b3dbb74444dde4e154640ea94d85fc2c440",
+    "origen": "biblioteca",
+    "job": "d952ee78-0b33-487b-bb1d-093cd07efebb",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-mantel-dia",
+    "es": "Mantel de lino blanco con sol de mediodía, desde arriba",
+    "en": "White linen tablecloth in midday sun from above",
+    "file": "assets/biblioteca/momentos-horas-grupos/mantel-dia.webp",
+    "sha256": "eb3fc754d93dd79f57f713adaa3f908c7feea956fc34060059f3460d5b02422d",
+    "origen": "biblioteca",
+    "job": "38536500-2674-4725-b33c-5d6439fad381",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-mantel-noche",
+    "es": "Mantel de lino azul noche a la luz de una vela, desde arriba",
+    "en": "Midnight blue linen tablecloth by candlelight from above",
+    "file": "assets/biblioteca/momentos-horas-grupos/mantel-noche.webp",
+    "sha256": "6c36e197061772596669c5d17e19eb6f48607f8edfdc88a15bd1c578acde06d6",
+    "origen": "biblioteca",
+    "job": "7b6616fb-5621-4aa7-b957-25f69624182c",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-suelo-comedor",
+    "es": "Parqué de roble en espiga, desde arriba",
+    "en": "Oak herringbone parquet from above",
+    "file": "assets/biblioteca/momentos-horas-grupos/suelo-comedor.webp",
+    "sha256": "99c587142ab8a28ee6614e6c6d3e0589039211bc4ccd9d7c5345937a6378e198",
+    "origen": "biblioteca",
+    "job": "87634ad0-e741-44b2-989d-dd0cdf1df154",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-suelo-salon",
+    "es": "Suelo de piedra caliza de un salón, desde arriba",
+    "en": "Limestone banquet hall floor from above",
+    "file": "assets/biblioteca/momentos-horas-grupos/suelo-salon.webp",
+    "sha256": "5f1e3c5aa1dfcad4a31c133c5def6a5d0a14b5c4faccea76b62df0102d092db6",
+    "origen": "biblioteca",
+    "job": "09013977-972c-497c-aae1-d66ce2b09303",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-suelo-jardin",
+    "es": "Césped de un jardín, desde arriba",
+    "en": "Garden lawn from above",
+    "file": "assets/biblioteca/momentos-horas-grupos/suelo-jardin.webp",
+    "sha256": "1a2a159b96297aa8a9b27aabf9ec2927cb2cd48b9c3efb541bc8588359f45011",
+    "origen": "biblioteca",
+    "job": "875fb079-7717-4bba-b55f-b2ffd4f368fd",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-suelo-salon-v1",
+    "es": "Suelo de mármol oscuro con luces reflejadas",
+    "en": "Dark marble floor with reflected lights",
+    "file": "assets/biblioteca/momentos-horas-grupos/suelo-salon-v1.webp",
+    "sha256": "175c61aa383d3942230532d5fa6e910dd1441d0ceb7666ad547028037dd33440",
+    "origen": "biblioteca",
+    "job": "673449a3-11e6-46bf-ae0f-d11715432efa",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-suelo-jardin-v1",
+    "es": "Césped al anochecer",
+    "en": "Lawn at dusk",
+    "file": "assets/biblioteca/momentos-horas-grupos/suelo-jardin-v1.webp",
+    "sha256": "1f659f70e186a9f835631ae50ee26edc7c754a9b29791f4de8bd3d505d11625a",
+    "origen": "biblioteca",
+    "job": "82616c77-1084-4c40-b3c4-ed478ae981ee",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-reloj-aguja-horas",
+    "es": "Aguja de las horas, acero pavonado (recorte)",
+    "en": "Hour hand, blued steel (cutout)",
+    "file": "assets/biblioteca/momentos-horas-grupos/reloj-aguja-horas.webp",
+    "sha256": "2cd5f8c35976bdbd2c89bf0aaa1b9f903810eef2877df47463f2d8ecb8f8a7c2",
+    "origen": "biblioteca",
+    "job": "4c6df83f-d4db-45a9-9cb6-04f5c320a62b",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-reloj-aguja-minutos",
+    "es": "Minutero, acero pavonado (recorte)",
+    "en": "Minute hand, blued steel (cutout)",
+    "file": "assets/biblioteca/momentos-horas-grupos/reloj-aguja-minutos.webp",
+    "sha256": "cf70d9eb4203ec653afdf26e58bbc6cb270cca2ad0e2ab1f8117b3b1a32fb840",
+    "origen": "biblioteca",
+    "job": "a64db8f1-7b4f-4040-a570-0f2cca01b406",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-cenital-cubiertos",
+    "es": "Tenedor y cuchillo desde arriba (recorte)",
+    "en": "Fork and knife from above (cutout)",
+    "file": "assets/biblioteca/momentos-horas-grupos/cenital-cubiertos.webp",
+    "sha256": "05dc0a7874e7469fd0ed68145bbcbd93520344dbc59210b1c596b42f13f03195",
+    "origen": "biblioteca",
+    "job": "4a40f639-222c-4b4f-85b5-daab67ab6a84",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-cenital-vela-apagada",
+    "es": "Vela apagada en su plato, desde arriba (recorte)",
+    "en": "Unlit candle on its dish from above (cutout)",
+    "file": "assets/biblioteca/momentos-horas-grupos/cenital-vela-apagada.webp",
+    "sha256": "58f1bae3cf847bb73fcefa1706415b758e99e0197a5c3f7b6d87bb43ad000543",
+    "origen": "biblioteca",
+    "job": "07a0838e-544e-4c5d-a07d-bf605392c14c",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-cenital-vela-encendida",
+    "es": "Vela encendida en su plato, desde arriba (recorte)",
+    "en": "Lit candle on its dish from above (cutout)",
+    "file": "assets/biblioteca/momentos-horas-grupos/cenital-vela-encendida.webp",
+    "sha256": "51d6f5ad13b5440ff11a7609c33782657cb5651b3afa9913270978be801ffa4b",
+    "origen": "biblioteca",
+    "job": "e8c838c8-3cef-40b0-9507-169ae500d617",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-cenital-silla",
+    "es": "Silla de madera y enea desde arriba (recorte)",
+    "en": "Wood and rush chair from above (cutout)",
+    "file": "assets/biblioteca/momentos-horas-grupos/cenital-silla.webp",
+    "sha256": "469ee9cb7de4dbb8e327f88d9d814959b2239ef9ba97ee2b2e679d037ccb8d5e",
+    "origen": "biblioteca",
+    "job": "98fe6908-4336-4963-b2a2-91380b5946d7",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-cenital-servicio",
+    "es": "Plato puesto con servilleta, olivo y cubiertos, desde arriba (recorte)",
+    "en": "Place setting with napkin and olive sprig from above (cutout)",
+    "file": "assets/biblioteca/momentos-horas-grupos/cenital-servicio.webp",
+    "sha256": "0c47b93981feace4de8dee5908343ca2cac1ac8369d98b0bf736f6cb3a046870",
+    "origen": "biblioteca",
+    "job": "63b225ad-b6e9-4166-aff0-316c414992e1",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-horas-grupos-cenital-centro",
+    "es": "Centro de mesa de olivo y velas, desde arriba (recorte)",
+    "en": "Olive and candle centrepiece from above (cutout)",
+    "file": "assets/biblioteca/momentos-horas-grupos/cenital-centro.webp",
+    "sha256": "f071e06a395faa251abf2788d631c690e29a9d2331aa65e03343504e183bcc06",
+    "origen": "biblioteca",
+    "job": "209b4f57-74d9-47be-a456-c92273bee87a",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
+   }
   ]
  },
  "sonidos": [

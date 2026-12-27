@@ -2,10 +2,13 @@
 
 Todo lo que se genera (fotos, variantes y sonidos) se guarda aquí, ordenado y con su procedencia. Orden de Juan, 27/12/2026.
 
+**Regla de Juan (27/12): hiperrealismo fotográfico en todo, nada de dibujos.** Vale para comida, personas, personajes, utensilios, fondos y rótulos de escena. Sin ilustración, manga, anime, bocadillos ni trazo dibujado. Lo pop y lo premium se diferencian por luz, color, ritmo y tipografía. Lo que salga dibujado no entra: se genera otra vez.
+
 | Dónde | Qué hay |
 |---|---|
 | `<familia>/` | Fotos por tipo de cocina o de plato: `tapas`, `carnes`, `postres`… |
 | `momentos-antojo/` | Fotos del lote 3 de Momentos: croquetas, hamburguesa a mordiscos, cuatro platos con su detalle y tres platos que «se oyen» |
+| `momentos-horas-grupos/` | Fotos del lote 4 de Momentos: la misma mesa a cinco horas del día, agujas de reloj, dos manteles, objetos vistos desde arriba y suelos |
 | `sonidos/` | Sonidos de cocina en MP3: pan, brasa, arroz y mordisco |
 | `_procedencia/` | Encargos, trabajos y descartes de la primera hornada (Nano Banana 2) |
 | `catalogo.json` | El índice que leen el Studio y el selector de fotos. Las fotos van en `familias`; los sonidos, en `sonidos` |
