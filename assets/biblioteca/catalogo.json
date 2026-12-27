@@ -4518,6 +4518,176 @@
     "origen": "motor"
    }
   ],
+  "motor-momentos": [
+   {
+    "id": "momentos-cenital-crema-webp",
+    "es": "Crema catalana desde arriba (recorte)",
+    "en": "Crema catalana from above (cutout)",
+    "file": "assets/momentos/cenital-crema.webp",
+    "sha256": "02a3563f85cc976cd2ab495ce3721b78c0ebdb1ce52e4343f79875eb50495590",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "f948b1ff-f957-46a7-b129-1ad4d0504ae7",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-cenital-pan-webp",
+    "es": "Cesta de pan desde arriba (recorte)",
+    "en": "Bread basket from above (cutout)",
+    "file": "assets/momentos/cenital-pan.webp",
+    "sha256": "319bc87e3417d92c29ed18b4c9c334d92cc302c98a7525947bc7a122b8154308",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "04e5c6f4-c1c6-4d3d-a000-dbee689354a8",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-cenital-tarta-webp",
+    "es": "Tarta de queso desde arriba (recorte)",
+    "en": "Cheesecake from above (cutout)",
+    "file": "assets/momentos/cenital-tarta.webp",
+    "sha256": "fc6268f964f4a063adae53a9b77578f6174dd73e00fb03ac979a8a878889d574",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "098e84db-2516-4774-92ce-b30cf6176128",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-cenital-vino-webp",
+    "es": "Copa de vino tinto desde arriba (recorte)",
+    "en": "Red wine glass from above (cutout)",
+    "file": "assets/momentos/cenital-vino.webp",
+    "sha256": "d8b0c494bbd61a01e737dc3e4a446e79a50e06ada9523279711bc8778f77a22a",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "afa7b5b4-8660-431a-8f78-ff5ce37e6928",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-mano-tiza-webp",
+    "es": "Mano escribiendo con tiza (recorte)",
+    "en": "Hand writing with chalk (cutout)",
+    "file": "assets/momentos/mano-tiza.webp",
+    "sha256": "94bd176eda63cfbd3fb2c59c3d6a4188db113fb4663eac2e3d26c8245c53c3b2",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "0f0d2dbd-f2a9-4e07-b7a3-a865c4bee88c",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-mano-trapo-webp",
+    "es": "Mano con trapo de pizarra (recorte)",
+    "en": "Hand with board cloth (cutout)",
+    "file": "assets/momentos/mano-trapo.webp",
+    "sha256": "31ddbc0c0cea47331ebab30a218af220e3479320cb271ed915aedf4023047560",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "333fffc7-774f-4151-adfc-eaaa45c9df47",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-mesa-webp",
+    "es": "Tablero de nogal desde arriba",
+    "en": "Walnut table top from above",
+    "file": "assets/momentos/mesa.webp",
+    "sha256": "3ed4946c17c7d6777e50df795eb2d929dc5967383f339689a3e8fd8254195927",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "9676aa09-7f81-4ded-bca0-a441563dd087",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-persiana-webp",
+    "es": "Persiana metálica de local",
+    "en": "Steel shop shutter",
+    "file": "assets/momentos/persiana.webp",
+    "sha256": "834f1a89118d879f1fe267813393a7bd904d07946a47eb1f65ebecd82b35331b",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "af7e0474-e2f3-480f-bfc3-244b00472583",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-pizarra-webp",
+    "es": "Pizarra vacía",
+    "en": "Blank slate board",
+    "file": "assets/momentos/pizarra.webp",
+    "sha256": "d2129afb5933fbdfb02b0a7b04b5203a1d687da0b132580c3db653e0cfaef9ee",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "d7c7945d-c1b5-489b-b10a-05f03167b607",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-sala-alta-webp",
+    "es": "Sala vista desde la puerta, vertical",
+    "en": "Dining room from the doorway, tall",
+    "file": "assets/momentos/sala-alta.webp",
+    "sha256": "2574b8fb1e354c7fc1d5265a7f4839e0c3163982171d5ff1aae134572268b9d4",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "0c86e3a9-ae66-4d90-a711-936489b7f4d0",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-sala-ancha-webp",
+    "es": "Sala vista desde la puerta, horizontal",
+    "en": "Dining room from the doorway, wide",
+    "file": "assets/momentos/sala-ancha.webp",
+    "sha256": "49ac06f85256fd173981d47dbf7f08725a717913a1896f2e2f72a48bff44868b",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "16d750ff-4a7d-486b-bdc6-529a8024f50f",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-vaho-calor-webp",
+    "es": "Tinto de verano y salmorejo en terraza",
+    "en": "Tinto de verano and salmorejo on a terrace",
+    "file": "assets/momentos/vaho-calor.webp",
+    "sha256": "3401f9f0d24cdd40fcdd0310174fa102927881be9d4a979d3f3917eab8af8714",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "c1a3c0e1-7fdc-4501-80a6-55c8a87401ce",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-vaho-lluvia-webp",
+    "es": "Cocido de garbanzos humeante, noche de lluvia",
+    "en": "Steaming chickpea stew, rainy night",
+    "file": "assets/momentos/vaho-lluvia.webp",
+    "sha256": "9451d3aa8a3d45c11bb0004c512a141fa5ac2debadd62b613c3467760231b2ba",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "f18b71be-8229-4573-a4b3-946afd82debe",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-vaho-templado-webp",
+    "es": "Paella de marisco junto a la ventana",
+    "en": "Seafood paella by the window",
+    "file": "assets/momentos/vaho-templado.webp",
+    "sha256": "29e8aa39936e59d5345e7735aa370e77e10d8d08cc452902cb80bc4c5f0718ce",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "ea7110f3-3f70-4c6a-a716-78636c923e93",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   }
+  ],
   "motor-nami": [
    {
     "id": "nami-platos-akami-dashi-tomate-webp",

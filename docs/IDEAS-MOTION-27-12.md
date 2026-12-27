@@ -52,13 +52,13 @@ Tamaño orientativo: **S** pequeño, **M** medio, **L** grande.
 
 ## Recomendación
 
-1. **Primer lote:** H1 La Persiana, H2 Vaho, M3 Pizarra Viva y E1 La Cuenta al Revés. Son las que más venden con menos riesgo y usan datos que ya tenemos: horario, tiempo, carta y precios.
+1. **Primer lote (elegido por Juan el 27/12 y construido en borrador: `docs/MOMENTOS.md`):** H1 La Persiana, H2 Vaho, M3 Pizarra Viva y E1 La Cuenta al Revés. Son las que más venden con menos riesgo y usan datos que ya tenemos: horario, tiempo, carta y precios.
 2. **Segundo lote:** M6 La Vela de tu Reserva, E2 Te Invito y H3 La Sobremesa al Revés.
 3. **La apuesta grande:** E5 Un Solo Mantel. Es la que más sorprende en la mesa y la de más riesgo: necesita sincronizar varios móviles a la vez. Antes, una prueba pequeña con dos teléfonos.
 
 ## Riesgos conocidos
 
-- **H2:** Reservas ya consulta el tiempo (Open-Meteo). Si falla, se usa una escena por estación.
+- **H2:** Reservas ya consulta el tiempo. Se usa MET Norway: es gratis para uso comercial citando la fuente; Open-Meteo gratis no lo permite. Si falla, se usa una escena por estación.
 - **H8:** pide permiso de ubicación. Sin permiso, sale de un punto conocido del barrio. El mapa exige citar su fuente.
 - **M7:** en iPhone el sonido solo puede empezar con un toque.
 - **M6, E2 y E7:** tratan datos personales. Hace falta consentimiento y caducidad, y nada se envía solo.
