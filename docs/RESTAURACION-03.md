@@ -10,3 +10,7 @@ Desde la raíz, con Node 22 o superior, ejecutar `node tests/restaurant-recovery
 4. Revisar project.json, el directorio de imágenes y verified.json con tiempo y sumas SHA-256. Si el proceso falla, descartar solo la copia incompleta. Sin verified.json no se considera verificada. Las sumas comparan la copia con la exportación local y no demuestran la autenticidad del origen.
 
 Alcance limitado a cloudPath de media y menu.dishes. No descarga URLs externas, no reconstruye usuarios y no escribe en Supabase. Pendiente probar una exportación real autorizada en entorno aislado, validar el resultado en el visor y comprobar que el segundo local conserva su estado. Bitácora general en la PR 176.
+
+## 27/12/2026 · Proyecto y revisión tienen que coincidir, rescatado de #191
+
+Si la copia lleva dentro `projectId` o `version`, tienen que ser los de la fila; si no, se rechaza antes de crear nada. No puede rechazar una copia buena: la base de datos escribe los dos campos en cada guardado. Las copias antiguas, sin esos campos, se siguen admitiendo. Prueba: `node tests/restaurant-recovery.mjs` (en Windows, la parte del enlace simbólico necesita permisos; la cubre el CI).
