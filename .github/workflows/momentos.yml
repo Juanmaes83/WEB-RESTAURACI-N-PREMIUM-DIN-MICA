@@ -1,6 +1,6 @@
 name: Momentos · La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés (demo, Studio y web)
 
-# momentos.html, momentos-cena.html y momentos-antojo.html (lotes 1, 2 y 3), la pestaña del Studio, la web de cada local y la pizarra en vivo. Dormido salvo HEROES_WOW_TEST (nunca en Producción).
+# momentos.html, momentos-cena.html, momentos-antojo.html y momentos-horas.html (lotes 1 a 4), la pestaña del Studio, la web de cada local y la pizarra en vivo. Dormido salvo HEROES_WOW_TEST (nunca en Producción).
 # Solo corre si el PR toca estos archivos.
 on:
   pull_request:
@@ -13,6 +13,7 @@ on:
       - 'momentos-datos.js'
       - 'momentos-cena*'
       - 'momentos-antojo*'
+      - 'momentos-horas*'
       - 'momentos-local.js'
       - 'momentos-web.js'
       - 'momentos-studio.js'
@@ -26,6 +27,7 @@ on:
       - 'supabase/migrations/**'
       - 'assets/momentos/**'
       - 'assets/biblioteca/momentos-antojo/**'
+      - 'assets/biblioteca/momentos-horas-grupos/**'
       - 'assets/biblioteca/sonidos/**'
       - 'class41-reservations-weather.js'
       - 'server/commerce-http.mjs'
@@ -45,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [demo, 'cena datos dormido sobremesa', 'cena vela invito', 'antojo datos dormido croqueta', 'antojo mordisco antojo oye', pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno', 'lotes hambre noche', cita, 'movil2 estudio2']
+        parte: [demo, 'cena datos dormido sobremesa', 'cena vela invito', 'antojo datos dormido croqueta', 'antojo mordisco antojo oye', 'horas datos dormido horas', 'horas mantel cuantos', pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno', 'lotes hambre noche', cita, 'movil2 estudio2']
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -73,11 +75,14 @@ jobs:
       - name: Antojo (lote 3)
         if: startsWith(matrix.parte, 'antojo')
         run: P='${{ matrix.parte }}'; node tests/momentos-antojo-e2e.mjs ${P#antojo}
+      - name: Las horas y los grupos (lote 4)
+        if: startsWith(matrix.parte, 'horas')
+        run: P='${{ matrix.parte }}'; node tests/momentos-horas-e2e.mjs ${P#horas}
       - name: Pizarra en vivo (Postgres real en memoria)
         if: matrix.parte == 'pizarra'
         run: node tests/momentos-pizarra-pg.mjs
       - name: Studio, web del local y móvil del dueño
-        if: matrix.parte != 'demo' && matrix.parte != 'pizarra' && !startsWith(matrix.parte, 'cena') && !startsWith(matrix.parte, 'antojo')
+        if: matrix.parte != 'demo' && matrix.parte != 'pizarra' && !startsWith(matrix.parte, 'cena') && !startsWith(matrix.parte, 'antojo') && !startsWith(matrix.parte, 'horas')
         run: node tests/momentos-studio-e2e.mjs ${{ matrix.parte }}
       - name: Capturas
         if: always()
@@ -89,5 +94,6 @@ jobs:
             tests/screenshots/momentos-studio/
             tests/screenshots/momentos-cena/
             tests/screenshots/momentos-antojo/
+            tests/screenshots/momentos-horas/
           if-no-files-found: ignore
           retention-days: 7
