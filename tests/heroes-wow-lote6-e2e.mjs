@@ -128,6 +128,23 @@ try{
     assert.ok(Math.abs(looks[0]-looks[2])>8,`Milenario y Grimorio no se parecen (${looks.map(x=>x.toFixed(0))})`);
   });
 
+  await ok('Secret Recipe Book · en móvil el sello y los recortables no tapan la receta ni se salen; la mesa llena la pantalla',async()=>{
+    for(const vp of [{width:360,height:640},{width:430,height:932}]){
+      await page.setViewportSize(vp);
+      for(const [k,id] of ['libro-milenario','libro-abuela','libro-grimorio'].entries()){
+        await paintAt(page,2+k,.72);const d=await data(page,id),b=d.boxes.split(' ').map(x=>x.split(',').map(Number));
+        assert.equal(b.length,5,`${id}: receta, tres recortables y sello`);
+        for(const [l,,r] of b)assert.ok(l>=0&&r<=vp.width,`${id} ${vp.width}: fuera de la pantalla (${l}–${r})`);
+        for(const c of b.slice(1))assert.ok(c[1]>=b[0][3]-1,`${id} ${vp.width}: tapa la receta (${c} / ${b[0]})`);
+        for(const c of b.slice(1,4))assert.ok(c[1]>=b[4][3]-6,`${id} ${vp.width}: el sello pisa un recortable (${c} / ${b[4]})`);
+        const edge=await page.evaluate(id=>{const c=document.querySelector(`#${id} canvas`),x=c.getContext('2d'),m=(a,b,w,h)=>{const d=x.getImageData(a,b,w,h).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];return s/(d.length/4*3)};
+          return m(c.width*.2|0,c.height*.01|0,c.width*.6|0,c.height*.04|0)},id);
+        assert.ok(edge>12,`${id}: arriba se ve la mesa, no una banda negra (${edge.toFixed(0)})`);
+      }
+    }
+    await page.setViewportSize({width:1440,height:900});
+  });
+
   await ok('scroll real · el progreso sigue a la página y la sección queda fija',async()=>{
     await page.evaluate(()=>window.heroesWow.forEach(h=>h.release()));
     const top=await page.$eval('#huerta',n=>n.offsetTop),span=await page.$eval('#huerta',n=>n.offsetHeight-innerHeight);

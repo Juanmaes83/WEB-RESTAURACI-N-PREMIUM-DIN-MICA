@@ -45,7 +45,7 @@
     {key:'libro',name:'Secret Recipe Book',lote:6,para:'Cocina tradicional, recetas de familia',
       presets:[{id:'milenario',name:'Milenario'},{id:'abuela',name:'Abuela'},{id:'grimorio',name:'Grimorio'}],
       adapt:[{path:'libro.presets.$preset.dish',prefer:{milenario:['carnes','internacional'],abuela:['tapas','brunch'],grimorio:['postres','chocolateria','pasteleria']}}],
-      fixed:'Libro y recortables de demo; receta ficticia'}
+      fixed:'Libro y recortables de demo',demoOnly:'Receta de demo: es la del plato de demo'}
   ];
   const byKey=Object.fromEntries(HEROES.map(h=>[h.key,h]));
   HEROES.forEach(h=>{h.script=SCRIPTS[h.lote];h.thumb=k=>THUMB+h.key+(h.presets?'-'+(k||h.presets[0].id):'')+'.webp'});
@@ -97,9 +97,9 @@
     huerta:{field:L6+'fondo-huerta.webp',sprites:sp6(['tomatera-1','tomatera-2','tomatera-3','tomatera-4','albahaca','caja','tomate']),
       dish:B+'ensaladas/burrata-tomate.webp',producer:'Huerta de Ensayo',origin:['Tomate y albahaca','Cosechado ayer al atardecer','Huerta de Ensayo · 12 km','Productor: Familia Ensayo']},
     libro:{presets:{
-      milenario:{book:L6+'libro-milenario.webp',cuts:[L6+'mil-1.webp',L6+'mil-2.webp',L6+'mil-3.webp'],dish:B+'carnes/cordero-horno.webp'},
-      abuela:{book:L6+'libro-abuela.webp',cuts:[L6+'abu-1.webp',L6+'abu-3.webp',L6+'abu-2.webp'],dish:B+'tapas/croquetas-jamon.webp'},
-      grimorio:{book:L6+'libro-grimorio.webp',cuts:[L6+'gri-1.webp',L6+'gri-2.webp',L6+'gri-3.webp'],dish:B+'postres/coulant.webp'}}}
+      milenario:{book:L6+'libro-milenario.webp',table:L6+'mesa-milenario.webp',cuts:[L6+'mil-1.webp',L6+'mil-2.webp',L6+'mil-3.webp'],dish:B+'carnes/cordero-horno.webp'},
+      abuela:{book:L6+'libro-abuela.webp',table:L6+'mesa-abuela.webp',cuts:[L6+'abu-1.webp',L6+'abu-3.webp',L6+'abu-2.webp'],dish:B+'tapas/croquetas-jamon.webp'},
+      grimorio:{book:L6+'libro-grimorio.webp',table:L6+'mesa-grimorio.webp',cuts:[L6+'gri-1.webp',L6+'gri-2.webp',L6+'gri-3.webp'],dish:B+'postres/coulant.webp'}}}
   });
   function sp6(names){return Object.fromEntries(names.map(n=>[n,L6+n+'.webp']))}
 
@@ -109,8 +109,15 @@
      Las fotos subidas por el local no se usan aquí: pueden traer fondo y la escena las pintaría como un cuadro. */
   function localDishes(project){
     return (Array.isArray(project?.dishes)?project.dishes:[])
-      .filter(d=>d&&!d.hidden&&typeof d.image==='string'&&d.image.startsWith(B)&&!/[?#]/.test(d.image))
-      .map(d=>({name:clip(d.name||d.id,60),src:d.image,family:d.image.slice(B.length).split('/')[0]}));
+      .filter(d=>d&&!d.hidden&&d.enabled!==false&&typeof d.image==='string'&&d.image.startsWith(B)&&!/[?#]/.test(d.image))
+      .map(d=>({name:clip(d.name||d.id,60),src:d.image,family:d.image.slice(B.length).split('/')[0],
+        short:clip(d.short,160),ingredients:clip(d.ingredients,160),technique:clip(d.technique,120)}));
+  }
+  /* la receta del libro sale del mismo plato que se sirve al final, con lo que el local tiene escrito en su carta:
+     nada de cantidades, tiempos ni años inventados. Sin descripción, el libro lleva solo el nombre del plato. */
+  function recipeFrom(d){
+    const same=t=>t.replace(/[.\s]+$/,'').toLowerCase()===d.name.toLowerCase();
+    return {title:d.name,body:[...new Set([d.short,d.ingredients,d.technique])].filter(t=>t&&!same(t))};
   }
   const pick=(list,prefer=[],used=new Set())=>{
     const free=list.filter(d=>!used.has(d.src));
@@ -140,10 +147,12 @@
       }
       const prefer=Array.isArray(slot.prefer)?slot.prefer:(slot.prefer?.[pr]||[]);
       const d=pick(list,prefer,used);
-      if(d){setPath(media,path,d.src);used.add(d.src);adapted.push(`Plato servido: «${d.name}» (de tu carta)`)}
+      if(d){setPath(media,path,d.src);used.add(d.src);adapted.push(`Plato servido: «${d.name}» (de tu carta)`);
+        if(key==='libro'){media.libro.recipe=recipeFrom(d);adapted.push(`Receta del libro: «${d.name}», con lo que dice tu carta`)}}
       else demo.push(list.length?`Plato servido de demo (ninguna foto de tu carta es de ${prefer.join(', ')})`:'Plato servido de demo (tu carta no tiene fotos de la biblioteca)');
     }
     if(h.fixed)demo.push(h.fixed);
+    if(h.demoOnly&&!media[key]?.recipe)demo.push(h.demoOnly);
     if(!h.adapt.length)demo.push('Esta escena no se adapta a la carta: sus piezas están medidas para ella');
     const links=cta||[['Ver la carta','#signature'],['Reservar mesa','#visit']];
     const opts={brand,cta:key==='libro'?[...links,['Cómo llegar','#visit']].slice(0,3):links.slice(0,2),media};

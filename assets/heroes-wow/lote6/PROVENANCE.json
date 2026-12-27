@@ -3,7 +3,8 @@
  "herramientas": {
   "gpt_image_2": "Higgsfield · GPT Image 2",
   "soul_location": "Higgsfield · Soul Location",
-  "image_background_remover": "Higgsfield · Image Background Remover"
+  "image_background_remover": "Higgsfield · Image Background Remover",
+  "nano_banana_pro": "Higgsfield · Nano Banana Pro (28/12/2026: las tres mesas vacías del libro)"
  },
  "postproceso_local": "Pillow: recorte al contenido (alfa > 16), lado mayor 900 px para piezas y 1920 px para fondos, WebP calidad 82 (piezas con transparencia)",
  "piezas": {
@@ -646,6 +647,72 @@
    },
    "es": "Tomatera · tomate maduro (recorte)",
    "en": "Tomato plant · ripe fruit (cut-out)"
+  },
+  "mesa-milenario": {
+   "archivo": "assets/heroes-wow/lote6/mesa-milenario.webp",
+   "tamano": [
+    1920,
+    1072
+   ],
+   "bytes": 227428,
+   "sha256": "5567f2f1a071d5f80f0c54fe638072bb61b423839a322014a3c1c1e47eb576f6",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "2c73bb2d-ae56-4e29-baab-942fd8b84cad",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261227_232513_2c73bb2d-ae56-4e29-baab-942fd8b84cad.png",
+    "prompt": "Remove the open book completely. Photorealistic top-down photograph of the very same table surface, same wood or stone, same grain direction, same colour grading, same light direction and exposure as the reference photo, now completely empty in the centre, continuous uninterrupted surface across the whole frame, natural texture, no book, no paper, no text, no watermark, no hands. Dark aged walnut planks with faint warm candle glow from the upper left. Keep no objects.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "referencia": "assets/heroes-wow/lote6/libro-milenario.webp"
+   },
+   "fecha": "2026-12-28",
+   "postproceso": "Pillow: 1920x1072 (Lanczos), WebP calidad 80",
+   "es": "Mesa vacía de nogal con vela",
+   "en": "Empty walnut table with candle"
+  },
+  "mesa-abuela": {
+   "archivo": "assets/heroes-wow/lote6/mesa-abuela.webp",
+   "tamano": [
+    1920,
+    1072
+   ],
+   "bytes": 269886,
+   "sha256": "0d736c64def4f9ecd9006e1f8e827723948c0efc79fea1102f174ec62142f616",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "f07f7f6d-fad9-4f47-9388-753d58dec859",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261227_232513_f07f7f6d-fad9-4f47-9388-753d58dec859.png",
+    "prompt": "Remove the open book completely. Photorealistic top-down photograph of the very same table surface, same wood or stone, same grain direction, same colour grading, same light direction and exposure as the reference photo, now completely empty in the centre, continuous uninterrupted surface across the whole frame, natural texture, no book, no paper, no text, no watermark, no hands. Warm oak kitchen table lightly dusted with flour near the edges only. Keep no objects.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "referencia": "assets/heroes-wow/lote6/libro-abuela.webp"
+   },
+   "fecha": "2026-12-28",
+   "postproceso": "Pillow: 1920x1072 (Lanczos), WebP calidad 80",
+   "es": "Mesa vacía de roble con harina",
+   "en": "Empty oak table with flour"
+  },
+  "mesa-grimorio": {
+   "archivo": "assets/heroes-wow/lote6/mesa-grimorio.webp",
+   "tamano": [
+    1920,
+    1072
+   ],
+   "bytes": 351580,
+   "sha256": "d33157d45a749eb2f75b4286b91288366e1f418b602bf532d88840f35535c147",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "dd7fd00f-c2cf-41fe-aa3a-1f787bbb48e1",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261227_232512_dd7fd00f-c2cf-41fe-aa3a-1f787bbb48e1.png",
+    "prompt": "Remove the open book completely. Photorealistic top-down photograph of the very same table surface, same wood or stone, same grain direction, same colour grading, same light direction and exposure as the reference photo, now completely empty in the centre, continuous uninterrupted surface across the whole frame, natural texture, no book, no paper, no text, no watermark, no hands. Dark slate stone worktop, low key moody light. Keep no objects.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "referencia": "assets/heroes-wow/lote6/libro-grimorio.webp"
+   },
+   "fecha": "2026-12-28",
+   "postproceso": "Pillow: 1920x1072 (Lanczos), WebP calidad 80",
+   "es": "Encimera vacía de pizarra",
+   "en": "Empty slate worktop"
   }
  }
 }

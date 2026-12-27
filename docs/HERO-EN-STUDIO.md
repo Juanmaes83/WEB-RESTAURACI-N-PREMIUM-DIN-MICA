@@ -24,6 +24,7 @@ Los 19 heroes están descritos en [HEROES-WOW.md](HEROES-WOW.md) (lote 1) y [HER
 | Nombre | `brand.name` sale en el texto final de todos los heroes (máximo 40 caracteres). |
 | Llamadas | «Ver la carta» va a `#signature`. «Reservar mesa» abre la reserva del propio local (el botón «Reservar» de la cabecera). El Libro añade «Cómo llegar» (`#visit`). |
 | Plato servido | Fire Cathedral, Ocean in the Room, Living Aquarium, Living Orchard y el Libro (según su piel) usan una foto de la carta del local **si sale de la biblioteca de la plataforma** (`assets/biblioteca/…`) y es de una familia que le va (carnes para la catedral, pescados para el océano y el acuario, ensaladas para la huerta, postres para el Grimorio…). |
+| Receta del Libro | Sale del mismo plato que se sirve: nombre, descripción, ingredientes y técnica de la carta. Sin plato que encaje, receta y plato son los de demo, y el informe lo dice. Los platos apagados no se usan. |
 | Platos del banquete | Levitating Banquet usa de 5 a 8 fotos de la carta que salgan de la biblioteca. |
 | Palabra | Liquid Typography escribe la primera palabra corta (3–8 letras) del nombre del local; si no hay, «SABOR». |
 
