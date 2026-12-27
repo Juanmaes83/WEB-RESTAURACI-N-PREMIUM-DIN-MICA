@@ -18,8 +18,10 @@
   const facing=(lon,n)=>{const k=((Math.round(lon/SPAN)%3)+3)%3;return n?k%n:0};
 
   /* ───────── Mundo en Miniatura ───────── */
-  function dish(d){const name=txt(d?.name,60);if(!name)return {known:false};const p=Number(d.price),m=Number(d.min);
-    return {known:true,name,price:Number.isFinite(p)&&p>0?p:null,priceText:Number.isFinite(p)&&p>0?new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:p%1?2:0}).format(p)+(d.per?` ${txt(d.per,30)}`:''):'',min:Number.isInteger(m)&&m>1&&m<100?m:null,text:txt(d.text,160),allergens:txt(d.allergens,200)}}
+  /* `price` es un número y se escribe aquí; `priceText` sale tal como está en la carta del local (vale «S/M») */
+  function dish(d){const name=txt(d?.name,60);if(!name)return {known:false};const p=Number(d.price),m=Number(d.min),ok=Number.isFinite(p)&&p>0;
+    const said=ok?new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:p%1?2:0}).format(p):txt(d.priceText,30);
+    return {known:true,name,price:ok?p:null,priceText:said&&d.per?`${said} ${txt(d.per,30)}`:said,min:Number.isInteger(m)&&m>1&&m<100?m:null,text:txt(d.text,160),allergens:txt(d.allergens,200)}}
   const minText=d=>d.min?`mínimo ${d.min} personas`:'';
   /* p de 0 (entre la gente) a 1 (la paella entera). El centro se mueve al ritmo del zoom: la cámara sube recta, no resbala.
      a y b: {x,y,w,r} · w es el ancho de paella que se ve */

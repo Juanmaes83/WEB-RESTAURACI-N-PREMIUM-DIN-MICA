@@ -89,8 +89,8 @@
     words();lv.measure();
     const loaded=Promise.all([img(A.spoon),...rooms.map(r=>img(r.src))]).then(l=>{
       if(ac.signal.aborted)return;if(l.some(x=>!x)){section.classList.add('mo-sinfoto');section.dataset.ready='1';return}
-      ims=[l[0],...[0,1,2].map(j=>l[1+j%n])];const p=cv(1,1).getContext('2d',{willReadFrequently:true});tint=[0,1,2].map(j=>{p.drawImage(ims[1+j],0,0,1,1);const a=p.getImageData(0,0,1,1).data;return [a[0]/255+.12,a[1]/255+.12,a[2]/255+.12]});
-      if(GL){tex.uS=GL.texture();GL.put(tex.uS,l[0]);const t=l.slice(1).map(r=>mip(GL,r,2048,1024));for(const j of [0,1,2])tex['uR'+j]=t[j%n]}
+      ims=[l[0],...[0,1,2].map(j=>l[1+j%n])];if(GL){const p=cv(1,1).getContext('2d',{willReadFrequently:true});tint=[0,1,2].map(j=>{p.drawImage(ims[1+j],0,0,1,1);const a=p.getImageData(0,0,1,1).data;return [a[0]/255+.12,a[1]/255+.12,a[2]/255+.12]});
+      tex.uS=GL.texture();GL.put(tex.uS,l[0]);const t=l.slice(1).map(r=>mip(GL,r,2048,1024));for(const j of [0,1,2])tex['uR'+j]=t[j%n]}
       ready=true;section.dataset.ready='1';frame(0,0);k.kick()});
     return {ready:loaded,go,enter,state:()=>({known:true,room:rooms[i].id,i,lon,goal,zoom,inside,dragging:!!drag,still:section.dataset.quieto==='1',webgl:!!GL}),
       destroy(){ac.abort();k.stop();GL?.free();section.replaceChildren()}};
@@ -201,7 +201,8 @@
       const f=fit(c,null,GL?1.6:1.25);if(!f.w||!f.h||!ready)return false;W=f.w;H=f.h;since+=dt;
       if(m>0){m+=dt/(Math.abs(to-i)>1?.85:play?1.9:1.6);if(m>.46&&!turned){turned=true;words()}if(m>=1){i=next;m=0;since=0;step()}}
       else if(play){wait-=dt;if(wait<=0){if(i<n-1){to=i+1;say();paint();step();wait=1.5}else{play=false;paint()}}}
-      const im=ims.hoy,fr=(()=>{const tall=tallNow();pan+=((tall&&!still?Math.sin(t*.22)*.17:0)-pan)*(dt?expo(dt,2):1);const z=framing(im,W,H-topPx(section),.5+pan,tall?.52:1);return z})(),top=topPx(section),cov=[fr.cov[0],fr.cov[1]*H/(H-top)],foc=[fr.foc[0],fr.foc[1]-fr.cov[1]*top/(H-top)/2],w=smooth(m),e=eraOf(i),l=LAMP[e]||[0,0,1];
+      /* la foto baja lo que ocupa la barra de la web solo si por arriba queda foto: sin ella, el borde se estiraba */
+      let top=topPx(section);const im=ims.hoy,fr=(()=>{const tall=tallNow();pan+=((tall&&!still?Math.sin(t*.22)*.17:0)-pan)*(dt?expo(dt,2):1);const z=framing(im,W,H-top,.5+pan,tall?.52:1);if(!top||(z.foc[1]/z.cov[1]-.5)*(H-top)>=top)return z;top=0;return framing(im,W,H,.5+pan,tall?.52:1)})(),cov=[fr.cov[0],fr.cov[1]*H/(H-top)],foc=[fr.foc[0],fr.foc[1]-fr.cov[1]*top/(H-top)/2],w=smooth(m),e=eraOf(i),l=LAMP[e]||[0,0,1];
       const fl=still||m?0:e==='1926'?(no1(t*2.3)-.5)*.30+(no1(t*7.7)-.5)*.14:e==='1986'&&since<1.5?-(Math.sin(since*38)>.2-since?.72:0)*(since<1.2?1:0):0;
       if(GL)GL.draw({uA:T[e],uB:T[eraOf(next)],uP:T.dish},{uCov:cov,uFoc:foc,uPl:A.dishBox,uFl:[...l,fl],uM:w,uOn:m?Math.pow(Math.sin(Math.PI*w),.55):0,uT:t%600,uAmb:still?0:1});else flat(cov,foc,w);
       section.dataset.quieto=m||play?'0':'1';return still||(!GL&&!m&&!play)?false:undefined;
@@ -213,7 +214,8 @@
     root.addEventListener('resize',()=>{lv.measure();k.kick();if(still)frame(0,0)},sig);
     words();lv.measure();
     const eras=[...new Set([...L.map((_,j)=>eraOf(j)),'hoy'])];
-    const loaded=Promise.all([img(A.dish),...eras.map(e=>img(A.eras[e]))]).then(l=>{
+    /* sin plato que enseñar, la barra sale vacía */
+    const loaded=Promise.all([A.dish?img(A.dish):cv(1,1),...eras.map(e=>img(A.eras[e]))]).then(l=>{
       if(ac.signal.aborted)return;if(l.some(x=>!x)){section.classList.add('mo-sinfoto');section.dataset.ready='1';return}
       ims.dish=l[0];eras.forEach((e,j)=>{ims[e]=l[j+1]});if(GL){T.dish=GL.texture();GL.put(T.dish,l[0],true);for(const e of eras){T[e]=GL.texture();GL.put(T[e],ims[e])}}
       ready=true;section.dataset.ready='1';frame(0,0);k.kick()});

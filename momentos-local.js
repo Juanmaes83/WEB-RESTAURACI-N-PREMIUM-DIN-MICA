@@ -10,7 +10,7 @@
   'use strict';
   const A='assets/momentos/',txt=v=>String(v??'').replace(/\s+/g,' ').trim(),obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   const plain=s=>txt(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const HM=/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/,DAY=/^\d{4}-\d{2}-\d{2}$/,PIECES=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye','horas','mantel','cuantos','fuego','conserva','retorno'];
+  const HM=/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/,DAY=/^\d{4}-\d{2}-\d{2}$/,PIECES=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye','horas','mantel','cuantos','fuego','conserva','retorno','cuchara','mundo','barra'];
   const PAINT={crema:'#f0e6cf',blanco:'#f4f5f2',amarillo:'#f2c14b',rojo:'#c8372b',verde:'#4f9a72'};
   /* fotos y sonidos de la plataforma para los lotes 2 y 3 (momentos-antojo.html usa los mismos). Contorno: 72 radios medidos en cada foto */
   const B='assets/biblioteca/momentos-antojo/',S='assets/biblioteca/sonidos/';
@@ -38,6 +38,12 @@
   const Z='assets/biblioteca/momentos-volver/';
   Object.assign(MEDIA,{fuego:{wood:Z+'tabla-roble.webp',brand:Z+'tabla-diez-marcas.webp',iron:Z+'hierro-marcar.webp',ironRatio:1500/166,ironHead:.47,board:{c:[.49805,.49609],ring:.25}},
     conserva:{jar:Z+'tarro-cena.webp',cork:Z+'corcho-tapon.webp',corkRatio:436/744},retorno:{pass:Z+'barra-pase.webp',cloche:Z+'campana-plata.webp'}});
+  /* lote 6: fotos de la plataforma (momentos-oficio.html usa las mismas) */
+  const O='assets/biblioteca/momentos-oficio/';
+  Object.assign(MEDIA,{cuchara:{spoon:O+'cuchara-plata.webp'},mundo:{table:O+'paella-mesa.webp',whole:O+'paella-entera.webp',near:O+'paella-cerca.webp',men:O+'paella-labradores.webp'},
+    barra:{dish:O+'tortilla-barra.webp',dishBox:[.359863,.564706,.290039,.169853],eras:{1926:O+'barra-1926.webp',1958:O+'barra-1958.webp',1986:O+'barra-1986.webp',hoy:O+'barra-hoy.webp'}}});
+  /* de dónde sale la foto de un espacio: la subida para él, o una de las cuatro de Media */
+  const ROOMPIC={portada:'hero',origen:'origin',ambiente:'atmosphere',chef:'chef'},PER={persona:'por persona',paella:'por paella'};
   const FLOOR={comedor:{floor:G+'suelo-comedor.webp',meters:5},salon:{floor:G+'suelo-salon.webp',meters:6},jardin:{floor:G+'suelo-jardin.webp',meters:7}};
   /* momentos del día: franja habitual, texto y palabras con las que se reconoce un plato suyo. Comida y cena, los principales */
   const HOURS={desayuno:{label:'Desayuno',win:[480,720],text:'Para empezar el día.',re:/desayun|tostad|\bcafes?\b|croissant|cruasan|zumo|bolleria/},vermut:{label:'Vermut',win:[720,810],text:'Algo antes de comer.',re:/vermu|aperitiv|aceitun|olivas|boqueron|anchoa|\bgildas?\b|encurtid/},
@@ -79,6 +85,10 @@
       retorno:{enabled:obj(r.retorno).enabled===true,dishes:idList(obj(r.retorno).dishes,3),until:Object.fromEntries(Object.entries(obj(obj(r.retorno).until)).slice(0,40).map(([k,v])=>[k,txt(v).slice(0,20)])),
         ends:date(obj(r.retorno).ends),contact:txt(obj(r.retorno).contact).slice(0,80),votes:Object.fromEntries(Object.entries(obj(obj(r.retorno).votes)).slice(0,40).filter(([,v])=>v!==''&&v!=null&&Number.isInteger(+v)&&+v>=0&&+v<=99999).map(([k,v])=>[k,+v])),
         returns:{dish:txt(obj(obj(r.retorno).returns).dish),from:date(obj(obj(r.retorno).returns).from)}},
+      cuchara:{enabled:obj(r.cuchara).enabled===true,rooms:[0,1,2].map(i=>{const q=obj(Array.isArray(r.cuchara?.rooms)?r.cuchara.rooms[i]:null);return {name:txt(q.name).slice(0,40),text:txt(q.text).slice(0,160),photo:q.photo==='propia'||Object.hasOwn(ROOMPIC,q.photo)?q.photo:''}})},
+      mundo:{enabled:obj(r.mundo).enabled===true,dish:txt(obj(r.mundo).dish),min:whole(obj(r.mundo).min,2,40),per:Object.hasOwn(PER,obj(r.mundo).per)?r.mundo.per:''},
+      barra:{enabled:obj(r.barra).enabled===true,dish:txt(obj(r.barra).dish),today:txt(obj(r.barra).today).slice(0,140),
+        years:(Array.isArray(r.barra?.years)?r.barra.years:[]).slice(0,5).map(q=>({year:whole(q?.year,1,9999),text:txt(q?.text).slice(0,140),price:txt(q?.price).slice(0,30)}))},
       schedule:{tz:txt(s.tz)||'Europe/Madrid',week:week(s.week),closedDates:(Array.isArray(s.closedDates)?s.closedDates:[]).filter(d=>DAY.test(d)).slice(0,60)},
       place:{name:txt(l.name).slice(0,40),lat:lat!=null&&lon!=null?lat:null,lon:lat!=null&&lon!=null?lon:null}
     };
@@ -110,7 +120,7 @@
     const off=new Set(obj(project?.modules?.order).unavailable||[]);
     return (Array.isArray(project?.dishes)?project.dishes:[]).filter(d=>d&&(all||d.enabled!==false&&!d.hidden)&&txt(d.name)).map((d,i)=>{const p=photoOf(d);
       return {off:d.enabled===false||!!d.hidden,id:txt(d.id)||`plato-${i+1}`,name:txt(d.name),category:txt(d.category),price:txt(d.price),text:txt(d.short||d.meta),allergens:txt(Array.isArray(d.allergens)?d.allergens.join(', '):d.allergens),image:p.url,own:p.own,sold:off.has(d.id),
-        title:plain(d.name),words:plain([d.name,d.short,d.ingredients,d.category].join(' '))}});
+        title:plain(d.name),says:plain([d.name,d.short,d.ingredients].join(' ')),words:plain([d.name,d.short,d.ingredients,d.category].join(' '))}});
   }
   /* qué plato va con cada tiempo, si el local no lo ha elegido: por palabras escritas en SU carta */
   const SCENE={frio:/cocido|guiso|estofad|sopa|caldo|lentej|fabada|ramen|carriller|rabo|asad|brasa|horno|risotto|arroz|curry|chocolate|stew|soup|roast|charcoal/,
@@ -125,6 +135,10 @@
   const TASTES={crujiente:/crujient|crispy|crunch|\bfrit[oa]s?\b|tempura|rebozad|empanad|croquet|chicharr|torrezn/,meloso:/melos[oa]|cremos[oa]|guis[oa]|estofad|carriller|rabo de|risotto|confitad|canelon|lasan/,
     picante:/picant|\bbravas?\b|spicy|\bchil[ei]\b|jalapen|guindill|kimchi/,fresco:/ceviche|tartar|ensalad|gazpacho|salmorejo|carpaccio|sashimi|\bpoke\b|helad|sorbete|granizad/};
   const HEARD={pan:d=>/\bpan\b|hogaza|focaccia|baguette|\bcoca\b/.test(d.title),brasa:d=>/brasa|parrilla|chulet[ao]/.test(d.title)||/a la (brasa|parrilla)/.test(d.words),arroz:d=>/arro(z|ces)|paella|risotto/.test(d.title)&&!/con leche/.test(d.title)};
+  /* la foto es una paella con gamba, mejillón, almeja y verdura: otra paella no vale. Sin marisco escrito, la elige el dueño */
+  const SEA=/marisc|\bmixta\b|gamb|langostin|carabiner|cigal|bogavant|mejill|almej|\bmar\b/,HUERTA=/verdur|veget|vegan|setas|huerta/;
+  const isPaella=d=>(/paella/.test(d.title)||/\barro(z|ces)\b/.test(d.title)&&SEA.test(d.says))&&!/negr[oa]|caldos|melos|con leche|valencian|conejo|pollo|vegan|fideu|senyoret|senoret|a banda|croquet|ensalad/.test(d.says)&&!HUERTA.test(d.title)&&(SEA.test(d.says)||!HUERTA.test(d.says));
+  const isTortilla=d=>/\btortillas?\b/.test(d.title)&&!/frances|camaron|trigo|maiz|mexican|\bmex\b|wrap|taco|burrit|quesad|sacromonte|bacalao|\bchips?\b|nacho/.test(d.says);
   const isCro=d=>/croquet/.test(d.title),isBurger=d=>/hamburgues|burger/.test(d.title)&&!/vegan|veget|pollo|chicken|pescad|salmon|atun|gamba|heura/.test(d.words);
   /* un plato distinto por hueco: primero lo elegido por el dueño («-» = no enseñar), luego lo que diga la carta */
   function fill(keys,picked,pool,test){
@@ -299,7 +313,32 @@
       ...(won&&!re.returns.from?[note(false,`Falta desde qué día vuelve ${won.name}: hasta entonces no se anuncia.`)]:[]),
       ...(!winner?[note(false,'Los votos los cuentas tú: nadie impide que una persona escriba dos veces.'),count?note(true,'Tu recuento se enseña a quien vota y al cerrar la votación.'):note(false,'Sin el recuento de todos los platos no se enseña ningún número.')]:[]),
       ...fichas(cast),...alNote(cast),note(false,'Las campanas y la barra son de la plataforma.')]};
-    return {fuego,conserva,retorno,horas,mantel,cuantos,settings:st,brand,schedule:sch,state,place,dishes,persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye};
+    /* ───────── lote 6 ───────── */
+    /* La Cuchara: refleja el local. Un espacio existe si tiene nombre y foto; la de la plantilla solo si el dueño la elige, y se dice */
+    const q6=st.cuchara.rooms.map((q,i)=>{const m=q.photo==='propia'?M['espacio'+(i+1)]:M[ROOMPIC[q.photo]],src=q.photo==='propia'?own(m):any(m);return {...q,id:'espacio'+(i+1),src,own:!!src&&src===own(m)}});
+    const spaces=q6.filter(q=>q.name&&q.src),bare6=q6.filter(q=>q.name&&!q.src),anon=q6.filter(q=>!q.name&&(q.src||q.text)),loan=spaces.filter(q=>!q.own),twin=spaces.length>new Set(spaces.map(q=>q.src)).size;
+    const cuchara={on:st.cuchara.enabled,ready:spaces.length>0,rooms:q6,opts:{brand,rooms:spaces.map(({id,name,text,src})=>({id,name,text,src})),loan:loan.length>0},notes:[
+      spaces.length?note(true,`En la cuchara se ve${spaces.length>1?'n':''} ${list(spaces.map(q=>q.name))}.`):note(false,'Escribe el nombre de un espacio y ponle su foto: sin eso la pieza no se enseña.'),
+      ...(bare6.length?[note(false,`Sin foto, no sale${bare6.length>1?'n':''}: ${list(bare6.map(q=>q.name))}.`)]:[]),...(anon.length?[note(false,'Hay un espacio sin nombre: no se enseña.')]:[]),
+      ...(loan.length?[note(false,`La foto de ${list(loan.map(q=>q.name))} es la de la plantilla, no de tu local. Tu web pone «Imagen orientativa». Sube la tuya.`)]:[]),
+      ...(twin?[note(false,'Dos espacios llevan la misma foto.')]:[]),
+      ...(spaces.length?[note(true,'La mejor foto es apaisada y con todo el espacio a la vista. Si es vertical, se recorta el centro.'),note(false,'La cuchara es de la plataforma.')]:[])]};
+    /* Mundo en Miniatura: la foto es una paella de marisco. Solo sale con una paella de su carta */
+    const pae=live.filter(isPaella),mu=st.mundo.dish==='-'?null:pae.find(d=>d.id===st.mundo.dish)||pae.find(d=>SEA.test(d.says)),per=/\d/.test(mu?.price||'')?PER[st.mundo.per]||'':'';
+    const mundo={on:st.mundo.enabled,ready:!!mu,pool:pae,opts:mu?{brand,dish:{name:mu.name,priceText:mu.price,per,min:st.mundo.min||null,text:mu.text,allergens:mu.allergens||'pregunta en sala'}}:{},notes:[
+      mu?note(true,`Es tu plato: ${mu.name}${mu.price?`, ${mu.price}${per?' '+per:''}`:''}.`):pae.length?note(false,`La paella de la foto lleva marisco y tu carta no dice si ${pae[0].name} también. Elígela tú si es así: hasta entonces no se enseña.`):note(false,'No hay una paella de marisco en tu carta (o está agotada): la pieza no se enseña. Una valenciana, de pollo o de verduras no vale: la foto lleva gambas, mejillones y almejas.'),
+      ...(mu?[st.mundo.min?note(true,`Mínimo ${st.mundo.min} personas.`):note(false,'No has escrito el mínimo de personas: no se dice.'),...(/\d/.test(mu.price)&&!per?[note(false,'No has dicho si el precio es por persona o por paella: sale solo el número.')]:[]),
+        note(false,'La paella de la foto es de la plataforma. Tu web pone «Imagen orientativa» y avisa de que la gente diminuta no va en el plato.'),...alNote([mu])]:[])]};
+    /* Una Barra, Cien Años: solo las fechas que escribe el dueño. La tortilla sale si la tiene en la carta */
+    const ba=st.barra,year=+D.wall(now,tz).date.slice(0,4),dated=new Set(),past6=ba.years.filter(e=>e.year>=1500&&e.year<=year&&e.text&&!dated.has(e.year)&&dated.add(e.year)).sort((a,b)=>a.year-b.year),off6=ba.years.filter(e=>(e.year||e.text||e.price)&&!past6.includes(e));
+    const tor=live.filter(isTortilla),tt=ba.dish==='-'?null:tor.find(d=>d.id===ba.dish)||tor[0],nowToo=!!ba.today&&past6.length>0&&past6.at(-1).year<year,steps=past6.length+(nowToo?1:0),age=past6.length?year-past6[0].year:0;
+    const barra={on:ba.enabled,ready:steps>1,pool:tor,dish:tt||null,opts:{brand,dish:tt?.name||'',history:{years:past6.map(({year,text,price})=>({year,text,price:tt?price:''})),today:nowToo?{text:ba.today,price:tt&&D.cents(tt.price)!=null?tt.price:''}:null}},notes:[
+      steps>1?note(true,`Se cuentan ${list([...past6.map(e=>e.year===year?'hoy':String(e.year)),...(nowToo?['hoy']:[])])}. El título dice «Una barra, ${age===100?'cien':age} ${age===1?'año':'años'}».`):note(false,'Hacen falta dos momentos de tu casa: dos años con su frase, o un año y cómo es hoy. Hasta entonces la pieza no se enseña.'),
+      ...(off6.length?[note(false,'Hay un año que no sale: falta el año o la frase, está repetido o todavía no ha llegado.')]:[]),
+      ...(steps>1?[note(true,'Los años y las frases son los que has escrito tú. Nadie los comprueba.'),
+        tt?note(true,`La tortilla de la barra acompaña a tu plato: ${tt.name}.${nowToo&&D.cents(tt.price)!=null?` El precio de hoy sale de tu carta: ${tt.price}.`:''}`):note(false,`${tor.length?'Has quitado la tortilla':'No hay tortilla en tu carta'}: la barra sale sin plato y sin precios.`),
+        note(false,`La barra${tt?' y la tortilla de las fotos son':' de las fotos es'} de la plataforma. Tu web dice siempre que es una recreación y que no es tu local.`)]:[])]};
+    return {cuchara,mundo,barra,fuego,conserva,retorno,horas,mantel,cuantos,settings:st,brand,schedule:sch,state,place,dishes,persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye};
   }
   return {PIECES,PAINT,A,MEDIA,SOUND,TASTE,HOURS,FLOOR,settings,scheduleOf,placeOf,dishesOf,plan};
 });

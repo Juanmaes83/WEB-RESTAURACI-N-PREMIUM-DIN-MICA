@@ -29,7 +29,7 @@
   const DISH_TEXT={name:['Nombre',80],price:['Precio',24],short:['Descripción',240],ingredients:['Ingredientes',300],allergens:['Alérgenos',200]};
   const SLOTS={hero:'Portada',origin:'Producto y origen',atmosphere:'Sala y ambiente',chef:'Cocina o chef',logo:'Logotipo'};
   const PIECES={persiana:'La Persiana',vaho:'Vaho',pizarra:'Pizarra Viva',cuenta:'La Cuenta al Revés',sobremesa:'La Sobremesa al Revés',vela:'La Vela de tu Reserva',invito:'Te Invito',
-    croqueta:'La Última Croqueta',mordisco:'Mordisco',antojo:'Antojo',oye:'Se Oye Rico',horas:'Las Horas de la Casa',mantel:'Tirón de Mantel',cuantos:'¿Cuántos Sois?',conserva:'La Conserva',retorno:'El Retorno'};
+    croqueta:'La Última Croqueta',mordisco:'Mordisco',antojo:'Antojo',oye:'Se Oye Rico',horas:'Las Horas de la Casa',mantel:'Tirón de Mantel',cuantos:'¿Cuántos Sois?',conserva:'La Conserva',retorno:'El Retorno',cuchara:'La Cuchara',mundo:'Mundo en Miniatura',barra:'Una Barra, Cien Años'};
   const SKINS={clasico:'Pop Clásico',editorial:'Pop Editorial Premium',gourmet:'Editorial Gourmet',noir:'Cine Noir'};
 
   const line=v=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\s]+/g,' ').trim():null;
@@ -157,7 +157,7 @@
   /* lo que baja al móvil: solo lo que se edita aquí, no el proyecto entero */
   function view(s){
     const c=obj(s.content),es=esOf(s);
-    return clone({brand:obj(s.brand),content:{hero:obj(c.hero),visit:obj(c.visit)},media:Object.fromEntries(Object.keys(SLOTS).filter(k=>obj(s.media)[k]).map(k=>[k,s.media[k]])),menu:{dishes:dishes(s)},
+    return clone({brand:obj(s.brand),content:{hero:obj(c.hero),visit:obj(c.visit)},media:Object.fromEntries([...Object.keys(SLOTS),'espacio1','espacio2','espacio3'].filter(k=>obj(s.media)[k]).map(k=>[k,s.media[k]])),menu:{dishes:dishes(s)},
       modules:obj(s.modules),extensions:{i18n:{es:{hero:obj(es.hero),visit:obj(es.visit),dishes:obj(es.dishes)}}},english:!!obj(obj(s.extensions).i18n).en});
   }
 
