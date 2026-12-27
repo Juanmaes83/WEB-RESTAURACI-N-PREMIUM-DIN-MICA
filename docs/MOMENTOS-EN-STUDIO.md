@@ -66,6 +66,6 @@ La tabla está aplicada **solo en la base de ensayo**, no en Producción. Allí 
 
 ## Pruebas
 - `tests/momentos-pizarra-pg.mjs`: 9, con la candidata sobre las migraciones reales (permisos, roles, conflicto, día en la hora del local, Producción dormida).
-- `tests/momentos-studio-e2e.mjs`: 177, en veintitrés partes. A las siete del lote 1 se suman lotes, hambre, noche, cita, movil2 y estudio2 (lotes 2 y 3), y datos4, horas4, grupos, movil4 y estudio4 (lote 4), y datos5, tarro5, retorno5, movil5 y estudio5 (lote 5).
+- `tests/momentos-studio-e2e.mjs`: 178, en veintitrés partes. A las siete del lote 1 se suman lotes, hambre, noche, cita, movil2 y estudio2 (lotes 2 y 3), y datos4, horas4, grupos, movil4 y estudio4 (lote 4), y datos5, tarro5, retorno5, movil5 y estudio5 (lote 5).
 - `tests/momentos-e2e.mjs`: las 26 del lote 1.
 - Repasado además en WebKit, el motor de Safari, en 390 y 1440 px. **No comprobado en un iPhone o Android reales, ni en Firefox.**
