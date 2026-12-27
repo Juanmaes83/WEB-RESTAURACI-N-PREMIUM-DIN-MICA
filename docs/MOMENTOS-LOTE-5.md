@@ -31,6 +31,8 @@ Página de ensayo: `momentos-volver.html` (`noindex`, datos ficticios). Ningún 
 
 Cinco ayudas que estaban en `momentos-horas.js` (lote 4) pasan a `momentos.js` para que las usen los dos lotes. El lote 4 se comporta igual: su prueba pasa entera.
 
+En la Preview salió un fallo y está corregido: en Safari móvil, al cerrar el tarro la página se desplazaba 41 px, porque el alto se medía antes de cargar la letra. El arreglo está en la ayuda común y sirve también para el lote 4. Medido en WebKit y Chromium de 360 a 820 px: 1 px como mucho.
+
 ## Lo que falta
 
 - **Datos del club.** El club real funciona hoy con puntos de pedidos pagados ([`M06-CLUB-REPETICION.md`](M06-CLUB-REPETICION.md)), no con visitas a la mesa. Hasta conectarlo, Marcado a Fuego es una demostración: no se promete a un local como función activa.

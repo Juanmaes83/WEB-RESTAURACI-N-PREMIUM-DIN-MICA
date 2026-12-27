@@ -144,7 +144,7 @@
         box.append(row('',button(`Cerrar el tarro en ${here()}`,'mo-b',close)),el('p','mo-c-ley',`Se guardan la fecha, el plato${f.people?' y cuántos erais':''}, solo en ${here()}. El restaurante no lo recibe y no se envía nada. Dura hasta el ${V.jar(f,now(),o.tz).untilText}; pasado ese día, se borra al volver a esta página.`));
       }else if(p==='cerrado'){
         lead.textContent=`${j.dish}, ${V.longDate(j.date)}`;h.textContent=j.left===1?'Se abre mañana':`Faltan ${j.left} días`;line.textContent=`El tarro se abre el ${j.opensText}. Nadie te va a escribir: si quieres un aviso, ponlo en tu calendario.`;
-        box.append(row('',button('Ponerlo en mi calendario','mo-b',calendar),empty));if(o.demo&&!ph)box.append(row('mo-c-demo',button('Ver el aniversario (ensayo)','mo-b mo-b2',()=>o.demo())));
+        box.append(row('',button('Ponerlo en mi calendario','mo-b',calendar),empty));if(o.demo)box.append(row('mo-c-demo',button('Ver el aniversario (ensayo)','mo-b mo-b2',()=>o.demo())));
       }else if(p==='abierto'){
         lead.textContent='Hace un año';h.textContent=j.dish;line.textContent=`${V.cap(j.when)}${j.people?`, mesa para ${people(j.people)}`:''}. ${o.offer?`${o.offer}.`:'¿Repetimos?'}`;box.append(row('',reserve('Reservar mesa'),empty),el('p','mo-c-ley',`El tarro estará abierto hasta el ${j.untilText}.`));
       }else{lead.textContent='La conserva';h.textContent='Aquí cabe tu próxima visita';line.textContent='Cuando comas con nosotros, podrás guardar ese día en un tarro.';box.append(row('',reserve('Reservar mesa')))}

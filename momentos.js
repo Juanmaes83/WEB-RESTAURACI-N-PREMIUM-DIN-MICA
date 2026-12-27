@@ -40,6 +40,8 @@
     const fit=()=>{if(busy)return;fill.style.minHeight='';if(!max)return;for(let i=0;i<2;i++){const d=max-side.offsetHeight;if(d>0)fill.style.minHeight=fill.offsetHeight+d+'px'}};
     const measure=()=>{busy=true;fill.style.minHeight='';max=0;if(root.matchMedia('(max-aspect-ratio:105/100)').matches){for(const v of list()){draw(v);max=Math.max(max,side.offsetHeight)}draw()}busy=false;fit()};
     doc.fonts?.addEventListener?.('loadingdone',measure,sig);
+    /* Safari no avisa de las letras que llegan tarde: se piden y se vuelve a medir con ellas puestas */
+    Promise.all(['700 1em "Barlow Condensed"','600 1em "Instrument Sans"'].map(f=>doc.fonts?.load?.(f).catch(()=>{}))).then(()=>{if(max&&!sig?.signal?.aborted)measure()});
     return {fit,measure,busy:()=>busy};
   }
   const again=(n,cls)=>{n.classList.remove(cls);void n.offsetWidth;n.classList.add(cls)};
