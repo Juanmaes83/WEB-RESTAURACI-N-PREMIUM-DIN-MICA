@@ -52,7 +52,7 @@ Tamaño orientativo: **S** pequeño, **M** medio, **L** grande.
 
 ## Recomendación
 
-1. **Primer lote (elegido por Juan el 27/12 y construido en borrador: `docs/MOMENTOS.md`):** H1 La Persiana, H2 Vaho, M3 Pizarra Viva y E1 La Cuenta al Revés. Son las que más venden con menos riesgo y usan datos que ya tenemos: horario, tiempo, carta y precios.
+1. **Primer lote (elegido por Juan el 27/12; en main, dormido, desde #345: `docs/MOMENTOS.md`):** H1 La Persiana, H2 Vaho, M3 Pizarra Viva y E1 La Cuenta al Revés. Son las que más venden con menos riesgo y usan datos que ya tenemos: horario, tiempo, carta y precios.
 2. **Segundo lote:** M6 La Vela de tu Reserva, E2 Te Invito y H3 La Sobremesa al Revés.
 3. **La apuesta grande:** E5 Un Solo Mantel. Es la que más sorprende en la mesa y la de más riesgo: necesita sincronizar varios móviles a la vez. Antes, una prueba pequeña con dos teléfonos.
 

@@ -1,7 +1,7 @@
 # Momentos · lote 1 (27/12/2026)
 
 Cuatro piezas nuevas que Juan aprobó construir el 27/12 («Adelante») de la lista `IDEAS-MOTION-27-12.md`.
-**Estado: borrador, dormido.** Falta auditoría de Muse y OK visual de Juan. Aún no está en Studio ni en ningún local.
+**Estado: en main desde el 27/12 (#345, `4a54f55`), dormido en Producción.** Auditoría de Muse: apta 11/11 (08:44). OK visual de Juan a las cuatro piezas (08:40) y OK de fusión (08:44). Aún no está en Studio ni en ningún local.
 
 | Pieza | Qué hace | Dato real que usa | Si falta el dato |
 |---|---|---|---|
@@ -24,7 +24,7 @@ Cuatro piezas nuevas que Juan aprobó construir el 27/12 («Adelante») de la li
 - `tests/momentos-e2e.mjs`: 26 comprobaciones. `.github/workflows/momentos.yml`.
 
 ## Interruptor
-El de los heroes WOW: `HEROES_WOW_TEST=1`, solo en la Preview de esta rama. En Producción responde siempre apagado. Al fusionar se borra la variable.
+El de los heroes WOW: `HEROES_WOW_TEST=1`, solo en la Preview de esta rama. En Producción responde siempre apagado. La variable se borró al fusionar: para volver a enseñarlo hay que crearla en la Preview de otra rama.
 
 ## Lo que todavía no hace
 - **El cambio de la Pizarra solo viaja entre pestañas del mismo navegador.** Que el dueño la cambie desde su móvil y lo vea cada cliente necesita servidor: va en el paso a Studio.
