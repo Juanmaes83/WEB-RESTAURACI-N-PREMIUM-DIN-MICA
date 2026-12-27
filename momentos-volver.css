@@ -1,0 +1,70 @@
+/* Momentos · lote 5 «Volver» (27/12/2026). Se carga detrás de momentos.css. Dormido: ver docs/MOMENTOS-LOTE-5.md */
+.mo-nota{margin:.8rem 0 0;font-size:15px;line-height:1.4;color:var(--mo-acc);min-height:1.4em}
+.mo-b3{background:#8f1d16;color:#fff}.mo-b3:hover{background:#a82a21}
+.mo-fuego .mo-al,.mo-retorno .mo-al{margin:.4rem 0 0;font-size:15px;line-height:1.45}.mo-fuego .mo-al summary,.mo-retorno .mo-al summary{cursor:pointer;display:inline-block;padding:12px 0;font-weight:600}.mo-fuego .mo-al p,.mo-retorno .mo-al p{margin:0 0 .25rem}
+
+/* 15 · Marcado a Fuego */
+.mo-fuego{min-height:100vh;min-height:100svh;overflow:hidden;background:#090807}
+.mo-f-mesa{position:absolute;inset:0;overflow:hidden}.mo-f-mesa::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,8,7,.92),rgba(9,8,7,.7) 26%,rgba(9,8,7,0) 44%)}
+.mo-f-hierro{position:absolute;z-index:2;pointer-events:none;transition:opacity .5s}.mo-f-hierro img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transform-origin:inherit;will-change:transform}
+.mo-f-hierro .mo-f-sombra{filter:brightness(0) blur(7px)}
+.mo-f-punto{position:absolute;z-index:3;border-radius:50%;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.mo-f-lado{position:absolute;z-index:4;left:clamp(20px,6vw,88px);top:calc((100% + var(--mo-top,0px))/2);transform:translateY(-50%);width:min(34vw,460px)}
+.mo-f-n{display:flex;align-items:baseline;gap:14px;margin:0;font-family:var(--mo-disp);font-weight:700;font-variant-numeric:tabular-nums}
+.mo-f-n span{font-size:clamp(96px,min(13vw,25vh),200px);line-height:.84;letter-spacing:-.02em;color:var(--mo-acc)}.mo-f-n small{font-size:clamp(24px,2.2vw,34px);font-weight:600}
+.mo-f-dicho,.mo-f-premio{margin:.8rem 0 0;font-size:18px;line-height:1.4}.mo-f-premio{margin-top:.3rem;color:rgba(255,247,234,.86)}
+.mo-f-nueva{margin:1.1rem 0 0;font-size:18px;font-weight:600;line-height:1.35}.mo-f-nueva+.mo-cta{margin-top:.8rem}
+.mo-sinfoto .mo-f-punto,.mo-sinfoto .mo-f-hierro{display:none}
+
+/* 16 · La Conserva */
+.mo-conserva{min-height:100vh;min-height:100svh;overflow:hidden;background:#000}
+.mo-c-foto{position:absolute;inset:0}.mo-c-foto::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.66) 34%,rgba(0,0,0,0) 52%)}
+.mo-c-lado{position:absolute;z-index:3;left:clamp(20px,6vw,88px);top:calc((100% + var(--mo-top,0px))/2);transform:translateY(-50%);width:min(40vw,540px)}
+.mo-c-h{font-size:clamp(44px,min(5.6vw,11vh),92px)}
+.mo-c-dicho{margin:.8rem 0 0;font-size:18px;line-height:1.45}
+.mo-c-q{margin:1.1rem 0 .5rem;font-size:16px;font-weight:600}
+.mo-c-platos{display:flex;flex-wrap:wrap;gap:8px}.mo-c-plato{min-height:46px;padding:0 16px;border-radius:10px;border:1px solid rgba(255,247,234,.45);background:rgba(16,10,5,.8);color:var(--mo-ink);font:600 16px/1.2 var(--mo-ui);cursor:pointer;touch-action:manipulation}.mo-c-plato[aria-pressed=true]{background:var(--mo-ink);color:#1c1206;border-color:var(--mo-ink)}
+.mo-c-ley{margin:.9rem 0 0;font-size:15px;line-height:1.45;color:rgba(255,247,234,.86)}.mo-c-demo{margin-top:.6rem}
+
+/* 17 · El Retorno */
+.mo-retorno{isolation:isolate;min-height:100vh;min-height:100svh;overflow:hidden;background:#0d0d0c;display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--mo-top,0px) + clamp(22px,4.4vh,48px)) clamp(20px,6vw,88px) calc(var(--mo-bot,0px) + 18px)}
+.mo-r-barra{position:absolute;inset:0;z-index:0;background:#0d0d0c center/cover no-repeat}
+.mo-r-luz{z-index:2;pointer-events:none}
+.mo-r-cab{position:relative;z-index:3;grid-row:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(24px,4vw,64px);align-items:end}.mo-r-cab .mo-lead{grid-column:1/-1}
+.mo-r-h{font-size:clamp(44px,min(6vw,11vh),96px)}.mo-r-dicho{margin:0 0 .35em;font-size:18px;line-height:1.4;max-width:26em}
+.mo-r-platos{grid-row:2;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(16px,3vw,52px);align-items:start;align-content:center;padding:clamp(14px,3vh,34px) 0 0}
+.mo-r-plato{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.mo-r-hueco{position:relative;width:min(100%,38vh);aspect-ratio:1}
+.mo-r-hueco>img{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain;z-index:1}
+.mo-r-sombra{position:absolute;inset:5%;border-radius:50%;background:rgba(0,0,0,.72);filter:blur(16px);transform:translate(4%,7%);z-index:0}
+.mo-r-campana{position:absolute;inset:-1%;z-index:3;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .85s cubic-bezier(.5,.02,.3,1),opacity .3s .5s}
+.mo-r-campana img{width:100%;height:100%;object-fit:contain;display:block;filter:brightness(.82);transition:filter .3s}.mo-r-campana:hover img{filter:brightness(1)}
+.mo-r-plato[data-arriba="1"] .mo-r-campana{transform:translate(9%,-46%) scale(1.3);opacity:0;pointer-events:none;visibility:hidden;transition:transform .85s cubic-bezier(.5,.02,.3,1),opacity .3s .5s,visibility 0s .85s}
+.mo-asoma .mo-r-campana{animation:mo-asoma 1.5s .35s cubic-bezier(.4,0,.3,1)}@keyframes mo-asoma{0%,100%{transform:none}38%,60%{transform:translate(17%,-24%) scale(1.09)}}
+.mo-r-texto{position:relative;z-index:3;width:100%;margin-top:clamp(10px,1.8vh,20px)}
+.mo-r-texto h3{margin:0;font:700 clamp(25px,2.3vw,36px)/1.02 var(--mo-disp);text-wrap:balance}
+.mo-r-de{margin:.25rem 0 0;font-size:16px;line-height:1.35;color:rgba(255,247,234,.86)}
+.mo-r-res[data-nada="1"],.mo-r-tira[data-nada="1"]{visibility:hidden}/* el sitio de los votos ya está hecho: al votar nada salta */
+.mo-r-res{margin:.3rem 0 0;min-height:1.4em;font-size:17px;font-weight:600;color:var(--mo-acc);font-variant-numeric:tabular-nums}
+.mo-r-tira{height:5px;width:min(100%,240px);margin:.35rem auto 0;border-radius:3px;background:rgba(255,247,234,.24);overflow:hidden}.mo-r-tira i{display:block;height:100%;width:0;border-radius:3px;background:var(--mo-acc);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.mo-r-texto .mo-b{margin-top:.7rem;min-width:150px}.mo-r-plato[data-mio="1"] .mo-b{background:var(--mo-ink);color:#1c1206;border-color:var(--mo-ink)}
+.mo-votado .mo-r-hueco>img{animation:mo-votado .6s cubic-bezier(.2,.8,.3,1)}@keyframes mo-votado{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+.mo-r-pie{position:relative;z-index:3;grid-row:3;text-align:center}.mo-r-pie .mo-nota{margin:.6rem 0 0}
+/* los que no vuelven se quedan bajo su campana */
+.mo-r-campana:disabled{cursor:default}.mo-r-campana:disabled img{filter:brightness(.6)}
+
+/* móvil y pantallas altas: la escena arriba y el texto debajo */
+@media (max-aspect-ratio:105/100){
+  .mo-fuego,.mo-conserva{min-height:0;padding-bottom:calc(var(--mo-bot,0px) + 26px)}
+  .mo-f-mesa{position:relative;inset:auto;height:calc(56vh + var(--mo-top,0px));height:calc(clamp(54svh,102vw,64svh) + var(--mo-top,0px))}.mo-f-mesa::after{background:linear-gradient(0deg,#090807 1%,rgba(9,8,7,0) 12%)}
+  .mo-c-foto{position:relative;inset:auto;height:calc(56vh + var(--mo-top,0px));height:calc(clamp(52svh,116vw,62svh) + var(--mo-top,0px))}.mo-c-foto::after{background:linear-gradient(0deg,#000 1%,rgba(0,0,0,0) 10%)}
+  .mo-f-lado,.mo-c-lado{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0 20px}
+  .mo-f-mesa::after{z-index:3}.mo-f-punto{z-index:4}
+  .mo-retorno[data-fase="vuelve"] .mo-r-plato[data-gana="1"]{order:0!important}
+  .mo-f-n span{font-size:clamp(76px,22vw,150px)}.mo-c-h{font-size:clamp(40px,11.5vw,84px)}
+  .mo-retorno{min-height:0;padding-bottom:calc(var(--mo-bot,0px) + 22px)}.mo-r-cab{grid-template-columns:minmax(0,1fr)}.mo-r-h{font-size:clamp(48px,14vw,96px)}.mo-r-dicho{margin-top:.8rem}
+  .mo-r-platos{grid-template-columns:minmax(0,1fr)!important;gap:clamp(18px,3.4vh,34px)}.mo-r-plato{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:18px;align-items:center;text-align:left}.mo-r-hueco{width:100%}.mo-r-texto{margin:0}.mo-r-tira{margin-inline:0}.mo-r-texto .mo-b{min-width:0;padding-inline:18px}.mo-r-pie{text-align:left}.mo-r-pie .mo-nota{min-height:2.8em}
+}
+/* apaisado bajo: que quepa sin apretar */
+@media (max-height:560px) and (min-aspect-ratio:105/100){.mo-f-lado,.mo-c-lado{position:relative;top:auto;transform:none;padding:calc(var(--mo-top,0px) + 18px) 0 calc(var(--mo-bot,0px) + 18px)}.mo-f-n span{font-size:84px}.mo-c-h{font-size:42px}.mo-r-hueco{width:min(100%,56vh)}}
+@media (prefers-reduced-motion:reduce){.mo-r-campana,.mo-r-tira i,.mo-f-hierro{transition:none!important}.mo-asoma .mo-r-campana,.mo-votado .mo-r-hueco>img{animation:none}}

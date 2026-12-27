@@ -30,6 +30,21 @@
   }
   const button=(text,cls,run)=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',run);return b};
   function ctas(list,action){const n=el('div','mo-cta');(list||[]).forEach(([label,kind],i)=>n.append(button(label,i?'mo-b mo-b2':'mo-b',()=>action?.(kind))));return n}
+  const buzz=ms=>{try{if(root.navigator.userActivation?.hasBeenActive)root.navigator.vibrate?.(ms)}catch{}};
+  const pic=(src,cls)=>{const i=el('img',cls);i.src=src;i.alt='';i.draggable=false;i.decoding='sync';return i};
+  /* lista de verdad: las fotos sueltas (agujas, platos) descargadas y decodificadas, para que no aparezcan tarde */
+  const drawn=l=>Promise.all(l.filter(Boolean).map(i=>i.decode().catch(()=>{})));
+  /* en vertical el texto va debajo de la escena: se reserva el alto del más largo, para que al cambiar no salte la página (Safari no lo compensa) ni se mueva el botón */
+  function level(side,fill,draw,list,sig){
+    let max=0,busy=false;
+    const fit=()=>{if(busy)return;fill.style.minHeight='';if(!max)return;for(let i=0;i<2;i++){const d=max-side.offsetHeight;if(d>0)fill.style.minHeight=fill.offsetHeight+d+'px'}};
+    const measure=()=>{busy=true;fill.style.minHeight='';max=0;if(root.matchMedia('(max-aspect-ratio:105/100)').matches){for(const v of list()){draw(v);max=Math.max(max,side.offsetHeight)}draw()}busy=false;fit()};
+    doc.fonts?.addEventListener?.('loadingdone',measure,sig);
+    /* Safari no avisa de las letras que llegan tarde: se piden y se vuelve a medir con ellas puestas */
+    Promise.all(['700 1em "Barlow Condensed"','600 1em "Instrument Sans"'].map(f=>doc.fonts?.load?.(f).catch(()=>{}))).then(()=>{if(max&&!sig?.signal?.aborted)measure()});
+    return {fit,measure,busy:()=>busy};
+  }
+  const again=(n,cls)=>{n.classList.remove(cls);void n.offsetWidth;n.classList.add(cls)};
   /* reloj común: solo late con la sección a la vista y la pestaña activa; frame() devuelve false para dormirse */
   function clock(section,frame){
     let vis=false,raf=0,last=0,dead=false;
@@ -291,5 +306,5 @@
       destroy(){turn++;ac.abort();clk.stop();GL?.free();section.replaceChildren()}};
   }
 
-  root.Momentos={persiana,vaho,_kit:{clamp,mix,smooth,rand,hash,el,img,cv,calm,face,cover,fit,button,ctas,clock,D}};
+  root.Momentos={persiana,vaho,_kit:{clamp,mix,smooth,rand,hash,el,img,cv,calm,face,cover,fit,button,ctas,clock,buzz,pic,drawn,level,again,D}};
 })(window);

@@ -8,22 +8,9 @@
    DORMIDO: ver docs/MOMENTOS-LOTE-4.md. */
 (function(root){
   'use strict';
-  const doc=root.document,M=root.Momentos,H=root.MomentosHorasDatos,{clamp,mix,smooth,rand,el,img,cv,calm,cover,fit,button,clock,quad,framing}=M._kit;
-  const buzz=ms=>{try{if(root.navigator.userActivation?.hasBeenActive)root.navigator.vibrate?.(ms)}catch{}};
+  const doc=root.document,M=root.Momentos,H=root.MomentosHorasDatos,{clamp,mix,smooth,rand,el,img,cv,calm,cover,fit,button,clock,quad,framing,buzz,pic,drawn,level,again}=M._kit;
   const NOISE=`float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}`;
-  const pic=(src,cls)=>{const i=el('img',cls);i.src=src;i.alt='';i.draggable=false;i.decoding='sync';return i};
-  /* lista de verdad: las fotos sueltas (agujas, platos) descargadas y decodificadas, para que no aparezcan tarde */
-  const drawn=l=>Promise.all(l.filter(Boolean).map(i=>i.decode().catch(()=>{})));
-  /* en vertical el texto va debajo de la escena: se reserva el alto del más largo, para que al cambiar no salte la página (Safari no lo compensa) ni se mueva el botón */
-  function level(side,fill,draw,list,sig){
-    let max=0,busy=false;
-    const fit=()=>{if(busy)return;fill.style.minHeight='';if(!max)return;for(let i=0;i<2;i++){const d=max-side.offsetHeight;if(d>0)fill.style.minHeight=fill.offsetHeight+d+'px'}};
-    const measure=()=>{busy=true;fill.style.minHeight='';max=0;if(root.matchMedia('(max-aspect-ratio:105/100)').matches){for(const v of list()){draw(v);max=Math.max(max,side.offsetHeight)}draw()}busy=false;fit()};
-    doc.fonts?.addEventListener?.('loadingdone',measure,sig);
-    return {fit,measure,busy:()=>busy};
-  }
-  const again=(n,cls)=>{n.classList.remove(cls);void n.offsetWidth;n.classList.add(cls)};
   /* platos con su precio y, debajo, los alérgenos tal como los escribió el local */
   function dishList(list,sample){
     const ul=el('ul','mo-platitos'),box=doc.createDocumentFragment();

@@ -75,6 +75,6 @@ Cada lote va en su PR, dormido, con CI en verde, auditoría de Muse y OK visual 
 | 2 · Antes y después de la cena | H3 La Sobremesa al Revés, M6 La Vela de tu Reserva, E2 Te Invito | Fusionado (#348) y en el Studio (#352), dormido: [`MOMENTOS-LOTE-2.md`](MOMENTOS-LOTE-2.md) |
 | 3 · Antojo | M1 La Última Croqueta, M4 Mordisco, E3 Antojo, M7 Se Oye Rico | Fusionado (#351) y en el Studio (#352), dormido: [`MOMENTOS-LOTE-3.md`](MOMENTOS-LOTE-3.md) |
 | 4 · Las horas y los grupos | E4 Las Horas de la Casa, M2 Tirón de Mantel, H6 ¿Cuántos Sois? | Fusionado (#354), dormido; en el Studio, también fusionado y dormido (#356): [`MOMENTOS-LOTE-4.md`](MOMENTOS-LOTE-4.md) |
-| 5 · Volver | M5 Marcado a Fuego, E7 La Conserva, E8 El Retorno | Pendiente |
+| 5 · Volver | M5 Marcado a Fuego, E7 La Conserva, E8 El Retorno | Construido, en borrador y dormido: [`MOMENTOS-LOTE-5.md`](MOMENTOS-LOTE-5.md) |
 | 6 · Marca y oficio | H4 La Cuchara, H5 Mundo en Miniatura, H7 Una Barra, Cien Años | Pendiente |
 | 7 · La calle y la mesa en tiempo real | H8 El Hilo de Humo, E5 Un Solo Mantel, E6 El Escaparate que Obedece | Pendiente; antes, un ensayo pequeño con dos móviles |

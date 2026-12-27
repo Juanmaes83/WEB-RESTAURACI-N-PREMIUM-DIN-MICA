@@ -6676,6 +6676,107 @@
     "modelo": "gpt_image_2",
     "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
    }
+  ],
+  "momentos-volver": [
+   {
+    "id": "momentos-volver-tabla-roble",
+    "es": "Tabla redonda de roble sin marcar, desde arriba",
+    "en": "Blank round oak board, from above",
+    "file": "assets/biblioteca/momentos-volver/tabla-roble.webp",
+    "sha256": "075e8adce59220ffd8e2846816b5f5a077d5b0a7ccd498c06c06a0c0de8403e3",
+    "origen": "biblioteca",
+    "job": "d1c7d8ae-b45c-49d2-adc8-fbcbb2d7bcbc",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-volver-tabla-diez-marcas",
+    "es": "La misma tabla con diez hojas y unos cubiertos marcados a fuego",
+    "en": "The same board branded with ten leaves and cutlery",
+    "file": "assets/biblioteca/momentos-volver/tabla-diez-marcas.webp",
+    "sha256": "01a2861f6170a9beff0106e512937238cad08d9a85c73315adcd313e7ef99228",
+    "origen": "biblioteca",
+    "job": "43b2baea-d457-4274-b7ac-8aeae6466438",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-volver-tabla-ocho-marcas-v1",
+    "es": "La misma tabla con ocho hojas marcadas · variante: no la usa ninguna pieza, faltaban dos marcas",
+    "en": "The same board with eight brands · variant, not used",
+    "file": "assets/biblioteca/momentos-volver/tabla-ocho-marcas-v1.webp",
+    "sha256": "016cdd9f4998840a4137cc393603280af7856eba816736bb9d63cae7a497366d",
+    "origen": "biblioteca",
+    "job": "43b2baea-d457-4274-b7ac-8aeae6466438",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-volver-hierro-marcar",
+    "es": "Hierro de marcar con la cabeza al rojo (recorte)",
+    "en": "Branding iron with a red-hot head (cut-out)",
+    "file": "assets/biblioteca/momentos-volver/hierro-marcar.webp",
+    "sha256": "3ca3cb515cdffd5b9cae39759570542eacb2494e37c04e32038bb5102f2e5a8c",
+    "origen": "biblioteca",
+    "job": "68bec0aa-a78e-4c98-8bfa-97d3d43c772f",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-volver-tarro-cena",
+    "es": "Tarro de conserva abierto con una mesa para dos en miniatura y etiqueta en blanco",
+    "en": "Open preserving jar holding a miniature table for two, blank label",
+    "file": "assets/biblioteca/momentos-volver/tarro-cena.webp",
+    "sha256": "ec771d6d942f1ffd786a8e3ebf15d9378e5ed9ebe3cbb31883d48ce44fdf776a",
+    "origen": "biblioteca",
+    "job": "dda4f35f-7e59-4128-860e-3875f25f7bc6",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-volver-corcho-tapon",
+    "es": "Tapón de corcho para el tarro (recorte de «corcho»)",
+    "en": "Cork stopper for the jar (cropped from “corcho”)",
+    "file": "assets/biblioteca/momentos-volver/corcho-tapon.webp",
+    "sha256": "43eb1804d6e8dce7245fc7f34ed5db6ec86a0ad8724022a3f772633707ff62c0",
+    "origen": "biblioteca",
+    "job": "16b34b9e-52e4-4133-a92d-bf0aabbc78ca",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-volver-corcho",
+    "es": "Corcho entero de tarro (recorte) · original del tapón",
+    "en": "Full cork (cut-out) · source of the stopper",
+    "file": "assets/biblioteca/momentos-volver/corcho.webp",
+    "sha256": "1863bbe63b3c856b1c5aef3418ce6568d32a731ad4ad21adf664d6a64ddf1b47",
+    "origen": "biblioteca",
+    "job": "16b34b9e-52e4-4133-a92d-bf0aabbc78ca",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-volver-barra-pase",
+    "es": "Barra de pase de piedra oscura vacía, desde arriba",
+    "en": "Empty dark stone pass counter, from above",
+    "file": "assets/biblioteca/momentos-volver/barra-pase.webp",
+    "sha256": "c2fc79cfce9ca934fcc934333c179d86323f1854bf776b715609f0e5920153d2",
+    "origen": "biblioteca",
+    "job": "d8e106b4-b5fb-4c1c-b5dd-94b5b876da60",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-volver-campana-plata",
+    "es": "Campana de plata para plato, desde arriba (recorte)",
+    "en": "Silver cloche, from above (cut-out)",
+    "file": "assets/biblioteca/momentos-volver/campana-plata.webp",
+    "sha256": "36862da3b4e4c92f0ef3055f9176b81891d4ac30c9ee6ce84e6f98211c48dd60",
+    "origen": "biblioteca",
+    "job": "3108ac4c-5df1-43cb-9d1d-2bad3db254fb",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
+   }
   ]
  },
  "sonidos": [
