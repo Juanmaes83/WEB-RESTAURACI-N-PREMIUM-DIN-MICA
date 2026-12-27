@@ -18,7 +18,7 @@
   /* dónde cae cada croqueta de las dos raciones: corona de ocho y cuatro en el centro */
   function pile(n=12,seed=7){
     const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},out=[];
-    for(let i=0;i<n;i++){const ring=i<8,k=ring?i/8:(i-8)/Math.max(1,n-8),a=k*TAU+(ring?0:.5),d=ring?.61:.24;out.push({x:Math.cos(a)*d+(r()-.5)*.05,y:Math.sin(a)*d+(r()-.5)*.05,a:((a*180/Math.PI+90)%180)-90+(r()-.5)*22,k:Math.floor(r()*3)})}
+    for(let i=0;i<n;i++){const ring=i<8,k=ring?i/Math.min(8,n):(i-8)/Math.max(1,n-8),a=k*TAU+(ring?0:.5),d=ring?.61:.24;out.push({x:Math.cos(a)*d+(r()-.5)*.05,y:Math.sin(a)*d+(r()-.5)*.05,a:((a*180/Math.PI+90)%180)-90+(r()-.5)*22,k:Math.floor(r()*3)})}
     return out;
   }
   /* solo se enseñan antojos que están en la carta de hoy y no están agotados */

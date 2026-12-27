@@ -35,6 +35,7 @@ html,body{margin:0;background:#120d09;color:#fff7ea}
 </main>
 <div id="toast" role="status" hidden></div>
 <script src="./momentos-datos.js"></script>
+<script src="./momentos-local.js"></script>
 <script src="./momentos.js"></script>
 <script src="./momentos-cena-datos.js"></script>
 <script src="./momentos-cena.js"></script>
@@ -63,13 +64,11 @@ html,body{margin:0;background:#120d09;color:#fff7ea}
     media:{frames:['entera','un-mordisco','dos-mordiscos','ultimo-trozo'].map(n=>`${A}hamburguesa-${n}.webp`),bites:[[.33,.52],[.26,.36],[.44,.5]],floor:.79}});
   if($('antojo'))w.antojo=M.antojo($('antojo'),{action,menu,items:[['crujiente','Crujiente','alca','alcachofas-fritas',[.49,.49,.26]],['meloso','Meloso','carr','carrillera-al-vino',[.49,.55,.26]],['picante','Picante','gamb','gambas-al-ajillo',[.53,.49,.26]],['fresco','Fresco','cevi','ceviche-de-lubina',[.51,.49,.26]]]
     .map(([key,word,dish,f,focus])=>({key,word,dish,focus,src:`${A}${f}.webp`,macro:`${A}${f}-detalle.webp`}))});
+  const O=window.MomentosLocal.SOUND;
   if($('oye'))w.oye=M.oye($('oye'),{action,menu,webgl,items:[
-    {key:'pan',word:'Pan',dish:'pan',caption:'Corteza recién hecha.',src:A+'hogaza-masa-madre.webp',sound:{src:S+'pan-crujiente.mp3',loop:[0.1, 5.0]},
-      outline:[0.439,0.437,0.435,0.434,0.434,0.433,0.433,0.432,0.432,0.433,0.433,0.433,0.434,0.435,0.435,0.435,0.434,0.433,0.433,0.433,0.434,0.434,0.433,0.432,0.431,0.43,0.429,0.429,0.431,0.432,0.434,0.434,0.434,0.433,0.433,0.434,0.433,0.432,0.43,0.429,0.431,0.433,0.435,0.436,0.437,0.438,0.44,0.444,0.447,0.45,0.452,0.453,0.453,0.452,0.451,0.451,0.452,0.452,0.453,0.454,0.454,0.454,0.454,0.453,0.452,0.45,0.447,0.445,0.443,0.442,0.442,0.441]},
-    {key:'brasa',word:'Brasa',dish:'chul',caption:'La grasa cae en la brasa.',src:A+'chuleta-a-la-brasa.webp',sound:{src:S+'brasa-chisporroteo.mp3',loop:[0.1, 6.0]},
-      outline:[0.274,0.297,0.33,0.379,0.438,0.478,0.485,0.464,0.432,0.423,0.433,0.45,0.475,0.49,0.489,0.448,0.389,0.354,0.341,0.334,0.332,0.328,0.324,0.321,0.317,0.315,0.308,0.304,0.312,0.321,0.324,0.326,0.332,0.332,0.33,0.335,0.345,0.357,0.372,0.388,0.402,0.414,0.425,0.433,0.439,0.44,0.435,0.436,0.451,0.466,0.465,0.451,0.438,0.418,0.391,0.379,0.385,0.395,0.386,0.346,0.302,0.274,0.256,0.244,0.235,0.23,0.228,0.229,0.232,0.237,0.245,0.257]},
-    {key:'arroz',word:'Arroz',dish:'arro',caption:'El caldo, a punto.',src:A+'arroz-caldoso-hirviendo.webp',sound:{src:S+'arroz-hirviendo.mp3',loop:[0.1, 6.0]},
-      outline:[0.473,0.459,0.454,0.453,0.453,0.453,0.453,0.453,0.454,0.454,0.455,0.455,0.456,0.456,0.456,0.456,0.456,0.455,0.454,0.454,0.453,0.452,0.45,0.45,0.454,0.468,0.489,0.49,0.49,0.49,0.49,0.49,0.49,0.49,0.49,0.49,0.477,0.459,0.452,0.452,0.452,0.453,0.453,0.453,0.453,0.454,0.455,0.455,0.456,0.457,0.458,0.459,0.46,0.46,0.461,0.461,0.462,0.462,0.462,0.462,0.465,0.478,0.49,0.49,0.49,0.49,0.49,0.49,0.49,0.49,0.49,0.49]}]});
+    {key:'pan',word:'Pan',dish:'pan',caption:'Corteza recién hecha.',src:A+'hogaza-masa-madre.webp',sound:{src:S+'pan-crujiente.mp3',loop:[0.1, 5.0]},outline:O.pan.outline},
+    {key:'brasa',word:'Brasa',dish:'chul',caption:'La grasa cae en la brasa.',src:A+'chuleta-a-la-brasa.webp',sound:{src:S+'brasa-chisporroteo.mp3',loop:[0.1, 6.0]},outline:O.brasa.outline},
+    {key:'arroz',word:'Arroz',dish:'arro',caption:'El caldo, a punto.',src:A+'arroz-caldoso-hirviendo.webp',sound:{src:S+'arroz-hirviendo.mp3',loop:[0.1, 6.0]},outline:O.arroz.outline}]});
   window.momentos=w;await Promise.all(Object.values(w).map(x=>x.ready));document.documentElement.dataset.momentos='awake';
   if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
 })();

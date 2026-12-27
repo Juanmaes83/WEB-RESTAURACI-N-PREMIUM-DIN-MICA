@@ -10,7 +10,10 @@
   const doc=root.document,M=root.Momentos,C=root.MomentosAntojoDatos,{clamp,mix,smooth,rand,el,img,calm,cover,fit,button,clock}=M._kit;
   const D=Math.PI/180,TAU=Math.PI*2;
   const buzz=ms=>{try{if(root.navigator.userActivation?.hasBeenActive)root.navigator.vibrate?.(ms)}catch{}};
-  const legal=d=>el('p','mo-al',d.allergens?`Alérgenos: ${d.allergens}`:'Alérgenos: pregunta en sala.');
+  /* sample: la foto no es la del plato del local, y se dice */
+  const legal=d=>el('p','mo-al',(d.sample?'Imagen orientativa. ':'')+(d.allergens?`Alérgenos: ${d.allergens}`:'Alérgenos: pregunta en sala.'));
+  /* si la web no puede tomar el pedido (o.order===false), en vez de «pedir» va lo que sí puede hacer (o.cta) */
+  const buy=(o,list)=>o.order===false?(o.cta||[]).slice(0,1).map(([t,k])=>button(t,'mo-b',()=>o.action?.(k))):list;
   const line=d=>el('p','mo-precio',[d.name,d.price].filter(Boolean).join(' · '));
   const pic=(src,cls)=>{const i=el('img',cls);i.src=src;i.alt='';i.draggable=false;i.decoding='async';return i};
 
@@ -72,15 +75,15 @@
       if(tries<3){run(f,tries===2);say1(say[tries]);return}rain();
     }
     function rain(){
-      rained=true;section.dataset.croqueta='raciones';const spots=C.pile(12);let bi=0,bd=9;spots.forEach((s,i)=>{const q=near(one,s);if(q<bd){bd=q;bi=i}});
+      rained=true;section.dataset.croqueta='raciones';const n2=o.units?clamp(o.units*2,6,12):12,spots=C.pile(n2);let bi=0,bd=9;spots.forEach((s,i)=>{const q=near(one,s);if(q<bd){bd=q;bi=i}});
       const [mine]=spots.splice(bi,1);one.tx=mine.x;one.ty=mine.y;one.ta=mine.a;
       spots.forEach((s,i)=>{const c=make(s.k+i,s.x,s.y,s.a+(still?0:(i%2?70:-70)));c.ta=s.a;if(!still){c.on=false;c.z=2.6;c.vz=-1.2;c.wait=.12+i*.085}});
       if(still){Object.assign(one,{x:one.tx,y:one.ty,a:one.ta})}all.forEach(put);
-      hit.hidden=true;h.textContent=say[3];say1('Dos raciones: doce croquetas.');
-      cta.replaceChildren(button(['Pedir dos raciones',C.price(d.price,2)].filter(Boolean).join(' · '),'mo-b',()=>o.action?.('add',{dish:d.id,qty:2})),button(['Solo una',C.price(d.price,1)].filter(Boolean).join(' · '),'mo-b mo-b2',()=>o.action?.('add',{dish:d.id,qty:1})),button('Otra vez','mo-b mo-b2',reset));
+      hit.hidden=true;h.textContent=say[3];say1(o.units===0?'Dos raciones, y nadie se queda sin la suya.':`Dos raciones: ${o.units?o.units*2:'doce'} croquetas.`);
+      if(o.order===false)copy.append(line(d));cta.replaceChildren(...buy(o,[button(['Pedir dos raciones',C.price(d.price,2)].filter(Boolean).join(' · '),'mo-b',()=>o.action?.('add',{dish:d.id,qty:2})),button(['Solo una',C.price(d.price,1)].filter(Boolean).join(' · '),'mo-b mo-b2',()=>o.action?.('add',{dish:d.id,qty:1}))]),button('Otra vez','mo-b mo-b2',reset));
       copy.append(legal(d));if(doc.activeElement===hit||doc.activeElement===doc.body)cta.firstChild.focus({preventScroll:true});k.kick();
     }
-    function reset(){all.splice(1).forEach(c=>{c.im.remove();c.sh.remove()});Object.assign(one,{tx:.02,ty:.06,ta:-14});if(still)Object.assign(one,{x:.02,y:.06,a:-14});bits.L.length=0;tries=0;rained=false;last=-1e9;section.dataset.croqueta='una';section.dataset.tries='0';hit.hidden=false;h.textContent=o.heading||'La última croqueta';say1(say[0]);cta.replaceChildren();copy.querySelector('.mo-al')?.remove();put(one);hit.focus({preventScroll:true});k.kick()}
+    function reset(){all.splice(1).forEach(c=>{c.im.remove();c.sh.remove()});Object.assign(one,{tx:.02,ty:.06,ta:-14});if(still)Object.assign(one,{x:.02,y:.06,a:-14});bits.L.length=0;tries=0;rained=false;last=-1e9;section.dataset.croqueta='una';section.dataset.tries='0';hit.hidden=false;h.textContent=o.heading||'La última croqueta';say1(say[0]);cta.replaceChildren();copy.querySelectorAll('.mo-al,.mo-precio').forEach(n=>n.remove());put(one);hit.focus({preventScroll:true});k.kick()}
     const at=e=>{const b=plate.getBoundingClientRect();return {x:(e.clientX-b.left)/b.width*2-1,y:(e.clientY-b.top)/b.height*2-1}};
     /* con ratón basta acercarse; con el dedo hay que tocarla. Tocar el plato lejos de ella no cuenta */
     plate.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!rained&&root.performance.now()-last>900&&near(one,at(e))<.3)attempt(at(e))},{signal:ac.signal});
@@ -127,7 +130,7 @@
     }
     function end(){
       hit.hidden=true;h.textContent=o.ask||'¿Te has quedado con hambre?';live.textContent='';live.append(line(d));
-      cta.replaceChildren(button('Pedir la mía','mo-b',()=>o.action?.('add',{dish:d.id,qty:1})),button('Otra entera','mo-b mo-b2',reset));copy.append(legal(d));if(doc.activeElement===hit||doc.activeElement===doc.body)cta.firstChild.focus({preventScroll:true});
+      cta.replaceChildren(...buy(o,[button('Pedir la mía','mo-b',()=>o.action?.('add',{dish:d.id,qty:1}))]),button('Otra entera','mo-b mo-b2',reset));copy.append(legal(d));if(doc.activeElement===hit||doc.activeElement===doc.body)cta.firstChild.focus({preventScroll:true});
     }
     function reset(){n=0;mixk=1;jolt=0;bits.L.length=0;section.dataset.bites='0';hit.hidden=false;h.textContent=o.heading||'Dale un mordisco';live.textContent=o.hint||'Toca la hamburguesa.';cta.replaceChildren();copy.querySelector('.mo-al')?.remove();hit.focus({preventScroll:true});if(still)paint();else k.kick()}
     function frame(t,dt){busy=Math.max(0,busy-dt);mixk=Math.min(1,mixk+dt/.07);jolt=Math.max(0,jolt-dt*3.4);cam+=(n-cam)*Math.min(1,dt*5);const l=bits.step(dt);paint();return l||jolt>0||mixk<1||busy>0||Math.abs(n-cam)>.01}
@@ -175,7 +178,7 @@
     const sync=()=>btn.forEach((b,i)=>{const [x,y,w,h2]=rect(i);Object.assign(b.style,{left:`${x}px`,top:`${y}px`,width:`${w}px`,height:`${h2}px`})});
     function pick(i){
       if(open>=0||!ims.length)return;open=i;goal=1;k0=still?1:0;section.dataset.antojo=items[i].key;list.inert=true;list.classList.add('mo-ido');h.classList.add('mo-ido');const it=items[i];
-      card.replaceChildren(el('p','mo-lead',it.word),el('h3','mo-h mo-h-s',it.name));if(it.price)card.append(el('p','mo-precio',it.price));card.append(legal(it));const a=el('div','mo-cta');a.append(button('Lo quiero','mo-b',()=>o.action?.('add',{dish:it.dish,qty:1})),button('Otro antojo','mo-b mo-b2',back));card.append(a);
+      card.replaceChildren(el('p','mo-lead',it.word),el('h3','mo-h mo-h-s',it.name));if(it.price)card.append(el('p','mo-precio',it.price));card.append(legal(it));const a=el('div','mo-cta');a.append(...buy(o,[button('Lo quiero','mo-b',()=>o.action?.('add',{dish:it.dish,qty:1}))]),button('Otro antojo','mo-b mo-b2',back));card.append(a);
       if(still)show();k.kick();if(still)paint();
     }
     const show=()=>{if(!card.hidden)return;card.hidden=false;card.classList.add('mo-llega');card.querySelector('button').focus({preventScroll:true})};
@@ -216,9 +219,9 @@
     function words(){
       const x=it(),m=my();section.dataset.oye=x.key;section.dataset.heard=m.p>=1?'1':'0';chip.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===at)));copy.querySelector('.mo-al')?.remove();cta.replaceChildren();
       hit.setAttribute('aria-label',mode?`Mantén pulsado para oír: ${x.name}`:'Tocar el plato para oírlo');
-      if(!mode){live.textContent='Tres platos a oscuras. Se reconocen de oído.';cta.append(button('Activar el sonido','mo-b',()=>start(true)),button('Seguir sin sonido','mo-b mo-b2',()=>start(false)));snd.hidden=true;return}
+      if(!mode){live.textContent=items.length===1?'Un plato a oscuras. Se reconoce de oído.':`${items.length===2?'Dos':'Tres'} platos a oscuras. Se reconocen de oído.`;cta.append(button('Activar el sonido','mo-b',()=>start(true)),button('Seguir sin sonido','mo-b mo-b2',()=>start(false)));snd.hidden=true;return}
       snd.hidden=mode!=='oido';
-      if(m.p>=1){h.textContent=x.name;live.textContent=x.caption;if(x.price)cta.before(Object.assign(el('p','mo-precio',x.price)));cta.append(button('Lo quiero','mo-b',()=>o.action?.('add',{dish:x.dish,qty:1})));const nx=items.findIndex((_,i)=>mem[i].p<1);if(nx>=0)cta.append(button(`Ahora, ${items[nx].word.toLowerCase()}`,'mo-b mo-b2',()=>go(nx)));copy.append(legal(x))}
+      if(m.p>=1){h.textContent=x.name;live.textContent=x.caption;if(x.price)cta.before(Object.assign(el('p','mo-precio',x.price)));cta.append(...buy(o,[button('Lo quiero','mo-b',()=>o.action?.('add',{dish:x.dish,qty:1}))]));const nx=items.findIndex((_,i)=>mem[i].p<1);if(nx>=0)cta.append(button(`Ahora, ${items[nx].word.toLowerCase()}`,'mo-b mo-b2',()=>go(nx)));copy.append(legal(x))}
       else live.textContent=hold?x.caption:'Mantén el dedo en el plato.';
     }
     const clean=()=>copy.querySelectorAll('.mo-precio').forEach(n=>n.remove());
@@ -256,7 +259,7 @@
       ft=t;return hold||H1>.004||lev>.004||(m.p>=1&&m.done<.995);
     }
     const k=clock(section,frame),place=()=>{frame(ft,0);const b=box(),x=it(),r=Math.max(...x.outline)*b.s;Object.assign(hit.style,{left:`${b.x+b.s/2-r}px`,top:`${b.y+b.s/2-r}px`,width:`${r*2}px`,height:`${r*2}px`})},ro=new ResizeObserver(place);ro.observe(stage);
-    words();const ready=Promise.all(items.map(x=>img(x.src))).then(r=>{ims=r;if(GL)tex=r.map(i=>{if(!i)return null;const t=GL.texture();GL.put(t,i);return t});section.dataset.ready='1';place();k.kick();return r.filter(Boolean).length});
+    tabs.hidden=items.length<2;words();const ready=Promise.all(items.map(x=>img(x.src))).then(r=>{ims=r;if(GL)tex=r.map(i=>{if(!i)return null;const t=GL.texture();GL.put(t,i);return t});section.dataset.ready='1';place();k.kick();return r.filter(Boolean).length});
     const near=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){near.disconnect();if(!root.navigator.connection?.saveData)items.forEach(x=>ear.load(x.sound.src))}},{rootMargin:'600px'});near.observe(section);
     return {ready,start,press,release,go,state:()=>({mode,at,hold,p:my().p,done:my().done,level:lev,voice:!!voice,webgl:!!GL,running:ear.running(),loaded:ims.filter(Boolean).length,box:box()}),destroy(){ac.abort();release();k.stop();near.disconnect();ro.disconnect();snd._free();GL?.free();section.replaceChildren()}};
   }

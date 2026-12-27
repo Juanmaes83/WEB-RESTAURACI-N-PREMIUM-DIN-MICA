@@ -53,7 +53,7 @@
   function sobremesa(section,o={}){
     const ac=new AbortController(),still=calm(),N=o.frames.length,last=N-1,id=uid();
     const wrap=el('div','mo-sticky'),c=el('canvas'),c2=el('canvas','mo-crumbs'),ctx=c2.getContext('2d');c.setAttribute('aria-hidden','true');c2.setAttribute('aria-hidden','true');
-    const head=el('div','mo-hora'),clk1=el('p','mo-reloj'),say=el('p','mo-dicho'),h=el('h2','mo-sr',o.heading||'La sobremesa al revés'),sr=el('ol','mo-sr');
+    const head=el('div','mo-hora'),clk1=el('p','mo-reloj'),say=el('p','mo-dicho'),h=el(o.level||'h2','mo-sr',o.heading||'La sobremesa al revés'),sr=el('ol','mo-sr');
     o.frames.forEach(f=>sr.append(el('li','',`${f.time}. ${f.text}`)));clk1.setAttribute('aria-hidden','true');say.setAttribute('aria-hidden','true');head.append(clk1,say);
     const card=el('div','mo-tarjeta');card.setAttribute('aria-hidden','true');
     const form=el('form','mo-nombre'),lab=el('label','mo-sr','¿A nombre de quién?'),inp=el('input');lab.htmlFor=inp.id=id;inp.type='text';inp.maxLength=18;inp.autocomplete='off';inp.placeholder='¿A nombre de quién?';
@@ -149,7 +149,8 @@
       if(!st.known){box.append(live);return}
       if(cancelled)box.append(row('',button('Reservar otro día','mo-b',()=>o.action?.('reserve')),...(o.demo?[button('Volver a encenderla','mo-b mo-b2',()=>relight())]:[])));
       else if(st.past)box.append(row('',button('Encender otra','mo-b',()=>o.action?.('reserve'))));
-      else if(v==='menu')box.append(row('',button('Cambiar la hora','mo-b',()=>open('time')),button('Llegamos tarde','mo-b mo-b2',()=>open('late')),button('Anular','mo-b mo-b2',()=>open('cancel'))));
+      /* o.can: qué puede hacer de verdad la web con la reserva. Lo que no llega a nadie no se ofrece, y o.help dice qué hacer */
+      else if(v==='menu'){box.append(row('',...[['time','Cambiar la hora','mo-b'],['late','Llegamos tarde','mo-b mo-b2'],['cancel','Anular','mo-b mo-b2']].filter(([k])=>!o.can||o.can.includes(k)).map(([k,t,c])=>button(t,c,()=>open(k)))));if(o.help)box.append(el('p','mo-al',o.help))}
       else if(v==='time')box.append(q('¿A qué hora os viene mejor?'),row('mo-horas',...(o.times||[]).filter(t=>t!==r.time).map(t=>button(t,'mo-b mo-b2',()=>send('change',{...r,time:t},()=>{r={...r,time:t};refresh();panel('menu',`Pedido: cambiar a las ${t}. El restaurante lo confirma.`)}))),back));
       else if(v==='late')box.append(q('¿Cuánto os retrasáis?'),row('mo-horas',...[10,20,30].map(m=>button(`${m} min`,'mo-b mo-b2',()=>send('late',{...r,minutes:m},()=>panel('menu',`Avisado: llegáis unos ${m} minutos tarde.`)))),back));
       else box.append(q('¿Apagamos la vela? La mesa quedará libre.'),row('',button('Sí, anular','mo-b mo-b3',()=>send('cancel',{...r},blowOut)),back));
@@ -241,7 +242,7 @@
     const c=el('canvas','mo-tela');c.setAttribute('aria-hidden','true');const lift=button('Levanta la servilleta','mo-lift mo-alza',()=>raise());
     table.append(...plates,...wines,c,lift);
     let GL=o.webgl===false?null:cloth(c),x2=GL?null:c.getContext('2d'),nap=null,W=0,H=0,cur=guest&&inv.ok?inv.dish:dishes[0],up=guest?0:1,goal=up,drag=null,pair=false,drawn='';
-    const show=()=>pics.forEach(i=>{i.src=cur.top;i.style.scale=String(cur.scale||1)});show();
+    const show=()=>pics.forEach(i=>{i.src=cur.top;i.style.scale=String(cur.scale||1);i.parentNode.classList.toggle('mo-pl-ph',!!cur.round)});show();
     function geo(){const r=table.getBoundingClientRect(),p=plates[0];return {x:p.offsetLeft+p.offsetWidth/2,y:p.offsetTop+p.offsetHeight/2,N:p.offsetWidth/.64,w:r.width,h:r.height}}
     function frame(t,dt){
       const f=fit(c,x2,GL?1.75:1.25);if(!f.w||!f.h||!nap)return false;W=f.w;H=f.h;const q=geo();
@@ -278,7 +279,7 @@
       section.replaceChildren(table,side);
     }else{
       const D=C.days(o.schedule,now()),n=uid(),f=el('form','mo-forma'),pick=(leg,list,name,cls,on)=>{const s=el('fieldset',cls);s.append(el('legend','',leg));const w=el('div','mo-ops');list.forEach(([v,node,label],i)=>{const l=el('label'),r=el('input');r.type='radio';r.name=n+name;r.value=v;r.checked=!i;if(label)r.setAttribute('aria-label',label);r.addEventListener('change',on);l.append(r,node);w.append(l)});s.append(w);return s};
-      const thumb=d=>{const i=el('img');i.src=d.top;i.alt='';return i},val=k=>f.querySelector(`input[name="${n+k}"]:checked`)?.value;
+      const thumb=d=>{const i=el('img');i.src=d.top;i.alt='';if(d.round)i.className='mo-th-ph';return i},val=k=>f.querySelector(`input[name="${n+k}"]:checked`)?.value;
       const nm=el('input');nm.type='text';nm.maxLength=18;nm.autocomplete='off';nm.placeholder='Tu nombre';nm.id=n+'n';const nl=el('label','mo-lb','¿Quién invita?');nl.htmlFor=nm.id;
       const dayS=el('select'),timeS=el('select');dayS.setAttribute('aria-label','Día');timeS.setAttribute('aria-label','Hora');for(const d of D)dayS.append(new Option(d.label[0].toUpperCase()+d.label.slice(1),d.date));
       const hours=()=>{const d=D.find(x=>x.date===dayS.value),keep=timeS.value;timeS.replaceChildren(...(d?.times||[]).map(t=>new Option(t,t)));const w=d?.times.includes(keep)?keep:d?.times.includes('21:00')?'21:00':d?.times.at(-1);if(w)timeS.value=w};

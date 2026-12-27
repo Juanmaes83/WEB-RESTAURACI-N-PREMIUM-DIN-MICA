@@ -94,6 +94,7 @@
 @media (prefers-reduced-motion:reduce){.mo-plate{transition:none}}
 
 /* 5 · En la web de un restaurante (momentos-web.js) */
-.mo-away,html[data-mo-portada=persiana] .hp-root{display:none!important} /* .hp-root: el hero de portada elegido en Studio */
+.mo-away,html[data-mo-portada] .hp-root{display:none!important} /* .hp-root: el hero de portada elegido en Studio */
 .mo-stamp:empty{display:none}
-.mo-toast{position:fixed;left:16px;right:16px;bottom:calc(16px + var(--mo-bot,0px));z-index:130;max-width:480px;margin:auto;padding:14px 16px;background:#fbf8f0;color:#221c15;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.5);font:500 16px/1.4 "Instrument Sans",system-ui,sans-serif}
+.mo-toast{position:fixed;left:16px;right:16px;bottom:calc(16px + var(--mo-bot,0px));z-index:9500;max-width:480px;margin:auto;padding:14px 16px;background:#fbf8f0;color:#221c15;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.5);font:500 16px/1.4 "Instrument Sans",system-ui,sans-serif}
+.mo-toast button{display:block;min-height:44px;margin:6px 0 0;padding:0 16px;border:1px solid #221c15;border-radius:10px;background:transparent;color:inherit;font:600 16px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer}
