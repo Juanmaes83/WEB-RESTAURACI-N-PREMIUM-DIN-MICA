@@ -4,13 +4,14 @@ node_modules
 tests
 scripts/*
 !scripts/seo-geo-materialize-public.cjs
+!scripts/demo-enlazar.cjs
 docs
 output
 dbg-*.mjs
 MANOS
 MANO+OBJETO
 VIDEOS REFERENCIAS
-GrabaciÃ³n*.mp4
+Grabación*.mp4
 assets/**/source/**
 assets/**/sources/**
 
