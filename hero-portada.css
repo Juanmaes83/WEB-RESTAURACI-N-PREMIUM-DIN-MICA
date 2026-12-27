@@ -2,6 +2,9 @@
    Las mismas reglas de heroes-wow.css, pero dentro de .hp-root: sin tocar html, body ni el resto de la web. */
 .hp-root{--hw-ink:#fff6e8;--hw-gold:#f1d49a;--hw-bg:#07060a;position:relative;background:var(--hw-bg);color:var(--hw-ink);
   font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* .hero tiene su propio display: el atributo hidden solo no la oculta */
+main .hero[hidden]{display:none!important}
+.hp-root .hp-h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hp-root *,.hp-root *::before,.hp-root *::after{box-sizing:border-box}
 .hp-root .hw-hero{position:relative;height:360vh;margin:0}
 .hp-root .hw-hero[data-hero="banquete"]{height:380vh}

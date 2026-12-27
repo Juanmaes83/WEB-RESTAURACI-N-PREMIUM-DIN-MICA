@@ -97,7 +97,7 @@
   }
   root.addEventListener('resize',edges);
   const hero=()=>doc.querySelector('main .hero');
-  function drop(kind){inst[kind]?.destroy();delete inst[kind];box[kind]?.remove();delete box[kind];delete keys[kind];if(kind==='persiana')hero()?.classList.remove('mo-away');if(kind==='pizarra'){clearTimeout(timer);watching?.disconnect();watching=null}}
+  function drop(kind){inst[kind]?.destroy();delete inst[kind];box[kind]?.remove();delete box[kind];delete keys[kind];if(kind==='persiana'){hero()?.classList.remove('mo-away');delete doc.documentElement.dataset.moPortada}if(kind==='pizarra'){clearTimeout(timer);watching?.disconnect();watching=null}}
   function restore(){KINDS.forEach(drop);delete doc.documentElement.dataset.momentosWeb}
 
   const place=()=>doc.documentElement.dataset.restaurantId||root.RestaurantCloudPreview?.projectId?.()||'';
@@ -136,7 +136,7 @@
       await engine(want);
       for(const k of due){const key=keyOf(k,p);inst[k]?.destroy();delete inst[k];const s=box[k]||put(k);edges();
         const hide=k==='persiana'&&!p.settings.persiana.keepHero;
-        inst[k]=await mountPiece(s,k,p,{has,action,live,menu:live?.menu,heading:hide?'h1':'h2'});keys[k]=key;if(k==='persiana')hero()?.classList.toggle('mo-away',hide);if(k==='pizarra')watch()}
+        inst[k]=await mountPiece(s,k,p,{has,action,live,menu:live?.menu,heading:hide?'h1':'h2'});keys[k]=key;if(k==='persiana'){hero()?.classList.toggle('mo-away',hide);if(hide)doc.documentElement.dataset.moPortada='persiana';else delete doc.documentElement.dataset.moPortada}if(k==='pizarra')watch()}
       await Promise.race([Promise.all(due.map(k=>inst[k].ready)),new Promise(r=>setTimeout(r,8000))]);
       root.ScrollTrigger?.refresh?.();
     }

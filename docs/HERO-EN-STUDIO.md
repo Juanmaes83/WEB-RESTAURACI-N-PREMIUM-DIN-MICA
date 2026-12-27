@@ -57,7 +57,7 @@ Ejemplo: con la carta de LÚMINA (fotos fuera de la biblioteca), la catedral sal
 
 ## Pruebas
 
-`node tests/hero-studio-e2e.mjs`: 37 comprobaciones. En CI se lanza con recursos locales (`--import ./tests/support/local-resources.mjs`).
+`node tests/hero-studio-e2e.mjs`: 45 comprobaciones. En CI se lanza con recursos locales (`--import ./tests/support/local-resources.mjs`).
 
 1. El interruptor solo se enciende con `HEROES_WOW_TEST=1` fuera de Producción.
 2. **Catálogo:** 19 heroes distintos de los lotes 1 a 6. Cada uno tiene su script, su miniatura y todos sus medios en el repo. Las 21 miniaturas están en la biblioteca con su procedencia.
@@ -75,11 +75,17 @@ Ejemplo: con la carta de LÚMINA (fotos fuera de la biblioteca), la catedral sal
 14. **Movimiento reducido:** una pantalla, composición final y llamada a la acción.
 15. **Convive con Carta Viva (#342), a 390 y 1440:** hero y carta encendidos a la vez se montan los dos y ocultan la portada y la carta de siempre; «Ver la carta» del hero lleva a Carta Viva; en el Studio cada pestaña enseña solo su panel.
 
+16. **Convive con La Persiana de Momentos (#347), a 390 y 1440:** la persiana sustituye a la portada, así que tampoco se ve el hero elegido. Con «dejar mi portada» se ven las dos, la persiana arriba. Al quitarla queda el hero.
+
+La prueba admite bloques (`catalogo`, `apagado`, `encendido`, `adaptacion`, `movil`, `reducido`, `carta`, `persiana`) y en CI van repartidos en paralelo.
+
 Las capturas salen en `tests/screenshots/hero-studio/`.
 
 **Regresión en local, 26/12, en verde:** heroes lotes 1 a 6 (10, 11, 12, 11, 11 y 11), galería Class 50 (24/24), Preview real del Studio, secciones del Studio Class 51 (30/30) y contrato estático Class 04.
 
 **Puesta al día con main (26/12, noche):** traídas #342 (Carta Viva) y #343. El único conflicto era `class4-runtime-guard.js`: los dos módulos añadían su cargador en el mismo sitio y se conservan los dos. El catálogo de la biblioteca regenerado coincide con el fusionado (598 imágenes). Repetido en local, en verde: hero en Studio 37/37, Carta Viva (carta pública y Studio) 31/31, heroes lotes 1 a 6 (10, 11, 12, 11, 11 y 11), selector de la biblioteca (25), Class 51 (30/30), contrato estático Class 04 y presupuesto de rendimiento.
+
+**Puesta al día con main (27/12):** traída #347 (Momentos en Studio), sin conflictos. Al probar las dos juntas salió un **defecto anterior de esta rama**: la portada de siempre se marcaba como oculta, pero su estilo la volvía a mostrar debajo del hero. La prueba miraba la marca, no lo que se ve. Corregido en `hero-portada.css`; ahora se mide lo que se ve.
 
 ## Sin comprobar
 
@@ -92,6 +98,6 @@ Las capturas salen en `tests/screenshots/hero-studio/`.
 - **OK visual** del selector y de los heroes en la portada, sobre la Preview de esta rama.
 - **Fotos subidas por el local:** hoy no se usan en los heroes (pueden traer fondo). Se podrían usar si se pasan antes por el recorte del editor de fotos (Ficha 33).
 - **Cabecera de la web encima del hero:** la cabecera fija de la web queda por encima del hero, como sobre la portada de siempre. En móvil tapa en parte la tarjeta de origen del acuario (arriba a la izquierda). Se puede dejar o bajar el hero bajo la cabecera.
-- **Título principal:** al ocultar la portada de siempre, su `h1` deja de estar visible; el hero usa `h2`. Para SEO conviene decidir si el primer título del hero pasa a `h1`.
+- **Título principal (resuelto el 27/12):** al ocultar la portada de siempre se perdía el `h1`. Ahora el hero lleva uno, con el nombre del local, para buscadores y lectores de pantalla.
 - **Pestaña del Studio:** sale en el grupo «Más» de «Secciones» (Class 51). Se puede pasar a «Tu restaurante» con una línea en `class51-studio-nav-groups.js`; no se ha hecho para no tocar ese archivo.
 - **Heroes que no se adaptan** (pizza, hamburguesa, eclipse, cócteles, panadería…): decidir si se les da un hueco para la foto del local o se quedan como escenas de vertical.

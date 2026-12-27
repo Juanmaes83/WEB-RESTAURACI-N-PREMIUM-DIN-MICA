@@ -11,6 +11,8 @@ on:
       - 'hero-portada.css'
       - 'hero-portada.html'
       - 'hero-studio.js'
+      - 'momentos-web.js'
+      - 'momentos.css'
       - 'class4-runtime-guard.js'
       - 'heroes-wow*.js'
       - 'heroes-wow*.html'
@@ -31,6 +33,10 @@ permissions:
 
 jobs:
   hero-studio:
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ['catalogo apagado reducido persiana', 'encendido adaptacion', 'movil carta', heroes]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -50,8 +56,10 @@ jobs:
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           npx playwright install --with-deps chromium
       - name: Hero en Studio · con recursos locales
-        run: node --import ./tests/support/local-resources.mjs tests/hero-studio-e2e.mjs
+        if: matrix.parte != 'heroes'
+        run: node --import ./tests/support/local-resources.mjs tests/hero-studio-e2e.mjs ${{ matrix.parte }}
       - name: Regresión · heroes WOW lotes 1 a 6
+        if: matrix.parte == 'heroes'
         run: |
           node tests/heroes-wow-e2e.mjs
           node tests/heroes-wow-lote2-e2e.mjs
@@ -63,6 +71,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: hero-studio-capturas
+          name: hero-studio-capturas-${{ strategy.job-index }}
           path: tests/screenshots/hero-studio/
           retention-days: 7

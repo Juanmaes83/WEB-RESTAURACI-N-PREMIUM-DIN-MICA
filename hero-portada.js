@@ -233,6 +233,9 @@
     const m=await mountInto(host,key,preset,project);
     if(!m){restore();return}
     current=want;hero.hidden=true;
+    /* la portada de siempre se lleva su h1: queda uno, con el nombre del local, para buscadores y lectores de pantalla */
+    const h1=doc.createElement('h1');h1.className='hp-h1';h1.textContent=clip(project?.brand?.name,80)||doc.title;host.prepend(h1);
+    root.ScrollTrigger?.refresh?.();
     /* «Reservar mesa» abre la reserva del propio local */
     m.section.querySelectorAll('.hw-cta a').forEach(a=>{if(!/^Reservar/.test(a.textContent))return;a.classList.add('reserve-open');
       a.addEventListener('click',e=>{const b=doc.querySelector('.topbar .reserve-open');if(b){e.preventDefault();b.click()}})});
