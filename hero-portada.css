@@ -58,3 +58,9 @@ main .hero[hidden]{display:none!important}
   .hp-root .hw-hero,.hp-root .hw-hero[data-hero="banquete"]{height:100vh;height:100svh}
   .hp-root .hw-scrollhint{display:none}
 }
+
+/* Secret Recipe Book: el titular va en su columna, a la izquierda del libro, sin pisar la página */
+@media (min-width:900px) and (min-aspect-ratio:115/100){
+  .hp-root .hw-hero[data-hero="libro"] .hw-beat{max-width:27vw}
+  .hp-root .hw-hero[data-hero="libro"] .hw-title{font-size:clamp(34px,4.3vw,68px)}
+}

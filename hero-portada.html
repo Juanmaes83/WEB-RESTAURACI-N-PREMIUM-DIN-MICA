@@ -14,6 +14,7 @@
      (HEROES_WOW_TEST=1, nunca en Producción). Ver docs/HERO-EN-STUDIO.md -->
 <main id="hw" hidden></main>
 <div class="hw-gate" id="gate" role="status">Cargando…</div>
+<script src="./hero-personaliza.js"></script>
 <script src="./hero-portada.js"></script>
 <script>
 (async()=>{
@@ -27,7 +28,7 @@
   const q=new URLSearchParams(location.search),HP=window.HeroPortada;
   const key=HP.byKey[q.get('hero')]?q.get('hero'):'portal';
   let project={brand:{name:(q.get('nombre')||'Casa Ensayo').slice(0,40)},dishes:[]};
-  try{const C=window.parent!==window&&window.parent.RestaurantStudioConfig;if(C&&C.snapshot)project=C.snapshot()}catch(e){}
+  try{const C=window.parent!==window&&window.parent.RestaurantStudioConfig;if(C&&C.snapshot)project=(C.previewSnapshot||C.snapshot)()}catch(e){}
   gate.remove();main.hidden=false;document.documentElement.dataset.heroes='awake';
   const m=await HP.mountInto(main,key,q.get('preset')||'',project);
   window.heroesWow=[m.instance];window.heroPreview=m;

@@ -23,3 +23,7 @@ Orden de Juan del 28/12: todos los motions, portadas y mejoras tienen que estar 
 - **«The Table»** (la mesa que lleva a reservar en la portada de LÚMINA): solo funciona con LÚMINA y está dibujada, no fotografiada. No se ofrece a otros locales mientras no se rehaga con fotos. Decide Juan.
 - **«Monta tu plato»** (`configurador.html`): ensayo con datos fijos, sin panel. Decide Juan.
 - **Paneles con cuenta:** QR de mesa, reservas desde la web, lista de espera, club, equipo, cocina, atención y resumen están en el Studio, pero solo salen con la sesión del dueño. Es a propósito: enseñan datos del local.
+
+## La web pública no enseña el Studio
+
+La web publicada de un local (`?restaurantSite=`) enseñaba el botón «Studio» a los visitantes, y ahí ocho secciones no abrían. Ese modo es de solo lectura: desde el 28/12 el botón y el cajón no salen. El dueño entra por su Studio.

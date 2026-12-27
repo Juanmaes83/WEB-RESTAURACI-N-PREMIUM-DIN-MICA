@@ -91,9 +91,9 @@
       huerta:{field:L+'fondo-huerta.webp',sprites:sp(['tomatera-1','tomatera-2','tomatera-3','tomatera-4','albahaca','caja','tomate']),
         dish:B+'ensaladas/burrata-tomate.webp',producer:'Huerta de Ensayo',origin:['Tomate y albahaca','Cosechado ayer al atardecer','Huerta de Ensayo · 12 km','Productor: Familia Ensayo']},
       libro:{presets:{
-        milenario:{book:L+'libro-milenario.webp',cuts:[L+'mil-1.webp',L+'mil-2.webp',L+'mil-3.webp'],dish:B+'carnes/cordero-horno.webp'},
-        abuela:{book:L+'libro-abuela.webp',cuts:[L+'abu-1.webp',L+'abu-3.webp',L+'abu-2.webp'],dish:B+'tapas/croquetas-jamon.webp'},
-        grimorio:{book:L+'libro-grimorio.webp',cuts:[L+'gri-1.webp',L+'gri-2.webp',L+'gri-3.webp'],dish:B+'postres/coulant.webp'}}}
+        milenario:{book:L+'libro-milenario.webp',table:L+'mesa-milenario.webp',cuts:[L+'mil-1.webp',L+'mil-2.webp',L+'mil-3.webp'],dish:B+'carnes/cordero-horno.webp'},
+        abuela:{book:L+'libro-abuela.webp',table:L+'mesa-abuela.webp',cuts:[L+'abu-1.webp',L+'abu-3.webp',L+'abu-2.webp'],dish:B+'tapas/croquetas-jamon.webp'},
+        grimorio:{book:L+'libro-grimorio.webp',table:L+'mesa-grimorio.webp',cuts:[L+'gri-1.webp',L+'gri-2.webp',L+'gri-3.webp'],dish:B+'postres/coulant.webp'}}}
     }};
   window.heroesWow=[...document.querySelectorAll('.hw-hero')].map(s=>window.HeroesWow.mount(s,{...opts}));
   await Promise.all(window.heroesWow.map(h=>h&&h.ready));

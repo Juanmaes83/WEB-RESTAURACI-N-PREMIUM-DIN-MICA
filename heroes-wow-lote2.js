@@ -180,6 +180,7 @@
     }
     function paint(p,t){
       const {w,h}=fitCanvas(canvas,ctx);
+      if(!w||!h)return;   /* la vista previa puede estar oculta: sin tamaño no hay sala que recortar */
       const dpr=canvas.width/w,W=canvas.width,H=canvas.height;
       const wide=w>h*1.15,cx=wide?w*.71:w/2;
       const rise=easeInOut(smooth(.05,.4,p)),drain=easeInOut(smooth(.76,.93,p)),fill=rise*(1-drain);
