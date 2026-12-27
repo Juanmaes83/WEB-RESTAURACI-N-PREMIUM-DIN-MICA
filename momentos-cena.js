@@ -299,6 +299,6 @@
     const ready=Promise.all([img(o.media.napkin),face(`400 40px ${HAND}`,'Te invita',null),face('700 40px "Barlow Condensed"','Ya sois dos',null)]).then(([i])=>{nap=i;if(i&&GL)GL.put(i);section.dataset.ready='1';bump();frame(0,.016)});
     return {ready,state:()=>({up,goal,pair,guest,invitation:inv,webgl:!!GL,phase:section.dataset.invito,code:section.dataset.code}),raise,destroy(){ac.abort();k.stop();GL?.free();section.replaceChildren()}};
   }
-  M._kit.quad=quad;/* lo usa el lote 3 */
+  M._kit.quad=quad;/* lo usan los lotes 3 y 4 */M._kit.framing=framing;/* lo usa el lote 4 */
   Object.assign(M,{sobremesa,vela,invito});
 })(window);
