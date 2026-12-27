@@ -188,7 +188,7 @@
     stage.append(c);side.append(cab,year,what,box,fill,el('p','mo-src',`Recreación. No es una foto de archivo.${o.stamp?' '+o.stamp:''}`),live);section.classList.add('mo-barra');section.replaceChildren(stage,side);
     let GL=o.webgl===false?null:quad(c,FS_BAR,['uA','uB','uP']),x2=GL?null:c.getContext('2d'),T={},ims={},W=0,H=0,ready=false;
     let i=0,next=0,to=0,m=0,play=false,wait=0,since=9,pan=0;const eraOf=j=>D.era(L[j].year);
-    function words(ph){const e=L[ph?ph.i:next];year.textContent=name(e.year);line.textContent=e.text;price.textContent=e.price?`${o.dish?o.dish+': ':''}${e.price}`:'';price.hidden=!e.price&&!L.some(x=>x.price);if(!ph)paint();lv.fit()}
+    function words(ph){const e=L[ph?ph.i:next];year.textContent=name(e.year);line.textContent=e.text;const v=el('span','',e.price||'');v.style.whiteSpace='nowrap';price.replaceChildren(...(e.price?[o.dish?o.dish+': ':'',v]:[]));price.hidden=!e.price&&!L.some(x=>x.price);if(!ph)paint();lv.fit()}
     const paint=()=>{tab.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===to)));if(run)run.textContent=play?'Parar':'Ver pasar los años';section.dataset.era=eraOf(next)};
     const lv=level(side,fill,ph=>words(ph),()=>L.map((_,j)=>({i:j})),sig);
     const say=()=>{live.textContent=`${name(L[to].year)}. ${L[to].text}`};
@@ -202,7 +202,7 @@
       if(m>0){m+=dt/(Math.abs(to-i)>1?.85:play?1.9:1.6);if(m>.46&&!turned){turned=true;words()}if(m>=1){i=next;m=0;since=0;step()}}
       else if(play){wait-=dt;if(wait<=0){if(i<n-1){to=i+1;say();paint();step();wait=1.5}else{play=false;paint()}}}
       /* la foto baja lo que ocupa la barra de la web solo si por arriba queda foto: sin ella, el borde se estiraba */
-      let top=topPx(section);const im=ims.hoy,fr=(()=>{const tall=tallNow();pan+=((tall&&!still?Math.sin(t*.22)*.17:0)-pan)*(dt?expo(dt,2):1);const z=framing(im,W,H-top,.5+pan,tall?.52:1);if(!top||(z.foc[1]/z.cov[1]-.5)*(H-top)>=top)return z;top=0;return framing(im,W,H,.5+pan,tall?.52:1)})(),cov=[fr.cov[0],fr.cov[1]*H/(H-top)],foc=[fr.foc[0],fr.foc[1]-fr.cov[1]*top/(H-top)/2],w=smooth(m),e=eraOf(i),l=LAMP[e]||[0,0,1];
+      let top=topPx(section);const im=ims.hoy,fr=(()=>{const tall=tallNow();pan+=((tall&&!still?Math.sin(t*.22)*.11:0)-pan)*(dt?expo(dt,2):1);const z=framing(im,W,H-top,.5+pan,tall?.52:1);if(!top||(z.foc[1]/z.cov[1]-.5)*(H-top)>=top)return z;top=0;return framing(im,W,H,.5+pan,tall?.52:1)})(),cov=[fr.cov[0],fr.cov[1]*H/(H-top)],foc=[fr.foc[0],fr.foc[1]-fr.cov[1]*top/(H-top)/2],w=smooth(m),e=eraOf(i),l=LAMP[e]||[0,0,1];
       const fl=still||m?0:e==='1926'?(no1(t*2.3)-.5)*.30+(no1(t*7.7)-.5)*.14:e==='1986'&&since<1.5?-(Math.sin(since*38)>.2-since?.72:0)*(since<1.2?1:0):0;
       if(GL)GL.draw({uA:T[e],uB:T[eraOf(next)],uP:T.dish},{uCov:cov,uFoc:foc,uPl:A.dishBox,uFl:[...l,fl],uM:w,uOn:m?Math.pow(Math.sin(Math.PI*w),.55):0,uT:t%600,uAmb:still?0:1});else flat(cov,foc,w);
       section.dataset.quieto=m||play?'0':'1';return still||(!GL&&!m&&!play)?false:undefined;

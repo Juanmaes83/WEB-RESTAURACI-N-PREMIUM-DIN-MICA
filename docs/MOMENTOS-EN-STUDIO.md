@@ -43,7 +43,7 @@ Persiana arriba (la portada queda oculta, no borrada; hay opción de dejar las d
 - **Grupos grandes:** por encima de lo que admite la reserva, el botón abre el correo, el WhatsApp o el teléfono del local con el mensaje escrito. Lo envía el cliente: desde la web no sale nada ni queda guardado. El WhatsApp y el teléfono son los que la web ya enseña, si el dueño no escribe otro contacto aquí.
 - **La Conserva** solo sale a quien abre el código de la mesa (enlace o QR del Studio, acabado en `#tarro`) o a quien ya guarda un tarro en ese navegador. El cliente elige el plato. Se guardan la fecha y el plato, solo allí: ni el restaurante ni la plataforma reciben nada. Hasta las cinco de la madrugada cuenta el día anterior.
 - **El Retorno:** «Que vuelva» abre WhatsApp o el correo con el voto escrito. Lo envía el cliente, y la página dice que cuenta cuando lo envía. Los votos los cuenta el dueño, que decide qué plato vuelve y qué día.
-- **La Cuchara:** «Reservar aquí» escribe el espacio en las notas de la reserva. Si la reserva no tiene notas, un aviso le dice al cliente que lo pida.
+- **La Cuchara:** «Reservar aquí» lleva a la reserva. Con el formulario sencillo escribe el espacio en las notas. Con el motor de reservas, que no tiene ese campo, un aviso le dice al cliente que lo pida.
 - **Una Barra:** la web dice siempre que es una recreación y que ni la barra ni la tortilla son del local.
 - **Mundo en Miniatura:** dice siempre «Imagen orientativa» y que la gente diminuta no va en el plato.
 - **Pedido:** si el local lo tiene encendido, los botones añaden el plato. Si no, en su lugar sale «Reservar mesa».
