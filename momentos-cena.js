@@ -218,16 +218,17 @@
       s+=uGo*uN*1.5;z+=uGo*uN*.25;vec2 o=uC+d*s+e*n;if(uShadow>.5)o+=vec2(.42,.55)*z+vec2(.010,.016)*uN;o+=(o-uC)*z/uN*.32*(1.-uShadow);
       vec2 g=o/uRes*2.-1.;gl_Position=vec4(g.x,-g.y,uShadow>.5?.5:-z/uN*.4,1.);}`;
   const FS_CLOTH=`precision highp float;uniform sampler2D uT;uniform float uShadow,uFade;varying vec2 v;varying float a;varying float ds;
-    void main(){vec4 c=texture2D(uT,v);if(c.a<.4)discard;if(uShadow>.5){gl_FragColor=vec4(0.,0.,0.,.34*uFade);return;}
+    void main(){vec4 c=texture2D(uT,v);if(c.a<.05)discard;float e=smoothstep(.1,.9,c.a);if(uShadow>.5){gl_FragColor=vec4(0.,0.,0.,.34*uFade*e);return;}
       float back=step(1.5708,a);vec3 k=c.rgb/max(c.a,.01);k=mix(k,k*vec3(.93,.91,.88),back);float n=cos(a);float l=mix(.80+.20*n,.70+.26*abs(n),back);l+=.10*sin(min(a,3.1416))*(1.-back);
-      l*=1.-.26*smoothstep(-.10,0.,ds)*step(ds,0.);gl_FragColor=vec4(k*l,1.)*uFade;}`;
+      l*=1.-.26*smoothstep(-.10,0.,ds)*step(ds,0.);gl_FragColor=vec4(k*l,1.)*uFade*e;}`;
   function cloth(c){
     const gl=c.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,depth:true,powerPreference:'low-power'});if(!gl)return null;const P=build(gl,VS_CLOTH,FS_CLOTH);if(!P)return null;gl.useProgram(P);
     const n=72,V=[],I=[];for(let j=0;j<=n;j++)for(let i=0;i<=n;i++)V.push(i/n,j/n);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=j*(n+1)+i;I.push(q,q+1,q+n+1,q+1,q+n+2,q+n+1)}
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);
     const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);const t=texture(gl),u=k=>gl.getUniformLocation(P,k),U=Object.fromEntries(['uRes','uC','uN','uL','uShadow','uFade','uGo'].map(k=>[k,u(k)]));
     gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
-    return {put:s=>put(gl,t,s,true),clear(){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)},
+    /* a 1024 y con mipmaps: reducida en el móvil, el dobladillo no sale dentado */
+    return {put(s){const k=el('canvas');k.width=k.height=1024;const x=k.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,1024,1024);put(gl,t,k,true);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)},clear(){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)},
       draw(W,H,x,y,N,L,go,fade){gl.viewport(0,0,c.width,c.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(U.uRes,W,H);gl.uniform2f(U.uC,x,y);gl.uniform1f(U.uN,N);gl.uniform1f(U.uL,L);gl.uniform1f(U.uGo,go);gl.uniform1f(U.uFade,fade);
         for(const s of [1,0]){gl.depthFunc(s?gl.LESS:gl.LEQUAL);if(!s)gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform1f(U.uShadow,s);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0)}},
       free(){gl.getExtension('WEBGL_lose_context')?.loseContext()}};

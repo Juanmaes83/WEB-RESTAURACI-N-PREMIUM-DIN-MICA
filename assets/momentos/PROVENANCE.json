@@ -1,5 +1,5 @@
 {
- "descripcion": "Momentos · lote 1 (La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés). Fotografía DEMO hiperrealista generada en Higgsfield el 27/12/2026 por encargo de Juan. No son fotos de un restaurante real; las manos no son de una persona real.",
+ "descripcion": "Momentos · lote 1 (La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés) y lote 2 (La Sobremesa al Revés, La Vela de tu Reserva y Te Invito; piezas con «lote»: 2). Fotografía DEMO hiperrealista generada en Higgsfield el 27/12/2026 por encargo de Juan. No son fotos de un restaurante real; las manos no son de una persona real.",
  "herramientas": {
   "gpt_image_2": "Higgsfield · GPT Image 2",
   "image_background_remover": "Higgsfield · Image Background Remover"
@@ -280,6 +280,288 @@
     "aspect_ratio": "3:2",
     "resolution": "2k"
    }
+  },
+  "noche-alta-1": {
+   "archivo": "assets/momentos/noche-alta-1.webp",
+   "es": "Sobremesa al final de la noche, vertical",
+   "en": "The table at the end of the night, portrait",
+   "tamano": [
+    1086,
+    1921
+   ],
+   "bytes": 99840,
+   "sha256": "89dc5c6f6c730a99a20aaf835c78e843be3d4b6319cb24c33a6ad60dfca0b65a",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "ef2d6f2c-775b-46e3-90fe-c3a657ce3845",
+    "prompt": "Edit this exact photograph. Keep the camera, lens, framing, table, chairs, background, bokeh, light direction and the exact position and size of both plates, both wine glasses, the wine bottle, the wicker basket, the candle holder and the main cutlery completely identical, so the two photos can be overlaid pixel to pixel. It is the same table later the same night. Remove the blank paper tent card. Change only this: the very end of a wonderful long dinner, everybody has just left: the near plate is empty with sauce smears, cake crumbs and two used dessert spoons; a crumpled used napkin next to it and another crumpled napkin on the far side; an empty espresso cup with coffee stains; both wine glasses empty with a red residue at the bottom and smudges; the bottle empty; the basket empty with crumbs; many bread crumbs and two red wine rings on the wood; the candle has burnt down to a tiny stub right at the holder with pooled melted wax and a very low small flame. Slightly dimmer light. Hyperrealistic premium photograph, same warm low candle light, real natural textures, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "9:16",
+    "resolution": "2k",
+    "a_partir_de": "noche-alta-5 (job d148356f-084e-4cca-9826-6232a19c0c18)"
+   },
+   "lote": 2
+  },
+  "noche-alta-2": {
+   "archivo": "assets/momentos/noche-alta-2.webp",
+   "es": "Postre compartido y café, vertical",
+   "en": "Shared dessert and coffee, portrait",
+   "tamano": [
+    1086,
+    1921
+   ],
+   "bytes": 103228,
+   "sha256": "669e2f728162c23dd0cb329c10cbadcee8410432f88d7ae6f6d8013586045dcf",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "eaeb648f-e225-43f3-b81c-94aa1e51080f",
+    "prompt": "Edit this exact photograph. Keep the camera, lens, framing, table, chairs, background, bokeh, light direction and the exact position and size of both plates, both wine glasses, the wine bottle, the wicker basket, the candle holder and the main cutlery completely identical, so the two photos can be overlaid pixel to pixel. It is the same table later the same night. Remove the blank paper tent card. Change only this: dessert time: on the near plate one slice of baked cheesecake with berries, partly eaten, with two dessert spoons; the far plate has been replaced by an espresso cup on its saucer in the same place; a second espresso cup near the near glass; a little wine left in the glasses; the basket almost empty; several crumbs and one small wine ring on the wood; the candle is about one quarter of its original height, with a lot of melted wax. Hyperrealistic premium photograph, same warm low candle light, real natural textures, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "9:16",
+    "resolution": "2k",
+    "a_partir_de": "noche-alta-5 (job d148356f-084e-4cca-9826-6232a19c0c18)"
+   },
+   "lote": 2
+  },
+  "noche-alta-3": {
+   "archivo": "assets/momentos/noche-alta-3.webp",
+   "es": "El segundo plato, en plena cena, vertical",
+   "en": "The main course, mid dinner, portrait",
+   "tamano": [
+    1086,
+    1921
+   ],
+   "bytes": 98368,
+   "sha256": "b5661c0c99b713699979146b12c9473266c1e904d962899b31f1d8c4e74d93c6",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "3e967626-1a46-47b1-b455-5f40c9358c78",
+    "prompt": "Edit this exact photograph. Keep the camera, lens, framing, table, chairs, background, bokeh, light direction and the exact position and size of both plates, both wine glasses, the wine bottle, the wicker basket, the candle holder and the main cutlery completely identical, so the two photos can be overlaid pixel to pixel. It is the same table later the same night. Remove the blank paper tent card. Change only this: the main course is half eaten: on the near plate a grilled sliced beef sirloin, pink inside, with roast potatoes and rosemary, half eaten, with the fork and knife resting on the plate; on the far plate a half eaten grilled fish fillet; two pieces of bread left in the basket; wine in both glasses, one fuller than the other; the bottle half empty; a few bread crumbs on the wood; the candle is about half of its original height with wax drips. Hyperrealistic premium photograph, same warm low candle light, real natural textures, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "9:16",
+    "resolution": "2k",
+    "a_partir_de": "noche-alta-5 (job d148356f-084e-4cca-9826-6232a19c0c18)"
+   },
+   "lote": 2
+  },
+  "noche-alta-4": {
+   "archivo": "assets/momentos/noche-alta-4.webp",
+   "es": "Pan, vino y lo primero, vertical",
+   "en": "Bread, wine and the starter, portrait",
+   "tamano": [
+    1086,
+    1921
+   ],
+   "bytes": 98774,
+   "sha256": "f8a4d5e1661fff127e7bd0a41e5b2dea1b00befd80d9ec5e61f7d2c66bd6ac43",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "fd4582f1-e56b-4731-860e-e1bec9b27688",
+    "prompt": "Edit this exact photograph. Keep the camera, lens, framing, table, chairs, background, bokeh, light direction and the exact position and size of both plates, both wine glasses, the wine bottle, the wicker basket, the candle holder and the main cutlery completely identical, so the two photos can be overlaid pixel to pixel. It is the same table later the same night. Remove the blank paper tent card. Change only this: starters have just arrived: the basket is full of rustic sliced sourdough bread; red wine poured one third full in both glasses; on the near plate a fresh burrata with ripe tomato, basil and olive oil; on the far plate the same starter; the ivory napkins are unfolded and lie beside the plates; the candle is a little shorter, about four fifths of its original height, with one small wax drip. Hyperrealistic premium photograph, same warm low candle light, real natural textures, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "9:16",
+    "resolution": "2k",
+    "a_partir_de": "noche-alta-5 (job d148356f-084e-4cca-9826-6232a19c0c18)"
+   },
+   "lote": 2
+  },
+  "noche-alta-5": {
+   "archivo": "assets/momentos/noche-alta-5.webp",
+   "es": "Mesa para dos recién puesta, vertical",
+   "en": "Table for two, freshly set, portrait",
+   "tamano": [
+    1086,
+    1921
+   ],
+   "bytes": 74628,
+   "sha256": "7fb70d7d5a57590effc58fde9da5eb01b141d57579d31f6e668a4c6c081c8235",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d148356f-084e-4cca-9826-6232a19c0c18",
+    "prompt": "A restaurant table for two at night, before dinner, perfectly set and untouched: dark walnut wood table, two clean empty white ceramic plates each with a neatly folded ivory linen napkin, polished cutlery, two clean empty crystal wine glasses, a full unopened-looking dark wine bottle, a small basket spot left empty, one tall new ivory taper candle in a small aged brass holder in the centre with a calm lit flame. In the foreground, standing upright in front of the nearest plate, a small blank ivory paper tent card facing the camera, completely empty. Warm intimate low light, dark blurred restaurant background with soft amber bokeh, camera slightly above table height looking across the table, locked tripod. Tall vertical composition for a phone screen: the table fills the lower two thirds, calm dark space in the upper third. Hyperrealistic premium photograph, full-frame camera, 50mm lens, real natural textures and small imperfections, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "9:16",
+    "resolution": "2k"
+   },
+   "lote": 2
+  },
+  "noche-ancha-1": {
+   "archivo": "assets/momentos/noche-ancha-1.webp",
+   "es": "Sobremesa al final de la noche, horizontal",
+   "en": "The table at the end of the night, landscape",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 127360,
+   "sha256": "2c08ce925cd5f71ca9ea62af081a62c138430a84a2c13dd0c448bbdaab566020",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "eedd46c4-7f11-48eb-9adb-7c41d0eb11cf",
+    "prompt": "Edit this exact photograph. Keep the camera, lens, framing, table, chairs, background, bokeh, light direction and the exact position and size of both plates, both wine glasses, the wine bottle, the wicker basket, the candle holder and the main cutlery completely identical, so the two photos can be overlaid pixel to pixel. It is the same table later the same night. Remove the blank paper tent card. Change only this: the very end of a wonderful long dinner, everybody has just left: the near plate is empty with sauce smears, cake crumbs and two used dessert spoons; a crumpled used napkin next to it and another crumpled napkin on the far side; an empty espresso cup with coffee stains; both wine glasses empty with a red residue at the bottom and smudges; the bottle empty; the basket empty with crumbs; many bread crumbs and two red wine rings on the wood; the candle has burnt down to a tiny stub right at the holder with pooled melted wax and a very low small flame. Slightly dimmer light. Hyperrealistic premium photograph, same warm low candle light, real natural textures, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "a_partir_de": "noche-ancha-5 (job b08f9a3d-063b-4520-8fac-f649763f31a5)"
+   },
+   "lote": 2
+  },
+  "noche-ancha-2": {
+   "archivo": "assets/momentos/noche-ancha-2.webp",
+   "es": "Postre compartido y café, horizontal",
+   "en": "Shared dessert and coffee, landscape",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 127206,
+   "sha256": "2a121a57d58a97490ff0569ecc73a59e8c9a525e1706751e5b0a27df59e270bf",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "55fcf80a-0b4a-4eff-9433-85969eb0874f",
+    "prompt": "Edit this exact photograph. Keep the camera, lens, framing, table, chairs, background, bokeh, light direction and the exact position and size of both plates, both wine glasses, the wine bottle, the wicker basket, the candle holder and the main cutlery completely identical, so the two photos can be overlaid pixel to pixel. It is the same table later the same night. Remove the blank paper tent card. Change only this: dessert time: on the near plate one slice of baked cheesecake with berries, partly eaten, with two dessert spoons; the far plate has been replaced by an espresso cup on its saucer in the same place; a second espresso cup near the near glass; a little wine left in the glasses; the basket almost empty; several crumbs and one small wine ring on the wood; the candle is about one quarter of its original height, with a lot of melted wax. Hyperrealistic premium photograph, same warm low candle light, real natural textures, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "a_partir_de": "noche-ancha-5 (job b08f9a3d-063b-4520-8fac-f649763f31a5)"
+   },
+   "lote": 2
+  },
+  "noche-ancha-3": {
+   "archivo": "assets/momentos/noche-ancha-3.webp",
+   "es": "El segundo plato, en plena cena, horizontal",
+   "en": "The main course, mid dinner, landscape",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 141916,
+   "sha256": "b34eeb056ddb77d8708baeb39bd94b11672abe2acfd84c37cbe13c8db78be8e1",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f170b11e-0911-4d4b-91e9-e65f247927f5",
+    "prompt": "Edit this exact photograph. Keep the camera, lens, framing, table, chairs, background, bokeh, light direction and the exact position and size of both plates, both wine glasses, the wine bottle, the wicker basket, the candle holder and the main cutlery completely identical, so the two photos can be overlaid pixel to pixel. It is the same table later the same night. Remove the blank paper tent card. Change only this: the main course is half eaten: on the near plate a grilled sliced beef sirloin, pink inside, with roast potatoes and rosemary, half eaten, with the fork and knife resting on the plate; on the far plate a half eaten grilled fish fillet; two pieces of bread left in the basket; wine in both glasses, one fuller than the other; the bottle half empty; a few bread crumbs on the wood; the candle is about half of its original height with wax drips. Hyperrealistic premium photograph, same warm low candle light, real natural textures, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "a_partir_de": "noche-ancha-5 (job b08f9a3d-063b-4520-8fac-f649763f31a5)"
+   },
+   "lote": 2
+  },
+  "noche-ancha-4": {
+   "archivo": "assets/momentos/noche-ancha-4.webp",
+   "es": "Pan, vino y lo primero, horizontal",
+   "en": "Bread, wine and the starter, landscape",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 133592,
+   "sha256": "750ffa47b9af353dd56848d1f06ce98c4c76a398bbc57d517ea32cb46741abab",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "18908531-2e4e-41fa-8e18-96409a87ca1b",
+    "prompt": "Edit this exact photograph. Keep the camera, lens, framing, table, chairs, background, bokeh, light direction and the exact position and size of both plates, both wine glasses, the wine bottle, the wicker basket, the candle holder and the main cutlery completely identical, so the two photos can be overlaid pixel to pixel. It is the same table later the same night. Remove the blank paper tent card. Change only this: starters have just arrived: the basket is full of rustic sliced sourdough bread; red wine poured one third full in both glasses; on the near plate a fresh burrata with ripe tomato, basil and olive oil; on the far plate the same starter; the ivory napkins are unfolded and lie beside the plates; the candle is a little shorter, about four fifths of its original height, with one small wax drip. Hyperrealistic premium photograph, same warm low candle light, real natural textures, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "a_partir_de": "noche-ancha-5 (job b08f9a3d-063b-4520-8fac-f649763f31a5)"
+   },
+   "lote": 2
+  },
+  "noche-ancha-5": {
+   "archivo": "assets/momentos/noche-ancha-5.webp",
+   "es": "Mesa para dos recién puesta, horizontal",
+   "en": "Table for two, freshly set, landscape",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 110694,
+   "sha256": "7f4dc99cb8b7fdc31fc5834f10de5b690d0d62a3c0af44c655fd4ea078ac8180",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "b08f9a3d-063b-4520-8fac-f649763f31a5",
+    "prompt": "A restaurant table for two at night, before dinner, perfectly set and untouched: dark walnut wood table, two clean empty white ceramic plates each with a neatly folded ivory linen napkin, polished cutlery, two clean empty crystal wine glasses, a full unopened-looking dark wine bottle, a small basket spot left empty, one tall new ivory taper candle in a small aged brass holder in the centre with a calm lit flame. In the foreground, standing upright in front of the nearest plate, a small blank ivory paper tent card facing the camera, completely empty. Warm intimate low light, dark blurred restaurant background with soft amber bokeh, camera slightly above table height looking across the table, locked tripod. Wide horizontal composition, whole table visible, calm dark space in the upper third. Hyperrealistic premium photograph, full-frame camera, 50mm lens, real natural textures and small imperfections, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k"
+   },
+   "lote": 2
+  },
+  "servilleta": {
+   "archivo": "assets/momentos/servilleta.webp",
+   "es": "Servilleta de lino extendida, desde arriba (recorte)",
+   "en": "Spread linen napkin from above (cutout)",
+   "tamano": [
+    1100,
+    1100
+   ],
+   "bytes": 311826,
+   "sha256": "af1da418a74025048ac10746d3043d3b9ac14943bf0420fcb91cf8300126c457",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "0d5df46a-a24e-4632-aa00-98f5d33046e5",
+    "prompt": "One large square heavy natural linen napkin in warm ivory with a fine terracotta red stripe near each edge and a hand-stitched hem, laid flat and slightly draped over a round plate hidden completely underneath so that a soft round bulge is visible in the middle, gentle natural folds. Exact top-down overhead flat lay view, camera perfectly perpendicular, the napkin edges parallel to the image edges and all four corners inside the frame. Soft window light from the upper left. Isolated on a plain pure white seamless background, no cast shadow. Hyperrealistic premium photograph, full-frame camera, 50mm lens, real natural textures and small imperfections, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "54bc9bf7-6394-41a2-a59c-803c86d9804c"
+   },
+   "lote": 2
+  },
+  "vela": {
+   "archivo": "assets/momentos/vela.webp",
+   "es": "Vela de cera en portavelas de latón (recorte)",
+   "en": "Beeswax candle in a brass holder (cutout)",
+   "tamano": [
+    420,
+    1703
+   ],
+   "bytes": 49380,
+   "sha256": "1726b817f73f5ecea68af3ca098df959dd22b6f5f72c900b286e5459e5a9b7e4",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "1e14866a-7d5f-4e79-b7b7-36c8818406a3",
+    "prompt": "One tall brand new ivory beeswax pillar-taper candle, unlit, with a short dark burnt wick and a slightly melted concave top, very smooth straight cylindrical body about 5 cm thick with constant width from top to bottom, standing in a small low aged brass holder. Exact straight front view, camera perfectly level, no perspective, the candle is vertical and centred and fills most of the height. Soft warm side light from the left. Isolated on a plain medium grey seamless studio background, no cast shadow. Hyperrealistic premium photograph, full-frame camera, 50mm lens, real natural textures and small imperfections, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "9:16",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "ebe30c92-2b38-47de-a850-9309fdfd15f6"
+   },
+   "lote": 2
+  },
+  "vela-fondo-alto": {
+   "archivo": "assets/momentos/vela-fondo-alto.webp",
+   "es": "Mesa de nogal vacía por la noche, vertical",
+   "en": "Empty walnut table at night, portrait",
+   "tamano": [
+    1086,
+    1921
+   ],
+   "bytes": 50198,
+   "sha256": "cccbaa92778565f212023be1615adf3137c5e05f9d8ac3542bdba21449e40ea5",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "a39f1fd8-ee28-49f9-96f2-acc9de59d19f",
+    "prompt": "Empty dark walnut restaurant table surface at night seen from table height, nothing on it, very shallow depth of field, dark elegant restaurant behind completely out of focus with a few soft amber bokeh lights, large calm dark area in the centre. The near table edge fills the lower quarter. Hyperrealistic premium photograph, full-frame camera, 50mm lens, real natural textures and small imperfections, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "9:16",
+    "resolution": "2k"
+   },
+   "lote": 2
+  },
+  "vela-fondo-ancho": {
+   "archivo": "assets/momentos/vela-fondo-ancho.webp",
+   "es": "Mesa de nogal vacía por la noche, horizontal",
+   "en": "Empty walnut table at night, landscape",
+   "tamano": [
+    1920,
+    1086
+   ],
+   "bytes": 48716,
+   "sha256": "597aae1571d5186fbd77064440f89c2d93d3b48783cc2bd0b6c0c60b0ba2b511",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "a6067242-aea9-469f-977e-0569d5e1a567",
+    "prompt": "Empty dark walnut restaurant table surface at night seen from table height, nothing on it, very shallow depth of field, dark elegant restaurant behind completely out of focus with a few soft amber bokeh lights, large calm dark area in the centre. The near table edge fills the lower quarter. Hyperrealistic premium photograph, full-frame camera, 50mm lens, real natural textures and small imperfections, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k"
+   },
+   "lote": 2
   }
  }
 }

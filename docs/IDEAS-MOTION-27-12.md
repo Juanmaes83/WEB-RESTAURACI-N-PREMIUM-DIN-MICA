@@ -64,3 +64,17 @@ Tamaño orientativo: **S** pequeño, **M** medio, **L** grande.
 - **M6, E2 y E7:** tratan datos personales. Hace falta consentimiento y caducidad, y nada se envía solo.
 - **E1:** no decide sobre alérgenos. Los muestra y manda preguntar en sala.
 - **E5 y E6:** necesitan conexión en tiempo real, que hoy no usamos para esto.
+
+## Reparto en lotes (Juan, 27/12: «las 23 ideas por lotes supervisados»)
+
+Cada lote va en su PR, dormido, con CI en verde, auditoría de Muse y OK visual de Juan antes de fusionar. El siguiente empieza cuando el anterior está cerrado.
+
+| Lote | Piezas | Estado |
+|---|---|---|
+| 1 | H1 La Persiana, H2 Vaho, M3 Pizarra Viva, E1 La Cuenta al Revés | Fusionado (#345) y en el Studio (#347), dormido |
+| 2 · Antes y después de la cena | H3 La Sobremesa al Revés, M6 La Vela de tu Reserva, E2 Te Invito | En Preview: [`MOMENTOS-LOTE-2.md`](MOMENTOS-LOTE-2.md) |
+| 3 · Antojo | M1 La Última Croqueta, M4 Mordisco, E3 Antojo, M7 Se Oye Rico | Pendiente |
+| 4 · Las horas y los grupos | E4 Las Horas de la Casa, M2 Tirón de Mantel, H6 ¿Cuántos Sois? | Pendiente |
+| 5 · Volver | M5 Marcado a Fuego, E7 La Conserva, E8 El Retorno | Pendiente |
+| 6 · Marca y oficio | H4 La Cuchara, H5 Mundo en Miniatura, H7 Una Barra, Cien Años | Pendiente |
+| 7 · La calle y la mesa en tiempo real | H8 El Hilo de Humo, E5 Un Solo Mantel, E6 El Escaparate que Obedece | Pendiente; antes, un ensayo pequeño con dos móviles |
