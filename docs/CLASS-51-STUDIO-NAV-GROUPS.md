@@ -16,11 +16,11 @@ En móvil, el panel que se edita empezaba por debajo de la mitad de la pantalla.
   | Grupo | Pestañas |
   |---|---|
   | Empezar | Galería, Biblioteca, Proyecto |
-  | Efectos para tu web | Hero de portada, Momentos, Carta Viva (solo si están despiertos) |
+  | Efectos para tu web | Hero de portada, Momentos y Carta Viva (solo si están despiertos) y Motion |
   | Tu restaurante | Marca, Contenido, Media, Platos, Visita, Idiomas & Story, SEO · GEO |
   | Servicio | Reservas, Pedido, Bebidas |
   | Escaparates de la carta | Los 18 motores visuales |
-  | Ajustes | Módulos, Motion, Servicios |
+  | Ajustes | Módulos, Servicios |
 
 - **Buscador** que no distingue acentos. Intro va a la primera coincidencia.
 - **Pestaña nueva sin grupo:** sale en «Más», así que nunca se pierde.
