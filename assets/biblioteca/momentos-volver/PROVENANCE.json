@@ -1,0 +1,170 @@
+{
+ "descripcion": "Fotos hiperrealistas generadas con Higgsfield (27/12/2026) para el lote 5 de Momentos, «Volver». No son de un restaurante real. Postproceso propio: recorte del fondo, tamaño y WebP. En «tabla-diez-marcas» las quemaduras son las de la foto generada (salieron ocho), recolocadas en diez sitios iguales sobre la tabla sin marcar.",
+ "herramientas": "Higgsfield CLI",
+ "piezas": {
+  "tabla-roble": {
+   "archivo": "tabla-roble.webp",
+   "es": "Tabla redonda de roble sin marcar, desde arriba",
+   "en": "Blank round oak board, from above",
+   "tamano": [
+    1600,
+    1600
+   ],
+   "bytes": 495944,
+   "sha256": "075e8adce59220ffd8e2846816b5f5a077d5b0a7ccd498c06c06a0c0de8403e3",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d1c7d8ae-b45c-49d2-adc8-fbcbb2d7bcbc",
+    "prompt": "Top-down photograph, camera exactly perpendicular, of a thick round solid oak board lying on a very dark, almost black, soot-stained workshop table. The board is a perfect circle, exactly centered in the frame, diameter 74 percent of the frame width. The surface is one single smooth, clean, pale honey-coloured oak face with fine straight grain, completely blank: no marks, no engraving, no handle, no hole. Slightly rounded, naturally worn edge. Warm low side light from the upper left, a soft real shadow to the lower right, a few flecks of ash on the dark table. The table falls off to near black towards the borders. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark, no people.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "tabla-diez-marcas": {
+   "archivo": "tabla-diez-marcas.webp",
+   "es": "La misma tabla con diez hojas y unos cubiertos marcados a fuego",
+   "en": "The same board branded with ten leaves and cutlery",
+   "tamano": [
+    1600,
+    1600
+   ],
+   "bytes": 499390,
+   "sha256": "01a2861f6170a9beff0106e512937238cad08d9a85c73315adcd313e7ef99228",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "43b2baea-d457-4274-b7ac-8aeae6466438",
+    "prompt": "Keep this exact photograph: same camera, same round oak board in exactly the same position and size, same wood grain, same dark table, same light and shadow. The only change: the board has now been branded with a red-hot iron. Exactly ten identical slender olive-leaf marks are burnt into the wood, evenly spaced in one ring like a clock with ten hours (36 degrees apart, the first one exactly at the top), each leaf pointing radially outward from the centre of the board, each leaf solid, about twice as long as wide, pointed at both ends, with one fine unburnt central vein. In the empty middle of the ring, one larger burnt mark: a simple fork and knife crossed. All marks are real burns: slightly sunken, dark chocolate brown to black charred wood, uneven pressure, soft toasted halo around the edges, wood grain visible through them. Nothing else changes. Hyperrealistic photograph. No text, no letters.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "referencia": "tabla-roble.webp"
+   }
+  },
+  "tabla-ocho-marcas-v1": {
+   "archivo": "tabla-ocho-marcas-v1.webp",
+   "es": "La misma tabla con ocho hojas marcadas · variante: no la usa ninguna pieza, faltaban dos marcas",
+   "en": "The same board with eight brands · variant, not used",
+   "tamano": [
+    1600,
+    1600
+   ],
+   "bytes": 398438,
+   "sha256": "016cdd9f4998840a4137cc393603280af7856eba816736bb9d63cae7a497366d",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "43b2baea-d457-4274-b7ac-8aeae6466438",
+    "prompt": "Keep this exact photograph: same camera, same round oak board in exactly the same position and size, same wood grain, same dark table, same light and shadow. The only change: the board has now been branded with a red-hot iron. Exactly ten identical slender olive-leaf marks are burnt into the wood, evenly spaced in one ring like a clock with ten hours (36 degrees apart, the first one exactly at the top), each leaf pointing radially outward from the centre of the board, each leaf solid, about twice as long as wide, pointed at both ends, with one fine unburnt central vein. In the empty middle of the ring, one larger burnt mark: a simple fork and knife crossed. All marks are real burns: slightly sunken, dark chocolate brown to black charred wood, uneven pressure, soft toasted halo around the edges, wood grain visible through them. Nothing else changes. Hyperrealistic photograph. No text, no letters.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "referencia": "tabla-roble.webp"
+   }
+  },
+  "hierro-marcar": {
+   "archivo": "hierro-marcar.webp",
+   "es": "Hierro de marcar con la cabeza al rojo (recorte)",
+   "en": "Branding iron with a red-hot head (cut-out)",
+   "tamano": [
+    166,
+    1500
+   ],
+   "bytes": 33330,
+   "sha256": "3ca3cb515cdffd5b9cae39759570542eacb2494e37c04e32038bb5102f2e5a8c",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "68bec0aa-a78e-4c98-8bfa-97d3d43c772f",
+    "prompt": "A single hand-forged branding iron used to burn a mark into wood, photographed from above at an oblique angle as if it were pressed onto a surface below: at the very top of the image we see the back of its small head, a solid olive-leaf shaped iron plate, its rim glowing deep orange-red from heat; from the back of the head a dark forged square steel rod runs straight down the image towards the camera, slightly twisted in the middle, ending at the bottom in a turned, worn olive-wood handle with a brass ferrule. The whole tool is vertical, centered, complete and fully inside the frame, isolated on a transparent background. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark, no people.",
+    "aspect_ratio": "2:3",
+    "resolution": "2k"
+   }
+  },
+  "tarro-cena": {
+   "archivo": "tarro-cena.webp",
+   "es": "Tarro de conserva abierto con una mesa para dos en miniatura y etiqueta en blanco",
+   "en": "Open preserving jar holding a miniature table for two, blank label",
+   "tamano": [
+    1600,
+    1600
+   ],
+   "bytes": 332206,
+   "sha256": "ec771d6d942f1ffd786a8e3ebf15d9378e5ed9ebe3cbb31883d48ce44fdf776a",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "dda4f35f-7e59-4128-860e-3875f25f7bc6",
+    "prompt": "Front view, camera slightly above the rim, of one large wide-mouthed clear glass preserving jar standing on an old dark oak pantry shelf at night. The jar is OPEN: there is no lid and no cork, the thick round glass rim and the elliptical open mouth are clearly visible. The jar is exactly centered, 78 percent of the frame height. Inside the jar, in the middle, a perfectly real miniature scene: a tiny restaurant table for two with a white linen tablecloth, two tiny wooden chairs, two plates, two glasses of red wine and one lit candle, standing on a tiny wooden floor, everything photographed as if real, filling the jar with warm golden candlelight. On the lower third of the glass, below the miniature scene, a wide blank cream-coloured handmade paper label, straight, facing the camera, completely empty. Behind, very dark pantry with a few softly blurred jars. The borders fall off to near black. Real reflections and tiny bubbles in the glass. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark, no people.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "corcho-tapon": {
+   "archivo": "corcho-tapon.webp",
+   "es": "Tapón de corcho para el tarro (recorte de «corcho»)",
+   "en": "Cork stopper for the jar (cropped from “corcho”)",
+   "tamano": [
+    744,
+    436
+   ],
+   "bytes": 104526,
+   "sha256": "43eb1804d6e8dce7245fc7f34ed5db6ec86a0ad8724022a3f772633707ff62c0",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "16b34b9e-52e4-4133-a92d-bf0aabbc78ca",
+    "prompt": "One large tapered natural cork stopper for a wide-mouthed preserving jar, standing upright, seen from the front with the camera slightly above so that its circular top face is visible as a flat ellipse. The stopper is wider at the top and narrower at the bottom, about as wide as one and a half times its height, natural cork texture with pores and small cracks, warm soft light from below, isolated on a transparent background, complete, centered, no shadow. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark, no people.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "corcho": {
+   "archivo": "corcho.webp",
+   "es": "Corcho entero de tarro (recorte) · original del tapón",
+   "en": "Full cork (cut-out) · source of the stopper",
+   "tamano": [
+    744,
+    900
+   ],
+   "bytes": 204698,
+   "sha256": "1863bbe63b3c856b1c5aef3418ce6568d32a731ad4ad21adf664d6a64ddf1b47",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "16b34b9e-52e4-4133-a92d-bf0aabbc78ca",
+    "prompt": "One large tapered natural cork stopper for a wide-mouthed preserving jar, standing upright, seen from the front with the camera slightly above so that its circular top face is visible as a flat ellipse. The stopper is wider at the top and narrower at the bottom, about as wide as one and a half times its height, natural cork texture with pores and small cracks, warm soft light from below, isolated on a transparent background, complete, centered, no shadow. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark, no people.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "barra-pase": {
+   "archivo": "barra-pase.webp",
+   "es": "Barra de pase de piedra oscura vacía, desde arriba",
+   "en": "Empty dark stone pass counter, from above",
+   "tamano": [
+    1800,
+    1195
+   ],
+   "bytes": 279744,
+   "sha256": "c2fc79cfce9ca934fcc934333c179d86323f1854bf776b715609f0e5920153d2",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d8e106b4-b5fb-4c1c-b5dd-94b5b876da60",
+    "prompt": "Top-down photograph, camera exactly perpendicular, of an empty restaurant pass counter: one continuous slab of dark honed soapstone, almost black with faint grey veins, a few fine scratches, a barely visible dusting of flour and two or three tiny water drops. Even, dim light, slightly brighter in the centre, falling off to near black at the borders. Completely empty: no plates, no cloths, no cutlery, no objects. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark, no people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  },
+  "campana-plata": {
+   "archivo": "campana-plata.webp",
+   "es": "Campana de plata para plato, desde arriba (recorte)",
+   "en": "Silver cloche, from above (cut-out)",
+   "tamano": [
+    980,
+    1000
+   ],
+   "bytes": 241812,
+   "sha256": "36862da3b4e4c92f0ef3055f9176b81891d4ac30c9ee6ce84e6f98211c48dd60",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "3108ac4c-5df1-43cb-9d1d-2bad3db254fb",
+    "prompt": "One polished silver restaurant cloche, a perfectly round food dome with a small round knob handle in the centre, photographed from directly above, camera exactly perpendicular, so it appears as a perfect circle with the knob in the exact middle and a thin beaded rim around the edge. Old polished silver with fine scratches and soft realistic reflections of a dim warm kitchen, highlight from the upper left. Isolated on a transparent background, complete, centered, filling 92 percent of the frame, no shadow. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark, no people.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  }
+ }
+}
