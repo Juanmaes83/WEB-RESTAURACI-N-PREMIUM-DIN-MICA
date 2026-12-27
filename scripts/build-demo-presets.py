@@ -208,12 +208,29 @@ for top in sorted(os.listdir(P('assets'))):
                               "es": pz.get('es') or name, "en": pz.get('en') or name})
             found.append(e)
     if found: cat['familias']['motor-' + top] = found
+# ---------------------------------------------------------------- carpetas de la biblioteca con procedencia propia (27/12/2026)
+# Lo que se genera para un lote vive en su carpeta de assets/biblioteca con nombres claros y un PROVENANCE.json
+# (piezas: archivo, es, en, sha256, generacion). Las fotos entran como una familia más; los sonidos, en «sonidos».
+own = []
+for d in sorted(os.listdir(P('assets', 'biblioteca'))):
+    pj = P('assets', 'biblioteca', d, 'PROVENANCE.json')
+    if d.startswith('_') or not os.path.exists(pj): continue
+    own.append(d)
+    rows = []
+    for pid, z in load(pj)['piezas'].items():
+        rel = f"assets/biblioteca/{d}/{z['archivo']}"
+        sha = hashlib.sha256(open(P(rel), 'rb').read()).hexdigest()
+        assert sha == z['sha256'], f'{rel}: el archivo no es el de su procedencia'
+        rows.append({"id": f"{d}-{pid}", "es": z['es'], "en": z['en'], "file": rel, "sha256": sha, "origen": "biblioteca", "job": z['generacion']['job'],
+                     "modelo": z['generacion']['model'], "procedencia": f"assets/biblioteca/{d}/PROVENANCE.md", **({"bucle": z['bucle']} if z.get('bucle') else {})})
+    if d == 'sonidos': cat['sonidos'] = rows
+    else: cat['familias'][d] = rows
 cat['presets'] = {pid: {"file": f"presets/demo/{pid.upper()}.json", "modulos": sorted(p['config']['modules'])} for pid, p in P_.items()}
 json.dump(cat, open(P('assets', 'biblioteca', 'catalogo.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 
 for f, items in cat['familias'].items():
     d = P('assets', 'biblioteca', f)
-    if not os.path.isdir(d): continue
+    if not os.path.isdir(d) or f in own: continue  # las carpetas con PROVENANCE.json traen ya su PROVENANCE.md
     L = [f"# PROVENANCE · {f}", "", "Imágenes DEMO generadas con Nano Banana 2 (Higgsfield, `nano_banana_flash`). No son fotos de un restaurante real.",
          "Prompt exacto: `_procedencia/prompts-corregidos-y-descartes.json` si existe la entrada; si no, `_procedencia/manifiesto-plan.json`.",
          "Postproceso, URL y sha256 completos: `_procedencia/trabajos.json`.", "", "| id | job | sha256 (12) | prompt |", "|---|---|---|---|"]
@@ -221,4 +238,4 @@ for f, items in cat['familias'].items():
         src = 'corregido' if e['id'] in corr else 'manifiesto'
         L.append(f"| {e['id']} | `{e['job']}` | `{(e['sha256'] or '')[:12]}` | {src} |")
     open(os.path.join(d, 'PROVENANCE.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
-print(len(P_), 'presets ·', sum(len(v) for v in cat['familias'].values()), 'imágenes en el catálogo')
+print(len(P_), 'presets ·', sum(len(v) for v in cat['familias'].values()), 'imágenes y', len(cat.get('sonidos', [])), 'sonidos en el catálogo')

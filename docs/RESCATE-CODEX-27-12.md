@@ -1,6 +1,6 @@
 # Rescate de cinco mejoras de Codex (27/12/2026)
 
-**Estado:** PR en borrador. Falta CI en verde, auditoría de Muse y OK visual de Juan.
+**Estado:** fusionado el 27/12 en #350 (`fd5b438`), con CI 14/14, la auditoría de Muse y el OK visual de Juan de las 11:03. En Producción: se ve en los locales con esos módulos encendidos.
 
 Orden de Juan del 27/12. Las ramas eran del 15/12 y sus PR se cerraron sin fusionar ([inventario](INVENTARIO-RAMAS-27-12.md), punto 3). No se fusiona ninguna de esas ramas: el cambio útil se ha pasado a mano sobre el `main` de hoy.
 

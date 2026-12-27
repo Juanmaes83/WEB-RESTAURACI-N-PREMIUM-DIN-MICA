@@ -6177,8 +6177,288 @@
     "motor": "uncover",
     "origen": "motor"
    }
+  ],
+  "momentos-antojo": [
+   {
+    "id": "momentos-antojo-plato-con-migas",
+    "es": "Plato de gres con migas de croqueta (recorte)",
+    "en": "Stoneware plate with croquette crumbs (cutout)",
+    "file": "assets/biblioteca/momentos-antojo/plato-con-migas.webp",
+    "sha256": "5f23fe361b36864f6d320c437359bf93364af0b60be4a3b1662a30219986178f",
+    "origen": "biblioteca",
+    "job": "8fd86288-3799-4479-97ce-b4b21245b6d8",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-croqueta-1",
+    "es": "Croqueta de jamón, dorada (recorte)",
+    "en": "Ham croquette, golden (cutout)",
+    "file": "assets/biblioteca/momentos-antojo/croqueta-1.webp",
+    "sha256": "7295ae6d307efb147ead27da4c3054782c8943f1da3f11912e87823ffa665700",
+    "origen": "biblioteca",
+    "job": "ad78ea86-131a-4989-8aa6-6ef47b2bbbc6",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-croqueta-2",
+    "es": "Croqueta de jamón, alargada (recorte)",
+    "en": "Ham croquette, long (cutout)",
+    "file": "assets/biblioteca/momentos-antojo/croqueta-2.webp",
+    "sha256": "2df9d07d985c2035dd1ecec6ea9ec3e5a9b2351594f1641262f36fe499c51e05",
+    "origen": "biblioteca",
+    "job": "940533f6-6dbc-459c-8d49-08f57ecbe6dd",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-croqueta-3",
+    "es": "Croqueta de jamón, hecha a mano (recorte)",
+    "en": "Ham croquette, handmade (cutout)",
+    "file": "assets/biblioteca/momentos-antojo/croqueta-3.webp",
+    "sha256": "6052a055fce4d9f2ddbed00146b4056b28342211c630296c285a8fc2e59c5d86",
+    "origen": "biblioteca",
+    "job": "658c4c6a-b0d4-4131-b795-fb86aff4f78d",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-hamburguesa-entera",
+    "es": "Hamburguesa entera",
+    "en": "Whole burger",
+    "file": "assets/biblioteca/momentos-antojo/hamburguesa-entera.webp",
+    "sha256": "efab67e8764e835f1627b335ee3a63124056e694848bd9f55fa8b049303ae4f6",
+    "origen": "biblioteca",
+    "job": "f3d8a1cb-5f95-4b6b-b4c2-0c5a341a4fb1",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-hamburguesa-un-mordisco",
+    "es": "Hamburguesa con un mordisco",
+    "en": "Burger, one bite",
+    "file": "assets/biblioteca/momentos-antojo/hamburguesa-un-mordisco.webp",
+    "sha256": "67822594c6fad3871cb6f32d96584f73282a1ecddbd094a7fb4de8b7ee3439e7",
+    "origen": "biblioteca",
+    "job": "34c61796-0227-4c4d-8925-279302a803ba",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-hamburguesa-dos-mordiscos",
+    "es": "Hamburguesa con dos mordiscos",
+    "en": "Burger, two bites",
+    "file": "assets/biblioteca/momentos-antojo/hamburguesa-dos-mordiscos.webp",
+    "sha256": "3af323b75236bc96540f11386f2686777c0bfda80f6e8dd611ae1441ab5e50a9",
+    "origen": "biblioteca",
+    "job": "3afd4a32-896b-447e-9faa-059bb0feeaca",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-hamburguesa-ultimo-trozo",
+    "es": "Hamburguesa, último trozo",
+    "en": "Burger, last piece",
+    "file": "assets/biblioteca/momentos-antojo/hamburguesa-ultimo-trozo.webp",
+    "sha256": "4b268ff42209256d2889213a360a18462f00a9802865c20cba459960e7cd439b",
+    "origen": "biblioteca",
+    "job": "600f95ed-2ff6-4152-8bfd-b2e229302958",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-mini-hamburguesa-mordida",
+    "es": "Mini hamburguesa mordida",
+    "en": "Bitten mini burger",
+    "file": "assets/biblioteca/momentos-antojo/mini-hamburguesa-mordida.webp",
+    "sha256": "7a266e23754e54c01ab91d73214dc8bfe0c35d587d8b2470ec3baf61e9685cd0",
+    "origen": "biblioteca",
+    "job": "d1fad75d-3db4-4282-841a-636a8554940e",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-alcachofas-fritas",
+    "es": "Alcachofas fritas",
+    "en": "Fried artichokes",
+    "file": "assets/biblioteca/momentos-antojo/alcachofas-fritas.webp",
+    "sha256": "77dc9ed699d46209a3834a2fa8be72aed740aeb14a4fde89815e2116ac96e8fc",
+    "origen": "biblioteca",
+    "job": "d4e04a17-d7e3-464b-9bf4-18d56efecf0b",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-alcachofas-fritas-detalle",
+    "es": "Alcachofas fritas, muy de cerca",
+    "en": "Fried artichokes, close-up",
+    "file": "assets/biblioteca/momentos-antojo/alcachofas-fritas-detalle.webp",
+    "sha256": "0d0666daf1573f5aa472b6addb3bfe19958221e89b61eafba69a3258b2542e81",
+    "origen": "biblioteca",
+    "job": "764b7146-60ab-4956-bc7c-86ae7fc8444e",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-carrillera-al-vino",
+    "es": "Carrillera al vino tinto",
+    "en": "Beef cheek in red wine",
+    "file": "assets/biblioteca/momentos-antojo/carrillera-al-vino.webp",
+    "sha256": "602eee24ca54a1a3694e5cd22e272b024e158a1fb310d63bff5d75a72bd7d5dc",
+    "origen": "biblioteca",
+    "job": "4b118455-02ff-426b-8b63-ddc39fb875fa",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-carrillera-al-vino-detalle",
+    "es": "Carrillera al vino tinto, muy de cerca",
+    "en": "Beef cheek in red wine, close-up",
+    "file": "assets/biblioteca/momentos-antojo/carrillera-al-vino-detalle.webp",
+    "sha256": "c1f3f064b54311f4233355b4741218f5b13da0465c7d99abaee0e757d72a552e",
+    "origen": "biblioteca",
+    "job": "58c28f7f-d4b3-4ade-ac8f-a05195a116f9",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-gambas-al-ajillo",
+    "es": "Gambas al ajillo picante",
+    "en": "Spicy garlic prawns",
+    "file": "assets/biblioteca/momentos-antojo/gambas-al-ajillo.webp",
+    "sha256": "0b95ffe2a4ef6d40263a1875d044e5f03a6958bb23ba5ca697deb52945cb51c7",
+    "origen": "biblioteca",
+    "job": "caa154d8-80bc-4bc0-9b07-1f1d03c38f25",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-gambas-al-ajillo-detalle",
+    "es": "Gambas al ajillo picante, muy de cerca",
+    "en": "Spicy garlic prawns, close-up",
+    "file": "assets/biblioteca/momentos-antojo/gambas-al-ajillo-detalle.webp",
+    "sha256": "948990c7c980faad630f4f1b8eadc196969b9d39a2306d73c34cd3cb750e7a3b",
+    "origen": "biblioteca",
+    "job": "54885805-7ecc-4e7b-b7e3-d4d89e629892",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-ceviche-de-lubina",
+    "es": "Ceviche de lubina",
+    "en": "Sea bass ceviche",
+    "file": "assets/biblioteca/momentos-antojo/ceviche-de-lubina.webp",
+    "sha256": "e32da3835053417cbe7c68830d0619fa4eef8c6ba114c74d8d4b699852142e68",
+    "origen": "biblioteca",
+    "job": "9d755c5e-3686-4f3d-a096-daf63c9c485e",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-ceviche-de-lubina-detalle",
+    "es": "Ceviche de lubina, muy de cerca",
+    "en": "Sea bass ceviche, close-up",
+    "file": "assets/biblioteca/momentos-antojo/ceviche-de-lubina-detalle.webp",
+    "sha256": "1d93fafbca937469b96661651dde862c9ed584571a0a0bca3d7dd89e37db1b3f",
+    "origen": "biblioteca",
+    "job": "05fd5e71-d4c2-4632-bb3b-acff9ec732b3",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-hogaza-masa-madre",
+    "es": "Hogaza de masa madre",
+    "en": "Sourdough loaf",
+    "file": "assets/biblioteca/momentos-antojo/hogaza-masa-madre.webp",
+    "sha256": "ac14cceb5f824cae537a6a6dfe717488af0e84674af53764e2d846e561676a71",
+    "origen": "biblioteca",
+    "job": "0bddb310-590a-4b05-b541-df01292995e9",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-chuleta-a-la-brasa",
+    "es": "Chuleta a la brasa",
+    "en": "Rib steak over embers",
+    "file": "assets/biblioteca/momentos-antojo/chuleta-a-la-brasa.webp",
+    "sha256": "6318ad1e1b236798b8b190e868ef96b97f85f45ec81213d6e4a0cb979d6ab01b",
+    "origen": "biblioteca",
+    "job": "18617520-b7b7-4e74-9eea-72545bd2e2b1",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-antojo-arroz-caldoso-hirviendo",
+    "es": "Arroz caldoso de marisco hirviendo",
+    "en": "Soupy seafood rice at a boil",
+    "file": "assets/biblioteca/momentos-antojo/arroz-caldoso-hirviendo.webp",
+    "sha256": "cbd2d25e6deb8945f7dd5f4bca3bf055e5753eb73a26911b5b7ca62cc5927285",
+    "origen": "biblioteca",
+    "job": "1ef02af5-e6db-4bd9-a1f5-3db2d2c3323a",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-antojo/PROVENANCE.md"
+   }
   ]
  },
+ "sonidos": [
+  {
+   "id": "sonidos-pan-crujiente",
+   "es": "Corteza de pan que cruje",
+   "en": "Bread crust cracking",
+   "file": "assets/biblioteca/sonidos/pan-crujiente.mp3",
+   "sha256": "6e5f05c8bb5e150b4468b67e520a129c00485fe8e0908dc6b8350580480450d6",
+   "origen": "biblioteca",
+   "job": "001b96e5-8902-487e-b654-f2aa6e3aca9b",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    5.0
+   ]
+  },
+  {
+   "id": "sonidos-brasa-chisporroteo",
+   "es": "Carne chisporroteando en la brasa",
+   "en": "Meat sizzling over embers",
+   "file": "assets/biblioteca/sonidos/brasa-chisporroteo.mp3",
+   "sha256": "1576d190682c026279a25b40087911d8f53e6a4ee16dab4ad680b1dc113956e2",
+   "origen": "biblioteca",
+   "job": "ea5c5b03-7639-4164-af35-6a6f87b0599f",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    6.0
+   ]
+  },
+  {
+   "id": "sonidos-arroz-hirviendo",
+   "es": "Arroz caldoso hirviendo",
+   "en": "Rice at a rolling boil",
+   "file": "assets/biblioteca/sonidos/arroz-hirviendo.mp3",
+   "sha256": "450b44ff36efbf513f06c36d8a4ddd5cb7f01c51076cdf8c48d5247be777db2c",
+   "origen": "biblioteca",
+   "job": "72010e49-c5ce-414a-82bb-5eb75cea9375",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    6.0
+   ]
+  },
+  {
+   "id": "sonidos-mordisco-crujiente",
+   "es": "Un mordisco crujiente",
+   "en": "One crunchy bite",
+   "file": "assets/biblioteca/sonidos/mordisco-crujiente.mp3",
+   "sha256": "ba16b7cc24f0fbcb433a712a96d0d4315632dd8e8826a5e4cf43a6a766a30250",
+   "origen": "biblioteca",
+   "job": "68fe7d38-28f5-4d2d-9510-84af29d29244",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
+  }
+ ],
  "presets": {
   "demo-sushi": {
    "file": "presets/demo/DEMO-SUSHI.json",
