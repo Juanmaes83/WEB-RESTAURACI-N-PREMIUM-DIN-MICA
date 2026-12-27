@@ -4,7 +4,8 @@
 
    Qué hace, sin tocar las pestañas:
      · la barra pasa a UNA fila que se desliza en horizontal (las pestañas siguen siendo los
-       mismos botones, en el mismo orden, con el mismo `data-panel` y el mismo manejador);
+       mismos botones, con el mismo `data-panel` y el mismo manejador; con los efectos de la web
+       despiertos, van los primeros y se ven al abrir el Studio; dormidos, el orden no cambia);
      · a su derecha, «Secciones» abre una hoja con todas las pestañas AGRUPADAS (Empezar,
        Efectos para tu web, Tu restaurante, Servicio, Escaparates de la carta, Ajustes) y un buscador;
      · una pestaña nueva que llegue mañana sin grupo sale en «Más»: nunca se pierde;
@@ -19,17 +20,20 @@
   if(window.RestaurantStudioNavGroups)return;
   const GROUPS=[
     ['start','Empezar',['gallery','library','project']],
-    ['effects','Efectos para tu web',['hero-portada','momentos','carta-pop']],
+    ['effects','Efectos para tu web',['hero-portada','momentos','carta-pop','motion']],
     ['sales','Comercial',['sales-tools']],
     ['brand','Tu restaurante',['brand','content','media','dishes','producers','visit','class6','seo-geo']],
     ['service','Servicio',['reservations','order','beverages','operations','reviews']],
     ['engines','Escaparates de la carta',['synced-catalog','menuWall','composer','cellar','staged-plating','process-story','oven-to-box','oven-journey','doner-journey','uncover','conveyor','turntable','surface-swap','xray','loupe','relight','meter','anatomy','immersive-visit','memories']],
-    ['settings','Ajustes',['modules','motion','services']]
+    ['settings','Ajustes',['modules','services']]
   ];
   const OTHER=['other','Más'];
+  /* con los efectos despiertos, van delante también en la barra, no al final de cuarenta pestañas */
+  const AWAKE=['hero-portada','momentos','carta-pop'],FIRST=[...GROUPS[1][2],'gallery','library'];
+  const HINTS={'hero-portada':'La entrada de tu web, con movimiento','momentos':'Escenas con tu carta, tu horario y tu local','carta-pop':'Tu carta se toca y se convierte en plato','motion':'Cómo se mueven tus platos y cada sección'};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
-  let nav=null,wrap=null,trigger=null,count=null,sheet=null,search=null,body=null,observer=null,lastActive='';
+  let moved=false,nav=null,wrap=null,trigger=null,count=null,sheet=null,search=null,body=null,observer=null,lastActive='';
 
   const visible=b=>!!b.dataset.panel&&!b.hidden&&getComputedStyle(b).display!=='none';
   const tabs=()=>nav?[...nav.querySelectorAll('button[data-panel]')].filter(visible):[];
@@ -55,6 +59,7 @@
     #studio .snav-group h4{margin:0 0 8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--studio-muted,#767168);font-weight:600}
     #studio .snav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
     #studio .snav-go{min-height:44px;margin:0;text-align:left;padding:0 12px;border:1px solid var(--studio-line,#d6cfc1);border-radius:10px;background:#fbf9f4;color:#171714;font:inherit;font-size:13px;cursor:pointer}
+    #studio .snav-hint{display:block;margin-top:3px;font-size:11px;line-height:1.3;opacity:.72}#studio .snav-go:has(.snav-hint){padding-top:9px;padding-bottom:9px}
     #studio .snav-go[aria-current="page"]{background:#171714;color:#fff;border-color:#171714}
     #studio .snav-go:focus-visible{outline:2px solid #171714;outline-offset:2px}
     #studio .snav-none{margin:18px 0 0;font-size:13px;color:var(--studio-muted,#767168)}
@@ -66,6 +71,13 @@
     if(b.left>=n.left+4&&b.right<=n.right-30)return;
     const left=nav.scrollLeft+(b.left-n.left)-(n.width-b.width)/2;
     nav.scrollTo({left:Math.max(0,left),behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});
+  }
+  function lead(){
+    if(!AWAKE.some(p=>nav.querySelector(`:scope>button[data-panel="${p}"]`)))return;
+    const want=FIRST.map(p=>nav.querySelector(`:scope>button[data-panel="${p}"]`)).filter(Boolean);
+    if(want.every((b,i)=>nav.children[i]===b))return;
+    const held=nav.contains(document.activeElement)?document.activeElement:null;
+    nav.prepend(...want);held?.focus({preventScroll:true});if(!moved)nav.scrollLeft=0;
   }
   function syncCount(){if(count)count.textContent=String(tabs().length)}
 
@@ -79,12 +91,13 @@
     const held=body.contains(document.activeElement)?document.activeElement.dataset.snavGo:'';
     body.replaceChildren();let shown=0;
     buckets.forEach(({title,items},k)=>{
-      const hit=items.filter(b=>!q||fold(b.textContent).includes(q)||fold(title).includes(q));
+      const hit=items.filter(b=>!q||fold(b.textContent+' '+(HINTS[b.dataset.panel]||'')).includes(q)||fold(title).includes(q));
       if(!hit.length)return;
       const sec=el('section','snav-group');sec.dataset.snavGroup=k;
       const h=el('h4','',title);h.id=`snav-h-${k}`;sec.setAttribute('aria-labelledby',h.id);
       const grid=el('div','snav-grid');
       hit.forEach(b=>{const g=el('button','snav-go',b.textContent.trim());g.type='button';g.dataset.snavGo=b.dataset.panel;
+        if(HINTS[b.dataset.panel])g.append(el('span','snav-hint',HINTS[b.dataset.panel]));
         if(b.dataset.panel===cur)g.setAttribute('aria-current','page');g.addEventListener('click',()=>go(b.dataset.panel));grid.append(g);shown++});
       sec.append(h,grid);body.append(sec);
     });
@@ -143,16 +156,16 @@
     addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&!sheet.hidden){e.preventDefault();e.stopImmediatePropagation();close()}},true);
     /* pestañas que llegan después (cada motor añade la suya) y cambios de sección */
     observer=new MutationObserver(()=>{
-      syncCount();
+      lead();syncCount();
       const a=active(),p=a?.dataset.panel||'';
-      if(p&&p!==lastActive){lastActive=p;requestAnimationFrame(()=>reveal(a))}
+      if(p&&p!==lastActive){moved=moved||!!lastActive;lastActive=p;requestAnimationFrame(()=>reveal(a))}
       if(!sheet.hidden)render();
     });
     observer.observe(nav,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
     /* el Studio se cierra: la hoja también */
-    new MutationObserver(()=>{if(!document.body.classList.contains('studio-open'))close(false);else requestAnimationFrame(()=>reveal(active(),false))})
+    new MutationObserver(()=>{if(!document.body.classList.contains('studio-open'))close(false);else if(moved)requestAnimationFrame(()=>reveal(active(),false))})
       .observe(document.body,{attributes:true,attributeFilter:['class']});
-    syncCount();lastActive=active()?.dataset.panel||'';
+    lead();syncCount();lastActive=active()?.dataset.panel||'';
     document.documentElement.dataset.studioNavGroups='ready';
     return true;
   }

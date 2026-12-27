@@ -94,6 +94,9 @@ if(part('mundo')){
     await btn(p,'Subir').click();await p.waitForFunction(()=>momentos.mundo.state().p>.42,null,{timeout:30000});await shot(p,'mundo-nubes-1280');await quiet(p,'mundo');assert.equal((await st(p)).p,1);assert.equal(await text(p,'.mo-g-h'),'Paella de marisco');assert.match((await text(p,'.mo-g-precio')).replace(/\u00a0/g,' '),/19,50 € por persona · mínimo 2 personas/);assert.match(await text(p,'.mo-g-al'),/crustáceos, moluscos, pescado, sulfitos \(DEMO\)/);assert.match(await text(p,'.mo-src'),/no va en el plato/);
     await shot(p,'mundo-arriba-1280');await btn(p,'Reservar mesa').click();assert.match(await text(p,'#toast'),/No se envía nada/);await btn(p,'Volver a bajar').click();await p.waitForFunction(()=>momentos.mundo.state().p===0,null,{timeout:30000});assert.equal(await text(p,'.mo-g-h'),'Un campo amarillo');await clean(x);
   });
+  await ok('mundo · en un equipo lento (tres fotogramas por segundo) la subida dura parecido, no cinco veces más',async()=>{
+    const x=await open('?pieza=mundo',{init:()=>{window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),330);window.cancelAnimationFrame=clearTimeout}}),p=x.page;await awake(p);await p.waitForFunction(()=>document.getElementById('mundo').dataset.ready==='1',null,{timeout:30000});
+    await btn(p,'Subir').click();await p.waitForFunction(()=>momentos.mundo.state().p===1,null,{timeout:20000});await clean(x)});
   await ok('mundo · con el mando y el teclado se para donde se quiera',async()=>{
     const x=await open('?pieza=mundo'),p=x.page;await awake(p);const r=p.locator('.mo-range');await r.fill('50');await quiet(p,'mundo');assert.equal((await st(p)).p,.5);assert.equal((await st(p)).up,false);assert.equal(await r.getAttribute('aria-valuetext'),'Subiendo');await r.focus();await p.keyboard.press('End');await quiet(p,'mundo');assert.equal((await st(p)).up,true);assert.equal(await r.getAttribute('aria-valuetext'),'La mesa entera');await clean(x);
   });

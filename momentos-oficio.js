@@ -140,13 +140,16 @@
     }
     const lv=level(side,fill,ph=>words(ph),()=>[{up:false},{up:true}],sig);
     const show=()=>{const v=p>.7;if(v===up)return;up=v;words();live.textContent=v?`Es ${d.name}. ${price.textContent}`:'Entre la gente'};
+    /* la subida dura lo mismo en un móvil lento: cuenta el tiempo de verdad, no los fotogramas */
+    let tick=0;
     function fly(to){goal=to;auto=true;k.kick();if(still){p=to;show();mark();if(ready)frame(0,0)}}
     const mark=()=>{const q=Math.round(p*100);if(doc.activeElement!==range||auto)range.value=q;range.style.setProperty('--f',range.value+'%');range.setAttribute('aria-valuetext',p<.15?'A ras de arroz':p<.7?'Subiendo':'La mesa entera')};
     range.addEventListener('input',()=>{goal=range.value/100;auto=false;if(still||!ready){p=goal;show();mark();if(ready)frame(0,0)}k.kick()},sig);
     function place(){const t=topPx(section),tall=tallNow(),V=H-t;off=tall?[[0,t/2],[0,t/2]]:[[W*.10,t/2],[W*.185,t/2]];const b=1/(tall?Math.min(W*.97,V*1.02):Math.min(V*1.0,W*.60));cam=[{x:.5195,y:.5095,w:(tall?.082:.120)/W,r:-.10},{x:.5025,y:.4824,w:b,r:0}]}
     function frame(t,dt){
       const f=fit(c,null,GL?1.6:1.25);if(!f.w||!f.h||!ready)return false;if(f.w!==W||f.h!==H){W=f.w;H=f.h;place()}
-      if(dt&&p!==goal){if(auto){const s=dt/(goal?6.2:4.2);p=goal>p?Math.min(goal,p+s):Math.max(goal,p-s)}else{p+=(goal-p)*expo(dt,7);if(Math.abs(goal-p)<.002)p=goal}if(p===goal)auto=false;show();mark()}
+      const real=Math.min(.25,Math.max(dt,tick?t-tick:0));if(dt)tick=t;
+      if(dt&&p!==goal){if(auto){const s=real/(goal?6.2:4.2);p=goal>p?Math.min(goal,p+s):Math.max(goal,p-s)}else{p+=(goal-p)*expo(dt,7);if(Math.abs(goal-p)<.002)p=goal}if(p===goal)auto=false;show();mark()}
       const q=D.camera(p,cam[0],cam[1]),e=smooth(p),lo=1-e,sw=still?0:lo;q.x+=Math.sin(t*.13)*.0042*sw;q.y+=Math.cos(t*.17)*.0024*sw;q.w*=1+Math.sin(t*.21)*.03*sw;q.r+=Math.sin(t*.11)*.03*sw;const O=[mix(off[0][0],off[1][0],e),mix(off[0][1],off[1][1],e)];
       if(GL)GL.draw(tex,{uRes:[W,H],uOff:O,uCam:[q.x,q.y,q.w,q.r],uF0:MEN[0],uF1:MEN[1],uF2:MEN[2],uF3:MEN[3],uN1:NEST.near,uN2:NEST.men,uTilt:.78*lo*lo,uT:t%600,uP:p,uDof:lo,uLive:still?0:1-smooth(clamp(p*1.6))});else flat(q,O);
       section.dataset.quieto=p===goal?'1':'0';return still||(!GL&&p===goal)?false:undefined;
