@@ -41,6 +41,10 @@
 > **26/12 (14:15):** fusionada #342 (`8efeed9`) con la auditoría de Muse de las 14:09 y el OK visual de Juan de las 14:13. **Carta Viva** (Pop Clásico, Pop Editorial Premium, Editorial Gourmet y Cine Noir) está en main, dormida en Producción. Humo 15/15. #338 (hero en Studio) entra en conflicto con main y necesita ponerse al día, CI y auditoría nueva. Siguiente lote de la carta, cuando Juan lo pida: Atelier y Origen Premium.
 > **27/12, 09:20:** fusionada #346 (`077a279`) con humo 15/15. **Momentos en Studio** construido y dormido en la rama `momentos/studio`: cada local usa su nombre, horario, carta y precios, y el dueño cambia la pizarra desde el móvil. Tabla nueva `restaurant_board` aplicada solo en la base de ensayo; en Producción, nada. Falta CI oficial, auditoría de Muse y OK visual de Juan. Detalle: `docs/MOMENTOS-EN-STUDIO.md`.
 >
+> **27/12, 23:05:** **#362** (`7c00511`) y **#363** (`63ceab3`) fusionadas con la auditoría de Muse de las 22:55 (32/32 y 57/57) y el OK visual de Juan de las 22:56. En `main` y **dormidos**: el lote 6 de Momentos y el Studio móvil para el dueño y su equipo ([`STUDIO-MOVIL-ENTREGA.md`](STUDIO-MOVIL-ENTREGA.md)). Main en verde, Producción publicada en ese commit, humo 15/15 y las dos páginas apagadas en Chromium y WebKit. Seis variables de Preview borradas; solo queda la de la demo de inversores, a propósito. La tabla del Studio móvil está solo en el sandbox; base de Producción sin tocar.
+>
+> Pendiente del Studio móvil: entrar con cuenta real en la Preview (guardar y subir foto) y probarlo en un Android y un iPhone de verdad. Hasta entonces no se promete en la home. Esperan orden de Juan: lote 7, lote 6 en el Studio, visitas del club, votos en el servidor, Katana Viva y la home comercial.
+>
 > **27/12, noche:** **#361 fusionada** (`d9e3b24`) con la auditoría de Muse y el OK de Juan de las 21:43. **Lote 6 de Momentos construido y dormido**, en PR borrador: La Cuchara, Mundo en Miniatura y Una Barra, Cien Años ([`MOMENTOS-LOTE-6.md`](MOMENTOS-LOTE-6.md)). Fotos hiperrealistas nuevas en la biblioteca (704 imágenes en el catálogo). Falta la auditoría de Muse y el OK visual de Juan. Encargado a las 21:50 el **Studio móvil** para el profesional registrado ([`STUDIO-MOVIL.md`](STUDIO-MOVIL.md)): va después, en su propia rama. Siguen esperando orden: lote 7, lote 6 en el Studio, visitas del club, votos en el servidor, Katana Viva y la home comercial.
 >
 > **27/12, 21:35:** **#360 fusionada** (`1223cc3`) con la auditoría de Muse de las 21:28 (apta, 50/50) y el OK visual de Juan de las 21:29. Momentos, lote 5, en el Studio y en la web de cada local, en `main` y **dormido**: main en verde, Producción publicada en ese commit, humo 15/15 y la página de ensayo del lote sale apagada en Chromium y en WebKit. Variable `HEROES_WOW_TEST` de su Preview borrada; solo queda la de la demo de inversores, a propósito. Base de Producción sin tocar. Con esto, los lotes 1 a 5 de Momentos (diecisiete piezas) están en el Studio; Marcado a Fuego, solo como vista previa. Esperan orden de Juan: lotes 6 y 7, conectar las visitas del club, contar los votos en el servidor, Katana Viva y la home comercial.
@@ -92,8 +96,6 @@
 - Al cerrar cada sesión: actualizar este plan en la PR y proponer a Juan la fila para el registro del documento madre.
 
 Prompt único para cualquier IA: [`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`](PROMPT-CONTINUAR-CLAUDE-2026-12-20.md). En la primera sesión con Food Studio, Juan pega además el prompt de arranque del pack.
-
-> **27/12, noche · Studio móvil:** construido y dormido en la rama `studio/movil`, en PR borrador ([`STUDIO-MOVIL-ENTREGA.md`](STUDIO-MOVIL-ENTREGA.md)). Carta, pizarra, fotos, web, servicio y ajustes desde el teléfono, con permisos por rol, registro y deshacer. Tabla nueva solo en el sandbox. Falta: móvil real Android e iPhone, auditoría de Muse y OK visual de Juan.
 
 ## 1. Niveles de evidencia (usarlos siempre)
 

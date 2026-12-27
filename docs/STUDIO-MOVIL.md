@@ -1,6 +1,6 @@
 # Studio móvil para el profesional registrado
 
-Aprobado por Juan el 27/12/2026 (21:30) y encargado el 27/12/2026 (21:50): construirlo en Preview dormida, después del lote 6 de Momentos, en su propia rama y su propia PR. **Estado: encargado, sin construir.**
+Aprobado por Juan el 27/12/2026 (21:30) y encargado el 27/12/2026 (21:50): construirlo en Preview dormida, después del lote 6 de Momentos, en su propia rama y su propia PR. **Estado: construido, fusionado en #363 el 27/12/2026 y dormido.** Qué hace y cómo se comprueba: [`STUDIO-MOVIL-ENTREGA.md`](STUDIO-MOVIL-ENTREGA.md). Falta probarlo en un Android y un iPhone de verdad.
 
 ## Qué es
 
