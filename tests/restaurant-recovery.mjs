@@ -10,8 +10,8 @@ try{
   const id=randomUUID(), file=randomUUID(), other=randomUUID();
   const media=join(root,id), row=join(root,'row.json'), target=join(root,'isolated');
   const photo=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64');
-  const dish={price:'€19',cloudPath:id+'/'+file};
-  const snapshot={schemaVersion:5,media:{hero:{cloudPath:dish.cloudPath}},menu:{dishes:[dish]}};
+  const dish={name:'Arroz',price:'€19',cloudPath:id+'/'+file};
+  const snapshot={projectId:id,version:2,schemaVersion:5,media:{hero:{cloudPath:dish.cloudPath}},menu:{dishes:[dish]}};
   const save=()=>writeFile(row,JSON.stringify({id,version:2,snapshot}));
   await mkdir(media);
   await save();
@@ -23,6 +23,15 @@ try{
   const second=randomUUID();
   snapshot.menu.dishes.push({price:'€12',cloudPath:id+'/'+second});
   await writeFile(join(media,second),Buffer.concat([photo,Buffer.from('second')]));
+  await save();
+  snapshot.projectId=other;
+  await save();
+  await assert.rejects(recover(row,media,target),/Proyecto incoherente/);
+  snapshot.projectId=id;
+  snapshot.version=1;
+  await save();
+  await assert.rejects(recover(row,media,target),/Revisión incoherente/);
+  snapshot.version=2;
   await save();
   const original=JSON.parse(await readFile(row));
   const started=performance.now();
@@ -48,6 +57,12 @@ try{
   await assert.rejects(recover(row,media,target),/Medio inválido/);
   assert.deepEqual(await readFile(join(target,id,file)),photo);
   assert.equal(await readFile(neighbour,'utf8'),'another restaurant');
+  // Copias antiguas, sin proyecto ni revisión dentro: se siguen admitiendo.
+  delete snapshot.projectId;
+  delete snapshot.version;
+  dish.cloudPath=id+'/'+second;
+  await save();
+  await recover(row,media,join(root,'legacy'));
   console.log('PASS isolated recovery, image, price, no overwrite, missing, cross-project and symlink');
 }finally{
   await rm(root,{recursive:true,force:true});

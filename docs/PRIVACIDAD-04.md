@@ -41,3 +41,9 @@ Pruebas con Node y Chromium, en serie, con la ejecución ordinaria y con --impor
 El laboratorio intercepta Maps. Cero solicitudes al rechazar, una por activación explícita, retirada por teclado y en móvil, recarga sin iframe. La carta completa a 390 × 844 muestra dirección y permite abrir la ficha tras rechazar. Se observaron solicitudes a cdn.jsdelivr.net, fonts.googleapis.com y d8j0ntlcm91z4.cloudfront.net. La prueba registra intentos, no certifica que los recursos remotos hayan llegado ni evalúa todas las rutas. Contrato de mapas 41/41 e inventario estático correctos. Revisar 04-publico.png, 04-carta.png y el vídeo del laboratorio.
 
 Pendientes de producto: clasificar proveedores y decidir alojamiento de recursos, responsables, conservación, licencias, presupuesto por local y necesidad de evaluación de impacto. Revisar los demás servicios y la integración completa con red funcional. No publicar. Para revertir esta entrega recuperar el estado 00a2a68 mediante revert del commit de esta ficha.
+
+## 27 de diciembre · Redes y reseñas, rescatado de #192
+
+- Un enlace de red social o de reseñas con usuario o contraseña dentro (`https://alguien:clave@…`) se descarta. Si la dirección propia de reseñas no vale, se usa la primera plataforma válida.
+- Cada enlace dice a qué web lleva y que se abre en otra pestaña, y no envía desde qué página se llega.
+- Sin peticiones a esas webs hasta que la persona pulsa. Prueba: `node tests/social-links-privacy-e2e.mjs`.

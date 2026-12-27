@@ -1,6 +1,6 @@
 # Momentos · lote 3: «Antojo»
 
-27/12/2026. Tercer lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción.
+27/12/2026. Tercer lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. PR #351: Muse la da por apta (16/16) y Juan da el OK visual y de los sonidos el 27/12 a las 11:03. La variable se borra al fusionar: para volver a enseñarlo hay que crearla en la Preview de otra rama.
 
 Página de ensayo: `momentos-antojo.html` (`noindex`, datos ficticios). Los botones no envían nada.
 
@@ -37,7 +37,6 @@ Cada archivo lleva encargo, trabajo y huella en su `PROVENANCE.json`. `catalogo.
 
 ## Lo que falta
 
-- **El sonido hay que juzgarlo de oído.** Está medido (nivel, bucle sin salto, forma de la onda), pero nadie lo ha escuchado todavía.
 - **El sonido no se ha probado en Safari:** el WebKit de pruebas en Windows no trae audio. Falta un iPhone de verdad.
 - **No está en el Studio.** Ningún local puede ponerlas aún en su web.
 - Para un local real, Mordisco necesita cuatro fotos de su plato y Antojo dos por plato (entera y de cerca).

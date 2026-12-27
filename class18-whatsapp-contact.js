@@ -103,7 +103,12 @@
     a.setAttribute('aria-label', config.label);
     if (url) {
       a.href = url;
-      if (config.openInNewTab) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.referrerPolicy = 'no-referrer';
+      a.rel = 'noopener noreferrer';
+      if (config.openInNewTab) a.target = '_blank';
+      const notice = config.openInNewTab ? 'WhatsApp, se abre en una pestaña nueva' : 'Abrir WhatsApp';
+      a.setAttribute('aria-description', notice);
+      a.title = notice;
     } else {
       a.href = '#'; a.setAttribute('aria-disabled', 'true');
       a.addEventListener('click', (e) => e.preventDefault());
@@ -118,7 +123,11 @@
     if (config.showPrompt && promptOpen) {
       const prompt = el('div', 'wa-prompt');
       const close = el('button', 'wa-prompt-close', '×'); close.type = 'button'; close.setAttribute('aria-label', 'Cerrar mensaje');
-      close.addEventListener('click', () => { promptOpen = false; render(); });
+      close.addEventListener('click', () => {
+        promptOpen = false;
+        render();
+        mount.querySelector('.wa-launcher')?.focus({ preventScroll: true });
+      });
       prompt.append(close, el('span', 'wa-mini', config.eyebrow), el('strong', '', config.title), el('p', '', config.body));
       if (config.availability) prompt.appendChild(el('small', '', config.availability));
       stage.appendChild(prompt);

@@ -14,7 +14,7 @@ Orden de Juan del 27/12: «todo lo desarrollado debe quedar completado, subido y
 
 | Rama | Qué es | Falta |
 |---|---|---|
-| `hero/en-studio` (#338) | «Hero de portada» en el Studio | Con Muse (10:22) y OK visual de Juan (10:23): se fusiona al quedar en verde |
+| `hero/en-studio` (#338) | «Hero de portada» en el Studio | Fusionada el 27/12 (`95e91b3`) |
 | `momentos/lote-2` (#348) | Tres piezas nuevas de las 23 ideas | Fusionada el 27/12 (`482258f`) |
 
 ## 2. No se fusionan: las tres que nombra la orden (4 ramas)
@@ -28,7 +28,7 @@ Orden de Juan del 27/12: «todo lo desarrollado debe quedar completado, subido y
 
 ## 3. Desarrollado, útil y sin fusionar: conviene rescatarlo (5)
 
-Mejoras pequeñas de Codex del 15/12. Sus PR se cerraron sin fusionar. No se fusionan esas ramas, porque son antiguas: se pasa el cambio a mano a **una PR nueva desde `main`**, con sus pruebas.
+**27/12: rescatadas en una PR nueva, ver [`RESCATE-CODEX-27-12.md`](RESCATE-CODEX-27-12.md).** Mejoras pequeñas de Codex del 15/12. Sus PR se cerraron sin fusionar. No se fusionan esas ramas, porque son antiguas: se pasa el cambio a mano a **una PR nueva desde `main`**, con sus pruebas.
 
 | Rama | Qué aporta que hoy no está en `main` |
 |---|---|
