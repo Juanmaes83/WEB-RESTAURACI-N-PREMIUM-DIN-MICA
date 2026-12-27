@@ -1,6 +1,6 @@
 # Momentos en Studio y en la web de cada local (27/12/2026)
 
-Orden de Juan (27/12 09:01): llevar La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés al Studio, con los datos de cada restaurante y la pizarra cambiando desde el móvil del dueño. **Estado: dormido.** Lote 1 fusionado el 27/12 en #347. Lotes 2 y 3 (siete piezas más) fusionados el 27/12 en #352. Lote 4 (Las Horas de la Casa, Tirón de Mantel y ¿Cuántos Sois?), en #356, fusionada el 27/12 (`6244696`). Producción sigue igual. Las piezas en sí están en [`MOMENTOS.md`](MOMENTOS.md), [`MOMENTOS-LOTE-2.md`](MOMENTOS-LOTE-2.md), [`MOMENTOS-LOTE-3.md`](MOMENTOS-LOTE-3.md) y [`MOMENTOS-LOTE-4.md`](MOMENTOS-LOTE-4.md).
+Orden de Juan (27/12 09:01): llevar La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés al Studio, con los datos de cada restaurante y la pizarra cambiando desde el móvil del dueño. **Estado: dormido.** Lote 1 fusionado el 27/12 en #347. Lotes 2 y 3 (siete piezas más) fusionados el 27/12 en #352. Lote 4 (Las Horas de la Casa, Tirón de Mantel y ¿Cuántos Sois?), en #356, fusionada el 27/12 (`6244696`). Lote 5 (Marcado a Fuego, La Conserva y El Retorno), en la rama `momentos/studio-5`, en borrador, por orden de Juan (27/12 20:27). Producción sigue igual. Las piezas en sí están en [`MOMENTOS.md`](MOMENTOS.md), [`MOMENTOS-LOTE-2.md`](MOMENTOS-LOTE-2.md), [`MOMENTOS-LOTE-3.md`](MOMENTOS-LOTE-3.md), [`MOMENTOS-LOTE-4.md`](MOMENTOS-LOTE-4.md) y [`MOMENTOS-LOTE-5.md`](MOMENTOS-LOTE-5.md).
 
 ## Qué hace el dueño
 - **Studio › Momentos:** elige qué piezas enseña su web, ve cada una con SU proyecto y lee qué es suyo, qué pone la plataforma y qué falta.
@@ -24,17 +24,22 @@ Orden de Juan (27/12 09:01): llevar La Persiana, Vaho, Pizarra Viva y La Cuenta 
 | Las Horas de la Casa | Los momentos del día en que abre, según su horario, con los platos que elija o los que reconozca su carta | Sin horario, o con menos de dos momentos, no se enseña. Una franja que se pisa con otra se avisa. No dice mesas libres: la web no las sabe hora a hora. Fuera de los momentos dice «La cocina descansa» solo si su horario está cerrado; si no, «Entre horas» |
 | Tirón de Mantel | Los platos de mediodía y de noche, elegidos por el dueño, y las horas de su horario o escritas aquí | Sin platos en los dos turnos, no se enseña. Sin turnos separados en el horario, pide las horas |
 | ¿Cuántos Sois? | El grupo más grande, sus salas con aforo, el menú de grupo y un correo o teléfono, todo escrito por el dueño | Sin aforo o sin contacto, no se enseña. Sin salas no se dice en cuál cabe. Un precio que no es cerrado no se suma |
+| Marcado a Fuego | Las visitas para el premio, el premio y cómo se recoge | **Solo se prepara y se ve en el Studio: no sale en ninguna web.** El club cuenta puntos de pedidos, no visitas, y no puede entregar ese premio. Las visitas de la vista previa llevan «Visitas de ejemplo» |
+| La Conserva | Los platos de su carta y lo que propone al año, escrito por el dueño | Sin nombre o sin platos, no se enseña. Sin propuesta, al abrirse solo pregunta si repiten |
+| El Retorno | Los platos que el dueño ha ocultado en Platos («Visible en menú» sin marcar), con foto; hasta cuándo estuvieron; el WhatsApp o correo que recibe los votos | Con menos de dos platos, o sin por dónde votar, no se enseña. Un plato que sigue en la carta no se pide que vuelva. Sin el recuento de todos no sale ningún número. Sin fecha no se anuncia el que vuelve |
 
 **Lo que no es del local se dice.** Croqueta, Mordisco y las fotos de plataforma de Se Oye Rico llevan «Imagen orientativa» en la web, igual que Las Horas y ¿Cuántos Sois?, siempre, y el Tirón si en la mesa hay platos de la plataforma o platos que solo se sirven en uno de los turnos, y el Studio lo explica al dueño. Los sonidos son grabaciones de la plataforma. Un plato agotado no sale en ninguna pieza nueva.
 
 Alérgenos: siempre como los escribió el local o «pregunta en sala». La pizarra lo dice siempre.
 
 ## En la web
-Persiana arriba (la portada queda oculta, no borrada; hay opción de dejar las dos). Las Horas, Vaho, Antojo, el Tirón y Pizarra antes de la carta; La Cuenta, La Croqueta, Mordisco y Se Oye Rico, después; Te Invito, ¿Cuántos Sois? y La Sobremesa, antes de reservar. La Sobremesa puede abrir la web si no está La Persiana: nunca hay dos portadas. Los botones usan la reserva, la carta y el pedido que la web ya tiene. **La Cuenta no pasa todavía las personas ni los platos a la reserva**: el botón solo la abre. En la versión inglesa no se montan: están escritas en español.
+Persiana arriba (la portada queda oculta, no borrada; hay opción de dejar las dos). Las Horas, Vaho, Antojo, el Tirón y Pizarra antes de la carta; La Cuenta, La Croqueta, Mordisco y Se Oye Rico, después, y El Retorno el último de ese grupo; Te Invito, ¿Cuántos Sois? y La Sobremesa, antes de reservar. La Sobremesa puede abrir la web si no está La Persiana: nunca hay dos portadas. Los botones usan la reserva, la carta y el pedido que la web ya tiene. **La Cuenta no pasa todavía las personas ni los platos a la reserva**: el botón solo la abre. En la versión inglesa no se montan: están escritas en español.
 
 - **Reserva:** La Sobremesa pasa el nombre y la hora; «mesa para dos» de Te Invito pasa el día, la hora y dos personas. Solo entra lo que la reserva ofrece; si algo no cabe, un aviso le dice al cliente qué elegir. El cliente revisa y envía allí.
 - **Lote 4:** Las Horas y el Tirón pasan la hora a la reserva; ¿Cuántos Sois?, las personas. Si la reserva no ofrece esa hora, se dice.
 - **Grupos grandes:** por encima de lo que admite la reserva, el botón abre el correo, el WhatsApp o el teléfono del local con el mensaje escrito. Lo envía el cliente: desde la web no sale nada ni queda guardado. El WhatsApp y el teléfono son los que la web ya enseña, si el dueño no escribe otro contacto aquí.
+- **La Conserva** solo sale a quien abre el código de la mesa (enlace o QR del Studio, acabado en `#tarro`) o a quien ya guarda un tarro en ese navegador. El cliente elige el plato. Se guardan la fecha y el plato, solo allí: ni el restaurante ni la plataforma reciben nada. Hasta las cinco de la madrugada cuenta el día anterior.
+- **El Retorno:** «Que vuelva» abre WhatsApp o el correo con el voto escrito. Lo envía el cliente, y la página dice que cuenta cuando lo envía. Los votos los cuenta el dueño, que decide qué plato vuelve y qué día.
 - **Pedido:** si el local lo tiene encendido, los botones añaden el plato. Si no, en su lugar sale «Reservar mesa».
 - **La invitación** va detrás de la `#` del enlace: no llega a ningún servidor ni se guarda. Quien la abre no ve el precio.
 - **La Vela** guarda en ese navegador, hasta el día siguiente a la cena, el nombre de pila, el día, la hora, las personas y la referencia. Ni correo ni teléfono. Se anula con la misma anulación de la reserva; si no la acepta, la vela sigue encendida y lo dice.
@@ -42,6 +47,8 @@ Persiana arriba (la portada queda oculta, no borrada; hay opción de dejar las d
 ### Límites que conviene saber
 - La vela **no sigue al cliente a otro móvil** ni sabe si el restaurante cambia la reserva después. Para eso hace falta un enlace privado por reserva, que no existe.
 - Cambiar la hora y avisar de un retraso no se ofrecen: la reserva no los recibe todavía desde la web.
+- El código de la mesa es el mismo para todas las mesas: cualquiera que tenga el enlace puede guardar un tarro. Por eso la web **no comprueba la visita**, y el Studio se lo dice al dueño antes de que prometa algo.
+- El Retorno no puede impedir que una persona escriba dos veces. «Un voto por persona» necesita el servidor.
 - Si el local reserva por un enlace externo, el nombre y la hora no viajan.
 - El motor de reservas gana un aviso interno en la página y dos funciones (`prefill` y `cancel`). Con Momentos dormido nadie las usa.
 
@@ -59,6 +66,6 @@ La tabla está aplicada **solo en la base de ensayo**, no en Producción. Allí 
 
 ## Pruebas
 - `tests/momentos-pizarra-pg.mjs`: 9, con la candidata sobre las migraciones reales (permisos, roles, conflicto, día en la hora del local, Producción dormida).
-- `tests/momentos-studio-e2e.mjs`: 138, en dieciocho partes. A las siete del lote 1 se suman lotes, hambre, noche, cita, movil2 y estudio2 (lotes 2 y 3), y datos4, horas4, grupos, movil4 y estudio4 (lote 4).
+- `tests/momentos-studio-e2e.mjs`: 177, en veintitrés partes. A las siete del lote 1 se suman lotes, hambre, noche, cita, movil2 y estudio2 (lotes 2 y 3), y datos4, horas4, grupos, movil4 y estudio4 (lote 4), y datos5, tarro5, retorno5, movil5 y estudio5 (lote 5).
 - `tests/momentos-e2e.mjs`: las 26 del lote 1.
 - Repasado además en WebKit, el motor de Safari, en 390 y 1440 px. **No comprobado en un iPhone o Android reales, ni en Firefox.**

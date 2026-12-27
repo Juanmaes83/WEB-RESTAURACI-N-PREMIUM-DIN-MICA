@@ -17,9 +17,18 @@
   const W=window.MomentosWeb,note=document.getElementById('vacio');let S=null;try{S=window.parent!==window&&window.parent.RestaurantStudioConfig||null}catch{}
   if(!S||!await W.serverOn(true)){note.textContent='Vista previa no disponible en este entorno.';document.documentElement.dataset.vista='asleep';return}
   let inst=null,turn=0,last='',climate;
-  const TXT={reserve:'Vista previa: aquí se abre tu reserva.',menu:'Vista previa: aquí se baja a tu carta.',order:'Vista previa: aquí se añaden estos platos al pedido.',add:'Vista previa: aquí se añade al pedido.','reserve-two':'Vista previa: aquí se abre tu reserva, para dos y con ese día.',tell:'Vista previa: aquí se envía el mensaje, desde el móvil de quien contesta.',cancel:'Vista previa: aquí se anula la reserva.',quote:'Vista previa: aquí se abre el correo, WhatsApp o el teléfono de tu local. Lo envía el cliente.'};
+  const TXT={reserve:'Vista previa: aquí se abre tu reserva.',menu:'Vista previa: aquí se baja a tu carta.',order:'Vista previa: aquí se añaden estos platos al pedido.',add:'Vista previa: aquí se añade al pedido.','reserve-two':'Vista previa: aquí se abre tu reserva, para dos y con ese día.',tell:'Vista previa: aquí se envía el mensaje, desde el móvil de quien contesta.',cancel:'Vista previa: aquí se anula la reserva.',quote:'Vista previa: aquí se abre el correo, WhatsApp o el teléfono de tu local. Lo envía el cliente.',vote:'Vista previa: aquí se abre el mensaje con el voto escrito. Lo envía el cliente.'};
   /* la vela necesita una reserva: aquí, una inventada a cuatro noches */
   const demoBooking=tz=>{const C=MomentosCenaDatos,t=C.wall(new Date(),tz);return {name:'Marta',people:2,date:C.plus(t.date,4),time:'21:00',created:new Date(Date.now()-7*864e5).toISOString(),status:'confirmed'}};
+  /* lote 5: visitas y tarro de ejemplo, en la memoria de esta vista. No se guarda nada en el navegador */
+  const lote5=(kind,p,show)=>{
+    if(kind!=='fuego'&&kind!=='conserva')return {};
+    const C=MomentosCenaDatos,tz=p[kind].opts.tz,today=C.wall(new Date(),tz).date;
+    if(kind==='fuego'){const g=p.fuego.opts.goal,n=show==='llena'?g:show==='una'?g-1:Math.ceil(g*.6),visits=Array.from({length:n},(_,i)=>({id:'v'+i,date:C.plus(today,-3-(n-1-i)*17)}));
+      return {visits,seen:n-1,stamp:'Visitas de ejemplo.',demo(){visits.push({id:'v'+visits.length,date:today});window.vista.update({visits})}}}
+    const mem=new Map(),storage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>{mem.set(k,String(v))},removeItem:k=>{mem.delete(k)}},V=MomentosVolverDatos,dish=p.conserva.opts.dishes[0],ago=show==='abierto'?-366:0;
+    if(show==='cerrado'||show==='abierto')V.store(storage,'vista',V.make({date:C.plus(today,ago),people:2,dish},new Date(),tz));
+    return {id:'vista',storage,visit:{date:today},stamp:'Visita de ejemplo.'}};
   const readCode=()=>/^#i=/.test(location.hash)?location.hash.slice(3):null;let args=null;
   addEventListener('hashchange',()=>{if(args?.[0]==='invito')window.vistaDraw(...args)});
   let box=null,tt=0;const say=t=>{box??=Object.assign(document.createElement('div'),{className:'mo-toast'});box.textContent=t;document.body.append(box);clearTimeout(tt);tt=setTimeout(()=>box.remove(),3600)};
@@ -30,7 +39,7 @@
     const p=MomentosLocal.plan(S.previewSnapshot?.()||S.snapshot()),X=p[kind],key=JSON.stringify([kind,X.ready,X.opts,X.base,opt,code]);if(key===last)return;last=key;
     inst?.destroy();inst=null;const old=document.getElementById('pieza'),s=document.createElement('section');s.id='pieza';old.replaceWith(s);
     s.hidden=!X.ready;note.hidden=X.ready;if(!X.ready){note.textContent=X.notes.find(n=>!n.ok)?.text||'Faltan datos.';document.documentElement.dataset.vista='falta';return}
-    const next=await W.mountPiece(s,kind,p,{action:k=>say(TXT[k]||''),climate:SKY[opt.sky],code,link:c=>location.href.split('#')[0]+'#i='+c,booking:kind==='vela'?demoBooking(p.vela.tz):null});if(mine!==turn){next.destroy();return}
+    const next=await W.mountPiece(s,kind,p,{action:k=>{say(TXT[k]||'');return k==='vote'?{}:undefined},...lote5(kind,p,opt.show),climate:SKY[opt.sky],code,link:c=>location.href.split('#')[0]+'#i='+c,booking:kind==='vela'?demoBooking(p.vela.tz):null});if(mine!==turn){next.destroy();return}
     inst=window.vista=next;scrollTo(0,0);await inst.ready;document.documentElement.dataset.vista=kind;
   };
   document.documentElement.dataset.vista='ready';window.parent.dispatchEvent(new CustomEvent('momentos:vista'));

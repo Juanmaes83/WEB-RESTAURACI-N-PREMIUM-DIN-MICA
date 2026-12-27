@@ -21,9 +21,14 @@
     ['oye','Se Oye Rico','El plato está a oscuras. Se mantiene el dedo encima, suena, y el sonido lo va dibujando.'],
     ['horas','Las Horas de la Casa','El reloj de la pared, en grande. Se mueve la aguja y cambian la luz, la mesa y los platos de esa hora.'],
     ['mantel','Tirón de Mantel','El truco del mago. Se tira del mantel de mediodía y debajo está la carta de la noche; los platos no se mueven.'],
-    ['cuantos','¿Cuántos Sois?','De 2 a 200. Se ponen esas sillas, la cámara se aleja y sale la sala, el menú de grupo y cómo pedirlo.']];
-  const GROUPS=[['Para abrir tu web o cerrarla',['persiana','sobremesa']],['Para elegir qué comer',['horas','mantel','vaho','pizarra','cuenta']],['Para dar hambre',['croqueta','mordisco','antojo','oye']],['Para venir con alguien',['vela','invito','cuantos']]];
-  const THE={persiana:'la persiana',vaho:'el cristal',pizarra:'la pizarra',cuenta:'la cuenta',sobremesa:'la sobremesa',vela:'la vela',invito:'la invitación',croqueta:'la croqueta',mordisco:'el mordisco',antojo:'los antojos',oye:'los platos que suenan',horas:'el reloj',mantel:'el mantel',cuantos:'los grupos'};
+    ['cuantos','¿Cuántos Sois?','De 2 a 200. Se ponen esas sillas, la cámara se aleja y sale la sala, el menú de grupo y cómo pedirlo.'],
+    ['fuego','Marcado a Fuego','La tarjeta del club es una tabla de roble. En cada visita el cliente aprieta y un hierro al rojo deja su marca; con la última sale el premio.'],
+    ['conserva','La Conserva','Después de comer, el cliente guarda ese día en un tarro, con su plato y la fecha. Al año se abre y le recuerda qué comió.'],
+    ['retorno','El Retorno','Platos que ya no tienes en la carta, bajo campanas de plata. Se levantan y se vota cuál vuelve. Lo decides tú.']];
+  const GROUPS=[['Para abrir tu web o cerrarla',['persiana','sobremesa']],['Para elegir qué comer',['horas','mantel','vaho','pizarra','cuenta']],['Para dar hambre',['croqueta','mordisco','antojo','oye']],['Para venir con alguien',['vela','invito','cuantos']],['Para que vuelvan',['fuego','conserva','retorno']]];
+  const THE={persiana:'la persiana',vaho:'el cristal',pizarra:'la pizarra',cuenta:'la cuenta',sobremesa:'la sobremesa',vela:'la vela',invito:'la invitación',croqueta:'la croqueta',mordisco:'el mordisco',antojo:'los antojos',oye:'los platos que suenan',horas:'el reloj',mantel:'el mantel',cuantos:'los grupos',conserva:'el tarro',retorno:'la votación'};
+  /* momentos de una pieza que en la web dependen del día o del cliente: aquí se eligen para verlos */
+  const LOOK={fuego:[['media','A media tabla'],['una','Falta una visita'],['llena','Tabla completa']],conserva:[['nuevo','Al guardarlo'],['cerrado','Ya cerrado'],['abierto','Un año después']]};
   const DAYS=[[1,'Lunes'],[2,'Martes'],[3,'Miércoles'],[4,'Jueves'],[5,'Viernes'],[6,'Sábado'],[0,'Domingo']];
   const css=`
   #studio .mos{font:15px/1.45 system-ui;color:#17140f}#studio .mos h4{font:600 17px/1.2 system-ui;margin:28px 0 8px}#studio .mos p{margin:0 0 10px;max-width:62ch}
@@ -43,9 +48,10 @@
   #studio .mos .mos-notes li::before{content:"✓";position:absolute;left:2px;font-weight:700}#studio .mos .mos-notes li[data-ok="0"]::before{content:"!"}#studio .mos .mos-notes li[data-ok="0"]{font-weight:600}
   #studio .mos .mos-day{display:grid;grid-template-columns:6.2rem repeat(2,minmax(0,1fr));gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid rgba(23,20,15,.2)}#studio .mos .mos-span{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center}
   #studio .mos .mos-hide{columns:2 200px}#studio .mos .mos-qr{width:200px;background:#fff}#studio .mos .mos-qr svg{display:block;width:100%;height:auto}#studio .mos .mos-link{overflow-wrap:anywhere}
+  #studio .mos .mos-look[hidden],#studio .mos .mos-sky[hidden]{display:none}#studio .mos .mos-dish{margin:12px 0 4px;font-weight:600}
   #studio .mos .pz{max-width:none}
   @media (max-width:560px){#studio .mos .mos-tabs{grid-template-columns:1fr}#studio .mos .mos-day{grid-template-columns:1fr}}`;
-  let nav=null,btn=null,panel=null,frame=null,view='mobile',piece='persiana',sky='',timer=0,liveFor='';
+  let nav=null,btn=null,panel=null,frame=null,view='mobile',piece='persiana',sky='',look={},timer=0,liveFor='';
   const raw=()=>C()?.get('modules.momentos')||{},set=()=>L().settings(raw());
   const project=()=>C()?.previewSnapshot?.()||C()?.snapshot?.()||{};
   /* se guarda solo lo que se toca: el resto del bloque queda como estaba */
@@ -79,6 +85,13 @@
     box.append(el('h4','','Dónde estás'),el('p','','Para pedir la previsión de tu calle. Son las coordenadas del local, no las del cliente. En Google Maps, pulsa con el botón derecho sobre tu local para copiarlas.'),
       row(field('p-name','Ciudad','text',l.name,x=>save('place',{name:x}),{maxLength:40}),field('p-lat','Latitud','number',raw().place?.lat??'',x=>save('place',{lat:x===''?null:+x}),{step:'0.0001',min:'-90',max:'90'}),field('p-lon','Longitud','number',raw().place?.lon??'',x=>save('place',{lon:x===''?null:+x}),{step:'0.0001',min:'-180',max:'180'})));
   }
+  /* enlace y código QR para el móvil */
+  function qrBox(href,open){
+    const link=el('a','mos-link',href),qr=el('div','mos-qr'),show=el('button','mos-btn',open);link.href=href;link.target='_blank';link.rel='noopener';qr.hidden=true;show.type='button';
+    show.addEventListener('click',async()=>{if(!qr.hidden){qr.hidden=true;show.textContent=open;return}
+      try{const [{qrSvg}]=await Promise.all([import('./studio-qr.mjs'),window.qrcode||new Promise((r,x)=>{const s=el('script');s.src='./vendor/qrcode-generator.js';s.onload=r;s.onerror=x;document.head.append(s)})]);qr.innerHTML=qrSvg(window.qrcode,href);qr.setAttribute('role','img');qr.setAttribute('aria-label','Código QR');qr.hidden=false;show.textContent='Ocultar el código'}catch{show.textContent='No se ha podido crear el código: usa el enlace'}});
+    return {link,qr,show};
+  }
   /* ───────── la pizarra de hoy: con sesión y local guardado; aparte de publicar ───────── */
   const cloud=()=>{const c=window.RestaurantCloudPreview,id=c?.projectId?.();return id&&c.token?{id,token:c.token}:null};
   async function liveBox(host,p){
@@ -86,9 +99,7 @@
     if(!c){host.append(el('p','','Para cambiarla en vivo hay que entrar con tu cuenta en el Studio y tener la web publicada. Aquí no hay sesión.'));return}
     host.append(el('p','','Lo que escribas aquí sale en tu web en unos segundos, sin publicar nada más. Vale para hoy; mañana vuelve el menú de arriba hasta que escribas otro.'));
     const url=new URL('pizarra.html',location.href);url.search='';url.hash='';url.searchParams.set('local',c.id);
-    const link=el('a','mos-link',url.href),qr=el('div','mos-qr'),show=el('button','mos-btn','Enseñar el código para tu móvil'),slot=el('div');link.href=url.href;link.target='_blank';link.rel='noopener';qr.hidden=true;show.type='button';
-    show.addEventListener('click',async()=>{if(!qr.hidden){qr.hidden=true;show.textContent='Enseñar el código para tu móvil';return}
-      try{const [{qrSvg}]=await Promise.all([import('./studio-qr.mjs'),window.qrcode||new Promise((r,x)=>{const s=el('script');s.src='./vendor/qrcode-generator.js';s.onload=r;s.onerror=x;document.head.append(s)})]);qr.innerHTML=qrSvg(window.qrcode,url.href);qr.setAttribute('role','img');qr.setAttribute('aria-label','Código QR con el enlace a la pizarra de hoy');qr.hidden=false;show.textContent='Ocultar el código'}catch{show.textContent='No se ha podido crear el código: usa el enlace'}});
+    const {link,qr,show}=qrBox(url.href,'Enseñar el código para tu móvil'),slot=el('div');
     host.append(row(show),qr,el('p','','Entra con tu cuenta. El encargado y el editor también pueden.'),link,el('p'),slot);
     if(!document.querySelector('link[data-pizarra-hoy]')){const l=el('link');l.rel='stylesheet';l.href='pizarra-hoy.css';l.dataset.pizarraHoy='1';document.head.append(l)}
     const {mountBoard}=await import('./pizarra-hoy.mjs');
@@ -158,26 +169,50 @@
       el('h4','','Tus salas'),el('p','','Hasta cuatro. El suelo es de la plataforma: elige el que más se parezca.'));
     rooms().slice(0,Math.min(4,s.rooms.length+1)).forEach((q,i)=>box.append(row(field(`r-name.${i}`,`Sala ${i+1}`,'text',q.name,v=>put(i,{name:v}),{maxLength:28,placeholder:['Comedor','Salón','Jardín','Reservado'][i]}),field(`r-max.${i}`,'Personas','number',+q.max||'',v=>put(i,{max:v===''?0:+v}),{min:'2',max:'200',step:'1'}),select(`r-floor.${i}`,'Suelo',[['comedor','Comedor'],['salon','Salón'],['jardin','Jardín']],q.floor,v=>put(i,{floor:v})))));
   }
+  /* ───────── lote 5 ───────── */
+  function fuego(box,p){
+    const s=p.settings.fuego;
+    box.append(row(field('goal','Visitas para el premio','number',s.goal,v=>save('fuego',{goal:+v}),{min:'5',max:'10',step:'1'}),field('prize','Premio','text',s.prize,v=>save('fuego',{prize:v}),{maxLength:60,placeholder:'Postre de la casa para dos'}),field('how','Cómo se recoge','text',s.how,v=>save('fuego',{how:v}),{maxLength:80,placeholder:'Enséñala en el local.'})));
+  }
+  function conserva(box,p){
+    box.append(row(field('offer','Qué propones cuando se abre, al año','text',p.settings.conserva.offer,v=>save('conserva',{offer:v}),{maxLength:90,placeholder:'Si vuelves este mes, la mesa de la ventana es tuya'})),el('h4','','El código de la mesa'));
+    const c=cloud();if(!c){box.append(el('p','','Es el código que abre el tarro. Para verlo hay que entrar con tu cuenta en el Studio y tener la web publicada. Aquí no hay sesión.'));return}
+    const u=new URL('/',location.href);u.searchParams.set('restaurantSite',c.id);u.hash='tarro';const {link,qr,show}=qrBox(u.href,'Enseñar el código de la mesa');
+    box.append(el('p','','Ponlo en la mesa o con la cuenta. Quien lo abre guarda la visita de ese día. Funciona con tu web publicada y esta pieza puesta.'),row(show),qr,link);
+  }
+  function retorno(box,p){
+    const s=p.settings.retorno,r=p.retorno,pool=[...r.pool,...r.items.filter(d=>!r.pool.some(x=>x.id===d.id))];
+    if(!pool.length)return;
+    const list=i=>v=>{const l=[...s.dishes];l[i]=v;save('retorno',{dishes:[...new Set(l.filter(Boolean))]})},sub=(k,id)=>v=>save('retorno',{[k]:{...(raw().retorno?.[k]||{}),[id]:k==='votes'&&v!==''?+v:v}}),ret=x=>save('retorno',{returns:{...(raw().retorno?.returns||{}),...x}});
+    const pick=row();for(let i=0;i<Math.min(3,s.dishes.length+1,pool.length);i++)pick.append(select(`d.${i}`,`Plato ${i+1}`,[['',i||s.dishes.length?'Ninguno':`Los primeros ocultos (${r.items.map(d=>d.name).join(', ')})`],...pool.filter(d=>d.id===s.dishes[i]||!s.dishes.includes(d.id)).map(d=>[d.id,d.name])],s.dishes[i]||'',list(i)));
+    box.append(el('h4','','Platos que pueden volver'),pick,el('h4','','La votación'),
+      row(field('ends','Último día para votar','date',s.ends,v=>save('retorno',{ends:v})),field('contact','WhatsApp o correo que recibe los votos','text',s.contact,v=>save('retorno',{contact:v}),{maxLength:80,placeholder:'600 000 000'})));
+    if(r.items.length>1){
+      r.items.forEach(d=>box.append(el('p','mos-dish',d.name),row(field('until.'+d.id,'En la carta hasta','text',s.until[d.id],sub('until',d.id),{maxLength:20,placeholder:'2024'}),field('votes.'+d.id,'Votos que has recibido','number',s.votes[d.id]??'',sub('votes',d.id),{min:'0',max:'99999',step:'1'}))));
+      box.append(el('h4','','El que vuelve'),el('p','','Cuando lo decidas, la votación se cierra y se anuncia el plato con su fecha.'),row(select('win','Plato',[['','Todavía no lo he decidido'],...r.items.map(d=>[d.id,d.name])],s.returns.dish,v=>ret({dish:v})),field('from','Desde qué día','date',s.returns.from,v=>ret({from:v}))));
+    }
+  }
   function render(){
     if(!panel||!L())return;
     const p=L().plan(project()),tabs=panel.querySelector('.mos-tabs'),box=panel.querySelector('.mos-form'),live=panel.querySelector('.mos-live'),act=document.activeElement?.dataset?.mos;
-    const state=id=>!p[id].on?'Sin poner':!p[id].ready?(id==='pizarra'?'Sale los días que la escribas':'Puesta, pero le faltan datos'):id==='vela'?'Sale cuando alguien reserva':'En tu web';
+    const state=id=>p[id].soon?'Solo vista previa':!p[id].on?'Sin poner':!p[id].ready?(id==='pizarra'?'Sale los días que la escribas':'Puesta, pero le faltan datos'):id==='vela'?'Sale cuando alguien reserva':id==='conserva'?'Sale con el código de la mesa':'En tu web';
     const tab=id=>{const name=PIECES.find(x=>x[0]===id)[1],b=el('button','mos-btn mos-tab',name);b.type='button';b.dataset.mos='t-'+id;b.setAttribute('aria-pressed',String(id===piece));b.append(el('small','',state(id)));b.addEventListener('click',()=>{piece=id;render();preview()});return b};
     tabs.replaceChildren(...GROUPS.flatMap(([t,ids])=>[el('p','mos-group',t),...ids.map(tab)]));
     const [id,,text]=PIECES.find(x=>x[0]===piece);
-    box.replaceChildren(el('p','',text),check('on',`Enseñar ${THE[id]} en mi web`,p[id].on,v=>save(id,{enabled:v})));
-    ({persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye,horas,mantel,cuantos})[id](box,p);
+    box.replaceChildren(el('p','',text),p[id].soon?el('p','mos-note','Aún no se puede poner en tu web: falta que tu club cuente visitas. Puedes prepararla y verla aquí.'):check('on',`Enseñar ${THE[id]} en mi web`,p[id].on,v=>save(id,{enabled:v})));
+    ({persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye,horas,mantel,cuantos,fuego,conserva,retorno})[id](box,p);
     const ul=el('ul','mos-notes');p[id].notes.forEach(n=>{const li=el('li','',n.text);li.dataset.ok=n.ok?'1':'0';ul.append(li)});box.append(el('h4','','Qué es tuyo y qué falta'),ul);
     /* el formulario en vivo no se repinta con cada tecla: se perdería lo que se está escribiendo */
     live.hidden=id!=='pizarra';const key=cloud()?.id||'-';if(id==='pizarra'&&liveFor!==key){liveFor=key;liveBox(live,p).catch(()=>{liveFor='';live.append(el('p','','No se ha podido abrir la pizarra en vivo.'))})}
     panel.querySelector('.mos-sky').hidden=id!=='vaho';
+    const lk=panel.querySelector('.mos-look'),ls=lk.querySelector('select');lk.hidden=!LOOK[id];if(LOOK[id]&&ls.dataset.piece!==id){ls.replaceChildren(...LOOK[id].map(([v,t])=>new Option(t,v)));ls.dataset.piece=id;ls.value=look[id]||LOOK[id][0][0]}
     if(act)panel.querySelector(`[data-mos="${CSS.escape(act)}"]`)?.focus({preventScroll:true});
   }
   function size(){
     const st=panel.querySelector('.mos-stage'),w=Math.max(240,st.parentElement.clientWidth),[fw,fh]=view==='mobile'?[390,780]:[1280,800],k=view==='mobile'?Math.min(1,w/fw,620/fh):w/fw;
     Object.assign(st.style,{width:Math.round(fw*k)+'px',height:Math.round(fh*k)+'px'});Object.assign(frame.style,{width:fw+'px',height:fh+'px',transform:`scale(${k.toFixed(4)})`});
   }
-  function preview(){if(!panel||panel.hidden)return;if(!frame.src)frame.src='momentos-vista.html';else frame.contentWindow?.vistaDraw?.(piece,{sky:piece==='vaho'?sky:'',view});size()}
+  function preview(){if(!panel||panel.hidden)return;if(!frame.src)frame.src='momentos-vista.html';else frame.contentWindow?.vistaDraw?.(piece,{sky:piece==='vaho'?sky:'',view,show:LOOK[piece]?look[piece]||LOOK[piece][0][0]:''});size()}
   function show(){
     nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('#studio .studio-panel').forEach(p=>{p.hidden=p!==panel});
     W.model().then(()=>{render();preview()});const sc=document.querySelector('#studio-scroll');if(sc)sc.scrollTop=0;
@@ -186,9 +221,10 @@
     nav=document.querySelector('#studio .studio-nav');const scroll=document.querySelector('#studio-scroll');if(!nav||!scroll||btn)return !!btn;
     document.head.append(Object.assign(el('style'),{id:'momentos-studio-styles',textContent:css}));
     panel=el('section','studio-panel mos');panel.dataset.panel='momentos';panel.hidden=true;
-    const intro=el('div','panel-intro');intro.append(el('h3','','Momentos'),el('p','','Catorce piezas para tu web hechas con lo tuyo: tu nombre, tu horario, tu carta y tus precios. Con una o dos basta: cada una alarga la página.'));
+    const intro=el('div','panel-intro');intro.append(el('h3','','Momentos'),el('p','','Diecisiete piezas para tu web hechas con lo tuyo: tu nombre, tu horario, tu carta y tus precios. Con una o dos basta: cada una alarga la página.'));
     const tools=el('div','mos-row');for(const [id,t] of [['mobile','Móvil'],['desktop','Escritorio']]){const b=el('button','mos-btn',t);b.type='button';b.dataset.mosView=id;b.setAttribute('aria-pressed',String(id===view));b.addEventListener('click',()=>{view=id;tools.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));preview()});tools.append(b)}
     const sk=el('label','mos-sky','Tiempo'),ss=el('select');[['','El de ahora'],['lluvia','Lluvia'],['frio','Frío'],['templado','Templado'],['calor','Calor']].forEach(([v,t])=>ss.append(new Option(t,v)));ss.style.width='auto';ss.addEventListener('change',()=>{sky=ss.value;preview()});sk.append(ss);tools.append(sk);
+    const lk=el('label','mos-look','Ver'),lo=el('select');lo.dataset.mos='look';lo.style.width='auto';lo.addEventListener('change',()=>{look[piece]=lo.value;preview()});lk.append(lo);tools.append(lk);
     const stage=el('div','mos-stage');frame=el('iframe');frame.title='Vista previa de la pieza';stage.append(frame);
     const live=el('div','mos-live');live.hidden=true;
     panel.append(intro,el('p','mos-note','En ensayo: solo se ve en esta Preview. En Producción tu web sigue igual aunque las marques.'),el('div','mos-tabs'),tools,stage,el('div','mos-form'),live);
