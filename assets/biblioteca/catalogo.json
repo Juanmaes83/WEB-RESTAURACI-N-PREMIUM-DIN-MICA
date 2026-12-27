@@ -3788,6 +3788,42 @@
     "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
    },
    {
+    "id": "heroes-wow-lote6-mesa-abuela-webp",
+    "es": "Mesa vacía de roble con harina",
+    "en": "Empty oak table with flour",
+    "file": "assets/heroes-wow/lote6/mesa-abuela.webp",
+    "sha256": "0d736c64def4f9ecd9006e1f8e827723948c0efc79fea1102f174ec62142f616",
+    "motor": "heroes-wow",
+    "origen": "motor",
+    "job": "f07f7f6d-fad9-4f47-9388-753d58dec859",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
+   },
+   {
+    "id": "heroes-wow-lote6-mesa-grimorio-webp",
+    "es": "Encimera vacía de pizarra",
+    "en": "Empty slate worktop",
+    "file": "assets/heroes-wow/lote6/mesa-grimorio.webp",
+    "sha256": "d33157d45a749eb2f75b4286b91288366e1f418b602bf532d88840f35535c147",
+    "motor": "heroes-wow",
+    "origen": "motor",
+    "job": "dd7fd00f-c2cf-41fe-aa3a-1f787bbb48e1",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
+   },
+   {
+    "id": "heroes-wow-lote6-mesa-milenario-webp",
+    "es": "Mesa vacía de nogal con vela",
+    "en": "Empty walnut table with candle",
+    "file": "assets/heroes-wow/lote6/mesa-milenario.webp",
+    "sha256": "5567f2f1a071d5f80f0c54fe638072bb61b423839a322014a3c1c1e47eb576f6",
+    "motor": "heroes-wow",
+    "origen": "motor",
+    "job": "2c73bb2d-ae56-4e29-baab-942fd8b84cad",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
+   },
+   {
     "id": "heroes-wow-lote6-mil-1-webp",
     "es": "Recortable · grabado de romero y tomillo",
     "en": "Cut-out · rosemary and thyme engraving",
@@ -3917,42 +3953,6 @@
     "origen": "motor",
     "job": "c9417a15-c9dc-4c79-bc9b-01d050d923b7",
     "modelo": "gpt_image_2",
-    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
-   },
-   {
-    "id": "heroes-wow-lote6-mesa-milenario-webp",
-    "es": "Mesa vacía de nogal con vela",
-    "en": "Empty walnut table with candle",
-    "file": "assets/heroes-wow/lote6/mesa-milenario.webp",
-    "sha256": "5567f2f1a071d5f80f0c54fe638072bb61b423839a322014a3c1c1e47eb576f6",
-    "motor": "heroes-wow",
-    "origen": "motor",
-    "job": "2c73bb2d-ae56-4e29-baab-942fd8b84cad",
-    "modelo": "nano_banana_pro",
-    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
-   },
-   {
-    "id": "heroes-wow-lote6-mesa-abuela-webp",
-    "es": "Mesa vacía de roble con harina",
-    "en": "Empty oak table with flour",
-    "file": "assets/heroes-wow/lote6/mesa-abuela.webp",
-    "sha256": "0d736c64def4f9ecd9006e1f8e827723948c0efc79fea1102f174ec62142f616",
-    "motor": "heroes-wow",
-    "origen": "motor",
-    "job": "f07f7f6d-fad9-4f47-9388-753d58dec859",
-    "modelo": "nano_banana_pro",
-    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
-   },
-   {
-    "id": "heroes-wow-lote6-mesa-grimorio-webp",
-    "es": "Encimera vacía de pizarra",
-    "en": "Empty slate worktop",
-    "file": "assets/heroes-wow/lote6/mesa-grimorio.webp",
-    "sha256": "d33157d45a749eb2f75b4286b91288366e1f418b602bf532d88840f35535c147",
-    "motor": "heroes-wow",
-    "origen": "motor",
-    "job": "dd7fd00f-c2cf-41fe-aa3a-1f787bbb48e1",
-    "modelo": "nano_banana_pro",
     "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
    },
    {
