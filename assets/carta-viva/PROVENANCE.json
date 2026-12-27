@@ -213,6 +213,30 @@
    "bytes": 187744,
    "sha256": "b7dc232ed46c687ec8328c1e989c47335c2a98d0f28691176cf2aa759ab29a96"
   },
+  "autor-pan": {
+   "es": "Pan de masa madre con mantequilla tostada",
+   "en": "Sourdough bread with browned butter",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "71fa7668-ba6d-4b40-8916-4c3312be6acf",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_230948_71fa7668-ba6d-4b40-8916-4c3312be6acf.png",
+    "prompt": "Three thick slices and the heel of a rustic sourdough loaf with a dark blistered crust and an open airy crumb, beside a small quenelle of glossy brown toasted butter sprinkled with flaky sea salt, on a handmade pale bone stoneware plate with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "aba08f3a-fba0-490d-b020-539ea39bce61",
+    "nota": "del recortador solo se usa el contorno de la comida que sobresale; el borde del plato se calcula de la propia foto (Pillow/NumPy)"
+   },
+   "size": [
+    1400,
+    1064
+   ],
+   "bytes": 255946,
+   "sha256": "1de97883e85e112884c243560eed3cb51a94333d70fcefca332d8073c293fc97"
+  },
   "autor-presa": {
    "es": "Presa ibérica al Pedro Ximénez",
    "en": "Iberian pork presa with Pedro Ximénez",
@@ -235,6 +259,30 @@
    ],
    "bytes": 239384,
    "sha256": "ad68758ab0465b9c1d327e4d9f836e8c75a5901959c8186d1696a4bef923b175"
+  },
+  "autor-quesos": {
+   "es": "Tres quesos con membrillo y almendras",
+   "en": "Three cheeses with quince paste and almonds",
+   "tipo": "plato",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "b91270d7-a3ae-44b6-9739-e724fa10112e",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_32tIBn1VWPFRvRlTsdl6JD8uoae/hf_20261226_230948_b91270d7-a3ae-44b6-9739-e724fa10112e.png",
+    "prompt": "Three elegant wedges of artisan Spanish cheese, one aged with a natural brown rind, one creamy with a soft white rind and one blue veined, with two neat cubes of translucent amber quince paste and a few toasted almonds, on a handmade pale bone stoneware plate with a thin irregular rim. Hyperrealistic fine dining photography for a three-star restaurant cookbook, medium format camera, 90mm lens, low three-quarter view at about 35 degrees, tack-sharp focus across the whole subject, minimal and precise plating with negative space on the plate, real natural textures and small imperfections, restrained natural colour, one soft directional window light from the upper left with gentle specular highlights, the whole plate completely inside the frame with margin, isolated on a plain pure white seamless studio background, no cast shadow, no table, no cutlery, no hands, no people, no text, no logo, not an illustration, not a 3D render",
+    "aspect_ratio": "4:3",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "8a37c7f0-1185-440b-936d-45a538b7d0fc",
+    "nota": "del recortador solo se usa el contorno de la comida que sobresale; el borde del plato se calcula de la propia foto (Pillow/NumPy)"
+   },
+   "size": [
+    1400,
+    870
+   ],
+   "bytes": 144824,
+   "sha256": "2a504dd96d2def1a7442ce6491f087af96014b5bdd2e8d708ed0af08b7f9edd3"
   },
   "autor-setas": {
    "es": "Setas glaseadas",
@@ -328,5 +376,6 @@
    "bytes": 207152,
    "sha256": "9faaacca1837a2967a646ff6c0e01c02f9bdfc19f41c911c20ec076b80f0d849"
   }
- }
+ },
+ "ampliado": "2026-12-27: autor-pan, autor-quesos"
 }

@@ -1,0 +1,145 @@
+/* Momentos en Studio (27/12/2026) · pestaña «Momentos»: qué piezas enseña la web del local y con qué datos.
+   Guarda de forma aditiva en `modules.momentos` con RestaurantStudioConfig (deshacer y autoguardado incluidos). La vista
+   previa usa el proyecto abierto. Bajo cada pieza se dice qué es del local, qué pone la plataforma y qué falta.
+   «La pizarra de hoy» se escribe aquí o desde el móvil (pizarra.html) y va aparte: no espera a publicar.
+   DORMIDO: solo se descarga con el Studio abierto y heroes-status encendido (nunca en Producción). Ver docs/MOMENTOS-EN-STUDIO.md */
+(function(){
+  'use strict';
+  const W=window.MomentosWeb;if(!W||window.RestaurantMomentosStudio)return;
+  const C=()=>window.RestaurantStudioConfig,L=()=>window.MomentosLocal,D=()=>window.MomentosDatos;
+  const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+  const PIECES=[['persiana','La Persiana','Abre tu web: la persiana de tu local sube con el dedo. Si estás cerrado, cede un palmo y dice cuándo abres.'],
+    ['vaho','Vaho','Un cristal empañado que se limpia con el dedo. Detrás, un plato de tu carta según el tiempo que hace.'],
+    ['pizarra','Pizarra Viva','El menú del día escrito a tiza. Si cambias un plato desde el móvil, se borra y se escribe delante del cliente.'],
+    ['cuenta','La Cuenta al Revés','El cliente dice cuántos son y cuánto quieren gastar. Tu carta le pone la mesa, sin pasarse.']];
+  const DAYS=[[1,'Lunes'],[2,'Martes'],[3,'Miércoles'],[4,'Jueves'],[5,'Viernes'],[6,'Sábado'],[0,'Domingo']];
+  const css=`
+  #studio .mos{font:15px/1.45 system-ui;color:#17140f}#studio .mos h4{font:600 17px/1.2 system-ui;margin:28px 0 8px}#studio .mos p{margin:0 0 10px;max-width:62ch}
+  #studio .mos .mos-note{padding:10px 12px;background:#f1ebe0}
+  #studio .mos .mos-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}
+  #studio .mos label{display:flex;flex-direction:row;gap:8px;align-items:center;width:auto;min-height:44px;margin:0;font:15px/1.3 system-ui;letter-spacing:0;text-transform:none;color:inherit}
+  #studio .mos label.mos-f{flex-direction:column;align-items:stretch;gap:4px;min-height:0;flex:1 1 180px}
+  #studio .mos input[type=checkbox]{width:22px;height:22px;margin:0;flex:none}
+  #studio .mos input[type=text],#studio .mos input[type=number],#studio .mos input[type=time],#studio .mos input[type=date],#studio .mos select{font:15px system-ui;min-height:44px;width:100%;min-width:0;max-width:100%;margin:0;padding:0 10px;border:1px solid #17140f;border-radius:0;background:#fff;color:inherit;box-sizing:border-box}
+  #studio .mos .mos-btn{font:600 15px/1.2 system-ui;min-height:44px;padding:0 14px;border:1px solid #17140f;border-radius:0;background:transparent;color:#17140f;cursor:pointer}
+  #studio .mos .mos-btn[aria-pressed=true]{background:#17140f;color:#fff}
+  #studio .mos .mos-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+  #studio .mos .mos-tab{display:block;text-align:left;padding:10px 12px;min-height:60px}#studio .mos .mos-tab small{display:block;font:13px/1.3 system-ui}
+  #studio .mos .mos-stage{position:relative;overflow:hidden;background:#17140f;margin:0 auto 14px}#studio .mos .mos-stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#120d09}
+  #studio .mos ul{margin:0 0 12px;padding:0;list-style:none}#studio .mos .mos-notes li{padding:8px 0 8px 26px;border-top:1px solid rgba(23,20,15,.2);position:relative;max-width:62ch}
+  #studio .mos .mos-notes li::before{content:"✓";position:absolute;left:2px;font-weight:700}#studio .mos .mos-notes li[data-ok="0"]::before{content:"!"}#studio .mos .mos-notes li[data-ok="0"]{font-weight:600}
+  #studio .mos .mos-day{display:grid;grid-template-columns:6.2rem repeat(2,minmax(0,1fr));gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid rgba(23,20,15,.2)}#studio .mos .mos-span{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center}
+  #studio .mos .mos-hide{columns:2 200px}#studio .mos .mos-qr{width:200px;background:#fff}#studio .mos .mos-qr svg{display:block;width:100%;height:auto}#studio .mos .mos-link{overflow-wrap:anywhere}
+  #studio .mos .pz{max-width:none}
+  @media (max-width:560px){#studio .mos .mos-tabs{grid-template-columns:1fr}#studio .mos .mos-day{grid-template-columns:1fr}}`;
+  let nav=null,btn=null,panel=null,frame=null,view='mobile',piece='persiana',sky='',timer=0,liveFor='';
+  const raw=()=>C()?.get('modules.momentos')||{},set=()=>L().settings(raw());
+  const project=()=>C()?.previewSnapshot?.()||C()?.snapshot?.()||{};
+  /* se guarda solo lo que se toca: el resto del bloque queda como estaba */
+  function save(key,patch){C()?.set('modules.momentos',{...raw(),[key]:{...(raw()[key]||{}),...patch}});render();clearTimeout(timer);timer=setTimeout(preview,350)}
+  const check=(k,label,on,fn)=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=on;i.dataset.mos=k;i.addEventListener('change',()=>fn(i.checked));l.append(i,label);return l};
+  const field=(k,label,type,value,fn,extra={})=>{const l=el('label','mos-f',label),i=el('input');Object.assign(i,{type,value:value??'',...extra});i.dataset.mos=k;i.addEventListener('change',()=>fn(i.value));l.append(i);return l};
+  const select=(k,label,opts,value,fn)=>{const l=el('label','mos-f',label),s=el('select');opts.forEach(([v,t])=>s.append(new Option(t,v)));s.value=value;s.dataset.mos=k;s.addEventListener('change',()=>fn(s.value));l.append(s);return l};
+  const row=(...n)=>{const r=el('div','mos-row');r.append(...n);return r};
+
+  function hours(box,p){
+    const s=p.settings.schedule;
+    box.append(el('h4','','Horario'),el('p','',p.schedule.from==='sedes'?'Ahora se usa el horario de tu sede en Pedido. Si escribes uno aquí, manda este.':'Lo usa La Persiana para decir si estás abierto, en la hora de tu local. Deja en blanco los días que cierras.'));
+    const list=el('ul');
+    const put=(d,i,j,v)=>{const w=JSON.parse(JSON.stringify(raw().schedule?.week||{})),r=(w[d]||[]).map(x=>[...x]);while(r.length<=i)r.push(['','']);r[i][j]=v;w[d]=r;while(w[d].length&&w[d].at(-1).every(x=>!x))w[d].pop();if(!w[d].length)delete w[d];save('schedule',{week:w})};
+    for(const [d,name] of DAYS){const li=el('li','mos-day');li.append(el('strong','',name));
+      for(const i of [0,1]){const r=raw().schedule?.week?.[d]?.[i]||['',''],sp=el('div','mos-span');
+        for(const j of [0,1]){const t=el('input');t.type='time';t.value=r[j]||'';t.dataset.mos=`h-${d}-${i}-${j}`;t.setAttribute('aria-label',`${name}, ${i?'segundo':'primer'} turno, ${j?'cierra':'abre'}`);t.addEventListener('change',()=>put(d,i,j,t.value));sp.append(t);if(!j)sp.append(el('span','','a'))}
+        li.append(sp)}
+      list.append(li)}
+    const closed=el('input');closed.type='date';closed.dataset.mos='closed';closed.setAttribute('aria-label','Día que cierras');
+    const add=el('button','mos-btn','Cerrar ese día');add.type='button';add.addEventListener('click',()=>{if(closed.value)save('schedule',{closedDates:[...new Set([...s.closedDates,closed.value])].sort()})});
+    const dates=s.closedDates.map(d=>{const b=el('button','mos-btn',`${d.split('-').reverse().join('/')} · quitar`);b.type='button';b.addEventListener('click',()=>save('schedule',{closedDates:s.closedDates.filter(x=>x!==d)}));return b});
+    const cl=el('label','mos-f','Festivos y vacaciones');cl.style.flex='0 1 200px';cl.append(closed);
+    box.append(list,row(cl,add,...dates),row(select('tz','Zona horaria',[['Europe/Madrid','Península y Baleares'],['Atlantic/Canary','Canarias']],s.tz,v=>save('schedule',{tz:v}))));
+  }
+  function vaho(box,p){
+    const v=p.settings.vaho,pics=p.dishes.filter(d=>d.image),opts=k=>[['',p.vaho.scenes[k]?`Lo elige la carta (${p.vaho.scenes[k].name})`:'Lo elige la carta'],...pics.map(d=>[d.id,d.name])];
+    box.append(row(field('written','Escrito con el dedo','text',v.written,x=>save('vaho',{written:x}),{maxLength:18,placeholder:'¿Te apetece?'})),
+      row(select('frio','Cuando llueve o hace frío',opts('frio'),v.frio,x=>save('vaho',{frio:x})),select('templado','Cuando se está bien',opts('templado'),v.templado,x=>save('vaho',{templado:x})),select('calor','Cuando aprieta el calor',opts('calor'),v.calor,x=>save('vaho',{calor:x}))));
+    const l=p.settings.place;
+    box.append(el('h4','','Dónde estás'),el('p','','Para pedir la previsión de tu calle. Son las coordenadas del local, no las del cliente. En Google Maps, pulsa con el botón derecho sobre tu local para copiarlas.'),
+      row(field('p-name','Ciudad','text',l.name,x=>save('place',{name:x}),{maxLength:40}),field('p-lat','Latitud','number',raw().place?.lat??'',x=>save('place',{lat:x===''?null:+x}),{step:'0.0001',min:'-90',max:'90'}),field('p-lon','Longitud','number',raw().place?.lon??'',x=>save('place',{lon:x===''?null:+x}),{step:'0.0001',min:'-180',max:'180'})));
+  }
+  /* ───────── la pizarra de hoy: con sesión y local guardado; aparte de publicar ───────── */
+  const cloud=()=>{const c=window.RestaurantCloudPreview,id=c?.projectId?.();return id&&c.token?{id,token:c.token}:null};
+  async function liveBox(host,p){
+    const c=cloud();host.replaceChildren(el('h4','','La pizarra de hoy, en vivo'));
+    if(!c){host.append(el('p','','Para cambiarla en vivo hay que entrar con tu cuenta en el Studio y tener la web publicada. Aquí no hay sesión.'));return}
+    host.append(el('p','','Lo que escribas aquí sale en tu web en unos segundos, sin publicar nada más. Vale para hoy; mañana vuelve el menú de arriba hasta que escribas otro.'));
+    const url=new URL('pizarra.html',location.href);url.search='';url.hash='';url.searchParams.set('local',c.id);
+    const link=el('a','mos-link',url.href),qr=el('div','mos-qr'),show=el('button','mos-btn','Enseñar el código para tu móvil'),slot=el('div');link.href=url.href;link.target='_blank';link.rel='noopener';qr.hidden=true;show.type='button';
+    show.addEventListener('click',async()=>{if(!qr.hidden){qr.hidden=true;show.textContent='Enseñar el código para tu móvil';return}
+      try{const [{qrSvg}]=await Promise.all([import('./studio-qr.mjs'),window.qrcode||new Promise((r,x)=>{const s=el('script');s.src='./vendor/qrcode-generator.js';s.onload=r;s.onerror=x;document.head.append(s)})]);qr.innerHTML=qrSvg(window.qrcode,url.href);qr.setAttribute('role','img');qr.setAttribute('aria-label','Código QR con el enlace a la pizarra de hoy');qr.hidden=false;show.textContent='Ocultar el código'}catch{show.textContent='No se ha podido crear el código: usa el enlace'}});
+    host.append(row(show),qr,el('p','','Entra con tu cuenta. El encargado y el editor también pueden.'),link,el('p'),slot);
+    if(!document.querySelector('link[data-pizarra-hoy]')){const l=el('link');l.rel='stylesheet';l.href='pizarra-hoy.css';l.dataset.pizarraHoy='1';document.head.append(l)}
+    const {mountBoard}=await import('./pizarra-hoy.mjs');
+    const call=async(action,body={})=>{const r=await fetch('/api/kitchen',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await c.token()},body:JSON.stringify({restaurantId:c.id,action,...body})});return {status:r.status,...await r.json().catch(()=>({ok:false}))}};
+    mountBoard(slot,{normMenu:D().normMenu,diffMenu:D().diffMenu,base:p.pizarra.base,read:()=>call('pizarra-leer'),save:b=>call('pizarra-guardar',{...b,tz:p.pizarra.tz})});
+  }
+  function pizarra(box,p){
+    const m=raw().pizarra?.menu||{},put=(k,v)=>save('pizarra',{menu:{...m,[k]:v}}),LAB={primeros:'Primeros',segundos:'Segundos',postres:'Postres'};
+    box.append(el('h4','','El menú de siempre'),el('p','','Se enseña los días que no cambies la pizarra. Hasta cuatro platos por grupo. Se guarda con el proyecto y sale al publicar.'));
+    for(const k of Object.keys(LAB)){const cur=Array.isArray(m[k])?m[k].map(x=>typeof x==='string'?x:x?.name||''):[],r=row();
+      for(let i=0;i<4;i++)r.append(field(`${k}.${i}`,i?`${LAB[k]} ${i+1}`:LAB[k],'text',cur[i]||'',v=>{const n=[0,1,2,3].map(j=>j===i?v:cur[j]||'');put(k,n.filter(x=>x.trim()))},{maxLength:42}));box.append(r)}
+    box.append(row(field('price','Precio','text',m.price,v=>put('price',v),{maxLength:14,placeholder:'14,50 €'}),field('note','Qué incluye','text',m.note,v=>put('note',v),{maxLength:48,placeholder:'Pan, bebida y postre incluidos'})));
+  }
+  function cuenta(box,p){
+    const c=p.settings.cuenta;
+    box.append(row(field('perHead','Euros por persona al empezar','number',c.perHead,v=>save('cuenta',{perHead:+v}),{min:'10',max:'150',step:'1'})),el('h4','','Platos que entran'));
+    const ul=el('ul','mos-hide');p.dishes.forEach(d=>{const li=el('li');li.append(check('d-'+d.id,`${d.name} · ${d.price||'sin precio'}`,!c.hidden.includes(d.id),v=>save('cuenta',{hidden:v?c.hidden.filter(x=>x!==d.id):[...c.hidden,d.id]})));ul.append(li)});box.append(ul);
+  }
+  function persiana(box,p){
+    const s=p.settings.persiana;
+    box.append(row(field('tagline','Bajo el nombre','text',s.tagline,v=>save('persiana',{tagline:v}),{maxLength:28,placeholder:'Tapas y vinos'}),
+      select('paint','Pintura del rótulo',[['crema','Crema'],['blanco','Blanco'],['amarillo','Amarillo'],['rojo','Rojo'],['verde','Verde']],s.paint,v=>save('persiana',{paint:v})),
+      select('photo','Detrás de la persiana',[['','Tu foto si la hay; si no, una sala de la plataforma'],['ambiente','La foto de ambiente'],['portada','La foto de portada'],['sala','La sala de la plataforma']],s.photo,v=>save('persiana',{photo:v}))),
+      check('keepHero','Dejar también mi portada de siempre, debajo',s.keepHero,v=>save('persiana',{keepHero:v})));
+    hours(box,p);
+  }
+  function render(){
+    if(!panel||!L())return;
+    const p=L().plan(project()),tabs=panel.querySelector('.mos-tabs'),box=panel.querySelector('.mos-form'),live=panel.querySelector('.mos-live'),act=document.activeElement?.dataset?.mos;
+    tabs.replaceChildren(...PIECES.map(([id,name])=>{const b=el('button','mos-btn mos-tab',name);b.type='button';b.dataset.mos='t-'+id;b.setAttribute('aria-pressed',String(id===piece));b.append(el('small','',p[id].on?(p[id].ready?'En tu web':id==='pizarra'?'Sale los días que la escribas':'Puesta, pero le faltan datos'):'Sin poner'));b.addEventListener('click',()=>{piece=id;render();preview()});return b}));
+    const [id,,text]=PIECES.find(x=>x[0]===piece);
+    box.replaceChildren(el('p','',text),check('on',`Enseñar ${id==='pizarra'?'la pizarra':id==='vaho'?'el cristal':id==='cuenta'?'la cuenta':'la persiana'} en mi web`,p[id].on,v=>save(id,{enabled:v})));
+    ({persiana,vaho,pizarra,cuenta})[id](box,p);
+    const ul=el('ul','mos-notes');p[id].notes.forEach(n=>{const li=el('li','',n.text);li.dataset.ok=n.ok?'1':'0';ul.append(li)});box.append(el('h4','','Qué es tuyo y qué falta'),ul);
+    /* el formulario en vivo no se repinta con cada tecla: se perdería lo que se está escribiendo */
+    live.hidden=id!=='pizarra';const key=cloud()?.id||'-';if(id==='pizarra'&&liveFor!==key){liveFor=key;liveBox(live,p).catch(()=>{liveFor='';live.append(el('p','','No se ha podido abrir la pizarra en vivo.'))})}
+    panel.querySelector('.mos-sky').hidden=id!=='vaho';
+    if(act)panel.querySelector(`[data-mos="${CSS.escape(act)}"]`)?.focus({preventScroll:true});
+  }
+  function size(){
+    const st=panel.querySelector('.mos-stage'),w=Math.max(240,st.parentElement.clientWidth),[fw,fh]=view==='mobile'?[390,780]:[1280,800],k=view==='mobile'?Math.min(1,w/fw,620/fh):w/fw;
+    Object.assign(st.style,{width:Math.round(fw*k)+'px',height:Math.round(fh*k)+'px'});Object.assign(frame.style,{width:fw+'px',height:fh+'px',transform:`scale(${k.toFixed(4)})`});
+  }
+  function preview(){if(!panel||panel.hidden)return;if(!frame.src)frame.src='momentos-vista.html';else frame.contentWindow?.vistaDraw?.(piece,{sky:piece==='vaho'?sky:'',view});size()}
+  function show(){
+    nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('#studio .studio-panel').forEach(p=>{p.hidden=p!==panel});
+    W.model().then(()=>{render();preview()});const sc=document.querySelector('#studio-scroll');if(sc)sc.scrollTop=0;
+  }
+  function install(){
+    nav=document.querySelector('#studio .studio-nav');const scroll=document.querySelector('#studio-scroll');if(!nav||!scroll||btn)return !!btn;
+    document.head.append(Object.assign(el('style'),{id:'momentos-studio-styles',textContent:css}));
+    panel=el('section','studio-panel mos');panel.dataset.panel='momentos';panel.hidden=true;
+    const intro=el('div','panel-intro');intro.append(el('h3','','Momentos'),el('p','','Cuatro piezas para tu web hechas con lo tuyo: tu nombre, tu horario, tu carta y tus precios.'));
+    const tools=el('div','mos-row');for(const [id,t] of [['mobile','Móvil'],['desktop','Escritorio']]){const b=el('button','mos-btn',t);b.type='button';b.dataset.mosView=id;b.setAttribute('aria-pressed',String(id===view));b.addEventListener('click',()=>{view=id;tools.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));preview()});tools.append(b)}
+    const sk=el('label','mos-sky','Tiempo'),ss=el('select');[['','El de ahora'],['lluvia','Lluvia'],['frio','Frío'],['templado','Templado'],['calor','Calor']].forEach(([v,t])=>ss.append(new Option(t,v)));ss.style.width='auto';ss.addEventListener('change',()=>{sky=ss.value;preview()});sk.append(ss);tools.append(sk);
+    const stage=el('div','mos-stage');frame=el('iframe');frame.title='Vista previa de la pieza';stage.append(frame);
+    const live=el('div','mos-live');live.hidden=true;
+    panel.append(intro,el('p','mos-note','En ensayo: solo se ve en esta Preview. En Producción tu web sigue igual aunque las marques.'),el('div','mos-tabs'),tools,stage,el('div','mos-form'),live);
+    scroll.append(panel);btn=el('button','','Momentos');btn.type='button';btn.dataset.panel='momentos';nav.append(btn);btn.addEventListener('click',show);
+    addEventListener('momentos:vista',preview);addEventListener('resize',()=>{if(!panel.hidden)size()});
+    /* deshacer, otro panel o cargar el proyecto cambian los datos: se repinta si está a la vista y nadie escribe */
+    document.addEventListener('restaurant:config-applied',()=>{if(!panel.hidden&&!panel.contains(document.activeElement)){render();clearTimeout(timer);timer=setTimeout(preview,350)}});
+    document.documentElement.dataset.momentosStudio='ready';return true;
+  }
+  window.RestaurantMomentosStudio=Object.freeze({show,render,pick(id){piece=id;render();preview()},get frame(){return frame}});
+  if(!install()){const mo=new MutationObserver(()=>{if(install())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true})}
+})();

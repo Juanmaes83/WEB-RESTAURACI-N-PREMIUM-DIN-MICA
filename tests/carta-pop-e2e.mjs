@@ -41,6 +41,8 @@ async function open({w=1440,h=900,enabled=true,fail=false,reduced=false}={}){
   return {ctx,page,errors,requests,asked};
 }
 async function demo(opts){const o=await open(opts);await o.page.goto(`${BASE}/carta-pop.html${opts?.piel?'?piel='+opts.piel:''}`);await o.page.waitForFunction(()=>document.documentElement.dataset.cartaPopReady==='1',null,{timeout:30000});return o}
+/* la demo tiene foto en todos sus platos: «sin foto» se prueba quitándolas */
+const photos=(page,on)=>page.evaluate(async on=>{document.getElementById('pics').value=on?'1':'0';await window.cartaPopRedraw()},on);
 const state=page=>page.evaluate(()=>window.cartaPop.state());
 const settled=(page,dish)=>page.waitForFunction(d=>{const s=window.cartaPop.state();return s.dish===d&&s.state==='open'},dish,{timeout:15000});
 const photo=page=>page.waitForFunction(()=>document.querySelector('.cp-stage').dataset.photo==='1',null,{timeout:20000});
@@ -87,9 +89,9 @@ async function skinPart(piel){
     await page.locator('.cp-close').tap();await closed(page);
     await ok(`${piel} · al volver, el plato se pliega en su nombre, en su fila y con el foco`,async()=>assert.deepEqual(await page.evaluate(()=>{const r=document.querySelector('[data-dish="l6"]'),b=r.getBoundingClientRect();return {d:document.activeElement?.dataset.dish,v:getComputedStyle(r.querySelector('.cp-row-t')).visibility,seen:b.top>=0&&b.bottom<=innerHeight,cat:window.cartaPop.state().open}}),{d:'l6',v:'visible',seen:true,cat:'mar'}));
     /* sin foto: solo texto, sin pedir nada */
-    const before=requests.length;await page.evaluate(()=>window.cartaPop.openDish('l3'));await settled(page,'l3');await page.waitForTimeout(200);const t=await card(page);
+    await photos(page,false);const before=requests.length;await page.evaluate(()=>window.cartaPop.openDish('l3'));await settled(page,'l3');await page.waitForTimeout(200);const t=await card(page);
     await ok(`${piel} · plato sin foto: solo texto, sin imagen genérica ni aviso de foto`,async()=>{assert.equal(await page.locator('.cp-stage').getAttribute('data-only'),'text');assert.deepEqual(requests.slice(before).filter(r=>/\.webp/.test(r)),[]);assert.equal(t.generic,'');assert.equal(t.price,'5 €');assert.match(t.all,/Gluten/);assert.ok(t.op>.99&&t.nameOp>.99&&t.cta.length===2&&t.bottom<=t.h+1,JSON.stringify(t))});
-    await shot(page,`p-${piel}-solo-texto-390`);await shut(page);
+    await shot(page,`p-${piel}-solo-texto-390`);await shut(page);await photos(page,true);
     await page.evaluate(()=>window.cartaPop.openDish('l9'));await settled(page,'l9');const w=await card(page);
     await ok(`${piel} · sin alérgenos escritos manda preguntar en sala`,()=>assert.match(w.all,/pregunta en sala/));await shut(page);
     assert.deepEqual(errors,[]);await ctx.close();
@@ -120,8 +122,8 @@ const parts={
       await ok('pop · no baja la hoja, el motor ni las fotos premium',()=>assert.ok(!requests.some(r=>/carta-viva/.test(r))));
       await page.selectOption('#skin','noir');await page.waitForFunction(()=>document.querySelector('.cp-root')?.dataset.skin==='noir');
       await ok('cambiar de piel en caliente · baja lo premium una sola vez',async()=>{await page.selectOption('#skin','gourmet');await page.waitForFunction(()=>document.querySelector('.cp-root')?.dataset.skin==='gourmet');assert.equal(requests.filter(r=>r==='carta-viva-premium.js').length,1);assert.equal(requests.filter(r=>r==='carta-viva-premium.css').length,1)});
-      await page.selectOption('#nop','library');await page.evaluate(()=>window.cartaPop.openDish('l3'));await photo(page);await settled(page,'l3');
-      await ok('platos sin foto · el local puede pedir la foto de biblioteca, y la ficha dice que es orientativa',async()=>assert.match((await card(page)).generic,/no es la foto/));await shut(page);
+      await page.selectOption('#nop','library');await photos(page,false);await page.evaluate(()=>window.cartaPop.openDish('l3'));await photo(page);await settled(page,'l3');
+      await ok('platos sin foto · el local puede pedir la foto de biblioteca, y la ficha dice que es orientativa',async()=>assert.match((await card(page)).generic,/no es la foto/));await shut(page);await photos(page,true);
       const m=await page.evaluate(()=>{const S=window.CartaPop.settings,M=x=>window.CartaPop.model({dishes:[{id:'a',name:'Pan'},{id:'b',name:'Sopa',image:'https://x.test/a.jpg'}]},x).report;
         return {def:[S({skin:'noir'}).textOnly,S({skin:'clasico'}).textOnly,S({skin:'noir',noPhoto:'library'}).textOnly,S({skin:'clasico',noPhoto:'text'}).textOnly],accent:[S({accent:'rojo'}).accent,S({accent:'#AA3300'}).accent],text:M({skin:'gourmet'}).onlyText,miss:M({skin:'gourmet'}).missing,lib:M({skin:'gourmet',noPhoto:'library'}).missing}});
       await ok('modelo · en premium, sin foto = solo texto; en pop, foto orientativa; el local manda sobre las dos',()=>assert.deepEqual(m,{def:[true,false,false,true],accent:['','#AA3300'],text:['Pan'],miss:[],lib:['Pan']}));
@@ -149,7 +151,7 @@ const parts={
       await ok(`${piel} · movimiento reducido: fundido simple, foco y luz quietos, ficha completa`,async()=>{assert.equal(a,b);assert.equal(await page.evaluate(()=>document.querySelector('.cp-fly-a').style.opacity),'0');assert.ok(c.op>.99&&c.nameOp>.99&&c.bottom<=c.h+1)});
       assert.deepEqual(errors,[]);await ctx.close();
     }
-    await ok('imágenes · las 14 en la biblioteca y con procedencia',()=>{const C=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/biblioteca/catalogo.json'),'utf8')),lib=(C.familias['motor-carta-viva']||[]).map(x=>x.file),P=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/carta-viva/PROVENANCE.json'),'utf8')),mine=fs.readdirSync(path.join(ROOT,'assets/carta-viva')).filter(x=>x.endsWith('.webp'));assert.equal(mine.length,14);for(const x of mine){assert.ok(lib.includes('assets/carta-viva/'+x),x);assert.ok(P.piezas[x.slice(0,-5)]?.generacion?.job,x)}});
+    await ok('imágenes · las 16 en la biblioteca y con procedencia',()=>{const C=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/biblioteca/catalogo.json'),'utf8')),lib=(C.familias['motor-carta-viva']||[]).map(x=>x.file),P=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/carta-viva/PROVENANCE.json'),'utf8')),mine=fs.readdirSync(path.join(ROOT,'assets/carta-viva')).filter(x=>x.endsWith('.webp'));assert.equal(mine.length,16);for(const x of mine){assert.ok(lib.includes('assets/carta-viva/'+x),x);assert.ok(P.piezas[x.slice(0,-5)]?.generacion?.job,x)}});
   },
 
   async estudioPremium(){
@@ -289,6 +291,11 @@ const parts={
         assert.deepEqual(r.types,['croquetas','carne','paella','pan','cerveza','sushi','helado','plato']);assert.deepEqual(r.pieces,['tomate','albahaca']);assert.deepEqual(r.none,[]);
         assert.equal(r.hidden,1);assert.equal(r.sold,false);assert.equal(r.sold2,true);assert.equal(r.from,'9,50 €');assert.equal(r.noPrice,'');assert.deepEqual(r.guess,['Postres','Principales']);
         assert.equal(r.bad.skin,'clasico');assert.equal(r.bad.intensity,1);assert.equal(r.wine.price,'Copa 5 € · Botella 22 €');
+      });
+      const own=await page.evaluate(()=>[window.CARTA_POP_DEMO,window.CARTA_VIVA_DEMO].flatMap(c=>c.dishes.map(d=>[d.name,d.image])));
+      await ok('demo · los 35 platos de las dos cartas tienen su propia foto, y ninguna se repite',()=>{
+        assert.equal(own.length,35);for(const [name,image] of own)assert.ok(image&&fs.existsSync(path.join(ROOT,image)),name+' → '+(image||'sin foto'));
+        assert.equal(new Set(own.map(x=>x[1])).size,own.length);
       });
       await ok('imágenes · todas en el repo, en la biblioteca y con procedencia',()=>{
         const C=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/biblioteca/catalogo.json'),'utf8')),lib=(C.familias['motor-carta-pop']||[]).map(x=>x.file),P=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/carta-pop/PROVENANCE.json'),'utf8'));
