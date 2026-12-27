@@ -38,7 +38,7 @@ Cada archivo lleva encargo, trabajo y huella en su `PROVENANCE.json`. `catalogo.
 ## Lo que falta
 
 - **El sonido no se ha probado en Safari:** el WebKit de pruebas en Windows no trae audio. Falta un iPhone de verdad.
-- **En el Studio desde #352 (borrador, dormida):** con los datos de cada local; ver [`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md).
+- **En el Studio desde #352 (fusionada, dormida):** con los datos de cada local; ver [`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md).
 - Para un local real, Mordisco necesita cuatro fotos de su plato y Antojo dos por plato (entera y de cerca).
 - Los sonidos están en el catálogo, pero el selector de la biblioteca del Studio solo enseña imágenes.
 - Sin probar en iPhone y Android de verdad, ni en Firefox.
