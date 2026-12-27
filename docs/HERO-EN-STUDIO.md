@@ -101,3 +101,5 @@ Las capturas salen en `tests/screenshots/hero-studio/`.
 - **Título principal (resuelto el 27/12):** al ocultar la portada de siempre se perdía el `h1`. Ahora el hero lleva uno, con el nombre del local, para buscadores y lectores de pantalla.
 - **Pestaña del Studio:** sale en «Secciones», en el grupo «Efectos para tu web», junto a Momentos y Carta Viva y justo después de «Empezar» (pedido por Juan el 27/12; antes estaba en «Más», al final).
 - **Heroes que no se adaptan** (pizza, hamburguesa, eclipse, cócteles, panadería…): decidir si se les da un hueco para la foto del local o se quedan como escenas de vertical.
+
+**Corregido el 27/12.** Si el proyecto cambiaba con el panel abierto (carga lenta o «Deshacer»), el panel seguía enseñando lo anterior. Ahora se repinta, con su prueba.

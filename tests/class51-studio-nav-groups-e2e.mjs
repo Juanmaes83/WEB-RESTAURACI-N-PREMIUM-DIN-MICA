@@ -11,8 +11,8 @@
         coincidencias lo dice;
      6. teclado: Escape cierra y el foco vuelve a «Secciones»; Tab no sale de la hoja;
      7. una pestaña oculta no sale en la hoja; una pestaña nueva sin grupo sale en «Más»;
-     8. con los efectos despiertos, Hero de portada, Momentos y Carta Viva salen en «Efectos para tu web»,
-        justo después de «Empezar», y «Más» no sale; dormidos, el grupo no existe;
+     8. con los efectos despiertos, son las primeras pestañas de la barra y salen con «Motion» en «Efectos para tu web»,
+        justo después de «Empezar», y «Más» no sale; dormidos, el orden de la barra no cambia;
      9. botones de la hoja de 44 px; nada desborda en horizontal; sin errores de JS.
 
    Uso:  node tests/class51-studio-nav-groups-e2e.mjs [baseUrl]
@@ -76,7 +76,7 @@ async function run(label,opts){
   check(`${label} · «Secciones» abre la hoja con TODAS las pestañas visibles, cada una una vez`,
     inSheet.length===tabs.length&&new Set(inSheet).size===inSheet.length&&tabs.every(t=>inSheet.includes(t)),`${inSheet.length}/${tabs.length} en ${exp} grupos`);
   check(`${label} · grupos con sentido: Empezar, Tu restaurante, Servicio, Escaparates, Ajustes`,
-    groups.start?.includes('gallery')&&groups.brand?.includes('brand')&&groups.service?.includes('reservations')&&groups.engines?.includes('cellar')&&groups.settings?.includes('modules')&&!groups.other&&!groups.effects,
+    groups.start?.includes('gallery')&&groups.brand?.includes('brand')&&groups.service?.includes('reservations')&&groups.engines?.includes('cellar')&&groups.settings?.includes('modules')&&!groups.other&&(groups.effects||[]).every(p=>p==='motion'),
     Object.entries(groups).map(([k,v])=>`${k}:${v.length}`).join(' '));
   const cur=await page.evaluate(()=>[...document.querySelectorAll('#studio .snav-go[aria-current="page"]')].map(b=>b.dataset.snavGo));
   const a11y=await page.evaluate(()=>{const s=document.querySelector('#studio .snav-sheet'),t=document.querySelector('#studio .snav-all');
@@ -174,11 +174,20 @@ async function efectos(label,opts){
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   await page.evaluate(()=>document.querySelector('.studio-open').click());
   await page.waitForFunction(()=>['hero-portada','momentos','carta-pop','services'].every(p=>document.querySelector(`#studio .studio-nav [data-panel="${p}"]`)),null,{timeout:40000}).catch(()=>{});
+  await page.waitForTimeout(400);
+  const bar=await page.evaluate(()=>{const n=document.querySelector('#studio .studio-nav'),r=n.getBoundingClientRect(),b=[...n.querySelectorAll('button[data-panel]')],h=b[0].getBoundingClientRect();return {first:b.slice(0,6).map(x=>x.dataset.panel).join(),seen:h.left>=r.left-1&&h.right<=r.right+1,rows:new Set(b.filter(x=>x.offsetParent).map(x=>Math.round(x.offsetTop))).size}});
+  check(`${label} · efectos despiertos: son las primeras pestañas de la barra y se ven al abrir el Studio`,bar.first==='hero-portada,momentos,carta-pop,motion,gallery,library'&&bar.seen&&bar.rows===1,JSON.stringify(bar));
+  await shot(page,label,'04-barra-efectos');
   await page.locator('#studio .snav-all').click();
   const g=await page.evaluate(()=>window.RestaurantStudioNavGroups.state().sheet);
   const title=await page.evaluate(()=>document.querySelector('#studio [data-snav-group="effects"] h4')?.textContent||'');
-  check(`${label} · efectos despiertos: «Efectos para tu web» va justo después de «Empezar», con los tres, y «Más» no sale`,
-    g[0]?.group==='start'&&g[1]?.group==='effects'&&g[1].panels.join()==='hero-portada,momentos,carta-pop'&&title==='Efectos para tu web'&&!g.some(x=>x.group==='other'),JSON.stringify(g.slice(0,2)));
+  check(`${label} · efectos despiertos: «Efectos para tu web» va justo después de «Empezar», con los tres y «Motion», y «Más» no sale`,
+    g[0]?.group==='start'&&g[1]?.group==='effects'&&g[1].panels.join()==='hero-portada,momentos,carta-pop,motion'&&title==='Efectos para tu web'&&!g.some(x=>x.group==='other'),JSON.stringify(g.slice(0,2)));
+  const hints=await page.evaluate(()=>[...document.querySelectorAll('#studio [data-snav-group="effects"] .snav-hint')].map(n=>n.textContent.trim().length));
+  await page.locator('#studio .snav-search').fill('horario');
+  const byHint=await page.evaluate(()=>window.RestaurantStudioNavGroups.state().sheet.flatMap(x=>x.panels).join());
+  await page.locator('#studio .snav-search').fill('');
+  check(`${label} · cada efecto dice qué es, y se encuentra buscando por esa frase`,hints.length===4&&hints.every(n=>n>10)&&byHint==='momentos',JSON.stringify({hints,byHint}));
   await shot(page,label,'04-efectos');
   await page.locator('#studio .snav-go[data-snav-go="momentos"]').click();
   const shown=await page.evaluate(()=>[...document.querySelectorAll('#studio .studio-panel')].filter(p=>!p.hidden).map(p=>p.dataset.panel).join());

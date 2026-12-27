@@ -52,3 +52,5 @@ En móvil, el panel que se edita empezaba por debajo de la mitad de la pantalla.
 - Probado también en WebKit: 32/32, sin la parte de los efectos despiertos.
 
 **Sin hacer.** El orden de las pestañas en la fila no se ha cambiado; sigue el de carga de los motores. Agruparlas también en la fila, con separadores, es posible, pero no se ha hecho para no tocar ese orden.
+
+**28/12.** Con los efectos despiertos, «Hero de portada», «Momentos», «Carta Viva» y «Motion» son las primeras pestañas de la barra. «Motion» pasa de «Ajustes» a «Efectos para tu web». Cada efecto lleva una frase que dice qué es. Dormidos, el orden de la barra no cambia.
