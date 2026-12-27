@@ -636,7 +636,7 @@
     await script('carta-pop-studio.js','cartaPopStudioRuntime');
   })().catch(()=>{cartaPopStudioPromise=null});
 
-  /* Momentos (27/12): las once piezas de los lotes 1, 2 y 3 con los datos del local. DORMIDO. Sin ninguna pieza
+  /* Momentos (27/12): las catorce piezas de los lotes 1 a 4 con los datos del local. DORMIDO. Sin ninguna pieza
      puesta en `modules.momentos` no se descarga nada; con alguna, momentos-web.js pregunta a heroes-status y solo con
      HEROES_WOW_TEST (nunca en Producción) la monta. En localhost no se pregunta. Ver docs/MOMENTOS-EN-STUDIO.md. */
   let momentosPromise=null,momentosStudioPromise=null;

@@ -33,7 +33,7 @@ La merluza, las gambas, el pan, la copa y el tablero de la mesa ya estaban en la
 
 ## Lo que falta
 
-- **Llevarlo al Studio**, con los datos de cada local. Va en una PR aparte, cuando el lote esté aprobado.
+- **En el Studio y en la web de cada local:** construido en #356, borrador y dormido. Qué sale de cada local, en [`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md). Al integrarlo se corrigieron dos cosas de las piezas: en el móvil la foto llega hasta arriba, sin franja vacía bajo la cabecera, y el Tirón no se da por listo hasta tener pintados todos los platos.
 - Las mesas libres son un dato de ejemplo: aún no están conectadas a las reservas del local.
 - Un local real necesita su propia foto por momento del día, con el reloj y sin agujas.
 - Sin probar en iPhone y Android de verdad, ni en Firefox.
