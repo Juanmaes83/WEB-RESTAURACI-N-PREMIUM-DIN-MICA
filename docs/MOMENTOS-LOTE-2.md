@@ -1,6 +1,6 @@
 # Momentos · lote 2: antes y después de la cena
 
-27/12/2026. Segundo lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. Sin el visto de Juan no se fusiona.
+27/12/2026. Segundo lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. Fusionado el 27/12 en #348 (`482258f`), con la auditoría de Muse y el OK visual de Juan. La variable se borró al fusionar: para volver a enseñarlo hay que crearla en la Preview de otra rama.
 
 Página de ensayo: `momentos-cena.html` (`noindex`, datos ficticios). Los botones no envían nada.
 
