@@ -1,6 +1,6 @@
 # Momentos en Studio y en la web de cada local (27/12/2026)
 
-Orden de Juan (27/12 09:01): llevar La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés al Studio, con los datos de cada restaurante y la pizarra cambiando desde el móvil del dueño. **Estado: dormido.** Se ve solo en la Preview de la rama `momentos/studio`; Producción sigue igual. Las piezas en sí están en [`MOMENTOS.md`](MOMENTOS.md).
+Orden de Juan (27/12 09:01): llevar La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés al Studio, con los datos de cada restaurante y la pizarra cambiando desde el móvil del dueño. **Estado: dormido.** Fusionado el 27/12 en #347; Producción sigue igual. Las piezas en sí están en [`MOMENTOS.md`](MOMENTOS.md).
 
 ## Qué hace el dueño
 - **Studio › Momentos:** elige qué piezas enseña su web, ve cada una con SU proyecto y lee qué es suyo, qué pone la plataforma y qué falta.

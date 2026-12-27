@@ -4793,6 +4793,126 @@
     "procedencia": "assets/momentos/PROVENANCE.md"
    },
    {
+    "id": "momentos-noche-alta-1-webp",
+    "es": "Sobremesa al final de la noche, vertical",
+    "en": "The table at the end of the night, portrait",
+    "file": "assets/momentos/noche-alta-1.webp",
+    "sha256": "89dc5c6f6c730a99a20aaf835c78e843be3d4b6319cb24c33a6ad60dfca0b65a",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "ef2d6f2c-775b-46e3-90fe-c3a657ce3845",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-alta-2-webp",
+    "es": "Postre compartido y café, vertical",
+    "en": "Shared dessert and coffee, portrait",
+    "file": "assets/momentos/noche-alta-2.webp",
+    "sha256": "669e2f728162c23dd0cb329c10cbadcee8410432f88d7ae6f6d8013586045dcf",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "eaeb648f-e225-43f3-b81c-94aa1e51080f",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-alta-3-webp",
+    "es": "El segundo plato, en plena cena, vertical",
+    "en": "The main course, mid dinner, portrait",
+    "file": "assets/momentos/noche-alta-3.webp",
+    "sha256": "b5661c0c99b713699979146b12c9473266c1e904d962899b31f1d8c4e74d93c6",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "3e967626-1a46-47b1-b455-5f40c9358c78",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-alta-4-webp",
+    "es": "Pan, vino y lo primero, vertical",
+    "en": "Bread, wine and the starter, portrait",
+    "file": "assets/momentos/noche-alta-4.webp",
+    "sha256": "f8a4d5e1661fff127e7bd0a41e5b2dea1b00befd80d9ec5e61f7d2c66bd6ac43",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "fd4582f1-e56b-4731-860e-e1bec9b27688",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-alta-5-webp",
+    "es": "Mesa para dos recién puesta, vertical",
+    "en": "Table for two, freshly set, portrait",
+    "file": "assets/momentos/noche-alta-5.webp",
+    "sha256": "7fb70d7d5a57590effc58fde9da5eb01b141d57579d31f6e668a4c6c081c8235",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "d148356f-084e-4cca-9826-6232a19c0c18",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-ancha-1-webp",
+    "es": "Sobremesa al final de la noche, horizontal",
+    "en": "The table at the end of the night, landscape",
+    "file": "assets/momentos/noche-ancha-1.webp",
+    "sha256": "2c08ce925cd5f71ca9ea62af081a62c138430a84a2c13dd0c448bbdaab566020",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "eedd46c4-7f11-48eb-9adb-7c41d0eb11cf",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-ancha-2-webp",
+    "es": "Postre compartido y café, horizontal",
+    "en": "Shared dessert and coffee, landscape",
+    "file": "assets/momentos/noche-ancha-2.webp",
+    "sha256": "2a121a57d58a97490ff0569ecc73a59e8c9a525e1706751e5b0a27df59e270bf",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "55fcf80a-0b4a-4eff-9433-85969eb0874f",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-ancha-3-webp",
+    "es": "El segundo plato, en plena cena, horizontal",
+    "en": "The main course, mid dinner, landscape",
+    "file": "assets/momentos/noche-ancha-3.webp",
+    "sha256": "b34eeb056ddb77d8708baeb39bd94b11672abe2acfd84c37cbe13c8db78be8e1",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "f170b11e-0911-4d4b-91e9-e65f247927f5",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-ancha-4-webp",
+    "es": "Pan, vino y lo primero, horizontal",
+    "en": "Bread, wine and the starter, landscape",
+    "file": "assets/momentos/noche-ancha-4.webp",
+    "sha256": "750ffa47b9af353dd56848d1f06ce98c4c76a398bbc57d517ea32cb46741abab",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "18908531-2e4e-41fa-8e18-96409a87ca1b",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-noche-ancha-5-webp",
+    "es": "Mesa para dos recién puesta, horizontal",
+    "en": "Table for two, freshly set, landscape",
+    "file": "assets/momentos/noche-ancha-5.webp",
+    "sha256": "7f4dc99cb8b7fdc31fc5834f10de5b690d0d62a3c0af44c655fd4ea078ac8180",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "b08f9a3d-063b-4520-8fac-f649763f31a5",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
     "id": "momentos-persiana-webp",
     "es": "Persiana metálica de local",
     "en": "Steel shop shutter",
@@ -4841,6 +4961,18 @@
     "procedencia": "assets/momentos/PROVENANCE.md"
    },
    {
+    "id": "momentos-servilleta-webp",
+    "es": "Servilleta de lino extendida, desde arriba (recorte)",
+    "en": "Spread linen napkin from above (cutout)",
+    "file": "assets/momentos/servilleta.webp",
+    "sha256": "af1da418a74025048ac10746d3043d3b9ac14943bf0420fcb91cf8300126c457",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "0d5df46a-a24e-4632-aa00-98f5d33046e5",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
     "id": "momentos-vaho-calor-webp",
     "es": "Tinto de verano y salmorejo en terraza",
     "en": "Tinto de verano and salmorejo on a terrace",
@@ -4873,6 +5005,42 @@
     "motor": "momentos",
     "origen": "motor",
     "job": "ea7110f3-3f70-4c6a-a716-78636c923e93",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-vela-fondo-alto-webp",
+    "es": "Mesa de nogal vacía por la noche, vertical",
+    "en": "Empty walnut table at night, portrait",
+    "file": "assets/momentos/vela-fondo-alto.webp",
+    "sha256": "cccbaa92778565f212023be1615adf3137c5e05f9d8ac3542bdba21449e40ea5",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "a39f1fd8-ee28-49f9-96f2-acc9de59d19f",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-vela-fondo-ancho-webp",
+    "es": "Mesa de nogal vacía por la noche, horizontal",
+    "en": "Empty walnut table at night, landscape",
+    "file": "assets/momentos/vela-fondo-ancho.webp",
+    "sha256": "597aae1571d5186fbd77064440f89c2d93d3b48783cc2bd0b6c0c60b0ba2b511",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "a6067242-aea9-469f-977e-0569d5e1a567",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/momentos/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-vela-webp",
+    "es": "Vela de cera en portavelas de latón (recorte)",
+    "en": "Beeswax candle in a brass holder (cutout)",
+    "file": "assets/momentos/vela.webp",
+    "sha256": "1726b817f73f5ecea68af3ca098df959dd22b6f5f72c900b286e5459e5a9b7e4",
+    "motor": "momentos",
+    "origen": "motor",
+    "job": "1e14866a-7d5f-4e79-b7b7-36c8818406a3",
     "modelo": "gpt_image_2",
     "procedencia": "assets/momentos/PROVENANCE.md"
    }
