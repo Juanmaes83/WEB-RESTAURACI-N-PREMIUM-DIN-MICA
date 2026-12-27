@@ -351,6 +351,11 @@ const parts={
     await ok('Studio · dice cuántos platos tienen foto propia',async()=>assert.match(await page.locator('.cps-report').textContent(),/de \d+ platos tienen foto propia/));
     await ok('Studio · la web sigue con la carta de siempre hasta que se marca',async()=>assert.equal(await page.locator('#carta-pop').count(),0));
     await page.waitForTimeout(900);await shot(page,'10-studio-1440');
+    /* el proyecto llega (o se deshace) con el panel ya abierto */
+    await page.evaluate(v=>window.RestaurantStudioConfig.set('modules.cartaPop',{...v,skin:'noir'}),v);
+    await ok('Studio · si el proyecto cambia por otro lado, el panel y la previa enseñan la piel que de verdad está puesta',async()=>{assert.equal(await page.locator('[data-cps="skin-noir"]').getAttribute('aria-pressed'),'true');
+      await page.waitForFunction(()=>window.RestaurantCartaPopStudio.frame.contentDocument.querySelector('.cp-root')?.dataset.skin==='noir',null,{timeout:10000})});
+    await page.evaluate(v=>window.RestaurantStudioConfig.set('modules.cartaPop',v),v);
     await page.evaluate(()=>window.RestaurantStudioConfig.flush?.());await page.reload();await ready(page);
     await ok('Studio · tras recargar, lo elegido sigue',async()=>assert.deepEqual(await get(),v));
     assert.deepEqual(errors.filter(e=>!/404/.test(e)),[]);await ctx.close();
