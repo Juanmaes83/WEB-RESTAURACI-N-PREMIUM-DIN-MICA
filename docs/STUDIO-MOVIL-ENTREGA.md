@@ -1,6 +1,6 @@
 # Studio móvil: qué hay hecho y cómo se comprueba
 
-Encargo de Juan del 27/12/2026, 21:50. Reglas del encargo: `docs/STUDIO-MOVIL.md` (entra con la PR del lote 6). **Estado: construido y dormido. Falta probarlo en un Android y un iPhone de verdad, la auditoría de Muse y el OK visual de Juan.** No se promete en la home hasta entonces.
+Encargo de Juan del 27/12/2026, 21:50. Reglas del encargo: [`STUDIO-MOVIL.md`](STUDIO-MOVIL.md). **Estado: fusionado en #363 y dormido, con la auditoría de Muse y el OK visual de Juan del 27/12/2026. Falta entrar con una cuenta real y probarlo en un Android y un iPhone de verdad.** No se promete en la home hasta entonces.
 
 Página: `studio-movil.html`. Interruptor: `STUDIO_MOVIL_TEST=1`. Con el interruptor quitado, o en Producción, la página dice que no está disponible y no enseña ni el formulario; las acciones del servidor responden 404.
 
