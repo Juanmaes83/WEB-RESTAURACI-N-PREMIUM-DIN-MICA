@@ -2,7 +2,7 @@
    scripts/demo-enlazar.cjs lo añade a cada página al publicar la Preview.
    · Pestaña «Demo» en el borde para volver a demo.html desde cualquier pantalla.
    · Portadas WOW: baja a la elegida (#id) y sus botones llevan a la carta, la reserva y el pedido de la demo.
-   · /?abrir=studio[&panel=…] abre el Studio de muestra: en móvil la cabecera no enseña ese botón. */
+   · /?abrir=studio[&local=…][&panel=…] abre el Studio de muestra: en móvil la cabecera no enseña ese botón. */
 (()=>{
   if(window.top!==window||/\/demo(\.html)?$/.test(location.pathname))return;
   const a=document.createElement('a');a.href='./demo.html';a.textContent='‹ Demo';a.setAttribute('aria-label','Volver a la portada de la demo');
@@ -18,10 +18,24 @@
     document.addEventListener('click',e=>{const t=e.target.closest?.('a'),u=t&&GO[t.textContent.trim()];if(u){e.preventDefault();e.stopImmediatePropagation();location.href=u}},true);
   }
   const q=new URLSearchParams(location.search);if(q.get('abrir')!=='studio')return;
+  /* &local=<restaurante>: el Studio COMPLETO con los datos publicados de ese local ficticio. Se importa en este navegador
+     (sin cuenta ni nube) y no toca el local. Solo la primera vez: al recargar siguen los cambios de quien prueba. */
+  const local=/^[0-9a-f-]{36}$/i.test(q.get('local')||'')?q.get('local'):'',MARK='demo-studio-local';let ready=!local;
+  const cargar=async()=>{
+    try{
+      if(localStorage.getItem(MARK)===local)return;
+      const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:local,action:'site'})}),d=await r.json();
+      const input=document.getElementById('import-config'),config=d?.snapshot&&window.RestaurantProjectModel.toRuntime(d.snapshot).config;if(!r.ok||!config||!input)return;
+      const aviso=window.alert,done=new Promise(res=>{const fin=()=>{window.alert=aviso;res()};setTimeout(fin,8000);window.alert=fin});/* el aviso de «importada» no aporta aquí */
+      const dt=new DataTransfer();dt.items.add(new File([JSON.stringify({config})],'local.json',{type:'application/json'}));
+      input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}));await done;localStorage.setItem(MARK,local);
+    }catch(e){console.warn('demo: no se pudo cargar el local',e)}finally{ready=true}
+  };
   const panel=/^[a-z0-9-]+$/i.test(q.get('panel')||'')?q.get('panel'):'';let n=0,opened=false;
   const t=setInterval(()=>{
-    if(++n>200)return clearInterval(t);
-    if(!opened){const b=document.querySelector('.studio-open');if(!window.RestaurantStudioConfig?.get||!b)return;b.click();opened=true;return}
+    if(++n>300)return clearInterval(t);
+    if(!opened){const b=document.querySelector('.studio-open');if(!window.RestaurantStudioConfig?.get||!b)return;b.click();opened=true;if(local)cargar();return}
+    if(!ready)return;
     if(!panel)return clearInterval(t);
     const p=document.querySelector(`#studio .studio-nav [data-panel="${panel}"]`);if(p){p.click();clearInterval(t)}
   },150);
