@@ -15,6 +15,14 @@
   const pic=(src,cls)=>{const i=el('img',cls);i.src=src;i.alt='';i.draggable=false;i.decoding='sync';return i};
   /* lista de verdad: las fotos sueltas (agujas, platos) descargadas y decodificadas, para que no aparezcan tarde */
   const drawn=l=>Promise.all(l.filter(Boolean).map(i=>i.decode().catch(()=>{})));
+  /* en vertical el texto va debajo de la escena: se reserva el alto del más largo, para que al cambiar no salte la página (Safari no lo compensa) ni se mueva el botón */
+  function level(side,fill,draw,list,sig){
+    let max=0,busy=false;
+    const fit=()=>{if(busy)return;fill.style.minHeight='';if(!max)return;for(let i=0;i<2;i++){const d=max-side.offsetHeight;if(d>0)fill.style.minHeight=fill.offsetHeight+d+'px'}};
+    const measure=()=>{busy=true;fill.style.minHeight='';max=0;if(root.matchMedia('(max-aspect-ratio:105/100)').matches){for(const v of list()){draw(v);max=Math.max(max,side.offsetHeight)}draw()}busy=false;fit()};
+    doc.fonts?.addEventListener?.('loadingdone',measure,sig);
+    return {fit,measure,busy:()=>busy};
+  }
   const again=(n,cls)=>{n.classList.remove(cls);void n.offsetWidth;n.classList.add(cls)};
   /* platos con su precio y, debajo, los alérgenos tal como los escribió el local */
   function dishList(list,sample){
@@ -59,7 +67,7 @@
     }
     const near=i=>{for(let k=0;k<ms.length;k++){if(ims[i-k])return i-k;if(ims[i+k])return i+k}return -1};
     function size(){
-      const f=fit(c,null,GL?1.6:1.25);if(!f.w||!f.h)return false;const s=f.w/f.h>1?'wide':'tall';if(f.w!==W||f.h!==HH){W=f.w;HH=f.h;fr=null}if(s!==set){set=s;if(ms.length)load()}return true;
+      const f=fit(c,null,GL?1.6:1.25);if(!f.w||!f.h)return false;const s=f.w/f.h>1?'wide':'tall';if(f.w!==W||f.h!==HH){W=f.w;HH=f.h;fr=null;even.measure()}if(s!==set){set=s;if(ms.length)load()}return true;
     }
     function place(im){
       const P=o.media[set];foc=[...(P.focus||[.5,.5])];fr=framing(im,W,HH,...foc);
@@ -73,19 +81,20 @@
     /* entre dos momentos solo se dice que la cocina descansa si el horario del local (o.opens, en minutos) dice que está cerrado */
     const rests=t=>!o.opens||(o.opens.length>0&&!o.opens.some(([a,b])=>t>=a&&t<b));
     const reserveAt=(t,m)=>{const r=Math.ceil(t/30)*30;return r<m.b?r:t};
-    function words(){
-      if(!ms.length)return;const t=H.snap(goalish()),key=String(t);if(key===shown)return;shown=key;const s=H.at(t,ms),m=s.open?s.moment:null,T=H.hhmm(t);
+    const even=level(side,body,v=>{shown='';words(v)},()=>ms.flatMap(m=>[m.a,m.b]).filter(v=>v<=last),sig);
+    function words(at){
+      if(!ms.length)return;const t=at??H.snap(goalish()),key=String(t);if(key===shown)return;shown=key;const s=H.at(t,ms),m=s.open?s.moment:null,T=H.hhmm(t);
       time.textContent=T;section.dataset.time=T;dial.setAttribute('aria-valuenow',String(t));dial.setAttribute('aria-valuetext',`${T}, ${m?m.label:rests(t)?'cerrado':'entre horas'}`);
       const rest=!m&&rests(t),id=m?m.key:(rest?'cerrado:':'entre:')+(s.next?.key||'');
-      if(section.dataset.rato!==id){section.dataset.rato=id;[...tabs.children].forEach(b=>{const on=!!m&&+b.dataset.i===s.i;b.setAttribute('aria-pressed',String(on));if(on&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-20,behavior:still?'auto':'smooth'})});
+      if(section.dataset.rato!==id){section.dataset.rato=id;[...tabs.children].forEach(b=>{const on=!!m&&+b.dataset.i===s.i;b.setAttribute('aria-pressed',String(on));if(on&&!even.busy()&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:b.offsetLeft-20,behavior:still?'auto':'smooth'})});
         title.textContent=m?m.label:rest?'La cocina descansa':'Entre horas';say.textContent=m?m.text||'':s.next?`${rest?'Volvemos':s.next.label+','} ${H.theTime(H.hhmm(s.next.a))}.`:'';say.hidden=!say.textContent;
-        body.replaceChildren(m?dishList(m.dishes,o.sample):'');if(!still)again(side,'mo-pasa')}
+        body.replaceChildren(m?dishList(m.dishes,o.sample):'');if(!still&&!even.busy())again(side,'mo-pasa')}
       cta.replaceChildren();tables.textContent='';
       if(m){const R=reserveAt(t,m),q=H.tables(R,o.free);tables.textContent=q.known?q.text+(o.stamp?` · ${o.stamp}`:''):'';
         if(q.known&&!q.n){let x=null;for(let v=R+30;v<=last&&!x;v+=30){const z=H.tables(v,o.free);if(z.known&&z.n)x=v}if(x)cta.append(button(`Mejor ${H.theTime(H.hhmm(x))}`,'mo-b',()=>go(x)))}
         else if(can(o,'reserve'))cta.append(button(`Reservar ${H.theTime(H.hhmm(R))}`,'mo-b',()=>o.action?.('reserve',{time:H.hhmm(R),moment:m.key})))}
       else if(s.next&&can(o,'reserve'))cta.append(button(`Reservar ${H.theTime(H.hhmm(s.next.a))}`,'mo-b',()=>o.action?.('reserve',{time:H.hhmm(s.next.a),moment:s.next.key})));
-      if(can(o,'menu'))cta.append(button('Ver la carta','mo-b mo-b2',()=>o.action?.('menu')));tables.hidden=!tables.textContent;
+      if(can(o,'menu'))cta.append(button('Ver la carta','mo-b mo-b2',()=>o.action?.('menu')));tables.hidden=!tables.textContent;even.fit();
     }
     const goalish=()=>drag||!settled||Math.abs(goal-cur)>60?cur:goal;
     function go(min,quiet){goal=H.limit(min,ms);settled=1;if(still)cur=goal;if(!quiet)hint.classList.add('mo-ya');k.kick();if(still)frame(0,0);clearTimeout(go.t);go.t=setTimeout(()=>{const s=H.at(H.snap(goal),ms),t=`${H.hhmm(H.snap(goal))}. ${s.open?s.moment.label+'. '+(tables.textContent||''):title.textContent+'.'}`;if(t!==said)live.textContent=said=t},500)}
@@ -148,12 +157,13 @@
       const k=cards[top];if(!k){title.textContent='La carta';cta.replaceChildren(button('Ver la carta','mo-b',()=>o.action?.('menu')));pullB.remove();return}
       section.dataset.carta=k.key;section.dataset.noche=k.night?'1':'0';head.textContent=k.hours||'';head.hidden=!k.hours;title.textContent=k.title;say.textContent=k.text||'';say.hidden=!k.text;body.replaceChildren(dishList(k.dishes,o.sample));
       cta.replaceChildren(...[can(o,'reserve')&&button(k.cta||'Reservar mesa','mo-b',()=>o.action?.('reserve',{card:k.key,time:k.time})),can(o,'menu')&&button('Ver la carta entera','mo-b mo-b2',()=>o.action?.('menu',{card:k.key}))].filter(Boolean));
-      if(N<2)pullB.remove();else pullB.textContent='Tira del mantel';pullB.setAttribute('aria-label',N<2?'':`Tirar del mantel y ver ${cards[other()].title}`);
+      if(N<2)pullB.remove();else pullB.textContent='Tira del mantel';pullB.setAttribute('aria-label',N<2?'':`Tirar del mantel y ver ${cards[other()].title}`);even.fit();
     }
+    const even=level(side,body,v=>{const q=top;top=v??top;words();top=q},()=>cards.map((_,i)=>i),sig);
     function lay(){
       const L=o.layout?.[W/HH>.95?'wide':'tall']||[],p=Math.min(HH*.5,W*(W/HH>.95?.46:.54));things.forEach((t,i)=>{const [x,y,k,a=0]=L[i]||[-1,-1,0];const w=p*k*(t.ratio||1),h=p*k;t.a=a;t.n.hidden=!k;t.n.style.width=w+'px';t.n.style.height=h+'px';t.n.style.left=x*W-w/2+'px';t.n.style.top=y*HH-h/2+'px';if(t.lit){glow.style.left=x*W+'px';glow.style.top=y*HH+'px';glow.style.width=glow.style.height=p*3.2+'px'}});
     }
-    function size(){const f=fit(c,null,GL?1.6:1.25);if(!f.w||!f.h)return false;if(f.w!==W||f.h!==HH){W=f.w;HH=f.h;fr=null;lay()}return true}
+    function size(){const f=fit(c,null,GL?1.6:1.25);if(!f.w||!f.h)return false;if(f.w!==W||f.h!==HH){W=f.w;HH=f.h;fr=null;lay();even.measure()}return true}
     /* el tirón: la mesa entera da un respingo y se queda en su sitio */
     function jolt(force){things.forEach((t,i)=>{const q=((i*7919)%100)/100;t.v+=dir*force*(t.flat?16:34)*(.6+q*.7);t.w+=(q-.5)*force*(t.flat?18:60)})}
     function fly(d,g=.5){
@@ -219,16 +229,17 @@
       const r=H.room(n,o.rooms),q=H.quote(n,o.menu),online=Number.isInteger(o.online)?o.online:0;section.dataset.sala=r.known&&r.fits?r.room.key||r.room.name:'';
       room.textContent=!r.known?'':r.fits?`${r.room.name}, hasta ${r.room.max} personas.`:`Nuestra sala más grande es para ${r.max}. Lo hablamos y buscamos cómo.`;room.hidden=!room.textContent;
       const M0=o.menu?.name||'Menú de grupo';menu.replaceChildren();if(q.known&&q.ok)menu.append(el('b','',q.total),` · ${M0}, ${q.each} por persona`);else if(q.known)menu.append(`${M0} a partir de ${q.min} personas.`);menu.hidden=!q.known;const alone=n<=online;note.textContent=[q.known&&q.ok?'El precio final lo confirma el restaurante.':'',alone?'':o.ask?.note||'',o.sample||''].filter(Boolean).join(' ');note.hidden=!note.textContent;
-      cta.replaceChildren(button(alone?`Reservar para ${n}`:`${o.ask?.label||'Pedir presupuesto para'} ${n}`,'mo-b',()=>o.action?.(alone?'reserve':'quote',{people:n,room:section.dataset.sala||null})));
+      cta.replaceChildren(button(alone?`Reservar para ${n}`:`${o.ask?.label||'Pedir presupuesto para'} ${n}`,'mo-b',()=>o.action?.(alone?'reserve':'quote',{people:n,room:section.dataset.sala||null})));even.fit();
       if(!quiet){clearTimeout(words.t);words.t=setTimeout(()=>{live.textContent=[`${n} personas.`,room.textContent,menu.textContent].filter(Boolean).join(' ')},600)}
     }
+    const even=level(side,side,v=>{const q=n;n=v??n;words(true);n=q},()=>[...new Set([2,o.online,o.online+1,(o.menu?.min||0)-1,o.menu?.min,...(o.rooms||[]).flatMap(r=>[r.max,r.max+1]),MAXN].map(okN).filter(v=>v>=2))],sig);
     function set(v,quiet){const w=okN(v);if(w===null)return;touched=quiet?touched:1;if(w!==n){n=w;layout()}words(quiet);k.kick();if(still){shown=n;snapAll();frame(0,0)}}
     function layout(){S=H.seats(n,ratio);S.tables.forEach((t,i)=>{tabs[i]=tabs[i]||{x:t.x,y:t.y,len:.3,p:0};Object.assign(tabs[i],{gx:t.x,gy:t.y,glen:t.len,wide:t.wide,on:1})});for(let i=S.tables.length;i<tabs.length;i++)tabs[i].on=0;S.seats.forEach((q,i)=>{const s=seat[i]=seat[i]||{p:0,v:0,x:q.x,y:q.y};Object.assign(s,{gx:q.x,gy:q.y,side:q.side,r:((i*7919)%97/97-.5)*.09})})}
     function goalCam(){const b=S.box,w=b[2]-b[0]+.5,h=b[3]-b[1]+.4,s=Math.min(area.w/w,area.h/h,area.max);return {s,x:(b[0]+b[2])/2,y:(b[1]+b[3])/2}}
     function snapAll(){const g=goalCam();cam={...g};tabs.forEach(t=>{t.p=t.on;t.x=t.gx;t.y=t.gy;t.len=t.glen});seat.forEach((s,i)=>{s.p=i<n?1:0;s.v=0;s.x=s.gx;s.y=s.gy})}
     function size(){
       const f=fit(c,null,1.75);if(!f.w||!f.h)return false;if(f.w===W&&f.h===HH&&area)return true;W=f.w;HH=f.h;dpr=c.width/W;const wide=root.innerWidth/root.innerHeight>1.05,top=parseFloat(getComputedStyle(section).getPropertyValue('--mo-top'))||0;
-      area=wide?{x:W*.44,y:HH*.06+top,w:W*.53,h:HH*.88-top}:{x:W*.03,y:top+HH*.02,w:W*.94,h:HH*.86-top};area.max=Math.min(area.w,area.h)/2.3;ratio=area.w/area.h;layout();if(!cam)cam=goalCam();if(still)snapAll();return true;
+      area=wide?{x:W*.44,y:HH*.06+top,w:W*.53,h:HH*.88-top}:{x:W*.03,y:top+HH*.02,w:W*.94,h:HH*.86-top};area.max=Math.min(area.w,area.h)/2.3;ratio=area.w/area.h;layout();even.measure();if(!cam)cam=goalCam();if(still)snapAll();return true;
     }
     function floor(f,a){
       const im=f&&pats[f.key||f.name];if(!im)return;const M0=f.meters||5,w=M0*cam.s,h=w*im[0].height/im[0].width,ox=area.x+area.w/2-(cam.x+M0*.12)*cam.s,oy=area.y+area.h/2-cam.y*cam.s-h/2;let l=im[0];for(const q of im)if(q.width>=w*dpr)l=q;x.globalAlpha=a;
