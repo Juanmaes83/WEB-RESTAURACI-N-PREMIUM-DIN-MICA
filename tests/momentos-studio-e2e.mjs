@@ -66,6 +66,8 @@ async function open({w=1440,h=900,enabled=true,fail=false,reduced=false,db=memor
   return {ctx,page,errors,requests,asked,net,db};
 }
 const boot=async(page,q='')=>{await page.goto(`${BASE}/${q}`,{waitUntil:'load',timeout:60000});await page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&!!document.getElementById('undo-btn')?.onclick,null,{timeout:45000})};
+/* a la tercera llueven: se insiste hasta que pasa, sin contar con que la máquina sea rápida */
+const rain=async page=>{await page.waitForFunction(()=>{const x=window.MomentosWeb.inst.croqueta;if(x.state().rained)return true;x.attempt(null);return false},null,{timeout:30000,polling:600});await page.waitForFunction(()=>window.MomentosWeb.inst.croqueta.state().rest,null,{timeout:30000});await page.locator('#mo-croqueta').getByText('Mejor pide').waitFor({timeout:15000})};
 const lotes=(page,momentos,extra={})=>project(page,{schedule:{tz:'Europe/Madrid',week:LATE},...momentos},{dishes:DISHES2,...extra});
 const project=(page,momentos=ALL,extra={})=>page.evaluate(([m,d,x,id])=>{document.documentElement.dataset.restaurantId=id;window.RestaurantStudioConfig.patch({'brand.name':'Casa Prueba',dishes:d,'modules.momentos':m,...x});document.dispatchEvent(new CustomEvent('restaurant:config-applied'))},[momentos,DISHES,extra,ID]);
 const awake=page=>page.waitForFunction(()=>document.documentElement.dataset.momentosWeb==='awake',null,{timeout:45000});
@@ -217,9 +219,9 @@ const parts={
   async hambre(){
     const K=['croqueta','mordisco','antojo','oye'],o=await open(),{page}=o;await boot(page);await lotes(page,on(...K));await awake(page);const q=k=>page.locator('#mo-'+k),st=k=>page.evaluate(k=>window.MomentosWeb.inst[k].state(),k);
     await ok('hambre · los antojos antes de la carta; lo demás, detrás, en orden',async()=>assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('main>[data-momento],#signature')].map(n=>n.dataset.momento||'carta')),['antojo','carta','croqueta','mordisco','oye']));
-    await see(page,'#mo-croqueta',700);for(let i=0;i<3;i++){await page.evaluate(()=>window.MomentosWeb.inst.croqueta.attempt(null));await page.waitForTimeout(700)}await page.waitForFunction(()=>window.MomentosWeb?.inst.croqueta?.state().rest,null,{timeout:20000});await shot(page,'l-croqueta');
+    await see(page,'#mo-croqueta',700);await rain(page);await shot(page,'l-croqueta');
     await ok('hambre · sin pedido en la web no se ofrece pedir: se reserva. Precio, alérgenos e «imagen orientativa», a la vista',async()=>{const t=await q('croqueta').innerText();assert.match(t,/Croquetas de jamón · 9,50 €/);assert.match(t,/Imagen orientativa\. Alérgenos: Gluten, lácteos, huevo/);assert.doesNotMatch(t,/Pedir|doce/);assert.match(t,/Reservar mesa/)});
-    await see(page,'#mo-mordisco',700);for(let i=0;i<3;i++){await page.evaluate(()=>window.MomentosWeb.inst.mordisco.bite());await page.waitForTimeout(700)}await shot(page,'l-mordisco');
+    await see(page,'#mo-mordisco',700);await page.waitForFunction(()=>{const x=window.MomentosWeb.inst.mordisco;if(x.state().bites>=3)return true;x.bite();return false},null,{timeout:30000,polling:600});await q('mordisco').getByText('Hamburguesa de la casa').waitFor({timeout:15000});await shot(page,'l-mordisco');
     await ok('hambre · mordisco: al tercero, su plato con su precio',async()=>assert.match(await q('mordisco').innerText(),/Hamburguesa de la casa · 14,50 €[\s\S]*Imagen orientativa/));
     await see(page,'#mo-antojo',700);await shot(page,'l-antojo');await q('antojo').getByText('Crujiente').click();await page.waitForFunction(()=>window.MomentosWeb?.inst.antojo?.state().k===1,null,{timeout:20000});await page.waitForTimeout(500);await shot(page,'l-antojo-plato');
     await ok('hambre · antojo: era un plato de su carta, con SU foto',async()=>{assert.match(await q('antojo').innerText(),/Alcachofas fritas[\s\S]*11 €[\s\S]*Alérgenos: Gluten/);assert.equal((await st('antojo')).loaded,4)});
@@ -228,7 +230,7 @@ const parts={
     await ok('hambre · al soltar, el sonido se para',async()=>assert.equal((await st('oye')).voice,false));
     /* con el pedido de la web encendido */
     await lotes(page,{...on(...K),croqueta:{enabled:true,units:5}},{'modules.order.enabled':true});await page.waitForFunction(()=>window.RestaurantOrder?.orderable?.('croq'),null,{timeout:30000});await page.evaluate(()=>window.MomentosWeb.sync());await see(page,'#mo-croqueta',500);
-    for(let i=0;i<3;i++){await page.evaluate(()=>window.MomentosWeb.inst.croqueta.attempt(null));await page.waitForTimeout(650)}
+    await rain(page);
     await ok('hambre · con pedido: dos raciones son dos en SU pedido, y el número de croquetas es el que ha escrito',async()=>{assert.match(await q('croqueta').innerText(),/Dos raciones: 10 croquetas/);await q('croqueta').getByText('Pedir dos raciones · 19,00 €').click();await page.waitForFunction(()=>JSON.stringify(window.RestaurantOrder.state?.()||{}).includes('"qty":2')||/croq/.test(JSON.stringify(localStorage)),null,{timeout:10000});
       const s=await page.evaluate(()=>JSON.stringify(window.RestaurantOrder.state?.()||{}));assert.match(s,/croq/)});
     await ok('hambre · sin errores',()=>assert.deepEqual(o.errors,[]));await o.ctx.close();
