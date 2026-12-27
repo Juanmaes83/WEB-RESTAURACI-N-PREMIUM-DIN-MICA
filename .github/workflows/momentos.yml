@@ -47,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [demo, 'cena datos dormido sobremesa', 'cena vela invito', 'antojo datos dormido croqueta', 'antojo mordisco antojo oye', 'horas datos dormido horas', 'horas mantel cuantos', pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno', 'lotes hambre noche', cita, 'movil2 estudio2']
+        parte: [demo, 'cena datos dormido sobremesa', 'cena vela invito', 'antojo datos dormido croqueta', 'antojo mordisco antojo oye', 'horas datos dormido horas', 'horas mantel cuantos', pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno', 'lotes hambre noche', cita, 'movil2 estudio2', 'datos4 horas4', 'grupos movil4', estudio4]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

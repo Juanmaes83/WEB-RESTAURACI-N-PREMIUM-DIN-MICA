@@ -17,7 +17,7 @@
   const W=window.MomentosWeb,note=document.getElementById('vacio');let S=null;try{S=window.parent!==window&&window.parent.RestaurantStudioConfig||null}catch{}
   if(!S||!await W.serverOn(true)){note.textContent='Vista previa no disponible en este entorno.';document.documentElement.dataset.vista='asleep';return}
   let inst=null,turn=0,last='',climate;
-  const TXT={reserve:'Vista previa: aquí se abre tu reserva.',menu:'Vista previa: aquí se baja a tu carta.',order:'Vista previa: aquí se añaden estos platos al pedido.',add:'Vista previa: aquí se añade al pedido.','reserve-two':'Vista previa: aquí se abre tu reserva, para dos y con ese día.',tell:'Vista previa: aquí se envía el mensaje, desde el móvil de quien contesta.',cancel:'Vista previa: aquí se anula la reserva.'};
+  const TXT={reserve:'Vista previa: aquí se abre tu reserva.',menu:'Vista previa: aquí se baja a tu carta.',order:'Vista previa: aquí se añaden estos platos al pedido.',add:'Vista previa: aquí se añade al pedido.','reserve-two':'Vista previa: aquí se abre tu reserva, para dos y con ese día.',tell:'Vista previa: aquí se envía el mensaje, desde el móvil de quien contesta.',cancel:'Vista previa: aquí se anula la reserva.',quote:'Vista previa: aquí se abre el correo, WhatsApp o el teléfono de tu local. Lo envía el cliente.'};
   /* la vela necesita una reserva: aquí, una inventada a cuatro noches */
   const demoBooking=tz=>{const C=MomentosCenaDatos,t=C.wall(new Date(),tz);return {name:'Marta',people:2,date:C.plus(t.date,4),time:'21:00',created:new Date(Date.now()-7*864e5).toISOString(),status:'confirmed'}};
   const readCode=()=>/^#i=/.test(location.hash)?location.hash.slice(3):null;let args=null;

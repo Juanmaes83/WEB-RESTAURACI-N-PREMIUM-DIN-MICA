@@ -18,9 +18,12 @@
     ['croqueta','La Última Croqueta','Queda una y se escapa del dedo. A la tercera llueven las demás: son dos raciones.'],
     ['mordisco','Mordisco','Cada toque es un bocado que cruje. Al tercero queda la pregunta.'],
     ['antojo','Antojo','Sin categorías: crujiente, meloso, picante o fresco. Se toca una textura, la cámara se aleja y era un plato tuyo.'],
-    ['oye','Se Oye Rico','El plato está a oscuras. Se mantiene el dedo encima, suena, y el sonido lo va dibujando.']];
-  const GROUPS=[['Para abrir tu web o cerrarla',['persiana','sobremesa']],['Para elegir qué comer',['vaho','pizarra','cuenta']],['Para dar hambre',['croqueta','mordisco','antojo','oye']],['Para volver con alguien',['vela','invito']]];
-  const THE={persiana:'la persiana',vaho:'el cristal',pizarra:'la pizarra',cuenta:'la cuenta',sobremesa:'la sobremesa',vela:'la vela',invito:'la invitación',croqueta:'la croqueta',mordisco:'el mordisco',antojo:'los antojos',oye:'los platos que suenan'};
+    ['oye','Se Oye Rico','El plato está a oscuras. Se mantiene el dedo encima, suena, y el sonido lo va dibujando.'],
+    ['horas','Las Horas de la Casa','El reloj de la pared, en grande. Se mueve la aguja y cambian la luz, la mesa y los platos de esa hora.'],
+    ['mantel','Tirón de Mantel','El truco del mago. Se tira del mantel de mediodía y debajo está la carta de la noche; los platos no se mueven.'],
+    ['cuantos','¿Cuántos Sois?','De 2 a 200. Se ponen esas sillas, la cámara se aleja y sale la sala, el menú de grupo y cómo pedirlo.']];
+  const GROUPS=[['Para abrir tu web o cerrarla',['persiana','sobremesa']],['Para elegir qué comer',['horas','mantel','vaho','pizarra','cuenta']],['Para dar hambre',['croqueta','mordisco','antojo','oye']],['Para venir con alguien',['vela','invito','cuantos']]];
+  const THE={persiana:'la persiana',vaho:'el cristal',pizarra:'la pizarra',cuenta:'la cuenta',sobremesa:'la sobremesa',vela:'la vela',invito:'la invitación',croqueta:'la croqueta',mordisco:'el mordisco',antojo:'los antojos',oye:'los platos que suenan',horas:'el reloj',mantel:'el mantel',cuantos:'los grupos'};
   const DAYS=[[1,'Lunes'],[2,'Martes'],[3,'Miércoles'],[4,'Jueves'],[5,'Viernes'],[6,'Sábado'],[0,'Domingo']];
   const css=`
   #studio .mos{font:15px/1.45 system-ui;color:#17140f}#studio .mos h4{font:600 17px/1.2 system-ui;margin:28px 0 8px}#studio .mos p{margin:0 0 10px;max-width:62ch}
@@ -131,6 +134,30 @@
   const slots=(key,words)=>(box,p)=>{const now=Object.fromEntries(p[key].items.map(d=>[d.key,d]));
     box.append(row(...Object.entries(words()).map(([k,t])=>pickDish(key,k,t,now[k]&&!now[k].chosen?`${now[k].name} (por la carta)`:'Lo que diga la carta',p[key].pool,p.settings[key][k],true))))};
   const antojo=slots('antojo',()=>L().TASTE),oye=slots('oye',()=>Object.fromEntries(Object.entries(L().SOUND).map(([k,s])=>[k,s.word])));
+  /* lote 4: una franja (desde, hasta) y hasta N platos elegidos por el dueño */
+  function turn(box,p,key,k,{n,auto,from,to}){
+    const s=p.settings[key][k],put=x=>save(key,{[k]:{...(raw()[key]?.[k]||{}),...x}}),r=row();
+    const list=i=>{const l=[...s.dishes];return v=>{l[i]=v;put({dishes:[...new Set(l.filter(Boolean))]})}};
+    for(let i=0;i<Math.min(n,s.dishes.length+1);i++)r.append(select(`${k}.${i}`,i?`Plato ${i+1}`:'Platos',[['',i||!auto?'Ninguno':auto],...p[key].pool.filter(d=>d.id===s.dishes[i]||!s.dishes.includes(d.id)).map(d=>[d.id,d.name])],s.dishes[i]||'',list(i)));
+    box.append(row(field(k+'.from',from?`Desde (ahora, ${from})`:'Desde','time',s.from,v=>put({from:v})),field(k+'.to',to?`Hasta (ahora, ${to})`:'Hasta','time',s.to,v=>put({to:v}))),r);
+  }
+  function horas(box,p){
+    box.append(el('p','','Salen los momentos en que abres y en los que hay algo que comer. Deja las horas en blanco para usar las habituales.'));
+    for(const [k,h] of Object.entries(L().HOURS)){const s=p.settings.horas[k],now=p.horas.items.find(m=>m.key===k);
+      box.append(el('h4','',h.label),check(k+'.on','Enseñar este momento',!s.off,v=>save('horas',{[k]:{...(raw().horas?.[k]||{}),off:!v}})));
+      if(!s.off)turn(box,p,'horas',k,{n:3,auto:now&&!now.chosen?`Por la carta: ${now.dishes.map(d=>d.name).join(', ')}`:'Lo que diga la carta',from:now?.from,to:now?.to})}
+  }
+  function mantel(box,p){
+    box.append(el('p','','Dos cartas y dos manteles. Elige qué sirves en cada turno; las horas salen de tu horario si las dejas en blanco.'));
+    p.mantel.cards.forEach(c=>{box.append(el('h4','',c.title));turn(box,p,'mantel',c.key,{n:4,from:c.from,to:c.to})});
+  }
+  function cuantos(box,p){
+    const s=p.settings.cuantos,rooms=()=>[0,1,2,3].map(i=>({name:'',max:0,floor:'comedor',...(raw().cuantos?.rooms?.[i]||{})})),put=(i,x)=>{const l=rooms();l[i]={...l[i],...x};while(l.length&&!l.at(-1).name&&!+l.at(-1).max)l.pop();save('cuantos',{rooms:l})},menu=x=>save('cuantos',{menu:{...(raw().cuantos?.menu||{}),...x}});
+    box.append(row(field('max','Personas en tu grupo más grande','number',s.max||'',v=>save('cuantos',{max:v===''?0:+v}),{min:'2',max:'200',step:'1'}),field('contact','Correo o teléfono para grupos','text',s.contact,v=>save('cuantos',{contact:v}),{maxLength:80,placeholder:'grupos@turestaurante.es'})),
+      el('h4','','Menú de grupo'),row(field('m-name','Nombre','text',s.menu.name,v=>menu({name:v}),{maxLength:40,placeholder:'Menú de grupo'}),field('m-price','Precio por persona','text',s.menu.price,v=>menu({price:v}),{maxLength:14,placeholder:'38 €'}),field('m-min','A partir de cuántas personas','number',s.menu.min||'',v=>menu({min:v===''?0:+v}),{min:'2',max:'200',step:'1'})),
+      el('h4','','Tus salas'),el('p','','Hasta cuatro. El suelo es de la plataforma: elige el que más se parezca.'));
+    rooms().slice(0,Math.min(4,s.rooms.length+1)).forEach((q,i)=>box.append(row(field(`r-name.${i}`,`Sala ${i+1}`,'text',q.name,v=>put(i,{name:v}),{maxLength:28,placeholder:['Comedor','Salón','Jardín','Reservado'][i]}),field(`r-max.${i}`,'Personas','number',+q.max||'',v=>put(i,{max:v===''?0:+v}),{min:'2',max:'200',step:'1'}),select(`r-floor.${i}`,'Suelo',[['comedor','Comedor'],['salon','Salón'],['jardin','Jardín']],q.floor,v=>put(i,{floor:v})))));
+  }
   function render(){
     if(!panel||!L())return;
     const p=L().plan(project()),tabs=panel.querySelector('.mos-tabs'),box=panel.querySelector('.mos-form'),live=panel.querySelector('.mos-live'),act=document.activeElement?.dataset?.mos;
@@ -139,7 +166,7 @@
     tabs.replaceChildren(...GROUPS.flatMap(([t,ids])=>[el('p','mos-group',t),...ids.map(tab)]));
     const [id,,text]=PIECES.find(x=>x[0]===piece);
     box.replaceChildren(el('p','',text),check('on',`Enseñar ${THE[id]} en mi web`,p[id].on,v=>save(id,{enabled:v})));
-    ({persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye})[id](box,p);
+    ({persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye,horas,mantel,cuantos})[id](box,p);
     const ul=el('ul','mos-notes');p[id].notes.forEach(n=>{const li=el('li','',n.text);li.dataset.ok=n.ok?'1':'0';ul.append(li)});box.append(el('h4','','Qué es tuyo y qué falta'),ul);
     /* el formulario en vivo no se repinta con cada tecla: se perdería lo que se está escribiendo */
     live.hidden=id!=='pizarra';const key=cloud()?.id||'-';if(id==='pizarra'&&liveFor!==key){liveFor=key;liveBox(live,p).catch(()=>{liveFor='';live.append(el('p','','No se ha podido abrir la pizarra en vivo.'))})}
@@ -159,7 +186,7 @@
     nav=document.querySelector('#studio .studio-nav');const scroll=document.querySelector('#studio-scroll');if(!nav||!scroll||btn)return !!btn;
     document.head.append(Object.assign(el('style'),{id:'momentos-studio-styles',textContent:css}));
     panel=el('section','studio-panel mos');panel.dataset.panel='momentos';panel.hidden=true;
-    const intro=el('div','panel-intro');intro.append(el('h3','','Momentos'),el('p','','Once piezas para tu web hechas con lo tuyo: tu nombre, tu horario, tu carta y tus precios. Con una o dos basta: cada una alarga la página.'));
+    const intro=el('div','panel-intro');intro.append(el('h3','','Momentos'),el('p','','Catorce piezas para tu web hechas con lo tuyo: tu nombre, tu horario, tu carta y tus precios. Con una o dos basta: cada una alarga la página.'));
     const tools=el('div','mos-row');for(const [id,t] of [['mobile','Móvil'],['desktop','Escritorio']]){const b=el('button','mos-btn',t);b.type='button';b.dataset.mosView=id;b.setAttribute('aria-pressed',String(id===view));b.addEventListener('click',()=>{view=id;tools.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));preview()});tools.append(b)}
     const sk=el('label','mos-sky','Tiempo'),ss=el('select');[['','El de ahora'],['lluvia','Lluvia'],['frio','Frío'],['templado','Templado'],['calor','Calor']].forEach(([v,t])=>ss.append(new Option(t,v)));ss.style.width='auto';ss.addEventListener('change',()=>{sky=ss.value;preview()});sk.append(ss);tools.append(sk);
     const stage=el('div','mos-stage');frame=el('iframe');frame.title='Vista previa de la pieza';stage.append(frame);

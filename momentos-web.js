@@ -1,17 +1,17 @@
 /* Momentos en Studio (27/12/2026) · monta las piezas elegidas en la web de cada restaurante, con SUS datos.
    · Solo se descarga si el proyecto tiene alguna pieza puesta en `modules.momentos`; y solo se ve si el servidor responde
      heroes-status encendido (HEROES_WOW_TEST=1, nunca en Producción). Apagado, error o duda: la web de siempre, intacta.
-   · Sitio: La Persiana (o La Sobremesa, si se elige) abre la página y la portada queda oculta, no borrada. Vaho, Antojo y la
-     Pizarra van antes de la carta; La Cuenta, La Croqueta, Mordisco y Se Oye Rico, después; Te Invito y La Sobremesa, antes de
-     reservar. La Vela solo aparece si en este navegador hay una reserva; una invitación abierta (#i=…) sale la primera.
+   · Sitio: La Persiana (o La Sobremesa, si se elige) abre la página y la portada queda oculta, no borrada. Las Horas, Vaho, Antojo,
+     el Tirón y la Pizarra van antes de la carta; La Cuenta, La Croqueta, Mordisco y Se Oye Rico, después; Te Invito, ¿Cuántos Sois?
+     y La Sobremesa, antes de reservar. La Vela solo aparece si en este navegador hay una reserva; una invitación abierta (#i=…) sale la primera.
    · Pizarra en vivo: mientras se mira, pregunta cada 15 s por el menú de hoy; solo cambian los renglones que cambian.
    · Los botones usan lo que la web ya tiene (reserva, carta, pedido). Desde aquí no se envía nada.
    DORMIDO. Ver docs/MOMENTOS-EN-STUDIO.md */
 (function(root){
   'use strict';
   if(root.MomentosWeb)return;
-  const doc=root.document,NIL='00000000-0000-4000-8000-000000000000',KINDS=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye'];
-  const NAMES={persiana:'La Persiana',vaho:'Vaho',pizarra:'Menú del día',cuenta:'La cuenta, al revés',sobremesa:'La sobremesa al revés',vela:'La vela de tu reserva',invito:'Te invito',croqueta:'La última croqueta',mordisco:'Mordisco',antojo:'Antojo',oye:'Se oye rico'},POLL=15000,SLOW=60000;
+  const doc=root.document,NIL='00000000-0000-4000-8000-000000000000',KINDS=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye','horas','mantel','cuantos'];
+  const NAMES={persiana:'La Persiana',vaho:'Vaho',pizarra:'Menú del día',cuenta:'La cuenta, al revés',sobremesa:'La sobremesa al revés',vela:'La vela de tu reserva',invito:'Te invito',croqueta:'La última croqueta',mordisco:'Mordisco',antojo:'Antojo',oye:'Se oye rico',horas:'Las horas de la casa',mantel:'Tirón de mantel',cuantos:'¿Cuántos sois?'},POLL=15000,SLOW=60000;
   const cfg=k=>root.RestaurantStudioConfig?.get?.(k);
   const isLocal=()=>root.location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname);
   const post=(body,ms=8000)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
@@ -31,10 +31,11 @@
     const letters=css('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Instrument+Sans:wght@400..600&display=swap',true)
       .then(()=>Promise.all(['700 40px "Barlow Condensed"','600 20px "Barlow Condensed"','40px "Caveat Brush"'].map(f=>doc.fonts.load(f)))).catch(()=>{});
     await Promise.all([Promise.race([letters,new Promise(r=>setTimeout(r,3000))]),css('momentos.css',true),js('momentos.js',()=>root.Momentos?.vaho)]);
-    /* los estilos, en su orden; el motor del lote 3 usa el cristal del lote 2 */
-    const cena=['sobremesa','vela','invito','oye'].some(k=>kinds.includes(k)),taste=['croqueta','mordisco','antojo','oye'].some(k=>kinds.includes(k));
+    /* los estilos, en su orden; los motores de los lotes 3 y 4 usan piezas del 2 */
+    const hrs=['horas','mantel','cuantos'].some(k=>kinds.includes(k)),cena=hrs||['sobremesa','vela','invito','oye'].some(k=>kinds.includes(k)),taste=['croqueta','mordisco','antojo','oye'].some(k=>kinds.includes(k));
     if(cena)await Promise.all([css('momentos-cena.css',true),js('momentos-cena-datos.js',()=>root.MomentosCenaDatos).then(()=>js('momentos-cena.js',()=>root.Momentos?.sobremesa))]);
     if(taste)await Promise.all([css('momentos-antojo.css',true),js('momentos-antojo-datos.js',()=>root.MomentosAntojoDatos).then(()=>js('momentos-antojo.js',()=>root.Momentos?.croqueta))]);
+    if(hrs)await Promise.all([css('momentos-horas.css',true),js('momentos-horas-datos.js',()=>root.MomentosHorasDatos).then(()=>js('momentos-horas.js',()=>root.Momentos?.horas))]);
     if(kinds.some(k=>k==='pizarra'||k==='cuenta'))await js('momentos-mesa.js',()=>root.Momentos?.pizarra);
     if(kinds.includes('vaho'))await js('class41-reservations-weather.js',()=>root.RestaurantReservationsWeather).catch(()=>{});
   }
@@ -92,6 +93,15 @@
     if(kind==='antojo'){const shots=await Promise.all(o.items.map(i=>closeup(i.image)));return M.antojo(section,{menu:o.menu,items:o.items.map((x,i)=>shots[i]&&{...x,...shots[i]}).filter(Boolean),order,cta:step,action})}
     if(kind==='oye'){const ok=(await Promise.all(o.items.map(i=>i.image?glassOk(i.image):true))).every(Boolean);
       return M.oye(section,{menu:o.menu,items:o.items.map(({image,...x})=>image?{...x,src:()=>scene(image,1000)}:x),webgl:ok,order,cta:step,action})}
+    const can=['reserve','menu'].filter(has),SAMPLE='Imagen orientativa.';
+    if(kind==='horas')return M.horas(section,{...o,media:MD.horas,can,sample:SAMPLE,action});
+    if(kind==='mantel'){
+      /* los platos de la mesa son los suyos si sus dos fotos cargan; si no, dos de la plataforma, y se dice */
+      const own=o.plates.length===2?await Promise.all(o.plates.map(u=>photo(u))):[],mine=own.length===2&&own.every(Boolean),T=MD.mantel;
+      return M.mantel(section,{...o,cards:o.cards.map(c=>({...c,cloth:T.cloth[c.key]})),things:[...(mine?o.plates.map((src,i)=>({src,round:!bare(own[i])})):T.plates.map(src=>({src}))),...T.props],layout:T.layout,can,sample:mine&&!o.mixed?'':SAMPLE,action})}
+    if(kind==='cuantos'){const c=o.contact,tel=c?.type==='tel';
+      return M.cuantos(section,{...o,online:has('reserve')?o.online:0,media:MD.cuantos,sample:SAMPLE,action,
+        ask:c&&{label:tel?'Llamar para un grupo de':'Pedir presupuesto para',note:tel?`Teléfono del restaurante: ${c.value}.`:`Se abre ${c.type==='wa'?'WhatsApp':'tu correo'} con el mensaje escrito. Lo envías tú.`}})}
     return M.cuenta(section,{...o,cta:[['Reservar mesa','reserve'],['Añadir al pedido','order']].filter(([,k])=>has(k)),action});
   }
 
@@ -109,13 +119,26 @@
     else{const f=doc.getElementById('reserve-form');if(f){if(d.name&&f.name&&!f.elements.name.value)f.elements.name.value=d.name;if(d.date&&f.elements.date){f.elements.date.value=d.date;got.date=true}
       if(d.party&&[...(f.elements.guests?.options||[])].some(o=>o.value===String(d.party)))f.elements.guests.value=String(d.party);if(d.time&&f.elements.notes&&!f.elements.notes.value){f.elements.notes.value=`Hora: ${d.time}`;got.time=true}}}
     reserve()?.click();
+    if(!d.date&&d.time&&!got.time)say(`En la reserva, elige tú la hora: querías ${/^0?1:/.test(d.time)?'a la':'a las'} ${d.time.replace(/^0/,'')}.`);
     if(d.date&&!(got.date&&got.time))say(`En la reserva, elige tú ${got.date?`la hora: habíais quedado a las ${d.time}`:`el día y la hora: ${d.when}`}.`);
   }
   async function tell(text){
     if(root.navigator.share)try{await root.navigator.share({text});return}catch(e){if(e?.name==='AbortError')return}
     try{await root.navigator.clipboard.writeText(text);say('Mensaje copiado: pégalo donde habléis.')}catch{say(`Mensaje para enviar tú: «${text}»`)}
   }
+  /* un grupo grande: se abre el correo, WhatsApp o el teléfono del local, con el mensaje escrito. Lo envía el cliente */
+  function ask({people,room}={}){
+    const o=root.MomentosLocal?.plan(project()).cuantos.opts,c=o?.contact;if(!c)return;
+    const r=o.rooms.find(q=>q.key===room)?.name,text=`Hola: somos ${people} personas y queremos un presupuesto${r?` para ${r}`:''}.${o.menu&&people>=o.menu.min?` Hemos visto ${o.menu.name}, a ${o.menu.price} por persona.`:''} Fecha y hora: `;
+    const a=doc.createElement('a'),num=c.value.replace(/[^\d+]/g,'');
+    a.href=c.type==='mail'?`mailto:${c.value}?subject=${encodeURIComponent(`Grupo de ${people} personas`)}&body=${encodeURIComponent(text)}`:c.type==='wa'?`https://wa.me/${num.replace(/\D/g,'')}?text=${encodeURIComponent(text)}`:`tel:${num}`;
+    if(c.type==='wa'){a.target='_blank';a.rel='noopener'}a.hidden=true;doc.body.append(a);a.click();a.remove();
+  }
   function action(kind,data){
+    if(kind==='quote')return ask(data);
+    /* Las Horas, el Tirón y ¿Cuántos Sois? llevan a la reserva la hora o las personas que se han elegido */
+    if(kind==='reserve'&&(data?.moment||data?.card))return void book({time:String(data.time||'').padStart(5,'0')});
+    if(kind==='reserve'&&data?.people)return void book({party:data.people});
     if(kind==='reserve'){const p=box.sobremesa&&data?.time&&root.MomentosLocal?.plan(project()).sobremesa.opts.timed;return void book({name:data?.name,time:p?data.time:''})}
     if(kind==='reserve-two')return void book({date:data.date,time:data.time.padStart(5,'0'),party:2,when:`${root.MomentosCenaDatos.longDate(data.date)}, a las ${data.time}`});
     if(kind==='tell')return void tell(data.text);
@@ -128,7 +151,7 @@
   }
   const main=()=>doc.querySelector('main#top')||doc.querySelector('main');
   /* sitio de cada pieza. En cada zona, el orden en que están escritas */
-  const ZONE={top:['invito','persiana','sobremesa'],menu:['vaho','antojo','pizarra'],after:['cuenta','croqueta','mordisco','oye'],end:['invito','sobremesa'],hero:['vela']};
+  const ZONE={top:['invito','persiana','sobremesa'],menu:['horas','vaho','antojo','mantel','pizarra'],after:['cuenta','croqueta','mordisco','oye'],end:['invito','cuantos','sobremesa'],hero:['vela']};
   const zoneOf=(k,p)=>k==='invito'?(code!=null?'top':'end'):k==='sobremesa'?(p.sobremesa.front?'top':'end'):Object.keys(ZONE).find(z=>ZONE[z].includes(k));
   function put(kind,zone){
     const s=box[kind]=doc.createElement('section');s.id='mo-'+kind;s.dataset.momento=kind;s.dataset.zona=zone;

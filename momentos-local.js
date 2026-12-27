@@ -10,7 +10,7 @@
   'use strict';
   const A='assets/momentos/',txt=v=>String(v??'').replace(/\s+/g,' ').trim(),obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   const plain=s=>txt(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const HM=/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/,DAY=/^\d{4}-\d{2}-\d{2}$/,PIECES=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye'];
+  const HM=/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/,DAY=/^\d{4}-\d{2}-\d{2}$/,PIECES=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye','horas','mantel','cuantos'];
   const PAINT={crema:'#f0e6cf',blanco:'#f4f5f2',amarillo:'#f2c14b',rojo:'#c8372b',verde:'#4f9a72'};
   /* fotos y sonidos de la plataforma para los lotes 2 y 3 (momentos-antojo.html usa los mismos). Contorno: 72 radios medidos en cada foto */
   const B='assets/biblioteca/momentos-antojo/',S='assets/biblioteca/sonidos/';
@@ -24,6 +24,20 @@
     invito:{table:A+'mesa.webp',napkin:A+'servilleta.webp',wine:A+'cenital-vino.webp'},
     croqueta:{table:A+'mesa.webp',plate:B+'plato-con-migas.webp',ones:[1,2,3].map(n=>`${B}croqueta-${n}.webp`)},
     mordisco:{sound:{src:S+'mordisco-crujiente.mp3',gain:.9},media:{frames:['entera','un-mordisco','dos-mordiscos','ultimo-trozo'].map(n=>`${B}hamburguesa-${n}.webp`),bites:[[.33,.52],[.26,.36],[.44,.5]],floor:.79}}};
+  /* lote 4: fotos de la plataforma (momentos-horas.html usa las mismas) */
+  const G='assets/biblioteca/momentos-horas-grupos/';
+  Object.assign(MEDIA,{
+    horas:{hour:G+'reloj-aguja-horas.webp',minute:G+'reloj-aguja-minutos.webp',hourBox:{w:222,h:900,pivot:819},minuteBox:{w:117,h:1000,pivot:948},
+      wide:{src:k=>`${G}horas-ancha-${k}.webp`,focus:[.6,.42],dial:[.6684,.3345],rim:.141,hour:.071,minute:.108},tall:{src:k=>`${G}horas-alta-${k}.webp`,focus:[.5,.455],dial:[.5026,.2933],rim:.338,hour:.17,minute:.258}},
+    mantel:{cloth:{mediodia:G+'mantel-dia.webp',noche:G+'mantel-noche.webp'},plates:['assets/biblioteca/pescados/merluza-verde.webp','assets/biblioteca/tapas/gambas-ajillo.webp'],
+      props:[{src:A+'cenital-pan.webp'},{src:A+'cenital-vino.webp'},{src:G+'cenital-vela-apagada.webp',lit:G+'cenital-vela-encendida.webp',ratio:.979},{src:G+'cenital-cubiertos.webp',ratio:.273,flat:true},{src:G+'cenital-cubiertos.webp',ratio:.273,flat:true},{src:A+'cenital-vino.webp'}],
+      /* x, y, tamaño y giro: primero los dos platos, luego lo demás, en su orden */
+      layout:{wide:[[.33,.62,.76],[.76,.36,.54],[.27,.21,.5,-14],[.53,.3,.21],[.6,.62,.3],[.1,.62,.62],[.94,.42,.55,4],[.8,.74,.21]],tall:[[.34,.63,.88],[.78,.36,.62],[.25,.22,.54,-14],[.52,.27,.23],[.7,.68,.33],[.07,.66,.62],[-1,-1,0],[.88,.6,.23]]}},
+    cuantos:{chair:G+'cenital-silla.webp',setting:G+'cenital-servicio.webp',centre:G+'cenital-centro.webp',wine:A+'cenital-vino.webp',table:A+'mesa.webp'}});
+  const FLOOR={comedor:{floor:G+'suelo-comedor.webp',meters:5},salon:{floor:G+'suelo-salon.webp',meters:6},jardin:{floor:G+'suelo-jardin.webp',meters:7}};
+  /* momentos del día: franja habitual, texto y palabras con las que se reconoce un plato suyo. Comida y cena, los principales */
+  const HOURS={desayuno:{label:'Desayuno',win:[480,720],text:'Para empezar el día.',re:/desayun|tostad|\bcafes?\b|croissant|cruasan|zumo|bolleria/},vermut:{label:'Vermut',win:[720,810],text:'Algo antes de comer.',re:/vermu|aperitiv|aceitun|olivas|boqueron|anchoa|\bgildas?\b|encurtid/},
+    comida:{label:'Comida',win:[810,990],text:'La hora de sentarse.'},merienda:{label:'Merienda',win:[1020,1170],text:'Un alto en la tarde.',re:/meriend|churro|\btartas?\b|bizcocho|gofre|tortitas|chocolate a la taza/},cena:{label:'Cena',win:[1200,1440],text:'Sin prisa.',night:true}};
   const TASTE={crujiente:'Crujiente',meloso:'Meloso',picante:'Picante',fresco:'Fresco'};
   const PHRASES={debo:'Te debo una',porque:'Porque sí',celebrar:'Hay que celebrarlo',tiempo:'Cuánto tiempo sin vernos'};
   const num=(v,a,b)=>v!==''&&v!=null&&Number.isFinite(+v)&&+v>=a&&+v<=b?+(+v).toFixed(4):null;
@@ -31,6 +45,10 @@
   function week(raw){
     const o={};for(let d=0;d<7;d++){const l=(Array.isArray(obj(raw)[d])?raw[d]:[]).filter(r=>HM.test(r?.[0])&&HM.test(r?.[1])&&r[0]!==r[1]).slice(0,3).map(r=>[r[0],r[1]]);if(l.length)o[d]=l}return o;
   }
+  const mm=t=>+t.slice(0,2)*60+ +t.slice(3),hm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,short=t=>t.replace(/^0/,'');
+  const idList=(v,n)=>[...new Set((Array.isArray(v)?v:[]).map(txt).filter(Boolean))].slice(0,n);
+  const clockOf=o=>HM.test(o?.from)&&HM.test(o?.to)&&o.from!==o.to?{from:o.from,to:o.to}:{from:HM.test(o?.from)?o.from:'',to:HM.test(o?.to)?o.to:''};
+  const whole=(v,a,b)=>num(v,a,b)==null?0:Math.round(+v);
   /* lo guardado en modules.momentos, saneado */
   function settings(raw){
     const r=obj(raw),so=obj(r.sobremesa),cr=obj(r.croqueta),ids=(o,ks)=>Object.fromEntries(ks.map(k=>[k,txt(o[k])])),p=obj(r.persiana),v=obj(r.vaho),z=obj(r.pizarra),c=obj(r.cuenta),s=obj(r.schedule),l=obj(r.place),lat=num(l.lat,-90,90),lon=num(l.lon,-180,180);
@@ -46,6 +64,11 @@
       mordisco:{enabled:obj(r.mordisco).enabled===true,dish:txt(r.mordisco?.dish)},
       antojo:{enabled:obj(r.antojo).enabled===true,...ids(obj(r.antojo),Object.keys(TASTE))},
       oye:{enabled:obj(r.oye).enabled===true,...ids(obj(r.oye),Object.keys(SOUND))},
+      horas:{enabled:obj(r.horas).enabled===true,...Object.fromEntries(Object.keys(HOURS).map(k=>{const m=obj(obj(r.horas)[k]);return [k,{off:m.off===true,...clockOf(m),dishes:idList(m.dishes,3)}]}))},
+      mantel:{enabled:obj(r.mantel).enabled===true,...Object.fromEntries(['mediodia','noche'].map(k=>{const m=obj(obj(r.mantel)[k]);return [k,{...clockOf(m),dishes:idList(m.dishes,4)}]}))},
+      cuantos:{enabled:obj(r.cuantos).enabled===true,max:whole(obj(r.cuantos).max,2,200),contact:txt(obj(r.cuantos).contact).slice(0,80),
+        rooms:(Array.isArray(r.cuantos?.rooms)?r.cuantos.rooms:[]).slice(0,4).map(q=>({name:txt(q?.name).slice(0,28),max:whole(q?.max,2,200),floor:Object.hasOwn(FLOOR,q?.floor)?q.floor:'comedor'})),
+        menu:{name:txt(r.cuantos?.menu?.name).slice(0,40),price:txt(r.cuantos?.menu?.price).slice(0,14),min:whole(r.cuantos?.menu?.min,2,200)}},
       schedule:{tz:txt(s.tz)||'Europe/Madrid',week:week(s.week),closedDates:(Array.isArray(s.closedDates)?s.closedDates:[]).filter(d=>DAY.test(d)).slice(0,60)},
       place:{name:txt(l.name).slice(0,40),lat:lat!=null&&lon!=null?lat:null,lon:lat!=null&&lon!=null?lon:null}
     };
@@ -100,6 +123,15 @@
   }
   /* a qué hora se abre para cenar, según el horario; '' si solo se abre de día */
   function evening(s){let best='';for(const l of Object.values(obj(s?.week)))for(const [a] of l)if(a>='18:30'&&a<='22:00'&&(!best||a<best))best=a;return best||(Object.values(obj(s?.week)).some(l=>l.some(([a,b])=>a<'18:30'&&(b>='23:00'||b<a)))?'20:30':'')}
+  /* a qué horas se abre algún día de la semana, todo junto y sin solapes, en minutos. Un cierre de madrugada pasa de 1440 */
+  function openings(s){const out=[];for(const [a,b] of Object.values(obj(s?.week)).flat().map(([a,b])=>[mm(a),mm(b)]).map(([a,b])=>[a,b<=a?b+1440:b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1])){const l=out.at(-1);if(l&&a<=l[1])l[1]=Math.max(l[1],b);else out.push([a,b])}return out}
+  /* por dónde se pide un grupo grande: lo escrito aquí; si no, el WhatsApp o el teléfono que la web ya enseña */
+  const digits=v=>txt(v).replace(/[^\d+]/g,''),phone=v=>/^\+?\d{9,15}$/.test(digits(v))&&!/0{6}$/.test(digits(v));
+  function contactOf(P,own){
+    if(/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(own))return {type:'mail',value:own,from:'aquí'};if(phone(own))return {type:'tel',value:own,from:'aquí'};
+    const w=obj(P.modules?.whatsapp),l=obj(P.modules?.location);
+    if(w.enabled===true&&phone(w.phone))return {type:'wa',value:txt(w.phone),from:'WhatsApp'};if(l.enabled===true&&phone(l.phone))return {type:'tel',value:txt(l.phone),from:'Ubicación'};return null;
+  }
   const later=(t,m)=>{const v=(+t.slice(0,2)*60+ +t.slice(3)+m)%1440;return `${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`};
   const own=m=>m&&m.cloudPath&&m.type!=='video'&&txt(m.url)?txt(m.url):'';
   const any=m=>m&&m.type!=='video'&&!m.local&&txt(m.url)?txt(m.url):'';
@@ -188,7 +220,45 @@
       son.length?note(true,`${son.map(d=>`${SOUND[d.key].word}: ${d.name}`).join('. ')}.`):note(false,'No hay pan, brasa ni arroz en tu carta. Elige tú un plato que suene a eso.'),
       ...(son.length?[note(false,'Los sonidos son grabaciones de la plataforma, no de tu cocina. Nada suena hasta que el cliente lo toca.')]:[]),
       ...(son.some(d=>!d.image)?[note(false,`Sin foto en tu carta: ${list(son.filter(d=>!d.image).map(d=>d.name))}. Se usa una de la plataforma, con «Imagen orientativa».`)]:[]),...alNote(son)]};
-    return {settings:st,brand,schedule:sch,state,place,dishes,persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye};
+    /* ───────── lote 4 ───────── */
+    const byId=id=>live.find(d=>d.id===id),line=({name,price,allergens})=>({name,price,allergens}),opens=openings(sch.value),role=r=>live.filter(d=>D.roleOf(d)===r);
+    /* Las Horas de la Casa: un momento existe si el local abre a esa hora Y tiene un plato que poner */
+    const meals=[...role('principal'),...role('compartir')],turn=(n,k)=>meals.length?[...new Set([0,1,2].map(i=>meals[(i+n)%meals.length]))].slice(0,k):[];
+    const moments=[],lost=[];
+    for(const [k,h] of Object.entries(HOURS)){const s=st.horas[k];if(s.off)continue;
+      const own=!!(s.from&&s.to),cut=opens.map(([a,b])=>[Math.max(a,h.win[0]),Math.min(b,h.win[1])]).sort((x,y)=>(y[1]-y[0])-(x[1]-x[0]))[0],ok=cut&&cut[1]-cut[0]>=60;
+      const mine=s.dishes.map(byId).filter(Boolean),list=mine.length?mine:h.re?live.filter(d=>h.re.test(d.title)||h.re.test(plain(d.category))).slice(0,3):turn(k==='cena'?3:0,3);
+      if(!own&&!ok){if(mine.length)lost.push(`${h.label}: tu horario no abre a esa hora`);continue}if(!list.length){if(own)lost.push(`${h.label}: elige sus platos`);continue}
+      const from=own?s.from:hm(cut[0]),to=own?s.to:hm(cut[1]);moments.push({key:k,label:h.label,from,to,at:'',text:h.text,...(h.night?{night:true}:{}),dishes:list,chosen:mine.length>0})}
+    /* si dos franjas se pisan, manda la primera: el motor quitaría la otra sin decirlo */
+    const seen=[];for(const m of moments.sort((a,b)=>mm(a.from)-mm(b.from))){const l=seen.at(-1),end=l?mm(l.to)+(l.to<=l.from?1440:0):-1;if(mm(m.from)<end)lost.push(`${m.label}: se pisa con ${l.label.toLowerCase()}`);else seen.push(m)}
+    const horas={on:st.horas.enabled,ready:seen.length>1,pool:live,items:seen,tz:(sch.value||st.schedule).tz,opts:{tz:(sch.value||st.schedule).tz,opens,moments:seen.map(({chosen,...m})=>({...m,dishes:m.dishes.map(line)}))},notes:[
+      seen.length>1?note(true,`${seen.map(m=>`${m.label}, de ${short(m.from)} a ${short(m.to)}`).join('. ')}.`):note(false,!sch.value&&!seen.length?'Sin horario no hay reloj: la pieza no se enseña. Escríbelo en La Persiana.':'Hacen falta dos momentos del día con platos tuyos: la pieza no se enseña.'),
+      ...(lost.length?[note(false,`No salen: ${lost.join('. ')}.`)]:[]),
+      ...(seen.some(m=>!m.chosen)?[note(false,`Platos puestos por la carta, sin elegirlos tú: ${list(seen.filter(m=>!m.chosen).map(m=>m.label.toLowerCase()))}. Revísalos.`)]:[]),
+      ...(seen.length?[note(true,'Las franjas son las habituales, recortadas a tu horario de la semana. Cámbialas si las tuyas son otras.'),note(false,'La mesa y los platos de las fotos son de la plataforma. Tu web pone «Imagen orientativa».'),note(false,'No se dice cuántas mesas quedan: tu web todavía no lo sabe hora a hora.')]:[]),...alNote([...new Set(seen.flatMap(m=>m.dishes))])]};
+    /* Tirón de Mantel: dos cartas. Cuál es cuál solo lo sabe el dueño: sin elegir los platos de las dos, no se enseña */
+    const TURN={mediodia:{title:'Carta de mediodía',text:'',cta:'Reservar para comer',want:'14:00',fit:([a,b])=>a>=660&&a<960&&b<=1080},noche:{title:'Carta de noche',text:'',cta:'Reservar para cenar',want:'21:00',night:true,fit:([a])=>a>=1080}};
+    const cards=['mediodia','noche'].map(k=>{const s=st.mantel[k],t=TURN[k],o=opens.find(t.fit),from=s.from&&s.to?s.from:o?hm(o[0]):'',to=s.from&&s.to?s.to:o?hm(o[1]%1440||1440):'';return {key:k,title:t.title,night:!!t.night,cta:t.cta,from,to,hours:from?`De ${short(from)} a ${short(to)}`:'',time:from&&t.want>=from&&(t.want<to||to<from)?t.want:from,dishes:s.dishes.map(byId).filter(Boolean)}});
+    const both=cards.every(c=>c.dishes.length),timed=cards.every(c=>c.from),asked=[...new Set(cards.flatMap(c=>c.dishes))];
+    /* los platos no se mueven con el tirón: primero los que se sirven en los dos turnos; si no los hay, uno de cada, y se dice */
+    const dressed=asked.filter(d=>d.image&&D.roleOf(d)!=='bebida'),twice=d=>cards.every(c=>c.dishes.includes(d)),shown=[...new Set([...dressed.filter(twice),dressed.find(d=>cards[0].dishes.includes(d)),dressed.find(d=>cards[1].dishes.includes(d)&&!cards[0].dishes.includes(d)),...dressed])].filter(Boolean).slice(0,2),plates=shown.length===2?shown:[],odd=plates.filter(d=>!twice(d));
+    const mantel={on:st.mantel.enabled,ready:both&&timed,pool:live,cards,opts:{tz:(sch.value||st.schedule).tz,cards:cards.map(c=>({...c,dishes:c.dishes.map(line)})),plates:plates.map(d=>d.image),mixed:odd.length>0},notes:[
+      both?note(true,`Mediodía: ${list(cards[0].dishes.map(d=>d.name))}. Noche: ${list(cards[1].dishes.map(d=>d.name))}.`):note(false,`Elige los platos de ${list(cards.filter(c=>!c.dishes.length).map(c=>c.key==='noche'?'la noche':'mediodía'))}: solo tú sabes qué sirves en cada turno. Hasta entonces la pieza no se enseña.`),
+      timed?note(true,`Mediodía, de ${short(cards[0].from)} a ${short(cards[0].to)}. Noche, de ${short(cards[1].from)} a ${short(cards[1].to)}.`):note(false,`Falta a qué hora se sirve ${list(cards.filter(c=>!c.from).map(c=>c.key==='noche'?'la carta de noche':'la de mediodía'))}: tu horario no lo deja claro. Escríbelo aquí.`),
+      plates.length?note(true,`En la mesa se ven ${list(plates.map(d=>d.name))}, con tu foto. El mejor resultado lo da una foto desde arriba.`):note(false,'Hacen falta dos platos con foto. Mientras, en la mesa salen dos de la plataforma y tu web pone «Imagen orientativa».'),
+      ...(odd.length?[note(false,`${list(odd.map(d=>d.name))}: solo en uno de los dos turnos, y en la mesa se ve en los dos. Tu web pone «Imagen orientativa». Se quita eligiendo dos platos con foto que sirvas a mediodía y de noche.`)]:[]),
+      ...fichas(plates),note(false,'Los manteles, el pan, las copas y la vela son de la plataforma.'),...alNote(asked)]};
+    /* ¿Cuántos Sois?: hasta dónde llega el grupo lo escribe el dueño */
+    const cu=st.cuantos,named=cu.rooms.filter(q=>q.name&&q.max),half=cu.rooms.filter(q=>(q.name||q.max)&&!(q.name&&q.max)),top=cu.max||Math.max(0,...named.map(q=>q.max)),online=R.enabled===true?Math.min(40,whole(obj(R.party).max,1,40)||8):6,contact=contactOf(P,cu.contact),price=D.cents(cu.menu.price);
+    const cuantos={on:cu.enabled,ready:top>1&&(!!contact||top<=online),opts:{max:top,online,start:Math.min(top,12),contact,brand,rooms:named.length?named.map((q,i)=>({key:'sala'+(i+1),name:q.name,max:q.max,...FLOOR[q.floor]})):[{key:'base',...FLOOR.comedor}],menu:price!=null?{name:cu.menu.name||'Menú de grupo',price:cu.menu.price,min:cu.menu.min||online+1}:null},notes:[
+      top>1?note(true,`Grupos de hasta ${top} personas${cu.max?'':', lo que cabe en tu sala más grande'}.`):note(false,'Escribe cuántas personas caben en tu grupo más grande: sin ese número la pieza no se enseña.'),
+      top>1&&top<=online?note(true,`Todos los grupos van a tu reserva, que admite hasta ${online} personas.`):contact?note(true,`Hasta ${online} personas, a tu reserva. Más, presupuesto por ${({mail:'correo',tel:'teléfono',wa:'WhatsApp'})[contact.type]}: ${contact.value}${contact.from==='aquí'?'':`, el de ${contact.from}`}. Lo envía el cliente.`):note(false,`Tu reserva admite hasta ${online} personas. Para grupos mayores falta un correo o un teléfono: sin él la pieza no se enseña.`),
+      named.length?note(true,`Salas: ${list(named.map(q=>`${q.name}, hasta ${q.max}`))}.`):note(false,'Sin salas escritas: no se dice en cuál cabe el grupo.'),
+      ...(half.length?[note(false,'Hay una sala sin nombre o sin aforo: no se enseña.')]:[]),
+      price!=null?note(true,`${cu.menu.name||'Menú de grupo'}, ${cu.menu.price} por persona, a partir de ${cu.menu.min||online+1}. Se enseña el total, y se dice que el precio final lo confirmas tú.`):cu.menu.price?note(false,`«${cu.menu.price}» no es un precio cerrado: no se suma ni se enseña.`):note(false,'Sin precio de menú de grupo: no se dice ningún total.'),
+      note(false,'Las mesas y las sillas son de la plataforma, no tu plano. Tu web pone «Imagen orientativa».')]};
+    return {horas,mantel,cuantos,settings:st,brand,schedule:sch,state,place,dishes,persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye};
   }
-  return {PIECES,PAINT,A,MEDIA,SOUND,TASTE,settings,scheduleOf,placeOf,dishesOf,plan};
+  return {PIECES,PAINT,A,MEDIA,SOUND,TASTE,HOURS,FLOOR,settings,scheduleOf,placeOf,dishesOf,plan};
 });
