@@ -31,7 +31,7 @@ Página de ensayo: `momentos-cena.html` (`noindex`, datos ficticios). Los botone
 
 ## Lo que falta
 
-- **En el Studio desde #352 (borrador, dormida):** con los datos de cada local; ver [`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md).
+- **En el Studio desde #352 (fusionada, dormida):** con los datos de cada local; ver [`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md).
 - **La Vela necesita un enlace privado por reserva** para enseñar la reserva real y cambiarla o anularla. Hoy usa una reserva ficticia.
 - **Te Invito:** quien invita no se entera solo de la respuesta; se lo dice su invitado por mensaje.
 - La Sobremesa usa una mesa de demostración. Para un local real harían falta cinco fotos de su propia mesa.

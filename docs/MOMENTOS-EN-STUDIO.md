@@ -1,6 +1,6 @@
 # Momentos en Studio y en la web de cada local (27/12/2026)
 
-Orden de Juan (27/12 09:01): llevar La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés al Studio, con los datos de cada restaurante y la pizarra cambiando desde el móvil del dueño. **Estado: dormido.** Lote 1 fusionado el 27/12 en #347. Lotes 2 y 3 (siete piezas más) en #352, en borrador, por orden de Juan del 27/12; Producción sigue igual. Las piezas en sí están en [`MOMENTOS.md`](MOMENTOS.md), [`MOMENTOS-LOTE-2.md`](MOMENTOS-LOTE-2.md) y [`MOMENTOS-LOTE-3.md`](MOMENTOS-LOTE-3.md).
+Orden de Juan (27/12 09:01): llevar La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés al Studio, con los datos de cada restaurante y la pizarra cambiando desde el móvil del dueño. **Estado: dormido.** Lote 1 fusionado el 27/12 en #347. Lotes 2 y 3 (siete piezas más) fusionados el 27/12 en #352; Producción sigue igual. Las piezas en sí están en [`MOMENTOS.md`](MOMENTOS.md), [`MOMENTOS-LOTE-2.md`](MOMENTOS-LOTE-2.md) y [`MOMENTOS-LOTE-3.md`](MOMENTOS-LOTE-3.md).
 
 ## Qué hace el dueño
 - **Studio › Momentos:** elige qué piezas enseña su web, ve cada una con SU proyecto y lee qué es suyo, qué pone la plataforma y qué falta.
