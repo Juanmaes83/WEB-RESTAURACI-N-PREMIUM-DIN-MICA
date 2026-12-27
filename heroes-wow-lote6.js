@@ -16,7 +16,8 @@
   const loadAll=async obj=>{const ks=Object.keys(obj),vs=await Promise.all(ks.map(k=>obj[k]?loadImage(obj[k]):null));return Object.fromEntries(ks.map((k,i)=>[k,vs[i]]))};
   /* tarjeta de origen: la trazabilidad que el restaurante enseña junto al plato */
   function originCard(ctx,x,y,lines,a,accent){
-    if(a<=0)return;
+    lines=lines.filter(Boolean);
+    if(a<=0||!lines.length)return;   /* sin datos del local no hay etiqueta */
     ctx.save();ctx.globalAlpha=a;
     const fs=Math.max(11,Math.min(15,ctx.canvas.clientWidth/90));
     ctx.font=`600 ${fs}px system-ui,-apple-system,"Segoe UI",sans-serif`;

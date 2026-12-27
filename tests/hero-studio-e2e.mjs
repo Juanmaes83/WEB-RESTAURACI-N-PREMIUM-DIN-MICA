@@ -12,6 +12,7 @@
    8 · «Portada de siempre» lo quita y la portada vuelve;
    9 · 1440 y 390 sin desbordes ni errores; movimiento reducido = versión estática con su llamada a la acción.
    10 · convive con Carta Viva (#342): hero y carta a la vez, «Ver la carta» lleva a la carta puesta y cada pestaña enseña lo suyo.
+   11 · personaliza tu portada: textos en directo, platos, fotos, botones y datos; los textos más largos caben en 360×640.
    Capturas en tests/screenshots/hero-studio/. Se navega por http://hero.test:<puerto> (resuelto a 127.0.0.1) porque en
    localhost el Studio no pregunta al servidor, igual que M04. */
 import assert from 'node:assert/strict';
@@ -24,7 +25,7 @@ import {heroesEnabled} from '../server/commerce-http.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const SHOTS=path.join(ROOT,'tests','screenshots','hero-studio');fs.mkdirSync(SHOTS,{recursive:true});
-/* sin argumentos, todo; con nombres, solo esos bloques: catalogo apagado encendido adaptacion movil reducido carta persiana */
+/* sin argumentos, todo; con nombres, solo esos bloques: catalogo apagado encendido adaptacion movil reducido carta persiana personaliza */
 const want=process.argv.slice(2),part=n=>!want.length||want.includes(n);
 let pass=0;const ok=async(name,fn)=>{await fn();pass++;console.log('PASS',name)};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -287,6 +288,147 @@ if(part('adaptacion')){
   await ctx.close();
 }
 
+/* 11 · personaliza tu portada: reglas, textos en directo, platos, fotos, botones y datos */
+if(part('personaliza')){
+  const {default:HZ}=await import('../hero-personaliza.js');
+  await ok('personaliza · lo guardado se sanea y los textos de partida no afirman nada que el local no haya dicho',()=>{
+    const c=HZ.clean('acuario',{acuario:{texts:{0:{title:'  Hola   mar ',text:'x'.repeat(300)},9:{title:'no'},1:{title:7,otro:'z'}},cta:['reservar','reservar','javascript:1','llegar'],labels:{reservar:'x'.repeat(60),malo:'z'},dish:'a',photos:{sala:'propia'},origin:['Dorada','',null,{}],word:'MAR',recipe:{note:'n'}}});
+    assert.equal(c.texts[0].title,'Hola mar');assert.equal(c.texts[0].text.length,110);assert.deepEqual(c.texts[1],{title:'7'});assert.equal(c.texts[9],undefined);
+    assert.deepEqual(c.cta,['reservar','llegar']);assert.equal(c.labels.reservar.length,24);assert.equal(c.labels.malo,undefined);
+    assert.deepEqual(c.origin,['Dorada','','','']);for(const k of ['photos','word','recipe'])assert.equal(c[k],undefined,k+' no es del acuario');
+    assert.deepEqual(HZ.clean('portal',{portal:'x'}),{});assert.deepEqual(HZ.clean('portal',null),{});
+    assert.equal(HZ.clean('liquido',{liquido:{word:'dos palabras'}}).word,undefined);assert.equal(HZ.clean('liquido',{liquido:{word:'tinto'}}).word,'TINTO');
+  });
+  await ok('personaliza · elegir o quitar la animación desde el Studio móvil no borra lo personalizado',async()=>{
+    const {default:D}=await import('../studio-movil-datos.js'),custom={catedral:{texts:{0:{title:'Leña'}}}},s={modules:{heroPortada:{hero:'catedral',preset:'',custom}}};
+    D.apply(s,{k:'hero',v:{hero:'libro',preset:'abuela'}});assert.deepEqual(s.modules.heroPortada,{hero:'libro',preset:'abuela',custom});
+    D.apply(s,{k:'hero',v:{hero:'',preset:''}});assert.deepEqual(s.modules.heroPortada,{hero:null,custom});
+    const plain={modules:{}};D.apply(plain,{k:'hero',v:{hero:'portal',preset:''}});assert.deepEqual(plain.modules.heroPortada,{hero:'portal',preset:''});
+  });
+  {
+    const {ctx,page,errors}=await open({viewport:{width:360,height:640}});
+    await page.goto(`${BASE}/hero-portada.html?hero=portal`);
+    await page.waitForFunction(()=>document.documentElement.dataset.heroesReady==='1',null,{timeout:45000});
+    const out=[],base=[];
+    for(const key of await page.evaluate(()=>window.HeroPortada.heroes.map(h=>h.key))){
+      const r=await page.evaluate(async key=>{
+        const HP=window.HeroPortada,Z=window.HeroPersonaliza,main=document.getElementById('hw'),W=(n,a='Mesa ')=>a.repeat(40).slice(0,n-1)+'x';
+        const go=async custom=>{window.heroPreview.instance.destroy();const m=await HP.mountInto(main,key,'',{brand:{name:'Casa Ensayo'},dishes:[],modules:{order:{enabled:true},heroPortada:{custom}}});window.heroPreview=m;return m};
+        const m0=await go({}),plain=[...m0.section.querySelectorAll('.hw-beat')].map(b=>b.textContent).join(' | '),origin=m0.opts.media[key]?.origin;
+        const t=Object.fromEntries([0,1,2,3].map(i=>[i,{kicker:W(Z.MAX.kicker),title:W(Z.MAX.title),text:W(Z.MAX.text)}]));
+        const m=await go({[key]:{texts:t,cta:['carta','reservar','pedido'],labels:{carta:W(24),reservar:W(24),pedido:W(24)}}}),bad=[];
+        const beats=[...m.section.querySelectorAll('.hw-beat')];
+        for(let i=0;i<beats.length;i++){const b=m.instance.original[i];m.instance.paintAt(i===beats.length-1?1:(Math.max(0,b.from)+Math.min(1,b.to))/2,1);
+          for(const n of beats[i].querySelectorAll('.hw-kicker,.hw-title,.hw-text,.hw-cta a')){const q=n.getBoundingClientRect();if(q.left<-1||q.right>innerWidth+1||q.top<-1||q.bottom>innerHeight+1)bad.push(`${i}:${n.className||'boton'} ${Math.round(q.top)}-${Math.round(q.bottom)}`)}}
+        return {key,plain,origin,bad,wide:document.documentElement.scrollWidth};
+      },key);
+      base.push(r);if(r.bad.length||r.wide>361)out.push(`${r.key} ${r.wide} ${r.bad.join(', ')}`);
+      if(['catedral','acuario','libro'].includes(key))await page.screenshot({path:path.join(SHOTS,`12-textos-largos-${key}-360.png`)});
+    }
+    await ok('personaliza · los 19 con los textos y botones más largos caben en 360×640',()=>assert.deepEqual(out,[]));
+    await ok('personaliza · sin tocar nada, los 19 callan lo que el local no ha dicho y la etiqueta de origen no sale',()=>{
+      assert.equal(base.length,19);
+      for(const r of base)assert.ok(!/lonja|km\b|kilómetro|productor|obrador|terraza|esta mañana|de hoy al|06:40|sin vernos/i.test(r.plain),`${r.key}: ${r.plain}`);
+      assert.deepEqual(base.find(r=>r.key==='acuario').origin,[]);assert.deepEqual(base.find(r=>r.key==='huerta').origin,[]);
+      assert.deepEqual(errors,[]);
+    });
+    await ctx.close();
+  }
+  const {ctx,page,errors}=await open();
+  await boot(page);
+  const dishes=['DEMO-BRASA','DEMO-BODEGA'].flatMap(f=>JSON.parse(fs.readFileSync(path.join(ROOT,'presets','demo',f+'.json'),'utf8')).config.dishes).filter((d,i,l)=>l.findIndex(x=>x.id===d.id)===i&&/^assets\/biblioteca\//.test(d.image||'')).slice(0,12);
+  await page.evaluate(d=>window.RestaurantStudioConfig.patch({'brand.name':'Asador DEMO','dishes':d}),dishes);
+  await setHero(page,{hero:'catedral',preset:''});await waitPublic(page,'catedral');
+  await openStudioTab(page);
+  const F=k=>page.locator(`.hs-form [data-hs="${k}"]`),group=async id=>{const d=page.locator(`.hs-form [data-hs-group="${id}"]`);if(!await d.evaluate(n=>n.open))await d.locator('summary').click();return d};
+  const custom=k=>cfg(page,'modules.heroPortada').then(v=>v.custom?.[k]);
+  const framed=(fn,arg)=>page.waitForFunction(({fn,arg})=>{const w=document.querySelector('.hs-stage iframe')?.contentWindow;return !!w?.heroPreview?.instance&&new Function('w','arg','return ('+fn+')(w,arg)')(w,arg)},{fn:String(fn),arg},{timeout:45000});
+  await F('t.0.title').waitFor({timeout:45000});
+  await ok('textos · cada campo enseña el original y, al escribir, cambia en la vista previa sin guardar ni volver a cargar',async()=>{
+    assert.match(await F('t.0.kicker').getAttribute('placeholder'),/Asador DEMO/);
+    await page.evaluate(()=>{document.querySelector('.hs-stage iframe').contentWindow.sigue=1});
+    await F('t.0.title').focus();await F('t.0.title').pressSequentially('Leña y tiempo');
+    await framed(w=>w.sigue===1&&w.document.querySelector('.hw-beat[data-i="0"] .hw-title').textContent==='Leña y tiempo');
+    assert.equal(await custom('catedral'),undefined);
+  });
+  await ok('textos · al salir del campo se guarda y la portada pública lo lleva sin volver a montarse',async()=>{
+    await page.evaluate(()=>{document.querySelector('.hp-root .hw-hero').sigue=1});
+    await F('t.0.title').press('Tab');
+    assert.deepEqual(await custom('catedral'),{texts:{0:{title:'Leña y tiempo'}}});
+    await page.waitForFunction(()=>{const s=document.querySelector('.hp-root .hw-hero');return s.sigue===1&&s.querySelector('.hw-title').textContent==='Leña y tiempo'},null,{timeout:10000});
+    assert.equal(await page.evaluate(()=>document.activeElement.dataset.hs),'t.0.text','el foco sigue su camino');
+    /* al bajar por el formulario la vista previa sigue a la vista y el campo no queda debajo */
+    await F('t.2.title').focus();await sleep(400);
+    const v=await page.evaluate(()=>{const s=document.querySelector('.hs-stage').getBoundingClientRect(),i=document.activeElement.getBoundingClientRect(),b=document.querySelector('#studio-scroll').getBoundingClientRect();return [s.top>=b.top-1,i.top>=s.bottom-1,i.bottom<=b.bottom+1]});
+    assert.deepEqual(v,[true,true,true]);
+  });
+  await ok('textos · llevan texto, no código',async()=>{
+    await F('t.0.text').fill('<img src=x onerror=alert(1)>');await F('t.0.text').press('Tab');
+    await page.waitForFunction(()=>document.querySelector('.hp-root .hw-beat .hw-text').textContent.startsWith('<img')&&!document.querySelector('.hp-root .hw-beat img'),null,{timeout:10000});
+  });
+  await page.locator('#studio-scroll').evaluate(n=>{n.scrollTop=n.querySelector('.hs-form').offsetTop-90});await sleep(300);
+  await page.screenshot({path:path.join(SHOTS,'10-personaliza-1440.png')});
+  await ok('textos · «Volver al original» los deja como estaban',async()=>{
+    await page.locator('[data-hs-reset="textos"]').click();assert.equal(await custom('catedral'),undefined);assert.equal(await F('t.0.title').inputValue(),'');
+    assert.deepEqual(await cfg(page,'modules.heroPortada'),{hero:'catedral',preset:''});
+  });
+  await ok('plato · el dueño elige el que se sirve',async()=>{
+    await group('platos');const d=dishes.filter(x=>!/chuleton/.test(x.image)).at(-1);await F('dish').selectOption(d.id);
+    assert.deepEqual(await custom('catedral'),{dish:d.id});
+    await framed((w,src)=>w.heroPreview.opts.media.catedral.dish===src,d.image);
+    assert.ok((await page.locator('.hs-report').textContent()).includes(d.name));
+  });
+  await ok('botones · de uno a tres, con su texto; el pedido, solo con los pedidos encendidos',async()=>{
+    await group('botones');assert.equal(await F('cta.pedido').isDisabled(),true);
+    await F('cta.carta').uncheck();await F('cta.llegar').check();await F('label.reservar').fill('Guardar mesa');await F('label.reservar').press('Tab');
+    assert.deepEqual((await custom('catedral')).cta,['reservar','llegar']);
+    await F('cta.llegar').uncheck();await F('cta.reservar').click();assert.equal(await F('cta.reservar').isChecked(),true,'el último no se quita');
+    await page.waitForFunction(()=>{const a=[...document.querySelectorAll('.hp-root .hw-cta a')];return a.length===1&&a[0].textContent==='Guardar mesa'&&a[0].classList.contains('reserve-open')},null,{timeout:45000});
+  });
+  await ok('cambiar de hero no borra lo del otro, y deshacer vuelve a pintar el formulario',async()=>{
+    await page.locator('[data-hs-hero="acuario"] .hs-pick').click();const v=await cfg(page,'modules.heroPortada');assert.equal(v.hero,'acuario');assert.deepEqual(v.custom.catedral.cta,['reservar']);
+    await page.evaluate(()=>document.getElementById('undo-btn').click());
+    await page.waitForFunction(()=>document.querySelector('[data-hs-current]')?.dataset.hsCurrent==='catedral'&&document.querySelector('.hs-form [data-hs="label.reservar"]')?.value==='Guardar mesa',null,{timeout:20000});
+    await page.locator('[data-hs-hero="acuario"] .hs-pick').click();
+  });
+  await ok('origen · sale solo lo que el dueño escribe',async()=>{
+    await framed(w=>w.heroPreview.section.dataset.hero==='acuario');await group('datos');
+    await F('origin.0').fill('Lubina salvaje');await F('origin.0').press('Tab');await F('origin.2').fill('Lonja de Ensayo');await F('origin.2').press('Tab');
+    assert.deepEqual((await custom('acuario')).origin,['Lubina salvaje','','Lonja de Ensayo','']);
+    await framed(w=>w.heroPreview.opts.media.acuario.origin[0]==='Lubina salvaje');
+    await page.evaluate(()=>window.RestaurantHeroStudio.scrub(1));await sleep(700);
+    await page.locator('.hs-panel .hs-preview').screenshot({path:path.join(SHOTS,'11-origen-acuario.png')});
+  });
+  await ok('banquete · se marcan los platos; con menos de los que hacen falta se dice y sale la demo',async()=>{
+    await page.locator('[data-hs-hero="banquete"] .hs-pick').click();await framed(w=>w.heroPreview.section.dataset.hero==='banquete');await group('platos');
+    const on=page.locator('.hs-form [data-hs^="dish."]:checked'),n=await on.count();assert.equal(n,8);
+    for(let i=0;i<4;i++)await on.first().uncheck();
+    assert.match(await page.locator('.hs-form [data-hs-group="platos"] [role=status]').textContent(),/Hacen falta 5/);
+    assert.match(await page.locator('.hs-report').textContent(),/Platos de demo/);
+    await page.locator('.hs-form [data-hs^="dish."]:not(:checked)').first().check();
+    await framed(w=>w.heroPreview.opts.media.dishes.length===5);
+  });
+  await ok('fotos · la sala del fondo puede ser la de Media, y se dice si es de la plantilla',async()=>{
+    await group('fotos');await F('photo.sala').selectOption('atmosphere');
+    const src=await page.evaluate(()=>window.HeroPersonaliza.photosOf(window.RestaurantStudioConfig.snapshot(),'sala').find(x=>x.id==='atmosphere'));
+    assert.match(src.name,/de la plantilla/);await framed((w,s)=>w.heroPreview.opts.media.sala===s,src.src);
+    assert.equal(await page.locator('.hs-form input[type=file]').count(),0,'sin sesión no se sube');
+  });
+  await ok('libro · la receta se puede escribir a mano sobre la de la carta',async()=>{
+    await page.locator('[data-hs-hero="libro"] .hs-pick').click();await framed(w=>w.heroPreview.section.dataset.hero==='libro');await group('platos');
+    await F('dish').selectOption(dishes[0].id);await F('recipe.body').fill('Sal gorda.\nMucha brasa.');await F('recipe.body').press('Tab');await F('recipe.note').fill('Sin prisa.');await F('recipe.note').press('Tab');
+    await framed((w,n)=>{const r=w.heroPreview.opts.media.libro.recipe;return r.title===n&&r.body.join('|')==='Sal gorda.|Mucha brasa.'&&r.note==='Sin prisa.'},dishes[0].name.replace(/\s+/g,' ').trim());
+  });
+  await ok('«Portada de siempre» la quita y guarda lo personalizado; al recargar sigue ahí',async()=>{
+    await page.locator('[data-hs-off]').click();const v=await cfg(page,'modules.heroPortada');assert.equal(v.hero,null);assert.deepEqual(Object.keys(v.custom).sort(),['acuario','banquete','catedral','libro']);
+    assert.equal(await page.locator('.hs-form').isHidden(),true);
+    await page.evaluate(()=>window.RestaurantStudioConfig.flush());await page.reload({waitUntil:'load'});
+    await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:45000});assert.deepEqual((await cfg(page,'modules.heroPortada')).custom,v.custom);
+  });
+  await ok('personaliza · sin desbordes ni errores de consola',async()=>{assert.ok(await noOverflow(page));assert.deepEqual(errors,[])});
+  await ctx.close();
+}
+
 /* 9 · móvil 390 */
 if(part('movil')){
   const {ctx,page,errors}=await open({viewport:{width:390,height:844}});
@@ -306,6 +448,12 @@ if(part('movil')){
   await openStudioTab(page);
   await ok('390 · el selector del Studio enseña las 19 tarjetas',async()=>assert.equal(await page.locator('.hs-panel [data-hs-hero]').count(),19));
   await page.screenshot({path:path.join(SHOTS,'08-selector-390.png')});
+  await page.locator('.hs-form [data-hs="t.1.title"]').waitFor({timeout:45000});await page.locator('.hs-form [data-hs="t.1.title"]').focus();await sleep(700);
+  await ok('390 · el formulario cabe a lo ancho y la vista previa sigue a la vista al escribir',async()=>{
+    const v=await page.evaluate(()=>{const s=document.querySelector('.hs-stage').getBoundingClientRect(),i=document.activeElement.getBoundingClientRect(),b=document.querySelector('#studio-scroll');return [s.top>=b.getBoundingClientRect().top-1,i.top>=s.bottom-1,b.scrollWidth<=b.clientWidth+1,i.height>=42]});
+    assert.deepEqual(v,[true,true,true,true]);
+  });
+  await page.screenshot({path:path.join(SHOTS,'08b-personaliza-390.png')});
   await ok('390 · sin errores de consola',()=>assert.deepEqual(errors,[]));
   await ctx.close();
 }
