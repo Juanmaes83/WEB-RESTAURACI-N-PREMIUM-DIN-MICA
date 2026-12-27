@@ -226,6 +226,12 @@ if(part('encendido')){
     assert.deepEqual(await cfg(page,'modules.heroPortada'),{hero:null});
     assert.equal((await publicHero(page)).classic,true);
   });
+  /* el proyecto llega (o se deshace) con el panel ya abierto */
+  await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.heroPortada',{hero:'oceano',preset:''}));
+  await ok('panel abierto · si el proyecto cambia por otro lado, enseña el hero que de verdad está puesto',async()=>{
+    await page.waitForFunction(()=>document.querySelector('[data-hs-current]')?.dataset.hsCurrent==='oceano'&&document.querySelectorAll('.hs-preview iframe').length===1,null,{timeout:8000});
+    assert.equal(await page.locator('.hs-panel [data-selected="1"]').getAttribute('data-hs-hero'),'oceano');
+  });
   await ok('1440 · sin desbordes ni errores de consola',async()=>{assert.ok(await noOverflow(page));assert.deepEqual(errors,[])});
   await ctx.close();
 }

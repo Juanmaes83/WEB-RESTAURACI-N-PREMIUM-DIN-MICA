@@ -43,9 +43,12 @@
   @media (max-width:520px){.hs-panel .hs-report{grid-template-columns:1fr}}`;
 
   const chosen=()=>{const v=C()?.get('modules.heroPortada')||{};return {hero:HP.byKey[v.hero]?v.hero:'',preset:v.preset||''}};
+  /* lo que enseña el panel: si el proyecto cambia por otro lado (llega tarde, se deshace), se vuelve a pintar */
+  let drawn='';
+  const key=()=>JSON.stringify([chosen(),C()?.get('projectId')]);
   function save(hero,preset){
     C()?.set('modules.heroPortada',hero?{hero,preset:preset||''}:{hero:null});
-    render();
+    if(drawn!==key())render();
   }
 
   function card(h,sel){
@@ -108,6 +111,7 @@
 
   function render(){
     if(!panel)return;
+    drawn=key();
     const sel=chosen();
     const cur=panel.querySelector('.hs-current');cur.replaceChildren();
     const h=HP.byKey[sel.hero];
@@ -145,6 +149,7 @@
     btn=el('button','','Hero de portada');btn.type='button';btn.dataset.panel='hero-portada';
     nav.append(btn);build();
     btn.addEventListener('click',show);
+    document.addEventListener('restaurant:config-applied',()=>{if(!panel.hidden&&drawn!==key())render()});
     /* otra pestaña: app-v4 oculta los paneles por data-panel; el nuestro también, porque es .studio-panel */
     root.dataset.heroStudio='ready';
     return true;
