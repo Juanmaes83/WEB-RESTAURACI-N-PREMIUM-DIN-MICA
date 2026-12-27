@@ -212,7 +212,8 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
         const w=window.open(sheetUrl,'_blank');
         live.textContent=w?'Hoja A4 abierta en otra pestaña. Imprímela al 100 %.':'El navegador no dejó abrir otra pestaña: pulsa «Abrir la hoja A4».'}
       catch{live.textContent='No se pudo preparar la hoja A4.'}};
-    box.replaceChildren(
+    /* replaceChildren escribe «null» si le llega un hueco */
+    box.replaceChildren(...[
       h('h3',{id:'rs-qr-title'},'QR de mesa'),
       h('p',{class:'rs-bill__lead'},'Un QR por mesa que no se reimprime: cambia a dónde lleva desde aquí. Si algo falla, abre la carta.'),
       h('label',{},'Todos los QR llevan a ',local),
@@ -224,7 +225,7 @@ export function mount(panel,{request,projectId,origin=location.origin,now=()=>Da
       codes.length?h('p',{class:'rs-bill__note','data-qr-nfc-note':''},typeof globalThis.NDEFReader==='function'
         ?'Cada mesa puede llevar también una etiqueta NFC con la misma dirección: cambiar el destino aquí vale para las dos.'
         :'Para grabar etiquetas NFC desde aquí hace falta Chrome en Android. En otro móvil, copia la dirección y grábala con una app de NFC.'):null,
-      live);
+      live].filter(Boolean));
   }
   render();
   return {render};

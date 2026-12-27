@@ -1,0 +1,104 @@
+/* Studio móvil (27/12/2026, dormido). POST /api/kitchen {restaurantId, action:'movil-…'} con la sesión del equipo.
+   · Cada petición comprueba la sesión, su edad (12 h como mucho) y el rol vigente: quitar un rol surte efecto al momento.
+   · Borrar, publicar y tocar el equipo piden la contraseña escrita en los últimos 10 minutos. Lo dice el token, no la página.
+   · Edita el mismo borrador que el ordenador. Las reglas están en studio-movil-datos.js; la base, en restaurant_mobile_studio.sql.
+   Interruptor propio: STUDIO_MOVIL_TEST=1 y nunca en Producción. Ver docs/STUDIO-MOVIL-ENTREGA.md */
+import {randomUUID} from 'node:crypto';
+import D from '../studio-movil-datos.js';
+import {mediaRefs} from './site.mjs';
+const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,TYPES=['image/jpeg','image/png','image/webp'],MAX_PHOTO=15*1024*1024;
+export const movilEnabled=(e=process.env)=>e.STUDIO_MOVIL_TEST==='1'&&e.VERCEL_ENV!=='production';
+
+/* cuándo se escribió la contraseña por última vez. El token ya lo ha validado Supabase; renovarlo no cambia esta hora */
+export function signedAt(authorization){
+  try{const c=JSON.parse(Buffer.from(String(authorization).split('.')[1],'base64url').toString()),t=(Array.isArray(c.amr)?c.amr:[]).map(a=>Number(a?.timestamp)).filter(n=>n>0);return t.length?Math.max(...t):0}catch{return 0}
+}
+const authOf=key=>({apikey:key,...(String(key).startsWith('sb_secret_')?{}:{Authorization:`Bearer ${key}`})});
+/* permiso de subida de un solo archivo: la foto va del móvil al almacén sin pasar por aquí */
+export function uploadSigner({url,secretKey,fetchImpl=globalThis.fetch,bucket='restaurant-drafts'}){
+  return async path=>{
+    const r=await fetchImpl(`${url}/storage/v1/object/upload/sign/${bucket}/${path}`,{method:'POST',headers:{...authOf(secretKey),'Content-Type':'application/json'},body:'{}'});
+    if(!r.ok)return null;const d=await r.json().catch(()=>null);return d?.url?`${url}/storage/v1${d.url}`:null;
+  };
+}
+/* publicar usa la función de siempre con la sesión de quien pulsa: la base decide si puede */
+export function publisher({url,apikey,fetchImpl=globalThis.fetch}){
+  return async(authorization,project,version)=>{
+    const r=await fetchImpl(`${url}/rest/v1/rpc/restaurant_publish_preview`,{method:'POST',headers:{apikey,Authorization:authorization,'Content-Type':'application/json'},body:JSON.stringify({target_id:project,expected_version:version})});
+    const d=await r.json().catch(()=>null);return r.ok?{id:d}:{error:d?.code||String(r.status)};
+  };
+}
+
+export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,now=()=>Date.now()}){
+  const id=String(restaurantId||'').toLowerCase(),no=(status,reason,x={})=>({status,ok:false,reason,...x});
+  const mediaOf=async s=>sign(mediaRefs({media:s.media,dishes:s.menu?.dishes},id)).catch(()=>({}));
+  return {
+    async handle(user,authorization,b){
+      const at=signedAt(authorization),age=now()/1000-at;
+      if(!user?.id)return no(401,'session');if(!at||age>D.SESSION)return no(401,'antigua');
+      if(b.action==='movil-locales')return {status:200,ok:true,places:await rpc('restaurant_mobile_places',{p_user:user.id})||[]};
+      if(!UUID.test(id))return no(422,'restaurant');
+      const role=D.roleOf(await rpc('staff_actor',{p_restaurant:id,p_user:user.id}));
+      if(!role)return no(403,'role');
+      const recent=age<=D.RECENT,edits=D.can(role,'draft');
+      const open=op=>rpc('restaurant_mobile_open',{p_project:id,p_op:op||null});
+      switch(b.action){
+        case 'movil-abrir':{
+          const p=await open();if(!p)return no(404,'restaurant');
+          const base={status:200,ok:true,id,name:p.name,role,expires:at+D.SESSION};
+          /* cocina y atención no reciben el borrador: no lo editan */
+          if(!edits)return base;
+          return {...base,version:p.version,updatedAt:p.updatedAt,published:p.published||null,project:D.view(p.snapshot),media:await mediaOf(p.snapshot)};
+        }
+        case 'movil-guardar':case 'movil-deshacer':{
+          if(!edits)return no(403,'role');if(!UUID.test(String(b.op||'')))return no(422,'op');
+          const undo=b.action==='movil-deshacer';
+          for(let i=0;i<4;i++){
+            const p=await open(b.op);if(!p)return no(404,'restaurant');
+            if(p.done)return {status:200,ok:true,repeated:true,version:p.version,project:D.view(p.snapshot)};
+            let changes=b.changes,target=null;
+            if(undo){
+              target=UUID.test(String(b.target||''))?(await rpc('restaurant_mobile_changes',{p_project:id,p_op:b.target}))?.[0]:null;
+              if(!target||target.kind==='publicar')return no(404,'cambio');if(target.undone)return no(409,'deshecho');
+              /* unos alérgenos anteriores tampoco vuelven solos: los revisa una persona dentro del plato */
+              if(target.changes.some(c=>c.f==='allergens'))return no(422,'alergenos-deshacer');
+              changes=D.inverse(target.changes);
+            }
+            const r=D.plan(p.snapshot,changes,{role,recent,project:id,trusted:undo});
+            if(!r.ok)return r.status===409?{...r,version:p.version,project:D.view(p.snapshot)}:r;
+            if(!r.changes.length)return {status:200,ok:true,version:p.version,project:D.view(p.snapshot)};
+            let s;try{s=await rpc('restaurant_mobile_save',{p_project:id,p_actor:user.id,p_role:role,p_op:b.op,p_expected:p.version,p_snapshot:r.snapshot,p_name:D.text(r.snapshot,'brand.name').slice(0,120)||p.name,
+              p_changes:r.changes,p_media:undo?[]:r.media,p_undoes:undo?b.target:null})}
+            /* la base no admite el borrador (más de 1 MiB): no sirve de nada repetirlo */
+            catch(e){if(e.status===400||e.code==='22023')return no(413,'grande');throw e}
+            if(!s)return no(404,'restaurant');
+            if(s.result==='conflict')continue;   /* alguien guardó entre medias: se vuelve a leer y se vuelve a comparar */
+            if(s.result==='media')return no(422,'foto');if(s.result==='op')return no(422,'op');if(s.result==='undone')return no(409,'deshecho');
+            return {status:200,ok:true,version:s.version,repeated:s.result==='same',project:D.view(r.snapshot),media:undo?await mediaOf(r.snapshot):undefined};
+          }
+          return no(503,'ocupado');
+        }
+        case 'movil-foto':{
+          if(!edits)return no(403,'role');if(!TYPES.includes(b.type)||!(Number(b.size)>0&&Number(b.size)<=MAX_PHOTO))return no(422,'foto');
+          const cloudPath=`${id}/${randomUUID()}`,url=await signUpload(cloudPath);return url?{status:200,ok:true,cloudPath,url}:no(502,'retry');
+        }
+        case 'movil-cambios':{
+          if(!edits)return no(403,'role');const rows=await rpc('restaurant_mobile_changes',{p_project:id})||[];
+          return {status:200,ok:true,rows:rows.map(r=>({op:r.op,kind:r.kind,at:r.at,undone:r.undone,mine:r.actor===user.id,who:r.actor===user.id?'Tú':D.can(role,'settings')&&r.email||D.ROLE[r.role],lines:(r.changes||[]).map(D.describe)}))};
+        }
+        case 'movil-publicar':{
+          if(!D.can(role,'publish'))return no(403,'role');if(!recent)return no(403,'verificar');if(!UUID.test(String(b.op||'')))return no(422,'op');
+          const r=await publish(authorization,id,Number(b.expected));
+          if(r.error)return r.error==='40001'?no(409,'version'):r.error==='42501'?no(403,'role'):r.error==='22023'?no(422,'foto'):no(502,'retry');
+          await rpc('restaurant_mobile_published',{p_project:id,p_actor:user.id,p_role:role,p_op:b.op,p_version:Number(b.expected)}).catch(()=>null);
+          const p=await open();return {status:200,ok:true,published:p?.published||{id:r.id,version:Number(b.expected)}};
+        }
+        case 'movil-equipo':{
+          if(!D.can(role,'team')||!team)return no(403,'role');if(b.op!=='list'&&!recent)return no(403,'verificar');
+          return team(user,{op:b.op,email:b.email,locationId:b.locationId||'*',role:b.role,userId:b.userId});
+        }
+      }
+      return no(404,'action');
+    }
+  };
+}

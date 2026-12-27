@@ -1,0 +1,73 @@
+name: Studio móvil · permisos, sesión, mala conexión y pantallas
+
+# studio-movil.html y su servidor (server/movil.mjs). Dormido salvo STUDIO_MOVIL_TEST=1 (nunca en Producción).
+# Solo corre si el PR toca estos archivos. Datos ficticios; Postgres real en memoria.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'studio-movil*'
+      - 'server/movil.mjs'
+      - 'server/kitchen.mjs'
+      - 'server/commerce-http.mjs'
+      - 'supabase/candidates/restaurant_mobile_studio.sql'
+      - 'supabase/migrations/**'
+      - 'momentos-datos.js'
+      - 'studio-kitchen.mjs'
+      - 'studio-qr.mjs'
+      - 'studio-inbox.mjs'
+      - 'studio-customers.mjs'
+      - 'studio-reviews.mjs'
+      - 'studio-reservations.mjs'
+      - 'pizarra-*.mjs'
+      - 'tests/studio-movil-*.mjs'
+      - 'tests/support/movil-base.mjs'
+      - 'tests/support/pg-sandbox.mjs'
+      - '.github/workflows/studio-movil.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  studio-movil:
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [servidor, 'dormida entrar roles', 'carta conexion conflicto', 'fotos publicar sesion', 'web ajustes servicio', medidas]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-chromium
+      - name: Instalar Playwright Chromium (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save @electric-sql/pglite@0.6.3 playwright@1.55.0
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps chromium
+      - name: Permisos, conflictos, repeticiones y cola (Postgres real en memoria)
+        if: matrix.parte == 'servidor'
+        run: node tests/studio-movil-pg.mjs
+      - name: Pantallas
+        if: matrix.parte != 'servidor'
+        run: node tests/studio-movil-e2e.mjs ${{ matrix.parte }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-movil-capturas-${{ strategy.job-index }}
+          path: tests/screenshots/studio-movil/
+          if-no-files-found: ignore
+          retention-days: 7
