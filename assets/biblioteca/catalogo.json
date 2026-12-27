@@ -6178,6 +6178,118 @@
     "origen": "motor"
    }
   ],
+  "home-comercial": [
+   {
+    "id": "home-comercial-mano-movil-mesa",
+    "es": "Mano con móvil delante de una mesa con paella, horizontal",
+    "en": "Hand holding a phone in front of a table with paella, landscape",
+    "file": "assets/biblioteca/home-comercial/mano-movil-mesa.webp",
+    "sha256": "e0cf2d923997540384e5d056fe3841292218b1a505b0e4d0d448416b32967a9d",
+    "origen": "biblioteca",
+    "job": "d837eb7a-e67d-4620-a72d-4841e26d9aff",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-mano-movil-mesa-vertical",
+    "es": "Mano con móvil de cerca, vertical",
+    "en": "Hand holding a phone, close, portrait",
+    "file": "assets/biblioteca/home-comercial/mano-movil-mesa-vertical.webp",
+    "sha256": "2d8ecc29e737ede02bac9f9857208ac64d7dba0fec494ab2fc25cd523c0edeb8",
+    "origen": "biblioteca",
+    "job": "d837eb7a-e67d-4620-a72d-4841e26d9aff",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-catedral",
+    "es": "Portada «Catedral del Fuego», captura",
+    "en": "«Fire Cathedral» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-catedral.webp",
+    "sha256": "f3853be6044b42a8a804d2242a867793d9215490a45377f3dcf7aafcd5174488",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-huerta",
+    "es": "Portada «La huerta», captura",
+    "en": "«Living Orchard» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-huerta.webp",
+    "sha256": "550c1bc9b3ba9b0940cedfe3a53f6d5ab6a4473eb9babf92597ecd36e2004fa8",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-mercado",
+    "es": "Portada «Mercado de noche», captura",
+    "en": "«Night market» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-mercado.webp",
+    "sha256": "c08fdedb1559d49dfcc72714d66fe913f79c4541fae77455953bf510295bc171",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-vermut",
+    "es": "Portada «La hora del vermut», captura",
+    "en": "«Vermouth hour» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-vermut.webp",
+    "sha256": "8835839fb73e85038562ef1f113619cb4831ed70a65447627037c6cce9341bad",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-banquete",
+    "es": "Portada «El banquete», captura",
+    "en": "«Levitating Banquet» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-banquete.webp",
+    "sha256": "45a9d8d5bcd0cb98c9b5c04fa99bf5ed985984c772708a8b6c2052a7d4ae6d9a",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-panel-platos",
+    "es": "Panel del Studio: gestor de platos, captura",
+    "en": "Studio panel: dish manager, screenshot",
+    "file": "assets/biblioteca/home-comercial/panel-platos.webp",
+    "sha256": "9fc72978ff6ed49cbbd92ef88ac144866b39d7ad615af095a7757f46e4a5be0a",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-panel-carta-viva",
+    "es": "Panel del Studio: Carta Viva, captura",
+    "en": "Studio panel: living menu, screenshot",
+    "file": "assets/biblioteca/home-comercial/panel-carta-viva.webp",
+    "sha256": "4e097f8d0cff7214ee62bde1af35b57b46546fe7d4366fb6969f47f0e169a1c8",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-panel-portada",
+    "es": "Panel del Studio: portadas, captura",
+    "en": "Studio panel: heroes, screenshot",
+    "file": "assets/biblioteca/home-comercial/panel-portada.webp",
+    "sha256": "364a3f20c6cb5eaea48d5c46c9083e9c90cf27a45351a5bf71166caa2ed2a4e1",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   }
+  ],
   "momentos-antojo": [
    {
     "id": "momentos-antojo-plato-con-migas",
