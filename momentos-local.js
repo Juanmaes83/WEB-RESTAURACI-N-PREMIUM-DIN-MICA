@@ -10,7 +10,7 @@
   'use strict';
   const A='assets/momentos/',txt=v=>String(v??'').replace(/\s+/g,' ').trim(),obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   const plain=s=>txt(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const HM=/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/,DAY=/^\d{4}-\d{2}-\d{2}$/,PIECES=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye','horas','mantel','cuantos'];
+  const HM=/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/,DAY=/^\d{4}-\d{2}-\d{2}$/,PIECES=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye','horas','mantel','cuantos','fuego','conserva','retorno'];
   const PAINT={crema:'#f0e6cf',blanco:'#f4f5f2',amarillo:'#f2c14b',rojo:'#c8372b',verde:'#4f9a72'};
   /* fotos y sonidos de la plataforma para los lotes 2 y 3 (momentos-antojo.html usa los mismos). Contorno: 72 radios medidos en cada foto */
   const B='assets/biblioteca/momentos-antojo/',S='assets/biblioteca/sonidos/';
@@ -34,6 +34,10 @@
       /* x, y, tamaño y giro: primero los dos platos, luego lo demás, en su orden */
       layout:{wide:[[.33,.62,.76],[.76,.36,.54],[.27,.21,.5,-14],[.53,.3,.21],[.6,.62,.3],[.1,.62,.62],[.94,.42,.55,4],[.8,.74,.21]],tall:[[.34,.63,.88],[.78,.36,.62],[.25,.22,.54,-14],[.52,.27,.23],[.7,.68,.33],[.07,.66,.62],[-1,-1,0],[.88,.6,.23]]}},
     cuantos:{chair:G+'cenital-silla.webp',setting:G+'cenital-servicio.webp',centre:G+'cenital-centro.webp',wine:A+'cenital-vino.webp',table:A+'mesa.webp'}});
+  /* lote 5: fotos de la plataforma (momentos-volver.html usa las mismas) */
+  const Z='assets/biblioteca/momentos-volver/';
+  Object.assign(MEDIA,{fuego:{wood:Z+'tabla-roble.webp',brand:Z+'tabla-diez-marcas.webp',iron:Z+'hierro-marcar.webp',ironRatio:1500/166,ironHead:.47,board:{c:[.49805,.49609],ring:.25}},
+    conserva:{jar:Z+'tarro-cena.webp',cork:Z+'corcho-tapon.webp',corkRatio:436/744},retorno:{pass:Z+'barra-pase.webp',cloche:Z+'campana-plata.webp'}});
   const FLOOR={comedor:{floor:G+'suelo-comedor.webp',meters:5},salon:{floor:G+'suelo-salon.webp',meters:6},jardin:{floor:G+'suelo-jardin.webp',meters:7}};
   /* momentos del día: franja habitual, texto y palabras con las que se reconoce un plato suyo. Comida y cena, los principales */
   const HOURS={desayuno:{label:'Desayuno',win:[480,720],text:'Para empezar el día.',re:/desayun|tostad|\bcafes?\b|croissant|cruasan|zumo|bolleria/},vermut:{label:'Vermut',win:[720,810],text:'Algo antes de comer.',re:/vermu|aperitiv|aceitun|olivas|boqueron|anchoa|\bgildas?\b|encurtid/},
@@ -49,6 +53,7 @@
   const idList=(v,n)=>[...new Set((Array.isArray(v)?v:[]).map(txt).filter(Boolean))].slice(0,n);
   const clockOf=o=>HM.test(o?.from)&&HM.test(o?.to)&&o.from!==o.to?{from:o.from,to:o.to}:{from:HM.test(o?.from)?o.from:'',to:HM.test(o?.to)?o.to:''};
   const whole=(v,a,b)=>num(v,a,b)==null?0:Math.round(+v);
+  const date=v=>DAY.test(v)&&!Number.isNaN(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().startsWith(v)?v:'';
   /* lo guardado en modules.momentos, saneado */
   function settings(raw){
     const r=obj(raw),so=obj(r.sobremesa),cr=obj(r.croqueta),ids=(o,ks)=>Object.fromEntries(ks.map(k=>[k,txt(o[k])])),p=obj(r.persiana),v=obj(r.vaho),z=obj(r.pizarra),c=obj(r.cuenta),s=obj(r.schedule),l=obj(r.place),lat=num(l.lat,-90,90),lon=num(l.lon,-180,180);
@@ -69,6 +74,11 @@
       cuantos:{enabled:obj(r.cuantos).enabled===true,max:whole(obj(r.cuantos).max,2,200),contact:txt(obj(r.cuantos).contact).slice(0,80),
         rooms:(Array.isArray(r.cuantos?.rooms)?r.cuantos.rooms:[]).slice(0,4).map(q=>({name:txt(q?.name).slice(0,28),max:whole(q?.max,2,200),floor:Object.hasOwn(FLOOR,q?.floor)?q.floor:'comedor'})),
         menu:{name:txt(r.cuantos?.menu?.name).slice(0,40),price:txt(r.cuantos?.menu?.price).slice(0,14),min:whole(r.cuantos?.menu?.min,2,200)}},
+      fuego:{goal:whole(obj(r.fuego).goal,5,10)||10,prize:txt(obj(r.fuego).prize).slice(0,60),how:txt(obj(r.fuego).how).slice(0,80)},
+      conserva:{enabled:obj(r.conserva).enabled===true,offer:txt(obj(r.conserva).offer).slice(0,90).replace(/[.\s]+$/,'')},
+      retorno:{enabled:obj(r.retorno).enabled===true,dishes:idList(obj(r.retorno).dishes,3),until:Object.fromEntries(Object.entries(obj(obj(r.retorno).until)).slice(0,40).map(([k,v])=>[k,txt(v).slice(0,20)])),
+        ends:date(obj(r.retorno).ends),contact:txt(obj(r.retorno).contact).slice(0,80),votes:Object.fromEntries(Object.entries(obj(obj(r.retorno).votes)).slice(0,40).filter(([,v])=>v!==''&&v!=null&&Number.isInteger(+v)&&+v>=0&&+v<=99999).map(([k,v])=>[k,+v])),
+        returns:{dish:txt(obj(obj(r.retorno).returns).dish),from:date(obj(obj(r.retorno).returns).from)}},
       schedule:{tz:txt(s.tz)||'Europe/Madrid',week:week(s.week),closedDates:(Array.isArray(s.closedDates)?s.closedDates:[]).filter(d=>DAY.test(d)).slice(0,60)},
       place:{name:txt(l.name).slice(0,40),lat:lat!=null&&lon!=null?lat:null,lon:lat!=null&&lon!=null?lon:null}
     };
@@ -95,10 +105,11 @@
     if(d?.localMedia===true&&!d.cloudPath)return {url:'',own:false,local:true};
     return {url:u,own:!!d?.cloudPath&&!!u};
   }
-  function dishesOf(project){
+  /* con all, también los que el dueño ha ocultado de la carta (off) */
+  function dishesOf(project,all=false){
     const off=new Set(obj(project?.modules?.order).unavailable||[]);
-    return (Array.isArray(project?.dishes)?project.dishes:[]).filter(d=>d&&d.enabled!==false&&!d.hidden&&txt(d.name)).map((d,i)=>{const p=photoOf(d);
-      return {id:txt(d.id)||`plato-${i+1}`,name:txt(d.name),category:txt(d.category),price:txt(d.price),text:txt(d.short||d.meta),allergens:txt(Array.isArray(d.allergens)?d.allergens.join(', '):d.allergens),image:p.url,own:p.own,sold:off.has(d.id),
+    return (Array.isArray(project?.dishes)?project.dishes:[]).filter(d=>d&&(all||d.enabled!==false&&!d.hidden)&&txt(d.name)).map((d,i)=>{const p=photoOf(d);
+      return {off:d.enabled===false||!!d.hidden,id:txt(d.id)||`plato-${i+1}`,name:txt(d.name),category:txt(d.category),price:txt(d.price),text:txt(d.short||d.meta),allergens:txt(Array.isArray(d.allergens)?d.allergens.join(', '):d.allergens),image:p.url,own:p.own,sold:off.has(d.id),
         title:plain(d.name),words:plain([d.name,d.short,d.ingredients,d.category].join(' '))}});
   }
   /* qué plato va con cada tiempo, si el local no lo ha elegido: por palabras escritas en SU carta */
@@ -258,7 +269,37 @@
       ...(half.length?[note(false,'Hay una sala sin nombre o sin aforo: no se enseña.')]:[]),
       price!=null?note(true,`${cu.menu.name||'Menú de grupo'}, ${cu.menu.price} por persona, a partir de ${cu.menu.min||online+1}. Se enseña el total, y se dice que el precio final lo confirmas tú.`):cu.menu.price?note(false,`«${cu.menu.price}» no es un precio cerrado: no se suma ni se enseña.`):note(false,'Sin precio de menú de grupo: no se dice ningún total.'),
       note(false,'Las mesas y las sillas son de la plataforma, no tu plano. Tu web pone «Imagen orientativa».')]};
-    return {horas,mantel,cuantos,settings:st,brand,schedule:sch,state,place,dishes,persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye};
+    /* ───────── lote 5 ───────── */
+    const tz=(sch.value||st.schedule).tz;
+    /* Marcado a Fuego: el club cuenta puntos de pedidos, no visitas, y no sabe entregar este premio. Se prepara y se ve aquí; en la web no sale */
+    const fuego={on:false,soon:true,ready:true,opts:{tz,goal:st.fuego.goal,prize:st.fuego.prize,prizeHow:st.fuego.how},notes:[
+      note(false,'Todavía no sale en tu web. Tu club cuenta puntos de pedidos, no visitas, y no puede entregar este premio. Lo que escribas aquí queda guardado.'),
+      note(false,'Las visitas de la vista previa son de ejemplo.'),
+      st.fuego.prize?note(true,`Premio a las ${st.fuego.goal} visitas: ${st.fuego.prize}.`):note(false,'Sin premio escrito: la tabla no promete nada.'),
+      note(false,'La madera y el hierro de las fotos son de la plataforma.')]};
+    /* La Conserva: la abre el código de la mesa. El cliente elige el plato y se guarda en su navegador */
+    const eaten=live.filter(d=>D.roleOf(d)!=='bebida');
+    const conserva={on:st.conserva.enabled,ready:!!brand&&eaten.length>0,opts:{tz,place:brand,offer:st.conserva.offer,dishes:eaten.map(d=>d.name)},notes:[
+      ...(brand?[]:[note(false,'Falta el nombre del local.')]),
+      eaten.length?note(true,`El cliente elige entre ${eaten.length===1?'el único plato':`los ${eaten.length} platos`} de tu carta.`):note(false,'No hay platos en tu carta: la pieza no se enseña.'),
+      note(true,'Solo sale a quien abre el código de la mesa, o a quien ya guarda un tarro en ese navegador.'),
+      st.conserva.offer?note(true,`Al abrirse propone: «${st.conserva.offer}». La cumples tú. La web no comprueba la visita.`):note(false,'Sin propuesta: al abrirse solo pregunta si repiten.'),
+      note(false,'No recibes ningún dato: ni quién guarda un tarro ni cuántos hay. Si el cliente cambia de móvil, lo pierde.'),
+      note(false,'El tarro de la foto es de la plataforma. Tu web pone «Imagen orientativa».')]};
+    /* El Retorno: platos que el dueño ha ocultado de su carta. El voto es un mensaje que envía el cliente; quien cuenta y decide es el dueño */
+    const re=st.retorno,every=dishesOf(P,true),past=every.filter(d=>d.off&&d.image),blind=every.filter(d=>d.off&&!d.image),won=every.find(d=>d.id===re.returns.dish&&d.image),winner=won&&re.returns.from?won:null;
+    const chosen=re.dishes.map(id=>every.find(d=>d.id===id&&d.image)).filter(Boolean),back=chosen.filter(d=>!d.off&&d!==winner),base3=(chosen.length?chosen.filter(d=>!back.includes(d)):past).slice(0,3),cast=winner&&!base3.includes(winner)?[winner,...base3].slice(0,3):base3;
+    const c5=contactOf(P,re.contact),to=!c5||c5.type==='tel'&&c5.from!=='aquí'?null:c5.type==='tel'?{...c5,type:'wa'}:c5,over=!!re.ends&&re.ends<D.wall(now,tz).date,count=cast.length>0&&cast.every(d=>Object.hasOwn(re.votes,d.id)),openVote=!winner&&!over;
+    const retorno={on:re.enabled,ready:cast.length>1&&(!openVote||!!to),pool:past,items:cast,contact:to,opts:{tz,by:to?(to.type==='wa'?'WhatsApp':'tu correo'):'',ends:re.ends||null,returns:winner?{dish:winner.id,from:re.returns.from}:null,votes:count?Object.fromEntries(cast.map(d=>[d.id,re.votes[d.id]])):null,stamp:'recuento del restaurante',
+      dishes:cast.map(d=>({id:d.id,name:d.name,note:re.until[d.id]?`En la carta hasta ${re.until[d.id]}`:'',allergens:d.allergens||'Pregunta en sala.',src:d.image}))},notes:[
+      cast.length>1?note(true,`Platos: ${list(cast.map(d=>d.name))}.`):note(false,'Hacen falta dos platos con foto que ya no estén en tu carta. En Platos, desmarca «Visible en menú» en vez de borrarlos.'),
+      ...(back.length?[note(false,`En tu carta ahora mismo, así que no se pide que ${back.length>1?'vuelvan':'vuelva'}: ${list(back.map(d=>d.name))}.`)]:[]),
+      ...(blind.length?[note(false,`Ocultos sin foto, no se pueden elegir: ${list(blind.slice(0,6).map(d=>d.name))}.`)]:[]),
+      winner?note(true,`Vuelve ${winner.name}, desde el ${re.returns.from.split('-').reverse().join('/')}. Lo has decidido tú.`):over?note(false,'La votación está cerrada. Di qué plato vuelve y desde qué día.'):to?note(true,`El voto se abre en ${to.type==='wa'?'WhatsApp':'el correo del cliente'}, para ${to.value}${to.from==='aquí'?'':', el de WhatsApp'}. Lo envía él.`):note(false,'Falta un WhatsApp o un correo donde recibir los votos: sin él la pieza no se enseña.'),
+      ...(won&&!re.returns.from?[note(false,`Falta desde qué día vuelve ${won.name}: hasta entonces no se anuncia.`)]:[]),
+      ...(!winner?[note(false,'Los votos los cuentas tú: nadie impide que una persona escriba dos veces.'),count?note(true,'Tu recuento se enseña a quien vota y al cerrar la votación.'):note(false,'Sin el recuento de todos los platos no se enseña ningún número.')]:[]),
+      ...fichas(cast),...alNote(cast),note(false,'Las campanas y la barra son de la plataforma.')]};
+    return {fuego,conserva,retorno,horas,mantel,cuantos,settings:st,brand,schedule:sch,state,place,dishes,persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye};
   }
   return {PIECES,PAINT,A,MEDIA,SOUND,TASTE,HOURS,FLOOR,settings,scheduleOf,placeOf,dishesOf,plan};
 });

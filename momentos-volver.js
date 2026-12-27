@@ -4,7 +4,8 @@
    · Visitas, platos, votos y premios salen del local y son HTML: se leen y se pulsan sin fotos, sin WebGL y sin movimiento.
    · Marcar a fuego enseña una visita que el club YA tiene; no la crea.
    · La Conserva se guarda solo en el teléfono del cliente, cuando pulsa el botón que lo explica, y se borra al leerla pasado su plazo.
-   · Un voto solo se da por hecho si la página dice que se ha guardado. Aquí no se cuenta ni se inventa ninguno.
+   · Un voto solo se da por hecho si la página dice que se ha guardado. Aquí no se cuenta ni se inventa ninguno. Con `by`
+     («WhatsApp», «tu correo») el voto es un mensaje que envía el cliente: se dice, y tampoco se da por contado.
    DORMIDO: ver docs/MOMENTOS-LOTE-5.md. */
 (function(root){
   'use strict';
@@ -128,7 +129,9 @@
   function conserva(section,o={}){
     const ac=new AbortController(),sig={signal:ac.signal},still=calm(),A=o.media,id=o.id||'local',st=()=>{try{return o.storage||root.localStorage}catch{return null}},now=()=>o.now?.()||new Date();
     let saved=st()?V.load(st(),id,now(),o.tz):null,dish=0,ask='',note='',busy=false;const jar=()=>saved?V.jar(saved,now(),o.tz):{known:false};
-    const dishes=[...new Set((o.visit?.dishes||[]).map(d=>String(d?.name??d).trim()).filter(Boolean))].slice(0,5),fresh=()=>V.make({date:o.visit?.date,people:o.visit?.people,dish:dishes[dish]},now(),o.tz);
+    const dishes=[...new Set((o.visit?.dishes||[]).map(d=>String(d?.name??d).trim()).filter(Boolean))].slice(0,120),many=dishes.length>5,fresh=()=>V.make({date:o.visit?.date,people:o.visit?.people,dish:dishes[Math.max(0,dish)]},now(),o.tz);
+    /* con la carta entera delante no se elige por el cliente: lo dice él */
+    if(many)dish=-1;
     const stage=el('div','mo-c-foto'),c=el('canvas'),side=el('div','mo-c-lado'),lead=el('p','mo-lead'),h=el('h2','mo-h mo-c-h'),line=el('p','mo-c-dicho'),box=el('div'),live=el('p','mo-nota'),fill=el('div');c.setAttribute('aria-hidden','true');live.setAttribute('role','status');
     stage.append(c);side.append(lead,h,line,box,live,fill);if(o.stamp)side.append(el('p','mo-src',o.stamp));section.classList.add('mo-conserva');section.replaceChildren(stage,side);
     let GL=o.webgl===false?null:quad(c,FS_JAR,['uImg','uTag','uCork']),x2=GL?null:c.getContext('2d'),tex={},ims=null,tag=cv(1024,340),W=0,H=0,b=[0,0,1],ready=false;
@@ -140,8 +143,9 @@
       if(ask==='vaciar'&&!ph){lead.textContent='Tu tarro';h.textContent='¿Lo vaciamos?';line.textContent=`Se borra de ${here()} y no se puede recuperar.`;box.append(row('',button('Sí, vaciar','mo-b mo-b3',wipe),button('Volver','mo-b mo-b2',()=>{ask='';words();box.querySelector('button')?.focus({preventScroll:true})})))}
       else if(p==='nuevo'){
         lead.textContent=`Tu visita del ${V.longDate(f.date)}`;h.textContent='Guárdala en conserva';line.textContent='Dentro de un año el tarro se abre y te recuerda lo que comiste.';
-        if(dishes.length>1){const g=el('div','mo-c-platos');g.setAttribute('role','group');g.setAttribute('aria-label','¿Qué plato guardas?');dishes.forEach((d,i)=>{const t=button(d,'mo-c-plato',()=>{dish=i;words();write();box.querySelectorAll('.mo-c-plato')[i]?.focus({preventScroll:true});k.kick();if(still)frame(0,0)});t.setAttribute('aria-pressed',String(i===dish));g.append(t)});box.append(el('p','mo-c-q','¿Qué plato guardas?'),g)}
-        box.append(row('',button(`Cerrar el tarro en ${here()}`,'mo-b',close)),el('p','mo-c-ley',`Se guardan la fecha, el plato${f.people?' y cuántos erais':''}, solo en ${here()}. El restaurante no lo recibe y no se envía nada. Dura hasta el ${V.jar(f,now(),o.tz).untilText}; pasado ese día, se borra al volver a esta página.`));
+        if(many){const l=el('label','mo-c-lista'),s=el('select');l.append(el('span','','¿Qué plato guardas?'),s);s.append(new Option('Elige un plato','-1'),...dishes.map((d,i)=>new Option(d,String(i))));s.value=String(dish);s.addEventListener('change',()=>{dish=+s.value;live.textContent=note='';write();k.kick();if(still)frame(0,0)});box.append(l)}
+        else if(dishes.length>1){const g=el('div','mo-c-platos');g.setAttribute('role','group');g.setAttribute('aria-label','¿Qué plato guardas?');dishes.forEach((d,i)=>{const t=button(d,'mo-c-plato',()=>{dish=i;words();write();box.querySelectorAll('.mo-c-plato')[i]?.focus({preventScroll:true});k.kick();if(still)frame(0,0)});t.setAttribute('aria-pressed',String(i===dish));g.append(t)});box.append(el('p','mo-c-q','¿Qué plato guardas?'),g)}
+        box.append(row('',button(`Cerrar el tarro en ${here()}`,'mo-b',close)),el('p','mo-c-ley',`Se guardan la fecha${f.people?', el plato y cuántos erais':' y el plato'}, solo en ${here()}. El restaurante no lo recibe y no se envía nada. Dura hasta el ${V.jar(f,now(),o.tz).untilText}; pasado ese día, se borra al volver a esta página.`));
       }else if(p==='cerrado'){
         lead.textContent=`${j.dish}, ${V.longDate(j.date)}`;h.textContent=j.left===1?'Se abre mañana':`Faltan ${j.left} días`;line.textContent=`El tarro se abre el ${j.opensText}. Nadie te va a escribir: si quieres un aviso, ponlo en tu calendario.`;
         box.append(row('',button('Ponerlo en mi calendario','mo-b',calendar),empty));if(o.demo)box.append(row('mo-c-demo',button('Ver el aniversario (ensayo)','mo-b mo-b2',()=>o.demo())));
@@ -152,12 +156,12 @@
     }
     const lv=level(side,fill,ph=>words(ph),()=>{const f=fresh()||{v:1,date:'2026-09-30',dish:'Merluza en salsa verde',people:2},J=p=>({...V.jar(f,now(),o.tz),left:364,phase:p});return [...(fresh()?[{phase:'nuevo',fresh:f}]:[]),{phase:'cerrado',jar:J('cerrado')},{phase:'abierto',jar:J('abierto')}]},sig);
     const go=()=>{note='';words();write();k.kick();if(still)snap();box.querySelector('button')?.focus({preventScroll:true})};
-    function close(){const f=fresh();if(!f)return;if(!st()||!V.store(st(),id,f)){note='Este navegador no deja guardar el tarro.';words();return}saved=f;buzz(22);go();live.textContent=note=`Tarro cerrado. Está solo en ${here()}.`}
+    function close(){const f=fresh();if(!f)return;if(dish<0){live.textContent=note='Elige antes el plato.';box.querySelector('select')?.focus({preventScroll:true});return}if(!st()||!V.store(st(),id,f)){note='Este navegador no deja guardar el tarro.';words();return}saved=f;buzz(22);go();live.textContent=note=`Tarro cerrado. Está solo en ${here()}.`}
     function wipe(){if(st()&&!V.drop(st(),id)){note='No se ha podido borrar. Borra los datos de esta web en tu navegador.';ask='';words();return}saved=null;ask='';go();live.textContent=note='Tarro vacío. Ya no queda nada guardado.'}
     function calendar(){const t=V.ics(jar(),{place:o.place,url:o.url,now:now()}),a=el('a'),u=URL.createObjectURL(new Blob([t],{type:'text/calendar;charset=utf-8'}));a.href=u;a.download='tarro-aniversario.ics';doc.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4e3)}
     /* etiqueta escrita a mano */
     function write(){
-      const j=jar(),f=j.known?j:fresh()&&{date:fresh().date,dish:fresh().dish},x=tag.getContext('2d'),w=tag.width,hh=tag.height;x.clearRect(0,0,w,hh);if(!f){if(ready)putTag();return}
+      const j=jar(),f=j.known?j:fresh()&&{date:fresh().date,dish:dish<0?'':fresh().dish},x=tag.getContext('2d'),w=tag.width,hh=tag.height;x.clearRect(0,0,w,hh);if(!f){if(ready)putTag();return}
       x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';const words=f.dish.split(' '),fitText=(l,max)=>{let s=max;x.font=`400 ${s}px ${HAND}`;const m=Math.max(...l.map(t=>x.measureText(t).width));if(m>w*.70){s*=w*.70/m;x.font=`400 ${s}px ${HAND}`}return s};
       let L=[f.dish];if(f.dish.length>15&&words.length>1){let best=[f.dish],bw=1e9;for(let i=1;i<words.length;i++){const a=words.slice(0,i).join(' '),z=words.slice(i).join(' '),mm=Math.max(a.length,z.length);if(mm<bw){bw=mm;best=[a,z]}}L=best}
       const s=fitText(L,L.length>1?92:108),y0=hh*(L.length>1?.30:.38);L.forEach((t,i)=>x.fillText(t,w/2,y0+i*s*.94));x.font=`400 54px ${HAND}`;const [Y,Mo,D]=f.date.split('-');x.fillText(`${+D} · ${+Mo} · ${Y}`,w/2,hh*.82);if(ready)putTag();
@@ -200,7 +204,7 @@
     head.append(lead,h,line);foot.append(live);section.classList.add('mo-retorno');section.dataset.fase=q.known?q.phase:'sin-datos';section.style.setProperty('--n',String(n||1));section.replaceChildren(back,grid,c,head,foot);
     const it=q.dishes.map((d,i)=>{
       const a=el('article','mo-r-plato'),hole=el('div','mo-r-hueco'),shd=el('div','mo-r-sombra'),im=pic(d.src),dome=button('','mo-r-campana',()=>{lift(i,true);cap.querySelector('button')?.focus({preventScroll:true})}),cap=el('div','mo-r-texto'),nm=el('h3','',d.name),since=el('p','mo-r-de',d.note||''),res=el('p','mo-r-res'),bar=el('div','mo-r-tira'),bt=button('','mo-b',()=>vote(i));
-      im.alt='';hole.append(shd,im,dome);dome.append(pic(A.cloche));dome.setAttribute('aria-label',`Levantar la campana: ${d.name}`);dome.disabled=q.phase==='vuelve'&&d.id!==q.winner.id;bar.setAttribute('aria-hidden','true');bar.append(el('i'));since.hidden=!d.note;cap.append(nm,since,bt);a.append(hole,cap);if(d.allergens){const de=el('details','mo-al');de.append(el('summary','','Alérgenos'),el('p','',d.allergens));cap.append(de)}cap.append(res,bar);
+      im.alt='';if(d.round)im.classList.add('mo-r-redonda');hole.append(shd,im,dome);dome.append(pic(A.cloche));dome.setAttribute('aria-label',`Levantar la campana: ${d.name}`);dome.disabled=q.phase==='vuelve'&&d.id!==q.winner.id;bar.setAttribute('aria-hidden','true');bar.append(el('i'));since.hidden=!d.note;cap.append(nm,since,bt);a.append(hole,cap);if(d.allergens){const de=el('details','mo-al');de.append(el('summary','','Alérgenos'),el('p','',d.allergens));cap.append(de)}cap.append(res,bar);
       a.dataset.plato=d.id;/* el que vuelve va en el centro */if(q.phase==='vuelve'){const w=q.dishes.indexOf(q.winner);a.style.order=i===w?2:n===3&&i===(w===0?1:0)?1:3}grid.append(a);return {d,a,hole,dome,res,bar,bt,cap,up:false,steam:0,lamp:.5,g:null};
     });
     const lit=i=>{const x=it[i];if(q.phase==='vuelve')return x.d.id===q.winner.id?1:.12;return mine?x.d.id===mine?1.1:.34:x.up?.86:.5};
@@ -209,16 +213,16 @@
       const t=V.tally(votes,q.dishes),show=t.known&&t.total>0&&(mine||q.phase!=='abierta');
       if(!q.known){lead.textContent='El retorno';h.textContent='Ahora no hay votación';line.textContent='Cuando saquemos platos de la carta, aquí podrás pedir que vuelva uno.'}
       else if(q.phase==='vuelve'){lead.textContent='Lo pedisteis y vuelve';h.textContent=q.winner.name;line.textContent=q.here?'Ya está en la carta.':`En la carta desde el ${q.fromText}.`}
-      else{lead.textContent=q.phase==='cerrada'?'Votación cerrada':'Ya no están en la carta';h.textContent=q.phase==='cerrada'?'Gracias por votar':'¿Cuál vuelve?';line.textContent=q.phase==='cerrada'?'El restaurante dirá aquí qué plato vuelve y desde qué día.':`Levanta las campanas y vota uno.${q.endsText?` ${q.endsText}.`:''}`}
+      else{lead.textContent=q.phase==='cerrada'?'Votación cerrada':'Ya no están en la carta';h.textContent=q.phase==='cerrada'?'Gracias por votar':'¿Cuál vuelve?';line.textContent=q.phase==='cerrada'?'El restaurante dirá aquí qué plato vuelve y desde qué día.':`Levanta las campanas y vota uno.${o.by?` El voto sale por ${o.by} y lo envías tú.`:''}${q.endsText?` ${q.endsText}.`:''}`}
       it.forEach((x,i)=>{const r=show?t.rows[i]:null,me=mine===x.d.id,win=q.phase==='vuelve'&&x.d.id===q.winner.id;x.a.dataset.mio=me?'1':'0';x.a.dataset.gana=win?'1':'0';x.res.hidden=x.bar.hidden=!r&&(q.phase!=='abierta'||!votes);x.res.dataset.nada=x.bar.dataset.nada=r?'0':'1';if(r){x.res.textContent=`${r.text} · ${Math.round(r.share*100)} %`;x.bar.firstChild.style.width=`${(r.share*100).toFixed(1)}%`}
-        x.bt.hidden=q.phase==='cerrada'||q.phase==='vuelve'&&!(win&&can(o,'reserve'));x.bt.textContent=win?'Reservar para probarlo':sending===x.d.id?'Guardando…':me?'Tu voto':mine?'Cambiar a este':'Que vuelva';x.bt.className=me||mine?'mo-b mo-b2':'mo-b';if(q.phase==='abierta')x.bt.setAttribute('aria-pressed',String(me));x.bt.setAttribute('aria-label',win?`Reservar para probar ${x.d.name}`:`${x.bt.textContent}: ${x.d.name}`)});
+        x.bt.hidden=q.phase==='cerrada'||q.phase==='vuelve'&&!(win&&can(o,'reserve'));x.bt.textContent=win?'Reservar para probarlo':sending===x.d.id?'Guardando…':me?o.by?'Abrir otra vez':'Tu voto':mine?'Cambiar a este':'Que vuelva';x.bt.className=me||mine?'mo-b mo-b2':'mo-b';if(q.phase==='abierta')x.bt.setAttribute('aria-pressed',String(me));x.bt.setAttribute('aria-label',win?`Reservar para probar ${x.d.name}`:`${x.bt.textContent}: ${x.d.name}`)});
       live.textContent=note||(show&&o.stamp?`Votos: ${o.stamp}.`:'');
     }
     /* el voto se da por hecho cuando la página dice que se ha guardado; repetir la petición lleva la misma clave */
     async function vote(i){
-      const x=it[i];if(q.phase==='vuelve'){o.action?.('reserve',{dish:x.d.id});return}if(sending||q.phase!=='abierta')return;lift(i,true);if(mine===x.d.id)return;
+      const x=it[i];if(q.phase==='vuelve'){o.action?.('reserve',{dish:x.d.id});return}if(sending||q.phase!=='abierta')return;lift(i,true);if(mine===x.d.id&&!o.by)return;
       sending=x.d.id;note='';words();let r=false;try{r=await o.action?.('vote',{dish:x.d.id,previous:mine})}catch{}if(ac.signal.aborted)return;sending=null;
-      if(r===false||r==null)note='No se ha podido guardar el voto. Inténtalo otra vez.';else{mine=x.d.id;if(r.votes)votes=r.votes;note=`Tu voto: ${x.d.name}. Puedes cambiarlo mientras esté abierta.`;again(x.a,'mo-votado');buzz(20)}
+      if(r===false||r==null)note=o.by?'No se ha podido escribir el mensaje. Inténtalo otra vez.':'No se ha podido guardar el voto. Inténtalo otra vez.';else{mine=x.d.id;if(r.votes)votes=r.votes;note=o.by?`Tu voto por ${x.d.name} está escrito en ${o.by}. Cuenta cuando lo envías.`:`Tu voto: ${x.d.name}. Puedes cambiarlo mientras esté abierta.`;again(x.a,'mo-votado');buzz(20)}
       words();k.kick();if(still)frame(0,0);x.bt.focus({preventScroll:true});
     }
     let GL=o.webgl===false||!n?null:quad(c,FS_PASS,[],true),W=0,H=0;if(!GL)c.remove();

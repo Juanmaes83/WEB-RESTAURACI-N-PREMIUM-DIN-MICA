@@ -36,8 +36,8 @@ En la Preview salió un fallo y está corregido: en Safari móvil, al cerrar el 
 ## Lo que falta
 
 - **Datos del club.** El club real funciona hoy con puntos de pedidos pagados ([`M06-CLUB-REPETICION.md`](M06-CLUB-REPETICION.md)), no con visitas a la mesa. Hasta conectarlo, Marcado a Fuego es una demostración: no se promete a un local como función activa.
-- **Votos de verdad.** «Un voto por persona» necesita el servidor. Hoy el voto es de ejemplo.
+- **Votos de verdad.** «Un voto por persona» necesita el servidor. En la web de cada local el voto es un mensaje de WhatsApp o un correo que envía el cliente; en la página de ensayo es de ejemplo.
 - **La Conserva vive en un solo navegador.** Si el cliente cambia de móvil o borra los datos, se pierde.
-- Llevarlo al Studio y a la web de cada local: otra PR, cuando Juan lo ordene.
+- En el Studio y en la web de cada local: en la rama `momentos/studio-5`, en borrador ([`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md)). Marcado a Fuego queda solo como vista previa.
 - Sin probar en iPhone y Android de verdad, ni en Firefox.
 - Aparte de este lote: `postres/flan`, `tapas/pulpo-gallega` y `asiatico-compartir/siu-mai` tienen un hueco transparente dentro del plato. Aquí no se usan.
