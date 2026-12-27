@@ -12,7 +12,9 @@
   const rand=seed=>{let s=seed>>>0||1;return()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return ((s>>>0)%100000)/100000}};
   const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
   const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
-  const img=src=>new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+  /* las fotos del local vienen de otro servidor: se piden con CORS para que el cristal pueda usarlas. Un lienzo ya pintado vale tal cual */
+  const away=src=>{try{const u=new URL(src,root.location.href);return /^https?:$/.test(u.protocol)&&u.origin!==root.location.origin}catch{return false}};
+  const img=src=>typeof src==='function'?Promise.resolve(src()).catch(()=>null):src&&typeof src!=='string'?Promise.resolve(src):new Promise(r=>{const i=new Image();i.decoding='async';if(away(src))i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
   const cv=(w,h)=>{const c=doc.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
   const calm=()=>!!root.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   /* espera la letra un momento; si llega más tarde, late() repinta con ella */
@@ -45,7 +47,7 @@
     const ac=new AbortController(),still=calm();
     let st=o.state||D.openState(o.schedule,new Date()),open=0,vel=0,forced=null,door=null,im={},size='',shake=0,lit=0;
     const wrap=el('div','mo-sticky'),c=el('canvas'),ctx=c.getContext('2d');c.setAttribute('aria-hidden','true');
-    const copy=el('div','mo-copy mo-copy-in'),title=el('h2','mo-h',o.brand),status=el('p','mo-lead'),sign=el('div','mo-cartel'),lift=button('Sube la persiana','mo-lift',()=>raise());
+    const copy=el('div','mo-copy mo-copy-in'),title=el(o.heading||'h2','mo-h',o.brand),status=el('p','mo-lead'),sign=el('div','mo-cartel'),lift=button('Sube la persiana','mo-lift',()=>raise());
     copy.append(status,title);if(o.tagline)copy.append(el('p','mo-text',o.tagline));copy.append(ctas(o.cta,o.action));
     wrap.append(c,sign,copy,lift);section.classList.add('mo-persiana');section.replaceChildren(wrap);
     /* si no hay horario escrito no se dice ni abierto ni cerrado: la persiana simplemente sube */

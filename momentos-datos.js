@@ -29,7 +29,8 @@
   /* tramos válidos de un día natural; un cierre anterior a la apertura es de madrugada (20:00–01:30) */
   function ranges(s,date){
     if((s.closedDates||[]).includes(date))return [];
-    const list=(s.week||{})[new Date(date+'T00:00:00Z').getUTCDay()];
+    /* un día con horario propio (nochevieja, un puente) manda sobre el de la semana */
+    const list=s.special?.[date]||(s.week||{})[new Date(date+'T00:00:00Z').getUTCDay()];
     return (Array.isArray(list)?list:[]).map(r=>{const a=min(r?.[0]),b=min(r?.[1]);return a==null||b==null||a===b?null:[a,b<a?b+1440:b]}).filter(Boolean).sort((x,y)=>x[0]-y[0]);
   }
   function openState(schedule,now=new Date()){

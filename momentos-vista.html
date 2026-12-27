@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Momentos · vista previa</title>
+<style>html,body{margin:0;background:#120d09;color:#fff7ea}#vacio{padding:28px;font:17px/1.45 system-ui,sans-serif;max-width:34rem}</style>
+</head>
+<body>
+<!-- Vista previa de una pieza con el proyecto abierto en el Studio (momentos-studio.js). Dormida como las demás. -->
+<p id="vacio" role="status">Cargando…</p><section id="pieza" hidden></section>
+<script>window.MOMENTOS_VISTA=true</script>
+<script src="./momentos-web.js"></script>
+<script>
+(async()=>{
+  const W=window.MomentosWeb,note=document.getElementById('vacio');let S=null;try{S=window.parent!==window&&window.parent.RestaurantStudioConfig||null}catch{}
+  if(!S||!await W.serverOn(true)){note.textContent='Vista previa no disponible en este entorno.';document.documentElement.dataset.vista='asleep';return}
+  let inst=null,turn=0,last='',climate;
+  const TXT={reserve:'Vista previa: aquí se abre tu reserva.',menu:'Vista previa: aquí se baja a tu carta.',order:'Vista previa: aquí se añaden estos platos al pedido.'};
+  let box=null,tt=0;const say=t=>{box??=Object.assign(document.createElement('div'),{className:'mo-toast'});box.textContent=t;document.body.append(box);clearTimeout(tt);tt=setTimeout(()=>box.remove(),3600)};
+  const T=(scene,rain,temp,text)=>({scene,rain,temp,text,source:'manual',provider:''}),SKY={lluvia:T('frio',true,9,'Lluvia'),frio:T('frio',false,6,'Frío'),templado:T('templado',false,20,'Templado'),calor:T('calor',false,33,'Calor')};
+  window.vistaDraw=async(kind,opt={})=>{
+    const mine=++turn;await W.engine([kind]);if(mine!==turn)return;
+    const p=MomentosLocal.plan(S.previewSnapshot?.()||S.snapshot()),X=p[kind],key=JSON.stringify([kind,X.opts,X.base,opt]);if(key===last)return;last=key;
+    inst?.destroy();inst=null;const old=document.getElementById('pieza'),s=document.createElement('section');s.id='pieza';old.replaceWith(s);
+    s.hidden=!X.ready;note.hidden=X.ready;if(!X.ready){note.textContent=X.notes.find(n=>!n.ok)?.text||'Faltan datos.';document.documentElement.dataset.vista='falta';return}
+    const next=await W.mountPiece(s,kind,p,{action:k=>say(TXT[k]||''),climate:SKY[opt.sky]});if(mine!==turn){next.destroy();return}
+    inst=window.vista=next;scrollTo(0,0);await inst.ready;document.documentElement.dataset.vista=kind;
+  };
+  document.documentElement.dataset.vista='ready';window.parent.dispatchEvent(new CustomEvent('momentos:vista'));
+})();
+</script>
+</body>
+</html>

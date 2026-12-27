@@ -1,6 +1,6 @@
-name: Momentos · lote 1 · La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés
+name: Momentos · La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés (demo, Studio y web)
 
-# momentos.html, dormido salvo HEROES_WOW_TEST (nunca en Producción).
+# momentos.html, la pestaña del Studio, la web de cada local y la pizarra en vivo. Dormido salvo HEROES_WOW_TEST (nunca en Producción).
 # Solo corre si el PR toca estos archivos.
 on:
   pull_request:
@@ -11,10 +11,21 @@ on:
       - 'momentos.js'
       - 'momentos-mesa.js'
       - 'momentos-datos.js'
+      - 'momentos-local.js'
+      - 'momentos-web.js'
+      - 'momentos-studio.js'
+      - 'momentos-vista.html'
+      - 'pizarra.html'
+      - 'pizarra-hoy.css'
+      - 'pizarra-*.mjs'
+      - 'class4-runtime-guard.js'
+      - 'server/pizarra.mjs'
+      - 'supabase/candidates/restaurant_board.sql'
+      - 'supabase/migrations/**'
       - 'assets/momentos/**'
       - 'class41-reservations-weather.js'
       - 'server/commerce-http.mjs'
-      - 'tests/momentos-e2e.mjs'
+      - 'tests/momentos-*.mjs'
       - '.github/workflows/momentos.yml'
   workflow_dispatch:
 
@@ -27,6 +38,10 @@ permissions:
 
 jobs:
   momentos:
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [demo, pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno']
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -42,15 +57,25 @@ jobs:
       - name: Instalar Playwright Chromium (npm)
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
-          npm install --no-save playwright@1.55.0
+          npm install --no-save @electric-sql/pglite@0.6.3 playwright@1.55.0
           sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           npx playwright install --with-deps chromium
-      - name: Momentos · lote 1
+      - name: Demo (lote 1)
+        if: matrix.parte == 'demo'
         run: node tests/momentos-e2e.mjs
+      - name: Pizarra en vivo (Postgres real en memoria)
+        if: matrix.parte == 'pizarra'
+        run: node tests/momentos-pizarra-pg.mjs
+      - name: Studio, web del local y móvil del dueño
+        if: matrix.parte != 'demo' && matrix.parte != 'pizarra'
+        run: node tests/momentos-studio-e2e.mjs ${{ matrix.parte }}
       - name: Capturas
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: momentos-capturas
-          path: tests/screenshots/momentos/
+          name: momentos-capturas-${{ strategy.job-index }}
+          path: |
+            tests/screenshots/momentos/
+            tests/screenshots/momentos-studio/
+          if-no-files-found: ignore
           retention-days: 7

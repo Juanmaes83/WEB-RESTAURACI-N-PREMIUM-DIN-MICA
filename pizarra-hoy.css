@@ -1,0 +1,17 @@
+/* Momentos · «La pizarra de hoy»: el formulario del local (pizarra.html y Studio) */
+.pz,.pz *{box-sizing:border-box}
+.pz{color:#221c15;font:16px/1.4 "Instrument Sans",system-ui,sans-serif;max-width:34rem}
+.pz p{margin:0 0 12px}.pz-state{padding:12px 14px;background:#efe7d6;border-radius:10px}
+.pz-group{border:0;margin:0 0 18px;padding:0;min-width:0}.pz-group legend{padding:0;margin:0 0 6px;font:700 22px/1.1 "Barlow Condensed",system-ui,sans-serif}
+.pz-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 8px}
+.pz input[type=text]{width:100%;min-width:0;min-height:48px;margin:0;padding:10px 12px;font:16px/1.3 "Instrument Sans",system-ui,sans-serif;color:inherit;background:#fff;border:1px solid #8b8172;border-radius:10px}
+.pz input::placeholder{color:#6f675a;opacity:1}
+.pz label{display:block;margin:0;font:600 15px/1.3 "Instrument Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:inherit}
+.pz .pz-off{display:flex;align-items:center;gap:7px;min-height:48px;font-weight:400;cursor:pointer}.pz .pz-off input{width:22px;height:22px;margin:0;accent-color:#8f1d16}
+.pz-two{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:12px;margin:0 0 18px}.pz-two input{margin-top:4px!important}
+.pz button{font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;min-height:48px;padding:0 18px;border-radius:10px;cursor:pointer;touch-action:manipulation}
+.pz-add{border:1px solid #221c15;background:transparent;color:#221c15}.pz-add:hover{background:#efe7d6}
+.pz-go{width:100%;border:1px solid #8f1d16;background:#8f1d16;color:#fff}.pz-go:hover{background:#a82a21}.pz-go:disabled{background:#d9d0bf;border-color:#d9d0bf;color:#5a5145;cursor:default}
+.pz-live{min-height:1.4em;margin:10px 0 0!important}.pz-live[data-bad="1"]{color:#8f1d16;font-weight:600}
+.pz-clash{margin:0 0 14px;padding:14px;border:2px solid #8f1d16;border-radius:10px}.pz-clash button{margin:0 8px 8px 0}
+.pz [hidden]{display:none!important}.pz :focus-visible{outline:3px solid #221c15;outline-offset:2px}

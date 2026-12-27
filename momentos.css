@@ -7,7 +7,7 @@
 .mo-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .mo-stage{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden}
 .mo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.mo-copy{position:absolute;left:clamp(20px,6vw,88px);right:clamp(20px,6vw,88px);bottom:clamp(28px,7vh,76px);max-width:46rem;z-index:3}
+.mo-copy{position:absolute;left:clamp(20px,6vw,88px);right:clamp(20px,6vw,88px);bottom:calc(var(--mo-bot,0px) + clamp(28px,7vh,76px));max-width:46rem;z-index:3}
 .mo-h{margin:0;font-family:var(--mo-disp);font-weight:700;font-size:clamp(46px,8vw,120px);line-height:.92;letter-spacing:-.01em;text-wrap:balance}
 .mo-lead{margin:0 0 .5rem;font-size:clamp(15px,1.5vw,19px);font-weight:600;color:var(--mo-acc)}
 .mo-text{margin:.7rem 0 0;font-size:clamp(16px,1.5vw,20px);line-height:1.45;max-width:36rem}
@@ -20,13 +20,13 @@
 
 /* 1 · La Persiana */
 .mo-copy-in{opacity:0;will-change:transform,opacity}
-.mo-lift{position:absolute;left:50%;bottom:clamp(64px,10vh,110px);transform:translateX(-50%);z-index:4;font:600 16px/1.2 var(--mo-ui);min-height:48px;padding:12px 22px;border-radius:10px;border:0;color:#1c1206;background:#f4ead6;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.mo-lift{position:absolute;left:50%;bottom:calc(var(--mo-bot,0px) + clamp(64px,10vh,110px));transform:translateX(-50%);z-index:4;font:600 16px/1.2 var(--mo-ui);min-height:48px;padding:12px 22px;border-radius:10px;border:0;color:#1c1206;background:#f4ead6;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .mo-cartel{position:absolute;left:50%;top:64%;width:min(340px,80vw);z-index:4;padding:22px 24px 24px;text-align:center;color:#1d1a16;background:linear-gradient(180deg,#f7f1e3,#ece2cc);border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.12)}
 .mo-cartel::before,.mo-cartel::after{content:"";position:absolute;top:-11px;width:74px;height:24px;background:rgba(226,205,150,.78);box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .mo-cartel::before{left:-22px;transform:rotate(-32deg)}.mo-cartel::after{right:-22px;transform:rotate(30deg)}
 .mo-cartel-k{margin:0;font:700 34px/1 var(--mo-disp)}.mo-cartel-t{margin:.35rem 0 0;font-size:18px;line-height:1.35}
 .mo-cartel .mo-cta{justify-content:center;margin-top:1rem}.mo-cartel .mo-b{background:#8f1d16;color:#fff}.mo-cartel .mo-b:hover{background:#a82a21}.mo-cartel .mo-b:focus-visible{outline-color:#1d1a16}
-.mo-persiana[data-open="0"] .mo-lift{bottom:clamp(22px,4vh,44px)}
+.mo-persiana[data-open="0"] .mo-lift{bottom:calc(var(--mo-bot,0px) + clamp(22px,4vh,44px))}
 
 /* 2 · Vaho */
 .mo-vaho canvas{touch-action:pan-y;cursor:grab}
@@ -35,7 +35,7 @@
 .mo-vaho .mo-h{font-size:clamp(40px,6.4vw,92px)}
 
 /* 3 · Pizarra Viva */
-.mo-copy-board{bottom:clamp(18px,3.4vh,34px)}
+.mo-copy-board{bottom:calc(var(--mo-bot,0px) + clamp(18px,3.4vh,34px))}
 .mo-copy-board .mo-cta{margin:0}
 
 /* 4 · La Cuenta al Revés */
@@ -43,16 +43,17 @@
 .mo-cuenta-in{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr}
 .mo-table{grid-row:1/3;position:sticky;top:0;height:100vh;height:100svh;background:#3a2415 center/cover no-repeat;overflow:hidden}
 .mo-table::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 30% 20%,transparent 40%,rgba(0,0,0,.42))}
-.mo-plates{position:absolute;inset:clamp(56px,8%,84px) 5% 5%}
+.mo-plates{position:absolute;inset:max(var(--mo-top,0px) + 12px,clamp(56px,8%,84px)) 5% 5%}
 .mo-plate{position:absolute;left:0;top:0;transition:transform .55s cubic-bezier(.2,.75,.2,1),width .55s cubic-bezier(.2,.75,.2,1),height .55s cubic-bezier(.2,.75,.2,1)}
 .mo-sh{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.62) 66%,rgba(0,0,0,.3) 84%,transparent);transform:translate(4%,6%)}
 .mo-face{position:absolute;inset:0}
 .mo-face img{width:100%;height:100%;object-fit:contain;display:block;rotate:var(--turn,0deg);user-select:none}
 .mo-face-ph,.mo-face-tx{border-radius:50%;background:#f6f2ea;box-shadow:inset 0 0 0 2px #fff,inset 0 0 14px rgba(0,0,0,.22);padding:9%}
 .mo-face-ph img{border-radius:50%;object-fit:cover;rotate:0deg}
+.mo-face-cut{padding:7%}.mo-face-cut img{border-radius:0;object-fit:contain}
 .mo-face-tx{display:grid;place-items:center;text-align:center;color:#2a1d12;font:600 clamp(10px,1.1vw,15px)/1.15 var(--mo-ui);overflow:hidden}
 .mo-plate[data-pinned="1"]::after{content:"";position:absolute;inset:-3%;border-radius:50%;border:3px solid var(--mo-acc)}
-.mo-panel{padding:clamp(60px,9vh,84px) 26px 20px}
+.mo-panel{padding:max(var(--mo-top,0px) + 18px,clamp(60px,9vh,84px)) 26px 20px}
 .mo-h-s{font-size:clamp(36px,3.4vw,50px);margin-bottom:1.3rem}
 .mo-row{display:flex;align-items:center;gap:10px}
 .mo-lab{font-size:17px;margin-right:auto}
@@ -83,11 +84,16 @@
 .mo-note{margin:1rem 0 0;font-size:14px}.mo-al{margin-top:.4rem;font-size:14px}.mo-al summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.mo-al p{margin:.3rem 0}.mo-strong{font-weight:600}
 
 @media (max-width:860px){
-  .mo-copy-in,.mo-vaho .mo-copy{bottom:28px}
+  .mo-copy-in,.mo-vaho .mo-copy{bottom:calc(var(--mo-bot,0px) + 28px)}
   .mo-cuenta-in{display:block}
   .mo-table{height:50vh;height:50svh;z-index:2;box-shadow:0 12px 26px rgba(0,0,0,.5)}
-  .mo-plates{inset:52px 4% 4%}
+  .mo-plates{inset:max(var(--mo-top,0px) + 6px,52px) 4% 4%}
   .mo-panel{padding:18px 20px 12px}.mo-h-s{font-size:34px;margin-bottom:.6rem}
-  .mo-gasto{margin-top:8px}.mo-ticket{margin:8px 20px 36px}
+  .mo-gasto{margin-top:8px}.mo-ticket{margin:8px 20px calc(36px + var(--mo-bot,0px))}
 }
 @media (prefers-reduced-motion:reduce){.mo-plate{transition:none}}
+
+/* 5 · En la web de un restaurante (momentos-web.js) */
+.mo-away{display:none!important}
+.mo-stamp:empty{display:none}
+.mo-toast{position:fixed;left:16px;right:16px;bottom:calc(16px + var(--mo-bot,0px));z-index:130;max-width:480px;margin:auto;padding:14px 16px;background:#fbf8f0;color:#221c15;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.5);font:500 16px/1.4 "Instrument Sans",system-ui,sans-serif}
