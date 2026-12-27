@@ -14,8 +14,8 @@ Orden de Juan del 27/12: «todo lo desarrollado debe quedar completado, subido y
 
 | Rama | Qué es | Falta |
 |---|---|---|
-| `hero/en-studio` (#338) | «Hero de portada» en el Studio | CI en verde, auditoría de Muse y OK visual de Juan |
-| `momentos/lote-2` | Tres piezas nuevas de las 23 ideas | PR en borrador, CI, Muse y OK visual |
+| `hero/en-studio` (#338) | «Hero de portada» en el Studio | Con Muse (10:22) y OK visual de Juan (10:23): se fusiona al quedar en verde |
+| `momentos/lote-2` (#348) | Tres piezas nuevas de las 23 ideas | Fusionada el 27/12 (`482258f`) |
 
 ## 2. No se fusionan: las tres que nombra la orden (4 ramas)
 

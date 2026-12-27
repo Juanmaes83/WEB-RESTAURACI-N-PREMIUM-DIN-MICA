@@ -2,7 +2,7 @@
 
 Encargo: orden de Juan del 26/12/2026 (seis frentes en paralelo): llevar los 19 heroes WOW al Studio y a la portada pública. «Preview dormido, verde oficial y OK de Juan por lote». Nuevo y **dormido**.
 
-**Estado:** PR en borrador, rama `hero/en-studio`. No fusionado. Falta la auditoría de Muse y el OK visual de Juan.
+**Estado:** se fusiona en #338 (27/12/2026), con la auditoría de Muse de las 10:22 (36/36) y el OK visual de Juan de las 10:23. Sigue **dormido** en Producción. Al fusionar se borra la variable de su Preview: para volver a enseñarlo hay que crearla en la Preview de otra rama.
 
 Los 19 heroes están descritos en [HEROES-WOW.md](HEROES-WOW.md) (lote 1) y [HEROES-WOW-LOTES.md](HEROES-WOW-LOTES.md) (lotes 2 a 6). Este frente no cambia ninguna escena ni ninguna página de ensayo.
 
