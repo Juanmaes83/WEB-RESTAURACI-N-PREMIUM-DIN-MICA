@@ -12,7 +12,8 @@
   function pizarra(section,o={}){
     const ac=new AbortController(),still=calm();
     const stage=el('div','mo-stage'),c=el('canvas'),ctx=c.getContext('2d'),sr=el('div','mo-sr'),bar=el('div','mo-copy mo-copy-board');c.setAttribute('aria-hidden','true');sr.setAttribute('aria-live','polite');
-    bar.append(ctas(o.cta,o.action));stage.append(c,sr,bar);section.classList.add('mo-pizarra');section.replaceChildren(stage);
+    const stamp=el('p','mo-src mo-stamp',o.stamp||'');stamp.hidden=!o.stamp;
+    bar.append(ctas(o.cta,o.action),stamp);stage.append(c,sr,bar);section.classList.add('mo-pizarra');section.replaceChildren(stage);
     let menu=D.normMenu(o.menu),im={},W=0,H=0,R=1,rows=new Map(),queue=[],op=null,pen=null,dust=[],ghosts=[],board=null,grain=null,speed=1,on=false,started=false,seen=false,stat={written:0,erased:0,struck:0};
     const font=(k,px)=>`400 ${px}px "Caveat Brush","Segoe Print",cursive`;
     function html(){
@@ -20,9 +21,12 @@
       for(const l of ls){if(l.kind==='title'){sr.append(el('h2','',l.text));ul=null}else if(l.kind==='head'){sr.append(el('h3','',l.text));ul=el('ul');sr.append(ul)}
         else if(l.kind==='dish'){const li=el('li','',l.text+(l.off?' (agotado)':''));ul?.append(li)}else sr.append(el('p','',l.kind==='price'?`Precio del menú: ${l.text}`:l.text))}
     }
+    /* lo que tapan la barra de la web y los botones: ahí no se escribe */
+    let inset=[0,0];
+    const free=()=>{const s=stage.getBoundingClientRect(),b=bar.getBoundingClientRect(),t=parseFloat(root.getComputedStyle(section).getPropertyValue('--mo-top'))||0;return [t?t+14:0,b.height?Math.round(s.bottom-b.top+8):0]};
     /* sitio de cada renglón: la unidad sale del alto libre y, si un nombre es largo, solo encoge ese */
     function arrange(){
-      const ls=D.menuLines(menu),wide=W>860,x0=wide?Math.max(56,W*.1):26,maxW=wide?Math.min(W*.52,720):W-52,top=wide?H*.1:Math.max(64,H*.09),bot=wide?H*.1:Math.max(92,H*.13);
+      const ls=D.menuLines(menu),wide=W>860,x0=wide?Math.max(56,W*.1):26,maxW=wide?Math.min(W*.52,720):W-52,top=Math.max(wide?H*.1:Math.max(64,H*.09),inset[0]),bot=Math.max(wide?H*.1:Math.max(92,H*.13),inset[1])+(ls[ls.length-1]?.kind==='price'?H*.03:0);   /* el óvalo del precio baja más que su letra */
       const gap={title:0,head:.42,dish:0,price:.42,note:.42},units=ls.reduce((s,l)=>s+SIZE[l.kind]*1.06+gap[l.kind],0),u=Math.min((H-top-bot)/units,wide?50:38);
       const m=cv(4,4).getContext('2d');let y=top;const out=[];
       for(const l of ls){let px=u*SIZE[l.kind];y+=gap[l.kind]*u;const step=px*1.06;m.font=font(l.kind,px);const w=m.measureText(l.text).width;if(w>maxW*.96)px*=maxW*.96/w;
@@ -52,7 +56,7 @@
       for(let j=0;j<s;j++)for(let i=0;i<s;i++){const v=z(),streak=.5+.5*Math.sin((i*.9+j*2.1)*.21+z()*1.4);d.data[(j*s+i)*4+3]=v<.16?200:v<.42?70*streak+30:v>.96?235:0}y.putImageData(d,0,0);
     }
     function size(){
-      const f=fit(c,ctx,1.75);if(!f.w||!f.h)return false;if(f.w===W&&f.h===H&&f.r===R&&board)return true;W=f.w;H=f.h;R=f.r;setup();
+      const f=fit(c,ctx,1.75);if(!f.w||!f.h)return false;const ins=free();if(f.w===W&&f.h===H&&f.r===R&&board&&String(ins)===String(inset))return true;W=f.w;H=f.h;R=f.r;inset=ins;setup();
       /* al cambiar de tamaño se rehace todo; lo ya escrito sigue escrito */
       const done=started&&!queue.length&&!op,old=rows;rows=new Map();ghosts=[];for(const l of arrange()){const b=bake(l);b.show=still||done||old.get(l.key)?.show===1?1:0;rows.set(l.key,b)}
       if(started&&!done&&!still){queue=[];op=null;for(const b of rows.values())if(!b.show)queue.push({op:'write',key:b.key})}
@@ -130,7 +134,7 @@
     }
     html();
     const ready=Promise.all([img(o.media.slate),img(o.media.hand),img(o.media.cloth),face('400 40px "Caveat Brush"','Menú del día ñáéíóú €',()=>{W=0;clk.kick();if(still)frame(0,0)})]).then(([slate,hand,cloth])=>{im={slate,hand,cloth};on=true;size();section.dataset.ready='1';clk.kick();if(still)frame(0,0)});
-    return {ready,set,menu:()=>menu,finish(){if(!on||!size())return;started=true;finish();paint(0);section.dataset.busy='0';section.dataset.written=String(rows.size);clk.kick()},state:()=>({...stat,busy:!!op||!!queue.length,rows:[...rows.values()].map(b=>({key:b.key,text:b.text,show:b.show,strike:b.strike,x:b.x,y:b.y,w:b.w,h:b.h})),W,H}),
+    return {ready,set,stamp(t){stamp.textContent=t||'';stamp.hidden=!t},menu:()=>menu,finish(){if(!on||!size())return;started=true;finish();paint(0);section.dataset.busy='0';section.dataset.written=String(rows.size);clk.kick()},state:()=>({...stat,busy:!!op||!!queue.length,rows:[...rows.values()].map(b=>({key:b.key,text:b.text,show:b.show,strike:b.strike,x:b.x,y:b.y,w:b.w,h:b.h})),W,H}),
       destroy(){ac.abort();eye.disconnect();clk.stop();section.replaceChildren()}};
   }
 
@@ -138,6 +142,9 @@
      Cuántos sois y cuánto queréis gastar. La mesa, vista desde arriba, se llena hasta cuadrar con los precios de
      la carta. Se puede quitar un plato o dejarlo fijo y el resto se recoloca. */
   const SIZEOF={principal:1,compartir:.86,postre:.68,bebida:.4};
+  /* ¿la foto es un recorte (esquinas transparentes)? Entonces se posa entera en el plato, sin cortarla en redondo */
+  const probe=cv(8,8).getContext('2d',{willReadFrequently:true});
+  function cutout(i){try{probe.clearRect(0,0,8,8);probe.drawImage(i,0,0,8,8);const a=probe.getImageData(0,0,8,8).data;return [3,31,227,255].filter(k=>a[k]<40).length>=3}catch{return false}}
   function cuenta(section,o={}){
     const ac=new AbortController(),still=calm(),P=o.party||{},B=o.perHead||{};
     let n=P.start||2,ph=B.start||35,drinks=true,banned=new Set(),pinned=new Set(),res=null,live=new Map(),shown=0,raf=0,timer=0;
@@ -173,7 +180,7 @@
       const b=el('div','mo-plate');b.dataset.role=role;b.dataset.dish=d.id;const s=el('span','mo-sh'),f=el('div','mo-face');
       if(d.top){const i=el('img');i.src=d.top;i.alt='';i.decoding='async';i.draggable=false;f.append(i)}
       /* un plato con foto normal va redondo sobre un plato blanco; sin foto, su nombre */
-      else if(d.image){f.classList.add('mo-face-ph');const i=el('img');i.src=d.image;i.alt='';i.draggable=false;f.append(i)}
+      else if(d.image){f.classList.add('mo-face-ph');const i=el('img');i.addEventListener('load',()=>{if(cutout(i))f.classList.add('mo-face-cut')},{once:true});if(/^https?:/.test(d.image)&&new URL(d.image).origin!==root.location.origin)i.crossOrigin='anonymous';i.onerror=()=>{if(i.crossOrigin){i.removeAttribute('crossorigin');i.src=d.image}else{f.className='mo-face mo-face-tx';f.replaceChildren(el('span','',d.name))}};i.src=d.image;i.alt='';i.draggable=false;f.append(i)}
       else{f.classList.add('mo-face-tx');f.append(el('span','',d.name))}
       b.append(s,f);return b;
     }

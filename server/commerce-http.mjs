@@ -100,6 +100,8 @@ export async function quotes(req,res){
     if(p.body.action==='equipo-status')return send(res,{status:200,ok:true,enabled:teamEnabled()});
     /* Heroes WOW (24/12): Portal QR, Levitating Banquet y Pizza Cyclone en heroes-wow.html; dormidos salvo HEROES_WOW_TEST, nunca en Producción */
     if(p.body.action==='heroes-status')return send(res,{status:200,ok:true,enabled:heroesEnabled()});
+    /* Momentos · Pizarra en vivo (27/12): el menú de hoy que el dueño escribe en su móvil; dormida con las demás piezas, nunca en Producción */
+    if(p.body.action==='pizarra')return send(res,heroesEnabled()?await pizarraService({rpc:p.rpc,restaurantId:p.body.restaurantId}).today():{status:404,ok:false,reason:'pizarra'});
     /* Carta Pop Art Viva (26/12): carta-pop.html, la pestaña del Studio y la carta pública; dormida salvo CARTA_POP_TEST, nunca en Producción */
     if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled()});
     if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled())return send(res,{status:404,ok:false,reason:'espera'});
@@ -224,6 +226,7 @@ export async function connectRoute(req,res){
 import {kitchenService} from './kitchen.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
 import {signAttention} from './atencion-link.mjs';
+import {pizarraService} from './pizarra.mjs';
 import {respuestasService,respuestasEnabled} from './respuestas-publicadas.mjs';
 /* M17 · libro de reservas dormido (Lote D, 22/12/2026): la tabla es candidata; sin RESERVATIONS_BOOK_TEST=1, o en Producción,
    Studio no monta el panel. */
@@ -240,6 +243,12 @@ export async function kitchen(req,res){
     if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled()});
     /* M17 · ajustes de la reserva pública en el Studio (26/12): mismo interruptor, con sesión */
     if(p.body.action==='reservas-publicas-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
+    /* Momentos · Pizarra en vivo (27/12): leer y escribir el menú de hoy, con sesión y rol; mismo interruptor */
+    if(p.body.action==='pizarra-leer'||p.body.action==='pizarra-guardar'){
+      if(!heroesEnabled())return send(res,{status:404,ok:false,reason:'pizarra'});
+      const z=pizarraService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+      return send(res,p.body.action==='pizarra-leer'?await z.read(user):await z.save(user,p.body));
+    }
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
        Responde con la carta PUBLICADA; alérgenos, quejas, pagos y reservas concretas se derivan siempre. */
     if(p.body.action==='respuestas-status'||p.body.action==='respuestas-probar'){

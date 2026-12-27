@@ -213,6 +213,7 @@
     if(cfg('modules.menuStack.enabled')===true)loadMenuStack();
     if(cfg('modules.cartaPop.enabled')===true)loadCartaPop();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
+    if(['persiana','vaho','pizarra','cuenta'].some(k=>cfg(`modules.momentos.${k}.enabled`)===true))loadMomentos();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -617,6 +618,22 @@
     await loadCartaPop();
     await script('carta-pop-studio.js','cartaPopStudioRuntime');
   })().catch(()=>{cartaPopStudioPromise=null});
+
+  /* Momentos (27/12): La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés con los datos del local. DORMIDO. Sin ninguna pieza
+     puesta en `modules.momentos` no se descarga nada; con alguna, momentos-web.js pregunta a heroes-status y solo con
+     HEROES_WOW_TEST (nunca en Producción) la monta. En localhost no se pregunta. Ver docs/MOMENTOS-EN-STUDIO.md. */
+  let momentosPromise=null,momentosStudioPromise=null;
+  const loadMomentos=()=>momentosPromise??=script('momentos-web.js','momentosRuntime')
+    .catch(e=>{momentosPromise=null;console.error('[progressive] momentos',e)});
+  const loadMomentosStudio=()=>momentosStudioPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'heroes-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await loadMomentos();
+    await script('momentos-studio.js','momentosStudioRuntime');
+  })().catch(()=>{momentosStudioPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadMomentosStudio()},true);
 
   window.RestaurantProgressiveRuntime=Object.freeze({
     script,loadSharedMedia,loadMode,loadTraveler,loadMemories,loadAnatomy,loadXray,loadXrayStudio,loadTurntable,loadTurntableStudio,loadComposer,loadComposerStudio,loadCellar,loadCellarStudio,loadLoupe,loadLoupeStudio,loadOrder,loadOrderStudio,loadOvenToBox,loadOvenToBoxStudio,loadOvenJourney,loadOvenJourneyStudio,loadDoner,loadDonerStudio,loadUncover,loadUncoverStudio,loadStagedPlating,loadStagedPlatingStudio,loadSyncedCatalog,loadSyncedCatalogStudio,loadSurfaceSwap,loadSurfaceSwapStudio,loadProcessStory,loadProcessStoryStudio,loadConveyor,loadConveyorStudio,loadMenuWall,loadMenuWallStudio,loadMeter,loadMeterStudio,loadRelight,loadRelightStudio,loadReservations,loadReservationsStudio,loadImmersiveVisit,loadImmersiveVisitStudio,loadOptionalModules,loadSEOStudio,loadStudioCapabilities

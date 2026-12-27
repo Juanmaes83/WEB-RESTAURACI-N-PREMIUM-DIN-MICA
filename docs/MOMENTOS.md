@@ -1,7 +1,7 @@
 # Momentos · lote 1 (27/12/2026)
 
 Cuatro piezas nuevas que Juan aprobó construir el 27/12 («Adelante») de la lista `IDEAS-MOTION-27-12.md`.
-**Estado: en main desde el 27/12 (#345, `4a54f55`), dormido en Producción.** Auditoría de Muse: apta 11/11 (08:44). OK visual de Juan a las cuatro piezas (08:40) y OK de fusión (08:44). Aún no está en Studio ni en ningún local.
+**Estado: en main desde el 27/12 (#345, `4a54f55`), dormido en Producción.** Auditoría de Muse: apta 11/11 (08:44). OK visual de Juan a las cuatro piezas (08:40) y OK de fusión (08:44). El paso a Studio y a la web de cada local está en [`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md).
 
 | Pieza | Qué hace | Dato real que usa | Si falta el dato |
 |---|---|---|---|
