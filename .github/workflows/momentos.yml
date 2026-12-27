@@ -1,6 +1,6 @@
 name: Momentos · La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés (demo, Studio y web)
 
-# momentos.html, la pestaña del Studio, la web de cada local y la pizarra en vivo. Dormido salvo HEROES_WOW_TEST (nunca en Producción).
+# momentos.html y momentos-cena.html (lotes 1 y 2), la pestaña del Studio, la web de cada local y la pizarra en vivo. Dormido salvo HEROES_WOW_TEST (nunca en Producción).
 # Solo corre si el PR toca estos archivos.
 on:
   pull_request:
@@ -11,6 +11,7 @@ on:
       - 'momentos.js'
       - 'momentos-mesa.js'
       - 'momentos-datos.js'
+      - 'momentos-cena*'
       - 'momentos-local.js'
       - 'momentos-web.js'
       - 'momentos-studio.js'
@@ -41,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [demo, pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno']
+        parte: [demo, 'cena datos dormido sobremesa', 'cena vela invito', pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno']
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -63,11 +64,14 @@ jobs:
       - name: Demo (lote 1)
         if: matrix.parte == 'demo'
         run: node tests/momentos-e2e.mjs
+      - name: Antes y después de la cena (lote 2)
+        if: startsWith(matrix.parte, 'cena')
+        run: P='${{ matrix.parte }}'; node tests/momentos-cena-e2e.mjs ${P#cena}
       - name: Pizarra en vivo (Postgres real en memoria)
         if: matrix.parte == 'pizarra'
         run: node tests/momentos-pizarra-pg.mjs
       - name: Studio, web del local y móvil del dueño
-        if: matrix.parte != 'demo' && matrix.parte != 'pizarra'
+        if: matrix.parte != 'demo' && matrix.parte != 'pizarra' && !startsWith(matrix.parte, 'cena')
         run: node tests/momentos-studio-e2e.mjs ${{ matrix.parte }}
       - name: Capturas
         if: always()
@@ -77,5 +81,6 @@ jobs:
           path: |
             tests/screenshots/momentos/
             tests/screenshots/momentos-studio/
+            tests/screenshots/momentos-cena/
           if-no-files-found: ignore
           retention-days: 7
