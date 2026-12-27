@@ -1,6 +1,6 @@
 # Momentos · lote 4: «Las horas y los grupos»
 
-27/12/2026. Cuarto lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. En PR borrador: falta la auditoría de Muse y el OK visual de Juan.
+27/12/2026. Cuarto lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. Fusionado en #354 (`f51b56c`) con la auditoría de Muse y el OK visual de Juan del 27/12.
 
 Página de ensayo: `momentos-horas.html` (`noindex`, datos ficticios). Los botones no envían nada. `?hora=21:00` enseña la página a esa hora y `?pieza=horas|mantel|cuantos` enseña una sola pieza.
 
