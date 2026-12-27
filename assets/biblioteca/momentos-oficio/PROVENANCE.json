@@ -1,0 +1,381 @@
+{
+ "descripcion": "Fotos hiperrealistas generadas con Higgsfield (27/12/2026) para el lote 6 de Momentos, «Marca y oficio». No son de un restaurante real y las décadas de la barra son recreaciones, no fotos de archivo. Postproceso propio: las tres paellas están encajadas píxel a píxel y cada una lleva pegada la siguiente; las cuatro barras están alineadas entre sí; recorte de la tortilla; tamaño y WebP.",
+ "herramientas": "Higgsfield CLI",
+ "piezas": {
+  "cuchara-plata": {
+   "archivo": "cuchara-plata.webp",
+   "es": "Cuchara de plata boca abajo, desde arriba",
+   "en": "Silver spoon face down, from above",
+   "tamano": [
+    1400,
+    1875
+   ],
+   "bytes": 117292,
+   "sha256": "2a64048099c10535044efbd61db8ac50eb08b2504bf084beb0d92262bd489912",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "4b61209f-e16c-43ab-bcd0-3adbe6486a0c",
+    "prompt": "Photograph taken exactly from above of one single large antique silver serving spoon lying face down on black velvet-matte cloth, so we see the smooth convex BACK of the bowl like a dome. The spoon is perfectly vertical and centered: the bowl is in the upper part of the frame, a perfect symmetrical oval 46 percent of the frame width and 62 percent of the frame height, its centre exactly on the vertical centre line at 38 percent from the top; the slim handle goes straight down along the centre line and leaves the frame at the bottom. The mirror-polished bowl reflects only a plain, smooth, neutral mid-grey studio surround, completely empty and featureless, with a thin bright rim light around the whole edge of the bowl and very fine real scratches. Engraved bead border on the handle, slight tarnish in the recesses. Background almost pure black. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people, no reflections of rooms or cameras.",
+    "aspect_ratio": "3:4",
+    "resolution": "2k"
+   }
+  },
+  "sala-noche": {
+   "archivo": "sala-noche.webp",
+   "es": "Sala de noche con mesas puestas y arco de piedra",
+   "en": "Dining room at night with set tables and a stone arch",
+   "tamano": [
+    1920,
+    1275
+   ],
+   "bytes": 197364,
+   "sha256": "1788de2176941d61d93c81b3735dfda0beb1f62b84f4f46799daca289dd90c0e",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "2590d95b-e6b4-463e-a2be-b23a786a54ba",
+    "prompt": "Wide interior photograph of the dining room of a small, elegant contemporary Spanish fine-dining restaurant at night, camera at eye level in the middle of the room, perfectly level horizon, symmetrical composition. Round tables with white linen, lit candles, polished glasses and cutlery laid, walnut chairs, warm brass wall lamps, an old exposed stone arch at the back, dark oak floor. Rich highlights and deep shadows, warm light. The left and right edges of the frame fall into shadow. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  },
+  "cocina-brasa": {
+   "archivo": "cocina-brasa.webp",
+   "es": "Cocina abierta con brasa y pase",
+   "en": "Open kitchen with embers and pass",
+   "tamano": [
+    1920,
+    1275
+   ],
+   "bytes": 154182,
+   "sha256": "fedd1a36da34980a4b2b58a765d1a292e688e067392c16fbd330007882145bec",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "6f39b575-84f6-4272-8dd9-e7a111f46f92",
+    "prompt": "Wide interior photograph of the open kitchen of the same small elegant Spanish fine-dining restaurant as the reference photo (same dark oak, brass and warm stone palette), seen from the pass, camera at eye level, perfectly level horizon, symmetrical composition. Long stainless steel and dark stone pass with a row of warm brass heat lamps, white plates ready to be plated, copper pans hanging, a charcoal grill with real orange embers and low flames in the centre at the back, light steam, dark tiled wall. Rich highlights, deep shadows. The left and right edges of the frame fall into shadow. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "sala-noche.webp"
+   }
+  },
+  "terraza-olivo": {
+   "archivo": "terraza-olivo.webp",
+   "es": "Terraza al anochecer con un olivo",
+   "en": "Terrace at blue hour with an olive tree",
+   "tamano": [
+    1920,
+    1275
+   ],
+   "bytes": 306634,
+   "sha256": "57995706219e824e9b888f40a12c3ade0416e5905f1218c2419f2f5c36050c97",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "090d6c40-4bd4-49b3-b1b7-c6190faa6340",
+    "prompt": "Wide photograph of the terrace of the same small elegant Spanish fine-dining restaurant as the reference photo, at blue hour, camera at eye level, perfectly level horizon, symmetrical composition. Old stone patio with a big olive tree in the centre with small warm lights in its branches, round tables with white linen and candle lanterns, walnut chairs, terracotta pots, whitewashed walls with warm brass lamps, deep blue evening sky with the last light at the horizon. The left and right edges of the frame fall into shadow. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "sala-noche.webp"
+   }
+  },
+  "paella-entera": {
+   "archivo": "paella-entera.webp",
+   "es": "Paella entera desde arriba, con gente diminuta en el centro",
+   "en": "Whole paella from above, with tiny people in the centre",
+   "tamano": [
+    1600,
+    1600
+   ],
+   "bytes": 477352,
+   "sha256": "6edff32c2b226a7a60e02b5ea2db681c204b059c5f6bfb5de018c836250ac5e3",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "959de64d-20bb-4304-9c89-1d465e5a3d26",
+    "prompt": "Photograph from exactly above, camera perfectly perpendicular, of one whole traditional Valencian seafood paella in a wide black polished-steel paella pan with two red-painted handles, on a dark weathered wooden table. The pan is a perfect circle exactly centered, diameter 88 percent of the frame width. The thin layer of golden saffron rice is glossy, every grain distinct, with toasted socarrat at the edge. On the rice: red prawns, open black mussels, clams, small pieces of green flat bean, strips of roasted red pepper, a sprig of rosemary, two lemon wedges at the edge. In the very centre of the pan there is an open area of plain golden rice, about one fifth of the pan wide, bordered by three open mussels, one prawn and a few green beans, like a valley between hills. Soft late-morning window light from the upper left, light steam. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "1:1",
+    "resolution": "4k"
+   }
+  },
+  "paella-mesa": {
+   "archivo": "paella-mesa.webp",
+   "es": "La paella y toda la mesa de madera alrededor, desde arriba",
+   "en": "The paella and the wooden table around it, from above",
+   "tamano": [
+    1800,
+    1800
+   ],
+   "bytes": 461854,
+   "sha256": "13bf8a8a5e86120d449082a989b9c83d4c09936c731130165332e89bd39a287d",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "9ca9bc46-9ed4-4dce-8f35-17aec2cd534c",
+    "prompt": "The reference shows a paella pan seen from exactly above on a flat grey background. Keep the pan, its food and its two red handles exactly as they are, same size, same position, same pixels. Replace ALL the flat grey, everywhere around the pan and also inside the handle loops, with one single continuous dark weathered wooden table seen from exactly above, wide horizontal planks running uninterrupted across the whole image from edge to edge, soft window light from the upper left, a natural soft shadow of the pan on the wood to the lower right, falling gently into shadow towards the outer borders. There is no board, no tray, no cloth and no square panel under the pan: only the table. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "referencia": "paella-entera.webp (recorte)"
+   }
+  },
+  "paella-cerca": {
+   "archivo": "paella-cerca.webp",
+   "es": "El centro de la paella con seis labradores diminutos",
+   "en": "The centre of the paella with tiny farm workers",
+   "tamano": [
+    2048,
+    2048
+   ],
+   "bytes": 427696,
+   "sha256": "b6bd1538fe795c99784ff24d9d64e4d22b49284ce0a57bb39b682f46471c9959",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "cfaf3ef6-2696-4d5a-aeac-5027e67cd33c",
+    "prompt": "Keep this exact macro photograph taken from exactly above: same framing, same position, size and colour of every mussel, prawn, green bean and every area of golden rice, same light from the upper left. Make it a razor-sharp macro photo: each cooked rice grain crisp, glossy and distinct. The only addition: in the open golden rice valley in the centre, eight tiny realistic miniature people, like finely painted scale-model farm workers about four rice grains tall, photographed from above at the same light, casting small long shadows to the lower right. They wear straw hats, white shirts and rolled blue trousers. They harvest the rice as if it were a field: two rake grains, two carry one single rice grain on the shoulder like a sack, one pushes a tiny wooden wheelbarrow with grains, one leans a tiny wooden ladder against the mussel at the upper left, two rest sitting on a green bean. They are spread around the centre and small in the frame. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "referencia": "paella-entera.webp (recorte del centro)"
+   }
+  },
+  "paella-labradores": {
+   "archivo": "paella-labradores.webp",
+   "es": "Labradores diminutos entre granos de arroz",
+   "en": "Tiny farm workers among grains of rice",
+   "tamano": [
+    2048,
+    2048
+   ],
+   "bytes": 518830,
+   "sha256": "d010440013770791b86bd7fb7de770b291afb88a126ec0b7de02dcb2501e1d19",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "51784d0b-994a-452b-8135-391e3c0a531c",
+    "prompt": "Real drone-like photograph from directly above. Keep the exact composition of the reference: the same people in the same places and poses, the same ladder at the left, the same wheelbarrow, the same big green bean at the top, the same rice grains, the same light from the upper left with shadows to the lower right. Now it must look like a real photograph and not like plastic: the ground is made of huge real cooked paella rice grains, opaque short-grain bomba rice, pale golden yellow, soft starchy satin surface with fine texture, some slightly toasted, moist with a little broth, a few red saffron threads and specks of paprika; the green bean has real wrinkled skin with oil. The workers are real human farm workers with natural skin, real worn straw hats, creased white cotton shirts and faded blue work trousers, real leather boots; the wheelbarrow and the ladder are old weathered wood. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "referencia": "paella-cerca.webp (recorte)"
+   }
+  },
+  "barra-1926": {
+   "archivo": "barra-1926.webp",
+   "es": "La barra recreada en 1926: tonel, molinillo y lámpara de aceite",
+   "en": "The bar recreated in 1926",
+   "tamano": [
+    2048,
+    1360
+   ],
+   "bytes": 154320,
+   "sha256": "7e477551cf35a0d4710b7f364cff957c245aef89edc420aefb444f1256e0c03e",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "843bf216-7f20-48e8-a8ad-6f13e4ca0c7f",
+    "prompt": "Keep this exact photograph: same camera, same framing, same marble bar top with the same veins, same carved wood, mirror, green tiles, hanging lamp, objects on the shelves and glass and jug on the bar, everything in exactly the same place. Remove every anachronism so the photo is believable for 1926: remove all the small recessed ceiling spotlights inside the shelves (the shelves are now lit only by the soft golden light of the hanging lamp and daylight, darker in the corners), and replace the glass refrigerator doors with blue light under the back counter, at both sides, with plain dark carved wooden cupboard doors. Nothing electric or modern remains anywhere, also not in the mirror. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "barra-1926-focos-v1.webp"
+   }
+  },
+  "barra-1958": {
+   "archivo": "barra-1958.webp",
+   "es": "La barra recreada en 1958: cafetera de palanca, sifones y radio",
+   "en": "The bar recreated in 1958",
+   "tamano": [
+    2048,
+    1360
+   ],
+   "bytes": 184684,
+   "sha256": "b6f5ff19ca4a8ccc1977df1f9a37f79d1264c850d1141a80e6ac9af0443a6d8f",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "f4d8bb71-a847-49c9-8d16-08083668eb91",
+    "prompt": "Keep this exact photograph: same camera, same framing, same marble bar top with the same veins, same carved wood, mirror, green tiles, hanging lamp, objects on the shelves and glass and jug on the bar, everything in exactly the same place. Remove every anachronism so the photo is believable for 1958: remove all the small recessed ceiling spotlights inside the shelves (the shelves are now lit only by the hanging opal lamp and daylight), replace the glass refrigerator doors with blue light under the back counter, at both sides, with plain dark wooden cupboard doors, and remove the modern espresso machine and grinder behind on the back counter, leaving stacked white coffee cups there. The chrome lever espresso machine on the bar at the left stays in the same place but becomes a real 1950s Italian model: heavy polished chrome body, one long lever with black bakelite handle, no plastic, no red switch, no cable. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "barra-1958-focos-v1.webp"
+   }
+  },
+  "barra-1986": {
+   "archivo": "barra-1986.webp",
+   "es": "La barra recreada en 1986: caja registradora y caña",
+   "en": "The bar recreated in 1986",
+   "tamano": [
+    2048,
+    1360
+   ],
+   "bytes": 171596,
+   "sha256": "6ed0efc443d9c50635787dede6d29d89f651cee31e363c66fb68bba4ff9debeb",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "0fc0e45e-c9f1-4287-8f7f-0260f73e2fe8",
+    "prompt": "Keep this exact photograph: same camera, same framing, same marble bar top with the same veins, same carved wood, mirror, green tiles, hanging lamp, objects on the shelves and glass and jug on the bar, everything in exactly the same place. Small corrections so the photo is believable for 1986: the espresso machine at the left becomes a boxy 1980s chrome and brown two-group machine without any digital display, and the grinder an old 1980s one. Everything else exactly the same. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "barra-1986-v1.webp"
+   }
+  },
+  "barra-hoy": {
+   "archivo": "barra-hoy.webp",
+   "es": "La misma barra hoy",
+   "en": "The same bar today",
+   "tamano": [
+    2048,
+    1360
+   ],
+   "bytes": 219974,
+   "sha256": "b330fbbcaa99016a9f8628af2bda7f6147a0b7249399649890c0440a90038e09",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "427f7f99-6857-4ac7-9ccf-b29bbbbca10b",
+    "prompt": "Photograph of the counter of a century-old Spanish tavern today, camera on a tripod, frontal and perfectly level, at the height of a standing customer. In the foreground, along the whole width, the original thick white-veined marble bar top with a worn rounded edge fills the lower 38 percent of the frame, empty and clean in its centre; on the right part of the bar top one modern stemmed wine glass with red wine and one modern slim tumbler of water. Behind the bar: a carved dark wood back-bar with an arched mirror in the exact centre, shelves with modern wine bottles left and right, an espresso machine at the left, small warm LED spotlights and one round brass pendant lamp hanging at the centre top. Handmade green ceramic wall tiles. Evening, warm clean light. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people. No readable labels.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  },
+  "tortilla-barra": {
+   "archivo": "tortilla-barra.webp",
+   "es": "Tortilla de patatas en su plato, para poner sobre la barra (recorte)",
+   "en": "Potato omelette on its plate, cut out for the bar",
+   "tamano": [
+    594,
+    231
+   ],
+   "bytes": 33034,
+   "sha256": "e04ef8db1f3240b1e877257a0469a2cecb8414912ea481402f3053287ba010ea",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "b762c112-4aad-40c6-9a28-e77d17cc78dd",
+    "prompt": "Keep this exact photograph: same camera, same framing, same bar, same marble with the same veins, same back-bar, same glasses, same light. The only addition: in the exact centre of the marble bar top, standing on it, a classic round white earthenware plate with a thin blue rim, and on it a whole thick Spanish potato omelette (tortilla de patatas), golden brown and juicy, with one wedge cut and slightly pulled out toward the camera showing the creamy inside with potato. The plate is about 26 percent of the frame width, seen from the same low angle as the bar, with a natural contact shadow and a soft reflection on the marble. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "barra-hoy.webp"
+   }
+  },
+  "paella-sin-gente": {
+   "archivo": "paella-sin-gente.webp",
+   "es": "La misma paella sin la gente diminuta · variante",
+   "en": "The same paella without the tiny people · variant",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 440956,
+   "sha256": "6b71d1a774eced6bfb3f51129e85d8a2447f29bfe405c8a61bf28a25a46631c6",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "959de64d-20bb-4304-9c89-1d465e5a3d26",
+    "prompt": "Photograph from exactly above, camera perfectly perpendicular, of one whole traditional Valencian seafood paella in a wide black polished-steel paella pan with two red-painted handles, on a dark weathered wooden table. The pan is a perfect circle exactly centered, diameter 88 percent of the frame width. The thin layer of golden saffron rice is glossy, every grain distinct, with toasted socarrat at the edge. On the rice: red prawns, open black mussels, clams, small pieces of green flat bean, strips of roasted red pepper, a sprig of rosemary, two lemon wedges at the edge. In the very centre of the pan there is an open area of plain golden rice, about one fifth of the pan wide, bordered by three open mussels, one prawn and a few green beans, like a valley between hills. Soft late-morning window light from the upper left, light steam. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "1:1",
+    "resolution": "4k"
+   }
+  },
+  "paella-labradores-v1": {
+   "archivo": "paella-labradores-v1.webp",
+   "es": "Labradores entre granos de arroz · variante, no la usa ninguna pieza: el arroz parecía plástico",
+   "en": "Farm workers among rice · variant, not used",
+   "tamano": [
+    1200,
+    1200
+   ],
+   "bytes": 98214,
+   "sha256": "fc958ef87d901d131e3b21bd5b98074b3bfbdf7b73acf760738973bd79ca5937",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "8b486f5f-5b2b-445b-be64-089f4c4d4f34",
+    "prompt": "Keep this exact extreme macro photograph taken from exactly above: same framing, same position, pose, size and clothes of every tiny miniature person, same wheelbarrow, ladder, green beans and every rice grain in the same place, same light from the upper left and shadows to the lower right. Only make it razor-sharp as if taken with a real macro lens: huge glossy golden cooked rice grains with moist highlights and tiny drops of oil and saffron threads, woven straw hats, cotton cloth folds, finely sculpted hands, wood grain on the wheelbarrow. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "referencia": "paella-cerca.webp (recorte)"
+   }
+  },
+  "paella-mesa-tabla-v1": {
+   "archivo": "paella-mesa-tabla-v1.webp",
+   "es": "La paella sobre una tabla cuadrada · variante, no la usa ninguna pieza",
+   "en": "The paella on a square board · variant, not used",
+   "tamano": [
+    1280,
+    1280
+   ],
+   "bytes": 231072,
+   "sha256": "42268557b1d1332f7c8e3c2780da6a5bc014e322fd321626015b506490c46819",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "d37f58ba-52db-46c6-a3c5-1c2829fd2605",
+    "prompt": "Outpaint this photograph: the central photo of the paella stays exactly as it is, same size, same position, same pixels. Fill the whole flat grey area around it with the natural continuation of the same scene seen from exactly above: the same dark weathered wooden table with the same horizontal grain and the same soft window light from the upper left, falling gently into shadow towards the outer borders, with only a folded natural linen napkin and a wooden spoon at the far right, partly in shadow. No visible border or seam around the central photo. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people outside the central photo.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "referencia": "paella-entera.webp"
+   }
+  },
+  "barra-1926-focos-v1": {
+   "archivo": "barra-1926-focos-v1.webp",
+   "es": "La barra en 1926 con focos modernos · variante, no la usa ninguna pieza",
+   "en": "The bar in 1926 with modern spotlights · variant, not used",
+   "tamano": [
+    1280,
+    859
+   ],
+   "bytes": 89196,
+   "sha256": "4ecd372aa3f5c5449627deb2c02e3e3d46b71696a8f05e30045e9adbe4212331",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "480d75a9-c742-4c37-9598-ae804e9aba4f",
+    "prompt": "Keep this exact photograph: same camera on the same tripod, same framing and lens, same marble bar top in exactly the same position with the same veins, same carved dark wood back-bar, same arched mirror, same green tiles, same mouldings, all architecture in exactly the same place. The centre of the marble bar top stays completely empty. Only the period changes: this is the same tavern when it opened in 1926. Low golden light from a brass oil and early electric filament lamp hanging in the same place, soft window light, no machines at all: at the left a small wooden wine barrel with a brass tap and a hand-cranked wooden coffee grinder, on the shelves stoneware jugs, dark hand-blown glass bottles without labels and pewter mugs. New, bright wood and new tiles. On the right part of the bar top, in the same place, the two glasses are replaced by a small thick hand-blown glass tumbler with red wine and a glazed earthenware jug. Real colour photograph with clean modern sharpness. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "barra-hoy.webp"
+   }
+  },
+  "barra-1958-focos-v1": {
+   "archivo": "barra-1958-focos-v1.webp",
+   "es": "La barra en 1958 con focos modernos · variante, no la usa ninguna pieza",
+   "en": "The bar in 1958 with modern spotlights · variant, not used",
+   "tamano": [
+    1280,
+    859
+   ],
+   "bytes": 99574,
+   "sha256": "b6f49425325013d097e739202e417ef585a8ab53157cae21b426355f43510bf4",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "46b6d962-3078-4474-a8d7-f7c962dfedc6",
+    "prompt": "Keep this exact photograph: same camera on the same tripod, same framing and lens, same marble bar top in exactly the same position with the same veins, same carved dark wood back-bar, same arched mirror, same green tiles, same mouldings, all architecture in exactly the same place. The centre of the marble bar top stays completely empty. Only the period changes: this is the same tavern in 1958. Warm dim light from a single opal glass pendant lamp and daylight from the street, a 1950s lever espresso machine in chrome at the left, big glass soda siphons, glass jars and unlabelled wine bottles on the shelves, wicker-covered demijohns, a small bakelite radio. On the right part of the bar top, in the same place, the two glasses are replaced by a small faceted Spanish duralex-like wine glass with red wine and a blue-green glass soda siphon. Wood freshly varnished. Real colour photograph with clean modern sharpness. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "barra-hoy.webp"
+   }
+  },
+  "barra-1986-v1": {
+   "archivo": "barra-1986-v1.webp",
+   "es": "La barra en 1986 con cafetera moderna · variante, no la usa ninguna pieza",
+   "en": "The bar in 1986 with a modern coffee machine · variant, not used",
+   "tamano": [
+    1280,
+    859
+   ],
+   "bytes": 88318,
+   "sha256": "7199f84a0505808a78f0443f7a2a1d21c096c82ae4c2e72b64edf79270c2a49a",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "57cb45c6-2b27-4087-ac58-087d817fff48",
+    "prompt": "Keep this exact photograph: same camera on the same tripod, same framing and lens, same marble bar top in exactly the same position with the same veins, same carved dark wood back-bar, same arched mirror, same green tiles, same mouldings, all architecture in exactly the same place. The centre of the marble bar top stays completely empty. Only the period changes: this is the same tavern in 1986. Slightly cooler tungsten and greenish fluorescent light, a chunky chrome 1980s espresso machine at the left, a boxy beige cash register, 1980s spirit bottles with plain blank labels on the shelves, a red plastic napkin holder, white globe pendant lamp. On the right part of the bar top, in the same place, the two glasses are replaced by a small thick straight beer glass with draught beer and foam and a small steel tray. Woodwork a bit darker and tired. Real colour photograph with clean modern sharpness. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "barra-hoy.webp"
+   }
+  },
+  "barra-hoy-tortilla": {
+   "archivo": "barra-hoy-tortilla.webp",
+   "es": "La barra de hoy con la tortilla · original del recorte",
+   "en": "Today's bar with the omelette · source of the cut-out",
+   "tamano": [
+    1280,
+    859
+   ],
+   "bytes": 110306,
+   "sha256": "80d9cd3a934117acdd8e24e97c667466268e85ccf9bfe55fd3ba90a73e231670",
+   "generacion": {
+    "model": "nano_banana_pro",
+    "job": "b762c112-4aad-40c6-9a28-e77d17cc78dd",
+    "prompt": "Keep this exact photograph: same camera, same framing, same bar, same marble with the same veins, same back-bar, same glasses, same light. The only addition: in the exact centre of the marble bar top, standing on it, a classic round white earthenware plate with a thin blue rim, and on it a whole thick Spanish potato omelette (tortilla de patatas), golden brown and juicy, with one wedge cut and slightly pulled out toward the camera showing the creamy inside with potato. The plate is about 26 percent of the frame width, seen from the same low angle as the bar, with a natural contact shadow and a soft reflection on the marble. Hyperrealistic photograph, full-frame camera, natural optics, real materials with imperfections. No text, no letters, no logos, no watermark. No people.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "referencia": "barra-hoy.webp"
+   }
+  }
+ }
+}

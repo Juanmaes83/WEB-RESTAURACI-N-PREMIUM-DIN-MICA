@@ -6677,6 +6677,228 @@
     "procedencia": "assets/biblioteca/momentos-horas-grupos/PROVENANCE.md"
    }
   ],
+  "momentos-oficio": [
+   {
+    "id": "momentos-oficio-cuchara-plata",
+    "es": "Cuchara de plata boca abajo, desde arriba",
+    "en": "Silver spoon face down, from above",
+    "file": "assets/biblioteca/momentos-oficio/cuchara-plata.webp",
+    "sha256": "2a64048099c10535044efbd61db8ac50eb08b2504bf084beb0d92262bd489912",
+    "origen": "biblioteca",
+    "job": "4b61209f-e16c-43ab-bcd0-3adbe6486a0c",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-sala-noche",
+    "es": "Sala de noche con mesas puestas y arco de piedra",
+    "en": "Dining room at night with set tables and a stone arch",
+    "file": "assets/biblioteca/momentos-oficio/sala-noche.webp",
+    "sha256": "1788de2176941d61d93c81b3735dfda0beb1f62b84f4f46799daca289dd90c0e",
+    "origen": "biblioteca",
+    "job": "2590d95b-e6b4-463e-a2be-b23a786a54ba",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-cocina-brasa",
+    "es": "Cocina abierta con brasa y pase",
+    "en": "Open kitchen with embers and pass",
+    "file": "assets/biblioteca/momentos-oficio/cocina-brasa.webp",
+    "sha256": "fedd1a36da34980a4b2b58a765d1a292e688e067392c16fbd330007882145bec",
+    "origen": "biblioteca",
+    "job": "6f39b575-84f6-4272-8dd9-e7a111f46f92",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-terraza-olivo",
+    "es": "Terraza al anochecer con un olivo",
+    "en": "Terrace at blue hour with an olive tree",
+    "file": "assets/biblioteca/momentos-oficio/terraza-olivo.webp",
+    "sha256": "57995706219e824e9b888f40a12c3ade0416e5905f1218c2419f2f5c36050c97",
+    "origen": "biblioteca",
+    "job": "090d6c40-4bd4-49b3-b1b7-c6190faa6340",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-paella-entera",
+    "es": "Paella entera desde arriba, con gente diminuta en el centro",
+    "en": "Whole paella from above, with tiny people in the centre",
+    "file": "assets/biblioteca/momentos-oficio/paella-entera.webp",
+    "sha256": "6edff32c2b226a7a60e02b5ea2db681c204b059c5f6bfb5de018c836250ac5e3",
+    "origen": "biblioteca",
+    "job": "959de64d-20bb-4304-9c89-1d465e5a3d26",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-paella-mesa",
+    "es": "La paella y toda la mesa de madera alrededor, desde arriba",
+    "en": "The paella and the wooden table around it, from above",
+    "file": "assets/biblioteca/momentos-oficio/paella-mesa.webp",
+    "sha256": "13bf8a8a5e86120d449082a989b9c83d4c09936c731130165332e89bd39a287d",
+    "origen": "biblioteca",
+    "job": "9ca9bc46-9ed4-4dce-8f35-17aec2cd534c",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-paella-cerca",
+    "es": "El centro de la paella con seis labradores diminutos",
+    "en": "The centre of the paella with tiny farm workers",
+    "file": "assets/biblioteca/momentos-oficio/paella-cerca.webp",
+    "sha256": "b6bd1538fe795c99784ff24d9d64e4d22b49284ce0a57bb39b682f46471c9959",
+    "origen": "biblioteca",
+    "job": "cfaf3ef6-2696-4d5a-aeac-5027e67cd33c",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-paella-labradores",
+    "es": "Labradores diminutos entre granos de arroz",
+    "en": "Tiny farm workers among grains of rice",
+    "file": "assets/biblioteca/momentos-oficio/paella-labradores.webp",
+    "sha256": "d010440013770791b86bd7fb7de770b291afb88a126ec0b7de02dcb2501e1d19",
+    "origen": "biblioteca",
+    "job": "51784d0b-994a-452b-8135-391e3c0a531c",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-barra-1926",
+    "es": "La barra recreada en 1926: tonel, molinillo y lámpara de aceite",
+    "en": "The bar recreated in 1926",
+    "file": "assets/biblioteca/momentos-oficio/barra-1926.webp",
+    "sha256": "7e477551cf35a0d4710b7f364cff957c245aef89edc420aefb444f1256e0c03e",
+    "origen": "biblioteca",
+    "job": "843bf216-7f20-48e8-a8ad-6f13e4ca0c7f",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-barra-1958",
+    "es": "La barra recreada en 1958: cafetera de palanca, sifones y radio",
+    "en": "The bar recreated in 1958",
+    "file": "assets/biblioteca/momentos-oficio/barra-1958.webp",
+    "sha256": "b6f5ff19ca4a8ccc1977df1f9a37f79d1264c850d1141a80e6ac9af0443a6d8f",
+    "origen": "biblioteca",
+    "job": "f4d8bb71-a847-49c9-8d16-08083668eb91",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-barra-1986",
+    "es": "La barra recreada en 1986: caja registradora y caña",
+    "en": "The bar recreated in 1986",
+    "file": "assets/biblioteca/momentos-oficio/barra-1986.webp",
+    "sha256": "6ed0efc443d9c50635787dede6d29d89f651cee31e363c66fb68bba4ff9debeb",
+    "origen": "biblioteca",
+    "job": "0fc0e45e-c9f1-4287-8f7f-0260f73e2fe8",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-barra-hoy",
+    "es": "La misma barra hoy",
+    "en": "The same bar today",
+    "file": "assets/biblioteca/momentos-oficio/barra-hoy.webp",
+    "sha256": "b330fbbcaa99016a9f8628af2bda7f6147a0b7249399649890c0440a90038e09",
+    "origen": "biblioteca",
+    "job": "427f7f99-6857-4ac7-9ccf-b29bbbbca10b",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-tortilla-barra",
+    "es": "Tortilla de patatas en su plato, para poner sobre la barra (recorte)",
+    "en": "Potato omelette on its plate, cut out for the bar",
+    "file": "assets/biblioteca/momentos-oficio/tortilla-barra.webp",
+    "sha256": "e04ef8db1f3240b1e877257a0469a2cecb8414912ea481402f3053287ba010ea",
+    "origen": "biblioteca",
+    "job": "b762c112-4aad-40c6-9a28-e77d17cc78dd",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-paella-sin-gente",
+    "es": "La misma paella sin la gente diminuta · variante",
+    "en": "The same paella without the tiny people · variant",
+    "file": "assets/biblioteca/momentos-oficio/paella-sin-gente.webp",
+    "sha256": "6b71d1a774eced6bfb3f51129e85d8a2447f29bfe405c8a61bf28a25a46631c6",
+    "origen": "biblioteca",
+    "job": "959de64d-20bb-4304-9c89-1d465e5a3d26",
+    "modelo": "gpt_image_2",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-paella-labradores-v1",
+    "es": "Labradores entre granos de arroz · variante, no la usa ninguna pieza: el arroz parecía plástico",
+    "en": "Farm workers among rice · variant, not used",
+    "file": "assets/biblioteca/momentos-oficio/paella-labradores-v1.webp",
+    "sha256": "fc958ef87d901d131e3b21bd5b98074b3bfbdf7b73acf760738973bd79ca5937",
+    "origen": "biblioteca",
+    "job": "8b486f5f-5b2b-445b-be64-089f4c4d4f34",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-paella-mesa-tabla-v1",
+    "es": "La paella sobre una tabla cuadrada · variante, no la usa ninguna pieza",
+    "en": "The paella on a square board · variant, not used",
+    "file": "assets/biblioteca/momentos-oficio/paella-mesa-tabla-v1.webp",
+    "sha256": "42268557b1d1332f7c8e3c2780da6a5bc014e322fd321626015b506490c46819",
+    "origen": "biblioteca",
+    "job": "d37f58ba-52db-46c6-a3c5-1c2829fd2605",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-barra-1926-focos-v1",
+    "es": "La barra en 1926 con focos modernos · variante, no la usa ninguna pieza",
+    "en": "The bar in 1926 with modern spotlights · variant, not used",
+    "file": "assets/biblioteca/momentos-oficio/barra-1926-focos-v1.webp",
+    "sha256": "4ecd372aa3f5c5449627deb2c02e3e3d46b71696a8f05e30045e9adbe4212331",
+    "origen": "biblioteca",
+    "job": "480d75a9-c742-4c37-9598-ae804e9aba4f",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-barra-1958-focos-v1",
+    "es": "La barra en 1958 con focos modernos · variante, no la usa ninguna pieza",
+    "en": "The bar in 1958 with modern spotlights · variant, not used",
+    "file": "assets/biblioteca/momentos-oficio/barra-1958-focos-v1.webp",
+    "sha256": "b6f49425325013d097e739202e417ef585a8ab53157cae21b426355f43510bf4",
+    "origen": "biblioteca",
+    "job": "46b6d962-3078-4474-a8d7-f7c962dfedc6",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-barra-1986-v1",
+    "es": "La barra en 1986 con cafetera moderna · variante, no la usa ninguna pieza",
+    "en": "The bar in 1986 with a modern coffee machine · variant, not used",
+    "file": "assets/biblioteca/momentos-oficio/barra-1986-v1.webp",
+    "sha256": "7199f84a0505808a78f0443f7a2a1d21c096c82ae4c2e72b64edf79270c2a49a",
+    "origen": "biblioteca",
+    "job": "57cb45c6-2b27-4087-ac58-087d817fff48",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   },
+   {
+    "id": "momentos-oficio-barra-hoy-tortilla",
+    "es": "La barra de hoy con la tortilla · original del recorte",
+    "en": "Today's bar with the omelette · source of the cut-out",
+    "file": "assets/biblioteca/momentos-oficio/barra-hoy-tortilla.webp",
+    "sha256": "80d9cd3a934117acdd8e24e97c667466268e85ccf9bfe55fd3ba90a73e231670",
+    "origen": "biblioteca",
+    "job": "b762c112-4aad-40c6-9a28-e77d17cc78dd",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/biblioteca/momentos-oficio/PROVENANCE.md"
+   }
+  ],
   "momentos-volver": [
    {
     "id": "momentos-volver-tabla-roble",
