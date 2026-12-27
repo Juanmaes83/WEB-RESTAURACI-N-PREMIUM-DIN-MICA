@@ -219,7 +219,8 @@ const LAT=40.4168,LON=-3.7038,PLACE='Madrid';
   await S(`[data-rvs-path="${KEY}.weather.provider"]`).selectOption('met-norway');await settle();await closeStudio();
   await openDialog();
   /* la ficha de la mesa enseña las preferencias corregidas */
-  await page.evaluate(()=>window.RestaurantReservations.select('s2'));await settle();
+  /* la ocupación de la demostración cambia con la fecha: se busca un día en que «s2» esté libre, para no depender del día en que corre la prueba */
+  await page.evaluate(async()=>{const R=window.RestaurantReservations,free=()=>R.state().statuses.s2==='free';for(let i=1;i<=14&&!free();i++){const d=new Date();d.setDate(d.getDate()+i);await R.set({date:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`})}R.select('s2')});await settle();
   s=await st();
   check('preferencias → página · la ficha de «s2» enseña la marcada y no la desmarcada',s.selected==='s2'&&s.tags.includes(PREF_ON)&&!s.tags.includes(PREF_OFF),JSON.stringify(s.tags));
   await page.mouse.move(5,5);await sleep(300);

@@ -214,7 +214,7 @@
     if(cfg('modules.menuStack.enabled')===true)loadMenuStack();
     if(cfg('modules.cartaPop.enabled')===true)loadCartaPop();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
-    if(['persiana','vaho','pizarra','cuenta'].some(k=>cfg(`modules.momentos.${k}.enabled`)===true))loadMomentos();
+    if(Object.values(cfg('modules.momentos')||{}).some(p=>p?.enabled===true))loadMomentos();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
   };
 
@@ -636,7 +636,7 @@
     await script('carta-pop-studio.js','cartaPopStudioRuntime');
   })().catch(()=>{cartaPopStudioPromise=null});
 
-  /* Momentos (27/12): La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés con los datos del local. DORMIDO. Sin ninguna pieza
+  /* Momentos (27/12): las once piezas de los lotes 1, 2 y 3 con los datos del local. DORMIDO. Sin ninguna pieza
      puesta en `modules.momentos` no se descarga nada; con alguna, momentos-web.js pregunta a heroes-status y solo con
      HEROES_WOW_TEST (nunca en Producción) la monta. En localhost no se pregunta. Ver docs/MOMENTOS-EN-STUDIO.md. */
   let momentosPromise=null,momentosStudioPromise=null;

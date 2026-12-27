@@ -458,6 +458,8 @@
     if(Date.now()>=hold.expiresAt){clearInterval(tick);tick=0;hold=null;phase='expired';message='';say(settings.labels.expired);paintStates();return}
     if(view.open)refs.badge.textContent=`${settings.labels.holding} · ${M().countdown(hold.expiresAt-Date.now())}`;
   }
+  /* aviso dentro de la propia página (La Vela de tu Reserva lo escucha). No sale del navegador */
+  const tell=(b,status,name='')=>document.dispatchEvent(new CustomEvent('restaurant:reservation',{detail:{ref:b.ref,date:b.date,time:b.time,party:b.party,status,name,simulated:!!provider?.simulated}}));
   async function onSubmit(e){
     e.preventDefault();if(pending)return;
     const f=refs.form,g={name:f.name.value.trim(),email:f.email.value.trim(),phone:f.phone.value.trim(),notes:f.notes.value.trim()};
@@ -469,11 +471,11 @@
       if(phase==='requesting'){
         key=key||`k-${Date.now().toString(36)}`;
         const r=await provider.request({...qOf(),guest:g,key});
-        booking={...r,...qOf()};phase='requested';say(`${settings.labels.requested}. ${r.ref}`);
+        booking={...r,...qOf()};phase='requested';say(`${settings.labels.requested}. ${r.ref}`);tell(booking,'requested',g.name);
       }else{
         if(!hold){phase='expired';return}
         const r=await provider.book({...qOf(),holdId:hold.id,guest:g,key});
-        clearInterval(tick);tick=0;hold=null;booking={...r,...qOf()};phase='confirmed';say(`${settings.labels.confirmed}. ${r.ref}`);
+        clearInterval(tick);tick=0;hold=null;booking={...r,...qOf()};phase='confirmed';say(`${settings.labels.confirmed}. ${r.ref}`);tell(booking,'confirmed',g.name);
       }
       f.reset();
     }catch(err){
@@ -485,7 +487,7 @@
   async function cancelBooking(){
     if(!booking||pending)return;
     pending=true;paintCard();
-    try{await provider.cancel(booking.ref);say(`${booking.ref} cancelada.`);booking=null;phase='selected';key=''}
+    try{await provider.cancel(booking.ref);say(`${booking.ref} cancelada.`);tell(booking,'cancelled');booking=null;phase='selected';key=''}
     catch(e){message=e.message}
     finally{pending=false;await refreshAvailability()}
   }
@@ -644,7 +646,27 @@
   let debounce=0;const soon=()=>{clearTimeout(debounce);debounce=setTimeout(refresh,60)};
   document.addEventListener('restaurant:config-applied',soon);
 
+  /* otra pieza de la web propone nombre, día, hora o personas. Solo entra lo que la reserva ofrece; devuelve qué ha entrado */
+  async function prefill({name='',date='',time='',party=0}={}){
+    if(!mounted||phase==='holding'||phase==='requesting')return {};
+    const got={},next={};
+    if(name&&!refs.form.name.value){refs.form.name.value=String(name).slice(0,60);got.name=true}
+    if(date&&M().dates(settings).includes(date)){next.date=date;got.date=true}
+    if(time&&M().times(settings,next.date||view.date).includes(time)&&(!date||got.date)){next.time=time;got.time=true}
+    if(party>=settings.party.min&&party<=settings.party.max){next.party=party;got.party=true}
+    if(next.date)refs.date.value=next.date;
+    if(Object.keys(next).length)await change(next);
+    return got;
+  }
+  /* anular por referencia, también tras recargar. true solo si el proveedor lo acepta */
+  async function cancelRef(ref){
+    if(!mounted||!ref)return false;
+    if(booking?.ref===ref){await cancelBooking();return !booking}
+    try{const r=await provider.cancel(ref);if(r?.ok===false)return false;await refreshAvailability();return true}catch{return false}
+  }
+
   window.RestaurantReservations=Object.freeze({
+    prefill,cancel:cancelRef,
     refresh,open:o=>open(o||{}),close:()=>close(),
     select:id=>select(id,{say:true}),
     set:next=>mounted&&change(next),

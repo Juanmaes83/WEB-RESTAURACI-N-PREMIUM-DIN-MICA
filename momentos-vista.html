@@ -17,15 +17,20 @@
   const W=window.MomentosWeb,note=document.getElementById('vacio');let S=null;try{S=window.parent!==window&&window.parent.RestaurantStudioConfig||null}catch{}
   if(!S||!await W.serverOn(true)){note.textContent='Vista previa no disponible en este entorno.';document.documentElement.dataset.vista='asleep';return}
   let inst=null,turn=0,last='',climate;
-  const TXT={reserve:'Vista previa: aquí se abre tu reserva.',menu:'Vista previa: aquí se baja a tu carta.',order:'Vista previa: aquí se añaden estos platos al pedido.'};
+  const TXT={reserve:'Vista previa: aquí se abre tu reserva.',menu:'Vista previa: aquí se baja a tu carta.',order:'Vista previa: aquí se añaden estos platos al pedido.',add:'Vista previa: aquí se añade al pedido.','reserve-two':'Vista previa: aquí se abre tu reserva, para dos y con ese día.',tell:'Vista previa: aquí se envía el mensaje, desde el móvil de quien contesta.',cancel:'Vista previa: aquí se anula la reserva.'};
+  /* la vela necesita una reserva: aquí, una inventada a cuatro noches */
+  const demoBooking=tz=>{const C=MomentosCenaDatos,t=C.wall(new Date(),tz);return {name:'Marta',people:2,date:C.plus(t.date,4),time:'21:00',created:new Date(Date.now()-7*864e5).toISOString(),status:'confirmed'}};
+  const readCode=()=>/^#i=/.test(location.hash)?location.hash.slice(3):null;let args=null;
+  addEventListener('hashchange',()=>{if(args?.[0]==='invito')window.vistaDraw(...args)});
   let box=null,tt=0;const say=t=>{box??=Object.assign(document.createElement('div'),{className:'mo-toast'});box.textContent=t;document.body.append(box);clearTimeout(tt);tt=setTimeout(()=>box.remove(),3600)};
   const T=(scene,rain,temp,text)=>({scene,rain,temp,text,source:'manual',provider:''}),SKY={lluvia:T('frio',true,9,'Lluvia'),frio:T('frio',false,6,'Frío'),templado:T('templado',false,20,'Templado'),calor:T('calor',false,33,'Calor')};
   window.vistaDraw=async(kind,opt={})=>{
+    if(args&&args[0]!==kind&&readCode()!==null)history.replaceState(null,'',location.pathname);args=[kind,opt];const code=kind==='invito'?readCode():null;
     const mine=++turn;await W.engine([kind]);if(mine!==turn)return;
-    const p=MomentosLocal.plan(S.previewSnapshot?.()||S.snapshot()),X=p[kind],key=JSON.stringify([kind,X.opts,X.base,opt]);if(key===last)return;last=key;
+    const p=MomentosLocal.plan(S.previewSnapshot?.()||S.snapshot()),X=p[kind],key=JSON.stringify([kind,X.ready,X.opts,X.base,opt,code]);if(key===last)return;last=key;
     inst?.destroy();inst=null;const old=document.getElementById('pieza'),s=document.createElement('section');s.id='pieza';old.replaceWith(s);
     s.hidden=!X.ready;note.hidden=X.ready;if(!X.ready){note.textContent=X.notes.find(n=>!n.ok)?.text||'Faltan datos.';document.documentElement.dataset.vista='falta';return}
-    const next=await W.mountPiece(s,kind,p,{action:k=>say(TXT[k]||''),climate:SKY[opt.sky]});if(mine!==turn){next.destroy();return}
+    const next=await W.mountPiece(s,kind,p,{action:k=>say(TXT[k]||''),climate:SKY[opt.sky],code,link:c=>location.href.split('#')[0]+'#i='+c,booking:kind==='vela'?demoBooking(p.vela.tz):null});if(mine!==turn){next.destroy();return}
     inst=window.vista=next;scrollTo(0,0);await inst.ready;document.documentElement.dataset.vista=kind;
   };
   document.documentElement.dataset.vista='ready';window.parent.dispatchEvent(new CustomEvent('momentos:vista'));

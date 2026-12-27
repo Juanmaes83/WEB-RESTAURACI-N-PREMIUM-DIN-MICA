@@ -11,7 +11,16 @@
   const PIECES=[['persiana','La Persiana','Abre tu web: la persiana de tu local sube con el dedo. Si estás cerrado, cede un palmo y dice cuándo abres.'],
     ['vaho','Vaho','Un cristal empañado que se limpia con el dedo. Detrás, un plato de tu carta según el tiempo que hace.'],
     ['pizarra','Pizarra Viva','El menú del día escrito a tiza. Si cambias un plato desde el móvil, se borra y se escribe delante del cliente.'],
-    ['cuenta','La Cuenta al Revés','El cliente dice cuántos son y cuánto quieren gastar. Tu carta le pone la mesa, sin pasarse.']];
+    ['cuenta','La Cuenta al Revés','El cliente dice cuántos son y cuánto quieren gastar. Tu carta le pone la mesa, sin pasarse.'],
+    ['sobremesa','La Sobremesa al Revés','La mesa cuando todos se han ido. Al bajar la página, la noche vuelve atrás hasta que está puesta, con el nombre del cliente en la tarjeta.'],
+    ['vela','La Vela de tu Reserva','Al reservar se enciende una vela con el nombre del cliente. Se consume noche a noche hasta el día de la cena.'],
+    ['invito','Te Invito','Tu cliente elige un plato, un día y una frase, y sale un enlace para enviar. Quien lo abre levanta la servilleta y contesta.'],
+    ['croqueta','La Última Croqueta','Queda una y se escapa del dedo. A la tercera llueven las demás: son dos raciones.'],
+    ['mordisco','Mordisco','Cada toque es un bocado que cruje. Al tercero queda la pregunta.'],
+    ['antojo','Antojo','Sin categorías: crujiente, meloso, picante o fresco. Se toca una textura, la cámara se aleja y era un plato tuyo.'],
+    ['oye','Se Oye Rico','El plato está a oscuras. Se mantiene el dedo encima, suena, y el sonido lo va dibujando.']];
+  const GROUPS=[['Para abrir tu web o cerrarla',['persiana','sobremesa']],['Para elegir qué comer',['vaho','pizarra','cuenta']],['Para dar hambre',['croqueta','mordisco','antojo','oye']],['Para volver con alguien',['vela','invito']]];
+  const THE={persiana:'la persiana',vaho:'el cristal',pizarra:'la pizarra',cuenta:'la cuenta',sobremesa:'la sobremesa',vela:'la vela',invito:'la invitación',croqueta:'la croqueta',mordisco:'el mordisco',antojo:'los antojos',oye:'los platos que suenan'};
   const DAYS=[[1,'Lunes'],[2,'Martes'],[3,'Miércoles'],[4,'Jueves'],[5,'Viernes'],[6,'Sábado'],[0,'Domingo']];
   const css=`
   #studio .mos{font:15px/1.45 system-ui;color:#17140f}#studio .mos h4{font:600 17px/1.2 system-ui;margin:28px 0 8px}#studio .mos p{margin:0 0 10px;max-width:62ch}
@@ -24,6 +33,7 @@
   #studio .mos .mos-btn{font:600 15px/1.2 system-ui;min-height:44px;padding:0 14px;border:1px solid #17140f;border-radius:0;background:transparent;color:#17140f;cursor:pointer}
   #studio .mos .mos-btn[aria-pressed=true]{background:#17140f;color:#fff}
   #studio .mos .mos-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+  #studio .mos .mos-group{grid-column:1/-1;margin:8px 0 0;font-weight:600}#studio .mos .mos-group:first-child{margin-top:0}
   #studio .mos .mos-tab{display:block;text-align:left;padding:10px 12px;min-height:60px}#studio .mos .mos-tab small{display:block;font:13px/1.3 system-ui}
   #studio .mos .mos-stage{position:relative;overflow:hidden;background:#17140f;margin:0 auto 14px}#studio .mos .mos-stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#120d09}
   #studio .mos ul{margin:0 0 12px;padding:0;list-style:none}#studio .mos .mos-notes li{padding:8px 0 8px 26px;border-top:1px solid rgba(23,20,15,.2);position:relative;max-width:62ch}
@@ -102,13 +112,34 @@
       check('keepHero','Dejar también mi portada de siempre, debajo',s.keepHero,v=>save('persiana',{keepHero:v})));
     hours(box,p);
   }
+  const pickDish=(key,k,label,auto,pool,value,none)=>select(k,label,[['',auto],...(none?[['-','No enseñar']]:[]),...pool.map(d=>[d.id,d.name])],value,v=>save(key,{[k]:v}));
+  function sobremesa(box,p){
+    const s=p.settings.sobremesa;
+    box.append(row(select('where','Dónde sale',[['final','Al final, antes de reservar'],['portada','Abre mi web; mi portada de siempre se oculta']],s.where,v=>save('sobremesa',{where:v}))));
+  }
+  function vela(box){box.append(el('p','','No hay nada que rellenar. Arriba ves un ejemplo con una reserva inventada; en tu web lleva los datos de cada cliente y se guarda solo en su navegador.'))}
+  function invito(box,p){
+    const h=p.settings.invito.hidden;box.append(el('h4','','Platos para invitar'),el('p','','Salen los ocho primeros con foto; antes, los principales.'));
+    const ul=el('ul','mos-hide');p.invito.pool.forEach(d=>{const li=el('li');li.append(check('i-'+d.id,d.name,!h.includes(d.id),v=>save('invito',{hidden:v?h.filter(x=>x!==d.id):[...h,d.id]})));ul.append(li)});box.append(ul,el('p','','El enlace de la vista previa es solo para probar. El bueno se crea en tu web.'));
+  }
+  function croqueta(box,p){
+    const s=p.settings.croqueta;if(!p.croqueta.pool.length)return;
+    box.append(row(pickDish('croqueta','dish','Qué croquetas',`Las primeras de la carta (${p.croqueta.pool[0].name})`,p.croqueta.pool,s.dish),field('units','Cuántas trae una ración','number',s.units||'',v=>save('croqueta',{units:v===''?0:+v}),{min:'1',max:'24',step:'1'})));
+  }
+  function mordisco(box,p){if(p.mordisco.pool.length>1)box.append(row(pickDish('mordisco','dish','Qué hamburguesa',`La primera de la carta (${p.mordisco.pool[0].name})`,p.mordisco.pool,p.settings.mordisco.dish)))}
+  /* textura o sonido → plato: lo que dice la carta, o lo que elija el dueño */
+  const slots=(key,words)=>(box,p)=>{const now=Object.fromEntries(p[key].items.map(d=>[d.key,d]));
+    box.append(row(...Object.entries(words()).map(([k,t])=>pickDish(key,k,t,now[k]&&!now[k].chosen?`${now[k].name} (por la carta)`:'Lo que diga la carta',p[key].pool,p.settings[key][k],true))))};
+  const antojo=slots('antojo',()=>L().TASTE),oye=slots('oye',()=>Object.fromEntries(Object.entries(L().SOUND).map(([k,s])=>[k,s.word])));
   function render(){
     if(!panel||!L())return;
     const p=L().plan(project()),tabs=panel.querySelector('.mos-tabs'),box=panel.querySelector('.mos-form'),live=panel.querySelector('.mos-live'),act=document.activeElement?.dataset?.mos;
-    tabs.replaceChildren(...PIECES.map(([id,name])=>{const b=el('button','mos-btn mos-tab',name);b.type='button';b.dataset.mos='t-'+id;b.setAttribute('aria-pressed',String(id===piece));b.append(el('small','',p[id].on?(p[id].ready?'En tu web':id==='pizarra'?'Sale los días que la escribas':'Puesta, pero le faltan datos'):'Sin poner'));b.addEventListener('click',()=>{piece=id;render();preview()});return b}));
+    const state=id=>!p[id].on?'Sin poner':!p[id].ready?(id==='pizarra'?'Sale los días que la escribas':'Puesta, pero le faltan datos'):id==='vela'?'Sale cuando alguien reserva':'En tu web';
+    const tab=id=>{const name=PIECES.find(x=>x[0]===id)[1],b=el('button','mos-btn mos-tab',name);b.type='button';b.dataset.mos='t-'+id;b.setAttribute('aria-pressed',String(id===piece));b.append(el('small','',state(id)));b.addEventListener('click',()=>{piece=id;render();preview()});return b};
+    tabs.replaceChildren(...GROUPS.flatMap(([t,ids])=>[el('p','mos-group',t),...ids.map(tab)]));
     const [id,,text]=PIECES.find(x=>x[0]===piece);
-    box.replaceChildren(el('p','',text),check('on',`Enseñar ${id==='pizarra'?'la pizarra':id==='vaho'?'el cristal':id==='cuenta'?'la cuenta':'la persiana'} en mi web`,p[id].on,v=>save(id,{enabled:v})));
-    ({persiana,vaho,pizarra,cuenta})[id](box,p);
+    box.replaceChildren(el('p','',text),check('on',`Enseñar ${THE[id]} en mi web`,p[id].on,v=>save(id,{enabled:v})));
+    ({persiana,vaho,pizarra,cuenta,sobremesa,vela,invito,croqueta,mordisco,antojo,oye})[id](box,p);
     const ul=el('ul','mos-notes');p[id].notes.forEach(n=>{const li=el('li','',n.text);li.dataset.ok=n.ok?'1':'0';ul.append(li)});box.append(el('h4','','Qué es tuyo y qué falta'),ul);
     /* el formulario en vivo no se repinta con cada tecla: se perdería lo que se está escribiendo */
     live.hidden=id!=='pizarra';const key=cloud()?.id||'-';if(id==='pizarra'&&liveFor!==key){liveFor=key;liveBox(live,p).catch(()=>{liveFor='';live.append(el('p','','No se ha podido abrir la pizarra en vivo.'))})}
@@ -128,7 +159,7 @@
     nav=document.querySelector('#studio .studio-nav');const scroll=document.querySelector('#studio-scroll');if(!nav||!scroll||btn)return !!btn;
     document.head.append(Object.assign(el('style'),{id:'momentos-studio-styles',textContent:css}));
     panel=el('section','studio-panel mos');panel.dataset.panel='momentos';panel.hidden=true;
-    const intro=el('div','panel-intro');intro.append(el('h3','','Momentos'),el('p','','Cuatro piezas para tu web hechas con lo tuyo: tu nombre, tu horario, tu carta y tus precios.'));
+    const intro=el('div','panel-intro');intro.append(el('h3','','Momentos'),el('p','','Once piezas para tu web hechas con lo tuyo: tu nombre, tu horario, tu carta y tus precios. Con una o dos basta: cada una alarga la página.'));
     const tools=el('div','mos-row');for(const [id,t] of [['mobile','Móvil'],['desktop','Escritorio']]){const b=el('button','mos-btn',t);b.type='button';b.dataset.mosView=id;b.setAttribute('aria-pressed',String(id===view));b.addEventListener('click',()=>{view=id;tools.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));preview()});tools.append(b)}
     const sk=el('label','mos-sky','Tiempo'),ss=el('select');[['','El de ahora'],['lluvia','Lluvia'],['frio','Frío'],['templado','Templado'],['calor','Calor']].forEach(([v,t])=>ss.append(new Option(t,v)));ss.style.width='auto';ss.addEventListener('change',()=>{sky=ss.value;preview()});sk.append(ss);tools.append(sk);
     const stage=el('div','mos-stage');frame=el('iframe');frame.title='Vista previa de la pieza';stage.append(frame);
