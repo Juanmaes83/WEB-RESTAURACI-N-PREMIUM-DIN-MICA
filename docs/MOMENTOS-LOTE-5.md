@@ -1,6 +1,6 @@
 # Momentos · lote 5: «Volver»
 
-27/12/2026. Quinto lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. En borrador: falta la auditoría de Muse y el OK visual de Juan.
+27/12/2026. Quinto lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. Fusionado en #358 (`113ac50`) con la auditoría de Muse y el OK visual de Juan del 27/12.
 
 Página de ensayo: `momentos-volver.html` (`noindex`, datos ficticios). Ningún botón envía nada. `?pieza=fuego|conserva|retorno` enseña una sola pieza y `?dia=AAAA-MM-DD` la enseña ese día. Para ver cada caso: `?visitas=10`, `?fase=cerrada`, `?fase=vuelve` y `?voto=falla`.
 
