@@ -72,7 +72,7 @@ if(part('sobremesa')){
     assert.equal((await st()).clock,'0:52');assert.equal((await st()).webgl,true);assert.equal(await page.$eval('.mo-nombre',n=>n.inert),true);await shot(page,'sobremesa-1');
     await page.mouse.move(600,400);await page.mouse.wheel(0,1300);await page.waitForFunction(()=>momentos.sobremesa.state().p>.33);const mid=(await st()).p;await shot(page,'sobremesa-2');
     await page.mouse.wheel(0,-900);await page.waitForFunction(m=>momentos.sobremesa.state().p<m-.1,mid);
-    await page.mouse.wheel(0,9000);await page.waitForFunction(()=>momentos.sobremesa.state().clock==='20:30');
+    await page.mouse.wheel(0,9000);await page.waitForFunction(()=>momentos.sobremesa.state().clock==='20:30');await page.waitForFunction(()=>!document.querySelector('.mo-nombre').inert);
     await page.fill('.mo-nombre input','Marta<b>');assert.equal(await page.textContent('.mo-tarjeta'),'Martab');await page.fill('.mo-nombre input','Marta');await page.waitForFunction(()=>+document.querySelector('.mo-tarjeta').style.opacity>.9);await shot(page,'sobremesa-3');
     await page.click('text=Reservar esta mesa');assert.match(await page.textContent('#toast'),/a nombre de Marta a las 20:30.*No se envía nada/);assert.deepEqual(errors,[]);await ctx.close();
   });

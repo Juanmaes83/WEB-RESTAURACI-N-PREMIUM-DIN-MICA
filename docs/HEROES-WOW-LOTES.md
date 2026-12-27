@@ -4,6 +4,8 @@ Encargo: orden de Juan del 25/12/2026 15:31 (en el chat y en el buzón de Muse):
 
 El lote 1 (Portal QR, Levitating Banquet y Pizza Cyclone) está fusionado y descrito en [HEROES-WOW.md](HEROES-WOW.md).
 
+**En el Studio y en la portada (26/12, en borrador):** los 19 heroes se pueden elegir en la pestaña «Hero de portada» del Studio y montar en la portada pública, dormidos con el mismo interruptor. Ver [HERO-EN-STUDIO.md](HERO-EN-STUDIO.md).
+
 **Reglas de cada lote**
 - Va en su propia rama y su propia PR, con sus ficheros: `heroes-wow-loteN.js`, `heroes-wow-loteN.html`, `tests/heroes-wow-loteN-e2e.mjs` y `.github/workflows/heroes-wow-loteN.yml`.
 - Se apaga y se enciende con el mismo interruptor del lote 1, `heroes-status`: solo con `HEROES_WOW_TEST=1` y nunca en Producción. Para la Preview se crea la variable solo para la rama del lote y se borra al fusionar o cerrar.

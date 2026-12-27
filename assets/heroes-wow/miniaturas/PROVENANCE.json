@@ -1,0 +1,431 @@
+{
+ "descripcion": "Hero en Studio (26/12/2026): miniaturas del selector «Hero de portada». Son capturas deterministas del propio motor de heroes (paintAt), sin textos, con los medios de demo del repo. No se ha generado nada con IA ni se usa nada de terceros.",
+ "herramientas": {
+  "captura": "scripts/hero-studio-thumbs.mjs (Playwright, Chromium)",
+  "conversion": "scripts/hero-studio-thumbs.py (Pillow)"
+ },
+ "postproceso_local": "Pillow: 1280x800 → 480x300 (Lanczos), WebP calidad 80",
+ "medios_de_origen": "los de cada hero, con su procedencia: ver docs/HEROES-WOW.md y docs/HEROES-WOW-LOTES.md",
+ "piezas": {
+  "portal": {
+   "archivo": "assets/heroes-wow/miniaturas/portal.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 26126,
+   "sha256": "d0bdf335ef263bfa099fee51901eb8121d212696f3fd8bbd3d39df2759bf1ea5",
+   "es": "Miniatura · Portal QR",
+   "en": "Thumbnail · Portal QR",
+   "captura": {
+    "pagina": "hero-portada.html?hero=portal",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 2
+   }
+  },
+  "banquete": {
+   "archivo": "assets/heroes-wow/miniaturas/banquete.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 11376,
+   "sha256": "e483c95d6e8e4cd2c44e26523ac59e7c4cd57d526513e3d6ffa4f48958fa7059",
+   "es": "Miniatura · Levitating Banquet",
+   "en": "Thumbnail · Levitating Banquet",
+   "captura": {
+    "pagina": "hero-portada.html?hero=banquete",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 3
+   }
+  },
+  "ciclon": {
+   "archivo": "assets/heroes-wow/miniaturas/ciclon.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 10254,
+   "sha256": "aff91b076d3ee8a4761735ce8db6608adeb7d761834fad816a2fe42e8df6c0c8",
+   "es": "Miniatura · Pizza Cyclone",
+   "en": "Thumbnail · Pizza Cyclone",
+   "captura": {
+    "pagina": "hero-portada.html?hero=ciclon",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.52,
+    "reloj": 3
+   }
+  },
+  "catedral": {
+   "archivo": "assets/heroes-wow/miniaturas/catedral.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 12414,
+   "sha256": "64b829d58a4bd8cc29effdd02685a67be796392ee77b1e9372a20e5011bebf47",
+   "es": "Miniatura · Fire Cathedral",
+   "en": "Thumbnail · Fire Cathedral",
+   "captura": {
+    "pagina": "hero-portada.html?hero=catedral",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.82,
+    "reloj": 3
+   }
+  },
+  "oceano": {
+   "archivo": "assets/heroes-wow/miniaturas/oceano.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 9722,
+   "sha256": "12ce9f6256e3bac5462257fb08b2f5037b96e616c419407ae0b5721b36c5d28c",
+   "es": "Miniatura · Ocean in the Room",
+   "en": "Thumbnail · Ocean in the Room",
+   "captura": {
+    "pagina": "hero-portada.html?hero=oceano",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 3
+   }
+  },
+  "bigbang": {
+   "archivo": "assets/heroes-wow/miniaturas/bigbang.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 10722,
+   "sha256": "2ebcff47c4da87b5a58c00ea63f9b385e107cc888a4af586aa1e3c9bbdc5140c",
+   "es": "Miniatura · Burger Big Bang",
+   "en": "Thumbnail · Burger Big Bang",
+   "captura": {
+    "pagina": "hero-portada.html?hero=bigbang",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.42,
+    "reloj": 3
+   }
+  },
+  "eclipse": {
+   "archivo": "assets/heroes-wow/miniaturas/eclipse.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 5078,
+   "sha256": "595f7f196fc4c08acc010e2d2c53fd5ef018c1d108f34021bf279330509ce54d",
+   "es": "Miniatura · Coffee Eclipse",
+   "en": "Thumbnail · Coffee Eclipse",
+   "captura": {
+    "pagina": "hero-portada.html?hero=eclipse",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.56,
+    "reloj": 3
+   }
+  },
+  "vermut": {
+   "archivo": "assets/heroes-wow/miniaturas/vermut.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 10422,
+   "sha256": "d38a3746b9f9fd1bdbee14d0e19901c77af4cc796e4d2a48822f2470042de1bb",
+   "es": "Miniatura · Vermut Solar",
+   "en": "Thumbnail · Vermut Solar",
+   "captura": {
+    "pagina": "hero-portada.html?hero=vermut",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.62,
+    "reloj": 3
+   }
+  },
+  "supernova": {
+   "archivo": "assets/heroes-wow/miniaturas/supernova.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 7036,
+   "sha256": "dbb9e70a3a740bea2608a76f00b2affc6b01d1719979318584d3f1b9d029fcb9",
+   "es": "Miniatura · Champagne Supernova",
+   "en": "Thumbnail · Champagne Supernova",
+   "captura": {
+    "pagina": "hero-portada.html?hero=supernova",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.56,
+    "reloj": 3
+   }
+  },
+  "caleidoscopio": {
+   "archivo": "assets/heroes-wow/miniaturas/caleidoscopio.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 18172,
+   "sha256": "f4c3160c1083dfced7d077da1a3fda283c006e700f61d518c34a04c102e99eb2",
+   "es": "Miniatura · Dessert Kaleidoscope",
+   "en": "Thumbnail · Dessert Kaleidoscope",
+   "captura": {
+    "pagina": "hero-portada.html?hero=caleidoscopio",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.55,
+    "reloj": 3
+   }
+  },
+  "mercado": {
+   "archivo": "assets/heroes-wow/miniaturas/mercado.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 6572,
+   "sha256": "a134cb3240783acc9c046d829c40effe05bc286610a8e594bb537260c9b7c58d",
+   "es": "Miniatura · Neon Night Market",
+   "en": "Thumbnail · Neon Night Market",
+   "captura": {
+    "pagina": "hero-portada.html?hero=mercado",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 3
+   }
+  },
+  "estaciones": {
+   "archivo": "assets/heroes-wow/miniaturas/estaciones.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 9276,
+   "sha256": "33e10f73e5016ddc1bfe1617dd800f844d5b659f594c8963c2f950a04ac8bb78",
+   "es": "Miniatura · Four Seasons in a Glass",
+   "en": "Thumbnail · Four Seasons in a Glass",
+   "captura": {
+    "pagina": "hero-portada.html?hero=estaciones",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 3
+   }
+  },
+  "amanecer": {
+   "archivo": "assets/heroes-wow/miniaturas/amanecer.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 10328,
+   "sha256": "d3efcba57abe04a2e7c976cc9913fbd5afa406a1cea565b914aedec21413fa19",
+   "es": "Miniatura · Bakery Sunrise",
+   "en": "Thumbnail · Bakery Sunrise",
+   "captura": {
+    "pagina": "hero-portada.html?hero=amanecer",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.78,
+    "reloj": 3
+   }
+  },
+  "avalancha": {
+   "archivo": "assets/heroes-wow/miniaturas/avalancha.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 3988,
+   "sha256": "b8c7830a170d70f610876831c4655b1bee42a9da270323fdb07a7efea112d97b",
+   "es": "Miniatura · Fresh Avalanche",
+   "en": "Thumbnail · Fresh Avalanche",
+   "captura": {
+    "pagina": "hero-portada.html?hero=avalancha",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.45,
+    "reloj": 3
+   }
+  },
+  "chef": {
+   "archivo": "assets/heroes-wow/miniaturas/chef.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 7860,
+   "sha256": "ba37cad91e3bcb97b8f8aa78e3fd6dcaa812eab7f778a315c74913d7f719335a",
+   "es": "Miniatura · Invisible Chef",
+   "en": "Thumbnail · Invisible Chef",
+   "captura": {
+    "pagina": "hero-portada.html?hero=chef",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 3
+   }
+  },
+  "liquido": {
+   "archivo": "assets/heroes-wow/miniaturas/liquido.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 2504,
+   "sha256": "408b1ca751cfd485e96940f0278908ed49bedc30657a4e669580e08a86a28cf9",
+   "es": "Miniatura · Liquid Typography",
+   "en": "Thumbnail · Liquid Typography",
+   "captura": {
+    "pagina": "hero-portada.html?hero=liquido",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.55,
+    "reloj": 3
+   }
+  },
+  "acuario": {
+   "archivo": "assets/heroes-wow/miniaturas/acuario.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 12896,
+   "sha256": "a4f00dc0b472cee8f4ccea0ef94f0bd982cd194ac56b6d4d4e451ebb55f25e5b",
+   "es": "Miniatura · Living Aquarium",
+   "en": "Thumbnail · Living Aquarium",
+   "captura": {
+    "pagina": "hero-portada.html?hero=acuario",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.22,
+    "reloj": 3
+   }
+  },
+  "huerta": {
+   "archivo": "assets/heroes-wow/miniaturas/huerta.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 22994,
+   "sha256": "7507bc195c93e257fdadf216d50017bc1e92cc44d82c763d26763df1f5bed34d",
+   "es": "Miniatura · Living Orchard",
+   "en": "Thumbnail · Living Orchard",
+   "captura": {
+    "pagina": "hero-portada.html?hero=huerta",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.55,
+    "reloj": 3
+   }
+  },
+  "libro-milenario": {
+   "archivo": "assets/heroes-wow/miniaturas/libro-milenario.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 8896,
+   "sha256": "4caeb3d541936f9e5bed7d4d908b4240ce60e070c07b8f51792d40604d67a97f",
+   "es": "Miniatura · Secret Recipe Book · Milenario",
+   "en": "Thumbnail · Secret Recipe Book · Milenario",
+   "captura": {
+    "pagina": "hero-portada.html?hero=libro&preset=milenario",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 3
+   }
+  },
+  "libro-abuela": {
+   "archivo": "assets/heroes-wow/miniaturas/libro-abuela.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 8794,
+   "sha256": "5d58934265d8e7739cfc9fc49da65dca07ea76bf2a1baea3678a42914f2cb3b5",
+   "es": "Miniatura · Secret Recipe Book · Abuela",
+   "en": "Thumbnail · Secret Recipe Book · Abuela",
+   "captura": {
+    "pagina": "hero-portada.html?hero=libro&preset=abuela",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 3
+   }
+  },
+  "libro-grimorio": {
+   "archivo": "assets/heroes-wow/miniaturas/libro-grimorio.webp",
+   "tamano": [
+    480,
+    300
+   ],
+   "bytes": 7350,
+   "sha256": "a6328940c28f3b18ad3d4c2e64669d3ae37a8d96b5f941ee9d5a9d5bad01462b",
+   "es": "Miniatura · Secret Recipe Book · Grimorio",
+   "en": "Thumbnail · Secret Recipe Book · Grimorio",
+   "captura": {
+    "pagina": "hero-portada.html?hero=libro&preset=grimorio",
+    "viewport": [
+     1280,
+     800
+    ],
+    "progreso": 0.5,
+    "reloj": 3
+   }
+  }
+ }
+}
