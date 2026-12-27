@@ -93,6 +93,8 @@
 
 Prompt único para cualquier IA: [`docs/PROMPT-CONTINUAR-CLAUDE-2026-12-20.md`](PROMPT-CONTINUAR-CLAUDE-2026-12-20.md). En la primera sesión con Food Studio, Juan pega además el prompt de arranque del pack.
 
+> **27/12, noche · Studio móvil:** construido y dormido en la rama `studio/movil`, en PR borrador ([`STUDIO-MOVIL-ENTREGA.md`](STUDIO-MOVIL-ENTREGA.md)). Carta, pizarra, fotos, web, servicio y ajustes desde el teléfono, con permisos por rol, registro y deshacer. Tabla nueva solo en el sandbox. Falta: móvil real Android e iPhone, auditoría de Muse y OK visual de Juan.
+
 ## 1. Niveles de evidencia (usarlos siempre)
 
 | Nivel | Significa |

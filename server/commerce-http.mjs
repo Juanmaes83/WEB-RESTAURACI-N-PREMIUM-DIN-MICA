@@ -19,6 +19,7 @@ import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
 import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
+import {movilService,movilEnabled,uploadSigner,publisher} from './movil.mjs';
 
 const env=k=>process.env[k];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
@@ -73,6 +74,7 @@ export async function quotes(req,res){
     if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:env('M07_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled()});
     if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     /* Servicios en desarrollo (23/12): fichas «En desarrollo» del Studio y su demanda (clic o contacto consentido).
        Solo con SERVICIOS_TEST y nunca en Producción: ver docs/SERVICIOS-EN-DESARROLLO.md */
@@ -235,6 +237,9 @@ export const reservationsBookEnabled=(e=process.env)=>e.RESERVATIONS_BOOK_TEST==
 export const teamEnabled=(e=process.env)=>e.EQUIPO_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
+export let uploadFactory=()=>{const url=serverSupabaseUrl(),key=env('SUPABASE_SECRET_KEY');return url&&key?uploadSigner({url,secretKey:key}):async()=>null};
+export let publishFactory=url=>publisher({url,apikey:serverPublishableKey()});
+export const setMovilFactories=f=>{if(f.upload)uploadFactory=f.upload;if(f.publish)publishFactory=f.publish};
 export async function kitchen(req,res){
   const p=await prepare(req,res);if(!p)return;
   try{
@@ -248,6 +253,13 @@ export async function kitchen(req,res){
       if(!heroesEnabled())return send(res,{status:404,ok:false,reason:'pizarra'});
       const z=pizarraService({rpc:p.rpc,restaurantId:p.body.restaurantId});
       return send(res,p.body.action==='pizarra-leer'?await z.read(user):await z.save(user,p.body));
+    }
+    /* Studio móvil (27/12): el equipo edita el mismo borrador desde el teléfono. Dormido salvo STUDIO_MOVIL_TEST, nunca en Producción */
+    if(String(p.body.action||'').startsWith('movil-')){
+      if(!movilEnabled())return send(res,{status:404,ok:false,reason:'movil'});
+      const url=serverSupabaseUrl(),b=p.body;
+      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),
+        team:(u,x)=>kitchenService({rpc:p.rpc,restaurantId:b.restaurantId,sites:[]}).team(u,x)}).handle(user,req.headers.authorization,b));
     }
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
        Responde con la carta PUBLICADA; alérgenos, quejas, pagos y reservas concretas se derivan siempre. */

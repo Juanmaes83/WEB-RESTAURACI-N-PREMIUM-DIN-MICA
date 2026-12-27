@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#1d1f23">
+<title>Studio en tu móvil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="./styles-restaurant-cloud-preview.css">
+<link rel="stylesheet" href="./pizarra-hoy.css">
+<link rel="stylesheet" href="./studio-movil.css">
+</head>
+<body>
+<!-- Studio móvil (27/12/2026) para el equipo del local. DORMIDO: solo si /api/quotes responde movil-status enabled:true
+     (STUDIO_MOVIL_TEST=1, nunca en Producción). El servidor decide los permisos. Ver docs/STUDIO-MOVIL-ENTREGA.md -->
+<header class="sm-head"><div class="sm-in"><div class="sm-who"><h1 id="local">Studio</h1><p id="rol">En tu móvil</p></div><button type="button" id="estado" class="sm-sync" hidden></button></div></header>
+<main id="vista" class="sm-in" tabindex="-1"><p class="sm-lead" id="aviso" role="status">Cargando…</p></main>
+<nav id="pie" class="sm-nav" aria-label="Secciones" hidden></nav>
+<p id="voz" class="sm-toast" role="status" aria-live="polite" hidden></p>
+<dialog id="clave" class="sm-dialog" aria-labelledby="clave-t"></dialog>
+<script src="./momentos-datos.js"></script>
+<script src="./studio-movil-datos.js"></script>
+<script type="module" src="./studio-movil.mjs"></script>
+</body>
+</html>
