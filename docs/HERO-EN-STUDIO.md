@@ -99,5 +99,5 @@ Las capturas salen en `tests/screenshots/hero-studio/`.
 - **Fotos subidas por el local:** hoy no se usan en los heroes (pueden traer fondo). Se podrían usar si se pasan antes por el recorte del editor de fotos (Ficha 33).
 - **Cabecera de la web encima del hero:** la cabecera fija de la web queda por encima del hero, como sobre la portada de siempre. En móvil tapa en parte la tarjeta de origen del acuario (arriba a la izquierda). Se puede dejar o bajar el hero bajo la cabecera.
 - **Título principal (resuelto el 27/12):** al ocultar la portada de siempre se perdía el `h1`. Ahora el hero lleva uno, con el nombre del local, para buscadores y lectores de pantalla.
-- **Pestaña del Studio:** sale en el grupo «Más» de «Secciones» (Class 51). Se puede pasar a «Tu restaurante» con una línea en `class51-studio-nav-groups.js`; no se ha hecho para no tocar ese archivo.
+- **Pestaña del Studio:** sale en «Secciones», en el grupo «Efectos para tu web», junto a Momentos y Carta Viva y justo después de «Empezar» (pedido por Juan el 27/12; antes estaba en «Más», al final).
 - **Heroes que no se adaptan** (pizza, hamburguesa, eclipse, cócteles, panadería…): decidir si se les da un hueco para la foto del local o se quedan como escenas de vertical.

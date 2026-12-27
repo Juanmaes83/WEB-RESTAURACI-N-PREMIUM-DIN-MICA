@@ -6,7 +6,7 @@
      · la barra pasa a UNA fila que se desliza en horizontal (las pestañas siguen siendo los
        mismos botones, en el mismo orden, con el mismo `data-panel` y el mismo manejador);
      · a su derecha, «Secciones» abre una hoja con todas las pestañas AGRUPADAS (Empezar,
-       Tu restaurante, Servicio, Escaparates de la carta, Ajustes) y un buscador;
+       Efectos para tu web, Tu restaurante, Servicio, Escaparates de la carta, Ajustes) y un buscador;
      · una pestaña nueva que llegue mañana sin grupo sale en «Más»: nunca se pierde;
      · una pestaña oculta (p. ej. «Motion» con la gobernanza apagada) tampoco sale en la hoja;
      · al cambiar de sección, la pestaña activa se desliza a la vista.
@@ -19,11 +19,12 @@
   if(window.RestaurantStudioNavGroups)return;
   const GROUPS=[
     ['start','Empezar',['gallery','library','project']],
+    ['effects','Efectos para tu web',['hero-portada','momentos','carta-pop']],
     ['sales','Comercial',['sales-tools']],
     ['brand','Tu restaurante',['brand','content','media','dishes','producers','visit','class6','seo-geo']],
     ['service','Servicio',['reservations','order','beverages','operations','reviews']],
     ['engines','Escaparates de la carta',['synced-catalog','menuWall','composer','cellar','staged-plating','process-story','oven-to-box','oven-journey','doner-journey','uncover','conveyor','turntable','surface-swap','xray','loupe','relight','meter','anatomy','immersive-visit','memories']],
-    ['settings','Ajustes',['modules','motion']]
+    ['settings','Ajustes',['modules','motion','services']]
   ];
   const OTHER=['other','Más'];
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -72,6 +73,10 @@
     const q=fold(search.value),cur=active()?.dataset.panel||'';
     const buckets=new Map([...GROUPS.map(([k,t])=>[k,{title:t,items:[]}]),[OTHER[0],{title:OTHER[1],items:[]}]]);
     tabs().forEach(b=>{const [k]=groupOf(b.dataset.panel);buckets.get(k).items.push(b)});
+    /* cada motor añade su pestaña cuando termina de cargar: el orden de la hoja es siempre el de GROUPS */
+    GROUPS.forEach(([k, ,ids])=>buckets.get(k).items.sort((a,b)=>ids.indexOf(a.dataset.panel)-ids.indexOf(b.dataset.panel)));
+    /* una pestaña que llega con la hoja abierta la repinta: el foco se queda donde estaba */
+    const held=body.contains(document.activeElement)?document.activeElement.dataset.snavGo:'';
     body.replaceChildren();let shown=0;
     buckets.forEach(({title,items},k)=>{
       const hit=items.filter(b=>!q||fold(b.textContent).includes(q)||fold(title).includes(q));
@@ -84,6 +89,7 @@
       sec.append(h,grid);body.append(sec);
     });
     if(!shown)body.append(el('p','snav-none','Ninguna sección se llama así.'));
+    if(held)[...body.querySelectorAll('.snav-go')].find(b=>b.dataset.snavGo===held)?.focus({preventScroll:true});
   }
 
   function place(){const s=document.getElementById('studio');if(!s||!wrap)return;

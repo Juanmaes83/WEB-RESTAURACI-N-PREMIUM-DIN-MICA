@@ -16,10 +16,11 @@ En móvil, el panel que se edita empezaba por debajo de la mitad de la pantalla.
   | Grupo | Pestañas |
   |---|---|
   | Empezar | Galería, Biblioteca, Proyecto |
+  | Efectos para tu web | Hero de portada, Momentos, Carta Viva (solo si están despiertos) |
   | Tu restaurante | Marca, Contenido, Media, Platos, Visita, Idiomas & Story, SEO · GEO |
   | Servicio | Reservas, Pedido, Bebidas |
   | Escaparates de la carta | Los 18 motores visuales |
-  | Ajustes | Módulos, Motion |
+  | Ajustes | Módulos, Motion, Servicios |
 
 - **Buscador** que no distingue acentos. Intro va a la primera coincidencia.
 - **Pestaña nueva sin grupo:** sale en «Más», así que nunca se pierde.
@@ -37,11 +38,17 @@ En móvil, el panel que se edita empezaba por debajo de la mitad de la pantalla.
 - `class4-runtime-guard.js`: lo carga con el resto de capacidades del Studio, sólo con el Studio abierto.
 
 **Pruebas.**
-- `tests/class51-studio-nav-groups-e2e.mjs`: 30/30 en los dos modos, en móvil táctil y en escritorio.
+- `tests/class51-studio-nav-groups-e2e.mjs`: 36/36 en los dos modos, en móvil táctil y en escritorio.
 - Regresión en local:
   - Galería (Class 50): 23/23;
   - gobernanza de Motion (Class 24): 22/22;
   - Anatomía (Class 26) 48/48, Destapar (Class 48) 63/63, Módulos (Class 20) y Preview real del Studio en verde.
 - Workflow: `.github/workflows/class51-studio-nav-groups.yml`.
+
+**Cambio del 27/12/2026, pedido por Juan.** Hero de portada y Momentos salían al final, en «Más», y Juan no los encontraba.
+- Grupo nuevo, «Efectos para tu web», justo después de «Empezar». «Servicios» pasa a «Ajustes». Con todo encendido, «Más» ya no sale.
+- Dentro de cada grupo, el orden es fijo. Antes dependía de qué motor cargaba primero.
+- Si llega una pestaña con la hoja abierta, el foco del teclado no se pierde.
+- Probado también en WebKit: 32/32, sin la parte de los efectos despiertos.
 
 **Sin hacer.** El orden de las pestañas en la fila no se ha cambiado; sigue el de carga de los motores. Agruparlas también en la fila, con separadores, es posible, pero no se ha hecho para no tocar ese orden.
