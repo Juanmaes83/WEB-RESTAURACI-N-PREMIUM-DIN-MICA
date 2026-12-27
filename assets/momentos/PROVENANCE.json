@@ -1,0 +1,285 @@
+{
+ "descripcion": "Momentos · lote 1 (La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés). Fotografía DEMO hiperrealista generada en Higgsfield el 27/12/2026 por encargo de Juan. No son fotos de un restaurante real; las manos no son de una persona real.",
+ "herramientas": {
+  "gpt_image_2": "Higgsfield · GPT Image 2",
+  "image_background_remover": "Higgsfield · Image Background Remover"
+ },
+ "postproceso_local": "Pillow/NumPy: recorte al contenido, manga fundida en las manos, cristal de la copa semitransparente, WebP 58–86",
+ "piezas": {
+  "cenital-crema": {
+   "archivo": "assets/momentos/cenital-crema.webp",
+   "es": "Crema catalana desde arriba (recorte)",
+   "en": "Crema catalana from above (cutout)",
+   "tamano": [
+    639,
+    640
+   ],
+   "bytes": 124106,
+   "sha256": "02a3563f85cc976cd2ab495ce3721b78c0ebdb1ce52e4343f79875eb50495590",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f948b1ff-f957-46a7-b129-1ad4d0504ae7",
+    "prompt": "One round terracotta dish of crema catalana with a glossy cracked caramelised sugar top. Exact top-down overhead flat lay view, camera perfectly perpendicular, premium food photography, soft window light from the upper left, isolated on a plain pure white seamless studio background, no cast shadow, completely inside the frame with margin. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "616c1c27-507a-4a34-899a-f38bdba4ee27"
+   }
+  },
+  "cenital-pan": {
+   "archivo": "assets/momentos/cenital-pan.webp",
+   "es": "Cesta de pan desde arriba (recorte)",
+   "en": "Bread basket from above (cutout)",
+   "tamano": [
+    640,
+    638
+   ],
+   "bytes": 126770,
+   "sha256": "319bc87e3417d92c29ed18b4c9c334d92cc302c98a7525947bc7a122b8154308",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "04e5c6f4-c1c6-4d3d-a000-dbee689354a8",
+    "prompt": "One small round wicker basket lined with natural linen with slices of rustic sourdough bread. Exact top-down overhead flat lay view, camera perfectly perpendicular, premium food photography, soft window light from the upper left, isolated on a plain pure white seamless studio background, no cast shadow, completely inside the frame with margin. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "270ed994-8f6a-406d-aad1-ea689815f63f"
+   }
+  },
+  "cenital-tarta": {
+   "archivo": "assets/momentos/cenital-tarta.webp",
+   "es": "Tarta de queso desde arriba (recorte)",
+   "en": "Cheesecake from above (cutout)",
+   "tamano": [
+    640,
+    640
+   ],
+   "bytes": 36170,
+   "sha256": "fc6268f964f4a063adae53a9b77578f6174dd73e00fb03ac979a8a878889d574",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "098e84db-2516-4774-92ce-b30cf6176128",
+    "prompt": "One slice of creamy burnt Basque cheesecake with a few red berries on a round white ceramic plate. Exact top-down overhead flat lay view, camera perfectly perpendicular, premium food photography, soft window light from the upper left, isolated on a plain pure white seamless studio background, no cast shadow, completely inside the frame with margin. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "metodo": "local (Pillow): borde circular del plato sobre la foto original; el quitafondos borraba el plato blanco"
+   }
+  },
+  "cenital-vino": {
+   "archivo": "assets/momentos/cenital-vino.webp",
+   "es": "Copa de vino tinto desde arriba (recorte)",
+   "en": "Red wine glass from above (cutout)",
+   "tamano": [
+    635,
+    640
+   ],
+   "bytes": 64076,
+   "sha256": "d8b0c494bbd61a01e737dc3e4a446e79a50e06ada9523279711bc8778f77a22a",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "afa7b5b4-8660-431a-8f78-ff5ce37e6928",
+    "prompt": "One stemmed glass of red wine seen exactly from above, round rim, dark ruby wine with a small highlight, base just visible. Exact top-down overhead flat lay view, camera perfectly perpendicular, premium food photography, soft window light from the upper left, isolated on a plain pure white seamless studio background, no cast shadow, completely inside the frame with margin. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "72fb008a-b8f8-466c-8aa9-24f903a5c0e0"
+   }
+  },
+  "mano-tiza": {
+   "archivo": "assets/momentos/mano-tiza.webp",
+   "es": "Mano escribiendo con tiza (recorte)",
+   "en": "Hand writing with chalk (cutout)",
+   "tamano": [
+    723,
+    1000
+   ],
+   "bytes": 56994,
+   "sha256": "94bd176eda63cfbd3fb2c59c3d6a4188db113fb4663eac2e3d26c8245c53c3b2",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "0f0d2dbd-f2a9-4e07-b7a3-a865c4bee88c",
+    "prompt": "A real human right hand of a cook with a rolled dark navy sleeve, holding a short stick of white chalk between thumb and index finger as if writing on a vertical board, the chalk tip pointing to the upper left, forearm coming in from the lower right corner, a little chalk dust on the fingers, seen from the writer's own point of view, isolated on a plain pure white seamless studio background, no cast shadow, completely inside the frame with margin. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "323ae2c9-459e-43cf-959d-b44425809bc3"
+   }
+  },
+  "mano-trapo": {
+   "archivo": "assets/momentos/mano-trapo.webp",
+   "es": "Mano con trapo de pizarra (recorte)",
+   "en": "Hand with board cloth (cutout)",
+   "tamano": [
+    754,
+    1000
+   ],
+   "bytes": 103714,
+   "sha256": "31ddbc0c0cea47331ebab30a218af220e3479320cb271ed915aedf4023047560",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "333fffc7-774f-4151-adfc-eaaa45c9df47",
+    "prompt": "A real human right hand of a cook with a rolled dark navy sleeve, pressing flat a folded damp grey cotton cloth as if wiping a vertical board, forearm coming in from the lower right corner, traces of white chalk dust on the cloth, seen from the writer's own point of view, isolated on a plain pure white seamless studio background, no cast shadow, completely inside the frame with margin. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   },
+   "recorte": {
+    "model": "image_background_remover",
+    "job": "7fb196f4-e4b8-4c1b-8ee9-7f8aef18a964"
+   }
+  },
+  "mesa": {
+   "archivo": "assets/momentos/mesa.webp",
+   "es": "Tablero de nogal desde arriba",
+   "en": "Walnut table top from above",
+   "tamano": [
+    1920,
+    1275
+   ],
+   "bytes": 381580,
+   "sha256": "3ed4946c17c7d6777e50df795eb2d929dc5967383f339689a3e8fd8254195927",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "9676aa09-7f81-4ded-bca0-a441563dd087",
+    "prompt": "Exact top-down overhead view of an empty dark walnut restaurant table top filling the entire frame edge to edge, fine natural wood grain running horizontally, satin finish, tiny marks of use, soft warm window light falling from the upper left, completely empty, no objects, no edges. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  },
+  "persiana": {
+   "archivo": "assets/momentos/persiana.webp",
+   "es": "Persiana metálica de local",
+   "en": "Steel shop shutter",
+   "tamano": [
+    1920,
+    1275
+   ],
+   "bytes": 268960,
+   "sha256": "834f1a89118d879f1fe267813393a7bd904d07946a47eb1f65ebecd82b35331b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "af7e0474-e2f3-480f-bfc3-244b00472583",
+    "prompt": "Perfectly frontal, flat, orthographic close view of a closed galvanised steel rolling shop shutter filling the entire frame edge to edge, evenly spaced horizontal curved steel slats running perfectly straight across, subtle scratches, light wear and a few faint dents, soft cool night street light from above with a gentle warm reflection at the bottom, no frame, no wall, no floor, no handle, no graffiti, uniform pattern. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  },
+  "pizarra": {
+   "archivo": "assets/momentos/pizarra.webp",
+   "es": "Pizarra vacía",
+   "en": "Blank slate board",
+   "tamano": [
+    1920,
+    1275
+   ],
+   "bytes": 133402,
+   "sha256": "d2129afb5933fbdfb02b0a7b04b5203a1d687da0b132580c3db653e0cfaef9ee",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d7c7945d-c1b5-489b-b10a-05f03167b607",
+    "prompt": "Perfectly frontal flat view of a large empty restaurant slate blackboard surface filling the entire frame edge to edge, deep charcoal matte slate, faint old chalk dust and softly wiped eraser smudges, subtle natural vignette, even soft light, completely blank, no frame, no writing. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  },
+  "sala-alta": {
+   "archivo": "assets/momentos/sala-alta.webp",
+   "es": "Sala vista desde la puerta, vertical",
+   "en": "Dining room from the doorway, tall",
+   "tamano": [
+    961,
+    1700
+   ],
+   "bytes": 166042,
+   "sha256": "2574b8fb1e354c7fc1d5265a7f4839e0c3163982171d5ff1aae134572268b9d4",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "0c86e3a9-ae66-4d90-a711-936489b7f4d0",
+    "prompt": "View straight from the street doorway into a beautiful warm small Spanish restaurant at night, fully lit and ready for service, white linen tables with glowing candles and polished glasses, a marble and oak bar at the back with bottles glowing under amber light, terracotta floor leading into the room, tall ceiling with pendant lamps, inviting, symmetrical one-point perspective, no people, empty central aisle. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "9:16",
+    "resolution": "2k"
+   }
+  },
+  "sala-ancha": {
+   "archivo": "assets/momentos/sala-ancha.webp",
+   "es": "Sala vista desde la puerta, horizontal",
+   "en": "Dining room from the doorway, wide",
+   "tamano": [
+    2048,
+    1158
+   ],
+   "bytes": 232170,
+   "sha256": "49ac06f85256fd173981d47dbf7f08725a717913a1896f2e2f72a48bff44868b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "16d750ff-4a7d-486b-bdc6-529a8024f50f",
+    "prompt": "View straight from the street doorway into a beautiful warm small Spanish restaurant at night, fully lit and ready for service, white linen tables with glowing candles and polished glasses, a long marble and oak bar at the back with bottles glowing under amber light, terracotta floor leading into the room, pendant lamps, inviting, symmetrical one-point perspective, no people, empty central aisle. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k"
+   }
+  },
+  "vaho-calor": {
+   "archivo": "assets/momentos/vaho-calor.webp",
+   "es": "Tinto de verano y salmorejo en terraza",
+   "en": "Tinto de verano and salmorejo on a terrace",
+   "tamano": [
+    2048,
+    1360
+   ],
+   "bytes": 193390,
+   "sha256": "3401f9f0d24cdd40fcdd0310174fa102927881be9d4a979d3f3917eab8af8714",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "c1a3c0e1-7fdc-4501-80a6-55c8a87401ce",
+    "prompt": "An ice cold tall glass of Spanish tinto de verano with big clear ice cubes, a lemon slice and condensation droplets, in the exact centre of a white marble terrace table in brilliant summer light, a small bowl of chilled orange salmorejo beside it, blurred green vines, blue sea and white walls behind, glass occupying the central third of the frame, eye level view. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  },
+  "vaho-lluvia": {
+   "archivo": "assets/momentos/vaho-lluvia.webp",
+   "es": "Cocido de garbanzos humeante, noche de lluvia",
+   "en": "Steaming chickpea stew, rainy night",
+   "tamano": [
+    2048,
+    1360
+   ],
+   "bytes": 272650,
+   "sha256": "9451d3aa8a3d45c11bb0004c512a141fa5ac2debadd62b613c3467760231b2ba",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f18b71be-8229-4573-a4b3-946afd82debe",
+    "prompt": "A steaming earthenware casserole of rich Spanish chickpea and chorizo stew, glossy broth, in the exact centre of a rustic wooden table inside a cosy restaurant on a rainy winter evening, warm candle light, thick real steam rising, crusty bread and a glass of red wine at the sides, dark amber blurred interior behind, dish occupying the central third of the frame, eye level three-quarter view. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  },
+  "vaho-templado": {
+   "archivo": "assets/momentos/vaho-templado.webp",
+   "es": "Paella de marisco junto a la ventana",
+   "en": "Seafood paella by the window",
+   "tamano": [
+    2048,
+    1360
+   ],
+   "bytes": 299828,
+   "sha256": "29e8aa39936e59d5345e7735aa370e77e10d8d08cc452902cb80bc4c5f0718ce",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "ea7110f3-3f70-4c6a-a716-78636c923e93",
+    "prompt": "A wide shallow pan of freshly made seafood paella with prawns, mussels and lemon, light steam, in the exact centre of a wooden table by an open window on a mild spring midday, soft golden daylight, blurred garden with orange trees behind, pan occupying the central third of the frame, eye level three-quarter view. Hyperrealistic premium photograph, medium format camera, real natural textures and small imperfections, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k"
+   }
+  }
+ }
+}

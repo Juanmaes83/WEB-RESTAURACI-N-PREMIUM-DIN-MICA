@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Momentos · ensayo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Instrument+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="./momentos.css">
+<style>
+html,body{margin:0;background:#120d09;color:#fff7ea}
+#gate{padding:24px;font:16px/1.4 system-ui,sans-serif}
+#bar{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;gap:4px 8px;align-items:center;padding:4px 12px;background:rgba(18,13,9,.97);/* no del todo opaca: Chrome recorta el lienzo WebGL bajo una barra fija opaca */font:600 14px/1.2 "Instrument Sans",system-ui,sans-serif;overflow-x:auto;scrollbar-width:none}
+#bar::-webkit-scrollbar{display:none}#bar>*{flex:none}
+#bar a{color:inherit;display:inline-flex;align-items:center;min-height:44px;padding:0 8px}#bar span{color:#ffce7a}
+#bar select{-webkit-appearance:none;appearance:none;font:inherit;min-height:44px;padding:0 26px 0 10px;background:#241a12 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff7ea' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center;color:inherit;border:1px solid #6d5a45;border-radius:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;max-width:480px;margin:auto;padding:14px 16px;background:#fbf8f0;color:#221c15;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.5);font:500 16px/1.4 "Instrument Sans",system-ui,sans-serif}
+/* el móvil del dueño, junto a la pizarra */
+#pizarra-zona{position:relative;background:#1b1c1f}
+#dueno,#dueno *{box-sizing:border-box}
+#dueno{position:absolute;right:clamp(20px,5vw,72px);top:calc(50% + 24px);transform:translateY(-50%);width:328px;max-height:calc(100svh - 130px);overflow:auto;z-index:5;padding:20px 18px;border-radius:30px;border:9px solid #0b0b0d;background:#fbf8f0;color:#221c15;box-shadow:0 26px 60px rgba(0,0,0,.6);font:15px/1.35 "Instrument Sans",system-ui,sans-serif}
+#dueno h3{margin:0;font:700 27px/1 "Barlow Condensed",sans-serif}#dueno>p{margin:.35rem 0 .8rem}
+#dueno label{display:block;margin-top:10px;font-weight:600}#dueno .l{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:4px}
+#dueno input[type=text]{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-weight:400;color:inherit;background:#fff;border:1px solid #8b8172;border-radius:8px}
+#dueno .off{display:flex;align-items:center;gap:6px;min-height:44px;margin:0;font-weight:400;cursor:pointer}#dueno .off input{width:20px;height:20px;accent-color:#8f1d16}
+#dueno button{width:100%;min-height:48px;margin-top:10px;font:600 16px/1.2 inherit;font-family:inherit;border-radius:10px;border:1px solid #221c15;background:transparent;color:inherit;cursor:pointer}
+#dueno button.go{background:#8f1d16;border-color:#8f1d16;color:#fff}#dueno button.go:disabled{opacity:.5;cursor:default}
+#dueno :focus-visible{outline:3px solid #221c15;outline-offset:2px}#dueno small{display:block;margin-top:12px;font-size:13px}
+@media (max-width:860px){#dueno{position:static;transform:none;width:auto;max-height:none;margin:0 16px;border-width:7px}#pizarra-zona{padding-bottom:32px}}
+</style>
+</head>
+<body>
+<!-- Momentos · lote 1 (27/12/2026): La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés. Restaurante, horario, menú, platos y precios FICTICIOS.
+     DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true (HEROES_WOW_TEST=1, nunca en Producción).
+     Nada de lo que se pulsa aquí envía pedidos, reservas ni datos. Ver docs/MOMENTOS.md -->
+<div id="gate" role="status">Cargando…</div>
+<nav id="bar" aria-label="Piezas" hidden><span>Ensayo · datos ficticios</span>
+  <a href="#persiana">Persiana</a><select id="s-hora" aria-label="Horario de la persiana"><option value="">Hora real</option><option value="abierto">Abierto</option><option value="cerrado">Cerrado</option></select>
+  <a href="#vaho">Vaho</a><select id="s-tiempo" aria-label="Tiempo del cristal"><option value="">Tiempo real</option><option value="lluvia">Lluvia</option><option value="frio">Frío seco</option><option value="templado">Templado</option><option value="calor">Calor</option></select>
+  <a href="#pizarra-zona">Pizarra</a><a href="#cuenta">Cuenta</a></nav>
+<main id="mo" hidden>
+  <section class="mo" id="persiana" aria-label="La Persiana"></section>
+  <section class="mo" id="vaho" aria-label="Vaho"></section>
+  <div id="pizarra-zona"><section class="mo" id="pizarra" aria-label="Pizarra Viva: menú del día"></section>
+    <form id="dueno" aria-label="Móvil del dueño"><h3>El móvil del dueño</h3><p>Cambia un plato y mira la pizarra.</p><div id="campos"></div>
+      <button class="go" type="submit" disabled>Cambiar la pizarra</button><button type="button" id="otro">Poner el menú de mañana</button>
+      <small>Ensayo: el cambio solo se guarda en este navegador. Si abres la página en otra pestaña, también cambia allí.</small></form></div>
+  <section class="mo" id="cuenta" aria-label="La Cuenta al Revés"></section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="./class41-reservations-weather.js"></script>
+<script src="./momentos-datos.js"></script>
+<script src="./momentos.js"></script>
+<script src="./momentos-mesa.js"></script>
+<script>
+(async()=>{
+  const $=id=>document.getElementById(id),q=new URLSearchParams(location.search);
+  /* también en localhost se pregunta; cualquier error o duda → apagado */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){$('mo').remove();$('bar').remove();$('gate').textContent='Ensayo interno: no disponible en este entorno.';document.documentElement.dataset.momentos='asleep';return}
+  $('gate').remove();$('mo').hidden=false;$('bar').hidden=false;
+  const only=q.get('pieza');if(['persiana','vaho','pizarra','cuenta'].includes(only))for(const [k,id] of [['persiana','persiana'],['vaho','vaho'],['pizarra','pizarra-zona'],['cuenta','cuenta']])if(k!==only)$(id).remove();
+  let tt=0;const say=t=>{const b=$('toast');b.textContent=t;b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{b.hidden=true},4400)};
+  const M=window.Momentos,D=window.MomentosDatos,A='./assets/momentos/',L='./assets/biblioteca/',brand=(q.get('nombre')||'Casa Ensayo').trim().slice(0,28)||'Casa Ensayo';
+  const TXT={reserve:'Ensayo: aquí se abre la reserva. No se envía nada.',menu:'Ensayo: aquí se abre la carta.'};
+  const action=(kind,data)=>say(kind==='order'?`Ensayo: mesa para ${data.people} por ${D.money(data.total)} lista para pedir. No se envía nada.`:kind==='reserve-table'?`Ensayo: reserva para ${data.people} con esta mesa. No se envía nada.`:TXT[kind]||'Ensayo: no se envía nada.');
+  const cta=[['Reservar mesa','reserve'],['Ver la carta','menu']],w={};
+  /* horario FICTICIO: martes a sábado, comida y cena; domingo, solo comida; lunes, cerrado */
+  const noche=[['13:00','16:30'],['20:00','23:30']],finde=[['13:00','16:30'],['20:00','1:00']],schedule={tz:'Europe/Madrid',week:{0:[['13:00','17:00']],2:noche,3:noche,4:noche,5:finde,6:finde}};
+  const HORA={abierto:{known:true,open:true,until:'23:30'},cerrado:{known:true,open:false,next:{days:1,date:'2027-01-05',weekday:'martes',time:'13:00'}}};
+  if($('persiana')){w.persiana=M.persiana($('persiana'),{brand,tagline:'Tapas y vinos',schedule,cta,action,state:HORA[q.get('hora')],media:{shutter:A+'persiana.webp',wide:A+'sala-ancha.webp',tall:A+'sala-alta.webp'}});
+    $('s-hora').value=HORA[q.get('hora')]?q.get('hora'):'';$('s-hora').addEventListener('change',e=>{w.persiana.set(HORA[e.target.value]);$('persiana').scrollIntoView()})}
+  const T=(scene,rain,temp,text)=>({scene,rain,temp,text,source:'manual',provider:''}),TIEMPO={lluvia:T('frio',true,9,'Lluvia'),frio:T('frio',false,6,'Frío'),templado:T('templado',false,20,'Templado'),calor:T('calor',false,33,'Calor')};
+  if($('vaho')){w.vaho=M.vaho($('vaho'),{cta,action,webgl:q.get('webgl')!=='0',climate:TIEMPO[q.get('tiempo')],weather:{lat:40.4168,lon:-3.7038,place:'Madrid',provider:'met-norway'},
+      words:{frio:{kicker:'Hoy pide cuchara'},templado:{kicker:'Hoy se come con la ventana abierta'},calor:{kicker:'Hoy hace falta algo frío'}},
+      dishes:{frio:{name:'Cocido de garbanzos',written:'¡Hay cocido!',text:'A fuego lento desde las ocho, con chorizo',price:'14 €',image:A+'vaho-lluvia.webp',focus:[.5,.6]},
+        templado:{name:'Paella de marisco',written:'Hoy, paella',text:'Gamba, mejillón y limón',price:'22 €',image:A+'vaho-templado.webp',focus:[.5,.55]},
+        calor:{name:'Tinto de verano y salmorejo',written:'¡Bien frío!',text:'Mucho hielo y tomate de temporada',price:'11 €',image:A+'vaho-calor.webp',focus:[.56,.55]}}});
+    $('s-tiempo').value=TIEMPO[q.get('tiempo')]?q.get('tiempo'):'';$('s-tiempo').addEventListener('change',e=>{w.vaho.set(TIEMPO[e.target.value]);$('vaho').scrollIntoView()})}
+  if($('pizarra')){
+    const HOY={title:'Menú del día',primeros:['Lentejas con chorizo','Ensalada de tomate','Crema de calabaza'],segundos:['Merluza a la plancha','Pollo al ajillo'],postres:['Flan de la casa'],price:'14,50 €',note:'Pan, bebida y postre incluidos'};
+    const MANANA={title:'Menú del día',primeros:['Arroz caldoso','Judías verdes con jamón','Gazpacho'],segundos:['Bacalao con tomate','Carrillera al vino'],postres:['Arroz con leche'],price:'15 €',note:'Pan, bebida y postre incluidos'};
+    const KEY='momentos-pizarra',ch='BroadcastChannel' in window?new BroadcastChannel(KEY):null;let saved=null;try{saved=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch{}
+    let cur=D.normMenu(saved||HOY);w.pizarra=M.pizarra($('pizarra'),{menu:cur,cta,action,media:{slate:A+'pizarra.webp',hand:A+'mano-tiza.webp',cloth:A+'mano-trapo.webp'}});
+    const F=$('dueno'),box=$('campos'),go=F.querySelector('.go'),LAB={primeros:'Primeros',segundos:'Segundos',postres:'Postre'};
+    const field=(name,value,label)=>{const i=document.createElement('input');i.type='text';i.maxLength=42;i.name=name;i.value=value;i.setAttribute('aria-label',label);i.autocomplete='off';return i};
+    function form(){box.replaceChildren();for(const k of ['primeros','segundos','postres']){const t=document.createElement('label');t.textContent=LAB[k];box.append(t);cur[k].forEach((l,i)=>{const r=document.createElement('div');r.className='l';const o=document.createElement('label');o.className='off';const c=document.createElement('input');c.type='checkbox';c.name=`off.${k}.${i}`;c.checked=l.off;c.setAttribute('aria-label',`${l.name}: agotado`);o.append(c,'Agotado');r.append(field(`${k}.${i}`,l.name,`${LAB[k]} ${i+1}`),o);box.append(r)})}
+      const t=document.createElement('label');t.textContent='Precio';box.append(t,field('price',cur.price,'Precio del menú'));go.disabled=true}
+    const read=()=>{const f=new FormData(F),m={...cur,price:f.get('price')};for(const k of ['primeros','segundos','postres'])m[k]=cur[k].map((l,i)=>({name:f.get(`${k}.${i}`),off:f.get(`off.${k}.${i}`)==='on'}));return D.normMenu(m)};
+    function put(m,from){cur=D.normMenu(m);try{sessionStorage.setItem(KEY,JSON.stringify(cur))}catch{}if(from!=='canal')ch?.postMessage(cur);form();
+      const st=$('pizarra').getBoundingClientRect(),away=st.top<-st.height*.3||st.bottom>innerHeight+st.height*.3;if(from!=='canal'&&away)$('pizarra').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      setTimeout(()=>w.pizarra.set(cur),from!=='canal'&&away?650:0)}
+    F.addEventListener('input',()=>{go.disabled=!D.diffMenu(cur,read()).length});F.addEventListener('submit',e=>{e.preventDefault();put(read())});
+    let man=false;$('otro').addEventListener('click',e=>{man=!man;e.target.textContent=man?'Volver al menú de hoy':'Poner el menú de mañana';put(man?MANANA:HOY)});
+    if(ch)ch.onmessage=e=>put(e.data,'canal');form();
+  }
+  if($('cuenta')){
+    const d=(id,category,name,price,allergens,top,scale)=>({id,category,name,price,allergens:allergens&&allergens+' (DEMO)',top:top.startsWith('.')?top:L+top+'.webp',scale});
+    w.cuenta=M.cuenta($('cuenta'),{brand,action:(k,s)=>action(k==='reserve'?'reserve-table':k,s),cta:[['Reservar con esta mesa','reserve'],['Pedir esta mesa','order']],party:{start:4,min:1,max:12},perHead:{start:35,min:12,max:90},media:{table:A+'mesa.webp'},
+      dishes:[d('pan','Para picar','Pan de la casa','3 €','Gluten',A+'cenital-pan.webp',.72),d('croq','Para picar','Croquetas de jamón','9,50 €','Gluten, lácteos, huevo','tapas/croquetas-jamon'),d('brav','Para picar','Patatas alioli','7 €','Huevo','tapas/patatas-alioli'),
+        d('padr','Para picar','Pimientos de Padrón','6,50 €','','tapas/pimientos-padron'),d('gamb','Para picar','Gambas al ajillo','14 €','Crustáceos','tapas/gambas-ajillo'),d('tort','Para picar','Tortilla de patatas','8,50 €','Huevo','tapas/tortilla-patatas'),d('pulp','Para picar','Pulpo a la gallega','19 €','Moluscos','tapas/pulpo-gallega'),d('jamo','Para picar','Jamón ibérico','22 €','','tapas/jamon-iberico',.92),
+        d('ensa','Principales','Burrata con tomate','12,50 €','Lácteos','ensaladas/burrata-tomate'),d('albo','Principales','Albóndigas en salsa','13 €','Gluten, huevo','tapas/albondigas'),d('merl','Principales','Merluza en salsa verde','18 €','Pescado, moluscos','pescados/merluza-verde'),d('secr','Principales','Secreto a la plancha','19,50 €','','carnes/secreto-plancha'),d('cord','Principales','Cordero al horno','24 €','','carnes/cordero-horno'),d('atun','Principales','Atún a la plancha','23 €','Pescado','pescados/atun-plancha'),
+        d('chul','Principales','Chuletón a la brasa','64 €/kg','','carnes/chuleton-brasa'),d('tart','Postres','Tarta de queso','6,50 €','Gluten, lácteos, huevo',A+'cenital-tarta.webp'),d('crem','Postres','Crema catalana','5,50 €','Lácteos, huevo',A+'cenital-crema.webp',.86),d('vino','Bebidas','Copa de vino tinto','3,50 €','Sulfitos',A+'cenital-vino.webp'),d('zumo','Bebidas','Zumo de naranja','4 €','','brunch/zumo-naranja',1.25)]});
+  }
+  window.momentos=w;await Promise.all(Object.values(w).map(x=>x.ready));document.documentElement.dataset.momentos='awake';
+  if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+})();
+</script>
+</body>
+</html>
