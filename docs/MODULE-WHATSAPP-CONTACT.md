@@ -44,3 +44,10 @@ Do not replace the current Studio, header, footer or reservation controls. Add W
 ## Review checklist
 
 Test OFF/ON, all three modes, left/right position, prompt ON/OFF, phone validation, message encoding, CTA destination, desktop and mobile.
+
+## 27/12/2026 · Contacto más cuidado, rescatado de #193
+
+- El enlace a WhatsApp no envía desde qué página se llega, y avisa de que abre otra pestaña.
+- Al cerrar el aviso, el foco vuelve al botón de contacto (para quien navega con teclado).
+- El encabezado del aviso claro ya se lee.
+- Abrir el chat no acredita envío ni reserva. Prueba: `node tests/class20-contact-privacy-e2e.mjs`.

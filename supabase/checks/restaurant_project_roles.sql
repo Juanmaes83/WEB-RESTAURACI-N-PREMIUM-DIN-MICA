@@ -35,6 +35,7 @@ select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001'
 do $$
 declare
   project uuid;
+  subject_id uuid;
   payload jsonb := '{"schemaVersion":5,"brand":{},"content":{},"media":{},"menu":{"dishes":[{"price":"18"}]},"motion":{},"productDetail":{},"modules":{},"experiences":{},"seoGeo":{},"publish":{},"extensions":{}}';
 begin
   insert into public.restaurant_projects(name,snapshot) values('Demo',payload) returning id into project;
@@ -112,6 +113,21 @@ begin
     raise exception 'Anonymous session changed membership';
   exception when insufficient_privilege then null;
   end;
+  -- Con una sesión anónima no basta con llevar el identificador de alguien del equipo.
+  for subject_id in select unnest(array[
+    '00000000-0000-4000-8000-000000000001'::uuid,
+    '00000000-0000-4000-8000-000000000002'::uuid,
+    '00000000-0000-4000-8000-000000000003'::uuid
+  ]) loop
+    perform set_config('request.jwt.claim.sub',subject_id::text,true);
+    if public.restaurant_can_read(project) or public.restaurant_can_edit(project) or public.restaurant_can_publish(project)
+       or exists(select 1 from public.restaurant_projects where id=project)
+       or exists(select 1 from public.restaurant_project_members where project_id=project)
+       or exists(select 1 from storage.objects) then
+      raise exception 'Anonymous session retained access for %',subject_id;
+    end if;
+  end loop;
+  perform set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',true);
   perform set_config('request.jwt.claims','{"is_anonymous":false}',true);
   perform public.restaurant_set_project_member(project,'00000000-0000-4000-8000-000000000002',null);
   if exists(select 1 from public.restaurant_project_members
