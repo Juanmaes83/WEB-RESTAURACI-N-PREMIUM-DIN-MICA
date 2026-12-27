@@ -1,0 +1,397 @@
+{
+ "descripcion": "Fotos generadas con Higgsfield (27/12/2026) para el lote 3 de Momentos, «Antojo». No son de un restaurante real. Postproceso propio: recorte, tamaño, alineación de los mordiscos y WebP.",
+ "herramientas": "Higgsfield CLI",
+ "piezas": {
+  "plato-con-migas": {
+   "archivo": "plato-con-migas.webp",
+   "es": "Plato de gres con migas de croqueta (recorte)",
+   "en": "Stoneware plate with croquette crumbs (cutout)",
+   "tamano": [
+    1200,
+    1200
+   ],
+   "bytes": 274172,
+   "sha256": "5f23fe361b36864f6d320c437359bf93364af0b60be4a3b1662a30219986178f",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "8fd86288-3799-4479-97ce-b4b21245b6d8",
+    "prompt": "Perfect top-down overhead view of a single round off-white handmade stoneware plate, almost empty: only golden breadcrumbs scattered, a small smear of pale aioli near the rim and faint oil marks where croquettes used to be. The plate is centred and fills 88 percent of the frame, whole rim visible, on a plain flat mid-grey background, soft light from the upper left. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "recorte": {
+     "model": "image_background_remover",
+     "job": "82ac3d36-5fd7-41a3-ac9d-4d25c3935c9a"
+    }
+   }
+  },
+  "croqueta-1": {
+   "archivo": "croqueta-1.webp",
+   "es": "Croqueta de jamón, dorada (recorte)",
+   "en": "Ham croquette, golden (cutout)",
+   "tamano": [
+    460,
+    196
+   ],
+   "bytes": 38838,
+   "sha256": "7295ae6d307efb147ead27da4c3054782c8943f1da3f11912e87823ffa665700",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "ad78ea86-131a-4989-8aa6-6ef47b2bbbc6",
+    "prompt": "Perfect top-down overhead view of one single Spanish ham croquette, oval cylinder shape, deep golden crunchy breadcrumb crust with irregular crumbs and tiny toasted spots, lying horizontally, centred, filling 80 percent of the width, on a plain flat mid-grey background, soft light from the upper left, no plate, nothing else. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "recorte": {
+     "model": "image_background_remover",
+     "job": "33897adb-80b2-4b60-9923-39e020a1ae7a"
+    }
+   }
+  },
+  "croqueta-2": {
+   "archivo": "croqueta-2.webp",
+   "es": "Croqueta de jamón, alargada (recorte)",
+   "en": "Ham croquette, long (cutout)",
+   "tamano": [
+    460,
+    165
+   ],
+   "bytes": 31236,
+   "sha256": "2df9d07d985c2035dd1ecec6ea9ec3e5a9b2351594f1641262f36fe499c51e05",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "940533f6-6dbc-459c-8d49-08f57ecbe6dd",
+    "prompt": "Perfect top-down overhead view of one single Spanish ham croquette, slightly longer and slimmer oval shape, deep golden crunchy breadcrumb crust with irregular crumbs and one darker toasted end, lying horizontally, centred, filling 80 percent of the width, on a plain flat mid-grey background, soft light from the upper left, no plate, nothing else. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "recorte": {
+     "model": "image_background_remover",
+     "job": "946a7f0c-2474-4055-8440-5ee56b8dffe5"
+    }
+   }
+  },
+  "croqueta-3": {
+   "archivo": "croqueta-3.webp",
+   "es": "Croqueta de jamón, hecha a mano (recorte)",
+   "en": "Ham croquette, handmade (cutout)",
+   "tamano": [
+    460,
+    224
+   ],
+   "bytes": 33438,
+   "sha256": "6052a055fce4d9f2ddbed00146b4056b28342211c630296c285a8fc2e59c5d86",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "658c4c6a-b0d4-4131-b795-fb86aff4f78d",
+    "prompt": "Perfect top-down overhead view of one single Spanish ham croquette, short plump handmade irregular shape, deep golden crunchy breadcrumb crust with irregular crumbs and a small crack in the crust, lying horizontally, centred, filling 80 percent of the width, on a plain flat mid-grey background, soft light from the upper left, no plate, nothing else. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "3:2",
+    "resolution": "2k",
+    "recorte": {
+     "model": "image_background_remover",
+     "job": "9cbaf038-b938-48e8-a046-fbafbec86ae1"
+    }
+   }
+  },
+  "hamburguesa-entera": {
+   "archivo": "hamburguesa-entera.webp",
+   "es": "Hamburguesa entera",
+   "en": "Whole burger",
+   "tamano": [
+    1120,
+    1400
+   ],
+   "bytes": 163318,
+   "sha256": "efab67e8764e835f1627b335ee3a63124056e694848bd9f55fa8b049303ae4f6",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "f3d8a1cb-5f95-4b6b-b4c2-0c5a341a4fb1",
+    "prompt": "A tall gourmet beef burger seen from the front at table height, whole and untouched: glossy toasted brioche bun with a few sesame seeds, thick juicy beef patty, melted aged cheddar, caramelised onion, crisp lettuce. It stands on a dark walnut board. The background is an almost black warm brown, completely plain, and fades to black at all four edges. The burger is centred and fills 78 percent of the frame width, 85mm lens, soft key light from the left. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "4:5",
+    "resolution": "2k"
+   }
+  },
+  "hamburguesa-un-mordisco": {
+   "archivo": "hamburguesa-un-mordisco.webp",
+   "es": "Hamburguesa con un mordisco",
+   "en": "Burger, one bite",
+   "tamano": [
+    1120,
+    1400
+   ],
+   "bytes": 167310,
+   "sha256": "67822594c6fad3871cb6f32d96584f73282a1ecddbd094a7fb4de8b7ee3439e7",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "34c61796-0227-4c4d-8925-279302a803ba",
+    "prompt": "Keep this exact photograph, same framing, light, board and burger. Change only one thing: someone has taken one big real bite out of the upper left side of the burger, through bun, cheese and meat, leaving a natural curved bite edge with small teeth marks that shows the airy bread crumb and the juicy pink meat inside. A few crumbs on the board under the bite.",
+    "aspect_ratio": "4:5",
+    "resolution": "2k",
+    "imagen_de_partida": "burger-0"
+   }
+  },
+  "hamburguesa-dos-mordiscos": {
+   "archivo": "hamburguesa-dos-mordiscos.webp",
+   "es": "Hamburguesa con dos mordiscos",
+   "en": "Burger, two bites",
+   "tamano": [
+    1120,
+    1400
+   ],
+   "bytes": 165370,
+   "sha256": "3af323b75236bc96540f11386f2686777c0bfda80f6e8dd611ae1441ab5e50a9",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "3afd4a32-896b-447e-9faa-059bb0feeaca",
+    "prompt": "Keep this exact photograph, same framing, light, board and burger with the bite it already has on the left. Change only one thing: add a second big real bite next to the first one, so that the left half of the burger is gone, with natural curved bite edges and teeth marks showing airy bread crumb and juicy pink meat. A few more crumbs on the board.",
+    "aspect_ratio": "4:5",
+    "resolution": "2k",
+    "imagen_de_partida": "burger-1"
+   },
+   "nota": "alineada con la foto entera"
+  },
+  "hamburguesa-ultimo-trozo": {
+   "archivo": "hamburguesa-ultimo-trozo.webp",
+   "es": "Hamburguesa, último trozo",
+   "en": "Burger, last piece",
+   "tamano": [
+    1120,
+    1400
+   ],
+   "bytes": 106320,
+   "sha256": "4b268ff42209256d2889213a360a18462f00a9802865c20cba459960e7cd439b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "600f95ed-2ff6-4152-8bfd-b2e229302958",
+    "prompt": "Keep this exact photograph: same framing, camera, light, wooden board, and the burger at exactly the same size and position, its right edge and full height untouched. Change only one thing: a third huge real bite has removed the middle, so only the right third of the burger is still there, full height from bottom bun to top bun, standing at its original place on the right, with a tall vertical bitten face with teeth marks showing airy bread, melted cheese and juicy pink meat. Where the left two thirds were there is only the empty wooden board with crumbs and a drop of cheese, and the same black background. Do not shrink the burger.",
+    "aspect_ratio": "4:5",
+    "resolution": "2k",
+    "imagen_de_partida": "burger-2-al"
+   },
+   "nota": "alineada con la foto entera"
+  },
+  "mini-hamburguesa-mordida": {
+   "archivo": "mini-hamburguesa-mordida.webp",
+   "es": "Mini hamburguesa mordida",
+   "en": "Bitten mini burger",
+   "tamano": [
+    1120,
+    1400
+   ],
+   "bytes": 108104,
+   "sha256": "7a266e23754e54c01ab91d73214dc8bfe0c35d587d8b2470ec3baf61e9685cd0",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d1fad75d-3db4-4282-841a-636a8554940e",
+    "prompt": "Keep this exact photograph, same framing, light and board. Change only one thing: the burger has been eaten almost completely, only one small last piece of the right side remains, with bitten edges, and on the board there are crumbs, a drop of melted cheese and a little meat juice.",
+    "aspect_ratio": "4:5",
+    "resolution": "2k",
+    "imagen_de_partida": "burger-2"
+   },
+   "nota": "variante: no la usa ninguna pieza"
+  },
+  "alcachofas-fritas": {
+   "archivo": "alcachofas-fritas.webp",
+   "es": "Alcachofas fritas",
+   "en": "Fried artichokes",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 346068,
+   "sha256": "77dc9ed699d46209a3834a2fa8be72aed740aeb14a4fde89815e2116ac96e8fc",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "d4e04a17-d7e3-464b-9bf4-18d56efecf0b",
+    "prompt": "Overhead view of a round dark plate of crispy fried artichoke hearts, open like flowers, deep golden crunchy petals with flaky salt, on a dark walnut table, dramatic side light, the plate centred and filling 80 percent of the frame, everything razor sharp. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "alcachofas-fritas-detalle": {
+   "archivo": "alcachofas-fritas-detalle.webp",
+   "es": "Alcachofas fritas, muy de cerca",
+   "en": "Fried artichokes, close-up",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 391494,
+   "sha256": "0d0666daf1573f5aa472b6addb3bfe19958221e89b61eafba69a3258b2542e81",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "764b7146-60ab-4956-bc7c-86ae7fc8444e",
+    "prompt": "Turn this same crop into an extreme macro photograph of exactly the same place: keep the composition, shapes, colours, light and position of every element, and add the real fine detail of crunchy golden fried petals. It fills the whole frame, edge to edge, no plate rim. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "imagen_de_partida": "crujiente-crop"
+   },
+   "nota": "hecha a partir de un recorte de alcachofas-fritas.webp"
+  },
+  "carrillera-al-vino": {
+   "archivo": "carrillera-al-vino.webp",
+   "es": "Carrillera al vino tinto",
+   "en": "Beef cheek in red wine",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 235552,
+   "sha256": "602eee24ca54a1a3694e5cd22e272b024e158a1fb310d63bff5d75a72bd7d5dc",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "4b118455-02ff-426b-8b63-ddc39fb875fa",
+    "prompt": "Overhead view of a round dark plate with slow-cooked glazed beef cheek in a thick glossy dark red wine sauce over silky potato puree, on a dark walnut table, dramatic side light, the plate centred and filling 80 percent of the frame, everything razor sharp. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "carrillera-al-vino-detalle": {
+   "archivo": "carrillera-al-vino-detalle.webp",
+   "es": "Carrillera al vino tinto, muy de cerca",
+   "en": "Beef cheek in red wine, close-up",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 434824,
+   "sha256": "c1f3f064b54311f4233355b4741218f5b13da0465c7d99abaee0e757d72a552e",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "58c28f7f-d4b3-4ade-ac8f-a05195a116f9",
+    "prompt": "Turn this same crop into an extreme macro photograph of exactly the same place: keep the composition, shapes, colours, light and position of every element, and add the real fine detail of glossy dark sauce over tender meat fibres. It fills the whole frame, edge to edge, no plate rim. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "imagen_de_partida": "meloso-crop"
+   },
+   "nota": "hecha a partir de un recorte de carrillera-al-vino.webp"
+  },
+  "gambas-al-ajillo": {
+   "archivo": "gambas-al-ajillo.webp",
+   "es": "Gambas al ajillo picante",
+   "en": "Spicy garlic prawns",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 339804,
+   "sha256": "0b95ffe2a4ef6d40263a1875d044e5f03a6958bb23ba5ca697deb52945cb51c7",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "caa154d8-80bc-4bc0-9b07-1f1d03c38f25",
+    "prompt": "Overhead view of a round dark clay dish of sizzling garlic prawns in bright red chilli oil with sliced garlic and dried red chillies, on a dark walnut table, dramatic side light, the dish centred and filling 80 percent of the frame, everything razor sharp. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "gambas-al-ajillo-detalle": {
+   "archivo": "gambas-al-ajillo-detalle.webp",
+   "es": "Gambas al ajillo picante, muy de cerca",
+   "en": "Spicy garlic prawns, close-up",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 342808,
+   "sha256": "948990c7c980faad630f4f1b8eadc196969b9d39a2306d73c34cd3cb750e7a3b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "54885805-7ecc-4e7b-b7e3-d4d89e629892",
+    "prompt": "Turn this same crop into an extreme macro photograph of exactly the same place: keep the composition, shapes, colours, light and position of every element, and add the real fine detail of red chilli oil, garlic and prawn. It fills the whole frame, edge to edge, no plate rim. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "imagen_de_partida": "picante-crop"
+   },
+   "nota": "hecha a partir de un recorte de gambas-al-ajillo.webp"
+  },
+  "ceviche-de-lubina": {
+   "archivo": "ceviche-de-lubina.webp",
+   "es": "Ceviche de lubina",
+   "en": "Sea bass ceviche",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 228102,
+   "sha256": "e32da3835053417cbe7c68830d0619fa4eef8c6ba114c74d8d4b699852142e68",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "9d755c5e-3686-4f3d-a096-daf63c9c485e",
+    "prompt": "Overhead view of a round pale ceramic plate of sea bass ceviche with lime, thin red onion, coriander leaves, cucumber and drops of citrus juice, on a dark walnut table, dramatic side light, the plate centred and filling 80 percent of the frame, everything razor sharp. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "ceviche-de-lubina-detalle": {
+   "archivo": "ceviche-de-lubina-detalle.webp",
+   "es": "Ceviche de lubina, muy de cerca",
+   "en": "Sea bass ceviche, close-up",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 311430,
+   "sha256": "1d93fafbca937469b96661651dde862c9ed584571a0a0bca3d7dd89e37db1b3f",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "05fd5e71-d4c2-4632-bb3b-acff9ec732b3",
+    "prompt": "Turn this same crop into an extreme macro photograph of exactly the same place: keep the composition, shapes, colours, light and position of every element, and add the real fine detail of wet glistening fish, lime and herbs. It fills the whole frame, edge to edge, no plate rim. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k",
+    "imagen_de_partida": "fresco-crop"
+   },
+   "nota": "hecha a partir de un recorte de ceviche-de-lubina.webp"
+  },
+  "hogaza-masa-madre": {
+   "archivo": "hogaza-masa-madre.webp",
+   "es": "Hogaza de masa madre",
+   "en": "Sourdough loaf",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 396430,
+   "sha256": "ac14cceb5f824cae537a6a6dfe717488af0e84674af53764e2d846e561676a71",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "0bddb310-590a-4b05-b541-df01292995e9",
+    "prompt": "Overhead view of one round rustic sourdough loaf with a deeply caramelised blistered crust, floury scoring and one wide crack, centred and filling 76 percent of the frame, on an almost black slate surface that fades to black at the edges, low raking light from the left. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "chuleta-a-la-brasa": {
+   "archivo": "chuleta-a-la-brasa.webp",
+   "es": "Chuleta a la brasa",
+   "en": "Rib steak over embers",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 448688,
+   "sha256": "6318ad1e1b236798b8b190e868ef96b97f85f45ec81213d6e4a0cb979d6ab01b",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "18617520-b7b7-4e74-9eea-72545bd2e2b1",
+    "prompt": "Overhead view of one thick bone-in rib steak with dark grill marks, glistening fat and coarse salt, on a black round cast-iron grill over glowing orange embers, centred and filling 80 percent of the frame, the surroundings fade to black at the edges, low warm light. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  },
+  "arroz-caldoso-hirviendo": {
+   "archivo": "arroz-caldoso-hirviendo.webp",
+   "es": "Arroz caldoso de marisco hirviendo",
+   "en": "Soupy seafood rice at a boil",
+   "tamano": [
+    1400,
+    1400
+   ],
+   "bytes": 392450,
+   "sha256": "cbd2d25e6deb8945f7dd5f4bca3bf055e5753eb73a26911b5b7ca62cc5927285",
+   "generacion": {
+    "model": "gpt_image_2",
+    "job": "1ef02af5-e6db-4bd9-a1f5-3db2d2c3323a",
+    "prompt": "Overhead view of a round black cast-iron pot of soupy seafood rice at a rolling boil, many real bubbles bursting in the orange saffron broth, prawns and clams, centred and filling 82 percent of the frame, dark stone surface that fades to black at the edges, warm light from the left. Hyperrealistic premium food photograph, full-frame camera, real natural textures and small imperfections, appetising, no people, no hands, no text, no letters, no logo, no watermark, not an illustration, not a 3D render.",
+    "aspect_ratio": "1:1",
+    "resolution": "2k"
+   }
+  }
+ }
+}

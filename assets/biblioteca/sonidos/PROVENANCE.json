@@ -1,0 +1,66 @@
+{
+ "descripcion": "Sonidos generados con Higgsfield (Seed Audio, 27/12/2026). Postproceso propio: filtro de graves, nivel, costura del bucle fundida y MP3 mono a 96 kbps. No son grabaciones de un local real.",
+ "herramientas": "Higgsfield CLI",
+ "piezas": {
+  "pan-crujiente": {
+   "archivo": "pan-crujiente.mp3",
+   "es": "Corteza de pan que cruje",
+   "en": "Bread crust cracking",
+   "bytes": 68067,
+   "sha256": "6e5f05c8bb5e150b4468b67e520a129c00485fe8e0908dc6b8350580480450d6",
+   "bucle": [
+    0.1,
+    5.0
+   ],
+   "generacion": {
+    "model": "seed_audio",
+    "job": "001b96e5-8902-487e-b654-f2aa6e3aca9b",
+    "prompt": "Close-up foley recording of hands slowly cracking open a crusty sourdough loaf: dry crisp crackling crust, many small snaps, no voice, no music, quiet room."
+   }
+  },
+  "brasa-chisporroteo": {
+   "archivo": "brasa-chisporroteo.mp3",
+   "es": "Carne chisporroteando en la brasa",
+   "en": "Meat sizzling over embers",
+   "bytes": 79979,
+   "sha256": "1576d190682c026279a25b40087911d8f53e6a4ee16dab4ad680b1dc113956e2",
+   "bucle": [
+    0.1,
+    6.0
+   ],
+   "generacion": {
+    "model": "seed_audio",
+    "job": "ea5c5b03-7639-4164-af35-6a6f87b0599f",
+    "prompt": "Close-up foley recording of a thick steak sizzling on a hot charcoal grill, steady fat sizzle with small ember pops, no voice, no music."
+   }
+  },
+  "arroz-hirviendo": {
+   "archivo": "arroz-hirviendo.mp3",
+   "es": "Arroz caldoso hirviendo",
+   "en": "Rice at a rolling boil",
+   "bytes": 79979,
+   "sha256": "450b44ff36efbf513f06c36d8a4ddd5cb7f01c51076cdf8c48d5247be777db2c",
+   "bucle": [
+    0.1,
+    6.0
+   ],
+   "generacion": {
+    "model": "seed_audio",
+    "job": "72010e49-c5ce-414a-82bb-5eb75cea9375",
+    "prompt": "Close-up foley recording of a pot of soupy rice at a rolling boil, thick wet bubbles bursting steadily, no voice, no music."
+   }
+  },
+  "mordisco-crujiente": {
+   "archivo": "mordisco-crujiente.mp3",
+   "es": "Un mordisco crujiente",
+   "en": "One crunchy bite",
+   "bytes": 14778,
+   "sha256": "ba16b7cc24f0fbcb433a712a96d0d4315632dd8e8826a5e4cf43a6a766a30250",
+   "generacion": {
+    "model": "seed_audio",
+    "job": "68fe7d38-28f5-4d2d-9510-84af29d29244",
+    "prompt": "Close-up foley recording of one single big crunchy bite into a toasted burger bun with crisp lettuce, one short crunch, no voice, no music, dry studio."
+   }
+  }
+ }
+}
