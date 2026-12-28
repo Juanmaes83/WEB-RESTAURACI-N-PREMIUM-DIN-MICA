@@ -48,7 +48,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
-| **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
+| **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | F2 «El carné vivo» construido y probado, en PR en borrador desde `escaparates/lote-f2-carne` | Muse y OK visual de Juan. Detalle en [`CARNE-VIVO.md`](CARNE-VIVO.md) |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan

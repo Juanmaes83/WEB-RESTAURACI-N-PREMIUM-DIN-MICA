@@ -19,6 +19,7 @@ import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
 import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
+import {carneStatus} from './carne.mjs';
 import {movilService,movilEnabled,uploadSigner,publisher} from './movil.mjs';
 
 const env=k=>process.env[k];
@@ -74,6 +75,7 @@ export async function quotes(req,res){
     if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:env('M07_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled()});
     if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     /* Servicios en desarrollo (23/12): fichas «En desarrollo» del Studio y su demanda (clic o contacto consentido).

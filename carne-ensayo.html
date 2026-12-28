@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>El carné vivo · ensayo</title>
+<style>
+:root{color-scheme:dark;--bg:#080807;--fg:#f4efe6;--mute:#b9b1a3;--line:rgba(244,239,230,.16);--ok:#7bd88f;--bad:#ff8a7a}*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(34rem,100%);margin:0 auto;padding:1.25rem 1.25rem 3rem}
+</style>
+</head>
+<body>
+<!-- F2 · ensayo del carné con datos FICTICIOS (lote F, 28/12/2026). DORMIDO: solo si carne-status responde encendido (CARNE_TEST, nunca en Producción).
+     Es la página «Mi cuenta» de verdad (customer-account.mjs) con un servidor de mentira: dos cuentas, sin red.
+     ?cuenta=ana (236 puntos) · luis (64) · ?caduca=8 (los puntos de Ana caducan en 8 s) · ?color=1f6b4a · ?local=Nombre -->
+<main id="app" hidden></main><p id="gate" role="status" style="padding:24px;margin:0">…</p>
+<script>globalThis.__noAutoStart=true</script>
+<script src="./dos-idiomas.js"></script>
+<script type="module">
+const I=RestaurantIdiomas,ID='00000000-0000-4000-8000-00000000e000',g=document.getElementById('gate'),post=(id,b)=>fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:id,...b})}).then(r=>r.json());
+I.add({'Esta página no está disponible.':'This page is not available.'});
+const on=await post('00000000-0000-4000-8000-000000000000',{action:'carne-status'}).then(r=>r.enabled===true,()=>false);
+if(!on){const s=()=>{g.textContent=I.t('Esta página no está disponible.')};s();I.onChange(s);document.documentElement.dataset.carne='off'}
+else{
+  const q=new URLSearchParams(location.search),cad=Number(q.get('caduca')),T=Date.now(),D=864e5,iso=d=>new Date(T+d*D).toISOString(),redeem={points:100,valueMinor:500};
+  const css=await fetch('./cuenta.html').then(r=>r.text()).then(s=>s.match(/<style>([\s\S]*?)<\/style>/)[1]);document.head.append(Object.assign(document.createElement('style'),{textContent:css}));
+  const people={ana:{profile:{name:'Ana Ficticia',email:'ana@example.invalid',phone:''},consents:{},orders:[{ref:'R-7K2',totalMinor:8650,currency:'EUR',at:iso(-20)},{ref:'R-3M9',totalMinor:15040,currency:'EUR',at:iso(-190)}],club:{balance:236,valueMinor:1000,redeem,moves:[{kind:'earn',points:150,at:iso(-190),expiresAt:cad>0?new Date(T+cad*1000).toISOString():iso(175)},{kind:'earn',points:86,at:iso(-20),expiresAt:iso(345)}]}},
+    luis:{profile:{name:'Luis Inventado',email:'luis@example.invalid',phone:''},consents:{},orders:[{ref:'R-9P4',totalMinor:6410,currency:'EUR',at:iso(-8)}],club:{balance:64,valueMinor:0,redeem,moves:[{kind:'earn',points:64,at:iso(-8),expiresAt:iso(357)}]}}};
+  const J=o=>new Response(JSON.stringify(o),{headers:{'Content-Type':'application/json'}}),slow=()=>new Promise(r=>setTimeout(r,Number(q.get('lento'))||60));
+  const fake=async(u,o)=>{const b=o?.body?JSON.parse(o.body):{};window.llamadas=(window.llamadas||[]).concat(b.action||u);await slow();if(b.action==='carne-status')return J({ok:true,enabled:true,name:q.get('local')||'Casa Aurora',accent:'#'+(q.get('color')||'7a1f2b')});if(u.startsWith('/api/quotes'))return J({ok:true,enabled:false});const me=people[(o.headers.Authorization||'').slice(7)];if(!me)return new Response('{"ok":false}',{status:401});if(b.action==='me-update')Object.assign(me.profile,b.patch.name!==undefined?{name:b.patch.name}:{}),Object.assign(me.consents,b.patch.consents);return J({ok:true,me,export:me})};
+  const app=document.getElementById('app');g.hidden=true;app.hidden=false;if(q.get('cuenta')!=='nadie')sessionStorage.setItem('rs-customer-session',q.get('cuenta')||'ana');else sessionStorage.removeItem('rs-customer-session');
+  const {start}=await import('./customer-account.mjs');q.set('r',ID);await start({root:app,fetchImpl:fake,loc:{search:'?'+q,pathname:location.pathname,origin:location.origin,get hash(){return location.hash}}});document.documentElement.dataset.carne='awake';
+}
+</script>
+</body>
+</html>
