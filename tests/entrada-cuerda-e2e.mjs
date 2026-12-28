@@ -157,6 +157,29 @@ const parts={
   async reservar(){
     const RID='11111111-1111-4111-8111-111111111111',mk=(o,status='confirmed',day=madrid(5))=>({...o,answer:b=>b.action==='reserva-status'?{ok:true,enabled:true}:b.action==='reservaLookup'?{ok:true,reservation:{ref:'R-9QX',day,time:'21:00',party:2,guest:'Noa',status}}:null});
     const go=async o=>{const z=await open(o);await z.ctx.addInitScript(([rid])=>{for(const k of ['food-studio.reserva.'+rid])localStorage.setItem(k,JSON.stringify({key:'k'.repeat(36),ref:'R-9QX'}))},[RID]);await z.page.goto(`${WEB}/reservar.html?r=${RID}&n=Casa%20Prueba`);await z.page.waitForSelector('[data-reserva-estado]',{timeout:15000});return z};
+    for(const mode of ['booking','attendance'])await ok('reservar.html · persiste el corte '+mode,async()=>{
+      let ack=null,status='pending',writes=0;
+      const z=await go({answer:b=>{
+        if(b.action==='reservaTicket'){
+          if(b.expected){
+            writes++;ack=mode;
+            if(mode==='booking')status='confirmed';
+          }
+          return {ok:true,ticket:{ref:'R-9QX',mode,status,ack}};
+        }
+        return mk({},status).answer(b);
+      }});
+      const p=z.page;
+      await p.getByRole('button',{name:/Cortar y confirmar/}).click({timeout:8000});
+      await p.waitForSelector('.le.is-cut',{timeout:5000});
+      await p.reload();
+      await p.waitForSelector('.le.is-cut',{timeout:5000});
+      assert.equal(await p.locator('.le-stamp').textContent(),mode==='booking'?'Confirmada':'Vendrás');
+      assert.equal(await p.locator('[data-reserva-estado]').getAttribute('data-reserva-estado'),mode==='booking'?'confirmed':'pending');
+      assert.equal(writes,1);
+      assert.deepEqual(z.errors,[]);
+      await z.ctx.close();
+    });
     const a=await go(mk({}));await ok('reservar.html · la confirmada saca su entrada, con el nombre del local de la dirección',async()=>{await a.page.waitForSelector('.le',{timeout:10000});assert.equal(await a.page.evaluate(()=>getComputedStyle(document.querySelector('.le-stub-time')).color),'rgb(36, 26, 18)','la tinta no hereda los colores de la página');const s=await a.page.locator('.le').innerText();for(const x of ['Casa Prueba','Noa','R-9QX','2 personas','21:00'])assert.ok(s.includes(x),s);assert.match(s,/confirmada/i);
       await a.page.getByRole('button',{name:'Comprobar de nuevo'}).click();await sleep(700);assert.equal(await a.page.locator('.le').count(),1);await shot(a.page,'reservar');assert.deepEqual(a.errors,[]);assert.ok(a.sent.every(s=>!/Noa|R-9QX/.test(s.body)))});await a.ctx.close();
     const p=await go(mk({w:390,h:844},'pending'));await ok('reservar.html · la pendiente no parece confirmada, también en el móvil',async()=>{await p.page.waitForSelector('.le');const s=await p.page.locator('.le').innerText();assert.match(s,/Sin confirmar/i);assert.ok(!/confirmada/i.test(s));assert.ok(await p.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))});await p.ctx.close();

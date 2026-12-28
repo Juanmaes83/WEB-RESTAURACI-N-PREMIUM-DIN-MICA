@@ -46,6 +46,14 @@ export function reservasPublicasService({rpc}){
       if(r.error)return fail(r);
       return {status:r.fresh?201:200,ok:true,reservation:shape(r)};
     },
+    async ticket(restaurantId,{key,expected=null}){
+      if(typeof key!=='string'||!KEY.test(key)||![null,'booking','attendance'].includes(expected))
+        return {ok:false,status:422,reason:'invalid'};
+      const row=await rpc('restaurant_ticket',{p_restaurant:restaurantId,p_key:key,p_expected:expected});
+      if(!row)return {ok:false,status:404,reason:'unknown'};
+      if(row.error)return {ok:false,status:409,reason:row.error};
+      return {ok:true,status:200,ticket:{ref:row.ref,mode:row.mode,ack:row.ack,status:row.status}};
+    },
     async lookup(restaurantId,{key}){
       if(!KEY.test(String(key||'')))return {status:422,ok:false,reason:'key'};
       const r=await rpc('restaurant_reservation_lookup',{p_restaurant:restaurantId,p_key:key});

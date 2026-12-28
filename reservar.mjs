@@ -123,7 +123,27 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
       h('p',{class:'note'},r.status==='pending'?'Por ahora no enviamos avisos: vuelve a esta página para ver si está confirmada.':''),
       h('div',{class:'choices'},again,other),status);
     ticket?.destroy();ticket=null;const card=root.querySelector('.card');
-    loadTicket(api).then(on=>{if(on&&card.isConnected&&!card.nextElementSibling?.matches('.le')){const box=h('div',{});card.after(box);ticket=globalThis.RestaurantEntrada.mount(box,{reservation:{ref:r.ref,date:r.day,time:r.time,party:r.party,name:r.guest,status:r.status},brand:q.get('n')?name:''})}});
+    const key=saved?.key;
+    loadTicket(api).then(async on=>{
+      if(!on||!card.isConnected)return;
+      const ask=expected=>api({action:'reservaTicket',key,expected});
+      const info=key&&['pending','confirmed'].includes(r.status)?await ask(null):null;
+      if(!card.isConnected)return;
+      const row=info?.ok&&info.ticket?.ref===r.ref?info.ticket:null;
+      const pendingNote=card.nextElementSibling;
+      const confirmation=row&&{...row,lang:document.documentElement.lang,async send(){
+        const result=await ask(row.mode),v=result.ticket;
+        if(!result.ok||v?.ref!==r.ref||v.ack!==row.mode||!card.isConnected)return {ok:false};
+        if(v.status==='confirmed'){
+          card.dataset.reservaEstado='confirmed';
+          card.querySelector('[data-reserva-status]').textContent=STATUS_TEXT.confirmed;
+          pendingNote.textContent='';
+        }
+        return {ok:true,ref:v.ref,status:v.status==='confirmed'?'confirmed':'attending'};
+      }};
+      const box=h('div',{});card.after(box);
+      ticket=globalThis.RestaurantEntrada.mount(box,{confirmation,reservation:{ref:r.ref,date:r.day,time:r.time,party:r.party,name:r.guest,status:r.status},brand:q.get('n')?name:''});
+    });
   }
   async function refresh(){
     const r=await api({action:'reservaLookup',key:saved.key});

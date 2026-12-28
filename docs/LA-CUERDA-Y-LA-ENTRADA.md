@@ -73,3 +73,7 @@ Los casos se limitan a datos ficticios pendientes. No escriben en la base ni con
 
 Prueba reproducible con node tests/entrada-cuerda-e2e.mjs entrada y con node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs entrada. Grabación revisada en Chromium a 390×844 y 1140×840 con datos ficticios. El salto al recuperar la foto era del centrado automático de la prueba. Se verificó scrollY estable con pulsación por coordenadas. MP4 fuera de Git.
 Resultado del bloque entrada en Chromium de sistema mediante Playwright. 14/14 con red y 14/14 con recursos locales.
+
+## Relevo 28/12 · corte con persistencia en ensayo
+El local elige asistencia (por defecto, la mesa sigue pendiente) o reserva completa. Studio guarda el modo. La acción reservaTicket exige los dos interruptores ENTRADA_CUERDA_TEST y RESERVAS_PUBLICAS_TEST. El servidor comprueba el modo en la base y bloquea la fila. Si cambia el modo, rechaza la petición obsoleta. El acuse se guarda por solicitud para evitar duplicados.
+Candidato supabase/candidates/restaurant_ticket.sql después de restaurant_reservations_public.sql. Solo probado en PGlite. No aplicado a Supabase. Pruebas locales con datos ficticios, 14/14 en tests/m17-reserva-publica-pg.mjs y 6/6 en tests/entrada-cuerda-e2e.mjs reservar en cada modo, con servidor simulado. Falta integrar cliente y base en un entorno aislado, revisar permisos, probar concurrencia, completar inglés y marca, Muse y Juan.

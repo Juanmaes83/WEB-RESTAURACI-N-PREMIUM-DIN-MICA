@@ -53,7 +53,7 @@
   }
 
   let uid=0;
-  function mount(box,{reservation,brand='',photo=null,tz,now=()=>new Date(),storage=null,trial=null}={}){
+  function mount(box,{reservation,brand='',photo=null,tz,now=()=>new Date(),storage=null,trial=null,confirmation=null}={}){
     const t=read(reservation,now(),tz);if(!box||!t)return null;
     const still=root.matchMedia('(prefers-reduced-motion: reduce)'),place=txt(brand),src=photo?.src||HOUSE[t.night?'noche':'dia'],own=!!photo?.src&&photo.own===true;
     let store=storage;if(!store)try{store=root.localStorage}catch{store=null}
@@ -73,22 +73,32 @@
     let anims=[],stopConfetti=()=>{};
     if(!t.past)btn('Añadir al calendario',()=>{const u=URL.createObjectURL(new Blob([ics(t,place,tz,now())],{type:'text/calendar;charset=utf-8'})),a=el('a');a.href=u;a.download=`reserva-${t.date}.ics`;a.hidden=true;doc.body.append(a);a.click();a.remove();root.setTimeout(()=>URL.revokeObjectURL(u),4000);live.textContent='Archivo de calendario creado en tu dispositivo.'});
     // Contrato de ensayo. Nunca decide el estado de una reserva real.
+    const remote=!t.sim&&confirmation&&confirmation.ref===t.ref&&!t.past;
+    const action=remote?confirmation:trial;
     const demo=t.sim&&!t.past&&reservation.status==='pending'&&typeof trial?.send==='function';
-    const en=trial?.lang==='en',say=(es,eng)=>en?eng:es;
-    const fullBooking=trial?.mode==='booking';
+    const en=action?.lang==='en',say=(es,eng)=>en?eng:es;
+    const fullBooking=(action?.ack||action?.mode)==='booking';
+    const available=demo||(remote&&!action.ack&&reservation.status==='pending');
+    const answered=remote&&(action.ack||reservation.status==='confirmed');
+    const attendance=say('Vendrás',"You're coming");
+    if(answered){
+      stamp.textContent=reservation.status==='confirmed'?say('Confirmada','Confirmed'):attendance;
+      if(!t.firm)note.textContent=say('El local debe confirmar tu mesa.','The restaurant still needs to confirm your table.');
+    }
     const label=fullBooking?say('Cortar y confirmar reserva','Tear to confirm booking'):say('Cortar y confirmar asistencia','Tear to confirm attendance');
     let waiting=false,disposed=false;
-    const cutB=demo?btn(label,submit,true):t.cut?btn('Cortar el resguardo',()=>tear(true),true):null;
+    const cutB=available?btn(label,submit,true):!answered&&t.cut?btn('Cortar el resguardo',()=>tear(true),true):null;
     async function submit(){
       if(waiting||disposed||cutB.hidden)return;
       waiting=true;cutB.disabled=true;node.classList.add('is-sending');
       live.textContent=say('Esperando respuesta…','Waiting for reply…');
       try{
-        const result=await trial.send();
+        const result=await action.send();
         if(disposed)return;
         if(!result?.ok||result.ref!==t.ref||result.status!==(fullBooking?'confirmed':'attending'))throw Error();
         const message=fullBooking?say('Confirmada','Confirmed'):say('Vendrás',"You're coming");
-        stamp.textContent=say('Prueba','Test')+' · '+message;
+        stamp.textContent=demo?say('Prueba','Test')+' · '+message:message;
+        if(remote&&fullBooking){note.hidden=true;node.dataset.entrada='confirmada'}
         live.textContent=stamp.textContent;
         tear(true);
       }catch{
@@ -96,7 +106,7 @@
         cutB.disabled=false;cutB.focus({preventScroll:true});
       }finally{waiting=false;node.classList.remove('is-sending')}
     }
-    if(demo){
+    if(available){
       stub.classList.add('le-grip');
       let start=null;
       stub.onpointerdown=e=>{
@@ -116,8 +126,8 @@
     function party(fresh){if(!joy)return;joy.setAttribute('aria-pressed',saved.party?'true':'false');node.classList.toggle('is-party',!!saved.party);stopConfetti();stopConfetti=()=>{};
       if(!fresh)return;live.textContent=saved.party?'¡Feliz cumpleaños! Esto solo se ve aquí: si quieres que el local lo sepa, díselo.':'';if(saved.party&&!still.matches)stopConfetti=confetti(node)}
     function tear(fresh){
-      if(!demo){saved.cut=true;save()}stub.classList.remove('le-grip');node.classList.add('is-cut');if(cutB)cutB.hidden=true;
-      if(!fresh)return;if(!demo)live.textContent='Resguardo cortado. Es tu recuerdo: el local no recibe ningún aviso.';(joy||acts.firstChild)?.focus?.({preventScroll:true});
+      if(!action){saved.cut=true;save()}stub.classList.remove('le-grip');node.classList.add('is-cut');if(cutB)cutB.hidden=true;
+      if(!fresh)return;if(!action)live.textContent='Resguardo cortado. Es tu recuerdo: el local no recibe ningún aviso.';(joy||acts.firstChild)?.focus?.({preventScroll:true});
       if(still.matches||!stub.animate)return;const down=root.getComputedStyle(ticket).flexDirection==='column';
       /* cede por una punta, se abre y acaba suelto, un poco torcido */
       anims.push(stub.animate(down?[{transform:'none',transformOrigin:'0 0'},{transform:'rotate(2.2deg)',transformOrigin:'0 0',offset:.38,easing:'cubic-bezier(.3,0,.2,1)'},{transform:'rotate(5deg) translateY(10px)',transformOrigin:'0 0',offset:.62},{transform:getComputedStyle(stub).transform,transformOrigin:'0 0'}]
@@ -127,7 +137,7 @@
     /* el nombre ocupa el ancho del papel, sea Ana o Maximiliano */
     const fit=()=>{pic.style.height='';const W=name.clientWidth,H=name.clientHeight;if(!W||!H)return;word.style.fontSize='100px';const w=word.offsetWidth||1;word.style.fontSize=Math.max(16,Math.floor(Math.min(H/1.2,W/w*100)*10)/10)+'px';/* un nombre largo sale más bajo: la tira de papel se ajusta */pic.style.height=Math.ceil(Math.min(H,Math.max(64,parseFloat(word.style.fontSize)*1.3)))+'px'};
     let wide=0;const ro=new root.ResizeObserver(()=>{if(node.clientWidth!==wide){wide=node.clientWidth;fit()}});ro.observe(node);fit();doc.fonts?.ready?.then(fit);doc.fonts?.load?.('400 80px Anton').then(fit,()=>{});
-    if(saved.cut&&(t.cut||t.past))tear(false);party(false);
+    if(answered||(!action&&saved.cut&&(t.cut||t.past)))tear(false);party(false);
     const probe=new Image();probe.onload=()=>{node.dataset.lePhoto='1';if(still.matches||!full.animate)return;anims.push(full.animate([{opacity:1,transform:'scale(1.06)'},{opacity:1,transform:'none',offset:.45},{opacity:0,transform:'none'}],{duration:2100,easing:'cubic-bezier(.4,0,.2,1)'}),name.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:2100,easing:'cubic-bezier(.4,0,.2,1)'}))};
     probe.onerror=()=>{node.classList.add('no-photo');node.querySelector('.le-fine')?.remove()};probe.src=src;
     return {node,destroy(){disposed=true;ro.disconnect();stopConfetti();anims.forEach(a=>a.cancel());node.remove()},state:()=>({...t,own,torn:node.classList.contains('is-cut'),party:!!saved.party})};

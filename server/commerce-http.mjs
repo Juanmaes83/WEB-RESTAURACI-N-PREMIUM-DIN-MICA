@@ -118,6 +118,10 @@ export async function quotes(req,res){
     /* M17 · reserva pública desde la web del local (26/12): dormida salvo RESERVAS_PUBLICAS_TEST, nunca en Producción. Sin avisos ni cobros */
     if(p.body.action==='reserva-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
     if(['reservaSlots','reservaBook','reservaLookup'].includes(p.body.action)&&!reservasPublicasEnabled())return send(res,{status:404,ok:false,reason:'reservas'});
+    if(p.body.action==='reservaTicket'){
+      if(!entradaCuerdaEnabled()||!reservasPublicasEnabled())return send(res,{status:404,ok:false,reason:'reservas'});
+      return send(res,await reservasPublicasService({rpc:p.rpc}).ticket(p.body.restaurantId,p.body));
+    }
     if(p.body.action==='reservaSlots')return send(res,await reservasPublicasService({rpc:p.rpc}).slots(p.body.restaurantId,p.body));
     if(p.body.action==='reservaBook')return send(res,await reservasPublicasService({rpc:p.rpc}).book(p.body.restaurantId,p.body));
     if(p.body.action==='reservaLookup')return send(res,await reservasPublicasService({rpc:p.rpc}).lookup(p.body.restaurantId,p.body));
