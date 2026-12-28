@@ -47,30 +47,21 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - **28/12, lote C:** Taller de Animaciones, construido y probado, en español e inglés, en PR en borrador.
 
 ## 5. En marcha ahora
-**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Cuerda en revisión parcial, ver el último apartado de LA-CUERDA-Y-LA-ENTRADA.md.
-**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Los vídeos, construidos en su PR; la cuerda y la entrada, en la PR 372.
+**Lo primero en la cola:** la revisión visual de Juan de los lotes B a F. Está todo junto en la rama `review/escaparates-todo`; qué mirar, en [`REVISION-VISUAL.md`](REVISION-VISUAL.md).
 
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido y probado, dormido. Rama `escaparates/lote-b-entrada-cuerda`, PR 372, en borrador, apoyada en la del lote A. Probado también en su Preview real. **OK visual de Juan: sí (28/12)** | Cuando se fusione el A: traer `main`, apuntar la PR a `main` y dejar correr sus comprobaciones. Después, auditoría de Muse. Al fusionar, borrar `ENTRADA_CUERDA_TEST` de la Preview de la rama |
-| **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), 89 de 89 en verde, dormido. En Producción responde «local no habilitado» | Nada |
-| **A, segunda entrega** · red, duración y música | Rama `escaparates/video-redes-musica`, PR en borrador. Construido y probado, en español e inglés. `VIDEO_PLATOS_TEST` apunta ahora a esta rama | OK visual de Juan, **que escuche las tres músicas de la casa**, y auditoría de Muse |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | En estudio | Construir, probar y abrir PR en borrador |
-| **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
 | **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), 89 de 89 en verde, dormido. En Producción responde «local no habilitado» | Nada |
 | **A, segunda entrega** · red, duración y música | Rama `escaparates/video-redes-musica`, PR en borrador. Construido y probado, en español e inglés. `VIDEO_PLATOS_TEST` apunta ahora a esta rama | OK visual de Juan, **que escuche las tres músicas de la casa**, y auditoría de Muse |
 | **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | PR 372, en borrador, ya apuntando a `main`. Correcciones de Juan construidas, probadas y en español e inglés | OK visual nuevo de Juan y auditoría de Muse. Al fusionar, poner a «0» `ENTRADA_CUERDA_TEST` |
 | **C** · Taller de Animaciones | PR en borrador desde `escaparates/lote-c-taller`, apoyada en B y en la segunda entrega de A. Construido y probado en local. Ver [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) | OK visual de Juan y auditoría de Muse. Se fusiona después de la 372 y la 373. Al fusionar, poner a «0» `TALLER_TEST` |
-| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Construido y probado, en PR en borrador desde `escaparates/lote-d-celebraciones` | Muse, OK visual de Juan y comprobaciones en verde. Detalle en [`CELEBRACIONES.md`](CELEBRACIONES.md) |
-| **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
 | **E** · La Pantalla del Local y Mientras Esperas | Construido y probado, en PR en borrador desde `escaparates/lote-e-sala` | Muse, OK visual de Juan y comprobaciones en verde. Detalle en [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md) |
-| **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | F1 «Pregúntale a tu restaurante» construido y probado, en PR en borrador desde `escaparates/lote-f1-tu-semana` | Muse, OK visual de Juan y base candidata en pruebas. Detalle en [`PREGUNTALE-A-TU-RESTAURANTE.md`](PREGUNTALE-A-TU-RESTAURANTE.md) |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | F2 «El carné vivo» construido y probado, en PR en borrador desde `escaparates/lote-f2-carne` | Muse y OK visual de Juan. Detalle en [`CARNE-VIVO.md`](CARNE-VIVO.md) |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | F3 «La caja que se abre» construida y probada, en PR en borrador desde `escaparates/lote-f3-caja` | Muse y OK visual de Juan. Detalle en [`LA-CAJA-QUE-SE-ABRE.md`](LA-CAJA-QUE-SE-ABRE.md) |
+| **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | F4 «El sumiller de tres preguntas» construido y probado, en PR en borrador desde `escaparates/lote-f4-sumiller` | Muse y OK visual de Juan. F5 y F6, sin empezar |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan

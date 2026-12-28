@@ -105,7 +105,6 @@ export async function quotes(req,res){
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
-    if(p.body.action==='table')return send(res,await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId));
     /* Celebraciones (28/12, lote D): el libro privado y el presupuesto de una fiesta; dormidas salvo CELEBRACIONES_TEST, nunca en Producción */
     if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled()});
     if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled()?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});
