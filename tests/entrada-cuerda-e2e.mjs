@@ -145,8 +145,11 @@ const parts={
         const ys=[];for(let y=0;y<c.height;y++)if(px[y*4+3]>235)ys.push(y);
         return ys.length?Math.abs((ys[0]+ys.at(-1))/2/k-(p.top-r.top)):1e3;
       });
-      let d=1e3;for(let i=0;i<30;i++){await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));d=await gap();if(d<6)break;await sleep(100)}
-      assert.ok(d<6,String(d));
+      /* cada diez intentos se vuelve a centrar la foto, por si el navegador la ha recolocado */
+      let d=1e3;for(let i=0;i<30;i++){if(i&&i%10===0)await li.evaluate(n=>n.querySelector('button').scrollIntoView({block:'nearest',inline:'center'}));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));d=await gap();if(d<6)break;await sleep(100)}
+      /* si falla, se dice por qué: dónde está la foto respecto al lienzo, cuánto mide el lienzo y si hay cuerda en alguna columna (28/12, solo falla en el Mac de GitHub) */
+      const why=d<6?'':await li.evaluate(n=>{const c=document.querySelector('.lc-rope'),r=c.getBoundingClientRect(),p=n.getBoundingClientRect(),k=c.width/r.width,x=Math.round((p.left-r.left)*k),g=c.getContext('2d'),all=g.getImageData(0,0,c.width,c.height).data;let cols=0,first=-1;for(let i=0;i<c.width;i++){for(let y=0;y<c.height;y++)if(all[(y*c.width+i)*4+3]>235){cols++;if(first<0)first=i;break}}const s=document.querySelector('.lc-scroll');return JSON.stringify({item:n.dataset.lcItem||n.querySelector('button')?.dataset?.lcItem,x,cw:c.width,ch:c.height,rect:[r.left,r.top,r.width,r.height].map(Math.round),pin:[p.left,p.top].map(v=>+v.toFixed(1)),scroll:[s.scrollLeft,s.scrollWidth,s.clientWidth],cols,first,canvases:document.querySelectorAll('.lc-rope').length,state:(({running,drawn,seen,textured})=>({running,drawn,seen,textured}))(ecRope.state())})});
+      assert.ok(d<6,d+' '+why);
     }
     await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft=0)});
     await ok('cuerda · soltar y volver a colgar con teclado',async()=>{
