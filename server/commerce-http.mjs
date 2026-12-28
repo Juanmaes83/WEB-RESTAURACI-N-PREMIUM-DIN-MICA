@@ -101,6 +101,8 @@ export async function quotes(req,res){
     /* Panel «Equipo y permisos» (#257): dormido salvo EQUIPO_TEST, nunca en Producción */
     if(p.body.action==='equipo-status')return send(res,{status:200,ok:true,enabled:teamEnabled()});
     /* Heroes WOW (24/12): Portal QR, Levitating Banquet y Pizza Cyclone en heroes-wow.html; dormidos salvo HEROES_WOW_TEST, nunca en Producción */
+    /* Home comercial (28/12): home-comercial.html; dormida salvo HOME_COMERCIAL_TEST, nunca en Producción. Solo encendida entrega los precios */
+    if(p.body.action==='home-status')return send(res,homeEnabled()?{status:200,ok:true,enabled:true,prices:OFFER_PRICES}:{status:200,ok:true,enabled:false});
     if(p.body.action==='heroes-status')return send(res,{status:200,ok:true,enabled:heroesEnabled()});
     /* Momentos · Pizarra en vivo (27/12): el menú de hoy que el dueño escribe en su móvil; dormida con las demás piezas, nunca en Producción */
     if(p.body.action==='pizarra')return send(res,heroesEnabled()?await pizarraService({rpc:p.rpc,restaurantId:p.body.restaurantId}).today():{status:404,ok:false,reason:'pizarra'});
@@ -237,6 +239,7 @@ import {respuestasService,respuestasEnabled} from './respuestas-publicadas.mjs';
 export const reservationsBookEnabled=(e=process.env)=>e.RESERVATIONS_BOOK_TEST==='1'&&e.VERCEL_ENV!=='production';
 /* Panel «Equipo y permisos» (#257) dormido (Muse 23/12 14:05): sin EQUIPO_TEST=1, o en Producción, el Studio no lo monta. */
 export const teamEnabled=(e=process.env)=>e.EQUIPO_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const homeEnabled=(e=process.env)=>e.HOME_COMERCIAL_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const katanaEnabled=(e=process.env)=>e.KATANA_TEST==='1'&&e.VERCEL_ENV!=='production';

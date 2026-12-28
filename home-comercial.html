@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Web, carta viva, QR, reservas, pedidos y club para tu restaurante en un solo panel. Precio cerrado al mes, sin comisiones por cubierto ni alta.">
+<title>Tus mesas llenas, sin comisiones por cubierto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="./home-comercial.css">
+<!-- Home comercial (28/12/2026). DORMIDA: solo se enseña si /api/quotes responde home-status enabled:true (HOME_COMERCIAL_TEST=1,
+     nunca en Producción). Los precios los entrega el servidor. La marca es provisional y se cambia en un solo sitio (data-marca).
+     Nada cobra, da de alta ni envía datos. Reglas y estado de cada servicio: docs/HOME-COMERCIAL.md -->
+</head>
+<body data-marca="Food Studio">
+<p class="hc-gate" id="gate" role="status">Comprobando…</p>
+<div id="home" hidden>
+<a class="hc-skip" href="#contenido">Ir al contenido</a>
+<header class="hc-top">
+  <a class="hc-brand" href="#inicio" data-brand>Food Studio</a>
+  <nav aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#como">Cómo funciona</a><a href="#demo">Demo</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="hc-btn hc-btn-s" href="#informe">Pedir informe de mi carta</a>
+</header>
+
+<main id="contenido">
+<section class="hc-hero" id="inicio" aria-labelledby="t-hero">
+  <div class="hc-stage">
+    <picture><source media="(max-width:820px)" srcset="./assets/biblioteca/home-comercial/mano-movil-mesa-vertical.webp" width="800" height="1060">
+    <img src="./assets/biblioteca/home-comercial/mano-movil-mesa.webp" width="2200" height="1228" fetchpriority="high" alt="Una mano sostiene un móvil con la carta del restaurante delante de una mesa con paella, ensalada y vino"></picture>
+    <div class="hc-screen" id="movil" role="group" aria-label="Carta de ejemplo: toca un plato">
+      <div class="hc-carta">
+        <p class="hc-local">Casa Aurora<small>Local de ejemplo</small></p>
+        <ul>
+          <li><button type="button" data-plato="gambas"><span>Gambas al ajillo</span><b>13,50 €</b></button></li>
+          <li><button type="button" data-plato="lubina"><span>Lubina a la brasa</span><b>22,00 €</b></button></li>
+          <li><button type="button" data-plato="chuleton"><span>Chuletón a la brasa</span><b>38,00 €</b></button></li>
+          <li><button type="button" data-plato="tarta"><span>Tarta de queso</span><b>6,50 €</b></button></li>
+        </ul>
+        <p class="hc-toca">Toca un plato</p>
+      </div>
+      <div class="hc-plato" inert>
+        <img alt="" width="900" height="900" id="plato-foto">
+        <div class="hc-plato-t"><p id="plato-nombre"></p><p id="plato-texto"></p><p id="plato-al"></p><b id="plato-precio"></b><button type="button" id="plato-volver">Volver a la carta</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="hc-promise">
+    <h1 id="t-hero">Tus mesas llenas y tus clientes volviendo, sin comisiones por cubierto</h1>
+    <p class="hc-lead">Web, carta viva, QR, reservas, pedidos y club en un solo panel que cambias tú. Sin tocar tu TPV y sin que tu cliente descargue nada.</p>
+    <p class="hc-from">Desde <b data-precio="carta">…</b> al mes. Sin comisiones ni alta.</p>
+    <p class="hc-cta"><a class="hc-btn" href="#demo">Ver la demo</a><a class="hc-btn hc-btn-o" href="#informe">Informe gratuito de mi carta</a></p>
+    <p class="hc-honest">La demo usa datos inventados y todavía no se puede contratar. Al abrir la venta empezaremos por el plan de <span data-precio="carta">…</span>.</p>
+  </div>
+</section>
+
+<section class="hc-dia" id="problemas" aria-labelledby="t-dia">
+  <div class="hc-dia-foto" aria-hidden="true">
+    <div class="hc-fotos"></div>
+    <img class="hc-aguja" id="aguja-h" src="./assets/biblioteca/momentos-horas-grupos/reloj-aguja-horas.webp" alt="" loading="lazy">
+    <img class="hc-aguja" id="aguja-m" src="./assets/biblioteca/momentos-horas-grupos/reloj-aguja-minutos.webp" alt="" loading="lazy">
+  </div>
+  <div class="hc-dia-in">
+    <h2 id="t-dia">Un día en tu local, hora a hora</h2>
+    <article class="hc-comanda" data-hora="9:30" data-foto="desayuno">
+      <time datetime="09:30">9:30</time><h3>El QR abre la carta del mes pasado</h3>
+      <p>Han cambiado dos precios y un plato, pero el PDF sigue igual. Lo explicas mesa por mesa.</p>
+      <p class="hc-sol">Cambias la carta en tu panel y el mismo QR enseña la de hoy. No se reimprime nada.</p>
+      <p class="hc-mod">Carta digital, QR y pizarra del día <span data-e="ensayo"></span></p>
+    </article>
+    <article class="hc-comanda" data-hora="12:45" data-foto="vermut">
+      <time datetime="12:45">12:45</time><h3>Tu mejor plato es una línea de texto</h3>
+      <p>El cliente lee, duda y pide lo de siempre. Lo que mejor cocinas pasa desapercibido.</p>
+      <p class="hc-sol">Al tocar el nombre aparece el plato, con tu foto, su precio y sus alérgenos.</p>
+      <p class="hc-mod">Carta Viva, portadas y Momentos <span data-e="ensayo"></span></p>
+    </article>
+    <article class="hc-comanda" data-hora="14:00" data-foto="comida">
+      <time datetime="14:00">14:00</time><h3>Suena el teléfono con la sala llena</h3>
+      <p>Alguien deja la bandeja para coger una reserva. O nadie la coge, y no sabes cuántas se pierden.</p>
+      <p class="hc-sol">Reservan desde tu web, ves el libro en pantalla y ofreces la mesa libre a quien espera.</p>
+      <p class="hc-mod">Reservas, libro y lista de espera <span data-e="ensayo"></span></p>
+    </article>
+    <article class="hc-comanda" data-hora="15:10" data-foto="comida">
+      <time datetime="15:10">15:10</time><h3>Se acaba el arroz y se sigue vendiendo</h3>
+      <p>La cocina lo sabe, la sala no y la carta tampoco. Toca volver a la mesa a pedir perdón.</p>
+      <p class="hc-sol">Lo marcas agotado en un toque y desaparece de la carta. Sala y cocina miran lo mismo.</p>
+      <p class="hc-mod">Pedidos, cocina y agotados <span data-e="ensayo"></span></p>
+    </article>
+    <article class="hc-comanda" data-hora="18:00" data-foto="merienda">
+      <time datetime="18:00">18:00</time><h3>No sabes quién ha vuelto</h3>
+      <p>Entra gente nueva y gente de siempre, pero nada te dice quién es quién ni por qué dejó de venir.</p>
+      <p class="hc-sol">Club sin aplicación, opinión privada tras la visita y una ficha que solo crece si el cliente quiere.</p>
+      <p class="hc-mod">Club, opiniones y clientes <span data-e="ensayo"></span></p>
+    </article>
+    <article class="hc-comanda" data-hora="21:30" data-foto="cena">
+      <time datetime="21:30">21:30</time><h3>La mesa de seis no aparece</h3>
+      <p>Has dicho que no a otros y ahora está vacía en plena noche.</p>
+      <p class="hc-sol">Tú decides si pides señal y con qué reglas. Si alguien falla, ofreces el hueco a la lista de espera.</p>
+      <p class="hc-mod">Señal opcional y lista de espera <span data-e="ensayo"></span> Hoy la señal es simulada: no cobra.</p>
+    </article>
+  </div>
+</section>
+
+<section class="hc-sec hc-cierre-dia" aria-labelledby="t-persiana">
+  <h2 id="t-persiana">Y al bajar la persiana</h2>
+  <dl>
+    <div><dt>Montar la web lleva semanas</dt><dd>Haces una foto de tu carta, revisas precios y alérgenos y publicas. Empiezas con tus platos, no con una plantilla vacía. <span data-e="ensayo"></span></dd></div>
+    <div><dt>No sabes si la herramienta te devuelve lo que pagas</dt><dd>Un resumen cada semana y una calculadora con tus números y sus supuestos a la vista. <span data-e="ensayo"></span></dd></div>
+    <div><dt>Las plataformas se quedan con parte de cada mesa</dt><dd>Aquí el precio es cerrado y no hay comisión por comensal. Tus clientes son tuyos y no se comparten.</dd></div>
+    <div><dt>Mensajes a medianoche sin respuesta</dt><dd>Preparamos respuestas automáticas que solo usan lo que dice tu carta publicada. <span data-e="desarrollo"></span></dd></div>
+  </dl>
+</section>
+
+<section class="hc-sec hc-como" id="como" aria-labelledby="t-como">
+  <h2 id="t-como">Cómo funciona</h2>
+  <div class="hc-pasos">
+    <div><h3>Para ti</h3><ol><li><b>Haz una foto a tu carta.</b> También sirve si está en papel.</li><li><b>Revísala plato a plato.</b> Precios y alérgenos los confirma siempre una persona.</li><li><b>Publica.</b> Sales con tu web, tu carta y tu QR.</li></ol></div>
+    <div><h3>Para tu cliente</h3><ol><li><b>Escanea el QR.</b> Se abre en su navegador, sin descargar nada.</li><li><b>Reserva o pide.</b> Ve lo que hay hoy, al precio de hoy.</li><li><b>Vuelve.</b> Se apunta al club si quiere, desde la misma mesa.</li></ol></div>
+  </div>
+</section>
+
+<section class="hc-esc" id="escaparate" aria-labelledby="t-esc">
+  <div class="hc-esc-t"><h2 id="t-esc">Una portada que abre el apetito</h2>
+  <p>Elige qué local tienes. Son escenas reales del producto, con platos y nombres de ejemplo.</p>
+  <div class="hc-tipos" role="group" aria-label="Tipo de local"></div>
+  <p class="hc-esc-d" id="esc-texto" aria-live="polite"></p><p><span data-e="ensayo"></span></p></div>
+  <figure><img id="esc-foto" width="1280" height="800" loading="lazy" alt=""></figure>
+</section>
+
+<section class="hc-sec" id="servicios" aria-labelledby="t-serv">
+  <h2 id="t-serv">La carta de servicios</h2>
+  <p class="hc-sub">Todo lo que hay y en qué punto está. Como en tu carta: lo que no está listo, se dice.</p>
+  <ul class="hc-leyenda"><li><span data-e="demo"></span> lo ves hoy en la demo</li><li><span data-e="ensayo"></span> construido y apagado, aún no se ofrece</li><li><span data-e="desarrollo"></span> lo estamos preparando</li></ul>
+  <div class="hc-menu" id="menu"></div>
+</section>
+
+<section class="hc-studio" id="studio" aria-labelledby="t-studio">
+  <div class="hc-studio-t"><h2 id="t-studio">Lo cambias tú, sin llamar a nadie</h2>
+  <p>El panel tiene al lado la vista de tu web. Tocas un precio, una foto o una portada y ves cómo queda antes de publicar.</p>
+  <p>Carta, QR, reservas, cocina, clientes, reseñas, cobros, equipo y biblioteca de imágenes, en el mismo sitio.</p></div>
+  <ul class="hc-paneles" tabindex="0" aria-label="Capturas del panel">
+    <li><img src="./assets/biblioteca/home-comercial/panel-platos.webp" width="840" height="1236" loading="lazy" alt="Panel de platos: lista con foto, precio y estado de cada plato"><p>Tus platos</p></li>
+    <li><img src="./assets/biblioteca/home-comercial/panel-carta-viva.webp" width="840" height="1236" loading="lazy" alt="Panel de Carta Viva con la carta de ejemplo en estilo pop"><p>El estilo de tu carta</p></li>
+    <li><img src="./assets/biblioteca/home-comercial/panel-portada.webp" width="840" height="1236" loading="lazy" alt="Panel de portada con la galería de escenas para elegir"><p>La portada de tu web</p></li>
+  </ul>
+</section>
+
+<section class="hc-sec hc-precios" id="precios" aria-labelledby="t-precios">
+  <h2 id="t-precios">Precio cerrado, sin comisión por comensal</h2>
+  <ul class="hc-planes">
+    <li data-plan="carta"><b data-precio="carta">…</b><span>al mes</span><p>El primero que se podrá contratar.</p></li>
+    <li data-plan="pedidos"><b data-precio="pedidos">…</b><span>al mes</span><p>En preparación.</p></li>
+    <li data-plan="sala"><b data-precio="sala">…</b><span>al mes</span><p>En preparación.</p></li>
+  </ul>
+  <p>Sin alta y sin comisiones en los tres. Qué incluye cada plan, el IVA y la permanencia se publicarán aquí antes de abrir la venta.</p>
+  <form class="hc-cuenta" id="cuenta" novalidate>
+    <h3>¿Cuánto pagas hoy por comisión?</h3>
+    <p>Pon tus números. Se quedan en esta página: no se envían ni se guardan.</p>
+    <label>Comensales al mes que te llegan con comisión<input id="c-com" inputmode="numeric" autocomplete="off" maxlength="6"></label>
+    <label>Comisión por comensal, en euros<input id="c-eur" inputmode="decimal" autocomplete="off" maxlength="6"></label>
+    <output id="c-res" for="c-com c-eur">Rellena los dos datos y verás la cuenta.</output>
+  </form>
+</section>
+
+<section class="hc-sec hc-preg" id="preguntas" aria-labelledby="t-preg">
+  <h2 id="t-preg">Lo que nos vas a preguntar</h2>
+  <div>
+    <details><summary>¿Tengo que cambiar mi TPV?</summary><p>No. Sigues cobrando con el tuyo. Hoy los dos no se conectan entre sí, y preferimos decirlo antes.</p></details>
+    <details><summary>¿Cobráis comisión por cada mesa?</summary><p>No. Pagas una cuota al mes, vengan diez comensales o mil. Si más adelante cobras por internet, la pasarela de pago aplicará su propia tarifa.</p></details>
+    <details><summary>¿Hay permanencia?</summary><p>Aún no está decidido. Estará escrito en esta página antes de que se pueda contratar.</p></details>
+    <details><summary>¿De quién son los datos de mis clientes?</summary><p>De tu local. No se comparten con otros restaurantes. Llevártelos y darte de baja serán posibles antes de que abramos la venta.</p></details>
+    <details><summary>¿Y si reservan y no vienen?</summary><p>Podrás pedir una señal con tus reglas y ofrecer el hueco a la lista de espera. Está en ensayo: hoy no cobra nada.</p></details>
+    <details><summary>¿Mis clientes tienen que descargar algo?</summary><p>No. Todo se abre en el navegador del móvil, desde el QR o desde tu web.</p></details>
+    <details><summary>Mi carta está en PDF o en papel, ¿sirve?</summary><p>Sí. Se lee desde una foto y tú corriges antes de publicar. Todavía no lo hemos medido con cartas de locales reales.</p></details>
+    <details><summary>¿Quién responde de los alérgenos?</summary><p>Los confirma siempre una persona de tu local. La herramienta nunca los adivina: si falta el dato, lo dice.</p></details>
+    <details><summary>¿Qué soporte tendré?</summary><p>El plan es correo en días laborables, WhatsApp en horario comercial y urgencias en el plan más alto. Se activará al abrir la venta.</p></details>
+    <details><summary>¿Lo puedo contratar ya?</summary><p>No todavía. Puedes ver la demo y repasar tu carta ahora mismo.</p></details>
+  </div>
+</section>
+
+<section class="hc-demo" id="demo" aria-labelledby="t-demo">
+  <div><h2 id="t-demo">Entra en un restaurante de ejemplo</h2>
+  <p>LÚMINA no existe. Su carta, sus precios y sus fotos son inventados, para que puedas tocarlo todo sin cuenta.</p>
+  <p class="hc-cta"><a class="hc-btn hc-btn-c" id="abrir-demo" href="./" target="_blank" rel="noopener">Abrir la demo</a></p>
+  <p class="hc-honest">Se abre en otra pestaña. Las reservas y pedidos que hagas allí no son reales.</p></div>
+</section>
+
+<section class="hc-sec hc-informe" id="informe" aria-labelledby="t-inf">
+  <div><h2 id="t-inf">Informe gratuito de tu carta</h2>
+  <p>Nos envías tu carta y te devolvemos tres mejoras concretas, revisadas por una persona. Sin compromiso y sin darte de alta.</p>
+  <p class="hc-aviso">Todavía no se puede enviar: faltan el correo de contacto y la política de privacidad. Mientras tanto, repásala tú aquí mismo.</p></div>
+  <form id="repaso" novalidate><h3>Repasa tu carta en un minuto</h3><div id="repaso-q"></div><div id="repaso-r" role="status"></div><p class="hc-nota">Tus respuestas no salen de esta página.</p></form>
+</section>
+</main>
+
+<footer class="hc-pie">
+  <p><b data-brand>Food Studio</b> es un nombre provisional.</p>
+  <ul aria-label="Textos legales pendientes"><li>Aviso legal</li><li>Privacidad</li><li>Cookies</li><li>Condiciones</li><li>Cancelación y reembolso</li></ul>
+  <p>Estos textos y los datos del titular se publicarán antes de abrir la venta.</p>
+</footer>
+</div>
+<script src="./home-comercial.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+{
+ "descripcion": "Imágenes de la home comercial (28/12/2026). La mano con el móvil está generada con Higgsfield y es hiperrealista: no es una foto de un restaurante real. En el postproceso, la pantalla verde pasa a negro (encima va la carta de verdad, en HTML), se quita el reflejo verde, se recorta y se guarda en WebP. Lo demás son capturas propias del producto con datos ficticios.",
+ "herramientas": "Higgsfield CLI y capturas con Playwright",
+ "piezas": {
+  "mano-movil-mesa": {
+   "archivo": "mano-movil-mesa.webp",
+   "es": "Mano con móvil delante de una mesa con paella, horizontal",
+   "en": "Hand holding a phone in front of a table with paella, landscape",
+   "tamano": [
+    2200,
+    1228
+   ],
+   "bytes": 58356,
+   "sha256": "e0cf2d923997540384e5d056fe3841292218b1a505b0e4d0d448416b32967a9d",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "d837eb7a-e67d-4620-a72d-4841e26d9aff",
+    "prompt": "Photorealistic editorial photograph, shot on a full-frame camera with a 50mm lens, natural light. Inside a small Spanish neighbourhood restaurant at lunchtime: ochre lime-plaster wall like in the reference photo, old dark wooden table laid for lunch. In the right third of the frame, a real adult hand (plain cotton sleeve) holds a modern black smartphone perfectly upright and facing the camera straight on, no tilt and no perspective, large and in sharp focus, taking about 80 percent of the frame height. The phone screen is one flat uniform pure chroma green #00FF00 rectangle with rounded corners, no reflections, no icons, no text. Fingers only touch the frame edges and never cover the screen. Behind it, softly out of focus: the table with a paella pan, a green salad and a glass of red wine, warm side daylight. The left half of the frame is calm empty ochre wall for text. No clock, no people's faces, no text, no logos. Real photograph, not an illustration, not a render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "referencia": "assets/biblioteca/momentos-horas-grupos/horas-ancha-comida.webp"
+   }
+  },
+  "mano-movil-mesa-vertical": {
+   "archivo": "mano-movil-mesa-vertical.webp",
+   "es": "Mano con móvil de cerca, vertical",
+   "en": "Hand holding a phone, close, portrait",
+   "tamano": [
+    800,
+    1060
+   ],
+   "bytes": 17148,
+   "sha256": "2d8ecc29e737ede02bac9f9857208ac64d7dba0fec494ab2fc25cd523c0edeb8",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "d837eb7a-e67d-4620-a72d-4841e26d9aff",
+    "prompt": "Photorealistic editorial photograph, shot on a full-frame camera with a 50mm lens, natural light. Inside a small Spanish neighbourhood restaurant at lunchtime: ochre lime-plaster wall like in the reference photo, old dark wooden table laid for lunch. In the right third of the frame, a real adult hand (plain cotton sleeve) holds a modern black smartphone perfectly upright and facing the camera straight on, no tilt and no perspective, large and in sharp focus, taking about 80 percent of the frame height. The phone screen is one flat uniform pure chroma green #00FF00 rectangle with rounded corners, no reflections, no icons, no text. Fingers only touch the frame edges and never cover the screen. Behind it, softly out of focus: the table with a paella pan, a green salad and a glass of red wine, warm side daylight. The left half of the frame is calm empty ochre wall for text. No clock, no people's faces, no text, no logos. Real photograph, not an illustration, not a render.",
+    "aspect_ratio": "16:9",
+    "resolution": "2k",
+    "referencia": "assets/biblioteca/momentos-horas-grupos/horas-ancha-comida.webp",
+    "recorte": "de mano-movil-mesa"
+   }
+  },
+  "escena-catedral": {
+   "archivo": "escena-catedral.webp",
+   "es": "Portada «Catedral del Fuego», captura",
+   "en": "«Fire Cathedral» hero, screenshot",
+   "tamano": [
+    1280,
+    800
+   ],
+   "bytes": 53442,
+   "sha256": "f3853be6044b42a8a804d2242a867793d9215490a45377f3dcf7aafcd5174488",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-28",
+    "prompt": "heroes-wow-lote2.html, sin textos, al 78 %"
+   }
+  },
+  "escena-huerta": {
+   "archivo": "escena-huerta.webp",
+   "es": "Portada «La huerta», captura",
+   "en": "«Living Orchard» hero, screenshot",
+   "tamano": [
+    1280,
+    800
+   ],
+   "bytes": 112450,
+   "sha256": "550c1bc9b3ba9b0940cedfe3a53f6d5ab6a4473eb9babf92597ecd36e2004fa8",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-28",
+    "prompt": "heroes-wow-lote6.html, sin textos, al 70 %"
+   }
+  },
+  "escena-mercado": {
+   "archivo": "escena-mercado.webp",
+   "es": "Portada «Mercado de noche», captura",
+   "en": "«Night market» hero, screenshot",
+   "tamano": [
+    1280,
+    800
+   ],
+   "bytes": 32230,
+   "sha256": "c08fdedb1559d49dfcc72714d66fe913f79c4541fae77455953bf510295bc171",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-28",
+    "prompt": "heroes-wow-lote4.html, sin textos, al 30 %"
+   }
+  },
+  "escena-vermut": {
+   "archivo": "escena-vermut.webp",
+   "es": "Portada «La hora del vermut», captura",
+   "en": "«Vermouth hour» hero, screenshot",
+   "tamano": [
+    1280,
+    800
+   ],
+   "bytes": 45860,
+   "sha256": "8835839fb73e85038562ef1f113619cb4831ed70a65447627037c6cce9341bad",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-28",
+    "prompt": "heroes-wow-lote3.html, sin textos, al 50 %"
+   }
+  },
+  "escena-banquete": {
+   "archivo": "escena-banquete.webp",
+   "es": "Portada «El banquete», captura",
+   "en": "«Levitating Banquet» hero, screenshot",
+   "tamano": [
+    1280,
+    800
+   ],
+   "bytes": 38218,
+   "sha256": "45a9d8d5bcd0cb98c9b5c04fa99bf5ed985984c772708a8b6c2052a7d4ae6d9a",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-28",
+    "prompt": "heroes-wow.html, sin textos, al 45 %"
+   }
+  },
+  "panel-platos": {
+   "archivo": "panel-platos.webp",
+   "es": "Panel del Studio: gestor de platos, captura",
+   "en": "Studio panel: dish manager, screenshot",
+   "tamano": [
+    840,
+    1236
+   ],
+   "bytes": 33398,
+   "sha256": "9fc72978ff6ed49cbbd92ef88ac144866b39d7ad615af095a7757f46e4a5be0a",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-28",
+    "prompt": "Studio con Casa Aurora, local ficticio"
+   }
+  },
+  "panel-carta-viva": {
+   "archivo": "panel-carta-viva.webp",
+   "es": "Panel del Studio: Carta Viva, captura",
+   "en": "Studio panel: living menu, screenshot",
+   "tamano": [
+    840,
+    1236
+   ],
+   "bytes": 62388,
+   "sha256": "4e097f8d0cff7214ee62bde1af35b57b46546fe7d4366fb6969f47f0e169a1c8",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-28",
+    "prompt": "Studio con Casa Aurora, local ficticio"
+   }
+  },
+  "panel-portada": {
+   "archivo": "panel-portada.webp",
+   "es": "Panel del Studio: portadas, captura",
+   "en": "Studio panel: heroes, screenshot",
+   "tamano": [
+    840,
+    1236
+   ],
+   "bytes": 75008,
+   "sha256": "364a3f20c6cb5eaea48d5c46c9083e9c90cf27a45351a5bf71166caa2ed2a4e1",
+   "generacion": {
+    "model": "captura propia del producto",
+    "job": "captura-2026-12-28",
+    "prompt": "Studio con Casa Aurora, local ficticio"
+   }
+  }
+ }
+}
