@@ -49,6 +49,56 @@
     "model": "Blender 5.2 · Cycles",
     "job": "tools/cuerda-pinza-papel.blender.py"
    }
+  },
+  "papel-kraft": {
+   "archivo": "papel-kraft.webp",
+   "es": "Papel kraft de fibra fina; se repite sin que se note",
+   "en": "Fine-fibre kraft paper, seamless",
+   "sha256": "aac6c426842e20da67124e217230ee066fab4f3f7bc8a7259771b24fc4484b08",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/papeles-entrada.blender.py"
+   }
+  },
+  "papel-negra": {
+   "archivo": "papel-negra.webp",
+   "es": "Cartulina negra con grano; se repite sin que se note",
+   "en": "Grained black card, seamless",
+   "sha256": "87e3759caff30fa83c44a485b4afdf6be1c6b2baa3c5ccd7378093637d59efa2",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/papeles-entrada.blender.py"
+   }
+  },
+  "papel-lino": {
+   "archivo": "papel-lino.webp",
+   "es": "Papel con textura de lino; se repite sin que se note",
+   "en": "Linen-weave paper, seamless",
+   "sha256": "6569c912e5b46657b2a1ec3a843ac30a0d4d7f8791be24a33d7b949bbc15beb8",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/papeles-entrada.blender.py"
+   }
+  },
+  "papel-verjurado": {
+   "archivo": "papel-verjurado.webp",
+   "es": "Papel verjurado, con sus líneas; se repite sin que se note",
+   "en": "Laid paper with its lines, seamless",
+   "sha256": "b336076c853128286d2a4845d5a887120116b030a443d91fdf523baf54054986",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/papeles-entrada.blender.py"
+   }
+  },
+  "papel-pergamino": {
+   "archivo": "papel-pergamino.webp",
+   "es": "Pergamino con aguas; se repite sin que se note",
+   "en": "Mottled parchment, seamless",
+   "sha256": "fc09404a44bba31e439e8eef3add798cc35fe2a94c7a1b4e11048f2a9f4b84a2",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/papeles-entrada.blender.py"
+   }
   }
  }
 }
