@@ -1,6 +1,6 @@
-# Correcciones de Juan · 28/12/2026 · EN COLA, sin construir
+# Correcciones de Juan · 28/12/2026 · EN CURSO
 
-Juan revisó las capturas y la Preview de los lotes A y B y pidió estos cambios. **Aún no hay código de ninguno.** El OK visual anterior se mantiene, pero cada pieza corregida vuelve a necesitar su OK visual y la auditoría de Muse.
+Juan revisó las capturas y la Preview de los lotes A y B y pidió estos cambios. Primera entrega parcial de cuerda en la PR 372. Ver el detalle de pruebas en LA-CUERDA-Y-LA-ENTRADA.md. El OK visual anterior se mantiene, pero cada pieza corregida vuelve a necesitar su OK visual y la auditoría de Muse.
 Regla común: todo en español e inglés, con el estilo y la marca de la plataforma (`docs/RELEVO-28-12.md`, sección 2).
 
 **Orden propuesto:** 1) la cuerda, 2) la entrada, 3) los vídeos. Los dos primeros van en el lote B (PR 372); el tercero, en el lote A (PR 371) o en una PR nueva encima si la 371 ya está fusionada.

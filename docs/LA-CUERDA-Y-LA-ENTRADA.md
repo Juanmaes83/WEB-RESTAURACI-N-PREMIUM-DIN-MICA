@@ -55,3 +55,12 @@ Se metieron fallos a propósito para comprobar que las pruebas los ven: pendient
 - iPhone, Android y Safari de verdad. El motor de Safari se prueba en Windows y solo en la página de ensayo.
 - Importar el `.ics` en Google Calendar, Apple y Outlook. Se comprueba su formato, no la importación.
 - Una reserva real de un restaurante real.
+
+## 28/12 · Segunda revisión de la cuerda en #372
+
+- El lienzo pertenece al muro. Cada anclaje se calcula con la posición de la foto menos el desplazamiento horizontal. La carga se reparte entre los dos nudos vecinos. Al soltar la última pinza desaparece el peso y queda la tarjeta en el suelo. Tocar la tarjeta o pulsar Intro la devuelve. Soltar no modifica el proyecto.
+- En el editor de recuerdos con la cuerda activa, elegir una o dos pinzas. El campo opcional `pegs` vale 2 para dos pinzas. La portada es el primer medio del recuerdo. Cuando es vídeo se usa la imagen adjunta como póster si existe. El vídeo se pausa fuera de vista y respeta el movimiento reducido.
+- Para revisar en la página de ensayo, mover la galería y observar la textura de la pared. Soltar una pinza, recuperar la tarjeta y abrirla de nuevo. En Studio repetir con dos pinzas. Comprobar el orden del foco con Tab.
+- Pendiente de afinar el agarre y la inercia, asegurar póster para vídeos sin foto, comprobar vídeo en dispositivos, completar textos y marca del módulo y repetir revisión de Juan y Muse. Sigue pendiente el corte con confirmación de servidor. La consulta pública actual solo permite obtener huecos, crear y consultar. El cambio de estado exige validar la disponibilidad y la clave en servidor.
+
+Chromium local, 52/52 en `node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs`. En este entorno se usó el Chromium del sistema y la ruta de Playwright para resolver exclusivamente ec.test al servidor local de la prueba. Con red la primera ejecución se detuvo al entrar en reservar.html por el dominio de ensayo. No consta un pase completo con red ni en WebKit de esta revisión.

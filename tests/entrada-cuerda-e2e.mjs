@@ -87,13 +87,48 @@ const parts={
     const z=await lab(),{page}=z;await page.locator('.lc').scrollIntoViewIfNeeded();await page.waitForFunction(()=>ecRope.state().seen&&ecRope.state().textured);const st=()=>page.evaluate(()=>ecRope.state());
     await ok('cuerda · ocho recuerdos, todos con su texto y ninguno inventado',async()=>{assert.equal((await st()).count,8);const t=await page.locator('.lc-photo').allInnerTexts();assert.equal(t.length,8);assert.ok(t[1].includes('La paella del domingo')&&t[3].includes('Volveremos'))});
     await ok('cuerda · todas las fotos llegan a verse, también las del final',async()=>{await page.evaluate(()=>{const s=document.querySelector('.lc-scroll');s.scrollLeft=s.scrollWidth});await page.waitForFunction(()=>{const l=[...document.querySelectorAll('.lc-pic img')];return l.length>=6&&l.every(i=>i.complete&&i.naturalWidth>0)},null,{timeout:10000});await page.evaluate(()=>{document.querySelector('.lc-scroll').scrollLeft=0});await sleep(300)});
-    await ok('cuerda · cada foto cuelga de la cuerda, no a su lado',async()=>{const d=await page.evaluate(()=>{const R=document.querySelector('.lc-rope:last-of-type'),out=[];for(const li of document.querySelectorAll('.lc-item')){const m=new DOMMatrix(getComputedStyle(li).transform),c=[...document.querySelectorAll('.lc-rope')].find(c=>m.e>=c.offsetLeft&&m.e<=c.offsetLeft+c.offsetWidth);const k=c.width/c.offsetWidth,x=Math.round((m.e-c.offsetLeft)*k),px=c.getContext('2d').getImageData(x,0,1,c.height).data;let a=0,b=0;for(let y=0;y<c.height;y++)if(px[y*4+3]>235){a||=y;b=y}out.push(b?Math.abs((a+b)/2/k-m.f):-1)}return out});const seen=d.filter(v=>v>=0);assert.ok(seen.length>=3,JSON.stringify(d));assert.ok(seen.every(v=>v<6),JSON.stringify(d))});
+    await ok('cuerda · cada foto cuelga de la cuerda, no a su lado',async()=>{for(const li of await page.locator('.lc-item').all()){
+      await li.evaluate(n=>n.querySelector('button').scrollIntoView({block:'nearest',inline:'center'}));
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      const d=await li.evaluate(n=>{
+        const c=document.querySelector('.lc-rope'),r=c.getBoundingClientRect(),p=n.getBoundingClientRect();
+        const k=c.width/r.width,x=Math.round((p.left-r.left)*k),px=c.getContext('2d').getImageData(x,0,1,c.height).data;
+        const ys=[];for(let y=0;y<c.height;y++)if(px[y*4+3]>235)ys.push(y);
+        return Math.abs((ys[0]+ys.at(-1))/2/k-(p.top-r.top));
+      });
+      assert.ok(d<6,String(d));
+    }
+    await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft=0)});
+    await ok('cuerda · soltar y volver a colgar con teclado',async()=>{
+      const pin=page.locator('.lc-release').first(),photo=page.locator('.lc-photo').first();
+      await pin.press('Enter');assert.ok(await pin.isHidden());assert.match(await photo.getAttribute('aria-label'),/Volver a colgar/);
+      await photo.press('Enter');assert.ok(await pin.isVisible());assert.equal(await page.locator('dialog[open]').count(),0);
+    });
     await ok('cuerda · al desplazarla las fotos se mecen y después se calman',async()=>{await sleep(2500);const a=await st();await page.evaluate(()=>document.querySelector('.lc-next').click());await sleep(500);const b=await st();assert.ok(Math.max(...b.angles.map(Math.abs))>Math.max(...a.angles.map(Math.abs))+.01,JSON.stringify([a.angles,b.angles]));await page.waitForFunction(()=>Math.max(...ecRope.state().angles.map(Math.abs))<.03,null,{timeout:12000})});
     await ok('cuerda · en calma no se redibuja en cada fotograma',async()=>{const a=await st();await sleep(1500);const b=await st();assert.equal(b.running,true);assert.ok(b.drawn-a.drawn<=12,`${b.drawn-a.drawn} dibujos en 1,5 s`)});
-    await ok('cuerda · teclado: se llega a todas las fotos y la que tiene el foco se ve',async()=>{await page.locator('.lc-scroll').focus();for(let i=0;i<8;i++)await page.keyboard.press(MOTOR==='webkit'?'Alt+Tab':'Tab');await sleep(500);const r=await page.evaluate(()=>{const f=document.activeElement,b=f.getBoundingClientRect();return {i:f.dataset.lcItem,l:b.left,r:b.right,w:innerWidth}});assert.equal(r.i,'m8');assert.ok(r.l>=-20&&r.r<=r.w+20,JSON.stringify(r))});
+    await ok('cuerda · teclado: se llega a todas las fotos y la que tiene el foco se ve',async()=>{await page.locator('.lc-scroll').focus();for(let i=0;i<15;i++)await page.keyboard.press(MOTOR==='webkit'?'Alt+Tab':'Tab');await sleep(500);const r=await page.evaluate(()=>{const f=document.activeElement,b=f.getBoundingClientRect();return {i:f.dataset.lcItem,l:b.left,r:b.right,w:innerWidth}});assert.equal(r.i,'m8');assert.ok(r.l>=-20&&r.r<=r.w+20,JSON.stringify(r))});
     await ok('cuerda · la foto se abre y el foco vuelve a ella',async()=>{await page.keyboard.press('Enter');assert.equal(await page.locator('dialog h3').innerText(),'Mesas puestas para una boda');await page.keyboard.press('Escape');await page.waitForFunction(()=>document.activeElement?.dataset?.lcItem==='m8',null,{timeout:3000})});
     await ok('cuerda · arrastrar con el ratón la mueve y no abre ninguna foto',async()=>{const b=await page.evaluate(()=>{const r=[...document.querySelectorAll('.lc-photo')].map(p=>p.getBoundingClientRect()).find(r=>r.left>60&&r.right<innerWidth-300);return {x:r.left+r.width/2-400,y:r.top,height:r.height}}),x0=await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft);await page.mouse.move(b.x+400,b.y+b.height*.45);await page.mouse.down();for(let i=1;i<=8;i++)await page.mouse.move(b.x+400+i*30,b.y+b.height*.45);await page.mouse.up();await sleep(80);assert.ok(await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft)<x0-150);assert.equal(await page.locator('dialog[open]').count(),0)});
     await ok('cuerda · fuera de pantalla no gasta',async()=>{await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>!ecRope.state().running&&!ecRope.state().seen,null,{timeout:4000})});
+    await ok('cuerda · pared fija al recorrer, dos pinzas y vuelta en inglés',async()=>{
+      const result=await page.evaluate(async()=>{
+        const scroll=document.querySelector('.lc-scroll'),rope=document.querySelector('.lc-rope');
+        const x=rope.getBoundingClientRect().left,photo=document.querySelector('.lc-photo'),before=photo.getBoundingClientRect().left;
+        scroll.scrollLeft=0;
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+        const fixed=rope.getBoundingClientRect().left===x&&getComputedStyle(scroll).backgroundImage.includes('pared.webp');
+        const moved=Math.abs(photo.getBoundingClientRect().left-before)>50;
+        document.documentElement.lang=document.documentElement.dataset.locale='en';
+        const r=RestaurantCuerda.render([{title:'Sample',text:'Test',pegs:2}]);document.body.append(r.node);
+        await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+        const [a,b]=r.node.querySelectorAll('.lc-release'),button=r.node.querySelector('.lc-photo');
+        a.click();const one=a.hidden&&!b.hidden&&!r.node.querySelector('[data-fallen]');
+        b.click();const fallen=button.getAttribute('aria-label');
+        button.click();const restored=!a.hidden&&!b.hidden;r.destroy();
+        return {fixed,moved,one,fallen,restored};
+      });
+      assert.deepEqual(result,{fixed:true,moved:true,one:true,fallen:'Hang back up · Sample',restored:true});
+    });
     await ok('cuerda · quitarla no deja nada detrás',async()=>{await page.evaluate(()=>ecRope.destroy());assert.equal(await page.locator('.lc').count(),0);assert.deepEqual(z.errors,[])});await z.ctx.close();
     const s=await lab({reduced:true});await ok('cuerda · con «reducir movimiento» se ve igual y no se mueve',async()=>{await s.page.locator('.lc').scrollIntoViewIfNeeded();await s.page.waitForFunction(()=>ecRope.state().textured);const a=await s.page.locator('.lc-item').evaluateAll(l=>l.map(x=>x.style.transform));await sleep(600);const b=await s.page.locator('.lc-item').evaluateAll(l=>l.map(x=>x.style.transform));assert.deepEqual(a,b);assert.ok(a.every(Boolean));assert.equal((await s.page.evaluate(()=>ecRope.state())).running,false)});await s.ctx.close();
     for(const [w,n] of [[390,8],[320,8],[1280,1],[1280,2]]){const m=await lab({w,h:844},`?n=${n}`);await m.page.locator('.lc').scrollIntoViewIfNeeded();await m.page.waitForFunction(()=>ecRope.state().textured);await sleep(1500);await ok(`${w} px con ${n} · la página no se desborda, el texto se lee y la foto no se corta por abajo`,async()=>{const r=await m.page.evaluate(()=>{const L=document.querySelector('.lc-line').getBoundingClientRect();return {over:document.documentElement.scrollWidth-innerWidth,low:Math.max(...[...document.querySelectorAll('.lc-photo')].map(p=>p.getBoundingClientRect().bottom))-L.bottom,font:Math.min(...[...document.querySelectorAll('.lc-title,.lc-meta')].map(t=>parseFloat(getComputedStyle(t).fontSize))),go:document.querySelector('.lc-next').hidden}});assert.ok(r.over<=0&&r.low<0&&r.font>=18,JSON.stringify(r));if(n<3)assert.equal(r.go,true,'sin nada que recorrer no hay flechas')});await shot(m.page,`cuerda-${w}-${n}`);await m.ctx.close()}

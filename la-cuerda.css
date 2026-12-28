@@ -1,12 +1,12 @@
 /* La Cuerda de la Casa (28/12/2026, lote B). Ver docs/LA-CUERDA-Y-LA-ENTRADA.md */
 .lc{position:relative;--lc-card:220px;color:#2b2119;isolation:isolate}
 .lc *{box-sizing:border-box}
-.lc-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;background:#d9cbb4;cursor:grab}
+.lc-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;background:#d9cbb4 url(assets/biblioteca/entrada-cuerda/pared.webp) 0 0/auto 100% repeat-x;cursor:grab}
 .lc-scroll::-webkit-scrollbar{display:none}
 .lc-scroll:focus-visible{outline:3px solid #7a4a12;outline-offset:-3px}
 .lc.is-drag .lc-scroll{cursor:grabbing}.lc.is-drag .lc-photo{pointer-events:none}
-/* la pared va con la cuerda: es la cámara la que se mueve */
-.lc-line{position:relative;min-width:100%;min-height:calc(var(--lc-card)*2);background:#d9cbb4 url(assets/biblioteca/entrada-cuerda/pared.webp) 0 0/auto 100% repeat-x;user-select:none;-webkit-user-select:none}
+/* Pared fija detrás de la lista */
+.lc-line{position:relative;min-width:100%;min-height:calc(var(--lc-card)*2);user-select:none;-webkit-user-select:none}
 .lc-rope{position:absolute;top:0;pointer-events:none}
 .lc-nail{position:absolute;width:calc(var(--lc-card)*.095);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(3px 6px 4px rgba(52,30,10,.5));pointer-events:none}
 .lc-list{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
@@ -27,10 +27,16 @@
 .is-note .lc-title{margin-top:0}.is-note .lc-text{margin-top:.25em}
 .lc-photo.is-note{padding:calc(var(--lc-card)*.16) calc(var(--lc-card)*.09) calc(var(--lc-card)*.09)}
 .lc-peg{position:absolute;width:calc(var(--lc-card)*.078);height:auto;left:calc(var(--lc-card)*-.039);bottom:calc(var(--lc-card)*-.085);filter:drop-shadow(3px 5px 3px rgba(52,30,10,.42));pointer-events:none}
-.lc-go{all:unset;box-sizing:border-box;position:absolute;z-index:2;bottom:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#2b2119;color:#fff8ec;font:400 30px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 12px rgba(40,22,6,.35)}
+.lc-go{all:unset;box-sizing:border-box;position:absolute;z-index:2;bottom:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--studio-ink,#2b2119);color:var(--studio-paper,#fff8ec);font:400 30px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 12px rgba(40,22,6,.35)}
 .lc-go span{transform:translateY(-3px)}
 .lc-go:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #7a4a12}
 .lc-go[hidden]{display:none}.lc-go:disabled{opacity:.35;cursor:default}
 .lc-prev{right:74px}.lc-next{right:16px}
 @media (prefers-reduced-motion:reduce){.lc-item{will-change:auto}}
 @media (forced-colors:active){.lc-photo{border:1px solid}}
+.lc-release{position:absolute;font-size:var(--lc-card);top:0;transform:translate(-50%,-68%);width:44px;height:60px;border:0;background:transparent;padding:0;cursor:pointer;pointer-events:auto}
+.lc-release .lc-peg{left:50%;bottom:0;transform:translateX(-50%)}
+.lc-release:focus-visible{outline:3px solid var(--studio-accent,#734a26)}
+.lc-loose .lc-photo{box-shadow:2px 6px 9px #24160463}
+.lc-item[data-fallen] .lc-photo::after{content:attr(aria-label);font:600 14px/1.3 system-ui;background:var(--studio-ink,#251b13);color:white;padding:6px;position:absolute;bottom:0;left:0;right:0}
+@media(prefers-reduced-motion:no-preference){.lc-item.lc-loose{transition:transform .48s cubic-bezier(.45,.02,.8,1.22)}}
