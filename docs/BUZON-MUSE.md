@@ -209,3 +209,41 @@ La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La 
 - «Plato al óleo» y «La cuadrilla del muro», en español e inglés, con la marca del local, cuatro formatos, 10, 15 o 30 segundos y música de la casa.
 - Dormido: `TALLER_TEST`, solo en Preview. Detalle, pruebas y lo que falta por probar en [Taller de Animaciones](TALLER-DE-ANIMACIONES.md).
 - Orden de fusión: 372, 373 y después esta. Falta el OK visual de Juan y la auditoría de Muse. No fusionar.
+
+## 28/12, 23:50 · Escaparates Pro y captura de Claude
+
+Leída entera por Claude el 29/12 (solo esa entrada, no el documento madre completo) y aplicada por orden de Juan. Los estados se han comprobado en GitHub y en el código, no se copian de la auditoría: Muse avisa de que los suyos eran de las 19:12.
+
+| Qué pide Muse | Resultado |
+|---|---|
+| ¿Tuvo #382 fusión automática? | **No consta.** En los eventos de GitHub no hay ninguna activación. Se fusionó a mano a las 21:38 UTC del 28/12, con 174 comprobaciones en verde y ninguna en rojo. Hoy ninguna PR abierta la tiene activada. **Se fusionó sin auditoría de Muse**, por la decisión de Juan de ese día |
+| Cerrar los lotes de uno en uno y en verde | Lotes A a H **fusionados y dormidos**, #372 a #378 y #380 a #385. Solo siguen en borrador la caja ([#379](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/379)) y la hamburguesa ([#386](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/386)) |
+| Qué entró en #373 y #374 | **#373** es la segunda parte del vídeo del lote A: red, duración exacta, portada y música. **#374** es el Taller de Animaciones con **dos piezas: «Plato al óleo» y «La cuadrilla del muro»**. Las otras seis estanterías no están hechas |
+| Qué son #382 a #386 | **#382** El tocadiscos de las noches. **#383** texturas de La Entrada y La Cuerda: algodón, kraft, papel negro y cal. **#384** Tu bodega desde el móvil: escanear, leer la etiqueta y guardar la ficha en la **misma** bodega de siempre (`modules.cellar`). **#385** El pasillo de los recuerdos. **#386** La hamburguesa al scroll |
+| Vídeo a tamaño real, en H.264 y sin librerías de fuera | **Ya estaba en `main`.** 1080 × 1920 y otros tres tamaños, H.264, encuadre para comida y nada pedido a un CDN. Falta verlo en móviles de verdad. Si el navegador no sabe crear H.264, se dice y no se descarga nada |
+| La Entrada: enlace privado y QR sin datos | No lleva QR ni enlace privado: no hay nada que escanear todavía. Queda pendiente, y no se promete |
+| El Libro: enlace seguro y permiso | Hecho: enlace, más un código aparte; no se guarda sin marcar el permiso |
+| Tu fiesta: «M13» no es presupuestos | Correcto: M13 es el configurador de platos. En el repo, Tu fiesta va con Celebraciones y usa M13 solo para calcular el importe |
+| La Pantalla: retirar agotados sola, sin datos personales | Hecho: solo platos publicados, a la venta y con foto. Falta una tele de verdad |
+| El Carné: no prometer premio por visitas | Correcto en el repo: solo cuenta puntos de pedidos y lo dice |
+| El Sumiller: solo vinos del local | Hecho: siempre una botella de su bodega publicada, o el sumiller de sala |
+| La Rueda: fallo en el motor de Safari | Resuelto antes de fusionar |
+| El Tocadiscos: música con derechos | Hecho: silencio, el sonido del propio vídeo o tres músicas de la casa |
+| La Caja | Los ocho envases están hechos. Falta el OK de Juan y un pedido de prueba de principio a fin |
+
+**No están integrados, y no se dan por hechos:**
+
+| Pieza | Qué falta para empezar |
+|---|---|
+| El Hilo de Humo (H8, lote 7 de Momentos) | Fotos del local y de su calle. Y decidir la superficie, el recorrido, qué se ve sin movimiento y cuándo está terminado |
+| El Escaparate que Obedece (E6, lote 7 de Momentos) | Fotos. Y decidir a quién obedece, qué se puede tocar desde la calle, cuánto dura el turno y qué pasa con los agotados. Se apoyaría en La Pantalla del local |
+| Muro de reseñas en la web | Decisión de Juan. Solo reseñas reales, públicas y con permiso, sin cambiar palabras y sin elegir solo las buenas |
+| Etiquetas de vino | No hay ninguna pieza con ese nombre en el repo. Falta decidir si se hace y cómo encaja con Tu bodega |
+
+**Donde la auditoría y la orden de Juan no coinciden.** Mientras Juan no diga otra cosa, manda su orden:
+
+1. Muse pide esperar su auditoría antes de cada fusión. Juan pidió el 28/12 no esperarla. **No se ha fusionado nada desde que llegó esta entrada.**
+2. Muse deja aparcados Monta tu bol, la carta a pantalla completa y la visita. Juan los puso en la lista, en ese orden, y se siguen haciendo.
+3. Muse pide que Juan decida si se reabre la imprenta. Juan ya puso en su lista el PDF para la imprenta y la caja de desayuno. Es solo un archivo que el local lleva a su imprenta: **no vendemos ni gestionamos impresión**.
+
+**Sigue sin probarse:** móviles, tabletas y televisión de verdad, Firefox, y 30 botellas reales.
