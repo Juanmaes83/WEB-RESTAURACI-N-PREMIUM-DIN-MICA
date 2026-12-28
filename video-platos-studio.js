@@ -15,6 +15,8 @@
   ${R} label.vps-f{flex-direction:column;align-items:stretch;gap:4px;flex:1 1 200px;min-width:0;min-height:0}
   ${R} input[type=checkbox]{width:22px;height:22px;margin:0;flex:none}
   ${R} input[type=text],${R} select,${R} textarea{font:16px/1.4 system-ui;min-height:44px;width:100%;min-width:0;margin:0;padding:10px;border:1px solid #17140f;border-radius:0;background:#fff;color:#17140f;box-sizing:border-box}
+/* Safari de Mac no respeta la altura mínima de un desplegable suyo: se quita su aspecto y se pone la flecha */
+${R} select{appearance:none;-webkit-appearance:none;min-height:44px;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:7px 7px;background-position:right 20px center,right 13px center;background-repeat:no-repeat}
   ${R} textarea{min-height:120px;resize:vertical}
   ${R} .vps-btn{font:600 15px/1.2 system-ui;min-height:44px;padding:0 16px;border:1px solid #17140f;border-radius:0;background:transparent;color:#17140f;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;box-sizing:border-box}
   ${R} .vps-btn[aria-pressed=true],${R} .vps-btn.vps-main{background:#17140f;color:#fff}${R} .vps-btn:disabled{opacity:.45;cursor:default}
