@@ -4,7 +4,7 @@ Orden de Juan del 28/12: todos los motions, portadas y mejoras tienen que estar 
 
 | Dónde | Qué hay |
 |---|---|
-| **Efectos para tu web** · los primeros de la barra | «Hero de portada»: 19 portadas. «Momentos»: 20 escenas. «Carta Viva»: 4 estilos. «Motion»: 14 coreografías de platos, los movimientos de cada sección, ruta dorada, comparar platos y carta apilada. |
+| **Efectos para tu web** · los primeros de la barra | «Hero de portada»: 19 portadas. «Momentos»: 20 escenas. «Carta Viva»: 4 estilos. «Katana Viva»: portada y carta de corte, con 2 pieles. «Motion»: 14 coreografías de platos, los movimientos de cada sección, ruta dorada, comparar platos y carta apilada. |
 | **Escaparates de la carta** | Carta sincronizada, Muro, Arma tu plato, Bodega, Emplatado, Proceso, Obrador, Horno, Kebab, Destapar, Cinta, Mesa giratoria, Superficie, Rayos X, Lupa, Luz, Medidor, Anatomía, Visita 2.5D y Memorias. |
 | **Empezar** | Galería (37 ejemplos), Biblioteca y Proyecto. |
 | **Tu restaurante** | Marca, Contenido, Media, Platos, Productores, Visita, Idiomas & Story y SEO · GEO. |
@@ -13,7 +13,7 @@ Orden de Juan del 28/12: todos los motions, portadas y mejoras tienen que estar 
 
 ## Qué cambia
 
-- Con los efectos despiertos, sus cuatro pestañas son las primeras de la barra y se ven al abrir el Studio. Antes eran las últimas de 42.
+- Con los efectos despiertos, sus cinco pestañas son las primeras de la barra y se ven al abrir el Studio. Antes eran las últimas de 42.
 - «Motion» sale de «Ajustes» y pasa a «Efectos para tu web».
 - Cada efecto dice en una línea qué es, y el buscador también encuentra por esa frase.
 - Dormidos (Producción), el orden de la barra no cambia.

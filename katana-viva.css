@@ -1,0 +1,99 @@
+/* Katana Viva · portada y carta. Todo vive dentro de .kv: no toca el resto de la web. Ver docs/KATANA-VIVA.md */
+.kv-publica{margin:0;padding:0;max-width:none;width:100%;position:relative;z-index:1}
+main .hero[hidden]{display:none!important}
+/* si el local tiene además un hero o una carta de otro motor, Katana los tapa sin borrarlos */
+.kv-on-hero .hp-root,.kv-on-carta .cp-public{display:none!important}
+.kv{--fondo:#0e0b08;--tinta:#f3ebdf;--suave:#c4b6a1;--acento:#d8b583;--sobre:#17110a;--raya:rgba(216,181,131,.28);--titular:"Shippori Mincho",Georgia,serif;--peso:500;
+  background:var(--fondo);color:var(--tinta);font:400 17px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;position:relative;overflow:hidden;text-align:left}
+.kv[data-skin=ninja]{--fondo:#0a0712;--tinta:#fff;--suave:#c9c2d8;--acento:#62eaf2;--sobre:#06131a;--raya:rgba(98,234,242,.26);--titular:"Dela Gothic One",Impact,sans-serif;--peso:400}
+.kv *,.kv *::before,.kv *::after{box-sizing:border-box}
+.kv :is(p,ul,ol,h1,h2){margin:0;padding:0}.kv :is(ul,ol){list-style:none}.kv [hidden]{display:none!important}
+.kv :is(a,button):focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.kv-boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;font:700 17px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--acento);background:var(--acento);color:var(--sobre);border-radius:0;letter-spacing:0;text-transform:none;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.kv-boton-2{background:transparent;color:var(--tinta);clip-path:none;border-color:currentColor}
+.kv-boton:hover{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.kv-acciones{display:flex;flex-wrap:wrap;gap:12px}
+.kv-mando{min-height:44px;padding:0 4px;font:500 16px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif;background:none;border:0;color:var(--tinta);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;letter-spacing:0;text-transform:none}
+.kv-luz{position:absolute;left:0;top:0;mix-blend-mode:screen;pointer-events:none;max-width:none;height:auto;transform-origin:50% 100%}
+
+/* ───── portada ───── */
+.kv-hero{height:100vh;height:100svh;min-height:600px;isolation:isolate}
+.kv-art{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.kv-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--fondo) 0,transparent 46%),linear-gradient(0deg,var(--fondo) 0,transparent 34%)}
+.kv-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:74% 50%;will-change:transform}
+.kv-far{filter:blur(16px) brightness(.5);opacity:0}
+.kv-pieza,.kv-plato,.kv-hoja{position:absolute;left:0;top:0;will-change:transform}
+.kv-pieza{filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))}
+.kv-pieza i{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.kv-plato{visibility:hidden}.kv-plato img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 30px 34px rgba(0,0,0,.65))}
+.kv-plato[data-framed="1"] img{object-fit:cover;clip-path:polygon(0 10%,100% 0,100% 90%,0 100%)}
+.kv-hoja{height:auto;max-width:none;opacity:0;filter:drop-shadow(0 16px 14px rgba(0,0,0,.5))}
+.kv-luz-corte{position:absolute;left:0;top:0;height:0}
+.kv-luz-corte i{position:absolute;inset:-1.5px 0 auto;height:3px;transform-origin:0 50%;opacity:0;background:linear-gradient(90deg,transparent,#fff 18%,#fff 82%,transparent);box-shadow:0 0 18px 3px color-mix(in srgb,var(--acento) 80%,transparent),0 0 60px 8px color-mix(in srgb,var(--acento) 45%,transparent)}
+.kv-copy{position:absolute;z-index:2;left:clamp(20px,5vw,84px);top:calc(var(--kv-off) + clamp(28px,11vh,120px));width:min(46vw,760px);pointer-events:none}
+.kv-copy .kv-acciones{margin-top:clamp(20px,3.4vh,34px)}.kv-copy a{pointer-events:auto}
+.kv .kv-marca{font-family:var(--titular);font-weight:var(--peso);font-size:110px;line-height:.98;letter-spacing:-.015em;color:var(--tinta);text-transform:none;text-wrap:balance}
+.kv-marca span{display:inline-block}
+.kv-pie{position:absolute;z-index:2;left:clamp(20px,5vw,84px);right:clamp(20px,5vw,84px);bottom:clamp(20px,4.4vh,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:end;pointer-events:none}
+.kv-pie button{pointer-events:auto}
+.kv-firma{grid-row:1/3;max-width:36rem}.kv-firma-t{color:var(--suave)}
+.kv-firma-n{font-size:clamp(20px,2vw,27px);line-height:1.25}.kv-firma-n strong{font-weight:500}.kv-firma-n span{color:var(--acento);margin-left:.5em;white-space:nowrap}
+.kv-firma small{display:block;font-size:15px;color:var(--suave);margin-top:4px}
+.kv-golpes{display:flex;gap:20px;justify-content:flex-end;color:var(--suave)}
+.kv-golpes li{padding-top:8px;border-top:2px solid var(--raya);transition:color .3s,border-color .3s}.kv-golpes li[data-on="1"]{color:var(--tinta);border-color:var(--acento)}
+.kv-mandos{display:flex;gap:22px;justify-content:flex-end}
+.kv-pista{position:absolute;z-index:2;left:65.5%;bottom:clamp(110px,18vh,170px);transform:translateX(-50%);color:var(--tinta);pointer-events:none;text-shadow:0 1px 10px #000}
+.kv-hero[data-calm="1"] .kv-pista{display:none}
+/* el corte sigue hacia abajo: su línea cierra la portada y abre la sección siguiente */
+.kv-hero::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:2px;background:var(--acento);transform:scaleX(var(--kv-corte,0));transform-origin:0 50%}
+@media (max-width:819px){
+  .kv-hero{min-height:620px}.kv-bg{object-position:76% 50%}
+  .kv-art::after{background:linear-gradient(180deg,var(--fondo) 0,transparent 30%),linear-gradient(0deg,var(--fondo) 12%,transparent 52%)}
+  .kv-copy{width:auto;right:20px;top:calc(var(--kv-off) + 20px);bottom:0;display:flex;flex-direction:column}
+  .kv-copy .kv-acciones{position:absolute;left:0;right:0;bottom:126px;margin:0;gap:10px}.kv-copy .kv-boton{flex:1;padding:0 12px}
+  .kv-pie{grid-template-columns:auto 1fr;gap:4px 16px;bottom:14px}.kv-firma{grid-row:auto;grid-column:1/-1;position:absolute;left:0;right:0;bottom:182px}
+  .kv-mandos{gap:16px}.kv-golpes{gap:14px;justify-content:flex-start;align-self:center}
+  .kv-pista{left:50%;bottom:200px}}
+
+/* ───── carta ───── */
+.kv-carta{padding:clamp(44px,8vh,96px) clamp(20px,5vw,84px) clamp(56px,10vh,120px);overflow:clip}
+.kv-cab{display:flex;align-items:end;justify-content:space-between;gap:20px;max-width:1080px;margin:0 auto}
+.kv .kv-titulo{font-family:var(--titular);font-weight:var(--peso);font-size:clamp(46px,7vw,96px);line-height:1;letter-spacing:-.015em;color:var(--tinta);text-transform:none}
+.kv-cats{position:sticky;top:var(--kv-off);z-index:4;display:flex;gap:6px 30px;max-width:1080px;margin:clamp(18px,3vh,32px) auto 0;padding:10px 0 0;background:var(--fondo);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--raya)}
+.kv-cat{position:relative;flex:none;min-height:52px;padding:0 30px 0 0;font:500 19px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif;background:none;border:0;border-radius:0;color:var(--suave);cursor:pointer;letter-spacing:0;text-transform:none}
+.kv-cat[aria-pressed=true]{color:var(--tinta)}
+.kv-sello{position:absolute;left:0;right:30px;bottom:0;height:4px;background:var(--acento);transform:scaleX(0);transform-origin:0 50%}
+.kv-cat[aria-pressed=true] .kv-sello{transform:none}.kv-cat[data-hit="1"][aria-pressed=true] .kv-sello{animation:kv-trazo .5s cubic-bezier(.7,0,.1,1)}
+.kv-estrella{position:absolute;right:-4px;top:-1px;width:36px;height:36px;max-width:none;opacity:0;filter:drop-shadow(0 3px 2px rgba(0,0,0,.8)) brightness(1.35)}
+.kv-cat[aria-pressed=true] .kv-estrella{opacity:1;transform:rotate(18deg)}.kv-cat[data-hit="1"][aria-pressed=true] .kv-estrella{animation:kv-clava .42s cubic-bezier(.2,.9,.2,1)}
+@keyframes kv-trazo{from{transform:scaleX(0)}}
+@keyframes kv-clava{0%{opacity:0;transform:rotate(-340deg) scale(2)}60%{opacity:1;transform:rotate(24deg) scale(.9)}100%{transform:rotate(18deg)}}
+.kv .kv-lista{max-width:1080px;margin:0 auto}
+.kv-fila{--c:0px;border-bottom:1px solid var(--raya);padding:8px 0 20px}
+.kv-nombre{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:20px;width:100%;min-height:56px;padding:12px 0 4px;background:none;border:0;border-radius:0;color:var(--tinta);text-align:left;cursor:pointer;font:500 17px/1.3 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.kv-nom{position:relative;font-family:var(--titular);font-weight:var(--peso);font-size:clamp(25px,3.1vw,40px);line-height:1.18;min-width:0;overflow-wrap:anywhere}
+.kv[data-skin=ninja] .kv-nom{font-size:clamp(22px,2.6vw,34px)}
+.kv-nombre:hover .kv-nom{color:var(--acento)}
+/* el nombre partido: dos mitades del mismo texto, solo mientras dura el corte */
+.kv-fila[data-cut="1"] .kv-nom{color:transparent!important}
+.kv-fila[data-cut="1"] .kv-nom::before,.kv-fila[data-cut="1"] .kv-nom::after{content:attr(data-t);position:absolute;inset:0;color:var(--tinta)}
+.kv-fila[data-cut="1"] .kv-nom::before{clip-path:polygon(-5% -20%,105% -20%,105% 36%,-5% 64%);transform:translate(calc(var(--c) * -.8),calc(var(--c) * -.5))}
+.kv-fila[data-cut="1"] .kv-nom::after{clip-path:polygon(-5% 64%,105% 36%,105% 120%,-5% 120%);transform:translate(calc(var(--c) * .8),calc(var(--c) * .5))}
+.kv-corte{position:absolute;left:-2%;right:-2%;top:50%;height:2px;opacity:0;pointer-events:none;transform:rotate(-1.2deg) scaleX(var(--f,0));transform-origin:0 50%;background:linear-gradient(90deg,transparent,#fff 14%,#fff 86%,transparent);box-shadow:0 0 16px 2px var(--acento)}
+.kv-fila[data-cut="1"] .kv-corte{opacity:var(--fo,0)}
+.kv-precio{flex:none;font-size:19px;font-weight:500;color:var(--acento)}
+.kv-datos{max-width:62ch;color:var(--suave)}.kv-datos p+p{margin-top:2px}.kv-alergenos{font-size:16px}.kv-marca-plato{color:var(--acento)}
+.kv-escena{overflow:hidden;height:0}
+.kv-cuadro{position:relative;overflow:hidden;margin:6px 0 14px;clip-path:polygon(0 18px,100% 0,100% calc(100% - 18px),0 100%)}
+.kv-fondo{position:absolute;inset:-6%;width:112%;height:112%;max-width:none;object-fit:cover;filter:blur(12px) brightness(.62)}
+.kv-comida{position:absolute;left:0;top:0;will-change:transform}
+.kv-comida i{position:absolute;inset:0}.kv-comida img{width:100%;height:100%;max-width:none;object-fit:contain;display:block;filter:drop-shadow(0 18px 20px rgba(0,0,0,.6))}
+.kv-comida[data-framed="1"] img{object-fit:cover}
+.kv-palillos{position:absolute;left:0;top:0;height:auto;max-width:none;filter:drop-shadow(0 12px 10px rgba(0,0,0,.55))}
+.kv-filo{position:absolute;left:0;top:0;width:120%;height:2px;transform-origin:50% 50%;background:linear-gradient(90deg,transparent,#fff 20%,#fff 80%,transparent);box-shadow:0 0 18px 3px var(--acento)}
+.kv-nota{font-size:15px;color:var(--suave);margin-bottom:12px!important}.kv-escena .kv-acciones{padding:4px 4px 16px}
+.kv-escena .kv-boton:focus-visible{outline-offset:-5px;outline-color:var(--fondo)}.kv-escena .kv-boton-2:focus-visible{outline-color:var(--acento)}
+@media (max-width:560px){.kv-escena .kv-boton{flex:1 1 auto;padding:0 14px}.kv-cats{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;gap:6px 14px}.kv-nombre{gap:14px}.kv-precio{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.kv *{animation:none!important;transition:none!important}}
+.kv[data-calm="1"] *{animation:none!important;transition:none!important}

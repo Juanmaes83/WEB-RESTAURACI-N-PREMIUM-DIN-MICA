@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Katana Viva · ensayo</title>
+<style>
+body{margin:0;background:#0e0b08;color:#f3ebdf;font:16px/1.4 system-ui,sans-serif}
+#gate{padding:24px}
+#bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 14px;background:#fff;color:#111}#bar[hidden]{display:none}
+#bar strong{font-weight:600}#bar label{display:flex;gap:6px;align-items:center;min-height:44px}
+#bar select{font:inherit;min-height:44px;padding:0 8px;background:#fff;color:inherit;border:1px solid #111}#bar input{width:20px;height:20px}
+@media (max-width:760px){#bar{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}#bar>*{flex:none}}
+#toast{position:fixed;left:14px;right:14px;bottom:14px;z-index:9;padding:14px 16px;background:#fff;color:#111;max-width:460px;margin:auto}
+</style>
+</head>
+<body>
+<!-- Katana Viva (28/12/2026): página de ensayo de la portada «El Corte del Samurái» y la «Carta Ninja», con sus dos pieles
+     (?piel=samurai|ninja&local=sushi|ramen|izakaya&armas=sin|metafora|completo). Dentro del Studio lee el proyecto abierto; suelta, cartas FICTICIAS.
+     DORMIDA: solo se enseña si /api/quotes responde katana-status enabled:true (KATANA_TEST=1, nunca en Producción).
+     Nada de lo que se pulsa aquí envía pedidos, reservas ni datos. Ver docs/KATANA-VIVA.md -->
+<div id="gate" role="status">Cargando…</div>
+<div id="bar" hidden><strong>Ensayo · carta y precios ficticios</strong>
+  <label>Piel <select id="piel"></select></label><label>Local <select id="local"></select></label><label>Armas <select id="armas"></select></label>
+  <label>Intensidad <select id="int"><option value="0">Sutil</option><option value="1" selected>Media</option><option value="2">Alta (solo neón)</option></select></label>
+  <label><input type="checkbox" id="per" checked>Personaje</label><label><input type="checkbox" id="son">Sonido</label></div>
+<main hidden><div id="hero"></div><div id="carta"></div></main>
+<div id="toast" role="status" hidden></div>
+<script src="./carta-pop.js"></script>
+<script src="./katana-viva.js"></script>
+<script>
+const L='assets/biblioteca/',D=(id,category,name,price,short,allergens,image)=>({id,category,name,price,short,allergens:allergens&&allergens+' (DEMO)',image:image?L+image+'.webp':'',enabled:true});
+/* cartas FICTICIAS de ensayo: nombres, precios y alérgenos inventados */
+window.KATANA_DEMO={
+  sushi:{brand:{name:'Barra Nueve'},dishes:[
+    D('s1','Nigiris','Nigiri de salmón','7,50 €','Dos piezas. Salmón y arroz avinagrado.','Pescado','sushi/nigiri-salmon'),D('s2','Nigiris','Nigiri de atún rojo','9 €','Dos piezas. Atún rojo y arroz avinagrado.','Pescado','sushi/nigiri-atun'),D('s3','Nigiris','Gunkan de huevas','10 €','Huevas de salmón envueltas en alga.','Pescado','sushi/gunkan-ikura'),
+    D('s4','Rollos y sashimi','Uramaki de cangrejo','13,50 €','Cangrejo, aguacate y sésamo. Siete piezas.','Crustáceos, sésamo','sushi/uramaki-california'),D('s5','Rollos y sashimi','Sashimi variado','19 €','Salmón, atún y pescado blanco.','Pescado','sushi/sashimi'),D('s6','Rollos y sashimi','Maki de pepino','6 €','Seis piezas.','','sushi/maki-pepino'),
+    D('s7','Calientes','Gyozas a la plancha','8,50 €','Cinco piezas, de cerdo y cebolleta.','Gluten, soja','asiatico-compartir/gyozas'),D('s8','Calientes','Tempura de langostinos','14 €','Con salsa para mojar.','Gluten, crustáceos','asiatico/tempura-langostinos'),
+    D('s9','Postres','Mochis helados','7 €','Tres sabores.','Lácteos','asiatico/mochi'),D('s10','Postres','Fruta de la semana','Consultar','Pregunta cuál hay hoy.','','')]},
+  ramen:{brand:{name:'Caldo Bravo'},dishes:[
+    D('r1','Ramen','Ramen de cerdo','14,50 €','Fideos, panceta de cerdo, huevo, cebolleta y alga.','Gluten, huevo, soja',''),D('r2','Ramen','Pho de ternera','13,50 €','Fideos de arroz, ternera y hierbas.','Soja','internacional/pho-bo'),
+    D('r3','Para picar','Gyozas a la plancha','7,50 €','Cinco piezas, de cerdo y cebolleta.','Gluten, soja','asiatico-compartir/gyozas'),D('r4','Para picar','Edamame con sal','5 €','Se comen con los dedos.','Soja','asiatico-compartir/edamame'),
+    D('r5','Wok','Pad thai','12,50 €','Fideos de arroz salteados con cacahuete y lima.','Cacahuete, huevo, pescado','internacional/pad-thai'),D('r6','Wok','Arroz frito','10 €','Salteado con huevo y verduras.','Huevo, soja','asiatico-compartir/arroz-frito'),D('r7','Postres','Mochis helados','6,50 €','Tres sabores.','Lácteos','asiatico/mochi')]},
+  izakaya:{brand:{name:'Mesa Larga'},dishes:[
+    D('i1','Wok','Pad thai','13 €','Fideos de arroz salteados con cebolleta, cacahuete y lima.','Cacahuete, huevo, pescado','internacional/pad-thai'),D('i2','Wok','Pollo kung pao','13,50 €','Salteado con guindilla y cacahuete. Picante.','Cacahuete, soja','asiatico-compartir/pollo-kung-pao'),
+    D('i3','Al vapor','Siu mai','8 €','Cuatro piezas, de cerdo y gamba.','Gluten, crustáceos, soja',''),D('i4','Al vapor','Har gow','8,50 €','Cuatro piezas, de gamba.','Crustáceos','asiatico-compartir/har-gow'),
+    D('i5','Fríos','Poke de salmón','12,50 €','Salmón, arroz, aguacate y edamame.','Pescado, soja, sésamo','asiatico/poke-salmon'),D('i6','Postres','Mochis helados','6,50 €','Tres sabores.','Lácteos','asiatico/mochi')]}};
+(async()=>{
+  const $=id=>document.getElementById(id),V=window.KatanaViva,main=document.querySelector('main'),gate=$('gate');
+  /* aquí se pregunta también en localhost, como en las demás páginas de ensayo; cualquier error → apagado */
+  if(!(await V.serverOn(true))){main.remove();$('bar').remove();gate.textContent='Ensayo interno: no disponible en este entorno.';document.documentElement.dataset.katana='asleep';return}
+  let C=null;try{C=window.parent!==window&&window.parent.RestaurantStudioConfig||null}catch(e){}
+  const u=new URLSearchParams(location.search);
+  for(const [id,o,k] of [['piel',V.SKINS,'piel'],['local',V.LOCALS,'local'],['armas',V.WEAPONS,'armas']]){for(const [v,x] of Object.entries(o))$(id).append(new Option(x.name.split(':')[0],v));if(Object.hasOwn(o,u.get(k)||''))$(id).value=u.get(k);else if(id==='armas')$(id).value='metafora'}
+  if(u.get('sonido')==='1')$('son').checked=true;if(!C)$('bar').hidden=false;gate.remove();main.hidden=false;
+  let tt=0,h=null,c=null;const say=t=>{const b=$('toast');b.textContent=t;b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{b.hidden=true},4200)};
+  const book=()=>say('Ensayo: aquí se abriría la reserva. No se envía nada.');
+  async function draw(){
+    let project,raw;
+    if(C){project=C.snapshot();raw={...(project.modules?.katana||{}),enabled:true}}
+    else{const local=$('local').value;project=window.KATANA_DEMO[local];raw={enabled:true,skin:$('piel').value,local,armas:$('armas').value,intensity:+$('int').value,personaje:$('per').checked,sonido:$('son').checked,firma:{sushi:'s1',ramen:'r1',izakaya:'i1'}[local],calm:u.get('calma')==='1'}}
+    await V.styles();h?.destroy();c?.destroy();h=c=null;const s=V.settings(raw).surface;
+    if(s!=='carta')h=V.mountHero($('hero'),project,raw,{onReserve:book,menuHref:'#carta'});
+    if(s!=='hero')c=V.mountCarta($('carta'),project,raw,{actions:d=>[{id:'order',label:'Añadir al pedido',run:()=>say(`Ensayo: «${d.name}» añadido. No se envía ningún pedido.`)},{id:'reserve',label:'Reservar mesa',run:book}]});
+    window.katanaViva={hero:h,carta:c};document.documentElement.dataset.katana='awake';document.documentElement.dataset.katanaReady='1';
+  }
+  await draw();window.katanaRedraw=draw;$('bar').addEventListener('change',draw);
+})();
+</script>
+</body>
+</html>

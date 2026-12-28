@@ -1,6 +1,6 @@
-# Katana Viva · aprobada, no construida
+# Katana Viva · primer lote construido, dormido
 
-Resumen de la sección «Katana Viva» del documento madre, aprobada por Juan el 27/12/2026. **No está construida ni en Producción.** Empieza cuando Juan pase la línea de arranque. Si hay dudas, manda el documento madre.
+Resumen de la sección «Katana Viva» del documento madre, aprobada por Juan el 27/12/2026. **Primer lote construido el 28/12/2026** (orden de Juan de seguir con lo apuntado en el documento madre): portada y carta, con las dos pieles y su pestaña del Studio. **Dormido**: solo se ve en una Preview con `KATANA_TEST=1`; en Producción, nunca. Apta para Muse (08:59) y con el OK visual de Juan (09:10), en la PR #368. Falta probarla en móviles de verdad. Si hay dudas, manda el documento madre.
 
 **Conteo:** las 23 ideas de Momentos más esta familia son 24. No se mezcla con la tanda anterior (19 heroes WOW + Carta Viva = 20).
 
@@ -34,3 +34,35 @@ Superficie, piel, tipo de local, intensidad, nivel de armas, personaje, sonido (
 
 ## Hiperrealismo (decidido por Juan el 27/12)
 Hiperrealismo fotográfico en todo: comida, samurái o ninja, utensilios, fondos y rótulos de escena. Sin ilustración, manga, anime, bocadillos ni trazo dibujado. Esta regla manda sobre cualquier redacción anterior del documento madre.
+
+## Lo construido (28/12)
+
+| Pieza | Qué hace |
+|---|---|
+| **Portada «El Corte del Samurái»** | La barra en reposo, un corte de luz que separa el ingrediente, fuego o vapor, y el plato firma con su precio. Se ve sola una vez. Se corta con el dedo o el ratón, se salta y se repite. «Reservar» y «Ver carta» funcionan desde el primer instante y la página se desplaza siempre. |
+| **«Carta Ninja»** | La carta del local como lista de texto. Al pulsar un plato, su nombre se parte y sale la foto; al cerrar vuelve a ser texto. Seis gestos: corte, sushi, ramen (fideos y palillos), vapor, wok y postre. |
+| **Corte Silencioso** (`samurai`) | Barra de madera, luz baja y un corte lento. Nunca lleva la katana entera ni la intensidad alta. |
+| **Neón Ramen** (`ninja`) | Calle, lluvia y neón. Tres cortes rápidos. |
+| **Studio** | Pestaña «Katana Viva», entre los efectos de la web: dónde se ve, tipo de local, piel, plato firma, las tres palabras del corte, armas, intensidad, persona, sonido y modo tranquilo. Vista previa con la carta del proyecto abierto y lista de lo que falta. |
+
+**Verdad del local**
+- Solo se corta lo que el plato firma lleva escrito (salmón, cerdo o cebolleta). Si no lleva nada de eso, el corte es solo de luz.
+- Sin foto propia se enseña una orientativa solo si es ese mismo plato, y se dice. Si no la hay, solo texto.
+- Sin precio se lee «Consultar». Sin alérgenos escritos se lee «pregunta en sala». Los alérgenos siguen con revisión humana.
+- Ni una letra japonesa, ni sangre, ni procesos inventados.
+- «Sin armas» usa el cuchillo de cocina y la barra vacía: en la foto del maestro hay una katana envainada.
+
+**Archivos:** `katana-viva.js`, `katana-viva.css`, `katana-viva.html` (página de ensayo con tres cartas ficticias; admite `?piel=samurai|ninja&local=sushi|ramen|izakaya&armas=sin|metafora|completo&sonido=1&calma=1`), `katana-viva-studio.js`. Se guarda en `modules.katana`. Interruptor: `katana-status` en `server/commerce-http.mjs`. Usa los datos de carta de `carta-pop.js`.
+
+**Convivencia:** con Katana Viva puesta, el hero de portada elegido y la Carta Viva se ocultan, no se borran. Al quitarla vuelven, y también la portada y la carta de siempre.
+
+**Biblioteca:** 12 fotos en `assets/biblioteca/katana-viva` y 3 sonidos en `assets/biblioteca/sonidos`, con procedencia y en el catálogo.
+
+**Prueba:** `tests/katana-viva-e2e.mjs`, 71 comprobaciones en Chromium. Portada, carta y móvil también en WebKit (40). Control automático: `katana-viva.yml`.
+
+## Lo que falta o no entra en este lote
+- **Móviles de verdad.** Está probado en los motores de Chrome y de Safari, no en un iPhone ni en un Android reales. El documento madre lo pide antes de validar.
+- **Misión ligera** de la carta (era opcional): no construida.
+- **Nunchakus, mitades de mochi con su relleno y elementos de cómic:** no hay fotos hiperrealistas de los dos primeros y los de cómic los retira la regla de hiperrealismo.
+- **Más ingredientes para cortar** (atún, verduras, ternera): necesitan fotos nuevas.
+- Las letras vienen de Google Fonts, como las del resto de efectos.

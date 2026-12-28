@@ -1,5 +1,5 @@
 {
- "descripcion": "Sonidos generados con Higgsfield (Seed Audio, 27/12/2026). Postproceso propio: filtro de graves, nivel, costura del bucle fundida y MP3 mono a 96 kbps. No son grabaciones de un local real.",
+ "descripcion": "Sonidos generados con Higgsfield (Seed Audio, 27 y 28/12/2026). Postproceso propio: filtro de graves, nivel, costura del bucle fundida y MP3 mono a 96 kbps. No son grabaciones de un local real.",
  "herramientas": "Higgsfield CLI",
  "piezas": {
   "pan-crujiente": {
@@ -60,6 +60,42 @@
     "model": "seed_audio",
     "job": "68fe7d38-28f5-4d2d-9510-84af29d29244",
     "prompt": "Close-up foley recording of one single big crunchy bite into a toasted burger bun with crisp lettuce, one short crunch, no voice, no music, dry studio."
+   }
+  },
+  "corte-katana-suave": {
+   "archivo": "corte-katana-suave.mp3",
+   "es": "Un corte suave de cuchillo, muy limpio",
+   "en": "One clean soft knife slice",
+   "bytes": 10389,
+   "sha256": "28e9ae9d062d8e890bf7ee9503ceead9532cd9de3f8d0b12bb4a0b556cb1eda0",
+   "generacion": {
+    "model": "seed_audio",
+    "job": "b9d5d52f-113c-4837-8c8e-634941f1202e",
+    "prompt": "Close-up foley: one single soft clean slice of a very sharp Japanese kitchen knife through fresh fish on a wooden board, gentle steel whisper, one short stroke, then silence. No voice, no music, no clang, quiet room."
+   }
+  },
+  "vapor-ramen": {
+   "archivo": "vapor-ramen.mp3",
+   "es": "Vapor al destapar un caldo",
+   "en": "Steam from an opened broth",
+   "bytes": 39228,
+   "sha256": "ace4d5bc301681840f4a1a2178362086a6dbee5657a80a25cf4f615af1436ff8",
+   "generacion": {
+    "model": "seed_audio",
+    "job": "51c7d7d5-b68d-4134-873e-43642ee9b91e",
+    "prompt": "Close-up foley: lid lifted from a bowl of hot broth, soft puff of steam and gentle quiet simmer, three seconds. No voice, no music."
+   }
+  },
+  "sello-estrella": {
+   "archivo": "sello-estrella.mp3",
+   "es": "Un toque seco de acero en madera",
+   "en": "A dry tap of steel on wood",
+   "bytes": 10076,
+   "sha256": "5093e9ecf4f094da38ca290e93a85a497d81707f91661c24259565945cc1c822",
+   "generacion": {
+    "model": "seed_audio",
+    "job": "da03c42f-7017-41ca-8451-de1da228abc2",
+    "prompt": "Close-up foley: one single small dull tap of a steel piece set firmly into a thick wooden board, short and dry, then silence. No voice, no music."
    }
   }
  }
