@@ -1,6 +1,6 @@
 # Katana Viva · primer lote construido, dormido
 
-Resumen de la sección «Katana Viva» del documento madre, aprobada por Juan el 27/12/2026. **Primer lote construido el 28/12/2026** (orden de Juan de seguir con lo apuntado en el documento madre): portada y carta, con las dos pieles y su pestaña del Studio. **Dormido**: solo se ve en una Preview con `KATANA_TEST=1`; en Producción, nunca. Falta la auditoría de Muse y el OK visual de Juan. Si hay dudas, manda el documento madre.
+Resumen de la sección «Katana Viva» del documento madre, aprobada por Juan el 27/12/2026. **Primer lote construido el 28/12/2026** (orden de Juan de seguir con lo apuntado en el documento madre): portada y carta, con las dos pieles y su pestaña del Studio. **Dormido**: solo se ve en una Preview con `KATANA_TEST=1`; en Producción, nunca. Apta para Muse (08:59) y con el OK visual de Juan (09:10), en la PR #368. Falta probarla en móviles de verdad. Si hay dudas, manda el documento madre.
 
 **Conteo:** las 23 ideas de Momentos más esta familia son 24. No se mezcla con la tanda anterior (19 heroes WOW + Carta Viva = 20).
 

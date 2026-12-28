@@ -1,6 +1,6 @@
 # Momentos · lote 6: «Marca y oficio»
 
-27/12/2026. Sexto lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. Fusionado en #362 (`7c00511`) con la auditoría de Muse y el OK visual de Juan (27/12 22:56). En el Studio y en la web de cada local: rama `momentos/studio-6`, en borrador ([`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md)).
+27/12/2026. Sexto lote de las 23 ideas de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md). **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción. Fusionado en #362 (`7c00511`) con la auditoría de Muse y el OK visual de Juan (27/12 22:56). En el Studio y en la web de cada local: #365, fusionada el 28/12 (`9af3d28`) y dormida ([`MOMENTOS-EN-STUDIO.md`](MOMENTOS-EN-STUDIO.md)).
 
 Página de ensayo: `momentos-oficio.html` (`noindex`, datos ficticios). Ningún botón envía nada. `?pieza=cuchara|mundo|barra` enseña una sola pieza. Para ver cada caso: `?espacios=1|2`, `?historia=corta`, `?ano=2031` y `?webgl=0`.
 
