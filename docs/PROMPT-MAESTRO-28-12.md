@@ -50,14 +50,16 @@ Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con
 | C | Taller de Animaciones: plato al óleo y cuadrilla del muro | #374 | En `main` (`728de86`) |
 | D | Libro de tu celebración y Tu fiesta, antes de pagarla | #375 | En `main` (`8697a85`) |
 | E | La pantalla del local y Mientras esperas | #376 | En `main` (`9f0dbe8`) |
-| F1 | Pregúntale a tu restaurante | #377 | Con su OK. Entra al pasar todo en verde |
-| F2 | El carné vivo | #378 | Con su OK. Entra detrás de #377 |
-| F3 | La caja que se abre | #379 | **Con cambios.** Rehecha con ocho envases. Necesita su OK |
-| F4 | El sumiller de tres preguntas | #380 | **Con cambios.** Corregido: nunca acaba vacío. Necesita su OK |
-| F5 | La rueda de los años | #381 | Con su OK. Entra detrás de #378 |
-| F6 | El tocadiscos de las noches | #382 | Nuevo. Necesita su OK |
-| B, texturas | Algodón, kraft, papel negro, cal y cuerda que se aprecian | #383 | Nuevo. Necesita su OK |
-| G | Tu bodega desde el móvil | #384 | Nuevo. Necesita su OK y 30 botellas de verdad |
+| F1 | Pregúntale a tu restaurante | #377 | En `main` (`302fd5b`), con su OK |
+| F2 | El carné vivo | #378 | En `main` (`302fd5b`), con su OK |
+| F3 | La caja que se abre | #379 | **Con cambios.** Rehecha con ocho envases. Faltan dos por calcular. Necesita su OK |
+| F4 | El sumiller de tres preguntas | #380 | En `main` (`302fd5b`), con su OK |
+| F5 | La rueda de los años | #381 | En `main` (`302fd5b`), con su OK |
+| F6 | El tocadiscos de las noches | #382 | En `main` (`302fd5b`), con su OK |
+| B, texturas | Algodón, kraft, papel negro, cal y cuerda que se aprecian | #383 | En `main` (`302fd5b`), con su OK |
+| G | Tu bodega desde el móvil | #384 | En `main` (`302fd5b`), con su OK. Falta probarla con 30 botellas de verdad |
+| H | El pasillo de los recuerdos | #385 | Con su OK. Entra al pasar todo en verde |
+| I | La hamburguesa al scroll | En su rama | Imagen con su OK. La página necesita el suyo |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -70,7 +72,7 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 1 · Cerrar lo que está en borrador
 
-**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne todas las piezas (PR #372 a #384), encendidas solo en su Preview.
+**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne todas las piezas (PR #372 a #385 y la hamburguesa), encendidas solo en su Preview.
 
 - La página de entrada es `revision.html`: qué mirar en cada pieza, y un botón que copia la respuesta de Juan para pegársela a Claude.
 - Esa rama **no se fusiona**. Cada pieza va a `main` por su propio PR. Si cambia un PR, se trae a la rama y se vuelve a subir.
@@ -85,16 +87,16 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 2 · Terminar el Lote F
 
-1. **F4 · El sumiller de tres preguntas.** Construido y probado, en borrador, dormido con `SUMILLER_TEST`. Corregido tras la revisión de Juan: siempre recomienda una botella de la bodega publicada o manda al sumiller de sala. Falta su nuevo OK. Detalle en `docs/EL-SUMILLER.md`.
+1. **F4 · El sumiller de tres preguntas.** Fusionado en `main`, dormido con `SUMILLER_TEST`. Corregido tras la revisión de Juan: siempre recomienda una botella de la bodega publicada o manda al sumiller de sala. Con su OK. Detalle en `docs/EL-SUMILLER.md`.
    - Decisión: no hay un campo «agotado» nuevo en el vino. Manda la lista del Pedido (`modules.order.unavailable`), por copa y por botella.
-2. **F5 · La rueda de los años.** Construida y probada, en el PR #381, dormida con `RUEDA_TEST`. Con el OK visual de Juan. Detalle en `docs/LA-RUEDA-DE-LOS-ANOS.md`, en `escaparates/lote-f5-rueda`.
+2. **F5 · La rueda de los años.** Fusionada en `main`, dormida con `RUEDA_TEST`. Con el OK visual de Juan. Detalle en `docs/LA-RUEDA-DE-LOS-ANOS.md`.
    - Las presentaciones nuevas de Recuerdos se eligen con un solo campo, `modules.memories.extra`. El tocadiscos y el pasillo usan el mismo.
-3. **F6 · El tocadiscos de las noches.** Construido y probado, en el PR #382, dormido con `TOCADISCOS_TEST`. Falta el OK visual de Juan, con sonido. Que cada local suba su propia música necesita una migración de Producción.
+3. **F6 · El tocadiscos de las noches.** Fusionado en `main`, dormido con `TOCADISCOS_TEST`. Con el OK visual de Juan. Que cada local suba su propia música necesita una migración de Producción.
    - Cada portada es una noche de Class 23.
    - Empieza en silencio.
    - Al cambiar de disco se para el anterior y se libera el reproductor.
    - Sin audio, los recuerdos se siguen viendo.
-4. **Tu bodega desde el móvil.** Idea de Juan del 28/12. **La primera parte está construida**, en el PR #384, dormida con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`, en `escaparates/lote-g-bodega-movil`.
+4. **Tu bodega desde el móvil.** Idea de Juan del 28/12. **La primera parte está en `main`**, dormida con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`.
    - **Hecho:** escanear el código, buscarlo primero en su bodega y después en Open Food Facts, leer la etiqueta, revisar la ficha, guardar sin cobertura y marcar agotado.
    - **Repos estudiados con REA y SCULPT:** `zxing-wasm` 3.1.9 lee los códigos y se sirve desde casa. Tesseract.js, que ya estaba, lee la etiqueta. De Grocy se toma el recorrido, no el código, y no se repiten sus fallos. `html5-qrcode` se estudió. Quagga2, ZXing Browser, Medusa, Akeneo y Odoo no hacen falta ahora. Wikidata, más adelante.
    - **Falta:** 30 botellas reales en iPhone y en Android, apuntando por separado los códigos leídos y las fichas útiles; Excel y carta de vinos; existencias y lotes; y subir el tope de 24 vinos.
@@ -165,6 +167,7 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Se recorre fluido en un móvil medio y en los dos motores.
   - Con 5, 30 y 100 recuerdos solo se cargan las fotos cercanas.
   - La lista y el pasillo enseñan lo mismo.
+- **Estado, 28/12:** construido, en el PR #385, con el OK visual de Juan. Se fusiona en verde.
 - **Detalle:** `docs/PASILLO-DE-LOS-RECUERDOS.md`.
 
 #### 3.3 La hamburguesa al scroll
@@ -199,6 +202,7 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Sin WebCodecs se ven las fotos fijas.
   - Se ha probado a 390 y 768 px, en equipo lento, sin pantallas en blanco, en los dos idiomas y en los dos motores.
 - **Interruptor:** `HAMBURGUESA_TEST`.
+- **Estado, 28/12:** imagen con el OK de Juan. Página, Studio, lector de clips y pruebas hechos en `escaparates/lote-i-hamburguesa`. Falta su OK a la página. Mejora sobre el encargo: las capas son las de la ficha de cada plato, no un vídeo fijo, y no se usa mp4box.
 - **Detalle y ficha de rodaje:** `docs/LA-HAMBURGUESA-AL-SCROLL.md`.
 
 #### 3.4 Monta tu bol

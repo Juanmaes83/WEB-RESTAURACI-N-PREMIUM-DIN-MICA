@@ -52,17 +52,21 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | Lote | Estado | Qué falta |
 |---|---|---|
 | **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), dormido. Detalle en [`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md) | Verlo en móviles de verdad |
-| **A, segunda entrega** · Vídeos para redes: duración, portada y música | En la PR 373, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **A, segunda entrega** · Vídeos para redes: duración, portada y música | **Fusionado en `main` el 28/12** (PR 373, `7e6630f`), dormido. Detalle en [`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md) | Verlo en móviles de verdad |
 | **B** · La Entrada y La Cuerda de la Casa | **Fusionado en `main` el 28/12** (PR 372, `bbbaca3`), dormido. Detalle en [`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md) | Verlo en móviles de verdad |
-| **C** · Taller de Animaciones, el único sitio donde se permite el dibujo | En la PR 374, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | En la PR 375, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **E** · La Pantalla del Local y Mientras Esperas | En la PR 376, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **F1** · Pregúntale a tu restaurante | En la PR 377, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **F2** · El carné vivo | En la PR 378, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **F3** · La caja que se abre | En la PR 379, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **F4** · El sumiller de tres preguntas | En la PR 380, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **F5** · La rueda de los años | En la PR 381, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **F6** · El tocadiscos de las noches | En marcha | Terminar, probar y OK visual de Juan |
+| **C** · Taller de Animaciones, el único sitio donde se permite el dibujo | **Fusionado en `main` el 28/12** (PR 374, `728de86`), dormido. Detalle en [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) | Verlo en móviles de verdad |
+| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | **Fusionado en `main` el 28/12** (PR 375, `8697a85`), dormido. Detalle en [`CELEBRACIONES.md`](CELEBRACIONES.md) | Verlo en móviles de verdad |
+| **E** · La Pantalla del Local y Mientras Esperas | **Fusionado en `main` el 28/12** (PR 376, `9f0dbe8`), dormido. Detalle en [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md) | Verlo en móviles de verdad |
+| **F1** · Pregúntale a tu restaurante | **Fusionado en `main` el 28/12** (PR 377, `302fd5b`), dormido. Detalle en [`PREGUNTALE-A-TU-RESTAURANTE.md`](PREGUNTALE-A-TU-RESTAURANTE.md) | Verlo en móviles de verdad |
+| **F2** · El carné vivo | **Fusionado en `main` el 28/12** (PR 378, `302fd5b`), dormido. Detalle en [`CARNE-VIVO.md`](CARNE-VIVO.md) | Verlo en móviles de verdad |
+| **F3** · La caja que se abre | En la PR 379, en borrador. Detalle en [`LA-CAJA-QUE-SE-ABRE.md`](LA-CAJA-QUE-SE-ABRE.md) | OK visual de Juan y todas las comprobaciones en verde |
+| **F4** · El sumiller de tres preguntas | **Fusionado en `main` el 28/12** (PR 380, `302fd5b`), dormido. Detalle en [`EL-SUMILLER.md`](EL-SUMILLER.md) | Verlo en móviles de verdad |
+| **F5** · La rueda de los años | **Fusionado en `main` el 28/12** (PR 381, `302fd5b`), dormido. Detalle en [`LA-RUEDA-DE-LOS-ANOS.md`](LA-RUEDA-DE-LOS-ANOS.md) | Verlo en móviles de verdad |
+| **F6** · El tocadiscos de las noches | **Fusionado en `main` el 28/12** (PR 382, `302fd5b`), dormido. Detalle en [`EL-TOCADISCOS.md`](EL-TOCADISCOS.md) | Verlo en móviles de verdad |
+| **B2** · La Entrada y La Cuerda: texturas nuevas | **Fusionado en `main` el 28/12** (PR 383, `302fd5b`), dormido. Detalle en [`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md) | Verlo en móviles de verdad |
+| **G** · Tu bodega desde el móvil | **Fusionado en `main` el 28/12** (PR 384, `302fd5b`), dormido. Detalle en [`TU-BODEGA-DESDE-EL-MOVIL.md`](TU-BODEGA-DESDE-EL-MOVIL.md) | Verlo en móviles de verdad |
+| **H** · El pasillo de los recuerdos | En la PR 385, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **I** · La hamburguesa al scroll | Imagen con el OK de Juan del 28/12. Página, Studio y pruebas en su rama. Detalle en [`LA-HAMBURGUESA-AL-SCROLL.md`](LA-HAMBURGUESA-AL-SCROLL.md) | OK visual de Juan a la página |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan
