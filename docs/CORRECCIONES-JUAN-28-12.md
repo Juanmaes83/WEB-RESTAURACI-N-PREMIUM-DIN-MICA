@@ -3,7 +3,7 @@
 Juan revisó las capturas y la Preview de los lotes A y B y pidió estos cambios. **Aún no hay código de ninguno.** El OK visual anterior se mantiene, pero cada pieza corregida vuelve a necesitar su OK visual y la auditoría de Muse.
 Regla común: todo en español e inglés, con el estilo y la marca de la plataforma (`docs/RELEVO-28-12.md`, sección 2).
 
-**Orden propuesto:** 1) la cuerda, 2) la entrada, 3) los vídeos. Los dos primeros van en el lote B (PR 372); el tercero, en el lote A (PR 371) o en una PR nueva encima si la 371 ya está fusionada.
+**Orden propuesto:** 1) la cuerda, 2) la entrada, 3) los vídeos. Los dos primeros van en el lote B (PR 372). El tercero, en una **PR nueva**: Juan decidió el 28/12 fusionar el lote A en cuanto esté en verde.
 
 ## 1. La Cuerda de la Casa (lote B)
 **Qué pidió:** «movías la cuerda o las fotos y se desplazaban, no como ahora que se mueve el fondo»; «pueden ser tanto imágenes como vídeos o texto que suba el cliente o que haya por defecto»; «si pinchabas en la pinza la foto se caía».
@@ -35,13 +35,17 @@ Regla común: todo en español e inglés, con el estilo y la marca de la platafo
 **Qué hay que construir:**
 - [ ] El resguardo se corta **pulsando** o **arrastrando** por el troquel. Se rasga por los agujeros con borde irregular, gira y cae.
 - [ ] Botón visible con texto, «Cortar y confirmar» / «Tear to confirm», que también funciona con teclado.
-- [ ] **Romperlo confirma la reserva de verdad.** Se avisa al servidor y el sello pasa a «Confirmada» **solo cuando el servidor responde que sí**. Si falla, el resguardo vuelve a su sitio y se dice. Dos toques no confirman dos veces. No se puede confirmar una reserva cancelada o pasada.
+- [ ] **Decisión de Juan (28/12): las dos opciones, a elegir por cada local en el Studio.**
+  - **«Romper confirma la reserva»:** queda confirmada entera, sin que el local haga nada más.
+  - **«Romper confirma que vienes»:** se apunta que el cliente vendrá y el local confirma aparte. El sello dice «Vendrás» / «You're coming», nunca «Confirmada».
+  - Propuesta para el valor inicial: la segunda, que no cambia quién confirma hoy. El texto del botón y el sello cambian con la opción.
+- [ ] **Romperlo cuenta de verdad.** Se avisa al servidor y el sello cambia **solo cuando el servidor responde que sí**. Si falla, el resguardo vuelve a su sitio y se dice. Dos toques no confirman dos veces. No se puede confirmar una reserva cancelada o pasada.
 - [ ] Una entrada ya confirmada se abre con el resguardo cortado.
 - [ ] En ensayo, confirmación simulada con el sello «Prueba». Nada en Producción.
 - [ ] Personalizar en el Studio: textos, colores, letra, logo, foto del nombre, datos que se ven y forma del troquel.
 - [ ] **Texturas para elegir**, realistas: algodón (la de hoy), kraft, cartulina negra, lino, papel verjurado y pergamino. Hechas en Blender, con catálogo y procedencia. El texto tiene que leerse en todas (contraste 4,5).
-- **Antes de tocar el servidor:** mirar en `server/commerce-http.mjs` y en las reservas qué estados existen y quién confirma hoy, si el local o el cliente. Si hace falta una columna, la migración va a `supabase/candidates/`, solo en sandbox. **Pregunta para Juan:** si el local confirma a mano, ¿romper la entrada confirma la reserva entera o solo que el cliente vendrá?
-- **Pruebas:** pulsar, arrastrar y teclado; servidor que falla; doble toque; cancelada; cada textura legible; ES y EN; móvil.
+- **Antes de tocar el servidor:** mirar en `server/commerce-http.mjs` y en las reservas qué estados existen y quién confirma hoy, si el local o el cliente. Si hace falta una columna, la migración va a `supabase/candidates/`, solo en sandbox.
+- **Pruebas:** las dos opciones; pulsar, arrastrar y teclado; servidor que falla; doble toque; cancelada; cada textura legible; ES y EN; móvil.
 
 ## 3. Vídeo de tus platos (lote A)
 **Qué pidió:** un tiempo determinado por defecto según formato y red social recomendada, poder elegir más tiempo, más opciones, y poner música o no.
