@@ -681,7 +681,7 @@
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await script('dos-idiomas.js','idiomasRuntime');await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
-    await script('video-platos-studio.js','videoStudioRuntime');
+    await script('video-platos-sonido.js','videoSoundRuntime');await script('video-platos-studio.js','videoStudioRuntime');
   })().catch(()=>{videoStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadVideoStudio()},true);
 
