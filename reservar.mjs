@@ -23,11 +23,24 @@ export function dayLabel(iso){
 }
 const newKey=()=>{const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')};
 
+/* La Entrada (28/12, lote B): debajo de la ficha, la reserva impresa como una entrada. Dormida salvo ENTRADA_CUERDA_TEST (nunca en
+   Producción): se pregunta al servidor una vez y, si algo falla, la página queda como siempre. En localhost no se pregunta. */
+let ticketReady=null;
+const loadTicket=api=>ticketReady??=(async()=>{
+  if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
+  const d=await api({action:'entrada-status'});if(d?.ok!==true||d.enabled!==true)return false;
+  const add=(tag,props)=>new Promise((ok,ko)=>{const n=Object.assign(document.createElement(tag),props);n.onload=()=>ok();n.onerror=()=>ko(new Error('entrada'));document.head.append(n)});
+  add('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Anton&display=swap'}).catch(()=>{});
+  await Promise.all([add('link',{rel:'stylesheet',href:'./la-entrada.css'}),add('script',{src:'./momentos-cena-datos.js'})]);await add('script',{src:'./la-entrada.js'});
+  return true;
+})().catch(()=>{ticketReady=null;return false});
+
 export function start({root=document.getElementById('app'),loc=location,fetchImpl=fetch,storage=localStorage,now=()=>new Date()}={}){
   const q=new URLSearchParams(loc.search);
   const rid=/^[0-9a-f-]{36}$/i.test(q.get('r')||'')?q.get('r'):'';
   const name=(q.get('n')||'').slice(0,80)||'el restaurante';
   const title=`Reservar mesa · ${name}`;
+  let ticket=null;
   if(!rid){root.replaceChildren(h('h1',{},'Reservar mesa'),h('p',{},'Este enlace no es válido. Pregunta al local.'));return {ready:Promise.resolve(false)}}
   const api=body=>fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:rid,...body})})
     .then(r=>r.json().catch(()=>({ok:false,reason:'retry'})),()=>({ok:false,reason:'network'}));
@@ -109,6 +122,8 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
         h('p',{class:'note'},'Referencia: ',h('strong',{'data-reserva-ref':''},r.ref))),
       h('p',{class:'note'},r.status==='pending'?'Por ahora no enviamos avisos: vuelve a esta página para ver si está confirmada.':''),
       h('div',{class:'choices'},again,other),status);
+    ticket?.destroy();ticket=null;const card=root.querySelector('.card');
+    loadTicket(api).then(on=>{if(on&&card.isConnected&&!card.nextElementSibling?.matches('.le')){const box=h('div',{});card.after(box);ticket=globalThis.RestaurantEntrada.mount(box,{reservation:{ref:r.ref,date:r.day,time:r.time,party:r.party,name:r.guest,status:r.status},brand:q.get('n')?name:''})}});
   }
   async function refresh(){
     const r=await api({action:'reservaLookup',key:saved.key});

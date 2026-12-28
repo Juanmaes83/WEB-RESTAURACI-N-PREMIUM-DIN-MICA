@@ -1,0 +1,35 @@
+/* La Cuerda de la Casa (28/12/2026, lote B). Ver docs/LA-CUERDA-Y-LA-ENTRADA.md */
+.lc{position:relative;--lc-card:220px;color:#2b2119;isolation:isolate}
+.lc *{box-sizing:border-box}
+.lc-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;background:#d9cbb4;cursor:grab}
+.lc-scroll::-webkit-scrollbar{display:none}
+.lc-scroll:focus-visible{outline:3px solid #7a4a12;outline-offset:-3px}
+.lc.is-drag .lc-scroll{cursor:grabbing}.lc.is-drag .lc-photo{pointer-events:none}
+/* la pared va con la cuerda: es la cámara la que se mueve */
+.lc-line{position:relative;min-width:100%;min-height:calc(var(--lc-card)*2);background:#d9cbb4 url(assets/biblioteca/entrada-cuerda/pared.webp) 0 0/auto 100% repeat-x;user-select:none;-webkit-user-select:none}
+.lc-rope{position:absolute;top:0;pointer-events:none}
+.lc-nail{position:absolute;width:calc(var(--lc-card)*.095);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(3px 6px 4px rgba(52,30,10,.5));pointer-events:none}
+.lc-list{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
+.lc-item{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.lc-photo{all:unset;box-sizing:border-box;position:absolute;left:calc(var(--lc-card)*-.5);top:calc(var(--lc-card)*-.03);width:var(--lc-card);padding:calc(var(--lc-card)*.055) calc(var(--lc-card)*.055) calc(var(--lc-card)*.065);display:flex;flex-direction:column;cursor:pointer;pointer-events:auto;
+  background:#f4efe6 url(assets/biblioteca/entrada-cuerda/papel.webp) 50% 50%/420px;border-radius:2px;
+  box-shadow:0 0 0 .5px rgba(90,66,38,.22),2px 3px 4px rgba(58,34,12,.26),9px 18px 22px -3px rgba(58,34,12,.42)}
+.lc-photo:focus-visible{outline:3px solid #7a4a12;outline-offset:4px}
+.lc-pic{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#cfc3b0}
+.lc-pic img,.lc-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+/* brillo del papel fotográfico y borde del revelado */
+.lc-pic::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(30,18,6,.16);background:linear-gradient(118deg,rgba(255,250,238,.17),rgba(255,250,238,0) 42%)}
+.lc-tag{position:absolute;right:6px;bottom:6px;z-index:1;padding:2px 8px;border-radius:3px;background:rgba(20,13,7,.78);color:#fff;font:600 13px/1.4 system-ui,sans-serif}
+.lc-title,.lc-meta,.lc-text{font-family:"Caveat","Segoe Print","Bradley Hand",cursive;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.lc-title{margin-top:.38em;font-size:clamp(21px,calc(var(--lc-card)*.108),27px);line-height:1.02;font-weight:700;-webkit-line-clamp:3}
+.lc-meta{margin-top:.15em;font-size:clamp(18px,calc(var(--lc-card)*.085),21px);line-height:1.1;color:#5a4531;-webkit-line-clamp:2}
+.lc-text{font-size:clamp(20px,calc(var(--lc-card)*.1),24px);line-height:1.16;-webkit-line-clamp:7}
+.lc-photo.is-note{padding:calc(var(--lc-card)*.16) calc(var(--lc-card)*.09) calc(var(--lc-card)*.09)}
+.lc-peg{position:absolute;width:calc(var(--lc-card)*.078);height:auto;left:calc(var(--lc-card)*-.039);bottom:calc(var(--lc-card)*-.085);filter:drop-shadow(3px 5px 3px rgba(52,30,10,.42));pointer-events:none}
+.lc-go{all:unset;box-sizing:border-box;position:absolute;z-index:2;bottom:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#2b2119;color:#fff8ec;font:400 30px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 12px rgba(40,22,6,.35)}
+.lc-go span{transform:translateY(-3px)}
+.lc-go:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #7a4a12}
+.lc-go[hidden]{display:none}.lc-go:disabled{opacity:.35;cursor:default}
+.lc-prev{right:74px}.lc-next{right:16px}
+@media (prefers-reduced-motion:reduce){.lc-item{will-change:auto}}
+@media (forced-colors:active){.lc-photo{border:1px solid}}

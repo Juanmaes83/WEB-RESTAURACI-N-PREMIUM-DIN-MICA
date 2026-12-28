@@ -1,0 +1,44 @@
+/* La Entrada (28/12/2026, lote B). Ver docs/LA-CUERDA-Y-LA-ENTRADA.md */
+.le{position:relative;--le-ink:#241a12;--le-soft:#5c4936;--le-red:#a32a18;--le-paper:#f5f0e6;--le-hole:7px;container-type:inline-size;margin:1.25rem 0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.le *{box-sizing:border-box}.le p,.le dl,.le dd{margin:0}.le [hidden]{display:none!important}
+.le-ticket{display:flex;flex-direction:column;color:var(--le-ink);filter:drop-shadow(0 1px 1px rgba(20,12,4,.4)) drop-shadow(0 14px 18px rgba(20,12,4,.38))}
+.le-main,.le-stub{background:var(--le-paper) url(assets/biblioteca/entrada-cuerda/papel.webp) 0 0/520px}
+/* troquel: media luna en cada hoja; juntas forman el agujero */
+.le-main{padding:20px 20px 18px;border-radius:4px 4px 0 0;-webkit-mask:radial-gradient(circle at 50% 100%,#0000 calc(var(--le-hole)*.42),#000 calc(var(--le-hole)*.42 + .6px)) 0 0/var(--le-hole) 100%;mask:radial-gradient(circle at 50% 100%,#0000 calc(var(--le-hole)*.42),#000 calc(var(--le-hole)*.42 + .6px)) 0 0/var(--le-hole) 100%}
+.le-stub{padding:16px 20px;border-radius:0 0 4px 4px;display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;transform-origin:0 0;-webkit-mask:radial-gradient(circle at 50% 0,#0000 calc(var(--le-hole)*.42),#000 calc(var(--le-hole)*.42 + .6px)) 0 0/var(--le-hole) 100%;mask:radial-gradient(circle at 50% 0,#0000 calc(var(--le-hole)*.42),#000 calc(var(--le-hole)*.42 + .6px)) 0 0/var(--le-hole) 100%}
+.le-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.le .le-place{margin:0;font:600 clamp(20px,6cqw,28px)/1.1 var(--le-serif,"Playfair Display",Georgia,serif);color:var(--le-ink);overflow-wrap:anywhere;text-wrap:balance}
+.le .le-stamp{flex:none;max-width:46%;padding:3px 9px 2px;border:2px solid currentColor;border-radius:4px;color:var(--le-red);font:700 14px/1.25 "Barlow Condensed","Arial Narrow",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;transform:rotate(-4deg);mix-blend-mode:multiply}
+.le[data-entrada=confirmada] .le-stamp{color:#23614a}
+.le-pic{position:relative;height:clamp(104px,31cqw,176px);margin:14px 0 12px;overflow:hidden}
+.le-full,.le .le-name{background-image:linear-gradient(rgba(30,16,6,.26),rgba(30,16,6,.26)),var(--le-photo);background-size:cover;background-position:50% 50%}
+.le-full{position:absolute;inset:0;opacity:0;mix-blend-mode:multiply}
+.le .le-name{position:absolute;inset:0;display:flex;align-items:flex-end;overflow:hidden;color:transparent;-webkit-background-clip:text;background-clip:text;mix-blend-mode:multiply}
+.le-name span{white-space:nowrap;font-family:"Anton","Impact","Arial Narrow",sans-serif;font-weight:400;line-height:1.2;padding:0 .03em;text-transform:uppercase}
+.le.no-photo .le-name{color:var(--le-ink);background:none}
+.le-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;border-top:1px solid rgba(36,26,18,.35);padding-top:12px}
+.le-rows dt{font-size:14px;color:var(--le-soft)}
+.le-rows dd{font-size:18px;font-weight:650;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.le-rows dd::first-letter,.le-stub-day::first-letter{text-transform:uppercase}
+.le .le-fine{margin-top:12px;font-size:13px;color:var(--le-soft)}
+.le .le-stub-time{font:400 34px/1 "Anton","Impact","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.le-stub-day,.le-stub-ref{font-size:15px;color:var(--le-soft)}.le .le-stub-ref{margin-left:auto;font-weight:650;color:var(--le-ink)}
+.le.is-cut .le-stub{transform:translate(6px,20px) rotate(2.4deg)}
+.le .le-when{margin-top:18px;font-size:20px;font-weight:650}.le.is-cut .le-when{margin-top:42px}
+.le .le-note{margin-top:4px}
+.le-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.le-btn{all:unset;box-sizing:border-box;min-height:48px;padding:10px 18px;border-radius:6px;border:1px solid currentColor;font-weight:600;cursor:pointer;text-align:center}
+.le-btn.is-main,.le-btn[aria-pressed=true]{background:#f5f0e6;color:#241a12;border-color:#f5f0e6}
+.le-btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.le .le-live{min-height:1.4em;margin-top:10px}
+.le-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+/* con sitio, la entrada se tumba y el resguardo queda a la derecha */
+@container (min-width:620px){
+  .le-ticket{flex-direction:row}
+  .le-main{flex:1;min-width:0;padding:26px 30px 22px;border-radius:4px 0 0 4px;-webkit-mask:radial-gradient(circle at 100% 50%,#0000 calc(var(--le-hole)*.42),#000 calc(var(--le-hole)*.42 + .6px)) 0 0/100% var(--le-hole);mask:radial-gradient(circle at 100% 50%,#0000 calc(var(--le-hole)*.42),#000 calc(var(--le-hole)*.42 + .6px)) 0 0/100% var(--le-hole)}
+  .le-stub{width:176px;flex:none;flex-direction:column;align-items:flex-start;gap:6px;padding:26px 22px;border-radius:0 4px 4px 0;transform-origin:0 100%;-webkit-mask:radial-gradient(circle at 0 50%,#0000 calc(var(--le-hole)*.42),#000 calc(var(--le-hole)*.42 + .6px)) 0 0/100% var(--le-hole);mask:radial-gradient(circle at 0 50%,#0000 calc(var(--le-hole)*.42),#000 calc(var(--le-hole)*.42 + .6px)) 0 0/100% var(--le-hole)}
+  .le .le-stub-ref{margin:auto 0 0}
+  .le-rows{grid-template-columns:repeat(3,minmax(0,auto))}
+  .le.is-cut .le-ticket{padding-right:26px}.le.is-cut .le-stub{transform:translate(20px,6px) rotate(3.2deg)}.le.is-cut .le-when{margin-top:18px}
+}
+@media (forced-colors:active){.le-main,.le-stub{border:1px solid}.le .le-name{color:CanvasText;background:none}}
