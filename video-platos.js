@@ -226,7 +226,7 @@
       enc.configure(config);
       for(let i=0;i<S.frames;i++){
         if(signal?.aborted)throw new DOMException('Cancelado','AbortError');if(fail)throw fail;
-        paint(x,S,i/FPS);const f=new root.VideoFrame(c,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(f,{keyFrame:i%(FPS*2)===0});f.close();
+        if(S.paint)S.paint(x,i/FPS);else paint(x,S,i/FPS);const f=new root.VideoFrame(c,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(f,{keyFrame:i%(FPS*2)===0});f.close();
         /* se deja respirar a la página y no se amontonan fotogramas en memoria */
         while(enc.encodeQueueSize>6&&!fail&&!signal?.aborted)await new Promise(r=>setTimeout(r,4));
         if(i%4===3){onProgress?.((i+1)/S.frames);await new Promise(r=>setTimeout(r))}
@@ -242,9 +242,15 @@
       if(e?.name==='AbortError')throw e;bytes=await encode(S,{...config,hardwareAcceleration:config.hardwareAcceleration==='prefer-software'?'no-preference':'prefer-software'},{onProgress,signal})}
     onProgress?.(1);return {blob:new Blob([bytes],{type:'video/mp4'}),width:S.W,height:S.H,duration:S.duration,frames:S.frames}}finally{free(S)}
   }
+  async function makeScene(scene,options={}){
+    const W=1080,H=1080,config=await support(W,H);
+    if(!config)throw new Error('H.264');
+    const bytes=await encode({W,H,frames:Math.round(scene.duration*FPS),paint:scene.paint},config,options);
+    return new Blob([bytes],{type:'video/mp4'});
+  }
   const slug=s=>txt(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
   const fileName=o=>[slug(o.brand),o.review?.text?(o.lang==='en'?'review':'resena'):slug(o.dishes?.[0]?.name),o.format].filter(Boolean).join('-')+'.mp4';
   /* el servidor decide; cualquier duda, apagado */
   let asked=null;const serverOn=()=>asked??=root.fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'video-status'})}).then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
-  root.VideoPlatos=Object.freeze({FORMATS,TABLES,TEMPLATES,FONTS,SOURCES,REVIEW_MAX,FPS,prepare,paint,free,make,support,canUse,reviewProblem,pagesOf,look,image,fileName,serverOn,txt});
+  root.VideoPlatos=Object.freeze({FORMATS,TABLES,TEMPLATES,FONTS,SOURCES,REVIEW_MAX,FPS,prepare,paint,free,make,makeScene,support,canUse,reviewProblem,pagesOf,look,image,fileName,serverOn,txt});
 })(window);

@@ -1,0 +1,41 @@
+name: Taller de animaciones
+on:
+  pull_request:
+    branches: [main, escaparates/lote-b-entrada-cuerda]
+    paths:
+      - 'taller-*'
+      - 'assets/biblioteca/taller/**'
+      - 'video-platos*.js'
+      - 'server/commerce-http.mjs'
+      - 'class4-runtime-guard.js'
+      - 'class51-studio-nav-groups.js'
+      - 'tests/taller-e2e.mjs'
+      - '.github/workflows/taller.yml'
+permissions:
+  contents: read
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+jobs:
+  taller:
+    strategy:
+      max-parallel: 1
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+          - os: macos-latest
+            browser: webkit
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      MOTOR: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1.55.0 gsap@3.13.0
+      - run: npx playwright install "$MOTOR"
+      - run: node tests/taller-e2e.mjs
+      - run: node --import ./tests/support/local-resources.mjs tests/taller-e2e.mjs

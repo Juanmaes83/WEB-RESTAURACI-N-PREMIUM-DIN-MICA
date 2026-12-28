@@ -674,6 +674,10 @@
   /* Vídeo de tus platos (28/12, M14) y La Reseña en Escena. DORMIDO: solo se descarga al abrir el Studio y si video-status
      responde encendido (VIDEO_PLATOS_TEST, nunca en Producción). La web pública no carga nada. En localhost no se pregunta.
      Ver docs/VIDEO-DE-PLATOS.md. */
+  document.addEventListener('click',e=>{
+    if(!e.target.closest?.('.studio-open')||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    script('taller-cargar.js','tallerLoader').then(()=>window.cargarTaller()).catch(()=>{});
+  },true);
   let videoStudioPromise=null;
   const loadVideoStudio=()=>videoStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
