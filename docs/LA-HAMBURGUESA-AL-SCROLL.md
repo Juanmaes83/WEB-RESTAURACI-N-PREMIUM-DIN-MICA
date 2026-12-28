@@ -1,5 +1,7 @@
 # La hamburguesa al scroll · película que se abre en capas
 
+> **Anexo de detalle.** El documento único es [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md): si este choca con él, manda aquel.
+
 En cola desde el 28/12/2026, a petición de Juan. **No hay nada construido todavía.**
 
 ## 1. Qué es
@@ -63,7 +65,7 @@ Es una portada de cine para hamburgueserías, y para cualquier plato con capas. 
 
 ## 5. Medios que hacen falta (bloquea la pieza)
 
-**Decidido por Juan el 28/12: rodaje propio. No se genera nada con IA.**
+**Decidido por Juan el 28/12: producción propia (rodaje o render con nuestras herramientas). Más tarde, el mismo día, autorizó Higgsfield si hace falta; lo generado se guarda en la biblioteca y se marca como demostración.**
 
 Ficha de rodaje para el local:
 

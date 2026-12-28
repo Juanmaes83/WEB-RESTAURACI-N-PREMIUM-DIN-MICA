@@ -1,5 +1,7 @@
 # El pasillo de los recuerdos · Hall of memories
 
+> **Anexo de detalle.** El documento único es [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md): si este choca con él, manda aquel.
+
 **Aprobado por Juan para la cola el 28/12/2026. Sin construir.** Va después del Lote F.
 
 ## Qué es

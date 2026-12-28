@@ -1,5 +1,7 @@
 # Handoff · 28/12/2026, tarde
 
+> **Anexo de detalle.** El documento único es [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md): si este choca con él, manda aquel.
+
 **Empieza aquí.** Para continuar Food Studio desde otra cuenta de Claude Code. Es el relevo más reciente; sustituye a los anteriores en lo que choque.
 
 El prompt completo para pegar, con todos los lotes, bloques y fases, está en [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
