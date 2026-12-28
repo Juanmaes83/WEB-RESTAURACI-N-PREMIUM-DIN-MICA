@@ -72,6 +72,11 @@ await as(ids.third,()=>denied('un tercero no asigna',()=>db.query("select public
 await as(ids.owner,()=>denied('el propietario no se reasigna',()=>db.query("select public.restaurant_set_project_member($1,$2,'editor')",[project,ids.owner]),'22023'));
 await as(ids.owner,()=>denied('rol inválido',()=>db.query("select public.restaurant_set_project_member($1,$2,'admin')",[project,ids.third]),'22023'));
 
+// nombres de las fotos: dos identificadores de verdad; 36 guiones o cualquier otra cosa se rechazan (#196)
+const foto=n=>db.query("insert into storage.objects(bucket_id,name) values ('restaurant-drafts',$1)",[n]);
+await as(ids.editor,()=>foto(project+'/00000000-0000-4000-8000-000000000005'));
+for(const n of ['-'.repeat(36),'0'.repeat(36),'00000000-0000-4000-8000-00000000000','../secreto'])await as(ids.editor,()=>denied('nombre de foto '+n,()=>foto(project+'/'+n),'42501'));
+
 // lectura
 for(const [who,u] of [['editor',ids.editor],['publisher',ids.publisher],['both',ids.both]])
   assert.equal(await as(u,async()=>(await db.query('select count(*)::int n from public.restaurant_projects')).rows[0].n),1,who+' lee');
