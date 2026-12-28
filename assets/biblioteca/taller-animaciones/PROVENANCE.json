@@ -1,0 +1,124 @@
+{
+ "piezas": {
+  "marco-nogal": {
+   "archivo": "marco-nogal.webp",
+   "es": "Marco de cuadro de nogal, con su sombra (recorte)",
+   "en": "Walnut picture frame with its shadow (cut-out)",
+   "sha256": "d83e6cdccfe18d5689be4dfc8b999ea5f66e010480e29f6020405afa7e758156",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "marco-oro": {
+   "archivo": "marco-oro.webp",
+   "es": "Marco de cuadro dorado envejecido, con su sombra (recorte)",
+   "en": "Aged gold picture frame with its shadow (cut-out)",
+   "sha256": "a2c29045f2379463fbaac2f5bab334aedf94e82e400c19db41cc0ef281e9e099",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "marco-negro": {
+   "archivo": "marco-negro.webp",
+   "es": "Marco de cuadro negro lacado, con su sombra (recorte)",
+   "en": "Black lacquered picture frame with its shadow (cut-out)",
+   "sha256": "ae389729c24ad118b858a52d3883c8544e8cbf00f0694dea90b76a401128de5b",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "pared-cal": {
+   "archivo": "pared-cal.webp",
+   "es": "Pared encalada con luz cálida",
+   "en": "Limewashed wall in warm light",
+   "sha256": "ca042dabc24f2c4c9f4db31595ccd668f526b3e1c9fc89b3704a4ef7ed497611",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "pared-ladrillo": {
+   "archivo": "pared-ladrillo.webp",
+   "es": "Pared de ladrillo pintada de blanco",
+   "en": "White-painted brick wall",
+   "sha256": "4bc1d503e667a958a18c7f39fa62094e28be30ad26946b474ef94006ce37ca5d",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "suelo": {
+   "archivo": "suelo.webp",
+   "es": "Rodapié y suelo de madera",
+   "en": "Skirting board and wooden floor",
+   "sha256": "a8738f45c93d3589db27dade92c9482e763bc284f0847eb51e9727abfa663488",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "rodillo-funda": {
+   "archivo": "rodillo-funda.webp",
+   "es": "Funda de rodillo, para teñir (recorte)",
+   "en": "Paint roller sleeve, to be tinted (cut-out)",
+   "sha256": "b508a70b582f5481c61cf2a9ce1eff78cff9b410f1fb35410a3703edf8e40deb",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "rodillo-hierro": {
+   "archivo": "rodillo-hierro.webp",
+   "es": "Hierro y mango de rodillo (recorte)",
+   "en": "Paint roller frame and handle (cut-out)",
+   "sha256": "b411ac86e68aeeee69e3aba024cd5e75dced40f477254afd877cce8fa843aeeb",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "brocha-pelo": {
+   "archivo": "brocha-pelo.webp",
+   "es": "Pelo de brocha, para teñir (recorte)",
+   "en": "Brush bristles, to be tinted (cut-out)",
+   "sha256": "3f927c867f51868725a5f3b79f8e530143363160ad8b8605db1da731495dabbe",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "brocha-mango": {
+   "archivo": "brocha-mango.webp",
+   "es": "Mango de brocha (recorte)",
+   "en": "Brush handle (cut-out)",
+   "sha256": "651fd1573be512789d862750eaa049efe4be765e21700a2ac02ebea9fd42725c",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "vara": {
+   "archivo": "vara.webp",
+   "es": "Tramo de vara de madera (recorte)",
+   "en": "Wooden pole section (cut-out)",
+   "sha256": "af1959cb9dd0c93befdab9e4dd8d580b564ad6e7da24f4e6981f2b3508d18de3",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  },
+  "mango": {
+   "archivo": "mango.webp",
+   "es": "Mango de madera de la vara (recorte)",
+   "en": "Wooden pole grip (cut-out)",
+   "sha256": "ddb83c6d76262071d2c15b3165523ff046af61e26dc84c1bb1b530511431109d",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-animaciones.blender.py"
+   }
+  }
+ }
+}
