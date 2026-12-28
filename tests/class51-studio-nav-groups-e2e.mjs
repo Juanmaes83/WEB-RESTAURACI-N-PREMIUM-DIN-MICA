@@ -188,6 +188,9 @@ async function efectos(label,opts,corte=0){
   await page.waitForTimeout(400);
   const bar=await page.evaluate(()=>{const n=document.querySelector('#studio .studio-nav'),r=n.getBoundingClientRect(),b=[...n.querySelectorAll('button[data-panel]')],h=b[0].getBoundingClientRect();return {first:b.slice(0,6).map(x=>x.dataset.panel).join(),seen:h.left>=r.left-1&&h.right<=r.right+1,rows:new Set(b.filter(x=>x.offsetParent).map(x=>Math.round(x.offsetTop))).size}});
   check(`${label} · efectos despiertos: son las primeras pestañas de la barra y se ven al abrir el Studio`,bar.first==='hero-portada,momentos,carta-pop,katana,motion,gallery'&&bar.seen&&bar.rows===1,JSON.stringify(bar));
+  /* en un equipo lento el deslizamiento suave dejaba la primera pestaña fuera de la vista: la vuelta al inicio es inmediata */
+  const back=await page.evaluate(async()=>{const n=document.querySelector('#studio .studio-nav');n.scrollTo({left:300,behavior:'instant'});const from=n.scrollLeft;n.append(n.firstElementChild);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const h=n.querySelector('button[data-panel]');return {from:Math.round(from),first:h.dataset.panel,off:Math.round(n.getBoundingClientRect().left-h.getBoundingClientRect().left)}});
+  check(`${label} · cuando llega un efecto, la barra vuelve al inicio de golpe`,back.from>200&&back.first==='hero-portada'&&back.off<=1,JSON.stringify(back));
   await shot(page,label,'04-barra-efectos');
   await page.locator('#studio .snav-all').click();
   const g=await page.evaluate(()=>window.RestaurantStudioNavGroups.state().sheet);

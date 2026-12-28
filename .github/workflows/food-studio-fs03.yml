@@ -13,6 +13,11 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   portada:
     runs-on: ubuntu-24.04

@@ -77,7 +77,8 @@
     const want=FIRST.map(p=>nav.querySelector(`:scope>button[data-panel="${p}"]`)).filter(Boolean);
     if(want.every((b,i)=>nav.children[i]===b))return;
     const held=nav.contains(document.activeElement)?document.activeElement:null;
-    nav.prepend(...want);held?.focus({preventScroll:true});if(!moved)nav.scrollLeft=0;
+    nav.prepend(...want);held?.focus({preventScroll:true});/* de golpe: la barra lleva scroll suave y, en un equipo lento se veía el Studio con la primera pestaña fuera de la vista (28/12) */
+    if(!moved)nav.scrollTo({left:0,behavior:'instant'});
   }
   function syncCount(){if(count)count.textContent=String(tabs().length)}
 
