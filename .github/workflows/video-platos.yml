@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'video-platos*'
+      - 'dos-idiomas.js'
       - 'class4-runtime-guard.js'
       - 'class51-studio-nav-groups.js'
       - 'server/commerce-http.mjs'
@@ -30,10 +31,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {parte: motor-y-panel, maquina: ubuntu-24.04, motor: chromium, pruebas: datos pagina movimientos resena movil estudio}
+          - {parte: motor-y-panel, maquina: ubuntu-24.04, motor: chromium, pruebas: datos pagina movimientos resena movil estudio idiomas}
           - {parte: archivo-mp4, maquina: ubuntu-24.04, motor: chrome, pruebas: archivo}
           # en Linux el motor de Safari se cierra solo al redibujar un lienzo en cada fotograma (medido el 28/12): va en un Mac
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: pagina movimientos resena movil}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: pagina movimientos resena movil idiomas}
     name: video-platos (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4

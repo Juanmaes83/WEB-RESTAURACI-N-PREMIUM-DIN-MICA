@@ -1,6 +1,6 @@
 /* Vídeo de tus platos (M14) y La Reseña en Escena (28/12/2026, lote A).
      node tests/video-platos-e2e.mjs                 todo lo que puede hacer el motor elegido
-     node tests/video-platos-e2e.mjs datos           una o varias partes: datos | pagina | movimientos | resena | movil | estudio | archivo
+     node tests/video-platos-e2e.mjs datos           una o varias partes: datos | pagina | movimientos | resena | movil | estudio | idiomas | archivo
      MOTOR=chrome   Chrome instalado: es el único que crea el H.264 real (parte «archivo»). MOTOR=webkit: motor de Safari.
    El Chromium de Playwright no trae H.264: ahí se comprueba que se dice con claridad y que no se entrega otra cosa.
    Con /api/quotes simulado y datos FICTICIOS. Capturas y vídeos en tests/screenshots/video-platos/ (sin versionar). */
@@ -130,6 +130,28 @@ const parts={
     await ok('cancelar · para, lo dice y deja crear otra vez',async()=>{await set(page,{mode:'platos',template:'turno',ids:['v1','v2','v3','v4','v5']});await page.waitForFunction(()=>videoUI.state().scene&&!document.querySelector('.vps-end .vps-main').disabled);await page.waitForTimeout(400);await page.evaluate(()=>{document.querySelector('.vps-end .vps-main').click();document.querySelector('[data-vps=cancelar]').click()});await page.waitForFunction(()=>/Cancelado/.test(document.querySelector('.vps-say').textContent));assert.equal(await page.locator('.vps video').count(),0);assert.equal(await page.locator('.vps-end .vps-main').isDisabled(),false)});
     await ok('privado · crear cinco vídeos no ha enviado nada a ningún sitio',()=>assert.equal(sent.length,n0));
     assert.deepEqual(errors,[]);await ctx.close();
+  },
+  /* español e inglés, y los colores de la plataforma y del local (orden de Juan, 28/12) */
+  async idiomas(){
+    const {ctx,page,errors}=await demo({w:1280,h:900}),ES=/[áéíóúñ¿¡«»]|\b(vídeo|platos?|foto|mesa|elige|reseña|sube|precio|puedes|tienes|segundos|sin|para)\b/i;
+    /* lo que se escribe dentro del vídeo se recoge al pintarlo */
+    const drawn=()=>page.evaluate(async()=>{const got=[],P=CanvasRenderingContext2D.prototype,f=P.fillText;P.fillText=function(t,...a){got.push(t);return f.call(this,t,...a)};const d=videoUI.state().duration;for(let i=0;i<=40;i++)videoUI.seek(d*i/40);P.fillText=f;return [...new Set(got)].join(' | ')});
+    const ready=()=>page.waitForFunction(()=>videoUI.state().scene).then(()=>page.waitForTimeout(500)),panel=()=>page.evaluate(()=>{const n=document.querySelector('main').cloneNode(true);n.querySelectorAll('.idiomas,[data-vps=idioma]').forEach(x=>x.remove());return n.innerText+' '+[...n.querySelectorAll('[aria-label]')].map(x=>x.getAttribute('aria-label')).join(' ')});
+    await ok('idiomas · en inglés no queda ni una frase en español, en ningún movimiento',async()=>{
+      await page.click('[data-idioma=en]');await ready();
+      for(const s of [{template:'turno'},{template:'cambio',ids:['v7','v8']},{template:'golpe',ids:['v1']},{template:'dentro',ids:['v1']}]){await set(page,s);await page.waitForTimeout(700);assert.doesNotMatch(await panel(),ES)}
+      await page.click('[data-vps=modo-resena]');await page.waitForTimeout(500);assert.match(await text(page,'main'),/The review/);await page.fill('[data-vps=texto]','x'.repeat(330));await page.waitForTimeout(500);assert.match(await page.evaluate(()=>VideoPlatos.reviewProblem({text:document.querySelector('[data-vps=texto]').value,real:true,permission:true})),/330 characters/);const say=await text(page,'.vps-say');assert.ok(say);assert.doesNotMatch(say,ES);
+      assert.deepEqual(await page.evaluate(()=>RestaurantIdiomas.missing()),[]);assert.equal(await page.title(),'Video of your dishes')});
+    await ok('idiomas · lo escrito dentro del vídeo sigue al idioma del vídeo, y la reseña no se traduce',async()=>{
+      await set(page,{mode:'platos',template:'turno',ids:['v1']});await ready();{const d=await drawn();assert.match(d,/Illustrative image/);assert.match(d,/Hake/)}
+      await page.selectOption('[data-vps=idioma]','es');await ready();const d=await drawn();assert.match(d,/Imagen orientativa/);assert.match(d,/Merluza/);assert.doesNotMatch(d,/Illustrative/);assert.match(await text(page,'main'),/Movement/);
+      await set(page,{lang:'en',mode:'resena',ids:['v1'],review:{text:'El arroz estaba increíble',author:'Marta',source:'Libro de visitas',real:true,permission:true}});await ready();const r=await drawn();for(const w of ['increíble','From our guest book','Marta'])assert.ok(r.includes(w),w)});
+    await ok('idiomas · volver a español lo deja como estaba',async()=>{await set(page,{lang:'',mode:'platos',template:'turno',ids:['v1']});await page.click('[data-idioma=es]');await ready();assert.match(await text(page,'main'),/Movimiento/);assert.match(await drawn(),/Imagen orientativa/)});
+    await ok('marca · el precio toma el color del local si se lee, y si no se lee no; el panel usa los colores del Studio',async()=>{
+      const price=()=>page.evaluate(()=>{const P=CanvasRenderingContext2D.prototype,f=P.fillText;let c='';P.fillText=function(t,...a){if(/€/.test(t))c=this.fillStyle;return f.call(this,t,...a)};videoUI.seek(1.6);P.fillText=f;return c});
+      await page.evaluate(()=>{VIDEO_DEMO.brand.accent='#7fd6c2'});await set(page,{});await ready();assert.equal(await price(),'#7fd6c2');await page.evaluate(()=>{VIDEO_DEMO.brand.accent='#1c1a40'});await set(page,{});await ready();assert.equal(await price(),'#ffce7a');
+      await page.evaluate(()=>document.documentElement.style.setProperty('--studio-ink','#0a3355'));assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('.vps .vps-main')).backgroundColor),'rgb(10, 51, 85)')});
+    await page.evaluate(()=>document.documentElement.style.removeProperty('--studio-ink'));await page.click('[data-idioma=en]');await ready();await page.evaluate(()=>scrollTo(0,0));await shot(page,'idioma-en');assert.deepEqual(errors,[]);await ctx.close();
   }};
 if(!only.length)only=Object.keys(parts).filter(k=>k!=='archivo'||MOTOR==='chrome');
 try{for(const k of only){if(!parts[k])throw new Error('parte desconocida: '+k);await parts[k]()}console.log(`OK ${pass} comprobaciones · ${MOTOR} · ${only.join(' ')}`)}

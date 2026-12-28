@@ -35,6 +35,13 @@ Encuadre pensado para comida: los recortes desde arriba van sobre mesas reales, 
 - El vídeo no enseña alérgenos ni ingredientes: así no puede contradecir a la carta. El nombre y el precio salen del proyecto.
 - Nada se guarda en el proyecto. Las fotos sueltas y la reseña se van al cerrar la pestaña.
 
+## Idiomas y marca (orden de Juan, 28/12)
+- El panel sigue al idioma de la página, en español o inglés. Lo escrito dentro del vídeo sigue al «Idioma del vídeo», que se puede elegir aparte. La reseña **no se traduce**: sale como se escribió.
+- Los nombres de los platos salen en el idioma del vídeo si la carta los tiene traducidos (`i18n`).
+- Frases en `dos-idiomas.js` y en cada pieza; la clave es la frase en español, así que si falta una se ve en español. Una prueba falla si queda alguna sin traducir.
+- El panel usa los colores y la letra del Studio. El precio del vídeo usa el color de marca del local si se lee bien sobre el fondo; si no, el de siempre.
+- El armazón del Studio (menú «Secciones» y paneles anteriores) sigue solo en español. No es de este lote.
+
 ## Interruptor
 `VIDEO_PLATOS_TEST=1`, nunca en Producción aunque la variable exista. Lo responde `/api/quotes` con `video-status`. Apagado o con error: ni pestaña, ni descargas, y la página de ensayo dice «no disponible». La web pública no carga nada. La ficha «Vídeo de tus platos» de «Servicios» sigue en «En desarrollo».
 
@@ -68,7 +75,7 @@ Se estudiaron piezas de otro proyecto de Juan y se tomó **solo la idea de cada 
 Las mesas, la barra, la vela y los cubiertos ya estaban en la biblioteca, con su procedencia. No hay imágenes nuevas.
 
 ## Pruebas
-`node tests/video-platos-e2e.mjs` · partes: datos, pagina, movimientos, resena, movil, estudio y archivo. `MOTOR=chromium|chrome|webkit`. El archivo real lo prueba Chrome y, si está, también `ffprobe`. En CI: `.github/workflows/video-platos.yml`.
+`node tests/video-platos-e2e.mjs` · partes: datos, pagina, movimientos, resena, movil, estudio, idiomas y archivo. `MOTOR=chromium|chrome|webkit`. El archivo real lo prueba Chrome y, si está, también `ffprobe`. En CI: `.github/workflows/video-platos.yml`.
 
 En local, el 28/12: las 12 combinaciones en verde. Además, diez fallos metidos a propósito (hueco en la mesa, comida teñida, reseña recortada, encendido en Producción…) y los diez detectados.
 

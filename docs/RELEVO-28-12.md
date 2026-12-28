@@ -12,6 +12,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - Mantener el fin de línea de cada archivo. Todo lo nuevo se suma; no se quita nada.
 - No generar imágenes ni vídeos con IA sin su permiso. Toda imagen, vídeo o sonido nuevo va a `assets/biblioteca` con catálogo y procedencia.
 - **Hiperrealismo en todo.** Lo dibujado solo se permite en un módulo propio, el Taller de Animaciones.
+- **Dos idiomas y una sola marca (Juan, 28/12).** Todo módulo e integración va en **español e inglés**, como la plataforma, y usa su estilo: colores, letra, botones y marca del local. Piezas comunes: `dos-idiomas.js` y las variables `--studio-*` y `--serif`. Se prueba en los dos idiomas.
 - Código de otro autor: primero entender cómo funciona (REA), tomar solo la pieza marcada (SCULPT), comprobar la licencia, rehacerla y anotar el origen. Sin licencia no se copia.
 - El repo es **público**: ni auditorías de otros repos, ni canvas de empresa, ni enlaces de acceso, ni claves.
 - Hablar a Juan en español, con frases cortas.
@@ -40,7 +41,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
+| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
 | **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | En estudio | Construir, probar y abrir PR en borrador |
 | **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
