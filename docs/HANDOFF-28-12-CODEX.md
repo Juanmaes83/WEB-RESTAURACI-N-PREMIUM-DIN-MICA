@@ -1,0 +1,22 @@
+# Food Studio · relevo de Codex · 28/12/2026
+
+Este parte actualiza el historial de ensayos. Está en escaparates/lote-c-taller. Recuperar con git fetch origin y leer este archivo junto a RELEVO-28-12.md (§5 y §7), CORRECCIONES-JUAN-28-12.md y BUZON-MUSE.md en C. Consultar GitHub antes de actuar porque el CI puede seguir cambiando.
+
+## A · PR 371
+Juan autoriza merge commit únicamente si TODAS las comprobaciones pasan. Revisar primero si ya está fusionada. En c4fb850 pasaron 89, incluida class51-studio-nav. Verificar Katana con gh pr checks 371 y revisar los pasos del job 161719503954 si sigue en esa revisión. Una cancelación no es verde. Para atasco de checkout seguir §7, copiar GIT_HTTP_LOW_SPEED_LIMIT y GIT_HTTP_LOW_SPEED_TIME de video-platos al flujo afectado y subir una vez. No relanzar Actions manualmente. Confirmar SHA y base antes de fusionar. Después retirar VIDEO_PLATOS_TEST solo para la rama A en Preview de restaurant-class20-review. Comprobar video-status en /api/quotes en Producción con enabled false. Anotar en el buzón que no constaba auditoría Muse posterior a los tres fallos. Nada de esto se ha dado por hecho.
+
+## B · PR 372 · escaparates/lote-b-entrada-cuerda
+- 1ee9375 muro fijo, soltar pinza y recuperar. 00835fb ensayo de dos cortes. b850895 añade selector por local, acción reservaTicket, cliente y candidato SQL. Asistencia mantiene pendiente la reserva. Reserva completa cambia a confirmada. Leer LA-CUERDA-Y-LA-ENTRADA.md al final.
+- Tests con datos ficticios. PGlite 14/14 y Chromium reservar 6/6 por modo (normal y local), con API simulada. Son pruebas separadas. No se aplicó SQL remoto. Repetir node tests/m17-reserva-publica-pg.mjs y node tests/entrada-cuerda-e2e.mjs completo, también con --import ./tests/support/local-resources.mjs. Verificar capacidad, permisos, concurrencia, reintento y cambio de modo en copia aislada antes de plantear migración.
+- Tras A, integrar origin/main en B sin reescribir y cambiar la base de 372 a main. Llevar B a C. Revisar agarre, inercia, vídeos, póster, textos ES/EN y marca, móvil físico, Juan y Muse. Correcciones de vídeo en PR aparte según VIDEO-DE-PLATOS.md y CORRECCIONES-JUAN-28-12.md. No se han implementado esas correcciones de vídeo.
+
+## C · escaparates/lote-c-taller
+- 1994d67 empaqueta 49 poses en dos hojas y documenta C a F. 5d1c5bb añade primera versión de óleo y cuadrilla, panel, carga condicional, acción taller-status, exportador y flujo de pruebas. 68ace7e incorpora B hasta b850895. Mantener el trabajo en C, sin fusionar. Consultar LOTES-C-F.md y TALLER-DE-ANIMACIONES.md.
+- Ensayo taller-animaciones.html. TALLER_TEST=1 exclusivamente en Preview de C, sin configurar desde esta sesión. El test simula la respuesta de activación. Ejecutar node tests/taller-e2e.mjs y repetir con --import ./tests/support/local-resources.mjs. FILMAR=1 graba el navegador, MOTOR=webkit selecciona WebKit. En esta máquina Chromium del sistema y dependencias externas temporales. No depender de /tmp en la cuenta nueva.
+- Revisar panel en Studio real con el proyecto del local, tolerancia a recursos ausentes, GPU y alternativa fotográfica, exportación MP4 real con permisos y ffprobe, rendimiento y movimiento reducido, WebKit y dispositivos. Las grabaciones de Playwright no prueban la exportación. Revisar marca y traducciones. Abrir PR C de borrador contra B si sigue apilada y aún no existe. Retarget a main una vez integrado B. Pedir Muse y OK visual de Juan. Después D, E y F. Canvas al final fuera del repo.
+- Sin cambios de Producción, secretos ni datos reales. Nada de force, stash sin nombre, add -A, npm install en la carpeta de trabajo, capturas ni vídeos a Git. No fusionar B/C sin Muse apto, Juan y todo verde.
+
+Chromium local superó la prueba del Taller a 390 y 1280 px en ES/EN en modo normal antes de integrar B y en modo de recursos locales después. Se revisó una selección visual de las capturas. Repetir ambos modos sobre el mismo SHA final antes de cerrar.
+
+## Último estado de A · prevalece sobre la instantánea anterior
+En c4fb850 Katana terminó cancelada en actions/checkout@v4 a las 12:28:47 UTC del 28/12. Las otras 89 pasaron. Ya se aplicó la medida de §7 en .github/workflows/katana-viva.yml y se subió **7df6e26** a escaparates/lote-a-video. No repetir el cambio. Consultar gh pr view 371 y gh pr checks 371 sobre la nueva cabeza. Sin fusión ni limpieza de Vercel en este relevo. B y C aún no incorporan este último ajuste. No lanzar Actions a mano.

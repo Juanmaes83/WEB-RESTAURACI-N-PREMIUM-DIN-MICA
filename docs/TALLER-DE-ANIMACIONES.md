@@ -50,3 +50,6 @@ Propio, en WebGL2 y sin bibliotecas. Se estudió `wet-paint-flow` (MIT, «Copyri
 - [ ] Movimiento reducido: obra terminada, sin animación. Fuera de la vista: parado.
 - [ ] Prueba en Chromium, motor de Safari (en un Mac) y móvil, en los dos idiomas; fallos a propósito; control en `.github/workflows`.
 - [ ] PR en borrador, Preview con su variable, auditoría de Muse y OK visual de Juan.
+
+### Relevo final de sesión · 28/12
+[Estado de A, B y C, pruebas y próximos pasos](HANDOFF-28-12-CODEX.md). Prevalece sobre las notas históricas. Taller en desarrollo. Pendientes revisión de Juan y auditoría de Muse.
