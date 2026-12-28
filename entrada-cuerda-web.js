@@ -23,10 +23,10 @@
   const PANEL='.mem-preset-box';
   function box(){
     const at=doc.querySelector(PANEL);if(!at||at.querySelector('[data-lc-toggle]'))return;
-    const w=doc.createElement('label'),i=doc.createElement('input'),s=doc.createElement('span'),n=doc.createElement('p');w.className='mem-field';w.dataset.lcToggle='1';i.type='checkbox';i.checked=cfg('modules.memories.rope')===true;i.dataset.path='modules.memories.rope';s.textContent='La cuerda de la casa';
+    const w=doc.createElement('label'),i=doc.createElement('input'),s=doc.createElement('span'),n=doc.createElement('p');w.className='mem-field mem-check';w.dataset.lcToggle='1';i.type='checkbox';i.checked=cfg('modules.memories.rope')===true;i.dataset.path='modules.memories.rope';s.textContent='La Cuerda de la Casa';
     n.className='mem-preset-note';n.textContent='Cuelga estos mismos recuerdos de una cuerda, con pinzas. Si la quitas, vuelve la presentación elegida arriba.';
     i.addEventListener('change',()=>{root.RestaurantStudioConfig.set('modules.memories.rope',i.checked);if(i.checked)rope().catch(()=>{})});
-    w.append(s,i);at.append(w,n);
+    w.append(i,s);at.append(w,n);
   }
   const mo=new root.MutationObserver(box),studio=()=>doc.querySelector('.studio')||doc.body;mo.observe(studio(),{childList:true,subtree:true});box();
   const check=()=>{if(wants()&&!root.RestaurantMemoriesEngine?.presets().includes('house-rope'))rope().catch(()=>{});const i=doc.querySelector('[data-lc-toggle] input');if(i)i.checked=cfg('modules.memories.rope')===true};

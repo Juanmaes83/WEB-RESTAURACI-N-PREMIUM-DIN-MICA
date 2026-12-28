@@ -47,6 +47,8 @@ Los recuerdos que el local ya tiene (CLASS 23) cuelgan con pinzas de una cuerda 
 
 Se metieron fallos a propósito para comprobar que las pruebas los ven: pendiente que dice «Confirmada», encendida en Producción, entrada que se queda tras cancelar, foto que se abre al arrastrar, bucle que no para y descarga estando dormida. Los seis se detectan. Al cancelar y al arrastrar hay dos protecciones; la prueba falla cuando faltan las dos.
 
+**Preview real, 28/12:** página de ensayo en Chromium y en el motor de Safari, a tamaño de ordenador y de móvil; una reserva de demostración en la web, con su entrada marcada «Prueba»; y la casilla en el Studio. Sin errores de página y sin desbordes.
+
 ## Sin probar todavía
 - iPhone, Android y Safari de verdad. El motor de Safari se prueba en Windows y solo en la página de ensayo.
 - Importar el `.ics` en Google Calendar, Apple y Outlook. Se comprueba su formato, no la importación.

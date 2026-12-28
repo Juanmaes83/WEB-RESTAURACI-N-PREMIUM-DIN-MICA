@@ -42,7 +42,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | Lote | Estado | Qué falta |
 |---|---|---|
 | **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. Ahora 89 en verde, 0 en rojo y 1 cancelada: `momentos (cita)`, GitHub se atascó 10 minutos al descargar el repo y la prueba no llegó a empezar | Repetir esa comprobación (necesita el OK de Juan, porque no se relanza a mano), nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido y probado, dormido. Rama `escaparates/lote-b-entrada-cuerda`, PR en borrador apoyada en la del lote A | OK visual de Juan. Cuando se fusione el A: traer `main`, apuntar la PR a `main` y dejar correr sus comprobaciones. Después, auditoría de Muse. Al fusionar, borrar `ENTRADA_CUERDA_TEST` de la Preview de la rama |
+| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido y probado, dormido. Rama `escaparates/lote-b-entrada-cuerda`, PR 372, en borrador, apoyada en la del lote A. Probado también en su Preview real | OK visual de Juan. Cuando se fusione el A: traer `main`, apuntar la PR a `main` y dejar correr sus comprobaciones. Después, auditoría de Muse. Al fusionar, borrar `ENTRADA_CUERDA_TEST` de la Preview de la rama |
 | **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
