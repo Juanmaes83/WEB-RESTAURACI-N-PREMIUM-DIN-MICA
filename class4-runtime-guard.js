@@ -653,6 +653,20 @@
   })().catch(()=>{katanaStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadKatanaStudio()},true);
 
+  /* Vídeo de tus platos (28/12, M14) y La Reseña en Escena. DORMIDO: solo se descarga al abrir el Studio y si video-status
+     responde encendido (VIDEO_PLATOS_TEST, nunca en Producción). La web pública no carga nada. En localhost no se pregunta.
+     Ver docs/VIDEO-DE-PLATOS.md. */
+  let videoStudioPromise=null;
+  const loadVideoStudio=()=>videoStudioPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'video-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
+    await script('video-platos-studio.js','videoStudioRuntime');
+  })().catch(()=>{videoStudioPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadVideoStudio()},true);
+
   /* Momentos (27/12): las piezas de los lotes 1 a 6 con los datos del local. DORMIDO. Sin ninguna pieza
      puesta en `modules.momentos` no se descarga nada; con alguna, momentos-web.js pregunta a heroes-status y solo con
      HEROES_WOW_TEST (nunca en Producción) la monta. En localhost no se pregunta. Ver docs/MOMENTOS-EN-STUDIO.md. */

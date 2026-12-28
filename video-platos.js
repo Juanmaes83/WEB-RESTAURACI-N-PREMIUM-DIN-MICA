@@ -1,0 +1,243 @@
+/* Vídeo de tus platos (M14) y La Reseña en Escena · motor (28/12/2026, lote A).
+   De las fotos de la carta sale un MP4 corto para redes. Todo ocurre en el navegador del dueño: no se sube nada, no hay IA y no se inventa imagen.
+
+   · Cada fotograma se dibuja a tamaño real (1080 × 1920…) y depende solo del segundo: paint(ctx,escena,t) pinta igual la vista previa y el archivo.
+   · Mesas reales vistas desde arriba para los recortes cenitales, barra de noche para los platos vistos de frente y, si la foto trae fondo, llena el cuadro.
+   · El plato no se retoca: ni color ni forma. Solo se mueve la cámara; el texto va sobre una sombra.
+   · Un plato sin foto propia lleva escrito «Imagen orientativa» dentro del vídeo.
+   · La reseña se copia entera: si no cabe, se avisa; nunca se recorta.
+   · Sale en H.264. Si el navegador no sabe crearlo, se dice y no se entrega otro formato que Instagram rechazaría.
+   DORMIDO: lo cargan video-platos.html y la pestaña del Studio solo con video-status encendido (VIDEO_PLATOS_TEST=1, nunca en Producción).
+   Origen de cada movimiento y qué se rehizo: docs/VIDEO-DE-PLATOS.md */
+(function(root){
+  'use strict';
+  if(root.VideoPlatos)return;
+  const doc=root.document,A='assets/momentos/',G='assets/biblioteca/momentos-horas-grupos/',FPS=30;
+  const FORMATS={vertical:{name:'Vertical',use:'Reels, historias y TikTok',w:1080,h:1920},retrato:{name:'Retrato',use:'Publicación de Instagram',w:1080,h:1350},cuadrado:{name:'Cuadrado',use:'Google y Facebook',w:1080,h:1080},horizontal:{name:'Horizontal',use:'Web, YouTube y la tele del local',w:1920,h:1080}};
+  const TABLES={madera:{name:'Madera',src:A+'mesa.webp',ink:0},mantel:{name:'Mantel blanco',src:G+'mantel-dia.webp',ink:1},noche:{name:'Mantel azul noche',src:G+'mantel-noche.webp',ink:0},pizarra:{name:'Pizarra',src:A+'pizarra.webp',ink:0}};
+  const BAR={tall:[A+'vela-fondo-alto.webp',.765],wide:[A+'vela-fondo-ancho.webp',.8]};
+  /* each: segundos por plato; min y max: cuántos platos admite; top: solo recortes vistos desde arriba */
+  const TEMPLATES={
+    turno:{name:'Un plato por turno',text:'La cámara recorre la mesa y para en cada plato, con su nombre y su precio.',min:1,max:5,each:2.7},
+    paseo:{name:'Paseo tranquilo',text:'Se acerca despacio a cada plato y funde con el siguiente.',min:1,max:5,each:3},
+    trailer:{name:'Tráiler',text:'Empieza pegada al detalle, se abre el cuadro y aparece el plato entero.',min:1,max:1,each:5.4},
+    golpe:{name:'Golpe de cine',text:'El plato no se mueve y la mesa se aleja debajo. Necesita una foto sin fondo, hecha desde arriba.',min:1,max:1,each:4.6,top:true},
+    dentro:{name:'Un plato dentro de otro',text:'Se entra en un plato y dentro está el siguiente.',min:2,max:5,each:2.6},
+    cambio:{name:'Antes y después',text:'Dos fotos en tiras, como los cromos que cambian al girarlos.',min:2,max:2,each:3.6}};
+  const REVIEW_MAX=320,SOURCES=['Google','Tripadvisor','TheFork','Libro de visitas','En persona'];
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>clamp((t-a)/(b-a)),out=t=>1-Math.pow(1-t,3),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const txt=v=>String(v??'').replace(/\s+/g,' ').trim();
+  const canvas=(w,h)=>{const c=doc.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+
+  /* ───────── fotos ───────── */
+  const cache=new Map();
+  function image(src){
+    if(!cache.has(src)){const p=new Promise((ok,ko)=>{const i=new Image();if(/^https?:/i.test(src)&&!src.startsWith(root.location.origin))i.crossOrigin='anonymous';i.decoding='async';i.onload=()=>ok(i);i.onerror=()=>{cache.delete(src);ko(new Error('foto'))};i.src=src});cache.set(src,p)}
+    return cache.get(src);
+  }
+  /* ¿recorte o foto con fondo? y, si es recorte, dónde está el plato y si se ve desde arriba (tan alto como ancho) */
+  function look(img){
+    const n=96,c=canvas(n,n),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data,a=(i,j)=>d[(j*n+i)*4+3];
+    if([a(1,1),a(n-2,1),a(1,n-2),a(n-2,n-2)].filter(v=>v>60).length>1)return {cut:false,w:img.naturalWidth,h:img.naturalHeight};
+    let l=n,r=0,t=n,b=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(a(i,j)>90){l=Math.min(l,i);r=Math.max(r,i+1);t=Math.min(t,j);b=Math.max(b,j+1)}
+    if(r<=l)return {cut:false,w:img.naturalWidth,h:img.naturalHeight};
+    const W=img.naturalWidth/n,H=img.naturalHeight/n,q={x:l*W,y:t*H,w:(r-l)*W,h:(b-t)*H};return {cut:true,top:q.h/q.w>.86&&q.h/q.w<1.2,box:q,w:q.w,h:q.h};
+  }
+  const cover=(c,img,W,H,z=1,fx=.5,fy=.5)=>{const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,k=Math.max(W/iw,H/ih)*z,w=iw*k,h=ih*k;c.drawImage(img,(W-w)*fx,(H-h)*fy,w,h)};
+  function dishLayer(img,q,size,u){
+    const k=size/Math.max(q.w,q.h),w=q.w*k,h=q.h*k,pad=90*u,c=canvas(w+pad*2,h+pad*2),x=c.getContext('2d');x.imageSmoothingQuality='high';
+    /* la luz de las mesas entra por arriba a la izquierda: sombra larga y suave más otra corta de contacto */
+    for(const [blur,dx,dy,a] of [[60,22,34,.42],[14,5,8,.5]]){x.save();x.shadowColor=`rgba(8,5,3,${a})`;x.shadowBlur=blur*u;x.shadowOffsetX=dx*u;x.shadowOffsetY=dy*u;x.drawImage(img,q.x,q.y,q.w,q.h,pad,pad,w,h);x.restore()}
+    return {c,w:c.width,h:c.height};
+  }
+
+  /* ───────── texto ───────── */
+  const FONTS={rotunda:{name:'Rotunda',css:'"Barlow Condensed","Arial Narrow",sans-serif',load:'"Barlow Condensed"',w:700,lh:1},marca:{name:'La de tu web',css:'Georgia,serif',load:'',w:400,lh:1.08}};
+  /* la hoja de letras tiene que haber llegado antes de medir: si no, el primer vídeo saldría con otra letra */
+  let sheet=null;const letters=()=>sheet??=Promise.race([new Promise(ok=>{const l=doc.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Sans:wght@400..600&display=swap';l.onload=l.onerror=ok;doc.head.append(l)}),new Promise(r=>setTimeout(r,4000))]);
+  function wrap(x,text,max){const lines=[];let l='';for(const w of text.split(' ')){const n=l?l+' '+w:w;if(l&&x.measureText(n).width>max){lines.push(l);l=w}else l=n}if(l)lines.push(l);return lines}
+  function fit(x,S,text,max,size,rows,min=34){let s=size,lines;for(;;){x.font=`${S.font.w} ${s}px ${S.font.css}`;lines=wrap(x,text,max);if(lines.length<=rows&&lines.every(l=>x.measureText(l).width<=max)||s<=min*S.u)break;s*=.94}return {s,lines}}
+  const small=(S,s)=>`500 ${s*S.u}px "Instrument Sans",system-ui,sans-serif`;
+  /* lo que tapan los botones de Instagram y TikTok se deja libre */
+  const safe=S=>S.format==='vertical'?{l:80*S.u,r:150*S.u,t:270*S.u,b:430*S.u}:{l:76*S.u,r:76*S.u,t:76*S.u,b:84*S.u};
+  /* antes del cierre el texto del plato se retira: nunca se pisan dos textos */
+  const leave=S=>S.duration>S.body?1-seg(S.now,S.body-.4,S.body-.05):1;
+  function shade(x,S,a,up){if(a<=0)return;
+    if(up){const h=S.H*.5,g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,`rgba(10,7,4,${.8*a})`);g.addColorStop(.55,`rgba(10,7,4,${.55*a})`);g.addColorStop(1,'rgba(10,7,4,0)');x.fillStyle=g;x.fillRect(0,0,S.W,h);return}
+    const g=x.createLinearGradient(0,S.H*.42,0,S.H);g.addColorStop(0,'rgba(10,7,4,0)');g.addColorStop(.5,`rgba(10,7,4,${.62*a})`);g.addColorStop(1,`rgba(10,7,4,${.86*a})`);x.fillStyle=g;x.fillRect(0,S.H*.42,S.W,S.H*.58)}
+  function label(x,S,d,a,rise=1){
+    a*=leave(S);if(a<=0||!d.name)return;const m=safe(S),max=(S.format==='horizontal'?S.W*.31:S.W-m.l-m.r),f=fit(x,S,d.name,max,(S.format==='horizontal'?104:128)*S.u,3),lh=f.s*S.font.lh;
+    x.save();x.globalAlpha=a;x.textBaseline='alphabetic';x.textAlign='left';const note=d.own?'':'Imagen orientativa',tall=(note?52:0)*S.u+(d.price?86*S.u:0)+(f.lines.length-1)*lh+f.s*.8;
+    /* el plato visto de frente ocupa la parte baja: su nombre va arriba, y no tapa la comida */
+    let y=(d.front?m.t+tall:S.H-m.b)+(1-out(rise))*46*S.u;
+    x.fillStyle='#fff';if(note){x.font=small(S,30);x.fillText(note,m.l,y);y-=52*S.u}
+    if(d.price){x.font=`${S.font.w} ${64*S.u}px ${S.font.css}`;x.fillStyle=S.accent;x.fillText(d.price,m.l,y);y-=86*S.u}
+    x.fillStyle='#fff';x.font=`${S.font.w} ${f.s}px ${S.font.css}`;f.lines.slice().reverse().forEach((l,i)=>x.fillText(l,m.l,y-i*lh));x.restore();
+  }
+  /* cierre: el nombre del local y la frase que escriba el dueño, sobre el último plato en penumbra */
+  function closing(x,S,p){
+    if(p<=0)return;const a=out(p);x.save();x.fillStyle=`rgba(12,8,5,${.8*a})`;x.fillRect(0,0,S.W,S.H);x.globalAlpha=a;x.textAlign='center';x.textBaseline='alphabetic';x.fillStyle='#fff';
+    const max=S.W*.8,lines=[];let h=0;if(S.logo){const k=Math.min(max*.6/S.logo.naturalWidth,S.H*.2/S.logo.naturalHeight);lines.push(['img',S.logo.naturalWidth*k,S.logo.naturalHeight*k]);h+=S.logo.naturalHeight*k+50*S.u}
+    else if(S.brand){const f=fit(x,S,S.brand,max,150*S.u,2);f.lines.forEach(l=>{lines.push(['big',l,f.s]);h+=f.s*S.font.lh})}
+    if(S.closing){x.font=small(S,50);wrap(x,S.closing,max).slice(0,3).forEach((l,i)=>{lines.push(['small',l,i?64*S.u:92*S.u]);h+=i?64*S.u:92*S.u})}
+    let y=S.H*.48-h/2+(1-a)*30*S.u;for(const [k,v,s] of lines){if(k==='img'){x.drawImage(S.logo,(S.W-v)/2,y,v,s);y+=s+50*S.u}else{y+=k==='big'?s*S.font.lh:s;x.font=k==='big'?`${S.font.w} ${s}px ${S.font.css}`:small(S,50);x.fillStyle=k==='big'?'#fff':'rgba(255,255,255,.88)';x.fillText(v,S.W/2,y)}}
+    x.restore();
+  }
+
+  /* ───────── escena ───────── */
+  const lengthOf=(tpl,n)=>TEMPLATES[tpl].each*(['turno','paseo','dentro'].includes(tpl)?n:1),END=2.2;
+  const canUse=(tpl,dishes)=>{const T=TEMPLATES[tpl];if(dishes.length<T.min)return T.min===1?'Elige al menos un plato.':`Elige ${T.max===2?'dos fotos':'al menos dos platos'}.`;if(T.top&&!dishes[0].top)return 'Este efecto necesita una foto sin fondo y hecha desde arriba. Elige otro plato u otro movimiento.';return ''};
+  /* un valor desconocido vuelve siempre a lo seguro */
+  const pick=(set,k,d)=>Object.hasOwn(set,k||'')?k:d;
+  async function prepare(o){
+    o={...o,format:pick(FORMATS,o.format,'vertical'),table:pick(TABLES,o.table,'madera'),font:pick(FONTS,o.font,'rotunda'),template:pick(TEMPLATES,o.template,'trailer')};
+    const F=FORMATS[o.format],k=o.scale||1,W=Math.round(F.w*k),H=Math.round(F.h*k),u=Math.min(W,H)/1080,T=TABLES[o.table];
+    const S={W,H,u,format:o.format,tpl:o.template,brand:txt(o.brand),closing:txt(o.closing),accent:/^#[0-9a-f]{6}$/i.test(o.accent||'')?o.accent:'#ffce7a',font:{...FONTS[o.font]},tags:(o.tags||[]).map(txt),logo:null,now:0};
+    if(o.font==='marca'&&txt(o.brandFont)){const n=txt(o.brandFont).replace(/["\\]/g,'');S.font.css=`"${n}",Georgia,serif`;S.font.load=`"${n}"`}
+    await letters();await Promise.race([Promise.all([S.font.load&&`${S.font.w} 80px ${S.font.load}`,'500 40px "Instrument Sans"'].filter(Boolean).map(f=>doc.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);
+    if(o.logo)S.logo=await image(o.logo).catch(()=>null);
+    const table=await image(T.src),vignette=canvas(W,H);{const x=vignette.getContext('2d'),g=x.createRadialGradient(W/2,H*.44,Math.min(W,H)*.5,W/2,H*.44,Math.hypot(W,H)*.56);g.addColorStop(0,'rgba(8,5,3,0)');g.addColorStop(1,`rgba(8,5,3,${T.ink?.26:.5})`);x.fillStyle=g;x.fillRect(0,0,W,H)}
+    S.vignette=vignette;S.table=canvas(W,H);{const x=S.table.getContext('2d');x.imageSmoothingQuality='high';if(H>W*1.2){x.translate(W/2,H/2);x.rotate(Math.PI/2);x.translate(-H/2,-W/2);cover(x,table,H,W)}else cover(x,table,W,H)}
+    S.center=S.format==='horizontal'&&o.template!=='cambio'&&!o.review?.text?[.68,.5]:[.5,S.format==='vertical'?.395:.42];
+    S.props=[];if(S.format!=='cuadrado')for(const [f,x,y,s,r] of S.format==='horizontal'?[['cenital-cubiertos',.43,.5,.62,0],['cenital-vela-encendida',.965,.1,.3,0]]:[['cenital-vela-encendida',.9,.07,.27,0]]){const i=await image(G+f+'.webp').catch(()=>null);if(i){const q={x:0,y:0,w:i.naturalWidth,h:i.naturalHeight};S.props.push({l:dishLayer(i,q,s*Math.min(W,H)*(f.endsWith('cubiertos')?1:1),u),x,y,r})}}
+    S.dishes=await Promise.all(o.dishes.map(async d=>{
+      const img=await image(d.src),q=look(img),r={name:txt(d.name),price:o.prices===false?'':txt(d.price),own:d.own===true,cut:q.cut,top:!!q.top,low:false,front:false,focus:[.5,.5]};
+      if(q.cut&&q.top){const size=Math.min(W*(S.format==='vertical'?1.0:.86),H*(S.format==='horizontal'?.88:S.format==='vertical'?.6:.72));r.layer=dishLayer(img,q.box,size,u);r.low=Math.max(q.box.w,q.box.h)<size*.6}
+      else if(q.cut){
+        /* plato visto de frente: se posa en la barra de noche y a partir de ahí es una foto más */
+        const [src,base]=S.H>S.W?BAR.tall:BAR.wide,c=canvas(W,H),x=c.getContext('2d'),bg=await image(src);x.imageSmoothingQuality='high';cover(x,bg,W,H,1,.5,1);
+        const bk=Math.max(W/bg.naturalWidth,H/bg.naturalHeight),by=H-bg.naturalHeight*bk*(1-base),w=Math.min(W*.86,H*.62*q.box.w/q.box.h),l=dishLayer(img,q.box,Math.max(w,w*q.box.h/q.box.w),u),floor=S.format==='horizontal'?by+H*.1:by+H*.045;
+        x.drawImage(l.c,W*S.center[0]-l.w/2,floor-l.h+90*u);r.photo=c;r.front=S.format!=='horizontal';r.low=Math.max(q.box.w,q.box.h)<w*.6;
+        /* al acercarse, la cámara busca el plato y no el centro del cuadro */
+        r.focus=[S.center[0],(floor-l.h/2+90*u)/H].map(f=>clamp((f*1.9-.5)/.9));
+      }else{r.photo=img;r.low=Math.max(W/q.w,H/q.h)>1.7}
+      return r;
+    }));
+    S.review=o.review?.text?review(S,o.review):null;S.body=S.review?S.review.end:lengthOf(o.template,S.dishes.length);S.duration=S.body+(S.brand||S.closing||S.logo?END:0);S.frames=Math.round(S.duration*FPS);
+    return S;
+  }
+  /* un plato en su sitio. z: cercanía del plato · zt: cercanía de la mesa · x,y: paneo en fracciones del cuadro */
+  function place(x,S,d,{z=1,zt=z,px=0,py=0,flip=false}={}){
+    const {W,H}=S,[cx,cy]=S.center;
+    if(d.photo){const iw=d.photo.naturalWidth||d.photo.width,ih=d.photo.naturalHeight||d.photo.height,k=Math.max(W/iw,H/ih)*Math.max(1,z),w=iw*k,h=ih*k,fx=clamp(d.focus[0]-px),fy=clamp(d.focus[1]-py);x.drawImage(d.photo,(W-w)*fx,(H-h)*fy,w,h);return}
+    /* la mesa nunca enseña el borde: por debajo de 1 se repite en espejo */
+    x.save();x.translate(W*cx,H*cy);x.scale(zt,zt);x.translate(-W*cx+px*W,-H*cy+py*H);const n=zt<1||px||py?1:0;
+    for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){x.save();x.translate(i*W,j*H);if(!!(i%2)!==flip){x.translate(W,0);x.scale(-1,1)}if(j%2){x.translate(0,H);x.scale(1,-1)}x.drawImage(S.table,0,0,W+1,H+1);x.restore()}
+    x.restore();
+    for(const p of S.props){const s=zt,X=W*cx+(p.x*W-W*cx+px*W)*s,Y=H*cy+(p.y*H-H*cy+py*H)*s;x.drawImage(p.l.c,X-p.l.w*s/2,Y-p.l.h*s/2,p.l.w*s,p.l.h*s)}
+    x.drawImage(d.layer.c,W*(cx+px*z)-d.layer.w*z/2,H*(cy+py*z)-d.layer.h*z/2,d.layer.w*z,d.layer.h*z);
+  }
+  const vig=(x,S)=>x.drawImage(S.vignette,0,0);
+
+  /* ───────── movimientos ───────── */
+  const PAINT={
+    turno(x,S,t){
+      const n=S.dishes.length,E=TEMPLATES.turno.each,M=.62,i=clamp(Math.floor(t/E),0,n-1),l=t-i*E,go=i<n-1?io(seg(l,E-M,E)):0,pos=i+go;
+      for(let k=Math.max(0,i);k<=Math.min(n-1,i+1);k++){const off=k-pos;if(Math.abs(off)>=1)continue;x.save();x.beginPath();x.rect(off*S.W-1,0,S.W+2,S.H);x.clip();x.translate(off*S.W,0);const own=clamp(t-k*E+M,0,E+M);place(x,S,S.dishes[k],{z:1+own*.012,zt:1+own*.012,flip:k%2===1});x.restore()}
+      vig(x,S);const a=out(seg(l,i?0:.25,i?.35:.6))*(i<n-1?1-seg(l,E-M,E-M*.55):1);shade(x,S,a,S.dishes[i].front);label(x,S,S.dishes[i],a,seg(l,i?0:.25,i?.45:.75));
+    },
+    paseo(x,S,t){
+      const n=S.dishes.length,E=TEMPLATES.paseo.each,X=.5,i=clamp(Math.floor(t/E),0,n-1),l=t-i*E,dir=k=>k%2?-1:1,cam=(k,s)=>({z:1.02+s*.05,zt:1.02+s*.034,px:dir(k)*(s-1.5)*.012,py:(1.5-s)*.006});
+      place(x,S,S.dishes[i],cam(i,l+(i?X:0)));if(i<n-1&&l>E-X){x.save();x.globalAlpha=seg(l,E-X,E);place(x,S,S.dishes[i+1],cam(i+1,l-(E-X)));x.restore()}
+      vig(x,S);const a=Math.min(seg(l,.15,.6),i<n-1?1-seg(l,E-X,E-.1):1);shade(x,S,a,S.dishes[i].front);label(x,S,S.dishes[i],a,seg(l,.15,.8));
+    },
+    trailer(x,S,t){
+      const p=io(seg(t,.5,3)),z=mix(1.9,1,p)+Math.max(0,t-3)*.012+Math.min(t,.5)*.03;place(x,S,S.dishes[0],{z,zt:mix(1.55,1,p)+Math.max(0,t-3)*.008,py:mix(.03,0,p)});vig(x,S);
+      const bar=S.H*(S.format==='vertical'?.2:.13)*(1-io(seg(t,1.1,2.9)));x.fillStyle='#000';x.fillRect(0,0,S.W,bar);x.fillRect(0,S.H-bar,S.W,bar+1);const a=seg(t,2.7,3.3);shade(x,S,a,S.dishes[0].front);label(x,S,S.dishes[0],a,seg(t,2.7,3.5));
+    },
+    golpe(x,S,t){
+      /* zoom de retroceso: el plato conserva su tamaño y la mesa cambia de escala debajo */
+      const p=io(seg(t,.35,2.6));place(x,S,S.dishes[0],{z:1+p*.03,zt:mix(2.8,1,p)});vig(x,S);const a=seg(t,2.2,2.8);shade(x,S,a,S.dishes[0].front);label(x,S,S.dishes[0],a,seg(t,2.2,3));
+    },
+    dentro(x,S,t){
+      const n=S.dishes.length,E=TEMPLATES.dentro.each,M=.85,i=clamp(Math.floor(t/E),0,n-1),l=t-i*E,g=i<n-1?seg(l,E-M,E):0,e=g*g*(3-2*g);
+      place(x,S,S.dishes[i],{z:(1+l*.02)*Math.pow(6,e*g),zt:(1+l*.02)*Math.pow(6,e*g)});
+      if(g>0){/* el siguiente crece en el centro del plato, dentro de un círculo que se abre */
+        const [cx,cy]=S.center,r=Math.hypot(S.W,S.H)*.62*Math.pow(e,1.5)+1,c=S.mask??=canvas(S.W,S.H),m=c.getContext('2d');m.globalCompositeOperation='source-over';m.clearRect(0,0,S.W,S.H);place(m,S,S.dishes[i+1],{z:mix(.42,1,e),zt:mix(.62,1,e)});
+        const h=m.createRadialGradient(S.W*cx,S.H*cy,r*.55,S.W*cx,S.H*cy,r);h.addColorStop(0,'#000');h.addColorStop(1,g>=1?'#000':'transparent');m.globalCompositeOperation='destination-in';m.fillStyle=h;m.fillRect(0,0,S.W,S.H);x.save();x.globalAlpha=seg(g,.12,.5);x.drawImage(c,0,0);x.restore()}
+      vig(x,S);const a=Math.min(seg(l,i?.05:.25,i?.4:.6),i<n-1?1-seg(l,E-M,E-M*.6):1);shade(x,S,a,S.dishes[i].front);label(x,S,S.dishes[i],a,seg(l,.05,.6));
+    },
+    cambio(x,S,t){
+      /* tiras verticales: cada una enseña una foto u otra según el ángulo, y el giro va de lado a lado */
+      const N=S.format==='horizontal'?36:24,w=S.W/N,L=S.pair??=[0,1].map(k=>{const c=canvas(S.W,S.H),m=c.getContext('2d');place(m,S,S.dishes[k]);vig(m,S);return c}),turn=io(seg(t,1.1,2.3)),z=1+t*.008;
+      x.save();x.translate(S.W/2,S.H/2);x.scale(z,z);x.translate(-S.W/2,-S.H/2);x.drawImage(L[0],0,0);
+      for(let i=0;i<N;i++){const p=clamp(turn*1.7-i/N*.7);if(p<=0)continue;const s=p*w;x.drawImage(L[1],i*w,0,s,S.H,i*w,0,s+.6,S.H);if(p<1){const g=x.createLinearGradient(i*w,0,i*w+w,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(clamp(p,.01,.99),`rgba(255,255,255,${.2*Math.sin(Math.PI*p)})`);g.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=g;x.fillRect(i*w,0,w+.6,S.H)}}
+      x.restore();const k=turn>.5?1:0,a=k?seg(t,1.75,2.2):Math.min(seg(t,.15,.5),1-seg(t,1.35,1.65));shade(x,S,Math.max(a,seg(t,.15,.5)*.8));label(x,S,{name:S.tags[k]||(k?'Después':'Antes'),price:'',own:S.dishes[k].own,front:false},a,k?seg(t,1.75,2.4):seg(t,.15,.7));
+    }};
+
+  /* ───────── La Reseña en Escena ───────── */
+  /* muelle amortiguado con fórmula cerrada: la palabra cae, se pasa un poco y se asienta; igual en cada fotograma se pinte cuando se pinte */
+  const spring=t=>t<=0?0:1-Math.exp(-9*t)*(Math.cos(15*t)+.6*Math.sin(15*t));
+  function pagesOf(text){
+    const pages=[];let p=[],n=0;
+    for(const w of text.split(' ')){
+      p.push(w);n+=w.length+1;
+      if(/[.!?…]["»”)]*$/.test(w)&&n>=24||/[,;:]$/.test(w)&&n>=40){pages.push(p);p=[];n=0}
+      /* si hay que cortar a media frase, la página no acaba en «de», «la» o «que» */
+      else if(n>=70){let k=p.length;while(k>3&&p[k-1].length<4)k--;pages.push(p.slice(0,k));p=p.slice(k);n=p.join(' ').length}
+    }
+    if(p.length){const last=pages[pages.length-1];if(last&&p.length<3&&last.join(' ').length+p.join(' ').length<84)last.push(...p);else pages.push(p)}
+    return pages;
+  }
+  function review(S,o){
+    const text=txt(o.text),x=canvas(4,4).getContext('2d'),m=safe(S),max=S.W-m.l-m.r,top=S.format==='vertical'?m.t+40*S.u:m.t,room=S.H-top-m.b;let t=.35;
+    const list=pagesOf('“'+text+'”').map(words=>{
+      const f=fit(x,S,words.join(' '),max,(S.format==='vertical'?168:S.format==='horizontal'?150:140)*S.u,S.format==='vertical'?6:4,56),lh=f.s*Math.max(1.02,S.font.lh);x.font=`${S.font.w} ${f.s}px ${S.font.css}`;
+      const y0=top+Math.max(0,(room-f.lines.length*lh)*(S.format==='vertical'?.32:.5))+f.s*.86,gap=x.measureText(' ').width,items=[];
+      f.lines.forEach((l,j)=>{let X=m.l;for(const w of l.split(' ')){items.push({w,x:X,y:y0+j*lh});X+=x.measureText(w).width+gap}});
+      const step=.17,start=t,hold=Math.max(1,items.length*.13);items.forEach((q,i)=>{q.t=start+i*step});t=start+items.length*step+hold+.28;return {items,size:f.s,start,end:t}});
+    return {text,author:txt(o.author),source:txt(o.source),pages:list,reveal:t,end:t+3};
+  }
+  PAINT.resena=(x,S,t)=>{
+    const R=S.review,p=seg(t,R.reveal-.25,R.reveal+.55),z=1.04+Math.min(t,R.reveal)*.006;place(x,S,S.dishes[0],{z:mix(z,1.02,io(p)),zt:mix(z,1.02,io(p))});vig(x,S);
+    /* mientras se lee, el plato queda en penumbra; al final se enciende la luz y se ve de quién es la frase */
+    x.fillStyle=`rgba(12,8,5,${.68*(1-io(p))})`;x.fillRect(0,0,S.W,S.H);
+    for(const g of R.pages){if(t<g.start||t>=g.end)continue;const off=seg(t,g.end-.28,g.end);x.save();x.font=`${S.font.w} ${g.size}px ${S.font.css}`;x.fillStyle='#fff';x.textBaseline='alphabetic';x.textAlign='left';
+      for(const q of g.items){const s=spring(t-q.t),a=seg(t,q.t,q.t+.1)*(1-off);if(a<=0)continue;x.globalAlpha=a;x.fillText(q.w,q.x,q.y-(1-s)*150*S.u-off*40*S.u)}x.restore()}
+    const a=seg(t,R.reveal+.2,R.reveal+.8)*leave(S);if(a>0){shade(x,S,a);const m=safe(S);x.save();x.globalAlpha=a;x.textAlign='left';let y=S.H-m.b;x.fillStyle='rgba(255,255,255,.9)';x.font=small(S,40);
+      if(!S.dishes[0].own){x.font=small(S,30);x.fillText('Imagen orientativa',m.l,y);y-=54*S.u;x.font=small(S,40)}if(R.source){x.fillText(R.source==='En persona'?'Nos lo dijo en persona':R.source==='Libro de visitas'?'En nuestro libro de visitas':`Reseña en ${R.source}`,m.l,y);y-=62*S.u}
+      const f=fit(x,S,R.author||'Un cliente',S.W-m.l-m.r,120*S.u,2);x.fillStyle='#fff';x.font=`${S.font.w} ${f.s}px ${S.font.css}`;f.lines.slice().reverse().forEach((l,i)=>x.fillText(l,m.l,y-i*f.s*S.font.lh));x.restore()}
+  };
+  /* longitud, que sea real y permiso de quien la escribió: sin las tres cosas no hay vídeo */
+  function reviewProblem(r){const t=txt(r?.text);if(!t)return 'Pega la reseña.';if(t.length>REVIEW_MAX)return `Tiene ${t.length} letras y en un vídeo se leen bien ${REVIEW_MAX}. Elige otra más corta: no la recortamos para no cambiar lo que dijo.`;if(!r.real)return 'Confirma que es real y que está entera.';if(!r.permission)return 'Falta el permiso de quien la escribió.';return ''}
+
+  function paint(x,S,t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle='#0c0805';x.fillRect(0,0,S.W,S.H);t=clamp(t,0,S.duration);S.now=t;
+    PAINT[S.review?'resena':S.tpl](x,S,Math.min(t,S.body));if(S.duration>S.body)closing(x,S,seg(t,S.body-.1,S.body+.45))}
+
+  /* ───────── archivo ───────── */
+  const CODECS=['avc1.640028','avc1.4d0028','avc1.42e028'],RATE=10e6;
+  async function support(W=1080,H=1920){
+    if(typeof root.VideoEncoder!=='function'||typeof root.VideoFrame!=='function')return null;
+    /* por programa primero: da el rango de color normal de vídeo (yuv420p), el que mejor leen las redes; la tarjeta gráfica, de reserva */
+    for(const hardwareAcceleration of ['prefer-software','no-preference'])for(const codec of CODECS){const c={codec,width:W,height:H,bitrate:RATE,framerate:FPS,latencyMode:'quality',hardwareAcceleration,avc:{format:'avc'}};try{if((await root.VideoEncoder.isConfigSupported(c)).supported)return c}catch{}}
+    return null;
+  }
+  async function encode(S,config,{onProgress,signal}={}){
+    const c=canvas(S.W,S.H),x=c.getContext('2d',{alpha:false}),chunks=[];let meta=null,fail=null;
+    const enc=new root.VideoEncoder({output(k,m){const data=new Uint8Array(k.byteLength);k.copyTo(data);if(m?.decoderConfig)meta=m.decoderConfig;chunks.push({data,pts:k.timestamp,dur:k.duration||1e6/FPS,key:k.type==='key'})},error(e){fail=e}});
+    try{
+      enc.configure(config);
+      for(let i=0;i<S.frames;i++){
+        if(signal?.aborted)throw new DOMException('Cancelado','AbortError');if(fail)throw fail;
+        paint(x,S,i/FPS);const f=new root.VideoFrame(c,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(f,{keyFrame:i%(FPS*2)===0});f.close();
+        /* se deja respirar a la página y no se amontonan fotogramas en memoria */
+        while(enc.encodeQueueSize>6&&!fail&&!signal?.aborted)await new Promise(r=>setTimeout(r,4));
+        if(i%4===3){onProgress?.((i+1)/S.frames);await new Promise(r=>setTimeout(r))}
+      }
+      await enc.flush();if(fail)throw fail;
+    }finally{if(enc.state!=='closed')enc.close()}
+    const d=meta?.description,avcC=d?new Uint8Array(ArrayBuffer.isView(d)?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d.slice(0)):null;
+    return root.VideoPlatosMp4.mp4({width:S.W,height:S.H,avcC,color:meta?.colorSpace,chunks});
+  }
+  async function make(o,{onProgress,signal}={}){
+    const S=await prepare({...o,scale:1}),config=await support(S.W,S.H);if(!config)throw Object.assign(new Error('sin H.264'),{code:'h264'});
+    let bytes;try{bytes=await encode(S,config,{onProgress,signal})}catch(e){/* hay equipos que aceptan la configuración y luego fallan: segundo intento por el otro camino */
+      if(e?.name==='AbortError')throw e;bytes=await encode(S,{...config,hardwareAcceleration:config.hardwareAcceleration==='prefer-software'?'no-preference':'prefer-software'},{onProgress,signal})}
+    onProgress?.(1);return {blob:new Blob([bytes],{type:'video/mp4'}),width:S.W,height:S.H,duration:S.duration,frames:S.frames};
+  }
+  const slug=s=>txt(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+  const fileName=o=>[slug(o.brand),o.review?.text?'resena':slug(o.dishes?.[0]?.name),o.format].filter(Boolean).join('-')+'.mp4';
+  /* el servidor decide; cualquier duda, apagado */
+  let asked=null;const serverOn=()=>asked??=root.fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'video-status'})}).then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  root.VideoPlatos=Object.freeze({FORMATS,TABLES,TEMPLATES,FONTS,SOURCES,REVIEW_MAX,FPS,prepare,paint,make,support,canUse,reviewProblem,pagesOf,look,image,fileName,serverOn,txt});
+})(window);
