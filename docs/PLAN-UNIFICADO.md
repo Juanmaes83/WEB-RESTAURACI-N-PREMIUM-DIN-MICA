@@ -356,6 +356,11 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
 
+**28/12, lote E · La pantalla del local y Mientras esperas** (rama `escaparates/lote-e-sala`, en borrador, dormido con `SALA_TEST`):
+- **La pantalla del local:** la carta publicada, la pizarra de hoy, el letrero y el QR en la tele. La pizarra se retira a su hora aunque no haya red. Sin nada vigente, solo la marca.
+- **Mientras esperas:** puzle, tapa escondida, truco de cartas y tabla que gira, dentro de la lista de espera y de la mesa. Al llegar el turno el juego se corta y el foco va al aviso. Sin premios y sin tocar la cola.
+- Pruebas: 14 de reglas, base y servidor, 23 en Chromium y 23 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan, una tele y un móvil de verdad. Detalle en [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md).
 **28/12, lote D · Celebraciones** (rama `escaparates/lote-d-celebraciones`, en borrador, dormido con `CELEBRACIONES_TEST`):
 - **El Libro de tu Celebración:** libro en 3D que se abre con enlace y código. Las fotos no tienen dirección pública. Cerrarlo corta también a quien lo lee.
 - **Tu fiesta, antes de pagarla:** plano de mesas y menú desplegable, con el presupuesto aparte, calculado por el servidor con M13 y con fecha de caducidad. No reserva ni cobra.

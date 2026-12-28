@@ -1,0 +1,60 @@
+# La pantalla del local y Mientras esperas · lote E (28/12/2026)
+
+Dos piezas para dentro del local. **Dormidas:** solo despiertan con `SALA_TEST=1` en la Preview de su rama. El código impide encenderlas en Producción. Español e inglés.
+
+| Pieza | Página | En el Studio |
+|---|---|---|
+| **La pantalla del local** / In-store display | `pantalla.html?r=<local>` | Proyecto › «La pantalla del local» |
+| **Mientras esperas** / While you wait | Dentro de `espera.html` y `mesa.html` | Proyecto › «Juegos para quien espera» |
+
+Ensayo con datos ficticios: `pantalla.html` sin parámetros y `mientras-esperas.html`, que lleva un botón para que llegue el turno.
+
+## La pantalla del local
+Para la tele, en horizontal o de pie. Van pasando el plato con su precio, la pizarra de hoy y el letrero encendido con el nombre de la casa. El QR a la carta está siempre, salvo con el letrero.
+
+- **Solo lo publicado:** platos a la venta y con foto. Ni borradores, ni agotados, ni datos de clientes.
+- **La pizarra se retira a su hora** aunque la tele no tenga red y aunque le cambien el reloj. El servidor manda la hora exacta en que acaba el día del local.
+- **Sin red** sigue con lo último que recibió. La carta se cree 24 horas como mucho. Después queda solo la marca.
+- Si no hay nada vigente, solo la marca.
+- Se actualiza cada minuto. Una foto que no llega se salta.
+- La tele no se apaga sola si el navegador lo permite, y la imagen se mueve unos píxeles para no marcarla.
+
+**La pizarra es la de «Pizarra en vivo»** (tabla candidata `restaurant_board.sql`, sin aplicar en Producción). Sin esa tabla, la pantalla funciona solo con la carta. No se traduce: la escribe el dueño.
+
+## Mientras esperas
+Cuatro juegos cortos con las fotos de la carta. Hacen falta al menos 4 platos con foto.
+
+| Juego | Qué es |
+|---|---|
+| **El puzle** | Un plato en 9 o 16 piezas. Se arrastra, se toca o se juega con el teclado |
+| **La tapa escondida** | Tres campanas de plata. Los cambios también se dicen con palabras |
+| **Piensa un plato** | Truco de cartas. Es matemática, no trampa. Con 15 platos pregunta tres veces y con 9, dos |
+| **La tabla que gira** | Ocho platos en una tabla de roble. El tenedor señala una idea para pedir |
+
+- **El turno manda.** Si la mesa está lista, o el camarero viene de camino, el juego se cierra solo, se anuncia y el foco va al aviso.
+- El puesto en la cola está siempre arriba mientras se juega.
+- Se sale con un toque o con Escape.
+- **No dan premios ni cambian el orden de la cola.** No mandan nada al servidor ni guardan nada.
+- Con los juegos encendidos, la lista de espera y la mesa pasan a tener inglés. Apagados, quedan como estaban.
+
+## Archivos
+| Qué | Dónde |
+|---|---|
+| Reglas (qué se enseña y hasta cuándo) | `commerce/sala.mjs` |
+| Servidor | `server/sala.mjs`, acciones `sala-status` y `salaCarta` |
+| Pantalla | `pantalla.html`, `pantalla-local.mjs`, `tablilla.mjs`, `letrero.mjs` |
+| Juegos | `mientras-esperas.mjs`, `juego-*.mjs`, `sala-enlace.mjs` (los une a la espera y a la mesa) |
+| Estilos, inglés y ensayo | `sala.css`, `sala-en.mjs`, `sala-demo.mjs`, `espera-ensayo.html` |
+| Studio | `studio-sala.mjs`, guarda `modules.sala` |
+
+Sin código de terceros nuevo. El QR usa la librería que ya había en `vendor/`.
+
+## Pruebas
+- `tests/sala-pg.mjs`: 14 de reglas, base y servidor.
+- `tests/sala-e2e.mjs`: 23 en Chromium y 23 en el motor de Safari. El QR se lee desde una foto de la pantalla con un lector aparte (`tests/support/lee-qr.mjs`).
+- Control automático: `.github/workflows/sala.yml`.
+
+## Falta
+- Auditoría de Muse y OK visual de Juan.
+- **Una tele de verdad** y **un móvil de verdad** leyendo el QR desde la mesa. Aquí se ha leído desde una foto, no con una cámara.
+- La espera (`WAITLIST_TEST`) y la mesa (`RESTAURANT_QR_TEST`) siguen dormidas por su cuenta.
