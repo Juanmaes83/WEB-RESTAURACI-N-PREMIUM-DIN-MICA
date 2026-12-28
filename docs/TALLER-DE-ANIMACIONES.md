@@ -10,7 +10,7 @@ Es el único módulo de Food Studio donde se permite el dibujo (regla de Juan). 
 **Verdad:** junto a un dibujo va siempre la foto real, el precio y los alérgenos. Si no se conocen los alérgenos, se dice «pregunta al local»; nunca se da a entender que no hay.
 
 ## Imágenes hechas
-En `assets/biblioteca/taller-animaciones/`. Propias, sin IA: Blender 5.2, Cycles. Receta: `tools/taller-animaciones.blender.py`.
+En `assets/biblioteca/taller-animaciones/`; los fotogramas del pintor, que son material de trabajo, en `tools/taller-pintor/`. Propias, sin IA: Blender 5.2, Cycles. Receta: `tools/taller-animaciones.blender.py`.
 
 ```
 blender -b --factory-startup -P tools/taller-animaciones.blender.py -- <salida> <piezas>
@@ -22,14 +22,14 @@ Piezas: `marcos`, `cal`, `ladrillo`, `suelo`, `utiles`, `pintor` (o `pintor:a-b`
 | `marco-*` | Hueco de 4 × 5 unidades, moldura 0,55; imagen de 6,4 × 7,4 unidades a 170 px por unidad, con su sombra |
 | `pared-cal`, `pared-ladrillo` | 2048 px, 11 unidades |
 | `rodillo-funda`, `brocha-pelo` | En blanco, para teñirlas del color que se pinta. Van encima `rodillo-hierro` y `brocha-mango` |
-| `pintor/pintor-00…48` | 720 × 675 px, 150 px por unidad, encuadre 4,8 × 4,5 unidades, sombra incluida |
+| `tools/taller-pintor/pintor-00…48` | 720 × 675 px, 150 px por unidad, encuadre 4,8 × 4,5 unidades, sombra incluida |
 
 **Fotogramas del pintor**
 - **0–27, pintando de espaldas:** `nivel · 14 + pie · 7 + ángulo`, con nivel 0 o 1, pie 0 o 1 y siete ángulos de la vara, de −36° a 36° cada 12°. La vara **no** está pintada: se dibuja en 2D detrás de la figura. El centro del agarre es (0,82; 0,60; 2,30 + 0,42 · nivel).
 - **28–35** andando de lado, con la vara al hombro. **36–38** se gira al muro. **39–42** se gira a la cámara.
 - **43–48** de frente: quieto, parpadeo, sube la mano, pulgar, guiño y sonrisa.
 
-Antes de publicarlo hay que juntar los 49 en una o dos hojas, para no bajar 49 archivos. El delantal es verde para poder teñirlo con el color de marca.
+Antes de publicarlo hay que juntar los 49 en una o dos hojas, para no bajar 49 archivos, y guardar la hoja en la biblioteca con su entrada en el catálogo (una prueba exige que todo lo que hay allí esté catalogado). El delantal es verde para poder teñirlo con el color de marca.
 
 ## Motor de óleo: cómo se va a hacer
 Propio, en WebGL2 y sin bibliotecas. Se estudió `wet-paint-flow` (MIT, «Copyright (c) 2026 Simon and contributors»). Si queda alguna parte derivada, su aviso de licencia va en el archivo y aquí.
