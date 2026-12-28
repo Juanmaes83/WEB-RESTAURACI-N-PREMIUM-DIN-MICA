@@ -20,7 +20,7 @@ const hour=iso=>{try{return new Date(iso).toLocaleTimeString(loc8(),{hour:'2-dig
 /* el enlace (2 h, sin datos personales) se recuerda en este navegador para que el aviso del móvil reabra la página */
 const store={get:k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{try{sessionStorage.setItem(k,v)}catch{}}}};
 
-export function start({root=document.getElementById('app'),fetchImpl=fetch,every=20000,loc=location,now=()=>Date.now()}={}){
+export function start({root=document.getElementById('app'),fetchImpl=fetch,every=20000,loc=location,now=()=>Date.now(),onCaja}={}){
   const q=new URLSearchParams(loc.search),ref=q.get('pedido')||'',rid=q.get('r')||'';
   const frag=new URLSearchParams(String(loc.hash||'').slice(1)).get('t');
   if(frag){store.set('rs-track:'+ref,frag);try{history.replaceState(null,'',loc.pathname+loc.search)}catch{}}
@@ -28,7 +28,7 @@ export function start({root=document.getElementById('app'),fetchImpl=fetch,every
   const cache={};let timer=0,caja=null,again=()=>{};const bar=()=>I?h('div',{class:'cv-idioma'},I.picker()):null;
   /* F3: si está despierta, llega la caja y el inglés. Si no, la página es la de siempre y no se carga nada más */
   const cajaReady=!rid?Promise.resolve():fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:rid,action:'caja-status'})}).then(r=>r.json()).then(async j=>{
-    if(j?.enabled!==true||!('name' in j))return;const m=await import('./caja.mjs');I=await m.idiomas();caja=m.create({brand:{name:j.name||'',accent:j.accent||null},I});I.onChange(()=>{document.title=T('Tu pedido');again()});document.title=T('Tu pedido');again()}).catch(()=>{});
+    if(j?.enabled!==true||!('name' in j))return;const m=await import('./caja.mjs');I=await m.idiomas();caja=m.create({brand:{name:j.name||'',accent:j.accent||null,logo:j.logo||null},pack:j.pack,house:j.house,site:{origin:globalThis.location?.origin||'',id:rid},I});onCaja?.(caja);I.onChange(()=>{document.title=T('Tu pedido');again()});document.title=T('Tu pedido');again()}).catch(()=>{});
   const gone=()=>{again=gone;put(root,bar(),h('h1',{},T('Tu pedido')),
     h('p',{},T('No encontramos este pedido o el enlace ha caducado.')),
     h('p',{class:'note'},T('El enlace de seguimiento dura 2 horas. Si necesitas ayuda, contacta con el restaurante y dales tu referencia.')))};

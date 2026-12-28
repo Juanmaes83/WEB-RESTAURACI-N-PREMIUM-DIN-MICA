@@ -1,0 +1,184 @@
+{
+ "piezas": {
+  "mesa": {
+   "archivo": "mesa.webp",
+   "es": "Mesa de madera con luz cálida, para los envases",
+   "en": "Wooden table in warm light, for the packaging",
+   "sha256": "f4a32c5fe36e65aaa62fc2c4d070463ea92985be8de19860c1a8ba1dad0fc7fa",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "restaurante-20": {
+   "archivo": "_fotogramas/restaurante/20.webp",
+   "es": "Caja de restaurante, abierta y servida",
+   "en": "Restaurant box, open and filled",
+   "sha256": "76efd9e08b26d80f97197fabfbafd2eb6b7916948bf847a9a23013ba41ff96a4",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "restaurante-44": {
+   "archivo": "_fotogramas/restaurante/44.webp",
+   "es": "Caja de restaurante, cerrada, sin imprimir",
+   "en": "Restaurant box, closed, unprinted",
+   "sha256": "5e8a166e745c50ddee40fa3ce7fdf289da570f861e479eead1a0e2049b7e9ecc",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "pizza-20": {
+   "archivo": "_fotogramas/pizza/20.webp",
+   "es": "Caja de pizza, abierta y servida",
+   "en": "Pizza box, open and filled",
+   "sha256": "c96505f6f01b5f757580e63fa470497b894abf16596eeb2874e6ac6fdf5d10a9",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "pizza-44": {
+   "archivo": "_fotogramas/pizza/44.webp",
+   "es": "Caja de pizza, cerrada, sin imprimir",
+   "en": "Pizza box, closed, unprinted",
+   "sha256": "8668fd576cca01615b40272009a43b7b23fcbe448c556ddcb2770881f192925b",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "hamburguesa-20": {
+   "archivo": "_fotogramas/hamburguesa/20.webp",
+   "es": "Caja de hamburguesa, abierta y servida",
+   "en": "Burger box, open and filled",
+   "sha256": "5cac49650daa5ffe73e23b7697b08c8a67798c05c6a86533b1df9745740b915c",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "hamburguesa-44": {
+   "archivo": "_fotogramas/hamburguesa/44.webp",
+   "es": "Caja de hamburguesa, cerrada, sin imprimir",
+   "en": "Burger box, closed, unprinted",
+   "sha256": "7b7fb54d46ab79734c23a439a9757ec188356437ebb82e4301c932be9bedaf1c",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "wok-20": {
+   "archivo": "_fotogramas/wok/20.webp",
+   "es": "Cubo asiático, abierta y servida",
+   "en": "Noodle box, open and filled",
+   "sha256": "d52a205f6de2423918bf39c911b0f24132feee975fa6ad2333ce3c6c67028ed1",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "wok-44": {
+   "archivo": "_fotogramas/wok/44.webp",
+   "es": "Cubo asiático, cerrada, sin imprimir",
+   "en": "Noodle box, closed, unprinted",
+   "sha256": "0f67a215842f7468b599daeb283560cfdf9e0dea6800cb368da11aa082c1a309",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "sushi-20": {
+   "archivo": "_fotogramas/sushi/20.webp",
+   "es": "Caja de sushi, abierta y servida",
+   "en": "Sushi box, open and filled",
+   "sha256": "58917f954c41d757b45123486a756933ecfa5121e3a517a7bc7c03eebf659c19",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "sushi-44": {
+   "archivo": "_fotogramas/sushi/44.webp",
+   "es": "Caja de sushi, cerrada, sin imprimir",
+   "en": "Sushi box, closed, unprinted",
+   "sha256": "a353ebe679b58808ec505d41bfed4acbf0de13b83fb74f70df1384f808cad2c2",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "india-20": {
+   "archivo": "_fotogramas/india/20.webp",
+   "es": "Caja de curris y naan, abierta y servida",
+   "en": "Curry and naan box, open and filled",
+   "sha256": "d37a772e136f790986bf2544614c6045631173157e9300f0b81280a99bc02e7b",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "india-44": {
+   "archivo": "_fotogramas/india/44.webp",
+   "es": "Caja de curris y naan, cerrada, sin imprimir",
+   "en": "Curry and naan box, closed, unprinted",
+   "sha256": "44a781ad16a518351737a7e7d31e076dc8f1ab7e5f197841e172f22a6064338a",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "pasteleria-20": {
+   "archivo": "_fotogramas/pasteleria/20.webp",
+   "es": "Caja de pastelería, abierta y servida",
+   "en": "Pastry box, open and filled",
+   "sha256": "cb47b7e09e45651118ff5907ae1d851bbd695f2ad99f767605fbc0ee3359e8cb",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "pasteleria-44": {
+   "archivo": "_fotogramas/pasteleria/44.webp",
+   "es": "Caja de pastelería, cerrada, sin imprimir",
+   "en": "Pastry box, closed, unprinted",
+   "sha256": "b5a92137421ac15ebbc33ff39de1dac7ea9d7d246d46d3853b69dd61731758e6",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "bolsa-20": {
+   "archivo": "_fotogramas/bolsa/20.webp",
+   "es": "Bolsa de papel, abierta y servida",
+   "en": "Paper bag, open and filled",
+   "sha256": "16e043032c9832526183905c8cd8682d4b9d96dd331b2bffe7a1166b295f219e",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "bolsa-44": {
+   "archivo": "_fotogramas/bolsa/44.webp",
+   "es": "Bolsa de papel, cerrada, sin imprimir",
+   "en": "Paper bag, closed, unprinted",
+   "sha256": "b3b1a5469931ea92b4aaf121ae2f3a263105a7769e0ebfe1ac94c0d8ae1a82c9",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  }
+ },
+ "huella": {
+  "restaurante": "bc63ccc24dcf5b6be20a7e335465eda25f12a9246d6bd6ea4ecdecc823f546bf",
+  "pizza": "4cfd6fe3ecf4d5012d0acbdd8525422d536f9a1a2c0cde5625e480305379fc09",
+  "hamburguesa": "49835e912877aad6605ac494073ad06a4d5123e4d6ffa82e4bc049027315949e",
+  "wok": "949e944ba7b11de9be8c4bdb4773a22f683483df941871c88dbd31d37c87a716",
+  "sushi": "e5af74d6481573303f320012f3ea865819c2d8584385ba247cbc170b73d84bc7",
+  "india": "c4bc9c029ffa4724bdf58a5d6e60d75a07ff5acdbbfdfb829fe17bc7591a7c1a",
+  "pasteleria": "cc8ad19216bbd35e1714dbbe3d0de3afde09c4a76e0fa2e656bc4cf4e76aae6b",
+  "bolsa": "fcba288d6045c6cf7988d46110ce3f4e02517f519d802b700581b11be7d2fae4"
+ }
+}
