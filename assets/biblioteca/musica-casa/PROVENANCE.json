@@ -1,0 +1,52 @@
+{
+ "descripcion": "Música propia para «Vídeo de tus platos» (28/12/2026). Compuesta y sintetizada con código de este repo. Sin IA, sin muestras, sin grabaciones ni obras de terceros.",
+ "herramientas": "numpy y ffmpeg (libmp3lame)",
+ "licencia": "Obra propia de la plataforma. Los locales pueden usarla en los vídeos que creen con ella, también con fin comercial.",
+ "piezas": {
+  "sobremesa": {
+   "archivo": "sobremesa.mp3",
+   "es": "Sobremesa · piano eléctrico, contrabajo y escobillas",
+   "en": "After dinner · electric piano, double bass and brushes",
+   "bytes": 585186,
+   "sha256": "d92d6c9aed0713bb8fdc328147df94920700c5983e27486e93c2d18f849c1ba7",
+   "bucle": [
+    0.1,
+    36.1
+   ],
+   "generacion": {
+    "model": "sintesis-propia",
+    "job": "tools/musica-casa.py"
+   }
+  },
+  "terraza": {
+   "archivo": "terraza.mp3",
+   "es": "Terraza · guitarra de nailon y semillas, en bossa",
+   "en": "Terrace · nylon guitar and shaker, bossa",
+   "bytes": 504520,
+   "sha256": "eb3965904484660295ec0628fd4b30b3d03d69cf9d4f9efaa496b74b7fd9a9ee",
+   "bucle": [
+    0.1,
+    31.0677
+   ],
+   "generacion": {
+    "model": "sintesis-propia",
+    "job": "tools/musica-casa.py"
+   }
+  },
+  "barra-llena": {
+   "archivo": "barra-llena.mp3",
+   "es": "Barra llena · guitarra, palmas y cajón",
+   "en": "Full bar · guitar, handclaps and cajón",
+   "bytes": 578081,
+   "sha256": "6a0cdcd7022424f7c888580c7585781f23f246c6dade8f7f4b3a624d46a785cb",
+   "bucle": [
+    0.1,
+    35.6556
+   ],
+   "generacion": {
+    "model": "sintesis-propia",
+    "job": "tools/musica-casa.py"
+   }
+  }
+ }
+}

@@ -8,7 +8,35 @@ El dueño elige platos de su carta, ve el vídeo al momento y descarga un MP4 li
 - **Todo en su dispositivo.** No se sube nada, no hay IA y no se inventa imagen: se mueven sus fotos.
 - **Dónde:** Studio, pestaña «Vídeo de tus platos», en «Tu restaurante». Para ensayar sin Studio: `video-platos.html`, con una carta ficticia.
 - **Formatos:** 1080 × 1920, 1080 × 1350, 1080 × 1080 y 1920 × 1080, a 30 fotogramas por segundo.
-- **Archivo:** H.264, sin sonido. La música se añade al publicar, con la que ofrezca cada red.
+- **Archivo:** H.264. Sin sonido por defecto; con música, si el dueño la elige (AAC, 48 kHz, estéreo).
+
+## Red, duración y música (28/12, tarde; pedido por Juan)
+**Rama `escaparates/video-redes-musica`, en su propia PR. Falta el OK visual de Juan, que escuche las tres músicas, y la auditoría de Muse.**
+
+El dueño elige dónde va a publicar y salen puestos el formato y los segundos. Los segundos recomendados son **criterio nuestro**; los límites son los publicados por cada red, **comprobados el 28/12/2026**:
+
+| Dónde | Formato | Recomendado | Límite publicado | Fuente oficial |
+|---|---|---|---|---|
+| Instagram Reels y publicación | Vertical / Retrato | 15 s | 3 min para que se recomiende a gente nueva | [Ayuda de Instagram](https://help.instagram.com/225190788256708) |
+| Historias de Instagram | Vertical | 15 s | 60 s | [Documentación de Meta](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media) |
+| TikTok | Vertical | 15 s | 60 min al subirlo | [Ayuda de TikTok](https://support.tiktok.com/en/using-tiktok/creating-videos/camera-tools) |
+| Facebook | Vertical | 15 s | Sin máximo | [Meta](https://about.fb.com/news/2025/06/making-it-easier-create-videos-facebook/) |
+| Ficha de Google | Cuadrado | 15 s | 30 s y 75 MB | [Ayuda de Google](https://support.google.com/business/answer/6103862) |
+| YouTube | Horizontal | 30 s | 15 min sin verificar la cuenta | [Ayuda de YouTube](https://support.google.com/youtube/answer/71673) |
+| YouTube Shorts | Vertical | 30 s | 3 min | [Ayuda de YouTube](https://support.google.com/youtube/answer/15424877) |
+| Estado de WhatsApp | Vertical | 15 s | 90 s | [Ayuda de WhatsApp](https://faq.whatsapp.com/454876960047011) |
+| La tele del local | Horizontal | 30 s | — | — |
+
+Los límites cambian. Al revisarlos se cambian `NETWORKS` y `CHECKED` en `video-platos.js`, y esta tabla.
+
+- **Duración:** 6, 10, 15, 30, 60 segundos o «La justa». El archivo dura **exactamente** eso. Los pasos de cámara van siempre a su velocidad: solo se alarga o acorta el rato tranquilo. Si sobra tiempo, se da otra vuelta a los platos.
+- **Avisos:** si no da tiempo a leer un nombre, si son muchos segundos para un solo plato y si se pasa del límite de la red. En este último caso no se crea.
+- **La reseña nunca va más deprisa de lo que se lee.** Si no cabe en los segundos elegidos, el vídeo dura lo necesario y se dice.
+- **Más opciones:** ritmo, orden (el elegido, al revés, por precio), portada con título y cierre con logotipo o nombre. Hasta 10 platos; «Tráiler» y «Golpe de cine» admiten 6, por corte.
+- **Música: no, por defecto.** Tres de la casa, una propia del cliente (con casilla de permiso) o ninguna. Volumen, segundo de inicio y entrada y salida suaves. Se oye en la vista previa después de elegirla, nunca antes.
+- **Las tres de la casa son nuestras:** compuestas y sintetizadas con código (`tools/musica-casa.py`), sin IA, sin muestras y sin gasto. Están en `assets/biblioteca/musica-casa` con su procedencia. Medidas: afinación, volumen y vuelta sin costura. **Nadie las ha escuchado todavía: falta el oído de Juan.**
+- **La música del cliente no se sube ni se guarda.** El panel explica que en Instagram y TikTok suele convenir la de la propia app. En TikTok, una cuenta de empresa solo ve [su biblioteca comercial](https://ads.tiktok.com/help/article/commercial-music-library).
+- **Si el navegador no sabe crear AAC** (Chrome en Linux, por ejemplo), se dice y se ofrece crear el vídeo sin música.
 
 ## Los seis movimientos
 | Nombre | Qué se ve | Fotos |
@@ -59,6 +87,7 @@ Si el navegador no sabe crear H.264, se dice y el botón queda apagado. No se en
 ## Archivos
 - `video-platos.js`: motor. Cada fotograma depende solo del segundo, así que la vista previa y el archivo son lo mismo.
 - `video-platos-mp4.js`: empaquetador MP4 propio, escrito a partir de la norma.
+- `video-platos-sonido.js`: música: carga, mezcla y AAC. El empaquetador añade la segunda pista.
 - `video-platos-studio.js`: panel, compartido por el Studio y la página de ensayo.
 - `video-platos.html`: ensayo. Carga e interruptor: `class4-runtime-guard.js` y `server/commerce-http.mjs`.
 
@@ -75,13 +104,13 @@ Se estudiaron piezas de otro proyecto de Juan y se tomó **solo la idea de cada 
 Las mesas, la barra, la vela y los cubiertos ya estaban en la biblioteca, con su procedencia. No hay imágenes nuevas.
 
 ## Pruebas
-`node tests/video-platos-e2e.mjs` · partes: datos, pagina, movimientos, resena, movil, estudio, idiomas y archivo. `MOTOR=chromium|chrome|webkit`. El archivo real lo prueba Chrome y, si está, también `ffprobe`. En CI: `.github/workflows/video-platos.yml`.
+`node tests/video-platos-e2e.mjs` · partes: datos, pagina, movimientos, resena, movil, estudio, idiomas, redes, musica y archivo. `MOTOR=chromium|chrome|webkit`. El archivo real lo prueba Chrome y, si está, también `ffprobe`. En CI: `.github/workflows/video-platos.yml`.
 
 En local, el 28/12: las 12 combinaciones en verde. Además, diez fallos metidos a propósito (hueco en la mesa, comida teñida, reseña recortada, encendido en Producción…) y los diez detectados.
 
 ## Qué falta
-- **En cola, pedido por Juan el 28/12:** duración a elegir, recomendada según la red social, más opciones y música sí o no. Detalle en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md), punto 3.
-- Auditoría de Muse. **El OK visual de Juan está dado (28/12).**
+- Lote A **fusionado el 28/12** en la PR 371, con 89 de 89 comprobaciones en verde. Dormido en Producción.
+- De la entrega «Red, duración y música»: OK visual de Juan, que escuche las tres músicas, y auditoría de Muse.
 - Probar en iPhone y Android reales, y subir un vídeo de verdad a Instagram y TikTok.
 - Decidir el muro de reseñas en la web.
 - La foto de la biblioteca `tapas/pulpo-gallega` tiene dos patatas medio transparentes por el recorte. A pantalla completa se nota. No se ha tocado.

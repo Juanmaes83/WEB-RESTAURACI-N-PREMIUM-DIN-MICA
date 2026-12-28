@@ -7551,6 +7551,53 @@
    }
   ]
  },
+ "musica": [
+  {
+   "id": "musica-casa-sobremesa",
+   "es": "Sobremesa · piano eléctrico, contrabajo y escobillas",
+   "en": "After dinner · electric piano, double bass and brushes",
+   "file": "assets/biblioteca/musica-casa/sobremesa.mp3",
+   "sha256": "d92d6c9aed0713bb8fdc328147df94920700c5983e27486e93c2d18f849c1ba7",
+   "origen": "biblioteca",
+   "job": "tools/musica-casa.py",
+   "modelo": "sintesis-propia",
+   "procedencia": "assets/biblioteca/musica-casa/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    36.1
+   ]
+  },
+  {
+   "id": "musica-casa-terraza",
+   "es": "Terraza · guitarra de nailon y semillas, en bossa",
+   "en": "Terrace · nylon guitar and shaker, bossa",
+   "file": "assets/biblioteca/musica-casa/terraza.mp3",
+   "sha256": "eb3965904484660295ec0628fd4b30b3d03d69cf9d4f9efaa496b74b7fd9a9ee",
+   "origen": "biblioteca",
+   "job": "tools/musica-casa.py",
+   "modelo": "sintesis-propia",
+   "procedencia": "assets/biblioteca/musica-casa/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    31.0677
+   ]
+  },
+  {
+   "id": "musica-casa-barra-llena",
+   "es": "Barra llena · guitarra, palmas y cajón",
+   "en": "Full bar · guitar, handclaps and cajón",
+   "file": "assets/biblioteca/musica-casa/barra-llena.mp3",
+   "sha256": "6a0cdcd7022424f7c888580c7585781f23f246c6dade8f7f4b3a624d46a785cb",
+   "origen": "biblioteca",
+   "job": "tools/musica-casa.py",
+   "modelo": "sintesis-propia",
+   "procedencia": "assets/biblioteca/musica-casa/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    35.6556
+   ]
+  }
+ ],
  "sonidos": [
   {
    "id": "sonidos-pan-crujiente",

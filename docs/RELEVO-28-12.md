@@ -42,19 +42,19 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 ## 4. Hecho hasta hoy, en resumen
 - **Fusionado en `main` y dormido:** 19 portadas, Carta Viva (4 estilos), Momentos (7 lotes), Katana Viva, home comercial, Studio en el móvil, cierre del alta por foto, configurador de platos, reservas por la web, alta por QR del club, atención y fichas «En desarrollo».
 - **Facturación:** probada en Stripe de prueba. Sin cobros reales.
-- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», en la PR 371. Ya en español e inglés y con la marca del local.
-- **28/12, lote B:** «La Entrada» y «La Cuerda de la Casa», en la PR 372. Todavía solo en español.
-- **28/12, lote C:** imágenes del Taller de Animaciones hechas en Blender y diseño escrito. Sin código de la pieza.
+- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», fusionados en la PR 371. Su segunda entrega (red, duración y música), en la PR 373.
+- **28/12, lote B:** «La Entrada» y «La Cuerda de la Casa», corregidas y en español e inglés, en la PR 372.
+- **28/12, lote C:** Taller de Animaciones, en su rama.
 
 ## 5. En marcha ahora
-**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Cuerda en revisión parcial, ver el último apartado de LA-CUERDA-Y-LA-ENTRADA.md.
 
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | **Orden de Juan (28/12): fusionar en cuanto esté en verde completo.** Última subida: `c4fb850`. Pasos en la sección 7. La duración, la red social y la música van en una PR nueva |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido, dormido y probado (78 de 78). Rama `escaparates/lote-b-entrada-cuerda`, PR 372, en borrador, apoyada en la del A. OK visual de Juan el 28/12, y **después pidió cambios** | 1) Correcciones de la cuerda y la entrada, en cola. 2) Español e inglés y la marca: textos fijos en `la-entrada.js`, `la-cuerda.js`, `entrada-cuerda-web.js`, `entrada-cuerda.html` y su parte de `reservar.mjs`. 3) Nuevo OK visual y Muse. 4) Fusionado el A: traer `main` y apuntar la PR a `main`. Al fusionar, borrar `ENTRADA_CUERDA_TEST` |
-| **C** · Taller de Animaciones | **Empezado.** Rama `escaparates/lote-c-taller`, sin PR. Imágenes, receta y diseño hechos | Motor, dos piezas, panel, interruptor, pruebas y PR: lista en [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) |
+| **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), 89 de 89 en verde, dormido. En Producción responde «local no habilitado» | Nada |
+| **A, segunda entrega** · red, duración y música | Rama `escaparates/video-redes-musica`, PR en borrador. Construido y probado, en español e inglés. `VIDEO_PLATOS_TEST` apunta ahora a esta rama | OK visual de Juan, **que escuche las tres músicas de la casa**, y auditoría de Muse |
+| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | PR 372, en borrador, ya apuntando a `main`. Correcciones de Juan construidas, probadas y en español e inglés | OK visual nuevo de Juan y auditoría de Muse. Al fusionar, poner a «0» `ENTRADA_CUERDA_TEST` |
+| **C** · Taller de Animaciones | Rama `escaparates/lote-c-taller`, apoyada en B y en la segunda entrega de A | Ver [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
@@ -83,6 +83,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 
 ## 8. Avisos que ahorran tiempo
 - El motor de Safari para Linux se cierra con solo preguntarle si sabe crear H.264. No es Safari. La prueba del vídeo ya lo tiene en cuenta.
+- **Sonido (AAC):** Chrome lo crea en Windows y Mac, no en Linux. El archivo con música se prueba en un Mac de GitHub. El motor de Safari de Playwright para Windows no trae sonido.
 - El Chromium de Playwright no crea H.264. El archivo MP4 real se prueba con Chrome (`MOTOR=chrome`).
 - Un fallo que solo sale en GitHub se estudia en una rama de ensayo con un único trabajo, sin PR, para no gastar las 90 comprobaciones.
 - La foto `tapas/pulpo-gallega` de la biblioteca tiene dos patatas medio transparentes. Sin tocar.
