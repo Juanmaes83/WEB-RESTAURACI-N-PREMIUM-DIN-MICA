@@ -356,6 +356,11 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
 
+**28/12, lote D · Celebraciones** (rama `escaparates/lote-d-celebraciones`, en borrador, dormido con `CELEBRACIONES_TEST`):
+- **El Libro de tu Celebración:** libro en 3D que se abre con enlace y código. Las fotos no tienen dirección pública. Cerrarlo corta también a quien lo lee.
+- **Tu fiesta, antes de pagarla:** plano de mesas y menú desplegable, con el presupuesto aparte, calculado por el servidor con M13 y con fecha de caducidad. No reserva ni cobra.
+- Dos bases **candidatas sin aplicar**. Pruebas: 21 de base y servidor, 34 en Chromium y 34 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan y móvil real. Detalle en [`CELEBRACIONES.md`](CELEBRACIONES.md).
 ### Taller · preparación de materiales
 
 [Guía de los lotes C a F](LOTES-C-F.md). Empaquetadas las 49 poses en dos hojas de seis columnas de 640 × 600 por celda. Verificada la transparencia, revisado el montaje y regenerado el catálogo. Pendientes motor, integración y auditoría visual.
