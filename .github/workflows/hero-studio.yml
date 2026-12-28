@@ -10,6 +10,7 @@ on:
       - 'hero-portada.js'
       - 'hero-portada.css'
       - 'hero-portada.html'
+      - 'hero-personaliza.js'
       - 'hero-studio.js'
       - 'momentos-web.js'
       - 'momentos.css'
@@ -36,7 +37,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: ['catalogo apagado reducido persiana', 'encendido adaptacion', 'movil carta', heroes]
+        parte: ['catalogo apagado reducido persiana', 'encendido adaptacion', 'movil carta', personaliza, heroes]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

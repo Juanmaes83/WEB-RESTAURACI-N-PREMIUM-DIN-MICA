@@ -31,9 +31,30 @@ Los 19 heroes están descritos en [HEROES-WOW.md](HEROES-WOW.md) (lote 1) y [HER
 **Lo que no se adapta, y se dice en el informe:**
 - Las fotos que el local ha subido. Pueden traer fondo y la escena las pintaría como un cuadro. Solo se usan las de la biblioteca, que son recortes.
 - Las piezas medidas para su escena: porciones de pizza, capas de la hamburguesa, taza del eclipse, cócteles, panes, piezas del emplatado y libros.
-- Los fondos de demo (fachada, sala, mar, huerta) y los textos ficticios de origen (lonja, productor, receta).
+- Los fondos de demo (mar, huerta, libro) y, si no se cambian, la fachada y la sala.
 
 Ejemplo: con la carta de LÚMINA (fotos fuera de la biblioteca), la catedral sale con el chuletón de demo y el informe dice «tu carta no tiene fotos de la biblioteca». Con la carta del DEMO de asador, sale su carne y su nombre.
+
+## Personaliza tu portada (28/12/2026)
+
+Pedido por Juan el 28/12 («los hero de portada no se pueden personalizar») y aprobado ese día. Va debajo de la vista previa, que se queda fija mientras se rellena. **Dormido** con el mismo interruptor.
+
+| Qué | En qué animaciones | Detalle |
+|---|---|---|
+| Textos | Las 19 | Línea pequeña (32), título (48) y texto (110) de cada pantalla. Al escribir cambian en la vista previa; al salir del campo se guardan. Vacío = el original. |
+| Plato | Catedral, Océano, Acuario, Huerta y Libro | Se elige de la carta (platos encendidos con foto recortada de la biblioteca). En el Banquete se marcan de 5 a 8. |
+| Receta | Libro | Encabezado, hasta cuatro renglones, el secreto y el sello, por encima de lo que dice la carta. |
+| Fotos | Portal QR (fachada y sala), Banquete (sala) y Océano (barra) | Una de Media, una de La Cuchara o una subida allí con sesión. Si es la de la plantilla, se dice. |
+| Botones | Las 19 | De uno a tres: carta, reserva, pedido (solo con los pedidos encendidos) y cómo llegar. Con su texto (24). |
+| Origen | Acuario y Huerta | Hasta cuatro líneas y el cartel de la huerta. **Sin rellenar no sale.** |
+| Palabra | Tipografía líquida | De 2 a 8 letras. |
+
+- **Se guarda** en `modules.heroPortada.custom.<hero>`, aditivo. Cada animación guarda lo suyo: cambiar de animación, quitarla o elegirla desde el Studio móvil no borra nada. «Volver al original» limpia cada apartado y Deshacer funciona.
+- **Nada inventado:** `hero-personaliza.js` lleva una capa de textos neutros para los 19. En la web de un local ya no salen la lonja, la hora de pesca, los kilómetros, el productor, el obrador o la terraza de demo. Las páginas de ensayo de los lotes siguen igual.
+- **No se comprueba lo que escribe el dueño.** El panel se lo dice en el origen, y en la receta avisa de que los alérgenos van en la carta.
+- **Código del Portal QR:** abre la carta del mismo local (`restaurantSite`), no la de la web de ensayo.
+- **Rendimiento:** si solo cambian los textos, la portada no se vuelve a montar. Al cambiar de animación, la anterior deja de escuchar y de pintar (`destroy`).
+- **Fuera, por ahora:** las piezas medidas (porciones, capas, taza, cócteles, panes, emplatado), las fotos de platos subidas por el local (traen fondo) y los textos en inglés.
 
 ## Interruptor
 
@@ -50,7 +71,8 @@ Ejemplo: con la carta de LÚMINA (fotos fuera de la biblioteca), la catedral sal
 | `hero-portada.js` | Catálogo de los 19 heroes (con los mismos medios de demo de sus páginas de ensayo), adaptación al local, carga por lote y montaje en la portada. |
 | `hero-portada.css` | Las reglas de `heroes-wow.css`, pero dentro de `.hp-root`: no toca `html`, `body` ni el resto de la web. En móvil el texto sube por encima de la barra de accesos. |
 | `hero-portada.html` | Vista previa de un hero (`?hero=…&preset=…`, `noindex`), la que enseña el Studio en un marco. Dentro del Studio lee el proyecto abierto; suelta, usa `?nombre=` y la demo. Dormida como las demás páginas de ensayo. |
-| `hero-studio.js` | La pestaña del Studio. |
+| `hero-personaliza.js` | Lo que el dueño puede cambiar: límites, saneado, textos neutros, fotos y botones. Puro, sin DOM ni red. |
+| `hero-studio.js` | La pestaña del Studio, con «Personaliza tu portada». |
 | `class4-runtime-guard.js` | Dos cargadores nuevos (`loadHeroPortada` y `loadHeroStudio`). No cambia nada más. |
 | `assets/heroes-wow/miniaturas/` | 21 miniaturas (19 heroes y las otras dos pieles del Libro), 480×300 en WebP, 223 KB en total, con `PROVENANCE.json` y `PROVENANCE.md`. Entran en la biblioteca, familia `motor-heroes-wow` (`python -I scripts/build-demo-presets.py`). |
 | `scripts/hero-studio-thumbs.mjs` y `.py` | Regeneran las miniaturas: capturas deterministas del propio motor (`paintAt`), sin textos, con los medios de demo del repo. Nada generado con IA ni de terceros. |
@@ -58,7 +80,7 @@ Ejemplo: con la carta de LÚMINA (fotos fuera de la biblioteca), la catedral sal
 
 ## Pruebas
 
-`node tests/hero-studio-e2e.mjs`: 45 comprobaciones. En CI se lanza con recursos locales (`--import ./tests/support/local-resources.mjs`).
+`node tests/hero-studio-e2e.mjs`: 65 comprobaciones, 17 de ellas de la personalización (`… personaliza`): saneado, los 19 con los textos y botones más largos en 360×640, los 19 sin afirmar nada que el local no haya dicho, textos en directo y como texto (no código), plato, botones, origen, banquete, fotos, receta, Studio móvil, deshacer y recarga. En CI se lanza con recursos locales (`--import ./tests/support/local-resources.mjs`).
 
 1. El interruptor solo se enciende con `HEROES_WOW_TEST=1` fuera de Producción.
 2. **Catálogo:** 19 heroes distintos de los lotes 1 a 6. Cada uno tiene su script, su miniatura y todos sus medios en el repo. Las 21 miniaturas están en la biblioteca con su procedencia.
