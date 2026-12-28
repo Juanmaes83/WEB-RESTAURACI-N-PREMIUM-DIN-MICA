@@ -19,6 +19,7 @@ import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
 import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
+import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
 import {movilService,movilEnabled,uploadSigner,publisher} from './movil.mjs';
@@ -77,6 +78,8 @@ export async function quotes(req,res){
     if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:env('M07_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
+    if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled()});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled()});
@@ -96,11 +99,11 @@ export async function quotes(req,res){
     if(['qr','call','table','club-join'].includes(p.body.action)&&!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
     /* M06 · alta al club desde el QR (26/12): con CLUB_ALTA_QR_TEST (nunca en Producción) el salto la ofrece; si no, igual que hoy */
     if(p.body.action==='qr'){const r=await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId);
-      return send(res,r.ok&&clubJoinEnabled()?{...r,club:{join:true}}:r)}
+      return send(res,{...r,...(r.ok&&clubJoinEnabled()?{club:{join:true}}:{}),...(r.ok&&sumillerEnabled()?{sumiller:true}:{})})}
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
-    if(p.body.action==='table')return send(res,await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId));
+    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled()?{...r,sumiller:true}:r)}
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled()});
     if(p.body.action==='salaCarta')return send(res,salaEnabled()?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
