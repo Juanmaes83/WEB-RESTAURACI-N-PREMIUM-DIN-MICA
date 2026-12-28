@@ -17,12 +17,24 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   class51-studio-nav:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -45,10 +57,12 @@ jobs:
       - name: Secciones agrupadas · con recursos locales
         run: node --import ./tests/support/local-resources.mjs tests/class51-studio-nav-groups-e2e.mjs
       - name: Regresión · Galería del Studio, gobernanza de Motion y Preview real
+        # GSAP instalado, no el del CDN: si el CDN se corta un instante, la Preview se queda sin motor y la prueba espera
+        # 30 s para nada (28/12: 20 de 20 al cortarlo a propósito). El modo con red ya se prueba en el primer paso.
         run: |
-          node tests/class50-studio-gallery-e2e.mjs
-          node tests/class24-interaction-governance-e2e.mjs
-          node tests/studio-real-preview-e2e.mjs
+          node --import ./tests/support/local-resources.mjs tests/class50-studio-gallery-e2e.mjs
+          node --import ./tests/support/local-resources.mjs tests/class24-interaction-governance-e2e.mjs
+          node --import ./tests/support/local-resources.mjs tests/studio-real-preview-e2e.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

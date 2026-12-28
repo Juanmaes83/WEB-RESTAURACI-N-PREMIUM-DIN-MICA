@@ -26,12 +26,24 @@ concurrency:
 permissions:
   contents: read
 
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   alta-qr:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -21,6 +21,16 @@ export function parseContact(raw){
   return /^\+?\d{9,15}$/.test(p)?{kind:'phone',value:p}:null;
 }
 
+/* el aspecto de la entrada viene de un proyecto que escribe el local: solo pasan los campos conocidos, cortos y como texto.
+   La lista de valores válidos vive en la-entrada.js, que ignora lo que no conoce. */
+export function ticketLook(v){
+  const s=v?.style&&typeof v.style==='object'&&!Array.isArray(v.style)?v.style:{},out={};
+  for(const [k,max] of [['paper',16],['edge',16],['type',16],['fill',16],['color',16],['title',48],['message',140]])if(typeof s[k]==='string'&&s[k])out[k]=s[k].slice(0,max);
+  if(s.logo===false)out.logo=false;
+  if(Array.isArray(s.hide))out.hide=s.hide.filter(x=>typeof x==='string').slice(0,8).map(x=>x.slice(0,16));
+  return {style:out,...(/^#[0-9a-f]{6}$/i.test(v?.accent||'')?{accent:v.accent}:{})};
+}
+
 export function reservasPublicasService({rpc}){
   const shape=r=>({ref:r.ref,day:r.day,time:r.time,party:r.party,guest:r.guest,status:r.status});
   const fail=r=>({status:REASONS[r.error]||422,ok:false,reason:r.error,...(r.maxParty?{maxParty:r.maxParty}:{})});
@@ -52,7 +62,7 @@ export function reservasPublicasService({rpc}){
       const row=await rpc('restaurant_ticket',{p_restaurant:restaurantId,p_key:key,p_expected:expected});
       if(!row)return {ok:false,status:404,reason:'unknown'};
       if(row.error)return {ok:false,status:409,reason:row.error};
-      return {ok:true,status:200,ticket:{ref:row.ref,mode:row.mode,ack:row.ack,status:row.status}};
+      return {ok:true,status:200,ticket:{ref:row.ref,mode:row.mode,ack:row.ack,status:row.status,look:ticketLook(row.look)}};
     },
     async lookup(restaurantId,{key}){
       if(!KEY.test(String(key||'')))return {status:422,ok:false,reason:'key'};
