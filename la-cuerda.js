@@ -96,7 +96,7 @@
     for(const [b,d,t] of [[prev,-1,'Recuerdos anteriores'],[next,1,'Más recuerdos']]){b.type='button';say(()=>b.setAttribute('aria-label',tr(t)));b.append(el('span','',d<0?'‹':'›'));b.addEventListener('click',()=>scroll.scrollBy({left:d*scroll.clientWidth*.72,behavior:still.matches?'auto':'smooth'}));node.append(b)}
 
     /* ───────── medidas ───────── */
-    const L={W:0,card:0,gap:0,y:0,rope:0,tile:0,dpr:1};let S=[],tile=null,texture=null,frame=0,alive=true,seen=false,last=0,sx=0,sv=0,calm=0,measuring=0,glide=0,far=0,hold=null,jump=0,tries=0;
+    const L={W:0,card:0,gap:0,y:0,rope:0,tile:0,dpr:1};let S=[],tile=null,texture=null,frame=0,alive=true,seen=false,last=0,sx=0,sv=0,calm=0,measuring=0,glide=0,far=0,hold=null,jump=0,tries=0,retry=0;
     const N=41;
     const drag={moved:false};
     function measure(){if(!measuring&&alive)measuring=root.requestAnimationFrame(()=>{measuring=0;if(alive)layout()})}
@@ -128,12 +128,14 @@
     const yAt=c=>L.y+at(S[c.span],c.k);
     const slope=c=>{const s=S[c.span];return Math.atan2(at(s,c.k+1)-at(s,c.k-1),2*s.w/(N-1))};
     /* la textura se reduce una vez al tamaño en que se va a ver: sin dientes y sin gastar */
+    /* la foto se pide y se descodifica entera antes de usarla */
+    function load(){const t=new Image(),go=()=>{if(!alive)return;texture=t;retile();if(S.length)paint(true)};t.onload=()=>t.decode?t.decode().then(go,go):go();t.onerror=()=>{if(alive&&tries<8){clearTimeout(retry);retry=root.setTimeout(load,Math.min(3e3,250*++tries))}};t.src=A+'cuerda.webp'}
     function retile(){
       if(!texture)return;const h=Math.max(8,Math.round(L.rope/.75*L.dpr)),w=h*2;tile=tile||el('canvas');let src=texture,sw=texture.naturalWidth,sh=texture.naturalHeight;
-      while(sh>h*2){const t=el('canvas');t.width=sw=Math.round(sw/2);t.height=sh=Math.round(sh/2);t.getContext('2d').drawImage(src,0,0,sw,sh);src=t}
-      tile.width=w;tile.height=h;const x=tile.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
-      /* Safari, a veces, devuelve la textura en blanco (28/12, visto en el Mac de GitHub): se comprueba, la cuerda sale lisa y se vuelve a intentar */
-      if(x.getImageData(w>>1,h>>1,1,1).data[3]<200){tile=null;if(tries++<4)root.setTimeout(()=>{if(alive&&S.length){retile();paint(true)}},250*tries)}else tries=0;
+      while(sh>h*2){const t=el('canvas');t.width=sw=Math.round(sw/2);t.height=sh=Math.round(sh/2);t.getContext('2d',{willReadFrequently:true}).drawImage(src,0,0,sw,sh);src=t}
+      tile.width=w;tile.height=h;/* en memoria normal: con la tarjeta gráfica, Safari la devolvía vacía */const x=tile.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
+      /* Safari, a veces, devuelve la textura en blanco (28/12, visto en el Mac de GitHub): se comprueba, la cuerda sale lisa y se vuelve a pedir, sin rendirse: una cuerda sin textura no vale */
+      if(x.getImageData(w>>1,h>>1,1,1).data[3]<200){tile=null;clearTimeout(retry);retry=root.setTimeout(()=>{if(alive)load()},Math.min(3e3,250*++tries))}else tries=0;
     }
     function draw(s){
       s.d.set(s.u);s.drawn++;const x=s.c.getContext('2d'),d=L.dpr,P=[];x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s.w,s.H);
@@ -255,7 +257,7 @@
     const ro=new root.ResizeObserver(()=>{if(Math.abs(node.clientWidth-L.W)>1)measure()});ro.observe(node);
     const syncVideos=()=>node.querySelectorAll('video').forEach(v=>{v.pause();videos.unobserve(v);videos.observe(v)});const vis=()=>{syncVideos();if(!doc.hidden)wake()},motion=()=>{syncVideos();glide=0;for(const c of cards){c.th=c.v=0;c.free=null}for(const s of S){s.u.fill(0);s.v.fill(0)}paint(true);wake()};doc.addEventListener('visibilitychange',vis);still.addEventListener?.('change',motion);
     const offLang=I?.onChange(()=>says.forEach(f=>f()));
-    const t=new Image();t.onload=()=>{if(!alive)return;texture=t;retile();if(S.length)paint(true)};t.src=A+'cuerda.webp';
+    load();
     doc.fonts?.ready?.then(()=>measure());measure();
     return {node,destroy(){alive=false;offLang?.();root.cancelAnimationFrame(frame);root.cancelAnimationFrame(measuring);node.querySelectorAll("video").forEach(v=>v.pause());videos.disconnect();io.disconnect();ro.disconnect();root.removeEventListener('pointermove',move);root.removeEventListener('pointerup',up);root.removeEventListener('pointercancel',up);doc.removeEventListener('visibilitychange',vis);still.removeEventListener?.('change',motion);for(const s of S)s.c.width=s.c.height=0;node.remove()},
       state:()=>({count:cards.length,spans:S.map(s=>s.cards.length),running:!!frame,drawn:S.reduce((a,s)=>a+s.drawn,0),seen,textured:!!tile,angles:cards.map(c=>+c.th.toFixed(4)),poses:cards.map(c=>({y:c.y,a:c.a,free:!!c.free,fallen:!!c.fallen,side:c.side||0})),glide,floor:cards.map(floor),sag:S.map(s=>Math.max(...s.rest)),width:line.offsetWidth})};
