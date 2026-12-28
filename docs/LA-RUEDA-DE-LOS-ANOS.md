@@ -47,7 +47,7 @@ Si una foto no llega, se lee su texto. Con «reducir movimiento», o en un equip
 node --import ./tests/support/local-resources.mjs tests/rueda-anos-e2e.mjs      # MOTOR=webkit para el motor de Safari
 ```
 
-20 en Chromium: 4 de cuentas e interruptor, 14 de la página y 2 de la web y el Studio.
+21 en Chromium: 4 de cuentas e interruptor, 15 de la página y 2 de la web y el Studio.
 
 ## Falta
 
