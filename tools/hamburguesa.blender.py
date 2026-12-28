@@ -1,5 +1,6 @@
 """La hamburguesa al scroll (28/12/2026). Modelada desde cero, sin IA y sin medios de fuera. Rehecha dos veces: a Juan le parecía de plástico, y después pidió mejorar lechuga, tomate, carne y queso.
-     python3 tools/hamburguesa.blender.py -- <carpeta> [muestras] [ancho] [mesa|cerca]
+     python3 tools/hamburguesa.blender.py -- <carpeta> [muestras] [ancho] [mesa|cerca|capas]
+   «capas» saca cada ingrediente solo y con transparencia (suelto y montado), la salsa creciendo, el bote, el queso fundiéndose por fases, la mesa y la peana. Si se corta, sigue por donde iba.
    Lo que la hace de verdad, mirado en fotos reales: corteza satinada y con abolladuras; carne picada fundida, con grietas y jugo; queso fino que calca la carne;
    hojas anchas con nervios que dejan pasar la luz; una sola luz dura y sombra donde las piezas se tocan. Medidas en centímetros. Ver docs/LA-HAMBURGUESA-AL-SCROLL.md"""
 import bpy,sys,os,math
@@ -124,18 +125,22 @@ def suave(A,k,eje):
         P=np.concatenate([np.repeat(A[:1],n//2,0),A,np.repeat(A[-1:],n//2,0)])
         for i,q in enumerate(g):o+=q*P[i:i+A.shape[0]]
     return o
-def queso(giro=.70,L=4.62):
+def queso(giro=.70,L=4.62,fase=1):
+    """fase 1: fundido, calca la carne. fase 0: la loncha fría, casi plana. Entre medias se dobla sin estirarse"""
     V,_,_,_,_,r,z,_,_=CARNE;V=V[::-3,::3];S=V.copy()                                   # de arriba al centro hacia abajo
     for _ in range(2):S=suave(suave(S,5,0),7,1)
     nj,ni=S.shape[:2];lar=np.concatenate([np.zeros((1,ni)),np.cumsum(np.linalg.norm(np.diff(S,axis=0),axis=-1),0)]);t=np.arctan2(S[nj//2,:,1],S[nj//2,:,0])+giro;C,Sn=np.abs(np.cos(t)),np.abs(np.sin(t));borde=L/((C**9+Sn**9)**(1/9));borde=np.minimum(borde,L*1.34);X,Y=np.cos(t),np.sin(t)
-    gota=ss(.10,.55,fbm(X,Y,0,2.9,2,80))*ss(5.2,6.4,borde);borde=borde+.07*fbm(X,Y,1,2.2,3,81)+gota*.22+.30;K=420;u=np.linspace(0,1,K)[:,None];s_=u*borde[None];G=np.zeros((K,ni,3),np.float32);NN=normales(S);NN*=np.sign((NN*(S-[0,0,1.])).sum(-1).mean());Q=np.zeros_like(G);so=((V-S)*NN).sum(-1)
+    gota=ss(.10,.55,fbm(X,Y,0,2.9,2,80))*ss(5.2,6.4,borde);borde=borde+.07*fbm(X,Y,1,2.2,3,81)+gota*.22*fase+.30;K=420;u=np.linspace(0,1,K)[:,None];s_=u*borde[None];G=np.zeros((K,ni,3),np.float32);NN=normales(S);NN*=np.sign((NN*(S-[0,0,1.])).sum(-1).mean());Q=np.zeros_like(G);so=((V-S)*NN).sum(-1)
     for _ in range(3):so=np.maximum.reduce([np.roll(so,q,1) for q in (-3,0,3)]);so=np.maximum.reduce([so]+[np.concatenate([np.repeat(so[:1],q,0),so[:-q]]) for q in (2,4)]+[np.concatenate([so[q:],np.repeat(so[-1:],q,0)]) for q in (2,4)])
     so=suave(suave(np.maximum(so,0)[...,None],5,0),6,1)[...,0];S=S+NN*so[...,None]
     for i in range(ni):
         for k in range(3):G[:,i,k]=np.interp(s_[:,i],lar[:,i],S[:,i,k]);Q[:,i,k]=np.interp(s_[:,i],lar[:,i],NN[:,i,k])
-    Q/=np.maximum(np.linalg.norm(Q,axis=-1,keepdims=True),1e-6);x,y,z_=G[...,0],G[...,1],G[...,2];bola=np.exp(-((s_-borde[None]+.16)/.13)**2);g_=.125+.012*fbm(x,y,z_,.7,3,82)+.012*bola*(1+gota[None]);sube=.02+.05*ss(.0,.4,fbm(x,y,z_,.55,2,83))
+    Q/=np.maximum(np.linalg.norm(Q,axis=-1,keepdims=True),1e-6)
+    if fase<1:
+        d=np.diff(G,axis=0);l=np.linalg.norm(d,axis=-1,keepdims=True);hz=np.stack([np.cos(t-giro),np.sin(t-giro),np.zeros(ni)],-1)[None];d=d/np.maximum(l,1e-9)*fase+hz*(1-fase);d/=np.maximum(np.linalg.norm(d,axis=-1,keepdims=True),1e-9);F_=G[:1]+np.concatenate([np.zeros((1,ni,3)),np.cumsum(d*l,0)]);den=np.hypot(G[...,0],G[...,1])<4.6;F_[...,2]+=max(0,float((G[...,2]-F_[...,2])[den].max()))*.8;G=F_.astype(np.float32);Q=Q*fase+np.array([0,0,1.])*(1-fase);Q/=np.linalg.norm(Q,axis=-1,keepdims=True)
+    x,y,z_=G[...,0],G[...,1],G[...,2];bola=np.exp(-((s_-borde[None]+.16)/.13)**2);g_=.125+.012*fbm(x,y,z_,.7,3,82)+.012*bola*(1+gota[None]);sube=.02+.05*ss(.0,.4,fbm(x,y,z_,.55,2,83))
     fin=np.sqrt(np.clip((borde[None]-s_)/.028,0,1));A=G+Q*(sube+g_*fin)[...,None];Bj=G+Q*(sube*.6)[...,None];W=np.concatenate([A,Bj[::-1]]);xx,yy,zz=W[...,0],W[...,1],W[...,2];m1=fbm(xx,yy,zz,.8,4,84);col=mix(np.array([.77,.325,.026],np.float32),np.array([.83,.400,.048],np.float32),ss(-.3,.4,m1)[...,None]);aceite=ss(.05,.4,fbm(xx,yy,zz,1.6,4,85));q=Mat('queso',Subsurface_Weight=.22,Subsurface_Scale=.12,Specular_IOR_Level=.42).rad((1,.50,.10));q.pon('Base Color',q.at('col'));q.pon('Roughness',q.at('rug','Fac'));q.pon('Normal',q.bump(q.ruido(34,6,.7),.16,.012,q.bump(q.ruido(5,4,.5),.14,.04)))
-    return malla('queso',W,q.m,col*(1+.05*fbm(xx,yy,zz,9,3,86))[...,None],.50-.17*aceite+.05*fbm(xx,yy,zz,3,3,87),anillo=True)
+    return malla('queso',W,q.m,col*(1+.05*fbm(xx,yy,zz,9,3,86))[...,None],.50-.17*aceite*fase+.05*fbm(xx,yy,zz,3,3,87),anillo=True)
 # ── hojas: anchas, con sus nervios, cayendo por el borde del pan ──
 def mat_hoja():
     q=Mat('hoja',Roughness=.40,Specular_IOR_Level=.42);col=q.at('col');q.pon('Base Color',col);q.pon('Roughness',q.at('rug','Fac'));nor=q.bump(q.ruido(20,7,.7),.30,.03);q.pon('Normal',nor);tr=q.n('BsdfTranslucent');mu=q.n('Mix',data_type='RGBA',blend_type='MULTIPLY');mu.inputs[0].default_value=1;q.L.new(col,mu.inputs[6]);mu.inputs[7].default_value=(1.35,1.45,.55,1);q.L.new(mu.outputs[2],tr.inputs[0]);q.L.new(nor,tr.inputs['Normal']);mx=q.n('MixShader');mx.inputs[0].default_value=.52;q.L.new(q.b.outputs[0],mx.inputs[1]);q.L.new(tr.outputs[0],mx.inputs[2]);q.L.new(mx.outputs[0],q.N['Material Output'].inputs[0]);return q.m
@@ -185,8 +190,8 @@ def cebolla(z):
     def aro(R,e,g,sd):
         t=np.linspace(0,tau,900,endpoint=False,dtype=np.float32)[None];u=np.linspace(0,tau,65,dtype=np.float32)[:,None];X,Y=np.cos(t),np.sin(t);RR=R*(1+.10*fbm(X,Y,sd,.9,2,sd));ee=e*(1+.35*fbm(X,Y,sd,1.6,2,sd+1));gg=g*(1+.25*fbm(X,Y,sd,1.1,2,sd+2));cu,su=np.cos(u),np.sin(u);px=np.sign(cu)*np.abs(cu)**.65*ee/2;pz=np.sign(su)*np.abs(su)**.55*gg/2;rr=RR+px+.05*su*1;V=np.stack([rr*X,rr*Y,pz+.30*fbm(X,Y,sd,.8,2,sd+3)],-1);ve=fbm(X*R,Y*R,su*.15,5.5,3,sd+4);p=np.clip(ss(.35,1,cu*np.ones_like(t))+.18*ve,0,1)[...,None];col=mix(np.array([.78,.70,.68],np.float32),mix(np.array([.52,.17,.31],np.float32),np.array([.21,.022,.085],np.float32),ss(.55,1,p)),ss(.08,.6,p))*(1+.10*ve)[...,None];return malla('aro',V,M,col,np.clip(.26+.12*ve,.1,.5),anillo=True)
     for k,(x,y,dz,R,rx,ry) in enumerate([(-1.5,-1.3,.02,3.35,.05,.04),(-1.4,-1.35,.06,2.85,.07,.05),(1.9,-1.9,.16,2.9,.12,-.08),(2.0,-1.75,.16,2.4,.10,-.07),(.3,1.6,.2,3.0,-.05,.02),(.2,-2.6,.34,2.3,.17,.04)]):coloca(aro(R,.30,.30,400+k*7),x,y,z+dz+.16,rx,ry,k*1.1)
-def salsa(z):
-    ni,nj=1100,260;t=np.linspace(0,tau,ni,endpoint=False,dtype=np.float32)[None];u=np.linspace(0,1,nj,dtype=np.float32)[:,None];X,Y=np.cos(t),np.sin(t);b=4.9+.55*fbm(X,Y,0,1.5,3,500);go=ss(.12,.55,fbm(X,Y,0,2.4,2,501))*1.3;s_=u*(b+go+.35);r=np.minimum(s_,b+.30);ca=np.maximum(s_-b,0);r=np.where(ca>0,b+.32*np.sin(np.minimum(ca/.34,math.pi/2)),s_);zc=-.34*(1-np.cos(np.minimum(ca/.34,math.pi/2)))-np.maximum(ca-.53,0);x,y=r*X,r*Y;gr=.20*np.sqrt(np.clip((1-u)/.05,0,1))*(1+.5*fbm(x,y,0,.8,3,502));V=np.stack([x+.0*x,y,z+zc+gr],-1);V[...,0]+=X*gr*(ca>0)*.8;V[...,1]+=Y*gr*(ca>0)*.8
+def salsa(z,e=1):
+    ni,nj=1100,260;t=np.linspace(0,tau,ni,endpoint=False,dtype=np.float32)[None];u=np.linspace(0,1,nj,dtype=np.float32)[:,None];X,Y=np.cos(t),np.sin(t);b=(4.9+.55*fbm(X,Y,0,1.5,3,500))*e;go=ss(.12,.55,fbm(X,Y,0,2.4,2,501))*1.3*ss(.8,1,e);s_=u*(b+go+.35);r=np.minimum(s_,b+.30);ca=np.maximum(s_-b,0);r=np.where(ca>0,b+.32*np.sin(np.minimum(ca/.34,math.pi/2)),s_);zc=-.34*(1-np.cos(np.minimum(ca/.34,math.pi/2)))-np.maximum(ca-.53,0);x,y=r*X,r*Y;gr=.20*np.sqrt(np.clip((1-u)/.05,0,1))*(1+.5*fbm(x,y,0,.8,3,502));V=np.stack([x+.0*x,y,z+zc+gr],-1);V[...,0]+=X*gr*(ca>0)*.8;V[...,1]+=Y*gr*(ca>0)*.8
     es=ss(.20,.08,cel(x,y,zc,3.1,9)[0])[...,None];col=mix(np.array([.80,.40,.17],np.float32),np.array([.36,.10,.03],np.float32),es*.7);q=mat_agua('salsa',.4,.3,(1,.5,.25),.25);return malla('salsa',V,q,col,.24,anillo=True)
 def gotas(objs,n,seed,arriba=.15):
     q=Mat('agua',Base_Color=(1,1,1),Roughness=.0,IOR=1.33,Transmission_Weight=1.0);u=np.linspace(0,math.pi,16)[:,None];t=np.linspace(0,tau,24,endpoint=False)[None];me=[];g=np.random.default_rng(seed);bpy.context.view_layer.update()
@@ -199,6 +204,13 @@ def gotas(objs,n,seed,arriba=.15):
         if len(C)<9:continue
         for i in g.choice(C,n):
             nn=Vector(N[i]);e=float(np.clip(g.gamma(1.8,.036)+.022,0,.17));h=link(bpy.data.objects.new('g',me[g.integers(4)]));h.matrix_world=Matrix.Translation(Vector(P[i]))@nn.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Rotation(g.random()*tau,4,'Z')@Matrix.Scale(e,4)
+def bote():
+    """el bote de la salsa, boca abajo: plástico que deja ver lo que lleva"""
+    V,r_,z_,_=solido([(.17,0),(.21,.04),(.24,.5),(.55,2.2),(.80,2.9),(.95,3.0),(1.0,3.15),(1.0,3.5),(1.75,3.75),(2.15,4.2),(2.25,5),(2.22,8),(2.28,10.6),(2.05,11.1),(0,11.2)],420,220);bo=z_<3.55;col=np.where(bo[...,None],np.array([.72,.62,.46],np.float32),mix(np.array([.70,.25,.075],np.float32),np.array([.80,.33,.115],np.float32),ss(-.4,.5,fbm(V[...,0],V[...,1],z_,.5,3,900))[...,None]));ro=.10*ss(.35,.5,np.abs(((z_-3.0)*7)%1-.5)*2)*((z_>2.95)&(z_<3.5));V[...,0]*=1+ro*.25;V[...,1]*=1+ro*.25;q=Mat('bote',Subsurface_Weight=.35,Subsurface_Scale=.25,Specular_IOR_Level=.5,Coat_Weight=.35,Coat_Roughness=.12).rad((1,.45,.2));q.pon('Base Color',q.at('col'));q.pon('Roughness',q.at('rug','Fac'));q.pon('Normal',q.bump(q.ruido(2.2,4,.5),.12,.05));return malla('bote',V,q.m,col,.30+.05*fbm(V[...,0],V[...,1],z_,3,3,901),anillo=True)
+def chorro(h=6.):
+    t=np.linspace(0,tau,60,endpoint=False)[None];u=np.linspace(0,1,300)[:,None];r_=.15*(1+.10*fbm(u*9,0*u,0*u,1,3,910));V=np.stack([r_*np.cos(t)+.03*np.sin(u*7),r_*np.sin(t),np.broadcast_to(u*h,(300,60))],-1).astype(np.float32);return malla('chorro',V,mat_agua('chorro',.4,.3,(1,.5,.25),.25),np.array([.80,.40,.17],np.float32),.2,anillo=True)
+def peana():
+    V,r_,z_,t=solido([(0,-1.5),(6.6,-1.5),(7.05,-1.42),(7.15,-1.2),(7.15,-.22),(7.05,-.05),(6.8,0),(0,0)],420,900);x,y=V[...,0],V[...,1];ve=fbm(x*.12,y*1.1,z_*.8,1.1,5,620);an=np.sin((np.hypot(x-2,y*1.0+1)+.5*fbm(x,y,z_,.4,3,621))*5.2);col=mix(np.array([.105,.046,.020],np.float32),np.array([.30,.150,.066],np.float32),ss(-.8,.9,.5*an+.9*ve)[...,None]);q=Mat('peana',Specular_IOR_Level=.42);q.pon('Base Color',q.at('col'));q.pon('Roughness',q.at('rug','Fac'));q.pon('Normal',q.bump(q.ruido(9,8,.7),.22,.03));return malla('peana',V,q.m,col,np.clip(.52+.1*ve,.3,.8),anillo=True)
 # ── la escena: tabla, migas, fondo lejano y una sola luz ──
 def tabla(z):
     n=1100;x,y=np.meshgrid(np.linspace(-26,26,n,dtype=np.float32),np.linspace(-46,30,n,dtype=np.float32));ve=fbm(x*.09,y*1.0,0,1.1,5,600);fi=fbm(x*.16,y*5,0,1.6,4,601);an=np.sin((y+1.6*fbm(x*.07,y*.35,0,1,3,602))*3.1);col=mix(np.array([.060,.026,.012],np.float32),np.array([.19,.090,.040],np.float32),ss(-.7,.9,ve+.45*an*.6+.4*fi)[...,None]);ju=np.minimum(np.abs((y+4.6)%9.2-4.6),9);col*=(1-.8*ss(.10,.02,ju))[...,None];ma=ss(.25,.6,fbm(x,y,0,.35,3,603));V=np.stack([x,y,z+.03*ve+.02*fi-.14*ss(.14,.02,ju)],-1);q=Mat('tabla',Specular_IOR_Level=.42);q.pon('Base Color',q.at('col'));q.pon('Roughness',q.at('rug','Fac'));q.pon('Normal',q.bump(q.ruido(9,8,.7),.25,.04));return malla('tabla',V,q.m,col,np.clip(.60-.20*ma+.1*fi,.28,.8))
@@ -221,11 +233,57 @@ def fondo():
 def camara(z=4.25,elev=9.5,dist=64,mm=138,f=8):
     cam=bpy.data.cameras.new('c');o=link(bpy.data.objects.new('c',cam));s.camera=o;e=math.radians(elev);o.location=(0,-dist*math.cos(e),z+dist*math.sin(e));o.rotation_euler=(math.pi/2-e,0,0);cam.lens=mm;cam.sensor_width=36;cam.clip_end=2000;cam.dof.use_dof=True;cam.dof.focus_distance=dist-4.6;cam.dof.aperture_fstop=f*.01*1.0;cam.dof.aperture_blades=9
 CARNE=carne_malla()
+def tapa():
+    n0=set(bpy.data.objects);pan_arriba();E=link(bpy.data.objects.new('tapa',None))
+    for o in set(bpy.data.objects)-n0-{E}:
+        m=o.matrix_world.copy();o.parent=E;o.matrix_world=m
+    return coloca(E,.10,.05,5.98,.035,.028,.6)
+def capas():
+    """cada ingrediente en su sitio de la hamburguesa montada, con la misma luz y la misma cámara: así la página solo tiene que subirlos y bajarlos"""
+    import json
+    O=lambda:set(bpy.data.objects);G={}
+    def grupo(n,f):
+        a_=O();f();G[n]=O()-a_
+    def con_gotas(f,pre,n,seed,*k):
+        a_=O();f();gotas([o for o in O()-a_ if o.name.startswith(pre)],n,seed,*k)
+    FQ=[.10,.24,.38,.50,.61,.71,.80,.88,.94,1];FS=[.18,.42,.66,.86,1]
+    grupo('tabla',lambda:(tabla(-.02),migas(0)));grupo('peana',peana);grupo('pan-abajo',pan_abajo)
+    for i,e in enumerate(FS):grupo(f'salsa{i}',lambda:salsa(1.82,e))
+    grupo('lechuga',lambda:con_gotas(lambda:lechuga(2.02),'hoja',34,5));grupo('tomate',lambda:con_gotas(lambda:tomate(2.35),'tom',42,6,.6));grupo('carne',lambda:coloca(carne(),.05,-.05,2.98,.018,-.015))
+    for i,e in enumerate(FQ):grupo(f'queso{i}',lambda:coloca(queso(fase=e),.05,-.05,2.98,.018,-.015))
+    grupo('cebolla',lambda:cebolla(5.18));grupo('pepinillo',lambda:pepinillo(5.62));grupo('pan-arriba',tapa);grupo('bote',lambda:coloca(bote(),0,0,3.2,.0,.10));grupo('chorro',lambda:coloca(chorro(),0,0,1.9));luces();a_=O();fondo();LUCES=O()-a_
+    camara();cam=s.camera;W0=ANCHO;q5,sa='queso9','salsa4';PILA=['pan-abajo',sa,'lechuga','tomate','carne',q5,'cebolla','pepinillo','pan-arriba']
+    def foto(n,ve,sombra=(),piso='tabla',fondo_=False,ancho=1,alto=.80,sube=0,gira=0,centro=0):
+        f=os.path.join(OUT,n+'.png')
+        if os.path.exists(f):return
+        base={};ve=set(ve);todo=ve|set(sombra)
+        for g,os_ in G.items():
+            on=g in todo or g==piso
+            for o in os_:o.hide_render=not on;o.visible_camera=g in ve or (fondo_ and g==piso)
+        for o in LUCES:o.hide_render=not fondo_
+        if gira:
+            M=Matrix.Translation((0,0,centro))@Matrix.Rotation(math.radians(gira),4,'X')@Matrix.Translation((0,0,-centro))
+            for g in ve:
+                for o in G[g]:
+                    if o.parent is None:base[o]=o.matrix_world.copy();o.matrix_world=M@o.matrix_world
+        s.render.film_transparent=not fondo_;s.render.image_settings.color_mode='RGB' if fondo_ else 'RGBA';cam.data.sensor_width=36*ancho;s.render.resolution_x=int(W0*ancho);s.render.resolution_y=int(W0*alto);cam.data.shift_y=sube;s.render.filepath=f+'.tmp.png';bpy.ops.render.render(write_still=True);os.replace(f+'.tmp.png',f)
+        for o,m in base.items():o.matrix_world=m
+        print('FOTO',n,flush=True)
+    s.view_settings.view_transform='Filmic';s.view_settings.look='Medium High Contrast';s.render.use_persistent_data=True;s.render.image_settings.file_format='PNG'
+    r_=ANCHO;json.dump(dict(ancho=r_,px_cm=138/36/64*r_,elev=9.5),open(os.path.join(OUT,'camara.json'),'w'))
+    # lo imprescindible primero: con esto la página ya funciona
+    for n,k in (('pan-abajo','pan-abajo'),('salsa',sa),('lechuga','lechuga'),('tomate','tomate'),('carne','carne'),('queso','queso0'),('cebolla','cebolla'),('pepinillo','pepinillo'),('pan-arriba','pan-arriba')):foto(n+'-suelto',[k]);foto(n+'-montado',[k],[x for x in PILA if x!=k])
+    foto('carne-frio',['carne'],[x for x in PILA if x not in('carne',q5)]+['queso0'])
+    for i in range(9):foto(f'queso-f{i}',[f'queso{i}'],[x for x in PILA if x!=q5])
+    foto('mesa-0',[],fondo_=True,ancho=1.7,alto=1.05);foto('mesa-1',[],PILA,fondo_=True,ancho=1.7,alto=1.05)
+    for i in range(4):foto(f'salsa-f{i}',[f'salsa{i}'],['pan-abajo'])
+    foto('bote',['bote'],sube=.16,alto=1.0);foto('chorro',['chorro']);foto('peana',['peana'],PILA,piso=None)
+    # y al abrirse, los ingredientes planos se inclinan hacia quien mira
+    for g in (4,8,12,16):
+        for n,k,z in (('lechuga','lechuga',2.3),('tomate','tomate',2.6),('queso','queso0',5.1),('cebolla','cebolla',5.35),('pepinillo','pepinillo',5.75),('salsa',sa,1.95)):foto(f'{n}-g{g}',[k],gira=g,centro=z)
+if QUE=='capas':capas();print('CAPAS LISTAS',flush=True);sys.exit(0)
 if QUE in('mesa','cerca'):
     tabla(-.02);migas(0);pan_abajo();salsa(1.82);lechuga(2.02);tomate(2.35)
     for o in (carne(),queso()):coloca(o,.05,-.05,2.98,.018,-.015)
-    cebolla(5.18);pepinillo(5.62);n0=set(bpy.data.objects);pan_arriba();E=link(bpy.data.objects.new('tapa',None))
-    for o in set(bpy.data.objects)-n0-{E}:
-        m=o.matrix_world.copy();o.parent=E;o.matrix_world=m
-    coloca(E,.10,.05,5.98,.035,.028,.6);gotas([o for o in bpy.data.objects if o.name.startswith('hoja')],34,5);gotas([o for o in bpy.data.objects if o.name.startswith('tom')],42,6,.6);luces();fondo();camara(**(dict(z=3.35,elev=9.5,mm=250) if QUE=='cerca' else {}))
+    cebolla(5.18);pepinillo(5.62);tapa();gotas([o for o in bpy.data.objects if o.name.startswith('hoja')],34,5);gotas([o for o in bpy.data.objects if o.name.startswith('tom')],42,6,.6);luces();fondo();camara(**(dict(z=3.35,elev=9.5,mm=250) if QUE=='cerca' else {}))
 s.render.resolution_x=ANCHO;s.render.resolution_y=int(ANCHO*.80);s.view_settings.view_transform='Filmic';s.view_settings.look='Medium High Contrast';s.view_settings.exposure=.0;s.render.filepath=os.path.join(OUT,QUE+'.png');bpy.ops.render.render(write_still=True);print('FOTO',QUE,flush=True)
