@@ -58,7 +58,7 @@ En **Studio › Envases para llevar** el local fija uno o deja «Según lo que s
 - `caja.mjs`, `caja-en.mjs`: la escena y su inglés (también el de «Tu pedido»). Tiñe el cartón blanco e imprime encima con su perspectiva.
 - `studio-envases.mjs`: el panel. Guarda en `modules.packaging`, sin tablas nuevas.
 - `order-tracking.mjs` la monta. Dormida, no carga ningún archivo nuevo.
-- `assets/biblioteca/envases/<tipo>/`: 45 fotogramas, sus máscaras y `zonas.json`, con las esquinas del frente, la tapa y el interior. Solo se descarga lo del envase y el estado de ahora.
+- `assets/biblioteca/envases/_fotogramas/<tipo>/`: 45 fotogramas, sus máscaras y `zonas.json`, con las esquinas del frente, la tapa y el interior. Solo se descarga lo del envase y el estado de ahora.
 - `caja-ensayo.html`: «Tu pedido» de verdad con un pedido **ficticio**, una cocina de mentira y el panel para probar, también con un logotipo tuyo que no sale del dispositivo. `?estado=ready`, `?envase=pizza`, `?modo=delivery`, `?tarde`, `?color=1f6b4a`, `?local=Nombre`.
 - `assets/biblioteca/caja-pedido/`: la primera caja, de 72 fotogramas. Ya no se usa; se guarda en la biblioteca.
 
@@ -86,7 +86,9 @@ Están los ocho calculados. Al mirarlos con otros colores y otras marcas saliero
 - **El QR no se leía en hamburguesa ni en sushi, y no salía en el cubo ni en la bolsa.** Ahora es grande y sale en los ocho. Se lee en la imagen de la página en los ocho, y hay una prueba que lo comprueba en cada cambio.
 - **En un equipo muy lento la caja tardaba 17 segundos en abrirse** en la página de ensayo: su reloj volvía a cero cada vez que la página preguntaba por el pedido. Corregido.
 
-Pruebas: 11 reglas; 25 de página en Chromium y 25 en el motor de Safari.
+- **Los fotogramas estaban sueltos en la biblioteca** y la prueba de la galería del Studio lo detectó. Ahora viven en `_fotogramas/`, que es una carpeta técnica, y al buscador solo van cada envase abierto y cerrado.
+
+Pruebas: galería 24 de 24; 11 reglas; 25 de página en Chromium y 25 en el motor de Safari.
 
 ## Falta
 

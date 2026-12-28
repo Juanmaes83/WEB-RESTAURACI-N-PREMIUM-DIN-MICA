@@ -2,7 +2,7 @@
 
 Ocho envases **propios**, hechos en 3D con Blender 5 (Cycles) y con código de este repo: caja de restaurante, de pizza, de hamburguesa, cubo asiático, caja de sushi, de curris y naan, de pastelería y bolsa de papel. Sin IA, sin modelos de terceros y sin créditos gastados.
 
-Por cada envase:
+Por cada envase, en `_fotogramas/<tipo>/` (al buscador de la biblioteca solo van el abierto y el cerrado):
 
 | Archivo | Qué es |
 |---|---|

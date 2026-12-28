@@ -1,6 +1,6 @@
 """Los envases: pasa los renders de tools/envases.blender.py a los archivos de la web.
      python3 tools/envases-capas.py <carpeta con un directorio por tipo y mesa/mesa.png> [tipo ...]
-   Por tipo escribe assets/biblioteca/envases/<tipo>/: NN.webp (envase con su sombra), NNm.webp (tres máscaras apiladas a media
+   Por tipo escribe assets/biblioteca/envases/_fotogramas/<tipo>/ (el guion bajo: son piezas técnicas, no fotos para el buscador): NN.webp (envase con su sombra), NNm.webp (tres máscaras apiladas a media
    medida: cartón por fuera, por dentro y zona impresa, en la transparencia) y zonas.json. Además mesa.webp. Ver docs/LA-CAJA-QUE-SE-ABRE.md"""
 import sys,json,shutil
 from pathlib import Path
@@ -10,7 +10,7 @@ SRC=Path(sys.argv[1]);OUT=Path(__file__).resolve().parent.parent/'assets/bibliot
 OUT.mkdir(parents=True,exist_ok=True)
 if (SRC/'mesa/mesa.png').exists():Image.open(SRC/'mesa/mesa.png').convert('RGB').save(OUT/'mesa.webp',quality=86,method=6)
 for t in TIPOS:
-    d=OUT/t;d.mkdir(exist_ok=True);shutil.copy(SRC/t/'zonas.json',d/'zonas.json');peso=0
+    d=OUT/'_fotogramas'/t;d.mkdir(parents=True,exist_ok=True);shutil.copy(SRC/t/'zonas.json',d/'zonas.json');peso=0
     # solo máscaras (SOLO_MASCARAS=1 en Blender): las fotos que ya están en la web se quedan
     if not any((SRC/t).glob('[0-9][0-9].png')):
         for p in sorted((SRC/t).glob('[0-9][0-9]m.png')):
@@ -30,8 +30,8 @@ N={'restaurante':('Caja de restaurante','Restaurant box'),'pizza':('Caja de pizz
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();G={'model':'Blender 5 · Cycles','job':'tools/envases.blender.py'};P={};H={}
 if (OUT/'mesa.webp').exists():P['mesa']={'archivo':'mesa.webp','es':'Mesa de madera con luz cálida, para los envases','en':'Wooden table in warm light, for the packaging','sha256':sha(OUT/'mesa.webp'),'generacion':G}
 for t,(es,en) in N.items():
-    d=OUT/t
+    d=OUT/'_fotogramas'/t
     if not (d/'44.webp').exists():continue
-    for f,a,b in (('20','abierta y servida','open and filled'),('44','cerrada, sin imprimir','closed, unprinted')):P[f'{t}-{f}']={'archivo':f'{t}/{f}.webp','es':f'{es}, {a}','en':f'{en}, {b}','sha256':sha(d/(f+'.webp')),'generacion':G}
+    for f,a,b in (('20','abierta y servida','open and filled'),('44','cerrada, sin imprimir','closed, unprinted')):P[f'{t}-{f}']={'archivo':f'_fotogramas/{t}/{f}.webp','es':f'{es}, {a}','en':f'{en}, {b}','sha256':sha(d/(f+'.webp')),'generacion':G}
     H[t]=hashlib.sha256(''.join(sha(p) for p in sorted(d.iterdir())).encode()).hexdigest()
 (OUT/'PROVENANCE.json').write_text(json.dumps({'piezas':P,'huella':H},ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
