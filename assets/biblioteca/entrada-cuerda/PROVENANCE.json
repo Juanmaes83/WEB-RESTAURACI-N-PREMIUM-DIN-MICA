@@ -1,0 +1,54 @@
+{
+ "piezas": {
+  "cuerda": {
+   "archivo": "cuerda.webp",
+   "es": "Cuerda de yute de tres cabos; encaja consigo misma por los lados (recorte)",
+   "en": "Three-strand jute rope, tiles sideways (cut-out)",
+   "sha256": "dc1d340844cea7dfb2cc0b755dc77bc7d34702577195ad032c07a83d8c3d6c0d",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/cuerda-pinza-papel.blender.py"
+   }
+  },
+  "pinza": {
+   "archivo": "pinza.webp",
+   "es": "Pinza de madera de haya con muelle de acero, de frente (recorte)",
+   "en": "Beech clothes peg with steel spring, front view (cut-out)",
+   "sha256": "a86f9467dbc2c3a1ade8066a7b31c82bc0b6aceacf87e163bbab819b11774662",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/cuerda-pinza-papel.blender.py"
+   }
+  },
+  "clavo": {
+   "archivo": "clavo.webp",
+   "es": "Cabeza de clavo de hierro forjado (recorte)",
+   "en": "Wrought-iron nail head (cut-out)",
+   "sha256": "41af6b2d9b48eb6b95e5378d079f3332073656d64004538f302c6284fdab4f17",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/cuerda-pinza-papel.blender.py"
+   }
+  },
+  "papel": {
+   "archivo": "papel.webp",
+   "es": "Papel de algodón con grano; se repite sin que se note",
+   "en": "Cotton paper grain, seamless",
+   "sha256": "660a1ed6b486717241617a28fbd408904cf59c0e1ce5427853ec9faf44f8780c",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/cuerda-pinza-papel.blender.py"
+   }
+  },
+  "pared": {
+   "archivo": "pared.webp",
+   "es": "Pared de cal con luz de tarde; encaja consigo misma por los lados",
+   "en": "Limewashed wall in afternoon light, tiles sideways",
+   "sha256": "23160de8df1f0f465036f0f5f643695e91488441273734f64ba79ee07e43b9f3",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/cuerda-pinza-papel.blender.py"
+   }
+  }
+ }
+}
