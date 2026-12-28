@@ -61,7 +61,7 @@ footer p{margin:10px 0 0;max-width:62ch;color:#3f484a}
     <a class="film" href="./carta-pop.html?piel=noir"><video src="./assets/demo-portada/carta-viva.mp4" poster="./assets/demo-portada/carta-viva.webp" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><b>Abrir la Carta Viva <span aria-hidden="true">→</span></b></a>
   </div>
 </header>
-<nav class="idx" aria-label="Secciones de la demo"><a href="#nuevo">Lo último</a><a href="#momentos">Momentos</a><a href="#carta">Carta Viva</a><a href="#portadas">Portadas</a><a href="#web">Web y reservas</a><a href="#mesa">En la mesa</a><a href="#dueno">Panel del dueño</a></nav>
+<nav class="idx" aria-label="Secciones de la demo"><a href="#nuevo">Lo último</a><a href="#momentos">Momentos</a><a href="#carta">Carta Viva</a><a href="#katana">Katana Viva</a><a href="#portadas">Portadas</a><a href="#web">Web y reservas</a><a href="#mesa">En la mesa</a><a href="#dueno">Panel del dueño</a></nav>
 <main>
   <section id="nuevo"><h2>Empieza por aquí</h2><p>Casa Marina es un local inventado con todo puesto a la vez: portada con movimiento, Carta Viva y nueve escenas.</p>
     <ul class="rows" data-rows="nuevo"></ul></section>
@@ -72,6 +72,12 @@ footer p{margin:10px 0 0;max-width:62ch;color:#3f484a}
       <a href="./carta-pop.html?piel=noir"><img src="./assets/demo-portada/piel-noir.webp" width="360" height="560" alt=""><b>Cine Noir</b><span>Un foco en la oscuridad</span></a>
       <a href="./carta-pop.html?piel=clasico"><img src="./assets/demo-portada/piel-clasico.webp" width="360" height="560" alt=""><b>Pop Clásico</b><span>Color, trama y golpe</span></a>
       <a href="./carta-pop.html?piel=editorial"><img src="./assets/demo-portada/piel-editorial.webp" width="360" height="560" alt=""><b>Pop Editorial</b><span>Pop con aire de revista</span></a>
+    </div></section>
+  <section id="katana"><h2>Katana Viva</h2><p>Para sushi, ramen y cocina asiática de fusión. Un corte y aparece el plato, en la portada y en la carta.</p>
+    <div class="rail cartas">
+      <a href="./katana-viva.html?piel=samurai&amp;local=sushi"><img src="./assets/demo-portada/katana-samurai.webp" width="360" height="560" alt=""><b>Corte Silencioso</b><span>Barra de madera y un corte lento</span></a>
+      <a href="./katana-viva.html?piel=ninja&amp;local=ramen&amp;armas=completo&amp;sonido=1"><img src="./assets/demo-portada/katana-ninja.webp" width="360" height="560" alt=""><b>Neón Ramen</b><span>Calle, lluvia y tres cortes</span></a>
+      <a href="./katana-viva.html?piel=ninja&amp;local=izakaya&amp;armas=completo"><img src="./assets/demo-portada/katana-carta.webp" width="360" height="560" alt=""><b>Carta Ninja</b><span>Baja hasta la carta y toca un plato</span></a>
     </div></section>
   <section id="portadas"><h2>19 portadas con movimiento</h2><p>Se mueven con el dedo: abre una y desliza hacia abajo.</p><div class="rail portadas" id="heroes"></div></section>
   <section id="web"><h2>La web del restaurante</h2><p>Lo que ve el cliente antes de venir.</p>
@@ -90,11 +96,13 @@ const H=[['','portal','Portal QR'],['','banquete','Levitating Banquet'],['','cic
 const E='e5a13000-2712-4000-8000-0000000',MARINA=E+'0a11a';
 const M=[['momentos','persiana','La Persiana'],['momentos-cena','sobremesa','La Sobremesa al Revés'],['momentos-horas','horas','Las Horas de la Casa'],['momentos-horas','mantel','Tirón de Mantel'],['momentos','vaho','Vaho'],['momentos','pizarra','Pizarra Viva'],['momentos','cuenta','La Cuenta al Revés'],['momentos-antojo','croqueta','La Última Croqueta'],['momentos-antojo','mordisco','Mordisco'],['momentos-antojo','antojo','Antojo'],['momentos-antojo','oye','Se Oye Rico'],['momentos-oficio','mundo','Mundo en Miniatura'],['momentos-cena','vela','La Vela de tu Reserva'],['momentos-cena','invito','Te Invito'],['momentos-horas','cuantos','¿Cuántos Sois?'],['momentos-volver','fuego','Marcado a Fuego'],['momentos-volver','conserva','La Conserva'],['momentos-volver','retorno','El Retorno'],['momentos-oficio','cuchara','La Cuchara'],['momentos-oficio','barra','Una Barra, Cien Años']];
 const ROWS={nuevo:[
+  ['La home comercial','La página para vender la plataforma. Marca provisional','./home-comercial.html'],
   ['Studio de Casa Aurora','Todo el Studio, para probar: se guarda solo en tu navegador',`./?abrir=studio&local=${E}005fa`],
   ['Casa Marina, la web completa','Todo junto en una sola página',`./?restaurantSite=${MARINA}`],
   ['Studio: Hero de portada','19 portadas; la elegida se ve en la web',`./?abrir=studio&local=${MARINA}&panel=hero-portada`],
   ['Studio: Momentos','Las 20 escenas, con los datos de Casa Marina',`./?abrir=studio&local=${MARINA}&panel=momentos`],
   ['Studio: Carta Viva','Estilo, intensidad y plato firma',`./?abrir=studio&local=${MARINA}&panel=carta-pop`],
+  ['Studio: Katana Viva','Dos pieles, plato firma, armas y sonido',`./?abrir=studio&local=${E}005fa&panel=katana`],
   ['Studio móvil','Pide la cuenta del dueño o de su equipo','./studio-movil.html'],
   ['Casa Berta','La Cuchara, Mundo en Miniatura y Una Barra en una web',`./?restaurantSite=${E}006fa`],
   ['Casa Aurora','La Conserva y El Retorno en una web',`./?restaurantSite=${E}005fa`],

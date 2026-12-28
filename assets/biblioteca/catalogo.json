@@ -6214,6 +6214,140 @@
     "origen": "motor"
    }
   ],
+  "katana-viva": [
+   {
+    "id": "katana-viva-barra-omakase-noche",
+    "es": "Barra de madera de noche, vacía",
+    "en": "Empty wooden bar at night",
+    "file": "assets/biblioteca/katana-viva/barra-omakase-noche.webp",
+    "sha256": "60dd72ff4e246e1c8c139be1aac56d628d410d0b09637c4a0ecfbf6da0693fd5",
+    "origen": "biblioteca",
+    "job": "32d106cb-a413-484a-aef0-156e7f4ab889",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-barra-omakase-maestro",
+    "es": "Maestro de cocina tras la barra, con una katana envainada",
+    "en": "Master chef behind the bar with a sheathed katana",
+    "file": "assets/biblioteca/katana-viva/barra-omakase-maestro.webp",
+    "sha256": "4d546650f0bcfc2e7b097e3fe223637e0c6b42f34f9fac335dabb1cae6724c8d",
+    "origen": "biblioteca",
+    "job": "89e1f86f-091f-4540-9c21-653fdff02d19",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-puesto-neon-lluvia",
+    "es": "Puesto de calle bajo la lluvia, con neón y sin rótulos",
+    "en": "Street stall in the rain, neon without lettering",
+    "file": "assets/biblioteca/katana-viva/puesto-neon-lluvia.webp",
+    "sha256": "6bbd8330d2e3792a5c53d867a8c1e841ed508ae1708c3e6efc42e7cf4ccae871",
+    "origen": "biblioteca",
+    "job": "5fdabe78-14d9-4307-bcd1-f3c571dcc09f",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-puesto-neon-cocinero",
+    "es": "Persona de cocina con capucha y mascarilla negras, con palillos largos",
+    "en": "Cook in black hood and mask holding long chopsticks",
+    "file": "assets/biblioteca/katana-viva/puesto-neon-cocinero.webp",
+    "sha256": "4ed8bb99ef886057a115d505fe307a711072180660d687f6e00fdcbf2c95cd39",
+    "origen": "biblioteca",
+    "job": "0605e940-e6e3-4268-a5da-436326a4216a",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-katana-acero",
+    "es": "Katana de acero (recorte)",
+    "en": "Steel katana (cutout)",
+    "file": "assets/biblioteca/katana-viva/katana-acero.webp",
+    "sha256": "07e12d48fec16863cd4da16cff01011bab25d59ae125da40f19655c8dedac65b",
+    "origen": "biblioteca",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-cuchillo-yanagiba",
+    "es": "Cuchillo yanagiba de cocina (recorte)",
+    "en": "Yanagiba kitchen knife (cutout)",
+    "file": "assets/biblioteca/katana-viva/cuchillo-yanagiba.webp",
+    "sha256": "c7bf5e76377bc12abc3f34a5caf9a659963c57894ec36ac88a2fe4f0c2bd8fe8",
+    "origen": "biblioteca",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-estrella-acero",
+    "es": "Estrella de acero de cuatro puntas (recorte)",
+    "en": "Four-pointed steel star (cutout)",
+    "file": "assets/biblioteca/katana-viva/estrella-acero.webp",
+    "sha256": "7ce39f0b464dcaca806f3e41e5fa45ec91c753012a7d5476d77e41b10f60dc22",
+    "origen": "biblioteca",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-lomo-salmon-crudo",
+    "es": "Lomo de salmón crudo (recorte)",
+    "en": "Raw salmon loin (cutout)",
+    "file": "assets/biblioteca/katana-viva/lomo-salmon-crudo.webp",
+    "sha256": "95d068050cbe399be42c28b07738a0590ecb723e19c220e882ad4a7ce4755a24",
+    "origen": "biblioteca",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-chashu-entero",
+    "es": "Panceta de cerdo enrollada y asada, entera (recorte)",
+    "en": "Whole rolled braised pork belly (cutout)",
+    "file": "assets/biblioteca/katana-viva/chashu-entero.webp",
+    "sha256": "d9af31e16c8de575b3d66e0939db99c3f5f9e1e2d9f3fc3a6f84c9184e13d003",
+    "origen": "biblioteca",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-cebolletas-manojo",
+    "es": "Manojo de cebolletas (recorte)",
+    "en": "Bunch of spring onions (cutout)",
+    "file": "assets/biblioteca/katana-viva/cebolletas-manojo.webp",
+    "sha256": "ce9d4b37a3040f9cedc5fd4856150e7b6742c0e63bc15e7d1e2485c2dacb3eaa",
+    "origen": "biblioteca",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-vapor-real",
+    "es": "Vapor sobre negro",
+    "en": "Steam on black",
+    "file": "assets/biblioteca/katana-viva/vapor-real.webp",
+    "sha256": "0598cdb0a1d3532665c43060bcb674e711145655330e9f98a429d8598852ec50",
+    "origen": "biblioteca",
+    "job": "79195cf5-a482-4122-ad34-6e855247ade8",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-llama-real",
+    "es": "Llama sobre negro",
+    "en": "Flame on black",
+    "file": "assets/biblioteca/katana-viva/llama-real.webp",
+    "sha256": "f5e485574d4e214e76762ade77d6598554d41a32df2924d6fdc0dfc914937318",
+    "origen": "biblioteca",
+    "job": "79195cf5-a482-4122-ad34-6e855247ade8",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   }
+  ],
   "momentos-antojo": [
    {
     "id": "momentos-antojo-plato-con-migas",
@@ -7035,6 +7169,118 @@
     "modelo": "gpt_image_2",
     "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
    }
+  ],
+  "home-comercial": [
+   {
+    "id": "home-comercial-mano-movil-mesa",
+    "es": "Mano con móvil delante de una mesa con paella, horizontal",
+    "en": "Hand holding a phone in front of a table with paella, landscape",
+    "file": "assets/biblioteca/home-comercial/mano-movil-mesa.webp",
+    "sha256": "e0cf2d923997540384e5d056fe3841292218b1a505b0e4d0d448416b32967a9d",
+    "origen": "biblioteca",
+    "job": "d837eb7a-e67d-4620-a72d-4841e26d9aff",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-mano-movil-mesa-vertical",
+    "es": "Mano con móvil de cerca, vertical",
+    "en": "Hand holding a phone, close, portrait",
+    "file": "assets/biblioteca/home-comercial/mano-movil-mesa-vertical.webp",
+    "sha256": "2d8ecc29e737ede02bac9f9857208ac64d7dba0fec494ab2fc25cd523c0edeb8",
+    "origen": "biblioteca",
+    "job": "d837eb7a-e67d-4620-a72d-4841e26d9aff",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-catedral",
+    "es": "Portada «Catedral del Fuego», captura",
+    "en": "«Fire Cathedral» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-catedral.webp",
+    "sha256": "f3853be6044b42a8a804d2242a867793d9215490a45377f3dcf7aafcd5174488",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-huerta",
+    "es": "Portada «La huerta», captura",
+    "en": "«Living Orchard» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-huerta.webp",
+    "sha256": "550c1bc9b3ba9b0940cedfe3a53f6d5ab6a4473eb9babf92597ecd36e2004fa8",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-mercado",
+    "es": "Portada «Mercado de noche», captura",
+    "en": "«Night market» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-mercado.webp",
+    "sha256": "c08fdedb1559d49dfcc72714d66fe913f79c4541fae77455953bf510295bc171",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-vermut",
+    "es": "Portada «La hora del vermut», captura",
+    "en": "«Vermouth hour» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-vermut.webp",
+    "sha256": "8835839fb73e85038562ef1f113619cb4831ed70a65447627037c6cce9341bad",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-escena-banquete",
+    "es": "Portada «El banquete», captura",
+    "en": "«Levitating Banquet» hero, screenshot",
+    "file": "assets/biblioteca/home-comercial/escena-banquete.webp",
+    "sha256": "45a9d8d5bcd0cb98c9b5c04fa99bf5ed985984c772708a8b6c2052a7d4ae6d9a",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-panel-platos",
+    "es": "Panel del Studio: gestor de platos, captura",
+    "en": "Studio panel: dish manager, screenshot",
+    "file": "assets/biblioteca/home-comercial/panel-platos.webp",
+    "sha256": "9fc72978ff6ed49cbbd92ef88ac144866b39d7ad615af095a7757f46e4a5be0a",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-panel-carta-viva",
+    "es": "Panel del Studio: Carta Viva, captura",
+    "en": "Studio panel: living menu, screenshot",
+    "file": "assets/biblioteca/home-comercial/panel-carta-viva.webp",
+    "sha256": "4e097f8d0cff7214ee62bde1af35b57b46546fe7d4366fb6969f47f0e169a1c8",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   },
+   {
+    "id": "home-comercial-panel-portada",
+    "es": "Panel del Studio: portadas, captura",
+    "en": "Studio panel: heroes, screenshot",
+    "file": "assets/biblioteca/home-comercial/panel-portada.webp",
+    "sha256": "364a3f20c6cb5eaea48d5c46c9083e9c90cf27a45351a5bf71166caa2ed2a4e1",
+    "origen": "biblioteca",
+    "job": "captura-2026-12-28",
+    "modelo": "captura propia del producto",
+    "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
+   }
   ]
  },
  "sonidos": [
@@ -7091,6 +7337,39 @@
    "sha256": "ba16b7cc24f0fbcb433a712a96d0d4315632dd8e8826a5e4cf43a6a766a30250",
    "origen": "biblioteca",
    "job": "68fe7d38-28f5-4d2d-9510-84af29d29244",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
+  },
+  {
+   "id": "sonidos-corte-katana-suave",
+   "es": "Un corte suave de cuchillo, muy limpio",
+   "en": "One clean soft knife slice",
+   "file": "assets/biblioteca/sonidos/corte-katana-suave.mp3",
+   "sha256": "28e9ae9d062d8e890bf7ee9503ceead9532cd9de3f8d0b12bb4a0b556cb1eda0",
+   "origen": "biblioteca",
+   "job": "b9d5d52f-113c-4837-8c8e-634941f1202e",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
+  },
+  {
+   "id": "sonidos-vapor-ramen",
+   "es": "Vapor al destapar un caldo",
+   "en": "Steam from an opened broth",
+   "file": "assets/biblioteca/sonidos/vapor-ramen.mp3",
+   "sha256": "ace4d5bc301681840f4a1a2178362086a6dbee5657a80a25cf4f615af1436ff8",
+   "origen": "biblioteca",
+   "job": "51c7d7d5-b68d-4134-873e-43642ee9b91e",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
+  },
+  {
+   "id": "sonidos-sello-estrella",
+   "es": "Un toque seco de acero en madera",
+   "en": "A dry tap of steel on wood",
+   "file": "assets/biblioteca/sonidos/sello-estrella.mp3",
+   "sha256": "5093e9ecf4f094da38ca290e93a85a497d81707f91661c24259565945cc1c822",
+   "origen": "biblioteca",
+   "job": "da03c42f-7017-41ca-8451-de1da228abc2",
    "modelo": "seed_audio",
    "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
   }

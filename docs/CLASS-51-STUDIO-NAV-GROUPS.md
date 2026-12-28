@@ -16,7 +16,7 @@ En móvil, el panel que se edita empezaba por debajo de la mitad de la pantalla.
   | Grupo | Pestañas |
   |---|---|
   | Empezar | Galería, Biblioteca, Proyecto |
-  | Efectos para tu web | Hero de portada, Momentos y Carta Viva (solo si están despiertos) y Motion |
+  | Efectos para tu web | Hero de portada, Momentos, Carta Viva y Katana Viva (solo si están despiertos) y Motion |
   | Tu restaurante | Marca, Contenido, Media, Platos, Visita, Idiomas & Story, SEO · GEO |
   | Servicio | Reservas, Pedido, Bebidas |
   | Escaparates de la carta | Los 18 motores visuales |
@@ -53,4 +53,4 @@ En móvil, el panel que se edita empezaba por debajo de la mitad de la pantalla.
 
 **Sin hacer.** El orden de las pestañas en la fila no se ha cambiado; sigue el de carga de los motores. Agruparlas también en la fila, con separadores, es posible, pero no se ha hecho para no tocar ese orden.
 
-**28/12.** Con los efectos despiertos, «Hero de portada», «Momentos», «Carta Viva» y «Motion» son las primeras pestañas de la barra. «Motion» pasa de «Ajustes» a «Efectos para tu web». Cada efecto lleva una frase que dice qué es. Dormidos, el orden de la barra no cambia.
+**28/12.** Con los efectos despiertos, «Hero de portada», «Momentos», «Carta Viva», «Katana Viva» y «Motion» son las primeras pestañas de la barra. «Motion» pasa de «Ajustes» a «Efectos para tu web». Cada efecto lleva una frase que dice qué es. Dormidos, el orden de la barra no cambia.
