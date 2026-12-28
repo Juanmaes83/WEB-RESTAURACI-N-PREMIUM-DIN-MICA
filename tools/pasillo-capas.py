@@ -17,4 +17,10 @@ M['luz']=E;(O/'medidas.json').write_text(json.dumps(M,indent=1)+'\n')
 p=R/'pasillo-recuerdos.js'
 if p.exists():
     t=p.read_text();n=re.sub(r'/\*medidas\*/.*?/\*fin\*/','/*medidas*/'+json.dumps(M,separators=(',',':'))+'/*fin*/',t,flags=re.S);p.write_text(n)
+# procedencia, para el catálogo de la biblioteca
+Q={'ext':('Pared exterior del pasillo con la luz de su cuadro','Outer hall wall lit by its picture lamp'),'int':('Pared interior del pasillo con la luz de su cuadro','Inner hall wall lit by its picture lamp'),'ext0':('Pared exterior del pasillo, a oscuras','Outer hall wall, unlit'),'int0':('Pared interior del pasillo, a oscuras','Inner hall wall, unlit'),'suelo':('Suelo de madera del pasillo, con su luz','Wooden hall floor with its light'),'techo':('Techo del pasillo, con su luz','Hall ceiling with its light'),'cuadro':('Marco de nogal con filo dorado y paspartú','Walnut frame with gilt edge and mat'),'laton':('Esfera de latón, para el brillo de las lámparas','Brass sphere, for the shine of the lamps')}
+g={'model':'Blender 5.3 · Cycles','job':'tools/pasillo.blender.py'};P={}
+for n,(es,en) in Q.items():
+    f=O/f'{n}.webp';w,h=Image.open(f).size;P[n]={'archivo':f.name,'ancho':w,'alto':h,'bytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'es':es,'en':en,'generacion':g}
+(O/'PROVENANCE.json').write_text(json.dumps({'fecha':'2026-12-28','lote':'El pasillo de los recuerdos','origen':'Render propio: pasillo modelado desde cero en tools/pasillo.blender.py (Blender 5.3 · Cycles), con la luz real de cada lámpara calculada sobre paredes, suelo, techo y marco; pasado a la web con tools/pasillo-capas.py','ia':False,'terceros':'Ninguno','licencia':'Obra propia de la plataforma','piezas':P},ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 print({f.name:f.stat().st_size for f in sorted(O.glob('*.webp'))},E)

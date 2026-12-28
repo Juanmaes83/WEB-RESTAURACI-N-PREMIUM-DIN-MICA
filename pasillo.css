@@ -1,4 +1,5 @@
 /* El pasillo de los recuerdos (28/12/2026). Todo cuelga de .pr. Ver docs/PASILLO-DE-LOS-RECUERDOS.md */
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(assets/fuentes/playfair-display-600.woff2) format("woff2")}
 .pr{--pr-tinta:#f4ebdc;--pr-linea:rgba(244,235,220,.34);box-sizing:border-box;width:100%;min-width:0;color:var(--pr-tinta);background:#120d09;border-radius:18px;padding:14px;font:400 1rem/1.5 var(--sans,system-ui,-apple-system,"Segoe UI",sans-serif);text-align:left}
 .pr *{box-sizing:border-box}.pr [hidden]{display:none!important}
 .pr-barra{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:0 0 12px}
@@ -26,5 +27,5 @@
 .pr-lista button{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;width:100%;height:100%;text-align:left;font:inherit;color:inherit;background:#1d150e;border:1px solid var(--pr-linea);border-radius:12px;padding:8px;min-height:64px;cursor:pointer}
 .pr-lista button:hover{border-color:#f0dfbf}.pr-mini{display:block;width:84px;aspect-ratio:1;border-radius:7px;overflow:hidden;background:#2c2017}.pr-mini img{display:block;width:100%;height:100%;object-fit:cover}
 .pr-dice{display:grid;min-width:0;overflow-wrap:anywhere}.pr-dice small{font-size:.92rem;color:#d6c7ae}.pr-dice>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-@media(max-width:760px){.pr{padding:10px;border-radius:14px}.pr-escena{height:min(62svh,118vw);min-height:300px}.pr-pie{grid-template-columns:minmax(0,1fr)}.pr-pasos{justify-content:space-between}.pr-fila .pr-b{flex:1 1 auto}.pr-elige{flex:1 1 130px}.pr-elige select{width:100%}.pr-barra .pr-b{margin-left:0;flex:1 1 100%}}
+@media(max-width:760px){.pr{padding:10px;border-radius:14px}.pr-escena{height:min(62svh,118vw);min-height:300px}.pr-pie{grid-template-columns:minmax(0,1fr)}.pr-pasos{justify-content:space-between}.pr-fila .pr-b{flex:1 1 auto}.pr-elige{flex:1 1 130px}.pr-elige select{width:100%}.pr-barra .pr-b{margin-left:0;flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.pr-escena canvas{transition:none}}
