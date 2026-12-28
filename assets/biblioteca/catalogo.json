@@ -7599,6 +7599,41 @@
     "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
    }
+  ],
+  "tocadiscos": [
+   {
+    "id": "tocadiscos-base",
+    "es": "Tocadiscos sobre la mesa, sin disco ni brazo",
+    "en": "Turntable on the table, without record or arm",
+    "file": "assets/biblioteca/tocadiscos/base.webp",
+    "sha256": "9f2deb85b0a068233fba502bd2fe496d90dcff7842046a0576032637de9e31c6",
+    "origen": "biblioteca",
+    "job": "tools/tocadiscos.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/tocadiscos/PROVENANCE.md"
+   },
+   {
+    "id": "tocadiscos-vinilo",
+    "es": "Disco de vinilo con la etiqueta en blanco (recorte)",
+    "en": "Vinyl record with a blank label (cut-out)",
+    "file": "assets/biblioteca/tocadiscos/vinilo.webp",
+    "sha256": "8a0483c455b74914a9372614d46472b6e89badf8568f0da4e56a4e829fae5421",
+    "origen": "biblioteca",
+    "job": "tools/tocadiscos.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/tocadiscos/PROVENANCE.md"
+   },
+   {
+    "id": "tocadiscos-brazo",
+    "es": "Brazo del tocadiscos en 13 posiciones, con su sombra (recorte)",
+    "en": "Tonearm in 13 positions, with its shadow (cut-out)",
+    "file": "assets/biblioteca/tocadiscos/brazo.webp",
+    "sha256": "1dedcbb190026a7896a25a56d53bc6c89fcd2b0e28afd53b638aa53a3dd97ed5",
+    "origen": "biblioteca",
+    "job": "tools/tocadiscos.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/tocadiscos/PROVENANCE.md"
+   }
   ]
  },
  "musica": [
