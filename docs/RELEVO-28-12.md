@@ -35,15 +35,16 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 ## 4. Hecho hasta hoy, en resumen
 - **Fusionado en `main` y dormido:** 19 portadas, Carta Viva (4 estilos), Momentos (7 lotes), Katana Viva, home comercial, Studio en el móvil, cierre del alta por foto, configurador de platos, reservas por la web, alta por QR del club, atención y fichas «En desarrollo».
 - **Facturación:** probada en Stripe de prueba. Sin cobros reales.
-- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», en la PR 371.
+- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», fusionados en la PR 371.
 
 ## 5. En marcha ahora
-**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Sin construir.
+**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Los vídeos, construidos en su PR; la cuerda y la entrada, en la PR 372.
 
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
+| **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), 89 de 89 en verde, dormido. En Producción responde «local no habilitado» | Nada |
+| **A, segunda entrega** · red, duración y música | Rama `escaparates/video-redes-musica`, PR en borrador. Construido y probado, en español e inglés. `VIDEO_PLATOS_TEST` apunta ahora a esta rama | OK visual de Juan, **que escuche las tres músicas de la casa**, y auditoría de Muse |
 | **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | En estudio | Construir, probar y abrir PR en borrador |
 | **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
@@ -67,6 +68,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 
 ## 8. Avisos que ahorran tiempo
 - El motor de Safari para Linux se cierra con solo preguntarle si sabe crear H.264. No es Safari. La prueba del vídeo ya lo tiene en cuenta.
+- **Sonido (AAC):** Chrome lo crea en Windows y Mac, no en Linux. El archivo con música se prueba en un Mac de GitHub. El motor de Safari de Playwright para Windows no trae sonido.
 - El Chromium de Playwright no crea H.264. El archivo MP4 real se prueba con Chrome (`MOTOR=chrome`).
 - Un fallo que solo sale en GitHub se estudia en una rama de ensayo con un único trabajo, sin PR, para no gastar las 90 comprobaciones.
 - La foto `tapas/pulpo-gallega` de la biblioteca tiene dos patatas medio transparentes. Sin tocar.
