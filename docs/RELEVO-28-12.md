@@ -50,7 +50,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | 1) Ver si la última subida (`732f5a8`) queda en verde completo. 2) Nueva auditoría de Muse. 3) Duración, red social y música, en cola. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
+| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | **Orden de Juan (28/12): fusionar en cuanto esté en verde completo.** Última subida: `c4fb850`. Pasos en la sección 7. La duración, la red social y la música van en una PR nueva |
 | **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido, dormido y probado (78 de 78). Rama `escaparates/lote-b-entrada-cuerda`, PR 372, en borrador, apoyada en la del A. OK visual de Juan el 28/12, y **después pidió cambios** | 1) Correcciones de la cuerda y la entrada, en cola. 2) Español e inglés y la marca: textos fijos en `la-entrada.js`, `la-cuerda.js`, `entrada-cuerda-web.js`, `entrada-cuerda.html` y su parte de `reservar.mjs`. 3) Nuevo OK visual y Muse. 4) Fusionado el A: traer `main` y apuntar la PR a `main`. Al fusionar, borrar `ENTRADA_CUERDA_TEST` |
 | **C** · Taller de Animaciones | **Empezado.** Rama `escaparates/lote-c-taller`, sin PR. Imágenes, receta y diseño hechos | Motor, dos piezas, panel, interruptor, pruebas y PR: lista en [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
@@ -59,20 +59,25 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan
-- Al romper la entrada: ¿se confirma la reserva entera, o solo que el cliente vendrá y el local confirma aparte?
-- Si se fusiona ya el lote A cuando esté verde y apto, y la duración y la música van en otra PR, o se espera a tenerlo todo.
+- Ya decidido el 28/12: al romper la entrada, las dos opciones; y el lote A se fusiona en verde. Detalle en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md).
 - Si el muro de reseñas en la web se hace como segundo tramo del lote A.
 - Aplicar la regla de nombres de foto en la base de ensayo.
 - Lo de siempre para vender: nombre y dominio, textos legales (M16), Stripe real y piloto con un local. Detalle en [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md).
 
 ## 7. Cómo seguir, paso a paso
 1. `git fetch`, mirar las PR abiertas y leer las dos últimas entradas de [`BUZON-MUSE.md`](BUZON-MUSE.md).
-2. Orden: PR 371 en verde y auditoría de Muse; correcciones de Juan (cuerda, entrada, vídeos); lote B en español e inglés; terminar el lote C; después D, E y F.
-3. Una rama por lote, desde `main`. Patrón de pieza dormida: acción en `server/commerce-http.mjs`, cargador en `class4-runtime-guard.js`, pestaña en `class51-studio-nav-groups.js`, página de ensayo `noindex`, prueba en `tests/` y su control en `.github/workflows/`. El lote A sirve de ejemplo completo.
-4. Pruebas: `node --import ./tests/support/local-resources.mjs tests/<prueba>.mjs`. Hacen falta `playwright@1.55.0` y `gsap@3.13.0` en la raíz del repo.
-5. La variable `…_TEST` se crea en Vercel **solo para la rama**. Vercel exige que la rama ya exista: se sube primero en el punto de `main`, se crea la variable y después se sube el trabajo.
-6. Subir una sola vez por ronda: cada subida a una PR repite todas sus comprobaciones.
-7. Actualizar este archivo, el plan y el buzón **en la misma subida**.
+2. **Cerrar la PR 371, si sigue abierta:**
+   - Mirar las comprobaciones de `c4fb850`. Hacen falta todas en verde: ni una roja ni cancelada.
+   - Si alguna sale **cancelada** en «checkout», es GitHub atascado al descargar, no un fallo nuestro. Pasó dos veces. En `video-platos` y `turnos` ya se corta y se reintenta (`GIT_HTTP_LOW_SPEED_*`); si pasa en otra, poner lo mismo en su archivo y subir.
+   - Quitarla de borrador, fusionar con «merge commit», borrar `VIDEO_PLATOS_TEST` en Vercel (solo Preview de esa rama) y comprobar que Producción responde `enabled: false` a `video-status`.
+   - Traer `main` al lote B, apuntar la PR 372 a `main`, y llevar el B al C.
+   - Muse no ha dejado una auditoría posterior a la de los 3 fallos; anotarlo en el buzón al fusionar.
+3. Después: correcciones de Juan (cuerda, entrada, vídeos); lote B en español e inglés; terminar el lote C; después D, E y F.
+4. Una rama por lote, desde `main`. Patrón de pieza dormida: acción en `server/commerce-http.mjs`, cargador en `class4-runtime-guard.js`, pestaña en `class51-studio-nav-groups.js`, página de ensayo `noindex`, prueba en `tests/` y su control en `.github/workflows/`. El lote A sirve de ejemplo completo.
+5. Pruebas: `node --import ./tests/support/local-resources.mjs tests/<prueba>.mjs`. Hacen falta `playwright@1.55.0` y `gsap@3.13.0` en la raíz del repo.
+6. La variable `…_TEST` se crea en Vercel **solo para la rama**. Vercel exige que la rama ya exista: se sube primero en el punto de `main`, se crea la variable y después se sube el trabajo.
+7. Subir una sola vez por ronda: cada subida a una PR repite todas sus comprobaciones.
+8. Actualizar este archivo, el plan y el buzón **en la misma subida**.
 
 ## 8. Avisos que ahorran tiempo
 - El motor de Safari para Linux se cierra con solo preguntarle si sabe crear H.264. No es Safari. La prueba del vídeo ya lo tiene en cuenta.
