@@ -124,7 +124,7 @@
       case 'momento':at(s,'modules','momentos',c.id).enabled=c.v;break;
       case 'viva':at(s,'modules','cartaPop').enabled=c.v;break;
       case 'viva.piel':at(s,'modules','cartaPop').skin=c.v;break;
-      case 'hero':at(s,'modules').heroPortada=c.v.hero?{hero:c.v.hero,preset:c.v.preset||''}:{hero:null};break;
+      case 'hero':{const m=at(s,'modules'),custom=obj(m.heroPortada).custom;m.heroPortada={...(c.v.hero?{hero:c.v.hero,preset:c.v.preset||''}:{hero:null}),...(custom?{custom}:{})};break}   /* lo personalizado en el Studio no se pierde */
       case 'resenas':at(s,'modules','reviews').googlePlaceId=c.v;break;
       default:return false;
     }

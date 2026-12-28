@@ -23,12 +23,12 @@
      de la biblioteca que mejor le van. Los demás huecos son piezas medidas para su escena (porciones, capas, taza…). */
   const HEROES=[
     {key:'portal',name:'Portal QR',lote:1,para:'Cualquier local con carta por QR',vendor:['vendor/qrcode-generator.js'],
-      adapt:[],fixed:'Fachada y sala de demo'},
+      adapt:[]},
     {key:'banquete',name:'Levitating Banquet',lote:1,para:'Restaurante de mesa, celebraciones',dom:'banquet',
-      adapt:[{path:'dishes',list:true,min:5,max:8}],fixed:'Sala de demo'},
+      adapt:[{path:'dishes',list:true,min:5,max:8}]},
     {key:'ciclon',name:'Pizza Cyclone',lote:1,para:'Pizzería',adapt:[],fixed:'Porciones medidas del motor de pizza'},
     {key:'catedral',name:'Fire Cathedral',lote:2,para:'Asador, brasa',adapt:[{path:'catedral.dish',prefer:['carnes','hamburgueseria','arabe-turca']}]},
-    {key:'oceano',name:'Ocean in the Room',lote:2,para:'Marisquería, pescado, barra',adapt:[{path:'oceano.dish',prefer:['pescados','sushi','tapas']}],fixed:'Barra de demo'},
+    {key:'oceano',name:'Ocean in the Room',lote:2,para:'Marisquería, pescado, barra',adapt:[{path:'oceano.dish',prefer:['pescados','sushi','tapas']}]},
     {key:'bigbang',name:'Burger Big Bang',lote:2,para:'Hamburguesería',adapt:[],fixed:'Capas medidas de la hamburguesa'},
     {key:'eclipse',name:'Coffee Eclipse',lote:3,para:'Cafetería, brunch',adapt:[],fixed:'Taza medida para el eclipse'},
     {key:'vermut',name:'Vermut Solar',lote:3,para:'Bar de vermut, tapas, terraza',adapt:[],fixed:'Tapas y botella de demo'},
@@ -40,8 +40,8 @@
     {key:'avalancha',name:'Fresh Avalanche',lote:5,para:'Ensaladas, bowls, cocina saludable',adapt:[],fixed:'Ensalada de demo'},
     {key:'chef',name:'Invisible Chef',lote:5,para:'Alta cocina, menú degustación',adapt:[],fixed:'Piezas del emplatado medidas'},
     {key:'liquido',name:'Liquid Typography',lote:5,para:'Marca de la casa, vinoteca, aceite',adapt:[{path:'liquido.word',word:true}],fixed:'Copa de demo'},
-    {key:'acuario',name:'Living Aquarium',lote:6,para:'Marisquería, pescado del día',adapt:[{path:'acuario.dish',prefer:['pescados','sushi','tapas']}],fixed:'Mar, peces y brasa de demo; origen ficticio'},
-    {key:'huerta',name:'Living Orchard',lote:6,para:'Cocina de producto, km 0',adapt:[{path:'huerta.dish',prefer:['ensaladas','picante','internacional']}],fixed:'Huerta de demo; productor ficticio'},
+    {key:'acuario',name:'Living Aquarium',lote:6,para:'Marisquería, pescado del día',adapt:[{path:'acuario.dish',prefer:['pescados','sushi','tapas']}],fixed:'Mar, peces y brasa de demo'},
+    {key:'huerta',name:'Living Orchard',lote:6,para:'Cocina de producto, km 0',adapt:[{path:'huerta.dish',prefer:['ensaladas','picante','internacional']}],fixed:'Huerta de demo'},
     {key:'libro',name:'Secret Recipe Book',lote:6,para:'Cocina tradicional, recetas de familia',
       presets:[{id:'milenario',name:'Milenario'},{id:'abuela',name:'Abuela'},{id:'grimorio',name:'Grimorio'}],
       adapt:[{path:'libro.presets.$preset.dish',prefer:{milenario:['carnes','internacional'],abuela:['tapas','brunch'],grimorio:['postres','chocolateria','pasteleria']}}],
@@ -110,7 +110,7 @@
   function localDishes(project){
     return (Array.isArray(project?.dishes)?project.dishes:[])
       .filter(d=>d&&!d.hidden&&d.enabled!==false&&typeof d.image==='string'&&d.image.startsWith(B)&&!/[?#]/.test(d.image))
-      .map(d=>({name:clip(d.name||d.id,60),src:d.image,family:d.image.slice(B.length).split('/')[0],
+      .map(d=>({id:String(d.id??''),name:clip(d.name||d.id,60),src:d.image,family:d.image.slice(B.length).split('/')[0],
         short:clip(d.short,160),ingredients:clip(d.ingredients,160),technique:clip(d.technique,120)}));
   }
   /* la receta del libro sale del mismo plato que se sirve al final, con lo que el local tiene escrito en su carta:
@@ -129,34 +129,48 @@
     return w&&w!=='DEMO'?w:'';
   }
 
+  /* platos que se pueden servir en una escena: los de la carta con foto recortada de la biblioteca */
+  const saved=(key,project)=>root.HeroPersonaliza.clean(key,project?.modules?.heroPortada?.custom);
+  /* el código del Portal QR abre la carta de ESTE local */
+  function cartaUrl(){const q=new URLSearchParams(root.location.search),u=new URL('/',root.location.origin);for(const k of ['restaurantSite'])if(q.get(k))u.searchParams.set(k,q.get(k));u.searchParams.set('carta','lectura');return u.href}
+
+  const brandOf=p=>clip(p?.brand?.name,40)||'Casa Ensayo';
   /* opciones del motor + informe de lo adaptado y de lo que queda de demo */
   function options(key,preset,project,{cta}={}){
     const h=byKey[key];if(!h)return null;
+    const HZ=root.HeroPersonaliza,own=saved(key,project);
     const pr=h.presets?(h.presets.some(p=>p.id===preset)?preset:h.presets[0].id):'';
-    const brand=clip(project?.brand?.name,40)||'Casa Ensayo';
+    const brand=brandOf(project);
     const media=demoMedia(),list=localDishes(project),used=new Set(),adapted=[],demo=[];
     adapted.push(`Nombre: «${brand}»`);
     for(const slot of h.adapt){
       const path=slot.path.replace('$preset',pr);
-      if(slot.word){const w=brandWord(brand);if(w){setPath(media,path,w);adapted.push(`Palabra: «${w}» (de tu nombre)`)}else demo.push('Palabra «SABOR» (tu nombre no cabe en una palabra corta)');continue}
+      if(slot.word){const w=own.word||brandWord(brand);if(w){setPath(media,path,w);adapted.push(`Palabra: «${w}» (${own.word?'la que has elegido':'de tu nombre'})`)}else demo.push('Palabra «SABOR» (tu nombre no cabe en una palabra corta)');continue}
       if(slot.list){
-        const mine=list.slice(0,slot.max);
+        const mine=(own.dishes?own.dishes.map(id=>list.find(d=>d.id===id)).filter(Boolean):list).slice(0,slot.max);
         if(mine.length>=slot.min){media.dishes=mine.map(d=>({src:d.src}));mine.forEach(d=>used.add(d.src));adapted.push(`Platos: ${mine.length} de tu carta`)}
         else demo.push(`Platos de demo (hacen falta ${slot.min} fotos de la biblioteca en tu carta; hay ${list.length})`);
         continue;
       }
       const prefer=Array.isArray(slot.prefer)?slot.prefer:(slot.prefer?.[pr]||[]);
-      const d=pick(list,prefer,used);
+      const asked=own.dish&&list.find(d=>d.id===own.dish),d=asked||pick(list,prefer,used);
       if(d){setPath(media,path,d.src);used.add(d.src);adapted.push(`Plato servido: «${d.name}» (de tu carta)`);
-        if(key==='libro'){media.libro.recipe=recipeFrom(d);adapted.push(`Receta del libro: «${d.name}», con lo que dice tu carta`)}}
+        if(key==='libro'){media.libro.recipe={...recipeFrom(d),...(own.recipe||{})};adapted.push(`Receta del libro: «${d.name}», con lo que dice tu carta`)}}
       else demo.push(list.length?`Plato servido de demo (ninguna foto de tu carta es de ${prefer.join(', ')})`:'Plato servido de demo (tu carta no tiene fotos de la biblioteca)');
     }
+    /* fotos del local en los huecos de sala; origen y cartel, solo con lo que el dueño ha escrito */
+    for(const p of HZ.PHOTOS[key]||[]){const f=own.photos?.[p.id]&&HZ.photosOf(project,p.id).find(x=>x.id===own.photos[p.id]);
+      if(f){setPath(media,p.path,f.src);adapted.push(`${p.name}: la foto que has elegido`)}else demo.push(own.photos?.[p.id]?`${p.name}: la foto elegida ya no está; se ve la de demo`:`${p.name} de demo`)}
+    if(HZ.DATA[key]?.origin){media[key].origin=own.origin||[];if(own.origin)adapted.push('Etiqueta de origen: la que has escrito');else demo.push('Sin etiqueta de origen: sale cuando la rellenes')}
+    if(key==='huerta'){media.huerta.producer=own.producer||'De temporada'}
+    if(own.texts)adapted.push('Textos: los tuyos');
     if(h.fixed)demo.push(h.fixed);
     if(h.demoOnly&&!media[key]?.recipe)demo.push(h.demoOnly);
-    if(!h.adapt.length)demo.push('Esta escena no se adapta a la carta: sus piezas están medidas para ella');
-    const links=cta||[['Ver la carta','#signature'],['Reservar mesa','#visit']];
-    const opts={brand,cta:key==='libro'?[...links,['Cómo llegar','#visit']].slice(0,3):links.slice(0,2),media};
-    if(key==='portal')opts.qrText=root.location.origin+'/?carta=lectura';
+    if(!h.adapt.length&&!HZ.PHOTOS[key])demo.push('Esta escena no se adapta a la carta: sus piezas están medidas para ella');
+    const order=project?.modules?.order?.enabled===true,ids=(own.cta||HZ.DEFAULT_CTA(key)).filter(k=>k!=='pedido'||order);
+    const links=cta||(ids.length?ids:HZ.DEFAULT_CTA(key)).map(k=>[own.labels?.[k]||HZ.CTA[k][0],HZ.CTA[k][1],k]);
+    const opts={brand,cta:links,media,texts:HZ.overlay(key,brand,own)};
+    if(key==='portal')opts.qrText=cartaUrl();
     return {hero:h,preset:pr,opts,report:{adapted,demo,usesDemo:demo.length>0}};
   }
 
@@ -171,10 +185,13 @@
     loaded.set(src,p);return p;
   }
   async function loadFor(h){
+    await custom();
     for(const v of h.vendor||[])await script(v);
     await script(SCRIPTS[1]);
     if(h.lote!==1)await script(h.script);
   }
+
+  const custom=()=>root.HeroPersonaliza?Promise.resolve():script('hero-personaliza.js');
 
   /* la sección de un hero, igual que en sus páginas de ensayo */
   function section(h,preset){
@@ -190,13 +207,14 @@
   }
   /* monta un hero en host; devuelve {instance, report, section} */
   async function mountInto(host,key,preset,project,extra){
-    const built=options(key,preset,project,extra);if(!built)return null;
-    await loadFor(built.hero);
+    if(!byKey[key])return null;
+    await loadFor(byKey[key]);
+    const built=options(key,preset,project,extra);
     const s=section(built.hero,built.preset);host.replaceChildren(s);
     if(built.hero.dom==='banquet')s.querySelector('.hw-banquet-bg').style.setProperty('--hw-room',`url("${built.opts.media.sala}")`);
     const instance=root.HeroesWow.mount(s,built.opts);
     if(instance)await instance.ready;
-    return {instance,report:built.report,section:s,preset:built.preset};
+    return {instance,report:built.report,section:s,preset:built.preset,opts:built.opts};
   }
 
   /* ───────── interruptor del servidor ───────── */
@@ -214,10 +232,10 @@
   /* ───────── portada pública ───────── */
   const STYLE='hero-portada.css';
   function style(){if(doc.querySelector('link[data-hero-portada-css]'))return;const l=doc.createElement('link');l.rel='stylesheet';l.href=STYLE;l.dataset.heroPortadaCss='1';doc.head.append(l)}
-  let current='',busy=null,host=null;
+  let current='',said='',busy=null,host=null;
   const cfg=p=>root.RestaurantStudioConfig?.get?.(p);
   function restore(){
-    host?.remove();host=null;current='';
+    root.heroPortada?.instance?.destroy?.();root.heroPortada=null;host?.remove();host=null;current='';
     const hero=doc.querySelector('main .hero');if(hero)hero.hidden=false;
     delete doc.documentElement.dataset.heroPortada;
   }
@@ -231,29 +249,33 @@
   }
   async function syncOnce(){
     const key=cfg('modules.heroPortada.hero'),preset=cfg('modules.heroPortada.preset')||'';
-    const want=key&&byKey[key]?key+'|'+preset:'';
-    if(want===current)return;
-    if(!want){restore();return}
+    if(!(key&&byKey[key])){if(current||host)restore();return}
     if(!(await serverOn())){restore();doc.documentElement.dataset.heroPortada='asleep';return}
+    /* se vuelve a montar solo si cambia algo de lo que enseña; si solo cambian los textos, se escriben sin parar la escena */
+    await custom();
+    const project=root.RestaurantStudioConfig?.previewSnapshot?.()||root.RestaurantStudioConfig?.snapshot?.()||{};
+    const {opts,preset:pr}=options(key,preset,project),{texts,...rest}=opts,want=JSON.stringify([key,pr,rest]),words=JSON.stringify(texts);
+    if(want===current){if(words!==said){said=words;root.heroPortada?.instance?.setTexts(texts)}return}
     const hero=doc.querySelector('main .hero');if(!hero)return;
     style();
     if(!host){host=doc.createElement('div');host.className='hp-root';hero.before(host)}
-    const project=root.RestaurantStudioConfig?.snapshot?.()||{};
+    root.heroPortada?.instance?.destroy?.();
     const m=await mountInto(host,key,preset,project);
     if(!m){restore();return}
-    current=want;hero.hidden=true;
+    current=want;said=words;hero.hidden=true;
     /* la portada de siempre se lleva su h1: queda uno, con el nombre del local, para buscadores y lectores de pantalla */
     const h1=doc.createElement('h1');h1.className='hp-h1';h1.textContent=clip(project?.brand?.name,80)||doc.title;host.prepend(h1);
     root.ScrollTrigger?.refresh?.();
     /* «Reservar mesa» abre la reserva del propio local */
-    m.section.querySelectorAll('.hw-cta a').forEach(a=>{if(!/^Reservar/.test(a.textContent))return;a.classList.add('reserve-open');
+    m.section.querySelector('.hw-cta a[data-cta="pedido"]')?.addEventListener('click',e=>{if(root.RestaurantOrder?.open){e.preventDefault();root.RestaurantOrder.open()}});
+    m.section.querySelectorAll('.hw-cta a[data-cta="reservar"]').forEach(a=>{a.classList.add('reserve-open');
       a.addEventListener('click',e=>{const b=doc.querySelector('.topbar .reserve-open');if(b){e.preventDefault();b.click()}})});
     host.dataset.hero=key;host.dataset.preset=m.preset||'';
     doc.documentElement.dataset.heroPortada='awake';
     root.heroPortada=m;
   }
 
-  root.HeroPortada=Object.freeze({heroes:HEROES,byKey,options,localDishes,mountInto,serverOn,sync,restore,scripts:SCRIPTS});
+  root.HeroPortada=Object.freeze({heroes:HEROES,byKey,options,brandOf,custom,localDishes,mountInto,serverOn,sync,restore,scripts:SCRIPTS});
   doc.addEventListener('restaurant:config-applied',()=>{sync()});
   sync();
 })(window);

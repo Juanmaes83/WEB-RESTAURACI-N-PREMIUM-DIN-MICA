@@ -348,14 +348,16 @@
     const scene=make(section,opts);
     const reduce=root.matchMedia&&root.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const beatsEl=section.querySelector('.hw-beats');
+    /* textos del local por encima de los de la escena; vacío = el de la escena */
+    const original=scene.beats.map(b=>({kicker:b.kicker,title:b.title,text:b.text,from:b.from,to:b.to})),said=(own,i,f)=>own?.[i]?.[f]||original[i][f]||'';
     beatsEl.replaceChildren(...scene.beats.map((b,i)=>{
       const n=document.createElement('div');n.className='hw-beat';n.dataset.i=String(i);
-      const k=document.createElement('p');k.className='hw-kicker';k.textContent=b.kicker;
-      const t=document.createElement('h2');t.className='hw-title';t.textContent=b.title;
-      const x=document.createElement('p');x.className='hw-text';x.textContent=b.text;
+      const k=document.createElement('p');k.className='hw-kicker';k.textContent=said(opts.texts,i,'kicker');
+      const t=document.createElement('h2');t.className='hw-title';t.textContent=said(opts.texts,i,'title');
+      const x=document.createElement('p');x.className='hw-text';x.textContent=said(opts.texts,i,'text');
       n.append(k,t,x);
       if(b.cta){const a=document.createElement('div');a.className='hw-cta';
-        for(const [label,href] of opts.cta){const l=document.createElement('a');l.href=href;l.textContent=label;a.append(l)}
+        for(const [label,href,id] of opts.cta){const l=document.createElement('a');l.href=href;l.textContent=label;if(id)l.dataset.cta=id;a.append(l)}
         n.append(a)}
       return n;
     }));
@@ -391,15 +393,20 @@
     }
     const kick=()=>{if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(loop)};
     const io=new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;if(visible){if(!introStart)introStart=performance.now();kick()}}},{rootMargin:'100px'});
+    const ac=new AbortController(),signal=ac.signal;let gone=false;
     const ready=scene.load().then(()=>{
+      if(gone)return;
       io.observe(section);
-      root.addEventListener('scroll',()=>{if(reduce)return;kick()},{passive:true});
-      root.addEventListener('resize',()=>{if(reduce){frame(performance.now())}else kick()});
-      document.addEventListener('visibilitychange',kick);
+      root.addEventListener('scroll',()=>{if(reduce)return;kick()},{passive:true,signal});
+      root.addEventListener('resize',()=>{if(reduce){frame(performance.now())}else kick()},{signal});
+      document.addEventListener('visibilitychange',kick,{signal});
       frame(performance.now());
       section.dataset.ready='1';
     });
-    return {id,ready,
+    return {id,ready,original,
+      setTexts(own){beats.forEach((n,i)=>{n.querySelector('.hw-kicker').textContent=said(own,i,'kicker');n.querySelector('.hw-title').textContent=said(own,i,'title');n.querySelector('.hw-text').textContent=said(own,i,'text')})},
+      /* deja de escuchar y de pintar: el hero se cambia por otro */
+      destroy(){gone=true;visible=false;ac.abort();io.disconnect();if(raf)cancelAnimationFrame(raf);raf=0},
       /* capturas deterministas: pinta un progreso y un reloj concretos sin depender del scroll */
       paintAt(p,t=0){forced=clamp(p);frame(performance.now(),forced,t)},
       release(){forced=null;kick()}};

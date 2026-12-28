@@ -18,6 +18,7 @@ body{overflow-x:hidden}
 .hw-beat{position:absolute;left:clamp(20px,6vw,88px);right:clamp(20px,6vw,88px);bottom:clamp(36px,9vh,96px);opacity:0;max-width:44rem;
   text-shadow:0 2px 18px rgba(0,0,0,.55)}
 .hw-kicker{margin:0 0 .6rem;font-size:clamp(11px,1.1vw,13px);letter-spacing:.22em;text-transform:uppercase;color:var(--hw-gold)}
+.hw-title,.hw-text{overflow-wrap:anywhere}
 .hw-title{margin:0;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:500;line-height:.98;
   font-size:clamp(40px,7.2vw,104px);letter-spacing:-.01em}
 .hw-text{margin:.9rem 0 0;font-size:clamp(15px,1.5vw,19px);line-height:1.45;color:rgba(255,246,232,.86);max-width:32rem}
