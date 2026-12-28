@@ -120,6 +120,19 @@ def patatas(parent,cx,cy,w,d,z,n,sd=3,alto=.5):
     R=random.Random(sd)
     for i in range(n):o=cu('pt',.085,.085,R.uniform(.55,.95),FRITO,parent,(cx+R.uniform(-w,w)/2,cy+R.uniform(-d,d)/2,z+R.uniform(0,alto)),(R.uniform(-.55,.55),R.uniform(-.5,.5),R.uniform(0,3)),.012,.012,i)
 def hamburguesa(parent,loc,r=.78):
+    """la hamburguesa aprobada (tools/hamburguesa.blender.py … blend), si HAMBURGUESA dice dónde está; si no, una sencilla"""
+    if os.environ.get('HAMBURGUESA'):
+        with bpy.data.libraries.load(os.environ['HAMBURGUESA'],link=False) as (de,a_):a_.objects=list(de.objects)
+        k=r/6.5;g=pivot(loc,parent);e=pivot((0,0,0),g);e.scale=(k,)*3;e.rotation_euler=(0,0,.35);ms=set();nuevos=[o for o in a_.objects if o]
+        for o in nuevos:
+            link(o)
+            if o.parent not in nuevos:o.parent=e
+            ms|=set(o.data.materials) if o.data else set()
+        for m_ in ms:  # lo que se mide en centímetros encoge con ella
+            for x in m_.node_tree.nodes if m_ else ():
+                if x.type=='BUMP':x.inputs['Distance'].default_value*=k
+                if x.type=='BSDF_PRINCIPLED':x.inputs['Subsurface Scale'].default_value*=k
+        return g
     g=pivot(loc,parent);nz=lambda k,sc:(lambda p:p+Vector((p.x,p.y,0)).normalized()*noise.noise(p*sc+Vector((k,0,0)))*.05*(1 if p.xy.length>.2 else 0))
     torno('base',[(0,0),(r*.86,0),(r*.98,.05),(r,.13),(r*.95,.2),(0,.2)],PAN,g);torno('lechuga',[(0,.22),(r*.8,.22),(r*1.02,.25),(r*1.14,.20)],HOJA,g,n=160,f=lambda p:p+Vector((0,0,noise.noise(p*4.5)*.12*(p.xy.length>r*.85))))
     torno('carne',[(0,.24),(r*.98,.24),(r*1.05,.31),(r*1.04,.42),(r*.95,.47),(0,.47)],CARNE,g,n=120,f=nz(3,5));v=r*1.42;cu('queso',v,v,.035,QUESO,g,(0,0,.485),.5,.012)
