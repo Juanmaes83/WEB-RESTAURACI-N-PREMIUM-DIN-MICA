@@ -54,6 +54,82 @@ Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
 
 **Lo que solo puede hacer Juan:** dar el OK a la página de la hamburguesa y a la caja cuando estén; probar 30 botellas reales; mirar las piezas en móviles de verdad; y el Bloque 6. Que cada local suba su propia música al tocadiscos necesita una migración de Producción, que debe autorizar él.
 
+## 0 bis. Mapa de la plataforma: qué hay y qué falta
+
+Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.** «Dormido» quiere decir que el código está en `main`, solo se enciende en Preview y no puede encenderse en Producción.
+
+### Lo que hay, por áreas
+
+| Área | Qué hay en `main` | Estado |
+|---|---|---|
+| **Crear la web** | Studio con 42 secciones, cuentas, proyectos, Media, Biblioteca, 37 ejemplos, mapa, redes, WhatsApp, SEO, copias, permisos por persona (#257) y publicación controlada (#196) | Funciona. Falta la aceptación en un local real |
+| **Pedir y pagar** | FS01 a FS19: catálogo, bolsa, pago, cocina, seguimiento, clientes, club y panel | Encendido para un solo local de prueba, con Stripe de prueba. FS19 es solo un contrato |
+| **Facturar a los locales** | Cuota mensual: pago, impago, devolución, cancelación y renovación | Probado en Stripe de prueba |
+| **Entrar en el local** | QR por mesa y hoja A4 (M03), alta desde la foto de la carta (M04), informe (M05), Studio móvil y Tu bodega desde el móvil | Dormido |
+| **Sala y reservas** | Mesa que pide ayuda (M08), reserva por la web, reglas de prepago y libro de reservas (M17, C06), lista de espera (C05), La pantalla del local y Mientras esperas | Dormido |
+| **Que el cliente vuelva** | Club y alta desde el QR (M06), opiniones (M07), repetir pedido (M09), volver a invitar (M18), resumen semanal (M20), El carné vivo y Pregúntale a tu restaurante | Dormido |
+| **Escaparate** | 19 portadas, Carta Viva, Katana Viva, los motores de la carta y de la portada, Momentos (lotes 1 a 6 y Un Solo Mantel), configurador de platos (M13) y NFC (M15) | Los motores funcionan; lo demás, dormido |
+| **Lotes A a H** | Vídeo de tus platos, La reseña en escena, La entrada, La cuerda, Taller, Celebraciones, El sumiller, La rueda, El tocadiscos y El pasillo | Dormido, con el OK visual de Juan |
+| **Vender** | Hoja de visita (C01 a C03), Herramientas comerciales (C10 a C12), home comercial, fichas «En desarrollo» y respuestas de Atención 24/7 (M12) | Dormido o solo para el equipo comercial |
+
+### Lo que falta, por quién lo desbloquea
+
+**A. Lo hace Claude, en este orden**
+
+1. La hamburguesa al scroll: imágenes definitivas, los dos motores, PR y OK de Juan.
+2. La caja (#379): hamburguesa, pastelería y bolsa, repetir restaurante, todas las pruebas y OK de Juan.
+3. Monta tu bol (3.4).
+4. La carta a pantalla completa (3.5).
+5. Mejoras de la visita al local (3.6).
+6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos.
+7. Cajas: PDF para la imprenta y caja de desayuno.
+8. Vídeos para Juan de El tocadiscos, las texturas, las cajas, la bodega, El pasillo y la hamburguesa.
+9. Class 31 (la cinta): se anotó un parpadeo, sin más detalle. Comprobarlo antes de tocar nada.
+10. M10: la tabla comparativa. Se redacta, pero no se publica sin la oferta cerrada.
+11. GSAP servido desde casa en la web pública.
+12. Mis fotos v2 y la revisión visual de los motores.
+
+**B. Lo prepara Claude y necesita el permiso de Juan**
+
+- Base de ensayo: aplicar la candidata de Pregúntale a tu restaurante y la regla de nombres de foto.
+- Migraciones de Producción: música propia en El tocadiscos, pedir desde la mesa (M09) y las de cada módulo que se encienda. Las candidatas están en `supabase/candidates/`.
+- Franja horaria y entrega en el pago, y canje de puntos.
+- Muro de reseñas en la web: preguntar antes de empezar.
+- Encender por local cada módulo dormido que se venda.
+
+**C. Solo puede hacerlo Juan**
+
+1. Nombre definitivo y dominio.
+2. Los nueve datos legales, un abogado que revise los textos y el contrato de tratamiento de datos de cada local. Los textos esperan en `feat/legal-cookies-calc`.
+3. Un local piloto: conformidad, alérgenos firmados por su cocina, de 3 a 5 fotos de su carta y quién da soporte.
+4. Oferta: precio, IVA, permanencia y qué módulos entran en cada plan. Hoy 29, 49 y 79 € al mes, provisional.
+5. Stripe real: cuenta verificada, claves y la cuenta de cobro del local.
+6. WhatsApp e Instagram de empresa.
+7. Seguridad: repositorio privado, renovar el acceso de paso de Vercel y activar en Supabase la protección de contraseñas filtradas.
+8. Decidir si The Table y la página «Monta tu plato» entran en el Studio.
+
+**D. Falta probarlo de verdad**
+
+- Todo lo de los lotes en iPhone, Android, tableta y televisión.
+- 30 botellas reales en Tu bodega.
+- Un pedido de prueba de principio a fin con la caja.
+- Los paneles del Studio con la sesión de un dueño, y permisos en dos dispositivos.
+- El lector de cartas con cartas reales.
+- La carta impresa en A4.
+- Con la máquina libre: `tests/the-table-e2e.mjs`, la prueba de Class 23 y `tests/class29-surface-swap-e2e.mjs`. Fallaron en local con la máquina cargada.
+
+**E. Bloqueado o aparcado**
+
+- M11 (captar locales): va después del piloto. M19 (canales): espera las cuentas de empresa. M21 y C09 (dominio y hosting): solo diseño hasta elegir proveedor.
+- El Hilo de Humo y El Escaparate que Obedece: esperan fotos.
+- Ficha 61 (ambiente sonoro) y buscador de modelos de NVIDIA: aparcados por Juan.
+- Marketing y empresa: al final, y nunca en este repositorio.
+
+### Listas antiguas que ya no están al día
+
+- `QUE-FALTA-22-12.md`, `CHECKLIST-LANZAMIENTO-23-12.md` y la bandeja del `PLAN-UNIFICADO.md` dan por abiertas #196 y #257. **Las dos entraron en `main` el 24/12.** #198 entró el 25/12 y #255 se cerró sin fusionar.
+- `ESTADO-MOTORES-Y-PENDIENTES.md` y `RELEVO-ACTUAL.md` son historia.
+
 ## 1. Dónde está
 
 - Repositorio público: `https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`
@@ -157,7 +233,7 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
    - **Reglas:** nada se publica sin que el profesional lo revise. Lo que no se lee bien se marca y no se inventa. El precio lo pone siempre el local. Una etiqueta es una marca de otro: su foto se usa solo para la ficha de ese vino.
    - **Orden:** 1) escanear, foto y revisión; 2) Excel y carta de vinos; 3) existencias y lotes.
 
-Encargo detallado de cada pieza: `docs/LOTES-C-F.md`, en `escaparates/lote-c-taller`.
+Encargo detallado de cada pieza: `docs/LOTES-C-F.md`.
 
 ### Bloque 3 · Piezas nuevas de Juan, en este orden
 
@@ -178,7 +254,7 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - El cartón se renderiza en gris neutro con una máscara, y el color de marca se multiplica en la página.
   - Logo, textos y QR se dibujan con perspectiva real y se recortan cuando un paquete o la tapa los tapan.
   - Después, un PDF plano para la imprenta.
-- **Medios:** render propio en Blender 5.2.
+- **Medios:** render propio en Blender 5.3.1.
 - **Reglas:**
   - Si no hay logo, sale el nombre escrito; nunca un logo inventado.
   - Los datos vacíos no salen.
@@ -508,8 +584,8 @@ Solo se leen cuando una pieza lo pide. Si chocan con este documento, manda este.
 
 | Anexo | Rama | De qué trata |
 |---|---|---|
-| `docs/HANDOFF-28-12-TARDE.md` | `escaparates/lote-f4-sumiller` | Relevo anterior: fallos e instalación |
-| `docs/LOTES-C-F.md` | `escaparates/lote-c-taller` | Encargo y pruebas de cada pieza C a F |
+| `docs/HANDOFF-28-12-TARDE.md` | `main` | Relevo anterior: fallos e instalación |
+| `docs/LOTES-C-F.md` | `main` | Encargo y pruebas de cada pieza C a F |
 | `docs/CAJAS-TAKE-AWAY.md` | `escaparates/lote-f3-caja` | 3.1 en detalle |
 | `docs/PASILLO-DE-LOS-RECUERDOS.md` | `main` | 3.2 en detalle |
 | `docs/LA-HAMBURGUESA-AL-SCROLL.md` | `escaparates/lote-i-hamburguesa` | 3.3 en detalle y ficha de rodaje |
@@ -518,10 +594,10 @@ Solo se leen cuando una pieza lo pide. Si chocan con este documento, manda este.
 | `docs/CLASS-26-ANATOMY-THEATER.md` | `main` | La base de 3.3 |
 | `docs/PLAN-UNIFICADO.md` | `main` | Plan general y registro |
 | `docs/BUZON-MUSE.md` | `main` | Auditorías de Muse y órdenes de Juan |
-| `docs/CORRECCIONES-JUAN-28-12.md` | `escaparates/lote-b-entrada-cuerda` | Correcciones de cuerda, entrada y vídeos |
+| `docs/CORRECCIONES-JUAN-28-12.md` | `main` | Correcciones de cuerda, entrada y vídeos |
 | `docs/IDEAS-MOTION-27-12.md` | `main` | Las 23 ideas y sus siete lotes |
-| `docs/CHECKLIST-LANZAMIENTO-23-12.md` | `main` | Lo que falta para vender |
-| `docs/PIEDRAS-PENDIENTES-22-12.md` y `docs/QUE-FALTA-22-12.md` | `main` | Fichas M abiertas |
+| `docs/CHECKLIST-LANZAMIENTO-23-12.md` | `main` | Lo que falta para vender. Ver las correcciones del punto 0 bis |
+| `docs/PIEDRAS-PENDIENTES-22-12.md` y `docs/QUE-FALTA-22-12.md` | `main` | Fichas M. Ver las correcciones del punto 0 bis |
 | `docs/DEUDA-26-12.md` y `docs/INVENTARIO-RAMAS-27-12.md` | `main` | Deuda y ramas que no se borran |
 | `docs/INVENTARIO-STUDIO-28-12.md` | `main` | Qué hay ya en el Studio |
 | `docs/RUBIK-DESIGN-DNA.md` | `main` | Sistema de diseño propio |
@@ -534,5 +610,5 @@ Para leer un archivo de otra rama: `git show origin/<rama>:docs/<archivo>`.
 1. Lee este documento entero.
 2. Comprueba en GitHub el PR #379 y la rama `escaparates/lote-i-hamburguesa`.
 3. Dile a Juan, en diez líneas, cómo está todo.
-4. Sigue sin esperar: primero el punto 0, después el Bloque 3, en el orden de sus fichas.
+4. Sigue sin esperar: primero el punto 0, después la lista A del punto 0 bis, en su orden.
 5. Al terminar cada pieza, actualiza este documento y súbelo.
