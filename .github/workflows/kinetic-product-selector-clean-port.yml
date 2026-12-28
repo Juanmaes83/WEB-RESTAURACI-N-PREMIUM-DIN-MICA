@@ -22,6 +22,11 @@ concurrency:
 permissions:
   contents: read
 
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   kinetic-clean-port:
     runs-on: ubuntu-24.04
