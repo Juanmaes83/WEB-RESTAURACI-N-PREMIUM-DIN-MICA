@@ -55,6 +55,7 @@
     place: patch.place || '',
     rating: Number.isFinite(patch.rating) ? patch.rating : null,
     link: patch.link || '',
+    ...(Number(patch.pegs) === 2 ? {pegs: 2} : {}),
     featured: patch.featured === true,
     visualWeight: WEIGHTS.includes(patch.visualWeight) ? patch.visualWeight : 'medium',
     artifactStyle: ARTIFACTS.includes(patch.artifactStyle) ? patch.artifactStyle : 'none',

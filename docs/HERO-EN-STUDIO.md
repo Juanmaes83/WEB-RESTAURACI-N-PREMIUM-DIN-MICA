@@ -126,3 +126,5 @@ Las capturas salen en `tests/screenshots/hero-studio/`.
 - **Heroes que no se adaptan** (pizza, hamburguesa, eclipse, cócteles, panadería…): decidir si se les da un hueco para la foto del local o se quedan como escenas de vertical.
 
 **Corregido el 27/12.** Si el proyecto cambiaba con el panel abierto (carga lenta o «Deshacer»), el panel seguía enseñando lo anterior. Ahora se repinta, con su prueba.
+
+**28/12, corrección:** marcar varios platos seguidos recarga la vista previa una sola vez. Antes la recargaba con cada clic, y en un equipo lento no llegaba a terminar.

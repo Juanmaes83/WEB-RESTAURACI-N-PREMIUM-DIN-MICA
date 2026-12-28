@@ -13,7 +13,7 @@ let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const OWNER='aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',OTHER='bbbbbbbb-cccc-4ddd-8eee-ffffffffffff';
 const R1='11111111-2222-4333-8444-555555555555',R2='22222222-3333-4444-8555-666666666666',R3='33333333-4444-4555-8666-777777777777';
 const {db,rpc}=await pgSandbox();
-for(const f of ['restaurant_reservations.sql','restaurant_reservations_public.sql'])
+for(const f of ['restaurant_reservations.sql','restaurant_reservations_public.sql','restaurant_ticket.sql'])
   await db.exec(await readFile(new URL('../supabase/candidates/'+f,import.meta.url),'utf8'));
 await db.query(`insert into auth.users(id,email) values ($1,'dueno@example.invalid'),($2,'otro@example.invalid')`,[OWNER,OTHER]);
 await db.exec(`alter table public.restaurant_projects disable trigger user; alter table public.restaurant_preview_publications disable trigger user`);
@@ -65,7 +65,7 @@ await ok('pedir mesa: nace PENDIENTE en el libro, canal web, sin mesa y sin cont
   A=await book();
   assert.equal(A.status,201);assert.match(A.reservation.ref,/^R-[0-9A-F]{8}$/);
   assert.deepEqual({...A.reservation,ref:0},{ref:0,day:day(3),time:'20:30',party:2,guest:'Ana',status:'pending'});
-  assert.equal(JSON.stringify(A).includes('600'),false);                 /* la respuesta nunca devuelve el contacto */
+  assert.equal(/600\D*000|contact/i.test(JSON.stringify(A)),false);     /* la respuesta nunca devuelve el contacto; la referencia, al azar, puede llevar un 600 */
   await admin();
   const r=(await db.query(`select channel,table_label,notes,status from public.restaurant_reservations where ref=$1`,[A.reservation.ref])).rows[0];
   assert.deepEqual(r,{channel:'web',table_label:'',notes:'',status:'pending'});
@@ -176,7 +176,7 @@ await ok('ruta POST /api/quotes: dormida sin RESERVAS_PUBLICAS_TEST y en Producc
   const call=async(body,extra={RESERVAS_PUBLICAS_TEST:'1'})=>{const keep={...process.env};delete process.env.RESERVAS_PUBLICAS_TEST;
     Object.assign(process.env,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview',...extra});const r=res();
     await H.quotes(Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:{}}),r);
-    for(const k of ['COMMERCE_ENABLED','VERCEL_ENV','RESERVAS_PUBLICAS_TEST'])if(k in keep)process.env[k]=keep[k];else delete process.env[k];
+    for(const k of ['COMMERCE_ENABLED','VERCEL_ENV','RESERVAS_PUBLICAS_TEST','ENTRADA_CUERDA_TEST'])if(k in keep)process.env[k]=keep[k];else delete process.env[k];
     return {status:r.statusCode,cache:r.headers['cache-control'],...JSON.parse(r.body)}};
   H.setRpcFactory(()=>rpc);
   const B={restaurantId:R1,action:'reservaBook',key:key('http'),day:day(14),time:'20:30',party:2,guest:'Web',contact:'web@example.org',consent:true};
@@ -195,6 +195,33 @@ await ok('ruta POST /api/quotes: dormida sin RESERVAS_PUBLICAS_TEST y en Producc
   assert.equal((await call({restaurantId:R1,action:'reservaLookup',key:key('http')})).reservation.ref,a.reservation.ref);
   assert.equal((await call({restaurantId:R1,action:'reservaSlots',day:day(14)})).slots[0].time,'20:30');
   assert.equal((await call({...B,key:key('http2'),consent:false})).status,422);
+  const flags={RESERVAS_PUBLICAS_TEST:'1',ENTRADA_CUERDA_TEST:'1'};
+  const cut={action:'reservaTicket',restaurantId:R1,key:B.key};
+  assert.equal((await call(cut,{RESERVAS_PUBLICAS_TEST:'1',ENTRADA_CUERDA_TEST:'0'})).ok,false);
+  assert.equal((await call({...cut,restaurantId:R2},flags)).ok,false);
+  assert.equal((await call({...cut,expected:'booking'},flags)).status,409);
+  const attend=await call({...cut,expected:'attendance'},flags);
+  assert.equal(attend.ticket.status,'pending');
+  assert.equal(attend.ticket.ack,'attendance');
+  assert.deepEqual(await call({...cut,expected:'attendance'},flags),attend);
+  await admin();
+  await db.query("update restaurant_reservation_settings set ticket_mode='booking' where project_id=$1",[R1]);
+  /* el aspecto sale de lo último publicado; lo que no se conoce, los objetos y lo larguísimo no pasan */
+  assert.deepEqual(attend.ticket.look,{style:{}});
+  const paint=async e=>{await admin();await db.query("update restaurant_preview_publications set snapshot=snapshot||$2::jsonb where project_id=$1",[R1,JSON.stringify({brand:{accent:e.accent},modules:{entrada:e.style}})])};
+  await paint({accent:'#C2410C',style:{paper:'kraft',title:'x'.repeat(90),message:{a:1},hide:['nombre',7],secreto:'no',logo:false}});
+  assert.deepEqual((await call(cut,flags)).ticket.look,{style:{paper:'kraft',title:'x'.repeat(48),logo:false,hide:['nombre']},accent:'#C2410C'});
+  await paint({accent:'url(x)',style:'<b>'});
+  assert.deepEqual((await call(cut,flags)).ticket.look,{style:{}});
+  await admin();
+  const second={...cut,key:key('http-new'),expected:'booking'};
+  assert.equal((await call({...B,key:second.key,day:day(15)},flags)).ok,true);
+  const confirmed=await call(second,flags);
+  assert.equal(confirmed.ticket.status,'confirmed');
+  assert.deepEqual(await call(second,flags),confirmed);
+  await admin();
+  await db.query("update restaurant_reservations set status='cancelled' where project_id=$1 and ref=$2",[R1,confirmed.ticket.ref]);
+  assert.equal((await call(second,flags)).status,409);
   assert.equal(reservasPublicasEnabled({RESERVAS_PUBLICAS_TEST:'1',VERCEL_ENV:'production'}),false);
   assert.equal(reservasPublicasEnabled({RESERVAS_PUBLICAS_TEST:'1'}),true);
 });

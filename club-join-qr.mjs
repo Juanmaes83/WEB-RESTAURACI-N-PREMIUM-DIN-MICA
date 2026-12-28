@@ -71,12 +71,14 @@ export function offerClub({doc=document,root,r,code,fetchImpl=fetch,session,loca
     name.focus();
     const sync=()=>{const has=contact.value.trim()!=='';consent.disabled=!has;consentRow.setAttribute('aria-disabled',String(!has));if(!has)consent.checked=false};
     contact.addEventListener('input',sync);
-    const finish=(how,msg,memberCode)=>{
+    const finish=(how,msg,memberCode,shown='')=>{
       const kids=[el('h1',{id:'cq-t',text:msg})];
       if(memberCode)kids.push(el('p',{text:'Tu código de socio:'}),el('p',{className:'cq-code',text:formatCode(memberCode)}),el('p',{text:'Queda guardado en este navegador.'}));
       const go=el('button',{type:'button',text:'Seguir'});go.addEventListener('click',()=>done(how));
       const box=el('div',{className:'cq',role:'status'},[...kids,el('div',{className:'cq-row'},[go])]);
       root.replaceChildren(box);go.focus();
+      /* F2 · el carné con su código, si está despierto (CARNE_TEST). «Seguir» no espera por él y, si falla, queda el código escrito */
+      if(memberCode)import('./carne.mjs').then(async m=>{const brand=await m.ask(r,fetchImpl);if(!brand)return;const I=await m.idiomas();if(!box.isConnected)return;const spot=el('div');box.querySelector('.cq-code').after(spot);const card=m.mount(spot,{brand,name:shown,code:formatCode(memberCode),I});go.addEventListener('click',()=>card.destroy())}).catch(()=>{});
     };
     skip.addEventListener('click',()=>{try{local.setItem(dismissKey(r),JSON.stringify({at:now()}))}catch{}done('skip')});
     let busy=false;
@@ -100,7 +102,7 @@ export function offerClub({doc=document,root,r,code,fetchImpl=fetch,session,loca
       if(res&&res.ok&&d.ok&&d.joined&&/^[0-9A-F]{12}$/.test(String(d.code||''))){
         try{local.setItem(memberKey(r),JSON.stringify({code:d.code,at:now()}))}catch{}
         try{session.removeItem(requestKey(r))}catch{}
-        return finish('joined',`Listo, ${d.name||name.value.trim()}: ya eres del club.`,d.code);
+        return finish('joined',`Listo, ${d.name||name.value.trim()}: ya eres del club.`,d.code,d.name||name.value.trim());
       }
       if(res&&res.ok&&d.ok&&d.joined===false){
         try{session.removeItem(requestKey(r))}catch{}
