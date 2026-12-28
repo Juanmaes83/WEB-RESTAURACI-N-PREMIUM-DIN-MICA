@@ -47,7 +47,7 @@ Eliges cuántos sois, la sala y si las mesas son redondas o largas. El plano se 
 | Ensayo | `celebraciones-demo.mjs`, `celebraciones-datos.mjs`, `celebraciones-en.mjs` |
 | Materiales | `assets/biblioteca/celebraciones/`, hechos con `tools/materiales-libro.py` |
 
-**28/12, corrección:** en un equipo lento las páginas pasaban a cámara lenta. Ahora tardan lo mismo en todos, y hay una prueba que lo vigila.
+**28/12, corrección:** en un equipo lento las páginas pasaban a cámara lenta. Ahora tardan lo mismo en todos, y hay una prueba que lo vigila. El plano de la fiesta tenía el mismo fallo: corregido y vigilado igual.
 
 ## Pruebas
 - `node --import ./tests/support/local-resources.mjs tests/celebraciones-pg.mjs`: 21 comprobaciones con Postgres real en memoria.

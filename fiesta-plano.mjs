@@ -36,12 +36,14 @@ export function create(host,{base='./'}={}){
     x.globalCompositeOperation='lighter';for(const q of tabs)if(q.p>.05){const r=1.35*s,f=calm.matches?1:.95+.05*Math.sin(t*2.3+q.x);x.globalAlpha=.24*q.p*f;x.drawImage(spr.glow,X(q.x)-r,Y(q.y)-r,2*r,2*r)}x.globalAlpha=1;x.globalCompositeOperation='source-over';
   }
   function frame(now){
-    raf=0;if(dead||!spr.glow||!size())return;const dt=Math.min(.05,(now-(last||now-16))/1000);last=now;let busy=false;
-    if(calm.matches)settle();else{
+    raf=0;if(dead||!spr.glow||!size())return;let left=Math.min(.6,(now-(last||now-16))/1000),busy=false;last=now;
+    /* a tiempo real aunque el equipo dibuje pocas veces por segundo: el hueco se recorre en pasos cortos (28/12, visto en GitHub) */
+    if(calm.matches)settle();else for(let dt;left>0;left-=dt){dt=Math.min(.03,left);busy=false;
       const g=goal(),near=(a,b,k,e)=>{const d=b-a;if(Math.abs(d)<e)return b;busy=true;return a+d*(1-Math.exp(-dt*k))};cam.s=near(cam.s,g.s,4.5,.05);cam.x=near(cam.x,g.x,4.5,.001);cam.y=near(cam.y,g.y,4.5,.001);
       seats.forEach((s,i)=>{const on=s.on?1:0;if(on||s.p>0){const hold=on&&s.p<.02&&seats[i-3]?.on&&seats[i-3].p<.12;if(hold){busy=true;return}s.v+=((on-s.p)*210-s.v*21)*dt;s.p+=s.v*dt;if(Math.abs(on-s.p)<.004&&Math.abs(s.v)<.03){s.p=on;s.v=0}else busy=true}if(s.on){s.x=near(s.x,s.gx,9,.002);s.y=near(s.y,s.gy,9,.002);let d=((s.ga-s.a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;s.a=near(s.a,s.a+d,9,.004)}});
       for(const s of tabs){s.p=near(s.p,s.on?1:0,8,.004);s.x=near(s.x,s.gx,9,.002);s.y=near(s.y,s.gy,9,.002);s.w=near(s.w,s.gw,9,.003);s.h=near(s.h,s.gh,9,.003);s.round=near(s.round,s.ground,9,.01)}
-      if(from){fade=Math.min(1,fade+dt*1.8);if(fade<1)busy=true;else from=null}}
+      if(from){fade=Math.min(1,fade+dt*1.8);if(fade<1)busy=true;else from=null}
+    }
     draw(now/1000);host.dataset.quieto=busy?'0':'1';if(busy&&!document.hidden)wake();else last=0;
   }
   const wake=()=>{if(!raf&&!dead){host.dataset.quieto='0';raf=requestAnimationFrame(frame)}};
