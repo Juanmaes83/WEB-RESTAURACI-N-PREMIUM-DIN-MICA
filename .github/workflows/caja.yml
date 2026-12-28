@@ -7,14 +7,16 @@ on:
     branches: [main]
     paths:
       - 'caja*.mjs'
+      - 'studio-envases.mjs'
       - 'caja-ensayo.html'
       - 'order-tracking.mjs'
       - 'seguimiento.html'
       - 'dos-idiomas.js'
       - 'commerce/caja.mjs'
+      - 'commerce/envases.mjs'
       - 'commerce/tracking.mjs'
       - 'server/caja.mjs'
-      - 'assets/biblioteca/caja-pedido/**'
+      - 'assets/biblioteca/envases/**'
       - 'tests/caja*.mjs'
       - '.github/workflows/caja.yml'
   workflow_dispatch:
@@ -41,7 +43,8 @@ jobs:
         include:
           - {parte: reglas-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: caja, pruebas: ''}
           - {parte: pagina, maquina: ubuntu-24.04, motor: chromium, archivo: caja-e2e, pruebas: estados corte pagina}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: caja-e2e, pruebas: estados corte pagina}
+          - {parte: envases-y-studio, maquina: ubuntu-24.04, motor: chromium, archivo: caja-e2e, pruebas: envases studio}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: caja-e2e, pruebas: estados corte envases pagina}
     name: caja (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4

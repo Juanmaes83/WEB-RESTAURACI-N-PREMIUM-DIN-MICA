@@ -1,0 +1,58 @@
+{
+ "piezas": {
+  "mesa": {
+   "archivo": "mesa.webp",
+   "es": "Mesa de madera con luz cálida, para los envases",
+   "en": "Wooden table in warm light, for the packaging",
+   "sha256": "f4a32c5fe36e65aaa62fc2c4d070463ea92985be8de19860c1a8ba1dad0fc7fa",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "restaurante-20": {
+   "archivo": "restaurante/20.webp",
+   "es": "Caja de restaurante, abierta y servida",
+   "en": "Restaurant box, open and filled",
+   "sha256": "1d8674dbfdb32ae4d777b6245d59d481af51f31e2f307f360164bf59682bfaf9",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "restaurante-44": {
+   "archivo": "restaurante/44.webp",
+   "es": "Caja de restaurante, cerrada, sin imprimir",
+   "en": "Restaurant box, closed, unprinted",
+   "sha256": "5615e8c4403bdfa683a8f927a91263d0b3b44166a256bd8656aaa61eca7376f2",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "pizza-20": {
+   "archivo": "pizza/20.webp",
+   "es": "Caja de pizza, abierta y servida",
+   "en": "Pizza box, open and filled",
+   "sha256": "c96505f6f01b5f757580e63fa470497b894abf16596eeb2874e6ac6fdf5d10a9",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  },
+  "pizza-44": {
+   "archivo": "pizza/44.webp",
+   "es": "Caja de pizza, cerrada, sin imprimir",
+   "en": "Pizza box, closed, unprinted",
+   "sha256": "8668fd576cca01615b40272009a43b7b23fcbe448c556ddcb2770881f192925b",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/envases.blender.py"
+   }
+  }
+ },
+ "huella": {
+  "restaurante": "3fe4a5dc3fdfc9b9b99d0cddddf8b9b435a3c6f4fe41b585aff5e52c5ee709aa",
+  "pizza": "4cfd6fe3ecf4d5012d0acbdd8525422d536f9a1a2c0cde5625e480305379fc09"
+ }
+}

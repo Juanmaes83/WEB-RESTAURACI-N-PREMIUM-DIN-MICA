@@ -1,12 +1,12 @@
 # Cajas take away personalizables · Take-away packaging
 
-**Encargo de Juan, 28/12/2026. En cola, sin construir.** Amplía «La caja que se abre» ([`LA-CAJA-QUE-SE-ABRE.md`](LA-CAJA-QUE-SE-ABRE.md)).
+**Encargo de Juan, 28/12/2026. Construido, dormido y pendiente de su OK visual**: ocho envases, personalización y panel del Studio. Cómo ha quedado está en «La caja que se abre». Falta el PDF para imprenta, los desayunos y elegir qué datos van en cada cara. Amplía «La caja que se abre» ([`LA-CAJA-QUE-SE-ABRE.md`](LA-CAJA-QUE-SE-ABRE.md)).
 
 > «Las cajas deben ser de todo tipo de take away: cajas de desayunos, cajas de pizza, cajas de restaurante, cajas de comida asiática, y que puedas personalizar desde añadir logo, naming, datos comerciales, QR, diferentes colores de branding, etc.»
 
-## Qué hay hoy
+## De dónde partía
 
-Una sola caja de cartón, con una etiqueta que lleva nombre, color y referencia. Todavía **no** hay logo, QR, datos comerciales ni color en el cartón.
+Una sola caja de cartón, con una etiqueta que llevaba nombre, color y referencia.
 
 ## Qué pide Juan
 
