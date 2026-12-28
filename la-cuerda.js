@@ -96,7 +96,7 @@
     for(const [b,d,t] of [[prev,-1,'Recuerdos anteriores'],[next,1,'Más recuerdos']]){b.type='button';say(()=>b.setAttribute('aria-label',tr(t)));b.append(el('span','',d<0?'‹':'›'));b.addEventListener('click',()=>scroll.scrollBy({left:d*scroll.clientWidth*.72,behavior:still.matches?'auto':'smooth'}));node.append(b)}
 
     /* ───────── medidas ───────── */
-    const L={W:0,card:0,gap:0,y:0,rope:0,tile:0,dpr:1};let S=[],tile=null,texture=null,frame=0,alive=true,seen=false,last=0,sx=0,sv=0,calm=0,measuring=0,glide=0,far=0,hold=null;
+    const L={W:0,card:0,gap:0,y:0,rope:0,tile:0,dpr:1};let S=[],tile=null,texture=null,frame=0,alive=true,seen=false,last=0,sx=0,sv=0,calm=0,measuring=0,glide=0,far=0,hold=null,jump=0;
     const N=41;
     const drag={moved:false};
     function measure(){if(!measuring&&alive)measuring=root.requestAnimationFrame(()=>{measuring=0;if(alive)layout()})}
@@ -197,9 +197,12 @@
     }
     function step(now){
       frame=0;if(!alive||!seen||still.matches)return;
-      const dt=clamp((now-last)/1000,.001,1/30);last=now;
-      const x=scroll.scrollLeft,v=(x-sx)/dt;sx=x;const acc=clamp((v-sv)/dt,-9000,9000);sv+=(v-sv)*.5;
-      let energy=Math.abs(sv)*.01;
+      /* tiempo real, en pasos cortos: en un equipo lento la cuerda va a saltos, pero tarda lo mismo */
+      const gone=clamp((now-last)/1000,.001,.6),turns=Math.ceil(gone*30-1e-6),dt=gone/turns;last=now;
+      const x=scroll.scrollLeft,v=now<jump?0:(x-sx)/gone;if(now<jump)sv=0;sx=x;const acc=clamp((v-sv)/gone,-9000,9000);sv+=(v-sv)*.5;
+      let energy=0;
+      for(let turn=1;turn<=turns;turn++){
+      energy=Math.abs(sv)*.01;
       /* al soltar el ratón la cuerda sigue sola y se frena; en los extremos se para */
       if(glide){const a=scroll.scrollLeft;far+=glide*dt;const whole=Math.trunc(far);far-=whole;if(whole){scroll.scrollLeft=a+whole;if(scroll.scrollLeft===a)glide=0}glide*=Math.exp(-3.1*dt);if(Math.abs(glide)<24)glide=0;energy+=1}
       for(const s of S){
@@ -214,12 +217,13 @@
         if(c.x<x-L.card*2||c.x>x+L.W+L.card*2){c.th=c.v=0;continue}
         /* péndulo: gravedad, aire, el tirón al desplazar y una brisa mínima */
         const air=Math.sin(now*.00063+c.phase)*.05+Math.sin(now*.00141+c.phase*2.3)*.03;
-        c.v+=(-26/c.m*Math.sin(c.th)-1.7*c.v+acc*.0011/c.m+air)*dt;c.th=clamp(c.th+c.v*dt,-.42,.42);energy+=Math.abs(c.v);
-        if(Math.abs(acc)>500)nudge(c,clamp(Math.abs(acc)*.00004,0,.12));
+        c.v+=(-26/c.m*Math.sin(c.th)-1.7*c.v+(turn>1?0:acc)*.0011/c.m+air)*dt;c.th=clamp(c.th+c.v*dt,-.42,.42);energy+=Math.abs(c.v);
+        if(turn===turns&&Math.abs(acc)>500)nudge(c,clamp(Math.abs(acc)*.00004,0,.12));
       }
-      calm=energy<.02?calm+1:0;paint(false);wake();
+      }
+      calm=energy<.02?calm+1:0;paint(false);wake(true);
     }
-    function wake(){if(!frame&&alive&&seen&&S.length&&!still.matches&&!doc.hidden){if(!last||performance.now()-last>120){last=performance.now();sx=scroll.scrollLeft;sv=0}frame=root.requestAnimationFrame(step)}}
+    function wake(following){if(!frame&&alive&&seen&&S.length&&!still.matches&&!doc.hidden){if(following!==true&&(!last||performance.now()-last>120)){last=performance.now();sx=scroll.scrollLeft;sv=0}frame=root.requestAnimationFrame(step)}}
     function arrows(){const max=scroll.scrollWidth-scroll.clientWidth,x=scroll.scrollLeft;prev.hidden=next.hidden=max<8;prev.disabled=x<4;next.disabled=x>max-4}
     const onScroll=()=>{balance();arrows();paint(false);wake()};
     scroll.addEventListener('scroll',onScroll,{passive:true});
@@ -231,7 +235,7 @@
       if(scroll.scrollLeft!==x)e.preventDefault();
     },{passive:false});
     /* con teclado, la foto que recibe el foco queda entera a la vista: Safari, a veces, la deja cortada */
-    const show=e=>{const c=cards.find(k=>k.b===e.target);if(!c||hold||!e.target.matches(':focus-visible'))return;glide=0;root.requestAnimationFrame(()=>{if(!alive||doc.activeElement!==c.b)return;const half=L.card*.62,x=c.x-scroll.scrollLeft,w=scroll.clientWidth;if(x-half<0)scroll.scrollTo({left:c.x-half,behavior:'instant'});else if(x+half>w)scroll.scrollTo({left:c.x+half-w,behavior:'instant'})})};
+    const show=e=>{const c=cards.find(k=>k.b===e.target);if(!c||hold||!e.target.matches(':focus-visible'))return;glide=0;jump=performance.now()+450;/* el salto al foco no sacude las fotos. Safari recoloca por su cuenta un poco después: se vuelve a mirar */const keep=()=>{if(!alive||hold||doc.activeElement!==c.b)return;const half=L.card*.62,x=c.x-scroll.scrollLeft,w=scroll.clientWidth;if(x-half<0)scroll.scrollTo({left:c.x-half,behavior:'instant'});else if(x+half>w)scroll.scrollTo({left:c.x+half-w,behavior:'instant'})};root.requestAnimationFrame(keep);root.setTimeout(keep,160);root.setTimeout(keep,340)};
     scroll.addEventListener('focusin',show);
     const down=e=>{glide=0;if(e.pointerType!=='mouse'||e.button||e.target.closest('.lc-release'))return;hold={card:cards.find(c=>c.b.contains(e.target)),x:e.clientX,s:scroll.scrollLeft,at:e.timeStamp,last:e.clientX,v:0};drag.moved=false};
     const move=e=>{
