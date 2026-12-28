@@ -34,70 +34,70 @@
    "archivo": "papel.webp",
    "es": "Papel de algodón con grano; se repite sin que se note",
    "en": "Cotton paper grain, seamless",
-   "sha256": "660a1ed6b486717241617a28fbd408904cf59c0e1ce5427853ec9faf44f8780c",
+   "sha256": "44e55ffcd57d3420c7e2d55a8a410c17ec3049e0c42a2035a8d98d94d638029a",
    "generacion": {
-    "model": "Blender 5.2 · Cycles",
-    "job": "tools/cuerda-pinza-papel.blender.py"
+    "model": "Python · numpy",
+    "job": "tools/texturas-relieve.py"
    }
   },
   "pared": {
    "archivo": "pared.webp",
    "es": "Pared de cal con luz de tarde; encaja consigo misma por los lados",
    "en": "Limewashed wall in afternoon light, tiles sideways",
-   "sha256": "23160de8df1f0f465036f0f5f643695e91488441273734f64ba79ee07e43b9f3",
+   "sha256": "c6f5116d1acb844aedfe5920048479a304b07f8a66c4d0da4573caed32b2a73c",
    "generacion": {
-    "model": "Blender 5.2 · Cycles",
-    "job": "tools/cuerda-pinza-papel.blender.py"
+    "model": "Blender 5.2 y Python · numpy",
+    "job": "tools/texturas-relieve.py"
    }
   },
   "papel-kraft": {
    "archivo": "papel-kraft.webp",
    "es": "Papel kraft de fibra fina; se repite sin que se note",
    "en": "Fine-fibre kraft paper, seamless",
-   "sha256": "aac6c426842e20da67124e217230ee066fab4f3f7bc8a7259771b24fc4484b08",
+   "sha256": "37113a3366a3fe63f575f3406e8c0d142520092bef8cea9d332c9b83b7f8e374",
    "generacion": {
-    "model": "Blender 5.2 · Cycles",
-    "job": "tools/papeles-entrada.blender.py"
+    "model": "Python · numpy",
+    "job": "tools/texturas-relieve.py"
    }
   },
   "papel-negra": {
    "archivo": "papel-negra.webp",
    "es": "Cartulina negra con grano; se repite sin que se note",
    "en": "Grained black card, seamless",
-   "sha256": "87e3759caff30fa83c44a485b4afdf6be1c6b2baa3c5ccd7378093637d59efa2",
+   "sha256": "7d548390b6e949cf0c8b979cc485ad01e8114e6d5b05f3b0c55f6b443d6be985",
    "generacion": {
-    "model": "Blender 5.2 · Cycles",
-    "job": "tools/papeles-entrada.blender.py"
+    "model": "Python · numpy",
+    "job": "tools/texturas-relieve.py"
    }
   },
   "papel-lino": {
    "archivo": "papel-lino.webp",
    "es": "Papel con textura de lino; se repite sin que se note",
    "en": "Linen-weave paper, seamless",
-   "sha256": "6569c912e5b46657b2a1ec3a843ac30a0d4d7f8791be24a33d7b949bbc15beb8",
+   "sha256": "5ee475e660e146c7274510622077bbecc1feca7ce07b80419e9919f140bb3f6f",
    "generacion": {
-    "model": "Blender 5.2 · Cycles",
-    "job": "tools/papeles-entrada.blender.py"
+    "model": "Python · numpy",
+    "job": "tools/texturas-relieve.py"
    }
   },
   "papel-verjurado": {
    "archivo": "papel-verjurado.webp",
    "es": "Papel verjurado, con sus líneas; se repite sin que se note",
    "en": "Laid paper with its lines, seamless",
-   "sha256": "b336076c853128286d2a4845d5a887120116b030a443d91fdf523baf54054986",
+   "sha256": "cd063034d1405248c5799a7fbd8d600a38f471446da9d759eb0bb344eaac8579",
    "generacion": {
-    "model": "Blender 5.2 · Cycles",
-    "job": "tools/papeles-entrada.blender.py"
+    "model": "Python · numpy",
+    "job": "tools/texturas-relieve.py"
    }
   },
   "papel-pergamino": {
    "archivo": "papel-pergamino.webp",
    "es": "Pergamino con aguas; se repite sin que se note",
    "en": "Mottled parchment, seamless",
-   "sha256": "fc09404a44bba31e439e8eef3add798cc35fe2a94c7a1b4e11048f2a9f4b84a2",
+   "sha256": "83659a5f99638330c094467b269a4973e5144262b8155acbeb2e2c28985e9354",
    "generacion": {
-    "model": "Blender 5.2 · Cycles",
-    "job": "tools/papeles-entrada.blender.py"
+    "model": "Python · numpy",
+    "job": "tools/texturas-relieve.py"
    }
   }
  }

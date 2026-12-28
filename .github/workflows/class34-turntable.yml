@@ -6,6 +6,7 @@ on:
       - 'class34-turntable-*.js'
       - 'class32-order-*.js'
       - 'styles-v34.css'
+      - 'the-table.css'
       - 'presets/MAREA-TURNTABLE.json'
       - 'tests/class34-*.mjs'
       - '.github/workflows/class34-turntable.yml'
@@ -15,6 +16,11 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
 
 jobs:
   class34:

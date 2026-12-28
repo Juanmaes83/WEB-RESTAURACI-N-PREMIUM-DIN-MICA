@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {execFile} from 'node:child_process';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const TYPES={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml'};
+const TYPES={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.mp4':'video/mp4','.mp3':'audio/mpeg'};
 
 export function startServer(port=4173){
   const base=process.env.MOBILE_BASELINE_SHA;
@@ -26,7 +26,15 @@ export function startServer(port=4173){
     if(!file.startsWith(ROOT)){res.writeHead(403).end();return}
     read(file,rel,(err,buf)=>{
       if(err){res.writeHead(404,{'content-type':'text/plain'}).end('not found');return}
-      res.writeHead(200,{'content-type':TYPES[path.extname(file).toLowerCase()]||'application/octet-stream'});
+      const type=TYPES[path.extname(file).toLowerCase()]||'application/octet-stream',range=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range||'');
+      /* Safari only plays video from servers that answer byte ranges, as every real host does. */
+      if(range&&(range[1]||range[2])){
+        const from=range[1]?+range[1]:Math.max(0,buf.length-+range[2]),to=range[1]&&range[2]?Math.min(+range[2],buf.length-1):buf.length-1;
+        if(from>to){res.writeHead(416,{'content-range':`bytes */${buf.length}`}).end();return}
+        res.writeHead(206,{'content-type':type,'accept-ranges':'bytes','content-range':`bytes ${from}-${to}/${buf.length}`,'content-length':to-from+1});
+        res.end(buf.subarray(from,to+1));return
+      }
+      res.writeHead(200,{'content-type':type,'accept-ranges':'bytes'});
       res.end(buf);
     });
   });

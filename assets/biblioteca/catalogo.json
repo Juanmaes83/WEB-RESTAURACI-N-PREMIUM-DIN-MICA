@@ -7071,10 +7071,10 @@
     "es": "Papel de algodón con grano; se repite sin que se note",
     "en": "Cotton paper grain, seamless",
     "file": "assets/biblioteca/entrada-cuerda/papel.webp",
-    "sha256": "660a1ed6b486717241617a28fbd408904cf59c0e1ce5427853ec9faf44f8780c",
+    "sha256": "44e55ffcd57d3420c7e2d55a8a410c17ec3049e0c42a2035a8d98d94d638029a",
     "origen": "biblioteca",
-    "job": "tools/cuerda-pinza-papel.blender.py",
-    "modelo": "Blender 5.2 · Cycles",
+    "job": "tools/texturas-relieve.py",
+    "modelo": "Python · numpy",
     "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
    },
    {
@@ -7082,10 +7082,10 @@
     "es": "Pared de cal con luz de tarde; encaja consigo misma por los lados",
     "en": "Limewashed wall in afternoon light, tiles sideways",
     "file": "assets/biblioteca/entrada-cuerda/pared.webp",
-    "sha256": "23160de8df1f0f465036f0f5f643695e91488441273734f64ba79ee07e43b9f3",
+    "sha256": "c6f5116d1acb844aedfe5920048479a304b07f8a66c4d0da4573caed32b2a73c",
     "origen": "biblioteca",
-    "job": "tools/cuerda-pinza-papel.blender.py",
-    "modelo": "Blender 5.2 · Cycles",
+    "job": "tools/texturas-relieve.py",
+    "modelo": "Blender 5.2 y Python · numpy",
     "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
    },
    {
@@ -7093,10 +7093,10 @@
     "es": "Papel kraft de fibra fina; se repite sin que se note",
     "en": "Fine-fibre kraft paper, seamless",
     "file": "assets/biblioteca/entrada-cuerda/papel-kraft.webp",
-    "sha256": "aac6c426842e20da67124e217230ee066fab4f3f7bc8a7259771b24fc4484b08",
+    "sha256": "37113a3366a3fe63f575f3406e8c0d142520092bef8cea9d332c9b83b7f8e374",
     "origen": "biblioteca",
-    "job": "tools/papeles-entrada.blender.py",
-    "modelo": "Blender 5.2 · Cycles",
+    "job": "tools/texturas-relieve.py",
+    "modelo": "Python · numpy",
     "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
    },
    {
@@ -7104,10 +7104,10 @@
     "es": "Cartulina negra con grano; se repite sin que se note",
     "en": "Grained black card, seamless",
     "file": "assets/biblioteca/entrada-cuerda/papel-negra.webp",
-    "sha256": "87e3759caff30fa83c44a485b4afdf6be1c6b2baa3c5ccd7378093637d59efa2",
+    "sha256": "7d548390b6e949cf0c8b979cc485ad01e8114e6d5b05f3b0c55f6b443d6be985",
     "origen": "biblioteca",
-    "job": "tools/papeles-entrada.blender.py",
-    "modelo": "Blender 5.2 · Cycles",
+    "job": "tools/texturas-relieve.py",
+    "modelo": "Python · numpy",
     "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
    },
    {
@@ -7115,10 +7115,10 @@
     "es": "Papel con textura de lino; se repite sin que se note",
     "en": "Linen-weave paper, seamless",
     "file": "assets/biblioteca/entrada-cuerda/papel-lino.webp",
-    "sha256": "6569c912e5b46657b2a1ec3a843ac30a0d4d7f8791be24a33d7b949bbc15beb8",
+    "sha256": "5ee475e660e146c7274510622077bbecc1feca7ce07b80419e9919f140bb3f6f",
     "origen": "biblioteca",
-    "job": "tools/papeles-entrada.blender.py",
-    "modelo": "Blender 5.2 · Cycles",
+    "job": "tools/texturas-relieve.py",
+    "modelo": "Python · numpy",
     "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
    },
    {
@@ -7126,10 +7126,10 @@
     "es": "Papel verjurado, con sus líneas; se repite sin que se note",
     "en": "Laid paper with its lines, seamless",
     "file": "assets/biblioteca/entrada-cuerda/papel-verjurado.webp",
-    "sha256": "b336076c853128286d2a4845d5a887120116b030a443d91fdf523baf54054986",
+    "sha256": "cd063034d1405248c5799a7fbd8d600a38f471446da9d759eb0bb344eaac8579",
     "origen": "biblioteca",
-    "job": "tools/papeles-entrada.blender.py",
-    "modelo": "Blender 5.2 · Cycles",
+    "job": "tools/texturas-relieve.py",
+    "modelo": "Python · numpy",
     "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
    },
    {
@@ -7137,11 +7137,68 @@
     "es": "Pergamino con aguas; se repite sin que se note",
     "en": "Mottled parchment, seamless",
     "file": "assets/biblioteca/entrada-cuerda/papel-pergamino.webp",
-    "sha256": "fc09404a44bba31e439e8eef3add798cc35fe2a94c7a1b4e11048f2a9f4b84a2",
+    "sha256": "83659a5f99638330c094467b269a4973e5144262b8155acbeb2e2c28985e9354",
     "origen": "biblioteca",
-    "job": "tools/papeles-entrada.blender.py",
-    "modelo": "Blender 5.2 · Cycles",
+    "job": "tools/texturas-relieve.py",
+    "modelo": "Python · numpy",
     "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   }
+  ],
+  "envases": [
+   {
+    "id": "envases-mesa",
+    "es": "Mesa de madera con luz cálida, para los envases",
+    "en": "Wooden table in warm light, for the packaging",
+    "file": "assets/biblioteca/envases/mesa.webp",
+    "sha256": "f4a32c5fe36e65aaa62fc2c4d070463ea92985be8de19860c1a8ba1dad0fc7fa",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-restaurante-20",
+    "es": "Caja de restaurante, abierta y servida",
+    "en": "Restaurant box, open and filled",
+    "file": "assets/biblioteca/envases/restaurante/20.webp",
+    "sha256": "1d8674dbfdb32ae4d777b6245d59d481af51f31e2f307f360164bf59682bfaf9",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-restaurante-44",
+    "es": "Caja de restaurante, cerrada, sin imprimir",
+    "en": "Restaurant box, closed, unprinted",
+    "file": "assets/biblioteca/envases/restaurante/44.webp",
+    "sha256": "5615e8c4403bdfa683a8f927a91263d0b3b44166a256bd8656aaa61eca7376f2",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-pizza-20",
+    "es": "Caja de pizza, abierta y servida",
+    "en": "Pizza box, open and filled",
+    "file": "assets/biblioteca/envases/pizza/20.webp",
+    "sha256": "c96505f6f01b5f757580e63fa470497b894abf16596eeb2874e6ac6fdf5d10a9",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-pizza-44",
+    "es": "Caja de pizza, cerrada, sin imprimir",
+    "en": "Pizza box, closed, unprinted",
+    "file": "assets/biblioteca/envases/pizza/44.webp",
+    "sha256": "8668fd576cca01615b40272009a43b7b23fcbe448c556ddcb2770881f192925b",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
    }
   ],
   "home-comercial": [
@@ -8212,6 +8269,96 @@
     "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
    }
   ],
+  "pasillo": [
+   {
+    "id": "pasillo-ext",
+    "es": "Pared exterior del pasillo con la luz de su cuadro",
+    "en": "Outer hall wall lit by its picture lamp",
+    "file": "assets/biblioteca/pasillo/ext.webp",
+    "sha256": "defae58191e1d0bcea843f11e27ab738ca01a20f38bcbb439d9187a8c26121a6",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-int",
+    "es": "Pared interior del pasillo con la luz de su cuadro",
+    "en": "Inner hall wall lit by its picture lamp",
+    "file": "assets/biblioteca/pasillo/int.webp",
+    "sha256": "981abc6a076570e5a256ec844a9a71754900633e119ee59c3ad5bd8360424999",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-ext0",
+    "es": "Pared exterior del pasillo, a oscuras",
+    "en": "Outer hall wall, unlit",
+    "file": "assets/biblioteca/pasillo/ext0.webp",
+    "sha256": "05233ccd7a7d03c8faf81f22f89118c2eef6ebae65eafd224bab5a3f5c169ba0",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-int0",
+    "es": "Pared interior del pasillo, a oscuras",
+    "en": "Inner hall wall, unlit",
+    "file": "assets/biblioteca/pasillo/int0.webp",
+    "sha256": "464ba662dd3b5a7680fe342313b8f105235b2cd8e4a2bb265d5b1b3e0f5e28f8",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-suelo",
+    "es": "Suelo de madera del pasillo, con su luz",
+    "en": "Wooden hall floor with its light",
+    "file": "assets/biblioteca/pasillo/suelo.webp",
+    "sha256": "56028e1b4ac59762592a0e5678dc435b67b65f8b1fa51a814c8f4e231cf4e5f3",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-techo",
+    "es": "Techo del pasillo, con su luz",
+    "en": "Hall ceiling with its light",
+    "file": "assets/biblioteca/pasillo/techo.webp",
+    "sha256": "3bc309b99f21d4c8251467ab7776040f020587d9efbe0650932cf192aab4231e",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-cuadro",
+    "es": "Marco de nogal con filo dorado y paspartú",
+    "en": "Walnut frame with gilt edge and mat",
+    "file": "assets/biblioteca/pasillo/cuadro.webp",
+    "sha256": "1334e3ee00ae4da02c3f118e62b9392437361f0a7d7ef2c50e12c120529972a6",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-laton",
+    "es": "Esfera de latón, para el brillo de las lámparas",
+    "en": "Brass sphere, for the shine of the lamps",
+    "file": "assets/biblioteca/pasillo/laton.webp",
+    "sha256": "5629e98f8f94b9503cba59156e707370a2c49054c32005d7a116b81fc31812a8",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   }
+  ],
   "rueda-anos": [
    {
     "id": "rueda-anos-dial-laton",
@@ -8392,6 +8539,41 @@
     "job": "tools/taller-hojas.py",
     "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   }
+  ],
+  "tocadiscos": [
+   {
+    "id": "tocadiscos-base",
+    "es": "Tocadiscos sobre la mesa, sin disco ni brazo",
+    "en": "Turntable on the table, without record or arm",
+    "file": "assets/biblioteca/tocadiscos/base.webp",
+    "sha256": "9f2deb85b0a068233fba502bd2fe496d90dcff7842046a0576032637de9e31c6",
+    "origen": "biblioteca",
+    "job": "tools/tocadiscos.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/tocadiscos/PROVENANCE.md"
+   },
+   {
+    "id": "tocadiscos-vinilo",
+    "es": "Disco de vinilo con la etiqueta en blanco (recorte)",
+    "en": "Vinyl record with a blank label (cut-out)",
+    "file": "assets/biblioteca/tocadiscos/vinilo.webp",
+    "sha256": "8a0483c455b74914a9372614d46472b6e89badf8568f0da4e56a4e829fae5421",
+    "origen": "biblioteca",
+    "job": "tools/tocadiscos.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/tocadiscos/PROVENANCE.md"
+   },
+   {
+    "id": "tocadiscos-brazo",
+    "es": "Brazo del tocadiscos en 13 posiciones, con su sombra (recorte)",
+    "en": "Tonearm in 13 positions, with its shadow (cut-out)",
+    "file": "assets/biblioteca/tocadiscos/brazo.webp",
+    "sha256": "1dedcbb190026a7896a25a56d53bc6c89fcd2b0e28afd53b638aa53a3dd97ed5",
+    "origen": "biblioteca",
+    "job": "tools/tocadiscos.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/tocadiscos/PROVENANCE.md"
    }
   ]
  },

@@ -115,7 +115,7 @@
     const types=M().types(raw().types);
     box.replaceChildren();
     box.append(el('p','studio-help',list.length>=2
-      ?'Cada vino es una botella en la balda. Los precios son los de tu carta de vinos; «Marida con» enlaza a la ficha de esos platos.'
+      ?'Cada vino es una botella en la balda. Los precios son los de tu carta de vinos; «Marida con» enlaza a la ficha de esos platos. Si se acaba, márcalo como agotado: es la misma lista que la del Pedido.'
       :'La bodega no se publica hasta que haya al menos dos vinos.'));
     list.forEach((w,i)=>{
       const n=s.wines.find(x=>x.id===w.id);
@@ -128,11 +128,20 @@
       types.forEach(t=>{const o=el('option','',t.label);o.value=t.id;ts.append(o)});ts.value=n?.type||types[0].id;
       ts.addEventListener('change',()=>editWine(i,x=>({...x,type:ts.value})));tl.append(el('span','','Tipo (forma y color de la botella)'),ts);
       const grid=el('div','bds-grid');
-      grid.append(inp('do','D.O. o zona'),inp('vintage','Añada'),inp('grape','Uva'),inp('glass','Precio por copa'),inp('bottle','Precio por botella'));
+      grid.append(inp('winery','Bodega'),inp('do','D.O. o zona'),inp('vintage','Añada'),inp('grape','Uva'),inp('glass','Precio por copa'),inp('bottle','Precio por botella'),inp('format','Formato en cl (75 es la botella normal)',{type:'number'}),inp('gtin','Código de barras'));
       const cl=el('label','bds-field'),cc=el('input');cc.type='color';cc.value=n?.label.color||'#efe7d6';cc.dataset.bdsWineField=`${i}:label`;
       cc.addEventListener('change',()=>editWine(i,x=>({...x,label:{...(x.label||{}),color:cc.value}})));cl.append(el('span','','Color de la etiqueta'),cc);
-      grid.append(cl);
-      card.append(inp('name','Nombre'),tl,grid,inp('notes','Notas (una línea)',{rows:2}));
+      /* F4 · el sumiller: el cuerpo lo dice la casa. */
+      const bl=el('label','bds-field'),bs=el('select');bs.dataset.bdsWineField=`${i}:body`;
+      [['','El habitual de su tipo'],['ligero','Ligero'],['medio','Medio'],['intenso','Intenso']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;bs.append(o)});bs.value=n?.body||'';
+      bs.addEventListener('change',()=>editWine(i,x=>{if(bs.value)return {...x,body:bs.value};delete x.body;return x}));bl.append(el('span','','Cuerpo (para el sumiller)'),bs);
+      grid.append(cl,bl);
+      /* agotado, por copa y por botella: se escribe en la lista del Pedido (modules.order.unavailable), que es la única. Así web, carta y sumiller dicen lo mismo */
+      const OFF='modules.order.unavailable',offId=k=>`bodega:${n?.id||w.id}:${k}`,soldOut=el('div','bds-tools');
+      [['copa','Copa agotada',w.glass],['botella','Botella agotada',w.bottle]].forEach(([k,t,price])=>{if(!price)return;
+        const lab=el('label','bds-check'),c=el('input');c.type='checkbox';c.checked=(get(OFF)||[]).includes(offId(k));c.dataset.bdsWineOut=`${i}:${k}`;
+        c.addEventListener('change',()=>{const rest=(get(OFF)||[]).filter(x=>x!==offId(k));set(OFF,c.checked?[...rest,offId(k)]:rest)});lab.append(c,document.createTextNode(t));soldOut.append(lab)});
+      card.append(inp('name','Nombre'),tl,grid,soldOut,inp('notes','Notas (una línea)',{rows:2}));
       /* con qué platos marida */
       const pairs=el('fieldset','bds-pairs');pairs.append(el('legend','','Marida con (platos de la carta)'));
       dishes().forEach(d=>{const lab=el('label','bds-check'),c=el('input');c.type='checkbox';c.checked=(w.dishes||[]).includes(d.id);c.dataset.bdsWineDish=`${i}:${d.id}`;

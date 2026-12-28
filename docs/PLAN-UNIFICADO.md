@@ -364,6 +364,11 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
 - Pruebas: 6 de reglas y servidor, 16 en Chromium y 16 en el motor de Safari.
 - Falta: auditoría de Muse y OK visual de Juan. Detalle en [`LA-CAJA-QUE-SE-ABRE.md`](LA-CAJA-QUE-SE-ABRE.md).
 - **En cola, encargo de Juan:** cajas take away de todo tipo (desayuno, pizza, restaurante, asiática) con logo, nombre, datos comerciales, QR y colores. Plan en [`CAJAS-TAKE-AWAY.md`](CAJAS-TAKE-AWAY.md).
+**28/12, lote F, pieza 4 · El sumiller de tres preguntas** (rama `escaparates/lote-f4-sumiller`, en borrador, dormida con `SUMILLER_TEST`):
+- Desde «Tu mesa», o con un QR, tres preguntas y hasta tres vinos de la carta publicada, con sus motivos. Nunca inventa uno.
+- Los agotados salen de la lista del Pedido, que ya existía. No se ha creado otra.
+- Pruebas: 12 de reglas y servidor y 22 en Chromium. El motor de Safari, en GitHub.
+- Falta: auditoría de Muse y OK visual de Juan. Detalle en [`EL-SUMILLER.md`](EL-SUMILLER.md).
 **28/12, lote F, pieza 2 · El carné vivo** (rama `escaparates/lote-f2-carne`, en borrador, dormido con `CARNE_TEST`):
 - El carné del club, de esmalte y latón, en «Mi cuenta» (con puntos) y en el alta por QR (con código). Se gira con el dedo, con un botón o con el teclado.
 - Girarlo no gasta nada ni llama al servidor. Brilla solo con premio vigente; si los puntos caducan con la página abierta, se apaga.
