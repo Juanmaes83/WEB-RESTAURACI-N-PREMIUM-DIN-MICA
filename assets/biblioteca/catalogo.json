@@ -6238,6 +6238,118 @@
     "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
    }
   ],
+  "entrada-cuerda": [
+   {
+    "id": "entrada-cuerda-cuerda",
+    "es": "Cuerda de yute de tres cabos; encaja consigo misma por los lados (recorte)",
+    "en": "Three-strand jute rope, tiles sideways (cut-out)",
+    "file": "assets/biblioteca/entrada-cuerda/cuerda.webp",
+    "sha256": "dc1d340844cea7dfb2cc0b755dc77bc7d34702577195ad032c07a83d8c3d6c0d",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-pinza",
+    "es": "Pinza de madera de haya con muelle de acero, de frente (recorte)",
+    "en": "Beech clothes peg with steel spring, front view (cut-out)",
+    "file": "assets/biblioteca/entrada-cuerda/pinza.webp",
+    "sha256": "a86f9467dbc2c3a1ade8066a7b31c82bc0b6aceacf87e163bbab819b11774662",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-clavo",
+    "es": "Cabeza de clavo de hierro forjado (recorte)",
+    "en": "Wrought-iron nail head (cut-out)",
+    "file": "assets/biblioteca/entrada-cuerda/clavo.webp",
+    "sha256": "41af6b2d9b48eb6b95e5378d079f3332073656d64004538f302c6284fdab4f17",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel",
+    "es": "Papel de algodón con grano; se repite sin que se note",
+    "en": "Cotton paper grain, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel.webp",
+    "sha256": "660a1ed6b486717241617a28fbd408904cf59c0e1ce5427853ec9faf44f8780c",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-pared",
+    "es": "Pared de cal con luz de tarde; encaja consigo misma por los lados",
+    "en": "Limewashed wall in afternoon light, tiles sideways",
+    "file": "assets/biblioteca/entrada-cuerda/pared.webp",
+    "sha256": "23160de8df1f0f465036f0f5f643695e91488441273734f64ba79ee07e43b9f3",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-kraft",
+    "es": "Papel kraft de fibra fina; se repite sin que se note",
+    "en": "Fine-fibre kraft paper, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-kraft.webp",
+    "sha256": "aac6c426842e20da67124e217230ee066fab4f3f7bc8a7259771b24fc4484b08",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-negra",
+    "es": "Cartulina negra con grano; se repite sin que se note",
+    "en": "Grained black card, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-negra.webp",
+    "sha256": "87e3759caff30fa83c44a485b4afdf6be1c6b2baa3c5ccd7378093637d59efa2",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-lino",
+    "es": "Papel con textura de lino; se repite sin que se note",
+    "en": "Linen-weave paper, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-lino.webp",
+    "sha256": "6569c912e5b46657b2a1ec3a843ac30a0d4d7f8791be24a33d7b949bbc15beb8",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-verjurado",
+    "es": "Papel verjurado, con sus líneas; se repite sin que se note",
+    "en": "Laid paper with its lines, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-verjurado.webp",
+    "sha256": "b336076c853128286d2a4845d5a887120116b030a443d91fdf523baf54054986",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-pergamino",
+    "es": "Pergamino con aguas; se repite sin que se note",
+    "en": "Mottled parchment, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-pergamino.webp",
+    "sha256": "fc09404a44bba31e439e8eef3add798cc35fe2a94c7a1b4e11048f2a9f4b84a2",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   }
+  ],
   "home-comercial": [
    {
     "id": "home-comercial-mano-movil-mesa",
@@ -7305,8 +7417,211 @@
     "modelo": "gpt_image_2",
     "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
    }
+  ],
+  "taller-animaciones": [
+   {
+    "id": "taller-animaciones-marco-nogal",
+    "es": "Marco de cuadro de nogal, con su sombra (recorte)",
+    "en": "Walnut picture frame with its shadow (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/marco-nogal.webp",
+    "sha256": "d83e6cdccfe18d5689be4dfc8b999ea5f66e010480e29f6020405afa7e758156",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-marco-oro",
+    "es": "Marco de cuadro dorado envejecido, con su sombra (recorte)",
+    "en": "Aged gold picture frame with its shadow (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/marco-oro.webp",
+    "sha256": "a2c29045f2379463fbaac2f5bab334aedf94e82e400c19db41cc0ef281e9e099",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-marco-negro",
+    "es": "Marco de cuadro negro lacado, con su sombra (recorte)",
+    "en": "Black lacquered picture frame with its shadow (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/marco-negro.webp",
+    "sha256": "ae389729c24ad118b858a52d3883c8544e8cbf00f0694dea90b76a401128de5b",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-pared-cal",
+    "es": "Pared encalada con luz cálida",
+    "en": "Limewashed wall in warm light",
+    "file": "assets/biblioteca/taller-animaciones/pared-cal.webp",
+    "sha256": "ca042dabc24f2c4c9f4db31595ccd668f526b3e1c9fc89b3704a4ef7ed497611",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-pared-ladrillo",
+    "es": "Pared de ladrillo pintada de blanco",
+    "en": "White-painted brick wall",
+    "file": "assets/biblioteca/taller-animaciones/pared-ladrillo.webp",
+    "sha256": "4bc1d503e667a958a18c7f39fa62094e28be30ad26946b474ef94006ce37ca5d",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-suelo",
+    "es": "Rodapié y suelo de madera",
+    "en": "Skirting board and wooden floor",
+    "file": "assets/biblioteca/taller-animaciones/suelo.webp",
+    "sha256": "a8738f45c93d3589db27dade92c9482e763bc284f0847eb51e9727abfa663488",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-rodillo-funda",
+    "es": "Funda de rodillo, para teñir (recorte)",
+    "en": "Paint roller sleeve, to be tinted (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/rodillo-funda.webp",
+    "sha256": "b508a70b582f5481c61cf2a9ce1eff78cff9b410f1fb35410a3703edf8e40deb",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-rodillo-hierro",
+    "es": "Hierro y mango de rodillo (recorte)",
+    "en": "Paint roller frame and handle (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/rodillo-hierro.webp",
+    "sha256": "b411ac86e68aeeee69e3aba024cd5e75dced40f477254afd877cce8fa843aeeb",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-brocha-pelo",
+    "es": "Pelo de brocha, para teñir (recorte)",
+    "en": "Brush bristles, to be tinted (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/brocha-pelo.webp",
+    "sha256": "3f927c867f51868725a5f3b79f8e530143363160ad8b8605db1da731495dabbe",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-brocha-mango",
+    "es": "Mango de brocha (recorte)",
+    "en": "Brush handle (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/brocha-mango.webp",
+    "sha256": "651fd1573be512789d862750eaa049efe4be765e21700a2ac02ebea9fd42725c",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-vara",
+    "es": "Tramo de vara de madera (recorte)",
+    "en": "Wooden pole section (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/vara.webp",
+    "sha256": "af1959cb9dd0c93befdab9e4dd8d580b564ad6e7da24f4e6981f2b3508d18de3",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-mango",
+    "es": "Mango de madera de la vara (recorte)",
+    "en": "Wooden pole grip (cut-out)",
+    "file": "assets/biblioteca/taller-animaciones/mango.webp",
+    "sha256": "ddb83c6d76262071d2c15b3165523ff046af61e26dc84c1bb1b530511431109d",
+    "origen": "biblioteca",
+    "job": "tools/taller-animaciones.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-pintor-hoja-0",
+    "es": "Pintor del Taller, poses 0 a 27",
+    "en": "Workshop painter, poses 0 to 27",
+    "file": "assets/biblioteca/taller-animaciones/pintor-hoja-0.webp",
+    "sha256": "98a40b60c7f7f682945a103c50fdc25b8aaecce2764f43d86388687f3357bd77",
+    "origen": "biblioteca",
+    "job": "tools/taller-hojas.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-pintor-hoja-1",
+    "es": "Pintor del Taller, poses 28 a 48",
+    "en": "Workshop painter, poses 28 to 48",
+    "file": "assets/biblioteca/taller-animaciones/pintor-hoja-1.webp",
+    "sha256": "6ef6ae4abe6f85688828bdad010a47abbe5e2778351be36356fd5e28ef078d2d",
+    "origen": "biblioteca",
+    "job": "tools/taller-hojas.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   }
   ]
  },
+ "musica": [
+  {
+   "id": "musica-casa-sobremesa",
+   "es": "Sobremesa · piano eléctrico, contrabajo y escobillas",
+   "en": "After dinner · electric piano, double bass and brushes",
+   "file": "assets/biblioteca/musica-casa/sobremesa.mp3",
+   "sha256": "d92d6c9aed0713bb8fdc328147df94920700c5983e27486e93c2d18f849c1ba7",
+   "origen": "biblioteca",
+   "job": "tools/musica-casa.py",
+   "modelo": "sintesis-propia",
+   "procedencia": "assets/biblioteca/musica-casa/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    36.1
+   ]
+  },
+  {
+   "id": "musica-casa-terraza",
+   "es": "Terraza · guitarra de nailon y semillas, en bossa",
+   "en": "Terrace · nylon guitar and shaker, bossa",
+   "file": "assets/biblioteca/musica-casa/terraza.mp3",
+   "sha256": "eb3965904484660295ec0628fd4b30b3d03d69cf9d4f9efaa496b74b7fd9a9ee",
+   "origen": "biblioteca",
+   "job": "tools/musica-casa.py",
+   "modelo": "sintesis-propia",
+   "procedencia": "assets/biblioteca/musica-casa/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    31.0677
+   ]
+  },
+  {
+   "id": "musica-casa-barra-llena",
+   "es": "Barra llena · guitarra, palmas y cajón",
+   "en": "Full bar · guitar, handclaps and cajón",
+   "file": "assets/biblioteca/musica-casa/barra-llena.mp3",
+   "sha256": "6a0cdcd7022424f7c888580c7585781f23f246c6dade8f7f4b3a624d46a785cb",
+   "origen": "biblioteca",
+   "job": "tools/musica-casa.py",
+   "modelo": "sintesis-propia",
+   "procedencia": "assets/biblioteca/musica-casa/PROVENANCE.md",
+   "bucle": [
+    0.1,
+    35.6556
+   ]
+  }
+ ],
  "sonidos": [
   {
    "id": "sonidos-pan-crujiente",

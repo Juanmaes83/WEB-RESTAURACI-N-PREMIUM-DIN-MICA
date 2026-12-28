@@ -22,7 +22,7 @@
     ['start','Empezar',['gallery','library','project']],
     ['effects','Efectos para tu web',['hero-portada','momentos','carta-pop','katana','motion']],
     ['sales','Comercial',['sales-tools']],
-    ['brand','Tu restaurante',['brand','content','media','dishes','producers','visit','class6','seo-geo','video-platos']],
+    ['brand','Tu restaurante',['brand','content','media','dishes','producers','visit','class6','seo-geo','video-platos','taller']],
     ['service','Servicio',['reservations','order','beverages','operations','reviews']],
     ['engines','Escaparates de la carta',['synced-catalog','menuWall','composer','cellar','staged-plating','process-story','oven-to-box','oven-journey','doner-journey','uncover','conveyor','turntable','surface-swap','xray','loupe','relight','meter','anatomy','immersive-visit','memories']],
     ['settings','Ajustes',['modules','services']]
