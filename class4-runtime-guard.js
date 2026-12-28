@@ -670,10 +670,10 @@
   document.addEventListener('restaurant:reservation',e=>{const d=e.detail;loadEntradaCuerda().then(()=>window.RestaurantEntradaCuerda?.reservation(d))});
   document.addEventListener('restaurant:config-applied',()=>{if(cfg('modules.memories.rope')===true&&cfg('modules.memories.enabled')===true)loadEntradaCuerda()});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadEntradaCuerda()},true);
-  /* Otras formas de ver los Recuerdos (28/12, lote F): la rueda de los años y el tocadiscos. DORMIDAS: cada una se descarga solo si está
-     elegida o se abre el Studio, y si su estado responde encendido (RUEDA_TEST y TOCADISCOS_TEST, nunca en Producción). En localhost no se
-     pregunta. Ver docs/LA-RUEDA-DE-LOS-ANOS.md y docs/EL-TOCADISCOS.md */
-  const EXTRAS={'years-wheel':['rueda-status','la-rueda-web.js','ruedaRuntime'],'night-vinyl':['disco-status','tocadiscos-web.js','tocadiscosRuntime']},extraPromise={};
+  /* Otras formas de ver los Recuerdos (28/12): la rueda de los años, el tocadiscos y el pasillo. DORMIDAS: cada una se descarga solo si está
+     elegida o se abre el Studio, y si su estado responde encendido (RUEDA_TEST, TOCADISCOS_TEST y PASILLO_TEST, nunca en Producción). En localhost no se
+     pregunta. Ver docs/LA-RUEDA-DE-LOS-ANOS.md, docs/EL-TOCADISCOS.md y docs/PASILLO-DE-LOS-RECUERDOS.md */
+  const EXTRAS={'years-wheel':['rueda-status','la-rueda-web.js','ruedaRuntime'],'night-vinyl':['disco-status','tocadiscos-web.js','tocadiscosRuntime'],'memory-hall':['pasillo-status','pasillo-web.js','pasilloRuntime']},extraPromise={};
   const loadExtra=id=>Object.hasOwn(EXTRAS,id)?extraPromise[id]??=(async()=>{
     if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
     const [action,file,key]=EXTRAS[id];

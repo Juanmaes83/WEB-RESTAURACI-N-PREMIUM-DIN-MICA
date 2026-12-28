@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>El pasillo de los recuerdos · ensayo</title>
+<link rel="stylesheet" href="./pasillo.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#1a120c;color:#f6efe2;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}#gate{padding:24px;margin:0}header{padding:20px clamp(16px,4vw,34px) 18px}h1{font:600 clamp(1.8rem,5vw,2.8rem)/1.1 "Playfair Display",Georgia,serif;margin:0 0 6px;text-wrap:balance}header p{margin:0;max-width:62ch;color:#d9cbb4}
+.idiomas button{color:#f6efe2!important;border-color:#8d775c!important}.idiomas button[aria-pressed=true]{background:#f6efe2!important;color:#1a120c!important}
+dialog{border:0;border-radius:4px;padding:18px;max-width:min(620px,94vw);max-height:92dvh;background:#f7f2e7;color:#2a1f14}dialog::backdrop{background:rgba(14,7,2,.82)}dialog img{display:block;max-width:100%;max-height:62dvh;margin:0 auto}dialog h2{font:600 1.6rem/1.2 "Playfair Display",Georgia,serif;margin:14px 0 2px}dialog p{margin:0 0 8px}dialog button{font:inherit;font-weight:600;min-height:46px;padding:8px 20px;margin-top:6px;border:1px solid #2a1f14;border-radius:8px;background:none;color:inherit;cursor:pointer}dialog [hidden]{display:none}</style>
+</head>
+<body>
+<!-- Ensayo del pasillo con recuerdos INVENTADOS (28/12/2026). DORMIDO: solo si pasillo-status responde encendido (PASILLO_TEST, nunca en Producción).
+     ?n=100 (de 1 a 120) · ?pared=vino|azul|carbon|hueso|b5402a · ?por=tema|anio · ?lang=en -->
+<p id="gate" role="status">…</p>
+<main hidden><header><div id="lang"></div><h1 data-t="El pasillo de los recuerdos"></h1><p data-t="Ensayo con un local inventado. Las imágenes son de la biblioteca de la plataforma."></p></header><div id="aqui"></div></main>
+<dialog id="historia" aria-labelledby="ht"><img alt=""><h2 id="ht"></h2><p class="m"></p><p class="x"></p><button type="button" data-t="Cerrar"></button></dialog>
+<script src="./dos-idiomas.js"></script><script src="./la-rueda-anos.js"></script><script src="./pasillo-salas.js"></script><script src="./pasillo-recuerdos.js"></script>
+<script>
+(async()=>{
+  const I=RestaurantIdiomas,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search);
+  I.add({'Esta página no está disponible.':'This page is not available.','Ensayo con un local inventado. Las imágenes son de la biblioteca de la plataforma.':'Rehearsal with an invented restaurant. The images come from the platform library.','Cerrar':'Close'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'pasillo-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+  if(!on){const s=()=>{$('#gate').textContent=I.t('Esta página no está disponible.')};$('main').remove();$('#historia').remove();s();I.onChange(s);root.dataset.pasillo='off';return}
+  const V='assets/immersive-visit/',O='assets/biblioteca/momentos-oficio/',N='assets/momentos/',B=[
+    ['inauguracion','milestone',V+'fachada.webp','2009',['La noche que abrimos','Opening night'],['14 de marzo de 2009','14 March 2009'],['Llovía, y aun así hubo cola en la puerta.','It was raining, and there was still a queue at the door.'],{more:5}],
+    ['verano','event',V+'terraza-noche.webp','2014',['La primera terraza del verano','First terrace of the summer'],['Junio de 2014','June 2014'],['Se cenó hasta que se acabaron las velas.','Dinner lasted until the candles ran out.'],{kind:'video',src:V+'terraza-noche-clip.mp4',poster:V+'terraza-noche.webp'}],
+    ['nota','testimonial','','2022',['Lo que nos escribieron','What they wrote to us'],['Nochevieja de 2022','New Year’s Eve 2022'],['«Entramos a tomar una y nos fuimos con el desayuno.»','“We came in for one drink and left after breakfast.”']],
+    ['barra','event',V+'marea-barra.webp','2017',['Barra llena un martes','A full bar on a Tuesday'],['Octubre de 2017','October 2017'],['Nadie sabe por qué vino todo el mundo esa noche.','Nobody knows why everyone came that night.'],{more:3}],
+    ['boda','event',O+'terraza-olivo.webp','2019',['La boda bajo el olivo','The wedding under the olive tree'],['Septiembre de 2019','September 2019'],['Ochenta invitados y un solo árbol.','Eighty guests and a single tree.']],
+    ['dos','memory',N+'noche-alta-2.webp','2021',['Una mesa para dos','A table for two'],['Febrero de 2021','February 2021'],['La primera cena después de muchos meses cerrados.','The first dinner after many months closed.']],
+    ['mano','memory',N+'noche-alta-4.webp','',['La carta, a mano','The menu, by hand'],['Todas las mañanas','Every morning'],['La letra es de la misma persona desde el primer día.','The handwriting has been the same person’s since day one.']],
+    ['prensa','press','','2018',['«Hay que ir una vez al año»','“Go once a year”'],['Prensa local, 2018','Local press, 2018'],['«Hay sitios a los que se va a cenar. A este se va a quedarse.»','“Some places are for dinner. This one is for staying.”']],
+    ['sala','memory',V+'sala.webp','',['La sala, a las once','The dining room, at eleven'],['Una noche cualquiera','Any given night'],['La hora buena.','The good hour.']]];
+  const n=Math.max(1,Math.min(120,+q.get('n')||B.length)),items=()=>{const e=I.lang()==='en'?1:0;return Array.from({length:n},(_,i)=>{const [id,type,src,date,ti,da,tx,x]=B[i%B.length],k=Math.floor(i/B.length);return {id:id+(k?'-'+k:''),type,src:src&&k?src+'?'+k:src,kind:'image',date,title:ti[e]+(k?' '+(k+1):''),meta:da[e],text:tx[e],sample:!!src,more:1,...x}})};
+  $('#gate').remove();$('main').hidden=false;$('#lang').append(I.picker());const say=()=>document.querySelectorAll('[data-t]').forEach(x=>{x.textContent=I.t(x.dataset.t)});I.onChange(say);say();
+  const D=$('#historia');D.querySelector('button').onclick=()=>D.close();
+  const open=(it,b)=>{const im=D.querySelector('img');im.hidden=!it.src;if(it.src)im.src=it.src;$('#ht').textContent=it.title;D.dataset.id=it.id;D.querySelector('.m').textContent=it.meta;D.querySelector('.x').textContent=it.text;D.onclose=()=>b.focus({preventScroll:true});D.showModal()};
+  const opt={open,color:q.get('pared')||'verde',por:q.get('por')||'casa'};let deck=null;const put=()=>{const s=deck?.state();deck?.destroy();deck=window.pasillo=RestaurantPasillo.render(items(),{...opt,por:s?.por||opt.por});$('#aqui').append(deck.node);if(s?.at)deck.go(s.at)};put();let l=I.lang();I.onChange(()=>{if(I.lang()!==l){l=I.lang();put()}});root.dataset.pasillo='awake';
+})();
+</script>
+</body>
+</html>
