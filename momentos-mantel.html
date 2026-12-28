@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Un Solo Mantel · ensayo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Sans:wght@400..600&display=swap">
+<link rel="stylesheet" href="./momentos-mantel.css">
+<style>
+html,body{margin:0;height:100%;background:#120d09;color:#fff7ea;font:16px/1.4 "Instrument Sans",system-ui,sans-serif}
+#gate{padding:24px}[hidden]{display:none!important}
+#movil{position:fixed;inset:0}
+#bar{position:sticky;top:0;z-index:5;box-sizing:border-box;height:52px;display:flex;gap:4px 10px;align-items:center;padding:4px 12px;background:#120d09;font-weight:600;font-size:14px;overflow-x:auto;scrollbar-width:none}
+#bar::-webkit-scrollbar{display:none}#bar>*{flex:none}#bar span{color:#ffce7a}
+#bar select,#bar button{-webkit-appearance:none;appearance:none;font:inherit;min-height:44px;padding:0 12px;background-color:#241a12;color:inherit;border:1px solid #6d5a45;border-radius:8px;cursor:pointer}
+#bar select{padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff7ea' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+#bar :focus-visible,#juntar:focus-visible{outline:3px solid #ffce7a;outline-offset:2px}
+#sitio{position:relative;overflow:hidden;background:#1b120b url("./assets/momentos/mesa.webp") center/cover;box-shadow:inset 0 0 0 2000px rgba(14,8,4,.5)}
+.tel{position:absolute;left:0;top:0;box-sizing:border-box;background:#070605;box-shadow:0 0 0 1px #55483a,0 30px 40px -16px rgba(0,0,0,.85);transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+.tel iframe{display:block;border:0;width:100%;height:100%;background:#17120d}
+#juntar{z-index:2;white-space:nowrap;position:absolute;left:0;top:0;min-height:50px;padding:0 20px;border:0;border-radius:8px;background:#ffce7a;color:#221c15;font:600 17px/1.15 "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+#pista{position:absolute;left:0;top:0;margin:0;padding:0 14px;box-sizing:border-box;width:100%;text-align:center;font-weight:500;text-shadow:0 1px 6px #000;text-wrap:balance}
+.quieto .tel{transition:none}@media (prefers-reduced-motion:reduce){.tel{transition:none}}
+</style>
+</head>
+<body>
+<!-- Momentos · lote 7, ensayo (28/12/2026): Un Solo Mantel. Restaurante, personas, platos y precios FICTICIOS.
+     DORMIDO: solo se enseña si /api/quotes responde heroes-status enabled:true (HEROES_WOW_TEST=1, nunca en Producción).
+     Los dos «móviles» son dos ventanas aisladas de este mismo navegador que se mandan avisos. Nada sale de aquí. Ver docs/MOMENTOS-LOTE-7.md -->
+<div id="gate" role="status">Cargando…</div>
+<main id="movil" hidden></main>
+<nav id="bar" aria-label="Ensayo" hidden><span>Ensayo · datos ficticios</span>
+  <button id="separar" type="button" hidden>Separar</button>
+  <select id="s-red" aria-label="Conexión"><option value="buena">Red buena</option><option value="floja">Red floja</option><option value="cortada">Red cortada</option></select>
+  <select id="s-mantel" aria-label="Mantel"><option value="noche">Mantel de noche</option><option value="dia">Mantel de día</option></select>
+  <button id="otra" type="button">Empezar de nuevo</button></nav>
+<div id="sitio" hidden><p id="pista" role="status"></p><button id="juntar" type="button">Juntar los móviles</button></div>
+<script src="./momentos-mantel-datos.js"></script>
+<script src="./momentos-mantel.js"></script>
+<script>
+(async()=>{
+  const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),L='./assets/biblioteca/',T=L+'momentos-horas-grupos/',root=document.documentElement;
+  /* también en localhost se pregunta; cualquier error o duda → apagado */
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'heroes-status'})})
+    .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  if(!on){for(const k of ['movil','bar','sitio'])$(k).remove();$('gate').textContent='Ensayo interno: no disponible en este entorno.';root.dataset.momentos='asleep';return}
+  $('gate').remove();const n=q.get('movil');
+  if(n==='1'||n==='2'){
+    /* un móvil */
+    $('bar').remove();$('sitio').remove();const host=$('movil');host.hidden=false;
+    const d=(id,name,price,allergens,src)=>({id,name,price,allergens,src:L+src+'.webp'}),code=(q.get('sala')||'ensayo').replace(/[^\w-]/g,'').slice(0,24);
+    const y=q.get('eje')==='y',m=window.MomentosMantel.movil(host,{id:'m'+n,name:n==='1'?'Ana':'Leo',seat:+n-1,table:'Mesa 7',code,axis:y?'y':'x',gap:+q.get('hueco')||0,cloth:q.get('mantel')==='dia'?'dia':'noche',joined:parent===window,channel:window.MomentosMantel.canal(code),
+      dishes:[d('gambas','Gambas al ajillo',14,'crustáceos','tapas/gambas-ajillo'),d('croquetas','Croquetas de jamón',9.5,'gluten, lácteos, huevo','tapas/croquetas-jamon'),d('burrata','Burrata con tomate',12.5,'lácteos','ensaladas/burrata-tomate'),d('tortilla','Tortilla de patatas',8,'huevo','tapas/tortilla-patatas'),d('queso','Queso manchego',11,'lácteos','tapas/queso-manchego'),d('champis','Champiñones al ajillo',9,'sulfitos','tapas/champinones-ajillo'),d('salmorejo','Salmorejo',7.5,'gluten, huevo','ensaladas/salmorejo'),d('fritura','Fritura malagueña',16,'pescado, moluscos, gluten','pescados/fritura-malaguena')],
+      start:n==='1'?[['gambas',y?.24:.3,y?.3:.42],['burrata',y?.72:.62,y?.36:.86]]:[['croquetas',y?.3:.68,y?.66:.5],['tortilla',y?.78:.32,y?.6:.9]],
+      media:{off:T+'cenital-vela-apagada.webp',on:T+'cenital-vela-encendida.webp',cloth:{noche:T+'mantel-noche.webp',dia:T+'mantel-dia.webp'}}});
+    window.mantel=m;await m.ready;root.dataset.momentos='awake';if(parent!==window)parent.postMessage({mantel:n},location.origin);return;
+  }
+  /* la mesa del ensayo: dos móviles, cada uno en su ventana */
+  $('movil').remove();const S=$('sitio'),tel=[],wait=new Set(),st={joined:false,axis:'x',gap:0};$('bar').hidden=S.hidden=false;let P={};
+  const phone=i=>tel[i]?.firstChild.contentWindow?.mantel,both=s=>[0,1].forEach(i=>phone(i)?.set(s));
+  function place(){
+    const w=innerWidth,wide=w>=760,h=Math.max(innerHeight-52,wide?300:640),low=h<520;S.style.height=h+'px';let W,H,b,gap,x0,y0;
+    if(wide){b=low?5:8;const top=low?8:58;H=Math.min(h-top-(low?8:22),800);W=Math.min(Math.floor((w-24-(low?190:230))/2),low?400:Math.round(Math.min(400,H*.56)));gap=low?180:220;x0=(w-2*W)/2;y0=top+Math.max(0,(h-top-(low?8:22)-H)/2)}
+    else{b=4;gap=62;W=Math.min(w-8,460);H=Math.floor((h-gap-8)/2);x0=(w-W)/2;y0=4}
+    P={wide,W,H,gap,x0,y0,h};const ax=wide?'x':'y',R=wide&&!low?40:20;
+    tel.forEach((t,i)=>{t.style.width=W+'px';t.style.height=H+'px';t.style.padding=b+'px';t.style.borderRadius=R+'px';t.firstChild.style.borderRadius=R-b+'px';const out=st.joined?0:gap/2,k=i?1:-1;
+      t.style.transform=wide?`translate(${x0+i*W+k*out}px,${y0}px)`:`translate(${x0}px,${y0+i*(H+(st.joined?0:gap))}px)`});
+    const j=$('juntar');j.style.width=wide?gap-24+'px':'';j.hidden=st.joined;j.style.transform=wide?`translate(${w/2-gap/2+12}px,${y0+H/2-25}px)`:`translate(calc(${w/2}px - 50%),${y0+H+gap/2-25}px)`;
+    const p=$('pista');p.hidden=low||(!wide&&!st.joined);p.style.transform=`translateY(${wide?18:y0+2*H+9}px)`;p.style.fontSize=wide?'18px':'15px';
+    if(st.axis!==ax||st.gap!==2*b){st.axis=ax;st.gap=2*b;both({axis:ax,gap:2*b})}
+  }
+  const hint=()=>{$('pista').textContent=st.joined?(P.wide?'Es un solo mantel. Arrastra un plato al otro móvil, o déjalo en la unión para compartirlo.':'Pasa un plato al otro móvil o déjalo en la unión.'):'Ana y Leo están en la misma mesa. Cada móvil tiene sus platos.'};
+  let timer=0;function join(v,focus){clearTimeout(timer);st.joined=v;$('separar').hidden=!v;place();hint();if(focus)(v?$('separar'):$('juntar')).focus({preventScroll:true});if(!v)both({joined:false});else timer=setTimeout(()=>both({joined:true}),matchMedia('(prefers-reduced-motion: reduce)').matches?0:520)}
+  function fresh(){
+    root.dataset.momentos='';clearTimeout(timer);S.classList.add('quieto');tel.forEach(t=>t.remove());tel.length=0;wait.clear();st.joined=false;st.axis='';$('separar').hidden=true;$('s-red').value='buena';
+    for(let i=0;i<2;i++){const t=document.createElement('div'),f=document.createElement('iframe');t.className='tel';f.title=`Móvil de ${i?'Leo':'Ana'}`;t.append(f);tel.push(t);S.append(t)}
+    place();hint();const code=[...crypto.getRandomValues(new Uint8Array(9))].map(x=>(x%36).toString(36)).join('');
+    tel.forEach((t,i)=>{t.firstChild.src=`./momentos-mantel.html?movil=${i+1}&sala=${code}&eje=${st.axis}&hueco=${st.gap}&mantel=${$('s-mantel').value}`});void S.offsetWidth;S.classList.remove('quieto');
+  }
+  addEventListener('message',e=>{if(e.origin!==location.origin||!e.data?.mantel||!tel.some(t=>t.firstChild.contentWindow===e.source))return;const i=+e.data.mantel-1;
+    phone(i).set({axis:st.axis,gap:st.gap,cloth:$('s-mantel').value,red:$('s-red').value,joined:st.joined});wait.add(i);if(wait.size===2)root.dataset.momentos='awake'});
+  $('juntar').addEventListener('click',()=>join(true,true));$('separar').addEventListener('click',()=>join(false,true));$('otra').addEventListener('click',fresh);
+  $('s-red').addEventListener('change',e=>both({red:e.target.value}));$('s-mantel').addEventListener('change',e=>both({cloth:e.target.value}));
+  let rt=0;addEventListener('resize',()=>{cancelAnimationFrame(rt);rt=requestAnimationFrame(()=>{S.classList.add('quieto');place();hint();void S.offsetWidth;S.classList.remove('quieto')})});
+  window.ensayo={phone,join,state:()=>({...st,...P})};fresh();if(q.get('juntos')==='1')join(true);
+})();
+</script>
+</body>
+</html>
