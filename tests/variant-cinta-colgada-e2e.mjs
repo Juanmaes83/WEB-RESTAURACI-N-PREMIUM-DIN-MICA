@@ -123,6 +123,7 @@ const geometry=page=>page.evaluate(()=>{
   ok(await page.locator('#studio [data-cv-path="modules.conveyor.hang.sway"]').count()===1&&await page.locator('#studio [data-cv-path="modules.conveyor.hang.drop"]').count()===1,'el Studio deja ajustar el balanceo y el largo del cordel');
   await sel.selectOption('belt');
   await page.waitForFunction(()=>window.RestaurantConveyor.state().style==='belt',null,{timeout:8000});
+  await page.evaluate(()=>window.RestaurantConveyor.refresh());   /* el estilo cambia antes de que acabe el montaje: mientras cargan las fotos la sección no está */
   await page.evaluate(()=>window.RestaurantStudioShell?.close?.());
   g=await page.evaluate(()=>{const sec=document.querySelector('#conveyor');return {hang:sec.classList.contains('cv-hang'),slats:getComputedStyle(sec.querySelector('.cv-slats')).display,
     bar:getComputedStyle(sec.querySelector('.cv-bar')).display,swing:sec.querySelectorAll('.cv-swing').length,swingState:window.RestaurantConveyor.state().swing}});
