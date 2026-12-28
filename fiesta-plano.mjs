@@ -5,7 +5,7 @@ const img=src=>new Promise(r=>{const i=new Image();i.decoding='async';i.onload=(
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 export function create(host,{base='./'}={}){
   const c=document.createElement('canvas'),x=c.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)'),G=base+'assets/biblioteca/momentos-horas-grupos/';c.setAttribute('aria-hidden','true');host.append(c);
-  let W=0,H=0,dpr=1,raf=0,last=0,dead=false,S={people:0,style:'round',look:'comedor'},P=tablePlan(0),cam=null,seats=[],tabs=[],spr={},floors={},from=null,to=null,fade=1;
+  let W=0,H=0,dpr=1,raf=0,last=0,slow=0,dead=false,S={people:0,style:'round',look:'comedor'},P=tablePlan(0),cam=null,seats=[],tabs=[],spr={},floors={},from=null,to=null,fade=1;
   const seatAt=i=>seats[i]??={p:0,v:0,x:0,y:0,a:0,ox:0,oy:0};
   /* imagen con su sombra ya dentro, y versiones más pequeñas para que no hierva al alejar */
   function sprite(im,shadow,soft){if(!im)return null;const m=340,s=m/Math.max(im.width,im.height),w=im.width*s,h=im.height*s,pad=36,k=cv(w+pad*2,h+pad*2),y=k.getContext('2d');y.shadowColor=`rgba(8,4,0,${soft})`;y.shadowBlur=shadow*m*2;y.shadowOffsetX=shadow*m;y.shadowOffsetY=shadow*m*1.4;y.imageSmoothingQuality='high';y.drawImage(im,pad,pad,w,h);const l=[k];while(l.at(-1).width>40){const p=l.at(-1),q=cv(p.width/2,p.height/2),z=q.getContext('2d');z.imageSmoothingQuality='high';z.drawImage(p,0,0,q.width,q.height);l.push(q)}return {l,k:k.width/Math.max(w,h),r:k.height/k.width}}
@@ -36,15 +36,16 @@ export function create(host,{base='./'}={}){
     x.globalCompositeOperation='lighter';for(const q of tabs)if(q.p>.05){const r=1.35*s,f=calm.matches?1:.95+.05*Math.sin(t*2.3+q.x);x.globalAlpha=.24*q.p*f;x.drawImage(spr.glow,X(q.x)-r,Y(q.y)-r,2*r,2*r)}x.globalAlpha=1;x.globalCompositeOperation='source-over';
   }
   function frame(now){
-    raf=0;if(dead||!spr.glow||!size())return;let left=Math.min(.6,(now-(last||now-16))/1000),busy=false;last=now;
+    raf=0;if(dead||!spr.glow||!size())return;const gap=(now-(last||now-16))/1000;let left=Math.min(.6,gap),busy=false;last=now;slow=gap>.2?slow+1:0;
     /* a tiempo real aunque el equipo dibuje pocas veces por segundo: el hueco se recorre en pasos cortos (28/12, visto en GitHub) */
-    if(calm.matches)settle();else for(let dt;left>0;left-=dt){dt=Math.min(.03,left);busy=false;
+    /* si el equipo no puede seguir la animación (tres dibujos seguidos de más de 0,2 s), todo se coloca de golpe y se deja de dibujar */
+    if(calm.matches||slow>2)settle();else for(let dt;left>0;left-=dt){dt=Math.min(.03,left);busy=false;
       const g=goal(),near=(a,b,k,e)=>{const d=b-a;if(Math.abs(d)<e)return b;busy=true;return a+d*(1-Math.exp(-dt*k))};cam.s=near(cam.s,g.s,4.5,.05);cam.x=near(cam.x,g.x,4.5,.001);cam.y=near(cam.y,g.y,4.5,.001);
       seats.forEach((s,i)=>{const on=s.on?1:0;if(on||s.p>0){const hold=on&&s.p<.02&&seats[i-3]?.on&&seats[i-3].p<.12;if(hold){busy=true;return}s.v+=((on-s.p)*210-s.v*21)*dt;s.p+=s.v*dt;if(Math.abs(on-s.p)<.004&&Math.abs(s.v)<.03){s.p=on;s.v=0}else busy=true}if(s.on){s.x=near(s.x,s.gx,9,.002);s.y=near(s.y,s.gy,9,.002);let d=((s.ga-s.a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;s.a=near(s.a,s.a+d,9,.004)}});
       for(const s of tabs){s.p=near(s.p,s.on?1:0,8,.004);s.x=near(s.x,s.gx,9,.002);s.y=near(s.y,s.gy,9,.002);s.w=near(s.w,s.gw,9,.003);s.h=near(s.h,s.gh,9,.003);s.round=near(s.round,s.ground,9,.01)}
       if(from){fade=Math.min(1,fade+dt*1.8);if(fade<1)busy=true;else from=null}
     }
-    draw(now/1000);host.dataset.quieto=busy?'0':'1';if(busy&&!document.hidden)wake();else last=0;
+    draw(now/1000);host.dataset.quieto=busy?'0':'1';if(busy&&!document.hidden)wake();else last=slow=0;
   }
   const wake=()=>{if(!raf&&!dead){host.dataset.quieto='0';raf=requestAnimationFrame(frame)}};
   const ro=new ResizeObserver(()=>wake());ro.observe(host);const vis=()=>{if(!document.hidden)wake()};document.addEventListener('visibilitychange',vis);
