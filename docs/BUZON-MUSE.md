@@ -122,6 +122,8 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 | 28/12 (chat) | Decisiones de Juan: al romper la entrada, **las dos opciones** (confirmar la reserva entera, o solo que el cliente vendrá). «Fusiona el lote A cuando esté verde». | Las dos opciones, a elegir por cada local, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). La condición de Muse para #371 era corregir los 3 fallos y verde completo; no hay entrada posterior suya en el buzón. En la subida `732f5a8`, 89 en verde y una cancelada: `turnos`, porque GitHub se quedó 10 minutos parado al descargar el repo, sin llegar a ejecutar la prueba. | #371 se fusiona con verde completo |
 | 28/12, tarde | Rondas de #371 que no llegaron a verde completo, tras la condición de Muse. **No consta auditoría nueva de Muse.** | `a38969c` 87/89: la barra del Studio se veía a medio deslizar en equipos lentos, corregido con prueba que caza el código anterior. `c4fb850` y `7df6e26` 88/89: GitHub atascado al descargar (Katana) y la Preview del Studio sin GSAP por un corte del CDN (reproducido 20 de 20 al cortarlo; 0 de 34 con el equipo frenado). Los flujos de esta PR ya cortan y reintentan la descarga, y las regresiones del menú usan GSAP instalado. **Pendiente:** servir GSAP desde casa también en la web pública, porque hoy un corte del CDN deja sin motores al visitante. |
 | 28/12, tarde | #371 en `20a81e8`: 88 en verde y 1 cancelado, `video-platos (archivo-mp4)`. No llegó a probar nada: `git-remote-https` se quedó colgado 15 minutos descargando el repositorio. Es el tercer atasco del día y el límite de velocidad de git no lo cortó | Las 43 descargas de los controles de la PR tienen ahora 3 minutos y un segundo intento automático. Si el segundo falla, el control sale en rojo como siempre |
+| 28/12, tarde | Orden de Juan: fusionar #371 cuando todas las comprobaciones estén en verde. Condición de Muse: verde oficial completo. | `380b72a`: **89 de 89 en verde**. Fusionada con commit de fusión (`7ab8b9d`). En Producción, `video-status` responde «local no habilitado en producción». `VIDEO_PLATOS_TEST` ya no está en la rama del lote A: pasa a la de la segunda entrega, solo Preview |
+| 28/12, tarde | Correcciones de Juan a los vídeos (red, duración, opciones y música) | Construidas en `escaparates/video-redes-musica`, sección 3 de [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). **Falta:** auditoría de Muse, OK visual de Juan y que escuche las tres músicas |
 
 ## Estado de #310 (22/12) — FUSIONADA
 
@@ -178,6 +180,12 @@ Ninguna se fusiona tal cual: todas van de 192 a 300 commits por detrás de `main
 Nada se cierra sin el OK de Juan.
 
 
+### Taller · preparación de materiales
+
+[Guía de los lotes C a F](LOTES-C-F.md). Empaquetadas las 49 poses en dos hojas de seis columnas de 640 × 600 por celda. Verificada la transparencia, revisado el montaje y regenerado el catálogo. Pendientes motor, integración y auditoría visual.
+
+#### Historial de ensayos de B (anterior al relevo final)
+
 ## 28/12 · Seguimiento de #371 y #372
 
 #371 en 732f5a8 sigue bloqueada por class51-studio-nav en el paso con red. GitHub devolvió 403 al pedir el registro. Sin relanzamiento manual. Pedir nueva auditoría de Muse cuando pase todo.
@@ -191,5 +199,13 @@ Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-L
 ### B · 28/12 · dos modos por local
 [Estado, pruebas y límites de la entrada](LA-CUERDA-Y-LA-ENTRADA.md). Pendientes auditoría y revisión visual. PR 372 en espera del lote A.
 
+### Relevo final de sesión · 28/12
+[Estado de A, B y C, pruebas y próximos pasos](HANDOFF-28-12-CODEX.md). Prevalece sobre las notas históricas. Taller en desarrollo. Pendientes revisión de Juan y auditoría de Muse.
+
 ### 28/12, tarde · #372, correcciones de Juan terminadas
 La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La cuerda cae con peso, tiene inercia, vídeo, nota y ejemplos marcados. Todo en español e inglés, también `reservar.html`. Pruebas locales: 68 en Chromium y 50 en el motor de Safari, base en memoria 14 de 14, reserva pública 6 de 6. Falta: fusionar antes #371, comprobaciones oficiales, **OK visual nuevo de Juan** y **auditoría de Muse**. Detalle en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md).
+
+### 28/12, tarde · lote C, Taller de Animaciones terminado
+- «Plato al óleo» y «La cuadrilla del muro», en español e inglés, con la marca del local, cuatro formatos, 10, 15 o 30 segundos y música de la casa.
+- Dormido: `TALLER_TEST`, solo en Preview. Detalle, pruebas y lo que falta por probar en [Taller de Animaciones](TALLER-DE-ANIMACIONES.md).
+- Orden de fusión: 372, 373 y después esta. Falta el OK visual de Juan y la auditoría de Muse. No fusionar.

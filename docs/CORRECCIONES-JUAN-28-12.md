@@ -50,12 +50,14 @@ Regla común: todo en español e inglés, con el estilo y la marca de la platafo
 ## 3. Vídeo de tus platos (lote A)
 **Qué pidió:** un tiempo determinado por defecto según formato y red social recomendada, poder elegir más tiempo, más opciones, y poner música o no.
 
-**Hoy:** cuatro formatos, duración fija según el movimiento y el número de platos (el panel solo la informa) y archivo sin sonido.
+**Estado: construido el 28/12** en la rama `escaparates/video-redes-musica`. Falta el OK visual de Juan, que escuche las músicas, y Muse. Detalle en [`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md).
 
-**Qué hay que construir:**
-- [ ] Elegir **la red** (Reels, historias, TikTok, publicación de Instagram, Facebook, Google, YouTube y Shorts, WhatsApp, tele del local) y que ponga formato y duración recomendados. Las duraciones y límites se comprueban en la ayuda oficial de cada red al construirlo, con la fecha apuntada; no se escriben de memoria.
-- [ ] Elegir **la duración** a mano: por ejemplo 6, 10, 15, 30 y 60 segundos. Se reparte entre los platos; si no da tiempo a leer nombre y precio, se avisa.
-- [ ] Más opciones: ritmo, orden, portada y cierre con logo.
-- [ ] **Música: no (por defecto), una de la casa o la que suba el cliente.** Con volumen, inicio, y subida y bajada suaves. Las de la casa, propias o con licencia que permita uso comercial, en `assets/biblioteca` con su procedencia. Si sube una suya, confirma que tiene permiso. Se explica que en Instagram y TikTok suele convenir la música de la propia red.
+**Antes:** cuatro formatos, duración fija según el movimiento y el número de platos (el panel solo la informaba) y archivo sin sonido.
+
+**Qué se pidió construir:**
+- [x] Elegir **la red** (Reels, historias, TikTok, publicación de Instagram, Facebook, Google, YouTube y Shorts, WhatsApp, tele del local) y que ponga formato y duración recomendados. Las duraciones y límites se comprueban en la ayuda oficial de cada red al construirlo, con la fecha apuntada; no se escriben de memoria.
+- [x] Elegir **la duración** a mano: por ejemplo 6, 10, 15, 30 y 60 segundos. Se reparte entre los platos; si no da tiempo a leer nombre y precio, se avisa.
+- [x] Más opciones: ritmo, orden, portada y cierre con logo.
+- [x] **Música: no (por defecto), una de la casa o la que suba el cliente.** Con volumen, inicio, y subida y bajada suaves. Las de la casa, propias o con licencia que permita uso comercial, en `assets/biblioteca` con su procedencia. Si sube una suya, confirma que tiene permiso. Se explica que en Instagram y TikTok suele convenir la música de la propia red.
 - **Técnica:** `video-platos.js` calcula cada fotograma según el segundo, así que la duración es un factor de tiempo en `make()`. Para el sonido hace falta `AudioEncoder` (AAC, `mp4a.40.2`) y una segunda pista en `video-platos-mp4.js`. Si el navegador no sabe crear AAC, se dice y se ofrece el vídeo sin sonido.
 - **Pruebas:** duración exacta del archivo con `ffprobe`; pista AAC sincronizada; sin música, ninguna pista; límites por red; ES y EN.

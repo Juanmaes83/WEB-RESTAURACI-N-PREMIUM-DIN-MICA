@@ -43,6 +43,8 @@
 > **26/12 (14:15):** fusionada #342 (`8efeed9`) con la auditoría de Muse de las 14:09 y el OK visual de Juan de las 14:13. **Carta Viva** (Pop Clásico, Pop Editorial Premium, Editorial Gourmet y Cine Noir) está en main, dormida en Producción. Humo 15/15. #338 (hero en Studio) entra en conflicto con main y necesita ponerse al día, CI y auditoría nueva. Siguiente lote de la carta, cuando Juan lo pida: Atelier y Origen Premium.
 > **27/12, 09:20:** fusionada #346 (`077a279`) con humo 15/15. **Momentos en Studio** construido y dormido en la rama `momentos/studio`: cada local usa su nombre, horario, carta y precios, y el dueño cambia la pizarra desde el móvil. Tabla nueva `restaurant_board` aplicada solo en la base de ensayo; en Producción, nada. Falta CI oficial, auditoría de Muse y OK visual de Juan. Detalle: `docs/MOMENTOS-EN-STUDIO.md`.
 >
+> **28/12, tarde:** **#371 (lote A) fusionada** (`7ab8b9d`), 89 de 89 en verde, dormida en Producción. **Segunda entrega de vídeos construida** en `escaparates/video-redes-musica`: diez sitios donde publicar con su formato, segundos y límite oficial comprobado; duración exacta de 6 a 60 segundos; ritmo, orden, portada y cierre; y música opcional, con tres piezas propias hechas con código. Falta que Juan escuche las músicas, su OK visual y Muse ([`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md)).
+
 > **28/12, correcciones de Juan a los lotes A y B, EN COLA:** cuerda (fotos que corren por la cuerda, pinza que las suelta, fotos, vídeos y textos), entrada (se rompe por el troquel y confirma la reserva, con texturas) y vídeos (duración por red social y música opcional). Lista completa: [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md).
 >
 > **28/12, lote B construido y dormido (orden de Juan de continuar):** **La Entrada** (la reserva como entrada impresa, con su estado real, calendario y resguardo) y **La Cuerda de la Casa** (los recuerdos del local colgados de una cuerda), tras `ENTRADA_CUERDA_TEST`. Cuerda, pinza, clavo, papel y pared, propios, hechos en Blender y en la biblioteca. 78 comprobaciones en Chromium y en el motor de Safari ([`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md)). Con el OK visual de Juan (28/12). Falta la auditoría de Muse y el móvil real. Relevo al día en [`RELEVO-28-12.md`](RELEVO-28-12.md).
@@ -354,6 +356,34 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
 
+**28/12, lote F, pieza 2 · El carné vivo** (rama `escaparates/lote-f2-carne`, en borrador, dormido con `CARNE_TEST`):
+- El carné del club, de esmalte y latón, en «Mi cuenta» (con puntos) y en el alta por QR (con código). Se gira con el dedo, con un botón o con el teclado.
+- Girarlo no gasta nada ni llama al servidor. Brilla solo con premio vigente; si los puntos caducan con la página abierta, se apaga.
+- Al cambiar de cuenta o cerrar sesión se borran saldo, nombre, código y dibujo. Una respuesta tardía de la cuenta anterior no se pinta.
+- «Mi cuenta» queda también en inglés cuando está despierto.
+- Pruebas: 6 de cuentas y servidor, 14 en Chromium y 14 en el motor de Safari.
+- Falta: auditoría de Muse y OK visual de Juan. Detalle en [`CARNE-VIVO.md`](CARNE-VIVO.md).
+**28/12, lote F, pieza 1 · Pregúntale a tu restaurante** (rama `escaparates/lote-f1-tu-semana`, en borrador, dormido con `INSIGHTS_TEST`):
+- Seis preguntas bajo «Tu semana», contestadas con las ventas del local: día flojo, platos de los que depende, peso de cada sección, qué sale junto, si vuelven y qué deja cada plato.
+- Un día cerrado no cuenta como cero ventas. Sin costes no hay margen. Sin historial no se habla de retorno.
+- Pruebas: 17 de reglas, base y servidor, 14 en Chromium y 14 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan y aplicar la base candidata en pruebas. Detalle en [`PREGUNTALE-A-TU-RESTAURANTE.md`](PREGUNTALE-A-TU-RESTAURANTE.md).
+**28/12, lote E · La pantalla del local y Mientras esperas** (rama `escaparates/lote-e-sala`, en borrador, dormido con `SALA_TEST`):
+- **La pantalla del local:** la carta publicada, la pizarra de hoy, el letrero y el QR en la tele. La pizarra se retira a su hora aunque no haya red. Sin nada vigente, solo la marca.
+- **Mientras esperas:** puzle, tapa escondida, truco de cartas y tabla que gira, dentro de la lista de espera y de la mesa. Al llegar el turno el juego se corta y el foco va al aviso. Sin premios y sin tocar la cola.
+- Pruebas: 14 de reglas, base y servidor, 23 en Chromium y 23 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan, una tele y un móvil de verdad. Detalle en [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md).
+**28/12, lote D · Celebraciones** (rama `escaparates/lote-d-celebraciones`, en borrador, dormido con `CELEBRACIONES_TEST`):
+- **El Libro de tu Celebración:** libro en 3D que se abre con enlace y código. Las fotos no tienen dirección pública. Cerrarlo corta también a quien lo lee.
+- **Tu fiesta, antes de pagarla:** plano de mesas y menú desplegable, con el presupuesto aparte, calculado por el servidor con M13 y con fecha de caducidad. No reserva ni cobra.
+- Dos bases **candidatas sin aplicar**. Pruebas: 21 de base y servidor, 34 en Chromium y 34 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan y móvil real. Detalle en [`CELEBRACIONES.md`](CELEBRACIONES.md).
+### Taller · preparación de materiales
+
+[Guía de los lotes C a F](LOTES-C-F.md). Empaquetadas las 49 poses en dos hojas de seis columnas de 640 × 600 por celda. Verificada la transparencia, revisado el montaje y regenerado el catálogo. Pendientes motor, integración y auditoría visual.
+
+#### Historial de ensayos de B (anterior al relevo final)
+
 ## 28/12 · Seguimiento de #371 y #372
 
 #371 en 732f5a8 sigue bloqueada por class51-studio-nav en el paso con red. GitHub devolvió 403 al pedir el registro. Sin relanzamiento manual. Pedir nueva auditoría de Muse cuando pase todo.
@@ -367,6 +397,9 @@ Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-L
 ### B · 28/12 · dos modos por local
 [Estado, pruebas y límites de la entrada](LA-CUERDA-Y-LA-ENTRADA.md). Pendientes auditoría y revisión visual. PR 372 en espera del lote A.
 
+### Relevo final de sesión · 28/12
+[Estado de A, B y C, pruebas y próximos pasos](HANDOFF-28-12-CODEX.md). Prevalece sobre las notas históricas. Taller en desarrollo. Pendientes revisión de Juan y auditoría de Muse.
+
 ### 28/12, tarde · #372, correcciones de Juan terminadas
 La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La cuerda cae con peso, tiene inercia, vídeo, nota y ejemplos marcados. Todo en español e inglés, también `reservar.html`. Pruebas locales: 68 en Chromium y 50 en el motor de Safari, base en memoria 14 de 14, reserva pública 6 de 6. Falta: fusionar antes #371, comprobaciones oficiales, **OK visual nuevo de Juan** y **auditoría de Muse**. Detalle en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md).
 
@@ -375,3 +408,7 @@ La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La 
 - El año sale solo de lo que escribió el local. Si no está claro, «Sin año».
 - Pruebas: 20 en Chromium. El motor de Safari, en GitHub.
 - Falta: OK visual de Juan. Detalle en [`LA-RUEDA-DE-LOS-ANOS.md`](LA-RUEDA-DE-LOS-ANOS.md).
+### 28/12, tarde · lote C, Taller de Animaciones terminado
+- «Plato al óleo» y «La cuadrilla del muro», en español e inglés, con la marca del local, cuatro formatos, 10, 15 o 30 segundos y música de la casa.
+- Dormido: `TALLER_TEST`, solo en Preview. Detalle, pruebas y lo que falta por probar en [Taller de Animaciones](TALLER-DE-ANIMACIONES.md).
+- Orden de fusión: 372, 373 y después esta. Falta el OK visual de Juan y la auditoría de Muse. No fusionar.

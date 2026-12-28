@@ -224,6 +224,7 @@ for d in sorted(os.listdir(P('assets', 'biblioteca'))):
         rows.append({"id": f"{d}-{pid}", "es": z['es'], "en": z['en'], "file": rel, "sha256": sha, "origen": "biblioteca", "job": z['generacion']['job'],
                      "modelo": z['generacion']['model'], "procedencia": f"assets/biblioteca/{d}/PROVENANCE.md", **({"bucle": z['bucle']} if z.get('bucle') else {})})
     if d == 'sonidos': cat['sonidos'] = rows
+    elif d.startswith('musica'): cat['musica'] = rows
     else: cat['familias'][d] = rows
 cat['presets'] = {pid: {"file": f"presets/demo/{pid.upper()}.json", "modulos": sorted(p['config']['modules'])} for pid, p in P_.items()}
 json.dump(cat, open(P('assets', 'biblioteca', 'catalogo.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
