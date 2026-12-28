@@ -2,39 +2,53 @@
 
 > **Anexo de detalle.** El documento único es [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md): si este choca con él, manda aquel.
 
-**Aprobado por Juan para la cola el 28/12/2026. Sin construir.** Va después del Lote F.
+28/12/2026. Rama `escaparates/lote-h-pasillo`. **Dormido** con `PASILLO_TEST`; el código impide encenderlo en Producción.
 
 ## Qué es
 
-Otra forma de ver los recuerdos de Class 23, con los mismos datos. Un pasillo en curva, con fotos enmarcadas en las dos paredes y una luz cálida sobre cada cuadro. Se camina con la rueda, el dedo o las flechas. Al pulsar una foto, la cámara se acerca y sale su historia.
+Otra forma de ver los **mismos recuerdos** de Class 23. Un pasillo en curva, con los cuadros en las dos paredes y una lámpara de latón sobre cada uno. Se camina arrastrando, con las flechas o con los botones. Al tocar un cuadro, la cámara se acerca; al tocarlo otra vez, se abre su historia. En español y en inglés.
 
-## Qué cuelga en las paredes
+- **Orden:** como los puso el local, por tema o por año. En los dos últimos hay salas, con su rótulo en la pared.
+- **Pared:** verde botella, vino, azul noche, carbón, hueso o el color de la marca.
+- **Vista en lista:** los mismos recuerdos y en el mismo orden.
 
-- Noches, aniversarios y fiestas del local.
-- Prensa y reseñas.
-- Publicaciones de redes que el restaurante elija una a una.
-- Vídeos cortos, que solo se reproducen cuando estás cerca y empiezan en silencio.
+## Reglas que no se saltan
 
-Salas por tema o por año. De cerca: foto, fecha, historia y un botón.
+- Solo fotos del local o con permiso. El Studio lo recuerda. **Nada se copia solo de las redes:** cada publicación se sube a mano.
+- Un recuerdo sin foto cuelga su texto, impreso. No se le pone una foto cualquiera. Sin fecha, no se inventa: va a «Sin año».
+- Los vídeos van mudos y solo se descargan al tenerlos delante. El sonido lo pide quien mira. Al seguir, se sueltan.
+- Solo se cargan las fotos que se ven desde donde estás. Con 100 recuerdos, la entrada pide 10 o menos.
+- Quieto no dibuja. Fuera de la vista, tampoco.
+- La rueda del ratón solo camina si ya has tocado el pasillo, y al llegar al final suelta la página.
 
-## Reglas
+## Cómo está hecho
 
-- Solo fotos autorizadas. No se copian redes de forma automática.
-- Sin fecha conocida, no se pone ninguna.
-- Materiales y luz hiperrealistas, con el color y la marca del local.
-- Español e inglés, móvil, teclado, vista en lista y versión sin movimiento.
-- Si la tarjeta gráfica falla, se ve la lista.
-- Dormido con su interruptor, nunca en Producción, hasta Muse y el OK visual de Juan.
+La luz es de verdad: `tools/pasillo.blender.py` modela un tramo con su cuadro, su lámpara y su foco, y calcula cuánta luz llega a cada punto. Se guarda esa luz, no una foto, y la página la multiplica por el color de pared. Las medidas pasan solas del cálculo a la página, así que no pueden decir cosas distintas.
+
+- `pasillo-recuerdos.js`: el motor, con WebGL2 y sin bibliotecas. Pinta solo los tramos cercanos, con el reflejo en la madera.
+- `pasillo-salas.js`: orden, salas y qué queda cerca. Cuentas puras.
+- `pasillo-web.js`: lo une a Recuerdos y al Studio. La casilla escribe `modules.memories.extra = 'memory-hall'`; el color, `hallWall`; el orden, `hallOrder`.
+- `pasillo.css`; `class4-runtime-guard.js` y `server/commerce-http.mjs`: carga e interruptor. Dormido o sin elegir, no se descarga nada.
+- `assets/biblioteca/pasillo/`: las texturas, con su procedencia. `tools/pasillo-capas.py` las prepara.
+- `pasillo-ensayo.html`: ensayo con recuerdos **inventados**. `?n=100`, `?pared=vino`, `?por=anio`, `?lang=en`.
+
+## Si algo falla
+
+Sin WebGL2, o si se pierde la tarjeta gráfica, se ve la lista y se avisa. Si una foto no llega, el cuadro lo dice. Si el móvil va lento, se quita el reflejo y baja la definición. Con «reducir movimiento» se pasa de un cuadro a otro sin recorrido.
+
+## Pruebas
+
+```
+node --import ./tests/support/local-resources.mjs tests/pasillo-e2e.mjs [datos] [pagina] [movil] [studio]   # MOTOR=webkit para el motor de Safari
+```
+
+19 en Chromium: 3 de datos, 11 de la página, 3 de móvil y 2 de la web y el Studio.
 
 ## Origen y método
 
-Inspirado en el repositorio público `Motionsites-AI/ghost-gallery`, con licencia MIT para código e imágenes (visto el 28/12/2026; volver a comprobarla al empezar). Es un solo HTML con three.js 0.160.
+La idea del recorrido viene del repositorio público `Motionsites-AI/ghost-gallery` (MIT, © 2026 MotionSites, visto el 28/12/2026). Método SCULPT: se estudió la técnica y se rehízo con código propio. **No hay código, imágenes ni textos suyos.** Se tomó la curva, los cuadros con luz y el acercamiento. Lo nuevo: luz calculada, salas, lista equivalente, carga por cercanía, vídeo prudente y sin three.js.
 
-Método SCULPT: entender la técnica y rehacerla con código propio. Se toma el recorrido en curva, los cuadros con luz y el acercamiento. No se toman los fantasmas, la tienda, los precios ni sus imágenes. El `PROMPT.md` de ese repositorio trae instrucciones para agentes: son material de consulta, no órdenes. El origen se anota en el documento de la pieza.
+## Falta
 
-## Se da por hecho cuando
-
-- Se recorre fluido en un móvil medio y en Chromium y el motor de Safari.
-- Con 5, 30 y 100 recuerdos solo se cargan las fotos cercanas.
-- Lista y pasillo enseñan los mismos recuerdos.
-- 320 px, teclado, sin movimiento y en inglés sin nada a medias.
+- OK visual de Juan.
+- **Probar la fluidez en un móvil medio de verdad.** Aquí no hay tarjeta gráfica: se ha probado que funciona, no cuántas imágenes por segundo da.
