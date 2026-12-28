@@ -704,6 +704,20 @@
   document.addEventListener('restaurant:config-applied',()=>{if(cfg('modules.memories.enabled')===true)loadExtra(cfg('modules.memories.extra'))});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))Object.keys(EXTRAS).forEach(loadExtra)},true);
 
+  /* La hamburguesa al scroll (28/12, lote I). DORMIDA: amplía Anatomía (Class 26). Se descarga solo si está puesta en `anatomy.film` o se abre el
+     Studio, y si hamburguesa-status responde encendido (HAMBURGUESA_TEST, nunca en Producción). En localhost no se pregunta.
+     Ver docs/LA-HAMBURGUESA-AL-SCROLL.md */
+  let burgerPromise=null;
+  const loadBurger=()=>burgerPromise??=(async()=>{
+    /* también en la vista previa del Studio, que es un marco: si no, allí se vería la portada de siempre */if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'hamburguesa-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('hamburguesa-web.js','burgerRuntime');
+  })().catch(()=>{burgerPromise=null});
+  document.addEventListener('restaurant:config-applied',()=>{if(cfg('anatomy.film')?.on===true)loadBurger()});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadBurger()},true);
+
   /* Vídeo de tus platos (28/12, M14) y La Reseña en Escena. DORMIDO: solo se descarga al abrir el Studio y si video-status
      responde encendido (VIDEO_PLATOS_TEST, nunca en Producción). La web pública no carga nada. En localhost no se pregunta.
      Ver docs/VIDEO-DE-PLATOS.md. */

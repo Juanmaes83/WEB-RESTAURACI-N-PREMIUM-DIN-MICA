@@ -1,0 +1,6 @@
+/* node tools/relevo/ver-envase.mjs <tipo> · desde la raíz de la rama de la caja; una foto por estado en fotos/ */
+import {createRequire} from 'node:module';const {chromium}=createRequire(import.meta.url)('playwright');const {startServer}=await import(process.cwd()+'/tests/static-server.mjs');const {url,server}=await startServer(0);const b=await chromium.launch();const T=process.argv[2];
+const p=await b.newPage({viewport:{width:640,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));await p.route('**/api/quotes',r=>r.fulfill({json:{ok:true,enabled:true}}));
+await p.goto(url.replace(/\/$/,'')+'/caja-ensayo.html?envase='+T);await p.waitForSelector('html[data-caja=awake]',{timeout:15000});const still=s=>p.waitForSelector(`.cj[data-estado=${s}][data-quieto="1"]`,{timeout:12000}).catch(()=>console.log('no para',s));let i=0;await still('received');
+for(const s of ['','preparing','ready','cancelled']){if(s){await p.click(`#cocina [data-estado=${s}]`);if(s==='preparing'){await p.waitForTimeout(550);await p.locator('.cj').screenshot({path:`fotos/${T}-${i++}.png`})}await still(s)}await p.locator('.cj').screenshot({path:`fotos/${T}-${i++}.png`})}
+await b.close();server.close();process.exit(0)
