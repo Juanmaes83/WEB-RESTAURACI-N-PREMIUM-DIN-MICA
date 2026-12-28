@@ -5,7 +5,7 @@
    «Añadir al pedido» deja la línea en la bolsa de su carta (la misma de Class 32) y vuelve a la carta de ensayo.
    El precio lo vuelve a calcular el servidor al pedir; sin CONFIGURADOR_TEST no lo acepta (422). */
 import * as K from './commerce/configurator.mjs';
-import {PASTA_DEMO} from './configurador-demo.mjs';
+import {PASTA_DEMO,BOL_DEMO} from './configurador-demo.mjs';
 import {addConfigToBag} from './commerce/configurator-order.mjs';
 import {bagKey} from './commerce/repeat-order.mjs';
 
@@ -85,18 +85,32 @@ export async function fromSite(rid,{fetchImpl=fetch,want='',storage=localStorage
   const list=K.templatesFrom(config),t=(want&&list.find(x=>x.id===want))||list[0];
   if(!t)return {ok:false,reason:'no-template'};
   const key=bagKey(config.brand?.name);
-  return {ok:true,template:t,key,onAdd:line=>{addConfigToBag(storage,key,line);assign('/?restaurantSite='+encodeURIComponent(rid)+'&tienda=ensayo')}};
+  return {ok:true,template:t,key,marca:{nombre:config.brand?.name||'',acento:config.brand?.accent||config.theme?.accent||''},onAdd:line=>{addConfigToBag(storage,key,line);assign('/?restaurantSite='+encodeURIComponent(rid)+'&tienda=ensayo')}};
 }
 
 if(typeof document!=='undefined'&&document.getElementById('app')&&!globalThis.__CONFIG_TEST__){
   const html=document.documentElement;
   const q=new URLSearchParams(location.search),rid=q.get('restaurantSite')||'';
+  /* «Monta tu bol» (28/12): si la plantilla lo pide y el servidor lo tiene encendido (BOL_TEST), se elige con las manos.
+     Si algo falla, queda la lista de siempre: el pedido es el mismo. */
+  const abre=async o=>{
+    if((o.template||{}).manos===true)try{
+      const s=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'bol-status'})}).then(r=>r.json());
+      if(s.enabled===true){
+        await loadScript('./dos-idiomas.js','RestaurantIdiomas');const {monta}=await import('./monta-bol.mjs');
+        await new Promise((ok,ko)=>document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'./monta-bol.css',onload:ok,onerror:ko})));
+        const nodo=document.getElementById('app');nodo.style.cssText='width:100%;padding:0';nodo.removeAttribute('aria-live');
+        const m=monta(nodo,o);html.dataset.bol='on';return m;
+      }
+    }catch(e){console.warn('[bol]',e);document.getElementById('app').style.cssText=''}
+    return start(o);
+  };
   const run=async()=>{
     if(html.dataset.ensayo!=='on')return;
-    if(!UUID.test(rid))return start();
+    if(!UUID.test(rid))return abre({template:q.get('plantilla')===BOL_DEMO.id?BOL_DEMO:PASTA_DEMO});
     const s=await fromSite(rid,{want:q.get('plantilla')||''});
     if(!s.ok){document.getElementById('app').replaceChildren(h('p',{class:'status','data-site-error':s.reason},s.reason==='no-template'?'Este local no tiene ningún plato para montar publicado.':'No se pudo leer la carta publicada de este local.'));return}
-    start({template:s.template,onAdd:s.onAdd});
+    abre({template:s.template,onAdd:s.onAdd,marca:s.marca});
   };
   if(html.dataset.ensayo==='on')run();else document.addEventListener('configurador:ensayo',run,{once:true});
 }

@@ -132,6 +132,8 @@ export async function quotes(req,res){
     if(p.body.action==='disco-status')return send(res,{status:200,ok:true,enabled:tocadiscosEnabled()});
     /* La hamburguesa al scroll (28/12): dormida salvo HAMBURGUESA_TEST, nunca en Producción */
     if(p.body.action==='hamburguesa-status')return send(res,{status:200,ok:true,enabled:hamburguesaEnabled()});
+    /* Monta tu bol (28/12): dormida salvo BOL_TEST, nunca en Producción */
+    if(p.body.action==='bol-status')return send(res,{status:200,ok:true,enabled:bolEnabled()});
     /* El pasillo de los recuerdos (28/12): dormido salvo PASILLO_TEST, nunca en Producción */
     if(p.body.action==='pasillo-status')return send(res,{status:200,ok:true,enabled:pasilloEnabled()});
     /* La rueda de los años (28/12, lote F): dormida salvo RUEDA_TEST, nunca en Producción */
@@ -279,6 +281,7 @@ export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_E
 export const katanaEnabled=(e=process.env)=>e.KATANA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const tocadiscosEnabled=(e=process.env)=>e.TOCADISCOS_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const hamburguesaEnabled=(e=process.env)=>e.HAMBURGUESA_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const bolEnabled=(e=process.env)=>e.BOL_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const pasilloEnabled=(e=process.env)=>e.PASILLO_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const ruedaEnabled=(e=process.env)=>e.RUEDA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const entradaCuerdaEnabled=(e=process.env)=>e.ENTRADA_CUERDA_TEST==='1'&&e.VERCEL_ENV!=='production';
