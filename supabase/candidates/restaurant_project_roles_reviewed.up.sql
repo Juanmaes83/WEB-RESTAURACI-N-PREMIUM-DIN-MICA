@@ -149,9 +149,9 @@ drop policy restaurant_draft_objects_create on storage.objects;
 create policy restaurant_draft_objects_create on storage.objects
   for insert to authenticated with check (
     bucket_id='restaurant-drafts'
-    and name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}$'
+    and name ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
     and case
-      when name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}$'
+      when name ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
       then public.restaurant_can_edit((storage.foldername(objects.name))[1]::uuid)
       else false
     end
