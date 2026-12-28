@@ -390,3 +390,8 @@ La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La 
 - **Tu fiesta, antes de pagarla:** plano de mesas y menú desplegable, con el presupuesto aparte, calculado por el servidor con M13 y con fecha de caducidad. No reserva ni cobra.
 - Dos bases **candidatas sin aplicar**. Pruebas: 21 de base y servidor, 34 en Chromium y 34 en el motor de Safari.
 - Falta: auditoría de Muse, OK visual de Juan y móvil real. Detalle en [`CELEBRACIONES.md`](CELEBRACIONES.md).
+**28/12, lote E · La pantalla del local y Mientras esperas** (rama `escaparates/lote-e-sala`, en borrador, dormido con `SALA_TEST`):
+- **La pantalla del local:** la carta publicada, la pizarra de hoy, el letrero y el QR en la tele. La pizarra se retira a su hora aunque no haya red. Sin nada vigente, solo la marca.
+- **Mientras esperas:** puzle, tapa escondida, truco de cartas y tabla que gira, dentro de la lista de espera y de la mesa. Al llegar el turno el juego se corta y el foco va al aviso. Sin premios y sin tocar la cola.
+- Pruebas: 14 de reglas, base y servidor, 23 en Chromium y 23 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan, una tele y un móvil de verdad. Detalle en [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md).
