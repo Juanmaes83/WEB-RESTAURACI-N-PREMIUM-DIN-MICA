@@ -1,0 +1,86 @@
+name: La caja que se abre
+
+# Lote F, pieza 3 (28/12/2026): la caja en «Tu pedido», que solo se abre con el estado «listo». Dormida salvo CAJA_TEST (nunca en Producción).
+# Ver docs/LA-CAJA-QUE-SE-ABRE.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'caja*.mjs'
+      - 'caja-ensayo.html'
+      - 'order-tracking.mjs'
+      - 'seguimiento.html'
+      - 'dos-idiomas.js'
+      - 'commerce/caja.mjs'
+      - 'commerce/tracking.mjs'
+      - 'server/caja.mjs'
+      - 'assets/biblioteca/caja-pedido/**'
+      - 'tests/caja*.mjs'
+      - '.github/workflows/caja.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  caja:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: reglas-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: caja, pruebas: ''}
+          - {parte: pagina, maquina: ubuntu-24.04, motor: chromium, archivo: caja-e2e, pruebas: estados corte pagina}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: caja-e2e, pruebas: estados corte pagina}
+    name: caja (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        if: matrix.archivo != 'caja'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        if: matrix.archivo != 'caja'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install --with-deps ${{ matrix.motor }}
+      - name: La caja que se abre · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/caja
+        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: caja-${{ matrix.parte }}
+          path: tests/screenshots/caja/
+          retention-days: 7

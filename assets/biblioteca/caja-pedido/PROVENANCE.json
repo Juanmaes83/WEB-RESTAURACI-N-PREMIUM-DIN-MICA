@@ -1,0 +1,724 @@
+{
+ "piezas": {
+  "00": {
+   "archivo": "00.webp",
+   "es": "Caja del pedido, fotograma 0 de 71: vacía y abierta",
+   "en": "Order box, frame 0 of 71: empty and open",
+   "sha256": "4875a0858521e0647d717592e498623f3531013b70255e3d06a344beab601582",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "01": {
+   "archivo": "01.webp",
+   "es": "Caja del pedido, fotograma 1 de 71: se forra",
+   "en": "Order box, frame 1 of 71: gets its paper",
+   "sha256": "595d5c4d8ab108af5092924d0dbf1b6150190a8b9d56e525194bedb1d19310a9",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "02": {
+   "archivo": "02.webp",
+   "es": "Caja del pedido, fotograma 2 de 71: se forra",
+   "en": "Order box, frame 2 of 71: gets its paper",
+   "sha256": "4781eee4c3a82316ece772344a67505a1a07bb7ac716128b490d0b6d01c4b682",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "03": {
+   "archivo": "03.webp",
+   "es": "Caja del pedido, fotograma 3 de 71: se forra",
+   "en": "Order box, frame 3 of 71: gets its paper",
+   "sha256": "2de7a5796eb881988a502b341f56b3c743b971efd11938f1f8ba0a96fb792976",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "04": {
+   "archivo": "04.webp",
+   "es": "Caja del pedido, fotograma 4 de 71: se forra",
+   "en": "Order box, frame 4 of 71: gets its paper",
+   "sha256": "1f8afc14e2bf77cfbd4cde2de4c81bd3c1898984c4721fd913d2209eeebded8a",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "05": {
+   "archivo": "05.webp",
+   "es": "Caja del pedido, fotograma 5 de 71: se forra",
+   "en": "Order box, frame 5 of 71: gets its paper",
+   "sha256": "267f27faf82147fc9f69d27590f3910aa2792380fdcec2986df581ceb028f3a7",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "06": {
+   "archivo": "06.webp",
+   "es": "Caja del pedido, fotograma 6 de 71: se forra",
+   "en": "Order box, frame 6 of 71: gets its paper",
+   "sha256": "83dd3f0a530fae832c60ee0da8a1f461b23ff33bfefd19962ab21dba23c25b65",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "07": {
+   "archivo": "07.webp",
+   "es": "Caja del pedido, fotograma 7 de 71: se forra",
+   "en": "Order box, frame 7 of 71: gets its paper",
+   "sha256": "f2d33eaae2494a803303131a5cc542b082e49e15317c7775186692c6dbcd0bcb",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "08": {
+   "archivo": "08.webp",
+   "es": "Caja del pedido, fotograma 8 de 71: se forra",
+   "en": "Order box, frame 8 of 71: gets its paper",
+   "sha256": "4ae70cf6ca80467924d7a818592a9fa78c0c23ccce0b2c9f644b6ff34513080b",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "09": {
+   "archivo": "09.webp",
+   "es": "Caja del pedido, fotograma 9 de 71: se llena",
+   "en": "Order box, frame 9 of 71: is filled",
+   "sha256": "868d5042750bfd9dc1d2e958e8a062a8bc76fb9f8d12f72361b41c9b3c27db5b",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "10": {
+   "archivo": "10.webp",
+   "es": "Caja del pedido, fotograma 10 de 71: se llena",
+   "en": "Order box, frame 10 of 71: is filled",
+   "sha256": "306c98262ebe89790aa3a26463b67871cd01978b52b0e4269257bf7b16fbdc55",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "11": {
+   "archivo": "11.webp",
+   "es": "Caja del pedido, fotograma 11 de 71: se llena",
+   "en": "Order box, frame 11 of 71: is filled",
+   "sha256": "1fbd3b6339326bde2ac3aaf678cb1ed506f1f0456e0b5e2f155d194062f539c5",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "12": {
+   "archivo": "12.webp",
+   "es": "Caja del pedido, fotograma 12 de 71: se llena",
+   "en": "Order box, frame 12 of 71: is filled",
+   "sha256": "7c29e29bd97b20135779da9044e032b2443aee906a33878a6e3a475c9fe2a0ef",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "13": {
+   "archivo": "13.webp",
+   "es": "Caja del pedido, fotograma 13 de 71: se llena",
+   "en": "Order box, frame 13 of 71: is filled",
+   "sha256": "05580a5bdd1f5177f8c09d8fea59c3ddc9fd9c5870889e4705d809e12c93d60b",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "14": {
+   "archivo": "14.webp",
+   "es": "Caja del pedido, fotograma 14 de 71: se llena",
+   "en": "Order box, frame 14 of 71: is filled",
+   "sha256": "367b7199e3b37810e64acd2faa984c7ec5262fbe5be4c994b9218f5aaa3c6408",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "15": {
+   "archivo": "15.webp",
+   "es": "Caja del pedido, fotograma 15 de 71: se llena",
+   "en": "Order box, frame 15 of 71: is filled",
+   "sha256": "812f328bbb406cf950297ebc4ea8f78e91a5693ef3a8dc1aaa25f2aec01c4aea",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "16": {
+   "archivo": "16.webp",
+   "es": "Caja del pedido, fotograma 16 de 71: se llena",
+   "en": "Order box, frame 16 of 71: is filled",
+   "sha256": "4e6069492086b21160c3f88ac21da762088eb121ecf61bf6a9466443e314b0e1",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "17": {
+   "archivo": "17.webp",
+   "es": "Caja del pedido, fotograma 17 de 71: se llena",
+   "en": "Order box, frame 17 of 71: is filled",
+   "sha256": "824235f0114a7e0c56c66aba115793418d774b4db72ec973cb2f9d71f50075cf",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "18": {
+   "archivo": "18.webp",
+   "es": "Caja del pedido, fotograma 18 de 71: se llena",
+   "en": "Order box, frame 18 of 71: is filled",
+   "sha256": "2ab8b232ed406efca7db4989990e270e19b1719300a76585a8ebec5f512d6a31",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "19": {
+   "archivo": "19.webp",
+   "es": "Caja del pedido, fotograma 19 de 71: se llena",
+   "en": "Order box, frame 19 of 71: is filled",
+   "sha256": "d2c1dabc58b9e6a4057c61036c6a41beb1ab7f0dc3c6266496b99aacbcde40e1",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "20": {
+   "archivo": "20.webp",
+   "es": "Caja del pedido, fotograma 20 de 71: se llena",
+   "en": "Order box, frame 20 of 71: is filled",
+   "sha256": "9a90274983ed5b3330f10138ee5cc42fc38f4c6ded5976946e32558a328ec7c8",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "21": {
+   "archivo": "21.webp",
+   "es": "Caja del pedido, fotograma 21 de 71: se llena",
+   "en": "Order box, frame 21 of 71: is filled",
+   "sha256": "cc1a306a5da47ec527f2c66b700bf7c8699aeb06a79ecfd9ae7f1dce41795606",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "22": {
+   "archivo": "22.webp",
+   "es": "Caja del pedido, fotograma 22 de 71: se llena",
+   "en": "Order box, frame 22 of 71: is filled",
+   "sha256": "469a162de0f689349d1be43afee0d13299aeedc735abe142837b646900c3daf9",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "23": {
+   "archivo": "23.webp",
+   "es": "Caja del pedido, fotograma 23 de 71: se llena",
+   "en": "Order box, frame 23 of 71: is filled",
+   "sha256": "522e93f01dc9b3fdbed4124a78e63d06142d674cae9c7452d395a40587c8856b",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "24": {
+   "archivo": "24.webp",
+   "es": "Caja del pedido, fotograma 24 de 71: se llena",
+   "en": "Order box, frame 24 of 71: is filled",
+   "sha256": "207c1972e0f43047ea0a4835ba2d2ac3f3e64791593da1a7ac5b9f04e04f2d9c",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "25": {
+   "archivo": "25.webp",
+   "es": "Caja del pedido, fotograma 25 de 71: se llena",
+   "en": "Order box, frame 25 of 71: is filled",
+   "sha256": "2c86bf2f757d54510dba2343059a452f1594f68e18885021903cb1f08d5b08e1",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "26": {
+   "archivo": "26.webp",
+   "es": "Caja del pedido, fotograma 26 de 71: se llena",
+   "en": "Order box, frame 26 of 71: is filled",
+   "sha256": "8014053e0c052cc980455c5016124af1b68a5600e9826216674ee616e79c4a97",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "27": {
+   "archivo": "27.webp",
+   "es": "Caja del pedido, fotograma 27 de 71: se llena",
+   "en": "Order box, frame 27 of 71: is filled",
+   "sha256": "eaf223065e44facfff85a2f73e010ae77a2c64ff6776cd858e99fcd46e100222",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "28": {
+   "archivo": "28.webp",
+   "es": "Caja del pedido, fotograma 28 de 71: se llena",
+   "en": "Order box, frame 28 of 71: is filled",
+   "sha256": "eb11d0ce2c4794ce6906f830ff65584024ad9c4ed0857be7b53bd0b44ed0e4e5",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "29": {
+   "archivo": "29.webp",
+   "es": "Caja del pedido, fotograma 29 de 71: se llena",
+   "en": "Order box, frame 29 of 71: is filled",
+   "sha256": "1aac1fca470554e787c41d127c2b4d43ae59ffe2f00a4f4eb30b11b85c964487",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "30": {
+   "archivo": "30.webp",
+   "es": "Caja del pedido, fotograma 30 de 71: se llena",
+   "en": "Order box, frame 30 of 71: is filled",
+   "sha256": "b8e6b66ce5388f624e9a0ddb6dfbfda5bb4b3a3d6a01bd72bab71a6d3ca0702a",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "31": {
+   "archivo": "31.webp",
+   "es": "Caja del pedido, fotograma 31 de 71: se llena",
+   "en": "Order box, frame 31 of 71: is filled",
+   "sha256": "e676e2fcb8d620ebc18181514ecde75383431b26d9fa40b9c95ea2b1cde0fe26",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "32": {
+   "archivo": "32.webp",
+   "es": "Caja del pedido, fotograma 32 de 71: se llena",
+   "en": "Order box, frame 32 of 71: is filled",
+   "sha256": "6c69247911f1338e63a575df326dc56ca2b9407cf37edec122afaabe58deb3c5",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "33": {
+   "archivo": "33.webp",
+   "es": "Caja del pedido, fotograma 33 de 71: se cierra",
+   "en": "Order box, frame 33 of 71: closes",
+   "sha256": "26cbcd2599aee41aa01284217291f9a5d967c10cc8f99e418feeabd9fbcf61c8",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "34": {
+   "archivo": "34.webp",
+   "es": "Caja del pedido, fotograma 34 de 71: se cierra",
+   "en": "Order box, frame 34 of 71: closes",
+   "sha256": "e4c52b4884121010ad9e61ab4c9130ee6f1024adb338947ca8f41f019bf52eb1",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "35": {
+   "archivo": "35.webp",
+   "es": "Caja del pedido, fotograma 35 de 71: se cierra",
+   "en": "Order box, frame 35 of 71: closes",
+   "sha256": "3bcedbc109714980b0cf29a6357e0884bea357f23313813c907aa1546ac7d4c9",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "36": {
+   "archivo": "36.webp",
+   "es": "Caja del pedido, fotograma 36 de 71: se cierra",
+   "en": "Order box, frame 36 of 71: closes",
+   "sha256": "a5d64b1fa71a1df85c3f75bd7582ff6fdf613c2470a04c4d07f56440d908578e",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "37": {
+   "archivo": "37.webp",
+   "es": "Caja del pedido, fotograma 37 de 71: se cierra",
+   "en": "Order box, frame 37 of 71: closes",
+   "sha256": "992c0977095061f0e12d1032321e9856f7612942a0c9a5ff71f5bcc2384bb3ff",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "38": {
+   "archivo": "38.webp",
+   "es": "Caja del pedido, fotograma 38 de 71: se cierra",
+   "en": "Order box, frame 38 of 71: closes",
+   "sha256": "50ac1033dfe8c72634e8ef9ada33084c5af653dbfdb99361d218e5087cd6a4e7",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "39": {
+   "archivo": "39.webp",
+   "es": "Caja del pedido, fotograma 39 de 71: se cierra",
+   "en": "Order box, frame 39 of 71: closes",
+   "sha256": "20a669b73860c538df4e068e0874dea75d08aaf48979312799cc4a4f1d160978",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "40": {
+   "archivo": "40.webp",
+   "es": "Caja del pedido, fotograma 40 de 71: se cierra",
+   "en": "Order box, frame 40 of 71: closes",
+   "sha256": "ee5950faf08d2f9e770359f116cfcbecd1c21b957e1a966f7221bd689795185a",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "41": {
+   "archivo": "41.webp",
+   "es": "Caja del pedido, fotograma 41 de 71: se cierra",
+   "en": "Order box, frame 41 of 71: closes",
+   "sha256": "7aae6a18555175198b7bcd505e72b73edb4cc2f94a36a6b2c24cdf781559b491",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "42": {
+   "archivo": "42.webp",
+   "es": "Caja del pedido, fotograma 42 de 71: se cierra",
+   "en": "Order box, frame 42 of 71: closes",
+   "sha256": "c32bcb063f2c82619fdeefd4595f7ff57773ca75497257574a61d30b6ceefe73",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "43": {
+   "archivo": "43.webp",
+   "es": "Caja del pedido, fotograma 43 de 71: se cierra",
+   "en": "Order box, frame 43 of 71: closes",
+   "sha256": "8927e2bc689663182a5ca2742a6b40440c1221656dada9ce448c71055dd9931a",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "44": {
+   "archivo": "44.webp",
+   "es": "Caja del pedido, fotograma 44 de 71: se cierra",
+   "en": "Order box, frame 44 of 71: closes",
+   "sha256": "0c25483f6a0915ea82e7725a569c895b41722b26d6438988b7a70fd1c72d3156",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "45": {
+   "archivo": "45.webp",
+   "es": "Caja del pedido, fotograma 45 de 71: se abre",
+   "en": "Order box, frame 45 of 71: opens",
+   "sha256": "0234303ac9421de9d7b821cbf84a34afdc49c74afd79775f4cba805b7361e4ee",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "46": {
+   "archivo": "46.webp",
+   "es": "Caja del pedido, fotograma 46 de 71: se abre",
+   "en": "Order box, frame 46 of 71: opens",
+   "sha256": "496b70e9034b1bfe224f2baf3349146415cd607e76669ef5e3830d86a7e8f428",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "47": {
+   "archivo": "47.webp",
+   "es": "Caja del pedido, fotograma 47 de 71: se abre",
+   "en": "Order box, frame 47 of 71: opens",
+   "sha256": "8ba8852f38e5477895b88934952776a8d8bc834849aa9eb64ce11ffe90045593",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "48": {
+   "archivo": "48.webp",
+   "es": "Caja del pedido, fotograma 48 de 71: se abre",
+   "en": "Order box, frame 48 of 71: opens",
+   "sha256": "a144488586402fafeb98e5419ecf32b0c1cf63b69a675fe96e61aae2b4aa0fe3",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "49": {
+   "archivo": "49.webp",
+   "es": "Caja del pedido, fotograma 49 de 71: se abre",
+   "en": "Order box, frame 49 of 71: opens",
+   "sha256": "b1bda8ddda3a2a7bda17974d71ce53ccc61db1b8d4e7624e978910557a5ef244",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "50": {
+   "archivo": "50.webp",
+   "es": "Caja del pedido, fotograma 50 de 71: se abre",
+   "en": "Order box, frame 50 of 71: opens",
+   "sha256": "d18bb59051319940f98167fa5f3b6392eb27c295a05313f77f09e2b85bf5a2ad",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "51": {
+   "archivo": "51.webp",
+   "es": "Caja del pedido, fotograma 51 de 71: se abre",
+   "en": "Order box, frame 51 of 71: opens",
+   "sha256": "ae411ae644a4e882929338386741f4ea6ce47f0bc5c9b4c68aa4b29dd12ba50f",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "52": {
+   "archivo": "52.webp",
+   "es": "Caja del pedido, fotograma 52 de 71: se abre",
+   "en": "Order box, frame 52 of 71: opens",
+   "sha256": "75931f776385174f8d2a9080825f6f9287a81dac79892764814afe036d8ddcbc",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "53": {
+   "archivo": "53.webp",
+   "es": "Caja del pedido, fotograma 53 de 71: se abre",
+   "en": "Order box, frame 53 of 71: opens",
+   "sha256": "2ab37c0899572060d68c44521bd77a7480bbcf001696523c4c2759b8f6f33025",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "54": {
+   "archivo": "54.webp",
+   "es": "Caja del pedido, fotograma 54 de 71: se abre",
+   "en": "Order box, frame 54 of 71: opens",
+   "sha256": "8fbcbe89066b5ca2245728457866137e7da836651a58ec6cc3e1b383a34d4e00",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "55": {
+   "archivo": "55.webp",
+   "es": "Caja del pedido, fotograma 55 de 71: se abre",
+   "en": "Order box, frame 55 of 71: opens",
+   "sha256": "fad36cd614e0f2f68492ea105d364a14e54593d73cf1d232e072ee27fe43c783",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "56": {
+   "archivo": "56.webp",
+   "es": "Caja del pedido, fotograma 56 de 71: se abre",
+   "en": "Order box, frame 56 of 71: opens",
+   "sha256": "02752e417244a56fb6d4262dd7e228a0f38946470f0496a522bbf8432d95b8a2",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "57": {
+   "archivo": "57.webp",
+   "es": "Caja del pedido, fotograma 57 de 71: se abre",
+   "en": "Order box, frame 57 of 71: opens",
+   "sha256": "c9b69c7119d4a0fa19a0cc4f75a2a9d85dee76b9d80ddd230fa483661a5be0af",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "58": {
+   "archivo": "58.webp",
+   "es": "Caja del pedido, fotograma 58 de 71: se abre",
+   "en": "Order box, frame 58 of 71: opens",
+   "sha256": "6b17e850c2a438eccd10a0f16b67efb7ea7535e915672e79be7a65c40f3b04b7",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "59": {
+   "archivo": "59.webp",
+   "es": "Caja del pedido, fotograma 59 de 71: se abre",
+   "en": "Order box, frame 59 of 71: opens",
+   "sha256": "e86efb35c25124b3fb8473d8f9c85e5b835d51b4a45648b67f7d7d7c967e8867",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "60": {
+   "archivo": "60.webp",
+   "es": "Caja del pedido, fotograma 60 de 71: se abre",
+   "en": "Order box, frame 60 of 71: opens",
+   "sha256": "1b09f9032edfad36cd3358435947034a908e6c1ed5adcb6f18c5b01481f48644",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "61": {
+   "archivo": "61.webp",
+   "es": "Caja del pedido, fotograma 61 de 71: se la llevan",
+   "en": "Order box, frame 61 of 71: is taken away",
+   "sha256": "103a0d67f97052fb45a655b9e280b1c1fa810fd295995ef532deaeaace4ab9f3",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "62": {
+   "archivo": "62.webp",
+   "es": "Caja del pedido, fotograma 62 de 71: se la llevan",
+   "en": "Order box, frame 62 of 71: is taken away",
+   "sha256": "bb88b724a09bc9b5d03b02218b49fe0e61569e24ec760ded4dcda924e82d281c",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "63": {
+   "archivo": "63.webp",
+   "es": "Caja del pedido, fotograma 63 de 71: se la llevan",
+   "en": "Order box, frame 63 of 71: is taken away",
+   "sha256": "35172986fc263144f99ca95db1841176f0beb0c6d5a515ca4482e0b9063ac473",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "64": {
+   "archivo": "64.webp",
+   "es": "Caja del pedido, fotograma 64 de 71: se la llevan",
+   "en": "Order box, frame 64 of 71: is taken away",
+   "sha256": "a19060a41e2634cd5088dc2baf1b07da85b59cce604484ee3c91af7a3a7e5755",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "65": {
+   "archivo": "65.webp",
+   "es": "Caja del pedido, fotograma 65 de 71: se la llevan",
+   "en": "Order box, frame 65 of 71: is taken away",
+   "sha256": "176882ef953b910fd63a8560069e80ef2f4ef2b8e8c2598233a3208acc4c8f6a",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "66": {
+   "archivo": "66.webp",
+   "es": "Caja del pedido, fotograma 66 de 71: se la llevan",
+   "en": "Order box, frame 66 of 71: is taken away",
+   "sha256": "0d7e9ee60cf167be4f72272ccb43b065184fee1132feddb46e91e77219a03cd6",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "67": {
+   "archivo": "67.webp",
+   "es": "Caja del pedido, fotograma 67 de 71: se la llevan",
+   "en": "Order box, frame 67 of 71: is taken away",
+   "sha256": "929c1c653a5aec799af18fe882bacc0f8a2cd1329dc5011104ea287b5ffdef80",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "68": {
+   "archivo": "68.webp",
+   "es": "Caja del pedido, fotograma 68 de 71: se la llevan",
+   "en": "Order box, frame 68 of 71: is taken away",
+   "sha256": "0872ed6ebbb86c0b26e56c15152ef35ef027f4aa508dadedc5c524cdf7103cfe",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "69": {
+   "archivo": "69.webp",
+   "es": "Caja del pedido, fotograma 69 de 71: se la llevan",
+   "en": "Order box, frame 69 of 71: is taken away",
+   "sha256": "d7563eebad673f665c2e04ca243fa8fb6dbbb52543a6663a318c376c54b74441",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "70": {
+   "archivo": "70.webp",
+   "es": "Caja del pedido, fotograma 70 de 71: se la llevan",
+   "en": "Order box, frame 70 of 71: is taken away",
+   "sha256": "cd1fa6db302bbdbeb7b872449cbb4c7cea05b78f65b1191f43f21d92133b7546",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  },
+  "71": {
+   "archivo": "71.webp",
+   "es": "Caja del pedido, fotograma 71 de 71: se la llevan",
+   "en": "Order box, frame 71 of 71: is taken away",
+   "sha256": "b03e94e32af68363b73774aeb4edcb5f460a5121079d8a79d08df7a0690f67f6",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/caja-pedido.blender.py"
+   }
+  }
+ }
+}

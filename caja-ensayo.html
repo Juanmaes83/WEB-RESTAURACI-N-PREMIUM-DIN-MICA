@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La caja que se abre · ensayo</title>
+<style>body{margin:0;min-height:100dvh;background:#080807;color:#f4efe6;font:16px/1.5 system-ui,sans-serif}.cocina{position:sticky;bottom:0;background:#15120e;border-top:1px solid rgba(244,239,230,.2);padding:.8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}.cocina p{flex-basis:100%;margin:0;text-align:center;color:#b9b1a3;font-size:.92rem}.cocina button{font:inherit;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1px solid #8d8678;background:transparent;color:inherit;cursor:pointer}.cocina button[aria-pressed=true]{background:#f4efe6;color:#080807}.cocina button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}</style>
+</head>
+<body>
+<!-- F3 · ensayo de la caja con un pedido FICTICIO (lote F, 28/12/2026). DORMIDO: solo si caja-status responde encendido (CAJA_TEST, nunca en Producción).
+     Es «Tu pedido» de verdad (order-tracking.mjs) con un servidor de mentira y una cocina de mentira abajo.
+     ?estado=ready · ?modo=delivery · ?tarde (hora prevista ya pasada) · ?color=1f6b4a · ?local=Nombre -->
+<main id="app" hidden></main><div class="cocina" id="cocina" hidden></div><p id="gate" role="status" style="padding:24px;margin:0">…</p>
+<script>globalThis.__noAutoStart=true</script>
+<script src="./dos-idiomas.js"></script>
+<script type="module">
+import {memoryTracking,steps,LABELS} from './commerce/tracking.mjs';
+const I=RestaurantIdiomas,ID='00000000-0000-4000-8000-00000000e000',g=document.getElementById('gate');
+I.add({'Esta página no está disponible.':'This page is not available.','Cocina de mentira: aquí decides tú el estado del pedido.':'Pretend kitchen: here you decide the order status.','Volver a empezar':'Start again'});
+const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'caja-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+if(!on){const s=()=>{g.textContent=I.t('Esta página no está disponible.')};s();I.onChange(s);document.documentElement.dataset.caja='off'}
+else{
+  const q=new URLSearchParams(location.search),mode=q.get('modo')==='delivery'?'delivery':'pickup',T=Date.now(),lines=[{name:'Croquetas de jamón',qty:2,unitMinor:950},{name:'Arroz del senyoret',qty:1,unitMinor:2400},{name:'Tarta de queso',qty:1,unitMinor:700}];
+  const css=await fetch('./seguimiento.html').then(r=>r.text()).then(s=>s.match(/<style>([\s\S]*?)<\/style>/)[1]);document.head.prepend(Object.assign(document.createElement('style'),{textContent:css.replace(/body\{[^}]*\}/,'').replace(/main\{/,'main{margin:0 auto;')}));
+  let tr,cut=false;const fresh=()=>{tr=memoryTracking({secret:'ensayo'});tr.record({ref:'R-7K2',mode,createdAt:new Date(T).toISOString(),lines,totalMinor:5000,currency:'EUR'})};fresh();
+  const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'Content-Type':'application/json'}});let now='received';
+  const order=()=>{const s=steps(mode);return {ref:'R-7K2',mode,status:now,label:LABELS[now],slot:new Date(T+(q.has('tarde')?-25:30)*6e4).toISOString(),createdAt:new Date(T).toISOString(),updatedAt:new Date().toISOString(),progress:now==='cancelled'?null:{steps:s.map(x=>({id:x,label:LABELS[x],done:s.indexOf(x)<=s.indexOf(now)}))},lines,totalMinor:5000,currency:'EUR',refundedMinor:now==='cancelled'?5000:0}};
+  const fake=async(u,o)=>{const b=JSON.parse(o.body);if(cut)throw new TypeError('sin red');if(b.action==='caja-status')return J({ok:true,enabled:true,name:q.get('local')||'Casa Aurora',accent:'#'+(q.get('color')||'7a1f2b')});if(b.action==='m09-status')return J({ok:true,enabled:true});if(u.startsWith('/api/orders'))return J({ok:true,order:order()});return J({ok:true,enabled:false})};
+  const go=s=>{tr.event('R-7K2',{seq:Date.now()%1e6,status:s});now=s;kitchen()},box=document.getElementById('cocina');
+  function kitchen(){box.replaceChildren(Object.assign(document.createElement('p'),{textContent:I.t('Cocina de mentira: aquí decides tú el estado del pedido.')}),...[...steps(mode),'cancelled'].map(s=>{const b=Object.assign(document.createElement('button'),{type:'button',textContent:I.t(LABELS[s]),onclick:()=>go(s)});b.dataset.estado=s;b.setAttribute('aria-pressed',String(s===now));return b}))}
+  if(LABELS[q.get('estado')])now=q.get('estado');
+  g.hidden=true;box.hidden=false;const app=document.getElementById('app');app.hidden=false;window.ensayo={go,red:v=>{cut=!v}};
+  const {start}=await import('./order-tracking.mjs');q.set('r',ID);q.set('pedido','R-7K2');await start({root:app,fetchImpl:fake,every:700,loc:{search:'?'+q,pathname:location.pathname,hash:'#t=ensayo'}});kitchen();I.onChange(kitchen);document.documentElement.dataset.caja='awake';
+}
+</script>
+</body>
+</html>

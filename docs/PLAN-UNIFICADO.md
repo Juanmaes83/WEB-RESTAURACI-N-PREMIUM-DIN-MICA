@@ -351,3 +351,12 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Con el permiso de Juan se relanzó una sola vez y quedó en verde: 25/25.
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
+
+**28/12, lote F, pieza 3 · La caja que se abre** (rama `escaparates/lote-f3-caja`, en borrador, dormida con `CAJA_TEST`):
+- En «Tu pedido», una caja se llena, se cierra y se abre **solo** cuando el servidor dice «listo». Al recogerse, se la llevan.
+- La hora prevista no la mueve. Si se cancela, la escena se corta. Sin conexión, espera.
+- «Tu pedido» queda también en inglés cuando está despierta.
+- 72 fotogramas propios hechos en Blender, sin IA.
+- Pruebas: 6 de reglas y servidor, 16 en Chromium y 16 en el motor de Safari.
+- Falta: auditoría de Muse y OK visual de Juan. Detalle en [`LA-CAJA-QUE-SE-ABRE.md`](LA-CAJA-QUE-SE-ABRE.md).
+- **En cola, encargo de Juan:** cajas take away de todo tipo (desayuno, pizza, restaurante, asiática) con logo, nombre, datos comerciales, QR y colores. Plan en [`CAJAS-TAKE-AWAY.md`](CAJAS-TAKE-AWAY.md).
