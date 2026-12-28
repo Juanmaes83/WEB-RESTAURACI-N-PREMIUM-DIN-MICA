@@ -1,7 +1,7 @@
 {
-  "passed": 51,
+  "passed": 53,
   "total": 53,
-  "status": "FAIL",
+  "status": "PASS",
   "checks": [
     {
       "name": "escritorio · 3 productos y un solo objeto (880×960, 282430 px de banda)",
@@ -11,7 +11,7 @@
     {
       "name": "escritorio · el objeto cabe en la ventana",
       "ok": true,
-      "detail": "{\"left\":695.6875,\"top\":113.03250122070312,\"w\":643.515625,\"h\":702.015625}"
+      "detail": "{\"left\":695.6875,\"top\":113.17312622070312,\"w\":643.515625,\"h\":702.015625}"
     },
     {
       "name": "escritorio · silueta, tapa y base idénticas píxel a píxel en todo el recorrido",
@@ -26,7 +26,7 @@
     {
       "name": "escritorio · girando, la etiqueta sigue pegada a la superficie",
       "ok": true,
-      "detail": "giro 0.75 rad · 0.065 0.14 0.221"
+      "detail": "giro 0.74 rad · 0.065 0.14 0.221"
     },
     {
       "name": "escritorio · con la costura en el centro: a la izquierda la etiqueta de antes, a la derecha la nueva",
@@ -65,8 +65,8 @@
     },
     {
       "name": "escritorio · coste por frame (pintado de la banda) contenido",
-      "ok": false,
-      "detail": "mediana 29.3 ms · máx 61.2 ms · presupuesto 16 ms"
+      "ok": true,
+      "detail": "mediana 3.5 ms · máx 3.7 ms"
     },
     {
       "name": "escritorio · «siguiente» lleva al producto siguiente con scroll nativo",
@@ -91,7 +91,7 @@
     {
       "name": "móvil · el objeto cabe en la ventana",
       "ok": true,
-      "detail": "{\"left\":23.40625,\"top\":185.875,\"w\":343.1875,\"h\":374.375}"
+      "detail": "{\"left\":23.40625,\"top\":185.71875,\"w\":343.1875,\"h\":374.375}"
     },
     {
       "name": "móvil · silueta, tapa y base idénticas píxel a píxel en todo el recorrido",
@@ -145,8 +145,8 @@
     },
     {
       "name": "móvil · coste por frame (pintado de la banda) contenido",
-      "ok": false,
-      "detail": "mediana 31.7 ms · máx 45.8 ms · presupuesto 16 ms"
+      "ok": true,
+      "detail": "mediana 3.3 ms · máx 4.9 ms"
     },
     {
       "name": "móvil · «siguiente» lleva al producto siguiente con scroll nativo",
@@ -216,12 +216,12 @@
     {
       "name": "Studio → página · la etiqueta subida se enrolla en el objeto (Media Library)",
       "ok": true,
-      "detail": "project/surface-swap/lumina/limon/label-my7s1vay · 0.108"
+      "detail": "project/surface-swap/lumina/limon/label-mxgr4pic · 0.108"
     },
     {
       "name": "Studio → Preview real · titular, vueltas y etiqueta subida en el iframe hijo",
       "ok": true,
-      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-my7s1vay\",\"child\":\"child\"}"
+      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-mxgr4pic\",\"child\":\"child\"}"
     },
     {
       "name": "Studio · el objeto se elige desde el Studio (tarrina → lata, con su geometría)",
@@ -231,7 +231,7 @@
     {
       "name": "recarga · titular, vueltas y etiqueta de la Media Library siguen ahí",
       "ok": true,
-      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-my7s1vay\",\"child\":\"\"}"
+      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-mxgr4pic\",\"child\":\"\"}"
     },
     {
       "name": "MAREA · sus productos y su objeto (lata)",
@@ -256,12 +256,12 @@
     {
       "name": "MAREA · la etiqueta en la lata cumple la geometría de la lata",
       "ok": true,
-      "detail": "sardinas · 0.152"
+      "detail": "0.152"
     },
     {
       "name": "LÚMINA reimportada · conserva su titular, sus vueltas y su etiqueta",
       "ok": true,
-      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-my7s1vay\",\"child\":\"\"}"
+      "detail": "{\"title\":\"La tarrina, desde el Studio.\",\"turns\":0,\"ref\":\"project/surface-swap/lumina/limon/label-mxgr4pic\",\"child\":\"\"}"
     },
     {
       "name": "Studio · sin errores de JS",
