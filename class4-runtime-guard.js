@@ -674,6 +674,11 @@
   /* Vídeo de tus platos (28/12, M14) y La Reseña en Escena. DORMIDO: solo se descarga al abrir el Studio y si video-status
      responde encendido (VIDEO_PLATOS_TEST, nunca en Producción). La web pública no carga nada. En localhost no se pregunta.
      Ver docs/VIDEO-DE-PLATOS.md. */
+  document.addEventListener('click',e=>{
+    if(!e.target.closest?.('.studio-open')||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    /* Taller de Animaciones (28/12, lote C). DORMIDO: taller-cargar.js pregunta a taller-status (TALLER_TEST, solo en Preview) */
+    script('taller-cargar.js','tallerLoader').then(()=>window.cargarTaller()).then(on=>{if(on)window.TallerPanel.tab()}).catch(()=>{});
+  },true);
   let videoStudioPromise=null;
   const loadVideoStudio=()=>videoStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
@@ -681,7 +686,7 @@
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await script('dos-idiomas.js','idiomasRuntime');await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
-    await script('video-platos-sonido.js','videoSoundRuntime');await script('video-platos-studio.js','videoStudioRuntime');
+    await script('video-platos-sonido.js','videoSoundRuntime');await script('video-platos-studio.js','videoStudioRuntime');window.RestaurantVideoStudio.tab();
   })().catch(()=>{videoStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadVideoStudio()},true);
 
