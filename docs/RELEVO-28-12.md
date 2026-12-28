@@ -46,7 +46,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
 | **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | En estudio | Construir, probar y abrir PR en borrador |
 | **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
-| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
+| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Construido y probado, en PR en borrador desde `escaparates/lote-d-celebraciones` | Muse, OK visual de Juan y comprobaciones en verde. Detalle en [`CELEBRACIONES.md`](CELEBRACIONES.md) |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |

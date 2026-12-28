@@ -6214,6 +6214,30 @@
     "origen": "motor"
    }
   ],
+  "celebraciones": [
+   {
+    "id": "celebraciones-tela",
+    "es": "Tela de encuadernar, gris neutra",
+    "en": "Bookbinding cloth, neutral grey",
+    "file": "assets/biblioteca/celebraciones/tela.webp",
+    "sha256": "2ad769b47e59ce7bc8f52c4129d2fb836c2b6142dd3ff6766cbe980f8144a6e7",
+    "origen": "biblioteca",
+    "job": "tools/materiales-libro.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   },
+   {
+    "id": "celebraciones-hoja",
+    "es": "Papel de algodón con grano",
+    "en": "Cotton paper with grain",
+    "file": "assets/biblioteca/celebraciones/hoja.webp",
+    "sha256": "274c76480482cf1f3e7cababd6a3f36aa2d0abc9286ceb25f8d8feec7772a556",
+    "origen": "biblioteca",
+    "job": "tools/materiales-libro.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/celebraciones/PROVENANCE.md"
+   }
+  ],
   "home-comercial": [
    {
     "id": "home-comercial-mano-movil-mesa",
