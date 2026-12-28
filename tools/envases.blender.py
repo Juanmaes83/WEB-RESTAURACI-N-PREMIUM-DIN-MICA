@@ -177,7 +177,11 @@ def seda(sx,sy,seed,alto,giro):
             row.append(bm.verts.new((x,y,z)));zz=min(z,Hh-.10-.05*a);low.append((x if lip<=0 else math.copysign(min(abs(x),iw-.03-lip*.9),x),y if lip<=0 else math.copysign(min(abs(y),idp-.03-lip*.9),y),zz))
         g.append(row)
     for j in range(n):
-        for i in range(n):f=bm.faces.new((g[j][i],g[j][i+1],g[j+1][i+1],g[j+1][i]));f.smooth=False
+        for i in range(n):
+            # la hoja va cortada en las esquinas: si no, sobran capas que se apilan ahí y asoman como una espina negra
+            u,v=((i+.5)/n*2-1)*sx,((j+.5)/n*2-1)*sy
+            if min(abs(u*cg-v*sg)-iw,abs(u*sg+v*cg)-idp)>.012:continue
+            f=bm.faces.new((g[j][i],g[j][i+1],g[j+1][i+1],g[j+1][i]));f.smooth=False
     me=bpy.data.meshes.new('seda');bm.to_mesh(me);bm.free();o=link(bpy.data.objects.new('seda',me));me.materials.append(SEDA);o.shape_key_add(name='abierta');k=o.shape_key_add(name='cerrada')
     for i,c in enumerate(low):k.data[i].co=c
     for f in me.polygons:f.use_smooth=True
