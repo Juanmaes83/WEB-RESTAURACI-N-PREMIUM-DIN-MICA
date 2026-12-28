@@ -34,6 +34,14 @@
     for(const bitrate of [192000,160000,128000]){const c={codec:'mp4a.40.2',sampleRate:RATE,numberOfChannels:2,bitrate,aac:{format:'aac'}};try{if((await root.AudioEncoder.isConfigSupported(c)).supported)return c}catch{}}
     return null;
   }
+  /* Safari da la descripción del AAC envuelta en su caja (WebKit 302253). Guardada tal cual, el vídeo sale mudo en el iPhone: se saca lo de dentro */
+  function plainConfig(d,rate=RATE,channels=2){
+    let i=d[0]===0&&d[4]===3?4:0;if(d[i]!==3)return d;
+    while(i<d.length){const tag=d[i++];let n=0,b;do{b=d[i++];n=n<<7|b&127}while(b&128&&i<d.length);
+      if(tag===5&&n>1&&i+n<=d.length)return d.slice(i,i+n);
+      if(tag===3){const f=d[i+2];i+=3;if(f&128)i+=2;if(f&64)i+=1+d[i];if(f&32)i+=2}else if(tag===4)i+=13;else i+=n}
+    const k=[96000,88200,64000,48000,44100,32000,24000,22050,16000].indexOf(rate);return new Uint8Array([16|k>>1,(k&1)<<7|channels<<3]);
+  }
   async function encode(buffer,config,{signal}={}){
     const chunks=[],n=buffer.length,L=buffer.getChannelData(0),R=buffer.getChannelData(buffer.numberOfChannels>1?1:0),STEP=RATE/10;let meta=null,fail=null;
     const enc=new root.AudioEncoder({output(k,m){const data=new Uint8Array(k.byteLength);k.copyTo(data);if(m?.decoderConfig)meta=m.decoderConfig;chunks.push({data,pts:k.timestamp})},error(e){fail=e}});
@@ -44,7 +52,7 @@
       await enc.flush();if(fail)throw fail;
     }finally{if(enc.state!=='closed')enc.close()}
     const d=meta?.description;if(!d||!chunks.length)throw new Error('sin sonido');
-    return {chunks,config:new Uint8Array(ArrayBuffer.isView(d)?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d.slice(0)),rate:meta.sampleRate||RATE,channels:meta.numberOfChannels||2,seconds:n/RATE,bitrate:config.bitrate};
+    return {chunks,config:plainConfig(new Uint8Array(ArrayBuffer.isView(d)?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d.slice(0)),meta.sampleRate,meta.numberOfChannels),rate:meta.sampleRate||RATE,channels:meta.numberOfChannels||2,seconds:n/RATE,bitrate:config.bitrate};
   }
-  root.VideoPlatosSonido=Object.freeze({RATE,TRACKS,load,forget,render,support,encode});
+  root.VideoPlatosSonido=Object.freeze({RATE,TRACKS,load,forget,render,support,encode,plainConfig});
 })(window);

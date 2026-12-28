@@ -37,6 +37,7 @@ Los límites cambian. Al revisarlos se cambian `NETWORKS` y `CHECKED` en `video-
 - **Las tres de la casa son nuestras:** compuestas y sintetizadas con código (`tools/musica-casa.py`), sin IA, sin muestras y sin gasto. Están en `assets/biblioteca/musica-casa` con su procedencia. Medidas: afinación, volumen y vuelta sin costura. **Nadie las ha escuchado todavía: falta el oído de Juan.**
 - **La música del cliente no se sube ni se guarda.** El panel explica que en Instagram y TikTok suele convenir la de la propia app. En TikTok, una cuenta de empresa solo ve [su biblioteca comercial](https://ads.tiktok.com/help/article/commercial-music-library).
 - **Si el navegador no sabe crear AAC** (Chrome en Linux, por ejemplo), se dice y se ofrece crear el vídeo sin música.
+- **Safari** entrega la descripción del sonido envuelta en su caja ([WebKit 302253](https://bugs.webkit.org/show_bug.cgi?id=302253)). Guardada tal cual, el vídeo sale mudo en el iPhone. Lo encontró el control del Mac el 28/12; `plainConfig()` la desenvuelve. Falta oírlo en un iPhone real.
 
 ## Los seis movimientos
 | Nombre | Qué se ve | Fotos |
