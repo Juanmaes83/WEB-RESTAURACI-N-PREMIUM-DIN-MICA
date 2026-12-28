@@ -47,7 +47,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - **28/12, lote C:** Taller de Animaciones, construido y probado, en español e inglés, en PR en borrador.
 
 ## 5. En marcha ahora
-**Lo primero en la cola:** la revisión visual de Juan de los lotes B a F. Está todo junto en la rama `review/escaparates-todo`; qué mirar, en [`REVISION-VISUAL.md`](REVISION-VISUAL.md).
+**Lo primero en la cola:** la revisión visual de Juan de los lotes B a F. Está todo junto en la rama `review/escaparates-todo`; la lista de qué mirar es su página `revision.html`.
 
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
