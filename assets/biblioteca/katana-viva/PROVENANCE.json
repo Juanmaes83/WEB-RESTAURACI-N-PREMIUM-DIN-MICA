@@ -1,0 +1,203 @@
+{
+ "descripcion": "Fotos hiperrealistas generadas con Higgsfield (28/12/2026) para Katana Viva. No son de un restaurante ni de personas reales. Sin letras, sin kanji y sin sangre. Postproceso propio: recorte del fondo, bordes, tamaño y WebP.",
+ "herramientas": "Higgsfield CLI y Pillow",
+ "piezas": {
+  "barra-omakase-noche": {
+   "archivo": "barra-omakase-noche.webp",
+   "es": "Barra de madera de noche, vacía",
+   "en": "Empty wooden bar at night",
+   "tamano": [
+    1920,
+    1072
+   ],
+   "bytes": 46008,
+   "sha256": "60dd72ff4e246e1c8c139be1aac56d628d410d0b09637c4a0ecfbf6da0693fd5",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "32d106cb-a413-484a-aef0-156e7f4ab889",
+    "prompt": "Dark, calm, high-end Japanese omakase bar at night, photographed straight on at eye level. A long thick pale hinoki wood counter runs across the whole width, its flat top surface empty and clean and filling the lower third of the frame. Behind it, a warm black plaster wall with a very soft amber light grazing from the right, a hint of thin steam in the air, one plain dark fabric curtain without any mark on the far right. Deep shadows, minimal, a lot of empty dark space in the left half and centre. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render."
+   }
+  },
+  "barra-omakase-maestro": {
+   "archivo": "barra-omakase-maestro.webp",
+   "es": "Maestro de cocina tras la barra, con una katana envainada",
+   "en": "Master chef behind the bar with a sheathed katana",
+   "tamano": [
+    1920,
+    1072
+   ],
+   "bytes": 81162,
+   "sha256": "4d546650f0bcfc2e7b097e3fe223637e0c6b42f34f9fac335dabb1cae6724c8d",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "89e1f86f-091f-4540-9c21-653fdff02d19",
+    "prompt": "Keep this exact photograph, camera, framing, counter, wall and light identical. Add one adult master chef standing behind the counter in the right third of the frame, seen from the waist up, wearing a plain dark indigo traditional work jacket, head slightly bowed so the face falls into natural shadow, calm and dignified, both hands resting on a sheathed black katana laid flat on the counter in front of them. Single warm rim light from the right. Respectful, serene, cinematic. No blood, no threat, no costume-party look. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render.",
+    "nota": "Sobre «barra-omakase-noche»."
+   }
+  },
+  "puesto-neon-lluvia": {
+   "archivo": "puesto-neon-lluvia.webp",
+   "es": "Puesto de calle bajo la lluvia, con neón y sin rótulos",
+   "en": "Street stall in the rain, neon without lettering",
+   "tamano": [
+    1920,
+    1072
+   ],
+   "bytes": 242892,
+   "sha256": "6bbd8330d2e3792a5c53d867a8c1e841ed508ae1708c3e6efc42e7cf4ccae871",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "5fdabe78-14d9-4307-bcd1-f3c571dcc09f",
+    "prompt": "Rainy night street-food ramen stand, photographed straight on at eye level from the customer's side. A long dark wet wooden counter runs across the whole width, its flat top surface empty and filling the lower third of the frame with neon reflections. Behind it, blurred city alley at night with magenta and cyan neon tubes shaped only as plain straight lines and circles (absolutely no letters, no signs with writing), rain drops, warm steam rising on the right side. Lots of dark empty space in the left half and centre. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render."
+   }
+  },
+  "puesto-neon-cocinero": {
+   "archivo": "puesto-neon-cocinero.webp",
+   "es": "Persona de cocina con capucha y mascarilla negras, con palillos largos",
+   "en": "Cook in black hood and mask holding long chopsticks",
+   "tamano": [
+    1920,
+    1072
+   ],
+   "bytes": 190998,
+   "sha256": "4ed8bb99ef886057a115d505fe307a711072180660d687f6e00fdcbf2c95cd39",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "0605e940-e6e3-4268-a5da-436326a4216a",
+    "prompt": "Keep this exact photograph, camera, framing, counter, alley, neon and rain identical. Add one adult street-food cook standing behind the counter in the right third of the frame, seen from the waist up, dressed in modern black technical hooded clothing with a black fabric mask covering nose and mouth, relaxed playful posture, holding long wooden cooking chopsticks in one raised hand, magenta light on one side and cyan on the other. Friendly eyes, realistic person, not a cartoon, not a costume. No weapons. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render.",
+    "nota": "Sobre «puesto-neon-lluvia»."
+   }
+  },
+  "katana-acero": {
+   "archivo": "katana-acero.webp",
+   "es": "Katana de acero (recorte)",
+   "en": "Steel katana (cutout)",
+   "tamano": [
+    1700,
+    167
+   ],
+   "bytes": 35342,
+   "sha256": "07e12d48fec16863cd4da16cff01011bab25d59ae125da40f19655c8dedac65b",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "prompt": "Two real blades photographed from directly above, perfectly horizontal, parallel, one above the other with a wide gap, isolated on a flat uniform pure chroma green #00FF00 background without shadows. Top: a complete unsheathed Japanese katana with black cord-wrapped handle on the left and long polished steel blade with subtle temper line pointing right, spanning 90 percent of the frame width. Bottom: a long yanagiba sushi chef knife with plain pale magnolia wood handle on the left and slim polished steel blade pointing right, spanning 65 percent of the frame width. Clean steel, no blood, no engravings. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render."
+   }
+  },
+  "cuchillo-yanagiba": {
+   "archivo": "cuchillo-yanagiba.webp",
+   "es": "Cuchillo yanagiba de cocina (recorte)",
+   "en": "Yanagiba kitchen knife (cutout)",
+   "tamano": [
+    1300,
+    126
+   ],
+   "bytes": 18988,
+   "sha256": "c7bf5e76377bc12abc3f34a5caf9a659963c57894ec36ac88a2fe4f0c2bd8fe8",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "prompt": "Two real blades photographed from directly above, perfectly horizontal, parallel, one above the other with a wide gap, isolated on a flat uniform pure chroma green #00FF00 background without shadows. Top: a complete unsheathed Japanese katana with black cord-wrapped handle on the left and long polished steel blade with subtle temper line pointing right, spanning 90 percent of the frame width. Bottom: a long yanagiba sushi chef knife with plain pale magnolia wood handle on the left and slim polished steel blade pointing right, spanning 65 percent of the frame width. Clean steel, no blood, no engravings. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render."
+   }
+  },
+  "estrella-acero": {
+   "archivo": "estrella-acero.webp",
+   "es": "Estrella de acero de cuatro puntas (recorte)",
+   "en": "Four-pointed steel star (cutout)",
+   "tamano": [
+    320,
+    320
+   ],
+   "bytes": 11650,
+   "sha256": "7ce39f0b464dcaca806f3e41e5fa45ec91c753012a7d5476d77e41b10f60dc22",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "prompt": "Two real blades photographed from directly above, perfectly horizontal, parallel, one above the other with a wide gap, isolated on a flat uniform pure chroma green #00FF00 background without shadows. Top: a complete unsheathed Japanese katana with black cord-wrapped handle on the left and long polished steel blade with subtle temper line pointing right, spanning 90 percent of the frame width. Bottom: a long yanagiba sushi chef knife with plain pale magnolia wood handle on the left and slim polished steel blade pointing right, spanning 65 percent of the frame width. Clean steel, no blood, no engravings. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render.",
+    "nota": "Compuesta con el acero fotografiado de «katana-acero»; no es una foto directa."
+   }
+  },
+  "lomo-salmon-crudo": {
+   "archivo": "lomo-salmon-crudo.webp",
+   "es": "Lomo de salmón crudo (recorte)",
+   "en": "Raw salmon loin (cutout)",
+   "tamano": [
+    605,
+    847
+   ],
+   "bytes": 98998,
+   "sha256": "95d068050cbe399be42c28b07738a0590ecb723e19c220e882ad4a7ce4755a24",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "prompt": "Three separate raw ingredients in a horizontal row with wide gaps, photographed from slightly above (20 degrees), each fully visible and isolated on a flat uniform pure chroma green #00FF00 background, no shadows, no plates, no board. Left: one thick rectangular block of fresh raw salmon loin with fine white fat lines. Centre: one whole rolled braised chashu pork belly log, glossy browned outside, tied without string. Right: one thick bunch of fresh whole spring onions with white bulbs and green stems lying horizontally. Fresh, appetising, no blood. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render."
+   }
+  },
+  "chashu-entero": {
+   "archivo": "chashu-entero.webp",
+   "es": "Panceta de cerdo enrollada y asada, entera (recorte)",
+   "en": "Whole rolled braised pork belly (cutout)",
+   "tamano": [
+    475,
+    866
+   ],
+   "bytes": 110724,
+   "sha256": "d9af31e16c8de575b3d66e0939db99c3f5f9e1e2d9f3fc3a6f84c9184e13d003",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "prompt": "Three separate raw ingredients in a horizontal row with wide gaps, photographed from slightly above (20 degrees), each fully visible and isolated on a flat uniform pure chroma green #00FF00 background, no shadows, no plates, no board. Left: one thick rectangular block of fresh raw salmon loin with fine white fat lines. Centre: one whole rolled braised chashu pork belly log, glossy browned outside, tied without string. Right: one thick bunch of fresh whole spring onions with white bulbs and green stems lying horizontally. Fresh, appetising, no blood. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render."
+   }
+  },
+  "cebolletas-manojo": {
+   "archivo": "cebolletas-manojo.webp",
+   "es": "Manojo de cebolletas (recorte)",
+   "en": "Bunch of spring onions (cutout)",
+   "tamano": [
+    700,
+    1138
+   ],
+   "bytes": 143950,
+   "sha256": "ce9d4b37a3040f9cedc5fd4856150e7b6742c0e63bc15e7d1e2485c2dacb3eaa",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "prompt": "Three separate raw ingredients in a horizontal row with wide gaps, photographed from slightly above (20 degrees), each fully visible and isolated on a flat uniform pure chroma green #00FF00 background, no shadows, no plates, no board. Left: one thick rectangular block of fresh raw salmon loin with fine white fat lines. Centre: one whole rolled braised chashu pork belly log, glossy browned outside, tied without string. Right: one thick bunch of fresh whole spring onions with white bulbs and green stems lying horizontally. Fresh, appetising, no blood. Real photograph, hyperrealistic, full-frame camera, natural grain. No text, no letters, no writing of any kind, no kanji, no logos, no illustration, no render."
+   }
+  },
+  "vapor-real": {
+   "archivo": "vapor-real.webp",
+   "es": "Vapor sobre negro",
+   "en": "Steam on black",
+   "tamano": [
+    860,
+    1014
+   ],
+   "bytes": 27364,
+   "sha256": "0598cdb0a1d3532665c43060bcb674e711145655330e9f98a429d8598852ec50",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "79195cf5-a482-4122-ad34-6e855247ade8",
+    "prompt": "Two separate subjects on a perfectly pure black background (#000000), with a wide black gap between them, nothing else in frame. Left half: a tall soft column of real white steam rising from hot broth, backlit, wispy, fully fading to black at its edges. Right half: a real brief wok flame, orange and yellow tongues rising from the bottom, fully fading to black at its edges. No pan, no bowl, no hands. Real photograph, hyperrealistic, natural grain. No text, no letters, no symbols, no illustration, no render.",
+    "nota": "Para fundir en modo «screen»."
+   }
+  },
+  "llama-real": {
+   "archivo": "llama-real.webp",
+   "es": "Llama sobre negro",
+   "en": "Flame on black",
+   "tamano": [
+    620,
+    916
+   ],
+   "bytes": 11062,
+   "sha256": "f5e485574d4e214e76762ade77d6598554d41a32df2924d6fdc0dfc914937318",
+   "generacion": {
+    "model": "nano_banana_2",
+    "job": "79195cf5-a482-4122-ad34-6e855247ade8",
+    "prompt": "Two separate subjects on a perfectly pure black background (#000000), with a wide black gap between them, nothing else in frame. Left half: a tall soft column of real white steam rising from hot broth, backlit, wispy, fully fading to black at its edges. Right half: a real brief wok flame, orange and yellow tongues rising from the bottom, fully fading to black at its edges. No pan, no bowl, no hands. Real photograph, hyperrealistic, natural grain. No text, no letters, no symbols, no illustration, no render.",
+    "nota": "Para fundir en modo «screen»."
+   }
+  }
+ }
+}

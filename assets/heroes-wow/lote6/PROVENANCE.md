@@ -8,6 +8,8 @@ Imágenes DEMO generadas en Higgsfield el 25/12/2026 para Living Aquarium, Livin
 - Prompt exacto, job, URL del resultado, tamaño y sha256 completos: `PROVENANCE.json`.
 - Platos servidos: de `assets/biblioteca` (dorada a la sal, burrata con tomate, cordero al horno, croquetas de jamón y coulant), con su propia procedencia.
 
+- 28/12/2026: `mesa-milenario`, `mesa-abuela` y `mesa-grimorio`, generadas con Nano Banana Pro (`nano_banana_pro`) a partir de la foto de cada libro: la misma mesa, vacía, para que la escena llene la pantalla sin bandas negras.
+
 | pieza | escena | modelo | job | sha256 (12) |
 |---|---|---|---|---|
 | brasa | acuario | `gpt_image_2` | `fc2bbdf3-2761-443c-821a-75d6712d4991` | `c0e27a9d329b` |
@@ -38,3 +40,6 @@ Imágenes DEMO generadas en Higgsfield el 25/12/2026 para Living Aquarium, Livin
 | mil-1 | libro · Milenario | `gpt_image_2` | `fff0f1dc-8206-49f9-b0f7-fc734b3a710f` | `c8ed225f7efb` |
 | mil-2 | libro · Milenario | `gpt_image_2` | `1007ecc7-35e0-4ffa-80ba-2308dd4fc0d3` | `cceba5601898` |
 | mil-3 | libro · Milenario | `gpt_image_2` | `624a978c-3641-47c6-a9e8-461a3f9b0ae7` | `f651e1ba0429` |
+| mesa-milenario | libro · Milenario | `nano_banana_pro` | `2c73bb2d-ae56-4e29-baab-942fd8b84cad` | `5567f2f1a071` |
+| mesa-abuela | libro · Abuela | `nano_banana_pro` | `f07f7f6d-fad9-4f47-9388-753d58dec859` | `0d736c64def4` |
+| mesa-grimorio | libro · Grimorio | `nano_banana_pro` | `dd7fd00f-c2cf-41fe-aa3a-1f787bbb48e1` | `d33157d45a74` |

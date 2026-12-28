@@ -23,7 +23,8 @@
 #restaurant-cloud-actions[hidden],
 [data-restaurant-cloud="editor"] .project-card:has(#reset-config),
 [data-restaurant-cloud="editor"] label:has(#import-config),
-[data-restaurant-cloud="publication"] :is(.studio-open, #studio, #studio-backdrop, .studio-preview-dock) {
+[data-restaurant-cloud="publication"] :is(.studio-open, #studio, #studio-backdrop, .studio-preview-dock),
+[data-restaurant-cloud="site"] :is(button.studio-open, #studio, #studio-backdrop, .studio-preview-dock) {
   display: none !important;
 }
 

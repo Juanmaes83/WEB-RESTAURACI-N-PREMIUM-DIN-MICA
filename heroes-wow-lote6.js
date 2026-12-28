@@ -16,7 +16,8 @@
   const loadAll=async obj=>{const ks=Object.keys(obj),vs=await Promise.all(ks.map(k=>obj[k]?loadImage(obj[k]):null));return Object.fromEntries(ks.map((k,i)=>[k,vs[i]]))};
   /* tarjeta de origen: la trazabilidad que el restaurante enseña junto al plato */
   function originCard(ctx,x,y,lines,a,accent){
-    if(a<=0)return;
+    lines=lines.filter(Boolean);
+    if(a<=0||!lines.length)return;   /* sin datos del local no hay etiqueta */
     ctx.save();ctx.globalAlpha=a;
     const fs=Math.max(11,Math.min(15,ctx.canvas.clientWidth/90));
     ctx.font=`600 ${fs}px system-ui,-apple-system,"Segoe UI",sans-serif`;
@@ -280,22 +281,23 @@
   const SERIF='"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif',SCRIPT='"Segoe Script","Bradley Hand","Apple Chancery","Brush Script MT",cursive',
     TYPE='"Courier New",Courier,"Nimbus Mono PS",monospace',CAPS='"Copperplate Gothic Bold","Copperplate Gothic Light",Copperplate,"Trajan Pro",Georgia,serif';
   const BOOK_PRESETS={
-    milenario:{page:{l:[.09,.5],r:[.52,.92],v:[.07,.92]},ink:'#3a2212',accent:'#8c1d14',stamp:'Receta de la casa · sellada',
+    milenario:{page:{l:[.09,.5],r:[.52,.92],v:[.07,.92]},fade:[0,.05,.95,1],ink:'#3a2212',accent:'#8c1d14',stamp:'Receta de la casa · sellada',kicker:'Recetario de la casa',
       fonts:{kicker:`600 F ${SERIF}`,title:`italic 700 F ${SERIF}`,body:`F ${SERIF}`,note:`italic F ${SCRIPT}`},
-      lines:[['kicker','Recetario de la casa · año 1247'],['title','Cordero de los siete fuegos'],['body','Ajos, romero, tomillo y vino viejo.'],['body','Siete horas al rescoldo, sin prisa.'],['note','Que no lo sepa el vecino.']],
+      lines:[['kicker','Recetario de la casa'],['title','Cordero de los siete fuegos'],['body','Ajos, romero, tomillo y vino viejo.'],['body','Siete horas al rescoldo, sin prisa.'],['note','Que no lo sepa el vecino.']],
       beats:['Escrita a lo largo de siglos.','Cada generación añadió una línea.']},
-    abuela:{page:{l:[.13,.5],r:[.51,.87],v:[.1,.94]},ink:'#23356b',accent:'#b3261e',stamp:'De la abuela · no se toca',
+    abuela:{page:{l:[.13,.5],r:[.51,.87],v:[.1,.94]},fade:[.075,.112,.885,.95],ink:'#23356b',accent:'#b3261e',stamp:'De la abuela · no se toca',kicker:'Cuaderno de casa',
       fonts:{kicker:`F ${TYPE}`,title:`700 F ${SCRIPT}`,body:`F ${TYPE}`,note:`F ${SCRIPT}`},
       lines:[['kicker','Cuaderno de la abuela · nº 3'],['title','Croquetas de los domingos'],['body','Leche entera, mantequilla, harina y jamón.'],['body','Remover sin parar · 40 min.'],['note','El secreto: la bechamel, de víspera.']],
       beats:['Con su letra y sus manchas.','Las cantidades, a ojo; el cariño, exacto.']},
-    grimorio:{page:{l:[.2,.5],r:[.51,.85],v:[.07,.92]},ink:'#e0bd63',accent:'#e0bd63',stamp:'Grimorio del chef · sellado',
+    grimorio:{page:{l:[.2,.5],r:[.51,.85],v:[.07,.92]},fade:[.085,.15,.96,1],ink:'#e0bd63',accent:'#e0bd63',stamp:'Grimorio del chef · sellado',kicker:'Grimorio del chef',
       fonts:{kicker:`F ${CAPS}`,title:`700 F ${CAPS}`,body:`F ${CAPS}`,note:`italic F ${SERIF}`},
       lines:[['kicker','Grimorio del chef · Nº 7'],['title','Coulant de medianoche'],['body','Cacao 70 %, mantequilla tostada, sal.'],['body','7 min a 210 °C · ni uno más.'],['note','Solo para la casa.']],
       beats:['Anotada a medianoche.','Precisión de laboratorio, alma de cocina.']}
   };
   const SIZE={kicker:.042,title:.085,body:.05,note:.058};
-  /* sitio de cada recortable: [u, v, tamaño] en fracciones de la página izquierda (escritorio) o de la derecha (móvil) */
-  const CUT_WIDE=[[.36,.3,.56],[.64,.72,.5],[.2,.82,.28]],CUT_NARROW=[[.84,.05,.24],[.2,.86,.3],[.9,.66,.2]];
+  /* sitio de cada recortable. Escritorio: [u, v, tamaño] en la página izquierda. Móvil: [u, tamaño máximo] en la franja libre
+     que queda en la página bajo la receta: nunca tapa el texto ni se sale de la pantalla */
+  const CUT_WIDE=[[.36,.3,.56],[.64,.72,.5],[.2,.82,.28]],CUT_NARROW=[[.18,.3],[.5,.3],[.82,.26]];
   function bookScene(el,opts){
     const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d');
     const M=opts.media.libro||{},key=(el.dataset.preset in BOOK_PRESETS)?el.dataset.preset:(M.preset in BOOK_PRESETS?M.preset:'milenario');
@@ -303,9 +305,22 @@
     const st={img:{},cuts:[]};
     el.dataset.preset=key;
     async function load(){
-      st.img=await loadAll({book:src.book,dish:src.dish});
+      st.img=await loadAll({book:src.book,dish:src.dish,table:src.table});
+      if(st.img.book)st.book=feather(st.img.book);
       st.cuts=(await Promise.all((src.cuts||[]).map(loadImage))).filter(Boolean);
     }
+    /* la foto del libro con los bordes fundidos: se apoya en la mesa del fondo sin que se vea el recorte del rectángulo */
+    function feather(img){
+      const c=document.createElement('canvas'),W=c.width=1600,H=c.height=Math.round(1600*img.naturalHeight/img.naturalWidth),x=c.getContext('2d');
+      x.drawImage(img,0,0,W,H);x.globalCompositeOperation='destination-in';
+      const [l0,l1,r0,r1]=P.fade,tp=.07,b=.05;
+      let g=x.createLinearGradient(0,0,W,0);g.addColorStop(l0,'rgba(0,0,0,0)');g.addColorStop(l1,'#000');g.addColorStop(r0,'#000');g.addColorStop(r1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+      g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(tp,'#000');g.addColorStop(1-b,'#000');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+      return c;
+    }
+    /* la receta: la del local si la hay (título, líneas y secreto); si no, la de demo de la piel */
+    const own=M.recipe,LINES=(own?[['kicker',own.kicker||P.kicker],['title',own.title],...(own.body||[]).map(t=>['body',t]),...(own.note?[['note',own.note]]:[])]:P.lines).filter(l=>l[1]);
+    const STAMP=own?(own.stamp||P.stamp):P.stamp;
     /* parte el texto en líneas que caben en el ancho */
     function wrap(text,maxW){const words=text.split(' '),out=[];let cur='';for(const wd of words){const s=cur?cur+' '+wd:wd;if(ctx.measureText(s).width>maxW&&cur){out.push(cur);cur=wd}else cur=s}if(cur)out.push(cur);return out}
     function paint(p,t){
@@ -313,30 +328,36 @@
       const wide=w>h*1.15,book=st.img.book;
       ctx.fillStyle='#0b0908';ctx.fillRect(0,0,w,h);
       el.dataset.lines='0';el.dataset.layers='0';el.dataset.revealed='0';
+      /* la mesa llena la pantalla entera: el libro se apoya en ella, sin bandas negras */
+      const zoom=lerp(.96,1.03,easeInOut(p));
+      drawCover(ctx,st.img.table,w,h,1.06*zoom,.5,.5);
       if(!book)return;
       const AR=book.naturalWidth/book.naturalHeight,pg=P.page;
-      /* encuadre: en escritorio el libro entero a la derecha del texto; en móvil, la página derecha arriba */
+      /* encuadre: en escritorio el libro entero a la derecha del texto; en móvil, la página derecha, entera */
       let BW,BX,BY;
-      const zoom=lerp(.94,1.04,easeInOut(p));
-      if(wide){BW=Math.min(w*.74,h*.94*AR)*zoom;BX=w*.62-BW/2;BY=h*.5-BW/AR/2}
-      else{const rw=pg.r[1]-pg.r[0];BW=w*.98/rw*zoom;BX=w/2-((pg.r[0]+pg.r[1])/2)*BW;BY=h*.03}
+      if(wide){BW=Math.min(w*.7,h*.98*AR)*zoom;BX=w*.985-BW/2-Math.min(w*.7,h*.98*AR)*1.03/2;BY=h*.5-BW/AR/2}
+      else{const rw=pg.r[1]-pg.r[0],BW0=Math.min(w*.94/rw,h*.615*AR);BW=BW0*zoom;BX=w/2-((pg.r[0]+pg.r[1])/2)*BW;BY=h*.065}
       const BH=BW/AR;
       const reveal=easeInOut(smooth(.74,.9,p)),sealK=smooth(.6,.7,p);
       shadow(ctx,BX+BW/2,BY+BH*.98,BW*.46,BH*.05,.6);
-      ctx.drawImage(book,BX,BY,BW,BH);
+      ctx.drawImage(st.book||book,BX,BY,BW,BH);
       /* luz de vela / ventana que respira sobre el papel */
       const lg=ctx.createRadialGradient(BX+BW*.4,BY+BH*.3,0,BX+BW*.5,BY+BH*.5,BW*.8);lg.addColorStop(0,`rgba(255,220,160,${.06+.03*Math.sin(t*1.7)})`);lg.addColorStop(1,'rgba(0,0,0,.22)');
-      ctx.fillStyle=lg;ctx.fillRect(BX,BY,BW,BH);
+      ctx.fillStyle=lg;ctx.fillRect(0,0,w,h);
       const page=(side,u,v)=>{const [a,b]=pg[side];return [BX+BW*lerp(a,b,u),BY+BH*lerp(pg.v[0],pg.v[1],v)]};
       const PW=(pg.r[1]-pg.r[0])*BW;
       /* la receta se escribe, línea a línea, con la tipografía de su época */
       ctx.textBaseline='alphabetic';ctx.textAlign='left';
-      const [tx0,ty0]=page('r',.1,.1),maxW=PW*.8;let y=ty0,lines=0;
+      const [tx0,ty0]=page('r',.1,.1),maxW=PW*.8,PH=(pg.v[1]-pg.v[0])*BH;let y=ty0,lines=0;
+      /* una receta larga encoge la letra hasta caber en su parte de la página */
+      const textH=k=>{let H=0;for(const [kind,text] of LINES){const fs=PW*SIZE[kind]*k;ctx.font=P.fonts[kind].replace('F',`${fs}px`);
+        H+=fs*(kind==='title'?2.15:1.35)+(wrap(kind==='kicker'?text.toUpperCase():text,maxW).length-1)*fs*1.25}return H};
+      const roomH=PH*(wide?.66:.56);let fit=1;while(fit>.5&&textH(fit)>roomH)fit-=.05;
       const fade=1-reveal*.85;
-      P.lines.forEach(([kind,text],i)=>{
-        const fs=PW*SIZE[kind];ctx.font=P.fonts[kind].replace('F',`${fs}px`);
+      LINES.forEach(([kind,text],i)=>{
+        const fs=PW*SIZE[kind]*fit;ctx.font=P.fonts[kind].replace('F',`${fs}px`);
         const parts=wrap(kind==='kicker'?text.toUpperCase():text,maxW);
-        const t0=.16+i*.075,k=clamp((p-t0)/.07);
+        const t0=.16+i*(.3/Math.max(4,LINES.length-1)),k=clamp((p-t0)/.07);
         y+=fs*(kind==='title'?1.7:1.35);
         parts.forEach((ln,j)=>{
           if(j)y+=fs*1.25;
@@ -352,18 +373,23 @@
         });
         if(k>=1)lines++;
         if(kind==='title'&&k>0){ctx.strokeStyle=P.accent;ctx.globalAlpha=.6*fade*k;ctx.lineWidth=Math.max(1,fs*.04);ctx.beginPath();ctx.moveTo(tx0,y+fs*.35);ctx.lineTo(tx0+maxW*.5*k,y+fs*.35);ctx.stroke();ctx.globalAlpha=1}
+        if(kind==='title')y+=fs*.45;   /* aire entre el título subrayado y la receta */
       });
-      el.dataset.lines=String(lines);
+      el.dataset.lines=String(lines);el.dataset.total=String(LINES.length);el.dataset.recipe=LINES[1]?.[1]||'';
+      /* franja libre de la página bajo la receta */
+      const pageB=page('r',0,1)[1],freeT=y+PW*.05,freeH=Math.max(0,pageB-freeT);
       /* los recortables entran en capas, con su sombra, y se apartan al revelar */
-      let placed=0;
+      let placed=0;const boxes=[[tx0,ty0,tx0+maxW,y]];   /* cajas de la receta, los recortables y el sello, para las pruebas */
       st.cuts.forEach((img,i)=>{
-        const [u,v,sz]=(wide?CUT_WIDE:CUT_NARROW)[i%3],side=wide?'l':'r';
         const t0=.08+i*.1,k=easeOut(clamp((p-t0)/.14));
-        if(k>=1)placed++;
         if(k<=0)return;
-        const [ex,ey]=page(side,u,v),D=PW*sz,[dw,dh]=fitImg(img,D);
+        let ex,ey,D;
+        if(wide){const [u,v,sz]=CUT_WIDE[i%3];[ex,ey]=page('l',u,v);D=PW*sz}
+        else{const [u,sz]=CUT_NARROW[i%3];D=Math.min(PW*sz,freeH*.62);ex=page('r',u,0)[0];ey=freeT+freeH*.66}
+        const [dw,dh]=fitImg(img,D);
+        if(k>=1){placed++;if(!wide)boxes.push([ex-dw/2,ey-dh/2,ex+dw/2,ey+dh/2])}
         const from=[[-w*.3,-h*.2],[-w*.2,h*1.3],[w*1.3,-h*.3]][i%3];
-        const par=(p-.5)*(i+1)*BW*.012;
+        const par=(p-.5)*(i+1)*BW*(wide?.012:.004);
         const out=reveal*(i%2?1:-1);
         const x=lerp(from[0],ex,k)+par+out*w*.5,y2=lerp(from[1],ey,k)-reveal*h*.1;
         const rot=lerp((i%2?.9:-.8),[-.12,.08,.18][i%3],k);
@@ -374,13 +400,17 @@
       el.dataset.layers=String(placed);
       /* el sello del secreto */
       if(sealK>0){
-        const [sx,sy]=page('r',.62,.86),fs=PW*.05,th=1-easeOut(sealK);
-        ctx.save();ctx.translate(sx,sy);ctx.rotate(-.18);ctx.scale(1+th*1.5,1+th*1.5);ctx.globalAlpha=sealK*(1-reveal);
-        ctx.font=`800 ${fs}px ${CAPS}`;const sw=ctx.measureText(P.stamp.toUpperCase()).width+fs*1.2;
+        /* siempre entero dentro de la página: en móvil, en la franja que hay entre la receta y los recortables */
+        const th=1-easeOut(sealK),text=STAMP.toUpperCase();let fs=PW*.05;
+        ctx.font=`800 ${fs}px ${CAPS}`;fs*=Math.min(1,PW*.76/(ctx.measureText(text).width+fs*1.2));
+        const sx=page('r',.5,0)[0],sy=wide?freeT+freeH*.5:freeT+freeH*.2;
+        ctx.save();ctx.translate(sx,sy);ctx.rotate(wide?-.12:-.07);ctx.scale(1+th*1.5,1+th*1.5);ctx.globalAlpha=sealK*(1-reveal);
+        ctx.font=`800 ${fs}px ${CAPS}`;const sw=ctx.measureText(text).width+fs*1.2;
+        if(sealK>.95)boxes.push([sx-sw/2,sy-fs*1.1,sx+sw/2,sy+fs*.8]);
         ctx.strokeStyle=P.accent;ctx.lineWidth=Math.max(2,fs*.12);roundRect(ctx,-sw/2,-fs*1.1,sw,fs*1.9,fs*.3);ctx.stroke();
-        ctx.fillStyle=P.accent;ctx.textAlign='center';ctx.fillText(P.stamp.toUpperCase(),0,fs*.25);ctx.restore();
+        ctx.fillStyle=P.accent;ctx.textAlign='center';ctx.fillText(text,0,fs*.25);ctx.restore();
       }
-      el.dataset.sealed=sealK>.95?'1':'0';
+      el.dataset.sealed=sealK>.95?'1':'0';el.dataset.boxes=boxes.map(b=>b.map(Math.round).join()).join(' ');
       /* del libro sale el plato firma */
       el.dataset.revealed=reveal>.95?'1':'0';
       if(reveal>0){
@@ -395,15 +425,15 @@
           ctx.globalAlpha=reveal;ctx.drawImage(dish,px-dw/2,py-dh/2,dw,dh);ctx.globalAlpha=1;
         }
       }
-      veil(ctx,w,h,wide?.6:.2,'8,6,5');
-      if(!wide){const g=ctx.createLinearGradient(0,h*.5,0,h);g.addColorStop(0,'rgba(8,6,5,0)');g.addColorStop(.4,'rgba(8,6,5,.85)');g.addColorStop(1,'rgba(8,6,5,.95)');ctx.fillStyle=g;ctx.fillRect(0,h*.5,w,h*.5)}
+      veil(ctx,w,h,wide?.78:.2,'8,6,5');
+      if(!wide){const g=ctx.createLinearGradient(0,h*.6,0,h);g.addColorStop(0,'rgba(8,6,5,0)');g.addColorStop(.32,'rgba(8,6,5,.72)');g.addColorStop(1,'rgba(8,6,5,.9)');ctx.fillStyle=g;ctx.fillRect(0,h*.6,w,h*.4)}
       vignette(ctx,w,h,.45);
     }
     return {load,paint,beats:[
       {from:0,to:.12,kicker:'Secret Recipe Book',title:'Lo que no se cuenta.',text:'Recetas que pasan de mano en mano.'},
-      {from:.26,to:.56,kicker:'La receta',title:P.beats[0],text:P.beats[1]},
+      {from:.26,to:.56,kicker:'La receta',title:own?'Así se hace en casa.':P.beats[0],text:own?'Del cuaderno a tu mesa.':P.beats[1]},
       {from:.62,to:.74,kicker:'El secreto',title:'Sellado. Hasta hoy.',text:'Ahora, en la carta.'},
-      {from:.9,to:1.01,kicker:opts.brand,title:'Ven a probarla.',text:'El plato firma de la casa: en sala, con reserva o a domicilio.',cta:true}
+      {from:.9,to:1.01,kicker:opts.brand,title:'Ven a probarla.',text:own?'Te espera en la carta de la casa.':'El plato firma de la casa: en sala, con reserva o a domicilio.',cta:true}
     ]};
   }
 

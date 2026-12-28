@@ -3788,6 +3788,42 @@
     "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
    },
    {
+    "id": "heroes-wow-lote6-mesa-abuela-webp",
+    "es": "Mesa vacía de roble con harina",
+    "en": "Empty oak table with flour",
+    "file": "assets/heroes-wow/lote6/mesa-abuela.webp",
+    "sha256": "0d736c64def4f9ecd9006e1f8e827723948c0efc79fea1102f174ec62142f616",
+    "motor": "heroes-wow",
+    "origen": "motor",
+    "job": "f07f7f6d-fad9-4f47-9388-753d58dec859",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
+   },
+   {
+    "id": "heroes-wow-lote6-mesa-grimorio-webp",
+    "es": "Encimera vacía de pizarra",
+    "en": "Empty slate worktop",
+    "file": "assets/heroes-wow/lote6/mesa-grimorio.webp",
+    "sha256": "d33157d45a749eb2f75b4286b91288366e1f418b602bf532d88840f35535c147",
+    "motor": "heroes-wow",
+    "origen": "motor",
+    "job": "dd7fd00f-c2cf-41fe-aa3a-1f787bbb48e1",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
+   },
+   {
+    "id": "heroes-wow-lote6-mesa-milenario-webp",
+    "es": "Mesa vacía de nogal con vela",
+    "en": "Empty walnut table with candle",
+    "file": "assets/heroes-wow/lote6/mesa-milenario.webp",
+    "sha256": "5567f2f1a071d5f80f0c54fe638072bb61b423839a322014a3c1c1e47eb576f6",
+    "motor": "heroes-wow",
+    "origen": "motor",
+    "job": "2c73bb2d-ae56-4e29-baab-942fd8b84cad",
+    "modelo": "nano_banana_pro",
+    "procedencia": "assets/heroes-wow/lote6/PROVENANCE.md"
+   },
+   {
     "id": "heroes-wow-lote6-mil-1-webp",
     "es": "Recortable · grabado de romero y tomillo",
     "en": "Cut-out · rosemary and thyme engraving",
@@ -4032,7 +4068,7 @@
     "es": "Libro abuela (miniaturas)",
     "en": "Libro abuela (miniaturas)",
     "file": "assets/heroes-wow/miniaturas/libro-abuela.webp",
-    "sha256": "5d58934265d8e7739cfc9fc49da65dca07ea76bf2a1baea3678a42914f2cb3b5",
+    "sha256": "dfa3a6af9c84da8ffe3231fabfcf84f1190d93c25fc88031be467034d5caa783",
     "motor": "heroes-wow",
     "origen": "motor"
    },
@@ -4041,7 +4077,7 @@
     "es": "Libro grimorio (miniaturas)",
     "en": "Libro grimorio (miniaturas)",
     "file": "assets/heroes-wow/miniaturas/libro-grimorio.webp",
-    "sha256": "a6328940c28f3b18ad3d4c2e64669d3ae37a8d96b5f941ee9d5a9d5bad01462b",
+    "sha256": "1622d28c9fbd1d4b676988662e2aef6972fe0ff2aa1e1507f216cbbf18bdcb43",
     "motor": "heroes-wow",
     "origen": "motor"
    },
@@ -4050,7 +4086,7 @@
     "es": "Libro milenario (miniaturas)",
     "en": "Libro milenario (miniaturas)",
     "file": "assets/heroes-wow/miniaturas/libro-milenario.webp",
-    "sha256": "4caeb3d541936f9e5bed7d4d908b4240ce60e070c07b8f51792d40604d67a97f",
+    "sha256": "b4a1302ad5bd7f50de5ce3f31d30119a479eece965dccb4366ba5448da64231f",
     "motor": "heroes-wow",
     "origen": "motor"
    },
@@ -6290,6 +6326,140 @@
     "procedencia": "assets/biblioteca/home-comercial/PROVENANCE.md"
    }
   ],
+  "katana-viva": [
+   {
+    "id": "katana-viva-barra-omakase-noche",
+    "es": "Barra de madera de noche, vacía",
+    "en": "Empty wooden bar at night",
+    "file": "assets/biblioteca/katana-viva/barra-omakase-noche.webp",
+    "sha256": "60dd72ff4e246e1c8c139be1aac56d628d410d0b09637c4a0ecfbf6da0693fd5",
+    "origen": "biblioteca",
+    "job": "32d106cb-a413-484a-aef0-156e7f4ab889",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-barra-omakase-maestro",
+    "es": "Maestro de cocina tras la barra, con una katana envainada",
+    "en": "Master chef behind the bar with a sheathed katana",
+    "file": "assets/biblioteca/katana-viva/barra-omakase-maestro.webp",
+    "sha256": "4d546650f0bcfc2e7b097e3fe223637e0c6b42f34f9fac335dabb1cae6724c8d",
+    "origen": "biblioteca",
+    "job": "89e1f86f-091f-4540-9c21-653fdff02d19",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-puesto-neon-lluvia",
+    "es": "Puesto de calle bajo la lluvia, con neón y sin rótulos",
+    "en": "Street stall in the rain, neon without lettering",
+    "file": "assets/biblioteca/katana-viva/puesto-neon-lluvia.webp",
+    "sha256": "6bbd8330d2e3792a5c53d867a8c1e841ed508ae1708c3e6efc42e7cf4ccae871",
+    "origen": "biblioteca",
+    "job": "5fdabe78-14d9-4307-bcd1-f3c571dcc09f",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-puesto-neon-cocinero",
+    "es": "Persona de cocina con capucha y mascarilla negras, con palillos largos",
+    "en": "Cook in black hood and mask holding long chopsticks",
+    "file": "assets/biblioteca/katana-viva/puesto-neon-cocinero.webp",
+    "sha256": "4ed8bb99ef886057a115d505fe307a711072180660d687f6e00fdcbf2c95cd39",
+    "origen": "biblioteca",
+    "job": "0605e940-e6e3-4268-a5da-436326a4216a",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-katana-acero",
+    "es": "Katana de acero (recorte)",
+    "en": "Steel katana (cutout)",
+    "file": "assets/biblioteca/katana-viva/katana-acero.webp",
+    "sha256": "07e12d48fec16863cd4da16cff01011bab25d59ae125da40f19655c8dedac65b",
+    "origen": "biblioteca",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-cuchillo-yanagiba",
+    "es": "Cuchillo yanagiba de cocina (recorte)",
+    "en": "Yanagiba kitchen knife (cutout)",
+    "file": "assets/biblioteca/katana-viva/cuchillo-yanagiba.webp",
+    "sha256": "c7bf5e76377bc12abc3f34a5caf9a659963c57894ec36ac88a2fe4f0c2bd8fe8",
+    "origen": "biblioteca",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-estrella-acero",
+    "es": "Estrella de acero de cuatro puntas (recorte)",
+    "en": "Four-pointed steel star (cutout)",
+    "file": "assets/biblioteca/katana-viva/estrella-acero.webp",
+    "sha256": "7ce39f0b464dcaca806f3e41e5fa45ec91c753012a7d5476d77e41b10f60dc22",
+    "origen": "biblioteca",
+    "job": "da7c4123-6bda-4510-8986-3db2af4671ee",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-lomo-salmon-crudo",
+    "es": "Lomo de salmón crudo (recorte)",
+    "en": "Raw salmon loin (cutout)",
+    "file": "assets/biblioteca/katana-viva/lomo-salmon-crudo.webp",
+    "sha256": "95d068050cbe399be42c28b07738a0590ecb723e19c220e882ad4a7ce4755a24",
+    "origen": "biblioteca",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-chashu-entero",
+    "es": "Panceta de cerdo enrollada y asada, entera (recorte)",
+    "en": "Whole rolled braised pork belly (cutout)",
+    "file": "assets/biblioteca/katana-viva/chashu-entero.webp",
+    "sha256": "d9af31e16c8de575b3d66e0939db99c3f5f9e1e2d9f3fc3a6f84c9184e13d003",
+    "origen": "biblioteca",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-cebolletas-manojo",
+    "es": "Manojo de cebolletas (recorte)",
+    "en": "Bunch of spring onions (cutout)",
+    "file": "assets/biblioteca/katana-viva/cebolletas-manojo.webp",
+    "sha256": "ce9d4b37a3040f9cedc5fd4856150e7b6742c0e63bc15e7d1e2485c2dacb3eaa",
+    "origen": "biblioteca",
+    "job": "6cf17838-e8df-4ddb-aeb7-c72b91966c9c",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-vapor-real",
+    "es": "Vapor sobre negro",
+    "en": "Steam on black",
+    "file": "assets/biblioteca/katana-viva/vapor-real.webp",
+    "sha256": "0598cdb0a1d3532665c43060bcb674e711145655330e9f98a429d8598852ec50",
+    "origen": "biblioteca",
+    "job": "79195cf5-a482-4122-ad34-6e855247ade8",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   },
+   {
+    "id": "katana-viva-llama-real",
+    "es": "Llama sobre negro",
+    "en": "Flame on black",
+    "file": "assets/biblioteca/katana-viva/llama-real.webp",
+    "sha256": "f5e485574d4e214e76762ade77d6598554d41a32df2924d6fdc0dfc914937318",
+    "origen": "biblioteca",
+    "job": "79195cf5-a482-4122-ad34-6e855247ade8",
+    "modelo": "nano_banana_2",
+    "procedencia": "assets/biblioteca/katana-viva/PROVENANCE.md"
+   }
+  ],
   "momentos-antojo": [
    {
     "id": "momentos-antojo-plato-con-migas",
@@ -7167,6 +7337,39 @@
    "sha256": "ba16b7cc24f0fbcb433a712a96d0d4315632dd8e8826a5e4cf43a6a766a30250",
    "origen": "biblioteca",
    "job": "68fe7d38-28f5-4d2d-9510-84af29d29244",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
+  },
+  {
+   "id": "sonidos-corte-katana-suave",
+   "es": "Un corte suave de cuchillo, muy limpio",
+   "en": "One clean soft knife slice",
+   "file": "assets/biblioteca/sonidos/corte-katana-suave.mp3",
+   "sha256": "28e9ae9d062d8e890bf7ee9503ceead9532cd9de3f8d0b12bb4a0b556cb1eda0",
+   "origen": "biblioteca",
+   "job": "b9d5d52f-113c-4837-8c8e-634941f1202e",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
+  },
+  {
+   "id": "sonidos-vapor-ramen",
+   "es": "Vapor al destapar un caldo",
+   "en": "Steam from an opened broth",
+   "file": "assets/biblioteca/sonidos/vapor-ramen.mp3",
+   "sha256": "ace4d5bc301681840f4a1a2178362086a6dbee5657a80a25cf4f615af1436ff8",
+   "origen": "biblioteca",
+   "job": "51c7d7d5-b68d-4134-873e-43642ee9b91e",
+   "modelo": "seed_audio",
+   "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
+  },
+  {
+   "id": "sonidos-sello-estrella",
+   "es": "Un toque seco de acero en madera",
+   "en": "A dry tap of steel on wood",
+   "file": "assets/biblioteca/sonidos/sello-estrella.mp3",
+   "sha256": "5093e9ecf4f094da38ca290e93a85a497d81707f91661c24259565945cc1c822",
+   "origen": "biblioteca",
+   "job": "da03c42f-7017-41ca-8451-de1da228abc2",
    "modelo": "seed_audio",
    "procedencia": "assets/biblioteca/sonidos/PROVENANCE.md"
   }

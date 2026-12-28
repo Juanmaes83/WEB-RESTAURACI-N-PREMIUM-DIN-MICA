@@ -4,7 +4,7 @@ Encargo: orden de Juan del 25/12/2026 15:31 (en el chat y en el buzón de Muse):
 
 El lote 1 (Portal QR, Levitating Banquet y Pizza Cyclone) está fusionado y descrito en [HEROES-WOW.md](HEROES-WOW.md).
 
-**En el Studio y en la portada (26/12, en borrador):** los 19 heroes se pueden elegir en la pestaña «Hero de portada» del Studio y montar en la portada pública, dormidos con el mismo interruptor. Ver [HERO-EN-STUDIO.md](HERO-EN-STUDIO.md).
+**En el Studio y en la portada (fusionado en #338; «Personaliza tu portada», en #366, el 28/12):** los 19 heroes se pueden elegir en la pestaña «Hero de portada» del Studio y montar en la portada pública, dormidos con el mismo interruptor. Ver [HERO-EN-STUDIO.md](HERO-EN-STUDIO.md).
 
 **Reglas de cada lote**
 - Va en su propia rama y su propia PR, con sus ficheros: `heroes-wow-loteN.js`, `heroes-wow-loteN.html`, `tests/heroes-wow-loteN-e2e.mjs` y `.github/workflows/heroes-wow-loteN.yml`.
@@ -192,6 +192,7 @@ Página de ensayo `heroes-wow-lote6.html`, con `noindex`. Admite `?hero=acuario|
 | **Secret Recipe Book** | Cocina tradicional, recetas de familia, alta cocina | Un libro abierto a pantalla completa. Entran tres recortables en capas, con su sombra, y la receta se escribe línea a línea con una punta de pluma. Se sella el secreto, las capas se apartan y del libro sale el plato firma, con tres llamadas: carta, reserva y pedido. Es un motor con tres pieles (`data-preset`). **Milenario:** códice de pergamino, grabados de hierbas y de olla al fuego, lacre, serif clásica y manuscrita; plato, cordero al horno. **Abuela:** cuaderno de rayas con harina, polaroid de manos amasando, flores secas, ficha con washi, máquina de escribir y letra de mano; plato, croquetas. **Grimorio:** libro negro con cantos dorados, grabado de cacao en oro, sello alquímico, llave, capitulares doradas; plato, coulant. |
 
 - **Datos de ensayo:** las etiquetas de origen y las recetas son ficticias y se configuran por restaurante (`media.acuario.origin`, `media.huerta.origin`, `media.huerta.producer`, `media.libro.presets`). Las tipografías son del sistema, sin descargas.
+- **Revisión del 28/12 (Juan vio la imagen mal en Abuela y Milenario):** la mesa llena la pantalla, sin bandas negras (tres mesas nuevas a juego, `mesa-*.webp`). La receta y el plato servido son el mismo: sale de la carta del local, con su nombre y su descripción, sin cantidades, tiempos ni años inventados. En móvil, los recortables y el sello van en la franja libre bajo la receta: no la tapan ni se salen de la pantalla. Una receta larga encoge la letra.
 - **Móvil:** escena arriba y textos abajo, sin desbordes. Con cinco escenas, el menú va en una sola fila que se desliza, con un estilo propio de la página que no cambia `heroes-wow.css`. En el libro se ve solo la página derecha.
 - **Movimiento reducido:** composición final quieta, con su llamada a la acción.
 

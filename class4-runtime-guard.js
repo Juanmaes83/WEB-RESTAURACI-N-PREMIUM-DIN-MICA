@@ -213,6 +213,7 @@
     if(cfg('modules.heroPortada.hero'))loadHeroPortada();
     if(cfg('modules.menuStack.enabled')===true)loadMenuStack();
     if(cfg('modules.cartaPop.enabled')===true)loadCartaPop();
+    if(cfg('modules.katana.enabled')===true)loadKatana();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
     if(Object.values(cfg('modules.momentos')||{}).some(p=>p?.enabled===true))loadMomentos();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
@@ -636,7 +637,23 @@
     await script('carta-pop-studio.js','cartaPopStudioRuntime');
   })().catch(()=>{cartaPopStudioPromise=null});
 
-  /* Momentos (27/12): las piezas de los lotes 1 a 5 con los datos del local. DORMIDO. Sin ninguna pieza
+  /* Katana Viva (28/12): la portada «El Corte del Samurái» y la «Carta Ninja». DORMIDA. Sin `modules.katana.enabled` no se
+     descarga nada; con él, katana-viva.js pregunta a katana-status y solo con KATANA_TEST (nunca en Producción) la monta.
+     En localhost no se pregunta. Ver docs/KATANA-VIVA.md. */
+  let katanaPromise=null,katanaStudioPromise=null;
+  const loadKatana=()=>katanaPromise??=script('katana-viva.js','katanaRuntime')
+    .catch(e=>{katanaPromise=null;console.error('[progressive] katana',e)});
+  const loadKatanaStudio=()=>katanaStudioPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'katana-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await loadKatana();await window.KatanaViva.withMenu();
+    await script('katana-viva-studio.js','katanaStudioRuntime');
+  })().catch(()=>{katanaStudioPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadKatanaStudio()},true);
+
+  /* Momentos (27/12): las piezas de los lotes 1 a 6 con los datos del local. DORMIDO. Sin ninguna pieza
      puesta en `modules.momentos` no se descarga nada; con alguna, momentos-web.js pregunta a heroes-status y solo con
      HEROES_WOW_TEST (nunca en Producción) la monta. En localhost no se pregunta. Ver docs/MOMENTOS-EN-STUDIO.md. */
   let momentosPromise=null,momentosStudioPromise=null;

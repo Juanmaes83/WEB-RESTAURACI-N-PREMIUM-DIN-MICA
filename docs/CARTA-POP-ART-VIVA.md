@@ -112,3 +112,5 @@ Tiempo hasta el primer plato abierto, y de plato abierto a pedido o reserva. Est
 - Fluidez en móviles modestos. En este equipo, sin tarjeta gráfica y a 1440 px, la mediana al abrir un plato es de unos 17 ms por fotograma; en Gourmet, uno de cada veinte llega a 50 ms.
 - Que el movimiento venda más: no hay datos.
 - Las letras vienen de Google Fonts, como en el resto de la web. Si no cargan, se ve con una letra de reserva.
+
+**Corregido el 27/12.** Si el proyecto cambiaba con el panel abierto (carga lenta o «Deshacer»), el panel seguía enseñando lo anterior. Ahora se repinta, con su prueba.

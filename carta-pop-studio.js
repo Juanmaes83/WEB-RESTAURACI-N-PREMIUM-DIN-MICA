@@ -31,11 +31,15 @@
   #studio .cps[data-family=premium] .cps-cat{grid-template-columns:1fr auto}
   @media (max-width:560px){#studio .cps .cps-skins{grid-template-columns:1fr}#studio .cps .cps-cat{grid-template-columns:1fr auto}#studio .cps .cps-cat>:first-child{grid-column:1/-1}}`;
   const state=()=>CP.settings(C()?.get('modules.cartaPop'));
+  /* lo que enseña el panel: si el proyecto cambia por otro lado (llega tarde, se deshace), se vuelve a pintar */
+  let drawn='';
+  const key=()=>JSON.stringify([C()?.get('modules.cartaPop'),C()?.get('projectId'),C()?.get('dishes')]);
   const save=patch=>{const {textOnly,...now}=state();C()?.set('modules.cartaPop',{...now,...patch});render();clearTimeout(timer);timer=setTimeout(preview,250)};
   const check=(key,label,on,fn)=>{const l=el('label'),i=el('input');i.type='checkbox';i.checked=on;i.dataset.cps=key;i.addEventListener('change',()=>fn(i.checked));l.append(i,label);return l};
   const select=(key,label,opts,value,fn)=>{const l=el('label'),s=el('select');s.dataset.cps=key;opts.forEach(([v,t])=>s.append(new Option(t,v)));s.value=value;s.addEventListener('change',()=>fn(s.value));if(typeof label==='string')l.append(label,s);else{s.setAttribute('aria-label',label.aria);l.append(s)}return l};
   function render(){
     if(!panel)return;
+    drawn=key();
     const s=state(),prem=CP.SKINS[s.skin].family==='premium',M=CP.model(C()?.snapshot?.()||{},s),box=panel.querySelector('.cps-form'),act=document.activeElement?.dataset?.cps;
     box.replaceChildren();panel.dataset.family=CP.SKINS[s.skin].family;
     const r1=el('div','cps-row');r1.append(check('enabled','Usar esta carta en mi web',s.enabled,v=>save({enabled:v})));box.append(r1);
@@ -100,6 +104,7 @@
     panel.append(intro,el('p','cps-note','En ensayo: solo se ve en esta Preview. En Producción tu web sigue con la carta de siempre aunque esté marcada.'),tools,stage,el('div','cps-form'),el('div','cps-report'));
     scroll.append(panel);btn=el('button','','Carta Viva');btn.type='button';btn.dataset.panel='carta-pop';nav.append(btn);btn.addEventListener('click',show);
     addEventListener('resize',()=>{if(!panel.hidden)size()});
+    document.addEventListener('restaurant:config-applied',()=>{if(!panel.hidden&&drawn!==key()){render();clearTimeout(timer);timer=setTimeout(preview,250)}});
     document.documentElement.dataset.cartaPopStudio='ready';return true;
   }
   window.RestaurantCartaPopStudio=Object.freeze({show,render,get frame(){return frame}});
