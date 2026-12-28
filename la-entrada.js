@@ -36,12 +36,12 @@
   /* ───────── el papel y el estilo que elige el local ─────────
      `lum` es la luminancia de lo más claro y lo más oscuro del papel: con ella se comprueba que todo se lee (4,5 a 1). */
   const PAPERS={
-    algodon:{img:'papel.webp',tone:'#e3dcd0',lum:[.63,.8],ink:'#241a12',soft:'#5c4936',red:'#a32a18',green:'#23614a',fibre:'#fffaf0'},
-    kraft:{img:'papel-kraft.webp',tone:'#b7956e',lum:[.26,.39],ink:'#1d120a',soft:'#2c1c10',red:'#4d0d05',green:'#032517',fibre:'#e2c8a6'},
-    negra:{img:'papel-negra.webp',tone:'#2e2c2a',lum:[.02,.03],ink:'#f3eadb',soft:'#cbbfab',red:'#ff9d86',green:'#9fe0bd',fibre:'#8b857b',dark:true},
-    lino:{img:'papel-lino.webp',tone:'#ebe2d1',lum:[.55,.955],ink:'#241a12',soft:'#54422f',red:'#96220f',green:'#1d5741',fibre:'#fffdf6'},
-    verjurado:{img:'papel-verjurado.webp',tone:'#f3ebd9',lum:[.7,.95],ink:'#241a12',soft:'#5c4936',red:'#a32a18',green:'#23614a',fibre:'#fffdf4'},
-    pergamino:{img:'papel-pergamino.webp',tone:'#e7d0aa',lum:[.53,.755],ink:'#2a1a0c',soft:'#523c22',red:'#8a1c0b',green:'#174f39',fibre:'#fff3d6'}
+    algodon:{img:'papel.webp',tone:'#e8dfcc',lum:[.61,.88],ink:'#241a12',soft:'#5c4936',red:'#a32a18',green:'#23614a',fibre:'#fffaf0'},
+    kraft:{img:'papel-kraft.webp',tone:'#bc9564',lum:[.27,.39],ink:'#1d120a',soft:'#2c1c10',red:'#4d0d05',green:'#032517',fibre:'#e2c8a6'},
+    negra:{img:'papel-negra.webp',tone:'#33312d',lum:[.018,.054],ink:'#f3eadb',soft:'#cbbfab',red:'#ff9d86',green:'#9fe0bd',fibre:'#8b857b',dark:true},
+    lino:{img:'papel-lino.webp',tone:'#e9dfc7',lum:[.58,.925],ink:'#241a12',soft:'#54422f',red:'#96220f',green:'#1d5741',fibre:'#fffdf6'},
+    verjurado:{img:'papel-verjurado.webp',tone:'#eee4cf',lum:[.66,.9],ink:'#241a12',soft:'#5c4936',red:'#a32a18',green:'#23614a',fibre:'#fffdf4'},
+    pergamino:{img:'papel-pergamino.webp',tone:'#e4cea1',lum:[.52,.75],ink:'#2a1a0c',soft:'#523c22',red:'#8a1c0b',green:'#174f39',fibre:'#fff3d6'}
   };
   const TYPES={cartel:'"Anton","Impact","Arial Narrow",sans-serif',clasica:'"Playfair Display",Georgia,serif',mano:'"Caveat","Segoe Print","Bradley Hand",cursive'},EDGES=['agujeros','rayas','sierra'],HIDE=['personas','nombre','referencia','cumple'];
   const line=(v,n)=>typeof v==='string'?txt(v).slice(0,n):'';
