@@ -6,6 +6,8 @@ on:
       - 'supabase/checks/restaurant_public_release.sql'
       - 'supabase/candidates/restaurant_revision_log.sql'
       - 'supabase/candidates/restaurant_project_roles.sql'
+      - 'supabase/candidates/restaurant_project_roles_reviewed.*.sql'
+      - 'tests/restaurant-roles-migration-pg.mjs'
       - 'supabase/checks/restaurant_revision_log.sql'
       - 'supabase/checks/restaurant_project_roles.sql'
       - '.github/workflows/preview-revisions.yml'
@@ -19,7 +21,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: supabase
+          sparse-checkout: |
+            supabase
+            tests
       - name: Prepare disposable PostgreSQL databases
         run: |
           sudo systemctl start postgresql
@@ -34,3 +38,11 @@ jobs:
         run: sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d restaurant_roles_test -f /tmp/restaurant-qa/supabase/checks/restaurant_project_roles.sql
       - name: Test anonymous access and rollback by restaurant
         run: sudo -u postgres psql -X -v ON_ERROR_STOP=1 -d restaurant_roles_test -f /tmp/restaurant-qa/supabase/checks/restaurant_public_release.sql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the reviewed migration that would be applied (up, roles, media names, exact rollback)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save @electric-sql/pglite@0.6.3
+          node tests/restaurant-roles-migration-pg.mjs
