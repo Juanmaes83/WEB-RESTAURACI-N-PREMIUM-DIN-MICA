@@ -33,7 +33,7 @@ Recuentos leídos el 28/12 por la tarde. Vuelve a mirarlos: `gh pr checks <núme
 3. **F5 · La rueda de los años.** Fotos autorizadas por año en Historia, con selector y lista además del giro. Sin año no se inventa una fecha. Teclado.
 4. **F6 · El tocadiscos de las noches.** Cada portada, una noche de Class 23. Empieza en silencio. Al cambiar de disco, parar el anterior y liberar el reproductor. Sin audio se siguen viendo los recuerdos.
 5. **Cajas take away personalizables** (encargo nuevo de Juan). Desayuno, pizza, restaurante y asiática, con logo, nombre, datos comerciales, QR y colores. Plan completo en `docs/CAJAS-TAKE-AWAY.md`, en la rama de F3.
-6. **El pasillo de los recuerdos.** Propuesto a Juan a partir del repositorio público `Motionsites-AI/ghost-gallery` (licencia MIT). **No empezar sin su sí.** Sería otra forma de ver los recuerdos de Class 23: un pasillo con fotos en las paredes, lista, teclado y móvil. Solo fotos autorizadas y publicaciones elegidas por el local.
+6. **El pasillo de los recuerdos.** Aprobado por Juan para la cola el 28/12. Otra forma de ver los recuerdos de Class 23. Plan en [`PASILLO-DE-LOS-RECUERDOS.md`](PASILLO-DE-LOS-RECUERDOS.md).
 7. Marketing y empresa: más adelante y nunca en este repositorio.
 
 La lista detallada de las piezas está en `docs/LOTES-C-F.md`, en la rama `escaparates/lote-c-taller`.
@@ -116,4 +116,4 @@ Variables de Preview puestas, una por rama: `VIDEO_PLATOS_TEST`, `ENTRADA_CUERDA
 
 ## 8. Mensaje para pegar en la cuenta nueva
 
-> Continúas el desarrollo de Food Studio. Abre el repositorio `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`, rama `escaparates/lote-f4-sumiller`, y lee entero `docs/HANDOFF-28-12-TARDE.md`. Comprueba el estado real de los PR #372 a #379. Después sigue el punto 2 en orden: arregla los fallos, termina F4, F5 y F6 y haz las cajas take away. Una rama y un PR en borrador por pieza, con pruebas, capturas, vídeo y documentación. No fusiones nada sin Muse y mi OK visual. Háblame en español y con frases cortas.
+> Continúas el desarrollo de Food Studio. Abre el repositorio `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`, rama `escaparates/lote-f4-sumiller`, y lee entero `docs/HANDOFF-28-12-TARDE.md`. Comprueba el estado real de los PR #372 a #379. Después sigue el punto 2 en orden: arregla los fallos, termina F4, F5 y F6, haz las cajas take away y después el pasillo de los recuerdos. Una rama y un PR en borrador por pieza, con pruebas, capturas, vídeo y documentación. No fusiones nada sin Muse y mi OK visual. Háblame en español y con frases cortas.
