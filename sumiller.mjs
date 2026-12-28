@@ -69,8 +69,8 @@ export async function start({root=document.getElementById('app'),loc=location,fe
   root.replaceChildren(h('div',{class:'sm'},scene,panel));scene.append(bar);const shelf=cellar(scene);
   const left=()=>D.wines.filter(w=>fits(w,a)),label=(k,v)=>k==='food'?t(FOOD[v]):k==='body'?t(BODY[v][0]):v==='copa'?t('Por copas'):v==='sin'?t('Sin tope'):t('Hasta {p} la botella',{p:money(v)});
   /* cada paso queda en el historial del navegador: «Atrás» devuelve la pregunta anterior con lo que ya habías contestado */
-  const save=push=>{const s={sumiller:{a,step,depth}};push?hist.pushState(s,''):hist.replaceState(s,'')};
-  function go(next,{push=true,focus=true}={}){if(push)depth++;step=next;save(push);if(next==='fin')finish(focus);else{seq++;R=null;ask(focus)}}
+  const save=push=>{const s={sumiller:{a,step,depth}};/* Safari corta a los 100 cambios en 30 segundos: sin sitio en el historial se sigue igual, solo que «Atrás» salta ese paso */try{push?hist.pushState(s,''):hist.replaceState(s,'');return true}catch{return false}};
+  function go(next,{push=true,focus=true}={}){if(push)depth++;step=next;if(!save(push)&&push)depth--;if(next==='fin')finish(focus);else{seq++;R=null;ask(focus)}}
   const answer=(k,v)=>{a={...a,[k]:v};save(false);/* la pregunta recuerda lo marcado, por si vuelves */go(steps().find(s=>a[s]==null)||'fin')};
   const again=()=>{a={};go('food')};
   addEventListener('popstate',e=>{const s=e.state?.sumiller;if(!s)return;const x=answers(s.a);a=Object.fromEntries(Object.entries(x).filter(([,v])=>v!=null));depth=s.depth||0;go(steps().includes(s.step)?s.step:'fin',{push:false})});

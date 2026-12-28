@@ -46,7 +46,7 @@ node tests/sumiller.mjs
 node --import ./tests/support/local-resources.mjs tests/sumiller-e2e.mjs      # MOTOR=webkit para el motor de Safari
 ```
 
-13 de reglas y servidor; 24 en Chromium. El motor de Safari se prueba en GitHub.
+13 de reglas y servidor; 25 en Chromium. El motor de Safari se prueba en GitHub.
 
 ## Falta
 
