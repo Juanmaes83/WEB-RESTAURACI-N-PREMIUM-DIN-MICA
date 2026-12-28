@@ -96,7 +96,7 @@
     for(const [b,d,t] of [[prev,-1,'Recuerdos anteriores'],[next,1,'Más recuerdos']]){b.type='button';say(()=>b.setAttribute('aria-label',tr(t)));b.append(el('span','',d<0?'‹':'›'));b.addEventListener('click',()=>scroll.scrollBy({left:d*scroll.clientWidth*.72,behavior:still.matches?'auto':'smooth'}));node.append(b)}
 
     /* ───────── medidas ───────── */
-    const L={W:0,card:0,gap:0,y:0,rope:0,tile:0,dpr:1};let S=[],tile=null,texture=null,frame=0,alive=true,seen=false,last=0,sx=0,sv=0,calm=0,measuring=0,glide=0,far=0,hold=null,jump=0;
+    const L={W:0,card:0,gap:0,y:0,rope:0,tile:0,dpr:1};let S=[],tile=null,texture=null,frame=0,alive=true,seen=false,last=0,sx=0,sv=0,calm=0,measuring=0,glide=0,far=0,hold=null,jump=0,tries=0;
     const N=41;
     const drag={moved:false};
     function measure(){if(!measuring&&alive)measuring=root.requestAnimationFrame(()=>{measuring=0;if(alive)layout()})}
@@ -109,6 +109,7 @@
       line.style.width=width+'px';
       const canvas=el('canvas','lc-rope');
       canvas.setAttribute('aria-hidden','true');
+      canvas.addEventListener('contextrestored',()=>{if(alive&&S[0]?.c===canvas){retile();paint(true)}});
       const sag=Math.min(W*.075,L.card*.39);
       const H=L.y+sag+L.card*.26;
       canvas.width=Math.round(W*L.dpr);canvas.height=Math.round(H*L.dpr);
@@ -131,6 +132,8 @@
       if(!texture)return;const h=Math.max(8,Math.round(L.rope/.75*L.dpr)),w=h*2;tile=tile||el('canvas');let src=texture,sw=texture.naturalWidth,sh=texture.naturalHeight;
       while(sh>h*2){const t=el('canvas');t.width=sw=Math.round(sw/2);t.height=sh=Math.round(sh/2);t.getContext('2d').drawImage(src,0,0,sw,sh);src=t}
       tile.width=w;tile.height=h;const x=tile.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
+      /* Safari, a veces, devuelve la textura en blanco (28/12, visto en el Mac de GitHub): se comprueba, la cuerda sale lisa y se vuelve a intentar */
+      if(x.getImageData(w>>1,h>>1,1,1).data[3]<200){tile=null;if(tries++<4)root.setTimeout(()=>{if(alive&&S.length){retile();paint(true)}},250*tries)}else tries=0;
     }
     function draw(s){
       s.d.set(s.u);s.drawn++;const x=s.c.getContext('2d'),d=L.dpr,P=[];x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s.w,s.H);
@@ -139,7 +142,8 @@
         P.push([i/M*s.w,L.y+.5*(2*p1+(p2-p0)*f+(2*p0-5*p1+4*p2-p3)*f*f+(3*p1-p0-3*p2+p3)*f*f*f)])}
       /* sombra en la pared: luz de tarde desde arriba a la izquierda */
       x.lineCap='butt';x.lineJoin='round';for(const [w,a] of [[2.1,.05],[1.5,.07],[.95,.1]]){x.beginPath();P.forEach(([px,py],i)=>x[i?'lineTo':'moveTo'](px+L.rope*.5,py+L.rope*1.15));x.lineWidth=L.rope*w;x.strokeStyle=`rgba(58,36,14,${a})`;x.stroke()}
-      if(!tile){x.beginPath();P.forEach(([px,py],i)=>x[i?'lineTo':'moveTo'](px,py));x.lineWidth=L.rope;x.strokeStyle='#a57c4b';x.stroke();return}
+      /* debajo de la textura siempre hay una cuerda lisa, algo más fina: pase lo que pase con la textura, las fotos nunca cuelgan de nada */
+      x.beginPath();P.forEach(([px,py],i)=>x[i?'lineTo':'moveTo'](px,py));x.lineWidth=L.rope*(tile?.66:1);x.strokeStyle='#a57c4b';x.stroke();if(!tile)return;
       let run=s.x*d%tile.width;const th=tile.height/d;
       for(let i=0;i<M;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],len=Math.hypot(bx-ax,by-ay),an=Math.atan2(by-ay,bx-ax);x.save();x.translate(ax,ay);x.rotate(an);
         let left=len*d+1.2,pos=0;while(left>0){const o=run%tile.width,w=Math.min(left,tile.width-o);x.drawImage(tile,o,0,w,tile.height,pos/d,-th/2,w/d,th);pos+=w;left-=w;run+=w}

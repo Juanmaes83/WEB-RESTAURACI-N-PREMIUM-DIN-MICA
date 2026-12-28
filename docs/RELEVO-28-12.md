@@ -36,20 +36,25 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 ## 4. Hecho hasta hoy, en resumen
 - **Fusionado en `main` y dormido:** 19 portadas, Carta Viva (4 estilos), Momentos (7 lotes), Katana Viva, home comercial, Studio en el móvil, cierre del alta por foto, configurador de platos, reservas por la web, alta por QR del club, atención y fichas «En desarrollo».
 - **Facturación:** probada en Stripe de prueba. Sin cobros reales.
-- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», en la PR 371.
 
 ## 5. En marcha ahora
-**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Cuerda en revisión parcial, ver el último apartado de LA-CUERDA-Y-LA-ENTRADA.md.
+**Lo primero en la cola:** fusionar los lotes B a F, una pieza a una y en verde. Juan dio el OK visual a las diez el 28/12 y decidió no esperar a Muse. Todo lo que falta está en el documento único, [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
 
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido y probado, dormido. Rama `escaparates/lote-b-entrada-cuerda`, PR 372, en borrador, apoyada en la del lote A. Probado también en su Preview real. **OK visual de Juan: sí (28/12)** | Cuando se fusione el A: traer `main`, apuntar la PR a `main` y dejar correr sus comprobaciones. Después, auditoría de Muse. Al fusionar, borrar `ENTRADA_CUERDA_TEST` de la Preview de la rama |
-| **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
-| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
-| **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
-| **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
+| **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), dormido. Detalle en [`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md) | Verlo en móviles de verdad |
+| **A, segunda entrega** · Vídeos para redes: duración, portada y música | En la PR 373, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **B** · La Entrada y La Cuerda de la Casa | **Fusionado en `main` el 28/12** (PR 372, `bbbaca3`), dormido. Detalle en [`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md) | Verlo en móviles de verdad |
+| **C** · Taller de Animaciones, el único sitio donde se permite el dibujo | En la PR 374, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | En la PR 375, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **E** · La Pantalla del Local y Mientras Esperas | En la PR 376, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F1** · Pregúntale a tu restaurante | En la PR 377, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F2** · El carné vivo | En la PR 378, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F3** · La caja que se abre | En la PR 379, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F4** · El sumiller de tres preguntas | En la PR 380, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F5** · La rueda de los años | En la PR 381, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F6** · El tocadiscos de las noches | En marcha | Terminar, probar y OK visual de Juan |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan
@@ -68,6 +73,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 
 ## 8. Avisos que ahorran tiempo
 - El motor de Safari para Linux se cierra con solo preguntarle si sabe crear H.264. No es Safari. La prueba del vídeo ya lo tiene en cuenta.
+- **Sonido (AAC):** Chrome lo crea en Windows y Mac, no en Linux. El archivo con música se prueba en un Mac de GitHub. El motor de Safari de Playwright para Windows no trae sonido.
 - El Chromium de Playwright no crea H.264. El archivo MP4 real se prueba con Chrome (`MOTOR=chrome`).
 - Un fallo que solo sale en GitHub se estudia en una rama de ensayo con un único trabajo, sin PR, para no gastar las 90 comprobaciones.
 - La foto `tapas/pulpo-gallega` de la biblioteca tiene dos patatas medio transparentes. Sin tocar.

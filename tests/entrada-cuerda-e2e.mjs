@@ -137,6 +137,19 @@ const parts={
     const z=await lab(),{page}=z;await page.locator('.lc').scrollIntoViewIfNeeded();await page.waitForFunction(()=>ecRope.state().seen&&ecRope.state().textured);const st=()=>page.evaluate(()=>ecRope.state());
     await ok('cuerda · ocho recuerdos, todos con su texto y ninguno inventado',async()=>{assert.equal((await st()).count,8);const t=await page.locator('.lc-photo').allInnerTexts();assert.equal(t.length,8);assert.ok(t[1].includes('La paella del domingo')&&t[3].includes('Volveremos'));assert.equal(await page.locator('.lc-sample').count(),7,'las siete imágenes dicen que son orientativas');assert.equal(await page.locator('.lc-pic video[poster]').count(),1)});
     await ok('cuerda · todas las fotos llegan a verse, también las del final',async()=>{await page.evaluate(()=>{const s=document.querySelector('.lc-scroll');s.scrollLeft=s.scrollWidth});await page.waitForFunction(()=>{const l=[...document.querySelectorAll('.lc-pic img')];return l.length>=5&&l.every(i=>i.complete&&i.naturalWidth>0)},null,{timeout:10000});await page.evaluate(()=>{document.querySelector('.lc-scroll').scrollLeft=0});await sleep(300)});
+    await ok('cuerda · si el navegador devuelve la textura en blanco, la cuerda se ve igual y la textura vuelve',async()=>{
+      const r=await page.evaluate(async()=>{
+        const real=CanvasRenderingContext2D.prototype.drawImage;let blank=true,hits=0;
+        /* la textura es el único lienzo pequeño que recibe otra imagen: mientras `blank`, no se pinta */
+        CanvasRenderingContext2D.prototype.drawImage=function(...a){if(!this.canvas.isConnected&&this.canvas.width===this.canvas.height*2&&a.length===5&&this.canvas.height<64&&blank){hits++;return}return real.apply(this,a)};
+        const wide=()=>{const c=document.querySelector('#blanca .lc-rope'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<c.width;i+=8)for(let y=0;y<c.height;y++)if(d[(y*c.width+i)*4+3]>235){n++;break}return n/Math.ceil(c.width/8)};
+        const box=document.body.appendChild(Object.assign(document.createElement('div'),{id:'blanca'}));const k=RestaurantCuerda.render([{id:'x',title:'Uno',text:'Hola'},{id:'y',title:'Dos',text:'Adiós'}]);box.append(k.node);
+        const until=async f=>{for(let i=0;i<100;i++){if(f())return true;await new Promise(r=>setTimeout(r,50))}return false};
+        await until(()=>document.querySelector('#blanca .lc-rope')&&hits>0);await new Promise(r=>setTimeout(r,120));
+        const plain=[k.state().textured,wide()];blank=false;const back=await until(()=>k.state().textured),after=wide();CanvasRenderingContext2D.prototype.drawImage=real;k.destroy();box.remove();return {plain,back,after};
+      });
+      assert.deepEqual([r.plain[0],r.back],[false,true],JSON.stringify(r));assert.ok(r.plain[1]>.97&&r.after>.97,JSON.stringify(r));
+    });
     await ok('cuerda · cada foto cuelga de la cuerda, no a su lado',async()=>{for(const li of await page.locator('.lc-item').all()){
       await li.evaluate(n=>n.querySelector('button').scrollIntoView({block:'nearest',inline:'center'}));
       /* la cuerda se redibuja al moverse la lista: en un equipo lento tarda más de dos fotogramas. Se espera hasta tres segundos */
@@ -149,7 +162,7 @@ const parts={
       /* cada diez intentos se vuelve a centrar la foto, por si el navegador la ha recolocado */
       let d=1e3;for(let i=0;i<30;i++){if(i&&i%10===0)await li.evaluate(n=>n.querySelector('button').scrollIntoView({block:'nearest',inline:'center'}));await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));d=await gap();if(d<6)break;await sleep(100)}
       /* si falla, se dice por qué: dónde está la foto respecto al lienzo, cuánto mide el lienzo y si hay cuerda en alguna columna (28/12, solo falla en el Mac de GitHub) */
-      const why=d<6?'':await li.evaluate(n=>{const c=document.querySelector('.lc-rope'),r=c.getBoundingClientRect(),p=n.getBoundingClientRect(),k=c.width/r.width,x=Math.round((p.left-r.left)*k),g=c.getContext('2d'),all=g.getImageData(0,0,c.width,c.height).data;let cols=0,first=-1;for(let i=0;i<c.width;i++){for(let y=0;y<c.height;y++)if(all[(y*c.width+i)*4+3]>235){cols++;if(first<0)first=i;break}}const s=document.querySelector('.lc-scroll');return JSON.stringify({item:n.dataset.lcItem||n.querySelector('button')?.dataset?.lcItem,x,cw:c.width,ch:c.height,rect:[r.left,r.top,r.width,r.height].map(Math.round),pin:[p.left,p.top].map(v=>+v.toFixed(1)),scroll:[s.scrollLeft,s.scrollWidth,s.clientWidth],cols,first,canvases:document.querySelectorAll('.lc-rope').length,state:(({running,drawn,seen,textured})=>({running,drawn,seen,textured}))(ecRope.state())})});
+      const why=d<6?'':await li.evaluate(n=>{const c=document.querySelector('.lc-rope'),r=c.getBoundingClientRect(),p=n.getBoundingClientRect(),k=c.width/r.width,x=Math.round((p.left-r.left)*k),g=c.getContext('2d'),all=g.getImageData(0,0,c.width,c.height).data;let cols=0,first=-1,any=0;for(let i=3;i<all.length;i+=4)if(all[i])any++;for(let i=0;i<c.width;i++){for(let y=0;y<c.height;y++)if(all[(y*c.width+i)*4+3]>235){cols++;if(first<0)first=i;break}}const s=document.querySelector('.lc-scroll');return JSON.stringify({item:n.dataset.lcItem||n.querySelector('button')?.dataset?.lcItem,x,cw:c.width,ch:c.height,rect:[r.left,r.top,r.width,r.height].map(Math.round),pin:[p.left,p.top].map(v=>+v.toFixed(1)),scroll:[s.scrollLeft,s.scrollWidth,s.clientWidth],cols,first,any,canvases:document.querySelectorAll('.lc-rope').length,state:(({running,drawn,seen,textured})=>({running,drawn,seen,textured}))(ecRope.state())})});
       assert.ok(d<6,d+' '+why);
     }
     await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft=0)});
