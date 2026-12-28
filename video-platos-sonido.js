@@ -54,5 +54,15 @@
     const d=meta?.description;if(!d||!chunks.length)throw new Error('sin sonido');
     return {chunks,config:plainConfig(new Uint8Array(ArrayBuffer.isView(d)?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d.slice(0)),meta.sampleRate,meta.numberOfChannels),rate:meta.sampleRate||RATE,channels:meta.numberOfChannels||2,seconds:n/RATE,bitrate:config.bitrate};
   }
-  root.VideoPlatosSonido=Object.freeze({RATE,TRACKS,load,forget,render,support,encode,plainConfig});
+  /* para oír en la vista previa el mismo sonido que irá en el archivo. wake() solo se llama cuando alguien pulsa algo */
+  function player(){
+    let ctx=null,heard=null,node=null,zero=0,round=0;const hush=()=>{if(!node)return;try{node.stop()}catch{}node.disconnect();node=null};
+    return {hush,wake(){try{ctx??=new AudioContext({sampleRate:RATE});ctx.resume?.()}catch{}},close(){hush();ctx?.close?.();ctx=null},
+      /* false: esa música no se ha podido abrir */
+      async tune(o,seconds){const my=++round;hush();heard=null;if(!o)return true;try{const b=await render(o,seconds);if(my===round)heard=b;return true}catch{return my!==round}},
+      /* at: segundo de la imagen. Devuelve el del sonido, para que la imagen lo siga */
+      follow(on,at){if(!on||!heard||ctx?.state!=='running'||at>=heard.duration){hush();return at}if(node&&Math.abs(ctx.currentTime-zero-at)<.09)return ctx.currentTime-zero;hush();node=ctx.createBufferSource();node.buffer=heard;node.connect(ctx.destination);node.start(0,at);zero=ctx.currentTime-at;return at},
+      get heard(){return heard?{seconds:heard.duration,on:!!node}:null}};
+  }
+  root.VideoPlatosSonido=Object.freeze({RATE,TRACKS,load,forget,render,support,encode,plainConfig,player});
 })(window);

@@ -356,6 +356,12 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
 
+### Taller · preparación de materiales
+
+[Guía de los lotes C a F](LOTES-C-F.md). Empaquetadas las 49 poses en dos hojas de seis columnas de 640 × 600 por celda. Verificada la transparencia, revisado el montaje y regenerado el catálogo. Pendientes motor, integración y auditoría visual.
+
+#### Historial de ensayos de B (anterior al relevo final)
+
 ## 28/12 · Seguimiento de #371 y #372
 
 #371 en 732f5a8 sigue bloqueada por class51-studio-nav en el paso con red. GitHub devolvió 403 al pedir el registro. Sin relanzamiento manual. Pedir nueva auditoría de Muse cuando pase todo.
@@ -369,5 +375,13 @@ Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-L
 ### B · 28/12 · dos modos por local
 [Estado, pruebas y límites de la entrada](LA-CUERDA-Y-LA-ENTRADA.md). Pendientes auditoría y revisión visual. PR 372 en espera del lote A.
 
+### Relevo final de sesión · 28/12
+[Estado de A, B y C, pruebas y próximos pasos](HANDOFF-28-12-CODEX.md). Prevalece sobre las notas históricas. Taller en desarrollo. Pendientes revisión de Juan y auditoría de Muse.
+
 ### 28/12, tarde · #372, correcciones de Juan terminadas
 La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La cuerda cae con peso, tiene inercia, vídeo, nota y ejemplos marcados. Todo en español e inglés, también `reservar.html`. Pruebas locales: 68 en Chromium y 50 en el motor de Safari, base en memoria 14 de 14, reserva pública 6 de 6. Falta: fusionar antes #371, comprobaciones oficiales, **OK visual nuevo de Juan** y **auditoría de Muse**. Detalle en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md).
+
+### 28/12, tarde · lote C, Taller de Animaciones terminado
+- «Plato al óleo» y «La cuadrilla del muro», en español e inglés, con la marca del local, cuatro formatos, 10, 15 o 30 segundos y música de la casa.
+- Dormido: `TALLER_TEST`, solo en Preview. Detalle, pruebas y lo que falta por probar en [Taller de Animaciones](TALLER-DE-ANIMACIONES.md).
+- Orden de fusión: 372, 373 y después esta. Falta el OK visual de Juan y la auditoría de Muse. No fusionar.
