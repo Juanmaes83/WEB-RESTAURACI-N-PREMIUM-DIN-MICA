@@ -80,6 +80,7 @@ Las mesas, la barra, la vela y los cubiertos ya estaban en la biblioteca, con su
 En local, el 28/12: las 12 combinaciones en verde. Además, diez fallos metidos a propósito (hueco en la mesa, comida teñida, reseña recortada, encendido en Producción…) y los diez detectados.
 
 ## Qué falta
+- **En cola, pedido por Juan el 28/12:** duración a elegir, recomendada según la red social, más opciones y música sí o no. Detalle en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md), punto 3.
 - Auditoría de Muse. **El OK visual de Juan está dado (28/12).**
 - Probar en iPhone y Android reales, y subir un vídeo de verdad a Instagram y TikTok.
 - Decidir el muro de reseñas en la web.

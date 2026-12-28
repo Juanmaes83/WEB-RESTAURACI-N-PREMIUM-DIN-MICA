@@ -38,6 +38,8 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», en la PR 371.
 
 ## 5. En marcha ahora
+**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Sin construir.
+
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
