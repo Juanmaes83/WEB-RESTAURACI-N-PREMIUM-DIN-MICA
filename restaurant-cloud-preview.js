@@ -449,6 +449,9 @@
       .catch(() => { /* sin libro de reservas, el Studio funciona igual */ });
     import('./studio-reservas-publicas.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin reservas desde la web, el Studio funciona igual */ });
+    /* Lote D · el libro de una celebración y «Tu fiesta»: dormido salvo CELEBRACIONES_TEST; sin él no se monta nada */
+    import('./studio-celebraciones.mjs').then(async m => { if (await m.enabled()) await m.mount(panel, {request, projectId:draft.id}); })
+      .catch(() => { /* sin celebraciones, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }
       if (await window.RestaurantStudioConfig.flush()) location.assign(nav());

@@ -385,3 +385,8 @@ La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La 
 - «Plato al óleo» y «La cuadrilla del muro», en español e inglés, con la marca del local, cuatro formatos, 10, 15 o 30 segundos y música de la casa.
 - Dormido: `TALLER_TEST`, solo en Preview. Detalle, pruebas y lo que falta por probar en [Taller de Animaciones](TALLER-DE-ANIMACIONES.md).
 - Orden de fusión: 372, 373 y después esta. Falta el OK visual de Juan y la auditoría de Muse. No fusionar.
+**28/12, lote D · Celebraciones** (rama `escaparates/lote-d-celebraciones`, en borrador, dormido con `CELEBRACIONES_TEST`):
+- **El Libro de tu Celebración:** libro en 3D que se abre con enlace y código. Las fotos no tienen dirección pública. Cerrarlo corta también a quien lo lee.
+- **Tu fiesta, antes de pagarla:** plano de mesas y menú desplegable, con el presupuesto aparte, calculado por el servidor con M13 y con fecha de caducidad. No reserva ni cobra.
+- Dos bases **candidatas sin aplicar**. Pruebas: 21 de base y servidor, 34 en Chromium y 34 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan y móvil real. Detalle en [`CELEBRACIONES.md`](CELEBRACIONES.md).

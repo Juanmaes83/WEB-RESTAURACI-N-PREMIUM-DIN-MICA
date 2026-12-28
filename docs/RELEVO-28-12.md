@@ -64,6 +64,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | PR 372, en borrador, ya apuntando a `main`. Correcciones de Juan construidas, probadas y en español e inglés | OK visual nuevo de Juan y auditoría de Muse. Al fusionar, poner a «0» `ENTRADA_CUERDA_TEST` |
 | **C** · Taller de Animaciones | PR en borrador desde `escaparates/lote-c-taller`, apoyada en B y en la segunda entrega de A. Construido y probado en local. Ver [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) | OK visual de Juan y auditoría de Muse. Se fusiona después de la 372 y la 373. Al fusionar, poner a «0» `TALLER_TEST` |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
+| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Construido y probado, en PR en borrador desde `escaparates/lote-d-celebraciones` | Muse, OK visual de Juan y comprobaciones en verde. Detalle en [`CELEBRACIONES.md`](CELEBRACIONES.md) |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
