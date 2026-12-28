@@ -79,6 +79,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - El Chromium de Playwright no crea H.264. El archivo MP4 real se prueba con Chrome (`MOTOR=chrome`).
 - Un fallo que solo sale en GitHub se estudia en una rama de ensayo con un único trabajo, sin PR, para no gastar las 90 comprobaciones.
 - La foto `tapas/pulpo-gallega` de la biblioteca tiene dos patatas medio transparentes. Sin tocar.
+- Imagen nueva en `assets/biblioteca`: necesita su `PROVENANCE.json` y pasar `python scripts/build-demo-presets.py`. Si solo se edita `catalogo.json` a mano, falla el control `presets-demo` (pasó en la PR 372; corregido).
 - Subir un cambio al lote A obliga a llevarlo al B y del B al C (`git merge`), en ese orden.
 - El control `class51-studio-nav` falló una vez porque una pestaña no llegó a cargar. El cargador ahora lo reintenta y hay prueba con el corte de red provocado.
 - `tests/carta-pop-e2e.mjs` tarda más de dos minutos: se lanza en segundo plano.
