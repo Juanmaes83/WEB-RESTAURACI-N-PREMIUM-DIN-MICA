@@ -22,6 +22,6 @@ Hero en Studio (26/12/2026): miniaturas del selector «Hero de portada». Son ca
 | `liquido.webp` | `hero-portada.html?hero=liquido` | 0.55 | 2504 |
 | `acuario.webp` | `hero-portada.html?hero=acuario` | 0.22 | 12896 |
 | `huerta.webp` | `hero-portada.html?hero=huerta` | 0.55 | 22994 |
-| `libro-milenario.webp` | `hero-portada.html?hero=libro&preset=milenario` | 0.5 | 8896 |
-| `libro-abuela.webp` | `hero-portada.html?hero=libro&preset=abuela` | 0.5 | 8794 |
-| `libro-grimorio.webp` | `hero-portada.html?hero=libro&preset=grimorio` | 0.5 | 7350 |
+| `libro-milenario.webp` | `hero-portada.html?hero=libro&preset=milenario` | 0.5 | 10494 |
+| `libro-abuela.webp` | `hero-portada.html?hero=libro&preset=abuela` | 0.5 | 12860 |
+| `libro-grimorio.webp` | `hero-portada.html?hero=libro&preset=grimorio` | 0.5 | 8268 |

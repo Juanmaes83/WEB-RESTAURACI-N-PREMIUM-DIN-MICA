@@ -26,6 +26,8 @@ try{
   assert.equal(await page.evaluate(()=>document.querySelector('#restaurant-cloud-dialog').open),false,'no pide entrar');
   assert.equal(await page.evaluate(()=>document.documentElement.dataset.restaurantId),R);
   assert.equal(await page.evaluate(()=>window.RestaurantCloudPreview.publication),R,'modo solo lectura (sin Studio)');
+  /* el visitante no ve el Studio: ni el botón ni el cajón (en este modo no se enlaza y saldría a medias) */
+  assert.deepEqual(await page.evaluate(()=>['button.studio-open','#studio','#studio-backdrop'].map(q=>{const e=document.querySelector(q);return e?getComputedStyle(e).display:'none'})),['none','none','none'],'sin botón Studio');
   assert.deepEqual(errors,[]);
   console.log('PASS web publicada en público: carga sin sesión, en solo lectura, con su restaurante');
 

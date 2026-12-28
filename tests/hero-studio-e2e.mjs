@@ -226,6 +226,12 @@ if(part('encendido')){
     assert.deepEqual(await cfg(page,'modules.heroPortada'),{hero:null});
     assert.equal((await publicHero(page)).classic,true);
   });
+  /* el proyecto llega (o se deshace) con el panel ya abierto */
+  await page.evaluate(()=>window.RestaurantStudioConfig.set('modules.heroPortada',{hero:'oceano',preset:''}));
+  await ok('panel abierto · si el proyecto cambia por otro lado, enseña el hero que de verdad está puesto',async()=>{
+    await page.waitForFunction(()=>document.querySelector('[data-hs-current]')?.dataset.hsCurrent==='oceano'&&document.querySelectorAll('.hs-preview iframe').length===1,null,{timeout:8000});
+    assert.equal(await page.locator('.hs-panel [data-selected="1"]').getAttribute('data-hs-hero'),'oceano');
+  });
   await ok('1440 · sin desbordes ni errores de consola',async()=>{assert.ok(await noOverflow(page));assert.deepEqual(errors,[])});
   await ctx.close();
 }
@@ -250,6 +256,18 @@ if(part('adaptacion')){
     const k=await page.locator('.hp-root .hw-kicker').allTextContents();assert.ok(k.includes('Asador DEMO'),k.join(' | '));
     const r=await page.evaluate(()=>window.HeroPortada.options('catedral','',window.RestaurantStudioConfig.snapshot()).report);
     assert.ok(r.adapted.some(t=>t.includes(meat.name)),r.adapted.join(' | '));
+  });
+  await ok('Libro · la receta es la del plato que se sirve, con lo que dice la carta y nada inventado',async()=>{
+    const r=await page.evaluate(d=>{
+      const o=(p,dishes)=>window.HeroPortada.options('libro',p,{brand:{name:'Asador DEMO'},dishes});
+      const own=o('milenario',[d]),off=o('milenario',[{...d,enabled:false}]),bare=o('abuela',[{id:'x',name:'Croquetas de la casa',short:'Croquetas de la casa.',image:'assets/biblioteca/tapas/croquetas-jamon.webp'}]);
+      return {own:own.opts.media.libro,ownDemo:own.report.demo,off:off.opts.media.libro.recipe,offDemo:off.report.demo,bare:bare.opts.media.libro.recipe}},
+      {...meat,short:'Asado a fuego lento.',ingredients:'Romero y ajo'});
+    assert.equal(r.own.recipe.title,meat.name);assert.equal(r.own.presets.milenario.dish,meat.image);
+    assert.deepEqual(r.own.recipe.body.slice(0,2),['Asado a fuego lento.','Romero y ajo']);assert.equal(r.own.recipe.note,undefined);
+    assert.ok(!r.ownDemo.some(t=>/Receta de demo/.test(t)));
+    assert.equal(r.off,undefined,'un plato apagado no se usa');assert.ok(r.offDemo.some(t=>/Receta de demo/.test(t)));
+    assert.deepEqual(r.bare,{title:'Croquetas de la casa',body:[]},'sin descripción, solo el nombre');
   });
   await ok('adaptación · la escena que no se adapta lo dice (Burger Big Bang)',async()=>{
     const r=await page.evaluate(()=>window.HeroPortada.options('bigbang','',window.RestaurantStudioConfig.snapshot()).report);

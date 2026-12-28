@@ -24,6 +24,7 @@ Los 19 heroes están descritos en [HEROES-WOW.md](HEROES-WOW.md) (lote 1) y [HER
 | Nombre | `brand.name` sale en el texto final de todos los heroes (máximo 40 caracteres). |
 | Llamadas | «Ver la carta» va a `#signature`. «Reservar mesa» abre la reserva del propio local (el botón «Reservar» de la cabecera). El Libro añade «Cómo llegar» (`#visit`). |
 | Plato servido | Fire Cathedral, Ocean in the Room, Living Aquarium, Living Orchard y el Libro (según su piel) usan una foto de la carta del local **si sale de la biblioteca de la plataforma** (`assets/biblioteca/…`) y es de una familia que le va (carnes para la catedral, pescados para el océano y el acuario, ensaladas para la huerta, postres para el Grimorio…). |
+| Receta del Libro | Sale del mismo plato que se sirve: nombre, descripción, ingredientes y técnica de la carta. Sin plato que encaje, receta y plato son los de demo, y el informe lo dice. Los platos apagados no se usan. |
 | Platos del banquete | Levitating Banquet usa de 5 a 8 fotos de la carta que salgan de la biblioteca. |
 | Palabra | Liquid Typography escribe la primera palabra corta (3–8 letras) del nombre del local; si no hay, «SABOR». |
 
@@ -99,5 +100,7 @@ Las capturas salen en `tests/screenshots/hero-studio/`.
 - **Fotos subidas por el local:** hoy no se usan en los heroes (pueden traer fondo). Se podrían usar si se pasan antes por el recorte del editor de fotos (Ficha 33).
 - **Cabecera de la web encima del hero:** la cabecera fija de la web queda por encima del hero, como sobre la portada de siempre. En móvil tapa en parte la tarjeta de origen del acuario (arriba a la izquierda). Se puede dejar o bajar el hero bajo la cabecera.
 - **Título principal (resuelto el 27/12):** al ocultar la portada de siempre se perdía el `h1`. Ahora el hero lleva uno, con el nombre del local, para buscadores y lectores de pantalla.
-- **Pestaña del Studio:** sale en el grupo «Más» de «Secciones» (Class 51). Se puede pasar a «Tu restaurante» con una línea en `class51-studio-nav-groups.js`; no se ha hecho para no tocar ese archivo.
+- **Pestaña del Studio:** sale en «Secciones», en el grupo «Efectos para tu web», junto a Momentos y Carta Viva y justo después de «Empezar» (pedido por Juan el 27/12; antes estaba en «Más», al final).
 - **Heroes que no se adaptan** (pizza, hamburguesa, eclipse, cócteles, panadería…): decidir si se les da un hueco para la foto del local o se quedan como escenas de vertical.
+
+**Corregido el 27/12.** Si el proyecto cambiaba con el panel abierto (carga lenta o «Deshacer»), el panel seguía enseñando lo anterior. Ahora se repinta, con su prueba.

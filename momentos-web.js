@@ -3,7 +3,7 @@
      heroes-status encendido (HEROES_WOW_TEST=1, nunca en Producción). Apagado, error o duda: la web de siempre, intacta.
    · Sitio: La Persiana (o La Sobremesa, si se elige) abre la página y la portada queda oculta, no borrada. Las Horas, Vaho, Antojo,
      el Tirón y la Pizarra van antes de la carta; La Cuenta, La Croqueta, Mordisco y Se Oye Rico, después; Te Invito, ¿Cuántos Sois?
-     y La Sobremesa, antes de reservar. El Retorno, tras la carta. La Conserva solo aparece al abrir el código de la mesa (#tarro) o si este
+     y La Sobremesa, antes de reservar. Una Barra y La Cuchara, delante de ellas; Mundo en Miniatura, tras la carta, y El Retorno el último. La Conserva solo aparece al abrir el código de la mesa (#tarro) o si este
      navegador ya guarda un tarro. Marcado a Fuego no se monta aquí: el club todavía no cuenta visitas. La Vela solo aparece si en este navegador hay una reserva; una invitación abierta (#i=…) sale la primera.
    · Pizarra en vivo: mientras se mira, pregunta cada 15 s por el menú de hoy; solo cambian los renglones que cambian.
    · Los botones usan lo que la web ya tiene (reserva, carta, pedido). Desde aquí no se envía nada.
@@ -11,8 +11,8 @@
 (function(root){
   'use strict';
   if(root.MomentosWeb)return;
-  const doc=root.document,NIL='00000000-0000-4000-8000-000000000000',KINDS=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye','horas','mantel','cuantos','fuego','conserva','retorno'];
-  const NAMES={persiana:'La Persiana',vaho:'Vaho',pizarra:'Menú del día',cuenta:'La cuenta, al revés',sobremesa:'La sobremesa al revés',vela:'La vela de tu reserva',invito:'Te invito',croqueta:'La última croqueta',mordisco:'Mordisco',antojo:'Antojo',oye:'Se oye rico',horas:'Las horas de la casa',mantel:'Tirón de mantel',cuantos:'¿Cuántos sois?',fuego:'Marcado a fuego',conserva:'La conserva',retorno:'El retorno'},POLL=15000,SLOW=60000;
+  const doc=root.document,NIL='00000000-0000-4000-8000-000000000000',KINDS=['persiana','vaho','pizarra','cuenta','sobremesa','vela','invito','croqueta','mordisco','antojo','oye','horas','mantel','cuantos','fuego','conserva','retorno','cuchara','mundo','barra'];
+  const NAMES={persiana:'La Persiana',vaho:'Vaho',pizarra:'Menú del día',cuenta:'La cuenta, al revés',sobremesa:'La sobremesa al revés',vela:'La vela de tu reserva',invito:'Te invito',croqueta:'La última croqueta',mordisco:'Mordisco',antojo:'Antojo',oye:'Se oye rico',horas:'Las horas de la casa',mantel:'Tirón de mantel',cuantos:'¿Cuántos sois?',fuego:'Marcado a fuego',conserva:'La conserva',retorno:'El retorno',cuchara:'La cuchara',mundo:'Mundo en miniatura',barra:'La barra de la casa, año a año'},POLL=15000,SLOW=60000;
   const cfg=k=>root.RestaurantStudioConfig?.get?.(k);
   const isLocal=()=>root.location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname);
   const post=(body,ms=8000)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
@@ -33,12 +33,13 @@
     const letters=css('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Instrument+Sans:wght@400..600&display=swap',true)
       .then(()=>Promise.all(['700 40px "Barlow Condensed"','600 20px "Barlow Condensed"','40px "Caveat Brush"'].map(f=>doc.fonts.load(f)))).catch(()=>{});
     await Promise.all([Promise.race([letters,new Promise(r=>setTimeout(r,3000))]),css('momentos.css',true),js('momentos.js',()=>root.Momentos?.vaho)]);
-    /* los estilos, en su orden; los motores de los lotes 3, 4 y 5 usan piezas del 2 */
-    const hrs=['horas','mantel','cuantos'].some(k=>kinds.includes(k)),back=['fuego','conserva','retorno'].some(k=>kinds.includes(k)),cena=hrs||back||['sobremesa','vela','invito','oye'].some(k=>kinds.includes(k)),taste=['croqueta','mordisco','antojo','oye'].some(k=>kinds.includes(k));
+    /* los estilos, en su orden; los motores de los lotes 3 a 6 usan piezas del 2 */
+    const hrs=['horas','mantel','cuantos'].some(k=>kinds.includes(k)),back=['fuego','conserva','retorno'].some(k=>kinds.includes(k)),craft=['cuchara','mundo','barra'].some(k=>kinds.includes(k)),cena=hrs||back||craft||['sobremesa','vela','invito','oye'].some(k=>kinds.includes(k)),taste=['croqueta','mordisco','antojo','oye'].some(k=>kinds.includes(k));
     if(cena)await Promise.all([css('momentos-cena.css',true),js('momentos-cena-datos.js',()=>root.MomentosCenaDatos).then(()=>js('momentos-cena.js',()=>root.Momentos?.sobremesa))]);
     if(taste)await Promise.all([css('momentos-antojo.css',true),js('momentos-antojo-datos.js',()=>root.MomentosAntojoDatos).then(()=>js('momentos-antojo.js',()=>root.Momentos?.croqueta))]);
     if(hrs)await Promise.all([css('momentos-horas.css',true),js('momentos-horas-datos.js',()=>root.MomentosHorasDatos).then(()=>js('momentos-horas.js',()=>root.Momentos?.horas))]);
     if(back)await Promise.all([css('momentos-volver.css',true),jarModel().then(()=>js('momentos-volver.js',()=>root.Momentos?.conserva))]);
+    if(craft)await Promise.all([css('momentos-oficio.css',true),js('momentos-oficio-datos.js',()=>root.MomentosOficioDatos).then(()=>js('momentos-oficio.js',()=>root.Momentos?.cuchara))]);
     if(kinds.some(k=>k==='pizarra'||k==='cuenta'))await js('momentos-mesa.js',()=>root.Momentos?.pizarra);
     if(kinds.includes('vaho'))await js('class41-reservations-weather.js',()=>root.RestaurantReservationsWeather).catch(()=>{});
   }
@@ -75,6 +76,12 @@
     return macro.then(m=>m?{src:()=>whole,macro:()=>macro,focus:[.5,.5,z]}:null);
   }
 
+  /* La Cuchara curva una foto de proporción fija: la del local, sea como sea, se recorta por el centro */
+  async function crop(url,ratio){
+    const i=await photo(url);if(!i)return null;const iw=i.naturalWidth||1,ih=i.naturalHeight||1,w=Math.min(iw,ih*ratio),h=w/ratio,c=doc.createElement('canvas');
+    c.width=Math.round(Math.min(2048,w));c.height=Math.round(c.width/ratio);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,(iw-w)/2,(ih-h)/2,w,h,0,0,c.width,c.height);return c;
+  }
+
   /* ───────── una pieza en su sección ───────── */
   const hour=(iso,tz)=>{try{return new Intl.DateTimeFormat('es-ES',{hour:'numeric',minute:'2-digit',timeZone:tz}).format(new Date(iso))}catch{return ''}};
   const stamp=(live,tz)=>`${live?.updatedAt?`Escrito hoy a las ${hour(live.updatedAt,tz)} · `:''}Alérgenos: pregunta en sala`;
@@ -108,6 +115,11 @@
     if(kind==='fuego')return M.fuego(section,{...o,media:MD.fuego,visits:ctx.visits||[],seen:ctx.seen,demo:ctx.demo,stamp:ctx.stamp,can,action});
     if(kind==='conserva')return M.conserva(section,{...o,media:MD.conserva,id:ctx.id,storage:ctx.storage,url:ctx.url,visit:ctx.visit&&{...ctx.visit,dishes:o.dishes},stamp:[ctx.stamp,SAMPLE].filter(Boolean).join(' '),can,action});
     if(kind==='retorno'){const pics=await Promise.all(o.dishes.map(d=>photo(d.src)));return M.retorno(section,{...o,media:MD.retorno,dishes:o.dishes.map((d,i)=>({...d,round:!!pics[i]&&!bare(pics[i])})),can,action})}
+    if(kind==='cuchara'){const [ok,shots]=await Promise.all([Promise.all(o.rooms.map(r=>glassOk(r.src))),Promise.all(o.rooms.map(r=>crop(r.src,1.506)))]),any=shots.some(Boolean);
+      /* un espacio cuya foto no carga no sale; si no carga ninguna, quedan los nombres y los botones */
+      return M.cuchara(section,{...o,media:MD.cuchara,rooms:o.rooms.map((r,i)=>({...r,src:shots[i]||(()=>null)})).filter((r,i)=>!any||shots[i]),webgl:ok.every(Boolean),stamp:o.loan?SAMPLE:'',can,action})}
+    if(kind==='mundo')return M.mundo(section,{...o,media:MD.mundo,stamp:SAMPLE,can,action});
+    if(kind==='barra')return M.barra(section,{...o,media:{...MD.barra,dish:o.dish?MD.barra.dish:null},stamp:o.dish?'Ni la barra ni la tortilla son de este local.':'La barra no es la de este local.',can,action});
     return M.cuenta(section,{...o,cta:[['Reservar mesa','reserve'],['Añadir al pedido','order']].filter(([,k])=>has(k)),action});
   }
 
@@ -123,8 +135,10 @@
     const R=root.RestaurantReservations;let got={};
     if(R?.state?.().mounted&&R.prefill)got=await R.prefill(d).catch(()=>({}))||{};
     else{const f=doc.getElementById('reserve-form');if(f){if(d.name&&f.name&&!f.elements.name.value)f.elements.name.value=d.name;if(d.date&&f.elements.date){f.elements.date.value=d.date;got.date=true}
-      if(d.party&&[...(f.elements.guests?.options||[])].some(o=>o.value===String(d.party)))f.elements.guests.value=String(d.party);if(d.time&&f.elements.notes&&!f.elements.notes.value){f.elements.notes.value=`Hora: ${d.time}`;got.time=true}}}
+      if(d.party&&[...(f.elements.guests?.options||[])].some(o=>o.value===String(d.party)))f.elements.guests.value=String(d.party);if(d.time&&f.elements.notes&&!f.elements.notes.value){f.elements.notes.value=`Hora: ${d.time}`;got.time=true}
+      if(d.room&&f.elements.notes&&!f.elements.notes.value){f.elements.notes.value=`Espacio: ${d.room}`;got.room=true}}}
     reserve()?.click();
+    if(d.room&&!got.room)say(`En la reserva, di que quieres sitio en «${d.room}».`);
     if(!d.date&&d.time&&!got.time)say(`En la reserva, elige tú la hora: querías ${/^0?1:/.test(d.time)?'a la':'a las'} ${d.time.replace(/^0/,'')}.`);
     if(d.date&&!(got.date&&got.time))say(`En la reserva, elige tú ${got.date?`la hora: habíais quedado a las ${d.time}`:`el día y la hora: ${d.when}`}.`);
   }
@@ -153,6 +167,8 @@
     if(kind==='quote')return ask(data);
     /* Las Horas, el Tirón y ¿Cuántos Sois? llevan a la reserva la hora o las personas que se han elegido */
     if(kind==='reserve'&&(data?.moment||data?.card))return void book({time:String(data.time||'').padStart(5,'0')});
+    /* La Cuchara: el espacio que se estaba viendo. La reserva no lo recibe sola: se escribe en las notas o se dice */
+    if(kind==='reserve'&&data?.room&&!data.people)return void book({room:root.MomentosLocal?.plan(project()).cuchara.opts.rooms.find(r=>r.id===data.room)?.name});
     if(kind==='reserve'&&data?.people)return void book({party:data.people});
     if(kind==='reserve'){const p=box.sobremesa&&data?.time&&root.MomentosLocal?.plan(project()).sobremesa.opts.timed;return void book({name:data?.name,time:p?data.time:''})}
     if(kind==='reserve-two')return void book({date:data.date,time:data.time.padStart(5,'0'),party:2,when:`${root.MomentosCenaDatos.longDate(data.date)}, a las ${data.time}`});
@@ -166,7 +182,7 @@
   }
   const main=()=>doc.querySelector('main#top')||doc.querySelector('main');
   /* sitio de cada pieza. En cada zona, el orden en que están escritas */
-  const ZONE={top:['invito','conserva','persiana','sobremesa'],menu:['horas','vaho','antojo','mantel','pizarra'],after:['cuenta','croqueta','mordisco','oye','retorno'],end:['invito','conserva','cuantos','sobremesa'],hero:['conserva','vela']};
+  const ZONE={top:['invito','conserva','persiana','sobremesa'],menu:['horas','vaho','antojo','mantel','pizarra'],after:['cuenta','croqueta','mordisco','oye','mundo','retorno'],end:['barra','cuchara','invito','conserva','cuantos','sobremesa'],hero:['conserva','vela']};
   const zoneOf=(k,p)=>k==='conserva'?(ate?'top':kept?.phase==='abierto'?'hero':'end'):k==='invito'?(code!=null?'top':'end'):k==='sobremesa'?(p.sobremesa.front?'top':'end'):Object.keys(ZONE).find(z=>ZONE[z].includes(k));
   function put(kind,zone){
     const s=box[kind]=doc.createElement('section');s.id='mo-'+kind;s.dataset.momento=kind;s.dataset.zona=zone;
