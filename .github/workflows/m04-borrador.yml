@@ -65,7 +65,9 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.55.0 gsap@3.13.0
       # el runner a veces recibe 403 de packages.microsoft.com y apt falla; esa fuente no hace falta aquí
       - run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
-      - run: npx playwright install --with-deps chromium
+      - run: |
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install --with-deps chromium
       - name: M04 · pantalla de revisión en el Studio
         run: QA_DIR=qa-m04 node tests/m04-revision-studio-e2e.mjs
       - name: M04 · lector de la foto y acceso sin ?tienda=ensayo
