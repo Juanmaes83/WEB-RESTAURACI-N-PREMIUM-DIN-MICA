@@ -420,3 +420,8 @@ La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La 
 - Los agotados salen de la lista del Pedido, que ya existía. No se ha creado otra.
 - Pruebas: 12 de reglas y servidor y 22 en Chromium. El motor de Safari, en GitHub.
 - Falta: auditoría de Muse y OK visual de Juan. Detalle en [`EL-SUMILLER.md`](EL-SUMILLER.md).
+**28/12, lote F, pieza 5 · La rueda de los años** (rama `escaparates/lote-f5-rueda`, sobre la del lote B, en borrador, dormida con `RUEDA_TEST`):
+- Los mismos recuerdos de Class 23, por años, alrededor de un dial de latón. También en lista.
+- El año sale solo de lo que escribió el local. Si no está claro, «Sin año».
+- Pruebas: 19 en Chromium. El motor de Safari, en GitHub.
+- Falta: OK visual de Juan. Detalle en [`LA-RUEDA-DE-LOS-ANOS.md`](LA-RUEDA-DE-LOS-ANOS.md).

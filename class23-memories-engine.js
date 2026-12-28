@@ -872,7 +872,9 @@
 
   /* La Cuerda de la Casa (28/12, lote B): se suma a la presentación elegida sin cambiarla. Si su motor no está
      —dormido, o no ha llegado— se ve la presentación de siempre. */
-  const rendererOf = memories => memories.rope === true && RENDERERS['house-rope'] ? 'house-rope' : memories.preset;
+  /* y las que vengan después van en un solo campo, `extra` (28/12, lote F: la rueda de los años) */
+  const rendererOf = memories => memories.rope === true && RENDERERS['house-rope'] ? 'house-rope'
+    : typeof memories.extra === 'string' && Object.hasOwn(RENDERERS, memories.extra) ? memories.extra : memories.preset;
 
   const printOf = memories => JSON.stringify({
     p: rendererOf(memories), h: memories.eyebrow, t: memories.title, i: memories.intro,
