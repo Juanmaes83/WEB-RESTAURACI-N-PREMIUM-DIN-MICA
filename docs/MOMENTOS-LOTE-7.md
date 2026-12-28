@@ -1,6 +1,6 @@
 # Momentos · lote 7: ensayo de «Un Solo Mantel»
 
-28/12/2026. Orden de Juan: empezar por un ensayo pequeño, en Preview dormida. Es la idea E5 de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md), la de más riesgo de las 23. **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción.
+28/12/2026, con **OK visual de Juan** el mismo día. Orden de Juan: empezar por un ensayo pequeño, en Preview dormida. Es la idea E5 de [`IDEAS-MOTION-27-12.md`](IDEAS-MOTION-27-12.md), la de más riesgo de las 23. **Dormido:** solo se enciende con `HEROES_WOW_TEST=1` y nunca en Producción.
 
 Página: `momentos-mantel.html` (`noindex`, datos ficticios). Nada se envía.
 
