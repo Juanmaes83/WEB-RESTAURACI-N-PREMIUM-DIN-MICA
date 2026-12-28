@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La hamburguesa al scroll · ensayo</title>
+<link rel="stylesheet" href="./hamburguesa.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#120d0a;color:#f7efe1;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}#gate{padding:24px;margin:0}
+#lang{position:fixed;z-index:5;top:12px;right:14px}.idiomas{margin:0!important}.idiomas button{color:#f7efe1!important;border-color:#8d775c!important;background:rgba(14,10,8,.5)!important}.idiomas button[aria-pressed=true]{background:#f7efe1!important;color:#1a120c!important}
+#signature{padding:clamp(48px,9vw,110px) clamp(20px,6vw,110px);background:#f3ead9;color:#241a12}#signature h2{font:600 clamp(1.8rem,4vw,3rem)/1.1 "Playfair Display",Georgia,serif;margin:0 0 10px}#signature p{max-width:60ch;margin:0}</style>
+</head>
+<body>
+<!-- Ensayo con una hamburguesería INVENTADA (28/12/2026). DORMIDO: solo si hamburguesa-status responde encendido (HAMBURGUESA_TEST, nunca en Producción).
+     ?plato=clasica|doble|sencilla · ?clips=1 (con clips de prueba) · ?acento=c0392b · ?lang=en -->
+<p id="gate" role="status">…</p>
+<div id="lang"></div>
+<main hidden><div id="aqui"></div><section id="signature"><h2 data-t="Aquí sigue la web del local"></h2><p data-t="Ensayo con una hamburguesería inventada. La hamburguesa es un render propio; los otros platos son de la biblioteca de la plataforma."></p></section></main>
+<script src="./dos-idiomas.js"></script><script src="./hamburguesa-capas.js"></script><script src="./pelicula-clips.js"></script><script src="./pelicula-scroll.js"></script><script src="./hamburguesa.js"></script>
+<script>
+(async()=>{
+  const I=RestaurantIdiomas,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search);
+  I.add({'Esta página no está disponible.':'This page is not available.','Aquí sigue la web del local':'The restaurant’s website goes on here','Ensayo con una hamburguesería inventada. La hamburguesa es un render propio; los otros platos son de la biblioteca de la plataforma.':'Rehearsal with an invented burger place. The burger is our own render; the other dishes come from the platform library.'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'hamburguesa-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+  if(!on){const s=()=>{$('#gate').textContent=I.t('Esta página no está disponible.')};$('main').remove();$('#lang').remove();s();I.onChange(s);root.dataset.hamburguesa='off';return}
+  const B='assets/biblioteca/hamburgueseria/',D={
+    clasica:{id:'clasica',price:11.5,name:['La de Brasa','The Ember'],ingredients:['Pan de brioche · Salsa de la casa · Lechuga batavia · Tomate de rama · Ternera madurada · Cheddar · Cebolla morada · Pepinillo','Brioche bun · House sauce · Batavia lettuce · Vine tomato · Aged beef · Cheddar · Red onion · Pickle'],allergens:[['Gluten','Leche','Huevo','Mostaza','Sésamo'],['Gluten','Milk','Egg','Mustard','Sesame']],
+      anatomy:{layers:[['Ternera madurada','Aged beef','180 g, poco hecha por dentro','180 g, pink inside'],['Pan de brioche','Brioche bun','Tostado por la cara de dentro','Toasted on the inside'],['Lechuga batavia','Batavia lettuce','Entera, sin picar','Whole leaf, never shredded']]}},
+    doble:{id:'doble',price:14.9,name:['La Doble','The Double'],ingredients:['Pan de brioche · Doble de ternera · Cheddar · Cebolla morada · Pepinillo · Bacon ahumado · Mostaza','Brioche bun · Double beef · Cheddar · Red onion · Pickle · Smoked bacon · Mustard'],allergens:[['Gluten','Leche','Mostaza'],['Gluten','Milk','Mustard']]},
+    sencilla:{id:'sencilla',price:8.5,name:['La Sencilla','The Plain One'],ingredients:['Pan · Ternera · Tomate','Bun · Beef · Tomato'],allergens:[['Gluten'],['Gluten']]}};
+  const otros=[['Barbacoa y bacon','BBQ and bacon',13.5,'bbq-bacon'],['Pollo crujiente','Crispy chicken',11.9,'pollo-crispy'],['La Vegetal','The Veggie',11,'vegetal'],['Doble de queso','Double cheese',13.9,'doble-cheese']];
+  const e=()=>I.lang()==='en'?1:0,plato=d=>({...d,name:d.name[e()],ingredients:d.ingredients[e()],allergens:d.allergens[e()],anatomy:d.anatomy&&{layers:d.anatomy.layers.map(x=>({label:x[e()],note:x[2+e()]}))}});
+  $('#gate').remove();$('main').hidden=false;$('#lang').append(I.picker());const say=()=>document.querySelectorAll('[data-t]').forEach(x=>{x.textContent=I.t(x.dataset.t)});I.onChange(say);say();
+  let deck=null;const fotos=window.ENSAYO_FOTOS||{},put=()=>{deck?.destroy();const ac=q.get('acento');deck=window.hamburguesa=RestaurantHamburguesa.render({dish:plato(D[q.get('plato')]||D.clasica),otros:otros.map(([a,b,price,k])=>({name:[a,b][e()],price,image:fotos[k]||B+k+'.webp'})),acento:/^[0-9a-f]{6}$/i.test(ac||'')?'#'+ac:'',clips:window.ENSAYO_CLIPS,abre:()=>$('#signature').scrollIntoView({behavior:'smooth'})});$('#aqui').append(deck.node)};put();
+  let l=I.lang();I.onChange(()=>{if(I.lang()!==l){l=I.lang();put()}});root.dataset.hamburguesa='awake';
+})();
+</script>
+</body>
+</html>

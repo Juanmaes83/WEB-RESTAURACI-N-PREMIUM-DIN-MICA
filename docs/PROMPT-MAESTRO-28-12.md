@@ -3,7 +3,7 @@
 **Este es el único documento que hay que leer.** Recoge todo lo que está hecho y todo lo que falta: lotes, bloques, fases, piezas nuevas, método y reglas.
 
 - Los demás documentos son **anexos de detalle**. Si alguno choca con este, manda este.
-- Se actualiza al cerrar cada pieza, en la rama `escaparates/lote-f4-sumiller`, hasta que llegue a `main`.
+- Se actualiza al cerrar cada pieza. **La versión buena está en la rama `escaparates/lote-i-hamburguesa`**, hasta que llegue a `main`.
 - Sirve para cualquier IA o persona: cada pieza dice **qué es, dónde va, para qué sirve, cómo se hace y cuándo está terminada**.
 
 Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
@@ -12,11 +12,121 @@ Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
 
 Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con frases cortas. Trabaja solo y en orden. Si algo se bloquea, anótalo aquí y sigue con lo siguiente.
 
+## 0. Dónde se quedó la última sesión (29/12, 00:00 UTC)
+
+Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
+
+**1. El pasillo (#385).** Hecho: fusionado en `main` (`1527288`) con 177 de 177 comprobaciones en verde. No hay nada que hacer.
+
+**2. La hamburguesa al scroll.** [#386](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/386), en borrador, dormida con `HAMBURGUESA_TEST`.
+   - Hecho: 61 imágenes definitivas, página, Studio, lector de clips y pruebas. Chromium 24 de 24 y motor de Safari 21 de 21.
+   - Corregido después de subirla: con los clips del local, cambiar de sentido mientras el vídeo se leía podía dejar la imagen en otro momento. Lo destapó el Mac de GitHub.
+   - Corregido el 29/12: en Safari, el lector se reiniciaba sin parar al llegar al final de un clip y no enseñaba la última imagen. Reproducido aquí con un lector que imita al de Safari.
+   - Falta: el OK de Juan a la página y verla en un móvil de verdad.
+
+**3. La caja (#379).** Rama `escaparates/lote-f3-caja`, en borrador, dormida con `CAJA_TEST`.
+   - Hecho: los ocho envases, el QR que se lee en todos, colores y logotipo bien puestos y todas las pruebas: 25 de 25 en Chromium y 25 de 25 en el motor de Safari.
+   - Los fotogramas están en `assets/biblioteca/envases/_fotogramas/`. Para rehacer uno: `tools/envases.blender.py` y `tools/envases-capas.py`.
+   - Falta: el OK de Juan, leer el QR con la cámara de un móvil de verdad y un pedido de prueba de principio a fin.
+
+**4. Monta tu bol (3.4).** [#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387), en borrador, dormido con `BOL_TEST`. Rama `escaparates/lote-j-bol`.
+   - Hecho: 69 imágenes propias, página, Studio, demo y pruebas. Chromium 27 de 27 y motor de Safari 25 de 25.
+   - Falta: el OK de Juan y probarlo en un móvil de verdad.
+
+**5. Lo siguiente:** la carta a pantalla completa (3.5).
+
+**Avisos:**
+- `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
+- La instalación de Blender está en el punto 9.
+- **Un solo render cada vez.** Dos a la vez agotaron la memoria y el sistema mató uno.
+- Los guiones de `tools/relevo/` son de ayuda: fusionar en verde, unir documentos y sacar fotos. No forman parte del producto.
+- `review/escaparates-todo` lleva la hamburguesa, la caja con sus ocho envases y el bol. Se ven en `revision.html`.
+- Higgsfield no tiene créditos. No se compran.
+- Hugging Face está permitido en el entorno de esta sesión. Lo decidido sobre sus modelos está en el Bloque 4.
+
+**Lo que solo puede hacer Juan:** dar el OK a la página de la hamburguesa y a la caja cuando estén; probar 30 botellas reales; mirar las piezas en móviles de verdad; y el Bloque 6. Que cada local suba su propia música al tocadiscos necesita una migración de Producción, que debe autorizar él.
+
+## 0 bis. Mapa de la plataforma: qué hay y qué falta
+
+Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.** «Dormido» quiere decir que el código está en `main`, solo se enciende en Preview y no puede encenderse en Producción.
+
+### Lo que hay, por áreas
+
+| Área | Qué hay en `main` | Estado |
+|---|---|---|
+| **Crear la web** | Studio con 42 secciones, cuentas, proyectos, Media, Biblioteca, 37 ejemplos, mapa, redes, WhatsApp, SEO, copias, permisos por persona (#257) y publicación controlada (#196) | Funciona. Falta la aceptación en un local real |
+| **Pedir y pagar** | FS01 a FS19: catálogo, bolsa, pago, cocina, seguimiento, clientes, club y panel | Encendido para un solo local de prueba, con Stripe de prueba. FS19 es solo un contrato |
+| **Facturar a los locales** | Cuota mensual: pago, impago, devolución, cancelación y renovación | Probado en Stripe de prueba |
+| **Entrar en el local** | QR por mesa y hoja A4 (M03), alta desde la foto de la carta (M04), informe (M05), Studio móvil y Tu bodega desde el móvil | Dormido |
+| **Sala y reservas** | Mesa que pide ayuda (M08), reserva por la web, reglas de prepago y libro de reservas (M17, C06), lista de espera (C05), La pantalla del local y Mientras esperas | Dormido |
+| **Que el cliente vuelva** | Club y alta desde el QR (M06), opiniones (M07), repetir pedido (M09), volver a invitar (M18), resumen semanal (M20), El carné vivo y Pregúntale a tu restaurante | Dormido |
+| **Escaparate** | 19 portadas, Carta Viva, Katana Viva, los motores de la carta y de la portada, Momentos (lotes 1 a 6 y Un Solo Mantel), configurador de platos (M13) y NFC (M15) | Los motores funcionan; lo demás, dormido |
+| **Lotes A a H** | Vídeo de tus platos, La reseña en escena, La entrada, La cuerda, Taller, Celebraciones, El sumiller, La rueda, El tocadiscos y El pasillo | Dormido, con el OK visual de Juan |
+| **Vender** | Hoja de visita (C01 a C03), Herramientas comerciales (C10 a C12), home comercial, fichas «En desarrollo» y respuestas de Atención 24/7 (M12) | Dormido o solo para el equipo comercial |
+
+### Lo que falta, por quién lo desbloquea
+
+**A. Lo hace Claude, en este orden**
+
+1. La hamburguesa al scroll (#386): hecha y probada en los dos motores. Falta el OK de Juan.
+2. La caja (#379): hecha, con los ocho envases y probada en los dos motores. Falta el OK de Juan.
+3. Monta tu bol (3.4).
+4. La carta a pantalla completa (3.5).
+5. Mejoras de la visita al local (3.6).
+6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos.
+7. Cajas: PDF para la imprenta y caja de desayuno.
+8. Vídeos para Juan de El tocadiscos, las texturas, las cajas, la bodega, El pasillo y la hamburguesa.
+9. Class 31 (la cinta): se anotó un parpadeo, sin más detalle. Comprobarlo antes de tocar nada.
+10. M10: la tabla comparativa. Se redacta, pero no se publica sin la oferta cerrada.
+11. GSAP servido desde casa en la web pública.
+12. Mis fotos v2 y la revisión visual de los motores.
+
+**B. Lo prepara Claude y necesita el permiso de Juan**
+
+- Base de ensayo: aplicar la candidata de Pregúntale a tu restaurante y la regla de nombres de foto.
+- Migraciones de Producción: música propia en El tocadiscos, pedir desde la mesa (M09) y las de cada módulo que se encienda. Las candidatas están en `supabase/candidates/`.
+- Franja horaria y entrega en el pago, y canje de puntos.
+- Muro de reseñas en la web: preguntar antes de empezar.
+- Encender por local cada módulo dormido que se venda.
+
+**C. Solo puede hacerlo Juan**
+
+1. Nombre definitivo y dominio.
+2. Los nueve datos legales, un abogado que revise los textos y el contrato de tratamiento de datos de cada local. Los textos esperan en `feat/legal-cookies-calc`.
+3. Un local piloto: conformidad, alérgenos firmados por su cocina, de 3 a 5 fotos de su carta y quién da soporte.
+4. Oferta: precio, IVA, permanencia y qué módulos entran en cada plan. Hoy 29, 49 y 79 € al mes, provisional.
+5. Stripe real: cuenta verificada, claves y la cuenta de cobro del local.
+6. WhatsApp e Instagram de empresa.
+7. Seguridad: repositorio privado, renovar el acceso de paso de Vercel y activar en Supabase la protección de contraseñas filtradas.
+8. Decidir si The Table y la página «Monta tu plato» entran en el Studio.
+
+**D. Falta probarlo de verdad**
+
+- Todo lo de los lotes en iPhone, Android, tableta y televisión.
+- 30 botellas reales en Tu bodega.
+- Un pedido de prueba de principio a fin con la caja.
+- Los paneles del Studio con la sesión de un dueño, y permisos en dos dispositivos.
+- El lector de cartas con cartas reales.
+- La carta impresa en A4.
+- Con la máquina libre: `tests/the-table-e2e.mjs`, la prueba de Class 23 y `tests/class29-surface-swap-e2e.mjs`. Fallaron en local con la máquina cargada.
+
+**E. Bloqueado o aparcado**
+
+- M11 (captar locales): va después del piloto. M19 (canales): espera las cuentas de empresa. M21 y C09 (dominio y hosting): solo diseño hasta elegir proveedor.
+- El Hilo de Humo y El Escaparate que Obedece: esperan fotos y varias decisiones. Tampoco existe ninguna pieza de etiquetas de vino. Lo que falta de cada una está en `docs/BUZON-MUSE.md`, entrada del 28/12, 23:50.
+- Ficha 61 (ambiente sonoro) y buscador de modelos de NVIDIA: aparcados por Juan.
+- Marketing y empresa: al final, y nunca en este repositorio.
+
+### Listas antiguas que ya no están al día
+
+- `QUE-FALTA-22-12.md`, `CHECKLIST-LANZAMIENTO-23-12.md` y la bandeja del `PLAN-UNIFICADO.md` dan por abiertas #196 y #257. **Las dos entraron en `main` el 24/12.** #198 entró el 25/12 y #255 se cerró sin fusionar.
+- `ESTADO-MOTORES-Y-PENDIENTES.md` y `RELEVO-ACTUAL.md` son historia.
+
 ## 1. Dónde está
 
 - Repositorio público: `https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`
-- Rama para empezar: `escaparates/lote-f4-sumiller`
-- `main` va recibiendo los lotes B a F de uno en uno. Lo que ya ha entrado está en la tabla del punto 2.
+- Rama para empezar: `escaparates/lote-i-hamburguesa`
+- `main` va recibiendo las piezas de una en una. Lo que ya ha entrado está en la tabla del punto 2.
 
 **Qué es:** una plataforma que crea la web, la carta, el QR, los pedidos, las reservas y el club de un restaurante.
 
@@ -50,14 +160,17 @@ Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con
 | C | Taller de Animaciones: plato al óleo y cuadrilla del muro | #374 | En `main` (`728de86`) |
 | D | Libro de tu celebración y Tu fiesta, antes de pagarla | #375 | En `main` (`8697a85`) |
 | E | La pantalla del local y Mientras esperas | #376 | En `main` (`9f0dbe8`) |
-| F1 | Pregúntale a tu restaurante | #377 | Con su OK. Entra al pasar todo en verde |
-| F2 | El carné vivo | #378 | Con su OK. Entra detrás de #377 |
-| F3 | La caja que se abre | #379 | **Con cambios.** Rehecha con ocho envases. Necesita su OK |
-| F4 | El sumiller de tres preguntas | #380 | **Con cambios.** Corregido: nunca acaba vacío. Necesita su OK |
-| F5 | La rueda de los años | #381 | Con su OK. Entra detrás de #378 |
-| F6 | El tocadiscos de las noches | #382 | Nuevo. Necesita su OK |
-| B, texturas | Algodón, kraft, papel negro, cal y cuerda que se aprecian | #383 | Nuevo. Necesita su OK |
-| G | Tu bodega desde el móvil | #384 | Nuevo. Necesita su OK y 30 botellas de verdad |
+| F1 | Pregúntale a tu restaurante | #377 | En `main` (`302fd5b`), con su OK |
+| F2 | El carné vivo | #378 | En `main` (`302fd5b`), con su OK |
+| F3 | La caja que se abre | #379 | En borrador. Rehecha con los ocho envases y probada en los dos motores. Necesita su OK |
+| F4 | El sumiller de tres preguntas | #380 | En `main` (`302fd5b`), con su OK |
+| F5 | La rueda de los años | #381 | En `main` (`302fd5b`), con su OK |
+| F6 | El tocadiscos de las noches | #382 | En `main` (`302fd5b`), con su OK |
+| B, texturas | Algodón, kraft, papel negro, cal y cuerda que se aprecian | #383 | En `main` (`302fd5b`), con su OK |
+| G | Tu bodega desde el móvil | #384 | En `main` (`302fd5b`), con su OK. Falta probarla con 30 botellas de verdad |
+| H | El pasillo de los recuerdos | #385 | En `main` (`1527288`), con su OK |
+| I | La hamburguesa al scroll | #386 | En borrador, con las imágenes definitivas. Falta su OK a la página |
+| J | Monta tu bol | #387 | En borrador, probado en los dos motores. Falta su OK |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -70,7 +183,9 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 1 · Cerrar lo que está en borrador
 
-**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne todas las piezas (PR #372 a #384), encendidas solo en su Preview.
+**El detalle de lo abierto está en el punto 0.**
+
+**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne todas las piezas (PR #372 a #385 y la hamburguesa), encendidas solo en su Preview.
 
 - La página de entrada es `revision.html`: qué mirar en cada pieza, y un botón que copia la respuesta de Juan para pegársela a Claude.
 - Esa rama **no se fusiona**. Cada pieza va a `main` por su propio PR. Si cambia un PR, se trae a la rama y se vuelve a subir.
@@ -85,16 +200,16 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 2 · Terminar el Lote F
 
-1. **F4 · El sumiller de tres preguntas.** Construido y probado, en borrador, dormido con `SUMILLER_TEST`. Corregido tras la revisión de Juan: siempre recomienda una botella de la bodega publicada o manda al sumiller de sala. Falta su nuevo OK. Detalle en `docs/EL-SUMILLER.md`.
+1. **F4 · El sumiller de tres preguntas.** Fusionado en `main`, dormido con `SUMILLER_TEST`. Corregido tras la revisión de Juan: siempre recomienda una botella de la bodega publicada o manda al sumiller de sala. Con su OK. Detalle en `docs/EL-SUMILLER.md`.
    - Decisión: no hay un campo «agotado» nuevo en el vino. Manda la lista del Pedido (`modules.order.unavailable`), por copa y por botella.
-2. **F5 · La rueda de los años.** Construida y probada, en el PR #381, dormida con `RUEDA_TEST`. Con el OK visual de Juan. Detalle en `docs/LA-RUEDA-DE-LOS-ANOS.md`, en `escaparates/lote-f5-rueda`.
+2. **F5 · La rueda de los años.** Fusionada en `main`, dormida con `RUEDA_TEST`. Con el OK visual de Juan. Detalle en `docs/LA-RUEDA-DE-LOS-ANOS.md`.
    - Las presentaciones nuevas de Recuerdos se eligen con un solo campo, `modules.memories.extra`. El tocadiscos y el pasillo usan el mismo.
-3. **F6 · El tocadiscos de las noches.** Construido y probado, en el PR #382, dormido con `TOCADISCOS_TEST`. Falta el OK visual de Juan, con sonido. Que cada local suba su propia música necesita una migración de Producción.
+3. **F6 · El tocadiscos de las noches.** Fusionado en `main`, dormido con `TOCADISCOS_TEST`. Con el OK visual de Juan. Que cada local suba su propia música necesita una migración de Producción.
    - Cada portada es una noche de Class 23.
    - Empieza en silencio.
    - Al cambiar de disco se para el anterior y se libera el reproductor.
    - Sin audio, los recuerdos se siguen viendo.
-4. **Tu bodega desde el móvil.** Idea de Juan del 28/12. **La primera parte está construida**, en el PR #384, dormida con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`, en `escaparates/lote-g-bodega-movil`.
+4. **Tu bodega desde el móvil.** Idea de Juan del 28/12. **La primera parte está en `main`**, dormida con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`.
    - **Hecho:** escanear el código, buscarlo primero en su bodega y después en Open Food Facts, leer la etiqueta, revisar la ficha, guardar sin cobertura y marcar agotado.
    - **Repos estudiados con REA y SCULPT:** `zxing-wasm` 3.1.9 lee los códigos y se sirve desde casa. Tesseract.js, que ya estaba, lee la etiqueta. De Grocy se toma el recorrido, no el código, y no se repiten sus fallos. `html5-qrcode` se estudió. Quagga2, ZXing Browser, Medusa, Akeneo y Odoo no hacen falta ahora. Wikidata, más adelante.
    - **Falta:** 30 botellas reales en iPhone y en Android, apuntando por separado los códigos leídos y las fichas útiles; Excel y carta de vinos; existencias y lotes; y subir el tope de 24 vinos.
@@ -111,7 +226,7 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
    - **Reglas:** nada se publica sin que el profesional lo revise. Lo que no se lee bien se marca y no se inventa. El precio lo pone siempre el local. Una etiqueta es una marca de otro: su foto se usa solo para la ficha de ese vino.
    - **Orden:** 1) escanear, foto y revisión; 2) Excel y carta de vinos; 3) existencias y lotes.
 
-Encargo detallado de cada pieza: `docs/LOTES-C-F.md`, en `escaparates/lote-c-taller`.
+Encargo detallado de cada pieza: `docs/LOTES-C-F.md`.
 
 ### Bloque 3 · Piezas nuevas de Juan, en este orden
 
@@ -132,7 +247,7 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - El cartón se renderiza en gris neutro con una máscara, y el color de marca se multiplica en la página.
   - Logo, textos y QR se dibujan con perspectiva real y se recortan cuando un paquete o la tapa los tapan.
   - Después, un PDF plano para la imprenta.
-- **Medios:** render propio en Blender 5.2.
+- **Medios:** render propio en Blender 5.3.1.
 - **Reglas:**
   - Si no hay logo, sale el nombre escrito; nunca un logo inventado.
   - Los datos vacíos no salen.
@@ -165,6 +280,7 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Se recorre fluido en un móvil medio y en los dos motores.
   - Con 5, 30 y 100 recuerdos solo se cargan las fotos cercanas.
   - La lista y el pasillo enseñan lo mismo.
+- **Estado, 28/12:** fusionado en `main` (`1527288`), con el OK visual de Juan. Dormido con `PASILLO_TEST`.
 - **Detalle:** `docs/PASILLO-DE-LOS-RECUERDOS.md`.
 
 #### 3.3 La hamburguesa al scroll
@@ -199,9 +315,12 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Sin WebCodecs se ven las fotos fijas.
   - Se ha probado a 390 y 768 px, en equipo lento, sin pantallas en blanco, en los dos idiomas y en los dos motores.
 - **Interruptor:** `HAMBURGUESA_TEST`.
+- **Estado, 28/12:** imagen con el OK de Juan. Página, Studio, lector de clips y pruebas hechos en `escaparates/lote-i-hamburguesa`. Imágenes definitivas hechas; falta su OK a la página (#386). Mejora sobre el encargo: las capas son las de la ficha de cada plato, no un vídeo fijo, y no se usa mp4box.
 - **Detalle y ficha de rodaje:** `docs/LA-HAMBURGUESA-AL-SCROLL.md`.
 
 #### 3.4 Monta tu bol
+
+- **Estado, 29/12:** hecho y en borrador en #387, dormido con `BOL_TEST`. Falta el OK de Juan. Detalle: `docs/MONTA-TU-BOL.md`, en su rama.
 
 - **Qué es:** el cliente monta su plato con las manos.
   - Coge cada ingrediente de las bandejas de acero y lo deja en su bol, dentro de su caja para llevar.
@@ -243,6 +362,11 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Se ha probado a 320 px, sin movimiento, en los dos idiomas y en los dos motores.
   - Se llega a la bolsa con la línea correcta.
 - **Interruptor:** `BOL_TEST`.
+- **Estado, 28/12:** referencia y contrato estudiados. **Sin código todavía.** Lo aprendido:
+  - La referencia solo funciona arrastrando, con posiciones fijas para una pantalla ancha y un arroz obligatorio. Además, dibuja la salsa con dos trazos planos.
+  - `commerce/configurator.mjs` ya da todo: `available`, `selectionErrors`, `quote`, `allergens`, `configLine` y `kitchenText`. El modo «manos» solo pinta y llama a esas funciones.
+  - Falta un dato por opción: qué foto le toca. `normalizeOption` tira los campos que no conoce, así que hay que añadirlo ahí y en `commerce/configurator-edit.mjs`, sin que cambien la clave ni el precio.
+  - Imágenes: render propio visto desde arriba, reutilizando el ruido, los materiales y la luz de `tools/hamburguesa.blender.py` (su parte anterior a «el pan»). Los trozos se dejan caer con la física de Blender para que el montón sea natural.
 
 #### 3.5 La carta a pantalla completa
 
@@ -304,6 +428,12 @@ Los repositorios `Juanmaes83/chaverse-tea-house`, `Juanmaes83/climbing-gym` y `J
 1. **El Hilo de Humo** (H8) y **El Escaparate que Obedece** (E6), del lote 7 de Momentos. Esperan fotos.
 2. Muro de reseñas en la web. Preguntar a Juan antes.
 3. Marketing y empresa. Al final, y **nunca** en este repositorio público.
+4. **Modelos 3D de NVIDIA en Hugging Face.** Estudiados el 28/12, con sus fichas y 21 miniaturas a la vista. No se ha importado ninguno todavía.
+   - **`nvidia/simready-assets`: sí, por piezas.** Tiene 3.285 objetos: 567 de comida y bebida, 180 de menaje, 110 utensilios, 111 de vajilla y 18 muebles. Licencia CC BY 4.0, que permite uso comercial citando a NVIDIA. La calidad es desigual: pan, cruasán, tomate, sartén, tabla y planta valen; el queso y la tarta, no.
+   - **`nvidia/USDCraft-Daily-10K`: no.** Licencia Apache 2.0, pero su comida parece de plástico. Está pensada para entrenar robots.
+   - **Uso:** solo como atrezo en nuestros renders de Blender. Nunca se cargan en la web: un solo bol lleva 67 MB de texturas. Las etiquetas físicas no nos hacen falta.
+   - **Reglas:** se baja solo la pieza que se usa, se quitan las marcas, se apunta en `PROVENANCE.json` y se cita a NVIDIA. Pasan el mismo listón de realismo que lo demás.
+   - **Aparcado por Juan el 28/12:** un buscador propio de estos modelos. No se empieza sin que él lo pida.
 
 ### Bloque 5 · Fases del plan general
 
@@ -436,10 +566,10 @@ En el ordenador de Juan ya está todo. En otro:
     npm install --no-save --no-package-lock playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
     npx playwright install chromium webkit
     pip install pillow
-    git switch escaparates/lote-f4-sumiller
+    git switch escaparates/lote-i-hamburguesa
 
 - Antes: Git, GitHub CLI con la sesión iniciada, Node.js 22 o superior y Python 3.
-- Blender 5.2, solo para las cajas y los renders.
+- Blender como módulo de Python, solo para los renders: `python3.13 -m venv ../bl` y `../bl/bin/pip install bpy==5.3.1 numpy`. Usa solo el procesador.
 - ffmpeg, para los vídeos.
 - En Claude conviene conectar Vercel, Google Drive, Supabase y Higgsfield.
 
@@ -449,20 +579,20 @@ Solo se leen cuando una pieza lo pide. Si chocan con este documento, manda este.
 
 | Anexo | Rama | De qué trata |
 |---|---|---|
-| `docs/HANDOFF-28-12-TARDE.md` | `escaparates/lote-f4-sumiller` | Relevo anterior: fallos e instalación |
-| `docs/LOTES-C-F.md` | `escaparates/lote-c-taller` | Encargo y pruebas de cada pieza C a F |
+| `docs/HANDOFF-28-12-TARDE.md` | `main` | Relevo anterior: fallos e instalación |
+| `docs/LOTES-C-F.md` | `main` | Encargo y pruebas de cada pieza C a F |
 | `docs/CAJAS-TAKE-AWAY.md` | `escaparates/lote-f3-caja` | 3.1 en detalle |
-| `docs/PASILLO-DE-LOS-RECUERDOS.md` | `escaparates/lote-f4-sumiller` | 3.2 en detalle |
-| `docs/LA-HAMBURGUESA-AL-SCROLL.md` | `escaparates/lote-f4-sumiller` | 3.3 en detalle y ficha de rodaje |
+| `docs/PASILLO-DE-LOS-RECUERDOS.md` | `main` | 3.2 en detalle |
+| `docs/LA-HAMBURGUESA-AL-SCROLL.md` | `escaparates/lote-i-hamburguesa` | 3.3 en detalle y ficha de rodaje |
 | `docs/M13-CONFIGURADOR.md` | `main` | La base de 3.4 |
 | `docs/CLASS-43-IMMERSIVE-VISIT.md` | `main` | La base de 3.6 |
 | `docs/CLASS-26-ANATOMY-THEATER.md` | `main` | La base de 3.3 |
 | `docs/PLAN-UNIFICADO.md` | `main` | Plan general y registro |
 | `docs/BUZON-MUSE.md` | `main` | Auditorías de Muse y órdenes de Juan |
-| `docs/CORRECCIONES-JUAN-28-12.md` | `escaparates/lote-b-entrada-cuerda` | Correcciones de cuerda, entrada y vídeos |
+| `docs/CORRECCIONES-JUAN-28-12.md` | `main` | Correcciones de cuerda, entrada y vídeos |
 | `docs/IDEAS-MOTION-27-12.md` | `main` | Las 23 ideas y sus siete lotes |
-| `docs/CHECKLIST-LANZAMIENTO-23-12.md` | `main` | Lo que falta para vender |
-| `docs/PIEDRAS-PENDIENTES-22-12.md` y `docs/QUE-FALTA-22-12.md` | `main` | Fichas M abiertas |
+| `docs/CHECKLIST-LANZAMIENTO-23-12.md` | `main` | Lo que falta para vender. Ver las correcciones del punto 0 bis |
+| `docs/PIEDRAS-PENDIENTES-22-12.md` y `docs/QUE-FALTA-22-12.md` | `main` | Fichas M. Ver las correcciones del punto 0 bis |
 | `docs/DEUDA-26-12.md` y `docs/INVENTARIO-RAMAS-27-12.md` | `main` | Deuda y ramas que no se borran |
 | `docs/INVENTARIO-STUDIO-28-12.md` | `main` | Qué hay ya en el Studio |
 | `docs/RUBIK-DESIGN-DNA.md` | `main` | Sistema de diseño propio |
@@ -473,7 +603,7 @@ Para leer un archivo de otra rama: `git show origin/<rama>:docs/<archivo>`.
 ## 11. Empieza ahora
 
 1. Lee este documento entero.
-2. Comprueba en GitHub los PR #372 a #379.
+2. Comprueba en GitHub el PR #379 y la rama `escaparates/lote-i-hamburguesa`.
 3. Dile a Juan, en diez líneas, cómo está todo.
-4. Sigue sin esperar: Bloque 1, después el 2, después el 3, en el orden de sus fichas.
+4. Sigue sin esperar: primero el punto 0, después la lista A del punto 0 bis, en su orden.
 5. Al terminar cada pieza, actualiza este documento y súbelo.
