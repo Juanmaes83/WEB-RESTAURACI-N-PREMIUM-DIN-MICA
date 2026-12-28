@@ -64,3 +64,12 @@ Se metieron fallos a propósito para comprobar que las pruebas los ven: pendient
 - Pendiente de afinar el agarre y la inercia, asegurar póster para vídeos sin foto, comprobar vídeo en dispositivos, completar textos y marca del módulo y repetir revisión de Juan y Muse. Sigue pendiente el corte con confirmación de servidor. La consulta pública actual solo permite obtener huecos, crear y consultar. El cambio de estado exige validar la disponibilidad y la clave en servidor.
 
 Chromium local, 52/52 en `node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs`. En este entorno se usó el Chromium del sistema y la ruta de Playwright para resolver exclusivamente ec.test al servidor local de la prueba. Con red la primera ejecución se detuvo al entrar en reservar.html por el dominio de ensayo. No consta un pase completo con red ni en WebKit de esta revisión.
+
+## 28/12 · Ensayo de los dos cortes
+
+En entrada-cuerda.html elegir «Prueba · asistencia» o «Prueba · reserva». Tocar el resguardo, arrastrar a lo largo del troquel o pulsar el botón con Intro. En la primera opción el sello de prueba dice «Vendrás». En la segunda dice «Confirmada». Solo se actualiza al recibir la respuesta simulada correspondiente a la referencia y el estado esperados. Con ?fallo=1 el papel vuelve y se permite reintentar. Con ?lang=en se prueban los nuevos controles en inglés. El resto de la página todavía está en español.
+
+Los casos se limitan a datos ficticios pendientes. No escriben en la base ni confirman mesas. La reserva ordinaria conserva el gesto de recuerdo. Pendientes configuración por local, autorización del servidor, persistencia, texturas, traducción integral y revisión visual. No promover a producción.
+
+Prueba reproducible con node tests/entrada-cuerda-e2e.mjs entrada y con node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs entrada. Grabación revisada en Chromium a 390×844 y 1140×840 con datos ficticios. El salto al recuperar la foto era del centrado automático de la prueba. Se verificó scrollY estable con pulsación por coordenadas. MP4 fuera de Git.
+Resultado del bloque entrada en Chromium de sistema mediante Playwright. 14/14 con red y 14/14 con recursos locales.

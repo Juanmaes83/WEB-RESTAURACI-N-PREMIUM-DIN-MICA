@@ -80,6 +80,27 @@ const parts={
       assert.equal(r.cut,true);assert.notEqual(r.t,'none');assert.equal(r.f,'Es un cumpleaños');assert.match(r.l,/no recibe ningún aviso/);await shot(page,'entrada-cortada')});
     await ok('cumpleaños · confeti, aviso honesto y se quita solo',async()=>{const b=page.getByRole('button',{name:'Es un cumpleaños'});await b.click();assert.equal(await page.locator('.le-confetti').count(),1);assert.equal(await b.getAttribute('aria-pressed'),'true');assert.match(await page.locator('.le-live').innerText(),/solo se ve aquí/);await page.waitForFunction(()=>!document.querySelector('.le-confetti'),null,{timeout:9000});await b.click();assert.equal(await b.getAttribute('aria-pressed'),'false')});
     await ok('sin errores y sin enviar nada',()=>{assert.deepEqual(z.errors,[]);assert.ok(z.sent.every(s=>s.url.endsWith('/api/quotes')))});await z.ctx.close();
+    await ok('entrada · doble toque, fallo recuperable y dos sellos de prueba',async()=>{
+      const z=await lab({w:390,h:844},'?lang=en&fallo=1');
+      try{
+        await z.page.click('[data-k=booking]');
+        const btn=z.page.getByRole('button',{name:'Tear to confirm booking'});
+        await btn.press('Enter');
+        await z.page.waitForSelector('.le-live:text("Could not confirm")');
+        assert.equal(await btn.isEnabled(),true);
+        assert.equal(await z.page.locator('.le.is-cut').count(),0);
+        assert.equal(await z.page.locator('.le-stamp').textContent(),'Prueba');
+        for(const mode of ['booking','attendance']){
+          await z.page.goto(LOCAL+'/entrada-cuerda.html?lang=en');
+          await z.page.click('[data-k='+mode+']');
+          await z.page.locator('.le-grip').dblclick();
+          assert.equal(await z.page.locator('.le-stamp').textContent(),'Prueba');
+          await z.page.waitForSelector('.le.is-cut');
+          assert.equal(await z.page.locator('.le-stamp').textContent(),mode==='booking'?'Test · Confirmed':"Test · You're coming");
+        }
+        assert.deepEqual(z.errors,[]);
+      }finally{await z.ctx.close()}
+    });
     for(const [w,name] of [[390,'Ana'],[320,'Maximiliano de Todos lo'],[1280,'Íñigo']]){const m=await lab({w,h:844,reduced:true},`?nombre=${encodeURIComponent(name)}`);await ok(`${w} px · «${name}» cabe entero, nada se sale y los botones son grandes`,async()=>{const r=await m.page.evaluate(()=>{const n=document.querySelector('.le-name').getBoundingClientRect(),w=document.querySelector('.le-name span').getBoundingClientRect();return {over:document.documentElement.scrollWidth-innerWidth,fit:w.width<=n.width+1,gap:n.height-w.height,b:[...document.querySelectorAll('.le-btn')].map(b=>b.getBoundingClientRect().height),k:[...document.querySelectorAll('.le-rows dd')].every(d=>d.scrollWidth<=d.clientWidth+1),anim:document.getAnimations().length}});
       assert.ok(r.over<=0,'desborda '+r.over);assert.ok(r.fit&&r.k&&(r.gap<45),JSON.stringify(r));assert.ok(r.b.every(h=>h>=44));assert.equal(r.anim,0,'con «reducir movimiento» no se anima nada')});await shot(m.page,'entrada-'+w);await m.ctx.close()}
   },

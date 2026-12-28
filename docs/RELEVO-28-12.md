@@ -80,3 +80,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 #372 incorpora pared fija, cálculo de carga, pinzas y recuperación de tarjetas. Chromium local 52/52. Alcance y pendientes en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md#2812--segunda-revisión-de-la-cuerda-en-372). Pendientes de nuevo OK visual y Muse. Seguir con la cuerda, la confirmación de Entrada y los vídeos antes de cerrar B. No fusionar.
 
 Navegación de Studio en la copia del lote B con las correcciones presentes y nav.test dirigido al servidor de prueba en Playwright. 42/42 con red y 42/42 con recursos locales. No se reprodujo el fallo del paso con red de #371. Queda por investigar el registro remoto.
+
+### #372 · Ensayo del corte de Entrada
+
+Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-LA-ENTRADA.md#2812--ensayo-de-los-dos-cortes). Pendiente servidor. #371 en a38969c sigue bloqueada por navegación y cancelación de archivo-mp4 durante checkout. Sin dictamen nuevo de Muse ni aprobación de los cambios.
