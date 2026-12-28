@@ -1,6 +1,6 @@
 """F3 · Los envases para llevar (lote F, encargo de Juan del 28/12): ocho envases del mismo sistema. Material 3D propio, sin IA.
    El cartón se calcula en blanco: el color, el logotipo, los textos y el QR se ponen en la página (caja.mjs), así que no hace falta un render por restaurante.
-     blender -b --factory-startup -P tools/envases.blender.py -- <carpeta> <tipo> <pizza.webp> <mesa.webp> [fotogramas: 0-44 | 0,20,44] [muestras] [ancho]   (también con el módulo bpy)
+     blender -b --factory-startup -P tools/envases.blender.py -- <carpeta> <tipo> <pizza.webp> <mesa.webp> [fotogramas: 0-44 | 0,20,44 | medir] [muestras] [ancho]   (también con el módulo bpy)
    Tipos: restaurante pizza hamburguesa wok sushi india pasteleria bolsa · «mesa» calcula solo la mesa vacía
    Fotogramas: 0 vacío y abierto · 1-4 entra el papel · 5-20 entra lo de dentro · 20-44 se cierra (al revés, se abre)
    Por fotograma salen NN.png (envase con su sombra, sin mesa) y NNm.png (rojo: cartón por fuera; verde: por dentro; azul: zona donde se imprime).
@@ -10,7 +10,7 @@ from mathutils import Vector,Matrix,noise
 from bpy_extras.object_utils import world_to_camera_view
 a=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 OUT,TIPO,PIZZA,MESA=a[:4];FR=a[4] if len(a)>4 else '0-44';SAM=int(a[5]) if len(a)>5 else 48;RW=int(a[6]) if len(a)>6 else 960;N=45;LLENO=20
-frames=[int(x) for x in FR.split(',')] if '-' not in FR else list(range(int(FR.split('-')[0]),int(FR.split('-')[1])+1));os.makedirs(OUT,exist_ok=True)
+frames=[] if FR=='medir' else [int(x) for x in FR.split(',')] if '-' not in FR else list(range(int(FR.split('-')[0]),int(FR.split('-')[1])+1));os.makedirs(OUT,exist_ok=True)
 random.seed(7);bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=SAM;s.cycles.use_denoising=True;s.render.use_persistent_data=True;s.cycles.max_bounces=6
 s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA'
 w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=(1,.92,.82,1);bg.inputs[1].default_value=.22
@@ -228,24 +228,39 @@ def bisagra(W,D,Hh,LF=.58,frente=(1.9,.62),dentro=(2.5,1.5),ab=112,orejas=True,p
     if orejas:
         for sg in (-1,1):e=pivot((sg*(LW/2-.045),0,.02),tapa);slab('oreja',[(0,-LD+.12),(0,-.10),(sg*.42,-.26),(sg*.42,-LD+.34)],parent=e,out=INM,inn=OUTM);oreja.append((e,sg))
     zonas['F']=q4(caja,0,-D/2-.004,frente[0],frente[1],.012+Hh*pie,uy=(0,0,1));zonas['T']=q4(tapa,0,-LD/2,dentro[0],dentro[1],TH+.002);zonas['I']=q4(tapa,0,-LD/2,dentro[0],dentro[1],-.002,uy=(0,-1,0))
+    global cabe;cabe=lambda v:max(abs(v.x)-(W/2-TH),abs(v.y)-(D/2-TH),v.z-(Hh-.035))
     def mueve(a):
         tapa.rotation_euler=(-a*math.radians(ab),0,0);c=cl(1.35-a*1.35);sf.rotation_euler=(math.radians(26+86*ez(cl(c*1.6))-24*ez(cl(1-a*9))),0,0)
         for e,sg in oreja:e.rotation_euler=(0,sg*math.radians(24+68*ez(cl(c*1.5))),0)
+        for o in hojas:o.data.shape_keys.key_blocks['cerrada'].value=ez(cl(1.5-a*1.5))
+    return mueve
+def concha(W,D,Hb,Hl,frente=(1.7,.52),dentro=(2.1,1.2),ab=108,mete=.12):
+    """caja de tapa honda, la de las hamburguesas: la tapa también tiene paredes y deja sitio a lo que asoma de la base"""
+    fz=[(-W/2+TH,-D/2+TH),(W/2-TH,-D/2+TH),(W/2-TH,D/2-TH),(-W/2+TH,D/2-TH)];slab('fondo',fz,parent=caja,loc=(0,0,.012),out=OUTM,inn=INM)
+    slab('delante',rect(W,Hb),parent=caja,loc=(0,-D/2,.012),rot=(P,0,math.pi),pliegue=True,out=ZONA,inn=INM);slab('detras',rect(W,Hb),parent=caja,loc=(0,D/2,.012),rot=(P,0,0),pliegue=True);slab('izq',rect(D-2*TH,Hb),parent=caja,loc=(-W/2,0,.012),rot=(P,0,P));slab('der',rect(D-2*TH,Hb),parent=caja,loc=(W/2,0,.012),rot=(P,0,-P))
+    tapa=pivot((0,D/2,Hb+.012),caja);w,d=W/2+.012,D+.012;V=[(-w,-d,0),(w,-d,0),(w,.012,0),(-w,.012,0),(-w+mete,-d+mete,Hl),(w-mete,-d+mete,Hl),(w-mete,.012-mete,Hl),(-w+mete,.012-mete,Hl)]
+    for i,j,k,l,m,n in ((0,1,5,4,OUTM,INM),(1,2,6,5,OUTM,INM),(2,3,7,6,OUTM,INM),(3,0,4,7,OUTM,INM),(4,5,6,7,ZONAI,ZONA)):
+        q=[Vector(V[t]) for t in (i,j,k,l)];me=bpy.data.meshes.new('t');me.from_pydata(q,[],[(0,1,2,3)]);o=link(bpy.data.objects.new('t',me));[me.materials.append(x) for x in ((ZONA if m==ZONAI else m),(ZONAI if m==ZONAI else n),CANTO)];z=o.modifiers.new('s','SOLIDIFY');z.thickness=TH;z.offset=-1;z.material_offset=1;z.material_offset_rim=2;b=o.modifiers.new('b','BEVEL');b.width=.008;b.segments=2;o.parent=tapa
+    sf=pivot((0,-d+.05,.02),tapa);slab('lengua',[(-.42,0),(.42,0),(.34,-.26),(-.34,-.26)],parent=sf,out=INM,inn=OUTM);y=-d/2+.006
+    zonas['F']=q4(caja,0,-D/2-.004,frente[0],frente[1],.012+Hb*.5,uy=(0,0,1));zonas['T']=q4(tapa,0,y,dentro[0],dentro[1],Hl+.003);zonas['I']=q4(tapa,0,y,dentro[0],dentro[1],Hl-TH-.003,uy=(0,-1,0))
+    global cabe;cabe=lambda v:max(abs(v.x)-(W/2-TH-(mete*cl((v.z-Hb)/Hl))),abs(v.y)-(D/2-TH-(mete*cl((v.z-Hb)/Hl))),v.z-(Hb+Hl-TH))
+    def mueve(a):
+        tapa.rotation_euler=(-a*math.radians(ab),0,0);sf.rotation_euler=(math.radians(40+48*ez(cl((1.2-a*1.2)*1.6))),0,0)
         for o in hojas:o.data.shape_keys.key_blocks['cerrada'].value=ez(cl(1.5-a*1.5))
     return mueve
 def fundas(W_,D_,H_,z1=.24,z2=.33):
     global W,D,Hh;W,D,Hh=W_,D_,H_;hojas.extend([seda(W/2+.72,D/2+.77,3.1,z1,.05),seda(W/2+.60,D/2+.71,8.4,z2,-.13)])
 def papelplano(W,D,z,m):
     n=60;V=[(x/n*(W)-W/2,y/n*(D)-D/2,z+.02+.03*noise.fractal(Vector((x/n*6,y/n*6,3)),1,2,4)) for y in range(n+1) for x in range(n+1)];F=[(y*(n+1)+x,y*(n+1)+x+1,(y+1)*(n+1)+x+1,(y+1)*(n+1)+x) for y in range(n) for x in range(n)];o=malla('papel',V,F,m,caja);o['plano']=1;fuera.append(o);return o
-escala,mira,dz=1,(0,.42,.98),0
+escala,mira,dz,cabe=1,(0,.42,.98),0,None
 if TIPO=='restaurante':
     mueve=bisagra(3.4,2.5,1.02);fundas(3.4,2.5,1.02);B=.40
     cae(paquete(1.46,1.02,.50,PARAF,(-.78,-.48,B+.25),.05));cae(tarro(.50,.54,(.92,.46,B)));cae(paquete(1.06,.80,.44,BLANCO,(.88,-.62,B+.22),-.10));cae(cubierto((-.74,.62,B+.13),.12))
 elif TIPO=='pizza':
     mueve=bisagra(3.3,3.15,.36,LF=.30,frente=(2.6,.25),dentro=(2.5,2.0),ab=108);mira=(0,.55,.9);escala=.98;papelplano(3.05,2.9,.06,SEDA);cae(pizza(caja,(0,0,.10),1.42));t=pivot((1.15,-1.12,.12),caja);torno('v',[(0,0),(.19,0),(.24,.17),(.255,.18),(.22,.17),(.2,.13),(0,.13)],BLANCO,t);torno('s',[(0,.14),(.215,.135)],ROJO,t);cae(t)
 elif TIPO=='hamburguesa':
-    mueve=bisagra(3.1,2.15,.80,LF=.36,frente=(1.7,.52),dentro=(2.2,1.35),ab=110);fundas(3.1,2.15,.80,.10,.14);escala=1.1;mira=(0,.36,.86)
-    cae(hamburguesa(caja,(-.70,-.02,.20),.74));g=pivot((.82,.15,.16),caja);slab('fr',[(-.50,0),(.50,0),(.60,.62),(.3,.56),(0,.53),(-.3,.56),(-.60,.62)],parent=g,loc=(0,-.32,0),rot=(P+.12,0,0),th=.03,out=INM,inn=INM);patatas(g,0,.12,.98,.62,.16,46,alto=.42);cae(g);t=pivot((.95,-.72,.22),caja);torno('v',[(0,0),(.20,0),(.25,.2),(.265,.21),(.23,.2),(.21,.15),(0,.15)],INM,t);torno('s',[(0,.165),(.225,.155)],ROJO,t);cae(t)
+    mueve=concha(3.1,2.15,.80,.68);fundas(3.1,2.15,.80,.10,.14);escala=1.1;mira=(0,.36,.86)
+    cae(hamburguesa(caja,(-.66,-.02,.20),.74));g=pivot((.82,.15,.16),caja);slab('fr',[(-.50,0),(.50,0),(.60,.62),(.3,.56),(0,.53),(-.3,.56),(-.60,.62)],parent=g,loc=(0,-.32,0),rot=(P+.12,0,0),th=.03,out=INM,inn=INM);patatas(g,0,.12,.98,.62,.16,46,alto=.42);cae(g);t=pivot((.95,-.72,.22),caja);torno('v',[(0,0),(.20,0),(.25,.2),(.265,.21),(.23,.2),(.21,.15),(0,.15)],INM,t);torno('s',[(0,.165),(.225,.155)],ROJO,t);cae(t)
 elif TIPO=='sushi':
     mueve=bisagra(3.6,2.2,.50,LF=.40,frente=(2.3,.36),dentro=(2.6,1.4),ab=110);mira=(0,.4,.86);escala=.98
     for i in range(8):
@@ -253,7 +268,7 @@ elif TIPO=='sushi':
         maki(g,(-1.36+(i%4)*.60,.72-(i//4)*.56,.075),SALMON if (i+i//4)%2 else AGUACATE)
     g=pivot((0,0,0),caja);[nigiri(g,(-1.30+i*.52,-.56,.065),.0+(i%2)*.05) for i in range(5)];cae(g);g=pivot((0,0,0),caja);V=[(1.25+.26*math.cos(i*.9)*(1-i/26),.62+.2*math.sin(i*.9)*(1-i/30),.10+i*.010) for i in range(26)]
     for k in range(7):o=malla('gari',[(1.2+.25*math.cos(k)+(x/6-.5)*.5,.60+.18*math.sin(k*2)+(y/6-.5)*.42,.12+.04*k+.09*math.sin(x*1.1+k)*math.cos(y*.9)) for y in range(7) for x in range(7)],[(y*7+x,y*7+x+1,y*7+x+8,y*7+x+7) for y in range(6) for x in range(6)],GARI:=globals().get('GARI') or comida('gari',[(.3,(.93,.60,.50)),(.7,(.97,.78,.66))],3,.3,.5,.6),g)
-    bm=torno('wasabi',[(0,0),(.17,0),(.19,.07),(.12,.17),(0,.2)],HOJA,g,(1.40,-.02,.07),f=lambda p:p*(1+.25*noise.noise(p*9)));t=pivot((1.38,-.66,.07),caja);torno('v',[(0,0),(.24,0),(.29,.17),(.305,.18),(.27,.17),(.25,.12),(0,.12)],INM,t);torno('s',[(0,.13),(.265,.125)],simple('soja',(.018,.005,.002),.05),t);cae(t)
+    bm=torno('wasabi',[(0,0),(.17,0),(.19,.07),(.12,.17),(0,.2)],HOJA,g,(1.40,-.02,.07),f=lambda p:p*(1+.25*noise.noise(p*9)));cae(g);t=pivot((1.38,-.66,.07),caja);torno('v',[(0,0),(.24,0),(.29,.17),(.305,.18),(.27,.17),(.25,.12),(0,.12)],INM,t);torno('s',[(0,.13),(.265,.125)],simple('soja',(.018,.005,.002),.05),t);cae(t)
 elif TIPO=='india':
     mueve=bisagra(3.4,2.7,.84,frente=(2.0,.56),dentro=(2.5,1.6));fundas(3.4,2.7,.84,.07,.10);mira=(0,.45,.95);escala=.98
     cae(tarrina(caja,(-.98,.52,.15),.58,.44,CURRY,1,lambda g,h:(rizo(g,h),hojitas(g,h,6,.3,4))));cae(tarrina(caja,(.32,.60,.15),.55,.44,DAL,5,lambda g,h:hojitas(g,h,12,.36,7)));cae(tarrina(caja,(-.98,-.72,.15),.54,.42,SAAG,9,lambda g,h:[cu('pan',.17,.17,.15,NATA,g,(x,y,h-.02),x*3,.03,.01) for x,y in ((-.2,.1),(.12,.2),(.05,-.15),(.27,-.05),(-.12,-.27))]))
@@ -263,7 +278,7 @@ elif TIPO=='india':
 elif TIPO=='pasteleria':
     mueve=bisagra(3.1,2.5,1.16,LF=.50,frente=(1.9,.66),dentro=(2.3,1.5));fundas(3.1,2.5,1.16,.10,.14);mira=(0,.42,.98);col=[(.80,.30,.38),(.62,.72,.38),(.90,.74,.40),(.42,.26,.16),(.72,.56,.78)];M=[comida('mc%d'%i,[(.3,tuple(x*.93 for x in c)),(.7,c)],3,.62,.2,0,60,.003,.25) for i,c in enumerate(col)]
     fr=lambda g,h:suave(torno('f',[(0,-.12),(.07,-.10),(.12,-.02),(.115,.04),(.05,.085),(0,.075)],ROJO,g,(0,0,h)));cae(cupcake(caja,(-1.0,.50,.13),comida('rosa',[(.3,(.93,.58,.62)),(.7,(.97,.74,.76))],2,.45,.4,.2,30,.002,.1),fr));cae(cupcake(caja,(-.12,.55,.13),NATA,fr));cae(cupcake(caja,(.80,.50,.13),CHOCO,lambda g,h:cu('ch',.04,.26,.13,CARNE,g,(0,0,h),(.3,.2,.5),.01)))
-    g=pivot((0,0,0),caja);[macaron(g,(-1.15+i*.37,-.62+(i%2)*.03,.42),M[i%5],.27,(.06,P-.32,.0)) for i in range(7)];cae(g)
+    g=pivot((0,0,0),caja);[macaron(g,(-1.15+i*.37,-.66+(i%2)*.03,.76),M[i%5],.27,(.06,P-.32,.0)) for i in range(7)];slab('peldano',[(-1.42,-1.10),(1.42,-1.10),(1.42,-.28),(-1.42,-.28)],th=.03,parent=g,loc=(0,0,.47),out=INM,inn=INM);slab('frente',rect(2.84,.34),th=.03,parent=g,loc=(0,-.28,.14),rot=(P,0,0),out=INM,inn=INM);cae(g)   # en un peldaño de cartón, para que se vean
 elif TIPO=='wok':
     escala=1.22;mira=(0,.25,1.05);b,t,H=(1.25,1.0),(1.75,1.45),1.75;V=[(sx*q[0]/2,sy*q[1]/2,z) for q,z in ((b,.0),(t,H)) for sx,sy in ((-1,-1),(1,-1),(1,1),(-1,1))]
     def pared(i,j,m):
@@ -274,9 +289,10 @@ elif TIPO=='wok':
         if za:zonas['T']=q4(h,0,al*.5,1.15,.95,-.002,ux=(-1,0,0),uy=(0,-1,0));zonas['I']=q4(h,0,al*.5,1.15,.95,.032,ux=(-1,0,0),uy=(0,1,0))
     zonas['F']=(caja,[Vector(V[4]).lerp(Vector(V[0]),v).lerp(Vector(V[5]).lerp(Vector(V[1]),v),u)+Vector((0,-.004,0)) for u,v in ((.14,.16),(.86,.16),(.86,.86),(.14,.86))])
     asa=pivot((0,0,H*.86),caja);tube([(-t[0]/2-.01,0,0),(-t[0]/2-.09,0,.05),(-t[0]/2-.02,0,.62),(-.45,0,1.12),(0,0,1.2),(.45,0,1.12),(t[0]/2+.02,0,.62),(t[0]/2+.09,0,.05),(t[0]/2+.01,0,0)],.018,METAL).parent=asa
-    R=random.Random(11);g=pivot((0,0,0),caja);dentro_=torno('masa',[(0,H-.42),(.62,H-.50)],FIDEO,g,n=48)
+    R=random.Random(11)
     for grupo in range(2):
         g=pivot((0,0,0),caja)
+        if not grupo:torno('masa',[(0,H-.42),(.62,H-.50)],FIDEO,g,n=48)   # el fondo de fideos entra con ellos: vacío es vacío
         for i in range(62):
             an=R.uniform(0,math.tau);r0=R.uniform(.12,.50);cx,cy=R.uniform(-.22,.22),R.uniform(-.15,.15);z=H-.42+grupo*.16+R.uniform(0,.17);ps=[(cx+(r0+.07*math.sin(j*1.7+i))*math.cos(an+j*.42)*1.18,cy+(r0+.05*math.cos(j*1.3+i))*math.sin(an+j*.42)*.95,z+.09*math.sin(j*.9+i)+(.10-.22*r0)) for j in range(R.randint(7,13))];tube(ps,.034,FIDEO).parent=g
         cae(g)
@@ -336,6 +352,17 @@ def box(f):
     for z,(o,pts) in zonas.items():
         p=[world_to_camera_view(s,cam,o.matrix_world@v) for v in pts];q=[(v.x,1-v.y) for v in p];ar=sum(q[i][0]*q[(i+1)%4][1]-q[(i+1)%4][0]*q[i][1] for i in range(4));r[z]=[round(x,5) for v in q for x in v] if ar>.004 else None
     return r
+def asoma():
+    """lo que atraviesa el cartón con la caja cerrada: {pieza: cuánto}. Una caja de verdad no cierra así (se admite menos de medio grosor: no se ve)"""
+    pose(N-1);bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();inv=caja.matrix_world.inverted();mal={}
+    for i,(p,_) in enumerate(piezas):
+        for o in [p,*p.children_recursive]:
+            if o.type not in('MESH','CURVE'):continue
+            e=o.evaluated_get(dg);me=e.to_mesh();x=max((cabe(inv@o.matrix_world@v.co) for v in me.vertices),default=-1);e.to_mesh_clear()
+            if x>TH*.4:mal[f'{i}:{o.name}']=round(x,3)
+    return mal
+if cabe and (mal:=asoma()):sys.exit(f'ASOMA {TIPO}: {mal}')
+if FR=='medir':print('CABE',TIPO);sys.exit()
 if TIPO=='mesa':
     for o in s.objects:
         if o.type in('MESH','CURVE') and o!=mesa:o.hide_render=True
