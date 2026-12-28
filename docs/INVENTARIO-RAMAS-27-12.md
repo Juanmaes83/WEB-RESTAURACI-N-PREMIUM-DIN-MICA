@@ -73,7 +73,7 @@ Orden de Juan del 27/12: «todo lo desarrollado debe quedar completado, subido y
 
 ## Revisión del 28/12 (orden de Juan: buscar lo que no se haya subido)
 
-Main de referencia: `c605427`. Se han mirado las 36 copias de trabajo, las 258 ramas locales, el stash, las PR cerradas sin fusionar y las fotos generadas en este ordenador. **No se ha borrado nada.**
+Main de referencia: `c605427`. Se han mirado las 39 copias de trabajo, las 258 ramas locales, el stash, las PR cerradas sin fusionar y las fotos generadas en este ordenador. **No se ha borrado nada.**
 
 - **Trabajo sin guardar:** ninguno. Solo hay capturas, PDF de prueba y restos de depuración. El stash guarda capturas de septiembre.
 - **Commits que solo están en el ordenador:** los cinco de arriba, ahora sí comparados línea a línea. Los guiones de ensayo y los arreglos de M09 están en `main`. `archive-refs-local` añade diez líneas sobre vídeos de referencia; su lista de pendientes está en [`ESTADO-MOTORES-Y-PENDIENTES.md`](ESTADO-MOTORES-Y-PENDIENTES.md).
