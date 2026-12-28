@@ -66,6 +66,13 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 1 · Cerrar lo que está en borrador
 
+**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne las nueve piezas (PR #372 a #380), encendidas solo en su Preview.
+
+- La página de entrada es `revision.html`: qué mirar en cada pieza, y un botón que copia la respuesta de Juan para pegársela a Claude.
+- Esa rama **no se fusiona**. Cada pieza va a `main` por su propio PR. Si cambia un PR, se trae a la rama y se vuelve a subir.
+- Al juntarlas, tres archivos chocan siempre: `docs/RELEVO-28-12.md` y `docs/PLAN-UNIFICADO.md` (se suman), y `assets/biblioteca/catalogo.json` (se rehace con el script). En `server/commerce-http.mjs` hay que comprobar que ninguna acción quede dos veces: la primera tapa a la segunda.
+
+
 1. Que Juan pulse «Re-run failed jobs» en #376, y en #375 si el cancelado sigue rojo. Claude no lanza Actions a mano.
 2. Leer si Muse ha dejado auditorías nuevas, aplicarlas y anotarlas en `docs/BUZON-MUSE.md`. Están en un documento de Google cuyo enlace da Juan. Si no se puede leer, se dice y la auditoría no se da por aplicada.
 3. Fusionar de una en una, **solo** con Muse apto, el OK visual de Juan y todo en verde.
