@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Revisión visual · lotes A a F</title>
+<title>Revisión visual · segunda vuelta</title>
 <!-- Lista de revisión de Juan (28/12/2026). Solo vive en la rama review/escaparates-todo: no va a main. Lo marcado se queda en este navegador. -->
 <style>
 @font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(assets/fuentes/playfair-display-600.woff2) format("woff2")}
@@ -30,30 +30,26 @@ footer{position:fixed;inset:auto 0 0;background:#15120e;border-top:1px solid #3a
 <body>
 <main>
 <h1>Qué mirar y dónde</h1>
-<p class="intro">Todo está encendido aquí, con datos ficticios. Abre cada pieza, mira los puntos y marca tu respuesta. Al final, pulsa «Copiar mi respuesta» y pégasela a Claude. Si puedes, míralo también en tu móvil.</p>
+<p class="intro">Segunda vuelta: lo corregido y lo nuevo. La caja que se abre (PR 379) falta aún: se están calculando los envases. Todo está encendido aquí, con datos ficticios. Abre cada pieza, mira los puntos y marca tu respuesta. Al final, pulsa «Copiar mi respuesta» y pégasela a Claude. Si puedes, míralo también en tu móvil.</p>
 <div id="lista"></div>
 </main>
 <footer><p id="cuenta" role="status"></p><button id="copiar" type="button">Copiar mi respuesta</button></footer>
 <script>
 'use strict';
 const P=[
- {k:'B',pr:372,n:'La Entrada y La Cuerda',ir:[['Abrir','entrada-cuerda.html']],v:['Corta la entrada por los agujeros: arrastrando y con el botón. Tiene que rasgarse, girar y caer.','Cambia el papel, el troquel y la letra.','Mueve las fotos por la cuerda: la pared y la cuerda se quedan quietas.','Toca una pinza: la foto cae. Tócala y vuelve a colgarse.']},
- {k:'A2',pr:373,n:'Vídeo de tus platos: redes y música',ir:[['Abrir','video-platos.html']],v:['Elige red y duración, y mira el vídeo en vertical y en cuadrado.','Escucha las tres músicas de la casa. Nadie las ha oído todavía.','Descarga un vídeo y ábrelo en el móvil, con sonido.']},
- {k:'C',pr:374,n:'Taller de Animaciones',ir:[['Abrir','taller-animaciones.html']],v:['El plato al óleo: la pintura se tiene que mover como pintura.','La cuadrilla que pinta el muro.','Es el único sitio donde se permite el dibujo.']},
- {k:'D',pr:375,n:'El libro de tu celebración y Tu fiesta',ir:[['Abrir el libro','libro.html'],['Abrir Tu fiesta','tu-fiesta.html']],v:['El libro pide un código. El de ensayo sale en la propia página.','Pasa las páginas con el dedo, los botones y las flechas.','En Tu fiesta, cambia el número de personas: las mesas y el precio cambian.']},
- {k:'E',pr:376,n:'La pantalla del local y Mientras esperas',ir:[['Abrir la pantalla','pantalla.html'],['Abrir Mientras esperas','mientras-esperas.html']],v:['La pantalla está pensada para una tele: mírala en grande.','En Mientras esperas hay cuatro juegos. Pulsa el botón que hace llegar tu turno.']},
- {k:'F1',pr:377,n:'Pregúntale a tu restaurante',ir:[['Abrir','tu-semana.html'],['Local recién abierto','tu-semana.html?caso=nuevo']],v:['Haz varias preguntas y mira si la respuesta se entiende a la primera.','Con un local nuevo no inventa: dice que aún no hay datos.']},
- {k:'F2',pr:378,n:'El carné vivo',ir:[['Abrir','carne-ensayo.html'],['Puntos a punto de caducar','carne-ensayo.html?caduca=8']],v:['Mueve y gira el carné. Mira el brillo del metal.','Comprueba que se entienden los puntos y lo que falta para el premio.']},
- {k:'F3',pr:379,n:'La caja que se abre',ir:[['Recogida','caja-ensayo.html'],['A domicilio','caja-ensayo.html?modo=delivery']],v:['Abajo hay una cocina de mentira. Pasa de «Recibido» a «Listo».','La caja solo se abre con «Listo».','Cancela a medias: la escena se para.']},
- {k:'F4',pr:380,n:'El sumiller de tres preguntas',ir:[['Abrir','sumiller-ensayo.html'],['Con 24 vinos','sumiller-ensayo.html?vinos=24']],v:['Contesta: las botellas que no encajan se retiran y la cámara se acerca.','Marca un vino como agotado abajo mientras eliges: no debe salir.','Prueba «Carne», «Intenso» y «Hasta 25 €»: no inventa, ofrece otra búsqueda.','Usa «Atrás».']},
- {k:'F5',pr:381,n:'La rueda de los años',ir:[['Abrir','rueda-anos.html'],['Con 120 recuerdos','rueda-anos.html?n=120']],v:['Gira la rueda con el dedo o el ratón y suéltala con impulso.','Los años están grabados en el dial. Las fotos sin fecha clara van a «Sin año».','Toca la foto del centro para abrir su historia.','Prueba «Ver en lista».']}
+ {k:'B',pr:383,n:'La Entrada y La Cuerda: texturas nuevas',ir:[['Abrir','entrada-cuerda.html']],v:['Dijiste que las texturas no se apreciaban. Mira el algodón, el kraft y el papel negro de cerca.','La pared de cal ahora tiene paso de llana y sombra.','La cuerda y las pinzas son algo más gruesas.']},
+ {k:'F4',pr:380,n:'El sumiller de tres preguntas, corregido',ir:[['Abrir','sumiller-ensayo.html'],['Con 24 vinos','sumiller-ensayo.html?vinos=24']],v:['Haz la combinación más rara que se te ocurra: siempre sale una botella o te manda al sumiller de sala.','Lee la bodega publicada del local.','Marca un vino como agotado mientras eliges: no debe salir.']},
+ {k:'F6',pr:382,n:'El tocadiscos de las noches',ir:[['Abrir','tocadiscos-noches.html']],v:['Cada recuerdo del local es un disco. Elige uno y mira cómo entra, gira y baja la aguja.','El sonido solo suena si lo enciendes. Escúchalo con altavoces: nadie lo ha oído todavía.','Cambia de disco mientras suena.']},
+ {k:'G',pr:384,n:'Tu bodega desde el móvil',ir:[['Abrir en el móvil','studio-movil.html#bodega']],v:['Ábrelo en tu teléfono y entra con la cuenta de tu Studio. Está en Carta › Tu bodega.','Escanea una botella de verdad. Si el catálogo no la conoce, haz una foto de la etiqueta.','Guárdala y vuelve a escanearla: tiene que abrirse sola.','Apunta cuántas lee y de cuántas trae datos. Es lo que falta por medir.']},
 ];
-const KEY='revision-escaparates-28-12',S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})(),L=document.getElementById('lista'),h=(t,a={},...k)=>{const n=document.createElement(t);for(const x in a)x.startsWith('on')?n.addEventListener(x.slice(2),a[x]):n.setAttribute(x,a[x]);n.append(...k);return n};
+const LISTAS=[['Vídeo de tus platos: redes y música', 'video-platos.html'], ['Taller de Animaciones', 'taller-animaciones.html'], ['El libro de tu celebración y Tu fiesta', 'libro.html'], ['La pantalla del local y Mientras esperas', 'pantalla.html'], ['Pregúntale a tu restaurante', 'tu-semana.html'], ['El carné vivo', 'carne-ensayo.html'], ['La rueda de los años', 'rueda-anos.html']];
+const KEY='revision-escaparates-28-12-b',S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})(),L=document.getElementById('lista'),h=(t,a={},...k)=>{const n=document.createElement(t);for(const x in a)x.startsWith('on')?n.addEventListener(x.slice(2),a[x]):n.setAttribute(x,a[x]);n.append(...k);return n};
 const OPS=[['si','Sí, adelante'],['cambios','Con cambios'],['no','No']];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}document.getElementById('cuenta').textContent=`${P.filter(p=>S[p.k]?.v).length} de ${P.length} revisadas`}
 for(const p of P){const s=S[p.k]??={},note=h('textarea',{'aria-label':'Qué cambiarías en '+p.n,placeholder:'Qué cambiarías',oninput:e=>{s.t=e.target.value;save()}});note.value=s.t||'';note.hidden=!s.v||s.v==='si';
  const f=h('fieldset',{class:'voto'},h('legend',{},'¿Le das el OK visual?'),...OPS.map(([v,t])=>{const i=h('input',{type:'radio',name:p.k,value:v,onchange:()=>{s.v=v;note.hidden=v==='si';save()}});i.checked=s.v===v;return h('label',{},i,t)}));
  L.append(h('article',{id:p.k},h('div',{class:'cab'},h('h2',{},p.n),h('span',{class:'pr'},'PR '+p.pr)),h('ul',{},...p.v.map(x=>h('li',{},x))),h('div',{class:'ir'},...p.ir.map(([t,u],i)=>h('a',{class:'b'+(i?' dos':''),href:'./'+u,target:'_blank',rel:'noopener'},t))),f,note))}
+L.append(h('article',{},h('h2',{},'Ya tienen tu OK'),h('p',{},'Entran solas en la plataforma cuando pasan todas las pruebas.'),h('div',{class:'ir'},...LISTAS.map(([t,u])=>h('a',{class:'b dos',href:'./'+u,target:'_blank',rel:'noopener'},t)))));
 document.getElementById('copiar').onclick=async e=>{const t='Mi revisión visual:\n'+P.map(p=>`- ${p.n} (PR ${p.pr}): ${OPS.find(o=>o[0]===S[p.k].v)?.[1]||'sin revisar'}${S[p.k].v!=='si'&&S[p.k].t?.trim()?'. '+S[p.k].t.trim():''}`).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado'}catch{prompt('Copia este texto:',t)}setTimeout(()=>e.target.textContent='Copiar mi respuesta',2500)};
 save();
 </script>
