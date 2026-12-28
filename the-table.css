@@ -18,7 +18,9 @@
   background:radial-gradient(ellipse,#170c04b8 25%,#1109058c 45%,transparent 71%);
 }
 .table-invitation:focus-visible {outline:2px solid #ffe7b5;outline-offset:3px;border-radius:20px}
-.tt-stage {
+/* La Mesa Giratoria (styles-v34.css) también llama .tt-stage y .tt-title a lo suyo: aquí solo se tocan las escenas de The Table.
+   :where() no suma peso, así que el orden de las reglas de abajo no cambia. */
+.tt-stage:where(.tt-table,.tt-invitation,.tt-experience,.tt-restaurant) {
   display:block;position:relative;width:var(--diam);height:var(--diam);
   transform:perspective(620px) rotateX(27deg);
   transition:transform .75s cubic-bezier(.2,.8,.2,1);pointer-events:none;
@@ -57,7 +59,7 @@
   background:linear-gradient(116deg,transparent 42%,#fff5cf88 49%,transparent 55%) 100% 0/300% 100%;
   mix-blend-mode:screen;transition:background-position 1s;
 }
-.tt-title {font:italic clamp(24px,2.2vw,38px)/1.1 Georgia,serif;letter-spacing:-.04em}
+:where(.table-invitation,.tt-finale) .tt-title {font:italic clamp(24px,2.2vw,38px)/1.1 Georgia,serif;letter-spacing:-.04em}
 .tt-action {font:600 11px/1.5 var(--sans,sans-serif);text-transform:uppercase;letter-spacing:.2em;border-bottom:1px solid #ebc285;padding-bottom:5px}
 .tt-action:after {content:"";display:inline-block;width:12px;height:12px;margin-left:8px;vertical-align:middle;background:currentColor;clip-path:polygon(0 90%,75% 15%,20% 15%,20% 0,100% 0,100% 80%,85% 80%,85% 25%,10% 100%)}
 .table-invitation:is(:hover,:focus-visible) .tt-stage {transform:perspective(620px) rotateX(4deg) scale(1.07)}
@@ -68,12 +70,12 @@
 .tt-stage.tt-flight {position:fixed;left:0;top:0;width:200px;height:200px;z-index:2147483646;transform:none;transition:none}
 @media(max-width:800px),(orientation:portrait){
   .table-invitation {--diam:min(31vw,16svh);left:50%;top:30%;gap:5px}
-  .tt-title {font-size:23px}
+  :where(.table-invitation,.tt-finale) .tt-title {font-size:23px}
   .tt-action {font-size:10px}
 }
 @media(max-height:600px){
   .table-invitation {--diam:82px;gap:4px;top:36%}
-  .tt-title {display:none}
+  :where(.table-invitation,.tt-finale) .tt-title {display:none}
 }
 @media(max-height:455px){.table-invitation {display:none}}
 @media(prefers-reduced-motion:reduce){
@@ -82,7 +84,7 @@
 }
 @media (max-width:800px) and (max-height:700px) {
   .table-invitation {--diam:58px;top:calc(79px + 6svh);display:flex;gap:17px;padding:5px 15px}
-  .tt-title {display:none}
+  :where(.table-invitation,.tt-finale) .tt-title {display:none}
 }
 
 /* Visita mantiene los textos y la acción de Studio. */

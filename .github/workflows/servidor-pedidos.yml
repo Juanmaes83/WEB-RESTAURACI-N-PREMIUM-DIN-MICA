@@ -211,6 +211,7 @@ jobs:
       - name: Chromium para la pantalla del Studio
         run: |
           npm install --no-save playwright@1.55.0 @electric-sql/pglite@0.6.3
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
           npx playwright install --with-deps chromium
       - name: Studio · bandeja y equipo en Chrome (servidor simulado)
         run: node tests/studio-kitchen-ui.mjs

@@ -32,6 +32,7 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright@1.55.0
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
           npx playwright install --with-deps chromium
       - name: Release D Studio E2E + review evidence
         run: node tests/seo-geo-release-d-studio-e2e.mjs
