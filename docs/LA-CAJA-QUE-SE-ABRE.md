@@ -79,6 +79,9 @@ node --import ./tests/support/local-resources.mjs tests/caja-e2e.mjs            
 
 ## Falta
 
+- **Calcular tres envases:** hamburguesa (con la que aprobó Juan; la anterior parecía de plástico y se descartó), pastelería y bolsa. Hasta entonces, en la página faltan sus imágenes.
+- **Repetir restaurante**, para llevar el arreglo de las esquinas.
+- Repetir todas las pruebas con los ocho. Las órdenes exactas están en el punto 0 de `docs/PROMPT-MAESTRO-28-12.md`, en la rama `escaparates/lote-i-hamburguesa`.
 - OK visual de Juan.
 - Probarla en un móvil de verdad y con un pedido de pruebas de principio a fin.
 - PDF plano para la imprenta, con las medidas que dé el local ([`CAJAS-TAKE-AWAY.md`](CAJAS-TAKE-AWAY.md)).
