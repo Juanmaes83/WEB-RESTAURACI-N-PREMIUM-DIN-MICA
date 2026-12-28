@@ -49,7 +49,7 @@ Se metieron fallos a propósito para comprobar que las pruebas los ven: pendient
 
 **Preview real, 28/12:** página de ensayo en Chromium y en el motor de Safari, a tamaño de ordenador y de móvil; una reserva de demostración en la web, con su entrada marcada «Prueba»; y la casilla en el Studio. Sin errores de página y sin desbordes.
 
-**Motor de Safari en Linux, 28/12:** el navegador de pruebas se cierra solo cuando un lienzo se redibuja en cada fotograma. Medido en 14 pasadas por variante: 4 caídas tal cual, 7 sin leer el lienzo, 0 sin redibujar y 0 sin movimiento. El corte salta dentro de `libWPEWebKit`, no por falta de memoria. Dos cambios: la cuerda solo se redibuja si se ha movido lo bastante para verse, y el control de Safari corre en un Mac, más parecido al Safari real.
+**Motor de Safari en Linux, 28/12:** el navegador de pruebas se cierra solo cuando un lienzo se redibuja en cada fotograma. Medido en 14 pasadas por variante: 4 caídas tal cual, 7 sin leer el lienzo, 0 sin redibujar y 0 sin movimiento. El corte salta dentro de `libWPEWebKit`, no por falta de memoria. Dos cambios: la cuerda solo se redibuja si se ha movido lo bastante para verse, y el control de Safari corre en un Mac, más parecido al Safari real. Después del cambio: 0 caídas en 40 pasadas en Linux y 3 de 3 en verde en Mac.
 
 ## Sin probar todavía
 - iPhone, Android y Safari de verdad. El motor de Safari se prueba en Windows y solo en la página de ensayo.
