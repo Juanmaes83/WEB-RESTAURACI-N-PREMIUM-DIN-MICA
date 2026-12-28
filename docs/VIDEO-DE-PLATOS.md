@@ -43,6 +43,7 @@ Encuadre pensado para comida: los recortes desde arriba van sobre mesas reales, 
 |---|---|---|
 | Chrome y Edge (Windows) | Sí | **Probado.** 10 segundos de vídeo, en 1 o 2 segundos en el equipo de pruebas |
 | Motor de Safari en Playwright para Windows | Sí | No trae codificador: la página lo dice |
+| Motor de Safari en Playwright para Linux (el del control automático) | Sí | Se cierra al preguntarle por H.264, sin nada nuestro cargado. Se prueba sin codificador |
 | Safari de verdad, iPhone y Android | **Sin probar** | **Sin probar** |
 
 Si el navegador no sabe crear H.264, se dice y el botón queda apagado. No se entrega otro formato con nombre de MP4.
@@ -71,7 +72,7 @@ Las mesas, la barra, la vela y los cubiertos ya estaban en la biblioteca, con su
 En local, el 28/12: las 12 combinaciones en verde. Además, diez fallos metidos a propósito (hueco en la mesa, comida teñida, reseña recortada, encendido en Producción…) y los diez detectados.
 
 ## Qué falta
-- Auditoría de Muse y OK visual de Juan.
+- Auditoría de Muse. **El OK visual de Juan está dado (28/12).**
 - Probar en iPhone y Android reales, y subir un vídeo de verdad a Instagram y TikTok.
 - Decidir el muro de reseñas en la web.
 - La foto de la biblioteca `tapas/pulpo-gallega` tiene dos patatas medio transparentes por el recorte. A pantalla completa se nota. No se ha tocado.

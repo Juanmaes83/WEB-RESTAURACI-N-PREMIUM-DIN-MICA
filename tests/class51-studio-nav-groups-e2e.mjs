@@ -120,6 +120,8 @@ async function run(label,opts){
   const viaEnter=await page.evaluate(()=>({active:document.querySelector('#studio .studio-nav button.active')?.dataset.panel,open:window.RestaurantStudioNavGroups.state().open}));
   check(`${label} · Intro en el buscador va a la primera coincidencia`,viaEnter.active==='reservations'&&!viaEnter.open,JSON.stringify(viaEnter));
   await page.locator('#studio .snav-all').click();
+  /* el foco llega a la hoja un fotograma después de abrirla: se espera, o llegaría tarde y desharía el Tab de más abajo */
+  await page.waitForFunction(()=>document.activeElement?.closest('#studio-sections'));
   await page.locator('#studio .snav-search').fill('anatomia');
   g=await G();
   check(`${label} · el buscador no distingue acentos («anatomia» → Anatomía)`,g.sheet.flatMap(x=>x.panels).includes('anatomy'),JSON.stringify(g.sheet));

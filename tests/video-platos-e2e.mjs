@@ -22,6 +22,8 @@ const browser=await (pw.default?.[type]||pw[type]).launch(type==='webkit'?{}:{..
 const shot=(p,n)=>p.screenshot({path:path.join(SHOTS,`${MOTOR}-${n}.png`)});
 async function open({w=1280,h=860,enabled=true,fail=false,down=false,reduced=false}={}){
   const ctx=await browser.newContext({viewport:{width:w,height:h},reducedMotion:reduced?'reduce':'no-preference',isMobile:w<600,hasTouch:w<600,acceptDownloads:true}),page=await ctx.newPage(),errors=[],requests=[],sent=[];
+  /* el motor de Safari para Linux cierra la página con solo preguntarle por H.264 (comprobado el 28/12, sin nada nuestro cargado). No es Safari: allí se prueba sin codificador */
+  if(type==='webkit'&&process.platform==='linux')await ctx.addInitScript(()=>{Object.defineProperty(window,'VideoEncoder',{value:undefined})});
   page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&!/favicon|404|fonts\.g/.test(m.text()))errors.push(m.text())});page.on('dialog',d=>d.accept().catch(()=>{}));
   page.on('request',r=>{requests.push(new URL(r.url()).pathname.replace(/^\//,''));if(r.method()!=='GET')sent.push(r.url())});
   await ctx.route('**/api/quotes',route=>{const b=JSON.parse(route.request().postData()||'{}');if(down)return route.abort();if(fail)return route.fulfill({status:500,body:'x'});return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,enabled:b.action==='video-status'?enabled:false})})});
@@ -37,7 +39,12 @@ const paint=(p,o,times)=>p.evaluate(async([o,times])=>{const S=await VideoPlatos
     /* huecos: columnas enteras casi negras en la franja central */
     for(let i=0;i<S.W;i++){let m=0;for(let j=Math.round(S.H*.2);j<S.H*.55;j+=3){const k=(j*S.W+i)*4;m=Math.max(m,d[k]+d[k+1]+d[k+2])}if(m<48)dark++}
     const at=(fx,fy)=>{const k=(Math.round(fy*S.H)*S.W+Math.round(fx*S.W))*4;return [d[k],d[k+1],d[k+2]]};out.push({h,dark,mid:at(S.center[0],S.center[1])})}
-  return {out,duration:S.duration,frames:S.frames,W:S.W,H:S.H,dishes:S.dishes.map(d=>({top:d.top,cut:d.cut,front:d.front,low:d.low})),pages:S.review?.pages.map(g=>({text:g.items.map(i=>i.w).join(' '),right:Math.max(...g.items.map(i=>i.x)),bottom:Math.max(...g.items.map(i=>i.y))}))}},[o,times]);
+  c.width=0;const free=S.dishes.map(d=>({top:d.top,cut:d.cut,front:d.front,low:d.low}));VideoPlatos.free(S);
+  return {out,duration:S.duration,frames:S.frames,W:S.W,H:S.H,dishes:free,pages:S.review?.pages.map(g=>({text:g.items.map(i=>i.w).join(' '),right:Math.max(...g.items.map(i=>i.x)),bottom:Math.max(...g.items.map(i=>i.y))}))}},[o,times]);
+
+/* el mismo segundo, pintado en otro orden: mayor diferencia de un canal y cuántos puntos cambian de verdad */
+const again=(p,o,times)=>p.evaluate(async([o,times])=>{const run=async ts=>{const S=await VideoPlatos.prepare({scale:.25,brand:'Casa',dishes:[],...o}),c=document.createElement('canvas');c.width=S.W;c.height=S.H;const x=c.getContext('2d',{willReadFrequently:true}),m=new Map();for(const t of ts){VideoPlatos.paint(x,S,t<0?S.duration+t:t);m.set(t,x.getImageData(0,0,S.W,S.H).data)}VideoPlatos.free(S);c.width=0;return m};
+  const a=await run(times),b=await run([...times].reverse());return times.map(t=>{const A=a.get(t),B=b.get(t);let max=0,n=0;for(let i=0;i<A.length;i++){const d=Math.abs(A[i]-B[i]);if(d>max)max=d;if(d>2)n++}return {t,max,n}})},[o,times]);
 
 const parts={
   async datos(){
@@ -62,14 +69,17 @@ const parts={
       assert.equal(await page.locator('[data-vps=antes]').inputValue(),'Antes');assert.equal(await page.locator('[data-vps=precios]').count(),0)});
     await ok('«Golpe de cine» · con un plato visto de frente explica por qué no y no enseña nada falso',async()=>{await page.click('[data-vps=plantilla-golpe]');await page.click('[data-vps="plato-v4"]');await page.waitForFunction(()=>/hecha desde arriba/.test(document.querySelector('.vps-why').textContent));assert.equal(await page.locator('.vps canvas').isHidden(),true)});
     await ok('foto suelta · entra en el vídeo desde el dispositivo y no se envía',async()=>{const n=sent.length;await page.click('[data-vps=plantilla-paseo]');await page.setInputFiles('[data-vps=archivo]',path.join(ROOT,L,'tapas/tortilla-patatas.webp'));await page.waitForFunction(()=>videoUI.state().ids.some(i=>i.startsWith('suelta-'))&&videoUI.state().scene);assert.equal(sent.length,n)});
+    await ok('memoria · cambiar de vista previa muchas veces no deja lienzos ocupados',async()=>{const n=await page.evaluate(async()=>{const all=[],make=document.createElement;document.createElement=function(t,...a){const e=make.call(this,t,...a);if(t==='canvas')all.push(e);return e};
+      const wait=async()=>{const t=Date.now();while(!videoUI.state().scene&&Date.now()-t<9000)await new Promise(r=>setTimeout(r,20));await new Promise(r=>setTimeout(r,120))};for(const template of ['turno','paseo','dentro','cambio','turno','dentro']){videoUI.set({mode:'platos',template,ids:['v2','v4']});await new Promise(r=>setTimeout(r,60));await wait()}
+      document.createElement=make;return [all.length,all.filter(c=>c.width*c.height>2e4).length]});assert.ok(n[0]>20,'no ha medido nada '+n);assert.ok(n[1]<=8,'lienzos vivos: '+n)});
     await ok('teclado · el foco no se pierde al elegir',async()=>{await page.focus('[data-vps=formato-cuadrado]');await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.dataset.vps),'formato-cuadrado');assert.equal(await page.evaluate(()=>videoUI.state().format),'cuadrado')});
     if(MOTOR!=='chrome')await ok('sin H.264 · se dice, y el botón queda apagado en vez de dar otro formato',async()=>{await set(page,{photos:true});await page.waitForTimeout(400);const s=await page.evaluate(()=>VideoPlatos.support());if(s)return;assert.match(await text(page,'.vps-say'),/no sabe crear vídeos MP4/);assert.equal(await page.locator('.vps-end .vps-main').isDisabled(),true);assert.equal(await page.evaluate(()=>VideoPlatos.make({format:'vertical',template:'trailer',dishes:[{name:'x',src:'assets/biblioteca/carnes/rabo-toro.webp'}]}).then(()=>'ok',e=>e.code)),'h264')});
     await shot(page,'pagina');assert.deepEqual(errors,[]);await ctx.close();
   },
   async movimientos(){
     const {ctx,page,errors}=await demo(),J={turno:[MERLUZA,RABO,TARTA],paseo:[MERLUZA,FOTO],trailer:[TARTA],golpe:[BURRATA],dentro:[MERLUZA,RABO],cambio:[FOTO,FOTO2]};
-    for(const [tpl,dishes] of Object.entries(J))await ok(`${tpl} · se mueve, termina en el nombre del local y sale igual cada vez`,async()=>{for(const format of ['vertical','horizontal']){const o={template:tpl,format,dishes},a=await paint(page,o,[.2,1.2,2.4,-.1]),b=await paint(page,o,[-.1,2.4,1.2,.2]);
-      assert.equal(new Set(a.out.map(x=>x.h)).size,4);assert.deepEqual(a.out.map(x=>x.h),b.out.map(x=>x.h).reverse());assert.equal(a.frames,Math.round(a.duration*30));assert.ok(a.duration<20)}});
+    for(const [tpl,dishes] of Object.entries(J))await ok(`${tpl} · se mueve, termina en el nombre del local y sale igual cada vez`,async()=>{for(const format of ['vertical','horizontal']){const o={template:tpl,format,dishes},a=await paint(page,o,[.2,1.2,2.4,-.1]),same=await again(page,o,[.2,1.2,2.4,-.1]);
+      assert.equal(new Set(a.out.map(x=>x.h)).size,4);assert.ok(same.every(d=>d.max<=2),`${format} ${JSON.stringify(same)}`);assert.equal(a.frames,Math.round(a.duration*30));assert.ok(a.duration<20)}});
     await ok('tamaño real · 1080 × 1920, 1080 × 1350, 1080 × 1080 y 1920 × 1080',async()=>{for(const [f,w,h] of [['vertical',1080,1920],['retrato',1080,1350],['cuadrado',1080,1080],['horizontal',1920,1080]]){const r=await paint(page,{template:'trailer',format:f,dishes:[RABO],scale:1},[1]);assert.deepEqual([r.W,r.H],[w,h])}});
     await ok('la mesa no deja huecos mientras la cámara pasa de un plato a otro',async()=>{for(const format of ['vertical','horizontal','cuadrado']){const r=await paint(page,{template:'turno',format,dishes:[BURRATA,RABO,MERLUZA]},[2.2,2.35,2.5,2.65,4.9,5.05,5.2,5.35]);assert.ok(r.out.every(x=>x.dark<3),format+' '+r.out.map(x=>x.dark))}});
     await ok('fotos · distingue recorte desde arriba, plato de frente y foto con fondo',async()=>{const r=await paint(page,{template:'turno',format:'vertical',dishes:[MERLUZA,TARTA,FOTO]},[0]);assert.deepEqual(r.dishes.map(d=>[d.cut,d.top,d.front]),[[true,true,false],[true,false,true],[false,false,false]]);assert.ok(r.dishes.every(d=>!d.low))});

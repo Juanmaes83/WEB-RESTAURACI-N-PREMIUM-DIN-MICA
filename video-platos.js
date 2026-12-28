@@ -107,7 +107,7 @@
         /* plato visto de frente: se posa en la barra de noche y a partir de ahí es una foto más */
         const [src,base]=S.H>S.W?BAR.tall:BAR.wide,c=canvas(W,H),x=c.getContext('2d'),bg=await image(src);x.imageSmoothingQuality='high';cover(x,bg,W,H,1,.5,1);
         const bk=Math.max(W/bg.naturalWidth,H/bg.naturalHeight),by=H-bg.naturalHeight*bk*(1-base),w=Math.min(W*.86,H*.62*q.box.w/q.box.h),l=dishLayer(img,q.box,Math.max(w,w*q.box.h/q.box.w),u),floor=S.format==='horizontal'?by+H*.1:by+H*.045;
-        x.drawImage(l.c,W*S.center[0]-l.w/2,floor-l.h+90*u);r.photo=c;r.front=S.format!=='horizontal';r.low=Math.max(q.box.w,q.box.h)<w*.6;
+        x.drawImage(l.c,W*S.center[0]-l.w/2,floor-l.h+90*u);l.c.width=l.c.height=0;r.photo=c;r.front=S.format!=='horizontal';r.low=Math.max(q.box.w,q.box.h)<w*.6;
         /* al acercarse, la cámara busca el plato y no el centro del cuadro */
         r.focus=[S.center[0],(floor-l.h/2+90*u)/H].map(f=>clamp((f*1.9-.5)/.9));
       }else{r.photo=img;r.low=Math.max(W/q.w,H/q.h)>1.7}
@@ -127,6 +127,8 @@
     for(const p of S.props){const s=zt,X=W*cx+(p.x*W-W*cx+px*W)*s,Y=H*cy+(p.y*H-H*cy+py*H)*s;x.drawImage(p.l.c,X-p.l.w*s/2,Y-p.l.h*s/2,p.l.w*s,p.l.h*s)}
     x.drawImage(d.layer.c,W*(cx+px*z)-d.layer.w*z/2,H*(cy+py*z)-d.layer.h*z/2,d.layer.w*z,d.layer.h*z);
   }
+  /* suelta los lienzos de una escena que ya no se usa. Safari tiene un tope de memoria para lienzos y no espera a que se limpien solos */
+  function free(S){if(!S||S.freed)return;S.freed=true;for(const c of [S.vignette,S.table,S.mask,...(S.pair||[]),...S.props.map(p=>p.l.c),...S.dishes.flatMap(d=>[d.layer?.c,d.photo])])if(c instanceof root.HTMLCanvasElement)c.width=c.height=0}
   const vig=(x,S)=>x.drawImage(S.vignette,0,0);
 
   /* ───────── movimientos ───────── */
@@ -225,19 +227,19 @@
         if(i%4===3){onProgress?.((i+1)/S.frames);await new Promise(r=>setTimeout(r))}
       }
       await enc.flush();if(fail)throw fail;
-    }finally{if(enc.state!=='closed')enc.close()}
+    }finally{if(enc.state!=='closed')enc.close();c.width=c.height=0}
     const d=meta?.description,avcC=d?new Uint8Array(ArrayBuffer.isView(d)?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d.slice(0)):null;
     return root.VideoPlatosMp4.mp4({width:S.W,height:S.H,avcC,color:meta?.colorSpace,chunks});
   }
   async function make(o,{onProgress,signal}={}){
-    const S=await prepare({...o,scale:1}),config=await support(S.W,S.H);if(!config)throw Object.assign(new Error('sin H.264'),{code:'h264'});
+    const S=await prepare({...o,scale:1});try{const config=await support(S.W,S.H);if(!config)throw Object.assign(new Error('sin H.264'),{code:'h264'});
     let bytes;try{bytes=await encode(S,config,{onProgress,signal})}catch(e){/* hay equipos que aceptan la configuración y luego fallan: segundo intento por el otro camino */
       if(e?.name==='AbortError')throw e;bytes=await encode(S,{...config,hardwareAcceleration:config.hardwareAcceleration==='prefer-software'?'no-preference':'prefer-software'},{onProgress,signal})}
-    onProgress?.(1);return {blob:new Blob([bytes],{type:'video/mp4'}),width:S.W,height:S.H,duration:S.duration,frames:S.frames};
+    onProgress?.(1);return {blob:new Blob([bytes],{type:'video/mp4'}),width:S.W,height:S.H,duration:S.duration,frames:S.frames}}finally{free(S)}
   }
   const slug=s=>txt(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
   const fileName=o=>[slug(o.brand),o.review?.text?'resena':slug(o.dishes?.[0]?.name),o.format].filter(Boolean).join('-')+'.mp4';
   /* el servidor decide; cualquier duda, apagado */
   let asked=null;const serverOn=()=>asked??=root.fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'video-status'})}).then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
-  root.VideoPlatos=Object.freeze({FORMATS,TABLES,TEMPLATES,FONTS,SOURCES,REVIEW_MAX,FPS,prepare,paint,make,support,canUse,reviewProblem,pagesOf,look,image,fileName,serverOn,txt});
+  root.VideoPlatos=Object.freeze({FORMATS,TABLES,TEMPLATES,FONTS,SOURCES,REVIEW_MAX,FPS,prepare,paint,free,make,support,canUse,reviewProblem,pagesOf,look,image,fileName,serverOn,txt});
 })(window);
