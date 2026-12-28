@@ -41,8 +41,18 @@ dialog{border:0;border-radius:4px;padding:20px;max-width:min(560px,92vw);max-hei
   gate.remove();main.hidden=false;
   const D=MomentosCenaDatos,today=D.wall(new Date()).date,q=new URLSearchParams(location.search),who=q.get('nombre')||'Lucía',R=(date,time,status,extra)=>({ref:'R-7K2M',date,time,party:4,name:who,status,...extra});
   const CASES={faltan:['Faltan días',()=>R(D.plus(today,9),'21:30','confirmed')],hoy:['Es hoy',()=>R(today,'23:59','confirmed')],pendiente:['Sin confirmar',()=>R(D.plus(today,3),'14:00','pending')],prueba:['Una prueba',()=>R(D.plus(today,2),'21:00','confirmed',{simulated:true})],pasada:['Ya pasó',()=>R(D.plus(today,-2),'14:30','confirmed')]};
+  for(const [key,title] of [['attendance','Prueba · asistencia'],['booking','Prueba · reserva']]){
+    CASES[key]=[title,()=>R(D.plus(today,2),'21:00','pending',{simulated:true})];
+  }
+  const trial=mode=>({
+    mode,lang:q.get('lang'),
+    async send(){
+      await new Promise(resolve=>setTimeout(resolve,650));
+      return {ok:q.get('fallo')!=='1',ref:'R-7K2M',status:mode==='booking'?'confirmed':'attending'};
+    }
+  });
   let cur=null;const mem=new Map(),storage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
-  const show=k=>{cur?.destroy();mem.clear();cur=window.ecTicket=RestaurantEntrada.mount($('#ticket'),{reservation:CASES[k][1](),brand:'Casa Ficticia',storage});document.querySelectorAll('#when button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)))};
+  const show=k=>{cur?.destroy();mem.clear();cur=window.ecTicket=RestaurantEntrada.mount($('#ticket'),{reservation:CASES[k][1](),brand:'Casa Ficticia',trial:['attendance','booking'].includes(k)?trial(k):null,storage});document.querySelectorAll('#when button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)))};
   for(const [k,[label]] of Object.entries(CASES)){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=label;b.onclick=()=>show(k);$('#when').append(b)}show('faltan');
   const L='assets/biblioteca/',V='assets/immersive-visit/',ITEMS=[
     {id:'m1',title:'El día que abrimos',meta:'Marzo de 1987',src:V+'fachada.webp',text:'Llovía, y aun así hubo cola.'},

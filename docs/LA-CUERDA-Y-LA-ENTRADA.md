@@ -55,3 +55,25 @@ Se metieron fallos a propósito para comprobar que las pruebas los ven: pendient
 - iPhone, Android y Safari de verdad. El motor de Safari se prueba en Windows y solo en la página de ensayo.
 - Importar el `.ics` en Google Calendar, Apple y Outlook. Se comprueba su formato, no la importación.
 - Una reserva real de un restaurante real.
+
+## 28/12 · Segunda revisión de la cuerda en #372
+
+- El lienzo pertenece al muro. Cada anclaje se calcula con la posición de la foto menos el desplazamiento horizontal. La carga se reparte entre los dos nudos vecinos. Al soltar la última pinza desaparece el peso y queda la tarjeta en el suelo. Tocar la tarjeta o pulsar Intro la devuelve. Soltar no modifica el proyecto.
+- En el editor de recuerdos con la cuerda activa, elegir una o dos pinzas. El campo opcional `pegs` vale 2 para dos pinzas. La portada es el primer medio del recuerdo. Cuando es vídeo se usa la imagen adjunta como póster si existe. El vídeo se pausa fuera de vista y respeta el movimiento reducido.
+- Para revisar en la página de ensayo, mover la galería y observar la textura de la pared. Soltar una pinza, recuperar la tarjeta y abrirla de nuevo. En Studio repetir con dos pinzas. Comprobar el orden del foco con Tab.
+- Pendiente de afinar el agarre y la inercia, asegurar póster para vídeos sin foto, comprobar vídeo en dispositivos, completar textos y marca del módulo y repetir revisión de Juan y Muse. Sigue pendiente el corte con confirmación de servidor. La consulta pública actual solo permite obtener huecos, crear y consultar. El cambio de estado exige validar la disponibilidad y la clave en servidor.
+
+Chromium local, 52/52 en `node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs`. En este entorno se usó el Chromium del sistema y la ruta de Playwright para resolver exclusivamente ec.test al servidor local de la prueba. Con red la primera ejecución se detuvo al entrar en reservar.html por el dominio de ensayo. No consta un pase completo con red ni en WebKit de esta revisión.
+
+## 28/12 · Ensayo de los dos cortes
+
+En entrada-cuerda.html elegir «Prueba · asistencia» o «Prueba · reserva». Tocar el resguardo, arrastrar a lo largo del troquel o pulsar el botón con Intro. En la primera opción el sello de prueba dice «Vendrás». En la segunda dice «Confirmada». Solo se actualiza al recibir la respuesta simulada correspondiente a la referencia y el estado esperados. Con ?fallo=1 el papel vuelve y se permite reintentar. Con ?lang=en se prueban los nuevos controles en inglés. El resto de la página todavía está en español.
+
+Los casos se limitan a datos ficticios pendientes. No escriben en la base ni confirman mesas. La reserva ordinaria conserva el gesto de recuerdo. Pendientes configuración por local, autorización del servidor, persistencia, texturas, traducción integral y revisión visual. No promover a producción.
+
+Prueba reproducible con node tests/entrada-cuerda-e2e.mjs entrada y con node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs entrada. Grabación revisada en Chromium a 390×844 y 1140×840 con datos ficticios. El salto al recuperar la foto era del centrado automático de la prueba. Se verificó scrollY estable con pulsación por coordenadas. MP4 fuera de Git.
+Resultado del bloque entrada en Chromium de sistema mediante Playwright. 14/14 con red y 14/14 con recursos locales.
+
+## Relevo 28/12 · corte con persistencia en ensayo
+El local elige asistencia (por defecto, la mesa sigue pendiente) o reserva completa. Studio guarda el modo. La acción reservaTicket exige los dos interruptores ENTRADA_CUERDA_TEST y RESERVAS_PUBLICAS_TEST. El servidor comprueba el modo en la base y bloquea la fila. Si cambia el modo, rechaza la petición obsoleta. El acuse se guarda por solicitud para evitar duplicados.
+Candidato supabase/candidates/restaurant_ticket.sql después de restaurant_reservations_public.sql. Solo probado en PGlite. No aplicado a Supabase. Pruebas locales con datos ficticios, 14/14 en tests/m17-reserva-publica-pg.mjs y 6/6 en tests/entrada-cuerda-e2e.mjs reservar en cada modo, con servidor simulado. Falta integrar cliente y base en un entorno aislado, revisar permisos, probar concurrencia, completar inglés y marca, Muse y Juan.

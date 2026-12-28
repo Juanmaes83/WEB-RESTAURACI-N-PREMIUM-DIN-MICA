@@ -15,7 +15,7 @@
     const E=root.RestaurantMemoriesEngine;if(!E?.addRenderer)return false;
     css(FONTS);await Promise.all([css('la-cuerda.css'),js('la-cuerda.js',()=>root.RestaurantCuerda)]);
     if(!E.addRenderer('house-rope',(list,k)=>{
-      const items=list.map(i=>{const m=k.usable(i),first=m.find(x=>x.kind!=='video')||m[0];return {id:i.id,title:i.title,meta:k.metaLine(i)||txt(i.author),text:i.text,src:k.urlOf(first),kind:first?.kind,alt:first?.alt,item:i}});
+      const items=list.map(i=>{const m=k.usable(i),first=m[0];return {pegs:i.pegs,poster:k.urlOf(m.find(x=>x.kind!=='video')),id:i.id,title:i.title,meta:k.metaLine(i)||txt(i.author),text:i.text,src:k.urlOf(first),kind:first?.kind,alt:first?.alt,item:i}});
       const r=root.RestaurantCuerda.render(items,{open:(it,b)=>k.openStory(it.item,b)});k.track(()=>r.destroy());return r.node}))return true;
     await E.refresh();return true;
   }
@@ -23,8 +23,9 @@
   const PANEL='.mem-preset-box';
   function box(){
     const at=doc.querySelector(PANEL);if(!at||at.querySelector('[data-lc-toggle]'))return;
-    const w=doc.createElement('label'),i=doc.createElement('input'),s=doc.createElement('span'),n=doc.createElement('p');w.className='mem-field mem-check';w.dataset.lcToggle='1';i.type='checkbox';i.checked=cfg('modules.memories.rope')===true;i.dataset.path='modules.memories.rope';s.textContent='La Cuerda de la Casa';
-    n.className='mem-preset-note';n.textContent='Cuelga estos mismos recuerdos de una cuerda, con pinzas. Si la quitas, vuelve la presentación elegida arriba.';
+    const w=doc.createElement('label'),i=doc.createElement('input'),s=doc.createElement('span'),n=doc.createElement('p');w.className='mem-field mem-check';w.dataset.lcToggle='1';i.type='checkbox';i.checked=cfg('modules.memories.rope')===true;i.dataset.path='modules.memories.rope';const en=/^en/i.test(doc.documentElement.dataset.locale||doc.documentElement.lang);
+    s.textContent=en?'House memories':'La Cuerda de la Casa';
+    n.className='mem-preset-note';n.textContent=en?'Hang these memories on the line. Turn off to restore the previous layout.':'Cuelga estos mismos recuerdos de una cuerda, con pinzas. Si la quitas, vuelve la presentación elegida arriba.';
     i.addEventListener('change',()=>{root.RestaurantStudioConfig.set('modules.memories.rope',i.checked);if(i.checked)rope().catch(()=>{})});
     w.append(i,s);at.append(w,n);
   }

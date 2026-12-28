@@ -42,3 +42,6 @@
   .le.is-cut .le-ticket{padding-right:26px}.le.is-cut .le-stub{transform:translate(20px,6px) rotate(3.2deg)}.le.is-cut .le-when{margin-top:18px}
 }
 @media (forced-colors:active){.le-main,.le-stub{border:1px solid}.le .le-name{color:CanvasText;background:none}}
+.le-grip{cursor:grab;touch-action:none;user-select:none}
+.le.is-sending .le-stub{transform:rotate(3deg);box-shadow:0 10px 24px #20140340}
+.le.is-sending .le-btn:disabled{opacity:.7;cursor:progress}

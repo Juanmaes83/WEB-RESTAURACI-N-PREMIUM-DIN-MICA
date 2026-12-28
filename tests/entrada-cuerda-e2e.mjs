@@ -80,6 +80,27 @@ const parts={
       assert.equal(r.cut,true);assert.notEqual(r.t,'none');assert.equal(r.f,'Es un cumpleaños');assert.match(r.l,/no recibe ningún aviso/);await shot(page,'entrada-cortada')});
     await ok('cumpleaños · confeti, aviso honesto y se quita solo',async()=>{const b=page.getByRole('button',{name:'Es un cumpleaños'});await b.click();assert.equal(await page.locator('.le-confetti').count(),1);assert.equal(await b.getAttribute('aria-pressed'),'true');assert.match(await page.locator('.le-live').innerText(),/solo se ve aquí/);await page.waitForFunction(()=>!document.querySelector('.le-confetti'),null,{timeout:9000});await b.click();assert.equal(await b.getAttribute('aria-pressed'),'false')});
     await ok('sin errores y sin enviar nada',()=>{assert.deepEqual(z.errors,[]);assert.ok(z.sent.every(s=>s.url.endsWith('/api/quotes')))});await z.ctx.close();
+    await ok('entrada · doble toque, fallo recuperable y dos sellos de prueba',async()=>{
+      const z=await lab({w:390,h:844},'?lang=en&fallo=1');
+      try{
+        await z.page.click('[data-k=booking]');
+        const btn=z.page.getByRole('button',{name:'Tear to confirm booking'});
+        await btn.press('Enter');
+        await z.page.waitForSelector('.le-live:text("Could not confirm")');
+        assert.equal(await btn.isEnabled(),true);
+        assert.equal(await z.page.locator('.le.is-cut').count(),0);
+        assert.equal(await z.page.locator('.le-stamp').textContent(),'Prueba');
+        for(const mode of ['booking','attendance']){
+          await z.page.goto(LOCAL+'/entrada-cuerda.html?lang=en');
+          await z.page.click('[data-k='+mode+']');
+          await z.page.locator('.le-grip').dblclick();
+          assert.equal(await z.page.locator('.le-stamp').textContent(),'Prueba');
+          await z.page.waitForSelector('.le.is-cut');
+          assert.equal(await z.page.locator('.le-stamp').textContent(),mode==='booking'?'Test · Confirmed':"Test · You're coming");
+        }
+        assert.deepEqual(z.errors,[]);
+      }finally{await z.ctx.close()}
+    });
     for(const [w,name] of [[390,'Ana'],[320,'Maximiliano de Todos lo'],[1280,'Íñigo']]){const m=await lab({w,h:844,reduced:true},`?nombre=${encodeURIComponent(name)}`);await ok(`${w} px · «${name}» cabe entero, nada se sale y los botones son grandes`,async()=>{const r=await m.page.evaluate(()=>{const n=document.querySelector('.le-name').getBoundingClientRect(),w=document.querySelector('.le-name span').getBoundingClientRect();return {over:document.documentElement.scrollWidth-innerWidth,fit:w.width<=n.width+1,gap:n.height-w.height,b:[...document.querySelectorAll('.le-btn')].map(b=>b.getBoundingClientRect().height),k:[...document.querySelectorAll('.le-rows dd')].every(d=>d.scrollWidth<=d.clientWidth+1),anim:document.getAnimations().length}});
       assert.ok(r.over<=0,'desborda '+r.over);assert.ok(r.fit&&r.k&&(r.gap<45),JSON.stringify(r));assert.ok(r.b.every(h=>h>=44));assert.equal(r.anim,0,'con «reducir movimiento» no se anima nada')});await shot(m.page,'entrada-'+w);await m.ctx.close()}
   },
@@ -87,13 +108,48 @@ const parts={
     const z=await lab(),{page}=z;await page.locator('.lc').scrollIntoViewIfNeeded();await page.waitForFunction(()=>ecRope.state().seen&&ecRope.state().textured);const st=()=>page.evaluate(()=>ecRope.state());
     await ok('cuerda · ocho recuerdos, todos con su texto y ninguno inventado',async()=>{assert.equal((await st()).count,8);const t=await page.locator('.lc-photo').allInnerTexts();assert.equal(t.length,8);assert.ok(t[1].includes('La paella del domingo')&&t[3].includes('Volveremos'))});
     await ok('cuerda · todas las fotos llegan a verse, también las del final',async()=>{await page.evaluate(()=>{const s=document.querySelector('.lc-scroll');s.scrollLeft=s.scrollWidth});await page.waitForFunction(()=>{const l=[...document.querySelectorAll('.lc-pic img')];return l.length>=6&&l.every(i=>i.complete&&i.naturalWidth>0)},null,{timeout:10000});await page.evaluate(()=>{document.querySelector('.lc-scroll').scrollLeft=0});await sleep(300)});
-    await ok('cuerda · cada foto cuelga de la cuerda, no a su lado',async()=>{const d=await page.evaluate(()=>{const R=document.querySelector('.lc-rope:last-of-type'),out=[];for(const li of document.querySelectorAll('.lc-item')){const m=new DOMMatrix(getComputedStyle(li).transform),c=[...document.querySelectorAll('.lc-rope')].find(c=>m.e>=c.offsetLeft&&m.e<=c.offsetLeft+c.offsetWidth);const k=c.width/c.offsetWidth,x=Math.round((m.e-c.offsetLeft)*k),px=c.getContext('2d').getImageData(x,0,1,c.height).data;let a=0,b=0;for(let y=0;y<c.height;y++)if(px[y*4+3]>235){a||=y;b=y}out.push(b?Math.abs((a+b)/2/k-m.f):-1)}return out});const seen=d.filter(v=>v>=0);assert.ok(seen.length>=3,JSON.stringify(d));assert.ok(seen.every(v=>v<6),JSON.stringify(d))});
+    await ok('cuerda · cada foto cuelga de la cuerda, no a su lado',async()=>{for(const li of await page.locator('.lc-item').all()){
+      await li.evaluate(n=>n.querySelector('button').scrollIntoView({block:'nearest',inline:'center'}));
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      const d=await li.evaluate(n=>{
+        const c=document.querySelector('.lc-rope'),r=c.getBoundingClientRect(),p=n.getBoundingClientRect();
+        const k=c.width/r.width,x=Math.round((p.left-r.left)*k),px=c.getContext('2d').getImageData(x,0,1,c.height).data;
+        const ys=[];for(let y=0;y<c.height;y++)if(px[y*4+3]>235)ys.push(y);
+        return Math.abs((ys[0]+ys.at(-1))/2/k-(p.top-r.top));
+      });
+      assert.ok(d<6,String(d));
+    }
+    await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft=0)});
+    await ok('cuerda · soltar y volver a colgar con teclado',async()=>{
+      const pin=page.locator('.lc-release').first(),photo=page.locator('.lc-photo').first();
+      await pin.press('Enter');assert.ok(await pin.isHidden());assert.match(await photo.getAttribute('aria-label'),/Volver a colgar/);
+      await photo.press('Enter');assert.ok(await pin.isVisible());assert.equal(await page.locator('dialog[open]').count(),0);
+    });
     await ok('cuerda · al desplazarla las fotos se mecen y después se calman',async()=>{await sleep(2500);const a=await st();await page.evaluate(()=>document.querySelector('.lc-next').click());await sleep(500);const b=await st();assert.ok(Math.max(...b.angles.map(Math.abs))>Math.max(...a.angles.map(Math.abs))+.01,JSON.stringify([a.angles,b.angles]));await page.waitForFunction(()=>Math.max(...ecRope.state().angles.map(Math.abs))<.03,null,{timeout:12000})});
     await ok('cuerda · en calma no se redibuja en cada fotograma',async()=>{const a=await st();await sleep(1500);const b=await st();assert.equal(b.running,true);assert.ok(b.drawn-a.drawn<=12,`${b.drawn-a.drawn} dibujos en 1,5 s`)});
-    await ok('cuerda · teclado: se llega a todas las fotos y la que tiene el foco se ve',async()=>{await page.locator('.lc-scroll').focus();for(let i=0;i<8;i++)await page.keyboard.press(MOTOR==='webkit'?'Alt+Tab':'Tab');await sleep(500);const r=await page.evaluate(()=>{const f=document.activeElement,b=f.getBoundingClientRect();return {i:f.dataset.lcItem,l:b.left,r:b.right,w:innerWidth}});assert.equal(r.i,'m8');assert.ok(r.l>=-20&&r.r<=r.w+20,JSON.stringify(r))});
+    await ok('cuerda · teclado: se llega a todas las fotos y la que tiene el foco se ve',async()=>{await page.locator('.lc-scroll').focus();for(let i=0;i<15;i++)await page.keyboard.press(MOTOR==='webkit'?'Alt+Tab':'Tab');await sleep(500);const r=await page.evaluate(()=>{const f=document.activeElement,b=f.getBoundingClientRect();return {i:f.dataset.lcItem,l:b.left,r:b.right,w:innerWidth}});assert.equal(r.i,'m8');assert.ok(r.l>=-20&&r.r<=r.w+20,JSON.stringify(r))});
     await ok('cuerda · la foto se abre y el foco vuelve a ella',async()=>{await page.keyboard.press('Enter');assert.equal(await page.locator('dialog h3').innerText(),'Mesas puestas para una boda');await page.keyboard.press('Escape');await page.waitForFunction(()=>document.activeElement?.dataset?.lcItem==='m8',null,{timeout:3000})});
     await ok('cuerda · arrastrar con el ratón la mueve y no abre ninguna foto',async()=>{const b=await page.evaluate(()=>{const r=[...document.querySelectorAll('.lc-photo')].map(p=>p.getBoundingClientRect()).find(r=>r.left>60&&r.right<innerWidth-300);return {x:r.left+r.width/2-400,y:r.top,height:r.height}}),x0=await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft);await page.mouse.move(b.x+400,b.y+b.height*.45);await page.mouse.down();for(let i=1;i<=8;i++)await page.mouse.move(b.x+400+i*30,b.y+b.height*.45);await page.mouse.up();await sleep(80);assert.ok(await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft)<x0-150);assert.equal(await page.locator('dialog[open]').count(),0)});
     await ok('cuerda · fuera de pantalla no gasta',async()=>{await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>!ecRope.state().running&&!ecRope.state().seen,null,{timeout:4000})});
+    await ok('cuerda · pared fija al recorrer, dos pinzas y vuelta en inglés',async()=>{
+      const result=await page.evaluate(async()=>{
+        const scroll=document.querySelector('.lc-scroll'),rope=document.querySelector('.lc-rope');
+        const x=rope.getBoundingClientRect().left,photo=document.querySelector('.lc-photo'),before=photo.getBoundingClientRect().left;
+        scroll.scrollLeft=0;
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+        const fixed=rope.getBoundingClientRect().left===x&&getComputedStyle(scroll).backgroundImage.includes('pared.webp');
+        const moved=Math.abs(photo.getBoundingClientRect().left-before)>50;
+        document.documentElement.lang=document.documentElement.dataset.locale='en';
+        const r=RestaurantCuerda.render([{title:'Sample',text:'Test',pegs:2}]);document.body.append(r.node);
+        await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+        const [a,b]=r.node.querySelectorAll('.lc-release'),button=r.node.querySelector('.lc-photo');
+        a.click();const one=a.hidden&&!b.hidden&&!r.node.querySelector('[data-fallen]');
+        b.click();const fallen=button.getAttribute('aria-label');
+        button.click();const restored=!a.hidden&&!b.hidden;r.destroy();
+        return {fixed,moved,one,fallen,restored};
+      });
+      assert.deepEqual(result,{fixed:true,moved:true,one:true,fallen:'Hang back up · Sample',restored:true});
+    });
     await ok('cuerda · quitarla no deja nada detrás',async()=>{await page.evaluate(()=>ecRope.destroy());assert.equal(await page.locator('.lc').count(),0);assert.deepEqual(z.errors,[])});await z.ctx.close();
     const s=await lab({reduced:true});await ok('cuerda · con «reducir movimiento» se ve igual y no se mueve',async()=>{await s.page.locator('.lc').scrollIntoViewIfNeeded();await s.page.waitForFunction(()=>ecRope.state().textured);const a=await s.page.locator('.lc-item').evaluateAll(l=>l.map(x=>x.style.transform));await sleep(600);const b=await s.page.locator('.lc-item').evaluateAll(l=>l.map(x=>x.style.transform));assert.deepEqual(a,b);assert.ok(a.every(Boolean));assert.equal((await s.page.evaluate(()=>ecRope.state())).running,false)});await s.ctx.close();
     for(const [w,n] of [[390,8],[320,8],[1280,1],[1280,2]]){const m=await lab({w,h:844},`?n=${n}`);await m.page.locator('.lc').scrollIntoViewIfNeeded();await m.page.waitForFunction(()=>ecRope.state().textured);await sleep(1500);await ok(`${w} px con ${n} · la página no se desborda, el texto se lee y la foto no se corta por abajo`,async()=>{const r=await m.page.evaluate(()=>{const L=document.querySelector('.lc-line').getBoundingClientRect();return {over:document.documentElement.scrollWidth-innerWidth,low:Math.max(...[...document.querySelectorAll('.lc-photo')].map(p=>p.getBoundingClientRect().bottom))-L.bottom,font:Math.min(...[...document.querySelectorAll('.lc-title,.lc-meta')].map(t=>parseFloat(getComputedStyle(t).fontSize))),go:document.querySelector('.lc-next').hidden}});assert.ok(r.over<=0&&r.low<0&&r.font>=18,JSON.stringify(r));if(n<3)assert.equal(r.go,true,'sin nada que recorrer no hay flechas')});await shot(m.page,`cuerda-${w}-${n}`);await m.ctx.close()}
@@ -101,6 +157,29 @@ const parts={
   async reservar(){
     const RID='11111111-1111-4111-8111-111111111111',mk=(o,status='confirmed',day=madrid(5))=>({...o,answer:b=>b.action==='reserva-status'?{ok:true,enabled:true}:b.action==='reservaLookup'?{ok:true,reservation:{ref:'R-9QX',day,time:'21:00',party:2,guest:'Noa',status}}:null});
     const go=async o=>{const z=await open(o);await z.ctx.addInitScript(([rid])=>{for(const k of ['food-studio.reserva.'+rid])localStorage.setItem(k,JSON.stringify({key:'k'.repeat(36),ref:'R-9QX'}))},[RID]);await z.page.goto(`${WEB}/reservar.html?r=${RID}&n=Casa%20Prueba`);await z.page.waitForSelector('[data-reserva-estado]',{timeout:15000});return z};
+    for(const mode of ['booking','attendance'])await ok('reservar.html · persiste el corte '+mode,async()=>{
+      let ack=null,status='pending',writes=0;
+      const z=await go({answer:b=>{
+        if(b.action==='reservaTicket'){
+          if(b.expected){
+            writes++;ack=mode;
+            if(mode==='booking')status='confirmed';
+          }
+          return {ok:true,ticket:{ref:'R-9QX',mode,status,ack}};
+        }
+        return mk({},status).answer(b);
+      }});
+      const p=z.page;
+      await p.getByRole('button',{name:/Cortar y confirmar/}).click({timeout:8000});
+      await p.waitForSelector('.le.is-cut',{timeout:5000});
+      await p.reload();
+      await p.waitForSelector('.le.is-cut',{timeout:5000});
+      assert.equal(await p.locator('.le-stamp').textContent(),mode==='booking'?'Confirmada':'Vendrás');
+      assert.equal(await p.locator('[data-reserva-estado]').getAttribute('data-reserva-estado'),mode==='booking'?'confirmed':'pending');
+      assert.equal(writes,1);
+      assert.deepEqual(z.errors,[]);
+      await z.ctx.close();
+    });
     const a=await go(mk({}));await ok('reservar.html · la confirmada saca su entrada, con el nombre del local de la dirección',async()=>{await a.page.waitForSelector('.le',{timeout:10000});assert.equal(await a.page.evaluate(()=>getComputedStyle(document.querySelector('.le-stub-time')).color),'rgb(36, 26, 18)','la tinta no hereda los colores de la página');const s=await a.page.locator('.le').innerText();for(const x of ['Casa Prueba','Noa','R-9QX','2 personas','21:00'])assert.ok(s.includes(x),s);assert.match(s,/confirmada/i);
       await a.page.getByRole('button',{name:'Comprobar de nuevo'}).click();await sleep(700);assert.equal(await a.page.locator('.le').count(),1);await shot(a.page,'reservar');assert.deepEqual(a.errors,[]);assert.ok(a.sent.every(s=>!/Noa|R-9QX/.test(s.body)))});await a.ctx.close();
     const p=await go(mk({w:390,h:844},'pending'));await ok('reservar.html · la pendiente no parece confirmada, también en el móvil',async()=>{await p.page.waitForSelector('.le');const s=await p.page.locator('.le').innerText();assert.match(s,/Sin confirmar/i);assert.ok(!/confirmada/i.test(s));assert.ok(await p.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))});await p.ctx.close();
