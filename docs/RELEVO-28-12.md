@@ -1,5 +1,7 @@
 # Relevo · 28/12/2026 · para seguir con otra cuenta de Claude o con Codex
 
+> **Actualización 28/12.** El lote B avanzó después de esta copia. Consultar el commit 1ee9375 de #372 antes de continuar. Cuerda parcial con pared fija, pinzas y recuperación. Chromium local 52/52. Pendiente incorporar esa revisión a C cuando proceda. El fallo remoto de class51-studio-nav en #371 no se reprodujo en B (42/42 en cada modo). Sin aprobación de Muse.
+
 Orden de Juan del 28/12: «todo tu trabajo quede subido y guardado en GitHub» y, cuando él avise, un relevo para que otra IA continúe. **Este archivo es ese relevo y se mantiene al día en cada paso.** Empieza por aquí.
 
 ## 1. Qué es esto
