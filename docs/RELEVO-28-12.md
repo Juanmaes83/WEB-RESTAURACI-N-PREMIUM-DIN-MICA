@@ -29,6 +29,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | Ramas que no se borran y por qué | [`INVENTARIO-RAMAS-27-12.md`](INVENTARIO-RAMAS-27-12.md) |
 | Portadas, Carta Viva, Momentos y Katana | `HEROES-WOW*.md`, `CARTA-*.md`, `MOMENTOS*.md`, [`KATANA-VIVA.md`](KATANA-VIVA.md) |
 | Lote A, vídeo y reseñas | [`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md) |
+| Lote B, entrada y cuerda | [`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md) |
 | Auditoría de las 507 piezas, con dónde, cómo y por qué, y nota del canvas | Repo **privado** `escaparates-pro`, rama `docs/food-studio-28-12`, carpeta `docs/food-studio/` |
 | Panel de trabajo de los lotes | Documento de Google «Escaparates Pro → Food Studio». El enlace lo da Juan |
 
@@ -38,13 +39,13 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», en la PR 371.
 
 ## 5. En marcha ahora
-**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Sin construir.
+**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Cuerda en revisión parcial, ver el último apartado de LA-CUERDA-Y-LA-ENTRADA.md.
 
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
 | **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | En estudio | Construir, probar y abrir PR en borrador |
+| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido y probado, dormido. Rama `escaparates/lote-b-entrada-cuerda`, PR 372, en borrador, apoyada en la del lote A. Probado también en su Preview real. **OK visual de Juan: sí (28/12)** | Cuando se fusione el A: traer `main`, apuntar la PR a `main` y dejar correr sus comprobaciones. Después, auditoría de Muse. Al fusionar, borrar `ENTRADA_CUERDA_TEST` de la Preview de la rama |
 | **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
@@ -71,3 +72,21 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - Un fallo que solo sale en GitHub se estudia en una rama de ensayo con un único trabajo, sin PR, para no gastar las 90 comprobaciones.
 - La foto `tapas/pulpo-gallega` de la biblioteca tiene dos patatas medio transparentes. Sin tocar.
 - Sin probar en ningún lote: iPhone y Android reales.
+
+## 28/12 · Seguimiento de #371 y #372
+
+#371 en 732f5a8 sigue bloqueada por class51-studio-nav en el paso con red. GitHub devolvió 403 al pedir el registro. Sin relanzamiento manual. Pedir nueva auditoría de Muse cuando pase todo.
+
+#372 incorpora pared fija, cálculo de carga, pinzas y recuperación de tarjetas. Chromium local 52/52. Alcance y pendientes en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md#2812--segunda-revisión-de-la-cuerda-en-372). Pendientes de nuevo OK visual y Muse. Seguir con la cuerda, la confirmación de Entrada y los vídeos antes de cerrar B. No fusionar.
+
+Navegación de Studio en la copia del lote B con las correcciones presentes y nav.test dirigido al servidor de prueba en Playwright. 42/42 con red y 42/42 con recursos locales. No se reprodujo el fallo del paso con red de #371. Queda por investigar el registro remoto.
+
+### #372 · Ensayo del corte de Entrada
+
+Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-LA-ENTRADA.md#2812--ensayo-de-los-dos-cortes). Pendiente servidor. #371 en a38969c sigue bloqueada por navegación y cancelación de archivo-mp4 durante checkout. Sin dictamen nuevo de Muse ni aprobación de los cambios.
+
+### B · 28/12 · dos modos por local
+[Estado, pruebas y límites de la entrada](LA-CUERDA-Y-LA-ENTRADA.md). Pendientes auditoría y revisión visual. PR 372 en espera del lote A.
+
+### 28/12, tarde · #372, correcciones de Juan terminadas
+La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La cuerda cae con peso, tiene inercia, vídeo, nota y ejemplos marcados. Todo en español e inglés, también `reservar.html`. Pruebas locales: 68 en Chromium y 50 en el motor de Safari, base en memoria 14 de 14, reserva pública 6 de 6. Falta: fusionar antes #371, comprobaciones oficiales, **OK visual nuevo de Juan** y **auditoría de Muse**. Detalle en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md).

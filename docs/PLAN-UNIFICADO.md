@@ -45,6 +45,8 @@
 >
 > **28/12, correcciones de Juan a los lotes A y B, EN COLA:** cuerda (fotos que corren por la cuerda, pinza que las suelta, fotos, vídeos y textos), entrada (se rompe por el troquel y confirma la reserva, con texturas) y vídeos (duración por red social y música opcional). Lista completa: [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md).
 >
+> **28/12, lote B construido y dormido (orden de Juan de continuar):** **La Entrada** (la reserva como entrada impresa, con su estado real, calendario y resguardo) y **La Cuerda de la Casa** (los recuerdos del local colgados de una cuerda), tras `ENTRADA_CUERDA_TEST`. Cuerda, pinza, clavo, papel y pared, propios, hechos en Blender y en la biblioteca. 78 comprobaciones en Chromium y en el motor de Safari ([`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md)). Con el OK visual de Juan (28/12). Falta la auditoría de Muse y el móvil real. Relevo al día en [`RELEVO-28-12.md`](RELEVO-28-12.md).
+>
 > **28/12, Lote A de Escaparates (orden de Juan: «avanzar con la salida al lote A, vídeos de platos y reseñas»):** «Vídeo de tus platos» (M14) y «La Reseña en Escena» **construidos y dormidos** (`VIDEO_PLATOS_TEST`, nunca en Producción): seis movimientos, cuatro formatos y MP4 H.264 creado en el navegador del dueño, sin IA y sin subir nada ([`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md)). M14 ya no espera herramienta ni permiso para generar: mueve las fotos del local. **OK visual de Juan el 28/12.** Muse la dio por no apta (87/90) y los tres fallos están corregidos. **Orden de Juan del 28/12 para todo módulo: español e inglés, y el estilo y la marca de la plataforma;** ya aplicada aquí con `dos-idiomas.js`. Falta: verde completo, nueva auditoría de Muse, móviles reales y una subida de verdad a Instagram y TikTok. Aparte, el muro de reseñas en la web.
 >
 > **28/12 (dos encargos de Juan):** **1) Escaparates Pro:** repo propio auditado y lista de integraciones entregada a Juan. Propuesta: empezar por «Vídeo de tus platos» (M14), después pantalla del local y gráficos del resumen del dueño (M20). Nada integrado; elige Juan. **Segunda pasada entregada:** todas las piezas con dónde, cómo y por qué. **Regla nueva de Juan:** lo dibujado solo se permite en un módulo propio de Animaciones; el resto sigue en hiperrealismo. **2) Canvas de marketing y de empresa:** pendiente, va después. Los dos documentos viven fuera del repo, porque es público.
@@ -351,3 +353,19 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Con el permiso de Juan se relanzó una sola vez y quedó en verde: 25/25.
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
+
+## 28/12 · Seguimiento de #371 y #372
+
+#371 en 732f5a8 sigue bloqueada por class51-studio-nav en el paso con red. GitHub devolvió 403 al pedir el registro. Sin relanzamiento manual. Pedir nueva auditoría de Muse cuando pase todo.
+
+#372 incorpora pared fija, cálculo de carga, pinzas y recuperación de tarjetas. Chromium local 52/52. Alcance y pendientes en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md#2812--segunda-revisión-de-la-cuerda-en-372). Pendientes de nuevo OK visual y Muse. Seguir con la cuerda, la confirmación de Entrada y los vídeos antes de cerrar B. No fusionar.
+
+### #372 · Ensayo del corte de Entrada
+
+Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-LA-ENTRADA.md#2812--ensayo-de-los-dos-cortes). Pendiente servidor. #371 en a38969c sigue bloqueada por navegación y cancelación de archivo-mp4 durante checkout. Sin dictamen nuevo de Muse ni aprobación de los cambios.
+
+### B · 28/12 · dos modos por local
+[Estado, pruebas y límites de la entrada](LA-CUERDA-Y-LA-ENTRADA.md). Pendientes auditoría y revisión visual. PR 372 en espera del lote A.
+
+### 28/12, tarde · #372, correcciones de Juan terminadas
+La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La cuerda cae con peso, tiene inercia, vídeo, nota y ejemplos marcados. Todo en español e inglés, también `reservar.html`. Pruebas locales: 68 en Chromium y 50 en el motor de Safari, base en memoria 14 de 14, reserva pública 6 de 6. Falta: fusionar antes #371, comprobaciones oficiales, **OK visual nuevo de Juan** y **auditoría de Muse**. Detalle en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md).
