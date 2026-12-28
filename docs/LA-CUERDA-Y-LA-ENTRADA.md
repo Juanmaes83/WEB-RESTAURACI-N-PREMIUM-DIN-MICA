@@ -1,6 +1,6 @@
 # La Entrada y La Cuerda de la Casa · lote B, dormido
 
-**28/12/2026.** Orden de Juan: «debes de continuar el trabajo» y, sobre los materiales en 3D, «tenemos Blender instalado… adelante». Construido y probado; **dormido**. No se fusiona sin la auditoría de Muse y el OK visual de Juan.
+**28/12/2026.** Orden de Juan: «debes de continuar el trabajo» y, sobre los materiales en 3D, «tenemos Blender instalado… adelante». Construido y probado; **dormido**. OK visual de Juan: sí (28/12). No se fusiona sin la auditoría de Muse.
 
 ## La Entrada: tu reserva, impresa como una entrada
 Al reservar, el cliente recibe una entrada de papel con el nombre del local, el día, la hora, las personas y la referencia. La foto de la sala se mete dentro de las letras de su nombre.
