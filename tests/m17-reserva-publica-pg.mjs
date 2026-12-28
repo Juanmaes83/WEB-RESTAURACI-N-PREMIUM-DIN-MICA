@@ -65,7 +65,7 @@ await ok('pedir mesa: nace PENDIENTE en el libro, canal web, sin mesa y sin cont
   A=await book();
   assert.equal(A.status,201);assert.match(A.reservation.ref,/^R-[0-9A-F]{8}$/);
   assert.deepEqual({...A.reservation,ref:0},{ref:0,day:day(3),time:'20:30',party:2,guest:'Ana',status:'pending'});
-  assert.equal(JSON.stringify(A).includes('600'),false);                 /* la respuesta nunca devuelve el contacto */
+  assert.equal(/600\D*000|contact/i.test(JSON.stringify(A)),false);     /* la respuesta nunca devuelve el contacto; la referencia, al azar, puede llevar un 600 */
   await admin();
   const r=(await db.query(`select channel,table_label,notes,status from public.restaurant_reservations where ref=$1`,[A.reservation.ref])).rows[0];
   assert.deepEqual(r,{channel:'web',table_label:'',notes:'',status:'pending'});

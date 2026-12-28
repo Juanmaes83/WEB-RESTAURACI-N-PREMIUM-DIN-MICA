@@ -42,22 +42,27 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 ## 4. Hecho hasta hoy, en resumen
 - **Fusionado en `main` y dormido:** 19 portadas, Carta Viva (4 estilos), Momentos (7 lotes), Katana Viva, home comercial, Studio en el móvil, cierre del alta por foto, configurador de platos, reservas por la web, alta por QR del club, atención y fichas «En desarrollo».
 - **Facturación:** probada en Stripe de prueba. Sin cobros reales.
-- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», fusionados en la PR 371. Su segunda entrega (red, duración y música), en la PR 373.
-- **28/12, lote B:** «La Entrada» y «La Cuerda de la Casa», corregidas y en español e inglés, en la PR 372.
-- **28/12, lote C:** Taller de Animaciones, construido y probado, en español e inglés, en PR en borrador.
 
 ## 5. En marcha ahora
+
+## 5. En marcha ahora
+**Lo primero en la cola:** fusionar los lotes B a F, una pieza a una y en verde. Juan dio el OK visual a las diez el 28/12 y decidió no esperar a Muse. Todo lo que falta está en el documento único, [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
 
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), 89 de 89 en verde, dormido. En Producción responde «local no habilitado» | Nada |
-| **A, segunda entrega** · red, duración y música | Rama `escaparates/video-redes-musica`, PR en borrador. Construido y probado, en español e inglés. `VIDEO_PLATOS_TEST` apunta ahora a esta rama | OK visual de Juan, **que escuche las tres músicas de la casa**, y auditoría de Muse |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | PR 372, en borrador, ya apuntando a `main`. Correcciones de Juan construidas, probadas y en español e inglés | OK visual nuevo de Juan y auditoría de Muse. Al fusionar, poner a «0» `ENTRADA_CUERDA_TEST` |
-| **C** · Taller de Animaciones | PR en borrador desde `escaparates/lote-c-taller`, apoyada en B y en la segunda entrega de A. Construido y probado en local. Ver [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) | OK visual de Juan y auditoría de Muse. Se fusiona después de la 372 y la 373. Al fusionar, poner a «0» `TALLER_TEST` |
-| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
-| **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
-| **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
+| **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), dormido. Detalle en [`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md) | Verlo en móviles de verdad |
+| **A, segunda entrega** · Vídeos para redes: duración, portada y música | En la PR 373, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **B** · La Entrada y La Cuerda de la Casa | **Fusionado en `main` el 28/12** (PR 372, `bbbaca3`), dormido. Detalle en [`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md) | Verlo en móviles de verdad |
+| **C** · Taller de Animaciones, el único sitio donde se permite el dibujo | En la PR 374, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | En la PR 375, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **E** · La Pantalla del Local y Mientras Esperas | En la PR 376, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F1** · Pregúntale a tu restaurante | En la PR 377, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F2** · El carné vivo | En la PR 378, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F3** · La caja que se abre | En la PR 379, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F4** · El sumiller de tres preguntas | En la PR 380, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F5** · La rueda de los años | En la PR 381, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
+| **F6** · El tocadiscos de las noches | En marcha | Terminar, probar y OK visual de Juan |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan

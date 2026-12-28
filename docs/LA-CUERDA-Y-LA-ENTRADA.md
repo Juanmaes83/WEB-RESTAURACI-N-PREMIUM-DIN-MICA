@@ -110,3 +110,7 @@ Resultado del bloque entrada en Chromium de sistema mediante Playwright. 14/14 c
 ## Relevo 28/12 · corte con persistencia en ensayo
 El local elige asistencia (por defecto, la mesa sigue pendiente) o reserva completa. Studio guarda el modo. La acción reservaTicket exige los dos interruptores ENTRADA_CUERDA_TEST y RESERVAS_PUBLICAS_TEST. El servidor comprueba el modo en la base y bloquea la fila. Si cambia el modo, rechaza la petición obsoleta. El acuse se guarda por solicitud para evitar duplicados.
 Candidato supabase/candidates/restaurant_ticket.sql después de restaurant_reservations_public.sql. Solo probado en PGlite. No aplicado a Supabase. Pruebas locales con datos ficticios, 14/14 en tests/m17-reserva-publica-pg.mjs y 6/6 en tests/entrada-cuerda-e2e.mjs reservar en cada modo, con servidor simulado. Falta integrar cliente y base en un entorno aislado, revisar permisos, probar concurrencia, completar inglés y marca, Muse y Juan.
+
+**28/12, corrección con teclado:** en Safari, si la cuerda venía moviéndose, la foto con el foco podía quedar cortada. Ahora siempre queda entera a la vista. La prueba del vaivén mide el punto más alto y no un instante.
+
+**28/12, equipos lentos:** el reloj de la cuerda se frenaba cuando el equipo dibujaba pocas veces por segundo, y con más de 120 ms por dibujo casi se paraba. Ahora cuenta el tiempo real en pasos cortos. Hay una prueba a tres dibujos por segundo.
