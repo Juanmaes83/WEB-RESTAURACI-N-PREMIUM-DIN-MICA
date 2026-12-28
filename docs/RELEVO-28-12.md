@@ -28,6 +28,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | Ramas que no se borran y por qué | [`INVENTARIO-RAMAS-27-12.md`](INVENTARIO-RAMAS-27-12.md) |
 | Portadas, Carta Viva, Momentos y Katana | `HEROES-WOW*.md`, `CARTA-*.md`, `MOMENTOS*.md`, [`KATANA-VIVA.md`](KATANA-VIVA.md) |
 | Lote A, vídeo y reseñas | [`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md) |
+| Lote B, entrada y cuerda | [`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md) |
 | Auditoría de las 507 piezas, con dónde, cómo y por qué, y nota del canvas | Repo **privado** `escaparates-pro`, rama `docs/food-studio-28-12`, carpeta `docs/food-studio/` |
 | Panel de trabajo de los lotes | Documento de Google «Escaparates Pro → Food Studio». El enlace lo da Juan |
 
@@ -40,8 +41,8 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | En estudio | Construir, probar y abrir PR en borrador |
+| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. Ahora 89 en verde, 0 en rojo y 1 cancelada: `momentos (cita)`, GitHub se atascó 10 minutos al descargar el repo y la prueba no llegó a empezar | Repetir esa comprobación (necesita el OK de Juan, porque no se relanza a mano), nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
+| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido y probado, dormido. Rama `escaparates/lote-b-entrada-cuerda`, PR en borrador apoyada en la del lote A | OK visual de Juan. Cuando se fusione el A: traer `main`, apuntar la PR a `main` y dejar correr sus comprobaciones. Después, auditoría de Muse. Al fusionar, borrar `ENTRADA_CUERDA_TEST` de la Preview de la rama |
 | **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |

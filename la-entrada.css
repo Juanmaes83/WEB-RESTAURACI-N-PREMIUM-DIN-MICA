@@ -1,6 +1,6 @@
 /* La Entrada (28/12/2026, lote B). Ver docs/LA-CUERDA-Y-LA-ENTRADA.md */
 .le{position:relative;--le-ink:#241a12;--le-soft:#5c4936;--le-red:#a32a18;--le-paper:#f5f0e6;--le-hole:7px;container-type:inline-size;margin:1.25rem 0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-.le *{box-sizing:border-box}.le p,.le dl,.le dd{margin:0}.le [hidden]{display:none!important}
+.le *{box-sizing:border-box}.le p,.le dl,.le dd{margin:0}.le [hidden]{display:none!important}.le-stub-time,.le-when,.le-note,.le-live{color:inherit}
 .le-ticket{display:flex;flex-direction:column;color:var(--le-ink);filter:drop-shadow(0 1px 1px rgba(20,12,4,.4)) drop-shadow(0 14px 18px rgba(20,12,4,.38))}
 .le-main,.le-stub{background:var(--le-paper) url(assets/biblioteca/entrada-cuerda/papel.webp) 0 0/520px}
 /* troquel: media luna en cada hoja; juntas forman el agujero */

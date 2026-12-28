@@ -24,6 +24,7 @@
 .lc-title{margin-top:.38em;font-size:clamp(21px,calc(var(--lc-card)*.108),27px);line-height:1.02;font-weight:700;-webkit-line-clamp:3}
 .lc-meta{margin-top:.15em;font-size:clamp(18px,calc(var(--lc-card)*.085),21px);line-height:1.1;color:#5a4531;-webkit-line-clamp:2}
 .lc-text{font-size:clamp(20px,calc(var(--lc-card)*.1),24px);line-height:1.16;-webkit-line-clamp:7}
+.is-note .lc-title{margin-top:0}.is-note .lc-text{margin-top:.25em}
 .lc-photo.is-note{padding:calc(var(--lc-card)*.16) calc(var(--lc-card)*.09) calc(var(--lc-card)*.09)}
 .lc-peg{position:absolute;width:calc(var(--lc-card)*.078);height:auto;left:calc(var(--lc-card)*-.039);bottom:calc(var(--lc-card)*-.085);filter:drop-shadow(3px 5px 3px rgba(52,30,10,.42));pointer-events:none}
 .lc-go{all:unset;box-sizing:border-box;position:absolute;z-index:2;bottom:14px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#2b2119;color:#fff8ec;font:400 30px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 12px rgba(40,22,6,.35)}

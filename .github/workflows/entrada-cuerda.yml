@@ -1,0 +1,70 @@
+name: La Entrada y La Cuerda de la Casa · motores, reservas y Studio
+
+# Lote B (28/12/2026): la reserva como entrada impresa y los recuerdos colgados de una cuerda. Dormidas salvo
+# ENTRADA_CUERDA_TEST (nunca en Producción). Ver docs/LA-CUERDA-Y-LA-ENTRADA.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'la-cuerda.*'
+      - 'la-entrada.*'
+      - 'entrada-cuerda*'
+      - 'reservar.*'
+      - 'momentos-cena-datos.js'
+      - 'class4-runtime-guard.js'
+      - 'class23-memories-engine.js'
+      - 'class41-reservations-*'
+      - 'server/commerce-http.mjs'
+      - 'assets/biblioteca/entrada-cuerda/**'
+      - 'tests/entrada-cuerda-e2e.mjs'
+      - '.github/workflows/entrada-cuerda.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  entrada-cuerda:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: paginas, motor: chromium, pruebas: datos entrada cuerda}
+          - {parte: reservas-y-studio, motor: chromium, pruebas: reservar web studio}
+          - {parte: motor-de-safari, motor: webkit, pruebas: entrada cuerda}
+    name: entrada-cuerda (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          npx playwright install --with-deps ${{ matrix.motor }}
+      - name: La Entrada y La Cuerda · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+        run: node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: entrada-cuerda-${{ matrix.parte }}
+          path: tests/screenshots/entrada-cuerda/
+          retention-days: 7

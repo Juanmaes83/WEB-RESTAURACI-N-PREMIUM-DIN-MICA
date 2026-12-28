@@ -38,12 +38,12 @@
       if(it.src){
         const pic=el('span','lc-pic');let m;
         if(it.kind==='video'){m=el('video');m.muted=true;m.playsInline=true;m.preload='metadata';m.src=it.src;m.addEventListener('loadedmetadata',()=>fit(m.videoWidth,m.videoHeight))}
-        else{m=img('',it.src);m.alt=txt(it.alt)||'';m.addEventListener('load',()=>fit(m.naturalWidth,m.naturalHeight));m.addEventListener('error',()=>{pic.remove();b.classList.add('is-note');if(!b.querySelector('.lc-text')&&txt(it.text))b.prepend(el('span','lc-text',txt(it.text)));measure()})}
+        else{m=img('',it.src);m.alt=txt(it.alt)||'';m.addEventListener('load',()=>fit(m.naturalWidth,m.naturalHeight));m.addEventListener('error',()=>{pic.remove();b.classList.add('is-note');if(!b.querySelector('.lc-text')&&txt(it.text)){const t=el('span','lc-text',txt(it.text)),h=b.querySelector('.lc-title');h?h.after(t):b.prepend(t)}measure()})}
         /* la foto manda en su forma, dentro de lo que cabe en un papel */
         const fit=(w,h)=>{if(w&&h){pic.style.aspectRatio=String(clamp(w/h,.8,1.3));measure()}};
         pic.append(m);if(it.kind==='video')pic.append(el('span','lc-tag','Vídeo'));b.append(pic);
-      }else{b.classList.add('is-note');if(txt(it.text))b.append(el('span','lc-text',txt(it.text)))}
-      if(title)b.append(el('span','lc-title',title));if(meta)b.append(el('span','lc-meta',meta));
+      }else b.classList.add('is-note');
+      if(title)b.append(el('span','lc-title',title));if(!it.src&&txt(it.text))b.append(el('span','lc-text',txt(it.text)));if(meta)b.append(el('span','lc-meta',meta));
       if(open)b.setAttribute('aria-haspopup','dialog');
       li.append(b,img('lc-peg',A+'pinza.webp'));ul.append(li);
       const c={li,b,it,i,x:0,span:0,k:0,h:200,base:(seed(i+1)-.5)*.075,th:0,v:0,phase:seed(i+3)*TAU,m:1};
@@ -121,7 +121,7 @@
         if(e>1.5||s.dirty)s.dirty=true;energy+=e*.02;
       }
       for(const c of cards){
-        if(c.x<x-L.card*2||c.x>x+L.W+L.card*2)continue;
+        if(c.x<x-L.card*2||c.x>x+L.W+L.card*2){c.th=c.v=0;continue}
         /* péndulo: gravedad, aire, el tirón al desplazar y una brisa mínima */
         const air=Math.sin(now*.00063+c.phase)*.05+Math.sin(now*.00141+c.phase*2.3)*.03;
         c.v+=(-26/c.m*Math.sin(c.th)-1.7*c.v+acc*.0011/c.m+air)*dt;c.th=clamp(c.th+c.v*dt,-.42,.42);energy+=Math.abs(c.v);

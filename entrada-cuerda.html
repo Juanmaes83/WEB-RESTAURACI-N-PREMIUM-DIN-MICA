@@ -54,7 +54,7 @@ dialog{border:0;border-radius:4px;padding:20px;max-width:min(560px,92vw);max-hei
     {id:'m7',title:'La tarta de la abuela',meta:'Receta de casa',src:L+'postres/tarta-queso.webp',text:'Nunca se ha escrito la receta.'},
     {id:'m8',title:'Mesas puestas para una boda',meta:'Septiembre de 2019',src:L+'momentos-oficio/sala-noche.webp',text:'Ochenta sillas en una tarde.'}];
   const dlg=$('#story');dlg.querySelector('button').onclick=()=>dlg.close();
-  window.ecRope=RestaurantCuerda.render(ITEMS.slice(0,+q.get('n')||8),{open:(it,b)=>{const i=dlg.querySelector('img');i.hidden=!it.src;if(it.src)i.src=it.src;$('#sh').textContent=it.title||it.meta;dlg.querySelector('.m').textContent=it.title?it.meta:'';dlg.querySelector('.x').textContent=it.text;dlg.showModal()}});
+  window.ecRope=RestaurantCuerda.render(ITEMS.slice(0,+q.get('n')||8),{open:(it,b)=>{const i=dlg.querySelector('img');i.hidden=!it.src;if(it.src)i.src=it.src;$('#sh').textContent=it.title||it.meta;dlg.querySelector('.m').textContent=it.title?it.meta:'';dlg.querySelector('.x').textContent=it.text;dlg.onclose=()=>b.focus({preventScroll:true});dlg.showModal()}});
   $('#rope').append(ecRope.node);root.dataset.ec='awake';
 })();
 </script>

@@ -1,0 +1,53 @@
+# La Entrada y La Cuerda de la Casa · lote B, dormido
+
+**28/12/2026.** Orden de Juan: «debes de continuar el trabajo» y, sobre los materiales en 3D, «tenemos Blender instalado… adelante». Construido y probado; **dormido**. No se fusiona sin la auditoría de Muse y el OK visual de Juan.
+
+## La Entrada: tu reserva, impresa como una entrada
+Al reservar, el cliente recibe una entrada de papel con el nombre del local, el día, la hora, las personas y la referencia. La foto de la sala se mete dentro de las letras de su nombre.
+
+- **Dónde sale:** en el diálogo de reservas de la web (CLASS 41) y en `reservar.html`, bajo el estado de la reserva.
+- **Dice la verdad.** El sello pone «Confirmada» solo si lo está. Una petición pone «Sin confirmar» y avisa de que todavía no es una reserva. Una demo pone «Prueba». Cancelada, no presentada o terminada: no hay entrada.
+- **La foto.** Si el local subió la suya, se usa. Si no, sale una de la plataforma con el aviso «Imagen orientativa: no es una foto del local».
+- **El día de la cena** el cliente puede cortar el resguardo. Es un gesto suyo: el restaurante no recibe ningún aviso y la página lo dice.
+- **«Es un cumpleaños»** lanza confeti de papel. Tampoco se envía a nadie y también lo dice.
+- **Calendario.** El archivo `.ics` se crea en el dispositivo. La hora es la del restaurante, también con el cambio de hora. Sin confirmar, el evento queda como provisional.
+- **Sin QR.** No hay nada que escanear todavía, así que no se pinta uno que no funcione.
+
+## La Cuerda de la Casa: los recuerdos, colgados
+Los recuerdos que el local ya tiene (CLASS 23) cuelgan con pinzas de una cuerda de yute que recorre la pared. La cuerda cede con el peso y las fotos se mecen al desplazarla.
+
+- **Dónde se activa:** Studio, pestaña de Recuerdos, casilla «La Cuerda de la Casa». Guarda `modules.memories.rope`. La presentación elegida no se pierde: al quitar la casilla, vuelve.
+- **Mismos datos y mismas reglas:** no añade recuerdos, no enseña los ocultos y al tocar una foto se abre el recuerdo de siempre.
+- **Un recuerdo sin foto** cuelga como una nota escrita a mano.
+- **Movimiento:** desplazamiento normal del navegador, ratón, dedo, flechas y teclado. Fuera de pantalla se para. Con «reducir movimiento» se ve igual, quieta.
+
+## De dónde sale cada cosa
+| Pieza | Origen |
+|---|---|
+| La cuerda con fotos | Idea propia de Juan, de otra web suya. Rehecha aquí desde cero y sin three.js |
+| La foto dentro del nombre y el resguardo que se corta | Vistos en una pieza sin licencia. Se entendió la mecánica y se rehízo. **No se copió código ni imágenes** |
+| Cuerda, pinza, clavo, papel y pared | Propios, hechos en 3D con Blender. Sin IA. Ver [procedencia](../assets/biblioteca/entrada-cuerda/PROVENANCE.md) |
+| Fotos del ensayo | Biblioteca de la plataforma |
+
+## Cómo se enciende
+`ENTRADA_CUERDA_TEST=1` en la Preview de su rama. El servidor responde a `entrada-status`; en Producción contesta siempre que no, aunque la variable exista. Apagada o sin servidor, la web, el Studio y `reservar.html` son los de siempre y no descargan nada de esto. En localhost solo pregunta la página de ensayo, `entrada-cuerda.html` (`noindex`, datos inventados).
+
+## Archivos
+| Archivo | Para qué |
+|---|---|
+| `la-entrada.js`, `la-entrada.css` | La entrada, su calendario y sus estados |
+| `la-cuerda.js`, `la-cuerda.css` | La cuerda, su física y las fotos |
+| `entrada-cuerda-web.js` | Enganches con reservas, recuerdos y Studio |
+| `entrada-cuerda.html` | Página de ensayo |
+| `class4-runtime-guard.js`, `class23-memories-engine.js`, `reservar.mjs`, `server/commerce-http.mjs` | Cambios mínimos, todos sumados |
+| `tools/cuerda-pinza-papel.blender.py`, `tools/papel-repetible.py` | Rehacer los materiales |
+
+## Pruebas
+`node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs [datos|entrada|cuerda|reservar|web|studio]`, con `MOTOR=webkit` para el motor de Safari. En GitHub, `.github/workflows/entrada-cuerda.yml`.
+
+Se metieron fallos a propósito para comprobar que las pruebas los ven: pendiente que dice «Confirmada», encendida en Producción, entrada que se queda tras cancelar, foto que se abre al arrastrar, bucle que no para y descarga estando dormida. Los seis se detectan. Al cancelar y al arrastrar hay dos protecciones; la prueba falla cuando faltan las dos.
+
+## Sin probar todavía
+- iPhone, Android y Safari de verdad. El motor de Safari se prueba en Windows y solo en la página de ensayo.
+- Importar el `.ics` en Google Calendar, Apple y Outlook. Se comprueba su formato, no la importación.
+- Una reserva real de un restaurante real.

@@ -38,7 +38,7 @@
   async function reservation(d){
     const my=++seq;drop();if(!d||!['confirmed','requested'].includes(d.status))return;
     css(FONTS);await Promise.all([css('la-entrada.css'),js('momentos-cena-datos.js',()=>root.MomentosCenaDatos).then(()=>js('la-entrada.js',()=>root.RestaurantEntrada))]);
-    const card=doc.querySelector('[data-rv-table]');if(my!==seq||!card)return;const id=card.dataset.rvTable;
+    const card=doc.querySelector('#reservations .rv-card');if(my!==seq||!card)return;const id=card.dataset.rvTable;
     const mine=photo();
     ticket=root.RestaurantEntrada.mount(card,{reservation:d,brand:txt(cfg('brand.name')),photo:mine,tz:txt(cfg('modules.momentos.schedule.tz'))||undefined});if(!ticket)return;
     /* si se elige otra mesa o se deja la reserva, la entrada se va con ella */

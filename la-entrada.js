@@ -18,7 +18,7 @@
   /* solo con lo que hace falta para no imprimir una entrada falsa */
   function read(r,now=new Date(),tz){
     const m=D(),c=m?.candle({date:r?.date,time:r?.time},now,tz),party=Math.trunc(Number(r?.party)),name=m?.name(r?.name,24)||'',ref=txt(r?.ref).slice(0,24);
-    if(!c?.known||!STATE[r?.status]||!ref||!(party>0&&party<1000))return null;
+    if(!c?.known||!Object.hasOwn(STATE,String(r?.status))||!ref||!(party>0&&party<1000))return null;
     const firm=r.status==='confirmed'||r.status==='seated',sim=r.simulated===true;
     return {ref,name,party,date:r.date,time:m.hhmm(m.mins(r.time)),day:m.longDate(r.date),firm,sim,stamp:sim?'Prueba':STATE[r.status],past:c.past,
       when:c.past?'Esta reserva ya pasó':c.text,people:`${party} ${party===1?'persona':'personas'}`,night:m.mins(r.time)>=1140,
@@ -86,8 +86,8 @@
     }
     node.append(ticket,when,note,acts,live);box.append(node);
     /* el nombre ocupa el ancho del papel, sea Ana o Maximiliano */
-    const fit=()=>{const W=name.clientWidth,H=name.clientHeight;if(!W||!H)return;word.style.fontSize='100px';const w=word.offsetWidth||1;word.style.fontSize=Math.max(34,Math.min(H/1.2,W/w*100))+'px'};
-    const ro=new root.ResizeObserver(fit);ro.observe(name);fit();doc.fonts?.ready?.then(fit);doc.fonts?.load?.('400 80px Anton').then(fit,()=>{});
+    const fit=()=>{pic.style.height='';const W=name.clientWidth,H=name.clientHeight;if(!W||!H)return;word.style.fontSize='100px';const w=word.offsetWidth||1;word.style.fontSize=Math.max(16,Math.floor(Math.min(H/1.2,W/w*100)*10)/10)+'px';/* un nombre largo sale más bajo: la tira de papel se ajusta */pic.style.height=Math.ceil(Math.min(H,Math.max(64,parseFloat(word.style.fontSize)*1.3)))+'px'};
+    let wide=0;const ro=new root.ResizeObserver(()=>{if(node.clientWidth!==wide){wide=node.clientWidth;fit()}});ro.observe(node);fit();doc.fonts?.ready?.then(fit);doc.fonts?.load?.('400 80px Anton').then(fit,()=>{});
     if(saved.cut&&(t.cut||t.past))tear(false);party(false);
     const probe=new Image();probe.onload=()=>{node.dataset.lePhoto='1';if(still.matches||!full.animate)return;anims.push(full.animate([{opacity:1,transform:'scale(1.06)'},{opacity:1,transform:'none',offset:.45},{opacity:0,transform:'none'}],{duration:2100,easing:'cubic-bezier(.4,0,.2,1)'}),name.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:2100,easing:'cubic-bezier(.4,0,.2,1)'}))};
     probe.onerror=()=>{node.classList.add('no-photo');node.querySelector('.le-fine')?.remove()};probe.src=src;
