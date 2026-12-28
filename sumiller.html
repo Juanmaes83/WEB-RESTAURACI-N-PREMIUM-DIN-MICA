@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>El sumiller</title>
+  <!-- F4 · El sumiller de tres preguntas (dormido con SUMILLER_TEST, nunca en Producción). Se llega desde mesa.html, o desde un QR con &ver=sumiller. Ver docs/EL-SUMILLER.md -->
+  <link rel="stylesheet" href="./sumiller.css" />
+</head>
+<body>
+  <div id="app"><p class="sm-aviso">Cargando…</p></div>
+  <script src="./dos-idiomas.js"></script>
+  <script type="module">
+    import {start} from './sumiller.mjs';
+    start();
+  </script>
+</body>
+</html>

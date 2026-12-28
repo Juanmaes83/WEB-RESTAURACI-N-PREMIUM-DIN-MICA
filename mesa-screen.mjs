@@ -52,6 +52,11 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
     /* los juegos de la espera (28/12, lote E): dormidos salvo SALA_TEST; si algo falla, la mesa sigue igual */
     if(typeof window!=='undefined'&&doc===window.document)import('./sala-enlace.mjs').then(m=>m.linkTable({root,rid:r,sala,notes,describe,again(){title.textContent=label||t('Tu mesa');root.querySelector('.menu').textContent=t('Ver la carta');root.querySelector('.opinion').textContent=t('Dejar tu opinión');for(const k in buttons)buttons[k].textContent=t(NAMES[k]);paint()}})).then(x=>{if(x){extra=x;x.painted(state)}}).catch(()=>{});
   };
+  /* F4 · el sumiller (dormido con SUMILLER_TEST): solo si la mesa dice que está despierto y el local tiene vinos entre los que elegir.
+     Va debajo de los botones de llamar, para que no se muevan al aparecer */
+  let wine=false;
+  const sommelier=async()=>{if(wine)return;wine=true;try{const d=await api({action:'sumiller'});if(!d.ok||!d.enabled||!(d.wines?.length>1))return;
+    const a=h('a',{className:'menu',href:`/sumiller.html?r=${enc}&c=${code}`,dataset:{sumiller:'1'}},'¿Qué vino pido? El sumiller te ayuda',h('small',{lang:'en',textContent:'Which wine? Let the sommelier help'}));a.lastChild.style.cssText='display:block;color:var(--mute)';root.insertBefore(a,root.querySelector('.opinion'))}catch{wine=false}};
   /* antes de confirmar: un mensaje, nunca los botones */
   const notice=(text,retry)=>{
     const kids=[h('p',{className:'live',textContent:text})];
@@ -72,6 +77,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
       }
       if(!built)build();
       if(d.label)title.textContent=label=d.label;
+      if(d.sumiller===true)sommelier();
       const open=Object.fromEntries((d.calls||[]).map(c=>[c.kind,c]));
       for(const k of ['camarero','cuenta'])state[k]=open[k]?{...open[k],fresh:false,repeat:false,reminded:state[k]?.reminded||false}:null;
       paint();
