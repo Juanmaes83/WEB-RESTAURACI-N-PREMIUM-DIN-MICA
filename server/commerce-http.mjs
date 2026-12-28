@@ -19,6 +19,7 @@ import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
 import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
+import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
@@ -78,6 +79,7 @@ export async function quotes(req,res){
     if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:env('M07_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='caja-status')return send(res,await cajaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
     if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
@@ -130,6 +132,8 @@ export async function quotes(req,res){
     if(p.body.action==='disco-status')return send(res,{status:200,ok:true,enabled:tocadiscosEnabled()});
     /* Monta tu bol (28/12): dormida salvo BOL_TEST, nunca en Producción */
     if(p.body.action==='bol-status')return send(res,{status:200,ok:true,enabled:bolEnabled()});
+    /* La hamburguesa al scroll (28/12): dormida salvo HAMBURGUESA_TEST, nunca en Producción */
+    if(p.body.action==='hamburguesa-status')return send(res,{status:200,ok:true,enabled:hamburguesaEnabled()});
     /* El pasillo de los recuerdos (28/12): dormido salvo PASILLO_TEST, nunca en Producción */
     if(p.body.action==='pasillo-status')return send(res,{status:200,ok:true,enabled:pasilloEnabled()});
     /* La rueda de los años (28/12, lote F): dormida salvo RUEDA_TEST, nunca en Producción */
@@ -277,6 +281,7 @@ export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_E
 export const katanaEnabled=(e=process.env)=>e.KATANA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const tocadiscosEnabled=(e=process.env)=>e.TOCADISCOS_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const bolEnabled=(e=process.env)=>e.BOL_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const hamburguesaEnabled=(e=process.env)=>e.HAMBURGUESA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const pasilloEnabled=(e=process.env)=>e.PASILLO_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const ruedaEnabled=(e=process.env)=>e.RUEDA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const entradaCuerdaEnabled=(e=process.env)=>e.ENTRADA_CUERDA_TEST==='1'&&e.VERCEL_ENV!=='production';

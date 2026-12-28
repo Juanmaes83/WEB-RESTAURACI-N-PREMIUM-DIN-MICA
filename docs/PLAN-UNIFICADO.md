@@ -2,6 +2,7 @@
 
 > **Para continuar con otra IA, empieza por [`RELEVO-28-12.md`](RELEVO-28-12.md)** (28/12, se mantiene al día).
 >
+> **29/12:** en `main`, dormidos, los lotes A a I (#371 a #378 y #380 a #386). En camino, de uno en uno y en verde: la caja ([#379](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/379)), Monta tu bol ([#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387)) y la carta a pantalla completa ([#388](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/388)). Juan autorizó el 29/12 fusionar dormido en verde sin esperar su OK por pieza. Auditoría de Muse del 29/12, 00:16, registrada en [`BUZON-MUSE.md`](BUZON-MUSE.md). Mapa completo: [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
 > **22/12:** #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09, primer tramo) **fusionadas** (`6aac308`, `bb2ba76`), dormidas. **Qué falta para terminar y para vender:** [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md).
 > **22/12, tarde:** M04 (cierre del alta), M05 desde el alta y M09 **validados en Preview** con datos ficticios ([`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md)). El ensayo encontró 2 fallos de M09 (carta sin pedidos y nombres en inglés), arreglados en la PR del arreglo. M13 (configurador) con la lista única de alérgenos, también validado en Preview (4/4). Interruptores retirados; Producción apagada.
 > **23/12, madrugada (bucle nocturno):** #311 **fusionada** (`717860c`) y #312 reapuntada a `main`. P2 de Stripe en modo de prueba hecho: factura, impago, devolución y cancelación; la renovación mensual queda por ver en Stripe. Registro del bucle: [`BUCLE-NOCHE-23-12.md`](BUCLE-NOCHE-23-12.md).
@@ -356,6 +357,14 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
 
+**28/12, lote F, pieza 3 · La caja que se abre** (rama `escaparates/lote-f3-caja`, en borrador, dormida con `CAJA_TEST`):
+- En «Tu pedido», una caja se llena, se cierra y se abre **solo** cuando el servidor dice «listo». Al recogerse, se la llevan.
+- La hora prevista no la mueve. Si se cancela, la escena se corta. Sin conexión, espera.
+- «Tu pedido» queda también en inglés cuando está despierta.
+- 72 fotogramas propios hechos en Blender, sin IA.
+- Pruebas: 6 de reglas y servidor, 16 en Chromium y 16 en el motor de Safari.
+- Falta: auditoría de Muse y OK visual de Juan. Detalle en [`LA-CAJA-QUE-SE-ABRE.md`](LA-CAJA-QUE-SE-ABRE.md).
+- **En cola, encargo de Juan:** cajas take away de todo tipo (desayuno, pizza, restaurante, asiática) con logo, nombre, datos comerciales, QR y colores. Plan en [`CAJAS-TAKE-AWAY.md`](CAJAS-TAKE-AWAY.md).
 **28/12, lote F, pieza 4 · El sumiller de tres preguntas** (rama `escaparates/lote-f4-sumiller`, en borrador, dormida con `SUMILLER_TEST`):
 - Desde «Tu mesa», o con un QR, tres preguntas y hasta tres vinos de la carta publicada, con sus motivos. Nunca inventa uno.
 - Los agotados salen de la lista del Pedido, que ya existía. No se ha creado otra.
