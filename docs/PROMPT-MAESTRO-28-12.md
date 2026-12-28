@@ -78,6 +78,7 @@ Si dos documentos se contradicen, manda el más reciente. El estado real siempre
 ### Bloque 3 · Encargos nuevos de Juan
 1. **Cajas take away:** desayuno, pizza, restaurante y comida asiática, con logo, nombre, datos comerciales, QR y colores. Necesita Blender.
 2. **El pasillo de los recuerdos.** Aprobado para la cola.
+3. **La hamburguesa al scroll.** Película que se abre en capas con etiquetas. Amplía Class 26. Necesita rodaje propio o permiso para IA. Plan en `docs/LA-HAMBURGUESA-AL-SCROLL.md`, en `escaparates/lote-f4-sumiller`.
 
 ### Bloque 4 · Ideas que quedaron abiertas
 1. **El Hilo de Humo** (H8) y **El Escaparate que Obedece** (E6), del lote 7 de Momentos. Esperan fotos.

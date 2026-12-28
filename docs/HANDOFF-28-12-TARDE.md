@@ -36,7 +36,8 @@ Recuentos leídos el 28/12 por la tarde. Vuelve a mirarlos: `gh pr checks <núme
 4. **F6 · El tocadiscos de las noches.** Cada portada, una noche de Class 23. Empieza en silencio. Al cambiar de disco, parar el anterior y liberar el reproductor. Sin audio se siguen viendo los recuerdos.
 5. **Cajas take away personalizables** (encargo nuevo de Juan). Desayuno, pizza, restaurante y asiática, con logo, nombre, datos comerciales, QR y colores. Plan completo en `docs/CAJAS-TAKE-AWAY.md`, en la rama de F3.
 6. **El pasillo de los recuerdos.** Aprobado por Juan para la cola el 28/12. Otra forma de ver los recuerdos de Class 23. Plan en [`PASILLO-DE-LOS-RECUERDOS.md`](PASILLO-DE-LOS-RECUERDOS.md).
-7. Marketing y empresa: más adelante y nunca en este repositorio.
+7. **La hamburguesa al scroll.** Pedida por Juan el 28/12: película que avanza con el scroll y abre la hamburguesa en capas con etiquetas. Amplía Class 26 sin rehacerlo. Bloqueada por los medios (rodaje propio o permiso para IA). Plan en [`LA-HAMBURGUESA-AL-SCROLL.md`](LA-HAMBURGUESA-AL-SCROLL.md).
+8. Marketing y empresa: más adelante y nunca en este repositorio.
 
 La lista detallada de las piezas está en `docs/LOTES-C-F.md`, en la rama `escaparates/lote-c-taller`.
 
