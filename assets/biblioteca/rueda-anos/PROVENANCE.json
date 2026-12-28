@@ -1,0 +1,14 @@
+{
+ "piezas": {
+  "dial-laton": {
+   "archivo": "dial-laton.webp",
+   "es": "Dial de latón torneado, visto desde arriba, con su sombra (recorte)",
+   "en": "Lathe-turned brass dial seen from above, with its shadow (cut-out)",
+   "sha256": "d03510e79a90778dad94d2781e3ba9d210e8dcfc25cf04e9de8c6995e683ec61",
+   "generacion": {
+    "model": "Python · numpy",
+    "job": "tools/rueda-laton.py"
+   }
+  }
+ }
+}

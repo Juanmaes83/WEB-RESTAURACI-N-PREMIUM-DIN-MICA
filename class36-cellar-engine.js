@@ -254,7 +254,7 @@
     refs.glass.replaceChildren(glassSVG(t));
     refs.tDo.textContent=w.do||t.label;
     refs.tName.textContent=w.name;
-    const meta=[w.vintage,w.grape,w.glass&&`${L.glass} ${w.glass}`,w.bottle&&`${L.bottle} ${w.bottle}`].filter(Boolean);
+    const meta=[w.winery,w.format&&w.format!==75&&`${String(w.format).replace('.',',')} cl`,w.vintage,w.grape,w.glass&&`${L.glass} ${w.glass}`,w.bottle&&`${L.bottle} ${w.bottle}`].filter(Boolean);
     refs.tMeta.textContent=meta.join(' · ');refs.tMeta.hidden=!meta.length;
     const row=(k,v,serving)=>{const d=el('div','bd-price');d.dataset.bdServing=serving;d.append(el('dt','',k),el('dd','',v||L.ask));return d};
     refs.prices.replaceChildren(...[w.glass&&row(L.glass,w.glass,'copa'),w.bottle&&row(L.bottle,w.bottle,'botella')].filter(Boolean));

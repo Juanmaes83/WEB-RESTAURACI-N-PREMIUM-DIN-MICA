@@ -1,0 +1,84 @@
+name: El tocadiscos de las noches
+
+# Lote F, pieza 6 (28/12/2026): los recuerdos de Class 23, cada noche un disco. Dormida salvo TOCADISCOS_TEST (nunca en Producción).
+# Ver docs/EL-TOCADISCOS.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tocadiscos*'
+      - 'dos-idiomas.js'
+      - 'class23-memories-*.js'
+      - 'class4-runtime-guard.js'
+      - 'server/commerce-http.mjs'
+      - 'assets/biblioteca/tocadiscos/**'
+      - 'assets/biblioteca/musica-casa/**'
+      - 'assets/fuentes/**'
+      - 'tests/tocadiscos-e2e.mjs'
+      - '.github/workflows/tocadiscos.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  tocadiscos:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: datos-y-pagina, maquina: ubuntu-24.04, motor: chromium, pruebas: datos sonido manos pagina}
+          - {parte: recuerdos-y-studio, maquina: ubuntu-24.04, motor: chromium, pruebas: studio}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: datos sonido manos pagina}
+    name: tocadiscos (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install --with-deps ${{ matrix.motor }}
+      - name: El tocadiscos de las noches · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/tocadiscos
+        run: node --import ./tests/support/local-resources.mjs tests/tocadiscos-e2e.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tocadiscos-${{ matrix.parte }}
+          path: tests/screenshots/tocadiscos/
+          retention-days: 7
+          if-no-files-found: ignore

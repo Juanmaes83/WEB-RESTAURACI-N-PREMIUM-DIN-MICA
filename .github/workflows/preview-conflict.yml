@@ -13,6 +13,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   preview:
     runs-on: ubuntu-24.04
@@ -27,7 +32,9 @@ jobs:
       - run: node tests/restaurant-recovery.mjs
       - run: node tests/restaurant-cloud-conflict-unit.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.55.1 gsap@3.13.0
-      - run: npx playwright install --with-deps chromium
+      - run: |
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install --with-deps chromium
       - run: QA_DIR=qa-preview node tests/restaurant-permissions-e2e.mjs
       - id: capture
         run: QA_DIR=qa-preview node tests/restaurant-cloud-conflict-e2e.mjs

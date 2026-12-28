@@ -32,11 +32,33 @@
     croqueta:'La Última Croqueta',mordisco:'Mordisco',antojo:'Antojo',oye:'Se Oye Rico',horas:'Las Horas de la Casa',mantel:'Tirón de Mantel',cuantos:'¿Cuántos Sois?',conserva:'La Conserva',retorno:'El Retorno',cuchara:'La Cuchara',mundo:'Mundo en Miniatura',barra:'Una Barra, Cien Años'};
   const SKINS={clasico:'Pop Clásico',editorial:'Pop Editorial Premium',gourmet:'Editorial Gourmet',noir:'Cine Noir'};
 
+  /* la bodega (Tu bodega desde el móvil): vino, añada, formato y código van por separado; el mismo código puede estar en varias añadas */
+  const WINE={name:['Vino',80],winery:['Bodega',60],do:['Denominación',60],grape:['Uva',80],vintage:['Añada',24],bottle:['Precio por botella',24],glass:['Precio por copa',24],notes:['Notas para la sala',240]};
+  const WINE_TYPES={tinto:'Tinto',blanco:'Blanco',rosado:'Rosado',espumoso:'Espumoso',generoso:'Generoso',dulce:'Dulce',cerveza:'Cerveza'},MAX_WINES=24;
+
   const line=v=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\s]+/g,' ').trim():null;
   const path=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
   const at=(o,...ks)=>ks.reduce((a,k)=>(a[k]=obj(a[k])),o);
   const dishes=s=>list(obj(s.menu).dishes),find=(s,id)=>dishes(s).find(d=>d?.id===id);
   const esOf=s=>obj(obj(obj(s.extensions).i18n).es);
+
+  /* EAN-13, UPC-A (12) y EAN-8 con su dígito de control; UPC-A se guarda como EAN-13. Lo demás no es un código de producto: null */
+  function gtin(raw){
+    let d=String(raw??'').replace(/[\s-]/g,'');if(!/^\d+$/.test(d)||![8,12,13].includes(d.length))return null;if(d.length===12)d='0'+d;
+    let s=0;for(let i=d.length-2,w=3;i>=0;i--,w=4-w)s+=+d[i]*w;return (10-s%10)%10===+d[d.length-1]?d:null;
+  }
+  const wines=s=>list(obj(obj(s.modules).cellar).wines),wineOf=(s,id)=>wines(s).find(w=>w?.id===id);
+  const plain=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+  /* la misma botella: mismo código (o mismo nombre, si falta el código), misma añada y mismo formato */
+  const twin=(ws,w)=>list(ws).find(x=>x&&x.id!==w.id&&(w.gtin&&x.gtin?x.gtin===w.gtin:plain(x.name)===plain(w.name))&&plain(x.vintage)===plain(w.vintage)&&(+x.format||75)===(+w.format||75))||null;
+  const known=(ws,g)=>g?list(ws).filter(w=>w&&w.gtin===g):[];
+  const servings=w=>['copa','botella'].filter(k=>line(w?.[k==='copa'?'glass':'bottle']));
+  const wineField=(f,v)=>{
+    if(f==='type')return Object.hasOwn(WINE_TYPES,v)?v:undefined;
+    if(f==='format'){if(v===''||v==null)return '';const n=Number(v);return n>=10&&n<=1500?Math.round(n*10)/10:undefined}
+    if(f==='gtin')return v===''||v==null?'':gtin(v)||undefined;
+    const t=Object.hasOwn(WINE,f)?WINE[f]:null,x=line(v??'');return !t||x==null||x.length>t[1]||(f==='name'&&!x)?undefined:x;
+  };
 
   /* lo que hoy enseña la web */
   function text(s,id){
@@ -58,6 +80,10 @@
       case 'plato.agotado':return d?offList(s).includes(c.id):null;
       case 'plato.foto':return d?{cloudPath:line(d.cloudPath)||'',...(d.depthCarousel?.asset?{asset:d.depthCarousel.asset}:{})}:null;
       case 'plato':return d?{dish:clone(d),at:dishes(s).indexOf(d),es:clone(obj(esOf(s).dishes)[c.id])||null,off:offList(s).includes(c.id)}:null;
+      case 'vino':{const w=wineOf(s,c.id);return w?{wine:clone(w),at:wines(s).indexOf(w),off:offList(s).filter(x=>x.startsWith(`bodega:${c.id}:`)),on:obj(mod.cellar).enabled===true}:null}
+      case 'vino.dato':{const w=wineOf(s,c.id);return w?(c.f==='format'?+w.format||'':line(w[c.f])||(c.f==='type'?'tinto':'')):null}
+      case 'vino.agotado':return wineOf(s,c.id)?offList(s).includes(`bodega:${c.id}:${c.f}`):null;
+      case 'bodega':return obj(mod.cellar).enabled===true;
       case 'orden':return dishes(s).map(x=>x.id);
       case 'foto':return {cloudPath:line(obj(obj(s.media)[c.id]).cloudPath)||'',type:obj(obj(s.media)[c.id]).type||'image'};
       case 'horario':return schedule(obj(mod.momentos).schedule);
@@ -69,13 +95,14 @@
     }
     return null;
   }
-  const need=c=>c.k==='plato'&&c.v===null?'delete':c.k==='texto'?TEXTS[c.id]?.[2]||'none':['color','resenas'].includes(c.k)?'settings':'draft';
+  const need=c=>(c.k==='plato'||c.k==='vino')&&c.v===null?'delete':c.k==='texto'?TEXTS[c.id]?.[2]||'none':['color','resenas'].includes(c.k)?'settings':'draft';
 
   /* valida lo que llega de fuera: devuelve el cambio limpio o {error} */
   function clean(raw,{project=''}={}){
     const c=obj(raw),bad=error=>({error}),id=typeof c.id==='string'?c.id:'',out=v=>({k:c.k,...(c.id!=null?{id}:{}),...(c.f?{f:c.f}:{}),v,was:clone(c.was),...(c.reviewed===true?{reviewed:true}:{})});
     const own=p=>p===''||(typeof p==='string'&&p.split('/').length===2&&p.split('/')[0]===project&&UUID.test(p.split('/')[1]));
     if(String(c.k).startsWith('plato')&&!DISH.test(id))return bad('plato');
+    if(String(c.k).startsWith('vino')&&!DISH.test(id))return bad('vino');
     switch(c.k){
       case 'texto':{const t=Object.hasOwn(TEXTS,id)?TEXTS[id]:null,v=line(c.v);if(!t||v==null||v.length>t[1])return bad('texto');return id==='brand.name'&&!v?bad('nombre'):out(v)}
       case 'color':return /^#[0-9a-f]{6}$/i.test(c.v)?out(c.v.toLowerCase()):bad('color');
@@ -86,6 +113,11 @@
       case 'plato':{if(c.v===null)return out(null);const n=line(c.v?.dish?.name),p=line(c.v?.dish?.price)||'';if(!n||n.length>80||p.length>24)return bad('nombre');
         /* un plato nuevo nace oculto y sin alérgenos: no se enseña hasta que una persona los escriba */
         return {...out({dish:{id,name:n,price:p,short:'',meta:'',image:'',ingredients:'',origin:'',technique:'',pairing:'',note:'',allergens:'',enabled:false},at:9999}),was:null}}
+      case 'vino':{if(c.v===null)return out(null);const w={id};for(const f of ['name','winery','type','do','grape','vintage','format','gtin','bottle','glass','notes']){const v=wineField(f,obj(obj(c.v).wine)[f]??(f==='type'?'tinto':''));if(v===undefined)return bad(f==='name'?'nombre-vino':f==='gtin'?'codigo':'texto');if(v!=='')w[f]=v}
+        return {...out({wine:w,at:9999,off:[]}),was:null}}
+      case 'vino.dato':{const v=wineField(c.f,c.v);return v===undefined?bad(c.f==='name'?'nombre-vino':c.f==='gtin'?'codigo':'texto'):out(v)}
+      case 'vino.agotado':return typeof c.v==='boolean'&&['copa','botella'].includes(c.f)?out(c.v):bad('valor');
+      case 'bodega':return typeof c.v==='boolean'?out(c.v):bad('valor');
       case 'orden':return Array.isArray(c.v)&&c.v.length<=400&&c.v.every(x=>DISH.test(x))&&new Set(c.v).size===c.v.length?out([...c.v]):bad('orden');
       case 'foto':return Object.hasOwn(SLOTS,id)&&own(c.v?.cloudPath)&&c.v.cloudPath?out({cloudPath:c.v.cloudPath,type:'image'}):bad('foto');
       case 'horario':{const v=obj(c.v);try{new Intl.DateTimeFormat('en-US',{timeZone:line(v.tz)||'Europe/Madrid'})}catch{return bad('horario')}return out(schedule(v))}
@@ -118,6 +150,12 @@
       case 'plato':{const m=at(s,'menu');m.dishes=dishes(s).filter(x=>x.id!==c.id);
         if(c.v){m.dishes.splice(Math.min(Math.max(0,c.v.at|0),m.dishes.length),0,clone(c.v.dish));if(c.v.es)at(s,'extensions','i18n','es','dishes')[c.id]=clone(c.v.es);setOff(c.id,!!c.v.off)}
         else{setOff(c.id,false);const e=obj(obj(lang.es).dishes);if(e[c.id])delete e[c.id]}break}
+      case 'vino':{const m=at(s,'modules','cellar'),pre=`bodega:${c.id}:`;m.wines=wines(s).filter(x=>x?.id!==c.id);if(c.v)m.wines.splice(Math.min(Math.max(0,c.v.at|0),m.wines.length),0,clone(c.v.wine));
+        const off=offList(s).filter(x=>!x.startsWith(pre)),back=c.v?list(c.v.off):[];if(off.length!==offList(s).length||back.length)at(s,'modules','order').unavailable=[...off,...back];
+        if(c.v?.on===true&&m.wines.length>1)m.enabled=true;if(!c.v&&m.wines.length<2)m.enabled=false;break}   /* con menos de dos no hay estantería que enseñar */
+      case 'vino.dato':{const w=wineOf(s,c.id);if(!w)return false;if(c.v===''&&c.f!=='name')delete w[c.f];else w[c.f]=c.v;break}
+      case 'vino.agotado':if(!wineOf(s,c.id))return false;setOff(`bodega:${c.id}:${c.f}`,c.v);break;
+      case 'bodega':at(s,'modules','cellar').enabled=c.v;break;
       case 'orden':{const m=at(s,'menu'),pos=new Map(c.v.map((id,i)=>[id,i]));m.dishes=dishes(s).map((x,i)=>[pos.get(x.id)??1e6+i,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);break}
       case 'foto':{const m=at(s,'media',c.id);resize(c.id);if(c.v.cloudPath)m.cloudPath=c.v.cloudPath;else delete m.cloudPath;m.type=c.v.type||'image';m.local=false;break}
       case 'horario':at(s,'modules','momentos').schedule=clone(c.v);break;
@@ -130,7 +168,7 @@
     }
     return true;
   }
-  const eq=(c,a,b)=>c.k==='plato'?same(a&&a.dish,b&&b.dish):same(a,b);
+  const eq=(c,a,b)=>c.k==='plato'?same(a&&a.dish,b&&b.dish):c.k==='vino'?same(a&&a.wine,b&&b.wine):same(a,b);
 
   /* un envío entero: o entra todo o no entra nada. trusted = deshacer, con valores del propio registro */
   function plan(snapshot,changes,{role,recent=false,project='',trusted=false}={}){
@@ -141,12 +179,14 @@
       const c=trusted?clone(raw):clean(raw,{project});if(c.error)return no(422,c.error,{change:{k:raw?.k,id:raw?.id,f:raw?.f}});
       const perm=need(c);if(!can(role,perm))return no(403,'role');if(perm==='delete'&&!recent)return no(403,'verificar');
       const now=read(s,c);
-      if(now===null&&!(c.k==='plato'&&c.v)){conflicts.push({k:c.k,id:c.id,f:c.f,mine:c.v,theirs:null,gone:true});continue}
+      if(now===null&&!((c.k==='plato'||c.k==='vino')&&c.v)){conflicts.push({k:c.k,id:c.id,f:c.f,mine:c.v,theirs:null,gone:true});continue}
       if(eq(c,now,c.v))continue;
       if(!eq(c,now,c.was)){conflicts.push({k:c.k,id:c.id,f:c.f,mine:c.v,theirs:now});continue}
       if(c.k==='plato'&&c.v===null&&dishes(s).length<=MIN_DISHES)return no(422,'minimo');
       if(c.k==='plato.visible'&&c.v&&!dishText(s,c.id,'allergens'))return no(422,'alergenos',{change:{k:c.k,id:c.id}});
-      const name=c.id!=null&&c.k.startsWith('plato')?dishText(s,c.id,'name')||line(c.v?.dish?.name)||'':'';
+      if(c.k==='vino'&&c.v&&!trusted){if(wines(s).length>=MAX_WINES)return no(422,'bodega-llena');if(twin(wines(s),c.v.wine))return no(422,'repetido',{change:{k:c.k,id:c.id}})}
+      if(c.k==='bodega'&&c.v&&wines(s).filter(w=>line(w?.name)).length<2)return no(422,'bodega-pocas');
+      const name=c.k.startsWith('vino')?line(wineOf(s,c.id)?.name)||line(c.v?.wine?.name)||'':c.id!=null&&c.k.startsWith('plato')?dishText(s,c.id,'name')||line(c.v?.dish?.name)||'':'';
       apply(s,c);done.push({...c,was:now,...(name?{name}:{})});
     }
     if(conflicts.length)return no(409,'conflicto',{conflicts});
@@ -180,11 +220,14 @@
       case 'plato.visible':return c.v?`${n}: ahora está en la carta`:`${n}: ya no está en la carta`;
       case 'plato.agotado':return c.v?`${n}: agotado`:`${n}: vuelve a estar disponible`;
       case 'plato.foto':return `Foto de ${n}`;case 'plato':return c.v?`Plato añadido: ${n}`:`Plato eliminado: ${n}`;
+      case 'vino':return c.v?`Botella añadida: ${c.name||'sin nombre'}`:`Botella quitada: ${c.name||'sin nombre'}`;
+      case 'vino.dato':return `${c.f==='type'?'Tipo':c.f==='format'?'Formato':c.f==='gtin'?'Código de barras':WINE[c.f]?.[0]||c.f} de ${c.name||'un vino'}: ${q(c.f==='type'?WINE_TYPES[c.was]:c.f==='format'&&c.was?c.was+' cl':c.was)} → ${q(c.f==='type'?WINE_TYPES[c.v]:c.f==='format'&&c.v?c.v+' cl':c.v)}`;
+      case 'vino.agotado':return `${c.name||'Un vino'} por ${c.f}: ${c.v?'agotado':'vuelve a estar disponible'}`;case 'bodega':return `Bodega en la web: ${c.v?'encendida':'apagada'}`;
       case 'orden':return 'Orden de la carta';case 'foto':return `Foto: ${SLOTS[c.id]}`;case 'horario':return `Horario: ${scheduleText(c.v)||'sin horas'}`;
       case 'momento':return `${PIECES[c.id]}: ${c.v?'encendido':'apagado'}`;case 'viva':return `Carta Viva: ${c.v?'encendida':'apagada'}`;case 'viva.piel':return `Piel de Carta Viva: ${SKINS[c.v]}`;
       case 'hero':return c.v.hero?'Hero de portada elegido':'Portada de siempre';case 'resenas':return `Ficha de Google: ${c.v?'enlazada':'quitada'}`;
     }
     return 'Cambio';
   }
-  return Object.freeze({RECENT,SESSION,MIN_DISHES,ROLE,PERMS,roleOf,can,TEXTS,DISH_TEXT,SLOTS,PIECES,SKINS,DAYS,WEEK,line,text,dishText,schedule,scheduleText,read,need,clean,apply,plan,inverse,view,describe,same,yes});
+  return Object.freeze({WINE,WINE_TYPES,MAX_WINES,gtin,twin,known,servings,wines,RECENT,SESSION,MIN_DISHES,ROLE,PERMS,roleOf,can,TEXTS,DISH_TEXT,SLOTS,PIECES,SKINS,DAYS,WEEK,line,text,dishText,schedule,scheduleText,read,need,clean,apply,plan,inverse,view,describe,same,yes});
 });

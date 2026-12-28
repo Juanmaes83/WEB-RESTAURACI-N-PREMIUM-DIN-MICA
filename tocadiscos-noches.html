@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>El tocadiscos de las noches · ensayo</title>
+<link rel="stylesheet" href="./tocadiscos.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#1a120c;color:#f6efe2;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}#gate{padding:24px;margin:0}header{padding:20px clamp(16px,4vw,34px) 18px}h1{font:600 clamp(1.8rem,5vw,2.8rem)/1.1 "Playfair Display",Georgia,serif;margin:0 0 6px;text-wrap:balance}header p{margin:0;max-width:62ch;color:#d9cbb4}
+.idiomas button{color:#f6efe2!important;border-color:#8d775c!important}.idiomas button[aria-pressed=true]{background:#f6efe2!important;color:#1a120c!important}
+dialog{border:0;border-radius:4px;padding:18px;max-width:min(620px,94vw);max-height:92dvh;background:#f7f2e7;color:#2a1f14}dialog::backdrop{background:rgba(14,7,2,.82)}dialog img{display:block;max-width:100%;max-height:62dvh;margin:0 auto}dialog h2{font:600 1.6rem/1.2 "Playfair Display",Georgia,serif;margin:14px 0 2px}dialog p{margin:0 0 8px}dialog button{font:inherit;font-weight:600;min-height:46px;padding:8px 20px;margin-top:6px;border:1px solid #2a1f14;border-radius:8px;background:none;color:inherit;cursor:pointer}dialog [hidden]{display:none}</style>
+</head>
+<body>
+<!-- F6 · ensayo del tocadiscos con noches INVENTADAS (lote F, 28/12/2026). DORMIDO: solo si disco-status responde encendido (TOCADISCOS_TEST, nunca en Producción).
+     La música es propia de la plataforma (assets/biblioteca/musica-casa). ?n=1 (de 1 a 60) · ?mudo (ninguna con sonido) · ?lang=en -->
+<p id="gate" role="status">…</p>
+<main hidden><header><div id="lang"></div><h1 data-t="El tocadiscos de las noches"></h1><p data-t="Ensayo con un local inventado. Las imágenes son de la biblioteca de la plataforma y la música es propia."></p></header><div id="aqui"></div></main>
+<dialog id="historia" aria-labelledby="ht"><img alt=""><h2 id="ht"></h2><p class="m"></p><p class="x"></p><button type="button" data-t="Cerrar"></button></dialog>
+<script src="./dos-idiomas.js"></script><script src="./tocadiscos.js"></script>
+<script>
+(async()=>{
+  const I=RestaurantIdiomas,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search);
+  I.add({'Esta página no está disponible.':'This page is not available.','Ensayo con un local inventado. Las imágenes son de la biblioteca de la plataforma y la música es propia.':'Rehearsal with an invented restaurant. The images come from the platform library and the music is our own.','Cerrar':'Close'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'disco-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+  if(!on){const s=()=>{$('#gate').textContent=I.t('Esta página no está disponible.')};$('main').remove();$('#historia').remove();s();I.onChange(s);root.dataset.disco='off';return}
+  const V='assets/immersive-visit/',O='assets/biblioteca/momentos-oficio/',N='assets/momentos/',B=[
+    ['inauguracion',V+'fachada.webp',['La noche que abrimos','Opening night'],['14 de marzo de 2009','14 March 2009'],['Llovía, y aun así hubo cola en la puerta.','It was raining, and there was still a queue at the door.'],{sound:{track:'sobremesa'},more:5}],
+    ['verano',V+'terraza-noche.webp',['La primera terraza del verano','First terrace of the summer'],['Junio de 2014','June 2014'],['Se cenó hasta que se acabaron las velas.','Dinner lasted until the candles ran out.'],{sound:{track:'terraza'}}],
+    ['barra',V+'marea-barra.webp',['Barra llena un martes','A full bar on a Tuesday'],['Octubre de 2017','October 2017'],['Nadie sabe por qué vino todo el mundo esa noche.','Nobody knows why everyone came that night.'],{sound:{track:'barra'},more:3}],
+    ['boda',O+'terraza-olivo.webp',['La boda bajo el olivo','The wedding under the olive tree'],['Septiembre de 2019','September 2019'],['Ochenta invitados y un solo árbol.','Eighty guests and a single tree.'],{sound:{video:V+'terraza-noche-clip.mp4'}}],
+    ['dos',N+'noche-ancha-4.webp',['Una mesa para dos','A table for two'],['Febrero de 2021','February 2021'],['La primera cena después de muchos meses cerrados.','The first dinner after many months closed.']],
+    ['nota','',['Lo que nos escribieron','What they wrote to us'],['Nochevieja de 2022','New Year’s Eve 2022'],['«Entramos a tomar una y nos fuimos con el desayuno.»','“We came in for one drink and left after breakfast.”']],
+    ['sala',V+'sala.webp',['La sala, a las once','The dining room, at eleven'],['Una noche cualquiera','Any given night'],['La hora buena.','The good hour.'],{sound:{track:'sobremesa'}}]];
+  const n=Math.max(1,Math.min(60,+q.get('n')||B.length)),items=()=>{const e=I.lang()==='en'?1:0;return Array.from({length:n},(_,i)=>{const [id,src,ti,da,tx,x]=B[i%B.length],k=Math.floor(i/B.length);return {id:id+(k?'-'+k:''),src,title:ti[e]+(k?' '+(k+1):''),meta:da[e],text:tx[e],sample:!!src,more:1,...x,...(q.has('mudo')?{sound:null}:{})}})};
+  $('#gate').remove();$('main').hidden=false;$('#lang').append(I.picker());const say=()=>document.querySelectorAll('[data-t]').forEach(x=>{x.textContent=I.t(x.dataset.t)});I.onChange(say);say();
+  const D=$('#historia');D.querySelector('button').onclick=()=>D.close();
+  const open=(it,b)=>{const im=D.querySelector('img');im.hidden=!it.src;if(it.src)im.src=it.src;$('#ht').textContent=it.title;D.dataset.id=it.id;D.querySelector('.m').textContent=it.meta;D.querySelector('.x').textContent=it.text;D.onclose=()=>b.focus({preventScroll:true});D.showModal()};
+  let deck=null;const put=()=>{const s=deck?.state();deck?.destroy();deck=window.disco=RestaurantTocadiscos.render(items(),{open});$('#aqui').append(deck.node);if(s?.at)deck.pick(s.at)};put();let l=I.lang();I.onChange(()=>{if(I.lang()!==l){l=I.lang();put()}});root.dataset.disco='awake';
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ on:
       - 'class34-turntable-*.js'
       - 'class32-order-*.js'
       - 'styles-v34.css'
+      - 'the-table.css'
       - 'presets/MAREA-TURNTABLE.json'
       - 'tests/class34-*.mjs'
       - '.github/workflows/class34-turntable.yml'
@@ -15,6 +16,11 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
 
 jobs:
   class34:
@@ -37,6 +43,7 @@ jobs:
         run: |
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save playwright@1.55.0
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
           npx playwright install --with-deps chromium
       - name: Turntable gate
         run: node tests/class34-turntable-e2e.mjs

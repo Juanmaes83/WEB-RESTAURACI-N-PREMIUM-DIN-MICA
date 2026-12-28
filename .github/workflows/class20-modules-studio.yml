@@ -16,6 +16,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   integration:
     runs-on: ubuntu-latest
@@ -29,7 +34,9 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-flotante-chromium
-      - run: npx playwright install --with-deps chromium
+      - run: |
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install --with-deps chromium
       - run: node scripts/build-module-styles.mjs && git diff --exit-code styles-v20-public.css
       - run: node tests/class16-location-maps-contract.mjs && node tests/class17-social-reputation-contract.mjs && node tests/class18-whatsapp-contact-contract.mjs
       - run: node tests/class19-motion-library-e2e.mjs
