@@ -32,13 +32,14 @@ if(part('datos')){
     assert.equal(C.zoom(8,2,0),8);assert.ok(Math.abs(C.zoom(8,2,1)-2)<1e-9);assert.ok(Math.abs(C.zoom(8,2,.5)-4)<1e-9);
   });
   await ok('biblioteca · cada foto y cada sonido está guardado, catalogado y con su procedencia',()=>{
-    const cat=JSON.parse(fs.readFileSync('assets/biblioteca/catalogo.json','utf8')),html=fs.readFileSync('momentos-antojo.html','utf8');
+    const cat=JSON.parse(fs.readFileSync('assets/biblioteca/catalogo.json','utf8')),html=fs.readFileSync('momentos-antojo.html','utf8'),katana=fs.readFileSync('katana-viva.js','utf8');
     for(const [dir,list] of [['momentos-antojo',cat.familias['momentos-antojo']],['sonidos',cat.sonidos]]){
       const base=`assets/biblioteca/${dir}/`,pz=Object.values(JSON.parse(fs.readFileSync(base+'PROVENANCE.json','utf8')).piezas),disk=fs.readdirSync(base).filter(f=>!/^PROVENANCE/.test(f)).sort();
       assert.deepEqual(pz.map(p=>p.archivo).sort(),disk);assert.deepEqual(list.map(x=>x.file.slice(base.length)).sort(),disk);
       for(const p of pz){assert.equal(crypto.createHash('sha256').update(fs.readFileSync(base+p.archivo)).digest('hex'),p.sha256,p.archivo);assert.ok(p.es&&p.en&&p.generacion.model&&p.generacion.job&&p.generacion.prompt,p.archivo);assert.match(p.archivo,/^[a-z0-9]+(-[a-z0-9]+)*\.(webp|mp3)$/)}
     }
-    for(const s of cat.sonidos)assert.ok(html.includes(s.file.split('/').at(-1)),s.file);
+    /* ningún sonido suelto: lo usa este lote o Katana Viva */
+    for(const s of cat.sonidos)assert.ok([html,katana].some(x=>x.includes(s.file.split('/').at(-1))),s.file);
   });
 }
 
