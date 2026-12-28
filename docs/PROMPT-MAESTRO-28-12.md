@@ -53,7 +53,7 @@ Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con
 | F1 | Pregúntale a tu restaurante | #377 | `escaparates/lote-f1-tu-semana` | 83 de 83 |
 | F2 | El carné vivo | #378 | `escaparates/lote-f2-carne` | 83 de 83 |
 | F3 | La caja que se abre | #379 | `escaparates/lote-f3-caja` | 86 de 86 |
-| F4 | El sumiller de tres preguntas | ver GitHub | `escaparates/lote-f4-sumiller` | 12 de reglas y 22 en Chromium en local |
+| F4 | El sumiller de tres preguntas | #380 | `escaparates/lote-f4-sumiller` | 12 de reglas y 22 en Chromium en local |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -66,7 +66,7 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 1 · Cerrar lo que está en borrador
 
-**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne las nueve piezas (PR #372 a #380), encendidas solo en su Preview.
+**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne las nueve piezas (PR #372 a #381), encendidas solo en su Preview.
 
 - La página de entrada es `revision.html`: qué mirar en cada pieza, y un botón que copia la respuesta de Juan para pegársela a Claude.
 - Esa rama **no se fusiona**. Cada pieza va a `main` por su propio PR. Si cambia un PR, se trae a la rama y se vuelve a subir.
@@ -75,7 +75,7 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 1. Que Juan pulse «Re-run failed jobs» en #376, y en #375 si el cancelado sigue rojo. Claude no lanza Actions a mano.
 2. Leer si Muse ha dejado auditorías nuevas, aplicarlas y anotarlas en `docs/BUZON-MUSE.md`. Están en un documento de Google cuyo enlace da Juan. Si no se puede leer, se dice y la auditoría no se da por aplicada.
-3. Fusionar de una en una, **solo** con Muse apto, el OK visual de Juan y todo en verde.
+3. Fusionar de una en una, **solo** con el OK visual de Juan y todo en verde. Juan decidió el 28/12 **no esperar a Muse** para estas piezas.
    - Orden: primero #372 y #373, después #374 y luego el resto.
    - Tras cada fusión: traer `main` a la siguiente rama, resolver los documentos comunes y apagar su variable de Preview.
 
@@ -83,15 +83,24 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 1. **F4 · El sumiller de tres preguntas.** Construido y probado, en borrador, dormido con `SUMILLER_TEST`. Falta Muse y el OK visual de Juan. Detalle en `docs/EL-SUMILLER.md`.
    - Decisión: no hay un campo «agotado» nuevo en el vino. Manda la lista del Pedido (`modules.order.unavailable`), por copa y por botella.
-2. **F5 · La rueda de los años.** Sin empezar.
-   - Fotos autorizadas por año, en Historia, con selector y lista además del giro.
-   - Sin año no se inventa una fecha.
-   - Se maneja con teclado.
-3. **F6 · El tocadiscos de las noches.** Sin empezar.
+2. **F5 · La rueda de los años.** Construida y probada, en el PR #381, dormida con `RUEDA_TEST`. Va sobre la rama del lote B: cuando #372 esté en `main`, su PR pasa a apuntar a `main`. Falta el OK visual de Juan. Detalle en `docs/LA-RUEDA-DE-LOS-ANOS.md`, en `escaparates/lote-f5-rueda`.
+   - Las presentaciones nuevas de Recuerdos se eligen con un solo campo, `modules.memories.extra`. El tocadiscos y el pasillo usan el mismo.
+3. **F6 · El tocadiscos de las noches.** En marcha.
    - Cada portada es una noche de Class 23.
    - Empieza en silencio.
    - Al cambiar de disco se para el anterior y se libera el reproductor.
    - Sin audio, los recuerdos se siguen viendo.
+4. **Tu bodega desde el móvil.** Idea de Juan del 28/12, aprobada para después del tocadiscos. Sin empezar.
+   - **Qué es:** el profesional, con su cuenta y su móvil, mete sus vinos sin teclear. Tres entradas:
+     1. **Código de barras:** si la botella ya está en su bodega, se abre. Si no, el código queda guardado con la ficha nueva.
+     2. **Foto de la etiqueta:** se leen nombre, D.O., añada y uva, y se propone la ficha.
+     3. **De golpe o a mano:** su Excel o CSV, una foto de su carta de vinos, o escribiéndolo.
+   - **Dónde va:** el Studio móvil (`studio-movil.mjs`), con su sesión y sus permisos. Escribe en `modules.cellar`, la misma bodega que usan la web, el Pedido y el sumiller. No hay una bodega nueva.
+   - **Qué se reutiliza:** el lector de fotos de M04 (`commerce/menu-ocr.mjs`), su borrador con revisión (`commerce/menu-draft.mjs`), las fotos del Studio móvil (`studio-movil-fotos.mjs`) y la única lista de agotados.
+   - **Qué falta construir:** el lector de códigos (el del navegador donde exista y una librería propia, servida desde casa, para el iPhone); el tope de 24 vinos, que se queda corto; importar Excel o CSV; y los campos de código, lote y, más adelante, existencias.
+   - **Lo que no se promete:** el código de barras identifica el producto, no la añada ni la trazabilidad. La trazabilidad es el **lote** impreso en la botella, que se lee o se escribe aparte. No contamos con una base pública y gratuita con todos los vinos.
+   - **Reglas:** nada se publica sin que el profesional lo revise. Lo que no se lee bien se marca y no se inventa. El precio lo pone siempre el local. Una etiqueta es una marca de otro: su foto se usa solo para la ficha de ese vino.
+   - **Orden:** 1) escanear, foto y revisión; 2) Excel y carta de vinos; 3) existencias y lotes.
 
 Encargo detallado de cada pieza: `docs/LOTES-C-F.md`, en `escaparates/lote-c-taller`.
 
@@ -382,7 +391,7 @@ Toda pieza nueva se tiene que sentir de la plataforma, no de la referencia:
 
 ## 7. Reglas que no se negocian
 
-- Nada se fusiona sin Muse apto, el OK visual de Juan y todas las comprobaciones en verde.
+- Nada se fusiona sin el OK visual de Juan y todas las comprobaciones en verde. El 28/12 Juan quitó la espera a Muse para los lotes B a F; si Muse deja una auditoría, se aplica igual.
 - No se tocan Producción, migraciones de Producción, secretos, cobros, envíos ni datos reales.
 - Sin `git push --force`, `git stash` a secas ni `git add -A`, y sin lanzar Actions a mano.
 - Nunca `npm install` dentro de un worktree.
