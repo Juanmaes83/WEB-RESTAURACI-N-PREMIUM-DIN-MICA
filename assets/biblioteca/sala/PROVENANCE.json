@@ -1,0 +1,17 @@
+{
+ "descripcion": "Pared del letrero de «La pantalla del local» (lote E, 28/12/2026): calculada con código propio. Sin IA y sin fotos de terceros.",
+ "herramientas": "tools/materiales-sala.py (numpy)",
+ "piezas": {
+  "pared": {
+   "archivo": "pared.webp",
+   "es": "Pared de revoco a la llana con luz rasante",
+   "en": "Trowelled plaster wall in raking light",
+   "bytes": 606468,
+   "sha256": "3aae520ee484fcf8246a718615bc743748e24b9ef120eeb12dd1396a0994c5bd",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/materiales-sala.py"
+   }
+  }
+ }
+}

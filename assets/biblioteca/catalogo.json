@@ -7281,6 +7281,19 @@
     "modelo": "gpt_image_2",
     "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
    }
+  ],
+  "sala": [
+   {
+    "id": "sala-pared",
+    "es": "Pared de revoco a la llana con luz rasante",
+    "en": "Trowelled plaster wall in raking light",
+    "file": "assets/biblioteca/sala/pared.webp",
+    "sha256": "3aae520ee484fcf8246a718615bc743748e24b9ef120eeb12dd1396a0994c5bd",
+    "origen": "biblioteca",
+    "job": "tools/materiales-sala.py",
+    "modelo": "código propio",
+    "procedencia": "assets/biblioteca/sala/PROVENANCE.md"
+   }
   ]
  },
  "sonidos": [

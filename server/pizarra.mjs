@@ -26,7 +26,7 @@ export function pizarraService({rpc,restaurantId,now=()=>new Date()}){
       const b=await rpc('restaurant_board_read',{p_project:id});
       if(!b?.published)return {status:404,ok:false,reason:'unpublished'};
       const live=!!b.menu&&b.day===today(b.tz,now());
-      return {status:200,ok:true,menu:live?D.normMenu(b.menu):null,revision:live?b.revision:0,updatedAt:live?b.updatedAt:null};
+      return {status:200,ok:true,menu:live?D.normMenu(b.menu):null,revision:live?b.revision:0,updatedAt:live?b.updatedAt:null,...(live?{day:b.day,tz:b.tz}:{})};
     },
     async role(user){
       const roles=await rpc('staff_actor',{p_restaurant:id,p_user:user.id})||{};

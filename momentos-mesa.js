@@ -16,18 +16,20 @@
     bar.append(ctas(o.cta,o.action),stamp);stage.append(c,sr,bar);section.classList.add('mo-pizarra');section.replaceChildren(stage);
     let menu=D.normMenu(o.menu),im={},W=0,H=0,R=1,rows=new Map(),queue=[],op=null,pen=null,dust=[],ghosts=[],board=null,grain=null,speed=1,on=false,started=false,seen=false,stat={written:0,erased:0,struck:0};
     const font=(k,px)=>`400 ${px}px "Caveat Brush","Segoe Print",cursive`;
+    /* o.words traduce lo que no escribe el dueño y o.full ocupa todo el ancho (la pantalla del local, 28/12); sin ellas, como siempre */
+    const w=o.words||(x=>x),lines=()=>D.menuLines(menu).map(l=>l.kind==='head'?{...l,text:w(l.text)}:l);
     function html(){
-      sr.replaceChildren();const ls=D.menuLines(menu);let ul=null;
+      sr.replaceChildren();const ls=lines();let ul=null;
       for(const l of ls){if(l.kind==='title'){sr.append(el('h2','',l.text));ul=null}else if(l.kind==='head'){sr.append(el('h3','',l.text));ul=el('ul');sr.append(ul)}
-        else if(l.kind==='dish'){const li=el('li','',l.text+(l.off?' (agotado)':''));ul?.append(li)}else sr.append(el('p','',l.kind==='price'?`Precio del menú: ${l.text}`:l.text))}
+        else if(l.kind==='dish'){const li=el('li','',l.text+(l.off?` (${w('agotado')})`:''));ul?.append(li)}else sr.append(el('p','',l.kind==='price'?`${w('Precio del menú')}: ${l.text}`:l.text))}
     }
     /* lo que tapan la barra de la web y los botones: ahí no se escribe */
     let inset=[0,0];
     const free=()=>{const s=stage.getBoundingClientRect(),b=bar.getBoundingClientRect(),t=parseFloat(root.getComputedStyle(section).getPropertyValue('--mo-top'))||0;return [t?t+14:0,b.height?Math.round(s.bottom-b.top+8):0]};
     /* sitio de cada renglón: la unidad sale del alto libre y, si un nombre es largo, solo encoge ese */
     function arrange(){
-      const ls=D.menuLines(menu),wide=W>860,x0=wide?Math.max(56,W*.1):26,maxW=wide?Math.min(W*.52,720):W-52,top=Math.max(wide?H*.1:Math.max(64,H*.09),inset[0]),bot=Math.max(wide?H*.1:Math.max(92,H*.13),inset[1])+(ls[ls.length-1]?.kind==='price'?H*.03:0);   /* el óvalo del precio baja más que su letra */
-      const gap={title:0,head:.42,dish:0,price:.42,note:.42},units=ls.reduce((s,l)=>s+SIZE[l.kind]*1.06+gap[l.kind],0),u=Math.min((H-top-bot)/units,wide?50:38);
+      const ls=lines(),wide=W>860,x0=wide?Math.max(56,W*.1):26,maxW=o.full?W-x0*2:wide?Math.min(W*.52,720):W-52,top=o.full?H*.055:Math.max(wide?H*.1:Math.max(64,H*.09),inset[0]),bot=(o.full?H*.06:Math.max(wide?H*.1:Math.max(92,H*.13),inset[1]))+(ls[ls.length-1]?.kind==='price'?H*.03:0);   /* el óvalo del precio baja más que su letra */
+      const gap={title:0,head:.42,dish:0,price:.42,note:.42},units=ls.reduce((s,l)=>s+SIZE[l.kind]*1.06+gap[l.kind],0),u=Math.min((H-top-bot)/units,o.full?H/14:wide?50:38);
       const m=cv(4,4).getContext('2d');let y=top;const out=[];
       for(const l of ls){let px=u*SIZE[l.kind];y+=gap[l.kind]*u;const step=px*1.06;m.font=font(l.kind,px);const w=m.measureText(l.text).width;if(w>maxW*.96)px*=maxW*.96/w;
         const ind=l.kind==='dish'?u*.55:l.kind==='price'?u*.5:0;out.push({...l,px,x:x0+ind+(l.kind==='title'?0:(hash(l.key)%7-3)*.8),y:y+step/2,tilt:((hash(l.key)>>>4)%9-4)*.0016,step});y+=step}

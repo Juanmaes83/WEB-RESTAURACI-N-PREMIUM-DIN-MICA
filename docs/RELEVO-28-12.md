@@ -47,7 +47,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | En estudio | Construir, probar y abrir PR en borrador |
 | **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
-| **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
+| **E** · La Pantalla del Local y Mientras Esperas | Construido y probado, en PR en borrador desde `escaparates/lote-e-sala` | Muse, OK visual de Juan y comprobaciones en verde. Detalle en [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md) |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 

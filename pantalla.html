@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0c0a09">
+<title>La pantalla del local</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Caveat+Brush&family=Instrument+Sans:wght@400..600&family=Playfair+Display:wght@400..700&display=swap">
+<link rel="stylesheet" href="./momentos.css">
+<link rel="stylesheet" href="./sala.css">
+</head>
+<body class="pl">
+<!-- Lote E (28/12/2026): la carta publicada y la pizarra de hoy en la tele del local. Sin ?r= es un ensayo con datos FICTICIOS.
+     DORMIDA: solo funciona si /api/quotes responde sala-status enabled:true (SALA_TEST=1, nunca en Producción). Ver docs/SALA-Y-ESPERA.md -->
+<p class="pl-puerta" id="puerta" role="status">Cargando…</p>
+<main id="tele" hidden></main>
+<script src="./dos-idiomas.js"></script>
+<script type="module" src="./pantalla-local.mjs"></script>
+</body>
+</html>
