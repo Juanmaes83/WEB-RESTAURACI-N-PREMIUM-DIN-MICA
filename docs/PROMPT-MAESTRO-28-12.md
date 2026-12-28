@@ -16,7 +16,7 @@ Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con
 
 - Repositorio público: `https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`
 - Rama para empezar: `escaparates/lote-f4-sumiller`
-- `main` está en `7ab8b9d`. Lo nuevo de los lotes B a F está en ramas propias, sin fusionar.
+- `main` va recibiendo los lotes B a F de uno en uno. Lo que ya ha entrado está en la tabla del punto 2.
 
 **Qué es:** una plataforma que crea la web, la carta, el QR, los pedidos, las reservas y el club de un restaurante.
 
@@ -41,19 +41,23 @@ Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con
 - Class 43 · Visita inmersiva por zonas.
 - Lote A: vídeo de tus platos y la reseña en escena.
 
-**Construido, en borrador y dormido.** Estado leído en GitHub el 28/12 por la tarde:
+**Lotes B a F.** Todo dormido. Juan revisó las diez primeras piezas el 28/12, una a una:
 
-| Lote | Qué es | PR | Rama | Comprobaciones |
-|---|---|---|---|---|
-| B | La entrada de la reserva y la cuerda de los recuerdos | #372 | `escaparates/lote-b-entrada-cuerda` | 93 de 93 en `cbe836d` |
-| A, segunda parte | Vídeos para redes: duración, portada y música | #373 | `escaparates/video-redes-musica` | 70 de 70 |
-| C | Taller de Animaciones: plato al óleo y cuadrilla del muro | #374 | `escaparates/lote-c-taller` | 29 de 29 |
-| D | Libro de tu celebración y Tu fiesta, antes de pagarla | #375 | `escaparates/lote-d-celebraciones` | 88 de 89 en `6526c80`; el que falta se canceló al instalar en GitHub |
-| E | La pantalla del local y Mientras esperas | #376 | `escaparates/lote-e-sala` | 1 fallo ajeno: la descarga de GitHub se colgó |
-| F1 | Pregúntale a tu restaurante | #377 | `escaparates/lote-f1-tu-semana` | 83 de 83 |
-| F2 | El carné vivo | #378 | `escaparates/lote-f2-carne` | 83 de 83 |
-| F3 | La caja que se abre | #379 | `escaparates/lote-f3-caja` | 86 de 86 |
-| F4 | El sumiller de tres preguntas | #380 | `escaparates/lote-f4-sumiller` | 12 de reglas y 22 en Chromium en local |
+| Lote | Qué es | PR | Estado |
+|---|---|---|---|
+| B | La entrada de la reserva y la cuerda de los recuerdos | #372 | En `main` (`bbbaca3`). Pidió texturas que se aprecien: van en #383 |
+| A, segunda parte | Vídeos para redes: duración, portada y música | #373 | En `main` (`7e6630f`) |
+| C | Taller de Animaciones: plato al óleo y cuadrilla del muro | #374 | En `main` (`728de86`) |
+| D | Libro de tu celebración y Tu fiesta, antes de pagarla | #375 | En `main` (`8697a85`) |
+| E | La pantalla del local y Mientras esperas | #376 | En `main` (`9f0dbe8`) |
+| F1 | Pregúntale a tu restaurante | #377 | Con su OK. Entra al pasar todo en verde |
+| F2 | El carné vivo | #378 | Con su OK. Entra detrás de #377 |
+| F3 | La caja que se abre | #379 | **Con cambios.** Rehecha con ocho envases. Necesita su OK |
+| F4 | El sumiller de tres preguntas | #380 | **Con cambios.** Corregido: nunca acaba vacío. Necesita su OK |
+| F5 | La rueda de los años | #381 | Con su OK. Entra detrás de #378 |
+| F6 | El tocadiscos de las noches | #382 | Nuevo. Necesita su OK |
+| B, texturas | Algodón, kraft, papel negro, cal y cuerda que se aprecian | #383 | Nuevo. Necesita su OK |
+| G | Tu bodega desde el móvil | #384 | Nuevo. Necesita su OK y 30 botellas de verdad |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -66,14 +70,14 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 1 · Cerrar lo que está en borrador
 
-**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne las nueve piezas (PR #372 a #381), encendidas solo en su Preview.
+**Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne todas las piezas (PR #372 a #384), encendidas solo en su Preview.
 
 - La página de entrada es `revision.html`: qué mirar en cada pieza, y un botón que copia la respuesta de Juan para pegársela a Claude.
 - Esa rama **no se fusiona**. Cada pieza va a `main` por su propio PR. Si cambia un PR, se trae a la rama y se vuelve a subir.
 - Al juntarlas, tres archivos chocan siempre: `docs/RELEVO-28-12.md` y `docs/PLAN-UNIFICADO.md` (se suman), y `assets/biblioteca/catalogo.json` (se rehace con el script). En `server/commerce-http.mjs` hay que comprobar que ninguna acción quede dos veces: la primera tapa a la segunda.
 
 
-1. Que Juan pulse «Re-run failed jobs» en #376, y en #375 si el cancelado sigue rojo. Claude no lanza Actions a mano.
+1. Claude no lanza Actions a mano sin permiso de Juan. El rojo que se repetía venía de descargas del sistema que se colgaban 10 minutos. Desde #377 se cortan a los 20 segundos y se reintentan solas.
 2. Leer si Muse ha dejado auditorías nuevas, aplicarlas y anotarlas en `docs/BUZON-MUSE.md`. Están en un documento de Google cuyo enlace da Juan. Si no se puede leer, se dice y la auditoría no se da por aplicada.
 3. Fusionar de una en una, **solo** con el OK visual de Juan y todo en verde. Juan decidió el 28/12 **no esperar a Muse** para estas piezas.
    - Orden: primero #372 y #373, después #374 y luego el resto.
@@ -81,16 +85,21 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 2 · Terminar el Lote F
 
-1. **F4 · El sumiller de tres preguntas.** Construido y probado, en borrador, dormido con `SUMILLER_TEST`. Falta Muse y el OK visual de Juan. Detalle en `docs/EL-SUMILLER.md`.
+1. **F4 · El sumiller de tres preguntas.** Construido y probado, en borrador, dormido con `SUMILLER_TEST`. Corregido tras la revisión de Juan: siempre recomienda una botella de la bodega publicada o manda al sumiller de sala. Falta su nuevo OK. Detalle en `docs/EL-SUMILLER.md`.
    - Decisión: no hay un campo «agotado» nuevo en el vino. Manda la lista del Pedido (`modules.order.unavailable`), por copa y por botella.
-2. **F5 · La rueda de los años.** Construida y probada, en el PR #381, dormida con `RUEDA_TEST`. Va sobre la rama del lote B: cuando #372 esté en `main`, su PR pasa a apuntar a `main`. Falta el OK visual de Juan. Detalle en `docs/LA-RUEDA-DE-LOS-ANOS.md`, en `escaparates/lote-f5-rueda`.
+2. **F5 · La rueda de los años.** Construida y probada, en el PR #381, dormida con `RUEDA_TEST`. Con el OK visual de Juan. Detalle en `docs/LA-RUEDA-DE-LOS-ANOS.md`, en `escaparates/lote-f5-rueda`.
    - Las presentaciones nuevas de Recuerdos se eligen con un solo campo, `modules.memories.extra`. El tocadiscos y el pasillo usan el mismo.
-3. **F6 · El tocadiscos de las noches.** En marcha.
+3. **F6 · El tocadiscos de las noches.** Construido y probado, en el PR #382, dormido con `TOCADISCOS_TEST`. Falta el OK visual de Juan, con sonido. Que cada local suba su propia música necesita una migración de Producción.
    - Cada portada es una noche de Class 23.
    - Empieza en silencio.
    - Al cambiar de disco se para el anterior y se libera el reproductor.
    - Sin audio, los recuerdos se siguen viendo.
-4. **Tu bodega desde el móvil.** Idea de Juan del 28/12, aprobada para después del tocadiscos. Sin empezar.
+4. **Tu bodega desde el móvil.** Idea de Juan del 28/12. **La primera parte está construida**, en el PR #384, dormida con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`, en `escaparates/lote-g-bodega-movil`.
+   - **Hecho:** escanear el código, buscarlo primero en su bodega y después en Open Food Facts, leer la etiqueta, revisar la ficha, guardar sin cobertura y marcar agotado.
+   - **Repos estudiados con REA y SCULPT:** `zxing-wasm` 3.1.9 lee los códigos y se sirve desde casa. Tesseract.js, que ya estaba, lee la etiqueta. De Grocy se toma el recorrido, no el código, y no se repiten sus fallos. `html5-qrcode` se estudió. Quagga2, ZXing Browser, Medusa, Akeneo y Odoo no hacen falta ahora. Wikidata, más adelante.
+   - **Falta:** 30 botellas reales en iPhone y en Android, apuntando por separado los códigos leídos y las fichas útiles; Excel y carta de vinos; existencias y lotes; y subir el tope de 24 vinos.
+   - Después, el mismo recorrido sirve para otras bebidas y para ingredientes.
+   - Lo de abajo es el encargo completo.
    - **Qué es:** el profesional, con su cuenta y su móvil, mete sus vinos sin teclear. Tres entradas:
      1. **Código de barras:** si la botella ya está en su bodega, se abre. Si no, el código queda guardado con la ficha nueva.
      2. **Foto de la etiqueta:** se leen nombre, D.O., añada y uva, y se propone la ficha.
@@ -140,7 +149,8 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   3. Comida asiática.
   4. Desayunos.
   5. Studio y PDF.
-- **Detalle:** `docs/CAJAS-TAKE-AWAY.md`, en `escaparates/lote-f3-caja`.
+- **Estado, 28/12:** Juan lo adelantó y lo amplió a todo tipo de restaurante. Va dentro de #379 con ocho envases: restaurante, pizza, hamburguesa, wok, sushi, india, pastelería y bolsa. Se eligen en Studio › Envases para llevar. Quedan el PDF de imprenta y la caja de desayuno.
+- **Detalle:** `docs/CAJAS-TAKE-AWAY.md` y `docs/LA-CAJA-QUE-SE-ABRE.md`, en `escaparates/lote-f3-caja`.
 
 #### 3.2 El pasillo de los recuerdos
 
