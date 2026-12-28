@@ -1,6 +1,8 @@
 # Relevo · 28/12/2026 · para seguir con otra cuenta de Claude o con Codex
 
-> **Actualización 28/12.** El lote B avanzó después de esta copia. Consultar el commit 1ee9375 de #372 antes de continuar. Cuerda parcial con pared fija, pinzas y recuperación. Chromium local 52/52. Pendiente incorporar esa revisión a C cuando proceda. El fallo remoto de class51-studio-nav en #371 no se reprodujo en B (42/42 en cada modo). Sin aprobación de Muse.
+> **Lo último, 28/12 a las 22:10 UTC.** Empieza por el **punto 0 de [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md)**: dice dónde se quedó todo y con qué órdenes se sigue. Si algo de aquí choca con ese documento, manda ese.
+
+> **Nota antigua del 28/12.** El lote B avanzó después de esta copia. Consultar el commit 1ee9375 de #372 antes de continuar. Cuerda parcial con pared fija, pinzas y recuperación. Chromium local 52/52. Pendiente incorporar esa revisión a C cuando proceda. El fallo remoto de class51-studio-nav en #371 no se reprodujo en B (42/42 en cada modo). Sin aprobación de Muse.
 
 Orden de Juan del 28/12: «todo tu trabajo quede subido y guardado en GitHub» y, cuando él avise, un relevo para que otra IA continúe. **Este archivo es ese relevo y se mantiene al día en cada paso.** Empieza por aquí.
 
@@ -8,11 +10,11 @@ Orden de Juan del 28/12: «todo tu trabajo quede subido y guardado en GitHub» y
 Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reservas de un restaurante. JavaScript sin framework ni `package.json`, páginas estáticas en Vercel y un servidor pequeño en `/api/quotes` (`server/`). Todo lo nuevo nace **dormido**: una variable `…_TEST` lo enciende en la Preview de su rama y el código impide encenderlo en Producción.
 
 ## 2. Reglas de Juan que no se negocian
-- **Nada se fusiona sin la auditoría de Muse y el OK de Juan**, lote a lote y con todas las comprobaciones en verde.
+- **Nada se fusiona sin el OK visual de Juan**, pieza a pieza y con todas las comprobaciones en verde. El 28/12 Juan quitó la espera a Muse; si deja una auditoría, se aplica.
 - No tocar Producción, secretos, cobros ni datos reales. No aplicar migraciones en Producción.
 - Nunca `git push --force`, `git stash` a secas ni `git add -A`. No relanzar Actions a mano. Nunca `npm install` dentro de una carpeta de trabajo.
 - Mantener el fin de línea de cada archivo. Todo lo nuevo se suma; no se quita nada.
-- No generar imágenes ni vídeos con IA sin su permiso. Toda imagen, vídeo o sonido nuevo va a `assets/biblioteca` con catálogo y procedencia.
+- Imágenes con IA: solo con Higgsfield, autorizado por Juan el 28/12 cuando haga falta. Hoy no tiene créditos y no se compran. Toda imagen, vídeo o sonido nuevo va a `assets/biblioteca` con catálogo y procedencia.
 - **Hiperrealismo en todo.** Lo dibujado solo se permite en un módulo propio, el Taller de Animaciones.
 - **Dos idiomas y una sola marca (Juan, 28/12).** Todo módulo e integración va en **español e inglés**, como la plataforma, y usa su estilo: colores, letra, botones y marca del local. Piezas comunes: `dos-idiomas.js` y las variables `--studio-*` y `--serif`. Se prueba en los dos idiomas.
 - Código de otro autor: primero entender cómo funciona (REA), tomar solo la pieza marcada (SCULPT), comprobar la licencia, rehacerla y anotar el origen. Sin licencia no se copia.
@@ -21,7 +23,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - Muse escribe en el documento madre de Google, sección «AUDITORÍAS DE MUSE PARA CLAUDE — buzón único». Se lee, se aplica y se anota en [`BUZON-MUSE.md`](BUZON-MUSE.md). Sin esa nota, no está aplicada. El enlace lo da Juan.
 
 ## 3. Dónde está cada cosa
-**La versión buena de este relevo es la de la rama `escaparates/lote-c-taller`:** contiene los lotes A y B y lo empezado del C.
+**La versión buena de este relevo es la de la rama `escaparates/lote-i-hamburguesa`.**
 
 | Qué | Dónde |
 |---|---|
@@ -44,9 +46,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - **Facturación:** probada en Stripe de prueba. Sin cobros reales.
 
 ## 5. En marcha ahora
-
-## 5. En marcha ahora
-**Lo primero en la cola:** fusionar los lotes B a F, una pieza a una y en verde. Juan dio el OK visual a las diez el 28/12 y decidió no esperar a Muse. Todo lo que falta está en el documento único, [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
+**Lo primero en la cola:** el punto 0 del documento único, [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
 
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
@@ -65,8 +65,8 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | **F6** · El tocadiscos de las noches | **Fusionado en `main` el 28/12** (PR 382, `302fd5b`), dormido. Detalle en [`EL-TOCADISCOS.md`](EL-TOCADISCOS.md) | Verlo en móviles de verdad |
 | **B2** · La Entrada y La Cuerda: texturas nuevas | **Fusionado en `main` el 28/12** (PR 383, `302fd5b`), dormido. Detalle en [`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md) | Verlo en móviles de verdad |
 | **G** · Tu bodega desde el móvil | **Fusionado en `main` el 28/12** (PR 384, `302fd5b`), dormido. Detalle en [`TU-BODEGA-DESDE-EL-MOVIL.md`](TU-BODEGA-DESDE-EL-MOVIL.md) | Verlo en móviles de verdad |
-| **H** · El pasillo de los recuerdos | En la PR 385, con el OK visual de Juan del 28/12 | Fusionar en verde, por orden |
-| **I** · La hamburguesa al scroll | Imagen con el OK de Juan del 28/12. Página, Studio y pruebas en su rama. Detalle en [`LA-HAMBURGUESA-AL-SCROLL.md`](LA-HAMBURGUESA-AL-SCROLL.md) | OK visual de Juan a la página |
+| **H** · El pasillo de los recuerdos | **Fusionado en `main` el 28/12** (PR 385, `1527288`), dormido. Detalle en [`PASILLO-DE-LOS-RECUERDOS.md`](PASILLO-DE-LOS-RECUERDOS.md) | Verlo en móviles de verdad |
+| **I** · La hamburguesa al scroll | Imagen con el OK de Juan del 28/12. Página, Studio y pruebas en su rama; faltan las imágenes definitivas. Detalle en [`LA-HAMBURGUESA-AL-SCROLL.md`](LA-HAMBURGUESA-AL-SCROLL.md) | OK visual de Juan a la página |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan
@@ -77,7 +77,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 
 ## 7. Cómo seguir, paso a paso
 1. `git fetch`, mirar las PR abiertas y leer las dos últimas entradas de [`BUZON-MUSE.md`](BUZON-MUSE.md).
-2. **Cerrar la PR 371, si sigue abierta:**
+2. **(Ya hecho) Cerrar la PR 371:**
    - Mirar las comprobaciones de `c4fb850`. Hacen falta todas en verde: ni una roja ni cancelada.
    - Si alguna sale **cancelada** en «checkout», es GitHub atascado al descargar, no un fallo nuestro. Pasó dos veces. En `video-platos` y `turnos` ya se corta y se reintenta (`GIT_HTTP_LOW_SPEED_*`); si pasa en otra, poner lo mismo en su archivo y subir.
    - Quitarla de borrador, fusionar con «merge commit», borrar `VIDEO_PLATOS_TEST` en Vercel (solo Preview de esa rama) y comprobar que Producción responde `enabled: false` a `video-status`.

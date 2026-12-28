@@ -79,5 +79,7 @@ Si no se puede rodar la toma 2, basta con una foto por capa: el despiece ya lo h
 
 ## Falta
 
+- **Las imágenes definitivas.** Las de `assets/biblioteca/hamburguesa/` son de prueba: pequeñas y con grano. La orden está en el punto 0 de [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
+- Repetir todas las pruebas con ellas, también en el motor de Safari.
 - OK visual de Juan a la página.
 - **Probar la fluidez en un móvil medio de verdad.**

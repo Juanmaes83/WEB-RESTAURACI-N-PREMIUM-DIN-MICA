@@ -3,7 +3,7 @@
 **Este es el único documento que hay que leer.** Recoge todo lo que está hecho y todo lo que falta: lotes, bloques, fases, piezas nuevas, método y reglas.
 
 - Los demás documentos son **anexos de detalle**. Si alguno choca con este, manda este.
-- Se actualiza al cerrar cada pieza, en la rama `escaparates/lote-f4-sumiller`, hasta que llegue a `main`.
+- Se actualiza al cerrar cada pieza. **La versión buena está en la rama `escaparates/lote-i-hamburguesa`**, hasta que llegue a `main`.
 - Sirve para cualquier IA o persona: cada pieza dice **qué es, dónde va, para qué sirve, cómo se hace y cuándo está terminada**.
 
 Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
@@ -12,11 +12,51 @@ Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
 
 Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con frases cortas. Trabaja solo y en orden. Si algo se bloquea, anótalo aquí y sigue con lo siguiente.
 
+## 0. Dónde se quedó la última sesión (28/12, 22:10 UTC)
+
+Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
+
+**1. El pasillo (#385).** Hecho: fusionado en `main` (`1527288`) con 177 de 177 comprobaciones en verde. No hay nada que hacer.
+
+**2. La hamburguesa al scroll.** Rama `escaparates/lote-i-hamburguesa`, sin PR. La página, el Studio, el lector de clips y las pruebas están hechos.
+   - **Las imágenes de `assets/biblioteca/hamburguesa/` son de prueba**: pequeñas y con grano. No se enseñan a Juan ni se fusionan.
+   - Hacer las buenas (unas 60; de 2 a 3 horas con la máquina libre; si se corta, sigue donde iba):
+
+         ../bl/bin/python -W ignore tools/hamburguesa.blender.py -- ../ham/capas 32 960 capas
+
+   - Cuando ponga «CAPAS LISTAS»: borrar `assets/biblioteca/hamburguesa/g` y `m`, y lanzar `python3 -I tools/hamburguesa-capas.py ../ham/capas <foto de la mesa>`. La foto de la mesa sale del mismo guion en modo `mesa`.
+   - Mirarlas con `tools/relevo/ver-hamburguesa.mjs`. Regenerar `catalogo.json`.
+   - Repetir las cinco partes de `tests/hamburguesa-e2e.mjs`. Con las imágenes de prueba pasan las cinco en Chromium. **En el motor de Safari no se ha probado nada.**
+   - Traer `main`, subir, abrir el PR en borrador, llevarla a la rama de revisión y añadir su tarjeta en `revision.html`. `HAMBURGUESA_TEST` ya está creada en Vercel para la Preview de `review/escaparates-todo`.
+   - Grabar el vídeo y pedir a Juan el OK de la página. El que dio es solo de la imagen.
+
+**3. La caja (#379).** Rama `escaparates/lote-f3-caja`. Hechos y subidos: pizza, wok, sushi, india y restaurante. Falta calcular, con 45 fotogramas cada uno:
+   - **hamburguesa**, con la hamburguesa que aprobó Juan. La anterior parecía de plástico y se descartó. La prueba con la nueva ya cabe y se ve bien:
+
+         ../bl/bin/python -W ignore tools/hamburguesa.blender.py -- ../ham/bl 32 960 blend
+         HAMBURGUESA=$PWD/../ham/bl/hamburguesa.blend ../bl/bin/python -W ignore tools/envases.blender.py ../envf/hamburguesa hamburguesa assets/biblioteca/internacional/pizza-napolitana.webp assets/momentos/mesa.webp 0-44 16 840
+
+   - **pastelería** y **bolsa**: la misma orden, sin `HAMBURGUESA` y con `pasteleria` o `bolsa`.
+   - **restaurante**, otra vez, para llevar el arreglo de las esquinas.
+   - Cada uno se recorta con `python3 -I tools/envases-capas.py ../envf <tipo>` y se mira con `tools/relevo/ver-envase.mjs <tipo>`.
+   - Después: `tests/caja.mjs`, todas las partes de `tests/caja-e2e.mjs`, 320 px, lectura del QR (`qr.mjs`), marca (`marca.mjs`), catálogo, `main`, subir y tarjeta en `revision.html`. **No se fusiona sin el OK de Juan.**
+
+**4. Monta tu bol (3.4).** Estudiada, sin código. Es la siguiente.
+
+**Avisos:**
+- **Un solo render cada vez.** Dos a la vez agotaron la memoria y el sistema mató uno.
+- Los guiones de `tools/relevo/` son de ayuda: fusionar en verde, unir documentos y sacar fotos. No forman parte del producto.
+- `review/escaparates-todo` está al día con el pasillo, pero no lleva la hamburguesa ni las cajas nuevas.
+- Higgsfield no tiene créditos. No se compran.
+- Hugging Face está permitido en el entorno de esta sesión. Lo decidido sobre sus modelos está en el Bloque 4.
+
+**Lo que solo puede hacer Juan:** dar el OK a la página de la hamburguesa y a la caja cuando estén; probar 30 botellas reales; mirar las piezas en móviles de verdad; y el Bloque 6. Que cada local suba su propia música al tocadiscos necesita una migración de Producción, que debe autorizar él.
+
 ## 1. Dónde está
 
 - Repositorio público: `https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`
-- Rama para empezar: `escaparates/lote-f4-sumiller`
-- `main` va recibiendo los lotes B a F de uno en uno. Lo que ya ha entrado está en la tabla del punto 2.
+- Rama para empezar: `escaparates/lote-i-hamburguesa`
+- `main` va recibiendo las piezas de una en una. Lo que ya ha entrado está en la tabla del punto 2.
 
 **Qué es:** una plataforma que crea la web, la carta, el QR, los pedidos, las reservas y el club de un restaurante.
 
@@ -52,14 +92,14 @@ Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con
 | E | La pantalla del local y Mientras esperas | #376 | En `main` (`9f0dbe8`) |
 | F1 | Pregúntale a tu restaurante | #377 | En `main` (`302fd5b`), con su OK |
 | F2 | El carné vivo | #378 | En `main` (`302fd5b`), con su OK |
-| F3 | La caja que se abre | #379 | **Con cambios.** Rehecha con ocho envases. Faltan dos por calcular. Necesita su OK |
+| F3 | La caja que se abre | #379 | **Con cambios.** Rehecha con ocho envases. Faltan por calcular hamburguesa, pastelería y bolsa, y repetir restaurante. Necesita su OK |
 | F4 | El sumiller de tres preguntas | #380 | En `main` (`302fd5b`), con su OK |
 | F5 | La rueda de los años | #381 | En `main` (`302fd5b`), con su OK |
 | F6 | El tocadiscos de las noches | #382 | En `main` (`302fd5b`), con su OK |
 | B, texturas | Algodón, kraft, papel negro, cal y cuerda que se aprecian | #383 | En `main` (`302fd5b`), con su OK |
 | G | Tu bodega desde el móvil | #384 | En `main` (`302fd5b`), con su OK. Falta probarla con 30 botellas de verdad |
-| H | El pasillo de los recuerdos | #385 | Con su OK. Entra al pasar todo en verde |
-| I | La hamburguesa al scroll | En su rama | Imagen con su OK. La página necesita el suyo |
+| H | El pasillo de los recuerdos | #385 | En `main` (`1527288`), con su OK |
+| I | La hamburguesa al scroll | En su rama | Imagen con su OK. Faltan las imágenes definitivas y su OK a la página |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -71,6 +111,8 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 ## 3. Lo que falta, en orden
 
 ### Bloque 1 · Cerrar lo que está en borrador
+
+**El detalle de lo abierto está en el punto 0.**
 
 **Todo junto para que Juan lo vea.** La rama `review/escaparates-todo` reúne todas las piezas (PR #372 a #385 y la hamburguesa), encendidas solo en su Preview.
 
@@ -167,7 +209,7 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Se recorre fluido en un móvil medio y en los dos motores.
   - Con 5, 30 y 100 recuerdos solo se cargan las fotos cercanas.
   - La lista y el pasillo enseñan lo mismo.
-- **Estado, 28/12:** construido, en el PR #385, con el OK visual de Juan. Se fusiona en verde.
+- **Estado, 28/12:** fusionado en `main` (`1527288`), con el OK visual de Juan. Dormido con `PASILLO_TEST`.
 - **Detalle:** `docs/PASILLO-DE-LOS-RECUERDOS.md`.
 
 #### 3.3 La hamburguesa al scroll
@@ -202,7 +244,7 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Sin WebCodecs se ven las fotos fijas.
   - Se ha probado a 390 y 768 px, en equipo lento, sin pantallas en blanco, en los dos idiomas y en los dos motores.
 - **Interruptor:** `HAMBURGUESA_TEST`.
-- **Estado, 28/12:** imagen con el OK de Juan. Página, Studio, lector de clips y pruebas hechos en `escaparates/lote-i-hamburguesa`. Falta su OK a la página. Mejora sobre el encargo: las capas son las de la ficha de cada plato, no un vídeo fijo, y no se usa mp4box.
+- **Estado, 28/12:** imagen con el OK de Juan. Página, Studio, lector de clips y pruebas hechos en `escaparates/lote-i-hamburguesa`. Faltan las imágenes definitivas y su OK a la página. Mejora sobre el encargo: las capas son las de la ficha de cada plato, no un vídeo fijo, y no se usa mp4box.
 - **Detalle y ficha de rodaje:** `docs/LA-HAMBURGUESA-AL-SCROLL.md`.
 
 #### 3.4 Monta tu bol
@@ -247,6 +289,11 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Se ha probado a 320 px, sin movimiento, en los dos idiomas y en los dos motores.
   - Se llega a la bolsa con la línea correcta.
 - **Interruptor:** `BOL_TEST`.
+- **Estado, 28/12:** referencia y contrato estudiados. **Sin código todavía.** Lo aprendido:
+  - La referencia solo funciona arrastrando, con posiciones fijas para una pantalla ancha y un arroz obligatorio. Además, dibuja la salsa con dos trazos planos.
+  - `commerce/configurator.mjs` ya da todo: `available`, `selectionErrors`, `quote`, `allergens`, `configLine` y `kitchenText`. El modo «manos» solo pinta y llama a esas funciones.
+  - Falta un dato por opción: qué foto le toca. `normalizeOption` tira los campos que no conoce, así que hay que añadirlo ahí y en `commerce/configurator-edit.mjs`, sin que cambien la clave ni el precio.
+  - Imágenes: render propio visto desde arriba, reutilizando el ruido, los materiales y la luz de `tools/hamburguesa.blender.py` (su parte anterior a «el pan»). Los trozos se dejan caer con la física de Blender para que el montón sea natural.
 
 #### 3.5 La carta a pantalla completa
 
@@ -446,10 +493,10 @@ En el ordenador de Juan ya está todo. En otro:
     npm install --no-save --no-package-lock playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
     npx playwright install chromium webkit
     pip install pillow
-    git switch escaparates/lote-f4-sumiller
+    git switch escaparates/lote-i-hamburguesa
 
 - Antes: Git, GitHub CLI con la sesión iniciada, Node.js 22 o superior y Python 3.
-- Blender 5.2, solo para las cajas y los renders.
+- Blender como módulo de Python, solo para los renders: `python3.13 -m venv ../bl` y `../bl/bin/pip install bpy==5.3.1 numpy`. Usa solo el procesador.
 - ffmpeg, para los vídeos.
 - En Claude conviene conectar Vercel, Google Drive, Supabase y Higgsfield.
 
@@ -462,8 +509,8 @@ Solo se leen cuando una pieza lo pide. Si chocan con este documento, manda este.
 | `docs/HANDOFF-28-12-TARDE.md` | `escaparates/lote-f4-sumiller` | Relevo anterior: fallos e instalación |
 | `docs/LOTES-C-F.md` | `escaparates/lote-c-taller` | Encargo y pruebas de cada pieza C a F |
 | `docs/CAJAS-TAKE-AWAY.md` | `escaparates/lote-f3-caja` | 3.1 en detalle |
-| `docs/PASILLO-DE-LOS-RECUERDOS.md` | `escaparates/lote-f4-sumiller` | 3.2 en detalle |
-| `docs/LA-HAMBURGUESA-AL-SCROLL.md` | `escaparates/lote-f4-sumiller` | 3.3 en detalle y ficha de rodaje |
+| `docs/PASILLO-DE-LOS-RECUERDOS.md` | `main` | 3.2 en detalle |
+| `docs/LA-HAMBURGUESA-AL-SCROLL.md` | `escaparates/lote-i-hamburguesa` | 3.3 en detalle y ficha de rodaje |
 | `docs/M13-CONFIGURADOR.md` | `main` | La base de 3.4 |
 | `docs/CLASS-43-IMMERSIVE-VISIT.md` | `main` | La base de 3.6 |
 | `docs/CLASS-26-ANATOMY-THEATER.md` | `main` | La base de 3.3 |
@@ -483,7 +530,7 @@ Para leer un archivo de otra rama: `git show origin/<rama>:docs/<archivo>`.
 ## 11. Empieza ahora
 
 1. Lee este documento entero.
-2. Comprueba en GitHub los PR #372 a #379.
+2. Comprueba en GitHub el PR #379 y la rama `escaparates/lote-i-hamburguesa`.
 3. Dile a Juan, en diez líneas, cómo está todo.
-4. Sigue sin esperar: Bloque 1, después el 2, después el 3, en el orden de sus fichas.
+4. Sigue sin esperar: primero el punto 0, después el Bloque 3, en el orden de sus fichas.
 5. Al terminar cada pieza, actualiza este documento y súbelo.
