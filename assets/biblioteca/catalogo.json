@@ -7418,6 +7418,96 @@
     "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
    }
   ],
+  "pasillo": [
+   {
+    "id": "pasillo-ext",
+    "es": "Pared exterior del pasillo con la luz de su cuadro",
+    "en": "Outer hall wall lit by its picture lamp",
+    "file": "assets/biblioteca/pasillo/ext.webp",
+    "sha256": "defae58191e1d0bcea843f11e27ab738ca01a20f38bcbb439d9187a8c26121a6",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-int",
+    "es": "Pared interior del pasillo con la luz de su cuadro",
+    "en": "Inner hall wall lit by its picture lamp",
+    "file": "assets/biblioteca/pasillo/int.webp",
+    "sha256": "981abc6a076570e5a256ec844a9a71754900633e119ee59c3ad5bd8360424999",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-ext0",
+    "es": "Pared exterior del pasillo, a oscuras",
+    "en": "Outer hall wall, unlit",
+    "file": "assets/biblioteca/pasillo/ext0.webp",
+    "sha256": "05233ccd7a7d03c8faf81f22f89118c2eef6ebae65eafd224bab5a3f5c169ba0",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-int0",
+    "es": "Pared interior del pasillo, a oscuras",
+    "en": "Inner hall wall, unlit",
+    "file": "assets/biblioteca/pasillo/int0.webp",
+    "sha256": "464ba662dd3b5a7680fe342313b8f105235b2cd8e4a2bb265d5b1b3e0f5e28f8",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-suelo",
+    "es": "Suelo de madera del pasillo, con su luz",
+    "en": "Wooden hall floor with its light",
+    "file": "assets/biblioteca/pasillo/suelo.webp",
+    "sha256": "56028e1b4ac59762592a0e5678dc435b67b65f8b1fa51a814c8f4e231cf4e5f3",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-techo",
+    "es": "Techo del pasillo, con su luz",
+    "en": "Hall ceiling with its light",
+    "file": "assets/biblioteca/pasillo/techo.webp",
+    "sha256": "3bc309b99f21d4c8251467ab7776040f020587d9efbe0650932cf192aab4231e",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-cuadro",
+    "es": "Marco de nogal con filo dorado y paspartú",
+    "en": "Walnut frame with gilt edge and mat",
+    "file": "assets/biblioteca/pasillo/cuadro.webp",
+    "sha256": "1334e3ee00ae4da02c3f118e62b9392437361f0a7d7ef2c50e12c120529972a6",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   },
+   {
+    "id": "pasillo-laton",
+    "es": "Esfera de latón, para el brillo de las lámparas",
+    "en": "Brass sphere, for the shine of the lamps",
+    "file": "assets/biblioteca/pasillo/laton.webp",
+    "sha256": "5629e98f8f94b9503cba59156e707370a2c49054c32005d7a116b81fc31812a8",
+    "origen": "biblioteca",
+    "job": "tools/pasillo.blender.py",
+    "modelo": "Blender 5.3 · Cycles",
+    "procedencia": "assets/biblioteca/pasillo/PROVENANCE.md"
+   }
+  ],
   "rueda-anos": [
    {
     "id": "rueda-anos-dial-laton",
