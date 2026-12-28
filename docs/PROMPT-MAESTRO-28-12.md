@@ -44,6 +44,8 @@ Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
 **4. Monta tu bol (3.4).** Estudiada, sin código. Es la siguiente.
 
 **Avisos:**
+- `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
+- La instalación de Blender está en el punto 9.
 - **Un solo render cada vez.** Dos a la vez agotaron la memoria y el sistema mató uno.
 - Los guiones de `tools/relevo/` son de ayuda: fusionar en verde, unir documentos y sacar fotos. No forman parte del producto.
 - `review/escaparates-todo` está al día con el pasillo, pero no lleva la hamburguesa ni las cajas nuevas.
