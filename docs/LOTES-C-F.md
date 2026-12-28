@@ -16,6 +16,8 @@ Validar clave, local, fecha con zona del restaurante y estado en una operación 
 
 ## C · Taller de Animaciones
 
+**Construido el 28/12.** Estado y pruebas en [Taller de Animaciones](TALLER-DE-ANIMACIONES.md). Lo de abajo es el encargo original.
+
 Seguir [la receta y las coordenadas del pintor](TALLER-DE-ANIMACIONES.md). En la base hay 49 fotogramas de trabajo. Generar las hojas y comprobar transparencia, orden y procedencia antes del motor. El diseño dibujado se limita al Taller. Las demás piezas emplean fotografía o materiales hiperrealistas.
 
 1. Preparar una escena con tiempo explícito. Dibujar el mismo segundo en vista previa y en exportación. Comparar ambos encuadres con la misma semilla y el mismo plato.

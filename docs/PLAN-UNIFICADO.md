@@ -380,3 +380,8 @@ Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-L
 
 ### 28/12, tarde · #372, correcciones de Juan terminadas
 La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La cuerda cae con peso, tiene inercia, vídeo, nota y ejemplos marcados. Todo en español e inglés, también `reservar.html`. Pruebas locales: 68 en Chromium y 50 en el motor de Safari, base en memoria 14 de 14, reserva pública 6 de 6. Falta: fusionar antes #371, comprobaciones oficiales, **OK visual nuevo de Juan** y **auditoría de Muse**. Detalle en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md).
+
+### 28/12, tarde · lote C, Taller de Animaciones terminado
+- «Plato al óleo» y «La cuadrilla del muro», en español e inglés, con la marca del local, cuatro formatos, 10, 15 o 30 segundos y música de la casa.
+- Dormido: `TALLER_TEST`, solo en Preview. Detalle, pruebas y lo que falta por probar en [Taller de Animaciones](TALLER-DE-ANIMACIONES.md).
+- Orden de fusión: 372, 373 y después esta. Falta el OK visual de Juan y la auditoría de Muse. No fusionar.

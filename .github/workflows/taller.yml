@@ -1,41 +1,84 @@
-name: Taller de animaciones
+name: Taller de Animaciones · óleo, cuadrilla y archivo MP4
+
+# Taller de Animaciones (28/12/2026, lote C): página de ensayo y pestaña del Studio, dormidas salvo TALLER_TEST en Preview.
+# Ver docs/TALLER-DE-ANIMACIONES.md. Solo corre si el PR toca estos archivos.
 on:
   pull_request:
     branches: [main, escaparates/lote-b-entrada-cuerda]
     paths:
       - 'taller-*'
-      - 'assets/biblioteca/taller/**'
+      - 'assets/biblioteca/taller-animaciones/**'
       - 'video-platos*.js'
+      - 'dos-idiomas.js'
       - 'server/commerce-http.mjs'
       - 'class4-runtime-guard.js'
       - 'class51-studio-nav-groups.js'
       - 'tests/taller-e2e.mjs'
       - '.github/workflows/taller.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
+
 env:
   GIT_HTTP_LOW_SPEED_LIMIT: 1000
   GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   taller:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 20
     strategy:
-      max-parallel: 1
+      fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
-            browser: chromium
-          - os: macos-latest
-            browser: webkit
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
-    env:
-      MOTOR: ${{ matrix.browser }}
+          - {parte: motor-y-panel, maquina: ubuntu-24.04, motor: chromium, pruebas: datos pagina escenas panel movil}
+          - {parte: recursos-y-estudio, maquina: ubuntu-24.04, motor: chromium, pruebas: recursos estudio}
+          # Chrome para Mac crea H.264 y AAC con la tarjeta gráfica de verdad
+          - {parte: archivo-mp4, maquina: macos-15, motor: chrome, pruebas: archivo}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: pagina escenas panel recursos movil}
+    name: taller (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm i --no-save playwright@1.55.0 gsap@3.13.0
-      - run: npx playwright install "$MOTOR"
-      - run: node tests/taller-e2e.mjs
-      - run: node --import ./tests/support/local-resources.mjs tests/taller-e2e.mjs
+      - name: Caché de los navegadores de Playwright
+        if: matrix.motor != 'chrome'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        if: matrix.motor != 'chrome'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install --with-deps ${{ matrix.motor }}
+      - name: Taller · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+        run: node --import ./tests/support/local-resources.mjs tests/taller-e2e.mjs ${{ matrix.pruebas }}
+      - name: Capturas y vídeos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: taller-${{ matrix.parte }}
+          path: tests/screenshots/taller/
+          retention-days: 7

@@ -1,7 +1,9 @@
-# Taller de Animaciones · lote C, EN CONSTRUCCIÓN
+# Taller de Animaciones · lote C
 
-**28/12/2026.** Rama `escaparates/lote-c-taller`, sobre el lote B. **Hecho:** las imágenes y su receta. **Sin hacer:** motor, piezas, panel, interruptor, pruebas y PR. No hay nada visible todavía.
-Es el único módulo de Food Studio donde se permite el dibujo (regla de Juan). En español e inglés y con la marca de la plataforma.
+**28/12/2026.** Rama `escaparates/lote-c-taller`, sobre el lote B y la segunda entrega del A. **Construido y probado en local, en español e inglés. Dormido.** Falta el OK visual de Juan y la auditoría de Muse.
+Es el único módulo de Food Studio donde se permite el dibujo (regla de Juan).
+
+**Verlo:** `taller-animaciones.html` en la Preview de la rama (carta inventada), o Studio → Tu restaurante → «Taller de Animaciones».
 
 ## Las dos piezas
 1. **Plato al óleo.** El plato se pinta solo, pincelada a pincelada, en un lienzo con marco (nogal, oro o negro) sobre una pared real. Al final, una cartela de museo con la **foto real**, nombre, precio y alérgenos.
@@ -31,25 +33,49 @@ Piezas: `marcos`, `cal`, `ladrillo`, `suelo`, `utiles`, `pintor` (o `pintor:a-b`
 
 Se han agrupado los 49 en dos hojas, para no bajar 49 archivos, y guardar la hoja en la biblioteca con su entrada en el catálogo (una prueba exige que todo lo que hay allí esté catalogado). El delantal es verde para poder teñirlo con el color de marca.
 
-## Motor de óleo: cómo se va a hacer
-Propio, en WebGL2 y sin bibliotecas. Se estudió `wet-paint-flow` (MIT, «Copyright (c) 2026 Simon and contributors»). Si queda alguna parte derivada, su aviso de licencia va en el archivo y aquí.
-1. **Dirección.** Tensor de estructura de la foto a unos 312 × 460 px, suavizado con radio 2. La pincelada sigue el contorno: `½·atan2(2Jxy, Jxx−Jyy) + π/2`.
-2. **Semillas en tres capas**, con distancia mínima: gruesa 6 %, media 22,5 % y fina el resto; unas 14.000 pinceladas; distancias 5,8, 2,75 y 1,2.
+## Lo que elige el local
+- **Pieza:** óleo (marco nogal, oro o negro) o cuadrilla. El cocinero pinta un plato, el nombre del local con una frase, o un texto propio de hasta cinco líneas.
+- **Red, formato, duración (10, 15 o 30 segundos), idioma y música de la casa.** Mismas redes y límites que [Vídeo de tus platos](VIDEO-DE-PLATOS.md).
+- **Marca:** el muro, el delantal, el rodillo y la brocha toman el color del local. Si es casi blanco o casi negro se usa el verde de la casa. El rótulo elige claro u oscuro para leerse (contraste mínimo 4,5).
+- Sin la casilla de permiso de la foto no hay vídeo. No se guarda ni se sube nada.
+
+## Archivos
+| Archivo | Qué hace |
+|---|---|
+| `taller-cargar.js` | Pregunta `taller-status` y, si está encendido, descarga el resto |
+| `taller-oleo.js` | Motor de óleo |
+| `taller-animaciones.js` | Las dos escenas. `create()` prepara; `paint(x, segundos)` dibuja |
+| `taller-animaciones-studio.js` | Panel. Comparte estilo, lista de platos y reproductor con el de vídeos |
+| `tests/taller-e2e.mjs`, `.github/workflows/taller.yml` | Pruebas y su control |
+
+**Interruptor:** `TALLER_TEST=1` y solo con `VERCEL_ENV=preview`. Ni en Producción ni en local.
+
+## Motor de óleo: cómo está hecho
+Propio, en WebGL2 y sin bibliotecas. Se estudió `wet-paint-flow` (MIT, «Copyright (c) 2026 Simon and contributors»); se escribió de nuevo, sin copiar código, y el aviso va en `taller-oleo.js`.
+1. **Dirección.** Tensor de estructura de la foto a unos 312 × 460 px, suavizado con radio 2. La pincelada sigue el contorno; en lo liso, gira alrededor del centro.
+2. **Tres capas**, de gruesa a fina, en rejilla con azar fijo: hasta 14.800 pinceladas. La fina solo va donde hay detalle.
 3. **Trazos.** Se siguen en los dos sentidos; largos 25, 14 y 7,4; anchos 11,5, 6 y 3,15; se cortan si el color cambia más de 0,31.
-4. **Dibujo.** Curvas de Bézier en tiras de 8 segmentos por instancias, con nacimiento y duración por trazo.
-5. **Relieve.** Una pasada de color y otra de altura (altura, humedad y surcos); al final, luz sobre el relieve, brillo húmedo y trama de lienzo.
+4. **Dibujo.** Curvas de Bézier en tiras de 8 segmentos por instancias. Lo terminado se guarda; en cada fotograma solo se repasa lo que aún crece.
+5. **Relieve.** Color y altura a la vez; al final, luz sobre el relieve, brillo húmedo y trama de lienzo.
 
 **Lo que cambia respecto al original:** el resultado depende solo del segundo, así que sirve para el vídeo del lote A; el orden de los trazos sigue a la mano del pintor; platos recortados con transparencia; y sin WebGL2 se enseña la foto, no un hueco.
 
-## Lista para terminar
-- [x] Hojas del pintor (`tools/taller-hojas.py`) y catálogo.
-- [ ] `taller-oleo.js` (motor), `taller-animaciones.js` (dos piezas), `taller-animaciones-studio.js` (panel) y `taller-animaciones.html` (ensayo, `noindex`).
-- [ ] Interruptor `TALLER_TEST`, acción `taller-status`, nunca en Producción. Copiar el de `video-status` en `server/commerce-http.mjs`, la carga en `class4-runtime-guard.js` y la pestaña en `class51-studio-nav-groups.js`.
-- [ ] Textos con `RestaurantIdiomas.add()` y colores con `--studio-*`, `--serif` y la marca del local.
-- [ ] Descargar como vídeo: ampliar `video-platos.js` para que acepte una escena con su propio `paint`.
-- [ ] Movimiento reducido: obra terminada, sin animación. Fuera de la vista: parado.
-- [ ] Prueba en Chromium, motor de Safari (en un Mac) y móvil, en los dos idiomas; fallos a propósito; control en `.github/workflows`.
-- [ ] PR en borrador, Preview con su variable, auditoría de Muse y OK visual de Juan.
+## La cuadrilla: cómo se mueve
+- La punta de la vara es la que manda: cada pincelada del plato nace cuando la brocha pasa por su sitio, y las letras aparecen por donde pasa.
+- El cocinero va detrás de su mano, con peso. Su recorrido se calcula una vez, así que cualquier segundo se puede pedir suelto.
+- La vara se dibuja entre el agarre y el punto que se pinta; de las siete posturas se usa la más cercana a ese ángulo.
 
-### Relevo final de sesión · 28/12
-[Estado de A, B y C, pruebas y próximos pasos](HANDOFF-28-12-CODEX.md). Prevalece sobre las notas históricas. Taller en desarrollo. Pendientes revisión de Juan y auditoría de Muse.
+## Comprobado el 28/12
+| Prueba | Resultado |
+|---|---|
+| Chromium (Playwright) | 33 comprobaciones: apagado, error y sin servidor; dos piezas; cuatro formatos; mismo segundo, misma imagen; pérdida de la tarjeta gráfica a mitad; sin WebGL2; movimiento reducido; fuera de la vista; diez aperturas; 320 y 390 px; Studio; dos idiomas |
+| Motor de Safari (Playwright, Windows) | 23, todo menos el Studio y el archivo |
+| Chrome | Dos vídeos reales, vertical con música y cuadrado sin ella: H.264, 300 fotogramas exactos y medida exacta. Cancelar no deja archivo |
+| A ojo | Tiras de fotogramas de las dos piezas en vertical, retrato, cuadrado y horizontal, y capturas del panel |
+
+**Sin probar:** iPhone y Android reales, y un equipo sin tarjeta gráfica (ahí irá más lento; sin WebGL2 sale la foto y se avisa).
+
+## Pendiente
+- [ ] OK visual de Juan, con vídeo.
+- [ ] Auditoría de Muse.
+- [ ] Al fusionar: poner `TALLER_TEST` a «0» en Vercel.

@@ -1,51 +1,112 @@
+/* Taller de Animaciones (28/12/2026, lote C): Plato al óleo y La cuadrilla del muro.
+     node tests/taller-e2e.mjs                       todo lo que puede hacer el motor elegido
+     node tests/taller-e2e.mjs datos pagina          una o varias partes: datos | pagina | escenas | panel | recursos | movil | estudio | archivo
+     MOTOR=chrome   Chrome instalado: el único que crea el H.264 real (parte «archivo»). MOTOR=webkit: motor de Safari.
+   Con /api/quotes simulado y datos FICTICIOS. Capturas y vídeos en tests/screenshots/taller/ (sin versionar). */
 import assert from 'node:assert/strict';
-import {chromium,webkit} from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import * as pw from 'playwright';
 import {startServer} from './static-server.mjs';
 import {tallerEnabled} from '../server/commerce-http.mjs';
-import {mkdirSync} from 'node:fs';
-const engine=process.env.MOTOR==='webkit'?webkit:chromium;
-const dir='tests/screenshots/taller';
-mkdirSync(dir,{recursive:true});
-for(const env of ['production','preview','development',undefined]){
-  assert.equal(tallerEnabled({TALLER_TEST:'1',VERCEL_ENV:env}),env==='preview');
-  assert.equal(tallerEnabled({VERCEL_ENV:env}),false);
+
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),SHOTS=path.join(ROOT,'tests','screenshots','taller');fs.mkdirSync(SHOTS,{recursive:true});
+const MOTOR=process.env.MOTOR||'chromium',type=MOTOR==='webkit'?'webkit':'chromium';let only=process.argv.slice(2);
+let pass=0;const ok=async(name,fn)=>{await fn();pass++;console.log('PASS',name)};
+const {server,url}=await startServer(0),port=new URL(url).port,BASE=`http://127.0.0.1:${port}`,STUDIO=`http://taller.test:${port}`;
+const browser=await (pw.default?.[type]||pw[type]).launch(type==='webkit'?{}:{...(MOTOR==='chrome'?{channel:'chrome'}:{}),args:['--host-resolver-rules=MAP taller.test 127.0.0.1','--enable-unsafe-swiftshader']});
+const shot=(p,n)=>p.screenshot({path:path.join(SHOTS,`${MOTOR}-${n}.png`)});
+async function open({w=1280,h=860,enabled=true,fail=false,down=false,reduced=false,init}={}){
+  const ctx=await browser.newContext({viewport:{width:w,height:h},reducedMotion:reduced?'reduce':'no-preference',isMobile:w<600,hasTouch:w<600,acceptDownloads:true}),page=await ctx.newPage(),errors=[],requests=[],sent=[];if(init)await ctx.addInitScript(init);
+  page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error'&&!/favicon|404|fonts\.g/.test(m.text()))errors.push(m.text())});page.on('dialog',d=>d.accept().catch(()=>{}));
+  page.on('request',r=>{requests.push(new URL(r.url()).pathname.replace(/^\//,''));if(r.method()!=='GET')sent.push(r.url())});
+  await ctx.route('**/api/quotes',route=>{const b=JSON.parse(route.request().postData()||'{}');if(down)return route.abort();if(fail)return route.fulfill({status:500,body:'x'});return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,enabled:b.action==='taller-status'?enabled:false})})});
+  return {ctx,page,errors,requests,sent};
 }
-const {server,url}=await startServer(0);
-const b=await engine.launch();
-try{
-  for(const width of [390,1280]){
-    const ctx=await b.newContext({viewport:{width,height:900},reducedMotion:'reduce',
-      ...(process.env.FILMAR?{recordVideo:{dir,size:{width,height:900}}}:{})});
-    const p=await ctx.newPage(),errors=[],assets=[];
-    p.on('pageerror',e=>errors.push(e.message));
-    p.on('request',r=>{if(r.url().includes('biblioteca/'))assets.push(r.url())});
-    let enabled=false;
-    await p.route('**/api/quotes',r=>r.fulfill({json:{ok:true,enabled:enabled&&r.request().postDataJSON().action==='taller-status'}}));
-    await p.goto(url+'/taller-animaciones.html');
-    await p.getByText(/Preview unavailable/).waitFor();
-    assert.equal(assets.length,0);
-    enabled=true;await p.reload();
-    const canvas=p.locator('canvas');
-    for(const lang of ['es','en']){
-      await p.locator('[data-idioma='+lang+']').click();
-      for(const piece of ['oil','crew']){
-        await p.locator('select').first().selectOption(piece);
-        await canvas.waitFor({timeout:8000});
-        assert.match(await canvas.getAttribute('aria-label'),lang==='es'?/Merluza/:/Hake/);
-        assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-        const first=await canvas.evaluate(c=>c.toDataURL());
-        assert.ok(first.length>50000);
-        await p.getByRole('button',{name:lang==='es'?'Repetir':'Replay'}).click();
-        assert.equal(await canvas.evaluate((c,first)=>c.toDataURL()===first,first),true);
-        await p.screenshot({path:dir+'/'+width+'-'+lang+'-'+piece+'.png'});
-      }
-    }
-    await p.emulateMedia({reducedMotion:'no-preference'});
-    await p.getByText('Replay',{exact:true}).click();
-    await p.waitForTimeout(3300);
-    await p.screenshot({path:dir+'/'+width+'-moving.png'});
-    assert.deepEqual(errors,[]);
-    console.log(width,'OK',await p.locator('[role=status]').textContent());
-    await ctx.close();
-  }
-}finally{await b.close();server.close()}
+const awake=p=>p.waitForFunction(()=>document.documentElement.dataset.tallerPage==='awake'&&window.tallerUI.state().scene,null,{timeout:60000});
+async function demo(o){const z=await open(o);await z.page.goto(`${BASE}/taller-animaciones.html`);await awake(z.page);return z}
+const text=(p,s)=>p.locator(s).first().textContent(),set=async(p,s)=>{await p.evaluate(s=>{window.antes=tallerUI.scene;tallerUI.set(s)},s);await p.waitForFunction(()=>tallerUI.scene&&tallerUI.scene!==window.antes,null,{timeout:40000})};
+/* pinta una escena pequeña en los segundos pedidos y devuelve, por cada uno, una huella y los puntos de 24×24 */
+const look=(p,o,times,flip=false)=>p.evaluate(async([o,times,flip])=>{const s=await TallerAnimaciones.create({brand:'Casa Ficticia',accent:'#8a2f22',scale:.25,seconds:10,...o}),c=document.createElement('canvas');c.width=s.W/4;c.height=s.H/4;const x=c.getContext('2d',{willReadFrequently:true}),m=new Map();for(const t of flip?[...times].reverse():times){s.paint(x,t);m.set(t,x.getImageData(0,0,c.width,c.height).data)}
+  const out=times.map(t=>{const d=m.get(t),n=24,g=[];for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=(Math.floor((j+.5)*c.height/n)*c.width+Math.floor((i+.5)*c.width/n))*4;g.push(d[k],d[k+1],d[k+2])}return g}),r={out,gpu:s.gpu,said:s.said,W:s.W,H:s.H,duration:s.duration,strokes:s.oil?.strokes||0,marks:s.marks};s.dispose();c.width=0;return r},[o,times,flip]);
+const far=(a,b)=>a.reduce((m,v,i)=>m+Math.abs(v-b[i]),0)/a.length;
+const M={name:'Merluza en salsa verde',price:'21 €',src:'assets/biblioteca/pescados/merluza-verde.webp',allergens:'Pescado · moluscos · gluten'},FOTO={name:'Hamburguesa con queso',price:'14 €',src:'assets/biblioteca/momentos-antojo/hamburguesa-entera.webp',own:true};
+
+const parts={
+  async datos(){
+    await ok('interruptor · solo con TALLER_TEST=1 y solo en Preview',()=>{for(const env of ['production','preview','development',undefined]){assert.equal(tallerEnabled({TALLER_TEST:'1',VERCEL_ENV:env}),env==='preview');assert.equal(tallerEnabled({VERCEL_ENV:env}),false);assert.equal(tallerEnabled({TALLER_TEST:'true',VERCEL_ENV:env}),false)}});
+    const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8'),src=['taller-cargar.js','taller-oleo.js','taller-animaciones.js','taller-animaciones-studio.js'].map(read).join('\n');
+    await ok('privacidad · una pregunta al servidor y ninguna subida',()=>{assert.equal((src.match(/fetch\(/g)||[]).length,1);assert.doesNotMatch(src,/sendBeacon|XMLHttpRequest|WebSocket|localStorage/)});
+    await ok('origen · la mecánica estudiada lleva su licencia y su autor',()=>assert.match(read('taller-oleo.js'),/wet-paint-flow, licencia MIT[\s\S]*Copyright \(c\) 2026 Simon/));
+    await ok('material · todas las imágenes del Taller están en la biblioteca con su procedencia',()=>{const d='assets/biblioteca/taller-animaciones/',files=fs.readdirSync(path.join(ROOT,d));for(const n of ['marco-nogal','marco-oro','marco-negro','pared-cal','pared-ladrillo','suelo','vara','mango','rodillo-funda','rodillo-hierro','brocha-pelo','brocha-mango','pintor-hoja-0','pintor-hoja-1'])assert.ok(files.includes(n+'.webp'),n);assert.ok(files.some(f=>/PROVENANCE/.test(f)));const total=files.filter(f=>f.endsWith('.webp')).reduce((a,f)=>a+fs.statSync(path.join(ROOT,d,f)).size,0);assert.ok(total<6e6,String(total))});
+  },
+  async pagina(){
+    for(const o of [{enabled:false},{fail:true},{down:true}]){const z=await open(o);await z.page.goto(`${BASE}/taller-animaciones.html`);await z.page.waitForFunction(()=>document.documentElement.dataset.tallerPage==='asleep');
+      await ok(`página de ensayo ${o.down?'sin servidor':o.fail?'con error del servidor':'apagada'} · no enseña ni descarga nada`,async()=>{assert.match(await text(z.page,'#gate'),/no disponible/);assert.equal(await z.page.locator('.ta').count(),0);assert.ok(!z.requests.some(r=>/biblioteca|taller-oleo|video-platos/.test(r)))});await z.ctx.close()}
+  },
+  async escenas(){
+    const {ctx,page,errors}=await demo({reduced:true}),P=['oil','crew'];
+    const reference=Object.fromEntries(await Promise.all(P.map(async piece=>[piece,await look(page,{piece,dish:M},[0,1.5,3,5,6.5,7,9.9])])));
+    await ok('las dos piezas · se pintan con óleo de verdad y acaban con la foto, el precio y los alérgenos',()=>{for(const p of P){const r=reference[p];assert.equal(r.gpu,true);assert.ok(r.strokes>4000,String(r.strokes));assert.deepEqual(r.said,['Merluza en salsa verde','21 €','Alérgenos: Pescado, moluscos, gluten','Imagen orientativa']);assert.equal(r.duration,10)}});
+    await ok('avance · cada momento es distinto del anterior',()=>{for(const p of P)for(let i=1;i<5;i++)assert.ok(far(reference[p].out[i],reference[p].out[i-1])>2,p+i)});
+    await ok('mismo segundo, misma imagen · da igual el orden en que se pida',async()=>{for(const piece of P){const b=await look(page,{piece,dish:M},[0,1.5,3,5,6.5,7,9.9],true);b.out.forEach((g,i)=>assert.ok(far(g,reference[piece].out[i])<.6,`${piece} ${i} ${far(g,reference[piece].out[i])}`))}});
+    await ok('formatos y segundos · las cuatro medidas exactas y 10, 15 y 30 segundos',async()=>{for(const [format,W,H] of [['vertical',1080,1920],['retrato',1080,1350],['cuadrado',1080,1080],['horizontal',1920,1080]])for(const piece of P){const r=await look(page,{piece,dish:FOTO,format,seconds:30},[29.9]);assert.deepEqual([r.W,r.H,r.duration],[W,H,30]);assert.ok(!r.said.includes('Imagen orientativa'))}});
+    await ok('la vara · la herramienta toca donde aparece la pintura y el cocinero no se sale del cuadro',async()=>{const bad=await page.evaluate(async d=>{const out=[];for(const format of ['vertical','retrato','cuadrado','horizontal'])for(const kind of ['dish','name','text']){const s=await TallerAnimaciones.create({piece:'crew',kind,dish:d,brand:'Casa Ficticia',text:'Menú del día · 14 €\nGazpacho\nBacalao',format,scale:.2,seconds:15});let prev=null;for(let i=0;i<=15*30;i++){const w=s.where(i/30);if(w.T>2.1&&w.T<11.9){if(!(w.X>0&&w.X<s.W))out.push([format,kind,i,'fuera']);if(w.out>.95&&Math.abs(w.angle)>75)out.push([format,kind,i,'vara',Math.round(w.angle)]);if(prev!=null&&Math.abs(w.X-prev)>s.W*.07)out.push([format,kind,i,'salto',Math.round(w.X-prev)])}prev=w.X}s.dispose()}return out.slice(0,8)},M);assert.deepEqual(bad,[])});
+    await ok('alérgenos · en los dos idiomas; si no se saben, se manda a preguntar y nunca se dice que no hay',async()=>{const f=(v,l)=>page.evaluate(([v,l])=>TallerAnimaciones.allergens(v,l),[v,l]);assert.equal(await f('Gluten · lácteos · sésamo','en'),'Gluten, milk, sesame');assert.equal(await f('Shellfish · nuts','es'),'Marisco, frutos secos');assert.equal(await f(['frutos-secos','huevos'],'es'),'Frutos secos, huevos');assert.equal(await f('Contiene altramuz raro','en'),'Contiene altramuz raro');for(const [lang,q] of [['es','Alérgenos: Pregunta al local'],['en','Allergens: Ask the restaurant']])assert.ok((await look(page,{dish:{...M,allergens:''},lang},[9.9])).said.includes(q))});
+    await ok('marca · el muro lleva el color del local; un color casi blanco o casi negro usa el de la casa y siempre se lee',async()=>{const r=await page.evaluate(()=>['#8a2f22','#d9a441','#1d3f72','#ffffff','#000000','rojo',''].map(a=>{const p=TallerAnimaciones.paintOf(a);return [p.base,TallerAnimaciones.contrast(p.base,p.ink)]}));assert.deepEqual(r[0][0],[138,47,34]);assert.deepEqual(r[3][0],r[4][0]);assert.deepEqual(r[5][0],r[6][0]);for(const [,c] of r)assert.ok(c>=4.5,String(r.map(x=>x[1])));const a=await look(page,{piece:'crew',kind:'name'},[6]),b=await look(page,{piece:'crew',kind:'name',accent:'#1d3f72'},[6]);assert.ok(far(a.out[0],b.out[0])>10)});
+    await ok('nombre larguísimo · entra entero en la cartela o se acorta con puntos, sin salirse',async()=>{const name='Arroz meloso de carabineros de Huelva con alioli suave de azafrán y brotes de temporada recogidos a mano',edge=await page.evaluate(async d=>{const P=CanvasRenderingContext2D.prototype,f=P.fillText,out=[];P.fillText=function(s,x,y,m){const w=this.measureText(s).width,q=this.getTransform(),a=this.textAlign==='center'?x-w/2:x;out.push([s,a*q.a+q.e,(a+Math.min(w,m||w))*q.a+q.e,this.canvas.width]);return f.call(this,s,x,y,...(m?[m]:[]))};for(const piece of ['oil','crew'])for(const format of ['vertical','retrato','cuadrado','horizontal'])(await TallerAnimaciones.create({piece,format,dish:d,scale:.3})).dispose();P.fillText=f;return out.filter(r=>r[1]<-1||r[2]>r[3]+1)},{...M,name});assert.deepEqual(edge,[])});
+    assert.deepEqual(errors,[]);await ctx.close();
+  },
+  async panel(){
+    const {ctx,page,errors,sent}=await demo();
+    await ok('panel · sale con el primer plato en marcha, sin música y sin poder crear hasta confirmar el permiso',async()=>{const s=await page.evaluate(()=>tallerUI.state());assert.deepEqual([s.piece,s.id,s.music,s.playing],['oil','t1','no',true]);assert.equal(await page.locator('.vps-end .vps-main').isDisabled(),true);assert.equal(await page.locator('[data-ta=plato-t7]').count(),0);await page.check('[data-ta=fotos]');await page.waitForTimeout(100);const can=await page.evaluate(()=>VideoPlatos.support().then(c=>!!c));assert.equal(await page.locator('.vps-end .vps-main').isDisabled(),!can);if(!can)assert.match(await text(page,'.vps-say'),/no sabe crear/)});
+    await shot(page,'panel');
+    await ok('cuadrilla · un plato, el nombre del local o un texto; más de cinco líneas avisa y no corta',async()=>{await set(page,{piece:'crew'});assert.equal(await page.locator('.vps-dishes').count(),1);await page.click('[data-ta=pinta-name]');await page.waitForFunction(()=>tallerUI.scene?.kind==='name');assert.equal(await page.locator('.vps-dishes').count(),0);await page.click('[data-ta=pinta-text]');await page.waitForFunction(()=>/Escribe lo que tiene/.test(document.querySelector('.vps-why').textContent)&&!tallerUI.scene);await page.fill('[data-ta=texto]','Uno\nDos\nTres\nCuatro\nCinco\nSeis');await page.waitForFunction(()=>/Caben 5 líneas. Sobran 1/.test(document.querySelector('.vps-why').textContent));await page.fill('[data-ta=texto]','Menú del día · 14 €\nGazpacho o ensalada\nBacalao al pil pil');await page.waitForFunction(()=>tallerUI.scene?.kind==='text',null,{timeout:30000})});
+    await page.evaluate(()=>tallerUI.seek(14));await page.waitForTimeout(200);await shot(page,'panel-menu');
+    await ok('redes · al elegirla pone su formato y sus segundos; Google no deja pasar de 30',async()=>{await page.selectOption('[data-ta=red]','google');assert.deepEqual(await page.evaluate(()=>{const s=tallerUI.state();return [s.format,s.seconds]}),['cuadrado',15]);await page.selectOption('[data-ta=red]','youtube');assert.deepEqual(await page.evaluate(()=>{const s=tallerUI.state();return [s.format,s.seconds]}),['horizontal',30])});
+    await ok('idioma · panel y vídeo en inglés, sin frases sin traducir; el vídeo puede ir en el otro',async()=>{await page.click('[data-idioma=en]');await set(page,{piece:'oil',seconds:10});await page.waitForFunction(()=>tallerUI.state().said[0]==='Hake in green sauce');assert.deepEqual(await page.evaluate(()=>tallerUI.state().said),['Hake in green sauce','21 €','Allergens: Fish, molluscs, gluten','Illustrative image']);for(const o of [{piece:'crew',kind:'name'},{piece:'crew',kind:'text',text:'Set menu'},{piece:'oil',music:'terraza'}])await set(page,o);assert.deepEqual(await page.evaluate(()=>RestaurantIdiomas.missing()),[]);const body=await page.evaluate(()=>document.querySelector('main').innerText);assert.doesNotMatch(body,/[¿¡]|Plato|Marco|Música|Cuadrilla/);await page.selectOption('[data-ta=idioma]','es');await page.waitForFunction(()=>tallerUI.state().said[0]==='Merluza en salsa verde')});
+    await shot(page,'panel-ingles');
+    await ok('foto suelta · se pinta desde el dispositivo, con el nombre que se le ponga, y no se envía',async()=>{const n=sent.length;await page.click('[data-idioma=es]');await page.evaluate(()=>{window.antes=tallerUI.scene});await page.setInputFiles('[data-ta=archivo]',path.join(ROOT,'assets/biblioteca/tapas/croquetas-jamon.webp'));await page.waitForFunction(()=>tallerUI.state().id.startsWith('suelta-')&&tallerUI.scene&&tallerUI.scene!==window.antes);await page.fill('[data-ta=nombre]','Croquetas de la abuela');await page.waitForFunction(()=>tallerUI.state().said[0]==='Croquetas de la abuela');assert.ok(!(await page.evaluate(()=>tallerUI.state().said)).includes('Imagen orientativa'));assert.equal(sent.length,n)});
+    assert.deepEqual(errors,[]);await ctx.close();
+  },
+  async recursos(){
+    const {ctx,page,errors}=await demo();
+    await ok('la animación se para en pausa, fuera de la pantalla y al salir; y vuelve sola',async()=>{const run=()=>page.evaluate(()=>tallerUI.state().running);await page.waitForFunction(()=>tallerUI.state().running);await page.evaluate(()=>{const d=document.createElement('div');d.id='bajo';d.style.height='4000px';document.body.append(d);scrollTo(0,99999)});await page.waitForFunction(()=>!tallerUI.state().running);await page.evaluate(()=>scrollTo(0,0));await page.waitForFunction(()=>tallerUI.state().running);await page.click('.vps-play .vps-btn');assert.equal(await run(),false);await page.click('.vps-play .vps-btn');assert.equal(await run(),true)});
+    await ok('la tarjeta gráfica se para a mitad del trazo · sale la foto, se avisa, y al volver sigue igual que antes',async()=>{const r=await page.evaluate(async()=>{tallerUI.set({seconds:10});await new Promise(r=>setTimeout(r,2500));tallerUI.seek(3);const c=document.querySelector('.ta canvas'),x=c.getContext('2d'),read=()=>{const d=x.getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<d.length;i+=40)s+=d[i];return s},a=read(),e=tallerUI.scene.oil.lose();e.loseContext();await new Promise(r=>setTimeout(r,300));const b=read(),said=document.querySelector('.ta ul').textContent,off=tallerUI.state().gpu;e.restoreContext();await new Promise(r=>setTimeout(r,900));return {a,b,c:read(),said,off,on:tallerUI.state().gpu,losses:tallerUI.scene.losses}});assert.equal(r.off,false);assert.match(r.said,/no puede pintar al óleo/);assert.notEqual(r.a,r.b);assert.equal(r.on,true);assert.ok(Math.abs(r.a-r.c)/r.a<.002,JSON.stringify(r));assert.equal(r.losses,1)});
+    await ok('diez cambios de escena · no se quedan lienzos ni contextos ocupados',async()=>{const n=await page.evaluate(async()=>{const all=[],make=document.createElement;document.createElement=function(t,...a){const e=make.call(this,t,...a);if(t==='canvas')all.push(e);return e};for(let i=0;i<10;i++){const s=await TallerAnimaciones.create({piece:i%2?'crew':'oil',dish:{name:'x',src:'assets/biblioteca/pescados/merluza-verde.webp'},scale:.4,seconds:10}),c=make.call(document,'canvas');c.width=200;c.height=300;s.paint(c.getContext('2d'),5);s.dispose()}document.createElement=make;return {made:all.length,big:all.filter(c=>c.width*c.height>4000).length}});assert.ok(n.made>200,JSON.stringify(n));assert.ok(n.big<=10,JSON.stringify(n))});
+    assert.deepEqual(errors.filter(e=>!/WebGL|CONTEXT_LOST/i.test(e)),[]);await ctx.close();
+    const z=await demo({init:()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return t==='webgl2'?null:g.call(this,t,...a)}}});
+    await ok('sin WebGL2 · las dos piezas salen con la foto y se dice',async()=>{assert.equal(await z.page.evaluate(()=>tallerUI.state().gpu),false);assert.match(await text(z.page,'.ta ul'),/no puede pintar al óleo/);await set(z.page,{piece:'crew'});await z.page.evaluate(()=>tallerUI.seek(14));assert.equal(await z.page.locator('.ta canvas').isVisible(),true)});assert.deepEqual(z.errors,[]);await z.ctx.close();
+    const c=await demo({reduced:true});await ok('reducir movimiento · se enseña la obra acabada y quieta; solo se mueve si alguien pulsa «Ver»',async()=>{const s=await c.page.evaluate(()=>tallerUI.state());assert.deepEqual([s.playing,s.running,s.at],[false,false,15]);await c.page.click('.vps-play .vps-btn');await c.page.waitForFunction(()=>tallerUI.state().running&&tallerUI.state().at<5)});await c.ctx.close();
+  },
+  async movil(){
+    for(const [w,h] of [[320,640],[390,844]]){const {ctx,page,errors}=await demo({w,h});
+      await ok(`móvil ${w} px · nada se sale, todo se puede pulsar y la vista previa va arriba`,async()=>{for(const o of [{piece:'crew',kind:'text',text:'Menú del día · 14 €'},{piece:'oil',music:'terraza'}]){await set(page,o);const r=await page.evaluate(()=>({over:document.documentElement.scrollWidth-innerWidth,small:[...document.querySelectorAll('.ta button,.ta select,.ta input:not([type=checkbox]):not([hidden]),.ta textarea')].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<43.5).map(b=>b.dataset.ta||b.type),top:document.querySelector('.vps-view').getBoundingClientRect().top<document.querySelector('.vps-form').getBoundingClientRect().top}));assert.ok(r.over<=0,String(r.over));assert.deepEqual(r.small,[]);assert.equal(r.top,true)}});
+      await shot(page,'movil-'+w);assert.deepEqual(errors,[]);await ctx.close()}
+  },
+  async estudio(){
+    const boot=async o=>{const z=await open(o);await z.page.goto(`${STUDIO}/`,{waitUntil:'load',timeout:60000});await z.page.waitForFunction(()=>window.RestaurantStudioConfig?.get&&!!document.getElementById('undo-btn')?.onclick,null,{timeout:45000});return z},tab='#studio .studio-nav button[data-panel=taller]';
+    const a=await boot();await ok('web pública · no descarga nada del Taller aunque esté encendido',()=>assert.ok(!a.requests.some(r=>/taller/.test(r))));
+    await a.page.evaluate(()=>document.querySelector('.studio-open').click());await a.page.waitForFunction(()=>document.documentElement.dataset.taller==='ready',null,{timeout:30000});
+    await ok('Studio · una sola pestaña, en «Tu restaurante», con los platos del proyecto; la de vídeos sigue dormida',async()=>{assert.equal(await a.page.locator(tab).count(),1);assert.equal(await a.page.locator('[data-panel=video-platos]').count(),0);await a.page.evaluate(t=>document.querySelector(t).click(),tab);await a.page.waitForFunction(()=>TallerPanel.ui?.state().scene,null,{timeout:40000});const n=await a.page.evaluate(()=>[document.querySelectorAll('#studio .ta .vps-dish').length,RestaurantStudioConfig.snapshot().dishes.length]);assert.ok(n[0]>0&&n[0]<=n[1],String(n));assert.equal(await a.page.locator('#studio .studio-panel:visible').count(),1)});
+    await ok('Studio · los alérgenos son los de la carta del proyecto',async()=>{const r=await a.page.evaluate(()=>{const s=TallerPanel.ui.state(),p=RestaurantStudioConfig.snapshot(),d=p.dishes.find(d=>String(d.id)===s.id);return [s.said.find(x=>/^Alérgenos/.test(x)),p.i18n?.es?.dishes?.[d.id]?.allergens||TallerAnimaciones.allergens(d.allergens,'es')]});const first=String(r[1]||'').split(/[·,]/)[0].trim();assert.ok(first?r[0].toLowerCase().includes(first.toLowerCase()):/Pregunta al local/.test(r[0]),String(r))});
+    await ok('Studio · usarlo no cambia el proyecto ni envía nada',async()=>{const before=await a.page.evaluate(()=>JSON.stringify(RestaurantStudioConfig.snapshot())),n=a.sent.length;await a.page.evaluate(()=>TallerPanel.ui.set({piece:'crew'}));await a.page.waitForTimeout(2500);assert.equal(await a.page.evaluate(()=>JSON.stringify(RestaurantStudioConfig.snapshot())),before);assert.equal(a.sent.length,n)});
+    await a.page.evaluate(()=>TallerPanel.ui.seek(14.5));await a.page.waitForTimeout(400);await shot(a.page,'estudio');assert.deepEqual(a.errors,[]);await a.ctx.close();
+    for(const o of [{enabled:false},{down:true}]){const b=await boot(o);await b.page.evaluate(()=>document.querySelector('.studio-open').click());await b.page.waitForTimeout(2500);await ok(`dormido ${o.down?'sin servidor':'apagado'} · el Studio no descarga el Taller ni enseña su pestaña`,async()=>{assert.ok(!b.requests.some(r=>/taller-(oleo|animaciones)/.test(r)));assert.equal(await b.page.locator('[data-panel=taller]').count(),0)});await b.ctx.close()}
+  },
+  async archivo(){
+    const {ctx,page,errors}=await demo();if(!(await page.evaluate(()=>VideoPlatos.support()))){console.log('OMITIDA «archivo»: este navegador no crea H.264. Usa MOTOR=chrome');await ctx.close();return}
+    const aac=await page.evaluate(()=>VideoPlatosSonido.support().then(c=>!!c)),probe=f=>{const r=spawnSync('ffprobe',['-v','error','-show_streams','-show_format','-of','json',f],{encoding:'utf8'});return r.status===0?JSON.parse(r.stdout):null};
+    const film=async(name,o,W,H)=>{await set(page,{photos:true,...o});const wait=page.waitForFunction(()=>tallerUI.state().result||/No se ha podido|se ha parado/.test(document.querySelector('.vps-say').textContent),null,{timeout:170000});const t=Date.now();await page.click('.vps-end .vps-main');await wait;assert.ok(await page.evaluate(()=>tallerUI.state().result),await text(page,'.vps-say'));const [d]=await Promise.all([page.waitForEvent('download'),page.click('.vps-end a')]),file=path.join(SHOTS,name+'.mp4');await d.saveAs(file);assert.match(d.suggestedFilename(),/\.mp4$/);
+      const size=await page.evaluate(async()=>{const v=document.querySelector('.ta video');if(v.readyState<1)await new Promise(r=>v.onloadedmetadata=r);return [v.videoWidth,v.videoHeight,v.duration]});assert.deepEqual(size.slice(0,2),[W,H]);assert.ok(Math.abs(size[2]-o.seconds)<.1,String(size));
+      const p=probe(file);if(p){const v=p.streams.find(s=>s.codec_type==='video'),a=p.streams.find(s=>s.codec_type==='audio');assert.equal(v.codec_name,'h264');assert.equal(+v.nb_frames,o.seconds*30);assert.equal(!!a,!!o.music&&o.music!=='no'&&aac)}console.log(`  ${name}: ${((Date.now()-t)/1000).toFixed(0)} s, ${(fs.statSync(file).size/1e6).toFixed(1)} MB${p?'':' (sin ffprobe)'}`)};
+    await ok('archivo · «Plato al óleo» vertical, 10 segundos',()=>film('oleo-vertical',{piece:'oil',seconds:10,format:'vertical',music:aac?'sobremesa':'no'},1080,1920));
+    await ok('archivo · «La cuadrilla del muro» cuadrada, 10 segundos',()=>film('cuadrilla-cuadrado',{piece:'crew',kind:'dish',seconds:10,format:'cuadrado',music:'no'},1080,1080));
+    await ok('cancelar · a mitad no deja ningún archivo',async()=>{await set(page,{seconds:15});await page.click('.vps-end .vps-main');await page.waitForFunction(()=>document.querySelector('.ta progress')?.value>.05,null,{timeout:60000});await page.click('[data-ta=cancelar]');await page.waitForFunction(()=>/Cancelado/.test(document.querySelector('.vps-say').textContent));assert.equal(await page.locator('.vps-end video').count(),0)});
+    assert.deepEqual(errors,[]);await ctx.close();
+  },
+};
+if(!only.length)only=Object.keys(parts);
+try{for(const p of only){if(!parts[p])throw new Error('parte desconocida: '+p);await parts[p]()}console.log(`${pass} comprobaciones OK (${MOTOR}: ${only.join(', ')})`)}catch(e){console.error(e);process.exitCode=1}finally{await browser.close();server.close?.();setTimeout(()=>process.exit(),500)}

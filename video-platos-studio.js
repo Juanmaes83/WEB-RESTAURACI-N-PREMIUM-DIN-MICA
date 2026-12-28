@@ -151,7 +151,7 @@ ${R} select{appearance:none;-webkit-appearance:none;min-height:44px;padding-righ
     const said=(project?.i18n||{})[lang]?.dishes||{},out=[];for(const [i,d] of (Array.isArray(project?.dishes)?project.dishes:[]).entries()){
       if(!d||d.enabled===false||d.hidden||!V.txt(d.name))continue;const id=V.txt(d.id)||`plato-${i+1}`;let src=V.txt(typeof d.image==='string'?d.image:d.image?.src),own=!!d.cloudPath&&!!src;
       if(d.localMedia===true&&!d.cloudPath){if(!mine.has(id)){const r=await window.RestaurantStore?.loadMedia?.(d.id).catch(()=>null);mine.set(id,r?.file?URL.createObjectURL(r.file):'')}src=mine.get(id);own=!!src}
-      out.push({id,name:V.txt(said[d.id]?.name)||V.txt(d.name),price:V.txt(d.price),src,own});
+      out.push({id,name:V.txt(said[d.id]?.name)||V.txt(d.name),price:V.txt(d.price),src,own,allergens:said[d.id]?.allergens||d.allergens||''});
     }
     return out;
   }
@@ -243,20 +243,14 @@ ${R} select{appearance:none;-webkit-appearance:none;min-height:44px;padding-righ
       status();
     }
     /* ── la música en la vista previa: el mismo sonido que irá en el archivo. Solo suena después de que el dueño elija una ── */
-    let ctx=null,heard=null,node=null,zero=0,round=0;
-    const wake=()=>{if(st.music.kind==='no')return;try{ctx??=new AudioContext({sampleRate:N.RATE});ctx.resume?.()}catch{}},hush=()=>{if(!node)return;try{node.stop()}catch{}node.disconnect();node=null};
-    async function tune(){
-      const my=++round,o=song();hush();heard=null;tune.bad=false;if(!o||!scene)return;
-      try{const b=await N.render(o,scene.duration);if(my===round)heard=b}catch{if(my===round){tune.bad=true;status()}}
-    }
-    function follow(on){if(!on||!heard||ctx?.state!=='running'||at>=heard.duration){hush();return}
-      if(node&&Math.abs(ctx.currentTime-zero-at)<.09){at=ctx.currentTime-zero;return}hush();node=ctx.createBufferSource();node.buffer=heard;node.connect(ctx.destination);node.start(0,at);zero=ctx.currentTime-at}
+    const sound=N.player(),wake=()=>{if(st.music.kind!=='no')sound.wake()};
+    async function tune(){tune.bad=false;if(!await sound.tune(scene&&song(),scene?.duration)){tune.bad=true;status()}}
     const paint=()=>{if(!scene)return;V.paint(x,scene,at);bar.value=Math.round(at/scene.duration*1000)};
     /* el vídeo suelta el archivo antes de borrarlo: si aún lo estaba leyendo, daba un aviso de archivo perdido */
     function drop(){if(!result)return;const v=made.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}URL.revokeObjectURL(result);result=null}
     function changed(full=true){if(job)job.abort();drop();made.replaceChildren();if(full)draw();status();clearTimeout(timer);timer=setTimeout(preview,full?30:260)}
-    function tick(now){if(!host.isConnected){hush();ctx?.close?.();return}const dt=Math.min(.1,(now-last)/1000);last=now;if(playing&&scene&&!job&&!result&&canvas.offsetParent&&!document.hidden){at+=dt;if(at>scene.duration+.6)at=0;follow(true);paint()}else follow(false);requestAnimationFrame(tick)}
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+    function tick(now){if(!host.isConnected){sound.close();return}const dt=Math.min(.1,(now-last)/1000);last=now;if(playing&&scene&&!job&&!result&&canvas.offsetParent&&!document.hidden){at+=dt;if(at>scene.duration+.6)at=0;at=sound.follow(true,at);paint()}else sound.follow(false,at);requestAnimationFrame(tick)}
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.hush()});
     play.addEventListener('click',()=>{playing=!playing;wake();if(playing&&scene&&at>=scene.duration-.05)at=0;status()});
     bar.addEventListener('input',()=>{playing=false;at=scene?bar.value/1000*scene.duration:0;paint();status()});
     make.addEventListener('click',async()=>{
@@ -270,7 +264,7 @@ ${R} select{appearance:none;-webkit-appearance:none;min-height:44px;padding-righ
     });
     async function refresh(){words();dishes=await dishesOf(project?.()||{},lang());const ids=new Set(all().map(d=>d.id));st.ids=st.ids.filter(i=>ids.has(i));if(!st.ids.length)st.ids=all().slice(0,st.mode==='resena'?1:Math.min(3,limit())).map(d=>d.id);draw();await preview()}
     I.onChange(()=>{if(!job&&host.isConnected)refresh()});V.support().then(c=>{h264=!!c;status()});N.support().then(c=>{aac=!!c;status()}).catch(()=>{aac=false;status()});status();requestAnimationFrame(t=>{last=t;tick(t)});
-    return {refresh,state:()=>({...st,ids:[...st.ids],at,playing,busy:!!job,scene:!!scene,duration:scene?.duration||0,result,sound:heard?{seconds:heard.duration,on:!!node}:null}),set:p=>{Object.assign(st,p,p.music?{music:{...st.music,...p.music}}:{});changed()},seek:t=>{playing=false;at=t;paint();status()}};
+    return {refresh,state:()=>({...st,ids:[...st.ids],at,playing,busy:!!job,scene:!!scene,duration:scene?.duration||0,result,sound:sound.heard}),set:p=>{Object.assign(st,p,p.music?{music:{...st.music,...p.music}}:{});changed()},seek:t=>{playing=false;at=t;paint();status()}};
   }
 
   /* ───────── pestaña del Studio ───────── */
@@ -282,7 +276,7 @@ ${R} select{appearance:none;-webkit-appearance:none;min-height:44px;padding-righ
     const words=()=>{h.textContent=btn.textContent=t('Vídeo de tus platos');lead.textContent=t('De las fotos de tu carta, un vídeo corto listo para tus redes. Se crea en tu dispositivo y no se sube a ningún sitio.')};words();I.onChange(words);
     panel.append(intro,el('div','vps-host'));scroll.append(panel);btn.type='button';btn.dataset.panel='video-platos';nav.append(btn);btn.addEventListener('click',show);document.documentElement.dataset.videoStudio='ready';return true;
   }
-  window.RestaurantVideoStudio=Object.freeze({mount,show,get ui(){return ui}});
-  if(document.documentElement.dataset.videoPage)return;
-  if(!install()){const mo=new MutationObserver(()=>{if(install())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true})}
+  /* la pestaña la pide class4-runtime-guard.js; el Taller carga este archivo solo por kit (estilo y lista de platos) */
+  const tab=()=>{if(!install()){const mo=new MutationObserver(()=>{if(install())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true})}};
+  window.RestaurantVideoStudio=Object.freeze({mount,show,tab,kit:Object.freeze({el,styles,dishesOf}),get ui(){return ui}});
 })();

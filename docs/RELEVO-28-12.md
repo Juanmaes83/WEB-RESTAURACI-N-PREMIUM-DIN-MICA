@@ -44,7 +44,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - **Facturación:** probada en Stripe de prueba. Sin cobros reales.
 - **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», fusionados en la PR 371. Su segunda entrega (red, duración y música), en la PR 373.
 - **28/12, lote B:** «La Entrada» y «La Cuerda de la Casa», corregidas y en español e inglés, en la PR 372.
-- **28/12, lote C:** Taller de Animaciones, en su rama.
+- **28/12, lote C:** Taller de Animaciones, construido y probado, en español e inglés, en PR en borrador.
 
 ## 5. En marcha ahora
 
@@ -54,7 +54,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | **A** · Vídeo de tus platos y La Reseña en Escena | **Fusionado en `main` el 28/12** (PR 371, `7ab8b9d`), 89 de 89 en verde, dormido. En Producción responde «local no habilitado» | Nada |
 | **A, segunda entrega** · red, duración y música | Rama `escaparates/video-redes-musica`, PR en borrador. Construido y probado, en español e inglés. `VIDEO_PLATOS_TEST` apunta ahora a esta rama | OK visual de Juan, **que escuche las tres músicas de la casa**, y auditoría de Muse |
 | **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | PR 372, en borrador, ya apuntando a `main`. Correcciones de Juan construidas, probadas y en español e inglés | OK visual nuevo de Juan y auditoría de Muse. Al fusionar, poner a «0» `ENTRADA_CUERDA_TEST` |
-| **C** · Taller de Animaciones | Rama `escaparates/lote-c-taller`, apoyada en B y en la segunda entrega de A | Ver [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) |
+| **C** · Taller de Animaciones | PR en borrador desde `escaparates/lote-c-taller`, apoyada en B y en la segunda entrega de A. Construido y probado en local. Ver [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) | OK visual de Juan y auditoría de Muse. Se fusiona después de la 372 y la 373. Al fusionar, poner a «0» `TALLER_TEST` |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |

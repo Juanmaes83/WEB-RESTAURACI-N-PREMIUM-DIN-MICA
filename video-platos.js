@@ -299,5 +299,5 @@
   const fileName=o=>[slug(o.brand),o.review?.text?(o.lang==='en'?'review':'resena'):slug(o.dishes?.[0]?.name),o.format].filter(Boolean).join('-')+'.mp4';
   /* el servidor decide; cualquier duda, apagado */
   let asked=null;const serverOn=()=>asked??=root.fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'video-status'})}).then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
-  root.VideoPlatos=Object.freeze({FORMATS,NETWORKS,CHECKED,PACES,SECONDS,TABLES,TEMPLATES,FONTS,SOURCES,REVIEW_MAX,FPS,prepare,paint,free,make,makeScene,support,canUse,reviewProblem,pagesOf,look,image,fileName,serverOn,txt});
+  root.VideoPlatos=Object.freeze({FORMATS,NETWORKS,CHECKED,PACES,SECONDS,TABLES,TEMPLATES,FONTS,SOURCES,REVIEW_MAX,FPS,prepare,paint,free,make,makeScene,support,canUse,reviewProblem,pagesOf,look,image,letters,fileName,serverOn,txt});
 })(window);
