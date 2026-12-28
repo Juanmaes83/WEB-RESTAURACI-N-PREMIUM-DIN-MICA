@@ -63,7 +63,23 @@ Es una portada de cine para hamburgueserías, y para cualquier plato con capas. 
 
 ## 5. Medios que hacen falta (bloquea la pieza)
 
-La regla es «sin imágenes ni vídeos con IA sin permiso de Juan». Hay dos caminos:
+**Decidido por Juan el 28/12: rodaje propio. No se genera nada con IA.**
+
+Ficha de rodaje para el local:
+
+- **Encuadre:** cámara fija sobre trípode, de frente y a la altura del plato, con la hamburguesa centrada y ocupando un 60 % del alto. El fondo es una pared o tela casi negra, mate y sin marcas.
+- **Luz:** una sola fuente suave y cálida desde arriba a la izquierda, siempre la misma en las tres tomas. Sin luz de ventana, para que no cambie entre tomas.
+- **Formato:** 1920 × 1080 o más, a 25 fps, con exposición, balance de blancos y foco en manual. Se entregan los originales; las copias para la web las hacemos nosotros.
+- **Las tres tomas:**
+  1. **Caída:** el pan de abajo en su sitio. Los ingredientes se dejan caer en orden, desde fuera de cuadro o colgados con hilo fino, que luego se borra.
+  2. **Salsa y capas:** se rueda con las capas sujetas en vertical, separadas unos 3 cm, con varillas por detrás. Si no se puede, se hace una foto por capa con la misma luz y el despiece lo hacemos nosotros en el lienzo.
+  3. **Queso:** la hamburguesa cerrada y el queso fundido cayendo desde arriba. Una toma limpia.
+- **Fotos fijas:** el plato completo, cada capa por separado y la fila de las hamburguesas de la carta en sus peanas o tablas, todo sin texto.
+- **Nombres:** `hamburguesa-caida.mp4`, `hamburguesa-capas.mp4`, `hamburguesa-queso.mp4`, `capa-<nombre>.jpg` y `fila-carta.jpg`.
+
+Si el rodaje no da la toma 2, el plan B es el despiece con las fotos de cada capa, que ya hace Class 26.
+
+Opciones que se valoraron:
 
 - **A. Rodaje propio** con la hamburguesa real del local. Son tres clips de 16:9 a 1920 × 1080, entre 24 y 25 fps, H.264 y sin audio. Cada clip empieza en el último fotograma del anterior:
   1. **Caída:** los ingredientes flotan sobre el pan de abajo y caen uno a uno. Fondo casi negro.
