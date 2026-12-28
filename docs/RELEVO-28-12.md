@@ -19,8 +19,12 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - Muse escribe en el documento madre de Google, sección «AUDITORÍAS DE MUSE PARA CLAUDE — buzón único». Se lee, se aplica y se anota en [`BUZON-MUSE.md`](BUZON-MUSE.md). Sin esa nota, no está aplicada. El enlace lo da Juan.
 
 ## 3. Dónde está cada cosa
+**La versión buena de este relevo es la de la rama `escaparates/lote-c-taller`:** contiene los lotes A y B y lo empezado del C.
+
 | Qué | Dónde |
 |---|---|
+| **Correcciones de Juan en cola (lo primero)** | [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md) |
+| Lote C, Taller de Animaciones: diseño y lista | [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) |
 | Plan y registro de todo lo hecho | [`PLAN-UNIFICADO.md`](PLAN-UNIFICADO.md) |
 | Auditorías de Muse y órdenes de Juan | [`BUZON-MUSE.md`](BUZON-MUSE.md) |
 | Qué falta para terminar y vender | [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md) |
@@ -36,7 +40,9 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 ## 4. Hecho hasta hoy, en resumen
 - **Fusionado en `main` y dormido:** 19 portadas, Carta Viva (4 estilos), Momentos (7 lotes), Katana Viva, home comercial, Studio en el móvil, cierre del alta por foto, configurador de platos, reservas por la web, alta por QR del club, atención y fichas «En desarrollo».
 - **Facturación:** probada en Stripe de prueba. Sin cobros reales.
-- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», en la PR 371.
+- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», en la PR 371. Ya en español e inglés y con la marca del local.
+- **28/12, lote B:** «La Entrada» y «La Cuerda de la Casa», en la PR 372. Todavía solo en español.
+- **28/12, lote C:** imágenes del Taller de Animaciones hechas en Blender y diseño escrito. Sin código de la pieza.
 
 ## 5. En marcha ahora
 **Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Sin construir.
@@ -44,22 +50,24 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 <!-- ESTADO: actualizar en cada paso -->
 | Lote | Estado | Qué falta |
 |---|---|---|
-| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
-| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido y probado, dormido. Rama `escaparates/lote-b-entrada-cuerda`, PR 372, en borrador, apoyada en la del lote A. Probado también en su Preview real. **OK visual de Juan: sí (28/12)** | Cuando se fusione el A: traer `main`, apuntar la PR a `main` y dejar correr sus comprobaciones. Después, auditoría de Muse. Al fusionar, borrar `ENTRADA_CUERDA_TEST` de la Preview de la rama |
-| **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
+| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | 1) Ver si la última subida (`732f5a8`) queda en verde completo. 2) Nueva auditoría de Muse. 3) Duración, red social y música, en cola. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
+| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | Construido, dormido y probado (78 de 78). Rama `escaparates/lote-b-entrada-cuerda`, PR 372, en borrador, apoyada en la del A. OK visual de Juan el 28/12, y **después pidió cambios** | 1) Correcciones de la cuerda y la entrada, en cola. 2) Español e inglés y la marca: textos fijos en `la-entrada.js`, `la-cuerda.js`, `entrada-cuerda-web.js`, `entrada-cuerda.html` y su parte de `reservar.mjs`. 3) Nuevo OK visual y Muse. 4) Fusionado el A: traer `main` y apuntar la PR a `main`. Al fusionar, borrar `ENTRADA_CUERDA_TEST` |
+| **C** · Taller de Animaciones | **Empezado.** Rama `escaparates/lote-c-taller`, sin PR. Imágenes, receta y diseño hechos | Motor, dos piezas, panel, interruptor, pruebas y PR: lista en [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) |
 | **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
 | **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan
+- Al romper la entrada: ¿se confirma la reserva entera, o solo que el cliente vendrá y el local confirma aparte?
+- Si se fusiona ya el lote A cuando esté verde y apto, y la duración y la música van en otra PR, o se espera a tenerlo todo.
 - Si el muro de reseñas en la web se hace como segundo tramo del lote A.
 - Aplicar la regla de nombres de foto en la base de ensayo.
 - Lo de siempre para vender: nombre y dominio, textos legales (M16), Stripe real y piloto con un local. Detalle en [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md).
 
 ## 7. Cómo seguir, paso a paso
 1. `git fetch`, mirar las PR abiertas y leer las dos últimas entradas de [`BUZON-MUSE.md`](BUZON-MUSE.md).
-2. Terminar lo que diga la tabla de «En marcha ahora», de arriba abajo.
+2. Orden: PR 371 en verde y auditoría de Muse; correcciones de Juan (cuerda, entrada, vídeos); lote B en español e inglés; terminar el lote C; después D, E y F.
 3. Una rama por lote, desde `main`. Patrón de pieza dormida: acción en `server/commerce-http.mjs`, cargador en `class4-runtime-guard.js`, pestaña en `class51-studio-nav-groups.js`, página de ensayo `noindex`, prueba en `tests/` y su control en `.github/workflows/`. El lote A sirve de ejemplo completo.
 4. Pruebas: `node --import ./tests/support/local-resources.mjs tests/<prueba>.mjs`. Hacen falta `playwright@1.55.0` y `gsap@3.13.0` en la raíz del repo.
 5. La variable `…_TEST` se crea en Vercel **solo para la rama**. Vercel exige que la rama ya exista: se sube primero en el punto de `main`, se crea la variable y después se sube el trabajo.
@@ -71,4 +79,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - El Chromium de Playwright no crea H.264. El archivo MP4 real se prueba con Chrome (`MOTOR=chrome`).
 - Un fallo que solo sale en GitHub se estudia en una rama de ensayo con un único trabajo, sin PR, para no gastar las 90 comprobaciones.
 - La foto `tapas/pulpo-gallega` de la biblioteca tiene dos patatas medio transparentes. Sin tocar.
+- Subir un cambio al lote A obliga a llevarlo al B y del B al C (`git merge`), en ese orden.
+- El control `class51-studio-nav` falló una vez porque una pestaña no llegó a cargar. El cargador ahora lo reintenta y hay prueba con el corte de red provocado.
+- `tests/carta-pop-e2e.mjs` tarda más de dos minutos: se lanza en segundo plano.
 - Sin probar en ningún lote: iPhone y Android reales.
