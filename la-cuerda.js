@@ -138,7 +138,7 @@
       if(x.getImageData(w>>1,h>>1,1,1).data[3]<200){tile=null;clearTimeout(retry);retry=root.setTimeout(()=>{if(alive)load()},Math.min(3e3,250*++tries))}else tries=0;
     }
     function draw(s){
-      s.d.set(s.u);s.drawn++;const x=s.c.getContext('2d'),d=L.dpr,P=[];x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s.w,s.H);
+      s.d.set(s.u);s.drawn++;/* también en memoria normal: con la tarjeta gráfica, Safari llegó a dejar en blanco la cuerda entera (28/12) */const x=s.c.getContext('2d',{willReadFrequently:true}),d=L.dpr,P=[];x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s.w,s.H);
       /* curva suave que pasa por los nudos */
       const M=Math.max(24,Math.ceil(s.w/5));for(let i=0;i<=M;i++){const k=i/M*(N-1),a=clamp(Math.floor(k),0,N-2),f=k-a,g=q=>{q=clamp(q,0,N-1);return s.rest[q]+s.u[q]},p0=g(a-1),p1=g(a),p2=g(a+1),p3=g(a+2);
         P.push([i/M*s.w,L.y+.5*(2*p1+(p2-p0)*f+(2*p0-5*p1+4*p2-p3)*f*f+(3*p1-p0-3*p2+p3)*f*f*f)])}
