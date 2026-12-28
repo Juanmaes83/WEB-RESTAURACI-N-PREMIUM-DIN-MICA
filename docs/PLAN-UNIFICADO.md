@@ -395,3 +395,8 @@ La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La 
 - **Mientras esperas:** puzle, tapa escondida, truco de cartas y tabla que gira, dentro de la lista de espera y de la mesa. Al llegar el turno el juego se corta y el foco va al aviso. Sin premios y sin tocar la cola.
 - Pruebas: 14 de reglas, base y servidor, 23 en Chromium y 23 en el motor de Safari.
 - Falta: auditoría de Muse, OK visual de Juan, una tele y un móvil de verdad. Detalle en [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md).
+**28/12, lote F, pieza 1 · Pregúntale a tu restaurante** (rama `escaparates/lote-f1-tu-semana`, en borrador, dormido con `INSIGHTS_TEST`):
+- Seis preguntas bajo «Tu semana», contestadas con las ventas del local: día flojo, platos de los que depende, peso de cada sección, qué sale junto, si vuelven y qué deja cada plato.
+- Un día cerrado no cuenta como cero ventas. Sin costes no hay margen. Sin historial no se habla de retorno.
+- Pruebas: 17 de reglas, base y servidor, 14 en Chromium y 14 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan y aplicar la base candidata en pruebas. Detalle en [`PREGUNTALE-A-TU-RESTAURANTE.md`](PREGUNTALE-A-TU-RESTAURANTE.md).

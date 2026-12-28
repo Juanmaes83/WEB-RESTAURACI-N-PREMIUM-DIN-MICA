@@ -19,6 +19,7 @@ import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
 import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
+import {insightsService,insightsEnabled} from './insights.mjs';
 import {movilService,movilEnabled,uploadSigner,publisher} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -75,6 +76,7 @@ export async function quotes(req,res){
     if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:env('M07_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled()});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled()});
     if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     /* Servicios en desarrollo (23/12): fichas «En desarrollo» del Studio y su demanda (clic o contacto consentido).
@@ -390,7 +392,12 @@ export async function pos(req,res){
     if(b.action==='connect')return send(res,await s.connect({source:b.source,mapping:b.mapping,rotate:b.rotate===true}));
     if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
     if(b.action==='week')return send(res,weekEnabled()?await s.week({endDate:String(b.endDate||'')}):{status:404,ok:false,reason:'week'});
-    if(b.action==='summary')return send(res,await s.summary({businessDate:String(b.businessDate||'')}));
+    if(b.action==='insights'||b.action==='insights-costs'){
+      if(!insightsEnabled())return send(res,{status:404,ok:false,reason:'insights'});
+      const q=insightsService({rpc:p.rpc,restaurantId:p.body.restaurantId});
+      return send(res,b.action==='insights'?await q.read({endDate:String(b.endDate||'')}):await q.costs({vat:b.vat,costs:b.costs}));
+    }
+    if(b.action==='summary')return send(res,{...await s.summary({businessDate:String(b.businessDate||'')}),...(insightsEnabled()?{insights:true}:{})});
     return send(res,await s.status());
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
