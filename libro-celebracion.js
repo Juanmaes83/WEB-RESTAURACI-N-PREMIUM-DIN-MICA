@@ -243,7 +243,7 @@ precision mediump float;void main(){}`;
     }
     function size(){const r=view.getBoundingClientRect();W=r.width;HH=r.height;if(!W||!HH)return false;dpr=Math.min(2,root.devicePixelRatio||1);const was=narrow;narrow=W<720;if(was!==narrow){S.side=1;S.sideAt=1;if(faces.length)sync(true)}const cw=Math.round(W*dpr),ch=Math.round(HH*dpr);if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}return true}
     function frame(now){
-      raf=0;if(dead||!faces.length)return;const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(!size())return;
+      raf=0;if(dead||!faces.length)return;/* en un equipo lento salta más por imagen: tarda lo mismo, no va a cámara lenta */const dt=Math.min(.25,(now-(last||now))/1000);last=now;if(!size())return;
       const chase=(a,b,v)=>{const d=b-a;return Math.abs(d)<=v*dt?b:a+Math.sign(d)*v*dt};
       if(S.drag?.live){S.pos=S.drag.pos}
       else{
