@@ -1,6 +1,6 @@
 name: Momentos · La Persiana, Vaho, Pizarra Viva y La Cuenta al Revés (demo, Studio y web)
 
-# momentos.html, momentos-cena.html, momentos-antojo.html, momentos-horas.html, momentos-volver.html y momentos-oficio.html (lotes 1 a 6), la pestaña del Studio, la web de cada local y la pizarra en vivo. Dormido salvo HEROES_WOW_TEST (nunca en Producción).
+# momentos.html, momentos-cena.html, momentos-antojo.html, momentos-horas.html, momentos-volver.html y momentos-oficio.html (lotes 1 a 6), momentos-mantel.html (ensayo del lote 7), la pestaña del Studio, la web de cada local y la pizarra en vivo. Dormido salvo HEROES_WOW_TEST (nunca en Producción).
 # Solo corre si el PR toca estos archivos.
 on:
   pull_request:
@@ -16,6 +16,7 @@ on:
       - 'momentos-horas*'
       - 'momentos-volver*'
       - 'momentos-oficio*'
+      - 'momentos-mantel*'
       - 'momentos-local.js'
       - 'momentos-web.js'
       - 'momentos-studio.js'
@@ -51,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [demo, 'cena datos dormido sobremesa', 'cena vela invito', 'antojo datos dormido croqueta', 'antojo mordisco antojo oye', 'horas datos dormido horas', 'horas mantel cuantos', 'volver datos dormido fuego', 'volver conserva retorno', 'oficio datos dormido barra', 'oficio cuchara', 'oficio mundo', pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno', 'lotes hambre noche', cita, 'movil2 estudio2', 'datos4 horas4', 'grupos movil4', estudio4, 'datos5 tarro5', 'retorno5 movil5', estudio5, 'datos6 marca6', movil6, estudio6]
+        parte: [demo, 'cena datos dormido sobremesa', 'cena vela invito', 'antojo datos dormido croqueta', 'antojo mordisco antojo oye', 'horas datos dormido horas', 'horas mantel cuantos', 'volver datos dormido fuego', 'volver conserva retorno', 'oficio datos dormido barra', 'oficio cuchara', 'oficio mundo', 'mantel datos dormido red', 'mantel mesa movil', pizarra, 'dormida publica', 'movil viva', 'datos estudio dueno', 'lotes hambre noche', cita, 'movil2 estudio2', 'datos4 horas4', 'grupos movil4', estudio4, 'datos5 tarro5', 'retorno5 movil5', estudio5, 'datos6 marca6', movil6, estudio6]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -88,11 +89,14 @@ jobs:
       - name: Marca y oficio (lote 6)
         if: startsWith(matrix.parte, 'oficio')
         run: P='${{ matrix.parte }}'; node tests/momentos-oficio-e2e.mjs ${P#oficio}
+      - name: Un Solo Mantel (ensayo del lote 7)
+        if: startsWith(matrix.parte, 'mantel')
+        run: P='${{ matrix.parte }}'; node tests/momentos-mantel-e2e.mjs ${P#mantel}
       - name: Pizarra en vivo (Postgres real en memoria)
         if: matrix.parte == 'pizarra'
         run: node tests/momentos-pizarra-pg.mjs
       - name: Studio, web del local y móvil del dueño
-        if: matrix.parte != 'demo' && matrix.parte != 'pizarra' && !startsWith(matrix.parte, 'cena') && !startsWith(matrix.parte, 'antojo') && !startsWith(matrix.parte, 'horas') && !startsWith(matrix.parte, 'volver') && !startsWith(matrix.parte, 'oficio')
+        if: matrix.parte != 'demo' && matrix.parte != 'pizarra' && !startsWith(matrix.parte, 'cena') && !startsWith(matrix.parte, 'antojo') && !startsWith(matrix.parte, 'horas') && !startsWith(matrix.parte, 'volver') && !startsWith(matrix.parte, 'oficio') && !startsWith(matrix.parte, 'mantel')
         run: node tests/momentos-studio-e2e.mjs ${{ matrix.parte }}
       - name: Capturas
         if: always()
@@ -107,5 +111,6 @@ jobs:
             tests/screenshots/momentos-horas/
             tests/screenshots/momentos-volver/
             tests/screenshots/momentos-oficio/
+            tests/screenshots/momentos-mantel/
           if-no-files-found: ignore
           retention-days: 7
