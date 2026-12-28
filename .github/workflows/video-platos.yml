@@ -24,15 +24,16 @@ permissions:
 
 jobs:
   video-platos:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.maquina }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {parte: motor-y-panel, motor: chromium, pruebas: datos pagina movimientos resena movil estudio}
-          - {parte: archivo-mp4, motor: chrome, pruebas: archivo}
-          - {parte: motor-de-safari, motor: webkit, pruebas: pagina movimientos resena movil}
+          - {parte: motor-y-panel, maquina: ubuntu-24.04, motor: chromium, pruebas: datos pagina movimientos resena movil estudio}
+          - {parte: archivo-mp4, maquina: ubuntu-24.04, motor: chrome, pruebas: archivo}
+          # en Linux el motor de Safari se cierra solo al redibujar un lienzo en cada fotograma (medido el 28/12): va en un Mac
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: pagina movimientos resena movil}
     name: video-platos (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +44,9 @@ jobs:
         if: matrix.motor != 'chrome'
         uses: actions/cache@v4
         with:
-          path: ~/.cache/ms-playwright
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
           key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
       - name: Instalar Playwright y GSAP 3.13.0 (npm)
         run: |
@@ -52,7 +55,7 @@ jobs:
       - name: Instalar el navegador
         if: matrix.motor != 'chrome'
         run: |
-          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
           npx playwright install --with-deps ${{ matrix.motor }}
       - name: Vídeo de tus platos · con recursos locales
         env:
