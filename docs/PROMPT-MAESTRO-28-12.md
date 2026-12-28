@@ -12,15 +12,16 @@ Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
 
 Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con frases cortas. Trabaja solo y en orden. Si algo se bloquea, anótalo aquí y sigue con lo siguiente.
 
-## 0. Dónde se quedó la última sesión (28/12, 23:55 UTC)
+## 0. Dónde se quedó la última sesión (29/12, 00:00 UTC)
 
 Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
 
 **1. El pasillo (#385).** Hecho: fusionado en `main` (`1527288`) con 177 de 177 comprobaciones en verde. No hay nada que hacer.
 
 **2. La hamburguesa al scroll.** [#386](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/386), en borrador, dormida con `HAMBURGUESA_TEST`.
-   - Hecho: 61 imágenes definitivas, página, Studio, lector de clips y pruebas. Chromium 23 de 23 y motor de Safari 20 de 20.
+   - Hecho: 61 imágenes definitivas, página, Studio, lector de clips y pruebas. Chromium 24 de 24 y motor de Safari 21 de 21.
    - Corregido después de subirla: con los clips del local, cambiar de sentido mientras el vídeo se leía podía dejar la imagen en otro momento. Lo destapó el Mac de GitHub.
+   - Corregido el 29/12: en Safari, el lector se reiniciaba sin parar al llegar al final de un clip y no enseñaba la última imagen. Reproducido aquí con un lector que imita al de Safari.
    - Falta: el OK de Juan a la página y verla en un móvil de verdad.
 
 **3. La caja (#379).** Rama `escaparates/lote-f3-caja`, en borrador, dormida con `CAJA_TEST`.
@@ -28,14 +29,18 @@ Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
    - Los fotogramas están en `assets/biblioteca/envases/_fotogramas/`. Para rehacer uno: `tools/envases.blender.py` y `tools/envases-capas.py`.
    - Falta: el OK de Juan, leer el QR con la cámara de un móvil de verdad y un pedido de prueba de principio a fin.
 
-**4. Monta tu bol (3.4).** En marcha. Las 63 imágenes están hechas. Rama `escaparates/lote-j-bol`.
+**4. Monta tu bol (3.4).** [#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387), en borrador, dormido con `BOL_TEST`. Rama `escaparates/lote-j-bol`.
+   - Hecho: 69 imágenes propias, página, Studio, demo y pruebas. Chromium 27 de 27 y motor de Safari 25 de 25.
+   - Falta: el OK de Juan y probarlo en un móvil de verdad.
+
+**5. Lo siguiente:** la carta a pantalla completa (3.5).
 
 **Avisos:**
 - `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
 - La instalación de Blender está en el punto 9.
 - **Un solo render cada vez.** Dos a la vez agotaron la memoria y el sistema mató uno.
 - Los guiones de `tools/relevo/` son de ayuda: fusionar en verde, unir documentos y sacar fotos. No forman parte del producto.
-- `review/escaparates-todo` está al día con el pasillo, pero no lleva la hamburguesa ni las cajas nuevas.
+- `review/escaparates-todo` lleva la hamburguesa, la caja con sus ocho envases y el bol. Se ven en `revision.html`.
 - Higgsfield no tiene créditos. No se compran.
 - Hugging Face está permitido en el entorno de esta sesión. Lo decidido sobre sus modelos está en el Bloque 4.
 
@@ -165,6 +170,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | G | Tu bodega desde el móvil | #384 | En `main` (`302fd5b`), con su OK. Falta probarla con 30 botellas de verdad |
 | H | El pasillo de los recuerdos | #385 | En `main` (`1527288`), con su OK |
 | I | La hamburguesa al scroll | #386 | En borrador, con las imágenes definitivas. Falta su OK a la página |
+| J | Monta tu bol | #387 | En borrador, probado en los dos motores. Falta su OK |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -313,6 +319,8 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
 - **Detalle y ficha de rodaje:** `docs/LA-HAMBURGUESA-AL-SCROLL.md`.
 
 #### 3.4 Monta tu bol
+
+- **Estado, 29/12:** hecho y en borrador en #387, dormido con `BOL_TEST`. Falta el OK de Juan. Detalle: `docs/MONTA-TU-BOL.md`, en su rama.
 
 - **Qué es:** el cliente monta su plato con las manos.
   - Coge cada ingrediente de las bandejas de acero y lo deja en su bol, dentro de su caja para llevar.

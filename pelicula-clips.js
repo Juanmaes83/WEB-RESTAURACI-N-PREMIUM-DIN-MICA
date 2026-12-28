@@ -36,9 +36,9 @@
     const r=await root.fetch(url,{signal:corta});if(!r.ok)throw Error('clip '+r.status);const buf=await r.arrayBuffer();if(buf.byteLength>TOPE)throw Error('clip demasiado grande');
     const m=lee(buf),S=m.muestras,conf={codec:m.codec,codedWidth:m.w,codedHeight:m.h,...(m.description?{description:m.description}:{}),optimizeForLatency:true};
     if(!(await root.VideoDecoder.isConfigSupported(conf).catch(()=>({}))).supported)throw Error('códec no admitido '+m.codec);
-    const N=S.length,k=Math.min(1,ancho/m.w),guarda=new Map();let dec=null,va=-1,quiero=0,muerto=false,aviso=null,vuelta=0,roto=0,otra=false;const haciendo=new Set();
+    const N=S.length,k=Math.min(1,ancho/m.w),guarda=new Map();let dec=null,va=-1,quiero=0,muerto=false,aviso=null,vuelta=0,roto=0,otra=false;const haciendo=new Set(),dadas=new Set();let vence=0,desde=0;
     const claveDe=j=>{while(j>0&&!S[j].k)j--;return j};
-    function nace(){try{dec?.close()}catch{}const mia=++vuelta;dec=new root.VideoDecoder({output:f=>{const q=S[Math.round(f.timestamp)]?.q;if(muerto||mia!==vuelta||q==null){f.close();return}
+    function nace(){try{dec?.close()}catch{}const mia=++vuelta;dadas.clear();dec=new root.VideoDecoder({output:f=>{const q=S[Math.round(f.timestamp)]?.q;if(muerto||mia!==vuelta||q==null){f.close();return}dadas.add(q);
       /* se cambió de sentido mientras descodificaba: el que se quiere ya pasó de largo y se tiró, así que se pide otra vez */
       if(q>quiero&&!guarda.has(quiero)&&!haciendo.has(quiero)&&!otra){otra=true;root.queueMicrotask(()=>{otra=false;if(!muerto&&!guarda.has(quiero)&&!haciendo.has(quiero)){va=-2;pide(quiero/Math.max(1,N-1))}})}
       if(q<quiero-8||q>quiero+14){f.close();return}haciendo.add(q);
@@ -47,12 +47,16 @@
     function poda(){if(guarda.size<=26)return;for(const q of [...guarda.keys()].sort((a,b)=>Math.abs(b-quiero)-Math.abs(a-quiero)).slice(0,guarda.size-26)){guarda.get(q).close();guarda.delete(q)}}
     function pide(t){
       if(muerto||roto>3)return;quiero=Math.min(N-1,Math.max(0,Math.round(t*(N-1))));const j=m.orden[quiero];if(guarda.has(quiero)&&guarda.has(Math.min(N-1,quiero+3)))return;
-      const hasta=Math.min(N-1,j+8),c=claveDe(j);if(!dec||dec.state!=='configured'||va>=hasta&&!guarda.has(quiero)&&!dec.decodeQueueSize||va<c||va>j+30){nace();va=c-1}
+      const hasta=Math.min(N-1,j+8),c=claveDe(j);
+      /* Safari dice que ya no le queda nada en la cola antes de entregar las imágenes: si la que se quiere viene de camino se espera; reiniciar aquí sería no llegar nunca */
+      if(dec&&dec.state==='configured'&&va>=hasta&&j>=desde&&j+30>=va&&!haciendo.has(quiero)&&!dadas.has(quiero)){if(!vence)vence=root.setTimeout(()=>{vence=0;if(muerto||guarda.has(quiero)||haciendo.has(quiero)||dadas.has(quiero))return;va=-2;pide(quiero/Math.max(1,N-1))},600);return}
+      if(haciendo.has(quiero)&&va>=hasta)return;
+      if(!dec||dec.state!=='configured'||va>=hasta&&!guarda.has(quiero)&&!dec.decodeQueueSize||va<c||va>j+30){nace();va=c-1;desde=c}
       for(let i=va+1;i<=hasta;i++){try{dec.decode(new root.EncodedVideoChunk({type:S[i].k?'key':'delta',timestamp:i,data:new Uint8Array(buf,S[i].o,S[i].n)}))}catch{dec=null;roto++;return}va=i}
       if(hasta===N-1&&dec)dec.flush().catch(()=>{});
     }
     const imagen=()=>{let b=null,bd=1e9;for(const [q,x] of guarda){const d=Math.abs(q-quiero);if(d<bd){bd=d;b=x}}return b};
-    pide(0);return {w:m.w,h:m.h,dura:m.dura,fotogramas:N,claves:S.filter(x=>x.k).length,pide,imagen,exacta:()=>guarda.has(quiero),estado:()=>({quiero,exacta:guarda.has(quiero),guarda:guarda.size,roto}),avisa:f=>{aviso=f},cierra(){muerto=true;vuelta++;try{dec?.close()}catch{}guarda.forEach(b=>b.close());guarda.clear()}};
+    pide(0);return {w:m.w,h:m.h,dura:m.dura,fotogramas:N,claves:S.filter(x=>x.k).length,pide,imagen,exacta:()=>guarda.has(quiero),estado:()=>({quiero,exacta:guarda.has(quiero),guarda:guarda.size,roto}),avisa:f=>{aviso=f},cierra(){muerto=true;root.clearTimeout(vence);vuelta++;try{dec?.close()}catch{}guarda.forEach(b=>b.close());guarda.clear()}};
   }
   root.RestaurantPeliculaClips=Object.freeze({lee,abre});
 })(typeof window==='undefined'?globalThis:window);
