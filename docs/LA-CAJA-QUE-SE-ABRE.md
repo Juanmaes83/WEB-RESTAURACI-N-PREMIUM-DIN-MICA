@@ -22,7 +22,8 @@ En «Tu pedido» (`seguimiento.html`), el envase para llevar del local acompaña
 - **«Listo» y «Cancelado» no funcionaban en el ensayo.** Tras cancelar o recoger, la página deja de preguntar, porque el pedido ha acabado. En el ensayo eso dejaba muertos los botones. Ahora la escena empieza de nuevo y todos funcionan siempre.
 - **«Cancelado» casi no se notaba**: solo oscurecía la foto. Ahora es una escena propia: la tapa baja de verdad desde donde esté, también si la caja ya estaba abierta; se apaga la luz y cae el sello.
 - **«Listo» parecía una caja a medio llenar.** Ahora se ve servida y lo dice. «¡Listo!» solo sale en la tapa cuando lo está; antes, por dentro va la marca.
-- **Lo impreso salía con dientes y el QR no se podía leer.** El dibujo se reduce con suavizado antes de deformarlo, y el QR es más grande. Se ha leído con zxing-wasm en una captura a tamaño de móvil.
+- **Lo impreso salía con dientes y el QR no se podía leer.** El dibujo se reduce con suavizado antes de deformarlo, y el QR es más grande. Se ha leído con zxing-wasm en los dos primeros envases: siempre en la imagen de la página; en una captura de móvil, el de pizza directamente y el de restaurante ampliándola. Falta probarlo con una cámara de verdad.
+- **La marca aguanta casos difíciles.** Un nombre largo va en dos líneas y entero. La placa del logotipo no pisa el QR. A un solo color, el logotipo conserva su dibujo.
 
 ## Los ocho envases
 

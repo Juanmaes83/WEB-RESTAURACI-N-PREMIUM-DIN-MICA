@@ -43,20 +43,32 @@ export function create({brand={},pack,house=null,site=null,I,onframe}){
   const again=()=>{arts={};seen=null;wake()};letter.then(again);script('vendor/qrcode-generator.js','qrcode').then(q=>{QR=q;again()}).catch(()=>{});
   const one=(k,src)=>pics[k]||=Object.assign(new Image(),{decoding:'async',src,onload:()=>{seen=null;wake()},onerror(){this.bad=true;wake()}}),has=p=>p.complete&&p.naturalWidth>0,done=p=>has(p)||p.bad;
   const two=f=>String(f).padStart(2,'0'),mesa=()=>one('mesa',DIR+'mesa.webp'),box=f=>one('b'+f,`${DIR}${type}/${two(f)}.webp`),mask=f=>one('m'+f,`${DIR}${type}/${two(f)}m.webp`),ask=f=>{box(f);mask(f)},ok=f=>done(mesa())&&done(box(f))&&done(mask(f));
-  function useLogo(){if(!brand.logo||logo)return;logo=Object.assign(new Image(),{src:brand.logo,onload:again,onerror(){this.bad=true;again()}})}
+  /* se pide con permiso de lectura, que hace falta para el logotipo a un solo color; si el otro servidor no lo da, se pide normal */
+  function useLogo(){if(!brand.logo||logo)return;const ask=cors=>{const i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=again;i.onerror=()=>{if(logo!==i)return;if(cors){ask(false);return}i.bad=true;again()};logo=i;i.src=brand.logo};ask(true)}
   function retype(){const n=choose(K,O?.lines,house);if(n===type)return;const was=type;type=n;pics={mesa:pics.mesa};if(!pics.mesa)delete pics.mesa;zones=json[n]||null;arts={};seen=null;node.dataset.envase=n;json[n]||fetch(`${DIR}${n}/zonas.json`).then(r=>r.json()).then(j=>{json[n]=j;if(type===n)zones=j;again()}).catch(()=>{});if(was)melt()}
   /* ── lo que se imprime ── */
   const serif='"Playfair Display",Georgia,serif',sans='system-ui,-apple-system,"Segoe UI",sans-serif';
   const fit=(g,s,max,size,font,min=18,w=600)=>{do g.font=`${w} ${size}px ${font}`;while(g.measureText(s).width>max&&(size-=2)>min);while(s.length>2&&g.measureText(s).width>max)s=s.slice(0,-2).trimEnd()+'…';return s};
   const house_=()=>K.name||brand.name||'';
+  /* un logotipo a un solo color: lo claro se vacía, como en un sello; si todo es del mismo tono, se queda entero */
+  function carve(q,w,k){
+    let d;try{d=q.getImageData(0,0,w,k)}catch{return}
+    const p=d.data,l=i=>.3*p[i]+.59*p[i+1]+.11*p[i+2];let a=255,b=0;for(let i=0;i<p.length;i+=4)if(p[i+3]>200){const v=l(i);if(v<a)a=v;if(v>b)b=v}
+    if(b-a<70)return;for(let i=0;i<p.length;i+=4)if(p[i+3])p[i+3]*=1-.92*Math.max(0,Math.min(1,((l(i)-a)/(b-a)-.45)/.35));q.putImageData(d,0,0);
+  }
   /* logotipo o, si no hay, el nombre escrito. Devuelve lo que ha ocupado hacia abajo */
   function sign(g,cx,y,w,k,ink){
     if(K.logo!=='no'&&logo&&has(logo)){
       const z=Math.min(w/logo.naturalWidth,k/logo.naturalHeight),lw=logo.naturalWidth*z,lh=logo.naturalHeight*z,lx=cx-lw/2,ly=y+(k-lh)/2;
       if(K.logo==='placa'){const m=k*.1;g.fillStyle='#fffdf8';g.beginPath();g.roundRect?.(lx-m,ly-m,lw+2*m,lh+2*m,k*.09);g.fill()}
-      if(K.logo==='tinta'){const c=canvas(Math.max(1,Math.round(lw)),Math.max(1,Math.round(lh))),q=c.getContext('2d');q.drawImage(logo,0,0,c.width,c.height);q.globalCompositeOperation='source-in';q.fillStyle=ink;q.fillRect(0,0,c.width,c.height);g.drawImage(c,lx,ly)}else g.drawImage(logo,lx,ly,lw,lh);
+      if(K.logo==='tinta'){const c=canvas(Math.max(1,Math.round(lw)),Math.max(1,Math.round(lh))),q=c.getContext('2d');q.drawImage(logo,0,0,c.width,c.height);carve(q,c.width,c.height);q.globalCompositeOperation='source-in';q.fillStyle=ink;q.fillRect(0,0,c.width,c.height);g.drawImage(c,lx,ly)}else g.drawImage(logo,lx,ly,lw,lh);
       return true}
-    const s=house_()||t('Tu pedido');g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';const r=fit(g,s,w,Math.round(k*.62),serif,30);g.fillText(r,cx,y+k*.52);return false;
+    const s=house_()||t('Tu pedido');g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';/* un nombre largo va en dos líneas parejas: más grande y entero */
+    const A=Math.round(k*.62),wide=(x,z)=>{g.font=`600 ${z}px ${serif}`;return g.measureText(x).width},one=Math.min(A,A*w/wide(s,A)),p=s.split(' ');let L=[s];
+    if(one<k*.4&&p.length>1){let best=1/0;for(let i=1;i<p.length;i++){const a=p.slice(0,i).join(' '),b=p.slice(i).join(' '),m=Math.max(wide(a,A),wide(b,A));if(m<best){best=m;L=[a,b]}}}
+    if(L.length<2)g.fillText(fit(g,s,w,A,serif,20),cx,y+k*.52);
+    else{const z=Math.max(16,Math.floor(Math.min(k*.46,...L.map(l=>A*w/wide(l,A)))));L.forEach((l,i)=>{const e=fit(g,l,w,z,serif,16);g.fillText(e,cx,y+k*.52+(i-.5)*z*1.08)})}
+    return false;
   }
   function code(g,X,Y,S,paper,ink){
     if(K.qr==='no'||!QR)return false;const url=K.qr==='web'?K.qrUrl:site?menuUrl(site.origin,site.id):null;if(!url)return false;
@@ -73,7 +85,7 @@ export function create({brand={},pack,house=null,site=null,I,onframe}){
       const wide=k<260,ref=O?.ref;sign(g,ref?w*.37:w/2,k*.12,ref?w*.68:w*.9,k*.76,C.accOut);
       if(ref){g.strokeStyle=C.onOut;g.globalAlpha=.4;g.lineWidth=3;g.beginPath();g.moveTo(w*.75,k*.16);g.lineTo(w*.75,k*.84);g.stroke();g.globalAlpha=1;g.fillStyle=C.onOut;g.textAlign='center';g.textBaseline='middle';fit(g,t('Pedido'),w*.22,Math.min(44,k*.2),sans,16,500);g.fillText(t('Pedido'),w*.875,k*.32);const s=fit(g,ref,w*.23,Math.min(74,k*.34),'ui-monospace,Consolas,monospace',18);g.fillText(s,w*.875,k*.64)}
     }else if(z==='T'){
-      const Q=Math.min(k*.5,w*.44),q=type!=='wok'&&code(g,w-Q-k*.05,k*.95-Q,Q),pic=sign(g,w/2,k*(q?.08:.14),w*.8,k*.34,C.accOut);g.fillStyle=C.onOut;g.textAlign='center';g.textBaseline='middle';
+      const Q=Math.min(k*.48,w*.44),q=type!=='wok'&&code(g,w-Q-k*.05,k*.95-Q,Q),pic=sign(g,w/2,k*(q?.09:.14),w*.8,k*(q?.29:.34),C.accOut);g.fillStyle=C.onOut;g.textAlign='center';g.textBaseline='middle';
       if(K.tagline){g.textAlign=q?'left':'center';g.fillText(fit(g,K.tagline,q?w-Q-k*.05-90:w*.8,50,sans,24,500),q?50:w/2,k*(q?.6:.55))}const f=[K.web,K.social,K.phone].filter(Boolean);g.textAlign=q?'left':'center';f.forEach((s,i)=>g.fillText(fit(g,s,q?w-Q-k*.05-90:w*.86,36,sans,20,500),q?50:w/2,k*.96-(f.length-1-i)*k*.085-k*.04));
     }else{
       const C2=C.onIns;g.textAlign='center';g.textBaseline='middle';
