@@ -27,7 +27,9 @@ jobs:
       - run: node tests/restaurant-recovery.mjs
       - run: node tests/restaurant-cloud-conflict-unit.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.55.1 gsap@3.13.0
-      - run: npx playwright install --with-deps chromium
+      - run: |
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install --with-deps chromium
       - run: QA_DIR=qa-preview node tests/restaurant-permissions-e2e.mjs
       - id: capture
         run: QA_DIR=qa-preview node tests/restaurant-cloud-conflict-e2e.mjs
