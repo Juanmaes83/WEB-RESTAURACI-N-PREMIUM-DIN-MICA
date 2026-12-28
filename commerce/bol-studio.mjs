@@ -8,7 +8,8 @@ const W=globalThis,D=globalThis.document,EN={
   'Bases':'Bases','Ingredientes':'Ingredients','Salsas':'Sauces','Para espolvorear':'To sprinkle','Complétala antes de probarla.':'Complete it before trying it.','Prueba: no se guarda ni se envía nada.':'Test: nothing is saved or sent.','La foto es una ilustración: el nombre, el precio y los alérgenos son los que escribes tú.':'The photo is only an illustration: the name, price and allergens are the ones you write.'};
 EN['Monta tu bol']='Build your bowl';
 const en=()=>/^en/i.test(D.documentElement.dataset.locale||D.documentElement.lang||''),t=(s,v={})=>(en()&&EN[s]||s).replace(/\{(\w)\}/g,(m,k)=>v[k]??m),nom=k=>en()?FOTOS[k].en:FOTOS[k].es;
-export async function encendido(f=W.fetch){try{const r=await f('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'bol-status'})}).then(r=>r.json());return r.ok===true&&r.enabled===true}catch{return false}}
+/* en localhost no se pregunta: la tienda no puede llamar al servidor si nadie ha hecho nada (lo vigila fs02) */
+export async function encendido(f=W.fetch){if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(W.location.hostname))return false;try{const r=await f('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'bol-status'})}).then(r=>r.json());return r.ok===true&&r.enabled===true}catch{return false}}
 const mini=k=>DIR+(FOTOS[k].tipo==='salsa'?'bote-':'bandeja-')+k+'.webp';
 
 /* la casilla y la prueba, para todo el plato */
