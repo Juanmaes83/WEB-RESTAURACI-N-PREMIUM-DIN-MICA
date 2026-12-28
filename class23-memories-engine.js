@@ -870,8 +870,12 @@
     urlCache.clear();
   }
 
+  /* La Cuerda de la Casa (28/12, lote B): se suma a la presentación elegida sin cambiarla. Si su motor no está
+     —dormido, o no ha llegado— se ve la presentación de siempre. */
+  const rendererOf = memories => memories.rope === true && RENDERERS['house-rope'] ? 'house-rope' : memories.preset;
+
   const printOf = memories => JSON.stringify({
-    p: memories.preset, h: memories.eyebrow, t: memories.title, i: memories.intro,
+    p: rendererOf(memories), h: memories.eyebrow, t: memories.title, i: memories.intro,
     items: M().visible(memories)
   });
 
@@ -897,7 +901,7 @@
     mount();
     mountNavLink();
     host.replaceChildren();
-    host.dataset.preset = memories.preset;
+    host.dataset.preset = rendererOf(memories);
 
     const head = sectionHead(memories);
     if (head) host.append(head);
@@ -908,7 +912,7 @@
       host.append(empty);
       host.dataset.count = '0';
     } else {
-      host.append((RENDERERS[memories.preset] || renderWall)(list));
+      host.append((RENDERERS[rendererOf(memories)] || renderWall)(list));
       host.dataset.count = String(list.length);
     }
     host.dataset.mediaTotal = String(list.reduce((n, i) => n + usable(i).length, 0));
@@ -929,6 +933,12 @@
     },
     closeStory,
     refresh: () => { fingerprint = null; return applyConfig(); },
+    /* una presentación añadida recibe los recuerdos visibles y las piezas del motor; devuelve su nodo */
+    addRenderer: (id, make) => {
+      if (RENDERERS[id]) return false;
+      RENDERERS[id] = list => make(list, {usable, urlOf, metaLine, openStory, track});
+      return true;
+    },
     /* superficie para los tests: estado de runtime, nunca de Project State */
     state: () => ({
       mounted: !!host,

@@ -48,7 +48,9 @@ try{
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const calls={};let posts=0;
     await page.route('**/api/quotes',async route=>{
-      const b=JSON.parse(route.request().postData());posts++;
+      const b=JSON.parse(route.request().postData());
+      /* los juegos de la espera (lote E) preguntan si están despiertos; aquí, dormidos */
+      if(b.action==='sala-status')return route.fulfill({json:{ok:true,enabled:false}});posts++;
       assert.equal(b.restaurantId,R);assert.equal(b.code,C);
       if(b.action==='table')return route.fulfill({status:200,contentType:'application/json',
         body:JSON.stringify({ok:true,label:'Mesa 1',calls:Object.entries(calls).map(([kind,c])=>({kind,status:c.status,waitingSeconds:c.wait}))})});

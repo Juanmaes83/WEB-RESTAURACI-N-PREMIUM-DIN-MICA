@@ -116,11 +116,14 @@ Las fechas son reales: todo es del **22/12/2026 (CET)**.
 | 27/12 (orden de Juan) | Todo lo desarrollado debe quedar completado, subido y fusionado. Actualizar #338 con main, relanzar solo `carta`, dejarla en verde y dar enlace de Preview con caducidad. Inventariar las ramas con commits únicos sin fusionar a ciegas demo, legal ni M21. | Traído main (`03cf5a9`) a #338. Como la rama cambia, el commit nuevo relanza sus checks, `carta` incluido. Defecto corregido y dos convivencias probadas ([`HERO-EN-STUDIO.md`](HERO-EN-STUDIO.md)). Inventario en [`INVENTARIO-RAMAS-27-12.md`](INVENTARIO-RAMAS-27-12.md). **La #338 cambia: pide auditoría nueva de Muse.** | #338 (borrador) |
 | 28/12 | «Doy OK visual a los vídeos del lote A» y «todo debe quedar guardado en GitHub y no en local», con un relevo para otra IA (Juan). | Relevo en [`RELEVO-28-12.md`](RELEVO-28-12.md), al día en cada paso. La auditoría de piezas, que no puede ir a un repo público, subida al repo privado de Juan. Sigue el lote B. | #371, `RELEVO-28-12.md` |
 | 28/12 | Auditoría de Muse: #371 **no apta**, 87/90. Corregir los 3 fallos y verde oficial completo antes de fusionar. | **1)** `archivo-mp4`: el vídeo anterior se borraba mientras el navegador aún lo leía; ahora lo suelta antes. **2)** `motor-de-safari`: ese motor, en Linux, se cierra con solo preguntarle por H.264, sin nada nuestro cargado; allí se prueba sin codificador. En una pasada de ensayo se cerró otra vez en otro punto; no se ha repetido en 26 pasadas (12 con el código anterior y 14 con el nuevo), así que **la causa de esa no está probada**. *(Más tarde se repitió con otra pieza y se midió: ese navegador se cae al redibujar un lienzo en cada fotograma, 11 de 28 pasadas; sin redibujar, 0 de 28. Es la causa más probable también aquí. El control de Safari pasa a un Mac, que además encontró dos desplegables más bajos de 44 px; corregido.)* De paso, cada escena suelta ahora su memoria al cambiarla, con prueba propia. **3)** `home-comercial`: la prueba esperaba un tiempo fijo a una transición; ahora espera a que termine. Además, la prueba de pestañas del Studio fallaba a ratos: espera al foco. Todo comprobado en Linux, en una rama de ensayo, antes de subir. | #371 |
+| 28/12 | Juan: «OK visual lote B». | Registrado. PR 372, en borrador, apoyada en la 371. No se fusiona: falta la auditoría de Muse y, tras fusionar el lote A, sus comprobaciones oficiales. |
 | 28/12 (chat) | Orden de Juan: todo en español **e inglés**, y todo módulo o integración con el estilo, la marca, los colores y los botones de la plataforma. «No lo digo solo por este en concreto». | Regla fija en [`RELEVO-28-12.md`](RELEVO-28-12.md), sección 2. Pieza común `dos-idiomas.js`. Aplicada al lote A en #371, con prueba en los dos idiomas. En la misma subida, el fallo de `class51-studio-nav`: un corte de red de un instante dejaba una pestaña del Studio sin cargar; ahora se reintenta. | Lote A aplicada; B y C en marcha |
 | 28/12 (chat) | Correcciones de Juan a los lotes A y B: la cuerda mueve las fotos y no el muro, la pinza las suelta, y admite fotos, vídeos y textos; la entrada se rompe por el troquel, cae y confirma la reserva, con texturas a elegir; vídeos con duración según la red y música opcional. | Documentadas en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md) tras leer cómo lo hacía el original. | **En cola, sin construir** |
 | 28/12 (chat) | Decisiones de Juan: al romper la entrada, **las dos opciones** (confirmar la reserva entera, o solo que el cliente vendrá). «Fusiona el lote A cuando esté verde». | Las dos opciones, a elegir por cada local, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). La condición de Muse para #371 era corregir los 3 fallos y verde completo; no hay entrada posterior suya en el buzón. En la subida `732f5a8`, 89 en verde y una cancelada: `turnos`, porque GitHub se quedó 10 minutos parado al descargar el repo, sin llegar a ejecutar la prueba. | #371 se fusiona con verde completo |
 | 28/12, tarde | Rondas de #371 que no llegaron a verde completo, tras la condición de Muse. **No consta auditoría nueva de Muse.** | `a38969c` 87/89: la barra del Studio se veía a medio deslizar en equipos lentos, corregido con prueba que caza el código anterior. `c4fb850` y `7df6e26` 88/89: GitHub atascado al descargar (Katana) y la Preview del Studio sin GSAP por un corte del CDN (reproducido 20 de 20 al cortarlo; 0 de 34 con el equipo frenado). Los flujos de esta PR ya cortan y reintentan la descarga, y las regresiones del menú usan GSAP instalado. **Pendiente:** servir GSAP desde casa también en la web pública, porque hoy un corte del CDN deja sin motores al visitante. |
 | 28/12, tarde | #371 en `20a81e8`: 88 en verde y 1 cancelado, `video-platos (archivo-mp4)`. No llegó a probar nada: `git-remote-https` se quedó colgado 15 minutos descargando el repositorio. Es el tercer atasco del día y el límite de velocidad de git no lo cortó | Las 43 descargas de los controles de la PR tienen ahora 3 minutos y un segundo intento automático. Si el segundo falla, el control sale en rojo como siempre |
+| 28/12, tarde | Orden de Juan: fusionar #371 cuando todas las comprobaciones estén en verde. Condición de Muse: verde oficial completo. | `380b72a`: **89 de 89 en verde**. Fusionada con commit de fusión (`7ab8b9d`). En Producción, `video-status` responde «local no habilitado en producción». `VIDEO_PLATOS_TEST` ya no está en la rama del lote A: pasa a la de la segunda entrega, solo Preview |
+| 28/12, tarde | Correcciones de Juan a los vídeos (red, duración, opciones y música) | Construidas en `escaparates/video-redes-musica`, sección 3 de [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). **Falta:** auditoría de Muse, OK visual de Juan y que escuche las tres músicas |
 
 ## Estado de #310 (22/12) — FUSIONADA
 
@@ -176,3 +179,33 @@ Ninguna se fusiona tal cual: todas van de 192 a 300 commits por detrás de `main
 
 Nada se cierra sin el OK de Juan.
 
+
+### Taller · preparación de materiales
+
+[Guía de los lotes C a F](LOTES-C-F.md). Empaquetadas las 49 poses en dos hojas de seis columnas de 640 × 600 por celda. Verificada la transparencia, revisado el montaje y regenerado el catálogo. Pendientes motor, integración y auditoría visual.
+
+#### Historial de ensayos de B (anterior al relevo final)
+
+## 28/12 · Seguimiento de #371 y #372
+
+#371 en 732f5a8 sigue bloqueada por class51-studio-nav en el paso con red. GitHub devolvió 403 al pedir el registro. Sin relanzamiento manual. Pedir nueva auditoría de Muse cuando pase todo.
+
+#372 incorpora pared fija, cálculo de carga, pinzas y recuperación de tarjetas. Chromium local 52/52. Alcance y pendientes en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md#2812--segunda-revisión-de-la-cuerda-en-372). Pendientes de nuevo OK visual y Muse. Seguir con la cuerda, la confirmación de Entrada y los vídeos antes de cerrar B. No fusionar.
+
+### #372 · Ensayo del corte de Entrada
+
+Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-LA-ENTRADA.md#2812--ensayo-de-los-dos-cortes). Pendiente servidor. #371 en a38969c sigue bloqueada por navegación y cancelación de archivo-mp4 durante checkout. Sin dictamen nuevo de Muse ni aprobación de los cambios.
+
+### B · 28/12 · dos modos por local
+[Estado, pruebas y límites de la entrada](LA-CUERDA-Y-LA-ENTRADA.md). Pendientes auditoría y revisión visual. PR 372 en espera del lote A.
+
+### Relevo final de sesión · 28/12
+[Estado de A, B y C, pruebas y próximos pasos](HANDOFF-28-12-CODEX.md). Prevalece sobre las notas históricas. Taller en desarrollo. Pendientes revisión de Juan y auditoría de Muse.
+
+### 28/12, tarde · #372, correcciones de Juan terminadas
+La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La cuerda cae con peso, tiene inercia, vídeo, nota y ejemplos marcados. Todo en español e inglés, también `reservar.html`. Pruebas locales: 68 en Chromium y 50 en el motor de Safari, base en memoria 14 de 14, reserva pública 6 de 6. Falta: fusionar antes #371, comprobaciones oficiales, **OK visual nuevo de Juan** y **auditoría de Muse**. Detalle en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md).
+
+### 28/12, tarde · lote C, Taller de Animaciones terminado
+- «Plato al óleo» y «La cuadrilla del muro», en español e inglés, con la marca del local, cuatro formatos, 10, 15 o 30 segundos y música de la casa.
+- Dormido: `TALLER_TEST`, solo en Preview. Detalle, pruebas y lo que falta por probar en [Taller de Animaciones](TALLER-DE-ANIMACIONES.md).
+- Orden de fusión: 372, 373 y después esta. Falta el OK visual de Juan y la auditoría de Muse. No fusionar.

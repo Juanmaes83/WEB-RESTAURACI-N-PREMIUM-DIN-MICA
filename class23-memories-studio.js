@@ -333,6 +333,12 @@
     body.append(field('Título', `${base}.title`, {value: item.title}));
     body.append(field('Historia', `${base}.text`, {type: 'textarea', value: item.text}));
     body.append(field('Autor / quién lo cuenta', `${base}.author`, {value: item.author}));
+    if (window.RestaurantEntradaCuerda && get('modules.memories.rope')) {
+      const en = /^en/i.test(document.documentElement.dataset.locale || document.documentElement.lang);
+      body.append(field(en ? 'Pegs' : 'Pinzas', `${base}.pegs`, {
+        options: [['1', '1'], ['2', '2']], value: item.pegs || 1, type: 'number'
+      }));
+    }
     body.append(field('Fecha', `${base}.date`, {value: item.date}));
     body.append(field('Lugar', `${base}.place`, {value: item.place}));
     body.append(field('Valoración (0–5)', `${base}.rating`, {type: 'number', value: item.rating ?? ''}));
