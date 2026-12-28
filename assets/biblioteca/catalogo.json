@@ -7393,6 +7393,19 @@
     "modelo": "gpt_image_2",
     "procedencia": "assets/biblioteca/momentos-volver/PROVENANCE.md"
    }
+  ],
+  "rueda-anos": [
+   {
+    "id": "rueda-anos-dial-laton",
+    "es": "Dial de latón torneado, visto desde arriba, con su sombra (recorte)",
+    "en": "Lathe-turned brass dial seen from above, with its shadow (cut-out)",
+    "file": "assets/biblioteca/rueda-anos/dial-laton.webp",
+    "sha256": "d03510e79a90778dad94d2781e3ba9d210e8dcfc25cf04e9de8c6995e683ec61",
+    "origen": "biblioteca",
+    "job": "tools/rueda-laton.py",
+    "modelo": "Python · numpy",
+    "procedencia": "assets/biblioteca/rueda-anos/PROVENANCE.md"
+   }
   ]
  },
  "sonidos": [

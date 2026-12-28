@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La rueda de los años · ensayo</title>
+<link rel="stylesheet" href="./la-rueda.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#1a120c;color:#f6efe2;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}#gate{padding:24px;margin:0}header{padding:22px clamp(16px,4vw,36px) 18px;max-width:1240px;margin:0 auto}h1{font:600 clamp(1.8rem,5vw,2.8rem)/1.1 "Playfair Display",Georgia,serif;margin:0 0 6px;text-wrap:balance}header p{margin:0;max-width:62ch;color:#d9cbb4}
+.idiomas button{color:#f6efe2!important;border-color:#8d775c!important}.idiomas button[aria-pressed=true]{background:#f6efe2!important;color:#1a120c!important}
+dialog{border:0;border-radius:4px;padding:18px;max-width:min(620px,94vw);max-height:92dvh;background:#f7f2e7;color:#2a1f14}dialog::backdrop{background:rgba(14,7,2,.82)}dialog img{display:block;max-width:100%;max-height:62dvh;margin:0 auto}dialog h2{font:600 1.6rem/1.2 "Playfair Display",Georgia,serif;margin:14px 0 2px}dialog p{margin:0 0 8px}dialog button{font:inherit;font-weight:600;min-height:46px;padding:8px 20px;margin-top:6px;border:1px solid #2a1f14;border-radius:8px;background:none;color:inherit;cursor:pointer}dialog [hidden]{display:none}</style>
+</head>
+<body>
+<!-- F5 · ensayo de la rueda con recuerdos INVENTADOS (lote F, 28/12/2026). DORMIDA: solo si rueda-status responde encendido (RUEDA_TEST, nunca en Producción).
+     ?n=3 (de 1 a 120) · ?sin (todos sin año) · ?lang=en -->
+<p id="gate" role="status">…</p>
+<main hidden><header><div id="lang"></div><h1 data-t="La rueda de los años"></h1><p data-t="Ensayo con un local inventado. Las imágenes son de la biblioteca de la plataforma, no fotos de época de un local real."></p></header><div id="aqui"></div></main>
+<dialog id="historia" aria-labelledby="ht"><img alt=""><h2 id="ht"></h2><p class="m"></p><p class="x"></p><button type="button" data-t="Cerrar"></button></dialog>
+<script src="./dos-idiomas.js"></script><script src="./la-rueda-anos.js"></script><script src="./la-rueda.js"></script>
+<script>
+(async()=>{
+  const I=RestaurantIdiomas,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search);
+  I.add({'Esta página no está disponible.':'This page is not available.','Ensayo con un local inventado. Las imágenes son de la biblioteca de la plataforma, no fotos de época de un local real.':'Rehearsal with an invented restaurant. The images come from the platform library; they are not period photos of a real place.','Cerrar':'Close'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'rueda-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+  if(!on){const s=()=>{$('#gate').textContent=I.t('Esta página no está disponible.')};$('main').remove();$('#historia').remove();s();I.onChange(s);root.dataset.rueda='off';return}
+  const L='assets/biblioteca/',O=L+'momentos-oficio/',V='assets/immersive-visit/',B=[
+    ['barra-1926',O+'barra-1926.webp',['La barra, el primer año','The bar, first year'],['1926','1926'],['Zinc, hielo en bloque y vino de tonel.','Zinc, block ice and wine from the barrel.']],
+    ['barra-1958',O+'barra-1958.webp',['La misma barra, treinta años después','The same bar, thirty years on'],['1958','1958'],['Llegó la primera cafetera.','The first coffee machine arrived.']],
+    ['paella',O+'paella-sin-gente.webp',['La paella de los domingos','The Sunday paella'],['Verano de 1964','Summer of 1964'],['Doce cucharas y ni un grano al final.','Twelve spoons and not one grain left.']],
+    ['tortilla',O+'tortilla-barra.webp',['La tortilla que nunca ha cambiado','The omelette that never changed'],['Marzo de 1964','March 1964'],['Tres huevos, patata y paciencia.','Three eggs, potato and patience.']],
+    ['barra-1986',O+'barra-1986.webp',['Barra nueva, clientes de siempre','New bar, same regulars'],['1986','1986'],['Neón, máquina tragaperras y la misma tortilla.','Neon, a slot machine and the same omelette.']],
+    ['cocina',V+'cocina.webp',['La cocina, recién reformada','The kitchen, just refitted'],['Mayo de 1999','May 1999'],['La misma plancha, otra pared.','Same griddle, different wall.']],
+    ['nota','',['Una nota en una servilleta','A note on a napkin'],['Año 2003','Year 2003'],['«Volveremos el año que viene, y el otro. Guardadnos la mesa de la ventana.»','“We will be back next year, and the one after. Keep us the table by the window.”']],
+    ['terraza',V+'terraza-noche.webp',['La primera noche de terraza','First night on the terrace'],['Junio de 2014','June 2014'],['Se cenó hasta que se acabaron las velas.','Dinner lasted until the candles ran out.'],{kind:'video',poster:V+'terraza-noche.webp',src:V+'terraza-noche-clip.mp4'}],
+    ['boda',O+'sala-noche.webp',['Ochenta sillas en una tarde','Eighty chairs in one afternoon'],['Septiembre de 2019','September 2019'],['Una boda, y a la mañana siguiente, desayunos.','A wedding, and breakfasts the next morning.'],{more:4}],
+    ['barra-hoy',O+'barra-hoy.webp',['La barra, hoy','The bar, today'],['2026','2026'],['Cien años y la misma esquina.','A hundred years on the same corner.']],
+    ['brasa',O+'cocina-brasa.webp',['Alguien encendió la brasa','Someone lit the embers'],['Años 90, no sabemos cuál','The 90s, not sure which'],['Nadie apuntó la fecha.','Nobody wrote down the date.']],
+    ['mesa',O+'terraza-olivo.webp',['La mesa del olivo','The olive tree table'],['',''],['La foto apareció en un cajón.','The photo turned up in a drawer.']]];
+  const n=Math.max(1,Math.min(120,+q.get('n')||B.length)),items=()=>{const e=I.lang()==='en'?1:0;return Array.from({length:n},(_,i)=>{const [id,src,ti,da,tx,x]=B[i%B.length],k=Math.floor(i/B.length),date=q.has('sin')?'':k?String(1930+(i*7)%96):da[e];return {id:id+(k?'-'+k:''),src,title:ti[e],date,meta:date,text:tx[e],sample:!!src,more:1,...x}})};
+  $('#gate').remove();$('main').hidden=false;$('#lang').append(I.picker());const say=()=>document.querySelectorAll('[data-t]').forEach(x=>{x.textContent=I.t(x.dataset.t)});I.onChange(say);say();
+  const D=$('#historia');D.querySelector('button').onclick=()=>D.close();
+  const open=(it,b)=>{const im=D.querySelector('img');im.hidden=!it.src;if(it.src)im.src=it.poster||it.src;$('#ht').textContent=it.title;D.dataset.id=it.id;D.querySelector('.m').textContent=it.meta;D.querySelector('.x').textContent=it.text;D.onclose=()=>b.focus({preventScroll:true});D.showModal()};
+  const put=()=>{const s=window.rueda?.state();window.rueda?.destroy();window.rueda=RestaurantRueda.render(items(),{open});$('#aqui').append(rueda.node);if(s){if(s.view==='lista')rueda.list(true);else rueda.go(s.at)}};put();let l=I.lang();I.onChange(()=>{if(I.lang()!==l){l=I.lang();put()}});root.dataset.rueda='awake';
+})();
+</script>
+</body>
+</html>
