@@ -30,6 +30,7 @@
      conserva el ítem, sus datos y su media. */
   const ARTIFACTS = Object.freeze(['none', 'paper', 'cloth']);
   const KINDS = Object.freeze(['image', 'video']);
+  const SOUNDS = Object.freeze(['video', 'sobremesa', 'terraza', 'barra']);
 
   /* El proyecto base NO afirma recuerdos que no existen: apagado y vacío.
      Los fixtures viven en los tests, no aquí. */
@@ -56,6 +57,8 @@
     rating: Number.isFinite(patch.rating) ? patch.rating : null,
     link: patch.link || '',
     ...(Number(patch.pegs) === 2 ? {pegs: 2} : {}),
+    /* lo que suena en el tocadiscos (28/12, lote F). Sin campo, silencio */
+    ...(SOUNDS.includes(patch.sound) ? {sound: patch.sound} : {}),
     featured: patch.featured === true,
     visualWeight: WEIGHTS.includes(patch.visualWeight) ? patch.visualWeight : 'medium',
     artifactStyle: ARTIFACTS.includes(patch.artifactStyle) ? patch.artifactStyle : 'none',
@@ -149,7 +152,7 @@
   }
 
   window.RestaurantMemoriesModel = Object.freeze({
-    PRESETS, TYPES, WEIGHTS, KINDS, ARTIFACTS, DEFAULTS,
+    PRESETS, TYPES, WEIGHTS, KINDS, SOUNDS, ARTIFACTS, DEFAULTS,
     item, mediaRef, refFor, newMediaId, normalize, visible, seed, clone,
     moveMedia, makeCover
   });

@@ -1,0 +1,31 @@
+{
+ "fecha": "2026-12-28",
+ "lote": "F6 · El tocadiscos de las noches",
+ "origen": "Render propio: modelo 3D escrito desde cero en tools/tocadiscos.blender.py (Blender 5.3 · Cycles, vista cenital) y separado en capas con tools/tocadiscos-capas.py",
+ "ia": false,
+ "terceros": "Ninguno. No reproduce ningún modelo ni marca real",
+ "licencia": "Obra propia de la plataforma",
+ "piezas": {
+  "base": {
+   "archivo": "base.webp",
+   "ancho": 1920,
+   "alto": 1320,
+   "bytes": 160262,
+   "sha256": "9f2deb85b0a068233fba502bd2fe496d90dcff7842046a0576032637de9e31c6"
+  },
+  "vinilo": {
+   "archivo": "vinilo.webp",
+   "ancho": 908,
+   "alto": 908,
+   "bytes": 33042,
+   "sha256": "8a0483c455b74914a9372614d46472b6e89badf8568f0da4e56a4e829fae5421"
+  },
+  "brazo": {
+   "archivo": "brazo.webp",
+   "ancho": 7488,
+   "alto": 721,
+   "bytes": 537982,
+   "sha256": "1dedcbb190026a7896a25a56d53bc6c89fcd2b0e28afd53b638aa53a3dd97ed5"
+  }
+ }
+}

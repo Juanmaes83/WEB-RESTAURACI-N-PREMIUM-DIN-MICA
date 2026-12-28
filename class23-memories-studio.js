@@ -339,6 +339,8 @@
         options: [['1', '1'], ['2', '2']], value: item.pegs || 1, type: 'number'
       }));
     }
+    if (window.RestaurantTocadiscosWeb && get('modules.memories.extra') === 'night-vinyl')
+      body.append(field(...window.RestaurantTocadiscosWeb.soundField(item, `${base}.sound`)));
     body.append(field('Fecha', `${base}.date`, {value: item.date}));
     body.append(field('Lugar', `${base}.place`, {value: item.place}));
     body.append(field('Valoración (0–5)', `${base}.rating`, {type: 'number', value: item.rating ?? ''}));
@@ -480,9 +482,14 @@
     return card;
   }
 
+  /* «Pinzas» (la cuerda) y «Qué suena» (el tocadiscos) solo salen con su presentación puesta: al cambiarla se repintan las fichas */
+  let drawnFor = '';
+  const extras = () => [get('modules.memories.rope') === true, get('modules.memories.extra') || '', !!window.RestaurantTocadiscosWeb].join('|');
+
   function render() {
     if (!panel) return;
     const value = state();
+    drawnFor = extras();
     const list = panel.querySelector('[data-mem-list]');
     list.replaceChildren();
     if (!value.items.length) {
@@ -693,13 +700,14 @@
 
   document.addEventListener('restaurant:config-applied', () => {
     if (!built) return;
-    if (paintedSignature() !== stateSignature()) render(); else sync();
+    if (paintedSignature() !== stateSignature() || drawnFor !== extras()) render(); else sync();
   });
 
   window.RestaurantMemoriesStudio = Object.freeze({
     open() { build(); showPanel(); },
     preview,
     isBuilt: () => built,
+    refresh() { if (built) render(); },
     addItem, removeItem, moveItem,
     attach, chooseExisting, unlink
   });

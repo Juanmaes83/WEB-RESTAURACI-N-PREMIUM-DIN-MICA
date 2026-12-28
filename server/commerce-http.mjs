@@ -123,6 +123,8 @@ export async function quotes(req,res){
     if(p.body.action==='katana-status')return send(res,{status:200,ok:true,enabled:katanaEnabled()});
     /* Vídeo de tus platos (28/12, M14): video-platos.html y su pestaña del Studio; dormido salvo VIDEO_PLATOS_TEST, nunca en Producción */
     /* La Entrada y La Cuerda de la Casa (28/12, lote B): dormidas salvo ENTRADA_CUERDA_TEST, nunca en Producción */
+    /* El tocadiscos de las noches (28/12, lote F): dormido salvo TOCADISCOS_TEST, nunca en Producción */
+    if(p.body.action==='disco-status')return send(res,{status:200,ok:true,enabled:tocadiscosEnabled()});
     /* La rueda de los años (28/12, lote F): dormida salvo RUEDA_TEST, nunca en Producción */
     if(p.body.action==='rueda-status')return send(res,{status:200,ok:true,enabled:ruedaEnabled()});
     if(p.body.action==='entrada-status')return send(res,{status:200,ok:true,enabled:entradaCuerdaEnabled()});
@@ -266,6 +268,7 @@ export const homeEnabled=(e=process.env)=>e.HOME_COMERCIAL_TEST==='1'&&e.VERCEL_
 export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const katanaEnabled=(e=process.env)=>e.KATANA_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const tocadiscosEnabled=(e=process.env)=>e.TOCADISCOS_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const ruedaEnabled=(e=process.env)=>e.RUEDA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const entradaCuerdaEnabled=(e=process.env)=>e.ENTRADA_CUERDA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const tallerEnabled=(e=process.env)=>e.TALLER_TEST==='1'&&e.VERCEL_ENV==='preview';

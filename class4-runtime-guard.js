@@ -670,18 +670,20 @@
   document.addEventListener('restaurant:reservation',e=>{const d=e.detail;loadEntradaCuerda().then(()=>window.RestaurantEntradaCuerda?.reservation(d))});
   document.addEventListener('restaurant:config-applied',()=>{if(cfg('modules.memories.rope')===true&&cfg('modules.memories.enabled')===true)loadEntradaCuerda()});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadEntradaCuerda()},true);
-  /* La rueda de los años (28/12, lote F). DORMIDA: solo si está elegida en Recuerdos o se abre el Studio, y si rueda-status responde
-     encendido (RUEDA_TEST, nunca en Producción). En localhost no se pregunta. Ver docs/LA-RUEDA-DE-LOS-ANOS.md */
-  let ruedaPromise=null;
-  const loadRueda=()=>ruedaPromise??=(async()=>{
+  /* Otras formas de ver los Recuerdos (28/12, lote F): la rueda de los años y el tocadiscos. DORMIDAS: cada una se descarga solo si está
+     elegida o se abre el Studio, y si su estado responde encendido (RUEDA_TEST y TOCADISCOS_TEST, nunca en Producción). En localhost no se
+     pregunta. Ver docs/LA-RUEDA-DE-LOS-ANOS.md y docs/EL-TOCADISCOS.md */
+  const EXTRAS={'years-wheel':['rueda-status','la-rueda-web.js','ruedaRuntime'],'night-vinyl':['disco-status','tocadiscos-web.js','tocadiscosRuntime']},extraPromise={};
+  const loadExtra=id=>Object.hasOwn(EXTRAS,id)?extraPromise[id]??=(async()=>{
     if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'rueda-status'})});
+    const [action,file,key]=EXTRAS[id];
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
-    await script('la-rueda-web.js','ruedaRuntime');
-  })().catch(()=>{ruedaPromise=null});
-  document.addEventListener('restaurant:config-applied',()=>{if(cfg('modules.memories.extra')==='years-wheel'&&cfg('modules.memories.enabled')===true)loadRueda()});
-  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadRueda()},true);
+    await script(file,key);
+  })().catch(()=>{extraPromise[id]=null}):null;
+  document.addEventListener('restaurant:config-applied',()=>{if(cfg('modules.memories.enabled')===true)loadExtra(cfg('modules.memories.extra'))});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))Object.keys(EXTRAS).forEach(loadExtra)},true);
 
   /* Vídeo de tus platos (28/12, M14) y La Reseña en Escena. DORMIDO: solo se descarga al abrir el Studio y si video-status
      responde encendido (VIDEO_PLATOS_TEST, nunca en Producción). La web pública no carga nada. En localhost no se pregunta.
