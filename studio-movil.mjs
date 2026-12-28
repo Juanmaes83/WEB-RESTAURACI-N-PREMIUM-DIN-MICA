@@ -11,6 +11,7 @@ const btn=(text,on,cls='',p={})=>h('button',{type:'button',class:'sm-btn '+cls,o
 let toastTimer;const toast=t=>{const v=$('voz');v.textContent=t;v.hidden=!t;clearTimeout(toastTimer);if(t)toastTimer=setTimeout(()=>{v.hidden=true},Math.max(4000,t.length*70))};
 const WHY={cargando:'Todavía se está cargando.',nombre:'Escribe un nombre.',texto:'Ese texto es demasiado largo.',color:'Elige un color.',revision:'Marca que una persona ha revisado los alérgenos.',alergenos:'Antes de enseñarlo, escribe sus alérgenos y confirma que una persona los ha revisado.',
   minimo:`Tu web necesita al menos ${D.MIN_DISHES} platos. Puedes ocultar este en lugar de borrarlo.`,role:'Tu cuenta no puede cambiar esto.',plato:'Ese plato ya no existe.',foto:'La foto no ha llegado bien. Vuelve a elegirla.',horario:'Revisa las horas.',grande:'Tu proyecto es demasiado grande para guardarlo desde el móvil.',resenas:'Ese código de Google no es válido.','alergenos-deshacer':'Los alérgenos no se deshacen solos: cámbialos dentro del plato, con su revisión.',restaurant:'Este local ya no existe.',movil:'El Studio móvil no está activado en este entorno.'};
+Object.assign(WHY,{vino:'Esa botella ya no existe.','nombre-vino':'Escribe el nombre del vino.',codigo:'Ese código de barras no es correcto.',repetido:'Esa botella ya está en tu bodega.','bodega-llena':`La bodega admite ${D.MAX_WINES} botellas.`,'bodega-pocas':'Hacen falta al menos dos botellas para enseñarla.',bodega:'La bodega desde el móvil no está disponible en este entorno.'});
 const why=r=>WHY[r]||'No se ha podido hacer. Vuelve a intentarlo.';
 
 /* ───────── sesión ───────── */
@@ -80,9 +81,12 @@ function onQueue(s){
   repaint();
 }
 /* se vuelve a pintar solo si han cambiado los datos y nadie está escribiendo: un dedo nunca pierde su botón */
+let pressed=0,repaintLater;for(const t of ['pointerdown','pointerup'])addEventListener(t,()=>{pressed=Date.now()},{capture:true,passive:true});
 function repaint(force){
   if(!queue)return;const now=JSON.stringify([queue.current(),queue.state().clash,queue.state().rejected,photos.jobs().length,me.published]);
   if(!force&&(now===painted||(main.contains(document.activeElement)&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&!/checkbox|file/.test(document.activeElement.type))))return;
+  /* si acaba de haber un dedo, se espera: pintar justo entonces cambia el botón de sitio y el toque se pierde (28/12) */
+  if(!force&&Date.now()-pressed<350){clearTimeout(repaintLater);repaintLater=setTimeout(repaint,360);return}
   painted=now;if(ROUTES[route()]?.live)draw(false);
 }
 const edit=c=>{const r=queue.edit(c);if(r)toast(why(r));return !r};
@@ -143,7 +147,7 @@ const CARTA=()=>{
   const paint=()=>{const k=plain(cartaQuery),o=off(),hit=dishes().filter(d=>plain(D.dishText(P(),d.id,'name')).includes(k));
     list.replaceChildren(...(hit.length?hit.map(d=>{const al=D.dishText(P(),d.id,'allergens'),st=d.enabled===false?'Oculto':o.includes(d.id)?'Agotado':'En la carta';return h('li',{},row(D.dishText(P(),d.id,'name')||'Sin nombre',[small(st),al?null:h('small',{class:'alert'},'Faltan los alérgenos')],'plato/'+d.id,D.dishText(P(),d.id,'price')||'—',dishPic(d)))}):[h('li',{class:'sm-log'},cartaQuery?'Ningún plato se llama así.':'Todavía no hay platos.')]))};
   q.oninput=()=>{cartaQuery=q.value;paint()};paint();
-  return [h('h2',{},'Carta y precios'),btn('Añadir un plato',()=>go('nuevo'),'go'),q,list];
+  return [h('h2',{},'Carta y precios'),cellar?rows(row('Tu bodega',small(`${D.wines(P()).length||'Sin'} ${D.wines(P()).length===1?'botella':'botellas'} · escanea y guarda`),'bodega','›')):null,btn('Añadir un plato',()=>go('nuevo'),'go'),q,list];
 };
 const NUEVO=()=>{
   const n=h('input',{type:'text',name:'nombre',maxLength:80,autocomplete:'off',required:true}),p=h('input',{type:'text',name:'precio',maxLength:24,autocomplete:'off',inputmode:'text',placeholder:'12 €'});
@@ -237,14 +241,17 @@ const EQUIPO=async()=>{
 };
 const SESION=()=>[back('ajustes','Ajustes'),h('h2',{},'Sesión y seguridad'),h('div',{class:'sm-card'},h('p',{},h('b',{},mail),h('br'),D.ROLE[me.role]),h('p',{class:'sm-note'},`La sesión se cierra al cerrar la página, tras 30 minutos sin usarla y, como mucho, a las 12 horas${expires?` (hoy, a las ${new Date(expires*1000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})})`:''}.`)),btn('Cerrar sesión en este móvil',()=>leave('local')),btn('Cerrar en todos los dispositivos',()=>{if(confirm('¿Cerrar la sesión de tu cuenta en todos los dispositivos, incluido el ordenador?'))leave('global')},'bad'),h('p',{class:'sm-note'},'Si pierdes el móvil, ciérrala en todos los dispositivos desde el ordenador o desde otro móvil y cambia tu contraseña.')];
 const ORDENADOR=()=>[back('ajustes','Ajustes'),h('h2',{},'Solo en el ordenador'),h('p',{class:'sm-lead'},'Todavía no se puede hacer desde aquí:'),h('ul',{class:'sm-list'},['Cobros: tu plan, tu cuenta de pagos y las devoluciones','Textos y fotos en inglés u otros idiomas','Vídeos','Los ajustes finos de Carta Viva, Momentos y las animaciones','Tipografía, orden de las secciones y buscadores (SEO)','Dominio propio','Reservas, mesas y QR con cuentas que no sean la del dueño'].map(t=>h('li',{class:'sm-log'},t))),can('own')?h('a',{class:'sm-btn',href:`./?cloud=1&restaurant=${me.id}`},'Abrir el Studio completo'):null,h('p',{class:'sm-note'},'El Studio completo también abre en el móvil, pero está pensado para una pantalla grande.')];
-const nameOf=c=>c.id&&c.k.startsWith('plato')?D.dishText(P(),c.id,'name')||c.v?.dish?.name||'un plato':'';
-const show=(c,v)=>v===true?'Sí':v===false?'No':v==null||v===''?'Vacío':typeof v==='string'?v:c.k==='horario'?D.scheduleText(v)||'Sin horas':c.k==='hero'?(v.hero||'La portada de siempre'):c.k==='orden'?'Otro orden de platos':c.k==='plato'?'Borrar el plato':'Otra foto';
+const nameOf=c=>c.k.startsWith('vino')?D.line(D.wines(P()).find(w=>w?.id===c.id)?.name)||c.v?.wine?.name||'una botella':c.id&&c.k.startsWith('plato')?D.dishText(P(),c.id,'name')||c.v?.dish?.name||'un plato':'';
+const show=(c,v)=>v===true?'Sí':v===false?'No':v==null||v===''?'Vacío':typeof v==='string'?v:c.k==='horario'?D.scheduleText(v)||'Sin horas':c.k==='hero'?(v.hero||'La portada de siempre'):c.k==='orden'?'Otro orden de platos':c.k==='plato'?'Borrar el plato':c.k==='vino'?(v.wine?.name||'La botella'):typeof v==='number'?`${v} cl`:'Otra foto';
 const what=c=>D.describe({...c,was:'',name:nameOf(c)}).split(': ')[0];
 const AVISOS=()=>{const s=queue.state();return [h('h2',{},'Revisa esto'),!s.clash.length&&!s.rejected.length?[h('p',{},'No queda nada por revisar.'),btn('Volver',()=>go('hoy'),'go')]:null,
   s.clash.map(c=>h('section',{class:'sm-card','data-w':'2'},h('h3',{},what(c)),h('p',{},c.gone?'Otra persona ha borrado este plato mientras lo cambiabas.':'Otra persona lo ha cambiado a la vez que tú. ¿Con qué te quedas?'),c.gone?btn('Entendido',()=>queue.resolve(c,false)):[btn('Lo mío: '+show(c,c.v),()=>queue.resolve(c,true),'go'),btn('Lo suyo: '+show(c,c.theirs),()=>queue.resolve(c,false))])),
   s.rejected.length?h('section',{class:'sm-card','data-w':'2'},h('h3',{},'No se ha guardado'),h('ul',{},s.rejected.map(c=>h('li',{},`${what(c)}: «${show(c,c.v)}». ${why(c.reason)}`))),btn('Entendido',()=>{queue.dismiss();draw(false)})):null]};
 
-const ROUTES={hoy:{tab:'hoy',need:'draft',view:HOY,live:1},pizarra:{tab:'hoy',need:'draft',view:PIZARRA},carta:{tab:'carta',need:'draft',view:CARTA,live:1},nuevo:{tab:'carta',need:'draft',view:NUEVO},plato:{tab:'carta',need:'draft',view:PLATO,live:1},
+/* Tu bodega desde el móvil: se descarga solo si el servidor la tiene encendida */
+let cellar=null;const openCellar=async()=>{try{cellar=(await import('./studio-movil-bodega.mjs')).cellarViews({D,h,btn,text,sw,row,rows,small,back,go,draw,edit,why,can,api,P,off,plain,leaving:()=>leaving,attempt:c=>queue.edit(c)})}catch(e){console.warn('[studio-movil] bodega',e)}};
+const cave=k=>x=>cellar?cellar[k](x):[back('carta','Carta'),h('h2',{},'Tu bodega'),h('p',{},'La bodega desde el móvil no está disponible en este entorno.')];
+const ROUTES={hoy:{tab:'hoy',need:'draft',view:HOY,live:1},pizarra:{tab:'hoy',need:'draft',view:PIZARRA},carta:{tab:'carta',need:'draft',view:CARTA,live:1},nuevo:{tab:'carta',need:'draft',view:NUEVO},plato:{tab:'carta',need:'draft',view:PLATO,live:1},bodega:{tab:'carta',need:'draft',view:cave('BODEGA'),live:1},escanear:{tab:'carta',need:'draft',view:cave('ESCANEAR')},botella:{tab:'carta',need:'draft',view:cave('BOTELLA')},vino:{tab:'carta',need:'draft',view:cave('VINO'),live:1},
   web:{tab:'web',need:'draft',view:WEB,live:1},portada:{tab:'web',need:'draft',view:PORTADA,live:1},hero:{tab:'web',need:'draft',view:HERO},fotos:{tab:'web',need:'draft',view:FOTOS,live:1},horario:{tab:'web',need:'draft',view:HORARIO},viva:{tab:'web',need:'draft',view:VIVA,live:1},momentos:{tab:'web',need:'draft',view:MOMENTOS},marca:{tab:'web',need:'settings',view:MARCA,live:1},
   servicio:{tab:'servicio',need:'orders',view:SERVICIO},pedidos:{tab:'servicio',need:'orders',view:simple('Pedidos y cocina','pedidos')},reservas:{tab:'servicio',need:'own',view:simple('Reservas','reservas')},mesas:{tab:'servicio',need:'own',view:simple('Mesas','mesas')},qr:{tab:'servicio',need:'own',view:simple('QR de mesa','qr')},mensajes:{tab:'servicio',need:'inbox',view:simple('Mensajes y opiniones','mensajes')},
   resenas:{tab:'servicio',need:'settings',view:simple('Reseñas de Google','resenas')},clientes:{tab:'servicio',need:'customers',view:simple('Club y clientes','clientes')},resumen:{tab:'servicio',need:'orders',view:simple('Resumen del día','resumen')},
@@ -277,7 +284,7 @@ async function enter(id){
   if(r.project){
     queue=createQueue({D,key:lock,project:id,role:r.role,onChange:s=>onQueue(s),send:({op,changes})=>api('movil-guardar',{op,changes})});
     photos=createPhotos({key:lock,edit:c=>queue.edit(c),onChange:()=>{status();repaint()},sign:x=>api('movil-foto',x)});
-    queue.setBase(r.project,r.version);status();photos.load();
+    queue.setBase(r.project,r.version);status();photos.load();if(r.cellar)await openCellar();
   }
   root.dataset.studioMovil='lista';draw(true);
 }

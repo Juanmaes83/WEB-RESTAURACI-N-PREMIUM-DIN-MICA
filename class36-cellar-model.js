@@ -101,6 +101,9 @@
       name:str(raw?.name),
       type:type.id,
       do:str(raw?.do),
+      /* Tu bodega desde el móvil (28/12): bodega y formato van aparte; 75 cl es lo normal y no se dice */
+      winery:str(raw?.winery),
+      format:num(raw?.format,0,0,1500),
       vintage:/^(19|20)\d\d$/.test(vintage)||/^[a-záéíóúñ .\-]{1,24}$/i.test(vintage)?vintage:'',
       grape:str(raw?.grape),
       notes:str(raw?.notes),

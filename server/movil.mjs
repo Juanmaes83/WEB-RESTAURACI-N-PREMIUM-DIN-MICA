@@ -6,8 +6,20 @@
 import {randomUUID} from 'node:crypto';
 import D from '../studio-movil-datos.js';
 import {mediaRefs} from './site.mjs';
+import {fromOff,internal} from '../commerce/botella.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,TYPES=['image/jpeg','image/png','image/webp'],MAX_PHOTO=15*1024*1024;
 export const movilEnabled=(e=process.env)=>e.STUDIO_MOVIL_TEST==='1'&&e.VERCEL_ENV!=='production';
+
+/* Tu bodega desde el móvil: dormida aparte, con BODEGA_MOVIL_TEST=1, dentro del Studio móvil */
+export const bodegaMovilEnabled=(e=process.env)=>movilEnabled(e)&&e.BODEGA_MOVIL_TEST==='1';
+/* Open Food Facts (base abierta, licencia ODbL). Solo viaja el código de barras: ni el local, ni la persona, ni la foto.
+   → la ficha sugerida, null si no está, o lanza si no contesta: «no está» y «no contesta» no son lo mismo y la página lo dice */
+export function offLookup({fetchImpl=globalThis.fetch,timeout=5000}={}){
+  return async code=>{
+    const r=await fetchImpl(`https://world.openfoodfacts.org/api/v2/product/${code}?fields=product_name,product_name_es,brands,quantity,categories_tags,labels_tags,generic_name,generic_name_es,origins`,{headers:{'User-Agent':'FoodStudio/1.0',Accept:'application/json'},signal:AbortSignal.timeout(timeout),redirect:'follow'});
+    if(r.status===404)return null;if(!r.ok)throw new Error('off '+r.status);const d=await r.json();return d?.status===1||d?.status==='success'?fromOff(d.product):null;
+  };
+}
 
 /* cuándo se escribió la contraseña por última vez. El token ya lo ha validado Supabase; renovarlo no cambia esta hora */
 export function signedAt(authorization){
@@ -29,7 +41,7 @@ export function publisher({url,apikey,fetchImpl=globalThis.fetch}){
   };
 }
 
-export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,now=()=>Date.now()}){
+export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,cellar=false,lookup=offLookup(),now=()=>Date.now()}){
   const id=String(restaurantId||'').toLowerCase(),no=(status,reason,x={})=>({status,ok:false,reason,...x});
   const mediaOf=async s=>sign(mediaRefs({media:s.media,dishes:s.menu?.dishes},id)).catch(()=>({}));
   return {
@@ -45,7 +57,7 @@ export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=asy
       switch(b.action){
         case 'movil-abrir':{
           const p=await open();if(!p)return no(404,'restaurant');
-          const base={status:200,ok:true,id,name:p.name,role,expires:at+D.SESSION};
+          const base={status:200,ok:true,id,name:p.name,role,expires:at+D.SESSION,...(cellar?{cellar:true}:{})};
           /* cocina y atención no reciben el borrador: no lo editan */
           if(!edits)return base;
           return {...base,version:p.version,updatedAt:p.updatedAt,published:p.published||null,project:D.view(p.snapshot),media:await mediaOf(p.snapshot)};
@@ -57,6 +69,7 @@ export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=asy
             const p=await open(b.op);if(!p)return no(404,'restaurant');
             if(p.done)return {status:200,ok:true,repeated:true,version:p.version,project:D.view(p.snapshot)};
             let changes=b.changes,target=null;
+            if(!cellar&&!undo&&Array.isArray(changes)&&changes.some(c=>/^(vino|bodega)/.test(String(c?.k))))return no(404,'bodega');
             if(undo){
               target=UUID.test(String(b.target||''))?(await rpc('restaurant_mobile_changes',{p_project:id,p_op:b.target}))?.[0]:null;
               if(!target||target.kind==='publicar')return no(404,'cambio');if(target.undone)return no(409,'deshecho');
@@ -77,6 +90,11 @@ export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=asy
             return {status:200,ok:true,version:s.version,repeated:s.result==='same',project:D.view(r.snapshot),media:undo?await mediaOf(r.snapshot):undefined};
           }
           return no(503,'ocupado');
+        }
+        case 'movil-botella':{
+          if(!cellar)return no(404,'bodega');if(!edits)return no(403,'role');const code=D.gtin(b.code);if(!code)return no(422,'codigo');
+          if(internal(code))return {status:200,ok:true,code,found:null,internal:true};
+          try{return {status:200,ok:true,code,found:await lookup(code)||null}}catch{return no(502,'catalogo',{code})}
         }
         case 'movil-foto':{
           if(!edits)return no(403,'role');if(!TYPES.includes(b.type)||!(Number(b.size)>0&&Number(b.size)<=MAX_PHOTO))return no(422,'foto');
