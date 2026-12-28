@@ -7,7 +7,9 @@ on:
     branches: [main]
     paths:
       - 'la-cuerda.*'
-      - 'la-entrada.*'
+      - 'la-entrada*'
+      - 'dos-idiomas.js'
+      - 'server/reservas-publicas.mjs'
       - 'entrada-cuerda*'
       - 'reservar.*'
       - 'momentos-cena-datos.js'
@@ -27,6 +29,11 @@ concurrency:
 permissions:
   contents: read
 
+# si la descarga del repo se queda parada, git la corta al minuto y, si no, el paso se corta a los tres y se repite
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   entrada-cuerda:
     runs-on: ${{ matrix.maquina }}
@@ -43,6 +50,13 @@ jobs:
     name: entrada-cuerda (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
       - uses: actions/setup-node@v4
         with:
           node-version: 22

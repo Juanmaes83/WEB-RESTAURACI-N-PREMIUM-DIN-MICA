@@ -87,3 +87,6 @@ Dos modos de prueba, asistencia y reserva. Ver [ensayo y límites](LA-CUERDA-Y-L
 
 ### B · 28/12 · dos modos por local
 [Estado, pruebas y límites de la entrada](LA-CUERDA-Y-LA-ENTRADA.md). Pendientes auditoría y revisión visual. PR 372 en espera del lote A.
+
+### 28/12, tarde · #372, correcciones de Juan terminadas
+La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La cuerda cae con peso, tiene inercia, vídeo, nota y ejemplos marcados. Todo en español e inglés, también `reservar.html`. Pruebas locales: 68 en Chromium y 50 en el motor de Safari, base en memoria 14 de 14, reserva pública 6 de 6. Falta: fusionar antes #371, comprobaciones oficiales, **OK visual nuevo de Juan** y **auditoría de Muse**. Detalle en [La Cuerda y La Entrada](LA-CUERDA-Y-LA-ENTRADA.md).

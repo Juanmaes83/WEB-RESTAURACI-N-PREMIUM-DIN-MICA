@@ -2,6 +2,38 @@
 
 **28/12/2026.** Orden de Juan: «debes de continuar el trabajo» y, sobre los materiales en 3D, «tenemos Blender instalado… adelante». Construido y probado; **dormido**. OK visual de Juan: sí (28/12). No se fusiona sin la auditoría de Muse.
 
+> **Estado a 28/12, tarde.** Las correcciones de Juan están construidas y probadas (sección siguiente). Lo de abajo cuenta la primera versión y los pasos intermedios; si algo se contradice, manda esta parte. **Falta: OK visual nuevo de Juan y auditoría de Muse.**
+
+## Las correcciones de Juan, terminadas
+
+### La entrada
+- **Se rasga de verdad.** Al tirar del resguardo a lo largo del troquel, los puentes de papel ceden uno a uno y asoma la fibra. Soltar antes de la mitad lo devuelve a su sitio. Pasada la mitad, espera al servidor a medio rasgar: si dice que sí, cae, rebota y se queda en la mesa; si dice que no, vuelve y se explica. También vale un toque, el botón o Intro.
+- **Seis papeles**, hechos en Blender: algodón, kraft, cartulina negra, lino, verjurado y pergamino. Tres troqueles (agujeros, rayas, sierra) y tres letras (cartel, clásica, a mano).
+- **Todo se lee.** Cada papel lleva apuntada su luminancia medida y las pruebas exigen 4,5 a 1 en todas las tintas. Si el local usa su color de marca, se oscurece o aclara lo justo para llegar.
+- **Se personaliza en Studio → Reservas → «La entrada de tus reservas»**, con la entrada de verdad al lado: papel, troquel, letra, foto o color en el nombre, color de los títulos, logotipo, línea de arriba, mensaje y qué datos se ven. Guarda `modules.entrada`: se deshace, se guarda y se publica con lo demás.
+- **`reservar.html` usa ese mismo aspecto.** Sale de lo último publicado, por la candidata `restaurant_ticket.sql`. El servidor solo deja pasar campos conocidos y cortos. El logotipo subido todavía no llega a esa página: sale el nombre.
+
+### La cuerda
+- **La foto cae con su peso:** gira, choca, bota y se acuesta. Con dos pinzas, primero queda colgando de una, como un péndulo. «Volver a colgar» ya no tapa la foto.
+- **Se agarra y se tira:** la foto agarrada va por delante, las demás se quedan atrás, y al soltar la cuerda sigue sola un poco.
+- **Foto, vídeo y nota.** En el ensayo hay de los tres, y dos fotos con dos pinzas. El vídeo va sin sonido, con póster y parado fuera de la vista.
+- **Si el local no tiene recuerdos**, el Studio enseña un ejemplo marcado como tal, con «Imagen orientativa». En la web del local no sale nunca: allí solo hay recuerdos suyos.
+
+### Idiomas
+Todo en español e inglés con `dos-idiomas.js`: la entrada, la cuerda, el panel, la página de ensayo y `reservar.html` entera (selector ES/EN o `?lang=en`; cambiar de idioma no borra lo escrito).
+
+### Pruebas de esta entrega
+| Qué | Resultado |
+|---|---|
+| `tests/entrada-cuerda-e2e.mjs`, Chromium | datos 12, entrada 19, cuerda 19, reservar 7, web 5, Studio 6 |
+| Lo mismo, motor de Safari en Windows | datos 12, entrada 19, cuerda 19 |
+| `tests/m17-reserva-publica-pg.mjs` (base de datos en memoria) | 14 de 14, con el aspecto publicado y lo que no debe pasar |
+| `tests/m17-reserva-publica-ui.mjs` | 6 de 6 |
+
+Revisado a ojo en fotos y vídeo, ordenador y móvil. Los vídeos no se suben a Git.
+
+**Sin probar:** iPhone y Android de verdad; la candidata SQL en un Supabase real (no se ha aplicado en ninguno); el logotipo del local en `reservar.html`.
+
 ## La Entrada: tu reserva, impresa como una entrada
 Al reservar, el cliente recibe una entrada de papel con el nombre del local, el día, la hora, las personas y la referencia. La foto de la sala se mete dentro de las letras de su nombre.
 
@@ -37,10 +69,11 @@ Los recuerdos que el local ya tiene (CLASS 23) cuelgan con pinzas de una cuerda 
 |---|---|
 | `la-entrada.js`, `la-entrada.css` | La entrada, su calendario y sus estados |
 | `la-cuerda.js`, `la-cuerda.css` | La cuerda, su física y las fotos |
+| `la-entrada-studio.js` | El panel del local para personalizar la entrada |
 | `entrada-cuerda-web.js` | Enganches con reservas, recuerdos y Studio |
 | `entrada-cuerda.html` | Página de ensayo |
 | `class4-runtime-guard.js`, `class23-memories-engine.js`, `reservar.mjs`, `server/commerce-http.mjs` | Cambios mínimos, todos sumados |
-| `tools/cuerda-pinza-papel.blender.py`, `tools/papel-repetible.py` | Rehacer los materiales |
+| `tools/cuerda-pinza-papel.blender.py`, `tools/papeles-entrada.blender.py`, `tools/papel-repetible.py` | Rehacer los materiales |
 
 ## Pruebas
 `node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs [datos|entrada|cuerda|reservar|web|studio]`, con `MOTOR=webkit` para el motor de Safari. En GitHub, `.github/workflows/entrada-cuerda.yml`.

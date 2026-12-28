@@ -206,6 +206,14 @@ await ok('ruta POST /api/quotes: dormida sin RESERVAS_PUBLICAS_TEST y en Producc
   assert.deepEqual(await call({...cut,expected:'attendance'},flags),attend);
   await admin();
   await db.query("update restaurant_reservation_settings set ticket_mode='booking' where project_id=$1",[R1]);
+  /* el aspecto sale de lo último publicado; lo que no se conoce, los objetos y lo larguísimo no pasan */
+  assert.deepEqual(attend.ticket.look,{style:{}});
+  const paint=async e=>{await admin();await db.query("update restaurant_preview_publications set snapshot=snapshot||$2::jsonb where project_id=$1",[R1,JSON.stringify({brand:{accent:e.accent},modules:{entrada:e.style}})])};
+  await paint({accent:'#C2410C',style:{paper:'kraft',title:'x'.repeat(90),message:{a:1},hide:['nombre',7],secreto:'no',logo:false}});
+  assert.deepEqual((await call(cut,flags)).ticket.look,{style:{paper:'kraft',title:'x'.repeat(48),logo:false,hide:['nombre']},accent:'#C2410C'});
+  await paint({accent:'url(x)',style:'<b>'});
+  assert.deepEqual((await call(cut,flags)).ticket.look,{style:{}});
+  await admin();
   const second={...cut,key:key('http-new'),expected:'booking'};
   assert.equal((await call({...B,key:second.key,day:day(15)},flags)).ok,true);
   const confirmed=await call(second,flags);
