@@ -76,9 +76,8 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
         return;
       }
       if(!built)build();
-      if(d.label)title.textContent=d.label;
-      if(d.sumiller===true)sommelier();
       if(d.label)title.textContent=label=d.label;
+      if(d.sumiller===true)sommelier();
       const open=Object.fromEntries((d.calls||[]).map(c=>[c.kind,c]));
       for(const k of ['camarero','cuenta'])state[k]=open[k]?{...open[k],fresh:false,repeat:false,reminded:state[k]?.reminded||false}:null;
       paint();

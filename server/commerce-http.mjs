@@ -104,7 +104,6 @@ export async function quotes(req,res){
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
     if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled()?{...r,sumiller:true}:r)}
-    if(p.body.action==='table')return send(res,await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId));
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled()});
     if(p.body.action==='salaCarta')return send(res,salaEnabled()?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});

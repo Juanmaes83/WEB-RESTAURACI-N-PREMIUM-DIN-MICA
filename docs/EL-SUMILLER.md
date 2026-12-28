@@ -10,7 +10,10 @@ Arriba se ve la bodega de verdad: cada botella es un vino de la carta. Al contes
 
 ## Reglas que no se saltan
 
-- **Nunca inventa un vino.** Si nada cumple las tres cosas, lo dice y ofrece cambiar una respuesta, con el número real de vinos que saldrían. Una prueba recorre todas las combinaciones y lo comprueba.
+- **Nunca sale vacío** (cambio de Juan, 28/12). Antes, con la bodega de demostración, la mitad de las veces no salía nada: 9 de 18 parejas de respuestas y 38 de 72 tríos. Ahora, si nada cumple las tres cosas, salen los que más se acercan y cada uno dice **en qué no coincide**: «es más ligero de lo que pedías», «cuesta 24 €: 4 € más de lo que pedías». Primero cede el cuerpo, luego el precio; que no pegue con la comida es lo último. Debajo, cambiar una respuesta, con el número real de vinos.
+- **La balda tampoco se queda vacía** mientras se contesta.
+- **Siempre hay una persona.** En todos los resultados: con código de mesa, «Avisar a la sala» (el mismo aviso de «Tu mesa», M08); sin él, «pregunta al sumiller o a quien te atiende». Si el local no tiene avisos o falla la red, se dice.
+- **Nunca inventa un vino:** solo salen los de la bodega publicada del local (Studio › Bodega), sin los agotados. Una prueba recorre todas las combinaciones.
 - **Cada motivo dice de dónde sale:** «la casa lo recomienda con…» (Marida con, de la Bodega) o «los blancos suelen ir bien con…» (lo habitual de ese tipo).
 - Al terminar se vuelve a preguntar al servidor. Un vino agotado mientras tanto no sale, y se dice cuál.
 - Sin conexión, enseña lo que había hace un momento y lo avisa.
@@ -43,11 +46,11 @@ node tests/sumiller.mjs
 node --import ./tests/support/local-resources.mjs tests/sumiller-e2e.mjs      # MOTOR=webkit para el motor de Safari
 ```
 
-12 de reglas y servidor; 22 en Chromium. El motor de Safari se prueba en GitHub.
+13 de reglas y servidor; 24 en Chromium. El motor de Safari se prueba en GitHub.
 
 ## Falta
 
-- Auditoría de Muse y OK visual de Juan.
+- OK visual de Juan a la recomendación más cercana y al aviso a la sala.
 - Las fotos de botella guardadas en la Media Library privada todavía no se firman aquí: sale la botella de su tipo.
 - El Studio móvil marca agotados los platos, pero aún no los vinos.
 - Probarlo en un móvil de verdad.

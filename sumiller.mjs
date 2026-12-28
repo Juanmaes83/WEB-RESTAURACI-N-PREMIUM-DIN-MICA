@@ -3,7 +3,7 @@
    La bodega de arriba no es adorno: cada botella es un vino de la carta y, al contestar, se retiran las que no encajan.
    «Atrás» del navegador vuelve a la pregunta anterior. Al terminar se vuelve a preguntar al servidor: si un vino se ha agotado mientras tanto, no sale y se dice.
    No pide, no paga y no guarda lo contestado. Solo textContent. Dormido o sin permiso, va a la carta. */
-import {fits,find,answers} from './commerce/sumiller.mjs';
+import {fits,find,answers,closest} from './commerce/sumiller.mjs';
 import {EN} from './sumiller-en.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,CODE=/^[0-9a-f]{16}$/;
 export const cartaUrl=r=>`/?restaurantSite=${encodeURIComponent(r)}&carta=lectura`;
@@ -50,7 +50,16 @@ export async function start({root=document.getElementById('app'),loc=location,fe
   try{D=await api({})}catch{}
   if(D&&(D.enabled===false||D.status===404)){mark('asleep');loc.replace?.(cartaUrl(r));return null}
   if(!D?.ok){notice('No se pudo abrir la carta de vinos. Vuelve a intentarlo.',()=>h('button',{class:'sm-b lleno',type:'button',onclick:()=>start({root,loc,fetchImpl,hist})},t('Volver a intentarlo')),home);mark('error');return null}
-  if(!D.wines.length){notice('Ahora no hay vinos entre los que elegir. Pregunta al personal.',home);mark('empty');return null}
+  /* hablar con una persona: desde la mesa se avisa a la sala con el mismo aviso de «Tu mesa»; sin mesa, se dice a quién preguntar */
+  let called='';
+  const person=()=>{
+    const say=h('p',{class:'sm-nota',role:'status'},called?t(called):''),b=code&&called!=='Este local no tiene avisos desde la mesa. Pregunta a quien te atiende.'&&h('button',{type:'button',class:'sm-b','data-sala':'',disabled:called==='Avisado. Vienen a la mesa y te aconsejan.',onclick:async()=>{
+      b.disabled=true;let d=null;try{d=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:r,action:'call',code,kind:'camarero'})}).then(async x=>({status:x.status,...(await x.json().catch(()=>({})))}))}catch{}
+      called=d?.ok?'Avisado. Vienen a la mesa y te aconsejan.':d?.status===503||d?.enabled===false?'Este local no tiene avisos desde la mesa. Pregunta a quien te atiende.':'No se ha podido avisar. Vuelve a intentarlo o pregunta a quien te atiende.';
+      say.textContent=t(called);if(d?.status===503||d?.enabled===false)b.remove();else b.disabled=!!d?.ok}},t('Avisar a la sala'));
+    return h('section',{class:'sm-persona'},h('p',{},h('b',{},t('¿Prefieres que te aconseje una persona?')),' ',code?null:t('Pregunta al sumiller o a quien te atiende y enséñale esta pantalla.')),b||null,say);
+  };
+  if(!D.wines.length){notice('Ahora la carta de vinos no se puede elegir desde aquí. En la sala te aconsejan.',person,home);mark('empty');return null}
 
   /* el precio solo se pregunta si la carta tiene precios con los que contestar */
   const steps=()=>['food','body',...(D.budgets.caps.length||(D.budgets.glass&&D.budgets.bottle)?['budget']:[])];
@@ -66,13 +75,14 @@ export async function start({root=document.getElementById('app'),loc=location,fe
   const again=()=>{a={};go('food')};
   addEventListener('popstate',e=>{const s=e.state?.sumiller;if(!s)return;const x=answers(s.a);a=Object.fromEntries(Object.entries(x).filter(([,v])=>v!=null));depth=s.depth||0;go(steps().includes(s.step)?s.step:'fin',{push:false})});
   const top=focus=>{if(!focus)return;const n=panel.querySelector('h1');n?.focus({preventScroll:true});if(n&&(n.getBoundingClientRect().bottom>innerHeight||scrollY>0))scrollTo({top:0,behavior:'instant'})};
-  const count=n=>say.textContent=Object.keys(a).length?(n===0?t('Con eso no encaja ninguno'):n===1?t('Encaja 1 de {m}',{m:D.wines.length}):t('Encajan {n} de {m}',{n,m:D.wines.length})):t('{n} vinos en la carta',{n:D.wines.length});
+  const count=n=>say.textContent=Object.keys(a).length?(n===0?t('Ninguno encaja del todo: te enseñamos lo más cercano'):n===1?t('Encaja 1 de {m}',{m:D.wines.length}):t('Encajan {n} de {m}',{n,m:D.wines.length})):t('{n} vinos en la carta',{n:D.wines.length});
 
   function ask(focus){
     mark('question');const all=steps(),i=all.indexOf(step),op=(v,b,small)=>h('button',{type:'button',class:'sm-op','data-op':String(v),'aria-pressed':a[step]===v?'true':'false',onclick:()=>answer(step,v)},h('b',{},b),small&&h('small',{},small));
     const cups=D.wines.map(w=>w.glass).filter(Boolean),ops=step==='food'?Object.keys(FOOD).map(k=>op(k,t(FOOD[k]))):step==='body'?Object.entries(BODY).map(([k,[n,s]])=>op(k,t(n),s&&t(s))):[...D.budgets.caps.map(c=>op(c,label('budget',c))),D.budgets.glass&&op('copa',t('Por copas'),t('Desde {p} la copa',{p:money(Math.min(...cups))})),op('sin',t('Sin tope'))];
     const keep=left();panel.replaceChildren(h('div',{class:'sm-cab'},h('p',{class:'sm-paso'},t('Pregunta {i} de {n}',{i:i+1,n:all.length})),say),h('h1',{tabindex:'-1'},t(ASK[step])),h('div',{class:'sm-ops'+(step==='food'?' dos':''),role:'group','aria-label':t(ASK[step])},ops),h('div',{class:'sm-pie'},depth>0?h('button',{type:'button',class:'sm-b','data-atras':'',onclick:()=>hist.back()},t('Atrás')):null,home()));
-    count(keep.length);shelf.show(D.wines,keep.map(w=>w.id));redraw=()=>{name.textContent=D.name||t('El sumiller');ask(false)};top(focus);
+    /* la balda nunca se queda vacía: si nada encaja del todo, lo más cercano */
+    count(keep.length);shelf.show(D.wines,keep.length?keep.map(w=>w.id):closest(D.wines,a).map(o=>o.w.id));redraw=()=>{name.textContent=D.name||t('El sumiller');ask(false)};top(focus);
   }
   async function finish(focus){
     const me=++seq,before=D.wines;R=null;const wait=setTimeout(()=>{if(me===seq)panel.replaceChildren(h('p',{class:'sm-nota',role:'status'},t('Buscando en la carta de vinos…')))},350);mark('searching');
@@ -85,28 +95,29 @@ export async function start({root=document.getElementById('app'),loc=location,fe
   /* cada motivo dice de dónde sale: de la casa o del tipo de vino en general */
   function why(w,x){
     const T=t(TYPE[w.type]||'tintos'),v={t:T,T:T[0].toUpperCase()+T.slice(1)},f=x.why.food,b=x.why.body,p=x.why.price,out=[];
-    if(f.by==='casa')out.push(f.text?t('La casa lo recomienda con «{d}»: {w}',{d:f.dish,w:f.text}):t('La casa lo recomienda con «{d}».',{d:f.dish}));
-    else if(f.by==='tipo')out.push(t('Los {t} suelen ir bien con {f}.',{...v,f:t(FOODS2[f.food])}));
-    if(a.body&&a.body!=='igual')out.push(b.by==='casa'?t({ligero:'Cuerpo ligero, según la casa.',medio:'Cuerpo medio, según la casa.',intenso:'Cuerpo intenso, según la casa.'}[b.body]):t({ligero:'Los {t} suelen ser ligeros.',medio:'Los {t} suelen tener cuerpo medio.',intenso:'Los {t} suelen ser intensos.'}[b.body],v));
-    if(p.glass)out.push(t('Se sirve por copas, a {p}.',{p:money(p.glass)}));else if(p.cap&&p.bottle)out.push(t('La botella cuesta {p}: dentro de tus {c}.',{p:money(p.bottle),c:money(p.cap)}));
+    if(f?.by==='casa')out.push(f.text?t('La casa lo recomienda con «{d}»: {w}',{d:f.dish,w:f.text}):t('La casa lo recomienda con «{d}».',{d:f.dish}));
+    else if(f?.by==='tipo')out.push(t('Los {t} suelen ir bien con {f}.',{...v,f:t(FOODS2[f.food])}));
+    if(b&&a.body&&a.body!=='igual')out.push(b.by==='casa'?t({ligero:'Cuerpo ligero, según la casa.',medio:'Cuerpo medio, según la casa.',intenso:'Cuerpo intenso, según la casa.'}[b.body]):t({ligero:'Los {t} suelen ser ligeros.',medio:'Los {t} suelen tener cuerpo medio.',intenso:'Los {t} suelen ser intensos.'}[b.body],v));
+    if(p?.glass)out.push(t('Se sirve por copas, a {p}.',{p:money(p.glass)}));else if(p?.cap&&p.bottle)out.push(t('La botella cuesta {p}: dentro de tus {c}.',{p:money(p.bottle),c:money(p.cap)}));
     return out;
   }
+  /* en qué no coincide, sin disimularlo */
+  const but=(w,x)=>(x.miss||[]).map(m=>m.k==='body'?t(m.than==='mas'?'Es más intenso de lo que pedías.':'Es más ligero de lo que pedías.'):m.k==='budget'?t('Cuesta {p}: {d} más de lo que pedías.',{p:money(m.bottle),d:money(m.over)}):m.k==='glass'?(m.bottle?t('No se sirve por copas. La botella cuesta {p}.',{p:money(m.bottle)}):t('No se sirve por copas.')):m.k==='price'?t('No sabemos su precio: pregúntalo en la sala.'):t(m.some?'Con {f} puede ir, pero no es lo más habitual.':'No es lo habitual con {f}. Mejor pregunta en la sala.',{f:t(FOODS2[m.food])}));
   function result(focus){
     const n=R.wines.length,wines=R.wines.map(x=>({x,w:D.wines.find(w=>w.id===x.id)})).filter(o=>o.w),chips=h('ul',{class:'sm-resp','aria-label':t('Tus respuestas')},steps().filter(k=>a[k]!=null).map(k=>h('li',{},h('button',{type:'button','data-cambiar':k,'aria-label':t('Cambiar: {x}',{x:label(k,a[k])}),onclick:()=>go(k)},label(k,a[k])))));
     const warn=[gone.length&&h('p',{class:'sm-ojo','data-agotado':''},t('Mientras elegías se ha acabado: {x}.',{x:gone.join(', ')})),stale&&h('p',{class:'sm-ojo','data-sinred':''},t('Sin conexión: esto es lo que había en la carta hace un momento. Confírmalo con el personal.'))];
     const foot=[h('div',{class:'sm-pie'},h('button',{type:'button',class:'sm-b','data-atras':'',onclick:()=>hist.back()},t('Atrás')),h('button',{type:'button',class:'sm-b','data-nuevo':'',onclick:again},t('Empezar de nuevo')),home()),h('p',{class:'sm-nota'},t('Solo para mayores de 18 años. Si tienes alergias, pregunta al personal.'))];
     if(depth<1)foot[0].firstChild.remove();
-    count(R.total);
-    if(!n){
-      const O={budget:o=>o.to==='sin'?t('Sin tope de precio: {v}',{v:many(o.count)}):t('Hasta {p} la botella: {v}',{p:money(o.to),v:many(o.count)}),body:o=>t({ligero:'Más ligero: {v}',medio:'De cuerpo medio: {v}',intenso:'Más intenso: {v}'}[o.to],{v:many(o.count)}),food:o=>t('Para comer de todo: {v}',{v:many(o.count)})};
-      panel.replaceChildren(h('div',{class:'sm-cab'},say),h('h1',{tabindex:'-1'},t('Ningún vino de la carta cumple las tres cosas')),chips,...warn.filter(Boolean),R.other.length?h('p',{},t('Cambia una respuesta y hay vino:')):h('p',{},t('No te vamos a proponer un vino que no está. Pregunta al personal o empieza de nuevo.')),h('div',{class:'sm-ops'},R.other.map(o=>h('button',{type:'button',class:'sm-op','data-otro':o.change,onclick:()=>answer(o.change,o.to)},h('b',{},O[o.change](o))))),...foot);
-      shelf.show(D.wines,[]);mark('none');
+    if(R.close)say.textContent='';else count(R.total);
+    const O={budget:o=>o.to==='sin'?t('Sin tope de precio: {v}',{v:many(o.count)}):t('Hasta {p} la botella: {v}',{p:money(o.to),v:many(o.count)}),body:o=>t({ligero:'Más ligero: {v}',medio:'De cuerpo medio: {v}',intenso:'Más intenso: {v}'}[o.to],{v:many(o.count)}),food:o=>t('Para comer de todo: {v}',{v:many(o.count)})},close=!!R.close;
+    if(!n){/* solo si no queda ni un vino en la carta */
+      panel.replaceChildren(h('h1',{tabindex:'-1'},t('Ahora mismo no queda vino que recomendarte')),chips,...warn.filter(Boolean),person(),...foot);shelf.show(D.wines,[]);mark('none');
     }else{
       const list=h('ul',{class:'sm-lista'},wines.map(({w,x})=>{const on=w.id===front,id='sm-'+w.id.replace(/\W/g,'_'),price=[w.glass&&t('Copa {p}',{p:money(w.glass)}),w.bottle&&t('Botella {p}',{p:money(w.bottle)})].filter(Boolean);
         return h('li',{class:'sm-vino'+(on?' es':''),'data-vino':w.id},h('button',{type:'button','aria-expanded':on?'true':'false','aria-controls':id,onclick:()=>{front=w.id;result(false);panel.querySelector(`[aria-controls="${id}"]`)?.focus({preventScroll:true})}},h('b',{},w.name),h('span',{class:'datos'},[w.do,w.vintage,w.grape].filter(Boolean).join(' · ')),h('span',{class:'precio'},price.length?price.map(p=>h('span',{},p)):h('span',{},'—'))),
-          h('div',{class:'sm-mas',id,hidden:!on},w.notes&&h('p',{},w.notes),!price.length&&h('p',{},t('Precio: pregunta al personal')),why(w,x).length?h('ul',{'aria-label':t('Por qué')},why(w,x).map(s=>h('li',{},s))):null))}));
-      panel.replaceChildren(h('div',{class:'sm-cab'},say),h('h1',{tabindex:'-1'},t(n===1?'Este es tu vino':n===2?'Estos son tus dos vinos':'Estos son tus tres vinos')),chips,...warn.filter(Boolean),R.total>3?h('p',{class:'sm-nota'},t('Hay {n} que encajan. Te enseñamos los tres primeros.',{n:R.total})):null??'',list,h('p',{},t('Enséñale esta pantalla a quien te atiende. Aquí no se pide ni se paga nada.')),...foot,wines.some(o=>o.w.sample)||wines.some(o=>o.w.glass)?h('p',{class:'sm-nota'},t('Las botellas y copas son imágenes orientativas.')):'');
-      shelf.show(D.wines,wines.map(o=>o.w.id),front);mark('result');
+          h('div',{class:'sm-mas',id,hidden:!on},w.notes&&h('p',{},w.notes),!price.length&&h('p',{},t('Precio: pregunta al personal')),why(w,x).length?h('ul',{'aria-label':t('Por qué')},why(w,x).map(s=>h('li',{},s))):null,but(w,x).length?h('ul',{class:'sm-pero','aria-label':t('En qué no coincide')},but(w,x).map(s=>h('li',{},s))):null))}));
+      panel.replaceChildren(h('div',{class:'sm-cab'},say),h('h1',{tabindex:'-1'},t(close?(n===1?'Este es el que más se acerca':'Los que más se acercan'):n===1?'Este es tu vino':n===2?'Estos son tus dos vinos':'Estos son tus tres vinos')),chips,...warn.filter(Boolean),close?h('p',{},t('Ninguno cumple todo lo que has pedido. Te decimos en qué no coincide cada uno.')):R.total>3?h('p',{class:'sm-nota'},t('Hay {n} que encajan. Te enseñamos los tres primeros.',{n:R.total})):null??'',list,h('p',{},t('Enséñale esta pantalla a quien te atiende. Aquí no se pide ni se paga nada.')),close&&R.other.length?h('div',{class:'sm-otros'},h('p',{},t('O cambia una respuesta:')),h('div',{class:'sm-ops'},R.other.map(o=>h('button',{type:'button',class:'sm-op','data-otro':o.change,onclick:()=>answer(o.change,o.to)},h('b',{},O[o.change](o)))))):'',person(),...foot,wines.some(o=>o.w.sample)||wines.some(o=>o.w.glass)?h('p',{class:'sm-nota'},t('Las botellas y copas son imágenes orientativas.')):'');
+      shelf.show(D.wines,wines.map(o=>o.w.id),front);mark(close?'near':'result');
     }
     redraw=()=>{name.textContent=D.name||t('El sumiller');result(false)};top(focus);
   }
