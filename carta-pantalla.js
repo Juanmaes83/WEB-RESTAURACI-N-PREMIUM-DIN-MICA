@@ -106,7 +106,8 @@
     function marcaRaya(){const b=tabs[S[actual]?.cat];if(!b)return;raya.style.width=b.offsetWidth+'px';raya.style.transform=`translateX(${b.offsetLeft}px)`;fam.scrollTo({left:b.offsetLeft-(fam.clientWidth-b.offsetWidth)/2,behavior:quieto()||!movido?'instant':'smooth'})}
     const visible=()=>{const r=node.getBoundingClientRect();return r.top<root.innerHeight*.5&&r.bottom>root.innerHeight*.5};
     /* parado: si el navegador lo ha dejado a medias (un dedo que se levanta despacio), se encaja el plato más cercano */
-    function quietoYa(){if(tocando){asienta=root.setTimeout(quietoYa,170);return}destino=-1;if(N&&Math.abs(rollo.scrollTop-S[actual].nodo.offsetTop)>2){ir(actual);return}if(!alineada||!movido)return;if(o.hash!==false){const h='#'+ancla(S[actual].d);if(root.location.hash!==h)root.history.replaceState(root.history.state,'',h)}dicho.textContent=t('Plato {n} de {m}: {x}',{n:actual+1,m:N,x:S[actual].d.name})}
+    function quietoYa(){if(tocando){asienta=root.setTimeout(quietoYa,170);return}/* si iba camino de un plato y se ha atascado (un ordenador cargado tarda en pintar), sigue hacia él; no vuelve atrás */
+      const meta=destino>=0?destino:actual;if(N&&Math.abs(rollo.scrollTop-S[meta].nodo.offsetTop)>2){ir(meta);return}destino=-1;if(!alineada||!movido)return;if(o.hash!==false){const h='#'+ancla(S[actual].d);if(root.location.hash!==h)root.history.replaceState(root.history.state,'',h)}dicho.textContent=t('Plato {n} de {m}: {x}',{n:actual+1,m:N,x:S[actual].d.name})}
     /* al girar el móvil el navegador recorta el desplazamiento y avisa antes de decir que ha cambiado la altura: se vuelve al plato que se miraba */
     let altura=0;function recoloca(){if(muerto||actual<0)return;const era=alineada,i=destino>=0?destino:actual;altura=alto();rollo.scrollTo({top:S[i].nodo.offsetTop,behavior:'instant'});marcaRaya();if(era)alinea(false);coloca()}
     rollo.addEventListener('scroll',()=>{if(altura&&alto()!==altura)return recoloca();const y=rollo.scrollTop,h=alto();pon(Math.max(0,Math.min(N-1,Math.round(y/h))));root.clearTimeout(asienta);asienta=root.setTimeout(quietoYa,170)},{passive:true,...sig});
@@ -115,7 +116,7 @@
     function alinea(suave=true){root.scrollTo({top:root.scrollY+top(),behavior:suave&&!quieto()?'smooth':'instant'})}
     function coloca(){if(altura&&alto()!==altura)return recoloca();const y=top(),a=Math.abs(y)<=3;if(a!==alineada){alineada=a;node.toggleAttribute('data-alineada',a);if(a)llega(actual)}else if(!a&&visible()&&!S[actual]?.nodo.dataset.llega)llega(actual);
       const acerca=Math.abs(y)<Math.abs(techo);techo=y;root.clearTimeout(mira);if(!a&&acerca&&Math.abs(y)<root.innerHeight*.22)mira=root.setTimeout(()=>{if(!tocando&&!muerto&&!lista.open)alinea()},150)}
-    root.addEventListener('touchstart',()=>{tocando=true},{passive:true,...sig});for(const e of ['touchend','touchcancel'])root.addEventListener(e,x=>{tocando=x.touches.length>0;coloca()},{passive:true,...sig});
+    root.addEventListener('touchstart',()=>{tocando=true;destino=-1},{passive:true,...sig});for(const e of ['touchend','touchcancel'])root.addEventListener(e,x=>{tocando=x.touches.length>0;coloca()},{passive:true,...sig});
     root.addEventListener('scroll',coloca,{passive:true,...sig});
     node.addEventListener('wheel',e=>{
       if(e.ctrlKey||lista.open||e.target.closest?.('.cpt-extras-lista')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
