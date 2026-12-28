@@ -6214,6 +6214,118 @@
     "origen": "motor"
    }
   ],
+  "entrada-cuerda": [
+   {
+    "id": "entrada-cuerda-cuerda",
+    "es": "Cuerda de yute de tres cabos; encaja consigo misma por los lados (recorte)",
+    "en": "Three-strand jute rope, tiles sideways (cut-out)",
+    "file": "assets/biblioteca/entrada-cuerda/cuerda.webp",
+    "sha256": "dc1d340844cea7dfb2cc0b755dc77bc7d34702577195ad032c07a83d8c3d6c0d",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-pinza",
+    "es": "Pinza de madera de haya con muelle de acero, de frente (recorte)",
+    "en": "Beech clothes peg with steel spring, front view (cut-out)",
+    "file": "assets/biblioteca/entrada-cuerda/pinza.webp",
+    "sha256": "a86f9467dbc2c3a1ade8066a7b31c82bc0b6aceacf87e163bbab819b11774662",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-clavo",
+    "es": "Cabeza de clavo de hierro forjado (recorte)",
+    "en": "Wrought-iron nail head (cut-out)",
+    "file": "assets/biblioteca/entrada-cuerda/clavo.webp",
+    "sha256": "41af6b2d9b48eb6b95e5378d079f3332073656d64004538f302c6284fdab4f17",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel",
+    "es": "Papel de algodón con grano; se repite sin que se note",
+    "en": "Cotton paper grain, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel.webp",
+    "sha256": "660a1ed6b486717241617a28fbd408904cf59c0e1ce5427853ec9faf44f8780c",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-pared",
+    "es": "Pared de cal con luz de tarde; encaja consigo misma por los lados",
+    "en": "Limewashed wall in afternoon light, tiles sideways",
+    "file": "assets/biblioteca/entrada-cuerda/pared.webp",
+    "sha256": "23160de8df1f0f465036f0f5f643695e91488441273734f64ba79ee07e43b9f3",
+    "origen": "biblioteca",
+    "job": "tools/cuerda-pinza-papel.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-kraft",
+    "es": "Papel kraft de fibra fina; se repite sin que se note",
+    "en": "Fine-fibre kraft paper, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-kraft.webp",
+    "sha256": "aac6c426842e20da67124e217230ee066fab4f3f7bc8a7259771b24fc4484b08",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-negra",
+    "es": "Cartulina negra con grano; se repite sin que se note",
+    "en": "Grained black card, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-negra.webp",
+    "sha256": "87e3759caff30fa83c44a485b4afdf6be1c6b2baa3c5ccd7378093637d59efa2",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-lino",
+    "es": "Papel con textura de lino; se repite sin que se note",
+    "en": "Linen-weave paper, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-lino.webp",
+    "sha256": "6569c912e5b46657b2a1ec3a843ac30a0d4d7f8791be24a33d7b949bbc15beb8",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-verjurado",
+    "es": "Papel verjurado, con sus líneas; se repite sin que se note",
+    "en": "Laid paper with its lines, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-verjurado.webp",
+    "sha256": "b336076c853128286d2a4845d5a887120116b030a443d91fdf523baf54054986",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   },
+   {
+    "id": "entrada-cuerda-papel-pergamino",
+    "es": "Pergamino con aguas; se repite sin que se note",
+    "en": "Mottled parchment, seamless",
+    "file": "assets/biblioteca/entrada-cuerda/papel-pergamino.webp",
+    "sha256": "fc09404a44bba31e439e8eef3add798cc35fe2a94c7a1b4e11048f2a9f4b84a2",
+    "origen": "biblioteca",
+    "job": "tools/papeles-entrada.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/entrada-cuerda/PROVENANCE.md"
+   }
+  ],
   "home-comercial": [
    {
     "id": "home-comercial-mano-movil-mesa",
