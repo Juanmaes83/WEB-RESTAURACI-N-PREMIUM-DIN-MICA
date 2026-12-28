@@ -53,7 +53,7 @@ Orden de Juan del 27/12: «todo lo desarrollado debe quedar completado, subido y
 | `review/catalogo-motores` | Rama de revisión; los motores están en `main` |
 | `feat/kinetic-product-selector`, `feat/kinetic-product-selector-integration-v2` | Por el «clean port»: el motor 17 está en `main` y en la biblioteca |
 | `claude/busy-wright-gfpgjx`, `claude/docs-estado-2026-12-21-17978646141989` | Documentación y arreglos del 21/12, en `main` |
-| `bucle/23-12-tarde-2`, `docs/fusion-343` | Notas ya recogidas en [`BUZON-MUSE.md`](BUZON-MUSE.md) y [`PLAN-UNIFICADO.md`](PLAN-UNIFICADO.md) |
+| `bucle/23-12-tarde-2`, `docs/fusion-343` | Notas recogidas en [`BUZON-MUSE.md`](BUZON-MUSE.md) y [`PLAN-UNIFICADO.md`](PLAN-UNIFICADO.md). Faltaba la causa de hornada: rescatada el 28/12 en [`HORNADA-23-12.md`](HORNADA-23-12.md) |
 
 ## 6. Herramientas que se dejan como están (2)
 
@@ -69,7 +69,17 @@ Orden de Juan del 27/12: «todo lo desarrollado debe quedar completado, subido y
 
 ## Solo en el ordenador, sin subir (5)
 
-`archive-refs-local` son vídeos de referencia (no se suben: el repo es público). `ensayo-local/196-sobre-257`, `ensayo/dormidas-22-12`, `ensayo/m04-m09-23-12` y `ensayo/m13-23-12` son guiones de ensayo; sus arreglos entraron por #196 y #310. No se ha comparado línea a línea.
+`archive-refs-local` son vídeos de referencia (no se suben: el repo es público). `ensayo-local/196-sobre-257`, `ensayo/dormidas-22-12`, `ensayo/m04-m09-23-12` y `ensayo/m13-23-12` son guiones de ensayo; sus arreglos entraron por #196 y #310. Comparadas línea a línea el 28/12 (ver abajo).
+
+## Revisión del 28/12 (orden de Juan: buscar lo que no se haya subido)
+
+Main de referencia: `c605427`. Se han mirado las 36 copias de trabajo, las 258 ramas locales, el stash, las PR cerradas sin fusionar y las fotos generadas en este ordenador. **No se ha borrado nada.**
+
+- **Trabajo sin guardar:** ninguno. Solo hay capturas, PDF de prueba y restos de depuración. El stash guarda capturas de septiembre.
+- **Commits que solo están en el ordenador:** los cinco de arriba, ahora sí comparados línea a línea. Los guiones de ensayo y los arreglos de M09 están en `main`. `archive-refs-local` añade diez líneas sobre vídeos de referencia; su lista de pendientes está en [`ESTADO-MOTORES-Y-PENDIENTES.md`](ESTADO-MOTORES-Y-PENDIENTES.md).
+- **Notas que faltaban:** la causa del fallo de hornada, ya rescatada. Las dos líneas de la demo del 23/12 no se rescatan: hablan de un enlace caducado y de #257 «en revisión», y #257 ya está fusionada.
+- **Un hueco real:** la regla estricta de nombres de foto (#196) no estaba en `restaurant_project_roles_reviewed.up.sql`, que es la migración que se aplicaría. Aceptaba 36 guiones seguidos como nombre. Corregido en el archivo, con prueba, y esa prueba pasa a correr en el control automático. **El sandbox tiene aplicada la versión anterior;** en Producción no está ninguna de las dos.
+- **Fotos generadas:** están en el repo, salvo una fallida: un vaso de agua con la cuadrícula del fondo pintada. No entra en la biblioteca porque no sirve.
 
 ## Siguiente paso propuesto
 
