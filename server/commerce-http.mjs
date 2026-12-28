@@ -110,6 +110,8 @@ export async function quotes(req,res){
     if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled()});
     /* Katana Viva (28/12): katana-viva.html, su pestaña del Studio y la web pública; dormida salvo KATANA_TEST, nunca en Producción */
     if(p.body.action==='katana-status')return send(res,{status:200,ok:true,enabled:katanaEnabled()});
+    /* Vídeo de tus platos (28/12, M14): video-platos.html y su pestaña del Studio; dormido salvo VIDEO_PLATOS_TEST, nunca en Producción */
+    if(p.body.action==='video-status')return send(res,{status:200,ok:true,enabled:videoPlatosEnabled()});
     if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled())return send(res,{status:404,ok:false,reason:'espera'});
     /* M17 · reserva pública desde la web del local (26/12): dormida salvo RESERVAS_PUBLICAS_TEST, nunca en Producción. Sin avisos ni cobros */
     if(p.body.action==='reserva-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
@@ -243,6 +245,7 @@ export const homeEnabled=(e=process.env)=>e.HOME_COMERCIAL_TEST==='1'&&e.VERCEL_
 export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const katanaEnabled=(e=process.env)=>e.KATANA_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const videoPlatosEnabled=(e=process.env)=>e.VIDEO_PLATOS_TEST==='1'&&e.VERCEL_ENV!=='production';
 export let uploadFactory=()=>{const url=serverSupabaseUrl(),key=env('SUPABASE_SECRET_KEY');return url&&key?uploadSigner({url,secretKey:key}):async()=>null};
 export let publishFactory=url=>publisher({url,apikey:serverPublishableKey()});
 export const setMovilFactories=f=>{if(f.upload)uploadFactory=f.upload;if(f.publish)publishFactory=f.publish};

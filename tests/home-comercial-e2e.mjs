@@ -102,7 +102,8 @@ if(toca('movil')){
       const peq=await page.evaluate(()=>[...document.querySelectorAll('.hc-btn,.hc-tipos button,summary,.hc-sn label,#cuenta input,[data-plato]')].filter(n=>n.offsetParent&&n.getBoundingClientRect().height<44).map(n=>n.textContent.trim().slice(0,30)));assert.deepEqual(peq,[]);
       await page.screenshot({path:`${SHOTS}/m-${w}-01.png`});await comanda(page,5);await page.waitForFunction(()=>document.querySelector('.hc-fotos img[data-on]')?.src.includes('alta-cena'));assert.equal(await page.evaluate(()=>document.querySelector('#problemas').dataset.hora),'21:30');
       await page.locator('[data-plato=tarta]').tap();await page.waitForTimeout(700);assert.match(await page.locator('#plato-nombre').textContent(),/Tarta/);
-      const dentro=await page.evaluate(()=>{const m=document.querySelector('#movil').getBoundingClientRect(),b=document.querySelector('#plato-volver').getBoundingClientRect();return b.bottom<=m.bottom+1&&b.top>m.top});assert.ok(dentro);
+      /* la ficha sube con una transición de medio segundo: se espera a que llegue, no un tiempo fijo (en una máquina lenta no bastaba) */
+      await page.waitForFunction(()=>{const m=document.querySelector('#movil').getBoundingClientRect(),b=document.querySelector('#plato-volver').getBoundingClientRect();return b.bottom<=m.bottom+1&&b.top>m.top},null,{timeout:8000});
       await page.screenshot({path:`${SHOTS}/m-${w}-02.png`});assert.deepEqual(errors,[]);await ctx.close()}});
   await ok('movimiento reducido · sin demostración sola ni agujas a medio camino, con todo el contenido',async()=>{
     const {ctx,page,errors}=await abre({width:390,height:844},{movil:true,calma:true});await page.locator('#movil').scrollIntoViewIfNeeded();await page.waitForTimeout(2000);assert.equal(await page.locator('#movil[data-abierto]').count(),0);

@@ -1,0 +1,83 @@
+name: Vídeo de tus platos · motor, panel y archivo MP4
+
+# Vídeo de tus platos (M14) y La Reseña en Escena (28/12/2026, lote A): página de ensayo y pestaña del Studio, dormidas salvo
+# VIDEO_PLATOS_TEST (nunca en Producción). Ver docs/VIDEO-DE-PLATOS.md. Solo corre si el PR toca estos archivos.
+# El archivo H.264 real solo lo crea Chrome, que ya viene instalado en la máquina de GitHub.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'video-platos*'
+      - 'dos-idiomas.js'
+      - 'class4-runtime-guard.js'
+      - 'class51-studio-nav-groups.js'
+      - 'server/commerce-http.mjs'
+      - 'tests/video-platos-e2e.mjs'
+      - '.github/workflows/video-platos.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  video-platos:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: motor-y-panel, maquina: ubuntu-24.04, motor: chromium, pruebas: datos pagina movimientos resena movil estudio idiomas}
+          - {parte: archivo-mp4, maquina: ubuntu-24.04, motor: chrome, pruebas: archivo}
+          # en Linux el motor de Safari se cierra solo al redibujar un lienzo en cada fotograma (medido el 28/12): va en un Mac
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: pagina movimientos resena movil idiomas}
+    name: video-platos (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        if: matrix.motor != 'chrome'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP 3.13.0 (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        if: matrix.motor != 'chrome'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install --with-deps ${{ matrix.motor }}
+      - name: Vídeo de tus platos · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+        run: node --import ./tests/support/local-resources.mjs tests/video-platos-e2e.mjs ${{ matrix.pruebas }}
+      - name: Capturas y vídeos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-platos-${{ matrix.parte }}
+          path: tests/screenshots/video-platos/
+          retention-days: 7

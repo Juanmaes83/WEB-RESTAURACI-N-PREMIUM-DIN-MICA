@@ -120,6 +120,8 @@ async function run(label,opts){
   const viaEnter=await page.evaluate(()=>({active:document.querySelector('#studio .studio-nav button.active')?.dataset.panel,open:window.RestaurantStudioNavGroups.state().open}));
   check(`${label} · Intro en el buscador va a la primera coincidencia`,viaEnter.active==='reservations'&&!viaEnter.open,JSON.stringify(viaEnter));
   await page.locator('#studio .snav-all').click();
+  /* el foco llega a la hoja un fotograma después de abrirla: se espera, o llegaría tarde y desharía el Tab de más abajo */
+  await page.waitForFunction(()=>document.activeElement?.closest('#studio-sections'));
   await page.locator('#studio .snav-search').fill('anatomia');
   g=await G();
   check(`${label} · el buscador no distingue acentos («anatomia» → Anatomía)`,g.sheet.flatMap(x=>x.panels).includes('anatomy'),JSON.stringify(g.sheet));
@@ -166,17 +168,29 @@ async function run(label,opts){
 async function shot(page,label,name){await page.screenshot({path:path.join(OUT,`${label==='móvil'?'m':'d'}-${name}.png`)})}
 
 /* 8 · los efectos despiertos (la respuesta del servidor se simula): arriba, juntos y sin «Más» */
-async function efectos(label,opts){
+async function efectos(label,opts,corte=0){
   const ctx=await browser.newContext(opts),page=await ctx.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/api/quotes',r=>r.fulfill({json:{status:200,ok:true,enabled:true}}));
+  /* un corte de red de un instante al bajar una pieza no puede dejarla fuera hasta recargar (28/12) */
+  let cut=0;if(corte)await page.route('**/carta-pop-studio.js*',r=>cut++<corte?r.abort('connectionreset'):r.fallback());
   await page.goto(`${AWAKE}/`,{waitUntil:'load',timeout:45000});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   await page.evaluate(()=>document.querySelector('.studio-open').click());
-  await page.waitForFunction(()=>['hero-portada','momentos','carta-pop','katana','services'].every(p=>document.querySelector(`#studio .studio-nav [data-panel="${p}"]`)),null,{timeout:40000}).catch(()=>{});
+  const tabs=t=>page.waitForFunction(()=>['hero-portada','momentos','carta-pop','katana','services'].every(p=>document.querySelector(`#studio .studio-nav [data-panel="${p}"]`)),null,{timeout:t}).then(()=>true,()=>false);
+  if(corte){
+    const solo=await tabs(corte>1?6000:40000);
+    if(corte>1)await page.evaluate(()=>document.querySelector('.studio-open').click());
+    const ok=await tabs(40000);check(`${label} · corte de red de ${corte===1?'un instante: la pestaña llega sola':'dos intentos: llega al volver a abrir el Studio'}`,ok&&solo===(corte===1),JSON.stringify({cut,solo,ok}));
+    await ctx.close();return;
+  }
+  await tabs(40000);
   await page.waitForTimeout(400);
   const bar=await page.evaluate(()=>{const n=document.querySelector('#studio .studio-nav'),r=n.getBoundingClientRect(),b=[...n.querySelectorAll('button[data-panel]')],h=b[0].getBoundingClientRect();return {first:b.slice(0,6).map(x=>x.dataset.panel).join(),seen:h.left>=r.left-1&&h.right<=r.right+1,rows:new Set(b.filter(x=>x.offsetParent).map(x=>Math.round(x.offsetTop))).size}});
   check(`${label} · efectos despiertos: son las primeras pestañas de la barra y se ven al abrir el Studio`,bar.first==='hero-portada,momentos,carta-pop,katana,motion,gallery'&&bar.seen&&bar.rows===1,JSON.stringify(bar));
+  /* en un equipo lento el deslizamiento suave dejaba la primera pestaña fuera de la vista: la vuelta al inicio es inmediata */
+  const back=await page.evaluate(async()=>{const n=document.querySelector('#studio .studio-nav');n.scrollTo({left:300,behavior:'instant'});const from=n.scrollLeft;n.append(n.firstElementChild);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const h=n.querySelector('button[data-panel]');return {from:Math.round(from),first:h.dataset.panel,off:Math.round(n.getBoundingClientRect().left-h.getBoundingClientRect().left)}});
+  check(`${label} · cuando llega un efecto, la barra vuelve al inicio de golpe`,back.from>200&&back.first==='hero-portada'&&back.off<=1,JSON.stringify(back));
   await shot(page,label,'04-barra-efectos');
   await page.locator('#studio .snav-all').click();
   const g=await page.evaluate(()=>window.RestaurantStudioNavGroups.state().sheet);
@@ -199,6 +213,8 @@ await run('móvil',{...devices['iPhone 13']});
 await run('escritorio',{viewport:{width:1440,height:900}});
 await efectos('móvil',{...devices['iPhone 13']});
 await efectos('escritorio',{viewport:{width:1440,height:900}});
+await efectos('móvil',{...devices['iPhone 13']},1);
+await efectos('móvil',{...devices['iPhone 13']},2);
 
 await browser.close();
 if(local)await Promise.race([new Promise(r=>local.server.close(r)),new Promise(r=>setTimeout(r,5000))]);

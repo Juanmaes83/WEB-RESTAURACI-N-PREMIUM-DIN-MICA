@@ -1,0 +1,73 @@
+# Relevo · 28/12/2026 · para seguir con otra cuenta de Claude o con Codex
+
+Orden de Juan del 28/12: «todo tu trabajo quede subido y guardado en GitHub» y, cuando él avise, un relevo para que otra IA continúe. **Este archivo es ese relevo y se mantiene al día en cada paso.** Empieza por aquí.
+
+## 1. Qué es esto
+Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reservas de un restaurante. JavaScript sin framework ni `package.json`, páginas estáticas en Vercel y un servidor pequeño en `/api/quotes` (`server/`). Todo lo nuevo nace **dormido**: una variable `…_TEST` lo enciende en la Preview de su rama y el código impide encenderlo en Producción.
+
+## 2. Reglas de Juan que no se negocian
+- **Nada se fusiona sin la auditoría de Muse y el OK de Juan**, lote a lote y con todas las comprobaciones en verde.
+- No tocar Producción, secretos, cobros ni datos reales. No aplicar migraciones en Producción.
+- Nunca `git push --force`, `git stash` a secas ni `git add -A`. No relanzar Actions a mano. Nunca `npm install` dentro de una carpeta de trabajo.
+- Mantener el fin de línea de cada archivo. Todo lo nuevo se suma; no se quita nada.
+- No generar imágenes ni vídeos con IA sin su permiso. Toda imagen, vídeo o sonido nuevo va a `assets/biblioteca` con catálogo y procedencia.
+- **Hiperrealismo en todo.** Lo dibujado solo se permite en un módulo propio, el Taller de Animaciones.
+- **Dos idiomas y una sola marca (Juan, 28/12).** Todo módulo e integración va en **español e inglés**, como la plataforma, y usa su estilo: colores, letra, botones y marca del local. Piezas comunes: `dos-idiomas.js` y las variables `--studio-*` y `--serif`. Se prueba en los dos idiomas.
+- Código de otro autor: primero entender cómo funciona (REA), tomar solo la pieza marcada (SCULPT), comprobar la licencia, rehacerla y anotar el origen. Sin licencia no se copia.
+- El repo es **público**: ni auditorías de otros repos, ni canvas de empresa, ni enlaces de acceso, ni claves.
+- Hablar a Juan en español, con frases cortas.
+- Muse escribe en el documento madre de Google, sección «AUDITORÍAS DE MUSE PARA CLAUDE — buzón único». Se lee, se aplica y se anota en [`BUZON-MUSE.md`](BUZON-MUSE.md). Sin esa nota, no está aplicada. El enlace lo da Juan.
+
+## 3. Dónde está cada cosa
+| Qué | Dónde |
+|---|---|
+| Plan y registro de todo lo hecho | [`PLAN-UNIFICADO.md`](PLAN-UNIFICADO.md) |
+| Auditorías de Muse y órdenes de Juan | [`BUZON-MUSE.md`](BUZON-MUSE.md) |
+| Qué falta para terminar y vender | [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md) |
+| Qué se puede enseñar y qué no prometer | [`QUE-ENSENAR-Y-QUE-NO-PROMETER-23-12.md`](QUE-ENSENAR-Y-QUE-NO-PROMETER-23-12.md) |
+| Qué hay en el Studio | [`INVENTARIO-STUDIO-28-12.md`](INVENTARIO-STUDIO-28-12.md) |
+| Ramas que no se borran y por qué | [`INVENTARIO-RAMAS-27-12.md`](INVENTARIO-RAMAS-27-12.md) |
+| Portadas, Carta Viva, Momentos y Katana | `HEROES-WOW*.md`, `CARTA-*.md`, `MOMENTOS*.md`, [`KATANA-VIVA.md`](KATANA-VIVA.md) |
+| Lote A, vídeo y reseñas | [`VIDEO-DE-PLATOS.md`](VIDEO-DE-PLATOS.md) |
+| Auditoría de las 507 piezas, con dónde, cómo y por qué, y nota del canvas | Repo **privado** `escaparates-pro`, rama `docs/food-studio-28-12`, carpeta `docs/food-studio/` |
+| Panel de trabajo de los lotes | Documento de Google «Escaparates Pro → Food Studio». El enlace lo da Juan |
+
+## 4. Hecho hasta hoy, en resumen
+- **Fusionado en `main` y dormido:** 19 portadas, Carta Viva (4 estilos), Momentos (7 lotes), Katana Viva, home comercial, Studio en el móvil, cierre del alta por foto, configurador de platos, reservas por la web, alta por QR del club, atención y fichas «En desarrollo».
+- **Facturación:** probada en Stripe de prueba. Sin cobros reales.
+- **28/12, lote A:** «Vídeo de tus platos» y «La Reseña en Escena», en la PR 371.
+
+## 5. En marcha ahora
+**Lo primero en la cola:** las correcciones de Juan del 28/12, en [`CORRECCIONES-JUAN-28-12.md`](CORRECCIONES-JUAN-28-12.md). Sin construir.
+
+<!-- ESTADO: actualizar en cada paso -->
+| Lote | Estado | Qué falta |
+|---|---|---|
+| **A** · Vídeo de tus platos y La Reseña en Escena | PR 371, borrador. **OK visual de Juan: sí (28/12).** Muse: «no apta 87/90», tres fallos corregidos. El control de Safari corre ahora en un Mac. **En español e inglés y con la marca del local.** Corregido un fallo raro del menú del Studio: un corte de red de un instante dejaba una pestaña sin cargar | Verde completo, nueva auditoría de Muse y fusión. Al fusionar, borrar `VIDEO_PLATOS_TEST` de la Preview de la rama |
+| **B** · La Entrada (reservas) y La Cuerda de la Casa (recuerdos) | En estudio | Construir, probar y abrir PR en borrador |
+| **C** · Taller de Animaciones | Sin empezar | Único sitio donde se permite el dibujo |
+| **D** · El Libro de tu Celebración y Tu Fiesta, Antes de Pagarla | Sin empezar | |
+| **E** · La Pantalla del Local y Mientras Esperas | Sin empezar | |
+| **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
+| Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
+
+## 6. Decisiones que esperan a Juan
+- Si el muro de reseñas en la web se hace como segundo tramo del lote A.
+- Aplicar la regla de nombres de foto en la base de ensayo.
+- Lo de siempre para vender: nombre y dominio, textos legales (M16), Stripe real y piloto con un local. Detalle en [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md).
+
+## 7. Cómo seguir, paso a paso
+1. `git fetch`, mirar las PR abiertas y leer las dos últimas entradas de [`BUZON-MUSE.md`](BUZON-MUSE.md).
+2. Terminar lo que diga la tabla de «En marcha ahora», de arriba abajo.
+3. Una rama por lote, desde `main`. Patrón de pieza dormida: acción en `server/commerce-http.mjs`, cargador en `class4-runtime-guard.js`, pestaña en `class51-studio-nav-groups.js`, página de ensayo `noindex`, prueba en `tests/` y su control en `.github/workflows/`. El lote A sirve de ejemplo completo.
+4. Pruebas: `node --import ./tests/support/local-resources.mjs tests/<prueba>.mjs`. Hacen falta `playwright@1.55.0` y `gsap@3.13.0` en la raíz del repo.
+5. La variable `…_TEST` se crea en Vercel **solo para la rama**. Vercel exige que la rama ya exista: se sube primero en el punto de `main`, se crea la variable y después se sube el trabajo.
+6. Subir una sola vez por ronda: cada subida a una PR repite todas sus comprobaciones.
+7. Actualizar este archivo, el plan y el buzón **en la misma subida**.
+
+## 8. Avisos que ahorran tiempo
+- El motor de Safari para Linux se cierra con solo preguntarle si sabe crear H.264. No es Safari. La prueba del vídeo ya lo tiene en cuenta.
+- El Chromium de Playwright no crea H.264. El archivo MP4 real se prueba con Chrome (`MOTOR=chrome`).
+- Un fallo que solo sale en GitHub se estudia en una rama de ensayo con un único trabajo, sin PR, para no gastar las 90 comprobaciones.
+- La foto `tapas/pulpo-gallega` de la biblioteca tiene dos patatas medio transparentes. Sin tocar.
+- Sin probar en ningún lote: iPhone y Android reales.
