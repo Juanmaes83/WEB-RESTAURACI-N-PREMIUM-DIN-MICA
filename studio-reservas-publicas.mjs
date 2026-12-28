@@ -38,14 +38,19 @@ export function mount(panel,{request,projectId,origin=location.origin}){
   const perSlot=h('input',{name:'per_slot',type:'number',min:'1',max:'40','aria-label':'Cupo por franja','data-web-cupo':''});
   const maxParty=h('input',{name:'max_party',type:'number',min:'1',max:'20','aria-label':'Grupo máximo','data-web-max':''});
   const ahead=h('input',{name:'days_ahead',type:'number',min:'1',max:'90','aria-label':'Días de antelación','data-web-ahead':''});
+  const en=/^en/i.test(document.documentElement.dataset.locale||document.documentElement.lang);
+  const mode=h('select',{'data-ticket-mode':''},
+    h('option',{value:'attendance'},en?'Guest attendance only':'Solo asistencia'),
+    h('option',{value:'booking'},en?'Confirm the booking':'Confirmar la reserva'));
+  const label=h('label',{hidden:true},en?'Tearing the ticket confirms ':'Al cortar la entrada se confirma ',mode);
   const save=h('button',{type:'submit',class:'rs-bill__ghost'},'Guardar franjas');
   const form=h('form',{'data-web-form':''},h('label',{},'Franjas (horas) ',slots),h('label',{},'Cupo por franja ',perSlot),
-    h('label',{},'Grupo máximo ',maxParty),h('label',{},'Días de antelación ',ahead),save);
+    h('label',{},'Grupo máximo ',maxParty),h('label',{},'Días de antelación ',ahead),label,save);
   const contacts=h('ul',{class:'rs-bill__list','data-web-contacts':''});
   let settings={...DEFAULTS};
   const T='/rest/v1/restaurant_reservation_settings';
   const store=next=>request(`${T}?on_conflict=project_id`,{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',
-    body:{project_id:projectId,open:next.open,slots:next.slots,per_slot:next.per_slot,max_party:next.max_party,days_ahead:next.days_ahead}});
+    body:{project_id:projectId,open:next.open,slots:next.slots,per_slot:next.per_slot,max_party:next.max_party,days_ahead:next.days_ahead,...(next.ticket_mode?{ticket_mode:next.ticket_mode}:{})}});
   async function load(){
     let rows;
     try{
@@ -57,6 +62,14 @@ export function mount(panel,{request,projectId,origin=location.origin}){
       box.replaceChildren(h('h3',{id:'rs-web-title'},'Reservas desde la web'),h('p',{class:'rs-bill__lead'},
         /\b(401|403)\b/.test(String(e&&e.message))?'No tienes permiso para ver estos ajustes. Entra con la cuenta del dueño del local.':'Las reservas desde la web aún no están activadas en este entorno.'));
       return;
+    }
+    label.hidden=true;
+    if(window.RestaurantEntradaCuerda){
+      try{
+        const data=await request(T+'?project_id=eq.'+projectId+'&select=ticket_mode');
+        mode.value=data?.[0]?.ticket_mode||'attendance';
+        label.hidden=false;
+      }catch{ /* La base anterior mantiene su panel sin selector. */ }
     }
     toggle.textContent=settings.open?'Cerrar reservas en línea':'Abrir reservas en línea';
     slots.value=settings.slots.join(', ');perSlot.value=String(settings.per_slot);maxParty.value=String(settings.max_party);ahead.value=String(settings.days_ahead);
@@ -72,7 +85,7 @@ export function mount(panel,{request,projectId,origin=location.origin}){
   form.onsubmit=async e=>{e.preventDefault();
     const list=parseSlots(slots.value);
     if(!list){live.textContent='Escribe las horas como 13:30, 14:00, 21:00.';return}
-    const next={...settings,slots:list,per_slot:clamp(perSlot.value,1,40),max_party:clamp(maxParty.value,1,20),days_ahead:clamp(ahead.value,1,90)};
+    const next={...settings,...(label.hidden?{}:{ticket_mode:mode.value}),slots:list,per_slot:clamp(perSlot.value,1,40),max_party:clamp(maxParty.value,1,20),days_ahead:clamp(ahead.value,1,90)};
     try{await store(next);live.textContent='Franjas guardadas.'}catch{live.textContent='No se pudieron guardar las franjas.'}
     load()};
   const page=publicUrl(origin,projectId);
