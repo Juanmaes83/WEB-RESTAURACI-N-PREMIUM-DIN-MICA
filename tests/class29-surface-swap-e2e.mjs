@@ -71,8 +71,12 @@ async function boot(page,{enable=true}={}){
 }
 const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.surfaceSwap==='ready'&&window.RestaurantSurfaceSwap?.state().mounted,null,{timeout:20000});
 async function at(page,p){
-  await page.evaluate(p=>scrollTo({top:window.RestaurantSurfaceSwap.scrollYFor(p),behavior:'instant'}),p);
-  await page.waitForTimeout(160);
+  /* si algo de más arriba acaba de cargar, la sección se mueve: se repite hasta que el sitio pedido es el sitio donde está */
+  for(let i=0,ok=0;i<25&&ok<2;i++){
+    await page.evaluate(p=>scrollTo({top:window.RestaurantSurfaceSwap.scrollYFor(p),behavior:'instant'}),p);
+    await page.waitForTimeout(160);
+    ok=await page.evaluate(p=>Math.abs(scrollY-Math.min(window.RestaurantSurfaceSwap.scrollYFor(p),document.documentElement.scrollHeight-innerHeight))<1,p)?ok+1:0;
+  }
   return page.evaluate(()=>window.RestaurantSurfaceSwap.state());
 }
 /* ¿Qué etiqueta se ve en (θ,v)? El píxel debe ser texel·f + s: f es la luz difusa del
