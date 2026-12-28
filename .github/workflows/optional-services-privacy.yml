@@ -29,7 +29,9 @@ jobs:
       - run: node --check class16-location-maps.js
       - run: node tests/class16-location-maps-contract.mjs
       - run: npm install --no-save --ignore-scripts playwright@1.55.1
-      - run: npx playwright install --with-deps chromium
+      - run: |
+          if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
+          npx playwright install --with-deps chromium
       - id: capture
         run: QA_DIR=qa-privacy node tests/location-maps-privacy-e2e.mjs
       - run: QA_DIR=qa-privacy node tests/social-links-privacy-e2e.mjs
