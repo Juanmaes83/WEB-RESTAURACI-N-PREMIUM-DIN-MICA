@@ -31,7 +31,8 @@
 .ra-fila{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
 .ra-dec{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px;max-width:100%}.ra-dec::-webkit-scrollbar{display:none}
 .ra-b{flex:none;font:inherit;font-size:16px;min-height:46px;padding:6px 16px;border:1px solid #8d775c;border-radius:8px;background:transparent;color:inherit;cursor:pointer;font-variant-numeric:tabular-nums}.ra-b[aria-pressed=true],.ra-b[aria-current=true]{background:#f6efe2;color:#241a12;border-color:#f6efe2}
-.ra-elige{display:flex;align-items:center;gap:8px}.ra-elige select{font:inherit;font-size:16px;min-height:46px;padding:6px 10px;border:1px solid #8d775c;border-radius:8px;background:#2a1d13;color:inherit}
+.ra-elige{display:flex;align-items:center;gap:8px}/* sin el aspecto del sistema: Safari deja su desplegable en 23 px por mucho alto que se le pida */
+.ra-elige select{-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;min-height:46px;padding:6px 38px 6px 12px;border:1px solid #8d775c;border-radius:8px;color:inherit;background:#2a1d13 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f6efe2' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
 .ra-mas{margin-left:auto}
 .ra :is(button,select):focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 .ra-lista{padding:8px clamp(16px,4vw,36px) 26px;background:#1a120c}
