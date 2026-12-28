@@ -308,6 +308,12 @@ Los repositorios `Juanmaes83/chaverse-tea-house`, `Juanmaes83/climbing-gym` y `J
 1. **El Hilo de Humo** (H8) y **El Escaparate que Obedece** (E6), del lote 7 de Momentos. Esperan fotos.
 2. Muro de reseñas en la web. Preguntar a Juan antes.
 3. Marketing y empresa. Al final, y **nunca** en este repositorio público.
+4. **Modelos 3D de NVIDIA en Hugging Face.** Estudiados el 28/12, con sus fichas y 21 miniaturas a la vista. No se ha importado ninguno todavía.
+   - **`nvidia/simready-assets`: sí, por piezas.** Tiene 3.285 objetos: 567 de comida y bebida, 180 de menaje, 110 utensilios, 111 de vajilla y 18 muebles. Licencia CC BY 4.0, que permite uso comercial citando a NVIDIA. La calidad es desigual: pan, cruasán, tomate, sartén, tabla y planta valen; el queso y la tarta, no.
+   - **`nvidia/USDCraft-Daily-10K`: no.** Licencia Apache 2.0, pero su comida parece de plástico. Está pensada para entrenar robots.
+   - **Uso:** solo como atrezo en nuestros renders de Blender. Nunca se cargan en la web: un solo bol lleva 67 MB de texturas. Las etiquetas físicas no nos hacen falta.
+   - **Reglas:** se baja solo la pieza que se usa, se quitan las marcas, se apunta en `PROVENANCE.json` y se cita a NVIDIA. Pasan el mismo listón de realismo que lo demás.
+   - **Pendiente de que Juan lo quiera:** un buscador propio de estos modelos, para encontrar y traer una pieza por su nombre.
 
 ### Bloque 5 · Fases del plan general
 
