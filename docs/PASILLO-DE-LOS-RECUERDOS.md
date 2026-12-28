@@ -39,10 +39,10 @@ Sin WebGL2, o si se pierde la tarjeta gráfica, se ve la lista y se avisa. Si un
 ## Pruebas
 
 ```
-node --import ./tests/support/local-resources.mjs tests/pasillo-e2e.mjs [datos] [pagina] [movil] [studio]   # MOTOR=webkit para el motor de Safari
+node --import ./tests/support/local-resources.mjs tests/pasillo-e2e.mjs [datos] [pagina] [video] [movil] [studio]   # MOTOR=webkit para el motor de Safari
 ```
 
-19 en Chromium: 3 de datos, 11 de la página, 3 de móvil y 2 de la web y el Studio.
+19 en Chromium: 3 de datos, 10 de la página, 1 de vídeo, 3 de móvil y 2 de la web y el Studio.
 
 ## Origen y método
 

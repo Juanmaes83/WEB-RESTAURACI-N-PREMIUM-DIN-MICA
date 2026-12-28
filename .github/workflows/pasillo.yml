@@ -38,9 +38,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {parte: datos-y-pagina, maquina: ubuntu-24.04, motor: chromium, pruebas: datos pagina movil}
+          - {parte: datos-y-pagina, maquina: ubuntu-24.04, motor: chromium, pruebas: datos pagina video movil}
           - {parte: recuerdos-y-studio, maquina: ubuntu-24.04, motor: chromium, pruebas: studio}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: datos pagina movil}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: datos pagina video movil}
     name: pasillo (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
