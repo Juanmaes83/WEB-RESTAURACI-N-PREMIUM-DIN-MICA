@@ -1,0 +1,52 @@
+{
+ "familia": "carta-pantalla",
+ "que": "Clips de demostración de la carta a pantalla completa. Renders propios en Blender, sin IA y sin fotos de nadie. No son platos de un local real.",
+ "fecha": "2026-12-29",
+ "licencia": "propia",
+ "piezas": {
+  "hamburguesa-se-monta": {
+   "archivo": "hamburguesa-se-monta.webp",
+   "nombre": "Hamburguesa que se monta y funde el queso",
+   "sha256": "c37192aae129498a48547de830bced0f91686e21ad83f8ec2a92915ebf33a370",
+   "origen": "render propio de La hamburguesa al scroll (tools/hamburguesa.blender.py), fotograma a fotograma",
+   "clips": [
+    {
+     "archivo": "hamburguesa-se-monta.webm",
+     "sha256": "de8510dcf5f0a578fc0df30cfb74713d313e8556581c14104815b60eaa6d5527"
+    },
+    {
+     "archivo": "hamburguesa-se-monta.mp4",
+     "sha256": "a9548ac546e5b15349f2e07c8fd1a826a336e45cc6c0d4ee99023dda668a7dfb"
+    }
+   ],
+   "es": "Hamburguesa montada, último fotograma de su clip",
+   "en": "Assembled burger, last frame of its clip",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/hamburguesa.blender.py"
+   }
+  },
+  "bol-se-monta": {
+   "archivo": "bol-se-monta.webp",
+   "nombre": "Bol de salmón y mango que se monta",
+   "sha256": "af5c91d7b710cf87f7be4bb826727f99f6997f2fc1d2d4710586fabddb804279",
+   "origen": "render propio de Monta tu bol (tools/monta-bol.blender.py), fotograma a fotograma",
+   "clips": [
+    {
+     "archivo": "bol-se-monta.webm",
+     "sha256": "f13925e01303a38535183a34e762059219b651e212ff4c64d274dc0ca7b634a7"
+    },
+    {
+     "archivo": "bol-se-monta.mp4",
+     "sha256": "886c6114e6096bf67dcc392371b24ce4b5b7b36a29dbd33d3299aea1144a60f5"
+    }
+   ],
+   "es": "Bol de salmón y mango montado, último fotograma de su clip",
+   "en": "Assembled salmon and mango bowl, last frame of its clip",
+   "generacion": {
+    "model": "Blender 5 · Cycles",
+    "job": "tools/monta-bol.blender.py"
+   }
+  }
+ }
+}

@@ -6214,6 +6214,30 @@
     "origen": "motor"
    }
   ],
+  "carta-pantalla": [
+   {
+    "id": "carta-pantalla-hamburguesa-se-monta",
+    "es": "Hamburguesa montada, último fotograma de su clip",
+    "en": "Assembled burger, last frame of its clip",
+    "file": "assets/biblioteca/carta-pantalla/hamburguesa-se-monta.webp",
+    "sha256": "c37192aae129498a48547de830bced0f91686e21ad83f8ec2a92915ebf33a370",
+    "origen": "biblioteca",
+    "job": "tools/hamburguesa.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/carta-pantalla/PROVENANCE.md"
+   },
+   {
+    "id": "carta-pantalla-bol-se-monta",
+    "es": "Bol de salmón y mango montado, último fotograma de su clip",
+    "en": "Assembled salmon and mango bowl, last frame of its clip",
+    "file": "assets/biblioteca/carta-pantalla/bol-se-monta.webp",
+    "sha256": "af5c91d7b710cf87f7be4bb826727f99f6997f2fc1d2d4710586fabddb804279",
+    "origen": "biblioteca",
+    "job": "tools/monta-bol.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/carta-pantalla/PROVENANCE.md"
+   }
+  ],
   "celebraciones": [
    {
     "id": "celebraciones-tela",
