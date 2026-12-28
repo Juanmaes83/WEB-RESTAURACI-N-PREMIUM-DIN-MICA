@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#262625">
+<title>Monta tu bol · ensayo</title>
+<link rel="stylesheet" href="./monta-bol.css">
+<style>@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(assets/fuentes/playfair-display-600.woff2) format("woff2")}
+body{margin:0;background:#262625;color:#f5f0e6;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}#gate{padding:24px;margin:0}#lang{padding:12px 16px 0}#lang .idiomas{margin:0}.idiomas button{color:#f5f0e6!important;border-color:#8d8372!important}.idiomas button[aria-pressed=true]{background:#f5f0e6!important;color:#1a1a19!important}</style>
+</head>
+<body>
+<!-- Ensayo de «Monta tu bol» con una carta INVENTADA (29/12/2026). DORMIDO: solo si bol-status responde encendido (BOL_TEST, nunca en Producción).
+     ?lang=en · ?color=b5402a · ?local=Casa%20Aurora -->
+<p id="gate" role="status">…</p>
+<div id="lang" hidden></div><main id="aqui"></main>
+<script src="./dos-idiomas.js"></script>
+<script type="module">
+const I=RestaurantIdiomas,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search);
+I.add({'Esta página no está disponible.':'This page is not available.'});
+if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'bol-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+if(!on){const s=()=>{$('#gate').textContent=I.t('Esta página no está disponible.')};s();I.onChange(s);root.dataset.bol='off'}
+else{
+  const [{monta},{BOL_DEMO}]=await Promise.all([import('./monta-bol.mjs'),import('./configurador-demo.mjs')]);
+  $('#gate').remove();$('#lang').hidden=false;$('#lang').append(I.picker());
+  window.__bol=monta($('#aqui'),{template:BOL_DEMO,marca:{nombre:(q.get('local')||'Casa Aurora').slice(0,40),acento:/^[0-9a-f]{6}$/i.test(q.get('color')||'')?'#'+q.get('color'):''}});
+  root.dataset.bol='on';
+}
+</script>
+</body>
+</html>
