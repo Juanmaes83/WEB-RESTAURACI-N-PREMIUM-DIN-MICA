@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'video-platos*'
+      - 'assets/biblioteca/musica-casa/**'
       - 'dos-idiomas.js'
       - 'class4-runtime-guard.js'
       - 'class51-studio-nav-groups.js'
@@ -38,8 +39,11 @@ jobs:
         include:
           - {parte: motor-y-panel, maquina: ubuntu-24.04, motor: chromium, pruebas: datos pagina movimientos resena movil estudio idiomas}
           - {parte: archivo-mp4, maquina: ubuntu-24.04, motor: chrome, pruebas: archivo}
+          - {parte: redes-y-musica, maquina: ubuntu-24.04, motor: chromium, pruebas: redes musica}
+          # Chrome para Linux no sabe crear AAC y así lo dice el panel; en un Mac sí: ahí se hace el archivo con música de verdad
+          - {parte: archivo-con-musica, maquina: macos-15, motor: chrome, pruebas: musica archivo}
           # en Linux el motor de Safari se cierra solo al redibujar un lienzo en cada fotograma (medido el 28/12): va en un Mac
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: pagina movimientos resena movil idiomas}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: pagina movimientos resena movil idiomas redes musica}
     name: video-platos (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" data-ec-page="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Entrada y La Cuerda de la Casa · ensayo</title>
+<link rel="stylesheet" href="./la-entrada.css"><link rel="stylesheet" href="./la-cuerda.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1a120c;color:#f6efe2;font:17px/1.5 system-ui,sans-serif}[hidden]{display:none!important}
+#gate{padding:24px}header,.zone{max-width:940px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 8px}
+h1{font:600 clamp(28px,4.6vw,44px)/1.08 "Playfair Display",Georgia,serif;margin:0 0 8px;text-wrap:balance}h2.t{font:600 clamp(24px,3.4vw,34px)/1.12 "Playfair Display",Georgia,serif;margin:0 0 6px}
+header p,.zone>p{margin:0 0 14px;max-width:60ch;color:#d9cbb4}
+fieldset{border:0;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{padding:0 0 8px;font-weight:600}
+fieldset button{all:unset;box-sizing:border-box;min-height:44px;padding:9px 15px;border:1px solid #8d775c;border-radius:6px;cursor:pointer}fieldset button[aria-pressed=true]{background:#f5f0e6;color:#241a12;border-color:#f5f0e6}fieldset button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#rope{margin:16px 0 40px}
+dialog{border:0;border-radius:4px;padding:20px;max-width:min(560px,92vw);max-height:90dvh;background:#f5f0e6;color:#241a12}dialog::backdrop{background:rgba(16,9,4,.78)}dialog img{display:block;width:100%;height:auto;max-height:60dvh;object-fit:contain}dialog h3{font:600 25px/1.2 "Playfair Display",Georgia,serif;margin:14px 0 4px}dialog p{margin:0 0 8px}dialog button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;margin-top:8px;border:1px solid #241a12;border-radius:6px;background:none;color:inherit;cursor:pointer}
+#lang .idiomas button{color:#f4efe6;border-color:#8d8678}#lang .idiomas button[aria-pressed=true]{background:#f4efe6;color:#1a120c}</style>
+</head>
+<body>
+<!-- La Entrada y La Cuerda de la Casa (28/12/2026, lote B): página de ensayo con reservas y recuerdos INVENTADOS.
+     DORMIDA: solo se enseña si /api/quotes responde entrada-status enabled:true (ENTRADA_CUERDA_TEST=1, nunca en Producción).
+     No se envía ni se guarda nada fuera de este dispositivo. Ver docs/LA-CUERDA-Y-LA-ENTRADA.md -->
+<div id="gate" role="status">Cargando… · Loading…</div>
+<main hidden>
+  <header><div id="lang"></div><h1 data-t="La Entrada y La Cuerda de la Casa"></h1><p data-t="Ensayo con un local, una reserva y unos recuerdos inventados. Las fotos son de la biblioteca de la plataforma."></p></header>
+  <section class="zone" aria-labelledby="t1"><h2 class="t" id="t1" data-t="Tu reserva, impresa como una entrada"></h2>
+    <fieldset id="when"><legend data-t="Cómo está la reserva"></legend></fieldset><fieldset id="paper"><legend data-t="Papel"></legend></fieldset><fieldset id="edge"><legend data-t="Troquel"></legend></fieldset><fieldset id="type"><legend data-t="Letra del nombre"></legend></fieldset><div id="ticket"></div></section>
+  <div class="zone"><h2 class="t" data-t="La cuerda de la casa"></h2><p data-t="Los recuerdos del local, colgados. Desliza para moverlos por la cuerda y toca una pinza para soltarlos."></p></div>
+  <div id="rope"></div>
+</main>
+<dialog id="story" aria-labelledby="sh"><img alt=""><h3 id="sh"></h3><p class="m"></p><p class="x"></p><button type="button" data-t="Cerrar"></button></dialog>
+<script src="./dos-idiomas.js"></script><script src="./momentos-cena-datos.js"></script><script src="./la-entrada.js"></script><script src="./la-cuerda.js"></script>
+<script>
+(async()=>{
+  const $=s=>document.querySelector(s),gate=$('#gate'),main=$('main'),root=document.documentElement;
+  /* aquí se pregunta también en localhost; cualquier error → apagado */
+  const on=await fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'entrada-status'})}).then(async r=>r.ok&&(await r.json()).enabled===true).catch(()=>false);
+  if(!on){main.remove();$('#story').remove();gate.textContent='Ensayo interno: no disponible en este entorno.';root.dataset.ec='asleep';return}
+  const f=document.createElement('link');f.rel='stylesheet';f.href=RestaurantEntrada.FONTS;document.head.append(f);
+  gate.remove();main.hidden=false;
+  const I=RestaurantIdiomas,D=MomentosCenaDatos,today=D.wall(new Date()).date,q=new URLSearchParams(location.search),who=q.get('nombre')||'Lucía',R=(date,time,status,extra)=>({ref:'R-7K2M',date,time,party:4,name:who,status,...extra});
+  I.add({'La Entrada y La Cuerda de la Casa':'The Ticket and The House Line','Ensayo con un local, una reserva y unos recuerdos inventados. Las fotos son de la biblioteca de la plataforma.':'Rehearsal with an invented restaurant, booking and memories. The photos come from the platform library.',
+    'Tu reserva, impresa como una entrada':'Your booking, printed like a ticket','Cómo está la reserva':'State of the booking','Papel':'Paper','Troquel':'Perforation','Letra del nombre':'Lettering',
+    'La cuerda de la casa':'The house line','Los recuerdos del local, colgados. Desliza para moverlos por la cuerda y toca una pinza para soltarlos.':'The restaurant’s memories, hung up. Slide to move them along the line and tap a peg to let one go.','Cerrar':'Close',
+    'Faltan días':'Days to go','Es hoy':'It is today','Sin confirmar':'Not confirmed','Una prueba':'A test','Ya pasó':'Already over','Romper: vendrá':'Tear: coming','Romper: reserva':'Tear: booking',
+    'Algodón':'Cotton','Kraft':'Kraft','Cartulina negra':'Black card','Lino':'Linen','Verjurado':'Laid','Pergamino':'Parchment','Agujeros':'Holes','Rayas':'Dashes','Sierra':'Zigzag','Cartel':'Poster','Clásica':'Classic','A mano':'Handwritten'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  $('#lang').append(I.picker());const words=()=>document.querySelectorAll('[data-t]').forEach(n=>{n.textContent=I.t(n.dataset.t)});I.onChange(words);
+  const CASES={faltan:['Faltan días',()=>R(D.plus(today,9),'21:30','confirmed')],hoy:['Es hoy',()=>R(today,'23:59','confirmed')],pendiente:['Sin confirmar',()=>R(D.plus(today,3),'14:00','pending')],prueba:['Una prueba',()=>R(D.plus(today,2),'21:00','confirmed',{simulated:true})],pasada:['Ya pasó',()=>R(D.plus(today,-2),'14:30','confirmed')]};
+  for(const [key,title] of [['attendance','Romper: vendrá'],['booking','Romper: reserva']])CASES[key]=[title,()=>R(D.plus(today,2),'21:00','pending',{simulated:true})];
+  /* respuesta simulada: nada sale de aquí. ?fallo=1 contesta que no; ?espera=ms tarda lo que se diga */
+  const trial=mode=>({mode,async send(){await new Promise(ok=>setTimeout(ok,+q.get('espera')||650));return {ok:q.get('fallo')!=='1',ref:'R-7K2M',status:mode==='booking'?'confirmed':'attending'}}});
+  let cur=null,kind='attendance',look={paper:q.get('papel')||'algodon',edge:q.get('troquel')||'agujeros',type:q.get('letra')||'cartel',title:q.get('titulo')||'',message:q.get('mensaje')||'',color:q.get('color')||'tinta',fill:q.get('relleno')||'foto',hide:(q.get('ocultar')||'').split(',')};const mem=new Map(),storage={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)};
+  const press=()=>{for(const [id,v] of [['when',kind],['paper',look.paper],['edge',look.edge],['type',look.type]])document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===v)))};
+  const show=k=>{kind=k;cur?.destroy();mem.clear();cur=window.ecTicket=RestaurantEntrada.mount($('#ticket'),{reservation:CASES[k][1](),brand:'Casa Ficticia',accent:q.get('marca')||'#c2410c',style:look,trial:['attendance','booking'].includes(k)?trial(k):null,storage});press()};
+  const buttons=(id,list,fn)=>{for(const [k,label] of list){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.dataset.t=label;b.onclick=()=>fn(k);$('#'+id).append(b)}};
+  buttons('when',Object.entries(CASES).map(([k,[l]])=>[k,l]),show);
+  for(const [id,key,list] of [['paper','paper',[['algodon','Algodón'],['kraft','Kraft'],['negra','Cartulina negra'],['lino','Lino'],['verjurado','Verjurado'],['pergamino','Pergamino']]],['edge','edge',[['agujeros','Agujeros'],['rayas','Rayas'],['sierra','Sierra']]],['type','type',[['cartel','Cartel'],['clasica','Clásica'],['mano','A mano']]]])buttons(id,list,v=>{look={...look,[key]:v};show(kind)});
+  words();show(CASES[q.get('caso')]?q.get('caso'):'faltan');
+  const L='assets/biblioteca/',V='assets/immersive-visit/',ITEMS=[
+    {id:'m1',title:['El día que abrimos','The day we opened'],meta:['Marzo de 1987','March 1987'],src:V+'fachada.webp',text:['Llovía, y aun así hubo cola.','It was raining, and there was still a queue.']},
+    {id:'m2',pegs:2,title:['La paella del domingo','The Sunday paella'],meta:['Mesa de doce','Table for twelve'],src:L+'momentos-oficio/paella-sin-gente.webp',text:['Doce cucharas y ni un grano al final.','Twelve spoons and not one grain left.']},
+    {id:'m3',kind:'video',poster:V+'terraza-noche.webp',title:['La primera noche de verano','The first summer night'],meta:['Terraza, junio de 2014','Terrace, June 2014'],src:V+'terraza-noche-clip.mp4',text:['Se cenó hasta que se acabaron las velas.','Dinner lasted until the candles ran out.']},
+    {id:'m4',title:['',''],meta:['Nota en una servilleta','Note on a napkin'],text:['«Volveremos el año que viene, y el otro. Guardadnos la mesa de la ventana.»','“We will be back next year, and the one after. Keep us the table by the window.”']},
+    {id:'m5',title:['La cocina, antes de la reforma','The kitchen, before the works'],meta:['2003','2003'],src:V+'cocina.webp',text:['La misma plancha, otra pared.','Same griddle, different wall.']},
+    {id:'m6',pegs:2,title:['Barra llena','A full bar'],meta:['Una noche cualquiera','Just another night'],src:V+'marea-barra.webp',text:['Sin sitio y sin prisa.','No room and no rush.']},
+    {id:'m7',title:['La tarta de la abuela','Grandma’s cake'],meta:['Receta de casa','House recipe'],src:L+'postres/tarta-queso.webp',text:['Nunca se ha escrito la receta.','The recipe was never written down.']},
+    {id:'m8',title:['Mesas puestas para una boda','Tables set for a wedding'],meta:['Septiembre de 2019','September 2019'],src:L+'momentos-oficio/sala-noche.webp',text:['Ochenta sillas en una tarde.','Eighty chairs in one afternoon.']}];
+  const dlg=$('#story');dlg.querySelector('button').onclick=()=>dlg.close();
+  const hang=()=>{window.ecRope?.destroy();const e=I.lang()==='en'?1:0;window.ecRope=RestaurantCuerda.render(ITEMS.slice(0,+q.get('n')||8).map(i=>({...i,title:i.title[e],meta:i.meta[e],text:i.text[e],sample:!!i.src})),{open:(it,b)=>{const i=dlg.querySelector('img');i.hidden=!it.src;if(it.src)i.src=it.poster||it.src;$('#sh').textContent=it.title||it.meta;dlg.querySelector('.m').textContent=it.title?it.meta:'';dlg.querySelector('.x').textContent=it.text;dlg.onclose=()=>b.focus({preventScroll:true});dlg.showModal()}});$('#rope').append(ecRope.node)};
+  hang();I.onChange(hang);root.dataset.ec='awake';
+})();
+</script>
+</body>
+</html>

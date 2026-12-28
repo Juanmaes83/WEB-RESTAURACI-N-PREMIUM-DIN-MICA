@@ -7,6 +7,7 @@
   <meta name="robots" content="noindex" />
   <meta name="referrer" content="no-referrer" />
   <title>Reservar mesa</title>
+  <script src="./dos-idiomas.js"></script>
   <style>
     :root{color-scheme:dark;--bg:#080807;--fg:#f4efe6;--mute:#b9b1a3;--line:rgba(244,239,230,.16);--ok:#7bd88f;--bad:#ff8a7a}
     *{box-sizing:border-box}
@@ -38,6 +39,8 @@
     .note{font-size:.85rem}
     .card{border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0}
     .card[data-reserva-estado=confirmed]{border-color:var(--ok)}
+    .idiomas{--studio-ink:var(--fg);--studio-paper:var(--bg);--studio-bg:var(--bg);width:min(34rem,100%);box-sizing:border-box;padding:1rem 1.25rem 0;margin:0!important}
+    body .idiomas button[aria-pressed=true]{color:var(--bg)}
     .big{font-size:1.4rem;font-weight:700;color:var(--fg);margin:.2rem 0}
   </style>
 </head>
