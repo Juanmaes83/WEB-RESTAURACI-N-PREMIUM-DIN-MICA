@@ -128,7 +128,7 @@
       types.forEach(t=>{const o=el('option','',t.label);o.value=t.id;ts.append(o)});ts.value=n?.type||types[0].id;
       ts.addEventListener('change',()=>editWine(i,x=>({...x,type:ts.value})));tl.append(el('span','','Tipo (forma y color de la botella)'),ts);
       const grid=el('div','bds-grid');
-      grid.append(inp('do','D.O. o zona'),inp('vintage','Añada'),inp('grape','Uva'),inp('glass','Precio por copa'),inp('bottle','Precio por botella'));
+      grid.append(inp('winery','Bodega'),inp('do','D.O. o zona'),inp('vintage','Añada'),inp('grape','Uva'),inp('glass','Precio por copa'),inp('bottle','Precio por botella'),inp('format','Formato en cl (75 es la botella normal)',{type:'number'}),inp('gtin','Código de barras'));
       const cl=el('label','bds-field'),cc=el('input');cc.type='color';cc.value=n?.label.color||'#efe7d6';cc.dataset.bdsWineField=`${i}:label`;
       cc.addEventListener('change',()=>editWine(i,x=>({...x,label:{...(x.label||{}),color:cc.value}})));cl.append(el('span','','Color de la etiqueta'),cc);
       /* F4 · el sumiller: el cuerpo lo dice la casa. */
