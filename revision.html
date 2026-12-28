@@ -30,20 +30,17 @@ footer{position:fixed;inset:auto 0 0;background:#15120e;border-top:1px solid #3a
 <body>
 <main>
 <h1>Qué mirar y dónde</h1>
-<p class="intro">Segunda vuelta: lo corregido y lo nuevo. La caja que se abre (PR 379) falta aún: se están calculando los envases. Todo está encendido aquí, con datos ficticios. Abre cada pieza, mira los puntos y marca tu respuesta. Al final, pulsa «Copiar mi respuesta» y pégasela a Claude. Si puedes, míralo también en tu móvil.</p>
+<p class="intro">Tercera vuelta: el tocadiscos con tus cambios. Pronto entran aquí la caja con sus ocho envases (PR 379) y el pasillo de los recuerdos. Todo está encendido aquí, con datos ficticios. Abre la pieza, mira los puntos y marca tu respuesta. Al final, pulsa «Copiar mi respuesta» y pégasela a Claude.</p>
 <div id="lista"></div>
 </main>
 <footer><p id="cuenta" role="status"></p><button id="copiar" type="button">Copiar mi respuesta</button></footer>
 <script>
 'use strict';
 const P=[
- {k:'B',pr:383,n:'La Entrada y La Cuerda: texturas nuevas',ir:[['Abrir','entrada-cuerda.html']],v:['Dijiste que las texturas no se apreciaban. Mira el algodón, el kraft y el papel negro de cerca.','La pared de cal ahora tiene paso de llana y sombra.','La cuerda y las pinzas son algo más gruesas.']},
- {k:'F4',pr:380,n:'El sumiller de tres preguntas, corregido',ir:[['Abrir','sumiller-ensayo.html'],['Con 24 vinos','sumiller-ensayo.html?vinos=24']],v:['Haz la combinación más rara que se te ocurra: siempre sale una botella o te manda al sumiller de sala.','Lee la bodega publicada del local.','Marca un vino como agotado mientras eliges: no debe salir.']},
- {k:'F6',pr:382,n:'El tocadiscos de las noches',ir:[['Abrir','tocadiscos-noches.html']],v:['Cada recuerdo del local es un disco. Elige uno y mira cómo entra, gira y baja la aguja.','El sonido solo suena si lo enciendes. Escúchalo con altavoces: nadie lo ha oído todavía.','Cambia de disco mientras suena.']},
- {k:'G',pr:384,n:'Tu bodega desde el móvil',ir:[['Abrir en el móvil','studio-movil.html#bodega']],v:['Ábrelo en tu teléfono y entra con la cuenta de tu Studio. Está en Carta › Tu bodega.','Escanea una botella de verdad. Si el catálogo no la conoce, haz una foto de la etiqueta.','Guárdala y vuelve a escanearla: tiene que abrirse sola.','Apunta cuántas lee y de cuántas trae datos. Es lo que falta por medir.']},
+ {k:'F6',pr:382,n:'El tocadiscos de las noches, con tus cambios',ir:[['Abrir','tocadiscos-noches.html']],v:['Toca un álbum: el disco sale de su funda y se posa en el plato. Toca el álbum grande otra vez y se guarda.','Coge el brazo con el ratón, o con el dedo en el móvil, y suéltalo sobre el disco. Suena donde cae.','Levanta el brazo: se calla. El botón «Poner el disco» sigue funcionando.']},
 ];
-const LISTAS=[['Vídeo de tus platos: redes y música', 'video-platos.html'], ['Taller de Animaciones', 'taller-animaciones.html'], ['El libro de tu celebración y Tu fiesta', 'libro.html'], ['La pantalla del local y Mientras esperas', 'pantalla.html'], ['Pregúntale a tu restaurante', 'tu-semana.html'], ['El carné vivo', 'carne-ensayo.html'], ['La rueda de los años', 'rueda-anos.html']];
-const KEY='revision-escaparates-28-12-b',S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})(),L=document.getElementById('lista'),h=(t,a={},...k)=>{const n=document.createElement(t);for(const x in a)x.startsWith('on')?n.addEventListener(x.slice(2),a[x]):n.setAttribute(x,a[x]);n.append(...k);return n};
+const LISTAS=[['Vídeo de tus platos: redes y música', 'video-platos.html'], ['Taller de Animaciones', 'taller-animaciones.html'], ['El libro de tu celebración y Tu fiesta', 'libro.html'], ['La pantalla del local y Mientras esperas', 'pantalla.html'], ['Pregúntale a tu restaurante', 'tu-semana.html'], ['El carné vivo', 'carne-ensayo.html'], ['La rueda de los años', 'rueda-anos.html'], ['La Entrada y La Cuerda: texturas nuevas', 'entrada-cuerda.html'], ['El sumiller de tres preguntas', 'sumiller-ensayo.html'], ['Tu bodega desde el móvil', 'studio-movil.html#bodega']];
+const KEY='revision-escaparates-28-12-c',S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})(),L=document.getElementById('lista'),h=(t,a={},...k)=>{const n=document.createElement(t);for(const x in a)x.startsWith('on')?n.addEventListener(x.slice(2),a[x]):n.setAttribute(x,a[x]);n.append(...k);return n};
 const OPS=[['si','Sí, adelante'],['cambios','Con cambios'],['no','No']];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}document.getElementById('cuenta').textContent=`${P.filter(p=>S[p.k]?.v).length} de ${P.length} revisadas`}
 for(const p of P){const s=S[p.k]??={},note=h('textarea',{'aria-label':'Qué cambiarías en '+p.n,placeholder:'Qué cambiarías',oninput:e=>{s.t=e.target.value;save()}});note.value=s.t||'';note.hidden=!s.v||s.v==='si';
