@@ -69,6 +69,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | **E** · La Pantalla del Local y Mientras Esperas | Construido y probado, en PR en borrador desde `escaparates/lote-e-sala` | Muse, OK visual de Juan y comprobaciones en verde. Detalle en [`SALA-Y-ESPERA.md`](SALA-Y-ESPERA.md) |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | Sin empezar | |
 | **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | F1 «Pregúntale a tu restaurante» construido y probado, en PR en borrador desde `escaparates/lote-f1-tu-semana` | Muse, OK visual de Juan y base candidata en pruebas. Detalle en [`PREGUNTALE-A-TU-RESTAURANTE.md`](PREGUNTALE-A-TU-RESTAURANTE.md) |
+| **F** · Panel, carné, caja, sumiller, rueda y tocadiscos | F2 «El carné vivo» construido y probado, en PR en borrador desde `escaparates/lote-f2-carne` | Muse y OK visual de Juan. Detalle en [`CARNE-VIVO.md`](CARNE-VIVO.md) |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan

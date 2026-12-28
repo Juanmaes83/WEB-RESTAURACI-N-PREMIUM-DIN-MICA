@@ -400,3 +400,10 @@ La entrada se rasga y cae, tiene seis papeles y se personaliza en el Studio. La 
 - Un día cerrado no cuenta como cero ventas. Sin costes no hay margen. Sin historial no se habla de retorno.
 - Pruebas: 17 de reglas, base y servidor, 14 en Chromium y 14 en el motor de Safari.
 - Falta: auditoría de Muse, OK visual de Juan y aplicar la base candidata en pruebas. Detalle en [`PREGUNTALE-A-TU-RESTAURANTE.md`](PREGUNTALE-A-TU-RESTAURANTE.md).
+**28/12, lote F, pieza 2 · El carné vivo** (rama `escaparates/lote-f2-carne`, en borrador, dormido con `CARNE_TEST`):
+- El carné del club, de esmalte y latón, en «Mi cuenta» (con puntos) y en el alta por QR (con código). Se gira con el dedo, con un botón o con el teclado.
+- Girarlo no gasta nada ni llama al servidor. Brilla solo con premio vigente; si los puntos caducan con la página abierta, se apaga.
+- Al cambiar de cuenta o cerrar sesión se borran saldo, nombre, código y dibujo. Una respuesta tardía de la cuenta anterior no se pinta.
+- «Mi cuenta» queda también en inglés cuando está despierto.
+- Pruebas: 6 de cuentas y servidor, 14 en Chromium y 14 en el motor de Safari.
+- Falta: auditoría de Muse y OK visual de Juan. Detalle en [`CARNE-VIVO.md`](CARNE-VIVO.md).
