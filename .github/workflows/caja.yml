@@ -43,8 +43,8 @@ jobs:
         include:
           - {parte: reglas-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: caja, pruebas: ''}
           - {parte: pagina, maquina: ubuntu-24.04, motor: chromium, archivo: caja-e2e, pruebas: estados corte pagina}
-          - {parte: envases-y-studio, maquina: ubuntu-24.04, motor: chromium, archivo: caja-e2e, pruebas: envases studio}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: caja-e2e, pruebas: estados corte envases pagina}
+          - {parte: envases-y-studio, maquina: ubuntu-24.04, motor: chromium, archivo: caja-e2e, pruebas: envases qr studio}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: caja-e2e, pruebas: estados corte envases qr pagina}
     name: caja (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4

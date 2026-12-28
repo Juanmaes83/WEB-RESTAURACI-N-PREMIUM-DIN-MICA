@@ -7153,7 +7153,7 @@
     "sha256": "f4a32c5fe36e65aaa62fc2c4d070463ea92985be8de19860c1a8ba1dad0fc7fa",
     "origen": "biblioteca",
     "job": "tools/envases.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5 · Cycles",
     "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
    },
    {
@@ -7161,10 +7161,10 @@
     "es": "Caja de restaurante, abierta y servida",
     "en": "Restaurant box, open and filled",
     "file": "assets/biblioteca/envases/restaurante/20.webp",
-    "sha256": "1d8674dbfdb32ae4d777b6245d59d481af51f31e2f307f360164bf59682bfaf9",
+    "sha256": "76efd9e08b26d80f97197fabfbafd2eb6b7916948bf847a9a23013ba41ff96a4",
     "origen": "biblioteca",
     "job": "tools/envases.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5 · Cycles",
     "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
    },
    {
@@ -7172,10 +7172,10 @@
     "es": "Caja de restaurante, cerrada, sin imprimir",
     "en": "Restaurant box, closed, unprinted",
     "file": "assets/biblioteca/envases/restaurante/44.webp",
-    "sha256": "5615e8c4403bdfa683a8f927a91263d0b3b44166a256bd8656aaa61eca7376f2",
+    "sha256": "5e8a166e745c50ddee40fa3ce7fdf289da570f861e479eead1a0e2049b7e9ecc",
     "origen": "biblioteca",
     "job": "tools/envases.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5 · Cycles",
     "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
    },
    {
@@ -7186,7 +7186,7 @@
     "sha256": "c96505f6f01b5f757580e63fa470497b894abf16596eeb2874e6ac6fdf5d10a9",
     "origen": "biblioteca",
     "job": "tools/envases.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5 · Cycles",
     "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
    },
    {
@@ -7197,7 +7197,139 @@
     "sha256": "8668fd576cca01615b40272009a43b7b23fcbe448c556ddcb2770881f192925b",
     "origen": "biblioteca",
     "job": "tools/envases.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-hamburguesa-20",
+    "es": "Caja de hamburguesa, abierta y servida",
+    "en": "Burger box, open and filled",
+    "file": "assets/biblioteca/envases/hamburguesa/20.webp",
+    "sha256": "5cac49650daa5ffe73e23b7697b08c8a67798c05c6a86533b1df9745740b915c",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-hamburguesa-44",
+    "es": "Caja de hamburguesa, cerrada, sin imprimir",
+    "en": "Burger box, closed, unprinted",
+    "file": "assets/biblioteca/envases/hamburguesa/44.webp",
+    "sha256": "7b7fb54d46ab79734c23a439a9757ec188356437ebb82e4301c932be9bedaf1c",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-wok-20",
+    "es": "Cubo asiático, abierta y servida",
+    "en": "Noodle box, open and filled",
+    "file": "assets/biblioteca/envases/wok/20.webp",
+    "sha256": "d52a205f6de2423918bf39c911b0f24132feee975fa6ad2333ce3c6c67028ed1",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-wok-44",
+    "es": "Cubo asiático, cerrada, sin imprimir",
+    "en": "Noodle box, closed, unprinted",
+    "file": "assets/biblioteca/envases/wok/44.webp",
+    "sha256": "0f67a215842f7468b599daeb283560cfdf9e0dea6800cb368da11aa082c1a309",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-sushi-20",
+    "es": "Caja de sushi, abierta y servida",
+    "en": "Sushi box, open and filled",
+    "file": "assets/biblioteca/envases/sushi/20.webp",
+    "sha256": "58917f954c41d757b45123486a756933ecfa5121e3a517a7bc7c03eebf659c19",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-sushi-44",
+    "es": "Caja de sushi, cerrada, sin imprimir",
+    "en": "Sushi box, closed, unprinted",
+    "file": "assets/biblioteca/envases/sushi/44.webp",
+    "sha256": "a353ebe679b58808ec505d41bfed4acbf0de13b83fb74f70df1384f808cad2c2",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-india-20",
+    "es": "Caja de curris y naan, abierta y servida",
+    "en": "Curry and naan box, open and filled",
+    "file": "assets/biblioteca/envases/india/20.webp",
+    "sha256": "d37a772e136f790986bf2544614c6045631173157e9300f0b81280a99bc02e7b",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-india-44",
+    "es": "Caja de curris y naan, cerrada, sin imprimir",
+    "en": "Curry and naan box, closed, unprinted",
+    "file": "assets/biblioteca/envases/india/44.webp",
+    "sha256": "44a781ad16a518351737a7e7d31e076dc8f1ab7e5f197841e172f22a6064338a",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-pasteleria-20",
+    "es": "Caja de pastelería, abierta y servida",
+    "en": "Pastry box, open and filled",
+    "file": "assets/biblioteca/envases/pasteleria/20.webp",
+    "sha256": "cb47b7e09e45651118ff5907ae1d851bbd695f2ad99f767605fbc0ee3359e8cb",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-pasteleria-44",
+    "es": "Caja de pastelería, cerrada, sin imprimir",
+    "en": "Pastry box, closed, unprinted",
+    "file": "assets/biblioteca/envases/pasteleria/44.webp",
+    "sha256": "b5a92137421ac15ebbc33ff39de1dac7ea9d7d246d46d3853b69dd61731758e6",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-bolsa-20",
+    "es": "Bolsa de papel, abierta y servida",
+    "en": "Paper bag, open and filled",
+    "file": "assets/biblioteca/envases/bolsa/20.webp",
+    "sha256": "16e043032c9832526183905c8cd8682d4b9d96dd331b2bffe7a1166b295f219e",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
+    "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
+   },
+   {
+    "id": "envases-bolsa-44",
+    "es": "Bolsa de papel, cerrada, sin imprimir",
+    "en": "Paper bag, closed, unprinted",
+    "file": "assets/biblioteca/envases/bolsa/44.webp",
+    "sha256": "b3b1a5469931ea92b4aaf121ae2f3a263105a7769e0ebfe1ac94c0d8ae1a82c9",
+    "origen": "biblioteca",
+    "job": "tools/envases.blender.py",
+    "modelo": "Blender 5 · Cycles",
     "procedencia": "assets/biblioteca/envases/PROVENANCE.md"
    }
   ],

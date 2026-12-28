@@ -68,7 +68,7 @@ Si una foto no llega, se ve la anterior y la caja termina donde debe. Con «redu
 
 ## Origen
 
-Render propio con Blender 5.3 (Cycles): `tools/envases.blender.py` y `tools/envases-capas.py`. Sin IA y sin modelos de terceros. La pizza y la madera son fotos que ya estaban en la biblioteca.
+Render propio con Blender 5 (Cycles): `tools/envases.blender.py` y `tools/envases-capas.py`. Sin IA y sin modelos de terceros. La pizza y la madera son fotos que ya estaban en la biblioteca.
 
 ## Pruebas
 
@@ -77,11 +77,19 @@ node tests/caja.mjs
 node --import ./tests/support/local-resources.mjs tests/caja-e2e.mjs            # MOTOR=webkit para el motor de Safari
 ```
 
+## Revisión del 28/12 por la noche, con los ocho envases
+
+Están los ocho calculados. Al mirarlos con otros colores y otras marcas salieron fallos que con el cartón de serie no se veían:
+
+- **El cubo tenía las solapas al revés.** La tapa salía del color de dentro y su texto no se leía. Corregido en el modelo.
+- **Los fuelles de la bolsa asomaban por delante del papel** al cerrarla. Corregido.
+- **El QR no se leía en hamburguesa ni en sushi, y no salía en el cubo ni en la bolsa.** Ahora es grande y sale en los ocho. Se lee en la imagen de la página en los ocho, y hay una prueba que lo comprueba en cada cambio.
+- **En un equipo muy lento la caja tardaba 17 segundos en abrirse** en la página de ensayo: su reloj volvía a cero cada vez que la página preguntaba por el pedido. Corregido.
+
+Pruebas: 11 reglas; 25 de página en Chromium y 25 en el motor de Safari.
+
 ## Falta
 
-- **Calcular tres envases:** hamburguesa (con la que aprobó Juan; la anterior parecía de plástico y se descartó), pastelería y bolsa. Hasta entonces, en la página faltan sus imágenes.
-- **Repetir restaurante**, para llevar el arreglo de las esquinas.
-- Repetir todas las pruebas con los ocho. Las órdenes exactas están en el punto 0 de `docs/PROMPT-MAESTRO-28-12.md`, en la rama `escaparates/lote-i-hamburguesa`.
 - OK visual de Juan.
-- Probarla en un móvil de verdad y con un pedido de pruebas de principio a fin.
-- PDF plano para la imprenta, con las medidas que dé el local ([`CAJAS-TAKE-AWAY.md`](CAJAS-TAKE-AWAY.md)).
+- Probarla en un móvil de verdad, con una cámara leyendo el QR, y con un pedido de pruebas de principio a fin.
+- PDF plano para la imprenta y caja de desayuno ([`CAJAS-TAKE-AWAY.md`](CAJAS-TAKE-AWAY.md)).

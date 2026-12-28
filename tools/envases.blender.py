@@ -12,6 +12,13 @@ a=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 OUT,TIPO,PIZZA,MESA=a[:4];FR=a[4] if len(a)>4 else '0-44';SAM=int(a[5]) if len(a)>5 else 48;RW=int(a[6]) if len(a)>6 else 960;N=45;LLENO=20
 frames=[] if FR=='medir' else [int(x) for x in FR.split(',')] if '-' not in FR else list(range(int(FR.split('-')[0]),int(FR.split('-')[1])+1));os.makedirs(OUT,exist_ok=True)
 random.seed(7);bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=SAM;s.cycles.use_denoising=True;s.render.use_persistent_data=True;s.cycles.max_bounces=6
+# con tarjeta gráfica va muchas veces más rápido; sin ella, el procesador de siempre
+try:
+    pr=bpy.context.preferences.addons['cycles'].preferences;pr.compute_device_type='OPTIX';pr.get_devices()
+    if any(d.type=='OPTIX' for d in pr.devices):
+        for d in pr.devices:d.use=d.type=='OPTIX'
+        s.cycles.device='GPU';print('GPU',flush=True)
+except Exception as e:print('sin GPU',e,flush=True)
 s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA'
 w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;bg=w.node_tree.nodes['Background'];bg.inputs[0].default_value=(1,.92,.82,1);bg.inputs[1].default_value=.22
 link=lambda o:(bpy.context.collection.objects.link(o),o)[1]
@@ -302,7 +309,7 @@ elif TIPO=='wok':
         A,B_,C_,D_=[Vector(V[k]) for k in (i,j,j+4,i+4)];me=bpy.data.meshes.new('p');me.from_pydata([A,B_,C_,D_],[],[(0,1,2,3)]);o=link(bpy.data.objects.new('p',me));[me.materials.append(x) for x in (m,INM,CANTO)];k=o.modifiers.new('s','SOLIDIFY');k.thickness=.035;k.offset=-1;k.material_offset=1;k.material_offset_rim=2;o.parent=caja;return o
     pared(0,1,ZONA);pared(1,2,OUTM);pared(2,3,OUTM);pared(3,0,OUTM);fo=malla('f',V[:4],[(3,2,1,0)],INM,caja,(0,0,.03));sol=[]
     for k,(loc,rz,wd,al,za) in enumerate((((-t[0]/2,0,H),-P,t[1],.78,0),((t[0]/2,0,H),P,t[1],.78,0),((0,t[1]/2,H),math.pi,t[0],1.28,1),((0,-t[1]/2,H),0,t[0],.80,0))):
-        e=pivot(loc,caja);e.rotation_euler=(0,0,rz);h=pivot((0,0,0),e);c=.16 if k>1 else .10;slab('sol',[(-wd/2+.01,0),(wd/2-.01,0),(wd/2-c,al),(-wd/2+c,al)],th=.03,parent=h,out=ZONA if za else OUTM,inn=ZONAI if za else INM);sol.append((h,k))
+        e=pivot(loc,caja);e.rotation_euler=(0,0,rz);h=pivot((0,0,0),e);c=.16 if k>1 else .10;slab('sol',[(-wd/2+.01,0),(wd/2-.01,0),(wd/2-c,al),(-wd/2+c,al)],th=.03,parent=h,out=ZONAI if za else INM,inn=ZONA if za else OUTM);sol.append((h,k))
         if za:zonas['T']=q4(h,0,al*.5,1.15,.95,-.002,ux=(-1,0,0),uy=(0,-1,0));zonas['I']=q4(h,0,al*.5,1.15,.95,.032,ux=(-1,0,0),uy=(0,1,0))
     zonas['F']=(caja,[Vector(V[4]).lerp(Vector(V[0]),v).lerp(Vector(V[5]).lerp(Vector(V[1]),v),u)+Vector((0,-.004,0)) for u,v in ((.14,.16),(.86,.16),(.86,.86),(.14,.86))])
     asa=pivot((0,0,H*.86),caja);tube([(-t[0]/2-.01,0,0),(-t[0]/2-.09,0,.05),(-t[0]/2-.02,0,.62),(-.45,0,1.12),(0,0,1.2),(.45,0,1.12),(t[0]/2+.02,0,.62),(t[0]/2+.09,0,.05),(t[0]/2+.01,0,0)],.018,METAL).parent=asa
@@ -327,13 +334,13 @@ else:# bolsa
     def panel(name,f,m,nu):
         V=[f(u/nu,v/nz,1) for v in range(nz+1) for u in range(nu+1)];F=[(v*(nu+1)+u,v*(nu+1)+u+1,(v+1)*(nu+1)+u+1,(v+1)*(nu+1)+u) for v in range(nz) for u in range(nu)];o=malla(name,V,F,m,caja);o.shape_key_add(name='abierta');k=o.shape_key_add(name='cerrada')
         for i in range(len(V)):u,v=(i%(nu+1))/nu,(i//(nu+1))/nz;k.data[i].co=f(u,v,0)
-        o.data.materials.append(INM);o.data.materials.append(CANTO);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.014;q.offset=-1;q.material_offset=1;q.material_offset_rim=2;lados.append(o);return o
+        o.data.materials.append(INM);o.data.materials.append(CANTO);q=o.modifiers.new('s','SOLIDIFY');q.thickness=.014;q.offset=-1;q.material_offset=1;q.material_offset_rim=0;lados.append(o);return o
     arr=lambda x,y,z,k:.035*noise.noise(Vector((x*1.6+k,y*1.6,z*1.3)))*(.3+z/BH)+.012*noise.noise(Vector((x*6+k,y*6,z*5)))
     pinza=lambda v,a:1 if a else 1-ez(cl((v-.30)/.66))*.965
     yf=lambda v,a:BD/2*pinza(v,a)
-    front=lambda sg,k:lambda u,v,a:Vector(((u-.5)*sg*BW,-sg*(yf(v,a)+arr((u-.5)*BW,0,v*BH,k)*(4*u*(1-u)+.1)),v*BH))
-    side=lambda sg,k:lambda u,v,a:Vector((sg*(BW/2-(1-abs(u-.5)*2)*(.10*ez(v) if a else min(.62,.62*ez(cl((v-.18)/.7))))),sg*(u-.5)*2*yf(v,a),v*BH))
-    panel('F',front(1,1),ZONA,40);panel('B',front(-1,7),OUTM,40);panel('I',side(-1,3),OUTM,16);panel('D',side(1,5),OUTM,16);slab('suelo',[(-BW/2,-BD/2),(BW/2,-BD/2),(BW/2,BD/2),(-BW/2,BD/2)],th=.02,parent=caja,loc=(0,0,.01))
+    front=lambda sg,k:lambda u,v,a:Vector(((u-.5)*sg*BW,-sg*(yf(v,a)+arr((u-.5)*BW,0,v*BH,k)*(4*u*(1-u)+.1)*(1 if a else .12+.88*pinza(v,a))),v*BH))
+    side=lambda sg,k:lambda u,v,a:Vector((sg*(BW/2-(1-abs(u-.5)*2)*(.10*ez(v) if a else min(.62,.62*ez(cl((v-.18)/.7))))),sg*(u-.5)*2*(yf(v,a) if a else max(.001,yf(v,a)-.032*(1-pinza(v,a)))),v*BH))
+    panel('F',front(1,1),ZONA,40);panel('B',front(-1,7),OUTM,40);panel('I',side(-1,3),OUTM,16);panel('D',side(1,5),OUTM,16);slab('suelo',[(-BW/2+.06,-BD/2+.07),(BW/2-.06,-BD/2+.07),(BW/2-.06,BD/2-.07),(-BW/2+.06,BD/2-.07)],th=.02,parent=caja,loc=(0,0,.01))
     for f in ('F','B'):
         pass
     asas=[]
@@ -388,7 +395,7 @@ if TIPO=='mesa':
     s.render.image_settings.color_mode='RGB';s.render.filepath=os.path.join(OUT,'mesa.png');bpy.ops.render.render(write_still=True);sys.exit()
 json.dump([box(f) for f in range(N)],open(os.path.join(OUT,'zonas.json'),'w'))
 s.render.film_transparent=True;mesa.is_shadow_catcher=True;mesa.visible_glossy=False
-for f in frames:pose(f);s.cycles.seed=f;s.render.filepath=os.path.join(OUT,f'{f:02d}.png');bpy.ops.render.render(write_still=True)
+for f in ([] if os.environ.get('SOLO_MASCARAS') else frames):pose(f);s.cycles.seed=f;s.render.filepath=os.path.join(OUT,f'{f:02d}.png');bpy.ops.render.render(write_still=True)
 # ── máscaras: colores planos, sin luz ──
 def plano(n,c):m=bpy.data.materials.new(n);m.use_nodes=True;q=m.node_tree;q.nodes.clear();e=q.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(*c,1);o=q.nodes.new('ShaderNodeOutputMaterial');q.links.new(e.outputs[0],o.inputs[0]);return m
 MM={OUTM.name:plano('k1',(1,0,0)),INM.name:plano('k2',(0,1,0)),CANTO.name:plano('k3',(0,1,0)),ZONA.name:plano('k4',(1,0,1)),ZONAI.name:plano('k5',(0,1,1))};NO=plano('k0',(0,0,0))

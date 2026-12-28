@@ -79,13 +79,20 @@ export function create({brand={},pack,house=null,site=null,I,onframe}){
     const len=(a,b)=>Math.hypot((q[a]-q[b])*W,(q[a+1]-q[b+1])*H),C=colors(type,K,brand.accent),w=1000,k=Math.round(w*RATIO[type][z]),c=canvas(w,k),g=c.getContext('2d');arts[key]=c;
     if(z==='F'){
       const tall=k>600;
-      if(tall){sign(g,w/2,k*.12,w*.84,k*.24,C.accOut);g.fillStyle=C.onOut;g.textAlign='center';if(K.tagline){const s=fit(g,K.tagline,w*.84,46,sans,26,500);g.fillText(s,w/2,k*.44)}
+      if(tall){
+        /* el cubo y la bolsa llevan el QR en el frente, que es la cara grande: marca, pedido, QR y datos, de arriba abajo */
+        const Q=Math.min(w*.7,k*.52);if(code(g,(w-Q)/2,k*.41,Q)){
+          sign(g,w/2,k*.04,w*.84,k*.19,C.accOut);g.fillStyle=C.onOut;g.textAlign='center';g.textBaseline='middle';const b=listo&&type==='bolsa'?t('¡Listo!'):K.tagline;if(b){fit(g,b,w*.84,listo&&type==='bolsa'?84:46,listo&&type==='bolsa'?serif:sans,26,500);g.fillText(b,w/2,k*.275)}
+          if(O?.ref){const s=t('Pedido')+' '+O.ref;fit(g,s,w*.84,50,'ui-monospace,Consolas,monospace',26);g.fillText(s,w/2,k*.368)}const f=[K.web,K.social,K.phone].filter(Boolean).slice(0,2).join(' · ');if(f){fit(g,f,w*.88,38,sans,18,500);g.fillText(f,w/2,k*.965)}return c}
+        sign(g,w/2,k*.12,w*.84,k*.24,C.accOut);g.fillStyle=C.onOut;g.textAlign='center';if(K.tagline){const s=fit(g,K.tagline,w*.84,46,sans,26,500);g.fillText(s,w/2,k*.44)}
         const big=listo&&type==='bolsa'?t('¡Listo!'):null;if(big){fit(g,big,w*.8,150,serif);g.fillText(big,w/2,k*.63)}else{g.globalAlpha=.75;fit(g,t('Pedido'),w,44,sans,20,500);g.fillText(t('Pedido'),w/2,k*.57);g.globalAlpha=1}if(O?.ref){const s=fit(g,O.ref,w*.8,big?60:86,'ui-monospace,Consolas,monospace',34);g.fillText(s,w/2,k*(big?.78:.67))}
         const f=[K.web,K.social,K.phone].filter(Boolean).slice(0,2);g.textBaseline='middle';f.forEach((s,i)=>g.fillText(fit(g,s,w*.86,38,sans,22,500),w/2,k*(.88+i*.06)));return c}
       const wide=k<260,ref=O?.ref;sign(g,ref?w*.37:w/2,k*.12,ref?w*.68:w*.9,k*.76,C.accOut);
       if(ref){g.strokeStyle=C.onOut;g.globalAlpha=.4;g.lineWidth=3;g.beginPath();g.moveTo(w*.75,k*.16);g.lineTo(w*.75,k*.84);g.stroke();g.globalAlpha=1;g.fillStyle=C.onOut;g.textAlign='center';g.textBaseline='middle';fit(g,t('Pedido'),w*.22,Math.min(44,k*.2),sans,16,500);g.fillText(t('Pedido'),w*.875,k*.32);const s=fit(g,ref,w*.23,Math.min(74,k*.34),'ui-monospace,Consolas,monospace',18);g.fillText(s,w*.875,k*.64)}
     }else if(z==='T'){
-      const Q=Math.min(k*.48,w*.44),q=type!=='wok'&&code(g,w-Q-k*.05,k*.95-Q,Q),pic=sign(g,w/2,k*(q?.09:.14),w*.8,k*(q?.29:.34),C.accOut);g.fillStyle=C.onOut;g.textAlign='center';g.textBaseline='middle';
+      /* en las cajas pequeñas el QR ocupa casi todo el alto, y la marca va a su lado: más pequeño no se lee */
+      if(type==='hamburguesa'||type==='sushi'){const Q=k*.86;if(code(g,w-Q-k*.07,k*.07,Q)){const L=w-Q-k*.07,x=L/2,f=[K.tagline,K.web,K.social,K.phone].filter(Boolean);sign(g,x,k*(f.length?.12:.3),L*.84,k*.4,C.accOut);g.fillStyle=C.onOut;g.textAlign='center';g.textBaseline='middle';f.forEach((s,i)=>g.fillText(fit(g,s,L*.84,i||!K.tagline?36:44,sans,18,500),x,k*(.62+i*.09)));return c}}
+      const Q=Math.min(k*.48,w*.44),q=type!=='wok'&&type!=='bolsa'&&code(g,w-Q-k*.05,k*.95-Q,Q),pic=sign(g,w/2,k*(q?.09:.14),w*.8,k*(q?.29:.34),C.accOut);g.fillStyle=C.onOut;g.textAlign='center';g.textBaseline='middle';
       if(K.tagline){g.textAlign=q?'left':'center';g.fillText(fit(g,K.tagline,q?w-Q-k*.05-90:w*.8,50,sans,24,500),q?50:w/2,k*(q?.6:.55))}const f=[K.web,K.social,K.phone].filter(Boolean);g.textAlign=q?'left':'center';f.forEach((s,i)=>g.fillText(fit(g,s,q?w-Q-k*.05-90:w*.86,36,sans,20,500),q?50:w/2,k*.96-(f.length-1-i)*k*.085-k*.04));
     }else{
       const C2=C.onIns;g.textAlign='center';g.textBaseline='middle';
@@ -146,7 +153,8 @@ export function create({brand={},pack,house=null,site=null,I,onframe}){
     /* parado del todo, no gasta batería; con vapor, sigue a 20 por segundo mientras se ve */
     if(!rest||want&&open<.98)wake();else if(want&&TYPES[type].steam&&!still)setTimeout(wake,50);else last=slow=0;
   }
-  let near=true;const eye=new IntersectionObserver(([e])=>{near=e.isIntersecting;if(near){last=0;wake()}});eye.observe(cv);
+  /* la página se repinta cada vez que pregunta por el pedido y el lienzo sale y entra un instante: el reloj solo se pone a cero si ha estado fuera de verdad */
+  let near=true,gone=0;const eye=new IntersectionObserver(es=>{near=es.at(-1).isIntersecting;const n=performance.now();if(near){if(gone&&n-gone>1000)last=0;gone=0;wake()}else gone||=n});eye.observe(cv);
   function wake(){if(!raf&&!dead&&P&&!document.hidden&&(near||node.dataset.quieto!=='1'))raf=requestAnimationFrame(step)}
   const SAY={received:'El restaurante ha recibido tu pedido.',accepted:'El restaurante ha aceptado tu pedido.',preparing:'Lo están preparando. La caja se abrirá cuando el restaurante avise de que está listo.',out_for_delivery:'Va de camino.',delivered:'Entregado. Que aproveche.',picked_up:'Recogido. Que aproveche.',cancelled:'El pedido se ha cancelado. La caja se queda cerrada.'};
   function words(){say.textContent=t(O.status==='ready'?(O.mode==='delivery'?'Está listo para salir hacia tu casa.':'Está listo. Ya puedes pasar a por él.'):SAY[O.status]||'');note.textContent=t('El envase es una imagen de ambiente. Lo que has pedido está en la lista.')}

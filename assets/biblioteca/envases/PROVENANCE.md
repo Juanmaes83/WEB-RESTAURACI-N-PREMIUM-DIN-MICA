@@ -1,6 +1,6 @@
 # Procedencia · Los envases para llevar (28/12/2026)
 
-Ocho envases **propios**, hechos en 3D con Blender 5.3 (Cycles) y con código de este repo: caja de restaurante, de pizza, de hamburguesa, cubo asiático, caja de sushi, de curris y naan, de pastelería y bolsa de papel. Sin IA, sin modelos de terceros y sin créditos gastados.
+Ocho envases **propios**, hechos en 3D con Blender 5 (Cycles) y con código de este repo: caja de restaurante, de pizza, de hamburguesa, cubo asiático, caja de sushi, de curris y naan, de pastelería y bolsa de papel. Sin IA, sin modelos de terceros y sin créditos gastados.
 
 Por cada envase:
 
