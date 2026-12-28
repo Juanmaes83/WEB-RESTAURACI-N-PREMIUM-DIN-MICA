@@ -36,10 +36,13 @@
     const r=await root.fetch(url,{signal:corta});if(!r.ok)throw Error('clip '+r.status);const buf=await r.arrayBuffer();if(buf.byteLength>TOPE)throw Error('clip demasiado grande');
     const m=lee(buf),S=m.muestras,conf={codec:m.codec,codedWidth:m.w,codedHeight:m.h,...(m.description?{description:m.description}:{}),optimizeForLatency:true};
     if(!(await root.VideoDecoder.isConfigSupported(conf).catch(()=>({}))).supported)throw Error('códec no admitido '+m.codec);
-    const N=S.length,k=Math.min(1,ancho/m.w),guarda=new Map();let dec=null,va=-1,quiero=0,muerto=false,aviso=null,vuelta=0,roto=0;
+    const N=S.length,k=Math.min(1,ancho/m.w),guarda=new Map();let dec=null,va=-1,quiero=0,muerto=false,aviso=null,vuelta=0,roto=0,otra=false;const haciendo=new Set();
     const claveDe=j=>{while(j>0&&!S[j].k)j--;return j};
-    function nace(){try{dec?.close()}catch{}const mia=++vuelta;dec=new root.VideoDecoder({output:f=>{const q=S[Math.round(f.timestamp)]?.q;if(muerto||mia!==vuelta||q==null||q<quiero-8||q>quiero+14){f.close();return}
-      root.createImageBitmap(f,k<1?{resizeWidth:Math.round(m.w*k),resizeHeight:Math.round(m.h*k)}:{}).then(b=>{f.close();if(muerto){b.close();return}guarda.get(q)?.close();guarda.set(q,b);poda();aviso?.()},()=>f.close())},error:()=>{if(mia===vuelta){dec=null;roto++}}});dec.configure(conf)}
+    function nace(){try{dec?.close()}catch{}const mia=++vuelta;dec=new root.VideoDecoder({output:f=>{const q=S[Math.round(f.timestamp)]?.q;if(muerto||mia!==vuelta||q==null){f.close();return}
+      /* se cambió de sentido mientras descodificaba: el que se quiere ya pasó de largo y se tiró, así que se pide otra vez */
+      if(q>quiero&&!guarda.has(quiero)&&!haciendo.has(quiero)&&!otra){otra=true;root.queueMicrotask(()=>{otra=false;if(!muerto&&!guarda.has(quiero)&&!haciendo.has(quiero)){va=-2;pide(quiero/Math.max(1,N-1))}})}
+      if(q<quiero-8||q>quiero+14){f.close();return}haciendo.add(q);
+      root.createImageBitmap(f,k<1?{resizeWidth:Math.round(m.w*k),resizeHeight:Math.round(m.h*k)}:{}).then(b=>{f.close();haciendo.delete(q);if(muerto){b.close();return}guarda.get(q)?.close();guarda.set(q,b);poda();aviso?.()},()=>{haciendo.delete(q);f.close()})},error:()=>{if(mia===vuelta){dec=null;roto++}}});dec.configure(conf)}
     /* pocas en memoria: las de alrededor de la que se mira, y siempre la más cercana */
     function poda(){if(guarda.size<=26)return;for(const q of [...guarda.keys()].sort((a,b)=>Math.abs(b-quiero)-Math.abs(a-quiero)).slice(0,guarda.size-26)){guarda.get(q).close();guarda.delete(q)}}
     function pide(t){
@@ -49,7 +52,7 @@
       if(hasta===N-1&&dec)dec.flush().catch(()=>{});
     }
     const imagen=()=>{let b=null,bd=1e9;for(const [q,x] of guarda){const d=Math.abs(q-quiero);if(d<bd){bd=d;b=x}}return b};
-    pide(0);return {w:m.w,h:m.h,dura:m.dura,fotogramas:N,claves:S.filter(x=>x.k).length,pide,imagen,exacta:()=>guarda.has(quiero),estado:()=>({quiero,guarda:guarda.size,roto}),avisa:f=>{aviso=f},cierra(){muerto=true;vuelta++;try{dec?.close()}catch{}guarda.forEach(b=>b.close());guarda.clear()}};
+    pide(0);return {w:m.w,h:m.h,dura:m.dura,fotogramas:N,claves:S.filter(x=>x.k).length,pide,imagen,exacta:()=>guarda.has(quiero),estado:()=>({quiero,exacta:guarda.has(quiero),guarda:guarda.size,roto}),avisa:f=>{aviso=f},cierra(){muerto=true;vuelta++;try{dec?.close()}catch{}guarda.forEach(b=>b.close());guarda.clear()}};
   }
   root.RestaurantPeliculaClips=Object.freeze({lee,abre});
 })(typeof window==='undefined'?globalThis:window);

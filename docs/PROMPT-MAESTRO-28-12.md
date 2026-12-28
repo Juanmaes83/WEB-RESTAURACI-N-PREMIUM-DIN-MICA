@@ -12,28 +12,23 @@ Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
 
 Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con frases cortas. Trabaja solo y en orden. Si algo se bloquea, anótalo aquí y sigue con lo siguiente.
 
-## 0. Dónde se quedó la última sesión (28/12, 22:10 UTC)
+## 0. Dónde se quedó la última sesión (28/12, 23:55 UTC)
 
 Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
 
 **1. El pasillo (#385).** Hecho: fusionado en `main` (`1527288`) con 177 de 177 comprobaciones en verde. No hay nada que hacer.
 
 **2. La hamburguesa al scroll.** [#386](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/386), en borrador, dormida con `HAMBURGUESA_TEST`.
-   - Hecho: 61 imágenes definitivas, página, Studio, lector de clips y pruebas. Chromium 22 de 22 y motor de Safari 19 de 19.
+   - Hecho: 61 imágenes definitivas, página, Studio, lector de clips y pruebas. Chromium 23 de 23 y motor de Safari 20 de 20.
+   - Corregido después de subirla: con los clips del local, cambiar de sentido mientras el vídeo se leía podía dejar la imagen en otro momento. Lo destapó el Mac de GitHub.
    - Falta: el OK de Juan a la página y verla en un móvil de verdad.
 
-**3. La caja (#379).** Rama `escaparates/lote-f3-caja`. Hechos y subidos: pizza, wok, sushi, india y restaurante. Falta calcular, con 45 fotogramas cada uno:
-   - **hamburguesa**, con la hamburguesa que aprobó Juan. La anterior parecía de plástico y se descartó. La prueba con la nueva ya cabe y se ve bien:
+**3. La caja (#379).** Rama `escaparates/lote-f3-caja`, en borrador, dormida con `CAJA_TEST`.
+   - Hecho: los ocho envases, el QR que se lee en todos, colores y logotipo bien puestos y todas las pruebas: 25 de 25 en Chromium y 25 de 25 en el motor de Safari.
+   - Los fotogramas están en `assets/biblioteca/envases/_fotogramas/`. Para rehacer uno: `tools/envases.blender.py` y `tools/envases-capas.py`.
+   - Falta: el OK de Juan, leer el QR con la cámara de un móvil de verdad y un pedido de prueba de principio a fin.
 
-         ../bl/bin/python -W ignore tools/hamburguesa.blender.py -- ../ham/bl 32 960 blend
-         HAMBURGUESA=$PWD/../ham/bl/hamburguesa.blend ../bl/bin/python -W ignore tools/envases.blender.py ../envf/hamburguesa hamburguesa assets/biblioteca/internacional/pizza-napolitana.webp assets/momentos/mesa.webp 0-44 16 840
-
-   - **pastelería** y **bolsa**: la misma orden, sin `HAMBURGUESA` y con `pasteleria` o `bolsa`.
-   - **restaurante**, otra vez, para llevar el arreglo de las esquinas.
-   - Cada uno se recorta con `python3 -I tools/envases-capas.py ../envf <tipo>` y se mira con `tools/relevo/ver-envase.mjs <tipo>`.
-   - Después: `tests/caja.mjs`, todas las partes de `tests/caja-e2e.mjs`, 320 px, lectura del QR (`qr.mjs`), marca (`marca.mjs`), catálogo, `main`, subir y tarjeta en `revision.html`. **No se fusiona sin el OK de Juan.**
-
-**4. Monta tu bol (3.4).** Estudiada, sin código. Es la siguiente.
+**4. Monta tu bol (3.4).** En marcha. Las 63 imágenes están hechas. Rama `escaparates/lote-j-bol`.
 
 **Avisos:**
 - `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
@@ -69,7 +64,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 **A. Lo hace Claude, en este orden**
 
 1. La hamburguesa al scroll (#386): hecha y probada en los dos motores. Falta el OK de Juan.
-2. La caja (#379): hamburguesa, pastelería y bolsa, repetir restaurante, todas las pruebas y OK de Juan.
+2. La caja (#379): hecha, con los ocho envases y probada en los dos motores. Falta el OK de Juan.
 3. Monta tu bol (3.4).
 4. La carta a pantalla completa (3.5).
 5. Mejoras de la visita al local (3.6).
@@ -113,7 +108,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 **E. Bloqueado o aparcado**
 
 - M11 (captar locales): va después del piloto. M19 (canales): espera las cuentas de empresa. M21 y C09 (dominio y hosting): solo diseño hasta elegir proveedor.
-- El Hilo de Humo y El Escaparate que Obedece: esperan fotos.
+- El Hilo de Humo y El Escaparate que Obedece: esperan fotos y varias decisiones. Tampoco existe ninguna pieza de etiquetas de vino. Lo que falta de cada una está en `docs/BUZON-MUSE.md`, entrada del 28/12, 23:50.
 - Ficha 61 (ambiente sonoro) y buscador de modelos de NVIDIA: aparcados por Juan.
 - Marketing y empresa: al final, y nunca en este repositorio.
 
@@ -162,7 +157,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | E | La pantalla del local y Mientras esperas | #376 | En `main` (`9f0dbe8`) |
 | F1 | Pregúntale a tu restaurante | #377 | En `main` (`302fd5b`), con su OK |
 | F2 | El carné vivo | #378 | En `main` (`302fd5b`), con su OK |
-| F3 | La caja que se abre | #379 | **Con cambios.** Rehecha con ocho envases. Faltan por calcular hamburguesa, pastelería y bolsa, y repetir restaurante. Necesita su OK |
+| F3 | La caja que se abre | #379 | En borrador. Rehecha con los ocho envases y probada en los dos motores. Necesita su OK |
 | F4 | El sumiller de tres preguntas | #380 | En `main` (`302fd5b`), con su OK |
 | F5 | La rueda de los años | #381 | En `main` (`302fd5b`), con su OK |
 | F6 | El tocadiscos de las noches | #382 | En `main` (`302fd5b`), con su OK |

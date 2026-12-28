@@ -80,7 +80,7 @@ Si no se puede rodar la toma 2, basta con una foto por capa: el despiece ya lo h
 ## Probado el 28/12 con las imágenes definitivas
 
 - 61 imágenes a 1440 px y 200 muestras, calculadas con tarjeta gráfica: 2,2 MB en grande y 1 MB en móvil.
-- Chromium: 22 de 22. Motor de Safari: 19 de 19; las tres del Studio solo se pasan en Chromium.
+- Chromium: 23 de 23. Motor de Safari: 20 de 20; las tres del Studio solo se pasan en Chromium.
 - En el motor de Safari de Windows no hay lector de clips: se ven las fotos fijas, como está previsto. Con un iPhone real no se ha probado.
 - Para repetir las imágenes: `blender -b --factory-startup -P tools/hamburguesa.blender.py -- <carpeta> 200 1440 capas` y después `python -X utf8 -I tools/hamburguesa-capas.py <carpeta> <mesa.png>`. Con tarjeta gráfica tarda unos 25 minutos.
 
