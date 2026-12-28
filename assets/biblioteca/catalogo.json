@@ -6356,10 +6356,10 @@
     "es": "Bote de salsa",
     "en": "Sauce bottle",
     "file": "assets/biblioteca/hamburguesa/g/bote.webp",
-    "sha256": "9a2407f12e363a9743483e9ef9154c543e7c25dd81806e62a4941bf46a729227",
+    "sha256": "2356909ebde9e5e65fdd43e50f209643d9638a6a22cd9de66fe7b5ca13cd18b6",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6367,10 +6367,10 @@
     "es": "Carne, con el queso sin fundir",
     "en": "Beef patty with cold cheese",
     "file": "assets/biblioteca/hamburguesa/g/carne-frio.webp",
-    "sha256": "f398645298c23b2cd23f721571adcdac0d1eef0b01a76d923069f1b374ac85d5",
+    "sha256": "0eaf681525c05b24c251072252fb528ad8d15e6da04390833ecf8bee4ee45109",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6378,10 +6378,10 @@
     "es": "Carne, en su sitio",
     "en": "Beef patty in place",
     "file": "assets/biblioteca/hamburguesa/g/carne-montado.webp",
-    "sha256": "2d546a03b9a109dae306d283c97b92fcdaeda65909a6ddfda0a7a58871ec184c",
+    "sha256": "64180bb7185e71b02b408049eb9f09976152d35588be60cafb755f331ec924b2",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6389,10 +6389,10 @@
     "es": "Carne, sola",
     "en": "Beef patty on its own",
     "file": "assets/biblioteca/hamburguesa/g/carne-suelto.webp",
-    "sha256": "c4f8ecd68876321fae74d6e2b5b15c5acb9af412f1aa0744b01ff27e5e5981bb",
+    "sha256": "949b797fd27dd598c52470684c2328f1dbc78f1588b7ee58e5de9746dcdc4f76",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6400,10 +6400,10 @@
     "es": "Cebolla, inclinada 12°",
     "en": "Onion tilted 12°",
     "file": "assets/biblioteca/hamburguesa/g/cebolla-g12.webp",
-    "sha256": "3fbedd659895454e6a8027973f45647314fe70847dbbd3ab9f85dc73a58b93e5",
+    "sha256": "82b3132865a2a1f5a66d774b3a80c7a5c479a4e2a1b5f8e6eb8298df49a1a5b4",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6411,10 +6411,10 @@
     "es": "Cebolla, inclinada 16°",
     "en": "Onion tilted 16°",
     "file": "assets/biblioteca/hamburguesa/g/cebolla-g16.webp",
-    "sha256": "28def95844571decb52526760795f9e4ba7c4dfa0c04cceb5c2e5f26f9dfb2df",
+    "sha256": "ac4ea50f1cfa3001e586cea8eed82344c4f95a8a0108c1191f1df9226f16b4bf",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6422,10 +6422,10 @@
     "es": "Cebolla, inclinada 4°",
     "en": "Onion tilted 4°",
     "file": "assets/biblioteca/hamburguesa/g/cebolla-g4.webp",
-    "sha256": "7e88ca68e8aad0269f1da843255818bf1b1be9192f75a5480ff244788d241b38",
+    "sha256": "3a0216e05b22062932deff674d7d30a788104897c2b4eaf8118cf9e290b8589f",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6433,10 +6433,10 @@
     "es": "Cebolla, inclinada 8°",
     "en": "Onion tilted 8°",
     "file": "assets/biblioteca/hamburguesa/g/cebolla-g8.webp",
-    "sha256": "b753643e2acdf2a3d2df6e7c4799883f9bee11151fc7ac2c9821ea09b6823d33",
+    "sha256": "2bf6edf6d393a35862476e931a440d158df29960204306de1333a465895661cb",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6444,10 +6444,10 @@
     "es": "Cebolla, en su sitio",
     "en": "Onion in place",
     "file": "assets/biblioteca/hamburguesa/g/cebolla-montado.webp",
-    "sha256": "5655519d144fafe2292d07fff2a359a7d2d5c097fade23dff28d4ae9a5823027",
+    "sha256": "2946e49543d8aa72c9aef7ec656b76a3a3588923797ceb739e422e50a546579b",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6455,10 +6455,10 @@
     "es": "Cebolla, sola",
     "en": "Onion on its own",
     "file": "assets/biblioteca/hamburguesa/g/cebolla-suelto.webp",
-    "sha256": "8d0fa11f020d6b26af82bafe3c76a4e2148b520dc66727e99e6107683d9a9304",
+    "sha256": "53c2ae8825272bdf28cb81b1cfa5090a1c36d15a35cec9d0a9d086f6ec293130",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6466,10 +6466,10 @@
     "es": "Chorro de salsa",
     "en": "Sauce stream",
     "file": "assets/biblioteca/hamburguesa/g/chorro.webp",
-    "sha256": "5d7f7e93dcaf211e62cfc2d18c30dcd687e7fbe1e6223080d3a3fe4da7a03211",
+    "sha256": "f92fb27ca8a936b0408917ae581b9f56be50fd70f18c1173a80beab6e30af10c",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6477,10 +6477,10 @@
     "es": "Lechuga, inclinada 12°",
     "en": "Lettuce tilted 12°",
     "file": "assets/biblioteca/hamburguesa/g/lechuga-g12.webp",
-    "sha256": "4428b1b8c037d2d8bedf6a57137c2ee174f8bc86e599a948d35c7954cdd8044d",
+    "sha256": "3603fe171f70a30d9cc630baad2c003f1df1a6f41dc5cec38e326b0a9fe8892d",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6488,10 +6488,10 @@
     "es": "Lechuga, inclinada 16°",
     "en": "Lettuce tilted 16°",
     "file": "assets/biblioteca/hamburguesa/g/lechuga-g16.webp",
-    "sha256": "1a4275f912d1e4a49db5672b7537eface2d0d5f571af7575fcb7ef218a0002c1",
+    "sha256": "7b4473c5380c8b02f788693653070d5f0048e7582a2e2d5e8e42ad465133a632",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6499,10 +6499,10 @@
     "es": "Lechuga, inclinada 4°",
     "en": "Lettuce tilted 4°",
     "file": "assets/biblioteca/hamburguesa/g/lechuga-g4.webp",
-    "sha256": "92206ba0addeba9ad146d1a418175f51a1263060dcece9690d966d74e6533afd",
+    "sha256": "36a10590cbfe84fa80b99d5252e967ad1d5fbbdc8dc7c88e4247f110bfd56e76",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6510,10 +6510,10 @@
     "es": "Lechuga, inclinada 8°",
     "en": "Lettuce tilted 8°",
     "file": "assets/biblioteca/hamburguesa/g/lechuga-g8.webp",
-    "sha256": "0ec2e4deb64e491dede238b020bc3c76872fae6e8e568a9c672cc60b4bdb54cf",
+    "sha256": "9dd9a4237f1ccfe378badcf479df4afc894086332e858403ba43089bc373b7b6",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6521,10 +6521,10 @@
     "es": "Lechuga, en su sitio",
     "en": "Lettuce in place",
     "file": "assets/biblioteca/hamburguesa/g/lechuga-montado.webp",
-    "sha256": "71e7b8940639186b3bee89ef560bcd730a234c3c23067f74fb1f04fb16394d06",
+    "sha256": "7d192b121dea6499537a87d945a103a4f4a0bf4ec5c74a3fbbb2d824bb5e19d4",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6532,10 +6532,10 @@
     "es": "Lechuga, sola",
     "en": "Lettuce on its own",
     "file": "assets/biblioteca/hamburguesa/g/lechuga-suelto.webp",
-    "sha256": "433bf7dcf0541e39d69caa3186055d1ad1d99e7d4d788277990c4bc6fb5b38a8",
+    "sha256": "19cbbe5b80db769563b1544293957f2d09110a705f75b5a4e9ea0d0714412968",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6543,10 +6543,10 @@
     "es": "Mesa, vacía",
     "en": "Table, empty",
     "file": "assets/biblioteca/hamburguesa/g/mesa-0.webp",
-    "sha256": "5045932a8d0c05402f6ae531cb9854da748d91ccc16a452df9a0ec9465e7d626",
+    "sha256": "f9c9d31ed7184f59a8f288ff58c65c347eca7e3fe3b1e52adf6d55310678a2e0",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6554,10 +6554,10 @@
     "es": "Mesa, con la sombra de la hamburguesa",
     "en": "Table with the burger’s shadow",
     "file": "assets/biblioteca/hamburguesa/g/mesa-1.webp",
-    "sha256": "7020e12679baacd237d808f79f20e96d22e30201d7adea4424695400d7e22f42",
+    "sha256": "75975231a5f44745176f34662d4d108be93b22c576fdccabf8a0b10b69d5591a",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6565,10 +6565,10 @@
     "es": "Pan de abajo, en su sitio",
     "en": "Bottom bun in place",
     "file": "assets/biblioteca/hamburguesa/g/pan-abajo-montado.webp",
-    "sha256": "a793035168bf0f38e2b4309d092505f1c0da909e3de7ce807c07b0cb8e3bc811",
+    "sha256": "f7bd0ab859e8ced214b5044668f1295032dda0dfbe1c376457fbe8be20c1ca94",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6576,10 +6576,10 @@
     "es": "Pan de abajo, sola",
     "en": "Bottom bun on its own",
     "file": "assets/biblioteca/hamburguesa/g/pan-abajo-suelto.webp",
-    "sha256": "87ae6c3744442bfcd36fd9ad65518e7e722e60303561829d92b7aafa61691479",
+    "sha256": "b2661bb37a9d022381f5d0bf1754ee1c5a847002163b0447f82169c5db3a127d",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6587,10 +6587,10 @@
     "es": "Pan de arriba, en su sitio",
     "en": "Top bun in place",
     "file": "assets/biblioteca/hamburguesa/g/pan-arriba-montado.webp",
-    "sha256": "6b4c97cc0dec19351ff9db46c747a6e1ab32da12ef1039e0310f2eaa83b0ace2",
+    "sha256": "e1ece980c7aa6c2a96b6e1bc26679366e6e393fc39660c9183b39df925c45bb6",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6598,10 +6598,10 @@
     "es": "Pan de arriba, sola",
     "en": "Top bun on its own",
     "file": "assets/biblioteca/hamburguesa/g/pan-arriba-suelto.webp",
-    "sha256": "48fd1ecba7cae7130e64eebb18e00e97bcf8bf6de16b620ae87c7ba760ea6a24",
+    "sha256": "a4d499034ec6b7fb90cc41c4347621adc1aed39391643ddf4e1efa5b74f678a6",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6609,10 +6609,10 @@
     "es": "Peana de madera",
     "en": "Wooden stand",
     "file": "assets/biblioteca/hamburguesa/g/peana.webp",
-    "sha256": "34ed1076f5e9c4110770af80783c00dbbea116e6f2786851244003ee6f289488",
+    "sha256": "54e0443ce93efcc79decf1351163863b90aefc04856cde402795a959fc493166",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6620,10 +6620,10 @@
     "es": "Pepinillo, inclinada 12°",
     "en": "Pickle tilted 12°",
     "file": "assets/biblioteca/hamburguesa/g/pepinillo-g12.webp",
-    "sha256": "a6e4ca73b4283e739a773003a1934c9eeca22e21ca275536c94005323debfc06",
+    "sha256": "1e02eaf45c1d8346c77f8a9e6ef8237236a52c8028cc74b79b71a1e51794c538",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6631,10 +6631,10 @@
     "es": "Pepinillo, inclinada 16°",
     "en": "Pickle tilted 16°",
     "file": "assets/biblioteca/hamburguesa/g/pepinillo-g16.webp",
-    "sha256": "9a3ec32e0124c9f1e2bce96a448b8567924f845d8f390ea3236534af1da36eb2",
+    "sha256": "87f5e51440920eec016b87b513c0420180f32ada932e0d96be5b66bd328e5ab0",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6642,10 +6642,10 @@
     "es": "Pepinillo, inclinada 4°",
     "en": "Pickle tilted 4°",
     "file": "assets/biblioteca/hamburguesa/g/pepinillo-g4.webp",
-    "sha256": "3e6bbf3c968b367b7de91eab5b738d28adf23e030db1b00173c8c265707b4e1f",
+    "sha256": "c5e1d26e0ded433c41d5d11717c4e0fa01ce51309a7bdd3e2ec03f71ebc8e94c",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6653,10 +6653,10 @@
     "es": "Pepinillo, inclinada 8°",
     "en": "Pickle tilted 8°",
     "file": "assets/biblioteca/hamburguesa/g/pepinillo-g8.webp",
-    "sha256": "2e8cb4bf337885148199d25887dc742288c576880bf1d1c0c0ea4e8ccba6ad9e",
+    "sha256": "8b343a364511042d8046849decce0e0cf592cb32ceaa4f4cd8829e81c974da82",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6664,10 +6664,10 @@
     "es": "Pepinillo, en su sitio",
     "en": "Pickle in place",
     "file": "assets/biblioteca/hamburguesa/g/pepinillo-montado.webp",
-    "sha256": "bb92df25c7a998cad02a3e9f51a8b7591ffbe4aa5688c511bb77228785cd3e35",
+    "sha256": "e96064b0da02350493616bab53c569764dfbb53190e1e01c36bdd430a210a301",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6675,10 +6675,10 @@
     "es": "Pepinillo, sola",
     "en": "Pickle on its own",
     "file": "assets/biblioteca/hamburguesa/g/pepinillo-suelto.webp",
-    "sha256": "d3bb5f24b458a25b501a84f152465a16acfea84fa7cd228bfa591249ac0dd3aa",
+    "sha256": "80219e5f562a9c06f3788e2303b0f12636877908ece55f0cfa9faa159511e811",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6686,10 +6686,10 @@
     "es": "Queso, paso 1",
     "en": "Cheese, step 1",
     "file": "assets/biblioteca/hamburguesa/g/queso-f0.webp",
-    "sha256": "b8e129b63572033c7b32099658668a903049a402c3e7d99dcf83d89ac4db32b5",
+    "sha256": "87bad236940784254bbc89a3f4d0203f59051201856e72a9f4cc5f334093434e",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6697,10 +6697,10 @@
     "es": "Queso, paso 2",
     "en": "Cheese, step 2",
     "file": "assets/biblioteca/hamburguesa/g/queso-f1.webp",
-    "sha256": "e0404a57662c0bd41ff0f478b4f9e54fb0748699bd058a63674acaf389c10021",
+    "sha256": "7de393a0636699cd82234724b805bd9b8cabaad249f66cac0e792dcb44bb760d",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6708,10 +6708,10 @@
     "es": "Queso, paso 3",
     "en": "Cheese, step 3",
     "file": "assets/biblioteca/hamburguesa/g/queso-f2.webp",
-    "sha256": "fa23bb3f6596faf96a291242ab348cc593e89f781bddc23597e3ad1570586059",
+    "sha256": "38eaa0f25879bcecdd6ccd41551a1477fbac50243fcb730b94a186ff67f63371",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6719,10 +6719,10 @@
     "es": "Queso, paso 4",
     "en": "Cheese, step 4",
     "file": "assets/biblioteca/hamburguesa/g/queso-f3.webp",
-    "sha256": "8690f786d379bb79f0e1f81c5ddb8aa0c4451809a103eec4ca1e2376eeb7473a",
+    "sha256": "7919ce4679fdbcbb3e50b3f811a35298fba893ee89739222cb9fc8486b8dae87",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6730,10 +6730,10 @@
     "es": "Queso, paso 5",
     "en": "Cheese, step 5",
     "file": "assets/biblioteca/hamburguesa/g/queso-f4.webp",
-    "sha256": "67edcc9e1ac7a8f9e613fab2b0d55a9d8d4335d5461d3564c4367ac6bfbe038a",
+    "sha256": "760430ab163b396559c7aee7fe67d703e2ae5dd0f19524076304587550ffe0ff",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6741,10 +6741,10 @@
     "es": "Queso, paso 6",
     "en": "Cheese, step 6",
     "file": "assets/biblioteca/hamburguesa/g/queso-f5.webp",
-    "sha256": "b511cea6831e40bb61f19de9f055fe80d1247cfce8da6fa6284b6a6b0d256f8c",
+    "sha256": "13cfd5286dadff0682033d30629699c8832e4158d4973547cb6faa439fea5838",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6752,10 +6752,10 @@
     "es": "Queso, paso 7",
     "en": "Cheese, step 7",
     "file": "assets/biblioteca/hamburguesa/g/queso-f6.webp",
-    "sha256": "823fdd48eefbb911086dbcd83d266d64d2b85612f4d979ea812029807ed60226",
+    "sha256": "ddddff319ced5469d25bed3211a8d55deff1864fdd37eefd98eda1a9358e1e82",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6763,10 +6763,10 @@
     "es": "Queso, paso 8",
     "en": "Cheese, step 8",
     "file": "assets/biblioteca/hamburguesa/g/queso-f7.webp",
-    "sha256": "3071c13299784698b6849aa20548eae71d4bc850724169ad9fbb4d0cd686194b",
+    "sha256": "51c6e24b0c2849b73e2999e2184736aed91319d8745fa7528cfd3614302d7bb2",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6774,10 +6774,10 @@
     "es": "Queso, paso 9",
     "en": "Cheese, step 9",
     "file": "assets/biblioteca/hamburguesa/g/queso-f8.webp",
-    "sha256": "ecefefe39ba19a11e76663720b8badb701c51caece48167b5fe87deca824f113",
+    "sha256": "2ccb3e7cc2681a08c27b9b1fbb85e3b9f4706fb8c25282cfa15b7b168f3297c3",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6785,10 +6785,10 @@
     "es": "Queso, paso 10",
     "en": "Cheese, step 10",
     "file": "assets/biblioteca/hamburguesa/g/queso-f9.webp",
-    "sha256": "8312f1d7bdaae44b6a5d19c636435152ab6e815248a99a6704becabf9da62a89",
+    "sha256": "61696d143f738be22babf3616d75148ad2e61b8c731065e11ba5078076a8c151",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6796,10 +6796,10 @@
     "es": "Queso, inclinada 12°",
     "en": "Cheese tilted 12°",
     "file": "assets/biblioteca/hamburguesa/g/queso-g12.webp",
-    "sha256": "0ef335f9869402572310e04c214e68aac273d23349a59bd8a91e551fc64daa02",
+    "sha256": "e2647f99be8d076d9b570a22432ade24d1080f51cfa7d238c601ac8d8d329f9a",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6807,10 +6807,10 @@
     "es": "Queso, inclinada 16°",
     "en": "Cheese tilted 16°",
     "file": "assets/biblioteca/hamburguesa/g/queso-g16.webp",
-    "sha256": "b18530c5a94bf10bfac5c50115ab5fd8700dc41c39de2afcecb18434caff7f5f",
+    "sha256": "7b40bedfbdcb9d6f56b4ea9b4ab55be3c7d798062ab78ba4d3be40fb1822506c",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6818,10 +6818,10 @@
     "es": "Queso, inclinada 4°",
     "en": "Cheese tilted 4°",
     "file": "assets/biblioteca/hamburguesa/g/queso-g4.webp",
-    "sha256": "60a92d17342927f6e94e503b7fd2bd163e8fbc76367acbd23a75097bb94dc947",
+    "sha256": "df01e6e102df7122c8fdfff0022e841f9691dd43fbce70714ace52ca65edac48",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6829,10 +6829,10 @@
     "es": "Queso, inclinada 8°",
     "en": "Cheese tilted 8°",
     "file": "assets/biblioteca/hamburguesa/g/queso-g8.webp",
-    "sha256": "ccc6439b715a1418a09bb68775bb3ba446b1920b8fdc8d428e6f07d7d8575591",
+    "sha256": "78bebf9a25b0e5f7581c62d816c35e6a4f5b763632fe7b335deeaf694f15cb9a",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6840,10 +6840,10 @@
     "es": "Queso, sola",
     "en": "Cheese on its own",
     "file": "assets/biblioteca/hamburguesa/g/queso-suelto.webp",
-    "sha256": "c09855183cf9e537a598e44a98370684d1f1873c2537ea5377ec7d33b675284b",
+    "sha256": "6a7f7a07fb2d5327d69ae423ce034cc56a80326f8f4a6a84a94d63dc99b54709",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6851,10 +6851,10 @@
     "es": "Salsa, paso 1",
     "en": "Sauce, step 1",
     "file": "assets/biblioteca/hamburguesa/g/salsa-f0.webp",
-    "sha256": "54205ec41fb709c02ddb147d193ccf69012e0d2654d45e1cbe5eb9c5d261f004",
+    "sha256": "c5ac4bbfe2d0492fc3a29a981b1cac2f7d13b07cc2746eb9bb67b3f924706904",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6862,10 +6862,10 @@
     "es": "Salsa, paso 2",
     "en": "Sauce, step 2",
     "file": "assets/biblioteca/hamburguesa/g/salsa-f1.webp",
-    "sha256": "fc7c062602104f842638db03a80ac6ba471afba890d04a02d0f8e73992bff380",
+    "sha256": "0f243ca763a73a673e14fa3679ea15cce4e3fd7169fe5a29eeb9eae71c74fc69",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6873,10 +6873,10 @@
     "es": "Salsa, paso 3",
     "en": "Sauce, step 3",
     "file": "assets/biblioteca/hamburguesa/g/salsa-f2.webp",
-    "sha256": "e593cdb0fb40d9ff428c29da19f4e69631c13736cdd65d8b18a9a91b9fda4c35",
+    "sha256": "085efb1542606c1d0cbb2c310ea834fd6772d481066b08b3e46f3dbdd5c5a483",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6884,10 +6884,10 @@
     "es": "Salsa, paso 4",
     "en": "Sauce, step 4",
     "file": "assets/biblioteca/hamburguesa/g/salsa-f3.webp",
-    "sha256": "e95e059d8da0e87c3a74c371cb8a68856a21c8377b14ba27cefabf9d1d475e32",
+    "sha256": "5b033ecf26fd05dd39eb86cf035cde234d47b66f815d90bc65546bc26341def8",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6895,10 +6895,10 @@
     "es": "Salsa, inclinada 12°",
     "en": "Sauce tilted 12°",
     "file": "assets/biblioteca/hamburguesa/g/salsa-g12.webp",
-    "sha256": "f5f1df455dc12fb0989369ccd6545d6947ae457304e3c2a2b30df05478b9c739",
+    "sha256": "7224dc8100f7b59cd34ae6e1920876f1c140097cff86dec39f5f6d5dffabb334",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6906,10 +6906,10 @@
     "es": "Salsa, inclinada 16°",
     "en": "Sauce tilted 16°",
     "file": "assets/biblioteca/hamburguesa/g/salsa-g16.webp",
-    "sha256": "dc50d5e6d9dc1da1143b8ef7bd67bfaf57cd02bcee977d69fc731faf472ed517",
+    "sha256": "3db682a7fd8f292aedabda0d48383112051d7916aff5aa6bca5fd8ce9cee8795",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6917,10 +6917,10 @@
     "es": "Salsa, inclinada 4°",
     "en": "Sauce tilted 4°",
     "file": "assets/biblioteca/hamburguesa/g/salsa-g4.webp",
-    "sha256": "009b0c58903266f43f963eefda571df141a01a6f5b217a0147ec302ca787d72a",
+    "sha256": "7561b720e67dccfc582a78bc48594e4a297e84c4297e6fdfb2ba89cfd5ef9789",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6928,10 +6928,10 @@
     "es": "Salsa, inclinada 8°",
     "en": "Sauce tilted 8°",
     "file": "assets/biblioteca/hamburguesa/g/salsa-g8.webp",
-    "sha256": "f1a75f7347c3dd84731dc4ee48f735d6533718299b544113af0c5fa02ff461b3",
+    "sha256": "739534b22949cfe64aea3af0df9f3fa19ae8e051a5e9f39e99be05ed9ee2f00f",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6939,10 +6939,10 @@
     "es": "Salsa, en su sitio",
     "en": "Sauce in place",
     "file": "assets/biblioteca/hamburguesa/g/salsa-montado.webp",
-    "sha256": "51c02264272a6c3b0d40596c02e2c509dc61081c0f01f80ba4b8578f2489a452",
+    "sha256": "b5ed1b89952904147087b60f303df1e840a5f7be30fbd820bfe706bb34d49ec5",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6950,10 +6950,10 @@
     "es": "Salsa, sola",
     "en": "Sauce on its own",
     "file": "assets/biblioteca/hamburguesa/g/salsa-suelto.webp",
-    "sha256": "a49edd13f8b6797ba752b7675fed0c56b00606e658b502c522bfe796f7508dd2",
+    "sha256": "d7d9e6eae986068b2743e000db9e1221fbe68b5417041e42029e57cf35d1f84a",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6961,10 +6961,10 @@
     "es": "Tomate, inclinada 12°",
     "en": "Tomato tilted 12°",
     "file": "assets/biblioteca/hamburguesa/g/tomate-g12.webp",
-    "sha256": "146182ef13d645c9bf84f2e82689fca8440f1c828b3f325a2e94f418a476b026",
+    "sha256": "fad5e659fe75f987cdcb2dcd2d000ea253c4a2d641927f5f02f7348126170d2d",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6972,10 +6972,10 @@
     "es": "Tomate, inclinada 16°",
     "en": "Tomato tilted 16°",
     "file": "assets/biblioteca/hamburguesa/g/tomate-g16.webp",
-    "sha256": "8aae2bfb16bbb0681894227c206cd2f71129955352957020a76a699bd5d6efcb",
+    "sha256": "a796659c9b2c14261e3511b7bf032e2fdaa95deb440ee05c20fece02fc464071",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6983,10 +6983,10 @@
     "es": "Tomate, inclinada 4°",
     "en": "Tomato tilted 4°",
     "file": "assets/biblioteca/hamburguesa/g/tomate-g4.webp",
-    "sha256": "ed70f46b9ab1ecd5f5b5b3c0b34a764ac777ae2e5dade36b92a5f91bd5d089cb",
+    "sha256": "a0ea0be213c15445dbe489ee6a06e677c5123a1042224c56462d783547441a9a",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -6994,10 +6994,10 @@
     "es": "Tomate, inclinada 8°",
     "en": "Tomato tilted 8°",
     "file": "assets/biblioteca/hamburguesa/g/tomate-g8.webp",
-    "sha256": "2276e5796a0b5f1dbda142ae11deb877b85a28de6f3f53e8bf44f0db61a7c45c",
+    "sha256": "54ea21af36e9094a46e3a088523452b1f66f3a6e7822d8169ede36554d22c831",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7005,10 +7005,10 @@
     "es": "Tomate, en su sitio",
     "en": "Tomato in place",
     "file": "assets/biblioteca/hamburguesa/g/tomate-montado.webp",
-    "sha256": "db860a42f6b37d04aabf65dc9d54ee8dd0422207e85136f8ab964f1d7b3a7e5c",
+    "sha256": "3dd4969e746bf1536902787cbdd0791dbf2224deb2aae68a218372ddd3e68551",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7016,10 +7016,10 @@
     "es": "Tomate, sola",
     "en": "Tomato on its own",
     "file": "assets/biblioteca/hamburguesa/g/tomate-suelto.webp",
-    "sha256": "44e620faf2156a9ffe2589a7c8c806a8786ec5586d9263de9fb9446ee1ad3c53",
+    "sha256": "a90f92ae7ddcf45bb63a03b89ffb780bfd7655fd4716251b90718cc695a124dd",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7027,10 +7027,10 @@
     "es": "Bote de salsa (móvil)",
     "en": "Sauce bottle (phone)",
     "file": "assets/biblioteca/hamburguesa/m/bote.webp",
-    "sha256": "8d74dd6418d82f9d6c267c2710da0dfb7d9a0a5d39c19309d8911e65e34fc8cb",
+    "sha256": "c9919db1abe120eb42034bc964dd00259b6db09ed3c37c1c8000e7fa0bc5a143",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7038,10 +7038,10 @@
     "es": "Carne, con el queso sin fundir (móvil)",
     "en": "Beef patty with cold cheese (phone)",
     "file": "assets/biblioteca/hamburguesa/m/carne-frio.webp",
-    "sha256": "b46e99ac23404a2c87dbb9787c36ae064664bde2f5000260a8ee20484b8bfc6f",
+    "sha256": "985f82fb7f4e4230d3d3a8bc3db7cb83d4065bcf5ef1f4464c1587831d346d1d",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7049,10 +7049,10 @@
     "es": "Carne, en su sitio (móvil)",
     "en": "Beef patty in place (phone)",
     "file": "assets/biblioteca/hamburguesa/m/carne-montado.webp",
-    "sha256": "d04dbffb8e196ed6b23148e24d7fd158caa66c7eb37d844402eaee0411061c3d",
+    "sha256": "acaa813d26e010fa8e099669791f139080836a0c66aaf36ede4b3a23e0f37071",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7060,10 +7060,10 @@
     "es": "Carne, sola (móvil)",
     "en": "Beef patty on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/carne-suelto.webp",
-    "sha256": "f67c9451e8c8d21db15c4b5c77c74d204712cf92fe0ec1024037184719bf1858",
+    "sha256": "d0181c655e4d71539fe61113f1664b03894794f5706c40f1d5085b4a25300bd1",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7071,10 +7071,10 @@
     "es": "Cebolla, inclinada 12° (móvil)",
     "en": "Onion tilted 12° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/cebolla-g12.webp",
-    "sha256": "d56b9215da3d1fbb791d8b5dcfdd648e9da29c0ecb224b6b1f2d57b4ce0123de",
+    "sha256": "f3891a50b2b11278ca1b4a1a798bdff33c72cc7ff3d0aee5c9cc44b0dd9b56da",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7082,10 +7082,10 @@
     "es": "Cebolla, inclinada 16° (móvil)",
     "en": "Onion tilted 16° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/cebolla-g16.webp",
-    "sha256": "5df91d210352ef65118feb136400c471acb93f199abdd0aeeaa7efee3db189e3",
+    "sha256": "b589c563ad902a92a373c83e79e7ecf4c85627a6c487f6c0cf01dc279937da45",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7093,10 +7093,10 @@
     "es": "Cebolla, inclinada 4° (móvil)",
     "en": "Onion tilted 4° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/cebolla-g4.webp",
-    "sha256": "098a725899edce3554bff474f1f2536fe64650cf3a0c38618992d81f86b88585",
+    "sha256": "bdfb93df8ca5a0719d94f715c14bff0a1e1fecac08613003f87877db8f77b766",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7104,10 +7104,10 @@
     "es": "Cebolla, inclinada 8° (móvil)",
     "en": "Onion tilted 8° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/cebolla-g8.webp",
-    "sha256": "8dfc3d5d20d129c956445c07a0c2b0640975abbd4f95eb9b33525189271713a4",
+    "sha256": "544e7028ff02f2ec92e99ac5d444c68be512a98094de0739a78f8d4f0423ccb9",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7115,10 +7115,10 @@
     "es": "Cebolla, en su sitio (móvil)",
     "en": "Onion in place (phone)",
     "file": "assets/biblioteca/hamburguesa/m/cebolla-montado.webp",
-    "sha256": "600ec9e6a51a35a9038154ed9e141ab28243be739320710d18b2d6e6682416d8",
+    "sha256": "465693d7f66f68f5d1fe7a3cf15dcb6acc10eee2c811329eb92546f748f568da",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7126,10 +7126,10 @@
     "es": "Cebolla, sola (móvil)",
     "en": "Onion on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/cebolla-suelto.webp",
-    "sha256": "dba3d8f8bfeea234b9e3eeadfabd78a873f29ce67e2e568efede88e86de46f9b",
+    "sha256": "68f523b80e4107a605375e6bb8fae86de7467e15ad2773da18a24ef8141d188c",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7137,10 +7137,10 @@
     "es": "Chorro de salsa (móvil)",
     "en": "Sauce stream (phone)",
     "file": "assets/biblioteca/hamburguesa/m/chorro.webp",
-    "sha256": "950e77a5beeb62ad24f3a50d896f0e5712df74138fa58ed46e3d7d9b7abe7f4d",
+    "sha256": "8951b1fa406ac3f8a62cb4b08094bf58cce1e2d87561eb431396d7084779de49",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7148,10 +7148,10 @@
     "es": "Lechuga, inclinada 12° (móvil)",
     "en": "Lettuce tilted 12° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/lechuga-g12.webp",
-    "sha256": "d002c89705f9917abc6815909d77d8f2d1d04e7789a36653c416e12b00c3119f",
+    "sha256": "46d97a7480fa9872b777c6e7c00156e3f4b40cb79a87c605872165f246efb661",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7159,10 +7159,10 @@
     "es": "Lechuga, inclinada 16° (móvil)",
     "en": "Lettuce tilted 16° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/lechuga-g16.webp",
-    "sha256": "baf68349624e5bfd59012a68f3a3319aac64d9793fc03d5317006d337b8213c0",
+    "sha256": "5d5f0c6c87ed592017c0ddf83bb8e0907ba15c131c4ab1be020b6cf8fd37ca08",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7170,10 +7170,10 @@
     "es": "Lechuga, inclinada 4° (móvil)",
     "en": "Lettuce tilted 4° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/lechuga-g4.webp",
-    "sha256": "ab053de99665f550552df1fce44d9a95d47eebf0dbd237bd390bf164d8d0ae28",
+    "sha256": "21778d44dc4fed41194c37f962a1f29f8c8386e71a19b3f82d57a8169798e9e4",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7181,10 +7181,10 @@
     "es": "Lechuga, inclinada 8° (móvil)",
     "en": "Lettuce tilted 8° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/lechuga-g8.webp",
-    "sha256": "76d344422cc235ebe778131e657ded6b5a6873e3df6ef76b474cbfb3ceb62f14",
+    "sha256": "0e187e6129f073c35623067380b4afd895756f7a2d1e1125faf6bec0cf9d80f6",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7192,10 +7192,10 @@
     "es": "Lechuga, en su sitio (móvil)",
     "en": "Lettuce in place (phone)",
     "file": "assets/biblioteca/hamburguesa/m/lechuga-montado.webp",
-    "sha256": "e2768330539ffc5a7b487771e19f113533eb915abf9b0da6d2c8f1582d55a6dc",
+    "sha256": "9dc12f8cf38b8ac0511f80582a62a88c6ca347d439ddf1443ac426b82d0fe26e",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7203,10 +7203,10 @@
     "es": "Lechuga, sola (móvil)",
     "en": "Lettuce on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/lechuga-suelto.webp",
-    "sha256": "8769d7478a83e27f7b13777fdcba5481db5205937b44a1f7ab85642ebd9bdd76",
+    "sha256": "1bfd0d63578b6de45616f0e9ea2a19ae1f2acdabee6c5f9cd539da1499c56299",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7214,10 +7214,10 @@
     "es": "Mesa, vacía (móvil)",
     "en": "Table, empty (phone)",
     "file": "assets/biblioteca/hamburguesa/m/mesa-0.webp",
-    "sha256": "39952f37866dbee365b6b8bdd9fd330307d86040d38aa860d06729b985c9446b",
+    "sha256": "74ca4993c4a4c81f8f16d5f8048919983b9a45639eae357e142336013542ac96",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7225,10 +7225,10 @@
     "es": "Mesa, con la sombra de la hamburguesa (móvil)",
     "en": "Table with the burger’s shadow (phone)",
     "file": "assets/biblioteca/hamburguesa/m/mesa-1.webp",
-    "sha256": "4137c46c47a0dd836ae3ccf5204342ed260c1a620c2c5595b388ec9406057468",
+    "sha256": "3a3267497c8bb0767ff595823cff0a75bab42249f4915defd325579ecbc19569",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7236,10 +7236,10 @@
     "es": "Pan de abajo, en su sitio (móvil)",
     "en": "Bottom bun in place (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pan-abajo-montado.webp",
-    "sha256": "9c4908594b9ede545d56ebd45b287a12ae493c12d6deca0158ffc75bc64a05cb",
+    "sha256": "27193ef8e5918fa66a81c9e35f4245782283c566b651e6840467b0cfadf3b784",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7247,10 +7247,10 @@
     "es": "Pan de abajo, sola (móvil)",
     "en": "Bottom bun on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pan-abajo-suelto.webp",
-    "sha256": "e3d9d1702ddbcd4265aa8f34cade37a3f619e30d31f948e4c242839fafaf285e",
+    "sha256": "cb1ca22e4725c10c5aa3d808f0f6fc938452c3844ee696ff18314fcce20d021f",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7258,10 +7258,10 @@
     "es": "Pan de arriba, en su sitio (móvil)",
     "en": "Top bun in place (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pan-arriba-montado.webp",
-    "sha256": "500723193a0259b793f0347d4c0c8cbb6e14a667803f2ac47b0a434be86f5be0",
+    "sha256": "0a0485861f5e64193a7987a14f06e4ba7e5e777433ae5de2b6d3eb1d23e5f642",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7269,10 +7269,10 @@
     "es": "Pan de arriba, sola (móvil)",
     "en": "Top bun on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pan-arriba-suelto.webp",
-    "sha256": "84768cecf980464c1fa63933e1d10f39c9dc82c1fc096b3fc93d24f122ac8cd2",
+    "sha256": "205df87ca1341729a1e2f8d16f1fa2b86dd428c983936cabe8ae6aa3ccdbb1e1",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7280,10 +7280,10 @@
     "es": "Peana de madera (móvil)",
     "en": "Wooden stand (phone)",
     "file": "assets/biblioteca/hamburguesa/m/peana.webp",
-    "sha256": "906abaec1aadacb8e23e7fa631c2817ec7e920071869c2b88dc508e13223cd03",
+    "sha256": "0935cabbae6edd1598c13e83b2be1c4a44bf81337d184c57ae63a8e83b7d4544",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7291,10 +7291,10 @@
     "es": "Pepinillo, inclinada 12° (móvil)",
     "en": "Pickle tilted 12° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pepinillo-g12.webp",
-    "sha256": "5aed54184bf127cbfa2b20a8e5e8063bca9e5f00a1559865d40db012cd2ab91b",
+    "sha256": "7a0373ae04249fb26117366c8c0537ca7adaeef72db0bd6b506672b5f53275ef",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7302,10 +7302,10 @@
     "es": "Pepinillo, inclinada 16° (móvil)",
     "en": "Pickle tilted 16° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pepinillo-g16.webp",
-    "sha256": "1977e0beb274b2fd381c7c1b489a74d372883ed057ce4ddd58adb4747d0f4b16",
+    "sha256": "e9cb9ba02fa79604156db73f4d0d1150b39b0149d59b15dca1ae4af3e87405d6",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7313,10 +7313,10 @@
     "es": "Pepinillo, inclinada 4° (móvil)",
     "en": "Pickle tilted 4° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pepinillo-g4.webp",
-    "sha256": "9a8cdebc72ed130ef8b0081ed37169f1b34503c1f2a74c6f226ead0727223147",
+    "sha256": "c7800559921cebc05aae43027cadd4bbae5888f417d6e203364bcba0f0a01f58",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7324,10 +7324,10 @@
     "es": "Pepinillo, inclinada 8° (móvil)",
     "en": "Pickle tilted 8° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pepinillo-g8.webp",
-    "sha256": "b95de84462217be751861997a07c5f7d885172da87b96d5a2a6dc898e6082a9e",
+    "sha256": "f82a45a8e928c440e0e52c423ed98dfa38a21fead724756d8886c615ce38dfd0",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7335,10 +7335,10 @@
     "es": "Pepinillo, en su sitio (móvil)",
     "en": "Pickle in place (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pepinillo-montado.webp",
-    "sha256": "96c56a5dc2730485814f900b44447e4fc53028cfbe7431888d5814f44fbfa4a3",
+    "sha256": "1b3f33de94de0504ce91478987fe64a323ace0f808ac938d3866e19a3f6ff391",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7346,10 +7346,10 @@
     "es": "Pepinillo, sola (móvil)",
     "en": "Pickle on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/pepinillo-suelto.webp",
-    "sha256": "ed1f610d5fe8ae9039b5027801d04d22446af8be1d27b5d192a4c1fcc60e9921",
+    "sha256": "a137e11ad55c83e34eb18afb5740780160cc2cf8cd6815576ebb96f09e8f8f17",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7357,10 +7357,10 @@
     "es": "Queso, paso 1 (móvil)",
     "en": "Cheese, step 1 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f0.webp",
-    "sha256": "c8aabdf82224405da3e929bb91dbf31703695d85618453c4fa8f998aafd84f4c",
+    "sha256": "5351a06272ce162d12e29fceb016f8ddd0f5584d3e91f721d85ee1e58c8684f4",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7368,10 +7368,10 @@
     "es": "Queso, paso 2 (móvil)",
     "en": "Cheese, step 2 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f1.webp",
-    "sha256": "300e7750453048f45701cd84cc67f49eb85074f2a41b5017b3c62e5846e4b230",
+    "sha256": "52d1779bf5044f359bb19cb5999722273d936888edf77f088157ca28f07eb89d",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7379,10 +7379,10 @@
     "es": "Queso, paso 3 (móvil)",
     "en": "Cheese, step 3 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f2.webp",
-    "sha256": "23730694a074cac5e110de09da2092dd06ee553ab55ad1db2ce549f467f066a6",
+    "sha256": "12f3ecee219b8f51dc297204698a6038a912828e4408420cb203aed93f0e8c3b",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7390,10 +7390,10 @@
     "es": "Queso, paso 4 (móvil)",
     "en": "Cheese, step 4 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f3.webp",
-    "sha256": "5106e45f1f333c707d69b3a828340849e2d9040556d9937dda4c8ae2120d7f8e",
+    "sha256": "a6944d06ce7d2f538f3e135f7c87432e2e8490453b5dfdfaf4aed10ebc71dc91",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7401,10 +7401,10 @@
     "es": "Queso, paso 5 (móvil)",
     "en": "Cheese, step 5 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f4.webp",
-    "sha256": "89ad512bdfbf408328da42d1f10dab5395216354ac1b074ec3b9f0312a887469",
+    "sha256": "5dea78cab4cddea4163bc7edb098ab7914dc3cf048bdb1642fcf84f6ffd922e3",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7412,10 +7412,10 @@
     "es": "Queso, paso 6 (móvil)",
     "en": "Cheese, step 6 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f5.webp",
-    "sha256": "9914c92c365b864fc538867466840a5cce92bd89783423049259c36ea0e4274c",
+    "sha256": "c42328c036dd937aca96788cbf5db547ec1c925bee198b13e9ae3da3e9b7349f",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7423,10 +7423,10 @@
     "es": "Queso, paso 7 (móvil)",
     "en": "Cheese, step 7 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f6.webp",
-    "sha256": "289e233868a3dce3393f1496b065cb17f9405d0f7d508317ffeaa6932c99c731",
+    "sha256": "17ee2830df60f0fe5e8dce67d5aac2ef4778f462167960186086b3a99c6fd9fd",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7434,10 +7434,10 @@
     "es": "Queso, paso 8 (móvil)",
     "en": "Cheese, step 8 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f7.webp",
-    "sha256": "d9fed62e48e5b5f0afebe7daf6616b3eb4a3a0741237ccd262e2f4555569a573",
+    "sha256": "e4661af68adcd569b451bee9afca5c67fe993f0a5425d5e202888ffc2afcdca2",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7445,10 +7445,10 @@
     "es": "Queso, paso 9 (móvil)",
     "en": "Cheese, step 9 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f8.webp",
-    "sha256": "7b9f081117a6067cf23719d9605e815b6c094cec49e45bf226be9f869ba1fe51",
+    "sha256": "7713b5d22bc9eae6a92cc1df85ce46fc2dca75a689baf2288ba2ff3174f4f1d8",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7456,10 +7456,10 @@
     "es": "Queso, paso 10 (móvil)",
     "en": "Cheese, step 10 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-f9.webp",
-    "sha256": "c422f589bad81f89e3ab29bbb06cace16fff024f0f305bb247c1c0a4fc879c04",
+    "sha256": "e8f4e8d85cfb3bd01ea0744a34d5b77c31956f921dc562e95d20b373c54af020",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7467,10 +7467,10 @@
     "es": "Queso, inclinada 12° (móvil)",
     "en": "Cheese tilted 12° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-g12.webp",
-    "sha256": "f130bc459fff2c27f2984474bf8122b2090b2a8a7e026b5425640cdab4e5212e",
+    "sha256": "30bafbd7da3e31d951a76ecbe9e15fd4633a2e21ef4027fa461cc40a9a2a7626",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7478,10 +7478,10 @@
     "es": "Queso, inclinada 16° (móvil)",
     "en": "Cheese tilted 16° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-g16.webp",
-    "sha256": "e8f90e3e0f0d2c6d8368b5d83312623c60f94c47eea8a9ce16b756cf81709cd2",
+    "sha256": "ff7129522f555a36ed0da791b5f446b9f00af42e504cfd8fa532773eb6e222ab",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7489,10 +7489,10 @@
     "es": "Queso, inclinada 4° (móvil)",
     "en": "Cheese tilted 4° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-g4.webp",
-    "sha256": "75de6839c1b56b51257df44104df166d4b04bb1b6522cffff0ec098626a32c9f",
+    "sha256": "2420bf7d4bb3ff161ad4e80c8e9c1f412e1a50f39cc7d5903a730d4e84ee73fe",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7500,10 +7500,10 @@
     "es": "Queso, inclinada 8° (móvil)",
     "en": "Cheese tilted 8° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-g8.webp",
-    "sha256": "65d78b787c41d9304484f3a2755f1f551d7707e894ae22f5aa7c7a603bd8123c",
+    "sha256": "b6fefc242eeec8acb8a8d20b851008d8c3bd98d31bedf6adf85151b6bf2cfe3d",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7511,10 +7511,10 @@
     "es": "Queso, sola (móvil)",
     "en": "Cheese on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/queso-suelto.webp",
-    "sha256": "1d8d0ec0a4d3b74a3fa8223651dfd6377bcc83c8aa9e2ce2b41cd2f5adc2aa42",
+    "sha256": "b177a9a5ac1a218a32c459361106d38e34e0518ca17ae97d35de5dc316cb7247",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7522,10 +7522,10 @@
     "es": "Salsa, paso 1 (móvil)",
     "en": "Sauce, step 1 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-f0.webp",
-    "sha256": "c347e7686e22d0eb2dbe6143cca17e7c8e65043da17cd09bbdf0cb782aa02149",
+    "sha256": "c82e9d035c83f3428b84784c4212d38666ad13b153dec7395ac2e16342d39e3b",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7533,10 +7533,10 @@
     "es": "Salsa, paso 2 (móvil)",
     "en": "Sauce, step 2 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-f1.webp",
-    "sha256": "aabe686c8c82b6f2b479167b0b99d14acc1796c316948da66d6413594268d7f5",
+    "sha256": "5a614dd92c8d52383466182a8b5878dbc5b20d2a8cc292083a386f71bdbca832",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7544,10 +7544,10 @@
     "es": "Salsa, paso 3 (móvil)",
     "en": "Sauce, step 3 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-f2.webp",
-    "sha256": "55fcd1013c6000b167cf79d97615051f7d80523a8ed0b18e4517adf365867eba",
+    "sha256": "b62c8df2f5d79c91f7cec5ed4b325ffb5bec1048b0d4787d2f9879698f9ceb92",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7555,10 +7555,10 @@
     "es": "Salsa, paso 4 (móvil)",
     "en": "Sauce, step 4 (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-f3.webp",
-    "sha256": "bc8a9db7b901c4eaad61edbf070517228320cf8d924ba80fc9cc09c85774348c",
+    "sha256": "52af74acd281e8e571a82de2e30e084df2085d49f37eff28f9d48bc782949408",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7566,10 +7566,10 @@
     "es": "Salsa, inclinada 12° (móvil)",
     "en": "Sauce tilted 12° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-g12.webp",
-    "sha256": "04e9bb4b79799ea0695138ac38ab848da551ef6fe238b48541913bcf6b7bffb5",
+    "sha256": "e79cf32160daddc7e1339592d13884f0f0575da8a66ec9b3cbddba736b6a8e6a",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7577,10 +7577,10 @@
     "es": "Salsa, inclinada 16° (móvil)",
     "en": "Sauce tilted 16° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-g16.webp",
-    "sha256": "7e9e08f256bdf89cd8669d057e4cd4334b20d301ce454e708619a441d06dfccd",
+    "sha256": "7383e0918bc4b3fbbe59297eacae5132e24b6c9c9e7aa03eee2b4f69149370e9",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7588,10 +7588,10 @@
     "es": "Salsa, inclinada 4° (móvil)",
     "en": "Sauce tilted 4° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-g4.webp",
-    "sha256": "b0f148b36988c9aa4313cc933e63aef3744effed4ace74bd72acf74fb1ca21ae",
+    "sha256": "263105ca67a22d9036009e6ce132f8e7e55d3a6ebd7c89c67628d59902d18a43",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7599,10 +7599,10 @@
     "es": "Salsa, inclinada 8° (móvil)",
     "en": "Sauce tilted 8° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-g8.webp",
-    "sha256": "760ca8c6ffabddde54f32cb5206e46502a1d017e018366ad3be2ebec81e9104a",
+    "sha256": "c11bce8ed1373dcafba2415a6beb318f8650125785c191ab2ff9662c278b9dd2",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7610,10 +7610,10 @@
     "es": "Salsa, en su sitio (móvil)",
     "en": "Sauce in place (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-montado.webp",
-    "sha256": "8dd0840328eb4162ee28369417d7414215a8b5bd77c7dce54b9cf86dd6726809",
+    "sha256": "38525cafd7561db41c9f1fcb70927b92d2059811b6fceaa0f61b6631c1fba2ac",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7621,10 +7621,10 @@
     "es": "Salsa, sola (móvil)",
     "en": "Sauce on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/salsa-suelto.webp",
-    "sha256": "2c0b66ee21acbbfe8a84973bbd7c021176c38c234f11dce0aaeed598c6d47256",
+    "sha256": "8959ec960bd2c1da24958d52394d419a91035f54fd83dfd1f660c5355c726cbe",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7632,10 +7632,10 @@
     "es": "Tomate, inclinada 12° (móvil)",
     "en": "Tomato tilted 12° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/tomate-g12.webp",
-    "sha256": "ff5e0f007c0cc157f554521c9429a2ee80ae30915ae50eb1ae69f4bff8957e41",
+    "sha256": "03419b8e4f121d9478c5c51b3e5e9b8213ea77662aa4aba7ee0a360c268d5c66",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7643,10 +7643,10 @@
     "es": "Tomate, inclinada 16° (móvil)",
     "en": "Tomato tilted 16° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/tomate-g16.webp",
-    "sha256": "617e289efa519c792bfe9bdfab0a681315920277b6895cbd8551ff61f83dbcc4",
+    "sha256": "9f5b5432d4f3624f6743dd126d6e92a44679d5cc0357cccf13ded3832aeb26b5",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7654,10 +7654,10 @@
     "es": "Tomate, inclinada 4° (móvil)",
     "en": "Tomato tilted 4° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/tomate-g4.webp",
-    "sha256": "8dba4459c9e5e35d6541d65dc757e082897ff3fc719b45dacf9192dbafc98f32",
+    "sha256": "ebd274be49841fd9d82c2db51987ab5bbaad8e4b1370657f2a8ef331a845d9b3",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7665,10 +7665,10 @@
     "es": "Tomate, inclinada 8° (móvil)",
     "en": "Tomato tilted 8° (phone)",
     "file": "assets/biblioteca/hamburguesa/m/tomate-g8.webp",
-    "sha256": "520bb8df87a3671fa0c1953684165aa0a65d6ac89b7ae71e7a0daf1846dab2e9",
+    "sha256": "d10e1972b5cf8cfce238675a06809b27026fde08947c45df7ba089e23ec6af48",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7676,10 +7676,10 @@
     "es": "Tomate, en su sitio (móvil)",
     "en": "Tomato in place (phone)",
     "file": "assets/biblioteca/hamburguesa/m/tomate-montado.webp",
-    "sha256": "0d634460f74d89d04694199fe69d4d214773f466a8835e762d19e59f3e0afd9d",
+    "sha256": "45c0d71b9af2a814d72e05719bc59e091b365e5e988ff8e1af6ba0f88015cebd",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7687,10 +7687,10 @@
     "es": "Tomate, sola (móvil)",
     "en": "Tomato on its own (phone)",
     "file": "assets/biblioteca/hamburguesa/m/tomate-suelto.webp",
-    "sha256": "d37d0658fcdd819eab9c05a871d35f580ee495dbe6357e1eec8eca6eee781241",
+    "sha256": "7acd80a0a48fc6277bc0d1f4cb96c38c0009456b2ca70a0c0e681f12b3a87bc3",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    },
    {
@@ -7698,10 +7698,10 @@
     "es": "Hamburguesa montada",
     "en": "Burger, built",
     "file": "assets/biblioteca/hamburguesa/montada.webp",
-    "sha256": "ca3fc5f9a9fab2082a37bc7694faf317bb094524ac014c072a2dc4a3b3424245",
+    "sha256": "df45fefc04763134ecc1585fe263909b4f6a9878248af6d424ce144a9f201b4f",
     "origen": "biblioteca",
     "job": "tools/hamburguesa.blender.py",
-    "modelo": "Blender 5.3 · Cycles",
+    "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/hamburguesa/PROVENANCE.md"
    }
   ],

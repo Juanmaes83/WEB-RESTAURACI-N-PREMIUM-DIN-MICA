@@ -18,17 +18,9 @@ Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
 
 **1. El pasillo (#385).** Hecho: fusionado en `main` (`1527288`) con 177 de 177 comprobaciones en verde. No hay nada que hacer.
 
-**2. La hamburguesa al scroll.** Rama `escaparates/lote-i-hamburguesa`, sin PR. La página, el Studio, el lector de clips y las pruebas están hechos.
-   - **Las imágenes de `assets/biblioteca/hamburguesa/` son de prueba**: pequeñas y con grano. No se enseñan a Juan ni se fusionan.
-   - Hacer las buenas (unas 60; de 2 a 3 horas con la máquina libre; si se corta, sigue donde iba):
-
-         ../bl/bin/python -W ignore tools/hamburguesa.blender.py -- ../ham/capas 32 960 capas
-
-   - Cuando ponga «CAPAS LISTAS»: borrar `assets/biblioteca/hamburguesa/g` y `m`, y lanzar `python3 -I tools/hamburguesa-capas.py ../ham/capas <foto de la mesa>`. La foto de la mesa sale del mismo guion en modo `mesa`.
-   - Mirarlas con `tools/relevo/ver-hamburguesa.mjs`. Regenerar `catalogo.json`.
-   - Repetir las cinco partes de `tests/hamburguesa-e2e.mjs`. Con las imágenes de prueba pasan las cinco en Chromium. **En el motor de Safari no se ha probado nada.**
-   - Traer `main`, subir, abrir el PR en borrador, llevarla a la rama de revisión y añadir su tarjeta en `revision.html`. `HAMBURGUESA_TEST` ya está creada en Vercel para la Preview de `review/escaparates-todo`.
-   - Grabar el vídeo y pedir a Juan el OK de la página. El que dio es solo de la imagen.
+**2. La hamburguesa al scroll.** [#386](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/386), en borrador, dormida con `HAMBURGUESA_TEST`.
+   - Hecho: 61 imágenes definitivas, página, Studio, lector de clips y pruebas. Chromium 22 de 22 y motor de Safari 19 de 19.
+   - Falta: el OK de Juan a la página y verla en un móvil de verdad.
 
 **3. La caja (#379).** Rama `escaparates/lote-f3-caja`. Hechos y subidos: pizza, wok, sushi, india y restaurante. Falta calcular, con 45 fotogramas cada uno:
    - **hamburguesa**, con la hamburguesa que aprobó Juan. La anterior parecía de plástico y se descartó. La prueba con la nueva ya cabe y se ve bien:
@@ -76,7 +68,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 
 **A. Lo hace Claude, en este orden**
 
-1. La hamburguesa al scroll: imágenes definitivas, los dos motores, PR y OK de Juan.
+1. La hamburguesa al scroll (#386): hecha y probada en los dos motores. Falta el OK de Juan.
 2. La caja (#379): hamburguesa, pastelería y bolsa, repetir restaurante, todas las pruebas y OK de Juan.
 3. Monta tu bol (3.4).
 4. La carta a pantalla completa (3.5).
@@ -177,7 +169,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | B, texturas | Algodón, kraft, papel negro, cal y cuerda que se aprecian | #383 | En `main` (`302fd5b`), con su OK |
 | G | Tu bodega desde el móvil | #384 | En `main` (`302fd5b`), con su OK. Falta probarla con 30 botellas de verdad |
 | H | El pasillo de los recuerdos | #385 | En `main` (`1527288`), con su OK |
-| I | La hamburguesa al scroll | En su rama | Imagen con su OK. Faltan las imágenes definitivas y su OK a la página |
+| I | La hamburguesa al scroll | #386 | En borrador, con las imágenes definitivas. Falta su OK a la página |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -322,7 +314,7 @@ Cada ficha dice qué es, dónde va, para qué sirve, cómo se hace, qué medios 
   - Sin WebCodecs se ven las fotos fijas.
   - Se ha probado a 390 y 768 px, en equipo lento, sin pantallas en blanco, en los dos idiomas y en los dos motores.
 - **Interruptor:** `HAMBURGUESA_TEST`.
-- **Estado, 28/12:** imagen con el OK de Juan. Página, Studio, lector de clips y pruebas hechos en `escaparates/lote-i-hamburguesa`. Faltan las imágenes definitivas y su OK a la página. Mejora sobre el encargo: las capas son las de la ficha de cada plato, no un vídeo fijo, y no se usa mp4box.
+- **Estado, 28/12:** imagen con el OK de Juan. Página, Studio, lector de clips y pruebas hechos en `escaparates/lote-i-hamburguesa`. Imágenes definitivas hechas; falta su OK a la página (#386). Mejora sobre el encargo: las capas son las de la ficha de cada plato, no un vídeo fijo, y no se usa mp4box.
 - **Detalle y ficha de rodaje:** `docs/LA-HAMBURGUESA-AL-SCROLL.md`.
 
 #### 3.4 Monta tu bol

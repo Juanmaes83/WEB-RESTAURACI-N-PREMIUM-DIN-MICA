@@ -9,6 +9,13 @@ from mathutils import Vector,Matrix
 a=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
 OUT=a[0];SAM=int(a[1]) if len(a)>1 else 64;ANCHO=int(a[2]) if len(a)>2 else 900;QUE=a[3] if len(a)>3 else 'mesa';os.makedirs(OUT,exist_ok=True);tau=math.tau;rng=np.random.default_rng(11)
 bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene;s.render.engine='CYCLES';c=s.cycles;c.samples=SAM;c.max_bounces=10;c.transmission_bounces=6;c.transparent_max_bounces=8;c.sample_clamp_indirect=8;c.use_denoising=True;c.use_adaptive_sampling=True;c.adaptive_threshold=.015
+# con tarjeta gráfica va muchas veces más rápido; sin ella, el procesador de siempre
+try:
+    pr=bpy.context.preferences.addons['cycles'].preferences;pr.compute_device_type='OPTIX';pr.get_devices()
+    if any(d.type=='OPTIX' for d in pr.devices):
+        for d in pr.devices:d.use=d.type=='OPTIX'
+        c.device='GPU';print('GPU',flush=True)
+except Exception as e:print('sin GPU',e,flush=True)
 w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True
 link=lambda o:(bpy.context.collection.objects.link(o),o)[1]
 ss=lambda a_,b,x:(lambda t:t*t*(3-2*t))(np.clip((np.asarray(x,np.float32)-a_)/(b-a_),0,1))

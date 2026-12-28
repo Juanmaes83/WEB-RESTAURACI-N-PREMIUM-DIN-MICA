@@ -77,9 +77,14 @@ Si no se puede rodar la toma 2, basta con una foto por capa: el despiece ya lo h
 - Método SCULPT: se estudió la idea y se rehízo con código e imágenes propios. **No hay código, vídeos, textos ni marca suyos.**
 - Lo que hacemos distinto: ellos usan tres vídeos fijos; aquí las capas son las del plato. Ellos bajan la librería de vídeo de un CDN y, en equipos lentos, van a cámara lenta; aquí el lector es propio y salta al momento que toca.
 
+## Probado el 28/12 con las imágenes definitivas
+
+- 61 imágenes a 1440 px y 200 muestras, calculadas con tarjeta gráfica: 2,2 MB en grande y 1 MB en móvil.
+- Chromium: 22 de 22. Motor de Safari: 19 de 19; las tres del Studio solo se pasan en Chromium.
+- En el motor de Safari de Windows no hay lector de clips: se ven las fotos fijas, como está previsto. Con un iPhone real no se ha probado.
+- Para repetir las imágenes: `blender -b --factory-startup -P tools/hamburguesa.blender.py -- <carpeta> 200 1440 capas` y después `python -X utf8 -I tools/hamburguesa-capas.py <carpeta> <mesa.png>`. Con tarjeta gráfica tarda unos 25 minutos.
+
 ## Falta
 
-- **Las imágenes definitivas.** Las de `assets/biblioteca/hamburguesa/` son de prueba: pequeñas y con grano. La orden está en el punto 0 de [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
-- Repetir todas las pruebas con ellas, también en el motor de Safari.
 - OK visual de Juan a la página.
 - **Probar la fluidez en un móvil medio de verdad.**

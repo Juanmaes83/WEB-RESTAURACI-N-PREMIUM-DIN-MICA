@@ -66,7 +66,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 | **B2** · La Entrada y La Cuerda: texturas nuevas | **Fusionado en `main` el 28/12** (PR 383, `302fd5b`), dormido. Detalle en [`LA-CUERDA-Y-LA-ENTRADA.md`](LA-CUERDA-Y-LA-ENTRADA.md) | Verlo en móviles de verdad |
 | **G** · Tu bodega desde el móvil | **Fusionado en `main` el 28/12** (PR 384, `302fd5b`), dormido. Detalle en [`TU-BODEGA-DESDE-EL-MOVIL.md`](TU-BODEGA-DESDE-EL-MOVIL.md) | Verlo en móviles de verdad |
 | **H** · El pasillo de los recuerdos | **Fusionado en `main` el 28/12** (PR 385, `1527288`), dormido. Detalle en [`PASILLO-DE-LOS-RECUERDOS.md`](PASILLO-DE-LOS-RECUERDOS.md) | Verlo en móviles de verdad |
-| **I** · La hamburguesa al scroll | Imagen con el OK de Juan del 28/12. Página, Studio y pruebas en su rama; faltan las imágenes definitivas. Detalle en [`LA-HAMBURGUESA-AL-SCROLL.md`](LA-HAMBURGUESA-AL-SCROLL.md) | OK visual de Juan a la página |
+| **I** · La hamburguesa al scroll | Imagen con el OK de Juan del 28/12. Página, Studio, imágenes definitivas y pruebas en #386, en borrador. Detalle en [`LA-HAMBURGUESA-AL-SCROLL.md`](LA-HAMBURGUESA-AL-SCROLL.md) | OK visual de Juan a la página |
 | Canvas de marketing y de empresa | Sin empezar | Va después de los lotes. No se sube a este repo |
 
 ## 6. Decisiones que esperan a Juan
