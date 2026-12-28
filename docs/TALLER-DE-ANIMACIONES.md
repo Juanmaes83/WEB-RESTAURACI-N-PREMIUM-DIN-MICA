@@ -29,7 +29,7 @@ Piezas: `marcos`, `cal`, `ladrillo`, `suelo`, `utiles`, `pintor` (o `pintor:a-b`
 - **28–35** andando de lado, con la vara al hombro. **36–38** se gira al muro. **39–42** se gira a la cámara.
 - **43–48** de frente: quieto, parpadeo, sube la mano, pulgar, guiño y sonrisa.
 
-Antes de publicarlo hay que juntar los 49 en una o dos hojas, para no bajar 49 archivos, y guardar la hoja en la biblioteca con su entrada en el catálogo (una prueba exige que todo lo que hay allí esté catalogado). El delantal es verde para poder teñirlo con el color de marca.
+Se han agrupado los 49 en dos hojas, para no bajar 49 archivos, y guardar la hoja en la biblioteca con su entrada en el catálogo (una prueba exige que todo lo que hay allí esté catalogado). El delantal es verde para poder teñirlo con el color de marca.
 
 ## Motor de óleo: cómo se va a hacer
 Propio, en WebGL2 y sin bibliotecas. Se estudió `wet-paint-flow` (MIT, «Copyright (c) 2026 Simon and contributors»). Si queda alguna parte derivada, su aviso de licencia va en el archivo y aquí.
@@ -42,7 +42,7 @@ Propio, en WebGL2 y sin bibliotecas. Se estudió `wet-paint-flow` (MIT, «Copyri
 **Lo que cambia respecto al original:** el resultado depende solo del segundo, así que sirve para el vídeo del lote A; el orden de los trazos sigue a la mano del pintor; platos recortados con transparencia; y sin WebGL2 se enseña la foto, no un hueco.
 
 ## Lista para terminar
-- [ ] Hojas del pintor (`tools/taller-hojas.py`) y catálogo.
+- [x] Hojas del pintor (`tools/taller-hojas.py`) y catálogo.
 - [ ] `taller-oleo.js` (motor), `taller-animaciones.js` (dos piezas), `taller-animaciones-studio.js` (panel) y `taller-animaciones.html` (ensayo, `noindex`).
 - [ ] Interruptor `TALLER_TEST`, acción `taller-status`, nunca en Producción. Copiar el de `video-status` en `server/commerce-http.mjs`, la carga en `class4-runtime-guard.js` y la pestaña en `class51-studio-nav-groups.js`.
 - [ ] Textos con `RestaurantIdiomas.add()` y colores con `--studio-*`, `--serif` y la marca del local.

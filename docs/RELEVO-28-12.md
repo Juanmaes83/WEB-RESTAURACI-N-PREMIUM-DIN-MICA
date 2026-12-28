@@ -91,3 +91,7 @@ Food Studio: una web que crea la web, la carta, el QR, los pedidos y las reserva
 - El control `class51-studio-nav` falló una vez porque una pestaña no llegó a cargar. El cargador ahora lo reintenta y hay prueba con el corte de red provocado.
 - `tests/carta-pop-e2e.mjs` tarda más de dos minutos: se lanza en segundo plano.
 - Sin probar en ningún lote: iPhone y Android reales.
+
+### Taller · preparación de materiales
+
+[Guía de los lotes C a F](LOTES-C-F.md). Empaquetadas las 49 poses en dos hojas de seis columnas de 640 × 600 por celda. Verificada la transparencia, revisado el montaje y regenerado el catálogo. Pendientes motor, integración y auditoría visual.

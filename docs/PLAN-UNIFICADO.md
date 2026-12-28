@@ -353,3 +353,7 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Con el permiso de Juan se relanzó una sola vez y quedó en verde: 25/25.
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
+
+### Taller · preparación de materiales
+
+[Guía de los lotes C a F](LOTES-C-F.md). Empaquetadas las 49 poses en dos hojas de seis columnas de 640 × 600 por celda. Verificada la transparencia, revisado el montaje y regenerado el catálogo. Pendientes motor, integración y auditoría visual.

@@ -7471,6 +7471,28 @@
     "job": "tools/taller-animaciones.blender.py",
     "modelo": "Blender 5.2 · Cycles",
     "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-pintor-hoja-0",
+    "es": "Pintor del Taller, poses 0 a 27",
+    "en": "Workshop painter, poses 0 to 27",
+    "file": "assets/biblioteca/taller-animaciones/pintor-hoja-0.webp",
+    "sha256": "98a40b60c7f7f682945a103c50fdc25b8aaecce2764f43d86388687f3357bd77",
+    "origen": "biblioteca",
+    "job": "tools/taller-hojas.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
+   },
+   {
+    "id": "taller-animaciones-pintor-hoja-1",
+    "es": "Pintor del Taller, poses 28 a 48",
+    "en": "Workshop painter, poses 28 to 48",
+    "file": "assets/biblioteca/taller-animaciones/pintor-hoja-1.webp",
+    "sha256": "6ef6ae4abe6f85688828bdad010a47abbe5e2778351be36356fd5e28ef078d2d",
+    "origen": "biblioteca",
+    "job": "tools/taller-hojas.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/taller-animaciones/PROVENANCE.md"
    }
   ]
  },

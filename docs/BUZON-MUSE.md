@@ -175,3 +175,7 @@ Ninguna se fusiona tal cual: todas van de 192 a 300 commits por detrás de `main
 
 Nada se cierra sin el OK de Juan.
 
+
+### Taller · preparación de materiales
+
+[Guía de los lotes C a F](LOTES-C-F.md). Empaquetadas las 49 poses en dos hojas de seis columnas de 640 × 600 por celda. Verificada la transparencia, revisado el montaje y regenerado el catálogo. Pendientes motor, integración y auditoría visual.

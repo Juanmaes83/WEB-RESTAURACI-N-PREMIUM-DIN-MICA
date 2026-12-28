@@ -119,6 +119,26 @@
     "model": "Blender 5.2 · Cycles",
     "job": "tools/taller-animaciones.blender.py"
    }
+  },
+  "pintor-hoja-0": {
+   "archivo": "pintor-hoja-0.webp",
+   "es": "Pintor del Taller, poses 0 a 27",
+   "en": "Workshop painter, poses 0 to 27",
+   "sha256": "98a40b60c7f7f682945a103c50fdc25b8aaecce2764f43d86388687f3357bd77",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-hojas.py"
+   }
+  },
+  "pintor-hoja-1": {
+   "archivo": "pintor-hoja-1.webp",
+   "es": "Pintor del Taller, poses 28 a 48",
+   "en": "Workshop painter, poses 28 to 48",
+   "sha256": "6ef6ae4abe6f85688828bdad010a47abbe5e2778351be36356fd5e28ef078d2d",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/taller-hojas.py"
+   }
   }
  }
 }
