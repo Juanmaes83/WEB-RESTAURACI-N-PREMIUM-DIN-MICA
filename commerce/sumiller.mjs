@@ -32,15 +32,32 @@ export const passes=(w,a)=>({food:okFood(w,a),body:okBody(w,a),budget:okBudget(w
 export const fits=(w,a)=>Object.values(passes(w,a)).every(Boolean);
 /* respuestas de fuera: solo lo conocido */
 export function answers(raw){const a=raw&&typeof raw==='object'?raw:{},b=a.budget;return {food:[...FOODS,'todo'].includes(a.food)?a.food:null,body:[...BODIES,'igual'].includes(a.body)?a.body:null,budget:['sin','copa'].includes(b)?b:Number.isInteger(b)&&b>0&&b<=1e6?b:null}}
-/* resultado: hasta tres vinos de la lista con sus motivos; si no hay ninguno, qué respuesta cambiar para que haya, con números de verdad */
+/* lo más cercano cuando nada cumple todo (28/12, pedido por Juan: el resultado nunca sale vacío). En qué falla cada vino y cuánto pesa:
+   primero cede el cuerpo, luego un precio algo mayor; que no pegue con la comida es lo último, y se dice */
+export function misses(w,a){
+  const out=[],i=k=>BODIES.indexOf(k);let cost=0;const f=foodFit(w,a.food).score;
+  if(f<2){out.push({k:'food',food:a.food,some:f===1});cost+=f===1?2.2:6}
+  if(!okBody(w,a)){const d=i(w.body)-i(a.body);out.push({k:'body',than:d>0?'mas':'menos'});cost+=Math.abs(d)>1?2.4:1}
+  if(!okBudget(w,a)){if(a.budget==='copa'){out.push({k:'glass',bottle:w.bottle});cost+=2.8}else if(w.bottle==null){out.push({k:'price'});cost+=2.3}else{out.push({k:'budget',bottle:w.bottle,over:w.bottle-a.budget});cost+=2.4+2*(w.bottle-a.budget)/a.budget}}
+  return {out,cost};
+}
+export function closest(wines,raw,max=3){
+  const a=answers(raw),l=wines.map(w=>({w,m:misses(w,a),f:foodFit(w,a.food)})).sort((x,y)=>x.m.cost-y.m.cost||y.f.score-x.f.score||(x.w.bottle??1e9)-(y.w.bottle??1e9)||x.w.name.localeCompare(y.w.name));
+  /* si alguno pega con la comida, no se enseña al lado otro que no */
+  const ok=l.filter(o=>o.f.score>0);return (ok.length?ok:l).slice(0,max);
+}
+/* resultado: hasta tres vinos de la lista con sus motivos; si ninguno cumple todo, los más cercanos (close) con lo que no cumplen, y qué respuesta cambiar, con números de verdad */
 export function find(wines,raw){
   const a=answers(raw),hit=wines.filter(w=>fits(w,a)).map(w=>({w,f:foodFit(w,a.food)}));
   hit.sort((x,y)=>y.f.score-x.f.score||(y.w.own-x.w.own)||((a.budget==='copa'?x.w.glass-y.w.glass:(x.w.bottle??1e9)-(y.w.bottle??1e9)))||x.w.name.localeCompare(y.w.name));
-  if(hit.length)return {ok:true,total:hit.length,wines:hit.slice(0,3).map(({w,f})=>({id:w.id,why:{food:f.by==='casa'?{by:'casa',dish:f.dish,text:f.why}:{by:f.by,food:a.food},body:{by:w.own?'casa':'tipo',body:w.body},price:a.budget==='copa'?{glass:w.glass}:{bottle:w.bottle,cap:Number.isInteger(a.budget)?a.budget:null}}}))};
+  const why=({w,f})=>({food:f.by==='casa'?{by:'casa',dish:f.dish,text:f.why}:{by:f.by,food:a.food},body:{by:w.own?'casa':'tipo',body:w.body},price:a.budget==='copa'?{glass:w.glass}:{bottle:w.bottle,cap:Number.isInteger(a.budget)?a.budget:null}});
+  if(hit.length)return {ok:true,total:hit.length,wines:hit.slice(0,3).map(o=>({id:o.w.id,why:why(o)}))};
   const other=[];
   const more=wines.filter(w=>okFood(w,a)&&okBody(w,a)&&!okBudget(w,a));
   if(more.length){const up=more.map(w=>w.bottle).filter(v=>v!=null).sort((x,y)=>x-y)[0];other.push(Number.isInteger(a.budget)&&up?{change:'budget',to:Math.ceil(up/500)*500,count:more.filter(w=>w.bottle!=null&&w.bottle<=Math.ceil(up/500)*500).length}:{change:'budget',to:'sin',count:more.length})}
   for(const b of BODIES)if(b!==a.body){const c=wines.filter(w=>okFood(w,a)&&w.body===b&&okBudget(w,a)).length;if(c)other.push({change:'body',to:b,count:c})}
   if(!other.length&&a.food&&a.food!=='todo'){const c=wines.filter(w=>okBody(w,a)&&okBudget(w,a)).length;if(c)other.push({change:'food',to:'todo',count:c})}
-  return {ok:true,total:0,wines:[],other};
+  /* solo se cuentan como motivo las respuestas que sí cumple */
+  const near=closest(wines,a).map(o=>{const y=why(o),no=new Set(o.m.out.map(m=>m.k));if(no.has('food'))y.food=null;if(no.has('body'))y.body=null;if(['glass','price','budget'].some(k=>no.has(k)))y.price=null;return {id:o.w.id,why:y,miss:o.m.out}});
+  return {ok:true,total:0,close:near.length>0,wines:near,other};
 }

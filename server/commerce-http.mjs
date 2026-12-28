@@ -23,6 +23,9 @@ import {insightsService,insightsEnabled} from './insights.mjs';
 import {carneStatus} from './carne.mjs';
 import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
+import {sumiller,sumillerEnabled} from './sumiller.mjs';
+import {carneStatus} from './carne.mjs';
+import {insightsService,insightsEnabled} from './insights.mjs';
 import {movilService,movilEnabled,uploadSigner,publisher} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
@@ -84,6 +87,10 @@ export async function quotes(req,res){
     if(p.body.action==='caja-status')return send(res,await cajaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
     if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
+    /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
+    if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
+    if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
+    if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled()});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled()});
     if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     /* Servicios en desarrollo (23/12): fichas «En desarrollo» del Studio y su demanda (clic o contacto consentido).
@@ -112,6 +119,13 @@ export async function quotes(req,res){
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled()});
     if(p.body.action==='salaCarta')return send(res,salaEnabled()?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
     if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled()?{...r,sumiller:true}:r)}
+    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled()?{...r,sumiller:true}:r)}
+    /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
+    if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled()});
+    if(p.body.action==='salaCarta')return send(res,salaEnabled()?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
+    /* Celebraciones (28/12, lote D): el libro privado y el presupuesto de una fiesta; dormidas salvo CELEBRACIONES_TEST, nunca en Producción */
+    if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled()});
+    if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled()?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});
     /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
     if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled()});
     /* Panel «Equipo y permisos» (#257): dormido salvo EQUIPO_TEST, nunca en Producción */

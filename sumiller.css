@@ -62,3 +62,4 @@ body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:17px/1
   .sm-barra{padding:22px 26px 40px}.sm-local{font-size:1.4rem}
 }
 @media(prefers-reduced-motion:reduce){.sm *,.sm *::before{transition:none!important}}
+.sm-mas .sm-pero{list-style:"≠  ";margin-top:.5rem}.sm-persona{border-top:1px solid var(--line,rgba(255,255,255,.16));margin-top:1rem;padding-top:.9rem}.sm-persona p{margin:0 0 .6rem}.sm-otros{margin-top:1rem}.sm-otros>p{margin:0 0 .5rem}
