@@ -27,6 +27,11 @@
   const REVIEW_MAX=320,SOURCES=['Google','Tripadvisor','TheFork','Libro de visitas','En persona'];
   const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>clamp((t-a)/(b-a)),out=t=>1-Math.pow(1-t,3),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   const txt=v=>String(v??'').replace(/\s+/g,' ').trim();
+  /* español e inglés: ver dos-idiomas.js. Lo que se escribe dentro del vídeo va en el idioma del vídeo; los avisos, en el de la página */
+  const I=root.RestaurantIdiomas,T=(es,v,l)=>I.t(es,v,l);
+  I.add({'Imagen orientativa':'Illustrative image','Antes':'Before','Después':'After','Un cliente':'A customer','Nos lo dijo en persona':'Told us in person','En nuestro libro de visitas':'From our guest book','Reseña en {s}':'Review on {s}',
+    'Elige al menos un plato.':'Choose at least one dish.','Elige dos fotos.':'Choose two photos.','Elige al menos dos platos.':'Choose at least two dishes.','Este efecto necesita una foto sin fondo y hecha desde arriba. Elige otro plato u otro movimiento.':'This effect needs a photo with no background, taken from above. Choose another dish or another movement.',
+    'Pega la reseña.':'Paste the review.','Tiene {n} letras y en un vídeo se leen bien {m}. Elige otra más corta: no la recortamos para no cambiar lo que dijo.':'It has {n} characters and a video reads well up to {m}. Choose a shorter one: we never trim it, so as not to change what was said.','Confirma que es real y que está entera.':'Confirm that it is real and complete.','Falta el permiso de quien la escribió.':'Permission from whoever wrote it is missing.'});
   const canvas=(w,h)=>{const c=doc.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 
   /* ───────── fotos ───────── */
@@ -67,7 +72,7 @@
     const g=x.createLinearGradient(0,S.H*.42,0,S.H);g.addColorStop(0,'rgba(10,7,4,0)');g.addColorStop(.5,`rgba(10,7,4,${.62*a})`);g.addColorStop(1,`rgba(10,7,4,${.86*a})`);x.fillStyle=g;x.fillRect(0,S.H*.42,S.W,S.H*.58)}
   function label(x,S,d,a,rise=1){
     a*=leave(S);if(a<=0||!d.name)return;const m=safe(S),max=(S.format==='horizontal'?S.W*.31:S.W-m.l-m.r),f=fit(x,S,d.name,max,(S.format==='horizontal'?104:128)*S.u,3),lh=f.s*S.font.lh;
-    x.save();x.globalAlpha=a;x.textBaseline='alphabetic';x.textAlign='left';const note=d.own?'':'Imagen orientativa',tall=(note?52:0)*S.u+(d.price?86*S.u:0)+(f.lines.length-1)*lh+f.s*.8;
+    x.save();x.globalAlpha=a;x.textBaseline='alphabetic';x.textAlign='left';const note=d.own?'':T('Imagen orientativa',null,S.lang),tall=(note?52:0)*S.u+(d.price?86*S.u:0)+(f.lines.length-1)*lh+f.s*.8;
     /* el plato visto de frente ocupa la parte baja: su nombre va arriba, y no tapa la comida */
     let y=(d.front?m.t+tall:S.H-m.b)+(1-out(rise))*46*S.u;
     x.fillStyle='#fff';if(note){x.font=small(S,30);x.fillText(note,m.l,y);y-=52*S.u}
@@ -86,17 +91,17 @@
 
   /* ───────── escena ───────── */
   const lengthOf=(tpl,n)=>TEMPLATES[tpl].each*(['turno','paseo','dentro'].includes(tpl)?n:1),END=2.2;
-  const canUse=(tpl,dishes)=>{const T=TEMPLATES[tpl];if(dishes.length<T.min)return T.min===1?'Elige al menos un plato.':`Elige ${T.max===2?'dos fotos':'al menos dos platos'}.`;if(T.top&&!dishes[0].top)return 'Este efecto necesita una foto sin fondo y hecha desde arriba. Elige otro plato u otro movimiento.';return ''};
+  const canUse=(tpl,dishes)=>{const E=TEMPLATES[tpl];if(dishes.length<E.min)return T(E.min===1?'Elige al menos un plato.':E.max===2?'Elige dos fotos.':'Elige al menos dos platos.');if(E.top&&!dishes[0].top)return T('Este efecto necesita una foto sin fondo y hecha desde arriba. Elige otro plato u otro movimiento.');return ''};
   /* un valor desconocido vuelve siempre a lo seguro */
   const pick=(set,k,d)=>Object.hasOwn(set,k||'')?k:d;
   async function prepare(o){
     o={...o,format:pick(FORMATS,o.format,'vertical'),table:pick(TABLES,o.table,'madera'),font:pick(FONTS,o.font,'rotunda'),template:pick(TEMPLATES,o.template,'trailer')};
-    const F=FORMATS[o.format],k=o.scale||1,W=Math.round(F.w*k),H=Math.round(F.h*k),u=Math.min(W,H)/1080,T=TABLES[o.table];
-    const S={W,H,u,format:o.format,tpl:o.template,brand:txt(o.brand),closing:txt(o.closing),accent:/^#[0-9a-f]{6}$/i.test(o.accent||'')?o.accent:'#ffce7a',font:{...FONTS[o.font]},tags:(o.tags||[]).map(txt),logo:null,now:0};
+    const F=FORMATS[o.format],k=o.scale||1,W=Math.round(F.w*k),H=Math.round(F.h*k),u=Math.min(W,H)/1080,board=TABLES[o.table];
+    const S={W,H,u,format:o.format,tpl:o.template,brand:txt(o.brand),closing:txt(o.closing),accent:/^#[0-9a-f]{6}$/i.test(o.accent||'')?o.accent:'#ffce7a',font:{...FONTS[o.font]},tags:(o.tags||[]).map(txt),logo:null,now:0,lang:['es','en'].includes(o.lang)?o.lang:I.lang()};
     if(o.font==='marca'&&txt(o.brandFont)){const n=txt(o.brandFont).replace(/["\\]/g,'');S.font.css=`"${n}",Georgia,serif`;S.font.load=`"${n}"`}
     await letters();await Promise.race([Promise.all([S.font.load&&`${S.font.w} 80px ${S.font.load}`,'500 40px "Instrument Sans"'].filter(Boolean).map(f=>doc.fonts.load(f).catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]);
     if(o.logo)S.logo=await image(o.logo).catch(()=>null);
-    const table=await image(T.src),vignette=canvas(W,H);{const x=vignette.getContext('2d'),g=x.createRadialGradient(W/2,H*.44,Math.min(W,H)*.5,W/2,H*.44,Math.hypot(W,H)*.56);g.addColorStop(0,'rgba(8,5,3,0)');g.addColorStop(1,`rgba(8,5,3,${T.ink?.26:.5})`);x.fillStyle=g;x.fillRect(0,0,W,H)}
+    const table=await image(board.src),vignette=canvas(W,H);{const x=vignette.getContext('2d'),g=x.createRadialGradient(W/2,H*.44,Math.min(W,H)*.5,W/2,H*.44,Math.hypot(W,H)*.56);g.addColorStop(0,'rgba(8,5,3,0)');g.addColorStop(1,`rgba(8,5,3,${board.ink?.26:.5})`);x.fillStyle=g;x.fillRect(0,0,W,H)}
     S.vignette=vignette;S.table=canvas(W,H);{const x=S.table.getContext('2d');x.imageSmoothingQuality='high';if(H>W*1.2){x.translate(W/2,H/2);x.rotate(Math.PI/2);x.translate(-H/2,-W/2);cover(x,table,H,W)}else cover(x,table,W,H)}
     S.center=S.format==='horizontal'&&o.template!=='cambio'&&!o.review?.text?[.68,.5]:[.5,S.format==='vertical'?.395:.42];
     S.props=[];if(S.format!=='cuadrado')for(const [f,x,y,s,r] of S.format==='horizontal'?[['cenital-cubiertos',.43,.5,.62,0],['cenital-vela-encendida',.965,.1,.3,0]]:[['cenital-vela-encendida',.9,.07,.27,0]]){const i=await image(G+f+'.webp').catch(()=>null);if(i){const q={x:0,y:0,w:i.naturalWidth,h:i.naturalHeight};S.props.push({l:dishLayer(i,q,s*Math.min(W,H)*(f.endsWith('cubiertos')?1:1),u),x,y,r})}}
@@ -164,7 +169,7 @@
       const N=S.format==='horizontal'?36:24,w=S.W/N,L=S.pair??=[0,1].map(k=>{const c=canvas(S.W,S.H),m=c.getContext('2d');place(m,S,S.dishes[k]);vig(m,S);return c}),turn=io(seg(t,1.1,2.3)),z=1+t*.008;
       x.save();x.translate(S.W/2,S.H/2);x.scale(z,z);x.translate(-S.W/2,-S.H/2);x.drawImage(L[0],0,0);
       for(let i=0;i<N;i++){const p=clamp(turn*1.7-i/N*.7);if(p<=0)continue;const s=p*w;x.drawImage(L[1],i*w,0,s,S.H,i*w,0,s+.6,S.H);if(p<1){const g=x.createLinearGradient(i*w,0,i*w+w,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(clamp(p,.01,.99),`rgba(255,255,255,${.2*Math.sin(Math.PI*p)})`);g.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=g;x.fillRect(i*w,0,w+.6,S.H)}}
-      x.restore();const k=turn>.5?1:0,a=k?seg(t,1.75,2.2):Math.min(seg(t,.15,.5),1-seg(t,1.35,1.65));shade(x,S,Math.max(a,seg(t,.15,.5)*.8));label(x,S,{name:S.tags[k]||(k?'Después':'Antes'),price:'',own:S.dishes[k].own,front:false},a,k?seg(t,1.75,2.4):seg(t,.15,.7));
+      x.restore();const k=turn>.5?1:0,a=k?seg(t,1.75,2.2):Math.min(seg(t,.15,.5),1-seg(t,1.35,1.65));shade(x,S,Math.max(a,seg(t,.15,.5)*.8));label(x,S,{name:S.tags[k]||T(k?'Después':'Antes',null,S.lang),price:'',own:S.dishes[k].own,front:false},a,k?seg(t,1.75,2.4):seg(t,.15,.7));
     }};
 
   /* ───────── La Reseña en Escena ───────── */
@@ -197,11 +202,11 @@
     for(const g of R.pages){if(t<g.start||t>=g.end)continue;const off=seg(t,g.end-.28,g.end);x.save();x.font=`${S.font.w} ${g.size}px ${S.font.css}`;x.fillStyle='#fff';x.textBaseline='alphabetic';x.textAlign='left';
       for(const q of g.items){const s=spring(t-q.t),a=seg(t,q.t,q.t+.1)*(1-off);if(a<=0)continue;x.globalAlpha=a;x.fillText(q.w,q.x,q.y-(1-s)*150*S.u-off*40*S.u)}x.restore()}
     const a=seg(t,R.reveal+.2,R.reveal+.8)*leave(S);if(a>0){shade(x,S,a);const m=safe(S);x.save();x.globalAlpha=a;x.textAlign='left';let y=S.H-m.b;x.fillStyle='rgba(255,255,255,.9)';x.font=small(S,40);
-      if(!S.dishes[0].own){x.font=small(S,30);x.fillText('Imagen orientativa',m.l,y);y-=54*S.u;x.font=small(S,40)}if(R.source){x.fillText(R.source==='En persona'?'Nos lo dijo en persona':R.source==='Libro de visitas'?'En nuestro libro de visitas':`Reseña en ${R.source}`,m.l,y);y-=62*S.u}
-      const f=fit(x,S,R.author||'Un cliente',S.W-m.l-m.r,120*S.u,2);x.fillStyle='#fff';x.font=`${S.font.w} ${f.s}px ${S.font.css}`;f.lines.slice().reverse().forEach((l,i)=>x.fillText(l,m.l,y-i*f.s*S.font.lh));x.restore()}
+      if(!S.dishes[0].own){x.font=small(S,30);x.fillText(T('Imagen orientativa',null,S.lang),m.l,y);y-=54*S.u;x.font=small(S,40)}if(R.source){x.fillText(R.source==='En persona'?T('Nos lo dijo en persona',null,S.lang):R.source==='Libro de visitas'?T('En nuestro libro de visitas',null,S.lang):T('Reseña en {s}',{s:R.source},S.lang),m.l,y);y-=62*S.u}
+      const f=fit(x,S,R.author||T('Un cliente',null,S.lang),S.W-m.l-m.r,120*S.u,2);x.fillStyle='#fff';x.font=`${S.font.w} ${f.s}px ${S.font.css}`;f.lines.slice().reverse().forEach((l,i)=>x.fillText(l,m.l,y-i*f.s*S.font.lh));x.restore()}
   };
   /* longitud, que sea real y permiso de quien la escribió: sin las tres cosas no hay vídeo */
-  function reviewProblem(r){const t=txt(r?.text);if(!t)return 'Pega la reseña.';if(t.length>REVIEW_MAX)return `Tiene ${t.length} letras y en un vídeo se leen bien ${REVIEW_MAX}. Elige otra más corta: no la recortamos para no cambiar lo que dijo.`;if(!r.real)return 'Confirma que es real y que está entera.';if(!r.permission)return 'Falta el permiso de quien la escribió.';return ''}
+  function reviewProblem(r){const t=txt(r?.text);if(!t)return T('Pega la reseña.');if(t.length>REVIEW_MAX)return T('Tiene {n} letras y en un vídeo se leen bien {m}. Elige otra más corta: no la recortamos para no cambiar lo que dijo.',{n:t.length,m:REVIEW_MAX});if(!r.real)return T('Confirma que es real y que está entera.');if(!r.permission)return T('Falta el permiso de quien la escribió.');return ''}
 
   function paint(x,S,t){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle='#0c0805';x.fillRect(0,0,S.W,S.H);t=clamp(t,0,S.duration);S.now=t;
     PAINT[S.review?'resena':S.tpl](x,S,Math.min(t,S.body));if(S.duration>S.body)closing(x,S,seg(t,S.body-.1,S.body+.45))}
@@ -238,7 +243,7 @@
     onProgress?.(1);return {blob:new Blob([bytes],{type:'video/mp4'}),width:S.W,height:S.H,duration:S.duration,frames:S.frames}}finally{free(S)}
   }
   const slug=s=>txt(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
-  const fileName=o=>[slug(o.brand),o.review?.text?'resena':slug(o.dishes?.[0]?.name),o.format].filter(Boolean).join('-')+'.mp4';
+  const fileName=o=>[slug(o.brand),o.review?.text?(o.lang==='en'?'review':'resena'):slug(o.dishes?.[0]?.name),o.format].filter(Boolean).join('-')+'.mp4';
   /* el servidor decide; cualquier duda, apagado */
   let asked=null;const serverOn=()=>asked??=root.fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'video-status'})}).then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
   root.VideoPlatos=Object.freeze({FORMATS,TABLES,TEMPLATES,FONTS,SOURCES,REVIEW_MAX,FPS,prepare,paint,free,make,support,canUse,reviewProblem,pagesOf,look,image,fileName,serverOn,txt});

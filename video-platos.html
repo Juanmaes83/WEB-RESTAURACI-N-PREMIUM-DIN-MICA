@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Vídeo de tus platos · ensayo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&display=swap">
 <style>
-body{margin:0;background:#f7f3eb;color:#17140f;font:16px/1.4 system-ui,sans-serif}
+/* los colores y la letra del Studio (styles-v4.css) */
+:root{--studio-bg:#f3efe6;--studio-ink:#151512;--studio-line:#d6cfc1;--studio-muted:#767168;--serif:Italiana,Georgia,serif}
+body{margin:0;background:var(--studio-bg);color:var(--studio-ink);font:16px/1.4 system-ui,sans-serif}
 #gate{padding:24px}
 main{max-width:1180px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 64px}main[hidden]{display:none}
-h1{font:600 clamp(26px,4vw,38px)/1.1 system-ui,sans-serif;margin:0 0 8px;text-wrap:balance}main>p{margin:0 0 20px;max-width:62ch}
+h1{font:400 clamp(30px,4.6vw,46px)/1.05 var(--serif);margin:0 0 8px;text-wrap:balance}main>p{margin:0 0 20px;max-width:62ch}
 </style>
 </head>
 <body>
@@ -17,7 +20,8 @@ h1{font:600 clamp(26px,4vw,38px)/1.1 system-ui,sans-serif;margin:0 0 8px;text-wr
      DORMIDA: solo se enseña si /api/quotes responde video-status enabled:true (VIDEO_PLATOS_TEST=1, nunca en Producción).
      Todo ocurre en el navegador: no se envía ni se guarda nada. Ver docs/VIDEO-DE-PLATOS.md -->
 <div id="gate" role="status">Cargando…</div>
-<main class="vps-page" hidden><h1>Vídeo de tus platos</h1><p>Ensayo con una carta inventada. El vídeo se crea en tu dispositivo y no se sube a ningún sitio.</p><div id="ui"></div></main>
+<main class="vps-page" hidden><h1></h1><p></p><div id="ui"></div></main>
+<script src="./dos-idiomas.js"></script>
 <script src="./video-platos-mp4.js"></script>
 <script src="./video-platos.js"></script>
 <script src="./video-platos-studio.js"></script>
@@ -26,12 +30,15 @@ const L='assets/biblioteca/',D=(id,name,price,image)=>({id,name,price,image:imag
 /* carta FICTICIA: nombres y precios inventados; las fotos son de la biblioteca y por eso salen como orientativas */
 window.VIDEO_DEMO={brand:{name:'Casa Ficticia',fontDisplay:'Georgia'},dishes:[
   D('v1','Merluza en salsa verde','21 €','pescados/merluza-verde'),D('v2','Burrata con tomate','12,50 €','ensaladas/burrata-tomate'),D('v3','Rabo de toro estofado','19 €','carnes/rabo-toro'),D('v4','Tarta de queso','6,50 €','postres/tarta-queso'),
-  D('v5','Tortilla de patatas','11 €','tapas/tortilla-patatas'),D('v6','Croquetas de jamón','9 €','tapas/croquetas-jamon'),D('v7','Hamburguesa con queso','14 €','momentos-antojo/hamburguesa-entera'),D('v8','Hamburguesa, último trozo','','momentos-antojo/hamburguesa-ultimo-trozo'),D('v9','Fruta de la semana','','')]};
+  D('v5','Tortilla de patatas','11 €','tapas/tortilla-patatas'),D('v6','Croquetas de jamón','9 €','tapas/croquetas-jamon'),D('v7','Hamburguesa con queso','14 €','momentos-antojo/hamburguesa-entera'),D('v8','Hamburguesa, último trozo','','momentos-antojo/hamburguesa-ultimo-trozo'),D('v9','Fruta de la semana','','')],
+  i18n:{en:{dishes:Object.fromEntries(['Hake in green sauce','Burrata with tomatoes','Slow-cooked oxtail','Cheesecake','Spanish omelette','Ham croquettes','Cheeseburger','Burger, last bite','Fruit of the week'].map((name,i)=>['v'+(i+1),{name}]))}}};
 (async()=>{
+  const I=RestaurantIdiomas;I.add({'Ensayo con una carta inventada. El vídeo se crea en tu dispositivo y no se sube a ningún sitio.':'Rehearsal with an invented menu. The video is created on your device and is not uploaded anywhere.','Ensayo interno: no disponible en este entorno.':'Internal rehearsal: not available in this environment.'});
+  const words=()=>{const h=document.querySelector('main h1');if(!h)return;h.textContent=document.title=I.t('Vídeo de tus platos');document.querySelector('main>p').textContent=I.t('Ensayo con una carta inventada. El vídeo se crea en tu dispositivo y no se sube a ningún sitio.')};words();I.onChange(words);
   const gate=document.getElementById('gate'),main=document.querySelector('main'),root=document.documentElement;
   /* aquí se pregunta también en localhost; cualquier error → apagado */
-  if(!(await VideoPlatos.serverOn())){main.remove();gate.textContent='Ensayo interno: no disponible en este entorno.';root.dataset.video='asleep';return}
-  gate.remove();main.hidden=false;window.videoUI=RestaurantVideoStudio.mount(document.getElementById('ui'),{project:()=>window.VIDEO_DEMO});await window.videoUI.refresh();root.dataset.video='awake';
+  if(!(await VideoPlatos.serverOn())){main.remove();gate.textContent=I.t('Ensayo interno: no disponible en este entorno.');root.dataset.video='asleep';return}
+  gate.remove();main.prepend(I.picker());main.hidden=false;window.videoUI=RestaurantVideoStudio.mount(document.getElementById('ui'),{project:()=>window.VIDEO_DEMO});await window.videoUI.refresh();root.dataset.video='awake';
 })();
 </script>
 </body>

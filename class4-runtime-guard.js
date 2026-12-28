@@ -72,8 +72,11 @@
        progressive guard runs. Never impose an artificial timeout on them. */
     if(existing)return Promise.resolve(existing);
     if(loaded.has(src))return loaded.get(src);
-    const p=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.dataset[attr]='1';s.onload=()=>{s.dataset.loaded='1';resolve(s)};s.onerror=()=>reject(new Error('Failed to load '+src));document.body.appendChild(s)});
-    loaded.set(src,p);return p;
+    /* Un corte de red de un instante no puede dejar una pieza sin cargar hasta que se recargue la página (28/12): se
+       reintenta una vez y, si vuelve a fallar, no se guarda el fallo, para que la siguiente petición lo pida de nuevo. */
+    const once=()=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.dataset[attr]='1';s.onload=()=>{s.dataset.loaded='1';resolve(s)};s.onerror=()=>{s.remove();reject(new Error('Failed to load '+src))};document.body.appendChild(s)});
+    const p=once().catch(()=>new Promise(r=>setTimeout(r,500)).then(once));
+    loaded.set(src,p);p.catch(()=>loaded.delete(src));return p;
   };
   const style=(href,key)=>{if([...document.styleSheets].some(s=>s.href&&s.href.split('/').pop()===href)||document.querySelector(`link[data-${key}]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset[key.replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]='1';document.head.appendChild(l)};
   const chain=async list=>{for(const src of list)await script(src)};
@@ -677,7 +680,7 @@
     const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'video-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
-    await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
+    await script('dos-idiomas.js','idiomasRuntime');await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
     await script('video-platos-studio.js','videoStudioRuntime');
   })().catch(()=>{videoStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadVideoStudio()},true);
