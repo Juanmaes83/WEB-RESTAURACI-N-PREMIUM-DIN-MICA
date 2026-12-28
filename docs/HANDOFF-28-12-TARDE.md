@@ -2,6 +2,8 @@
 
 **Empieza aquí.** Para continuar Food Studio desde otra cuenta de Claude Code. Es el relevo más reciente; sustituye a los anteriores en lo que choque.
 
+El prompt completo para pegar, con todos los lotes, bloques y fases, está en [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
+
 ## 1. Estado en una tabla
 
 `main` está en `7ab8b9d`. Todo lo de abajo está **subido a GitHub**, en ramas propias, en borrador y dormido.
