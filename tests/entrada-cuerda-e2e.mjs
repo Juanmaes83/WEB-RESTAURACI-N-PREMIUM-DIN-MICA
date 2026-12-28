@@ -138,13 +138,14 @@ const parts={
     await ok('cuerda · todas las fotos llegan a verse, también las del final',async()=>{await page.evaluate(()=>{const s=document.querySelector('.lc-scroll');s.scrollLeft=s.scrollWidth});await page.waitForFunction(()=>{const l=[...document.querySelectorAll('.lc-pic img')];return l.length>=5&&l.every(i=>i.complete&&i.naturalWidth>0)},null,{timeout:10000});await page.evaluate(()=>{document.querySelector('.lc-scroll').scrollLeft=0});await sleep(300)});
     await ok('cuerda · cada foto cuelga de la cuerda, no a su lado',async()=>{for(const li of await page.locator('.lc-item').all()){
       await li.evaluate(n=>n.querySelector('button').scrollIntoView({block:'nearest',inline:'center'}));
-      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
-      const d=await li.evaluate(n=>{
+      /* la cuerda se redibuja al moverse la lista: en un equipo lento tarda más de dos fotogramas. Se espera hasta tres segundos */
+      const gap=()=>li.evaluate(n=>{
         const c=document.querySelector('.lc-rope'),r=c.getBoundingClientRect(),p=n.getBoundingClientRect();
         const k=c.width/r.width,x=Math.round((p.left-r.left)*k),px=c.getContext('2d').getImageData(x,0,1,c.height).data;
         const ys=[];for(let y=0;y<c.height;y++)if(px[y*4+3]>235)ys.push(y);
-        return Math.abs((ys[0]+ys.at(-1))/2/k-(p.top-r.top));
+        return ys.length?Math.abs((ys[0]+ys.at(-1))/2/k-(p.top-r.top)):1e3;
       });
+      let d=1e3;for(let i=0;i<30;i++){await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));d=await gap();if(d<6)break;await sleep(100)}
       assert.ok(d<6,String(d));
     }
     await page.evaluate(()=>document.querySelector('.lc-scroll').scrollLeft=0)});
