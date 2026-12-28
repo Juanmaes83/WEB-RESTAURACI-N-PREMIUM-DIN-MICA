@@ -19,9 +19,10 @@ import {logFailure} from './stripe-errors.mjs';
 import {supabaseUser,supabaseBillingStore} from './billing-store-supabase.mjs';
 import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
+import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
-import {movilService,movilEnabled,uploadSigner,publisher} from './movil.mjs';
+import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
 const env=k=>process.env[k];
@@ -77,6 +78,8 @@ export async function quotes(req,res){
     if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:env('M07_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
+    if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled()});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled()});
@@ -96,11 +99,11 @@ export async function quotes(req,res){
     if(['qr','call','table','club-join'].includes(p.body.action)&&!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
     /* M06 · alta al club desde el QR (26/12): con CLUB_ALTA_QR_TEST (nunca en Producción) el salto la ofrece; si no, igual que hoy */
     if(p.body.action==='qr'){const r=await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId);
-      return send(res,r.ok&&clubJoinEnabled()?{...r,club:{join:true}}:r)}
+      return send(res,{...r,...(r.ok&&clubJoinEnabled()?{club:{join:true}}:{}),...(r.ok&&sumillerEnabled()?{sumiller:true}:{})})}
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
-    if(p.body.action==='table')return send(res,await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId));
+    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled()?{...r,sumiller:true}:r)}
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled()});
     if(p.body.action==='salaCarta')return send(res,salaEnabled()?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
@@ -125,6 +128,8 @@ export async function quotes(req,res){
     /* La Entrada y La Cuerda de la Casa (28/12, lote B): dormidas salvo ENTRADA_CUERDA_TEST, nunca en Producción */
     /* El tocadiscos de las noches (28/12, lote F): dormido salvo TOCADISCOS_TEST, nunca en Producción */
     if(p.body.action==='disco-status')return send(res,{status:200,ok:true,enabled:tocadiscosEnabled()});
+    /* El pasillo de los recuerdos (28/12): dormido salvo PASILLO_TEST, nunca en Producción */
+    if(p.body.action==='pasillo-status')return send(res,{status:200,ok:true,enabled:pasilloEnabled()});
     /* La rueda de los años (28/12, lote F): dormida salvo RUEDA_TEST, nunca en Producción */
     if(p.body.action==='rueda-status')return send(res,{status:200,ok:true,enabled:ruedaEnabled()});
     if(p.body.action==='entrada-status')return send(res,{status:200,ok:true,enabled:entradaCuerdaEnabled()});
@@ -269,6 +274,7 @@ export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_EN
 export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const katanaEnabled=(e=process.env)=>e.KATANA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const tocadiscosEnabled=(e=process.env)=>e.TOCADISCOS_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const pasilloEnabled=(e=process.env)=>e.PASILLO_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const ruedaEnabled=(e=process.env)=>e.RUEDA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const entradaCuerdaEnabled=(e=process.env)=>e.ENTRADA_CUERDA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const tallerEnabled=(e=process.env)=>e.TALLER_TEST==='1'&&e.VERCEL_ENV==='preview';
@@ -294,7 +300,7 @@ export async function kitchen(req,res){
     if(String(p.body.action||'').startsWith('movil-')){
       if(!movilEnabled())return send(res,{status:404,ok:false,reason:'movil'});
       const url=serverSupabaseUrl(),b=p.body;
-      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),
+      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(),
         team:(u,x)=>kitchenService({rpc:p.rpc,restaurantId:b.restaurantId,sites:[]}).team(u,x)}).handle(user,req.headers.authorization,b));
     }
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.

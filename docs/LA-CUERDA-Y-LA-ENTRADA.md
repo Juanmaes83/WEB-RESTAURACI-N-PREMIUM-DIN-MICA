@@ -8,7 +8,7 @@
 
 ### La entrada
 - **Se rasga de verdad.** Al tirar del resguardo a lo largo del troquel, los puentes de papel ceden uno a uno y asoma la fibra. Soltar antes de la mitad lo devuelve a su sitio. Pasada la mitad, espera al servidor a medio rasgar: si dice que sí, cae, rebota y se queda en la mesa; si dice que no, vuelve y se explica. También vale un toque, el botón o Intro.
-- **Seis papeles**, hechos en Blender: algodón, kraft, cartulina negra, lino, verjurado y pergamino. Tres troqueles (agujeros, rayas, sierra) y tres letras (cartel, clásica, a mano).
+- **Seis papeles que se notan**, con relieve y fibras propias y luz rasante (rehechos el 28/12: Juan no apreciaba las texturas): algodón, kraft, cartulina negra, lino, verjurado y pergamino. Tres troqueles (agujeros, rayas, sierra) y tres letras (cartel, clásica, a mano).
 - **Todo se lee.** Cada papel lleva apuntada su luminancia medida y las pruebas exigen 4,5 a 1 en todas las tintas. Si el local usa su color de marca, se oscurece o aclara lo justo para llegar.
 - **Se personaliza en Studio → Reservas → «La entrada de tus reservas»**, con la entrada de verdad al lado: papel, troquel, letra, foto o color en el nombre, color de los títulos, logotipo, línea de arriba, mensaje y qué datos se ven. Guarda `modules.entrada`: se deshace, se guarda y se publica con lo demás.
 - **`reservar.html` usa ese mismo aspecto.** Sale de lo último publicado, por la candidata `restaurant_ticket.sql`. El servidor solo deja pasar campos conocidos y cortos. El logotipo subido todavía no llega a esa página: sale el nombre.
@@ -58,7 +58,7 @@ Los recuerdos que el local ya tiene (CLASS 23) cuelgan con pinzas de una cuerda 
 |---|---|
 | La cuerda con fotos | Idea propia de Juan, de otra web suya. Rehecha aquí desde cero y sin three.js |
 | La foto dentro del nombre y el resguardo que se corta | Vistos en una pieza sin licencia. Se entendió la mecánica y se rehízo. **No se copió código ni imágenes** |
-| Cuerda, pinza, clavo, papel y pared | Propios, hechos en 3D con Blender. Sin IA. Ver [procedencia](../assets/biblioteca/entrada-cuerda/PROVENANCE.md) |
+| Cuerda, pinza, clavo, papeles y pared | Propios: 3D con Blender, y relieve calculado en los papeles y la pared. Sin IA. Ver [procedencia](../assets/biblioteca/entrada-cuerda/PROVENANCE.md) |
 | Fotos del ensayo | Biblioteca de la plataforma |
 
 ## Cómo se enciende
@@ -73,7 +73,7 @@ Los recuerdos que el local ya tiene (CLASS 23) cuelgan con pinzas de una cuerda 
 | `entrada-cuerda-web.js` | Enganches con reservas, recuerdos y Studio |
 | `entrada-cuerda.html` | Página de ensayo |
 | `class4-runtime-guard.js`, `class23-memories-engine.js`, `reservar.mjs`, `server/commerce-http.mjs` | Cambios mínimos, todos sumados |
-| `tools/cuerda-pinza-papel.blender.py`, `tools/papeles-entrada.blender.py`, `tools/papel-repetible.py` | Rehacer los materiales |
+| `tools/texturas-relieve.py`, `tools/cuerda-pinza-papel.blender.py`, `tools/papeles-entrada.blender.py`, `tools/papel-repetible.py` | Rehacer los materiales |
 
 ## Pruebas
 `node --import ./tests/support/local-resources.mjs tests/entrada-cuerda-e2e.mjs [datos|entrada|cuerda|reservar|web|studio]`, con `MOTOR=webkit` para el motor de Safari. En GitHub, `.github/workflows/entrada-cuerda.yml`.

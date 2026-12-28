@@ -2,7 +2,7 @@
    Cada cambio se guarda primero en el móvil y después se envía. Si no hay conexión, se queda y se reintenta; si se
    repite el envío, lleva el mismo identificador y el servidor no lo aplica dos veces. Nada se descarta sin decirlo:
    un cambio acaba guardado, esperando, en conflicto (tú eliges) o rechazado con su motivo. */
-const ID=c=>[c.k,c.id??'',c.f??''].join('|'),MAX=60,BYTES=18000;   /* el servidor no acepta envíos de más de 32 KB */
+const WHOLE=c=>c.k==='plato'||c.k==='vino',ID=c=>[c.k,c.id??'',c.f??''].join('|'),MAX=60,BYTES=18000;   /* el servidor no acepta envíos de más de 32 KB */
 export function createQueue({D,key,send,project='',role='',store=globalThis.localStorage,onChange=()=>{},uuid=()=>crypto.randomUUID(),delay=700,later=(f,ms)=>setTimeout(f,ms),clear=t=>clearTimeout(t)}){
   let base=null,version=0,sending=null,pending=[],clash=[],rejected=[],status='guardado',busy=false,tries=0,timer=null,kept=true,view=null,stopped=false;
   try{const s=JSON.parse(store.getItem(key)||'null');if(s){sending=s.sending||null;pending=s.pending||[];clash=s.clash||[];rejected=s.rejected||[]}}catch{}
@@ -15,21 +15,21 @@ export function createQueue({D,key,send,project='',role='',store=globalThis.loca
   /* lo que ve la persona: lo guardado más lo que aún no ha salido */
   function current(){
     if(!base)return null;if(view)return view;const v=JSON.parse(JSON.stringify(base));
-    for(const c of [...(sending?.changes||[]),...pending]){if(c.k.startsWith('plato')&&!(c.k==='plato'&&c.v)&&D.read(v,c)===null)continue;D.apply(v,c)}
+    for(const c of [...(sending?.changes||[]),...pending]){if(/^(plato|vino)/.test(c.k)&&!(WHOLE(c)&&c.v)&&D.read(v,c)===null)continue;D.apply(v,c)}
     return view=v;
   }
   /* un mismo dato tocado dos veces es un solo cambio: el primer «antes» y el último «después» */
   function merge(list,c){
-    if(c.k==='plato'&&c.v===null){const added=list.some(x=>x.k==='plato'&&x.id===c.id&&x.v);list=list.filter(x=>!(x.id===c.id&&x.k.startsWith('plato')));return added?list:[...list,c]}
+    if(WHOLE(c)&&c.v===null){const added=list.some(x=>x.k===c.k&&x.id===c.id&&x.v);list=list.filter(x=>!(x.id===c.id&&x.k.startsWith(c.k)));return added?list:[...list,c]}
     const i=list.findIndex(x=>ID(x)===ID(c));if(i<0)return [...list,c];
     const next={...c,was:list[i].was},out=[...list];if(D.same(next.v,next.was))out.splice(i,1);else out[i]=next;return out;
   }
   const schedule=ms=>{if(stopped)return;clear(timer);timer=later(()=>{timer=null;flush()},ms)};
   /* devuelve '' si entra, o el motivo por el que no. `was` es lo que la persona tenía delante: si ya no es eso, elige ella */
   function edit(change){
-    const now=current();if(!now)return 'cargando';
+    let now=current();if(!now)return 'cargando';
     let c={...change,was:'was' in change?change.was:D.read(now,change)};
-    if(c.k==='plato'&&c.v===null){pending=pending.filter(x=>!(x.id===c.id&&x.k.startsWith('plato.')));view=null;c.was=D.read(current(),c)}
+    if(WHOLE(c)&&c.v===null){pending=pending.filter(x=>!(x.id===c.id&&x.k.startsWith(c.k+'.')));view=null;now=current();c.was=D.read(now,c)}   /* se compara con lo mismo que se acaba de limpiar: si no, choca consigo mismo (28/12) */
     const r=D.plan(now,[c],{role,recent:true,project});
     if(r.status===409){const x=r.conflicts[0];clash=[...clash.filter(y=>ID(y)!==ID(c)),{...c,theirs:x.theirs,gone:!!x.gone}];persist();tell(waiting()?status:'conflicto');return ''}
     if(!r.ok)return r.reason;

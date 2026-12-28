@@ -693,10 +693,13 @@ let consoleErrors=[];
   check('escritorio · con el diálogo arriba, el plano cabe hasta la terraza',fit.bottom<=fit.vh-10&&fit.h>=300,JSON.stringify(fit));
   /* zona redonda: en el plano (SVG) y en 3D */
   await page.evaluate(k=>{const C=window.RestaurantStudioConfig,z=C.get(`${k}.plan.zones`).map(z=>z.id==='terraza'?{...z,shape:'round'}:z);C.set(`${k}.plan.zones`,z)},KEY);
-  await ready(page);await idle(page);await sleep(300);
+  await ready(page);await idle(page);
+  /* se espera a que el cambio llegue al plano: hasta entonces la vista 3D se vuelve a cerrar sola */
+  await page.waitForFunction(()=>document.querySelector('#reservations .rv-z.is-round[data-rv-zone-shape="terraza"] ellipse'),null,{timeout:10000}).catch(()=>{});await idle(page);
   const round=await page.evaluate(()=>{const g=document.querySelector('#reservations .rv-z[data-rv-zone-shape="terraza"]');return !!g?.querySelector('ellipse')&&g.classList.contains('is-round')});
   await page.locator('#reservations [data-rv-view="3d"]').click();
   await page.waitForFunction(()=>window.RestaurantReservations.state().three.mounted,null,{timeout:10000}).catch(()=>{});
+  await page.waitForFunction(()=>document.querySelector('#reservations .r3-zone[data-r3-zone="terraza"]'),null,{timeout:10000}).catch(()=>{});
   const round3d=await page.evaluate(()=>!!document.querySelector('#reservations .r3-zone.is-round[data-r3-zone="terraza"]'));
   check('zonas · una terraza redonda se dibuja redonda en el plano y en la vista 3D',round&&round3d);
   await page.locator('#reservations [data-rv-view="plan"]').click();

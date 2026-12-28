@@ -1,0 +1,39 @@
+/* Tu bodega desde el móvil (28/12/2026): del código o la etiqueta de una botella a una ficha SUGERIDA. Puro: sin red y sin página.
+   Nada de aquí se guarda solo: una persona lo revisa. El código dice qué producto es; la añada, casi nunca. Por eso
+   vino, añada, formato y código van siempre por separado, y el mismo código puede estar en varias añadas. Ver docs/TU-BODEGA-DESDE-EL-MOVIL.md */
+const txt=(v,n=80)=>String(v??'').replace(/[\u0000-\u001f<>]/g,' ').replace(/\s+/g,' ').trim().slice(0,n),plain=s=>String(s||'').normalize('NFD').replace(/(?![\u0303])[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase();
+/* prefijos 20-29 y 02/04: códigos internos de cada tienda; no identifican la botella fuera de ella */
+export const internal=g=>!!g&&g.length===13&&/^(2|0[24])/.test(g);
+export const FORMATS=Object.freeze([[18.7,'Benjamín · 18,7 cl'],[37.5,'Media · 37,5 cl'],[50,'50 cl'],[75,'Botella · 75 cl'],[100,'1 litro'],[150,'Mágnum · 1,5 l'],[300,'Doble mágnum · 3 l']]);
+export function format(raw){
+  const m=plain(raw).replace(/,/g,'.').match(/(\d+(?:\.\d+)?)\s*(cl|ml|l|litros?|ltr)\b/);if(!m)return null;const v=+m[1]*(m[2]==='ml'?.1:m[2]==='cl'?1:100);
+  const f=FORMATS.find(([c])=>Math.abs(c-v)<=c*.02);return f?f[0]:v>=10&&v<=1500?Math.round(v*10)/10:null;
+}
+const YEAR=new Date().getFullYear();
+export const vintage=(raw,now=YEAR)=>{const l=[...String(raw||'').matchAll(/(?<!\d)(19[5-9]\d|20\d\d)(?!\d)/g)].map(m=>+m[1]).filter(y=>y<=now);return l.length?String(Math.max(...l)):''};
+const TYPES=[['espumoso',/\b(cavas?|champagne|champan|corpinnat|espumosos?|sparkling|prosecco|cremant|brut(?: nature)?|ancestral)\b/],['generoso',/\b(jerez|xeres|sherry|fino|manzanilla|amontillado|oloroso|palo cortado|montilla|vermut|vermouth|oporto|porto|madeira)\b/],['dulce',/\b(pedro ximenez|moscatel dulce|dulces?|vendimia tardia|late harvest|sauternes|tokaji|mistela|sweet wines?)\b/],['rosado',/\b(rosados?|roses?|clarete|rosato)\b/],['blanco',/\b(blancos?|blancs?|white|bianco|branco)\b/],['tinto',/\b(tintos?|rouges?|red|rosso|crianza|gran reserva|reserva|tinta)\b/],['cerveza',/\b(cervezas?|beers?|ipa|lager|stout|pilsen|biere)\b/]];
+const GRAPES=[['Tempranillo','tempranillo|tinta del pais|tinto fino|cencibel|ull de llebre|tinta de toro'],['Garnacha','garnacha(?: tinta)?|garnatxa|grenache'],['Garnacha blanca','garnacha blanca|garnatxa blanca'],['Mencía','mencia'],['Monastrell','monastrell|mourvedre'],['Bobal','bobal'],['Graciano','graciano'],['Cariñena','carinena|mazuelo|samso'],['Prieto Picudo','prieto picudo'],['Listán Negro','listan negro'],['Cabernet Sauvignon','cabernet sauvignon'],['Cabernet Franc','cabernet franc'],['Merlot','merlot'],['Syrah','syrah|shiraz'],['Pinot Noir','pinot noir'],['Petit Verdot','petit verdot'],['Malbec','malbec'],['Verdejo','verdejo'],['Albariño','albarino'],['Godello','godello'],['Viura','viura|macabeo'],['Treixadura','treixadura'],['Airén','airen'],['Xarel·lo','xarel.?lo'],['Parellada','parellada'],['Palomino','palomino'],['Pedro Ximénez','pedro ximenez'],['Moscatel','moscatel|muscat'],['Sauvignon Blanc','sauvignon blanc'],['Chardonnay','chardonnay'],['Riesling','riesling'],['Gewürztraminer','gewurztraminer'],['Hondarrabi Zuri','hondarrabi zuri']].map(([n,r])=>[n,new RegExp(`(?<![a-zñ])(?:${r})(?![a-zñ])`)]);
+/* denominaciones que se reconocen escritas en la etiqueta. No están todas: lo que falte lo escribe la persona */
+const DOS=['Rioja','Ribera del Duero','Rueda','Rías Baixas','Priorat','Penedès','Toro','Bierzo','Navarra','Somontano','Jumilla','Yecla','Alicante','Valencia','Utiel-Requena','La Mancha','Valdepeñas','Cariñena','Campo de Borja','Calatayud','Montsant','Empordà','Terra Alta','Costers del Segre','Cataluña','Ribeiro','Ribeira Sacra','Valdeorras','Monterrei','Cigales','Arlanza','León','Méntrida','Almansa','Manchuela','Bullas','Ribera del Guadiana','Vinos de Madrid','Getariako Txakolina','Bizkaiko Txakolina','Arabako Txakolina','Jerez-Xérès-Sherry','Manzanilla-Sanlúcar de Barrameda','Montilla-Moriles','Málaga','Condado de Huelva','Cava','Corpinnat','Binissalem','Pla i Llevant','Lanzarote','Tacoronte-Acentejo','Valle de la Orotava','Castilla y León','Tierra de Castilla','Champagne','Bordeaux','Bourgogne','Chablis','Sancerre','Chianti Classico','Barolo','Prosecco','Douro','Alentejo','Vinho Verde','Porto'].map(n=>[n,new RegExp(`(?<![a-zñ])${plain(n).replace(/[-\s·]+/g,'[-\\s]+')}(?![a-zñ])`)]).sort((a,b)=>b[0].length-a[0].length);
+const first=(L,s)=>L.find(([,re])=>re.test(s))?.[0]||'',grapes=s=>{let r=s;const o=[];for(const [n,re] of [...GRAPES].sort((a,b)=>b[0].length-a[0].length))if(re.test(r)){o.push([s.search(re),n]);r=r.replace(re,' ')}return o.sort((a,b)=>a[0]-b[0]).slice(0,4).map(x=>x[1]).join(', ')};
+/* uva → color, solo cuando la etiqueta no lo dice y la uva no deja dudas */
+const BLANCAS=/Verdejo|Albariño|Godello|Viura|Treixadura|Airén|Xarel|Parellada|Sauvignon Blanc|Chardonnay|Riesling|Gewürz|Hondarrabi|Garnacha blanca/;
+function typeOf(s,g){const t=first(TYPES,s);if(t)return t;if(!g)return '';const l=g.split(', ');return l.every(x=>BLANCAS.test(x))?'blanco':''}
+export function read(text){const s=plain(text),g=grapes(s);return {type:typeOf(s,g),do:first(DOS,s),grape:g,vintage:vintage(text),format:format(text)}}
+/* respuesta de Open Food Facts → ficha sugerida. Solo lo que viene; lo dudoso se queda vacío */
+export function fromOff(p){
+  if(!p||typeof p!=='object')return null;const tags=[...(Array.isArray(p.categories_tags)?p.categories_tags:[]),...(Array.isArray(p.labels_tags)?p.labels_tags:[])].map(t=>String(t).replace(/^\w\w:/,'').replace(/-/g,' ')).join(' · ');
+  const name=txt(p.product_name_es||p.product_name),brand=txt(String(p.brands||'').split(',')[0],60),all=[name,brand,tags,txt(p.generic_name_es||p.generic_name,200),txt(p.origins,120)].join(' · ');if(!name&&!brand)return null;
+  const r=read(all),drink=/\b(wines?|vinos?|vins?|beers?|cervezas?|sparkling|cava|champagnes?|alcoholic beverages|bebidas alcoholicas|sidras?|ciders?|vermouths?)\b/.test(plain(all));
+  /* la añada de un catálogo abierto puede ser de otra botella: se propone solo si está en el nombre, y siempre se pide confirmar */
+  return {name:name||brand,winery:name&&brand&&!plain(name).includes(plain(brand))?brand:'',type:r.type,do:r.do,grape:r.grape,vintage:vintage(name),format:format(p.quantity)||r.format,drink};
+}
+/* texto leído de la etiqueta → ficha sugerida. El nombre es la línea más grande que no sea otra cosa; `lines` = [{text,size,confidence}] */
+export function fromLabel(lines){
+  const L=(Array.isArray(lines)?lines:String(lines||'').split('\n').map(text=>({text,size:1}))).map(l=>({t:txt(l.text),z:+l.size||1,c:l.confidence??100})).filter(l=>l.t.replace(/[^\p{L}\d]/gu,'').length>=2),r=read(L.map(l=>l.t).join('\n'));
+  const NOISE=/\b(denominacion de origen|d\.?\s?o\.?(?:\s?c\.?\s?a?\.?)?|calificada|embotellad[oa]|producto de|product of|contiene|sulfit|alc|vol\b|\d+\s?%|cl\b|ml\b|elaborado|www|lote|r\.?e\.?)/,left=L.filter(l=>{const s=plain(l.t);return l.c>=45&&!NOISE.test(s)&&!/^\W*(19|20)\d\d\W*$/.test(l.t)&&(s.match(/[a-zñ]/g)||[]).length>=3&&!(r.do&&s.replace(/[^a-zñ]/g,'')===plain(r.do).replace(/[^a-zñ]/g,''))&&!/^\W*(?:(?:vino|crianza|gran|reserva|tinto|blanco|rosado|roble|joven|brut|nature|seco|dulce)\W*)+$/.test(s.replace(/(?:19|20)\d\d/g,''))});
+  const best=[...left].sort((a,b)=>b.z-a.z)[0];const winery=left.find(l=>l!==best&&/\b(bodegas?|vinedos|celler|cellers|chateau|domaine|cavas|adegas?|vinicola|marques|hermanos)\b/.test(plain(l.t)));
+  /* «LUNA / NUEVA»: un nombre partido en varios renglones de letra parecida es un solo nombre */
+  const k=left.indexOf(best),same=l=>l&&l!==winery&&l.z>=best.z*.8;let a=k,b=k;while(best&&b-a<2&&same(left[b+1]))b++;while(best&&b-a<2&&same(left[a-1]))a--;
+  return {name:txt((best?left.slice(a,b+1):[]).map(l=>l.t).join(' ').replace(/(?<!\d)(19|20)\d\d(?!\d)/g,'')),winery:txt(winery?.t,60),...r,drink:true};
+}

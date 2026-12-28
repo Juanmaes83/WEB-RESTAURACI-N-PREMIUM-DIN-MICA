@@ -1,0 +1,114 @@
+{
+ "fecha": "2026-12-28",
+ "lote": "El pasillo de los recuerdos",
+ "origen": "Render propio: pasillo modelado desde cero en tools/pasillo.blender.py (Blender 5.3 · Cycles), con la luz real de cada lámpara calculada sobre paredes, suelo, techo y marco; pasado a la web con tools/pasillo-capas.py",
+ "ia": false,
+ "terceros": "Ninguno",
+ "licencia": "Obra propia de la plataforma",
+ "piezas": {
+  "ext": {
+   "archivo": "ext.webp",
+   "ancho": 1024,
+   "alto": 1536,
+   "bytes": 421654,
+   "sha256": "defae58191e1d0bcea843f11e27ab738ca01a20f38bcbb439d9187a8c26121a6",
+   "es": "Pared exterior del pasillo con la luz de su cuadro",
+   "en": "Outer hall wall lit by its picture lamp",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/pasillo.blender.py"
+   }
+  },
+  "int": {
+   "archivo": "int.webp",
+   "ancho": 1024,
+   "alto": 1536,
+   "bytes": 431968,
+   "sha256": "981abc6a076570e5a256ec844a9a71754900633e119ee59c3ad5bd8360424999",
+   "es": "Pared interior del pasillo con la luz de su cuadro",
+   "en": "Inner hall wall lit by its picture lamp",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/pasillo.blender.py"
+   }
+  },
+  "ext0": {
+   "archivo": "ext0.webp",
+   "ancho": 512,
+   "alto": 768,
+   "bytes": 7132,
+   "sha256": "05233ccd7a7d03c8faf81f22f89118c2eef6ebae65eafd224bab5a3f5c169ba0",
+   "es": "Pared exterior del pasillo, a oscuras",
+   "en": "Outer hall wall, unlit",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/pasillo.blender.py"
+   }
+  },
+  "int0": {
+   "archivo": "int0.webp",
+   "ancho": 512,
+   "alto": 768,
+   "bytes": 6784,
+   "sha256": "464ba662dd3b5a7680fe342313b8f105235b2cd8e4a2bb265d5b1b3e0f5e28f8",
+   "es": "Pared interior del pasillo, a oscuras",
+   "en": "Inner hall wall, unlit",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/pasillo.blender.py"
+   }
+  },
+  "suelo": {
+   "archivo": "suelo.webp",
+   "ancho": 1024,
+   "alto": 1024,
+   "bytes": 256710,
+   "sha256": "56028e1b4ac59762592a0e5678dc435b67b65f8b1fa51a814c8f4e231cf4e5f3",
+   "es": "Suelo de madera del pasillo, con su luz",
+   "en": "Wooden hall floor with its light",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/pasillo.blender.py"
+   }
+  },
+  "techo": {
+   "archivo": "techo.webp",
+   "ancho": 512,
+   "alto": 512,
+   "bytes": 16492,
+   "sha256": "3bc309b99f21d4c8251467ab7776040f020587d9efbe0650932cf192aab4231e",
+   "es": "Techo del pasillo, con su luz",
+   "en": "Hall ceiling with its light",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/pasillo.blender.py"
+   }
+  },
+  "cuadro": {
+   "archivo": "cuadro.webp",
+   "ancho": 1024,
+   "alto": 1024,
+   "bytes": 73806,
+   "sha256": "1334e3ee00ae4da02c3f118e62b9392437361f0a7d7ef2c50e12c120529972a6",
+   "es": "Marco de nogal con filo dorado y paspartú",
+   "en": "Walnut frame with gilt edge and mat",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/pasillo.blender.py"
+   }
+  },
+  "laton": {
+   "archivo": "laton.webp",
+   "ancho": 128,
+   "alto": 128,
+   "bytes": 1790,
+   "sha256": "5629e98f8f94b9503cba59156e707370a2c49054c32005d7a116b81fc31812a8",
+   "es": "Esfera de latón, para el brillo de las lámparas",
+   "en": "Brass sphere, for the shine of the lamps",
+   "generacion": {
+    "model": "Blender 5.3 · Cycles",
+    "job": "tools/pasillo.blender.py"
+   }
+  }
+ }
+}

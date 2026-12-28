@@ -7,9 +7,10 @@ Diez imágenes **propias**, hechas en 3D con Blender 5.2 (Cycles) y con código 
 | `cuerda.webp` | Cuerda de yute de tres cabos, con pelusa. Encaja por los lados | `tools/cuerda-pinza-papel.blender.py … cuerda`, a 512 × 256 |
 | `pinza.webp` | Pinza de haya con muelle | `… pinza`, a 720 de alto |
 | `clavo.webp` | Cabeza de clavo | `… clavo`, a 96 × 96 |
-| `papel.webp` | Papel de algodón, luz pareja, se repite sin junta | `… papel` y después `tools/papel-repetible.py` |
-| `papel-kraft.webp`, `papel-negra.webp`, `papel-lino.webp`, `papel-verjurado.webp`, `papel-pergamino.webp` | Los otros cinco papeles de la entrada, con luz rasante y sin junta | `tools/papeles-entrada.blender.py` y después `tools/papel-repetible.py`, a 1024 × 1024 |
-| `pared.webp` | Pared de cal. Encaja por los lados | `… pared` |
+| `papel.webp`, `papel-kraft.webp`, `papel-negra.webp`, `papel-lino.webp`, `papel-verjurado.webp`, `papel-pergamino.webp` | Los seis papeles: relieve, trama y fibras calculados, con luz rasante. Se repiten sin junta | `tools/texturas-relieve.py`, a 1024 × 1024 |
+| `pared.webp` | Pared de cal con pasadas de llana. Encaja por los lados | `… pared` de Blender y encima `tools/texturas-relieve.py <carpeta> <render>` |
+
+Los papeles y la pared se rehicieron el 28/12 por la tarde: Juan no apreciaba las texturas. El contraste de cada una se mide al hacerla: el algodón pasa de 4 a 11, la cartulina negra de 2 a 10 y la pared de 6 a 11 (desviación sobre 255). `tools/papeles-entrada.blender.py` y `tools/papel-repetible.py` hacen los de antes.
 
 ```
 blender -b --factory-startup -P tools/cuerda-pinza-papel.blender.py -- <carpeta> cuerda pinza clavo papel pared
