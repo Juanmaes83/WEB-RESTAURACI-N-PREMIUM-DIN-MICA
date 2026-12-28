@@ -67,7 +67,7 @@
       node.style.setProperty('--lc-card',L.card+'px');
       S.forEach(s=>{s.c.remove();s.nail?.remove()});S=[];let x=0,i=0;
       plan.forEach((n,j)=>{
-        const w=(n*L.gap+pad*2)*k,s={x,w,c:el('canvas','lc-rope'),cards:cards.slice(i,i+n),u:new Float64Array(N),v:new Float64Array(N),dirty:true};
+        const w=(n*L.gap+pad*2)*k,s={x,w,c:el('canvas','lc-rope'),cards:cards.slice(i,i+n),u:new Float64Array(N),v:new Float64Array(N),d:new Float64Array(N),drawn:0,dirty:true};
         s.c.setAttribute('aria-hidden','true');i+=n;const load={};
         s.cards.forEach((c,q)=>{c.span=S.length;c.x=x+(pad+L.gap*(q+.5))*k+(seed(c.i+7)-.5)*L.gap*.07;c.k=(c.x-x)/w*(N-1);c.h=c.b.offsetHeight||c.h;c.m=clamp(c.h/(L.card*1.25),.7,1.4);
           const a=Math.floor(c.k),f=c.k-a;load[a]=(load[a]||0)+c.m*7*(1-f);load[a+1]=(load[a+1]||0)+c.m*7*f});
@@ -90,7 +90,7 @@
       tile.width=w;tile.height=h;const x=tile.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,w,h);
     }
     function draw(s){
-      const x=s.c.getContext('2d'),d=L.dpr,P=[];x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s.w,s.H);
+      s.d.set(s.u);s.drawn++;const x=s.c.getContext('2d'),d=L.dpr,P=[];x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,s.w,s.H);
       /* curva suave que pasa por los nudos */
       const M=Math.max(24,Math.ceil(s.w/5));for(let i=0;i<=M;i++){const k=i/M*(N-1),a=clamp(Math.floor(k),0,N-2),f=k-a,g=q=>{q=clamp(q,0,N-1);return s.rest[q]+s.u[q]},p0=g(a-1),p1=g(a),p2=g(a+1),p3=g(a+2);
         P.push([i/M*s.w,L.y+.5*(2*p1+(p2-p0)*f+(2*p0-5*p1+4*p2-p3)*f*f+(3*p1-p0-3*p2+p3)*f*f*f)])}
@@ -116,9 +116,10 @@
       const x=scroll.scrollLeft,v=(x-sx)/dt;sx=x;const acc=clamp((v-sv)/dt,-9000,9000);sv+=(v-sv)*.5;
       let energy=Math.abs(sv)*.01;
       for(const s of S){
-        if(s.x+s.w<x-80||s.x>x+L.W+80)continue;let e=0;const h=dt/4;
+        if(s.x+s.w<x-80||s.x>x+L.W+80)continue;let e=0,off=0;const h=dt/4;
         for(let r=0;r<4;r++){for(let i=1;i<N-1;i++)s.v[i]+=(5200*(s.u[i-1]+s.u[i+1]-2*s.u[i])-60*s.u[i]-3.4*s.v[i])*h;for(let i=1;i<N-1;i++){s.u[i]=clamp(s.u[i]+s.v[i]*h,-L.card*.16,L.card*.16);e+=Math.abs(s.v[i])}}
-        if(e>1.5||s.dirty)s.dirty=true;energy+=e*.02;
+        /* se redibuja solo si algún punto se ha movido lo bastante para verse */
+        for(let i=1;i<N-1;i++)off=Math.max(off,Math.abs(s.u[i]-s.d[i]));if(off>.3)s.dirty=true;energy+=e*.02;
       }
       for(const c of cards){
         if(c.x<x-L.card*2||c.x>x+L.W+L.card*2){c.th=c.v=0;continue}
@@ -143,7 +144,7 @@
     const t=new Image();t.onload=()=>{if(!alive)return;texture=t;retile();if(S.length)paint(true)};t.src=A+'cuerda.webp';
     doc.fonts?.ready?.then(()=>measure());measure();
     return {node,destroy(){alive=false;root.cancelAnimationFrame(frame);root.cancelAnimationFrame(measuring);io.disconnect();ro.disconnect();root.removeEventListener('pointermove',move);root.removeEventListener('pointerup',up);root.removeEventListener('pointercancel',up);doc.removeEventListener('visibilitychange',vis);still.removeEventListener?.('change',motion);for(const s of S)s.c.width=s.c.height=0;node.remove()},
-      state:()=>({count:cards.length,spans:S.map(s=>s.cards.length),running:!!frame,seen,textured:!!tile,angles:cards.map(c=>+c.th.toFixed(4)),sag:S.map(s=>Math.max(...s.rest)),width:line.offsetWidth})};
+      state:()=>({count:cards.length,spans:S.map(s=>s.cards.length),running:!!frame,drawn:S.reduce((a,s)=>a+s.drawn,0),seen,textured:!!tile,angles:cards.map(c=>+c.th.toFixed(4)),sag:S.map(s=>Math.max(...s.rest)),width:line.offsetWidth})};
   }
   root.RestaurantCuerda={render,rest,spans};
 })(window);
