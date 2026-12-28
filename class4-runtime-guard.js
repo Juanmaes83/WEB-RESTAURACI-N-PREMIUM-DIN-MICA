@@ -656,9 +656,41 @@
   })().catch(()=>{katanaStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadKatanaStudio()},true);
 
+  /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda
+     está elegida en Recuerdos o se abre el Studio, y solo si entrada-status responde encendido (ENTRADA_CUERDA_TEST, nunca en
+     Producción). En localhost no se pregunta. Ver docs/LA-CUERDA-Y-LA-ENTRADA.md. */
+  let entradaCuerdaPromise=null;
+  const loadEntradaCuerda=()=>entradaCuerdaPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'entrada-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('entrada-cuerda-web.js','entradaCuerdaRuntime');
+  })().catch(()=>{entradaCuerdaPromise=null});
+  document.addEventListener('restaurant:reservation',e=>{const d=e.detail;loadEntradaCuerda().then(()=>window.RestaurantEntradaCuerda?.reservation(d))});
+  document.addEventListener('restaurant:config-applied',()=>{if(cfg('modules.memories.rope')===true&&cfg('modules.memories.enabled')===true)loadEntradaCuerda()});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadEntradaCuerda()},true);
+  /* La rueda de los años (28/12, lote F). DORMIDA: solo si está elegida en Recuerdos o se abre el Studio, y si rueda-status responde
+     encendido (RUEDA_TEST, nunca en Producción). En localhost no se pregunta. Ver docs/LA-RUEDA-DE-LOS-ANOS.md */
+  let ruedaPromise=null;
+  const loadRueda=()=>ruedaPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'rueda-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('la-rueda-web.js','ruedaRuntime');
+  })().catch(()=>{ruedaPromise=null});
+  document.addEventListener('restaurant:config-applied',()=>{if(cfg('modules.memories.extra')==='years-wheel'&&cfg('modules.memories.enabled')===true)loadRueda()});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadRueda()},true);
+
   /* Vídeo de tus platos (28/12, M14) y La Reseña en Escena. DORMIDO: solo se descarga al abrir el Studio y si video-status
      responde encendido (VIDEO_PLATOS_TEST, nunca en Producción). La web pública no carga nada. En localhost no se pregunta.
      Ver docs/VIDEO-DE-PLATOS.md. */
+  document.addEventListener('click',e=>{
+    if(!e.target.closest?.('.studio-open')||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    /* Taller de Animaciones (28/12, lote C). DORMIDO: taller-cargar.js pregunta a taller-status (TALLER_TEST, solo en Preview) */
+    script('taller-cargar.js','tallerLoader').then(()=>window.cargarTaller()).then(on=>{if(on)window.TallerPanel.tab()}).catch(()=>{});
+  },true);
   let videoStudioPromise=null;
   const loadVideoStudio=()=>videoStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
@@ -666,7 +698,7 @@
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await script('dos-idiomas.js','idiomasRuntime');await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
-    await script('video-platos-studio.js','videoStudioRuntime');
+    await script('video-platos-sonido.js','videoSoundRuntime');await script('video-platos-studio.js','videoStudioRuntime');window.RestaurantVideoStudio.tab();
   })().catch(()=>{videoStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadVideoStudio()},true);
 

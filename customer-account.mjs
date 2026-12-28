@@ -2,7 +2,8 @@
    contraseña). Ver pedidos, corregir datos, consentimientos (cada uno aparte y revocable), descargar mis datos y
    borrar la cuenta. Al cerrar sesión no queda nada del perfil en el navegador.
    M09 (dormido salvo M09_TEST, nunca en Producción): «Repetir» en cada pedido. Se revisa con la carta publicada HOY
-   (precio, si se puede pedir, alérgenos; commerce/repeat-order.mjs) y lo que se puede pedir va a la bolsa de la carta. */
+   (precio, si se puede pedir, alérgenos; commerce/repeat-order.mjs) y lo que se puede pedir va a la bolsa de la carta.
+   F2 (dormido salvo CARNE_TEST, nunca en Producción): el carné vivo arriba y la página también en inglés (docs/CARNE-VIVO.md). */
 import {menuFromConfig,rebuildOrder,addToBag} from './commerce/repeat-order.mjs';
 const loadScript=(src,name)=>window[name]?Promise.resolve(window[name]):new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;
   s.onload=()=>window[name]?ok(window[name]):ko(new Error(name));s.onerror=ko;document.head.append(s)});
@@ -13,12 +14,15 @@ function h(tag,attrs={},...kids){
   return n;
 }
 const put=(root,...kids)=>root.replaceChildren(...kids.flat().filter(k=>k!=null&&k!==false));
-const money=(m,c)=>{try{return (m/100).toLocaleString('es-ES',{style:'currency',currency:c||'EUR'})}catch{return ''}};
-const day=iso=>{try{return new Date(iso).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})}catch{return ''}};
+let I=null;const T=(s,v)=>I?I.t(s,v):v?s.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m):s,loc8=()=>I?.lang()==='en'?'en-GB':'es-ES';
+const money=(m,c)=>{try{return (m/100).toLocaleString(loc8(),{style:'currency',currency:c||'EUR'})}catch{return ''}};
+const day=iso=>{try{return new Date(iso).toLocaleDateString(loc8(),{day:'numeric',month:'short',year:'numeric'})}catch{return ''}};
 const KEY='rs-customer-session';
 const CONSENTS=[['marketing-email','Quiero recibir novedades y promociones por correo'],['marketing-whatsapp','Quiero recibir novedades por WhatsApp'],
   ['sync-saved','Guardar mis platos favoritos en mi cuenta (para verlos en otros dispositivos)']];
 
+/* interruptor del servidor: apagado o sin respuesta, la página es la de siempre y no se carga nada más */
+const brandAsk=(rid,f)=>rid?f('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:rid,action:'carne-status'})}).then(r=>r.json()).then(j=>j?.enabled===true&&'name' in j?{name:j.name||'',accent:j.accent||null}:null).catch(()=>null):Promise.resolve(null);
 export function start({root=document.getElementById('app'),loc=location,fetchImpl=fetch,storage=sessionStorage,bagStorage=globalThis.localStorage,assign=u=>location.assign(u)}={}){
   const rid=/^[0-9a-f-]{36}$/i.test(new URLSearchParams(loc.search).get('r')||'')?new URLSearchParams(loc.search).get('r'):'';
   const status=h('p',{class:'status',role:'status'});
@@ -27,8 +31,14 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   const frag=new URLSearchParams(String(loc.hash||'').slice(1));
   if(frag.get('access_token')){try{storage.setItem(KEY,frag.get('access_token'))}catch{}try{history.replaceState(null,'',loc.pathname+loc.search)}catch{}}
   const token=()=>{try{return storage.getItem(KEY)}catch{return null}};
-  const api=async body=>{const r=await fetchImpl('/api/orders',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify({restaurantId:rid,...body})});
-    return {...await r.json().catch(()=>({})),status:r.status}};
+  const api=async body=>{const mine=token(),r=await fetchImpl('/api/orders',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+mine},body:JSON.stringify({restaurantId:rid,...body})}),d={...await r.json().catch(()=>({})),status:r.status};
+    /* llegó tarde: ya se salió o se entró con otra cuenta. Lo de la cuenta anterior no se pinta */
+    return token()===mine?d:new Promise(()=>{})};
+  /* F2: el carné. Se borra (dibujo y datos) antes de pintar cualquier otra pantalla */
+  let carne=null,brand=null,Carne=null,again=()=>{};
+  const wipe=()=>{carne?.destroy();carne=null};
+  const typed=()=>Object.fromEntries([...root.querySelectorAll('input[id]:not([type=checkbox])')].map(i=>[i.id,i.value])),bar=()=>I?h('div',{class:'cv-idioma'},I.picker()):null;
+  const awake=brandAsk(rid,fetchImpl).then(async v=>{if(!v)return;const m=await import('./carne.mjs');I=await m.idiomas();Carne=m;brand=v;const draw=()=>{const w=typed();again();for(const [k,x] of Object.entries(w)){const i=document.getElementById(k);if(i)i.value=x}document.title=T('Mi cuenta')};I.onChange(draw);draw()}).catch(()=>{});
   if(!rid){put(root,h('h1',{},'Mi cuenta'),h('p',{},'Falta el restaurante en el enlace.'));return Promise.resolve()}
   /* M09: interruptor del servidor; si falla o está apagado, no hay botón */
   let m09=false;
@@ -81,51 +91,65 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   }
 
   function login(){
-    const email=h('input',{type:'email',id:'acc-email',required:'',autocomplete:'email',placeholder:'tu@correo.com'});
-    const f=h('form',{},h('label',{for:'acc-email'},'Tu correo'),email,h('button',{type:'submit'},'Enviarme el enlace'));
+    wipe();again=login;
+    const email=h('input',{type:'email',id:'acc-email',required:'',autocomplete:'email',placeholder:T('tu@correo.com')});
+    const f=h('form',{},h('label',{for:'acc-email'},T('Tu correo')),email,h('button',{type:'submit'},T('Enviarme el enlace')));
     f.onsubmit=async e=>{e.preventDefault();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){say('Revisa el correo.','bad');email.focus();return}
-      say('Enviando…');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){say(T('Revisa el correo.'),'bad');email.focus();return}
+      say(T('Enviando…'));
       try{
         const cfg=await (await fetchImpl('/api/restaurant-preview-config')).json();
         const r=await fetchImpl(cfg.url+'/auth/v1/otp',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key},
           body:JSON.stringify({email:email.value.trim(),create_user:true,options:{emailRedirectTo:loc.origin+loc.pathname+loc.search}})});
         if(!r.ok)throw new Error(r.status===429?'limit':'otp');
-        put(root,h('h1',{},'Revisa tu correo'),h('p',{},'Te hemos enviado un enlace a '+email.value.trim()+'. Ábrelo en este dispositivo para entrar.'),
-          h('p',{class:'note'},'Si no llega en unos minutos, mira en «Spam» o vuelve a pedirlo.'));
-      }catch(e){say(e.message==='limit'?'Has pedido varios enlaces seguidos. Espera unos minutos.':'No se pudo enviar el enlace. Inténtalo de nuevo.','bad')}};
-    put(root,h('h1',{},'Mi cuenta'),h('p',{},'Entra sin contraseña: te enviamos un enlace a tu correo.'),f,status,
-      h('p',{class:'note'},'Usamos tu correo para mostrarte tus pedidos en este restaurante. Puedes descargar o borrar tus datos cuando quieras.'));
+        const to=email.value.trim();again=()=>put(root,bar(),h('h1',{},T('Revisa tu correo')),h('p',{},T('Te hemos enviado un enlace a {c}. Ábrelo en este dispositivo para entrar.',{c:to})),
+          h('p',{class:'note'},T('Si no llega en unos minutos, mira en «Spam» o vuelve a pedirlo.')));again();
+      }catch(e){say(T(e.message==='limit'?'Has pedido varios enlaces seguidos. Espera unos minutos.':'No se pudo enviar el enlace. Inténtalo de nuevo.'),'bad')}};
+    put(root,bar(),h('h1',{},T('Mi cuenta')),h('p',{},T('Entra sin contraseña: te enviamos un enlace a tu correo.')),f,status,
+      h('p',{class:'note'},T('Usamos tu correo para mostrarte tus pedidos en este restaurante. Puedes descargar o borrar tus datos cuando quieras.')),deviceCard());
+  }
+
+  /* el carné del alta por QR vive en este móvil, no en una cuenta: solo se ofrece sin sesión y no se abre solo */
+  function deviceCard(){
+    if(!Carne)return null;const key='club-qr:'+rid;let m=null;try{m=JSON.parse(bagStorage.getItem(key)||'null')}catch{}
+    if(!/^[0-9A-F]{12}$/.test(m?.code||''))return null;
+    const spot=h('div',{}),see=h('button',{type:'button',class:'ghost'},T('Ver el carné')),drop=h('button',{type:'button',class:'ghost'},T('Quitarlo de este móvil'));
+    see.onclick=()=>{if(carne){wipe();see.textContent=T('Ver el carné');return}carne=Carne.mount(spot,{brand,code:m.code.replace(/(.{4})(?=.)/g,'$1-'),I});see.textContent=T('Guardar el carné')};
+    drop.onclick=()=>{try{bagStorage.removeItem(key)}catch{}login();say(T('Carné quitado de este móvil.'),'ok')};
+    return h('section',{'data-carne-movil':''},h('h2',{},T('En este móvil hay un carné del club')),h('div',{class:'row'},see,drop),spot);
   }
 
   function profile(me){
+    wipe();again=()=>profile(me);
     const name=h('input',{type:'text',id:'acc-name',maxlength:'80',value:me.profile.name||'',autocomplete:'name'});
     const phone=h('input',{type:'tel',id:'acc-phone',maxlength:'30',value:me.profile.phone||'',autocomplete:'tel'});
-    const data=h('form',{},h('label',{for:'acc-name'},'Nombre'),name,h('label',{for:'acc-phone'},'Teléfono (opcional)'),phone,h('button',{type:'submit',class:'ghost'},'Guardar cambios'));
+    const data=h('form',{},h('label',{for:'acc-name'},T('Nombre')),name,h('label',{for:'acc-phone'},T('Teléfono (opcional)')),phone,h('button',{type:'submit',class:'ghost'},T('Guardar cambios')));
     data.onsubmit=async e=>{e.preventDefault();const r=await api({action:'me-update',patch:{name:name.value,phone:phone.value}});
-      if(r.ok){say('Datos guardados.','ok');render(r.me)}else say(r.reason==='phone'?'Revisa el teléfono.':'No se pudo guardar.','bad')};
+      if(r.ok){render(r.me);say(T('Datos guardados.'),'ok')}else say(T(r.reason==='phone'?'Revisa el teléfono.':'No se pudo guardar.'),'bad')};
     const consents=CONSENTS.map(([k,label])=>{const cb=h('input',{type:'checkbox',id:'acc-c-'+k,'data-consent':k,...(me.consents?.[k]?{checked:''}:{})});
       cb.onchange=async()=>{const r=await api({action:'me-update',patch:{consents:{[k]:cb.checked}}});
-        if(r.ok){say(cb.checked?'Permiso guardado.':'Permiso retirado.','ok');render(r.me)}else{cb.checked=!cb.checked;say('No se pudo guardar.','bad')}};
-      return h('div',{class:'switch'},cb,h('label',{for:'acc-c-'+k},label))});
-    const exp=h('button',{type:'button',class:'ghost'},'Descargar mis datos');
-    exp.onclick=async()=>{const r=await api({action:'me-export'});if(!r.ok){say('No se pudo descargar.','bad');return}
+        if(r.ok){const was=cb.checked;render(r.me);say(T(was?'Permiso guardado.':'Permiso retirado.'),'ok')}else{cb.checked=!cb.checked;say(T('No se pudo guardar.'),'bad')}};
+      return h('div',{class:'switch'},cb,h('label',{for:'acc-c-'+k},T(label)))});
+    const exp=h('button',{type:'button',class:'ghost'},T('Descargar mis datos'));
+    exp.onclick=async()=>{const r=await api({action:'me-export'});if(!r.ok){say(T('No se pudo descargar.'),'bad');return}
       const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(r.export,null,2)],{type:'application/json'})),download:'mis-datos.json'});document.body.append(a);a.click();a.remove()};
-    const del=h('button',{type:'button',class:'danger'},'Borrar mi cuenta');
-    del.onclick=async()=>{const t=prompt('Se borrarán tu perfil y tus permisos. Tus pedidos quedan solo con importe y fecha, sin tus datos. Escribe BORRAR para confirmar.');
+    const del=h('button',{type:'button',class:'danger'},T('Borrar mi cuenta'));
+    del.onclick=async()=>{const t=prompt(T('Se borrarán tu perfil y tus permisos. Tus pedidos quedan solo con importe y fecha, sin tus datos. Escribe BORRAR para confirmar.'));
       if(t!=='BORRAR')return;const r=await api({action:'me-erase',confirm:'BORRAR'});
-      if(r.ok){out();say('Cuenta borrada.','ok')}else say('No se pudo borrar.','bad')};
-    const logout=h('button',{type:'button',class:'ghost'},'Cerrar sesión');logout.onclick=()=>{out();say('Sesión cerrada.','ok')};
-    put(root,h('h1',{},'Hola'+(me.profile.name?', '+me.profile.name:'')),h('p',{},me.profile.email),status,
-      h('h2',{},'Mis pedidos'),me.orders.length?h('ul',{class:'orders'},me.orders.map(o=>h('li',{'data-order-ref':o.ref},h('span',{},h('strong',{},o.ref),' · '+day(o.at)),h('span',{},money(o.totalMinor,o.currency)))))
-        :h('p',{},'Todavía no hay pedidos con este correo.'),
-      me.club?[h('h2',{},'Mi club'),h('p',{'data-club':''},h('strong',{},me.club.balance+' puntos'),me.club.valueMinor?' · equivalen a '+money(me.club.valueMinor,'EUR')+' de descuento':''),
-        h('p',{class:'note'},'Ganas 1 punto por cada euro de tus pedidos recogidos o entregados (máximo 200 por pedido). Cada '+me.club.redeem.points+' puntos son '+money(me.club.redeem.valueMinor,'EUR')+' de descuento. Caducan a los 12 meses.')]:null,
-      h('h2',{},'Mis datos'),data,
-      h('h2',{},'Permisos'),h('p',{class:'note'},'Cada permiso es aparte y puedes retirarlo cuando quieras. Los avisos de tus pedidos no dependen de esto.'),consents,
-      h('h2',{},'Privacidad'),h('div',{class:'row'},exp,del,logout),
-      h('p',{class:'note'},'Si no pides en 24 meses, tus datos se anonimizan solos.'));
+      if(r.ok){out();say(T('Cuenta borrada.'),'ok')}else say(T('No se pudo borrar.'),'bad')};
+    const logout=h('button',{type:'button',class:'ghost'},T('Cerrar sesión'));logout.onclick=()=>{out();say(T('Sesión cerrada.'),'ok')};
+    const spot=Carne&&me.club?h('div',{}):null;
+    put(root,bar(),h('h1',{},T('Hola')+(me.profile.name?', '+me.profile.name:'')),h('p',{},me.profile.email),status,spot,
+      h('h2',{},T('Mis pedidos')),me.orders.length?h('ul',{class:'orders'},me.orders.map(o=>h('li',{'data-order-ref':o.ref},h('span',{},h('strong',{},o.ref),' · '+day(o.at)),h('span',{},money(o.totalMinor,o.currency)))))
+        :h('p',{},T('Todavía no hay pedidos con este correo.')),
+      me.club?[h('h2',{},T('Mi club')),h('p',{'data-club':''},h('strong',{},T('{n} puntos',{n:me.club.balance})),me.club.valueMinor?T(' · equivalen a {v} de descuento',{v:money(me.club.valueMinor,'EUR')}):''),
+        h('p',{class:'note'},T('Ganas 1 punto por cada euro de tus pedidos recogidos o entregados (máximo 200 por pedido). Cada {n} puntos son {v} de descuento. Caducan a los 12 meses.',{n:me.club.redeem.points,v:money(me.club.redeem.valueMinor,'EUR')}))]:null,
+      h('h2',{},T('Mis datos')),data,
+      h('h2',{},T('Permisos')),h('p',{class:'note'},T('Cada permiso es aparte y puedes retirarlo cuando quieras. Los avisos de tus pedidos no dependen de esto.')),consents,
+      h('h2',{},T('Privacidad')),h('div',{class:'row'},exp,del,logout),
+      h('p',{class:'note'},T('Si no pides en 24 meses, tus datos se anonimizan solos.')));
     ordersById=new Map((me.orders||[]).map(o=>[o.ref,o]));paintRepeat();
+    if(spot)carne=Carne.mount(spot,{brand,name:me.profile.name,club:me.club,I});
   }
   const render=me=>profile(me);
   function out(){try{storage.removeItem(KEY)}catch{}login()}
@@ -134,8 +158,11 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
     const r=await api({action:'me-enter'});
     if(r.ok)return render(r.me);
     if(r.status===401){try{storage.removeItem(KEY)}catch{}return login()}
-    put(root,h('h1',{},'Mi cuenta'),h('p',{},r.reason==='email-unverified'?'Tu correo aún no está verificado: abre el enlace que te enviamos.':'No se pudo cargar tu cuenta. Inténtalo más tarde.'));
+    again=()=>{wipe();put(root,bar(),h('h1',{},T('Mi cuenta')),h('p',{},T(r.reason==='email-unverified'?'Tu correo aún no está verificado: abre el enlace que te enviamos.':'No se pudo cargar tu cuenta. Inténtalo más tarde.')))};again();
   }
-  return Promise.all([load(),m09Ready]).then(()=>{});
+  /* entrar con otra cuenta en la misma pestaña (el enlace solo cambia el #) o volver atrás tras cerrar sesión */
+  globalThis.addEventListener?.('hashchange',()=>{const f=new URLSearchParams(String(loc.hash||'').slice(1)).get('access_token');if(!f)return;wipe();root.replaceChildren();try{storage.setItem(KEY,f)}catch{}try{history.replaceState(null,'',loc.pathname+loc.search)}catch{}load()});
+  globalThis.addEventListener?.('pageshow',e=>{if(e.persisted&&!token())login()});
+  return Promise.all([load(),m09Ready,awake]).then(()=>{});
 }
 if(typeof document!=='undefined'&&document.getElementById('app')&&!globalThis.__noAutoStart)start();

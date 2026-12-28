@@ -1,0 +1,45 @@
+/* F5 · La rueda de los años. Una mesa vista desde arriba, un dial de latón y las fotos alrededor */
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(assets/fuentes/playfair-display-600.woff2) format("woff2")}
+.ra{--ra-serif:"Playfair Display",Georgia,serif;position:relative;color:#f6efe2;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+.ra *{box-sizing:border-box}
+.ra-mesa{position:relative;overflow:hidden;height:var(--ra-h,560px);background:#2a170b url(assets/momentos/mesa.webp) 50% 30%/cover;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.ra-mesa.tira{cursor:grabbing}
+.ra-mesa::before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 110px rgba(14,6,0,.62)}
+.ra-dial{position:absolute;pointer-events:none;height:auto;max-width:none}
+.ra-giro{position:absolute;width:0;height:0;will-change:transform}
+.ra-foto,.ra-ano,.ra-raya{position:absolute;left:0;top:0;transform-origin:0 0}
+.ra .ra-foto{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:var(--ra-w);height:var(--ra-a);margin:calc(var(--ra-a)/-2) 0 0 calc(var(--ra-w)/-2);transform-origin:50% 50%;background:#f7f2e7;padding:calc(var(--ra-w)*.045) calc(var(--ra-w)*.045) 0;color:#2a1f14;cursor:pointer;box-shadow:0 0 0 .5px rgba(60,40,18,.35),1px 2px 3px rgba(20,8,0,.45),4px 12px 26px rgba(20,8,0,.5);display:flex;flex-direction:column}
+.ra .ra-foto[hidden]{display:none}
+.ra-foto .ve{position:relative;display:block;flex:1;min-height:0;overflow:hidden;background:#d8cdb9}
+.ra-foto img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ra-foto .ve::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,250,235,.2),transparent 34%);box-shadow:inset 0 0 0 .5px rgba(40,24,8,.3)}
+.ra-foto .pie{display:flex;align-items:center;gap:.5em;height:calc(var(--ra-w)*.17);min-height:34px;font:600 clamp(14px,calc(var(--ra-w)*.058),19px)/1.15 var(--ra-serif);overflow:hidden}
+.ra-foto .pie span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ra-foto .pie small{flex:none;font:500 13px/1 system-ui,sans-serif;color:#6b5a45}
+.ra-foto .nota{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;padding:8% 6%;font:600 clamp(16px,calc(var(--ra-w)*.075),24px)/1.3 var(--ra-serif);background:#efe5cf;height:100%}
+.ra-foto .play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:rgba(20,10,4,.72);box-shadow:0 0 0 1.5px rgba(255,248,232,.85)}.ra-foto .play::after{content:"";position:absolute;left:21px;top:16px;border:11px solid transparent;border-left:17px solid #fff8e8;border-right:0}
+.ra-foto .ejemplo{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:3px 7px;background:rgba(20,10,4,.72);color:#fff8e8;font:500 13px/1.25 system-ui,sans-serif}
+.ra .ra-foto:focus-visible{outline:4px solid #ffd27a;outline-offset:3px}
+/* grabado en el latón: el surco oscuro y el filo de luz abajo a la derecha */
+.ra-ano{white-space:nowrap;font:600 var(--ra-t)/1 var(--ra-serif);color:#2b1705;text-shadow:.6px 1.1px .4px rgba(255,238,196,.75),-.5px -.6px .6px rgba(30,14,0,.7);font-variant-numeric:lining-nums;letter-spacing:.02em}
+.ra-ano span{position:absolute;transform:translate(-50%,-50%)}
+.ra-raya{width:2px;margin-left:-1px;background:rgba(40,20,4,.8);box-shadow:1px 1px 0 rgba(255,238,196,.6);border-radius:1px}
+.ra-aguja{position:absolute;pointer-events:none;width:0;height:0;border:9px solid transparent;border-top:15px solid #7d1f1b;border-bottom:0;margin-left:-9px;filter:drop-shadow(1px 2px 1.5px rgba(20,8,0,.6))}
+.ra-flecha{position:absolute;top:var(--ra-c);width:52px;height:52px;margin-top:-26px;z-index:2;border:1px solid rgba(255,248,232,.7);border-radius:50%;background:rgba(24,12,5,.74);color:#fff8e8;font:400 28px/1 system-ui,sans-serif;cursor:pointer;padding:0 0 4px}.ra-flecha[data-d="-1"]{left:10px}.ra-flecha[data-d="1"]{right:10px}.ra-flecha:disabled{opacity:.35;cursor:default}
+.ra-mandos{background:#1a120c;padding:16px clamp(16px,4vw,36px) 22px}
+.ra-dice{margin:0 0 14px;min-height:3.1em;max-width:60ch}.ra-dice b{display:block;font:600 1.35rem/1.2 var(--ra-serif)}.ra-dice span{color:#d9cbb4}
+.ra-fila{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.ra-dec{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px;max-width:100%}.ra-dec::-webkit-scrollbar{display:none}
+.ra-b{flex:none;font:inherit;font-size:16px;min-height:46px;padding:6px 16px;border:1px solid #8d775c;border-radius:8px;background:transparent;color:inherit;cursor:pointer;font-variant-numeric:tabular-nums}.ra-b[aria-pressed=true],.ra-b[aria-current=true]{background:#f6efe2;color:#241a12;border-color:#f6efe2}
+.ra-elige{display:flex;align-items:center;gap:8px}.ra-elige select{font:inherit;font-size:16px;min-height:46px;padding:6px 10px;border:1px solid #8d775c;border-radius:8px;background:#2a1d13;color:inherit}
+.ra-mas{margin-left:auto}
+.ra :is(button,select):focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.ra-lista{padding:8px clamp(16px,4vw,36px) 26px;background:#1a120c}
+.ra-lista h3{font:600 1.7rem/1.1 var(--ra-serif);margin:1.5rem 0 .7rem;border-bottom:1px solid #54412e;padding-bottom:.4rem;scroll-margin-top:90px}
+.ra-lista ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.ra-lista li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;width:100%;min-height:86px;cursor:pointer;background:#241911;border-radius:6px;overflow:hidden}
+.ra-lista li button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.ra-lista li img,.ra-lista li i{width:86px;height:86px;object-fit:cover;display:block;background:#efe5cf}.ra-lista li b{display:block;font:600 1.05rem/1.25 var(--ra-serif);overflow-wrap:anywhere}.ra-lista li small{display:block;color:#d9cbb4;font-size:15px}.ra-lista li span{padding:8px 12px 8px 0}
+.ra [hidden]{display:none!important}
+@media(max-width:640px){.ra-flecha{top:auto;bottom:14px;margin:0}.ra-mas{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.ra *{transition:none!important;scroll-behavior:auto!important}}

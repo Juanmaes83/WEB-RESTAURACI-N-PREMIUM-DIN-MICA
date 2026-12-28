@@ -1,0 +1,28 @@
+{
+ "descripcion": "Materiales de Celebraciones (lote D, 28/12/2026): calculados con código propio. Sin IA y sin fotos de terceros.",
+ "herramientas": "tools/materiales-libro.py (numpy)",
+ "piezas": {
+  "tela": {
+   "archivo": "tela.webp",
+   "es": "Tela de encuadernar, gris neutra",
+   "en": "Bookbinding cloth, neutral grey",
+   "bytes": 372220,
+   "sha256": "2ad769b47e59ce7bc8f52c4129d2fb836c2b6142dd3ff6766cbe980f8144a6e7",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/materiales-libro.py"
+   }
+  },
+  "hoja": {
+   "archivo": "hoja.webp",
+   "es": "Papel de algodón con grano",
+   "en": "Cotton paper with grain",
+   "bytes": 59416,
+   "sha256": "274c76480482cf1f3e7cababd6a3f36aa2d0abc9286ceb25f8d8feec7772a556",
+   "generacion": {
+    "model": "código propio",
+    "job": "tools/materiales-libro.py"
+   }
+  }
+ }
+}
