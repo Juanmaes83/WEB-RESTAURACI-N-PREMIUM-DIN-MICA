@@ -2,7 +2,7 @@
 
 Página que explica el producto a un hostelero: `home-comercial.html`. Sigue la sección «Home comercial completa» del documento madre, aprobada por Juan el 27/12. La arranca su orden del 28/12 de seguir en bucle con lo apuntado allí.
 
-**Dormida.** Solo se enseña con `HOME_COMERCIAL_TEST=1` y nunca en Producción. No está enlazada desde ninguna página y lleva `noindex`. No es una oferta: no cobra, no da de alta y no envía nada.
+**Dormida.** PR #367, apta para Muse (28/12 08:59) y con el OK visual de Juan (09:10). Solo se enseña con `HOME_COMERCIAL_TEST=1` y nunca en Producción. No está enlazada desde ninguna página y lleva `noindex`. No es una oferta: no cobra, no da de alta y no envía nada.
 
 ## Idea
 
