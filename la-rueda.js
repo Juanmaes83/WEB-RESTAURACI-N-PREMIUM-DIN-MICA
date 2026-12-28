@@ -50,7 +50,7 @@
       if(calm.matches||slow>2){pos=aim;vel=0}else for(let left=Math.min(gap,.5);left>0;left-=.012){const dt=Math.min(left,.012);vel+=((aim-pos)*95-vel*17)*dt;pos+=vel*dt}
       if(Math.abs(aim-pos)<.0012&&Math.abs(vel)<.01){pos=aim;vel=0;last=slow=0;paint();return}raf=root.requestAnimationFrame(step);paint();
     }
-    const wake=()=>{if(!raf&&!dead&&seen){raf=root.requestAnimationFrame(step);node.dataset.quieto='0'}};
+    const wake=()=>{if(dead||!seen)return;/* también si el fotograma ya estaba pedido: un gesto entero entre dos fotogramas no la deja «quieta» mientras gira */node.dataset.quieto='0';if(!raf)raf=root.requestAnimationFrame(step)};
     function go(i,focus){aim=clamp(Math.round(i),0,N-1);/* un salto largo no pasa por todas las fotos: se acerca y entra girando */if(Math.abs(aim-pos)>5)pos=aim-Math.sign(aim-pos)*2.6;if(calm.matches)pos=aim;last=0;paint();wake();if(focus)cards[aim].b.focus({preventScroll:true})}
     /* arrastrar: la rueda sigue al dedo; al soltar, el impulso decide en qué foto para. El gesto vertical es de la página */
     const X=ev=>ev.clientX,down=ev=>{if(ev.button||!ev.isPrimary||ev.target.closest('.ra-flecha'))return;hold={id:ev.pointerId,x:X(ev),p:pos,moved:false,v:0,lx:X(ev),lt:ev.timeStamp}},
