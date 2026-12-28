@@ -38,9 +38,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {parte: datos-y-pagina, maquina: ubuntu-24.04, motor: chromium, pruebas: datos sonido pagina}
+          - {parte: datos-y-pagina, maquina: ubuntu-24.04, motor: chromium, pruebas: datos sonido manos pagina}
           - {parte: recuerdos-y-studio, maquina: ubuntu-24.04, motor: chromium, pruebas: studio}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: datos sonido pagina}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: datos sonido manos pagina}
     name: tocadiscos (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
