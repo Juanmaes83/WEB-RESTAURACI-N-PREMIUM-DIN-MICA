@@ -230,6 +230,9 @@
       scroll.scrollLeft+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?L.W:1);
       if(scroll.scrollLeft!==x)e.preventDefault();
     },{passive:false});
+    /* con teclado, la foto que recibe el foco queda entera a la vista: Safari, a veces, la deja cortada */
+    const show=e=>{const c=cards.find(k=>k.b===e.target);if(!c||hold||!e.target.matches(':focus-visible'))return;glide=0;root.requestAnimationFrame(()=>{if(!alive||doc.activeElement!==c.b)return;const half=L.card*.62,x=c.x-scroll.scrollLeft,w=scroll.clientWidth;if(x-half<0)scroll.scrollTo({left:c.x-half,behavior:'instant'});else if(x+half>w)scroll.scrollTo({left:c.x+half-w,behavior:'instant'})})};
+    scroll.addEventListener('focusin',show);
     const down=e=>{glide=0;if(e.pointerType!=='mouse'||e.button||e.target.closest('.lc-release'))return;hold={card:cards.find(c=>c.b.contains(e.target)),x:e.clientX,s:scroll.scrollLeft,at:e.timeStamp,last:e.clientX,v:0};drag.moved=false};
     const move=e=>{
       if(!hold)return;const d=e.clientX-hold.x;if(!drag.moved&&Math.abs(d)<6)return;
