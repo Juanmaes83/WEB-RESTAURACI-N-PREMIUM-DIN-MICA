@@ -30,17 +30,17 @@ footer{position:fixed;inset:auto 0 0;background:#15120e;border-top:1px solid #3a
 <body>
 <main>
 <h1>Qué mirar y dónde</h1>
-<p class="intro">Tercera vuelta: el tocadiscos con tus cambios. Pronto entran aquí la caja con sus ocho envases (PR 379) y el pasillo de los recuerdos. Todo está encendido aquí, con datos ficticios. Abre la pieza, mira los puntos y marca tu respuesta. Al final, pulsa «Copiar mi respuesta» y pégasela a Claude.</p>
+<p class="intro">Cuarta vuelta: el pasillo de los recuerdos. Pronto entra aquí la caja con sus ocho envases (PR 379). Todo está encendido aquí, con datos ficticios. Abre la pieza, mira los puntos y marca tu respuesta. Al final, pulsa «Copiar mi respuesta» y pégasela a Claude.</p>
 <div id="lista"></div>
 </main>
 <footer><p id="cuenta" role="status"></p><button id="copiar" type="button">Copiar mi respuesta</button></footer>
 <script>
 'use strict';
 const P=[
- {k:'F6',pr:382,n:'El tocadiscos de las noches, con tus cambios',ir:[['Abrir','tocadiscos-noches.html']],v:['Toca un álbum: el disco sale de su funda y se posa en el plato. Toca el álbum grande otra vez y se guarda.','Coge el brazo con el ratón, o con el dedo en el móvil, y suéltalo sobre el disco. Suena donde cae.','Levanta el brazo: se calla. El botón «Poner el disco» sigue funcionando.']},
+ {k:'H',pr:385,n:'El pasillo de los recuerdos',ir:[['Abrir con 30 recuerdos','pasillo-ensayo.html?n=30'],['En rojo vino y por año','pasillo-ensayo.html?n=30&pared=vino&por=anio']],v:['Arrastra o usa las flechas: caminas por el pasillo y te paras delante de un cuadro.','Toca un cuadro y la cámara se acerca. Tócalo otra vez y se abre su historia.','Mira la luz de las lámparas en la pared, el latón y el suelo de madera.','Ábrelo también en el móvil y prueba «Ver en lista».']},
 ];
-const LISTAS=[['Vídeo de tus platos: redes y música', 'video-platos.html'], ['Taller de Animaciones', 'taller-animaciones.html'], ['El libro de tu celebración y Tu fiesta', 'libro.html'], ['La pantalla del local y Mientras esperas', 'pantalla.html'], ['Pregúntale a tu restaurante', 'tu-semana.html'], ['El carné vivo', 'carne-ensayo.html'], ['La rueda de los años', 'rueda-anos.html'], ['La Entrada y La Cuerda: texturas nuevas', 'entrada-cuerda.html'], ['El sumiller de tres preguntas', 'sumiller-ensayo.html'], ['Tu bodega desde el móvil', 'studio-movil.html#bodega']];
-const KEY='revision-escaparates-28-12-c',S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})(),L=document.getElementById('lista'),h=(t,a={},...k)=>{const n=document.createElement(t);for(const x in a)x.startsWith('on')?n.addEventListener(x.slice(2),a[x]):n.setAttribute(x,a[x]);n.append(...k);return n};
+const LISTAS=[['El tocadiscos de las noches', 'tocadiscos-noches.html'], ['Vídeo de tus platos: redes y música', 'video-platos.html'], ['Taller de Animaciones', 'taller-animaciones.html'], ['El libro de tu celebración y Tu fiesta', 'libro.html'], ['La pantalla del local y Mientras esperas', 'pantalla.html'], ['Pregúntale a tu restaurante', 'tu-semana.html'], ['El carné vivo', 'carne-ensayo.html'], ['La rueda de los años', 'rueda-anos.html'], ['La Entrada y La Cuerda: texturas nuevas', 'entrada-cuerda.html'], ['El sumiller de tres preguntas', 'sumiller-ensayo.html'], ['Tu bodega desde el móvil', 'studio-movil.html#bodega']];
+const KEY='revision-escaparates-28-12-d',S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})(),L=document.getElementById('lista'),h=(t,a={},...k)=>{const n=document.createElement(t);for(const x in a)x.startsWith('on')?n.addEventListener(x.slice(2),a[x]):n.setAttribute(x,a[x]);n.append(...k);return n};
 const OPS=[['si','Sí, adelante'],['cambios','Con cambios'],['no','No']];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}document.getElementById('cuenta').textContent=`${P.filter(p=>S[p.k]?.v).length} de ${P.length} revisadas`}
 for(const p of P){const s=S[p.k]??={},note=h('textarea',{'aria-label':'Qué cambiarías en '+p.n,placeholder:'Qué cambiarías',oninput:e=>{s.t=e.target.value;save()}});note.value=s.t||'';note.hidden=!s.v||s.v==='si';
