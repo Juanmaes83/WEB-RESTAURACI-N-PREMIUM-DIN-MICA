@@ -40,6 +40,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,date=today()}){
     body.replaceChildren(h('p',{class:'rs-bill__note'},'Cargando…'));
     const d=await call({action:'summary',businessDate:day.value});
     if(d.status===403||d.status===401){box.remove();return}
+    if(d.insights===true)loadAsk();
     if(!d.ok){body.replaceChildren(h('p',{class:'rs-bill__lead'},'No se pudo cargar el resumen.'));return}
     const extra=[d.inPreparation!=null?h('p',{},'En preparación ahora: '+d.inPreparation):null,
       d.interactions?h('p',{class:'rs-bill__note'},'Presupuestos pedidos: '+d.interactions.quotes+' (no son ventas).'):null];
@@ -65,5 +66,8 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,date=today()}){
       h('p',{class:'rs-bill__note'},'Solo lo que Food Studio ha registrado: no se estima ni se añade nada.'));
   }
   day.addEventListener('change',loadWeek);
+  /* F1 · debajo, «Pregúntale a tu restaurante» (INSIGHTS_TEST). El resumen del día dice si está despierto; dormido no se pide nada más */
+  const ask=h('div',{'data-summary-ask':''});box.append(ask);let asked=null;
+  const loadAsk=()=>asked?asked.then(a=>a?.date(day.value)):(asked=import('./studio-insights.mjs').then(m=>m.mountInsights(ask,{call,date:day.value})).catch(()=>{asked=null}));
   return Promise.all([load(),loadWeek()]);
 }

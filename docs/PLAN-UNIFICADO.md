@@ -351,3 +351,9 @@ Nada fusionado, nada en Producción, sin cobros, ni datos reales, ni envíos. To
     - Con el permiso de Juan se relanzó una sola vez y quedó en verde: 25/25.
     - Después se fusionaron #305 (`991444e`) y #304.
     - Sigue abierto: fotos de cartas reales del piloto para medir el lector.
+
+**28/12, lote F, pieza 1 · Pregúntale a tu restaurante** (rama `escaparates/lote-f1-tu-semana`, en borrador, dormido con `INSIGHTS_TEST`):
+- Seis preguntas bajo «Tu semana», contestadas con las ventas del local: día flojo, platos de los que depende, peso de cada sección, qué sale junto, si vuelven y qué deja cada plato.
+- Un día cerrado no cuenta como cero ventas. Sin costes no hay margen. Sin historial no se habla de retorno.
+- Pruebas: 17 de reglas, base y servidor, 14 en Chromium y 14 en el motor de Safari.
+- Falta: auditoría de Muse, OK visual de Juan y aplicar la base candidata en pruebas. Detalle en [`PREGUNTALE-A-TU-RESTAURANTE.md`](PREGUNTALE-A-TU-RESTAURANTE.md).
