@@ -87,7 +87,9 @@
     report(sel);if(!texts)reload();
   }
   let at=0;
-  function reload(){if(!frame)return;at=Number(panel.querySelector('[data-hs-scrub]')?.value||0)/100;try{frame.contentWindow.location.reload()}catch(e){}}
+  /* marcar cinco platos seguidos recarga la vista previa una vez, no cinco */
+  let due=0;
+  function reload(){clearTimeout(due);const f=frame;if(f)due=setTimeout(()=>{if(f!==frame)return;at=Number(panel.querySelector('[data-hs-scrub]')?.value||0)/100;try{f.contentWindow.location.reload()}catch(e){}},220)}
   const inst=()=>{try{return frame?.contentWindow?.heroPreview?.instance||null}catch(e){return null}};
   function field(label,name,value,on,{area=false,max=60,hint=''}={}){
     const l=el('label','',label),i=el(area?'textarea':'input');if(!area)i.type='text';else i.rows=area===true?2:area;
