@@ -102,7 +102,7 @@
     function measure(){if(!measuring&&alive)measuring=root.requestAnimationFrame(()=>{measuring=0;if(alive)layout()})}
     function layout(){
       const W=node.clientWidth;if(!W||!list.length)return;
-      L.W=W;L.dpr=Math.min(2,root.devicePixelRatio||1);L.card=W<640?clamp(W*.5,150,220):clamp(W*.19,190,250);L.gap=L.card*(W<640?1.2:1.26);L.rope=L.card*.062;L.y=L.card*.42;
+      L.W=W;L.dpr=Math.min(2,root.devicePixelRatio||1);L.card=W<640?clamp(W*.5,150,220):clamp(W*.19,190,250);L.gap=L.card*(W<640?1.2:1.26);L.rope=L.card*.088;L.y=L.card*.42;
       node.style.setProperty('--lc-card',L.card+'px');
       S.forEach(s=>s.c.remove());
       const width=Math.max(W,(cards.length+.32)*L.gap);
