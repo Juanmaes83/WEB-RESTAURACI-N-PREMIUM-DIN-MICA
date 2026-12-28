@@ -25,6 +25,8 @@ export async function resolveQr({loc=location,fetchImpl=fetch,msg=document.getEl
     if(res.ok&&d.ok&&d.projectId===r&&ALLOWED.test(String(d.url||''))&&String(d.url).includes(r)){
       /* si algo falla en la oferta del club, se sigue al destino igual */
       if(d.club?.join===true){clearTimeout(timer);try{await club({r,code,msg,fetchImpl})}catch{}}
+      /* F4 · un QR con &ver=sumiller (por ejemplo, en la carta de vinos de la mesa) abre el sumiller si está despierto; si no, su destino de siempre */
+      if(d.sumiller===true&&q.get('ver')==='sumiller')return go(`/sumiller.html?r=${encodeURIComponent(r)}&c=${code}`,'sumiller');
       return go(d.url,'ok');
     }
     return go(cartaUrl(r),d.reason||'fallback');

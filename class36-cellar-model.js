@@ -28,6 +28,8 @@
   const str=(v,d='')=>typeof v==='string'?v.trim():(typeof v==='number'&&Number.isFinite(v)?String(v):d);
   const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v).toLowerCase():d;
   const SHAPES=['bordeaux','flute','cava','squat','half','beer'];
+  /* F4 · el cuerpo lo dice la casa; vacío, el sumiller usa el que suele tener ese tipo de vino, y lo dice */
+  const BODIES=['ligero','medio','intenso'];
   const MAX_WINES=24,MAX_LEDGES=3,CANVAS_W=1600;
 
   function media(m){
@@ -103,6 +105,7 @@
       do:str(raw?.do),
       vintage:/^(19|20)\d\d$/.test(vintage)||/^[a-záéíóúñ .\-]{1,24}$/i.test(vintage)?vintage:'',
       grape:str(raw?.grape),
+      body:BODIES.includes(raw?.body)?raw.body:'',
       notes:str(raw?.notes),
       glass:str(raw?.glass),
       bottle:str(raw?.bottle),
@@ -241,7 +244,7 @@
   const matches=(w,type)=>!type||w.type===type;
   const fill=(tpl,vars)=>String(tpl||'').replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m);
 
-  const api={DEFAULTS,TYPES,LIBRARY_BOTTLES,libraryBottle,SHAPES,MAX_WINES,MAX_LEDGES,CANVAS_W,media,types,luminance,inkFor,normalize,ready,cover,visible,wallBox,shelf,step,matches,fill};
+  const api={DEFAULTS,TYPES,LIBRARY_BOTTLES,libraryBottle,SHAPES,BODIES,MAX_WINES,MAX_LEDGES,CANVAS_W,media,types,luminance,inkFor,normalize,ready,cover,visible,wallBox,shelf,step,matches,fill};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   if(typeof window!=='undefined')window.RestaurantCellarModel=Object.freeze(api);
 })();

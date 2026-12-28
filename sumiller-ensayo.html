@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>El sumiller · ensayo</title>
+<link rel="stylesheet" href="./sumiller.css">
+<style>.bodeguero{border-top:1px solid #3a352e;background:#15120e;padding:.8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom))}.bodeguero p{margin:0 0 .5rem;color:#b9b1a4;font-size:.92rem;text-align:center}.bodeguero div{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}.bodeguero button{font:inherit;font-size:.92rem;min-height:44px;padding:.3rem .9rem;border-radius:999px;border:1px solid #8d8678;background:transparent;color:inherit;cursor:pointer}.bodeguero button[aria-pressed=true]{background:#f4efe6;color:#080807}.bodeguero button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}</style>
+</head>
+<body>
+<!-- F4 · ensayo del sumiller con una bodega FICTICIA (lote F, 28/12/2026). DORMIDO: solo si el servidor responde encendido (SUMILLER_TEST, nunca en Producción).
+     Es la página de verdad (sumiller.mjs) con un servidor de mentira que usa las mismas cuentas; abajo, un bodeguero de mentira marca vinos agotados.
+     ?vinos=3 (de 1 a 24) · ?color=1f6b4a · ?local=Nombre · ?sinprecio -->
+<div id="app"></div><div class="bodeguero" id="bodeguero" hidden></div><p id="gate" role="status" style="padding:24px;margin:0">…</p>
+<script src="./dos-idiomas.js"></script>
+<script src="./class36-cellar-model.js"></script>
+<script type="module">
+import {list,budgets,find} from './commerce/sumiller.mjs';
+const I=RestaurantIdiomas,g=document.getElementById('gate');
+I.add({'Esta página no está disponible.':'This page is not available.','Bodeguero de mentira: marca un vino como agotado mientras el cliente elige.':'Pretend cellar hand: mark a wine as sold out while the guest is choosing.','Cortar la conexión':'Cut the connection'});
+const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'sumiller'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+if(!on){const s=()=>{g.textContent=I.t('Esta página no está disponible.')};s();I.onChange(s);document.documentElement.dataset.sumiller='off'}
+else{
+  const q=new URLSearchParams(location.search),L=n=>`assets/biblioteca/bodega/botella-${n}.webp`;
+  const dishes=[{id:'gamba',name:'Gamba roja a la sal'},{id:'lubina',name:'Lubina a la brasa'},{id:'chuleta',name:'Chuleta de vaca madurada'},{id:'arroz',name:'Arroz del senyoret'},{id:'tomate',name:'Tomate de la huerta'},{id:'quesos',name:'Tabla de quesos'},{id:'tarta',name:'Tarta de queso al horno'}];
+  const base=[
+    {id:'albarino',name:'Punta Areal',type:'blanco',do:'Rías Baixas',vintage:'2024',grape:'Albariño',notes:'Salino y limón, muy fresco.',glass:'5 €',bottle:'24 €',dishes:['gamba','lubina'],reasons:{gamba:'la sal del vino y la de la gamba se dan la mano'}},
+    {id:'crianza',name:'Viña Carrascal Crianza',type:'tinto',do:'Rioja',vintage:'2021',grape:'Tempranillo',notes:'Fruta negra y madera fina.',glass:'6 €',bottle:'28 €',dishes:['chuleta'],reasons:{}},
+    {id:'verdejo',name:'Cuesta Blanca',type:'blanco',do:'Rueda',vintage:'2024',grape:'Verdejo',notes:'Hinojo y hierba recién cortada.',glass:'4 €',bottle:'19 €',dishes:['tomate']},
+    {id:'rosado',name:'Rosa de Tudela',type:'rosado',do:'Navarra',vintage:'2024',grape:'Garnacha',notes:'Fresa fresca, muy seco.',glass:'4,50 €',bottle:'21 €',dishes:['arroz'],reasons:{arroz:'aguanta el sofrito sin tapar el marisco'}},
+    {id:'priorat',name:'Terres de Pissarra',type:'tinto',body:'intenso',do:'Priorat',vintage:'2020',grape:'Garnacha y Cariñena',notes:'Pizarra, mora y monte bajo.',glass:'',bottle:'46 €',dishes:['chuleta'],reasons:{chuleta:'tiene fuerza para la grasa de la vaca madurada'}},
+    {id:'cava',name:'Brut Nature Can Serral',type:'espumoso',do:'Cava',vintage:'2021',grape:'Xarel·lo',notes:'Burbuja fina y pan tostado.',glass:'6 €',bottle:'30 €',dishes:['gamba'],image:{src:L('cava')}},
+    {id:'mencia',name:'Ladera del Sil',type:'tinto',body:'ligero',do:'Ribeira Sacra',vintage:'2023',grape:'Mencía',notes:'Frambuesa y violetas, ligero.',glass:'5 €',bottle:'26 €',dishes:['lubina'],reasons:{lubina:'un tinto ligero también va con pescado a la brasa'}},
+    {id:'fino',name:'Fino La Azotea',type:'generoso',body:'ligero',do:'Jerez',vintage:'',grape:'Palomino',notes:'Almendra y flor.',glass:'4 €',bottle:'18 €',dishes:['quesos']},
+    {id:'champagne',name:'Champagne Brut Réserve',type:'espumoso',do:'Champagne',vintage:'',grape:'Pinot noir',notes:'Brioche y tiza.',glass:'14 €',bottle:'75 €',dishes:[],image:{src:L('champagne')}},
+    {id:'moscatel',name:'Moscatel de la Marina',type:'dulce',do:'Alicante',vintage:'2022',grape:'Moscatel',notes:'Miel, azahar y piel de naranja.',glass:'5 €',bottle:'22 €',dishes:['tarta'],reasons:{tarta:'dulce con dulce, y el azahar limpia el queso'}}];
+  const n=Math.max(1,Math.min(24,+q.get('vinos')||base.length)),wines=Array.from({length:n},(_,i)=>i<base.length?base[i]:{...base[i%base.length],id:base[i%base.length].id+'-'+i,name:base[i%base.length].name+' '+['Reserva','Magnum','Selección'][Math.floor(i/base.length)-1]}).map(w=>q.has('sinprecio')?{...w,glass:'',bottle:''}:w);
+  const off=new Set();let cut=false;const J=o=>new Response(JSON.stringify(o),{status:200,headers:{'Content-Type':'application/json'}});
+  const fake=async(u,o)=>{const b=JSON.parse(o.body);if(cut)throw new TypeError('sin red');const W=list(RestaurantCellarModel.normalize({enabled:true,wines},dishes),dishes,[...off].flatMap(id=>[`bodega:${id}:copa`,`bodega:${id}:botella`]));
+    return J({ok:true,enabled:true,name:q.get('local')||'Casa Aurora',accent:'#'+(/^[0-9a-f]{6}$/i.test(q.get('color')||'')?q.get('color'):'c9843a'),wines:W,budgets:budgets(W),...(b.answers?{result:find(W,b.answers)}:{})})};
+  const box=document.getElementById('bodeguero'),kitchen=()=>box.replaceChildren(Object.assign(document.createElement('p'),{textContent:I.t('Bodeguero de mentira: marca un vino como agotado mientras el cliente elige.')}),Object.assign(document.createElement('div'),{}));
+  const paint=()=>{kitchen();const d=box.lastChild,b=(txt,on,fn,k)=>{const x=Object.assign(document.createElement('button'),{type:'button',textContent:txt,onclick:()=>{fn();paint()}});x.setAttribute('aria-pressed',String(on));x.dataset.fuera=k;d.append(x)};for(const w of wines)b(w.name,off.has(w.id),()=>off.has(w.id)?off.delete(w.id):off.add(w.id),w.id);b(I.t('Cortar la conexión'),cut,()=>{cut=!cut},'red')};
+  g.hidden=true;box.hidden=false;paint();I.onChange(paint);window.ensayo={off,red:v=>{cut=!v}};
+  const {start}=await import('./sumiller.mjs');window.sumiller=await start({fetchImpl:fake,loc:{search:'?r=00000000-0000-4000-8000-00000000f400',replace(){}}});document.documentElement.dataset.ensayo='1';
+}
+</script>
+</body>
+</html>

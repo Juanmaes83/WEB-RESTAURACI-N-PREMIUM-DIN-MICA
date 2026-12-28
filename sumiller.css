@@ -1,0 +1,64 @@
+/* F4 · El sumiller de tres preguntas. Mismo aire que «Tu mesa»: fondo casi negro, papel cálido, Playfair en los títulos (servida desde casa) */
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(assets/fuentes/playfair-display-600.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#080807;--fg:#f4efe6;--mute:#b9b1a4;--line:#3a352e;--serif:"Playfair Display",Georgia,serif;--marca:#c9a55c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.sm-aviso{padding:2rem 1.25rem;max-width:30rem;margin:0 auto}
+.sm-aviso a,.sm-aviso button{margin-top:1rem}
+.sm{display:flex;flex-direction:column;min-height:100dvh}
+.sm-izq{position:relative;flex:none}
+.sm-barra{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 28px;background:linear-gradient(rgba(8,6,4,.78),rgba(8,6,4,0))}
+.sm-local{margin:0;font:600 1.12rem/1.25 var(--serif);text-wrap:balance;overflow-wrap:anywhere;padding-top:8px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.sm-local::after{content:"";display:block;width:34px;height:3px;margin-top:7px;background:var(--marca)}
+.sm-barra .idiomas{margin:0;flex:none}.sm-barra .idiomas button{border-color:rgba(244,239,230,.6);color:var(--fg);background:rgba(8,6,4,.45)}.sm-barra .idiomas button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+/* la bodega: un mundo de 1600 × 893 (la foto de la pared) y una cámara que se acerca según quedan menos botellas */
+.sm-escena{position:relative;overflow:hidden;height:clamp(220px,38svh,360px);background:#24130a;flex:none}
+.sm-mundo{position:absolute;left:0;top:0;width:1600px;height:893px;transform-origin:0 0;transition:transform 1.05s cubic-bezier(.3,.7,.15,1)}
+.sm-mundo>.pared{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sm-bot,.sm-copa{position:absolute;left:0;bottom:230px;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.3,.7,.15,1),opacity .55s,filter .5s}
+.sm-bot img,.sm-copa img{position:relative;display:block;height:100%;width:auto;filter:brightness(.9) saturate(.95) sepia(.1)}
+.sm-bot{height:130px;padding:0}.sm-copa{height:94px}
+.sm-bot::before,.sm-copa::before{content:"";position:absolute;left:-14%;right:-22%;bottom:-4px;height:9px;background:radial-gradient(closest-side,rgba(10,4,0,.78),rgba(10,4,0,0));border-radius:50%}
+.sm-copa::before{left:4%;right:-6%}
+.sm-bot.fuera,.sm-copa.fuera{opacity:0}
+.sm-bot.detras img{filter:brightness(.66) saturate(.95) sepia(.28)}
+.sm-escena::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 80%,rgba(8,8,7,.9));box-shadow:inset 0 0 70px rgba(8,4,0,.55)}
+.sm-panel{width:100%;max-width:34rem;margin:0 auto;padding:1.1rem 1.25rem calc(1.6rem + env(safe-area-inset-bottom));flex:1;display:flex;flex-direction:column}
+.sm-panel h1,.sm-panel h2{font:600 clamp(1.55rem,6.4vw,2rem)/1.15 var(--serif);margin:.2rem 0 .9rem;text-wrap:balance}
+.sm-panel h1:focus,.sm-panel h2:focus{outline:none}
+.sm-paso{margin:0;color:var(--mute);font-size:.95rem;font-variant-numeric:tabular-nums}
+.sm-cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}.sm-quedan{margin:0;color:#e2cfa8;font-size:.95rem;font-variant-numeric:tabular-nums}
+.sm-ops{display:grid;gap:9px;margin:0 0 1rem}
+.sm-ops.dos{grid-template-columns:1fr 1fr}.sm-ops.dos>:last-child:nth-child(odd){grid-column:1/-1}
+.sm button,.sm a.sm-b,.sm-aviso button,.sm-aviso a{font:inherit;color:inherit;cursor:pointer}
+.sm-op{min-height:56px;padding:.6rem .9rem;text-align:left;border:1px solid #6b6254;border-radius:12px;background:#14110d;line-height:1.25;transition:background .2s,border-color .2s}
+.sm-op b{display:block;font-weight:600}.sm-op small{display:block;color:var(--mute);font-size:.88rem;margin-top:2px}
+.sm-op[aria-pressed=true]{background:var(--fg);color:var(--bg)}.sm-op[aria-pressed=true] small{color:#4a443b}
+@media(hover:hover){.sm-op:hover{background:#221c15;border-color:#a3977f}.sm-op[aria-pressed=true]:hover{background:var(--fg)}}
+.sm :focus-visible,.sm-aviso :focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.sm .sm-vino>button:focus-visible{outline-offset:-3px;border-radius:14px}
+.sm-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.5rem 1.1rem;border-radius:12px;border:1px solid #6b6254;background:transparent;text-decoration:none;text-align:center}
+.sm-b.lleno{background:var(--fg);color:var(--bg)!important;border-color:var(--fg);font-weight:600}
+.sm-pie{margin-top:auto;padding-top:.6rem;display:flex;flex-wrap:wrap;gap:10px}
+.sm-resp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem;padding:0;list-style:none}
+.sm-resp button{min-height:44px;padding:.3rem .85rem;border-radius:999px;border:1px solid var(--line);background:#14110d;font-size:.95rem}
+.sm-resp button::after{content:" ✎";color:var(--mute)}
+.sm-lista{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:10px}
+.sm-vino{border:1px solid var(--line);border-radius:14px;background:#14110d;overflow:hidden}
+.sm-vino.es{border-color:#a3977f}
+.sm-vino>button{display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;padding:.85rem 1rem;border:0;background:none;text-align:left;min-height:56px;align-items:baseline}
+.sm-vino b{font:600 1.22rem/1.25 var(--serif);overflow-wrap:anywhere}
+.sm-vino .datos{grid-column:1;color:var(--mute);font-size:.93rem}
+.sm-vino .precio{grid-row:1/3;grid-column:2;text-align:right;font-variant-numeric:tabular-nums;font-size:.95rem;white-space:nowrap}
+.sm-vino .precio span{display:block}
+.sm-mas{padding:0 1rem 1rem}
+.sm-mas p{margin:0 0 .5rem}.sm-mas ul{margin:0;padding:0 0 0 1.1rem}.sm-mas li{margin:.25rem 0}
+.sm-nota{color:var(--mute);font-size:.92rem;margin:.2rem 0}
+.sm-ojo{border-left:3px solid #f0b4a8;padding-left:.8rem;margin:0 0 1rem}
+@media(min-width:900px){
+  .sm{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(400px,.85fr)}
+  .sm-izq{position:sticky;top:0;height:100svh}.sm-escena{height:100%}
+  .sm-panel{padding:clamp(2rem,9svh,6rem) 2.5rem 2rem;max-width:38rem;margin:0}
+  .sm-barra{padding:22px 26px 40px}.sm-local{font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){.sm *,.sm *::before{transition:none!important}}

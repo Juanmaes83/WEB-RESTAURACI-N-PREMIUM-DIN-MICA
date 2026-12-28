@@ -1,0 +1,22 @@
+/* Inglés de «El sumiller de tres preguntas» (F4, 28/12/2026) */
+export const EN={
+'El sumiller':'The sommelier','¿Qué vas a comer?':'What are you having?','¿Cómo te gusta el vino?':'How do you like your wine?','¿Cuánto quieres gastar?':'How much would you like to spend?',
+'Pescado y marisco':'Fish and seafood','Carne':'Meat','Arroz y pasta':'Rice and pasta','Verdura y ensalada':'Vegetables and salad','Quesos y embutidos':'Cheese and cured meats','Postre':'Dessert','Un poco de todo':'A bit of everything',
+'Ligero':'Light','Fresco, fácil de beber':'Fresh and easy to drink','Medio':'Medium','Ni flojo ni pesado':'Neither thin nor heavy','Intenso':'Full-bodied','Con cuerpo, llena la boca':'Rich, fills your mouth','Me da igual':'I don’t mind',
+'Hasta {p} la botella':'Up to {p} a bottle','Por copas':'By the glass','Desde {p} la copa':'From {p} a glass','Sin tope':'No limit',
+'Pregunta {i} de {n}':'Question {i} of {n}','Atrás':'Back','Cambiar: {x}':'Change: {x}','Empezar de nuevo':'Start again','Tus respuestas':'Your answers',
+'{n} vinos en la carta':'{n} wines on the list','Encajan {n} de {m}':'{n} of {m} match','Encaja 1 de {m}':'1 of {m} matches','Con eso no encaja ninguno':'None match that',
+'Buscando en la carta de vinos…':'Looking through the wine list…','Este es tu vino':'This is your wine','Estos son tus dos vinos':'These are your two wines','Estos son tus tres vinos':'These are your three wines','Hay {n} que encajan. Te enseñamos los tres primeros.':'{n} match. Here are the first three.',
+'Copa {p}':'Glass {p}','Botella {p}':'Bottle {p}','Precio: pregunta al personal':'Price: ask the staff','Por qué':'Why',
+'La casa lo recomienda con «{d}».':'The house recommends it with “{d}”.','La casa lo recomienda con «{d}»: {w}':'The house recommends it with “{d}”: {w}',
+'Los {t} suelen ir bien con {f}.':'{T} usually go well with {f}.','tintos':'red wines','blancos':'white wines','rosados':'rosés','espumosos':'sparkling wines','generosos':'fortified wines','vinos dulces':'sweet wines',
+'pescado y marisco':'fish and seafood','carne':'meat','arroz y pasta':'rice and pasta','verdura y ensalada':'vegetables and salad','quesos y embutidos':'cheese and cured meats','postres':'desserts',
+'Cuerpo ligero, según la casa.':'Light-bodied, according to the house.','Cuerpo medio, según la casa.':'Medium-bodied, according to the house.','Cuerpo intenso, según la casa.':'Full-bodied, according to the house.',
+'Los {t} suelen ser ligeros.':'{T} are usually light.','Los {t} suelen tener cuerpo medio.':'{T} are usually medium-bodied.','Los {t} suelen ser intensos.':'{T} are usually full-bodied.',
+'La botella cuesta {p}: dentro de tus {c}.':'The bottle is {p}: within your {c}.','Se sirve por copas, a {p}.':'Served by the glass, at {p}.',
+'Ningún vino de la carta cumple las tres cosas':'No wine on the list meets all three','Cambia una respuesta y hay vino:':'Change one answer and there is wine:','Hasta {p} la botella: {v}':'Up to {p} a bottle: {v}','Sin tope de precio: {v}':'No price limit: {v}','Más ligero: {v}':'Lighter: {v}','De cuerpo medio: {v}':'Medium-bodied: {v}','Más intenso: {v}':'Fuller: {v}','Para comer de todo: {v}':'To go with everything: {v}','1 vino':'1 wine','{n} vinos':'{n} wines',
+'No te vamos a proponer un vino que no está. Pregunta al personal o empieza de nuevo.':'We won’t suggest a wine that isn’t there. Ask the staff or start again.',
+'Mientras elegías se ha acabado: {x}.':'While you were choosing, this sold out: {x}.','Sin conexión: esto es lo que había en la carta hace un momento. Confírmalo con el personal.':'No connection: this is what was on the list a moment ago. Check with the staff.',
+'Enséñale esta pantalla a quien te atiende. Aquí no se pide ni se paga nada.':'Show this screen to your waiter. Nothing is ordered or paid for here.','Las botellas y copas son imágenes orientativas.':'Bottles and glasses are for illustration only.','Solo para mayores de 18 años. Si tienes alergias, pregunta al personal.':'Over 18s only. If you have allergies, ask the staff.',
+'Volver a tu mesa':'Back to your table','Ver la carta':'See the menu','Cargando…':'Loading…','Este enlace no es válido. Pide ayuda al personal.':'This link is not valid. Ask the staff for help.','No se pudo abrir la carta de vinos. Vuelve a intentarlo.':'The wine list could not be opened. Try again.','Volver a intentarlo':'Try again','Ahora no hay vinos entre los que elegir. Pregunta al personal.':'There are no wines to choose from right now. Ask the staff.'
+};

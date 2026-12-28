@@ -53,7 +53,7 @@ Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con
 | F1 | Pregúntale a tu restaurante | #377 | `escaparates/lote-f1-tu-semana` | 83 de 83 |
 | F2 | El carné vivo | #378 | `escaparates/lote-f2-carne` | 83 de 83 |
 | F3 | La caja que se abre | #379 | `escaparates/lote-f3-caja` | 86 de 86 |
-| F4 | El sumiller: reglas y parte del servidor | sin PR | `escaparates/lote-f4-sumiller` | Sin pruebas todavía |
+| F4 | El sumiller de tres preguntas | ver GitHub | `escaparates/lote-f4-sumiller` | 12 de reglas y 22 en Chromium en local |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -74,19 +74,8 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
 
 ### Bloque 2 · Terminar el Lote F
 
-1. **F4 · El sumiller de tres preguntas.** Empezado.
-   - Hecho:
-     - `commerce/sumiller.mjs`: reglas puras. Filtra por comida, cuerpo y presupuesto, explica cada motivo y, si no hay vino, dice qué respuesta cambiar, con números reales. Probado a mano con `presets/demo/DEMO-BODEGA.json`; todavía **sin** archivo de pruebas.
-     - `server/sumiller.mjs`: el interruptor `SUMILLER_TEST` y la lectura de la carta publicada. **Sin enganchar**.
-   - Falta:
-     - La ruta `sumiller` en `server/commerce-http.mjs`, junto a `movil-status`.
-     - Dos campos en `class36-cellar-model.js` y en su Studio: `out` (agotado) y `body` (cuerpo). Las reglas ya los leen y el modelo todavía los descarta.
-     - La pantalla `sumiller.mjs` con su inglés, su botón en `mesa.html` y la entrada desde `q.html`.
-     - Ensayo, pruebas, workflow, documentación y vídeo.
-   - Imágenes ya en la biblioteca: `assets/biblioteca/bodega/` (pared y botellas) y `assets/biblioteca/bebidas-vinos/` (copas).
-   - Reglas:
-     - Si no hay vino, se ofrece otra búsqueda. Nunca se inventa uno.
-     - Siempre se puede volver atrás.
+1. **F4 · El sumiller de tres preguntas.** Construido y probado, en borrador, dormido con `SUMILLER_TEST`. Falta Muse y el OK visual de Juan. Detalle en `docs/EL-SUMILLER.md`.
+   - Decisión: no hay un campo «agotado» nuevo en el vino. Manda la lista del Pedido (`modules.order.unavailable`), por copa y por botella.
 2. **F5 · La rueda de los años.** Sin empezar.
    - Fotos autorizadas por año, en Historia, con selector y lista además del giro.
    - Sin año no se inventa una fecha.
