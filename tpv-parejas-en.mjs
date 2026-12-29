@@ -1,0 +1,25 @@
+/* Inglés de «Tu carta y tu TPV» (studio-tpv-parejas.mjs) */
+export const EN={
+'Tu carta y tu TPV':'Your menu and your till',
+'Di qué plato es cada código del TPV. Vale también para lo que ya has vendido.':'Say which dish each till code is. It also applies to what you have already sold.',
+'Leyendo lo que ha vendido tu TPV…':'Reading what your till has sold…',
+'No se ha podido leer. Prueba otra vez.':'It could not be read. Try again.','Probar otra vez':'Try again',
+'Publica tu carta primero: los productos se emparejan con lo publicado.':'Publish your menu first: products are matched to what is published.',
+'Tu TPV aún no ha enviado ventas con productos. Aparecerán aquí en cuanto lleguen.':'Your till has not sent any sales with products yet. They will show here as soon as they arrive.',
+'Tu TPV envía el total de cada venta, sin decir qué platos son. No hay nada que emparejar.':'Your till sends the total of each sale without saying which dishes. There is nothing to match.',
+'{a} de {b} códigos resueltos':'{a} of {b} codes settled','{a} de {b} códigos al guardar':'{a} of {b} codes once saved','Al guardar, el {p} % de lo vendido tendrá nombre.':'Once saved, {p} % of sales will have a name.',
+'{p} % de lo vendido ya tiene nombre.':'{p} % of sales now has a name.',
+'Ventas de los últimos 90 días.':'Sales from the last 90 days.',
+'También llegan ventas de «{x}», que no es el TPV enlazado. No se cuentan aquí.':'Sales are also coming in from “{x}”, which is not the linked till. They are not counted here.',
+'Pendientes ({n})':'To do ({n})','Todos ({n})':'All ({n})','Qué códigos ver':'Which codes to show',
+'Buscar por nombre o código':'Search by name or code','Nada con ese nombre.':'Nothing by that name.','Todo emparejado.':'Everything is matched.',
+'Código {c}':'Code {c}','{n} vendidos':'{n} sold','{a} la unidad':'{a} each',
+'Sin emparejar':'Not matched','No es un plato (bolsa, extra…)':'Not a dish (bag, extra…)','Ya no está en la carta':'No longer on the menu',
+'Bodega':'Wine list','Platos':'Dishes','Plato de la carta para {x}':'Menu dish for {x}',
+'Se llama igual: ':'Same name: ','Usar':'Use','Usar {y} para {x}':'Use {y} for {x}','Usar las {n} que se llaman igual':'Use the {n} with the same name',
+'El precio no coincide: {a} en el TPV, {b} en la carta.':'The price does not match: {a} at the till, {b} on the menu.',
+'Guardar {n} cambios':'Save {n} changes','Guardar un cambio':'Save one change','Descartar':'Discard','Guardando…':'Saving…',
+'Guardado.':'Saved.','No se ha guardado. Tus cambios siguen aquí.':'Not saved. Your changes are still here.',
+'Un plato ha cambiado en la carta. Vuelve a elegirlo.':'A dish has changed on the menu. Choose it again.',
+'Cambios sin guardar: {n}':'Unsaved changes: {n}','Se muestran los 500 más vendidos. Faltan {n}.':'Showing the 500 best sellers. {n} more are not shown.'
+};

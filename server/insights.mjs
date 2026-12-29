@@ -6,6 +6,8 @@
 import projectModel from '../project-model.js';
 import {normalizeSites} from '../commerce/locations.mjs';
 import {answers,normalizeCosts,normalizeVat,shift,WEEKS} from '../commerce/insights.mjs';
+import {pairsEnabled} from './pos.mjs';
+import {remap,FUERA} from '../integrations/pos-parejas.mjs';
 export const insightsEnabled=(env=process.env)=>env.INSIGHTS_TEST==='1'&&env.VERCEL_ENV!=='production';
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s));
 const today=(tz,now)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(new Date(now));
@@ -20,6 +22,9 @@ export function insightsService({rpc,restaurantId,now=Date.now}){
       /* el día de hoy va a medias: contarlo haría flojo al día en que se mira */
       const end=endDate>=day?shift(day,-1):endDate;
       const data=await rpc('owner_sales',{p_restaurant:restaurantId,p_from:shift(end,-(WEEKS*7-1)),p_to:end}).catch(()=>null);
+      /* el TPV habla con sus códigos: se leen con las parejas de hoy. Lo que no es un plato (una bolsa) no entra en las preguntas de platos */
+      if(data?.pos?.length&&pairsEnabled()){const c=await rpc('pos_connection',{p_restaurant:restaurantId}).catch(()=>null);
+        data.pos=data.pos.map(x=>{const e=remap(x.e,c);return {...x,e:{...e,lines:(e.lines||[]).filter(l=>l.productId!==FUERA)}}})}
       return data?{status:200,ok:true,...answers({data,config:cfg,sites,end})}:off;
     },
     async costs({vat,costs}={}){
