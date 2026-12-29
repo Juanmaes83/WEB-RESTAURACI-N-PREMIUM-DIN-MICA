@@ -125,7 +125,13 @@
   }
   async function loadMedia(slot){try{const rec=await tx(MEDIA,'readonly',s=>s.get(slot));if(rec)return rec;}catch{mode='fallback';}return cacheLoadMedia(slot);}
   async function deleteMedia(slot){try{await tx(MEDIA,'readwrite',s=>s.delete(slot));}catch{}if('caches' in window){const cache=await caches.open(CACHE_NAME);await cache.delete(mediaUrl(slot));}const all=readMeta();delete all[slot];writeMeta(all);}
-  async function listMedia(){try{return await tx(MEDIA,'readonly',s=>s.getAll());}catch{return [];}}
+  /* también lo que se guardó en el sitio de reserva (Safari en privado no admite archivos en IndexedDB): estaba guardado y no salía en «Mis archivos» (29/12) */
+  async function listMedia(){
+    let out=[];try{out=await tx(MEDIA,'readonly',s=>s.getAll())||[];}catch{}
+    const hay=new Set(out.map(r=>r.slot));
+    for(const slot of Object.keys(readMeta())){if(hay.has(slot))continue;try{const r=await cacheLoadMedia(slot);if(r)out.push(r);}catch{}}
+    return out;
+  }
   async function clearMedia(){try{await tx(MEDIA,'readwrite',s=>s.clear());}catch{}if('caches' in window)await caches.delete(CACHE_NAME);localStorage.removeItem(MEDIA_META_KEY);}
 
   async function verifyPersistence(){

@@ -5,6 +5,7 @@ on:
     paths:
       - 'restaurant-media-picker.js'
       - 'restaurant-media.js'
+      - 'class4-store.js'
       - 'styles-v23.css'
       - 'assets/biblioteca/catalogo.json'
       - 'tests/media-picker-biblioteca-e2e.mjs'
