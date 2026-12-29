@@ -103,6 +103,8 @@ export async function quotes(req,res){
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
+    /* el paso al móvil desde «Vinos» (29/12): solo si ese local tiene la bodega en el móvil */
+    if(p.body.action==='bodega-movil-status')return send(res,{status:200,ok:true,enabled:bodegaMovilEnabled(process.env,p.body.restaurantId)});
     /* C4 · la tienda con dirección limpia (?tienda=1) y la firma de cocina en el Studio normal: dormidas */
     if(p.body.action==='studio-orden-status'){const enabled=moduleOn('STUDIO_ORDEN_TEST',p.body.restaurantId);return send(res,{status:200,ok:true,enabled,menu:enabled?'zonas':'pestanas'})}
     if(p.body.action==='tienda-status')return send(res,{status:200,ok:true,enabled:moduleOn('TIENDA_TEST',p.body.restaurantId)});
