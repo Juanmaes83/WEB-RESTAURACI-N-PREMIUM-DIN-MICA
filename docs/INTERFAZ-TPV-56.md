@@ -63,7 +63,7 @@ Los ids del TPV se traducen con una tabla por local (`mapping.products`, `mappin
 - Studio (`studio-pos.mjs`, solo el dueño): enlazar el TPV, ver dirección y secreto una vez, y conciliar el día en euros.
 - Pruebas: `tests/pos-56-pg.mjs` (9/9 Postgres) y `tests/studio-kitchen-ui.mjs` (pantalla, 6/6).
 
-**Sigue bloqueado:** elegir el proveedor de TPV del local piloto y que admita avisos (webhooks). Sin eso no hay datos reales. La tabla de traducción de productos aún se guarda por API (`mapping`), sin pantalla.
+**Sigue bloqueado:** elegir el proveedor de TPV del local piloto y que admita avisos (webhooks). Sin eso no hay datos reales. La tabla de traducción de productos ya tiene pantalla (`docs/PAREJAS-TPV.md`).
 
 ## Adaptador Square (sandbox, 16/12)
 
@@ -78,6 +78,7 @@ Los ids del TPV se traducen con una tabla por local (`mapping.products`, `mappin
 Food Studio no emite facturas: las emite el TPV del local, que es quien debe estar adaptado y tener su declaración responsable.
 
 - **Hecho:** una venta que anotan la web y el TPV cuenta una vez, y su devolución también. Antes la devolución se restaba dos veces en el resumen del día: un pedido de 30 € devuelto dejaba −30 €. Por pedido manda el lado que más ha devuelto, igual que en «Tu semana».
-- **Falta: enviar al TPV los pedidos pagados en la web.** Hoy la interfaz solo recibe. Sin ese envío el TPV no puede emitir su tique. La base es `order_outbox` (FS11), que ya alimenta la cocina.
-- **Falta:** una pantalla para emparejar los productos de la carta con los del TPV, y el adaptador del TPV que use el local piloto, probado antes en su entorno de pruebas.
+- **Parte común hecha, apagada: enviar al TPV los pedidos pagados en la web.** Cola, reintentos, sin tiques repetidos y aviso si algo no llega. Probada solo con un TPV simulado. Ver `docs/ENVIO-TPV.md`.
+- **Hecho, apagado:** la pantalla para emparejar los productos de la carta con los del TPV (`docs/PAREJAS-TPV.md`).
+- **Falta:** el adaptador del TPV que use el local piloto, probado antes en su entorno de pruebas.
 - **Límite conocido:** el TPV debe mandar `orderRef` (la referencia del pedido web) en la venta. Sin ella no se sabe que son la misma y contaría dos veces.

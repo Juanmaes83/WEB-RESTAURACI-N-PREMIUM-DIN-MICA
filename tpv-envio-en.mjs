@@ -1,0 +1,28 @@
+/* Inglés de «Pedidos de la web en tu TPV» (studio-tpv-envio.mjs) */
+export const EN={
+'Pedidos de la web en tu TPV':'Web orders in your till',
+'Cada pedido pagado en la web se manda a tu TPV. El tique lo emite el TPV, no la web.':'Every order paid on the web is sent to your till. The till issues the receipt, not the web.',
+'Ensayo: todavía no hay conexión con un TPV real y no se emite ningún tique.':'Rehearsal: there is no connection to a real till yet, and no receipt is issued.',
+'Solo se mandan los pedidos que se paguen desde que lo enciendas.':'Only orders paid after you turn it on are sent.',
+'Los que se paguen mientras está en pausa no se mandan: pásalos a mano.':'Orders paid while it is paused are not sent: enter them by hand.',
+'Tu TPV todavía no está conectado.':'Your till is not connected yet.','Cuando lo esté, podrás encender el envío aquí. Mientras, pasa los pedidos a mano.':'Once it is, you can turn on sending here. Until then, enter the orders by hand.',
+'Encender el ensayo':'Turn on the rehearsal','Encender el envío':'Turn on sending','Pausar':'Pause','Enviar ahora':'Send now',
+'Aún no ha entrado ningún pedido.':'No orders have come in yet.','Todo enviado: {n}.':'All sent: {n}.','Enviados: {n}. Esperan: {q}.':'Sent: {n}. Waiting: {q}.','Enviados: {n}. Sin resolver: {m}.':'Sent: {n}. Unresolved: {m}.',
+'El más antiguo espera desde hace {m} minutos. Mira si tu TPV está encendido y con internet.':'The oldest has been waiting for {m} minutes. Check that your till is on and online.',
+'Necesitan que los mires ({n})':'Need your attention ({n})','Pedido {r} · {a}':'Order {r} · {a}','Devolución del pedido {r} · {a}':'Refund for order {r} · {a}',
+'El TPV no contestó y no sabemos si lo tiene. Búscalo en el TPV antes de decidir.':'The till did not answer and we do not know whether it has it. Look for it in the till before you decide.',
+'Falta el código del TPV de estos productos.':'These products have no till code.',
+'El TPV lo ha rechazado.':'The till has rejected it.','El TPV dice: «{x}»':'The till says: “{x}”',
+'Lleva un día sin poder enviarse.':'It has not been possible to send it for a day.',
+'La venta se pasó a mano. Haz también la devolución en el TPV.':'The sale was entered by hand. Enter the refund in the till too.',
+'Los importes no cuadran con lo cobrado. Pásalo a mano y avísanos.':'The amounts do not match what was charged. Enter it by hand and let us know.',
+'Este TPV ya no está conectado. Pásalo a mano.':'This till is no longer connected. Enter it by hand.',
+'Código de {x} en el TPV':'Till code for {x}','Tiene varios códigos: {l}':'It has several codes: {l}','Reparto':'Delivery',
+'Guardar y enviar':'Save and send','Ya está en el TPV':'It is already in the till','Enviar otra vez':'Send again','No está: enviar otra vez':'It is not there: send again',
+'Número de tique (si lo tienes)':'Receipt number (if you have it)','Confirmar':'Confirm','Volver':'Back',
+'¿Seguro que no está? Si está, saldrán dos tiques.':'Are you sure it is not there? If it is, there will be two receipts.','Sí, enviar otra vez':'Yes, send again',
+'Últimos enviados':'Last sent','Tique {x}':'Receipt {x}','Pasado a mano':'Entered by hand',
+'Guardando…':'Saving…','Hecho.':'Done.','No se ha podido. Prueba otra vez.':'It did not work. Try again.','Alguien lo ha cambiado antes. Ya ves cómo está ahora.':'Someone changed it first. This is how it is now.',
+'Escribe todos los códigos.':'Enter all the codes.','No se ha podido leer. Prueba otra vez.':'It could not be read. Try again.','Probar otra vez':'Try again','Leyendo…':'Reading…',
+'Se muestran 50. Faltan {n}.':'Showing 50. {n} more are not shown.'
+};

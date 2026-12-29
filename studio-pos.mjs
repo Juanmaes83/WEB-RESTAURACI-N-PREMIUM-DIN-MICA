@@ -55,6 +55,9 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,origin=location.ori
             :h('ul',{class:'rs-pos__diffs'},d.differences.map(x=>h('li',{},KIND[x.kind]+': '+(x.kind==='importe'?FIELD[x.field]+' TPV '+(x.field.includes('ickets')?x.tpv:fmt(x.tpv))+' · recibido '+(x.field.includes('ickets')?x.libro:fmt(x.libro)):(x.externalId||x.eventId))))));
         live.textContent=d.match?'Cierre conciliado.':d.differences.length+' diferencia(s).'};
       parts.push(h('h5',{},'Conciliar el cierre del día'),f,out);
+      /* pedidos web → TPV: módulo aparte, solo si el servidor lo tiene encendido */
+      if(st.out===true){const out=h('div',{'data-envio':''});parts.push(out);
+        import('./studio-tpv-envio.mjs').then(m=>m.mountOut(out,{call})).catch(()=>out.remove())}
       /* parejas TPV ↔ carta: módulo aparte, solo si el servidor lo tiene encendido */
       if(st.pairs===true){const pairs=h('div',{'data-parejas':''});parts.push(pairs);
         import('./studio-tpv-parejas.mjs').then(m=>m.mountPairs(pairs,{call})).catch(()=>pairs.remove())}
