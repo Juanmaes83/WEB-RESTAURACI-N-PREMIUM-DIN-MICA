@@ -242,7 +242,7 @@ Sustituye a «Vídeos para tus redes» en la zona Clientes. No quita nada: los v
 
 **Orden propuesto:** C27, A, B, C. La D, cuando haya cuentas.
 
-**Hecho el 29/12, dormido:** C27, A, B y C. Ver [`PUBLICAR-EN-REDES.md`](PUBLICAR-EN-REDES.md).
+**Hecho y fusionado el 29/12 (#422), dormido:** C27, A, B y C. Ver [`PUBLICAR-EN-REDES.md`](PUBLICAR-EN-REDES.md).
 
 ## 8. Lo que decide Juan
 
