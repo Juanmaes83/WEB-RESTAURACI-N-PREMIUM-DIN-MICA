@@ -34,7 +34,7 @@ Este es el orden.
 
 **8. Tu bodega, segunda parte.** [#391](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/391), **en `main` (`ec1b0f73`)**, con todas sus comprobaciones en verde y Producción comprobada. Traer toda la bodega desde un Excel, un CSV o la foto de la carta de vinos; existencias con aviso de «Quedan pocas»; lotes; y hasta 300 vinos, por tramos de 24 en la estantería. Dormida con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`. Falta probarla con el Excel y la carta de vinos de un local de verdad.
 
-**9. GSAP en casa, licencias y la cinta.** [#392](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/392). **Este lote sí se nota en la web pública:** GSAP deja de pedirse fuera (mismos archivos oficiales, servidos desde `vendor/gsap/`) y la cinta de platos ya no parpadea cuando hay cuatro o menos. Registro de licencias en `docs/LICENCIAS-Y-ORIGEN.md`. **Como no va dormido, espera el sí de Juan.**
+**9. GSAP en casa, licencias y la cinta.** [#392](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/392), **en `main` (`82ff6a78`) y en la web pública** con el OK de Juan del 29/12, 09:00. 15 de 15 comprobaciones en verde y Producción comprobada. **Este lote sí se nota en la web pública:** GSAP deja de pedirse fuera (mismos archivos oficiales, servidos desde `vendor/gsap/`) y la cinta de platos ya no parpadea cuando hay cuatro o menos. Registro de licencias en `docs/LICENCIAS-Y-ORIGEN.md`.
 
 **10. El archivo de etiquetas.** [#393](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/393), **en `main` (`7334d7a9`)**, 137 de 137 comprobaciones en verde y Producción comprobada. La carta de vinos como un cajón de fichas: se pasan, se buscan y se piden. Sirve con seis vinos y con trescientos. Dormido con `ARCHIVO_ETIQUETAS_TEST`. Detalle en `docs/ARCHIVO-DE-ETIQUETAS.md`. Falta verlo en un móvil de verdad.
 
@@ -86,7 +86,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 9. Class 31 (la cinta): el parpadeo era real. Con cuatro platos o menos, hasta tres saltaban de sitio a la vista. Medido antes y después: de 3 a 0. Hecho, #392.
 10. M10: la tabla comparativa. Redactada en `docs/M10-COMPARATIVA-Y-OFERTA.md`. No se publica sin la oferta cerrada.
 11. GSAP servido desde casa en la web pública. Hecho, #392.
-12. Mis fotos v2: hecha, #394. Revisión visual de los motores: hecha, `docs/REVISION-VISUAL-29-12.md`. Nueve defectos, arreglados en #395, que cambia la web pública y espera el sí de Juan.
+12. Mis fotos v2: hecha, #394. Revisión visual de los motores: hecha, `docs/REVISION-VISUAL-29-12.md`. Nueve defectos, arreglados en #395, **en `main` (`eff90292`) y en la web pública** con el OK de Juan del 29/12, 09:00.
 
 **La lista A está terminada**, salvo el punto 7, que espera un sí o un no de Juan. Todo lo que falta por mirar está junto en `revision.html`, en la rama `review/escaparates-todo`, que no se fusiona nunca.
 
@@ -184,10 +184,11 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | L | La casa abierta | #389 | En `main`, dormida (`ea94a184`) |
 | M | Atelier, piel de la Carta Viva | #390 | En `main`, dormida (`c089c7fd`) |
 | N | Tu bodega, segunda parte | #391 | En `main`, dormida (`ec1b0f73`) |
-| O | GSAP en casa, licencias y la cinta sin parpadeo | #392 | Hecho. **Se nota en la web pública: espera el sí de Juan** |
+| O | GSAP en casa, licencias y la cinta sin parpadeo | #392 | En `main` y en la web pública (`82ff6a78`), con el OK de Juan |
 | P | El archivo de etiquetas | #393 | En `main`, dormido (`7334d7a9`) |
 | Q | Mis fotos en la cuenta y borrador de M10 | #394 | En `main`, dormido (`aab39721`) |
-| R | Repaso visual: nueve defectos | #395 | Hecho. **Se nota en la web pública: espera el sí de Juan** |
+| R | Repaso visual: nueve defectos | #395 | En `main` y en la web pública (`eff90292`), con el OK de Juan |
+| S | La tilde del título no pisa la línea de arriba | #397 | Hecho. **Se nota en la web pública: espera el sí de Juan** |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -482,7 +483,7 @@ Claude prepara lo técnico, se lo recuerda a Juan en una lista corta y no lo hac
 - Ramas viejas: hay un inventario. No se borra ninguna sin el OK de Juan.
 - Probar en móvil, tableta y televisión de verdad. Ninguna pieza de B a F se ha visto ahí.
 - Seguir un pedido de prueba completo con la caja.
-- GSAP se carga desde fuera en la web pública. #392 lo sirve desde casa. Las piezas nuevas no cargan nada desde CDN de terceros.
+- GSAP se sirve desde casa (`vendor/gsap/`) también en la web pública, desde #392. Las piezas nuevas no cargan nada desde CDN de terceros.
 
 ## 4. Método REA + SCULPT (para cualquier referencia de otros)
 
