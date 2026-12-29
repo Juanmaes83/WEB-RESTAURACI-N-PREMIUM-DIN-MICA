@@ -43,7 +43,7 @@
     ['bebidas','beverages','carta','Bebidas','Refrescos, cócteles y cafés, con foto y precio.','Bebidas','cerveza refresco café',{on:'beverages.enabled'}],
     ['vinos','cellar','carta','Vinos','Tu bodega: etiqueta, añada, precio y con qué plato va.','Bodega','bodega sumiller botella maridaje escanear código de barras',{on:'modules.cellar.enabled'}],
     ['envases','negocio-envases','carta','Envases para llevar','Cómo sale tu comida: caja, color y logotipo.','Envases','caja take away'],
-    ['marca','brand','web','Nombre, logo y colores','Tu nombre, tus colores y tu logotipo.','Marca','identidad logotipo'],
+    ['marca','brand','web','Nombre, logo y colores','Tu nombre, tus colores y tu logotipo.','Marca','identidad logotipo letra tipografía manual imprenta'],
     ['textos','content','web','Textos','Las frases de tu web, en orden, de arriba abajo.','Contenido','frase título',{tab:'Textos'}],
     ['idiomas','class6','web','Textos','Los mismos textos en español e inglés, y la historia de cada plato.','Idiomas & Story','traducción traducir english',{tab:'Español e inglés',de:'textos',foto:'textos'}],
     ['fotos','media','web','Fotos y vídeos','Qué foto va en cada sitio de tu web, y tus fotos subidas.','Media','imagen subir portada',{tab:'En tu web'}],

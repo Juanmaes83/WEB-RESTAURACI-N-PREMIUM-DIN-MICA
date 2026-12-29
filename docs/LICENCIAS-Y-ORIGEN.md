@@ -41,7 +41,7 @@ Regla de la casa (REA + SCULPT): se entiende y se rehace propio. Sin licencia, n
 
 Doce familias de Google Fonts, todas con licencia **SIL OFL**, comprobada el 29/12 en `google/fonts`: Playfair Display, Anton, Caveat, Caveat Brush, DM Sans, Italiana, Archivo, Dela Gothic One, Shippori Mincho, Zen Kaku Gothic New, Instrument Sans y Barlow Condensed.
 
-Solo Playfair Display está en casa (`assets/fuentes/`, con su licencia). **Las demás se piden a Google**, que recibe la dirección IP de cada visitante. Es un tema de privacidad que falta decidir: ver `PRIVACIDAD-04.md`.
+En casa, en `assets/fuentes/` y cada una con su licencia: Playfair Display y, desde el 29/12, Italiana, DM Serif Display, Fraunces, Bebas Neue y Caveat (bajadas de los paquetes npm de Fontsource, para «Tu marca»). DM Serif Display, Fraunces y Bebas Neue son nuevas y también son SIL OFL. **La web sigue pidiendo las demás a Google**, que recibe la dirección IP de cada visitante. Es un tema de privacidad que falta decidir: ver `PRIVACIDAD-04.md`.
 
 ## Imágenes, vídeo y sonido
 

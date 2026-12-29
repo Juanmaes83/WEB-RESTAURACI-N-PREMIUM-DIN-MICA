@@ -1,7 +1,8 @@
 /* Celebraciones · lote D: la puerta del libro y «Tu fiesta, antes de pagarla». Ver docs/CELEBRACIONES.md */
 .cb{margin:0;background:#1c120b;color:#fbf4e6;font:400 17px/1.5 "Instrument Sans",system-ui,sans-serif}.cb *{box-sizing:border-box}
 .cb-gate{padding:24px;margin:0}.cb [hidden]{display:none!important}
-.cb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:4px 16px;font-size:15px}
+/* a 320 px y con letra ancha, la columna no puede ser más ancha que la pantalla */
+#cb{grid-template-columns:minmax(0,1fr)}.cb-bar>span{min-width:0;overflow-wrap:anywhere}.cb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:4px 16px;font-size:15px}
 .cb-bar .idiomas{margin:0}.cb-bar .idiomas button{border-color:#a28a6a;color:#fbf4e6}.cb-bar .idiomas button[aria-pressed=true]{background:#fbf4e6;color:#1c120b}
 .cb h1,.cb h2,.cb h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 .cb-main,.cb-sec,.cb-paso{min-height:48px;padding:0 20px;border-radius:0;font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}

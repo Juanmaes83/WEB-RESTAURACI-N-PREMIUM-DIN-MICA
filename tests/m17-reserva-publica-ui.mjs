@@ -65,7 +65,7 @@ async function callRoute(handler,body,headers={}){
   await handler(Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers}),r);return r;
 }
 const serve=handler=>async route=>{
-  const body=route.request().postDataJSON();seen.push(body.action);
+  const body=route.request().postDataJSON();/* la marca del local (C17) pregunta si está despierta; aquí, dormida */if(body.action==='marca-status')return route.fulfill({json:{ok:true,enabled:false}});seen.push(body.action);
   const r=await callRoute(handler,body,route.request().headers());
   if(dropNextBook&&body.action==='reservaBook'){dropNextBook=false;return route.abort('connectionreset')}   /* llegó, pero la respuesta se pierde */
   return route.fulfill({status:r.statusCode,contentType:'application/json',body:r.body});

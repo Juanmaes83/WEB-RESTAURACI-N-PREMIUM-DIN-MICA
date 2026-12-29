@@ -762,6 +762,22 @@ window.RestaurantLocal=Object.freeze({id(){
     document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadAccesosStudio()},true);
   }
 
+  /* Tu marca en todas partes (C17 y C19, 29/12): la letra del local y botones que se leen en su web, y en Studio › Marca, cómo salen sus páginas y el manual en A4. DORMIDO:
+     en la web solo se descarga si la publicación dice que está encendido; en el Studio pregunta al abrirlo (MARCA_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/TU-MARCA.md */
+  let marcaPromise=null;
+  const loadMarcaStudio=()=>marcaPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'marca-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import('./marca-studio.mjs');
+  })().catch(()=>{marcaPromise=null});
+  if(window.parent===window){
+    document.addEventListener('restaurant:config-applied',()=>{if(root.dataset.marca==='on'&&root.dataset.restaurantId)import('./marca-web.mjs').catch(()=>{})});
+    document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadMarcaStudio()},true);
+  }
+
   /* El Studio por zonas (C22, 29/12). DORMIDO: pregunta al abrir el Studio (STUDIO_ORDEN_TEST; en Producción, solo por la lista) y necesita ACCESOS, que es quien
      separa Pedidos, Reservas y Clientes. Si ya se vio encendido aquí, el menú de antes no asoma mientras llega. En localhost no se pregunta. Ver docs/STUDIO-ORDEN.md */
   let studioOrdenPromise=null,studioOrdenAsk=null;

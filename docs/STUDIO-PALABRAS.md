@@ -1,6 +1,6 @@
 # El Studio habla claro (C24, fase 4)
 
-29/12/2026 · **Hecho y dormido.** Lo enciende `STUDIO_PALABRAS_TEST` en ensayo y la lista por local en Producción. Falta: que Juan lo vea.
+29/12/2026 · **Hecho y dormido.** Lo enciende `STUDIO_PALABRAS_TEST` en ensayo y la lista por local en Producción. Aprobado por Juan el 29/12.
 
 ## Qué cambia
 
