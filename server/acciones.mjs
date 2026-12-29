@@ -12,10 +12,11 @@ const error=(status,reason)=>({status,ok:false,reason});
 import {evaluarEntradas,condiciones} from '../commerce/acciones-reglas.mjs';
 import {resolverSorteo} from './acciones-sorteo.mjs';
 import {candidaturas,evaluar,fallar,juradoVigente,equipoElegible} from './acciones-jurado.mjs';
+import {adjuntarObra,firmarObras,obrasStudio} from './acciones-medios.mjs';
 import {gestionarPremio,entregarPremio} from './acciones-entrega.mjs';
-const permisos={entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
+const permisos={entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
-export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now()}){
+export async function accionesStudio({rpc,body,user,fichaOn=false,almacen=null,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
   const {restaurantId,op,accionId,revision,clave,cursor,datos={}}=body;
   if(typeof op!=='string'||!Object.hasOwn(permisos,op))return error(422,'op');
@@ -23,7 +24,8 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
   if(!['listar','crear','entregar'].includes(op)&&(typeof accionId!=='string'||!UUID.test(accionId)))return error(422,'id');
   const revisionOn=process.env.VERCEL_ENV!=='production'&&process.env.ACCIONES_TEST==='1';
   const gestionar=['entradas','importar','moderar'].includes(op),cierre=['cerrar','resolver'].includes(op),premio=['emitir','sustituir'].includes(op);
-  const jurado=['candidaturas','evaluar'].includes(op);
+  const jurado=['candidaturas','evaluar'].includes(op),fotos=['obras','obra','popular'].includes(op),fotosOn=!!almacen;
+  if(fotos&&!fotosOn)return error(404,'apagado');
   if((gestionar||cierre||premio||jurado||['entregar','fallar'].includes(op))&&!revisionOn)return error(404,'apagado');
   const write=permisos[op]!=='read';
   if(write){
@@ -33,7 +35,10 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
   }
   const who={p_restaurant:restaurantId,p_user:user.id};
   // Ser jurado depende del nombramiento y de seguir en la sede, no del resto de permisos.
-  if(op==='candidaturas')return candidaturas({rpc,who,accionId,offset:datos.offset});
+  if(op==='candidaturas'){
+    const r=await candidaturas({rpc,who,accionId,offset:datos.offset});
+    return r.ok?{...r,candidaturas:await firmarObras(almacen||{firmar:async()=>({})},r.candidaturas)}:r;
+  }
   if(op==='evaluar')return evaluar({rpc,who,accionId,revision,datos});
   const roles=await rpc('staff_actor',who);
   const actor={kind:'staff',userId:user.id,orgId:restaurantId,roles};
@@ -42,7 +47,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
   const accede=id=>can(id,'read')||(revisionOn&&can(id,'deliver'));
   const {mesas=[]}=revisionOn&&op==='listar'?await candidaturas({rpc,who}):{};
   if(!Object.keys(roles||{}).some(accede))
-    return mesas.length?{status:200,ok:true,items:[],cursor:null,sedes:[],promos:[],equipo:[],revisionOn,fichaOn,mesas}:error(403,'role');
+    return mesas.length?{status:200,ok:true,items:[],cursor:null,sedes:[],promos:[],equipo:[],revisionOn,fichaOn,fotosOn,mesas}:error(403,'role');
   const {publication,redemptions={}}=await rpc('quotes_context',{p_restaurant:restaurantId});
   if(!publication)return error(422,'carta');
   const {sites,promos}=pricingFromSnapshot(publication.snapshot,{version:publication.version,now:ahora});
@@ -56,7 +61,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
     const result=await call({op,cursor});
     if(!result.ok)return result;
     const equipo=revisionOn?await equipoElegible({rpc,restaurantId,user,sedes}):[];
-    return {...result,mesas,equipo,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
+    return {...result,mesas,equipo,fotosOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
   }
   const before=op==='crear'?null:await call({op:'ver',accionId});
   if(before&&!before.ok)return before;
@@ -90,6 +95,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
     const paso=(name,extra)=>rpc(name,{...who,p_sites:sedes.map(s=>s.id),p_input:{...input,...extra}});
     return op==='cerrar'?paso('acciones_cerrar'):resolverSorteo(extra=>paso('acciones_resolver',extra));
   }
+  if(fotos)return obrasStudio({rpc,almacen,who,sites:sedes.map(s=>s.id),input,datos});
   if(op==='fallar')return fallar({rpc,who,sites:sedes.map(s=>s.id),input,datos});
   if(premio)return gestionarPremio({rpc,who,input,datos,sites:sedes.map(s=>s.id)});
   if(gestionar){
@@ -121,6 +127,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
     if(op==='guardar'&&datos.locationId!==locationId)return error(422,'sede');
     const source=op==='activar'?before.resultado:datos;
     if(!fichaOn&&(source.ficha!=null||before?.resultado?.ficha))return error(409,'fichaApagada');
+    if(!fotosOn&&(source.formato==='foto'||before?.resultado?.formato==='foto'))return error(409,'fotosApagadas');
     const valid=validarAccion({...source,locationId,zona:site.timezone},ahora,{activar:op==='activar',promos});
     // Una activación ya confirmada puede repetirse incluso tras vencer la oferta.
     if(!valid.ok&&op!=='activar')return error(422,valid.reason);
@@ -156,7 +163,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
 }
 
 // AR07. No entrar en Clientes ni en el Club. La identidad procede solo de la sesión.
-export async function participar({rpc,body,user}){
+export async function participar({rpc,body,user,almacen=null}){
   if(!identificador(user?.id))return error(401,'session');
   if(user.emailVerified!==true||!user.email)return error(403,'email-unverified');
   const {restaurantId,slug,version,aceptaBases,clave}=body;
@@ -173,8 +180,16 @@ export async function participar({rpc,body,user}){
   if(!publication||!pricingFromSnapshot(publication.snapshot).sites.some(s=>s.id===a.locationId&&s.timezone===a.zona))
     return error(404,'accion');
   const input={version,aceptaBases,clave,respuesta,...origenSeguro(body.origen),sede:a.locationId,zona:a.zona,carta:publication.version};
+  let foto;
+  if(a.formato==='foto'){
+    if(!almacen)return error(404,'accion');
+    foto=await adjuntarObra({almacen,restaurantId,obra:body.obra});
+    if(!foto.ok)return foto;
+    input.obra=foto.datos;
+  }
   const r=await rpc('acciones_participar',{...ref,p_user:user.id,p_input:input});
   if(!r.ok)return error(r.status,r.reason);
+  await foto?.terminar();
   return {status:r.status,ok:true,entradaId:r.entradaId,estado:r.estado,fecha:r.fecha};
 }
 
@@ -210,6 +225,7 @@ export async function accionFicha({rpc,body,ahora=Date.now(),registrar=true}){
       ficha.criterios=a.criterios;
       // Quién juzga es privado. Cuántas personas y con qué pesos forma parte de las bases.
       ficha.jurado={criterios:a.jurado?.criterios||[],personas:a.jurado?.miembros.length||0};
+      if(a.formato){ficha.formato=a.formato;ficha.popular=a.popular}
     }
   }
   const origen=origenSeguro(body.origen);

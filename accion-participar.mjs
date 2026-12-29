@@ -31,10 +31,12 @@ export function participacion(root,ref,t){
       try{sessionStorage.removeItem('accion-vuelta');sessionStorage.setItem(session,access)}catch{}
     }
   }
-  let who=get(session),key,answer='',accepted=false,busy=false,receipt,message,stale=false;
-  function paint(version,closed,origin){
+  let who=get(session),key,answer='',accepted=false,busy=false,receipt,message,stale=false,foto=null,formato;
+  const olvidar=()=>{if(foto)URL.revokeObjectURL(foto.vista);foto=null};
+  function paint(version,closed,origin,tipo=formato){
+    formato=tipo;
     if(who!==get(session)){
-      who=get(session);key=receipt=message=null;answer='';accepted=false;
+      who=get(session);key=receipt=message=null;answer='';accepted=false;olvidar();
     }
     root.hidden=closed&&!receipt&&!key;
     if(root.hidden)return;
@@ -45,7 +47,8 @@ export function participacion(root,ref,t){
     root.replaceChildren(title,status);
     if(receipt){
       const date=new Intl.DateTimeFormat(t('es-ES','en-GB'),{dateStyle:'long',timeStyle:'short'}).format(new Date(receipt.fecha));
-      status.textContent=t('Participación registrada','Entry recorded')+' · '+date+'\n'+receipt.entradaId+'\n'+t('Bases aceptadas · v','Terms accepted · v')+version;
+      status.textContent=t('Participación registrada','Entry recorded')+' · '+date+'\n'+receipt.entradaId+'\n'+t('Bases aceptadas · v','Terms accepted · v')+version+
+        (formato==='foto'?'\n'+t('Tu foto se revisará antes de aparecer en la galería.','Your photo will be reviewed before it appears in the gallery.'):'');
       return;
     }
     const form=node('form','');
@@ -53,16 +56,39 @@ export function participacion(root,ref,t){
     const submit=node('button','');
     submit.type='submit';
     const note=node('small',t('Participar no te suscribe a publicidad ni te da de alta en el Club.','Entering does not sign you up for offers or Club membership.'));
-    const field=node('label',who?t('Tu respuesta · máximo 500 caracteres','Your answer · up to 500 characters'):t('Correo de tu cuenta verificada','Verified account email'));
-    const input=node(who?'textarea':'input','');
+    const pideFoto=who&&formato==='foto';
+    const field=node('label',pideFoto?t('Título de tu foto','Photo title'):who?t('Tu respuesta · máximo 500 caracteres','Your answer · up to 500 characters'):t('Correo de tu cuenta verificada','Verified account email'));
+    const input=node(who&&!pideFoto?'textarea':'input','');
     input.required=true;
-    if(who){input.rows=3;input.maxLength=500;input.value=answer}
+    if(who){input.rows=3;input.maxLength=pideFoto?120:500;input.value=answer}
     else{input.type='email';input.autocomplete='email'}
     field.append(input);
     form.append(note,field);
+    if(pideFoto){
+      const elegir=node('label',foto?t('Cambiar la foto','Change photo'):t('Elige una foto tuya','Choose a photo of yours'));
+      const file=Object.assign(node('input',''),{type:'file',accept:'image/*',disabled:busy,required:!foto});
+      file.onchange=async()=>{
+        if(!file.files[0]||busy)return;
+        busy=true;message=['Preparando la foto…','Preparing photo…'];paint(version,closed,origin);
+        try{
+          const {convertir}=await import('./accion-galeria.mjs');
+          const blob=await convertir(file.files[0]);
+          olvidar();key=null;message=null;
+          foto={blob,vista:URL.createObjectURL(blob)};
+        }catch(e){message=e.message==='pequena'?['La foto es muy pequeña. Necesita al menos 400 píxeles por lado.','This photo is too small. It needs at least 400 pixels per side.']:
+          ['No se pudo leer esa foto. Prueba con otra.','Could not read that photo. Try another.']}
+        busy=false;paint(version,closed,origin);root.querySelector('[role=status]')?.focus();
+      };
+      elegir.className='pick';
+      elegir.append(file);
+      form.append(elegir);
+      if(foto)form.append(Object.assign(node('img',''),{src:foto.vista,alt:t('Vista previa de tu foto','Preview of your photo'),className:'preview'}));
+      form.append(node('small',t('Quitamos la ubicación y los demás datos ocultos de la foto.','We remove the location and other hidden data from the photo.')));
+    }
     const check=node('input','');
     if(who){
-      const label=node('label',t('Acepto las bases de esta acción, versión ','I accept the terms for this event, version ')+version);
+      const label=node('label',(pideFoto?t('La foto es mía, tengo permiso de quienes aparecen y acepto que se muestre. ','The photo is mine, I have permission from the people shown and agree to it being displayed. '):'')+
+        t('Acepto las bases de esta acción, versión ','I accept the terms for this event, version ')+version);
       label.className='accept';
       check.type='checkbox';check.required=true;check.checked=accepted;
       label.prepend(check);form.append(label);
@@ -86,6 +112,7 @@ export function participacion(root,ref,t){
       const token=who,value=input.value.trim();
       if(!value){input.focus();return}
       if(token&&!check.checked)return;
+      if(token&&pideFoto&&!foto)return;
       busy=true;message=null;
       submit.disabled=input.disabled=check.disabled=true;
       try{
@@ -95,17 +122,30 @@ export function participacion(root,ref,t){
           message=['Abre el enlace en esta misma pestaña para continuar.','Open the link in this tab to continue.'];
         }else{
           key??=crypto.randomUUID();
+          // Un reintento conserva la foto ya subida.
+          if(pideFoto&&!foto.obra){
+            status.textContent=t('Subiendo la foto…','Uploading photo…');
+            const {subirFoto}=await import('./accion-galeria.mjs');
+            const r=await subirFoto(ref,version,token,foto.blob);
+            if(token!==get(session))return;
+            if(r.ok)foto.obra=r.obra;
+            else if(r.reason==='duplicada')throw Error('duplicada');
+            else if(r.reason==='intentos')throw Error('intentos');
+            else throw Error();
+          }
           const res=await fetch('/api/orders',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
             headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},signal:AbortSignal.timeout(10000),
             body:JSON.stringify({action:'acciones-participar',restaurantId:ref.restaurantId,slug:ref.slug,
-              version,aceptaBases:true,respuesta:value,origen:origin,clave:key})});
+              version,aceptaBases:true,respuesta:value,origen:origin,clave:key,...(pideFoto?{obra:foto.obra}:{})})});
           const data=await res.json();
           if(token!==get(session))return;
           if(res.ok&&data.ok&&data.entradaId&&Number.isFinite(Date.parse(data.fecha))){
-            receipt=data;answer='';accepted=false;
+            receipt=data;answer='';accepted=false;olvidar();
           }else if(res.status===401||res.status===403){
             sessionStorage.removeItem(session);who=null;accepted=false;answer='';key=null;
             message=['Accede con una cuenta verificada.','Sign in with a verified account.'];
+          }else if(['foto','obra'].includes(data.reason)){
+            olvidar();key=null;message=['No se pudo usar esa foto. Elige otra.','That photo could not be used. Choose another.'];
           }else if(data.reason==='duplicada'){
             message=['Ya hay una participación para esta cuenta.','This account already has an entry.'];
           }else if([404,409].includes(res.status)){
@@ -114,8 +154,9 @@ export function participacion(root,ref,t){
             key=null;message=['Revisa la respuesta y acepta las bases.','Check your answer and accept the terms.'];
           }else throw Error();
         }
-      }catch{
-        message=token?['No se pudo confirmar. Reintenta sin cambiar la respuesta.','Could not confirm. Retry without changing your answer.']:
+      }catch(e){
+        message=e.message==='duplicada'?['Ya hay una participación para esta cuenta.','This account already has an entry.']:
+          e.message==='intentos'?['Has cambiado la foto demasiadas veces. Escribe al contacto de las bases.','You have changed the photo too many times. Write to the contact in the terms.']:token?['No se pudo confirmar. Reintenta sin cambiar la respuesta.','Could not confirm. Retry without changing your answer.']:
           ['No se pudo iniciar sesión. Revisa tu cuenta y vuelve a intentarlo.','Sign-in failed. Check your account and retry.'];
       }finally{
         busy=false;paint(version,closed,origin);root.querySelector('[role=status]')?.focus();

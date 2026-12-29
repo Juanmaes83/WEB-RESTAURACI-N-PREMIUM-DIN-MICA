@@ -150,6 +150,33 @@ try{
   assert.deepEqual(ultimo.map(x=>x.status),[201,201]);
   assert.equal(ultimo[1].acta.resolucion.titulares[0].id,e2,'el fallo cuenta el voto que esperaba');
   assert.equal((await evaluar(b,voto(e2,[0,0]))).reason,'votada');
+  // AR12: una cuenta, dos pestañas y dos fotos; después, votar y retirar a la vez en los dos órdenes.
+  const {accionId:foto}=await call(a,{op:'crear',clave:randomUUID(),huella:'fotos',carta:1,datos:{...datos,ficha:{},formato:'foto',popular:{horas:24}}});
+  const [{slug:album}]=(await a.query("update public.acciones set estado='activa',inicio=now()-interval '2 hour',fin=now()-interval '1 hour' where id=$1 returning slug",[foto])).rows;
+  await a.query(`insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
+    select restaurant_id,id,revision,datos,1 from public.acciones where id=$1`,[foto]);
+  const autora=randomUUID(),obras=[];
+  for(const quien of [autora,randomUUID()]){
+    const [{id:obra}]=(await a.query(`insert into public.accion_obras(restaurant_id,accion_id,identidad,ruta,sha,ancho,alto,bytes,derechos,revisada,revisor)
+      values($1,$2,$3,'r/obra/'||gen_random_uuid()||'.jpg',repeat('a',64),800,600,1000,now(),now(),$4) returning id`,[r,foto,quien,u])).rows;
+    await a.query(`insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido,obra)
+      select restaurant_id,id,revision,$2,now(),gen_random_uuid()::text,'Foto','web','qr',$3 from public.acciones where id=$1`,[foto,quien,obra]);
+    obras.push(obra);
+  }
+  assert.equal((await cerrar(a,{...jur('cerrar'),accionId:foto})).status,201);
+  const publica=async(c,x)=>(await c.query(`select public.${x.retirar?'acciones_obra_retirar':'acciones_apoyar'}($1,$2,$3,$4) as result`,[r,album,x.quien,x.obra])).rows[0].result;
+  const apoyos=async()=>(await a.query('select obra from public.accion_apoyos where accion_id=$1',[foto])).rows.map(x=>x.obra);
+  const vecina=randomUUID(),otra=randomUUID();
+  const pestanas=await race({quien:vecina,obra:obras[0]},{quien:vecina,obra:obras[1]},publica);
+  assert.deepEqual(pestanas.map(x=>x.reason||x.status),[201,'votada']);
+  assert.deepEqual(await apoyos(),[obras[0]]);
+  const baja=await race({quien:otra,obra:obras[0]},{retirar:true,quien:autora,obra:obras[0]},publica);
+  assert.deepEqual(baja.map(x=>x.status),[201,200]);
+  assert.deepEqual(await apoyos(),[],'retirar borra también el voto que esperaba');
+  const dueno=(await a.query('select identidad from public.accion_obras where id=$1',[obras[1]])).rows[0].identidad;
+  const tarde=await race({retirar:true,quien:dueno,obra:obras[1]},{quien:otra,obra:obras[1]},publica);
+  assert.deepEqual(tarde.map(x=>x.reason||x.status),[200,'obra']);
+  console.log('PASS AR12 · un voto por cuenta desde dos pestañas y ninguna foto retirada conserva votos');
   console.log('PASS AR11 · un voto por persona y el fallo espera a los votos en curso, con dos conexiones');
   console.log('PASS AR10 · dos lecturas simultáneas, una entrega; renuncia frente a entrega sin doble premio');
   console.log('PASS AR09 · cierre frente a moderación, un solo cierre y un solo sorteo con dos conexiones');

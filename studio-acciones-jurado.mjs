@@ -40,6 +40,7 @@ const estilo=`
 #studio .fs-acciones .ar-candidata{border:1px solid #ddd4c2;border-radius:10px;padding:14px;background:#fff}
 #studio .fs-acciones .ar-candidata small{font-size:14px;color:#544d42}
 #studio .fs-acciones .ar-frase{font:650 19px/1.35 system-ui;color:#211e18;white-space:pre-wrap}
+#studio .fs-acciones .ar-candidata img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;background:#26231e;border-radius:8px}
 #studio .fs-acciones .ar-notas{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end}
 #studio .fs-acciones .ar-hecha{background:#eef5f0;border-color:#a9c9b6}
 #studio .fs-acciones .ar-avance{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e4dccb;padding:8px 0;margin:0}
@@ -133,7 +134,7 @@ export function mesaJurado(I,request,mesa){
   }
   main.ontoggle=()=>{if(main.open&&!cargada)cargar()};
   function tarjeta(c,r){
-    const card=el('article',{className:'ar-list ar-candidata'},el('p',{className:'ar-frase',textContent:c.respuesta}),
+    const card=el('article',{className:'ar-list ar-candidata'},...(c.url?[el('img',{src:c.url,alt:c.respuesta,decoding:'async',referrerPolicy:'no-referrer'})]:[]),el('p',{className:'ar-frase',textContent:c.respuesta}),
       el('small',{},tr('span','Referencia'),' '+c.referencia));
     const total=notas=>numero(notas.reduce((s,n,i)=>s+n*r.criterios[i].peso,0)/PESOS)+' / '+NOTA;
     const hecha=voto=>{
@@ -184,11 +185,11 @@ export function falloJurado(I,request,a,acta,equipo,recargar){
     return p?.yo?tr('span','Tú'):el('span',{textContent:p?.nombre||id.slice(0,8)});
   };
   const main=el('div',{className:'ar-list ar-fallo'},el('style',{textContent:estilo}),tr('h4','Votos del jurado'));
-  for(const v of acta.votacion||[])main.append(el('p',{className:'ar-avance'},persona(v.jurado),el('strong',{textContent:`${v.hechos} / ${acta.total}`})));
+  for(const v of acta.votacion||[])main.append(el('p',{className:'ar-avance'},persona(v.jurado),el('strong',{textContent:`${v.hechos} / ${v.total}`})));
   const aviso=el('p',{role:'status',tabIndex:-1}),zona=el('div',{className:'ar-list'});
   main.append(aviso,zona);
-  const completo=(acta.votacion||[]).every(v=>v.hechos>=acta.total);
-  if(acta.total<acta.unidades+acta.suplentes)aviso.append(tr('span',errores.cupo_insuficiente));
+  const completo=(acta.votacion||[]).every(v=>v.hechos>=v.total);
+  if((acta.votacion?.[0]?.total??acta.total)<acta.unidades+acta.suplentes)aviso.append(tr('span',errores.cupo_insuficiente));
   else if(!completo)aviso.append(tr('span',errores.votos));
   else inicio();
   async function enviar(datos){

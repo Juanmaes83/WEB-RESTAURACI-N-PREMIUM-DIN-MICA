@@ -2,6 +2,7 @@ import {leerEnlace} from './commerce/acciones-ficha.mjs';
 
 import {participacion} from './accion-participar.mjs';
 import {resultadoPropio} from './accion-premio.mjs';
+import {galeriaPublica} from './accion-galeria.mjs';
 const $=s=>document.querySelector(s);
 const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 const ref=leerEnlace(location.search);
@@ -11,6 +12,7 @@ const local=()=>en?'en-GB':'es-ES';
 
 const entry=participacion($('#entry'),ref,t);
 const prize=resultadoPropio($('#prize'),ref,t);
+const gallery=galeriaPublica($('#gallery'),ref,t);
 function render(){
   clearTimeout(timer);
   document.documentElement.lang=en?'en':'es';
@@ -21,6 +23,7 @@ function render(){
   $('article').hidden=!result;
   $('#entry').hidden=true;
   $('#prize').hidden=true;
+  $('#gallery').hidden=true;
   if(!result){
     $('#feedback').textContent=problem==='network'?t('No se pudo cargar la ficha.','Could not load this page.'):
       problem?t('Esta acción no está disponible.','This offer or event is unavailable.'):t('Cargando…','Loading…');
@@ -75,13 +78,16 @@ function render(){
     ...(a.jurado?.criterios||[]).map(c=>c.nombre+' · '+c.peso*10+' %'),
     a.jurado?.personas&&t('Personas en el jurado · ','Jury members · ')+a.jurado.personas,
     a.jurado?.criterios.length>1&&t('En caso de empate decide «','If tied, the deciding criterion is “')+a.jurado.criterios[0].nombre+t('».','”.'));
+  if(a.formato==='foto')section(t('Fotos','Photos'),t('Una foto por cuenta. Se revisa antes de mostrarla y puedes retirarla cuando quieras.','One photo per account. It is reviewed before being shown and you can withdraw it at any time.'),
+    a.popular&&t('Voto popular: un voto por cuenta durante ','Public vote: one vote per account for ')+a.popular.horas+t(' horas desde que se cierre la lista. Da una mención del público y no cambia el fallo del jurado.',' hours after the list closes. It gives a public mention and does not change the jury decision.'));
   section(t('Bases completas','Full terms'),a.bases);
   section(a.beneficio?t('Aplicación del descuento','Applying the discount'):t('Resolución y comunicación','Decision and announcement'),a.resolucion);
   section(t('Reclamaciones','Claims'),a.reclamacion,a.plazoHoras&&t('Plazo en horas · ','Time limit in hours · ')+a.plazoHoras);
   section(t('Tratamiento de datos','Data processing'),a.privacidad,
     t('Contamos aperturas por día y origen del enlace. Abrir la página no te inscribe.','We count visits by day and link source. Opening this page does not register you.'));
   section(t('Contacto','Contact'),a.organizador,a.contacto);
-  if(result.participar===true&&!upcoming&&!a.beneficio)entry(a.version,closed,result.origen);
+  if(result.participar===true&&!upcoming&&!a.beneficio)entry(a.version,closed,result.origen,a.formato);
+  if(result.participar===true&&a.formato==='foto'&&!upcoming)gallery(a);
   if(result.participar===true&&closed)prize(a);
   $('footer').textContent=t('Versión ','Version ')+a.version+' · '+a.sede;
 }

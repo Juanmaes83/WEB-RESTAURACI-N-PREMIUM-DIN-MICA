@@ -42,6 +42,10 @@ export const setRpcFactory=f=>{rpcFactory=f};
 export let signerFactory=()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
   return url&&key?storageSigner({url,secretKey:key}):async()=>({})};
 export const setSignerFactory=f=>{signerFactory=f};
+/* AR12 · fotos de concursos en su propio cubo privado */
+export let almacenFactory=async()=>{const url=serverSupabaseUrl();const key=env('SUPABASE_SECRET_KEY');
+  return url&&key?(await import('./acciones-medios.mjs')).almacenSupabase({url,secretKey:key}):null};
+export const setAlmacenFactory=f=>{almacenFactory=f};
 
 const send=(res,r)=>{res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');res.statusCode=r?.status||500;res.end(JSON.stringify(r))};
 const MAX=32*1024;   /* un presupuesto no necesita más */
@@ -73,6 +77,7 @@ async function page(req,res,{sitePage},id){
 const accionesOn=id=>moduleOn('PUBLICAR_REDES_TEST',id)&&moduleOn('ACCIONES_TEST',id);
 const fichaOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FICHA_TEST',id);
 const participarOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_PARTICIPAR_TEST',id);
+const almacenDe=async id=>participarOn(id)&&moduleOn('ACCIONES_FOTOS_TEST',id)?almacenFactory():null;
 const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
   if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
@@ -88,8 +93,15 @@ export async function quotes(req,res){
       if(!fichaOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
       const {accionFicha}=await import('./acciones.mjs');
       const result=await accionFicha(p);
-      if(result.ok&&result.ficha.tipo!=='promo'&&participarOn(p.body.restaurantId))result.participar=true;
+      if(result.ok&&result.ficha.tipo!=='promo'&&participarOn(p.body.restaurantId))
+        result.participar=!result.ficha.formato||!!await almacenDe(p.body.restaurantId);
       return send(res,result);
+    }
+    if(p.body.action==='acciones-galeria'){
+      const almacen=await almacenDe(p.body.restaurantId);
+      if(!almacen)return send(res,{status:404,ok:false,reason:'accion'});
+      const {galeria}=await import('./acciones-medios.mjs');
+      return send(res,await galeria({...p,almacen}));
     }
     if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
@@ -242,7 +254,16 @@ export async function orders(req,res){
     try{
       const {participar}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await participar({...p,user}));
+      return send(res,await participar({...p,user,almacen:await almacenDe(p.body.restaurantId)}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
+  if(p.body.action==='acciones-obra'){
+    try{
+      const almacen=await almacenDe(p.body.restaurantId);
+      if(!almacen)return send(res,{status:404,ok:false,reason:'accion'});
+      const {obraPropia}=await import('./acciones-medios.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await obraPropia({...p,user,almacen}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
   if(p.body.action==='acciones-premio'){
@@ -258,7 +279,7 @@ export async function orders(req,res){
     try{
       const {accionesStudio}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId)}));
+      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId),almacen:await almacenDe(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
   if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
