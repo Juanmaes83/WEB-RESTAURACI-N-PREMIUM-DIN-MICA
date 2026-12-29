@@ -46,8 +46,8 @@ Solo Playfair Display está en casa (`assets/fuentes/`, con su licencia). **Las 
 ## Imágenes, vídeo y sonido
 
 - **Biblioteca:** cada familia lleva su `PROVENANCE.md`. Una prueba falla si a alguna le falta.
-- **Hechas con Blender y código propio:** cajas, bol, hamburguesa, tocadiscos, pasillo, carta a pantalla completa, casa abierta y Atelier. Sin material de otros.
-- **Hechas con IA (Higgsfield):** las demás fotos de la biblioteca y los siete sonidos. Llevan modelo, trabajo y encargo.
+- **Hechas con Blender y código propio:** cajas, bol, hamburguesa, tocadiscos, pasillo, carta a pantalla completa, casa abierta, Atelier, la rueda de los años, el Taller, y los materiales de la cuerda y la entrada, las celebraciones y la pantalla del local. Sin material de otros.
+- **Hechas con IA (Higgsfield):** la mayoría de las demás fotos de la biblioteca y los siete sonidos. Manda el `PROVENANCE.md` de cada familia: ahí están el modelo, el trabajo y el encargo.
 - **Música de la casa:** tres piezas compuestas con código. Sin muestras de nadie.
 - **Fotos de ejemplo de LÚMINA:** se piden a `d8j0ntlcm91z4.cloudfront.net`. **Su permiso sigue sin confirmar** (`PRIVACIDAD-04.md`). Convendría traerlas a casa o cambiarlas por otras de la biblioteca.
 
