@@ -27,7 +27,7 @@ async function open({width=390,lang='es',view=base(),out=true,reply=()=>null}={}
   await page.getByText('Conciliar el cierre del día').waitFor();if(out)await page.locator('.te h5').waitFor();
   return {page,st,li:id=>page.locator(`.te li[data-id="${id}"]`),B:name=>page.locator('.te').getByRole('button',{name,exact:true}),sent:a=>st.calls.filter(c=>c.action===a)};
 }
-const shot=async(p,name)=>{if(process.env.SALIDA)await p.locator('.te').screenshot({path:`${process.env.SALIDA}/${name}.png`})};
+const shot=async(p,name)=>{if(process.env.SALIDA)await p.locator('section.rs-bill').screenshot({path:`${process.env.SALIDA}/${name}.png`})};
 const wide=p=>p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('.te *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).map(n=>n.className||n.tagName)]);
 const small=p=>p.evaluate(()=>[...document.querySelectorAll('.te :is(button,input,summary)')].filter(n=>n.getBoundingClientRect().height<44).map(n=>n.textContent));
 
@@ -44,6 +44,7 @@ await ok('cola atascada: dice cuánto espera y deja enviar ahora',async()=>{
 });
 await ok('en duda: no reenvía sin confirmar; con «ya está» guarda el tique',async()=>{
   const {page,li,sent}=await open({view:base({attention:[DOUBT,CODES,REJ,REF]})});await page.getByText('Necesitan que los mires (4)').waitFor();assert.ok(await page.getByText('Enviados: 12. Sin resolver: 4.').isVisible());assert.equal(await page.getByText('Todo enviado').count(),0,'con pedidos sin resolver no dice que esté todo');assert.equal(await page.locator('.te h6').evaluate(n=>getComputedStyle(n).fontSize),'20px');await shot(page,'4-por-mirar');assert.deepEqual(await wide(page),[0]);assert.deepEqual(await small(page),[]);
+  const air=await page.evaluate(()=>{const b=document.querySelector('section.rs-bill').getBoundingClientRect();return Math.min(...[...document.querySelectorAll('.te *')].filter(n=>n.getClientRects().length&&n.tagName!=='DATALIST').flatMap(n=>{const r=n.getBoundingClientRect();return [r.left-b.left,b.right-r.right]}))});assert.ok(air>=16,'margen con el borde del panel: '+air);
   await li(1).getByRole('button',{name:'No está: enviar otra vez'}).click();assert.equal(sent('out-resolve').length,0,'un toque no reenvía');assert.ok(await page.getByText('Si está, saldrán dos tiques.').isVisible());await shot(page,'5-confirmar');
   await li(1).getByRole('button',{name:'Volver'}).click();assert.equal(await page.evaluate(()=>document.activeElement.closest('li')?.dataset.id),'1','el foco vuelve a su sitio');
   await li(1).getByRole('button',{name:'Ya está en el TPV'}).click();await page.keyboard.type('T-4471');await li(1).getByRole('button',{name:'Confirmar'}).click();await page.locator('.te-live').getByText('Hecho.').waitFor();

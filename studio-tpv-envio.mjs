@@ -12,11 +12,13 @@ const CSS=`.te{--te-l:#cfc7b7;--te-s:#5f594e;margin-top:18px;padding-top:18px;bo
 .te button:hover,.te .te-go{background:#1d1b17;color:#fffdf8}.te button:disabled{opacity:.6;cursor:progress}.te input{width:100%;padding:8px 10px;border:1px solid #8d8678;background:#fff}.te :is(button,input,summary,.te-live):focus-visible{outline:3px solid var(--studio-accent,#8f3a1c);outline-offset:2px}
 .te-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#studio .te ul{margin:0}.te ul{list-style:none;padding:0;border-top:1px solid var(--te-l)}.te li{padding:14px 0;border-bottom:1px solid var(--te-l);min-width:0}#studio .te .te-n,.te .te-n{margin:0;font-size:17px;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .te label{display:grid;gap:5px;margin-top:10px;font-size:15px;max-width:420px;overflow-wrap:anywhere}.te label small{font-size:14px;color:var(--te-s)}.te summary{min-height:44px;padding:11px 0;font-size:15px;font-weight:600;cursor:pointer}.te details{margin-top:12px}.te .te-r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px;font-variant-numeric:tabular-nums}`;
+const AIR=`#studio .te p,.te p{margin-top:8px;line-height:1.5}#studio .te .te-test,.te .te-test{margin-top:16px;padding:14px 16px}#studio .te .te-test+p,.te .te-test+p{margin-top:16px}#studio .te h6,.te h6{margin:28px 0 12px}
+.te-b{gap:10px;margin-top:16px}.te li{padding:20px 0}.te label{gap:6px;margin-top:14px}#studio .te details,.te details{margin:16px 0 0;padding:0;border:0}`;
 const LATE=15*60;
 
 export async function mountOut(host,{call}){
   await need('dos-idiomas.js','RestaurantIdiomas');const I=window.RestaurantIdiomas,t=I.t;I.add(EN);
-  if(!document.getElementById('te-css'))document.head.append(Object.assign(document.createElement('style'),{id:'te-css',textContent:CSS}));
+  if(!document.getElementById('te-css'))document.head.append(Object.assign(document.createElement('style'),{id:'te-css',textContent:CSS+AIR}));
   let D=null,state='wait',note='',busy=false,ask=null;const typed=new Map();   /* ask: {id,mode:'done'|'again'} · typed: lo escrito no se pierde al repintar */
   const box=h('section',{class:'te','aria-labelledby':'te-t'}),live=h('p',{class:'te-live',role:'status',tabindex:'-1'});host.replaceChildren(box);
   const money=m=>(m/100).toLocaleString(I.lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:'EUR'}),P=(c,...k)=>h('p',{class:c},...k),B=(label,onclick,o={})=>h('button',{type:'button',disabled:busy,onclick,...o},label);
