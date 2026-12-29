@@ -559,6 +559,44 @@ const secRect=page=>page.evaluate(()=>{const r=document.querySelector('#cellar')
   await ctx.close();
 }
 
+/* ------------------------------------------- 9b · más de 24 vinos: la estantería por tramos (29/12/2026) */
+for(const [vw,vh,tag] of [[1440,900,'escritorio'],[390,844,'móvil'],[320,568,'móvil pequeño'],[1024,768,'tableta']]){
+  const ctx=await browser.newContext({viewport:{width:vw,height:vh},reducedMotion:'reduce'});
+  const page=await ctx.newPage(),errors=await boot(page);
+  await page.evaluate(k=>{const C=window.RestaurantStudioConfig;C.set(`${k}.wines`,Array.from({length:61},(_,i)=>({id:'w'+(i+1),name:'Ficticio '+(i+1),type:i<47?'tinto':'blanco',vintage:String(2000+i%24),bottle:(10+i)+' €'})))},KEY);
+  await sleep(900);await ready(page);await toCellar(page);await settle(page);
+  let s=await st(page);const seen=[],per=s.pager?.per;
+  const fits=async()=>page.evaluate(()=>{const v=document.querySelector('#cellar .bd-viewport').getBoundingClientRect(),q=[...document.querySelectorAll('#cellar .bd-pages,#cellar .bd-pages .bd-ctrl')].map(e=>e.getBoundingClientRect()),p=document.querySelector('#cellar .bd-pages-now').getBoundingClientRect();
+    const hit=[...document.querySelectorAll('#cellar .bd-filters,#cellar .bd-head')].filter(e=>getComputedStyle(e).visibility!=='hidden').map(e=>e.getBoundingClientRect()).some(f=>[...q.slice(1),p].some(r=>Math.min(r.right,f.right)-Math.max(r.left,f.left)>1&&Math.min(r.bottom,f.bottom)-Math.max(r.top,f.top)>1));
+    return {inside:q.every(r=>r.left>=v.left-1&&r.right<=v.right+1&&r.bottom<=v.bottom+1),size:q.slice(1).every(r=>r.width>=44&&r.height>=44),hit,free:q.slice(1).every(r=>!!document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)?.closest('.bd-pages'))}});
+  /* con el final de la sección a la vista, la barra fija de la web no las tapa */
+  await page.evaluate(()=>{const r=document.querySelector('#cellar').getBoundingClientRect();scrollTo({top:scrollY+r.bottom-innerHeight,behavior:'instant'})});await sleep(450);
+  const f=await fits();
+  check(`más de 24 · ${tag}: hay tramos, los botones caben, llegan al dedo y no pisan nada`,!!s.pager&&per<=24&&per>=1&&s.bottles.length===per&&f.inside&&f.size&&!f.hit&&f.free,`${s.pager?.text} · ${JSON.stringify(f)}`);
+  await page.screenshot({path:path.join(OUT,`g-60-${vw}.png`)});
+  for(let i=0;i<s.pager.pages;i++){seen.push(...(await st(page)).bottles.filter(b=>b.shown).map(b=>b.id));await page.locator('#cellar .bd-pages .bd-ctrl').last().click();await sleep(60)}
+  check(`más de 24 · ${tag}: pasando tramos salen los 61, cada uno una vez, y se vuelve al principio`,seen.length===61&&new Set(seen).size===61&&(await st(page)).pager.page===0,`${seen.length} en ${s.pager.pages} tramos`);
+  if(vw===1440){
+    await page.evaluate(()=>window.RestaurantCellar.pull('w55'));await settle(page);s=await st(page);
+    check('más de 24 · pedir un vino de otro tramo lo busca y lo saca (el sumiller y el pedido lo usan)',s.out==='w55'&&s.bottles.some(b=>b.id==='w55')&&await page.locator('#cellar .bd-pages').evaluate(e=>getComputedStyle(e).visibility)==='hidden',`tramo ${s.pager?.page}`);
+    await page.evaluate(()=>window.RestaurantCellar.back());await settle(page);
+    await page.locator('#cellar .bd-filter').filter({hasText:/blanco/i}).click();await sleep(300);await settle(page);s=await st(page);
+    check('más de 24 · el filtro enseña solo ese tipo; si caben, sin flechas',s.bottles.length===14&&s.bottles.every(b=>+b.id.slice(1)>47)&&s.pager===null,`${s.bottles.length} blancos`);
+    await page.evaluate(()=>{document.documentElement.lang='en'});await page.locator('#cellar .bd-filter').first().click();await sleep(300);s=await st(page);
+    check('más de 24 · en inglés, en inglés',/ of 61$/.test(s.pager.text)&&await page.locator('#cellar .bd-pages .bd-ctrl').last().getAttribute('aria-label')==='More bottles',s.pager.text);
+    await page.locator('#cellar .bd-pages .bd-ctrl').last().focus();await page.keyboard.press('Enter');await sleep(100);
+    check('más de 24 · con el teclado también, y el foco se queda en la flecha',(await st(page)).pager.page===1&&await page.evaluate(()=>document.activeElement?.getAttribute('aria-label'))==='More bottles');
+  }
+  check(`más de 24 · ${tag}: sin errores de JS`,errors.length===0,errors.join(' | '));
+  await ctx.close();
+}
+/* con 24 justos, ni flechas ni tramos: como siempre */
+{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900}}),page=await ctx.newPage();await boot(page);
+  await page.evaluate(k=>window.RestaurantStudioConfig.set(`${k}.wines`,Array.from({length:24},(_,i)=>({id:'w'+i,name:'Ficticio '+i,type:'tinto'}))),KEY);await sleep(900);await ready(page);const s=await st(page);
+  check('24 vinos o menos · la estantería es la de siempre, sin flechas',s.bottles.length===24&&!s.pager&&await page.locator('#cellar .bd-pages').isHidden());await ctx.close();
+}
+
 await browser.close();
 if(local)await Promise.race([new Promise(r=>local.server.close(r)),new Promise(r=>setTimeout(r,5000))]);
 const passed=checks.filter(x=>x.ok).length;

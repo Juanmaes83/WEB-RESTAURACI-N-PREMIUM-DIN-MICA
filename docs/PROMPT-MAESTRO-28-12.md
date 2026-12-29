@@ -28,11 +28,13 @@ Este es el orden.
 
 **5. La carta a pantalla completa (3.5).** [#388](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/388), **en `main` (`c563584e`), dormida** con `CARTA_PANTALLA_TEST`. 128 de 128 comprobaciones en verde. Producción comprobada después: la web abre y la carta a pantalla completa está apagada. De paso se corrigió la portada «El banquete», que podía quedarse esperando a sus fotos. Falta verla en un móvil de verdad.
 
-**6. La casa abierta (3.6).** [#389](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/389), dormida con `CASA_ABIERTA_TEST`. El local visto desde arriba, sin techo: se toca una sala y la cámara entra. Detalle en `docs/LA-CASA-ABIERTA.md`. Se fusiona en verde.
+**6. La casa abierta (3.6).** [#389](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/389), **en `main` (`ea94a184`), dormida** con `CASA_ABIERTA_TEST`. 133 de 133 comprobaciones en verde y Producción comprobada. El local visto desde arriba, sin techo: se toca una sala y la cámara entra. Detalle en `docs/LA-CASA-ABIERTA.md`. Falta verla en un móvil de verdad.
 
-**7. Atelier.** [#390](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/390). Una piel más de la Carta Viva: cada plato, colgado como un cuadro en una sala de museo. Dormida con `CARTA_POP_TEST`, como el resto de la Carta Viva. Detalle en `docs/CARTA-POP-ART-VIVA.md`. Se fusiona en verde.
+**7. Atelier.** [#390](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/390), **en `main` (`c089c7fd`)**, con todas sus comprobaciones en verde. Una piel más de la Carta Viva: cada plato, colgado como un cuadro en una sala de museo. Dormida con `CARTA_POP_TEST`, como el resto de la Carta Viva. Detalle en `docs/CARTA-POP-ART-VIVA.md`.
 
-**8. Lo siguiente, ya construido y en su rama:** la segunda parte de Tu bodega (`escaparates/lote-n-bodega`).
+**8. Tu bodega, segunda parte.** [#391](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/391). Traer toda la bodega desde un Excel, un CSV o la foto de la carta de vinos; existencias con aviso de «Quedan pocas»; lotes; y hasta 300 vinos, por tramos de 24 en la estantería. Dormida con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`. Se fusiona en verde.
+
+**9. Lo siguiente, ya construido y en su rama:** GSAP servido desde casa, el registro de licencias y el parpadeo de la cinta (`escaparates/lote-o-gsap-casa`).
 
 **Avisos:**
 - `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
@@ -72,7 +74,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 3. Monta tu bol (3.4): **en `main`**, #387, dormido.
 4. La carta a pantalla completa (3.5): **en `main`**, #388, dormida.
 5. Mejoras de la visita al local (3.6): hecha «La casa abierta», **en `main`**, #389, dormida.
-6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos.
+6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos. Hecha, #391. Se fusiona en verde.
 7. Cajas: PDF para la imprenta y caja de desayuno. **Parado:** la auditoría del 29/12 pide que Juan confirme si se reabre.
 8. Vídeos para Juan de El tocadiscos, las texturas, las cajas, la bodega, El pasillo y la hamburguesa.
 9. Class 31 (la cinta): se anotó un parpadeo, sin más detalle. Comprobarlo antes de tocar nada.
@@ -172,7 +174,8 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | J | Monta tu bol | #387 | En `main` (`157ba885`), dormido |
 | K | La carta a pantalla completa | #388 | En `main` (`c563584e`), dormida |
 | L | La casa abierta | #389 | En `main`, dormida (`ea94a184`) |
-| M | Atelier, piel de la Carta Viva | #390 | Hecha. Se fusiona dormida en verde |
+| M | Atelier, piel de la Carta Viva | #390 | En `main`, dormida (`c089c7fd`) |
+| N | Tu bodega, segunda parte | #391 | Hecha. Se fusiona dormida en verde |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
@@ -211,10 +214,10 @@ Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo
    - Empieza en silencio.
    - Al cambiar de disco se para el anterior y se libera el reproductor.
    - Sin audio, los recuerdos se siguen viendo.
-4. **Tu bodega desde el móvil.** Idea de Juan del 28/12. **La primera parte está en `main`**, dormida con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`.
+4. **Tu bodega desde el móvil.** Idea de Juan del 28/12. **La primera parte está en `main`** y la segunda va en #391, dormidas con `STUDIO_MOVIL_TEST` y `BODEGA_MOVIL_TEST`. Detalle en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`.
    - **Hecho:** escanear el código, buscarlo primero en su bodega y después en Open Food Facts, leer la etiqueta, revisar la ficha, guardar sin cobertura y marcar agotado.
    - **Repos estudiados con REA y SCULPT:** `zxing-wasm` 3.1.9 lee los códigos y se sirve desde casa. Tesseract.js, que ya estaba, lee la etiqueta. De Grocy se toma el recorrido, no el código, y no se repiten sus fallos. `html5-qrcode` se estudió. Quagga2, ZXing Browser, Medusa, Akeneo y Odoo no hacen falta ahora. Wikidata, más adelante.
-   - **Falta:** 30 botellas reales en iPhone y en Android, apuntando por separado los códigos leídos y las fichas útiles; Excel y carta de vinos; existencias y lotes; y subir el tope de 24 vinos.
+   - **Falta:** 30 botellas reales en iPhone y en Android, apuntando por separado los códigos leídos y las fichas útiles; y probar el Excel y la carta de vinos de un local real.
    - Después, el mismo recorrido sirve para otras bebidas y para ingredientes.
    - Lo de abajo es el encargo completo.
    - **Qué es:** el profesional, con su cuenta y su móvil, mete sus vinos sin teclear. Tres entradas:

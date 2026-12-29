@@ -30,7 +30,8 @@
   const SHAPES=['bordeaux','flute','cava','squat','half','beer'];
   /* F4 · el cuerpo lo dice la casa; vacío, el sumiller usa el que suele tener ese tipo de vino, y lo dice */
   const BODIES=['ligero','medio','intenso'];
-  const MAX_WINES=24,MAX_LEDGES=3,CANVAS_W=1600;
+  /* hasta 300 vinos (29/12); en la estantería caben 24 a la vez: con más, va por tramos */
+  const MAX_WINES=300,SHELF=24,MAX_LEDGES=3,CANVAS_W=1600;
 
   function media(m){
     if(typeof m==='string')return m.trim()?{src:m.trim()}:null;
@@ -247,7 +248,7 @@
   const matches=(w,type)=>!type||w.type===type;
   const fill=(tpl,vars)=>String(tpl||'').replace(/\{(\w+)\}/g,(m,k)=>vars[k]??m);
 
-  const api={DEFAULTS,TYPES,LIBRARY_BOTTLES,libraryBottle,SHAPES,BODIES,MAX_WINES,MAX_LEDGES,CANVAS_W,media,types,luminance,inkFor,normalize,ready,cover,visible,wallBox,shelf,step,matches,fill};
+  const api={DEFAULTS,TYPES,LIBRARY_BOTTLES,libraryBottle,SHAPES,BODIES,MAX_WINES,SHELF,MAX_LEDGES,CANVAS_W,media,types,luminance,inkFor,normalize,ready,cover,visible,wallBox,shelf,step,matches,fill};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   if(typeof window!=='undefined')window.RestaurantCellarModel=Object.freeze(api);
 })();

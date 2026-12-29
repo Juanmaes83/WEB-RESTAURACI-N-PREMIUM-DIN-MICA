@@ -34,7 +34,9 @@
 
   /* la bodega (Tu bodega desde el móvil): vino, añada, formato y código van por separado; el mismo código puede estar en varias añadas */
   const WINE={name:['Vino',80],winery:['Bodega',60],do:['Denominación',60],grape:['Uva',80],vintage:['Añada',24],bottle:['Precio por botella',24],glass:['Precio por copa',24],notes:['Notas para la sala',240]};
-  const WINE_TYPES={tinto:'Tinto',blanco:'Blanco',rosado:'Rosado',espumoso:'Espumoso',generoso:'Generoso',dulce:'Dulce',cerveza:'Cerveza'},MAX_WINES=24;
+  const WINE_TYPES={tinto:'Tinto',blanco:'Blanco',rosado:'Rosado',espumoso:'Espumoso',generoso:'Generoso',dulce:'Dulce',cerveza:'Cerveza'},MAX_WINES=300;
+  /* existencias y lotes: datos de la casa. No salen a la web publicada (server/site.mjs los quita con `sinInternos`) */
+  const COUNT={stock:['Existencias',99999],low:['Avisar cuando queden',9999]},MAX_LOTS=12,INTERNAL=['stock','low','lots'];
 
   const line=v=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f\s]+/g,' ').trim():null;
   const path=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
@@ -53,7 +55,13 @@
   const twin=(ws,w)=>list(ws).find(x=>x&&x.id!==w.id&&(w.gtin&&x.gtin?x.gtin===w.gtin:plain(x.name)===plain(w.name))&&plain(x.vintage)===plain(w.vintage)&&(+x.format||75)===(+w.format||75))||null;
   const known=(ws,g)=>g?list(ws).filter(w=>w&&w.gtin===g):[];
   const servings=w=>['copa','botella'].filter(k=>line(w?.[k==='copa'?'glass':'bottle']));
+  const lots=raw=>{const a=Array.isArray(raw)?raw:null;if(!a||a.length>MAX_LOTS)return null;const o=[];for(const x of a){const code=line(obj(x).code??''),date=obj(x).date??'',n=obj(x).n;if(code==null||code.length>40||!(date===''||DAY.test(date))||!(n===''||n==null||Number.isInteger(n)&&n>=0&&n<=COUNT.stock[1])||!(code||date))return null;o.push({...(code?{code}:{}),...(date?{date}:{}),...(Number.isInteger(n)?{n}:{})})}return o};
+  /* quedan pocas: solo si la casa ha dicho cuántas hay y a partir de cuántas avisar; a cero avisa siempre */
+  const count=v=>v===''||v==null||!Number.isInteger(+v)?null:+v,short=w=>{const n=count(w?.stock),l=count(w?.low);return n===0||(n!=null&&l!=null&&n<=l)};
+  const sinInternos=s=>{const c=obj(obj(s).modules).cellar;if(!c||!Array.isArray(c.wines)||!c.wines.some(w=>w&&INTERNAL.some(k=>k in w)))return s;
+    return {...s,modules:{...s.modules,cellar:{...c,wines:c.wines.map(w=>{if(!w||typeof w!=='object')return w;const o={...w};for(const k of INTERNAL)delete o[k];return o})}}}};
   const wineField=(f,v)=>{
+    if(Object.hasOwn(COUNT,f)){if(v===''||v==null)return '';const n=Number(v);return Number.isInteger(n)&&n>=0&&n<=COUNT[f][1]?n:undefined}
     if(f==='type')return Object.hasOwn(WINE_TYPES,v)?v:undefined;
     if(f==='format'){if(v===''||v==null)return '';const n=Number(v);return n>=10&&n<=1500?Math.round(n*10)/10:undefined}
     if(f==='gtin')return v===''||v==null?'':gtin(v)||undefined;
@@ -81,7 +89,8 @@
       case 'plato.foto':return d?{cloudPath:line(d.cloudPath)||'',...(d.depthCarousel?.asset?{asset:d.depthCarousel.asset}:{})}:null;
       case 'plato':return d?{dish:clone(d),at:dishes(s).indexOf(d),es:clone(obj(esOf(s).dishes)[c.id])||null,off:offList(s).includes(c.id)}:null;
       case 'vino':{const w=wineOf(s,c.id);return w?{wine:clone(w),at:wines(s).indexOf(w),off:offList(s).filter(x=>x.startsWith(`bodega:${c.id}:`)),on:obj(mod.cellar).enabled===true}:null}
-      case 'vino.dato':{const w=wineOf(s,c.id);return w?(c.f==='format'?+w.format||'':line(w[c.f])||(c.f==='type'?'tinto':'')):null}
+      case 'vino.dato':{const w=wineOf(s,c.id);return w?(c.f==='format'?+w.format||'':Object.hasOwn(COUNT,c.f)?count(w[c.f])??'':line(w[c.f])||(c.f==='type'?'tinto':'')):null}
+      case 'vino.lotes':{const w=wineOf(s,c.id);return w?lots(w.lots)||[]:null}
       case 'vino.agotado':return wineOf(s,c.id)?offList(s).includes(`bodega:${c.id}:${c.f}`):null;
       case 'bodega':return obj(mod.cellar).enabled===true;
       case 'orden':return dishes(s).map(x=>x.id);
@@ -113,9 +122,11 @@
       case 'plato':{if(c.v===null)return out(null);const n=line(c.v?.dish?.name),p=line(c.v?.dish?.price)||'';if(!n||n.length>80||p.length>24)return bad('nombre');
         /* un plato nuevo nace oculto y sin alérgenos: no se enseña hasta que una persona los escriba */
         return {...out({dish:{id,name:n,price:p,short:'',meta:'',image:'',ingredients:'',origin:'',technique:'',pairing:'',note:'',allergens:'',enabled:false},at:9999}),was:null}}
-      case 'vino':{if(c.v===null)return out(null);const w={id};for(const f of ['name','winery','type','do','grape','vintage','format','gtin','bottle','glass','notes']){const v=wineField(f,obj(obj(c.v).wine)[f]??(f==='type'?'tinto':''));if(v===undefined)return bad(f==='name'?'nombre-vino':f==='gtin'?'codigo':'texto');if(v!=='')w[f]=v}
+      case 'vino':{if(c.v===null)return out(null);const w={id};for(const f of ['name','winery','type','do','grape','vintage','format','gtin','bottle','glass','notes','stock','low']){const v=wineField(f,obj(obj(c.v).wine)[f]??(f==='type'?'tinto':''));if(v===undefined)return bad(f==='name'?'nombre-vino':f==='gtin'?'codigo':'texto');if(v!=='')w[f]=v}
+        {const l=lots(obj(obj(c.v).wine).lots??[]);if(!l)return bad('lote');if(l.length)w.lots=l}
         return {...out({wine:w,at:9999,off:[]}),was:null}}
       case 'vino.dato':{const v=wineField(c.f,c.v);return v===undefined?bad(c.f==='name'?'nombre-vino':c.f==='gtin'?'codigo':'texto'):out(v)}
+      case 'vino.lotes':{const l=lots(c.v);return l?out(l):bad('lote')}
       case 'vino.agotado':return typeof c.v==='boolean'&&['copa','botella'].includes(c.f)?out(c.v):bad('valor');
       case 'bodega':return typeof c.v==='boolean'?out(c.v):bad('valor');
       case 'orden':return Array.isArray(c.v)&&c.v.length<=400&&c.v.every(x=>DISH.test(x))&&new Set(c.v).size===c.v.length?out([...c.v]):bad('orden');
@@ -154,6 +165,7 @@
         const off=offList(s).filter(x=>!x.startsWith(pre)),back=c.v?list(c.v.off):[];if(off.length!==offList(s).length||back.length)at(s,'modules','order').unavailable=[...off,...back];
         if(c.v?.on===true&&m.wines.length>1)m.enabled=true;if(!c.v&&m.wines.length<2)m.enabled=false;break}   /* con menos de dos no hay estantería que enseñar */
       case 'vino.dato':{const w=wineOf(s,c.id);if(!w)return false;if(c.v===''&&c.f!=='name')delete w[c.f];else w[c.f]=c.v;break}
+      case 'vino.lotes':{const w=wineOf(s,c.id);if(!w)return false;if(c.v.length)w.lots=clone(c.v);else delete w.lots;break}
       case 'vino.agotado':if(!wineOf(s,c.id))return false;setOff(`bodega:${c.id}:${c.f}`,c.v);break;
       case 'bodega':at(s,'modules','cellar').enabled=c.v;break;
       case 'orden':{const m=at(s,'menu'),pos=new Map(c.v.map((id,i)=>[id,i]));m.dishes=dishes(s).map((x,i)=>[pos.get(x.id)??1e6+i,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);break}
@@ -221,7 +233,8 @@
       case 'plato.agotado':return c.v?`${n}: agotado`:`${n}: vuelve a estar disponible`;
       case 'plato.foto':return `Foto de ${n}`;case 'plato':return c.v?`Plato añadido: ${n}`:`Plato eliminado: ${n}`;
       case 'vino':return c.v?`Botella añadida: ${c.name||'sin nombre'}`:`Botella quitada: ${c.name||'sin nombre'}`;
-      case 'vino.dato':return `${c.f==='type'?'Tipo':c.f==='format'?'Formato':c.f==='gtin'?'Código de barras':WINE[c.f]?.[0]||c.f} de ${c.name||'un vino'}: ${q(c.f==='type'?WINE_TYPES[c.was]:c.f==='format'&&c.was?c.was+' cl':c.was)} → ${q(c.f==='type'?WINE_TYPES[c.v]:c.f==='format'&&c.v?c.v+' cl':c.v)}`;
+      case 'vino.dato':return `${c.f==='type'?'Tipo':c.f==='format'?'Formato':c.f==='gtin'?'Código de barras':COUNT[c.f]?.[0]||WINE[c.f]?.[0]||c.f} de ${c.name||'un vino'}: ${q(c.f==='type'?WINE_TYPES[c.was]:c.f==='format'&&c.was?c.was+' cl':Object.hasOwn(COUNT,c.f)?String(c.was??''):c.was)} → ${q(c.f==='type'?WINE_TYPES[c.v]:c.f==='format'&&c.v?c.v+' cl':Object.hasOwn(COUNT,c.f)?String(c.v??''):c.v)}`;
+      case 'vino.lotes':return `Lotes de ${c.name||'un vino'}: ${list(c.v).map(l=>l.code||l.date).join(', ')||'ninguno'}`;
       case 'vino.agotado':return `${c.name||'Un vino'} por ${c.f}: ${c.v?'agotado':'vuelve a estar disponible'}`;case 'bodega':return `Bodega en la web: ${c.v?'encendida':'apagada'}`;
       case 'orden':return 'Orden de la carta';case 'foto':return `Foto: ${SLOTS[c.id]}`;case 'horario':return `Horario: ${scheduleText(c.v)||'sin horas'}`;
       case 'momento':return `${PIECES[c.id]}: ${c.v?'encendido':'apagado'}`;case 'viva':return `Carta Viva: ${c.v?'encendida':'apagada'}`;case 'viva.piel':return `Piel de Carta Viva: ${SKINS[c.v]}`;
@@ -229,5 +242,5 @@
     }
     return 'Cambio';
   }
-  return Object.freeze({WINE,WINE_TYPES,MAX_WINES,gtin,twin,known,servings,wines,RECENT,SESSION,MIN_DISHES,ROLE,PERMS,roleOf,can,TEXTS,DISH_TEXT,SLOTS,PIECES,SKINS,DAYS,WEEK,line,text,dishText,schedule,scheduleText,read,need,clean,apply,plan,inverse,view,describe,same,yes});
+  return Object.freeze({WINE,WINE_TYPES,MAX_WINES,MAX_LOTS,COUNT,count,short,sinInternos,gtin,twin,known,servings,wines,RECENT,SESSION,MIN_DISHES,ROLE,PERMS,roleOf,can,TEXTS,DISH_TEXT,SLOTS,PIECES,SKINS,DAYS,WEEK,line,text,dishText,schedule,scheduleText,read,need,clean,apply,plan,inverse,view,describe,same,yes});
 });

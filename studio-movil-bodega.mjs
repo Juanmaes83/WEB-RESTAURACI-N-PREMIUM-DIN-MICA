@@ -3,23 +3,26 @@
    Lo que llega de un código o de una etiqueta es una sugerencia: hasta que una persona pulsa «Guardar», no hay nada guardado. */
 import {live,codeInFile,labelInFile,warmUp} from './studio-movil-lector.mjs';
 import {FORMATS} from './commerce/botella.mjs';
+import {traerView} from './studio-movil-traer.mjs';
 const PIC={tinto:'tinto',blanco:'blanco',rosado:'rosado',espumoso:'cava',generoso:'jerez',dulce:'jerez',cerveza:'cerveza'};
 export function cellarViews({D,h,btn,text,sw,row,rows,small,back,go,draw,edit,why,can,api,P,off,plain,leaving,attempt}){
   const wines=()=>D.wines(P()).filter(w=>w?.id&&D.line(w.name)),cl=n=>n?FORMATS.find(([c])=>c===+n)?.[1]||String(n).replace('.',',')+' cl':'';
   const pic=w=>typeof w.image?.src==='string'&&w.image.src||typeof w.image==='string'&&w.image||`assets/biblioteca/bodega/botella-${PIC[w.type]||'tinto'}.webp`;
   const out=w=>{const s=D.servings(w),o=off();return s.length>0&&s.every(k=>o.includes(`bodega:${w.id}:${k}`))},sub=w=>[w.do||w.winery,w.vintage,+w.format&&+w.format!==75?cl(w.format):''].filter(Boolean).join(' · ')||'Sin más datos';
   const price=w=>D.line(w.bottle)||(D.line(w.glass)?w.glass+' copa':'—'),fresh=()=>({gtin:'',from:'mano',v:{type:'tinto',format:75},sug:new Set(),year:''});
-  let query='',draft=null,saved='';
+  let query='',draft=null,saved='',few=false;const list_=traerView({D,h,btn,small,back,go,draw,why,P,plain,attempt});
+  const left=w=>{const n=D.count(w.stock);return n==null?null:n===0?'No queda ninguna':n===1?'Queda 1':`Quedan ${n}`};
   const full=()=>D.wines(P()).length>=D.MAX_WINES;
 
   const BODEGA=()=>{
     saved='';
     const all=wines(),n=all.length,list=h('ul',{class:'sm-list'}),q=h('input',{class:'sm-search',type:'search',placeholder:'Buscar en la bodega','aria-label':'Buscar en la bodega',value:query});
-    const paint=()=>{const k=plain(query),hit=all.filter(w=>plain([w.name,w.winery,w.do,w.grape,w.vintage].join(' ')).includes(k));
-      list.replaceChildren(...(hit.length?hit.map(w=>h('li',{},row(w.name,[small(sub(w)),out(w)?h('small',{class:'alert'},'Agotado'):null],'vino/'+w.id,price(w),pic(w)))):[h('li',{class:'sm-log'},query?'Ninguna botella se llama así.':'Todavía no hay botellas. Escanea la primera.')]))};
+    const paint=()=>{const k=plain(query),hit=all.filter(w=>!few||D.short(w)).filter(w=>plain([w.name,w.winery,w.do,w.grape,w.vintage].join(' ')).includes(k));
+      list.replaceChildren(...(hit.length?hit.map(w=>h('li',{},row(w.name,[small(sub(w)),out(w)?h('small',{class:'alert'},'Agotado'):null,left(w)?h('small',{class:D.short(w)?'alert':''},left(w)):null],'vino/'+w.id,price(w),pic(w)))):[h('li',{class:'sm-log'},query||few?'Ninguna botella se llama así.':'Todavía no hay botellas. Escanea la primera.')]))};
+    const low=all.filter(D.short).length,got=list_.traidos();if(!low)few=false;const chip=low?h('button',{type:'button',class:'sm-chip',id:'quedan-pocas','aria-pressed':String(few),onclick:()=>{few=!few;chip.setAttribute('aria-pressed',String(few));paint()}},`Quedan pocas (${low})`):null;
     q.oninput=()=>{query=q.value;paint()};paint();const on=P().modules?.cellar?.enabled===true;
-    return [back('carta','Carta'),h('h2',{},'Tu bodega'),full()?h('p',{class:'sm-card','data-w':'1'},`La estantería de tu web admite ${D.MAX_WINES} botellas y ya las tienes. Quita una para añadir otra.`):[btn('Escanear una botella',()=>go('escanear'),'go'),btn('Escribir una a mano',()=>{draft=fresh();go('botella')})],
-      n>5?q:null,list,h('div',{class:'sm-card'},sw('La bodega se ve en tu web',n<2?'Hacen falta al menos 2 botellas':on?'Tus clientes la ven al publicar':'Ahora está oculta',on,v=>{const r=edit({k:'bodega',v});if(r)draw(false);return r},{disabled:n<2&&!on})),
+    return [back('carta','Carta'),h('h2',{},'Tu bodega'),got?h('p',{class:'sm-lead',role:'status'},got===1?'1 vino guardado de tu lista.':`${got} vinos guardados de tu lista.`):null,full()?h('p',{class:'sm-card','data-w':'1'},`La bodega admite ${D.MAX_WINES} botellas y ya las tienes. Quita una para añadir otra.`):[btn('Escanear una botella',()=>go('escanear'),'go'),btn('Escribir una a mano',()=>{draft=fresh();go('botella')}),btn('Traer mi lista: Excel, CSV o carta',()=>go('traer'))],
+      n>5?q:null,chip,list,h('div',{class:'sm-card'},sw('La bodega se ve en tu web',n<2?'Hacen falta al menos 2 botellas':on?'Tus clientes la ven al publicar':'Ahora está oculta',on,v=>{const r=edit({k:'bodega',v});if(r)draw(false);return r},{disabled:n<2&&!on})),
       h('p',{class:'sm-note'},`${n} de ${D.MAX_WINES} botellas. Es la misma bodega que usan tu web, el pedido y el sumiller.`)];
   };
 
@@ -77,6 +80,21 @@ export function cellarViews({D,h,btn,text,sw,row,rows,small,back,go,draw,edit,wh
         h('div',{class:'sm-two'},f('vintage',{p:{inputmode:'numeric'},hint:d.year?`El catálogo dice ${d.year}. Mira la tuya.`:'La que pone en la botella'}),h('label',{class:'sm-f'},'Formato',mark('format',h('select',{name:'format'},options(formats(d.v.format),d.v.format))))),
         f('do'),f('grape'),h('div',{class:'sm-two'},f('bottle',{p:{placeholder:'24 €'}}),f('glass',{p:{placeholder:'4 €'}})),d.gtin?h('p',{class:'sm-note'},'Código de barras: '+d.gtin):null,bad,h('button',{type:'submit',class:'sm-btn go'},'Guardar en mi bodega'))];
   };
+  /* ───── existencias y lotes: solo las ve el equipo. No se descuentan solas con los pedidos: las lleva la casa ───── */
+  const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},day=d=>d?d.split('-').reverse().join('/'):'';
+  const STOCK=(w,S,o)=>{
+    const id=w.id,n=D.count(w.stock),lots=Array.isArray(w.lots)?w.lots:[],put=(f,v)=>{if(edit({k:'vino.dato',id,f,v}))draw(false)},whole=s=>/^\s*\d{1,5}\s*$/.test(s)?+s:null,off=S.length&&S.every(k=>o.includes(`bodega:${id}:${k}`));
+    const units=h('input',{type:'text',inputmode:'numeric',name:'llegan',maxLength:5,autocomplete:'off',placeholder:'6'}),code=h('input',{type:'text',name:'lote',maxLength:40,autocomplete:'off',placeholder:'L 23-115'}),when=h('input',{type:'date',name:'fecha',value:today(),max:today()}),bad=h('p',{class:'sm-bad',role:'alert',hidden:true}),say=h('p',{class:'sm-note',role:'status'},'');
+    const photo=h('input',{type:'file',accept:'image/*',capture:'environment','aria-label':'Leer el lote de una foto',onchange:async()=>{const f=photo.files[0];photo.value='';if(!f)return;say.textContent='Leyendo la foto en este móvil…';try{const [{readLines},{lotOf}]=await Promise.all([import('./commerce/menu-ocr.mjs'),import('./commerce/bodega-lista.mjs')]),r=await readLines(f),c=lotOf(r.lines.map(l=>l.text).join('\n'));if(c){code.value=c;say.textContent='Leído de la foto. Compruébalo con la botella.'}else say.textContent='No se ve ningún lote claro. Escríbelo.'}catch{say.textContent='No se ha podido leer la foto. Escríbelo.'}}});
+    return h('div',{class:'sm-card',id:'existencias'},h('h3',{},'Existencias'),h('div',{class:'sm-cuenta'},btn('−',()=>put('stock',Math.max(0,(n||0)-1)),'',{'aria-label':'Una menos',disabled:!n}),h('output',{},n==null?'Sin contar':n===1?'1 botella':`${n} botellas`),btn('+',()=>put('stock',(n||0)+1),'',{'aria-label':'Una más'})),
+      n===0&&!off&&S.length?h('p',{class:'sm-sug'},'No queda ninguna y tu web la sigue ofreciendo. Márcala arriba como agotada.'):n>0&&off?h('p',{class:'sm-sug'},'Hay botellas, pero está marcada como agotada.'):null,
+      h('label',{class:'sm-f'},'Avisar cuando queden',h('input',{type:'text',inputmode:'numeric',name:'low',maxLength:4,value:D.count(w.low)??'',placeholder:'3',onchange:e=>{const s=e.target.value.trim(),v=s===''?'':whole(s);if(v===null){e.target.value=D.count(w.low)??'';return}put('low',v)}})),
+      h('details',{class:'sm-mas',id:'llega-caja'},h('summary',{},'Ha llegado una caja'),h('form',{onsubmit:e=>{e.preventDefault();const u=whole(units.value),c=D.line(code.value)||'';if(!u){bad.textContent='Escribe cuántas botellas han llegado.';bad.hidden=false;return}
+          if((c||when.value)&&edit({k:'vino.lotes',id,v:[{code:c,date:when.value,n:u},...lots].slice(0,D.MAX_LOTS)}))edit({k:'vino.dato',id,f:'stock',v:Math.min(D.COUNT.stock[1],(n||0)+u)});draw(false)}},
+        h('div',{class:'sm-two'},h('label',{class:'sm-f'},'Botellas',units),h('label',{class:'sm-f'},'Fecha',when)),h('label',{class:'sm-f'},'Lote (si lo lleva)',code),h('label',{class:'sm-btn sm-file'},'Leer el lote de una foto',photo),say,bad,h('button',{type:'submit',class:'sm-btn go'},'Sumar a las existencias'))),
+      lots.length?h('div',{},h('h4',{},'Lotes recibidos'),h('ul',{class:'sm-sueltos'},lots.map((l,i)=>h('li',{},h('span',{},[l.code||'Sin lote',day(l.date),l.n!=null?`${l.n} recibidas`:''].filter(Boolean).join(' · ')),btn('Quitar',()=>{if(edit({k:'vino.lotes',id,v:lots.filter((_,k)=>k!==i)}))draw(false)},'',{'aria-label':`Quitar el lote ${l.code||day(l.date)}`}))))):null,
+      h('p',{class:'sm-note'},'Solo lo ve tu equipo: no sale en la web. Los pedidos no lo descuentan solos.'));
+  };
   /* `saved` dura hasta salir a la lista o a escanear: la pantalla se repinta al llegar al servidor y el botón no puede desaparecer.
      la ficha nueva se abre al guardarse; así se ve lo que ha quedado y se sigue con la siguiente */
   const VINO=id=>{
@@ -85,10 +103,10 @@ export function cellarViews({D,h,btn,text,sw,row,rows,small,back,go,draw,edit,wh
     const pick=(label,f,list,v)=>h('label',{class:'sm-f'},label,h('select',{name:f,onchange:e=>{const r=edit({k:'vino.dato',id,f,v:e.target.value});if(r)draw(false)}},options(list,v)));
     return [back('bodega','Tu bodega'),h('h2',{},w.name),just?[h('p',{class:'sm-lead',role:'status'},'Guardada en tu bodega.'),full()?null:btn('Escanear otra botella',()=>go('escanear'),'go')]:null,h('img',{class:'sm-botella',src:pic(w),alt:''}),
       S.length?h('div',{class:'sm-card'},S.map(k=>sw(k==='copa'?'Copa agotada':'Botella agotada',D.line(k==='copa'?w.glass:w.bottle),o.includes(`bodega:${id}:${k}`),v=>edit({k:'vino.agotado',id,f:k,v}),{'data-off':k}))):h('p',{class:'sm-note'},'Sin precio no se puede pedir. En tu web se ve igual.'),
-      T('Precio por botella','bottle',{max:24,placeholder:'24 €'}),T('Precio por copa','glass',{max:24,placeholder:'4 €'}),T('Nombre','name',{max:80}),T('Bodega','winery',{max:60}),pick('Tipo','type',Object.entries(D.WINE_TYPES),w.type||'tinto'),
+      STOCK(w,S,o),T('Precio por botella','bottle',{max:24,placeholder:'24 €'}),T('Precio por copa','glass',{max:24,placeholder:'4 €'}),T('Nombre','name',{max:80}),T('Bodega','winery',{max:60}),pick('Tipo','type',Object.entries(D.WINE_TYPES),w.type||'tinto'),
       h('div',{class:'sm-two'},h('div',{},T('Añada','vintage',{max:24})),pick('Formato','format',[['','Sin indicar'],...formats(w.format)],w.format||'')),T('Denominación','do',{max:60}),T('Uva','grape',{max:80}),T('Notas para la sala','notes',{area:true,max:240}),
       w.gtin?h('p',{class:'sm-note'},'Código de barras: '+w.gtin):null,h('p',{class:'sm-note'},'La foto de la botella, el color de la etiqueta y los platos con los que marida se cambian en el ordenador.'),
       can('delete')?btn('Quitar de la bodega',()=>{if(!confirm(`¿Quitar «${w.name}» de la bodega? Podrás recuperarla en Ajustes, Cambios.`))return;if(edit({k:'vino',id,v:null})){leaving().length=0;go('bodega')}},'bad'):h('p',{class:'sm-note'},'Quitar botellas lo hace el dueño o el encargado. Tú puedes marcarlas como agotadas.')];
   };
-  return {BODEGA,ESCANEAR,BOTELLA,VINO};
+  return {BODEGA,ESCANEAR,BOTELLA,VINO,TRAER:list_.TRAER};
 }

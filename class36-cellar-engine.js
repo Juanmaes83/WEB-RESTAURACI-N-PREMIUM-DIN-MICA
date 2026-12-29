@@ -35,6 +35,11 @@
   let section=null,settings=null,signature='',mounted=false,refs={},passToken=0,chain=Promise.resolve();
   let out='',landed=false,filter='',geo=null,photo={url:'',H:900},urls=new Map(),moveToken=0,anims=0;
   let audio=null;
+  /* más de 24 vinos (29/12): la estantería enseña un tramo y las flechas pasan al siguiente. Con 24 o menos, todo como siempre */
+  let page=0,per=24;
+  const big=()=>settings.wines.length>M().SHELF,pool=()=>settings.wines.filter(w=>M().matches(w,filter));
+  const onShelf=()=>big()?pool().slice(page*per,(page+1)*per):settings.wines,pages=()=>big()?Math.max(1,Math.ceil(pool().length/per)):1;
+  const en=()=>(root.lang||'').slice(0,2)==='en';
 
   const dishes=()=>{
     const list=cfg()?.get?.('dishes')??window.RestaurantDefaults?.dishes??[];
@@ -121,10 +126,12 @@
     wall.append(head,filters,hint,label,glass,tblock,card);
     stage.append(defs,paint,img,planks,shelf,wall);
     viewport.append(stage);
+    const pager=el('div','bd-pages');pager.setAttribute('role','group');pager.hidden=true;const pPrev=btn('bd-ctrl','←'),pNow=el('span','bd-pages-now'),pNext=btn('bd-ctrl','→');
+    pPrev.addEventListener('click',()=>turn(-1));pNext.addEventListener('click',()=>turn(1));pager.append(pPrev,pNow,pNext);viewport.append(pager);
     const live=el('p','bd-live');live.setAttribute('aria-live','polite');
     section.append(viewport,live);
     refs={viewport,stage,paint,img,planks,shelf,wall,eyebrow,title,lead,count,filters,hint,label,lType,lName,lDo,lVintage,lGrape,glass,
-      tName,tDo,tMeta,card,prices,notes,pairsWrap,pairsLabel,pairs,prev,back,next,sound,live,bottles:new Map()};
+      tName,tDo,tMeta,card,prices,notes,pairsWrap,pairsLabel,pairs,prev,back,next,sound,live,pager,pPrev,pNow,pNext,bottles:new Map()};
 
     label.addEventListener('click',()=>putBack(true));
     back.addEventListener('click',()=>putBack(true));
@@ -179,7 +186,7 @@
     const s=settings,L=s.labels;
     refs.bottles=new Map();
     refs.shelf.setAttribute('aria-label',s.title);
-    refs.shelf.replaceChildren(...s.wines.map(w=>{
+    refs.shelf.replaceChildren(...onShelf().map(w=>{
       const b=btn('bd-bottle','');b.dataset.bdWine=w.id;b.dataset.type=w.type;
       const name=[w.name,w.do].filter(Boolean).join(' · ');
       b.setAttribute('aria-label',M().fill(L.pull,{name}));
@@ -203,12 +210,22 @@
   function setFilter(type){
     if(!mounted)return;
     filter=settings.types.some(t=>t.id===type)?type:'';
+    if(big()){page=0;if(!out)repaint();else if(!M().matches(wineById(out),filter))putBack(false).then(repaint);else show(out)}
     paintDim();
-    if(out&&!M().matches(wineById(out),filter))putBack(false);
+    if(!big()&&out&&!M().matches(wineById(out),filter))putBack(false);
     const n=settings.wines.filter(w=>M().matches(w,filter)).length;
     announce(M().fill(settings.labels.count,{n}));
   }
 
+  function repaint(){if(mounted){paintBottles();layout()}}
+  /* la botella `id` a la vista: si está en otro tramo, se pasa a él */
+  function show(id){if(!big())return;const i=pool().findIndex(w=>w.id===id);if(i<0)return;const p=Math.floor(i/per);if(p!==page||!refs.bottles.has(id)){page=p;repaint()}}
+  function turn(d){if(!mounted||!big())return;const n=pages(),go=()=>{page=(page+d+n)%n;repaint();announce(refs.pNow.textContent)};if(out)putBack(false).then(go);else go()}
+  function paintPager(){
+    const n=big()?pages():1,t=pool().length;refs.pager.hidden=n<2;if(n<2)return;
+    refs.pNow.textContent=`${page*per+1}–${Math.min(t,(page+1)*per)} ${en()?'of':'de'} ${t}`;refs.pager.setAttribute('aria-label',en()?'Shelf':'Estantería');
+    refs.pPrev.setAttribute('aria-label',en()?'Previous bottles':'Botellas anteriores');refs.pNext.setAttribute('aria-label',en()?'More bottles':'Más botellas');
+  }
   /* ------------------------------------------------------------------ geometría */
   function layout(){
     if(!mounted||!section)return;
@@ -227,9 +244,12 @@
       Object.assign(p.style,{left:`${l.x0*Wc}px`,top:`${l.y*Hc}px`,width:`${(l.x1-l.x0)*Wc}px`});
       const glow=el('div','bd-glow');Object.assign(glow.style,{left:`${l.x0*Wc}px`,width:`${(l.x1-l.x0)*Wc}px`,top:`${l.y*Hc-s.bottle.height*1.5}px`,height:`${s.bottle.height*1.5}px`});
       const frag=document.createDocumentFragment();frag.append(glow,p);return frag}));
-    const slots=M().shelf(s.wines.length,s.scene.ledges,vis,Wc,Hc,{max:Math.max(40,s.bottle.height*.37)});
+    /* cuántas caben de verdad en esta pantalla: ese es el tramo */
+    if(big()){const fits=Math.max(1,M().shelf(M().SHELF,s.scene.ledges,vis,Wc,Hc,{max:Math.max(40,s.bottle.height*.37)}).length);
+      if(fits!==per){const first=page*per;per=fits;page=Math.min(Math.floor(first/per),pages()-1);paintBottles()}}
+    const list=onShelf(),slots=M().shelf(list.length,s.scene.ledges,vis,Wc,Hc,{max:Math.max(40,s.bottle.height*.37)});
     const BH=s.bottle.height;
-    s.wines.forEach((w,i)=>{
+    list.forEach((w,i)=>{
       const b=refs.bottles.get(w.id);if(!b)return;
       const sl=slots[i];
       b.classList.toggle('is-off',!sl);
@@ -238,7 +258,7 @@
       Object.assign(b.style,{left:`${sl.x-sl.w/2}px`,top:`${sl.y-h}px`,width:`${sl.w}px`,height:`${h}px`});
     });
     geo={s:c.s,ox:c.ox,oy:c.oy,W:Wc,H:Hc,vis,wall:wb,narrow,shown:slots.length};
-    paintDim();
+    paintDim();paintPager();
   }
 
   /* ------------------------------------------------------------------ sacar y devolver */
@@ -317,6 +337,7 @@
     if(!mounted)return false;
     const w=wineById(id);if(!w)return false;
     if(!M().matches(w,filter)){filter='';paintDim()}
+    show(id);
     const token=++moveToken;
     if(out&&out!==id)refs.bottles.get(out)?.classList.remove('is-out');
     out=id;landed=false;
@@ -447,7 +468,8 @@
       return {mounted:true,title:refs.title.textContent,count:refs.count.textContent,filter,
         types:s.types.map(t=>({id:t.id,label:t.label,n:s.wines.filter(x=>x.type===t.id).length})),
         filters:[...refs.filters.querySelectorAll('[data-bd-type]')].map(c=>({type:c.dataset.bdType,label:c.textContent,pressed:c.getAttribute('aria-pressed')==='true'})),
-        bottles:s.wines.map(x=>{const b=refs.bottles.get(x.id),q=b.getBoundingClientRect();
+        pager:refs.pager.hidden?null:{text:refs.pNow.textContent,page,per,pages:pages()},
+        bottles:onShelf().map(x=>{const b=refs.bottles.get(x.id),q=b.getBoundingClientRect();
           return {id:x.id,type:x.type,shape:x.shape,shown:!b.classList.contains('is-off'),dim:b.classList.contains('is-dim'),out:b.classList.contains('is-out'),
             img:b.querySelector('img')?.getAttribute('src')||'',rect:{x:q.left,y:q.top,w:q.width,h:q.height}}}),
         out,landed,animating:anims,

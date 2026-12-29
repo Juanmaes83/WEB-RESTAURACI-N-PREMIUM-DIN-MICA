@@ -34,6 +34,12 @@ await ok('la tabla solo admite dominios limpios (minúsculas, sin www, sin rutas
     await assert.rejects(db.query(`insert into public.restaurant_site_hosts(host,project_id) values ($1,$2)`,[bad,R1]),bad);
 });
 
+await ok('bodega · existencias, avisos y lotes son de la casa: no salen con la web publicada',async()=>{
+  const wines=[{id:'v1',name:'Viña Clara',type:'tinto',bottle:'24 €',stock:6,low:2,lots:[{code:'LOTE-INTERNO'}]}],full=projectModel.normalize({config:{brand:{name:'Con bodega'},dishes:[],modules:{cellar:{enabled:true,wines}}}});
+  const r=await siteService({rpc:async()=>({projectId:R1,version:1,snapshot:full}),reviews:false}).site(R1),s=JSON.stringify(r);
+  assert.match(JSON.stringify(full),/LOTE-INTERNO/);assert.doesNotMatch(s,/LOTE-INTERNO|"stock"|"lots"/);assert.match(s,/Viña Clara/);assert.match(s,/24 €/);
+});
+
 await ok('solo la última versión PUBLICADA, nunca el borrador',async()=>{
   const r=await siteService({rpc}).site(R1);
   assert.equal(r.status,200);assert.equal(r.version,2);
