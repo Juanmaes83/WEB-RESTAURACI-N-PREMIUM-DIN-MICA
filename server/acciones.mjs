@@ -17,7 +17,7 @@ import {informe} from './acciones-informe.mjs';
 import {gestionarPremio,entregarPremio} from './acciones-entrega.mjs';
 const permisos={entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
-export async function accionesStudio({rpc,body,user,fichaOn=false,almacen=null,ahora=Date.now()}){
+export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,almacen=null,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
   const {restaurantId,op,accionId,revision,clave,cursor,datos={}}=body;
   if(typeof op!=='string'||!Object.hasOwn(permisos,op))return error(422,'op');
@@ -62,7 +62,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,almacen=null,a
     const result=await call({op,cursor});
     if(!result.ok)return result;
     const equipo=revisionOn?await equipoElegible({rpc,restaurantId,user,sedes}):[];
-    return {...result,mesas,equipo,fotosOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
+    return {...result,mesas,equipo,fotosOn,referidosOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
   }
   const before=op==='crear'?null:await call({op:'ver',accionId});
   if(before&&!before.ok)return before;
@@ -130,6 +130,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,almacen=null,a
     const source=op==='activar'?before.resultado:datos;
     if(!fichaOn&&(source.ficha!=null||before?.resultado?.ficha))return error(409,'fichaApagada');
     if(!fotosOn&&(source.formato==='foto'||before?.resultado?.formato==='foto'))return error(409,'fotosApagadas');
+    if(!referidosOn&&(source.referidos!=null||before?.resultado?.referidos))return error(409,'referidosApagados');
     const valid=validarAccion({...source,locationId,zona:site.timezone},ahora,{activar:op==='activar',promos});
     // Una activación ya confirmada puede repetirse incluso tras vencer la oferta.
     if(!valid.ok&&op!=='activar')return error(422,valid.reason);
@@ -223,6 +224,7 @@ export async function accionFicha({rpc,body,ahora=Date.now(),registrar=true}){
     ficha.premio=a.premio;
     ficha.unidades=a.unidades;
     ficha.plazoHoras=a.plazoHoras;
+    if(a.referidos)ficha.referidos=a.referidos;
     if(a.tipo==='concurso'){
       ficha.criterios=a.criterios;
       // Quién juzga es privado. Cuántas personas y con qué pesos forma parte de las bases.

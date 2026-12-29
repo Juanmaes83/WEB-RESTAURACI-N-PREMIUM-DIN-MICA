@@ -1,4 +1,4 @@
-import {rutaFicha} from './commerce/acciones-ficha.mjs';
+import {rutaPropia} from './commerce/acciones-ficha.mjs';
 
 // Misma sesión de pestaña que Mi cuenta. Nunca montar el perfil ni llamar a customer-enter.
 export const session='rs-customer-session';
@@ -21,7 +21,7 @@ export async function pedirAcceso(email,returnPath){
   if(!res.ok)throw Error();
 }
 export function participacion(root,ref,t){
-  const returnPath=ref&&rutaFicha(ref.restaurantId,ref.slug,ref.origen);
+  const returnPath=ref&&rutaPropia(ref);
   const fragment=new URLSearchParams(location.hash.slice(1));
   if(fragment.has('access_token')||fragment.has('refresh_token')){
     const access=fragment.get('access_token');

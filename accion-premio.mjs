@@ -1,5 +1,5 @@
 // AR10 · Quien participó con su cuenta consulta su resultado. El código se pide aparte y caduca pronto.
-import {rutaFicha} from './commerce/acciones-ficha.mjs';
+import {rutaPropia} from './commerce/acciones-ficha.mjs';
 import {session,get,node,pedirAcceso} from './accion-participar.mjs';
 
 const textos={
@@ -30,7 +30,7 @@ export function resultadoPropio(root,ref,t){
       form.append(node('small',t('Entra con la misma cuenta para consultar tu resultado.','Sign in with the same account to see your result.')),label,
         Object.assign(node('button',t('Recibir enlace de acceso','Get sign-in link')),{type:'submit',disabled:busy}));
       form.onsubmit=e=>{e.preventDefault();
-        run(async()=>{await pedirAcceso(input.value.trim(),rutaFicha(ref.restaurantId,ref.slug,ref.origen));
+        run(async()=>{await pedirAcceso(input.value.trim(),rutaPropia(ref));
           message=['Abre el enlace en esta misma pestaña para continuar.','Open the link in this tab to continue.']})};
       root.append(form);
     }else if(!data)root.append(button(t('Ver mi resultado','See my result'),()=>consultar()));
