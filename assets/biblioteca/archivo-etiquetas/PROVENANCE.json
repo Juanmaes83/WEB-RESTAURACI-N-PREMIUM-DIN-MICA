@@ -8,23 +8,10 @@
       "archivo": "mesa.webp",
       "ancho": 2400,
       "alto": 1800,
-      "bytes": 117604,
+      "bytes": 125034,
       "es": "Mesa de nogal con un cajón de fichero abierto, una copa de vino y tres corchos",
       "en": "Walnut table with an open card-file drawer, a glass of wine and three corks",
-      "sha256": "263620389ede3978f8201b826cce4dade59ed2122b875798a26570d3ea1abc10",
-      "generacion": {
-        "model": "Blender 5.2 (Cycles)",
-        "job": "tools/archivo-etiquetas.blender.py"
-      }
-    },
-    "mesa-movil": {
-      "archivo": "mesa-movil.webp",
-      "ancho": 960,
-      "alto": 1800,
-      "bytes": 54586,
-      "es": "El cajón de fichero abierto sobre la mesa de nogal, en vertical",
-      "en": "The open card-file drawer on the walnut table, portrait",
-      "sha256": "1d155a7869f7a7c9564dfd9742b5a1f24a178b87be9dadedae01bad2e7c115e4",
+      "sha256": "43e00b1bb6fa938264ac59883b9db2da282175310eff5776b301b56b27d07296",
       "generacion": {
         "model": "Blender 5.2 (Cycles)",
         "job": "tools/archivo-etiquetas.blender.py"
@@ -32,12 +19,12 @@
     },
     "frente": {
       "archivo": "frente.webp",
-      "ancho": 779,
+      "ancho": 780,
       "alto": 284,
-      "bytes": 21036,
+      "bytes": 23482,
       "es": "Frente de roble del cajón, con portaetiquetas y tirador de latón",
       "en": "Oak drawer front with a brass label holder and pull",
-      "sha256": "bb0c567baac295558ed0060b9497c588f66f77abcf0fdd2dc244ed166aac8f56",
+      "sha256": "d7a97a5bb417ffdab90c80d7e9d5238f12a29b636418aeb028140e0017384d78",
       "generacion": {
         "model": "Blender 5.2 (Cycles)",
         "job": "tools/archivo-etiquetas.blender.py"

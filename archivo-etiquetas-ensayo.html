@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>El archivo de etiquetas · ensayo</title>
+<link rel="stylesheet" href="./archivo-etiquetas.css">
+<style>*{box-sizing:border-box}body{margin:0;background:#120c08;color:#f3e9da;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;--studio-ink:#f3e9da}#gate{padding:24px;margin:0}#lang{padding:16px clamp(16px,4vw,64px) 0}#lang .idiomas{margin:0}#lang .idiomas button[aria-pressed=true]{color:#120c08}#nota{padding:20px clamp(16px,4vw,64px) 40px;margin:0;max-width:calc(62ch + 8vw);color:#cdbda7}</style>
+</head>
+<body>
+<!-- Ensayo con una bodega INVENTADA (29/12/2026). Dentro del Studio enseña los vinos del proyecto abierto y, si aún no hay bastantes, la bodega de ejemplo.
+     DORMIDO: solo si archivo-etiquetas-status responde encendido (ARCHIVO_ETIQUETAS_TEST, nunca en Producción). ?lang=en · ?vinos=300 · ?orden=precio · ?q=rioja. Nada de lo que se pulsa aquí compra ni envía datos. -->
+<p id="gate" role="status">…</p>
+<main hidden><div id="lang"></div><div id="aqui"></div><p id="nota"></p></main>
+<script src="./dos-idiomas.js"></script><script src="./class36-cellar-model.js"></script><script src="./archivo-etiquetas.js"></script><script src="./archivo-etiquetas-ejemplo.js"></script>
+<script>
+(async()=>{
+  const I=RestaurantIdiomas,t=I.t,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search);
+  I.add({'Esta página no está disponible.':'This page is not available.','Ensayo con una bodega inventada: ningún vino existe. «Añadir» aquí solo apunta, no compra nada. El cajón es un render propio.':'Rehearsal with an invented cellar: none of these wines exist. “Add” only counts here, nothing is bought. The drawer is our own render.'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'archivo-etiquetas-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+  if(!on){const s=()=>{$('#gate').textContent=t('Esta página no está disponible.')};$('main').remove();s();I.onChange(s);root.dataset.archivoEtiquetas='off';return}
+  let S=null;try{S=window.parent!==window&&window.parent.RestaurantStudioConfig?window.parent:null}catch{}
+  /* las mismas cuentas que en la web: archivo-etiquetas-web.js, sin su arranque */
+  if(!S)await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='archivo-etiquetas-web.js';s.onload=ok;s.onerror=ko;document.head.append(s)});
+  $('#gate').remove();$('main').hidden=false;if(S){$('#lang').remove();$('#nota').remove()}else $('#lang').append(I.picker());
+  let viva=null;const bolsa=window.archivoBolsa=[];
+  const pon=()=>{
+    const antes=viva?.state();let V=null,s={orden:q.get('orden')||'tipo',titulo:''},lang=I.lang();
+    if(S){const p=S.RestaurantStudioConfig.previewSnapshot?.()||S.RestaurantStudioConfig.snapshot(),W=S.RestaurantArchivoEtiquetasWeb;lang=S.RestaurantIdiomas.lang();root.lang=root.dataset.locale=lang;s=W.ajustes(p.modules?.archivoEtiquetas);const v=W.vinos(p,lang);if(v.length>=W.MIN)V=v;root.dataset.archivoEtiquetas=V?'propia':'awake'}
+    else root.dataset.archivoEtiquetas='awake';
+    V??=(S||window).RestaurantArchivoEtiquetasWeb.vinos(RestaurantArchivoEjemplo.proyecto(lang,Number(q.get('vinos'))||undefined),lang);
+    viva?.destroy();viva=RestaurantArchivoEtiquetas.render({vinos:V,titulo:lang==='en'?s.tituloEn||s.titulo:s.titulo,orden:S?s.orden:antes?.orden||s.orden,quieto:s.calm,pedido:{puede:()=>true,pon:(v,k)=>(bolsa.push(v.id+':'+k),true)}});
+    $('#aqui').append(viva.node);window.archivoEtiquetas=viva;if(antes){if(antes.q)viva.busca(antes.q);viva.ir(antes.vino)}else if(q.get('q'))viva.busca(q.get('q'));const n=$('#nota');if(n)n.textContent=t('Ensayo con una bodega inventada: ningún vino existe. «Añadir» aquí solo apunta, no compra nada. El cajón es un render propio.')};
+  pon();window.archivoRedibuja=pon;if(!S)I.onChange(pon);
+})();
+</script>
+</body>
+</html>

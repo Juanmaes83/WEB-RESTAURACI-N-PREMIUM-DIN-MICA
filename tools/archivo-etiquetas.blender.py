@@ -80,17 +80,16 @@ caja(CX,yF-.0015,CZ,CW,.003,CH,PAPEL,bisel=0,g=frente)
 for x in (-1,1):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=.0085,location=(x*(CW/2+.032),yF-.002,CZ),segments=32,ring_count=16);o=bpy.context.object;o.scale=(1,.5,1);o.data.materials.append(LATON);bpy.ops.object.shade_smooth();frente.append(o);caja(x*(CW/2+.022),yF-.002,CZ,.04,.006,.034,LATON,bisel=.003,g=frente)
 o=torno([(0,.060),(.022,.060),(.034,.052),(.036,.042),(.026,.030),(.014,.020),(.013,.008),(.030,.004),(.032,0)],LATON,0,yF,.125,giro=(math.pi/2,0,0));frente.append(o)
-# a la izquierda, lejos del texto: una copa con vino, tres corchos y unas fichas en blanco
-gx,gy=-1.06,.62
+# junto al frente, lejos del texto: a la izquierda una copa con vino; a la derecha, tres corchos
+gx,gy=-.86,-.62
 torno([(0,.004),(.17,.005),(.172,.009),(.06,.016),(.014,.03),(.0115,.10),(.0115,.33),(.02,.36),(.10,.40),(.175,.50),(.192,.60),(.178,.72),(.150,.86),(.1475,.862),(.146,.858),(.174,.72),(.188,.60),(.171,.502),(.098,.406),(.02,.372),(0,.368)],VIDRIO,gx,gy)
 torno([(0,.3705),(.02,.374),(.0975,.4075),(.1705,.503),(.1865,.590),(.1868,.604),(.183,.606),(0,.604)],TINTO,gx,gy)
-for x,y,a in ((-.83,-.28,.5),(-1.00,-.42,2.1),(-.80,-.52,1.25)):
+for x,y,a in ((.74,-.66,.5),(.90,-.80,2.1),(.70,-.93,1.25)):
     o=torno([(0,-.095),(.043,-.095),(.047,-.089),(.047,.089),(.043,.095),(0,.095)],CORCHO,x,y,.047,giro=(math.pi/2,0,a));t=torno([(0,.0955),(.041,.0957)],TINTE,x,y,.047,giro=(math.pi/2,0,a))
-for i,(a,dx) in enumerate(((.30,0),(.22,.03),(.36,-.02))):caja(-1.42+dx,-.18+dx,.004+i*.005,.52,.40,.004,PAPEL,giro=(0,0,a),bisel=0)
 # luz de ventana, a la izquierda y detrás, y un relleno flojo
 def area(p,a,tam,w,color,brillo=1):
     l=bpy.data.lights.new('a','AREA');l.shape='RECTANGLE';l.size,l.size_y=tam;l.energy=w;l.color=color;o=bpy.data.objects.new('a',l);o.visible_glossy=brillo>.3;sc.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler()
-area((-3.0,1.3,2.5),(-.1,-.1,.2),(1.5,1.9),128,(1,.88,.73),.55);area((1.1,-3.4,2.4),(0,-.6,.25),(2.4,1.2),40,(1,.90,.80),.25);area((1.8,2.6,1.7),(.2,.2,.3),(.8,.8),14,(.80,.88,1),.0)
+area((-3.0,1.3,2.5),(-.1,-.1,.2),(1.5,1.9),128,(1,.88,.73),.55);area((1.1,-3.4,2.4),(0,-.6,.25),(2.4,1.2),62,(1,.90,.80));area((1.8,2.6,1.7),(.2,.2,.3),(.8,.8),14,(.80,.88,1),.0)
 # cámara: 38° hacia abajo, con un tele para que las fichas del fondo casi no encojan
 T=math.radians(38);DI=7;an,al=3.75,2.8125;MIRA=Vector((0,0,0))+Vector((0,math.sin(T),math.cos(T)))*.30
 c=bpy.data.cameras.new('c');CA=bpy.data.objects.new('c',c);sc.collection.objects.link(CA);sc.camera=CA;CA.location=MIRA+Vector((0,-math.cos(T),math.sin(T)))*DI;CA.rotation_euler=(math.pi/2-T,0,0);c.sensor_width=36;c.sensor_fit='HORIZONTAL';c.lens=36*DI/an;c.dof.use_dof=False
