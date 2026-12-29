@@ -20,7 +20,7 @@ Medido abriendo cada sección, cada pestaña y cada desplegable: unas 100 pantal
 | Casillas sin nombre | 132 | 0 |
 | Textos en español con el Studio en inglés | 2.742 | 0, salvo lo que ha escrito el restaurante y los nombres de las fotos |
 
-Caben a 1440, 390 y 320 px, y en inglés a 320.
+Caben a 1440, 390 y 320 px, y en inglés a 320. También con una letra más ancha, porque cada móvil trae la suya.
 
 ## Cómo funciona
 
