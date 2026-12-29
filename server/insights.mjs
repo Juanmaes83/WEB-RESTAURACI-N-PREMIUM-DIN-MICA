@@ -3,10 +3,11 @@
      {action:'insights-costs', vat, costs}   → guarda los costes que cambian y devuelve cómo quedan
    Al navegador solo viajan las respuestas: ni pedidos sueltos ni clientes. Base candidata: supabase/candidates/owner_insights.sql.
    Interruptor INSIGHTS_TEST=1, nunca en Producción. Ver docs/PREGUNTALE-A-TU-RESTAURANTE.md */
+import {moduleOn} from './encendido.mjs';
 import projectModel from '../project-model.js';
 import {normalizeSites} from '../commerce/locations.mjs';
 import {answers,normalizeCosts,normalizeVat,shift,WEEKS} from '../commerce/insights.mjs';
-export const insightsEnabled=(env=process.env)=>env.INSIGHTS_TEST==='1'&&env.VERCEL_ENV!=='production';
+export const insightsEnabled=(env=process.env,id)=>moduleOn('INSIGHTS_TEST',id,env);
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s));
 const today=(tz,now)=>new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(new Date(now));
 export function insightsService({rpc,restaurantId,now=Date.now}){

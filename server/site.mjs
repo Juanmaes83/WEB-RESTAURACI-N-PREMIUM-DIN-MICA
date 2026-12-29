@@ -2,6 +2,7 @@
    POST /api/quotes {restaurantId, action:'site'} → {projectId, version, snapshot, media:{ref:urlFirmada}}.
    Solo la última versión publicada (site_publication); las fotos del bucket privado se sirven con URLs firmadas
    de 1 hora y solo si pertenecen a ese restaurante. */
+import {moduleOn} from './encendido.mjs';
 import {groups} from '../kitchen-review.mjs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
@@ -35,7 +36,7 @@ export function storageSigner({url,secretKey,fetchImpl=globalThis.fetch,bucket='
   };
 }
 
-export function siteService({rpc,sign=async()=>({}),reviews=process.env.RESTAURANT_KITCHEN_REVIEW_TEST==='1'&&process.env.VERCEL_ENV!=='production'}){
+export function siteService({rpc,sign=async()=>({}),reviews}){
   return {async site(restaurantId){
     if(!UUID.test(String(restaurantId||'')))return {status:422,ok:false,reason:'restaurant'};
     const p=await rpc('site_publication',{p_restaurant:restaurantId});
@@ -43,7 +44,7 @@ export function siteService({rpc,sign=async()=>({}),reviews=process.env.RESTAURA
     const config=projectModel.toRuntime(p.snapshot).config||{};
     const media=await sign(mediaRefs(config,p.projectId)).catch(()=>({}));
     const result={status:200,ok:true,projectId:p.projectId,version:p.version,snapshot:sinInternos(p.snapshot),media};   /* existencias y lotes son de la casa */
-    if(reviews&&UUID.test(p.projectId)&&Number.isSafeInteger(p.version)&&p.version>0){
+    if((reviews??moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',restaurantId))&&UUID.test(p.projectId)&&Number.isSafeInteger(p.version)&&p.version>0){
       result.kitchen=[];
       try{
         const rows=await rpc('restaurant_kitchen_public',{p_project:p.projectId,p_version:p.version});

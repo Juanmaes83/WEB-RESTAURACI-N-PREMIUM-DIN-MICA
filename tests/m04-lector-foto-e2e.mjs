@@ -59,9 +59,9 @@ try{
   assert.equal(TESSERACT_VERSION,'7.0.0');assert.match(TESSERACT_URL,/^https:\/\/cdn\.jsdelivr\.net\/npm\/tesseract\.js@7\.0\.0\/dist\/tesseract\.esm\.min\.js$/);
   assert.match(confidenceNote(40),/con dificultad/);assert.match(confidenceNote(65),/aceptable/);assert.equal(confidenceNote(90),'');assert.equal(confidenceNote(NaN),'');
   const http=readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
-  assert.match(http,/action==='m04-status'\)return send\(res,\{status:200,ok:true,enabled:env\('M04_TEST'\)==='1'&&env\('VERCEL_ENV'\)!=='production'\}\)/);
+  assert.match(http,/action==='m04-status'\)return send\(res,\{status:200,ok:true,enabled:moduleOn\('M04_TEST',p\.body\.restaurantId\)\}\)/);
   const guard=readFileSync(new URL('../class4-runtime-guard.js',import.meta.url),'utf8');
-  assert.match(guard,/restaurantId:'00000000-0000-4000-8000-000000000000',action:'m04-status'/);assert.match(guard,/localhost\|127/);assert.match(guard,/closest\?\.\('\.studio-open'\)\)\{loadStudioCapabilities\(\);loadMenuDraftStudio\(\)[;}]/);
+  assert.match(guard,/restaurantId:window\.RestaurantLocal\.id\(\),action:'m04-status'/);assert.match(guard,/localhost\|127/);assert.match(guard,/closest\?\.\('\.studio-open'\)\)\{loadStudioCapabilities\(\);loadMenuDraftStudio\(\)[;}]/);
   ok('versión fijada 7.0.0, avisos de confianza, interruptor M04_TEST nunca en Producción y carga solo al abrir el Studio');
 
   {

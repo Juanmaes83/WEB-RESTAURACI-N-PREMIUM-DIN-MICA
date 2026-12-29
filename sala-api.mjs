@@ -1,7 +1,8 @@
 /* Lote E · la llamada al servidor y la puerta de la pantalla y de los juegos. Cualquier duda = apagado */
 const ZERO='00000000-0000-4000-8000-000000000000',UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const post=b=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-export async function awake(){try{const r=await post({restaurantId:ZERO,action:'sala-status'}),d=await r.json();return r.ok&&d.ok===true&&d.enabled===true}catch{return false}}
+/* id: el local de la página; sin él (la demostración) solo puede estar encendido en ensayo */
+export async function awake(id){try{const r=await post({restaurantId:UUID.test(id||'')?id:ZERO,action:'sala-status'}),d=await r.json();return r.ok&&d.ok===true&&d.enabled===true}catch{return false}}
 /* {ok:true,…} | {ok:false} si el local no la tiene · lanza si no hay red o el servidor falla */
 export async function card(id){if(!UUID.test(id||''))return {ok:false,reason:'restaurant'};const r=await post({restaurantId:id,action:'salaCarta'}),d=await r.json().catch(()=>null);if(!d||r.status>=500)throw new Error('servidor');return d}
 export const h=(tag,a={},...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(a)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else if(k in n&&typeof v!=='string')n[k]=v;else n.setAttribute(k,v===true?'':v)}for(const k of kids.flat(Infinity))if(k!=null&&k!==false)n.append(k);return n};

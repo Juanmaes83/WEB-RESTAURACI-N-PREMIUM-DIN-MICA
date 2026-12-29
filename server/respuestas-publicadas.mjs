@@ -9,13 +9,14 @@
    · No hay ningún canal conectado (ni WhatsApp, ni Instagram, ni correo): solo el panel «Probar respuestas» del Studio.
    Interruptor: ATENCION_RESPUESTAS_TEST=1 y nunca en Producción (VERCEL_ENV=production lo ignora).
    Ver docs/M12-RESPUESTAS-PUBLICADAS.md. */
+import {moduleOn} from './encendido.mjs';
 import {createRequire} from 'node:module';
 import {factsFromSnapshot} from './facts.mjs';
 
 const require=createRequire(import.meta.url);
 const projectModel=require('../project-model.js');
 
-export const respuestasEnabled=(e=process.env)=>e.ATENCION_RESPUESTAS_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const respuestasEnabled=(e=process.env,id)=>moduleOn('ATENCION_RESPUESTAS_TEST',id,e);
 export const MAX_QUESTION=300;
 
 /* minúsculas, sin tildes ni signos: «¿Abrís el sábado?» → «abris el sabado» */

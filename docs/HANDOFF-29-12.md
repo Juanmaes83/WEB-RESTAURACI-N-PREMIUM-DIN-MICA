@@ -12,7 +12,7 @@ Qué hemos hecho, cómo está todo hoy y qué falta para terminar el proyecto.
 - **Todo lo hecho está subido.** 366 PR fusionadas y ninguna abierta antes de este documento.
 - **Casi todo lo que se puede construir sin decisiones de Juan está construido.** Pero casi todo está dormido.
 - **Hoy no se puede vender.** Faltan nombre, legal, cobro real y un primer local.
-- **Hay un trabajo técnico que no estaba apuntado:** los módulos dormidos no se pueden encender en Producción, ni poniendo su variable. El código lo impide a propósito. Hace falta un encendido por local (punto 5.1).
+- **El encendido por local ya está construido (29/12, con el «Sí, empieza» de Juan).** Un módulo se enciende en Producción solo en el local que nombre la lista `MODULES_BY_RESTAURANT`. La lista está vacía: no hay nada encendido. Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
 - **Ninguno de los lotes nuevos se ha visto en un móvil, una tableta o una televisión de verdad.**
 
 ## 2. Qué ve hoy un cliente
@@ -133,12 +133,12 @@ Estas piezas no necesitan tablas nuevas, salvo la pizarra de Momentos (`restaura
 
 | Nº | Qué | Por qué | Necesita a Juan |
 |---|---|---|---|
-| 1 | **Encendido por local.** Cambiar «nunca en Producción» por una lista de locales y módulos permitidos | Sin esto no se puede entregar ningún módulo. Los pedidos ya funcionan así, con `COMMERCE_PRODUCTION_RESTAURANTS`. Se puede construir con la lista vacía, sin encender nada | Que diga si se empieza, y su sí para encender |
+| 1 | **Encendido por local: construido** ([`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md)). Lista vacía | Queda quitar la palabra «ensayo» de la dirección en la tienda, los platos para montar y los alérgenos firmados, antes de venderlos | Su sí para encender cada módulo en cada local |
 | 2 | Base de ensayo: aplicar los cinco SQL que faltan y rehacer el de permisos | Hoy esas piezas no se pueden probar con datos | Sí, permiso |
 | 3 | Pasar a migración de Producción cada SQL que se vaya a vender | Se hace módulo a módulo | Sí, permiso |
 | 4 | Conectar publicar y volver atrás (#196) | El piloto pide retirar un error en menos de un minuto | Sí, permiso |
 | 5 | Páginas legales y banner de cookies | Rellenar los datos, quitar «borrador» y separar la calculadora | Sí, datos |
-| 6 | Pasar la web, Stripe y los QR al dominio nuevo | Depende del nombre | Sí, dominio |
+| 6 | Pasar la web, Stripe y los QR al dominio nuevo | Depende del nombre. **Visto el 29/12, leyendo el código y sin probar:** con el dominio propio de un local, la página no sabe de qué local es, porque lo busca en la dirección (`restaurantSite`) y ahí no aparece. Hay que arreglarlo antes de usar dominios de clientes | Sí, dominio |
 | 7 | Franja horaria y entrega en el pago, y canje de puntos | Cierra los pedidos y el club | Sí, permiso |
 | 8 | Pedir desde la mesa (M09) | Falta el modo «en mesa» en la base | Sí, permiso |
 | 9 | Avisos de reserva: confirmar, recordar y cancelar | Necesita canal de aviso y textos legales | Sí, decisión |
@@ -147,7 +147,7 @@ Estas piezas no necesitan tablas nuevas, salvo la pizarra de Momentos (`restaura
 | 12 | Letras servidas desde casa | Google Fonts recibe la dirección del visitante. Conviene cerrarlo antes de publicar lo legal | Sí, cambia la web pública |
 | 13 | Bajar el gasto de comprobaciones y ordenar ramas viejas | Propuesta en [`DEUDA-26-12.md`](DEUDA-26-12.md) | Sí, OK |
 
-El primero es el que recomiendo empezar. Es una propuesta de Claude: **Juan todavía no la ha decidido.**
+El primero está hecho. **Lo siguiente que recomiendo es el 2**, y necesita su permiso.
 
 ### 5.2 Lo que solo puede hacer Juan
 
@@ -202,7 +202,7 @@ Propuesta de Claude. Cada etapa tiene un final que se puede comprobar.
 
 | Etapa | Qué se hace | Terminada cuando |
 |---|---|---|
-| **1 · Preparar** | Encendido por local, vacío. Mirar todo en un móvil real | En ensayo se enciende un módulo a un solo local, y otro local no lo ve |
+| **1 · Preparar** | Encendido por local, vacío (hecho). Mirar todo en un móvil real | En ensayo se enciende un módulo a un solo local, y otro local no lo ve |
 | **2 · Base legal** | Nombre, dominio, datos legales, abogado y letras desde casa | Las páginas legales están publicadas sin «borrador» |
 | **3 · Primer local** | Web, carta, QR y alérgenos, sin cobrar | El local hace diez cambios solo, y un error se retira en menos de un minuto |
 | **4 · Cobrar** | Stripe real y oferta cerrada | Un local paga su primera cuota real |
@@ -261,4 +261,4 @@ La instalación está en el punto 9 del [documento único](PROMPT-MAESTRO-28-12.
 > 1. Abre el repositorio `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`, rama `main`.
 > 2. Lee enteros `docs/HANDOFF-29-12.md` y `docs/PROMPT-MAESTRO-28-12.md`. Si chocan, manda el segundo.
 > 3. Mira en GitHub si hay PR abiertas y dile a Juan en diez líneas cómo está todo.
-> 4. Pregúntale si empiezas por el «encendido por local» (punto 5.1, número 1). Mientras contesta, no toques Producción ni la web pública.
+> 4. El «encendido por local» ya está construido, con la lista vacía. No pongas nada en la lista sin su sí. Pregúntale por la base de ensayo (punto 5.1, número 2). Mientras contesta, no toques Producción ni la web pública.

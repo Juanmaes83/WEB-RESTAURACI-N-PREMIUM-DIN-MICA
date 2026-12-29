@@ -136,8 +136,8 @@ await ok('dormida · apagada (lo normal, y siempre en Producción): la página l
   assert.equal(waitlistEnabled({}),false);assert.equal(waitlistEnabled({WAITLIST_TEST:'1',VERCEL_ENV:'production'}),false);
   assert.equal(waitlistEnabled({WAITLIST_TEST:'1',VERCEL_ENV:'preview'}),true);
   const http=readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
-  assert.match(http,/action==='espera-status'\)return send\(res,\{status:200,ok:true,enabled:waitlistEnabled\(\)\}\)/);
-  assert.match(http,/\['wait','waitStatus','waitAnswer'\]\.includes\(p\.body\.action\)&&!waitlistEnabled\(\)\)return send\(res,\{status:404,ok:false,reason:'espera'\}\)/);
+  assert.match(http,/action==='espera-status'\)return send\(res,\{status:200,ok:true,enabled:waitlistEnabled\(process\.env,p\.body\.restaurantId\)\}\)/);
+  assert.match(http,/\['wait','waitStatus','waitAnswer'\]\.includes\(p\.body\.action\)&&!waitlistEnabled\(process\.env,p\.body\.restaurantId\)\)return send\(res,\{status:404,ok:false,reason:'espera'\}\)/);
   assert.match(readFileSync(new URL('../restaurant-cloud-preview.js',import.meta.url),'utf8'),/if \(await m\.enabled\(\{projectId:draft\.id\}\)\) m\.mount\(panel/);
   const f=(status,body)=>async()=>{if(status==='throw')throw new Error('red');return {ok:status<400,json:async()=>body}};
   assert.equal(await enabled({projectId:R,fetchImpl:f(200,{ok:true,enabled:true})}),true);

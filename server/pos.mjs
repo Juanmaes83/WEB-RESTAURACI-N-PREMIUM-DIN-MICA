@@ -1,6 +1,7 @@
 /* Ficha 56 en el servidor: avisos firmados del TPV / reservas y conciliación con el cierre Z.
    Reutiliza integrations/pos-ledger.mjs (validate, mapEvent, reconcile, toReservation, verifySignature).
    El TPV del local llama a POST /api/pos?restaurant=<id> con X-Signature: sha256=<HMAC del cuerpo>. */
+import {moduleOn} from './encendido.mjs';
 import {validate,mapEvent,reconcile,toReservation,verifySignature,emptyLedger} from '../integrations/pos-ledger.mjs';
 import {randomBytes} from 'node:crypto';
 import {summarize} from '../commerce/owner-summary.mjs';
@@ -9,7 +10,7 @@ const text=v=>String(v??'').trim();
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(text(s));
 
 /* M20 dormida (Lote D, 22/12/2026): owner_week es candidata; sin WEEK_SUMMARY_TEST=1, o en Producción, la ruta no existe. */
-export const weekEnabled=(env=process.env)=>env.WEEK_SUMMARY_TEST==='1'&&env.VERCEL_ENV!=='production';
+export const weekEnabled=(env=process.env,id)=>moduleOn('WEEK_SUMMARY_TEST',id,env);
 export function posService({rpc,restaurantId}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   return {

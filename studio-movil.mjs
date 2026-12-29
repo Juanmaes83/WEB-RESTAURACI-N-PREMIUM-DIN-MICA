@@ -5,6 +5,8 @@ import {createQueue} from './studio-movil-cola.mjs';
 import {createPhotos} from './studio-movil-fotos.mjs';
 const D=window.MovilDatos,$=id=>document.getElementById(id),UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const KEY='restaurant-preview-session',SEEN='studio-movil-visto',IDLE=30*60*1000,wanted=new URLSearchParams(location.search).get('local')||'';
+/* el local del enlace: en Producción el Studio móvil solo se abre con él (encendido por local) */
+const LINK=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(wanted)?wanted:'00000000-0000-4000-8000-000000000000';
 const main=$('vista'),nav=$('pie'),chip=$('estado'),root=document.documentElement;
 function h(tag,p={},...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(p)){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k in n&&!k.startsWith('aria')&&typeof v!=='string'||k==='value'||k==='textContent')n[k]=v;else n.setAttribute(k,v===true?'':v)}n.append(...kids.flat(9).filter(k=>k!=null&&k!==false&&k!==''));return n}
 const btn=(text,on,cls='',p={})=>h('button',{type:'button',class:'sm-btn '+cls,onclick:on,...p},text);
@@ -28,7 +30,7 @@ async function token(){
   return session.access_token;
 }
 const post=async(url,body,t)=>{const r=await fetch(url,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify(body)});return {status:r.status,...await r.json().catch(()=>({ok:false}))}};
-const api=async(action,body={},id=me?.id)=>post('/api/kitchen',{...body,action,restaurantId:id||'00000000-0000-4000-8000-000000000000'},await token());
+const api=async(action,body={},id=me?.id)=>post('/api/kitchen',{...body,action,restaurantId:id||LINK},await token());
 /* contraseña: para seguir tras una pausa o para lo delicado. No se guarda en ningún sitio */
 let asking=null;
 function password({title,text,cancel=true}){
@@ -306,7 +308,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const 
 addEventListener('pageshow',e=>{if(e.persisted)guard()});
 addEventListener('beforeunload',e=>{if(!silent&&((queue?.state().waiting||0)+(photos?.jobs().length||0)))e.preventDefault()});
 (async()=>{
-  const on=await post('/api/quotes',{restaurantId:'00000000-0000-4000-8000-000000000000',action:'movil-status'}).then(d=>d.ok===true&&d.enabled===true).catch(()=>false);
+  const on=await post('/api/quotes',{restaurantId:LINK,action:'movil-status'}).then(d=>d.ok===true&&d.enabled===true).catch(()=>false);
   if(!on){$('aviso').textContent='Ensayo interno: no disponible en este entorno.';root.dataset.studioMovil='dormida';return}
   try{const r=await fetch('/api/restaurant-preview-config',{cache:'no-store'});if(!r.ok)throw 0;endpoint=await r.json()}catch{$('aviso').textContent='No se ha podido conectar. Recarga la página.';return}
   try{session=JSON.parse(sessionStorage.getItem(KEY)||'null');mail=session?.user?.email||''}catch{}

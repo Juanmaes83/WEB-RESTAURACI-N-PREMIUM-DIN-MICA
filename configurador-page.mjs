@@ -95,7 +95,7 @@ if(typeof document!=='undefined'&&document.getElementById('app')&&!globalThis.__
      Si algo falla, queda la lista de siempre: el pedido es el mismo. */
   const abre=async o=>{
     if((o.template||{}).manos===true)try{
-      const s=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'bol-status'})}).then(r=>r.json());
+      const s=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:UUID.test(rid)?rid:'00000000-0000-4000-8000-000000000000',action:'bol-status'})}).then(r=>r.json());
       if(s.enabled===true){
         await loadScript('./dos-idiomas.js','RestaurantIdiomas');const {monta}=await import('./monta-bol.mjs');
         await new Promise((ok,ko)=>document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'./monta-bol.css',onload:ok,onerror:ko})));

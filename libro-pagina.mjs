@@ -6,7 +6,7 @@ I.add({'Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':
   'Este libro ya ha caducado. El restaurante puede volver a abrirlo.':'This book has expired. The restaurant can open it again.','No hay conexión con el servidor. Prueba otra vez.':'Cannot reach the server. Try again.','El restaurante ha cerrado el libro mientras lo leías.':'The restaurant closed the book while you were reading it.','Tu visita ha caducado. Escribe el código para seguir.':'Your visit has expired. Type the code to continue.','Escribe el código.':'Type the code.'});
 const gate=k=>{$('gate').textContent=t(k);$('gate').hidden=false;$('cb').hidden=true};
 (async()=>{
-  if(!await awake()){gate('No disponible.');document.documentElement.dataset.celebraciones='asleep';return}
+  if(!await awake(q.get('r'))){gate('No disponible.');document.documentElement.dataset.celebraciones='asleep';return}
   const api=await pickApi(q);if(!api){gate('No disponible.');document.documentElement.dataset.celebraciones='asleep';return}
   const demo=api.demo,bookId=demo?demo.DEMO_BOOK:q.get('l')||'',main=$('cb');$('gate').hidden=true;main.hidden=false;let book=null,urls=new Map(),pass='',beat=0,msg='',busy=false,vars=null;
   const wipe=()=>{clearInterval(beat);book?.destroy();book=null;for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();pass='';delete document.documentElement.dataset.libro};

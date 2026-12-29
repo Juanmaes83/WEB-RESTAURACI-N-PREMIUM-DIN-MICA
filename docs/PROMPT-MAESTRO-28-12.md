@@ -93,7 +93,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 
 **B. Lo prepara Claude y necesita el permiso de Juan**
 
-- **Encendido por local (visto el 29/12, sin decidir).** Los módulos dormidos no se encienden en Producción ni poniendo su variable: el código lo impide. Para venderlos hace falta una lista de locales y módulos permitidos, como la de los pedidos. Se puede construir vacía.
+- **Encendido por local: construido el 29/12, con el «Sí, empieza» de Juan.** Un módulo se enciende en Producción solo en el local que nombre `MODULES_BY_RESTAURANT`. La lista está vacía. Falta su sí para cada módulo y cada local. Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
 - Base de ensayo: faltan cinco candidatas, comprobado el 29/12: `owner_insights`, `restaurant_celebrations`, `restaurant_party_quotes`, `restaurant_ticket` y `restaurant_photos`. Y rehacer la de permisos, con la regla de nombres de foto.
 - Migraciones de Producción: música propia en El tocadiscos, pedir desde la mesa (M09) y las de cada módulo que se encienda. Las candidatas están en `supabase/candidates/`.
 - Franja horaria y entrega en el pago, y canje de puntos.
