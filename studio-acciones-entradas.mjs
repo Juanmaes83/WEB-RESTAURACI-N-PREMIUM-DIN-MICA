@@ -1,3 +1,4 @@
+import {lecturaComentarios} from './studio-acciones-fuentes.mjs';
 import {leerCSV,condiciones,evaluarEntradas} from './commerce/acciones-reglas.mjs';
 
 const idiomas={
@@ -18,7 +19,7 @@ const idiomas={
   'Solo datos autorizados. Máximo 5000 filas y 5 MB.':'Authorised data only. Maximum 5000 rows and 5 MB.',
   'Sin cambios':'No change','formulario':'Form','importar':'Import','recalcular':'Recalculation','nueva':'New'
 };
-export function participantes(I,request,a,cerrada=false){
+export function participantes(I,request,a,cerrada=false,fuentesOn=false){
   const estados={valida:'Válida',duplicada:'Duplicada',revision:'En revisión',rechazada:'Rechazada',
     requisito:'No cumple',fuera_plazo:'Fuera de plazo',nueva:'Nueva',formulario:'Formulario',importar:'Importación',recalcular:'Recálculo'};
   I.add(Object.fromEntries(Object.entries(idiomas).map(([k,v])=>[estados[k]||k,v])));
@@ -45,7 +46,9 @@ export function participantes(I,request,a,cerrada=false){
   const exclude=field(inputs,'Excluir ID de autor, separados por comas',el('input'));
   const load=btn('Revisar participantes',()=>run());
   inputs.append(btn('Importar',()=>run(importar)));
-  main.append(load,notice,body);body.append(...(cerrada?[]:[upload]),list);
+  main.append(load,notice,body);const lectura=!cerrada&&fuentesOn&&!['cuestionario','ruleta','rasca'].includes(a.juego?.modo)&&
+    lecturaComentarios({I,a,pedir:(op,datos)=>request(op,op==='leer'?{...ref,datos}:{accionId:a.id}),alTerminar:()=>run()});
+  body.append(...(lectura?[lectura]:[]),...(cerrada?[]:[upload]),list);
   async function send(op,datos){
     if(!main.isConnected)throw Error('http');
     const r=await request(op,{...ref,datos});

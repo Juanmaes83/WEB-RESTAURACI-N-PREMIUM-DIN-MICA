@@ -156,8 +156,13 @@ grant execute on function public.acciones_participar(uuid,uuid,uuid,jsonb) to se
 -- AR08 · No hay usuario ficticio ni perfil comercial para una observación externa.
 create table public.accion_lotes(
  restaurant_id uuid, accion_id uuid, lote uuid, revision int not null, fuente text not null,
- fecha timestamptz not null default now(), actor uuid not null, total int not null check(total between 1 and 5000),
+ fecha timestamptz not null default now(), actor uuid not null, total int check(total between 1 and 5000),
  recibidas int not null default 0, reglas jsonb not null, paginas jsonb not null default '{}',
+ -- AR16: lectura por páginas. Sin total conocido, solo termina cuando la fuente dice que no hay más.
+ cuenta text, publicacion text, cursor text, corte timestamptz, completa boolean not null default false,
+ repetidas int not null default 0, cambiadas int not null default 0, fallo text, espera timestamptz,
+ pendiente boolean generated always as (coalesce(recibidas<total,not completa)) stored,
+ check((total is null)=(publicacion is not null and cuenta is not null and corte is not null)),
  primary key(restaurant_id,accion_id,lote),
  foreign key(restaurant_id,accion_id,revision) references public.accion_versiones on delete cascade,
  check(recibidas between 0 and total)
@@ -188,9 +193,32 @@ create view public.accion_revision with (security_invoker=true) as
 revoke all on public.accion_revision from public,anon,authenticated,service_role;
 
 -- La consume acciones_cerrar bajo el mismo bloqueo de acción. No implica que haya terminado el plazo.
+-- Lotes a medias y publicaciones que aún no se han leído hasta el final del plazo.
+create function public.acciones_lotes_pendientes(r uuid,a uuid) returns bigint language sql stable set search_path='' as $$
+ select (select count(*) from public.accion_lotes where restaurant_id=r and accion_id=a and pendiente)+
+  (select count(*) from (select 1 from public.accion_lotes l join public.acciones x on (x.restaurant_id,x.id)=(l.restaurant_id,l.accion_id)
+    where l.restaurant_id=r and l.accion_id=a and l.publicacion is not null group by l.fuente,l.cuenta,l.publicacion,x.fin
+    having not bool_or(l.pendiente) and max(l.corte)<x.fin) p)
+$$;
+create function public.acciones_recalcular(r uuid,a uuid,quien uuid,cual uuid,causa text) returns void language sql set search_path='' as $$
+  -- Recalcular incluso si una página más antigua llegó después de otra.
+  with orden as (
+    select id,estado,case when base='valida' and row_number() over(partition by original->>'source',original->>'authorId',base
+      order by fecha,(original->>'commentId') collate "C",(original->>'postId') collate "C")>1
+      then 'duplicada' else base end destino
+    from public.accion_observaciones where restaurant_id=r and accion_id=a
+  ), cambios as (
+    update public.accion_observaciones x set estado=o.destino from orden o
+     where x.restaurant_id=r and x.accion_id=a and x.id=o.id and (o.estado<>o.destino or x.id=cual)
+     returning x.id,o.estado,o.destino
+  )
+  insert into public.accion_decisiones(restaurant_id,accion_id,entrada,actor,anterior,estado,motivo)
+    select r,a,id,quien,estado,destino,case when id=cual then causa when estado='nueva' then 'importar' else 'recalcular' end from cambios
+$$;
+revoke all on function public.acciones_lotes_pendientes(uuid,uuid),public.acciones_recalcular(uuid,uuid,uuid,uuid,text) from public,anon,authenticated,service_role;
 create function public.acciones_revisadas(r uuid, a uuid) returns boolean language sql stable set search_path='' as $$
  select exists(select from public.acciones where restaurant_id=r and id=a and estado in ('programada','activa'))
- and not exists(select from public.accion_lotes where restaurant_id=r and accion_id=a and total<>recibidas)
+ and public.acciones_lotes_pendientes(r,a)=0
  and not exists(select from public.accion_revision where restaurant_id=r and accion_id=a and estado='revision')
 $$;
 revoke all on function public.acciones_revisadas(uuid,uuid) from public,anon,authenticated,service_role;
@@ -571,8 +599,7 @@ begin
     if a.datos->'juego'->>'modo' in ('ruleta','rasca') then return '{"status":409,"ok":false,"reason":"metodo"}'; end if;
     if a.fin is null or instante<a.fin then return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
     if not public.acciones_revisadas(p_restaurant,a.id) then
-      return jsonb_build_object('status',409,'ok',false,'reason',case when exists(select from public.accion_lotes
-        where restaurant_id=p_restaurant and accion_id=a.id and recibidas<>total) then 'importacion' else 'pendientes' end);
+      return jsonb_build_object('status',409,'ok',false,'reason',case when public.acciones_lotes_pendientes(p_restaurant,a.id)>0 then 'importacion' else 'pendientes' end);
     end if;
     -- Quien juzga no puede competir. El responsable debe rechazar antes esa entrada.
     if exists(select from public.accion_entradas e where e.restaurant_id=p_restaurant and e.accion_id=a.id and e.estado='valida'
@@ -1042,7 +1069,7 @@ begin
         return jsonb_build_object('ok',true,'status',200,'revisadas',public.acciones_revisadas(p_restaurant,a.id),
           'resumen',(select coalesce(jsonb_object_agg(estado,n),'{}') from
              (select estado,count(*) n from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id group by estado) c),
-          'pendientes',(select count(*) from public.accion_lotes where restaurant_id=p_restaurant and accion_id=a.id and recibidas<total),
+          'pendientes',public.acciones_lotes_pendientes(p_restaurant,a.id),
           'items',(select coalesce(jsonb_agg(to_jsonb(t) order by fecha,id),'[]') from (
             select x.id,x.fecha,x.estado,x.fuente,x.respuesta,x.original,
               (select count(*) from public.accion_decisiones h where h.restaurant_id=p_restaurant and h.accion_id=a.id and h.entrada=x.id) version,
@@ -1098,20 +1125,7 @@ begin
             values(p_restaurant,a.id,entrada_id,p_user,estado_previo,d->>'estado',d->>'motivo');
         end if;
       end if;
-      -- Recalcular incluso si una página más antigua llegó después de otra.
-      with orden as (
-        select id,estado,case when base='valida' and row_number() over(partition by original->>'source',original->>'authorId',base
-          order by fecha,(original->>'commentId') collate "C",(original->>'postId') collate "C")>1
-          then 'duplicada' else base end destino
-        from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id
-      ), cambios as (
-        update public.accion_observaciones x set estado=o.destino from orden o
-         where x.restaurant_id=p_restaurant and x.accion_id=a.id and x.id=o.id and (o.estado<>o.destino or x.id=entrada_id)
-         returning x.id,o.estado,o.destino
-      )
-      insert into public.accion_decisiones(restaurant_id,accion_id,entrada,actor,anterior,estado,motivo)
-        select p_restaurant,a.id,id,p_user,estado,destino,case when id=entrada_id then d->>'motivo'
-          when estado='nueva' then 'importar' else 'recalcular' end from cambios;
+      perform public.acciones_recalcular(p_restaurant,a.id,p_user,entrada_id,d->>'motivo');
       salida:=jsonb_build_object('ok',true,'status',200,'revision',a.revision);
       insert into public.accion_operaciones(restaurant_id,accion_id,actor,op,clave,huella,respuesta)
         values(p_restaurant,a.id,p_user,oper,key_req,p_input->>'huella',salida);
@@ -1487,3 +1501,74 @@ create function public.acciones_juego_resumen(r uuid,a uuid) returns jsonb langu
   from public.acciones x where x.restaurant_id=r and x.id=a and x.datos ? 'juego'
 $$;
 revoke all on function public.acciones_juego_resumen(uuid,uuid) from public,anon,authenticated,service_role;
+
+-- AR16 · Una lectura por fuente, cuenta y publicación. El cursor solo avanza junto con las filas de su página.
+create function public.acciones_fuente(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input); a public.acciones%rowtype; l public.accion_lotes%rowtype;
+  paso text:=p_input->>'paso'; instante timestamptz:=clock_timestamp(); fila jsonb; previo jsonb; nuevas int:=0; iguales int:=0; distintas int:=0; leer jsonb;
+begin
+  if rechazo is not null then return rechazo; end if;
+  select * into a from public.acciones where restaurant_id=p_restaurant and id=(p_input->>'accionId')::uuid;
+  if paso<>'ver' then
+    if a.tipo='promo' or a.estado not in ('activa','programada') then return '{"status":409,"ok":false,"reason":"estado"}'; end if;
+    if a.datos->>'formato'='foto' or a.datos->'juego'->>'modo' in ('cuestionario','ruleta','rasca') then
+      return '{"status":409,"ok":false,"reason":"metodo"}'; end if;
+    if exists(select from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id) then
+      return '{"status":409,"ok":false,"reason":"cerrada"}'; end if;
+    if instante<a.inicio then return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
+  end if;
+  if paso='abrir' then
+    select * into l from public.accion_lotes where restaurant_id=p_restaurant and accion_id=a.id and fuente=p_input->>'proveedor'
+      and cuenta=p_input->>'cuenta' and publicacion=p_input->>'publicacion' and pendiente;
+    if exists(select from public.accion_lotes where restaurant_id=p_restaurant and accion_id=a.id and fuente=p_input->>'proveedor'
+      and reglas<>p_input->'reglas') then return '{"status":409,"ok":false,"reason":"reglas"}'; end if;
+    if l.lote is null and not exists(select from public.accion_lotes where restaurant_id=p_restaurant and accion_id=a.id and fuente=p_input->>'proveedor'
+        and cuenta=p_input->>'cuenta' and publicacion=p_input->>'publicacion' and corte>=a.fin) then
+      insert into public.accion_lotes(restaurant_id,accion_id,lote,revision,fuente,actor,reglas,cuenta,publicacion,corte)
+        values(p_restaurant,a.id,gen_random_uuid(),a.revision,p_input->>'proveedor',p_user,p_input->'reglas',
+          p_input->>'cuenta',p_input->>'publicacion',least(instante,a.fin)) returning * into l;
+    end if;
+    -- Mientras dure la espera que pidió la red no se vuelve a llamar.
+    if l.lote is not null and coalesce(l.espera<=instante,true) then
+      leer:=jsonb_build_object('lote',l.lote,'cursor',l.cursor,'corte',l.corte); end if;
+  elsif paso in ('guardar','fallo') then
+    select * into l from public.accion_lotes where restaurant_id=p_restaurant and accion_id=a.id and lote=(p_input->>'lote')::uuid for update;
+    -- Otra petición ya guardó esta página: se devuelve el estado sin contar dos veces.
+    if l.pendiente and l.publicacion is not null and l.cursor is not distinct from p_input->>'cursor' then
+      if paso='guardar' and (p_input->>'siguiente'=l.cursor or l.paginas ? (p_input->>'siguiente')) then
+        paso:='fallo'; p_input:=p_input||'{"codigo":"formato"}';
+      elsif paso='guardar' and l.recibidas+jsonb_array_length(p_input->'filas')>5000 then
+        paso:='fallo'; p_input:=p_input||'{"codigo":"tope"}';
+      end if;
+      if paso='fallo' then
+        update public.accion_lotes set fallo=p_input->>'codigo',espera=instante+make_interval(secs=>(p_input->>'espera')::int)
+          where restaurant_id=p_restaurant and accion_id=a.id and lote=l.lote;
+      else
+        for fila in select value from jsonb_array_elements(p_input->'filas') loop
+          select original into previo from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id
+            and original->>'source'=l.fuente and original->>'postId'=l.publicacion and original->>'commentId'=fila#>>'{original,commentId}';
+          -- Vale la primera lectura de cada comentario. Si después se editó, se cuenta y no se reescribe.
+          if found then
+            if previo=fila->'original' then iguales:=iguales+1; else distintas:=distintas+1; end if;
+            continue;
+          end if;
+          insert into public.accion_observaciones(restaurant_id,accion_id,lote,original,fecha,base,estado)
+            values(p_restaurant,a.id,l.lote,fila->'original',(fila#>>'{original,occurredAt}')::timestamptz,fila->>'estado','nueva');
+          nuevas:=nuevas+1;
+        end loop;
+        update public.accion_lotes set recibidas=recibidas+nuevas,repetidas=repetidas+iguales,cambiadas=cambiadas+distintas,
+          paginas=paginas||jsonb_build_object(coalesce(l.cursor,''),nuevas),cursor=p_input->>'siguiente',completa=p_input->>'siguiente' is null,
+          fallo=null,espera=null where restaurant_id=p_restaurant and accion_id=a.id and lote=l.lote;
+        perform public.acciones_recalcular(p_restaurant,a.id,p_user,null,null);
+      end if;
+    end if;
+  end if;
+  return jsonb_build_object('status',200,'ok',true,'lecturas',(select coalesce(jsonb_agg(jsonb_build_object('proveedor',x.fuente,'cuenta',x.cuenta,'publicacion',x.publicacion,
+      'corte',x.corte,'final',x.corte>=a.fin,'completa',x.completa,'leidas',x.recibidas,'repetidas',x.repetidas,'cambiadas',x.cambiadas,
+      'fallo',x.fallo,'espera',case when x.espera>instante then x.espera end,'reglas',x.reglas) order by x.fecha,x.lote),'[]')
+      from public.accion_lotes x where x.restaurant_id=p_restaurant and x.accion_id=a.id and x.publicacion is not null))
+    ||case when leer is null then '{}' else jsonb_build_object('leer',leer) end;
+end $$;
+revoke all on function public.acciones_fuente(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
+grant execute on function public.acciones_fuente(uuid,uuid,jsonb,jsonb) to service_role;

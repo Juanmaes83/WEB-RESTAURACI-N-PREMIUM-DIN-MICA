@@ -300,7 +300,7 @@ function editor(host,I,request,first,projectId){
       const manage=site(a.locationId)?.gestionar;
       const inmediato=['ruleta','rasca'].includes(a.juego?.modo);
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&!inmediato&&['activa','programada','cerrada'].includes(a.estado))
-        box.append(a.formato==='foto'?fotosStudio(I,seguro,a,!!acta):participantes(I,seguro,a,!!acta));
+        box.append(a.formato==='foto'?fotosStudio(I,seguro,a,!!acta):participantes(I,seguro,a,!!acta,page.fuentesOn));
       if(manage&&a.estado!=='borrador')box.append(informeStudio(I,seguro,a));
       const recargar=async destino=>{
         const anterior=box.firstChild;

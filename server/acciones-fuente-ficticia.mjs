@@ -1,0 +1,16 @@
+// AR16 · Comentarios inventados para el ensayo. No se conecta a ninguna red y su nombre nunca coincide con el de una real.
+const TEXTOS=['Cena','cena con @ensayo.bea','CENA','Escenario','Me apunto a la cena','Cena @ensayo.bea @ensayo.carla'],POR_PAGINA=10,TOTAL=24;
+export const ficticia={
+  nombre:'Comentarios de ensayo',acredita:['menciones','respuestas'],
+  // Solo cuentas de este local. Una conexión real leerá aquí la autorización guardada en el servidor.
+  async cuentas({restaurantId,locationId}){return [{id:`ensayo-${restaurantId.slice(0,8)}-${locationId}`.slice(0,100),nombre:'Cuenta de ensayo',permisos:['comentarios']}]},
+  async publicaciones({desde}){return [{id:'ensayo-'+Date.parse(desde)/1000,nombre:'Publicación de ensayo'}]},
+  async leerPagina({publicacion,cursor,corte}){
+    const inicio=Number(publicacion.split('-').at(-1))*1000,pagina=cursor===null?0:Number(cursor.slice(1));
+    const todas=Array.from({length:TOTAL},(_,i)=>({commentId:'c'+(i+1),authorId:i===8?'':'autor-'+(i%20+1),alias:'ensayo.'+(i%20+1),
+      text:TEXTOS[i%TEXTOS.length],occurredAt:new Date(inicio+(i+1)*1000).toISOString(),reply:i===12})).filter(x=>Date.parse(x.occurredAt)<=Date.parse(corte));
+    // La segunda página repite el último comentario de la primera, como ocurre cuando entran comentarios durante la lectura.
+    const desde=pagina*POR_PAGINA,fin=desde+POR_PAGINA,siguiente=todas.length>fin?'p'+(pagina+1):null;
+    return {filas:todas.slice(Math.max(0,desde-1),fin),siguiente,completa:siguiente===null,errores:[]};
+  }
+};
