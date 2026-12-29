@@ -58,7 +58,7 @@ try{
   await sql('delete from public.staff_roles where user_id=$1',[editor]);
   assert.equal((await post('crear',create,editor)).status,403);
   for(const tipo of ['promo','concurso']){
-    const item=await post('crear',{datos:{...completo,tipo,criterios:'Originalidad',codigo:'mesa 10'}});
+    const item=await post('crear',{datos:{...completo,tipo,criterios:'Originalidad',codigo:'mesa 10',jurado:{criterios:[{nombre:'Sabor',peso:10}],miembros:[owner]}}});
     assert.equal((await post('activar',{accionId:item.accionId,revision:1})).revision,2);
   }
   for(let i=0;i<17;i++)await post('crear',{datos});

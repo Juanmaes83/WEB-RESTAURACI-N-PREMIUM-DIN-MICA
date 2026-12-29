@@ -71,7 +71,10 @@ function render(){
   }
   section(t('Requisitos','Eligibility'),a.requisitos);
   section(t('Cómo funciona','How it works'),a.reglas);
-  if(a.criterios)section(t('Criterios del jurado','Judging criteria'),a.criterios);
+  if(a.criterios)section(t('Criterios del jurado','Judging criteria'),a.criterios,
+    ...(a.jurado?.criterios||[]).map(c=>c.nombre+' · '+c.peso*10+' %'),
+    a.jurado?.personas&&t('Personas en el jurado · ','Jury members · ')+a.jurado.personas,
+    a.jurado?.criterios.length>1&&t('En caso de empate decide «','If tied, the deciding criterion is “')+a.jurado.criterios[0].nombre+t('».','”.'));
   section(t('Bases completas','Full terms'),a.bases);
   section(a.beneficio?t('Aplicación del descuento','Applying the discount'):t('Resolución y comunicación','Decision and announcement'),a.resolucion);
   section(t('Reclamaciones','Claims'),a.reclamacion,a.plazoHoras&&t('Plazo en horas · ','Time limit in hours · ')+a.plazoHoras);

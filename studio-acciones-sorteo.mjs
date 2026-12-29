@@ -1,4 +1,5 @@
 // AR09 · Cierre, sorteo y acta. El navegador solo pide las operaciones y muestra lo que guardó el servidor.
+import {falloJurado,puntosTexto} from './studio-acciones-jurado.mjs';
 const idiomas={
   'Cierre y sorteo':'Closing and draw','Cierre de la lista':'Closing the list','Plazo terminado':'Entry period over',
   'Lista cerrada':'List closed','Sorteo realizado':'Draw completed','Hecho':'Done','Pendiente':'Pending',
@@ -10,7 +11,8 @@ const idiomas={
   'Sí, sortear ahora':'Yes, draw now','Participantes válidos':'Valid entries','Premios':'Prizes','Suplentes previstos':'Alternates planned',
   'No hay participantes suficientes para los premios y suplentes previstos.':'There are not enough entries for the planned prizes and alternates.',
   'No se asignan premios. Cancela la acción más abajo e indica el motivo.':'No prizes are assigned. Cancel the action below and give the reason.',
-  'La lista está cerrada. El fallo corresponde al jurado y todavía no está disponible.':'The list is closed. The decision belongs to the jury and is not available yet.',
+  'Acta del jurado':'Jury record','Fallo emitido':'Decision issued','Emitió el fallo':'Issued by','Personas del jurado':'Jury members',
+  'Desempate':'Tie-break','Hay una entrada de una persona del jurado. Recházala antes de cerrar.':'A jury member has an entry. Reject it before closing.',
   'Acción cancelada después del cierre. No hay resultado.':'Action cancelled after closing. There is no result.',
   'Acta del sorteo':'Draw record','Resultado definitivo':'Final result','Ganadores':'Winners','Suplentes por orden':'Alternates in order',
   'Resultado privado del ensayo. Food Studio no envía avisos.':'Private test result. Food Studio does not send notifications.',
@@ -26,7 +28,7 @@ const idiomas={
   'No se pudo completar. Repite la operación: no se hará un segundo sorteo.':'Could not complete. Try again: a second draw will not be made.',
   'No tienes permiso para esta operación.':'You lack permission for this action.','Vuelve a iniciar sesión.':'Sign in again.'
 };
-const errores={plazo:'El plazo todavía no ha terminado.',importacion:'Hay importaciones sin terminar. Complétalas antes de cerrar.',
+const errores={jurado_participa:'Hay una entrada de una persona del jurado. Recházala antes de cerrar.',plazo:'El plazo todavía no ha terminado.',importacion:'Hay importaciones sin terminar. Complétalas antes de cerrar.',
   pendientes:'Hay entradas en revisión. Decide sobre ellas antes de cerrar.',abierta:'Cierra la lista antes de sortear.',
   cupo_insuficiente:'No se asignan premios. Cancela la acción más abajo e indica el motivo.',
   401:'Vuelve a iniciar sesión.',403:'No tienes permiso para esta operación.',409:'La acción ha cambiado. Recarga la versión guardada.'};
@@ -53,19 +55,20 @@ const estilo=`
 #studio .fs-acciones .ar-aviso{border-left:4px solid #a3421a;padding-left:14px;font-weight:600}
 `;
 
-export function cierreYSorteo(I,request,a,acta,recargar){
+export function cierreYSorteo(I,request,a,acta,recargar,equipo=[]){
   I.add(idiomas);
   const el=(tag,props={},...hijos)=>{const n=Object.assign(document.createElement(tag),props);n.append(...hijos);return n};
   const tr=(tag,key,props={})=>el(tag,{...props,langKey:key,textContent:I.t(key)});
   const btn=(key,onclick,className='')=>tr('button',key,{onclick,type:'button',className});
   const fecha=v=>new Date(v).toLocaleString(I.lang(),{timeZone:a.zona,dateStyle:'medium',timeStyle:'short'});
+  const concurso=a.tipo==='concurso',nombreActa=concurso?'Acta del jurado':'Acta del sorteo';
   const fallo=acta?.resolucion,abierta=a.estado==='cerrada';
   const main=el('section',{className:'ar-list ar-acta',tabIndex:-1});
-  const titulo=tr('h3',fallo?'Acta del sorteo':a.tipo==='concurso'?'Cierre de la lista':'Cierre y sorteo',{id:'ar-acta-titulo'});
+  const titulo=tr('h3',fallo?nombreActa:concurso?'Cierre de la lista':'Cierre y sorteo',{id:'ar-acta-titulo'});
   main.setAttribute('aria-labelledby',titulo.id);
   const notice=el('p',{role:'status',tabIndex:-1}),actions=el('div',{className:'ar-list'});
   const pasos=el('ol',{className:'ar-pasos'});
-  for(const [key,hecho] of [['Plazo terminado',true],['Lista cerrada',!!acta],...(a.tipo==='sorteo'?[['Sorteo realizado',!!fallo]]:[])])
+  for(const [key,hecho] of [['Plazo terminado',true],['Lista cerrada',!!acta],[concurso?'Fallo emitido':'Sorteo realizado',!!fallo]])
     pasos.append(el('li',{className:hecho?'ar-hecho':''},tr('span',key),tr('small',hecho?'Hecho':'Pendiente')));
   main.append(el('style',{textContent:estilo}),titulo,pasos);
 
@@ -104,7 +107,7 @@ export function cierreYSorteo(I,request,a,acta,recargar){
     ofrecer();
   }else if(!fallo){
     if(!abierta)main.append(tr('p','Acción cancelada después del cierre. No hay resultado.'));
-    else if(a.tipo==='concurso')main.append(tr('p','La lista está cerrada. El fallo corresponde al jurado y todavía no está disponible.'));
+    else if(concurso)main.append(falloJurado(I,request,a,acta,equipo,recargar));
     else{
       if(acta.total<acta.unidades+acta.suplentes)
         main.append(tr('p','No hay participantes suficientes para los premios y suplentes previstos.',{className:'ar-aviso'}));
@@ -112,12 +115,14 @@ export function cierreYSorteo(I,request,a,acta,recargar){
       ofrecer();
     }
   }else{
+    const puntos=new Map(fallo.detalle?.puntos.map(p=>[p.id,p.puntos]));
     const puestos=(filas,clase)=>{
       const ol=el('ol',{className:'ar-puestos '+clase});
       filas.forEach((x,i)=>{
         const nombre=x.alias?el('strong',{textContent:x.alias}):x.fuente==='formulario'?tr('strong','Formulario de la web'):el('strong',{textContent:x.fuente});
         ol.append(el('li',{},el('span',{className:'ar-n',textContent:i+1}),
-          el('div',{},nombre,el('span',{textContent:x.respuesta}),el('small',{textContent:(x.alias?x.fuente+' · ':'')+x.id}))));
+          el('div',{},nombre,el('span',{textContent:x.respuesta}),...(concurso?[el('strong',{textContent:puntosTexto(I,puntos.get(x.id),fallo.detalle.jurados)})]:[]),
+            el('small',{textContent:(x.alias?x.fuente+' · ':'')+x.id}))));
       });
       return ol;
     };
@@ -127,14 +132,17 @@ export function cierreYSorteo(I,request,a,acta,recargar){
   }
   if(acta){
     const datos=[['Cierre',fecha(acta.cerrada)],['Cerró la lista',acta.cerradaPor],['Versión de la acción',acta.revision],['Huella de la lista',acta.huella]];
-    if(fallo)datos.push(['Sorteo efectuado',fecha(fallo.fecha)],['Realizó el sorteo',fallo.actor],['Método',fallo.algoritmo]);
+    if(fallo)datos.push([concurso?'Fallo emitido':'Sorteo efectuado',fecha(fallo.fecha)],[concurso?'Emitió el fallo':'Realizó el sorteo',fallo.actor],['Método',fallo.algoritmo]);
+    if(fallo?.detalle)datos.push(['Personas del jurado',fallo.detalle.jurados],
+      ['Criterios del jurado',fallo.detalle.criterios.map(c=>`${c.nombre} ${c.peso*10} %`).join(' · ')],
+      ...(fallo.detalle.desempate?[['Desempate',fallo.detalle.desempate.motivo]]:[]));
     const detalles=el('details',{},tr('summary','Datos de comprobación'));
     for(const [key,valor] of datos)detalles.append(el('p',{},tr('strong',key),': '+valor));
     main.append(detalles);
     // El archivo lleva identificadores, no nombres ni respuestas. Descargarlo no llama al servidor.
     if(fallo)main.append(btn('Descargar acta',()=>{
       const t=I.t,linea=(x,i)=>`  ${i+1}. ${x.id}`;
-      const texto=[t('Acta del sorteo'),a.titulo,`${t('Identificador')}: ${a.id}`,'',
+      const texto=[t(nombreActa),a.titulo,`${t('Identificador')}: ${a.id}`,'',
         `${t('Participantes válidos')}: ${acta.total}`,...datos.map(([k,v])=>`${t(k)}: ${v}`),'',
         t('Ganadores'),...fallo.titulares.map(linea),...(fallo.reservas.length?['',t('Suplentes por orden'),...fallo.reservas.map(linea)]:[]),'',
         t('Resultado privado del ensayo. Food Studio no envía avisos.'),''].join('\n');

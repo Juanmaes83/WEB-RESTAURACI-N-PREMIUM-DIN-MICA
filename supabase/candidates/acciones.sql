@@ -176,10 +176,10 @@ create table public.accion_cierres(
   foreign key(restaurant_id,accion_id,revision) references public.accion_versiones on delete cascade
 );
 create table public.accion_resoluciones(
-  restaurant_id uuid not null, accion_id uuid not null, metodo text not null check(metodo='sorteo'),
+  restaurant_id uuid not null, accion_id uuid not null, metodo text not null check(metodo in ('sorteo','jurado')),
   algoritmo text not null check(algoritmo ~ '^[A-Za-z0-9/-]{3,60}$'),
   titulares uuid[] not null check(cardinality(titulares)>0), reservas uuid[] not null,
-  fecha timestamptz not null, actor uuid not null,
+  fecha timestamptz not null, actor uuid not null, detalle jsonb, check((metodo='jurado')=(detalle is not null)),
   primary key(restaurant_id,accion_id),
   foreign key(restaurant_id,accion_id) references public.accion_cierres on delete cascade
 );
@@ -194,6 +194,31 @@ create trigger accion_cierre_fijo before update on public.accion_cierres
 create trigger accion_resolucion_fija before update on public.accion_resoluciones
   for each row execute function public.acciones_inmutable();
 
+-- AR11 · Un voto por persona y candidatura. No se corrige ni se borra. El orden de `notas` es el de los criterios.
+create table public.accion_votos(
+  restaurant_id uuid not null, accion_id uuid not null, entrada uuid not null, jurado uuid not null,
+  notas integer[] not null check(cardinality(notas) between 1 and 5 and 0<=all(notas) and 10>=all(notas) and array_position(notas,null) is null),
+  motivo text not null check(length(motivo) between 1 and 500), fecha timestamptz not null default clock_timestamp(),
+  primary key(restaurant_id,accion_id,entrada,jurado),
+  foreign key(restaurant_id,accion_id) references public.accion_cierres on delete cascade
+);
+alter table public.accion_votos enable row level security;
+revoke all on public.accion_votos from public,anon,authenticated,service_role;
+create trigger accion_voto_fijo before update on public.accion_votos
+  for each row execute function public.acciones_inmutable();
+
+-- Suma de peso por nota. `primero` es la suma del primer criterio y decide los empates. Todo en enteros.
+create function public.acciones_puntos(r uuid,a uuid)
+returns table(entrada uuid,puntos integer,primero integer,votos integer) language sql stable set search_path='' as $$
+  select e,coalesce(sum(p.peso*v.notas[p.n]),0)::int,coalesce(sum(v.notas[1]) filter(where p.n=1),0)::int,count(distinct v.jurado)::int
+  from public.accion_cierres c join public.accion_versiones x using(restaurant_id,accion_id,revision)
+  cross join unnest(c.elegibles) e
+  cross join lateral (select n::int n,(k->>'peso')::int peso from jsonb_array_elements(x.datos->'jurado'->'criterios') with ordinality q(k,n)) p
+  left join public.accion_votos v on v.restaurant_id=r and v.accion_id=a and v.entrada=e
+  where c.restaurant_id=r and c.accion_id=a group by e
+$$;
+revoke all on function public.acciones_puntos(uuid,uuid) from public,anon,authenticated,service_role;
+
 -- Acta privada. La huella identifica la lista cerrada sin repartirla.
 create function public.acciones_acta(r uuid,a uuid) returns jsonb language sql stable set search_path='' as $$
   with fallo as (select * from public.accion_resoluciones where restaurant_id=r and accion_id=a),
@@ -207,7 +232,11 @@ create function public.acciones_acta(r uuid,a uuid) returns jsonb language sql s
     'total',cardinality(c.elegibles),'recuentos',c.recuentos,
     'huella',encode(sha256(convert_to(array_to_string(c.elegibles,E'\n'),'UTF8')),'hex'),
     'unidades',(v.datos->>'unidades')::int,'suplentes',(v.datos->>'suplentes')::int,
-    'resolucion',(select jsonb_build_object('metodo',metodo,'algoritmo',algoritmo,'fecha',fecha,'actor',actor,
+    -- Antes del fallo solo se sabe quién ha terminado, no qué ha puntuado.
+    'votacion',case when v.datos->>'tipo'='concurso' then (select jsonb_agg(jsonb_build_object('jurado',m,'hechos',
+      (select count(*) from public.accion_votos x where x.restaurant_id=r and x.accion_id=a and x.jurado=m::uuid)) order by m)
+      from jsonb_array_elements_text(v.datos->'jurado'->'miembros') m) end,
+    'resolucion',(select jsonb_build_object('metodo',metodo,'algoritmo',algoritmo,'fecha',fecha,'actor',actor,'detalle',detalle,
       'titulares',(select jsonb_agg(ficha order by n) from fichas where not reserva),
       'reservas',(select coalesce(jsonb_agg(ficha order by n),'[]') from fichas where reserva)) from fallo))
   from public.accion_cierres c join public.accion_versiones v using(restaurant_id,accion_id,revision)
@@ -261,6 +290,10 @@ begin
       return jsonb_build_object('status',409,'ok',false,'reason',case when exists(select from public.accion_lotes
         where restaurant_id=p_restaurant and accion_id=a.id and recibidas<>total) then 'importacion' else 'pendientes' end);
     end if;
+    -- Quien juzga no puede competir. El responsable debe rechazar antes esa entrada.
+    if exists(select from public.accion_entradas e where e.restaurant_id=p_restaurant and e.accion_id=a.id and e.estado='valida'
+        and a.datos->'jurado'->'miembros' ? e.identidad::text) then
+      return '{"status":409,"ok":false,"reason":"jurado_participa"}'; end if;
     insert into public.accion_cierres(restaurant_id,accion_id,revision,fecha,actor,elegibles,recuentos)
       select p_restaurant,a.id,a.revision,instante,p_user,
         array(select id from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id and estado='valida' order by id),
@@ -510,6 +543,135 @@ revoke all on function public.acciones_premiar(uuid,uuid,jsonb,jsonb),public.acc
   public.acciones_premio(uuid,uuid,uuid,text) from public,anon,authenticated;
 grant execute on function public.acciones_premiar(uuid,uuid,jsonb,jsonb),public.acciones_entregar(uuid,uuid,jsonb,jsonb),
   public.acciones_premio(uuid,uuid,uuid,text) to service_role;
+
+-- Lo que ve un miembro del jurado: referencia y respuesta, nunca el nombre ni los votos de otros.
+create function public.acciones_candidaturas(p_restaurant uuid,p_user uuid,p_desde integer,p_accion uuid default null)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare
+  roles jsonb:=public.staff_actor(p_restaurant,p_user);
+  salida jsonb;
+begin
+  with mesas as (
+    select a.id,a.location_id,a.titulo,a.revision,c.elegibles,v.datos,(select count(*) from public.accion_votos x
+      where x.restaurant_id=p_restaurant and x.accion_id=a.id and x.jurado=p_user) hechos
+    from public.acciones a join public.accion_cierres c on (c.restaurant_id,c.accion_id)=(a.restaurant_id,a.id)
+    join public.accion_versiones v on (v.restaurant_id,v.accion_id,v.revision)=(c.restaurant_id,c.accion_id,c.revision)
+    where a.restaurant_id=p_restaurant and a.tipo='concurso' and a.estado in ('programada','activa')
+      and v.datos->'jurado'->'miembros' ? p_user::text and coalesce(roles->>a.location_id,roles->>'*') is not null
+      and (p_accion is null or a.id=p_accion)
+      and not exists(select from public.accion_resoluciones z where z.restaurant_id=p_restaurant and z.accion_id=a.id)
+  )
+  select case when p_accion is null then jsonb_build_object('mesas',coalesce(jsonb_agg(jsonb_build_object('id',id,'titulo',titulo,
+      'locationId',location_id,'total',cardinality(elegibles),'hechos',hechos) order by titulo,id),'[]'))
+    else (select jsonb_build_object('id',m.id,'titulo',m.titulo,'revision',m.revision,'total',cardinality(m.elegibles),'hechos',m.hechos,
+      'criterios',m.datos->'jurado'->'criterios','indicaciones',m.datos->>'criterios',
+      'siguiente',case when cardinality(m.elegibles)>p_desde+25 then p_desde+25 end,
+      'candidaturas',(select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'referencia',public.acciones_referencia(e.id),'respuesta',e.respuesta,
+          'voto',(select jsonb_build_object('notas',x.notas,'motivo',x.motivo) from public.accion_votos x
+            where x.restaurant_id=p_restaurant and x.accion_id=m.id and x.entrada=e.id and x.jurado=p_user)) order by u.n),'[]')
+        from unnest(m.elegibles) with ordinality u(id,n) join public.accion_revision e
+          on e.restaurant_id=p_restaurant and e.accion_id=m.id and e.id=u.id
+        where u.n>p_desde and u.n<=p_desde+25)) from mesas m) end
+    into salida from mesas;
+  if salida is null then return '{"status":403,"ok":false,"reason":"jurado"}'; end if;
+  return salida||'{"status":200,"ok":true}';
+end $$;
+
+create function public.acciones_evaluar(p_restaurant uuid,p_user uuid,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  a public.acciones%rowtype;
+  c public.accion_cierres%rowtype;
+  config jsonb;
+  roles jsonb:=public.staff_actor(p_restaurant,p_user);
+  elegida uuid:=(p_input->>'entrada')::uuid;
+  valores integer[]:=array(select value::int from jsonb_array_elements_text(p_input->'notas') with ordinality order by ordinality);
+  previo public.accion_votos%rowtype;
+  codigo integer:=201;
+begin
+  -- Varios jurados votan a la vez. El fallo pide el bloqueo completo y espera a los que ya han empezado.
+  select * into a from public.acciones where restaurant_id=p_restaurant and id=(p_input->>'accionId')::uuid for share;
+  select * into c from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id;
+  select datos->'jurado' into config from public.accion_versiones where (restaurant_id,accion_id,revision)=(c.restaurant_id,c.accion_id,c.revision);
+  if a.id is null or a.tipo<>'concurso' or not coalesce(config->'miembros' ? p_user::text,false)
+    or coalesce(roles->>a.location_id,roles->>'*') is null then return '{"status":403,"ok":false,"reason":"jurado"}'; end if;
+  if a.revision is distinct from (p_input->>'revision')::int then return '{"status":409,"ok":false,"reason":"revision"}'; end if;
+  if a.estado not in ('programada','activa') then return '{"status":409,"ok":false,"reason":"estado"}'; end if;
+  if not elegida=any(c.elegibles) or cardinality(valores)<>jsonb_array_length(config->'criterios') then
+    return '{"status":422,"ok":false,"reason":"voto"}'; end if;
+  select * into previo from public.accion_votos where restaurant_id=p_restaurant and accion_id=a.id and entrada=elegida and jurado=p_user;
+  if not found then
+    if exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id) then
+      return '{"status":409,"ok":false,"reason":"resuelta"}'; end if;
+    insert into public.accion_votos(restaurant_id,accion_id,entrada,jurado,notas,motivo)
+      values(p_restaurant,a.id,elegida,p_user,valores,p_input->>'motivo') on conflict do nothing returning * into previo;
+    if not found then
+      select * into previo from public.accion_votos where restaurant_id=p_restaurant and accion_id=a.id and entrada=elegida and jurado=p_user;
+      codigo:=200;
+    end if;
+  else codigo:=200; end if;
+  if previo.notas<>valores or previo.motivo<>p_input->>'motivo' then return '{"status":409,"ok":false,"reason":"votada"}'; end if;
+  return jsonb_build_object('status',codigo,'ok',true,'voto',jsonb_build_object('notas',previo.notas,'motivo',previo.motivo));
+end $$;
+
+-- Orden por puntos, después por el primer criterio y, si persiste el empate, por la decisión motivada del responsable.
+create function public.acciones_fallar(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  a public.acciones%rowtype;
+  c public.accion_cierres%rowtype;
+  rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input);
+  instante timestamptz:=clock_timestamp();
+  d jsonb; jurados integer; unidades integer; plazas integer; faltan integer;
+  empatadas uuid[]; decision uuid[]; orden uuid[];
+begin
+  if rechazo is not null then return rechazo; end if;
+  select * into a from public.acciones where restaurant_id=p_restaurant and id=(p_input->>'accionId')::uuid;
+  if exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id) then
+    return jsonb_build_object('status',200,'ok',true,'acta',public.acciones_acta(p_restaurant,a.id)); end if;
+  if a.tipo<>'concurso' then return '{"status":409,"ok":false,"reason":"metodo"}'; end if;
+  if a.estado not in ('programada','activa') then return '{"status":409,"ok":false,"reason":"estado"}'; end if;
+  select * into c from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id;
+  if not found then return '{"status":409,"ok":false,"reason":"abierta"}'; end if;
+  select datos into d from public.accion_versiones v where (v.restaurant_id,v.accion_id,v.revision)=(c.restaurant_id,c.accion_id,c.revision);
+  jurados:=jsonb_array_length(d->'jurado'->'miembros');
+  unidades:=(d->>'unidades')::int;
+  plazas:=unidades+(d->>'suplentes')::int;
+  if cardinality(c.elegibles)<plazas then
+    return jsonb_build_object('status',409,'ok',false,'reason','cupo_insuficiente','disponibles',cardinality(c.elegibles),
+      'unidades',unidades,'suplentes',plazas-unidades); end if;
+  select jurados*cardinality(c.elegibles)-count(*) into faltan from public.accion_votos where restaurant_id=p_restaurant and accion_id=a.id;
+  if jurados is null or faltan<>0 then return jsonb_build_object('status',409,'ok',false,'reason','votos','faltan',faltan); end if;
+  select coalesce(array_agg(entrada order by puesto,entrada),'{}') into empatadas from (
+    select entrada,rank() over(order by puntos desc,primero desc) puesto,count(*) over(partition by puntos,primero) iguales
+    from public.acciones_puntos(p_restaurant,a.id)) t where iguales>1 and puesto<=plazas;
+  if p_input ? 'desempate' then
+    decision:=array(select value::uuid from jsonb_array_elements_text(p_input->'desempate'->'orden') with ordinality order by ordinality);
+    if cardinality(decision)<>cardinality(empatadas) or not decision<@empatadas or not empatadas<@decision then
+      return '{"status":422,"ok":false,"reason":"desempate"}'; end if;
+  elsif cardinality(empatadas)>0 then
+    return jsonb_build_object('status',409,'ok',false,'reason','empate','empatadas',(select jsonb_agg(jsonb_build_object('id',t.entrada,
+      'referencia',public.acciones_referencia(t.entrada),'respuesta',e.respuesta,'puntos',t.puntos,'primero',t.primero)
+      order by t.puntos desc,t.primero desc,t.entrada) from public.acciones_puntos(p_restaurant,a.id) t join public.accion_revision e
+      on e.restaurant_id=p_restaurant and e.accion_id=a.id and e.id=t.entrada where t.entrada=any(empatadas)));
+  end if;
+  select array_agg(entrada order by puntos desc,primero desc,array_position(decision,entrada),entrada) into orden
+    from public.acciones_puntos(p_restaurant,a.id);
+  insert into public.accion_resoluciones(restaurant_id,accion_id,metodo,algoritmo,titulares,reservas,fecha,actor,detalle)
+    values(p_restaurant,a.id,'jurado','suma-ponderada/1',orden[1:unidades],orden[unidades+1:plazas],instante,p_user,
+      jsonb_build_object('criterios',d->'jurado'->'criterios','jurados',jurados,'desempate',p_input->'desempate',
+        'puntos',(select jsonb_agg(jsonb_build_object('id',entrada,'puntos',puntos,'primero',primero)
+          order by array_position(orden,entrada)) from public.acciones_puntos(p_restaurant,a.id))));
+  perform public.acciones_adjudicar(p_restaurant,a.id,p_user);
+  insert into public.accion_operaciones(restaurant_id,accion_id,actor,op,clave,huella,respuesta)
+    values(p_restaurant,a.id,p_user,'fallar',p_input->>'clave',p_input->>'huella',
+      jsonb_build_object('status',201,'ok',true,'fecha',instante)) on conflict do nothing;
+  return jsonb_build_object('status',201,'ok',true,'acta',public.acciones_acta(p_restaurant,a.id));
+end $$;
+revoke all on function public.acciones_candidaturas(uuid,uuid,integer,uuid),public.acciones_evaluar(uuid,uuid,jsonb),
+  public.acciones_fallar(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
+grant execute on function public.acciones_candidaturas(uuid,uuid,integer,uuid),public.acciones_evaluar(uuid,uuid,jsonb),
+  public.acciones_fallar(uuid,uuid,jsonb,jsonb) to service_role;
 
 create function public.acciones_studio(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
 returns jsonb language plpgsql security definer set search_path='' as $$

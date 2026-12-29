@@ -151,7 +151,7 @@ try{
   }
   assert.equal(await contar('accion_resoluciones'),1);
   // Un concurso comparte el cierre, nunca el sorteo.
-  const jurado=await crear(['Ana','Luis','Eva'],{tipo:'concurso',criterios:'Sabor'});
+  const jurado=await crear(['Ana','Luis','Eva'],{tipo:'concurso',criterios:'Sabor',jurado:{criterios:[{nombre:'Sabor',peso:10}],miembros:[owner]}});
   assert.equal((await cerrar(jurado)).status,201);
   assert.equal((await resolver(jurado)).reason,'metodo');
   console.log('PASS AR09 · lista vacía o insuficiente sin premios, con constancia, cancelación y archivo');
