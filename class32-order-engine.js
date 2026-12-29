@@ -413,7 +413,10 @@
       b=el('button','ord-checkout',info.label);b.type='button';b.disabled=info.disabled;
       if(info.mode==='simulated')b.addEventListener('click',confirmSimulated);
       if(info.mode==='online')b.addEventListener('click',()=>import('./online-checkout.mjs').then(m=>m.openCheckout({restaurantId:document.documentElement.dataset.restaurantId,
-        lines:t.lines,locationId:window.RestaurantLocator?.state?.().selected?.id})).catch(()=>announce('No se pudo abrir el pago.')));
+        lines:t.lines,locationId:window.RestaurantLocator?.state?.().selected?.id,
+        locations:window.RestaurantStudioConfig?.get?.('modules.storefront.locations'),
+        couponsEnabled:!!window.RestaurantStudioConfig?.get?.('modules.storefront.checkout.promos')?.length,
+        codes:window.RestaurantOrderExtras?.codes?.()||[]})).catch(()=>announce('No se pudo abrir el pago.')));
     }
     b.dataset.orderCheckout=info.mode;
     slot.replaceChildren(b);

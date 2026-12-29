@@ -5,25 +5,33 @@
    El simulador, el enlace y WhatsApp se conservan: el mensaje lleva el desglose (adjust).
    El canje aquí es de demostración (este navegador); FS10 lo hará en el servidor. */
 import {breakdown,checkPromo,normalizePromos,browserRedemptions,REASONS,codeOf} from './promotions.mjs';
+import {normalizeSites,localParts,validTimezone} from './locations.mjs';
 import {suggest} from './suggestions.mjs';
 
 const W=window,D=document;
 const el=(tag,cls,txt)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 const get=k=>{try{return W.RestaurantStudioConfig?.get?.(k)}catch{return undefined}};
-const slug=()=>String(get('brand.name')||'local').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'local';
+function selection(){
+  const sites=normalizeSites(get('modules.storefront.locations'));
+  const selected=W.RestaurantLocator?.state?.().selected?.id;
+  return sites.length===1?sites[0]:sites.find(s=>s.id===selected);
+}
+const scope=()=>JSON.stringify([D.documentElement.dataset.restaurantId||W.RestaurantLocal?.id?.()||get('brand.name'),selection()?.id]);
 const eur=minor=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(minor/100);
-const today=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:get('modules.storefront.timezone')||'Europe/Madrid'}).format(new Date())}catch{return new Date().toISOString().slice(0,10)}};
-
+const today=()=>{
+  const zone=selection()?.timezone||get('modules.storefront.timezone');
+  return localParts(Date.now(),zone&&validTimezone(zone)?zone:'Europe/Madrid').date;
+};
 export function config(){
   const c=get('modules.storefront.checkout');
   if(!c||typeof c!=='object')return null;
   return {pickup:c.pickup!==false,delivery:{enabled:c.delivery?.enabled===true,feeMinor:Math.max(0,Math.round(Number(c.delivery?.feeMinor)||0))},
     taxPercent:Math.max(0,Number(c.taxPercent)||0),promos:normalizePromos(c.promos)};
 }
-const KEY=()=>`restaurant.fs07.${slug()}`;
+const KEY=()=>`restaurant.fs07.${scope()}`;
 const readState=()=>{try{return {fulfilment:'pickup',codes:[],...JSON.parse(sessionStorage.getItem(KEY())||'{}')}}catch{return {fulfilment:'pickup',codes:[]}}};
 const writeState=s=>{try{sessionStorage.setItem(KEY(),JSON.stringify(s))}catch{}};
-const redemptions=()=>browserRedemptions(localStorage,`restaurant.fs07.redeemed.${slug()}`);
+const redemptions=()=>browserRedemptions(localStorage,`restaurant.fs07.redeemed.${scope()}`);
 const minorLines=t=>(t?.lines||[]).map(l=>({...l,totalMinor:Math.round(Number(l.total)*100)}));
 
 function compute(t){
@@ -31,7 +39,7 @@ function compute(t){
   const s=readState();
   const fulfilment=c.delivery.enabled&&s.fulfilment==='delivery'?'delivery':'pickup';
   return {c,s,d:breakdown({lines:minorLines(t),promos:c.promos,codes:s.codes,fulfilment,deliveryFeeMinor:c.delivery.feeMinor,taxPercent:c.taxPercent,
-    context:{today:today(),locationId:slug(),usedCount:redemptions().count}})};
+    context:{today:today(),locationId:selection()?.id,usedCount:redemptions().count}})};
 }
 /* lo que el pedido pone en el mensaje y en el pedido de prueba */
 export function adjust(t){
@@ -115,8 +123,11 @@ const say=m=>{lastMsg=m;const l=D.querySelector('[data-fs-bag-live]');if(l){l.te
 export function applyCode(raw){
   const code=codeOf(raw),r0=compute({lines:W.RestaurantOrder?.state?.().lines||[]});if(!r0||!code)return false;
   const s=readState();
+  if(!selection()&&normalizeSites(get('modules.storefront.locations')).length>1){
+    say(W.RestaurantIdiomas?.lang()==='en'?'Choose a location first.':'Elige primero una sede.');return false;
+  }
   if(s.codes.includes(code)){say(`${code} ya está aplicado.`);return false}
-  const r=checkPromo(r0.c.promos,code,{lines:minorLines({lines:W.RestaurantOrder.state().lines}),today:today(),locationId:slug(),applied:s.codes,usedCount:redemptions().count});
+  const r=checkPromo(r0.c.promos,code,{lines:minorLines({lines:W.RestaurantOrder.state().lines}),today:today(),locationId:selection()?.id,applied:s.codes,usedCount:redemptions().count});
   if(!r.ok){say(reasonText(r));paint();D.getElementById('fs-bag-code')?.focus();return false}
   writeState({...s,codes:[...s.codes,code]});
   say(`Código ${code} aplicado: − ${eur(r.discountMinor)}.`);
@@ -132,7 +143,7 @@ export function removeCode(code){
 let started=false;
 export function start(){
   if(started)return;started=true;
-  W.RestaurantOrderExtras=Object.freeze({adjust,applyCode,removeCode,
+  W.RestaurantOrderExtras=Object.freeze({adjust,applyCode,removeCode,codes:()=>[...readState().codes],
     setFulfilment(f){writeState({...readState(),fulfilment:f==='delivery'?'delivery':'pickup'});W.RestaurantOrder?.refresh?.();paint()},
     state:()=>{const r=compute({lines:W.RestaurantOrder?.state?.().lines||[]});return r?JSON.parse(JSON.stringify(r.d)):null}});
   W.addEventListener('restaurant:order-paint',()=>queueMicrotask(paint));
