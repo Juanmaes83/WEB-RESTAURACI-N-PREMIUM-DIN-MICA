@@ -17,9 +17,9 @@ const LIVE={COMMERCE_ENABLED:'1',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTI
 const run=async(body,fn='quotes')=>{const r={h:{},setHeader(){},end(b){this.body=b}};await H[fn](Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:{},socket:{}}),r);return JSON.parse(r.body)};
 const withEnv=async(env,f)=>{const keep=process.env;process.env={...env};try{return await f()}finally{process.env=keep}};
 /* cada pregunta de estado y el interruptor que la manda */
-const STATUS={'archivo-etiquetas':'ARCHIVO_ETIQUETAS','bol':'BOL','carta-pantalla':'CARTA_PANTALLA','carta-pop':'CARTA_POP','casa-abierta':'CASA_ABIERTA','celebraciones':'CELEBRACIONES','configurador':'CONFIGURADOR','caja':'CAJA','carne':'CARNE','disco':'TOCADISCOS',
+const STATUS={'accesos':'ACCESOS','archivo-etiquetas':'ARCHIVO_ETIQUETAS','bol':'BOL','carta-pantalla':'CARTA_PANTALLA','carta-pop':'CARTA_POP','casa-abierta':'CASA_ABIERTA','celebraciones':'CELEBRACIONES','configurador':'CONFIGURADOR','caja':'CAJA','carne':'CARNE','disco':'TOCADISCOS',
   'entrada':'ENTRADA_CUERDA','equipo':'EQUIPO','espera':'WAITLIST','fotos-nube':'FOTOS_NUBE','hamburguesa':'HAMBURGUESA','heroes':'HEROES_WOW','insights':'INSIGHTS','katana':'KATANA','m04':'M04','m07':'M07','m09':'M09','movil':'STUDIO_MOVIL','pasillo':'PASILLO','qr':'RESTAURANT_QR',
-  'reserva':'RESERVAS_PUBLICAS','rueda':'RUEDA','sala':'SALA','tienda':'TIENDA','cocina':'RESTAURANT_KITCHEN_REVIEW','video':'VIDEO_PLATOS'};
+  'reserva':'RESERVAS_PUBLICAS','rueda':'RUEDA','sala':'SALA','sellos':'SELLOS','tienda':'TIENDA','cocina':'RESTAURANT_KITCHEN_REVIEW','video':'VIDEO_PLATOS'};
 const NEVER=['home','reservas-ensayo','servicios','taller','visita'];
 
 if(part('servidor')){

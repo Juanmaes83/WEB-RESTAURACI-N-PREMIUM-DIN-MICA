@@ -1,5 +1,7 @@
 # FS15 · Club y recompensas (modelo)
 
+> **29/12:** la tarjeta de sellos usa este mismo libro, con el programa `sellos`. Ver `docs/TARJETA-DE-SELLOS.md`.
+
 **Estado (17/12): libro de puntos en el servidor con las reglas v1 del propietario; saldo en «Mi cuenta» y resumen en Studio** (ver abajo). Base: modelo en memoria. El club real necesita el servidor (05) y los clientes de FS14 (fichas 48 y 52). Los puntos se ganan con ventas finalizadas, que confirma FS11. No se mezcla con bonos monetarios (43) ni activa captación (49, 51 y 53). La web no carga este módulo.
 
 ## Qué fija (`commerce/rewards.mjs`)

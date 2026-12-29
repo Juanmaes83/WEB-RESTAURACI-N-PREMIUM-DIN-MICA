@@ -21,6 +21,7 @@
   const GROUPS=[
     ['start','Empezar',['gallery','library','project']],
     ['effects','Efectos para tu web',['hero-portada','momentos','carta-pop','carta-pantalla','katana','casa-abierta','archivo-etiquetas','motion']],
+    ['business','Tu negocio',['accesos','negocio-hoy','negocio-pedidos','negocio-reservas','negocio-mesa','negocio-clientes','negocio-mensajes','negocio-fiestas','negocio-envases','negocio-equipo']],
     ['sales','Comercial',['sales-tools']],
     ['brand','Tu restaurante',['brand','content','media','dishes','producers','visit','class6','seo-geo','video-platos','taller']],
     ['service','Servicio',['reservations','order','beverages','operations','reviews']],
@@ -29,8 +30,8 @@
   ];
   const OTHER=['other','Más'];
   /* con los efectos despiertos, van delante también en la barra, no al final de cuarenta pestañas */
-  const AWAKE=['hero-portada','momentos','carta-pop','carta-pantalla','katana','casa-abierta','archivo-etiquetas'],FIRST=[...GROUPS[1][2],'gallery','library'];
-  const HINTS={'archivo-etiquetas':'Tu bodega en un cajón de fichas: se pasan, se buscan y se piden','casa-abierta':'Tu local desde arriba: se entra sala a sala y se reserva','hero-portada':'La entrada de tu web, con movimiento','momentos':'Escenas con tu carta, tu horario y tu local','carta-pop':'Tu carta se toca y se convierte en plato','carta-pantalla':'Un plato por pantalla, con su vídeo, y se pide ahí mismo','katana':'Portada y carta de corte, para sushi, ramen y fusión','motion':'Cómo se mueven tus platos y cada sección','video-platos':'De tus fotos, un vídeo para tus redes'};
+  const AWAKE=['hero-portada','momentos','carta-pop','carta-pantalla','katana','casa-abierta','archivo-etiquetas'],FIRST=[...GROUPS.find(g=>g[0]==='effects')[2],'gallery','library'];
+  const HINTS={'accesos':'Qué puede hacer un cliente en tu web, qué falta y dónde está cada cosa','negocio-hoy':'Lo que ha pasado hoy y esta semana','negocio-pedidos':'Los pedidos, su cobro y tu TPV','negocio-reservas':'El libro, las que llegan de la web y la lista de espera','negocio-mesa':'QR de mesa, avisos, la pantalla del local y los juegos','negocio-clientes':'Tus clientes, sus puntos y sus sellos','negocio-mensajes':'Lo que te escriben, tus reseñas y las respuestas','negocio-fiestas':'El libro de una celebración y el precio de una fiesta','negocio-envases':'Cómo sale tu comida para llevar','negocio-equipo':'Quién entra, con qué permiso, y tu plan','archivo-etiquetas':'Tu bodega en un cajón de fichas: se pasan, se buscan y se piden','casa-abierta':'Tu local desde arriba: se entra sala a sala y se reserva','hero-portada':'La entrada de tu web, con movimiento','momentos':'Escenas con tu carta, tu horario y tu local','carta-pop':'Tu carta se toca y se convierte en plato','carta-pantalla':'Un plato por pantalla, con su vídeo, y se pide ahí mismo','katana':'Portada y carta de corte, para sushi, ramen y fusión','motion':'Cómo se mueven tus platos y cada sección','video-platos':'De tus fotos, un vídeo para tus redes'};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
   let moved=false,nav=null,wrap=null,trigger=null,count=null,sheet=null,search=null,body=null,observer=null,lastActive='';

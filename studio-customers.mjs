@@ -60,4 +60,8 @@ export function mount(panel,{token,projectId,fetchImpl=fetch}){
   /* dormida: la propuesta M18 solo aparece si el servidor la ofrece (REACTIVATION_TEST, nunca en Producción) */
   call({club:true}).then(d=>{if(d?.reactivation===true&&!re.isConnected)box.insertBefore(re,live);if(!d.ok)return;club.textContent=`Club de puntos: ${d.club.customers} clientes con saldo · ${d.club.points} puntos vivos · ${d.club.earned} ganados · ${d.club.redeemed} canjeados.`;
     back.textContent=repeatText(d.repeat)}).catch(()=>0);
+  /* C5 · tarjeta de sellos: dormida salvo SELLOS_TEST; sin ella no se carga nada más. La primera respuesta sin permiso quita el panel entero */
+  fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:projectId,action:'sellos-status'})}).then(r=>r.json()).then(async j=>{
+    if(j?.enabled===true&&'ready' in j&&box.isConnected)await (await import('./studio-sellos.mjs')).mount(box,{call,before:live});
+  }).catch(()=>0);
 }

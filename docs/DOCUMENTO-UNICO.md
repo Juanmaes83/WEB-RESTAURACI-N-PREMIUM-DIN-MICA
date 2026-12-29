@@ -10,14 +10,14 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 40 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 42 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
 | Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| 40 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| 42 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
@@ -25,7 +25,9 @@
 
 **Abierto ahora en GitHub:**
 
-- **C4, la tienda con su dirección, sin la palabra «ensayo».** Dormida con `TIENDA_TEST`. Ver [`TIENDA-DIRECCION.md`](TIENDA-DIRECCION.md).
+- **C15, todo conectado.** Dormido con `ACCESOS_TEST`. Ver [`TODO-CONECTADO.md`](TODO-CONECTADO.md).
+- **C5, la tarjeta de sellos.** Dormida con `SELLOS_TEST`. Ver [`TARJETA-DE-SELLOS.md`](TARJETA-DE-SELLOS.md).
+- **Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo` con todo encendido; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
 
 **¿Está bloqueado el proyecto? No.** Faltan cinco datos de Juan y ahora no puede darlos (29/12). Frenan la venta, no la construcción. El reparto completo está en el apartado 4.4.
 
@@ -63,6 +65,7 @@ En este orden. **[J]** lo hace Juan. **[C]** lo hace Claude. **[J→C]** Juan de
 | **V14** | Copia y restauración de Producción, ensayada con el local piloto | J→C | Se recupera un local sin tocar a otro |
 | **V15** | Encender la cabecera propia de cada local. **Construida y dormida** (#415, 29/12): el enlace de un local sale del servidor con su nombre, sin nada de la muestra, y «Reservar» enseña su teléfono en vez de un formulario que no envía nada. Interruptor: `SITE_HEAD_ENABLED` | J→C | Con el sí de Juan, se comparte un enlace real por WhatsApp y salen su nombre y su foto |
 | ~~**V16**~~ | **Hecho y en la web desde el 29/12 (#416), con el sí de Juan.** Lo que el dueño escribe en el Studio del ordenador sale en la web, alérgenos incluidos | J lo mira | Juan cambia un texto y lo ve en la web |
+| **V17** | **Al borrar un cliente su cuenta, sus movimientos de puntos se quedan en la base.** Visto el 29/12 al hacer C5. El arreglo está escrito y probado en `supabase/candidates/club_borrado.sql`, sin aplicar en ningún sitio | J→C | Aplicado en ensayo y en Producción: borrar la cuenta borra también sus puntos y sus sellos |
 
 **Qué se puede adelantar sin esperar:** en una Preview, V4 y V9. V6 y V14, con una base en memoria primero y en la de ensayo cuando se pueda llegar a ella (J3). Lo demás empieza por V1.
 
@@ -79,8 +82,8 @@ Por orden y de una en una.
 | ~~C1~~ | Ronda de reintentos y correo al dueño (TPV) | **Hecho el 29/12:** #411, en `main` | Apagada y sin programar. Programarla es P6 |
 | ~~C2~~ | Guardar las respuestas de Open Food Facts | **Hecho el 29/12:** #412, en `main` | Funciona cuando su tabla esté aplicada (P1). El contacto de empresa es J4 |
 | ~~C3~~ | Dominio propio de un local | **Hecho el 29/12:** #414, en `main` | Dormido. Falta probarlo con un dominio de verdad (R11) |
-| **C4** | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | Construido y dormido (`TIENDA_TEST`). La portada aún no enlaza a la tienda: se decide con el primer local | El cliente no ve esa palabra y todo sigue dormido |
-| **C5** | Tarjeta de sellos, encima del libro de puntos que ya existe (`reward_moves`) | Sin empezar | El canje se comprueba en el servidor |
+| ~~C4~~ | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | **Hecho el 29/12:** #418, en `main`, dormido (`TIENDA_TEST`). La portada aún no enlaza a la tienda: se decide con el primer local | El cliente no ve esa palabra y todo sigue dormido |
+| **C5** | **Tarjeta de sellos. Construida y dormida** (29/12), encima del libro de puntos que ya existe (`reward_moves`). Ver `TARJETA-DE-SELLOS.md` | Falta: tu visto bueno en la página de ensayo, V17 y una prueba con dos móviles de verdad | El canje se comprueba en el servidor: hecho |
 | **C6** | Sorteo, ruleta y rasca y gana. El servidor sortea; el dibujo no decide nada | Sin empezar | Dormido. No se enciende sin la gestoría |
 | **C7** | Recordatorio de reserva y señal por no presentarse, con envío y cobro simulados | Reglas de la señal hechas. Falta el recordatorio | Cancelar una reserva quita su recordatorio |
 | **C8** | Lector de cartas (tesseract.js) servido desde casa | Sin empezar | No pide nada a jsDelivr |
@@ -90,6 +93,12 @@ Por orden y de una en una.
 | **C12** | Mirar cuánto tarda en arrancar `/api/pos`: una vez Vercel lo cortó | Visto el 29/12 | Se conoce la causa, o un TPV puede reintentar sin duplicar |
 | **C13** | En un local creado desde la plantilla MAREA, el inglés de un texto cambiado sigue siendo el de la plantilla. Avisar en el Studio de «traducción pendiente» | Visto el 29/12, tras V16 | El dueño sabe qué le falta por traducir |
 | **C14** | Repasar los textos de muestra que quedan en el código: «Demo académica», «después del sol», el teléfono de ejemplo y «prototipo educativo» | Visto el 29/12 | Ningún local puede publicar un texto de LÚMINA. Cambia la web: pide el sí |
+| **C15** | **Todo conectado. Construido y dormido** (29/12, `ACCESOS_TEST`). La web del local enlaza a sus servicios, y el Studio ordena el negocio en secciones. Ver [`TODO-CONECTADO.md`](TODO-CONECTADO.md) | Falta: tu visto bueno en la página de ensayo | Un comensal llega a todo lo que está listo, y vuelve |
+| **C16** | **Studio legible.** Una escala de letra, un gris que se lee y botones de 44 px. Hoy el 42 % de los textos mide menos de 12 px | Propuesto en [`AUDITORIA-REPOS-DISENO.md`](AUDITORIA-REPOS-DISENO.md). **Decide Juan** | Cero textos por debajo de 12 px y de 4,5 de contraste |
+| **C17** | **Tu marca en todas partes.** Los colores, el logo y la letra del local en reservar, espera, cuenta, tienda, sumiller, QR, sellos y envases. Es un servicio que se vende | Propuesto en el mismo documento. **Decide Juan** | Cada local se reconoce sin leer su nombre, y siempre se lee |
+| **C18** | Habilidad propia de diseño, con la medición como prueba automática | Propuesto. Va detrás de C16 y C17 | Una pieza con letra de 9 px no pasa |
+| **C19** | Manual de marca del local en una hoja A4 | Propuesto. Va con C17 | Se imprime bien |
+| **C20** | `opinion.html` se sale 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Página ya publicada: pide el sí | Cabe a 320 px |
 
 ### 4.2 Necesita el sí de Juan antes
 
@@ -122,7 +131,7 @@ Por orden y de una en una.
 
 | Claude puede seguir ya | Espera a Juan | Qué hace falta |
 |---|---|---|
-| C5 a C14, dormidas | Primera venta: V1, V7 a V10 | Nombre y dominio |
+| C5 a C19, dormidas | Primera venta: V1, V7 a V10 | Nombre y dominio |
 | V4 y V9, terminadas en una Preview | Publicar lo legal: V2, V3 | Titular, NIF, domicilio y contacto. Un abogado |
 | V6 y V14, ensayadas con una base en memoria | Probar en un local: V5 y casi todo el apartado 5 | Un local piloto |
 | Manual de una página para el local (V11) | Conector del TPV: J1 | Qué TPV y qué versión usan los dos locales |
@@ -190,7 +199,7 @@ Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Mu
 
 **V1 nombre → V2 y V3 legal → V5 local piloto → V6 publicar y retirar → V4 y V9 web comercial → V7 y V8 cobrar → módulos de uno en uno.**
 
-Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C5 a C14 y prepara V4 y V9 en una Preview. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
+Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C5 a C19 y prepara V4 y V9 en una Preview. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
 
 ## 9. Reglas
 
@@ -233,6 +242,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 29/12 | #418 (`3fda1eb9`), la tienda con su dirección (C4, dormida) y un arreglo real de «Mis fotos» en el Studio, con el sí de Juan. Antes se comprobó que no se pierde ninguna foto ni descripción | 12:35 UTC, versión `3fda1eb9`: lista. Ningún interruptor aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | #416 (`39d976ac`), los textos del Studio del ordenador se ven en la web (V16), con el sí de Juan; y #417 (`089cc734`), este documento | 12:04 UTC, versión `39d976ac`: lista, la portada responde y lleva el código nuevo. Ningún interruptor aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | #415 (`58ece50c`), la web de cada local con su nombre, dormida | 11:50 UTC, versión `58ece50c`: lista y responde. La ruta nueva contesta 405, así que V15 está dormida. La web no se ha recorrido |
 | 29/12 | #414 (`695c197e`), dominio propio de un local, dormido | 11:41 UTC, versión `695c197e`: lista y responde. Ni `MODULES_BY_RESTAURANT` ni `SITE_HOSTS_ENABLED` aparecen entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |

@@ -124,6 +124,8 @@ async function stage(routes,script){
   page.on('dialog',d=>d.accept());
   await page.route('http://t/**',async r=>{
     const u=new URL(r.request().url());
+    /* piezas dormidas (tarjeta de sellos): el panel pregunta si están encendidas y aquí no lo están */
+    if(u.pathname==='/api/quotes'&&!routes[u.pathname])return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,enabled:false})});
     if(routes[u.pathname])return routes[u.pathname](r,JSON.parse(r.request().postData()||'{}'));
     const f=u.pathname==='/'?'<!doctype html><meta charset=utf-8><div id=studio><div id=p></div></div><div id=fs-tienda><div class=fs-head></div></div>':await readFile(new URL('..'+u.pathname,import.meta.url),'utf8');
     return r.fulfill({status:200,contentType:/\.m?js$/.test(u.pathname)?'text/javascript':'text/html',body:f});
