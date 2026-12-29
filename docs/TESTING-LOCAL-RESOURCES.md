@@ -1,8 +1,9 @@
 # Pruebas con red y con recursos locales
 
-La web carga dos cosas de fuera:
+> **Desde el 29/12/2026 GSAP ya no viene de fuera.** Se sirve desde `vendor/gsap/`, con los mismos cuatro archivos oficiales. El apoyo de abajo sigue interceptando jsDelivr por si se prueba una versión anterior: ahora dirá «GSAP 3.13.0 de npm: 0».
 
-- **GSAP 3.13.0** desde `cdn.jsdelivr.net`: `gsap`, `ScrollTrigger`, `Observer` y `Flip`.
+La web carga de fuera:
+
 - **Las fotos de LÚMINA y MAREA** desde `d8j0ntlcm91z4.cloudfront.net`.
 
 Si el entorno no llega a esos hosts, una prueba falla por la red y no por el motor. Por eso hay dos formas de ejecutar cualquier prueba e2e, con la misma prueba y las mismas aserciones.
@@ -33,7 +34,7 @@ node tests/<prueba>.mjs
 
 `remote-resources-e2e` comprueba lo que la página necesita de fuera:
 
-- los cuatro scripts de GSAP responden 200 como JavaScript y la página ejecuta gsap 3.13.0 con sus tres plugins;
+- los cuatro scripts de GSAP salen de `vendor/gsap/`, son los oficiales sin tocar, no se pide nada a jsDelivr y la página ejecuta gsap 3.13.0 con sus tres plugins;
 - las fotos de LÚMINA y las tres de `presets/MAREA-CLASS06.json` se **decodifican** y miden lo mismo que el original;
 - la ficha de un plato abre y cierra.
 

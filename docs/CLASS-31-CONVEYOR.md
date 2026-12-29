@@ -164,3 +164,9 @@ intacta. El scroll es nativo y no hay errores de JS.
   cenitales limpios. Con fotos que traen su vajilla, «Sin plato».
 - Los recortes de LÚMINA son los del carrusel de profundidad; sus nombres son los de la
   carta de demostración, no una sesión de fotos del restaurante.
+
+## 6. El parpadeo, encontrado y corregido (29/12/2026)
+
+Estaba anotado sin detalle. **Reproducido:** con cuatro platos o menos, el mismo plato sale dos veces en la cinta. Al irse una copia por la izquierda, la que estaba a la vista pasaba a pintarse en la pieza que venía de fuera de la pantalla, y el navegador podía enseñarla vacía un instante. Con dos platos le pasaba al del centro. Con los seis de la demostración no ocurre, y por eso costaba verlo.
+
+Ahora cada hueco de la cinta conserva su pieza mientras se ve, y la foto se pinta a la vez que la pieza. La prueba recorre la cinta entera con 4, 3 y 2 platos, en escritorio y en móvil: antes había hasta 3 saltos por recorrido; ahora, ninguno. En local, 52 de 52. **Falta verlo en un móvil de verdad.**
