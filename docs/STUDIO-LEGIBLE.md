@@ -24,6 +24,7 @@ A 1440, 390 y 320 px, en español y a 320 también en inglés: nada se corta, na
 
 ## Fallos que ya estaban y salieron al medir
 
+- **En la ficha del plato, la foto tapaba el formulario**: medía 524 px en una caja de 180. Mi prueba no lo vio al principio; lo vio la foto de antes y después. Ahora la prueba mira también eso.
 - Botones con letra crema sobre crema: «Ver idioma en la web», «Ver ficha del plato» y los «Probar…». No se leían.
 - Casillas montadas encima de su texto.
 - El plano de sala se salía 56 px en el móvil, con desplegables de 26 px.
@@ -39,6 +40,7 @@ Todos se arreglan **dentro de esta pieza**. Con ella apagada, el Studio sigue co
 
 - **La web del local no cambia.** Se compara elemento a elemento.
 - **Una pieza que llegue mañana con letra de 9 px sale legible**, sin hacer nada. Hay una prueba para eso.
+- **La muestra de «La entrada» no se toca**: enseña lo que verá el cliente. Las demás muestras van en su propia ventana y la pieza no entra.
 - **Se quita entero**: `RestaurantStudioLegible.off()`.
 - No toca textos, campos, botones ni datos. Lo que estás escribiendo no se pierde.
 - En reposo no trabaja. Al abrir una sección nueva repasa las hojas: entre 10 y 130 ms.
@@ -55,7 +57,7 @@ node --import ./tests/support/local-resources.mjs tests/studio-legible-e2e.mjs 3
 
 ## Límites, dichos claros
 
-- **Texto sobre foto:** no se puede medir así (unos 100 rótulos). Se han mirado a ojo.
+- **Texto sobre foto:** no se puede medir así. Quedan la ficha de Google y la tarjeta «Orbital Menu», sobre degradado. Se han mirado a ojo.
 - Un desplegable con una opción muy larga la recorta con puntos, como en cualquier web.
 - Con cuenta se ha medido en un laboratorio con datos inventados, no con un restaurante real.
 - No se ha probado en un iPhone de verdad.

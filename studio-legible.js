@@ -9,6 +9,8 @@
   'use strict';
   if(window.RestaurantStudioLegible)return;
   const ROOTS=':is(#studio,#restaurant-cloud-dialog,#pe-dialog,.mf-dialog)',SCALE=Object.freeze([13,16,18,22,28,36]),GREY='#5f5a52',PAPER=[236,230,218];
+  /* una muestra enseña lo que verá el cliente: se queda tal cual. Hoy, «La entrada»; las demás van en su propia ventana (iframe) y ahí no se entra. Con :where no cambia la fuerza de ninguna regla */
+  const MUESTRA=':not(:where(.le,.le *))';
   /* de cualquier tamaño a su paso de la escala; un párrafo se lee a 16; por encima de 32 es una cifra o un rótulo y se respeta */
   const snap=(px,body)=>{const k=px<=13?13:px<17?16:px<20?18:px<25?22:px<=32?28:px<=40?36:Math.round(px);return body&&k<16?16:k};
   const toPx=v=>{const m=/^(-?[\d.]+)(px|rem|em|%)$/.exec(v);if(m)return m[1]*(m[2]==='px'?1:m[2]==='rem'||m[2]==='em'?16:.16);return {'xx-small':9,'x-small':10,small:13,smaller:13,medium:16,large:18,larger:18,'x-large':24}[v]??null};
@@ -27,15 +29,17 @@
   const PSEUDO=/(::[\w-]+(?:\([^)]*\))?|:(?:before|after|first-line|first-letter))((?::[\w-]+)*)$/;
   const scoped=one=>{const m=PSEUDO.exec(one),tail=m?m[0]:'',base=(m?one.slice(0,m.index):one).trim();
     /* «.lista ::before» deja un hueco: es «cualquiera dentro» */
-    const b=!base||/[\s>+~]$/.test(base)?base+' *':base;return `${ROOTS} :is(${b})${tail},${ROOTS}:is(${b})${tail}`};
+    const b=!base||/[\s>+~]$/.test(base)?base+' *':base;return `${ROOTS} :is(${b})${MUESTRA}${tail},${ROOTS}:is(${b})${tail}`};
   const BODY=/(^|[\s>+~])(p|li|dd|td|blockquote)([.:[#][^\s>+~]*)?$/;
   /* lo último de un selector: si es algo que se pulsa, no baja de 44 px */
   const CONTROL=/(?:^|[\s>+~(,])(?:button|select|summary|input(?!\[type="?(?:checkbox|radio|range|file))|[\w-]*\.[\w-]*(?:btn|-select)[\w-]*)[^\s>+~]*$/;
   function rule(r){
     const s=r.style,groups=new Map(),raw=s.getPropertyValue('font-size'),px=raw?toPx(raw):null,pr=k=>s.getPropertyPriority(k)?'!important':'';
     const up=s.getPropertyValue('text-transform'),ls=s.getPropertyValue('letter-spacing'),col=s.getPropertyValue('color'),base=[];
-    if(up)base.push(`text-transform:${up==='uppercase'&&(px===null||px<=13)?'none':up}${pr('text-transform')}`);
-    if(ls){const v=/^(-?[\d.]+)(em|px)$/.exec(ls),wide=v&&(v[2]==='em'?+v[1]>.03:+v[1]>.5);base.push(`letter-spacing:${wide&&(px===null||px<=13)?'normal':ls}${pr('letter-spacing')}`)}
+    /* un tamaño que va con la pantalla (clamp, vw) es de un rótulo grande; la primera letra en mayúscula no es un texto en mayúsculas */
+    const small=(raw?px!==null&&px<=13:true)&&!/first-letter/.test(r.selectorText);
+    if(up)base.push(`text-transform:${up==='uppercase'&&small?'none':up}${pr('text-transform')}`);
+    if(ls){const v=/^(-?[\d.]+)(em|px)$/.exec(ls),wide=v&&(v[2]==='em'?+v[1]>.03:+v[1]>.5);base.push(`letter-spacing:${wide&&small?'normal':ls}${pr('letter-spacing')}`)}
     if(col)base.push(`color:${grey(col)||col}${pr('color')}`);
     /* un texto pequeño y además apagado: se queda en su tinta. A medias (de 0,4 a 0,95); lo escondido o lo que se mueve no se toca */
     const op=s.getPropertyValue('opacity');if(op&&raw&&px!==null&&px<=14&&+op>=.4&&+op<=.95&&!/disabled/.test(r.selectorText))base.push(`opacity:1${pr('opacity')}`);
@@ -82,6 +86,8 @@
     ${ROOTS} .cw-studio-actions button{min-width:max-content}
     ${ROOTS} .lrs-field:has(>.lrs-out)>span{padding-right:64px}
     ${ROOTS} textarea{min-height:96px}
+    /* la foto del plato se salía de su caja y tapaba el formulario */
+    ${ROOTS} .dish-media-preview{grid-template-rows:100%}
     /* botones de la cuenta sin estilo propio: el texto tocaba el borde */
     ${ROOTS} #restaurant-cloud-actions button:not([class]){padding:0 16px;margin-block:4px 10px}
     /* «footer» de la web pinta de negro: en «Mis fotos» quedaba una barra vacía */
