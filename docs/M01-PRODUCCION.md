@@ -15,6 +15,7 @@ Ficha M01 del documento madre de Food Studio (fase 1, «Cierre»), que vive fuer
 ## 1. Foto de hoy
 
 - **Portada de producción:** `https://restaurant-class20-review.vercel.app/` responde **200**, con el título «LÚMINA | Restaurante». *Verificado el 20/12, desde fuera y sin sesión; solo el estado HTTP y el título, no el contenido.* El 18/12 había dado 403.
+- **Corrección del 29/12:** la base de Producción **sí existe** desde el 21/12 y es distinta de la de ensayo. La línea siguiente era cierta el 20/12.
 - **Base de datos de Producción:** no existe. *Según el repo* (`docs/DOMINIOS-HOSTING.md`, 17/12). Solo hay sandbox: `rvkfzqdyjclfmnxwmuga` (`docs/FICHA-05-SERVIDOR.md`).
 - **Comercio, cocina, contacto, Connect y facturación:** apagados por defecto. Sin `COMMERCE_ENABLED=1` responden 503, y en Producción además exigen `COMMERCE_ALLOW_PRODUCTION=1` o `BILLING_ALLOW_PRODUCTION=1`. *Según el código:* `server/commerce-http.mjs` y `server/billing-http.mjs`.
 - **Studio con sesión** (editar, publicar, equipo, bandeja de cocina): solo funciona en Preview. *Según el código* (riesgo R0). En Producción solo puede funcionar la web pública de lectura.

@@ -14,11 +14,28 @@ export const movilEnabled=(e=process.env,id)=>moduleOn('STUDIO_MOVIL_TEST',id,e)
 /* Tu bodega desde el móvil: dormida aparte, con BODEGA_MOVIL_TEST=1, dentro del Studio móvil */
 export const bodegaMovilEnabled=(e=process.env,id)=>movilEnabled(e,id)&&moduleOn('BODEGA_MOVIL_TEST',id,e);
 /* Open Food Facts (base abierta, licencia ODbL). Solo viaja el código de barras: ni el local, ni la persona, ni la foto.
-   → la ficha sugerida, null si no está, o lanza si no contesta: «no está» y «no contesta» no son lo mismo y la página lo dice */
-export function offLookup({fetchImpl=globalThis.fetch,timeout=5000}={}){
+   → el producto tal cual, null si no está, o lanza si no contesta: «no está» y «no contesta» no son lo mismo y la página lo dice.
+   Piden un correo de contacto en cada consulta: OFF_CONTACT. Sin él, se va solo con el nombre */
+const OFF=['product_name','product_name_es','brands','quantity','categories_tags','labels_tags','generic_name','generic_name_es','origins'];
+export function offProduct({fetchImpl=globalThis.fetch,timeout=5000,contact=process.env.OFF_CONTACT}={}){
+  const agent='FoodStudio/1.0'+(/^[\w.+-]{1,64}@[\w.-]{3,100}$/.test(contact||'')?` (${contact})`:'');
   return async code=>{
-    const r=await fetchImpl(`https://world.openfoodfacts.org/api/v2/product/${code}?fields=product_name,product_name_es,brands,quantity,categories_tags,labels_tags,generic_name,generic_name_es,origins`,{headers:{'User-Agent':'FoodStudio/1.0',Accept:'application/json'},signal:AbortSignal.timeout(timeout),redirect:'follow'});
-    if(r.status===404)return null;if(!r.ok)throw new Error('off '+r.status);const d=await r.json();return d?.status===1||d?.status==='success'?fromOff(d.product):null;
+    const r=await fetchImpl(`https://world.openfoodfacts.org/api/v2/product/${code}?fields=${OFF.join(',')}`,{headers:{'User-Agent':agent,Accept:'application/json'},signal:AbortSignal.timeout(timeout),redirect:'follow'});
+    if(r.status===404)return null;if(!r.ok)throw new Error('off '+r.status);const d=await r.json(),p=d?.status===1||d?.status==='success'?d.product:null;
+    return p&&typeof p==='object'?Object.fromEntries(OFF.filter(k=>p[k]!=null).map(k=>[k,p[k]])):null;
+  };
+}
+/* → la ficha sugerida */
+export function offLookup(o){const ask=offProduct(o);return async code=>fromOff(await ask(code))}
+/* lo mismo, sin preguntar dos veces: su límite por minuto lo comparten todos los locales. Tabla: supabase/candidates/product_lookups.sql.
+   Sin la tabla, o si la base falla, se pregunta fuera como siempre: una ayuda no puede dejar a nadie sin escanear */
+export function savedLookup({rpc,ask=offProduct()}){
+  return async code=>{
+    const s=await rpc('product_lookup_open',{p_code:code}).catch(()=>null);
+    if(s?.hit)return fromOff(s.product);
+    let p;try{if(s&&!s.go)throw new Error('off límite');p=await ask(code)}catch(e){if(s?.old)return fromOff(s.old);throw e}
+    if(s)await rpc('product_lookup_save',{p_code:code,p_product:p}).catch(()=>null);
+    return fromOff(p);
   };
 }
 

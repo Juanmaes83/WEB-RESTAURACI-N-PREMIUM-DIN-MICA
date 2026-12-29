@@ -1,5 +1,7 @@
 # Relevo completo · Food Studio · 29/12/2026
 
+> **Lo que falta ya no se lleva aquí.** Está todo en [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md), que manda sobre este. Este queda como anexo: qué se hizo, módulo a módulo. Sus puntos 5, 6 y 10.2 son la foto del 29/12.
+
 Qué hemos hecho, cómo está todo hoy y qué falta para terminar el proyecto.
 
 - **Este documento es la foto del 29/12.** El que se mantiene al día y manda es [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
@@ -10,7 +12,7 @@ Qué hemos hecho, cómo está todo hoy y qué falta para terminar el proyecto.
 
 - **Food Studio** crea la web, la carta, el QR, los pedidos, las reservas y el club de un restaurante. El local lo cambia todo desde su Studio.
 - **Relevo del 29/12, tarde:** desde ahora ejecuta la otra cuenta. **Empieza por el punto 10:** ahí están la cola y el texto para pegar.
-- **Todo lo hecho está subido.** Queda una PR de código abierta, en borrador y de la otra cuenta: la #404 (envío de pedidos al TPV). La #407 (un fallo de Mis fotos en Safari) ya está en `main`.
+- **Todo lo hecho está subido.** En `main` desde el 29/12, con el sí de Juan: la #407 (un fallo de Mis fotos en Safari) y la #404 (envío de pedidos al TPV, apagado). La #410 quitó de una prueba de la carta un golpe de rueda de más en Safari.
 - **Casi todo lo que se puede construir sin decisiones de Juan está construido.** Pero casi todo está dormido.
 - **Hoy no se puede vender.** Faltan nombre, legal, cobro real y un primer local.
 - **El encendido por local ya está construido (29/12, con el «Sí, empieza» de Juan).** Un módulo se enciende en Producción solo en el local que nombre la lista `MODULES_BY_RESTAURANT`. La lista está vacía: no hay nada encendido. En `main` desde #402 (`cff9bb93`). Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
@@ -155,7 +157,7 @@ El primero está hecho, y del segundo solo queda el de permisos.
 | Tema | Cómo está |
 |---|---|
 | VeriFactu | Food Studio no emite facturas. Se eligió conectar con el TPV adaptado del local. No hay ninguno real conectado |
-| TPV | Devoluciones (#401) y parejas de productos (#403), en `main`. Envío de pedidos web (#404), en borrador. Todo con datos ficticios |
+| TPV | Devoluciones (#401) y parejas de productos (#403), en `main`. Envío de pedidos web (#404), en `main` y apagado. Ronda de reintentos y correo al dueño: hechos, apagados y sin programar. Todo con datos ficticios |
 | Factura o tique de lo pagado en la web | Sin resolver si el local no tiene un TPV que lo reciba |
 | Bodega desde el móvil | Construida y dormida. Falta probarla con unas 30 botellas, un iPhone y un Android |
 | Tarjeta de sellos, sorteo, ruleta y rasca y gana | Sin empezar. El libro de puntos ya existe |
@@ -285,9 +287,9 @@ Orden de Juan del 29/12: la otra cuenta sigue con todo lo que falta. La ventana 
 
 | Orden | Qué | Terminado cuando |
 |---|---|---|
-| 1 | **#404, enviar al TPV los pedidos de la web.** Ya usa `moduleOn`. Se paró por un fallo de «Mis fotos» en Safari, arreglado en la #407, que ya está en `main` con el sí de Juan del 29/12. Falta traer `main` a la #404 | En verde y en `main`, dormida |
+| 1 | **#404, enviar al TPV los pedidos de la web.** Hecho el 29/12: 119 comprobaciones en verde, en `main` (`472e9cca`) y apagado. Detrás va la ronda de reintentos y el correo al dueño, en `servidor/tpv-ronda`, con el sí de Juan al correo | La ronda, en verde y en `main`, apagada y sin programar |
 | 2 | **Lo que falte del ensayo de los cinco módulos** (10.3) | Cada módulo, probado con la sesión de un dueño |
-| 3 | **Guardar las respuestas de Open Food Facts.** Su límite lo comparten todos los locales. El contacto de empresa que piden lo da Juan | Una segunda lectura del mismo código no sale a la red |
+| 3 | **Guardar las respuestas de Open Food Facts.** Construido el 29/12, dentro de la bodega desde el móvil, que sigue dormida. Tope de 12 salidas por minuto entre todos los locales. Falta aplicar `product_lookups.sql` (preguntar antes) y el correo de contacto, que da Juan: variable `OFF_CONTACT` | Una segunda lectura del mismo código no sale a la red: probado, 11 comprobaciones |
 | 4 | **Dominio propio de un local.** La página no sabe de qué local es, porque lo lee de la dirección | Un dominio de prueba abre su local sin nada en la dirección |
 | 5 | **Quitar «ensayo» de las direcciones** de la tienda, los platos para montar y los alérgenos firmados | El cliente no ve esa palabra y todo sigue dormido |
 | 6 | **Tarjeta de sellos**, encima de `reward_moves`. No crear otro libro de puntos | Dormida, con el canje comprobado en el servidor |
@@ -295,12 +297,14 @@ Orden de Juan del 29/12: la otra cuenta sigue con todo lo que falta. La ventana 
 | 8 | **Recordatorio de reserva**, sin enviar nada de verdad | Probado con un envío simulado |
 | 9 | tesseract.js servido desde casa | El lector de cartas no pide nada a jsDelivr |
 
+**Producción después de cada fusión.** 29/12, 11:10 UTC, con la #404 y la #410: desplegada en `1732fda2` y sin `MODULES_BY_RESTAURANT`, así que ningún módulo dormido se enciende. Mirado en las variables de Vercel; la web pública no se ha recorrido.
+
 El 6 y el 7 salen del documento de repositorios de Juan. Código propio, no copiado. Antes de cada una, mirar qué existe.
 
 **B. Hay que preguntar a Juan antes**
 
 - Rehacer los permisos por persona en la base de ensayo. Preparado en `supabase/candidates/restaurant_project_roles_reviewed.up.sql`.
-- Aplicar en la base de ensayo la tabla de la #404, `pos_outbound.sql`.
+- Aplicar en la base de ensayo la tabla de la #404, `pos_outbound.sql`. Usar la versión que lleva la ronda, que añade dos columnas y tres funciones.
 - Encender cualquier módulo en Producción, y en qué local.
 - Cualquier cambio en la web pública, como servir las letras desde casa.
 - Cualquier migración de Producción.

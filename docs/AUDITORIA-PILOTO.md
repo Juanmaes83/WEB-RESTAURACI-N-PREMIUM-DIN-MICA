@@ -1,5 +1,7 @@
 # Auditoría de aceptación · 17/12/2026
 
+> **Anexo.** Lo que falta hoy está solo en [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).
+
 [Plan y evidencias](https://docs.google.com/document/d/1ivIPls2qXT_hgPzpilgNg4HEYGT1d4EaSzidJ5KOyvo/edit?tab=t.1hxp8xlzsy0h) · [Índice vivo en la PR 255](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/codex/dominios-01-02-ensayo/docs/ROADMAP-STUDIO.md)
 
 ### Restaurant Studio · Piloto comercial

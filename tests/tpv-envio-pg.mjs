@@ -8,7 +8,7 @@ import {pgSandbox} from './support/pg-sandbox.mjs';
 import {quotesService} from '../server/quotes.mjs';
 import {ordersService} from '../server/orders.mjs';
 import {posService} from '../server/pos.mjs';
-import {posOutService,afterPayment} from '../server/pos-out.mjs';
+import {posOutService,afterPayment,round} from '../server/pos-out.mjs';
 import {sign} from '../commerce/orders.mjs';
 import * as H from '../server/commerce-http.mjs';
 const projectModel=createRequire(import.meta.url)('../project-model.js');
@@ -136,5 +136,38 @@ await ok('ruta: dormida, solo el dueño, y el ensayo completo',async()=>{
   assert.equal(k.statusCode,200);assert.equal((await row(q.ref)).status,'sent');
   const id=Number((await row(o.ref)).id);await db.query(`update public.pos_out set status='doubt' where id=$1`,[id]);assert.equal((await call({action:'out-resolve',id,decision:'done'})).code,200);
   assert.equal((await call({action:'out-resolve',id:'x',decision:'done'})).code,422);assert.equal((await call({action:'out-set',enabled:false})).enabled,false);
+});
+/* ---- la ronda ---- */
+const mails=[];let mailOk=true;const mail=async a=>{mails.push(a);return {ok:mailOk}},soon=()=>db.exec(`update public.pos_out_settings set checked_at=null`),
+  go=(T,env={TPV_ENVIO_TEST:'1'},o={})=>round({rpc,mail,env,service:{adapters:{simulado:T},callMs:120},...o});
+await ok('ronda: reintenta con todo cerrado, y recoge un cobro que nunca llegó a la cola',async()=>{
+  await clean();const S=svc(till());await S.configure({enabled:true});const T=till(),o=await paid();await soon();const r=await go(T);assert.equal(T.of(o.ref).length,1);assert.deepEqual([r.locals,r.alerts,r.failed,mails.length],[2,0,0,0]);
+  assert.equal((await go(T)).locals,0,'no vuelve a un local recién mirado');assert.equal(JSON.stringify(r).includes(R1),false);
+});
+await ok('ronda: avisa una vez por problema y a su dueño; si el correo falla, lo intenta en la siguiente',async()=>{
+  const T=till(),o=await paid();T.mode='reject';mailOk=false;await soon();assert.equal((await go(T)).failed,1);assert.equal(mails.length,1);mailOk=true;await soon();assert.equal((await go(T)).alerts,1);
+  assert.deepEqual([mails[1].email,mails[1].name,mails[1].items.map(x=>[x.ref,x.waiting])],['1@example.invalid','Ficticio',[[o.ref,false]]]);assert.equal(JSON.stringify(mails).includes('Persona'),false);
+  await soon();await go(T);assert.equal(mails.length,2,'no repite');
+  const p=await paid();await soon();await go(T);assert.equal(mails.length,2,'como mucho uno por hora');await db.exec(`update public.pos_out_settings set alerted_at=now()-interval '2 hours'`);await soon();await go(T);assert.deepEqual(mails[2].items.map(x=>x.ref),[p.ref],'solo lo nuevo');
+});
+await ok('ronda: avisa de lo que espera más de media hora, y otra vez si acaba necesitando a una persona',async()=>{
+  await clean();await db.exec(`update public.pos_out_settings set alerted_at=null`);const T=till(),o=await paid();T.mode='down';mails.length=0;await soon();await go(T);assert.equal(mails.length,0,'un minuto no es un problema');
+  await db.exec(`update public.pos_out set created_at=now()-interval '40 minutes'`);await soon();await go(T);assert.deepEqual(mails.map(m=>m.items[0].waiting),[true]);
+  await db.exec(`update public.pos_out set created_at=now()-interval '25 hours'; update public.pos_out_settings set alerted_at=null`);await later();await soon();await go(T);assert.equal((await row(o.ref)).status,'stopped');assert.deepEqual(mails.map(m=>m.items[0].waiting),[true,false]);
+});
+await ok('ronda: un local que falla no para a los demás, dos a la vez no repiten y la que se corta sigue por donde iba',async()=>{
+  await clean();const T=till(),o=await paid();await soon();const bad=(f,a)=>f==='pos_out_sync'&&a.p_restaurant===R2?Promise.reject(new Error('x')):rpc(f,a);const r=await round({rpc:bad,mail,env:{TPV_ENVIO_TEST:'1'},service:{adapters:{simulado:T}}});assert.deepEqual([r.locals,r.failed,T.of(o.ref).length],[2,1,1]);
+  await soon();const [a,b]=await Promise.all([go(T),go(T)]);assert.equal(a.locals+b.locals,2);
+  await soon();let t=0;const cut=await go(T,{TPV_ENVIO_TEST:'1'},{now:()=>(t+=20000)});assert.equal(cut.locals,1);assert.equal((await go(T)).locals,1,'el que faltaba');
+});
+await ok('ronda: apagada no consulta nada; en Producción, solo los locales de la lista',async()=>{
+  const asked=[],spy=(f,a)=>{asked.push([f,a.p_only]);return rpc(f,a)};await soon();for(const env of [{},{VERCEL_ENV:'production',TPV_ENVIO_TEST:'1'}])assert.equal((await round({rpc:spy,mail,env})).locals,0);assert.deepEqual(asked,[]);
+  const r=await round({rpc:spy,mail,env:{VERCEL_ENV:'production',MODULES_BY_RESTAURANT:R2+':tpv-envio'}});assert.equal(r.locals,1);assert.deepEqual(asked[0],['pos_out_round',[R2]]);
+});
+await ok('ruta de la ronda: sin la clave no existe',async()=>{
+  const K='c'.repeat(40),get=async(headers,envs={})=>withEnv({COMMERCE_ENABLED:'1',VERCEL_ENV:'preview',TPV_ENVIO_TEST:'1',CRON_SECRET:K,...envs},async()=>{const r={setHeader(){},end(b){this.body=b}};await H.pos({method:'GET',url:'/api/pos?ronda=1',headers},r);return {code:r.statusCode,...JSON.parse(r.body)}});
+  H.setRpcFactory(()=>rpc);const sent=[];H.setOwnerMail(()=>async m=>{sent.push(m);return {ok:true}});await clean();await db.exec(`update public.pos_out_settings set checked_at=null,alerted_at=null,since=now()`);const o=await paid();await rpc('pos_out_sync',{p_restaurant:R1});await db.exec(`update public.pos_out set status='doubt'`);
+  assert.equal((await get({})).code,404);assert.equal((await get({authorization:'Bearer mala'})).code,404);assert.equal((await get({authorization:'Bearer '},{CRON_SECRET:''})).code,404);assert.equal(sent.length,0);
+  const r=await get({authorization:'Bearer '+K});assert.deepEqual([r.code,r.locals,r.alerts],[200,2,1]);assert.deepEqual([sent[0].to,sent[0].subject],['1@example.invalid','Un pedido sin confirmar en tu TPV · Ficticio']);assert.ok(sent[0].text.includes(o.ref));
 });
 console.log(`PASS envío al TPV (Postgres) · ${n}/${n}`);process.exit(0);

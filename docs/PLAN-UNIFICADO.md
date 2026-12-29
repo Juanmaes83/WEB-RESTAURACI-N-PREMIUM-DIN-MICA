@@ -1,5 +1,7 @@
 # Plan unificado · objetivos y relevo (actualizado el 22/12/2026)
 
+> **Anexo histórico.** Lo que falta está solo en [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).
+
 > **Para continuar con otra IA, empieza por [`HANDOFF-29-12.md`](HANDOFF-29-12.md)** (29/12: todo lo hecho y lo que falta) y sigue con [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
 >
 > **29/12, encendido por local:** **#402 fusionada** (`cff9bb93`) con la lista vacía ([`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md)). Producción comprobada después: portada bien y 32 módulos consultados, ninguno encendido.
