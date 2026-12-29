@@ -33,6 +33,7 @@
 | 11 | La cabecera del Studio dice «CLASS 05 · MOTION RESTAURANT BUILDER», y una pestaña, «Clase 5». Es jerga nuestra | Studio |
 | 12 | Textos pegados al borde de la tarjeta | Studio, «Hoy» |
 | 13 | La pestaña Motion se sale 105 px; platos, emplatado y anatomía, 4 px | Studio en móvil |
+| 14 | Sin conexión, varios botones no dicen nada: marcar o borrar un mensaje, y cambiar el día del resumen. En «Clientes» ya está arreglado (PR 421) | `studio-inbox.mjs` y `studio-summary.mjs` |
 
 ## Menores
 

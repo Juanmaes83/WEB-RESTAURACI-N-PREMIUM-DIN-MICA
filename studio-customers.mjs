@@ -20,8 +20,9 @@ export function reactivationText(tpl,row){return String(tpl||'').split('{nombre}
 export function toCsv(rows){return ['nombre;correo;telefono;pedidos;acepta_correo;desde',...rows.map(r=>[r.name,r.email,r.phone,r.orders,r.marketingEmail?'si':'no',String(r.since||'').slice(0,10)].map(csvCell).join(';'))].join('\n')}
 export function mount(panel,{token,projectId,fetchImpl=fetch}){
   if(!panel||panel.querySelector('[data-customers]'))return;
-  const call=async body=>{const r=await fetchImpl('/api/orders',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},body:JSON.stringify({restaurantId:projectId,action:'customers',...body})});
-    return {...await r.json().catch(()=>({})),status:r.status}};
+  /* sin conexión, o si ya se ha salido de la pantalla, contesta «no» en vez de fallar: cada botón tiene su aviso */
+  const call=async body=>{try{const r=await fetchImpl('/api/orders',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await token()},body:JSON.stringify({restaurantId:projectId,action:'customers',...body})});
+    return {...await r.json().catch(()=>({})),status:r.status}}catch{return {ok:false,status:0}}};
   const box=h('section',{class:'rs-bill rs-customers','data-customers':'1','aria-labelledby':'rs-customers-title'});
   const live=h('p',{class:'rs-bill__live',role:'status','aria-live':'polite'});
   const list=h('ul',{class:'rs-team__list'});

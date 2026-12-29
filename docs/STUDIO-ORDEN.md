@@ -30,7 +30,13 @@ Una pestaña nueva que nadie coloque sale en **«Sin colocar»**, y la prueba de
 
 `tests/studio-orden-e2e.mjs` lo repite en cada PR, también en el motor de Safari. Las pruebas de menú que ya existían no se han tocado.
 
-## Un arreglo que no va dormido
+## Tres arreglos que no van dormidos
+
+**El cargador** (`class4-runtime-guard.js`). Daba por lista una pieza que otro archivo todavía estaba bajando. Con la red lenta, la pestaña «Vídeo de tus platos» no salía hasta volver a abrir el Studio. Ahora espera a que llegue. La prueba nueva retrasa dos archivos y falla con el cargador de antes.
+
+**Clientes** (`studio-customers.mjs`). Salir mientras se abría dejaba un error sin recoger, y sin conexión «Buscar» y «Exportar» no decían nada.
+
+**Galería y Biblioteca.**
 
 «Galería» y «Biblioteca» se bajan al pulsarlas. Si mientras tanto pulsabas otra sección, al llegar se ponían encima. Arreglado en `class50-studio-gallery.js`.
 
