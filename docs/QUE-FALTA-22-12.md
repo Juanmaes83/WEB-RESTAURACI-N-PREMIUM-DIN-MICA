@@ -1,5 +1,7 @@
 # Qué falta para terminar Food Studio · lista cerrada (22/12/2026)
 
+> **Anexo.** Lo que falta hoy está solo en [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).
+
 > **Fecha corregida (auditoría de Muse, 22/12, 22:56):** este archivo se llamaba `QUE-FALTA-23-12.md` y decía «23/12». Todo es del 22/12. Detalle en [`ENSAYO-M04-M09-22-12.md`](ENSAYO-M04-M09-22-12.md).
 
 **Base:** `main` en `bb2ba76`, con #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09) fusionadas el 22/12 con el OK de Juan y la auditoría de Muse. Humo de `main` en verde en las dos fusiones. En el despliegue de Producción de `bb2ba76`, `m04-status` y `m09-status` responden 503 («local no habilitado en producción»): no se ve nada nuevo.

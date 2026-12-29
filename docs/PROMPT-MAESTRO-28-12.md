@@ -1,5 +1,7 @@
 # Documento único · Food Studio · 28/12/2026
 
+> **Desde el 29/12 el documento único es [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).** Ahí está todo lo que falta y manda sobre este. Este queda como anexo: fichas de cada pieza (punto 3), método, imágenes, aspecto e instalación (puntos 4 a 9). Sus listas de pendientes son historia.
+
 **Este es el único documento que hay que leer.** Recoge todo lo que está hecho y todo lo que falta: lotes, bloques, fases, piezas nuevas, método y reglas.
 
 - Los demás documentos son **anexos de detalle**. Si alguno choca con este, manda este.

@@ -1,5 +1,7 @@
 # Relevo completo · Food Studio · 29/12/2026
 
+> **Lo que falta ya no se lleva aquí.** Está todo en [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md), que manda sobre este. Este queda como anexo: qué se hizo, módulo a módulo. Sus puntos 5, 6 y 10.2 son la foto del 29/12.
+
 Qué hemos hecho, cómo está todo hoy y qué falta para terminar el proyecto.
 
 - **Este documento es la foto del 29/12.** El que se mantiene al día y manda es [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
