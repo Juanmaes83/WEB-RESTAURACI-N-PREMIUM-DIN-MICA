@@ -1,0 +1,88 @@
+name: Tarjeta de sellos
+
+# C5 (29/12/2026): la tarjeta de sellos en «Mi cuenta» y su lector en el Studio, dormida salvo SELLOS_TEST (nunca en Producción).
+# Ver docs/TARJETA-DE-SELLOS.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'sellos*.mjs'
+      - 'studio-sellos.mjs'
+      - 'sellos-ensayo.html'
+      - 'customer-account.mjs'
+      - 'studio-customers.mjs'
+      - 'studio-movil-lector.mjs'
+      - 'cuenta.html'
+      - 'dos-idiomas.js'
+      - 'commerce/sellos.mjs'
+      - 'server/sellos.mjs'
+      - 'supabase/candidates/club_borrado.sql'
+      - 'tests/sellos*.mjs'
+      - '.github/workflows/sellos.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  sellos:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: cuentas-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: sellos, pruebas: ''}
+          - {parte: cliente-y-local, maquina: ubuntu-24.04, motor: chromium, archivo: sellos-e2e, pruebas: cliente local dormida}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: sellos-e2e, pruebas: cliente local dormida}
+    name: sellos (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        if: matrix.archivo != 'sellos'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP y la base de pruebas (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        if: matrix.archivo != 'sellos'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install --with-deps ${{ matrix.motor }}
+      - name: Sellos · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/sellos
+        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sellos-${{ matrix.parte }}
+          path: tests/screenshots/sellos/
+          retention-days: 7

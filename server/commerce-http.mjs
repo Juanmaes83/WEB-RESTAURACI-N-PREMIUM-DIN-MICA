@@ -23,6 +23,7 @@ import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
 import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
+import {sellosService,sellosStatus} from './sellos.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
@@ -95,6 +96,7 @@ export async function quotes(req,res){
     if(p.body.action==='caja-status')return send(res,await cajaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
     if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
+    if(p.body.action==='sellos-status')return send(res,await sellosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
@@ -205,10 +207,13 @@ export async function orders(req,res){
       if(b.action==='me-update')return send(res,await c.update(user,b.patch||{}));
       if(b.action==='me-export')return send(res,await c.exportMine(user));
       if(b.action==='me-erase')return send(res,await c.erase(user,{confirm:b.confirm}));
+      const stamps=()=>sellosService({rpc:p.rpc,restaurantId:b.restaurantId,secret:env('TRACKING_SECRET')});   /* C5: dormida salvo SELLOS_TEST */
+      if(b.action==='me-sellos')return send(res,await stamps().mine(user));
       if(b.action==='customers'){
         if(!user)return send(res,{status:401,ok:false,reason:'session'});
         const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
         const actor={kind:'staff',userId:user.id,orgId:b.restaurantId,roles,mfaAt:user.aal==='aal2'?Date.now():null};
+        if(b.sellos){const s=stamps(),op={leer:s.read,poner:s.stamp,canjear:s.redeem}[b.sellos];return send(res,op?await op(actor,b.code):{status:422,ok:false,reason:'sellos'})}
         if(b.club)return send(res,await c.club(actor));
         if(b.reactivation)return send(res,await c.reactivation(actor,{days:b.days}));
         return send(res,await c.staffSearch(actor,b.q,{full:b.full===true}));

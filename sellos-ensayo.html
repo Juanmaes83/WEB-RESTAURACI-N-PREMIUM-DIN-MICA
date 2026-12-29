@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Tarjeta de sellos · ensayo</title>
+<link rel="stylesheet" href="./styles-restaurant-cloud-preview.css">
+<style>
+:root{color-scheme:dark;--bg:#080807;--fg:#f4efe6;--mute:#b9b1a3;--line:rgba(244,239,230,.16);--ok:#7bd88f;--bad:#ff8a7a}*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(34rem,100%);margin:0 auto;padding:1.25rem 1.25rem 2rem}#local{color-scheme:light}#local .rs-bill p{color:#3d382f}
+</style>
+</head>
+<body>
+<!-- C5 · ensayo de la tarjeta de sellos con datos FICTICIOS (29/12/2026). DORMIDO: solo si sellos-status responde encendido (SELLOS_TEST).
+     Arriba, «Mi cuenta» de verdad (customer-account.mjs). Abajo, el panel del local de verdad (studio-sellos.mjs). El servidor es de mentira y vive en esta página.
+     ?sellos=6 · ?meta=10 · ?color=1f6b4a · ?local=Nombre · ?hoy=1 (ya tiene el de hoy). «Pasar al día siguiente» deja poner otro sello -->
+<main id="app" hidden></main><main id="local" hidden></main><p id="gate" role="status" style="padding:24px;margin:0">…</p>
+<script>globalThis.__noAutoStart=true</script>
+<script src="./dos-idiomas.js"></script>
+<script type="module">
+const I=RestaurantIdiomas,ID='00000000-0000-4000-8000-00000000e005',g=document.getElementById('gate');
+I.add({'Esta página no está disponible.':'This page is not available.','El Studio del local':'The restaurant’s Studio','Pasar al día siguiente':'Skip to the next day','Ensayo con datos inventados. Arriba, lo que ve el cliente; aquí, lo que ve el local.':'Trial with made-up data. Above, what the customer sees; here, what the restaurant sees.','Copiar el código del cliente al lector':'Copy the customer’s code to the reader'});
+const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'sellos-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+if(!on){const s=()=>{g.textContent=I.t('Esta página no está disponible.')};s();I.onChange(s);document.documentElement.dataset.sellos='off'}
+else{
+  const {cardFrom,cardView,localDay,stampEvent,stampRules}=await import('./commerce/sellos.mjs'),q=new URLSearchParams(location.search),D=864e5,num=(k,d)=>{const n=Number(q.get(k));return q.has(k)&&Number.isInteger(n)&&n>=0&&n<60?n:d};let T=Date.now();
+  document.head.append(Object.assign(document.createElement('style'),{textContent:await fetch('./cuenta.html').then(r=>r.text()).then(s=>s.match(/<style>([\s\S]*?)<\/style>/)[1])}));
+  let config={brand:{name:q.get('local')||'Casa Aurora'},modules:{sellos:{enabled:true,goal:num('meta',10),prize:q.get('premio')||'un postre de la casa',prizeEn:'a homemade dessert',since:'2026-01-01'}}},n=0;
+  const moves=[],add=(ms,left='local')=>{const event=stampEvent(localDay(ms));if(moves.some(m=>m.event===event&&m.kind==='earn'))return false;moves.push({kind:'earn',event,points:1,rules:stampRules(card().goal,left),at:new Date(ms).toISOString(),expiresAt:new Date(ms+365*D).toISOString()});return true};
+  const card=()=>cardFrom(config),view=()=>cardView(moves,card(),T);for(let i=num('sellos',6),k=i;k>0;k--)add(T-(q.get('hoy')==='1'?k-1:k)*D);
+  const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'Content-Type':'application/json'}}),A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567',codes=new Map(),mint=()=>{let c='S';for(const v of crypto.getRandomValues(new Uint8Array(58)))c+=A[v&31];codes.set(c,{until:Date.now()+num('vale',300)*1000});return c};
+  const me={profile:{name:'Ana Ficticia',email:'ana@example.invalid',phone:''},consents:{},orders:[{ref:'R-7K2',totalMinor:8650,currency:'EUR',at:new Date(T-20*D).toISOString()}],club:{balance:236,valueMinor:1000,redeem:{points:100,valueMinor:500},moves:[]}};
+  const fake=async(u,o)=>{const b=o?.body?JSON.parse(o.body):{};(window.llamadas=window.llamadas||[]).push(b.sellos||b.action||u);await new Promise(r=>setTimeout(r,40));if(window.sinRed)throw new Error('red');
+    if(b.action==='sellos-status')return J({ok:true,enabled:true,ready:!!card(),name:config.brand.name,accent:'#'+(q.get('color')||'7a1f2b')});if(u.startsWith('/api/quotes'))return J({ok:true,enabled:false});
+    if(b.action==='me-sellos'){const c=mint();return J({ok:true,card:view(),code:c,until:new Date(codes.get(c).until).toISOString()})}
+    if(b.sellos){const c=codes.get(b.code);if(!c)return J({ok:false,reason:'code'},422);if(c.until<=Date.now())return J({ok:false,reason:'expired'},422);let x={};
+      if(b.sellos==='poner')x={added:add(T)};if(b.sellos==='canjear'){if(c.used)x={redeemed:false,repeat:true};else if(!view().rewards)return J({ok:false,reason:'balance',name:'Ana',card:view()},409);else{c.used=true;moves.push({kind:'redeem',event:'canje:'+ ++n,points:-view().goal,at:new Date(T).toISOString()});x={redeemed:true,repeat:false}}}
+      return J({ok:true,name:'Ana',card:view(),...x})}
+    return J({ok:true,me})};
+  const app=document.getElementById('app'),local=document.getElementById('local');g.hidden=true;app.hidden=local.hidden=false;sessionStorage.setItem('rs-customer-session','ana');
+  if(q.get('studio')!=='movil')window.RestaurantStudioConfig={get:p=>p.split('.').reduce((a,k)=>a?.[k],config),set:(p,v)=>{config.modules.sellos=v},patch(){}};
+  const E=(t,k,on)=>{const n=document.createElement(t),s=()=>{n.textContent=I.t(k)};s();I.onChange(s);if(on)n.onclick=on;return n},box=Object.assign(document.createElement('section'),{className:'rs-bill'}),row=document.createElement('p');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
+  const copy=E('button','Copiar el código del cliente al lector',()=>{const c=document.querySelector('.se-qr')?.dataset.code||'';const i=document.querySelector('[data-sl-codigo]');if(i)i.value=c}),next=E('button','Pasar al día siguiente',()=>{T+=D});next.dataset.manana=copy.dataset.copiar='';row.append(copy,next);
+  local.append(E('h2','El Studio del local'),E('p','Ensayo con datos inventados. Arriba, lo que ve el cliente; aquí, lo que ve el local.'),row,box);
+  const {start}=await import('./customer-account.mjs');await start({root:app,fetchImpl:fake,loc:{search:'?r='+ID,pathname:location.pathname,origin:location.origin,hash:''}});
+  await (await import('./studio-sellos.mjs')).mount(box,{now:()=>T,call:async b=>{const r=await fake('/api/orders',{body:JSON.stringify(b)});return {...await r.json(),status:r.status}}});
+  document.documentElement.dataset.sellos='awake';
+}
+</script>
+</body>
+</html>
