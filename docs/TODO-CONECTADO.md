@@ -19,7 +19,7 @@
 **El Studio** (`accesos-studio.js`). Un grupo «Tu negocio», justo detrás de «Efectos para tu web»:
 
 - «Tu web, conectada»: qué ve el comensal, qué falta y un botón que lleva a arreglarlo. También un buscador con todo lo que hay en Food Studio y dónde está.
-- Nueve secciones: Hoy, Pedidos y cobros, Reservas y espera, Mesa y QR, Clientes, Mensajes y opiniones, Fiestas, Envases, y Equipo y plan.
+- Nueve secciones: Hoy, Pedidos y cobros, Reservas y espera, Mesa y sala, Clientes y club, Mensajes y opiniones, Fiestas, Envases, y Equipo y plan.
 - Los bloques no se mueven ni se vuelven a crear: se filtra lo que se ve, así que nada pierde lo escrito. Un bloque nuevo que nadie haya colocado sigue saliendo en «Proyecto».
 
 Medido después: «Proyecto» baja de 15.008 a 730 px.
