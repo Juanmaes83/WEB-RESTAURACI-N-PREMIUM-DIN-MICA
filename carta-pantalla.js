@@ -23,7 +23,7 @@
     const M=o.modelo,yo=++serie,platos=M.flat,N=platos.length,ac=new root.AbortController(),sig={signal:ac.signal},quieto=()=>o.quieto===true||root.matchMedia('(prefers-reduced-motion: reduce)').matches,ahorra=()=>root.navigator.connection?.saveData===true;
     const node=el('section','cpt');node.id=o.id||'carta-pantalla';node.setAttribute('aria-label',t('La carta, plato a plato'));node.style.setProperty('--cpt-arriba',(o.arriba||0)+'px');
     const barra=el('div','cpt-barra'),fam=el('div','cpt-familias'),raya=el('i','cpt-raya'),rollo=el('div','cpt-rollo'),dicho=el('p','cpt-solo-voz'),lista=el('dialog','cpt-lista');fam.setAttribute('role','tablist');fam.setAttribute('aria-label',t('Familias'));raya.setAttribute('aria-hidden','true');dicho.setAttribute('role','status');rollo.tabIndex=0;rollo.setAttribute('role','group');rollo.setAttribute('aria-label',t('La carta, plato a plato'));
-    let actual=-1,destino=-1,asienta=0,alineada=false,muerto=false,movido=false,tocando=false;
+    let actual=-1,destino=-1,asienta=0,alineada=false,muerto=false,movido=false,tocando=false,intentos=0;
     const S=[],tabs=[];
     /* ── el clip de un plato ── */
     function prepara(i){
@@ -32,7 +32,7 @@
     }
     function monta(s){
       if(s.video||s.roto)return s.listo;const v=s.video=el('video','cpt-clip');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.preload='auto';v.disableRemotePlayback=true;
-      s.listo=new Promise(ok=>{const si=()=>ok(true),no=()=>{s.roto=true;ok(false)};v.addEventListener('canplay',si,{once:true});v.addEventListener('error',no,{once:true});
+      s.listo=new Promise(ok=>{const si=()=>ok(true),no=()=>{s.roto=true;ok(false);mando(s)/* el fallo puede llegar cuando ya nadie lo espera: el botón se quita igual */};v.addEventListener('canplay',si,{once:true});v.addEventListener('error',no,{once:true});
         Promise.resolve(s.clip).then(c=>{const l=[].concat(c||[]).filter(Boolean);if(!l.length)return no();if(l.length===1)v.src=l[0];else{for(const u of l){const q=el('source');q.src=u;q.type=/\.webm(\?|$)/.test(u)?'video/webm':'video/mp4';v.append(q)}v.lastChild.addEventListener('error',no,{once:true})}v.load()},no)});
       v.addEventListener('ended',()=>{s.hecho=true;s.nodo.dataset.hecho='1';mando(s)});for(const e of ['play','playing','pause','seeked'])v.addEventListener(e,()=>mando(s));s.media.append(v);return s.listo;
     }
@@ -96,7 +96,7 @@
     node.append(barra,rollo,mandos,dicho,lista);
     /* ── moverse ── */
     const alto=()=>rollo.clientHeight||1;
-    function ir(i,suave=true){if(!N)return;i=Math.max(0,Math.min(N-1,i));destino=i;prepara(i);rollo.scrollTo({top:S[i].nodo.offsetTop,behavior:suave&&!quieto()?'smooth':'instant'});if(!alineada&&node.isConnected)alinea(suave)}
+    function ir(i,suave=true){if(!N)return;i=Math.max(0,Math.min(N-1,i));destino=i;prepara(i);rollo.scrollTo({top:S[i].nodo.offsetTop,behavior:suave&&!quieto()?'smooth':'instant'});root.clearTimeout(asienta);asienta=root.setTimeout(quietoYa,900)/* si ya estaba allí no hay aviso de movimiento: se comprueba igual */;if(!alineada&&node.isConnected)alinea(suave)}
     function paso(d){const i=(destino>=0?destino:actual)+d;if(i<0||i>=N)return false;P.marca();ir(i);return true}
     const P=root.RestaurantPasoAPaso.crea({pausa:o.pausa||1100,paso:d=>ir((destino>=0?destino:actual)+d),puede:d=>{const i=(destino>=0?destino:actual)+d;return i>=0&&i<N}});
     function pon(i){
@@ -107,7 +107,7 @@
     const visible=()=>{const r=node.getBoundingClientRect();return r.top<root.innerHeight*.5&&r.bottom>root.innerHeight*.5};
     /* parado: si el navegador lo ha dejado a medias (un dedo que se levanta despacio), se encaja el plato más cercano */
     function quietoYa(){if(tocando){asienta=root.setTimeout(quietoYa,170);return}/* si iba camino de un plato y se ha atascado (un ordenador cargado tarda en pintar), sigue hacia él; no vuelve atrás */
-      const meta=destino>=0?destino:actual;if(N&&Math.abs(rollo.scrollTop-S[meta].nodo.offsetTop)>2){ir(meta);return}destino=-1;if(!alineada||!movido)return;if(o.hash!==false){const h='#'+ancla(S[actual].d);if(root.location.hash!==h)root.history.replaceState(root.history.state,'',h)}dicho.textContent=t('Plato {n} de {m}: {x}',{n:actual+1,m:N,x:S[actual].d.name})}
+      const meta=destino>=0?destino:actual;if(muerto||!N||meta<0)return;if(Math.abs(rollo.scrollTop-S[meta].nodo.offsetTop)>2&&intentos++<6){ir(meta);return}intentos=0;destino=-1;if(!alineada||!movido)return;if(o.hash!==false){const h='#'+ancla(S[actual].d);if(root.location.hash!==h)root.history.replaceState(root.history.state,'',h)}dicho.textContent=t('Plato {n} de {m}: {x}',{n:actual+1,m:N,x:S[actual].d.name})}
     /* al girar el móvil el navegador recorta el desplazamiento y avisa antes de decir que ha cambiado la altura: se vuelve al plato que se miraba */
     let altura=0;function recoloca(){if(muerto||actual<0)return;const era=alineada,i=destino>=0?destino:actual;altura=alto();rollo.scrollTo({top:S[i].nodo.offsetTop,behavior:'instant'});marcaRaya();if(era)alinea(false);coloca()}
     rollo.addEventListener('scroll',()=>{if(altura&&alto()!==altura)return recoloca();const y=rollo.scrollTop,h=alto();pon(Math.max(0,Math.min(N-1,Math.round(y/h))));root.clearTimeout(asienta);asienta=root.setTimeout(quietoYa,170)},{passive:true,...sig});
