@@ -1,7 +1,8 @@
 /* PRUEBAS CON RECURSOS LOCALES — sustituto reproducible de los CDN, SOLO para pruebas.
 
-   La web carga GSAP 3.13.0 (gsap, ScrollTrigger, Observer, Flip) de cdn.jsdelivr.net y
-   las fotos de LÚMINA y MAREA de d8j0ntlcm91z4.cloudfront.net. Si el entorno no llega a
+   Desde el 29/12/2026 la web lleva GSAP 3.13.0 en casa (vendor/gsap); lo de jsdelivr de
+   aquí abajo queda por si se prueba una versión anterior. Sigue pidiendo fuera las fotos
+   de LÚMINA y MAREA (d8j0ntlcm91z4.cloudfront.net) y las letras de Google. Si el entorno no llega a
    esos hosts, la prueba no mide el motor, mide la red. Este módulo, cargado ANTES de la
    prueba, intercepta esas peticiones en cada contexto de Playwright y responde con:
 

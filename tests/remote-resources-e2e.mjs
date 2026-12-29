@@ -6,8 +6,9 @@
      · recursos locales:   node --import ./tests/support/local-resources.mjs tests/remote-resources-e2e.mjs
      · contra una Preview: node tests/remote-resources-e2e.mjs --url https://…vercel.app/
 
-   1. los cuatro scripts de GSAP 3.13.0 responden 200 como JavaScript y la página ejecuta
-      gsap 3.13.0 con ScrollTrigger, Observer y Flip;
+   1. los cuatro scripts de GSAP 3.13.0 salen de casa (vendor/gsap, desde el 29/12/2026), son
+      los oficiales sin tocar, y la página ejecuta gsap 3.13.0 con ScrollTrigger, Observer y
+      Flip; a cdn.jsdelivr.net no se le pide nada;
    2. las fotos de LÚMINA que pinta la página se DECODIFICAN y miden lo que el original
       (tests/fixtures/remote-media/manifest.json): mismo encuadre y proporción;
    3. las tres fotos de MAREA de presets/MAREA-CLASS06.json, tras importar el preset;
@@ -19,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
 import {startServer} from './static-server.mjs';
 
@@ -53,15 +55,20 @@ try{
   const ctx=await browser.newContext({viewport:{width:1440,height:900}});
   const page=await ctx.newPage();
   const remote=[],errors=[];
-  page.on('response',r=>{const u=r.url();if(/cdn\.jsdelivr\.net|cloudfront\.net/.test(u))remote.push({u,status:r.status(),type:r.headers()['content-type']||''})});
+  page.on('response',r=>{const u=r.url();if(/cdn\.jsdelivr\.net|cloudfront\.net|\/vendor\/gsap\//.test(u))remote.push({u,status:r.status(),type:r.headers()['content-type']||''})});
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(BASE,{waitUntil:'load',timeout:60000});
   await page.waitForFunction(()=>window.gsap&&window.ScrollTrigger&&window.Observer&&window.Flip,null,{timeout:30000}).catch(()=>{});
 
   const g=await page.evaluate(()=>({v:window.gsap?.version||'',st:!!window.ScrollTrigger,ob:!!window.Observer,fl:!!window.Flip,triggers:window.ScrollTrigger?.getAll?.().length||0}));
-  const scripts=remote.filter(x=>/gsap@3\.13\.0\/dist\//.test(x.u));
+  const scripts=remote.filter(x=>x.u.startsWith(new URL('vendor/gsap/',BASE).href));
   const okScripts=['gsap','ScrollTrigger','Observer','Flip'].every(n=>scripts.some(x=>x.u.endsWith(`/${n}.min.js`)&&x.status===200&&/javascript/.test(x.type)));
   check('GSAP · los cuatro scripts responden 200 como JavaScript',okScripts,scripts.map(x=>`${base(x.u)} ${x.status}`).join(', '));
+  check('GSAP · a cdn.jsdelivr.net no se le pide nada',!remote.some(x=>/jsdelivr/.test(x.u)),remote.filter(x=>/jsdelivr/.test(x.u)).map(x=>x.u).join(' '));
+  /* huellas de gsap@3.13.0/dist en npm y en jsDelivr, comprobadas el 29/12/2026 */
+  const HUELLAS={gsap:'96c01b81f44a3290e2b4532f55e2c9534b2adc43273a19f3756b2cb41f0fd0b6',ScrollTrigger:'308219390e5e3b84cda0c481e70caa9820883ae10bda44e6e9a149a81aac4b3f',Observer:'697c7e96aef2efd71331981ce2f29c90238d3f14c4f04d15351d60d9be9b3e2e',Flip:'d2d2f30a8771f814c8002c0c868efe9810640f13a693647297cfd8430c069c79'};
+  const tocados=Object.entries(HUELLAS).filter(([n,h])=>{const t=fs.readFileSync(path.join(ROOT,`vendor/gsap/${n}.min.js`),'utf8').replace(/\r\n/g,'\n');return createHash('sha256').update(t).digest('hex')!==h||!/@license Copyright 2025, GreenSock/.test(t)}).map(([n])=>n);
+  check('GSAP · los cuatro archivos son los oficiales, sin tocar y con su aviso',!tocados.length,tocados.join());
   check('GSAP · la página ejecuta gsap 3.13.0 con ScrollTrigger, Observer y Flip',g.v==='3.13.0'&&g.st&&g.ob&&g.fl,`gsap ${g.v} · ScrollTrigger ${g.st} · Observer ${g.ob} · Flip ${g.fl} · ${g.triggers} disparadores`);
 
   /* LÚMINA: recorrer la página para que carguen las fotos perezosas y decodificarlas */
