@@ -10,14 +10,14 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 42 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 43 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
 | Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| 42 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| 43 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
@@ -94,7 +94,7 @@ Por orden y de una en una.
 | **C13** | En un local creado desde la plantilla MAREA, el inglés de un texto cambiado sigue siendo el de la plantilla. Avisar en el Studio de «traducción pendiente» | Visto el 29/12, tras V16 | El dueño sabe qué le falta por traducir |
 | **C14** | Repasar los textos de muestra que quedan en el código: «Demo académica», «después del sol», el teléfono de ejemplo y «prototipo educativo» | Visto el 29/12 | Ningún local puede publicar un texto de LÚMINA. Cambia la web: pide el sí |
 | **C15** | **Todo conectado. Construido y dormido** (29/12, `ACCESOS_TEST`). La web del local enlaza a sus servicios, y el Studio ordena el negocio en secciones. Ver [`TODO-CONECTADO.md`](TODO-CONECTADO.md) | Falta: tu visto bueno en la página de ensayo | Un comensal llega a todo lo que está listo, y vuelve |
-| **C22** | **Ordenar el Studio.** De 59 secciones sueltas a 6 zonas, con nombres que se entienden y una galería de efectos. Va antes que C16. Le siguen C23 (juntar parejas y usar todo el ancho) y C24 (textos por dentro) | Plan en [`PLAN-STUDIO.md`](PLAN-STUDIO.md). **Espera el visto bueno de Juan** | Las 59 a 3 pulsaciones o menos, el censo cuadra (no falta ni se repite nada) y sin jerga |
+| **C22** | **Ordenar el Studio. Fases 0 y 1 construidas y dormidas** (29/12, `STUDIO_ORDEN_TEST`; necesita C15). De 59 secciones sueltas a 6 zonas, con nombres que se entienden y una galería de efectos. Le siguen C23 (juntar parejas, usar todo el ancho y quién ve qué), C16 y C24 (textos por dentro) | Ver [`STUDIO-ORDEN.md`](STUDIO-ORDEN.md). Falta: que Juan lo vea en ensayo | Las 59 a 3 pulsaciones o menos, el censo cuadra (no falta ni se repite nada) y sin jerga |
 | **C16** | **Studio legible.** Una escala de letra, un gris que se lee y botones de 44 px. Hoy el 42 % de los textos mide menos de 12 px | Propuesto en [`AUDITORIA-REPOS-DISENO.md`](AUDITORIA-REPOS-DISENO.md). **Decide Juan** | Cero textos por debajo de 12 px y de 4,5 de contraste |
 | **C17** | **Tu marca en todas partes.** Los colores, el logo y la letra del local en reservar, espera, cuenta, tienda, sumiller, QR, sellos y envases. Es un servicio que se vende | Propuesto en el mismo documento. **Decide Juan** | Cada local se reconoce sin leer su nombre, y siempre se lee |
 | **C18** | Habilidad propia de diseño, con la medición como prueba automática | Propuesto. Va detrás de C16 y C17 | Una pieza con letra de 9 px no pasa |
