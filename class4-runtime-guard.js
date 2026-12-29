@@ -800,6 +800,19 @@ window.RestaurantLocal=Object.freeze({id(){
     })();
   }
 
+  /* Studio legible (C16, 29/12): una sola escala de letra, un gris que se lee y controles de 44 px en todo el Studio. DORMIDO: pregunta al abrir el Studio o la ventana de entrar
+     (STUDIO_LEGIBLE_TEST, nunca en Producción sin la lista). En localhost no se pregunta. La web del local no cambia. Ver docs/STUDIO-LEGIBLE.md */
+  let studioLegiblePromise=null;
+  const loadStudioLegible=()=>studioLegiblePromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'studio-legible-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok===true&&d.enabled===true)await script('studio-legible.js','studioLegibleRuntime');
+  })().catch(()=>{studioLegiblePromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioLegible()},true);
+  /* la ventana de entrar sale antes que el Studio */
+  if(new URLSearchParams(location.search).get('cloud')==='1')loadStudioLegible();
+
   /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda
      está elegida en Recuerdos o se abre el Studio, y solo si entrada-status responde encendido (ENTRADA_CUERDA_TEST, nunca en
      Producción). En localhost no se pregunta. Ver docs/LA-CUERDA-Y-LA-ENTRADA.md. */
