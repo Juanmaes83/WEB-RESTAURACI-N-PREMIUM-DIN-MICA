@@ -61,8 +61,9 @@ En este orden. **[J]** lo hace Juan. **[C]** lo hace Claude. **[J→C]** Juan de
 | **V12** | Seguridad: repositorio privado, renovar el acceso de paso de Vercel, protección de contraseñas filtradas en Supabase y revisar la aplicación externa autorizada el 17/12 | J | Los cuatro puntos, hechos |
 | **V13** | Licencias: preguntar por escrito a GSAP si nuestro uso está permitido, y confirmar o cambiar las fotos de ejemplo de LÚMINA | J | Hay respuesta escrita |
 | **V14** | Copia y restauración de Producción, ensayada con el local piloto | J→C | Se recupera un local sin tocar a otro |
+| **V15** | **La web de un local sale del servidor con la cabecera de la muestra:** título, descripción y vista previa dicen «LÚMINA», y pide a los buscadores que no la guarden. El navegador lo cambia después, pero WhatsApp y muchos buscadores leen lo primero. Visto el 22/12 y confirmado en el código el 29/12. De paso: secciones vacías que enseñan su título y botones «Reservar» del local sin comprobar | C lo construye, J dice sí | Al compartir el enlace de un local salen su nombre y su foto |
 
-**Qué se puede adelantar sin esperar:** V6 y V14 en la base de ensayo, y V4 y V9 en una Preview. Todo lo demás empieza por V1.
+**Qué se puede adelantar sin esperar:** V15 y, en una Preview, V4 y V9. V6 y V14, en la base de ensayo, cuando se pueda llegar a ella (J3). Lo demás empieza por V1.
 
 El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-LANZAMIENTO-23-12.md`](CHECKLIST-LANZAMIENTO-23-12.md).
 
@@ -174,7 +175,7 @@ Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Mu
 
 **V1 nombre → V2 y V3 legal → V5 local piloto → V6 publicar y retirar → V4 y V9 web comercial → V7 y V8 cobrar → módulos de uno en uno.**
 
-Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C1 a C12. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
+Mientras Juan resuelve V1, V2, V5 y J1, Claude termina C1 a C3, hace V15 dormida y sigue con C4 a C12. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
 
 ## 9. Reglas
 
@@ -197,7 +198,7 @@ Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C1 a C12. **Lo que hoy 
 1. Abrir `main` al día y leer este documento.
 2. Mirar en GitHub las PR abiertas.
 3. Decir a Juan en diez líneas cómo está todo.
-4. Seguir por el apartado 4.1.
+4. Seguir por C1 a C3, V15 y el resto del apartado 4.1.
 
 | Si necesitas… | Anexo |
 |---|---|
