@@ -90,6 +90,14 @@ await ok('devolución parcial online: se resta del neto y se muestra aparte; tab
   assert.equal((await P.summary({businessDate:'16/12'})).status,422);
 });
 
+await ok('la misma devolución anotada también en el TPV no se resta otra vez',async()=>{
+  const {secret}=await P.connect({source:'tpv:demo',rotate:true});
+  const raw=JSON.stringify({eventId:'D1',source:'tpv:demo',type:'refund',refundOf:'V2',restaurantId:'tpv-1',businessDate:D,currency:'EUR',lines:[{productId:'P1',qty:1,amount:500}],total:500});
+  assert.equal((await P.event(raw,await posSign(secret,raw))).ok,true);
+  const s=await P.summary({businessDate:D});
+  assert.deepEqual([s.salesMinor,s.refundsMinor,s.netMinor,s.refundCount],[7300,500,6800,1]);
+});
+
 await ok('ruta: /api/pos action summary solo para el dueño',async()=>{
   H.setRpcFactory(()=>rpc);H.setUserResolver(async a=>({'Bearer owner':{id:U.owner},'Bearer man':{id:U.man}})[a]||null);
   const call=async(body,headers={})=>{const keep={...process.env};Object.assign(process.env,{COMMERCE_ENABLED:'1',VERCEL_ENV:'preview'});

@@ -72,3 +72,12 @@ Los ids del TPV se traducen con una tabla por local (`mapping.products`, `mappin
 - Variables del propietario (solo Preview): `SQUARE_WEBHOOK_SIGNATURE_KEY` (Signature key de la suscripción) y `SQUARE_WEBHOOK_URL` (la URL exacta dada de alta en Square, que entra en la firma).
 - Prueba: `tests/square-56-pg.mjs` 4/4 (firma, solo COMPLETED, reenvíos, devolución, conciliación y resumen del día).
 - Límite: Square no manda las líneas en `payment.updated`; la venta entra como una línea «square:venta». El detalle por producto necesitará leer el pedido con la API de Orders (token de sandbox).
+
+## Qué pide VeriFactu a esta interfaz (29/12)
+
+Food Studio no emite facturas: las emite el TPV del local, que es quien debe estar adaptado y tener su declaración responsable.
+
+- **Hecho:** una venta que anotan la web y el TPV cuenta una vez, y su devolución también. Antes la devolución se restaba dos veces en el resumen del día: un pedido de 30 € devuelto dejaba −30 €. Por pedido manda el lado que más ha devuelto, igual que en «Tu semana».
+- **Falta: enviar al TPV los pedidos pagados en la web.** Hoy la interfaz solo recibe. Sin ese envío el TPV no puede emitir su tique. La base es `order_outbox` (FS11), que ya alimenta la cocina.
+- **Falta:** una pantalla para emparejar los productos de la carta con los del TPV, y el adaptador del TPV que use el local piloto, probado antes en su entorno de pruebas.
+- **Límite conocido:** el TPV debe mandar `orderRef` (la referencia del pedido web) en la venta. Sin ella no se sabe que son la misma y contaría dos veces.
