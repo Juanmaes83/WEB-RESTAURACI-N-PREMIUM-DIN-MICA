@@ -10,14 +10,14 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 41 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 42 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
 | Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| 41 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| 42 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
@@ -25,6 +25,7 @@
 
 **Abierto ahora en GitHub:**
 
+- **C15, todo conectado.** Dormido con `ACCESOS_TEST`. Ver [`TODO-CONECTADO.md`](TODO-CONECTADO.md).
 - **C5, la tarjeta de sellos.** Dormida con `SELLOS_TEST`. Ver [`TARJETA-DE-SELLOS.md`](TARJETA-DE-SELLOS.md).
 - **Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo` con todo encendido; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
 
@@ -92,6 +93,12 @@ Por orden y de una en una.
 | **C12** | Mirar cuánto tarda en arrancar `/api/pos`: una vez Vercel lo cortó | Visto el 29/12 | Se conoce la causa, o un TPV puede reintentar sin duplicar |
 | **C13** | En un local creado desde la plantilla MAREA, el inglés de un texto cambiado sigue siendo el de la plantilla. Avisar en el Studio de «traducción pendiente» | Visto el 29/12, tras V16 | El dueño sabe qué le falta por traducir |
 | **C14** | Repasar los textos de muestra que quedan en el código: «Demo académica», «después del sol», el teléfono de ejemplo y «prototipo educativo» | Visto el 29/12 | Ningún local puede publicar un texto de LÚMINA. Cambia la web: pide el sí |
+| **C15** | **Todo conectado. Construido y dormido** (29/12, `ACCESOS_TEST`). La web del local enlaza a sus servicios, y el Studio ordena el negocio en secciones. Ver [`TODO-CONECTADO.md`](TODO-CONECTADO.md) | Falta: tu visto bueno en la página de ensayo | Un comensal llega a todo lo que está listo, y vuelve |
+| **C16** | **Studio legible.** Una escala de letra, un gris que se lee y botones de 44 px. Hoy el 42 % de los textos mide menos de 12 px | Propuesto en [`AUDITORIA-REPOS-DISENO.md`](AUDITORIA-REPOS-DISENO.md). **Decide Juan** | Cero textos por debajo de 12 px y de 4,5 de contraste |
+| **C17** | **Tu marca en todas partes.** Los colores, el logo y la letra del local en reservar, espera, cuenta, tienda, sumiller, QR, sellos y envases. Es un servicio que se vende | Propuesto en el mismo documento. **Decide Juan** | Cada local se reconoce sin leer su nombre, y siempre se lee |
+| **C18** | Habilidad propia de diseño, con la medición como prueba automática | Propuesto. Va detrás de C16 y C17 | Una pieza con letra de 9 px no pasa |
+| **C19** | Manual de marca del local en una hoja A4 | Propuesto. Va con C17 | Se imprime bien |
+| **C20** | `opinion.html` se sale 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Página ya publicada: pide el sí | Cabe a 320 px |
 
 ### 4.2 Necesita el sí de Juan antes
 
@@ -124,7 +131,7 @@ Por orden y de una en una.
 
 | Claude puede seguir ya | Espera a Juan | Qué hace falta |
 |---|---|---|
-| C5 a C14, dormidas | Primera venta: V1, V7 a V10 | Nombre y dominio |
+| C5 a C19, dormidas | Primera venta: V1, V7 a V10 | Nombre y dominio |
 | V4 y V9, terminadas en una Preview | Publicar lo legal: V2, V3 | Titular, NIF, domicilio y contacto. Un abogado |
 | V6 y V14, ensayadas con una base en memoria | Probar en un local: V5 y casi todo el apartado 5 | Un local piloto |
 | Manual de una página para el local (V11) | Conector del TPV: J1 | Qué TPV y qué versión usan los dos locales |
@@ -192,7 +199,7 @@ Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Mu
 
 **V1 nombre → V2 y V3 legal → V5 local piloto → V6 publicar y retirar → V4 y V9 web comercial → V7 y V8 cobrar → módulos de uno en uno.**
 
-Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C5 a C14 y prepara V4 y V9 en una Preview. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
+Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C5 a C19 y prepara V4 y V9 en una Preview. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
 
 ## 9. Reglas
 

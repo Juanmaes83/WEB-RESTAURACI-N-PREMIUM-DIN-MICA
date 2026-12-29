@@ -736,6 +736,27 @@ window.RestaurantLocal=Object.freeze({id(){
   })().catch(()=>{labelArchiveStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadLabelArchiveStudio()},true);
 
+  /* Todo conectado (29/12): los servicios del local en su web y, en el Studio, las secciones del negocio por separado y el mapa de todo. DORMIDO: en la web
+     solo se descarga si la publicación dice que está encendido (sin eso no se pregunta nada); en el Studio pregunta al abrirlo (ACCESOS_TEST, nunca en
+     Producción sin la lista). En localhost no se pregunta. Ver docs/TODO-CONECTADO.md */
+  let accesosPromise=null,accesosStudioPromise=null;
+  /* otra pieza puede haber puesto ya dos-idiomas.js sin que haya terminado de cargar: se espera a que esté */
+  const accesosBase=async()=>{await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));await script('accesos-datos.js','accesosDataRuntime')};
+  const loadAccesos=()=>accesosPromise??=(async()=>{
+    await accesosBase();await script('accesos-web.js','accesosRuntime');
+  })().catch(e=>{accesosPromise=null;console.error('[progressive] accesos',e)});
+  const loadAccesosStudio=()=>accesosStudioPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'accesos-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await accesosBase();await script('accesos-studio.js','accesosStudioRuntime');
+  })().catch(()=>{accesosStudioPromise=null});
+  if(window.parent===window){
+    document.addEventListener('restaurant:config-applied',()=>{if(root.dataset.accesos==='on'&&root.dataset.restaurantId)loadAccesos()});
+    document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadAccesosStudio()},true);
+  }
+
   /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda
      está elegida en Recuerdos o se abre el Studio, y solo si entrada-status responde encendido (ENTRADA_CUERDA_TEST, nunca en
      Producción). En localhost no se pregunta. Ver docs/LA-CUERDA-Y-LA-ENTRADA.md. */
