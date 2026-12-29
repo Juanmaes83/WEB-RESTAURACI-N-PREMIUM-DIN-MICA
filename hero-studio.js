@@ -89,7 +89,13 @@
   let at=0;
   /* marcar cinco platos seguidos recarga la vista previa una vez, no cinco */
   let due=0;
-  function reload(){clearTimeout(due);const f=frame;if(f)due=setTimeout(()=>{if(f!==frame)return;at=Number(panel.querySelector('[data-hs-scrub]')?.value||0)/100;try{f.contentWindow.location.reload()}catch(e){}},220)}
+  function reload(){clearTimeout(due);const f=frame;if(f)due=setTimeout(()=>{if(f!==frame)return;at=Number(panel.querySelector('[data-hs-scrub]')?.value||0)/100;again(f)},220)}
+  /* se vuelve a pedir. La de antes deja de contar: si la nueva no llega, no se da por buena la vieja */
+  function again(f){try{f.contentWindow.heroPreview=null;f.contentWindow.location.reload()}catch(e){}watch(f)}
+  /* una vista previa que se queda por el camino (red lenta, petición colgada) se pide otra vez, dos como mucho */
+  let guard=0,tries=0;
+  function watch(f,first=false){clearTimeout(guard);if(first)tries=0;const wait=15000*(tries+1);
+    guard=setTimeout(()=>{if(f!==frame||inst()||panel.hidden){tries=0;return}if(tries<2){tries++;again(f)}},wait)}
   const inst=()=>{try{return frame?.contentWindow?.heroPreview?.instance||null}catch(e){return null}};
   function field(label,name,value,on,{area=false,max=60,hint=''}={}){
     const l=el('label','',label),i=el(area?'textarea':'input');if(!area)i.type='text';else i.rows=area===true?2:area;
@@ -226,7 +232,7 @@
     const stage=el('div','hs-stage');frame=el('iframe');frame.title=`Vista previa: ${HP.byKey[sel.hero].name}`;
     frame.src=`hero-portada.html?hero=${encodeURIComponent(sel.hero)}${sel.preset?`&preset=${encodeURIComponent(sel.preset)}`:''}`;
     frame.addEventListener('load',()=>{const f=frame;settle(f,sel);try{frame.contentWindow.addEventListener('scroll',()=>{const w=frame.contentWindow,d=w.document.documentElement,span=d.scrollHeight-w.innerHeight;if(span>0)range.value=String(Math.round(w.scrollY/span*100))},{passive:true})}catch(e){}});
-    stage.append(frame);box.append(tools,stage);sizeStage(stage);
+    stage.append(frame);box.append(tools,stage);sizeStage(stage);watch(frame,true);
     [vd,vm].forEach(x=>x.addEventListener('click',()=>{viewport=x.dataset.hsView;preview(chosen())}));
     range.addEventListener('input',()=>scrub(range.value/100));
     report(sel);

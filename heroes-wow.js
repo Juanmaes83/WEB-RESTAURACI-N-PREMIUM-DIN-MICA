@@ -180,7 +180,9 @@
           served:{x:lerp(-.4,.4,((i*3)%N+.5)/N),row:(i+1)%2},
           phase:r()*Math.PI*2,delay:r()*.12,spin:(r()-.5)*16,base:i/N*Math.PI*2};
       });
-      await Promise.all(st.items.map(it=>it.img.decode?it.img.decode().catch(()=>{}):null));
+      /* decode() puede no acabar nunca si la página no se está pintando (pestaña de fondo, marco fuera de la vista): basta con que la foto haya llegado */
+      const listo=i=>i.complete?null:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})});
+      await Promise.all(st.items.map(async({img})=>{await listo(img);if(img.decode)await Promise.race([img.decode().catch(()=>{}),new Promise(r=>setTimeout(r,600))])}));
     }
     function place(it,p,t,W,H){
       const unit=W<640?W*.27:Math.min(W*.18,H*.24);
