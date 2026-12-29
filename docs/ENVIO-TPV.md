@@ -39,11 +39,23 @@ Un adaptador en `ADAPTERS` (`server/pos-out.mjs`) con `send(job,{signal})` y, si
 ## Antes de encenderlo de verdad
 
 - Saber qué TPV y qué versión usa el local.
-- Un proceso programado. Hoy los reintentos los empujan los cobros, la bandeja de cocina abierta y el botón «Enviar ahora». Con todo cerrado, esperan.
-- Aviso fuera del Studio (correo o móvil) si algo se queda parado: hoy solo se ve en la pantalla.
+- Programar la ronda (ver abajo). Hasta entonces los reintentos los empujan los cobros, la bandeja de cocina abierta y el botón «Enviar ahora». Con todo cerrado, esperan, y no sale ningún correo.
+- Un remitente propio verificado en Resend (`RESEND_FROM`). Sin él, Resend solo entrega a la cuenta que lo creó.
 - Confirmar con el TPV cómo quiere el descuento, el IVA del reparto y las devoluciones parciales.
 - Que el TPV devuelva `orderRef` en su venta, para que cuente una vez (`docs/INTERFAZ-TPV-56.md`).
 - Aplicar la tabla, con autorización expresa.
+
+## La ronda: reintentos y correo con todo cerrado
+
+Está hecha, pero **nadie la llama**: no hay nada programado. `GET /api/pos?ronda=1` con `Authorization: Bearer <CRON_SECRET>` (32 caracteres o más). Sin la clave responde 404.
+
+- Pasa por los locales con el envío encendido, de uno en uno y empezando por el que lleva más sin mirar. Si se acaba el tiempo, los demás van primero en la siguiente.
+- Reintenta lo que toque. Recoge también un cobro que no llegó a entrar en la cola.
+- Escribe al dueño si un pedido necesita que lo mire, o si espera más de 30 minutos. Un aviso por problema y como mucho un correo por hora. Si el correo no sale, lo intenta en la siguiente.
+- El correo lleva la referencia y el importe. Ningún dato del cliente.
+- La respuesta solo lleva cuentas.
+
+Para encenderla, con permiso de Juan: poner `CRON_SECRET` en Vercel y añadir la tarea en `vercel.json`, cada 5 minutos. Vercel solo ejecuta esas tareas en Producción, y la frecuencia depende del plan contratado: hay que comprobarlo antes.
 
 ## Pruebas
 
