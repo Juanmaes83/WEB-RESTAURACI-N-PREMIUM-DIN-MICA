@@ -49,7 +49,7 @@ Studio → «Efectos para tu web» → **La casa abierta**. Se guarda en `module
 
 ## Qué se ha comprobado
 
-26 comprobaciones el 29/12, en local: 24 en Chromium y 2 en Chrome, que son las de los recorridos en vídeo. La página, el móvil y los recorridos se repiten en GitHub con el motor de Safari.
+27 comprobaciones el 29/12, en local: 25 en Chromium y 2 en Chrome, que son las de los recorridos en vídeo. La página, el móvil y los recorridos se repiten en GitHub con el motor de Safari.
 
 - La página de ensayo entera: entrar, pasar de sala, volver, la noche, el toldo y el horno.
 - Con teclado, sin movimiento, con ahorro de datos, sin vídeo y con una foto que no llega.
