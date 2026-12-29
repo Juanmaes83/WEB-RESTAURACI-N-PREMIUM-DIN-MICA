@@ -120,6 +120,8 @@ try{
   }
   await click('Activar en ensayo');
   await panel.getByText('Programada',{exact:true}).waitFor();
+  await click('Revisar participantes');
+  await panel.getByText('Sin entradas',{exact:true}).waitFor();
   await field('motivo').fill('Cambio de fecha');
   await click('Cancelar acción');
   await click('Archivar');

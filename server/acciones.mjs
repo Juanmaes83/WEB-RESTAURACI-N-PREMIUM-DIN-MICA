@@ -9,7 +9,8 @@ import {pricingFromSnapshot} from './quotes.mjs';
 
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const error=(status,reason)=>({status,ok:false,reason});
-const permisos={comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
+import {evaluarEntradas,condiciones} from '../commerce/acciones-reglas.mjs';
+const permisos={entradas:'manage',importar:'manage',moderar:'manage',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
 export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
@@ -17,6 +18,9 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
   if(typeof op!=='string'||!Object.hasOwn(permisos,op))return error(422,'op');
   if(op==='listar'&&cursor!=null&&!UUID.test(cursor))return error(422,'cursor');
   if(!['listar','crear'].includes(op)&&(typeof accionId!=='string'||!UUID.test(accionId)))return error(422,'id');
+  const revisionOn=process.env.VERCEL_ENV!=='production'&&process.env.ACCIONES_TEST==='1';
+  const gestionar=['entradas','importar','moderar'].includes(op);
+  if(gestionar&&!revisionOn)return error(404,'apagado');
   const write=permisos[op]!=='read';
   if(write){
     if(typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave))return error(422,'clave');
@@ -38,7 +42,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
   if(op==='listar'){
     const result=await call({op,cursor});
     if(!result.ok)return result;
-    return {...result,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
+    return {...result,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
   }
   const before=op==='crear'?null:await call({op:'ver',accionId});
   if(before&&!before.ok)return before;
@@ -65,6 +69,31 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
     return reason?error(422,reason):{...before,resultado:show(a),carta:publication.version};
   }
   const input={op,accionId,revision,clave,locationId,carta:publication.version};
+  if(gestionar){
+    if(Buffer.byteLength(JSON.stringify(body))>=32768)return error(413,'pagina');
+    const {offset=0,total,lote,filas,id,version,estado,motivo}=datos;
+    if(!Number.isSafeInteger(offset)||offset<0||offset>1000000)return error(422,'offset');
+    if(op==='entradas')input.datos={offset};
+    if(op==='importar'){
+      if(typeof lote!=='string'||!UUID.test(lote)||!Number.isInteger(total)||total<1||total>5000||
+        !Array.isArray(filas)||offset+filas.length>total)return error(422,'lote');
+      try{
+        const reglas=condiciones(datos.reglas);
+        const observaciones=evaluarEntradas(filas,before.resultado,reglas,ahora);
+        const fuente=filas[0].source;
+        if(fuente==='formulario'||filas.some(r=>r.source!==fuente))return error(422,'fuente');
+        input.datos={lote,total,offset,fuente,reglas,filas:observaciones};
+      }catch{return error(422,'datos')}
+    }
+    if(op==='moderar'){
+      if(typeof id!=='string'||!UUID.test(id)||!Number.isSafeInteger(version)||version<0||
+        !['valida','rechazada','revision'].includes(estado)||typeof motivo!=='string'||!motivo.trim()||
+        motivo.length>300||motivo.includes('\0'))return error(422,'decision');
+      input.datos={id,version,estado,motivo:motivo.trim()};
+    }
+    input.huella=createHash('sha256').update(JSON.stringify([accionId,revision,input.datos])).digest('hex');
+    return call(input);
+  }
   if(op==='crear'||op==='guardar'||op==='activar'){
     if(op==='guardar'&&datos.locationId!==locationId)return error(422,'sede');
     const source=op==='activar'?before.resultado:datos;

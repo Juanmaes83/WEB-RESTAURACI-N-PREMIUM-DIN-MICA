@@ -1,3 +1,4 @@
+import {participantes} from './studio-acciones-entradas.mjs';
 import {prepararFicha} from './studio-acciones-ficha.mjs';
 import {pieza,verificarPieza} from './commerce/acciones-redes.mjs';
 import {editorCupon} from './commerce/cupones-studio.mjs';
@@ -256,6 +257,9 @@ function editor(host,I,request,first,projectId){
         f.append(purpose,prepare);
       }
       const manage=site(a.locationId)?.gestionar;
+      if(page.revisionOn&&manage&&a.tipo!=='promo'&&['activa','programada','cerrada'].includes(a.estado))
+        box.append(participantes(I,(op,fields)=>window.RestaurantLocal.id()===projectId?
+          request(op,fields):Promise.resolve({ok:false}),a));
       const activate=button('Activar en ensayo',()=>run('activar',ref));
       if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
       if(manage&&editable)f.append(activate);
