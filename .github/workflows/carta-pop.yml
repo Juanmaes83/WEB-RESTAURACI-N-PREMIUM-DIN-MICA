@@ -37,7 +37,7 @@ jobs:
       matrix:
         include:
           - {parte: pop, pruebas: carta accesible studio publica}
-          - {parte: pieles-premium, pruebas: gourmet noir}
+          - {parte: pieles-premium, pruebas: gourmet noir atelier}
           - {parte: premium, pruebas: premium estudioPremium publicaPremium}
     name: carta-pop (${{ matrix.parte }})
     steps:

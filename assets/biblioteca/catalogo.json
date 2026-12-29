@@ -6214,6 +6214,107 @@
     "origen": "motor"
    }
   ],
+  "atelier": [
+   {
+    "id": "atelier-pared-ancha-marco-luz",
+    "es": "Pared de yeso de una galería, apaisada, con marco hondo de roble y fondo de lino, con la luz del cuadro encendida",
+    "en": "Plaster gallery wall, landscape, with a deep oak frame and linen backing, with the picture light on",
+    "file": "assets/biblioteca/atelier/pared-ancha-marco-luz.webp",
+    "sha256": "812f8b11d01c9bb465a853921e08866616554ee3d74a5b8d0f784183e0dcd7dc",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   },
+   {
+    "id": "atelier-pared-ancha-marco-penumbra",
+    "es": "Pared de yeso de una galería, apaisada, con marco hondo de roble y fondo de lino, en penumbra",
+    "en": "Plaster gallery wall, landscape, with a deep oak frame and linen backing, in the dark",
+    "file": "assets/biblioteca/atelier/pared-ancha-marco-penumbra.webp",
+    "sha256": "74dc1334c63562a6acc9d8d1da4c8a65ff8c405a129650fd9cfc85441f5968bf",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   },
+   {
+    "id": "atelier-pared-ancha-lisa-luz",
+    "es": "Pared de yeso de una galería, apaisada, sin marco, con la luz del cuadro encendida",
+    "en": "Plaster gallery wall, landscape, with no frame, with the picture light on",
+    "file": "assets/biblioteca/atelier/pared-ancha-lisa-luz.webp",
+    "sha256": "635e9ff929493f5607b935dbc4bd6fefa32ff9e6ca5ed4406d3afb98d070b06f",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   },
+   {
+    "id": "atelier-pared-ancha-lisa-penumbra",
+    "es": "Pared de yeso de una galería, apaisada, sin marco, en penumbra",
+    "en": "Plaster gallery wall, landscape, with no frame, in the dark",
+    "file": "assets/biblioteca/atelier/pared-ancha-lisa-penumbra.webp",
+    "sha256": "cadb0cd248f87911abb5c901017652c56040ca244db241a9c3f61c2f806cc3c5",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   },
+   {
+    "id": "atelier-pared-alta-marco-luz",
+    "es": "Pared de yeso de una galería, vertical, con marco hondo de roble y fondo de lino, con la luz del cuadro encendida",
+    "en": "Plaster gallery wall, portrait, with a deep oak frame and linen backing, with the picture light on",
+    "file": "assets/biblioteca/atelier/pared-alta-marco-luz.webp",
+    "sha256": "8a3832c28d4b44da47913fa9200de4548467262e6ec7dc5dc309bd6f9b806115",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   },
+   {
+    "id": "atelier-pared-alta-marco-penumbra",
+    "es": "Pared de yeso de una galería, vertical, con marco hondo de roble y fondo de lino, en penumbra",
+    "en": "Plaster gallery wall, portrait, with a deep oak frame and linen backing, in the dark",
+    "file": "assets/biblioteca/atelier/pared-alta-marco-penumbra.webp",
+    "sha256": "9a53e5c73700fe108917c77005db5459a3e013ffb8fa0c7548841b128853af42",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   },
+   {
+    "id": "atelier-pared-alta-lisa-luz",
+    "es": "Pared de yeso de una galería, vertical, sin marco, con la luz del cuadro encendida",
+    "en": "Plaster gallery wall, portrait, with no frame, with the picture light on",
+    "file": "assets/biblioteca/atelier/pared-alta-lisa-luz.webp",
+    "sha256": "bd7591b55930e06b2e5bc2df89af73b6ebc378d8b201056bbc3d6382dae34548",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   },
+   {
+    "id": "atelier-pared-alta-lisa-penumbra",
+    "es": "Pared de yeso de una galería, vertical, sin marco, en penumbra",
+    "en": "Plaster gallery wall, portrait, with no frame, in the dark",
+    "file": "assets/biblioteca/atelier/pared-alta-lisa-penumbra.webp",
+    "sha256": "00cbaadb99be0282048c08086da9699370adfc03070ecad3f66b0087aeb34d7e",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   },
+   {
+    "id": "atelier-marco",
+    "es": "El marco de la galería, vacío y encendido",
+    "en": "The empty gallery frame, lit",
+    "file": "assets/biblioteca/atelier/marco.webp",
+    "sha256": "15d94e682820bb3aeba0194093880ded5dc8e49b56ac4d58495e81f1ebcacfe8",
+    "origen": "biblioteca",
+    "job": "tools/atelier.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/atelier/PROVENANCE.md"
+   }
+  ],
   "caja-pedido": [
    {
     "id": "caja-pedido-00",

@@ -1,17 +1,19 @@
-/* Carta Viva · pieles premium (26/12/2026): Editorial Gourmet y Cine Noir.
+/* Carta Viva · pieles premium (26/12/2026): Editorial Gourmet y Cine Noir. Desde el 29/12, también Atelier.
    Mismo motor que la pop (carta-pop.js lleva la carta, el foco, los gestos y el tiempo `p`); aquí solo cambia CÓMO se revela el plato.
 
    · Editorial Gourmet: el nombre crece sobre la piedra, la luz lo recorre y dentro de sus letras aparece el plato; las letras se
      abren, la foto pasa de desenfoque a foco y el nombre baja a pie de foto. Siguiente plato: fundido cruzado.
    · Cine Noir: todo se apaga menos un foco; el nombre proyecta sus rayos, primero se ve el contorno del plato a contraluz y después
      la luz lo encuentra, con humo. Siguiente plato: fundido a negro breve.
+   · Atelier: una galería en penumbra. El nombre cruza la pared en grande; se enciende la luz del cuadro, el plato aparece dentro de
+     su marco y el nombre baja a su cartela. Siguiente plato: se apaga la luz, se camina a lo largo de la pared y se enciende otra.
    Nada rebota ni parpadea. Sin trama, estrellas, bocadillos ni onomatopeyas. El desenfoque son copias ya difuminadas que se
    funden entre sí (sin filtros por fotograma y sin ctx.filter, que Safari no tiene). No es vídeo. Ver docs/CARTA-POP-ART-VIVA.md */
 (function(root){
   'use strict';
   if(root.CartaVivaPremium)return;
   const doc=root.document;
-  const DUR={gourmet:{open:2100,close:950,swapOut:1,swapIn:1500},noir:{open:2500,close:1000,swapOut:420,swapIn:1700}};
+  const DUR={gourmet:{open:2100,close:950,swapOut:1,swapIn:1500},noir:{open:2500,close:1000,swapOut:420,swapIn:1700},atelier:{open:2300,close:1000,swapOut:1,swapIn:2000}};
   /* al pasar de plato la escena ya está puesta: se entra después del nombre en grande */
   const HOLD=.44;
   const mk=(w,h)=>{const c=doc.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
@@ -54,13 +56,18 @@
     const front=mk(W,H),f=cx(front);f.drawImage(photo,0,0);f.globalCompositeOperation='destination-in';f.translate(W/2,H*.5);f.scale(1,h/w);const gr=f.createRadialGradient(0,0,w*.1,0,0,w*.36);gr.addColorStop(0,'#000');gr.addColorStop(.55,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,0)');f.fillStyle=gr;f.fillRect(-W,-W*2,W*2,W*4);
     return {photo,front,soft1:soften(photo,9),soft2:soften(photo,30),shade:soften(tint(noir?'#000':'#1b1e1c'),noir?22:18),dark:noir?tint('#070403'):null,rim,gloss,w:W,h:H,pad,opaque};
   }
-  const fit=(k,g)=>{const wide=g.W>=900,cw=k.w-k.pad*2,ch=k.h-k.pad*2;return Math.min(g.aw*(wide?.94:1.08)/cw,g.ah*(wide?.86:.88)/ch)};
+  /* la pared: imágenes propias (tools/atelier.blender.py). `f` = lado del marco y `x`,`y` = su centro, en partes del ancho y del alto; `hueco` = fondo de lino en partes del marco */
+  const PARED={dir:'assets/biblioteca/atelier/',hueco:.948,ancha:{w:3328,h:1792,f:1/5.2,x:.38,y:.5},alta:{w:1408,h:2560,f:1/2.2,x:.5,y:.25}};
+  const lado=g=>innerHeight<=560&&innerWidth>innerHeight?Math.min(g.aw*.9,g.ah*.72):g.W>=900?Math.min(g.aw*.94,g.ah*.8):Math.min(g.aw*.96,g.ah*.86,g.W*.74);/* tumbado deja sitio a la lámpara; en vertical, a las flechas */
+  const fit=(k,g,skin)=>{if(skin==='atelier'){const L=lado(g)*PARED.hueco*(k.opaque?.86:.8);return Math.min(L/(k.w-k.pad*2),L/(k.h-k.pad*2))}
+    const wide=g.W>=900,cw=k.w-k.pad*2,ch=k.h-k.pad*2;return Math.min(g.aw*(wide?.94:1.08)/cw,g.ah*(wide?.86:.88)/ch)};
 
   /* capas de la escena; las de la pop se quedan sin usar y ocultas por la hoja de estilo */
   function scene(N){
+    N.salas=[];for(let i=0;i<2;i++){const s=doc.createElement('div'),m=['penumbra','luz'].map(()=>{const im=new Image();im.alt='';im.decoding='async';s.append(im);return im});s.className='cv-sala';s.hidden=true;N.salas.push({n:s,m,k:''})}
     const el=(c,html,tag='div')=>{const n=doc.createElement(tag);n.className=c;if(html)n.innerHTML=html;return n};
     N.light=el('cv-light','<i></i><i></i><i></i><i></i>');N.beam=el('cv-beam','<i></i><i></i>');N.pool=el('cv-pool');N.ghost=el('cv-ghost','','canvas');N.smoke=el('cv-smoke','','canvas');
-    N.bg.after(N.light,N.beam,N.pool);N.dish.before(N.ghost);N.dish.after(N.smoke);
+    N.bg.after(N.salas[0].n,N.salas[1].n,N.light,N.beam,N.pool);N.dish.before(N.ghost);N.dish.after(N.smoke);
     const cv=c=>el(c,'','canvas');N.refl=cv('cv-refl');N.soft2=cv('cv-soft');N.soft1=cv('cv-soft');N.dark=cv('cv-dark');N.rim=cv('cv-rim');N.band=el('cv-band');N.gloss=cv('cv-gloss');N.band.append(N.gloss);
     N.dish.replaceChildren(N.shade,N.refl,N.soft2,N.soft1,N.photo,N.front,N.dark,N.rim,N.band);
   }
@@ -71,7 +78,8 @@
   }
   /* fundido cruzado (solo gourmet): el plato que se va queda de fantasma mientras entra el siguiente */
   function ghost({Z,N,st}){
-    if(st.skin!=='gourmet')return false;
+    if(st.skin!=='gourmet'&&st.skin!=='atelier')return false;
+    if(st.skin==='atelier'){N.salas.reverse();Z.paseo=true}
     const g=Z.g;if(Z.sticker&&g?.dw){const c=N.ghost;c.width=N.photo.width;c.height=N.photo.height;const x=c.getContext('2d');x.globalAlpha=.3;x.drawImage(N.shade,g.dw*0,c.height*.05,c.width,c.height);x.globalAlpha=1;x.drawImage(N.photo,0,0);
       Object.assign(c.style,{width:g.dw+'px',height:g.dh+'px',left:g.cx-g.dw/2+'px',top:g.cy-g.dh/2+'px'});c.dataset.on='1'}
     return true;
@@ -111,6 +119,7 @@
     const {Z,N,D,st,calm,U}=X,{clamp,mix,seg,io,out}=U,g=Z.g,d=Z.d;if(!g||!d)return;
     const p=Z.p,quiet=calm(),noir=st.skin==='noir',t=now/1000,amp=st.intensity?1:.5,only=d.textOnly,S=(n,k,v)=>{n.style[k]=v};
     if(Z.readyAt)Z.ready=clamp((now-Z.readyAt)/(quiet?200:800));
+    if(st.skin==='atelier')return atelier(now,X);
     const lum=1-Z.out,settled=p>=1&&Z.out===0,mx=quiet?0:Z.mx*amp,my=quiet?0:Z.my*amp,cap=quiet?p:seg(p,only?.5:.7,only?.78:.92);
     /* fondo, luz y barra */
     S(N.bg,'opacity',quiet||Z.hold?quiet?p:1:io(seg(p,0,noir?.24:.2)));
@@ -175,6 +184,37 @@
     if(N.ghost.dataset.on){const o=1-seg(p,HOLD,.7);S(N.ghost,'opacity',o);if(o<=0||!Z.hold&&p<1)delete N.ghost.dataset.on}
     /* una foto enmarcada es papel: no echa vapor */
     smoke(X,t,quiet||!noir&&(only||Z.sticker?.opaque)?0:(Z.hold?1:seg(p,noir?.1:.72,noir?.5:1))*(noir?mix(.55,1,1-Z.out):lum));
+  }
+  /* ── Atelier ── */
+  function cuelga(s,g,only){
+    const t=g.W>=900||g.W>g.H?'ancha':'alta',k=t+(only?'-lisa':'-marco'),I=PARED[t],e=lado(g)/(I.f*I.w);
+    if(s.k!==k){s.k=k;['penumbra','luz'].forEach((l,i)=>{s.m[i].src=`${PARED.dir}pared-${t}-${only?'lisa':'marco'}-${l}.webp`})}
+    /* si la pantalla es muy ancha o muy alta, la pared crece desde el marco hasta taparla */
+    const cx=g.cx,cy=g.cy,z=only?Math.max(e,cx/(I.x*I.w),(g.W-cx)/((1-I.x)*I.w),cy/(I.y*I.h),(g.H-cy)/((1-I.y)*I.h)):e;
+    s.n.dataset.corta=cy+(1-I.y)*I.h*z<g.H?'1':'';
+    for(const m of s.m){m.style.width=I.w*z+'px';m.style.height=I.h*z+'px';m.style.left=cx-I.x*I.w*z+'px';m.style.top=cy-I.y*I.h*z+'px'}
+  }
+  function atelier(now,X){
+    const {Z,N,D,st,calm,U}=X,{mix,seg,io,out}=U,g=Z.g,d=Z.d,p=Z.p,quiet=calm(),amp=st.intensity?1:.6,only=d.textOnly,S=(n,k,v)=>{n.style[k]=v},lum=1-Z.out,settled=p>=1&&Z.out===0;
+    const [A,B]=N.salas,paseo=Z.hold&&Z.paseo&&!quiet,q=paseo?io(seg(p,HOLD+.05,.8)):1,dir=Z.dir||1,dx=paseo?dir*(1-q)*g.W:0,mx=quiet?0:Z.mx*amp,my=quiet?0:Z.my*amp;
+    if(!Z.hold)Z.paseo=false;
+    cuelga(A,g,only);A.n.hidden=false;B.n.hidden=!paseo||q>=1;
+    S(N.bg,'opacity',quiet?p:Z.hold?1:seg(p,0,.4));S(A.n,'opacity',quiet?p:Z.hold?1:seg(p,0,.4));S(A.n,'transform',`translate3d(${dx+Z.drag*.4}px,0,0)`);
+    const luz=quiet?1:Z.hold?paseo?io(seg(p,.74,.96)):1:io(seg(p,.44,.72));S(A.m[1],'opacity',luz);
+    if(!B.n.hidden){S(B.n,'opacity',1);S(B.n,'transform',`translate3d(${dx-dir*g.W}px,0,0)`);S(B.m[1],'opacity',1-io(seg(p,HOLD,HOLD+.12)))}
+    if(N.ghost.dataset.on){const s=paseo&&q<1;S(N.ghost,'opacity',s?1-.35*io(seg(p,HOLD,HOLD+.12)):0);S(N.ghost,'transform',`translate3d(${dx-dir*g.W}px,0,0)`);if(!s)delete N.ghost.dataset.on}
+    const cap=quiet?p:Z.hold?io(seg(p,.8,.98)):0,carta=(quiet?p:out(seg(p,.8,1)))*lum;
+    S(N.top,'opacity',quiet?p:Z.hold?1:seg(p,.24,.46));D.style.setProperty('--ar',quiet?p:seg(p,.8,1));S(N.sheet,'opacity',carta);S(N.sheet,'transform',quiet?'none':`translateY(${(1-carta)*8}px)`);
+    /* el nombre: de su fila, en grande sobre la pared a oscuras, y de ahí a su cartela. Son siempre las mismas letras. */
+    const fly=!quiet&&!Z.hold&&p<1,ks=Math.min(2.2,Math.min(g.aw,g.W*.9)*.94/g.nw,g.ah*.6/g.nh),a=io(seg(p,0,only?.5:.3)),b=only?1:io(seg(p,.46,.8)),X1=g.cx-g.nw*ks/2,Y1=g.cy-g.nh*ks/2;
+    S(N.a,'opacity',fly?1:0);S(N.name,'opacity',settled?1:fly?0:cap*lum);S(N.name,'transform','none');
+    if(fly){const s=only?mix(g.row.k,1,a):mix(mix(g.row.k,ks,a),1,b),x=only?mix(g.row.x,g.nx,a):mix(mix(g.row.x,X1,a),g.nx,b),y=only?mix(g.row.y,g.ny,a):mix(mix(g.row.y,Y1,a),g.ny,b);S(N.a,'transform',`translate(${x-g.nx}px,${y-g.ny}px) scale(${s})`)}
+    /* el plato, dentro del marco: aparece con la luz y no se le cambia el color */
+    if(Z.sticker&&g.dw){
+      const r=quiet?p*Z.ready:Z.ready,v=quiet?1:Z.hold&&paseo?1:Z.hold?seg(p,HOLD,.8):io(seg(p,.5,.76)),foco=quiet||Z.hold?1:io(seg(p,.58,.82));
+      S(N.dish,'opacity',r*lum*v*(paseo?mix(.65,1,luz):1));S(N.dish,'transform',`translate3d(${dx+mx*3+Z.drag*.4}px,${my*2.4}px,0) scale(${quiet?1:mix(1.03,1,foco)})`);
+      S(N.soft1,'opacity',1-foco);S(N.photo,'opacity',foco);S(N.front,'opacity',0);S(N.shade,'opacity',.62);S(N.shade,'transform',`translate3d(${-g.dw*.012-mx*5}px,${g.dh*.05-my*3}px,0)`);
+    }else S(N.dish,'opacity',0);
   }
   root.CartaVivaPremium=Object.freeze({DUR,HOLD,bake,fit,scene,fill,ghost,paint});
 })(window);
