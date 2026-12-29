@@ -85,3 +85,20 @@ La lista solo abre la puerta. Para un local de verdad hacen falta, por orden:
 - las acciones del otro local dan 404 y no llegan a la base;
 - los seis cerrados no se abren ni nombrándolos;
 - en el navegador, dos webs iguales: una enseña la Carta Viva y la otra se queda con la suya.
+
+## Ensayo en Preview (29/12/2026)
+
+Con dos locales ficticios de la base de ensayo. La lista de esa Preview nombraba solo a Casa Marina, con `carta-pop`, `sala` y `caja`. Ningún `X_TEST` puesto en la rama, salvo el de las reservas de ensayo, que vale para todas las Preview.
+
+| Se preguntó | Casa Marina (en la lista) | Casa Aurora (fuera de la lista) |
+|---|---|---|
+| Carta Viva, sala y caja | encendidos | apagados |
+| Bol, Katana, portadas, espera, QR y reservas | apagados | apagados |
+| Taller, hoja de visita, portada comercial y servicios | apagados | apagados |
+| Web publicada | se ve la Carta Viva | se ve la carta de siempre |
+
+Lo que este ensayo **no** demuestra:
+
+- Casa Aurora no tiene elegida la Carta Viva en su Studio, así que su web se vería igual con el módulo encendido. El caso de dos webs iguales, una encendida y otra no, solo está probado en `tests/encendido-por-local.mjs`.
+- La pantalla de sala no llegó a verse en Casa Marina: el módulo está encendido, pero el local no la ha elegido en su Studio. Hacen falta las dos cosas.
+- No se ha probado en Producción.

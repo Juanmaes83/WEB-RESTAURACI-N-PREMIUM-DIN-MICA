@@ -12,7 +12,7 @@ const A='11111111-1111-4111-8111-111111111111',B='22222222-2222-4222-8222-222222
 
 /* los servidores de verdad, con una base de mentira */
 const model=require('../project-model.js'),snapshot=model.normalize({config:{brand:{name:'Local de prueba',logoText:'LOCAL'},modules:{cartaPop:{enabled:true}}}});
-const rpcs=[];H.setRpcFactory(()=>async(fn,args)=>{rpcs.push(fn);return fn==='site_publication'?{projectId:args.p_restaurant,version:1,snapshot}:null});H.setSignerFactory(()=>async()=>({}));
+const rpcs=[],fakeBase=()=>H.setRpcFactory(()=>async(fn,args)=>{rpcs.push(fn);return fn==='site_publication'?{projectId:args.p_restaurant,version:1,snapshot}:null});fakeBase();H.setSignerFactory(()=>async()=>({}));
 const LIVE={COMMERCE_ENABLED:'1',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTION_RESTAURANTS:`${A},${B}`,VERCEL_ENV:'production'};
 const run=async(body,fn='quotes')=>{const r={h:{},setHeader(){},end(b){this.body=b}};await H[fn](Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:{},socket:{}}),r);return JSON.parse(r.body)};
 const withEnv=async(env,f)=>{const keep=process.env;process.env={...env};try{return await f()}finally{process.env=keep}};
@@ -56,6 +56,7 @@ if(part('servidor')){
 }
 
 if(part('web')){
+  fakeBase(); /* la parte «servidor» deja otra base puesta */
   const {chromium}=await import('playwright'),{startServer}=await import('./static-server.mjs'),{url,server}=await startServer(0),port=new URL(url).port,br=await chromium.launch({args:['--host-resolver-rules=MAP pr.test 127.0.0.1']}),base=`http://pr.test:${port}`;
   const open=async path=>{const p=await(await br.newContext()).newPage();p.asked=[];await p.route('**/api/quotes',async r=>{const b=JSON.parse(r.request().postData()||'{}'),a=await run(b);p.asked.push([b.action,b.restaurantId,a.enabled]);await r.fulfill({status:a.status,json:a})});await p.route('**/api/restaurant-preview-config',r=>r.fulfill({status:404,json:{}}));await p.goto(base+path);return p};
   Object.assign(process.env,LIVE,{MODULES_BY_RESTAURANT:`${A}:carta-pop,sala,celebraciones,heroes-wow,studio-movil,configurador`});
