@@ -112,6 +112,8 @@
     /* cualquier otra pestaña devuelve «Proyecto» a su sitio, antes de que esa pestaña haga lo suyo */
     nav.addEventListener('click',e=>{const b=e.target.closest('button[data-panel]');if(b&&!tabs.has(b.dataset.panel))suelta()},true);
     const caja=$('#restaurant-cloud-actions');if(caja)new root.MutationObserver(reparte).observe(caja,{childList:true,attributes:true,attributeFilter:['hidden']});
+    /* hay pestañas que llegan más tarde: sin esto, su línea de la lista se quedaba sin su sitio y sin «Ir» */
+    new root.MutationObserver(()=>{const m=$('.acst-mapa',panel);if(panel.hidden||!m)return;const f=m.contains(doc.activeElement)&&doc.activeElement.dataset.ir;m.replaceWith(mapa());if(f)$(`.acst-mapa [data-ir="${f}"]`,panel)?.focus({preventScroll:true})}).observe(nav,{childList:true});
     reparte();textos();I.onChange(()=>{textos();if(!panel.hidden)pinta()});doc.addEventListener('restaurant:config-applied',()=>{if(!panel.hidden&&!panel.contains(doc.activeElement))pinta()});doc.documentElement.dataset.accesosStudio='ready';return true;
   }
   root.RestaurantAccesosStudio=Object.freeze({ver,abre,NEG,MAPA,FALTA,refresca:pide,state:()=>({negocio:actual,estado,services:datos?[...datos.values()]:[]})});

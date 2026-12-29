@@ -1,6 +1,6 @@
 # El Studio se lee (C16, fase 3)
 
-29/12/2026 · **Hecho y dormido.** Lo enciende `STUDIO_LEGIBLE_TEST` en ensayo y la lista por local en Producción. Funciona con el menú nuevo (`STUDIO_ORDEN`) y con el de antes. Falta: que Juan lo vea.
+29/12/2026 · **Hecho y dormido.** Lo enciende `STUDIO_LEGIBLE_TEST` en ensayo y la lista por local en Producción. Funciona con el menú nuevo (`STUDIO_ORDEN`) y con el de antes. Aprobado por Juan y fusionado el 29/12 (#424). Producción sigue apagada.
 
 ## Qué cambia
 
@@ -62,4 +62,4 @@ node --import ./tests/support/local-resources.mjs tests/studio-legible-e2e.mjs 3
 - Un desplegable con una opción muy larga la recorta con puntos, como en cualquier web.
 - Con cuenta se ha medido en un laboratorio con datos inventados, no con un restaurante real.
 - No se ha probado en un iPhone de verdad.
-- Los textos que sobran o que suenan a programador («wordmark», «slot»…) son la fase 4 (C24).
+- Los textos que sobran o que suenan a programador («wordmark», «slot»…) son la fase 4: [`STUDIO-PALABRAS.md`](STUDIO-PALABRAS.md).
