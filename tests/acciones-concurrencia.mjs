@@ -82,6 +82,33 @@ try{
     datos:{id:rows.rows[0].id,version:1,estado:'revision',motivo:'Revisar autor'}};
   const decisions=await race(review,{...review,clave:randomUUID()});
   assert.deepEqual(decisions.map(x=>x.status),[200,409]);
+  // AR09 · Cierre frente a una moderación en curso, y dos sorteos a la vez con claves distintas.
+  await a.query("update public.accion_observaciones set estado='valida' where accion_id=$1",[id]);
+  await a.query(`update public.acciones set fin=now()-interval '1 minute',datos=datos||'{"unidades":1,"suplentes":1}' where id=$1`,[id]);
+  await a.query('update public.accion_versiones v set datos=x.datos from public.acciones x where x.id=v.accion_id and x.id=$1',[id]);
+  const rpc=name=>async(c,input)=>(await c.query(`select public.${name}($1,$2,'["local-a"]',$3) as result`,[r,u,input])).rows[0].result;
+  const cerrar=rpc('acciones_cerrar'),resolver=rpc('acciones_resolver');
+  const pedir=(op,extra={})=>({op,accionId:id,carta:1,revision,huella:op,clave:randomUUID(),...extra});
+  // La moderación confirma primero: el cierre, que esperaba, ve la entrada en revisión y no cierra.
+  const vista=(await a.query('select count(*)::int n from public.accion_decisiones where entrada=$1',[rows.rows[0].id])).rows[0].n;
+  const mixta=await race({...review,clave:randomUUID(),datos:{...review.datos,version:vista}},pedir('cerrar'),
+    (c,input)=>(input.op==='cerrar'?cerrar:call)(c,input));
+  assert.deepEqual(mixta.map(x=>x.reason||x.status),[200,'pendientes']);
+  assert.equal((await call(a,{...review,clave:randomUUID(),datos:{...review.datos,version:vista+1,estado:'valida'}})).status,200);
+  // El cierre confirma primero: la moderación y la inscripción que esperaban se rechazan.
+  const cierres=await race(pedir('cerrar'),pedir('cerrar'),cerrar);
+  assert.deepEqual(cierres.map(x=>x.status),[201,200]);
+  assert.deepEqual(cierres[0].acta,cierres[1].acta);
+  assert.equal((await call(b,{...review,clave:randomUUID(),datos:{...review.datos,version:vista+2}})).reason,'cerrada');
+  const {candidatos}=await resolver(a,pedir('resolver'));
+  assert.equal(candidatos.length,3);
+  const orden=xs=>pedir('resolver',{algoritmo:'prueba',titulares:[xs[0]],reservas:[xs[1]]});
+  const fallos=await race(orden(candidatos),orden([...candidatos].reverse()),resolver);
+  assert.deepEqual(fallos.map(x=>x.status),[201,200]);
+  assert.deepEqual(fallos[0].acta,fallos[1].acta);
+  assert.equal(fallos[1].acta.resolucion.titulares[0].id,candidatos[0]);
+  assert.equal((await a.query('select 1 from public.accion_resoluciones')).rowCount,1);
+  console.log('PASS AR09 · cierre frente a moderación, un solo cierre y un solo sorteo con dos conexiones');
   console.log('PASS AR08 · lote concurrente único y decisión obsoleta bloqueada');
   console.log('PASS AR07 · dos conexiones, mismo recibo y conflicto de otra clave');
   console.log('PASS Dos conexiones · espera real, una creación, una edición y un conflicto');
