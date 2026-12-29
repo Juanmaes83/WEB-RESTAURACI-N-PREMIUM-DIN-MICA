@@ -285,7 +285,7 @@ Orden de Juan del 29/12: la otra cuenta sigue con todo lo que falta. La ventana 
 
 | Orden | Qué | Terminado cuando |
 |---|---|---|
-| 1 | **#407 y después #404.** La #407 arregla un fallo de «Mis fotos» en Safari, que es donde se paró la #404. La #404 envía al TPV los pedidos de la web y ya usa `moduleOn`. Con la #407 en `main`, traer `main` a la #404 | Las dos en verde y en `main`, dormidas |
+| 1 | **#407 y después #404.** La #407 arregla un fallo de «Mis fotos» en Safari, que es donde se paró la #404. **Ojo:** también toca la biblioteca de fotos que ya se usa en Producción, así que necesita el sí de Juan. La #404 envía al TPV los pedidos de la web y ya usa `moduleOn`. Con la #407 en `main`, traer `main` a la #404 | Las dos en verde y en `main`, dormidas |
 | 2 | **Lo que falte del ensayo de los cinco módulos** (10.3) | Cada módulo, probado con la sesión de un dueño |
 | 3 | **Guardar las respuestas de Open Food Facts.** Su límite lo comparten todos los locales. El contacto de empresa que piden lo da Juan | Una segunda lectura del mismo código no sale a la red |
 | 4 | **Dominio propio de un local.** La página no sabe de qué local es, porque lo lee de la dirección | Un dominio de prueba abre su local sin nada en la dirección |
