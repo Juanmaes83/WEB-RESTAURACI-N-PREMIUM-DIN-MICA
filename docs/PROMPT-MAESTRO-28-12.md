@@ -648,3 +648,5 @@ Para leer un archivo de otra rama: `git show origin/<rama>:docs/<archivo>`.
 [AR09 · PR #434](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/434) · Cierre definitivo, sorteo único y acta privada en ensayo. Nueve de veinte fichas (45 %). [Maestro](ACCIONES-REDES.md#ar09-cerrar-la-lista-y-sortear-una-sola-vez). [Continuar por AR10](HANDOFF-ACCIONES-AR10.md). Sin autorización para fusionar.
 
 [AR10 · PR #435](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/435) · Entrega con código de un uso, suplentes y resultado público en ensayo. Diez de veinte fichas (50 %). [Maestro](ACCIONES-REDES.md#ar10-entregar-el-premio-o-llamar-al-siguiente-suplente). [Continuar por AR11](HANDOFF-ACCIONES-AR11.md). Sin autorización para fusionar.
+
+[AR11 · PR #436](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/436) · Jurado, voto único por candidatura y fallo sin azar. Once de veinte fichas (55 %). [Maestro](ACCIONES-REDES.md#ar11-resolver-un-concurso-de-texto-con-jurado). [Continuar por AR12](HANDOFF-ACCIONES-AR12.md). Sin autorización para fusionar.
