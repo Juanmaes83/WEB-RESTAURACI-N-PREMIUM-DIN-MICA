@@ -11,7 +11,7 @@
   const el=(q,c,x)=>{const n=doc.createElement(q);if(c)n.className=c;if(x!=null)n.textContent=x;return n},boton=(c,x,f)=>{const b=el('button',c,x);b.type='button';if(f)b.addEventListener('click',f);return b};
   const pliega=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
   I.add(D.EN);I.add({'Zonas del Studio':'Studio areas','Más':'More','Clientes, efectos y ajustes.':'Customers, effects and settings.','Buscar':'Search','Buscar: horario, reseña, vino…':'Search: hours, review, wine…','Buscar en el Studio':'Search the Studio','Escribe lo que quieres hacer':'Type what you want to do','Nada con ese nombre. Prueba con otra palabra.':'Nothing by that name. Try another word.','Cerrar la búsqueda':'Close search','{n} resultados':'{n} results','1 resultado':'1 result',
-    'Ver mi web':'See my website','Publicar':'Publish','Volver a {x}':'Back to {x}','Más sobre esta sección':'More about this section','Partes de esta sección':'Parts of this section','Encendido':'On','Apagado':'Off','{n} encendidas':'{n} on','Va bien para: {x}':'Good for: {x}','¿Qué quieres hacer?':'What do you want to do?','Sigue donde estabas':'Pick up where you left off','Encendido ahora':'On right now','Se ve en tu web cuando publicas.':'It shows on your website once you publish.','{n} efectos. {m} encendidos.':'{n} effects. {m} on.',
+    'Ver mi web':'See my website','Publicar mi web':'Publish my website','Volver a {x}':'Back to {x}','Más sobre esta sección':'More about this section','Partes de esta sección':'Parts of this section','Encendido':'On','Apagado':'Off','{n} encendidas':'{n} on','Va bien para: {x}':'Good for: {x}','¿Qué quieres hacer?':'What do you want to do?','Sigue donde estabas':'Pick up where you left off','Encendido ahora':'On right now','Se ve en tu web cuando publicas.':'It shows on your website once you publish.','{n} efectos. {m} encendidos.':'{n} effects. {m} on.',
     'Sin colocar':'Not placed yet','Son nuevas y aún no tienen sitio en el menú. Funcionan igual.':'They are new and have no place in the menu yet. They work just the same.','Cargando…':'Loading…','Esta parte tarda más de lo normal. Vuelve a pulsarla o entra en otra.':'This part is taking longer than usual. Tap it again or open another one.','Esta parte no está encendida para tu local.':'This part is not switched on for your restaurant.',
     'Así se ve tu web':'How your website looks','Volver a cargar':'Reload','Móvil pequeño':'Small phone','Móvil':'Phone','Móvil grande':'Large phone','Móvil tumbado':'Phone, sideways','Tableta':'Tablet','Ordenador':'Computer'});
   /* dibujos propios, de un trazo */
@@ -25,7 +25,7 @@
   #studio .sto [hidden]{display:none!important}#studio .sto{font:16px/1.45 system-ui;color:#171714;letter-spacing:0;text-transform:none}#studio .sto :is(h2,h3,p){margin:0;letter-spacing:0;text-transform:none}#studio .sto h2{font:650 26px/1.2 system-ui}#studio .sto h2:focus{outline:none}#studio .sto h3{font:650 19px/1.25 system-ui}#studio .sto :is(p,small){font:16px/1.45 system-ui;color:#4c463b}
   #studio .sto button{margin:0;padding:0;border:0;border-radius:0;background:none;font:600 16px/1.3 system-ui;letter-spacing:0;text-transform:none;color:#171714;cursor:pointer;text-align:left;min-height:44px}#studio .sto :is(button,input):focus-visible{outline:3px solid #1f5fd0;outline-offset:2px}
   #studio .sto svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  #studio .sto-barra{display:flex;gap:8px;padding:0 18px 12px;background:#ece6da;border-bottom:1px solid #d6cfc1}#studio .sto-barra button{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid #8b8375;background:#fffdf8}#studio .sto-barra .sto-busca{flex:1 1 0;min-width:44px;justify-content:flex-start;font-weight:400;color:#4c463b;overflow:hidden;white-space:nowrap}#studio .sto-barra .sto-publica{background:#171714;border-color:#171714;color:#fff}#studio .sto-barra span{overflow:hidden;text-overflow:ellipsis}
+  #studio .sto-barra{display:flex;gap:8px;padding:0 18px 12px;background:#ece6da;border-bottom:1px solid #d6cfc1}#studio .sto-barra button{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid #8b8375;background:#fffdf8}#studio .sto-barra .sto-busca{flex:1 1 0;min-width:44px;justify-content:flex-start;font-weight:400;color:#4c463b;overflow:hidden;white-space:nowrap}#studio .sto-barra .sto-publica{text-align:center;line-height:1.15;background:#171714;border-color:#171714;color:#fff}#studio .sto-barra span{overflow:hidden;text-overflow:ellipsis}
   #studio .sto-zonas{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:4px;padding:12px 6px;background:#f7f3eb;border-right:1px solid #d6cfc1;overflow:auto}#studio .sto-zonas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;width:100%;font:500 14px/1.2 system-ui;text-align:center}#studio .sto-zonas button[aria-current]{background:#171714;color:#fff}#studio .sto-zonas [data-zona=ajustes]{margin-top:auto}#studio .sto-zonas [data-zona=mas]{display:none}#studio .sto-zonas [data-zona=mas] svg{stroke-width:3.6}
   #studio .sto-vista{overflow:auto;overscroll-behavior:contain;padding:22px 20px 60px}#studio[data-sto=seccion] .sto-vista,#studio:not([data-sto=seccion])[data-sto] #studio-scroll{display:none}
   #studio .sto-titulo{margin-bottom:18px}#studio .sto-bloque{margin-top:30px}#studio .sto-bloque>h3{margin-bottom:2px}#studio .sto-bloque>p{margin-bottom:12px}#studio .sto-bloque>h3:last-of-type:not(:has(+p)){margin-bottom:12px}
@@ -53,7 +53,8 @@
   /* una pieza de dentro solo sale si está encendida; la tienda, solo si está abierta */
   const hay=s=>visible(pestana(s.panel))&&(!s.en||(s.id==='tienda'?tiendaAbierta():tiendaAbierta()||piezas.get(s.id)===true));
   const sueltas=()=>pestanas().filter(b=>!DUENA.has(b.dataset.panel));
-  const familia=s=>{const m=s.de||s.id;return SECCIONES.filter(x=>x.id===m||x.de===m).filter(hay)};
+  /* con quién va: los vídeos viven en «Publicar en redes» si el local la tiene; si no, por su cuenta, como antes */
+  const casa=s=>s.con&&hay(POR.get(s.con))?s.con:s.de||s.id,familia=s=>SECCIONES.filter(x=>casa(x)===casa(s)).filter(hay),titular=s=>t(POR.get(casa(s))?.nombre||s.nombre),acoge=s=>SECCIONES.some(x=>x.con===s.id);
   /* encendido, apagado o nada que decir. Lee la misma configuración que la web */
   function encendida(s){if(!s.on)return null;const v=C()?.get(s.on);if(s.id==='hero')return !!v;if(s.id==='momentos')return Object.values(v&&typeof v==='object'?v:{}).filter(x=>x?.enabled===true).length;return v===true}
   function luz(n,s){const v=encendida(s);n.hidden=v===null;if(v===null)return;n.dataset.on=v?'1':'0';n.textContent=typeof v==='number'&&v?t('{n} encendidas',{n:v}):t(v?'Encendido':'Apagado')}
@@ -66,7 +67,7 @@
   function bloque(x,p,...n){const d=el('div','sto-bloque');d.append(el('h3','',x));if(p)d.append(el('p','',p));d.append(...n);return d}
   function fila(s,{partes=true}={}){
     const f=el('div','sto-fila'),b=boton('sto-ir',null,irA(s.id)),x=el('span');f.dataset.fila=s.id;b.dataset.sto=s.id;x.append(el('b','',t(s.nombre)),el('small','',t(s.frase)));if(s.on)x.append(chapa(s));b.append(foto(s),x);f.append(b);
-    const otras=partes?SECCIONES.filter(o=>o.de===s.id):[];if(otras.length){const p=el('div','sto-partes');for(const o of otras){const c=boton('',t(o.tab),irA(o.id));c.dataset.sto=o.id;p.append(c)}f.append(p)}return f;
+    const otras=partes?SECCIONES.filter(o=>o.de===s.id||o.con===s.id):[];if(otras.length){const p=el('div','sto-partes');for(const o of otras){const c=boton('',t(o.tab),irA(o.id));c.dataset.sto=o.id;p.append(c)}f.append(p)}return f;
   }
   function carta(s){const b=boton('sto-carta',null,irA(s.id));b.dataset.sto=s.id;b.append(foto(s),el('b','',t(s.nombre)),el('small','',t(s.frase)),el('small','',t('Va bien para: {x}',{x:t(s.va)})));if(s.on)b.append(chapa(s));return b}
   const filas=(...n)=>{const d=el('div','sto-filas');d.append(...n);return d};
@@ -85,7 +86,7 @@
   /* se vuelve a mirar qué hay y qué está encendido SIN repintar: las piezas llegan de una en una y el foco no se pierde */
   function repasa(){
     if(!studio)return;
-    for(const b of $$('[data-sto]',vista)){const s=POR.get(b.dataset.sto);if(!s)continue;const o=hay(s),f=b.closest('.sto-fila');if(f&&b.classList.contains('sto-ir')){f.hidden=!SECCIONES.some(x=>(x.id===s.id||x.de===s.id)&&hay(x));b.disabled=!o}else b.hidden=!o}
+    for(const b of $$('[data-sto]',vista)){const s=POR.get(b.dataset.sto);if(!s)continue;const o=hay(s),f=b.closest('.sto-fila');if(f&&b.classList.contains('sto-ir')){f.hidden=s.con&&casa(s)===s.con||acoge(s)&&!o||!SECCIONES.some(x=>(x.id===s.id||x.de===s.id)&&hay(x));b.disabled=!o}else b.hidden=!o}
     for(const p of $$('.sto-partes',vista))p.hidden=[...p.children].every(b=>b.hidden);
     for(const r of $$('.sto-reja',vista))r.parentElement.hidden=[...r.children].every(b=>b.hidden);
     for(const n of $$('[data-luz]',studio))luz(n,POR.get(n.dataset.luz));
@@ -99,7 +100,7 @@
   /* ---------- la cabecera de una sección ---------- */
   function pintaCabeza(s){
     const z=ZONA.get(s.zona),miga=el('div','sto sto-miga'),v=boton('',null,()=>va(s.zona,{vuelve:s.id}));v.dataset.volver='';v.append('‹ '+t(z[1]));v.setAttribute('aria-label',t('Volver a {x}',{x:t(z[1])}));miga.append(v,Object.assign(el('span','sto-donde',t(s.tab||s.nombre)),{ariaHidden:'true'}));if(s.on)miga.append(chapa(s));
-    const q=el('div','sto-quien'),x=el('div'),h=el('h2','',t(s.nombre));h.tabIndex=-1;x.append(h);if(s.frase)x.append(el('p','',t(s.frase)));q.append(foto(s),x);aviso=el('p','sto-aviso');aviso.setAttribute('role','status');const n=[q];
+    const q=el('div','sto-quien'),x=el('div'),h=el('h2','',titular(s));h.tabIndex=-1;x.append(h);if(s.frase)x.append(el('p','',t(s.frase)));q.append(foto(s),x);aviso=el('p','sto-aviso');aviso.setAttribute('role','status');const n=[q];
     const F=familia(s);if(F.length>1){const g=el('div','sto-hojas');g.setAttribute('role','group');g.setAttribute('aria-label',t('Partes de esta sección'));for(const o of F){const b=boton('',t(o.tab||o.nombre),irA(o.id));b.dataset.sto=o.id;if(o.id===s.id)b.setAttribute('aria-current','page');g.append(b)}n.push(g)}
     delete studio.dataset.stoMas;const m=boton('sto-mas',t('Más sobre esta sección'),()=>{const a=studio.toggleAttribute('data-sto-mas');m.setAttribute('aria-expanded',String(a))});m.setAttribute('aria-expanded','false');m.hidden=true;n.push(m,aviso);
     cabeza.replaceChildren(...n);/* la miga va fuera de la cabecera para que se quede arriba al bajar */const vieja=$(':scope>.sto-miga',sc);if(vieja)vieja.replaceWith(miga);else cabeza.before(miga);
@@ -143,14 +144,14 @@
   function abreBusca(){
     if(actual.tipo==='buscar'){$('input',vista)?.focus();return}guardaAltura();deDonde=actual.id;actual={tipo:'buscar',id:''};turno++;studio.dataset.sto='buscar';marcaZona();
     const c=el('div','sto-campo'),i=el('input'),x=boton('','×',cierraBusca),h=el('h2','',t('Buscar en el Studio')),n=el('p'),R=el('div','sto-filas');h.style.marginBottom='12px';i.type='search';i.placeholder=t('Escribe lo que quieres hacer');i.setAttribute('aria-label',t('Buscar en el Studio'));i.autocomplete='off';x.setAttribute('aria-label',t('Cerrar la búsqueda'));n.setAttribute('role','status');
-    const pinta=()=>{const L=busca(i.value),W=palabras(i.value);n.textContent=!W.length?'':!L.length?t('Nada con ese nombre. Prueba con otra palabra.'):L.length===1?t('1 resultado'):t('{n} resultados',{n:L.length});R.hidden=!L.length;R.replaceChildren(...L.map(([,s,d])=>{const f=el('div','sto-fila'),b=boton('sto-ir',null,irA(s.id)),y=el('span');b.dataset.sto=s.id;y.append(el('b','',t(s.nombre)+(s.tab&&t(s.tab)!==t(s.nombre)?' · '+t(s.tab):'')),el('small','',t(ZONA.get(s.zona)[1])+(d?' · '+t(d):'')),el('small','',t(s.frase)));b.append(foto(s),y);f.append(b);return f}))};
+    const pinta=()=>{const L=busca(i.value),W=palabras(i.value);n.textContent=!W.length?'':!L.length?t('Nada con ese nombre. Prueba con otra palabra.'):L.length===1?t('1 resultado'):t('{n} resultados',{n:L.length});R.hidden=!L.length;R.replaceChildren(...L.map(([,s,d])=>{const f=el('div','sto-fila'),b=boton('sto-ir',null,irA(s.id)),y=el('span');b.dataset.sto=s.id;y.append(el('b','',titular(s)+(s.tab&&t(s.tab)!==titular(s)?' · '+t(s.tab):'')),el('small','',t(ZONA.get(s.zona)[1])+(d?' · '+t(d):'')),el('small','',t(s.frase)));b.append(foto(s),y);f.append(b);return f}))};
     i.addEventListener('input',pinta);i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('.sto-ir',R)?.click()}});c.append(i,x);vista.replaceChildren(h,c,n,R);pinta();vista.scrollTop=0;i.focus();
   }
   function cierraBusca(){if(actual.tipo!=='buscar')return;const k=deDonde||'inicio';va(k,{apunte:false,foco:false});enfoca('.sto-busca',barra)}
 
   /* ---------- montaje ---------- */
   function marco(){
-    barra.replaceChildren();const b=boton('sto-busca',null,abreBusca),w=boton('sto-ver',null,()=>root.RestaurantStudioShell?.close?.()),p=boton('sto-publica',t('Publicar'),irA('publicar'));b.setAttribute('aria-label',t('Buscar en el Studio'));b.append(dibujo('buscar'),el('span','',t('Buscar: horario, reseña, vino…')));w.append(dibujo('web2'),el('span','',t('Ver mi web')));barra.append(b,w,p);
+    barra.replaceChildren();const b=boton('sto-busca',null,abreBusca),w=boton('sto-ver',null,()=>root.RestaurantStudioShell?.close?.()),p=boton('sto-publica',t('Publicar mi web'),irA('publicar'));b.setAttribute('aria-label',t('Buscar en el Studio'));b.append(dibujo('buscar'),el('span','',t('Buscar: horario, reseña, vino…')));w.append(dibujo('web2'),el('span','',t('Ver mi web')));barra.append(b,w,p);
     aparatos();zonas.setAttribute('aria-label',t('Zonas del Studio'));zonas.replaceChildren(...[...ZONAS.map(z=>[z[0],z[1]]),['mas','Más']].map(([k,n])=>{const x=boton('',null,irA(k));x.dataset.zona=k;x.append(dibujo(k),el('span','',t(n)));return x}));marcaZona();
   }
   /* la vista de al lado, sin palabras de programador. El mismo desplegable y el mismo botón */
@@ -181,7 +182,7 @@
     activa=viva();const pide=deLaBarra(),otra=activa&&activa!=='brand'?DUENA.get(activa)||'?'+activa:'';va(pide||otra||'inicio',{foco:false,apunte:abierto});
     pregunta();root.dispatchEvent(new root.Event('resize'));return true;
   }
-  root.RestaurantStudioOrden=Object.freeze({va,busca:q=>busca(q).map(([,s])=>s.id),nombre:panel=>{const s=POR.get(DUENA.get(panel));return s?t(s.nombre)+(s.tab&&s.de?' · '+t(s.tab):''):''},
+  root.RestaurantStudioOrden=Object.freeze({va,busca:q=>busca(q).map(([,s])=>s.id),nombre:panel=>{const s=POR.get(DUENA.get(panel));return s?titular(s)+(s.tab&&casa(s)!==s.id?' · '+t(s.tab):''):''},
     state:()=>({tipo:actual.tipo,id:actual.id,sinColocar:sueltas().map(b=>b.dataset.panel),hay:SECCIONES.filter(hay).map(s=>s.id),encendidas:SECCIONES.filter(s=>encendida(s)).map(s=>s.id)})});
   if(!instala()){const mo=new root.MutationObserver(()=>{if(instala())mo.disconnect()});mo.observe(html,{childList:true,subtree:true})}
 })(window);

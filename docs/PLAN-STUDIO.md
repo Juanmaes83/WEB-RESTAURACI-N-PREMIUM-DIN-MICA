@@ -65,7 +65,7 @@ Quién viene, qué escribe y cómo vuelve. A todo el ancho. La vista previa se a
 | Clientes, puntos y sellos | Clientes y club | `negocio-clientes` | Carné del club (`CARNE_TEST`); Alta en el club con el QR (`CLUB_ALTA_QR_TEST`); Clientes que repiten (`CLUB_REPEAT_TEST`); Volver a invitar (`REACTIVATION_TEST`); Tarjeta de sellos (`SELLOS_TEST`) |
 | Mensajes y opiniones · «Mensajes» | Mensajes y opiniones | `negocio-mensajes` | Mensajes; Caritas en la opinión (`M07_TEST`); Probar respuestas automáticas (`ATENCION_RESPUESTAS_TEST`); Conseguir más reseñas |
 | Mensajes y opiniones · «Contestar reseñas» | Reseñas | `reviews` | — |
-| Vídeos para tus redes · «Con tus fotos» | Vídeo de tus platos | `video-platos` | Vídeo de tus platos (`VIDEO_PLATOS_TEST`) |
+| Vídeos para tus redes · «Con tus fotos» (dentro de «Publicar en redes» si el local la tiene) | Vídeo de tus platos | `video-platos` | Vídeo de tus platos (`VIDEO_PLATOS_TEST`) |
 | Vídeos para tus redes · «Pintados» | Taller de Animaciones | `taller` | — |
 
 ### Mi carta
@@ -241,6 +241,8 @@ Sustituye a «Vídeos para tus redes» en la zona Clientes. No quita nada: los v
 **Reglas.** El Studio no dice «publicado» si solo ha abierto la red: dice «preparado», y el dueño lo marca. Sin fecha límite inventada ni horas «mejores» sin datos suyos. Las condiciones y límites de cada red se comprueban en su documentación oficial antes de construir la pieza D.
 
 **Orden propuesto:** C27, A, B, C. La D, cuando haya cuentas.
+
+**Hecho el 29/12, dormido:** C27, A, B y C. Ver [`PUBLICAR-EN-REDES.md`](PUBLICAR-EN-REDES.md).
 
 ## 8. Lo que decide Juan
 

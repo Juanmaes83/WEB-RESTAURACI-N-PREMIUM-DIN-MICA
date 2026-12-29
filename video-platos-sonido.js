@@ -12,7 +12,7 @@
   /* o: {track:'terraza'} o {file:File} → {buffer,loop} */
   function load(o){
     const key=o.file||o.track;if(!cache.has(key)){const p=(async()=>{
-      if(o.file&&o.file.size>MAX)throw Object.assign(new Error('grande'),{code:'grande'});
+      if(o.file&&o.file.size>(o.max||MAX))throw Object.assign(new Error('grande'),{code:'grande'});
       const T=o.file?null:TRACKS[Object.hasOwn(TRACKS,o.track||'')?o.track:''];if(!o.file&&!T)throw new Error('música');
       const r=o.file?null:await root.fetch(T.src);if(r&&!r.ok)throw new Error('música');const bytes=await (o.file||r).arrayBuffer();
       const buffer=await new root.OfflineAudioContext(2,1,RATE).decodeAudioData(bytes);if(!(buffer.duration>.5))throw new Error('música');
