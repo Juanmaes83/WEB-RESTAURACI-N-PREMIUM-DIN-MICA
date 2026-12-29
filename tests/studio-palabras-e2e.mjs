@@ -48,12 +48,12 @@ const lee=()=>{const O=[],raiz=document.querySelector('#studio'),mios=[],anda=v=
 /* ejemplos que vienen en las piezas y direcciones de muestra: son contenido, no botones */
 const EJEMPLO=/https?:|\.(webp|jpg|png|mp4|json)\b|sc-domain:|ENTRANTES/;
 async function todo(o,mitad){
-  const p=await abre(o),mal=[];let textos=0,sitios=0;
+  const p=await abre(o),mal=[];if(o.letra)await p.addStyleTag({content:'#studio,#studio *{font-family:"DejaVu Sans",Verdana,sans-serif!important}'});let textos=0,sitios=0;
   const ids=(await p.evaluate(()=>['inicio',...[...document.querySelectorAll('.sto-zonas [data-zona]')].map(x=>x.dataset.zona),...RestaurantStudioOrden.state().hay])).filter((k,i,l)=>l.indexOf(k)===i).filter((k,i)=>SOLO?k===SOLO:i%4===mitad);assert.ok(SOLO||ids.length>10,ids.join());
   for(const id of ids){await p.evaluate(id=>RestaurantStudioOrden.va(id),id);const hojas=Math.max(1,await p.locator('.sto-hojas button').count());
     for(let h=0;h<hojas;h++){if(h)await p.evaluate(h=>document.querySelectorAll('.sto-hojas button')[h]?.click(),h);const k=id+(h?'~'+h:'');await quieto(p);await despliega(p);await quieto(p);sitios++;
       const L=await p.evaluate(lee);textos+=L.length;for(const [t,x,c] of L){if(t==='SIN NOMBRE'){mal.push(`${k} · casilla sin nombre · ${x} · ${c}`);continue}if(EJEMPLO.test(x))continue;const y=x.replace(VALE,'');if(o.ingles?ESPANOL.test(y.replace(/«[^»]*»|“[^”]*”|\{[^}]*\}/g,'')):JERGA.test(y)||CAMEL.test(y))mal.push(`${k} · ${o.ingles?'español':'palabra de programador'} · ${t} · ${x.slice(0,160)} · ${c}`)}
-      const mide=async()=>{const m=await p.evaluate(medir),F=[];for(const f of ['min','low','btn','corta','pisa','fuga'])for(const x of m[f])F.push(`${k} · ${f} · ${x}`);const s=await p.evaluate(()=>{const s=document.querySelector('#studio-scroll');return s.scrollWidth-s.clientWidth});if(s>1)F.push(`${k} · se sale ${s} px`);return F};
+      const mide=async()=>{const m=await p.evaluate(medir),F=[];for(const f of ['min','low','btn','corta','pisa','fuga'])for(const x of m[f])F.push(`${k} · ${f} · ${x}`);const s=await p.evaluate(()=>{const s=document.querySelector('#studio-scroll');return s.scrollWidth-s.clientWidth});if(s>1)F.push(`${k} · se sale ${s} px · ${await p.evaluate(()=>{const s=document.querySelector('#studio-scroll'),d=s.getBoundingClientRect().left+s.clientWidth;return [...s.querySelectorAll('*')].filter(x=>x.checkVisibility()&&x.getBoundingClientRect().right>d+1).slice(0,3).map(x=>x.tagName.toLowerCase()+'.'+x.className+' «'+(x.innerText||'').slice(0,40)+'»').join(' ¦ ')})}`);return o.letra?F.filter(x=>/ · se sale /.test(x)):F};
       let F=await mide();if(F.length){await p.waitForTimeout(900);F=await mide()}mal.push(...F);
       if(FOTOS){await p.evaluate(()=>{document.querySelector('#studio-scroll').scrollTop=0});await p.screenshot({path:`${FOTOS}/${MOTOR}-${o.w}${o.ingles?'-en':''}-${k.replace(/\W/g,'_')}.png`})}}}
   assert.equal(await p.evaluate(()=>RestaurantStudioPalabras.state().rendidas),0,'una pieza y el diccionario se pelean por un texto');
@@ -62,6 +62,8 @@ async function todo(o,mitad){
 const CUARTOS=[[0,''],[1,'b'],[2,'c'],[3,'d']];
 for(const [w,h] of [[1440,900],[390,800],[320,700]])for(const [m,s] of CUARTOS)if(part(w+s))await ok(`${w} px · ni una palabra de programador, cada casilla con su nombre, y todo cabe (${m+1} de 4)`,()=>todo({w,h},m));
 for(const [m,s] of CUARTOS)if(part('ingles'+s))await ok(`320 px en inglés · no queda español, y cabe (${m+1} de 4)`,()=>todo({w:320,h:700,ingles:true},m));
+/* cada móvil trae su letra: con una más ancha tampoco se sale nada (29/12: un botón se salía 30 px en el CI y aquí no) */
+if(!SAFARI)for(const [m,s] of CUARTOS)if(part('ancha'+s))await ok(`320 px en inglés y con una letra más ancha · nada se sale (${m+1} de 4)`,()=>todo({w:320,h:700,ingles:true,letra:true},m));
 
 if(part('reglas')){
   const RUTA=['platos','marca','hero','google','reservas'];

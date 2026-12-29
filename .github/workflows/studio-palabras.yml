@@ -53,6 +53,8 @@ jobs:
           - {parte: estrecho-2, maquina: ubuntu-24.04, motor: chromium, pruebas: '320c 320d'}
           - {parte: ingles, maquina: ubuntu-24.04, motor: chromium, pruebas: 'ingles inglesb'}
           - {parte: ingles-2, maquina: ubuntu-24.04, motor: chromium, pruebas: 'inglesc inglesd'}
+          - {parte: letra-ancha, maquina: ubuntu-24.04, motor: chromium, pruebas: 'ancha anchab'}
+          - {parte: letra-ancha-2, maquina: ubuntu-24.04, motor: chromium, pruebas: 'anchac anchad'}
           - {parte: safari-reglas, maquina: macos-15, motor: webkit, pruebas: 'reglas reglas2'}
           - {parte: safari-movil, maquina: macos-15, motor: webkit, pruebas: '390 390b'}
           - {parte: safari-ingles, maquina: macos-15, motor: webkit, pruebas: 'ingles'}
