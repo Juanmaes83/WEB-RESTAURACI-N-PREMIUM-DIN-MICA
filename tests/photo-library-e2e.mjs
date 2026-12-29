@@ -52,7 +52,8 @@ try{
   pass('elegir de Mis fotos entrega la foto con su descripción');
 
   /* gestionar: mover de categoría, filtrar, borrar con confirmación */
-  await page.locator('.mf-open').evaluate(b=>b.click());
+  /* nada más reabrir, antes de que se repinte: sin módulo esperando no puede quedar un «Usar esta foto» de la vez anterior */
+  assert.equal(await page.locator('.mf-open').evaluate(b=>{b.click();return document.querySelectorAll('.mf-dialog[open] .mf-use').length}),0);
   await page.locator('.mf-item').first().waitFor();
   assert.equal(await page.locator('.mf-use').count(),0);
   await page.locator('.mf-move').first().selectOption('exterior');

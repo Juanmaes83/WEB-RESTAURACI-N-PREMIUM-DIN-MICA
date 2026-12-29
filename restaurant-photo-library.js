@@ -156,6 +156,8 @@
     const d = dialog(); d.querySelector('.mf-status').textContent = '';
     /* antes de que se repinte: que no quede ningún «¿Seguro?» de la vez anterior */
     d.querySelectorAll('.mf-del[data-confirm]').forEach(b => { delete b.dataset.confirm; b.textContent = t('Borrar'); });
+    /* ni un «Usar esta foto» cuando ya no hay ningún módulo esperándola */
+    if (!target) d.querySelectorAll('.mf-use').forEach(b => b.remove());
     if (!d.open) d.showModal();
     pintaNube(); nube?.abre();
     return render();
