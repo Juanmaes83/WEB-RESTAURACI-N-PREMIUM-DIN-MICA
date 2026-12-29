@@ -52,6 +52,7 @@ La prueba falla si una frase nueva lleva una palabra de programador o le falta e
 - En «Avisos de mesa» se leía la palabra **«null»**. Arreglado.
 - «Cómo se mueve tu carta» reescribía una opción cinco veces por segundo hasta que se abría. Ahora solo si hace falta.
 - «La entrada» cambiaba de alto mientras el navegador la medía, y Safari avisaba de un error. Arreglado en la fase 3.
+- En «Tu web, conectada», una sección que tardaba en cargar salía en la lista sin su sitio y sin el botón «Ir». Arreglado.
 
 ## Pruebas
 
@@ -63,7 +64,7 @@ node --import ./tests/support/local-resources.mjs tests/studio-palabras-e2e.mjs 
 
 ## Límites, dichos claros
 
-- **Los nombres de las fotos de la biblioteca** (875) siguen en español con el Studio en inglés.
+- **Los nombres de las fotos de la biblioteca** (875) siguen en español con el Studio en inglés. Lo que va detrás («sin fondo», «copa flauta») sí se traduce.
 - **Los ejemplos que traen las piezas** (platos, vinos, rutas de muestra) son contenido y se quedan como están.
 - **La respuesta que se propone para una reseña** no se traduce: va en el idioma del cliente.
 - **El Studio del móvil** (`studio-movil.html`) es otra página y no entra aquí. Está solo en español.
