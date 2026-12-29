@@ -1,6 +1,7 @@
 .git
 node_modules
 .github
+.claude
 tests
 scripts/*
 !scripts/seo-geo-materialize-public.cjs
