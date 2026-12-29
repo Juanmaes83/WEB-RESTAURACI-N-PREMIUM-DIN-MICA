@@ -28,6 +28,7 @@ const view=w=>({ticket:w.ticket,status:w.status,guest:w.guest,party:w.party,
 const active=w=>['waiting','offered','coming'].includes(w.status);
 let ESPERA_ON=true;const seenActions=[];
 function api(b){
+  /* la marca del local (C17) pregunta si está despierta; aquí, dormida */if(b.action==='marca-status')return [200,{ok:true,enabled:false}];
   seenActions.push(b.action);
   if(b.action==='espera-status')return [200,{ok:true,enabled:ESPERA_ON}];
   if(b.action==='wait'){
