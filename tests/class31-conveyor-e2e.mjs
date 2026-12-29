@@ -175,6 +175,19 @@ async function journey(label,viewport,extra={}){
   const blocking=lst.filter(l=>/^(wheel|mousewheel|touchstart|touchmove)$/.test(l.type)&&!l.passive);
   check(`${label} · scroll nativo: sin listeners que bloqueen`,blocking.length===0&&lst.some(l=>l.type==='scroll'&&l.passive),lst.map(l=>`${l.type}${l.passive?'(p)':''}`).join(','));
   check(`${label} · sin errores de JS`,errors.length===0,errors.join(' | '));
+  /* 29/12/2026 · parpadeo: con cuatro platos o menos hay dos copias del mismo plato en pantalla y el que se
+     veía cambiaba de nodo a mitad de la cinta. Se recorre entera: ningún nodo visible salta de sitio */
+  for(const k of [4,3,2]){
+    await page.evaluate(k=>{const m='modules.conveyor.items',c=window.RestaurantStudioConfig;window.__cvItems??=c.get(m);const it=window.RestaurantConveyorModel.normalize(c.get('modules.conveyor')).items;c.set(m,it.slice(0,k));document.dispatchEvent(new Event('restaurant:config-applied'))},k);
+    await page.waitForFunction(k=>{const s=window.RestaurantConveyor.state();return s.mounted&&s.count===k},k,{timeout:20000});
+    const saltos=await page.evaluate(async()=>{const C=window.RestaurantConveyor,D=C.state().geometry.D,prev=new Map(),out=[];
+      for(let q=0;q<=1.0001;q+=.01){scrollTo({top:C.scrollYFor(q),behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+        for(const n of document.querySelectorAll('#conveyor .cv-plate')){const x=+n.style.transform.match(/\(([-\d.]+)/)[1]+D/2,o=prev.get(n);
+          if(n.style.visibility!=='hidden'&&x>-D/2&&x<innerWidth+D/2&&o!==undefined&&Math.abs(x-o)>D)out.push(`${n.dataset.item} ${Math.round(o)}→${Math.round(x)}`);prev.set(n,x)}}
+      return out});
+    check(`bucle · con ${k} platos, ninguno que se ve salta de sitio (parpadeo)`,!saltos.length,saltos.slice(0,3).join(', '));
+  }
+  await page.evaluate(()=>{window.RestaurantStudioConfig.set('modules.conveyor.items',window.__cvItems);document.dispatchEvent(new Event('restaurant:config-applied'))});
   await ctx.close();
 }
 

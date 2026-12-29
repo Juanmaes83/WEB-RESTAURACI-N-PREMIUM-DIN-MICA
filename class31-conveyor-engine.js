@@ -149,7 +149,7 @@
       dish.style.setProperty('--cv-plate',it.plateColor);dish.style.setProperty('--cv-plate-rim',it.plateRim);
       node.append(dish);
     }
-    const img=el('img','cv-food');img.src=urls[i];img.alt='';img.decoding='async';img.draggable=false;
+    const img=el('img','cv-food');img.src=urls[i];img.alt='';img.decoding='sync';img.draggable=false;
     img.style.setProperty('--cv-scale',String(it.scale*(it.plate==='ceramic'?.74:1)));
     node.append(img);
     if(hanging()){
@@ -180,17 +180,22 @@
     if(!mounted||!geo||pool.length!==settings.items.length)return;
     const m=M(),it=settings.items,n=it.length,s=m.stateAt(effective(raw),n,settings.motion.dwell);
     const places=m.placements(s.pos,n,geo,settings.motion.loop);
-    const used=it.map(()=>0),D=geo.D,hang=hanging(),top=hang?0:(geo.H-D)/2,tall=hang?geo.band:D;
+    const D=geo.D,hang=hanging(),top=hang?0:(geo.H-D)/2,tall=hang?geo.band:D;
+    /* cada hueco de la cinta conserva SU nodo mientras se ve. Antes se repartían por orden: con cuatro platos
+       o menos, al salir una copia por la izquierda, la que estaba a la vista heredaba el nodo de fuera de la
+       pantalla y parpadeaba (29/12/2026) */
+    const slot=pl=>Math.round((pl.x-geo.cx)/geo.step+s.pos),kept=new Set(places.map(pl=>`${pl.i}:${slot(pl)}`));
+    const free=pool.map((list,i)=>list.filter(k=>!kept.has(`${i}:${k._slot}`)));
     for(const pl of places){
-      const list=pool[pl.i];let node=list[used[pl.i]];
+      const list=pool[pl.i],k=slot(pl);let node=list.find(q=>q._slot===k)||free[pl.i].pop();
       if(!node){node=makePlate(pl.i);list.push(node)}
-      used[pl.i]++;
+      node._slot=k;
       node.style.width=`${D.toFixed(2)}px`;node.style.height=`${tall.toFixed(2)}px`;
       node.style.transform=`translate3d(${(pl.x-D/2).toFixed(2)}px,${top.toFixed(2)}px,0)`;
       if(hang)node.style.setProperty('--cv-near',m.nearness(pl.x,geo).toFixed(3));
       node.style.visibility='visible';node.dataset.copy=String(pl.copy);
     }
-    pool.forEach((list,i)=>{for(let k=used[i];k<list.length;k++)list[k].style.visibility='hidden'});
+    free.forEach(list=>list.forEach(k=>{k.style.visibility='hidden'}));
     refs.slats.style.backgroundPositionX=`${m.slatOffset(s.pos,geo).toFixed(3)}px`;
     section.dataset.progress=raw.toFixed(4);section.dataset.active=it[s.active].id;section.dataset.moving=s.e>0&&s.e<1?'1':'0';
     if(s.active!==lastActive){
