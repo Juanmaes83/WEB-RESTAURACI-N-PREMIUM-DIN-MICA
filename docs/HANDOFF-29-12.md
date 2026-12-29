@@ -135,7 +135,7 @@ Estas piezas no necesitan tablas nuevas, salvo la pizarra de Momentos (`restaura
 | Nº | Qué | Por qué | Necesita a Juan |
 |---|---|---|---|
 | 1 | **Encendido por local: construido** ([`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md)). Lista vacía | Queda quitar la palabra «ensayo» de la dirección en la tienda, los platos para montar y los alérgenos firmados, antes de venderlos | Su sí para encender cada módulo en cada local |
-| 2 | Base de ensayo: los cinco SQL que faltaban, **aplicados el 29/12** con el sí de Juan. Queda rehacer el de permisos por persona | Las piezas ya se pueden ensayar con datos ficticios. Aún no se han probado desde la web | Sí, permiso para el de permisos |
+| 2 | Base de ensayo: los cinco SQL que faltaban, **aplicados el 29/12** con el sí de Juan. Queda rehacer el de permisos por persona | Las piezas ya se pueden ensayar con datos ficticios. Ensayadas en una Preview el mismo día: ver 10.3 | Sí, permiso para el de permisos |
 | 3 | Pasar a migración de Producción cada SQL que se vaya a vender | Se hace módulo a módulo | Sí, permiso |
 | 4 | Conectar publicar y volver atrás (#196) | El piloto pide retirar un error en menos de un minuto | Sí, permiso |
 | 5 | Páginas legales y banner de cookies | Rellenar los datos, quitar «borrador» y separar la calculadora | Sí, datos |
@@ -285,7 +285,7 @@ Orden de Juan del 29/12: la otra cuenta sigue con todo lo que falta. La ventana 
 
 | Orden | Qué | Terminado cuando |
 |---|---|---|
-| 1 | **#404, enviar al TPV los pedidos de la web.** Ya usa `moduleOn`. El 29/12 falló en ella una comprobación ajena, `fotos-nube (motor-de-safari)`: leer el registro antes de repetirla | Todo en verde y en `main`, dormida |
+| 1 | **#404, enviar al TPV los pedidos de la web.** Ya usa `moduleOn`. El 29/12 falló en ella `fotos-nube (motor-de-safari)`: a los 15 segundos no había salido «Guardadas en tu cuenta». Esa PR no toca las fotos y puede ser lentitud, pero no está confirmado | Todo en verde y en `main`, dormida |
 | 2 | **Lo que falte del ensayo de los cinco módulos** (10.3) | Cada módulo, probado con la sesión de un dueño |
 | 3 | **Guardar las respuestas de Open Food Facts.** Su límite lo comparten todos los locales. El contacto de empresa que piden lo da Juan | Una segunda lectura del mismo código no sale a la red |
 | 4 | **Dominio propio de un local.** La página no sabe de qué local es, porque lo lee de la dirección | Un dominio de prueba abre su local sin nada en la dirección |
@@ -314,7 +314,19 @@ El 6 y el 7 salen del documento de repositorios de Juan. Código propio, no copi
 
 ### 10.3 Ensayo de los cinco módulos, 29/12
 
-EN CURSO
+Hecho en una Preview, con los módulos encendidos por la lista en un solo local de ensayo. En otro local, los cinco salen apagados.
+
+| Módulo | Probado en la web, como cliente | Probado solo en la base | Falta |
+|---|---|---|---|
+| **Tu fiesta** | Carta, importe calculado por el servidor aunque se mande otro, sala pequeña rechazada, guardar y volver a ver. Otro local no lo ve | | Configurarla desde el Studio |
+| **El Libro de tu Celebración** | Código malo rechazado, código bueno abre, foto sin pase rechazada, portada en 390 px | Crear el libro como dueño. Otra persona no puede crear ni ver | Fotos de verdad y el panel del dueño |
+| **La entrada** | Reservar, ver la entrada, romperla y repetir sin cambios. Con otra clave o en otro local, no sale | | El otro modo, en el que romperla confirma la reserva, y el dibujo de la entrada en esa página |
+| **Pregúntale a tu restaurante** | Sin sesión, o con una falsa, cerrado | Guardar costes y leer, con cero ventas | Verlo con ventas y con la sesión del dueño |
+| **Mis fotos** | Encendido solo en su local | El dueño apunta, cambia y quita una foto con el archivo ya subido. Otra persona, no. Nadie la borra del todo | Subir una foto de verdad desde dos aparatos |
+
+- **No se ha entrado con la cuenta del dueño.** Los locales de ensayo son de una cuenta real de Juan. La parte del Studio la prueba Juan, o quien siga con Juan delante.
+- **Un aviso.** La primera llamada a `/api/pos` falló una vez: Vercel cortó el arranque de la función («Application initialization timed out»). Las siguientes respondieron bien. Un TPV real tiene que reintentar si le pasa. Conviene mirar cuánto tarda en arrancar.
+- Datos ficticios borrados. La variable `MODULES_BY_RESTAURANT` de esa rama está en `0`. Producción no se ha tocado.
 
 ### 10.4 Texto para pegar en la otra cuenta
 

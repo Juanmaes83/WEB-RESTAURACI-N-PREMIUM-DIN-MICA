@@ -94,7 +94,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 **B. Lo prepara Claude y necesita el permiso de Juan**
 
 - **Encendido por local: construido el 29/12, con el «Sí, empieza» de Juan.** Un módulo se enciende en Producción solo en el local que nombre `MODULES_BY_RESTAURANT`. La lista está vacía. Falta su sí para cada módulo y cada local. Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
-- Base de ensayo: **aplicadas el 29/12, con el sí de Juan,** las cinco candidatas que faltaban: `owner_insights`, `restaurant_celebrations`, `restaurant_party_quotes`, `restaurant_ticket` y `restaurant_photos`. Las 15 funciones coinciden con el repositorio y las seis tablas están cerradas al público. Falta ensayarlas desde la web. Queda rehacer la de permisos, con la regla de nombres de foto.
+- Base de ensayo: **aplicadas el 29/12, con el sí de Juan,** las cinco candidatas que faltaban: `owner_insights`, `restaurant_celebrations`, `restaurant_party_quotes`, `restaurant_ticket` y `restaurant_photos`. Las 15 funciones coinciden con el repositorio y las seis tablas están cerradas al público. Ensayadas el mismo día en una Preview: la parte del cliente funciona; la del dueño, solo probada en la base. Detalle y cola de trabajo en el punto 10 de [`HANDOFF-29-12.md`](HANDOFF-29-12.md). Queda rehacer la de permisos, con la regla de nombres de foto.
 - Migraciones de Producción: música propia en El tocadiscos, pedir desde la mesa (M09) y las de cada módulo que se encienda. Las candidatas están en `supabase/candidates/`.
 - Franja horaria y entrega en el pago, y canje de puntos.
 - Muro de reseñas en la web: preguntar antes de empezar.
