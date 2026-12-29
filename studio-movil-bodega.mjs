@@ -10,12 +10,12 @@ export function cellarViews({D,h,btn,text,sw,row,rows,small,back,go,draw,edit,wh
   const pic=w=>typeof w.image?.src==='string'&&w.image.src||typeof w.image==='string'&&w.image||`assets/biblioteca/bodega/botella-${PIC[w.type]||'tinto'}.webp`;
   const out=w=>{const s=D.servings(w),o=off();return s.length>0&&s.every(k=>o.includes(`bodega:${w.id}:${k}`))},sub=w=>[w.do||w.winery,w.vintage,+w.format&&+w.format!==75?cl(w.format):''].filter(Boolean).join(' · ')||'Sin más datos';
   const price=w=>D.line(w.bottle)||(D.line(w.glass)?w.glass+' copa':'—'),fresh=()=>({gtin:'',from:'mano',v:{type:'tinto',format:75},sug:new Set(),year:''});
-  let query='',draft=null,saved='',few=false;const list_=traerView({D,h,btn,small,back,go,draw,why,P,plain,attempt});
+  let query='',draft=null,saved='',caja=null,few=false;const list_=traerView({D,h,btn,small,back,go,draw,why,P,plain,attempt});
   const left=w=>{const n=D.count(w.stock);return n==null?null:n===0?'No queda ninguna':n===1?'Queda 1':`Quedan ${n}`};
   const full=()=>D.wines(P()).length>=D.MAX_WINES;
 
   const BODEGA=()=>{
-    saved='';
+    saved='';caja=null;
     const all=wines(),n=all.length,list=h('ul',{class:'sm-list'}),q=h('input',{class:'sm-search',type:'search',placeholder:'Buscar en la bodega','aria-label':'Buscar en la bodega',value:query});
     const paint=()=>{const k=plain(query),hit=all.filter(w=>!few||D.short(w)).filter(w=>plain([w.name,w.winery,w.do,w.grape,w.vintage].join(' ')).includes(k));
       list.replaceChildren(...(hit.length?hit.map(w=>h('li',{},row(w.name,[small(sub(w)),out(w)?h('small',{class:'alert'},'Agotado'):null,left(w)?h('small',{class:D.short(w)?'alert':''},left(w)):null],'vino/'+w.id,price(w),pic(w)))):[h('li',{class:'sm-log'},query||few?'Ninguna botella se llama así.':'Todavía no hay botellas. Escanea la primera.')]))};
@@ -28,7 +28,7 @@ export function cellarViews({D,h,btn,text,sw,row,rows,small,back,go,draw,edit,wh
 
   /* ───── escanear ───── */
   const ESCANEAR=()=>{
-    saved='';
+    saved='';caja=null;
     const say=h('p',{class:'sm-lead',role:'status',id:'lector-voz'},'Abriendo la cámara…'),video=h('video',{'aria-label':'Imagen de la cámara',muted:true,playsinline:true}),box=h('div',{class:'sm-cam','data-s':'abriendo'},video,h('i',{'aria-hidden':'true'})),torch=btn('Encender la luz',async()=>{torch.textContent=await cam?.torch()?'Apagar la luz':'Encender la luz'},'',{hidden:true}),retry=btn('Abrir la cámara',()=>open(),'go',{hidden:true}),answer=h('div',{id:'lector-respuesta'});
     let cam=null,gone=false,turn=0;const here=()=>!gone&&location.hash==='#escanear',halt=s=>{turn++;cam?.stop();cam=null;torch.hidden=true;box.dataset.s=s};
     const TROUBLE={permiso:'La cámara está bloqueada para esta página. Puedes darle permiso en los ajustes del navegador, o usar una foto.','sin-camara':'Aquí no se puede abrir la cámara. Usa una foto o escribe el código.',ocupada:'Otra aplicación está usando la cámara. Ciérrala y vuelve a abrirla aquí.',lector:'No se ha podido descargar el lector. Comprueba la conexión.'};
@@ -82,15 +82,19 @@ export function cellarViews({D,h,btn,text,sw,row,rows,small,back,go,draw,edit,wh
   };
   /* ───── existencias y lotes: solo las ve el equipo. No se descuentan solas con los pedidos: las lleva la casa ───── */
   const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},day=d=>d?d.split('-').reverse().join('/'):'';
+  /* lo que se va escribiendo de la caja vive fuera de la pantalla: la ficha se repinta al llegar al servidor y antes se lo llevaba (29/12) */
   const STOCK=(w,S,o)=>{
     const id=w.id,n=D.count(w.stock),lots=Array.isArray(w.lots)?w.lots:[],put=(f,v)=>{if(edit({k:'vino.dato',id,f,v}))draw(false)},whole=s=>/^\s*\d{1,5}\s*$/.test(s)?+s:null,off=S.length&&S.every(k=>o.includes(`bodega:${id}:${k}`));
-    const units=h('input',{type:'text',inputmode:'numeric',name:'llegan',maxLength:5,autocomplete:'off',placeholder:'6'}),code=h('input',{type:'text',name:'lote',maxLength:40,autocomplete:'off',placeholder:'L 23-115'}),when=h('input',{type:'date',name:'fecha',value:today(),max:today()}),bad=h('p',{class:'sm-bad',role:'alert',hidden:true}),say=h('p',{class:'sm-note',role:'status'},'');
-    const photo=h('input',{type:'file',accept:'image/*',capture:'environment','aria-label':'Leer el lote de una foto',onchange:async()=>{const f=photo.files[0];photo.value='';if(!f)return;say.textContent='Leyendo la foto en este móvil…';try{const [{readLines},{lotOf}]=await Promise.all([import('./commerce/menu-ocr.mjs'),import('./commerce/bodega-lista.mjs')]),r=await readLines(f),c=lotOf(r.lines.map(l=>l.text).join('\n'));if(c){code.value=c;say.textContent='Leído de la foto. Compruébalo con la botella.'}else say.textContent='No se ve ningún lote claro. Escríbelo.'}catch{say.textContent='No se ha podido leer la foto. Escríbelo.'}}});
+    if(caja?.id!==id)caja={id,abierta:false,llegan:'',lote:'',fecha:today(),dice:''};const k=caja,va=f=>e=>{k[f]=e.target.value};
+    const units=h('input',{type:'text',inputmode:'numeric',name:'llegan',maxLength:5,autocomplete:'off',placeholder:'6',value:k.llegan,oninput:va('llegan')}),code=h('input',{type:'text',name:'lote',maxLength:40,autocomplete:'off',placeholder:'L 23-115',value:k.lote,oninput:va('lote')}),when=h('input',{type:'date',name:'fecha',max:today(),value:k.fecha,oninput:va('fecha')}),bad=h('p',{class:'sm-bad',role:'alert',hidden:true}),say=h('p',{class:'sm-note',role:'status'},k.dice);
+    /* siempre sobre la última ficha pintada, aunque la foto se empezara a leer en otra */
+    k.di=(t,lote)=>{k.dice=say.textContent=t;if(lote)k.lote=code.value=lote};
+    const photo=h('input',{type:'file',accept:'image/*',capture:'environment','aria-label':'Leer el lote de una foto',onchange:async()=>{const f=photo.files[0];photo.value='';if(!f)return;k.di('Leyendo la foto en este móvil…');try{const [{readLines},{lotOf}]=await Promise.all([import('./commerce/menu-ocr.mjs'),import('./commerce/bodega-lista.mjs')]),r=await readLines(f),c=lotOf(r.lines.map(l=>l.text).join('\n'));if(c)k.di('Leído de la foto. Compruébalo con la botella.',c);else k.di('No se ve ningún lote claro. Escríbelo.')}catch{k.di('No se ha podido leer la foto. Escríbelo.')}}});
     return h('div',{class:'sm-card',id:'existencias'},h('h3',{},'Existencias'),h('div',{class:'sm-cuenta'},btn('−',()=>put('stock',Math.max(0,(n||0)-1)),'',{'aria-label':'Una menos',disabled:!n}),h('output',{},n==null?'Sin contar':n===1?'1 botella':`${n} botellas`),btn('+',()=>put('stock',(n||0)+1),'',{'aria-label':'Una más'})),
       n===0&&!off&&S.length?h('p',{class:'sm-sug'},'No queda ninguna y tu web la sigue ofreciendo. Márcala arriba como agotada.'):n>0&&off?h('p',{class:'sm-sug'},'Hay botellas, pero está marcada como agotada.'):null,
       h('label',{class:'sm-f'},'Avisar cuando queden',h('input',{type:'text',inputmode:'numeric',name:'low',maxLength:4,value:D.count(w.low)??'',placeholder:'3',onchange:e=>{const s=e.target.value.trim(),v=s===''?'':whole(s);if(v===null){e.target.value=D.count(w.low)??'';return}put('low',v)}})),
-      h('details',{class:'sm-mas',id:'llega-caja'},h('summary',{},'Ha llegado una caja'),h('form',{onsubmit:e=>{e.preventDefault();const u=whole(units.value),c=D.line(code.value)||'';if(!u){bad.textContent='Escribe cuántas botellas han llegado.';bad.hidden=false;return}
-          if((c||when.value)&&edit({k:'vino.lotes',id,v:[{code:c,date:when.value,n:u},...lots].slice(0,D.MAX_LOTS)}))edit({k:'vino.dato',id,f:'stock',v:Math.min(D.COUNT.stock[1],(n||0)+u)});draw(false)}},
+      h('details',{class:'sm-mas',id:'llega-caja',open:k.abierta,ontoggle:e=>{if(e.target.isConnected)k.abierta=e.target.open}},h('summary',{},'Ha llegado una caja'),h('form',{onsubmit:e=>{e.preventDefault();const u=whole(units.value),c=D.line(code.value)||'';if(!u){bad.textContent='Escribe cuántas botellas han llegado.';bad.hidden=false;return}
+          if((c||when.value)&&edit({k:'vino.lotes',id,v:[{code:c,date:when.value,n:u},...lots].slice(0,D.MAX_LOTS)}))edit({k:'vino.dato',id,f:'stock',v:Math.min(D.COUNT.stock[1],(n||0)+u)});caja=null;draw(false)}},
         h('div',{class:'sm-two'},h('label',{class:'sm-f'},'Botellas',units),h('label',{class:'sm-f'},'Fecha',when)),h('label',{class:'sm-f'},'Lote (si lo lleva)',code),h('label',{class:'sm-btn sm-file'},'Leer el lote de una foto',photo),say,bad,h('button',{type:'submit',class:'sm-btn go'},'Sumar a las existencias'))),
       lots.length?h('div',{},h('h4',{},'Lotes recibidos'),h('ul',{class:'sm-sueltos'},lots.map((l,i)=>h('li',{},h('span',{},[l.code||'Sin lote',day(l.date),l.n!=null?`${l.n} recibidas`:''].filter(Boolean).join(' · ')),btn('Quitar',()=>{if(edit({k:'vino.lotes',id,v:lots.filter((_,k)=>k!==i)}))draw(false)},'',{'aria-label':`Quitar el lote ${l.code||day(l.date)}`}))))):null,
       h('p',{class:'sm-note'},'Solo lo ve tu equipo: no sale en la web. Los pedidos no lo descuentan solos.'));

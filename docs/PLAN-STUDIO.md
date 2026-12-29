@@ -65,7 +65,7 @@ Quién viene, qué escribe y cómo vuelve. A todo el ancho. La vista previa se a
 | Clientes, puntos y sellos | Clientes y club | `negocio-clientes` | Carné del club (`CARNE_TEST`); Alta en el club con el QR (`CLUB_ALTA_QR_TEST`); Clientes que repiten (`CLUB_REPEAT_TEST`); Volver a invitar (`REACTIVATION_TEST`); Tarjeta de sellos (`SELLOS_TEST`) |
 | Mensajes y opiniones · «Mensajes» | Mensajes y opiniones | `negocio-mensajes` | Mensajes; Caritas en la opinión (`M07_TEST`); Probar respuestas automáticas (`ATENCION_RESPUESTAS_TEST`); Conseguir más reseñas |
 | Mensajes y opiniones · «Contestar reseñas» | Reseñas | `reviews` | — |
-| Vídeos para tus redes · «Con tus fotos» | Vídeo de tus platos | `video-platos` | Vídeo de tus platos (`VIDEO_PLATOS_TEST`) |
+| Vídeos para tus redes · «Con tus fotos» (dentro de «Publicar en redes» si el local la tiene) | Vídeo de tus platos | `video-platos` | Vídeo de tus platos (`VIDEO_PLATOS_TEST`) |
 | Vídeos para tus redes · «Pintados» | Taller de Animaciones | `taller` | — |
 
 ### Mi carta
@@ -214,7 +214,7 @@ Cada una va dormida, con pruebas y con capturas de antes y después. La siguient
 | Fase | Qué | Terminada cuando |
 |---|---|---|
 | 0 · C22 · **hecha** | La foto de antes: el censo y la prueba que lo compara | Se pasa dos veces y sale igual |
-| 1 · C22 · **hecha, espera que Juan la vea** | Orden y nombres: zonas, Inicio, galería de efectos, imágenes, estado, fuera el cursor de adorno | Las 59 a 3 pulsaciones o menos, el censo cuadra y no hay jerga en menús ni títulos |
+| 1 · C22 · **hecha y fusionada, dormida (#421)** | Orden y nombres: zonas, Inicio, galería de efectos, imágenes, estado, fuera el cursor de adorno | Las 59 a 3 pulsaciones o menos, el censo cuadra y no hay jerga en menús ni títulos |
 | 2 · C23 | Las seis parejas y las piezas de «Pedido», con pestañas. Quién ve qué, según su permiso. Día a día y Clientes a todo el ancho. En «Vinos», un paso claro al móvil para escanear botellas | No se pierde nada a medias al cambiar de pestaña |
 | 3 · C16 | Letra legible. Prototipo en `studio/legible`: de 6.421 textos pequeños a 66 | Cero por debajo de 12 px y de 4,5 de contraste |
 | 4 · C24 | Textos por dentro: ayudas, avisos, botones y las 80 casillas sin etiqueta | Alguien de fuera lo entiende sin preguntar |
@@ -241,6 +241,8 @@ Sustituye a «Vídeos para tus redes» en la zona Clientes. No quita nada: los v
 **Reglas.** El Studio no dice «publicado» si solo ha abierto la red: dice «preparado», y el dueño lo marca. Sin fecha límite inventada ni horas «mejores» sin datos suyos. Las condiciones y límites de cada red se comprueban en su documentación oficial antes de construir la pieza D.
 
 **Orden propuesto:** C27, A, B, C. La D, cuando haya cuentas.
+
+**Hecho el 29/12, dormido:** C27, A, B y C. Ver [`PUBLICAR-EN-REDES.md`](PUBLICAR-EN-REDES.md).
 
 ## 8. Lo que decide Juan
 

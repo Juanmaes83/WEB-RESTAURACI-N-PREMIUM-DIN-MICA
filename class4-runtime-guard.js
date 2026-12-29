@@ -852,15 +852,28 @@ window.RestaurantLocal=Object.freeze({id(){
     script('taller-cargar.js','tallerLoader').then(()=>window.cargarTaller()).then(on=>{if(on)window.TallerPanel.tab()}).catch(()=>{});
   },true);
   let videoStudioPromise=null;
+  const videoFiles=async()=>{await script('dos-idiomas.js','idiomasRuntime');await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
+    await script('video-platos-sonido.js','videoSoundRuntime');await script('video-platos-studio.js','videoStudioRuntime')};
   const loadVideoStudio=()=>videoStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
     const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'video-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
-    await script('dos-idiomas.js','idiomasRuntime');await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
-    await script('video-platos-sonido.js','videoSoundRuntime');await script('video-platos-studio.js','videoStudioRuntime');window.RestaurantVideoStudio.tab();
+    await videoFiles();window.RestaurantVideoStudio.tab();
   })().catch(()=>{videoStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadVideoStudio()},true);
+
+  /* Publicar en redes (C26, 29/12). DORMIDO: solo se descarga al abrir el Studio y si redes-status responde encendido (PUBLICAR_REDES_TEST; en Producción,
+     solo por la lista). Usa el motor de los vídeos, sin encender su pestaña. No publica ni manda nada. Ver docs/PUBLICAR-EN-REDES.md */
+  let redesPromise=null;
+  const loadRedesStudio=()=>redesPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'redes-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await videoFiles();await script('publicar-redes.js','redesRuntime');await script('publicar-redes-studio.js','redesStudioRuntime');window.RestaurantPublicarStudio.tab();
+  })().catch(()=>{redesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadRedesStudio()},true);
 
   /* Momentos (27/12): las piezas de los lotes 1 a 6 con los datos del local. DORMIDO. Sin ninguna pieza
      puesta en `modules.momentos` no se descarga nada; con alguna, momentos-web.js pregunta a heroes-status y solo con

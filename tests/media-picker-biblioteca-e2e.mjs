@@ -95,6 +95,19 @@ for(const vp of [{width:1440,height:900},{width:390,height:844}]){
   ok(!errs.length,`${tag} · sin errores de página`,errs.slice(0,3).join(' | '));
   await ctx.close();
 }
+/* 29/12 · Safari en privado no admite archivos en IndexedDB: la foto se guarda en el sitio de reserva y tiene que salir igual en «Mis archivos» */
+{
+  const ctx=await browser.newContext(),page=await ctx.newPage();
+  await page.addInitScript(()=>{const P=IDBObjectStore.prototype,put=P.put;P.put=function(v,...k){if(Object.values(v||{}).some(x=>x instanceof Blob))throw new DOMException('Error preparing Blob/File data to be stored in object store','UnknownError');return put.call(this,v,...k)}});
+  await page.goto(`${url}/`,{waitUntil:'load',timeout:45000});
+  await page.waitForFunction(()=>window.RestaurantStore?.saveMedia&&window.RestaurantProgressiveRuntime?.loadSharedMedia,null,{timeout:30000});
+  const r=await page.evaluate(async()=>{await window.RestaurantProgressiveRuntime.loadSharedMedia();const M=window.RestaurantMedia,b=await (await fetch('assets/biblioteca/postres/tarta-queso.webp')).blob();
+    await M.save('mia/reserva',new File([b],'mi tarta.webp',{type:'image/webp'}));const l=(await M.list()).filter(x=>x.ref==='mia/reserva'),back=(await M.load('mia/reserva'))?.file?.size;
+    await M.forget('mia/reserva');return {modo:window.RestaurantStore.getMode?.(),n:l.length,nombre:l[0]?.name,kind:l[0]?.kind,igual:back===b.size,queda:(await M.list()).filter(x=>x.ref==='mia/reserva').length}});
+  ok(r.n===1&&r.nombre==='mi tarta.webp'&&r.kind==='image'&&r.igual,'reserva · una foto guardada fuera de IndexedDB sale en «Mis archivos», entera',JSON.stringify(r));
+  ok(r.queda===0,'reserva · y al borrarla desaparece de la lista',JSON.stringify(r));
+  await ctx.close();
+}
 await browser.close();server.close();
 const passed=checks.filter(c=>c.ok).length;
 fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify({passed,total:checks.length,checks},null,2));
