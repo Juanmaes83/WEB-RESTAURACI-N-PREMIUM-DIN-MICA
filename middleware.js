@@ -20,10 +20,13 @@ const placeCookie=(id,age=86400)=>`fs_local=${id}; Path=/; Max-Age=${age}; SameS
 
 async function siteRewrite(request,{env=globalThis.process?.env||{},fetchImpl=globalThis.fetch}={}){
   try{
-    if(env.SITE_HOSTS_ENABLED!=='1')return pass();
-    const url=new URL(request.url);
+    const own=env.SITE_HOSTS_ENABLED==='1',head=env.SITE_HEAD_ENABLED==='1';
+    if(!own&&!head)return pass();
+    const url=new URL(request.url),asked=url.searchParams.get('restaurantSite')||'';
     const host=cleanHost(request.headers.get('host')||url.host);
-    if(isPlatformHost(host,env.PLATFORM_HOSTS)||!HOST.test(host))return pass();
+    /* con SITE_HEAD_ENABLED, la página de un local sale ya con su nombre y su foto (server/site-page.mjs) */
+    const page=id=>{const to=new URL('/api/quotes',url);to.searchParams.set('pagina',id);return to};
+    if(!own||isPlatformHost(host,env.PLATFORM_HOSTS)||!HOST.test(host))return head&&UUID.test(asked)&&url.searchParams.get('studioPreview')!=='1'?rewriteTo(page(asked)):pass();
     /* en Producción, nunca el sandbox (M01 · R1) */
     const base=env.VERCEL_ENV==='production'?(env.SUPABASE_URL!==env.RESTAURANT_SANDBOX_URL?env.SUPABASE_URL:''):(env.SUPABASE_URL||env.RESTAURANT_SANDBOX_URL),key=env.SUPABASE_SECRET_KEY;
     if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(String(base||''))||!key)return pass();
@@ -42,7 +45,7 @@ async function siteRewrite(request,{env=globalThis.process?.env||{},fetchImpl=gl
     /* en el dominio de un local manda su local: un enlace con identificador, suyo o de otro, se queda en la dirección limpia */
     if(to.searchParams.has('restaurantSite')){to.searchParams.delete('restaurantSite');return new Response(null,{status:307,headers:{location:String(to),'set-cookie':placeCookie(id)}})}
     to.searchParams.set('restaurantSite',id);
-    return rewriteTo(to,{'set-cookie':placeCookie(id)});
+    return rewriteTo(head?page(id):to,{'set-cookie':placeCookie(id)});
   }catch{return pass()}
 }
 

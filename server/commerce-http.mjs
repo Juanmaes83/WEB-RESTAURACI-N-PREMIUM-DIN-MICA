@@ -58,8 +58,20 @@ async function prepare(req,res){
   return {rpc,body};
 }
 
+/* GET /api/quotes?pagina=<local> · la página de un local ya con su nombre y su foto (V15). La llama middleware.js por dentro.
+   Las mismas puertas que el resto: si algo no deja pasar, la página sale sin la muestra y sin datos de nadie */
+async function page(req,res,{sitePage},id){
+  const r=await sitePage({rpc:gate()||!restaurantAllowed(id)?null:rpcFactory(),sign:signerFactory(),id,host:req.headers?.['x-forwarded-host']||req.headers?.host});
+  res.statusCode=r.status;res.setHeader('Content-Type','text/html; charset=utf-8');
+  res.setHeader('Cache-Control',r.found?'public, max-age=0, s-maxage=60, stale-while-revalidate=300':'no-store');
+  res.end(req.method==='HEAD'?undefined:r.html);
+}
+
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
 export async function quotes(req,res){
+  if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
+    const P=await import('./site-page.mjs'),id=P.sitePageId(req);if(id)return page(req,res,P,id);   /* se carga aquí: apagado, los pedidos ni lo ven */
+  }
   const p=await prepare(req,res);if(!p)return;
   try{
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
