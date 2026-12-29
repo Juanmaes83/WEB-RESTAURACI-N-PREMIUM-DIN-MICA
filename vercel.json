@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node scripts/seo-geo-materialize-public.cjs --output=. --template=index.html",
+  "buildCommand": "node scripts/seo-geo-materialize-public.cjs --output=. --template=index.html && node scripts/demo-enlazar.cjs .",
   "outputDirectory": ".",
   "rewrites": [
     {
@@ -27,6 +27,7 @@
     {"source": "/private/:path*", "destination": "/", "permanent": false}
   ],
   "functions": {
-    "api/kitchen.js": {"includeFiles": "private/**"}
+    "api/kitchen.js": {"includeFiles": "private/**"},
+    "api/quotes.js": {"includeFiles": "index.html"}
   }
 }

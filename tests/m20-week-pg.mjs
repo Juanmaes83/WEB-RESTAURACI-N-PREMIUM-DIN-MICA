@@ -109,6 +109,6 @@ await ok('dormida: sin WEEK_SUMMARY_TEST, o en Producción aunque esté puesto, 
   assert.equal(weekEnabled({}),false);assert.equal(weekEnabled({WEEK_SUMMARY_TEST:'1',VERCEL_ENV:'production'}),false);
   assert.equal(weekEnabled({WEEK_SUMMARY_TEST:'yes',VERCEL_ENV:'preview'}),false);assert.equal(weekEnabled({WEEK_SUMMARY_TEST:'1',VERCEL_ENV:'preview'}),true);
   const src=readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
-  assert.match(src,/action==='week'\)return send\(res,weekEnabled\(\)\?await s\.week\(.*\):\{status:404,ok:false,reason:'week'\}\)/);
+  assert.match(src,/action==='week'\)return send\(res,weekEnabled\(process\.env,p\.body\.restaurantId\)\?await s\.week\(.*\):\{status:404,ok:false,reason:'week'\}\)/);
 });
 console.log(`m20-week-pg: ${n}/${n} PASS`);

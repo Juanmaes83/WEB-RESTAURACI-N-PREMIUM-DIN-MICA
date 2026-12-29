@@ -172,7 +172,7 @@ export function mount(panel){
   };
   const saveButton=box.querySelector('button');
   const remote=window.RestaurantCloudPreview?.saveKitchen;
-  if(remote)box.querySelector('small').textContent='Ensayo por versión. Solo el propietario. Un cambio de carta exige una nueva revisión.';
+  if(remote)box.querySelector('small').textContent='Se guarda para esta versión de la carta. Solo el propietario. Un cambio de carta exige una nueva revisión.';
   saveButton.onclick=async()=>{
     const d=current();
     if(!d||recipe(d)!==fingerprint){refresh();return}

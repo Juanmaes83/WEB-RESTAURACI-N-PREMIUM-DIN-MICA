@@ -377,4 +377,4 @@ async function start(){
     }
   });
 }
-if(new URLSearchParams(location.search).get('tienda')==='ensayo'&&W.top===W&&!W.RestaurantStorefront)start();
+if((new URLSearchParams(location.search).get('tienda')==='ensayo'||D.documentElement.dataset.tienda==='on')&&W.top===W&&!W.RestaurantStorefront)start();

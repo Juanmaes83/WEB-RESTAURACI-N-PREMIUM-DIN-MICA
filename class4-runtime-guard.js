@@ -1,4 +1,11 @@
 /* CLASS 04 — regression guard: the public experience must survive Studio/storage failures. */
+/* El local de esta página: el de la web publicada, el abierto en el Studio o, en la vista previa (un marco), el del Studio que la contiene.
+   Lo usa quien pregunta al servidor si un módulo está encendido. Sin local, el id nulo: en Producción nunca enciende nada. Ver docs/ENCENDIDO-POR-LOCAL.md */
+window.RestaurantLocal=Object.freeze({id(){
+  const outer=()=>{try{return window.parent!==window?window.parent.RestaurantCloudPreview?.projectId?.():''}catch{return ''}};
+  return [document.documentElement.dataset.restaurantId,window.RestaurantCloudPreview?.projectId?.(),outer()]
+    .find(v=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(v||''))||'00000000-0000-4000-8000-000000000000';
+}});
 (() => {
   'use strict';
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -239,7 +246,24 @@
 
   /* CLASS 32 — Pedido. OFF no descarga nada; ON carga modelo + motor (la ficha y la
      bolsa); el panel de Studio sólo cuando se abre el Studio. */
+  /* C4 · la tienda tiene dos direcciones. ?tienda=ensayo, la de probar, como siempre. ?tienda=1, la de los clientes: DORMIDA,
+     el servidor decide para ESTE local (TIENDA_TEST en ensayo; en Producción, solo la lista). El pedido espera la respuesta
+     porque la ficha comprable de Class 32 se decide al cargar. Cualquier duda → la carta de siempre. */
+  const tiendaPide=new URLSearchParams(location.search).get('tienda');
+  let tiendaPromise=null;
+  const tiendaLista=()=>tiendaPromise??=(async()=>{
+    if(tiendaPide==='ensayo')return true;
+    if(tiendaPide!=='1'||window.top!==window)return false;
+    /* el local, igual que restaurant-cloud-preview.js: la dirección, el Studio con cuenta o la cookie del dominio propio */
+    const q=new URLSearchParams(location.search);let own='';try{own=document.cookie.match(/(?:^|;\s*)fs_local=([0-9a-f-]{36})(?:;|$)/i)?.[1]||''}catch{}
+    const id=[q.get('restaurantSite'),q.get('cloud')==='1'?q.get('restaurant'):own].find(v=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(v||''))||window.RestaurantLocal.id();
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:id,action:'tienda-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return false;
+    root.dataset.tienda='on';return true;
+  })().catch(()=>false);
   const loadOrder=()=>orderPromise??=(async()=>{
+    if(tiendaPide==='1')await tiendaLista();
     style('styles-v32.css','order-styles');
     await chain(['class32-order-model.js','class32-order-engine.js']);
   })().catch(e=>{orderPromise=null;root.dataset.order='error';console.error('[progressive] order',e)});
@@ -570,16 +594,17 @@
     style('commerce/styles-commerce.css','commerce-styles');
     await import('./commerce/storefront.mjs');
   })().catch(e=>{storefrontPromise=null;root.dataset.storefront='error';console.error('[progressive] storefront',e)});
-  if(new URLSearchParams(location.search).get('tienda')==='ensayo'&&window.top===window)loadStorefront();
+  if(tiendaPide==='ensayo'&&window.top===window)loadStorefront();
+  else if(tiendaPide==='1')tiendaLista().then(on=>{if(on)loadStorefront()});
 
   /* M04 · Alta desde la carta en el Studio normal (sin ?tienda=ensayo): DORMIDA. Al abrir el Studio pregunta al
      servidor; solo con M04_TEST (nunca en Producción) se descarga el bloque. Con ?tienda=ensayo lo monta la tienda.
      En localhost no se pregunta: ahí corren las pruebas estáticas, sin /api (evita un 404 en su consola). */
   let menuDraftPromise=null;
   const loadMenuDraftStudio=()=>menuDraftPromise??=(async()=>{
-    if(new URLSearchParams(location.search).get('tienda')==='ensayo')return;
+    if(await tiendaLista())return;
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'m04-status'})});   /* la ruta exige un UUID; el nulo, como en las páginas de ensayo */
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'m04-status'})});   /* la ruta exige un UUID; el nulo, como en las páginas de ensayo */
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     style('commerce/styles-commerce.css','commerce-styles');
@@ -591,9 +616,9 @@
      Con ?tienda=ensayo lo monta la tienda. En localhost no se pregunta (pruebas estáticas, sin /api). */
   let configuratorStudioPromise=null;
   const loadConfiguratorStudio=()=>configuratorStudioPromise??=(async()=>{
-    if(new URLSearchParams(location.search).get('tienda')==='ensayo')return;
+    if(await tiendaLista())return;
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'configurador-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'configurador-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     style('commerce/styles-commerce.css','commerce-styles');
@@ -606,7 +631,7 @@
   let servicesStudioPromise=null;
   const loadServicesStudio=()=>servicesStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'servicios-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'servicios-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     (await import('./studio-servicios.mjs')).mount();
@@ -621,7 +646,7 @@
     .catch(e=>{heroPortadaPromise=null;console.error('[progressive] hero portada',e)});
   const loadHeroStudio=()=>heroStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'heroes-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'heroes-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await loadHeroPortada();
@@ -636,7 +661,7 @@
     .catch(e=>{cartaPopPromise=null;console.error('[progressive] carta pop',e)});
   const loadCartaPopStudio=()=>cartaPopStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'carta-pop-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'carta-pop-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await loadCartaPop();
@@ -651,7 +676,7 @@
     .catch(e=>{katanaPromise=null;console.error('[progressive] katana',e)});
   const loadKatanaStudio=()=>katanaStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'katana-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'katana-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await loadKatana();await window.KatanaViva.withMenu();
@@ -665,7 +690,7 @@
   let fullMenuPromise=null,fullMenuStudioPromise=null;
   const loadFullMenu=()=>fullMenuPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'carta-pantalla-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'carta-pantalla-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return false;
     await script('carta-pantalla-web.js','fullMenuRuntime');return true;
@@ -682,7 +707,7 @@
   let openHousePromise=null,openHouseStudioPromise=null;
   const loadOpenHouse=()=>openHousePromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'casa-abierta-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'casa-abierta-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return false;
     await script('casa-abierta-web.js','openHouseRuntime');return true;
@@ -699,7 +724,7 @@
   let labelArchivePromise=null,labelArchiveStudioPromise=null;
   const loadLabelArchive=()=>labelArchivePromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'archivo-etiquetas-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'archivo-etiquetas-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return false;
     await script('archivo-etiquetas-web.js','labelArchiveRuntime');return true;
@@ -717,7 +742,7 @@
   let entradaCuerdaPromise=null;
   const loadEntradaCuerda=()=>entradaCuerdaPromise??=(async()=>{
     if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'entrada-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'entrada-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await script('entrada-cuerda-web.js','entradaCuerdaRuntime');
@@ -732,7 +757,7 @@
   const loadExtra=id=>Object.hasOwn(EXTRAS,id)?extraPromise[id]??=(async()=>{
     if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
     const [action,file,key]=EXTRAS[id];
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await script(file,key);
@@ -746,7 +771,7 @@
   let burgerPromise=null;
   const loadBurger=()=>burgerPromise??=(async()=>{
     /* también en la vista previa del Studio, que es un marco: si no, allí se vería la portada de siempre */if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'hamburguesa-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'hamburguesa-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await script('hamburguesa-web.js','burgerRuntime');
@@ -765,7 +790,7 @@
   let videoStudioPromise=null;
   const loadVideoStudio=()=>videoStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'video-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'video-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await script('dos-idiomas.js','idiomasRuntime');await script('video-platos-mp4.js','videoMp4Runtime');await script('video-platos.js','videoRuntime');
@@ -781,7 +806,7 @@
     .catch(e=>{momentosPromise=null;console.error('[progressive] momentos',e)});
   const loadMomentosStudio=()=>momentosStudioPromise??=(async()=>{
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
-    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'heroes-status'})});
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'heroes-status'})});
     const d=await r.json().catch(()=>({}));
     if(!(r.ok&&d.ok===true&&d.enabled===true))return;
     await loadMomentos();

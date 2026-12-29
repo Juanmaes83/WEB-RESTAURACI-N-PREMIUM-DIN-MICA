@@ -1,11 +1,12 @@
 /* Lote E · POST /api/quotes {restaurantId, action:'salaCarta'} → lo que enseña la tele del local y con lo que juegan los que esperan.
    Solo lo PUBLICADO: platos a la venta con foto, y la pizarra si es la de hoy. Ni borradores ni datos de clientes. Dormida salvo SALA_TEST. */
+import {moduleOn} from './encendido.mjs';
 import {createRequire} from 'node:module';
 import {salaFrom,dayEnd} from '../commerce/sala.mjs';
 import {pizarraService} from './pizarra.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js'),orderModel=require('../class32-order-model.js');
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
-export const salaEnabled=(e=process.env)=>e.SALA_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const salaEnabled=(e=process.env,id)=>moduleOn('SALA_TEST',id,e);
 export async function salaCard({rpc,now=()=>Date.now()},id){
   if(!UUID.test(String(id||'')))return {status:422,ok:false,reason:'restaurant'};
   const c=await rpc('quotes_context',{p_restaurant:id,p_now:null});if(!c?.publication)return {status:404,ok:false,reason:'unpublished'};

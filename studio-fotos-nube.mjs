@@ -5,7 +5,7 @@
    · Quitar una foto la quita de todos los aparatos, pero el archivo se queda: la web publicada puede estar usándola. */
 const BUCKET='restaurant-drafts',PAGE=500,UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
-export const enabled=()=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'fotos-nube-status'})})
+export const enabled=({projectId}={})=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:projectId||'00000000-0000-4000-8000-000000000000',action:'fotos-nube-status'})})
   .then(async r=>r.ok&&(await r.json()).enabled===true).catch(()=>false);
 
 /* request: la de restaurant-cloud-preview.js, con la sesión puesta. local: all(), toca(), put(), remove() */

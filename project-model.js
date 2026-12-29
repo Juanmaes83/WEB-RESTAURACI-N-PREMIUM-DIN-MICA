@@ -265,8 +265,54 @@
     return stable(project);
   }
 
+  /* Un texto vive en el proyecto y, además, en sus copias por idioma (i18n), que son las que pinta la web. Al cambiarlo
+     hay que poner al día las copias: si no, la web sigue enseñando lo de antes, alérgenos incluidos (29/12/2026).
+     · La copia en español recibe el texto nuevo.
+     · En los demás idiomas, precio, alérgenos e ingredientes se vacían, y vacíos se ve el español: un dato viejo ahí es
+       peligroso. El resto de la traducción es trabajo del dueño y se conserva: corregir una errata no puede borrársela.
+     · Lo que siga siendo, letra por letra, el texto de la plantilla (`template`) se vacía: hablaba de otro restaurante.
+       También la historia y la elaboración de un plato al que se le cambia el nombre.
+     · Una copia que se haya cambiado a la vez, a propósito, no se toca.
+     `before` es lo de antes del cambio (copiesOf). Modifica config y dice cuántas copias ha tocado. */
+  const COPY_SECTIONS=['hero','philosophy','orbital','origin','atmosphere','chef','visit','footer'];
+  const COPY_DISH=['name','meta','short','price','ingredients','origin','technique','pairing','note','allergens','category'];
+  const COPY_FACTS=['price','allergens','ingredients'];
+  const same=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+  const has=(o,k)=>!!o&&typeof o==='object'&&Object.prototype.hasOwnProperty.call(o,k);
+  function copiesOf(config){
+    return clone({texts:Object.fromEntries(COPY_SECTIONS.map(s=>[s,config?.[s]||{}])),
+      dishes:(config?.dishes||[]).filter(d=>d?.id).map(d=>Object.fromEntries(['id',...COPY_DISH].filter(k=>has(d,k)).map(k=>[k,d[k]]))),i18n:config?.i18n||{}});
+  }
+  function syncCopies(config,before,template){
+    let touched=0;const langs=Object.entries(config?.i18n||{}).filter(([,copy])=>copy&&typeof copy==='object');
+    const put=(lang,node,old,key,value,demo,fact)=>{
+      if(!has(node,key)||!same(node[key],old?.[key]))return;
+      if(lang!=='es'&&!fact&&!(has(demo,key)&&same(node[key],demo[key])))return;
+      const next=lang==='es'?clone(value??''):Array.isArray(node[key])?[]:'';
+      if(!same(node[key],next)){node[key]=next;touched++}
+    };
+    for(const section of COPY_SECTIONS){
+      const now=config?.[section]||{},was=before?.texts?.[section]||{};
+      for(const key of Object.keys(now)){
+        if(same(now[key],was[key])||!(typeof now[key]==='string'||Array.isArray(now[key])))continue;
+        for(const [lang,copy] of langs)put(lang,copy[section],before?.i18n?.[lang]?.[section],key,now[key],template?.i18n?.[lang]?.[section]);
+      }
+    }
+    const old=new Map((before?.dishes||[]).map(d=>[d.id,d]));
+    for(const dish of config?.dishes||[]){
+      const was=old.get(dish?.id);if(!was)continue;
+      const changed=COPY_DISH.filter(k=>!same(dish[k],was[k]));
+      for(const [lang,copy] of langs){
+        const node=copy.dishes?.[dish.id],prev=before?.i18n?.[lang]?.dishes?.[dish.id],demo=template?.i18n?.[lang]?.dishes?.[dish.id];if(!node)continue;
+        for(const key of changed)put(lang,node,prev,key,dish[key],demo,COPY_FACTS.includes(key));
+        if(changed.includes('name'))for(const key of ['story','elaboration'])put('',node,prev,key,'',demo);
+      }
+    }
+    return touched;
+  }
+
   return Object.freeze({
     FORMAT,SCHEMA_VERSION,NAMESPACES,
-    normalize,migrate,toRuntime,exportJSON,importJSON,semantic
+    normalize,migrate,toRuntime,exportJSON,importJSON,semantic,copiesOf,syncCopies
   });
 });

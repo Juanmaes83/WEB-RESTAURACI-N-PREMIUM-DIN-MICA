@@ -28,7 +28,7 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,origin=location.ori
     const src=h('input',{'aria-label':'Proveedor del TPV',placeholder:'nombre-del-tpv',value:(st.source||'tpv:').replace(/^tpv:/,'')});
     const link=h('form',{class:'rs-team__form'},src,h('button',{type:'submit',class:st.connected?'rs-bill__ghost':'rs-bill__cta'},st.connected?'Guardar':'Enlazar TPV'));
     link.onsubmit=async e=>{e.preventDefault();
-      const d=await call({action:'connect',source:'tpv:'+src.value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-'),mapping:st.mapping||{}});
+      const d=await call({action:'connect',source:'tpv:'+src.value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-')});
       if(d.ok){live.textContent=d.secret?'Enlazado. Copia ahora el secreto: no se volverá a mostrar.':'Guardado.';render({...st,connected:true,source:d.source},d.secret)}
       else live.textContent=d.reason==='source'?'Escribe el nombre del proveedor (letras, números y guiones).':'No se pudo guardar.'};
     const parts=[head(st.connected?['Enlazado','ok']:['Sin enlazar','none']),
@@ -55,6 +55,12 @@ export function mount(panel,{token,projectId,fetchImpl=fetch,origin=location.ori
             :h('ul',{class:'rs-pos__diffs'},d.differences.map(x=>h('li',{},KIND[x.kind]+': '+(x.kind==='importe'?FIELD[x.field]+' TPV '+(x.field.includes('ickets')?x.tpv:fmt(x.tpv))+' · recibido '+(x.field.includes('ickets')?x.libro:fmt(x.libro)):(x.externalId||x.eventId))))));
         live.textContent=d.match?'Cierre conciliado.':d.differences.length+' diferencia(s).'};
       parts.push(h('h5',{},'Conciliar el cierre del día'),f,out);
+      /* pedidos web → TPV: módulo aparte, solo si el servidor lo tiene encendido */
+      if(st.out===true){const out=h('div',{'data-envio':''});parts.push(out);
+        import('./studio-tpv-envio.mjs').then(m=>m.mountOut(out,{call})).catch(()=>out.remove())}
+      /* parejas TPV ↔ carta: módulo aparte, solo si el servidor lo tiene encendido */
+      if(st.pairs===true){const pairs=h('div',{'data-parejas':''});parts.push(pairs);
+        import('./studio-tpv-parejas.mjs').then(m=>m.mountPairs(pairs,{call})).catch(()=>pairs.remove())}
     }
     box.replaceChildren(...parts,live,h('p',{class:'rs-bill__note'},'Prueba con datos ficticios hasta enlazar un TPV real.'));
   }

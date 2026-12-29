@@ -4,7 +4,9 @@
   const params = new URLSearchParams(location.search);
   const publication = params.get('restaurantPublication');
   /* Dominio y hosting (fase 0): web publicada en público, sin sesión (?restaurantSite=<restaurante>) */
-  const site = params.get('restaurantSite');
+  /* en el dominio propio de un local la dirección no lleva nada: lo dice la cookie que pone middleware.js (server/site-host.mjs) */
+  const ownPlace = () => { try { return document.cookie.match(/(?:^|;\s*)fs_local=([0-9a-f-]{36})(?:;|$)/i)?.[1] || ''; } catch { return ''; } };
+  const site = params.get('restaurantSite') || (params.get('cloud') === '1' || publication ? '' : ownPlace());
   if (params.get('studioPreview') === '1' || (params.get('cloud') !== '1' && !publication && !site)) return;
 
   const model = window.RestaurantProjectModel;
@@ -450,16 +452,16 @@
     import('./studio-reservas-publicas.mjs').then(async m => { if (await m.enabled({token, projectId:draft.id})) m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin reservas desde la web, el Studio funciona igual */ });
     /* Lote E · la pantalla del local y los juegos de la espera: dormido salvo SALA_TEST; sin él no se monta nada */
-    import('./studio-sala.mjs').then(async m => { if (await m.enabled()) await m.mount(panel, {projectId:draft.id}); })
+    import('./studio-sala.mjs').then(async m => { if (await m.enabled(draft.id)) await m.mount(panel, {projectId:draft.id}); })
       .catch(() => { /* sin la pantalla del local, el Studio funciona igual */ });
     /* F3 · los envases para llevar: dormido salvo CAJA_TEST; sin él no se monta nada */
     import('./studio-envases.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {projectId:draft.id}); })
       .catch(() => { /* sin envases, el Studio funciona igual */ });
     /* «Mis fotos» en la cuenta, en todos los aparatos: dormido salvo FOTOS_NUBE_TEST; sin él, en este navegador como siempre */
-    import('./studio-fotos-nube.mjs').then(async m => { if (await m.enabled()) await m.mount({request, projectId:draft.id}); })
+    import('./studio-fotos-nube.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount({request, projectId:draft.id}); })
       .catch(() => { /* sin la cuenta, Mis fotos funciona igual en este aparato */ });
     /* Lote D · el libro de una celebración y «Tu fiesta»: dormido salvo CELEBRACIONES_TEST; sin él no se monta nada */
-    import('./studio-celebraciones.mjs').then(async m => { if (await m.enabled()) await m.mount(panel, {request, projectId:draft.id}); })
+    import('./studio-celebraciones.mjs').then(async m => { if (await m.enabled(draft.id)) await m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin celebraciones, el Studio funciona igual */ });
     panel.querySelector('[data-cloud-projects]').onclick = async () => {
       if (mediaWrites) { info.textContent = 'Espera a que termine la subida.'; return; }

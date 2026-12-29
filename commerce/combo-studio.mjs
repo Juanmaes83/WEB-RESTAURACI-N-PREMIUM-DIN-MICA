@@ -22,7 +22,7 @@ export function example(dishes){
 export function mount(panel){
   if(panel.querySelector('.fs-combo-admin'))return;
   const box=el('section','fs-admin fs-combo-admin');box.setAttribute('aria-labelledby','fs-combo-admin-t');
-  const h=el('h4','fs-admin-title','Menú combinado · ensayo');h.id='fs-combo-admin-t';
+  const h=el('h4','fs-admin-title','Menú combinado');h.id='fs-combo-admin-t';
   const help=el('p','fs-admin-help','Precio fijo por menú con grupos (principal, acompañamiento…) y suplementos. Para que el cliente lo vea, añade el bloque «Menú combinado» en Portada de la tienda.');
   const status=el('p','fs-admin-status');status.setAttribute('role','status');
   const on=el('label','fs-admin-feat');const chk=el('input');chk.type='checkbox';on.append(chk,D.createTextNode(' Menús combinados activos'));

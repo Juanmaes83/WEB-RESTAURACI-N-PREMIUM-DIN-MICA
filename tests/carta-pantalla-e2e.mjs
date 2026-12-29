@@ -7,6 +7,8 @@ async function page(path='/carta-pantalla-ensayo.html',{on=true,w=1280,h=760,bas
 const end=async p=>{assert.deepEqual(p.bad,[]);await p.context().close()},shot=(p,k)=>FOTOS&&p.screenshot({path:`${FOTOS}/${MOTOR}-${k}.png`}),st=p=>p.evaluate(()=>cartaPantalla.state());
 const abre=async(q='',o)=>{const p=await page('/carta-pantalla-ensayo.html'+q,o);await p.waitForFunction(()=>window.cartaPantalla,null,{timeout:20000});return p},dentro=async p=>{await p.evaluate(()=>cartaPantalla.node.scrollIntoView({behavior:'instant'}));await p.waitForFunction(()=>cartaPantalla.state().alineada)};
 const en=(p,i,ms=6000)=>p.waitForFunction(i=>{const s=cartaPantalla.state(),r=document.querySelector('.cpt-rollo');return s.i===i&&s.destino<0&&Math.abs(r.scrollTop-i*r.clientHeight)<2},i,{timeout:ms}).catch(async e=>{throw new Error(`no llega al plato ${i}: `+JSON.stringify(await p.evaluate(()=>{const r=document.querySelector('.cpt-rollo');return [cartaPantalla.state(),r.scrollTop,r.clientHeight]})))});
+/* espera a que la página lleve un cuarto de segundo quieta: un golpe de rueda dado justo al encajar la carta se guarda y pasa de plato (es lo correcto), así que la prueba no da el siguiente hasta que termina el anterior */
+const quieta=p=>p.evaluate(()=>new Promise(r=>{let y=scrollY,t=performance.now();const f=()=>{const a=scrollY,n=performance.now();if(Math.abs(a-y)>.5){y=a;t=n}n-t>250?r():requestAnimationFrame(f)};f()}));
 const PLATO=i=>`.cpt-plato >> nth=${i}`;
 
 if(part('datos')){
@@ -28,10 +30,10 @@ if(part('gestos')){
 if(part('pagina')){
   await ok('con la rueda se llega, se pasa de uno en uno y al final se sale por el pie; hacia arriba, igual',async()=>{
     const p=await abre();await p.mouse.move(500,400);assert.equal((await st(p)).alineada,false);
-    for(let k=0;k<12&&!(await st(p)).alineada;k++){await p.mouse.wheel(0,160);await p.waitForTimeout(320)}await p.waitForFunction(()=>cartaPantalla.state().alineada);assert.equal((await st(p)).i,0);await p.waitForTimeout(1200);
+    for(let k=0;k<12&&!(await st(p)).alineada;k++){await p.mouse.wheel(0,160);await p.waitForTimeout(320);await quieta(p)}await p.waitForFunction(()=>cartaPantalla.state().alineada);await p.waitForTimeout(1200);assert.equal((await st(p)).i,0,'al llegar aún se ve el primer plato');
     await p.mouse.wheel(0,120);await en(p,1);await p.waitForTimeout(900);for(let k=0;k<6;k++)await p.mouse.wheel(0,120);await p.waitForTimeout(2600);const i=(await st(p)).i;assert.ok(i>=2&&i<=4,'ha pasado a '+i);
     await p.evaluate(()=>cartaPantalla.ir(9,false));await en(p,9);await p.waitForTimeout(1200);for(let k=0;k<8;k++){await p.mouse.wheel(0,200);await p.waitForTimeout(260)}assert.ok(await p.evaluate(()=>document.querySelector('#pie').getBoundingClientRect().top<innerHeight*.5),'no se llega al pie');assert.equal((await st(p)).i,9);
-    for(let k=0;k<12&&!(await st(p)).alineada;k++){await p.mouse.wheel(0,-160);await p.waitForTimeout(320)}await p.waitForTimeout(1200);await p.mouse.wheel(0,-120);await en(p,8);await end(p)});
+    for(let k=0;k<12&&!(await st(p)).alineada;k++){await p.mouse.wheel(0,-160);await p.waitForTimeout(320);await quieta(p)}await p.waitForTimeout(1200);await p.mouse.wheel(0,-120);await en(p,8);await end(p)});
   await ok('en un ordenador que va a tirones, el paso llega a su plato y no vuelve atrás',async()=>{const p=await abre();await dentro(p);await p.waitForTimeout(300);
     /* un desplazamiento que se queda a medias 400 ms, como en una máquina muy cargada */
     await p.evaluate(()=>{const r=document.querySelector('.cpt-rollo'),nat=r.scrollTo.bind(r);let t=0;r.scrollTo=o=>{if(o.behavior!=='smooth')return nat(o);const de=r.scrollTop;r.style.scrollSnapType='none';nat({top:de+(o.top-de)*.3,behavior:'instant'});clearTimeout(t);t=setTimeout(()=>nat({top:o.top,behavior:'instant'}),400)}});await p.focus('.cpt-rollo');await p.keyboard.press('ArrowDown');await p.waitForTimeout(1800);assert.ok((await p.evaluate(()=>document.querySelector('.cpt-rollo').scrollTop))>200,'ha vuelto al primer plato');await end(p)});

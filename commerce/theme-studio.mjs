@@ -19,7 +19,7 @@ export function report(raw,prefersDark=false){
 export function mount(panel){
   if(panel.querySelector('.fs-theme-admin'))return;
   const box=el('section','fs-admin fs-theme-admin');box.setAttribute('aria-labelledby','fs-theme-t');
-  const h=el('h4','fs-admin-title','Tema de la tienda · ensayo');h.id='fs-theme-t';
+  const h=el('h4','fs-admin-title','Tema de la tienda');h.id='fs-theme-t';
   const status=el('p','fs-admin-status');status.setAttribute('role','status');
   const fs=el('fieldset','fs-theme-modes');fs.append(el('legend','','Modo'));
   const radios=MODES.map(m=>{const l=el('label','fs-admin-feat');const r=el('input');r.type='radio';r.name='fs-theme-mode';r.value=m;l.append(r,D.createTextNode(' '+NAMES[m]));fs.append(l);return r});

@@ -7,7 +7,7 @@ const I=window.RestaurantIdiomas,t=I.t;I.add(EN);
 export const GAMES=[['puzle','El puzle','Monta el plato pieza a pieza.',4],['campanas','La tapa escondida','No pierdas de vista la campana.',1],['cartas','Piensa un plato','Las cartas adivinan en cuál.',9],['tabla','La tabla que gira','Si no sabéis qué pedir, que decida ella.',6]];
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* los platos y si el local quiere juegos; null = no se ofrece nada */
-export async function waitingRoom(id,{ask}={}){try{if(!await awake())return null;const d=await(ask?ask():card(id));return d.ok&&d.juegos?.enabled&&d.dishes.length>=4?d:null}catch{return null}}
+export async function waitingRoom(id,{ask}={}){try{if(!await awake(id))return null;const d=await(ask?ask():card(id));return d.ok&&d.juegos?.enabled&&d.dishes.length>=4?d:null}catch{return null}}
 export function createGames({dishes,onClose}={}){
   let live=null,which='',back=null,line='';
   const title=h('h2',{id:'je-t',tabindex:'-1'}),puesto=h('p',{class:'je-puesto'}),box=h('div',{class:'je-caja'}),say=h('p',{class:'je-dice',role:'status'}),menu=h('button',{type:'button',class:'je-b',onclick:()=>open()}),out=h('button',{type:'button',class:'je-b je-fuera',onclick:()=>close()});

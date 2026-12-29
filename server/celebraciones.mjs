@@ -7,11 +7,12 @@
      {action:'fiestaCarta'} → salas y menús publicados · {action:'fiestaCalcular', …} → importe de ahora, sin guardar
      {action:'fiestaGuardar', …} → presupuesto con caducidad · {action:'fiestaVer', id} → el guardado y si sigue vigente
      El importe lo calcula siempre M13 con la carta publicada. No reserva mesas, no cobra y no guarda datos del cliente. */
+import {moduleOn} from './encendido.mjs';
 import {createRequire} from 'node:module';
 import {createHash,randomBytes} from 'node:crypto';
 import {partyFrom,partyQuote,standing} from '../commerce/fiesta.mjs';
 const require=createRequire(import.meta.url),projectModel=require('../project-model.js');
-export const celebracionesEnabled=(e=process.env)=>e.CELEBRACIONES_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const celebracionesEnabled=(e=process.env,id)=>moduleOn('CELEBRACIONES_TEST',id,e);
 export const ACTIONS=['libroAbrir','libroFoto','fiestaCarta','fiestaCalcular','fiestaGuardar','fiestaVer'];
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,PASS=/^[A-Za-z0-9_-]{32}$/,SLOT=/^[a-z0-9]{1,12}$/,hash=s=>createHash('sha256').update(s).digest('hex');
 const fail=(status,reason,extra={})=>({status,ok:false,reason,...extra});

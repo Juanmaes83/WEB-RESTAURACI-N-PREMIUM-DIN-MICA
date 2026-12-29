@@ -9,7 +9,7 @@ const W=globalThis,D=globalThis.document,EN={
 EN['Monta tu bol']='Build your bowl';
 const en=()=>/^en/i.test(D.documentElement.dataset.locale||D.documentElement.lang||''),t=(s,v={})=>(en()&&EN[s]||s).replace(/\{(\w)\}/g,(m,k)=>v[k]??m),nom=k=>en()?FOTOS[k].en:FOTOS[k].es;
 /* en localhost no se pregunta: la tienda no puede llamar al servidor si nadie ha hecho nada (lo vigila fs02) */
-export async function encendido(f=W.fetch){if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(W.location.hostname))return false;try{const r=await f('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'bol-status'})}).then(r=>r.json());return r.ok===true&&r.enabled===true}catch{return false}}
+export async function encendido(f=W.fetch){if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(W.location.hostname))return false;try{const r=await f('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:W.RestaurantLocal?.id()||'00000000-0000-4000-8000-000000000000',action:'bol-status'})}).then(r=>r.json());return r.ok===true&&r.enabled===true}catch{return false}}
 const mini=k=>DIR+(FOTOS[k].tipo==='salsa'?'bote-':'bandeja-')+k+'.webp';
 
 /* la casilla y la prueba, para todo el plato */

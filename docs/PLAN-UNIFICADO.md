@@ -1,6 +1,10 @@
 # Plan unificado · objetivos y relevo (actualizado el 22/12/2026)
 
-> **Para continuar con otra IA, empieza por [`RELEVO-28-12.md`](RELEVO-28-12.md)** (28/12, se mantiene al día).
+> **Anexo histórico.** Lo que falta está solo en [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).
+
+> **Para continuar con otra IA, empieza por [`HANDOFF-29-12.md`](HANDOFF-29-12.md)** (29/12: todo lo hecho y lo que falta) y sigue con [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
+>
+> **29/12, encendido por local:** **#402 fusionada** (`cff9bb93`) con la lista vacía ([`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md)). Producción comprobada después: portada bien y 32 módulos consultados, ninguno encendido.
 >
 > **29/12:** en `main`, dormidos, los lotes A a I (#371 a #386, con la caja). En camino, de uno en uno y en verde: Monta tu bol ([#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387)) y la carta a pantalla completa ([#388](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/388)). Juan autorizó el 29/12 fusionar dormido en verde sin esperar su OK por pieza. Auditoría de Muse del 29/12, 00:16, registrada en [`BUZON-MUSE.md`](BUZON-MUSE.md). Mapa completo: [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md).
 > **22/12:** #307 (M04, cierre del alta, y su enlace con M05) y #308 (M09, primer tramo) **fusionadas** (`6aac308`, `bb2ba76`), dormidas. **Qué falta para terminar y para vender:** [`QUE-FALTA-22-12.md`](QUE-FALTA-22-12.md).

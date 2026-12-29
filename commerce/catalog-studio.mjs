@@ -21,8 +21,8 @@ const stored=()=>{const c=normalizeAdmin(get(KEY)),m=readMark();return m.revisio
 export function mount(panel){
   if(panel.querySelector('.fs-catalog-admin'))return;
   const box=el('section','fs-admin fs-catalog-admin');box.setAttribute('aria-labelledby','fs-admin-title');
-  const h=el('h4','fs-admin-title','Carta comercial · ensayo');h.id='fs-admin-title';
-  const help=el('p','fs-admin-help','Organiza la tienda de prueba (?tienda=ensayo): categorías, borradores y recomendados. Los precios, extras y agotados se siguen editando arriba, en el Pedido.');
+  const h=el('h4','fs-admin-title','Carta comercial');h.id='fs-admin-title';
+  const help=el('p','fs-admin-help','Organiza tu tienda: categorías, borradores y recomendados. Los precios, extras y agotados se siguen editando arriba, en el Pedido.');
   const status=el('p','fs-admin-status');status.setAttribute('role','status');
   const conflict=el('div','fs-admin-conflict');conflict.hidden=true;conflict.setAttribute('role','alert');
 

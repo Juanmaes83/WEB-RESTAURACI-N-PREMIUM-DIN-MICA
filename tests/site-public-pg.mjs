@@ -98,6 +98,17 @@ await ok('enrutado: la plataforma nunca se toca; un dominio conocido se reescrib
   assert.equal(calls,0,'la plataforma no consulta nada');
   const w=await go('www.marea-prueba.es','/?utm=1');
   assert.equal(w.get('x-middleware-rewrite'),`https://www.marea-prueba.es/?utm=1&restaurantSite=${R1}`);
+  /* la reescritura es interna: la página se entera por la cookie */
+  assert.equal(w.get('set-cookie'),`fs_local=${R1}; Path=/; Max-Age=86400; SameSite=Lax; Secure`);
+  /* en el dominio de un local manda su local: ni su identificador ni el de otro se quedan en la dirección */
+  for(const id of [R1,'99999999-9999-4999-8999-999999999999','x']){const r=await siteRewrite(req('marea-prueba.es',`/index.html?restaurantSite=${id}&carta=lectura`),{env:ENV,fetchImpl:f});
+    assert.equal(r.status,307);assert.equal(r.headers.get('location'),'https://marea-prueba.es/?carta=lectura');assert.match(r.headers.get('set-cookie'),new RegExp('^fs_local='+R1))}
+  assert.equal((await go('preview-x.vercel.app',`/?restaurantSite=${R1}`)).get('x-middleware-next'),'1','la plataforma sigue abriendo por identificador');
+  assert.equal((await go('desconocido.es',`/?restaurantSite=${R1}`)).get('x-middleware-next'),'1');
+  /* un dominio que deja de ser de alguien borra la cookie; un fallo de la base, no */
+  const old=(fetchImpl,host='desconocido.es')=>siteRewrite(new Request('https://'+host+'/',{headers:{host,cookie:`a=1; fs_local=${R1}`}}),{env:ENV,fetchImpl});
+  assert.match((await old(f)).headers.get('set-cookie'),/^fs_local=; .*Max-Age=0/);assert.equal((await old(f)).headers.get('x-middleware-next'),'1');
+  for(const bad of [async()=>new Response('{}',{status:500}),async()=>new Response('<html>'),async()=>{throw new Error('red')}])assert.equal((await old(bad,'marea-prueba.es')).headers.get('set-cookie'),null);
   assert.equal((await go('desconocido.es','/')).get('x-middleware-next'),'1');
   assert.equal((await go('sinpublicar.es','/')).get('x-middleware-next'),'1');
   assert.equal((await go('marea-prueba.es','/',{...ENV,SITE_HOSTS_ENABLED:'0'})).get('x-middleware-next'),'1','apagado');

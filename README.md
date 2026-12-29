@@ -1,6 +1,6 @@
 # RESTAURANT EXPERIENCE ENGINE + RESTAURANT STUDIO
 
-> **Para continuar, 28/12/2026:** empieza por [`docs/PROMPT-MAESTRO-28-12.md`](docs/PROMPT-MAESTRO-28-12.md), puntos 0 y 0 bis. Si algo choca, manda ese documento.
+> **Para continuar, 29/12/2026:** lee [`docs/DOCUMENTO-UNICO.md`](docs/DOCUMENTO-UNICO.md). Dónde estamos y todo lo que falta, en un solo sitio. Si algo choca, manda ese documento.
 >
 > **Estado a 26/12/2026 (Food Studio / Restaurant Studio).** El único documento de objetivos y relevo es [`docs/PLAN-UNIFICADO.md`](docs/PLAN-UNIFICADO.md); lo que sigue de este README es la visión original (septiembre) y se conserva como contexto.
 >

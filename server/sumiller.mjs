@@ -1,12 +1,13 @@
 /* F4 · El sumiller de tres preguntas: POST /api/quotes {restaurantId, action:'sumiller', answers?} con la carta PUBLICADA del local.
    Sin answers: si está despierto y los vinos. Con answers: el resultado, calculado con la carta de este momento (un vino agotado hace un minuto ya no sale; lo agotado es lo que el local marca en el Pedido).
    Solo lee. No guarda qué se ha contestado. Interruptor SUMILLER_TEST, nunca en Producción. */
+import {moduleOn} from './encendido.mjs';
 import projectModel from '../project-model.js';
 import cellarModel from '../class36-cellar-model.js';
 import {list,budgets,find} from '../commerce/sumiller.mjs';
-export const sumillerEnabled=(e=process.env)=>e.SUMILLER_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const sumillerEnabled=(e=process.env,id)=>moduleOn('SUMILLER_TEST',id,e);
 export async function sumiller({rpc,restaurantId,answers,env=process.env}){
-  if(!sumillerEnabled(env))return {status:200,ok:true,enabled:false};
+  if(!sumillerEnabled(env,restaurantId))return {status:200,ok:true,enabled:false};
   if(restaurantId==='00000000-0000-4000-8000-000000000000')return {status:200,ok:true,enabled:true,wines:[]};
   let c;try{c=await rpc('quotes_context',{p_restaurant:restaurantId,p_now:null})}catch{return {status:503,ok:false,enabled:true,reason:'unavailable'}}
   if(!c?.publication)return {status:200,ok:true,enabled:true,name:'',accent:null,wines:[],budgets:{caps:[],glass:false,bottle:false}};

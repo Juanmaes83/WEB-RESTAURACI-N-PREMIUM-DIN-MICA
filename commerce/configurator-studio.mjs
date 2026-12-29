@@ -24,7 +24,7 @@ function h(tag,attrs={},...kids){
 /* la llave del servidor: en localhost basta ?tienda=ensayo (pruebas); fuera, CONFIGURADOR_TEST y nunca Producción */
 export async function enabled({loc=W.location,fetchImpl=W.fetch?.bind(W)}={}){
   if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(loc.hostname))return true;
-  try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:NIL,action:'configurador-status'})});
+  try{const r=await fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:W.RestaurantLocal?.id()||NIL,action:'configurador-status'})});
     const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}catch{return false}
 }
 

@@ -62,7 +62,8 @@
   }
   function scheduleSave(delay=450){cloud?.changed();clearTimeout(saveTimer);const revision=++saveRevision;setStatus('saving','Guardando…');saveTimer=setTimeout(()=>saveNow(revision),delay)}
   function snapshot(){history.push(JSON.stringify(config));if(history.length>50)history.shift();future=[];}
-  function mutate(fn,{immediate=false,history=true}={}){if(history!==false)snapshot();fn();applyAll();if(immediate){cloud?.changed();const revision=++saveRevision;saveNow(revision)}else scheduleSave()}
+  /* un texto cambiado pone al día sus copias por idioma, que son las que se ven (project-model.js, syncCopies) */
+  function mutate(fn,{immediate=false,history=true}={}){if(history!==false)snapshot();const model=window.RestaurantProjectModel,before=model?.copiesOf?.(config);fn();if(before)model.syncCopies(config,before,window.RestaurantDefaults);applyAll();if(immediate){cloud?.changed();const revision=++saveRevision;saveNow(revision)}else scheduleSave()}
 
   async function boot(){
     setStatus('saving','Cargando proyecto…');
@@ -299,7 +300,7 @@
       if(isMenuOrbit) dish.menuOrbit={title:$('#dish-orbit-title').value.trim(),color};
     },{immediate:true});
   }
-  function addDish(){mutate(()=>{const n=config.dishes.length+1;config.dishes.push({id:`dish-${Date.now()}`,name:`New Dish ${n}`,meta:'Origin · Technique · Accent',short:'Describe the dish.',price:'€00',image:RestaurantDefaults.dishes[0].image,ingredients:'Ingredients',origin:'Origin',technique:'Technique',pairing:'Pairing',note:'Chef note',allergens:'Allergens',enabled:true});editIndex=config.dishes.length-1});showPanel('dishes')}
+  function addDish(){mutate(()=>{const n=config.dishes.length+1;config.dishes.push({id:`dish-${Date.now()}`,name:`Plato nuevo ${n}`,meta:'',short:'',price:'',image:cloud?'':RestaurantDefaults.dishes[0].image,ingredients:'',origin:'',technique:'',pairing:'',note:'',allergens:'',enabled:true});editIndex=config.dishes.length-1});showPanel('dishes')}
   function duplicateDish(){const d=config.dishes[editIndex];if(!d)return;mutate(()=>{const copy=clone(d);copy.id=`dish-${Date.now()}`;copy.name=`${copy.name} — copy`;copy.localMedia=false;config.dishes.splice(editIndex+1,0,copy);editIndex++})}
   async function deleteDish(){if(config.dishes.length<=3){alert('Mantén al menos 3 platos para conservar la experiencia orbital.');return}const d=config.dishes[editIndex];if(!confirm(`Eliminar ${d.name}?`))return;if(!cloud)await RestaurantStore.deleteMedia(d.id).catch(()=>{});if(objectUrls[d.id]){URL.revokeObjectURL(objectUrls[d.id]);delete objectUrls[d.id]}mutate(()=>{config.dishes.splice(editIndex,1);editIndex=Math.max(0,Math.min(editIndex,config.dishes.length-1))},{immediate:true})}
   function moveDish(dir){const next=editIndex+dir;if(next<0||next>=config.dishes.length)return;mutate(()=>{[config.dishes[editIndex],config.dishes[next]]=[config.dishes[next],config.dishes[editIndex]];editIndex=next})}

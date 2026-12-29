@@ -8,7 +8,7 @@ Punto 12 de la lista A. Se abrió cada pieza en ordenador (1440 × 900) y en mó
 
 ## Defectos encontrados
 
-Están arreglados en una PR aparte, porque **cambian la web pública** y necesitan el sí de Juan. Cada uno tiene su prueba en `tests/repaso-visual-e2e.mjs`: con el código de antes fallan 15 de 16; con el nuevo pasan las 16, en Chrome y en Safari.
+Están arreglados en #395, **en la web pública** desde el 29/12 (`eff90292`), con el OK de Juan. Cada uno tiene su prueba en `tests/repaso-visual-e2e.mjs`: con el código de antes fallan 15 de 16; con el nuevo pasan las 16, en Chrome y en Safari.
 
 | | Qué pasaba | Qué se ha hecho |
 |---|---|---|
@@ -21,6 +21,11 @@ Están arreglados en una PR aparte, porque **cambian la web pública** y necesit
 | 7 | La página de opinión, con un enlace incompleto, escribía «null» | Dice que el enlace no es válido |
 | 8 | En el aviso del sumiller, el botón «EN» era negro sobre negro | Se ve |
 | 9 | En «Tu bodega», el nombre de la etiqueta se leía mal sobre colores medios: 2,3 a 1 en el peor caso | De las dos tintas se usa la que más se lee. Nunca baja de 4 a 1. Si el local eligió su tinta, se respeta |
+
+**Dos efectos secundarios de estos arreglos, corregidos en #397, ya en la web pública (`aa6e86dd`):**
+
+- La tilde de «LÚMINA», ya entera, pisaba la línea pequeña de arriba. Ahora hay entre 7,6 y 8,8 px de aire, medido con la letra real de 320 a 1440 px.
+- En móvil, el comparador medía el sitio del texto una sola vez. Si la letra llegaba tarde, el plato pisaba el nombre. Lo cazó GitHub en el motor de Safari. Ahora se mide de nuevo cada vez que cambia un tamaño.
 
 ## Falsas alarmas
 

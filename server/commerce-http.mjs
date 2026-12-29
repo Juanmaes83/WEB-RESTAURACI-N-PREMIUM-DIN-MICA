@@ -12,6 +12,7 @@ import {siteService,storageSigner} from './site.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
 import {tableService} from './table-calls.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
+import {moduleOn} from './encendido.mjs';   /* donde más abajo dice «nunca en Producción»: desde el 29/12, salvo en el local que nombre MODULES_BY_RESTAURANT */
 import {quotesService} from './quotes.mjs';
 import {ordersService,rpcSupabase} from './orders.mjs';
 import {stripeConnect,connectService} from './connect.mjs';
@@ -22,8 +23,9 @@ import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
 import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
+import {sellosService,sellosStatus} from './sellos.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
-import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher} from './movil.mjs';
+import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
 const env=k=>process.env[k];
@@ -57,12 +59,24 @@ async function prepare(req,res){
   return {rpc,body};
 }
 
+/* GET /api/quotes?pagina=<local> · la página de un local ya con su nombre y su foto (V15). La llama middleware.js por dentro.
+   Las mismas puertas que el resto: si algo no deja pasar, la página sale sin la muestra y sin datos de nadie */
+async function page(req,res,{sitePage},id){
+  const r=await sitePage({rpc:gate()||!restaurantAllowed(id)?null:rpcFactory(),sign:signerFactory(),id,host:req.headers?.['x-forwarded-host']||req.headers?.host});
+  res.statusCode=r.status;res.setHeader('Content-Type','text/html; charset=utf-8');
+  res.setHeader('Cache-Control',r.found?'public, max-age=0, s-maxage=60, stale-while-revalidate=300':'no-store');
+  res.end(req.method==='HEAD'?undefined:r.html);
+}
+
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
 export async function quotes(req,res){
+  if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
+    const P=await import('./site-page.mjs'),id=P.sitePageId(req);if(id)return page(req,res,P,id);   /* se carga aquí: apagado, los pedidos ni lo ven */
+  }
   const p=await prepare(req,res);if(!p)return;
   try{
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
-    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId)});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
     /* Hoja de visita con precio provisional (Lote C, 22/12): dormida salvo VISITA_TEST, nunca en Producción */
@@ -76,16 +90,20 @@ export async function quotes(req,res){
     /* M04 · alta desde la carta en el Studio sin ?tienda=ensayo (22/12): solo con M04_TEST y nunca en Producción */
     /* M09 · «repetir mi pedido» en Mi cuenta y aviso honesto en el seguimiento (22/12): solo con M09_TEST y nunca en Producción */
     /* M07 · caritas opcionales (comida, servicio, espera) dentro del mensaje privado de opinion.html (23/12): solo con M07_TEST y nunca en Producción */
-    if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:env('M07_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
-    if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:env('M09_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
-    if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:env('M04_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='m07-status')return send(res,{status:200,ok:true,enabled:moduleOn('M07_TEST',p.body.restaurantId)});
+    if(p.body.action==='m09-status')return send(res,{status:200,ok:true,enabled:moduleOn('M09_TEST',p.body.restaurantId)});
+    if(p.body.action==='m04-status')return send(res,{status:200,ok:true,enabled:moduleOn('M04_TEST',p.body.restaurantId)});
     if(p.body.action==='caja-status')return send(res,await cajaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
     if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
+    if(p.body.action==='sellos-status')return send(res,await sellosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
-    if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled()});
-    if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled()});
-    if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:env('CONFIGURADOR_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
+    if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
+    /* C4 · la tienda con dirección limpia (?tienda=1) y la firma de cocina en el Studio normal: dormidas */
+    if(p.body.action==='tienda-status')return send(res,{status:200,ok:true,enabled:moduleOn('TIENDA_TEST',p.body.restaurantId)});
+    if(p.body.action==='cocina-status')return send(res,{status:200,ok:true,enabled:moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',p.body.restaurantId)});
+    if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId)});
     /* Servicios en desarrollo (23/12): fichas «En desarrollo» del Studio y su demanda (clic o contacto consentido).
        Solo con SERVICIOS_TEST y nunca en Producción: ver docs/SERVICIOS-EN-DESARROLLO.md */
     if(p.body.action==='servicios-status')return send(res,{status:200,ok:true,enabled:serviciosEnabled(env)});
@@ -96,62 +114,62 @@ export async function quotes(req,res){
     if(p.body.action==='reservas-ensayo-status')return send(res,{status:200,ok:true,enabled:env('RESERVAS_ENSAYO_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
-    if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled()});
+    if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled(process.env,p.body.restaurantId)});
     /* QR de mesa (M03) y mesa que pide ayuda (M08): dormidos salvo RESTAURANT_QR_TEST, nunca en Producción */
-    if(['qr','call','table','club-join'].includes(p.body.action)&&!qrEnabled())return send(res,{status:404,ok:false,reason:'qr'});
+    if(['qr','call','table','club-join'].includes(p.body.action)&&!qrEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'qr'});
     /* M06 · alta al club desde el QR (26/12): con CLUB_ALTA_QR_TEST (nunca en Producción) el salto la ofrece; si no, igual que hoy */
     if(p.body.action==='qr'){const r=await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId);
-      return send(res,{...r,...(r.ok&&clubJoinEnabled()?{club:{join:true}}:{}),...(r.ok&&sumillerEnabled()?{sumiller:true}:{})})}
+      return send(res,{...r,...(r.ok&&clubJoinEnabled(process.env,p.body.restaurantId)?{club:{join:true}}:{}),...(r.ok&&sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{})})}
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
-    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled()?{...r,sumiller:true}:r)}
+    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled(process.env,p.body.restaurantId)?{...r,sumiller:true}:r)}
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
-    if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled()});
-    if(p.body.action==='salaCarta')return send(res,salaEnabled()?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
+    if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='salaCarta')return send(res,salaEnabled(process.env,p.body.restaurantId)?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});
     /* Celebraciones (28/12, lote D): el libro privado y el presupuesto de una fiesta; dormidas salvo CELEBRACIONES_TEST, nunca en Producción */
-    if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled()});
-    if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled()?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});
+    if(p.body.action==='celebraciones-status')return send(res,{status:200,ok:true,enabled:celebracionesEnabled(process.env,p.body.restaurantId)});
+    if(CELEBRACIONES.includes(p.body.action))return send(res,celebracionesEnabled(process.env,p.body.restaurantId)?await celebraciones({rpc:p.rpc},p.body.restaurantId,p.body):{status:404,ok:false,reason:'celebraciones'});
     /* C05 · lista de espera por QR (en rama): apuntarse, ver la posición y responder a la oferta de mesa */
-    if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled()});
+    if(p.body.action==='espera-status')return send(res,{status:200,ok:true,enabled:waitlistEnabled(process.env,p.body.restaurantId)});
     /* Panel «Equipo y permisos» (#257): dormido salvo EQUIPO_TEST, nunca en Producción */
-    if(p.body.action==='equipo-status')return send(res,{status:200,ok:true,enabled:teamEnabled()});
+    if(p.body.action==='equipo-status')return send(res,{status:200,ok:true,enabled:teamEnabled(process.env,p.body.restaurantId)});
     /* Heroes WOW (24/12): Portal QR, Levitating Banquet y Pizza Cyclone en heroes-wow.html; dormidos salvo HEROES_WOW_TEST, nunca en Producción */
     /* Home comercial (28/12): home-comercial.html; dormida salvo HOME_COMERCIAL_TEST, nunca en Producción. Solo encendida entrega los precios */
     if(p.body.action==='home-status')return send(res,homeEnabled()?{status:200,ok:true,enabled:true,prices:OFFER_PRICES}:{status:200,ok:true,enabled:false});
-    if(p.body.action==='heroes-status')return send(res,{status:200,ok:true,enabled:heroesEnabled()});
+    if(p.body.action==='heroes-status')return send(res,{status:200,ok:true,enabled:heroesEnabled(process.env,p.body.restaurantId)});
     /* Momentos · Pizarra en vivo (27/12): el menú de hoy que el dueño escribe en su móvil; dormida con las demás piezas, nunca en Producción */
-    if(p.body.action==='pizarra')return send(res,heroesEnabled()?await pizarraService({rpc:p.rpc,restaurantId:p.body.restaurantId}).today():{status:404,ok:false,reason:'pizarra'});
+    if(p.body.action==='pizarra')return send(res,heroesEnabled(process.env,p.body.restaurantId)?await pizarraService({rpc:p.rpc,restaurantId:p.body.restaurantId}).today():{status:404,ok:false,reason:'pizarra'});
     /* Carta Pop Art Viva (26/12): carta-pop.html, la pestaña del Studio y la carta pública; dormida salvo CARTA_POP_TEST, nunca en Producción */
-    if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled()});
+    if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled(process.env,p.body.restaurantId)});
     /* Katana Viva (28/12): katana-viva.html, su pestaña del Studio y la web pública; dormida salvo KATANA_TEST, nunca en Producción */
     /* La casa abierta (29/12): dormida salvo CASA_ABIERTA_TEST, nunca en Producción */
-    if(p.body.action==='casa-abierta-status')return send(res,{status:200,ok:true,enabled:casaAbiertaEnabled()});
-    if(p.body.action==='fotos-nube-status')return send(res,{status:200,ok:true,enabled:fotosNubeEnabled()});
-    if(p.body.action==='archivo-etiquetas-status')return send(res,{status:200,ok:true,enabled:archivoEtiquetasEnabled()});
-    if(p.body.action==='carta-pantalla-status')return send(res,{status:200,ok:true,enabled:cartaPantallaEnabled()});
-    if(p.body.action==='katana-status')return send(res,{status:200,ok:true,enabled:katanaEnabled()});
+    if(p.body.action==='casa-abierta-status')return send(res,{status:200,ok:true,enabled:casaAbiertaEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='fotos-nube-status')return send(res,{status:200,ok:true,enabled:fotosNubeEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='archivo-etiquetas-status')return send(res,{status:200,ok:true,enabled:archivoEtiquetasEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='carta-pantalla-status')return send(res,{status:200,ok:true,enabled:cartaPantallaEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='katana-status')return send(res,{status:200,ok:true,enabled:katanaEnabled(process.env,p.body.restaurantId)});
     /* Vídeo de tus platos (28/12, M14): video-platos.html y su pestaña del Studio; dormido salvo VIDEO_PLATOS_TEST, nunca en Producción */
     /* La Entrada y La Cuerda de la Casa (28/12, lote B): dormidas salvo ENTRADA_CUERDA_TEST, nunca en Producción */
     /* El tocadiscos de las noches (28/12, lote F): dormido salvo TOCADISCOS_TEST, nunca en Producción */
-    if(p.body.action==='disco-status')return send(res,{status:200,ok:true,enabled:tocadiscosEnabled()});
+    if(p.body.action==='disco-status')return send(res,{status:200,ok:true,enabled:tocadiscosEnabled(process.env,p.body.restaurantId)});
     /* Monta tu bol (28/12): dormida salvo BOL_TEST, nunca en Producción */
-    if(p.body.action==='bol-status')return send(res,{status:200,ok:true,enabled:bolEnabled()});
+    if(p.body.action==='bol-status')return send(res,{status:200,ok:true,enabled:bolEnabled(process.env,p.body.restaurantId)});
     /* La hamburguesa al scroll (28/12): dormida salvo HAMBURGUESA_TEST, nunca en Producción */
-    if(p.body.action==='hamburguesa-status')return send(res,{status:200,ok:true,enabled:hamburguesaEnabled()});
+    if(p.body.action==='hamburguesa-status')return send(res,{status:200,ok:true,enabled:hamburguesaEnabled(process.env,p.body.restaurantId)});
     /* El pasillo de los recuerdos (28/12): dormido salvo PASILLO_TEST, nunca en Producción */
-    if(p.body.action==='pasillo-status')return send(res,{status:200,ok:true,enabled:pasilloEnabled()});
+    if(p.body.action==='pasillo-status')return send(res,{status:200,ok:true,enabled:pasilloEnabled(process.env,p.body.restaurantId)});
     /* La rueda de los años (28/12, lote F): dormida salvo RUEDA_TEST, nunca en Producción */
-    if(p.body.action==='rueda-status')return send(res,{status:200,ok:true,enabled:ruedaEnabled()});
-    if(p.body.action==='entrada-status')return send(res,{status:200,ok:true,enabled:entradaCuerdaEnabled()});
+    if(p.body.action==='rueda-status')return send(res,{status:200,ok:true,enabled:ruedaEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='entrada-status')return send(res,{status:200,ok:true,enabled:entradaCuerdaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='taller-status')return send(res,{status:200,ok:true,enabled:tallerEnabled()});
-    if(p.body.action==='video-status')return send(res,{status:200,ok:true,enabled:videoPlatosEnabled()});
-    if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled())return send(res,{status:404,ok:false,reason:'espera'});
+    if(p.body.action==='video-status')return send(res,{status:200,ok:true,enabled:videoPlatosEnabled(process.env,p.body.restaurantId)});
+    if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'espera'});
     /* M17 · reserva pública desde la web del local (26/12): dormida salvo RESERVAS_PUBLICAS_TEST, nunca en Producción. Sin avisos ni cobros */
-    if(p.body.action==='reserva-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
-    if(['reservaSlots','reservaBook','reservaLookup'].includes(p.body.action)&&!reservasPublicasEnabled())return send(res,{status:404,ok:false,reason:'reservas'});
+    if(p.body.action==='reserva-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled(process.env,p.body.restaurantId)});
+    if(['reservaSlots','reservaBook','reservaLookup'].includes(p.body.action)&&!reservasPublicasEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'reservas'});
     if(p.body.action==='reservaTicket'){
-      if(!entradaCuerdaEnabled()||!reservasPublicasEnabled())return send(res,{status:404,ok:false,reason:'reservas'});
+      if(!entradaCuerdaEnabled(process.env,p.body.restaurantId)||!reservasPublicasEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'reservas'});
       return send(res,await reservasPublicasService({rpc:p.rpc}).ticket(p.body.restaurantId,p.body));
     }
     if(p.body.action==='reservaSlots')return send(res,await reservasPublicasService({rpc:p.rpc}).slots(p.body.restaurantId,p.body));
@@ -192,10 +210,13 @@ export async function orders(req,res){
       if(b.action==='me-update')return send(res,await c.update(user,b.patch||{}));
       if(b.action==='me-export')return send(res,await c.exportMine(user));
       if(b.action==='me-erase')return send(res,await c.erase(user,{confirm:b.confirm}));
+      const stamps=()=>sellosService({rpc:p.rpc,restaurantId:b.restaurantId,secret:env('TRACKING_SECRET')});   /* C5: dormida salvo SELLOS_TEST */
+      if(b.action==='me-sellos')return send(res,await stamps().mine(user));
       if(b.action==='customers'){
         if(!user)return send(res,{status:401,ok:false,reason:'session'});
         const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
         const actor={kind:'staff',userId:user.id,orgId:b.restaurantId,roles,mfaAt:user.aal==='aal2'?Date.now():null};
+        if(b.sellos){const s=stamps(),op={leer:s.read,poner:s.stamp,canjear:s.redeem}[b.sellos];return send(res,op?await op(actor,b.code):{status:422,ok:false,reason:'sellos'})}
         if(b.club)return send(res,await c.club(actor));
         if(b.reactivation)return send(res,await c.reactivation(actor,{days:b.days}));
         return send(res,await c.staffSearch(actor,b.q,{full:b.full===true}));
@@ -243,6 +264,8 @@ export async function paymentEvents(req,res){
     const r=await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET'));
     /* pedido recién cobrado → correo de confirmación con seguimiento (no bloquea: si falla, se anota) */
     if(r?.ok&&r.order?.payment==='captured'&&!r.duplicate&&!r.repeat)await notify(rpc).confirmation(r.order.ref).catch(()=>null);
+    /* cobro o devolución → TPV del local (dormido). El local sale del pedido pagado, no del navegador. Si falla, queda en su cola: el aviso del banco se contesta igual */
+    if(r?.ok&&r.order?.ref&&!r.duplicate)await afterPayment(rpc,r.order.ref).catch(()=>null);
     return send(res,r);
   }
   catch(e){logFailure('payments/events',e);return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
@@ -277,27 +300,27 @@ import {salaCard,salaEnabled} from './sala.mjs';
 import {respuestasService,respuestasEnabled} from './respuestas-publicadas.mjs';
 /* M17 · libro de reservas dormido (Lote D, 22/12/2026): la tabla es candidata; sin RESERVATIONS_BOOK_TEST=1, o en Producción,
    Studio no monta el panel. */
-export const reservationsBookEnabled=(e=process.env)=>e.RESERVATIONS_BOOK_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const reservationsBookEnabled=(e=process.env,id)=>moduleOn('RESERVATIONS_BOOK_TEST',id,e);
 /* Panel «Equipo y permisos» (#257) dormido (Muse 23/12 14:05): sin EQUIPO_TEST=1, o en Producción, el Studio no lo monta. */
-export const teamEnabled=(e=process.env)=>e.EQUIPO_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const teamEnabled=(e=process.env,id)=>moduleOn('EQUIPO_TEST',id,e);
 export const homeEnabled=(e=process.env)=>e.HOME_COMERCIAL_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const casaAbiertaEnabled=(e=process.env)=>e.CASA_ABIERTA_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const heroesEnabled=(e=process.env,id)=>moduleOn('HEROES_WOW_TEST',id,e);
+export const cartaPopEnabled=(e=process.env,id)=>moduleOn('CARTA_POP_TEST',id,e);
+export const casaAbiertaEnabled=(e=process.env,id)=>moduleOn('CASA_ABIERTA_TEST',id,e);
 /* Mis fotos en la cuenta (29/12): DORMIDO con FOTOS_NUBE_TEST. */
-export const fotosNubeEnabled=(e=process.env)=>e.FOTOS_NUBE_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const fotosNubeEnabled=(e=process.env,id)=>moduleOn('FOTOS_NUBE_TEST',id,e);
 /* El archivo de etiquetas (29/12): DORMIDO con ARCHIVO_ETIQUETAS_TEST. */
-export const archivoEtiquetasEnabled=(e=process.env)=>e.ARCHIVO_ETIQUETAS_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const cartaPantallaEnabled=(e=process.env)=>e.CARTA_PANTALLA_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const katanaEnabled=(e=process.env)=>e.KATANA_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const tocadiscosEnabled=(e=process.env)=>e.TOCADISCOS_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const bolEnabled=(e=process.env)=>e.BOL_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const hamburguesaEnabled=(e=process.env)=>e.HAMBURGUESA_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const pasilloEnabled=(e=process.env)=>e.PASILLO_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const ruedaEnabled=(e=process.env)=>e.RUEDA_TEST==='1'&&e.VERCEL_ENV!=='production';
-export const entradaCuerdaEnabled=(e=process.env)=>e.ENTRADA_CUERDA_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const archivoEtiquetasEnabled=(e=process.env,id)=>moduleOn('ARCHIVO_ETIQUETAS_TEST',id,e);
+export const cartaPantallaEnabled=(e=process.env,id)=>moduleOn('CARTA_PANTALLA_TEST',id,e);
+export const katanaEnabled=(e=process.env,id)=>moduleOn('KATANA_TEST',id,e);
+export const tocadiscosEnabled=(e=process.env,id)=>moduleOn('TOCADISCOS_TEST',id,e);
+export const bolEnabled=(e=process.env,id)=>moduleOn('BOL_TEST',id,e);
+export const hamburguesaEnabled=(e=process.env,id)=>moduleOn('HAMBURGUESA_TEST',id,e);
+export const pasilloEnabled=(e=process.env,id)=>moduleOn('PASILLO_TEST',id,e);
+export const ruedaEnabled=(e=process.env,id)=>moduleOn('RUEDA_TEST',id,e);
+export const entradaCuerdaEnabled=(e=process.env,id)=>moduleOn('ENTRADA_CUERDA_TEST',id,e);
 export const tallerEnabled=(e=process.env)=>e.TALLER_TEST==='1'&&e.VERCEL_ENV==='preview';
-export const videoPlatosEnabled=(e=process.env)=>e.VIDEO_PLATOS_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const videoPlatosEnabled=(e=process.env,id)=>moduleOn('VIDEO_PLATOS_TEST',id,e);
 export let uploadFactory=()=>{const url=serverSupabaseUrl(),key=env('SUPABASE_SECRET_KEY');return url&&key?uploadSigner({url,secretKey:key}):async()=>null};
 export let publishFactory=url=>publisher({url,apikey:serverPublishableKey()});
 export const setMovilFactories=f=>{if(f.upload)uploadFactory=f.upload;if(f.publish)publishFactory=f.publish};
@@ -306,20 +329,20 @@ export async function kitchen(req,res){
   try{
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
-    if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled()});
+    if(p.body.action==='reservations-status')return send(res,{status:200,ok:true,enabled:reservationsBookEnabled(process.env,p.body.restaurantId)});
     /* M17 · ajustes de la reserva pública en el Studio (26/12): mismo interruptor, con sesión */
-    if(p.body.action==='reservas-publicas-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled()});
+    if(p.body.action==='reservas-publicas-status')return send(res,{status:200,ok:true,enabled:reservasPublicasEnabled(process.env,p.body.restaurantId)});
     /* Momentos · Pizarra en vivo (27/12): leer y escribir el menú de hoy, con sesión y rol; mismo interruptor */
     if(p.body.action==='pizarra-leer'||p.body.action==='pizarra-guardar'){
-      if(!heroesEnabled())return send(res,{status:404,ok:false,reason:'pizarra'});
+      if(!heroesEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'pizarra'});
       const z=pizarraService({rpc:p.rpc,restaurantId:p.body.restaurantId});
       return send(res,p.body.action==='pizarra-leer'?await z.read(user):await z.save(user,p.body));
     }
     /* Studio móvil (27/12): el equipo edita el mismo borrador desde el teléfono. Dormido salvo STUDIO_MOVIL_TEST, nunca en Producción */
     if(String(p.body.action||'').startsWith('movil-')){
-      if(!movilEnabled())return send(res,{status:404,ok:false,reason:'movil'});
+      if(!movilEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'movil'});
       const url=serverSupabaseUrl(),b=p.body;
-      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(),
+      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),lookup:savedLookup({rpc:p.rpc}),awake:id=>movilEnabled(process.env,id),
         team:(u,x)=>kitchenService({rpc:p.rpc,restaurantId:b.restaurantId,sites:[]}).team(u,x)}).handle(user,req.headers.authorization,b));
     }
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
@@ -327,8 +350,8 @@ export async function kitchen(req,res){
     if(p.body.action==='respuestas-status'||p.body.action==='respuestas-probar'){
       const rec=await ownerLookup(p.body.restaurantId);
       if(!user.id||!rec||rec.ownerId!==user.id)return send(res,{status:404,ok:false,reason:'restaurant'});
-      if(p.body.action==='respuestas-status')return send(res,{status:200,ok:true,enabled:respuestasEnabled()});
-      if(!respuestasEnabled())return send(res,{status:404,ok:false,reason:'respuestas'});
+      if(p.body.action==='respuestas-status')return send(res,{status:200,ok:true,enabled:respuestasEnabled(process.env,p.body.restaurantId)});
+      if(!respuestasEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'respuestas'});
       return send(res,await respuestasService({rpc:p.rpc,restaurantId:rec.id,baseUrl:env('PUBLIC_BASE_URL')}).ask(p.body.question));
     }
     if(p.body.action==='atencion-link'||p.body.action==='atencion-status'){
@@ -365,14 +388,18 @@ export async function kitchen(req,res){
     if(b.action==='locations')return send(res,await k.locations(user));
     if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));
     if(b.action==='since')return send(res,await k.since(user,String(b.locationId||''),Number(b.lastSeq)||0));
-    return send(res,await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null}));
+    const board=await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null});
+    /* la bandeja abierta empuja los reintentos al TPV (dormido): uno por refresco, y nunca deja la cocina sin respuesta */
+    if(board.ok&&outEnabled(process.env,p.body.restaurantId))await posOutService({rpc:p.rpc,restaurantId:b.restaurantId,callMs:3000}).drain({budgetMs:3500,max:1}).catch(()=>null);
+    return send(res,board);
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
 
 /* POST /api/pos — ficha 56. Dos usos en una sola función (límite de funciones de Vercel):
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
-import {posService,weekEnabled} from './pos.mjs';
+import {posService,weekEnabled,pairsEnabled} from './pos.mjs';
+import {posOutService,outEnabled,afterPayment,round,roundKey,alertMail} from './pos-out.mjs';
 import {customersService,clubJoinService,clubJoinEnabled} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
@@ -385,7 +412,17 @@ export let placesFetch=(...a)=>globalThis.fetch(...a);
 export const setPlacesFetch=f=>{placesFetch=f};
 import {trackingService} from './tracking.mjs';
 const MAX_POS=64*1024;
+export let ownerMail=()=>resendClient({apiKey:env('RESEND_API_KEY'),from:env('RESEND_FROM')});
+export const setOwnerMail=f=>{ownerMail=f};
 export async function pos(req,res){
+  /* la ronda del envío al TPV: GET /api/pos?ronda=1 con la clave del proceso programado (CRON_SECRET, 32 o más). Hoy nadie la llama */
+  if(req.method==='GET'&&new URL(req.url||'/','http://x').searchParams.get('ronda')==='1'){
+    if(!roundKey(req.headers.authorization,env('CRON_SECRET')))return send(res,{status:404,ok:false,reason:'method'});
+    const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
+    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const mail=a=>a.email?ownerMail()({to:a.email,...alertMail(a,env('PUBLIC_BASE_URL'))}):{ok:false};
+    try{return send(res,await round({rpc,mail:async a=>mail(a)}))}catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }
   if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
   /* Square (sandbox): POST /api/pos?restaurant=<id>&x-vercel-protection-bypass=… con su propia firma */
   const sqSig=req.headers['x-square-hmacsha256-signature'];
@@ -424,14 +461,26 @@ export async function pos(req,res){
     const s=posService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
     if(b.action==='connect')return send(res,await s.connect({source:b.source,mapping:b.mapping,rotate:b.rotate===true}));
     if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
-    if(b.action==='week')return send(res,weekEnabled()?await s.week({endDate:String(b.endDate||'')}):{status:404,ok:false,reason:'week'});
+    if(b.action==='pairs'||b.action==='pairs-save'){
+      if(!pairsEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'pairs'});
+      if(b.action==='pairs')return send(res,await s.pairs());
+      const saved=await s.savePairs(b.products);
+      if(saved.ok&&outEnabled(process.env,p.body.restaurantId))await posOutService({rpc:p.rpc,restaurantId:b.restaurantId}).unblock().catch(()=>null);   /* lo que esperaba por un código, a la cola */
+      return send(res,saved);
+    }
+    if(['out','out-set','out-run','out-resolve','out-codes'].includes(b.action)){
+      if(!outEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'out'});
+      const o=posOutService({rpc:p.rpc,restaurantId:b.restaurantId});
+      return send(res,b.action==='out'?await o.view():b.action==='out-set'?await o.configure(b):b.action==='out-run'?await o.run():b.action==='out-codes'?await o.codes(b.codes):await o.resolve(b,user.id));
+    }
+    if(b.action==='week')return send(res,weekEnabled(process.env,p.body.restaurantId)?await s.week({endDate:String(b.endDate||'')}):{status:404,ok:false,reason:'week'});
     if(b.action==='insights'||b.action==='insights-costs'){
-      if(!insightsEnabled())return send(res,{status:404,ok:false,reason:'insights'});
+      if(!insightsEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'insights'});
       const q=insightsService({rpc:p.rpc,restaurantId:p.body.restaurantId});
       return send(res,b.action==='insights'?await q.read({endDate:String(b.endDate||'')}):await q.costs({vat:b.vat,costs:b.costs}));
     }
-    if(b.action==='summary')return send(res,{...await s.summary({businessDate:String(b.businessDate||'')}),...(insightsEnabled()?{insights:true}:{})});
-    return send(res,await s.status());
+    if(b.action==='summary')return send(res,{...await s.summary({businessDate:String(b.businessDate||'')}),...(insightsEnabled(process.env,p.body.restaurantId)?{insights:true}:{})});
+    return send(res,{...await s.status(),...(outEnabled(process.env,p.body.restaurantId)?{out:true}:{})});
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
 

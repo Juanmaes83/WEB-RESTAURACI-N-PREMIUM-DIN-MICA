@@ -19,7 +19,20 @@
   };
   const pathGet=(obj,path)=>path.split('.').reduce((a,k)=>a?.[k],obj);
   const langData=()=>config.i18n?.[locale]||defaults.i18n?.[locale]||{};
-  const dishData=id=>langData().dishes?.[id]||config.i18n?.en?.dishes?.[id]||{};
+  /* lo que falta en el idioma que se mira se lee en español y, si tampoco está, del propio proyecto: nunca de la plantilla
+     ni de otro idioma. Así una copia vacía no deja un hueco */
+  const full=v=>Array.isArray(v)?v.length>0:v!==undefined&&v!==null&&String(v).trim()!=='';
+  const firstOf=(...list)=>{const v=list.find(full);return v===undefined?(list.some(x=>x!==undefined)?'':undefined):v};
+  /* cambios guardados antes del arreglo del 29/12: la copia sigue siendo la de la plantilla y el dueño ya escribió lo suyo; manda lo suyo */
+  const eq=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+  const pick=(own,demo,copies)=>firstOf(...copies.map(([v,old])=>full(own)&&!eq(own,demo)&&eq(v,old)?undefined:v),own);
+  const copyOf=path=>pick(pathGet(config,path),pathGet(defaults,path),[locale,'es'].map(l=>[pathGet(config.i18n?.[l]||(l===locale?langData():{}),path),pathGet(defaults.i18n?.[l]||{},path)]));
+  const dishData=id=>{const find=c=>c.dishes?.find(d=>d.id===id)||{},own=find(config),was=find(defaults),out={};
+    const copies=[locale,'es'].map(l=>[config.i18n?.[l]?.dishes?.[id]||{},defaults.i18n?.[l]?.dishes?.[id]||{}]);
+    for(const k of new Set([own,...copies.map(c=>c[0])].flatMap(Object.keys)))out[k]=pick(own[k],was[k],copies.map(([v,old])=>[v[k],old[k]]));
+    /* la historia solo vive en las copias: con otro nombre de plato, la de la plantilla es de otro */
+    if(full(own.name)&&!eq(own.name,was.name))for(const k of ['story','elaboration'])if(copies.some(([,old])=>full(old[k])&&eq(out[k],old[k])))out[k]='';
+    return out};
   const baseDish=id=>config.dishes?.find(d=>d.id===id)||defaults.dishes?.find(d=>d.id===id)||{};
   const activeDishId=()=>{
     const inDetail=$('#detail-visual .orbit-dish')?.dataset.id;if(inDetail)return inDetail;
@@ -49,7 +62,7 @@
        listener below would then have nothing to catch. Whatever is already in
        memory is canonical and newer than anything the store can offer. */
     const live=window.RestaurantStudioConfig?.snapshot?.();
-    if(live)config=merge(clone(defaults),live);
+    if(live)config=live;   /* completo: mezclado con la plantilla, un plato a medias enseñaba la historia y los alérgenos de LÚMINA */
     const q=new URLSearchParams(location.search).get('lang');
     const stored=localStorage.getItem('restaurant-locale');
     locale='es';
@@ -80,10 +93,10 @@
   function setText(id,value){const el=$('#'+id);if(el&&value!==undefined&&el.textContent!==value)el.textContent=value}
   function applyGlobals(){
     const d=langData();document.documentElement.lang=locale;document.documentElement.dataset.locale=locale;
-    Object.entries(publicMap).forEach(([id,path])=>setText(id,pathGet(d,path)));
-    const badges=$('#chef-badges');if(badges&&d.chef?.badges)badges.innerHTML=d.chef.badges.map(x=>`<span>${String(x).replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')}</span>`).join('');
+    Object.entries(publicMap).forEach(([id,path])=>setText(id,copyOf(path)));
+    const badges=$('#chef-badges'),marks=copyOf('chef.badges');if(badges&&Array.isArray(marks))badges.innerHTML=marks.map(x=>`<span>${String(x).replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')}</span>`).join('');
     const nav=$$('.desktop-nav a');const navCopy=locale==='es'?['Carta','Historia','Experiencia','Visita']:['Menu','Story','Experience','Visit'];nav.forEach((a,i)=>{if(navCopy[i])a.textContent=navCopy[i]});
-    const reserve=d.ui?.reserve||'Reserve';$$('.reserve-open').forEach(b=>{if(b.classList.contains('detail-reserve'))b.textContent=reserve+' →';else if(b.closest('.nav-actions')||b.id==='visit-cta')b.textContent=b.id==='visit-cta'?(d.visit?.cta||reserve):reserve});
+    const reserve=d.ui?.reserve||'Reserve';$$('.reserve-open').forEach(b=>{if(b.classList.contains('detail-reserve'))b.textContent=reserve+' →';else if(b.closest('.nav-actions')||b.id==='visit-cta')b.textContent=b.id==='visit-cta'?(copyOf('visit.cta')||reserve):reserve});
     const lang=$('#class6-language');if(lang){lang.querySelectorAll('[data-lang]').forEach(b=>{const on=b.dataset.lang===locale;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))})}
     /* rótulo de la demo: no en un restaurante de la nube (M01) */
     if(!window.RestaurantCloudPreview)setText('footer-center',locale==='es'?'Class 06 · Producto Final':'Class 06 · Product Final');
@@ -98,8 +111,14 @@
 
   function applyDetail(){
     ensureStoryUI();const id=$('#detail-visual .orbit-dish')?.dataset.id;if(!id)return;const d=dishData(id),raw=baseDish(id),ui=langData().ui||{};
-    setText('detail-meta',d.meta);setText('detail-title',d.name);setText('detail-price',raw.price||'');setText('detail-description',d.short);setText('detail-ingredients',d.ingredients);setText('detail-origin',d.origin);setText('detail-technique',d.technique);setText('detail-pairing',d.pairing);setText('detail-note',`“${d.note||''}”`);setText('detail-allergens',`${ui.allergens||'Allergens'} · ${d.allergens||''}`);
-    setText('class6-story-label',ui.story||'The story');setText('class6-story-text',d.story);setText('class6-elaboration-label',ui.elaboration||'Preparation');setText('class6-elaboration-text',d.elaboration);
+    setText('detail-meta',d.meta??'');setText('detail-title',d.name??'');setText('detail-price',raw.price||'');setText('detail-description',d.short??'');setText('detail-ingredients',d.ingredients??'');setText('detail-origin',d.origin??'');setText('detail-technique',d.technique??'');setText('detail-pairing',d.pairing??'');setText('detail-note',full(d.note)?`“${d.note}”`:'');
+    /* sin alérgenos escritos no se calla: callarlo se lee como «no lleva» */
+    setText('detail-allergens',`${ui.allergens||'Allergens'} · ${full(d.allergens)?d.allergens:locale==='es'?'pregunta en sala antes de pedir':'please ask our staff before ordering'}`);
+    /* un rótulo sin su texto no se enseña solo. Con `display` y no con `hidden`, que es de Class 21 */
+    setText('class6-story-label',full(d.story)?ui.story||'The story':'');setText('class6-story-text',d.story??'');setText('class6-elaboration-label',full(d.elaboration)?ui.elaboration||'Preparation':'');setText('class6-elaboration-text',d.elaboration??'');
+    const solo=(el,on)=>{if(el&&el.style.display!==(on?'':'none'))el.style.display=on?'':'none'};
+    solo($('.class6-story-lead'),full(d.story));solo($('.class6-elaboration'),full(d.elaboration));solo($('#class6-story'),full(d.story)||full(d.elaboration));solo($('#dish-detail .detail-note'),full(d.note));
+    for(const k of ['ingredients','origin','technique','pairing'])solo($('#detail-'+k)?.closest('.detail-columns > div'),full(d[k]));
     const labels=[ui.ingredients,ui.origin,ui.technique,ui.pairing];$$('.detail-columns h4').forEach((h,i)=>{if(labels[i])h.textContent=labels[i]});
     const noteLabel=$('.detail-note span');if(noteLabel)noteLabel.textContent=ui.chefNote||"Chef's note";
     const close=$('#detail-close');if(close)close.setAttribute('aria-label',ui.close||'Close dish');
@@ -133,7 +152,8 @@
     window.dispatchEvent(new CustomEvent('restaurant:locale-change',{detail:{lang}}));
   }
 
-  async function refreshConfig(){try{const saved=await window.RestaurantStore?.loadProject?.();if(saved?.config)config=merge(clone(defaults),saved.config)}catch{}applyGlobals()}
+  async function refreshConfig(){const live=window.RestaurantStudioConfig?.snapshot?.();if(live){config=live;applyGlobals();return}
+    try{const saved=await window.RestaurantStore?.loadProject?.();if(saved?.config)config=merge(clone(defaults),saved.config)}catch{}applyGlobals()}
   function scheduleApply(delay=70){clearTimeout(applyTimer);applyTimer=setTimeout(()=>{applyGlobals()},delay)}
   function publishDetailState(detail){
     const open=detail?.getAttribute('aria-hidden')==='false'||detail?.classList.contains('is-open');
@@ -190,7 +210,7 @@
        sync without the DOM-mutation polling it used to depend on. */
     document.addEventListener('restaurant:config-applied',()=>{
       const snapshot=window.RestaurantStudioConfig?.snapshot?.();
-      if(snapshot)config=merge(clone(defaults),snapshot);
+      if(snapshot)config=snapshot;   /* ya viene completo: mezclarlo otra vez con la plantilla devolvía platos de LÚMINA */
       scheduleApply(20);
     });
     window.addEventListener('restaurant:locale-request',e=>setLocale(e.detail?.lang||'es',true));

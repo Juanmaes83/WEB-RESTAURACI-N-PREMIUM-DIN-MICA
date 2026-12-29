@@ -21,6 +21,7 @@ on:
       - 'tests/fs10-*.mjs'
       - 'tests/facts-247-*.mjs'
       - 'tests/site-public-*.mjs'
+      - 'tests/dominio-propio-e2e.mjs'
       - 'server/site.mjs'
       - 'server/site-host.mjs'
       - 'middleware.js'
@@ -110,6 +111,16 @@ on:
       - 'api/pos.js'
       - 'integrations/pos-ledger.mjs'
       - 'tests/pos-56-pg.mjs'
+      - 'integrations/pos-parejas.mjs'
+      - 'studio-tpv-parejas.mjs'
+      - 'tpv-parejas-en.mjs'
+      - 'tests/tpv-parejas*.mjs'
+      - 'integrations/pos-out.mjs'
+      - 'server/pos-out.mjs'
+      - 'supabase/candidates/pos_outbound.sql'
+      - 'studio-tpv-envio.mjs'
+      - 'tpv-envio-en.mjs'
+      - 'tests/tpv-envio*.mjs'
       - 'tests/support/pg-sandbox.mjs'
       - '.github/workflows/servidor-pedidos.yml'
   workflow_dispatch:
@@ -204,6 +215,10 @@ jobs:
         run: node tests/square-56-pg.mjs
       - name: Ficha 56 · TPV (avisos firmados y cierre, Postgres)
         run: node tests/pos-56-pg.mjs
+      - name: Parejas TPV ↔ carta (reglas + Postgres)
+        run: node tests/tpv-parejas.mjs && node tests/tpv-parejas-pg.mjs
+      - name: Pedidos web → TPV (reglas + Postgres, TPV simulado)
+        run: node tests/tpv-envio.mjs && node tests/tpv-envio-pg.mjs
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
@@ -215,6 +230,10 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Studio · bandeja y equipo en Chrome (servidor simulado)
         run: node tests/studio-kitchen-ui.mjs
+      - name: Studio · parejas del TPV en Chrome (servidor simulado)
+        run: node tests/tpv-parejas-ui.mjs
+      - name: Studio · pedidos web en el TPV en Chrome (servidor simulado)
+        run: node tests/tpv-envio-ui.mjs
       - name: Studio · Cobros se actualiza tras el alta de Stripe (Chrome, servidor simulado)
         run: node tests/studio-connect-ui.mjs
       - name: FS13 · pantalla de seguimiento en Chrome
@@ -231,6 +250,8 @@ jobs:
         run: node tests/online-checkout-ui.mjs
       - name: Dominio y hosting · fase 0 · web pública en Chrome
         run: node tests/site-public-ui.mjs
+      - name: Dominio propio de un local (Chrome)
+        run: node tests/dominio-propio-e2e.mjs
       - name: M01 · la web publicada no muestra datos de la demo LÚMINA (Chrome)
         run: node tests/site-sin-demo-ui.mjs
       - name: Atención 24/7 · botón Conectar en Studio (Chrome)

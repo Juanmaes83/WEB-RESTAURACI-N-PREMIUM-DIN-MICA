@@ -39,6 +39,40 @@
 - Otro dominio se busca en `site_for_host` y se reescribe por dentro a `/?restaurantSite=<id>`; el cliente sigue viendo su dominio.
 - Si el dominio es desconocido, la web no está publicada o hay un fallo, pasa sin cambios.
 
+**Cómo sabe la página de qué local es (29/12/2026).** La reescritura es interna: el navegador solo ve el dominio, y la página buscaba el identificador en la dirección. Con un dominio de cliente habría salido la portada de la plataforma. Ahora:
+- La respuesta lleva una cookie técnica, `fs_local`, solo con el identificador del local. Dura un día y se renueva en cada visita. `restaurant-cloud-preview.js` la lee si la dirección no dice nada.
+- **En el dominio de un local manda su local.** Un enlace con `?restaurantSite=`, suyo o de otro, va a la dirección limpia. Antes, con el de otro se veía otra web dentro de su dominio.
+- Un dominio que deja de ser de alguien borra la cookie. Un fallo de la base, no: quien ya había entrado sigue viendo su local.
+- La plataforma no cambia: ni cookie, ni consultas.
+
+Pruebas: `tests/dominio-propio-e2e.mjs` (7, Chrome, con un servidor delante que usa la misma función) y `tests/site-public-pg.mjs`.
+
+**Sin probar:** un dominio real en Vercel, y el motor de Safari. Las direcciones `*.vercel.app` cuentan siempre como plataforma, así que en una Preview solo se comprueba que nada cambia.
+
+**Falta para vender dominios:**
+- La vuelta del pago, los correos y el seguimiento usan `PUBLIC_BASE_URL`: el cliente acaba en el dominio de la plataforma. Funciona, pero cambia de marca a mitad del pedido.
+- Las demás páginas (reservar, cuenta, opinión, mesa) llevan el local en su propia dirección.
+- El texto legal del local debe nombrar esta cookie técnica.
+- Con las cookies bloqueadas del todo, saldría la portada de la plataforma.
+
+## La web de cada local, con su nombre y sin la muestra (V15, 29/12/2026) · dormida
+Interruptor: `SITE_HEAD_ENABLED=1`. Sin él, todo sigue como estaba.
+
+**El fallo.** `index.html` es uno para todos, y al publicar `scripts/seo-geo-materialize-public.cjs` le escribe la muestra. WhatsApp, las redes y muchos buscadores no ejecutan JavaScript: veían «LÚMINA» en la web de cualquier restaurante. La prueba que había miraba el archivo del repositorio, que es neutro, y por eso no lo veía.
+
+**La cabecera.** Con el interruptor, `middleware.js` pide por dentro `GET /api/quotes?pagina=<local>` (`server/site-page.mjs`). Devuelve la misma página con el título, la descripción, la vista previa, los datos y los textos del local. El visitante sigue viendo su dirección.
+- Lo que el local no ha escrito sale vacío. Si no está publicado, no está admitido o la base falla, la página sale neutra.
+- Los buscadores solo pueden guardarla en el dominio propio del local, en Producción y si el local no dice que no. El dominio se comprueba en la base.
+- La red la guarda un minuto y puede servir la anterior hasta cinco más. Un cambio recién publicado tarda eso en verse en la vista previa.
+- La foto de la vista previa va firmada y caduca en una hora. Una red que vuelva más tarde a por ella puede encontrarla caducada.
+
+**Dentro de la página** (`site-limpia.js`, que solo viaja en esa respuesta):
+- «Reservar» abría el formulario de la muestra: no envía nada y dice «Solicitud preparada». Ahora, sin enlace de reservas ni módulo Reservas, enseña el teléfono y el correo del local. Si no hay ninguno, no hay botón.
+- Una sección sin nada del local no enseña solo su título. La sala, el producto y el chef de la muestra no salen como suyos.
+- Sin portada propia, sale el nombre del restaurante.
+
+Prueba: `tests/cabecera-local-e2e.mjs`, 18 casos. **Sin probar:** compartir un enlace de verdad en WhatsApp, y una web real con muchos módulos encendidos a la vez.
+
 **Base de datos:** migración `20261217130000_site_hosts.sql`, aplicada en el sandbox.
 - `restaurant_site_hosts` guarda el dominio en minúsculas y sin `www`, en modo `test` o `live`.
 - `site_for_host` y `site_publication` solo las puede ejecutar el servidor.

@@ -266,10 +266,23 @@ Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fu
 | 8 | Archivo de etiquetas de vino | #393 **fusionado dormido** (`7334d7a9`), 137 de 137 en verde. Producción comprobada: portada 200, la pieza apagada (503) y su ensayo con `noindex`. Va delante de la bodega, con sus mismos vinos, y sirve de buscador para bodegas grandes |
 | 9 | El Hilo de Humo y El Escaparate que Obedece | **Saltados.** Faltan las fotos del local y de su calle |
 | 10 | La carta a pantalla completa | #388 **fusionada dormida** (`c563584e`), 128 de 128 |
-| 11 | Exportador de vídeo fiable y licencias | El exportador ya era fiable desde el 28/12. Licencias: registro nuevo en `docs/LICENCIAS-Y-ORIGEN.md`, #392, que espera el sí de Juan porque trae GSAP a casa y eso cambia la web pública. **Una duda importante:** la licencia de GSAP no es MIT y pone un límite a los creadores de animaciones; Juan debe preguntarlo por escrito antes de vender |
+| 11 | Exportador de vídeo fiable y licencias | El exportador ya era fiable desde el 28/12. Licencias: registro nuevo en `docs/LICENCIAS-Y-ORIGEN.md`, #392, en `main` (`82ff6a78`) con el OK de Juan, porque trae GSAP a casa y eso cambia la web pública. **Una duda importante:** la licencia de GSAP no es MIT y pone un límite a los creadores de animaciones; Juan debe preguntarlo por escrito antes de vender |
 | 12 | Marketing y empresa | **Saltado.** Va al final, en privado, y falta la zona y el tipo de local |
 | 13 | PDF de imprenta y caja de desayuno | **Saltado** hasta que Juan lo reabra. Estaba en su lista del 28/12 y esta auditoría lo para: necesita un sí o un no |
 | 14 | Pruebas con aparatos de verdad | Los pasos quedan escritos en cada documento. Las hace Juan |
+
+**Cola terminada el 29/12.** Además de los catorce puntos: Mis fotos en la cuenta, #394, **fusionada dormida** (`aab39721`), 123 de 123 en verde, Producción comprobada (portada 200, la pieza apagada con 503). Un fallo de verdad cazado por GitHub: una foto borrada mientras subía podía volver. Y uno mío: dos comprobaciones con el mismo nombre se cancelaban entre sí.
+
+**Las dos PR que cambian la web pública, fusionadas con el OK expreso de Juan (29/12, 09:00).** «Fusionar dormido» no las cubría, por eso se preguntó.
+
+| PR | `main` | GitHub | Producción, comprobada con navegador en Chrome y Safari, a 390 y 1440 px |
+|---|---|---|---|
+| #392 | `82ff6a78` | 15 de 15 en verde | GSAP 3.13.0 llega de `vendor/gsap/`, igual byte a byte al del repo. Antes venía de `cdn.jsdelivr.net`. Sin errores de página |
+| #395 | `eff90292` | 23 de 23 en verde | Los nueve archivos publicados son los del repo. La tilde de «LÚMINA» y la «p» de «después» se ven enteras. Sin errores ni desbordamientos. **Un efecto secundario:** la tilde pisa la línea pequeña de arriba. Corregido en #397 |
+
+**#397, los dos remates de #395**, también con el OK de Juan del 29/12: en `main` (`aa6e86dd`), 8 de 8 en verde. Medido en la web pública con la letra real, de 320 a 1440 px: la tilde deja entre 7,6 y 8,8 px de aire. El comparador en móvil está probado en local y en GitHub; no sale en la portada pública.
+
+Tras cada una, lo dormido sigue apagado (503). Falta verlo en un móvil de verdad.
 
 **Punto 6, estudiado con REA y SCULPT el 29/12:**
 
