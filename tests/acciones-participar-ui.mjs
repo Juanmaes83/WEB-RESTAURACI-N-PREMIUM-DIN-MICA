@@ -62,6 +62,8 @@ try{
     await box.locator('textarea').fill('Arroz');
     await box.locator('button').click();
     assert.equal(calls.length,0);
+    assert.ok((await check.boundingBox()).width<=28,'La casilla debe dejar espacio al texto de aceptación');
+    assert.ok((await box.locator('.accept').boundingBox()).height<=120,'Las bases deben ser legibles en móvil');
     await check.focus();await p.keyboard.press('Space');
     assert.ok((await box.locator('button').boundingBox()).height>=44);
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
