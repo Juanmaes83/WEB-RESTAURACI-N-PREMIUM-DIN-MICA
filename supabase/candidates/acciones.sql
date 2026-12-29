@@ -75,7 +75,7 @@ create table public.accion_entradas (
   foreign key (restaurant_id,accion_id,revision) references public.accion_versiones on delete cascade,
   unique (restaurant_id,accion_id,identidad,clave)
 );
-create unique index accion_unica_valida on public.accion_entradas(restaurant_id,accion_id,identidad) where estado='valida';
+create unique index accion_unica_valida on public.accion_entradas(restaurant_id,accion_id,identidad);
 alter table public.accion_entradas enable row level security;
 revoke all on public.accion_entradas from public,anon,authenticated,service_role;
 
@@ -125,9 +125,52 @@ revoke all on function public.acciones_participar(uuid,uuid,uuid,jsonb) from pub
 grant execute on function public.acciones_participar(uuid,uuid,uuid,jsonb) to service_role;
 
 -- Las fechas originales conservan el desplazamiento. Los índices temporales usan instantes.
+-- AR08 · No hay usuario ficticio ni perfil comercial para una observación externa.
+create table public.accion_lotes(
+ restaurant_id uuid, accion_id uuid, lote uuid, revision int not null, fuente text not null,
+ fecha timestamptz not null default now(), actor uuid not null, total int not null check(total between 1 and 5000),
+ recibidas int not null default 0, reglas jsonb not null, paginas jsonb not null default '{}',
+ primary key(restaurant_id,accion_id,lote),
+ foreign key(restaurant_id,accion_id,revision) references public.accion_versiones on delete cascade,
+ check(recibidas between 0 and total)
+);
+create table public.accion_observaciones(
+ restaurant_id uuid, accion_id uuid, id uuid default gen_random_uuid(), lote uuid not null,
+ original jsonb not null, fecha timestamptz not null, base text not null, estado text not null,
+ primary key(restaurant_id,accion_id,id),
+ foreign key(restaurant_id,accion_id,lote) references public.accion_lotes on delete cascade
+);
+create unique index accion_observacion on public.accion_observaciones
+ (restaurant_id,accion_id,(original->>'source'),(original->>'postId'),(original->>'commentId'));
+create table public.accion_decisiones(
+ restaurant_id uuid, accion_id uuid, entrada uuid, secuencia bigint generated always as identity,
+ actor uuid not null, fecha timestamptz not null default clock_timestamp(), anterior text, estado text not null,
+ motivo text not null, primary key(restaurant_id,accion_id,entrada,secuencia),
+ foreign key(restaurant_id,accion_id) references public.acciones on delete cascade
+);
+alter table public.accion_lotes enable row level security;
+alter table public.accion_observaciones enable row level security;
+alter table public.accion_decisiones enable row level security;
+revoke all on public.accion_lotes,public.accion_observaciones,public.accion_decisiones from public,anon,authenticated,service_role;
+
+create view public.accion_revision with (security_invoker=true) as
+ select restaurant_id,accion_id,id,fecha,estado,original->>'source' fuente,original->>'text' respuesta,original
+ from public.accion_observaciones
+ union all select restaurant_id,accion_id,id,fecha,estado,'formulario',respuesta,null::jsonb from public.accion_entradas;
+revoke all on public.accion_revision from public,anon,authenticated,service_role;
+
+-- Consumir en AR09 bajo el mismo bloqueo de acción. No implica que haya terminado el plazo.
+create function public.acciones_revisadas(r uuid, a uuid) returns boolean language sql stable set search_path='' as $$
+ select exists(select from public.acciones where restaurant_id=r and id=a and estado in ('programada','activa'))
+ and not exists(select from public.accion_lotes where restaurant_id=r and accion_id=a and total<>recibidas)
+ and not exists(select from public.accion_revision where restaurant_id=r and accion_id=a and estado='revision')
+$$;
+revoke all on function public.acciones_revisadas(uuid,uuid) from public,anon,authenticated,service_role;
+
 create function public.acciones_studio(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare
+  lote_id uuid; entrada_id uuid; estado_previo text; fila jsonb; previo jsonb; batch public.accion_lotes%rowtype;
   oper text:=p_input->>'op';
   key_req text:=p_input->>'clave';
   d jsonb:=p_input->'datos';
@@ -185,6 +228,85 @@ begin
       then return '{"status":409,"ok":false,"reason":"carta"}'; end if;
     if p_input ? 'error' then return jsonb_build_object('status',422,'ok',false,'reason',p_input->>'error'); end if;
     instante:=clock_timestamp();
+    if oper in ('entradas','moderar','importar') then
+      if a.tipo='promo' or a.estado not in ('activa','programada') then return conflicto; end if;
+      if oper='entradas' then
+        return jsonb_build_object('ok',true,'status',200,'revisadas',public.acciones_revisadas(p_restaurant,a.id),
+          'resumen',(select coalesce(jsonb_object_agg(estado,n),'{}') from
+             (select estado,count(*) n from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id group by estado) c),
+          'pendientes',(select count(*) from public.accion_lotes where restaurant_id=p_restaurant and accion_id=a.id and recibidas<total),
+          'items',(select coalesce(jsonb_agg(to_jsonb(t) order by fecha,id),'[]') from (
+            select x.id,x.fecha,x.estado,x.fuente,x.respuesta,x.original,
+              (select count(*) from public.accion_decisiones h where h.restaurant_id=p_restaurant and h.accion_id=a.id and h.entrada=x.id) version,
+              (select jsonb_agg(to_jsonb(h) order by secuencia) from
+                (select secuencia,actor,fecha,anterior,estado,motivo from public.accion_decisiones
+                 where restaurant_id=p_restaurant and accion_id=a.id and entrada=x.id order by secuencia desc limit 10) h) historial
+            from public.accion_revision x where x.restaurant_id=p_restaurant and x.accion_id=a.id
+            order by fecha,id limit 10 offset (d->>'offset')::int) t));
+      elsif oper='importar' then
+        lote_id:=(d->>'lote')::uuid;
+        if exists(select from public.accion_lotes where restaurant_id=p_restaurant and accion_id=a.id and fuente=d->>'fuente'
+            and reglas<>d->'reglas') then return conflicto; end if;
+        insert into public.accion_lotes(restaurant_id,accion_id,lote,revision,fuente,actor,total,reglas)
+          values(p_restaurant,a.id,lote_id,a.revision,d->>'fuente',p_user,(d->>'total')::int,d->'reglas') on conflict do nothing;
+        select * into batch from public.accion_lotes where restaurant_id=p_restaurant and accion_id=a.id and lote=lote_id;
+        if batch.total<>(d->>'total')::int or batch.fuente<>d->>'fuente' then raise exception 'ar08_conflict'; end if;
+        if batch.paginas ? (d->>'offset') then
+          if batch.paginas->>(d->>'offset')<>p_input->>'huella' then raise exception 'ar08_conflict'; end if;
+        else
+          if batch.recibidas<>(d->>'offset')::int then raise exception 'ar08_conflict'; end if;
+          for fila in select value from jsonb_array_elements(d->'filas') loop
+            select original into previo from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id
+              and original->>'source'=batch.fuente and original->>'postId'=fila#>>'{original,postId}'
+              and original->>'commentId'=fila#>>'{original,commentId}';
+            if found then
+              if previo<>fila->'original' then raise exception 'ar08_conflict'; end if;
+              continue;
+            end if;
+            insert into public.accion_observaciones(restaurant_id,accion_id,lote,original,fecha,base,estado)
+              values(p_restaurant,a.id,lote_id,fila->'original',(fila#>>'{original,occurredAt}')::timestamptz,fila->>'estado','nueva');
+          end loop;
+          update public.accion_lotes set recibidas=recibidas+jsonb_array_length(d->'filas'),
+            paginas=paginas||jsonb_build_object(d->>'offset',p_input->>'huella')
+            where restaurant_id=p_restaurant and accion_id=a.id and lote=lote_id;
+        end if;
+      else
+        entrada_id:=(d->>'id')::uuid;
+        select estado into estado_previo from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id and id=entrada_id;
+        if not found or (select count(*) from public.accion_decisiones where restaurant_id=p_restaurant and accion_id=a.id and entrada=entrada_id)
+          <>(d->>'version')::int then return conflicto; end if;
+        -- No saltarse el plazo, los requisitos ni la identidad al confirmar una revisión.
+        if d->>'estado'='valida' and exists(select from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id
+           and id=entrada_id and (original->>'authorId'='' or original->>'authorId' is null or
+             exists(select from public.accion_decisiones where restaurant_id=p_restaurant and accion_id=a.id and entrada=entrada_id
+             and anterior='nueva' and estado in ('fuera_plazo','requisito')))) then return conflicto; end if;
+        update public.accion_observaciones set base=d->>'estado' where restaurant_id=p_restaurant and accion_id=a.id and id=entrada_id;
+        if not found then
+          update public.accion_entradas set estado=d->>'estado',motivo=d->>'motivo'
+            where restaurant_id=p_restaurant and accion_id=a.id and id=entrada_id;
+          insert into public.accion_decisiones(restaurant_id,accion_id,entrada,actor,anterior,estado,motivo)
+            values(p_restaurant,a.id,entrada_id,p_user,estado_previo,d->>'estado',d->>'motivo');
+        end if;
+      end if;
+      -- Recalcular incluso si una página más antigua llegó después de otra.
+      with orden as (
+        select id,estado,case when base='valida' and row_number() over(partition by original->>'source',original->>'authorId',base
+          order by fecha,(original->>'commentId') collate "C",(original->>'postId') collate "C")>1
+          then 'duplicada' else base end destino
+        from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id
+      ), cambios as (
+        update public.accion_observaciones x set estado=o.destino from orden o
+         where x.restaurant_id=p_restaurant and x.accion_id=a.id and x.id=o.id and (o.estado<>o.destino or x.id=entrada_id)
+         returning x.id,o.estado,o.destino
+      )
+      insert into public.accion_decisiones(restaurant_id,accion_id,entrada,actor,anterior,estado,motivo)
+        select p_restaurant,a.id,id,p_user,estado,destino,case when id=entrada_id then d->>'motivo'
+          when estado='nueva' then 'importar' else 'recalcular' end from cambios;
+      salida:=jsonb_build_object('ok',true,'status',200,'revision',a.revision);
+      insert into public.accion_operaciones(restaurant_id,accion_id,actor,op,clave,huella,respuesta)
+        values(p_restaurant,a.id,p_user,oper,key_req,p_input->>'huella',salida);
+      return salida;
+    end if;
     if oper='crear' then
       insert into public.acciones(restaurant_id,owner_id,datos,inicio,fin)
         values (p_restaurant,p_user,d,nullif(d->>'inicio','')::timestamptz,nullif(d->>'fin','')::timestamptz)
@@ -205,10 +327,17 @@ begin
         insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
           values(p_restaurant,a.id,a.revision+1,a.datos,(p_input->>'carta')::int);
       elsif oper='cancelar' and a.estado in ('borrador','programada','activa') and length(p_input->>'motivo')>0 then
+        insert into public.accion_decisiones(restaurant_id,accion_id,entrada,actor,anterior,estado,motivo)
+          select p_restaurant,a.id,id,p_user,estado,'cancelada',p_input->>'motivo' from public.accion_revision
+          where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision');
+        update public.accion_observaciones set estado='cancelada' where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision');
         update public.accion_entradas set estado='cancelada',motivo='accion_cancelada'
           where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision');
         a.estado:='cancelada';
       elsif oper='archivar' and (a.estado='cancelada' or (a.estado in ('programada','activa') and a.fin<=instante)) then
+        if a.estado<>'cancelada' and (not public.acciones_revisadas(p_restaurant,a.id) or
+            exists(select from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id and estado='valida'))
+          then return '{"status":409,"ok":false,"reason":"entradas"}'; end if;
         if exists(select from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision'))
           then return '{"status":409,"ok":false,"reason":"entradas"}'; end if;
         a.estado:='archivada';
@@ -236,6 +365,10 @@ begin
       values(p_restaurant,a.id,p_user,oper,key_req,p_input->>'huella',salida);
   end if;
   return salida;
+exception when raise_exception then
+  if sqlerrm='ar08_conflict' then return conflicto; end if;
+  raise;
+when unique_violation then return conflicto;
 end $$;
 revoke all on function public.acciones_studio(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
 grant execute on function public.acciones_studio(uuid,uuid,jsonb,jsonb) to service_role;

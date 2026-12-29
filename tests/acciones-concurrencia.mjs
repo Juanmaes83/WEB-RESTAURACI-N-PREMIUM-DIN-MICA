@@ -71,6 +71,18 @@ try{
     if(repeat)assert.equal(x.entradaId,y.entradaId);
   }
   assert.equal((await a.query('select id from public.accion_entradas')).rowCount,2);
+  const original={source:'instagram',postId:'p',commentId:'c',authorId:'a',text:'Cena',occurredAt:new Date().toISOString()};
+  const page={op:'importar',accionId:id,carta:1,revision,huella:'pagina',clave:randomUUID(),
+    datos:{fuente:'instagram',reglas:{},total:1,offset:0,lote:randomUUID(),filas:[{estado:'valida',original}]}};
+  const both=await race(page,{...page,clave:randomUUID()});
+  assert.deepEqual(both.map(x=>x.status),[200,200]);
+  const rows=await a.query('select id from public.accion_observaciones');
+  assert.equal(rows.rowCount,1);
+  const review={...page,op:'moderar',clave:randomUUID(),huella:'moderar',
+    datos:{id:rows.rows[0].id,version:1,estado:'revision',motivo:'Revisar autor'}};
+  const decisions=await race(review,{...review,clave:randomUUID()});
+  assert.deepEqual(decisions.map(x=>x.status),[200,409]);
+  console.log('PASS AR08 · lote concurrente único y decisión obsoleta bloqueada');
   console.log('PASS AR07 · dos conexiones, mismo recibo y conflicto de otra clave');
   console.log('PASS Dos conexiones · espera real, una creación, una edición y un conflicto');
 }finally{
