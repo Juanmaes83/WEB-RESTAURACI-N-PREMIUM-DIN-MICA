@@ -654,3 +654,5 @@ Para leer un archivo de otra rama: `git show origin/<rama>:docs/<archivo>`.
 [AR12 · PR #437](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/437) · Concurso de fotos, revisión de derechos, voto por cuenta y retirada. Doce de veinte fichas (60 %). [Maestro](ACCIONES-REDES.md#ar12-ampliar-a-fotos-y-voto-popular). [Continuar por AR13](HANDOFF-ACCIONES-AR13.md). Sin autorización para fusionar.
 
 [AR13 · PR #438](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/438) · Resultados por origen y venta neta del cupón. Trece de veinte fichas (65 %). [Maestro](ACCIONES-REDES.md#ar13-atribuir-visitas-participaciones-y-ventas). [Continuar por AR14](HANDOFF-ACCIONES-AR14.md). Sin autorización para fusionar.
+
+[AR14 · PR #440](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/440) · Invitaciones acreditadas con una compra cobrada y reversión única. Catorce de veinte fichas (70 %). [Maestro](ACCIONES-REDES.md#ar14-acreditar-referidos-y-entradas-adicionales). [Continuar por AR15](HANDOFF-ACCIONES-AR15.md). Sin autorización para fusionar.
