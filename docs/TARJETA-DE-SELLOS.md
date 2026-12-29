@@ -1,6 +1,6 @@
 # Tarjeta de sellos (C5)
 
-29/12/2026. **Dormida**: necesita `SELLOS_TEST` y no se enciende en Producción. No crea otro libro de cuentas: usa `reward_moves`, el de los puntos del club, con el programa `sellos`.
+29/12/2026. **Dormida**: necesita `SELLOS_TEST` y no se enciende en Producción. Dormida, «Mi cuenta» y el panel de clientes hacen una sola pregunta al servidor («¿está encendida?») y no descargan nada más. No crea otro libro de cuentas: usa `reward_moves`, el de los puntos del club, con el programa `sellos`.
 
 ## Qué hace
 
