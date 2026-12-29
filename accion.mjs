@@ -1,5 +1,6 @@
 import {leerEnlace} from './commerce/acciones-ficha.mjs';
 
+import {participacion} from './accion-participar.mjs';
 const $=s=>document.querySelector(s);
 const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 const ref=leerEnlace(location.search);
@@ -7,6 +8,7 @@ let en=navigator.language.startsWith('en'),result,problem='',timer,offset=0;
 const t=(es,english)=>en?english:es;
 const local=()=>en?'en-GB':'es-ES';
 
+const entry=participacion($('#entry'),ref,t);
 function render(){
   clearTimeout(timer);
   document.documentElement.lang=en?'en':'es';
@@ -15,6 +17,7 @@ function render(){
   $('#retry').hidden=problem!=='network';
   $('#retry').textContent=t('Volver a intentar','Try again');
   $('article').hidden=!result;
+  $('#entry').hidden=true;
   if(!result){
     $('#feedback').textContent=problem==='network'?t('No se pudo cargar la ficha.','Could not load this page.'):
       problem?t('Esta acción no está disponible.','This offer or event is unavailable.'):t('Cargando…','Loading…');
@@ -72,6 +75,7 @@ function render(){
   section(t('Tratamiento de datos','Data processing'),a.privacidad,
     t('Contamos aperturas por día y origen del enlace. Abrir la página no te inscribe.','We count visits by day and link source. Opening this page does not register you.'));
   section(t('Contacto','Contact'),a.organizador,a.contacto);
+  if(result.participar===true&&!upcoming&&!a.beneficio)entry(a.version,closed,result.origen);
   $('footer').textContent=t('Versión ','Version ')+a.version+' · '+a.sede;
 }
 async function load(){

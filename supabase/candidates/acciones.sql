@@ -61,6 +61,69 @@ create table public.accion_visitas (
 alter table public.accion_visitas enable row level security;
 revoke all on public.accion_visitas from public, anon, authenticated, service_role;
 
+-- AR07. Únicamente el servicio puede inscribir. El justificante nunca contiene la identidad.
+create table public.accion_entradas (
+  restaurant_id uuid not null, accion_id uuid not null, id uuid not null default gen_random_uuid(),
+  revision integer not null, identidad uuid not null, fecha timestamptz not null,
+  clave text not null check (clave ~ '^[A-Za-z0-9_-]{8,100}$'),
+  respuesta text not null check (char_length(respuesta) between 1 and 500),
+  origen text not null check (origen in ('instagram','facebook','whatsapp','tiktok','google','youtube','mesa','web','desconocido')),
+  contenido text not null check (contenido in ('anuncio','aviso','recordatorio','resultado','qr','desconocido')),
+  estado text not null default 'valida' check (estado in ('valida','revision','rechazada','cancelada')),
+  motivo text,
+  primary key (restaurant_id,accion_id,id),
+  foreign key (restaurant_id,accion_id,revision) references public.accion_versiones on delete cascade,
+  unique (restaurant_id,accion_id,identidad,clave)
+);
+create unique index accion_unica_valida on public.accion_entradas(restaurant_id,accion_id,identidad) where estado='valida';
+alter table public.accion_entradas enable row level security;
+revoke all on public.accion_entradas from public,anon,authenticated,service_role;
+
+create function public.acciones_participar(p_restaurant uuid,p_slug uuid,p_user uuid,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  a public.acciones%rowtype;
+  e public.accion_entradas%rowtype;
+  instante timestamptz;
+  codigo integer:=200;
+  oculto constant jsonb:='{"status":404,"ok":false,"reason":"accion"}';
+  conflicto constant jsonb:='{"status":409,"ok":false,"reason":"duplicada"}';
+begin
+  -- Mismo bloqueo que cancelar y archivar. Leer el reloj después de obtenerlo.
+  select * into a from public.acciones where restaurant_id=p_restaurant and slug=p_slug for update;
+  if not found or a.estado not in ('activa','programada') or a.tipo='promo'
+    or a.location_id is distinct from p_input->>'sede' or a.zona is distinct from p_input->>'zona'
+    or not exists(select 1 from public.accion_versiones v where (v.restaurant_id,v.accion_id,v.revision)=(a.restaurant_id,a.id,a.revision)
+      and jsonb_typeof(v.datos->'ficha')='object' and v.datos=a.datos)
+    then return oculto; end if;
+  if to_jsonb(a.revision) is distinct from p_input->'version'
+    or (select max(draft_version) from public.restaurant_preview_publications where project_id=p_restaurant) is distinct from (p_input->>'carta')::integer
+    then return '{"status":409,"ok":false,"reason":"version"}'; end if;
+  if p_user is null or p_input->'aceptaBases' is distinct from 'true'::jsonb
+    or jsonb_typeof(p_input->'respuesta') is distinct from 'string'
+    or char_length(p_input->>'respuesta') not between 1 and 500 or p_input->>'respuesta' !~ '[^[:space:]]'
+    or coalesce(p_input->>'clave','') !~ '^[A-Za-z0-9_-]{8,100}$'
+    then return '{"status":422,"ok":false,"reason":"datos"}'; end if;
+  select * into e from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id
+    and identidad=p_user and clave=p_input->>'clave';
+  if found then
+    if (e.respuesta,e.origen,e.contenido,e.revision) is distinct from
+      (p_input->>'respuesta',p_input->>'source',p_input->>'content',a.revision) then return conflicto; end if;
+  else
+    instante:=clock_timestamp();
+    if a.inicio is null or a.fin is null or instante<a.inicio or instante>=a.fin then
+      return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
+    insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido)
+      values(p_restaurant,a.id,a.revision,p_user,instante,p_input->>'clave',p_input->>'respuesta',p_input->>'source',p_input->>'content')
+      on conflict do nothing returning * into e;
+    if not found then return conflicto; end if;
+    codigo:=201;
+  end if;
+  return jsonb_build_object('status',codigo,'ok',true,'entradaId',e.id,'estado',e.estado,'fecha',e.fecha);
+end $$;
+revoke all on function public.acciones_participar(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
+grant execute on function public.acciones_participar(uuid,uuid,uuid,jsonb) to service_role;
+
 -- Las fechas originales conservan el desplazamiento. Los índices temporales usan instantes.
 create function public.acciones_studio(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
 returns jsonb language plpgsql security definer set search_path='' as $$
@@ -142,9 +205,12 @@ begin
         insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
           values(p_restaurant,a.id,a.revision+1,a.datos,(p_input->>'carta')::int);
       elsif oper='cancelar' and a.estado in ('borrador','programada','activa') and length(p_input->>'motivo')>0 then
+        update public.accion_entradas set estado='cancelada',motivo='accion_cancelada'
+          where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision');
         a.estado:='cancelada';
       elsif oper='archivar' and (a.estado='cancelada' or (a.estado in ('programada','activa') and a.fin<=instante)) then
-        -- Antes de AR07/10 no existen entradas ni entregas. Extender esta guarda al introducirlas.
+        if exists(select from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision'))
+          then return '{"status":409,"ok":false,"reason":"entradas"}'; end if;
         a.estado:='archivada';
       else
         return '{"status":409,"ok":false,"reason":"estado"}';

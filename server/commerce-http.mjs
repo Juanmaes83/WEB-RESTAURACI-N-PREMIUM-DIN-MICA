@@ -72,6 +72,7 @@ async function page(req,res,{sitePage},id){
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
 const accionesOn=id=>moduleOn('PUBLICAR_REDES_TEST',id)&&moduleOn('ACCIONES_TEST',id);
 const fichaOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FICHA_TEST',id);
+const participarOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_PARTICIPAR_TEST',id);
 const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
   if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
@@ -86,7 +87,9 @@ export async function quotes(req,res){
     if(p.body.action==='acciones-ficha'){
       if(!fichaOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
       const {accionFicha}=await import('./acciones.mjs');
-      return send(res,await accionFicha(p));
+      const result=await accionFicha(p);
+      if(result.ok&&result.ficha.tipo!=='promo'&&participarOn(p.body.restaurantId))result.participar=true;
+      return send(res,result);
     }
     if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
@@ -234,6 +237,14 @@ const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLI
    Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
 export async function orders(req,res){
   const p=await prepare(req,res);if(!p)return;
+  if(p.body.action==='acciones-participar'){
+    if(!participarOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+    try{
+      const {participar}=await import('./acciones.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await participar({...p,user}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
   if(p.body.action==='acciones-studio'){
     if(!accionesOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'apagado'});
     try{
