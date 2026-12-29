@@ -27,6 +27,7 @@ A 1440, 390 y 320 px, en español y a 320 también en inglés: nada se corta, na
 - **En la ficha del plato, la foto tapaba el formulario**: medía 524 px en una caja de 180. Mi prueba no lo vio al principio; lo vio la foto de antes y después. Ahora la prueba mira también eso.
 - Botones con letra crema sobre crema: «Ver idioma en la web», «Ver ficha del plato» y los «Probar…». No se leían.
 - Casillas montadas encima de su texto.
+- En Safari, los desplegables ignoraban el alto mínimo y medían 23 px. Con flecha dibujada, 44.
 - El plano de sala se salía 56 px en el móvil, con desplegables de 26 px.
 - En «Paseo», a 320 px, los números no cabían en su casilla.
 - Una barra negra vacía al pie de «Mis fotos».

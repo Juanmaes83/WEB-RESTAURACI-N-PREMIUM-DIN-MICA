@@ -37,7 +37,7 @@ async function todo(o,mitad){
   for(const id of ids){await p.evaluate(([id,viejo])=>viejo?document.querySelector(`#studio .studio-nav [data-panel="${id}"]`).click():RestaurantStudioOrden.va(id),[id,o.orden===false]);
     const hojas=o.orden===false?1:Math.max(1,await p.locator('.sto-hojas button').count());
     for(let h=0;h<hojas;h++){if(h)await p.evaluate(h=>document.querySelectorAll('.sto-hojas button')[h]?.click(),h);const [n,m]=await mira(p,id+(h?'~'+h:''));textos+=n;sitios++;mal.push(...m)}}
-  assert.deepEqual(mal.slice(0,40),[],`${mal.length} fallos`);await end(p);return `· ${sitios} pantallas, ${textos} textos`;
+  if(mal.length)console.log('por tipo:',JSON.stringify(mal.reduce((o,x)=>{const k=x.split(' · ')[1]+' '+x.split(' ').pop();o[k]=(o[k]||0)+1;return o},{})));assert.deepEqual(mal.slice(0,40),[],`${mal.length} fallos`);await end(p);return `· ${sitios} pantallas, ${textos} textos`;
 }
 for(const [w,h] of [[1440,900],[390,800],[320,700]])for(const [m,s] of [[0,''],[1,'b']])if(part(w+s))await ok(`${w} px · todo se lee y se pulsa (${m+1} de 2)`,()=>todo({w,h},m));
 if(part('ingles'))await ok('320 px en inglés · los textos más largos también caben',()=>todo({w:320,h:700,ingles:true},0));
