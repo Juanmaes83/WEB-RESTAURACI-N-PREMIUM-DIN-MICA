@@ -217,7 +217,7 @@ Cada una va dormida, con pruebas y con capturas de antes y después. La siguient
 | 1 · C22 · **hecha y fusionada, dormida (#421)** | Orden y nombres: zonas, Inicio, galería de efectos, imágenes, estado, fuera el cursor de adorno | Las 59 a 3 pulsaciones o menos, el censo cuadra y no hay jerga en menús ni títulos |
 | 2 · C23 (fusionada y dormida el 29/12, #423, menos «quién ve qué»: necesita un cambio en la base) | Las seis parejas y las piezas de «Pedido», con pestañas. Quién ve qué, según su permiso. Día a día y Clientes a todo el ancho. En «Vinos», un paso claro al móvil para escanear botellas | No se pierde nada a medias al cambiar de pestaña |
 | 3 · C16 · **aprobada por Juan, fusionada y dormida (29/12, #424)** | Letra legible: ni un texto por debajo de 12 px (eran 5.661). Ver [`STUDIO-LEGIBLE.md`](STUDIO-LEGIBLE.md) | Cero por debajo de 12 px y de 4,5 de contraste |
-| 4 · C24 · **aprobada por Juan y dormida (29/12)**. Ver [`STUDIO-PALABRAS.md`](STUDIO-PALABRAS.md) | Textos por dentro: ayudas, avisos, botones y las 80 casillas sin etiqueta | Alguien de fuera lo entiende sin preguntar |
+| 4 · C24 · **aprobada por Juan, fusionada y dormida (29/12, #433)**. Ver [`STUDIO-PALABRAS.md`](STUDIO-PALABRAS.md) | Textos por dentro: ayudas, avisos, botones y las 80 casillas sin etiqueta | Alguien de fuera lo entiende sin preguntar |
 | 5 · C17 y C19 · **aprobada por Juan y dormida (29/12)**. Ver [`TU-MARCA.md`](TU-MARCA.md) | Tu marca en todas partes y manual A4 | Se distinguen tres locales sin leer el nombre |
 | 6 · C18 · **hecha (29/12)**. Ver [`REGLAS-DE-LA-CASA.md`](REGLAS-DE-LA-CASA.md) | Habilidad propia con todas las reglas y prueba automática | Una pieza sin zona, con jerga o con letra pequeña no pasa |
 
