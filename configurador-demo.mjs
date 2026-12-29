@@ -19,3 +19,18 @@ export const PASTA_DEMO={
   ],
   suggestion:{id:'limonada',label:'Limonada de la casa',deltaMinor:250,allergens:[],confirmed:true}
 };
+
+/* Monta tu bol (28/12): la misma plantilla, con `manos:true`. Precios y alérgenos inventados.
+   «Kimchi de la casa» no tiene foto a propósito, y el atún está agotado: así se ve qué pasa en los dos casos. */
+const o=(id,label,deltaMinor=0,allergens=[],mas={})=>({id,label,deltaMinor,allergens,confirmed:true,...mas});
+export const BOL_DEMO={
+  id:'monta-tu-bol',revision:1,name:'Monta tu bol',baseMinor:1090,manos:true,
+  steps:[
+    {id:'base',label:'Base',min:1,max:1,options:[o('arroz','Arroz de sushi'),o('integral','Arroz integral'),o('quinoa','Quinoa',80),o('mezclum','Mezclum de hojas')]},
+    {id:'proteina',label:'Proteína',min:1,max:2,options:[o('salmon','Salmón',250,['pescado']),o('atun','Atún',300,['pescado'],{soldOut:true}),o('pollo','Pollo a la plancha',180),o('langostinos','Langostinos',280,['crustaceos']),o('tofu','Tofu dorado',150,['soja'])]},
+    {id:'frescos',label:'Frescos',min:0,max:4,options:[o('aguacate','Aguacate',120),o('edamame','Edamame',60,['soja']),o('mango','Mango',60),o('pepino','Pepino'),o('zanahoria','Zanahoria'),o('rabano','Rábano'),o('maiz','Maíz'),o('cebolla','Cebolla morada'),o('wakame','Wakame',80,['sesamo']),o('tomate','Tomate cherry'),o('kimchi','Kimchi de la casa',90,[],{confirmed:false})]},
+    {id:'salsa',label:'Salsa',min:0,max:1,options:[o('soja','Soja',0,['soja','gluten']),o('mayo','Mayonesa picante',50,['huevos','mostaza']),o('sesamo-tostado','Sésamo tostado',50,['sesamo']),o('aguacate-lima','Aguacate y lima',50)]},
+    {id:'encima',label:'Por encima',min:0,max:2,options:[o('sesamo','Sésamo',0,['sesamo']),o('cebollino','Cebollino'),o('nori','Nori'),o('crujiente','Cebolla crujiente',40,['gluten'])]}
+  ],
+  suggestion:{id:'te',label:'Té verde frío',deltaMinor:250,allergens:[],confirmed:true}
+};

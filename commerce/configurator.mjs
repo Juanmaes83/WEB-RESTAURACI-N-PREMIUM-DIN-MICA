@@ -26,7 +26,9 @@ const allergensOf=v=>[...new Set((Array.isArray(v)?v:[]).map(slug).filter(a=>ALL
 function normalizeOption(o){
   const id=slug(o?.id);if(!id)return null;
   return {id,label:txt(o.label)||id,deltaMinor:Math.max(0,int(o.deltaMinor)),allergens:allergensOf(o.allergens),
-    confirmed:o.confirmed===true,soldOut:o.soldOut===true,excludes:[...new Set((Array.isArray(o.excludes)?o.excludes:[]).map(slug).filter(Boolean))]};
+    confirmed:o.confirmed===true,soldOut:o.soldOut===true,excludes:[...new Set((Array.isArray(o.excludes)?o.excludes:[]).map(slug).filter(Boolean))],
+    /* foto elegida a mano para «Monta tu bol» (28/12): solo si la hay. No toca precio, alérgenos ni clave */
+    ...(slug(o.pic)?{pic:slug(o.pic)}:{})};
 }
 
 export function normalizeTemplate(raw){
@@ -47,7 +49,9 @@ export function normalizeTemplate(raw){
   for(const o of all){o.excludes=o.excludes.filter(x=>byId.has(x)&&x!==o.id);for(const x of o.excludes){const other=byId.get(x);if(!other.excludes.includes(o.id))other.excludes.push(o.id)}}
   const sug=raw.suggestion&&normalizeOption(raw.suggestion);
   return {id,revision:Math.max(1,int(raw.revision,1)),name:txt(raw.name)||id,baseMinor:Math.max(0,int(raw.baseMinor)),steps,
-    suggestion:sug&&!optionIds.has(sug.id)?sug:null};
+    suggestion:sug&&!optionIds.has(sug.id)?sug:null,
+    /* se monta con las manos («Monta tu bol», 28/12). Es solo la forma de elegir */
+    ...(raw.manos===true?{manos:true}:{})};
 }
 
 /* plantillas publicadas del local: `modules.configurator` = {enabled, templates:[…]}; apagado o vacío → ninguna */

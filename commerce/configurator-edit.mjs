@@ -104,6 +104,8 @@ export function possibleAllergens(t){
   return ALLERGENS.filter(a=>all.has(a)).map(a=>ALLERGEN_LABELS[a]);
 }
 
+/* lo que solo es imagen no cambia la revisión: así no se rehacen las bolsas ni las claves por una foto */
+const sinFotos=t=>{const d=clone(t);delete d.manos;for(const o of [...d.steps.flatMap(s=>s.options),...(d.suggestion?[d.suggestion]:[])])delete o.pic;return JSON.stringify({...d,revision:0})};
 /* guardar una plantilla en la lista: valida, pone ids, normaliza y sube la revisión si cambia */
 export function commit(list,draft){
   const errors=editErrors(draft);
@@ -112,8 +114,8 @@ export function commit(list,draft){
   if(!t)return {ok:false,errors:[{where:'all',text:'La plantilla no se puede guardar así.'}]};
   const prev=(Array.isArray(list)?list:[]).map(normalizeTemplate).filter(Boolean);
   const old=prev.find(x=>x.id===t.id);
-  if(old){const same=JSON.stringify({...old,revision:0})===JSON.stringify({...t,revision:0});t.revision=same?old.revision:Math.max(t.revision,old.revision+1)}
+  if(old){const same=sinFotos(old)===sinFotos(t);t.revision=same?old.revision:Math.max(t.revision,old.revision+1)}
   const out=old?prev.map(x=>x.id===t.id?t:x):[...prev,t];
-  return {ok:true,template:t,templates:out,changed:!old||t.revision!==old.revision};
+  return {ok:true,template:t,templates:out,changed:!old||t.revision!==old.revision||JSON.stringify(old)!==JSON.stringify(t)};
 }
 export function removeTemplate(list,id){return (Array.isArray(list)?list:[]).filter(t=>t?.id!==id)}

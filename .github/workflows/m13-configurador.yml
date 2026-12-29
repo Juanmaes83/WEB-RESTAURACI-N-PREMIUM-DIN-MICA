@@ -27,6 +27,8 @@ on:
       - 'class32-order-engine.js'
       - 'commerce/configurator-edit.mjs'
       - 'commerce/configurator-studio.mjs'
+      - 'commerce/bol-studio.mjs'
+      - 'commerce/bol-fotos.mjs'
       - 'class4-runtime-guard.js'
       - 'commerce/styles-commerce.css'
       - 'tests/m13-editor.mjs'

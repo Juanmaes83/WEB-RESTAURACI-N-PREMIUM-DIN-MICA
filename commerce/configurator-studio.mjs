@@ -7,7 +7,8 @@
    Todo el cálculo y las reglas salen de commerce/configurator-edit.mjs. */
 import * as E from './configurator-edit.mjs';
 import {ALLERGENS,ALLERGEN_LABELS,normalizeTemplate} from './configurator.mjs';
-import {PASTA_DEMO} from '../configurador-demo.mjs';
+import {PASTA_DEMO,BOL_DEMO} from '../configurador-demo.mjs';
+import * as BOL from './bol-studio.mjs';
 
 const W=globalThis,D=globalThis.document;
 const get=k=>W.RestaurantStudioConfig?.get?.(k);
@@ -46,7 +47,7 @@ export function mount(panel){
 
   const cfg=()=>get(E.KEY)||{};
   const list=()=>(Array.isArray(cfg().templates)?cfg().templates:[]).map(normalizeTemplate).filter(Boolean);
-  let draft=null,dirty=false,confirmDel=false;
+  let draft=null,dirty=false,confirmDel=false,bol=false;
   const say=t=>{status.textContent=t};
   const showErrors=list=>errs.replaceChildren(...list.map(e=>h('li',{'data-where':e.where},e.text)));
   /* si ya se enseñaron errores, se recalculan al editar: nunca queda a la vista uno que ya se arregló */
@@ -89,7 +90,7 @@ export function mount(panel){
       h('label',{class:'fs-m13-field'},`Opción ${oi+1} `,text(o.label,`${where} · nombre`,v=>{o.label=v})),
       money(o.deltaMinor,`${where} · suplemento`,'Suplemento',v=>{o.deltaMinor=v}),
       allergenBox(o,where),flag(o,'confirmed','Alérgenos confirmados por el local',where),flag(o,'soldOut','Agotado hoy',where),
-      excludesBox(o,si,where),
+      excludesBox(o,si,where),bol&&draft.manos?BOL.foto(h,o,s.label,where,touch):null,
       h('button',{type:'button',class:'fs-m13-del','aria-label':`Quitar ${where.toLowerCase()}`,onclick:()=>{s.options.splice(oi,1);touch();render()}},'Quitar opción'));
   }
   function stepBox(s,si){
@@ -137,6 +138,7 @@ export function mount(panel){
     body.replaceChildren(
       h('label',{class:'fs-m13-field'},'Nombre del plato ',text(draft.name,'Nombre del plato',v=>{draft.name=v},'fs-m13-text fs-m13-name')),
       money(draft.baseMinor,'Precio base del plato','Precio base',v=>{draft.baseMinor=v}),
+      ...(bol?[BOL.casilla(h,draft,touch,render)]:[]),
       ...draft.steps.map(stepBox),
       h('div',{class:'fs-admin-actions'},h('button',{type:'button','data-m13-add-step':'',onclick:()=>{draft.steps.push(E.blankStep());touch();render()}},'Añadir paso')),
       suggestionBox(),preview,
@@ -154,6 +156,8 @@ export function mount(panel){
   pick.onchange=()=>{const t=list().find(x=>x.id===pick.value);if(t)start(t)};
   on.onchange=()=>{const c=cfg();write({...c,enabled:on.checked,templates:c.templates||[]});say(on.checked?'Platos para montar activos (en el borrador).':'Platos para montar apagados (en el borrador).')};
   render();
+  /* «Monta tu bol» (28/12): solo si el servidor lo tiene encendido se ven la casilla, las fotos y su ejemplo */
+  BOL.encendido().then(si=>{if(!si||!box.isConnected)return;bol=true;box.querySelector('[data-m13-demo]').after(h('button',{type:'button','data-bol-demo':'',onclick:()=>start({...E.clone(BOL_DEMO),id:E.uid(BOL_DEMO.id,new Set(list().map(t=>t.id)),'plato')})},'Desde el ejemplo «Monta tu bol»'));if(draft)render()});
   return {get draft(){return draft}};
 }
 
