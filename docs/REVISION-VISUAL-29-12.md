@@ -8,7 +8,7 @@ Punto 12 de la lista A. Se abrió cada pieza en ordenador (1440 × 900) y en mó
 
 ## Defectos encontrados
 
-Están arreglados en una PR aparte, porque **cambian la web pública** y necesitan el sí de Juan. Cada uno tiene su prueba en `tests/repaso-visual-e2e.mjs`: con el código de antes fallan 15 de 16; con el nuevo pasan las 16, en Chrome y en Safari.
+Están arreglados en #395, **en la web pública** desde el 29/12 (`eff90292`), con el OK de Juan. Cada uno tiene su prueba en `tests/repaso-visual-e2e.mjs`: con el código de antes fallan 15 de 16; con el nuevo pasan las 16, en Chrome y en Safari.
 
 | | Qué pasaba | Qué se ha hecho |
 |---|---|---|
