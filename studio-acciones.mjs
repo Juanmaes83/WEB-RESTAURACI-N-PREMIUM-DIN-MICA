@@ -1,3 +1,4 @@
+import {pieza,verificarPieza} from './commerce/acciones-redes.mjs';
 import {editorCupon} from './commerce/cupones-studio.mjs';
 import {codeOf} from './commerce/promotions.mjs';
 import {accionesAPI} from './acciones-api.mjs';
@@ -37,6 +38,10 @@ export async function mount({token,projectId}){
     for(const p of studio.querySelectorAll('.studio-panel'))p.hidden=p!==panel;
     scroll.scrollTop=0;
   });
+  window.RestaurantPublicarStudio?.comprobarAccion?.(async q=>{
+    if(q.local!==projectId||window.RestaurantLocal.id()!==projectId)return false;
+    return !!await verificarPieza(request,q);
+  });
   editor(host,I,request,first);
   scroll.append(panel);
   nav.append(btn);
@@ -57,6 +62,9 @@ function editor(host,I,request,first){
   I.add({
     'Código reservado para otra acción.':'Code reserved for another action.','Cupón agotado.':'Coupon exhausted.',
     'Comprobar cupón':'Check coupon','Cupón publicado y comprobado.':'Published coupon verified.',
+    'Preparar publicación':'Prepare post','Anuncio':'Announcement','Recordatorio':'Reminder',
+    'Resultado pendiente de resolución':'Result pending decision',
+    'Revisa la acción y sus condiciones antes de compartir.':'Review the action and terms before sharing.',
     'Promoción':'Promotion','Sorteo':'Giveaway','Concurso':'Contest','Borrador':'Draft','Programada':'Scheduled',
     'Activa':'Active','Cerrada':'Closed','Cancelada':'Cancelled','Archivada':'Archived',
     'Título':'Title','Tipo':'Type','Sede':'Location','Inicio':'Start','Fin exclusivo':'End (exclusive)','Bases':'Terms',
@@ -222,6 +230,26 @@ function editor(host,I,request,first){
     };
     if(editable)f.append(label('button','Guardar borrador',{type:'submit',className:'ar-main'}));
     if(saved){
+      if(['activa','programada','cerrada'].includes(a.estado)){
+        const purpose=el('select');
+        purpose.setAttribute('aria-label',t('Preparar publicación'));
+        for(const [k,v] of [['anuncio','Anuncio'],['aviso','Recordatorio'],['resultado','Resultado pendiente de resolución']])
+          purpose.append(label('option',v,{value:k,disabled:k==='resultado'}));
+        const prepare=button('Preparar publicación',async()=>{
+          box.disabled=true;
+          try{
+            const finalidad=purpose.value;
+            const current=await verificarPieza(request,{accionId:a.id,accionVersion:a.revision,finalidad});
+            if(!current)return message('Revisa la acción y sus condiciones antes de compartir.');
+            const draft=pieza(current,finalidad,site(a.locationId).name,I.lang()==='en');
+            if(window.RestaurantStudioOrden)window.RestaurantStudioOrden.va('redes');
+            else window.RestaurantPublicarStudio.show();
+            await window.RestaurantPublicarStudio.ui.empieza(draft);
+          }finally{box.disabled=false}
+        });
+        prepare.disabled=purpose.disabled=a.estado==='cerrada';
+        f.append(purpose,prepare);
+      }
       const manage=site(a.locationId)?.gestionar;
       const activate=button('Activar en ensayo',()=>run('activar',ref));
       if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
