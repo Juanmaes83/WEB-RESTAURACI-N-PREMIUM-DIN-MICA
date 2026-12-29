@@ -73,14 +73,16 @@
     const p=Math.max(0,Math.min(1,-r.top/span)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     return START+(END-START)*e;
   }
-  function layout(){if(!sec)return;sec.classList.toggle('is-vertical',vertical());sec.classList.toggle('is-reduced',reduced.matches);paint()}
+  function layout(){if(!sec)return;sec.classList.toggle('is-vertical',vertical());sec.classList.toggle('is-reduced',reduced.matches);const alto=els.stage.clientHeight;els.hueco=vertical()&&alto?[els.A,els.B].map((s,i)=>(s.querySelector('.sc-copy').offsetHeight+18+(i?els.imgB:els.imgA).offsetHeight/2)/alto*100):null;paint()}
   function paint(){
     if(!sec)return;
     const v=vertical(),p=shown,{A,B,line,imgA,imgB}=els;
     A.style.clipPath=v?`inset(0 0 ${(100-p).toFixed(2)}% 0)`:`inset(0 ${(100-p).toFixed(2)}% 0 0)`;
     B.style.clipPath=v?`inset(${p.toFixed(2)}% 0 0 0)`:`inset(0 0 0 ${p.toFixed(2)}%)`;
     /* cada plato se centra en su lado de la línea */
-    const ca=p/2,cb=(100+p)/2;
+    let ca=p/2,cb=(100+p)/2;
+    /* en móvil el texto va arriba (A) y abajo (B): el plato nunca se le pone encima, antes se esconde tras la línea */
+    if(v&&els.hueco){ca=Math.max(ca,els.hueco[0]);cb=Math.min(cb,100-els.hueco[1])}
     imgA.style.transform=v?`translate(-50%,-50%) translateY(${(ca-50).toFixed(2)}cqh)`:`translate(-50%,-50%) translateX(${(ca-50).toFixed(2)}cqw)`;
     imgB.style.transform=v?`translate(-50%,-50%) translateY(${(cb-50).toFixed(2)}cqh)`:`translate(-50%,-50%) translateX(${(cb-50).toFixed(2)}cqw)`;
     A.style.setProperty('--sc-share',(p/100).toFixed(3));B.style.setProperty('--sc-share',(1-p/100).toFixed(3));

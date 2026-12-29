@@ -14,8 +14,8 @@
     const heroTl=gsap.timeline({defaults:{ease:'power3.out'}});
     heroTl.fromTo('.hero-media',{scale:1.08,filter:'brightness(.62)'},{scale:1,filter:'brightness(.82)',duration:1.5},0)
       .fromTo('.hero-copy .kicker',{opacity:0,y:18,letterSpacing:'.32em'},{opacity:1,y:0,letterSpacing:'.16em',duration:.65},.18)
-      .fromTo('.split-reveal span',{clipPath:'inset(0 0 100% 0)',y:40},{clipPath:'inset(0 0 0% 0)',y:0,duration:1},.28)
-      .fromTo('.split-reveal em',{clipPath:'inset(100% 0 0 0)',y:-24,opacity:0},{clipPath:'inset(0% 0 0 0)',y:0,opacity:1,duration:.9},.48)
+      .fromTo('.split-reveal span',{clipPath:'inset(-20% -6% 100% -6%)',y:40},{clipPath:'inset(-20% -6% -40% -6%)',y:0,duration:1},.28)
+      .fromTo('.split-reveal em',{clipPath:'inset(100% -6% -40% -6%)',y:-24,opacity:0},{clipPath:'inset(-20% -6% -40% -6%)',y:0,opacity:1,duration:.9},.48)
       .fromTo('.hero-side',{opacity:0,x:32},{opacity:1,x:0,duration:.8},.68)
       .fromTo('.hero-stamp,.scroll-hint',{opacity:0,y:10},{opacity:1,y:0,duration:.6,stagger:.08},.9);
 
