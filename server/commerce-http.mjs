@@ -216,6 +216,14 @@ const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLI
    Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
 export async function orders(req,res){
   const p=await prepare(req,res);if(!p)return;
+  if(p.body.action==='acciones-studio'){
+    if(!accionesOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'apagado'});
+    try{
+      const {accionesStudio}=await import('./acciones.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await accionesStudio({...p,user}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
   if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
   /* FS14: cuenta del cliente (sesión de Supabase con enlace por correo) y búsqueda de clientes en Studio */
   if(String(p.body.action||'').startsWith('me')||p.body.action==='customers'){

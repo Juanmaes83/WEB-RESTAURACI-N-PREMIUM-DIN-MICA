@@ -1,3 +1,4 @@
+import {accionesAPI} from './acciones-api.mjs';
 // AR01 · Un único panel por Studio. La sesión queda en el cierre de la vista privada.
 export async function mount({token,projectId}){
   const studio=document.querySelector('#studio'),nav=studio?.querySelector('.studio-nav');
@@ -12,6 +13,9 @@ export async function mount({token,projectId}){
     const d=await r.json();
     if(!r.ok||d.ok!==true||d.enabled!==true||!ready())return;
   }catch{return}
+  const request=accionesAPI({token,projectId});
+  const first=await request('listar');
+  if(!first.ok||!ready())return;
   const I=window.RestaurantIdiomas;
   I.add({'Acciones':'Actions','Nueva acción':'New action','Todavía no hay acciones.':'No actions yet.'});
   const btn=document.createElement('button'),panel=document.createElement('section');
@@ -31,14 +35,187 @@ export async function mount({token,projectId}){
     for(const p of studio.querySelectorAll('.studio-panel'))p.hidden=p!==panel;
     scroll.scrollTop=0;
   });
-  const empty=document.createElement('p'),create=document.createElement('button');
-  create.type='button';
-  create.disabled=true;
-  create.style.minHeight='44px';
-  const translate=()=>{empty.textContent=I.t('Todavía no hay acciones.');create.textContent=I.t('Nueva acción')};
-  translate();
-  I.onChange(translate);
-  host.append(empty,create);
+  editor(host,I,request,first);
   scroll.append(panel);
   nav.append(btn);
+}
+
+function editor(host,I,request,first){
+  const {t}=I;
+  const tipos={promo:'Promoción',sorteo:'Sorteo',concurso:'Concurso'};
+  const estados={borrador:'Borrador',programada:'Programada',activa:'Activa',cerrada:'Cerrada',cancelada:'Cancelada',archivada:'Archivada'};
+  const errores={hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
+    cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
+    motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',
+    sede:'Revisa la sede de la carta publicada.',zona:'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.',
+    401:'Vuelve a iniciar sesión.',403:'No tienes permiso para esta operación.',404:'Acción no disponible.',
+    409:'Hay cambios. Copia tu texto antes de recargar.',503:'Sin respuesta. Repite la operación sin cambiar el formulario.'};
+  const nombres={titulo:'Título',inicio:'Inicio',fin:'Fin exclusivo',bases:'Bases',reglas:'Reglas',premio:'Premio',criterios:'Criterios del jurado',
+    unidades:'Unidades',suplentes:'Suplentes',plazoHoras:'Horas para reclamar',codigo:'Código publicado',motivo:'Motivo de cancelación'};
+  I.add({
+    'Promoción':'Promotion','Sorteo':'Giveaway','Concurso':'Contest','Borrador':'Draft','Programada':'Scheduled',
+    'Activa':'Active','Cerrada':'Closed','Cancelada':'Cancelled','Archivada':'Archived',
+    'Título':'Title','Tipo':'Type','Sede':'Location','Inicio':'Start','Fin exclusivo':'End (exclusive)','Bases':'Terms',
+    'Reglas':'Rules','Premio':'Prize','Criterios del jurado':'Judging criteria','Unidades':'Units','Suplentes':'Alternates',
+    'Horas para reclamar':'Hours to claim','Código publicado':'Published code','Motivo de cancelación':'Cancellation reason',
+    'Guardar borrador':'Save draft','Activar en ensayo':'Activate in test mode','Cancelar acción':'Cancel action','Archivar':'Archive',
+    'Volver a la lista':'Back to list','Recargar versión guardada':'Reload saved version','Ver más':'Show more','Actualizar':'Refresh',
+    'Acción guardada.':'Action saved.','Revisión':'Revision','Completa los campos para activar.':'Fill in all fields to activate.',
+    'Ensayo privado. No se publica nada ni se cambia la carta.':'Private test. Nothing is posted and the menu stays unchanged.',
+    'Para guardar basta con el título y la sede. Usa la hora local con su desplazamiento.':'A title and location are enough to save. Use local time with its offset.',
+    'Cancelar aquí no retira el cupón de la carta.':'Cancelling here does not remove the coupon from the menu.',
+    'Descartar los cambios sin guardar':'Discard unsaved changes',
+    'Comprueba la hora y el desplazamiento de la sede.':'Check the time and location offset.',
+    'El fin debe ser posterior al inicio y, al activar, estar en el futuro.':'End must follow start and be in the future at activation.',
+    'Comprueba código, sede y vigencia en la carta publicada.':'Check the code, location and dates on the published menu.',
+    'Comprueba la versión publicada de la carta.':'Check the published menu version.',
+    'Escribe el motivo de la cancelación.':'Enter a cancellation reason.','Revisa unidades, suplentes y plazo.':'Check the units, alternates and claim period.',
+    'Revisa la sede de la carta publicada.':'Check the location on the published menu.',
+    'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.':'The time zone has changed. Check the dates and save again.',
+    'Vuelve a iniciar sesión.':'Sign in again.','No tienes permiso para esta operación.':'You lack permission for this action.',
+    'Acción no disponible.':'Action unavailable.','Hay cambios. Copia tu texto antes de recargar.':'Changes detected. Copy your text before reloading.',
+    'Sin respuesta. Repite la operación sin cambiar el formulario.':'No response. Retry without changing the form.'
+  });
+  const el=(tag,props={})=>Object.assign(document.createElement(tag),props);
+  const label=(tag,msg,props={})=>el(tag,{...props,textContent:t(msg),langKey:msg});
+  const button=(msg,onclick)=>label('button',msg,{type:'button',onclick});
+  const style=el('style',{textContent:`
+    #studio .fs-acciones,#studio .fs-acciones :is(form,fieldset,label,.ar-list){display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+    #studio .fs-acciones{max-width:680px;color:#26231e;font:16px/1.45 system-ui;overflow-wrap:anywhere}
+    #studio .fs-acciones :is(fieldset,label){margin:0;padding:0;border:0}
+    #studio .fs-acciones :is(input,textarea,button,select){min-height:44px;width:100%;min-width:0;box-sizing:border-box;border:1px solid #867c6d;background:#fffdf8;color:#211e18;padding:10px;font:inherit;border-radius:6px;white-space:normal}
+    #studio .fs-acciones label{gap:6px;color:#332f29;font:600 15px/1.4 system-ui;text-transform:none;letter-spacing:normal}
+    #studio .fs-acciones label :is(input,textarea,select){font:400 16px/1.4 system-ui;text-transform:none;letter-spacing:normal}
+    #studio .fs-acciones p{margin:4px 0}
+    @media(min-width:1051px){
+      #studio .fs-acciones form{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+      #studio .fs-acciones form>*{grid-column:1/-1}
+      #studio .fs-acciones form>label:has([name=locationId],[name=tipo],[name=inicio],[name=fin],[name=unidades],[name=suplentes]){grid-column:auto}
+    }
+    #studio .fs-acciones textarea{min-height:96px;resize:vertical}
+    #studio .fs-acciones button{cursor:pointer;font-weight:600}
+    #studio .fs-acciones button.ar-main{background:#24221c;color:white}
+    #studio .fs-acciones button:disabled{opacity:.6;cursor:default}
+    #studio .fs-acciones :focus-visible{outline:3px solid #1f5fd0;outline-offset:2px}
+    #studio .fs-acciones [hidden],#studio .fs-acciones [role=status]:empty{display:none!important}
+    #studio .fs-acciones [role=status]{background:#fff0ce;padding:12px}
+  `});
+  const box=el('fieldset'),notice=el('p',{role:'status',tabIndex:-1});
+  host.append(style,label('p','Ensayo privado. No se publica nada ni se cambia la carta.'),notice,box);
+  let page=first,dirty=false;
+  const site=id=>page.sedes.find(s=>s.id===id);
+  const translate=()=>{for(const n of host.querySelectorAll('*'))if(n.langKey)n.textContent=t(n.langKey)};
+  I.onChange(translate);
+  function message(msg){
+    notice.langKey=msg;
+    notice.textContent=msg?t(msg):'';
+    if(msg&&msg!=='Acción guardada.')notice.focus();
+  }
+  async function run(op,fields={}){
+    if(box.disabled)return;
+    box.disabled=true;
+    message('');
+    const r=await request(op,fields);
+    box.disabled=false;
+    if(!r.ok){
+      message(errores[r.reason]||errores[r.status]||nombres[r.reason]||'Completa los campos para activar.');
+      return;
+    }
+    if(op==='listar'){
+      if(fields.cursor)r.items=[...page.items,...r.items];
+      page=r;
+      list();
+    }else{
+      form(r.resultado);
+      if(op!=='ver')message('Acción guardada.');
+    }
+  }
+  function list(){
+    dirty=false;
+    message('');
+    const create=button('Nueva acción',()=>form());
+    create.className='ar-main';
+    box.replaceChildren(create,button('Actualizar',()=>run('listar')));
+    if(!page.items.length)box.append(label('p','Todavía no hay acciones.'));
+    for(const a of page.items){
+      const b=el('button',{type:'button',onclick:()=>run('ver',{accionId:a.id})});
+      b.append(a.titulo+' · '+(site(a.locationId)?.name||a.locationId)+' · ',label('span',tipos[a.tipo]),' · ',label('span',estados[a.estado]));
+      box.append(b);
+    }
+    if(page.cursor)box.append(button('Ver más',()=>run('listar',{cursor:page.cursor})));
+  }
+  function form(a={}){
+    dirty=false;
+    message('');
+    const saved=!!a.id,editable=!saved||a.estado==='borrador';
+    const f=el('form'),controls={},groups={};
+    const ref={accionId:a.id,revision:a.revision};
+    const discard=()=>!dirty||confirm(t('Descartar los cambios sin guardar'));
+    box.replaceChildren(button('Volver a la lista',()=>{if(discard())run('listar')}),f);
+    if(saved){
+      const info=el('p');
+      info.append(label('strong',estados[a.estado]),' · ',label('span','Revisión'),' '+a.revision);
+      f.append(info);
+    }
+    function field(k,name,control){
+      control.name=k;
+      control.disabled=!editable;
+      if(a[k]!=null)control.value=a[k];
+      const l=el('label');
+      l.append(label('span',name),control);
+      f.append(l);
+      controls[k]=control;
+      groups[k]=l;
+      return control;
+    }
+    const where=el('select'),kind=el('select');
+    for(const s of page.sedes)where.append(new Option(s.name+' · '+s.timezone,s.id));
+    for(const [k,v] of Object.entries(tipos))kind.append(label('option',v,{value:k}));
+    field('locationId','Sede',where).disabled=saved;
+    field('tipo','Tipo',kind);
+    field('titulo','Título',el('input',{maxLength:120,required:true}));
+    if(editable)f.append(label('p','Para guardar basta con el título y la sede. Usa la hora local con su desplazamiento.'));
+    for(const k of ['inicio','fin'])field(k,nombres[k],el('input',{placeholder:'2027-01-05T12:00+01:00',maxLength:25}));
+    for(const [k,maxLength] of [['bases',4000],['reglas',2000],['criterios',1000]])field(k,nombres[k],el('textarea',{maxLength}));
+    field('codigo',nombres.codigo,el('input',{maxLength:64}));
+    field('premio',nombres.premio,el('input',{maxLength:240}));
+    for(const [k,value] of [['unidades',1],['suplentes',0],['plazoHoras',48]]){
+      field(k,nombres[k],el('input',{type:'number',min:k==='suplentes'?0:1,max:k==='plazoHoras'?8760:1000,value}));
+    }
+    function update(){
+      for(const k of ['premio','unidades','suplentes','plazoHoras','criterios','codigo']){
+        groups[k].hidden=k==='codigo'?kind.value!=='promo':k==='criterios'?kind.value!=='concurso':kind.value==='promo';
+        controls[k].disabled=!editable||groups[k].hidden;
+      }
+    }
+    kind.onchange=update;
+    update();
+    f.onsubmit=e=>{
+      e.preventDefault();
+      if(!editable)return;
+      const datos={};
+      for(const [k,v] of Object.entries(controls)){
+        if(k==='motivo'||groups[k].hidden)continue;
+        datos[k]=v.type==='number'?(v.value===''?null:v.valueAsNumber):v.value;
+      }
+      run(saved?'guardar':'crear',{...(saved?ref:{}),datos});
+    };
+    if(editable)f.append(label('button','Guardar borrador',{type:'submit',className:'ar-main'}));
+    if(saved){
+      const manage=site(a.locationId)?.gestionar;
+      const activate=button('Activar en ensayo',()=>run('activar',ref));
+      if(manage&&editable)f.append(activate);
+      if(manage&&['cancelada','cerrada'].includes(a.estado))f.append(button('Archivar',()=>run('archivar',ref)));
+      if(manage&&!['archivada','cancelada'].includes(a.estado)){
+        if(a.tipo==='promo')f.append(label('p','Cancelar aquí no retira el cupón de la carta.'));
+        const reason=field('motivo',nombres.motivo,el('input',{maxLength:500}));
+        reason.disabled=false;
+        f.append(button('Cancelar acción',()=>{if(discard())run('cancelar',{...ref,datos:{motivo:reason.value}})}));
+      }
+      f.append(button('Recargar versión guardada',()=>{if(discard())run('ver',{accionId:a.id})}));
+      f.oninput=e=>{if(e.target.name!=='motivo'){dirty=true;activate.disabled=true}};
+    }else f.oninput=()=>{dirty=true};
+    (editable?controls.titulo:box.firstChild).focus();
+  }
+  list();
 }
