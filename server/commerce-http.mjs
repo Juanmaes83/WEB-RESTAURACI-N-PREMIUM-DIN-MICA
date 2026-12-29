@@ -243,6 +243,8 @@ export async function paymentEvents(req,res){
     const r=await connect(rpc).handleStripeEvent(raw,req.headers['stripe-signature'],env('STRIPE_CONNECT_WEBHOOK_SECRET'));
     /* pedido recién cobrado → correo de confirmación con seguimiento (no bloquea: si falla, se anota) */
     if(r?.ok&&r.order?.payment==='captured'&&!r.duplicate&&!r.repeat)await notify(rpc).confirmation(r.order.ref).catch(()=>null);
+    /* cobro o devolución → TPV del local (dormido). Si falla, queda en su cola: el aviso del banco se contesta igual */
+    if(outEnabled()&&r?.ok&&r.order?.ref&&!r.duplicate)await afterPayment(rpc,r.order.ref).catch(()=>null);
     return send(res,r);
   }
   catch(e){logFailure('payments/events',e);return send(res,{status:500,ok:false,reason:'retry'})}   /* Stripe reintentará */
@@ -365,7 +367,10 @@ export async function kitchen(req,res){
     if(b.action==='locations')return send(res,await k.locations(user));
     if(b.action==='team')return send(res,await k.team(user,{op:b.op,email:b.email,locationId:b.locationId,role:b.role,userId:b.userId}));
     if(b.action==='since')return send(res,await k.since(user,String(b.locationId||''),Number(b.lastSeq)||0));
-    return send(res,await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null}));
+    const board=await k.list(user,{locationId:String(b.locationId||''),q:String(b.q||''),status:b.status||null,mode:b.mode||null,date:b.date||null});
+    /* la bandeja abierta empuja los reintentos al TPV (dormido): uno por refresco, y nunca deja la cocina sin respuesta */
+    if(board.ok&&outEnabled())await posOutService({rpc:p.rpc,restaurantId:b.restaurantId,callMs:3000}).drain({budgetMs:3500,max:1}).catch(()=>null);
+    return send(res,board);
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
 
@@ -373,6 +378,7 @@ export async function kitchen(req,res){
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
 import {posService,weekEnabled,pairsEnabled} from './pos.mjs';
+import {posOutService,outEnabled,afterPayment} from './pos-out.mjs';
 import {customersService,clubJoinService,clubJoinEnabled} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
@@ -426,7 +432,15 @@ export async function pos(req,res){
     if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
     if(b.action==='pairs'||b.action==='pairs-save'){
       if(!pairsEnabled())return send(res,{status:404,ok:false,reason:'pairs'});
-      return send(res,b.action==='pairs'?await s.pairs():await s.savePairs(b.products));
+      if(b.action==='pairs')return send(res,await s.pairs());
+      const saved=await s.savePairs(b.products);
+      if(saved.ok&&outEnabled())await posOutService({rpc:p.rpc,restaurantId:b.restaurantId}).unblock().catch(()=>null);   /* lo que esperaba por un código, a la cola */
+      return send(res,saved);
+    }
+    if(['out','out-set','out-run','out-resolve','out-codes'].includes(b.action)){
+      if(!outEnabled())return send(res,{status:404,ok:false,reason:'out'});
+      const o=posOutService({rpc:p.rpc,restaurantId:b.restaurantId});
+      return send(res,b.action==='out'?await o.view():b.action==='out-set'?await o.configure(b):b.action==='out-run'?await o.run():b.action==='out-codes'?await o.codes(b.codes):await o.resolve(b,user.id));
     }
     if(b.action==='week')return send(res,weekEnabled()?await s.week({endDate:String(b.endDate||'')}):{status:404,ok:false,reason:'week'});
     if(b.action==='insights'||b.action==='insights-costs'){
@@ -435,7 +449,7 @@ export async function pos(req,res){
       return send(res,b.action==='insights'?await q.read({endDate:String(b.endDate||'')}):await q.costs({vat:b.vat,costs:b.costs}));
     }
     if(b.action==='summary')return send(res,{...await s.summary({businessDate:String(b.businessDate||'')}),...(insightsEnabled()?{insights:true}:{})});
-    return send(res,await s.status());
+    return send(res,{...await s.status(),...(outEnabled()?{out:true}:{})});
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }
 
