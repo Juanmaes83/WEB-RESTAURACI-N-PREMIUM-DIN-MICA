@@ -80,7 +80,7 @@ Pedido por Juan el 28/12 («los hero de portada no se pueden personalizar») y a
 
 ## Pruebas
 
-`node tests/hero-studio-e2e.mjs`: 65 comprobaciones, 17 de ellas de la personalización (`… personaliza`): saneado, los 19 con los textos y botones más largos en 360×640, los 19 sin afirmar nada que el local no haya dicho, textos en directo y como texto (no código), plato, botones, origen, banquete, fotos, receta, Studio móvil, deshacer y recarga. En CI se lanza con recursos locales (`--import ./tests/support/local-resources.mjs`).
+`node tests/hero-studio-e2e.mjs`: 68 comprobaciones, 18 de ellas de la personalización (`… personaliza`): saneado, los 19 con los textos y botones más largos en 360×640, los 19 sin afirmar nada que el local no haya dicho, textos en directo y como texto (no código), plato, botones, origen, banquete, fotos, receta, Studio móvil, deshacer y recarga. En CI se lanza con recursos locales (`--import ./tests/support/local-resources.mjs`).
 
 1. El interruptor solo se enciende con `HEROES_WOW_TEST=1` fuera de Producción.
 2. **Catálogo:** 19 heroes distintos de los lotes 1 a 6. Cada uno tiene su script, su miniatura y todos sus medios en el repo. Las 21 miniaturas están en la biblioteca con su procedencia.
@@ -128,3 +128,5 @@ Las capturas salen en `tests/screenshots/hero-studio/`.
 **Corregido el 27/12.** Si el proyecto cambiaba con el panel abierto (carga lenta o «Deshacer»), el panel seguía enseñando lo anterior. Ahora se repinta, con su prueba.
 
 **28/12, corrección:** marcar varios platos seguidos recarga la vista previa una sola vez. Antes la recargaba con cada clic, y en un equipo lento no llegaba a terminar.
+
+**29/12, corrección:** si la vista previa se queda por el camino (red lenta o una petición colgada), se vuelve a pedir sola, dos veces como mucho. Antes se quedaba en «Cargando…» para siempre. Se vio por un fallo suelto en GitHub que no se pudo repetir en local; la prueba nueva cuelga la petición a propósito.

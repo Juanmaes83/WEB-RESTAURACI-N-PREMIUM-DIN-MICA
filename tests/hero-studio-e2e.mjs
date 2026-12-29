@@ -408,6 +408,14 @@ if(part('personaliza')){
     await page.locator('.hs-form [data-hs^="dish."]:not(:checked)').first().check();
     await framed(w=>w.heroPreview.opts.media.dishes.length===5);
   });
+  await ok('vista previa · si una petición se queda colgada, se vuelve a pedir sola y sale con lo último',async()=>{
+    let colgadas=0;const cuelga=r=>{if(colgadas)return r.fallback();colgadas++};
+    await ctx.route('**/hero-portada.js',cuelga);
+    await page.locator('.hs-form [data-hs^="dish."]:not(:checked)').first().check();
+    await framed(w=>w.heroPreview.opts.media.dishes.length===6);assert.equal(colgadas,1,'la primera se quedó colgada');
+    await ctx.unroute('**/hero-portada.js',cuelga);
+    await page.locator('.hs-form [data-hs^="dish."]:checked').first().uncheck();await framed(w=>w.heroPreview.opts.media.dishes.length===5);
+  });
   await ok('fotos · la sala del fondo puede ser la de Media, y se dice si es de la plantilla',async()=>{
     await group('fotos');await F('photo.sala').selectOption('atmosphere');
     const src=await page.evaluate(()=>window.HeroPersonaliza.photosOf(window.RestaurantStudioConfig.snapshot(),'sala').find(x=>x.id==='atmosphere'));
