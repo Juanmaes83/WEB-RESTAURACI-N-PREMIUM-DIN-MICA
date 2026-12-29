@@ -6,6 +6,7 @@ import {startServer} from './static-server.mjs';
 const fotos=process.env.FOTOS,motor=process.env.MOTOR;
 const {R1,owner,post,http,close}=await entornoAcciones();
 process.env.ACCIONES_TEST='1';
+process.env.ACCIONES_FICHA_TEST='1';
 const {server,url}=await startServer(0);
 const browser=await (motor==='webkit'?webkit:chromium).launch();
 try{
@@ -33,7 +34,7 @@ try{
         duplicateKey=body.clave;
         return route.fulfill({status:503,json:{ok:false,status:503}});
       }
-      assert.equal(body.clave,duplicateKey);
+      if(duplicateKey){assert.equal(body.clave,duplicateKey);duplicateKey=null;}
     }
     await route.fulfill({status:json.status,json});
   });
@@ -187,6 +188,28 @@ try{
   assert.equal((await saved()).length,0);
   assert.equal((await post('ver',ref)).resultado.estado,'cancelada');
   console.log('PASS AR05 · ficha, calendario, persistencia, comprobación al descargar y borrado independiente');
+  await open('acciones');
+  await click('Volver a la lista');
+  await create.click();
+  await field('tipo').selectOption('sorteo');
+  await field('publicarFicha').selectOption('si');
+  for(const [key,value] of Object.entries({titulo:'Cena junto al mar',premio:'Menú para dos',bases:'Las bases completas',reglas:'Una entrada',
+    inicio:'2098-01-01T10:00+01:00',fin:'2098-01-03T00:00+01:00',organizador:'Casa del Río',requisitos:'Mayores de edad',
+    privacidad:'Solo para este sorteo',contacto:'Recepción del local',resolucion:'Sorteo público',reclamacion:'En persona'}))
+    await field(key).fill(value);
+  await click('Guardar borrador');
+  await panel.getByText(/Revisión 1/).first().waitFor();
+  await click('Activar en ensayo');
+  await field('origenEnlace').selectOption('instagram');
+  await field('finalidad').selectOption('aviso');
+  const publicUrl=await panel.getByLabel('Enlace a las bases').inputValue();
+  assert.ok(publicUrl.startsWith(base+'/accion.html?r='+R1));
+  assert.ok(publicUrl.endsWith('&utm_source=instagram&utm_content=aviso'));
+  assert.equal(await panel.evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+  await click('Preparar publicación');
+  await prs('subir').waitFor();
+  assert.ok((await saved())[0].texto.includes(publicUrl));
+  console.log('PASS AR06 · opt-in de Studio y enlace por origen y finalidad en el recordatorio');
   assert.deepEqual(errors,[]);
   console.log('PASS Acciones · apagado, sesión, calendario, vídeo, doble montaje, 320 px y traducción');
 }finally{await browser.close();server.close();await close()}

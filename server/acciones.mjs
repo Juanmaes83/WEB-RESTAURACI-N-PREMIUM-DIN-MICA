@@ -4,13 +4,14 @@ import {normalizePromo} from '../commerce/promotions.mjs';
 import {isDeepStrictEqual} from 'node:util';
 import {authorize} from '../commerce/access.mjs';
 import {validarAccion,estadoEfectivo} from '../commerce/acciones.mjs';
+import {origenSeguro,identificador,validarFicha} from '../commerce/acciones-ficha.mjs';
 import {pricingFromSnapshot} from './quotes.mjs';
 
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const error=(status,reason)=>({status,ok:false,reason});
 const permisos={comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
-export async function accionesStudio({rpc,body,user,ahora=Date.now()}){
+export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
   const {restaurantId,op,accionId,revision,clave,cursor,datos={}}=body;
   if(typeof op!=='string'||!Object.hasOwn(permisos,op))return error(422,'op');
@@ -37,7 +38,7 @@ export async function accionesStudio({rpc,body,user,ahora=Date.now()}){
   if(op==='listar'){
     const result=await call({op,cursor});
     if(!result.ok)return result;
-    return {...result,items:result.items.map(show),sedes,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
+    return {...result,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
   }
   const before=op==='crear'?null:await call({op:'ver',accionId});
   if(before&&!before.ok)return before;
@@ -45,7 +46,7 @@ export async function accionesStudio({rpc,body,user,ahora=Date.now()}){
   const site=sedes.find(s=>s.id===locationId);
   if(!site)return error(sites.some(s=>s.id===locationId)?403:422,'sede');
   if(!can(locationId,permisos[op]))return error(403,'role');
-  if(op==='ver')return {...before,resultado:show(before.resultado)};
+  if(op==='ver')return {...before,fichaOn,resultado:show(before.resultado)};
   const published=code=>{
     const candidates=promos.filter(p=>p.code===code&&(!p.locationId||p.locationId===locationId));
     return candidates.length===1?candidates[0]:null;
@@ -67,6 +68,7 @@ export async function accionesStudio({rpc,body,user,ahora=Date.now()}){
   if(op==='crear'||op==='guardar'||op==='activar'){
     if(op==='guardar'&&datos.locationId!==locationId)return error(422,'sede');
     const source=op==='activar'?before.resultado:datos;
+    if(!fichaOn&&(source.ficha!=null||before?.resultado?.ficha))return error(409,'fichaApagada');
     const valid=validarAccion({...source,locationId,zona:site.timezone},ahora,{activar:op==='activar',promos});
     // Una activación ya confirmada puede repetirse incluso tras vencer la oferta.
     if(!valid.ok&&op!=='activar')return error(422,valid.reason);
@@ -97,4 +99,45 @@ export async function accionesStudio({rpc,body,user,ahora=Date.now()}){
   input.huella=createHash('sha256').update(JSON.stringify([accionId,revision,fingerprint,input.motivo])).digest('hex');
   const result=await call(input);
   return result.ok?{...result,resultado:show(result.resultado)}:result;
+}
+
+// Proyección pública explícita. Ni la fila privada ni el proyecto viajan en la respuesta.
+export async function accionFicha({rpc,body,ahora=Date.now(),registrar=true}){
+  const {restaurantId,slug}=body;
+  const missing=error(404,'accion');
+  if(!identificador(restaurantId)||!identificador(slug))return missing;
+  const ref={p_restaurant:restaurantId,p_slug:slug};
+  const v=await rpc('acciones_ficha',ref);
+  if(!v?.datos?.ficha)return missing;
+  const a=v.datos,publica=validarFicha(a,true);
+  if(!publica)return missing;
+  const ctx=await rpc('quotes_context',{p_restaurant:restaurantId});
+  if(!ctx?.publication)return missing;
+  const {sites,promos}=pricingFromSnapshot(ctx.publication.snapshot,{now:ahora});
+  const sede=sites.find(s=>s.id===a.locationId&&s.timezone===a.zona);
+  if(!sede||sede.name.includes('@'))return missing;
+  const estado=estadoEfectivo({inicio:a.inicio,fin:a.fin,estado:'activa'},ahora);
+  const ficha={...publica,version:v.version,estado,tipo:a.tipo,titulo:a.titulo,sede:sede.name,
+    zona:a.zona,inicio:a.inicio,fin:a.fin,bases:a.bases,reglas:a.reglas};
+  if(a.tipo==='promo'){
+    const matches=promos.filter(p=>p.code===a.codigo);
+    const c=matches[0];
+    if(matches.length!==1||!isDeepStrictEqual(a.condiciones,c))return missing;
+    ficha.beneficio={codigo:c.code,porcentaje:c.percent,centimos:c.valueMinor,minimo:c.minSubtotalMinor,
+      exclusiones:c.excludeIds.length>0,limite:c.maxUses,agotado:!!c.maxUses&&Number(ctx.redemptions?.[c.code]||0)>=c.maxUses};
+  }else{
+    ficha.premio=a.premio;
+    ficha.unidades=a.unidades;
+    ficha.plazoHoras=a.plazoHoras;
+    if(a.tipo==='concurso')ficha.criterios=a.criterios;
+  }
+  const origen=origenSeguro(body.origen);
+  if(registrar){
+    // Una incidencia en la medición no impide leer las bases.
+    try{
+      const ok=await rpc('acciones_visita',{...ref,p_version:v.version,p_origen:origen.source,p_contenido:origen.content});
+      if(!ok)return missing;
+    }catch{/* La ficha sigue disponible sin contabilizar esta lectura. */}
+  }
+  return {status:200,ok:true,ficha,origen,ahora};
 }

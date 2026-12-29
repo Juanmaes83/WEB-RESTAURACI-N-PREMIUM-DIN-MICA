@@ -1,3 +1,4 @@
+import {prepararFicha} from './studio-acciones-ficha.mjs';
 import {pieza,verificarPieza} from './commerce/acciones-redes.mjs';
 import {editorCupon} from './commerce/cupones-studio.mjs';
 import {codeOf} from './commerce/promotions.mjs';
@@ -42,16 +43,16 @@ export async function mount({token,projectId}){
     if(q.local!==projectId||window.RestaurantLocal.id()!==projectId)return false;
     return !!await verificarPieza(request,q);
   });
-  editor(host,I,request,first);
+  editor(host,I,request,first,projectId);
   scroll.append(panel);
   nav.append(btn);
 }
 
-function editor(host,I,request,first){
+function editor(host,I,request,first,projectId){
   const {t}=I;
   const tipos={promo:'Promoción',sorteo:'Sorteo',concurso:'Concurso'};
   const estados={borrador:'Borrador',programada:'Programada',activa:'Activa',cerrada:'Cerrada',cancelada:'Cancelada',archivada:'Archivada'};
-  const errores={hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
+  const errores={ficha:'Completa la ficha pública y retira las direcciones de correo.',fichaApagada:'La ficha pública está desactivada.',hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
     reservado:'Código reservado para otra acción.',agotado:'Cupón agotado.',cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
     motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',
     sede:'Revisa la sede de la carta publicada.',zona:'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.',
@@ -65,6 +66,8 @@ function editor(host,I,request,first){
     'Preparar publicación':'Prepare post','Anuncio':'Announcement','Recordatorio':'Reminder',
     'Resultado pendiente de resolución':'Result pending decision',
     'Revisa la acción y sus condiciones antes de compartir.':'Review the action and terms before sharing.',
+    'Completa la ficha pública y retira las direcciones de correo.':'Complete the public page and remove email addresses.',
+    'La ficha pública está desactivada.':'The public page is disabled.',
     'Promoción':'Promotion','Sorteo':'Giveaway','Concurso':'Contest','Borrador':'Draft','Programada':'Scheduled',
     'Activa':'Active','Cerrada':'Closed','Cancelada':'Cancelled','Archivada':'Archived',
     'Título':'Title','Tipo':'Type','Sede':'Location','Inicio':'Start','Fin exclusivo':'End (exclusive)','Bases':'Terms',
@@ -141,7 +144,7 @@ function editor(host,I,request,first){
       page=r;
       list();
     }else{
-      form(r.resultado);
+      form(r.resultado,r.visitas);
       if(op!=='ver')message('Acción guardada.');
     }
   }
@@ -159,7 +162,7 @@ function editor(host,I,request,first){
     }
     if(page.cursor)box.append(button('Ver más',()=>run('listar',{cursor:page.cursor})));
   }
-  function form(a={}){
+  function form(a={},visitas){
     dirty=false;
     message('');
     const saved=!!a.id,editable=!saved||a.estado==='borrador';
@@ -214,10 +217,11 @@ function editor(host,I,request,first){
     }
     kind.onchange=update;
     update();
+    const ficha=page.fichaOn?prepararFicha({I,a,f,editable,label,el,button,projectId,visitas,message}):null;
     f.onsubmit=e=>{
       e.preventDefault();
       if(!editable)return;
-      const datos={};
+      const datos=ficha?.datos()||{};
       for(const [k,v] of Object.entries(controls)){
         if(k==='motivo'||groups[k].hidden)continue;
         datos[k]=v.type==='number'?(v.value===''?null:v.valueAsNumber):v.value;
@@ -231,7 +235,8 @@ function editor(host,I,request,first){
     if(editable)f.append(label('button','Guardar borrador',{type:'submit',className:'ar-main'}));
     if(saved){
       if(['activa','programada','cerrada'].includes(a.estado)){
-        const purpose=el('select');
+        const purpose=el('select',{name:'finalidad'});
+        purpose.onchange=()=>ficha?.refresh?.(purpose.value);
         purpose.setAttribute('aria-label',t('Preparar publicación'));
         for(const [k,v] of [['anuncio','Anuncio'],['aviso','Recordatorio'],['resultado','Resultado pendiente de resolución']])
           purpose.append(label('option',v,{value:k,disabled:k==='resultado'}));
@@ -241,7 +246,7 @@ function editor(host,I,request,first){
             const finalidad=purpose.value;
             const current=await verificarPieza(request,{accionId:a.id,accionVersion:a.revision,finalidad});
             if(!current)return message('Revisa la acción y sus condiciones antes de compartir.');
-            const draft=pieza(current,finalidad,site(a.locationId).name,I.lang()==='en');
+            const draft=pieza(current,finalidad,site(a.locationId).name,I.lang()==='en',ficha?.url?.(finalidad));
             if(window.RestaurantStudioOrden)window.RestaurantStudioOrden.va('redes');
             else window.RestaurantPublicarStudio.show();
             await window.RestaurantPublicarStudio.ui.empieza(draft);
@@ -262,7 +267,7 @@ function editor(host,I,request,first){
         f.append(button('Cancelar acción',()=>{if(discard())run('cancelar',{...ref,datos:{motivo:reason.value}})}));
       }
       f.append(button('Recargar versión guardada',()=>{if(discard())run('ver',{accionId:a.id})}));
-      f.oninput=e=>{if(e.target.name!=='motivo'){dirty=true;activate.disabled=true}};
+      f.oninput=e=>{if(!['motivo','origenEnlace','finalidad'].includes(e.target.name)){dirty=true;activate.disabled=true}};
     }else f.oninput=()=>{dirty=true};
     (editable?controls.titulo:box.firstChild).focus();
   }

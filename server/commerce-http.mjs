@@ -71,6 +71,7 @@ async function page(req,res,{sitePage},id){
 
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
 const accionesOn=id=>moduleOn('PUBLICAR_REDES_TEST',id)&&moduleOn('ACCIONES_TEST',id);
+const fichaOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FICHA_TEST',id);
 const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
   if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
@@ -81,6 +82,11 @@ export async function quotes(req,res){
     if(p.body.action==='acciones-status'){
       const enabled=accionesOn(p.body.restaurantId);
       return send(res,{status:200,ok:true,enabled,tipos:enabled?['promo','sorteo','concurso']:[]});
+    }
+    if(p.body.action==='acciones-ficha'){
+      if(!fichaOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+      const {accionFicha}=await import('./acciones.mjs');
+      return send(res,await accionFicha(p));
     }
     if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
@@ -221,7 +227,7 @@ export async function orders(req,res){
     try{
       const {accionesStudio}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await accionesStudio({...p,user}));
+      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
   if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
