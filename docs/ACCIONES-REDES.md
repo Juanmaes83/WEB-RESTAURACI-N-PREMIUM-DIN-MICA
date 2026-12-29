@@ -1,10 +1,12 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
-[Relevo para continuar con AR13](HANDOFF-ACCIONES-AR13.md)
+[Relevo para continuar con AR14](HANDOFF-ACCIONES-AR14.md)
 
 **Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupón y preparar varias publicaciones con enlaces a las bases. Al abrir cada enlace, el visitante ve la oferta o premio, las condiciones y el plazo en la zona de la sede. El restaurante puede consultar cuántas veces se abrió cada enlace según su origen y finalidad.
+
+**Hasta dónde llega AR13.** Cada acción tiene un apartado «Resultados». Enseña visitas, inscripciones, validadas y premios entregados por origen del enlace. En una promoción añade la venta neta del cupón. Lo que no se mide aparece como «Sin datos».
 
 **Hasta dónde llega AR12.** Un concurso puede pedir una foto en lugar de un texto. Nadie la ve hasta que el equipo comprueba derechos y contenido. El público puede votar una vez por cuenta. Su favorita es una mención aparte y no cambia el fallo del jurado.
 
@@ -16,7 +18,7 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 
 **Hasta dónde llega AR08.** El responsable puede importar un CSV autorizado, revisar formularios y comentarios y justificar decisiones. La ficha admite participación verificada en ensayo, sin suscripción comercial. El fallo del jurado corresponde a AR11. La difusión sigue siendo manual.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR12 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR13 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -26,9 +28,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Estado de entrega.** Doce de veinte fichas (60 %) tienen implementación y pruebas en ensayo. AR13–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
+**Estado de entrega.** Trece de veinte fichas (65 %) tienen implementación y pruebas en ensayo. AR14–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-### Continuar desde AR13
+### Continuar desde AR14
 
 | Corte | Dónde está | Qué permite |
 |---|---|---|
@@ -44,8 +46,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | [AR10 · PR #435](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/435) | [clientes/acciones-ar10 · 961793a5](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/961793a53a47c685087298bb6825d1587795ffea) | Entrega con código de un uso, suplentes y resultado público. |
 | [AR11 · PR #436](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/436) | [clientes/acciones-ar11 · 097c3a3d](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/097c3a3d3b4c1a43072c22ea91fe146d46e84eb4) | Jurado, voto único por candidatura y fallo sin azar. |
 | [AR12 · PR #437](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/437) | [clientes/acciones-ar12 · ac89443c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ac89443c3daaafd3f258bd859d4638e6934c6087) | Concurso de fotos, revisión de derechos, voto por cuenta y retirada. |
+| [AR13 · PR #438](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/438) | [clientes/acciones-ar13 · ae9c2730](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ae9c2730e0693faabcfd5adf382ca6c53a3990bf) | Resultados por origen y venta neta del cupón. |
 
-**Siguiente trabajo · AR13.** [Continuar por AR13](HANDOFF-ACCIONES-AR13.md). Revisar #425 a #432, #434 y #435 antes de abrir otra rama.
+**Siguiente trabajo · AR14.** [Continuar por AR14](HANDOFF-ACCIONES-AR14.md). Revisar #425 a #432, #434 y #435 antes de abrir otra rama.
 
 **Ficha pública en Chromium** · [320 px](acciones/ficha-320.png) · [390 px](acciones/ficha-390.png) · [1200 px](acciones/ficha-1200.png). Son ejemplos ficticios. El idioma cambia la interfaz y las fechas. Los textos del organizador se conservan en su idioma original.
 
@@ -811,6 +814,36 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 
 ### AR13 Atribuir visitas, participaciones y ventas
 
+**Implementada en ensayo.** [PR #438](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/438) sobre AR12. [Código ae9c2730](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ae9c2730e0693faabcfd5adf382ca6c53a3990bf) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52624075097). Sin fusión ni migración compartida.
+
+**Cómo probar.** Abrir una acción activa, cerrada o archivada y pulsar «Ver resultados». Solo lo ven propietario y responsable de la sede. La consulta no guarda nada.
+
+**De dónde sale cada cifra.** No se ha creado una tabla de eventos, porque los hechos ya estaban separados. Las visitas vienen de `accion_visitas`. Las recibidas y válidas, de la única inscripción de cada cuenta, que conserva el origen de su enlace. Los premios, de `accion_entregas`. Duplicar esos datos habría abierto la puerta a que no coincidan.
+
+**Origen.** Un enlace sin etiqueta cuenta como «Desconocido» y se ve. Las entradas importadas de redes van aparte, porque no pasaron por un enlace y no tienen visitas con las que compararse. Las que no son válidas se explican por estado y motivo, hasta veinte grupos.
+
+**Sin datos.** Sin ficha pública no se miden visitas y se dice. Si un origen tiene más inscripciones que visitas, falta alguna medición y no se calcula la proporción de ese origen ni la del total. Con cero visitas tampoco.
+
+**Ventas.** Se parte de los canjes del código reservado por la acción, en su sede y entre su inicio y su fin. Si la acción se cancela, el corte es ese momento. Cada pedido suma una vez. La venta neta es lo cobrado menos lo devuelto, en céntimos y por moneda. Los pedidos pendientes y fallidos se cuentan sin sumar dinero. Los canjes del mismo código fuera de esas fechas se muestran aparte.
+
+**Lo que no sabe.** Con un código común no se puede decir de qué red vino una venta, y el panel lo indica. Tampoco entran ventas cobradas en el local.
+
+**Contrato.** POST /api/orders con `acciones-studio` y `op` igual a `informe`. La función `acciones_informe` es de solo lectura y está reservada al servicio. No devuelve personas, alias, respuestas ni pedidos.
+
+**REA y SCULPT.** A15 20e35de9 mantiene una lista cerrada de cinco etiquetas UTM y devuelve texto vacío si falta una. AR06 ya limita el origen a una lista propia. A16 71b7be54 guarda ingresos con su moneda y ofrece primer o último clic. Se adopta separar monedas. Se descarta su filtro, que quita del informe los orígenes vacíos, porque esconde cuánto no se sabe. Umami es MIT. El archivo LICENSE de Sink es AGPL-3.0. Implementación original, sin código ni dependencias ajenas.
+
+**Pruebas.** El ejemplo de §7 sale exacto: 25, 40, 50 y 31,9 válidas por cada 100 visitas, con las 22 restantes por motivo. Una confirmación impagada da un canje y ninguna venta. Un cobro de 3.200 con devolución de 500 deja 2.700. Los pedidos de la prueba pasan por las funciones reales de presupuesto, canje, cobro y devolución. Se cubren varios pedidos de un presupuesto, devolución total, dos monedas, otra sede, otro código, otro restaurante, cancelación y permisos. `acciones-informe-ui` recorre los tres casos a 320, 390 y 1200 px, con respuesta perdida y cambio de idioma.
+
+**Errores encontrados y corregidos.** El informe compartía el nombre de una clase de estilo con el acta del sorteo y las tarjetas cambiaban según lo que hubiera en pantalla. Ahora tiene la suya. La primera CI falló en WebKit porque la prueba leía las cifras con `innerText`, que separa el texto de otra forma en ese motor. Ahora lee los nodos de texto y pasa en ambos.
+
+**CI verificada.** Los controles del commit pasan. Las dos comprobaciones de navegador pasan en Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52624075097/artifacts/18189236605), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Rutas.** [server/acciones-informe.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/server/acciones-informe.mjs) · [studio-acciones-informe.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/studio-acciones-informe.mjs) · [server/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/server/acciones.mjs) · [studio-acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/studio-acciones.mjs) · [acciones-api.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/acciones-api.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/supabase/candidates/acciones.sql) · [tests/acciones-informe.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/tests/acciones-informe.mjs) · [tests/acciones-informe-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/tests/acciones-informe-ui.mjs) · [tests/support/acciones-informe.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/tests/support/acciones-informe.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ae9c2730e0693faabcfd5adf382ca6c53a3990bf/.github/workflows/acciones.yml)
+
+**Evidencias.** Datos ficticios. Ejemplo del maestro a [320](acciones/ar13/sorteo-320.png), [390](acciones/ar13/sorteo-390.png) y [1200 px](acciones/ar13/sorteo-1200.png) · [en inglés](acciones/ar13/sorteo-en-390.png) · cupón a [320](acciones/ar13/cupon-320.png), [390](acciones/ar13/cupon-390.png) y [1200 px](acciones/ar13/cupon-1200.png) · [sin datos](acciones/ar13/sin-datos-390.png) · [vídeo de Studio](acciones/ar13/studio.webm).
+
+**Pendiente para Juanma.** Decidir si quiere un código distinto por red. Es la única forma de saber de dónde viene cada venta. Decidir si las ventas del local deben entrar en el informe.
+
 **Dónde intervenir.** Crear `server/acciones-informe.mjs` y la vista de resultados en `studio-acciones.mjs`. Leer [coupon_redemptions](../supabase/migrations/20261216170000_quotes_fs10.sql#L28-L39) y [orders](../supabase/migrations/20261216160000_orders_fs11.sql#L21-L35).
 
 **Pasos.** Registrar `visita`, `recibida`, `valida` y `entregada` como hechos distintos. Incorporar el origen normalizado de AR06 al primer registro válido. Para ventas unir por restaurante y `quote_id`, agregar operaciones por pedido sin multiplicar canjes y separar pagos pendientes, capturados, devoluciones parciales y totales. Venta neta en céntimos igual a lo capturado menos lo devuelto. Si solo se dispone de código común, informar ventas por acción y dejar la red desconocida.
@@ -1030,4 +1063,4 @@ MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2
 
 - **Puede avanzar en ensayo** el desarrollo con contratos y datos inventados, simuladores y SQL candidato en memoria. Si falta aprobación externa, conservar el adaptador simulado, registrar el bloqueo y seguir con otra ficha independiente.
 - **Antes de activar** revisar con el responsable las bases, privacidad, plazo de conservación, borrado y reclamaciones. Para C6 se mantiene la revisión de gestoría. Para C26 D se necesitan cuentas y permisos por plataforma. Los envíos comerciales masivos requieren además revisión de consentimiento y baja. Las reglas operativas de [Food Studio](DOCUMENTO-UNICO.md#L209-L223) siguen aplicándose a base de datos, producción, cobros y comunicaciones.
-- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR12 están implementadas y ensayadas con los límites indicados. AR10–AR20 están diseñadas. Ninguna está verificada en producción.
+- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR13 están implementadas y ensayadas con los límites indicados. AR10–AR20 están diseñadas. Ninguna está verificada en producción.
