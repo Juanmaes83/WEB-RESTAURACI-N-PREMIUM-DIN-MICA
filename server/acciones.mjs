@@ -13,12 +13,13 @@ import {evaluarEntradas,condiciones} from '../commerce/acciones-reglas.mjs';
 import {resolverSorteo} from './acciones-sorteo.mjs';
 import {candidaturas,evaluar,fallar,juradoVigente,equipoElegible} from './acciones-jurado.mjs';
 import {adjuntarObra,firmarObras,obrasStudio} from './acciones-medios.mjs';
+import {fuentesStudio} from './acciones-fuentes.mjs';
 import {informe} from './acciones-informe.mjs';
 import {juegoPublico,esInstantaneo,respuestasValidas} from '../commerce/acciones-juego.mjs';
 import {gestionarPremio,entregarPremio} from './acciones-entrega.mjs';
-const permisos={entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
+const permisos={fuentes:'manage',leer:'manage',entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
-export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,juegoOn=false,almacen=null,ahora=Date.now()}){
+export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,juegoOn=false,fuentesOn=false,almacen=null,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
   const {restaurantId,op,accionId,revision,clave,cursor,datos={}}=body;
   if(typeof op!=='string'||!Object.hasOwn(permisos,op))return error(422,'op');
@@ -28,8 +29,10 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
   const gestionar=['entradas','importar','moderar'].includes(op),cierre=['cerrar','resolver'].includes(op),premio=['emitir','sustituir'].includes(op);
   const jurado=['candidaturas','evaluar'].includes(op),fotos=['obras','obra','popular'].includes(op),fotosOn=!!almacen;
   if(fotos&&!fotosOn)return error(404,'apagado');
+  const lectura=['fuentes','leer'].includes(op);
+  if(lectura&&!(fuentesOn&&revisionOn))return error(404,'apagado');
   if((gestionar||cierre||premio||jurado||['entregar','fallar'].includes(op))&&!revisionOn)return error(404,'apagado');
-  const write=permisos[op]!=='read'&&op!=='informe';
+  const write=permisos[op]!=='read'&&!['informe','fuentes'].includes(op);
   if(write){
     if(typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave))return error(422,'clave');
     if(['crear','entregar'].includes(op)?(accionId!=null||revision!=null):(!Number.isSafeInteger(revision)||revision<1))return error(422,'revision');
@@ -63,7 +66,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
     const result=await call({op,cursor});
     if(!result.ok)return result;
     const equipo=revisionOn?await equipoElegible({rpc,restaurantId,user,sedes}):[];
-    return {...result,mesas,equipo,fotosOn,referidosOn,juegoOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
+    return {...result,mesas,equipo,fotosOn,referidosOn,juegoOn,fuentesOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
   }
   const before=op==='crear'?null:await call({op:'ver',accionId});
   if(before&&!before.ok)return before;
@@ -98,6 +101,8 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
     const paso=(name,extra)=>rpc(name,{...who,p_sites:sedes.map(s=>s.id),p_input:{...input,...extra}});
     return op==='cerrar'?paso('acciones_cerrar'):resolverSorteo(extra=>paso('acciones_resolver',extra));
   }
+  if(lectura)return fuentesStudio({rpc,op,who,sites:sedes.map(s=>s.id),datos,accion:before.resultado,ahora,
+    input:{...input,revision:revision??before.resultado.revision,...(op==='leer'?{huella:createHash('sha256').update(JSON.stringify([accionId,revision,datos])).digest('hex')}:{})}});
   if(fotos)return obrasStudio({rpc,almacen,who,sites:sedes.map(s=>s.id),input,datos});
   if(op==='fallar')return fallar({rpc,who,sites:sedes.map(s=>s.id),input,datos});
   if(premio)return gestionarPremio({rpc,who,input,datos,sites:sedes.map(s=>s.id)});

@@ -41,7 +41,9 @@ async function anchos(s,selector,nombre){
   const box=s.p.locator(selector);
   for(const width of [320,390,1200]){
     await s.p.setViewportSize({width,height:844});
-    assert.ok(await s.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),nombre+width);
+    // En la CI, WebKit dio una vez el ancho nuevo sin recolocar. Un desborde que dure sigue fallando y dice qué elemento es.
+    await s.p.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,null,{timeout:3000}).catch(async()=>assert.fail(nombre+width+' '+
+      await s.p.evaluate(()=>JSON.stringify([innerWidth,document.documentElement.scrollWidth,...[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.tagName+'#'+e.id).slice(0,12)]))));
     for(const alto of await box.locator(':is(button,input:not([type=radio],[type=checkbox]),label.accept)').evaluateAll(xs=>xs.map(x=>x.getBoundingClientRect().height)))assert.ok(alto>=43.9,nombre+width+' '+alto);
     if(FOTOS){
       await box.evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-12));
