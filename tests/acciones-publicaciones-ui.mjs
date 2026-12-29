@@ -34,7 +34,7 @@ try{
   const di=t=>caja.locator('[role=status]').getByText(t).waitFor(),boton=(n,en=caja)=>en.getByRole('button',{name:n,exact:true}).first().click();
   const fila=n=>caja.locator('.ar-cola li',{hasText:n});
   // La página del panel es simulada y Chromium la trata como externa: necesita permiso para el almacén de esta máquina.
-  if(MOTOR!=='webkit')await s.ctx.grantPermissions(['local-network-access']);
+  if(MOTOR!=='webkit')await s.ctx.grantPermissions(['local-network-access']).catch(e=>{if(!/Unknown permission/.test(e.message))throw e});   // Los navegadores anteriores no lo tienen ni lo piden.
   for(const f of ['video-platos-mp4','video-platos','video-platos-sonido','publicar-redes'])await s.p.addScriptTag({url:`${url}/${f}.js`});
   // Una foto dibujada aquí, guardada como la guarda «Publicar en redes».
   await s.p.evaluate(async ref=>{
