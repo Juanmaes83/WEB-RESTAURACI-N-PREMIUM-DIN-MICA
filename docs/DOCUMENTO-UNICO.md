@@ -25,7 +25,9 @@
 
 **Abierto ahora en GitHub:**
 
-- El dominio propio de un local (C3), dormido. Se fusiona cuando GitHub esté entero en verde.
+- **#416, lo que se escribe en el Studio del ordenador se ve en la web (V16).** Cambia la web pública: espera el sí de Juan.
+
+**¿Está bloqueado el proyecto? No.** Faltan cinco datos de Juan y ahora no puede darlos (29/12). Frenan la venta, no la construcción. El reparto completo está en el apartado 4.4.
 
 ## 2. Qué es «terminado»
 
@@ -59,9 +61,10 @@ En este orden. **[J]** lo hace Juan. **[C]** lo hace Claude. **[J→C]** Juan de
 | **V12** | Seguridad: repositorio privado, renovar el acceso de paso de Vercel, protección de contraseñas filtradas en Supabase y revisar la aplicación externa autorizada el 17/12 | J | Los cuatro puntos, hechos |
 | **V13** | Licencias: preguntar por escrito a GSAP si nuestro uso está permitido, y confirmar o cambiar las fotos de ejemplo de LÚMINA | J | Hay respuesta escrita |
 | **V14** | Copia y restauración de Producción, ensayada con el local piloto | J→C | Se recupera un local sin tocar a otro |
-| **V15** | **La web de un local sale del servidor con la cabecera de la muestra:** título, descripción y vista previa dicen «LÚMINA», y pide a los buscadores que no la guarden. El navegador lo cambia después, pero WhatsApp y muchos buscadores leen lo primero. Visto el 22/12 y confirmado en el código el 29/12. De paso: secciones vacías que enseñan su título y botones «Reservar» del local sin comprobar | C lo construye, J dice sí | Al compartir el enlace de un local salen su nombre y su foto |
+| **V15** | Encender la cabecera propia de cada local. **Construida y dormida** (#415, 29/12): el enlace de un local sale del servidor con su nombre, sin nada de la muestra, y «Reservar» enseña su teléfono en vez de un formulario que no envía nada. Interruptor: `SITE_HEAD_ENABLED` | J→C | Con el sí de Juan, se comparte un enlace real por WhatsApp y salen su nombre y su foto |
+| **V16** | **Lo que el dueño escribía en el Studio del ordenador no salía en la web,** alérgenos incluidos. Encontrado y arreglado el 29/12 en #416. El Studio del móvil ya lo hacía bien | J dice sí | #416 está en `main` y Juan cambia un texto y lo ve en la web |
 
-**Qué se puede adelantar sin esperar:** V15 y, en una Preview, V4 y V9. V6 y V14, en la base de ensayo, cuando se pueda llegar a ella (J3). Lo demás empieza por V1.
+**Qué se puede adelantar sin esperar:** en una Preview, V4 y V9. V6 y V14, con una base en memoria primero y en la de ensayo cuando se pueda llegar a ella (J3). Lo demás empieza por V1.
 
 El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-LANZAMIENTO-23-12.md`](CHECKLIST-LANZAMIENTO-23-12.md).
 
@@ -75,7 +78,7 @@ Por orden y de una en una.
 |---|---|---|---|
 | ~~C1~~ | Ronda de reintentos y correo al dueño (TPV) | **Hecho el 29/12:** #411, en `main` | Apagada y sin programar. Programarla es P6 |
 | ~~C2~~ | Guardar las respuestas de Open Food Facts | **Hecho el 29/12:** #412, en `main` | Funciona cuando su tabla esté aplicada (P1). El contacto de empresa es J4 |
-| **C3** | Dominio propio de un local. Hoy la página no sabe de qué local es si la dirección no lo dice | Hecho y probado con dominios simulados. En comprobaciones | Un dominio de prueba abre su local sin nada en la dirección |
+| ~~C3~~ | Dominio propio de un local | **Hecho el 29/12:** #414, en `main` | Dormido. Falta probarlo con un dominio de verdad (R11) |
 | **C4** | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | Sin empezar | El cliente no ve esa palabra y todo sigue dormido |
 | **C5** | Tarjeta de sellos, encima del libro de puntos que ya existe (`reward_moves`) | Sin empezar | El canje se comprueba en el servidor |
 | **C6** | Sorteo, ruleta y rasca y gana. El servidor sortea; el dibujo no decide nada | Sin empezar | Dormido. No se enciende sin la gestoría |
@@ -85,6 +88,8 @@ Por orden y de una en una.
 | **C10** | Franja horaria, entrega y canje de puntos en el pago | Sin empezar | El importe lo calcula el servidor |
 | **C11** | Compartir una tarjeta de la web como imagen para historias y WhatsApp | Sin empezar | Sale una imagen lista desde el móvil |
 | **C12** | Mirar cuánto tarda en arrancar `/api/pos`: una vez Vercel lo cortó | Visto el 29/12 | Se conoce la causa, o un TPV puede reintentar sin duplicar |
+| **C13** | En un local creado desde la plantilla MAREA, el inglés de un texto cambiado sigue siendo el de la plantilla. Avisar en el Studio de «traducción pendiente» | Visto el 29/12, tras V16 | El dueño sabe qué le falta por traducir |
+| **C14** | Repasar los textos de muestra que quedan en el código: «Demo académica», «después del sol», el teléfono de ejemplo y «prototipo educativo» | Visto el 29/12 | Ningún local puede publicar un texto de LÚMINA. Cambia la web: pide el sí |
 
 ### 4.2 Necesita el sí de Juan antes
 
@@ -112,6 +117,18 @@ Por orden y de una en una.
 | **J8** | Si «lanzado» es la meta 1 | Sí |
 | **J9** | Canvas de marketing: zona y tipo de local. Va en privado, nunca aquí | Después de V1 |
 | **J10** | Fotos por tipo de local para los ejemplos. Hoy varios comparten las mismas | Con las fotos del piloto |
+
+### 4.4 Qué avanza sin Juan y qué lo espera
+
+| Claude puede seguir ya | Espera a Juan | Qué hace falta |
+|---|---|---|
+| C4 a C14, dormidas | Primera venta: V1, V7 a V10 | Nombre y dominio |
+| V4 y V9, terminadas en una Preview | Publicar lo legal: V2, V3 | Titular, NIF, domicilio y contacto. Un abogado |
+| V6 y V14, ensayadas con una base en memoria | Probar en un local: V5 y casi todo el apartado 5 | Un local piloto |
+| Manual de una página para el local (V11) | Conector del TPV: J1 | Qué TPV y qué versión usan los dos locales |
+| R9 y R10: Firefox y las páginas sin datos | Tablas en la base de ensayo: P1 y P2 | Conectar en Claude la cuenta de Supabase dueña de esa base (J3) |
+
+Cuando la columna de la izquierda se acabe, el proyecto sí estará parado por estos datos. Hoy no.
 
 ## 5. Lo que hay que probar de verdad
 
@@ -173,7 +190,7 @@ Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Mu
 
 **V1 nombre → V2 y V3 legal → V5 local piloto → V6 publicar y retirar → V4 y V9 web comercial → V7 y V8 cobrar → módulos de uno en uno.**
 
-Mientras Juan resuelve V1, V2, V5 y J1, Claude termina C3, hace V15 dormida y sigue con C4 a C12. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
+Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C4 a C14 y prepara V4 y V9 en una Preview. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
 
 ## 9. Reglas
 
@@ -196,7 +213,7 @@ Mientras Juan resuelve V1, V2, V5 y J1, Claude termina C3, hace V15 dormida y si
 1. Abrir `main` al día y leer este documento.
 2. Mirar en GitHub las PR abiertas.
 3. Decir a Juan en diez líneas cómo está todo.
-4. Seguir por C3, V15 y el resto del apartado 4.1.
+4. Seguir por C4 y el resto del apartado 4.1.
 
 | Si necesitas… | Anexo |
 |---|---|
@@ -216,6 +233,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 29/12 | #415 (`58ece50c`), la web de cada local con su nombre, dormida | 11:50 UTC, versión `58ece50c`: lista y responde. La ruta nueva contesta 405, así que V15 está dormida. La web no se ha recorrido |
+| 29/12 | #414 (`695c197e`), dominio propio de un local, dormido | 11:41 UTC, versión `695c197e`: lista y responde. Ni `MODULES_BY_RESTAURANT` ni `SITE_HOSTS_ENABLED` aparecen entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | #413 (`4ab4a167`), este documento; #411 (`04d2944d`), la ronda del TPV; y #412 (`41101218`), guardar las respuestas de Open Food Facts. Las tres con todas sus comprobaciones en verde | 11:28 UTC, versión `41101218`: la portada responde. `MODULES_BY_RESTAURANT` no aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | Se crea este documento. Junta lo pendiente de `HANDOFF-29-12`, `PROMPT-MAESTRO-28-12`, la lista de lanzamiento, la deuda y la auditoría de las 70 fichas | No cambia nada |
 | 29/12 | #404 (`472e9cca`), envío de pedidos al TPV, y #410 (`1732fda2`), una prueba de la carta en Safari | 11:19 UTC: la portada responde. `MODULES_BY_RESTAURANT` no aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
