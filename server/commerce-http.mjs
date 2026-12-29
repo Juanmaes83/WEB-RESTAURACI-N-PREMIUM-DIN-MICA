@@ -100,6 +100,9 @@ export async function quotes(req,res){
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='movil-status')return send(res,{status:200,ok:true,enabled:movilEnabled(process.env,p.body.restaurantId)});
+    /* C4 · la tienda con dirección limpia (?tienda=1) y la firma de cocina en el Studio normal: dormidas */
+    if(p.body.action==='tienda-status')return send(res,{status:200,ok:true,enabled:moduleOn('TIENDA_TEST',p.body.restaurantId)});
+    if(p.body.action==='cocina-status')return send(res,{status:200,ok:true,enabled:moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',p.body.restaurantId)});
     if(p.body.action==='configurador-status')return send(res,{status:200,ok:true,enabled:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId)});
     /* Servicios en desarrollo (23/12): fichas «En desarrollo» del Studio y su demanda (clic o contacto consentido).
        Solo con SERVICIOS_TEST y nunca en Producción: ver docs/SERVICIOS-EN-DESARROLLO.md */

@@ -235,7 +235,9 @@
       st.textContent+='.en-editor{padding:16px;background:#fffaf0;color:#242b22}.en-editor summary{cursor:pointer;font:600 17px system-ui}.en-editor textarea,.en-editor select{width:100%}.en-editor output{display:block;padding:10px 0}';
       import('./menu-english.mjs').then(m=>m.mount(panel));
     }
-    if(new URLSearchParams(location.search).get('cocina')==='ensayo'){
+    /* la firma de alérgenos: con ?cocina=ensayo para probar; en el Studio normal, DORMIDA, como M04 (RESTAURANT_KITCHEN_REVIEW_TEST) */
+    const cocina=()=>{
+      if(panel.querySelector('.kitchen-review'))return;
       st.textContent+=`
         .kitchen-review{background:#fffaf0;color:#242b22;padding:16px;border:1px solid #878a79;border-radius:12px}
         .kitchen-review summary{font:600 19px system-ui;cursor:pointer}
@@ -245,7 +247,11 @@
         .kitchen-review output,.kitchen-review small{display:block;margin-top:8px}
       `;
       import('./kitchen-review.mjs').then(m=>m.mount(panel));
-    }
+    };
+    if(new URLSearchParams(location.search).get('cocina')==='ensayo')cocina();
+    else if(window.RestaurantCloudPreview?.saveKitchen&&location.protocol!=='file:'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))
+      fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'cocina-status'})})
+        .then(async r=>{const d=await r.json();if(r.ok&&d.ok===true&&d.enabled===true)cocina()}).catch(()=>{});
     if(new URLSearchParams(location.search).get('especiales')==='ensayo')specialEditor(availability);
     document.querySelector('#studio-scroll')?.append(panel);
     render();

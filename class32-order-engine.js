@@ -54,9 +54,9 @@
   const slug=s=>String(s||'restaurant').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'restaurant';
 
   let c=M.normalize(raw()),cat=new Map(),bag=[],storeKey='',mounted=false,lastOrder=null,sent=false;
-  /* FS04 · ficha comprable (solo en ?tienda=ensayo): variante obligatoria, extras agotados,
+  /* FS04 · ficha comprable (solo en la tienda: ?tienda=ensayo, o ?tienda=1 si el servidor la enciende): variante obligatoria, extras agotados,
      instrucciones por línea y «Consultar». Fuera del ensayo el pedido es el de siempre. */
-  const FS04=(()=>{try{return new URLSearchParams(location.search).get('tienda')==='ensayo'}catch{return false}})();
+  const FS04=(()=>{try{return new URLSearchParams(location.search).get('tienda')==='ensayo'||root.dataset.tienda==='on'}catch{return false}})();
   const FS_WHY={'variant-required':'Elige una opción para añadir.','extra-unavailable':'Hay un extra agotado: quítalo para añadir.',ask:'Precio a consultar en el restaurante.'};
   let nodes={},blockDish=null,blockEl=null,blockQty=1,drawerTrigger=null,pending=0;
 

@@ -15,7 +15,7 @@ const ZONES=['Europe/Madrid','Atlantic/Canary','Europe/Lisbon','Europe/London','
 export function mount(panel){
   if(panel.querySelector('.fs-blocks-admin'))return;
   const box=el('section','fs-admin fs-blocks-admin');box.setAttribute('aria-labelledby','fs-blocks-title');
-  const h=el('h4','fs-admin-title','Portada de la tienda · ensayo');h.id='fs-blocks-title';
+  const h=el('h4','fs-admin-title','Portada de la tienda');h.id='fs-blocks-title';
   const help=el('p','fs-admin-help','Elige qué bloques ve el cliente y en qué orden: arrastra o usa ↑ y ↓. Cada cambio se guarda al momento y se puede deshacer desde el Studio.');
   const status=el('p','fs-admin-status');status.setAttribute('role','status');
   const tzRow=el('label','fs-admin-tz','Huso horario del local (para las fechas de las ofertas) ');

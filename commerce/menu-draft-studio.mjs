@@ -58,7 +58,7 @@ export function parseEuros(v){
 export function mount(panel){
   if(!panel||panel.querySelector('.fs-m04-admin'))return;
   const box=el('section','fs-admin fs-m04-admin');box.setAttribute('aria-labelledby','fs-m04-title');box.dataset.m04='';
-  const h=el('h4','fs-admin-title','Alta desde la carta · ensayo');h.id='fs-m04-title';
+  const h=el('h4','fs-admin-title','Alta desde la carta');h.id='fs-m04-title';
   const help=el('p','fs-admin-help','Haz una foto de tu carta o pega su texto. Revisa cada plato: nada se inventa y los alérgenos los confirmas tú. Los platos entran ocultos y en borrador; se hacen visibles después, plato a plato.');
   /* botón propio en español: el nativo sale en el idioma del navegador («Choose File»). Es un botón de verdad que abre
      el selector; el control sigue accesible por su nombre. data-mf-own: la foto de la carta no es una imagen de plato,
@@ -186,7 +186,7 @@ export function mount(panel){
         el('p','fs-admin-help','Borrador: lo revisa y firma una persona en la hoja de visita antes de entregarlo al local. Sin cifras inventadas.'));
     }).catch(()=>{report.remove()});
     const url=publicMenuUrl();
-    if(!url){qrBox.append(el('p','fs-admin-help','El QR de la carta sale aquí cuando el local tenga su web en la nube (Studio con cuenta, en «Proyecto»). En ensayo no hay web pública a la que enlazar.'));return}
+    if(!url){qrBox.append(el('p','fs-admin-help','El QR de la carta sale aquí cuando el local tenga su web en la nube (Studio con cuenta, en «Proyecto»). Sin cuenta no hay web a la que enlazar.'));return}
     const note=el('p','fs-admin-help','QR de la carta pública: es el mismo enlace fijo de siempre, no se reimprime al cambiar la carta. Los platos nuevos aparecen cuando publiques la web y los hagas visibles.');
     const img=el('img','fs-m04-qr-img');img.alt='QR de la carta pública';img.width=200;img.height=200;
     const open=el('a','','Abrir la carta pública');open.href=url;open.target='_blank';open.rel='noopener';
