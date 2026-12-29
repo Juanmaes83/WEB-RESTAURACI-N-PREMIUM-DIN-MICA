@@ -72,7 +72,9 @@
     gourmet:{family:'premium',face:'400 40px "Bodoni Moda"',brandMax:300,nameMax:[92,50],name:'Editorial Gourmet',text:'Página de revista en piedra clara, letra con serifa y luz de ventana. Autor, degustación y bistró.',
       ink:'#14171a',paper:'#ecebe6',colors:['#1e4a3b'],swatch:['#ecebe6','#14171a','#1e4a3b']},
     noir:{family:'premium',face:'300 40px "Jost"',brandMax:210,nameMax:[66,36],name:'Cine Noir',text:'Negro cálido, un solo foco y humo a contraluz. Cena, cóctel, asador y japonés.',
-      ink:'#e9dfcb',paper:'#0d0a08',colors:['#b8975a'],swatch:['#0d0a08','#e9dfcb','#b8975a']}
+      ink:'#e9dfcb',paper:'#0d0a08',colors:['#b8975a'],swatch:['#0d0a08','#e9dfcb','#b8975a']},
+    atelier:{family:'premium',face:'600 40px "Schibsted Grotesk"',brandMax:230,nameMax:[64,38],name:'Atelier',text:'Una galería: cada plato, colgado en su marco, con su luz y su cartela. Autor, degustación y temporada.',
+      ink:'#1b1a18',paper:'#e8e5df',colors:['#8f2d1c'],swatch:['#e8e5df','#1b1a18','#8f2d1c']}
   };
   const PATTERNS=['rayos','puntos','rayas','ondas'];
   const STR={
@@ -347,7 +349,7 @@
     }
     function sizeDish(){
       const g=Z.g,k=Z.sticker;if(!g||!k)return;
-      const s=prem?PV.fit(k,g):Math.min(g.aw*.98/k.w,g.ah*(g.W>=900?.9:1.04)/k.h);g.dw=k.w*s;g.dh=k.h*s;
+      const s=prem?PV.fit(k,g,st.skin):Math.min(g.aw*.98/k.w,g.ah*(g.W>=900?.9:1.04)/k.h);g.dw=k.w*s;g.dh=k.h*s;
       Object.assign(N.dish.style,{width:g.dw+'px',height:g.dh+'px',left:g.cx-g.dw/2+'px',top:g.cy-g.dh/2+'px'});
     }
     const put=(c,src)=>{c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0)};
@@ -511,7 +513,7 @@
       on(root,'deviceorientation',e=>{if(!D.open||Z.dragging||e.gamma==null)return;Z.tx=clamp(e.gamma/28,-1.2,1.2);Z.ty=clamp((e.beta-48)/34,-1,1)});
     let rz=0;on(root,'resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(refit)});
     /* el nombre se vuelve a medir con el plato abierto: al girar el móvil y cuando la letra llega tarde (es más ancha que la de reserva) */
-    function fitName(){const wide=innerWidth>=900,W=N.name.clientWidth;fit(N.name,K.nameMax[wide?0:1]*(Z.d?.textOnly?1.4:1),24,W,innerHeight*(wide?.42:Z.d?.textOnly?.36:.2));
+    function fitName(){const wide=innerWidth>=900,W=N.name.clientWidth;fit(N.name,K.nameMax[wide?0:1]*(Z.d?.textOnly?wide&&st.skin==='atelier'?2.3:1.4:1),24,W,innerHeight*(wide?.42:Z.d?.textOnly?.36:.2));
       for(const n of N.name.querySelectorAll('.cp-w'))if(n.offsetWidth>W)N.name.style.fontSize=parseFloat(getComputedStyle(N.name).fontSize)*W/n.offsetWidth+'px'}
     function refit(){layout();if(D.open){fitName();Z.chars.forEach(h=>{h._x=h._y=undefined});measure();kick()}}
     layout();if(doc.fonts){doc.fonts.load(K.face).then(()=>{if(!ac.signal.aborted)refit()}).catch(()=>{});on(doc.fonts,'loadingdone',refit)}
@@ -530,7 +532,7 @@
   const serverOn=()=>isLocal()?Promise.resolve(false):statusPromise??=fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:NIL,action:'carta-pop-status'})})
     .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
   const G='https://fonts.googleapis.com/css2?',FONTS={pop:G+'family=Bowlby+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap',
-    premium:G+'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300..600&family=Instrument+Sans:wght@400..600&display=swap'};
+    premium:G+'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300..600&family=Instrument+Sans:wght@400..600&family=Schibsted+Grotesk:wght@400..700&display=swap'};
   /* cada familia baja solo lo suyo: letra, hoja y, en premium, su forma de revelar el plato */
   const loaded={};
   const sheet=(href,wait)=>new Promise(r=>{const l=doc.createElement('link');l.rel='stylesheet';l.href=href;l.dataset.cartaPop='1';if(wait){l.onload=l.onerror=()=>r()}else r();doc.head.append(l)});

@@ -30,7 +30,7 @@
   const SLOTS={hero:'Portada',origin:'Producto y origen',atmosphere:'Sala y ambiente',chef:'Cocina o chef',logo:'Logotipo'};
   const PIECES={persiana:'La Persiana',vaho:'Vaho',pizarra:'Pizarra Viva',cuenta:'La Cuenta al Revés',sobremesa:'La Sobremesa al Revés',vela:'La Vela de tu Reserva',invito:'Te Invito',
     croqueta:'La Última Croqueta',mordisco:'Mordisco',antojo:'Antojo',oye:'Se Oye Rico',horas:'Las Horas de la Casa',mantel:'Tirón de Mantel',cuantos:'¿Cuántos Sois?',conserva:'La Conserva',retorno:'El Retorno',cuchara:'La Cuchara',mundo:'Mundo en Miniatura',barra:'Una Barra, Cien Años'};
-  const SKINS={clasico:'Pop Clásico',editorial:'Pop Editorial Premium',gourmet:'Editorial Gourmet',noir:'Cine Noir'};
+  const SKINS={clasico:'Pop Clásico',editorial:'Pop Editorial Premium',gourmet:'Editorial Gourmet',noir:'Cine Noir',atelier:'Atelier'};
 
   /* la bodega (Tu bodega desde el móvil): vino, añada, formato y código van por separado; el mismo código puede estar en varias añadas */
   const WINE={name:['Vino',80],winery:['Bodega',60],do:['Denominación',60],grape:['Uva',80],vintage:['Añada',24],bottle:['Precio por botella',24],glass:['Precio por copa',24],notes:['Notas para la sala',240]};

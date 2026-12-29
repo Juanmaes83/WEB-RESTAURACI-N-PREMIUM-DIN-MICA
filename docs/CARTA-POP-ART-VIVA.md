@@ -5,9 +5,9 @@ Motor de carta nuevo (26/12/2026). La carta entera se toca: el nombre del plato 
 | Familia | Pieles | Carácter |
 |---|---|---|
 | Pop (Carta Pop Art Viva) | Pop Clásico, Pop Editorial Premium | color, trama y golpe |
-| Premium | Editorial Gourmet, Cine Noir | luz, aire y tipografía |
+| Premium | Editorial Gourmet, Cine Noir, Atelier | luz, aire y tipografía |
 
-Pendientes, solo si esto se valida: Atelier y Origen Premium (esta última necesita campos de procedencia en el Studio; nunca se inventa un origen).
+Pendiente: Origen Premium. Necesita datos reales de procedencia del local y su sitio en el Studio; nunca se inventa un origen.
 
 **Estado:** dormida. Solo se ve en Preview con `CARTA_POP_TEST=1`. En Producción se ignora siempre. Fusionada en #342 (`8efeed9`, 26/12) con la auditoría de Muse y el OK visual de Juan. La variable de la Preview está borrada: para otro ensayo hay que crearla de nuevo, limitada a su rama.
 
@@ -46,9 +46,10 @@ Mismo motor, mismos datos y mismos gestos. Cambia el lenguaje: sin estallidos, t
 
 - **Editorial Gourmet:** página de revista en piedra clara, letra con serifa (Bodoni Moda) y luz de ventana. La luz recorre el nombre, dentro de las letras aparece el plato, la foto pasa de desenfoque a foco y el nombre baja a pie de foto. Entre platos, fundido cruzado.
 - **Cine Noir:** negro cálido, un solo foco cenital y texto hueso y oro apagado (Jost). El foco busca el nombre, la luz cae a través de sus letras, se ve primero el contorno del plato a contraluz y luego la luz lo encuentra, con humo. Entre platos, fundido a negro corto.
+- **Atelier (29/12/2026):** una galería. Cada plato cuelga en su marco, con su luz de cuadro y su cartela. El nombre cruza la pared a oscuras, se enciende la luz, el plato aparece dentro del marco y el nombre baja a la cartela, que lleva precio, descripción y alérgenos. Entre platos se camina: se apaga una luz, la pared pasa de lado y se enciende la siguiente. La lista es la hoja de sala, a tres columnas en escritorio. La luz no toca el color del plato.
 - **La carta se lee entera sin tocar nada.** Todas las secciones están abiertas. Tocar una categoría lleva a ella y atenúa las demás; una línea fina marca dónde estás y acompaña al desplazarte.
 - **Platos sin foto:** por defecto, solo texto. El local puede elegir en el Studio la foto orientativa de la biblioteca, siempre marcada.
-- **Fotos con fondo** (las que suele tener un local): en Gourmet van como copia enmarcada y en Noir se funden en el negro. No se recorta nada automáticamente.
+- **Fotos con fondo** (las que suele tener un local): en Gourmet van como copia enmarcada, en Noir se funden en el negro y en Atelier cuelgan enteras dentro del marco. No se recorta nada automáticamente.
 - **Precios** en letra de texto: en Bodoni un 4 se confunde con un 1.
 - **Tinta de acento** elegible. Si no se lee, se ajusta hasta un contraste de 4,5:1.
 - El desenfoque son copias ya difuminadas que se funden: sin filtros por fotograma y sin `ctx.filter`, que Safari no tiene.
@@ -69,7 +70,7 @@ Pestaña «Carta Viva». Guarda en `modules.cartaPop`:
 | Campo | Valores |
 |---|---|
 | `enabled` | usar esta carta en la web |
-| `skin` | `clasico`, `editorial`, `gourmet`, `noir` |
+| `skin` | `clasico`, `editorial`, `gourmet`, `noir`, `atelier` |
 | `intensity` | pop: 0 suave, 1 normal, 2 máxima; premium: 0 sutil, 1 media |
 | `noPhoto` | platos sin foto: `text`, `library`, o vacío (lo propio de la piel) |
 | `accent` | tinta de acento (premium) |
@@ -100,11 +101,13 @@ Tiempo hasta el primer plato abierto, y de plato abierto a pedido o reserva. Est
 
 ## Archivos
 
-`carta-pop.js` (motor, modelo y web pública), `carta-pop.css`, `carta-viva-premium.js` y `carta-viva-premium.css` (solo se descargan con una piel premium), `carta-pop.html` (página de ensayo con dos cartas ficticias; `?piel=clasico|editorial|gourmet|noir`), `carta-pop-studio.js` (pestaña), `cartaPopEnabled` y `carta-pop-status` en `server/commerce-http.mjs`, y el cargador en `class4-runtime-guard.js`.
+`carta-pop.js` (motor, modelo y web pública), `carta-pop.css`, `carta-viva-premium.js` y `carta-viva-premium.css` (solo se descargan con una piel premium), `carta-pop.html` (página de ensayo con dos cartas ficticias; `?piel=clasico|editorial|gourmet|noir|atelier`), `carta-pop-studio.js` (pestaña), `cartaPopEnabled` y `carta-pop-status` en `server/commerce-http.mjs`, y el cargador en `class4-runtime-guard.js`.
+
+**La pared de Atelier** es propia: `tools/atelier.blender.py` la modela, la ilumina y la calcula, y `tools/atelier-capas.py` la pasa a `assets/biblioteca/atelier/` con su procedencia. Son ocho paredes (apaisada y vertical, con marco y sin él, a oscuras y encendida) y el marco suelto de la portada: unos 290 KB en total. Cada plato usa dos.
 
 ## Pruebas
 
-`node tests/carta-pop-e2e.mjs` (110 comprobaciones). Admite una o varias partes: `carta`, `accesible`, `studio`, `publica`, `gourmet`, `noir`, `premium`, `estudioPremium`, `publicaPremium`. Workflow: `carta-pop.yml`, en tres trabajos a la vez.
+`node tests/carta-pop-e2e.mjs` (138 comprobaciones). Admite una o varias partes: `carta`, `accesible`, `studio`, `publica`, `gourmet`, `noir`, `atelier`, `premium`, `estudioPremium`, `publicaPremium`. Workflow: `carta-pop.yml`, en tres trabajos a la vez.
 
 ## Sin comprobar
 

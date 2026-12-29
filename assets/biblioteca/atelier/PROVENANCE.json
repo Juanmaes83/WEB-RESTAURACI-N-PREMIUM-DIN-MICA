@@ -1,0 +1,125 @@
+{
+  "fecha": "2026-12-29",
+  "lote": "Atelier, piel de Carta Viva",
+  "origen": "Imágenes propias: escena modelada, iluminada y calculada en este repositorio. Sin fotos ni modelos de otros.",
+  "licencia": "propia",
+  "piezas": {
+    "pared-ancha-marco-luz": {
+      "archivo": "pared-ancha-marco-luz.webp",
+      "ancho": 3328,
+      "alto": 1792,
+      "bytes": 53736,
+      "es": "Pared de yeso de una galería, apaisada, con marco hondo de roble y fondo de lino, con la luz del cuadro encendida",
+      "en": "Plaster gallery wall, landscape, with a deep oak frame and linen backing, with the picture light on",
+      "sha256": "812f8b11d01c9bb465a853921e08866616554ee3d74a5b8d0f784183e0dcd7dc",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    },
+    "pared-ancha-marco-penumbra": {
+      "archivo": "pared-ancha-marco-penumbra.webp",
+      "ancho": 3328,
+      "alto": 1792,
+      "bytes": 37262,
+      "es": "Pared de yeso de una galería, apaisada, con marco hondo de roble y fondo de lino, en penumbra",
+      "en": "Plaster gallery wall, landscape, with a deep oak frame and linen backing, in the dark",
+      "sha256": "74dc1334c63562a6acc9d8d1da4c8a65ff8c405a129650fd9cfc85441f5968bf",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    },
+    "pared-ancha-lisa-luz": {
+      "archivo": "pared-ancha-lisa-luz.webp",
+      "ancho": 3328,
+      "alto": 1792,
+      "bytes": 42702,
+      "es": "Pared de yeso de una galería, apaisada, sin marco, con la luz del cuadro encendida",
+      "en": "Plaster gallery wall, landscape, with no frame, with the picture light on",
+      "sha256": "635e9ff929493f5607b935dbc4bd6fefa32ff9e6ca5ed4406d3afb98d070b06f",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    },
+    "pared-ancha-lisa-penumbra": {
+      "archivo": "pared-ancha-lisa-penumbra.webp",
+      "ancho": 3328,
+      "alto": 1792,
+      "bytes": 26346,
+      "es": "Pared de yeso de una galería, apaisada, sin marco, en penumbra",
+      "en": "Plaster gallery wall, landscape, with no frame, in the dark",
+      "sha256": "cadb0cd248f87911abb5c901017652c56040ca244db241a9c3f61c2f806cc3c5",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    },
+    "pared-alta-marco-luz": {
+      "archivo": "pared-alta-marco-luz.webp",
+      "ancho": 1408,
+      "alto": 2560,
+      "bytes": 44684,
+      "es": "Pared de yeso de una galería, vertical, con marco hondo de roble y fondo de lino, con la luz del cuadro encendida",
+      "en": "Plaster gallery wall, portrait, with a deep oak frame and linen backing, with the picture light on",
+      "sha256": "8a3832c28d4b44da47913fa9200de4548467262e6ec7dc5dc309bd6f9b806115",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    },
+    "pared-alta-marco-penumbra": {
+      "archivo": "pared-alta-marco-penumbra.webp",
+      "ancho": 1408,
+      "alto": 2560,
+      "bytes": 27286,
+      "es": "Pared de yeso de una galería, vertical, con marco hondo de roble y fondo de lino, en penumbra",
+      "en": "Plaster gallery wall, portrait, with a deep oak frame and linen backing, in the dark",
+      "sha256": "9a53e5c73700fe108917c77005db5459a3e013ffb8fa0c7548841b128853af42",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    },
+    "pared-alta-lisa-luz": {
+      "archivo": "pared-alta-lisa-luz.webp",
+      "ancho": 1408,
+      "alto": 2560,
+      "bytes": 33450,
+      "es": "Pared de yeso de una galería, vertical, sin marco, con la luz del cuadro encendida",
+      "en": "Plaster gallery wall, portrait, with no frame, with the picture light on",
+      "sha256": "bd7591b55930e06b2e5bc2df89af73b6ebc378d8b201056bbc3d6382dae34548",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    },
+    "pared-alta-lisa-penumbra": {
+      "archivo": "pared-alta-lisa-penumbra.webp",
+      "ancho": 1408,
+      "alto": 2560,
+      "bytes": 20530,
+      "es": "Pared de yeso de una galería, vertical, sin marco, en penumbra",
+      "en": "Plaster gallery wall, portrait, with no frame, in the dark",
+      "sha256": "00cbaadb99be0282048c08086da9699370adfc03070ecad3f66b0087aeb34d7e",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    },
+    "marco": {
+      "archivo": "marco.webp",
+      "ancho": 1024,
+      "alto": 1024,
+      "bytes": 16070,
+      "es": "El marco de la galería, vacío y encendido",
+      "en": "The empty gallery frame, lit",
+      "sha256": "15d94e682820bb3aeba0194093880ded5dc8e49b56ac4d58495e81f1ebcacfe8",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/atelier.blender.py"
+      }
+    }
+  }
+}
