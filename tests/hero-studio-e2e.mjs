@@ -403,7 +403,9 @@ if(part('personaliza')){
     await page.locator('.hs-panel .hs-preview').screenshot({path:path.join(SHOTS,'11-origen-acuario.png')});
   });
   await ok('banquete · se marcan los platos; con menos de los que hacen falta se dice y sale la demo',async()=>{
-    await page.locator('[data-hs-hero="banquete"] .hs-pick').click();await framed(w=>w.heroPreview.section.dataset.hero==='banquete');await group('platos');
+    await page.locator('[data-hs-hero="banquete"] .hs-pick').click();await framed(w=>w.heroPreview.section.dataset.hero==='banquete');
+    /* el formulario se vuelve a pintar cuando llegan los textos de la animación. Si pasa a mitad de un clic, Playwright no ve el cambio en la casilla vieja y quita otro plato (29/12): se espera a que esté entero */
+    await F('t.0.title').waitFor({state:'attached',timeout:45000});await group('platos');
     const on=page.locator('.hs-form [data-hs^="dish."]:checked'),n=await on.count();assert.equal(n,8);
     for(let i=0;i<4;i++)await on.first().uncheck();
     assert.match(await page.locator('.hs-form [data-hs-group="platos"] [role=status]').textContent(),/Hacen falta 5/);
