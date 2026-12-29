@@ -9,13 +9,14 @@
      idempotent:true    repetir con el mismo job.key nunca crea dos tiques (garantizado por el TPV, no supuesto)
      find(key,{signal}) → externalId | null                    opcional: preguntar si ya lo tiene
    Sin `idempotent` y sin `find`, un envío dudoso NO se repite: lo decide una persona. */
-import {createHash} from 'node:crypto';
+import {createHash,timingSafeEqual} from 'node:crypto';
 import {moduleOn,readModules} from './encendido.mjs';
 import {build,jobKey,nextWait} from '../integrations/pos-out.mjs';
 
 export const outEnabled=(env=process.env,id)=>moduleOn('TPV_ENVIO_TEST',id,env);
-/* ¿lo tiene algún local? Con todo apagado, un cobro no hace ni una consulta de más */
-const outSomewhere=env=>moduleOn('TPV_ENVIO_TEST',null,env)||[...readModules(env.MODULES_BY_RESTAURANT).on.values()].some(m=>m.has('tpv-envio'));
+/* qué locales lo tienen: null = todos (ensayo); si no, los de la lista. Con ninguno, un cobro o una ronda no consultan nada */
+const outLocals=env=>moduleOn('TPV_ENVIO_TEST',null,env)?null:[...readModules(env.MODULES_BY_RESTAURANT).on].filter(([,m])=>m.has('tpv-envio')).map(([id])=>id);
+const outSomewhere=env=>outLocals(env)?.length!==0;
 
 /* ensayo: no sale de aquí ni emite ningún tique. Mismo pedido, mismo número */
 export const simulado={idempotent:true,test:true,async send(job){return {ok:true,externalId:'SIM-'+createHash('sha256').update(job.key).digest('hex').slice(0,8).toUpperCase()}}};
@@ -105,4 +106,41 @@ export function posOutService({rpc,restaurantId,adapters=usable(),callMs=5000}){
 export async function afterPayment(rpc,ref,opts={}){
   if(!outSomewhere(process.env))return null;
   const id=await rpc('pos_out_target',{p_ref:ref});return id&&outEnabled(process.env,id)?posOutService({rpc,restaurantId:id,callMs:3000,...opts}).drain({budgetMs:4000,max:2}):null;
+}
+
+/* La ronda: la llama un proceso programado (hoy, ninguno). Reintenta en cada local encendido y avisa al dueño por correo.
+   Un local que falla no para a los demás. Solo devuelve cuentas: ni locales, ni pedidos, ni correos. */
+export async function round({rpc,mail,env=process.env,now=()=>Date.now(),budgetMs=40000,service={}}){
+  const out={ok:true,status:200,locals:0,tried:0,alerts:0,failed:0};
+  if(!outSomewhere(env))return out;
+  const end=now()+budgetMs;
+  while(now()<end-8000){                          /* los que no quepan van los primeros en la siguiente */
+    const id=await rpc('pos_out_round',{p_only:outLocals(env)});if(!id)break;
+    out.locals++;
+    try{out.tried+=(await posOutService({rpc,restaurantId:id,...service}).drain({budgetMs:6000,max:10})).tried}catch{out.failed++}
+    try{const a=await rpc('pos_out_alert_claim',{p_restaurant:id});
+      if(a){const r=await mail({...a,restaurantId:id}).catch(()=>({ok:false}));if(r?.ok)out.alerts++;else{out.failed++;await rpc('pos_out_alert_undo',{p_restaurant:id,p_stamp:a.stamp})}}
+    }catch{out.failed++}
+  }
+  return out;
+}
+
+/* correo al dueño. Sin datos del cliente. No le dice que los pase a mano: los que esperan saldrán solos, y habría dos tiques */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+export function alertMail({restaurantId,name,items},baseUrl){
+  const n=items.length,wait=items.some(x=>x.waiting),look=items.some(x=>!x.waiting),euros=m=>(m/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+  const rows=items.slice(0,10).map(x=>[`${x.kind==='refund'?'Devolución del pedido':'Pedido'} ${x.ref} · ${euros(x.amountMinor)}`,x.waiting?'Sigue esperando al TPV':'Necesita que lo mires']);
+  const more=n>10?`Y ${n-10} más.`:'',link=baseUrl?`${baseUrl}/?cloud=1&restaurant=${encodeURIComponent(restaurantId)}`:'';
+  const say=['Son de tu web y no tenemos confirmado que estén en tu TPV.',...(wait?['Los que esperan se enviarán solos: no los pases a mano, o habrá dos tiques. Mira si tu TPV está encendido y con internet.']:[]),...(look?['Los que necesitan que los mires están en tu Studio, en «TPV del local».']:[])];
+  const title=n===1?'Un pedido sin confirmar en tu TPV':`${n} pedidos sin confirmar en tu TPV`;
+  return {subject:`${title} · ${String(name||'tu restaurante').replace(/[\r\n]+/g,' ').slice(0,80)}`,
+    text:[title,...rows.map(r=>`- ${r[0]}. ${r[1]}.`),more,...say,link&&`Abrir mi Studio: ${link}`].filter(Boolean).join('\n\n'),
+    html:`<div style="max-width:520px;margin:0 auto;padding:24px;background:#fffdf8;color:#1d1b17;font:16px/1.5 Arial,sans-serif"><h1 style="margin:0 0 16px;font:400 28px/1.2 Georgia,serif">${esc(title)}</h1><p style="margin:0 0 16px">${esc(say[0])}</p>`+
+      rows.map(r=>`<p style="margin:0;padding:14px 0;border-top:1px solid #cfc7b7"><strong>${esc(r[0])}</strong><br><span style="color:#5f594e">${r[1]}</span></p>`).join('')+(more?`<p style="margin:0;padding:14px 0;border-top:1px solid #cfc7b7">${more}</p>`:'')+
+      say.slice(1).map(x=>`<p style="margin:16px 0 0">${esc(x)}</p>`).join('')+(link?`<p style="margin:24px 0 0"><a href="${esc(link)}" style="display:inline-block;padding:13px 20px;background:#1d1b17;color:#fffdf8;text-decoration:none;font-weight:bold">Abrir mi Studio</a></p>`:'')+'</div>'};
+}
+/* clave del proceso programado, comparada sin dar pistas por el tiempo */
+export function roundKey(header,secret){
+  const h=x=>createHash('sha256').update(String(x)).digest();
+  return String(secret||'').length>=32&&timingSafeEqual(h(header||''),h('Bearer '+secret));
 }

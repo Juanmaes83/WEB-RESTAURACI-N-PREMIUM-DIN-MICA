@@ -1,7 +1,7 @@
 /* Envío al TPV: qué se manda (reglas puras). node tests/tpv-envio.mjs — datos ficticios. */
 import assert from 'node:assert/strict';
 import {build,buildSale,nextWait,jobKey,lineKey,ENVIO} from '../integrations/pos-out.mjs';
-import {outEnabled,simulado,usable} from '../server/pos-out.mjs';
+import {outEnabled,simulado,usable,alertMail,roundKey} from '../server/pos-out.mjs';
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const line=(id,qty,unitMinor,o={})=>({kind:'item',id,name:id.toUpperCase(),qty,unitMinor,totalMinor:qty*unitMinor,...o});
 const row=(lines,b={},o={})=>{const items=lines.reduce((s,l)=>s+l.totalMinor,0),d={deliveryMinor:0,discountMinor:0,...b};
@@ -46,4 +46,11 @@ await ok('dormido por defecto; en Producción solo el local de la lista, y allí
   assert.equal(outEnabled({}),false);assert.equal(outEnabled({TPV_ENVIO_TEST:'1',VERCEL_ENV:'production'}),false);assert.equal(outEnabled({TPV_ENVIO_TEST:'1',VERCEL_ENV:'preview'}),true);
   const a=await simulado.send({key:'R1'});assert.match(a.externalId,/^SIM-/);assert.deepEqual(await simulado.send({key:'R1'}),a);
 });
+await ok('correo al dueño: cuenta, no asusta, no lleva datos del cliente y escapa lo ajeno',()=>{
+  const x=(ref,waiting,o={})=>({ref,kind:'sale',amountMinor:2900,waiting,...o}),m=alertMail({restaurantId:'r1',name:'Casa <b>\r\nBcc: x',items:[x('R1',false),x('R2',true,{kind:'refund',amountMinor:500})]},'https://demo.invalid');
+  assert.match(m.subject,/^2 pedidos sin confirmar en tu TPV · Casa <b> Bcc: x$/);assert.match(m.text,/Devolución del pedido R2 · 5,00\s€\. Sigue esperando al TPV/);assert.match(m.text,/no los pases a mano, o habrá dos tiques/);assert.ok(m.html.includes('https://demo.invalid/?cloud=1&#38;restaurant=r1'));
+  const one=alertMail({restaurantId:'r1',items:[x('<i>',false)]});assert.equal(one.subject,'Un pedido sin confirmar en tu TPV · tu restaurante');assert.ok(!one.html.includes('<i>'));assert.ok(!one.text.includes('dos tiques'));
+  assert.match(alertMail({items:Array.from({length:14},(_,i)=>x('R'+i,true))}).text,/Y 4 más\./);
+});
+await ok('clave de la ronda: larga, exacta y obligatoria',()=>{const k='k'.repeat(32);assert.deepEqual([roundKey('Bearer '+k,k),roundKey(k,k),roundKey('Bearer '+k+'x',k),roundKey(undefined,k),roundKey('Bearer ',''),roundKey('Bearer undefined',undefined),roundKey('Bearer corta','corta')],[true,false,false,false,false,false,false])});
 console.log(`PASS envío al TPV (reglas) · ${n}/${n}`);
