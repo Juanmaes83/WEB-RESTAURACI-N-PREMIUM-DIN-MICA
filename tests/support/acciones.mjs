@@ -17,7 +17,7 @@ try{
   for(const id of [owner,editor,other,manager])await sql('insert into auth.users(id) values ($1)',[id]);
   await db.exec('alter table public.restaurant_projects disable trigger user; alter table public.restaurant_preview_publications disable trigger user');
   const locations=['local-a','local-b'].map(id=>({id,timezone:'Europe/Madrid'}));
-  const snapshot=JSON.stringify(model.normalize({config:{modules:{storefront:{locations,checkout:{promos:[{code:'MESA10',kind:'percent',percent:10}]}}}}}));
+  const snapshot=JSON.stringify(model.normalize({config:{modules:{storefront:{locations,checkout:{promos:[{code:'MESA10',kind:'percent',percent:10,maxUses:1}]}}}}}));
   for(const r of [R1,R2]){
     await sql("insert into public.restaurant_projects(id,owner_id,name,snapshot) values ($1,$2,'Ensayo',$3)",[r,owner,snapshot]);
     await sql('insert into public.restaurant_preview_publications(project_id,draft_version,snapshot) values ($1,7,$2)',[r,snapshot]);

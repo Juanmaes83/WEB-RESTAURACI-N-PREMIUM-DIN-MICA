@@ -127,6 +127,22 @@ try{
   await panel.getByRole('button',{name:/Cambio en otro equipo/}).click();
   await panel.getByText(/Revisión 6/).first().waitFor();
   console.log('PASS Studio → HTTP → PostgreSQL · teclado, copia, 503, 409, activar, cancelar, archivar y volver a abrir');
+  await click('Volver a la lista');
+  await create.click();
+  await p.evaluate(()=>RestaurantStudioConfig.patch({'modules.storefront.checkout':{taxPercent:10,promos:[{code:'OTRO',kind:'fixed',valueMinor:50}]}},{immediate:true}));
+  await field('codigo').fill(' mesa 10 ');
+  await panel.locator('summary').click();
+  await field('c25-value').fill('15');
+  await click('Añadir al borrador de la web');
+  await panel.getByText('Ya existe ese código.').waitFor();
+  await field('codigo').fill(' mesa 15 ');
+  await click('Añadir al borrador de la web');
+  await panel.getByText('Pendiente de publicar en la web.').waitFor();
+  const draft=await p.evaluate(()=>RestaurantStudioConfig.get('modules.storefront.checkout'));
+  assert.equal(draft.taxPercent,10);
+  assert.deepEqual(draft.promos.map(x=>x.code),['OTRO','MESA15']);
+  assert.equal(await panel.evaluate(el=>el.scrollWidth>el.clientWidth+1),false);
+  if(fotos)await p.screenshot({path:fotos+'/cupon-320.png'});
   assert.deepEqual(errors,[]);
   console.log('PASS Acciones · apagado, sesión, calendario, vídeo, doble montaje, 320 px y traducción');
 }finally{await browser.close();server.close();await close()}

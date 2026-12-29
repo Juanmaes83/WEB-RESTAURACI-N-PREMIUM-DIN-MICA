@@ -4,7 +4,7 @@ import {entornoAcciones} from './support/acciones.mjs';
 const {R1,R2,owner,editor,other,manager,sql,post,close}=await entornoAcciones();
 try{
   for(const role of ['anon','authenticated','service_role']){
-    for(const table of ['acciones','accion_versiones','accion_operaciones','accion_eventos']){
+    for(const table of ['acciones','accion_versiones','accion_operaciones','accion_eventos','accion_cupones']){
       const [r]=await sql("select relrowsecurity as rls,has_table_privilege($1,oid,'SELECT,INSERT,UPDATE,DELETE') as acceso from pg_class where relname=$2",[role,table]);
       assert.deepEqual(r,{rls:true,acceso:false});
     }

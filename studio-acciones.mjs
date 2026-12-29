@@ -1,3 +1,5 @@
+import {editorCupon} from './commerce/cupones-studio.mjs';
+import {codeOf} from './commerce/promotions.mjs';
 import {accionesAPI} from './acciones-api.mjs';
 // AR01 · Un único panel por Studio. La sesión queda en el cierre de la vista privada.
 export async function mount({token,projectId}){
@@ -45,23 +47,25 @@ function editor(host,I,request,first){
   const tipos={promo:'Promoción',sorteo:'Sorteo',concurso:'Concurso'};
   const estados={borrador:'Borrador',programada:'Programada',activa:'Activa',cerrada:'Cerrada',cancelada:'Cancelada',archivada:'Archivada'};
   const errores={hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
-    cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
+    reservado:'Código reservado para otra acción.',agotado:'Cupón agotado.',cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
     motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',
     sede:'Revisa la sede de la carta publicada.',zona:'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.',
     401:'Vuelve a iniciar sesión.',403:'No tienes permiso para esta operación.',404:'Acción no disponible.',
     409:'Hay cambios. Copia tu texto antes de recargar.',503:'Sin respuesta. Repite la operación sin cambiar el formulario.'};
   const nombres={titulo:'Título',inicio:'Inicio',fin:'Fin exclusivo',bases:'Bases',reglas:'Reglas',premio:'Premio',criterios:'Criterios del jurado',
-    unidades:'Unidades',suplentes:'Suplentes',plazoHoras:'Horas para reclamar',codigo:'Código publicado',motivo:'Motivo de cancelación'};
+    unidades:'Unidades',suplentes:'Suplentes',plazoHoras:'Horas para reclamar',codigo:'Código del cupón',motivo:'Motivo de cancelación'};
   I.add({
+    'Código reservado para otra acción.':'Code reserved for another action.','Cupón agotado.':'Coupon exhausted.',
+    'Comprobar cupón':'Check coupon','Cupón publicado y comprobado.':'Published coupon verified.',
     'Promoción':'Promotion','Sorteo':'Giveaway','Concurso':'Contest','Borrador':'Draft','Programada':'Scheduled',
     'Activa':'Active','Cerrada':'Closed','Cancelada':'Cancelled','Archivada':'Archived',
     'Título':'Title','Tipo':'Type','Sede':'Location','Inicio':'Start','Fin exclusivo':'End (exclusive)','Bases':'Terms',
     'Reglas':'Rules','Premio':'Prize','Criterios del jurado':'Judging criteria','Unidades':'Units','Suplentes':'Alternates',
-    'Horas para reclamar':'Hours to claim','Código publicado':'Published code','Motivo de cancelación':'Cancellation reason',
+    'Horas para reclamar':'Hours to claim','Código del cupón':'Coupon code','Motivo de cancelación':'Cancellation reason',
     'Guardar borrador':'Save draft','Activar en ensayo':'Activate in test mode','Cancelar acción':'Cancel action','Archivar':'Archive',
     'Volver a la lista':'Back to list','Recargar versión guardada':'Reload saved version','Ver más':'Show more','Actualizar':'Refresh',
     'Acción guardada.':'Action saved.','Revisión':'Revision','Completa los campos para activar.':'Fill in all fields to activate.',
-    'Ensayo privado. No se publica nada ni se cambia la carta.':'Private test. Nothing is posted and the menu stays unchanged.',
+    'Ensayo privado. Los cambios en la web requieren publicación aparte.':'Private test. Website changes require separate publication.',
     'Para guardar basta con el título y la sede. Usa la hora local con su desplazamiento.':'A title and location are enough to save. Use local time with its offset.',
     'Cancelar aquí no retira el cupón de la carta.':'Cancelling here does not remove the coupon from the menu.',
     'Descartar los cambios sin guardar':'Discard unsaved changes',
@@ -86,6 +90,8 @@ function editor(host,I,request,first){
     #studio .fs-acciones :is(input,textarea,button,select){min-height:44px;width:100%;min-width:0;box-sizing:border-box;border:1px solid #867c6d;background:#fffdf8;color:#211e18;padding:10px;font:inherit;border-radius:6px;white-space:normal}
     #studio .fs-acciones label{gap:6px;color:#332f29;font:600 15px/1.4 system-ui;text-transform:none;letter-spacing:normal}
     #studio .fs-acciones label :is(input,textarea,select){font:400 16px/1.4 system-ui;text-transform:none;letter-spacing:normal}
+    #studio .fs-acciones summary{min-height:44px;cursor:pointer}
+    #studio .fs-acciones details{min-width:0}
     #studio .fs-acciones p{margin:4px 0}
     @media(min-width:1051px){
       #studio .fs-acciones form{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -101,7 +107,7 @@ function editor(host,I,request,first){
     #studio .fs-acciones [role=status]{background:#fff0ce;padding:12px}
   `});
   const box=el('fieldset'),notice=el('p',{role:'status',tabIndex:-1});
-  host.append(style,label('p','Ensayo privado. No se publica nada ni se cambia la carta.'),notice,box);
+  host.append(style,label('p','Ensayo privado. Los cambios en la web requieren publicación aparte.'),notice,box);
   let page=first,dirty=false;
   const site=id=>page.sedes.find(s=>s.id===id);
   const translate=()=>{for(const n of host.querySelectorAll('*'))if(n.langKey)n.textContent=t(n.langKey)};
@@ -121,6 +127,7 @@ function editor(host,I,request,first){
       message(errores[r.reason]||errores[r.status]||nombres[r.reason]||'Completa los campos para activar.');
       return;
     }
+    if(op==='comprobarCupon')return message('Cupón publicado y comprobado.');
     if(op==='listar'){
       if(fields.cursor)r.items=[...page.items,...r.items];
       page=r;
@@ -178,11 +185,20 @@ function editor(host,I,request,first){
     for(const k of ['inicio','fin'])field(k,nombres[k],el('input',{placeholder:'2027-01-05T12:00+01:00',maxLength:25}));
     for(const [k,maxLength] of [['bases',4000],['reglas',2000],['criterios',1000]])field(k,nombres[k],el('textarea',{maxLength}));
     field('codigo',nombres.codigo,el('input',{maxLength:64}));
+    const coupons=editable?editorCupon({I,el,label,button,where,code:controls.codigo,published:page.promos||[],message}):null;
+    if(coupons)f.append(coupons);
+    if(a.condiciones){
+      const p=a.condiciones;
+      const summary=el('p');
+      summary.append(p.code+' · '+(p.kind==='fixed'?p.valueMinor/100+' €':p.percent+' %')+' · '+(p.from||'…')+' → '+(p.until||'…'));
+      groups.codigo.append(summary);
+    }
     field('premio',nombres.premio,el('input',{maxLength:240}));
     for(const [k,value] of [['unidades',1],['suplentes',0],['plazoHoras',48]]){
       field(k,nombres[k],el('input',{type:'number',min:k==='suplentes'?0:1,max:k==='plazoHoras'?8760:1000,value}));
     }
     function update(){
+      if(coupons)coupons.disabled=coupons.hidden=kind.value!=='promo';
       for(const k of ['premio','unidades','suplentes','plazoHoras','criterios','codigo']){
         groups[k].hidden=k==='codigo'?kind.value!=='promo':k==='criterios'?kind.value!=='concurso':kind.value==='promo';
         controls[k].disabled=!editable||groups[k].hidden;
@@ -198,12 +214,17 @@ function editor(host,I,request,first){
         if(k==='motivo'||groups[k].hidden)continue;
         datos[k]=v.type==='number'?(v.value===''?null:v.valueAsNumber):v.value;
       }
+      if(datos.tipo==='promo'&&datos.codigo){
+        const draft=window.RestaurantStudioConfig.get('modules.storefront.checkout.promos')||[];
+        datos.condiciones=draft.find(p=>codeOf(p.code)===codeOf(datos.codigo));
+      }
       run(saved?'guardar':'crear',{...(saved?ref:{}),datos});
     };
     if(editable)f.append(label('button','Guardar borrador',{type:'submit',className:'ar-main'}));
     if(saved){
       const manage=site(a.locationId)?.gestionar;
       const activate=button('Activar en ensayo',()=>run('activar',ref));
+      if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
       if(manage&&editable)f.append(activate);
       if(manage&&['cancelada','cerrada'].includes(a.estado))f.append(button('Archivar',()=>run('archivar',ref)));
       if(manage&&!['archivada','cancelada'].includes(a.estado)){
