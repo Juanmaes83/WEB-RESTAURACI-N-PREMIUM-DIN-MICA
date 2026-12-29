@@ -14,10 +14,11 @@ import {resolverSorteo} from './acciones-sorteo.mjs';
 import {candidaturas,evaluar,fallar,juradoVigente,equipoElegible} from './acciones-jurado.mjs';
 import {adjuntarObra,firmarObras,obrasStudio} from './acciones-medios.mjs';
 import {informe} from './acciones-informe.mjs';
+import {juegoPublico,esInstantaneo,respuestasValidas} from '../commerce/acciones-juego.mjs';
 import {gestionarPremio,entregarPremio} from './acciones-entrega.mjs';
 const permisos={entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
-export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,almacen=null,ahora=Date.now()}){
+export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,juegoOn=false,almacen=null,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
   const {restaurantId,op,accionId,revision,clave,cursor,datos={}}=body;
   if(typeof op!=='string'||!Object.hasOwn(permisos,op))return error(422,'op');
@@ -62,7 +63,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
     const result=await call({op,cursor});
     if(!result.ok)return result;
     const equipo=revisionOn?await equipoElegible({rpc,restaurantId,user,sedes}):[];
-    return {...result,mesas,equipo,fotosOn,referidosOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
+    return {...result,mesas,equipo,fotosOn,referidosOn,juegoOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
   }
   const before=op==='crear'?null:await call({op:'ver',accionId});
   if(before&&!before.ok)return before;
@@ -131,6 +132,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
     if(!fichaOn&&(source.ficha!=null||before?.resultado?.ficha))return error(409,'fichaApagada');
     if(!fotosOn&&(source.formato==='foto'||before?.resultado?.formato==='foto'))return error(409,'fotosApagadas');
     if(!referidosOn&&(source.referidos!=null||before?.resultado?.referidos))return error(409,'referidosApagados');
+    if(!juegoOn&&(source.juego!=null||before?.resultado?.juego))return error(409,'juegoApagado');
     const valid=validarAccion({...source,locationId,zona:site.timezone},ahora,{activar:op==='activar',promos});
     // Una activación ya confirmada puede repetirse incluso tras vencer la oferta.
     if(!valid.ok&&op!=='activar')return error(422,valid.reason);
@@ -166,23 +168,33 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
 }
 
 // AR07. No entrar en Clientes ni en el Club. La identidad procede solo de la sesión.
-export async function participar({rpc,body,user,almacen=null}){
+export async function participar({rpc,body,user,almacen=null,juegoOn=false}){
   if(!identificador(user?.id))return error(401,'session');
   if(user.emailVerified!==true||!user.email)return error(403,'email-unverified');
   const {restaurantId,slug,version,aceptaBases,clave}=body;
   if(!identificador(restaurantId)||!identificador(slug))return error(404,'accion');
-  const respuesta=typeof body.respuesta==='string'?body.respuesta.normalize('NFC').trim():'';
+  let respuesta=typeof body.respuesta==='string'?body.respuesta.normalize('NFC').trim():'';
+  const conJuego=body.respuestas!=null||body.jugar===true;
   if(!Number.isSafeInteger(version)||version<1||aceptaBases!==true||
-    typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave)||!respuesta||[...respuesta].length>500||
+    typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave)||(!respuesta&&!conJuego)||[...respuesta].length>500||
     /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff]/u.test(respuesta))return error(422,'datos');
   const ref={p_restaurant:restaurantId,p_slug:slug};
   const v=await rpc('acciones_ficha',ref);
   const a=v?.datos;
   if(!a?.ficha||a.tipo==='promo'||!validarFicha(a,true))return error(404,'accion');
+  const modo=a.juego?.modo;
+  if(modo&&!juegoOn)return error(404,'accion');
+  if((modo==='cuestionario')!==(body.respuestas!=null)||esInstantaneo(a)!==(body.jugar===true))return error(422,'datos');
+  // Con cuestionario se guardan las opciones elegidas. Con ruleta o rasca no hay nada que escribir.
+  if(modo==='cuestionario'){
+    if(!respuestasValidas(a.juego,body.respuestas))return error(422,'datos');
+    respuesta=body.respuestas.map(x=>x+1).join(' · ');
+  }else if(body.jugar)respuesta=modo;
   const {publication}=await rpc('quotes_context',{p_restaurant:restaurantId});
   if(!publication||!pricingFromSnapshot(publication.snapshot).sites.some(s=>s.id===a.locationId&&s.timezone===a.zona))
     return error(404,'accion');
   const input={version,aceptaBases,clave,respuesta,...origenSeguro(body.origen),sede:a.locationId,zona:a.zona,carta:publication.version};
+  if(modo==='cuestionario')input.respuestas=body.respuestas;
   let foto;
   if(a.formato==='foto'){
     if(!almacen)return error(404,'accion');
@@ -193,7 +205,7 @@ export async function participar({rpc,body,user,almacen=null}){
   const r=await rpc('acciones_participar',{...ref,p_user:user.id,p_input:input});
   if(!r.ok)return error(r.status,r.reason);
   await foto?.terminar();
-  return {status:r.status,ok:true,entradaId:r.entradaId,estado:r.estado,fecha:r.fecha};
+  return {status:r.status,ok:true,entradaId:r.entradaId,estado:r.estado,fecha:r.fecha,...(r.minimo?{aciertos:r.aciertos,minimo:r.minimo}:{})};
 }
 
 // Proyección pública explícita. Ni la fila privada ni el proyecto viajan en la respuesta.
@@ -225,6 +237,7 @@ export async function accionFicha({rpc,body,ahora=Date.now(),registrar=true}){
     ficha.unidades=a.unidades;
     ficha.plazoHoras=a.plazoHoras;
     if(a.referidos)ficha.referidos=a.referidos;
+    if(a.juego)ficha.juego=juegoPublico(a.juego);
     if(a.tipo==='concurso'){
       ficha.criterios=a.criterios;
       // Quién juzga es privado. Cuántas personas y con qué pesos forma parte de las bases.

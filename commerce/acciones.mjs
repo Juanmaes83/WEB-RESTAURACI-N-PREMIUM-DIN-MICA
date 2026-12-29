@@ -4,6 +4,7 @@ import {validarFicha} from './acciones-ficha.mjs';
 import {validarJurado} from './acciones-jurado.mjs';
 import {validarFormato} from './acciones-imagen.mjs';
 import {validarReferidos} from './acciones-referidos.mjs';
+import {validarJuego} from './acciones-juego.mjs';
 import {codeOf} from './promotions.mjs';
 
 export const tipos=['promo','sorteo','concurso'];
@@ -26,6 +27,10 @@ export function validarAccion(datos,ahora,{activar=false,promos=[]}={}){
   const {tipo,locationId,zona}=datos;
   if(!text(locationId)||!validTimezone(zona))return fail('sede');
   const a={tipo,locationId,zona};
+  const juego=tipo==='sorteo'?validarJuego(datos.juego):{};
+  if(!juego)return fail('juego');
+  // En ruleta y rasca, el premio y las unidades salen de sus existencias.
+  if(juego.unidades)datos={...datos,...juego};
   const fields={titulo:120,inicio:25,fin:25,bases:4000,reglas:2000};
   if(tipo==='promo')fields.codigo=64;
   else{
@@ -57,7 +62,12 @@ export function validarAccion(datos,ahora,{activar=false,promos=[]}={}){
     if(!referidos)return fail('referidos');
     Object.assign(a,referidos);
     // La invitación vive en la página pública y la acepta una cuenta verificada.
-    if(activar&&a.referidos&&!datos.ficha)return fail('ficha');
+    if(juego.juego)a.juego=juego.juego;
+    const instantaneo=!!juego.unidades;
+    // Sin sorteo posterior, una entrada adicional no tendría efecto.
+    if(a.referidos&&instantaneo)return fail('referidos');
+    if(a.juego?.modo==='ponderado'&&!a.referidos)return fail('ponderado');
+    if(activar&&(a.referidos||a.juego)&&!datos.ficha)return fail('ficha');
   }
   if(datos.ficha!=null){
     if(typeof datos.ficha!=='object'||Array.isArray(datos.ficha))return fail('ficha');

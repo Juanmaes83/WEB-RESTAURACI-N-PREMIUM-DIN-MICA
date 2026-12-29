@@ -1,4 +1,5 @@
 // AR13 · Resultados de una acción: del enlace a la entrega y del cupón a la venta neta.
+import {resumenJuego} from './studio-acciones-juego.mjs';
 import {resumenReferidos} from './studio-acciones-referidos.mjs';
 const idiomas={
   'Resultados':'Results','Ver resultados':'See results','Actualizar resultados':'Refresh results','Calculando…':'Working…',
@@ -109,6 +110,7 @@ export function informeStudio(I,request,a){
     if(!datos.conFicha)partes.push(cifras([['Visitas',null]]),tr('p','La acción no tiene ficha pública, así que las visitas no se miden.',{className:'ar-nota'}));
     if(importadas.length)partes.push(apartado('Importadas de redes'),...importadas.sort(orden).map(f=>bloque(nombre(f.origen),f)),
       tr('p','No pasaron por un enlace. No tienen visitas que comparar.',{className:'ar-nota'}));
+    if(datos.juego)partes.push(...resumenJuego(I,datos.juego,{apartado,cifras,el}));
     if(datos.referidos)partes.push(...resumenReferidos(I,datos.referidos,{apartado,cifras,tr}));
     if(datos.motivos.length)partes.push(apartado('Entradas que no son válidas'),el('ul',{className:'ar-motivos'},...datos.motivos.map(m=>el('li',{},
       el('span',{},tr('span',estados[m.estado]||m.estado),...(fijos[m.motivo]?[' · ',tr('span',fijos[m.motivo])]:m.motivo?[' · '+m.motivo]:[])),

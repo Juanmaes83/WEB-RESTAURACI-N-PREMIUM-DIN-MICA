@@ -77,6 +77,7 @@ async function page(req,res,{sitePage},id){
 const accionesOn=id=>moduleOn('PUBLICAR_REDES_TEST',id)&&moduleOn('ACCIONES_TEST',id);
 const fichaOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FICHA_TEST',id);
 const participarOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_PARTICIPAR_TEST',id);
+const juegoOn=id=>participarOn(id)&&moduleOn('ACCIONES_JUEGO_TEST',id);
 const referidosOn=id=>participarOn(id)&&moduleOn('ACCIONES_REFERIDOS_TEST',id);
 const almacenDe=async id=>participarOn(id)&&moduleOn('ACCIONES_FOTOS_TEST',id)?almacenFactory():null;
 const accionDesconocida={status:422,ok:false,reason:'action'};
@@ -95,7 +96,7 @@ export async function quotes(req,res){
       const {accionFicha}=await import('./acciones.mjs');
       const result=await accionFicha(p);
       if(result.ok&&result.ficha.tipo!=='promo'&&participarOn(p.body.restaurantId))
-        result.participar=!result.ficha.formato||!!await almacenDe(p.body.restaurantId);
+        result.participar=result.ficha.juego?juegoOn(p.body.restaurantId):!result.ficha.formato||!!await almacenDe(p.body.restaurantId);
       if(result.ok&&result.ficha.referidos&&referidosOn(p.body.restaurantId))result.referidos=true;
       return send(res,result);
     }
@@ -256,7 +257,7 @@ export async function orders(req,res){
     try{
       const {participar}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await participar({...p,user,almacen:await almacenDe(p.body.restaurantId)}));
+      return send(res,await participar({...p,user,juegoOn:juegoOn(p.body.restaurantId),almacen:await almacenDe(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
   if(p.body.action==='acciones-obra'){
@@ -276,6 +277,14 @@ export async function orders(req,res){
       return send(res,await invitacion({...p,user}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
+  if(p.body.action==='acciones-jugar'){
+    if(!juegoOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+    try{
+      const {jugar}=await import('./acciones-juego.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await jugar({...p,user}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
   if(p.body.action==='acciones-premio'){
     if(!participarOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
     try{
@@ -289,7 +298,7 @@ export async function orders(req,res){
     try{
       const {accionesStudio}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId),referidosOn:referidosOn(p.body.restaurantId),almacen:await almacenDe(p.body.restaurantId)}));
+      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId),referidosOn:referidosOn(p.body.restaurantId),juegoOn:juegoOn(p.body.restaurantId),almacen:await almacenDe(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
   if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);

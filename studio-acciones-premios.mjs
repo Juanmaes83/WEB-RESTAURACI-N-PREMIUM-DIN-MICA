@@ -63,7 +63,7 @@ export function premiosStudio(I,request,a,sede,lista,recargar){
   for(const p of lista){
     const vencida=p.vencida,abierta=p.estado==='adjudicada'&&a.estado==='cerrada';
     const [chip,clase]=p.estado==='entregada'?['Entregado','ar-ok']:p.estado==='sin_adjudicar'?['Sin adjudicar','ar-mal']:vencida?['Plazo vencido','ar-mal']:['Por entregar',''];
-    const nombre=el('strong',{},tr('span','Premio'),' '+p.plaza);
+    const nombre=el('strong',{},tr('span','Premio'),' '+p.plaza+(p.premio?' · '+p.premio:''));
     const card=el('article',{className:'ar-list ar-premio'},el('header',{},nombre,tr('span',chip,{className:'ar-chip '+clase})));
     if(p.entrada){
       const quien=p.entrada.alias?el('strong',{textContent:p.entrada.alias}):p.entrada.fuente==='formulario'?tr('strong','Formulario de la web'):el('strong',{textContent:p.entrada.fuente});

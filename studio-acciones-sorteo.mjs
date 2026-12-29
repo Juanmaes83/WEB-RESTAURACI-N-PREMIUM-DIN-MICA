@@ -8,7 +8,7 @@ const idiomas={
   'Después no podrás importar, moderar ni admitir más participantes. No se puede deshacer.':'You will not be able to import, moderate or accept entries afterwards. This cannot be undone.',
   'Sí, cerrar la lista':'Yes, close the list','Volver':'Go back','Realizar el sorteo':'Run the draw',
   'El sorteo se hace una sola vez en el servidor y su resultado es definitivo.':'The draw runs once on the server and its result is final.',
-  'Sí, sortear ahora':'Yes, draw now','Participantes válidos':'Valid entries','Premios':'Prizes','Suplentes previstos':'Alternates planned',
+  'Sí, sortear ahora':'Yes, draw now','Participantes válidos':'Valid entries','Oportunidades en total':'Total chances','Premios':'Prizes','Suplentes previstos':'Alternates planned',
   'No hay participantes suficientes para los premios y suplentes previstos.':'There are not enough entries for the planned prizes and alternates.',
   'No se asignan premios. Cancela la acción más abajo e indica el motivo.':'No prizes are assigned. Cancel the action below and give the reason.',
   'Acta del jurado':'Jury record','Fallo emitido':'Decision issued','Emitió el fallo':'Issued by','Personas del jurado':'Jury members',
@@ -101,7 +101,7 @@ export function cierreYSorteo(I,request,a,acta,recargar,equipo=[]){
     for(const [key,valor] of pares)dl.append(el('div',{},tr('dt',key),el('dd',{textContent:valor})));
     return dl;
   };
-  if(acta)main.append(cifras([['Participantes válidos',acta.total],['Premios',acta.unidades],['Suplentes previstos',acta.suplentes]]));
+  if(acta)main.append(cifras([['Participantes válidos',acta.total],...(acta.oportunidades?[['Oportunidades en total',acta.oportunidades]]:[]),['Premios',acta.unidades],['Suplentes previstos',acta.suplentes]]));
   if(!acta){
     main.append(tr('p','Antes de cerrar, termina las importaciones y resuelve las entradas en revisión.'),notice,actions);
     ofrecer();
@@ -143,7 +143,7 @@ export function cierreYSorteo(I,request,a,acta,recargar,equipo=[]){
     if(fallo)main.append(btn('Descargar acta',()=>{
       const t=I.t,linea=(x,i)=>`  ${i+1}. ${x.id}`;
       const texto=[t(nombreActa),a.titulo,`${t('Identificador')}: ${a.id}`,'',
-        `${t('Participantes válidos')}: ${acta.total}`,...datos.map(([k,v])=>`${t(k)}: ${v}`),'',
+        `${t('Participantes válidos')}: ${acta.total}`,...(acta.oportunidades?[`${t('Oportunidades en total')}: ${acta.oportunidades}`]:[]),...datos.map(([k,v])=>`${t(k)}: ${v}`),'',
         t('Ganadores'),...fallo.titulares.map(linea),...(fallo.reservas.length?['',t('Suplentes por orden'),...fallo.reservas.map(linea)]:[]),'',
         t('Resultado privado del ensayo. Food Studio no envía avisos.'),''].join('\n');
       const url=URL.createObjectURL(new Blob([texto],{type:'text/plain;charset=utf-8'}));

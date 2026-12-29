@@ -1,5 +1,6 @@
-// AR09 · El azar vive solo aquí. La base de datos fija la lista antes y el resultado después.
+// AR09 · El azar vive en el servidor: aquí y en acciones-juego. La base de datos fija la lista antes y el resultado después.
 import {randomInt} from 'node:crypto';
+import {elegirPonderado,PONDERADO} from './acciones-juego.mjs';
 
 export const ALGORITMO='fisher-yates-parcial/randomInt/v1';
 
@@ -20,5 +21,6 @@ export function elegir(ids,unidades,suplentes,azar=randomInt){
 export async function resolverSorteo(paso){
   const lista=await paso();
   if(!lista.candidatos)return lista;
+  if(lista.pesos)return paso({algoritmo:PONDERADO,...elegirPonderado(lista.candidatos,lista.pesos,lista.unidades,lista.suplentes)});
   return paso({algoritmo:ALGORITMO,...elegir(lista.candidatos,lista.unidades,lista.suplentes)});
 }
