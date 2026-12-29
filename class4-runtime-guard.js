@@ -218,6 +218,7 @@
     if(cfg('modules.cartaPop.enabled')===true)loadCartaPop();
     if(cfg('modules.katana.enabled')===true)loadKatana();
     if(cfg('modules.cartaPantalla.enabled')===true)loadFullMenu();
+    if(cfg('modules.casaAbierta.enabled')===true)loadOpenHouse();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
     if(Object.values(cfg('modules.momentos')||{}).some(p=>p?.enabled===true))loadMomentos();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
@@ -674,6 +675,23 @@
     await script('carta-pantalla-studio.js','fullMenuStudioRuntime');
   })().catch(()=>{fullMenuStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadFullMenuStudio()},true);
+
+  /* La casa abierta (29/12, lote L): el local desde arriba, sala a sala. DORMIDA. Sin `modules.casaAbierta.enabled` no se descarga nada; con él, o al abrir
+     el Studio, solo si casa-abierta-status responde encendido (CASA_ABIERTA_TEST, nunca en Producción). En localhost no se pregunta. Ver docs/LA-CASA-ABIERTA.md */
+  let openHousePromise=null,openHouseStudioPromise=null;
+  const loadOpenHouse=()=>openHousePromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'casa-abierta-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return false;
+    await script('casa-abierta-web.js','openHouseRuntime');return true;
+  })().catch(e=>{openHousePromise=null;console.error('[progressive] casa abierta',e);return false});
+  const loadOpenHouseStudio=()=>openHouseStudioPromise??=(async()=>{
+    if(!await loadOpenHouse())return;
+    await window.RestaurantCasaAbiertaWeb.files();
+    await script('casa-abierta-studio.js','openHouseStudioRuntime');
+  })().catch(()=>{openHouseStudioPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadOpenHouseStudio()},true);
 
   /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda
      está elegida en Recuerdos o se abre el Studio, y solo si entrada-status responde encendido (ENTRADA_CUERDA_TEST, nunca en

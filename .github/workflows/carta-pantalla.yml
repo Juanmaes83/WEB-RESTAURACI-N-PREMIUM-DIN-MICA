@@ -75,7 +75,9 @@ jobs:
         if: matrix.archivo != 'carta-pantalla'
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
-          npx playwright install --with-deps ${{ matrix.motor }}
+          npx playwright install ${{ matrix.motor }}
+          # en Chromium las bibliotecas ya vienen en la máquina: si la réplica de Ubuntu va lenta (29/12), no se espera
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
       - name: Carta a pantalla completa · con recursos locales
         env:
           MOTOR: ${{ matrix.motor }}
