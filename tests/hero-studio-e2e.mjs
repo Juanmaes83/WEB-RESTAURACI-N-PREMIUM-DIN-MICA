@@ -47,6 +47,7 @@ async function open({viewport={width:1440,height:900},enabled=true,fail=false,re
   page.on('pageerror',e=>errors.push(String(e)));
   page.on('console',m=>{if(m.type()==='error'&&!/favicon/.test(m.text()))errors.push(m.text())});
   page.on('dialog',d=>d.accept().catch(()=>{}));
+  const vuelo=new Map();page.on('request',r=>vuelo.set(r,Date.now()));for(const x of ['requestfinished','requestfailed'])page.on(x,r=>vuelo.delete(r));page.enVuelo=()=>[...vuelo].map(([r,t])=>`${r.url().split('/').pop()} ${Math.round((Date.now()-t)/1000)} s`);
   page.on('request',r=>requests.push(new URL(r.url()).pathname.replace(/^\//,'')));
   await ctx.route('**/api/quotes',route=>{
     const body=JSON.parse(route.request().postData()||'{}');statusCalls.push(body.action);
@@ -342,7 +343,9 @@ if(part('personaliza')){
   await openStudioTab(page);
   const F=k=>page.locator(`.hs-form [data-hs="${k}"]`),group=async id=>{const d=page.locator(`.hs-form [data-hs-group="${id}"]`);if(!await d.evaluate(n=>n.open))await d.locator('summary').click();return d};
   const custom=k=>cfg(page,'modules.heroPortada').then(v=>v.custom?.[k]);
-  const framed=(fn,arg)=>page.waitForFunction(({fn,arg})=>{const w=document.querySelector('.hs-stage iframe')?.contentWindow;return !!w?.heroPreview?.instance&&new Function('w','arg','return ('+fn+')(w,arg)')(w,arg)},{fn:String(fn),arg},{timeout:45000});
+  const framed=(fn,arg)=>page.waitForFunction(({fn,arg})=>{const w=document.querySelector('.hs-stage iframe')?.contentWindow;return !!w?.heroPreview?.instance&&new Function('w','arg','return ('+fn+')(w,arg)')(w,arg)},{fn:String(fn),arg},{timeout:45000}).catch(async e=>{   /* si no llega, que diga en qué estaba: un «Timeout» solo no enseña nada */
+    const estado=await page.evaluate(()=>{const f=document.querySelector('.hs-stage iframe'),w=f?.contentWindow,b=f?.getBoundingClientRect(),m=w?.heroPreview;return {elegido:window.RestaurantStudioConfig.get('modules.heroPortada'),caja:b&&[b.x,b.y,b.width,b.height].map(Math.round),marcados:document.querySelectorAll('.hs-form [data-hs^="dish."]:checked').length,pagina:w?.document.readyState,html:{...w?.document.documentElement.dataset},hero:m?.section?.dataset?.hero,montado:!!m?.instance,platos:m?.opts?.media?.dishes?.length,recursos:w?.performance.getEntriesByType('resource').slice(-4).map(r=>r.name.split('/').pop()+' '+Math.round(r.duration))}}).catch(x=>String(x));
+    throw new Error(`${e.message} · ${JSON.stringify(estado)} · en vuelo: ${JSON.stringify(page.enVuelo().slice(-12))} · ${JSON.stringify(errors)}`)});
   await F('t.0.title').waitFor({timeout:45000});
   await ok('textos · cada campo enseña el original y, al escribir, cambia en la vista previa sin guardar ni volver a cargar',async()=>{
     assert.match(await F('t.0.kicker').getAttribute('placeholder'),/Asador DEMO/);
@@ -414,6 +417,12 @@ if(part('personaliza')){
     await page.locator('.hs-form [data-hs^="dish."]:not(:checked)').first().check();
     await framed(w=>w.heroPreview.opts.media.dishes.length===6);assert.equal(colgadas,1,'la primera se quedó colgada');
     await ctx.unroute('**/hero-portada.js',cuelga);
+    await page.locator('.hs-form [data-hs^="dish."]:checked').first().uncheck();await framed(w=>w.heroPreview.opts.media.dishes.length===5);
+  });
+  await ok('banquete · se monta aunque el navegador no llegue a preparar las fotos (marco que no se está pintando)',async()=>{
+    const s=await ctx.addInitScript(()=>{if(window!==parent)HTMLImageElement.prototype.decode=()=>new Promise(()=>{})});
+    await page.locator('.hs-form [data-hs^="dish."]:not(:checked)').first().check();await framed(w=>w.heroPreview.opts.media.dishes.length===6);
+    assert.equal(await page.evaluate(()=>String(document.querySelector('.hs-stage iframe').contentWindow.HTMLImageElement.prototype.decode).includes('Promise')),true,'el decode() colgado estaba puesto');
     await page.locator('.hs-form [data-hs^="dish."]:checked').first().uncheck();await framed(w=>w.heroPreview.opts.media.dishes.length===5);
   });
   await ok('fotos · la sala del fondo puede ser la de Media, y se dice si es de la plantilla',async()=>{
