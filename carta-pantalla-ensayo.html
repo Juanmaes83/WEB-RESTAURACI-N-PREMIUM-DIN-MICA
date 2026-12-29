@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La carta a pantalla completa · ensayo</title>
+<link rel="stylesheet" href="./carta-pantalla.css">
+<style>*{box-sizing:border-box}:root{--font-display:"Bricolage Grotesque","Franklin Gothic Medium","Arial Narrow",system-ui,sans-serif}body{margin:0;background:#f2efe8;color:#1b120a;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}#gate{padding:24px;margin:0}
+.banda{padding:clamp(40px,9vh,110px) clamp(16px,4vw,64px)}.banda h1,.banda h2{font:700 clamp(2.2rem,6vw,5rem)/1 var(--font-display);letter-spacing:-.02em;margin:0 0 12px;max-width:14ch}#pie{min-height:70vh}.banda p{max-width:56ch;margin:0 0 18px}.idiomas{margin:0 0 26px!important}
+#bolsa{position:fixed;z-index:6;left:50%;bottom:14px;translate:-50% 0;margin:0;padding:12px 18px;background:#1b120a;color:#fff8ec;font-weight:600;max-width:calc(100vw - 24px)}#bolsa[hidden]{display:none}</style>
+</head>
+<body>
+<!-- Ensayo con un local INVENTADO (29/12/2026). Dentro del Studio lee la carta del proyecto abierto. DORMIDO: solo si carta-pantalla-status responde encendido (CARTA_PANTALLA_TEST, nunca en Producción).
+     ?tono=familia|marca|noche|claro · ?acento=c0392b · ?lang=en · #plato-<id>. Nada de lo que se pulsa aquí envía pedidos ni datos. -->
+<p id="gate" role="status">…</p>
+<main hidden><section class="banda" id="antes"><div id="lang"></div><h1>Mercado Sur</h1><p data-t="Cocina de calle, plato a plato. Baja y pasa de uno en uno."></p></section><div id="aqui"></div><section class="banda" id="pie"><h2 data-t="Aquí sigue la web del local"></h2><p data-t="Ensayo con un local inventado. Las fotos son de la biblioteca de la plataforma, y los dos clips, renders propios."></p></section></main>
+<p id="bolsa" role="status" hidden></p>
+<script src="./dos-idiomas.js"></script><script src="./carta-pop.js"></script><script src="./paso-a-paso.js"></script><script src="./carta-pantalla.js"></script>
+<script>
+(async()=>{
+  const I=RestaurantIdiomas,t=I.t,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search);
+  I.add({'Esta página no está disponible.':'This page is not available.','Aquí sigue la web del local':'The restaurant’s website goes on here','Cocina de calle, plato a plato. Baja y pasa de uno en uno.':'Street food, dish by dish. Scroll down and go one at a time.','Ensayo con un local inventado. Las fotos son de la biblioteca de la plataforma, y los dos clips, renders propios.':'Rehearsal with an invented place. The photos come from the platform library, and the two clips are our own renders.','En la bolsa: {n} · {t}. Es un ensayo, no se envía nada.':'In the bag: {n} · {t}. This is a rehearsal, nothing is sent.'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'carta-pantalla-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+  if(!on){const s=()=>{$('#gate').textContent=t('Esta página no está disponible.')};$('main').remove();s();I.onChange(s);root.dataset.cartaPantalla='off';return}
+  let S=null;try{S=window.parent!==window&&window.parent.RestaurantStudioConfig?window.parent:null}catch{}
+  const e=()=>I.lang()==='en'?1:0,L='assets/biblioteca/',D=(id,cat,name,price,short,al,image,mas)=>({id,category:cat,name,price,short,allergens:al,image:image&&L+image,enabled:true,...mas});
+  const F=[['Hamburguesas','Burgers'],['Boles y fideos','Bowls and noodles'],['Para compartir','To share'],['Postres','Desserts']];
+  const demo=()=>{const k=e(),x=(a,b)=>[a,b][k],P=(n)=>I.number(n,2)+' €';return {brand:{name:'Mercado Sur'},dishes:[
+    D('brasa',F[0][k],x('La de brasa','The Ember'),P(11.5),x('Ternera a la brasa, cheddar, tomate, lechuga y cebolla en brioche.','Grilled beef, cheddar, tomato, lettuce and onion in brioche.'),x('Gluten, leche, huevo, sésamo','Gluten, milk, egg, sesame'),'carta-pantalla/hamburguesa-se-monta.webp'),
+    D('crujiente',F[0][k],x('Pollo crujiente','Crispy chicken'),P(11.9),x('Muslo rebozado, col aliñada y salsa de la casa.','Fried thigh, dressed cabbage and house sauce.'),x('Gluten, huevo, mostaza, sésamo','Gluten, egg, mustard, sesame'),'hamburgueseria/pollo-crispy.webp'),
+    D('bol',F[1][k],x('Bol de salmón y mango','Salmon and mango bowl'),P(13.4),x('Arroz de sushi, salmón, aguacate, edamame, wakame y mayonesa picante.','Sushi rice, salmon, avocado, edamame, wakame and spicy mayo.'),x('Pescado, soja, sésamo, huevo','Fish, soy, sesame, egg'),'carta-pantalla/bol-se-monta.webp'),
+    D('ramen',F[1][k],x('Ramen tonkotsu','Tonkotsu ramen'),P(14.5),x('Caldo de cerdo de doce horas, panceta, huevo y cebolleta.','Twelve-hour pork broth, belly, egg and spring onion.'),x('Gluten, soja, huevo','Gluten, soy, egg'),'asiatico/ramen-tonkotsu.webp'),
+    D('bibimbap',F[1][k],'Bibimbap',P(13.9),x('Arroz, ternera, verduras y huevo. Se mezcla en la mesa.','Rice, beef, vegetables and egg. Mix it at the table.'),x('Soja, sésamo, huevo','Soy, sesame, egg'),'internacional/bibimbap.webp'),
+    D('gyozas',F[2][k],'Gyozas',P(8.5),x('Seis, hechas a la plancha y con su encaje crujiente.','Six, pan-fried with a crisp skirt.'),x('Gluten, soja, sésamo','Gluten, soy, sesame'),'asiatico-compartir/gyozas.webp'),
+    D('tacos',F[2][k],x('Tacos al pastor','Tacos al pastor'),P(9.9),x('Tres tortillas de maíz, cerdo adobado, piña y cilantro.','Three corn tortillas, marinated pork, pineapple and coriander.'),'','picante/tacos-pastor-sin-plato.webp'),
+    D('caldo',F[2][k],x('Caldo del día','Broth of the day'),'',x('Pregunta cuál hay hoy.','Ask which one we have today.'),'',''),
+    D('coulant',F[3][k],x('Coulant de chocolate','Chocolate coulant'),P(6.5),x('Caliente por dentro, con helado de vainilla.','Molten inside, with vanilla ice cream.'),x('Gluten, leche, huevo','Gluten, milk, egg'),'postres/coulant.webp'),
+    D('queso',F[3][k],x('Tarta de queso','Cheesecake'),P(6),x('Horneada, con cerezas.','Baked, with cherries.'),x('Gluten, leche, huevo','Gluten, milk, egg'),'postres/tarta-queso.webp',{agotada:true})]}};
+  const BASE={brasa:11.5,crujiente:11.9,bol:13.4,ramen:14.5,bibimbap:13.9,gyozas:8.5,tacos:9.9,coulant:6.5,queso:6},f=n=>I.number(n,2)+' €';
+  const op=d=>{const k=e(),x=(a,b)=>[a,b][k],extra=[{id:'patatas',label:x('Patatas fritas','Fries'),price:3},{id:'limonada',label:x('Limonada','Lemonade'),price:2.8},{id:'picante',label:x('Más picante','Extra hot'),price:0}];return {pedible:d.id in BASE&&d.id!=='queso',motivo:d.id==='queso'?'unavailable':'',base:BASE[d.id]||0,formato:f,extras:/^(coulant|queso)$/.test(d.id)?[]:extra,...(d.id==='coulant'?{quedan:3}:{}),
+    variantes:d.id==='brasa'?[{id:'una',label:x('Una carne','Single'),price:11.5},{id:'dos',label:x('Doble','Double'),price:14.9}]:d.id==='ramen'?[{id:'s',label:x('Suave','Mild'),price:14.5},{id:'m',label:x('Medio','Medium'),price:14.5},{id:'p',label:x('Picante','Hot'),price:14.5}]:[]}};
+  const CL={brasa:'hamburguesa-se-monta',bol:'bol-se-monta'},bolsa=window.__bolsa=[];
+  const pinta=()=>{const b=$('#bolsa');b.hidden=!bolsa.length;b.textContent=t('En la bolsa: {n} · {t}. Es un ensayo, no se envía nada.',{n:bolsa.reduce((a,x)=>a+x.qty,0),t:f(bolsa.reduce((a,x)=>a+x.total,0))})};
+  $('#gate').remove();$('main').hidden=false;if(S)$('#antes').remove(),$('#pie').remove();else $('#lang').append(I.picker());
+  const say=()=>document.querySelectorAll('[data-t]').forEach(x=>{x.textContent=t(x.dataset.t)});I.onChange(say);say();
+  let viva=null,reloj=0;const pon=()=>{
+    const i=viva?.state().i||0,ac=q.get('acento');viva?.destroy();
+    if(S){const p=S.RestaurantStudioConfig.previewSnapshot?.()||S.RestaurantStudioConfig.snapshot(),W=S.RestaurantCartaPantallaWeb,s=W.ajustes(p.modules?.cartaPantalla),lang=S.RestaurantIdiomas.lang();root.lang=root.dataset.locale=lang;viva=RestaurantCartaPantalla.render({modelo:CartaPop.model(p,{enabled:true,skin:'gourmet',noPhoto:'text'},lang),tono:s.tono,acento:p.brand?.accent,quieto:s.calm,clip:W.clip(s),opciones:W.opciones,reserva:()=>{},anadir:()=>true,hash:false})}
+    else{const m=demo(),mod=CartaPop.model(m,{enabled:true,skin:'gourmet',noPhoto:'text'},I.lang());for(const d of mod.flat)if(d.id==='queso')d.sold=true;
+      viva=RestaurantCartaPantalla.render({modelo:mod,tono:q.get('tono')||'familia',acento:/^[0-9a-f]{6}$/i.test(ac||'')?'#'+ac:'#0d5c63',clip:d=>CL[d.id]&&[`${L}carta-pantalla/${CL[d.id]}.webm`,`${L}carta-pantalla/${CL[d.id]}.mp4`],opciones:op,reserva:()=>{},
+        anadir:(d,o)=>{const v=op(d).variantes.find(v=>v.id===o.variant),x=op(d).extras.filter(x=>o.extras.includes(x.id));bolsa.push({id:d.id,qty:o.qty,variant:o.variant,extras:o.extras,total:o.qty*((v?.price??BASE[d.id])+x.reduce((a,y)=>a+y.price,0))});pinta();clearTimeout(reloj);reloj=setTimeout(()=>{$('#bolsa').hidden=true},3600);return true}})}
+    $('#aqui').append(viva.node);if(i)viva.ir(i,false);viva.abre();window.cartaPantalla=viva;root.dataset.cartaPantalla='awake'};
+  pon();window.cartaPantallaRedibuja=pon;let l=I.lang();if(!S)I.onChange(()=>{if(I.lang()!==l){l=I.lang();pon()}});
+})();
+</script>
+</body>
+</html>

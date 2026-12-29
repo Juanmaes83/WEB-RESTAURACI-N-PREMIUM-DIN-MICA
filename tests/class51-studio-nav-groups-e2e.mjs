@@ -177,7 +177,7 @@ async function efectos(label,opts,corte=0){
   await page.goto(`${AWAKE}/`,{waitUntil:'load',timeout:45000});
   await page.waitForFunction(()=>window.RestaurantStudioConfig?.get,null,{timeout:30000});
   await page.evaluate(()=>document.querySelector('.studio-open').click());
-  const tabs=t=>page.waitForFunction(()=>['hero-portada','momentos','carta-pop','katana','services'].every(p=>document.querySelector(`#studio .studio-nav [data-panel="${p}"]`)),null,{timeout:t}).then(()=>true,()=>false);
+  const tabs=t=>page.waitForFunction(()=>['hero-portada','momentos','carta-pop','carta-pantalla','katana','services'].every(p=>document.querySelector(`#studio .studio-nav [data-panel="${p}"]`)),null,{timeout:t}).then(()=>true,()=>false);
   if(corte){
     const solo=await tabs(corte>1?6000:40000);
     if(corte>1)await page.evaluate(()=>document.querySelector('.studio-open').click());
@@ -186,8 +186,8 @@ async function efectos(label,opts,corte=0){
   }
   await tabs(40000);
   await page.waitForTimeout(400);
-  const bar=await page.evaluate(()=>{const n=document.querySelector('#studio .studio-nav'),r=n.getBoundingClientRect(),b=[...n.querySelectorAll('button[data-panel]')],h=b[0].getBoundingClientRect();return {first:b.slice(0,6).map(x=>x.dataset.panel).join(),seen:h.left>=r.left-1&&h.right<=r.right+1,rows:new Set(b.filter(x=>x.offsetParent).map(x=>Math.round(x.offsetTop))).size}});
-  check(`${label} · efectos despiertos: son las primeras pestañas de la barra y se ven al abrir el Studio`,bar.first==='hero-portada,momentos,carta-pop,katana,motion,gallery'&&bar.seen&&bar.rows===1,JSON.stringify(bar));
+  const bar=await page.evaluate(()=>{const n=document.querySelector('#studio .studio-nav'),r=n.getBoundingClientRect(),b=[...n.querySelectorAll('button[data-panel]')],h=b[0].getBoundingClientRect();return {first:b.slice(0,7).map(x=>x.dataset.panel).join(),seen:h.left>=r.left-1&&h.right<=r.right+1,rows:new Set(b.filter(x=>x.offsetParent).map(x=>Math.round(x.offsetTop))).size}});
+  check(`${label} · efectos despiertos: son las primeras pestañas de la barra y se ven al abrir el Studio`,bar.first==='hero-portada,momentos,carta-pop,carta-pantalla,katana,motion,gallery'&&bar.seen&&bar.rows===1,JSON.stringify(bar));
   /* en un equipo lento el deslizamiento suave dejaba la primera pestaña fuera de la vista: la vuelta al inicio es inmediata */
   const back=await page.evaluate(async()=>{const n=document.querySelector('#studio .studio-nav');n.scrollTo({left:300,behavior:'instant'});const from=n.scrollLeft;n.append(n.firstElementChild);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const h=n.querySelector('button[data-panel]');return {from:Math.round(from),first:h.dataset.panel,off:Math.round(n.getBoundingClientRect().left-h.getBoundingClientRect().left)}});
   check(`${label} · cuando llega un efecto, la barra vuelve al inicio de golpe`,back.from>200&&back.first==='hero-portada'&&back.off<=1,JSON.stringify(back));
@@ -196,12 +196,12 @@ async function efectos(label,opts,corte=0){
   const g=await page.evaluate(()=>window.RestaurantStudioNavGroups.state().sheet);
   const title=await page.evaluate(()=>document.querySelector('#studio [data-snav-group="effects"] h4')?.textContent||'');
   check(`${label} · efectos despiertos: «Efectos para tu web» va justo después de «Empezar», con los tres y «Motion», y «Más» no sale`,
-    g[0]?.group==='start'&&g[1]?.group==='effects'&&g[1].panels.join()==='hero-portada,momentos,carta-pop,katana,motion'&&title==='Efectos para tu web'&&!g.some(x=>x.group==='other'),JSON.stringify(g.slice(0,2)));
+    g[0]?.group==='start'&&g[1]?.group==='effects'&&g[1].panels.join()==='hero-portada,momentos,carta-pop,carta-pantalla,katana,motion'&&title==='Efectos para tu web'&&!g.some(x=>x.group==='other'),JSON.stringify(g.slice(0,2)));
   const hints=await page.evaluate(()=>[...document.querySelectorAll('#studio [data-snav-group="effects"] .snav-hint')].map(n=>n.textContent.trim().length));
   await page.locator('#studio .snav-search').fill('horario');
   const byHint=await page.evaluate(()=>window.RestaurantStudioNavGroups.state().sheet.flatMap(x=>x.panels).join());
   await page.locator('#studio .snav-search').fill('');
-  check(`${label} · cada efecto dice qué es, y se encuentra buscando por esa frase`,hints.length===5&&hints.every(n=>n>10)&&byHint==='momentos',JSON.stringify({hints,byHint}));
+  check(`${label} · cada efecto dice qué es, y se encuentra buscando por esa frase`,hints.length===6&&hints.every(n=>n>10)&&byHint==='momentos',JSON.stringify({hints,byHint}));
   await shot(page,label,'04-efectos');
   await page.locator('#studio .snav-go[data-snav-go="momentos"]').click();
   const shown=await page.evaluate(()=>[...document.querySelectorAll('#studio .studio-panel')].filter(p=>!p.hidden).map(p=>p.dataset.panel).join());

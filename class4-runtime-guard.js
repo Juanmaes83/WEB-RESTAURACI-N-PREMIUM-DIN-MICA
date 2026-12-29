@@ -217,6 +217,7 @@
     if(cfg('modules.menuStack.enabled')===true)loadMenuStack();
     if(cfg('modules.cartaPop.enabled')===true)loadCartaPop();
     if(cfg('modules.katana.enabled')===true)loadKatana();
+    if(cfg('modules.cartaPantalla.enabled')===true)loadFullMenu();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
     if(Object.values(cfg('modules.momentos')||{}).some(p=>p?.enabled===true))loadMomentos();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
@@ -655,6 +656,24 @@
     await script('katana-viva-studio.js','katanaStudioRuntime');
   })().catch(()=>{katanaStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadKatanaStudio()},true);
+
+  /* La carta a pantalla completa (29/12, lote K). DORMIDA. Sin `modules.cartaPantalla.enabled` no se descarga nada; con él, o al abrir el Studio,
+     solo si carta-pantalla-status responde encendido (CARTA_PANTALLA_TEST, nunca en Producción). En localhost no se pregunta.
+     Ver docs/CARTA-A-PANTALLA-COMPLETA.md */
+  let fullMenuPromise=null,fullMenuStudioPromise=null;
+  const loadFullMenu=()=>fullMenuPromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'carta-pantalla-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return false;
+    await script('carta-pantalla-web.js','fullMenuRuntime');return true;
+  })().catch(e=>{fullMenuPromise=null;console.error('[progressive] carta a pantalla completa',e);return false});
+  const loadFullMenuStudio=()=>fullMenuStudioPromise??=(async()=>{
+    if(!await loadFullMenu())return;
+    await window.RestaurantCartaPantallaWeb.files();
+    await script('carta-pantalla-studio.js','fullMenuStudioRuntime');
+  })().catch(()=>{fullMenuStudioPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadFullMenuStudio()},true);
 
   /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda
      está elegida en Recuerdos o se abre el Studio, y solo si entrada-status responde encendido (ENTRADA_CUERDA_TEST, nunca en

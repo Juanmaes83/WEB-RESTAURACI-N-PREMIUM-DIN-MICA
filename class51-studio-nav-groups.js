@@ -20,7 +20,7 @@
   if(window.RestaurantStudioNavGroups)return;
   const GROUPS=[
     ['start','Empezar',['gallery','library','project']],
-    ['effects','Efectos para tu web',['hero-portada','momentos','carta-pop','katana','motion']],
+    ['effects','Efectos para tu web',['hero-portada','momentos','carta-pop','carta-pantalla','katana','motion']],
     ['sales','Comercial',['sales-tools']],
     ['brand','Tu restaurante',['brand','content','media','dishes','producers','visit','class6','seo-geo','video-platos','taller']],
     ['service','Servicio',['reservations','order','beverages','operations','reviews']],
@@ -29,8 +29,8 @@
   ];
   const OTHER=['other','Más'];
   /* con los efectos despiertos, van delante también en la barra, no al final de cuarenta pestañas */
-  const AWAKE=['hero-portada','momentos','carta-pop','katana'],FIRST=[...GROUPS[1][2],'gallery','library'];
-  const HINTS={'hero-portada':'La entrada de tu web, con movimiento','momentos':'Escenas con tu carta, tu horario y tu local','carta-pop':'Tu carta se toca y se convierte en plato','katana':'Portada y carta de corte, para sushi, ramen y fusión','motion':'Cómo se mueven tus platos y cada sección','video-platos':'De tus fotos, un vídeo para tus redes'};
+  const AWAKE=['hero-portada','momentos','carta-pop','carta-pantalla','katana'],FIRST=[...GROUPS[1][2],'gallery','library'];
+  const HINTS={'hero-portada':'La entrada de tu web, con movimiento','momentos':'Escenas con tu carta, tu horario y tu local','carta-pop':'Tu carta se toca y se convierte en plato','carta-pantalla':'Un plato por pantalla, con su vídeo, y se pide ahí mismo','katana':'Portada y carta de corte, para sushi, ramen y fusión','motion':'Cómo se mueven tus platos y cada sección','video-platos':'De tus fotos, un vídeo para tus redes'};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
   let moved=false,nav=null,wrap=null,trigger=null,count=null,sheet=null,search=null,body=null,observer=null,lastActive='';
