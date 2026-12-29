@@ -17,7 +17,7 @@ function h(tag,attrs={},...kids){
 }
 export const euros=m=>(m/100).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
 
-export function start({root=document.getElementById('app'),template=PASTA_DEMO,onAdd=null}={}){
+export function start({root=document.getElementById('app'),template=PASTA_DEMO,onAdd=null,marca=null}={}){
   const t=K.normalizeTemplate(template);
   let picks=t.steps.filter(s=>s.min===1&&s.max===1).map(s=>({stepId:s.id,optionId:K.available(t,[],s.id)[0]?.id})).filter(p=>p.optionId);
   let withSug=false,confirmed=null;
@@ -67,13 +67,15 @@ export function start({root=document.getElementById('app'),template=PASTA_DEMO,o
     if(!v.ok){status.textContent='Revisa tu elección: algo ya no está disponible.';return}
     if(onAdd){try{onAdd(v.line)}catch{status.textContent='No se pudo guardar en la bolsa de este navegador.'}return}
     status.textContent='';confirmed=v.line;render();document.querySelector('[data-ticket]')?.scrollIntoView({block:'center'})};
-  root.replaceChildren(h('span',{class:'tag'},onAdd?'Ensayo · pedido de prueba':'Ensayo · sin pedidos reales'),h('h1',{},t.name),
+  root.replaceChildren(h('span',{class:'tag'},onAdd?(limpia()?marca?.nombre||'Monta tu plato':'Ensayo · pedido de prueba'):'Ensayo · sin pedidos reales'),h('h1',{},t.name),
     h('p',{},'Elige paso a paso. El precio y los alérgenos se recalculan con cada elección.'),body,status,
     h('div',{class:'bar'},total,go));
   render();
   return {get picks(){return picks}};
 }
 
+/* C4 · la dirección de los clientes: sin la palabra «ensayo», y vuelve a la tienda por la suya */
+const limpia=()=>{try{return new URLSearchParams(location.search).get('configurador')==='1'}catch{return false}};
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const loadScript=(src,name)=>window[name]?Promise.resolve(window[name]):new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=()=>ok(window[name]);s.onerror=ko;document.head.append(s)});
 /* la carta publicada del local → su plantilla (la primera, o ?plantilla=<id>) y el camino a su bolsa */
@@ -85,7 +87,7 @@ export async function fromSite(rid,{fetchImpl=fetch,want='',storage=localStorage
   const list=K.templatesFrom(config),t=(want&&list.find(x=>x.id===want))||list[0];
   if(!t)return {ok:false,reason:'no-template'};
   const key=bagKey(config.brand?.name);
-  return {ok:true,template:t,key,marca:{nombre:config.brand?.name||'',acento:config.brand?.accent||config.theme?.accent||''},onAdd:line=>{addConfigToBag(storage,key,line);assign('/?restaurantSite='+encodeURIComponent(rid)+'&tienda=ensayo')}};
+  return {ok:true,template:t,key,marca:{nombre:config.brand?.name||'',acento:config.brand?.accent||config.theme?.accent||''},onAdd:line=>{addConfigToBag(storage,key,line);assign('/?restaurantSite='+encodeURIComponent(rid)+(limpia()?'&tienda=1':'&tienda=ensayo'))}};
 }
 
 if(typeof document!=='undefined'&&document.getElementById('app')&&!globalThis.__CONFIG_TEST__){
