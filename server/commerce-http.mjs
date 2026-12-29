@@ -79,6 +79,7 @@ const fichaOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FICHA_TEST',id);
 const participarOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_PARTICIPAR_TEST',id);
 const juegoOn=id=>participarOn(id)&&moduleOn('ACCIONES_JUEGO_TEST',id);
 const referidosOn=id=>participarOn(id)&&moduleOn('ACCIONES_REFERIDOS_TEST',id);
+const consultasOn=id=>process.env.VERCEL_ENV!=='production'&&fichaOn(id)&&moduleOn('ACCIONES_ATENCION_TEST',id);
 const almacenDe=async id=>participarOn(id)&&moduleOn('ACCIONES_FOTOS_TEST',id)?almacenFactory():null;
 const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
@@ -98,6 +99,7 @@ export async function quotes(req,res){
       if(result.ok&&result.ficha.tipo!=='promo'&&participarOn(p.body.restaurantId))
         result.participar=result.ficha.juego?juegoOn(p.body.restaurantId):!result.ficha.formato||!!await almacenDe(p.body.restaurantId);
       if(result.ok&&result.ficha.referidos&&referidosOn(p.body.restaurantId))result.referidos=true;
+      if(result.ok&&consultasOn(p.body.restaurantId))result.consultas=true;
       return send(res,result);
     }
     if(p.body.action==='acciones-galeria'){
@@ -298,7 +300,7 @@ export async function orders(req,res){
     try{
       const {accionesStudio}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId),referidosOn:referidosOn(p.body.restaurantId),juegoOn:juegoOn(p.body.restaurantId),fuentesOn:moduleOn('ACCIONES_FUENTES_TEST',p.body.restaurantId),copias:process.env.VERCEL_ENV!=='production'&&moduleOn('ACCIONES_PUBLICAR_TEST',p.body.restaurantId)?await almacenFactory():null,mensajesOn:moduleOn('ACCIONES_MENSAJES_TEST',p.body.restaurantId),base:'https://'+String(req.headers.host||'ensayo.invalid').replace(/[^\w.:-]/g,''),almacen:await almacenDe(p.body.restaurantId)}));
+      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId),referidosOn:referidosOn(p.body.restaurantId),juegoOn:juegoOn(p.body.restaurantId),fuentesOn:moduleOn('ACCIONES_FUENTES_TEST',p.body.restaurantId),copias:process.env.VERCEL_ENV!=='production'&&moduleOn('ACCIONES_PUBLICAR_TEST',p.body.restaurantId)?await almacenFactory():null,atencionOn:moduleOn('ACCIONES_ATENCION_TEST',p.body.restaurantId),mensajesOn:moduleOn('ACCIONES_MENSAJES_TEST',p.body.restaurantId),base:'https://'+String(req.headers.host||'ensayo.invalid').replace(/[^\w.:-]/g,''),almacen:await almacenDe(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
   if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
@@ -598,14 +600,21 @@ export async function contact(req,res){
     const s=contactService({rpc:p.rpc,restaurantId:b.restaurantId});
     if(b.action==='send'){
       const ip=String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket?.remoteAddress||'';
-      return send(res,await s.submit(b,{sender:senderHash(ip,env('SUPABASE_SECRET_KEY'))}));
+      const enviado=await s.submit(b,{sender:senderHash(ip,env('SUPABASE_SECRET_KEY'))});
+      // La acción es opcional. Si no se puede enlazar, la consulta llega igual.
+      if(enviado.ok&&enviado.id&&b.accion&&consultasOn(b.restaurantId))await p.rpc('acciones_consulta',{p_restaurant:b.restaurantId,p_mensaje:enviado.id,p_slug:b.accion}).catch(()=>false);
+      return send(res,enviado);
     }
     const user=await userResolver(req.headers.authorization);
     if(!user)return send(res,{status:401,ok:false,reason:'session'});
     const roles=await p.rpc('staff_actor',{p_restaurant:b.restaurantId,p_user:user.id})||{};
     if(!Object.values(roles).some(r=>INBOX_ROLES.includes(r)))return send(res,{status:403,ok:false,reason:'role'});
+    // Una consulta de una acción solo la ve quien atiende esa sede.
+    const enlaces=consultasOn(b.restaurantId)?await p.rpc('acciones_consultas',{p_restaurant:b.restaurantId}):{};
+    const visible=id=>!enlaces[id]||INBOX_ROLES.includes(roles[enlaces[id].sede]||roles['*']);
+    if(['read','unread','delete'].includes(b.action)&&!visible(b.id))return send(res,{status:404,ok:false});
     if(b.action==='read'||b.action==='unread')return send(res,await s.mark(b.id,b.action==='read'));
     if(b.action==='delete')return send(res,await s.remove(b.id));
-    return send(res,{status:200,ok:true,messages:await s.list()});
+    return send(res,{status:200,ok:true,messages:(await s.list()).filter(m=>visible(m.id)).map(m=>enlaces[m.id]?{...m,accion:enlaces[m.id].titulo}:m)});
   }catch{return send(res,{status:502,ok:false,reason:'retry'})}
 }

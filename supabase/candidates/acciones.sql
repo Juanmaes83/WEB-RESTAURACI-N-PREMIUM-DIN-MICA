@@ -1756,3 +1756,198 @@ revoke all on function public.acciones_publicacion_turno(uuid,uuid,uuid),public.
   public.acciones_publicar(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
 grant execute on function public.acciones_publicacion_turno(uuid,uuid,uuid),public.acciones_publicacion_paso(uuid,text,integer,text,text,text,integer),
   public.acciones_publicar(uuid,uuid,jsonb,jsonb) to service_role;
+
+-- AR19 · Una conversación por contacto y cuenta del local. El permiso comercial y la baja pertenecen a ese contacto en ese canal.
+create table public.accion_conversaciones(
+  id uuid primary key default gen_random_uuid(), restaurant_id uuid not null, location_id text not null, accion_id uuid,
+  proveedor text not null, cuenta text not null, contacto text not null, nombre text not null default '',
+  estado text not null default 'abierta' check(estado in ('abierta','resuelta')), asignada uuid,
+  permiso timestamptz, prueba text, baja timestamptz, entrante timestamptz, creado timestamptz not null default now(), cambiado timestamptz not null default now(),
+  unique(restaurant_id,proveedor,cuenta,contacto), check((permiso is null)=(prueba is null)),
+  foreign key(restaurant_id) references public.restaurant_projects(id) on delete cascade,
+  foreign key(restaurant_id,accion_id) references public.acciones on delete set null(accion_id)
+);
+create index accion_conversaciones_lista on public.accion_conversaciones(restaurant_id,cambiado desc);
+create table public.accion_avisos(
+  id uuid primary key default gen_random_uuid(), conversacion uuid not null references public.accion_conversaciones on delete cascade,
+  sentido text not null check(sentido in ('entra','sale')), finalidad text not null check(finalidad in ('consulta','respuesta','premio','comercial')),
+  texto text not null, referencia text not null, externo text, actor uuid, accion_id uuid, plaza integer, entrada uuid,
+  estado text not null check(estado in ('recibido','pendiente','incierto','enviado','entregado','leido','fallido','retenido')),
+  motivo text, intentos integer not null default 0, fecha timestamptz not null default now(), cambiado timestamptz not null default now(),
+  unique(conversacion,referencia), check((sentido='entra')=(estado='recibido')), check(estado not in ('enviado','entregado','leido') or externo is not null)
+);
+create index accion_avisos_externo on public.accion_avisos(externo) where sentido='sale';
+-- Consultas del formulario de contacto que nacen en la página de una acción.
+create table public.accion_consultas(
+  mensaje uuid primary key references public.contact_messages(id) on delete cascade, restaurant_id uuid not null, accion_id uuid not null,
+  foreign key(restaurant_id,accion_id) references public.acciones on delete cascade
+);
+alter table public.accion_conversaciones enable row level security;
+alter table public.accion_avisos enable row level security;
+alter table public.accion_consultas enable row level security;
+revoke all on public.accion_conversaciones,public.accion_avisos,public.accion_consultas from public,anon,authenticated,service_role;
+
+create function public.acciones_comercial(c public.accion_conversaciones) returns boolean language sql immutable set search_path='' as $$
+  select c.permiso is not null and (c.baja is null or c.permiso>c.baja)
+$$;
+create function public.acciones_mensaje_recibir(p_restaurant uuid,p_location text,p_proveedor text,p_cuenta text,p_contacto text,p_nombre text,p_externo text,p_texto text,p_fecha timestamptz,p_baja boolean,p_accion uuid default null)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare c public.accion_conversaciones%rowtype; accion uuid; nuevo uuid;
+begin
+  select id into accion from public.acciones where restaurant_id=p_restaurant and location_id=p_location and id=p_accion;
+  insert into public.accion_conversaciones(restaurant_id,location_id,accion_id,proveedor,cuenta,contacto,nombre)
+    values(p_restaurant,p_location,accion,p_proveedor,p_cuenta,p_contacto,p_nombre) on conflict do nothing;
+  select * into c from public.accion_conversaciones where (restaurant_id,proveedor,cuenta,contacto)=(p_restaurant,p_proveedor,p_cuenta,p_contacto) for update;
+  insert into public.accion_avisos(conversacion,sentido,finalidad,texto,referencia,externo,estado,fecha)
+    values(c.id,'entra','consulta',p_texto,'e/'||p_externo,p_externo,'recibido',p_fecha) on conflict do nothing returning id into nuevo;
+  if nuevo is null then return jsonb_build_object('resultado','repetido','id',c.id); end if;
+  update public.accion_conversaciones set entrante=greatest(entrante,p_fecha),estado='abierta',cambiado=clock_timestamp(),
+    accion_id=coalesce(accion_id,accion),nombre=case when p_nombre='' then nombre else p_nombre end,
+    baja=case when p_baja then clock_timestamp() else baja end where id=c.id;
+  if p_baja then
+    update public.accion_avisos set estado='retenido',motivo='baja',cambiado=clock_timestamp()
+      where conversacion=c.id and finalidad='comercial' and estado in ('pendiente','fallido');
+  end if;
+  return jsonb_build_object('resultado','recibido','id',c.id);
+end $$;
+-- Los avisos de la red pueden llegar repetidos o desordenados. El estado solo avanza.
+create function public.acciones_aviso_estado(p_restaurant uuid,p_proveedor text,p_cuenta text,p_externo text,p_estado text)
+returns boolean language plpgsql security definer set search_path='' as $$
+begin
+  update public.accion_avisos m set estado=p_estado,motivo=case when p_estado='fallido' then 'rechazo' end,cambiado=clock_timestamp()
+    from public.accion_conversaciones c where c.id=m.conversacion and c.restaurant_id=p_restaurant and c.proveedor=p_proveedor and c.cuenta=p_cuenta
+    and m.sentido='sale' and m.externo=p_externo and case p_estado when 'fallido' then m.estado='enviado' when 'entregado' then m.estado='enviado' else m.estado in ('enviado','entregado') end;
+  return found;
+end $$;
+create function public.acciones_aviso_turno(p_id uuid) returns jsonb language plpgsql security definer set search_path='' as $$
+declare m public.accion_avisos%rowtype; c public.accion_conversaciones%rowtype; causa text;
+begin
+  -- Mismo orden que al recibir: primero la conversación. Una baja simultánea entra antes o después, nunca a medias.
+  select x.* into c from public.accion_conversaciones x join public.accion_avisos y on y.conversacion=x.id where y.id=p_id for update of x;
+  select * into m from public.accion_avisos where id=p_id and estado='pendiente' for update;
+  if not found then return null; end if;
+  causa:=case when m.finalidad='comercial' and not public.acciones_comercial(c) then case when c.baja is null then 'sin_permiso' else 'baja' end
+    when m.finalidad='premio' and not exists(select from public.accion_entregas where restaurant_id=c.restaurant_id and accion_id=m.accion_id and plaza=m.plaza
+      and entrada=m.entrada and estado='adjudicada' and limite>clock_timestamp()) then 'premio' end;
+  update public.accion_avisos set estado=case when causa is null then 'incierto' else 'retenido' end,motivo=causa,
+    intentos=intentos+(causa is null)::int,cambiado=clock_timestamp() where id=p_id returning * into m;
+  if causa is not null then return '{"retenido":true}'; end if;
+  return jsonb_build_object('proveedor',c.proveedor,'cuenta',c.cuenta,'contacto',c.contacto,'texto',m.texto,'finalidad',m.finalidad,'intentos',m.intentos,
+    'entrante',c.entrante,'local',jsonb_build_object('restaurantId',c.restaurant_id,'locationId',c.location_id));
+end $$;
+create function public.acciones_aviso_paso(p_id uuid,p_desde text,p_intentos integer,p_hacia text,p_externo text default null,p_motivo text default null)
+returns boolean language plpgsql security definer set search_path='' as $$
+begin
+  update public.accion_avisos set estado=p_hacia,externo=coalesce(p_externo,externo),motivo=p_motivo,cambiado=clock_timestamp()
+    where id=p_id and sentido='sale' and estado=p_desde and intentos=p_intentos and estado in ('incierto','fallido','retenido');
+  return found;
+end $$;
+
+create function public.acciones_atender(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  roles jsonb:=public.staff_actor(p_restaurant,p_user); c public.accion_conversaciones%rowtype; m public.accion_avisos%rowtype;
+  paso text:=p_input->>'paso'; perfil text; sedes text[];
+begin
+  -- Doble comprobación: la sede debe venir autorizada por el servidor y el puesto se vuelve a leer aquí.
+  select coalesce(array_agg(s),'{}') into sedes from jsonb_array_elements_text(p_sites) s where coalesce(roles->>s,roles->>'*','') in ('owner','manager','attention');
+  if sedes='{}' then return '{"status":403,"ok":false,"reason":"role"}'; end if;
+  if paso='lista' then
+    return jsonb_build_object('status',200,'ok',true,'items',(select coalesce(jsonb_agg(to_jsonb(x) order by x.estado,x.cambiado desc,x.id),'[]') from (
+      select y.id,y.nombre,y.proveedor,y.estado,y.cambiado,y.location_id sede,case when y.asignada=p_user then 'mia' when y.asignada is not null then 'otra' end asignada,
+        (select a.datos->>'titulo' from public.acciones a where a.restaurant_id=y.restaurant_id and a.id=y.accion_id) accion,
+        (select left(z.texto,140) from public.accion_avisos z where z.conversacion=y.id order by z.fecha desc,z.id limit 1) ultimo,
+        (select count(*) from public.accion_avisos z where z.conversacion=y.id and z.finalidad='comercial' and z.estado='pendiente') espera
+      from public.accion_conversaciones y where y.restaurant_id=p_restaurant and y.location_id=any(sedes) order by y.estado,y.cambiado desc,y.id limit 100) x));
+  end if;
+  if paso='pendientes' then
+    select coalesce(array_agg(s),'{}') into sedes from unnest(sedes) s where coalesce(roles->>s,roles->>'*','') in ('owner','manager');
+    if sedes='{}' then return '{"status":403,"ok":false,"reason":"role"}'; end if;
+    return jsonb_build_object('status',200,'ok',true,'ids',(select coalesce(jsonb_agg(id),'[]') from (select z.id from public.accion_avisos z join public.accion_conversaciones y on y.id=z.conversacion
+      where y.restaurant_id=p_restaurant and y.location_id=any(sedes) and z.finalidad='comercial' and z.estado='pendiente' order by z.fecha,z.id limit 5) q));
+  end if;
+  select * into c from public.accion_conversaciones where restaurant_id=p_restaurant and location_id=any(sedes) and id=(p_input->>'id')::uuid for update;
+  if not found then return '{"status":404,"ok":false,"reason":"conversacion"}'; end if;
+  perfil:=coalesce(roles->>c.location_id,roles->>'*','');
+  if paso in ('permiso','baja') or p_input->>'finalidad'='comercial' then
+    if perfil not in ('owner','manager') then return '{"status":403,"ok":false,"reason":"role"}'; end if;
+  end if;
+  if paso='aviso' then
+    select * into m from public.accion_avisos where conversacion=c.id and sentido='sale' and id=(p_input->>'aviso')::uuid;
+    if not found then return '{"status":404,"ok":false,"reason":"aviso"}'; end if;
+    if m.finalidad='comercial' and perfil not in ('owner','manager') then return '{"status":403,"ok":false,"reason":"role"}'; end if;
+    return jsonb_build_object('status',200,'ok',true,'aviso',jsonb_build_object('id',m.id,'estado',m.estado,'finalidad',m.finalidad,'intentos',m.intentos,'proveedor',c.proveedor,'cuenta',c.cuenta));
+  elsif paso='preparar' then
+    if p_input->>'finalidad'='comercial' and not public.acciones_comercial(c) then
+      return jsonb_build_object('status',409,'ok',false,'reason',case when c.baja is null then 'sin_permiso' else 'baja' end); end if;
+    insert into public.accion_avisos(conversacion,sentido,finalidad,texto,referencia,actor,estado)
+      values(c.id,'sale',p_input->>'finalidad',p_input->>'texto',p_input->>'referencia',p_user,'pendiente') on conflict do nothing;
+    select * into m from public.accion_avisos where conversacion=c.id and referencia=p_input->>'referencia';
+    if m.texto<>p_input->>'texto' then return '{"status":409,"ok":false,"reason":"clave"}'; end if;
+    update public.accion_conversaciones set cambiado=clock_timestamp(),asignada=coalesce(asignada,p_user) where id=c.id;
+    return jsonb_build_object('status',200,'ok',true,'id',m.id,'estado',m.estado);
+  elsif paso='vincular' then
+    if p_input->>'accion' is not null and not exists(select from public.acciones where restaurant_id=p_restaurant and location_id=c.location_id and id=(p_input->>'accion')::uuid) then
+      return '{"status":404,"ok":false,"reason":"accion"}'; end if;
+    update public.accion_conversaciones set accion_id=(p_input->>'accion')::uuid where id=c.id;
+  elsif paso='permiso' then update public.accion_conversaciones set permiso=clock_timestamp(),prueba=p_input->>'prueba' where id=c.id;
+  elsif paso='baja' then
+    update public.accion_conversaciones set baja=clock_timestamp() where id=c.id;
+    update public.accion_avisos set estado='retenido',motivo='baja',cambiado=clock_timestamp() where conversacion=c.id and finalidad='comercial' and estado in ('pendiente','fallido');
+  elsif paso='asignar' then update public.accion_conversaciones set asignada=p_user where id=c.id;
+  elsif paso='soltar' then update public.accion_conversaciones set asignada=null where id=c.id;
+  elsif paso in ('resolver','reabrir') then update public.accion_conversaciones set estado=case paso when 'resolver' then 'resuelta' else 'abierta' end where id=c.id;
+  elsif paso<>'ver' then return '{"status":422,"ok":false,"reason":"paso"}';
+  end if;
+  select * into c from public.accion_conversaciones where id=c.id;
+  return jsonb_build_object('status',200,'ok',true,'conversacion',jsonb_build_object('id',c.id,'nombre',c.nombre,'proveedor',c.proveedor,'cuenta',c.cuenta,'sede',c.location_id,'estado',c.estado,
+    'accionId',c.accion_id,'asignada',case when c.asignada=p_user then 'mia' when c.asignada is not null then 'otra' end,'comercial',public.acciones_comercial(c),'baja',c.baja,'gestiona',perfil in ('owner','manager'),
+    'acciones',(select coalesce(jsonb_agg(jsonb_build_object('id',id,'titulo',datos->>'titulo') order by created_at desc),'[]') from (select id,datos,created_at from public.acciones
+      where restaurant_id=p_restaurant and location_id=c.location_id and estado not in ('borrador','archivada') order by created_at desc limit 30) a),
+    'mensajes',(select coalesce(jsonb_agg(to_jsonb(x) order by fecha,id),'[]') from (select id,sentido,finalidad,texto,estado,motivo,fecha from public.accion_avisos where conversacion=c.id order by fecha desc,id desc limit 100) x)));
+end $$;
+-- Solo la persona ganadora vigente y solo por la red desde la que participó. Una plaza y entrada, un aviso.
+create function public.acciones_premio_aviso(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input); a public.acciones%rowtype; p public.accion_entregas%rowtype;
+  o public.accion_observaciones%rowtype; c uuid; m public.accion_avisos%rowtype; ref text;
+begin
+  if rechazo is not null then return rechazo; end if;
+  select * into a from public.acciones where restaurant_id=p_restaurant and id=(p_input->>'accionId')::uuid;
+  select * into p from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id and plaza=(p_input->>'plaza')::int;
+  if not found or p.entrada is distinct from (p_input->>'entrada')::uuid then return '{"status":409,"ok":false,"reason":"premio"}'; end if;
+  select * into o from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id and id=p.entrada;
+  if not found or coalesce(o.original->>'authorId','')='' then return '{"status":409,"ok":false,"reason":"canal"}'; end if;
+  ref:=concat_ws('/','premio',a.id,p.plaza,p.entrada);
+  select z.* into m from public.accion_avisos z join public.accion_conversaciones y on y.id=z.conversacion where y.restaurant_id=p_restaurant and z.referencia=ref limit 1;
+  if m.id is null and p_input ? 'texto' then
+    if p.estado<>'adjudicada' or p.limite<=clock_timestamp() then return '{"status":409,"ok":false,"reason":"premio_vencido"}'; end if;
+    insert into public.accion_conversaciones(restaurant_id,location_id,accion_id,proveedor,cuenta,contacto,nombre)
+      values(p_restaurant,a.location_id,a.id,o.original->>'source',p_input->>'cuenta',o.original->>'authorId',coalesce(o.original->>'alias','')) on conflict do nothing;
+    select id into c from public.accion_conversaciones where (restaurant_id,proveedor,cuenta,contacto)=(p_restaurant,o.original->>'source',p_input->>'cuenta',o.original->>'authorId') for update;
+    insert into public.accion_avisos(conversacion,sentido,finalidad,texto,referencia,actor,estado,accion_id,plaza,entrada)
+      values(c,'sale','premio',p_input->>'texto',ref,p_user,'pendiente',a.id,p.plaza,p.entrada) on conflict do nothing;
+    select * into m from public.accion_avisos where conversacion=c and referencia=ref;
+    update public.accion_conversaciones set cambiado=clock_timestamp() where id=c;
+  end if;
+  return jsonb_build_object('status',200,'ok',true,'id',m.id,'estado',m.estado,'motivo',m.motivo,'premio',jsonb_build_object('fuente',o.original->>'source',
+    'premio',coalesce(p.premio,a.datos->>'premio'),'referencia',public.acciones_referencia(p.entrada),'limite',p.limite));
+end $$;
+-- Enlaza un mensaje del formulario con la acción pública desde la que se escribió.
+create function public.acciones_consulta(p_restaurant uuid,p_mensaje uuid,p_slug uuid) returns boolean language plpgsql security definer set search_path='' as $$
+begin
+  insert into public.accion_consultas(mensaje,restaurant_id,accion_id) select m.id,a.restaurant_id,a.id from public.contact_messages m join public.acciones a on a.restaurant_id=m.restaurant_id
+    where m.restaurant_id=p_restaurant and m.id=p_mensaje and a.slug=p_slug and a.datos ? 'ficha' and a.estado in ('activa','programada') on conflict do nothing;
+  return found;
+end $$;
+create function public.acciones_consultas(p_restaurant uuid) returns jsonb language sql stable security definer set search_path='' as $$
+  select coalesce(jsonb_object_agg(q.mensaje,jsonb_build_object('id',a.id,'titulo',a.datos->>'titulo','sede',a.location_id)),'{}')
+    from public.accion_consultas q join public.acciones a on (a.restaurant_id,a.id)=(q.restaurant_id,q.accion_id) where q.restaurant_id=p_restaurant
+$$;
+revoke all on function public.acciones_comercial(public.accion_conversaciones) from public,anon,authenticated,service_role;
+revoke all on function public.acciones_mensaje_recibir(uuid,text,text,text,text,text,text,text,timestamptz,boolean,uuid),public.acciones_aviso_estado(uuid,text,text,text,text),
+  public.acciones_aviso_turno(uuid),public.acciones_aviso_paso(uuid,text,integer,text,text,text),public.acciones_atender(uuid,uuid,jsonb,jsonb),
+  public.acciones_premio_aviso(uuid,uuid,jsonb,jsonb),public.acciones_consulta(uuid,uuid,uuid),public.acciones_consultas(uuid) from public,anon,authenticated;
+grant execute on function public.acciones_mensaje_recibir(uuid,text,text,text,text,text,text,text,timestamptz,boolean,uuid),public.acciones_aviso_estado(uuid,text,text,text,text),
+  public.acciones_aviso_turno(uuid),public.acciones_aviso_paso(uuid,text,integer,text,text,text),public.acciones_atender(uuid,uuid,jsonb,jsonb),
+  public.acciones_premio_aviso(uuid,uuid,jsonb,jsonb),public.acciones_consulta(uuid,uuid,uuid),public.acciones_consultas(uuid) to service_role;

@@ -25,6 +25,7 @@ try{
     create role anon; create role authenticated; create role service_role;
     create table public.restaurant_projects(id uuid primary key);
     create table public.restaurant_preview_publications(project_id uuid,draft_version integer);
+    create table public.contact_messages(id uuid primary key,restaurant_id uuid);
     create function public.staff_actor(uuid,uuid) returns jsonb language sql as $$select '{"*":"owner"}'::jsonb$$;
   `);
   await a.query(await readFile(new URL('../supabase/candidates/acciones.sql',import.meta.url),'utf8'));
@@ -219,6 +220,22 @@ try{
   const [saldo]=(await a.query(`select (select quedan from public.accion_existencias where accion_id=$1) quedan,(select count(*)::int from public.accion_jugadas where accion_id=$1) hechas,
     (select count(*)::int from public.accion_entregas where accion_id=$1) entregas`,[rasca])).rows;
   assert.deepEqual(saldo,{quedan:0,hechas:100,entregas:1});
+  // AR19: la baja y la salida de la cola a la vez. Gana la primera que toma la conversación; nunca sale algo después de la baja.
+  const [{id:charla}]=(await a.query(`insert into public.accion_conversaciones(restaurant_id,location_id,proveedor,cuenta,contacto,permiso,prueba)
+    values($1,'local-a','ficticia','c','p',now(),'x') returning id`,[r])).rows;
+  const enCola=async ref=>(await a.query(`insert into public.accion_avisos(conversacion,sentido,finalidad,texto,referencia,estado) values($1,'sale','comercial','Menú',$2,'pendiente') returning id`,[charla,ref])).rows[0].id;
+  const turno=async(c,id)=>(await c.query('select public.acciones_aviso_turno($1) r',[id])).rows[0].r;
+  const recibe=async(c,[externo,baja])=>(await c.query(`select public.acciones_mensaje_recibir($1,'local-a','ficticia','c','p','',$2,'baja',now(),$3) r`,[r,externo,baja])).rows[0].r;
+  const paso=(c,x)=>Array.isArray(x)?recibe(c,x):turno(c,x);
+  const cola1=await enCola('1');
+  const [,frenado]=await race(['e1',true],cola1,paso);
+  assert.equal(frenado,null,'la baja llegó antes y ya la detuvo');
+  await a.query('update public.accion_conversaciones set permiso=clock_timestamp() where id=$1',[charla]);
+  const cola2=await enCola('2'),[sale]=await race(cola2,['e2',true],paso);
+  assert.equal(sale.finalidad,'comercial');
+  const [doble1,doble2]=await race(['e3',false],['e3',false],paso);
+  assert.deepEqual([doble1.resultado,doble2.resultado,doble1.id],['recibido','repetido',doble2.id]);
+  console.log('PASS AR19 · baja frente a salida de la cola y aviso repetido, con dos conexiones');
   console.log('PASS AR15 · doscientas pulsaciones en veinte conexiones, cien jugadas y una concesión');
   console.log('PASS AR14 · una sola atribución y un solo mérito por pedido y persona con dos conexiones');
   console.log('PASS AR12 · un voto por cuenta desde dos pestañas y ninguna foto retirada conserva votos');

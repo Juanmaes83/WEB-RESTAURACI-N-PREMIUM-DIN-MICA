@@ -5,6 +5,8 @@ const idiomas={
   'Código activo hasta':'Code valid until','Formulario de la web':'Website form',
   'No quedan suplentes. Este premio queda sin adjudicar.':'No alternates left. This prize remains unassigned.',
   'Si participó con su cuenta, puede ver su resultado y su código en la página de la acción.':'If they entered with their account, they can see their result and code on the event page.',
+  'Avisar por mensaje':'Notify by message','Aviso aceptado en el ensayo. Nadie lo recibe.':'Notice accepted in the trial. Nobody receives it.','La red no ha confirmado el aviso. Míralo en Conversaciones.':'The network has not confirmed the notice. Check it under Conversations.',
+  'El aviso no ha salido. Míralo en Conversaciones.':'The notice did not go out. Check it under Conversations.','No hay una cuenta conectada para avisar. Prepara el código y copia el mensaje.':'There is no connected account to notify them. Prepare the code and copy the message.',
   'Preparar código':'Prepare code','Cómo has comprobado su identidad':'How you checked their identity',
   'Por ejemplo: respondió desde la misma cuenta de Instagram.':'For example: replied from the same Instagram account.',
   'Crear código nuevo':'Create new code','El código anterior deja de servir. Este solo se muestra ahora.':'Any earlier code stops working. This one is shown only now.',
@@ -23,7 +25,7 @@ const idiomas={
   'El premio ha cambiado. Recarga la versión guardada.':'The prize has changed. Reload the saved version.','No tienes permiso para esta operación.':'You lack permission for this action.',
   'Sin respuesta. Repite la operación.':'No response. Try again.','Vuelve a iniciar sesión.':'Sign in again.'
 };
-const errores={codigo:'Ese código no sirve. Pide uno nuevo.',codigo_vencido:'El código ha caducado. Pide uno nuevo.',otra_sede:'Este premio se recoge en otra sede.',
+const errores={canal:'No hay una cuenta conectada para avisar. Prepara el código y copia el mensaje.',codigo:'Ese código no sirve. Pide uno nuevo.',codigo_vencido:'El código ha caducado. Pide uno nuevo.',otra_sede:'Este premio se recoge en otra sede.',
   entregada:'Este premio ya se entregó.',premio_vencido:'El plazo para reclamar ha terminado. Pasa al suplente.',premio_vigente:'El plazo para reclamar sigue abierto.',
   motivo:'Escribe el motivo.',401:'Vuelve a iniciar sesión.',403:'No tienes permiso para esta operación.',409:'El premio ha cambiado. Recarga la versión guardada.'};
 const tipos={adjudicada:'Adjudicado',ascendida:'Asciende el suplente',codigo:'Código preparado',renuncia:'Renuncia',vencida:'No reclamó a tiempo',
@@ -53,7 +55,7 @@ function taller(I){
     fallo:r=>errores[r.reason]||errores[r.status]||'Sin respuesta. Repite la operación.'};
 }
 
-export function premiosStudio(I,request,a,sede,lista,recargar){
+export function premiosStudio(I,request,a,sede,lista,recargar,avisos=false){
   const {el,tr,btn,campo,fecha,fallo}=taller(I);
   const main=el('section',{className:'ar-list ar-premios',tabIndex:-1},el('style',{textContent:estilo}));
   const titulo=tr('h3','Premios y entrega',{id:'ar-premios-titulo'});
@@ -88,6 +90,10 @@ export function premiosStudio(I,request,a,sede,lista,recargar){
     const inicio=()=>{
       const abrir=[];
       if(!vencida)abrir.push(btn('Preparar código',codigo,'ar-main'));
+      if(!vencida&&avisos&&p.entrada.fuente!=='formulario')abrir.push(btn('Avisar por mensaje',async()=>{
+        const r=await enviar('avisarPremio',{idioma:I.lang()==='en'?'en':'es'});
+        if(r)decir(['enviado','entregado','leido'].includes(r.estado)?'Aviso aceptado en el ensayo. Nadie lo recibe.':r.estado==='incierto'?'La red no ha confirmado el aviso. Míralo en Conversaciones.':'El aviso no ha salido. Míralo en Conversaciones.');
+      }));
       abrir.push(btn('Pasar al suplente',suplente,vencida?'ar-main':''));
       zona.replaceChildren(...abrir);
     };

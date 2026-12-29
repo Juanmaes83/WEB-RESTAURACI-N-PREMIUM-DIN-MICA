@@ -7,6 +7,7 @@ import {respuestasStudio} from './studio-acciones-mensajes.mjs';
 import {editorJuego} from './studio-acciones-juego.mjs';
 import {editorReferidos} from './studio-acciones-referidos.mjs';
 import {informeStudio} from './studio-acciones-informe.mjs';
+import {atencionStudio} from './studio-acciones-atencion.mjs';
 import {premiosStudio,mostrador} from './studio-acciones-premios.mjs';
 import {prepararFicha} from './studio-acciones-ficha.mjs';
 import {pieza,verificarPieza} from './commerce/acciones-redes.mjs';
@@ -174,6 +175,7 @@ function editor(host,I,request,first,projectId){
     const ve=page.sedes.some(s=>s.ver);
     box.replaceChildren(...(ve?[create]:[]),button('Actualizar',()=>run('listar')));
     if(page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(mostrador(I,seguro,page.sedes));
+    if(page.atencionOn&&page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(atencionStudio(I,seguro,page.sedes));
     for(const m of page.mesas||[])box.append(mesaJurado(I,seguro,m));
     if(!ve)return;
     if(!page.items.length)box.append(label('p','Todavía no hay acciones.'));
@@ -316,7 +318,7 @@ function editor(host,I,request,first,projectId){
       // El acta llega con la acción: recargar la recupera sin pedir otro sorteo.
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&!inmediato&&(acta||a.estado==='cerrada'))
         f.before(cierreYSorteo(I,seguro,a,acta,()=>recargar('.ar-acta'),page.equipo||[]));
-      if(page.revisionOn&&manage&&premios)f.before(premiosStudio(I,seguro,a,site(a.locationId).name,premios,()=>recargar('.ar-premios')));
+      if(page.revisionOn&&manage&&premios)f.before(premiosStudio(I,seguro,a,site(a.locationId).name,premios,()=>recargar('.ar-premios'),page.atencionOn));
       const activate=button('Activar en ensayo',()=>run('activar',ref));
       if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
       if(manage&&editable)f.append(activate);
