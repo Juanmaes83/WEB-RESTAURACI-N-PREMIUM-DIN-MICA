@@ -1,14 +1,14 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
-[Relevo para continuar con AR07](HANDOFF-ACCIONES-AR07.md)
+[Relevo para continuar con AR08](HANDOFF-ACCIONES-AR08.md)
 
 **Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupón y preparar varias publicaciones con enlaces a las bases. Al abrir cada enlace, el visitante ve la oferta o premio, las condiciones y el plazo en la zona de la sede. El restaurante puede consultar cuántas veces se abrió cada enlace según su origen y finalidad.
 
-**Hasta dónde llega AR06.** La página informa y cuenta visitas. AR07 incorporará la inscripción verificada. La elección de ganadores y el fallo del jurado corresponden a AR09 y AR11. La difusión sigue siendo manual.
+**Hasta dónde llega AR07.** La ficha admite participación verificada en ensayo, sin suscripción comercial. La elección de ganadores y el fallo del jurado corresponden a AR09 y AR11. La difusión sigue siendo manual.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR06 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR07 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -18,9 +18,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Estado de entrega.** Seis de veinte fichas tienen implementación y pruebas locales. AR05 deja bloqueados los resultados hasta que exista una resolución. AR07–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
+**Estado de entrega.** Siete de veinte fichas tienen implementación y pruebas locales. AR05 deja bloqueados los resultados hasta que exista una resolución. AR08–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-### Continuar desde AR06
+### Continuar desde AR07
 
 | Corte | Dónde está | Qué permite |
 |---|---|---|
@@ -29,19 +29,7 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | [AR03 · PR #427](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/427) | [clientes/acciones-ar03 · 74c62cc8](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/74c62cc8815ab9d647118c02ca2e4734e3d08b63) sobre AR02 | Editor C25, comprobación y reserva de un código por restaurante. |
 | [AR04 · PR #428](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/428) | [clientes/acciones-ar04 · f6722c2b](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/f6722c2bee53c849927abf28274b64fe95ba3fc8) sobre AR03 | Un cupón por presupuesto, rechazo y nueva aceptación al cambiar el total. |
 | [AR05 · PR #429](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/429) | [clientes/acciones-ar05 · 5bcb79f8](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/5bcb79f836d35c237a2ec9ac3516ddcb80f1e831) sobre AR04 | Anuncio y recordatorio vinculados. Difusión manual con revisión. |
-| [AR06 · PR #430](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/430) | [clientes/acciones-ar06 · 6641d42e](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/6641d42e73878dbec1cc085ca9edd819f1d9c01b) sobre AR05 | Página de bases, enlace de anuncio o aviso, visitas por origen y QR opcional por mesa. |
-
-**Siguiente trabajo — [AR07](#ar07-registrar-una-entrada-verificada-sin-alta-comercial).** Las PR #425 a #430 forman una cadena de desarrollo. Revisa primero su estado y los cambios posteriores. La documentación y las capturas están en `docs/acciones-redes-auditoria`. La última base de ensayo de este relevo es `clientes/acciones-ar06`, commit `6641d42e73878dbec1cc085ca9edd819f1d9c01b`. Si sigue sin integrarse, desde un clon limpio ejecuta lo siguiente.
-
-```bash
-git fetch origin clientes/acciones-ar06
-git rev-parse FETCH_HEAD
-git switch -c clientes/acciones-ar07 FETCH_HEAD
-```
-
-Si ha avanzado la rama, compara antes de seguir. Reproduce los [ensayos de AR06](#ensayo-local-de-ar06). El primer caso de AR07 será una inscripción sin sesión que debe responder 401. La ficha de lectura funciona sin sesión y omite credenciales. Crea una petición distinta para `acciones-participar` con sesión verificada, restaurante, slug, versión aceptada, aceptación expresa, respuesta, origen normalizado y clave de reintento. El servidor debe comprobar el plazo y la versión de nuevo y registrar una sola entrada por identidad. No dar de alta en el club ni cambiar permisos comerciales.
-
-**Ficha pública en Chromium** · [320 px](acciones/ficha-320.png) · [390 px](acciones/ficha-390.png) · [1200 px](acciones/ficha-1200.png). Son ejemplos ficticios. El idioma cambia la interfaz y las fechas. Los textos del organizador se conservan en su idioma original.
+| [AR06 · PR #430](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/430) | [clientes/acciones-ar06 · 6641d42e](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/6641d42e73878dbec1cc085ca9edd819f1d9c01b) sobre AR05 | Página de bases, enlace de anuncio o aviso, visitas por origen y QR opcional por mesa. |\n| [AR07 · PR #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) | [clientes/acciones-ar07](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ebd29d0d12847aae65828093d412d9b02a5867cd) | Participación verificada, justificante y reintento sin alta comercial |\n\n**Siguiente trabajo · AR08.** [Revisar entradas e importar sin perder participantes](HANDOFF-ACCIONES-AR08.md). Revisar las PR #425 a #431 antes de abrir otra rama.\n\n**Ficha pública en Chromium** · [320 px](acciones/ficha-320.png) · [390 px](acciones/ficha-390.png) · [1200 px](acciones/ficha-1200.png). Son ejemplos ficticios. El idioma cambia la interfaz y las fechas. Los textos del organizador se conservan en su idioma original.
 
 **Capturas del recorrido** · [Cupón pendiente de publicación](acciones/cupon-320.png) · [Total de prueba](acciones/bolsa-320.png) · [Recordatorio en el editor](acciones/aviso-320.png). Las tres son de Chromium a 320 px. En la segunda, la bolsa de demostración y los precios del servidor simulado son distintos a propósito. Se acepta el desglose revisado en el diálogo.
 
@@ -307,7 +295,7 @@ La columna «Pieza» enlaza la implementación elegida. Para la función general
 
 ## 9. Contrato de implementación propuesto
 
-**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 a AR06 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
+**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 a AR07 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
 
 | Si te encargan… | Orden de lectura y trabajo | Resultado de ensayo |
 |---|---|---|
@@ -344,7 +332,7 @@ Para fechas de cupón respetar los días inclusivos de [checkPromo](../commerce/
 
 ### Contratos HTTP por fase
 
-AR01 entrega `acciones-status` y AR02 entrega `acciones-studio`. AR06 entrega la lectura pública `acciones-ficha`. La inscripción `acciones-participar` queda reservada para AR07 y aún devuelve 422.
+AR01 entrega `acciones-status` y AR02 entrega `acciones-studio`. AR06 entrega la lectura pública `acciones-ficha`. AR07 incorpora la inscripción verificada con `acciones-participar` en ensayo.
 
 Conservar [api/quotes.js](../api/quotes.js) y [api/orders.js](../api/orders.js). Ambas rutas usan POST y JSON. En [server/commerce-http.mjs](../server/commerce-http.mjs#L34-L60) se exige compra habilitada, restaurante permitido, almacenamiento y cuerpo de hasta 32 KiB. Despachar el prefijo reservado **antes** de [crear presupuestos por defecto](../server/commerce-http.mjs#L189-L190) y [crear pedidos](../server/commerce-http.mjs#L208-L250). Una operación desconocida del prefijo devuelve 422 sin tocar pedidos. No subir archivos ni listas grandes en ese cuerpo.
 
@@ -489,7 +477,7 @@ Cada ficha comparte los contratos y límites del apartado 9 y las pruebas del ap
 - **Crear y guardar.** Esperar 201 y conservar `accionId` y `revision:1`. Repetir sin cambios devuelve 200 y el mismo ID. Enviar `guardar` con ID, revisión 1, nueva clave y todos los datos editados. Esperar revisión 2. Otra escritura con revisión 1 y otra clave devuelve 409. Copiar el texto local antes de recargar la versión guardada.
 - **Consultar.** Usar `ver` con ID o `listar` sin ID. Cada página devuelve hasta 20 elementos. Reenviar `cursor` hasta recibir null. El mismo ID consultado en R2 devuelve 404.
 - **Gestionar.** Para `activar` enviar ID, revisión 2 y clave nueva. Esperar versión 3 y estado programada. Para `cancelar` enviar revisión 3 y `datos.motivo`. Para `archivar` usar revisión 4 tras cancelar. Usar una clave distinta por operación. Cada respuesta devuelve la revisión siguiente.
-- **Límite.** Activar en ensayo no publica anuncios, crea descuentos, recoge entradas ni elige ganadores. Antes de AR07 y AR10 ampliar las condiciones de cancelación y archivo para impedir que queden premios pendientes. No aplicar el SQL a una base compartida.
+- **Límite.** Activar en ensayo no publica anuncios, crea descuentos, recoge entradas ni elige ganadores. AR07 protege el archivo con entradas pendientes. AR10 debe incluir las entregas. No aplicar el SQL a una base compartida.
 
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
@@ -577,13 +565,23 @@ Con M03 y la ficha activos, en QR de mesa elige una acción como destino de **un
 
 ### AR07 Registrar una entrada verificada sin alta comercial
 
-**Dónde intervenir.** Modificar `accion.mjs` y `server/acciones.mjs`. Seguir [la sesión de cliente](../customer-account.mjs#L32-L38) y [el control de correo verificado](../server/customers.mjs#L20-L28).
+**Implementada en ensayo.** [PR #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) sobre AR06, [revisión ebd29d0d](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ebd29d0d12847aae65828093d412d9b02a5867cd). [Ejecución automática](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52608294183). No integrada ni autorizada para producción.
 
-**Pasos.** En ensayo simular el enlace de identificación con `userResolver` y un usuario de prueba. En integración autorizada reutilizar el acceso por correo, volver a la ficha propia y limpiar el fragmento de autenticación. No invocar alta en el club. Exigir `aceptaBases === true`, versión vigente y sesión válida. Usar ID del usuario verificado como identidad del modo simple. Dentro de la transacción comprobar el plazo, validar respuesta y reservar la entrada única. Devolver recibo. Para el piloto omitir suscripción comercial.
+**Recorrido.** Se mantienen públicas las bases. La ficha solo ofrece participar en sorteos y concursos habilitados. La cuenta existente debe volver en la misma pestaña con el estado del enlace coincidente. Se limpia el fragmento de acceso y se usa la sesión de Mi cuenta. Ninguna apertura, identificación ni aceptación por separado crea una entrada. Se exige respuesta de 1 a 500 caracteres después de normalizar y quitar espacios exteriores. Los requisitos libres de las bases requieren revisión humana cuando corresponda. La interfaz se traduce, los textos del restaurante conservan su idioma.
 
-**Prueba de aceptación.** Sin sesión, 401. Bases antiguas, 409. Sin aceptación, 422. Dos toques con la misma clave producen un único recibo. Otra clave de la misma identidad ya admitida devuelve conflicto. Un primer intento inválido puede corregirse. No cambia `marketing-email` ni `marketing-whatsapp`.
+**Datos y seguridad.** La ruta de pedidos comprueba el identificador de sesión y el correo verificado sin abrir un perfil. La ficha obtiene sede y zona de la carta publicada. El servidor filtra origen y contenido. La función SQL bloquea la acción igual que la cancelación, contrasta restaurante, versión de carta, sede, zona, versión de bases y estado antes de escribir. Usa el reloj de la base con inicio incluido y fin excluido. Solo almacena decisiones válidas del formulario, sin correos ni enlaces de autenticación. La restricción única parcial impide dos entradas válidas por cuenta y acción. Una repetición idéntica puede recuperar el recibo después del fin mientras la ficha siga pública. Una cancelación conserva el historial, retira las entradas y oculta la acción. El archivo queda bloqueado mientras haya entradas válidas o en revisión. AR09 y AR10 deberán incorporar cierre y premios.
 
-[Volver al índice de fichas](#10-fichas-de-trabajo)
+**REA y SCULPT.** Referencias completas en §8. A03 Formbricks (e196a11b, AGPL-3.0 con partes MIT y comerciales) separa acceso por enlace y verificación. Se aprovecha ese flujo, sin copiar el envío ni sus dependencias. R07 barbaraborges (158ed039, MIT) distingue candidato y registro verificado. La identidad aquí es la cuenta, nunca el alias o la IP. R09 megoRU (7e857a73, GPL-3.0) evita repetir usuarios. Aquí la base arbitra las peticiones simultáneas. Código propio sin reutilizar fuentes, marcas ni recursos de terceros.
+
+**Rutas cambiadas.** [accion.html](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/accion.html) · [accion.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/accion.mjs) · [accion-participar.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/accion-participar.mjs) · [server/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/server/acciones.mjs) · [server/commerce-http.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/server/commerce-http.mjs) · [server/encendido.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/server/encendido.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/supabase/candidates/acciones.sql) · [tests/acciones-concurrencia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/tests/acciones-concurrencia.mjs) · [tests/acciones-participar.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/tests/acciones-participar.mjs) · [tests/acciones-participar-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/tests/acciones-participar-ui.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ebd29d0d12847aae65828093d412d9b02a5867cd/.github/workflows/acciones.yml).
+
+**Ensayo y apagado.** Aplicar solo al proceso aislado las opciones de AR06 más ACCIONES_PARTICIPAR_TEST=1 o, para restringir, MODULES_BY_RESTAURANT con el identificador del restaurante seguido de :acciones-participar y sin la opción global. Retirar ambas formas de habilitación para apagar la inscripción conservando la lectura. La ruta excluye VERCEL_ENV=production. No instalar el SQL candidato en una base compartida.
+
+**Resultados del 29/12/2026.** El primer intento sin sesión reprodujo 422. Después del cambio devuelve 401. Verificados 403, 404, 409, 422, alta 201 y repetición 200. Las pruebas locales se ejecutaron con PGlite y Chromium aislados. El ejecutable de sistema y el temporal predeterminado no estaban disponibles. Se utilizó un navegador local de la zona de trabajo con temporal propio. La prueba intercepta configuración, correo, sesión y transporte. La pérdida de la primera respuesta conserva la clave en la pestaña. A 320, 390 y 1200 px se verificaron teclado, aceptación sin premarcar, justificante, tres altas y cero filas en clientes, consentimientos y movimientos de puntos. En GitHub pasó el [workflow de Acciones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52608294183) con PostgreSQL de dos conexiones y los recorridos de ficha e inscripción en Chromium y WebKit a los tres anchos. Pasaron modelo, C25, calendario, AR02, QR, Studio y bolsa. El PostgreSQL de dos conexiones, WebKit y la aplicación completa se comprobaron en CI porque la copia local era parcial y no tenía esos motores y dependencias. [Artefacto temporal de CI](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52608294183/artifacts/18181209557).
+
+[Formulario a 320 px](acciones/ar07/form-320.png) · [Escritorio](acciones/ar07/form-1200.png) · [Justificante en inglés](acciones/ar07/receipt-390.png) · [Vídeo del reintento a velocidad reducida](acciones/ar07/participacion.webm)
+
+**Pendientes.** Sin envíos reales, cobros, redes, migraciones compartidas ni fusión. Antes de activar, revisar con Juanma la información de privacidad, requisitos, retención y bases. Probar el retorno del correo en dispositivos físicos y la caducidad de sesión. El justificante en pantalla y la clave de reintento no sobreviven a recargar la página. AR08 incorpora revisión e importación, sin sorteo ni jurado.\n\n[Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR08 Revisar entradas e importar sin perder participantes
 
@@ -856,4 +854,4 @@ MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2
 
 - **Puede avanzar en ensayo** el desarrollo con contratos y datos inventados, simuladores y SQL candidato en memoria. Si falta aprobación externa, conservar el adaptador simulado, registrar el bloqueo y seguir con otra ficha independiente.
 - **Antes de activar** revisar con el responsable las bases, privacidad, plazo de conservación, borrado y reclamaciones. Para C6 se mantiene la revisión de gestoría. Para C26 D se necesitan cuentas y permisos por plataforma. Los envíos comerciales masivos requieren además revisión de consentimiento y baja. Las reglas operativas de [Food Studio](DOCUMENTO-UNICO.md#L209-L223) siguen aplicándose a base de datos, producción, cobros y comunicaciones.
-- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR06 están implementadas y ensayadas localmente con los límites indicados. AR07–AR20 están diseñadas. Ninguna está verificada en producción.
+- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR07 están implementadas y ensayadas localmente con los límites indicados. AR08–AR20 están diseñadas. Ninguna está verificada en producción.
