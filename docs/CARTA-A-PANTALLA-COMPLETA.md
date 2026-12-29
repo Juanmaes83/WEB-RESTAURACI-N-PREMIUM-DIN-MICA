@@ -42,6 +42,8 @@ Studio → «Efectos para tu web» → **Carta a pantalla completa**: encender, 
 
 ## Qué se ha comprobado
 
+**29/12, dos fallos que encontró GitHub y ya están corregidos:** si el vídeo de un plato fallaba tarde, su botón se quedaba a la vista sin nada que enseñar; y en un móvil muy cargado un plato podía quedarse «en camino» aunque ya hubiera llegado. Los dos tienen su prueba, el segundo también con el procesador frenado seis veces.
+
 En Chromium, 31 pruebas: gestos con reloj, página entera, móvil a 320, 390, 768, 844 apaisado y 1366 en los dos idiomas, la web de verdad con el Pedido, y el Studio. En el motor de Safari, 25; ahí el dedo no se puede simular, y en este ordenador tampoco el vídeo (se comprueba en las pruebas de GitHub).
 
 **Sin comprobar:** móvil, tableta y panel táctil de verdad; el barrido rápido con inercia del dedo; Firefox; un lector de pantalla.

@@ -256,11 +256,11 @@ Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fu
 
 | Nº | Qué pide | Estado |
 |---|---|---|
-| 1 | Cerrar #386 y #379 | #386 **fusionada dormida** (`87d0b516`). #379: con lo último de `main`, se fusiona al volver a verde |
+| 1 | Cerrar #386 y #379 | #386 **fusionada dormida** (`87d0b516`). #379 **fusionada dormida** (`956b9f5f`), 118 de 118 en verde. Producción comprobada tras cada una: portada 200, las dos piezas apagadas (503) y sus páginas de ensayo con `noindex`. Variables de Preview a 0 |
 | 2 | Muro de reseñas en la web | **Saltado.** Juan lo dejó en la lista de lo que hay que preguntarle antes de empezar |
-| 3 | Visita al local como recorrido, sala a sala | En cola, lo siguiente. Va sobre Class 43, sin duplicarla |
+| 3 | Visita al local como recorrido, sala a sala | Construida: «La casa abierta», en la rama `escaparates/lote-l-visita`. Va detrás de #388 |
 | 4 | Galería museo, Atelier y Origen Premium | En cola. Origen Premium solo con datos reales del local: sin ellos no se hace |
-| 5 | Monta tu bol, sobre M13 | Hecho, #387 |
+| 5 | Monta tu bol, sobre M13 | #387 **fusionada dormida** (`157ba885`), 118 de 118 en verde. Producción comprobada: portada 200, el bol apagado (503) y su ensayo con `noindex`. Variable de Preview a 0 |
 | 6 | Barritas, casa de té y salsa picante | En cola: se estudia si encajan |
 | 7 | Bodega, segunda parte | En cola. Lo del escáner, aquí debajo |
 | 8 | Archivo de etiquetas de vino | En cola, con la bodega |
