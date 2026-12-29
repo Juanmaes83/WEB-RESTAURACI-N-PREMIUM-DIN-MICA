@@ -10,7 +10,8 @@ import {pricingFromSnapshot} from './quotes.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const error=(status,reason)=>({status,ok:false,reason});
 import {evaluarEntradas,condiciones} from '../commerce/acciones-reglas.mjs';
-const permisos={entradas:'manage',importar:'manage',moderar:'manage',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
+import {resolverSorteo} from './acciones-sorteo.mjs';
+const permisos={entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
 export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
@@ -19,8 +20,8 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
   if(op==='listar'&&cursor!=null&&!UUID.test(cursor))return error(422,'cursor');
   if(!['listar','crear'].includes(op)&&(typeof accionId!=='string'||!UUID.test(accionId)))return error(422,'id');
   const revisionOn=process.env.VERCEL_ENV!=='production'&&process.env.ACCIONES_TEST==='1';
-  const gestionar=['entradas','importar','moderar'].includes(op);
-  if(gestionar&&!revisionOn)return error(404,'apagado');
+  const gestionar=['entradas','importar','moderar'].includes(op),cierre=['cerrar','resolver'].includes(op);
+  if((gestionar||cierre)&&!revisionOn)return error(404,'apagado');
   const write=permisos[op]!=='read';
   if(write){
     if(typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave))return error(422,'clave');
@@ -69,6 +70,13 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
     return reason?error(422,reason):{...before,resultado:show(a),carta:publication.version};
   }
   const input={op,accionId,revision,clave,locationId,carta:publication.version};
+  if(cierre){
+    // Ni la lista ni los ganadores se aceptan desde el navegador.
+    if(Object.keys(datos).length)return error(422,'datos');
+    input.huella=createHash('sha256').update(JSON.stringify([op,accionId,revision])).digest('hex');
+    const paso=(name,extra)=>rpc(name,{...who,p_sites:sedes.map(s=>s.id),p_input:{...input,...extra}});
+    return op==='cerrar'?paso('acciones_cerrar'):resolverSorteo(extra=>paso('acciones_resolver',extra));
+  }
   if(gestionar){
     if(Buffer.byteLength(JSON.stringify(body))>=32768)return error(413,'pagina');
     const {offset=0,total,lote,filas,id,version,estado,motivo}=datos;

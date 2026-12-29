@@ -1,4 +1,5 @@
 import {participantes} from './studio-acciones-entradas.mjs';
+import {cierreYSorteo} from './studio-acciones-sorteo.mjs';
 import {prepararFicha} from './studio-acciones-ficha.mjs';
 import {pieza,verificarPieza} from './commerce/acciones-redes.mjs';
 import {editorCupon} from './commerce/cupones-studio.mjs';
@@ -121,6 +122,7 @@ function editor(host,I,request,first,projectId){
   const box=el('fieldset'),notice=el('p',{role:'status',tabIndex:-1});
   host.append(style,label('p','Ensayo privado. Los cambios en la web requieren publicación aparte.'),notice,box);
   let page=first,dirty=false;
+  const actas=new Map();
   const site=id=>page.sedes.find(s=>s.id===id);
   const translate=()=>{for(const n of host.querySelectorAll('*'))if(n.langKey)n.textContent=t(n.langKey)};
   I.onChange(translate);
@@ -145,7 +147,9 @@ function editor(host,I,request,first,projectId){
       page=r;
       list();
     }else{
-      form(r.resultado,r.visitas);
+      // Solo `ver` trae el acta. Como no cambia, sigue en pantalla al cancelar o archivar.
+      if('acta' in r)actas.set(r.accionId,r.acta);
+      form(r.resultado,r.visitas,actas.get(r.accionId));
       if(op!=='ver')message('Acción guardada.');
     }
   }
@@ -163,7 +167,7 @@ function editor(host,I,request,first,projectId){
     }
     if(page.cursor)box.append(button('Ver más',()=>run('listar',{cursor:page.cursor})));
   }
-  function form(a={},visitas){
+  function form(a={},visitas,acta){
     dirty=false;
     message('');
     const saved=!!a.id,editable=!saved||a.estado==='borrador';
@@ -257,14 +261,24 @@ function editor(host,I,request,first,projectId){
         f.append(purpose,prepare);
       }
       const manage=site(a.locationId)?.gestionar;
+      const privado=(op,fields)=>window.RestaurantLocal.id()===projectId?request(op,fields):Promise.resolve({ok:false});
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&['activa','programada','cerrada'].includes(a.estado))
-        box.append(participantes(I,(op,fields)=>window.RestaurantLocal.id()===projectId?
-          request(op,fields):Promise.resolve({ok:false}),a));
+        box.append(participantes(I,privado,a,!!acta));
+      // El acta llega con la acción: recargar la recupera sin pedir otro sorteo.
+      if(page.revisionOn&&manage&&a.tipo!=='promo'&&(acta||a.estado==='cerrada'))
+        f.before(cierreYSorteo(I,privado,a,acta,async()=>{
+          const anterior=box.querySelector('.ar-acta');
+          await run('ver',{accionId:a.id});
+          const nueva=box.querySelector('.ar-acta');
+          if(nueva===anterior)return false;
+          nueva?.focus();
+          return true;
+        }));
       const activate=button('Activar en ensayo',()=>run('activar',ref));
       if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
       if(manage&&editable)f.append(activate);
-      if(manage&&['cancelada','cerrada'].includes(a.estado))f.append(button('Archivar',()=>run('archivar',ref)));
-      if(manage&&!['archivada','cancelada'].includes(a.estado)){
+      if(manage&&!acta?.resolucion&&['cancelada','cerrada'].includes(a.estado))f.append(button('Archivar',()=>run('archivar',ref)));
+      if(manage&&!acta?.resolucion&&!['archivada','cancelada'].includes(a.estado)){
         if(a.tipo==='promo')f.append(label('p','Cancelar aquí no retira el cupón de la carta.'));
         const reason=field('motivo',nombres.motivo,el('input',{maxLength:500}));
         reason.disabled=false;
