@@ -85,7 +85,8 @@ if(toca('escritorio')){
     assert.equal(await page.locator('#precios a, #precios button').count(),0);assert.match(await page.locator('#c-res').textContent(),/Rellena/);
     await page.locator('#c-com').fill('300');await page.locator('#c-eur').fill('2,5');assert.match(await page.locator('#c-res').textContent(),/Hoy pagas 750 € al mes/);await page.locator('#c-eur').fill('x');assert.match(await page.locator('#c-res').textContent(),/Revisa/);await page.keyboard.press('Enter')});
   await ok('repaso de la carta · seis respuestas, tres mejoras y con teclado',async()=>{
-    for(let i=0;i<6;i++)await page.locator(`[name=q${i}]`).nth(i===5?1:0).check({force:true});assert.equal(await page.locator('#repaso-r li').count(),1);
+    /* se pulsa como una persona: sin forzar, el clic espera a que acabe el desplazamiento suave */
+    for(let i=0;i<6;i++){const n=i===5?1:0;await page.locator('#repaso-q fieldset').nth(i).locator('label').nth(n).click();assert.ok(await page.locator(`[name=q${i}]`).nth(n).isChecked())}assert.equal(await page.locator('#repaso-r li').count(),1);
     for(let i=0;i<6;i++){await page.locator(`[name=q${i}]`).nth(0).focus();await page.keyboard.press('ArrowRight')}assert.equal(await page.locator('#repaso-r li').count(),3);await page.screenshot({path:`${SHOTS}/h-05-repaso.png`})});
   await ok('enlaces · todos llevan a algún sitio, la demo se abre aparte y nada vende, da de alta ni envía',async()=>{
     const a=await page.evaluate(()=>[...document.querySelectorAll('#home a')].map(n=>n.getAttribute('href')));for(const h of a)if(h.startsWith('#'))assert.equal(await page.locator(h).count(),1,h);else assert.equal(h,'./');
