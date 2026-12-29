@@ -3,7 +3,7 @@
 import {awake,h,script} from './sala-api.mjs';
 const FONTS='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Instrument+Sans:wght@400..600&family=Playfair+Display:wght@400..700&display=swap';
 async function prepare(rid,sala,again){
-  if(!await awake())return null;await script('dos-idiomas.js','RestaurantIdiomas');const G=await import('./mientras-esperas.mjs'),room=await G.waitingRoom(rid,sala);if(!room)return null;
+  if(!await awake(rid))return null;await script('dos-idiomas.js','RestaurantIdiomas');const G=await import('./mientras-esperas.mjs'),room=await G.waitingRoom(rid,sala);if(!room)return null;
   for(const u of [FONTS,'./sala.css'])if(!document.querySelector(`link[href="${u}"]`))document.head.append(h('link',{rel:'stylesheet',href:u}));
   const I=window.RestaurantIdiomas,t=I.t,open=h('button',{type:'button',class:'je-abrir','data-juegos':''}),alarm=h('p',{class:'pl-lee',role:'alert'}),lang=I.picker(),mine=[open,lang];document.body.append(alarm);lang.classList.add('je-idioma');
   const games=G.createGames({dishes:room.dishes,onClose(){if(!leaving)setTimeout(()=>open.isConnected&&!games.playing()&&open.focus(),0)}});let leaving=false,focus=null;

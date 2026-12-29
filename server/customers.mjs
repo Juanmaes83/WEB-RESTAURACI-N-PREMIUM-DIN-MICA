@@ -1,6 +1,7 @@
 /* FS14 en el servidor: perfil del cliente por restaurante. Contrato: commerce/profile.mjs (tests/fs14-profile.mjs).
    El cliente entra con enlace por correo (Supabase Auth); sus pedidos se vinculan solo con el correo VERIFICADO.
    Studio: buscar exige customers.read; exportar exige customers.export (dueño, con segundo factor reciente). */
+import {moduleOn} from './encendido.mjs';
 import {attentionEnabled} from './attention-sync.mjs';
 import {authorize} from '../commerce/access.mjs';
 import {repeatOrder,PURPOSES} from '../commerce/profile.mjs';
@@ -8,10 +9,10 @@ import {rewardsService} from './rewards.mjs';
 
 const UUID=/^[0-9a-f-]{36}$/i;
 /* M06 dormida (Lote D, 22/12/2026): la función club_repeat es candidata; sin CLUB_REPEAT_TEST=1, o en Producción, ni se llama. */
-export const repeatEnabled=(env=process.env)=>env.CLUB_REPEAT_TEST==='1'&&env.VERCEL_ENV!=='production';
+export const repeatEnabled=(env=process.env,id)=>moduleOn('CLUB_REPEAT_TEST',id,env);
 /* M18 dormida (Lote D, 22/12/2026): customers_reactivation es candidata; sin REACTIVATION_TEST=1, o en Producción,
    ni se ofrece en Studio ni responde la ruta. */
-export const reactivationEnabled=(env=process.env)=>env.REACTIVATION_TEST==='1'&&env.VERCEL_ENV!=='production';
+export const reactivationEnabled=(env=process.env,id)=>moduleOn('REACTIVATION_TEST',id,env);
 export function customersService({rpc,restaurantId,now=()=>Date.now(),env=process.env}){
   if(!UUID.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const who=user=>user?.id?user:null;
@@ -57,8 +58,8 @@ export function customersService({rpc,restaurantId,now=()=>Date.now(),env=proces
       const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
       if(!tries.some(t=>t.ok))return {status:403,ok:false,reason:'role'};
       /* M06: clientes que vuelven (función candidata club_repeat); si aún no existe, el panel sigue sin ese dato */
-      const repeat=repeatEnabled(env)?await rpc('club_repeat',{p_restaurant:restaurantId}).catch(()=>null):null;
-      return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local(),repeat:repeat||null,reactivation:reactivationEnabled(env)};
+      const repeat=repeatEnabled(env,restaurantId)?await rpc('club_repeat',{p_restaurant:restaurantId}).catch(()=>null):null;
+      return {status:200,ok:true,club:await rewardsService({rpc,restaurantId,now}).local(),repeat:repeat||null,reactivation:reactivationEnabled(env,restaurantId)};
     },
     async staffSearch(actor,q,{full=false}={}){
       /* los clientes son del restaurante entero: vale el permiso en cualquiera de sus sedes */
@@ -78,7 +79,7 @@ export function customersService({rpc,restaurantId,now=()=>Date.now(),env=proces
       const tries=Object.keys(actor?.roles||{'*':null}).map(loc=>authorize(actor,'customers.read',{orgId:restaurantId,locationId:loc},{now:now()}));
       const a=tries.find(t=>t.ok)||tries[0]||{ok:false,reason:'anonymous'};
       if(!a.ok)return {status:403,ok:false,reason:a.reason};
-      if(!reactivationEnabled(env))return {status:404,ok:false,reason:'reactivation'};
+      if(!reactivationEnabled(env,restaurantId))return {status:404,ok:false,reason:'reactivation'};
       const d=Math.min(365,Math.max(30,Number.parseInt(days,10)||60));
       const rows=await rpc('customers_reactivation',{p_restaurant:restaurantId,p_days:d}).catch(()=>null);
       return rows?{status:200,ok:true,days:d,rows}:{status:503,ok:false,reason:'unavailable'};
@@ -90,14 +91,14 @@ export function customersService({rpc,restaurantId,now=()=>Date.now(),env=proces
    q.html no la ofrece y la ruta responde 404 sin tocar la base. La función club_qr_join es candidata
    (supabase/candidates/club_qr_join.sql). Pide un nombre y, si se quiere, un contacto; el consentimiento para
    comunicaciones va aparte, nunca marcado por defecto, y este tramo no envía nada. Reintentos sin duplicar. */
-export const clubJoinEnabled=(env=process.env)=>env.CLUB_ALTA_QR_TEST==='1'&&env.VERCEL_ENV!=='production';
+export const clubJoinEnabled=(env=process.env,id)=>moduleOn('CLUB_ALTA_QR_TEST',id,env);
 /* versión del texto de la casilla que se enseña (pendiente de Juan); queda en el registro de cada consentimiento */
 export const CLUB_CONSENT_VERSION='m06-qr-borrador-1';
 const QR_CODE=/^[0-9a-f]{16}$/;
 const JOIN_STATUS={request:422,name:422,contact:422,'consent-contact':422,unknown:404,busy:429};
 export function clubJoinService({rpc,restaurantId,env=process.env}){
   return {async join(body={}){
-    if(!clubJoinEnabled(env))return {status:404,ok:false,reason:'club-alta'};
+    if(!clubJoinEnabled(env,restaurantId))return {status:404,ok:false,reason:'club-alta'};
     if(!UUID.test(String(restaurantId||'')))return {status:422,ok:false,reason:'restaurant'};
     const code=String(body.code||''),request=String(body.requestId||'');
     if(!QR_CODE.test(code))return {status:422,ok:false,reason:'code'};

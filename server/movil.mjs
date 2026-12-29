@@ -3,15 +3,16 @@
    · Borrar, publicar y tocar el equipo piden la contraseña escrita en los últimos 10 minutos. Lo dice el token, no la página.
    · Edita el mismo borrador que el ordenador. Las reglas están en studio-movil-datos.js; la base, en restaurant_mobile_studio.sql.
    Interruptor propio: STUDIO_MOVIL_TEST=1 y nunca en Producción. Ver docs/STUDIO-MOVIL-ENTREGA.md */
+import {moduleOn} from './encendido.mjs';
 import {randomUUID} from 'node:crypto';
 import D from '../studio-movil-datos.js';
 import {mediaRefs} from './site.mjs';
 import {fromOff,internal} from '../commerce/botella.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,TYPES=['image/jpeg','image/png','image/webp'],MAX_PHOTO=15*1024*1024;
-export const movilEnabled=(e=process.env)=>e.STUDIO_MOVIL_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const movilEnabled=(e=process.env,id)=>moduleOn('STUDIO_MOVIL_TEST',id,e);
 
 /* Tu bodega desde el móvil: dormida aparte, con BODEGA_MOVIL_TEST=1, dentro del Studio móvil */
-export const bodegaMovilEnabled=(e=process.env)=>movilEnabled(e)&&e.BODEGA_MOVIL_TEST==='1';
+export const bodegaMovilEnabled=(e=process.env,id)=>movilEnabled(e,id)&&moduleOn('BODEGA_MOVIL_TEST',id,e);
 /* Open Food Facts (base abierta, licencia ODbL). Solo viaja el código de barras: ni el local, ni la persona, ni la foto.
    → la ficha sugerida, null si no está, o lanza si no contesta: «no está» y «no contesta» no son lo mismo y la página lo dice */
 export function offLookup({fetchImpl=globalThis.fetch,timeout=5000}={}){
@@ -41,14 +42,14 @@ export function publisher({url,apikey,fetchImpl=globalThis.fetch}){
   };
 }
 
-export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,cellar=false,lookup=offLookup(),now=()=>Date.now()}){
+export function movilService({rpc,restaurantId,sign=async()=>({}),signUpload=async()=>null,publish=async()=>({error:'off'}),team=null,cellar=false,awake=()=>true,lookup=offLookup(),now=()=>Date.now()}){
   const id=String(restaurantId||'').toLowerCase(),no=(status,reason,x={})=>({status,ok:false,reason,...x});
   const mediaOf=async s=>sign(mediaRefs({media:s.media,dishes:s.menu?.dishes},id)).catch(()=>({}));
   return {
     async handle(user,authorization,b){
       const at=signedAt(authorization),age=now()/1000-at;
       if(!user?.id)return no(401,'session');if(!at||age>D.SESSION)return no(401,'antigua');
-      if(b.action==='movil-locales')return {status:200,ok:true,places:await rpc('restaurant_mobile_places',{p_user:user.id})||[]};
+      if(b.action==='movil-locales')return {status:200,ok:true,places:(await rpc('restaurant_mobile_places',{p_user:user.id})||[]).filter(x=>awake(x.id))};
       if(!UUID.test(id))return no(422,'restaurant');
       const role=D.roleOf(await rpc('staff_actor',{p_restaurant:id,p_user:user.id}));
       if(!role)return no(403,'role');

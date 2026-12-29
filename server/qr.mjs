@@ -3,13 +3,14 @@
    El papel lleva /q.html?c=<código>&r=<local>: el código no cambia; el destino se cambia desde Studio.
    Destinos cerrados, siempre páginas propias del local (sin redirecciones abiertas). Cada resolución
    deja un escaneo registrado (restaurant_qr_resolve, solo service_role). */
+import {moduleOn} from './encendido.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const CODE=/^[0-9a-f]{16}$/;   /* 16 hex, lo pone la base */
 export const DESTINATIONS=Object.freeze(['carta','opinion','cuenta','mesa']);
 
 /* Interruptor (Lote B, 22/12): apagado por defecto y nunca en Producción. Sin él, la ruta no resuelve
    (q.html abre la carta), no hay avisos de mesa y Studio no enseña los paneles. Las tablas siguen siendo candidatas. */
-export const qrEnabled=(env=process.env)=>env.RESTAURANT_QR_TEST==='1'&&env.VERCEL_ENV!=='production';
+export const qrEnabled=(env=process.env,id)=>moduleOn('RESTAURANT_QR_TEST',id,env);
 
 export function destinationUrl(destination,projectId,code){
   if(!UUID.test(String(projectId||'')))return null;

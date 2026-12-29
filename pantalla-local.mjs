@@ -10,7 +10,7 @@ const I=window.RestaurantIdiomas,t=I.t,html=document.documentElement,q=new URLSe
 const gate=document.getElementById('puerta'),root=document.getElementById('tele'),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const sleep=text=>{html.dataset.pantalla='dormida';gate.textContent=text};
 async function start(){
-  if(!await awake())return sleep('Esta pantalla no está disponible ahora.');
+  if(!await awake(id))return sleep('Esta pantalla no está disponible ahora.');
   const demo=id?null:await import('./sala-demo.mjs'),ask=demo?demo.demoCard(q):()=>card(id),KEY='food-studio.pantalla.'+id;
   let data=null,clock=serverClock(),seen=null,every=id?60000:4000,gone=false;
   const keep=()=>{if(id)try{localStorage.setItem(KEY,JSON.stringify({data,clock:clock.save()}))}catch{}};

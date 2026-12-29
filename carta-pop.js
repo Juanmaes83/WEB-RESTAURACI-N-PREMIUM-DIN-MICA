@@ -529,7 +529,7 @@
   const NIL='00000000-0000-4000-8000-000000000000';let statusPromise=null;
   const isLocal=()=>root.location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname);
   /* En localhost no se pregunta (pruebas estáticas sin /api): apagado. Cualquier error o duda → apagado. */
-  const serverOn=()=>isLocal()?Promise.resolve(false):statusPromise??=fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:NIL,action:'carta-pop-status'})})
+  const serverOn=()=>isLocal()?Promise.resolve(false):statusPromise??=fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:root.RestaurantLocal?.id()||NIL,action:'carta-pop-status'})})
     .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
   const G='https://fonts.googleapis.com/css2?',FONTS={pop:G+'family=Bowlby+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap',
     premium:G+'family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300..600&family=Instrument+Sans:wght@400..600&family=Schibsted+Grotesk:wght@400..700&display=swap'};

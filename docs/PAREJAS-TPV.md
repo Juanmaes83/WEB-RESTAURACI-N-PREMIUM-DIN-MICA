@@ -1,6 +1,6 @@
 # Tu carta y tu TPV · parejas de productos
 
-Estado: **dormida**. Se enciende con `TPV_PAREJAS_TEST=1` y nunca en Producción. Sin migraciones.
+Estado: **dormida**. En ensayo se enciende con `TPV_PAREJAS_TEST=1`. En Producción, solo en el local que nombre la lista ([`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md)), hoy vacía. Sin migraciones.
 
 ## Para qué sirve
 

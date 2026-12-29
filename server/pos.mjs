@@ -1,6 +1,7 @@
 /* Ficha 56 en el servidor: avisos firmados del TPV / reservas y conciliación con el cierre Z.
    Reutiliza integrations/pos-ledger.mjs (validate, mapEvent, reconcile, toReservation, verifySignature).
    El TPV del local llama a POST /api/pos?restaurant=<id> con X-Signature: sha256=<HMAC del cuerpo>. */
+import {moduleOn} from './encendido.mjs';
 import {validate,mapEvent,reconcile,toReservation,verifySignature,emptyLedger} from '../integrations/pos-ledger.mjs';
 import {randomBytes} from 'node:crypto';
 import {summarize} from '../commerce/owner-summary.mjs';
@@ -12,9 +13,9 @@ const text=v=>String(v??'').trim();
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(text(s));
 
 /* M20 dormida (Lote D, 22/12/2026): owner_week es candidata; sin WEEK_SUMMARY_TEST=1, o en Producción, la ruta no existe. */
-export const weekEnabled=(env=process.env)=>env.WEEK_SUMMARY_TEST==='1'&&env.VERCEL_ENV!=='production';
-/* Parejas TPV ↔ carta (29/12/2026), dormida: sin TPV_PAREJAS_TEST=1, o en Producción, la ruta no existe. */
-export const pairsEnabled=(env=process.env)=>env.TPV_PAREJAS_TEST==='1'&&env.VERCEL_ENV!=='production';
+export const weekEnabled=(env=process.env,id)=>moduleOn('WEEK_SUMMARY_TEST',id,env);
+/* Parejas TPV ↔ carta (29/12/2026), dormida: sin TPV_PAREJAS_TEST=1, o en Producción si el local no está en la lista, la ruta no existe. */
+export const pairsEnabled=(env=process.env,id)=>moduleOn('TPV_PAREJAS_TEST',id,env);
 export function posService({rpc,restaurantId}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   /* la carta PUBLICADA: platos y, si hay Bodega, sus copas y botellas */
@@ -58,7 +59,7 @@ export function posService({rpc,restaurantId}){
     },
     async status(){
       const c=await rpc('pos_connection',{p_restaurant:restaurantId});
-      return {status:200,ok:true,connected:!!c,...(c?{source:c.source,mapping:c.mapping,updatedAt:c.updated_at}:{}),...(pairsEnabled()?{pairs:true}:{})};
+      return {status:200,ok:true,connected:!!c,...(c?{source:c.source,mapping:c.mapping,updatedAt:c.updated_at}:{}),...(pairsEnabled(process.env,restaurantId)?{pairs:true}:{})};
     },
     /* dueño: qué ha vendido el TPV en 90 días y con qué plato de la carta va cada código */
     async pairs(){
@@ -100,7 +101,7 @@ export function posService({rpc,restaurantId}){
     async reconcile(close={}){
       if(!isDay(close.businessDate))return {status:422,ok:false,reason:'businessDate'};
       const rows=await rpc('pos_day',{p_restaurant:restaurantId,p_date:close.businessDate})||[];
-      const c=pairsEnabled()?await rpc('pos_connection',{p_restaurant:restaurantId}):null;
+      const c=pairsEnabled(process.env,restaurantId)?await rpc('pos_connection',{p_restaurant:restaurantId}):null;
       const ledger=emptyLedger();
       for(const {raw,e} of rows)ledger.events[raw.source+'|'+raw.eventId]={raw,e:remap(e,c)};
       return {status:200,ok:true,...reconcile(ledger,{...close,restaurantId:undefined})};

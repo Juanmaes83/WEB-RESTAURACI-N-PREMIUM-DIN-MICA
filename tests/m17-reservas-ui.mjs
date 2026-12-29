@@ -104,7 +104,7 @@ await ok('dormido: el servidor solo lo enciende con RESERVATIONS_BOOK_TEST=1 fue
   for(const [s,b] of [[200,{ok:true,enabled:false}],[200,{ok:true}],[200,{ok:true,enabled:'true'}],[401,{ok:false}],[503,{ok:true,enabled:true}],['throw',null]])
     assert.equal(await enabled({...T,fetchImpl:f(s,b)}),false,JSON.stringify([s,b]));
   assert.match(readFileSync(new URL('../restaurant-cloud-preview.js',import.meta.url),'utf8'),/if \(await m\.enabled\(\{token, projectId:draft\.id\}\)\) m\.mount\(panel/);
-  assert.match(readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8'),/action==='reservations-status'\)return send\(res,\{status:200,ok:true,enabled:reservationsBookEnabled\(\)\}\)/);
+  assert.match(readFileSync(new URL('../server/commerce-http.mjs',import.meta.url),'utf8'),/action==='reservations-status'\)return send\(res,\{status:200,ok:true,enabled:reservationsBookEnabled\(process\.env,p\.body\.restaurantId\)\}\)/);
 });
 await b.close();server.close();
 console.log(`m17-reservas-ui: ${n}/${n} PASS`);
