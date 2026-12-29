@@ -1,0 +1,140 @@
+-- AR02 · Candidato para pgSandbox. No aplicar a bases compartidas.
+create table public.acciones (
+  restaurant_id uuid not null references public.restaurant_projects(id) on delete cascade,
+  id uuid not null default gen_random_uuid(),
+  slug uuid not null default gen_random_uuid(),
+  owner_id uuid not null,
+  created_at timestamptz not null default now(),
+  datos jsonb not null,
+  location_id text generated always as (datos->>'locationId') stored not null,
+  tipo text generated always as (datos->>'tipo') stored not null check (tipo in ('promo','sorteo','concurso')),
+  titulo text generated always as (datos->>'titulo') stored not null,
+  zona text generated always as (datos->>'zona') stored not null,
+  inicio timestamptz, fin timestamptz, check (fin>inicio),
+  revision integer not null default 1 check (revision>0),
+  estado text not null default 'borrador' check (estado in ('borrador','programada','activa','cancelada','archivada')),
+  primary key (restaurant_id,id), unique (restaurant_id,slug)
+);
+create table public.accion_versiones (
+  restaurant_id uuid not null, accion_id uuid not null, revision integer not null,
+  datos jsonb not null, carta integer not null, activada timestamptz not null default now(),
+  primary key (restaurant_id,accion_id,revision),
+  foreign key (restaurant_id,accion_id) references public.acciones on delete cascade
+);
+create table public.accion_eventos (
+  restaurant_id uuid not null, accion_id uuid not null, revision integer not null,
+  actor uuid not null, op text not null, fecha timestamptz not null default now(), motivo text,
+  primary key (restaurant_id,accion_id,revision),
+  foreign key (restaurant_id,accion_id) references public.acciones on delete cascade
+);
+create table public.accion_operaciones (
+  restaurant_id uuid not null, accion_id uuid not null, actor uuid not null,
+  op text not null, clave text not null, huella text not null, respuesta jsonb not null,
+  primary key (restaurant_id,actor,op,clave),
+  foreign key (restaurant_id,accion_id) references public.acciones on delete cascade
+);
+alter table public.acciones enable row level security;
+alter table public.accion_versiones enable row level security;
+alter table public.accion_eventos enable row level security;
+alter table public.accion_operaciones enable row level security;
+revoke all on public.acciones, public.accion_versiones, public.accion_eventos, public.accion_operaciones
+  from public, anon, authenticated, service_role;
+
+-- Las fechas originales conservan el desplazamiento. Los índices temporales usan instantes.
+create function public.acciones_studio(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  oper text:=p_input->>'op';
+  key_req text:=p_input->>'clave';
+  d jsonb:=p_input->'datos';
+  a public.acciones%rowtype;
+  prev public.accion_operaciones%rowtype;
+  roles jsonb:=public.staff_actor(p_restaurant,p_user);
+  sede text;
+  perfil text;
+  salida jsonb;
+  items jsonb;
+  instante timestamptz;
+  oculto constant jsonb:='{"status":404,"ok":false,"reason":"accion"}';
+  conflicto constant jsonb:='{"status":409,"ok":false,"reason":"revision"}';
+begin
+  if oper='listar' then
+    select coalesce(jsonb_agg(ficha order by id),'[]') into items from (
+      select x.id, jsonb_build_object('id',x.id,'locationId',x.location_id,'titulo',x.titulo,'tipo',x.tipo,
+        'estado',x.estado,'revision',x.revision,'inicio',x.datos->>'inicio','fin',x.datos->>'fin') ficha
+      from public.acciones x where x.restaurant_id=p_restaurant and p_sites ? x.location_id
+        and coalesce(roles->>x.location_id,roles->>'*') in ('owner','manager','editor')
+        and (p_input->>'cursor' is null or x.id>(p_input->>'cursor')::uuid)
+      order by x.id limit 21
+    ) as pagina;
+    return jsonb_build_object('ok',true,'status',200,'items',items-20,
+      'cursor',case when jsonb_array_length(items)>20 then items->19->>'id' end);
+  end if;
+  -- Orden único en escrituras: clave de petición, fila del restaurante, comprobación de permisos y revisión.
+  if oper<>'ver' then
+    perform pg_advisory_xact_lock(hashtextextended(concat_ws('/',p_restaurant,p_user,oper,key_req),0));
+  end if;
+  if oper='crear' then
+    sede:=d->>'locationId';
+  else
+    select * into a from public.acciones where restaurant_id=p_restaurant and id=(p_input->>'accionId')::uuid for update;
+    if not found then return oculto; end if;
+    sede:=a.location_id;
+  end if;
+  perfil:=coalesce(roles->>sede,roles->>'*','');
+  if not (p_sites ? sede) or perfil not in ('owner','manager','editor') then return oculto; end if;
+  if oper<>'ver' then
+    if perfil='editor' and oper not in ('crear','guardar') then
+      return '{"status":403,"ok":false,"reason":"role"}';
+    end if;
+    select * into prev from public.accion_operaciones where restaurant_id=p_restaurant and actor=p_user
+      and op=oper and clave=key_req;
+    if found then
+      if prev.huella is distinct from p_input->>'huella' then
+        return '{"status":409,"ok":false,"reason":"clave"}';
+      end if;
+      return prev.respuesta||'{"status":200}'::jsonb;
+    end if;
+    if oper<>'crear' and a.revision is distinct from (p_input->>'revision')::int then return conflicto; end if;
+    if (p_input->>'carta')::int is distinct from
+      (select max(draft_version) from public.restaurant_preview_publications where project_id=p_restaurant)
+      then return '{"status":409,"ok":false,"reason":"carta"}'; end if;
+    if p_input ? 'error' then return jsonb_build_object('status',422,'ok',false,'reason',p_input->>'error'); end if;
+    instante:=clock_timestamp();
+    if oper='crear' then
+      insert into public.acciones(restaurant_id,owner_id,datos,inicio,fin)
+        values (p_restaurant,p_user,d,nullif(d->>'inicio','')::timestamptz,nullif(d->>'fin','')::timestamptz)
+        returning * into a;
+    else
+      if oper='guardar' and a.estado='borrador' and d->>'locationId'=sede then
+        a.datos:=d;
+        a.inicio:=nullif(d->>'inicio','')::timestamptz;
+        a.fin:=nullif(d->>'fin','')::timestamptz;
+      elsif oper='activar' and a.estado='borrador' and a.inicio is not null and a.fin>instante and a.datos=d then
+        a.estado:=case when a.inicio>instante then 'programada' else 'activa' end;
+        insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
+          values(p_restaurant,a.id,a.revision+1,a.datos,(p_input->>'carta')::int);
+      elsif oper='cancelar' and a.estado in ('borrador','programada','activa') and length(p_input->>'motivo')>0 then
+        a.estado:='cancelada';
+      elsif oper='archivar' and (a.estado='cancelada' or (a.estado in ('programada','activa') and a.fin<=instante)) then
+        -- Antes de AR07/10 no existen entradas ni entregas. Extender esta guarda al introducirlas.
+        a.estado:='archivada';
+      else
+        return '{"status":409,"ok":false,"reason":"estado"}';
+      end if;
+      update public.acciones x set datos=a.datos,inicio=a.inicio,fin=a.fin,estado=a.estado,revision=a.revision+1
+        where x.restaurant_id=p_restaurant and x.id=a.id returning * into a;
+    end if;
+  end if;
+  salida:=jsonb_build_object('status',case when oper='crear' then 201 else 200 end,'ok',true,'accionId',a.id,
+    'revision',a.revision,'resultado',a.datos||jsonb_build_object('id',a.id,'estado',a.estado,'revision',a.revision,'slug',a.slug));
+  if oper<>'ver' then
+    insert into public.accion_eventos(restaurant_id,accion_id,revision,actor,op,motivo)
+      values(p_restaurant,a.id,a.revision,p_user,oper,p_input->>'motivo');
+    insert into public.accion_operaciones(restaurant_id,accion_id,actor,op,clave,huella,respuesta)
+      values(p_restaurant,a.id,p_user,oper,key_req,p_input->>'huella',salida);
+  end if;
+  return salida;
+end $$;
+revoke all on function public.acciones_studio(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
+grant execute on function public.acciones_studio(uuid,uuid,jsonb,jsonb) to service_role;
