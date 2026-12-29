@@ -261,15 +261,24 @@ Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fu
 | 3 | Visita al local como recorrido, sala a sala | «La casa abierta», #389 **fusionada dormida** (`ea94a184`), 133 de 133 en verde. Va antes de la visita (Class 43) y usa sus fotos, sin duplicarla. Producción comprobada: portada 200, la pieza apagada (503) y su ensayo con `noindex`. Variable de Preview a 0. Antes hubo dos fallos en GitHub: faltaba un archivo de procedencia y una medida de color de la prueba era demasiado fina |
 | 4 | Galería museo, Atelier y Origen Premium | La galería museo ya existe: es El pasillo de los recuerdos (#385), hecho a partir de `ghost-gallery`. Atelier: #390 **fusionado dormido** (`c089c7fd`), todo en verde; Producción comprobada, 200 y 503. **Origen Premium, saltado:** sin datos reales de un local (productor, zona, lote) habría que inventarlos |
 | 5 | Monta tu bol, sobre M13 | #387 **fusionada dormida** (`157ba885`), 118 de 118 en verde. Producción comprobada: portada 200, el bol apagado (503) y su ensayo con `noindex`. Variable de Preview a 0 |
-| 6 | Barritas, casa de té y salsa picante | En cola: se estudia si encajan |
-| 7 | Bodega, segunda parte | Hecha, #391: Excel, CSV y carta de vinos, existencias, lotes y hasta 300 vinos. **Sin probar con el Excel ni la carta de un local real.** Lo del escáner, aquí debajo |
-| 8 | Archivo de etiquetas de vino | En cola, con la bodega |
+| 6 | Barritas, casa de té y salsa picante | **Estudiadas: no piden ningún motor nuevo.** El detalle, aquí debajo |
+| 7 | Bodega, segunda parte | #391 **fusionada dormida** (`ec1b0f73`), todo en verde; Producción comprobada: Excel, CSV y carta de vinos, existencias, lotes y hasta 300 vinos. **Sin probar con el Excel ni la carta de un local real.** Lo del escáner, aquí debajo |
+| 8 | Archivo de etiquetas de vino | Hecho, #393. Va delante de la bodega, con sus mismos vinos, y sirve de buscador para bodegas grandes |
 | 9 | El Hilo de Humo y El Escaparate que Obedece | **Saltados.** Faltan las fotos del local y de su calle |
 | 10 | La carta a pantalla completa | #388 **fusionada dormida** (`c563584e`), 128 de 128 |
-| 11 | Exportador de vídeo fiable y licencias | En cola |
+| 11 | Exportador de vídeo fiable y licencias | El exportador ya era fiable desde el 28/12. Licencias: registro nuevo en `docs/LICENCIAS-Y-ORIGEN.md`, #392, que espera el sí de Juan porque trae GSAP a casa y eso cambia la web pública. **Una duda importante:** la licencia de GSAP no es MIT y pone un límite a los creadores de animaciones; Juan debe preguntarlo por escrito antes de vender |
 | 12 | Marketing y empresa | **Saltado.** Va al final, en privado, y falta la zona y el tipo de local |
 | 13 | PDF de imprenta y caja de desayuno | **Saltado** hasta que Juan lo reabra. Estaba en su lista del 28/12 y esta auditoría lo para: necesita un sí o un no |
 | 14 | Pruebas con aparatos de verdad | Los pasos quedan escritos en cada documento. Las hace Juan |
+
+**Punto 6, estudiado con REA y SCULPT el 29/12:**
+
+| Referencia | Licencia | Qué aporta | Qué tenemos ya | Decisión |
+|---|---|---|---|---|
+| Barritas (`protein-bars`) | No se puede saber: la dirección da error 404 | — | — | **No evaluable.** Hace falta el enlace bueno |
+| Casa de té | MIT | Entrar en el local, seis tés con barrido de tinta, ingredientes que saltan | La casa abierta, las bebidas (Class 25) y el plato por capas (Class 26 y 48) | Encaja en hostelería, pero solo faltan **fotos reales** de un salón de té. Sin motor nuevo |
+| Salsa picante | MIT | Un bote en 3D que gira | El plato giratorio (Class 34) y el ejemplo picante | Sin motor nuevo |
+| Barbería, gimnasio, escalada, torre | — | Solo el recorrido «entrar en el sitio» | La casa abierta | No son hostelería. No se hacen |
 
 **Qué usa de verdad «Tu bodega desde el móvil» (#384):**
 

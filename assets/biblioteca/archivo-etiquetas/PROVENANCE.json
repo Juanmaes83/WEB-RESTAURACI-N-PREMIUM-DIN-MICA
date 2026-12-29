@@ -1,0 +1,34 @@
+{
+  "fecha": "2026-12-29",
+  "lote": "El archivo de etiquetas",
+  "origen": "Imágenes propias: escena modelada, iluminada y calculada en este repositorio. Sin fotos ni modelos de otros.",
+  "licencia": "propia",
+  "piezas": {
+    "mesa": {
+      "archivo": "mesa.webp",
+      "ancho": 2400,
+      "alto": 1800,
+      "bytes": 125034,
+      "es": "Mesa de nogal con un cajón de fichero abierto, una copa de vino y tres corchos",
+      "en": "Walnut table with an open card-file drawer, a glass of wine and three corks",
+      "sha256": "43e00b1bb6fa938264ac59883b9db2da282175310eff5776b301b56b27d07296",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/archivo-etiquetas.blender.py"
+      }
+    },
+    "frente": {
+      "archivo": "frente.webp",
+      "ancho": 780,
+      "alto": 284,
+      "bytes": 23482,
+      "es": "Frente de roble del cajón, con portaetiquetas y tirador de latón",
+      "en": "Oak drawer front with a brass label holder and pull",
+      "sha256": "d7a97a5bb417ffdab90c80d7e9d5238f12a29b636418aeb028140e0017384d78",
+      "generacion": {
+        "model": "Blender 5.2 (Cycles)",
+        "job": "tools/archivo-etiquetas.blender.py"
+      }
+    }
+  }
+}

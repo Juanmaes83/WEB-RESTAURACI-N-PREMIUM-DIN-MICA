@@ -6214,6 +6214,30 @@
     "origen": "motor"
    }
   ],
+  "archivo-etiquetas": [
+   {
+    "id": "archivo-etiquetas-mesa",
+    "es": "Mesa de nogal con un cajón de fichero abierto, una copa de vino y tres corchos",
+    "en": "Walnut table with an open card-file drawer, a glass of wine and three corks",
+    "file": "assets/biblioteca/archivo-etiquetas/mesa.webp",
+    "sha256": "43e00b1bb6fa938264ac59883b9db2da282175310eff5776b301b56b27d07296",
+    "origen": "biblioteca",
+    "job": "tools/archivo-etiquetas.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/archivo-etiquetas/PROVENANCE.md"
+   },
+   {
+    "id": "archivo-etiquetas-frente",
+    "es": "Frente de roble del cajón, con portaetiquetas y tirador de latón",
+    "en": "Oak drawer front with a brass label holder and pull",
+    "file": "assets/biblioteca/archivo-etiquetas/frente.webp",
+    "sha256": "d7a97a5bb417ffdab90c80d7e9d5238f12a29b636418aeb028140e0017384d78",
+    "origen": "biblioteca",
+    "job": "tools/archivo-etiquetas.blender.py",
+    "modelo": "Blender 5.2 (Cycles)",
+    "procedencia": "assets/biblioteca/archivo-etiquetas/PROVENANCE.md"
+   }
+  ],
   "atelier": [
    {
     "id": "atelier-pared-ancha-marco-luz",
