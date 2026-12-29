@@ -28,7 +28,7 @@ env:
 jobs:
   home-comercial:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20 # el 29/12 la réplica de Ubuntu iba a 100 kB/s y se cortaba a mitad de descarga
     steps:
       - uses: actions/checkout@v4
         id: repo

@@ -810,8 +810,20 @@ window.RestaurantLocal=Object.freeze({id(){
     if(r.ok&&d.ok===true&&d.enabled===true)await script('studio-legible.js','studioLegibleRuntime');
   })().catch(()=>{studioLegiblePromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioLegible()},true);
+  /* Studio en claro (C24, 29/12): lo que se lee dentro, en palabras de restaurante y en los dos idiomas. Solo cambia lo que se ve, nunca lo que se guarda. DORMIDO: pregunta al abrir el Studio
+     (STUDIO_PALABRAS_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/STUDIO-PALABRAS.md */
+  let studioPalabrasPromise=null;
+  const loadStudioPalabras=()=>studioPalabrasPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'studio-palabras-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true&&d.textos==='claros'))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await script('studio-palabras-datos.js','studioPalabrasDataRuntime');await script('studio-palabras.js','studioPalabrasRuntime');
+  })().catch(()=>{studioPalabrasPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioPalabras()},true);
   /* la ventana de entrar sale antes que el Studio */
-  if(new URLSearchParams(location.search).get('cloud')==='1')loadStudioLegible();
+  if(new URLSearchParams(location.search).get('cloud')==='1'){loadStudioLegible();loadStudioPalabras()}
 
   /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda
      está elegida en Recuerdos o se abre el Studio, y solo si entrada-status responde encendido (ENTRADA_CUERDA_TEST, nunca en

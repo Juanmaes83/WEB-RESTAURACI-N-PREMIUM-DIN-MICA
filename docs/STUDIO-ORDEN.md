@@ -63,7 +63,7 @@ Comprobado después de fusionar: Producción publicada, sin errores y sin ningú
 ## Lo que sigue pendiente
 
 - Entrada del equipo al Studio de ordenador (ver arriba): cambio en la base, con permiso de Juan.
-- Fase 3: dentro de cada sección la letra sigue siendo pequeña.
+- La letra pequeña de dentro se arregló en la fase 3 ([`STUDIO-LEGIBLE.md`](STUDIO-LEGIBLE.md)) y los textos, en la fase 4 ([`STUDIO-PALABRAS.md`](STUDIO-PALABRAS.md)).
 
 ## Ficheros
 

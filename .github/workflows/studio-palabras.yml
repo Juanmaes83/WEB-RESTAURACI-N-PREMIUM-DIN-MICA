@@ -1,0 +1,100 @@
+name: Studio en claro
+
+# Studio en claro (C24, 29/12): ni una palabra de programador, español e inglés, y cada casilla con su nombre. Dormido con STUDIO_PALABRAS_TEST.
+# Corre con cualquier cambio en el Studio: si alguien añade una pieza con «preset» o sin inglés, aquí se ve.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '*studio*.js'
+      - '*studio*.mjs'
+      - 'class*.js'
+      - 'accesos-*.js'
+      - 'dos-idiomas.js'
+      - 'app-v4.js'
+      - 'rubik-seo-geo-*.js'
+      - 'restaurant-cloud-preview.js'
+      - 'restaurant-photo-editor.js'
+      - 'styles*.css'
+      - 'index.html'
+      - 'server/encendido.mjs'
+      - 'server/commerce-http.mjs'
+      - 'tests/studio-palabras-e2e.mjs'
+      - 'tests/support/medir-legible.mjs'
+      - '.github/workflows/studio-palabras.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  palabras:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: reglas, maquina: ubuntu-24.04, motor: chromium, pruebas: 'diccionario reglas reglas2 guarda'}
+          - {parte: ordenador, maquina: ubuntu-24.04, motor: chromium, pruebas: '1440 1440b'}
+          - {parte: ordenador-2, maquina: ubuntu-24.04, motor: chromium, pruebas: '1440c 1440d'}
+          - {parte: movil, maquina: ubuntu-24.04, motor: chromium, pruebas: '390 390b'}
+          - {parte: movil-2, maquina: ubuntu-24.04, motor: chromium, pruebas: '390c 390d'}
+          - {parte: estrecho, maquina: ubuntu-24.04, motor: chromium, pruebas: '320 320b'}
+          - {parte: estrecho-2, maquina: ubuntu-24.04, motor: chromium, pruebas: '320c 320d'}
+          - {parte: ingles, maquina: ubuntu-24.04, motor: chromium, pruebas: 'ingles inglesb'}
+          - {parte: ingles-2, maquina: ubuntu-24.04, motor: chromium, pruebas: 'inglesc inglesd'}
+          - {parte: safari-reglas, maquina: macos-15, motor: webkit, pruebas: 'reglas reglas2'}
+          - {parte: safari-movil, maquina: macos-15, motor: webkit, pruebas: '390 390b'}
+          - {parte: safari-ingles, maquina: macos-15, motor: webkit, pruebas: 'ingles'}
+    name: studio en claro (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0
+      - name: Instalar el navegador
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install ${{ matrix.motor }}
+          # en Chromium las bibliotecas ya vienen en la máquina: si la réplica de Ubuntu va lenta (29/12), no se espera
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Studio en claro · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/studio-palabras
+        run: node --import ./tests/support/local-resources.mjs tests/studio-palabras-e2e.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-palabras-${{ matrix.parte }}
+          path: tests/screenshots/studio-palabras/
+          retention-days: 7
