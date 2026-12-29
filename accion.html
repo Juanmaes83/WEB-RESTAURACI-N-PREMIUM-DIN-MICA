@@ -43,15 +43,15 @@
       .hero h1{max-width:100%;margin-top:46px}
       .dates{grid-template-columns:minmax(0,1fr)}
     }
-    :is(#entry,#prize,#gallery,#invite,#game){border-top:1px dashed #aa9b80;padding:clamp(22px,5vw,52px);background:#edf1e8;border-radius:0 0 18px 18px}
-    :is(#entry,#prize,#gallery,#invite,#game) form{display:grid;gap:16px;max-width:38rem}
-    :is(#entry,#prize,#gallery,#invite,#game) input,:is(#entry,#prize,#gallery,#invite,#game) textarea{font:inherit;color:inherit;min-height:48px;width:100%;margin-top:6px;border:1px solid #637868;border-radius:10px;padding:10px;background:#fffdf6}
-    :is(#entry,#prize,#gallery,#invite,#game) .accept{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
-    :is(#entry,#prize,#gallery,#invite,#game) input[type=checkbox]{flex:0 0 24px;width:24px;min-width:24px;max-width:24px;padding:0;height:24px;min-height:24px;margin:0;accent-color:#193930}
-    :is(#entry,#prize,#gallery,#invite,#game) button{background:#193930;color:#fffdf6;min-height:48px;font-weight:650;padding:10px 20px;justify-self:start}
-    :is(#entry,#prize,#gallery,#invite,#game) button:disabled{opacity:.65}
-    :is(#entry,#prize,#gallery,#invite,#game) [role=status]{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
-    :is(#entry,#prize,#gallery,#invite,#game) [role=status]:empty{margin:0}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask){border-top:1px dashed #aa9b80;padding:clamp(22px,5vw,52px);background:#edf1e8;border-radius:0 0 18px 18px}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) form{display:grid;gap:16px;max-width:38rem}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) input,:is(#entry,#prize,#gallery,#invite,#game,#ask) textarea{font:inherit;color:inherit;min-height:48px;width:100%;margin-top:6px;border:1px solid #637868;border-radius:10px;padding:10px;background:#fffdf6}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) .accept{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) input[type=checkbox]{flex:0 0 24px;width:24px;min-width:24px;max-width:24px;padding:0;height:24px;min-height:24px;margin:0;accent-color:#193930}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) button{background:#193930;color:#fffdf6;min-height:48px;font-weight:650;padding:10px 20px;justify-self:start}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) button:disabled{opacity:.65}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) [role=status]{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) [role=status]:empty{margin:0}
     #prize p{white-space:pre-line}
     #entry .preview{display:block;width:100%;max-height:360px;object-fit:contain;background:#193930;border-radius:12px}
     #entry .pick{position:relative;display:grid;place-items:center;min-height:48px;border:1px solid #193930;border-radius:24px;background:#fffdf6;font-weight:650;cursor:pointer}
@@ -92,6 +92,9 @@
     #entry .question{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
     #entry .question>strong{font-weight:650;overflow-wrap:anywhere}
     #entry input[type=radio]{flex:0 0 24px;width:24px;height:24px;min-height:24px;margin:0;accent-color:#193930}
+    #ask{background:#fffdf6}
+    :is(#entry,#invite):has(~#ask:not([hidden])){border-radius:0}
+    #ask form{margin-top:16px}
     #invite:not([hidden]){display:grid;justify-items:start;gap:14px;background:#fffdf6}
     #entry:has(+#invite:not([hidden])),.dates+#invite{border-radius:0}
     .dates+#invite:not([hidden]){border-top:0;background:#fff1cf}
@@ -128,7 +131,7 @@
         </svg>
         <p class="type"></p><h1></h1><p class="status"></p>
       </div>
-      <div class="paper"><div class="dates"></div><section id="prize" hidden></section><section id="gallery" hidden></section><section id="game" hidden></section><div class="body"></div><section id="entry" hidden></section><section id="invite" hidden></section></div>
+      <div class="paper"><div class="dates"></div><section id="prize" hidden></section><section id="gallery" hidden></section><section id="game" hidden></section><div class="body"></div><section id="entry" hidden></section><section id="invite" hidden></section><section id="ask" hidden></section></div>
     </article>
     <button id="retry" hidden>Volver a intentar</button>
   </main>

@@ -13,20 +13,22 @@ import {evaluarEntradas,condiciones} from '../commerce/acciones-reglas.mjs';
 import {resolverSorteo} from './acciones-sorteo.mjs';
 import {candidaturas,evaluar,fallar,juradoVigente,equipoElegible} from './acciones-jurado.mjs';
 import {adjuntarObra,firmarObras,obrasStudio} from './acciones-medios.mjs';
+import {atencionStudio,avisarPremio} from './acciones-mensajes.mjs';
 import {publicacionesStudio} from './acciones-publicacion.mjs';
 import {mensajesStudio} from './acciones-instagram.mjs';
 import {fuentesStudio} from './acciones-fuentes.mjs';
 import {informe} from './acciones-informe.mjs';
 import {juegoPublico,esInstantaneo,respuestasValidas} from '../commerce/acciones-juego.mjs';
 import {gestionarPremio,entregarPremio} from './acciones-entrega.mjs';
-const permisos={publicaciones:'manage',material:'manage',programar:'manage',despachar:'manage',reintentar:'manage',anular:'manage',mensajes:'manage',respuesta:'manage',probar:'manage',revisar:'manage',fuentes:'manage',leer:'manage',entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
+const permisos={atencion:'deliver',atender:'deliver',avisarPremio:'manage',publicaciones:'manage',material:'manage',programar:'manage',despachar:'manage',reintentar:'manage',anular:'manage',mensajes:'manage',respuesta:'manage',probar:'manage',revisar:'manage',fuentes:'manage',leer:'manage',entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
-export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,juegoOn=false,fuentesOn=false,mensajesOn=false,copias=null,base='',almacen=null,ahora=Date.now()}){
+export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,juegoOn=false,fuentesOn=false,mensajesOn=false,copias=null,atencionOn=false,base='',almacen=null,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
   const {restaurantId,op,accionId,revision,clave,cursor,datos={}}=body;
   if(typeof op!=='string'||!Object.hasOwn(permisos,op))return error(422,'op');
   if(op==='listar'&&cursor!=null&&!UUID.test(cursor))return error(422,'cursor');
-  if(!['listar','crear','entregar'].includes(op)&&(typeof accionId!=='string'||!UUID.test(accionId)))return error(422,'id');
+  const atiende=['atencion','atender'].includes(op);
+  if(!['listar','crear','entregar'].includes(op)&&!atiende&&(typeof accionId!=='string'||!UUID.test(accionId)))return error(422,'id');
   const revisionOn=process.env.VERCEL_ENV!=='production'&&process.env.ACCIONES_TEST==='1';
   const gestionar=['entradas','importar','moderar'].includes(op),cierre=['cerrar','resolver'].includes(op),premio=['emitir','sustituir'].includes(op);
   const jurado=['candidaturas','evaluar'].includes(op),fotos=['obras','obra','popular'].includes(op),fotosOn=!!almacen;
@@ -38,10 +40,11 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
   if(mensajeria&&!(mensajesOn&&revisionOn))return error(404,'apagado');
   const anuncios=['publicaciones','material','programar','despachar','reintentar','anular'].includes(op),publicarOn=!!copias;
   if(anuncios&&!(publicarOn&&revisionOn))return error(404,'apagado');
-  const write=permisos[op]!=='read'&&!['informe','fuentes','mensajes','publicaciones'].includes(op);
+  if((atiende||op==='avisarPremio')&&!(atencionOn&&revisionOn))return error(404,'apagado');
+  const write=permisos[op]!=='read'&&!['informe','fuentes','mensajes','publicaciones','atencion'].includes(op);
   if(write){
     if(typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave))return error(422,'clave');
-    if(['crear','entregar'].includes(op)?(accionId!=null||revision!=null):(!Number.isSafeInteger(revision)||revision<1))return error(422,'revision');
+    if(['crear','entregar','atender'].includes(op)?(accionId!=null||revision!=null):(!Number.isSafeInteger(revision)||revision<1))return error(422,'revision');
     if(!datos||typeof datos!=='object'||Array.isArray(datos))return error(422,'datos');
   }
   const who={p_restaurant:restaurantId,p_user:user.id};
@@ -68,11 +71,12 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
   const call=p_input=>rpc('acciones_studio',{...who,p_input,p_sites:sedes.map(s=>s.id)});
   const show=a=>({...a,estado:estadoEfectivo(a,ahora)});
   if(op==='entregar')return entregarPremio({rpc,who,clave,datos,sites:sedes.filter(s=>s.entregar).map(s=>s.id)});
+  if(atiende)return atencionStudio({rpc,op,who,datos,clave,ahora,sites:sedes.filter(s=>s.entregar).map(s=>s.id)});
   if(op==='listar'){
     const result=await call({op,cursor});
     if(!result.ok)return result;
     const equipo=revisionOn?await equipoElegible({rpc,restaurantId,user,sedes}):[];
-    return {...result,mesas,equipo,fotosOn,referidosOn,juegoOn,fuentesOn,mensajesOn,publicarOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
+    return {...result,mesas,equipo,fotosOn,referidosOn,juegoOn,fuentesOn,mensajesOn,publicarOn,atencionOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
   }
   const before=op==='crear'?null:await call({op:'ver',accionId});
   if(before&&!before.ok)return before;
@@ -111,6 +115,8 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
     input:{...input,revision:revision??before.resultado.revision,...(write?{huella:createHash('sha256').update(JSON.stringify([accionId,revision,datos])).digest('hex')}:{})}});
   if(fotos)return obrasStudio({rpc,almacen,who,sites:sedes.map(s=>s.id),input,datos});
   if(op==='fallar')return fallar({rpc,who,sites:sedes.map(s=>s.id),input,datos});
+  if(op==='avisarPremio')return avisarPremio({rpc,who,datos,base,ahora,accion:before.resultado,sites:sedes.map(s=>s.id),
+    input:{...input,huella:createHash('sha256').update(JSON.stringify([accionId,revision,datos])).digest('hex')}});
   if(premio)return gestionarPremio({rpc,who,input,datos,sites:sedes.map(s=>s.id)});
   if(gestionar){
     if(Buffer.byteLength(JSON.stringify(body))>=32768)return error(413,'pagina');

@@ -24,5 +24,8 @@ export const ficticia={
       {cuenta:base+'-tt',red:'tiktok',nombre:'TikTok de ensayo',permisos:['borrador']}];
   },
   async publicar({modo,clave}){return {estado:modo==='publicar'?'publicada':'borrador',externo:'ensayo-'+clave}},
-  async estadoPublicacion(){return {estado:'desconocido'}}
+  async estadoPublicacion(){return {estado:'desconocido'}},
+  ventanaMensaje:24,plantillas:['premio','comercial'],
+  async enviarMensaje({clave}){return {externo:'ensayo-'+clave}},
+  async estadoMensaje(){return {estado:'desconocido'}}
 };
