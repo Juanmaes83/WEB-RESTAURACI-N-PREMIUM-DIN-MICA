@@ -41,6 +41,9 @@ export function localPage({html,snapshot,media={},origin='',ownBase='',shareUrl=
   const config=structuredClone(projectModel.toRuntime(snapshot).config||{});
   for(const m of Object.values(config.media||{}))if(m?.cloudPath)m.url=media[m.cloudPath]||'';
   for(const d of config.dishes||[])if(d?.cloudPath)d.image=media[d.cloudPath]||'';
+  /* la web se abre en español y lee primero esos textos (class6-product.js): aquí, igual, para que coincidan */
+  for(const [section,copy] of Object.entries(config.i18n?.es||{}))if(copy&&typeof copy==='object'&&section!=='dishes'&&section!=='ui')
+    for(const [key,v] of Object.entries(copy))if(typeof v==='string'&&v.trim())(config[section]??={})[key]=v;
   const state=M.normalizeState(config,{baseUrl:ownBase}),home=state.seo.pages.home;
   /* solo un dominio propio se puede guardar en los buscadores; la dirección con identificador, no */
   if(!ownBase&&state.seo.site)state.seo.site.baseUrl='';
@@ -51,7 +54,12 @@ export function localPage({html,snapshot,media={},origin='',ownBase='',shareUrl=
   const absolute=u=>{try{return new URL(u,origin||undefined).href}catch{return u}};
   out=out.replace(/(<meta property="og:image" content=")([^"]*)/,(m,a,u)=>a+esc(absolute(u.replaceAll('&amp;','&'))));
   if(shareUrl)out=out.replace(/(<meta property="og:url" content=")(")/,(m,a,b)=>a+esc(shareUrl)+b);
-  return out;
+  return tidy(out);
+}
+/* en el navegador, «Reservar» sin formulario de mentira y ninguna sección vacía ni foto de la muestra (site-limpia.js). Va antes que los motores */
+function tidy(html){
+  const at=html.indexOf('<script src=',html.indexOf('<body'));if(at<0)return html;
+  return (html.slice(0,at)+'<script src="site-limpia.js"></script>'+html.slice(at)).replace('</head>',()=>'<link rel="stylesheet" href="site-limpia.css">\n</head>');
 }
 
 /* Vercel puede dar la dirección de fuera o la de dentro: el local llega como pagina o como restaurantSite */

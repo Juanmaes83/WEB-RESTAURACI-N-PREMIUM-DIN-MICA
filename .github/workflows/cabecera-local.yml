@@ -1,0 +1,87 @@
+name: La web de cada local, con su nombre y sin la muestra
+
+# V15 (29/12/2026): cabecera propia desde el servidor y web publicada limpia. Dormida salvo SITE_HEAD_ENABLED=1.
+# Ver docs/DOMINIOS-HOSTING.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site-limpia.*'
+      - 'server/site-page.mjs'
+      - 'server/site-host.mjs'
+      - 'server/site.mjs'
+      - 'server/commerce-http.mjs'
+      - 'middleware.js'
+      - 'index.html'
+      - 'vercel.json'
+      - 'app-v4.js'
+      - 'class6-product.js'
+      - 'project-model.js'
+      - 'restaurant-cloud-preview.js'
+      - 'rubik-seo-geo-*.js'
+      - 'scripts/seo-geo-materialize-public.cjs'
+      - 'tests/cabecera-local-e2e.mjs'
+      - '.github/workflows/cabecera-local.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  cabecera-local:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: chrome, maquina: ubuntu-24.04, motor: chromium}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit}
+    name: cabecera-local (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright, GSAP y Postgres en memoria (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        run: npx playwright install --with-deps ${{ matrix.motor }}
+      - name: La web de cada local · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/cabecera-local
+        run: node --import ./tests/support/local-resources.mjs tests/cabecera-local-e2e.mjs
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cabecera-local-${{ matrix.parte }}
+          path: tests/screenshots/cabecera-local/
+          retention-days: 7
+          if-no-files-found: ignore

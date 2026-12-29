@@ -9,7 +9,6 @@ import {factsService} from './facts.mjs';
 import {waitlistService,waitlistEnabled} from './waitlist.mjs';
 import {reservasPublicasService,reservasPublicasEnabled} from './reservas-publicas.mjs';
 import {siteService,storageSigner} from './site.mjs';
-import {sitePage,sitePageId} from './site-page.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
 import {tableService} from './table-calls.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
@@ -61,8 +60,8 @@ async function prepare(req,res){
 
 /* GET /api/quotes?pagina=<local> · la página de un local ya con su nombre y su foto (V15). La llama middleware.js por dentro.
    Las mismas puertas que el resto: si algo no deja pasar, la página sale sin la muestra y sin datos de nadie */
-async function page(req,res){
-  const id=sitePageId(req),r=await sitePage({rpc:gate()||!restaurantAllowed(id)?null:rpcFactory(),sign:signerFactory(),id,host:req.headers?.['x-forwarded-host']||req.headers?.host});
+async function page(req,res,{sitePage},id){
+  const r=await sitePage({rpc:gate()||!restaurantAllowed(id)?null:rpcFactory(),sign:signerFactory(),id,host:req.headers?.['x-forwarded-host']||req.headers?.host});
   res.statusCode=r.status;res.setHeader('Content-Type','text/html; charset=utf-8');
   res.setHeader('Cache-Control',r.found?'public, max-age=0, s-maxage=60, stale-while-revalidate=300':'no-store');
   res.end(req.method==='HEAD'?undefined:r.html);
@@ -70,7 +69,9 @@ async function page(req,res){
 
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
 export async function quotes(req,res){
-  if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'&&sitePageId(req))return page(req,res);
+  if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
+    const P=await import('./site-page.mjs'),id=P.sitePageId(req);if(id)return page(req,res,P,id);   /* se carga aquí: apagado, los pedidos ni lo ven */
+  }
   const p=await prepare(req,res);if(!p)return;
   try{
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */

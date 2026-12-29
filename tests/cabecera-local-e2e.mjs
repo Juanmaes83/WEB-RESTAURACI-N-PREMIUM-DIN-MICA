@@ -39,9 +39,10 @@ await ok('sin JavaScript se lee el local: título, descripción, vista previa y 
   assert.equal(html.includes('<b>'),false,'un nombre con etiquetas no se cuela');assert.doesNotMatch(html,/LOTE-INTERNO/);
   assert.equal((head(html).match(/<title/g)||[]).length,1);JSON.parse(head(html).match(/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1])});
 await ok('local recién creado, solo con nombre: huecos vacíos, sin platos ni fotos de la muestra',async()=>{const {html}=await get(B);assert.deepEqual(leaks(html),[]);assert.match(html,/<div id="orbit-stage"[^>]*><\/div>/);assert.equal(meta(html,'og:image'),undefined)});
-await ok('la página sigue siendo la misma: mismos programas y mismas piezas',async()=>{const {html}=await get(B),s=t=>[...t.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]),ids=t=>[...t.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(s(html),s(built));assert.deepEqual(ids(html),ids(built))});
+await ok('la página sigue siendo la misma: mismos programas y mismas piezas',async()=>{const {html}=await get(B),s=t=>[...t.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m=>m[1]),ids=t=>[...t.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(s(html).filter(x=>x!=='site-limpia.js'),s(built));assert.ok(s(html).indexOf('site-limpia.js')<s(html).indexOf('app-v4.js'),'antes que los motores');assert.deepEqual(ids(html),ids(built))});
 await ok('sin publicar, desconocido o con la base caída: página neutra, sin borradores y sin guardarla',async()=>{
   for(const r of [await get(C),await get(OWNER),await get(A,{rpc:async()=>{throw new Error('base')}}),await get(A,{rpc:null})]){assert.equal(r.found,false);assert.deepEqual(leaks(r.html),[]);assert.doesNotMatch(r.html,/BORRADOR SECRETO/);assert.match(head(r.html),/noindex/)}});
+await ok('da igual qué plantilla lleve la función, la del repositorio o la publicada: el resultado es el mismo',async()=>{const raw=await template();for(const id of [A,B]){const one=(await get(id,{loadTemplate:async()=>raw})).html;assert.deepEqual(leaks(one),[]);assert.equal(one.replace(/\s+/g,' '),(await get(id)).html.replace(/\s+/g,' '))}});
 await ok('las fotos no se pueden firmar: el local sale igual, sin foto',async()=>{const {html,found}=await get(A,{sign:async()=>{throw new Error('x')}});assert.equal(found,true);assert.equal(meta(html,'og:image'),undefined);assert.deepEqual(leaks(html),[])});
 await ok('buscadores: solo en su dominio, en Producción y si el local no dice que no; el dominio se comprueba en la base',async()=>{
   const prod={...env,VERCEL_ENV:'production'},robots=async(host,e=prod,id=A)=>{const {html}=await get(id,{host,env:e});return [meta(html,'robots'),meta(html,'og:url'),head(html).match(/rel="canonical" href="([^"]*)/)?.[1]]};
@@ -96,7 +97,30 @@ try{
     const h=await p.evaluate(()=>document.head.innerHTML);console.log('    tras cargar:',JSON.stringify(leaks(h)),await p.title());
     assert.deepEqual(errors,[]);assert.deepEqual(leaks(await p.evaluate(()=>document.body.innerText)),[]);assert.deepEqual(leaks(h),[]);await c.close()});
   await ok('sin JavaScript, en pantalla: el local y nada de la muestra',async()=>{const c=await browser.newContext({javaScriptEnabled:false}),p=await c.newPage();await p.goto(at+'?restaurantSite='+B);assert.match(await p.title(),/^Brasa Ficticia/);await c.close()});
-  await ok('la portada de la plataforma no cambia',async()=>{assert.equal(await (await fetch(at)).text(),await (await fetch(url+'/')).text())});
+  /* la web de cada local tal como la ve su cliente: V15, lo que quedaba de la muestra dentro de la página */
+  const T={philosophy:{title:'Cocina de leña, sin prisa.'},origin:{title:'La huerta de al lado',body:'Compramos cerca.'}};
+  const site=async(config,{w=390,h=844,lang='es'}={})=>{
+    await db.query(`update public.restaurant_preview_publications set snapshot=$2::jsonb where project_id=$1`,[B,JSON.stringify(model.normalize({config:{brand:{name:'Brasa Ficticia'},...config}}))]);
+    const c=await browser.newContext({viewport:{width:w,height:h},reducedMotion:'reduce'}),p=await c.newPage();p.errors=[];p.on('pageerror',e=>p.errors.push(e.message));
+    await p.goto(at+'?restaurantSite='+B+(lang==='en'?'&lang=en':''));await p.waitForFunction(()=>document.documentElement.dataset.restaurantCloud==='site'&&window.RestaurantSiteClean,null,{timeout:20000});await p.waitForTimeout(1800);
+    if(lang==='en'){await p.evaluate(()=>document.querySelector('[data-lang="en"]').click());await p.waitForTimeout(500)}
+    p.shown=()=>p.evaluate(()=>({sections:[...document.querySelectorAll('main>section')].filter(e=>e.offsetHeight).map(e=>e.id||e.classList[0]),reserve:[...document.querySelectorAll('.reserve-open')].filter(e=>e.offsetParent).length,photos:[...document.querySelectorAll('main [data-media-host] img')].filter(e=>e.offsetParent&&getComputedStyle(e).visibility==='visible').map(e=>e.src),loose:[...document.querySelectorAll('.mobile-actions,#scroll-hint')].filter(e=>getComputedStyle(e).display!=='none'&&e.offsetHeight).length,name:document.querySelector('.sl-nombre')?.textContent||'',wide:document.documentElement.scrollWidth-innerWidth}));
+    p.done=()=>c.close();return p};
+  const foto=async(p,n)=>{if(process.env.FOTOS){const {mkdirSync}=await import('node:fs');mkdirSync(process.env.FOTOS,{recursive:true});await p.screenshot({path:`${process.env.FOTOS}/${n}.png`})}};
+  await ok('solo con el nombre: portada con su nombre; ni secciones vacías, ni la sala y el chef de la muestra, ni «Reservar» a ninguna parte',async()=>{
+    for(const [w,h] of [[320,640],[390,844],[1280,800]]){const p=await site({},{w,h}),s=await p.shown();await foto(p,'solo-nombre-'+w);assert.deepEqual([s.sections,s.reserve,s.photos,s.loose,s.name,s.wide,p.errors],[['hero'],0,[],0,'Brasa Ficticia',0,[]],w+' px');await p.done()}});
+  await ok('con teléfono y correo: «Reservar» los enseña y nunca abre el formulario que no envía nada',async()=>{
+    for(const [lang,call,write] of [['es','Llamar al 600 000 000','Escribir a hola@brasa.example'],['en','Call 600 000 000','Write to hola@brasa.example']]){
+      const p=await site({visit:{address:'Calle Ficticia 1',contact:'600 000 000 · hola@brasa.example'}},{w:320,h:640,lang}),s=await p.shown();assert.ok(s.reserve>=2);assert.deepEqual(s.sections,['hero','visit']);
+      await p.locator('.reserve-open:visible').first().focus();await p.keyboard.press('Enter');await p.waitForSelector('#reserve-dialog[open]');await foto(p,'reservar-'+lang);
+      const d=await p.evaluate(()=>({text:document.querySelector('#reserve-dialog').innerText,links:[...document.querySelectorAll('#reserve-dialog a')].map(a=>[a.textContent,a.href,a.getBoundingClientRect().height>=44]),form:!!document.querySelector('#reserve-form').offsetParent}));
+      assert.deepEqual(d.links,[[call,'tel:600000000',true],[write,'mailto:hola@brasa.example',true]]);assert.equal(d.form,false);assert.doesNotMatch(d.text,/Demo académica|Academic demo|después del sol|after dark/);
+      await p.keyboard.press('Escape');assert.equal(await p.locator('#reserve-dialog[open]').count(),0);assert.deepEqual(p.errors,[]);await p.done()}});
+  await ok('con enlace de reservas propio, «Reservar» sigue yendo allí',async()=>{const p=await site({visit:{bookingUrl:at+'robots.txt'}}),pop=p.waitForEvent('popup');await p.locator('.reserve-open:visible').first().click();assert.equal((await pop).url(),at+'robots.txt');assert.equal(await p.locator('#reserve-dialog[open]').count(),0);await p.done()});
+  await ok('lo que el local ha escrito sí se ve, en su sección, y sin la foto de otro',async()=>{const p=await site({...T,i18n:{es:T,en:T},dishes:[{id:'d1',name:'Arroz ficticio',price:'18 €'}]},{w:1280,h:800}),s=await p.shown();
+    assert.deepEqual(s.sections,['hero','story','signature','experience']);assert.deepEqual(s.photos,[]);assert.equal(await p.locator('#orbital-title').textContent(),'La carta');assert.match(await p.locator('#experience').innerText(),/La huerta de al lado/i);
+    await p.locator('#experience').scrollIntoViewIfNeeded();await p.waitForTimeout(400);await foto(p,'con-textos');assert.deepEqual(p.errors,[]);await p.done()});
+  await ok('la portada de la plataforma no cambia',async()=>{assert.equal((await (await fetch(at)).text()).includes('site-limpia'),false);assert.equal(await (await fetch(at)).text(),await (await fetch(url+'/')).text())});
   console.log(`PASS cabecera de cada local · ${n}/${n}`);
 }finally{await browser.close();front.close();server.close();for(const k in process.env)if(!(k in keep))delete process.env[k]}
 process.exit(0);
