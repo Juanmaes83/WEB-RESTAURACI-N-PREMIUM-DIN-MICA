@@ -70,8 +70,13 @@ export function participacion(root,ref,t){
     input.required=!sinTexto;
     form.append(note,...(sinTexto?[]:[field]));
     preguntas?.forEach((p,i)=>{
-      const grupo=node('fieldset','');
-      grupo.append(node('legend',p.texto));
+      // Sin <legend>: en la CI, WebKit le dejó un ancho mayor que la pantalla al estrechar la página.
+      const grupo=node('div',''),titulo=node('strong',p.texto);
+      titulo.id='pregunta-titulo-'+i;
+      grupo.className='question';
+      grupo.setAttribute('role','radiogroup');
+      grupo.setAttribute('aria-labelledby',titulo.id);
+      grupo.append(titulo);
       p.opciones.forEach((opcion,n)=>{
         const label=node('label',opcion),radio=Object.assign(node('input',''),{type:'radio',name:'pregunta-'+i,value:n,required:true,checked:elegidas[i]===n,disabled:busy,onchange:()=>{elegidas[i]=n;key=null}});
         label.className='accept';label.prepend(radio);grupo.append(label);
