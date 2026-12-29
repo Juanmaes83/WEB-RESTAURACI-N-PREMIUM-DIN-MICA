@@ -10,7 +10,7 @@ Qué hemos hecho, cómo está todo hoy y qué falta para terminar el proyecto.
 
 - **Food Studio** crea la web, la carta, el QR, los pedidos, las reservas y el club de un restaurante. El local lo cambia todo desde su Studio.
 - **Relevo del 29/12, tarde:** desde ahora ejecuta la otra cuenta. **Empieza por el punto 10:** ahí están la cola y el texto para pegar.
-- **Todo lo hecho está subido.** Quedan dos PR abiertas, en borrador y de la otra cuenta: la #404 (envío de pedidos al TPV) y la #407 (un fallo de Mis fotos en Safari).
+- **Todo lo hecho está subido.** Queda una PR de código abierta, en borrador y de la otra cuenta: la #404 (envío de pedidos al TPV). La #407 (un fallo de Mis fotos en Safari) ya está en `main`.
 - **Casi todo lo que se puede construir sin decisiones de Juan está construido.** Pero casi todo está dormido.
 - **Hoy no se puede vender.** Faltan nombre, legal, cobro real y un primer local.
 - **El encendido por local ya está construido (29/12, con el «Sí, empieza» de Juan).** Un módulo se enciende en Producción solo en el local que nombre la lista `MODULES_BY_RESTAURANT`. La lista está vacía: no hay nada encendido. En `main` desde #402 (`cff9bb93`). Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
@@ -285,7 +285,7 @@ Orden de Juan del 29/12: la otra cuenta sigue con todo lo que falta. La ventana 
 
 | Orden | Qué | Terminado cuando |
 |---|---|---|
-| 1 | **#407 y después #404.** La #407 arregla un fallo de «Mis fotos» en Safari, que es donde se paró la #404. **Ojo:** también toca la biblioteca de fotos que ya se usa en Producción, y **Juan dio su sí el 29/12**: la otra cuenta la fusiona cuando esté todo en verde. La #404 envía al TPV los pedidos de la web y ya usa `moduleOn`. Con la #407 en `main`, traer `main` a la #404 | Las dos en verde y en `main`, dormidas |
+| 1 | **#404, enviar al TPV los pedidos de la web.** Ya usa `moduleOn`. Se paró por un fallo de «Mis fotos» en Safari, arreglado en la #407, que ya está en `main` con el sí de Juan del 29/12. Falta traer `main` a la #404 | En verde y en `main`, dormida |
 | 2 | **Lo que falte del ensayo de los cinco módulos** (10.3) | Cada módulo, probado con la sesión de un dueño |
 | 3 | **Guardar las respuestas de Open Food Facts.** Su límite lo comparten todos los locales. El contacto de empresa que piden lo da Juan | Una segunda lectura del mismo código no sale a la red |
 | 4 | **Dominio propio de un local.** La página no sabe de qué local es, porque lo lee de la dirección | Un dominio de prueba abre su local sin nada en la dirección |
