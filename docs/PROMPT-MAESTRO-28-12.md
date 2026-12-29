@@ -24,9 +24,9 @@ Este es el orden.
 
 **3. La caja.** [#379](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/379), **en `main` (`956b9f5f`), dormida** con `CAJA_TEST`. Ocho envases y 118 de 118 comprobaciones en verde. Producción comprobada después: la web abre y la caja sigue apagada. Falta leer el QR con la cámara de un móvil y un pedido de prueba de principio a fin.
 
-**4. Monta tu bol (3.4).** [#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387), dormido con `BOL_TEST`. Rama `escaparates/lote-j-bol`. GitHub encontró un fallo de verdad: el editor preguntaba al servidor también en localhost. Corregido el 29/12; va detrás de la caja.
+**4. Monta tu bol (3.4).** [#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387), **en `main` (`157ba885`), dormido** con `BOL_TEST`. 118 de 118 comprobaciones en verde. Producción comprobada después: la web abre y el bol está apagado. Falta verlo en un móvil de verdad.
 
-**5. La carta a pantalla completa (3.5).** [#388](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/388), dormida con `CARTA_PANTALLA_TEST`. Rama `escaparates/lote-k-carta-pantalla`. 31 pruebas en Chromium y 25 en el motor de Safari. Va detrás del bol.
+**5. La carta a pantalla completa (3.5).** [#388](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/388), dormida con `CARTA_PANTALLA_TEST`. Rama `escaparates/lote-k-carta-pantalla`. 31 pruebas en Chromium y 25 en el motor de Safari. Va ahora, al día con `main`.
 
 **6. Lo siguiente:** las mejoras de la visita al local (3.6), con el recorrido sala a sala.
 
@@ -65,7 +65,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 
 1. La hamburguesa al scroll (#386): hecha y en `main`, dormida.
 2. La caja (#379): hecha y en `main`, dormida.
-3. Monta tu bol (3.4): hecho, #387. Se fusiona en verde.
+3. Monta tu bol (3.4): **en `main`**, #387, dormido.
 4. La carta a pantalla completa (3.5): hecha, #388. Se fusiona en verde.
 5. Mejoras de la visita al local (3.6).
 6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos.
@@ -165,7 +165,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | G | Tu bodega desde el móvil | #384 | En `main` (`302fd5b`), con su OK. Falta probarla con 30 botellas de verdad |
 | H | El pasillo de los recuerdos | #385 | En `main` (`1527288`), con su OK |
 | I | La hamburguesa al scroll | #386 | En `main` (`87d0b516`), dormida |
-| J | Monta tu bol | #387 | Hecho. Se fusiona dormido en verde |
+| J | Monta tu bol | #387 | En `main` (`157ba885`), dormido |
 | K | La carta a pantalla completa | #388 | Hecha. Se fusiona dormida en verde |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
