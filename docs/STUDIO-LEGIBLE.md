@@ -1,6 +1,6 @@
 # El Studio se lee (C16, fase 3)
 
-29/12/2026 · **Hecho y dormido.** Lo enciende `STUDIO_LEGIBLE_TEST` en ensayo y la lista por local en Producción. Funciona con el menú nuevo (`STUDIO_ORDEN`) y con el de antes. Aprobado por Juan el 29/12.
+29/12/2026 · **Hecho y dormido.** Lo enciende `STUDIO_LEGIBLE_TEST` en ensayo y la lista por local en Producción. Funciona con el menú nuevo (`STUDIO_ORDEN`) y con el de antes. Aprobado por Juan y fusionado el 29/12 (#424). Producción sigue apagada.
 
 ## Qué cambia
 
