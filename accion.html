@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#193930">
+  <title>Bases de participación</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color:#193930;background:#f4efe4;font:17px/1.55 system-ui,sans-serif}
+    [hidden]{display:none!important}
+    body{margin:0}
+    header,main,footer{max-width:980px;margin:auto;padding:0 clamp(16px,5vw,52px);overflow-wrap:anywhere}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+    #brand{font:600 1.25rem Georgia,serif;letter-spacing:-.02em}
+    button,a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font:inherit;color:inherit;cursor:pointer}
+    button{border:1px solid #19393060;border-radius:22px;background:none;font-size:.86rem;padding-inline:16px}
+    :focus-visible{outline:3px solid #cc5822;outline-offset:4px}
+    h1,h2,p{margin:0}
+    h1,h2{font:normal clamp(2.35rem,6vw,4.6rem)/1.02 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+    .hero{position:relative;isolation:isolate;background:#193930;color:#fff9eb;padding:clamp(22px,5vw,52px);border-radius:18px 18px 0 0;overflow:hidden}
+    .hero svg{position:absolute;right:-20px;top:-18px;width:clamp(120px,24vw,260px);color:#e2af62;z-index:-1}
+    .hero h1{max-width:72%;margin:24px 0}
+    .type{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#f8cc81}
+    .status{font-size:.9rem;font-weight:600;display:inline-block;padding:6px 13px;background:#ffe4a8;color:#193930;border-radius:22px}
+    .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:24px clamp(22px,5vw,52px);border-bottom:1px dashed #aa9b80}
+    .dates time{display:block;font-weight:650}
+    .dates small{grid-column:1/-1}
+    .paper{border-radius:0 0 18px 18px;background:#fffdf6}
+    .body{padding:clamp(22px,5vw,52px)}
+    h2{font-size:clamp(1.45rem,3vw,2rem);margin-bottom:10px;letter-spacing:-.025em}
+    .body p{white-space:pre-wrap}
+    .body section+section{margin-top:24px;padding-top:24px;border-top:1px solid #dedacc}
+    .body section:first-child h2{color:#9e3b18}
+    .body a{margin-top:16px;background:#193930;color:#fffdf6;border-radius:28px;padding:10px 24px;text-decoration:none}
+    small,footer{color:#536154;font-size:.85rem}
+    footer{padding-block:24px 40px}
+    #feedback:not(:empty){padding:1rem 0 2rem}
+    @media(max-width:600px){
+      .hero svg{right:-28px;top:-32px;width:112px}
+      .hero h1{max-width:100%;margin-top:46px}
+      .dates{grid-template-columns:minmax(0,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <header><span id="brand">Food Studio</span><button type="button" id="lang" lang="en">English</button></header>
+  <main>
+    <div id="feedback" role="status">Cargando…</div>
+    <article hidden>
+      <div class="hero">
+        <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="120" cy="120" r="115"/><circle cx="120" cy="120" r="107"/><circle cx="120" cy="120" r="82"/>
+          <g transform="rotate(32 120 120)" stroke-linecap="round" stroke-width="3">
+            <path d="M85 65v28q0 12 12 12t12-12V65M93 65v28M101 65v28M97 105v70"/>
+            <path d="M147 175V65q-19 8-19 56h19"/>
+          </g>
+          <path d="M38 115A82 82 0 0 1 118 38M202 125a82 82 0 0 1-80 77" stroke-width="5"/>
+        </svg>
+        <p class="type"></p><h1></h1><p class="status"></p>
+      </div>
+      <div class="paper"><div class="dates"></div><div class="body"></div></div>
+    </article>
+    <button id="retry" hidden>Volver a intentar</button>
+  </main>
+  <footer></footer>
+  <script type="module" src="./accion.mjs"></script>
+</body>
+</html>

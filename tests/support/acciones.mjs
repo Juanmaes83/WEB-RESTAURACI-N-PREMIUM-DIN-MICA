@@ -28,14 +28,14 @@ try{
   process.env={PATH:env.PATH,HOME:env.HOME,PLAYWRIGHT_BROWSERS_PATH:env.PLAYWRIGHT_BROWSERS_PATH,COMMERCE_ENABLED:'1',PUBLICAR_REDES_TEST:'1',VERCEL_ENV:'preview'};
   H.setRpcFactory(()=>rpc);
   H.setUserResolver(async id=>id?{id}:null);
-  const http=async(body,user)=>{
+  const http=async(body,user,handler=H.orders)=>{
     const req=Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:{authorization:user}});
     const res={setHeader(){},end(s){this.body=JSON.parse(s)}};
-    await H.orders(req,res);
+    await handler(req,res);
     if(res.statusCode!==res.body.status)throw Error("HTTP status");
     return res.body;
   };
   const post=(op,fields={},user=owner,restaurantId=R1)=>http({action:'acciones-studio',restaurantId,op,clave:randomUUID(),...fields},user);
-  return {R1,R2,owner,editor,other,manager,sql,post,http,close:async()=>{process.env=env;await db.close()}};
+  return {R1,R2,owner,editor,other,manager,sql,post,http,quotes:body=>http(body,null,H.quotes),rpc,exec:q=>db.exec(q),close:async()=>{process.env=env;await db.close()}};
 }catch(e){process.env=env;await db.close();throw e}
 }

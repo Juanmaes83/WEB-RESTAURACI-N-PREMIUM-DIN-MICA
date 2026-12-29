@@ -1,5 +1,6 @@
 // AR02 · Fechas de la sede, con el desplazamiento escrito para distinguir horas repetidas.
 import {validTimezone,localParts} from './locations.mjs';
+import {validarFicha} from './acciones-ficha.mjs';
 import {codeOf} from './promotions.mjs';
 
 export const tipos=['promo','sorteo','concurso'];
@@ -38,6 +39,11 @@ export function validarAccion(datos,ahora,{activar=false,promos=[]}={}){
     if(datos[k]!=null&&typeof datos[k]!=='string')return fail(k);
     a[k]=text(datos[k]);
     if(a[k].length>n||(!a[k]&&(activar||k==='titulo')))return fail(k);
+  }
+  if(datos.ficha!=null){
+    if(typeof datos.ficha!=='object'||Array.isArray(datos.ficha))return fail('ficha');
+    a.ficha=validarFicha({...a,ficha:datos.ficha},activar);
+    if(!a.ficha)return fail('ficha');
   }
   if(a.codigo)a.codigo=codeOf(a.codigo);
   if([a.inicio,a.fin].some(v=>v&&!horaLocal(v,zona)))return fail('hora');

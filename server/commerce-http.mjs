@@ -71,6 +71,7 @@ async function page(req,res,{sitePage},id){
 
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
 const accionesOn=id=>moduleOn('PUBLICAR_REDES_TEST',id)&&moduleOn('ACCIONES_TEST',id);
+const fichaOn=id=>accionesOn(id)&&moduleOn('ACCIONES_FICHA_TEST',id);
 const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
   if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
@@ -81,6 +82,11 @@ export async function quotes(req,res){
     if(p.body.action==='acciones-status'){
       const enabled=accionesOn(p.body.restaurantId);
       return send(res,{status:200,ok:true,enabled,tipos:enabled?['promo','sorteo','concurso']:[]});
+    }
+    if(p.body.action==='acciones-ficha'){
+      if(!fichaOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+      const {accionFicha}=await import('./acciones.mjs');
+      return send(res,await accionFicha(p));
     }
     if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
@@ -127,11 +133,23 @@ export async function quotes(req,res){
     if(p.body.action==='reservas-ensayo-status')return send(res,{status:200,ok:true,enabled:env('RESERVAS_ENSAYO_TEST')==='1'&&env('VERCEL_ENV')!=='production'});
     if(p.body.action==='site')return send(res,await siteService({rpc:p.rpc,sign:signerFactory()}).site(p.body.restaurantId));
     /* M03 · QR dinámico por mesa (en rama): código impreso → destino actual del local, con escaneo registrado */
-    if(p.body.action==='qr-status')return send(res,{status:200,ok:true,enabled:qrEnabled(process.env,p.body.restaurantId)});
+    if(p.body.action==='qr-status'){
+      const enabled=qrEnabled(process.env,p.body.restaurantId);
+      return send(res,{status:200,ok:true,enabled,...(enabled&&fichaOn(p.body.restaurantId)?{fichas:true}:{})});
+    }
     /* QR de mesa (M03) y mesa que pide ayuda (M08): dormidos salvo RESTAURANT_QR_TEST, nunca en Producción */
     if(['qr','call','table','club-join'].includes(p.body.action)&&!qrEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'qr'});
     /* M06 · alta al club desde el QR (26/12): con CLUB_ALTA_QR_TEST (nunca en Producción) el salto la ofrece; si no, igual que hoy */
-    if(p.body.action==='qr'){const r=await qrService({rpc:p.rpc}).resolve(String(p.body.code||''),p.body.restaurantId);
+    if(p.body.action==='qr'){
+      const restaurantId=p.body.restaurantId;
+      const fichaDisponible=async slug=>{
+        if(!fichaOn(restaurantId))return false;
+        const {accionFicha}=await import('./acciones.mjs');
+        const result=await accionFicha({rpc:p.rpc,body:{restaurantId,slug},registrar:false});
+        return result.ok&&result.ficha.estado!=='cerrada';
+      };
+      const r=await qrService({rpc:p.rpc,fichaDisponible}).resolve(String(p.body.code||''),restaurantId);
+      if(r.destination==='accion')return send(res,r);
       return send(res,{...r,...(r.ok&&clubJoinEnabled(process.env,p.body.restaurantId)?{club:{join:true}}:{}),...(r.ok&&sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{})})}
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
@@ -221,7 +239,7 @@ export async function orders(req,res){
     try{
       const {accionesStudio}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await accionesStudio({...p,user}));
+      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
   if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);

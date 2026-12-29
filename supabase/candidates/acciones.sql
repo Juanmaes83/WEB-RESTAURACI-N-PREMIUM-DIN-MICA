@@ -49,6 +49,18 @@ alter table public.accion_operaciones enable row level security;
 revoke all on public.acciones, public.accion_versiones, public.accion_eventos, public.accion_operaciones
   from public, anon, authenticated, service_role;
 
+-- AR06 · Solo la versión que se activó expresamente para la web.
+create table public.accion_visitas (
+  restaurant_id uuid not null, accion_id uuid not null, revision integer not null,
+  dia date not null, origen text not null, contenido text not null, total bigint not null default 1,
+  primary key (restaurant_id,accion_id,revision,dia,origen,contenido),
+  foreign key (restaurant_id,accion_id,revision) references public.accion_versiones on delete cascade,
+  check (origen in ('instagram','facebook','whatsapp','tiktok','google','youtube','mesa','web','desconocido')),
+  check (contenido in ('anuncio','aviso','recordatorio','resultado','qr','desconocido'))
+);
+alter table public.accion_visitas enable row level security;
+revoke all on public.accion_visitas from public, anon, authenticated, service_role;
+
 -- Las fechas originales conservan el desplazamiento. Los índices temporales usan instantes.
 create function public.acciones_studio(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
 returns jsonb language plpgsql security definer set search_path='' as $$
@@ -143,6 +155,14 @@ begin
   end if;
   salida:=jsonb_build_object('status',case when oper='crear' then 201 else 200 end,'ok',true,'accionId',a.id,
     'revision',a.revision,'resultado',a.datos||jsonb_build_object('id',a.id,'estado',a.estado,'revision',a.revision,'slug',a.slug));
+  if oper='ver' and a.datos ? 'ficha' then
+    salida:=salida||jsonb_build_object('visitas',coalesce((
+      select jsonb_agg(to_jsonb(t) order by t.origen,t.contenido) from (
+        select origen,contenido,sum(total) as total from public.accion_visitas
+        where restaurant_id=p_restaurant and accion_id=a.id group by origen,contenido
+      ) t
+    ),'[]'));
+  end if;
   if oper<>'ver' then
     insert into public.accion_eventos(restaurant_id,accion_id,revision,actor,op,motivo)
       values(p_restaurant,a.id,a.revision,p_user,oper,p_input->>'motivo');
@@ -153,3 +173,24 @@ begin
 end $$;
 revoke all on function public.acciones_studio(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
 grant execute on function public.acciones_studio(uuid,uuid,jsonb,jsonb) to service_role;
+
+create function public.acciones_ficha(p_restaurant uuid,p_slug uuid)
+returns jsonb language sql stable security definer set search_path='' as $$
+  select jsonb_build_object('datos',v.datos,'version',v.revision)
+  from public.acciones a join public.accion_versiones v
+    on (v.restaurant_id,v.accion_id,v.revision)=(a.restaurant_id,a.id,a.revision)
+  where a.restaurant_id=p_restaurant and a.slug=p_slug and a.estado in ('programada','activa')
+    and jsonb_typeof(v.datos->'ficha')='object'
+$$;
+create function public.acciones_visita(p_restaurant uuid,p_slug uuid,p_version integer,p_origen text,p_contenido text)
+returns jsonb language sql security definer set search_path='' as $$
+  insert into public.accion_visitas(restaurant_id,accion_id,revision,dia,origen,contenido)
+    select restaurant_id,id,revision,(now() at time zone zona)::date,p_origen,p_contenido
+    from public.acciones where restaurant_id=p_restaurant and slug=p_slug and revision=p_version
+      and estado in ('programada','activa') and jsonb_typeof(datos->'ficha')='object'
+  on conflict (restaurant_id,accion_id,revision,dia,origen,contenido)
+    do update set total=public.accion_visitas.total+1
+  returning 'true'::jsonb
+$$;
+revoke all on function public.acciones_ficha(uuid,uuid),public.acciones_visita(uuid,uuid,integer,text,text) from public,anon,authenticated;
+grant execute on function public.acciones_ficha(uuid,uuid),public.acciones_visita(uuid,uuid,integer,text,text) to service_role;
