@@ -15,13 +15,14 @@ export function isPlatformHost(host,platformHosts=''){
   return String(platformHosts).split(',').map(cleanHost).filter(Boolean).includes(host);
 }
 export const pass=()=>new Response(null,{headers:{'x-middleware-next':'1'}});
-export const rewriteTo=url=>new Response(null,{headers:{'x-middleware-rewrite':String(url)}});
+export const rewriteTo=(url,headers={})=>new Response(null,{headers:{...headers,'x-middleware-rewrite':String(url)}});
+/* la reescritura es interna: el navegador solo ve el dominio. Esta cookie técnica le dice a la página qué local es. Solo el identificador, que es público */
+export const placeCookie=(id,age=86400)=>`fs_local=${id}; Path=/; Max-Age=${age}; SameSite=Lax; Secure`;
 
 export async function siteRewrite(request,{env=globalThis.process?.env||{},fetchImpl=globalThis.fetch}={}){
   try{
     if(env.SITE_HOSTS_ENABLED!=='1')return pass();
     const url=new URL(request.url);
-    if(url.searchParams.has('restaurantSite'))return pass();
     const host=cleanHost(request.headers.get('host')||url.host);
     if(isPlatformHost(host,env.PLATFORM_HOSTS)||!HOST.test(host))return pass();
     /* en Producción, nunca el sandbox (M01 · R1) */
@@ -31,11 +32,17 @@ export async function siteRewrite(request,{env=globalThis.process?.env||{},fetch
     const r=await fetchImpl(`${base}/rest/v1/rpc/site_for_host`,{method:'POST',
       headers:{apikey:key,...auth,'Content-Type':'application/json'},body:JSON.stringify({p_host:host}),signal:AbortSignal.timeout(2500)});
     if(!r.ok)return pass();
-    const id=await r.json().catch(()=>null);
-    if(typeof id!=='string'||!UUID.test(id))return pass();
+    const id=await r.json().catch(()=>undefined);
+    if(typeof id!=='string'||!UUID.test(id)){
+      /* el dominio ya no es de nadie: que no quede el local de antes */
+      if(id===null&&/(?:^|;\s*)fs_local=/.test(request.headers.get('cookie')||''))return new Response(null,{headers:{'x-middleware-next':'1','set-cookie':placeCookie('',0)}});
+      return pass();
+    }
     const to=new URL('/',url);
     for(const [k,v] of url.searchParams)to.searchParams.append(k,v);
+    /* en el dominio de un local manda su local: un enlace con identificador, suyo o de otro, se queda en la dirección limpia */
+    if(to.searchParams.has('restaurantSite')){to.searchParams.delete('restaurantSite');return new Response(null,{status:307,headers:{location:String(to),'set-cookie':placeCookie(id)}})}
     to.searchParams.set('restaurantSite',id);
-    return rewriteTo(to);
+    return rewriteTo(to,{'set-cookie':placeCookie(id)});
   }catch{return pass()}
 }
