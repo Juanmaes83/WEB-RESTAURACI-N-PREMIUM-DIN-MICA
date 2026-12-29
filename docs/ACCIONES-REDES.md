@@ -8,6 +8,8 @@ El restaurante ya puede preparar el anuncio de una cena para dos, ponerle fecha 
 
 > Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. No se ejecutaron el proyecto ni las pruebas. No se verificaron despliegues, cuentas sociales ni datos reales.
 
+Consulta también la [selección de 18 repositorios adicionales y el ejemplo de campaña por canal](#7-ampliación-de-la-búsqueda-en-github).
+
 ## 1. Qué existe en «Publicar en redes»
 
 El [plan de Food Studio](DOCUMENTO-UNICO.md#L104-L106) identifica como C26 las piezas de material, difusión y calendario. Están integradas y desactivadas por defecto. La disponibilidad de cada local depende de su configuración.
@@ -106,3 +108,80 @@ El adjunto aporta ideas de producto. Las tarifas, permisos, licencias y prestaci
 En las tres entregas, comprobar aislamiento entre restaurantes, permisos, interfaz móvil, teclado, idiomas, publicaciones anteriores y funcionamiento con «Acciones» desactivado. Revisar con el responsable legal el ámbito territorial, edad, compra previa, fiscalidad de premios, privacidad, derechos de imagen y condiciones de cada red según la mecánica elegida.
 
 Se revisaron por lectura las pruebas de [Publicar en redes](../tests/publicar-redes-e2e.mjs), [reglas de promociones](../tests/fs07-promotions.mjs), [presupuestos y canjes](../tests/fs10-quote-pg.mjs#L115-L129) y [sellos](../tests/sellos.mjs). El caso de presupuestos proporciona el cupón directamente al servicio. Queda por cubrir el recorrido completo desde la bolsa hasta el pago online.
+
+## 7. Ampliación de la búsqueda en GitHub
+
+**18 repositorios adicionales para «Acciones» y gestión de redes.** Para la primera entrega estudiaría OfferKit y Formbricks. Para el sorteo añadiría Nihawi y las pruebas de Giveaway Picker de Faijas. Para el concurso empezaría por Montage. Las integraciones con redes pueden llegar después, sin retrasar la inscripción por enlace propio.
+
+### Cómo se hizo la selección
+
+Se buscaron proyectos públicos de cupones, referidos, sorteos por comentarios, importación de listas, concursos de fotos, evaluación por jurado, publicación multicanal y medición de campañas. Se excluyeron los repositorios ya citados en el Markdown original, las herramientas para enviar menciones masivas y las propuestas que dependen de extraer datos sin autorización.
+
+En la consulta, GitHub no marcaba ninguno de los 18 como archivado. El nombre abre el proyecto y el enlace de evidencia lleva a las líneas revisadas de una versión concreta. Se leyeron documentos, código y casos de prueba según se indica en cada fila. No se instalaron los proyectos ni se probaron sus servicios. Las ideas de la última columna son propuestas para Food Studio.
+
+### Promociones, referidos y formularios
+
+| Proyecto y licencia | Qué aporta y dónde verlo | Aplicación en Food Studio |
+|---|---|---|
+| [OfferKit](https://github.com/offerkit/offerkit) · [MIT](https://github.com/offerkit/offerkit/blob/bdd7ad257d1a9692803636c53ea17ec5bdf58388/LICENSE) | Comprueba el límite por cliente, bloquea la ficha del cliente durante el canje y guarda el motivo de rechazo. [Código](https://github.com/offerkit/offerkit/blob/bdd7ad257d1a9692803636c53ea17ec5bdf58388/packages/core/src/redemption/redeem.ts#L155-L182) | Añadir a C25 «un uso por cliente» solo cuando el comprador tenga una identidad comprobable. Mantener el límite global independiente. |
+| [RefRef](https://github.com/amicalhq/refref) · [AGPL-3.0](https://github.com/amicalhq/refref/blob/3ea17bf7766e6e3a34aa70f9742c40ba4bc64827/LICENSE) | Cuando se devuelve el importe completo de una compra, contempla retirar una recompensa no monetaria ya entregada. [Código](https://github.com/amicalhq/refref/blob/3ea17bf7766e6e3a34aa70f9742c40ba4bc64827/packages/referral/src/adjustments.ts#L459-L470) | Para «Trae a un amigo», conceder el beneficio al confirmar la compra y decidir qué ocurre si se devuelve. Evitar recompensar el simple clic. |
+| [Formbricks](https://github.com/formbricks/formbricks) · [AGPL-3.0, partes MIT y edición empresarial aparte](https://github.com/formbricks/formbricks/blob/e196a11b375dcd02761a77b5ccdad6ba52e6197a/LICENSE) | Permite preparar cuestionarios y distribuirlos por enlace. [README](https://github.com/formbricks/formbricks/blob/e196a11b375dcd02761a77b5ccdad6ba52e6197a/README.md#L82-L90) | Diseñar un formulario breve por acción. El restaurante pide la respuesta, el medio de contacto y la aceptación de bases. Food Studio se encargaría de validar y cerrar las inscripciones. |
+
+### Sorteos de comentarios y comunicación del resultado
+
+| Proyecto y licencia | Qué aporta y dónde verlo | Aplicación en Food Studio |
+|---|---|---|
+| [Nihawi](https://github.com/josephrltpa/nihawi) · [MIT según README](https://github.com/josephrltpa/nihawi/blob/7fb54005f43090a15fe910992b56229833282883/README.md#L156-L159) | Importa comentarios de Instagram por CSV o JSON y permite revisar menciones, exclusiones y comprobaciones pendientes. [Código](https://github.com/josephrltpa/nihawi/blob/7fb54005f43090a15fe910992b56229833282883/src/utils/eligibilityEngine.ts#L80-L125) | Mostrar tres listas al responsable con el motivo de cada decisión. «Válidas», «Pendientes» y «Excluidas» permiten revisar el recuento antes de cerrar. Importar un archivo no acredita que alguien siga la cuenta. |
+| [Sorteo de YouTube](https://github.com/camammoli/sorteo) · [MIT](https://github.com/camammoli/sorteo/blob/53d755a5b0b42367d7839563241be58dc4d39c6c/LICENSE) | Combina vídeos, filtra comentarios, admite suplentes y muestra un historial de sorteos. [README](https://github.com/camammoli/sorteo/blob/53d755a5b0b42367d7839563241be58dc4d39c6c/README.md#L13-L34) | Tomar el orden de suplencia y el historial. Su documentación indica que usa `shuffle()` de PHP. Para C6 usaría un generador seguro en el servidor y el cierre único. |
+| [Giveaway Picker de Faijas](https://github.com/itsmefaijas/giveaway-picker) · [MIT](https://github.com/itsmefaijas/giveaway-picker/blob/11cf340e5eb3095bf07704acb35619902e3f2a8b/LICENSE) | Sus pruebas cubren duplicados, cuentas excluidas y ganadores distintos de los suplentes. También contempla participaciones ponderadas. [Pruebas](https://github.com/itsmefaijas/giveaway-picker/blob/11cf340e5eb3095bf07704acb35619902e3f2a8b/test/picker.test.js#L5-L20) | Convertir esos casos en pruebas de aceptación. Mantener una oportunidad por inscripción válida en la primera versión. |
+| [Giveaway Picker de Julio Rocha](https://github.com/juliowriter/giveaway-picker) · [AGPL-3.0](https://github.com/juliowriter/giveaway-picker/blob/c10e415ec5eba206738d7d2fcd96f9d2314bb076/LICENSE) | Admite listas en varios formatos, revelación en pantalla completa y ocultación parcial de datos en el resultado. [README](https://github.com/juliowriter/giveaway-picker/blob/c10e415ec5eba206738d7d2fcd96f9d2314bb076/README.md#L33-L41) | Preparar una imagen de resultado desde el editor actual con el alias autorizado. La animación lee el resultado ya guardado. |
+
+### Concursos, galerías y jurado
+
+| Proyecto y licencia | Qué aporta y dónde verlo | Aplicación en Food Studio |
+|---|---|---|
+| [Montage](https://github.com/hatnote/montage) · [BSD-3-Clause](https://github.com/hatnote/montage/blob/4dd6821fde3f024e01938525c91241e7fdc3411f/LICENSE) | Organiza concursos fotográficos por rondas con instrucciones al jurado, fechas, método de voto y mínimo de evaluaciones. [Código](https://github.com/hatnote/montage/blob/4dd6821fde3f024e01938525c91241e7fdc3411f/montage/rdb.py#L302-L321) | Para «La mejor foto de nuestra tapa», separar admisión, preselección y final. Avisar si falta la valoración de un miembro del jurado. |
+| [Gavel](https://github.com/HackMIT/gavel) · [AGPL-3.0](https://github.com/HackMIT/gavel/blob/b60fab2e9c7aaac8bc082ad9ab8ba773182f234a/LICENSE.txt) | Asigna propuestas al jurado y genera una clasificación mediante comparaciones por parejas. [README](https://github.com/HackMIT/gavel/blob/b60fab2e9c7aaac8bc082ad9ab8ba773182f234a/README.md#L21-L26) | Si llegan cientos de ideas, estudiar una preselección de dos en dos. Mantener criterios y desempate explícitos en el fallo final. |
+| [Simple Photos Contest](https://github.com/Dric/simple-photos-contest) · [MIT en README](https://github.com/Dric/simple-photos-contest/blob/b96785218a77a567000c2ad55293d2c3ac92f937/README.md#L130-L146) | Galería de fotos con reglas de voto por concurso o por imagen. [Código](https://github.com/Dric/simple-photos-contest/blob/b96785218a77a567000c2ad55293d2c3ac92f937/ajax_love.php#L6-L20) | Referencia de interfaz. Evitar identificar a un votante por su conexión porque varios clientes comparten la wifi. Exigir moderación y permiso de publicación. |
+
+### Publicación, mensajes y atención en redes
+
+| Proyecto y licencia | Qué aporta y dónde verlo | Aplicación en Food Studio |
+|---|---|---|
+| [Postiz](https://github.com/gitroomhq/postiz-app) · [AGPL-3.0](https://github.com/gitroomhq/postiz-app/blob/98ecd968a473e115efb10d8a50e6c1e87008d327/LICENSE) | En su conexión con Instagram distingue permisos de publicación, comentarios, estadísticas y mensajes. [Código](https://github.com/gitroomhq/postiz-app/blob/98ecd968a473e115efb10d8a50e6c1e87008d327/libraries/nestjs-libraries/src/integrations/social/instagram.standalone.provider.ts#L44-L51) | Para C26 D, mostrar por cuenta qué está autorizado. Poder publicar una foto no implica poder leer los comentarios del sorteo. |
+| [Mixpost Lite](https://github.com/inovector/mixpost) · [AGPL-3.0](https://github.com/inovector/mixpost/blob/f045f78ef1b9a48c9322b56eecbbe4d9e947c71c/LICENSE.md) | Crea una tarea por cuenta y comprueba fallos al terminar el conjunto. La edición Lite incluye Facebook y otras redes. El proyecto sitúa Instagram y TikTok en Pro. [Código](https://github.com/inovector/mixpost/blob/f045f78ef1b9a48c9322b56eecbbe4d9e947c71c/src/Actions/PublishPost.php#L12-L38) | Guardar el resultado por destino. Si falla una red, permitir reintentar solo esa para evitar duplicados en las demás. |
+| [CampaignCue](https://github.com/im-anishraj/instagram-comment-to-dm) · [MIT en el núcleo](https://github.com/im-anishraj/instagram-comment-to-dm/blob/7db1374e118fd13aae069f06eb9bb17d005665c6/LICENSE) | Comprueba si ya respondió a un comentario de Instagram y busca palabras clave antes de enviar un mensaje privado. [Código](https://github.com/im-anishraj/instagram-comment-to-dm/blob/7db1374e118fd13aae069f06eb9bb17d005665c6/lib/queue/dm-worker.ts#L61-L78) | En una fase posterior, «Comenta CENA y recibe el enlace». La participación se confirma en el formulario. Exigir permisos y evitar otra respuesta si Meta repite el aviso. |
+| [TikTok AutoUploader](https://github.com/Aarif5856/TikTok-AutoUploader) · [MIT](https://github.com/Aarif5856/TikTok-AutoUploader/blob/5695f8f76f09dbf8473671cd4514c3cf23b38c32/LICENSE) | Su guía diferencia los permisos para subir vídeo y publicar. El README describe borradores y publicación directa. [Guía](https://github.com/Aarif5856/TikTok-AutoUploader/blob/5695f8f76f09dbf8473671cd4514c3cf23b38c32/docs/API_USAGE_GUIDE.md#L65-L70) | Conservar el MP4 y la entrega manual como alternativa. Antes de automatizar, validar requisitos actuales, aprobación de la aplicación y confirmación de publicación. |
+| [Ejemplos de WhatsApp de Meta](https://github.com/fbsamples/whatsapp-api-examples) · [Condiciones de Meta para sus servicios y API](https://github.com/fbsamples/whatsapp-api-examples/blob/de70ee908a67026e642aaee3703d20464e2a9466/LICENSE) | Incluye ejemplos de plantillas, archivos y recepción de avisos de WhatsApp Business mediante webhook. [Código](https://github.com/fbsamples/whatsapp-api-examples/blob/de70ee908a67026e642aaee3703d20464e2a9466/receive-webhook-js/handler.js#L16-L35) | Estudiar la comunicación privada de un premio. Distinguir el aviso al ganador de las campañas comerciales y comprobar permisos, plantillas y bajas. |
+| [Chatwoot](https://github.com/chatwoot/chatwoot) · [MIT salvo Enterprise y terceros](https://github.com/chatwoot/chatwoot/blob/efb09ab1ba693857a2554e0f107ae08e8dcfff38/LICENSE) | Centraliza conversaciones y procesa eventos de Instagram por cuenta y contacto. [Código](https://github.com/chatwoot/chatwoot/blob/efb09ab1ba693857a2554e0f107ae08e8dcfff38/app/jobs/webhooks/instagram_events_job.rb#L13-L26) | Enlazar consultas de una acción con «Mensajes y opiniones» y asignarlas al equipo. Un mensaje de atención no debe crear una participación automáticamente. |
+
+### Enlaces y resultados por canal
+
+| Proyecto y licencia | Qué aporta y dónde verlo | Aplicación en Food Studio |
+|---|---|---|
+| [Sink](https://github.com/miantiao-me/Sink) · [AGPL-3.0](https://github.com/miantiao-me/Sink/blob/20e35de935f1db6a208b4f5460849bf2ac42ad7e/LICENSE) | Crea enlaces cortos y QR con parámetros de campaña, origen y contenido. [Código](https://github.com/miantiao-me/Sink/blob/20e35de935f1db6a208b4f5460849bf2ac42ad7e/app/src/lib/links/url-params.ts#L1-L8) | Distinguir el anuncio de Instagram, el recordatorio por WhatsApp y el QR de mesa aunque remitan a la misma acción. Evitar datos personales en la URL. |
+| [Umami](https://github.com/umami-software/umami) · [MIT](https://github.com/umami-software/umami/blob/71b7be542490e6b7b342e4cf6873af592fbc1833/LICENSE) | Registra eventos con nombre y campos de atribución de campaña. [Código](https://github.com/umami-software/umami/blob/71b7be542490e6b7b342e4cf6873af592fbc1833/src/queries/sql/events/saveEvent.ts#L39-L48) | Medir visitas, formularios completados y canjes por separado. Conciliar las ventas con pedidos pagados del servidor. |
+
+### Ejemplo de campaña · «Gana una cena para dos»
+
+1. **El local define la acción.** Un premio, dos suplentes, una entrada por contacto verificado, bases y fecha de cierre. Crea un anuncio y dos recordatorios en [el calendario actual](../publicar-redes-studio.js#L79-L110).
+2. **Cada canal tiene su enlace.** Los tres llevan al mismo formulario. Se conserva `utm_campaign=cena_dos` y se cambia `utm_source` entre `instagram`, `whatsapp` y `mesa`. El campo `utm_content` distingue el anuncio del recordatorio. El QR de mesa requiere la ampliación descrita en la sección 3.
+3. **El cliente confirma la inscripción.** En la primera versión abre el enlace directamente. Más adelante, si la cuenta y los permisos lo permiten, comentar «CENA» podría generar una respuesta privada con ese enlace. Tanto el comentario como el clic quedan fuera del recuento de inscritos hasta validar el formulario.
+4. **El local revisa y cierra.** El servidor congela las entradas válidas, elige al ganador y los dos suplentes una sola vez y registra la entrega. El editor prepara el anuncio del resultado con los datos que las bases permitan difundir.
+
+**Ejemplo de lectura del informe con cifras ficticias**
+
+| Origen atribuido | Visitas | Formularios recibidos | Entradas válidas | Entradas válidas por cada 100 visitas |
+|---|---:|---:|---:|---:|
+| Instagram | 200 | 60 | 50 | 25 |
+| WhatsApp | 80 | 40 | 32 | 40 |
+| QR de mesa | 40 | 24 | 20 | 50 |
+| **Total** | **320** | **124** | **102** | **31,9** |
+
+Instagram aporta más entradas válidas en términos absolutos. El QR de mesa obtiene la mayor proporción por visita, aunque parte de una muestra más pequeña. Las 22 solicitudes restantes deben poder explicarse por motivo. Para evitar contar a una persona en dos canales, se atribuye la entrada al enlace de su primera inscripción válida según el identificador definido en las bases. Si falta el origen, se registra como desconocido. Una visita puede repetirse y un enlace se puede reenviar.
+
+### Qué reutilizar y qué revisar antes de integrar
+
+- **Diseño propio.** Mantener [el editor](../publicar-redes-studio.js#L113-L155), [las reglas de cupones](../commerce/promotions.mjs#L43-L58) y [el control del canje](../server/quotes.mjs#L96-L102). Usar las referencias para diseñar pantallas y casos de prueba. No hace falta instalar dieciocho aplicaciones para incorporar estas ideas.
+- **Licencias.** MIT y BSD exigen conservar los avisos que correspondan. Revisar las obligaciones de AGPL, incluida la oferta del código fuente correspondiente cuando se presta por red una versión modificada. Formbricks y Chatwoot distinguen componentes con condiciones diferentes. En Nihawi la indicación MIT procede del README. Confirmar el alcance de cada licencia antes de copiar o distribuir código.
+- **Permisos externos.** Los ejemplos describen lo que implementa o documenta cada proyecto. Antes de conectar cuentas reales, comprobar en la documentación oficial qué permite cada red para ese tipo de cuenta, las autorizaciones, los límites y la conservación de datos. No se ha conectado ninguna cuenta ni se ha importado información de participantes.
