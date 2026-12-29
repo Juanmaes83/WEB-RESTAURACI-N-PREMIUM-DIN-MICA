@@ -190,6 +190,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | Q | Mis fotos en la cuenta y borrador de M10 | #394 | En `main`, dormido (`aab39721`) |
 | R | Repaso visual: nueve defectos | #395 | En `main` y en la web pública (`eff90292`), con el OK de Juan |
 | S | Dos remates de #395: la tilde del título no pisa la línea de arriba, y el comparador vuelve a medir si la letra llega tarde | #397 | En `main` y en la web pública (`aa6e86dd`), con el OK de Juan |
+| T | Encendido por local: Producción abre un módulo solo al local que nombre la lista | #402 | En `main` (`cff9bb93`), dormida: la lista no existe en Producción |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 

@@ -12,7 +12,7 @@ Qué hemos hecho, cómo está todo hoy y qué falta para terminar el proyecto.
 - **Todo lo hecho está subido.** 366 PR fusionadas y ninguna abierta antes de este documento.
 - **Casi todo lo que se puede construir sin decisiones de Juan está construido.** Pero casi todo está dormido.
 - **Hoy no se puede vender.** Faltan nombre, legal, cobro real y un primer local.
-- **El encendido por local ya está construido (29/12, con el «Sí, empieza» de Juan).** Un módulo se enciende en Producción solo en el local que nombre la lista `MODULES_BY_RESTAURANT`. La lista está vacía: no hay nada encendido. Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
+- **El encendido por local ya está construido (29/12, con el «Sí, empieza» de Juan).** Un módulo se enciende en Producción solo en el local que nombre la lista `MODULES_BY_RESTAURANT`. La lista está vacía: no hay nada encendido. En `main` desde #402 (`cff9bb93`). Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
 - **Ninguno de los lotes nuevos se ha visto en un móvil, una tableta o una televisión de verdad.**
 
 ## 2. Qué ve hoy un cliente
@@ -234,6 +234,8 @@ Para dar **por terminada la primera versión**, propongo este listón: un local 
 - **Borrar una carpeta de trabajo con el enlace a `node_modules` puesto:** borra el original.
 - **Probar con SwiftShader páginas que no usan WebGL:** se atascan (#375).
 - **Medir un hueco una sola vez al cargar:** falla si la letra llega tarde. Se usa `ResizeObserver` con `border-box` (#397).
+- **Traer a tu rama un PR que aún no está en `main`:** cuando ese PR se fusiona, GitHub ve un choque que no existe y hay que repetir todas las comprobaciones (#402). Mejor esperar a que esté en `main` y traer `main`.
+- **Un módulo nuevo del servidor** se añade a `FLAGS` en `server/encendido.mjs` y pregunta con `moduleOn(interruptor, local)`. Si no, falla `tests/encendido-por-local.mjs`.
 - **Medir posiciones a mitad de la animación de entrada:** da falsos fallos.
 - **Muchos push pequeños a una PR:** cada uno relanza todas las comprobaciones.
 - **USDCraft de NVIDIA:** su comida parece de plástico.

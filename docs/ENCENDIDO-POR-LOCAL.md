@@ -102,3 +102,5 @@ Lo que este ensayo **no** demuestra:
 - Casa Aurora no tiene elegida la Carta Viva en su Studio, así que su web se vería igual con el módulo encendido. El caso de dos webs iguales, una encendida y otra no, solo está probado en `tests/encendido-por-local.mjs`.
 - La pantalla de sala no llegó a verse en Casa Marina: el módulo está encendido, pero el local no la ha elegido en su Studio. Hacen falta las dos cosas.
 - No se ha probado en Producción.
+
+**Después de fusionar (#402, `cff9bb93`):** Producción se ha consultado con un local que no existe. Los 32 estados responden 503 y ninguno dice «encendido». Eso confirma que nada se ha abierto; no prueba el encendido de un local real.
