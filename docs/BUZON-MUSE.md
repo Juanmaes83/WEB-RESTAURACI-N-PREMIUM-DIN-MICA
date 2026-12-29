@@ -271,6 +271,10 @@ Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fu
 | 13 | PDF de imprenta y caja de desayuno | **Saltado** hasta que Juan lo reabra. Estaba en su lista del 28/12 y esta auditoría lo para: necesita un sí o un no |
 | 14 | Pruebas con aparatos de verdad | Los pasos quedan escritos en cada documento. Las hace Juan |
 
+**Cola terminada el 29/12.** Además de los catorce puntos: Mis fotos en la cuenta, #394, **fusionada dormida** (`aab39721`), 123 de 123 en verde, Producción comprobada (portada 200, la pieza apagada con 503). Un fallo de verdad cazado por GitHub: una foto borrada mientras subía podía volver. Y uno mío: dos comprobaciones con el mismo nombre se cancelaban entre sí.
+
+**Quedan dos PR en borrador porque cambian la web pública, y «fusionar dormido» no las cubre:** #392 y #395. Esperan el sí de Juan.
+
 **Punto 6, estudiado con REA y SCULPT el 29/12:**
 
 | Referencia | Licencia | Qué aporta | Qué tenemos ya | Decisión |
