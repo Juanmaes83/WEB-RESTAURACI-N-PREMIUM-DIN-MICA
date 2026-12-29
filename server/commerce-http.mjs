@@ -24,7 +24,7 @@ import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
-import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher} from './movil.mjs';
+import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
 const env=k=>process.env[k];
@@ -322,7 +322,7 @@ export async function kitchen(req,res){
     if(String(p.body.action||'').startsWith('movil-')){
       if(!movilEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'movil'});
       const url=serverSupabaseUrl(),b=p.body;
-      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),awake:id=>movilEnabled(process.env,id),
+      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),lookup:savedLookup({rpc:p.rpc}),awake:id=>movilEnabled(process.env,id),
         team:(u,x)=>kitchenService({rpc:p.rpc,restaurantId:b.restaurantId,sites:[]}).team(u,x)}).handle(user,req.headers.authorization,b));
     }
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
