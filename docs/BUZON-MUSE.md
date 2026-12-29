@@ -256,16 +256,16 @@ Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fu
 
 | Nº | Qué pide | Estado |
 |---|---|---|
-| 1 | Cerrar #386 y #379 | #386 **fusionada dormida** (`87d0b516`). #379: con lo último de `main`, se fusiona al volver a verde |
+| 1 | Cerrar #386 y #379 | #386 **fusionada dormida** (`87d0b516`). #379 **fusionada dormida** (`956b9f5f`), 118 de 118 en verde. Producción comprobada tras cada una: portada 200, las dos piezas apagadas (503) y sus páginas de ensayo con `noindex`. Variables de Preview a 0 |
 | 2 | Muro de reseñas en la web | **Saltado.** Juan lo dejó en la lista de lo que hay que preguntarle antes de empezar |
-| 3 | Visita al local como recorrido, sala a sala | En cola, lo siguiente. Va sobre Class 43, sin duplicarla |
-| 4 | Galería museo, Atelier y Origen Premium | En cola. Origen Premium solo con datos reales del local: sin ellos no se hace |
-| 5 | Monta tu bol, sobre M13 | Hecho, #387 |
+| 3 | Visita al local como recorrido, sala a sala | Construida: «La casa abierta», #389. Va antes de la visita (Class 43) y usa sus fotos, sin duplicarla |
+| 4 | Galería museo, Atelier y Origen Premium | La galería museo ya existe: es El pasillo de los recuerdos (#385), hecho a partir de `ghost-gallery`. Atelier: hecho, #390. **Origen Premium, saltado:** sin datos reales de un local (productor, zona, lote) habría que inventarlos |
+| 5 | Monta tu bol, sobre M13 | #387 **fusionada dormida** (`157ba885`), 118 de 118 en verde. Producción comprobada: portada 200, el bol apagado (503) y su ensayo con `noindex`. Variable de Preview a 0 |
 | 6 | Barritas, casa de té y salsa picante | En cola: se estudia si encajan |
 | 7 | Bodega, segunda parte | En cola. Lo del escáner, aquí debajo |
 | 8 | Archivo de etiquetas de vino | En cola, con la bodega |
 | 9 | El Hilo de Humo y El Escaparate que Obedece | **Saltados.** Faltan las fotos del local y de su calle |
-| 10 | La carta a pantalla completa | Hecha, #388 |
+| 10 | La carta a pantalla completa | #388 **fusionada dormida** (`c563584e`), 128 de 128 |
 | 11 | Exportador de vídeo fiable y licencias | En cola |
 | 12 | Marketing y empresa | **Saltado.** Va al final, en privado, y falta la zona y el tipo de local |
 | 13 | PDF de imprenta y caja de desayuno | **Saltado** hasta que Juan lo reabra. Estaba en su lista del 28/12 y esta auditoría lo para: necesita un sí o un no |

@@ -49,6 +49,14 @@ Studio → «Efectos para tu web» → **La casa abierta**. Se guarda en `module
 
 ## Qué se ha comprobado
 
-Se escribe al cerrar la pieza, con los números de GitHub.
+26 comprobaciones el 29/12, en local: 24 en Chromium y 2 en Chrome, que son las de los recorridos en vídeo. La página, el móvil y los recorridos se repiten en GitHub con el motor de Safari.
+
+- La página de ensayo entera: entrar, pasar de sala, volver, la noche, el toldo y el horno.
+- Con teclado, sin movimiento, con ahorro de datos, sin vídeo y con una foto que no llega.
+- En 390 × 844, 320 × 568, 768 × 1024 y 844 × 390, con el dedo.
+- En la web: apagada no baja nada; sin fotos propias no enseña nada.
+- En el Studio: subir la foto, añadir, colocar y quitar salas, y traer las de la visita.
+
+El flujo es `.github/workflows/casa-abierta.yml`. Falta la «entrada caminando» como portada: es una idea aparte de la lista 3.6.
 
 **Sin comprobar:** móvil y tableta de verdad, Firefox, un lector de pantalla y un local de verdad con sus propias fotos.
