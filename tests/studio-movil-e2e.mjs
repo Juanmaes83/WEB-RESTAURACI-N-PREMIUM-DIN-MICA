@@ -126,7 +126,12 @@ const PARTS={
   },
   async servicio(){
     const o=await open(),{page}=o;await ok('servicio · pedidos, reservas, QR, mensajes, clientes y pizarra abren con lo que ya existe',async()=>{for(const [h,t] of [['pedidos','P-0001'],['reservas','Persona ficticia'],['qr','QR de mesa'],['mensajes','¿Tenéis terraza?'],['clientes','Club y clientes'],['resenas','Conseguir más reseñas'],['pizarra','Escribir en la pizarra']]){await o.go(h);await page.getByText(t).first().waitFor();await page.waitForTimeout(150);assert.ok(!/null|undefined|\[object/.test(await page.locator('main').innerText()),h);await o.shot('16-'+h,true)}});
-    await ok('servicio · el equipo no se cambia desde pedidos, donde no pide contraseña',async()=>{await o.go('pedidos');await page.getByText('P-0001').waitFor();assert.equal(await page.locator('[data-team]').count(),0);assert.ok(!o.net.calls.includes('team'))});await o.end();
+    await ok('servicio · el equipo no se cambia desde pedidos, donde no pide contraseña',async()=>{await o.go('pedidos');await page.getByText('P-0001').waitFor();assert.equal(await page.locator('[data-team]').count(),0);assert.ok(!o.net.calls.includes('team'))});
+    await ok('servicio · sin conexión, Clientes lo dice; y salir mientras se abre no deja ningún error',async()=>{
+      await o.go('clientes');await page.getByLabel('Buscar cliente').waitFor();o.net.down=true;await page.getByRole('button',{name:'Buscar',exact:true}).click();await page.getByText('No se pudo buscar.').waitFor();await page.getByRole('button',{name:'Exportar CSV'}).click();await page.getByText('No se pudo exportar.').waitFor();o.net.down=false;
+      const lento=await open({B:o.B});let suelta;const espera=new Promise(k=>{suelta=k});await lento.page.route('**/studio-customers.mjs',async r=>{await espera;await r.continue()});
+      await lento.go('clientes');await lento.go('ajustes');const llega=lento.page.waitForResponse(/studio-customers\.mjs/);suelta();await llega;await lento.page.waitForTimeout(300);await lento.end()});
+    await o.end();
   },
   async medidas(){
     for(const [w,h] of [[360,740],[844,390]]){const o=await open({w,h});await ok(`medidas · ${w}×${h}: nada se sale, dedos de 44 px y letra legible en todas las pantallas`,async()=>{
