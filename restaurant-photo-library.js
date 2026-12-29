@@ -25,18 +25,16 @@
   /* todo lo de este restaurante, también lo quitado que aún no ha llegado a la cuenta */
   const entera = p => p?.bytes ? {...p, blob: new Blob([p.bytes], {type: p.tipo}), bytes: undefined} : p;
   const todo = async () => (await tx('readonly', s => s.index('scope').getAll(scope()))).map(entera);
-  const una = async id => { const p = entera(await tx('readonly', s => s.get(id))); return p?.scope === scope() ? p : undefined; };
   const list = async () => (await todo()).filter(p => !p.borrada).sort((a, b) => b.created - a.created);
   const guarda = photo => tx('readwrite', s => s.put(photo));
   /* algunos Safari no dejan guardar archivos (navegación privada): entonces se guardan sus bytes, y al leer vuelve a ser la foto */
   const put = photo => guarda(photo).catch(async () => guarda({...photo, blob: undefined, bytes: await photo.blob.arrayBuffer(), tipo: photo.blob.type}));
   let nube = null, nubeDice = null;
   const cambia = async photo => { if (nube) photo.sucia = 1; await put(photo); nube?.cambia(); };
-  const remove = async id => {
-    const p = nube && await una(id);
-    /* con la cuenta conectada, primero se marca: así se quita también de los demás aparatos aunque ahora no haya conexión */
-    if (!p?.nube) await tx('readwrite', s => s.delete(id)); else { await put({...p, borrada: 1}); nube.cambia(); }
-  };
+  /* leer y escribir en un solo paso: si la foto se borra o cambia a la vez que termina de subir, no se pierde ni vuelve. fn devuelve la foto nueva, null para quitarla o nada para dejarla */
+  const toca = (id, fn) => { let v; return tx('readwrite', s => { const q = s.get(id); q.onsuccess = () => { if (q.result?.scope !== scope()) return; v = fn(q.result); if (v === null) s.delete(id); else if (v) s.put(v); }; }).then(() => v); };
+  /* con la cuenta conectada, primero se marca: así se quita también de los demás aparatos aunque ahora no haya conexión */
+  const remove = async id => { if (await toca(id, p => nube && p.nube ? {...p, borrada: 1} : null)) nube.cambia(); };
   /* los textos siguen al idioma del Studio si la plataforma lo tiene cargado */
   const t = (s, v) => window.RestaurantIdiomas ? window.RestaurantIdiomas.t(s, v) : s.replace(/\{(\w+)\}/g, (m, k) => v && k in v ? v[k] : m);
 
@@ -198,6 +196,6 @@
     if (k !== vistas) { vistas = k; render(); }
   }
   window.RestaurantPhotos = {open, list, add, remove, categories: CATS.map(c => c[0]), scope,
-    almacen: {all: todo, una, put: p => put({...p, scope: scope()}), remove: id => tx('readwrite', s => s.delete(id))},
+    almacen: {all: todo, toca, put: p => put({...p, scope: scope()}), remove: id => tx('readwrite', s => s.delete(id))},
     conecta: n => { nube = n; enOtroIdioma(); window.RestaurantIdiomas?.onChange(enOtroIdioma); pintaNube(); }, estado: s => { nubeDice = s; pintaNube(); clearTimeout(luego); const falta = vista + 1000 - Date.now(); if (falta <= 0) repinta(); else luego = setTimeout(repinta, falta); }};
 })();

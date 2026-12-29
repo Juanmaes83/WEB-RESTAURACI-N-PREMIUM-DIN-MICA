@@ -8,7 +8,7 @@ const BUCKET='restaurant-drafts',PAGE=500,UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}
 export const enabled=()=>fetch('/api/quotes',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'fotos-nube-status'})})
   .then(async r=>r.ok&&(await r.json()).enabled===true).catch(()=>false);
 
-/* request: la de restaurant-cloud-preview.js, con la sesión puesta. local: all(), una(), put(), remove() */
+/* request: la de restaurant-cloud-preview.js, con la sesión puesta. local: all(), toca(), put(), remove() */
 export function nube({request,projectId,local,avisa=()=>{}}){
   const file=id=>`/${projectId}/${id}`,rest=q=>'/rest/v1/restaurant_photos'+(q?'?'+q:''),one=id=>`project_id=eq.${projectId}&id=eq.${id}`;
   let corre=null,otra=false,estado={dice:'',pendientes:0,fallo:false};
@@ -28,6 +28,9 @@ export function nube({request,projectId,local,avisa=()=>{}}){
     catch(e){throw antes||e}
   }
 
+  /* lo que ha cambiado aquí mientras se hablaba con la cuenta queda para la vuelta siguiente */
+  const puesta=p=>local.toca(p.id,x=>({...x,nube:true,sucia:x.alt!==p.alt||x.category!==p.category?1:0}));
+
   async function vuelta(){
     di('Poniendo al día tus fotos…');
     const cuenta=new Map((await filas()).map(r=>[r.id,r])),aqui=await local.all();
@@ -41,18 +44,15 @@ export function nube({request,projectId,local,avisa=()=>{}}){
           if(!UUID.test(p.id))continue;
           di('Guardando {n} de {t} en tu cuenta…',{n:Math.min(++hechas,nuevas.length||1),t:nuevas.length||1});
           await sube(p);
-          const ahora=await local.una(p.id);
-          /* mientras subía pudo borrarse (que no vuelva) o cambiarse el texto (queda para la vuelta siguiente) */
-          if(!ahora)await cambia(p.id,{deleted_at:new Date().toISOString()});
-          else await local.put({...ahora,nube:true,sucia:ahora.alt!==p.alt||ahora.category!==p.category?1:0});
+          /* si se borró mientras subía, que no vuelva */
+          if(!await puesta(p))await cambia(p.id,{deleted_at:new Date().toISOString()});
           continue;
         }
         if(p.sucia){
           const [x]=await cambia(p.id,{category:p.category,alt:(p.alt||'').slice(0,140)});
           if(!x)throw new Error('sin permiso');
-          const ahora=await local.una(p.id);
-          if(ahora)await local.put({...ahora,nube:true,sucia:ahora.alt!==p.alt||ahora.category!==p.category?1:0});
-        }else if(!p.nube||p.alt!==r.alt||p.category!==r.category)await local.put({...p,nube:true,alt:r.alt,category:r.category});
+          await puesta(p);
+        }else if(!p.nube||p.alt!==r.alt||p.category!==r.category)await local.toca(p.id,x=>x.sucia||x.borrada||x.alt!==p.alt||x.category!==p.category?undefined:{...x,nube:true,alt:r.alt,category:r.category});
       }catch{mal++}
     }
     const tengo=new Set((await local.all()).map(p=>p.id)),faltan=[...cuenta.values()].filter(r=>!r.deleted_at&&!tengo.has(r.id)&&!aqui.some(p=>p.id===r.id));

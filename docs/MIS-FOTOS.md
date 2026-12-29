@@ -36,6 +36,8 @@
 - En algunos Safari no se podía guardar ninguna foto (por ejemplo, en navegación privada). Ahora se guarda de otra forma.
 - La casilla del texto se salía de su tarjeta.
 
+**Fallo cazado por GitHub y arreglado (29/12):** borrar una foto justo cuando terminaba de subir podía hacerla volver. Ahora se lee y se escribe en un solo paso, y la prueba borra doce a la vez.
+
 **Sin probar:** dos aparatos reales, un iPhone, fotos HEIC de iPhone y la cuenta de verdad. En las pruebas la cuenta es simulada, con las mismas reglas que la candidata.
 
 **Pruebas de la v2:** `tests/fotos-nube-pg.mjs` (11, la base con y sin permisos por persona) y `tests/fotos-nube-e2e.mjs` (12, dos aparatos a la vez, en Chrome y en el motor de Safari). Corren en `.github/workflows/fotos-nube.yml`.
