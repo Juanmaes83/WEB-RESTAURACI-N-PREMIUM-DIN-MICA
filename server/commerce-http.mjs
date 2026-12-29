@@ -167,6 +167,8 @@ export async function quotes(req,res){
     if(p.body.action==='rueda-status')return send(res,{status:200,ok:true,enabled:ruedaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='entrada-status')return send(res,{status:200,ok:true,enabled:entradaCuerdaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='taller-status')return send(res,{status:200,ok:true,enabled:tallerEnabled()});
+    /* Publicar en redes (C26, 29/12): pestaña del Studio; dormida salvo PUBLICAR_REDES_TEST. No manda ni publica nada */
+    if(p.body.action==='redes-status')return send(res,{status:200,ok:true,enabled:moduleOn('PUBLICAR_REDES_TEST',p.body.restaurantId)});
     if(p.body.action==='video-status')return send(res,{status:200,ok:true,enabled:videoPlatosEnabled(process.env,p.body.restaurantId)});
     if(['wait','waitStatus','waitAnswer'].includes(p.body.action)&&!waitlistEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'espera'});
     /* M17 · reserva pública desde la web del local (26/12): dormida salvo RESERVAS_PUBLICAS_TEST, nunca en Producción. Sin avisos ni cobros */
