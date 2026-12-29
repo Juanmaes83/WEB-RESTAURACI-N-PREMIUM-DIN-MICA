@@ -16,5 +16,13 @@ export const ficticia={
   // Nadie recibe este mensaje. El identificador empieza por «ensayo» para que no parezca real.
   ventanaHoras:168,
   async responder({clave}){return {externo:'ensayo-'+clave}},
-  async consultar(){return {estado:'desconocido'}}
+  async consultar(){return {estado:'desconocido'}},
+  // Dos destinos. El segundo solo deja subir borradores, como una cuenta con el permiso mínimo.
+  async destinos({restaurantId,locationId}){
+    const base=`ensayo-${restaurantId.slice(0,8)}-${locationId}`.slice(0,96);
+    return [{cuenta:base+'-ig',red:'instagram',nombre:'Instagram de ensayo',permisos:['publicar','borrador']},
+      {cuenta:base+'-tt',red:'tiktok',nombre:'TikTok de ensayo',permisos:['borrador']}];
+  },
+  async publicar({modo,clave}){return {estado:modo==='publicar'?'publicada':'borrador',externo:'ensayo-'+clave}},
+  async estadoPublicacion(){return {estado:'desconocido'}}
 };

@@ -146,8 +146,8 @@ try{
   await caja.getByLabel('Código de recogida').fill(codigo);
   await barra.click('Comprobar código');
   await caja.getByText(/Este premio ya se entregó/).waitFor();
-  const [{hora}]=await sql("select to_char(entregada at time zone 'Europe/Madrid','HH24:MI') hora from public.accion_entregas where estado='entregada'");
-  assert.ok((await caja.locator('[role=status]').textContent()).includes(hora),'la hora es la del restaurante');
+  const [{hora}]=await sql("select to_char(entregada at time zone 'Europe/Madrid','FMHH24:MI') hora from public.accion_entregas where estado='entregada'");
+  assert.ok((await caja.locator('[role=status]').textContent()).endsWith(' '+hora),'la hora es la del restaurante');
   await barra.p.evaluate(()=>document.documentElement.dataset.locale='en');
   await caja.getByText('This prize has already been handed over.').waitFor();
   await medir(barra.p,'details.ar-premios','usado-en');

@@ -1657,3 +1657,102 @@ revoke all on function public.acciones_comentario(text,text,text,text,text,times
   public.acciones_respuestas(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
 grant execute on function public.acciones_comentario(text,text,text,text,text,timestamptz,jsonb,boolean),public.acciones_mensaje_paso(uuid,text,integer,text,text,text),
   public.acciones_respuestas(uuid,uuid,jsonb,jsonb) to service_role;
+
+-- AR18 · Cola de anuncios. Una fila por versión, destino, cuenta e instante; el estado de cada una avanza por separado.
+create table public.accion_publicaciones(
+  id uuid primary key default gen_random_uuid(), restaurant_id uuid not null, accion_id uuid not null, version integer not null,
+  proveedor text not null, cuenta text not null, nombre text not null, modo text not null check(modo in ('publicar','borrador')),
+  instante timestamptz not null, turno timestamptz not null, texto text not null, ruta text not null, sha text not null,
+  estado text not null default 'programada' check(estado in ('programada','incierta','confirmada','subida','fallida','detenida','cancelada')),
+  externo text, motivo text, espera timestamptz, intentos integer not null default 0, actor uuid not null,
+  creado timestamptz not null default now(), cambiado timestamptz not null default now(),
+  check(estado not in ('confirmada','subida') or externo is not null),
+  foreign key(restaurant_id,accion_id) references public.acciones on delete cascade
+);
+create unique index accion_publicaciones_destino on public.accion_publicaciones(restaurant_id,accion_id,version,proveedor,cuenta,instante) where estado<>'cancelada';
+create index accion_publicaciones_turno on public.accion_publicaciones(turno) where estado='programada';
+alter table public.accion_publicaciones enable row level security;
+revoke all on public.accion_publicaciones from public,anon,authenticated,service_role;
+
+-- La copia sobra cuando ningún destino la necesita.
+create function public.acciones_publicacion_libre(p_restaurant uuid,p_ruta text) returns text language sql stable set search_path='' as $$
+  select case when exists(select from public.accion_publicaciones where restaurant_id=p_restaurant and ruta=p_ruta
+    and estado in ('programada','incierta','fallida','detenida')) then null else p_ruta end
+$$;
+create function public.acciones_anunciable(a public.acciones,p_version integer) returns boolean language sql stable set search_path='' as $$
+  select a.estado in ('activa','programada') and a.revision=p_version and clock_timestamp()<a.fin
+    and not exists(select from public.accion_cierres where restaurant_id=a.restaurant_id and accion_id=a.id)
+$$;
+revoke all on function public.acciones_publicacion_libre(uuid,text),public.acciones_anunciable(public.acciones,integer) from public,anon,authenticated,service_role;
+
+create function public.acciones_publicacion_turno(p_restaurant uuid,p_accion uuid,p_id uuid default null)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare p public.accion_publicaciones%rowtype; a public.acciones%rowtype; causa text;
+begin
+  select * into p from public.accion_publicaciones where restaurant_id=p_restaurant and accion_id=p_accion and estado='programada'
+    and turno<=clock_timestamp() and (p_id is null or id=p_id) order by turno,id limit 1 for update skip locked;
+  if not found then return null; end if;
+  select * into a from public.acciones where restaurant_id=p_restaurant and id=p_accion;
+  -- Un anuncio que llega muy tarde necesita que alguien lo mire antes de salir.
+  causa:=case when not public.acciones_anunciable(a,p.version) then 'accion' when p.turno<clock_timestamp()-interval '6 hours' then 'tarde' end;
+  update public.accion_publicaciones set estado=case when causa is null then 'incierta' else 'detenida' end,motivo=causa,espera=null,
+    intentos=intentos+(causa is null)::int,cambiado=clock_timestamp() where id=p.id returning * into p;
+  if causa is not null then return '{"detenida":true}'; end if;
+  return jsonb_build_object('id',p.id,'restaurantId',p.restaurant_id,'locationId',a.location_id,'proveedor',p.proveedor,'cuenta',p.cuenta,
+    'modo',p.modo,'texto',p.texto,'ruta',p.ruta,'sha',p.sha,'intentos',p.intentos);
+end $$;
+create function public.acciones_publicacion_paso(p_id uuid,p_desde text,p_intentos integer,p_hacia text,p_externo text default null,p_motivo text default null,p_espera integer default null)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare p public.accion_publicaciones%rowtype;
+begin
+  update public.accion_publicaciones set estado=p_hacia,externo=coalesce(p_externo,externo),motivo=p_motivo,cambiado=clock_timestamp(),
+    espera=clock_timestamp()+make_interval(secs=>p_espera),turno=case when p_hacia='programada' then clock_timestamp() else turno end
+    where id=p_id and estado=p_desde and intentos=p_intentos and estado not in ('confirmada','subida','cancelada') returning * into p;
+  if not found then return '{"ok":false}'; end if;
+  return jsonb_build_object('ok',true,'libre',public.acciones_publicacion_libre(p.restaurant_id,p.ruta));
+end $$;
+create function public.acciones_publicar(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input); a public.acciones%rowtype;
+  p public.accion_publicaciones%rowtype; f jsonb; cuando timestamptz; hora timestamp;
+begin
+  if rechazo is not null then return rechazo; end if;
+  select * into a from public.acciones where restaurant_id=p_restaurant and id=(p_input->>'accionId')::uuid;
+  if p_input->>'paso'='programar' then
+    if not public.acciones_anunciable(a,a.revision) then return '{"status":409,"ok":false,"reason":"accionCerrada"}'; end if;
+    hora:=(p_input->>'hora')::timestamp;
+    cuando:=hora at time zone (a.datos->>'zona');
+    -- Una hora que no existe por el cambio de verano no se corrige en silencio.
+    if cuando at time zone (a.datos->>'zona')<>hora or cuando>=a.fin or cuando<clock_timestamp()-interval '5 minutes' then
+      return '{"status":422,"ok":false,"reason":"horaAnuncio"}'; end if;
+    if (select count(*) from public.accion_publicaciones where restaurant_id=p_restaurant and accion_id=a.id and estado<>'cancelada')
+      +jsonb_array_length(p_input->'filas')>40 then return '{"status":409,"ok":false,"reason":"tope"}'; end if;
+    for f in select * from jsonb_array_elements(p_input->'filas') loop
+      select * into p from public.accion_publicaciones where (restaurant_id,accion_id,version,proveedor,cuenta,instante)=
+        (p_restaurant,a.id,a.revision,f->>'proveedor',f->>'cuenta',cuando) and estado<>'cancelada';
+      if found and (p.sha,p.texto,p.modo) is distinct from (f->>'sha',p_input->>'texto',f->>'modo') then
+        return '{"status":409,"ok":false,"reason":"duplicada"}'; end if;
+    end loop;
+    insert into public.accion_publicaciones(restaurant_id,accion_id,version,proveedor,cuenta,nombre,modo,instante,turno,texto,ruta,sha,actor)
+      select p_restaurant,a.id,a.revision,x->>'proveedor',x->>'cuenta',x->>'nombre',x->>'modo',cuando,cuando,p_input->>'texto',x->>'ruta',x->>'sha',p_user
+      from jsonb_array_elements(p_input->'filas') x on conflict do nothing;
+    return '{"status":200,"ok":true}';
+  end if;
+  if p_input->>'paso'='anular' then
+    update public.accion_publicaciones set estado='cancelada',cambiado=clock_timestamp() where restaurant_id=p_restaurant and accion_id=a.id
+      and id::text=p_input->>'id' and estado in ('programada','fallida','detenida') returning * into p;
+    if found then return jsonb_build_object('status',200,'ok',true,'libre',public.acciones_publicacion_libre(p_restaurant,p.ruta)); end if;
+    if exists(select from public.accion_publicaciones where restaurant_id=p_restaurant and accion_id=a.id and id::text=p_input->>'id' and estado='cancelada') then
+      return '{"status":200,"ok":true}'; end if;
+    return '{"status":409,"ok":false,"reason":"anuncio"}';
+  end if;
+  return jsonb_build_object('status',200,'ok',true,'ahora',clock_timestamp(),
+    'items',(select coalesce(jsonb_agg(to_jsonb(x) order by instante desc,nombre,id),'[]') from (select id,nombre,modo,instante,estado,motivo,espera,externo,turno<=clock_timestamp() toca
+      from public.accion_publicaciones where restaurant_id=p_restaurant and accion_id=a.id order by instante desc,nombre,id limit 60) x))
+    ||case when p_input ? 'id' then jsonb_build_object('fila',(select to_jsonb(x) from (select id,proveedor,cuenta,estado,externo,espera,intentos
+      from public.accion_publicaciones where restaurant_id=p_restaurant and accion_id=a.id and id::text=p_input->>'id') x)) else '{}' end;
+end $$;
+revoke all on function public.acciones_publicacion_turno(uuid,uuid,uuid),public.acciones_publicacion_paso(uuid,text,integer,text,text,text,integer),
+  public.acciones_publicar(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
+grant execute on function public.acciones_publicacion_turno(uuid,uuid,uuid),public.acciones_publicacion_paso(uuid,text,integer,text,text,text,integer),
+  public.acciones_publicar(uuid,uuid,jsonb,jsonb) to service_role;

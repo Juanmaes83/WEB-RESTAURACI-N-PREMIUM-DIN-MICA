@@ -2,6 +2,7 @@ import {participantes} from './studio-acciones-entradas.mjs';
 import {cierreYSorteo} from './studio-acciones-sorteo.mjs';
 import {editorJurado,mesaJurado} from './studio-acciones-jurado.mjs';
 import {editorFotos,fotosStudio} from './studio-acciones-galeria.mjs';
+import {anunciosStudio} from './studio-acciones-publicaciones.mjs';
 import {respuestasStudio} from './studio-acciones-mensajes.mjs';
 import {editorJuego} from './studio-acciones-juego.mjs';
 import {editorReferidos} from './studio-acciones-referidos.mjs';
@@ -302,6 +303,7 @@ function editor(host,I,request,first,projectId){
       const inmediato=['ruleta','rasca'].includes(a.juego?.modo);
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&!inmediato&&['activa','programada','cerrada'].includes(a.estado))
         box.append(a.formato==='foto'?fotosStudio(I,seguro,a,!!acta):participantes(I,seguro,a,!!acta,page.fuentesOn));
+      if(page.publicarOn&&page.revisionOn&&manage&&!['borrador','archivada'].includes(a.estado))box.append(anunciosStudio(I,seguro,a));
       if(page.mensajesOn&&page.revisionOn&&manage&&a.ficha&&['activa','programada'].includes(a.estado))box.append(respuestasStudio(I,seguro,a));
       if(manage&&a.estado!=='borrador')box.append(informeStudio(I,seguro,a));
       const recargar=async destino=>{
