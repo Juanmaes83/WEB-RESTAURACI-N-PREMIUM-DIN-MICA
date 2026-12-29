@@ -287,7 +287,7 @@ Orden de Juan del 29/12: la otra cuenta sigue con todo lo que falta. La ventana 
 |---|---|---|
 | 1 | **#404, enviar al TPV los pedidos de la web.** Ya usa `moduleOn`. Se paró por un fallo de «Mis fotos» en Safari, arreglado en la #407, que ya está en `main` con el sí de Juan del 29/12. Falta traer `main` a la #404 | En verde y en `main`, dormida |
 | 2 | **Lo que falte del ensayo de los cinco módulos** (10.3) | Cada módulo, probado con la sesión de un dueño |
-| 3 | **Guardar las respuestas de Open Food Facts.** Su límite lo comparten todos los locales. El contacto de empresa que piden lo da Juan | Una segunda lectura del mismo código no sale a la red |
+| 3 | **Guardar las respuestas de Open Food Facts.** Construido el 29/12, dentro de la bodega desde el móvil, que sigue dormida. Tope de 12 salidas por minuto entre todos los locales. Falta aplicar `product_lookups.sql` (preguntar antes) y el correo de contacto, que da Juan: variable `OFF_CONTACT` | Una segunda lectura del mismo código no sale a la red: probado, 11 comprobaciones |
 | 4 | **Dominio propio de un local.** La página no sabe de qué local es, porque lo lee de la dirección | Un dominio de prueba abre su local sin nada en la dirección |
 | 5 | **Quitar «ensayo» de las direcciones** de la tienda, los platos para montar y los alérgenos firmados | El cliente no ve esa palabra y todo sigue dormido |
 | 6 | **Tarjeta de sellos**, encima de `reward_moves`. No crear otro libro de puntos | Dormida, con el canje comprobado en el servidor |

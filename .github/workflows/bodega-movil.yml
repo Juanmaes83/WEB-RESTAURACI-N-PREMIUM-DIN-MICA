@@ -20,6 +20,7 @@ on:
       - 'tests/fixtures/bodega-ficticia.xlsx'
       - 'tests/support/ean13.mjs'
       - 'tests/support/movil-base.mjs'
+      - 'supabase/candidates/product_lookups.sql'
       - '.github/workflows/bodega-movil.yml'
   workflow_dispatch:
 
@@ -77,6 +78,8 @@ jobs:
           npx playwright install --with-deps ${{ matrix.motor }}
       - name: Reglas, servidor y catálogo (sin red)
         run: node tests/bodega-movil.mjs
+      - name: Catálogo guardado · no se pregunta dos veces (Postgres)
+        run: node tests/bodega-movil-pg.mjs
       - name: Pantallas · con una cámara de mentira y el lector de verdad
         env:
           MOTOR: ${{ matrix.motor }}
