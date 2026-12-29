@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Revisión visual · última vuelta</title>
+<!-- Lista de revisión de Juan (28/12/2026). Solo vive en la rama review/escaparates-todo: no va a main. Lo marcado se queda en este navegador. -->
+<style>
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url(assets/fuentes/playfair-display-600.woff2) format("woff2")}
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#080807;color:#f4efe6;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.2rem 1.25rem 9rem}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance}h1{font-size:clamp(1.9rem,7vw,2.7rem);margin:0 0 .6rem}h2{font-size:1.45rem;margin:0}
+.intro{color:#cfc6b8;margin:0 0 2rem}
+article{border-top:1px solid #3a352e;padding:1.6rem 0}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;align-items:baseline}.pr{color:#b9b1a4;font-size:.93rem}
+article ul{margin:.7rem 0 1rem;padding-left:1.15rem}article li{margin:.3rem 0}
+.ir{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}
+a.b,button{font:inherit;color:inherit;min-height:46px;display:inline-flex;align-items:center;padding:.4rem 1.05rem;border-radius:12px;border:1px solid #6b6254;background:transparent;text-decoration:none;cursor:pointer}
+a.b{background:#f4efe6;color:#080807;border-color:#f4efe6;font-weight:600}a.b.dos{background:transparent;color:inherit;font-weight:400}
+.voto{display:flex;flex-wrap:wrap;gap:.6rem;border:0;margin:0;padding:0}.voto legend{padding:0 0 .4rem;color:#b9b1a4;font-size:.93rem}
+.voto label{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.4rem 1rem;border:1px solid #6b6254;border-radius:12px;cursor:pointer}
+.voto input{width:20px;height:20px;margin:0;accent-color:#ffd27a}.voto label:has(:checked){background:#2a2318;border-color:#ffd27a}
+textarea{width:100%;min-height:80px;margin-top:.7rem;font:inherit;color:inherit;background:#14110d;border:1px solid #6b6254;border-radius:12px;padding:.7rem .9rem}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+footer{position:fixed;inset:auto 0 0;background:#15120e;border-top:1px solid #3a352e;padding:.8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:center;align-items:center}footer p{margin:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Qué mirar y dónde</h1>
+<p class="intro">Todo lo que aún no tiene tu OK, en una sola página. Las dos primeras cambian la web pública y esperan tu sí; las demás ya están en la plataforma, dormidas. Todo está encendido aquí, con datos ficticios. Abre la pieza, mira los puntos y marca tu respuesta. Al final, pulsa «Copiar mi respuesta» y pégasela a Claude.</p>
+<div id="lista"></div>
+</main>
+<footer><p id="cuenta" role="status"></p><button id="copiar" type="button">Copiar mi respuesta</button></footer>
+<script>
+'use strict';
+const P=[
+ {k:'I',pr:386,n:'La hamburguesa al scroll',ir:[['Abrir la película','hamburguesa-ensayo.html'],['In English','hamburguesa-ensayo.html?lang=en']],v:['Baja despacio: se sirve la salsa, se abre por capas y cada ingrediente dice su nombre.','Sube: tiene que deshacerse igual, sin saltos.','Al final cae en su sitio de la carta, con su precio.','Prueba «Saltar la película» y ábrela también en el móvil.']},
+ {k:'F3',pr:379,n:'La caja que se abre, con sus ocho envases',ir:[['Abrir con hamburguesa','caja-ensayo.html?envase=hamburguesa&estado=ready'],['Cubo asiático','caja-ensayo.html?envase=wok&estado=ready'],['Bolsa de papel','caja-ensayo.html?envase=bolsa&estado=ready']],v:['Pulsa Recibido, Preparando, Listo y Recogido: la caja se llena, se abre y se cierra.','Cambia el envase, los colores, el nombre y el logotipo: todo sale impreso en el cartón.','Lee el código QR con la cámara de tu móvil. Eso solo lo puedes probar tú.','Mira si algún envase no te parece de verdad.']},
+];
+P.push({k:'J',pr:387,n:'Monta tu bol',ir:[['Abrir el bol','bol-ensayo.html'],['In English','bol-ensayo.html?lang=en']],v:['Toca un ingrediente y cae en el bol. Arrástralo y se queda donde lo sueltes.','Coge un bote de salsa y muévelo sobre el bol: la salsa te sigue.','Mira si la comida te parece de verdad, una por una.','Pulsa «Cerrar el bol» y mira la caja y lo que recibe cocina. Prueba también con el dedo, en el móvil.']});
+P.unshift(
+ {k:'O',pr:392,n:'Cambia la web pública: animaciones servidas desde casa y la cinta sin parpadeo',ir:[['Abrir la web','./']],v:['La web tiene que verse igual que siempre. Ya no pide las animaciones a un servidor de fuera.','En la cinta, los platos ya no saltan de sitio a la vista.']},
+ {k:'R',pr:395,n:'Cambia la web pública: ocho defectos vistos en el repaso',ir:[['Abrir la web','./'],['Aviso de opinión','opinion.html']],v:['Los títulos grandes ya no salen cortados por abajo: mira la «p» de «después» y la «g» de «lugar».','El menú de arriba se lee sobre las zonas claras: es más oscuro que antes. ¿Te gusta?','Un nombre largo cabe en la portada. En «Compara antes de elegir», el texto ya no pisa el plato.']});
+P.push(
+ {k:'K',pr:388,n:'La carta a pantalla completa',ir:[['Abrir la carta','carta-pantalla-ensayo.html'],['In English','carta-pantalla-ensayo.html?lang=en']],v:['Pasa los platos uno a uno, con el dedo.','Mira el precio, los alérgenos y el botón de añadir en cada uno.']},
+ {k:'L',pr:389,n:'La casa abierta',ir:[['Entrar en el local','casa-abierta-ensayo.html'],['In English','casa-abierta-ensayo.html?lang=en']],v:['Toca una sala y entra. Sal y entra en otra.','Prueba «De noche», «Toldo» y «Horno encendido».']},
+ {k:'M',pr:390,n:'Atelier, una piel nueva de la carta',ir:[['Abrir la carta','carta-pop.html?piel=atelier']],v:['Compárala con las otras pieles. ¿Parece de un restaurante caro?']},
+ {k:'P',pr:393,n:'El archivo de etiquetas',ir:[['Abrir el cajón','archivo-etiquetas-ensayo.html'],['In English','archivo-etiquetas-ensayo.html?lang=en']],v:['Pasa las fichas, busca un vino y ábrelo.','Mira si el cajón te parece de verdad.']});
+const LISTAS=[['El pasillo de los recuerdos', 'pasillo-ensayo.html?n=30'], ['El tocadiscos de las noches', 'tocadiscos-noches.html'], ['Vídeo de tus platos: redes y música', 'video-platos.html'], ['Taller de Animaciones', 'taller-animaciones.html'], ['El libro de tu celebración y Tu fiesta', 'libro.html'], ['La pantalla del local y Mientras esperas', 'pantalla.html'], ['Pregúntale a tu restaurante', 'tu-semana.html'], ['El carné vivo', 'carne-ensayo.html'], ['La rueda de los años', 'rueda-anos.html'], ['La Entrada y La Cuerda: texturas nuevas', 'entrada-cuerda.html'], ['El sumiller de tres preguntas', 'sumiller-ensayo.html'], ['Tu bodega desde el móvil', 'studio-movil.html#bodega']];
+const KEY='revision-escaparates-29-12-g',S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})(),L=document.getElementById('lista'),h=(t,a={},...k)=>{const n=document.createElement(t);for(const x in a)x.startsWith('on')?n.addEventListener(x.slice(2),a[x]):n.setAttribute(x,a[x]);n.append(...k);return n};
+const OPS=[['si','Sí, adelante'],['cambios','Con cambios'],['no','No']];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}document.getElementById('cuenta').textContent=`${P.filter(p=>S[p.k]?.v).length} de ${P.length} revisadas`}
+for(const p of P){const s=S[p.k]??={},note=h('textarea',{'aria-label':'Qué cambiarías en '+p.n,placeholder:'Qué cambiarías',oninput:e=>{s.t=e.target.value;save()}});note.value=s.t||'';note.hidden=!s.v||s.v==='si';
+ const f=h('fieldset',{class:'voto'},h('legend',{},'¿Le das el OK visual?'),...OPS.map(([v,t])=>{const i=h('input',{type:'radio',name:p.k,value:v,onchange:()=>{s.v=v;note.hidden=v==='si';save()}});i.checked=s.v===v;return h('label',{},i,t)}));
+ L.append(h('article',{id:p.k},h('div',{class:'cab'},h('h2',{},p.n),h('span',{class:'pr'},'PR '+p.pr)),h('ul',{},...p.v.map(x=>h('li',{},x))),h('div',{class:'ir'},...p.ir.map(([t,u],i)=>h('a',{class:'b'+(i?' dos':''),href:'./'+u,target:'_blank',rel:'noopener'},t))),f,note))}
+L.append(h('article',{},h('h2',{},'Ya tienen tu OK'),h('p',{},'Ya están en la plataforma, dormidas: ningún cliente las ve.'),h('div',{class:'ir'},...LISTAS.map(([t,u])=>h('a',{class:'b dos',href:'./'+u,target:'_blank',rel:'noopener'},t)))));
+document.getElementById('copiar').onclick=async e=>{const t='Mi revisión visual:\n'+P.map(p=>`- ${p.n} (PR ${p.pr}): ${OPS.find(o=>o[0]===S[p.k].v)?.[1]||'sin revisar'}${S[p.k].v!=='si'&&S[p.k].t?.trim()?'. '+S[p.k].t.trim():''}`).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado'}catch{prompt('Copia este texto:',t)}setTimeout(()=>e.target.textContent='Copiar mi respuesta',2500)};
+save();
+</script>
+</body>
+</html>
