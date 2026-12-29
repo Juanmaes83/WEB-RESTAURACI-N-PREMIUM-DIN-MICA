@@ -1177,3 +1177,67 @@ returns jsonb language sql security definer set search_path='' as $$
 $$;
 revoke all on function public.acciones_ficha(uuid,uuid),public.acciones_visita(uuid,uuid,integer,text,text) from public,anon,authenticated;
 grant execute on function public.acciones_ficha(uuid,uuid),public.acciones_visita(uuid,uuid,integer,text,text) to service_role;
+
+-- AR13 · Informe de solo lectura. Los hechos ya existen: visita, entrada, decisión, entrega, canje y pedido.
+-- Las tablas de pedidos se resuelven al ejecutar. No devuelve identidades, alias, respuestas ni pedidos sueltos.
+create function public.acciones_informe(p_restaurant uuid,p_user uuid,p_sites jsonb,p_accion uuid)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare
+  a public.acciones%rowtype;
+  roles jsonb:=public.staff_actor(p_restaurant,p_user);
+  perfil text; cupon record; origenes jsonb; motivos jsonb; ventas jsonb;
+begin
+  select * into a from public.acciones where restaurant_id=p_restaurant and id=p_accion;
+  perfil:=coalesce(roles->>a.location_id,roles->>'*','');
+  if a.id is null or not (p_sites ? a.location_id) or perfil not in ('owner','manager','editor') then
+    return '{"status":404,"ok":false,"reason":"accion"}'; end if;
+  if perfil='editor' then return '{"status":403,"ok":false,"reason":"role"}'; end if;
+  -- El origen es el del enlace de la única inscripción de cada cuenta. Lo importado no pasó por un enlace.
+  with entradas as (
+    select e.id,'enlace' medio,e.origen,e.estado,coalesce(e.motivo,'') motivo from public.accion_entradas e
+      where e.restaurant_id=p_restaurant and e.accion_id=a.id
+    union all select o.id,'importada',o.original->>'source',o.estado,'' from public.accion_observaciones o
+      where o.restaurant_id=p_restaurant and o.accion_id=a.id
+  ), hechos as (
+    select medio,origen,0::bigint visitas,false medida,count(*) recibidas,count(*) filter(where estado='valida') validas,
+      count(*) filter(where exists(select from public.accion_entregas p where p.restaurant_id=p_restaurant and p.accion_id=a.id
+        and p.entrada=x.id and p.estado='entregada')) entregadas from entradas x group by medio,origen
+    union all select 'enlace',origen,sum(total),true,0,0,0 from public.accion_visitas
+      where restaurant_id=p_restaurant and accion_id=a.id group by origen
+  )
+  select (select coalesce(jsonb_agg(to_jsonb(t) order by medio,origen),'[]') from (select medio,origen,
+      case when bool_or(medida) then sum(visitas) end visitas,sum(recibidas) recibidas,sum(validas) validas,sum(entregadas) entregadas
+      from hechos group by medio,origen) t),
+    (select coalesce(jsonb_agg(to_jsonb(t) order by total desc,estado,motivo),'[]') from (select estado,motivo,count(*) total
+      from entradas where estado<>'valida' group by estado,motivo order by count(*) desc,estado,motivo limit 20) t)
+    into origenes,motivos;
+  if a.tipo='promo' then
+    select c.codigo,c.inicio,least(c.fin,(select min(fecha) from public.accion_eventos
+        where restaurant_id=p_restaurant and accion_id=a.id and op='cancelar')) fin into cupon
+      from public.accion_cupones c where c.restaurant_id=p_restaurant and c.accion_id=a.id;
+  end if;
+  -- Sin cupón reservado no hay ventas que atribuir: el informe responde «Sin datos», no cero.
+  if a.tipo='promo' and found then
+    -- Una fila por canje. Cada pedido se suma una vez, aunque el presupuesto tenga varios.
+    with usos as (
+      select c.quote_id,c.redeemed_at>=cupon.inicio and c.redeemed_at<cupon.fin dentro
+      from public.coupon_redemptions c join public.quotes q on q.restaurant_id=c.restaurant_id and q.id=c.quote_id
+      where c.restaurant_id=p_restaurant and c.code=cupon.codigo and q.quote->>'locationId'=a.location_id
+    ), pedidos as (
+      select o.quote_id,o.currency,o.amount_minor,o.refunded_minor,case
+        when o.payment='captured' then 'cobrado' when o.payment='partially_refunded' then 'devolucion_parcial'
+        when o.payment='refunded' then 'devolucion_total' when o.payment='failed' or o.cancelled then 'fallido' else 'pendiente' end estado
+      from public.orders o join usos u on u.quote_id=o.quote_id and u.dentro where o.restaurant_id=p_restaurant
+    ), cobrados as (select * from pedidos where estado in ('cobrado','devolucion_parcial','devolucion_total'))
+    select jsonb_build_object('codigo',cupon.codigo,'desde',cupon.inicio,'hasta',cupon.fin,
+      'canjes',count(*) filter(where dentro),'fuera',count(*) filter(where not dentro),
+      'sinCobro',count(*) filter(where dentro and not exists(select from cobrados k where k.quote_id=usos.quote_id)),
+      'pedidos',(select coalesce(jsonb_object_agg(estado,n),'{}') from (select estado,count(*) n from pedidos group by estado) t),
+      'importes',(select coalesce(jsonb_agg(to_jsonb(t) order by moneda),'[]') from (select currency moneda,sum(amount_minor) capturado,
+        sum(refunded_minor) devuelto,sum(amount_minor-refunded_minor) neto from cobrados group by currency) t))
+      into ventas from usos;
+  end if;
+  return jsonb_build_object('status',200,'ok',true,'tipo',a.tipo,'conFicha',a.datos ? 'ficha','origenes',origenes,'motivos',motivos,'ventas',ventas);
+end $$;
+revoke all on function public.acciones_informe(uuid,uuid,jsonb,uuid) from public,anon,authenticated;
+grant execute on function public.acciones_informe(uuid,uuid,jsonb,uuid) to service_role;

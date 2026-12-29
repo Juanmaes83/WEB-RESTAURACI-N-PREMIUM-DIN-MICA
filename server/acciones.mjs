@@ -13,8 +13,9 @@ import {evaluarEntradas,condiciones} from '../commerce/acciones-reglas.mjs';
 import {resolverSorteo} from './acciones-sorteo.mjs';
 import {candidaturas,evaluar,fallar,juradoVigente,equipoElegible} from './acciones-jurado.mjs';
 import {adjuntarObra,firmarObras,obrasStudio} from './acciones-medios.mjs';
+import {informe} from './acciones-informe.mjs';
 import {gestionarPremio,entregarPremio} from './acciones-entrega.mjs';
-const permisos={entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
+const permisos={entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
 export async function accionesStudio({rpc,body,user,fichaOn=false,almacen=null,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
@@ -27,7 +28,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,almacen=null,a
   const jurado=['candidaturas','evaluar'].includes(op),fotos=['obras','obra','popular'].includes(op),fotosOn=!!almacen;
   if(fotos&&!fotosOn)return error(404,'apagado');
   if((gestionar||cierre||premio||jurado||['entregar','fallar'].includes(op))&&!revisionOn)return error(404,'apagado');
-  const write=permisos[op]!=='read';
+  const write=permisos[op]!=='read'&&op!=='informe';
   if(write){
     if(typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave))return error(422,'clave');
     if(['crear','entregar'].includes(op)?(accionId!=null||revision!=null):(!Number.isSafeInteger(revision)||revision<1))return error(422,'revision');
@@ -70,6 +71,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,almacen=null,a
   if(!site)return error(sites.some(s=>s.id===locationId)?403:422,'sede');
   if(!can(locationId,permisos[op]))return error(403,'role');
   if(op==='ver')return {...before,fichaOn,resultado:show(before.resultado)};
+  if(op==='informe')return informe({rpc,who,accionId,sites:sedes.map(s=>s.id)});
   const published=code=>{
     const candidates=promos.filter(p=>p.code===code&&(!p.locationId||p.locationId===locationId));
     return candidates.length===1?candidates[0]:null;
