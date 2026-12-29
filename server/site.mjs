@@ -6,6 +6,7 @@ import {groups} from '../kitchen-review.mjs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const projectModel=require('../project-model.js');
+const {sinInternos}=require('../studio-movil-datos.js');
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const SIGN_SECONDS=3600;
 
@@ -41,7 +42,7 @@ export function siteService({rpc,sign=async()=>({}),reviews=process.env.RESTAURA
     if(!p?.snapshot)return {status:404,ok:false,reason:'unpublished'};
     const config=projectModel.toRuntime(p.snapshot).config||{};
     const media=await sign(mediaRefs(config,p.projectId)).catch(()=>({}));
-    const result={status:200,ok:true,projectId:p.projectId,version:p.version,snapshot:p.snapshot,media};
+    const result={status:200,ok:true,projectId:p.projectId,version:p.version,snapshot:sinInternos(p.snapshot),media};   /* existencias y lotes son de la casa */
     if(reviews&&UUID.test(p.projectId)&&Number.isSafeInteger(p.version)&&p.version>0){
       result.kitchen=[];
       try{

@@ -147,3 +147,12 @@
 /* marcas para encajar la pared y las baldas sobre la foto (desde el Studio) */
 .bd-section.show-guides .bd-wall{outline:2px dashed var(--bd-accent);outline-offset:0}
 .bd-section.show-guides .bd-plank{border-top:2px dashed var(--bd-accent)!important}
+
+/* más de 24 vinos (29/12): tramos de la estantería, en píxeles de pantalla */
+.bd-pages{position:absolute;left:0;right:0;bottom:12px;z-index:4;display:flex;justify-content:center;align-items:center;gap:12px;pointer-events:none;transition:opacity .3s}
+.bd-pages .bd-ctrl{min-width:46px;min-height:46px;pointer-events:auto;background:color-mix(in srgb,var(--bd-wall) 82%,transparent)}
+.bd-pages-now{min-width:108px;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--bd-wall) 82%,transparent);text-align:center;font-size:14px}
+.bd-section.is-out .bd-pages{opacity:0;visibility:hidden}
+.bd-viewport:has(.bd-pages:not([hidden])) .bd-hint{display:none}
+/* en el móvil, por encima de la barra fija de la web */
+@media(max-width:760px){.bd-pages{bottom:96px}}

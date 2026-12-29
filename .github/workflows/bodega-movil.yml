@@ -10,10 +10,14 @@ on:
       - 'server/movil.mjs'
       - 'server/commerce-http.mjs'
       - 'commerce/botella.mjs'
+      - 'commerce/hoja.mjs'
+      - 'commerce/bodega-lista.mjs'
+      - 'server/site.mjs'
       - 'commerce/menu-ocr.mjs'
       - 'class36-cellar-model.js'
       - 'vendor/zxing/**'
       - 'tests/bodega-movil*.mjs'
+      - 'tests/fixtures/bodega-ficticia.xlsx'
       - 'tests/support/ean13.mjs'
       - 'tests/support/movil-base.mjs'
       - '.github/workflows/bodega-movil.yml'
@@ -41,7 +45,8 @@ jobs:
         include:
           - {parte: camara, maquina: ubuntu-24.04, motor: chromium, pruebas: dormida camara conocida etiqueta}
           - {parte: ficha-y-medidas, maquina: ubuntu-24.04, motor: chromium, pruebas: mano ficha sinred medidas}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: dormida camara conocida etiqueta mano ficha sinred}
+          - {parte: lista-y-existencias, maquina: ubuntu-24.04, motor: chromium, pruebas: lista carta existencias}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: dormida camara conocida etiqueta mano ficha lista carta existencias sinred}
     name: bodega-movil (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4

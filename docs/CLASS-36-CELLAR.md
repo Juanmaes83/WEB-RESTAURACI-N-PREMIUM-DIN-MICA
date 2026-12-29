@@ -155,7 +155,7 @@ Lo que prueba:
 - **Sin foto del local:** en el repositorio no hay ninguna foto de la sala. Con una foto, la escena se encaja en el Studio con «Marcar en la página».
 - **Sin Pedido:** los vinos no se pueden añadir a la bolsa de Class 32, porque no están en su catálogo. Hacerlo pide que el Pedido acepte productos que no son platos.
 - **Idiomas:** los nombres de los platos de «Marida con» sí cambian a inglés; los textos y los vinos de la Bodega no (solo hay un juego de textos por restaurante).
-- Hasta 24 vinos y 3 baldas.
+- Hasta 300 vinos (29/12; antes 24) y 3 baldas. Con más de 24, la estantería va por tramos.
 - El sonido es un ambiente de sala, no una música: el de la referencia era una pieza musical por disco, y aquí no tiene sentido una por vino.
 
 ## Actualización 13/12/2026 · la cerveza de MAREA con foto

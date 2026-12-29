@@ -263,7 +263,7 @@
     if(c.enabled!==true)return [];
     const L=c.labels||{},names={copa:text(L.glass)||'Copa',botella:text(L.bottle)||'Botella'};
     const out=[];
-    (Array.isArray(c.wines)?c.wines:[]).slice(0,24).forEach((w,i)=>{
+    (Array.isArray(c.wines)?c.wines:[]).slice(0,300).forEach((w,i)=>{
       if(!w||typeof w!=='object')return;
       const id=text(w.id)||`vino-${i+1}`,name=text(w.name)||id;
       const image=typeof w.image==='string'?w.image:(w.image?.src||'');

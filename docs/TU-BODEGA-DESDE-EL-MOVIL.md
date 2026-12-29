@@ -1,6 +1,6 @@
 # Tu bodega desde el móvil
 
-28/12/2026 · Dormida. Se enciende con `STUDIO_MOVIL_TEST=1` y `BODEGA_MOVIL_TEST=1`, nunca en Producción.
+28/12/2026, ampliada el 29/12 · Dormida. Se enciende con `STUDIO_MOVIL_TEST=1` y `BODEGA_MOVIL_TEST=1`, nunca en Producción.
 
 ## Qué es
 
@@ -19,6 +19,30 @@ El equipo del local coge una botella, la escanea con el móvil y la guarda en su
 7. **La próxima vez** ese código abre la ficha del local, sin preguntar a nadie.
 
 Desde la ficha se cambian precios, añada y notas, se marca la copa o la botella como agotada y se quita la botella. Quitar pide permiso y contraseña, y se recupera en Ajustes › Cambios. Sin conexión, todo se guarda en el móvil y entra al volver.
+
+## Traer la lista de golpe (29/12)
+
+**Dónde está:** Tu bodega › «Traer mi lista: Excel, CSV o carta». También se puede hacer desde un ordenador, entrando en el Studio móvil con la misma cuenta.
+
+1. **Se elige de dónde viene:** un Excel (`.xlsx`), un CSV, una o varias fotos de la carta de vinos, o el texto pegado.
+2. **Se repasa.** Cada vino sale con su casilla. Lo que falta se dice: sin tipo no se guarda, y si varios no lo dicen se les puede poner a todos a la vez.
+3. **Lo que ya está no se repite.** «Ya la tienes: cambia botella 18 € → 16 €» no viene marcado: cambiar un precio lo decide una persona. Si la añada no está clara, «Puede que ya la tengas».
+4. **Se guarda.** Todo a la vez, y cada vino queda en Ajustes › Cambios.
+
+**El precio de compra no se guarda ni se confunde con el de venta.** Una columna «Coste», «Compra», «Neto»… se reconoce y se deja fuera. Lo que no se entiende (una fila «TOTAL», unas existencias que dicen «pocas») se enseña, no se inventa.
+
+El lector de Excel es propio, sin librerías: no lee fórmulas sin calcular, `.xls` antiguos ni archivos con contraseña, y lo dice. Las hojas y las filas ocultas no se leen. Tope: 5 MB y 3.000 filas.
+
+## Existencias y lotes (29/12)
+
+En la ficha de cada vino: cuántas quedan (− y +), a partir de cuántas avisar y «Ha llegado una caja», con botellas, fecha y lote (escrito o leído de una foto). La lista tiene «Quedan pocas».
+
+- **Solo lo ve el equipo.** El servidor quita existencias, avisos y lotes de la web publicada.
+- **Los pedidos no las descuentan solos**, y a cero la botella no se marca sola como agotada: se avisa. Descontar solas pide atar la bodega al Pedido y es otra pieza.
+
+## Más de 24 vinos (29/12)
+
+La bodega admite 300. Con 24 o menos la estantería es la de siempre. Con más, enseña un tramo (los que caben: 24 en un ordenador, unos 11 en un móvil) y dos flechas pasan al siguiente. Los filtros, el sumiller y el pedido encuentran los de cualquier tramo.
 
 ## Decisiones
 
@@ -62,15 +86,21 @@ Con códigos **dibujados** (28/12, Chromium): se leen limpios, curvados, muy cur
 
 ## Límites
 
-- La estantería de la web admite 24 botellas. El móvil avisa al llegar. Una bodega mayor pide otra forma de enseñarla y es otra pieza.
+- 300 vinos. El móvil avisa al llegar. Con muchos, pasar tramos cansa: falta una lista con buscador en la web.
+- Un Excel o una carta reales no se han probado: el `.xlsx` de prueba es ficticio y lo escribió LibreOffice, no Excel.
+- Los PDF no se leen: se copia el texto y se pega.
 - La foto propia de la botella, el color de la etiqueta y los platos con los que marida se cambian en el ordenador.
-- Solo bebidas. Los ingredientes y las existencias quedan para más adelante.
+- Solo bebidas. Los ingredientes quedan para más adelante.
 
 ## Archivos y pruebas
 
-`studio-movil-bodega.mjs` (pantallas) · `studio-movil-lector.mjs` (cámara y lectores) · `commerce/botella.mjs` (de código o etiqueta a sugerencia) · `studio-movil-datos.js` (reglas) · `server/movil.mjs` (permisos y catálogo). No hay base de datos nueva.
+`studio-movil-bodega.mjs` (pantallas) · `studio-movil-traer.mjs` (traer la lista) · `commerce/hoja.mjs` (Excel y CSV) · `commerce/bodega-lista.mjs` (de hoja o carta a vinos) · `studio-movil-lector.mjs` (cámara y lectores) · `commerce/botella.mjs` (de código o etiqueta a sugerencia) · `studio-movil-datos.js` (reglas) · `server/movil.mjs` (permisos y catálogo). No hay base de datos nueva.
 
-- `node tests/bodega-movil.mjs`: 14 comprobaciones de reglas, servidor y cola.
-- `node tests/bodega-movil-e2e.mjs [parte]`: 21 de pantalla, con el lector de códigos de verdad y una cámara de mentira. `MOTOR=webkit` para Safari.
+- `node tests/bodega-movil.mjs`: 22 comprobaciones de reglas, Excel, CSV, carta, servidor y cola.
+- `node tests/bodega-movil-e2e.mjs [parte]`: 33 de pantalla, con el lector de códigos de verdad y una cámara de mentira. `MOTOR=webkit` para Safari.
+- `node tests/class36-cellar-e2e.mjs`: la estantería, con 61 vinos en cuatro tamaños de pantalla.
+- `node tests/site-public-pg.mjs`: lo de la casa no sale en la web publicada.
+
+150 vinos de una vez: 0,3 s en pantalla y 0,9 s hasta el servidor, en local (29/12).
 
 De paso se corrigieron dos fallos del Studio móvil: un toque dado justo después de escribir podía perderse, y borrar un plato con otro cambio suyo pendiente chocaba consigo mismo.
