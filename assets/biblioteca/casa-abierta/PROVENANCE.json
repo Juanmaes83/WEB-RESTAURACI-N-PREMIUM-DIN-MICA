@@ -1,0 +1,443 @@
+{
+ "fecha": "2026-12-29",
+ "lote": "La casa abierta",
+ "origen": "Renders propios: un restaurante inventado, modelado desde cero en tools/casa-abierta.blender.py (Blender 5.2 · Cycles). Sin IA, sin fotos y sin modelos de fuera.",
+ "piezas": {
+  "barra-dia": {
+   "archivo": "barra-dia.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 71102,
+   "sha256": "cc4c59eef26f2f1fd91ff46b9cf6fa875e7c167cd370fa6f277ff936b2744759",
+   "es": "La barra del restaurante de ejemplo, de día",
+   "en": "The bar of the example restaurant, by day",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "barra-noche": {
+   "archivo": "barra-noche.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 63372,
+   "sha256": "fc43c1a8a52214654aa67d140878a8d9f5eeb6784b0f63e055caaf9279a9fe76",
+   "es": "La barra del restaurante de ejemplo, de noche",
+   "en": "The bar of the example restaurant, at night",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "casa-dia-t0-h0": {
+   "archivo": "casa-dia-t0-h0.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 123518,
+   "sha256": "01c0f843d48126fd1d310e330540e5b1468203abe5d77d44fe529553318b7748",
+   "es": "Restaurante de ejemplo entero y sin techo, de día, con el toldo recogido y el horno apagado",
+   "en": "Whole example restaurant with no roof, by day, awning rolled up and oven off",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "casa-dia-t0-h1": {
+   "archivo": "casa-dia-t0-h1.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 123486,
+   "sha256": "de878c8f8a3823c26aa2b31a48495e72f847cb741fbc2ec5bb6da496a79a4baf",
+   "es": "Restaurante de ejemplo entero y sin techo, de día, con el toldo recogido y el horno encendido",
+   "en": "Whole example restaurant with no roof, by day, awning rolled up and oven lit",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "casa-dia-t1-h0": {
+   "archivo": "casa-dia-t1-h0.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 122170,
+   "sha256": "ff1b31b0bbcd3ba85d639c3cb8047d0c9f59f70f8a40b8de26ed685c028913d7",
+   "es": "Restaurante de ejemplo entero y sin techo, de día, con el toldo abierto y el horno apagado",
+   "en": "Whole example restaurant with no roof, by day, awning open and oven off",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "casa-dia-t1-h1": {
+   "archivo": "casa-dia-t1-h1.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 122022,
+   "sha256": "218577b3314585a185cca30b253ddaeed565fef365956203e6afd7ffad6dbfe5",
+   "es": "Restaurante de ejemplo entero y sin techo, de día, con el toldo abierto y el horno encendido",
+   "en": "Whole example restaurant with no roof, by day, awning open and oven lit",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "casa-noche-t0-h0": {
+   "archivo": "casa-noche-t0-h0.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 94310,
+   "sha256": "48174054fa7e31990c37364c2e6460764c2a3be314b2ee9021d7d34f761df1c7",
+   "es": "Restaurante de ejemplo entero y sin techo, de noche, con el toldo recogido y el horno apagado",
+   "en": "Whole example restaurant with no roof, at night, awning rolled up and oven off",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "casa-noche-t0-h1": {
+   "archivo": "casa-noche-t0-h1.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 95650,
+   "sha256": "dc9ca8ff7dc85ef9f71a5d1da58e5f2c1df79fae87733bc677a6799c859430cb",
+   "es": "Restaurante de ejemplo entero y sin techo, de noche, con el toldo recogido y el horno encendido",
+   "en": "Whole example restaurant with no roof, at night, awning rolled up and oven lit",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "casa-noche-t1-h0": {
+   "archivo": "casa-noche-t1-h0.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 92514,
+   "sha256": "18992188d378f35e7dedf2a75bd1eae563b696e2eb23676c942ef21186830629",
+   "es": "Restaurante de ejemplo entero y sin techo, de noche, con el toldo abierto y el horno apagado",
+   "en": "Whole example restaurant with no roof, at night, awning open and oven off",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "casa-noche-t1-h1": {
+   "archivo": "casa-noche-t1-h1.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 92774,
+   "sha256": "8d68d90aeae1adad68ad2da25d7223cba7035bbe28fa96873660ee8de5a02a99",
+   "es": "Restaurante de ejemplo entero y sin techo, de noche, con el toldo abierto y el horno encendido",
+   "en": "Whole example restaurant with no roof, at night, awning open and oven lit",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "cocina-dia": {
+   "archivo": "cocina-dia.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 57136,
+   "sha256": "76e0151528b327d49a60ded721f9673c1db5be25f3c8d299bfe1092780eda6a3",
+   "es": "La cocina del restaurante de ejemplo, de día",
+   "en": "The kitchen of the example restaurant, by day",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "cocina-noche": {
+   "archivo": "cocina-noche.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 58374,
+   "sha256": "8e9fdb3c196ab90630abc703a7e9397ccf567e63705f163e8f52616de11ca8f5",
+   "es": "La cocina del restaurante de ejemplo, de noche",
+   "en": "The kitchen of the example restaurant, at night",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "reservado-dia": {
+   "archivo": "reservado-dia.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 104282,
+   "sha256": "e942635aaac563afe5e79bf6eb0f13558c26b7b771c18dc31014189f7a60c6f5",
+   "es": "El reservado del restaurante de ejemplo, de día",
+   "en": "The private room of the example restaurant, by day",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "reservado-noche": {
+   "archivo": "reservado-noche.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 82746,
+   "sha256": "a5f57fec46178b0a015c77fddc02b8ffcfabfedccc69cc68608e53e8a6a1332d",
+   "es": "El reservado del restaurante de ejemplo, de noche",
+   "en": "The private room of the example restaurant, at night",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "sala-dia": {
+   "archivo": "sala-dia.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 125200,
+   "sha256": "711ff59aa4784ba7c9cb9e0294481ddb0feb79a6cc2d02b2a8aa35d88c619f5e",
+   "es": "La sala del restaurante de ejemplo, de día",
+   "en": "The dining room of the example restaurant, by day",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "sala-noche": {
+   "archivo": "sala-noche.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 112298,
+   "sha256": "a2cdb9fb8a3d6c8e33514d189d1fcd58f093ee4f3fc94c1fc81073092ca9ff5f",
+   "es": "La sala del restaurante de ejemplo, de noche",
+   "en": "The dining room of the example restaurant, at night",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "terraza-dia": {
+   "archivo": "terraza-dia.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 154656,
+   "sha256": "3c7e887b3707b89ef046d6a1db451cab372b705ae3d6efdde0a37ba8b9de6812",
+   "es": "La terraza del restaurante de ejemplo, de día",
+   "en": "The terrace of the example restaurant, by day",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  },
+  "terraza-noche": {
+   "archivo": "terraza-noche.webp",
+   "ancho": 1600,
+   "alto": 1000,
+   "bytes": 136896,
+   "sha256": "801ef2efdbda0d00bd7c8ed71014571541c502f2dc4083201ddc9a2a25ce8675",
+   "es": "La terraza del restaurante de ejemplo, de noche",
+   "en": "The terrace of the example restaurant, at night",
+   "generacion": {
+    "model": "Blender 5.2 · Cycles",
+    "job": "tools/casa-abierta.blender.py"
+   }
+  }
+ },
+ "recorridos": [
+  {
+   "archivo": "barra-cocina-dia-vuelta.mp4",
+   "bytes": 169394,
+   "sha256": "ee5226e9fbd78c7b249d2403bc9c0d03af617cb77838e21ba8710d1a134e0cfe"
+  },
+  {
+   "archivo": "barra-cocina-dia.mp4",
+   "bytes": 171768,
+   "sha256": "b48aa037b832333e3a00724234a12cc831facc512d734946bc7af1b8aeca6b5e"
+  },
+  {
+   "archivo": "barra-cocina-noche-vuelta.mp4",
+   "bytes": 160828,
+   "sha256": "d051a46227706e148fb769733e238bb8552ea9ffb285fd83a7765ba2499014a6"
+  },
+  {
+   "archivo": "barra-cocina-noche.mp4",
+   "bytes": 161758,
+   "sha256": "530de3211da981839eef9dee37f21f8936c97a5547ba5e24d7bda2944ab3a6c5"
+  },
+  {
+   "archivo": "casa-barra-dia-vuelta.mp4",
+   "bytes": 285747,
+   "sha256": "2e5b3ec240943fe0c4df734b196380a455cd6d18ccc467bf4d61515fca25ed00"
+  },
+  {
+   "archivo": "casa-barra-dia.mp4",
+   "bytes": 260994,
+   "sha256": "cc4e88fd7e3f1ca88c21a548ce42b016128c2c6f247db5c8b2c034527d25601e"
+  },
+  {
+   "archivo": "casa-barra-noche-vuelta.mp4",
+   "bytes": 235565,
+   "sha256": "23d6f99fca1c5b769f2961b6b8e2e70d06a518631254f312c4ed80a1e414e2ed"
+  },
+  {
+   "archivo": "casa-barra-noche.mp4",
+   "bytes": 219146,
+   "sha256": "f0342766749b3e4784bc3c490e562823810c33a098b66c072e58f9c0666c7fe3"
+  },
+  {
+   "archivo": "casa-cocina-dia-vuelta.mp4",
+   "bytes": 261613,
+   "sha256": "3157672a492b6907cd8b941e0a72e137b2ca07bf0467350ba841d0417c21c241"
+  },
+  {
+   "archivo": "casa-cocina-dia.mp4",
+   "bytes": 244066,
+   "sha256": "f6cdb354b560214fbf4e83cee2a9eaad2680cfaf1c19bdbbb082bd7bf2fe0aea"
+  },
+  {
+   "archivo": "casa-cocina-noche-vuelta.mp4",
+   "bytes": 222014,
+   "sha256": "cb01f7904915ed628eb9ab4fe15456fe1a917229142e06180dba633a0b8804d6"
+  },
+  {
+   "archivo": "casa-cocina-noche.mp4",
+   "bytes": 202984,
+   "sha256": "ef59be500eb572b8b4e8732e0dd2c9611840aab3a103b6c110d9eb5da5e14289"
+  },
+  {
+   "archivo": "casa-reservado-dia-vuelta.mp4",
+   "bytes": 271919,
+   "sha256": "2ee17e040e88535ad6c6ac3752b6d7375fe03c0fddfc991c95959830aea6c59c"
+  },
+  {
+   "archivo": "casa-reservado-dia.mp4",
+   "bytes": 259875,
+   "sha256": "765b6dbcf64b3ff6966f9676e3e28baadceba71c98276230bfac019b804656d0"
+  },
+  {
+   "archivo": "casa-reservado-noche-vuelta.mp4",
+   "bytes": 217833,
+   "sha256": "f3419d570902577ba7ee65f07a5802b3330aaca69cb2c550738a59e301ff020e"
+  },
+  {
+   "archivo": "casa-reservado-noche.mp4",
+   "bytes": 208500,
+   "sha256": "63c42c72882a0e90036d8a9ea524622ffdb63883b35810ebe3e0e708cfdcbc3b"
+  },
+  {
+   "archivo": "casa-sala-dia-vuelta.mp4",
+   "bytes": 304960,
+   "sha256": "3bb03e513fe107fe654aa305cf57686aa2fa9db018645b696732de57f96f1cdf"
+  },
+  {
+   "archivo": "casa-sala-dia.mp4",
+   "bytes": 287545,
+   "sha256": "0be36daaa357e0046fe39fb19c169106a69d27fe991d374b1c620ab17c51b8a5"
+  },
+  {
+   "archivo": "casa-sala-noche-vuelta.mp4",
+   "bytes": 256422,
+   "sha256": "de35c4f5be29674e1bcd84741ab47bf6c91df01f64926459a6d9ddb1aa844751"
+  },
+  {
+   "archivo": "casa-sala-noche.mp4",
+   "bytes": 240235,
+   "sha256": "c838179b9b177003b27b261bb2a580ea8276f1a12cbaaffca9c810a667ea5c22"
+  },
+  {
+   "archivo": "casa-terraza-dia-vuelta.mp4",
+   "bytes": 302171,
+   "sha256": "5ee02c88acfdd1993748b9e9e5a61ee067a4a0d50f1233360f9974870b5acc66"
+  },
+  {
+   "archivo": "casa-terraza-dia.mp4",
+   "bytes": 260922,
+   "sha256": "e2fde89240622cad5fc3c6f06f549ec538f8342e681f2219d3b4b246440e978d"
+  },
+  {
+   "archivo": "casa-terraza-noche-vuelta.mp4",
+   "bytes": 239936,
+   "sha256": "ac80cc0e9108f769b51e6ac9ede80ed2c4a521658975d33248698e2519ca8b36"
+  },
+  {
+   "archivo": "casa-terraza-noche.mp4",
+   "bytes": 203860,
+   "sha256": "ee9d8dfe09bc26e09c96d9d683fae8ee89c64016c0463ceaf3a6c22b81a77244"
+  },
+  {
+   "archivo": "cocina-reservado-dia-vuelta.mp4",
+   "bytes": 201243,
+   "sha256": "e56ab904a6e0f6f18a194e4f7d9a78733587153556082f09723a17ac36c6fc66"
+  },
+  {
+   "archivo": "cocina-reservado-dia.mp4",
+   "bytes": 210543,
+   "sha256": "839c00d9ce0741b54379ab3d9516a4956a2200dda08cbee9b0f99d0e8a45b1b7"
+  },
+  {
+   "archivo": "cocina-reservado-noche-vuelta.mp4",
+   "bytes": 183832,
+   "sha256": "819cffb12763d2da6c1282ceacf9a7d8d16c450d5af759d3c0443a526f240be8"
+  },
+  {
+   "archivo": "cocina-reservado-noche.mp4",
+   "bytes": 191007,
+   "sha256": "f9c467b5eacec0563223a3702e23e5d4f829dcb7f43beed39bff67d8d72b32eb"
+  },
+  {
+   "archivo": "reservado-sala-dia-vuelta.mp4",
+   "bytes": 291161,
+   "sha256": "e06e71abead88d9cf942d0e6c20e84189b84b2bf36db9a9fbfbbed1e7ed1044e"
+  },
+  {
+   "archivo": "reservado-sala-dia.mp4",
+   "bytes": 287008,
+   "sha256": "24255d8b60776aaa83f306ace726545d698556d976414e8cecad2c53ede9a595"
+  },
+  {
+   "archivo": "reservado-sala-noche-vuelta.mp4",
+   "bytes": 260642,
+   "sha256": "cbee8074c38aa80f7aef309e1d83e9248197471f638209b83a3b0d4cfd314bed"
+  },
+  {
+   "archivo": "reservado-sala-noche.mp4",
+   "bytes": 257707,
+   "sha256": "587fb72ee207865651785fbff9000f5b5759b4b4fee1595680f941e7f7899be6"
+  },
+  {
+   "archivo": "sala-barra-dia-vuelta.mp4",
+   "bytes": 302080,
+   "sha256": "2cb2913359e72ec747e8514666e907e77d53244a044055bffa23e861d6d2dca4"
+  },
+  {
+   "archivo": "sala-barra-dia.mp4",
+   "bytes": 299644,
+   "sha256": "423b1c61c3e6bcfb5fdbd26903e0bf9cbf0e561791ca74ba5d89594ac2f9e01c"
+  },
+  {
+   "archivo": "sala-barra-noche-vuelta.mp4",
+   "bytes": 268464,
+   "sha256": "ed47dbea516d84a2b3113bc592d0a2b1f0251a0b01ca9091ab134f02d1459d63"
+  },
+  {
+   "archivo": "sala-barra-noche.mp4",
+   "bytes": 267777,
+   "sha256": "6aad33b8e8d486fd9724e258b9270bdf12690f29e9dedc77491e8bfdcdfc8801"
+  },
+  {
+   "archivo": "sala-terraza-dia-vuelta.mp4",
+   "bytes": 607985,
+   "sha256": "3e258d6a8ff85ea751876198fcf927049a01d31f326af05f7e66bbb3f06b47a9"
+  },
+  {
+   "archivo": "sala-terraza-dia.mp4",
+   "bytes": 599824,
+   "sha256": "82a40df69b6639639c1035061830e4dc717bb92899cd92af0ab2a5b93be9943f"
+  },
+  {
+   "archivo": "sala-terraza-noche-vuelta.mp4",
+   "bytes": 513454,
+   "sha256": "7b8e8c895b74caec26394d80c064242ceda03bc4e618a6a242db09397a222491"
+  },
+  {
+   "archivo": "sala-terraza-noche.mp4",
+   "bytes": 505305,
+   "sha256": "372f79961a77f86dc0cd13697526532fa53622a31228087ca779134619a6cc55"
+  }
+ ]
+}

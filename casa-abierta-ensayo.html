@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La casa abierta · ensayo</title>
+<link rel="stylesheet" href="./casa-abierta.css">
+<style>*{box-sizing:border-box}:root{--font-display:"Bricolage Grotesque","Franklin Gothic Medium","Arial Narrow",system-ui,sans-serif}body{margin:0;background:#e9e4da;color:#1d1712;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}#gate{padding:24px;margin:0}
+#lang{padding:16px clamp(16px,4vw,64px) 0}#lang .idiomas{margin:0}body{transition:background-color .5s,color .5s}body:has(.cas.is-noche){background:#0e1322;color:#f6ead8;--studio-ink:#f6ead8}body:has(.cas.is-noche) .idiomas button[aria-pressed=true]{color:#0e1322}#nota{padding:28px clamp(16px,4vw,64px) 48px;margin:0;max-width:calc(62ch + 8vw)}
+dialog{border:0;border-radius:0;padding:28px;width:min(460px,calc(100vw - 32px));background:#fff8ec;color:#1d1712}dialog::backdrop{background:rgba(12,9,6,.6)}dialog h2{font:700 1.9rem/1.05 var(--font-display);margin:0 0 10px;letter-spacing:-.01em}dialog p{margin:0 0 14px}dialog ul{margin:0 0 16px;padding:0;list-style:none}dialog li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(29,23,18,.25)}dialog b{white-space:nowrap}dialog button{font:600 17px/1 inherit;font-weight:600;min-height:48px;padding:0 20px;border:0;background:#1d1712;color:#fff8ec;cursor:pointer}dialog button:focus-visible{outline:3px solid #1f5fd0;outline-offset:3px}</style>
+</head>
+<body>
+<!-- Ensayo con un local INVENTADO (29/12/2026). Dentro del Studio enseña las fotos del proyecto abierto y, si aún no hay, el local de ejemplo. DORMIDO: solo si casa-abierta-status responde encendido (CASA_ABIERTA_TEST, nunca en Producción).
+     ?lang=en · ?sala=terraza · ?noche=1. Nada de lo que se pulsa aquí reserva ni envía datos. -->
+<p id="gate" role="status">…</p>
+<main hidden><div id="lang"></div><div id="aqui"></div><p id="nota" data-t="Ensayo con un local inventado. Todas las imágenes y los recorridos son renders propios."></p></main>
+<dialog aria-labelledby="dt"><h2 id="dt" tabindex="-1"></h2><p id="dp"></p><ul id="dl"></ul><p id="dn" data-t="Es un ensayo: no se reserva ni se envía nada."></p><form method="dialog"><button data-t="Cerrar"></button></form></dialog>
+<script src="./dos-idiomas.js"></script><script src="./casa-abierta.js"></script><script src="./casa-abierta-ejemplo.js"></script>
+<script>
+(async()=>{
+  const I=RestaurantIdiomas,t=I.t,$=s=>document.querySelector(s),root=document.documentElement,q=new URLSearchParams(location.search);
+  I.add({'Esta página no está disponible.':'This page is not available.','Ensayo con un local inventado. Todas las imágenes y los recorridos son renders propios.':'Rehearsal with an invented place. Every image and every move through it is our own render.','Es un ensayo: no se reserva ni se envía nada.':'This is a rehearsal: nothing is booked or sent.','Cerrar':'Close','Reservar en {x}':'Book {x}','Aquí se abre tu reserva, con esta zona ya elegida.':'Your booking opens here, with this area already chosen.','Menús para el reservado':'Menus for the private room','Precio por persona, desde 8 y hasta 12.':'Price per person, from 8 to 12 people.','Menú de horno':'Oven menu','Menú de mercado':'Market menu','Menú largo, con vinos':'Long menu, with wines'});
+  if(/^en/i.test(q.get('lang')||''))root.lang=root.dataset.locale='en';
+  const on=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'casa-abierta-status'})}).then(r=>r.json()).then(r=>r.enabled===true,()=>false);
+  if(!on){const s=()=>{$('#gate').textContent=t('Esta página no está disponible.')};$('main').remove();$('dialog').remove();s();I.onChange(s);root.dataset.casaAbierta='off';return}
+  let S=null;try{S=window.parent!==window&&window.parent.RestaurantStudioConfig?window.parent:null}catch{}
+  $('#gate').remove();$('main').hidden=false;if(S){$('#lang').remove();$('#nota').remove()}else $('#lang').append(I.picker());
+  const say=()=>document.querySelectorAll('[data-t]').forEach(x=>{x.textContent=t(x.dataset.t)});I.onChange(say);say();
+  const D=$('dialog'),abre=(b,h,p,l=[])=>{$('#dt').textContent=h;$('#dp').textContent=p;$('#dl').replaceChildren(...l.map(([a,c])=>{const li=document.createElement('li'),x=document.createElement('b');x.textContent=c;li.append(a,x);return li}));D.showModal();$('#dt').focus();D.addEventListener('close',()=>b?.focus?.({preventScroll:true}),{once:true})};
+  const eur=n=>I.number(n)+' €',reserva=(s,b)=>abre(b,t('Reservar en {x}',{x:s.enFrase||s.nombre}),t('Aquí se abre tu reserva, con esta zona ya elegida.')),grupos=(s,b)=>abre(b,t('Menús para el reservado'),t('Precio por persona, desde 8 y hasta 12.'),[[t('Menú de horno'),eur(34)],[t('Menú de mercado'),eur(46)],[t('Menú largo, con vinos'),eur(62)]]);
+  let viva=null,vez=0;const pon=async()=>{
+    const mio=++vez,E=RestaurantCasaEjemplo,antes=viva?.state();let d=null,s={};
+    if(S){const p=S.RestaurantStudioConfig.previewSnapshot?.()||S.RestaurantStudioConfig.snapshot(),W=S.RestaurantCasaAbiertaWeb,lang=S.RestaurantIdiomas.lang();root.lang=root.dataset.locale=lang;s=W.ajustes(p.modules?.casaAbierta);if(s.foto)d=await W.datos(s,p,lang).catch(()=>null)}
+    if(mio!==vez)return;viva?.destroy();const propia=!!d;d??={casa:E.casa(),salas:E.salas()};
+    viva=RestaurantCasaAbierta.render({...d,quieto:s.calm,ejemplo:!propia,reserva,grupos,visita:propia?()=>{}:undefined});$('#aqui').append(viva.node);window.casaAbierta=viva;root.dataset.casaAbierta=propia?'propia':'awake';
+    if(antes?.noche||q.get('noche')==='1'&&!antes)viva.manda('noche',true);const k=antes?antes.sala:q.get('sala');if(k&&viva.state().salas.includes(k))viva.ir(k,{foco:false})};
+  await pon();window.casaAbiertaRedibuja=pon;let l=I.lang();if(!S)I.onChange(()=>{if(I.lang()!==l){l=I.lang();pon()}});
+})();
+</script>
+</body>
+</html>

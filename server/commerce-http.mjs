@@ -125,6 +125,8 @@ export async function quotes(req,res){
     /* Carta Pop Art Viva (26/12): carta-pop.html, la pestaña del Studio y la carta pública; dormida salvo CARTA_POP_TEST, nunca en Producción */
     if(p.body.action==='carta-pop-status')return send(res,{status:200,ok:true,enabled:cartaPopEnabled()});
     /* Katana Viva (28/12): katana-viva.html, su pestaña del Studio y la web pública; dormida salvo KATANA_TEST, nunca en Producción */
+    /* La casa abierta (29/12): dormida salvo CASA_ABIERTA_TEST, nunca en Producción */
+    if(p.body.action==='casa-abierta-status')return send(res,{status:200,ok:true,enabled:casaAbiertaEnabled()});
     if(p.body.action==='carta-pantalla-status')return send(res,{status:200,ok:true,enabled:cartaPantallaEnabled()});
     if(p.body.action==='katana-status')return send(res,{status:200,ok:true,enabled:katanaEnabled()});
     /* Vídeo de tus platos (28/12, M14): video-platos.html y su pestaña del Studio; dormido salvo VIDEO_PLATOS_TEST, nunca en Producción */
@@ -279,6 +281,7 @@ export const teamEnabled=(e=process.env)=>e.EQUIPO_TEST==='1'&&e.VERCEL_ENV!=='p
 export const homeEnabled=(e=process.env)=>e.HOME_COMERCIAL_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
+export const casaAbiertaEnabled=(e=process.env)=>e.CASA_ABIERTA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const cartaPantallaEnabled=(e=process.env)=>e.CARTA_PANTALLA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const katanaEnabled=(e=process.env)=>e.KATANA_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const tocadiscosEnabled=(e=process.env)=>e.TOCADISCOS_TEST==='1'&&e.VERCEL_ENV!=='production';
