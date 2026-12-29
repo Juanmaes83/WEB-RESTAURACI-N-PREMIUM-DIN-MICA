@@ -103,7 +103,7 @@ function materializePremiumHome(template,state,environment){
   const published=publisher.publish(state,environment);
   let html=premiumHomeBody(template,{...state,seo:published.seo});
   html=stripCanonicalSeoHead(html);
-  html=html.replace('</head>',published.publisher.head+'\n</head>');
+  html=html.replace('</head>',()=>published.publisher.head+'\n</head>');
   return {html,published};
 }
 
