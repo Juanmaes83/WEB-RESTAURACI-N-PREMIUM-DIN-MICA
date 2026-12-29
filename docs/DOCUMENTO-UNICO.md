@@ -1,0 +1,224 @@
+# Food Studio · Documento único
+
+**Aquí está todo lo que falta. No hay otra lista.** Al día a 29/12/2026.
+
+- Los demás documentos son anexos: explican el detalle o cuentan la historia. Si alguno choca con este, manda este.
+- Lo pendiente se apunta, se cambia y se tacha **solo aquí**, en la misma PR que lo resuelve.
+- Cada pendiente tiene un código (V1, C3, J5…). Se usa para hablar de él.
+- **Dormido** quiere decir: el código está en `main`, solo se enciende en una Preview y el cliente no lo ve.
+- El repositorio es público. Aquí no van claves, correos, enlaces privados ni datos de empresa.
+
+## 1. Dónde estamos
+
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 39 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+
+| Parte | Cómo está | Qué la frena |
+|---|---|---|
+| Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
+| Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
+| Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
+| 39 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
+| Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
+| Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
+| Pruebas reales | **Nada de lo nuevo se ha visto en un móvil, tableta o televisión de verdad** | Alguien con los aparatos (apartado 5) |
+
+**Abierto ahora en GitHub:**
+
+- [#411](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/411): la ronda que reintenta los envíos al TPV y escribe al dueño.
+- [#412](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/412): no preguntar dos veces a Open Food Facts por la misma botella.
+- Las dos están dormidas y se fusionan cuando GitHub esté entero en verde.
+
+## 2. Qué es «terminado»
+
+Hay tres metas. Conviene no mezclarlas.
+
+| Meta | Terminada cuando | Dónde está lo que falta |
+|---|---|---|
+| **1 · Primera venta** | Un restaurante real usa la web, la carta y el QR, paga su primera cuota y sabe a quién llamar | Apartado 3 |
+| **2 · Todo lo construido, entregado** | Cada módulo dormido se ha probado en un local de verdad y se puede ofrecer | Apartados 4, 5 y 6 |
+| **3 · El plan grande, completo** | Las 70 fichas del plan original están hechas o descartadas | Apartado 7 |
+
+**Propuesta de Claude:** dar el producto por lanzado con la meta 1. La 2 se hace módulo a módulo, con clientes. La 3 se decide ficha a ficha, según lo que pidan los locales. Lo confirma Juan (J8).
+
+## 3. Meta 1: lo que falta para la primera venta
+
+En este orden. **[J]** lo hace Juan. **[C]** lo hace Claude. **[J→C]** Juan decide y Claude lo ejecuta.
+
+| Código | Qué falta | Quién | Terminado cuando |
+|---|---|---|---|
+| **V1** | Nombre y dominio. Hoy conviven Food Studio, Restaurant Studio y Rubik. Mirar en la OEPM y la EUIPO que la marca esté libre | J | El dominio está comprado a su nombre |
+| **V2** | Los nueve datos legales: marca, dominio, titular, NIF, domicilio, correo, teléfono, juzgados y plazo de responsabilidad | J | Claude los puede poner en `legal-config.js` |
+| **V3** | Abogado: revisar los textos y preparar el contrato de tratamiento de datos para cada local (RGPD, artículo 28) | J | Los textos tienen su visto bueno |
+| **V4** | Publicar lo legal y el aviso de cookies. Antes, servir las letras desde casa: hoy Google recibe la dirección de cada visitante | J→C | Las páginas están publicadas sin «borrador» y la web no pide letras fuera |
+| **V5** | Local piloto: conformidad por escrito, alérgenos firmados por su cocina, de 3 a 5 fotos de su carta y sus propias imágenes | J | Hay un local con nombre y fecha de inicio |
+| **V6** | Publicar y volver atrás. Conectar lo ensayado en #196 y aplicar en Producción lo que necesite | J→C | Un error se retira en menos de un minuto, y diez cambios seguidos salen iguales en web, QR y carta impresa |
+| **V7** | Oferta: precio, IVA, permanencia y qué entra en cada plan. Hoy, 29, 49 y 79 € al mes, provisional. Borrador en `M10-COMPARATIVA-Y-OFERTA.md` | J | Hay una tabla de precios que se puede enseñar |
+| **V8** | Stripe real: cuenta verificada, claves pegadas por Juan en Vercel, productos y precios, avisos, reintentos de impago y la cuenta de cobro del local | J→C | Un local paga su primera cuota de verdad |
+| **V9** | Portada comercial en la dirección pública, en vez de la web de muestra. Pasar la web, los correos, Stripe y los QR al dominio nuevo | J→C | Quien abre el dominio entiende qué se vende y a qué precio |
+| **V10** | Correo del dominio, verificado en Resend y en los accesos de Supabase | J→C | Los avisos y los enlaces de acceso llegan desde la marca |
+| **V11** | Soporte: quién atiende, en qué horario y a qué teléfono. Hoja de una página para el local y una hora de formación | J y C | El local sabe a quién llamar |
+| **V12** | Seguridad: repositorio privado, renovar el acceso de paso de Vercel, protección de contraseñas filtradas en Supabase y revisar la aplicación externa autorizada el 17/12 | J | Los cuatro puntos, hechos |
+| **V13** | Licencias: preguntar por escrito a GSAP si nuestro uso está permitido, y confirmar o cambiar las fotos de ejemplo de LÚMINA | J | Hay respuesta escrita |
+| **V14** | Copia y restauración de Producción, ensayada con el local piloto | J→C | Se recupera un local sin tocar a otro |
+
+**Qué se puede adelantar sin esperar:** V6 y V14 en la base de ensayo, y V4 y V9 en una Preview. Todo lo demás empieza por V1.
+
+El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-LANZAMIENTO-23-12.md`](CHECKLIST-LANZAMIENTO-23-12.md).
+
+## 4. Lo que falta por construir
+
+### 4.1 Claude puede hacerlo ya, dormido
+
+Por orden y de una en una.
+
+| Código | Qué | Cómo está | Terminado cuando |
+|---|---|---|---|
+| **C1** | Ronda de reintentos y correo al dueño (TPV) | #411, en comprobaciones | En `main`, apagada y sin programar |
+| **C2** | Guardar las respuestas de Open Food Facts | #412, en comprobaciones | Una segunda lectura no sale a la red |
+| **C3** | Dominio propio de un local. Hoy la página no sabe de qué local es si la dirección no lo dice | Hecho y probado en local. Falta su PR | Un dominio de prueba abre su local sin nada en la dirección |
+| **C4** | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | Sin empezar | El cliente no ve esa palabra y todo sigue dormido |
+| **C5** | Tarjeta de sellos, encima del libro de puntos que ya existe (`reward_moves`) | Sin empezar | El canje se comprueba en el servidor |
+| **C6** | Sorteo, ruleta y rasca y gana. El servidor sortea; el dibujo no decide nada | Sin empezar | Dormido. No se enciende sin la gestoría |
+| **C7** | Recordatorio de reserva y señal por no presentarse, con envío y cobro simulados | Reglas de la señal hechas. Falta el recordatorio | Cancelar una reserva quita su recordatorio |
+| **C8** | Lector de cartas (tesseract.js) servido desde casa | Sin empezar | No pide nada a jsDelivr |
+| **C9** | Pedir desde la mesa (M09): código y base de ensayo | Sin empezar | El pedido llega a cocina con su mesa |
+| **C10** | Franja horaria, entrega y canje de puntos en el pago | Sin empezar | El importe lo calcula el servidor |
+| **C11** | Compartir una tarjeta de la web como imagen para historias y WhatsApp | Sin empezar | Sale una imagen lista desde el móvil |
+| **C12** | Mirar cuánto tarda en arrancar `/api/pos`: una vez Vercel lo cortó | Visto el 29/12 | Se conoce la causa, o un TPV puede reintentar sin duplicar |
+
+### 4.2 Necesita el sí de Juan antes
+
+| Código | Qué | Por qué se pregunta |
+|---|---|---|
+| **P1** | Aplicar en la **base de ensayo** `pos_outbound.sql` y `product_lookups.sql` | **Con su sí del 29/12. Sin aplicar:** la cuenta de Supabase conectada ahora no llega a esa base |
+| **P2** | Rehacer en la base de ensayo los permisos por persona (`restaurant_project_roles_reviewed.up.sql`) | La que hay es del 21/12 y no conoce los nombres nuevos de foto |
+| **P3** | Encender cada módulo en Producción, y en qué local | Lo ve un cliente |
+| **P4** | Cada migración de Producción, también la de la música propia del tocadiscos | Toca datos reales |
+| **P5** | Cualquier cambio en la web pública | Lo ve un cliente |
+| **P6** | Programar la ronda del TPV en Vercel | Manda correos y puede tener coste |
+| **P7** | Bajar el gasto de comprobaciones y borrar las 315 ramas ya fusionadas (`DEUDA-26-12.md`) | Cambia las comprobaciones de todas las PR, y borra ramas |
+
+### 4.3 Espera un dato o una decisión de Juan
+
+| Código | Qué | Propuesta de Claude |
+|---|---|---|
+| **J1** | Qué TPV y qué versión usan los dos locales, si tienen la declaración de VeriFactu y si su contrato incluye conexión con otras aplicaciones | Preguntarlo esta semana. Sin esto no se escribe el conector |
+| **J2** | Quién emite el tique de lo que se paga en la web si el local no tiene un TPV adaptado | Que la gestoría lo diga antes de cobrar pedidos reales |
+| **J3** | Conectar la cuenta de Supabase que tiene la base de ensayo | Desbloquea P1 y P2 |
+| **J4** | Correo de empresa para identificarnos ante Open Food Facts | El del dominio nuevo |
+| **J5** | WhatsApp e Instagram de empresa, para Atención 24/7 (M12) y los canales (M19) | Después del piloto |
+| **J6** | Cuentas de Apple y Google para la tarjeta en el móvil (Wallet) | Después de la tarjeta de sellos |
+| **J7** | Muro de reseñas, PDF para imprenta, caja de desayuno, y si The Table y «Monta tu plato» entran en el Studio | Decidirlo con el primer local |
+| **J8** | Si «lanzado» es la meta 1 | Sí |
+| **J9** | Canvas de marketing: zona y tipo de local. Va en privado, nunca aquí | Después de V1 |
+| **J10** | Fotos por tipo de local para los ejemplos. Hoy varios comparten las mismas | Con las fotos del piloto |
+
+## 5. Lo que hay que probar de verdad
+
+Ninguna prueba automática sustituye esto.
+
+| Código | Prueba | Quién |
+|---|---|---|
+| **R1** | Las piezas nuevas en iPhone, Android, tableta y televisión. Están juntas en `revision.html`, rama `review/escaparates-todo` | Juan |
+| **R2** | Un pedido de principio a fin, con la caja y con el bol | Juan y Claude |
+| **R3** | El QR de mesa y el de la caja, leídos con un móvil. La hoja A4, impresa. Una etiqueta NFC con un Android | Juan |
+| **R4** | Tu bodega con 30 botellas, y con el Excel y la carta de vinos de un local | Juan |
+| **R5** | El lector de cartas con cartas reales, y fotos HEIC de iPhone | Juan |
+| **R6** | Los paneles del Studio con la sesión de un dueño. Incluye los cinco módulos ensayados el 29/12: Tu fiesta, Celebraciones, La entrada, Pregúntale y Mis fotos | Juan delante, Claude guía |
+| **R7** | Permisos y fotos desde dos aparatos con dos personas | Juan y Claude |
+| **R8** | El club en Producción, cuando se abran las altas | Juan y Claude |
+| **R9** | Firefox y un lector de pantalla | Claude lo primero, Juan lo segundo |
+| **R10** | Las páginas que sin datos solo enseñan un aviso. Lista en `REVISION-VISUAL-29-12.md` | Claude |
+| **R11** | Un dominio de verdad apuntando a un local | Tras V1 |
+
+## 6. Meta 2: entregar cada módulo dormido
+
+La lista completa de módulos, con su interruptor y su tabla, está en los puntos 3.2 y 3.3 de [`HANDOFF-29-12.md`](HANDOFF-29-12.md). Para entregar uno a un local, siempre los mismos cinco pasos:
+
+1. Probarlo en un aparato de verdad (apartado 5).
+2. Llevar su tabla a Producción, si la necesita, con el sí de Juan.
+3. Admitir el local en `COMMERCE_PRODUCTION_RESTAURANTS`.
+4. Nombrar el módulo y el local en `MODULES_BY_RESTAURANT`, con el sí de Juan. Detalle en [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
+5. Comprobar que ese local lo ve y otro no.
+
+**Orden propuesto**, de más útil a menos para un restaurante que empieza:
+
+1. QR por mesa, alta desde la foto de la carta y alérgenos firmados.
+2. Reservas, lista de espera y mesa que pide ayuda.
+3. Club, volver a invitar, opiniones y repetir pedido.
+4. Studio móvil, Tu bodega y Mis fotos.
+5. Resumen semanal y Pregúntale a tu restaurante.
+6. Escaparate: uno o dos por local, no todos.
+7. Celebraciones y Tu fiesta.
+8. TPV: en cuanto se sepa cuál (J1).
+
+Seis interruptores más no van por local: Atención 24/7, portada comercial, páginas de reservas de ensayo, servicios «En desarrollo», Taller y hoja de visita.
+
+## 7. Meta 3: el plan grande
+
+Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Muchas han avanzado desde entonces con otro nombre: el QR es M03, las reservas M17, la espera C05, la señal C06, el informe semanal M20 y el NFC M15. **La auditoría no se ha repetido entera.** Esto es lo que sigue sin una pieza propia.
+
+| Grupo | Fichas | Propuesta |
+|---|---|---|
+| Accesibilidad | 19 braille y 20 lengua de signos | Con un local que lo pida y personas que lo usen |
+| Sala | 36 guía privada, 38 terraza y tiempo, 39 ritmo de cocina, 42 extras, 44 entradas de eventos, 60 pagar a medias y propina, y 63 vista desde la mesa | Tras el piloto |
+| Cocina y costes | 57 compras y mermas, 58 coste por plato, 59 previsión, 66 seguridad alimentaria, 67 sensores y 68 turnos y fichaje | La 58, la primera: es la que más dinero ahorra a un local. Necesita el TPV |
+| Vender más | 34 campañas, 43 bonos regalo, 47 ficha de Google, 49 boletines, 51 referidos y M11 captación | Los bonos, después de la gestoría. M11, tras el piloto |
+| Automatizar | 55 flujos internos, 62 música en sala, 64 asistente (FS19) y 65 voz para reservas | Sin decidir |
+| Facturar nosotros | 70 TPV y facturación propios | **No por ahora.** Se eligió conectar con el TPV adaptado del local |
+| Aparcado por Juan | 61 sonido ambiente, buscador de modelos de NVIDIA, El Hilo de Humo y El Escaparate que Obedece | No se toca sin que lo pida |
+| Conexiones de buscadores | Search Console, Bing e IndexNow | Necesitan el dominio (V1) |
+
+## 8. El orden, en una línea
+
+**V1 nombre → V2 y V3 legal → V5 local piloto → V6 publicar y retirar → V4 y V9 web comercial → V7 y V8 cobrar → módulos de uno en uno.**
+
+Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C1 a C12. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
+
+## 9. Reglas
+
+1. Hablar a Juan en español y con frases cortas. No dar por probado lo que no se ha probado.
+2. No tocar Producción, sus migraciones, secretos, cobros, envíos ni datos reales sin su orden. No encender nada sin su sí.
+3. Lo dormido se fusiona sin otra pregunta cuando **todas** las comprobaciones están en verde. Lo que cambia la web pública necesita su sí.
+4. Una rama y una PR en borrador por pieza, con su `X_TEST` en `server/encendido.mjs`. Un solo push completo.
+5. Todo se suma. Antes de construir, mirar en el código qué existe.
+6. Sin `git push --force`, `git stash` a secas, `git add -A` ni Actions lanzadas a mano. Nunca `npm install` dentro de una carpeta de trabajo.
+7. Código de otros: entenderlo, mirar su licencia y rehacerlo propio (REA + SCULPT). Sin licencia no se copia. Sus fallos no se repiten.
+8. Hiperrealismo en todo, salvo en el Taller. Toda imagen va a la biblioteca con su procedencia. Higgsfield no tiene créditos y no se compran.
+9. Cada pieza: español e inglés, 320 px, teclado, botones de 44 px, movimiento reducido, Chromium y motor de Safari.
+10. Tras cada fusión, comprobar que Producción sigue apagada y apuntarlo en el apartado 11.
+11. Si algo bloquea, anotarlo aquí y pasar a lo siguiente.
+
+**Bases de datos.** La de **ensayo** es la única en la que se aplica una tabla candidata, con el sí de Juan. La de **Producción** existe desde el 21/12 y no se toca. Antes de aplicar nada se comprueba en cuál se está.
+
+## 10. Para seguir desde otra cuenta
+
+1. Abrir `main` al día y leer este documento.
+2. Mirar en GitHub las PR abiertas.
+3. Decir a Juan en diez líneas cómo está todo.
+4. Seguir por el apartado 4.1.
+
+| Si necesitas… | Anexo |
+|---|---|
+| Qué hay hecho, módulo a módulo, y los fallos que no hay que repetir | [`HANDOFF-29-12.md`](HANDOFF-29-12.md), puntos 3, 7 y 8 |
+| Instalar, trabajar una pieza, guardar imágenes, aspecto de la plataforma | [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md), puntos 4 a 9 |
+| Encender un módulo en un local | [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md) |
+| Producción, variables y pruebas del 21/12 | [`M01-PRODUCCION.md`](M01-PRODUCCION.md) |
+| Legal, Stripe, dominio y WhatsApp paso a paso | [`CHECKLIST-LANZAMIENTO-23-12.md`](CHECKLIST-LANZAMIENTO-23-12.md) |
+| TPV | [`ENVIO-TPV.md`](ENVIO-TPV.md), [`PAREJAS-TPV.md`](PAREJAS-TPV.md) e [`INTERFAZ-TPV-56.md`](INTERFAZ-TPV-56.md) |
+| Dominios de los locales | [`DOMINIOS-HOSTING.md`](DOMINIOS-HOSTING.md) |
+| Licencias | [`LICENCIAS-Y-ORIGEN.md`](LICENCIAS-Y-ORIGEN.md) |
+| Auditorías de Muse y órdenes de Juan | [`BUZON-MUSE.md`](BUZON-MUSE.md) |
+
+## 11. Registro
+
+Lo más nuevo, arriba. Una línea por cambio.
+
+| Fecha | Qué | Producción después |
+|---|---|---|
+| 29/12 | Se crea este documento. Junta lo pendiente de `HANDOFF-29-12`, `PROMPT-MAESTRO-28-12`, la lista de lanzamiento, la deuda y la auditoría de las 70 fichas | No cambia nada |
+| 29/12 | #404 (`472e9cca`), envío de pedidos al TPV, y #410 (`1732fda2`), una prueba de la carta en Safari | 11:19 UTC: la portada responde. `MODULES_BY_RESTAURANT` no aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
+| 29/12 | #407, un fallo de Mis fotos en Safari | La web pública lleva el arreglo, con el sí de Juan |
+
+Antes del 29/12: punto 3.4 de `HANDOFF-29-12.md` y punto 0 de `PROMPT-MAESTRO-28-12.md`.
