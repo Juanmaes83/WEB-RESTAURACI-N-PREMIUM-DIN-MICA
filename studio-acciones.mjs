@@ -2,6 +2,7 @@ import {participantes} from './studio-acciones-entradas.mjs';
 import {cierreYSorteo} from './studio-acciones-sorteo.mjs';
 import {editorJurado,mesaJurado} from './studio-acciones-jurado.mjs';
 import {editorFotos,fotosStudio} from './studio-acciones-galeria.mjs';
+import {informeStudio} from './studio-acciones-informe.mjs';
 import {premiosStudio,mostrador} from './studio-acciones-premios.mjs';
 import {prepararFicha} from './studio-acciones-ficha.mjs';
 import {pieza,verificarPieza} from './commerce/acciones-redes.mjs';
@@ -289,6 +290,7 @@ function editor(host,I,request,first,projectId){
       const manage=site(a.locationId)?.gestionar;
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&['activa','programada','cerrada'].includes(a.estado))
         box.append(a.formato==='foto'?fotosStudio(I,seguro,a,!!acta):participantes(I,seguro,a,!!acta));
+      if(manage&&a.estado!=='borrador')box.append(informeStudio(I,seguro,a));
       const recargar=async destino=>{
         const anterior=box.firstChild;
         await run('ver',{accionId:a.id});

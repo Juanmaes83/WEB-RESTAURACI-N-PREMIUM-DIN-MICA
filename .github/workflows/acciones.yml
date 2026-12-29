@@ -37,7 +37,7 @@ jobs:
           pg_config --bindir >> "$GITHUB_PATH"
       - name: Contratos y PostgreSQL en memoria
         run: |
-          for test in modelo cupon redes pg ficha qr participar entradas sorteo premios jurado fotos; do
+          for test in modelo cupon redes pg ficha qr participar entradas sorteo premios jurado fotos informe; do
             node "tests/acciones-$test.mjs"
           done
       - name: Dos conexiones en PostgreSQL local
@@ -53,6 +53,7 @@ jobs:
           node tests/acciones-premios-ui.mjs
           node tests/acciones-jurado-ui.mjs
           node tests/acciones-fotos-ui.mjs
+          node tests/acciones-informe-ui.mjs
       - name: Ficha y participación en WebKit
         env:
           MOTOR: webkit
@@ -66,6 +67,7 @@ jobs:
           node tests/acciones-premios-ui.mjs
           node tests/acciones-jurado-ui.mjs
           node tests/acciones-fotos-ui.mjs
+          node tests/acciones-informe-ui.mjs
       - name: Studio y bolsa
         run: |
           node --import ./tests/support/local-resources.mjs tests/acciones-e2e.mjs
@@ -73,6 +75,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: acciones-ar12
+          name: acciones-ar13
           path: qa-acciones/
           retention-days: 7

@@ -3,7 +3,7 @@ export function accionesAPI({token,projectId,fetchImpl=fetch}){
   let pending;
   return async function request(op,fields={}){
     const body={restaurantId:projectId,action:'acciones-studio',op,...fields};
-    const write=!['listar','ver','comprobarCupon','candidaturas'].includes(op);
+    const write=!['listar','ver','comprobarCupon','candidaturas','informe'].includes(op);
     if(write){
       const fingerprint=JSON.stringify(body);
       if(pending?.fingerprint!==fingerprint)pending={fingerprint,clave:crypto.randomUUID()};
