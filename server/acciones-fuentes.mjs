@@ -9,7 +9,7 @@ import {ficticia} from './acciones-fuente-ficticia.mjs';
 export const fuentes={ficticia};
 const error=(status,reason)=>({status,ok:false,reason});
 const codigos=['limite','permiso','red','formato'];
-const plazo=promesa=>{
+export const plazo=promesa=>{
   let reloj;
   return Promise.race([promesa,new Promise((_,no)=>{reloj=setTimeout(()=>no(Error('red')),4000)})]).finally(()=>clearTimeout(reloj));
 };
