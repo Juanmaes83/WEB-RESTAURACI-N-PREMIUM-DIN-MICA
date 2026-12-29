@@ -1,14 +1,16 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
-[Relevo para continuar con AR09](HANDOFF-ACCIONES-AR09.md)
+[Relevo para continuar con AR10](HANDOFF-ACCIONES-AR10.md)
 
 **Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupón y preparar varias publicaciones con enlaces a las bases. Al abrir cada enlace, el visitante ve la oferta o premio, las condiciones y el plazo en la zona de la sede. El restaurante puede consultar cuántas veces se abrió cada enlace según su origen y finalidad.
 
-**Hasta dónde llega AR08.** El responsable puede importar un CSV autorizado, revisar formularios y comentarios y justificar decisiones. La ficha admite participación verificada en ensayo, sin suscripción comercial. La elección de ganadores y el fallo del jurado corresponden a AR09 y AR11. La difusión sigue siendo manual.
+**Hasta dónde llega AR09.** El responsable cierra la lista cuando termina el plazo y realiza un único sorteo con ganadores, suplentes y acta privada. Todavía no se avisa, entrega ni publica nada.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR08 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
+**Hasta dónde llega AR08.** El responsable puede importar un CSV autorizado, revisar formularios y comentarios y justificar decisiones. La ficha admite participación verificada en ensayo, sin suscripción comercial. El fallo del jurado corresponde a AR11. La difusión sigue siendo manual.
+
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR09 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -18,9 +20,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Estado de entrega.** Ocho de veinte fichas tienen implementación y pruebas locales. AR05 deja bloqueados los resultados hasta que exista una resolución. AR09–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
+**Estado de entrega.** Nueve de veinte fichas (45 %) tienen implementación y pruebas en ensayo. La publicación del resultado sigue bloqueada hasta que AR10 defina la versión pública autorizada. AR10–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-### Continuar desde AR09
+### Continuar desde AR10
 
 | Corte | Dónde está | Qué permite |
 |---|---|---|
@@ -32,8 +34,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | [AR06 · PR #430](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/430) | [clientes/acciones-ar06 · 6641d42e](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/6641d42e73878dbec1cc085ca9edd819f1d9c01b) sobre AR05 | Página de bases, enlace de anuncio o aviso, visitas por origen y QR opcional por mesa. |
 | [AR07 · PR #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) | [clientes/acciones-ar07](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/a3a41d23cd5e5f9d9d0218fee15b104f1a862724) | Participación verificada, justificante y reintento sin alta comercial |
 | [AR08 · PR #432](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/432) | [clientes/acciones-ar08 · 0991e947](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/0991e947accaf519eb7e7576f88c38a4c3ebed18) | Importación, revisión e historial por sede. |
+| [AR09 · PR #434](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/434) | [clientes/acciones-ar09 · 5e238dbb](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b) | Cierre definitivo, sorteo único y acta. |
 
-**Siguiente trabajo · AR09.** [Continuar por AR09](HANDOFF-ACCIONES-AR09.md). Revisar #425 a #432 antes de abrir otra rama.
+**Siguiente trabajo · AR10.** [Continuar por AR10](HANDOFF-ACCIONES-AR10.md). Revisar #425 a #432 y #434 antes de abrir otra rama.
 
 **Ficha pública en Chromium** · [320 px](acciones/ficha-320.png) · [390 px](acciones/ficha-390.png) · [1200 px](acciones/ficha-1200.png). Son ejemplos ficticios. El idioma cambia la interfaz y las fechas. Los textos del organizador se conservan en su idioma original.
 
@@ -301,7 +304,7 @@ La columna «Pieza» enlaza la implementación elegida. Para la función general
 
 ## 9. Contrato de implementación propuesto
 
-**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 a AR08 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
+**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 a AR09 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
 
 | Si te encargan… | Orden de lectura y trabajo | Resultado de ensayo |
 |---|---|---|
@@ -338,7 +341,7 @@ Para fechas de cupón respetar los días inclusivos de [checkPromo](../commerce/
 
 ### Contratos HTTP por fase
 
-AR01 entrega `acciones-status` y AR02 entrega `acciones-studio`. AR06 entrega la lectura pública `acciones-ficha`. AR07 incorpora la inscripción verificada con `acciones-participar` en ensayo. AR08 incorpora `entradas`, `importar` y `moderar` en `acciones-studio`.
+AR01 entrega `acciones-status` y AR02 entrega `acciones-studio`. AR06 entrega la lectura pública `acciones-ficha`. AR07 incorpora la inscripción verificada con `acciones-participar` en ensayo. AR08 incorpora `entradas`, `importar` y `moderar` en `acciones-studio`. AR09 incorpora `cerrar` y `resolver`, y `ver` devuelve el acta a quien gestiona.
 
 Conservar [api/quotes.js](../api/quotes.js) y [api/orders.js](../api/orders.js). Ambas rutas usan POST y JSON. En [server/commerce-http.mjs](../server/commerce-http.mjs#L34-L60) se exige compra habilitada, restaurante permitido, almacenamiento y cuerpo de hasta 32 KiB. Despachar el prefijo reservado **antes** de [crear presupuestos por defecto](../server/commerce-http.mjs#L189-L190) y [crear pedidos](../server/commerce-http.mjs#L208-L250). Una operación desconocida del prefijo devuelve 422 sin tocar pedidos. No subir archivos ni listas grandes en ese cuerpo.
 
@@ -633,6 +636,36 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 
 ### AR09 Cerrar la lista y sortear una sola vez
 
+**Implementada en ensayo.** [PR #434](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/434) sobre AR08 0991e947. [Código 5e238dbb](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52616044106). Sin fusión ni migración compartida.
+
+**Cómo probar.** En Clientes → Publicar en redes → Acciones, abrir un sorteo cuyo plazo haya terminado. Solo para responsables con `acciones.manage`. Pulsar «Cerrar lista definitivamente», confirmar, pulsar «Realizar el sorteo» y confirmar. El acta aparece en la misma pantalla. Al volver a abrir la acción, en esa sesión o en otra, sale la misma acta.
+
+**Cierre.** Bajo el bloqueo de la acción se comprueban ámbito, rol, versión, carta, estado, fin exclusivo con el reloj de la base y `acciones_revisadas`. En la misma transacción se guardan los ID válidos por orden, los recuentos, la fecha y el responsable. Después se rechazan inscripciones, importaciones y moderaciones, también si alguien moviera la fecha. La lista se puede seguir consultando.
+
+**Sorteo.** El servidor recibe la lista cerrada de la base y elige con `node:crypto.randomInt` y Fisher–Yates parcial. La base comprueba cantidades, pertenencia y ausencia de repetidos antes de guardar. La segunda solicitud, con la misma clave o con otra, recibe la resolución guardada. El navegador no puede enviar lista ni ganadores. La selección que pierde una carrera se descarta y no se muestra ni se registra.
+
+**Contrato.** POST /api/orders, acción `acciones-studio`, operaciones `cerrar` y `resolver` con `accionId`, `revision` y `clave`, sin `datos`. La operación `ver` añade `acta` para propietario y encargado. Quien solo edita no la recibe. Conflictos 409: `plazo`, `importacion`, `pendientes`, `abierta`, `cerrada`, `metodo`, `estado`, `revision` y `cupo_insuficiente`, este último con `disponibles`, `unidades` y `suplentes`.
+
+**Falta de cupo.** Si no hay participantes para todos los premios y suplentes, no se asigna nada. El intento queda en `accion_operaciones` con responsable y fecha. En el ensayo se resuelve con una cancelación motivada, que conserva el cierre. Una lista vacía sigue el mismo camino.
+
+**Auditoría.** `accion_cierres` y `accion_resoluciones` guardan una fila por acción. Un disparador impide modificarlas. No suben la versión de la acción, porque eso retiraría la ficha pública. El acta incluye la huella SHA-256 de los ID cerrados. El archivo descargado lleva identificadores, sin nombres ni respuestas. Tras el sorteo no se puede cancelar ni archivar.
+
+**REA y SCULPT.** Leídos en su revisión fijada. R02 3d856321 vincula la operación a su dueño, pero acepta el nombre del ganador desde el cliente. Aquí el cuerpo con datos se rechaza. R14 70eab567 aporta el orden fijo, la comprobación de lista vacía o repetida y la huella de la lista. Su semilla pública no se adopta. A05 53d755a5 exige cupo para titulares y suplentes. Usa `shuffle()` y borra los ganadores anteriores al repetir. Aquí el resultado es único e inmutable. A07 11cf340e aporta casos de ganadores distintos de los suplentes. Usa una semilla reproducible y recorta los premios si faltan participantes. Aquí se rechaza. Licencias: MIT en A05 y A07. R02 y R14 no incluyen archivo de licencia. Implementación original, sin código, medios ni dependencias ajenas.
+
+**Pruebas.** Antes de editar pasaron las pruebas de AR01–AR08 en PGlite. Después pasaron en local todas las de Acciones, incluidas Studio completo y bolsa. `acciones-sorteo` cubre cinco participantes, un premio y dos suplentes, tres ID distintos, claves repetidas y diferentes, lista vacía e insuficiente, permisos, sedes, restaurantes, RLS y apagado en producción. También comprueba 20 000 selecciones por puesto. La elección determinista solo existe en esa prueba. En PostgreSQL con dos conexiones se comprobó la espera real del bloqueo: un cierre que compite con una moderación, dos cierres y dos sorteos con claves distintas. En Studio se simuló la pérdida de la respuesta del sorteo y se recuperó el acta sin repetirlo.
+
+**Errores encontrados y corregidos.** La pantalla perdía el acta al cancelar después del cierre. Los pasos y las cifras quedaban descuadrados en móvil. La falta de cupo se avisaba dos veces. Una prueba nueva dependía del orden de los identificadores y se hizo estable. Quedan corregidos en el mismo commit.
+
+**CI verificada.** Pasaron [Acciones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52616044106), facturación y la vista previa de Vercel sobre 5e238dbb. El registro confirma los recorridos de AR09 en Chromium y WebKit a 320, 390 y 1200 px, y las regresiones anteriores. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52616044106/artifacts/18184633846), siete días. No se pudo descargar desde esta sesión porque su red no permite ese servidor. Las capturas de WebKit no se han revisado a la vista.
+
+**Evidencias en Chromium.** [Pendiente](acciones/ar09/pendiente-390.png) · [Confirmación](acciones/ar09/confirmar-390.png) · [Cierre bloqueado](acciones/ar09/bloqueado-390.png) · [Lista cerrada](acciones/ar09/cerrada-390.png) · [Acta 320 px](acciones/ar09/acta-320.png) · [390 px](acciones/ar09/acta-390.png) · [1200 px](acciones/ar09/acta-1200.png) · [Inglés](acciones/ar09/acta-en-390.png) · [Sin cupo](acciones/ar09/sin-cupo-390.png) · [Vídeo ralentizado](acciones/ar09/cierre-y-sorteo.webm). Nombres ficticios. Sesión y transporte simulados.
+
+**Rutas.** [server/acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/server/acciones-sorteo.mjs) · [server/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/server/acciones.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/supabase/candidates/acciones.sql) · [studio-acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/studio-acciones-sorteo.mjs) · [studio-acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/studio-acciones.mjs) · [studio-acciones-entradas.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/studio-acciones-entradas.mjs) · [tests/acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/tests/acciones-sorteo.mjs) · [tests/acciones-sorteo-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/tests/acciones-sorteo-ui.mjs) · [tests/support/acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/tests/support/acciones-sorteo.mjs) · [tests/acciones-concurrencia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/tests/acciones-concurrencia.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/.github/workflows/acciones.yml).
+
+**Límites y apagado.** Candidato SQL solo en bases desechables. Requiere COMMERCE_ENABLED=1, PUBLICAR_REDES_TEST=1 y ACCIONES_TEST=1 fuera de producción. Quitar ACCIONES_TEST lo desactiva. La misma persona inscrita por el formulario y por una red cuenta como dos entradas, porque no hay vínculo verificado entre ambas. El acta acredita qué se guardó, no permite a un tercero reproducir el azar. Sin avisos, entrega ni publicación del resultado. En los concursos se puede cerrar la lista, pero el fallo es AR11.
+
+**Pendiente de Juanma.** Revisar con la gestoría las bases, la falta de cupo, la conservación del acta y si hace falta un sorteo verificable por terceros o ante notario. Decidir si se cruzan entradas de formulario y redes.
+
 **Dónde intervenir.** Crear `server/acciones-sorteo.mjs` y RPC privadas `acciones_cerrar` y `acciones_resolver` en el SQL candidato. En C6 mantener desactivada la operación real hasta la revisión prevista.
 
 **Pasos.** Al cerrar, bloquear la acción en la misma transacción que materializa el conjunto válido, ordenado por ID. Si ya hay cierre, devolverlo. Para resolver, recuperar ese conjunto en servidor. Si faltan titulares o reservas previstos, devolver `409 cupo_insuficiente` con recuento y dejar constancia. En el caso de ensayo fijar de antemano la cancelación motivada por falta de cupo. Obtener una permutación parcial sin reemplazo con `node:crypto.randomInt`, intercambiando en cada posición con una elegida uniformemente entre esa posición y el final. Guardar en una transacción con resolución única, comprobando pertenencia, cantidades y ausencia de repetidos. Ante carrera devolver la resolución persistida. No mostrar ni registrar candidatos provisionales.
@@ -892,4 +925,4 @@ MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2
 
 - **Puede avanzar en ensayo** el desarrollo con contratos y datos inventados, simuladores y SQL candidato en memoria. Si falta aprobación externa, conservar el adaptador simulado, registrar el bloqueo y seguir con otra ficha independiente.
 - **Antes de activar** revisar con el responsable las bases, privacidad, plazo de conservación, borrado y reclamaciones. Para C6 se mantiene la revisión de gestoría. Para C26 D se necesitan cuentas y permisos por plataforma. Los envíos comerciales masivos requieren además revisión de consentimiento y baja. Las reglas operativas de [Food Studio](DOCUMENTO-UNICO.md#L209-L223) siguen aplicándose a base de datos, producción, cobros y comunicaciones.
-- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR07 están implementadas y ensayadas localmente con los límites indicados. AR08–AR20 están diseñadas. Ninguna está verificada en producción.
+- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR09 están implementadas y ensayadas con los límites indicados. AR10–AR20 están diseñadas. Ninguna está verificada en producción.

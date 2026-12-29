@@ -1,0 +1,57 @@
+# Food Studio · Relevo AR10 · 29/12/2026
+
+[Maestro](ACCIONES-REDES.md) · [AR09 · PR #434](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/434) · [Base 5e238dbb](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b)
+
+**Avance: 9 de 20 (45 %).** Revisar main, las PR #425 a #432 y #434, el resultado de los controles y si existe una rama AR10 antes de editar. Si #434 sigue en borrador, sin cambios posteriores ni trabajo paralelo, partir de clientes/acciones-ar09 y abrir clientes/acciones-ar10 contra esa base. Leer §§8–11, DOCUMENTO-UNICO, PROMPT-MAESTRO-28-12 y PUBLICAR-EN-REDES. Nada de fusión, producción, redes, pagos, cuentas reales o migraciones compartidas.
+
+## Primera tarea de AR10
+
+Aplicar REA y SCULPT a R13 y A06, en las revisiones fijadas en §8.
+
+**Dónde intervenir.** Crear `studio-acciones-premios.mjs` y `server/acciones-entrega.mjs`. Tomar la verificación por local de [server/sellos.mjs](../server/sellos.mjs#L57-L92), sin consumir puntos del club.
+
+**Pasos.** Emitir al ganador identificado un código temporal de un solo uso para su plaza. Verificar local, identidad, vigencia y permiso del empleado. Bloquear la plaza antes de marcar `entregada`. Ante renuncia o vencimiento registrar fecha, actor y causa, invalidar el código y ascender al primer suplente aún elegible. Si no queda ninguno, registrar `sin_adjudicar`. Preparar una comunicación privada y una versión pública con alias autorizado o solo código de recibo.
+
+**Prueba de aceptación.** Dos lecturas simultáneas permiten una sola entrega. Un código antiguo, vencido o de otra sede falla. Tras la renuncia del primero, asciende la primera reserva sin sortear de nuevo. La publicación no contiene dirección, correo ni teléfono.
+
+## Lo que AR10 debe saber de AR09
+
+- **Punto de partida.** `accion_resoluciones` contiene `titulares` y `reservas`, en orden. No llamar de nuevo a `resolver` ni reescribir la fila: un disparador lo impide. Las sustituciones van en `accion_entregas` y sus eventos.
+- **Preámbulo común.** `acciones_gestion` ya bloquea la acción y comprueba sede, rol, clave, versión y carta. Reutilizarlo en las RPC nuevas. Hoy exige propietario o encargado. Si un empleado entrega premios hace falta un permiso propio.
+- **Identidad.** Las entradas del formulario tienen cuenta verificada en `accion_entradas.identidad`. Las importadas solo tienen el ID de la red. No se puede emitir un código a un alias: definir la comprobación manual.
+- **Archivar.** Tras el sorteo, archivar devuelve 409 porque quedan entradas válidas. AR10 debe permitirlo cuando no queden premios pendientes. El panel oculta ahora «Archivar» y «Cancelar acción» si hay resolución.
+- **Publicar.** `verificarPieza` sigue rechazando la finalidad `resultado` y el selector la muestra desactivada. AR10 la abre solo con alias autorizado o código de recibo.
+- **Plazo de reclamación.** `plazoHoras` está en la versión congelada. Contarlo desde la fecha que fijen las bases.
+- **Pruebas.** `tests/support/acciones-sorteo.mjs` crea acciones vencidas con participantes ficticios. `tests/acciones-concurrencia.mjs` necesita PostgreSQL local y un usuario que no sea root.
+
+## Entrega de AR09
+
+**Implementada en ensayo.** [PR #434](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/434) sobre AR08 0991e947. [Código 5e238dbb](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52616044106). Sin fusión ni migración compartida.
+
+**Cómo probar.** En Clientes → Publicar en redes → Acciones, abrir un sorteo cuyo plazo haya terminado. Solo para responsables con `acciones.manage`. Pulsar «Cerrar lista definitivamente», confirmar, pulsar «Realizar el sorteo» y confirmar. El acta aparece en la misma pantalla. Al volver a abrir la acción, en esa sesión o en otra, sale la misma acta.
+
+**Cierre.** Bajo el bloqueo de la acción se comprueban ámbito, rol, versión, carta, estado, fin exclusivo con el reloj de la base y `acciones_revisadas`. En la misma transacción se guardan los ID válidos por orden, los recuentos, la fecha y el responsable. Después se rechazan inscripciones, importaciones y moderaciones, también si alguien moviera la fecha. La lista se puede seguir consultando.
+
+**Sorteo.** El servidor recibe la lista cerrada de la base y elige con `node:crypto.randomInt` y Fisher–Yates parcial. La base comprueba cantidades, pertenencia y ausencia de repetidos antes de guardar. La segunda solicitud, con la misma clave o con otra, recibe la resolución guardada. El navegador no puede enviar lista ni ganadores. La selección que pierde una carrera se descarta y no se muestra ni se registra.
+
+**Contrato.** POST /api/orders, acción `acciones-studio`, operaciones `cerrar` y `resolver` con `accionId`, `revision` y `clave`, sin `datos`. La operación `ver` añade `acta` para propietario y encargado. Quien solo edita no la recibe. Conflictos 409: `plazo`, `importacion`, `pendientes`, `abierta`, `cerrada`, `metodo`, `estado`, `revision` y `cupo_insuficiente`, este último con `disponibles`, `unidades` y `suplentes`.
+
+**Falta de cupo.** Si no hay participantes para todos los premios y suplentes, no se asigna nada. El intento queda en `accion_operaciones` con responsable y fecha. En el ensayo se resuelve con una cancelación motivada, que conserva el cierre. Una lista vacía sigue el mismo camino.
+
+**Auditoría.** `accion_cierres` y `accion_resoluciones` guardan una fila por acción. Un disparador impide modificarlas. No suben la versión de la acción, porque eso retiraría la ficha pública. El acta incluye la huella SHA-256 de los ID cerrados. El archivo descargado lleva identificadores, sin nombres ni respuestas. Tras el sorteo no se puede cancelar ni archivar.
+
+**REA y SCULPT.** Leídos en su revisión fijada. R02 3d856321 vincula la operación a su dueño, pero acepta el nombre del ganador desde el cliente. Aquí el cuerpo con datos se rechaza. R14 70eab567 aporta el orden fijo, la comprobación de lista vacía o repetida y la huella de la lista. Su semilla pública no se adopta. A05 53d755a5 exige cupo para titulares y suplentes. Usa `shuffle()` y borra los ganadores anteriores al repetir. Aquí el resultado es único e inmutable. A07 11cf340e aporta casos de ganadores distintos de los suplentes. Usa una semilla reproducible y recorta los premios si faltan participantes. Aquí se rechaza. Licencias: MIT en A05 y A07. R02 y R14 no incluyen archivo de licencia. Implementación original, sin código, medios ni dependencias ajenas.
+
+**Pruebas.** Antes de editar pasaron las pruebas de AR01–AR08 en PGlite. Después pasaron en local todas las de Acciones, incluidas Studio completo y bolsa. `acciones-sorteo` cubre cinco participantes, un premio y dos suplentes, tres ID distintos, claves repetidas y diferentes, lista vacía e insuficiente, permisos, sedes, restaurantes, RLS y apagado en producción. También comprueba 20 000 selecciones por puesto. La elección determinista solo existe en esa prueba. En PostgreSQL con dos conexiones se comprobó la espera real del bloqueo: un cierre que compite con una moderación, dos cierres y dos sorteos con claves distintas. En Studio se simuló la pérdida de la respuesta del sorteo y se recuperó el acta sin repetirlo.
+
+**Errores encontrados y corregidos.** La pantalla perdía el acta al cancelar después del cierre. Los pasos y las cifras quedaban descuadrados en móvil. La falta de cupo se avisaba dos veces. Una prueba nueva dependía del orden de los identificadores y se hizo estable. Quedan corregidos en el mismo commit.
+
+**CI verificada.** Pasaron [Acciones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52616044106), facturación y la vista previa de Vercel sobre 5e238dbb. El registro confirma los recorridos de AR09 en Chromium y WebKit a 320, 390 y 1200 px, y las regresiones anteriores. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52616044106/artifacts/18184633846), siete días. No se pudo descargar desde esta sesión porque su red no permite ese servidor. Las capturas de WebKit no se han revisado a la vista.
+
+**Evidencias en Chromium.** [Pendiente](acciones/ar09/pendiente-390.png) · [Confirmación](acciones/ar09/confirmar-390.png) · [Cierre bloqueado](acciones/ar09/bloqueado-390.png) · [Lista cerrada](acciones/ar09/cerrada-390.png) · [Acta 320 px](acciones/ar09/acta-320.png) · [390 px](acciones/ar09/acta-390.png) · [1200 px](acciones/ar09/acta-1200.png) · [Inglés](acciones/ar09/acta-en-390.png) · [Sin cupo](acciones/ar09/sin-cupo-390.png) · [Vídeo ralentizado](acciones/ar09/cierre-y-sorteo.webm). Nombres ficticios. Sesión y transporte simulados.
+
+**Rutas.** [server/acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/server/acciones-sorteo.mjs) · [server/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/server/acciones.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/supabase/candidates/acciones.sql) · [studio-acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/studio-acciones-sorteo.mjs) · [studio-acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/studio-acciones.mjs) · [studio-acciones-entradas.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/studio-acciones-entradas.mjs) · [tests/acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/tests/acciones-sorteo.mjs) · [tests/acciones-sorteo-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/tests/acciones-sorteo-ui.mjs) · [tests/support/acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/tests/support/acciones-sorteo.mjs) · [tests/acciones-concurrencia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/tests/acciones-concurrencia.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b/.github/workflows/acciones.yml).
+
+**Límites y apagado.** Candidato SQL solo en bases desechables. Requiere COMMERCE_ENABLED=1, PUBLICAR_REDES_TEST=1 y ACCIONES_TEST=1 fuera de producción. Quitar ACCIONES_TEST lo desactiva. La misma persona inscrita por el formulario y por una red cuenta como dos entradas, porque no hay vínculo verificado entre ambas. El acta acredita qué se guardó, no permite a un tercero reproducir el azar. Sin avisos, entrega ni publicación del resultado. En los concursos se puede cerrar la lista, pero el fallo es AR11.
+
+**Pendiente de Juanma.** Revisar con la gestoría las bases, la falta de cupo, la conservación del acta y si hace falta un sorteo verificable por terceros o ante notario. Decidir si se cruzan entradas de formulario y redes.
