@@ -70,12 +70,19 @@ async function page(req,res,{sitePage},id){
 }
 
 /* POST /api/quotes  {restaurantId, action:'create', ...solicitud}  |  {restaurantId, action:'confirm', quoteId, accept} */
+const accionesOn=id=>moduleOn('PUBLICAR_REDES_TEST',id)&&moduleOn('ACCIONES_TEST',id);
+const accionDesconocida={status:422,ok:false,reason:'action'};
 export async function quotes(req,res){
   if((req.method==='GET'||req.method==='HEAD')&&env('SITE_HEAD_ENABLED')==='1'){
     const P=await import('./site-page.mjs'),id=P.sitePageId(req);if(id)return page(req,res,P,id);   /* se carga aquí: apagado, los pedidos ni lo ven */
   }
   const p=await prepare(req,res);if(!p)return;
   try{
+    if(p.body.action==='acciones-status'){
+      const enabled=accionesOn(p.body.restaurantId);
+      return send(res,{status:200,ok:true,enabled,tipos:enabled?['promo','sorteo','concurso']:[]});
+    }
+    if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
     const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId)});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
@@ -209,6 +216,7 @@ const connect=rpc=>connectService({stripe:stripeFactory(),rpc,baseUrl:env('PUBLI
    Crea el pedido (FS11) y abre su pago en la cuenta del restaurante (Connect). */
 export async function orders(req,res){
   const p=await prepare(req,res);if(!p)return;
+  if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
   /* FS14: cuenta del cliente (sesión de Supabase con enlace por correo) y búsqueda de clientes en Studio */
   if(String(p.body.action||'').startsWith('me')||p.body.action==='customers'){
     try{

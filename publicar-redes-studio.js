@@ -201,7 +201,9 @@
     nav=doc.querySelector('#studio .studio-nav');const scroll=doc.querySelector('#studio-scroll');if(!nav||!scroll||btn)return !!btn;
     panel=el('section','studio-panel');panel.dataset.panel='publicar-redes';panel.hidden=true;const intro=el('div','panel-intro'),h=el('h3'),lead=el('p');intro.append(h,lead);btn=el('button');
     const di=()=>{h.textContent=btn.textContent=t('Publicar en redes');lead.textContent=t('Prepara una foto o un vídeo, ponle texto y elige el día. Publicar lo haces tú, con tu cuenta.')};di();I.onChange(di);
-    panel.append(intro,el('div','prs-host'));scroll.append(panel);btn.type='button';btn.dataset.panel='publicar-redes';nav.append(btn);btn.addEventListener('click',show);doc.documentElement.dataset.publicarRedes='lista';return true;
+    panel.append(intro,el('div','prs-host'));scroll.append(panel);btn.type='button';btn.dataset.panel='publicar-redes';nav.append(btn);btn.addEventListener('click',show);doc.documentElement.dataset.publicarRedes='lista';
+    doc.dispatchEvent(new Event('restaurant:redes-lista'));
+    return true;
   }
   const tab=()=>{if(!install()){const mo=new MutationObserver(()=>{if(install())mo.disconnect()});mo.observe(doc.documentElement,{childList:true,subtree:true})}};
   window.RestaurantPublicarStudio=Object.freeze({mount,show,tab,get ui(){return ui}});
