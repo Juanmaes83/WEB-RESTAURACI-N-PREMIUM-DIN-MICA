@@ -7032,6 +7032,206 @@
     "procedencia": "assets/biblioteca/carta-pantalla/PROVENANCE.md"
    }
   ],
+  "casa-abierta": [
+   {
+    "id": "casa-abierta-barra-dia",
+    "es": "La barra del restaurante de ejemplo, de día",
+    "en": "The bar of the example restaurant, by day",
+    "file": "assets/biblioteca/casa-abierta/barra-dia.webp",
+    "sha256": "cc4c59eef26f2f1fd91ff46b9cf6fa875e7c167cd370fa6f277ff936b2744759",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-barra-noche",
+    "es": "La barra del restaurante de ejemplo, de noche",
+    "en": "The bar of the example restaurant, at night",
+    "file": "assets/biblioteca/casa-abierta/barra-noche.webp",
+    "sha256": "fc43c1a8a52214654aa67d140878a8d9f5eeb6784b0f63e055caaf9279a9fe76",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-casa-dia-t0-h0",
+    "es": "Restaurante de ejemplo entero y sin techo, de día, con el toldo recogido y el horno apagado",
+    "en": "Whole example restaurant with no roof, by day, awning rolled up and oven off",
+    "file": "assets/biblioteca/casa-abierta/casa-dia-t0-h0.webp",
+    "sha256": "01c0f843d48126fd1d310e330540e5b1468203abe5d77d44fe529553318b7748",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-casa-dia-t0-h1",
+    "es": "Restaurante de ejemplo entero y sin techo, de día, con el toldo recogido y el horno encendido",
+    "en": "Whole example restaurant with no roof, by day, awning rolled up and oven lit",
+    "file": "assets/biblioteca/casa-abierta/casa-dia-t0-h1.webp",
+    "sha256": "de878c8f8a3823c26aa2b31a48495e72f847cb741fbc2ec5bb6da496a79a4baf",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-casa-dia-t1-h0",
+    "es": "Restaurante de ejemplo entero y sin techo, de día, con el toldo abierto y el horno apagado",
+    "en": "Whole example restaurant with no roof, by day, awning open and oven off",
+    "file": "assets/biblioteca/casa-abierta/casa-dia-t1-h0.webp",
+    "sha256": "ff1b31b0bbcd3ba85d639c3cb8047d0c9f59f70f8a40b8de26ed685c028913d7",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-casa-dia-t1-h1",
+    "es": "Restaurante de ejemplo entero y sin techo, de día, con el toldo abierto y el horno encendido",
+    "en": "Whole example restaurant with no roof, by day, awning open and oven lit",
+    "file": "assets/biblioteca/casa-abierta/casa-dia-t1-h1.webp",
+    "sha256": "218577b3314585a185cca30b253ddaeed565fef365956203e6afd7ffad6dbfe5",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-casa-noche-t0-h0",
+    "es": "Restaurante de ejemplo entero y sin techo, de noche, con el toldo recogido y el horno apagado",
+    "en": "Whole example restaurant with no roof, at night, awning rolled up and oven off",
+    "file": "assets/biblioteca/casa-abierta/casa-noche-t0-h0.webp",
+    "sha256": "48174054fa7e31990c37364c2e6460764c2a3be314b2ee9021d7d34f761df1c7",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-casa-noche-t0-h1",
+    "es": "Restaurante de ejemplo entero y sin techo, de noche, con el toldo recogido y el horno encendido",
+    "en": "Whole example restaurant with no roof, at night, awning rolled up and oven lit",
+    "file": "assets/biblioteca/casa-abierta/casa-noche-t0-h1.webp",
+    "sha256": "dc9ca8ff7dc85ef9f71a5d1da58e5f2c1df79fae87733bc677a6799c859430cb",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-casa-noche-t1-h0",
+    "es": "Restaurante de ejemplo entero y sin techo, de noche, con el toldo abierto y el horno apagado",
+    "en": "Whole example restaurant with no roof, at night, awning open and oven off",
+    "file": "assets/biblioteca/casa-abierta/casa-noche-t1-h0.webp",
+    "sha256": "18992188d378f35e7dedf2a75bd1eae563b696e2eb23676c942ef21186830629",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-casa-noche-t1-h1",
+    "es": "Restaurante de ejemplo entero y sin techo, de noche, con el toldo abierto y el horno encendido",
+    "en": "Whole example restaurant with no roof, at night, awning open and oven lit",
+    "file": "assets/biblioteca/casa-abierta/casa-noche-t1-h1.webp",
+    "sha256": "8d68d90aeae1adad68ad2da25d7223cba7035bbe28fa96873660ee8de5a02a99",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-cocina-dia",
+    "es": "La cocina del restaurante de ejemplo, de día",
+    "en": "The kitchen of the example restaurant, by day",
+    "file": "assets/biblioteca/casa-abierta/cocina-dia.webp",
+    "sha256": "76e0151528b327d49a60ded721f9673c1db5be25f3c8d299bfe1092780eda6a3",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-cocina-noche",
+    "es": "La cocina del restaurante de ejemplo, de noche",
+    "en": "The kitchen of the example restaurant, at night",
+    "file": "assets/biblioteca/casa-abierta/cocina-noche.webp",
+    "sha256": "8e9fdb3c196ab90630abc703a7e9397ccf567e63705f163e8f52616de11ca8f5",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-reservado-dia",
+    "es": "El reservado del restaurante de ejemplo, de día",
+    "en": "The private room of the example restaurant, by day",
+    "file": "assets/biblioteca/casa-abierta/reservado-dia.webp",
+    "sha256": "e942635aaac563afe5e79bf6eb0f13558c26b7b771c18dc31014189f7a60c6f5",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-reservado-noche",
+    "es": "El reservado del restaurante de ejemplo, de noche",
+    "en": "The private room of the example restaurant, at night",
+    "file": "assets/biblioteca/casa-abierta/reservado-noche.webp",
+    "sha256": "a5f57fec46178b0a015c77fddc02b8ffcfabfedccc69cc68608e53e8a6a1332d",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-sala-dia",
+    "es": "La sala del restaurante de ejemplo, de día",
+    "en": "The dining room of the example restaurant, by day",
+    "file": "assets/biblioteca/casa-abierta/sala-dia.webp",
+    "sha256": "711ff59aa4784ba7c9cb9e0294481ddb0feb79a6cc2d02b2a8aa35d88c619f5e",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-sala-noche",
+    "es": "La sala del restaurante de ejemplo, de noche",
+    "en": "The dining room of the example restaurant, at night",
+    "file": "assets/biblioteca/casa-abierta/sala-noche.webp",
+    "sha256": "a2cdb9fb8a3d6c8e33514d189d1fcd58f093ee4f3fc94c1fc81073092ca9ff5f",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-terraza-dia",
+    "es": "La terraza del restaurante de ejemplo, de día",
+    "en": "The terrace of the example restaurant, by day",
+    "file": "assets/biblioteca/casa-abierta/terraza-dia.webp",
+    "sha256": "3c7e887b3707b89ef046d6a1db451cab372b705ae3d6efdde0a37ba8b9de6812",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   },
+   {
+    "id": "casa-abierta-terraza-noche",
+    "es": "La terraza del restaurante de ejemplo, de noche",
+    "en": "The terrace of the example restaurant, at night",
+    "file": "assets/biblioteca/casa-abierta/terraza-noche.webp",
+    "sha256": "801ef2efdbda0d00bd7c8ed71014571541c502f2dc4083201ddc9a2a25ce8675",
+    "origen": "biblioteca",
+    "job": "tools/casa-abierta.blender.py",
+    "modelo": "Blender 5.2 · Cycles",
+    "procedencia": "assets/biblioteca/casa-abierta/PROVENANCE.md"
+   }
+  ],
   "celebraciones": [
    {
     "id": "celebraciones-tela",

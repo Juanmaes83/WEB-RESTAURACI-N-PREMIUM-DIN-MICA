@@ -9,11 +9,11 @@ N={'sala':('la sala','the dining room'),'barra':('la barra','the bar'),'cocina':
 if QUE!='clips':
     for f in [*S.glob('casa/casa-*.png'),*S.glob('salas/*.png')]:Image.open(f).convert('RGB').resize((1600,1000),Image.LANCZOS).save(O/(f.stem+'.webp'),quality=80,method=6)
 def clip(x):
-    d,sal,vuelta=x;e=['ffmpeg','-y','-v','error','-framerate','24','-i',str(d/'%02d.png')];v=['-vf',('reverse,' if vuelta else '')+'scale=1024:640:flags=lanczos,format=yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-an']
+    d,sal,vuelta=x;e=['ffmpeg','-y','-v','error','-framerate','24','-i',str(d/'%02d.png')];v=['-vf',('reverse,' if vuelta else '')+'scale=1024:640:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-an']
     if not(O/f'{sal}.mp4').exists():subprocess.run([*e,*v,'-c:v','libx264','-preset','veryslow','-crf','31','-profile:v','high','-tune','film','-movflags','+faststart',str(O/f'{sal}.mp4')],check=True)
 if QUE!='fotos':
     T=[]
-    for d in sorted([*S.glob('vuelos/*'),*S.glob('paseos/*')]):
+    for d in sorted(x for x in [*S.glob('vuelos/*'),*S.glob('paseos/*')] if x.is_dir()):
         n='casa-'+d.name if d.parent.name=='vuelos' else d.name;T+=[(d,n,False),(d,n+'-vuelta',True)]
     with ThreadPoolExecutor(3) as p:list(p.map(clip,T))
 g={'model':'Blender 5.2 · Cycles','job':'tools/casa-abierta.blender.py'};P={};h=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
