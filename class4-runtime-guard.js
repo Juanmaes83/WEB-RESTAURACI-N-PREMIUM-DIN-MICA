@@ -73,16 +73,21 @@ window.RestaurantLocal=Object.freeze({id(){
   'use strict';
   const root=document.documentElement;
   const loaded=new Map();
+  /* Las que ya estaban en la página al arrancar se han ejecutado. De las demás se apunta cuándo llegan: otro archivo puede
+     haber pedido la misma, y estar en la página no es haber llegado (29/12). */
+  const parsed=new Set(document.scripts);
+  document.addEventListener('load',e=>{if(e.target?.tagName==='SCRIPT')e.target.dataset.loaded='1'},true);
+  const arrived=s=>new Promise((ok,fail)=>{const t=setTimeout(ok,20000,s);s.addEventListener('load',()=>{clearTimeout(t);ok(s)},{once:true});s.addEventListener('error',()=>{clearTimeout(t);fail(new Error('Failed to load '+s.src))},{once:true})});
   const script=(src,attr='progressiveRuntime')=>{
+    if(loaded.has(src))return loaded.get(src);
     const existing=[...document.scripts].find(s=>s.src&&s.src.split('/').pop()===src);
     /* Parser-inserted core scripts have already executed by the time the
        progressive guard runs. Never impose an artificial timeout on them. */
-    if(existing)return Promise.resolve(existing);
-    if(loaded.has(src))return loaded.get(src);
+    if(existing&&(parsed.has(existing)||existing.dataset.loaded))return Promise.resolve(existing);
     /* Un corte de red de un instante no puede dejar una pieza sin cargar hasta que se recargue la página (28/12): se
        reintenta una vez y, si vuelve a fallar, no se guarda el fallo, para que la siguiente petición lo pida de nuevo. */
     const once=()=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.dataset[attr]='1';s.onload=()=>{s.dataset.loaded='1';resolve(s)};s.onerror=()=>{s.remove();reject(new Error('Failed to load '+src))};document.body.appendChild(s)});
-    const p=once().catch(()=>new Promise(r=>setTimeout(r,500)).then(once));
+    const p=(existing?arrived(existing):once()).catch(()=>new Promise(r=>setTimeout(r,500)).then(once));
     loaded.set(src,p);p.catch(()=>loaded.delete(src));return p;
   };
   const style=(href,key)=>{if([...document.styleSheets].some(s=>s.href&&s.href.split('/').pop()===href)||document.querySelector(`link[data-${key}]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset[key.replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]='1';document.head.appendChild(l)};
