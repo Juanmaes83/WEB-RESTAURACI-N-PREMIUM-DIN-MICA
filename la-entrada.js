@@ -223,12 +223,12 @@
     node.append(ticket,...(hint?[hint]:[]),when,note,acts,live);box.append(node);
     /* el nombre ocupa el ancho del papel, sea Ana o Maximiliano */
     const fit=()=>{pic.style.height='';const W=name.clientWidth,H=name.clientHeight;if(!W||!H)return;word.style.fontSize='100px';const w=word.offsetWidth||1;word.style.fontSize=Math.max(16,Math.floor(Math.min(H/1.2,W/w*100)*10)/10)+'px';/* un nombre largo sale más bajo: la tira de papel se ajusta */pic.style.height=Math.ceil(Math.min(H,Math.max(64,parseFloat(word.style.fontSize)*1.3)))+'px';trim()};
-    let wide=0;const ro=new root.ResizeObserver(()=>{if(node.clientWidth!==wide){wide=node.clientWidth;fit()}else if(!down()&&main.offsetHeight!==len)trim()});ro.observe(node);ro.observe(main);fit();doc.fonts?.ready?.then(fit);doc.fonts?.load?.(`400 80px ${TYPES[s.type].split(',')[0]}`).then(fit,()=>{});
+    let wide=0,later=0;const mide=()=>{if(node.clientWidth!==wide){wide=node.clientWidth;fit()}else if(!down()&&main.offsetHeight!==len)trim()},/* ajustar cambia el alto de lo mismo que se vigila: se hace en el fotograma siguiente, y así el navegador no avisa de un ajuste sin entregar */ ro=new root.ResizeObserver(()=>{root.cancelAnimationFrame(later);later=root.requestAnimationFrame(mide)});ro.observe(node);ro.observe(main);fit();doc.fonts?.ready?.then(fit);doc.fonts?.load?.(`400 80px ${TYPES[s.type].split(',')[0]}`).then(fit,()=>{});
     if(answered)sign(answered.booking);
     if(answered||(!action&&saved.cut&&(t.cut||t.past)))tear(false);party(false);
     if(!colour){const probe=new Image();probe.onload=()=>{node.dataset.lePhoto='1';if(memory.saw||still.matches||!full.animate)return;anims.push(full.animate([{opacity:1,transform:'scale(1.06)'},{opacity:1,transform:'none',offset:.45},{opacity:0,transform:'none'}],{duration:2100,easing:'cubic-bezier(.4,0,.2,1)'}),name.animate([{opacity:0},{opacity:0,offset:.45},{opacity:1}],{duration:2100,easing:'cubic-bezier(.4,0,.2,1)'}))};
       probe.onerror=()=>{node.classList.add('no-photo');node.querySelector('.le-fine')?.remove()};probe.src=src}
-    return {node,busy:()=>waiting,destroy(){disposed=true;ro.disconnect();stopConfetti();anims.forEach(a=>a.cancel());node.remove()},state:()=>({...t,stamp:stamp.textContent,own,style:s,torn:cut,open:turn,waiting:!!waiting,party:!!saved.party})};
+    return {node,busy:()=>waiting,destroy(){disposed=true;root.cancelAnimationFrame(later);ro.disconnect();stopConfetti();anims.forEach(a=>a.cancel());node.remove()},state:()=>({...t,stamp:stamp.textContent,own,style:s,torn:cut,open:turn,waiting:!!waiting,party:!!saved.party})};
   }
   root.RestaurantEntrada={mount,read,ics,utc,style,readable,contrast:(hex,paper)=>contrast(rgb(hex),PAPERS[paper]),strips,HOUSE,PAPERS,TYPES:Object.keys(TYPES),EDGES,HIDE,FONTS};
 })(window);
