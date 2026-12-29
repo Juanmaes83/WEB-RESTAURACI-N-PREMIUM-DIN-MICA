@@ -104,6 +104,8 @@
   `;
   /* lo que tiene que ganar a la misma regla de su pieza va al final */
   const REMATE=`
+    /* Safari no hace caso al alto mínimo de un desplegable suyo: con la flecha dibujada, sí. La misma de «Vídeos para tus platos» */
+    ${ROOTS} select:not([multiple],[size]){-webkit-appearance:none!important;appearance:none!important;padding-right:38px!important;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%)!important;background-size:7px 7px!important;background-position:calc(100% - 21px) 50%,calc(100% - 14px) 50%!important;background-repeat:no-repeat!important}
     /* piezas pensadas para un Studio oscuro que ya es claro: letra crema sobre crema */
     ${ROOTS} :is(.motion-preview,.motion-badge){color:#171714;border-color:#8b8375}
     ${ROOTS} [class*="-badge"][class*="-demo"]{color:#7a4a00}
