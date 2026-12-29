@@ -1,12 +1,12 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
-**Clientes → Publicar en redes → Acciones** · Auditoría del estado actual y propuesta de producto
+**Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 El restaurante ya puede preparar el anuncio de una cena para dos, ponerle fecha y compartirlo. Falta que Food Studio pueda responder a tres preguntas distintas. ¿Qué descuento se aplica al pedido online? ¿Quién ha entrado en el sorteo? ¿Con qué criterios ha ganado una propuesta?
 
 **Recomendación.** Añadir «Acciones» junto a «Calendario». Una acción define las condiciones y el resultado. Puede tener varias publicaciones, como un anuncio, un recordatorio y el cierre. Empezaría por conectar un cupón con el pedido online, seguiría con un sorteo mediante formulario propio y después incorporaría el concurso con jurado. Ninguna de estas tres entregas exige publicar automáticamente en redes.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. No se ejecutaron el proyecto ni las pruebas. No se verificaron despliegues, cuentas sociales ni datos reales.
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 y AR02 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -16,9 +16,26 @@ El restaurante ya puede preparar el anuncio de una cena para dos, ponerle fecha 
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Resumen de entrega.** 20 fichas diseñadas y 31 fuentes externas inspeccionadas de las 33 identificadas. Dos referencias del adjunto devolvieron 404. La implementación, las pruebas funcionales y la activación están pendientes.
+**Estado de entrega.** De 20 fichas, AR01 y AR02 están implementadas y ensayadas en ramas de desarrollo. AR03–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-**Primera tarea recomendada.** Abrir [AR01](#ar01-abrir-acciones-sin-alterar-el-calendario) para mostrar la pestaña en un ensayo controlado. Si el encargo es corregir únicamente el transporte del cupón, reproducir [AR04](#ar04-llevar-un-cupón-desde-la-bolsa-hasta-el-pago) con la muestra de [§9](#9-contrato-de-implementación-propuesto) y promociones de prueba ya publicadas, sin esperar al editor. El nuevo trabajo se prepara desde la última versión de `main`. Esta rama conserva la documentación.
+### Continuar desde AR02
+
+| Corte | Dónde está | Qué permite |
+|---|---|---|
+| [AR01 · PR #425](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/425) | [clientes/acciones-ar01 · c7e174c1](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f) sobre main a133b7ba | Entrar en Acciones sin alterar Calendario. El botón de creación de este primer corte queda desactivado. |
+| [AR02 · PR #426](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/426) | [clientes/acciones-ar02 · 9deb56c4](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/9deb56c42f54ee7cc2005028e8732fe0f2694636) sobre AR01 | Incluye AR01 y permite crear, guardar, listar, consultar, activar en ensayo, cancelar y archivar. |
+
+**Empieza por la segunda rama.** La rama documental contiene esta guía y las capturas. Revisa primero #425 y después #426. Si ambas ya están integradas, usa la versión de main que incluya las dos. Para trabajar antes de su integración, desde un clon limpio ejecuta lo siguiente.
+
+```bash
+git fetch origin clientes/acciones-ar02
+git switch -c clientes/acciones-ar03 FETCH_HEAD
+git rev-parse HEAD
+```
+
+En esta entrega el último comando debe mostrar `9deb56c42f54ee7cc2005028e8732fe0f2694636`. Si ha avanzado, compara los cambios antes de seguir. Reproduce [los ensayos](#11-ensayo-y-entrega) y continúa con [AR03](#ar03-crear-y-vincular-el-cupón-c25). El primer caso es impedir que «mesa 10» y «MESA10» se guarden como dos cupones. Usa el campo `codigo` del formulario de AR02 y añade el editor C25. Conserva IVA y promociones previas. Antes de anunciar la oferta, compara las condiciones publicadas y reserva el código. Hoy activar solo valida una referencia existente y fija la versión interna.
+
+[Captura móvil de 320 px](acciones/acciones-320.png) · [Borrador de escritorio](acciones/acciones-borrador.png) · Datos ficticios de la prueba con Chromium.
 
 **Actualización de la base.** Durante la ampliación se incorporó [la PR #423](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/423) en `main` (`a133b7ba`). Los ocho archivos de Food Studio analizados con REA son idénticos en ambas revisiones. Para implementar, seguir [la navegación C23](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/studio-orden.js#L61-L68), [la apertura de ficha](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/studio-orden.js#L175-L180) y [la prueba de cambio de pestaña](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/tests/studio-orden-e2e.mjs#L94-L112). En el servidor, [redes-status](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/server/commerce-http.mjs#L172-L173), [la salida de presupuestos](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/server/commerce-http.mjs#L189-L192) y [el control del equipo](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/server/commerce-http.mjs#L210-L230) se desplazaron dos líneas. Los enlaces relativos anteriores a ese cambio describen la base de la auditoría.
 
@@ -278,7 +295,7 @@ La columna «Pieza» enlaza la implementación elegida. Para la función general
 
 ## 9. Contrato de implementación propuesto
 
-**Cómo usar esta guía.** Los archivos enlazados existen en la revisión auditada. Las rutas marcadas «crear», los nombres AR y las operaciones con prefijo `acciones` son propuestas de trabajo. Ninguna consta como entregada. Al empezar, actualizar la lectura de la rama de destino, buscar los símbolos citados y reutilizar el equivalente si ya existe. No sustituir cambios posteriores por las líneas de la auditoría.
+**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 y AR02 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
 
 | Si te encargan… | Orden de lectura y trabajo | Resultado de ensayo |
 |---|---|---|
@@ -296,7 +313,7 @@ La columna «Pieza» enlaza la implementación elegida. Para la función general
 
 ### Modelo mínimo y estados
 
-Crear `commerce/acciones.mjs` para reglas puras, `server/acciones.mjs` para coordinación y `supabase/candidates/acciones.sql` como **propuesta** de tablas y funciones. Implementar cada grupo de filas con la ficha que lo necesita. Usar UUID para identificadores internos, `timestamptz` para instantes, importes enteros en céntimos y horas UTC con zona IANA de la sede para mostrar. En cada tabla hija exigir clave externa compuesta por restaurante y acción. Para referencias de una entrada o premio exigir también la misma acción.
+AR02 incluye `commerce/acciones.mjs` para reglas puras, `server/acciones.mjs` para coordinación y `supabase/candidates/acciones.sql` como **propuesta** de tablas y funciones. Implementar cada grupo de filas con la ficha que lo necesita. Usar UUID para identificadores internos, `timestamptz` para instantes, importes enteros en céntimos y horas UTC con zona IANA de la sede para mostrar. En cada tabla hija exigir clave externa compuesta por restaurante y acción. Para referencias de una entrada o premio exigir también la misma acción.
 
 | Registro nuevo | Campos mínimos y restricciones |
 |---|---|
@@ -313,7 +330,9 @@ Crear `commerce/acciones.mjs` para reglas puras, `server/acciones.mjs` para coor
 
 Para fechas de cupón respetar los días inclusivos de [checkPromo](../commerce/promotions.mjs#L43-L58). El último día se completa en la zona de la sede. Convertir el fin exclusivo a la medianoche local siguiente, sin sumar 24 horas fijas. Para sorteos y concursos pedir hora y zona, rechazar horas inexistentes y exigir desplazamiento explícito si una hora se repite. Reutilizar [validTimezone y localParts](../commerce/locations.mjs#L51-L62) para comprobar el resultado.
 
-### Contratos HTTP que debe implementar AR02
+### Contratos HTTP por fase
+
+AR01 entrega `acciones-status` y AR02 entrega `acciones-studio`. Las rutas públicas de ficha y participación corresponden a AR06 y AR07. Hasta entonces se rechazan con 422.
 
 Conservar [api/quotes.js](../api/quotes.js) y [api/orders.js](../api/orders.js). Ambas rutas usan POST y JSON. En [server/commerce-http.mjs](../server/commerce-http.mjs#L34-L60) se exige compra habilitada, restaurante permitido, almacenamiento y cuerpo de hasta 32 KiB. Despachar el prefijo reservado **antes** de [crear presupuestos por defecto](../server/commerce-http.mjs#L189-L190) y [crear pedidos](../server/commerce-http.mjs#L208-L250). Una operación desconocida del prefijo devuelve 422 sin tocar pedidos. No subir archivos ni listas grandes en ese cuerpo.
 
@@ -334,11 +353,11 @@ Conservar [api/quotes.js](../api/quotes.js) y [api/orders.js](../api/orders.js).
 | `acciones.deliver` | `entregar` | Dueño, encargado o atención de esa sede. Devolver únicamente estado y premio. |
 | `acciones.export` | `exportar` | Solo dueño con segundo factor reciente. Exportación desactivada hasta definir ámbito y conservación. |
 
-**Contenido de `datos` por operación.** Son contratos propuestos. Rechazar claves de autoridad, identificadores ajenos y cambios de tipo tras activar.
+**Contenido de `datos` por operación.** En AR02 la sede determina la zona, los privilegios del cuerpo se ignoran y una versión activada queda congelada. El resto del cuadro anticipa las ampliaciones.
 
 | Operación | Datos para el ensayo | Comprobación decisiva |
 |---|---|---|
-| `crear`, `guardar` | `tipo, titulo, locationId, zona, inicio, fin, bases, reglas`. Para promoción añadir `codigo`. Para premios añadir `premio, unidades, suplentes, plazoHoras`. | La creación devuelve ID y revisión. Una edición requiere la revisión leída. Borrador incompleto permitido, activación incompleta rechazada. |
+| `crear`, `guardar` | `tipo, titulo, locationId, zona, inicio, fin, bases, reglas`. Para promoción añadir `codigo`. Para premios añadir `premio, unidades, suplentes, plazoHoras`. En concursos añadir `criterios`. | La creación devuelve ID y revisión. Una edición requiere la revisión leída. Borrador incompleto permitido, activación incompleta rechazada. |
 | `comprobarCupon`, `activar` | Código normalizado y revisión publicada cuando proceda. La versión de las bases la fija el servidor al activar. | El cupón debe pertenecer a la carta de ese local y seguir vigente durante todo el periodo anunciado. |
 | `importar`, `moderar` | `loteId, pagina, filas, ultima` o `entradaId, decision, motivo`. | No duplicar páginas. Comprobar continuidad, total y ausencia de errores antes de marcar completo. El operador no altera el contenido original de la entrada. |
 | `cerrar`, `resolver` | Sin lista ni ganador en la solicitud. Para un empate de jurado solo se admite el desempate motivado y restringido a las candidaturas empatadas. | La hora de base de datos cierra las altas. Si quedan revisiones, denegar la congelación hasta resolverlas. Reservar `cerrar` y `resolver` a sus transacciones, sin editar después la lista. |
@@ -417,21 +436,48 @@ Cada ficha comparte los contratos y límites del apartado 9 y las pruebas del ap
 
 ### AR01 Abrir Acciones sin alterar el calendario
 
-**Dónde intervenir.** Crear `studio-acciones.mjs` con `mount({token, projectId})`. En [restaurant-cloud-preview.js](../restaurant-cloud-preview.js#L423-L440) aprovechar el contexto de sesión y en [class4-runtime-guard.js](../class4-runtime-guard.js#L866-L876) la disponibilidad de redes. Coordinar ambos con una función compartida que monte una sola vez cuando estén listos. No exponer el token en el DOM.
+**Implementada y ensayada en [#425](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/425).** De R01 (MIT) conservamos la separación entre abrir una herramienta y autorizar las operaciones. Código propio. La puerta de entrada y la gestión de permisos se comprueban por separado.
 
-**Pasos.** Añadir `ACCIONES_TEST` a [server/encendido.mjs](../server/encendido.mjs#L10-L43) y responder a `acciones-status` antes de la ruta por defecto. Con redes y acciones habilitadas registrar botón y panel `data-panel="acciones"` como [el editor](../publicar-redes-studio.js#L197-L207). Añadir en [studio-orden-datos.js](../studio-orden-datos.js#L34-L36) una ficha `acciones`, zona `clientes`, `tab:'Acciones'`, `con:'redes'`. Verificar [casa, hay y familia](../studio-orden.js#L48-L57). Primera vista vacía con «Nueva acción». Usar el recurso visual ya registrado para redes (`foto:'redes'`), texto traducido mediante `RestaurantIdiomas` y los estilos actuales del Studio.
-
-**Prueba de aceptación.** Con redes apagadas, sesión ausente o fallo de estado, no aparece una sección huérfana. Con ambos módulos, abrir dos veces crea un solo panel. Verificar calendario y vídeos con el nuevo módulo apagado.
+1. [El cargador de redes](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/class4-runtime-guard.js#L866-L876) ya pide el estado al abrir Studio. Se mantiene intacto. [El calendario](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/publicar-redes-studio.js#L197-L210) emite `restaurant:redes-lista` cuando el panel existe. Así se cubre también la instalación diferida.
+2. [La vista privada](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/restaurant-cloud-preview.js#L431-L444) comprueba si el panel ya está listo o escucha el evento una vez. Pasa `token` y `projectId` a [mount](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/studio-acciones.mjs). No se escribe la sesión en la página.
+3. [Encendido](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/server/encendido.mjs) y [HTTP](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/server/commerce-http.mjs#L72-L88) exigen redes y acciones en el mismo restaurante. [El catálogo](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/studio-orden-datos.js#L34-L37) agrupa Acciones con Calendario mediante `con:'redes'`. [La navegación clásica](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/class51-studio-nav-groups.js#L26) también la reconoce.
+4. [Prueba del panel](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/tests/acciones-e2e.mjs) y [prueba del servidor](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f/tests/encendido-por-local.mjs) cubren fallo, apagado, sesión ausente, doble montaje y prefijo desconocido. Con AR02 además se exige una primera lectura autorizada. Si falla, la pestaña queda oculta.
 
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR02 Guardar una acción y aislar cada restaurante
 
-**Dónde intervenir.** Crear los tres archivos del contrato del apartado 9 y `acciones-api.mjs` para agrupar las llamadas. Modificar [server/commerce-http.mjs](../server/commerce-http.mjs#L208-L228) y [commerce/access.mjs](../commerce/access.mjs#L8-L18).
+**Implementada y ensayada en [#426](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/426).** R01 separa permisos y R02 asocia una acción a su responsable. R02 tiene licencia sin verificar. Se reimplementó la idea sin incorporar código externo. La identidad procede de la sesión verificada.
 
-**Pasos.** Primero escribir `validarAccion(datos, ahora)` y `estadoEfectivo(accion, ahora)`. Después implementar `crear`, `listar`, `ver`, `guardar`, `activar`, `cancelar` y `archivar`. Validar sede, título, tiempos, tipo y requisitos específicos al activar. Usar control de revisión en cada escritura. En SQL habilitar seguridad por filas, revocar lectura directa de anónimo y autenticado y limitar las RPC al servicio. Bloquear la fila de la acción al modificarla. Usar el mismo orden de bloqueo en todas las operaciones.
+| Paso | Archivo | Qué ocurre |
+|---|---|---|
+| 1. Abrir y editar | [studio-acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/studio-acciones.mjs) | `mount` pide la primera página. `editor` muestra lista y formulario en español e inglés. Seleccionar sede y tipo, escribir título y guardar. Los cambios sin guardar sobreviven al cambio de pestaña dentro de la página. |
+| 2. Enviar | [acciones-api.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/acciones-api.mjs) | POST privado con Bearer. La misma operación pendiente conserva la clave en memoria al reintentar sin cambios. Si hay un 503, reintentar antes de recargar. Si ya se cerró la página, consultar la lista antes de crear otra vez. |
+| 3. Autorizar | [HTTP](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/server/commerce-http.mjs#L217-L231), [permisos](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/commerce/access.mjs#L8-L16) y [servicio](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/server/acciones.mjs) | `staff_actor` determina roles. `quotes_context` aporta carta y sedes. Editor lee y guarda. Dueño y encargado también activan, cancelan y archivan. Para editar se recupera la sede guardada. No se permite mover la acción. |
+| 4. Validar | [Modelo](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/commerce/acciones.mjs) | Al activar se relee el borrador. Inicio incluido y fin excluido con desplazamiento de la sede. Se exigen bases y reglas. Promoción necesita código único en la carta publicada y fechas compatibles. Premios requieren 1–1000 unidades, 0–1000 suplentes, 1–8760 horas de reclamación y descripción. Concurso exige criterios. |
+| 5. Confirmar | [SQL candidato](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/supabase/candidates/acciones.sql) | `acciones_studio` limita la consulta por restaurante y sede. Bloquea la clave de escritura y después la fila. Repetir la misma petición recupera la respuesta. Otra carga con esa clave o una revisión obsoleta devuelve 409. Registra eventos, operaciones y la versión de activación. RLS habilitada y ejecución reservada al servicio. |
 
-**Prueba de aceptación.** Crear en R1 con revisión 1. Guardar con revisión 1 devuelve 2. Una segunda edición con revisión 1 devuelve 409. R2 no puede leer ni cambiar el registro. La misma clave con idéntica petición devuelve el mismo ID. El prefijo desconocido no crea pedidos.
+**Ejemplo reproducible.** En el entorno ficticio, enviar este cuerpo a `POST /api/orders` con sesión del dueño. Para usarlo dentro de [la prueba](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/tests/acciones-pg.mjs) basta llamar a `post('crear',{datos,clave})` con los valores del ejemplo.
+
+```json
+{
+  "action": "acciones-studio",
+  "restaurantId": "11111111-2222-4333-8444-555555555555",
+  "op": "crear",
+  "clave": "ensayo-cena-001",
+  "datos": {
+    "locationId": "local-a", "tipo": "sorteo", "titulo": "Cena para dos",
+    "inicio": "2098-01-01T10:00+01:00", "fin": "2098-01-02T10:00+01:00",
+    "bases": "Mayores de edad", "reglas": "Una entrada por persona",
+    "premio": "Cena", "unidades": 1, "suplentes": 0, "plazoHoras": 48
+  }
+}
+```
+
+- **Crear y guardar.** Esperar 201 y conservar `accionId` y `revision:1`. Repetir sin cambios devuelve 200 y el mismo ID. Enviar `guardar` con ID, revisión 1, nueva clave y todos los datos editados. Esperar revisión 2. Otra escritura con revisión 1 y otra clave devuelve 409. Copiar el texto local antes de recargar la versión guardada.
+- **Consultar.** Usar `ver` con ID o `listar` sin ID. Cada página devuelve hasta 20 elementos. Reenviar `cursor` hasta recibir null. El mismo ID consultado en R2 devuelve 404.
+- **Gestionar.** Para `activar` enviar ID, revisión 2 y clave nueva. Esperar versión 3 y estado programada. Para `cancelar` enviar revisión 3 y `datos.motivo`. Para `archivar` usar revisión 4 tras cancelar. Usar una clave distinta por operación. Cada respuesta devuelve la revisión siguiente.
+- **Límite.** Activar en ensayo no publica anuncios, crea descuentos, recoge entradas ni elige ganadores. Antes de AR07 y AR10 ampliar las condiciones de cancelación y archivo para impedir que queden premios pendientes. No aplicar el SQL a una base compartida.
 
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
@@ -620,10 +666,35 @@ Cada ficha comparte los contratos y límites del apartado 9 y las pruebas del ap
 ### Primer ciclo para un junior o una IA
 
 1. Leer [DOCUMENTO-UNICO.md](DOCUMENTO-UNICO.md) y comprobar `git status --short --branch`, `git rev-parse HEAD` y la base de trabajo. Usar una rama de desarrollo aislada por pieza. Registrar qué símbolos han cambiado desde esta revisión. No editar las copias de REA.
-2. Para AR01, preparar primero el caso «sin pestaña» en [tests/encendido-por-local.mjs](../tests/encendido-por-local.mjs#L19-L34) y [tests/studio-orden-e2e.mjs](../tests/studio-orden-e2e.mjs). Ampliar el mapa `STATUS` y el censo de paneles. Añadir la respuesta de estado en el servidor y luego montar la UI. Al cambiar de pestaña y volver, el texto escrito debe seguir ahí.
-3. En los dobles de prueba usar `COMMERCE_ENABLED=1`, `ACCESOS_TEST=1`, `STUDIO_ORDEN_TEST=1`, `PUBLICAR_REDES_TEST=1` y el futuro `ACCIONES_TEST=1`. Repetir con cada dependencia ausente. El cargador de redes omite localhost. Usar el entorno interceptado de [tests/publicar-redes-e2e.mjs](../tests/publicar-redes-e2e.mjs#L14-L30), sin quitar la protección. No configurar variables reales de producción.
-4. En AR02, iniciar [pgSandbox](../tests/support/pg-sandbox.mjs#L21-L35). Tras cargar las migraciones existentes, leer explícitamente el SQL candidato con `readFile` y aplicarlo solo a la instancia de prueba con `db.exec`. El directorio de candidatos no se carga solo. Inyectar reloj, sesión y RPC ficticios antes de probar las rutas. Nunca usar claves reales. PGlite permite verificar invariantes y reintentos. Para afirmar concurrencia real, repetir la disputa en dos conexiones PostgreSQL aisladas de ensayo.
-5. Cada pieza añade sus casos al conjunto indicado abajo. Primero registrar el fallo, después el cambio mínimo, luego la regresión. Para una integración sin credenciales usar un proveedor simulado con éxito, denegación, repetición y espera agotada. El resultado queda «ensayado con simulador» hasta validación externa.
+2. [El entorno de prueba](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/tests/support/acciones.mjs) monta las migraciones existentes en PGlite, añade el candidato y crea dos restaurantes ficticios. [El ensayo de navegador](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/tests/acciones-e2e.mjs) carga redes manualmente porque el cargador omite localhost. Simula sesión y transporte, y ejecuta el manejador privado real sobre esa base.
+3. En ensayo se necesitan `COMMERCE_ENABLED=1`, `PUBLICAR_REDES_TEST=1`, `ACCIONES_TEST=1` y permisos sobre una sede publicada. La prueba los configura. Para apagar, retirar `ACCIONES_TEST` y quitar `acciones` de la lista del local. En producción las variables de ensayo se ignoran. No modificar la configuración real.
+
+### Ejecución verificada de AR01 y AR02
+
+Desde un directorio de ensayo vacío, con Node 24, instalar las dependencias en el directorio padre del clon. Si ya están instaladas, pasar a las pruebas.
+
+```bash
+npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3 pg@8.23.1
+./node_modules/.bin/playwright install chromium
+git clone --branch clientes/acciones-ar02 https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA.git food
+cd food
+node tests/acciones-modelo.mjs
+node tests/acciones-pg.mjs
+FOTOS=../capturas node --import ./tests/support/local-resources.mjs tests/acciones-e2e.mjs
+node tests/encendido-por-local.mjs servidor
+node --import ./tests/support/local-resources.mjs tests/studio-orden-e2e.mjs contrato
+COMO_SAFARI=1 node --import ./tests/support/local-resources.mjs tests/publicar-redes-e2e.mjs datos foto calendario guardado dormido
+```
+
+| Evidencia local | Resultado |
+|---|---|
+| [Modelo puro](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/tests/acciones-modelo.mjs) y [HTTP con PostgreSQL en memoria](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/tests/acciones-pg.mjs) | Pasaron los tres tipos, hora repetida e inexistente, cupón, permisos, RLS, aislamiento, versiones, reintentos, baja del editor y paginación. |
+| [Dos conexiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/9deb56c42f54ee7cc2005028e8732fe0f2694636/tests/acciones-concurrencia.mjs) | Con PostgreSQL 19 local, `initdb` y `pg_ctl` en PATH, ejecutar como usuario sin privilegios `node tests/acciones-concurrencia.mjs`. Con esquema mínimo y dueño simulado, se observó la espera real del segundo escritor, una creación con el mismo ID y una edición rechazada con 409. El servidor temporal usa socket privado y se elimina al terminar. |
+| Chromium del sistema y Playwright | Pasaron 320 px, teclado, cambio de idioma, movimiento reducido, escritorio, doble montaje y recorrido hasta archivo. Al perder la respuesta tras crear, el reintento dejó una sola fila. Un 409 conservó el texto local. |
+| Regresión | Pasaron encendido 13, contrato de navegación 3, redes 26, FS07 10, FS08 11, FS10 en memoria 10 y FS10 con PostgreSQL 15. El dominio ficticio de redes agotó el tiempo. La repetición por localhost con `COMO_SAFARI=1` pasó en Chromium. |
+| Pendiente | El CDN de Playwright devolvió HTTP 403 para WebKit. En un entorno con ese motor ejecutar `MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2e.mjs`. No se han verificado Safari, sesión real, base remota ni despliegue. |
+
+**Lectura REA del resultado.** El lote `lectura-ar` sobre 9deb56c4 procesó 11 archivos JavaScript con evidencia `ev_196773c29a88…`. Para repetir, aplicar el procedimiento de §8 a los archivos .js y .mjs cambiados entre a133b7ba y 9deb56c4, excluyendo tests. El SQL se comprobó aparte con los ensayos anteriores.
 
 ### Pruebas que se deben escribir o ampliar
 
@@ -637,7 +708,7 @@ Cada ficha comparte los contratos y límites del apartado 9 y las pruebas del ap
 | AR16–19 | Crear `tests/acciones-canales.mjs` con las respuestas simuladas de cada ficha. Fallar si se intenta contactar con una red real. Probar también retirada de permisos y cuentas de otro restaurante. |
 | AR20 | Repetir todos los grupos entregados en escritorio y móvil. Español e inglés, 320 y 390 px, teclado, foco visible, controles de 44 px, movimiento reducido, Chromium y WebKit. Verificar los estados vacío, cargando, fallo, sin permiso y con datos. |
 
-### Comandos para la futura fase de desarrollo
+### Regresiones y ampliaciones futuras
 
 Ejecutar desde la raíz de la **copia de ensayo** cuando el encargo permita ejecutar el proyecto. El entorno de CI de referencia prepara Playwright 1.55.0, GSAP 3.13.0 y PGlite 0.6.3 en [sellos.yml](../.github/workflows/sellos.yml#L63-L81). Usar recursos locales y datos ficticios. La auditoría documental no ejecutó estos comandos.
 
@@ -666,7 +737,7 @@ MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2
 
 | Síntoma | Primera comprobación |
 |---|---|
-| No aparece «Acciones» | Comprobar sesión de dueño, zona Clientes, `redes-status`, `acciones-status`, dominio de ensayo, botón registrado y visibilidad del panel. Si hay 503 revisar primero `prepare`. |
+| No aparece «Acciones» | Comprobar sesión de dueño, zona Clientes, `redes-status`, `acciones-status`, dominio de ensayo, botón registrado y visibilidad del panel. Si hay 503 revisar primero `prepare`, la RPC candidata y la respuesta a `listar` con una sede publicada. |
 | Se ve el descuento en la bolsa pero el total es otro | Inspeccionar sede, `coupon` de `create`, versión publicada, `detail.reason` y desglose devuelto. No forzar el importe desde el cliente. |
 | El sorteo no se puede resolver | Comprobar hora del servidor, versión, lotes incompletos, entradas en revisión y número de plazas. Si existe acta, recuperarla. No crear un segundo sorteo. |
 | Se perdió la confirmación de un envío o de un premio | Recuperar por clave y consultar estado persistido. Mantener el estado incierto hasta conciliarlo. No reenviar ni premiar a ciegas. |
@@ -675,4 +746,4 @@ MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2
 
 - **Puede avanzar en ensayo** el desarrollo con contratos y datos inventados, simuladores y SQL candidato en memoria. Si falta aprobación externa, conservar el adaptador simulado, registrar el bloqueo y seguir con otra ficha independiente.
 - **Antes de activar** revisar con el responsable las bases, privacidad, plazo de conservación, borrado y reclamaciones. Para C6 se mantiene la revisión de gestoría. Para C26 D se necesitan cuentas y permisos por plataforma. Los envíos comerciales masivos requieren además revisión de consentimiento y baja. Las reglas operativas de [Food Studio](DOCUMENTO-UNICO.md#L209-L223) siguen aplicándose a base de datos, producción, cobros y comunicaciones.
-- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». En este documento todas las AR están **diseñadas**.
+- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01 y AR02 están implementadas y ensayadas localmente. AR03–AR20 están diseñadas. Ninguna está verificada en producción.
