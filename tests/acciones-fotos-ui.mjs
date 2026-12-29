@@ -1,6 +1,7 @@
 // AR12 · Subir foto, revisar derechos, votar desde dos cuentas, retirar y ver la favorita. Imágenes dibujadas en la prueba.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
+import {createServer} from 'node:http';
 import {chromium,webkit} from 'playwright';
 import {startServer} from './static-server.mjs';
 import {entornoAcciones} from './support/acciones.mjs';
@@ -14,26 +15,32 @@ const {MOTOR,FOTOS}=process.env;
 const env=await entornoAcciones();
 const {R1,owner,post,http,quotes,sql,close}=env;
 process.env.ACCIONES_TEST=process.env.ACCIONES_FICHA_TEST=process.env.ACCIONES_PARTICIPAR_TEST=process.env.ACCIONES_FOTOS_TEST='1';
-const ALMACEN='https://almacen.invalid',almacen=almacenPrueba(ALMACEN);
+// Almacén por HTTP en este equipo: WebKit no entrega a Playwright el cuerpo de una subida interceptada.
+const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
+let almacen;
+const deposito=createServer(async(q,r)=>{
+  const url=ALMACEN+q.url,partes=[];
+  for await(const x of q)partes.push(x);
+  if(q.method==='OPTIONS')return r.writeHead(204,cors).end();
+  if(q.method==='PUT'){
+    almacen.recibir(url,new Uint8Array(Buffer.concat(partes)));
+    return r.writeHead(200,{...cors,'content-type':'application/json'}).end('{}');
+  }
+  const v=almacen.ver(url);
+  return v?r.writeHead(200,{...cors,'content-type':'image/jpeg'}).end(Buffer.from(v)):r.writeHead(404,cors).end();
+});
+await new Promise(ok=>deposito.listen(0,'127.0.0.1',ok));
+const ALMACEN='http://127.0.0.1:'+deposito.address().port;
+almacen=almacenPrueba(ALMACEN);
 setAlmacenFactory(()=>almacen);
 setUserResolver(async id=>id?{id:id.replace('Bearer ',''),email:'qa@example.invalid',emailVerified:true}:null);
 const {vencer}=prepararSorteo(env);
 const {server,url}=await startServer(0);
 const b=await (MOTOR==='webkit'?webkit:chromium).launch();
-const errors=[],cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
+const errors=[];
 const {studio,medir}=panelAcciones({b,url,R1,http,quotes,errors,FOTOS,prefijo:'fotos'});
-// Un fallo del almacén se simula aquí. Las fotos viajan del navegador a esta memoria y vuelven por un enlace firmado.
-const servir=(p,s={})=>p.route(ALMACEN+'/**',r=>{
-  const q=r.request();
-  if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:cors});
-  if(q.method()==='PUT'){
-    if(s.cortar){s.cortar=false;return r.abort()}
-    almacen.recibir(q.url(),new Uint8Array(q.postDataBuffer()));
-    return r.fulfill({status:200,headers:cors,json:{}});
-  }
-  const v=almacen.ver(q.url());
-  return v?r.fulfill({status:200,headers:cors,contentType:'image/jpeg',body:Buffer.from(v)}):r.fulfill({status:404,headers:cors});
-});
+// Corta una subida antes de que llegue al almacén.
+const cortable=(p,s)=>p.route(ALMACEN+'/subir/**',r=>s.cortar&&r.request().method()==='PUT'?(s.cortar=false,r.abort()):r.continue());
 try{
   // Tres escenas dibujadas: atardecer, mesa y farolillos.
   const lienzo=await b.newPage();
@@ -56,7 +63,6 @@ try{
   const {accionId}=await post('crear',{datos:{...datosSorteo,tipo:'concurso',titulo:'La mejor foto de la terraza',premio:'Cena para dos',suplentes:0,
     criterios:'Luz, encuadre y cercanía.',reglas:'Una foto hecha por ti en nuestra terraza.',ficha,jurado:{criterios:[{nombre:'Luz',peso:10}],miembros:[owner]}}});
   const jefe=await studio(owner);
-  await servir(jefe.p);
   await jefe.click('La mejor foto de la terraza · local-a · Concurso · Borrador');
   await jefe.p.locator('[name=formato]').selectOption('foto');
   await jefe.p.locator('[name=popular]').check();
@@ -73,7 +79,7 @@ try{
     p.setDefaultTimeout(7500);
     p.on('pageerror',e=>errors.push(e.message));
     if(quien)await p.addInitScript(q=>{if(!sessionStorage.getItem('rs-customer-session'))sessionStorage.setItem('rs-customer-session',q)},quien);
-    await servir(p,s);
+    await cortable(p,s);
     await p.route('**/api/**',async r=>{
       const body=r.request().postDataJSON(),auth=r.request().headers().authorization;
       const json=body.action==='acciones-ficha'||body.action==='acciones-galeria'?await quotes(body):await http(body,auth);
@@ -122,7 +128,7 @@ try{
       await box.getByText(/No se pudo confirmar/).waitFor();
       await box.getByRole('button',{name:'Reintentar envío'}).click();
     }else await box.getByRole('button',{name:'Enviar participación'}).click();
-    await box.getByText(/Participación registrada/).waitFor();
+    await box.getByText(/Participación registrada/).waitFor().catch(async e=>{throw Error(titulos[i]+': '+await box.innerText(),{cause:e})});
     await box.getByText(/se revisará antes de aparecer/).waitFor();
     assert.equal(await p.locator('#gallery img').count(),0,'pendiente: no se ve');
     await ctx.close();
@@ -229,4 +235,4 @@ try{
   await fin.ctx.close();
   assert.deepEqual(errors,[]);
   console.log('PASS AR12 · jurado con fotos, mención popular aparte, ES/EN y 320/390/1200');
-}finally{await b.close();server.close();await close()}
+}finally{await b.close();server.close();deposito.close();await close()}
