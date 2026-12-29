@@ -641,4 +641,6 @@ Para leer un archivo de otra rama: `git show origin/<rama>:docs/<archivo>`.
 
 ## Acciones · 29/12/2026
 
-[AR07 #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) · Ensayo con cuenta verificada, aceptación y justificante. REA y SCULPT de A03, R07 y R09 en [el maestro](ACCIONES-REDES.md). [Continuar por AR08](HANDOFF-ACCIONES-AR08.md). Sin autorización para fusionar.
+[AR07 #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) · Ensayo con cuenta verificada, aceptación y justificante. REA y SCULPT de A03, R07 y R09 en [el maestro](ACCIONES-REDES.md). [Relevo anterior](HANDOFF-ACCIONES-AR08.md).
+
+[AR08 · PR #432](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/432) · Importación privada y decisiones auditadas en ensayo. [Maestro](ACCIONES-REDES.md#ar08-revisar-entradas-e-importar-sin-perder-participantes). [Continuar por AR09](HANDOFF-ACCIONES-AR09.md). Sin autorización para fusionar.

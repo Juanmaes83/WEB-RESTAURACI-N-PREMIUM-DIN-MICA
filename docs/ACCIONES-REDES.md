@@ -1,14 +1,14 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
-[Relevo para continuar con AR08](HANDOFF-ACCIONES-AR08.md)
+[Relevo para continuar con AR09](HANDOFF-ACCIONES-AR09.md)
 
 **Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupón y preparar varias publicaciones con enlaces a las bases. Al abrir cada enlace, el visitante ve la oferta o premio, las condiciones y el plazo en la zona de la sede. El restaurante puede consultar cuántas veces se abrió cada enlace según su origen y finalidad.
 
-**Hasta dónde llega AR07.** La ficha admite participación verificada en ensayo, sin suscripción comercial. La elección de ganadores y el fallo del jurado corresponden a AR09 y AR11. La difusión sigue siendo manual.
+**Hasta dónde llega AR08.** El responsable puede importar un CSV autorizado, revisar formularios y comentarios y justificar decisiones. La ficha admite participación verificada en ensayo, sin suscripción comercial. La elección de ganadores y el fallo del jurado corresponden a AR09 y AR11. La difusión sigue siendo manual.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR07 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR08 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -18,9 +18,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Estado de entrega.** Siete de veinte fichas tienen implementación y pruebas locales. AR05 deja bloqueados los resultados hasta que exista una resolución. AR08–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
+**Estado de entrega.** Ocho de veinte fichas tienen implementación y pruebas locales. AR05 deja bloqueados los resultados hasta que exista una resolución. AR09–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-### Continuar desde AR08
+### Continuar desde AR09
 
 | Corte | Dónde está | Qué permite |
 |---|---|---|
@@ -31,8 +31,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | [AR05 · PR #429](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/429) | [clientes/acciones-ar05 · 5bcb79f8](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/5bcb79f836d35c237a2ec9ac3516ddcb80f1e831) sobre AR04 | Anuncio y recordatorio vinculados. Difusión manual con revisión. |
 | [AR06 · PR #430](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/430) | [clientes/acciones-ar06 · 6641d42e](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/6641d42e73878dbec1cc085ca9edd819f1d9c01b) sobre AR05 | Página de bases, enlace de anuncio o aviso, visitas por origen y QR opcional por mesa. |
 | [AR07 · PR #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) | [clientes/acciones-ar07](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/a3a41d23cd5e5f9d9d0218fee15b104f1a862724) | Participación verificada, justificante y reintento sin alta comercial |
+| [AR08 · PR #432](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/432) | [clientes/acciones-ar08 · 0991e947](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/0991e947accaf519eb7e7576f88c38a4c3ebed18) | Importación, revisión e historial por sede. |
 
-**Siguiente trabajo · AR08.** [Revisar entradas e importar sin perder participantes](HANDOFF-ACCIONES-AR08.md). Revisar las PR #425 a #431 antes de abrir otra rama.
+**Siguiente trabajo · AR09.** [Continuar por AR09](HANDOFF-ACCIONES-AR09.md). Revisar #425 a #432 antes de abrir otra rama.
 
 **Ficha pública en Chromium** · [320 px](acciones/ficha-320.png) · [390 px](acciones/ficha-390.png) · [1200 px](acciones/ficha-1200.png). Son ejemplos ficticios. El idioma cambia la interfaz y las fechas. Los textos del organizador se conservan en su idioma original.
 
@@ -300,7 +301,7 @@ La columna «Pieza» enlaza la implementación elegida. Para la función general
 
 ## 9. Contrato de implementación propuesto
 
-**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 a AR07 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
+**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 a AR08 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
 
 | Si te encargan… | Orden de lectura y trabajo | Resultado de ensayo |
 |---|---|---|
@@ -337,7 +338,7 @@ Para fechas de cupón respetar los días inclusivos de [checkPromo](../commerce/
 
 ### Contratos HTTP por fase
 
-AR01 entrega `acciones-status` y AR02 entrega `acciones-studio`. AR06 entrega la lectura pública `acciones-ficha`. AR07 incorpora la inscripción verificada con `acciones-participar` en ensayo.
+AR01 entrega `acciones-status` y AR02 entrega `acciones-studio`. AR06 entrega la lectura pública `acciones-ficha`. AR07 incorpora la inscripción verificada con `acciones-participar` en ensayo. AR08 incorpora `entradas`, `importar` y `moderar` en `acciones-studio`.
 
 Conservar [api/quotes.js](../api/quotes.js) y [api/orders.js](../api/orders.js). Ambas rutas usan POST y JSON. En [server/commerce-http.mjs](../server/commerce-http.mjs#L34-L60) se exige compra habilitada, restaurante permitido, almacenamiento y cuerpo de hasta 32 KiB. Despachar el prefijo reservado **antes** de [crear presupuestos por defecto](../server/commerce-http.mjs#L189-L190) y [crear pedidos](../server/commerce-http.mjs#L208-L250). Una operación desconocida del prefijo devuelve 422 sin tocar pedidos. No subir archivos ni listas grandes en ese cuerpo.
 
@@ -593,6 +594,34 @@ Con M03 y la ficha activos, en QR de mesa elige una acción como destino de **un
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR08 Revisar entradas e importar sin perder participantes
+
+**Implementada en ensayo.** [PR #432](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/432) sobre AR07 a3a41d23. [Código 0991e947](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/0991e947accaf519eb7e7576f88c38a4c3ebed18) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52612146139). Sin fusión ni migración compartida.
+
+**Cómo probar.** En Clientes → Publicar en redes → Acciones, abrir un sorteo o concurso activado en la sede y pulsar «Revisar participantes». Solo para responsables con `acciones.manage`. Abrir «Importar CSV autorizado». Usar únicamente archivos ficticios UTF-8 de una fuente por archivo, máximo 5000 filas y 5 MB. Se admiten campos entrecomillados. En este ejemplo indicar la palabra «cena», cero menciones y no admitir respuestas. La acción debe cubrir enero de 2025.
+
+```csv
+source,postId,commentId,authorId,occurredAt,text,alias,reply
+instagram,p,1,1,2025-01-15T12:00Z,Arroz,Ana,0
+instagram,p,2,1,2025-01-15T12:01Z,Cena,Ana,0
+instagram,p,3,1,2025-01-15T12:02Z,Cena,Ana,0
+instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
+```
+
+**Reglas.** Las dos últimas columnas son opcionales. Identificar la red en minúsculas y usar la hora ISO con zona. Usar reply=1 para respuestas. La primera página fija por acción y fuente la palabra, el mínimo de menciones distintas, la admisión de respuestas y los ID excluidos. Contrastar con las bases antes de enviar. Los alias no acreditan identidad. Si falta el ID, dejar el campo vacío. Un comentario elegible sin ID queda pendiente y no se puede aprobar solo por su alias. No se agrupa por IP ni se unen redes o formularios. Para revisar, elegir una decisión, explicar el motivo y guardar. Se conservan el original y todos los cambios. La vista muestra diez entradas por página y las diez últimas decisiones por entrada.
+
+**Contrato.** POST /api/orders, acción `acciones-studio`, operaciones `entradas`, `importar` y `moderar`. El servidor valida sesión, sede derivada de la acción, rol, versión y datos. El SQL bloquea la acción. Lotes privados con fecha, autor, reglas, total, contador y huellas de página. Para reanudar, volver a elegir el mismo fichero y opciones. Cada página lleva como máximo 100 filas y el cuerpo debe ocupar menos de 32 KiB. Mismo comentario por red, publicación e ID no suma y un contenido cambiado da conflicto. Si llega una fila anterior se recalcula por fecha, ID de comentario e ID de publicación. La exclusión motivada del primero promueve al siguiente válido. En formularios se mantiene una entrada por identidad aunque se rechace. El historial registra actor, hora, estado anterior, nuevo y motivo. Una decisión obsoleta devuelve 409. La vista privada `accion_revision` reúne las dos fuentes sin crear cuentas. `acciones_revisadas` falla con lotes incompletos o revisiones pendientes. No cierra ni sortea.
+
+**REA y SCULPT.** R03 746a57cb y R06 c89ce997 aportan separación de fuentes y límites de captura. R10 1eadbbde aporta recorrido completo por páginas. R04 0f49e7be y R11 2d35b5a3 inspiran el filtrado antes de agrupar. A04 7fb54005 aporta revisión humana y A07 11cf340e casos de limpieza. Referencias fijadas en §8. R04 es PolyForm Noncommercial, R06 declara MIT en su README. Sin licencia verificada para las otras cinco en esta revisión. Implementación original sin trasladar código, marcas, medios ni dependencias.
+
+**Pruebas locales.** En PGlite las cuatro filas producen dos válidas, un incumplimiento y una duplicada, también con las páginas en orden inverso. La reimportación conserva cuatro entradas. Se comprobaron conflictos de contenido, exclusiones, inicio incluido y fin excluido, CSV con comillas y saltos, bloqueo por revisión, dos restaurantes, dos sedes, editor, cuentas AR07, cancelación y apagado en producción. Se corrigió una ambigüedad SQL en el historial. El primer ensayo HTTP en producción aislada dio 503 por la puerta general. Se comprobó directamente el 404 del servicio. El primer montaje del panel usaba el controlador equivocado para el estado. Se corrigió para usar quotes. Chromium pasó el recorrido ES/EN con el módulo real y la sesión y el transporte interceptados.
+
+**Evidencias locales.** [320 px](acciones/ar08/entradas-320.png) · [390 px](acciones/ar08/entradas-390.png) · [1200 px](acciones/ar08/entradas-1200.png) · [Historial](acciones/ar08/historial.png) · [Vídeo ralentizado](acciones/ar08/revision.webm).
+
+**CI verificada.** Pasó [Acciones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52612146139), incluidas las regresiones de AR01–07, la apertura desde Studio completo, dos conexiones PostgreSQL (una observación al competir y 200/409 al moderar), Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52612146139/artifacts/18183925918) descargado y comprobado. [Captura WebKit](acciones/ar08/webkit-320.png). Las fechas se muestran según el navegador del revisor. La elegibilidad se calcula por instantes con zona. Consultar el [estado general del commit](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/432/checks) antes de integrar.
+
+**Rutas.** [commerce/acciones-reglas.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/commerce/acciones-reglas.mjs) · [studio-acciones-entradas.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/studio-acciones-entradas.mjs) · [tests/acciones-entradas.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/tests/acciones-entradas.mjs) · [tests/acciones-entradas-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/tests/acciones-entradas-ui.mjs) · [studio-acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/studio-acciones.mjs) · [server/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/server/acciones.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/supabase/candidates/acciones.sql) · [tests/acciones-e2e.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/tests/acciones-e2e.mjs) · [tests/acciones-concurrencia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/tests/acciones-concurrencia.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/0991e947accaf519eb7e7576f88c38a4c3ebed18/.github/workflows/acciones.yml).
+
+**Límites y apagado.** Candidato SQL solo en bases desechables. Requiere COMMERCE_ENABLED=1, PUBLICAR_REDES_TEST=1 y ACCIONES_TEST=1 fuera de producción. Quitar ACCIONES_TEST para desactivar AR08. Las páginas ya aceptadas persisten si falla la siguiente. No hay descarte de lotes incompletos desde el panel, corrección de identificadores ni conexión a redes. Juanma debe revisar bases, permiso de importación y conservación de originales antes de usar datos reales. No hay ganadores ni notificaciones.
 
 **Dónde intervenir.** Crear `commerce/acciones-reglas.mjs` con `evaluarEntradas` y `studio-acciones-entradas.mjs`. Añadir `moderar` e `importar` a `server/acciones.mjs`.
 
