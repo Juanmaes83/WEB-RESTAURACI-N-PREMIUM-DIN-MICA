@@ -146,13 +146,16 @@
     const d=c.id!=null?find(s,c.id):null,lang=obj(obj(s.extensions).i18n);
     /* las medidas guardadas son de la foto anterior */
     const resize=id=>{const m=obj(obj(s.seoGeo).media)[id];if(m){delete m.width;delete m.height}};
+    /* un ingrediente viejo en otro idioma es peligroso: se vacía y se ve el español (la misma regla que syncCopies en project-model.js) */
+    const stale=(id,f)=>{for(const [l,copy] of Object.entries(lang)){const n=obj(obj(copy).dishes)[id];if(l!=='es'&&n&&Object.hasOwn(n,f))n[f]=''}};
     const setOff=(id,on)=>{const o=at(s,'modules','order');o.unavailable=[...offList(s).filter(x=>x!==id),...(on?[id]:[])]};
     switch(c.k){
       case 'texto':{const [sec,key]=c.id.split('.');(sec==='brand'?at(s,'brand'):at(s,'content',sec))[key]=c.v;if(c.id==='brand.name'){if(s.brand.logoText)s.brand.logoText=c.v;s.name=c.v}
-        if(TEXTS[c.id][3])at(s,'extensions','i18n','es',sec)[key]=c.v;break}
+        if(TEXTS[c.id][3]){at(s,'extensions','i18n','es',sec)[key]=c.v}break}
       case 'color':at(s,'brand').accent=c.v;break;
       case 'plato.texto':{if(!d)return false;d[c.f]=c.v;const some=Object.values(lang).some(l=>obj(obj(l).dishes)[c.id]);
         if(some&&(c.f==='name'||c.f==='short'||Object.hasOwn(obj(obj(obj(lang.es).dishes)[c.id]),c.f)))at(s,'extensions','i18n','es','dishes',c.id)[c.f]=c.v;
+        if(c.f==='ingredients')stale(c.id,c.f);
         /* precio y alérgenos no se traducen: ninguna copia puede quedarse con el dato viejo */
         if(c.f==='price'||c.f==='allergens')for(const l of Object.values(lang)){const e=obj(obj(l).dishes)[c.id];if(e&&Object.hasOwn(e,c.f))e[c.f]=c.v}break}
       case 'plato.visible':if(!d)return false;d.enabled=c.v;break;
