@@ -38,7 +38,7 @@ Este es el orden.
 
 **10. El archivo de etiquetas.** [#393](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/393), **en `main` (`7334d7a9`)**, 137 de 137 comprobaciones en verde y Producción comprobada. La carta de vinos como un cajón de fichas: se pasan, se buscan y se piden. Sirve con seis vinos y con trescientos. Dormido con `ARCHIVO_ETIQUETAS_TEST`. Detalle en `docs/ARCHIVO-DE-ETIQUETAS.md`. Falta verlo en un móvil de verdad.
 
-**11. Mis fotos en todos los aparatos.** [#394](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/394). Las fotos del local, guardadas en su cuenta. Dormida con `FOTOS_NUBE_TEST`. Detalle en `docs/MIS-FOTOS.md`. Se fusiona en verde. **Para usarla de verdad hay que aplicar `supabase/candidates/restaurant_photos.sql`, con el permiso de Juan.**
+**11. Mis fotos en todos los aparatos.** [#394](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/394), **en `main` (`aab39721`)**, 123 de 123 comprobaciones en verde y Producción comprobada. Las fotos del local, guardadas en su cuenta. Dormida con `FOTOS_NUBE_TEST`. Detalle en `docs/MIS-FOTOS.md`. **Para usarla de verdad hay que aplicar `supabase/candidates/restaurant_photos.sql`, con el permiso de Juan.**
 
 **12. La tabla comparativa (M10).** Borrador en `docs/M10-COMPARATIVA-Y-OFERTA.md`. No se publica. Juan tiene que cerrar la oferta.
 
@@ -86,7 +86,9 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 9. Class 31 (la cinta): el parpadeo era real. Con cuatro platos o menos, hasta tres saltaban de sitio a la vista. Medido antes y después: de 3 a 0. Hecho, #392.
 10. M10: la tabla comparativa. Redactada en `docs/M10-COMPARATIVA-Y-OFERTA.md`. No se publica sin la oferta cerrada.
 11. GSAP servido desde casa en la web pública. Hecho, #392.
-12. Mis fotos v2: hecha, #394. Revisión visual de los motores: hecha, `docs/REVISION-VISUAL-29-12.md`. Ocho defectos, arreglados en una PR aparte que cambia la web pública y espera el sí de Juan.
+12. Mis fotos v2: hecha, #394. Revisión visual de los motores: hecha, `docs/REVISION-VISUAL-29-12.md`. Nueve defectos, arreglados en #395, que cambia la web pública y espera el sí de Juan.
+
+**La lista A está terminada**, salvo el punto 7, que espera un sí o un no de Juan. Todo lo que falta por mirar está junto en `revision.html`, en la rama `review/escaparates-todo`, que no se fusiona nunca.
 
 **B. Lo prepara Claude y necesita el permiso de Juan**
 
@@ -115,7 +117,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 - Los paneles del Studio con la sesión de un dueño, y permisos en dos dispositivos.
 - El lector de cartas con cartas reales.
 - La carta impresa en A4.
-- Con la máquina libre: `tests/the-table-e2e.mjs`, la prueba de Class 23 y `tests/class29-surface-swap-e2e.mjs`. Fallaron en local con la máquina cargada.
+- ~~Tres pruebas que fallaron con la máquina cargada~~ (The Table, Class 23 y Class 29): repetidas el 29/12 con la máquina libre. Pasan las tres; Class 23, 67 de 67.
 
 **E. Bloqueado o aparcado**
 
@@ -184,7 +186,8 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | N | Tu bodega, segunda parte | #391 | En `main`, dormida (`ec1b0f73`) |
 | O | GSAP en casa, licencias y la cinta sin parpadeo | #392 | Hecho. **Se nota en la web pública: espera el sí de Juan** |
 | P | El archivo de etiquetas | #393 | En `main`, dormido (`7334d7a9`) |
-| Q | Mis fotos en la cuenta y borrador de M10 | #394 | Hecho. Se fusiona dormido en verde |
+| Q | Mis fotos en la cuenta y borrador de M10 | #394 | En `main`, dormido (`aab39721`) |
+| R | Repaso visual: nueve defectos | #395 | Hecho. **Se nota en la web pública: espera el sí de Juan** |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
