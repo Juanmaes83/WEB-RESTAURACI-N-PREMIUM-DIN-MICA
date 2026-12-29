@@ -1,5 +1,7 @@
 # Relevo · 28/12/2026 · para seguir con otra cuenta de Claude o con Codex
 
+> **29/12: este relevo ya es historia.** El actual es [`HANDOFF-29-12.md`](HANDOFF-29-12.md).
+
 > **Lo último, 28/12 a las 22:10 UTC.** Empieza por el **punto 0 de [`PROMPT-MAESTRO-28-12.md`](PROMPT-MAESTRO-28-12.md)**: dice dónde se quedó todo y con qué órdenes se sigue. Si algo de aquí choca con ese documento, manda ese.
 
 > **Nota antigua del 28/12.** El lote B avanzó después de esta copia. Consultar el commit 1ee9375 de #372 antes de continuar. Cuerda parcial con pared fija, pinzas y recuperación. Chromium local 52/52. Pendiente incorporar esa revisión a C cuando proceda. El fallo remoto de class51-studio-nav en #371 no se reprodujo en B (42/42 en cada modo). Sin aprobación de Muse.
