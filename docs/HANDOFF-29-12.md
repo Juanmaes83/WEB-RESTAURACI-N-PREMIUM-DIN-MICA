@@ -9,7 +9,8 @@ Qué hemos hecho, cómo está todo hoy y qué falta para terminar el proyecto.
 ## 1. En un minuto
 
 - **Food Studio** crea la web, la carta, el QR, los pedidos, las reservas y el club de un restaurante. El local lo cambia todo desde su Studio.
-- **Todo lo hecho está subido.** 366 PR fusionadas y ninguna abierta antes de este documento.
+- **Relevo del 29/12, tarde:** desde ahora ejecuta la otra cuenta. **Empieza por el punto 10:** ahí están la cola y el texto para pegar.
+- **Todo lo hecho está subido.** Quedan dos PR abiertas, en borrador y de la otra cuenta: la #404 (envío de pedidos al TPV) y la #407 (un fallo de Mis fotos en Safari).
 - **Casi todo lo que se puede construir sin decisiones de Juan está construido.** Pero casi todo está dormido.
 - **Hoy no se puede vender.** Faltan nombre, legal, cobro real y un primer local.
 - **El encendido por local ya está construido (29/12, con el «Sí, empieza» de Juan).** Un módulo se enciende en Producción solo en el local que nombre la lista `MODULES_BY_RESTAURANT`. La lista está vacía: no hay nada encendido. En `main` desde #402 (`cff9bb93`). Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
@@ -134,7 +135,7 @@ Estas piezas no necesitan tablas nuevas, salvo la pizarra de Momentos (`restaura
 | Nº | Qué | Por qué | Necesita a Juan |
 |---|---|---|---|
 | 1 | **Encendido por local: construido** ([`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md)). Lista vacía | Queda quitar la palabra «ensayo» de la dirección en la tienda, los platos para montar y los alérgenos firmados, antes de venderlos | Su sí para encender cada módulo en cada local |
-| 2 | Base de ensayo: los cinco SQL que faltaban, **aplicados el 29/12** con el sí de Juan. Queda rehacer el de permisos por persona | Las piezas ya se pueden ensayar con datos ficticios. Aún no se han probado desde la web | Sí, permiso para el de permisos |
+| 2 | Base de ensayo: los cinco SQL que faltaban, **aplicados el 29/12** con el sí de Juan. Queda rehacer el de permisos por persona | Las piezas ya se pueden ensayar con datos ficticios. Ensayadas en una Preview el mismo día: ver 10.3 | Sí, permiso para el de permisos |
 | 3 | Pasar a migración de Producción cada SQL que se vaya a vender | Se hace módulo a módulo | Sí, permiso |
 | 4 | Conectar publicar y volver atrás (#196) | El piloto pide retirar un error en menos de un minuto | Sí, permiso |
 | 5 | Páginas legales y banner de cookies | Rellenar los datos, quitar «borrador» y separar la calculadora | Sí, datos |
@@ -267,13 +268,75 @@ Para dar **por terminada la primera versión**, propongo este listón: un local 
 9. Cada pieza: español e inglés, 320 px, teclado, sin movimiento, Chromium y motor de Safari.
 10. Al cerrar una pieza, actualizar el documento único y decir a Juan qué debe mirar.
 
-## 10. Para empezar en otra cuenta
+## 10. Relevo a la otra cuenta
 
-La instalación está en el punto 9 del [documento único](PROMPT-MAESTRO-28-12.md). Después, copia esto:
+Orden de Juan del 29/12: la otra cuenta sigue con todo lo que falta. La ventana anterior deja de construir.
+
+### 10.1 Qué hace falta en esa cuenta
+
+- El repositorio `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA` y `gh` con sesión. La instalación está en el punto 9 del [documento único](PROMPT-MAESTRO-28-12.md).
+- Las conexiones de Vercel y de Supabase, si va a ensayar. La de Supabase que se ha usado llega a la base de ensayo y a la de Atención 24/7, **no a Producción**.
+- Lo privado no está aquí: el documento de repositorios, el de trabajo común y las notas del canvas. Juan los comparte a mano.
+- Una sola ventana trabajando cada vez sobre las mismas piezas.
+
+### 10.2 La cola, en orden
+
+**A. Se puede hacer ya, dormido y en verde**
+
+| Orden | Qué | Terminado cuando |
+|---|---|---|
+| 1 | **#407 y después #404.** La #407 arregla un fallo de «Mis fotos» en Safari, que es donde se paró la #404. **Ojo:** también toca la biblioteca de fotos que ya se usa en Producción, así que necesita el sí de Juan. La #404 envía al TPV los pedidos de la web y ya usa `moduleOn`. Con la #407 en `main`, traer `main` a la #404 | Las dos en verde y en `main`, dormidas |
+| 2 | **Lo que falte del ensayo de los cinco módulos** (10.3) | Cada módulo, probado con la sesión de un dueño |
+| 3 | **Guardar las respuestas de Open Food Facts.** Su límite lo comparten todos los locales. El contacto de empresa que piden lo da Juan | Una segunda lectura del mismo código no sale a la red |
+| 4 | **Dominio propio de un local.** La página no sabe de qué local es, porque lo lee de la dirección | Un dominio de prueba abre su local sin nada en la dirección |
+| 5 | **Quitar «ensayo» de las direcciones** de la tienda, los platos para montar y los alérgenos firmados | El cliente no ve esa palabra y todo sigue dormido |
+| 6 | **Tarjeta de sellos**, encima de `reward_moves`. No crear otro libro de puntos | Dormida, con el canje comprobado en el servidor |
+| 7 | **Sorteo, ruleta y rasca y gana.** Primero el sorteo en el servidor; el dibujo no decide nada | Dormido. No se enciende sin la gestoría |
+| 8 | **Recordatorio de reserva**, sin enviar nada de verdad | Probado con un envío simulado |
+| 9 | tesseract.js servido desde casa | El lector de cartas no pide nada a jsDelivr |
+
+El 6 y el 7 salen del documento de repositorios de Juan. Código propio, no copiado. Antes de cada una, mirar qué existe.
+
+**B. Hay que preguntar a Juan antes**
+
+- Rehacer los permisos por persona en la base de ensayo. Preparado en `supabase/candidates/restaurant_project_roles_reviewed.up.sql`.
+- Aplicar en la base de ensayo la tabla de la #404, `pos_outbound.sql`.
+- Encender cualquier módulo en Producción, y en qué local.
+- Cualquier cambio en la web pública, como servir las letras desde casa.
+- Cualquier migración de Producción.
+
+**C. Espera un dato de Juan.** No se inventa ni se decide
+
+- Qué TPV y qué versión usan los dos locales, y su declaración de VeriFactu.
+- Cuentas de Apple y Google para Wallet, y las de WhatsApp e Instagram.
+- Nombre, dominio, datos legales, gestoría, oferta y Stripe real.
+- Imprenta y caja de desayuno, muro de reseñas y canvas de marketing.
+
+### 10.3 Ensayo de los cinco módulos, 29/12
+
+Hecho en una Preview, con los módulos encendidos por la lista en un solo local de ensayo. En otro local, los cinco salen apagados.
+
+| Módulo | Probado en la web, como cliente | Probado solo en la base | Falta |
+|---|---|---|---|
+| **Tu fiesta** | Carta, importe calculado por el servidor aunque se mande otro, sala pequeña rechazada, guardar y volver a ver. Otro local no lo ve | | Configurarla desde el Studio |
+| **El Libro de tu Celebración** | Código malo rechazado, código bueno abre, foto sin pase rechazada, portada en 390 px | Crear el libro como dueño. Otra persona no puede crear ni ver | Fotos de verdad y el panel del dueño |
+| **La entrada** | Reservar, ver la entrada, romperla y repetir sin cambios. Con otra clave o en otro local, no sale | | El otro modo, en el que romperla confirma la reserva, y el dibujo de la entrada en esa página |
+| **Pregúntale a tu restaurante** | Sin sesión, o con una falsa, cerrado | Guardar costes y leer, con cero ventas | Verlo con ventas y con la sesión del dueño |
+| **Mis fotos** | Encendido solo en su local | El dueño apunta, cambia y quita una foto con el archivo ya subido. Otra persona, no. Nadie la borra del todo | Subir una foto de verdad desde dos aparatos |
+
+- **No se ha entrado con la cuenta del dueño.** Los locales de ensayo son de una cuenta real de Juan. La parte del Studio la prueba Juan, o quien siga con Juan delante.
+- **Un aviso.** La primera llamada a `/api/pos` falló una vez: Vercel cortó el arranque de la función («Application initialization timed out»). Las siguientes respondieron bien. Un TPV real tiene que reintentar si le pasa. Conviene mirar cuánto tarda en arrancar.
+- Datos ficticios borrados. La variable `MODULES_BY_RESTAURANT` de esa rama está en `0`. Producción no se ha tocado.
+
+### 10.4 Texto para pegar en la otra cuenta
 
 > Continúas el desarrollo de Food Studio, de Juan. Háblale en español, con frases cortas. Sé crítico y honesto: no des por probado lo que no se ha probado.
 >
-> 1. Abre el repositorio `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`, rama `main`.
-> 2. Lee enteros `docs/HANDOFF-29-12.md` y `docs/PROMPT-MAESTRO-28-12.md`. Si chocan, manda el segundo.
-> 3. Mira en GitHub si hay PR abiertas y dile a Juan en diez líneas cómo está todo.
-> 4. El «encendido por local» ya está construido, con la lista vacía. No pongas nada en la lista sin su sí. Los cinco SQL de la base de ensayo ya están aplicados: toca ensayar esas piezas. Mientras contesta a lo pendiente, no toques Producción ni la web pública.
+> 1. Abre el repositorio `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`, rama `main`, al día.
+> 2. Lee enteros `docs/HANDOFF-29-12.md` y `docs/PROMPT-MAESTRO-28-12.md`. Si chocan, manda el segundo. Las reglas están en el punto 9 del primero.
+> 3. Mira en GitHub las PR abiertas y dile a Juan en diez líneas cómo está todo.
+> 4. Sigue la cola del punto 10.2, bloque A, por orden y de una en una. Una rama y una PR en borrador por pieza, dormida con su `X_TEST`. Tienes permiso para fusionar lo dormido cuando todas las comprobaciones estén en verde.
+> 5. Lo del bloque B, pregúntalo antes. Lo del bloque C, no lo decidas tú.
+> 6. No toques Producción, migraciones, secretos, cobros, envíos ni datos reales. No enciendas nada en `MODULES_BY_RESTAURANT` sin su sí.
+> 7. Después de cada fusión, comprueba que Producción sigue apagada y apúntalo en los documentos.
+> 8. Si algo te bloquea, anótalo y pasa a lo siguiente.
