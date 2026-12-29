@@ -1,6 +1,6 @@
 # El Studio por zonas (C22, fases 0 y 1)
 
-29/12/2026 · **Construido y dormido.** Lo enciende `STUDIO_ORDEN_TEST` en ensayo y la lista por local en Producción. Necesita `ACCESOS` encendido: es quien separa Pedidos, Reservas y Clientes. Sin él, sale el menú de siempre.
+29/12/2026 · **Fusionado y dormido** (#421, con el sí de Juan). Comprobado después: Producción publicada, sin errores y sin ningún módulo encendido. Lo enciende `STUDIO_ORDEN_TEST` en ensayo y la lista por local en Producción. Necesita `ACCESOS` encendido: es quien separa Pedidos, Reservas y Clientes. Sin él, sale el menú de siempre.
 
 El plan aprobado está en [`PLAN-STUDIO.md`](PLAN-STUDIO.md).
 
