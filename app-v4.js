@@ -5,7 +5,10 @@
      quien escriba esos textos —este archivo, el idioma, Class 06, un preset— actualiza la marca */
   (()=>{const g=document.querySelector('.hero-grid');if(!g)return;const ids=['hero-kicker','hero-line1','hero-line2','hero-body'];
     const sync=()=>{const empty=ids.every(i=>!document.getElementById(i)?.textContent.trim());if(empty)g.dataset.heroEmpty='1';else delete g.dataset.heroEmpty};
-    new MutationObserver(sync).observe(g,{childList:true,characterData:true,subtree:true});sync()})();
+    /* nombres largos: se mide la palabra más ancha y el título baja hasta que cabe en su columna (ver styles-v3.css) */
+    const h1=g.querySelector('h1'),lapiz=document.createElement('canvas').getContext('2d');
+    const mide=()=>{if(!h1||!lapiz)return;const s=getComputedStyle(h1);lapiz.font=`${s.fontWeight} 100px ${s.fontFamily}`;const an=(document.getElementById('hero-line1')?.textContent||'').trim().split(/\s+/).reduce((m,p)=>Math.max(m,lapiz.measureText(p).width/100-.035*p.length),0),v=an>.5?an.toFixed(2):'';if(h1.style.getPropertyValue('--hero-ancho')!==v)h1.style.setProperty('--hero-ancho',v||'1')};
+    new MutationObserver(()=>{sync();mide()}).observe(g,{childList:true,characterData:true,subtree:true});sync();mide();document.fonts?.ready?.then(mide);document.fonts?.addEventListener?.('loadingdone',mide)})();
   if(!window.RestaurantDefaults||!window.RestaurantStore){console.error('Class 04 dependencies missing');return;}
   if(window.gsap&&window.ScrollTrigger&&window.Observer&&window.Flip) gsap.registerPlugin(ScrollTrigger,Observer,Flip);
 

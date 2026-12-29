@@ -96,7 +96,7 @@ console.log('1 · Escritorio');
   ok(fellOk,'las gotas caen');
   /* caen sólo cuando la primera línea ya está revelada (la entrada la recorta de abajo arriba) */
   const shownAtFall=await page.evaluate(()=>{const cs=getComputedStyle(document.getElementById('hero-line1'));return {clip:cs.clipPath,op:cs.opacity}});
-  ok(!/inset\([^)]*[1-9]/.test(shownAtFall.clip),'cuando caen, la primera línea ya está entera',shownAtFall);
+  ok(!/inset\([^)]*(?<![-\d.])[1-9]/.test(shownAtFall.clip),'cuando caen, la primera línea ya está entera',shownAtFall);
   await page.waitForTimeout(3600);
   const after=await look(page);
   ok(after.drops.every(d=>d.anim==='hf-fall'&&/matrix\(1, 0, 0, 1,/.test(d.transform)||d.transform==='none'),'al terminar, las gotas quedan colgando a su largo',after.drops.map(d=>d.transform));

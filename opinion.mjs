@@ -51,13 +51,15 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   };
   const priv=h('button',{type:'button',class:'btn ghost'},'Escribir al restaurante en privado');
   priv.onclick=()=>{form.hidden=false;msg.focus()};
+  /* sin local y sin ficha de Google no hay nada que ofrecer: se dice, en vez de dejar la página a medias */
+  if(!rid&&!google){root.replaceChildren(h('h1',{},'Este enlace no es válido'),h('p',{},'Pide ayuda al personal del restaurante.'));return}
   root.replaceChildren(
     h('h1',{},'¿Qué tal en '+name+'?'),
     h('p',{},'Tu opinión nos ayuda a mejorar y ayuda a otras personas a elegir.'),
     h('div',{class:'choices'},
       google?h('a',{class:'btn primary',href:google,target:'_blank',rel:'noopener'},'Dejar una reseña en Google'):null,
       rid?priv:null),
-    rid?form:null,status,
+    ...(rid?[form]:[]),status,
     h('p',{class:'note'},'Puedes hacer una cosa, la otra o ninguna. No hay premios ni descuentos por opinar.'));
   if(rid)quickEnabled({rid,fetchImpl}).then(on=>{
     if(!on||quick)return;

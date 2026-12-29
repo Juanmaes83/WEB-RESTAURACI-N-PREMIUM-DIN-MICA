@@ -32,7 +32,7 @@
      aria-label y el resto de la sección entra con un Soft Rise corto. Con otro estilo, o con movimiento
      reducido, el titular vuelve a ser texto normal. */
   const WORD_TITLES={philosophy:'#philosophy-title',origin:'#origin-title',atmosphere:'#atmosphere-title',chef:'#chef-title',visit:'#visit-title'};
-  function wordStyles(){if(document.getElementById('motion-words-styles'))return;const s=document.createElement('style');s.id='motion-words-styles';s.textContent='.word-rise{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.14em .03em;margin:-.14em -.03em}.word-rise-inner{display:inline-block;will-change:transform}';document.head.appendChild(s)}
+  function wordStyles(){if(document.getElementById('motion-words-styles'))return;const s=document.createElement('style');s.id='motion-words-styles';s.textContent='.word-rise{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.18em .06em .34em;margin:-.18em -.06em -.34em}.word-rise-inner{display:inline-block;will-change:transform}';document.head.appendChild(s)}
   function splitWords(el){
     const text=el.textContent;
     if(el.dataset.wordsSplit===text&&el.querySelector('.word-rise-inner'))return [...el.querySelectorAll('.word-rise-inner')];
@@ -45,7 +45,7 @@
     const title=$(WORD_TITLES[key]);if(!title)return false;
     const words=splitWords(title),rest=els.filter(e=>e!==title);
     gsap.killTweensOf(words);gsap.set(title,{opacity:1,x:0,y:0,scale:1,clipPath:'none'});
-    gsap.fromTo(words,{yPercent:118,rotate:short?0:3,opacity:0},{yPercent:0,rotate:0,opacity:1,duration:short?.66:1,stagger:short?.05:.085,ease:'power4.out',overwrite:true});
+    gsap.fromTo(words,{yPercent:140,rotate:short?0:3,opacity:0},{yPercent:0,rotate:0,opacity:1,duration:short?.66:1,stagger:short?.05:.085,ease:'power4.out',overwrite:true});
     if(rest.length)gsap.fromTo(rest,{opacity:0,y:short?14:26},{opacity:1,x:0,y:0,duration:dur,stagger,delay:short?.12:.22,ease:'power3.out',overwrite:true});
     return true;
   }
@@ -84,12 +84,13 @@
     if(preset==='rays'&&animateRays(key,els,short,dur,stagger))return;
     let from={opacity:0,y:short?18:34};
     if(preset==='reduced')from={opacity:0};
-    else if(preset==='mask')from={opacity:0,y:short?16:28,clipPath:'inset(0 0 100% 0)'};
+    /* la máscara termina por fuera de la letra: con líneas tan juntas, si acaba en el borde corta la g y la p */
+    else if(preset==='mask')from={opacity:0,y:short?16:28,clipPath:'inset(-20% -6% 100% -6%)'};
     else if(preset==='editorial')from={opacity:0,x:short?12:28,y:8};
-    else if(preset==='line')from={opacity:0,y:short?22:46,clipPath:'inset(0 0 100% 0)'};
-    else if(preset==='cinematic')from={opacity:0,y:short?20:38,scale:.985,clipPath:'inset(0 0 24% 0)'};
+    else if(preset==='line')from={opacity:0,y:short?22:46,clipPath:'inset(-20% -6% 100% -6%)'};
+    else if(preset==='cinematic')from={opacity:0,y:short?20:38,scale:.985,clipPath:'inset(-20% -6% 24% -6%)'};
     else if(preset==='rise')from={opacity:0,y:short?24:52};
-    gsap.fromTo(els,from,{opacity:1,x:0,y:0,scale:1,clipPath:'inset(0 0 0% 0)',duration:preset==='reduced' ? .35 : dur,stagger,ease:preset==='cinematic'?'power4.out':'power3.out',overwrite:true});
+    gsap.fromTo(els,from,{opacity:1,x:0,y:0,scale:1,clipPath:'inset(-20% -6% -40% -6%)',duration:preset==='reduced' ? .35 : dur,stagger,ease:preset==='cinematic'?'power4.out':'power3.out',overwrite:true});
   }
 
   function animateMedia(key){
