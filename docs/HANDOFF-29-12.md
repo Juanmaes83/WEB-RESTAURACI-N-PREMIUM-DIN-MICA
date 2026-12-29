@@ -63,10 +63,10 @@ La columna «Base» dice si su tabla o función ya está en la base de **ensayo*
 | Equipo y permisos | `EQUIPO_TEST` | `restaurant_project_roles_reviewed` | Versión del 21/12, sin la regla nueva de nombres de foto |
 | Studio móvil | `STUDIO_MOVIL_TEST` | `restaurant_mobile_studio` | Sí |
 | Tu bodega desde el móvil | `BODEGA_MOVIL_TEST`, y el del Studio móvil | No necesita más | — |
-| Pregúntale a tu restaurante | `INSIGHTS_TEST` | `owner_insights` | **No** |
-| Celebraciones y Tu fiesta | `CELEBRACIONES_TEST` | `restaurant_celebrations` y `restaurant_party_quotes` | **No** |
-| La entrada, cuando se guarda como resguardo | `ENTRADA_CUERDA_TEST` | `restaurant_ticket` | **No** |
-| Mis fotos en la cuenta | `FOTOS_NUBE_TEST` | `restaurant_photos` | **No** |
+| Pregúntale a tu restaurante | `INSIGHTS_TEST` | `owner_insights` | Sí, desde el 29/12 |
+| Celebraciones y Tu fiesta | `CELEBRACIONES_TEST` | `restaurant_celebrations` y `restaurant_party_quotes` | Sí, desde el 29/12 |
+| La entrada, cuando se guarda como resguardo | `ENTRADA_CUERDA_TEST` | `restaurant_ticket` | Sí, desde el 29/12 |
+| Mis fotos en la cuenta | `FOTOS_NUBE_TEST` | `restaurant_photos` | Sí, desde el 29/12 |
 | Respuestas con datos publicados (M12) | `ATENCION_RESPUESTAS_TEST` | No necesita | — |
 | Unión con Atención 24/7 | `ATTENTION_SYNC_TEST` | `attention_sync` | Sí |
 | Servicios «En desarrollo» | `SERVICIOS_TEST` | `food_studio_service_demand` | Sí |
@@ -134,7 +134,7 @@ Estas piezas no necesitan tablas nuevas, salvo la pizarra de Momentos (`restaura
 | Nº | Qué | Por qué | Necesita a Juan |
 |---|---|---|---|
 | 1 | **Encendido por local: construido** ([`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md)). Lista vacía | Queda quitar la palabra «ensayo» de la dirección en la tienda, los platos para montar y los alérgenos firmados, antes de venderlos | Su sí para encender cada módulo en cada local |
-| 2 | Base de ensayo: aplicar los cinco SQL que faltan y rehacer el de permisos | Hoy esas piezas no se pueden probar con datos | Sí, permiso |
+| 2 | Base de ensayo: los cinco SQL que faltaban, **aplicados el 29/12** con el sí de Juan. Queda rehacer el de permisos por persona | Las piezas ya se pueden ensayar con datos ficticios. Aún no se han probado desde la web | Sí, permiso para el de permisos |
 | 3 | Pasar a migración de Producción cada SQL que se vaya a vender | Se hace módulo a módulo | Sí, permiso |
 | 4 | Conectar publicar y volver atrás (#196) | El piloto pide retirar un error en menos de un minuto | Sí, permiso |
 | 5 | Páginas legales y banner de cookies | Rellenar los datos, quitar «borrador» y separar la calculadora | Sí, datos |
@@ -147,7 +147,20 @@ Estas piezas no necesitan tablas nuevas, salvo la pizarra de Momentos (`restaura
 | 12 | Letras servidas desde casa | Google Fonts recibe la dirección del visitante. Conviene cerrarlo antes de publicar lo legal | Sí, cambia la web pública |
 | 13 | Bajar el gasto de comprobaciones y ordenar ramas viejas | Propuesta en [`DEUDA-26-12.md`](DEUDA-26-12.md) | Sí, OK |
 
-El primero está hecho. **Lo siguiente que recomiendo es el 2**, y necesita su permiso.
+El primero está hecho, y del segundo solo queda el de permisos.
+
+**Del documento de repositorios de Juan (36 enlaces y 67 copias, revisados el 29/12).** Está evaluado, no construido:
+
+| Tema | Cómo está |
+|---|---|
+| VeriFactu | Food Studio no emite facturas. Se eligió conectar con el TPV adaptado del local. No hay ninguno real conectado |
+| TPV | Devoluciones (#401) y parejas de productos (#403), en `main`. Envío de pedidos web (#404), en borrador. Todo con datos ficticios |
+| Factura o tique de lo pagado en la web | Sin resolver si el local no tiene un TPV que lo reciba |
+| Bodega desde el móvil | Construida y dormida. Falta probarla con unas 30 botellas, un iPhone y un Android |
+| Tarjeta de sellos, sorteo, ruleta y rasca y gana | Sin empezar. El libro de puntos ya existe |
+| Apple y Google Wallet | Sin empezar. Hacen falta las cuentas de Juan |
+| Señal por no presentarse | Reglas hechas y cobro simulado. Faltan el cobro real y el recordatorio |
+| Open Food Facts | En uso para la bodega. Falta guardar las respuestas: su límite lo comparten todos los locales |
 
 ### 5.2 Lo que solo puede hacer Juan
 
@@ -263,4 +276,4 @@ La instalación está en el punto 9 del [documento único](PROMPT-MAESTRO-28-12.
 > 1. Abre el repositorio `Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA`, rama `main`.
 > 2. Lee enteros `docs/HANDOFF-29-12.md` y `docs/PROMPT-MAESTRO-28-12.md`. Si chocan, manda el segundo.
 > 3. Mira en GitHub si hay PR abiertas y dile a Juan en diez líneas cómo está todo.
-> 4. El «encendido por local» ya está construido, con la lista vacía. No pongas nada en la lista sin su sí. Pregúntale por la base de ensayo (punto 5.1, número 2). Mientras contesta, no toques Producción ni la web pública.
+> 4. El «encendido por local» ya está construido, con la lista vacía. No pongas nada en la lista sin su sí. Los cinco SQL de la base de ensayo ya están aplicados: toca ensayar esas piezas. Mientras contesta a lo pendiente, no toques Producción ni la web pública.
