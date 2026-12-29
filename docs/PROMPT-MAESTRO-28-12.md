@@ -71,7 +71,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 2. La caja (#379): hecha y en `main`, dormida.
 3. Monta tu bol (3.4): **en `main`**, #387, dormido.
 4. La carta a pantalla completa (3.5): **en `main`**, #388, dormida.
-5. Mejoras de la visita al local (3.6): hecha «La casa abierta», #389. Se fusiona en verde.
+5. Mejoras de la visita al local (3.6): hecha «La casa abierta», **en `main`**, #389, dormida.
 6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos.
 7. Cajas: PDF para la imprenta y caja de desayuno. **Parado:** la auditoría del 29/12 pide que Juan confirme si se reabre.
 8. Vídeos para Juan de El tocadiscos, las texturas, las cajas, la bodega, El pasillo y la hamburguesa.
@@ -171,7 +171,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | I | La hamburguesa al scroll | #386 | En `main` (`87d0b516`), dormida |
 | J | Monta tu bol | #387 | En `main` (`157ba885`), dormido |
 | K | La carta a pantalla completa | #388 | En `main` (`c563584e`), dormida |
-| L | La casa abierta | #389 | Hecha. Se fusiona dormida en verde |
+| L | La casa abierta | #389 | En `main`, dormida (`ea94a184`) |
 | M | Atelier, piel de la Carta Viva | #390 | Hecha. Se fusiona dormida en verde |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.

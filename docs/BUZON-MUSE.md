@@ -258,7 +258,7 @@ Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fu
 |---|---|---|
 | 1 | Cerrar #386 y #379 | #386 **fusionada dormida** (`87d0b516`). #379 **fusionada dormida** (`956b9f5f`), 118 de 118 en verde. Producción comprobada tras cada una: portada 200, las dos piezas apagadas (503) y sus páginas de ensayo con `noindex`. Variables de Preview a 0 |
 | 2 | Muro de reseñas en la web | **Saltado.** Juan lo dejó en la lista de lo que hay que preguntarle antes de empezar |
-| 3 | Visita al local como recorrido, sala a sala | Construida: «La casa abierta», #389. Va antes de la visita (Class 43) y usa sus fotos, sin duplicarla |
+| 3 | Visita al local como recorrido, sala a sala | «La casa abierta», #389 **fusionada dormida** (`ea94a184`), 133 de 133 en verde. Va antes de la visita (Class 43) y usa sus fotos, sin duplicarla. Producción comprobada: portada 200, la pieza apagada (503) y su ensayo con `noindex`. Variable de Preview a 0. Antes hubo dos fallos en GitHub: faltaba un archivo de procedencia y una medida de color de la prueba era demasiado fina |
 | 4 | Galería museo, Atelier y Origen Premium | La galería museo ya existe: es El pasillo de los recuerdos (#385), hecho a partir de `ghost-gallery`. Atelier: hecho, #390. **Origen Premium, saltado:** sin datos reales de un local (productor, zona, lote) habría que inventarlos |
 | 5 | Monta tu bol, sobre M13 | #387 **fusionada dormida** (`157ba885`), 118 de 118 en verde. Producción comprobada: portada 200, el bol apagado (503) y su ensayo con `noindex`. Variable de Preview a 0 |
 | 6 | Barritas, casa de té y salsa picante | En cola: se estudia si encajan |
