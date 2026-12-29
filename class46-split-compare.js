@@ -53,7 +53,7 @@
     stage.append(B,A,line);
     anchor.after(sec);
     els={stage,A,B,line,imgA:A.querySelector('.sc-img'),imgB:B.querySelector('.sc-img')};
-    bindLine();layout();root.dataset.splitCompare='ready';kick();
+    bindLine();layout();vigila();root.dataset.splitCompare='ready';kick();
   }
   function bindLine(){
     const {line,stage}=els;
@@ -73,6 +73,9 @@
     const p=Math.max(0,Math.min(1,-r.top/span)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     return START+(END-START)*e;
   }
+  /* la letra, el estilo o la foto pueden llegar después de montar: si cambia un tamaño, se vuelve a medir */
+  let ojo=null;
+  function vigila(){ojo?.disconnect();ojo=null;if(typeof ResizeObserver!=='function')return;ojo=new ResizeObserver(()=>{if(sec?.isConnected)layout()});[els.stage,els.imgA,els.imgB,...[els.A,els.B].map(s=>s.querySelector('.sc-copy'))].forEach(n=>n&&ojo.observe(n,{box:'border-box'}))}
   function layout(){if(!sec)return;sec.classList.toggle('is-vertical',vertical());sec.classList.toggle('is-reduced',reduced.matches);const alto=els.stage.clientHeight;els.hueco=vertical()&&alto?[els.A,els.B].map((s,i)=>(s.querySelector('.sc-copy').offsetHeight+18+(i?els.imgB:els.imgA).offsetHeight/2)/alto*100):null;paint()}
   function paint(){
     if(!sec)return;

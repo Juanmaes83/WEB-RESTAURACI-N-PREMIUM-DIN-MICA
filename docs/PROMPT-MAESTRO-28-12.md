@@ -188,7 +188,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | P | El archivo de etiquetas | #393 | En `main`, dormido (`7334d7a9`) |
 | Q | Mis fotos en la cuenta y borrador de M10 | #394 | En `main`, dormido (`aab39721`) |
 | R | Repaso visual: nueve defectos | #395 | En `main` y en la web pública (`eff90292`), con el OK de Juan |
-| S | La tilde del título no pisa la línea de arriba | #397 | Hecho. **Se nota en la web pública: espera el sí de Juan** |
+| S | Dos remates de #395: la tilde del título no pisa la línea de arriba, y el comparador vuelve a medir si la letra llega tarde | #397 | Hecho. **Se nota en la web pública: espera el sí de Juan** |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
