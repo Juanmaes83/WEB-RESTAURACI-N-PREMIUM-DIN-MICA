@@ -58,12 +58,19 @@
   let base=null;const abrir=()=>base??=new Promise((ok,no)=>{const r=root.indexedDB.open('food-studio-redes',1);r.onupgradeneeded=()=>{r.result.createObjectStore('publicaciones',{keyPath:'id'}).createIndex('local','local');r.result.createObjectStore('archivos')};r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();base=null};ok(r.result)};r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('bloqueada'))}).catch(e=>{base=null;throw e});
   const con=async(donde,modo,f)=>{const b=await abrir();return new Promise((ok,no)=>{const x=b.transaction(donde,modo),r=f(...[donde].flat().map(k=>x.objectStore(k)));x.oncomplete=()=>ok(r?.result);x.onerror=x.onabort=()=>no(x.error||new Error('guardar'))})};
   const local=()=>root.RestaurantLocal?.id?.()||'sin-local';
-  const lista=async()=>((await con('publicaciones','readonly',s=>s.index('local').getAll(local())))||[]).sort((a,b)=>(a.dia||'9')<(b.dia||'9')?-1:(a.dia||'9')>(b.dia||'9')?1:(a.hora||'')<(b.hora||'')?-1:(a.hora||'')>(b.hora||'')?1:a.creada-b.creada);
-  const guarda=async p=>{const {archivo,...x}=p;x.local||=local();x.cambiada=Date.now();await con('publicaciones','readwrite',s=>s.put(x));return x};
+  /* lo que se está escribiendo se apunta al momento y sin esperas: si la pestaña se cierra antes de llegar a la base, al volver sigue ahí.
+     Sin la miniatura, que pesa. Se borra en cuanto la base tiene eso mismo */
+  const NOTA='food-studio-redes:',nota=id=>{try{return root.localStorage.getItem(NOTA+id)}catch{return null}},tira=(id,v)=>{try{if(v===undefined||nota(id)===v)root.localStorage.removeItem(NOTA+id)}catch{}};
+  const apunta=p=>{const {archivo,mini,...x}=p;x.local||=local();x.cambiada=Date.now();try{root.localStorage.setItem(NOTA+p.id,JSON.stringify(x));return true}catch{return false}};
+  async function recupera(L){let K=[];try{K=Object.keys(root.localStorage).filter(k=>k.startsWith(NOTA))}catch{}
+    for(const k of K){const id=k.slice(NOTA.length),v=nota(id);let x=null;try{x=JSON.parse(v)}catch{}if(!x||x.id!==id){tira(id,v);continue}if(x.local!==local())continue;const i=L.findIndex(q=>q.id===id);if(i>=0&&L[i].cambiada>x.cambiada){tira(id,v);continue}
+      const q=i<0?{mini:'',...x}:{...L[i],...x};if(i<0)L.push(q);else L[i]=q;try{await guarda(q)}catch(e){console.error('[redes]',e)}}return L}
+  const lista=async()=>(await recupera((await con('publicaciones','readonly',s=>s.index('local').getAll(local())))||[])).sort((a,b)=>(a.dia||'9')<(b.dia||'9')?-1:(a.dia||'9')>(b.dia||'9')?1:(a.hora||'')<(b.hora||'')?-1:(a.hora||'')>(b.hora||'')?1:a.creada-b.creada);
+  const guarda=async p=>{const {archivo,...x}=p,v=nota(p.id);x.local||=local();x.cambiada=Date.now();await con('publicaciones','readwrite',s=>s.put(x));if(v)tira(p.id,v);return x};
   /* hay navegadores (Safari en privado) que no dejan guardar un archivo tal cual, pero sí sus bytes */
   async function guardaArchivo(id,b){try{await con('archivos','readwrite',s=>s.put(b,id))}catch(e){if(e?.name==='QuotaExceededError')throw e;const v={type:b.type,bytes:await b.arrayBuffer()};await con('archivos','readwrite',s=>s.put(v,id))}}
   const archivo=async id=>{const v=await con('archivos','readonly',s=>s.get(id));/* no se mira v.bytes: los archivos ya tienen un método con ese nombre */return !v||v instanceof Blob?v||null:new Blob([v.bytes],{type:v.type})};
-  const borra=id=>con(['publicaciones','archivos'],'readwrite',(s,a)=>{s.delete(id);a.delete(id)});
+  const borra=async id=>{await con(['publicaciones','archivos'],'readwrite',(s,a)=>{s.delete(id);a.delete(id)});tira(id)};
   const nueva=o=>({id:root.crypto?.randomUUID?.()||'p'+Date.now()+Math.random().toString(36).slice(2),local:local(),tipo:'foto',archivo:null,tiene:false,mini:'',nombre:'',plato:'',propia:true,redes:['instagram'],titular:'',linea:'',sitio:'abajo',fondo:'sombra',letra:'rotunda',firma:false,encaje:'llenar',zoom:1,x:.5,y:.5,desde:0,segundos:15,sonido:true,texto:'',dia:'',hora:'',hecha:{},creada:Date.now(),...o});
   /* una red está pendiente hasta que el dueño dice que la ha publicado */
   const pendientes=p=>p.redes.filter(r=>sirve(r,p.tipo)&&!p.hecha?.[r]),publicada=p=>p.redes.some(r=>sirve(r,p.tipo))&&!pendientes(p).length,toca=(p,h=hoy())=>!!p.dia&&p.dia<=h&&!publicada(p);
@@ -143,5 +150,5 @@
   }
 
   let preguntado=null;const encendido=()=>preguntado??=root.fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:local(),action:'redes-status'})}).then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
-  root.PublicarRedes=Object.freeze({REDES,TIPOS,FONDOS,SITIOS,SEGUNDOS,sirve,formato,enlaceCliente,dia,partes,valido,hoy,suma,escribe,mes,pascua,senaladas,senalada,proximas,cita,lista,guarda,guardaArchivo,archivo,borra,nueva,pendientes,publicada,toca,prepara,abre,escena,pinta,haz,nombreArchivo,tinta,encendido});
+  root.PublicarRedes=Object.freeze({REDES,TIPOS,FONDOS,SITIOS,SEGUNDOS,sirve,formato,enlaceCliente,dia,partes,valido,hoy,suma,escribe,mes,pascua,senaladas,senalada,proximas,cita,lista,guarda,apunta,guardaArchivo,archivo,borra,nueva,pendientes,publicada,toca,prepara,abre,escena,pinta,haz,nombreArchivo,tinta,encendido});
 })(window);
