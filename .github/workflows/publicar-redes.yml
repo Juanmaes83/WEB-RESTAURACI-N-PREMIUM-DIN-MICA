@@ -45,7 +45,9 @@ jobs:
           # el H.264 lo crea Chrome. En Linux no sabe crear sonido, y el Studio lo dice; en un Mac sí: ahí se hace el vídeo con su sonido
           - {parte: video-real, maquina: ubuntu-24.04, motor: chrome, pruebas: video}
           - {parte: video-con-sonido, maquina: macos-15, motor: chrome, pruebas: video}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: datos foto calendario guardado movil idiomas video dormido}
+          # en dos, a la vez: si una parte falla, la otra se ve igual
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, pruebas: datos foto calendario guardado}
+          - {parte: safari-movil-y-video, maquina: macos-15, motor: webkit, pruebas: movil idiomas video dormido}
     name: publicar en redes (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
