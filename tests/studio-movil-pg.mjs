@@ -116,6 +116,8 @@ await ok('rutas · dormida sin el interruptor y siempre en Producción; sin sesi
     try{await H[route](Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:auth?{authorization:auth}:{}}),r)}finally{for(const k of Object.keys(envs))if(k in kept)process.env[k]=kept[k];else delete process.env[k]}return {status:r.statusCode,cache:r.h['cache-control'],...JSON.parse(r.b)}};
   const auth=bearer('owner'),PROD={VERCEL_ENV:'production',COMMERCE_ALLOW_PRODUCTION:'1',COMMERCE_PRODUCTION_RESTAURANTS:'*'};
   assert.equal((await go('quotes',{restaurantId:R1,action:'movil-status'})).enabled,true);
+  /* el paso al móvil desde «Vinos»: hacen falta los dos interruptores */
+  assert.equal((await go('quotes',{restaurantId:R1,action:'bodega-movil-status'},{env:{BODEGA_MOVIL_TEST:'1'}})).enabled,true);assert.equal((await go('quotes',{restaurantId:R1,action:'bodega-movil-status'},{env:{BODEGA_MOVIL_TEST:null}})).enabled,false);assert.equal((await go('quotes',{restaurantId:R1,action:'bodega-movil-status'},{env:{...PROD,BODEGA_MOVIL_TEST:'1'}})).enabled,false);
   for(const env of [{STUDIO_MOVIL_TEST:null},{STUDIO_MOVIL_TEST:'0'},PROD]){assert.equal((await go('quotes',{restaurantId:R1,action:'movil-status'},{env})).enabled,false);for(const action of ['movil-abrir','movil-locales','movil-guardar','movil-publicar'])assert.equal((await go('kitchen',{restaurantId:R1,action},{auth,env})).status,404,action)}
   assert.equal((await go('kitchen',{restaurantId:R1,action:'movil-abrir'})).status,401);const r=await go('kitchen',{restaurantId:R1,action:'movil-abrir'},{auth});assert.deepEqual([r.status,r.role,r.cache],[200,'owner','no-store']);
 });

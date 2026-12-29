@@ -1,4 +1,4 @@
-# El Studio por zonas (C22, fases 0 y 1)
+# El Studio por zonas (C22 y C23, fases 0, 1 y 2)
 
 29/12/2026 · **Fusionado y dormido** (#421, con el sí de Juan). Comprobado después: Producción publicada, sin errores y sin ningún módulo encendido. Lo enciende `STUDIO_ORDEN_TEST` en ensayo y la lista por local en Producción. Necesita `ACCESOS` encendido: es quien separa Pedidos, Reservas y Clientes. Sin él, sale el menú de siempre.
 
@@ -43,12 +43,24 @@ Una pestaña nueva que nadie coloque sale en **«Sin colocar»**, y la prueba de
 ## Lo que se aparta del plan
 
 - El estado dice **«Encendido»**, no «En tu web»: algo encendido no se ve hasta que se publica, y no se promete lo que no es.
-- **Quién ve qué** (punto 6 del plan) pasa a la fase 2: hoy el Studio no sabe en el navegador qué permiso tiene cada persona. El servidor sigue mandando igual que hoy.
+- **Quién ve qué** (punto 6 del plan) espera a un cambio en la base de datos. Está explicado en «Fase 2». El servidor sigue mandando igual que hoy.
 - Los efectos **no se ordenan por tipo de local**: el tipo no está guardado de forma fiable. Cada uno dice para quién va bien.
+
+## Fase 2 · juntar (C23, 29/12, dormida con el mismo `STUDIO_ORDEN_TEST`)
+
+- **Cada parte, sola.** «Traer tu carta», «Alérgenos», «Para montar», «Tu tienda» y «La entrada» ya no salen al fondo de «Pedido» o de «Reservas». Se tapa lo demás; no se mueve ni se borra nada. Si una parte no tiene ficha para ese local, se queda donde estaba, a la vista.
+- **Nada se pierde a medias.** La prueba teclea en cada pestaña de cada grupo, se va a otras dos y vuelve. Al hacerla salió un fallo de la fase 1: al volver a «Alérgenos», lo escrito se borraba. Arreglado.
+- **«Día a día» y «Clientes», a todo el ancho** en el ordenador. Tu web vuelve con «Ver mi web al lado», y el navegador lo recuerda. Para que el menú no salte, el Studio va a la izquierda y tu web a la derecha.
+- **Lo de cada día, primero.** Dentro de «Pedidos» sale antes la bandeja que los cobros, y en «Reservas», el libro. Antes salía primero lo que llegaba antes de la red.
+- **Contacto que no cuadra.** Dirección, teléfono y horario se escriben en dos sitios. Si no dicen lo mismo, se avisa en las dos pestañas. No se copia uno sobre otro.
+- **De «Vinos» al móvil.** «Escanea tus botellas con el móvil»: un código que abre su bodega en `studio-movil.html`. Se dibuja en el navegador, sin servicios de fuera. Solo sale si ese local tiene la bodega en el móvil (`bodega-movil-status`).
+- **Atajos.** Los de «Qué puede hacer tu cliente» van a la parte justa. «La hamburguesa por capas» llevaba a «Pedido» y es de «El plato por capas».
+
+**Lo que no se ha hecho: quién ve qué.** Hoy en el Studio de ordenador solo entra el dueño: la base no deja abrir el proyecto a nadie más. Un filtro por permiso no lo vería nadie. El equipo usa el Studio del móvil, que ya enseña a cada uno lo suyo. Para abrirles el del ordenador hace falta un cambio en la base de datos, con permiso de Juan.
 
 ## Lo que sigue pendiente
 
-- Fase 2: «Traer tu carta», «Alérgenos» y «Para montar» se abren en su sitio, pero viven dentro de «Pedido». Se separan entonces.
+- Entrada del equipo al Studio de ordenador (ver arriba): cambio en la base, con permiso de Juan.
 - Fase 3: dentro de cada sección la letra sigue siendo pequeña.
 
 ## Ficheros
