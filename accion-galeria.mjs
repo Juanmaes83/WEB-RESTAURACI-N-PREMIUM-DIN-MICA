@@ -1,5 +1,5 @@
 // AR12 · Preparar la foto en el navegador, galería pública y un voto por cuenta.
-import {rutaFicha} from './commerce/acciones-ficha.mjs';
+import {rutaPropia} from './commerce/acciones-ficha.mjs';
 import {FOTO} from './commerce/acciones-imagen.mjs';
 import {session,get,node,pedirAcceso} from './accion-participar.mjs';
 
@@ -112,7 +112,7 @@ export function galeriaPublica(root,ref,t){
     label.append(input);
     form.append(node('small',t('Entra con tu cuenta para votar. No te suscribe a publicidad.','Sign in to vote. This does not sign you up for offers.')),label,
       Object.assign(node('button',t('Recibir enlace de acceso','Get sign-in link')),{type:'submit',disabled:busy}));
-    form.onsubmit=e=>{e.preventDefault();run(async()=>{await pedirAcceso(input.value.trim(),rutaFicha(ref.restaurantId,ref.slug,ref.origen));
+    form.onsubmit=e=>{e.preventDefault();run(async()=>{await pedirAcceso(input.value.trim(),rutaPropia(ref));
       message=['Abre el enlace en esta misma pestaña para continuar.','Open the link in this tab to continue.']})};
     return form;
   }

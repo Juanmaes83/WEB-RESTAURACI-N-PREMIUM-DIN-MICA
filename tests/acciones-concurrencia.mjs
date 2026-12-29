@@ -176,6 +176,30 @@ try{
   const dueno=(await a.query('select identidad from public.accion_obras where id=$1',[obras[1]])).rows[0].identidad;
   const tarde=await race({retirar:true,quien:dueno,obra:obras[1]},{quien:otra,obra:obras[1]},publica);
   assert.deepEqual(tarde.map(x=>x.reason||x.status),[200,'obra']);
+  // AR14: dos códigos aceptados a la vez y un mismo cobro leído desde dos conexiones con el tope en uno.
+  await a.query(`create table public.quotes(restaurant_id uuid,id text,quote jsonb);
+    create table public.orders(id uuid primary key default gen_random_uuid(),restaurant_id uuid,quote_id text,customer_user_id uuid,created_at timestamptz default clock_timestamp(),
+      cancelled boolean default false,payment text default 'captured',amount_minor int default 100,refunded_minor int default 0)`);
+  await a.query("insert into public.quotes values ($1,'q','{\"locationId\":\"local-a\"}')",[r]);
+  const {accionId:cita}=await call(a,{op:'crear',clave:randomUUID(),huella:'cita',carta:1,datos:{tipo:'sorteo',titulo:'Cita',locationId:'local-a',zona:'Europe/Madrid',ficha:{},referidos:{maximo:1}}});
+  const [{slug:pase}]=(await a.query("update public.acciones set estado='activa',inicio=now()-interval '1 hour',fin=now()+interval '1 hour' where id=$1 returning slug",[cita])).rows;
+  await a.query(`insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
+    select restaurant_id,id,revision,datos,1 from public.acciones where id=$1`,[cita]);
+  const invita=async(c,x)=>(await c.query('select public.acciones_referido($1,$2,$3,$4,$5) as result',[r,pase,x.quien,x.paso,x.codigo||null])).rows[0].result;
+  const [anfitriona,vecino,nuevo,siguiente]=[randomUUID(),randomUUID(),randomUUID(),randomUUID()],codigos=[];
+  for(const quien of [anfitriona,vecino]){
+    await a.query(`insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido)
+      select restaurant_id,id,revision,$2,now(),gen_random_uuid()::text,'Cita','web','qr' from public.acciones where id=$1`,[cita,quien]);
+    codigos.push((await invita(a,{quien,paso:'codigo'})).codigo);
+  }
+  const atribucion=await race({quien:nuevo,paso:'aceptar',codigo:codigos[0]},{quien:nuevo,paso:'aceptar',codigo:codigos[1]},invita);
+  assert.deepEqual(atribucion.map(x=>x.reason||x.status),[200,'atribuida']);
+  assert.equal((await invita(a,{quien:siguiente,paso:'aceptar',codigo:codigos[0]})).status,200);
+  for(const quien of [nuevo,siguiente])await a.query("insert into public.orders(restaurant_id,quote_id,customer_user_id) values ($1,'q',$2)",[r,quien]);
+  const lecturas14=await race({quien:nuevo,paso:'mia'},{quien:anfitriona,paso:'mia'},invita);
+  assert.deepEqual(lecturas14.map(x=>x.entradas),[1,1]);
+  assert.deepEqual((await a.query('select tipo,count(*)::int n from public.accion_meritos where accion_id=$1 group by 1 order by 1',[cita])).rows,[{tipo:'concedida',n:3},{tipo:'tope',n:1}]);
+  console.log('PASS AR14 · una sola atribución y un solo mérito por pedido y persona con dos conexiones');
   console.log('PASS AR12 · un voto por cuenta desde dos pestañas y ninguna foto retirada conserva votos');
   console.log('PASS AR11 · un voto por persona y el fallo espera a los votos en curso, con dos conexiones');
   console.log('PASS AR10 · dos lecturas simultáneas, una entrega; renuncia frente a entrega sin doble premio');

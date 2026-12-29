@@ -3,6 +3,7 @@ import {validTimezone,localParts} from './locations.mjs';
 import {validarFicha} from './acciones-ficha.mjs';
 import {validarJurado} from './acciones-jurado.mjs';
 import {validarFormato} from './acciones-imagen.mjs';
+import {validarReferidos} from './acciones-referidos.mjs';
 import {codeOf} from './promotions.mjs';
 
 export const tipos=['promo','sorteo','concurso'];
@@ -50,6 +51,13 @@ export function validarAccion(datos,ahora,{activar=false,promos=[]}={}){
     Object.assign(a,formato);
     // Sin ficha pública no hay dónde subir ni aceptar los derechos.
     if(activar&&a.formato&&!datos.ficha)return fail('ficha');
+  }
+  if(tipo==='sorteo'){
+    const referidos=validarReferidos(datos.referidos);
+    if(!referidos)return fail('referidos');
+    Object.assign(a,referidos);
+    // La invitación vive en la página pública y la acepta una cuenta verificada.
+    if(activar&&a.referidos&&!datos.ficha)return fail('ficha');
   }
   if(datos.ficha!=null){
     if(typeof datos.ficha!=='object'||Array.isArray(datos.ficha))return fail('ficha');

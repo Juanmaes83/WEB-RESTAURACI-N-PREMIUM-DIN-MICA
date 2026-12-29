@@ -43,15 +43,15 @@
       .hero h1{max-width:100%;margin-top:46px}
       .dates{grid-template-columns:minmax(0,1fr)}
     }
-    :is(#entry,#prize,#gallery){border-top:1px dashed #aa9b80;padding:clamp(22px,5vw,52px);background:#edf1e8;border-radius:0 0 18px 18px}
-    :is(#entry,#prize,#gallery) form{display:grid;gap:16px;max-width:38rem}
-    :is(#entry,#prize,#gallery) input,:is(#entry,#prize,#gallery) textarea{font:inherit;color:inherit;min-height:48px;width:100%;margin-top:6px;border:1px solid #637868;border-radius:10px;padding:10px;background:#fffdf6}
-    :is(#entry,#prize,#gallery) .accept{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
-    :is(#entry,#prize,#gallery) input[type=checkbox]{flex:0 0 24px;width:24px;min-width:24px;max-width:24px;padding:0;height:24px;min-height:24px;margin:0;accent-color:#193930}
-    :is(#entry,#prize,#gallery) button{background:#193930;color:#fffdf6;min-height:48px;font-weight:650;padding:10px 20px;justify-self:start}
-    :is(#entry,#prize,#gallery) button:disabled{opacity:.65}
-    :is(#entry,#prize,#gallery) [role=status]{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
-    :is(#entry,#prize,#gallery) [role=status]:empty{margin:0}
+    :is(#entry,#prize,#gallery,#invite){border-top:1px dashed #aa9b80;padding:clamp(22px,5vw,52px);background:#edf1e8;border-radius:0 0 18px 18px}
+    :is(#entry,#prize,#gallery,#invite) form{display:grid;gap:16px;max-width:38rem}
+    :is(#entry,#prize,#gallery,#invite) input,:is(#entry,#prize,#gallery,#invite) textarea{font:inherit;color:inherit;min-height:48px;width:100%;margin-top:6px;border:1px solid #637868;border-radius:10px;padding:10px;background:#fffdf6}
+    :is(#entry,#prize,#gallery,#invite) .accept{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+    :is(#entry,#prize,#gallery,#invite) input[type=checkbox]{flex:0 0 24px;width:24px;min-width:24px;max-width:24px;padding:0;height:24px;min-height:24px;margin:0;accent-color:#193930}
+    :is(#entry,#prize,#gallery,#invite) button{background:#193930;color:#fffdf6;min-height:48px;font-weight:650;padding:10px 20px;justify-self:start}
+    :is(#entry,#prize,#gallery,#invite) button:disabled{opacity:.65}
+    :is(#entry,#prize,#gallery,#invite) [role=status]{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+    :is(#entry,#prize,#gallery,#invite) [role=status]:empty{margin:0}
     #prize p{white-space:pre-line}
     #entry .preview{display:block;width:100%;max-height:360px;object-fit:contain;background:#193930;border-radius:12px}
     #entry .pick{position:relative;display:grid;place-items:center;min-height:48px;border:1px solid #193930;border-radius:24px;background:#fffdf6;font-weight:650;cursor:pointer}
@@ -70,6 +70,17 @@
     #gallery .plain{background:none;color:#193930}
     #gallery .mine{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px;background:#edf1e8;border-radius:12px}
     #gallery .mine p{flex:1 1 100%}
+    #invite:not([hidden]){display:grid;justify-items:start;gap:14px;background:#fffdf6}
+    #entry:has(+#invite:not([hidden])),.dates+#invite{border-radius:0}
+    .dates+#invite:not([hidden]){border-top:0;background:#fff1cf}
+    #invite h2{margin:0}
+    #invite label{width:100%;max-width:38rem;font-weight:650}
+    #invite .plain{background:none;color:#193930}
+    #invite dl{display:grid;gap:8px;width:100%;max-width:38rem;margin:0}
+    #invite dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #dedacc}
+    #invite dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+    #invite [role=status]{margin:0}
+    #invite [role=status]:empty{display:none}
     /* El resultado va antes que las bases. */
     #prize:not([hidden]){display:grid;justify-items:start;gap:14px;border-top:0;border-radius:0}
     #prize h2{margin:0}
@@ -95,7 +106,7 @@
         </svg>
         <p class="type"></p><h1></h1><p class="status"></p>
       </div>
-      <div class="paper"><div class="dates"></div><section id="prize" hidden></section><section id="gallery" hidden></section><div class="body"></div><section id="entry" hidden></section></div>
+      <div class="paper"><div class="dates"></div><section id="prize" hidden></section><section id="gallery" hidden></section><div class="body"></div><section id="entry" hidden></section><section id="invite" hidden></section></div>
     </article>
     <button id="retry" hidden>Volver a intentar</button>
   </main>

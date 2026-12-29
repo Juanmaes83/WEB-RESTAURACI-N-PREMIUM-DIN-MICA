@@ -3,6 +3,7 @@ import {leerEnlace} from './commerce/acciones-ficha.mjs';
 import {participacion} from './accion-participar.mjs';
 import {resultadoPropio} from './accion-premio.mjs';
 import {galeriaPublica} from './accion-galeria.mjs';
+import {invitaciones} from './accion-referido.mjs';
 const $=s=>document.querySelector(s);
 const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 const ref=leerEnlace(location.search);
@@ -13,6 +14,9 @@ const local=()=>en?'en-GB':'es-ES';
 const entry=participacion($('#entry'),ref,t);
 const prize=resultadoPropio($('#prize'),ref,t);
 const gallery=galeriaPublica($('#gallery'),ref,t);
+const invite=invitaciones($('#invite'),ref,t);
+// Quien llega invitado lo ve antes que las bases.
+if(ref?.invitacion)$('.dates').after($('#invite'));
 function render(){
   clearTimeout(timer);
   document.documentElement.lang=en?'en':'es';
@@ -24,6 +28,7 @@ function render(){
   $('#entry').hidden=true;
   $('#prize').hidden=true;
   $('#gallery').hidden=true;
+  $('#invite').hidden=true;
   if(!result){
     $('#feedback').textContent=problem==='network'?t('No se pudo cargar la ficha.','Could not load this page.'):
       problem?t('Esta acción no está disponible.','This offer or event is unavailable.'):t('Cargando…','Loading…');
@@ -88,6 +93,7 @@ function render(){
   section(t('Contacto','Contact'),a.organizador,a.contacto);
   if(result.participar===true&&!upcoming&&!a.beneficio)entry(a.version,closed,result.origen,a.formato);
   if(result.participar===true&&a.formato==='foto'&&!upcoming)gallery(a);
+  if(result.referidos===true&&!upcoming)invite(a,closed);
   if(result.participar===true&&closed)prize(a);
   $('footer').textContent=t('Versión ','Version ')+a.version+' · '+a.sede;
 }

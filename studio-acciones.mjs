@@ -2,6 +2,7 @@ import {participantes} from './studio-acciones-entradas.mjs';
 import {cierreYSorteo} from './studio-acciones-sorteo.mjs';
 import {editorJurado,mesaJurado} from './studio-acciones-jurado.mjs';
 import {editorFotos,fotosStudio} from './studio-acciones-galeria.mjs';
+import {editorReferidos} from './studio-acciones-referidos.mjs';
 import {informeStudio} from './studio-acciones-informe.mjs';
 import {premiosStudio,mostrador} from './studio-acciones-premios.mjs';
 import {prepararFicha} from './studio-acciones-ficha.mjs';
@@ -60,7 +61,7 @@ function editor(host,I,request,first,projectId){
   const estados={borrador:'Borrador',programada:'Programada',activa:'Activa',cerrada:'Cerrada',cancelada:'Cancelada',archivada:'Archivada'};
   const errores={ficha:'Completa la ficha pública y retira las direcciones de correo.',fichaApagada:'La ficha pública está desactivada.',hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
     reservado:'Código reservado para otra acción.',agotado:'Cupón agotado.',cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
-    motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',premios:'Quedan premios por entregar o reasignar.',fotosApagadas:'Los concursos de fotos están desactivados.',
+    motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',premios:'Quedan premios por entregar o reasignar.',fotosApagadas:'Los concursos de fotos están desactivados.',referidosApagados:'Las invitaciones están desactivadas.',referidos:'Revisa el máximo de invitaciones.',
     formato:'Revisa el formato y las horas de votación.',
     jurado:'Revisa el jurado: pesos que sumen 10 y al menos una persona que siga en la sede.',
     sede:'Revisa la sede de la carta publicada.',zona:'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.',
@@ -70,7 +71,7 @@ function editor(host,I,request,first,projectId){
     unidades:'Unidades',suplentes:'Suplentes',plazoHoras:'Horas para reclamar',codigo:'Código del cupón',motivo:'Motivo de cancelación'};
   I.add({
     'Revisa el jurado: pesos que sumen 10 y al menos una persona que siga en la sede.':'Check the jury: weights adding up to 10 and at least one person still at this location.',
-    'Los concursos de fotos están desactivados.':'Photo contests are disabled.','Revisa el formato y las horas de votación.':'Check the format and voting hours.',
+    'Los concursos de fotos están desactivados.':'Photo contests are disabled.','Las invitaciones están desactivadas.':'Invitations are disabled.','Revisa el máximo de invitaciones.':'Check the invitation limit.','Revisa el formato y las horas de votación.':'Check the format and voting hours.',
     'Código reservado para otra acción.':'Code reserved for another action.','Cupón agotado.':'Coupon exhausted.',
     'Comprobar cupón':'Check coupon','Cupón publicado y comprobado.':'Published coupon verified.',
     'Preparar publicación':'Prepare post','Quedan premios por entregar o reasignar.':'Some prizes are still to be handed over or reassigned.','Anuncio':'Announcement','Recordatorio':'Reminder',
@@ -230,10 +231,13 @@ function editor(host,I,request,first,projectId){
     const fotos=page.fotosOn||a.formato?editorFotos({I,a,editable}):null;
     if(fotos)f.append(fotos.main);
     f.append(jurado.main);
+    const referidos=page.referidosOn||a.referidos?editorReferidos({I,a,editable}):null;
+    if(referidos)f.append(referidos.main);
     where.onchange=jurado.personas;
     function update(){
       jurado.main.hidden=kind.value!=='concurso';
       if(fotos)fotos.main.hidden=kind.value!=='concurso';
+      if(referidos)referidos.main.hidden=kind.value!=='sorteo';
       if(coupons)coupons.disabled=coupons.hidden=kind.value!=='promo';
       for(const k of ['premio','unidades','suplentes','plazoHoras','criterios','codigo']){
         groups[k].hidden=k==='codigo'?kind.value!=='promo':k==='criterios'?kind.value!=='concurso':kind.value==='promo';
@@ -255,6 +259,7 @@ function editor(host,I,request,first,projectId){
         datos.jurado=jurado.datos();
         Object.assign(datos,fotos?.datos());
       }
+      if(datos.tipo==='sorteo')Object.assign(datos,referidos?.datos());
       if(datos.tipo==='promo'&&datos.codigo){
         const draft=window.RestaurantStudioConfig.get('modules.storefront.checkout.promos')||[];
         datos.condiciones=draft.find(p=>codeOf(p.code)===codeOf(datos.codigo));

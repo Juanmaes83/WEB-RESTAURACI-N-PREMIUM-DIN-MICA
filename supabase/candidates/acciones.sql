@@ -56,7 +56,7 @@ create table public.accion_visitas (
   primary key (restaurant_id,accion_id,revision,dia,origen,contenido),
   foreign key (restaurant_id,accion_id,revision) references public.accion_versiones on delete cascade,
   check (origen in ('instagram','facebook','whatsapp','tiktok','google','youtube','mesa','web','desconocido')),
-  check (contenido in ('anuncio','aviso','recordatorio','resultado','qr','desconocido'))
+  check (contenido in ('anuncio','aviso','recordatorio','resultado','qr','invitacion','desconocido'))
 );
 alter table public.accion_visitas enable row level security;
 revoke all on public.accion_visitas from public, anon, authenticated, service_role;
@@ -68,7 +68,7 @@ create table public.accion_entradas (
   clave text not null check (clave ~ '^[A-Za-z0-9_-]{8,100}$'),
   respuesta text not null check (char_length(respuesta) between 1 and 500),
   origen text not null check (origen in ('instagram','facebook','whatsapp','tiktok','google','youtube','mesa','web','desconocido')),
-  contenido text not null check (contenido in ('anuncio','aviso','recordatorio','resultado','qr','desconocido')),
+  contenido text not null check (contenido in ('anuncio','aviso','recordatorio','resultado','qr','invitacion','desconocido')),
   estado text not null default 'valida' check (estado in ('valida','revision','rechazada','cancelada')),
   motivo text,
   primary key (restaurant_id,accion_id,id),
@@ -556,6 +556,7 @@ begin
     if exists(select from public.accion_entradas e where e.restaurant_id=p_restaurant and e.accion_id=a.id and e.estado='valida'
         and a.datos->'jurado'->'miembros' ? e.identidad::text) then
       return '{"status":409,"ok":false,"reason":"jurado_participa"}'; end if;
+    if a.datos ? 'referidos' then perform public.acciones_referidos_sync(p_restaurant,a.id); end if;
     insert into public.accion_cierres(restaurant_id,accion_id,revision,fecha,actor,elegibles,recuentos)
       select p_restaurant,a.id,a.revision,instante,p_user,
         array(select id from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id and estado='valida' order by id),
@@ -1178,20 +1179,25 @@ $$;
 revoke all on function public.acciones_ficha(uuid,uuid),public.acciones_visita(uuid,uuid,integer,text,text) from public,anon,authenticated;
 grant execute on function public.acciones_ficha(uuid,uuid),public.acciones_visita(uuid,uuid,integer,text,text) to service_role;
 
--- AR13 · Informe de solo lectura. Los hechos ya existen: visita, entrada, decisión, entrega, canje y pedido.
+-- AR13 · Informe. Los hechos ya existen: visita, entrada, decisión, entrega, canje y pedido.
 -- Las tablas de pedidos se resuelven al ejecutar. No devuelve identidades, alias, respuestas ni pedidos sueltos.
 create function public.acciones_informe(p_restaurant uuid,p_user uuid,p_sites jsonb,p_accion uuid)
-returns jsonb language plpgsql stable security definer set search_path='' as $$
+returns jsonb language plpgsql security definer set search_path='' as $$
 declare
   a public.acciones%rowtype;
   roles jsonb:=public.staff_actor(p_restaurant,p_user);
-  perfil text; cupon record; origenes jsonb; motivos jsonb; ventas jsonb;
+  perfil text; cupon record; origenes jsonb; motivos jsonb; ventas jsonb; referidos jsonb;
 begin
   select * into a from public.acciones where restaurant_id=p_restaurant and id=p_accion;
   perfil:=coalesce(roles->>a.location_id,roles->>'*','');
   if a.id is null or not (p_sites ? a.location_id) or perfil not in ('owner','manager','editor') then
     return '{"status":404,"ok":false,"reason":"accion"}'; end if;
   if perfil='editor' then return '{"status":403,"ok":false,"reason":"role"}'; end if;
+  if a.datos ? 'referidos' then
+    -- Único caso en que consultar escribe: pone al día los méritos con el estado actual de los pedidos.
+    perform public.acciones_referidos_sync(p_restaurant,a.id);
+    referidos:=public.acciones_referidos_resumen(p_restaurant,a.id);
+  end if;
   -- El origen es el del enlace de la única inscripción de cada cuenta. Lo importado no pasó por un enlace.
   with entradas as (
     select e.id,'enlace' medio,e.origen,e.estado,coalesce(e.motivo,'') motivo from public.accion_entradas e
@@ -1237,7 +1243,124 @@ begin
         sum(refunded_minor) devuelto,sum(amount_minor-refunded_minor) neto from cobrados group by currency) t))
       into ventas from usos;
   end if;
-  return jsonb_build_object('status',200,'ok',true,'tipo',a.tipo,'conFicha',a.datos ? 'ficha','origenes',origenes,'motivos',motivos,'ventas',ventas);
+  return jsonb_build_object('status',200,'ok',true,'tipo',a.tipo,'conFicha',a.datos ? 'ficha','origenes',origenes,'motivos',motivos,'ventas',ventas,'referidos',referidos);
 end $$;
 revoke all on function public.acciones_informe(uuid,uuid,jsonb,uuid) from public,anon,authenticated;
 grant execute on function public.acciones_informe(uuid,uuid,jsonb,uuid) to service_role;
+
+-- AR14 · Invitaciones. Un código opaco por cuenta, una atribución por persona invitada y méritos que nunca se reescriben.
+create table public.accion_invitaciones(
+  restaurant_id uuid not null, accion_id uuid not null, identidad uuid not null,
+  codigo text not null default upper(encode(substr(sha256(uuid_send(gen_random_uuid())||uuid_send(gen_random_uuid())),1,8),'hex')) check(codigo ~ '^[0-9A-F]{16}$'),
+  creada timestamptz not null default clock_timestamp(),
+  primary key(restaurant_id,accion_id,identidad), unique(restaurant_id,accion_id,codigo),
+  foreign key(restaurant_id,accion_id) references public.acciones on delete cascade
+);
+create table public.accion_referidos(
+  restaurant_id uuid not null, accion_id uuid not null, invitado uuid not null, invitador uuid not null,
+  aceptada timestamptz not null default clock_timestamp(),
+  primary key(restaurant_id,accion_id,invitado), check(invitado<>invitador),
+  foreign key(restaurant_id,accion_id,invitador) references public.accion_invitaciones on delete cascade
+);
+create table public.accion_meritos(
+  restaurant_id uuid not null, accion_id uuid not null, pedido uuid not null, beneficiario uuid not null, invitado uuid not null,
+  tipo text not null check(tipo in ('concedida','tope','revertida','incidencia')), fecha timestamptz not null default clock_timestamp(),
+  primary key(restaurant_id,accion_id,pedido,beneficiario,tipo),
+  foreign key(restaurant_id,accion_id,invitado) references public.accion_referidos on delete cascade
+);
+alter table public.accion_invitaciones enable row level security;
+alter table public.accion_referidos enable row level security;
+alter table public.accion_meritos enable row level security;
+revoke all on public.accion_invitaciones,public.accion_referidos,public.accion_meritos from public,anon,authenticated,service_role;
+create trigger accion_merito_fijo before update on public.accion_meritos for each row execute function public.acciones_inmutable();
+
+create view public.accion_meritos_vivos with (security_invoker=true) as
+  select m.* from public.accion_meritos m where m.tipo='concedida' and not exists(select from public.accion_meritos x
+    where (x.restaurant_id,x.accion_id,x.pedido,x.beneficiario,x.tipo)=(m.restaurant_id,m.accion_id,m.pedido,m.beneficiario,'revertida'));
+revoke all on public.accion_meritos_vivos from public,anon,authenticated,service_role;
+
+-- Se ejecuta al consultar y al cerrar. No toca el cobro: un fallo aquí nunca detiene un pago.
+create function public.acciones_referidos_sync(r uuid,a uuid) returns void language plpgsql set search_path='' as $$
+declare accion public.acciones%rowtype; f record; vivo uuid; compra uuid; cerrada boolean;
+begin
+  select * into accion from public.acciones where restaurant_id=r and id=a for update;
+  if accion.id is null or not accion.datos ? 'referidos' or accion.estado not in ('programada','activa') then return; end if;
+  cerrada:=exists(select from public.accion_cierres where restaurant_id=r and accion_id=a);
+  for f in select * from public.accion_referidos where restaurant_id=r and accion_id=a order by aceptada,invitado loop
+    select pedido into vivo from public.accion_meritos_vivos where restaurant_id=r and accion_id=a and invitado=f.invitado and beneficiario=f.invitado;
+    if vivo is not null and not exists(select from public.orders where restaurant_id=r and id=vivo
+        and payment in ('captured','partially_refunded') and amount_minor>refunded_minor) then
+      -- Tras el cierre queda la incidencia. La lista y el resultado no se recalculan.
+      insert into public.accion_meritos(restaurant_id,accion_id,pedido,beneficiario,invitado,tipo)
+        select r,a,vivo,beneficiario,f.invitado,case when cerrada then 'incidencia' else 'revertida' end
+        from public.accion_meritos where restaurant_id=r and accion_id=a and pedido=vivo and invitado=f.invitado and tipo='concedida'
+        on conflict do nothing;
+      if not cerrada then vivo:=null; end if;
+    end if;
+    if vivo is not null or cerrada then continue; end if;
+    -- Primera compra cobrada de la persona invitada. Si ya compraba antes de aceptar, no hay mérito.
+    select case when o.created_at>=f.aceptada and o.created_at<accion.fin and q.quote->>'locationId'=accion.location_id then o.id end into compra
+      from public.orders o left join public.quotes q on q.restaurant_id=o.restaurant_id and q.id=o.quote_id
+      where o.restaurant_id=r and o.customer_user_id=f.invitado and not o.cancelled
+        and o.payment in ('captured','partially_refunded') and o.amount_minor>o.refunded_minor
+      order by o.created_at,o.id limit 1;
+    if not found or compra is null then continue; end if;
+    insert into public.accion_meritos(restaurant_id,accion_id,pedido,beneficiario,invitado,tipo)
+      select r,a,compra,quien,f.invitado,case when quien=f.invitador and (select count(*) from public.accion_meritos_vivos m
+          join public.accion_referidos x on (x.restaurant_id,x.accion_id,x.invitado)=(m.restaurant_id,m.accion_id,m.invitado)
+          where m.restaurant_id=r and m.accion_id=a and m.beneficiario=f.invitador and x.invitador=f.invitador)
+          >=(accion.datos->'referidos'->>'maximo')::int then 'tope' else 'concedida' end
+      from unnest(array[f.invitado,f.invitador]) quien on conflict do nothing;
+  end loop;
+end $$;
+create function public.acciones_referidos_resumen(r uuid,a uuid) returns jsonb language sql stable set search_path='' as $$
+  select jsonb_build_object('enlaces',(select count(*) from public.accion_invitaciones where restaurant_id=r and accion_id=a),
+    'aceptadas',(select count(*) from public.accion_referidos where restaurant_id=r and accion_id=a),
+    'compras',(select count(*) from public.accion_meritos_vivos where restaurant_id=r and accion_id=a and beneficiario=invitado),
+    'entradas',(select count(*) from public.accion_meritos_vivos where restaurant_id=r and accion_id=a),
+    'topes',count(*) filter(where tipo='tope'),'revertidas',count(*) filter(where tipo='revertida'),
+    'incidencias',count(*) filter(where tipo='incidencia')) from public.accion_meritos where restaurant_id=r and accion_id=a
+$$;
+revoke all on function public.acciones_referidos_sync(uuid,uuid),public.acciones_referidos_resumen(uuid,uuid) from public,anon,authenticated,service_role;
+
+create function public.acciones_referido(p_restaurant uuid,p_slug uuid,p_user uuid,p_paso text,p_codigo text default null)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare a public.acciones%rowtype; quien uuid; previo uuid; abierta boolean; participa boolean;
+begin
+  select * into a from public.acciones where restaurant_id=p_restaurant and slug=p_slug for update;
+  if not found or a.estado not in ('activa','programada') or not a.datos ? 'referidos' or not exists(select from public.accion_versiones v
+      where (v.restaurant_id,v.accion_id,v.revision)=(a.restaurant_id,a.id,a.revision) and jsonb_typeof(v.datos->'ficha')='object') then
+    return '{"status":404,"ok":false,"reason":"accion"}'; end if;
+  abierta:=clock_timestamp()>=a.inicio and clock_timestamp()<a.fin
+    and not exists(select from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id);
+  participa:=exists(select from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user and estado='valida');
+  if p_paso='codigo' and not exists(select from public.accion_invitaciones where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user) then
+    if not abierta then return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
+    if not participa then return '{"status":409,"ok":false,"reason":"participa"}'; end if;
+    insert into public.accion_invitaciones(restaurant_id,accion_id,identidad) values(p_restaurant,a.id,p_user);
+  elsif p_paso='aceptar' then
+    select identidad into quien from public.accion_invitaciones i where restaurant_id=p_restaurant and accion_id=a.id and codigo=p_codigo
+      and exists(select from public.accion_entradas e where e.restaurant_id=p_restaurant and e.accion_id=a.id and e.identidad=i.identidad and e.estado='valida');
+    if quien is null then return '{"status":404,"ok":false,"reason":"codigo"}'; end if;
+    if quien=p_user then return '{"status":409,"ok":false,"reason":"propio"}'; end if;
+    select invitador into previo from public.accion_referidos where restaurant_id=p_restaurant and accion_id=a.id and invitado=p_user;
+    if previo is null then
+      if not abierta then return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
+      if exists(select from public.accion_referidos where restaurant_id=p_restaurant and accion_id=a.id and invitado=quien and invitador=p_user) then
+        return '{"status":409,"ok":false,"reason":"reciproca"}'; end if;
+      if exists(select from public.orders where restaurant_id=p_restaurant and customer_user_id=p_user
+          and payment in ('captured','partially_refunded') and amount_minor>refunded_minor) then
+        return '{"status":409,"ok":false,"reason":"compra_previa"}'; end if;
+      insert into public.accion_referidos(restaurant_id,accion_id,invitado,invitador) values(p_restaurant,a.id,p_user,quien);
+    elsif previo<>quien then return '{"status":409,"ok":false,"reason":"atribuida"}'; end if;
+  end if;
+  perform public.acciones_referidos_sync(p_restaurant,a.id);
+  -- Solo cifras propias. Quien invita no sabe quién aceptó ni quién compró.
+  return jsonb_build_object('status',200,'ok',true,'abierta',abierta,'participa',participa,'maximo',(a.datos->'referidos'->>'maximo')::int,
+    'codigo',(select codigo from public.accion_invitaciones where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user),
+    'aceptada',exists(select from public.accion_referidos where restaurant_id=p_restaurant and accion_id=a.id and invitado=p_user),
+    'invitadas',(select count(*) from public.accion_referidos where restaurant_id=p_restaurant and accion_id=a.id and invitador=p_user),
+    'entradas',(select count(*) from public.accion_meritos_vivos where restaurant_id=p_restaurant and accion_id=a.id and beneficiario=p_user));
+end $$;
+revoke all on function public.acciones_referido(uuid,uuid,uuid,text,text) from public,anon,authenticated;
+grant execute on function public.acciones_referido(uuid,uuid,uuid,text,text) to service_role;

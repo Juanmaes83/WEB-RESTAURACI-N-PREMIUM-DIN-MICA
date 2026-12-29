@@ -12,7 +12,7 @@ export function prepararFicha({I,a,f,editable,label,el,button,projectId,visitas,
     'Copiar enlace':'Copy link','Enlace copiado.':'Link copied.','Selecciona y copia el enlace.':'Select and copy the link.',
     'Visitas por enlace':'Visits by link','Todavía no hay visitas.':'No visits yet.',
     'Cada apertura cuenta, incluso si se reenvía el enlace.':'Every visit counts, including forwarded links.',
-    'Sin identificar':'Unknown','Mesa':'Table','Anuncio':'Announcement','Recordatorio':'Reminder','Resultado':'Result'
+    'Invitación':'Invitation','Sin identificar':'Unknown','Mesa':'Table','Anuncio':'Announcement','Recordatorio':'Reminder','Resultado':'Result'
   });
   const title={organizador:'Organizador',requisitos:'Territorio, edad y requisitos',privacidad:'Tratamiento de datos',
     contacto:'Contacto público sin correo electrónico',resolucion:'Selección y comunicación del resultado o aplicación del descuento',
@@ -36,7 +36,7 @@ export function prepararFicha({I,a,f,editable,label,el,button,projectId,visitas,
   if(editable||!a.ficha)return {datos};
   const source=el('select',{name:'origenEnlace'});
   const names={instagram:'Instagram',facebook:'Facebook',whatsapp:'WhatsApp',tiktok:'TikTok',google:'Google',youtube:'YouTube',web:'Web',mesa:'Mesa',
-    desconocido:'Sin identificar',anuncio:'Anuncio',aviso:'Recordatorio',recordatorio:'Recordatorio',resultado:'Resultado',qr:'QR'};
+    desconocido:'Sin identificar',anuncio:'Anuncio',aviso:'Recordatorio',recordatorio:'Recordatorio',resultado:'Resultado',qr:'QR',invitacion:'Invitación'};
   for(const k of fuentes)source.append(k==='mesa'?label('option','Mesa',{value:k}):new Option(names[k],k));
   source.value='web';
   const link=el('input',{readOnly:true,type:'url'});
@@ -58,7 +58,7 @@ export function prepararFicha({I,a,f,editable,label,el,button,projectId,visitas,
     for(const row of visitas){
       const item=el('p');
       for(const k of [row.origen,row.contenido]){
-        item.append(['mesa','desconocido','anuncio','aviso','recordatorio','resultado'].includes(k)?label('span',names[k]):names[k],' · ');
+        item.append(['mesa','desconocido','anuncio','aviso','recordatorio','resultado','invitacion'].includes(k)?label('span',names[k]):names[k],' · ');
       }
       item.append(String(row.total));f.append(item);
     }
