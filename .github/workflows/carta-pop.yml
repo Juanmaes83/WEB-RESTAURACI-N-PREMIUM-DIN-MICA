@@ -10,6 +10,7 @@ on:
       - 'carta-viva-premium*'
       - 'assets/carta-pop/**'
       - 'assets/carta-viva/**'
+      - 'assets/biblioteca/atelier/**'
       - 'class4-runtime-guard.js'
       - 'server/commerce-http.mjs'
       - 'tests/carta-pop-e2e.mjs'

@@ -30,7 +30,9 @@ Este es el orden.
 
 **6. La casa abierta (3.6).** [#389](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/389), dormida con `CASA_ABIERTA_TEST`. El local visto desde arriba, sin techo: se toca una sala y la cámara entra. Detalle en `docs/LA-CASA-ABIERTA.md`. Se fusiona en verde.
 
-**7. Lo siguiente, ya construido y en sus ramas, de uno en uno:** Atelier, una piel nueva de la Carta Viva (`escaparates/lote-m-atelier`), y la segunda parte de Tu bodega (`escaparates/lote-n-bodega`).
+**7. Atelier.** [#390](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/390). Una piel más de la Carta Viva: cada plato, colgado como un cuadro en una sala de museo. Dormida con `CARTA_POP_TEST`, como el resto de la Carta Viva. Detalle en `docs/CARTA-POP-ART-VIVA.md`. Se fusiona en verde.
+
+**8. Lo siguiente, ya construido y en su rama:** la segunda parte de Tu bodega (`escaparates/lote-n-bodega`).
 
 **Avisos:**
 - `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
@@ -170,6 +172,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | J | Monta tu bol | #387 | En `main` (`157ba885`), dormido |
 | K | La carta a pantalla completa | #388 | En `main` (`c563584e`), dormida |
 | L | La casa abierta | #389 | Hecha. Se fusiona dormida en verde |
+| M | Atelier, piel de la Carta Viva | #390 | Hecha. Se fusiona dormida en verde |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
