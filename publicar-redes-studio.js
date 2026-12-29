@@ -66,8 +66,8 @@
     const webDe=()=>{const id=window.RestaurantLocal?.id?.()||'';return /^[0-9a-f-]{36}$/i.test(id)?location.origin+'/?restaurantSite='+id:''},studioDe=()=>location.origin+location.pathname+location.search+'#studio/redes';
     /* un cambio detrás de otro: nunca se pisa lo último que se ha escrito */
     function guarda(q=p){if(!q)return cola;const i=P.findIndex(x=>x.id===q.id);if(i<0)P.push(q);else P[i]=q;return cola=cola.then(()=>R.guarda({...q})).then(()=>true).catch(e=>{console.error('[redes]',e);habla(t(SIN_SITIO),true);return false})}
-    const luego=()=>{clearTimeout(reloj);reloj=setTimeout(()=>{reloj=0;/* se dice «Guardado» cuando lo está, no antes */guarda().then(ok=>{if(ok&&(!di.textContent||di.hasAttribute('data-mal')))habla(t('Guardado'))})},350)},yaMismo=()=>{if(reloj){clearTimeout(reloj);reloj=0;return guarda()}return cola};
-    addEventListener('pagehide',()=>yaMismo());
+    const luego=()=>{clearTimeout(reloj);if(p)R.apunta(p);/* con algo sin guardar, «Guardado» se quita */if(di.textContent===t('Guardado'))habla('');reloj=setTimeout(()=>{reloj=0;/* se dice «Guardado» cuando lo está, no antes */guarda().then(ok=>{if(ok&&!reloj&&(!di.textContent||di.hasAttribute('data-mal')))habla(t('Guardado'))})},350)},yaMismo=()=>{if(reloj){clearTimeout(reloj);reloj=0;return guarda()}return cola};
+    addEventListener('pagehide',()=>yaMismo());doc.addEventListener('visibilitychange',()=>{if(doc.hidden)yaMismo()});
     function suelta(){turno++;media?.suelta();media=null;S=null;viva=false;trabajo?.abort();trabajo=null;listo=new Map()}
     async function va(v,q=null){await yaMismo();suelta();if(p&&p!==q)p.archivo=null;if(q?.tiene&&!q.archivo){try{q.archivo=await R.archivo(q.id)}catch(e){console.error('[redes]',e)}if(!q.archivo)q.tiene=false}vista=v;p=q;habla('');pinta();const h=caja.querySelector('h4');h?.focus({preventScroll:true});const sc=doc.querySelector('#studio-scroll');if(sc&&host.isConnected){const y=host.getBoundingClientRect().top-sc.getBoundingClientRect().top;if(y<0)sc.scrollTop+=y-70}}
     const pinta=()=>{caja.replaceChildren(...(vista==='edit'?editar():vista==='pub'?publicar():calendario()))};

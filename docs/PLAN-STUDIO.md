@@ -214,7 +214,7 @@ Cada una va dormida, con pruebas y con capturas de antes y después. La siguient
 | Fase | Qué | Terminada cuando |
 |---|---|---|
 | 0 · C22 · **hecha** | La foto de antes: el censo y la prueba que lo compara | Se pasa dos veces y sale igual |
-| 1 · C22 · **hecha, espera que Juan la vea** | Orden y nombres: zonas, Inicio, galería de efectos, imágenes, estado, fuera el cursor de adorno | Las 59 a 3 pulsaciones o menos, el censo cuadra y no hay jerga en menús ni títulos |
+| 1 · C22 · **hecha y fusionada, dormida (#421)** | Orden y nombres: zonas, Inicio, galería de efectos, imágenes, estado, fuera el cursor de adorno | Las 59 a 3 pulsaciones o menos, el censo cuadra y no hay jerga en menús ni títulos |
 | 2 · C23 | Las seis parejas y las piezas de «Pedido», con pestañas. Quién ve qué, según su permiso. Día a día y Clientes a todo el ancho. En «Vinos», un paso claro al móvil para escanear botellas | No se pierde nada a medias al cambiar de pestaña |
 | 3 · C16 | Letra legible. Prototipo en `studio/legible`: de 6.421 textos pequeños a 66 | Cero por debajo de 12 px y de 4,5 de contraste |
 | 4 · C24 | Textos por dentro: ayudas, avisos, botones y las 80 casillas sin etiqueta | Alguien de fuera lo entiende sin preguntar |

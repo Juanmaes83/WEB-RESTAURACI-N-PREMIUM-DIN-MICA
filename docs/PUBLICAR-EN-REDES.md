@@ -25,6 +25,7 @@ Está en **Clientes › Publicar en redes**.
 ## Lo que hay que saber
 
 - **Se guarda en ese navegador** (IndexedDB `food-studio-redes`), y cada local por separado. No está en la cuenta: lo que prepara en el ordenador no sale en su móvil. Safari puede borrar los datos de una web tras unos días sin entrar. Compartirlo entre aparatos pide una tabla nueva: **necesita el sí de Juan**.
+- **Cada letra se apunta al momento** (`localStorage`, `food-studio-redes:<id>`) y pasa a la base al dejar de escribir. Si la pestaña se cierra a media palabra, al volver sigue ahí. «Guardado» solo sale cuando ya está en la base. Lo encontró el motor de Safari: antes se perdía lo último.
 - **Los vídeos** salen en MP4 (H.264), hasta 60 segundos. Los crea el navegador: hace falta Chrome, Edge o Safari al día. Si no puede, lo dice y no entrega otra cosa. Si no puede con el sonido, también lo dice.
 - **El largo del texto** es un aviso prudente nuestro, no un límite prometido por cada red. Antes de la pieza D hay que mirar la documentación oficial de cada una.
 - **El aviso** es un archivo de agenda con alarma. No es un correo: un correo es un envío y pide el sí de Juan.
