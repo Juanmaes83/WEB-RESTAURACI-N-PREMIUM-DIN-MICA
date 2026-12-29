@@ -22,7 +22,7 @@ Están arreglados en #395, **en la web pública** desde el 29/12 (`eff90292`), c
 | 8 | En el aviso del sumiller, el botón «EN» era negro sobre negro | Se ve |
 | 9 | En «Tu bodega», el nombre de la etiqueta se leía mal sobre colores medios: 2,3 a 1 en el peor caso | De las dos tintas se usa la que más se lee. Nunca baja de 4 a 1. Si el local eligió su tinta, se respeta |
 
-**Dos efectos secundarios de estos arreglos, corregidos en #397:**
+**Dos efectos secundarios de estos arreglos, corregidos en #397, ya en la web pública (`aa6e86dd`):**
 
 - La tilde de «LÚMINA», ya entera, pisaba la línea pequeña de arriba. Ahora hay entre 7,6 y 8,8 px de aire, medido con la letra real de 320 a 1440 px.
 - En móvil, el comparador medía el sitio del texto una sola vez. Si la letra llegaba tarde, el plato pisaba el nombre. Lo cazó GitHub en el motor de Safari. Ahora se mide de nuevo cada vez que cambia un tamaño.

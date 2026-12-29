@@ -278,9 +278,11 @@ Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fu
 | PR | `main` | GitHub | Producción, comprobada con navegador en Chrome y Safari, a 390 y 1440 px |
 |---|---|---|---|
 | #392 | `82ff6a78` | 15 de 15 en verde | GSAP 3.13.0 llega de `vendor/gsap/`, igual byte a byte al del repo. Antes venía de `cdn.jsdelivr.net`. Sin errores de página |
-| #395 | `eff90292` | 23 de 23 en verde | Los nueve archivos publicados son los del repo. La tilde de «LÚMINA» y la «p» de «después» se ven enteras. Sin errores ni desbordamientos. **Un efecto secundario:** la tilde pisa la línea pequeña de arriba. Corregido en #397, en borrador, porque también cambia la web pública |
+| #395 | `eff90292` | 23 de 23 en verde | Los nueve archivos publicados son los del repo. La tilde de «LÚMINA» y la «p» de «después» se ven enteras. Sin errores ni desbordamientos. **Un efecto secundario:** la tilde pisa la línea pequeña de arriba. Corregido en #397 |
 
-Tras cada una, lo dormido sigue apagado (503).
+**#397, los dos remates de #395**, también con el OK de Juan del 29/12: en `main` (`aa6e86dd`), 8 de 8 en verde. Medido en la web pública con la letra real, de 320 a 1440 px: la tilde deja entre 7,6 y 8,8 px de aire. El comparador en móvil está probado en local y en GitHub; no sale en la portada pública.
+
+Tras cada una, lo dormido sigue apagado (503). Falta verlo en un móvil de verdad.
 
 **Punto 6, estudiado con REA y SCULPT el 29/12:**
 
