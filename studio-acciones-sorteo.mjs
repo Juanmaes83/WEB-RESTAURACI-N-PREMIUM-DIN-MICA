@@ -13,7 +13,7 @@ const idiomas={
   'La lista está cerrada. El fallo corresponde al jurado y todavía no está disponible.':'The list is closed. The decision belongs to the jury and is not available yet.',
   'Acción cancelada después del cierre. No hay resultado.':'Action cancelled after closing. There is no result.',
   'Acta del sorteo':'Draw record','Resultado definitivo':'Final result','Ganadores':'Winners','Suplentes por orden':'Alternates in order',
-  'Resultado privado del ensayo. Todavía no se ha avisado a nadie.':'Private test result. Nobody has been notified yet.',
+  'Resultado privado del ensayo. Food Studio no envía avisos.':'Private test result. Food Studio does not send notifications.',
   'Descargar acta':'Download record','Datos de comprobación':'Verification details','Cierre':'Closed','Sorteo efectuado':'Drawn',
   'Cerró la lista':'Closed by','Realizó el sorteo':'Drawn by','Método':'Method','Huella de la lista':'List fingerprint',
   'Versión de la acción':'Action version','Formulario de la web':'Website form','Identificador':'ID',
@@ -123,7 +123,7 @@ export function cierreYSorteo(I,request,a,acta,recargar){
     };
     main.append(tr('strong','Resultado definitivo'),tr('h4','Ganadores'),puestos(fallo.titulares,'ar-ganadores'));
     if(fallo.reservas.length)main.append(tr('h4','Suplentes por orden'),puestos(fallo.reservas,''));
-    main.append(tr('p','Resultado privado del ensayo. Todavía no se ha avisado a nadie.'));
+    main.append(tr('p','Resultado privado del ensayo. Food Studio no envía avisos.'));
   }
   if(acta){
     const datos=[['Cierre',fecha(acta.cerrada)],['Cerró la lista',acta.cerradaPor],['Versión de la acción',acta.revision],['Huella de la lista',acta.huella]];
@@ -137,7 +137,7 @@ export function cierreYSorteo(I,request,a,acta,recargar){
       const texto=[t('Acta del sorteo'),a.titulo,`${t('Identificador')}: ${a.id}`,'',
         `${t('Participantes válidos')}: ${acta.total}`,...datos.map(([k,v])=>`${t(k)}: ${v}`),'',
         t('Ganadores'),...fallo.titulares.map(linea),...(fallo.reservas.length?['',t('Suplentes por orden'),...fallo.reservas.map(linea)]:[]),'',
-        t('Resultado privado del ensayo. Todavía no se ha avisado a nadie.'),''].join('\n');
+        t('Resultado privado del ensayo. Food Studio no envía avisos.'),''].join('\n');
       const url=URL.createObjectURL(new Blob([texto],{type:'text/plain;charset=utf-8'}));
       el('a',{href:url,download:`acta-${a.id}.txt`}).click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);

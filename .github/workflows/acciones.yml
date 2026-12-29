@@ -11,7 +11,8 @@ on:
       - 'server/encendido.mjs'
       - 'supabase/candidates/acciones*.sql'
       - 'tests/acciones-*.mjs'
-      - 'tests/support/acciones.mjs'
+      - 'tests/support/acciones*.mjs'
+      - 'commerce/access.mjs'
       - '.github/workflows/acciones.yml'
 permissions:
   contents: read
@@ -36,7 +37,7 @@ jobs:
           pg_config --bindir >> "$GITHUB_PATH"
       - name: Contratos y PostgreSQL en memoria
         run: |
-          for test in modelo cupon redes pg ficha qr participar entradas sorteo; do
+          for test in modelo cupon redes pg ficha qr participar entradas sorteo premios; do
             node "tests/acciones-$test.mjs"
           done
       - name: Dos conexiones en PostgreSQL local
@@ -49,6 +50,7 @@ jobs:
           node tests/acciones-participar-ui.mjs
           node tests/acciones-entradas-ui.mjs
           node tests/acciones-sorteo-ui.mjs
+          node tests/acciones-premios-ui.mjs
       - name: Ficha y participación en WebKit
         env:
           MOTOR: webkit
@@ -59,6 +61,7 @@ jobs:
           node tests/acciones-participar-ui.mjs
           node tests/acciones-entradas-ui.mjs
           node tests/acciones-sorteo-ui.mjs
+          node tests/acciones-premios-ui.mjs
       - name: Studio y bolsa
         run: |
           node --import ./tests/support/local-resources.mjs tests/acciones-e2e.mjs
@@ -66,6 +69,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: acciones-ar09
+          name: acciones-ar10
           path: qa-acciones/
           retention-days: 7

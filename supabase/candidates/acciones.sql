@@ -310,6 +310,7 @@ begin
         return '{"status":422,"ok":false,"reason":"sorteo"}'; end if;
       insert into public.accion_resoluciones(restaurant_id,accion_id,metodo,algoritmo,titulares,reservas,fecha,actor)
         values(p_restaurant,a.id,'sorteo',p_input->>'algoritmo',titulares,reservas,instante,p_user);
+      perform public.acciones_adjudicar(p_restaurant,a.id,p_user);
       salida:='{"status":201,"ok":true}';
     end if;
   end if;
@@ -323,6 +324,192 @@ end $$;
 revoke all on function public.acciones_cerrar(uuid,uuid,jsonb,jsonb),public.acciones_resolver(uuid,uuid,jsonb,jsonb)
   from public,anon,authenticated;
 grant execute on function public.acciones_cerrar(uuid,uuid,jsonb,jsonb),public.acciones_resolver(uuid,uuid,jsonb,jsonb) to service_role;
+
+-- AR10 · Una fila por premio. El código solo se guarda como huella. Cada cambio queda en el historial.
+create table public.accion_entregas(
+  restaurant_id uuid not null, accion_id uuid not null, plaza integer not null check(plaza>0),
+  entrada uuid, estado text not null default 'adjudicada' check(estado in ('adjudicada','entregada','sin_adjudicar')),
+  limite timestamptz not null, codigo text check(codigo ~ '^[0-9a-f]{64}$'), vence timestamptz,
+  entregada timestamptz, actor uuid, clave text,
+  primary key(restaurant_id,accion_id,plaza), unique(restaurant_id,accion_id,entrada), unique(restaurant_id,codigo),
+  foreign key(restaurant_id,accion_id) references public.accion_resoluciones on delete cascade,
+  check((estado='sin_adjudicar')=(entrada is null)), check((codigo is null)=(vence is null)),
+  check((estado='entregada')=(entregada is not null and actor is not null))
+);
+create table public.accion_entrega_eventos(
+  restaurant_id uuid not null, accion_id uuid not null, plaza integer not null, secuencia bigint generated always as identity,
+  entrada uuid, tipo text not null check(tipo in ('adjudicada','ascendida','codigo','renuncia','vencida','descartada','entregada','sin_adjudicar')),
+  actor uuid not null, fecha timestamptz not null default clock_timestamp(), motivo text,
+  primary key(restaurant_id,accion_id,plaza,secuencia),
+  foreign key(restaurant_id,accion_id,plaza) references public.accion_entregas on delete cascade
+);
+alter table public.accion_entregas enable row level security;
+alter table public.accion_entrega_eventos enable row level security;
+revoke all on public.accion_entregas,public.accion_entrega_eventos from public,anon,authenticated,service_role;
+create trigger accion_entrega_evento_fijo before update on public.accion_entrega_eventos
+  for each row execute function public.acciones_inmutable();
+
+create function public.acciones_referencia(entrada uuid) returns text language sql immutable set search_path='' as $$
+  select upper(left(entrada::text,8))
+$$;
+-- Premios de una resolución de AR09 o AR11. El plazo de reclamación empieza al adjudicar.
+create function public.acciones_adjudicar(r uuid,a uuid,p_actor uuid) returns void language sql set search_path='' as $$
+  insert into public.accion_entregas(restaurant_id,accion_id,plaza,entrada,limite)
+    select r,a,n,x,s.fecha+make_interval(hours=>(v.datos->>'plazoHoras')::int)
+    from public.accion_resoluciones s join public.accion_cierres c using(restaurant_id,accion_id)
+    join public.accion_versiones v using(restaurant_id,accion_id,revision), unnest(s.titulares) with ordinality t(x,n)
+    where s.restaurant_id=r and s.accion_id=a;
+  insert into public.accion_entrega_eventos(restaurant_id,accion_id,plaza,entrada,tipo,actor)
+    select r,a,plaza,entrada,'adjudicada',p_actor from public.accion_entregas where restaurant_id=r and accion_id=a order by plaza;
+$$;
+create function public.acciones_premios_lista(r uuid,a uuid) returns jsonb language sql stable set search_path='' as $$
+  select jsonb_agg(jsonb_build_object('plaza',p.plaza,'estado',p.estado,'limite',p.limite,
+    'vencida',p.estado='adjudicada' and clock_timestamp()>=p.limite,'vence',case when p.estado='adjudicada' then p.vence end,
+    'entregada',p.entregada,'actor',p.actor,
+    'entrada',(select jsonb_build_object('id',e.id,'referencia',public.acciones_referencia(e.id),'fuente',e.fuente,
+      'alias',e.original->>'alias','respuesta',e.respuesta) from public.accion_revision e
+      where e.restaurant_id=r and e.accion_id=a and e.id=p.entrada),
+    'historial',(select jsonb_agg(jsonb_build_object('tipo',h.tipo,'referencia',public.acciones_referencia(h.entrada),
+      'actor',h.actor,'fecha',h.fecha,'motivo',h.motivo) order by h.secuencia) from public.accion_entrega_eventos h
+      where h.restaurant_id=r and h.accion_id=a and h.plaza=p.plaza)) order by p.plaza)
+  from public.accion_entregas p where p.restaurant_id=r and p.accion_id=a
+$$;
+revoke all on function public.acciones_referencia(uuid),public.acciones_adjudicar(uuid,uuid,uuid),public.acciones_premios_lista(uuid,uuid)
+  from public,anon,authenticated,service_role;
+
+-- Responsable: preparar un código o pasar al siguiente suplente. `entrada` evita actuar sobre quien ya no ocupa la plaza.
+create function public.acciones_premiar(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input);
+  instante timestamptz:=clock_timestamp();
+  accion uuid:=(p_input->>'accionId')::uuid;
+  oper text:=p_input->>'op';
+  d jsonb:=p_input->'datos';
+  p public.accion_entregas%rowtype;
+  siguiente uuid;
+  plazo interval;
+begin
+  if rechazo is not null then return rechazo; end if;
+  if not exists(select from public.acciones where restaurant_id=p_restaurant and id=accion and estado in ('programada','activa')) then
+    return '{"status":409,"ok":false,"reason":"estado"}'; end if;
+  -- Una sustitución repetida devuelve el estado guardado. Un código repetido se renueva: el anterior no llegó a verse.
+  if oper='emitir' or not exists(select from public.accion_operaciones where restaurant_id=p_restaurant and actor=p_user
+      and op=oper and clave=p_input->>'clave') then
+    select * into p from public.accion_entregas where restaurant_id=p_restaurant and accion_id=accion and plaza=(d->>'plaza')::int;
+    if not found then return '{"status":404,"ok":false,"reason":"premio"}'; end if;
+    if p.estado<>'adjudicada' or p.entrada is distinct from (d->>'entrada')::uuid then
+      return '{"status":409,"ok":false,"reason":"premio"}'; end if;
+    if oper='emitir' then
+      if instante>=p.limite then return '{"status":409,"ok":false,"reason":"premio_vencido"}'; end if;
+      update public.accion_entregas set codigo=p_input->>'codigo',vence=p.limite
+        where restaurant_id=p_restaurant and accion_id=accion and plaza=p.plaza;
+      insert into public.accion_entrega_eventos(restaurant_id,accion_id,plaza,entrada,tipo,actor,motivo)
+        values(p_restaurant,accion,p.plaza,p.entrada,'codigo',p_user,d->>'motivo');
+    else
+      if d->>'causa'='vencida' and instante<p.limite then return '{"status":409,"ok":false,"reason":"premio_vigente"}'; end if;
+      insert into public.accion_entrega_eventos(restaurant_id,accion_id,plaza,entrada,tipo,actor,motivo)
+        values(p_restaurant,accion,p.plaza,p.entrada,d->>'causa',p_user,d->>'motivo');
+      select x,make_interval(hours=>(v.datos->>'plazoHoras')::int) into siguiente,plazo
+        from public.accion_resoluciones s join public.accion_cierres c using(restaurant_id,accion_id)
+        join public.accion_versiones v using(restaurant_id,accion_id,revision), unnest(s.reservas) with ordinality t(x,n)
+        where s.restaurant_id=p_restaurant and s.accion_id=accion and not exists(select from public.accion_entrega_eventos h
+          where h.restaurant_id=p_restaurant and h.accion_id=accion and h.entrada=x) order by n limit 1;
+      update public.accion_entregas set entrada=siguiente,codigo=null,vence=null,
+        estado=case when siguiente is null then 'sin_adjudicar' else 'adjudicada' end,
+        limite=case when siguiente is null then limite else instante+plazo end
+        where restaurant_id=p_restaurant and accion_id=accion and plaza=p.plaza;
+      insert into public.accion_entrega_eventos(restaurant_id,accion_id,plaza,entrada,tipo,actor)
+        values(p_restaurant,accion,p.plaza,siguiente,case when siguiente is null then 'sin_adjudicar' else 'ascendida' end,p_user);
+    end if;
+    insert into public.accion_operaciones(restaurant_id,accion_id,actor,op,clave,huella,respuesta)
+      values(p_restaurant,accion,p_user,oper,p_input->>'clave',p_input->>'huella',
+        jsonb_build_object('status',200,'ok',true,'fecha',instante)) on conflict do nothing;
+  end if;
+  return jsonb_build_object('status',200,'ok',true,'premios',public.acciones_premios_lista(p_restaurant,accion));
+end $$;
+
+-- Mostrador: el código basta para encontrar el premio. Sin confirmar solo lo muestra.
+create function public.acciones_entregar(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  a public.acciones%rowtype;
+  p public.accion_entregas%rowtype;
+  roles jsonb:=public.staff_actor(p_restaurant,p_user);
+  sede text:=p_input->>'locationId';
+  instante timestamptz;
+begin
+  if not (p_sites ? sede) or coalesce(roles->>sede,roles->>'*','') not in ('owner','manager','attention') then
+    return '{"status":403,"ok":false,"reason":"role"}'; end if;
+  select x.* into a from public.acciones x join public.accion_entregas y on (y.restaurant_id,y.accion_id)=(x.restaurant_id,x.id)
+    where y.restaurant_id=p_restaurant and y.codigo=p_input->>'codigo' for update of x;
+  -- Leer la plaza otra vez con la acción ya bloqueada: pudo cambiar durante la espera.
+  select * into p from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id and codigo=p_input->>'codigo';
+  if not found then return '{"status":422,"ok":false,"reason":"codigo"}'; end if;
+  if a.location_id<>sede then return '{"status":409,"ok":false,"reason":"otra_sede"}'; end if;
+  if a.estado not in ('programada','activa') then return '{"status":409,"ok":false,"reason":"estado"}'; end if;
+  instante:=clock_timestamp();
+  if p.estado='entregada' then
+    if p.actor is distinct from p_user or p.clave is distinct from p_input->>'clave' then
+      return jsonb_build_object('status',409,'ok',false,'reason','entregada','entregada',p.entregada,'zona',a.zona); end if;
+  elsif instante>=p.vence then return '{"status":409,"ok":false,"reason":"codigo_vencido"}';
+  elsif p_input->'confirmar'='true'::jsonb then
+    update public.accion_entregas set estado='entregada',entregada=instante,actor=p_user,clave=p_input->>'clave'
+      where restaurant_id=p_restaurant and accion_id=a.id and plaza=p.plaza returning * into p;
+    insert into public.accion_entrega_eventos(restaurant_id,accion_id,plaza,entrada,tipo,actor)
+      values(p_restaurant,a.id,p.plaza,p.entrada,'entregada',p_user);
+  end if;
+  return jsonb_build_object('status',200,'ok',true,'premio',jsonb_build_object('titulo',a.titulo,'premio',a.datos->>'premio',
+    'plaza',p.plaza,'referencia',public.acciones_referencia(p.entrada),'entregada',p.entregada,'zona',a.zona,
+    'alias',(select original->>'alias' from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id and id=p.entrada)));
+end $$;
+
+-- Quien participó con su cuenta: consulta su resultado y, si ha ganado, pide un código breve.
+create function public.acciones_premio(p_restaurant uuid,p_slug uuid,p_user uuid,p_codigo text default null)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  a public.acciones%rowtype;
+  e uuid;
+  p public.accion_entregas%rowtype;
+  instante timestamptz;
+  puesto text;
+begin
+  select * into a from public.acciones where restaurant_id=p_restaurant and slug=p_slug and estado in ('programada','activa')
+    and tipo<>'promo' and jsonb_typeof(datos->'ficha')='object' for update;
+  if not found or p_user is null then return '{"status":404,"ok":false,"reason":"accion"}'; end if;
+  select id into e from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user;
+  if not found then return '{"status":200,"ok":true,"estado":"sin_entrada"}'; end if;
+  if not exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id) then
+    return '{"status":200,"ok":true,"estado":"pendiente"}'; end if;
+  instante:=clock_timestamp();
+  select * into p from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id and entrada=e;
+  if not found then
+    puesto:=case when exists(select from public.accion_entrega_eventos where restaurant_id=p_restaurant and accion_id=a.id and entrada=e)
+        then 'retirado'
+      when exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id and e=any(reservas))
+        and exists(select from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id and estado='adjudicada')
+        then 'suplente' else 'sin_premio' end;
+    return jsonb_build_object('status',200,'ok',true,'estado',puesto,'referencia',public.acciones_referencia(e));
+  end if;
+  if p.estado='adjudicada' and instante>=p.limite then puesto:='vencido'; else puesto:=p.estado; end if;
+  if p_codigo is not null then
+    if puesto<>'adjudicada' then return '{"status":409,"ok":false,"reason":"premio"}'; end if;
+    update public.accion_entregas set codigo=p_codigo,vence=least(p.limite,instante+interval '15 minutes')
+      where restaurant_id=p_restaurant and accion_id=a.id and plaza=p.plaza returning * into p;
+    if not exists(select from public.accion_entrega_eventos where restaurant_id=p_restaurant and accion_id=a.id
+        and entrada=e and tipo='codigo' and actor=p_user) then
+      insert into public.accion_entrega_eventos(restaurant_id,accion_id,plaza,entrada,tipo,actor)
+        values(p_restaurant,a.id,p.plaza,e,'codigo',p_user);
+    end if;
+  end if;
+  return jsonb_build_object('status',200,'ok',true,'estado',puesto,'referencia',public.acciones_referencia(e),
+    'premio',a.datos->>'premio','limite',p.limite,'entregada',p.entregada)
+    ||case when p_codigo is null then '{}' else jsonb_build_object('vence',p.vence) end;
+end $$;
+revoke all on function public.acciones_premiar(uuid,uuid,jsonb,jsonb),public.acciones_entregar(uuid,uuid,jsonb,jsonb),
+  public.acciones_premio(uuid,uuid,uuid,text) from public,anon,authenticated;
+grant execute on function public.acciones_premiar(uuid,uuid,jsonb,jsonb),public.acciones_entregar(uuid,uuid,jsonb,jsonb),
+  public.acciones_premio(uuid,uuid,uuid,text) to service_role;
 
 create function public.acciones_studio(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
 returns jsonb language plpgsql security definer set search_path='' as $$
@@ -495,10 +682,14 @@ begin
           where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision');
         a.estado:='cancelada';
       elsif oper='archivar' and (a.estado='cancelada' or (a.estado in ('programada','activa') and a.fin<=instante)) then
-        if a.estado<>'cancelada' and (not public.acciones_revisadas(p_restaurant,a.id) or
+        -- Con resultado, basta con que no quede ningún premio por entregar o reasignar.
+        if exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id) then
+          if exists(select from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id and estado='adjudicada')
+            then return '{"status":409,"ok":false,"reason":"premios"}'; end if;
+        elsif a.estado<>'cancelada' and (not public.acciones_revisadas(p_restaurant,a.id) or
             exists(select from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id and estado='valida'))
-          then return '{"status":409,"ok":false,"reason":"entradas"}'; end if;
-        if exists(select from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision'))
+          then return '{"status":409,"ok":false,"reason":"entradas"}';
+        elsif exists(select from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision'))
           then return '{"status":409,"ok":false,"reason":"entradas"}'; end if;
         a.estado:='archivada';
       else
@@ -520,7 +711,8 @@ begin
   end if;
   -- El acta contiene respuestas de participantes: solo para quien gestiona.
   if oper='ver' and perfil in ('owner','manager') then
-    salida:=salida||jsonb_build_object('acta',public.acciones_acta(p_restaurant,a.id));
+    salida:=salida||jsonb_build_object('acta',public.acciones_acta(p_restaurant,a.id),
+      'premios',public.acciones_premios_lista(p_restaurant,a.id));
   end if;
   if oper<>'ver' then
     insert into public.accion_eventos(restaurant_id,accion_id,revision,actor,op,motivo)
