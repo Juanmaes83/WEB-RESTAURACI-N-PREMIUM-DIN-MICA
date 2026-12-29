@@ -154,6 +154,8 @@
     state.target = target; state.defaultCat = target ? guessCategory(target) : 'platos';
     state.cat = target ? state.defaultCat : 'todas';
     const d = dialog(); d.querySelector('.mf-status').textContent = '';
+    /* antes de que se repinte: que no quede ningún «¿Seguro?» de la vez anterior */
+    d.querySelectorAll('.mf-del[data-confirm]').forEach(b => { delete b.dataset.confirm; b.textContent = t('Borrar'); });
     if (!d.open) d.showModal();
     pintaNube(); nube?.abre();
     return render();
