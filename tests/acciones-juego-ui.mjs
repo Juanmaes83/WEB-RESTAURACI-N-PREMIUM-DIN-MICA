@@ -41,7 +41,7 @@ async function anchos(s,selector,nombre){
   const box=s.p.locator(selector);
   for(const width of [320,390,1200]){
     await s.p.setViewportSize({width,height:844});
-    // En la CI, WebKit dio una vez el ancho nuevo sin recolocar. Un desborde que dure sigue fallando y dice qué elemento es.
+    // El ancho nuevo puede tardar un instante. Un desborde que dure falla y dice qué elemento es.
     await s.p.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1,null,{timeout:3000}).catch(async()=>assert.fail(nombre+width+' '+
       await s.p.evaluate(()=>JSON.stringify([innerWidth,document.documentElement.scrollWidth,...[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.tagName+'#'+e.id).slice(0,12)]))));
     for(const alto of await box.locator(':is(button,input:not([type=radio],[type=checkbox]),label.accept)').evaluateAll(xs=>xs.map(x=>x.getBoundingClientRect().height)))assert.ok(alto>=43.9,nombre+width+' '+alto);
@@ -159,6 +159,8 @@ try{
   await uno.p.getByText('al menos 2 de 3.').waitFor();
   const elegir=async(s,xs)=>{for(const [i,n] of xs.entries())await s.p.locator(`[name=pregunta-${i}]`).nth(n).check();await s.p.locator('#entry input[type=checkbox]').check()};
   await elegir(uno,[0,1,1]);
+  assert.equal(await uno.p.getByRole('radiogroup').count(),3);
+  assert.equal(await uno.p.getByRole('radiogroup',{name:'¿Qué lleva el alioli?'}).count(),await uno.p.getByText('¿Qué lleva el alioli?',{exact:true}).count());
   await anchos(uno,'#entry','cuestionario');
   await uno.p.locator('#entry button[type=submit]').click();
   await uno.p.locator('#entry').getByText('Aciertos: 2 / 3. Entras en el sorteo.').waitFor();
