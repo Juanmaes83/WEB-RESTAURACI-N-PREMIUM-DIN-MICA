@@ -101,6 +101,7 @@ Por orden y de una en una.
 | **C19** | Manual de marca del local en una hoja A4 | Propuesto. Va con C17 | Se imprime bien |
 | **C20** | `opinion.html` y `espera.html` se salen 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Páginas ya publicadas: pide el sí | Caben a 320 px |
 | **C21** | Un enlace a un local que no existe enseña LÚMINA sin avisar. Y la portada dice «LÚMINA» si el dueño solo cambia el nombre (con C14). Ver [`AUDITORIA-CLAUDE-29-12.md`](AUDITORIA-CLAUDE-29-12.md) | Cambia la web: pide el sí | Ningún cliente ve la marca de otro |
+| **C25** | **Cupones y promociones: falta la pantalla.** El cálculo ya está hecho y probado (FS07, `commerce/promotions.mjs`): importe fijo o porcentaje, fechas, mínimo, usos y platos excluidos. Pero ninguna sección del Studio deja crearlos | Sin empezar. Dormido, en «Mi carta» o «Clientes» | El dueño crea un cupón en menos de un minuto y el servidor lo aplica |
 
 ### 4.2 Necesita el sí de Juan antes
 
