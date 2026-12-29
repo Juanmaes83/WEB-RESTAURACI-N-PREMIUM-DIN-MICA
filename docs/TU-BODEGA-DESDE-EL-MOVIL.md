@@ -37,6 +37,7 @@ El lector de Excel es propio, sin librerías: no lee fórmulas sin calcular, `.x
 
 En la ficha de cada vino: cuántas quedan (− y +), a partir de cuántas avisar y «Ha llegado una caja», con botellas, fecha y lote (escrito o leído de una foto). La lista tiene «Quedan pocas».
 
+- **Lo que se va escribiendo de una caja no se pierde** si la ficha se repinta al llegar un cambio al servidor. Antes sí; lo encontró la prueba el 29/12.
 - **Solo lo ve el equipo.** El servidor quita existencias, avisos y lotes de la web publicada.
 - **Los pedidos no las descuentan solos**, y a cero la botella no se marca sola como agotada: se avisa. Descontar solas pide atar la bodega al Pedido y es otra pieza.
 
