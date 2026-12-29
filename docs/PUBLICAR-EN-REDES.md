@@ -1,6 +1,6 @@
 # Publicar en redes (C26, piezas A, B y C) y «Publicar mi web» (C27)
 
-29/12/2026 · **Construido y dormido.** Lo enciende `PUBLICAR_REDES_TEST` en ensayo y la lista por local en Producción (módulo `publicar-redes`). Necesita el Studio por zonas ([`STUDIO-ORDEN.md`](STUDIO-ORDEN.md)). Lo pidió Juan el 29/12; el plan está en [`PLAN-STUDIO.md`](PLAN-STUDIO.md).
+29/12/2026 · **Fusionado y dormido** (#422, con el sí de Juan). Comprobado después: Producción publicada, sin errores y sin ningún módulo encendido. Sin probar en un móvil de verdad ni con cuentas reales. Lo enciende `PUBLICAR_REDES_TEST` en ensayo y la lista por local en Producción (módulo `publicar-redes`). Necesita el Studio por zonas ([`STUDIO-ORDEN.md`](STUDIO-ORDEN.md)). Lo pidió Juan el 29/12; el plan está en [`PLAN-STUDIO.md`](PLAN-STUDIO.md).
 
 Está en **Clientes › Publicar en redes**.
 

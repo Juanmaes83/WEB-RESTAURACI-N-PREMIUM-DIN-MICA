@@ -43,9 +43,11 @@ jobs:
         include:
           - {parte: contrato-e-igual, maquina: ubuntu-24.04, motor: chromium, pruebas: contrato igual}
           - {parte: menu, maquina: ubuntu-24.04, motor: chromium, pruebas: menu}
+          - {parte: juntar, maquina: ubuntu-24.04, motor: chromium, pruebas: juntar}
           - {parte: movil, maquina: ubuntu-24.04, motor: chromium, pruebas: movil}
           - {parte: safari-igual-y-movil, maquina: macos-15, motor: webkit, pruebas: contrato igual movil}
           - {parte: safari-menu, maquina: macos-15, motor: webkit, pruebas: menu}
+          - {parte: safari-juntar, maquina: macos-15, motor: webkit, pruebas: juntar}
     name: studio por zonas (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
