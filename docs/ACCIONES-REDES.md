@@ -1,10 +1,12 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
-[Relevo para continuar con AR12](HANDOFF-ACCIONES-AR12.md)
+[Relevo para continuar con AR13](HANDOFF-ACCIONES-AR13.md)
 
 **Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupón y preparar varias publicaciones con enlaces a las bases. Al abrir cada enlace, el visitante ve la oferta o premio, las condiciones y el plazo en la zona de la sede. El restaurante puede consultar cuántas veces se abrió cada enlace según su origen y finalidad.
+
+**Hasta dónde llega AR12.** Un concurso puede pedir una foto en lugar de un texto. Nadie la ve hasta que el equipo comprueba derechos y contenido. El público puede votar una vez por cuenta. Su favorita es una mención aparte y no cambia el fallo del jurado.
 
 **Hasta dónde llega AR11.** Un concurso tiene jurado del propio equipo, criterios con peso y un fallo explicable. Cada persona vota sin ver nombres ni votos ajenos. El responsable solo puede fallar con todos los votos y debe motivar un empate.
 
@@ -14,7 +16,7 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 
 **Hasta dónde llega AR08.** El responsable puede importar un CSV autorizado, revisar formularios y comentarios y justificar decisiones. La ficha admite participación verificada en ensayo, sin suscripción comercial. El fallo del jurado corresponde a AR11. La difusión sigue siendo manual.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR11 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR12 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -24,9 +26,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Estado de entrega.** Once de veinte fichas (55 %) tienen implementación y pruebas en ensayo. AR12–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
+**Estado de entrega.** Doce de veinte fichas (60 %) tienen implementación y pruebas en ensayo. AR13–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-### Continuar desde AR12
+### Continuar desde AR13
 
 | Corte | Dónde está | Qué permite |
 |---|---|---|
@@ -41,8 +43,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | [AR09 · PR #434](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/434) | [clientes/acciones-ar09 · 5e238dbb](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b) | Cierre definitivo, sorteo único y acta. |
 | [AR10 · PR #435](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/435) | [clientes/acciones-ar10 · 961793a5](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/961793a53a47c685087298bb6825d1587795ffea) | Entrega con código de un uso, suplentes y resultado público. |
 | [AR11 · PR #436](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/436) | [clientes/acciones-ar11 · 097c3a3d](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/097c3a3d3b4c1a43072c22ea91fe146d46e84eb4) | Jurado, voto único por candidatura y fallo sin azar. |
+| [AR12 · PR #437](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/437) | [clientes/acciones-ar12 · ac89443c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ac89443c3daaafd3f258bd859d4638e6934c6087) | Concurso de fotos, revisión de derechos, voto por cuenta y retirada. |
 
-**Siguiente trabajo · AR12.** [Continuar por AR12](HANDOFF-ACCIONES-AR12.md). Revisar #425 a #432, #434 y #435 antes de abrir otra rama.
+**Siguiente trabajo · AR13.** [Continuar por AR13](HANDOFF-ACCIONES-AR13.md). Revisar #425 a #432, #434 y #435 antes de abrir otra rama.
 
 **Ficha pública en Chromium** · [320 px](acciones/ficha-320.png) · [390 px](acciones/ficha-390.png) · [1200 px](acciones/ficha-1200.png). Son ejemplos ficticios. El idioma cambia la interfaz y las fechas. Los textos del organizador se conservan en su idioma original.
 
@@ -768,6 +771,36 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 
 ### AR12 Ampliar a fotos y voto popular
 
+**Implementada en ensayo.** [PR #437](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/437) sobre AR11. [Código ac89443c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ac89443c3daaafd3f258bd859d4638e6934c6087) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52622910562). Sin fusión ni migración compartida.
+
+**Cómo probar.** En Acciones, crear un concurso con ficha pública y elegir «Participar con · Una foto». «Añadir voto popular» pide las horas de votación. Desde el enlace, una cuenta verificada elige foto, título y acepta las bases. En Studio, «Fotos recibidas» muestra cada imagen con su comprobación. Al cerrar la lista se abre la votación en la misma página pública.
+
+**Recorrido de la foto.** El navegador la redibuja con 1.600 px de lado mayor, lo que aplica el giro y quita la ubicación. El servidor entrega un permiso temporal para una sola ruta del cubo privado `accion-obras`. Al inscribirse, lee el archivo, comprueba que es un JPEG de hasta 3 MB y entre 400 y 2.000 px, lo rehace sin EXIF, XMP, ICC ni comentarios y borra la subida original. No descodifica los píxeles: una imagen con cabecera correcta y contenido dañado llega a la revisión y se rechaza allí.
+
+**Revisión.** Publicar exige marcar la comprobación y escribir qué se ha mirado. Si la misma imagen aparece en otra candidatura, se avisa. Mientras quede una foto por revisar no se puede cerrar la lista. La moderación de AR08 no admite fotos, para que nadie valide una sin verla.
+
+**Galería y voto.** Los enlaces de lectura duran cinco minutos. El orden no depende del autor, la fecha ni los votos, y no se enseñan recuentos durante la votación. `accion_apoyos` guarda cuenta y foto. No guarda IP, dispositivo ni huella del navegador, así que dos personas en la misma wifi votan sin problema. Nadie puede votar su propia foto. La tabla no se llama `accion_votos`, como proponía el plan, porque ese nombre es del jurado desde AR11.
+
+**Retirada.** La piden el autor desde su cuenta o el equipo con un motivo. Desaparece de la galería, deja el jurado, pierde sus votos y se borra el archivo. Si el borrado falla, Studio lo señala y permite repetirlo. Un enlace ya abierto puede funcionar hasta cinco minutos si el almacén conserva una copia. El cierre no se reescribe.
+
+**Favorita del público.** Se fija cuando termina el plazo. Un empate exige elegir y explicar. El resultado queda en `accion_popular` y no genera ningún premio.
+
+**Contrato.** POST /api/orders con `acciones-obra` y `paso` igual a `preparar`, `mia`, `retirar` o `votar`. POST /api/quotes con `acciones-galeria`. En Studio, `obras`, `obra` y `popular`. Apagado con `ACCIONES_FOTOS_TEST`. No hay funciones nuevas de Vercel.
+
+**REA y SCULPT.** A08 4dd6821f separa la descalificación de una foto de su puntuación. Se adopta: una foto retirada deja de contar sin tocar el cierre. A09 b9678521 permite un voto por foto o por concurso, y se toma la segunda opción. Se descarta su control, que confía en una huella enviada por el navegador, comprueba y escribe en pasos distintos y compone SQL con texto recibido. Licencias BSD de tres cláusulas y MIT. Implementación original, sin código ni dependencias ajenas.
+
+**Pruebas.** `acciones-fotos` cubre archivos cortados, otros formatos, metadatos, autor, reintentos, límite de intentos, obra pendiente invisible, doble voto, voto propio, retirada antes y después del cierre, borrado fallido, empate, RLS y apagado. En PostgreSQL con dos conexiones, dos pestañas de una cuenta dejan un voto, y retirar una foto borra también el voto que estaba en curso. `acciones-fotos-ui` sube imágenes dibujadas en la propia prueba y recorre todo a 320, 390 y 1200 px.
+
+**Errores encontrados y corregidos.** Cambiar de foto antes de enviar dejaba la primera guardada; ahora se borra al preparar la nueva. El campo decía «No file chosen» con la foto ya elegida. La primera CI falló en WebKit porque la prueba interceptaba la subida y ese motor no entrega el cuerpo. Se sustituyó por un almacén HTTP real de prueba y la segunda pasó.
+
+**CI verificada.** Los 17 controles del commit pasan. Las cuatro comprobaciones de navegador pasan en Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52622910562/artifacts/18187788927), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Rutas.** [commerce/acciones-imagen.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/commerce/acciones-imagen.mjs) · [server/acciones-medios.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/server/acciones-medios.mjs) · [accion-galeria.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/accion-galeria.mjs) · [studio-acciones-galeria.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/studio-acciones-galeria.mjs) · [accion-participar.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/accion-participar.mjs) · [accion.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/accion.mjs) · [accion.html](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/accion.html) · [studio-acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/studio-acciones.mjs) · [studio-acciones-jurado.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/studio-acciones-jurado.mjs) · [commerce/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/commerce/acciones.mjs) · [server/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/server/acciones.mjs) · [server/commerce-http.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/server/commerce-http.mjs) · [server/site.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/server/site.mjs) · [server/encendido.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/server/encendido.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/supabase/candidates/acciones.sql) · [tests/acciones-fotos.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/tests/acciones-fotos.mjs) · [tests/acciones-fotos-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/tests/acciones-fotos-ui.mjs) · [tests/acciones-concurrencia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/tests/acciones-concurrencia.mjs) · [tests/support/acciones-fotos.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/tests/support/acciones-fotos.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/ac89443c3daaafd3f258bd859d4638e6934c6087/.github/workflows/acciones.yml)
+
+**Evidencias.** Imágenes dibujadas para la prueba. Enviar a [320](acciones/ar12/enviar-320.png), [390](acciones/ar12/enviar-390.png) y [1200 px](acciones/ar12/enviar-1200.png) · revisar a [320](acciones/ar12/revisar-320.png), [390](acciones/ar12/revisar-390.png) y [1200 px](acciones/ar12/revisar-1200.png) · galería a [320](acciones/ar12/galeria-320.png), [390](acciones/ar12/galeria-390.png) y [1200 px](acciones/ar12/galeria-1200.png) · [confirmar voto](acciones/ar12/confirmar-390.png) · [jurado con fotos](acciones/ar12/mesa-390.png) · [favorita en inglés](acciones/ar12/favorita-en-390.png) · [resultado en Studio](acciones/ar12/popular-en-1200.png) · [vídeo de Studio](acciones/ar12/studio.webm).
+
+**Pendiente para Juanma.** Redactar con la gestoría la cesión de derechos e imagen y la regla para menores. Fijar cuánto se conservan las fotos y si se borran al cancelar la acción. Hoy cancelar no las borra. Decidir quién limpia las subidas que nunca se envían. Decidir si la favorita del público tendrá premio. No usar fotos reales antes de cerrar estos puntos.
+
 **Dónde intervenir.** Crear `server/acciones-medios.mjs` y `studio-acciones-galeria.mjs`. Ampliar el SQL candidato con `accion_obras` y `accion_votos`. Mantener separada [la biblioteca del restaurante](../restaurant-media.js#L35-L54).
 
 **Pasos.** Ensayar con imágenes propias ficticias. Flujo privado de subida con autorización temporal, validación de tamaño, formato y contenido, eliminación de metadatos y revisión de derechos antes de mostrar. Guardar solo la referencia en la entrada. Permitir retirar obra y revocar su acceso. Primera modalidad pública, un voto por cuenta verificada y acción con índice único. Mantener el premio popular separado del fallo del jurado salvo bases que fijen una ponderación.
@@ -997,4 +1030,4 @@ MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2
 
 - **Puede avanzar en ensayo** el desarrollo con contratos y datos inventados, simuladores y SQL candidato en memoria. Si falta aprobación externa, conservar el adaptador simulado, registrar el bloqueo y seguir con otra ficha independiente.
 - **Antes de activar** revisar con el responsable las bases, privacidad, plazo de conservación, borrado y reclamaciones. Para C6 se mantiene la revisión de gestoría. Para C26 D se necesitan cuentas y permisos por plataforma. Los envíos comerciales masivos requieren además revisión de consentimiento y baja. Las reglas operativas de [Food Studio](DOCUMENTO-UNICO.md#L209-L223) siguen aplicándose a base de datos, producción, cobros y comunicaciones.
-- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR11 están implementadas y ensayadas con los límites indicados. AR10–AR20 están diseñadas. Ninguna está verificada en producción.
+- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR12 están implementadas y ensayadas con los límites indicados. AR10–AR20 están diseñadas. Ninguna está verificada en producción.

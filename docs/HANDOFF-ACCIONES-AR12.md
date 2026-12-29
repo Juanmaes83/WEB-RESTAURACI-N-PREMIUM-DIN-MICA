@@ -1,4 +1,4 @@
-# Food Studio · Relevo AR12 · 30/12/2026
+# Food Studio · Relevo AR12 · 29/12/2026
 
 [Maestro](ACCIONES-REDES.md) · [AR11 · PR #436](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/436) · [Base 097c3a3d](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/097c3a3d3b4c1a43072c22ea91fe146d46e84eb4)
 
@@ -6,7 +6,7 @@
 
 ## Primera tarea de AR12
 
-Aplicar REA y SCULPT a las referencias de su fila, en las revisiones fijadas en §8: | [AR12](#ar12-ampliar-a-fotos-y-voto-popular) |
+Aplicar REA y SCULPT a las referencias de su fila, en las revisiones fijadas en §8: A08, A09.
 
 **Dónde intervenir.** Crear `server/acciones-medios.mjs` y `studio-acciones-galeria.mjs`. Ampliar el SQL candidato con `accion_obras` y `accion_votos`. Mantener separada [la biblioteca del restaurante](../restaurant-media.js#L35-L54).
 
