@@ -98,7 +98,8 @@ Por orden y de una en una.
 | **C17** | **Tu marca en todas partes.** Los colores, el logo y la letra del local en reservar, espera, cuenta, tienda, sumiller, QR, sellos y envases. Es un servicio que se vende | Propuesto en el mismo documento. **Decide Juan** | Cada local se reconoce sin leer su nombre, y siempre se lee |
 | **C18** | Habilidad propia de diseño, con la medición como prueba automática | Propuesto. Va detrás de C16 y C17 | Una pieza con letra de 9 px no pasa |
 | **C19** | Manual de marca del local en una hoja A4 | Propuesto. Va con C17 | Se imprime bien |
-| **C20** | `opinion.html` se sale 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Página ya publicada: pide el sí | Cabe a 320 px |
+| **C20** | `opinion.html` y `espera.html` se salen 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Páginas ya publicadas: pide el sí | Caben a 320 px |
+| **C21** | Un enlace a un local que no existe enseña LÚMINA sin avisar. Y la portada dice «LÚMINA» si el dueño solo cambia el nombre (con C14). Ver [`AUDITORIA-CLAUDE-29-12.md`](AUDITORIA-CLAUDE-29-12.md) | Cambia la web: pide el sí | Ningún cliente ve la marca de otro |
 
 ### 4.2 Necesita el sí de Juan antes
 
