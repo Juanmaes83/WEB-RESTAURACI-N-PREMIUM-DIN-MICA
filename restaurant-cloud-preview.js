@@ -259,6 +259,7 @@
       if (!response.ok || !data.ok) fail(response.status === 404 ? 'Esta web todavía no está publicada.' : unavailable);
       if (idPattern.test(data.projectId || '')) document.documentElement.dataset.restaurantId = data.projectId;
       if (data.accesos === true) document.documentElement.dataset.accesos = 'on';
+      if (data.marca === true) document.documentElement.dataset.marca = 'on';
       for (const [ref, url] of Object.entries(data.media || {})) if (/^https:\/\//.test(url)) mediaUrls.set(ref, url);
       const config=model.toRuntime(data.snapshot).config;
       if(data.projectId?.toLowerCase()===site.toLowerCase()&&Number.isSafeInteger(data.version)&&data.version>0
