@@ -93,6 +93,8 @@
     return .2126*c[0]+.7152*c[1]+.0722*c[2];
   }
   const inkFor=bg=>luminance(bg)>.36?'#17130f':'#f6f1e6';
+  /* la etiqueta es papel liso: de las dos tintas, la que más se lee sobre su color */
+  const inkEtiqueta=bg=>{const l=luminance(bg)+.05,c=t=>{const x=luminance(t)+.05;return Math.max(l,x)/Math.min(l,x)};return c('#17130f')>=c('#f6f1e6')?'#17130f':'#f6f1e6'};
 
   function wine(raw,i,T,byId){
     const type=T.find(t=>t.id===str(raw?.type))||T[0];
@@ -117,7 +119,7 @@
       /* Ficha 26: el motivo de sala para recomendarlo con cada plato (uno por plato que marida) */
       reasons:Object.fromEntries(Object.entries(raw?.reasons&&typeof raw.reasons==='object'?raw.reasons:{})
         .map(([id,t])=>[str(id),str(t).slice(0,140)]).filter(([id,t])=>t&&byId.has(id)&&(raw?.dishes||[]).includes(id))),
-      label:{color,ink:hex(L.ink,inkFor(color))},
+      label:{color,ink:hex(L.ink,inkEtiqueta(color))},
       shape:SHAPES.includes(raw?.shape)?raw.shape:type.shape,
       image:media(raw?.image)
     };
