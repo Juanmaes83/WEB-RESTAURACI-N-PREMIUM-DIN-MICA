@@ -1951,3 +1951,27 @@ revoke all on function public.acciones_mensaje_recibir(uuid,text,text,text,text,
 grant execute on function public.acciones_mensaje_recibir(uuid,text,text,text,text,text,text,text,timestamptz,boolean,uuid),public.acciones_aviso_estado(uuid,text,text,text,text),
   public.acciones_aviso_turno(uuid),public.acciones_aviso_paso(uuid,text,integer,text,text,text),public.acciones_atender(uuid,uuid,jsonb,jsonb),
   public.acciones_premio_aviso(uuid,uuid,jsonb,jsonb),public.acciones_consulta(uuid,uuid,uuid),public.acciones_consultas(uuid) to service_role;
+
+-- AR20 · Lo que un local debe antes de apagar Acciones. Solo lectura y solo de las sedes que gestiona quien pregunta.
+create function public.acciones_obligaciones(p_restaurant uuid,p_user uuid,p_sites jsonb) returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare roles jsonb:=public.staff_actor(p_restaurant,p_user); sedes text[]; ahora timestamptz:=clock_timestamp();
+begin
+  select coalesce(array_agg(s),'{}') into sedes from jsonb_array_elements_text(p_sites) s where coalesce(roles->>s,roles->>'*','') in ('owner','manager');
+  if sedes='{}' then return '{"status":403,"ok":false,"reason":"role"}'; end if;
+  return (with a as (select *,coalesce(datos->'juego'->>'modo' in ('ruleta','rasca'),false) inmediata from public.acciones
+      where restaurant_id=p_restaurant and location_id=any(sedes) and tipo<>'promo' and estado in ('programada','activa')),
+    personas as (select a.id,count(e.id) n from a left join public.accion_revision e on e.restaurant_id=p_restaurant and e.accion_id=a.id and e.estado in ('valida','revision') group by a.id)
+    select jsonb_build_object('status',200,'ok',true,'fecha',ahora,
+      'premios',(select coalesce(jsonb_agg(jsonb_build_object('accionId',a.id,'titulo',a.titulo,'sede',a.location_id,'zona',a.zona,'plaza',p.plaza,'premio',coalesce(p.premio,a.datos->>'premio'),
+        'referencia',public.acciones_referencia(p.entrada),'limite',p.limite,'vencida',p.limite<=ahora,'codigo',p.codigo is not null and p.vence>ahora) order by p.limite,a.id,p.plaza),'[]')
+        from public.accion_entregas p join a on a.id=p.accion_id where p.restaurant_id=p_restaurant and p.estado='adjudicada'),
+      'sinResolver',(select coalesce(jsonb_agg(jsonb_build_object('accionId',a.id,'titulo',a.titulo,'sede',a.location_id,'personas',n) order by a.fin,a.id),'[]')
+        from a join personas using(id) where a.fin<=ahora and not inmediata and not exists(select from public.accion_resoluciones s where s.restaurant_id=p_restaurant and s.accion_id=a.id)),
+      'abiertas',(select coalesce(jsonb_agg(jsonb_build_object('accionId',a.id,'titulo',a.titulo,'sede',a.location_id,'fin',a.fin,'zona',a.zona,'personas',n) order by a.fin,a.id),'[]') from a join personas using(id) where a.fin>ahora),
+      'anuncios',(select count(*) from public.accion_publicaciones p join public.acciones x on (x.restaurant_id,x.id)=(p.restaurant_id,p.accion_id)
+        where p.restaurant_id=p_restaurant and x.location_id=any(sedes) and p.estado in ('programada','incierta')),
+      'comerciales',(select count(*) from public.accion_avisos m join public.accion_conversaciones c on c.id=m.conversacion
+        where c.restaurant_id=p_restaurant and c.location_id=any(sedes) and m.finalidad='comercial' and m.estado in ('pendiente','incierto'))));
+end $$;
+revoke all on function public.acciones_obligaciones(uuid,uuid,jsonb) from public,anon,authenticated;
+grant execute on function public.acciones_obligaciones(uuid,uuid,jsonb) to service_role;

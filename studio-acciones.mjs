@@ -7,6 +7,7 @@ import {respuestasStudio} from './studio-acciones-mensajes.mjs';
 import {editorJuego} from './studio-acciones-juego.mjs';
 import {editorReferidos} from './studio-acciones-referidos.mjs';
 import {informeStudio} from './studio-acciones-informe.mjs';
+import {avisoParada,pendientesStudio} from './studio-acciones-parada.mjs';
 import {atencionStudio} from './studio-acciones-atencion.mjs';
 import {premiosStudio,mostrador} from './studio-acciones-premios.mjs';
 import {prepararFicha} from './studio-acciones-ficha.mjs';
@@ -63,7 +64,7 @@ function editor(host,I,request,first,projectId){
   const {t}=I;
   const tipos={promo:'Promoción',sorteo:'Sorteo',concurso:'Concurso'};
   const estados={borrador:'Borrador',programada:'Programada',activa:'Activa',cerrada:'Cerrada',cancelada:'Cancelada',archivada:'Archivada'};
-  const errores={ficha:'Completa la ficha pública y retira las direcciones de correo.',fichaApagada:'La ficha pública está desactivada.',hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
+  const errores={parada:'Acciones está en parada. Aquí no se empieza nada nuevo.',ficha:'Completa la ficha pública y retira las direcciones de correo.',fichaApagada:'La ficha pública está desactivada.',hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
     reservado:'Código reservado para otra acción.',agotado:'Cupón agotado.',cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
     motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',premios:'Quedan premios por entregar o reasignar.',fotosApagadas:'Los concursos de fotos están desactivados.',referidosApagados:'Las invitaciones están desactivadas.',referidos:'Revisa las invitaciones. No se combinan con ruleta ni rasca.',juegoApagado:'Los cuestionarios, la ruleta y el rasca están desactivados.',juego:'Revisa el cuestionario o los premios y las jugadas.',ponderado:'Activa las invitaciones para sortear con entradas adicionales.',
     formato:'Revisa el formato y las horas de votación.',
@@ -103,7 +104,7 @@ function editor(host,I,request,first,projectId){
     'Revisa la sede de la carta publicada.':'Check the location on the published menu.',
     'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.':'The time zone has changed. Check the dates and save again.',
     'Vuelve a iniciar sesión.':'Sign in again.','No tienes permiso para esta operación.':'You lack permission for this action.',
-    'Acción no disponible.':'Action unavailable.','Hay cambios. Copia tu texto antes de recargar.':'Changes detected. Copy your text before reloading.',
+    'Acciones está en parada. Aquí no se empieza nada nuevo.':'Actions is paused. Nothing new starts here.','Acción no disponible.':'Action unavailable.','Hay cambios. Copia tu texto antes de recargar.':'Changes detected. Copy your text before reloading.',
     'Sin respuesta. Repite la operación sin cambiar el formulario.':'No response. Retry without changing the form.'
   });
   const el=(tag,props={})=>Object.assign(document.createElement(tag),props);
@@ -173,9 +174,10 @@ function editor(host,I,request,first,projectId){
     const create=button('Nueva acción',()=>form());
     create.className='ar-main';
     const ve=page.sedes.some(s=>s.ver);
-    box.replaceChildren(...(ve?[create]:[]),button('Actualizar',()=>run('listar')));
+    box.replaceChildren(...(page.parada?[avisoParada(I)]:ve?[create]:[]),button('Actualizar',()=>run('listar')));
     if(page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(mostrador(I,seguro,page.sedes));
-    if(page.atencionOn&&page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(atencionStudio(I,seguro,page.sedes));
+    if(page.atencionOn&&page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(atencionStudio(I,seguro,page.sedes,page.parada));
+    if(page.revisionOn&&page.sedes.some(s=>s.gestionar))box.append(pendientesStudio(I,seguro,page.sedes,id=>run('ver',{accionId:id}),page.parada));
     for(const m of page.mesas||[])box.append(mesaJurado(I,seguro,m));
     if(!ve)return;
     if(!page.items.length)box.append(label('p','Todavía no hay acciones.'));
@@ -189,7 +191,7 @@ function editor(host,I,request,first,projectId){
   function form(a={},visitas,acta,premios){
     dirty=false;
     message('');
-    const saved=!!a.id,editable=!saved||a.estado==='borrador';
+    const saved=!!a.id,editable=!page.parada&&(!saved||a.estado==='borrador');
     const f=el('form'),controls={},groups={};
     const ref={accionId:a.id,revision:a.revision};
     const discard=()=>!dirty||confirm(t('Descartar los cambios sin guardar'));
@@ -277,7 +279,7 @@ function editor(host,I,request,first,projectId){
     };
     if(editable)f.append(label('button','Guardar borrador',{type:'submit',className:'ar-main'}));
     if(saved){
-      if(['activa','programada','cerrada'].includes(a.estado)){
+      if(!page.parada&&['activa','programada','cerrada'].includes(a.estado)){
         // Con la acción cerrada solo se publica el resultado, y solo si hay un premio adjudicado.
         const hayResultado=a.estado==='cerrada'&&!!premios?.some(p=>p.entrada);
         const purpose=el('select',{name:'finalidad'});
@@ -304,7 +306,7 @@ function editor(host,I,request,first,projectId){
       const manage=site(a.locationId)?.gestionar;
       const inmediato=['ruleta','rasca'].includes(a.juego?.modo);
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&!inmediato&&['activa','programada','cerrada'].includes(a.estado))
-        box.append(a.formato==='foto'?fotosStudio(I,seguro,a,!!acta):participantes(I,seguro,a,!!acta,page.fuentesOn));
+        box.append(a.formato==='foto'?fotosStudio(I,seguro,a,!!acta):participantes(I,seguro,a,!!acta,page.fuentesOn&&(!page.parada||a.estado==='cerrada')));
       if(page.publicarOn&&page.revisionOn&&manage&&!['borrador','archivada'].includes(a.estado))box.append(anunciosStudio(I,seguro,a));
       if(page.mensajesOn&&page.revisionOn&&manage&&a.ficha&&['activa','programada'].includes(a.estado))box.append(respuestasStudio(I,seguro,a));
       if(manage&&a.estado!=='borrador')box.append(informeStudio(I,seguro,a));
@@ -318,9 +320,9 @@ function editor(host,I,request,first,projectId){
       // El acta llega con la acción: recargar la recupera sin pedir otro sorteo.
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&!inmediato&&(acta||a.estado==='cerrada'))
         f.before(cierreYSorteo(I,seguro,a,acta,()=>recargar('.ar-acta'),page.equipo||[]));
-      if(page.revisionOn&&manage&&premios)f.before(premiosStudio(I,seguro,a,site(a.locationId).name,premios,()=>recargar('.ar-premios'),page.atencionOn));
+      if(page.revisionOn&&manage&&premios)f.before(premiosStudio(I,seguro,a,site(a.locationId).name,premios,()=>recargar('.ar-premios'),page.atencionOn,!page.parada));
       const activate=button('Activar en ensayo',()=>run('activar',ref));
-      if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
+      if(a.tipo==='promo'&&!page.parada)f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
       if(manage&&editable)f.append(activate);
       if(manage&&!premios?.some(p=>p.estado==='adjudicada')&&['cancelada','cerrada'].includes(a.estado))f.append(button('Archivar',()=>run('archivar',ref)));
       if(manage&&!acta?.resolucion&&!(inmediato&&premios)&&!['archivada','cancelada'].includes(a.estado)){

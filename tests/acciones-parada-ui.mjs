@@ -1,0 +1,95 @@
+// AR20 · El responsable revisa lo pendiente, para el local, entrega el último premio y apaga. ES/EN, tres anchos y dos motores.
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {chromium,webkit} from 'playwright';
+import {startServer} from './static-server.mjs';
+import {entornoAcciones} from './support/acciones.mjs';
+import {prepararSorteo} from './support/acciones-sorteo.mjs';
+import {panelAcciones} from './support/acciones-studio.mjs';
+import {ficha} from './support/acciones-referidos.mjs';
+import {rutaFicha} from '../commerce/acciones-ficha.mjs';
+import {setAlmacenFactory} from '../server/commerce-http.mjs';
+const {MOTOR,FOTOS}=process.env;
+const env=await entornoAcciones();
+const {R1,owner,post,sql,http,quotes,close}=env;
+setAlmacenFactory(async()=>null);
+for(const k of ['ACCIONES_TEST','ACCIONES_FICHA_TEST','ACCIONES_PARTICIPAR_TEST','ACCIONES_PUBLICAR_TEST','ACCIONES_MENSAJES_TEST','ACCIONES_ATENCION_TEST'])process.env[k]='1';
+const {crear}=prepararSorteo(env);
+const {server,url}=await startServer(0),b=await (MOTOR==='webkit'?webkit:chromium).launch(),errors=[];
+const {studio,medir}=panelAcciones({b,url,R1,http,quotes,errors,FOTOS,prefijo:'parada'});
+try{
+  const agente=randomUUID();
+  await sql('insert into auth.users(id) values ($1)',[agente]);
+  await sql("insert into public.staff_roles(restaurant_id,user_id,location_id,role) values ($1,$2,'local-a','attention')",[R1,agente]);
+  const cena=await crear(['Ana'],{titulo:'Cena de enero',suplentes:0,ficha,premio:'Menú de temporada para dos con maridaje'});
+  for(const op of ['cerrar','resolver'])assert.equal((await post(op,cena)).status,201,op);
+  await crear(['Paz','Leo'],{titulo:'Concurso terminado',suplentes:0});
+  const viva=await crear([],{titulo:'Sorteo de febrero',ficha},false);
+  const [{slug}]=await sql('select slug from public.acciones where id=$1',[viva.accionId]);
+  let s=await studio(owner),caja=s.p.locator('.ar-pendientes');
+  const di=t=>caja.locator('[role=status]').getByText(t).waitFor();
+  await caja.locator('summary').click();
+  await caja.getByText('Premios por entregar').waitFor();
+  for(const t of ['Terminadas sin ganador','Todavía abiertas'])await caja.getByText(t).waitFor();
+  assert.ok(!/Ana|Paz|Leo/.test(await caja.innerText()));
+  await s.p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.copiado=t}}}));
+  await caja.getByRole('button',{name:'Copiar lista de premios'}).click();
+  await di('No incluye nombres ni códigos.');
+  assert.match(await s.p.evaluate(()=>window.copiado),/^Cena de enero · local-a · Menú de temporada para dos con maridaje · [0-9A-F]{8} · /);
+  await medir(s.p,'.ar-pendientes','pendientes');
+  await s.idioma('en');
+  await caja.getByText('Prizes to hand over').waitFor();
+  if(FOTOS){await caja.evaluate(e=>scrollTo(0,e.getBoundingClientRect().top+scrollY-12));await s.p.screenshot({path:FOTOS+'/parada-en-390.png'})}
+  await s.idioma('es');
+  // Otra persona para el local mientras esta pantalla sigue abierta.
+  process.env.ACCIONES_PARADA_TEST='1';
+  await s.click('Nueva acción');
+  await s.p.locator('[name=titulo]').fill('No debería crearse');
+  await s.click('Guardar borrador');
+  await s.p.getByText('Acciones está en parada. Aquí no se empieza nada nuevo.').waitFor();
+  await s.ctx.close();
+  s=await studio(owner);caja=s.p.locator('.ar-pendientes');
+  await s.p.getByText('Acciones en parada',{exact:true}).waitFor();
+  await caja.getByText('Premios por entregar').waitFor();
+  assert.equal(await s.p.getByRole('button',{name:'Nueva acción'}).count(),0);
+  await medir(s.p,'.fs-acciones','inicio');
+  await caja.getByRole('button',{name:/Cena de enero/}).click();
+  const premios=s.p.locator('section.ar-premios');
+  await premios.getByRole('button',{name:'Preparar código'}).click();
+  await premios.locator('[name=comprobacion]').fill('Contestó desde su cuenta');
+  await premios.getByRole('button',{name:'Crear código nuevo'}).click();
+  const codigo=await premios.locator('.ar-codigo').textContent();
+  for(const n of ['Preparar publicación','Activar en ensayo','Guardar borrador'])assert.equal(await s.p.getByRole('button',{name:n,exact:true}).count(),0,n);
+  assert.equal(await s.p.locator('.ar-respuestas,.ar-anuncios').count(),0);
+  assert.equal(await premios.getByText('en la página de la acción').count(),0,'la página está cerrada');
+  await medir(s.p,'section.ar-premios','premio');
+  await s.ctx.close();
+  // En el mostrador, atención entrega y no ve la lista de pendientes.
+  const m=await studio(agente);
+  assert.equal(await m.p.locator('.ar-pendientes').count(),0);
+  await m.p.locator('[name=codigoEntrega]').fill(codigo);
+  await m.click('Comprobar código');
+  await m.p.getByText('Menú de temporada para dos con maridaje').waitFor();
+  await m.click('Confirmar entrega');
+  await m.p.getByText('Premio entregado.').waitFor();
+  await m.ctx.close();
+  // La página pública está cerrada durante la parada.
+  const p=await b.newPage({locale:'es-ES',viewport:{width:390,height:844}});
+  p.setDefaultTimeout(7500);p.on('pageerror',e=>errors.push(e.message));
+  await p.route('**/api/**',async route=>{const json=await quotes(route.request().postDataJSON());await route.fulfill({status:json.status,json})});
+  await p.goto(url+rutaFicha(R1,slug,{source:'web',content:'qr'}));
+  await p.getByText('Esta acción no está disponible.').waitFor();
+  // Terminar lo que falta deja la lista vacía. Después se apaga del todo y la pestaña no aparece.
+  await post('cancelar',{...viva,datos:{motivo:'Fin'}});
+  const [{id:otra}]=await sql("select id from public.acciones where titulo='Concurso terminado'");
+  await post('cancelar',{accionId:otra,revision:2,datos:{motivo:'Fin'}});
+  s=await studio(owner);
+  await s.p.getByText('No queda nada pendiente.').waitFor();
+  await medir(s.p,'.ar-pendientes','vacia');
+  assert.deepEqual(await s.p.evaluate(()=>window.RestaurantIdiomas.missing().filter(x=>/parada|pendiente|premio|anuncio|Orden/i.test(x))),[]);
+  await s.ctx.close();
+  for(const k of ['ACCIONES_TEST','ACCIONES_PARADA_TEST'])delete process.env[k];
+  await assert.rejects(studio(owner),/Timeout/,'apagado, no hay pestaña');
+  assert.deepEqual(errors,[]);
+  console.log('PASS AR20 · pendientes, parada, última entrega, página cerrada y apagado, ES/EN y 320/390/1200');
+}finally{setAlmacenFactory(null);await b.close();server.close();await close()}

@@ -47,7 +47,7 @@ async function despachar({rpc,id,ahora}){
   }catch(e){if(e?.rechazo)await paso(e.rechazo==='permiso'?'retenido':'fallido',{p_motivo:e.rechazo==='permiso'?'permiso':'rechazo'})}
 }
 
-export async function atencionStudio({rpc,op,who,sites,datos,clave,ahora=Date.now()}){
+export async function atencionStudio({rpc,op,who,sites,datos,clave,parada=false,ahora=Date.now()}){
   const call=(paso,extra={})=>rpc('acciones_atender',{...who,p_sites:sites,p_input:{paso,...extra}});
   const ver=async id=>{const r=await call('ver',{id});return r.ok?{...r,conectada:await conectada(r.conversacion)}:r};
   const conectada=async c=>{try{return (await cuentas(c.proveedor,{restaurantId:who.p_restaurant,locationId:c.sede})).some(x=>x.id===c.cuenta&&x.permisos.includes('mensajes'))}catch{return false}};
@@ -93,6 +93,7 @@ export async function atencionStudio({rpc,op,who,sites,datos,clave,ahora=Date.no
     const r=await call('aviso',{id,aviso:datos.aviso});
     if(!r.ok)return r;
     const m=r.aviso;
+    if(parada&&m.finalidad==='comercial')return error(409,'parada');
     // Quedó a medias antes de salir. El comercial no: ese espera a que alguien suelte la cola.
     if(m.estado==='pendiente'&&m.finalidad!=='comercial')await despachar({rpc,id:m.id,ahora});
     if(m.estado==='incierto'){
@@ -109,7 +110,7 @@ export async function atencionStudio({rpc,op,who,sites,datos,clave,ahora=Date.no
 }
 
 // Aviso individual a quien ganó con esa misma cuenta. Nunca lleva el código de recogida.
-export async function avisarPremio({rpc,who,sites,input,datos,accion,base,ahora=Date.now()}){
+export async function avisarPremio({rpc,who,sites,input,datos,accion,base,parada=false,ahora=Date.now()}){
   const {plaza,entrada,idioma}=datos,en=idioma==='en';
   if(!Number.isSafeInteger(plaza)||plaza<1||plaza>1000||!identificador(entrada))return error(422,'datos');
   const cola=extra=>rpc('acciones_premio_aviso',{...who,p_sites:sites,p_input:{...input,plaza,entrada,...extra}});
@@ -120,7 +121,7 @@ export async function avisarPremio({rpc,who,sites,input,datos,accion,base,ahora=
   let c;
   try{c=(await cuentas(p.fuente,local)).find(c=>c.permisos.includes('mensajes'))}catch{return error(503,'retry')}
   if(!c)return error(409,'canal');
-  const limite=new Date(p.limite).toLocaleString(en?'en-GB':'es-ES',{timeZone:accion.zona,dateStyle:'medium',timeStyle:'short'}),enlace=accion.ficha?'\n'+base+rutaFicha(who.p_restaurant,accion.slug,{source:'web',content:'resultado'}):'';
+  const limite=new Date(p.limite).toLocaleString(en?'en-GB':'es-ES',{timeZone:accion.zona,dateStyle:'medium',timeStyle:'short'}),enlace=accion.ficha&&!parada?'\n'+base+rutaFicha(who.p_restaurant,accion.slug,{source:'web',content:'resultado'}):'';
   const aviso=(en?`You have won “${accion.titulo}”: ${p.premio}. Your reference is ${p.referencia}. Reply here before ${limite} to collect it. We will never ask for bank details.`:
     `Has ganado en «${accion.titulo}»: ${p.premio}. Tu referencia es ${p.referencia}. Contesta aquí antes del ${limite} para recogerlo. Nunca te pediremos datos bancarios.`)+enlace;
   const g=await cola({cuenta:c.id,texto:aviso});

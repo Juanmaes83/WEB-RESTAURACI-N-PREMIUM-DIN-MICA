@@ -32,7 +32,7 @@ const estilo=`
 #studio .fs-acciones .ar-atencion .ar-texto{white-space:pre-wrap}
 #studio .fs-acciones .ar-atencion .ar-mal{color:#a3421a}
 #studio .fs-acciones .ar-atencion .ar-acciones{display:flex;flex-wrap:wrap;gap:8px}`;
-export function atencionStudio(I,request,sedes){
+export function atencionStudio(I,request,sedes,parada=false){
   I.add(idiomas);
   const el=(tag,props={},...hijos)=>{const n=Object.assign(document.createElement(tag),props);n.append(...hijos.filter(Boolean));return n};
   const tr=(tag,key,props={})=>el(tag,{...props,langKey:key,textContent:I.t(key)});
@@ -64,9 +64,9 @@ export function atencionStudio(I,request,sedes){
       if(c.espera)b.append(el('small',{className:'ar-mal'},c.espera+' ',tr('span','comercial en espera')));
       return el('li',{},b);
     })));
-    if(lugares.some(s=>s.ver)&&items.some(c=>c.espera))hijos.push(btn('Enviar los comerciales en espera',()=>pedir('atender',{paso:'pendientes'},'La cola se ha revisado.'),'ar-main'));
+    if(!parada&&lugares.some(s=>s.ver)&&items.some(c=>c.espera))hijos.push(btn('Enviar los comerciales en espera',()=>pedir('atender',{paso:'pendientes'},'La cola se ha revisado.'),'ar-main'));
     const sede=el('select',{name:'sedeEnsayo'},...lugares.map(s=>new Option(s.name,s.id))),nombre=el('input',{name:'clienteEnsayo',maxLength:40,value:'marta'}),texto=el('textarea',{name:'textoEnsayo',maxLength:500,rows:2});
-    hijos.push(el('details',{},tr('summary','Escribir como un cliente inventado'),el('div',{className:'ar-list'},campo('Sede',sede),campo('Nombre inventado',nombre),campo('Mensaje',texto),
+    if(!parada)hijos.push(el('details',{},tr('summary','Escribir como un cliente inventado'),el('div',{className:'ar-list'},campo('Sede',sede),campo('Nombre inventado',nombre),campo('Mensaje',texto),
       btn('Recibir en el ensayo',()=>texto.value.trim()?pedir('atender',{paso:'simular',locationId:sede.value,contacto:nombre.value.trim(),texto:texto.value}):texto.focus()))));
     cuerpo.replaceChildren(...hijos);
   }
@@ -85,7 +85,7 @@ export function atencionStudio(I,request,sedes){
       if(sale){
         const mal=['incierto','fallido','retenido'].includes(m.estado);
         li.append(el('small',{className:mal?'ar-mal':''},tr('strong',estados[m.estado]),...(m.motivo?[' · ',tr('span',motivos[m.motivo])]:[])));
-        if((mal||m.estado==='pendiente'&&m.finalidad!=='comercial')&&m.motivo!=='premio'&&(m.finalidad!=='comercial'||c.gestiona&&c.comercial))li.append(btn(m.estado==='incierto'?'Comprobar':'Reintentar',()=>hacer('repetir',{aviso:m.id})));
+        if((mal||m.estado==='pendiente'&&m.finalidad!=='comercial')&&m.motivo!=='premio'&&(m.finalidad!=='comercial'||c.gestiona&&c.comercial&&!parada))li.append(btn(m.estado==='incierto'?'Comprobar':'Reintentar',()=>hacer('repetir',{aviso:m.id})));
       }
       return li;
     })));
@@ -97,7 +97,7 @@ export function atencionStudio(I,request,sedes){
     hijos.push(campo('Respuesta',texto));
     if(!conectada)hijos.push(tr('p','La cuenta no está conectada. Copia el borrador y envíalo tú desde la red.'));
     hijos.push(el('div',{className:'ar-acciones'},conectada&&btn('Responder',()=>texto.value.trim()?hacer('responder',{texto:texto.value}):texto.focus(),'ar-main'),btn('Copiar borrador',copiar)));
-    if(c.gestiona){
+    if(c.gestiona&&!parada){
       hijos.push(tr('h4','Mensajes comerciales'),tr('p',c.comercial?'Permiso vigente en este canal.':c.baja?'Esta persona pidió la baja. No se le envían promociones.':'Sin permiso para promociones. Contestar a su consulta sí está permitido.'));
       if(c.comercial){
         const promo=el('textarea',{name:'promoConversacion',maxLength:900,rows:3});

@@ -55,13 +55,13 @@ function taller(I){
     fallo:r=>errores[r.reason]||errores[r.status]||'Sin respuesta. Repite la operación.'};
 }
 
-export function premiosStudio(I,request,a,sede,lista,recargar,avisos=false){
+export function premiosStudio(I,request,a,sede,lista,recargar,avisos=false,publica=true){
   const {el,tr,btn,campo,fecha,fallo}=taller(I);
   const main=el('section',{className:'ar-list ar-premios',tabIndex:-1},el('style',{textContent:estilo}));
   const titulo=tr('h3','Premios y entrega',{id:'ar-premios-titulo'});
   main.setAttribute('aria-labelledby',titulo.id);
   main.append(titulo);
-  if(a.ficha)main.append(tr('p','Si participó con su cuenta, puede ver su resultado y su código en la página de la acción.'));
+  if(a.ficha&&publica)main.append(tr('p','Si participó con su cuenta, puede ver su resultado y su código en la página de la acción.'));
   for(const p of lista){
     const vencida=p.vencida,abierta=p.estado==='adjudicada'&&a.estado==='cerrada';
     const [chip,clase]=p.estado==='entregada'?['Entregado','ar-ok']:p.estado==='sin_adjudicar'?['Sin adjudicar','ar-mal']:vencida?['Plazo vencido','ar-mal']:['Por entregar',''];

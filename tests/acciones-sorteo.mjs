@@ -174,12 +174,10 @@ try{
   await exec('set role service_role');
   try{await assert.rejects(sql('select 1 from public.accion_cierres'),/permission denied/)}finally{await exec('reset role')}
   const {accionesStudio}=await import('../server/acciones.mjs');
-  for(const [k,v] of [['VERCEL_ENV','production'],['ACCIONES_TEST','0']]){
-    const previo=process.env[k];
-    process.env[k]=v;
-    for(const op of ['cerrar','resolver'])
-      assert.equal((await accionesStudio({body:{op,...ref},user:{id:owner}})).status,404);
-    process.env[k]=previo;
-  }
+  process.env.VERCEL_ENV='production';
+  for(const op of ['cerrar','resolver'])assert.equal((await accionesStudio({body:{op,...ref},user:{id:owner}})).status,404);
+  process.env.VERCEL_ENV='preview';process.env.ACCIONES_TEST='0';
+  for(const op of ['cerrar','resolver'])assert.equal((await post(op,ref)).status,404);
+  process.env.ACCIONES_TEST='1';
   console.log('PASS AR09 · RLS, funciones privadas y puerta cerrada en producción');
 }finally{Object.assign(console,consola);await close()}
