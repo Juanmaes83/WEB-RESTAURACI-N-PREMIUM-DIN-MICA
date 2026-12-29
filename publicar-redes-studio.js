@@ -66,7 +66,7 @@
     'Anuncio':'Announcement','Recordatorio':'Reminder','Resultado':'Result',
     'La fecha del calendario solo cambia la publicación.':'The calendar date only changes the post.'});
   const vigente=async q=>{
-    try{return !!await verificar?.({local:q.local,accionId:q.accionId,accionVersion:q.accionVersion,finalidad:q.finalidad})}
+    try{return !!await verificar?.({local:q.local,accionId:q.accionId,accionVersion:q.accionVersion,finalidad:q.finalidad,texto:q.texto})}
     catch{return false}
   };
   const SIN_SITIO='No se ha podido guardar: este navegador no tiene sitio o no lo permite. Borra publicaciones antiguas o sal del modo privado.';

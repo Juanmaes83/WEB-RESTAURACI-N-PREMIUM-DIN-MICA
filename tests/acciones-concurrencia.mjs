@@ -84,7 +84,7 @@ try{
   assert.deepEqual(decisions.map(x=>x.status),[200,409]);
   // AR09 · Cierre frente a una moderación en curso, y dos sorteos a la vez con claves distintas.
   await a.query("update public.accion_observaciones set estado='valida' where accion_id=$1",[id]);
-  await a.query(`update public.acciones set fin=now()-interval '1 minute',datos=datos||'{"unidades":1,"suplentes":1}' where id=$1`,[id]);
+  await a.query(`update public.acciones set fin=now()-interval '1 minute',datos=datos||'{"unidades":1,"suplentes":1,"plazoHoras":48}' where id=$1`,[id]);
   await a.query('update public.accion_versiones v set datos=x.datos from public.acciones x where x.id=v.accion_id and x.id=$1',[id]);
   const rpc=name=>async(c,input)=>(await c.query(`select public.${name}($1,$2,'["local-a"]',$3) as result`,[r,u,input])).rows[0].result;
   const cerrar=rpc('acciones_cerrar'),resolver=rpc('acciones_resolver');
@@ -108,6 +108,28 @@ try{
   assert.deepEqual(fallos[0].acta,fallos[1].acta);
   assert.equal(fallos[1].acta.resolucion.titulares[0].id,candidatos[0]);
   assert.equal((await a.query('select 1 from public.accion_resoluciones')).rowCount,1);
+  // AR10 · Dos empleados leen el mismo código a la vez. Después, entrega frente a renuncia.
+  const premiar=rpc('acciones_premiar'),entregar=rpc('acciones_entregar');
+  const mezcla=(c,input)=>(input.locationId?entregar:premiar)(c,input);
+  const leer=(codigo,extra={})=>({codigo,locationId:'local-a',confirmar:true,clave:randomUUID(),...extra});
+  const huella=x=>x.repeat(64);
+  const premio=(op,entrada,extra={})=>pedir(op,{datos:{plaza:1,entrada,motivo:'Prueba',causa:'renuncia'},codigo:huella('a'),...extra});
+  const estado=async()=>(await a.query('select estado,entrada,codigo from public.accion_entregas where accion_id=$1',[id])).rows[0];
+  assert.equal((await premiar(a,premio('emitir',candidatos[0]))).status,200);
+  await a.query('begin');
+  const doble=[(await entregar(a,leer(huella('a')))).status];
+  await a.query('rollback');   // Una entrega que no se confirma no deja rastro.
+  assert.deepEqual([doble[0],(await estado()).estado],[200,'adjudicada']);
+  // La renuncia confirma primero: el código que esperaba ya no sirve y asciende la reserva.
+  const cruce=await race(premio('sustituir',candidatos[0]),leer(huella('a')),mezcla);
+  assert.deepEqual(cruce.map(x=>x.reason||x.status),[200,'codigo']);
+  assert.deepEqual(await estado(),{estado:'adjudicada',entrada:candidatos[1],codigo:null});
+  assert.equal((await premiar(a,premio('emitir',candidatos[1],{codigo:huella('b')}))).status,200);
+  const lecturas=await race(leer(huella('b')),leer(huella('b')),entregar);
+  assert.deepEqual(lecturas.map(x=>x.reason||x.status),[200,'entregada']);
+  assert.equal((await a.query("select 1 from public.accion_entrega_eventos where tipo='entregada'")).rowCount,1);
+  assert.equal((await premiar(b,premio('sustituir',candidatos[1]))).reason,'premio');
+  console.log('PASS AR10 · dos lecturas simultáneas, una entrega; renuncia frente a entrega sin doble premio');
   console.log('PASS AR09 · cierre frente a moderación, un solo cierre y un solo sorteo con dos conexiones');
   console.log('PASS AR08 · lote concurrente único y decisión obsoleta bloqueada');
   console.log('PASS AR07 · dos conexiones, mismo recibo y conflicto de otra clave');

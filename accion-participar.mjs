@@ -1,9 +1,25 @@
 import {rutaFicha} from './commerce/acciones-ficha.mjs';
 
 // Misma sesión de pestaña que Mi cuenta. Nunca montar el perfil ni llamar a customer-enter.
-const session='rs-customer-session';
-const get=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
-const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+export const session='rs-customer-session';
+export const get=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
+export const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+export async function pedirAcceso(email,returnPath){
+  const state=crypto.randomUUID();
+  sessionStorage.setItem('accion-vuelta',returnPath+':'+state);
+  const redirect=new URL(returnPath,location.origin);
+  redirect.searchParams.set('volver',state);
+  const config=await fetch('/api/restaurant-preview-config',{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+  if(!config.ok)throw Error();
+  const cfg=await config.json();
+  const endpoint=new URL('/auth/v1/otp',cfg.url);
+  if(endpoint.protocol!=='https:'||!cfg.key)throw Error();
+  endpoint.searchParams.set('redirect_to',redirect.href);
+  const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+    headers:{'Content-Type':'application/json',apikey:cfg.key},signal:AbortSignal.timeout(10000),
+    body:JSON.stringify({email,create_user:false})});
+  if(!res.ok)throw Error();
+}
 export function participacion(root,ref,t){
   const returnPath=ref&&rutaFicha(ref.restaurantId,ref.slug,ref.origen);
   const fragment=new URLSearchParams(location.hash.slice(1));
@@ -75,20 +91,7 @@ export function participacion(root,ref,t){
       try{
         if(!token){
           // Solo cuentas existentes. La prueba intercepta config y OTP sin salir del navegador.
-          const state=crypto.randomUUID();
-          sessionStorage.setItem('accion-vuelta',returnPath+':'+state);
-          const redirect=new URL(returnPath,location.origin);
-          redirect.searchParams.set('volver',state);
-          const config=await fetch('/api/restaurant-preview-config',{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
-          if(!config.ok)throw Error();
-          const cfg=await config.json();
-          const endpoint=new URL('/auth/v1/otp',cfg.url);
-          if(endpoint.protocol!=='https:'||!cfg.key)throw Error();
-          endpoint.searchParams.set('redirect_to',redirect.href);
-          const res=await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
-            headers:{'Content-Type':'application/json',apikey:cfg.key},signal:AbortSignal.timeout(10000),
-            body:JSON.stringify({email:value,create_user:false})});
-          if(!res.ok)throw Error();
+          await pedirAcceso(value,returnPath);
           message=['Abre el enlace en esta misma pestaña para continuar.','Open the link in this tab to continue.'];
         }else{
           key??=crypto.randomUUID();

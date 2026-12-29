@@ -43,15 +43,23 @@
       .hero h1{max-width:100%;margin-top:46px}
       .dates{grid-template-columns:minmax(0,1fr)}
     }
-    #entry{border-top:1px dashed #aa9b80;padding:clamp(22px,5vw,52px);background:#edf1e8;border-radius:0 0 18px 18px}
-    #entry form{display:grid;gap:16px;max-width:38rem}
-    #entry input,#entry textarea{font:inherit;color:inherit;min-height:48px;width:100%;margin-top:6px;border:1px solid #637868;border-radius:10px;padding:10px;background:#fffdf6}
-    #entry .accept{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
-    #entry input[type=checkbox]{flex:0 0 24px;width:24px;min-width:24px;max-width:24px;padding:0;height:24px;min-height:24px;margin:0;accent-color:#193930}
-    #entry button{background:#193930;color:#fffdf6;min-height:48px;font-weight:650;padding:10px 20px;justify-self:start}
-    #entry button:disabled{opacity:.65}
-    #entry [role=status]{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
-    #entry [role=status]:empty{margin:0}
+    :is(#entry,#prize){border-top:1px dashed #aa9b80;padding:clamp(22px,5vw,52px);background:#edf1e8;border-radius:0 0 18px 18px}
+    :is(#entry,#prize) form{display:grid;gap:16px;max-width:38rem}
+    :is(#entry,#prize) input,:is(#entry,#prize) textarea{font:inherit;color:inherit;min-height:48px;width:100%;margin-top:6px;border:1px solid #637868;border-radius:10px;padding:10px;background:#fffdf6}
+    :is(#entry,#prize) .accept{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+    :is(#entry,#prize) input[type=checkbox]{flex:0 0 24px;width:24px;min-width:24px;max-width:24px;padding:0;height:24px;min-height:24px;margin:0;accent-color:#193930}
+    :is(#entry,#prize) button{background:#193930;color:#fffdf6;min-height:48px;font-weight:650;padding:10px 20px;justify-self:start}
+    :is(#entry,#prize) button:disabled{opacity:.65}
+    :is(#entry,#prize) [role=status]{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+    :is(#entry,#prize) [role=status]:empty{margin:0}
+    #prize p{white-space:pre-line}
+    /* El resultado va antes que las bases. */
+    #prize:not([hidden]){display:grid;justify-items:start;gap:14px;border-top:0;border-radius:0}
+    #prize h2{margin:0}
+    #prize form{width:100%}
+    #prize [role=status]{margin:0}
+    #prize [role=status]:empty{display:none}
+    #prize .code{justify-self:stretch;padding:20px 10px;border-radius:14px;background:#193930;color:#ffe4a8;text-align:center;font:650 clamp(1.35rem,7vw,2.6rem)/1.2 ui-monospace,monospace;letter-spacing:.03em}
   </style>
 </head>
 <body>
@@ -70,7 +78,7 @@
         </svg>
         <p class="type"></p><h1></h1><p class="status"></p>
       </div>
-      <div class="paper"><div class="dates"></div><div class="body"></div><section id="entry" hidden></section></div>
+      <div class="paper"><div class="dates"></div><section id="prize" hidden></section><div class="body"></div><section id="entry" hidden></section></div>
     </article>
     <button id="retry" hidden>Volver a intentar</button>
   </main>

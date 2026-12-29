@@ -245,6 +245,14 @@ export async function orders(req,res){
       return send(res,await participar({...p,user}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
+  if(p.body.action==='acciones-premio'){
+    if(!participarOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'accion'});
+    try{
+      const {miPremio}=await import('./acciones-entrega.mjs');
+      const user=await userResolver(req.headers.authorization);
+      return send(res,await miPremio({...p,user}));
+    }catch{return send(res,{status:503,ok:false,reason:'retry'})}
+  }
   if(p.body.action==='acciones-studio'){
     if(!accionesOn(p.body.restaurantId))return send(res,{status:404,ok:false,reason:'apagado'});
     try{

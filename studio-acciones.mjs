@@ -1,5 +1,6 @@
 import {participantes} from './studio-acciones-entradas.mjs';
 import {cierreYSorteo} from './studio-acciones-sorteo.mjs';
+import {premiosStudio,mostrador} from './studio-acciones-premios.mjs';
 import {prepararFicha} from './studio-acciones-ficha.mjs';
 import {pieza,verificarPieza} from './commerce/acciones-redes.mjs';
 import {editorCupon} from './commerce/cupones-studio.mjs';
@@ -56,7 +57,7 @@ function editor(host,I,request,first,projectId){
   const estados={borrador:'Borrador',programada:'Programada',activa:'Activa',cerrada:'Cerrada',cancelada:'Cancelada',archivada:'Archivada'};
   const errores={ficha:'Completa la ficha pública y retira las direcciones de correo.',fichaApagada:'La ficha pública está desactivada.',hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
     reservado:'Código reservado para otra acción.',agotado:'Cupón agotado.',cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
-    motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',
+    motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',premios:'Quedan premios por entregar o reasignar.',
     sede:'Revisa la sede de la carta publicada.',zona:'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.',
     401:'Vuelve a iniciar sesión.',403:'No tienes permiso para esta operación.',404:'Acción no disponible.',
     409:'Hay cambios. Copia tu texto antes de recargar.',503:'Sin respuesta. Repite la operación sin cambiar el formulario.'};
@@ -65,8 +66,8 @@ function editor(host,I,request,first,projectId){
   I.add({
     'Código reservado para otra acción.':'Code reserved for another action.','Cupón agotado.':'Coupon exhausted.',
     'Comprobar cupón':'Check coupon','Cupón publicado y comprobado.':'Published coupon verified.',
-    'Preparar publicación':'Prepare post','Anuncio':'Announcement','Recordatorio':'Reminder',
-    'Resultado pendiente de resolución':'Result pending decision',
+    'Preparar publicación':'Prepare post','Quedan premios por entregar o reasignar.':'Some prizes are still to be handed over or reassigned.','Anuncio':'Announcement','Recordatorio':'Reminder',
+    'Resultado pendiente de resolución':'Result pending decision','Resultado':'Result',
     'Revisa la acción y sus condiciones antes de compartir.':'Review the action and terms before sharing.',
     'Completa la ficha pública y retira las direcciones de correo.':'Complete the public page and remove email addresses.',
     'La ficha pública está desactivada.':'The public page is disabled.',
@@ -122,7 +123,7 @@ function editor(host,I,request,first,projectId){
   const box=el('fieldset'),notice=el('p',{role:'status',tabIndex:-1});
   host.append(style,label('p','Ensayo privado. Los cambios en la web requieren publicación aparte.'),notice,box);
   let page=first,dirty=false;
-  const actas=new Map();
+  const actas=new Map(),premiosDe=new Map();
   const site=id=>page.sedes.find(s=>s.id===id);
   const translate=()=>{for(const n of host.querySelectorAll('*'))if(n.langKey)n.textContent=t(n.langKey)};
   I.onChange(translate);
@@ -147,18 +148,22 @@ function editor(host,I,request,first,projectId){
       page=r;
       list();
     }else{
-      // Solo `ver` trae el acta. Como no cambia, sigue en pantalla al cancelar o archivar.
-      if('acta' in r)actas.set(r.accionId,r.acta);
-      form(r.resultado,r.visitas,actas.get(r.accionId));
+      // Solo `ver` trae el acta y los premios. Cancelar o archivar no los cambia: siguen en pantalla.
+      if('acta' in r){actas.set(r.accionId,r.acta);premiosDe.set(r.accionId,r.premios)}
+      form(r.resultado,r.visitas,actas.get(r.accionId),premiosDe.get(r.accionId));
       if(op!=='ver')message('Acción guardada.');
     }
   }
+  const seguro=(op,fields)=>window.RestaurantLocal.id()===projectId?request(op,fields):Promise.resolve({ok:false});
   function list(){
     dirty=false;
     message('');
     const create=button('Nueva acción',()=>form());
     create.className='ar-main';
-    box.replaceChildren(create,button('Actualizar',()=>run('listar')));
+    const ve=page.sedes.some(s=>s.ver);
+    box.replaceChildren(...(ve?[create]:[]),button('Actualizar',()=>run('listar')));
+    if(page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(mostrador(I,seguro,page.sedes));
+    if(!ve)return;
     if(!page.items.length)box.append(label('p','Todavía no hay acciones.'));
     for(const a of page.items){
       const b=el('button',{type:'button',onclick:()=>run('ver',{accionId:a.id})});
@@ -167,7 +172,7 @@ function editor(host,I,request,first,projectId){
     }
     if(page.cursor)box.append(button('Ver más',()=>run('listar',{cursor:page.cursor})));
   }
-  function form(a={},visitas,acta){
+  function form(a={},visitas,acta,premios){
     dirty=false;
     message('');
     const saved=!!a.id,editable=!saved||a.estado==='borrador';
@@ -192,7 +197,7 @@ function editor(host,I,request,first,projectId){
       return control;
     }
     const where=el('select'),kind=el('select');
-    for(const s of page.sedes)where.append(new Option(s.name+' · '+s.timezone,s.id));
+    for(const s of page.sedes.filter(s=>s.ver))where.append(new Option(s.name+' · '+s.timezone,s.id));
     for(const [k,v] of Object.entries(tipos))kind.append(label('option',v,{value:k}));
     field('locationId','Sede',where).disabled=saved;
     field('tipo','Tipo',kind);
@@ -240,11 +245,14 @@ function editor(host,I,request,first,projectId){
     if(editable)f.append(label('button','Guardar borrador',{type:'submit',className:'ar-main'}));
     if(saved){
       if(['activa','programada','cerrada'].includes(a.estado)){
+        // Con la acción cerrada solo se publica el resultado, y solo si hay un premio adjudicado.
+        const hayResultado=a.estado==='cerrada'&&!!premios?.some(p=>p.entrada);
         const purpose=el('select',{name:'finalidad'});
         purpose.onchange=()=>ficha?.refresh?.(purpose.value);
         purpose.setAttribute('aria-label',t('Preparar publicación'));
-        for(const [k,v] of [['anuncio','Anuncio'],['aviso','Recordatorio'],['resultado','Resultado pendiente de resolución']])
-          purpose.append(label('option',v,{value:k,disabled:k==='resultado'}));
+        for(const [k,v] of [['anuncio','Anuncio'],['aviso','Recordatorio'],['resultado',hayResultado?'Resultado':'Resultado pendiente de resolución']])
+          purpose.append(label('option',v,{value:k,disabled:(k==='resultado')!==hayResultado}));
+        if(hayResultado){purpose.value='resultado';ficha?.refresh?.('resultado')}
         const prepare=button('Preparar publicación',async()=>{
           box.disabled=true;
           try{
@@ -257,27 +265,27 @@ function editor(host,I,request,first,projectId){
             await window.RestaurantPublicarStudio.ui.empieza(draft);
           }finally{box.disabled=false}
         });
-        prepare.disabled=purpose.disabled=a.estado==='cerrada';
+        prepare.disabled=purpose.disabled=a.estado==='cerrada'&&!hayResultado;
         f.append(purpose,prepare);
       }
       const manage=site(a.locationId)?.gestionar;
-      const privado=(op,fields)=>window.RestaurantLocal.id()===projectId?request(op,fields):Promise.resolve({ok:false});
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&['activa','programada','cerrada'].includes(a.estado))
-        box.append(participantes(I,privado,a,!!acta));
+        box.append(participantes(I,seguro,a,!!acta));
+      const recargar=async destino=>{
+        const anterior=box.firstChild;
+        await run('ver',{accionId:a.id});
+        if(box.firstChild===anterior)return false;
+        box.querySelector(destino)?.focus();
+        return true;
+      };
       // El acta llega con la acción: recargar la recupera sin pedir otro sorteo.
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&(acta||a.estado==='cerrada'))
-        f.before(cierreYSorteo(I,privado,a,acta,async()=>{
-          const anterior=box.querySelector('.ar-acta');
-          await run('ver',{accionId:a.id});
-          const nueva=box.querySelector('.ar-acta');
-          if(nueva===anterior)return false;
-          nueva?.focus();
-          return true;
-        }));
+        f.before(cierreYSorteo(I,seguro,a,acta,()=>recargar('.ar-acta')));
+      if(page.revisionOn&&manage&&premios)f.before(premiosStudio(I,seguro,a,site(a.locationId).name,premios,()=>recargar('.ar-premios')));
       const activate=button('Activar en ensayo',()=>run('activar',ref));
       if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
       if(manage&&editable)f.append(activate);
-      if(manage&&!acta?.resolucion&&['cancelada','cerrada'].includes(a.estado))f.append(button('Archivar',()=>run('archivar',ref)));
+      if(manage&&!premios?.some(p=>p.estado==='adjudicada')&&['cancelada','cerrada'].includes(a.estado))f.append(button('Archivar',()=>run('archivar',ref)));
       if(manage&&!acta?.resolucion&&!['archivada','cancelada'].includes(a.estado)){
         if(a.tipo==='promo')f.append(label('p','Cancelar aquí no retira el cupón de la carta.'));
         const reason=field('motivo',nombres.motivo,el('input',{maxLength:500}));
