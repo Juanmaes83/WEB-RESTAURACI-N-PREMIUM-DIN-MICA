@@ -23,10 +23,10 @@ const STATUS={'archivo-etiquetas':'ARCHIVO_ETIQUETAS','bol':'BOL','carta-pantall
 const NEVER=['home','reservas-ensayo','servicios','taller','visita'];
 
 if(part('servidor')){
-  await ok('el catálogo tiene los 43 interruptores que usa el servidor, ni uno más ni uno menos',()=>{
+  await ok('el catálogo tiene los interruptores que usa el servidor, ni uno más ni uno menos',()=>{
     const dir=new URL('../server/',import.meta.url),used=new Set();for(const f of readdirSync(dir))if(f.endsWith('.mjs'))for(const m of readFileSync(new URL(f,dir),'utf8').replace(/\/\*[\s\S]*?\*\//g,'').matchAll(/\b[A-Z][A-Z0-9_]*_TEST\b/g))used.add(m[0]);
-    assert.deepEqual([...used].sort(),[...FLAGS,...Object.keys(CLOSED)].sort());assert.equal(used.size,43);assert.equal(new Set(FLAGS.map(moduleName)).size,FLAGS.length)});
-  await ok('Producción sin lista: los 37 apagados, aunque su X_TEST esté puesto',()=>{for(const list of [undefined,'',' ',';',',',':'])for(const f of FLAGS)assert.equal(moduleOn(f,A,{...ALL,...P,MODULES_BY_RESTAURANT:list}),false,f)});
+    assert.deepEqual([...used].sort(),[...FLAGS,...Object.keys(CLOSED)].sort());assert.equal(new Set(FLAGS.map(moduleName)).size,FLAGS.length)});
+  await ok('Producción sin lista: todos apagados, aunque su X_TEST esté puesto',()=>{for(const list of [undefined,'',' ',';',',',':'])for(const f of FLAGS)assert.equal(moduleOn(f,A,{...ALL,...P,MODULES_BY_RESTAURANT:list}),false,f)});
   await ok('Producción con lista: ese local y ese módulo, y nada más',()=>{const e={...P,MODULES_BY_RESTAURANT:`${A}:caja, bol ;${B.toUpperCase()}:SALA`},on=id=>FLAGS.filter(f=>moduleOn(f,id,e));
     assert.deepEqual([on(A),on(A.toUpperCase()),on(B),on(NIL),on(''),on(undefined)],[['BOL_TEST','CAJA_TEST'],['BOL_TEST','CAJA_TEST'],['SALA_TEST'],[],[],[]])});
   await ok('no hay comodines, y lo mal escrito no enciende nada y se explica',()=>{
@@ -48,10 +48,10 @@ if(part('servidor')){
   await ok('ninguna llamada se deja el local por el camino',()=>{const dir=new URL('../server/',import.meta.url),bad=[];for(const f of readdirSync(dir))if(f.endsWith('.mjs'))for(const m of readFileSync(new URL(f,dir),'utf8').matchAll(/(\w+Enabled)\((?:e|env|process\.env)?\)(?!=>)/g))if(!['homeEnabled','tallerEnabled','attentionEnabled','serviciosEnabled'].includes(m[1]))bad.push(f+' · '+m[0]);assert.deepEqual(bad,[])});
   await ok('las rutas del equipo, con sesión: reservas, Studio móvil, resumen de la semana y pizarra, cada una en su local',async()=>{H.setUserResolver(async()=>({id:'dueño',email:'x@example.invalid'}));H.setRpcFactory(()=>async fn=>fn==='staff_actor'?{'*':'owner'}:fn==='restaurant_mobile_places'?[{id:A,name:'A'},{id:B,name:'B'}]:null);
     const token='x.'+Buffer.from(JSON.stringify({amr:[{timestamp:Math.floor(Date.now()/1000)}]})).toString('base64url')+'.x',staff=async(fn,body)=>{const r={setHeader(){},end(b){this.body=b}};await H[fn](Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]),{method:'POST',headers:{authorization:'Bearer '+token},socket:{}}),r);return JSON.parse(r.body)};
-    await withEnv({...ALL,...LIVE,MODULES_BY_RESTAURANT:`${A}:reservations-book,studio-movil,week-summary,heroes-wow`},async()=>{
+    await withEnv({...ALL,...LIVE,MODULES_BY_RESTAURANT:`${A}:reservations-book,studio-movil,week-summary,heroes-wow,tpv-parejas`},async()=>{
       assert.deepEqual([(await staff('kitchen',{restaurantId:A,action:'reservations-status'})).enabled,(await staff('kitchen',{restaurantId:B,action:'reservations-status'})).enabled],[true,false]);
       assert.deepEqual((await staff('kitchen',{restaurantId:A,action:'movil-locales'})).places?.map(x=>x.id),[A],'solo se ofrecen los locales encendidos');
-      for(const [fn,action,reason] of [['kitchen','movil-abrir','movil'],['kitchen','pizarra-leer','pizarra'],['pos','week','week']]){const [a,b]=[await staff(fn,{restaurantId:A,action}),await staff(fn,{restaurantId:B,action})];assert.deepEqual([b.status,b.reason],[404,reason],action);assert.notEqual(a.reason,reason,action)}})});
+      for(const [fn,action,reason] of [['kitchen','movil-abrir','movil'],['kitchen','pizarra-leer','pizarra'],['pos','week','week'],['pos','pairs','pairs'],['pos','pairs-save','pairs']]){const [a,b]=[await staff(fn,{restaurantId:A,action}),await staff(fn,{restaurantId:B,action})];assert.deepEqual([b.status,b.reason],[404,reason],action);assert.notEqual(a.reason,reason,action)}})});
   await ok('la lista no salta la otra puerta: un local que no puede vender en Producción sigue en 503',()=>withEnv({...LIVE,COMMERCE_PRODUCTION_RESTAURANTS:B,MODULES_BY_RESTAURANT:`${A}:caja`},async()=>assert.equal((await run({restaurantId:A,action:'caja-status'})).status,503)));
 }
 

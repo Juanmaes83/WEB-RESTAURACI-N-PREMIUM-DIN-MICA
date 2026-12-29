@@ -373,7 +373,7 @@ export async function kitchen(req,res){
 /* POST /api/pos — ficha 56. Dos usos en una sola función (límite de funciones de Vercel):
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
-import {posService,weekEnabled} from './pos.mjs';
+import {posService,weekEnabled,pairsEnabled} from './pos.mjs';
 import {customersService,clubJoinService,clubJoinEnabled} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
@@ -425,6 +425,10 @@ export async function pos(req,res){
     const s=posService({rpc:p.rpc,restaurantId:p.body.restaurantId}),b=p.body;
     if(b.action==='connect')return send(res,await s.connect({source:b.source,mapping:b.mapping,rotate:b.rotate===true}));
     if(b.action==='reconcile')return send(res,await s.reconcile(b.close||{}));
+    if(b.action==='pairs'||b.action==='pairs-save'){
+      if(!pairsEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'pairs'});
+      return send(res,b.action==='pairs'?await s.pairs():await s.savePairs(b.products));
+    }
     if(b.action==='week')return send(res,weekEnabled(process.env,p.body.restaurantId)?await s.week({endDate:String(b.endDate||'')}):{status:404,ok:false,reason:'week'});
     if(b.action==='insights'||b.action==='insights-costs'){
       if(!insightsEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'insights'});

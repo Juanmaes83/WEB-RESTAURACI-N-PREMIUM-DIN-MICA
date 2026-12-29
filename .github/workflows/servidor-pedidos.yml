@@ -110,6 +110,10 @@ on:
       - 'api/pos.js'
       - 'integrations/pos-ledger.mjs'
       - 'tests/pos-56-pg.mjs'
+      - 'integrations/pos-parejas.mjs'
+      - 'studio-tpv-parejas.mjs'
+      - 'tpv-parejas-en.mjs'
+      - 'tests/tpv-parejas*.mjs'
       - 'tests/support/pg-sandbox.mjs'
       - '.github/workflows/servidor-pedidos.yml'
   workflow_dispatch:
@@ -204,6 +208,8 @@ jobs:
         run: node tests/square-56-pg.mjs
       - name: Ficha 56 · TPV (avisos firmados y cierre, Postgres)
         run: node tests/pos-56-pg.mjs
+      - name: Parejas TPV ↔ carta (reglas + Postgres)
+        run: node tests/tpv-parejas.mjs && node tests/tpv-parejas-pg.mjs
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
@@ -215,6 +221,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Studio · bandeja y equipo en Chrome (servidor simulado)
         run: node tests/studio-kitchen-ui.mjs
+      - name: Studio · parejas del TPV en Chrome (servidor simulado)
+        run: node tests/tpv-parejas-ui.mjs
       - name: Studio · Cobros se actualiza tras el alta de Stripe (Chrome, servidor simulado)
         run: node tests/studio-connect-ui.mjs
       - name: FS13 · pantalla de seguimiento en Chrome

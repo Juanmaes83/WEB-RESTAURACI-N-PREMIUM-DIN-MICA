@@ -22,7 +22,7 @@ const sum=(l,f)=>l.reduce((s,x)=>s+f(x),0),by=(m,k,f)=>{if(!m.has(k))m.set(k,f()
 export function salesFrom({online=[],pos=[]}={}){
   const out=[],refs=new Map(),events=new Map();
   for(const o of online){const s={d:o.d,gross:o.total,back:o.refunded||0,known:o.known===true,lines:(o.lines||[]).map(l=>({id:text(l.id),kind:l.kind||'item',name:text(l.name),qty:l.qty|0,minor:Number.isInteger(l.totalMinor)?l.totalMinor:(l.unitMinor|0)*(l.qty|0)}))};out.push(s);refs.set(o.ref,s)}
-  for(const {d,type,e} of pos){if(type!=='sale')continue;const twin=e.orderRef&&refs.get(e.orderRef),s=twin||{d,back:0,known:false,lines:(e.lines||[]).map(l=>({id:text(l.productId),kind:'item',name:'',qty:l.qty|0,minor:l.amount|0}))};s.gross=e.total;if(!twin)out.push(s);events.set(e.source+'|'+e.eventId,s)}
+  for(const {d,type,e} of pos){if(type!=='sale')continue;const twin=e.orderRef&&refs.get(e.orderRef),s=twin||{d,back:0,known:false,lines:(e.lines||[]).map(l=>({id:text(l.productId),kind:'item',name:text(l.name),qty:l.qty|0,minor:l.amount|0}))};s.gross=e.total;if(!twin)out.push(s);events.set(e.source+'|'+e.eventId,s)}
   for(const {type,e} of pos){if(type!=='refund')continue;const s=events.get(e.source+'|'+e.refundOf);if(s)s.back=Math.max(s.back,(s.posBack=(s.posBack||0)+e.total))}
   return out.map(s=>{const net=Math.max(0,s.gross-s.back),k=s.gross>0?net/s.gross:1;return {d:s.d,net,known:s.known,gone:s.gross>0&&net===0,lines:s.lines.map(l=>({...l,minor:l.minor*k}))}});
 }
