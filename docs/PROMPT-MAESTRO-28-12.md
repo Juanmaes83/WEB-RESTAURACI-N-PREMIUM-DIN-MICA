@@ -12,7 +12,7 @@ Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
 
 Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con frases cortas. Trabaja solo y en orden. Si algo se bloquea, anótalo aquí y sigue con lo siguiente.
 
-## 0. Dónde se quedó la última sesión (29/12, 01:00 CET)
+## 0. Dónde se quedó la última sesión (29/12, 02:30 CET)
 
 **Permiso de Juan del 29/12, 00:16.** Se trabaja en orden y se fusiona **dormido** en cuanto GitHub esté entero en verde, sin esperar su OK por pieza ni otra auditoría. No incluye encender Producción, sus datos, cobros, envíos ni migraciones. Las fusiones van de una en una. Lo que pide una decisión, fotos o derechos se anota y se salta. La cola, punto por punto, está en `docs/BUZON-MUSE.md`, entrada del 29/12, 00:16.
 
@@ -26,9 +26,11 @@ Este es el orden.
 
 **4. Monta tu bol (3.4).** [#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387), **en `main` (`157ba885`), dormido** con `BOL_TEST`. 118 de 118 comprobaciones en verde. Producción comprobada después: la web abre y el bol está apagado. Falta verlo en un móvil de verdad.
 
-**5. La carta a pantalla completa (3.5).** [#388](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/388), dormida con `CARTA_PANTALLA_TEST`. Rama `escaparates/lote-k-carta-pantalla`. 31 pruebas en Chromium y 25 en el motor de Safari. Va ahora, al día con `main`.
+**5. La carta a pantalla completa (3.5).** [#388](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/388), **en `main` (`c563584e`), dormida** con `CARTA_PANTALLA_TEST`. 128 de 128 comprobaciones en verde. Producción comprobada después: la web abre y la carta a pantalla completa está apagada. De paso se corrigió la portada «El banquete», que podía quedarse esperando a sus fotos. Falta verla en un móvil de verdad.
 
-**6. Lo siguiente:** las mejoras de la visita al local (3.6), con el recorrido sala a sala.
+**6. La casa abierta (3.6).** [#389](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/389), dormida con `CASA_ABIERTA_TEST`. El local visto desde arriba, sin techo: se toca una sala y la cámara entra. Detalle en `docs/LA-CASA-ABIERTA.md`. Se fusiona en verde.
+
+**7. Lo siguiente, ya construido y en sus ramas, de uno en uno:** Atelier, una piel nueva de la Carta Viva (`escaparates/lote-m-atelier`), y la segunda parte de Tu bodega (`escaparates/lote-n-bodega`).
 
 **Avisos:**
 - `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
@@ -66,8 +68,8 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 1. La hamburguesa al scroll (#386): hecha y en `main`, dormida.
 2. La caja (#379): hecha y en `main`, dormida.
 3. Monta tu bol (3.4): **en `main`**, #387, dormido.
-4. La carta a pantalla completa (3.5): hecha, #388. Se fusiona en verde.
-5. Mejoras de la visita al local (3.6).
+4. La carta a pantalla completa (3.5): **en `main`**, #388, dormida.
+5. Mejoras de la visita al local (3.6): hecha «La casa abierta», #389. Se fusiona en verde.
 6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos.
 7. Cajas: PDF para la imprenta y caja de desayuno. **Parado:** la auditoría del 29/12 pide que Juan confirme si se reabre.
 8. Vídeos para Juan de El tocadiscos, las texturas, las cajas, la bodega, El pasillo y la hamburguesa.
@@ -166,7 +168,8 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | H | El pasillo de los recuerdos | #385 | En `main` (`1527288`), con su OK |
 | I | La hamburguesa al scroll | #386 | En `main` (`87d0b516`), dormida |
 | J | Monta tu bol | #387 | En `main` (`157ba885`), dormido |
-| K | La carta a pantalla completa | #388 | Hecha. Se fusiona dormida en verde |
+| K | La carta a pantalla completa | #388 | En `main` (`c563584e`), dormida |
+| L | La casa abierta | #389 | Hecha. Se fusiona dormida en verde |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
