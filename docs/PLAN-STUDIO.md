@@ -221,6 +221,27 @@ Cada una va dormida, con pruebas y con capturas de antes y después. La siguient
 | 5 · C17 y C19 | Tu marca en todas partes y manual A4 | Se distinguen tres locales sin leer el nombre |
 | 6 · C18 | Habilidad propia con todas las reglas y prueba automática | Una pieza sin zona, con jerga o con letra pequeña no pasa |
 
+## Publicar en redes (C26, pedido por Juan el 29/12)
+
+«Aquí el profesional tiene que tener fácil calendario para publicaciones y botones para publicar en sus redes, y también WhatsApp para sus clientes. Y que desde aquí pueda subir fotos y vídeos propios y añadirles texto.»
+
+Sustituye a «Vídeos para tus redes» en la zona Clientes. No quita nada: los vídeos con tus fotos y los pintados siguen dentro.
+
+| Pieza | Qué hace | Qué hay ya | Necesita permiso de fuera |
+|---|---|---|---|
+| **A · Tu material** | Subir fotos y vídeos propios, o cogerlos de «Fotos y vídeos» y de la Biblioteca. Ponerles texto encima y escribir el texto de la publicación | Subir una foto suelta para el vídeo. No se puede subir un vídeo | No |
+| **B · Botones** | Uno por red, con su formato. En el móvil abre la hoja de compartir con el archivo dentro. En el ordenador descarga el archivo, copia el texto y abre la red | «Descargar» y «Compartir» en los dos creadores de vídeo | No |
+| **C · Calendario** | Mes y semana, arrastrar una publicación a otro día, ideas de su carta y sus fechas, y un aviso cuando toca | Nada | El calendario no. El aviso por correo es un envío: pide el sí de Juan |
+| **D · Publicar solo** | A su hora, sin tocar nada | Nada | Sí: cuentas de empresa y la autorización de cada red (J5) |
+
+**WhatsApp a sus clientes.** Hay dos cosas distintas:
+- *Uno a uno o en su Estado:* mensaje preparado que el dueño envía desde su propio WhatsApp. Va con la pieza B.
+- *A todos a la vez:* pide cuenta de empresa y el permiso de cada cliente, guardado con su fecha, y una forma de darse de baja. Va con la pieza D. Antes, el visto bueno del abogado (V3).
+
+**Reglas.** El Studio no dice «publicado» si solo ha abierto la red: dice «preparado», y el dueño lo marca. Sin fecha límite inventada ni horas «mejores» sin datos suyos. Las condiciones y límites de cada red se comprueban en su documentación oficial antes de construir la pieza D.
+
+**Orden propuesto:** C27, A, B, C. La D, cuando haya cuentas.
+
 ## 8. Lo que decide Juan
 
 1. El reparto en 6 zonas.
