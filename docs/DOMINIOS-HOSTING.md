@@ -39,6 +39,22 @@
 - Otro dominio se busca en `site_for_host` y se reescribe por dentro a `/?restaurantSite=<id>`; el cliente sigue viendo su dominio.
 - Si el dominio es desconocido, la web no está publicada o hay un fallo, pasa sin cambios.
 
+**Cómo sabe la página de qué local es (29/12/2026).** La reescritura es interna: el navegador solo ve el dominio, y la página buscaba el identificador en la dirección. Con un dominio de cliente habría salido la portada de la plataforma. Ahora:
+- La respuesta lleva una cookie técnica, `fs_local`, solo con el identificador del local. Dura un día y se renueva en cada visita. `restaurant-cloud-preview.js` la lee si la dirección no dice nada.
+- **En el dominio de un local manda su local.** Un enlace con `?restaurantSite=`, suyo o de otro, va a la dirección limpia. Antes, con el de otro se veía otra web dentro de su dominio.
+- Un dominio que deja de ser de alguien borra la cookie. Un fallo de la base, no: quien ya había entrado sigue viendo su local.
+- La plataforma no cambia: ni cookie, ni consultas.
+
+Pruebas: `tests/dominio-propio-e2e.mjs` (7, Chrome, con un servidor delante que usa la misma función) y `tests/site-public-pg.mjs`.
+
+**Sin probar:** un dominio real en Vercel, y el motor de Safari. Las direcciones `*.vercel.app` cuentan siempre como plataforma, así que en una Preview solo se comprueba que nada cambia.
+
+**Falta para vender dominios:**
+- La vuelta del pago, los correos y el seguimiento usan `PUBLIC_BASE_URL`: el cliente acaba en el dominio de la plataforma. Funciona, pero cambia de marca a mitad del pedido.
+- Las demás páginas (reservar, cuenta, opinión, mesa) llevan el local en su propia dirección.
+- El texto legal del local debe nombrar esta cookie técnica.
+- Con las cookies bloqueadas del todo, saldría la portada de la plataforma.
+
 **Base de datos:** migración `20261217130000_site_hosts.sql`, aplicada en el sandbox.
 - `restaurant_site_hosts` guarda el dominio en minúsculas y sin `www`, en modo `test` o `live`.
 - `site_for_host` y `site_publication` solo las puede ejecutar el servidor.

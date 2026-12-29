@@ -21,6 +21,7 @@ on:
       - 'tests/fs10-*.mjs'
       - 'tests/facts-247-*.mjs'
       - 'tests/site-public-*.mjs'
+      - 'tests/dominio-propio-e2e.mjs'
       - 'server/site.mjs'
       - 'server/site-host.mjs'
       - 'middleware.js'
@@ -249,6 +250,8 @@ jobs:
         run: node tests/online-checkout-ui.mjs
       - name: Dominio y hosting · fase 0 · web pública en Chrome
         run: node tests/site-public-ui.mjs
+      - name: Dominio propio de un local (Chrome)
+        run: node tests/dominio-propio-e2e.mjs
       - name: M01 · la web publicada no muestra datos de la demo LÚMINA (Chrome)
         run: node tests/site-sin-demo-ui.mjs
       - name: Atención 24/7 · botón Conectar en Studio (Chrome)

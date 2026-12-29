@@ -25,9 +25,7 @@
 
 **Abierto ahora en GitHub:**
 
-- [#411](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/411): la ronda que reintenta los envíos al TPV y escribe al dueño.
-- [#412](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/412): no preguntar dos veces a Open Food Facts por la misma botella.
-- Las dos están dormidas y se fusionan cuando GitHub esté entero en verde.
+- El dominio propio de un local (C3), dormido. Se fusiona cuando GitHub esté entero en verde.
 
 ## 2. Qué es «terminado»
 
@@ -75,9 +73,9 @@ Por orden y de una en una.
 
 | Código | Qué | Cómo está | Terminado cuando |
 |---|---|---|---|
-| **C1** | Ronda de reintentos y correo al dueño (TPV) | #411, en comprobaciones | En `main`, apagada y sin programar |
-| **C2** | Guardar las respuestas de Open Food Facts | #412, en comprobaciones | Una segunda lectura no sale a la red |
-| **C3** | Dominio propio de un local. Hoy la página no sabe de qué local es si la dirección no lo dice | Hecho y probado en local. Falta su PR | Un dominio de prueba abre su local sin nada en la dirección |
+| ~~C1~~ | Ronda de reintentos y correo al dueño (TPV) | **Hecho el 29/12:** #411, en `main` | Apagada y sin programar. Programarla es P6 |
+| ~~C2~~ | Guardar las respuestas de Open Food Facts | **Hecho el 29/12:** #412, en `main` | Funciona cuando su tabla esté aplicada (P1). El contacto de empresa es J4 |
+| **C3** | Dominio propio de un local. Hoy la página no sabe de qué local es si la dirección no lo dice | Hecho y probado con dominios simulados. En comprobaciones | Un dominio de prueba abre su local sin nada en la dirección |
 | **C4** | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | Sin empezar | El cliente no ve esa palabra y todo sigue dormido |
 | **C5** | Tarjeta de sellos, encima del libro de puntos que ya existe (`reward_moves`) | Sin empezar | El canje se comprueba en el servidor |
 | **C6** | Sorteo, ruleta y rasca y gana. El servidor sortea; el dibujo no decide nada | Sin empezar | Dormido. No se enciende sin la gestoría |
@@ -175,7 +173,7 @@ Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Mu
 
 **V1 nombre → V2 y V3 legal → V5 local piloto → V6 publicar y retirar → V4 y V9 web comercial → V7 y V8 cobrar → módulos de uno en uno.**
 
-Mientras Juan resuelve V1, V2, V5 y J1, Claude termina C1 a C3, hace V15 dormida y sigue con C4 a C12. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
+Mientras Juan resuelve V1, V2, V5 y J1, Claude termina C3, hace V15 dormida y sigue con C4 a C12. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
 
 ## 9. Reglas
 
@@ -198,7 +196,7 @@ Mientras Juan resuelve V1, V2, V5 y J1, Claude termina C1 a C3, hace V15 dormida
 1. Abrir `main` al día y leer este documento.
 2. Mirar en GitHub las PR abiertas.
 3. Decir a Juan en diez líneas cómo está todo.
-4. Seguir por C1 a C3, V15 y el resto del apartado 4.1.
+4. Seguir por C3, V15 y el resto del apartado 4.1.
 
 | Si necesitas… | Anexo |
 |---|---|
@@ -218,6 +216,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 29/12 | #413 (`4ab4a167`), este documento; #411 (`04d2944d`), la ronda del TPV; y #412 (`41101218`), guardar las respuestas de Open Food Facts. Las tres con todas sus comprobaciones en verde | 11:28 UTC, versión `41101218`: la portada responde. `MODULES_BY_RESTAURANT` no aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | Se crea este documento. Junta lo pendiente de `HANDOFF-29-12`, `PROMPT-MAESTRO-28-12`, la lista de lanzamiento, la deuda y la auditoría de las 70 fichas | No cambia nada |
 | 29/12 | #404 (`472e9cca`), envío de pedidos al TPV, y #410 (`1732fda2`), una prueba de la carta en Safari | 11:19 UTC: la portada responde. `MODULES_BY_RESTAURANT` no aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | #407, un fallo de Mis fotos en Safari | La web pública lleva el arreglo, con el sí de Juan |

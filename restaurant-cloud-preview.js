@@ -4,7 +4,9 @@
   const params = new URLSearchParams(location.search);
   const publication = params.get('restaurantPublication');
   /* Dominio y hosting (fase 0): web publicada en público, sin sesión (?restaurantSite=<restaurante>) */
-  const site = params.get('restaurantSite');
+  /* en el dominio propio de un local la dirección no lleva nada: lo dice la cookie que pone middleware.js (server/site-host.mjs) */
+  const ownPlace = () => { try { return document.cookie.match(/(?:^|;\s*)fs_local=([0-9a-f-]{36})(?:;|$)/i)?.[1] || ''; } catch { return ''; } };
+  const site = params.get('restaurantSite') || (params.get('cloud') === '1' || publication ? '' : ownPlace());
   if (params.get('studioPreview') === '1' || (params.get('cloud') !== '1' && !publication && !site)) return;
 
   const model = window.RestaurantProjectModel;
