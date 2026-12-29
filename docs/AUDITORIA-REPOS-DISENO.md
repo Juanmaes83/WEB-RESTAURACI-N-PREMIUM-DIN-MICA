@@ -46,7 +46,7 @@ De los 30 efectos de este último, ninguno respeta «reducir movimiento» ni se 
 - **levision-website-reproduction** (MIT): sirve para reproducir webs ajenas. No es lo que hacemos.
 - **apple-design-skill, scroll-anim** y otros **sin licencia**: no se copia nada.
 
-**MCP:** no hace falta ninguno más. Mobbin para referencias y Canva para piezas impresas ya están conectados. Higgsfield está sin créditos.
+**MCP:** no hace falta ninguno más. Canva, para piezas impresas, ya está conectado. Mobbin, para referencias, está conectado pero pide un plan de pago (visto el 29/12). Higgsfield está sin créditos.
 
 ## 4. Qué propongo hacer
 
