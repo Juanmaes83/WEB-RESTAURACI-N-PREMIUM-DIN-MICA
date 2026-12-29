@@ -12,6 +12,7 @@
      repetido no suma (idempotencia del libro).
    · La venta que llega del proveedor de pago y su reflejo en el TPV comparten `orderRef`: se
      cuenta una vez (manda el TPV).
+   · Su devolución, igual: si la anotan los dos, se resta una vez.
    · «Sin datos» (null) es distinto de cero.
    · Ticket medio = neto / órdenes cobradas. Serie temporal y mezcla por categoría, más una
      tabla accesible (encabezados y filas en texto). */
@@ -30,7 +31,21 @@ function dayEvents(ledger,businessDate,restaurantId){
     }
     out.push(e);
   }
-  return out;
+  return onceRefunds(out,all);
+}
+/* la devolución que anotan la web y el TPV también se resta una sola vez. Misma regla que «Tu semana»
+   (commerce/insights.mjs): por pedido manda el lado que más ha devuelto, y dentro de un lado las parciales se suman */
+function onceRefunds(out,all){
+  const refOf=e=>e.orderRef||all.find(x=>x.type==='sale'&&x.source===e.source&&x.eventId===e.refundOf)?.orderRef;
+  const byRef=new Map();
+  for(const e of out)if(e.type==='refund'){const ref=refOf(e);if(!ref)continue;
+    const sides=byRef.get(ref)||byRef.set(ref,new Map()).get(ref);sides.set(e.source,[...(sides.get(e.source)||[]),e])}
+  const drop=new Set(),sum=l=>l.reduce((s,e)=>s+e.total,0);
+  for(const sides of byRef.values()){
+    const [,...rest]=[...sides].sort(([a,x],[b,y])=>sum(y)-sum(x)||b.startsWith('tpv:')-a.startsWith('tpv:'));
+    for(const [,l] of rest)for(const e of l)drop.add(e);
+  }
+  return drop.size?out.filter(e=>!drop.has(e)):out;
 }
 
 export function summarize({ledger,restaurantId,businessDate,currency='EUR',cutoff,sources=[],categories=new Map(),inPreparation=null,interactions=null}){
@@ -49,7 +64,7 @@ export function summarize({ledger,restaurantId,businessDate,currency='EUR',cutof
   return {...base,status:'ok',salesMinor,refundsMinor,netMinor,orders,refundCount:refunds.length,
     avgTicketMinor:orders?Math.round(netMinor/orders):null,mix:mixRows,
     table:{caption:`Resumen del ${fmtDay(businessDate)} · ${restaurantId}`,head:['Concepto','Importe'],
-      rows:[['Ventas cobradas',eur(salesMinor)],['Devoluciones',eur(-refundsMinor)],['Neto',eur(netMinor)],['Órdenes cobradas',String(orders)],['Ticket medio',eur(Math.round(netMinor/orders))]]}};
+      rows:[['Ventas cobradas',eur(salesMinor)],['Devoluciones',eur(-refundsMinor)],['Neto',eur(netMinor)],['Órdenes cobradas',String(orders)],['Ticket medio',orders?eur(Math.round(netMinor/orders)):'—']]}};
 }
 /* serie de días: null donde no hay datos (no cero) */
 export function series({ledger,restaurantId,days}){
