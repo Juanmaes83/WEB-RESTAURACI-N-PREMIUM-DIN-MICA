@@ -15,7 +15,12 @@ const {server,url}=await startServer(0);
 const b=await (MOTOR==='webkit'?webkit:chromium).launch();
 const errors=[];
 const {studio,medir}=panelAcciones({b,url,R1,http,quotes,errors,FOTOS,prefijo:'informe'});
-const plano=s=>s.replace(/\s+/g,' ');
+// Nodos de texto unidos por espacios: `innerText` separa las cifras de forma distinta en cada motor.
+const lee=loc=>loc.evaluate(e=>{
+  const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),xs=[];
+  while(w.nextNode())if(w.currentNode.parentElement.tagName!=='STYLE')xs.push(w.currentNode.data);
+  return xs.join(' ').replace(/\s+/g,' ').trim();
+});
 try{
   const ficha={organizador:'Casa del Río',requisitos:'Mayores de edad',privacidad:'Solo sorteo',contacto:'Recepción',resolucion:'Sorteo',reclamacion:'En persona'};
   const cena=await crear([],{ficha,titulo:'Cena para dos'});
@@ -48,14 +53,14 @@ try{
   await jefe.click('Ver resultados');
   const bloques=informe.locator('.ar-origen');
   await bloques.nth(3).waitFor();
-  const leidos=(await bloques.allInnerTexts()).map(plano);
+  const leidos=await Promise.all((await bloques.all()).map(lee));
   assert.deepEqual(leidos.map(x=>x.match(/^(.+?) Visitas (\d+) Recibidas (\d+) Válidas (\d+) Entregados (\d+) ([\d,]+) válidas por cada 100 visitas$/)?.slice(1)),
     [['Instagram','200','60','50','0','25'],['WhatsApp','80','40','32','0','40'],['QR de mesa','40','24','20','0','50'],['Todos los enlaces','320','124','102','0','31,9']]);
-  assert.match(plano(await informe.locator('.ar-motivos').innerText()),/Rechazada · Fuera de zona 18 Rechazada · Sin contestar 4/);
+  assert.match(await lee(informe.locator('.ar-motivos')),/Rechazada · Fuera de zona 18 Rechazada · Sin contestar 4/);
   await medir(p,'.ar-informe','sorteo');
   await jefe.idioma('en');
   await informe.getByText('Table QR').waitFor();
-  assert.match(plano(await bloques.last().innerText()),/31\.9 valid per 100 visits/);
+  assert.match(await lee(bloques.last()),/31\.9 valid per 100 visits/);
   await medir(p,'.ar-informe','sorteo-en');
   await jefe.idioma('es');
   // Consultar resultados no pide clave ni marca cambios sin guardar.
@@ -66,16 +71,16 @@ try{
   await abrir('Diez por ciento');
   await jefe.click('Ver resultados');
   await informe.locator('.ar-neta').waitFor();
-  assert.match(plano(await informe.locator('.ar-neta').innerText()),/Venta neta 27,00 € Cobrado 32,00 € · Devuelto 5,00 €/);
-  assert.match(plano(await informe.locator('dl').first().innerText()),/Canjes 2 Canjes sin cobro 1 Pedidos pagados 1 Pedidos con devolución 1/);
+  assert.match(await lee(informe.locator('.ar-neta')),/Venta neta 27,00 € Cobrado 32,00 € · Devuelto 5,00 €/);
+  assert.match(await lee(informe.locator('dl').first()),/Canjes 2 Canjes sin cobro 1 Pedidos pagados 1 Pedidos con devolución 1/);
   await informe.getByText(/Red de origen: desconocida/).waitFor();
   await medir(p,'.ar-informe','cupon');
   await jefe.click('Volver a la lista');
   await abrir('Comenta y gana');
   await jefe.click('Ver resultados');
   await informe.getByText('Importadas de redes').waitFor();
-  assert.match(plano(await informe.innerText()),/Visitas Sin datos La acción no tiene ficha pública/);
-  assert.match(plano(await bloques.first().innerText()),/^Instagram Recibidas 2 Válidas 2 Entregados 0$/);
+  assert.match(await lee(informe),/Visitas Sin datos La acción no tiene ficha pública/);
+  assert.match(await lee(bloques.first()),/^Instagram Recibidas 2 Válidas 2 Entregados 0$/);
   await medir(p,'.ar-informe','sin-datos');
   await jefe.ctx.close();
   // Quien solo edita no ve ventas ni participación.
