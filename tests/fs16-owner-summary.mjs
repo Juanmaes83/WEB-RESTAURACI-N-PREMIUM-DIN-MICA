@@ -29,6 +29,33 @@ ok('la venta del proveedor y su reflejo en el TPV se cuentan una vez (manda el T
   assert.equal(s.salesMinor,4880);assert.equal(s.orders,2);assert.ok(s.sources.includes('tpv:demo'));
 });
 
+const back=(id,refundOf,total,o={})=>({eventId:id,source:'tpv:demo',type:'refund',refundOf,restaurantId:'lumina',businessDate:D,currency:'EUR',total,
+  lines:[{productId:'dish-01',qty:1,amount:total}],...o});
+/* el servidor (server/pos.mjs) mete los pedidos web en el libro a mano: `ingest` solo admite tpv: y reservas: */
+const day=(...ev)=>{const ledger=emptyLedger();for(const e of ev)ledger.events[e.source+'|'+e.eventId]={raw:e,e};
+  const s=summarize({ledger,restaurantId:'lumina',businessDate:D});return [s.salesMinor,s.refundsMinor,s.netMinor,s.refundCount]};
+const WEB={source:'online:pedidos'};
+
+ok('la devolución que anotan la web y el TPV se resta una vez',()=>{
+  const both=[sale('w1',3000,{...WEB,orderRef:'A'}),sale('t1',3000,{orderRef:'A'})];
+  assert.deepEqual(day(...both,back('w1-dev','w1',3000,WEB),back('t2','t1',3000)),[3000,3000,0,1]);
+  assert.deepEqual(day(back('t2','t1',3000),back('w1-dev','w1',3000,WEB),...both),[3000,3000,0,1],'en cualquier orden de llegada');
+  assert.deepEqual(day(...both,back('w1-dev','w1',3000,WEB)),[3000,3000,0,1],'solo la web');
+  assert.deepEqual(day(...both,back('t2','t1',3000)),[3000,3000,0,1],'solo el TPV');
+  assert.deepEqual(day(...both,back('w1-dev','w1',1500,WEB),back('t2','t1',500),back('t3','t1',700)),[3000,1500,1500,1],'parciales: manda el lado que más ha devuelto');
+  assert.deepEqual(day(...both,back('t2','t1',500),back('t3','t1',700)),[3000,1200,1800,2],'dos parciales del mismo lado se suman');
+});
+
+ok('devoluciones de pedidos distintos, o sin pedido web, se restan todas',()=>{
+  assert.deepEqual(day(sale('w1',3000,{...WEB,orderRef:'A'}),sale('w2',2000,{...WEB,orderRef:'B'}),back('w1-dev','w1',3000,WEB),back('w2-dev','w2',2000,WEB)),[5000,5000,0,2]);
+  assert.deepEqual(day(sale('t1',3000),sale('t2',2000),back('r1','t1',1000),back('r2','t2',1000)),[5000,2000,3000,2]);
+});
+
+ok('un día solo con devoluciones no inventa un ticket medio',()=>{
+  const s=summarize({ledger:ingest(emptyLedger(),[back('r1','ayer',1000)]),restaurantId:'lumina',businessDate:D});
+  assert.equal(s.netMinor,-1000);assert.equal(s.avgTicketMinor,null);assert.equal(s.table.rows.find(r=>r[0]==='Ticket medio')[1],'—');
+});
+
 ok('«sin datos» no es cero: el resumen y la serie dan null',()=>{
   const s=summarize({ledger:emptyLedger(),restaurantId:'lumina',businessDate:D});
   assert.equal(s.status,'no-data');assert.equal(s.netMinor,null);assert.equal(s.avgTicketMinor,null);
