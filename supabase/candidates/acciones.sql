@@ -33,6 +33,15 @@ create table public.accion_operaciones (
   primary key (restaurant_id,actor,op,clave),
   foreign key (restaurant_id,accion_id) references public.acciones on delete cascade
 );
+-- C25 · Reserva histórica, independiente de los canjes de pedidos.
+create table public.accion_cupones (
+  restaurant_id uuid not null, accion_id uuid not null, codigo text not null,
+  carta integer not null, inicio timestamptz not null, fin timestamptz not null,
+  primary key (restaurant_id,codigo), unique (restaurant_id,accion_id),
+  foreign key (restaurant_id,accion_id) references public.acciones on delete cascade
+);
+alter table public.accion_cupones enable row level security;
+revoke all on public.accion_cupones from public, anon, authenticated, service_role;
 alter table public.acciones enable row level security;
 alter table public.accion_versiones enable row level security;
 alter table public.accion_eventos enable row level security;
@@ -111,6 +120,12 @@ begin
         a.inicio:=nullif(d->>'inicio','')::timestamptz;
         a.fin:=nullif(d->>'fin','')::timestamptz;
       elsif oper='activar' and a.estado='borrador' and a.inicio is not null and a.fin>instante and a.datos=d then
+        if a.tipo='promo' then
+          insert into public.accion_cupones(restaurant_id,accion_id,codigo,carta,inicio,fin)
+            values(p_restaurant,a.id,d->>'codigo',(p_input->>'carta')::int,a.inicio,a.fin)
+            on conflict do nothing;
+          if not found then return '{"status":409,"ok":false,"reason":"reservado"}'; end if;
+        end if;
         a.estado:=case when a.inicio>instante then 'programada' else 'activa' end;
         insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
           values(p_restaurant,a.id,a.revision+1,a.datos,(p_input->>'carta')::int);
