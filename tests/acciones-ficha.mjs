@@ -3,7 +3,7 @@ import {entornoAcciones} from './support/acciones.mjs';
 import {accionFicha} from '../server/acciones.mjs';
 import {leerEnlace,rutaFicha} from '../commerce/acciones-ficha.mjs';
 
-const {R1,R2,quotes,post,sql,rpc,close}=await entornoAcciones();
+const {R1,R2,owner,quotes,post,sql,rpc,close}=await entornoAcciones();
 const ficha={organizador:'Casa del Río',requisitos:'Mayores de edad en España',privacidad:'Solo para el sorteo',
   contacto:'Recepción del local',resolucion:'Sorteo tras el cierre',reclamacion:'En persona'};
 const datos={tipo:'sorteo',titulo:'Una cena',bases:'Bases completas',reglas:'Una entrada',premio:'Cena',unidades:1,
@@ -63,7 +63,7 @@ try{
     assert.deepEqual(row,{acceso:false,lectura:false,escritura:false});
   }
   for(const tipo of ['promo','concurso']){
-    const a=await post('activar',await create({...datos,tipo,ficha,codigo:'MESA10',criterios:'Originalidad'}));
+    const a=await post('activar',await create({...datos,tipo,ficha,codigo:'MESA10',criterios:'Originalidad',jurado:{criterios:[{nombre:'Sabor',peso:10}],miembros:[owner]}}));
     const r=await get(a.resultado.slug);
     if(tipo==='promo')assert.equal(r.ficha.beneficio.porcentaje,10);
     else assert.equal(r.ficha.criterios,'Originalidad');

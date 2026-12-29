@@ -129,6 +129,28 @@ try{
   assert.deepEqual(lecturas.map(x=>x.reason||x.status),[200,'entregada']);
   assert.equal((await a.query("select 1 from public.accion_entrega_eventos where tipo='entregada'")).rowCount,1);
   assert.equal((await premiar(b,premio('sustituir',candidatos[1]))).reason,'premio');
+  // AR11 · Un voto en curso frenado por otro igual o por el fallo. El fallo espera a los votos empezados.
+  const datos={tipo:'concurso',titulo:'Nombre',locationId:'local-a',zona:'Europe/Madrid',unidades:1,suplentes:0,plazoHoras:48,
+    jurado:{criterios:[{nombre:'Originalidad',peso:6},{nombre:'Relación',peso:4}],miembros:[u]}};
+  const {accionId:mesa}=await call(a,{op:'crear',clave:randomUUID(),huella:'jurado',carta:1,datos});
+  await a.query("update public.acciones set estado='activa',inicio=now()-interval '2 hour',fin=now()-interval '1 hour' where id=$1",[mesa]);
+  await a.query(`insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
+    select restaurant_id,id,revision,datos,1 from public.acciones where id=$1`,[mesa]);
+  for(const n of ['Nube','Domingo'])await a.query(`insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido)
+    select restaurant_id,id,revision,gen_random_uuid(),now(),gen_random_uuid()::text,$2,'web','qr' from public.acciones where id=$1`,[mesa,n]);
+  const jur=(op,extra={})=>({op,accionId:mesa,carta:1,revision:1,huella:op,clave:randomUUID(),...extra});
+  assert.equal((await cerrar(a,jur('cerrar'))).status,201);
+  const evaluar=async(c,x)=>(await c.query('select public.acciones_evaluar($1,$2,$3) as result',[r,u,x])).rows[0].result;
+  const fallar=rpc('acciones_fallar'),mixto=(c,x)=>(x.op==='fallar'?fallar:evaluar)(c,x);
+  const [e1,e2]=(await a.query('select elegibles from public.accion_cierres where accion_id=$1',[mesa])).rows[0].elegibles;
+  const voto=(entrada,notas)=>jur('evaluar',{entrada,notas,motivo:'Prueba'});
+  const distintos=await race(voto(e1,[8,6]),voto(e1,[1,1]),evaluar);
+  assert.deepEqual(distintos.map(x=>x.reason||x.status),[201,'votada']);
+  const ultimo=await race(voto(e2,[10,8]),jur('fallar'),mixto);
+  assert.deepEqual(ultimo.map(x=>x.status),[201,201]);
+  assert.equal(ultimo[1].acta.resolucion.titulares[0].id,e2,'el fallo cuenta el voto que esperaba');
+  assert.equal((await evaluar(b,voto(e2,[0,0]))).reason,'votada');
+  console.log('PASS AR11 · un voto por persona y el fallo espera a los votos en curso, con dos conexiones');
   console.log('PASS AR10 · dos lecturas simultáneas, una entrega; renuncia frente a entrega sin doble premio');
   console.log('PASS AR09 · cierre frente a moderación, un solo cierre y un solo sorteo con dos conexiones');
   console.log('PASS AR08 · lote concurrente único y decisión obsoleta bloqueada');

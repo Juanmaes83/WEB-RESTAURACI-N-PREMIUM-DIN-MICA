@@ -1,5 +1,6 @@
 import {participantes} from './studio-acciones-entradas.mjs';
 import {cierreYSorteo} from './studio-acciones-sorteo.mjs';
+import {editorJurado,mesaJurado} from './studio-acciones-jurado.mjs';
 import {premiosStudio,mostrador} from './studio-acciones-premios.mjs';
 import {prepararFicha} from './studio-acciones-ficha.mjs';
 import {pieza,verificarPieza} from './commerce/acciones-redes.mjs';
@@ -58,12 +59,14 @@ function editor(host,I,request,first,projectId){
   const errores={ficha:'Completa la ficha pública y retira las direcciones de correo.',fichaApagada:'La ficha pública está desactivada.',hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
     reservado:'Código reservado para otra acción.',agotado:'Cupón agotado.',cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
     motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',premios:'Quedan premios por entregar o reasignar.',
+    jurado:'Revisa el jurado: pesos que sumen 10 y al menos una persona que siga en la sede.',
     sede:'Revisa la sede de la carta publicada.',zona:'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.',
     401:'Vuelve a iniciar sesión.',403:'No tienes permiso para esta operación.',404:'Acción no disponible.',
     409:'Hay cambios. Copia tu texto antes de recargar.',503:'Sin respuesta. Repite la operación sin cambiar el formulario.'};
   const nombres={titulo:'Título',inicio:'Inicio',fin:'Fin exclusivo',bases:'Bases',reglas:'Reglas',premio:'Premio',criterios:'Criterios del jurado',
     unidades:'Unidades',suplentes:'Suplentes',plazoHoras:'Horas para reclamar',codigo:'Código del cupón',motivo:'Motivo de cancelación'};
   I.add({
+    'Revisa el jurado: pesos que sumen 10 y al menos una persona que siga en la sede.':'Check the jury: weights adding up to 10 and at least one person still at this location.',
     'Código reservado para otra acción.':'Code reserved for another action.','Cupón agotado.':'Coupon exhausted.',
     'Comprobar cupón':'Check coupon','Cupón publicado y comprobado.':'Published coupon verified.',
     'Preparar publicación':'Prepare post','Quedan premios por entregar o reasignar.':'Some prizes are still to be handed over or reassigned.','Anuncio':'Announcement','Recordatorio':'Reminder',
@@ -163,6 +166,7 @@ function editor(host,I,request,first,projectId){
     const ve=page.sedes.some(s=>s.ver);
     box.replaceChildren(...(ve?[create]:[]),button('Actualizar',()=>run('listar')));
     if(page.revisionOn&&page.sedes.some(s=>s.entregar))box.append(mostrador(I,seguro,page.sedes));
+    for(const m of page.mesas||[])box.append(mesaJurado(I,seguro,m));
     if(!ve)return;
     if(!page.items.length)box.append(label('p','Todavía no hay acciones.'));
     for(const a of page.items){
@@ -218,7 +222,11 @@ function editor(host,I,request,first,projectId){
     for(const [k,value] of [['unidades',1],['suplentes',0],['plazoHoras',48]]){
       field(k,nombres[k],el('input',{type:'number',min:k==='suplentes'?0:1,max:k==='plazoHoras'?8760:1000,value}));
     }
+    const jurado=editorJurado({I,a,equipo:page.equipo||[],editable,sede:()=>where.value});
+    f.append(jurado.main);
+    where.onchange=jurado.personas;
     function update(){
+      jurado.main.hidden=kind.value!=='concurso';
       if(coupons)coupons.disabled=coupons.hidden=kind.value!=='promo';
       for(const k of ['premio','unidades','suplentes','plazoHoras','criterios','codigo']){
         groups[k].hidden=k==='codigo'?kind.value!=='promo':k==='criterios'?kind.value!=='concurso':kind.value==='promo';
@@ -236,6 +244,7 @@ function editor(host,I,request,first,projectId){
         if(k==='motivo'||groups[k].hidden)continue;
         datos[k]=v.type==='number'?(v.value===''?null:v.valueAsNumber):v.value;
       }
+      if(datos.tipo==='concurso')datos.jurado=jurado.datos();
       if(datos.tipo==='promo'&&datos.codigo){
         const draft=window.RestaurantStudioConfig.get('modules.storefront.checkout.promos')||[];
         datos.condiciones=draft.find(p=>codeOf(p.code)===codeOf(datos.codigo));
@@ -280,7 +289,7 @@ function editor(host,I,request,first,projectId){
       };
       // El acta llega con la acción: recargar la recupera sin pedir otro sorteo.
       if(page.revisionOn&&manage&&a.tipo!=='promo'&&(acta||a.estado==='cerrada'))
-        f.before(cierreYSorteo(I,seguro,a,acta,()=>recargar('.ar-acta')));
+        f.before(cierreYSorteo(I,seguro,a,acta,()=>recargar('.ar-acta'),page.equipo||[]));
       if(page.revisionOn&&manage&&premios)f.before(premiosStudio(I,seguro,a,site(a.locationId).name,premios,()=>recargar('.ar-premios')));
       const activate=button('Activar en ensayo',()=>run('activar',ref));
       if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));

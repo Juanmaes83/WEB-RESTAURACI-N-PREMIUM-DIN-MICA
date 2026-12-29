@@ -11,7 +11,12 @@ for(const inicio of ['2027-02-29T12:00+01:00','2027-03-28T02:30+01:00','2027-10-
 for(const v of [{tipo:'otro'},{titulo:''},{zona:'X'},{locationId:''},{fin:a.inicio},{unidades:0},{suplentes:-1},{plazoHoras:1.2},{premio:''},{bases:''},{tipo:'concurso'}]){
   assert.equal(test(v).ok,false);
 }
-assert.ok(test({tipo:'concurso',criterios:'Originalidad'}).ok);
+const jurado={criterios:[{nombre:'Originalidad',peso:6},{nombre:'Relación',peso:4}],miembros:['11111111-2222-4333-8444-555555555555']};
+const concurso=x=>test({tipo:'concurso',criterios:'Originalidad',jurado:{...jurado,...x}});
+assert.deepEqual(concurso().datos.jurado,jurado);
+for(const x of [{miembros:[]},{miembros:['yo']},{criterios:[]},{criterios:[{nombre:'A',peso:9}]},{criterios:[{nombre:'A',peso:6.5},{nombre:'B',peso:3.5}]},
+  {criterios:[{nombre:'A',peso:5},{nombre:'a',peso:5}]},{criterios:[{nombre:'a@b',peso:10}]}])assert.equal(concurso(x).reason,'jurado');
+assert.equal(test({tipo:'concurso',criterios:'Originalidad'}).reason,'jurado');
 const promo={tipo:'promo',codigo:'mesa 10',inicio:'2027-01-04T00:00+01:00',fin:'2027-01-11T00:00+01:00'};
 const c={code:'MESA10',locationId:'local-a',from:'2027-01-04',until:'2027-01-10'};
 assert.ok(test(promo,[c]).ok);
