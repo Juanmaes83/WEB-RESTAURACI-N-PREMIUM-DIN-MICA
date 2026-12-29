@@ -31,12 +31,12 @@ export function participacion(root,ref,t){
       try{sessionStorage.removeItem('accion-vuelta');sessionStorage.setItem(session,access)}catch{}
     }
   }
-  let who=get(session),key,answer='',accepted=false,busy=false,receipt,message,stale=false,foto=null,formato;
+  let who=get(session),key,answer='',accepted=false,busy=false,receipt,message,stale=false,foto=null,formato,juego,elegidas=[];
   const olvidar=()=>{if(foto)URL.revokeObjectURL(foto.vista);foto=null};
-  function paint(version,closed,origin,tipo=formato){
-    formato=tipo;
+  function paint(version,closed,origin,tipo=formato,reto=juego){
+    formato=tipo;juego=reto;
     if(who!==get(session)){
-      who=get(session);key=receipt=message=null;answer='';accepted=false;olvidar();
+      who=get(session);key=receipt=message=null;answer='';accepted=false;elegidas=[];olvidar();
     }
     root.hidden=closed&&!receipt&&!key;
     if(root.hidden)return;
@@ -44,11 +44,13 @@ export function participacion(root,ref,t){
     const status=node('p','');
     status.setAttribute('role','status');
     status.tabIndex=-1;
+    const inmediato=['ruleta','rasca'].includes(juego?.modo),preguntas=who&&juego?.modo==='cuestionario'?juego.preguntas:null;
     root.replaceChildren(title,status);
     if(receipt){
       const date=new Intl.DateTimeFormat(t('es-ES','en-GB'),{dateStyle:'long',timeStyle:'short'}).format(new Date(receipt.fecha));
       status.textContent=t('Participación registrada','Entry recorded')+' · '+date+'\n'+receipt.entradaId+'\n'+t('Bases aceptadas · v','Terms accepted · v')+version+
-        (formato==='foto'?'\n'+t('Tu foto se revisará antes de aparecer en la galería.','Your photo will be reviewed before it appears in the gallery.'):'');
+        (formato==='foto'?'\n'+t('Tu foto se revisará antes de aparecer en la galería.','Your photo will be reviewed before it appears in the gallery.'):'')+
+        (receipt.minimo?'\n'+t('Aciertos: ','Correct answers: ')+receipt.aciertos+' / '+juego.preguntas.length+'. '+(receipt.estado==='valida'?t('Entras en el sorteo.','You are in the draw.'):t('No llega al mínimo de ','That is below the minimum of ')+receipt.minimo+t(' para entrar en el sorteo.',' needed to enter the draw.')):inmediato?'\n'+t('Ya puedes jugar más arriba.','You can now play above.'):'');
       return;
     }
     const form=node('form','');
@@ -63,7 +65,24 @@ export function participacion(root,ref,t){
     if(who){input.rows=3;input.maxLength=pideFoto?120:500;input.value=answer}
     else{input.type='email';input.autocomplete='email'}
     field.append(input);
-    form.append(note,field);
+    // Sin texto libre cuando la participación consiste en responder o jugar.
+    const sinTexto=who&&(inmediato||preguntas);
+    input.required=!sinTexto;
+    form.append(note,...(sinTexto?[]:[field]));
+    preguntas?.forEach((p,i)=>{
+      // Sin <legend>: en la CI, WebKit le dejó un ancho mayor que la pantalla al estrechar la página.
+      const grupo=node('div',''),titulo=node('strong',p.texto);
+      titulo.id='pregunta-titulo-'+i;
+      grupo.className='question';
+      grupo.setAttribute('role','radiogroup');
+      grupo.setAttribute('aria-labelledby',titulo.id);
+      grupo.append(titulo);
+      p.opciones.forEach((opcion,n)=>{
+        const label=node('label',opcion),radio=Object.assign(node('input',''),{type:'radio',name:'pregunta-'+i,value:n,required:true,checked:elegidas[i]===n,disabled:busy,onchange:()=>{elegidas[i]=n;key=null}});
+        label.className='accept';label.prepend(radio);grupo.append(label);
+      });
+      form.append(grupo);
+    });
     if(pideFoto){
       const elegir=node('label',foto?t('Cambiar la foto','Change photo'):t('Elige una foto tuya','Choose a photo of yours'));
       const file=Object.assign(node('input',''),{type:'file',accept:'image/*',disabled:busy,required:!foto});
@@ -110,7 +129,7 @@ export function participacion(root,ref,t){
       event.preventDefault();
       if(busy||stale)return;
       const token=who,value=input.value.trim();
-      if(!value){input.focus();return}
+      if(!value&&!sinTexto){input.focus();return}
       if(token&&!check.checked)return;
       if(token&&pideFoto&&!foto)return;
       busy=true;message=null;
@@ -136,7 +155,7 @@ export function participacion(root,ref,t){
           const res=await fetch('/api/orders',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
             headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},signal:AbortSignal.timeout(10000),
             body:JSON.stringify({action:'acciones-participar',restaurantId:ref.restaurantId,slug:ref.slug,
-              version,aceptaBases:true,respuesta:value,origen:origin,clave:key,...(pideFoto?{obra:foto.obra}:{})})});
+              version,aceptaBases:true,...(preguntas?{respuestas:elegidas}:inmediato?{jugar:true}:{respuesta:value}),origen:origin,clave:key,...(pideFoto?{obra:foto.obra}:{})})});
           const data=await res.json();
           if(token!==get(session))return;
           if(res.ok&&data.ok&&data.entradaId&&Number.isFinite(Date.parse(data.fecha))){
@@ -148,6 +167,8 @@ export function participacion(root,ref,t){
             olvidar();key=null;message=['No se pudo usar esa foto. Elige otra.','That photo could not be used. Choose another.'];
           }else if(data.reason==='duplicada'){
             message=['Ya hay una participación para esta cuenta.','This account already has an entry.'];
+          }else if(data.reason==='agotado'){
+            message=['No quedan jugadas.','There are no plays left.'];
           }else if([404,409].includes(res.status)){
             stale=true;accepted=false;message=['La acción ha cambiado o ha terminado.','This event has changed or ended.'];
           }else if(res.status===422){

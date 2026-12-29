@@ -15,6 +15,6 @@ export async function informe({rpc,who,sites,accionId}){
   const cifras=Object.fromEntries(['recibidas','validas','entregadas'].map(k=>[k,suma(enlaces,k)]));
   // Falta la medición de un origen: el total de visitas tampoco se puede dar.
   const incompleta=enlaces.some(f=>f.incompleta),visitas=!r.conFicha||enlaces.some(f=>f.visitas===null)?null:suma(enlaces,'visitas');
-  return {status:200,ok:true,tipo:r.tipo,conFicha:r.conFicha,origenes:filas,motivos:r.motivos,ventas:r.ventas,referidos:r.referidos,
+  return {status:200,ok:true,tipo:r.tipo,conFicha:r.conFicha,origenes:filas,motivos:r.motivos,ventas:r.ventas,referidos:r.referidos,juego:r.juego,
     total:{visitas,...cifras,incompleta,porCien:incompleta?null:porCien(cifras.validas,visitas)}};
 }

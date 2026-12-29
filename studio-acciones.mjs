@@ -2,6 +2,7 @@ import {participantes} from './studio-acciones-entradas.mjs';
 import {cierreYSorteo} from './studio-acciones-sorteo.mjs';
 import {editorJurado,mesaJurado} from './studio-acciones-jurado.mjs';
 import {editorFotos,fotosStudio} from './studio-acciones-galeria.mjs';
+import {editorJuego} from './studio-acciones-juego.mjs';
 import {editorReferidos} from './studio-acciones-referidos.mjs';
 import {informeStudio} from './studio-acciones-informe.mjs';
 import {premiosStudio,mostrador} from './studio-acciones-premios.mjs';
@@ -61,7 +62,7 @@ function editor(host,I,request,first,projectId){
   const estados={borrador:'Borrador',programada:'Programada',activa:'Activa',cerrada:'Cerrada',cancelada:'Cancelada',archivada:'Archivada'};
   const errores={ficha:'Completa la ficha pública y retira las direcciones de correo.',fichaApagada:'La ficha pública está desactivada.',hora:'Comprueba la hora y el desplazamiento de la sede.',fechas:'El fin debe ser posterior al inicio y, al activar, estar en el futuro.',
     reservado:'Código reservado para otra acción.',agotado:'Cupón agotado.',cupon:'Comprueba código, sede y vigencia en la carta publicada.',carta:'Comprueba la versión publicada de la carta.',
-    motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',premios:'Quedan premios por entregar o reasignar.',fotosApagadas:'Los concursos de fotos están desactivados.',referidosApagados:'Las invitaciones están desactivadas.',referidos:'Revisa el máximo de invitaciones.',
+    motivo:'Escribe el motivo de la cancelación.',cantidades:'Revisa unidades, suplentes y plazo.',premios:'Quedan premios por entregar o reasignar.',fotosApagadas:'Los concursos de fotos están desactivados.',referidosApagados:'Las invitaciones están desactivadas.',referidos:'Revisa las invitaciones. No se combinan con ruleta ni rasca.',juegoApagado:'Los cuestionarios, la ruleta y el rasca están desactivados.',juego:'Revisa el cuestionario o los premios y las jugadas.',ponderado:'Activa las invitaciones para sortear con entradas adicionales.',
     formato:'Revisa el formato y las horas de votación.',
     jurado:'Revisa el jurado: pesos que sumen 10 y al menos una persona que siga en la sede.',
     sede:'Revisa la sede de la carta publicada.',zona:'La zona horaria ha cambiado. Revisa las fechas y guarda de nuevo.',
@@ -71,7 +72,7 @@ function editor(host,I,request,first,projectId){
     unidades:'Unidades',suplentes:'Suplentes',plazoHoras:'Horas para reclamar',codigo:'Código del cupón',motivo:'Motivo de cancelación'};
   I.add({
     'Revisa el jurado: pesos que sumen 10 y al menos una persona que siga en la sede.':'Check the jury: weights adding up to 10 and at least one person still at this location.',
-    'Los concursos de fotos están desactivados.':'Photo contests are disabled.','Las invitaciones están desactivadas.':'Invitations are disabled.','Revisa el máximo de invitaciones.':'Check the invitation limit.','Revisa el formato y las horas de votación.':'Check the format and voting hours.',
+    'Los concursos de fotos están desactivados.':'Photo contests are disabled.','Las invitaciones están desactivadas.':'Invitations are disabled.','Revisa las invitaciones. No se combinan con ruleta ni rasca.':'Check the invitations. They cannot be combined with the wheel or scratch card.','Los cuestionarios, la ruleta y el rasca están desactivados.':'Quizzes, the wheel and scratch cards are disabled.','Revisa el cuestionario o los premios y las jugadas.':'Check the quiz, or the prizes and plays.','Activa las invitaciones para sortear con entradas adicionales.':'Turn on invitations to draw with extra entries.','Revisa el formato y las horas de votación.':'Check the format and voting hours.',
     'Código reservado para otra acción.':'Code reserved for another action.','Cupón agotado.':'Coupon exhausted.',
     'Comprobar cupón':'Check coupon','Cupón publicado y comprobado.':'Published coupon verified.',
     'Preparar publicación':'Prepare post','Quedan premios por entregar o reasignar.':'Some prizes are still to be handed over or reassigned.','Anuncio':'Announcement','Recordatorio':'Reminder',
@@ -231,16 +232,20 @@ function editor(host,I,request,first,projectId){
     const fotos=page.fotosOn||a.formato?editorFotos({I,a,editable}):null;
     if(fotos)f.append(fotos.main);
     f.append(jurado.main);
+    const juego=page.juegoOn||a.juego?editorJuego({I,a,editable,alCambiar:()=>update()}):null;
+    if(juego)f.append(juego.main);
     const referidos=page.referidosOn||a.referidos?editorReferidos({I,a,editable}):null;
     if(referidos)f.append(referidos.main);
     where.onchange=jurado.personas;
     function update(){
       jurado.main.hidden=kind.value!=='concurso';
       if(fotos)fotos.main.hidden=kind.value!=='concurso';
-      if(referidos)referidos.main.hidden=kind.value!=='sorteo';
+      if(juego)juego.main.hidden=kind.value!=='sorteo';
+      const inmediato=kind.value==='sorteo'&&!!juego?.inmediato();
+      if(referidos)referidos.main.hidden=kind.value!=='sorteo'||inmediato;
       if(coupons)coupons.disabled=coupons.hidden=kind.value!=='promo';
       for(const k of ['premio','unidades','suplentes','plazoHoras','criterios','codigo']){
-        groups[k].hidden=k==='codigo'?kind.value!=='promo':k==='criterios'?kind.value!=='concurso':kind.value==='promo';
+        groups[k].hidden=k==='codigo'?kind.value!=='promo':k==='criterios'?kind.value!=='concurso':kind.value==='promo'||(inmediato&&k!=='plazoHoras');
         controls[k].disabled=!editable||groups[k].hidden;
       }
     }
@@ -259,7 +264,7 @@ function editor(host,I,request,first,projectId){
         datos.jurado=jurado.datos();
         Object.assign(datos,fotos?.datos());
       }
-      if(datos.tipo==='sorteo')Object.assign(datos,referidos?.datos());
+      if(datos.tipo==='sorteo')Object.assign(datos,juego?.datos(),juego?.inmediato()?{}:referidos?.datos());
       if(datos.tipo==='promo'&&datos.codigo){
         const draft=window.RestaurantStudioConfig.get('modules.storefront.checkout.promos')||[];
         datos.condiciones=draft.find(p=>codeOf(p.code)===codeOf(datos.codigo));
@@ -293,7 +298,8 @@ function editor(host,I,request,first,projectId){
         f.append(purpose,prepare);
       }
       const manage=site(a.locationId)?.gestionar;
-      if(page.revisionOn&&manage&&a.tipo!=='promo'&&['activa','programada','cerrada'].includes(a.estado))
+      const inmediato=['ruleta','rasca'].includes(a.juego?.modo);
+      if(page.revisionOn&&manage&&a.tipo!=='promo'&&!inmediato&&['activa','programada','cerrada'].includes(a.estado))
         box.append(a.formato==='foto'?fotosStudio(I,seguro,a,!!acta):participantes(I,seguro,a,!!acta));
       if(manage&&a.estado!=='borrador')box.append(informeStudio(I,seguro,a));
       const recargar=async destino=>{
@@ -304,14 +310,14 @@ function editor(host,I,request,first,projectId){
         return true;
       };
       // El acta llega con la acción: recargar la recupera sin pedir otro sorteo.
-      if(page.revisionOn&&manage&&a.tipo!=='promo'&&(acta||a.estado==='cerrada'))
+      if(page.revisionOn&&manage&&a.tipo!=='promo'&&!inmediato&&(acta||a.estado==='cerrada'))
         f.before(cierreYSorteo(I,seguro,a,acta,()=>recargar('.ar-acta'),page.equipo||[]));
       if(page.revisionOn&&manage&&premios)f.before(premiosStudio(I,seguro,a,site(a.locationId).name,premios,()=>recargar('.ar-premios')));
       const activate=button('Activar en ensayo',()=>run('activar',ref));
       if(a.tipo==='promo')f.append(button('Comprobar cupón',()=>run('comprobarCupon',ref)));
       if(manage&&editable)f.append(activate);
       if(manage&&!premios?.some(p=>p.estado==='adjudicada')&&['cancelada','cerrada'].includes(a.estado))f.append(button('Archivar',()=>run('archivar',ref)));
-      if(manage&&!acta?.resolucion&&!['archivada','cancelada'].includes(a.estado)){
+      if(manage&&!acta?.resolucion&&!(inmediato&&premios)&&!['archivada','cancelada'].includes(a.estado)){
         if(a.tipo==='promo')f.append(label('p','Cancelar aquí no retira el cupón de la carta.'));
         const reason=field('motivo',nombres.motivo,el('input',{maxLength:500}));
         reason.disabled=false;

@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,randomInt} from 'node:crypto';
 import assert from 'node:assert/strict';
 import pg from 'pg';
 const host=await mkdtemp(join(tmpdir(),'ar02-'));
@@ -199,6 +199,27 @@ try{
   const lecturas14=await race({quien:nuevo,paso:'mia'},{quien:anfitriona,paso:'mia'},invita);
   assert.deepEqual(lecturas14.map(x=>x.entradas),[1,1]);
   assert.deepEqual((await a.query('select tipo,count(*)::int n from public.accion_meritos where accion_id=$1 group by 1 order by 1',[cita])).rows,[{tipo:'concedida',n:3},{tipo:'tope',n:1}]);
+  // AR15: una unidad, cien personas y veinte conexiones reales. Cada una pulsa dos veces a la vez.
+  const {accionId:rasca}=await call(a,{op:'crear',clave:randomUUID(),huella:'rasca',carta:1,datos:{tipo:'sorteo',titulo:'Rasca',locationId:'local-a',zona:'Europe/Madrid',ficha:{},plazoHoras:48,
+    juego:{modo:'rasca',jugadas:100,premios:[{nombre:'Cena',unidades:1}]}}});
+  const [{slug:boleto}]=(await a.query("update public.acciones set estado='activa',inicio=now()-interval '1 hour',fin=now()+interval '1 hour' where id=$1 returning slug",[rasca])).rows;
+  await a.query(`insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
+    select restaurant_id,id,revision,datos,1 from public.acciones where id=$1`,[rasca]);
+  const jugadores=(await a.query(`insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido)
+    select restaurant_id,id,revision,gen_random_uuid(),now(),gen_random_uuid()::text,'rasca','web','qr' from public.acciones,generate_series(1,100) where id=$1 returning identidad`,[rasca])).rows.map(x=>x.identidad);
+  const red=new pg.Pool({host,user:'ensayo',database:'postgres',port:5432,ssl:false,max:20});
+  const jugadas=await Promise.all([...jugadores,...jugadores].map(async x=>[x,(await red.query('select public.acciones_jugar($1,$2,$3,$4) as r',[r,boleto,x,String(randomInt(2**47))])).rows[0].r]));
+  await red.end();
+  const salio=new Map();
+  for(const [x,{ok,jugada}] of jugadas){
+    assert.equal(ok,true);
+    if(salio.has(x))assert.deepEqual(jugada,salio.get(x));else salio.set(x,jugada);
+  }
+  assert.equal([...salio.values()].filter(j=>j.premio==='Cena').length,1);
+  const [saldo]=(await a.query(`select (select quedan from public.accion_existencias where accion_id=$1) quedan,(select count(*)::int from public.accion_jugadas where accion_id=$1) hechas,
+    (select count(*)::int from public.accion_entregas where accion_id=$1) entregas`,[rasca])).rows;
+  assert.deepEqual(saldo,{quedan:0,hechas:100,entregas:1});
+  console.log('PASS AR15 · doscientas pulsaciones en veinte conexiones, cien jugadas y una concesión');
   console.log('PASS AR14 · una sola atribución y un solo mérito por pedido y persona con dos conexiones');
   console.log('PASS AR12 · un voto por cuenta desde dos pestañas y ninguna foto retirada conserva votos');
   console.log('PASS AR11 · un voto por persona y el fallo espera a los votos en curso, con dos conexiones');

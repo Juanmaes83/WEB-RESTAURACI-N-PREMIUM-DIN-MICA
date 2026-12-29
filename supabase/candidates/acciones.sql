@@ -88,6 +88,7 @@ declare
   codigo integer:=200;
   oculto constant jsonb:='{"status":404,"ok":false,"reason":"accion"}';
   conflicto constant jsonb:='{"status":409,"ok":false,"reason":"duplicada"}';
+  modo text; bien integer;
 begin
   -- Mismo bloqueo que cancelar y archivar. Leer el reloj después de obtenerlo.
   select * into a from public.acciones where restaurant_id=p_restaurant and slug=p_slug for update;
@@ -99,11 +100,13 @@ begin
   if to_jsonb(a.revision) is distinct from p_input->'version'
     or (select max(draft_version) from public.restaurant_preview_publications where project_id=p_restaurant) is distinct from (p_input->>'carta')::integer
     then return '{"status":409,"ok":false,"reason":"version"}'; end if;
+  modo:=a.datos->'juego'->>'modo';
   if p_user is null or p_input->'aceptaBases' is distinct from 'true'::jsonb
     or jsonb_typeof(p_input->'respuesta') is distinct from 'string'
     or char_length(p_input->>'respuesta') not between 1 and 500 or p_input->>'respuesta' !~ '[^[:space:]]'
     or coalesce(p_input->>'clave','') !~ '^[A-Za-z0-9_-]{8,100}$'
     or (coalesce(a.datos->>'formato','texto')='foto')<>(p_input ? 'obra')
+    or (coalesce(modo,'')='cuestionario')<>(p_input ? 'respuestas')
     then return '{"status":422,"ok":false,"reason":"datos"}'; end if;
   select * into e from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id
     and identidad=p_user and clave=p_input->>'clave';
@@ -117,6 +120,13 @@ begin
       return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
     if exists(select from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user) then
       return conflicto; end if;
+    -- Cada inscripción reserva una jugada: nadie se apunta a una ruleta sin jugadas.
+    if modo in ('ruleta','rasca') and (select count(*) from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id)
+        >=(a.datos->'juego'->>'jugadas')::int then return '{"status":409,"ok":false,"reason":"agotado"}'; end if;
+    if modo='cuestionario' then
+      select count(*) filter(where p.value->'correcta'=p_input->'respuestas'->(p.n::int-1)) into bien
+        from jsonb_array_elements(a.datos->'juego'->'preguntas') with ordinality p(value,n);
+    end if;
     -- La foto subida solo sirve a su autor y en el último intento preparado.
     if p_input ? 'obra' then
       update public.accion_obras o set ruta=x.ruta,sha=x.sha,ancho=x.ancho,alto=x.alto,bytes=x.bytes,derechos=instante
@@ -124,13 +134,20 @@ begin
         where o.restaurant_id=p_restaurant and o.accion_id=a.id and o.identidad=p_user and o.id=x.id and o.intento=x.intento and o.sha is null;
       if not found then return '{"status":409,"ok":false,"reason":"obra"}'; end if;
     end if;
-    insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido,obra,estado)
+    insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido,obra,estado,motivo)
       values(p_restaurant,a.id,a.revision,p_user,instante,p_input->>'clave',p_input->>'respuesta',p_input->>'source',p_input->>'content',
-        (p_input->'obra'->>'id')::uuid,case when p_input ? 'obra' then 'revision' else 'valida' end)
+        (p_input->'obra'->>'id')::uuid,case when p_input ? 'obra' then 'revision' when bien<(a.datos->'juego'->>'minimo')::int then 'rechazada' else 'valida' end,
+        case when bien<(a.datos->'juego'->>'minimo')::int then 'cuestionario' end)
       returning * into e;
+    if bien is not null then
+      insert into public.accion_jugadas(restaurant_id,accion_id,entrada,fecha,respuestas,aciertos)
+        values(p_restaurant,a.id,e.id,instante,p_input->'respuestas',bien);
+    end if;
     codigo:=201;
   end if;
-  return jsonb_build_object('status',codigo,'ok',true,'entradaId',e.id,'estado',e.estado,'fecha',e.fecha);
+  return jsonb_build_object('status',codigo,'ok',true,'entradaId',e.id,'estado',e.estado,'fecha',e.fecha)
+    ||case when modo='cuestionario' then jsonb_build_object('minimo',a.datos->'juego'->'minimo','aciertos',
+      (select aciertos from public.accion_jugadas where restaurant_id=p_restaurant and accion_id=a.id and entrada=e.id)) else '{}' end;
 end $$;
 revoke all on function public.acciones_participar(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
 grant execute on function public.acciones_participar(uuid,uuid,uuid,jsonb) to service_role;
@@ -182,11 +199,13 @@ revoke all on function public.acciones_revisadas(uuid,uuid) from public,anon,aut
 create table public.accion_cierres(
   restaurant_id uuid not null, accion_id uuid not null, revision integer not null,
   fecha timestamptz not null, actor uuid not null, elegibles uuid[] not null, recuentos jsonb not null,
+  -- AR15: pesos en el mismo orden que la lista. Quedan fijos con ella.
+  pesos integer[] check(cardinality(pesos)=cardinality(elegibles)),
   primary key(restaurant_id,accion_id),
   foreign key(restaurant_id,accion_id,revision) references public.accion_versiones on delete cascade
 );
 create table public.accion_resoluciones(
-  restaurant_id uuid not null, accion_id uuid not null, metodo text not null check(metodo in ('sorteo','jurado')),
+  restaurant_id uuid not null, accion_id uuid not null, metodo text not null check(metodo in ('sorteo','ponderado','jurado')),
   algoritmo text not null check(algoritmo ~ '^[A-Za-z0-9/-]{3,60}$'),
   titulares uuid[] not null check(cardinality(titulares)>0), reservas uuid[] not null,
   fecha timestamptz not null, actor uuid not null, detalle jsonb, check((metodo='jurado')=(detalle is not null)),
@@ -491,7 +510,9 @@ create function public.acciones_acta(r uuid,a uuid) returns jsonb language sql s
   )
   select jsonb_build_object('revision',c.revision,'cerrada',c.fecha,'cerradaPor',c.actor,
     'total',cardinality(c.elegibles),'recuentos',c.recuentos,
-    'huella',encode(sha256(convert_to(array_to_string(c.elegibles,E'\n'),'UTF8')),'hex'),
+    'huella',encode(sha256(convert_to(case when c.pesos is null then array_to_string(c.elegibles,E'\n') else
+      (select string_agg(e||':'||p,E'\n' order by n) from unnest(c.elegibles,c.pesos) with ordinality u(e,p,n)) end,'UTF8')),'hex'),
+    'oportunidades',(select sum(p) from unnest(c.pesos) p),
     'unidades',(v.datos->>'unidades')::int,'suplentes',(v.datos->>'suplentes')::int,
     -- Antes del fallo solo se sabe quién ha terminado, no qué ha puntuado.
     'votacion',case when v.datos->>'tipo'='concurso' then (select jsonb_agg(jsonb_build_object('jurado',m,'hechos',
@@ -547,6 +568,7 @@ begin
   if not exists(select from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id) then
     if a.tipo='promo' or a.estado not in ('programada','activa') then
       return '{"status":409,"ok":false,"reason":"estado"}'; end if;
+    if a.datos->'juego'->>'modo' in ('ruleta','rasca') then return '{"status":409,"ok":false,"reason":"metodo"}'; end if;
     if a.fin is null or instante<a.fin then return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
     if not public.acciones_revisadas(p_restaurant,a.id) then
       return jsonb_build_object('status',409,'ok',false,'reason',case when exists(select from public.accion_lotes
@@ -557,9 +579,13 @@ begin
         and a.datos->'jurado'->'miembros' ? e.identidad::text) then
       return '{"status":409,"ok":false,"reason":"jurado_participa"}'; end if;
     if a.datos ? 'referidos' then perform public.acciones_referidos_sync(p_restaurant,a.id); end if;
-    insert into public.accion_cierres(restaurant_id,accion_id,revision,fecha,actor,elegibles,recuentos)
+    insert into public.accion_cierres(restaurant_id,accion_id,revision,fecha,actor,elegibles,pesos,recuentos)
       select p_restaurant,a.id,a.revision,instante,p_user,
         array(select id from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id and estado='valida' order by id),
+        -- Una oportunidad por participar y otra por cada entrada adicional acreditada.
+        case when a.datos->'juego'->>'modo'='ponderado' then array(select 1+(select count(*) from public.accion_meritos_vivos m join public.accion_entradas e
+          on (e.restaurant_id,e.accion_id,e.identidad)=(m.restaurant_id,m.accion_id,m.beneficiario) where e.restaurant_id=p_restaurant and e.accion_id=a.id and e.id=x.id)::int
+          from public.accion_revision x where x.restaurant_id=p_restaurant and x.accion_id=a.id and x.estado='valida' order by x.id) end,
         (select coalesce(jsonb_object_agg(estado,n),'{}') from (select estado,count(*) n from public.accion_revision
           where restaurant_id=p_restaurant and accion_id=a.id group by estado) t)
       from public.accion_versiones v where (v.restaurant_id,v.accion_id,v.revision)=(a.restaurant_id,a.id,a.revision) and v.datos=a.datos;
@@ -597,7 +623,8 @@ begin
       salida:=jsonb_build_object('status',409,'ok',false,'reason','cupo_insuficiente',
         'disponibles',cardinality(c.elegibles),'unidades',unidades,'suplentes',suplentes);
     elsif not p_input ? 'titulares' then
-      return salida||jsonb_build_object('candidatos',to_jsonb(c.elegibles),'unidades',unidades,'suplentes',suplentes);
+      return salida||case when c.pesos is null then '{}' else jsonb_build_object('pesos',to_jsonb(c.pesos)) end
+        ||jsonb_build_object('candidatos',to_jsonb(c.elegibles),'unidades',unidades,'suplentes',suplentes);
     else
       titulares:=array(select value::uuid from jsonb_array_elements_text(p_input->'titulares') with ordinality order by ordinality);
       reservas:=array(select value::uuid from jsonb_array_elements_text(p_input->'reservas') with ordinality order by ordinality);
@@ -605,7 +632,7 @@ begin
         or (select count(distinct x) from unnest(titulares||reservas) x)<>unidades+suplentes then
         return '{"status":422,"ok":false,"reason":"sorteo"}'; end if;
       insert into public.accion_resoluciones(restaurant_id,accion_id,metodo,algoritmo,titulares,reservas,fecha,actor)
-        values(p_restaurant,a.id,'sorteo',p_input->>'algoritmo',titulares,reservas,instante,p_user);
+        values(p_restaurant,a.id,case when c.pesos is null then 'sorteo' else 'ponderado' end,p_input->>'algoritmo',titulares,reservas,instante,p_user);
       perform public.acciones_adjudicar(p_restaurant,a.id,p_user);
       salida:='{"status":201,"ok":true}';
     end if;
@@ -626,9 +653,9 @@ create table public.accion_entregas(
   restaurant_id uuid not null, accion_id uuid not null, plaza integer not null check(plaza>0),
   entrada uuid, estado text not null default 'adjudicada' check(estado in ('adjudicada','entregada','sin_adjudicar')),
   limite timestamptz not null, codigo text check(codigo ~ '^[0-9a-f]{64}$'), vence timestamptz,
-  entregada timestamptz, actor uuid, clave text,
+  entregada timestamptz, actor uuid, clave text, premio text,
   primary key(restaurant_id,accion_id,plaza), unique(restaurant_id,accion_id,entrada), unique(restaurant_id,codigo),
-  foreign key(restaurant_id,accion_id) references public.accion_resoluciones on delete cascade,
+  foreign key(restaurant_id,accion_id) references public.acciones on delete cascade,
   check((estado='sin_adjudicar')=(entrada is null)), check((codigo is null)=(vence is null)),
   check((estado='entregada')=(entregada is not null and actor is not null))
 );
@@ -656,7 +683,7 @@ create function public.acciones_adjudicar(r uuid,a uuid,p_actor uuid) returns vo
     select r,a,plaza,entrada,'adjudicada',p_actor from public.accion_entregas where restaurant_id=r and accion_id=a order by plaza;
 $$;
 create function public.acciones_premios_lista(r uuid,a uuid) returns jsonb language sql stable set search_path='' as $$
-  select jsonb_agg(jsonb_build_object('plaza',p.plaza,'estado',p.estado,'limite',p.limite,
+  select jsonb_agg(jsonb_build_object('plaza',p.plaza,'premio',p.premio,'estado',p.estado,'limite',p.limite,
     'vencida',p.estado='adjudicada' and clock_timestamp()>=p.limite,'vence',case when p.estado='adjudicada' then p.vence end,
     'entregada',p.entregada,'actor',p.actor,
     'entrada',(select jsonb_build_object('id',e.id,'referencia',public.acciones_referencia(e.id),'fuente',e.fuente,
@@ -753,7 +780,7 @@ begin
     insert into public.accion_entrega_eventos(restaurant_id,accion_id,plaza,entrada,tipo,actor)
       values(p_restaurant,a.id,p.plaza,p.entrada,'entregada',p_user);
   end if;
-  return jsonb_build_object('status',200,'ok',true,'premio',jsonb_build_object('titulo',a.titulo,'premio',a.datos->>'premio',
+  return jsonb_build_object('status',200,'ok',true,'premio',jsonb_build_object('titulo',a.titulo,'premio',coalesce(p.premio,a.datos->>'premio'),
     'plaza',p.plaza,'referencia',public.acciones_referencia(p.entrada),'entregada',p.entregada,'zona',a.zona,
     'alias',(select original->>'alias' from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id and id=p.entrada)));
 end $$;
@@ -773,7 +800,10 @@ begin
   if not found or p_user is null then return '{"status":404,"ok":false,"reason":"accion"}'; end if;
   select id into e from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user;
   if not found then return '{"status":200,"ok":true,"estado":"sin_entrada"}'; end if;
-  if not exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id) then
+  if not exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id)
+    -- En ruleta y rasca hay resultado al jugar, y a quien no jugó dentro del plazo no le toca nada.
+    and not (a.datos->'juego'->>'modo' in ('ruleta','rasca') and (a.fin<=clock_timestamp()
+      or exists(select from public.accion_jugadas where restaurant_id=p_restaurant and accion_id=a.id and entrada=e))) then
     return '{"status":200,"ok":true,"estado":"pendiente"}'; end if;
   instante:=clock_timestamp();
   select * into p from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id and entrada=e;
@@ -797,7 +827,7 @@ begin
     end if;
   end if;
   return jsonb_build_object('status',200,'ok',true,'estado',puesto,'referencia',public.acciones_referencia(e),
-    'premio',a.datos->>'premio','limite',p.limite,'entregada',p.entregada)
+    'premio',coalesce(p.premio,a.datos->>'premio'),'limite',p.limite,'entregada',p.entregada)
     ||case when p_codigo is null then '{}' else jsonb_build_object('vence',p.vence) end;
 end $$;
 revoke all on function public.acciones_premiar(uuid,uuid,jsonb,jsonb),public.acciones_entregar(uuid,uuid,jsonb,jsonb),
@@ -1003,6 +1033,9 @@ begin
       if a.tipo='promo' or a.estado not in ('activa','programada') then return conflicto; end if;
       -- Las fotos se revisan con su imagen y sus derechos a la vista, en acciones_obra_revisar.
       if a.datos->>'formato'='foto' and oper<>'entradas' then return '{"status":409,"ok":false,"reason":"formato"}'; end if;
+      -- Una jugada resuelta no se modera. Quien no hizo el cuestionario no puede entrar por una importación.
+      if (a.datos->'juego'->>'modo' in ('ruleta','rasca') and oper<>'entradas') or (a.datos->'juego'->>'modo'='cuestionario' and oper='importar')
+        then return '{"status":409,"ok":false,"reason":"metodo"}'; end if;
       if oper<>'entradas' and exists(select from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id)
         then return '{"status":409,"ok":false,"reason":"cerrada"}'; end if;
       if oper='entradas' then
@@ -1050,6 +1083,8 @@ begin
         select estado into estado_previo from public.accion_revision where restaurant_id=p_restaurant and accion_id=a.id and id=entrada_id;
         if not found or (select count(*) from public.accion_decisiones where restaurant_id=p_restaurant and accion_id=a.id and entrada=entrada_id)
           <>(d->>'version')::int then return conflicto; end if;
+        if d->>'estado'<>'rechazada' and exists(select from public.accion_jugadas where restaurant_id=p_restaurant and accion_id=a.id and entrada=entrada_id
+          and aciertos<(a.datos->'juego'->>'minimo')::int) then return '{"status":409,"ok":false,"reason":"cuestionario"}'; end if;
         -- No saltarse el plazo, los requisitos ni la identidad al confirmar una revisión.
         if d->>'estado'='valida' and exists(select from public.accion_observaciones where restaurant_id=p_restaurant and accion_id=a.id
            and id=entrada_id and (original->>'authorId'='' or original->>'authorId' is null or
@@ -1102,7 +1137,8 @@ begin
         insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
           values(p_restaurant,a.id,a.revision+1,a.datos,(p_input->>'carta')::int);
       elsif oper='cancelar' and a.estado in ('borrador','programada','activa') and length(p_input->>'motivo')>0
-        and not exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id) then
+        and not exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id)
+        and not exists(select from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id) then
         insert into public.accion_decisiones(restaurant_id,accion_id,entrada,actor,anterior,estado,motivo)
           select p_restaurant,a.id,id,p_user,estado,'cancelada',p_input->>'motivo' from public.accion_revision
           where restaurant_id=p_restaurant and accion_id=a.id and estado in ('valida','revision');
@@ -1112,7 +1148,8 @@ begin
         a.estado:='cancelada';
       elsif oper='archivar' and (a.estado='cancelada' or (a.estado in ('programada','activa') and a.fin<=instante)) then
         -- Con resultado, basta con que no quede ningún premio por entregar o reasignar.
-        if exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id) then
+        if a.estado<>'cancelada' and a.datos->'juego'->>'modo' in ('ruleta','rasca')
+            or exists(select from public.accion_resoluciones where restaurant_id=p_restaurant and accion_id=a.id) then
           if exists(select from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id and estado='adjudicada')
             then return '{"status":409,"ok":false,"reason":"premios"}'; end if;
         elsif a.estado<>'cancelada' and (not public.acciones_revisadas(p_restaurant,a.id) or
@@ -1243,7 +1280,7 @@ begin
         sum(refunded_minor) devuelto,sum(amount_minor-refunded_minor) neto from cobrados group by currency) t))
       into ventas from usos;
   end if;
-  return jsonb_build_object('status',200,'ok',true,'tipo',a.tipo,'conFicha',a.datos ? 'ficha','origenes',origenes,'motivos',motivos,'ventas',ventas,'referidos',referidos);
+  return jsonb_build_object('status',200,'ok',true,'tipo',a.tipo,'conFicha',a.datos ? 'ficha','origenes',origenes,'motivos',motivos,'ventas',ventas,'referidos',referidos,'juego',public.acciones_juego_resumen(p_restaurant,a.id));
 end $$;
 revoke all on function public.acciones_informe(uuid,uuid,jsonb,uuid) from public,anon,authenticated;
 grant execute on function public.acciones_informe(uuid,uuid,jsonb,uuid) to service_role;
@@ -1364,3 +1401,89 @@ begin
 end $$;
 revoke all on function public.acciones_referido(uuid,uuid,uuid,text,text) from public,anon,authenticated;
 grant execute on function public.acciones_referido(uuid,uuid,uuid,text,text) to service_role;
+
+-- AR15 · Una jugada por inscripción. Las existencias bajan en la misma transacción que concede el premio.
+create table public.accion_existencias(
+  restaurant_id uuid not null, accion_id uuid not null, premio integer not null check(premio>0), nombre text not null,
+  unidades integer not null check(unidades>0), quedan integer not null check(quedan between 0 and unidades),
+  primary key(restaurant_id,accion_id,premio), foreign key(restaurant_id,accion_id) references public.acciones on delete cascade
+);
+create table public.accion_jugadas(
+  restaurant_id uuid not null, accion_id uuid not null, entrada uuid not null, fecha timestamptz not null,
+  numero integer check(numero>0), premio integer, respuestas jsonb, aciertos integer check(aciertos>=0),
+  primary key(restaurant_id,accion_id,entrada), unique(restaurant_id,accion_id,numero),
+  foreign key(restaurant_id,accion_id,entrada) references public.accion_entradas on delete cascade,
+  foreign key(restaurant_id,accion_id,premio) references public.accion_existencias,
+  check((numero is null)=(aciertos is not null)), check(premio is null or numero is not null)
+);
+alter table public.accion_existencias enable row level security;
+alter table public.accion_jugadas enable row level security;
+revoke all on public.accion_existencias,public.accion_jugadas from public,anon,authenticated,service_role;
+create trigger accion_jugada_fija before update on public.accion_jugadas for each row execute function public.acciones_inmutable();
+
+-- Sin `p_azar` solo consulta. Con él resuelve como mucho una vez; repetir devuelve la jugada guardada.
+create function public.acciones_jugar(p_restaurant uuid,p_slug uuid,p_user uuid,p_azar text default null)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare
+  a public.acciones%rowtype; j public.accion_jugadas%rowtype; e uuid; x record; tocado text;
+  hechas integer; resto numeric; instante timestamptz; puesto integer; abierta boolean;
+begin
+  -- El bloqueo de la acción ordena todas las jugadas. Dos personas nunca ven las mismas existencias.
+  select * into a from public.acciones where restaurant_id=p_restaurant and slug=p_slug for update;
+  if not found or a.estado not in ('activa','programada') or p_user is null or a.datos->'juego'->>'modo' not in ('ruleta','rasca')
+    or a.datos->'juego' is null or not exists(select from public.accion_versiones v
+      where (v.restaurant_id,v.accion_id,v.revision)=(a.restaurant_id,a.id,a.revision) and v.datos=a.datos) then
+    return '{"status":404,"ok":false,"reason":"accion"}'; end if;
+  instante:=clock_timestamp();
+  abierta:=instante>=a.inicio and instante<a.fin;
+  select id into e from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user and estado='valida';
+  select * into j from public.accion_jugadas where restaurant_id=p_restaurant and accion_id=a.id and entrada=e;
+  if j.entrada is null and p_azar is not null then
+    if p_azar !~ '^[0-9]{1,39}$' then return '{"status":422,"ok":false,"reason":"datos"}'; end if;
+    if e is null then return '{"status":409,"ok":false,"reason":"participa"}'; end if;
+    if not abierta then return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
+    insert into public.accion_existencias(restaurant_id,accion_id,premio,nombre,unidades,quedan)
+      select p_restaurant,a.id,n,p->>'nombre',(p->>'unidades')::int,(p->>'unidades')::int
+      from jsonb_array_elements(a.datos->'juego'->'premios') with ordinality t(p,n) on conflict do nothing;
+    select count(*) into hechas from public.accion_jugadas where restaurant_id=p_restaurant and accion_id=a.id;
+    if hechas>=(a.datos->'juego'->>'jugadas')::int then return '{"status":409,"ok":false,"reason":"agotado"}'; end if;
+    j:=null;
+    j.numero:=hechas+1;
+    -- Extraer sin reemplazo: premios que quedan entre jugadas que quedan.
+    resto:=mod(p_azar::numeric,(a.datos->'juego'->>'jugadas')::int-hechas);
+    for x in select premio,nombre,quedan from public.accion_existencias where restaurant_id=p_restaurant and accion_id=a.id order by premio loop
+      if resto<x.quedan then j.premio:=x.premio; exit; end if;
+      resto:=resto-x.quedan;
+    end loop;
+    insert into public.accion_jugadas(restaurant_id,accion_id,entrada,fecha,numero,premio)
+      values(p_restaurant,a.id,e,instante,j.numero,j.premio) returning * into j;
+    if j.premio is not null then
+      update public.accion_existencias set quedan=quedan-1 where restaurant_id=p_restaurant and accion_id=a.id and premio=j.premio;
+      select coalesce(max(plaza),0)+1 into puesto from public.accion_entregas where restaurant_id=p_restaurant and accion_id=a.id;
+      insert into public.accion_entregas(restaurant_id,accion_id,plaza,entrada,limite,premio)
+        values(p_restaurant,a.id,puesto,e,instante+make_interval(hours=>(a.datos->>'plazoHoras')::int),x.nombre);
+      insert into public.accion_entrega_eventos(restaurant_id,accion_id,plaza,entrada,tipo,actor)
+        values(p_restaurant,a.id,puesto,e,'adjudicada',p_user);
+    end if;
+  end if;
+  select nombre into tocado from public.accion_existencias where restaurant_id=p_restaurant and accion_id=a.id and premio=j.premio;
+  return jsonb_build_object('status',200,'ok',true,'abierta',abierta,'participa',e is not null,
+    'jugada',case when j.entrada is not null then jsonb_build_object('fecha',j.fecha,'premio',tocado) end);
+end $$;
+revoke all on function public.acciones_jugar(uuid,uuid,uuid,text) from public,anon,authenticated;
+grant execute on function public.acciones_jugar(uuid,uuid,uuid,text) to service_role;
+
+create function public.acciones_juego_resumen(r uuid,a uuid) returns jsonb language sql stable set search_path='' as $$
+  select case x.datos->'juego'->>'modo'
+    when 'cuestionario' then jsonb_build_object('modo','cuestionario','minimo',x.datos->'juego'->'minimo','preguntas',jsonb_array_length(x.datos->'juego'->'preguntas'),
+      'hechas',(select count(*) from public.accion_jugadas where restaurant_id=r and accion_id=a),
+      'superadas',(select count(*) from public.accion_jugadas where restaurant_id=r and accion_id=a and aciertos>=(x.datos->'juego'->>'minimo')::int))
+    when 'ponderado' then '{"modo":"ponderado"}'
+    else jsonb_build_object('modo',x.datos->'juego'->>'modo','jugadas',x.datos->'juego'->'jugadas',
+      'hechas',(select count(*) from public.accion_jugadas where restaurant_id=r and accion_id=a),
+      'premios',(select jsonb_agg(jsonb_build_object('nombre',p->>'nombre','unidades',(p->>'unidades')::int,
+        'quedan',coalesce((select quedan from public.accion_existencias where restaurant_id=r and accion_id=a and premio=n),(p->>'unidades')::int)) order by n)
+        from jsonb_array_elements(x.datos->'juego'->'premios') with ordinality t(p,n))) end
+  from public.acciones x where x.restaurant_id=r and x.id=a and x.datos ? 'juego'
+$$;
+revoke all on function public.acciones_juego_resumen(uuid,uuid) from public,anon,authenticated,service_role;

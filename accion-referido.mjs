@@ -26,7 +26,8 @@ export function invitaciones(root,ref,t){
         'Whoever accepts the invitation earns one extra entry when their first online purchase is paid. Whoever invites earns another for each person, up to ')+n+'.'),
       node('small',t('Abrir el enlace no suma nada. Compra con esta misma cuenta. Si se devuelve todo el importe antes de cerrar la lista, la entrada adicional se retira.',
         'Opening the link earns nothing. Buy with this same account. If the full amount is refunded before the list closes, the extra entry is withdrawn.')),
-      node('small',t('Ensayo: las entradas adicionales se anotan, pero todavía no cambian la probabilidad del sorteo.','Trial: extra entries are recorded but do not change the odds of the draw yet.')));
+      node('small',a.juego?.modo==='ponderado'?t('En este sorteo cada entrada adicional suma una oportunidad.','In this draw each extra entry adds one chance.'):
+        t('En este sorteo las entradas adicionales se anotan, pero no cambian la probabilidad.','In this draw extra entries are recorded but do not change the odds.')));
     if(!who)root.append(node('p',ref.invitacion?t('Entra con tu cuenta en «Participa» para aceptarla.','Sign in under “Enter” to accept it.'):
       t('Entra con tu cuenta en «Participa» para crear tu enlace.','Sign in under “Enter” to create your link.')));
     else{
