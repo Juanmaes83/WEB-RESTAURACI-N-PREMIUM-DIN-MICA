@@ -94,7 +94,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 **B. Lo prepara Claude y necesita el permiso de Juan**
 
 - **Encendido por local: construido el 29/12, con el «Sí, empieza» de Juan.** Un módulo se enciende en Producción solo en el local que nombre `MODULES_BY_RESTAURANT`. La lista está vacía. Falta su sí para cada módulo y cada local. Ver [`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md).
-- Base de ensayo: faltan cinco candidatas, comprobado el 29/12: `owner_insights`, `restaurant_celebrations`, `restaurant_party_quotes`, `restaurant_ticket` y `restaurant_photos`. Y rehacer la de permisos, con la regla de nombres de foto.
+- Base de ensayo: **aplicadas el 29/12, con el sí de Juan,** las cinco candidatas que faltaban: `owner_insights`, `restaurant_celebrations`, `restaurant_party_quotes`, `restaurant_ticket` y `restaurant_photos`. Las 15 funciones coinciden con el repositorio y las seis tablas están cerradas al público. Ensayadas el mismo día en una Preview: la parte del cliente funciona; la del dueño, solo probada en la base. Detalle y cola de trabajo en el punto 10 de [`HANDOFF-29-12.md`](HANDOFF-29-12.md). Queda rehacer la de permisos, con la regla de nombres de foto.
 - Migraciones de Producción: música propia en El tocadiscos, pedir desde la mesa (M09) y las de cada módulo que se encienda. Las candidatas están en `supabase/candidates/`.
 - Franja horaria y entrega en el pago, y canje de puntos.
 - Muro de reseñas en la web: preguntar antes de empezar.
@@ -190,6 +190,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | Q | Mis fotos en la cuenta y borrador de M10 | #394 | En `main`, dormido (`aab39721`) |
 | R | Repaso visual: nueve defectos | #395 | En `main` y en la web pública (`eff90292`), con el OK de Juan |
 | S | Dos remates de #395: la tilde del título no pisa la línea de arriba, y el comparador vuelve a medir si la letra llega tarde | #397 | En `main` y en la web pública (`aa6e86dd`), con el OK de Juan |
+| T | Encendido por local: Producción abre un módulo solo al local que nombre la lista | #402 | En `main` (`cff9bb93`), dormida: la lista no existe en Producción |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 
