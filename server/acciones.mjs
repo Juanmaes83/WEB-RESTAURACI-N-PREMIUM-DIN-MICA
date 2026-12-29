@@ -101,6 +101,29 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,ahora=Date.now
   return result.ok?{...result,resultado:show(result.resultado)}:result;
 }
 
+// AR07. No entrar en Clientes ni en el Club. La identidad procede solo de la sesión.
+export async function participar({rpc,body,user}){
+  if(!identificador(user?.id))return error(401,'session');
+  if(user.emailVerified!==true||!user.email)return error(403,'email-unverified');
+  const {restaurantId,slug,version,aceptaBases,clave}=body;
+  if(!identificador(restaurantId)||!identificador(slug))return error(404,'accion');
+  const respuesta=typeof body.respuesta==='string'?body.respuesta.normalize('NFC').trim():'';
+  if(!Number.isSafeInteger(version)||version<1||aceptaBases!==true||
+    typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave)||!respuesta||[...respuesta].length>500||
+    /[\u0000-\u0008\u000b\u000c\u000e-\u001f\ud800-\udfff]/u.test(respuesta))return error(422,'datos');
+  const ref={p_restaurant:restaurantId,p_slug:slug};
+  const v=await rpc('acciones_ficha',ref);
+  const a=v?.datos;
+  if(!a?.ficha||a.tipo==='promo'||!validarFicha(a,true))return error(404,'accion');
+  const {publication}=await rpc('quotes_context',{p_restaurant:restaurantId});
+  if(!publication||!pricingFromSnapshot(publication.snapshot).sites.some(s=>s.id===a.locationId&&s.timezone===a.zona))
+    return error(404,'accion');
+  const input={version,aceptaBases,clave,respuesta,...origenSeguro(body.origen),sede:a.locationId,zona:a.zona,carta:publication.version};
+  const r=await rpc('acciones_participar',{...ref,p_user:user.id,p_input:input});
+  if(!r.ok)return error(r.status,r.reason);
+  return {status:r.status,ok:true,entradaId:r.entradaId,estado:r.estado,fecha:r.fecha};
+}
+
 // Proyección pública explícita. Ni la fila privada ni el proyecto viajan en la respuesta.
 export async function accionFicha({rpc,body,ahora=Date.now(),registrar=true}){
   const {restaurantId,slug}=body;

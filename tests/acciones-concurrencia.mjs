@@ -33,10 +33,10 @@ try{
   await a.query('insert into public.restaurant_preview_publications values ($1,1)',[r]);
   const call=async(c,input)=>(await c.query(`select public.acciones_studio($1,$2,'["local-a"]',$3) as result`,[r,u,input])).rows[0].result;
   const crear={op:'crear',clave:randomUUID(),huella:'uno',carta:1,datos:{tipo:'sorteo',titulo:'Cena',locationId:'local-a',zona:'Europe/Madrid'}};
-  const race=async(left,right)=>{
+  const race=async(left,right,submit=call)=>{
     await a.query('begin');
-    const first=await call(a,left);
-    const second=call(b,right);
+    const first=await submit(a,left);
+    const second=submit(b,right);
     try{
       // Comprobar el bloqueo efectivo antes de confirmar la primera escritura.
       for(let i=0;i<100;i++){
@@ -55,6 +55,23 @@ try{
   const [win,lose]=await race(edit,{...edit,clave:randomUUID(),huella:'dos',datos:{...edit.datos,titulo:'Otra'}});
   assert.deepEqual([win.revision,lose.status],[2,409]);
   assert.equal((await a.query('select * from public.accion_eventos')).rowCount,2);
+  const id=one.accionId;
+  await a.query(`update public.acciones set estado='activa',datos=datos||'{"ficha":{}}',
+    inicio=now()-interval '1 hour',fin=now()+interval '1 hour' where id=$1`,[id]);
+  const {slug,revision}= (await a.query(`insert into public.accion_versiones(restaurant_id,accion_id,revision,datos,carta)
+    select restaurant_id,id,revision,datos,1 from public.acciones where id=$1 returning revision,
+    (select slug from public.acciones where id=$1) as slug`,[id])).rows[0];
+  const entry={version:revision,sede:'local-a',zona:'Europe/Madrid',carta:1,aceptaBases:true,
+    clave:randomUUID(),respuesta:'CENA',source:'web',content:'qr'};
+  for(const repeat of [true,false]){
+    const identity=randomUUID();
+    const submit=async(c,body)=>(await c.query('select public.acciones_participar($1,$2,$3,$4) as result',[r,slug,identity,body])).rows[0].result;
+    const [x,y]=await race(entry,repeat?entry:{...entry,clave:randomUUID()},submit);
+    assert.deepEqual([x.status,y.status],[201,repeat?200:409]);
+    if(repeat)assert.equal(x.entradaId,y.entradaId);
+  }
+  assert.equal((await a.query('select id from public.accion_entradas')).rowCount,2);
+  console.log('PASS AR07 · dos conexiones, mismo recibo y conflicto de otra clave');
   console.log('PASS Dos conexiones · espera real, una creación, una edición y un conflicto');
 }finally{
   await Promise.all(clients.map(c=>c.end()));

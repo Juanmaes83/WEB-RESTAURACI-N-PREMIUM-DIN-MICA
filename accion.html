@@ -43,6 +43,15 @@
       .hero h1{max-width:100%;margin-top:46px}
       .dates{grid-template-columns:minmax(0,1fr)}
     }
+    #entry{border-top:1px dashed #aa9b80;padding:clamp(22px,5vw,52px);background:#edf1e8;border-radius:0 0 18px 18px}
+    #entry form{display:grid;gap:16px;max-width:38rem}
+    #entry input,#entry textarea{font:inherit;color:inherit;min-height:48px;width:100%;margin-top:6px;border:1px solid #637868;border-radius:10px;padding:10px;background:#fffdf6}
+    #entry .accept{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+    #entry input[type=checkbox]{flex:0 0 24px;height:24px;min-height:24px;margin:0;accent-color:#193930}
+    #entry button{background:#193930;color:#fffdf6;min-height:48px;font-weight:650;padding:10px 20px;justify-self:start}
+    #entry button:disabled{opacity:.65}
+    #entry [role=status]{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+    #entry [role=status]:empty{margin:0}
   </style>
 </head>
 <body>
@@ -61,7 +70,7 @@
         </svg>
         <p class="type"></p><h1></h1><p class="status"></p>
       </div>
-      <div class="paper"><div class="dates"></div><div class="body"></div></div>
+      <div class="paper"><div class="dates"></div><div class="body"></div><section id="entry" hidden></section></div>
     </article>
     <button id="retry" hidden>Volver a intentar</button>
   </main>
