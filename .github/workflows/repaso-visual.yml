@@ -12,6 +12,7 @@ on:
       - 'class46-split-compare.js'
       - 'styles-v3.css'
       - 'styles-v46.css'
+      - 'class36-cellar-model.js'
       - 'opinion.html'
       - 'opinion.mjs'
       - 'sumiller.css'

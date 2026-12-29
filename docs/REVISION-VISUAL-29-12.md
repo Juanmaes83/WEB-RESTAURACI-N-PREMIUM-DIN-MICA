@@ -8,7 +8,7 @@ Punto 12 de la lista A. Se abrió cada pieza en ordenador (1440 × 900) y en mó
 
 ## Defectos encontrados
 
-Están arreglados en una PR aparte, porque **cambian la web pública** y necesitan el sí de Juan. Cada uno tiene su prueba en `tests/repaso-visual-e2e.mjs`: con el código de antes fallan 14 de 15; con el nuevo pasan las 15, en Chrome y en Safari.
+Están arreglados en una PR aparte, porque **cambian la web pública** y necesitan el sí de Juan. Cada uno tiene su prueba en `tests/repaso-visual-e2e.mjs`: con el código de antes fallan 15 de 16; con el nuevo pasan las 16, en Chrome y en Safari.
 
 | | Qué pasaba | Qué se ha hecho |
 |---|---|---|
@@ -20,6 +20,7 @@ Están arreglados en una PR aparte, porque **cambian la web pública** y necesit
 | 6 | Sobre fondo claro, el menú de arriba se leía mal: contraste 2,2 a 1 | Más de 4,5 a 1 |
 | 7 | La página de opinión, con un enlace incompleto, escribía «null» | Dice que el enlace no es válido |
 | 8 | En el aviso del sumiller, el botón «EN» era negro sobre negro | Se ve |
+| 9 | En «Tu bodega», el nombre de la etiqueta se leía mal sobre colores medios: 2,3 a 1 en el peor caso | De las dos tintas se usa la que más se lee. Nunca baja de 4 a 1. Si el local eligió su tinta, se respeta |
 
 ## Falsas alarmas
 
@@ -30,7 +31,6 @@ Están arreglados en una PR aparte, porque **cambian la web pública** y necesit
 
 - Los ejemplos DEMO comparten las gambas, la terraza y el cocinero de MAREA. Una barra de sushi con ese cocinero no convence. Hacen falta fotos por tipo de local.
 - En la coctelería, el carrusel redondo corta las copas altas. Pide fotos con más aire, o el carrusel de copas.
-- El archivo de etiquetas: en algunos colores medios, la tinta del nombre de la balda contrasta poco.
 
 ## Lo que esta revisión no cubre
 
