@@ -219,6 +219,7 @@
     if(cfg('modules.katana.enabled')===true)loadKatana();
     if(cfg('modules.cartaPantalla.enabled')===true)loadFullMenu();
     if(cfg('modules.casaAbierta.enabled')===true)loadOpenHouse();
+    if(cfg('modules.archivoEtiquetas.enabled')===true)loadLabelArchive();
     if(cfg('modules.splitCompare.enabled')===true)loadSplitCompare();
     if(Object.values(cfg('modules.momentos')||{}).some(p=>p?.enabled===true))loadMomentos();
     if(cfg('modules.location.enabled')===true||cfg('modules.social.enabled')===true||cfg('modules.whatsapp.enabled')===true)loadOptionalModules();
@@ -692,6 +693,23 @@
     await script('casa-abierta-studio.js','openHouseStudioRuntime');
   })().catch(()=>{openHouseStudioPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadOpenHouseStudio()},true);
+
+  /* El archivo de etiquetas (29/12, lote P): la bodega como un cajón de fichas, delante de la estantería. DORMIDO. Sin `modules.archivoEtiquetas.enabled` no se descarga
+     nada; con él, o al abrir el Studio, solo si archivo-etiquetas-status responde encendido (ARCHIVO_ETIQUETAS_TEST, nunca en Producción). En localhost no se pregunta. Ver docs/ARCHIVO-DE-ETIQUETAS.md */
+  let labelArchivePromise=null,labelArchiveStudioPromise=null;
+  const loadLabelArchive=()=>labelArchivePromise??=(async()=>{
+    if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:'00000000-0000-4000-8000-000000000000',action:'archivo-etiquetas-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return false;
+    await script('archivo-etiquetas-web.js','labelArchiveRuntime');return true;
+  })().catch(e=>{labelArchivePromise=null;console.error('[progressive] archivo de etiquetas',e);return false});
+  const loadLabelArchiveStudio=()=>labelArchiveStudioPromise??=(async()=>{
+    if(!await loadLabelArchive())return;
+    await window.RestaurantArchivoEtiquetasWeb.files();
+    await script('archivo-etiquetas-studio.js','labelArchiveStudioRuntime');
+  })().catch(()=>{labelArchiveStudioPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadLabelArchiveStudio()},true);
 
   /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda
      está elegida en Recuerdos o se abre el Studio, y solo si entrada-status responde encendido (ENTRADA_CUERDA_TEST, nunca en
