@@ -263,7 +263,7 @@ Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fu
 | 5 | Monta tu bol, sobre M13 | #387 **fusionada dormida** (`157ba885`), 118 de 118 en verde. Producción comprobada: portada 200, el bol apagado (503) y su ensayo con `noindex`. Variable de Preview a 0 |
 | 6 | Barritas, casa de té y salsa picante | **Estudiadas: no piden ningún motor nuevo.** El detalle, aquí debajo |
 | 7 | Bodega, segunda parte | #391 **fusionada dormida** (`ec1b0f73`), todo en verde; Producción comprobada: Excel, CSV y carta de vinos, existencias, lotes y hasta 300 vinos. **Sin probar con el Excel ni la carta de un local real.** Lo del escáner, aquí debajo |
-| 8 | Archivo de etiquetas de vino | Hecho, #393. Va delante de la bodega, con sus mismos vinos, y sirve de buscador para bodegas grandes |
+| 8 | Archivo de etiquetas de vino | #393 **fusionado dormido** (`7334d7a9`), 137 de 137 en verde. Producción comprobada: portada 200, la pieza apagada (503) y su ensayo con `noindex`. Va delante de la bodega, con sus mismos vinos, y sirve de buscador para bodegas grandes |
 | 9 | El Hilo de Humo y El Escaparate que Obedece | **Saltados.** Faltan las fotos del local y de su calle |
 | 10 | La carta a pantalla completa | #388 **fusionada dormida** (`c563584e`), 128 de 128 |
 | 11 | Exportador de vídeo fiable y licencias | El exportador ya era fiable desde el 28/12. Licencias: registro nuevo en `docs/LICENCIAS-Y-ORIGEN.md`, #392, que espera el sí de Juan porque trae GSAP a casa y eso cambia la web pública. **Una duda importante:** la licencia de GSAP no es MIT y pone un límite a los creadores de animaciones; Juan debe preguntarlo por escrito antes de vender |

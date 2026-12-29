@@ -12,7 +12,7 @@ Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
 
 Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con frases cortas. Trabaja solo y en orden. Si algo se bloquea, anótalo aquí y sigue con lo siguiente.
 
-## 0. Dónde se quedó la última sesión (29/12, 02:30 CET)
+## 0. Dónde se quedó la última sesión (29/12, por la mañana)
 
 **Permiso de Juan del 29/12, 00:16.** Se trabaja en orden y se fusiona **dormido** en cuanto GitHub esté entero en verde, sin esperar su OK por pieza ni otra auditoría. No incluye encender Producción, sus datos, cobros, envíos ni migraciones. Las fusiones van de una en una. Lo que pide una decisión, fotos o derechos se anota y se salta. La cola, punto por punto, está en `docs/BUZON-MUSE.md`, entrada del 29/12, 00:16.
 
@@ -36,7 +36,11 @@ Este es el orden.
 
 **9. GSAP en casa, licencias y la cinta.** [#392](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/392). **Este lote sí se nota en la web pública:** GSAP deja de pedirse fuera (mismos archivos oficiales, servidos desde `vendor/gsap/`) y la cinta de platos ya no parpadea cuando hay cuatro o menos. Registro de licencias en `docs/LICENCIAS-Y-ORIGEN.md`. **Como no va dormido, espera el sí de Juan.**
 
-**10. El archivo de etiquetas.** [#393](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/393). La carta de vinos como un cajón de fichas: se pasan, se buscan y se piden. Sirve con seis vinos y con trescientos. Dormido con `ARCHIVO_ETIQUETAS_TEST`. Detalle en `docs/ARCHIVO-DE-ETIQUETAS.md`. Se fusiona en verde.
+**10. El archivo de etiquetas.** [#393](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/393), **en `main` (`7334d7a9`)**, 137 de 137 comprobaciones en verde y Producción comprobada. La carta de vinos como un cajón de fichas: se pasan, se buscan y se piden. Sirve con seis vinos y con trescientos. Dormido con `ARCHIVO_ETIQUETAS_TEST`. Detalle en `docs/ARCHIVO-DE-ETIQUETAS.md`. Falta verlo en un móvil de verdad.
+
+**11. Mis fotos en todos los aparatos.** [#394](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/394). Las fotos del local, guardadas en su cuenta. Dormida con `FOTOS_NUBE_TEST`. Detalle en `docs/MIS-FOTOS.md`. Se fusiona en verde. **Para usarla de verdad hay que aplicar `supabase/candidates/restaurant_photos.sql`, con el permiso de Juan.**
+
+**12. La tabla comparativa (M10).** Borrador en `docs/M10-COMPARATIVA-Y-OFERTA.md`. No se publica. Juan tiene que cerrar la oferta.
 
 **Avisos:**
 - `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
@@ -76,17 +80,17 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 3. Monta tu bol (3.4): **en `main`**, #387, dormido.
 4. La carta a pantalla completa (3.5): **en `main`**, #388, dormida.
 5. Mejoras de la visita al local (3.6): hecha «La casa abierta», **en `main`**, #389, dormida.
-6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos. Hecha, #391. Se fusiona en verde.
+6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos. **En `main`**, #391, dormida.
 7. Cajas: PDF para la imprenta y caja de desayuno. **Parado:** la auditoría del 29/12 pide que Juan confirme si se reabre.
-8. Vídeos para Juan de El tocadiscos, las texturas, las cajas, la bodega, El pasillo y la hamburguesa.
+8. Vídeos para Juan de El tocadiscos, las texturas, las cajas, la bodega, El pasillo y la hamburguesa. Grabados el 29/12 y enviados por el chat. No van al repositorio.
 9. Class 31 (la cinta): el parpadeo era real. Con cuatro platos o menos, hasta tres saltaban de sitio a la vista. Medido antes y después: de 3 a 0. Hecho, #392.
-10. M10: la tabla comparativa. Se redacta, pero no se publica sin la oferta cerrada.
+10. M10: la tabla comparativa. Redactada en `docs/M10-COMPARATIVA-Y-OFERTA.md`. No se publica sin la oferta cerrada.
 11. GSAP servido desde casa en la web pública. Hecho, #392.
-12. Mis fotos v2 y la revisión visual de los motores.
+12. Mis fotos v2: hecha, #394. Queda la revisión visual de los motores.
 
 **B. Lo prepara Claude y necesita el permiso de Juan**
 
-- Base de ensayo: aplicar la candidata de Pregúntale a tu restaurante y la regla de nombres de foto.
+- Base de ensayo: aplicar la candidata de Pregúntale a tu restaurante, la regla de nombres de foto y la de Mis fotos en la cuenta (`restaurant_photos.sql`).
 - Migraciones de Producción: música propia en El tocadiscos, pedir desde la mesa (M09) y las de cada módulo que se encienda. Las candidatas están en `supabase/candidates/`.
 - Franja horaria y entrega en el pago, y canje de puntos.
 - Muro de reseñas en la web: preguntar antes de empezar.
@@ -116,7 +120,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 **E. Bloqueado o aparcado**
 
 - M11 (captar locales): va después del piloto. M19 (canales): espera las cuentas de empresa. M21 y C09 (dominio y hosting): solo diseño hasta elegir proveedor.
-- El Hilo de Humo y El Escaparate que Obedece: esperan fotos y varias decisiones. Tampoco existe ninguna pieza de etiquetas de vino. Lo que falta de cada una está en `docs/BUZON-MUSE.md`, entrada del 28/12, 23:50.
+- El Hilo de Humo y El Escaparate que Obedece: esperan fotos y varias decisiones. La pieza de etiquetas de vino ya existe: #393. Lo que falta de cada una está en `docs/BUZON-MUSE.md`, entrada del 28/12, 23:50.
 - Ficha 61 (ambiente sonoro) y buscador de modelos de NVIDIA: aparcados por Juan.
 - Marketing y empresa: al final, y nunca en este repositorio.
 
@@ -179,7 +183,8 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | M | Atelier, piel de la Carta Viva | #390 | En `main`, dormida (`c089c7fd`) |
 | N | Tu bodega, segunda parte | #391 | En `main`, dormida (`ec1b0f73`) |
 | O | GSAP en casa, licencias y la cinta sin parpadeo | #392 | Hecho. **Se nota en la web pública: espera el sí de Juan** |
-| P | El archivo de etiquetas | #393 | Hecho. Se fusiona dormido en verde |
+| P | El archivo de etiquetas | #393 | En `main`, dormido (`7334d7a9`) |
+| Q | Mis fotos en la cuenta y borrador de M10 | #394 | Hecho. Se fusiona dormido en verde |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 

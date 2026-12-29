@@ -127,6 +127,7 @@ export async function quotes(req,res){
     /* Katana Viva (28/12): katana-viva.html, su pestaña del Studio y la web pública; dormida salvo KATANA_TEST, nunca en Producción */
     /* La casa abierta (29/12): dormida salvo CASA_ABIERTA_TEST, nunca en Producción */
     if(p.body.action==='casa-abierta-status')return send(res,{status:200,ok:true,enabled:casaAbiertaEnabled()});
+    if(p.body.action==='fotos-nube-status')return send(res,{status:200,ok:true,enabled:fotosNubeEnabled()});
     if(p.body.action==='archivo-etiquetas-status')return send(res,{status:200,ok:true,enabled:archivoEtiquetasEnabled()});
     if(p.body.action==='carta-pantalla-status')return send(res,{status:200,ok:true,enabled:cartaPantallaEnabled()});
     if(p.body.action==='katana-status')return send(res,{status:200,ok:true,enabled:katanaEnabled()});
@@ -283,6 +284,8 @@ export const homeEnabled=(e=process.env)=>e.HOME_COMERCIAL_TEST==='1'&&e.VERCEL_
 export const heroesEnabled=(e=process.env)=>e.HEROES_WOW_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const cartaPopEnabled=(e=process.env)=>e.CARTA_POP_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const casaAbiertaEnabled=(e=process.env)=>e.CASA_ABIERTA_TEST==='1'&&e.VERCEL_ENV!=='production';
+/* Mis fotos en la cuenta (29/12): DORMIDO con FOTOS_NUBE_TEST. */
+export const fotosNubeEnabled=(e=process.env)=>e.FOTOS_NUBE_TEST==='1'&&e.VERCEL_ENV!=='production';
 /* El archivo de etiquetas (29/12): DORMIDO con ARCHIVO_ETIQUETAS_TEST. */
 export const archivoEtiquetasEnabled=(e=process.env)=>e.ARCHIVO_ETIQUETAS_TEST==='1'&&e.VERCEL_ENV!=='production';
 export const cartaPantallaEnabled=(e=process.env)=>e.CARTA_PANTALLA_TEST==='1'&&e.VERCEL_ENV!=='production';
