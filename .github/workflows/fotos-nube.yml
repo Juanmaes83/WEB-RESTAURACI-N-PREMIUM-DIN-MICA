@@ -1,4 +1,4 @@
-name: El archivo de etiquetas
+name: Mis fotos en la cuenta
 
 # «Mis fotos» en todos los aparatos (29/12): la biblioteca de fotos guardada en la cuenta. Dormido con FOTOS_NUBE_TEST.
 # Solo corre si el PR toca estos archivos.

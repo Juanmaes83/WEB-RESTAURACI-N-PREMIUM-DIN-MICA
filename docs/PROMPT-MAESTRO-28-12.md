@@ -86,7 +86,7 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 9. Class 31 (la cinta): el parpadeo era real. Con cuatro platos o menos, hasta tres saltaban de sitio a la vista. Medido antes y después: de 3 a 0. Hecho, #392.
 10. M10: la tabla comparativa. Redactada en `docs/M10-COMPARATIVA-Y-OFERTA.md`. No se publica sin la oferta cerrada.
 11. GSAP servido desde casa en la web pública. Hecho, #392.
-12. Mis fotos v2: hecha, #394. Queda la revisión visual de los motores.
+12. Mis fotos v2: hecha, #394. Revisión visual de los motores: hecha, `docs/REVISION-VISUAL-29-12.md`. Ocho defectos, arreglados en una PR aparte que cambia la web pública y espera el sí de Juan.
 
 **B. Lo prepara Claude y necesita el permiso de Juan**
 

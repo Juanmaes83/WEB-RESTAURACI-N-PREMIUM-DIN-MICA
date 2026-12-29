@@ -1,0 +1,38 @@
+# Revisión visual de los motores · 29/12/2026
+
+Punto 12 de la lista A. Se abrió cada pieza en ordenador (1440 × 900) y en móvil (390 × 844), se hizo una captura por sección y se miraron todas.
+
+**Cómo:** 172 recorridos: los ejemplos MAREA, DEMO y CINTA cargados en el Studio, y todas las páginas de ensayo con el permiso encendido solo dentro de la prueba. En Chrome. La primera pasada tenía las páginas de ensayo apagadas y no contaba: se repitió encendida.
+
+**Lo que midió la máquina:** ningún error de página, ninguna foto rota y ningún desbordamiento a lo ancho. Lo demás se vio mirando.
+
+## Defectos encontrados
+
+Están arreglados en una PR aparte, porque **cambian la web pública** y necesitan el sí de Juan. Cada uno tiene su prueba en `tests/repaso-visual-e2e.mjs`: con el código de antes fallan 14 de 15; con el nuevo pasan las 15, en Chrome y en Safari.
+
+| | Qué pasaba | Qué se ha hecho |
+|---|---|---|
+| 1 | Un nombre largo («Hamburguesería») aplastaba el texto de la portada hasta 75 px, y a 320 px se salía de la pantalla | El título mide su palabra más larga y baja hasta caber. Los nombres cortos no cambian de tamaño |
+| 2 | Los títulos grandes salían con la g, la p y la j cortadas por abajo. Se ve en Producción, con su letra de verdad: «lugar», «después» | La máscara de entrada termina por fuera de la letra |
+| 3 | En «Compara antes de elegir», el nombre y el precio caían encima del plato | El plato deja sitio al texto en todo el recorrido |
+| 4 | En móvil, la barra de abajo tapaba el botón del segundo plato | La pieza acaba por encima de la barra |
+| 5 | «Ver la ficha» medía 21 px de alto en móvil | 44 px |
+| 6 | Sobre fondo claro, el menú de arriba se leía mal: contraste 2,2 a 1 | Más de 4,5 a 1 |
+| 7 | La página de opinión, con un enlace incompleto, escribía «null» | Dice que el enlace no es válido |
+| 8 | En el aviso del sumiller, el botón «EN» era negro sobre negro | Se ve |
+
+## Falsas alarmas
+
+- Los finales de las portadas de ensayo parecían a medio aparecer: la captura se hizo demasiado pronto. Con 3,5 segundos de espera, los 21 finales medidos están enteros.
+- El título de Rayos X, igual.
+
+## Pendiente de fotos, no de código
+
+- Los ejemplos DEMO comparten las gambas, la terraza y el cocinero de MAREA. Una barra de sushi con ese cocinero no convence. Hacen falta fotos por tipo de local.
+- En la coctelería, el carrusel redondo corta las copas altas. Pide fotos con más aire, o el carrusel de copas.
+- El archivo de etiquetas: en algunos colores medios, la tinta del nombre de la balda contrasta poco.
+
+## Lo que esta revisión no cubre
+
+- Páginas que sin datos o sin sesión solo enseñan un aviso: configurador, cuenta, espera, home comercial, mesa, vista de momentos, pizarra, prepago, código de mesa, reservar, reservas, seguimiento, Studio móvil, sumiller y visita. Tienen sus propias pruebas, pero aquí **no se han mirado**.
+- Teléfonos, tabletas y televisores de verdad, Firefox y lectores de pantalla.
