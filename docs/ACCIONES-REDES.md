@@ -1,10 +1,22 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
-[Relevo para continuar con AR15](HANDOFF-ACCIONES-AR15.md)
+[Relevo final](HANDOFF-ACCIONES-FINAL.md) · [Procedimiento de apagado](ACCIONES-APAGADO.md)
 
 **Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupón y preparar varias publicaciones con enlaces a las bases. Al abrir cada enlace, el visitante ve la oferta o premio, las condiciones y el plazo en la zona de la sede. El restaurante puede consultar cuántas veces se abrió cada enlace según su origen y finalidad.
+
+**Hasta dónde llega AR20.** Cada local se puede parar por orden. Se cierran páginas públicas, altas y trabajos nuevos, y se siguen entregando los premios. El apagado completo no borra nada.
+
+**Hasta dónde llega AR19.** Quien atiende ve las conversaciones de su sede, responde y las relaciona con una acción. Se puede avisar a quien gana y dejar una promoción en cola solo con permiso. Todo es simulado.
+
+**Hasta dónde llega AR18.** Un anuncio con foto se puede dejar programado para varias cuentas. Cada destino tiene su estado y solo la respuesta de la red lo confirma. No hay reloj real ni redes conectadas.
+
+**Hasta dónde llega AR17.** Quien comenta la palabra elegida recibe un único mensaje con el enlace a las bases. Comentar no inscribe a nadie. Todo es simulado.
+
+**Hasta dónde llega AR16.** Studio puede leer los comentarios de una publicación autorizada, por páginas y reanudando donde se quedó. Hoy solo hay una fuente ficticia conectada.
+
+**Hasta dónde llega AR15.** Un sorteo puede pedir un cuestionario, dar más oportunidades por invitaciones acreditadas o resolver el premio al momento con ruleta o rasca. El resultado siempre se decide y se guarda en el servidor antes de cualquier animación.
 
 **Hasta dónde llega AR14.** Un sorteo puede premiar las invitaciones. Quien participa crea su enlace. Si la persona invitada hace su primera compra cobrada, las dos partes suman una entrada adicional, con un máximo de tres para quien invita. Una devolución total antes del cierre la retira.
 
@@ -20,7 +32,7 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 
 **Hasta dónde llega AR08.** El responsable puede importar un CSV autorizado, revisar formularios y comentarios y justificar decisiones. La ficha admite participación verificada en ensayo, sin suscripción comercial. El fallo del jurado corresponde a AR11. La difusión sigue siendo manual.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR14 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR20 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -30,9 +42,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Estado de entrega.** Catorce de veinte fichas (70 %) tienen implementación y pruebas en ensayo. AR15–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
+**Estado de entrega.** Las veinte fichas (100 %) tienen implementación y pruebas en ensayo. Ninguna está lista para vender ni activada con clientes. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-### Continuar desde AR15
+### Entregas y continuación
 
 | Corte | Dónde está | Qué permite |
 |---|---|---|
@@ -50,8 +62,14 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | [AR12 · PR #437](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/437) | [clientes/acciones-ar12 · ac89443c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ac89443c3daaafd3f258bd859d4638e6934c6087) | Concurso de fotos, revisión de derechos, voto por cuenta y retirada. |
 | [AR13 · PR #438](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/438) | [clientes/acciones-ar13 · ae9c2730](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/ae9c2730e0693faabcfd5adf382ca6c53a3990bf) | Resultados por origen y venta neta del cupón. |
 | [AR14 · PR #440](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/440) | [clientes/acciones-ar14 · a69d5d04](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/a69d5d044229120f3ea50e350d41e0da19f207d4) | Invitaciones acreditadas con una compra cobrada y reversión única. |
+| [AR15 · PR #442](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/442) | [clientes/acciones-ar15 · 1856c1c2](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/1856c1c29f2846ff734efe44b14c3773063f60d4) | Cuestionario, sorteo ponderado y premio inmediato con existencias limitadas. |
+| [AR16 · PR #443](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/443) | [clientes/acciones-ar16 · 5b56576c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/5b56576cf691a64345bf32013fff44ca4afaf7e6) | Lectura de comentarios por páginas, con reanudación y sin perder ni repetir. |
+| [AR17 · PR #444](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/444) | [clientes/acciones-ar17 · 018843e6](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/018843e666fd7aacd856d6f6bf09466359209af4) | Una respuesta por comentario, con palabra completa y estado real de cada envío. |
+| [AR18 · PR #445](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/445) | [clientes/acciones-ar18 · e8ac8a77](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/e8ac8a77dde51f559db6a347a1557974d12f6cb9) | Cola de anuncios por cuenta, con confirmación de la red y reintento por destino. |
+| [AR19 · PR #446](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/446) | [clientes/acciones-ar19 · c2a29be8](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/c2a29be84c34463051a83de1a3aa356892956837) | Conversaciones por sede, aviso de premio y baja comercial efectiva. |
+| [AR20 · PR #447](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/447) | [clientes/acciones-ar20 · f2c2b562](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25) | Parada por local, lista de premios pendientes y apagado sin pérdida. |
 
-**Siguiente trabajo · AR15.** [Continuar por AR15](HANDOFF-ACCIONES-AR15.md). Revisar #425 a #432, #434 y #435 antes de abrir otra rama.
+**Siguiente trabajo.** [Relevo final](HANDOFF-ACCIONES-FINAL.md): integrar `main`, revisar el conjunto y resolver las decisiones pendientes. Revisar #425 a #447 antes de abrir otra rama.
 
 **Ficha pública en Chromium** · [320 px](acciones/ficha-320.png) · [390 px](acciones/ficha-390.png) · [1200 px](acciones/ficha-1200.png). Son ejemplos ficticios. El idioma cambia la interfaz y las fechas. Los textos del organizador se conservan en su idioma original.
 
@@ -897,6 +915,34 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 
 ### AR15 Cuestionarios, sorteos ponderados y premio inmediato
 
+**Implementada en ensayo.** [PR #442](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/442) sobre AR14. [Código 1856c1c2](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/1856c1c29f2846ff734efe44b14c3773063f60d4) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52630736592). Sin fusión ni migración compartida.
+
+**Cómo probar.** En Studio, crear un sorteo con ficha pública y elegir el modo en «Juego». Hace falta `ACCIONES_JUEGO_TEST` además de las llaves de ficha y participación.
+
+**Cuestionario.** Hasta cinco preguntas, de dos a cuatro opciones, y un mínimo de aciertos. Se corrige en el servidor y la página pública nunca recibe la respuesta correcta. Un intento por cuenta. Ni la revisión manual ni un CSV pueden saltárselo.
+
+**Sorteo ponderado.** Una oportunidad por participar y otra por cada entrada adicional acreditada (AR14). Los pesos quedan fijos en `accion_cierres` al cerrar y forman parte de la huella de la lista. Algoritmo: `acumulado-sin-reemplazo/randomInt/v1`.
+
+**Ruleta y rasca.** Hasta 10 000 jugadas y seis premios. Cada inscripción reserva una jugada. Se extrae sin reemplazo bajo bloqueo, con 128 bits de `node:crypto`; el sesgo es menor de 2⁻¹¹⁴. El premio pasa a la entrega de AR10. No hay cierre ni sorteo posterior. Una acción con premios concedidos no se puede cancelar.
+
+**Lo que se dice al público.** Las jugadas y premios que queden al terminar no se usan ni se entregan, y la página lo avisa antes de participar. Los sectores de la ruleta son iguales y un texto aclara que el dibujo no indica probabilidades.
+
+**Datos.** `accion_existencias` y `accion_jugadas`, que solo admite añadir filas.
+
+**REA y SCULPT.** R12 `schuman94/sorteos` 01ee74f6, GPL-3.0. R15 `gleam-campaign-platform` 5187d964, sin archivo LICENSE. Se estudian el peso por entrada y la validación por paso. Implementación original, sin código ni dependencias ajenas.
+
+**Pruebas.** Doscientas pulsaciones en veinte conexiones reales de PostgreSQL dejan cien jugadas y una sola concesión. La interfaz cubre respuesta perdida, puntero, teclado, inglés y movimiento reducido a 320, 390 y 1200 px.
+
+**Errores encontrados y corregidos.** Quien ganaba no podía entrar si la acción ya había cerrado. Quien no jugaba quedaba «pendiente» para siempre. Los nombres largos de la ruleta se cortaban. En el WebKit de la nube, a 320 px, el título de las preguntas desbordaba cinco píxeles; no se reprodujo en local, se sustituyó `fieldset` por un grupo equivalente y la nube pasó. Una prueba heredada del TPV fallaba cada noche entre las 23:45 y las 23:59.
+
+**CI verificada.** Los 16 controles del commit pasan. La interfaz pasa en Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52630736592/artifacts/18189913878), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Rutas.** [commerce/acciones-juego.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/commerce/acciones-juego.mjs) · [server/acciones-juego.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/server/acciones-juego.mjs) · [accion-juego.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/accion-juego.mjs) · [studio-acciones-juego.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/studio-acciones-juego.mjs) · [server/acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/server/acciones-sorteo.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/supabase/candidates/acciones.sql) · [tests/acciones-juego.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/tests/acciones-juego.mjs) · [tests/acciones-juego-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/tests/acciones-juego-ui.mjs) · [tests/acciones-concurrencia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/tests/acciones-concurrencia.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/1856c1c29f2846ff734efe44b14c3773063f60d4/.github/workflows/acciones.yml)
+
+**Evidencias.** Datos ficticios. Cuestionario [320](acciones/ar15/juego-cuestionario-320.png) · [390](acciones/ar15/juego-cuestionario-390.png) · [1200](acciones/ar15/juego-cuestionario-1200.png) · en Studio [320](acciones/ar15/juego-cuestionario-studio-320.png) · [390](acciones/ar15/juego-cuestionario-studio-390.png) · [1200](acciones/ar15/juego-cuestionario-studio-1200.png) · ruleta [320](acciones/ar15/juego-ruleta-320.png) · [390](acciones/ar15/juego-ruleta-390.png) · [1200](acciones/ar15/juego-ruleta-1200.png) · premio [320](acciones/ar15/juego-ruleta-premio-320.png) · [390](acciones/ar15/juego-ruleta-premio-390.png) · [1200](acciones/ar15/juego-ruleta-premio-1200.png) · ruleta en Studio [320](acciones/ar15/juego-ruleta-studio-320.png) · [390](acciones/ar15/juego-ruleta-studio-390.png) · [1200](acciones/ar15/juego-ruleta-studio-1200.png) · rasca en inglés [320](acciones/ar15/juego-rasca-en-320.png) · [390](acciones/ar15/juego-rasca-en-390.png) · [1200](acciones/ar15/juego-rasca-en-1200.png) · [vídeo](acciones/ar15/studio.webm).
+
+**Pendiente para Juanma.** Revisión legal del azar inmediato. Decidir qué hacer con premios que no salgan. La ruleta y el rasca siguen apagados hasta la respuesta de la gestoría.
+
 **Dónde intervenir.** Crear `commerce/acciones-juego.mjs`, `server/acciones-juego.mjs` y `accion_jugadas` con inventario por premio. Reutilizar el contrato de entrega. No convertir [juego-tabla.mjs](../juego-tabla.mjs#L1-L2) en un sorteo implícito.
 
 **Pasos.** Separar tres modos. En cuestionario, evaluar respuestas en servidor y conservar versión. Para pesos, sumar solo méritos acreditados, elegir un entero uniforme dentro del total, recorrer pesos acumulados y retirar a la persona ganadora. Para ruleta o rasca, validar un intento por identidad y acción, bloquear existencias, resolver el premio o ausencia de premio y guardar la jugada en la misma transacción. Mostrar la animación después. Publicar las reglas de agotamiento antes de abrir.
@@ -906,6 +952,32 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR16 Importar comentarios mediante canales autorizados
+
+**Implementada en ensayo.** [PR #443](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/443) sobre AR15. [Código 5b56576c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/5b56576cf691a64345bf32013fff44ca4afaf7e6) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52630733704). Sin fusión ni migración compartida.
+
+**Cómo probar.** Con `ACCIONES_FUENTES_TEST`, abrir los participantes de un sorteo y elegir la publicación de ensayo.
+
+**Cómo lee.** Una página por petición. El cursor se guarda en la misma transacción que las filas y nunca sale al navegador. Si la red falla o pide esperar, se continúa desde la página pendiente. Límite de 5000 comentarios.
+
+**Qué bloquea.** No se puede cerrar la lista hasta que la última lectura completa llegue al final del plazo. Vale la primera lectura de cada comentario; las ediciones se cuentan aparte.
+
+**Límites de cada red.** Una regla de menciones o respuestas solo se admite si la fuente acredita que ofrece ese dato. Si no hay cuenta autorizada se ofrece la inscripción propia o el CSV. La fuente se llama `ficticia` para no mezclarse nunca con datos reales.
+
+**Datos.** `accion_lotes` añade cuenta, publicación, cursor, corte y motivo del fallo.
+
+**REA y SCULPT.** R03 746a57cb: sus comentarios de demostración comparten formato con los reales, por eso aquí la fuente va aislada; licencia no comprobada. R06 c89ce997: lectura anónima de unos 300 comentarios con un identificador privado, descartada; su README indica MIT. R10 1eadbbde: guarda el avance en memoria y lo pierde, por eso aquí se persiste; licencia no comprobada. A11 `postiz` 98ecd968, AGPL-3.0: separa permisos. Sin código ajeno.
+
+**Pruebas.** Repetidos, caída, reanudación, esperas, dos pestañas a la vez, permisos, otra sede y otro restaurante. La prueba falla si algo intenta usar la red.
+
+**No comprobado.** El adaptador real de Instagram no está escrito. Necesita una app de Meta aprobada.
+
+**CI verificada.** Todos los controles del commit pasan. La interfaz pasa en Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52630733704/artifacts/18189878972), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Rutas.** [server/acciones-fuentes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5b56576cf691a64345bf32013fff44ca4afaf7e6/server/acciones-fuentes.mjs) · [server/acciones-fuente-ficticia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5b56576cf691a64345bf32013fff44ca4afaf7e6/server/acciones-fuente-ficticia.mjs) · [studio-acciones-fuentes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5b56576cf691a64345bf32013fff44ca4afaf7e6/studio-acciones-fuentes.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5b56576cf691a64345bf32013fff44ca4afaf7e6/supabase/candidates/acciones.sql) · [tests/acciones-fuentes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5b56576cf691a64345bf32013fff44ca4afaf7e6/tests/acciones-fuentes.mjs) · [tests/acciones-fuentes-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5b56576cf691a64345bf32013fff44ca4afaf7e6/tests/acciones-fuentes-ui.mjs) · [tests/support/acciones-fuentes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5b56576cf691a64345bf32013fff44ca4afaf7e6/tests/support/acciones-fuentes.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5b56576cf691a64345bf32013fff44ca4afaf7e6/.github/workflows/acciones.yml)
+
+**Evidencias.** Datos ficticios. Inicio [320](acciones/ar16/fuentes-inicio-320.png) · [390](acciones/ar16/fuentes-inicio-390.png) · [1200](acciones/ar16/fuentes-inicio-1200.png) · a medias [320](acciones/ar16/fuentes-a-medias-320.png) · [390](acciones/ar16/fuentes-a-medias-390.png) · [1200](acciones/ar16/fuentes-a-medias-1200.png) · completa [320](acciones/ar16/fuentes-completa-320.png) · [390](acciones/ar16/fuentes-completa-390.png) · [1200](acciones/ar16/fuentes-completa-1200.png) · sin cuenta [320](acciones/ar16/fuentes-sin-cuenta-320.png) · [390](acciones/ar16/fuentes-sin-cuenta-390.png) · [1200](acciones/ar16/fuentes-sin-cuenta-1200.png) · [espera en inglés](acciones/ar16/fuentes-espera-en-390.png) · [vídeo](acciones/ar16/studio.webm).
+
+**Pendiente para Juanma.** Crear la app de Meta y pedir sus permisos. Decidir qué hacer si la cuenta retira el permiso a mitad de una lectura.
 
 **Dónde intervenir.** Crear `server/acciones-fuentes.mjs` y adaptadores separados por proveedor. Primero `fuenteFicticia`, después la conexión aprobada. Guardar `accion_lotes` con origen, publicación, cursor, corte, recuento y errores.
 
@@ -917,6 +989,32 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 
 ### AR17 Responder a «CENA» en Instagram
 
+**Implementada en ensayo.** [PR #444](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/444) sobre AR16. [Código 018843e6](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/018843e666fd7aacd856d6f6bf09466359209af4) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52630734547). Sin fusión ni migración compartida.
+
+**Cómo probar.** Con `ACCIONES_MENSAJES_TEST`, abrir una acción con ficha pública, elegir cuenta y palabra, y escribir un comentario inventado.
+
+**Reglas.** Cuenta la palabra completa, no un trozo. Una respuesta por comentario aunque coincidan dos acciones. Se ignoran los comentarios de la propia cuenta y los que llegan fuera de la ventana que permite la red.
+
+**Envíos dudosos.** El mensaje se marca «Sin confirmar» antes de llamar a la red. Para repetirlo, primero se pregunta si salió. Solo un rechazo explícito figura como «No enviado».
+
+**Seguridad.** `firmaValida` comprueba la firma del evento sobre los bytes originales. No existe todavía una dirección pública que reciba eventos: la prueba los entrega al adaptador.
+
+**Datos.** `accion_respuestas` y `accion_mensajes`, con una fila única por red, cuenta, comentario y finalidad.
+
+**REA y SCULPT.** A17 7db1374e ofrece respuesta única y palabra completa, pero comprueba y luego envía. Aquí la clave única está en la base, así que dos eventos simultáneos no se cuelan. Licencia no comprobada. A11 separa el permiso de comentarios del de mensajes. Sin código ajeno.
+
+**Pruebas.** Diez eventos iguales a la vez dan una salida. Se cubren dos reglas, permiso retirado, envío incierto, rechazo, firma alterada y otro restaurante.
+
+**Errores encontrados y corregidos.** La casilla de activación quedaba separada de su texto.
+
+**CI verificada.** Los 17 controles del commit pasan. La interfaz pasa en Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52630734547/artifacts/18190941817), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Rutas.** [server/acciones-instagram.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/018843e666fd7aacd856d6f6bf09466359209af4/server/acciones-instagram.mjs) · [studio-acciones-mensajes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/018843e666fd7aacd856d6f6bf09466359209af4/studio-acciones-mensajes.mjs) · [commerce/acciones-reglas.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/018843e666fd7aacd856d6f6bf09466359209af4/commerce/acciones-reglas.mjs) · [server/acciones-fuentes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/018843e666fd7aacd856d6f6bf09466359209af4/server/acciones-fuentes.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/018843e666fd7aacd856d6f6bf09466359209af4/supabase/candidates/acciones.sql) · [tests/acciones-mensajes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/018843e666fd7aacd856d6f6bf09466359209af4/tests/acciones-mensajes.mjs) · [tests/acciones-mensajes-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/018843e666fd7aacd856d6f6bf09466359209af4/tests/acciones-mensajes-ui.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/018843e666fd7aacd856d6f6bf09466359209af4/.github/workflows/acciones.yml)
+
+**Evidencias.** Datos ficticios. Bandeja [320](acciones/ar17/mensajes-bandeja-320.png) · [390](acciones/ar17/mensajes-bandeja-390.png) · [1200](acciones/ar17/mensajes-bandeja-1200.png) · [estados](acciones/ar17/mensajes-estados-390.png) · [en inglés](acciones/ar17/mensajes-en-390.png) · [vídeo](acciones/ar17/studio.webm).
+
+**Pendiente para Juanma.** Verificar en la documentación oficial el permiso de mensajes y su ventana de tiempo. Autorizar una dirección pública para eventos. Aprobar el texto del mensaje, su privacidad y cuánto se conserva la bandeja.
+
 **Dónde intervenir.** Crear `server/acciones-instagram.mjs` y una bandeja privada `accion_mensajes` por cuenta, comentario y finalidad. En ensayo entregar los eventos simulados al adaptador directamente.
 
 **Pasos.** Validar el origen del evento, localizar la cuenta y la publicación asociadas y comparar la palabra completa sin distinguir mayúsculas. Una sola respuesta por comentario, incluso si coinciden dos reglas. Dentro de la ventana permitida, ofrecer el enlace propio. Registrar `pendiente`, `enviado`, `incierto` o `fallido`. Si el proveedor no confirma, consultar el estado antes de reenviar. Separar permiso de mensajería y permiso para leer comentarios.
@@ -926,6 +1024,34 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR18 Programar publicaciones por cuenta, C26 D
+
+**Implementada en ensayo.** [PR #445](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/445) sobre AR17. [Código e8ac8a77](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/e8ac8a77dde51f559db6a347a1557974d12f6cb9) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52632918734). Sin fusión ni migración compartida.
+
+**Cómo probar.** Con `ACCIONES_PUBLICAR_TEST`, abrir una acción activa con una foto guardada en «Publicar en redes», elegir cuentas y hora, y pulsar el botón que hace de reloj.
+
+**Cola.** Una fila por versión, red, cuenta e instante. Repetir no duplica. Un destino que falla no detiene ni repite los demás. Máximo de cuarenta por acción.
+
+**Qué cuenta como publicado.** Solo una respuesta de la red con su identificador. Una subida como borrador se muestra como borrador. Un envío sin respuesta se consulta antes de repetirlo.
+
+**Cuándo se detiene.** Si la acción cambia o termina, si caduca el permiso de la cuenta, si la copia no coincide con la autorizada o si pasan más de seis horas. Una hora que no existe por el cambio de verano se rechaza.
+
+**Material.** El servidor guarda una copia de la foto sin metadatos, en un depósito privado, y la borra cuando ningún destino la necesita. El vídeo sigue siendo manual.
+
+**Datos.** `accion_publicaciones`. La marca manual del calendario no se toca.
+
+**REA y SCULPT.** A12 `mixpost` f045f78e, AGPL-3.0: un trabajo por cuenta y no republicar lo ya publicado; se descarta que borre los resultados al repetir. A18 5695f8f7: pide a la vez permiso de subida y de publicación, aquí van separados; tipo de licencia no comprobado. A11 98ecd968, AGPL-3.0. Sin código ajeno.
+
+**Pruebas.** Diez consumidores a la vez dan una salida. Se cubren éxito parcial, límite de la red, permiso caducado, copia alterada y cambio de versión, con el motor real de «Publicar en redes».
+
+**Errores encontrados y corregidos.** Reprogramar una foto cuya copia ya se había borrado daba error; ahora se vuelve a subir. La prueba pedía un permiso que el Chromium de la nube no conoce. Una prueba de AR10 fallaba cada día entre las 0:00 y las 9:59 porque esperaba un cero delante de la hora; corregida desde esta rama, no en AR10–AR17.
+
+**CI verificada.** Los 7 controles del commit pasan. La interfaz pasa en Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52632918734/artifacts/18192298661), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Rutas.** [server/acciones-publicacion.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/server/acciones-publicacion.mjs) · [studio-acciones-publicaciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/studio-acciones-publicaciones.mjs) · [publicar-redes-studio.js](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/publicar-redes-studio.js) · [server/acciones-fuentes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/server/acciones-fuentes.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/supabase/candidates/acciones.sql) · [tests/acciones-publicaciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/tests/acciones-publicaciones.mjs) · [tests/acciones-publicaciones-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/tests/acciones-publicaciones-ui.mjs) · [tests/tpv-envio-pg.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/tests/tpv-envio-pg.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/e8ac8a77dde51f559db6a347a1557974d12f6cb9/.github/workflows/acciones.yml)
+
+**Evidencias.** Datos ficticios. Preparar [320](acciones/ar18/anuncios-preparar-320.png) · [390](acciones/ar18/anuncios-preparar-390.png) · [1200](acciones/ar18/anuncios-preparar-1200.png) · cola [320](acciones/ar18/anuncios-cola-320.png) · [390](acciones/ar18/anuncios-cola-390.png) · [1200](acciones/ar18/anuncios-cola-1200.png) · [en inglés](acciones/ar18/anuncios-en-390.png) · [vídeo](acciones/ar18/studio.webm).
+
+**Pendiente para Juanma.** Elegir redes, cuentas y permisos. Autorizar el servicio que dispare la cola. Decidir cuánto se conservan las copias y qué hacer con el vídeo.
 
 **Dónde intervenir.** Crear `server/acciones-publicacion.mjs` y una cola `accion_publicaciones` por versión, destino, cuenta e instante. Reutilizar [haz](../publicar-redes.js#L138-L149) para generar el material.
 
@@ -937,6 +1063,38 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 
 ### AR19 Atender consultas y notificar premios
 
+**Implementada en ensayo.** [PR #446](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/446) sobre AR18. [Código c2a29be8](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/c2a29be84c34463051a83de1a3aa356892956837) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52632922491). Sin fusión ni migración compartida.
+
+**Cómo probar.** Con `ACCIONES_ATENCION_TEST`, abrir «Conversaciones de las acciones» y escribir como un cliente inventado. En una acción con ficha, la página pública muestra «¿Tienes una duda?».
+
+**Conversaciones.** Una por contacto y cuenta del local. Un aviso repetido no abre otra. Los estados de la red solo avanzan, aunque lleguen desordenados. El texto se muestra siempre como texto. Quien atiende otra sede no ve ni toca nada.
+
+**Aviso de premio.** Solo a la persona ganadora vigente, por la red desde la que participó y una vez. Lleva referencia y plazo, nunca el código. Si pierde el premio mientras espera, se detiene. Quien entró por CSV o formulario no se puede avisar por aquí: se copia el mensaje, como en AR10.
+
+**Comercial.** Exige anotar dónde y cuándo dio permiso en ese canal. Espera en una cola. La palabra BAJA o STOP, escrita sola, detiene lo que esperaba. El permiso se comprueba otra vez al salir. Contestar a su consulta sigue permitido.
+
+**Sin conexión.** Solo se puede copiar un borrador. Con la red ficticia el estado es «Aceptado en el ensayo», nunca «Enviado».
+
+**Preguntas desde la acción.** Llegan al buzón de contacto existente con el nombre de la acción. Se conservan 180 días, como el resto. No inscriben ni dan de alta en promociones.
+
+**Datos.** `accion_conversaciones`, `accion_avisos` y `accion_consultas`. No se ha tocado la invitación comercial de «Clientes».
+
+**REA y SCULPT.** A13 `whatsapp-api-examples` de70ee90: guarda los avisos sin filtrar repetidos ni comprobar a qué local pertenece la cuenta; aquí ambas cosas se exigen. Su LICENSE pertenece a Meta; tipo no comprobado. A14 `chatwoot` efb09ab1, MIT fuera de `enterprise/`: usa un bloqueo de tres segundos por contacto y admite que puede duplicar conversaciones; aquí lo impide una clave única. Sin código ajeno.
+
+**Pruebas.** Diez avisos iguales a la vez dan una conversación. La baja y la salida de la cola compiten en dos conexiones reales de PostgreSQL. Se cubren permiso retirado, ventana vencida, envío incierto, suplente, puesto, sede y restaurante.
+
+**Errores encontrados y corregidos.** Una respuesta podía quedarse «pendiente» sin forma de reanudarla. Se ofrecía «Reintentar» una promoción a quien había pedido la baja.
+
+**No comprobado.** No hay dirección pública para eventos reales. Las 24 horas de la ventana y las plantillas son ficticias.
+
+**CI verificada.** Los 8 controles del commit pasan. La interfaz pasa en Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52632922491/artifacts/18193190762), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Rutas.** [server/acciones-mensajes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/server/acciones-mensajes.mjs) · [studio-acciones-atencion.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/studio-acciones-atencion.mjs) · [accion-consulta.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/accion-consulta.mjs) · [studio-inbox.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/studio-inbox.mjs) · [studio-acciones-premios.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/studio-acciones-premios.mjs) · [server/commerce-http.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/server/commerce-http.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/supabase/candidates/acciones.sql) · [tests/acciones-atencion.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/tests/acciones-atencion.mjs) · [tests/acciones-atencion-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/tests/acciones-atencion-ui.mjs) · [tests/acciones-concurrencia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/tests/acciones-concurrencia.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/c2a29be84c34463051a83de1a3aa356892956837/.github/workflows/acciones.yml)
+
+**Evidencias.** Datos ficticios. Lista [320](acciones/ar19/atencion-lista-320.png) · [390](acciones/ar19/atencion-lista-390.png) · [1200](acciones/ar19/atencion-lista-1200.png) · conversación [320](acciones/ar19/atencion-charla-320.png) · [390](acciones/ar19/atencion-charla-390.png) · [1200](acciones/ar19/atencion-charla-1200.png) · [estados](acciones/ar19/atencion-mensajes-390.png) · comercial [320](acciones/ar19/atencion-comercial-320.png) · [390](acciones/ar19/atencion-comercial-390.png) · [1200](acciones/ar19/atencion-comercial-1200.png) · [cola](acciones/ar19/atencion-cola-390.png) · aviso de premio [320](acciones/ar19/atencion-premio-320.png) · [390](acciones/ar19/atencion-premio-390.png) · [1200](acciones/ar19/atencion-premio-1200.png) · pregunta pública [320](acciones/ar19/atencion-pregunta-320.png) · [390](acciones/ar19/atencion-pregunta-390.png) · [1200](acciones/ar19/atencion-pregunta-1200.png) · [en inglés](acciones/ar19/atencion-en-390.png) · [vídeo](acciones/ar19/studio.webm).
+
+**Pendiente para Juanma.** Elegir canal real, plantillas y textos. Validar con gestoría la prueba del permiso comercial y la conservación de conversaciones, que hoy no caducan solas.
+
 **Dónde intervenir.** Crear `server/acciones-mensajes.mjs`. Integrar una referencia de acción opcional en [studio-inbox.mjs](../studio-inbox.mjs#L1-L10). Mantener [la invitación comercial](../studio-customers.mjs#L17-L25) separada.
 
 **Pasos.** Enlazar cuenta, conversación y acción del mismo restaurante. Mostrar texto como texto y asignar a atención. Registrar estado por evento del proveedor. Para ensayo usar una bandeja simulada. Para aviso individual comprobar legitimación, destinatario y plantilla aplicable. Para marketing exigir permiso vigente del canal, baja efectiva y revisión prevista en el plan. Si se retira el permiso, volver a comprobarlo al despachar.
@@ -946,6 +1104,32 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR20 Cerrar la entrega y poder apagarla
+
+**Implementada en ensayo.** [PR #447](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/447) sobre AR19. [Código f2c2b562](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52632917086). Sin fusión ni migración compartida.
+
+**Cómo probar.** Abrir «Pendientes antes de apagar» en Studio. Después activar `ACCIONES_PARADA_TEST`, o añadir `acciones-parada` a un solo local en `MODULES_BY_RESTAURANT`. El orden completo está en el [procedimiento de apagado](ACCIONES-APAGADO.md).
+
+**Parada.** Manda sobre todas las demás llaves. Permite resolver lo terminado, incorporar a quien participó a tiempo, preparar códigos, entregar, contestar, cancelar y consultar el historial. Bloquea todo lo demás. Una operación futura queda bloqueada hasta que alguien decida lo contrario.
+
+**Soporte restringido.** Con todas las llaves apagadas y solo la parada activa, dueño, encargado y atención llegan a los premios pendientes y a nada más.
+
+**Apagado completo.** Sin pestaña, páginas públicas ni trabajos. Los datos quedan intactos. Un código preparado antes vuelve a servir si se reactiva la parada dentro de su plazo.
+
+**Lo que no hace.** No retira el cupón de la carta, no devuelve cobros y no alarga el plazo de reclamación.
+
+**REA y SCULPT.** Sin referencia externa: la ficha remite a los flujos propios de redes y sellos.
+
+**Pruebas.** Dos locales, uno encendido y otro no, y uno en parada mientras el otro sigue. Las operaciones existentes están clasificadas una a una. El recuento de nueve tablas no cambia al apagar. La interfaz recorre revisar, parar, entregar y apagar.
+
+**Errores encontrados y corregidos.** Al apagar desaparecía el mostrador y un ganador con código válido no podía recogerlo. Un local encendido por su lista abría la participación pública, pero Studio no dejaba revisar ni sortear. Durante la parada, el texto del premio y el aviso remitían a una página cerrada.
+
+**CI verificada.** Los 7 controles del commit pasan. La interfaz pasa en Chromium y WebKit. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52632917086/artifacts/18190684056), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Rutas.** [server/acciones-parada.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/server/acciones-parada.mjs) · [studio-acciones-parada.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/studio-acciones-parada.mjs) · [server/commerce-http.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/server/commerce-http.mjs) · [server/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/server/acciones.mjs) · [server/encendido.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/server/encendido.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/supabase/candidates/acciones.sql) · [tests/acciones-parada.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/tests/acciones-parada.mjs) · [tests/acciones-parada-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/tests/acciones-parada-ui.mjs) · [tests/acciones-modelo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/tests/acciones-modelo.mjs) · [tests/acciones-pg.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/tests/acciones-pg.mjs) · [tests/acciones-e2e.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/tests/acciones-e2e.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f2c2b5623c5a3b2efe93fa7db3abd799099dfc25/.github/workflows/acciones.yml)
+
+**Evidencias.** Datos ficticios. Pendientes [320](acciones/ar20/parada-pendientes-320.png) · [390](acciones/ar20/parada-pendientes-390.png) · [1200](acciones/ar20/parada-pendientes-1200.png) · inicio en parada [320](acciones/ar20/parada-inicio-320.png) · [390](acciones/ar20/parada-inicio-390.png) · [1200](acciones/ar20/parada-inicio-1200.png) · última entrega [320](acciones/ar20/parada-premio-320.png) · [390](acciones/ar20/parada-premio-390.png) · [1200](acciones/ar20/parada-premio-1200.png) · sin pendientes [320](acciones/ar20/parada-vacia-320.png) · [390](acciones/ar20/parada-vacia-390.png) · [1200](acciones/ar20/parada-vacia-1200.png) · [en inglés](acciones/ar20/parada-en-390.png) · [vídeo](acciones/ar20/studio.webm).
+
+**Pendiente para Juanma.** Nombrar quién ejecuta la parada y quién entrega los premios. Aprobar el procedimiento. Decidir el orden de revisión y fusión de las PR.
 
 **Dónde intervenir.** Crear `tests/acciones-modelo.mjs`, `tests/acciones-pg.mjs`, `tests/acciones-e2e.mjs` y `.github/workflows/acciones.yml` de forma incremental desde la primera ficha que los use. Seguir [el flujo de redes](../.github/workflows/publicar-redes.yml) y [el de sellos](../.github/workflows/sellos.yml).
 
@@ -1096,4 +1280,4 @@ MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2
 
 - **Puede avanzar en ensayo** el desarrollo con contratos y datos inventados, simuladores y SQL candidato en memoria. Si falta aprobación externa, conservar el adaptador simulado, registrar el bloqueo y seguir con otra ficha independiente.
 - **Antes de activar** revisar con el responsable las bases, privacidad, plazo de conservación, borrado y reclamaciones. Para C6 se mantiene la revisión de gestoría. Para C26 D se necesitan cuentas y permisos por plataforma. Los envíos comerciales masivos requieren además revisión de consentimiento y baja. Las reglas operativas de [Food Studio](DOCUMENTO-UNICO.md#L209-L223) siguen aplicándose a base de datos, producción, cobros y comunicaciones.
-- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR14 están implementadas y ensayadas con los límites indicados. AR10–AR20 están diseñadas. Ninguna está verificada en producción.
+- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR20 están implementadas y ensayadas con los límites indicados. AR10–AR20 están diseñadas. Ninguna está verificada en producción.

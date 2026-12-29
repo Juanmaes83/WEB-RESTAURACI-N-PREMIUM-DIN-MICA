@@ -656,3 +656,15 @@ Para leer un archivo de otra rama: `git show origin/<rama>:docs/<archivo>`.
 [AR13 · PR #438](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/438) · Resultados por origen y venta neta del cupón. Trece de veinte fichas (65 %). [Maestro](ACCIONES-REDES.md#ar13-atribuir-visitas-participaciones-y-ventas). [Continuar por AR14](HANDOFF-ACCIONES-AR14.md). Sin autorización para fusionar.
 
 [AR14 · PR #440](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/440) · Invitaciones acreditadas con una compra cobrada y reversión única. Catorce de veinte fichas (70 %). [Maestro](ACCIONES-REDES.md#ar14-acreditar-referidos-y-entradas-adicionales). [Continuar por AR15](HANDOFF-ACCIONES-AR15.md). Sin autorización para fusionar.
+
+[AR15 · PR #442](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/442) · Cuestionario, sorteo ponderado y premio inmediato con existencias limitadas. Quince de veinte fichas (75 %). [Maestro](ACCIONES-REDES.md#ar15-cuestionarios-sorteos-ponderados-y-premio-inmediato). [Continuar por AR16](HANDOFF-ACCIONES-AR16.md). Sin autorización para fusionar.
+
+[AR16 · PR #443](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/443) · Lectura de comentarios por páginas, con reanudación y sin perder ni repetir. Dieciséis de veinte fichas (80 %). [Maestro](ACCIONES-REDES.md#ar16-importar-comentarios-mediante-canales-autorizados). [Continuar por AR17](HANDOFF-ACCIONES-AR17.md). Sin autorización para fusionar.
+
+[AR17 · PR #444](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/444) · Una respuesta por comentario, con palabra completa y estado real de cada envío. Diecisiete de veinte fichas (85 %). [Maestro](ACCIONES-REDES.md#ar17-responder-a-cena-en-instagram). [Continuar por AR18](HANDOFF-ACCIONES-AR18.md). Sin autorización para fusionar.
+
+[AR18 · PR #445](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/445) · Cola de anuncios por cuenta, con confirmación de la red y reintento por destino. Dieciocho de veinte fichas (90 %). [Maestro](ACCIONES-REDES.md#ar18-programar-publicaciones-por-cuenta-c26-d). [Continuar por AR19](HANDOFF-ACCIONES-AR19.md). Sin autorización para fusionar.
+
+[AR19 · PR #446](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/446) · Conversaciones por sede, aviso de premio y baja comercial efectiva. Diecinueve de veinte fichas (95 %). [Maestro](ACCIONES-REDES.md#ar19-atender-consultas-y-notificar-premios). [Continuar por AR20](HANDOFF-ACCIONES-AR20.md). Sin autorización para fusionar.
+
+[AR20 · PR #447](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/447) · Parada por local, lista de premios pendientes y apagado sin pérdida. Las veinte fichas (100 %) están en ensayo. [Maestro](ACCIONES-REDES.md#ar20-cerrar-la-entrega-y-poder-apagarla). [Relevo final](HANDOFF-ACCIONES-FINAL.md). Sin autorización para fusionar.
