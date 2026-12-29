@@ -36,6 +36,7 @@ await ok('apagada: explica qué se mandará; encender y pausar',async()=>{
   const {page,st,B}=await open({view:base({enabled:false,sent:0,recent:[]})});await page.getByText('Ensayo: todavía no hay conexión con un TPV real').waitFor();await shot(page,'1-apagado');
   await B('Encender el ensayo').click();await page.getByText('Aún no ha entrado ningún pedido.').waitFor();await B('Pausar').click();await B('Encender el ensayo').waitFor();assert.deepEqual(st.calls.filter(c=>c.action==='out-set').map(c=>c.enabled),[true,false]);assert.deepEqual(st.errors,[]);await page.close();
 });
+await ok('sin TPV real conectado: lo dice y no deja encender',async()=>{const {page}=await open({view:base({ready:false,enabled:false,test:false,adapter:'',sent:0,recent:[]})});await page.getByText('Tu TPV todavía no está conectado.').waitFor();assert.equal(await page.locator('.te button').count(),0);await page.close()});
 await ok('todo enviado: se ve cada pedido con su tique',async()=>{
   const {page}=await open();await page.getByText('Todo enviado: 12.').waitFor();await page.getByText('Últimos enviados').click();assert.ok(await page.getByText('Tique SIM-3F9A01BC').isVisible());assert.ok(await page.getByText('Pasado a mano').isVisible());await shot(page,'2-todo-enviado');await page.close();
 });

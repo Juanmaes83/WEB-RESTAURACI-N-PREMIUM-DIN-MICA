@@ -94,7 +94,7 @@ await ok('estado honesto: retraso tras la hora prevista, cancelación explicada;
 });
 await ok('servidor: interruptor M09_TEST, nunca en Producción',async()=>{
   const http=await readFile(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
-  assert.match(http,/action==='m09-status'\)return send\(res,\{status:200,ok:true,enabled:env\('M09_TEST'\)==='1'&&env\('VERCEL_ENV'\)!=='production'\}\)/);
+  assert.match(http,/action==='m09-status'\)return send\(res,\{status:200,ok:true,enabled:moduleOn\('M09_TEST',p\.body\.restaurantId\)\}\)/);
 });
 
 /* ---------- Chromium ---------- */

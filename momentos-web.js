@@ -19,7 +19,7 @@
     return fetch('/api/quotes',{method:'POST',cache:'no-store',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>({status:r.status,ok:r.ok,...await r.json().catch(()=>({}))})).finally(()=>clearTimeout(t))};
   let statusPromise=null;
   /* en localhost no se pregunta (pruebas estáticas sin /api): apagado */
-  const serverOn=(force=false)=>!force&&isLocal()?Promise.resolve(false):statusPromise??=post({restaurantId:NIL,action:'heroes-status'}).then(d=>d.ok&&d.ok===true&&d.enabled===true).catch(()=>{statusPromise=null;return false});
+  const serverOn=(force=false)=>!force&&isLocal()?Promise.resolve(false):statusPromise??=post({restaurantId:root.RestaurantLocal?.id()||NIL,action:'heroes-status'}).then(d=>d.ok&&d.ok===true&&d.enabled===true).catch(()=>{statusPromise=null;return false});
 
   /* ───────── descargas: solo lo que hace falta y solo una vez ───────── */
   const got={};

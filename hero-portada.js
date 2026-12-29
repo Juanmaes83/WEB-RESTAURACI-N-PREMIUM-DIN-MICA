@@ -225,7 +225,7 @@
   function serverOn(){
     if(isLocal())return Promise.resolve(false);
     return statusPromise??=fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({restaurantId:NIL,action:'heroes-status'})})
+      body:JSON.stringify({restaurantId:root.RestaurantLocal?.id()||NIL,action:'heroes-status'})})
       .then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
   }
 

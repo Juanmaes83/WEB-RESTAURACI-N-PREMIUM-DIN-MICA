@@ -1,6 +1,6 @@
 # Enviar al TPV los pedidos pagados en la web (29/12/2026)
 
-**Estado: dormido.** Se enciende con `TPV_ENVIO_TEST=1` y nunca en Producción. La tabla es candidata (`supabase/candidates/pos_outbound.sql`): no está aplicada en ninguna base. No hay conexión con ningún TPV real: solo el ensayo `simulado`, que no sale del servidor ni emite tiques.
+**Estado: dormido.** En ensayo se enciende con `TPV_ENVIO_TEST=1`. En Producción, solo en el local que nombre la lista como `tpv-envio` ([`ENCENDIDO-POR-LOCAL.md`](ENCENDIDO-POR-LOCAL.md)), hoy vacía. Aunque se encienda allí, el ensayo no funciona en Producción: sin un TPV real la pantalla dice que no está conectado y no manda nada. La tabla es candidata (`supabase/candidates/pos_outbound.sql`): no está aplicada en ninguna base. No hay conexión con ningún TPV real: solo el ensayo `simulado`, que no sale del servidor ni emite tiques.
 
 Food Studio no emite facturas. Le pasa el pedido al TPV del local, y es el TPV quien emite el tique.
 

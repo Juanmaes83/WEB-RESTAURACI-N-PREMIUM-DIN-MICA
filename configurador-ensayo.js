@@ -2,19 +2,20 @@
    Va el primero en <head>, sin defer. Tres llaves, y basta que falte una para que siga apagada:
      1 · ?configurador=ensayo en la dirección;
      2 · el sitio: en localhost (desarrollo y pruebas) basta la dirección; en cualquier otro sitio
-         decide el servidor («configurador-status»: CONFIGURADOR_TEST=1 y nunca en Producción);
+         decide el servidor («configurador-status»: CONFIGURADOR_TEST=1; en Producción, solo el local que esté en la lista);
      3 · mientras el servidor no confirma, la página está oculta y la interfaz no arranca.
-   Producción no puede encenderla con la dirección: su servidor siempre dice que no. */
+   La dirección no puede encenderla en Producción: sin local, o con uno que no esté en la lista, su servidor dice que no. */
 (function (root) {
   'use strict';
   const asked = (search) => new URLSearchParams(search || '').get('configurador') === 'ensayo';
   const local = (host) => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(String(host || ''));
   const NIL = '00000000-0000-4000-8000-000000000000';
+  const place = (search) => { const id = new URLSearchParams(search || '').get('restaurantSite') || ''; return /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id) ? id : NIL; };
   /* el servidor tiene la última palabra fuera de localhost; cualquier duda → apagada */
-  async function confirm(fetchImpl) {
+  async function confirm(fetchImpl, search) {
     try {
       const r = await fetchImpl('/api/quotes', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ restaurantId: NIL, action: 'configurador-status' }) });
+        body: JSON.stringify({ restaurantId: place(search), action: 'configurador-status' }) });
       const d = await r.json().catch(() => ({}));
       return r.ok && d.ok === true && d.enabled === true;
     } catch { return false; }
@@ -22,7 +23,7 @@
   async function decide({ search, host, fetchImpl }) {
     if (!asked(search)) return false;
     if (local(host)) return true;
-    return confirm(fetchImpl);
+    return confirm(fetchImpl, search);
   }
   if (typeof module === 'object' && module.exports) module.exports = { asked, local, decide };
   const doc = root.document;

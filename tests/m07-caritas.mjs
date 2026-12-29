@@ -20,7 +20,7 @@ await ok('modelo: tres preguntas, tres caritas; la línea solo lleva lo elegido'
 
 await ok('servidor: interruptor M07_TEST, nunca en Producción',async()=>{
   const http=await readFile(new URL('../server/commerce-http.mjs',import.meta.url),'utf8');
-  assert.match(http,/action==='m07-status'\)return send\(res,\{status:200,ok:true,enabled:env\('M07_TEST'\)==='1'&&env\('VERCEL_ENV'\)!=='production'\}\)/);
+  assert.match(http,/action==='m07-status'\)return send\(res,\{status:200,ok:true,enabled:moduleOn\('M07_TEST',p\.body\.restaurantId\)\}\)/);
 });
 
 const NOW=Date.parse('2026-12-23T12:00:00Z'),D=864e5,iso=t=>new Date(t).toISOString();

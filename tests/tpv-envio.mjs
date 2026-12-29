@@ -1,7 +1,7 @@
 /* Envío al TPV: qué se manda (reglas puras). node tests/tpv-envio.mjs — datos ficticios. */
 import assert from 'node:assert/strict';
 import {build,buildSale,nextWait,jobKey,lineKey,ENVIO} from '../integrations/pos-out.mjs';
-import {outEnabled,simulado} from '../server/pos-out.mjs';
+import {outEnabled,simulado,usable} from '../server/pos-out.mjs';
 let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const line=(id,qty,unitMinor,o={})=>({kind:'item',id,name:id.toUpperCase(),qty,unitMinor,totalMinor:qty*unitMinor,...o});
 const row=(lines,b={},o={})=>{const items=lines.reduce((s,l)=>s+l.totalMinor,0),d={deliveryMinor:0,discountMinor:0,...b};
@@ -40,7 +40,9 @@ await ok('devolución: cada una con su clave y contra el tique de la venta',()=>
 });
 await ok('nombres internos de JavaScript no cuelan un código',()=>assert.equal(buildSale(row([line('constructor',1,100)]),{products:{},sends:{}}).reason,'codes'));
 await ok('esperas crecientes, y al día lo mira una persona',()=>{assert.deepEqual([1,2,5,6,30].map(a=>nextWait(a,0)),[60,120,1800,3600,3600]);assert.equal(nextWait(1,86400),null)});
-await ok('dormido por defecto y nunca en Producción; el ensayo da siempre el mismo número',async()=>{
+await ok('dormido por defecto; en Producción solo el local de la lista, y allí el ensayo no existe',async()=>{
+  const A='11111111-2222-4333-8444-555555555555',B='22222222-3333-4444-8555-666666666666',e={VERCEL_ENV:'production',MODULES_BY_RESTAURANT:A+':tpv-envio'};assert.deepEqual([outEnabled(e,A),outEnabled(e,B),outEnabled(e)],[true,false,false]);
+  assert.deepEqual(Object.keys(usable(e)),[]);assert.deepEqual(Object.keys(usable({VERCEL_ENV:'preview'})),['simulado']);
   assert.equal(outEnabled({}),false);assert.equal(outEnabled({TPV_ENVIO_TEST:'1',VERCEL_ENV:'production'}),false);assert.equal(outEnabled({TPV_ENVIO_TEST:'1',VERCEL_ENV:'preview'}),true);
   const a=await simulado.send({key:'R1'});assert.match(a.externalId,/^SIM-/);assert.deepEqual(await simulado.send({key:'R1'}),a);
 });

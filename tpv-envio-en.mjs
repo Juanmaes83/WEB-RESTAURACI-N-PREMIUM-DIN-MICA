@@ -5,6 +5,7 @@ export const EN={
 'Ensayo: todavía no hay conexión con un TPV real y no se emite ningún tique.':'Rehearsal: there is no connection to a real till yet, and no receipt is issued.',
 'Solo se mandan los pedidos que se paguen desde que lo enciendas.':'Only orders paid after you turn it on are sent.',
 'Los que se paguen mientras está en pausa no se mandan: pásalos a mano.':'Orders paid while it is paused are not sent: enter them by hand.',
+'Tu TPV todavía no está conectado.':'Your till is not connected yet.','Cuando lo esté, podrás encender el envío aquí. Mientras, pasa los pedidos a mano.':'Once it is, you can turn on sending here. Until then, enter the orders by hand.',
 'Encender el ensayo':'Turn on the rehearsal','Encender el envío':'Turn on sending','Pausar':'Pause','Enviar ahora':'Send now',
 'Aún no ha entrado ningún pedido.':'No orders have come in yet.','Todo enviado: {n}.':'All sent: {n}.','Enviados: {n}. Esperan: {q}.':'Sent: {n}. Waiting: {q}.','Enviados: {n}. Sin resolver: {m}.':'Sent: {n}. Unresolved: {m}.',
 'El más antiguo espera desde hace {m} minutos. Mira si tu TPV está encendido y con internet.':'The oldest has been waiting for {m} minutes. Check that your till is on and online.',

@@ -57,6 +57,7 @@ export async function mountOut(host,{call}){
     const main=D.enabled?[P('te-say',D.queue?t('Enviados: {n}. Esperan: {q}.',{n:D.sent,q:D.queue}):D.attentionTotal?t('Enviados: {n}. Sin resolver: {m}.',{n:D.sent,m:D.attentionTotal}):D.sent?t('Todo enviado: {n}.',{n:D.sent}):t('Aún no ha entrado ningún pedido.')),
         late?P('te-w',t('El más antiguo espera desde hace {m} minutos. Mira si tu TPV está encendido y con internet.',{m:Math.floor(D.oldestSeconds/60)})):null,
         h('div',{class:'te-b'},D.queue?B(t('Enviar ahora'),()=>act({action:'out-run'}),{class:'te-go'}):null,B(t('Pausar'),set(false)))]
+      :D.ready===false?[P('te-say',t('Tu TPV todavía no está conectado.')),P('te-c',t('Cuando lo esté, podrás encender el envío aquí. Mientras, pasa los pedidos a mano.'))]
       :[P('te-c',t('Solo se mandan los pedidos que se paguen desde que lo enciendas.')+' '+t('Los que se paguen mientras está en pausa no se mandan: pásalos a mano.')),h('div',{class:'te-b'},B(t(D.test?'Encender el ensayo':'Encender el envío'),set(true),{class:'te-go'}))];
     box.replaceChildren(...[...head,...main,
       D.attention.length?[h('h6',{},t('Necesitan que los mires ({n})',{n:D.attentionTotal})),h('ul',{'data-mirar':''},D.attention.map(item)),D.attentionTotal>D.attention.length?P('te-c',t('Se muestran 50. Faltan {n}.',{n:D.attentionTotal-D.attention.length})):null]:null,live,

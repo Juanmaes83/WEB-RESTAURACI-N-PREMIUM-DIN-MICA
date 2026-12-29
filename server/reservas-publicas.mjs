@@ -6,12 +6,13 @@
    POST /api/quotes {restaurantId, action:'reservaLookup', key}                         → en qué quedó la solicitud
    Sin prepago, sin cobros, sin texto legal y SIN AVISOS: el contacto se guarda con consentimiento solo para el aviso
    de esa reserva, pero este tramo no manda nada (canal por decidir; WhatsApp, solo el oficial). */
+import {moduleOn} from './encendido.mjs';
 export const KEY=/^[A-Za-z0-9_-]{16,64}$/;
 const DAY=/^\d{4}-\d{2}-\d{2}$/,TIME=/^([01]\d|2[0-3]):[0-5]\d$/;
 const REASONS={closed:409,full:409,past:409,day:422,slot:422,party:422,guest:422,contact:422,consent:422,key:422};
 
 /* Dormida: sin RESERVAS_PUBLICAS_TEST=1, o en Producción, ni página ni panel ni rutas. */
-export const reservasPublicasEnabled=(env=process.env)=>env.RESERVAS_PUBLICAS_TEST==='1'&&env.VERCEL_ENV!=='production';
+export const reservasPublicasEnabled=(env=process.env,id)=>moduleOn('RESERVAS_PUBLICAS_TEST',id,env);
 
 /* un solo campo «teléfono o correo»: se decide cuál es y se normaliza; nada más se acepta */
 export function parseContact(raw){

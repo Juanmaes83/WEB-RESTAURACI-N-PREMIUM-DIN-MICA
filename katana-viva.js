@@ -270,7 +270,7 @@
   /* ───────── interruptor, estilos y web pública ───────── */
   const NIL='00000000-0000-4000-8000-000000000000';let statusPromise=null,stylePromise=null;
   const isLocal=()=>root.location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(root.location.hostname);
-  const ask=()=>fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:NIL,action:'katana-status'})}).then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
+  const ask=()=>fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:root.RestaurantLocal?.id()||NIL,action:'katana-status'})}).then(async r=>{const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true}).catch(()=>false);
   /* en localhost la web pública no pregunta (pruebas estáticas sin /api): apagado. Error o duda → apagado. */
   const serverOn=(force=false)=>!force&&isLocal()?Promise.resolve(false):statusPromise??=ask();
   const sheet=(href,wait)=>new Promise(r=>{const l=doc.createElement('link');l.rel='stylesheet';l.href=href;l.dataset.katana='1';if(wait)l.onload=l.onerror=()=>r();else r();doc.head.append(l)});

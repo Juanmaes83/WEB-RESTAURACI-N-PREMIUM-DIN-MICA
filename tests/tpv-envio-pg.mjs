@@ -17,6 +17,7 @@ const R1='11111111-2222-4333-8444-555555555555',R2='22222222-3333-4444-8555-6666
 const {db,rpc}=await pgSandbox();await db.exec(await readFile(new URL('../supabase/candidates/pos_outbound.sql',import.meta.url),'utf8'));
 const D=[['00:00','23:59']],SITE={id:'centro',timezone:'Europe/Madrid',currency:'EUR',prepMinutes:0,slotMinutes:15,capacityPerSlot:500,hours:{mon:D,tue:D,wed:D,thu:D,fri:D,sat:D,sun:D},postcodes:['03001'],delivery:{enabled:true,postcodes:['03001'],feeMinor:0}};
 const snap=JSON.stringify(projectModel.normalize({config:{dishes:[{id:'p1',name:'Arroz',price:'12 €'},{id:'tarta',name:'Tarta',price:'5 €'}],modules:{order:{enabled:true},storefront:{locations:[SITE],checkout:{}}}}}));
+const withEnv=async(env,f)=>{const keep=process.env;process.env={...keep,...env};try{return await f()}finally{process.env=keep}};
 await db.exec(`alter table public.restaurant_projects disable trigger user; alter table public.restaurant_preview_publications disable trigger user`);
 for(const [r,o] of [[R1,OWNER],[R2,OTHER]]){await db.query(`insert into auth.users(id,email) values ($1,$2)`,[o,o.slice(-1)+'@example.invalid']);
   await db.query(`insert into public.restaurant_projects(id,owner_id,name,snapshot) values ($1,$2,'Ficticio',$3::jsonb)`,[r,o,snap]);await db.query(`insert into public.restaurant_preview_publications(project_id,draft_version,snapshot) values ($1,1,$2::jsonb)`,[r,snap])}
@@ -103,14 +104,23 @@ await ok('falta un código: se escribe una vez y salen todos los que esperaban',
   await P.connect({source:'tpv:otro'});assert.equal((await P.status()).mapping.sends,undefined,'los códigos son de ESE TPV');await P.connect({source:'tpv:demo'});assert.equal((await P.status()).mapping.sends.tarta,'05');
 });
 await ok('en pausa no sale nada, y lo cobrado en pausa no se manda después',async()=>{
-  const T=till(),S=svc(T);await S.configure({enabled:false});const o=await paid();await S.drain();assert.equal(await afterPayment(rpc,o.ref,{adapters:{simulado:T}}),null);await S.configure({enabled:true});await S.drain();assert.equal(T.tickets.length,0);
-  const p=await paid();await afterPayment(rpc,p.ref,{adapters:{simulado:T}});assert.equal(T.of(p.ref).length,1,'tras el cobro sale sin que nadie pulse nada');
+  const T=till(),S=svc(T);await S.configure({enabled:false});const o=await paid();await S.drain();assert.equal(await withEnv({TPV_ENVIO_TEST:'1'},()=>afterPayment(rpc,o.ref,{adapters:{simulado:T}})),null);await S.configure({enabled:true});await S.drain();assert.equal(T.tickets.length,0);
+  const p=await paid();await withEnv({TPV_ENVIO_TEST:'1'},()=>afterPayment(rpc,p.ref,{adapters:{simulado:T}}));assert.equal(T.of(p.ref).length,1,'tras el cobro sale sin que nadie pulse nada');
 });
 await ok('cada restaurante lo suyo; nada abierto al navegador',async()=>{
   await posService({rpc,restaurantId:R2}).connect({source:'tpv:demo',mapping:{products:{'01':'p1'}}});const T2=till(),S2=svc(T2,{restaurantId:R2}),o=await paid();await S2.configure({enabled:true});await S2.drain();assert.equal(T2.tickets.length,0);
   await rpc('pos_out_sync',{p_restaurant:R1});assert.equal((await S2.resolve({id:Number((await row(o.ref)).id),decision:'done'},OTHER)).status,409);
   assert.deepEqual((await db.query(`select table_name from information_schema.role_table_grants where grantee in ('anon','authenticated') and table_name like 'pos_out%'`)).rows,[]);
   assert.deepEqual((await db.query(`select p.proname from pg_proc p where p.proname like 'pos_out%' and (has_function_privilege('anon',p.oid,'execute') or has_function_privilege('authenticated',p.oid,'execute') or not has_function_privilege('service_role',p.oid,'execute'))`)).rows,[]);
+});
+await ok('tras un cobro, el local sale del pedido; apagado no consulta nada; en Producción sin TPV real no manda nada',async()=>{
+  const T=till(),o=await paid(),asked=[],spy=(f,a)=>{asked.push(f);return rpc(f,a)},go=(env,ad={adapters:{simulado:T}})=>withEnv({TPV_ENVIO_TEST:'',MODULES_BY_RESTAURANT:'',...env},()=>afterPayment(spy,o.ref,ad));
+  assert.equal(await go({}),null);assert.equal(await go({VERCEL_ENV:'production',TPV_ENVIO_TEST:'1'}),null);assert.deepEqual(asked,[]);
+  assert.equal(await go({VERCEL_ENV:'production',MODULES_BY_RESTAURANT:R2+':tpv-envio'}),null);assert.deepEqual(asked,['pos_out_target'],'el pedido es de otro local: no se toca su cola');assert.equal(T.calls,0);
+  const live={VERCEL_ENV:'production',MODULES_BY_RESTAURANT:R1+':tpv-envio'};
+  await withEnv(live,async()=>{const S=posOutService({rpc,restaurantId:R1}),before=(await row(o.ref))?.status;await afterPayment(rpc,o.ref);await S.drain();assert.equal((await row(o.ref))?.status,before,'no se inventa un tique ni se bloquea el pedido');
+    const v=await S.view();assert.deepEqual([v.ready,v.test],[false,false]);assert.equal((await S.configure({enabled:true})).status,422)});
+  await go(live);assert.equal(T.of(o.ref).length,1);
 });
 await ok('ruta: dormida, solo el dueño, y el ensayo completo',async()=>{
   /* como PostgREST en Vercel: los argumentos vacíos no viajan */

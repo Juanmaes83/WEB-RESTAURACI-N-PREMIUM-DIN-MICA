@@ -16,7 +16,7 @@ I.add({'Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':
 const eur=c=>(c/100).toLocaleString(I.lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:c%100?2:0,maximumFractionDigits:2}),day=d=>new Date(d).toLocaleDateString(I.lang()==='en'?'en-GB':'es-ES',{day:'numeric',month:'long',year:'numeric'});
 const gate=k=>{$('gate').textContent=t(k);document.documentElement.dataset.celebraciones='asleep'};
 (async()=>{
-  if(!await awake())return gate('No disponible.');const api=await pickApi(q).catch(()=>null);if(!api)return gate('No disponible.');
+  if(!await awake(q.get('r')))return gate('No disponible.');const api=await pickApi(q).catch(()=>null);if(!api)return gate('No disponible.');
   if(api.demo){const m=await import('./celebraciones-en.mjs');I.add(m.DEMO_EN)}
   let card;try{card=await api.call('fiestaCarta')}catch{return gate('No hay conexión con el servidor. Lo que has elegido sigue aquí.')}if(!card.ok)return gate('No disponible.');
   const party=card.party,top=mostPeople(party),main=$('cb');let scene=null,off=null,seq=0,timer=0;

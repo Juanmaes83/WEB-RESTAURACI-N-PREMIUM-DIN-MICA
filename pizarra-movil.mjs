@@ -47,7 +47,7 @@ async function open(row){
   document.documentElement.dataset.pizarra='lista';
 }
 (async()=>{
-  const on=await post('/api/quotes',{restaurantId:'00000000-0000-4000-8000-000000000000',action:'heroes-status'}).then(d=>d.ok===true&&d.enabled===true).catch(()=>false);
+  const on=await post('/api/quotes',{restaurantId:ID.test(wanted)?wanted:'00000000-0000-4000-8000-000000000000',action:'heroes-status'}).then(d=>d.ok===true&&d.enabled===true).catch(()=>false);
   if(!on){say('Ensayo interno: no disponible en este entorno.');document.documentElement.dataset.pizarra='dormida';return}
   try{const r=await fetch('/api/restaurant-preview-config',{cache:'no-store'});if(!r.ok)throw 0;endpoint=await r.json()}catch{say(MESSAGES.pizarra);return}
   try{session=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch{}

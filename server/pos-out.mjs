@@ -1,4 +1,4 @@
-/* Envío de pedidos web al TPV del local (29/12/2026). DORMIDO con TPV_ENVIO_TEST, nunca en Producción.
+/* Envío de pedidos web al TPV del local (29/12/2026). DORMIDO con TPV_ENVIO_TEST; en Producción, solo el local que nombre la lista (server/encendido.mjs).
    Cola en supabase/candidates/pos_outbound.sql; qué se manda, en integrations/pos-out.mjs. Ver docs/ENVIO-TPV.md
 
    Contrato de un adaptador (uno por TPV):
@@ -10,12 +10,18 @@
      find(key,{signal}) → externalId | null                    opcional: preguntar si ya lo tiene
    Sin `idempotent` y sin `find`, un envío dudoso NO se repite: lo decide una persona. */
 import {createHash} from 'node:crypto';
+import {moduleOn,readModules} from './encendido.mjs';
 import {build,jobKey,nextWait} from '../integrations/pos-out.mjs';
-export const outEnabled=(env=process.env)=>env.TPV_ENVIO_TEST==='1'&&env.VERCEL_ENV!=='production';
+
+export const outEnabled=(env=process.env,id)=>moduleOn('TPV_ENVIO_TEST',id,env);
+/* ¿lo tiene algún local? Con todo apagado, un cobro no hace ni una consulta de más */
+const outSomewhere=env=>moduleOn('TPV_ENVIO_TEST',null,env)||[...readModules(env.MODULES_BY_RESTAURANT).on.values()].some(m=>m.has('tpv-envio'));
 
 /* ensayo: no sale de aquí ni emite ningún tique. Mismo pedido, mismo número */
 export const simulado={idempotent:true,test:true,async send(job){return {ok:true,externalId:'SIM-'+createHash('sha256').update(job.key).digest('hex').slice(0,8).toUpperCase()}}};
 export const ADAPTERS={simulado};
+/* en Producción el ensayo no existe: daría por enviados pedidos de verdad que no han ido a ningún TPV */
+export const usable=(env=process.env,all=ADAPTERS)=>Object.fromEntries(Object.entries(all).filter(([,a])=>env.VERCEL_ENV!=='production'||a.test!==true));
 
 const text=v=>String(v??'').trim();
 async function timed(ms,fn){
@@ -23,7 +29,7 @@ async function timed(ms,fn){
   try{return await Promise.race([fn({signal:c.signal}),new Promise((_,no)=>{t=setTimeout(()=>{c.abort();no(new Error('timeout'))},ms)})])}finally{clearTimeout(t)}
 }
 
-export function posOutService({rpc,restaurantId,adapters=ADAPTERS,callMs=5000}){
+export function posOutService({rpc,restaurantId,adapters=usable(),callMs=5000}){
   if(!/^[0-9a-f-]{36}$/i.test(String(restaurantId)))throw new Error('restaurantId no válido');
   const R={p_restaurant:restaurantId},connection=()=>rpc('pos_connection',R);
   const saveMapping=(c,mapping)=>rpc('pos_connect',{...R,p_source:c.source,p_secret:'',p_mapping:mapping});
@@ -54,6 +60,7 @@ export function posOutService({rpc,restaurantId,adapters=ADAPTERS,callMs=5000}){
     /* cola → TPV, dentro de un tiempo. Lo que no quepa queda para la siguiente vuelta */
     async drain({budgetMs=8000,max=20}={}){
       const st=await rpc('pos_out_state',R);if(!st?.enabled)return {sent:0,tried:0};
+      if(!Object.keys(adapters).length)return {sent:0,tried:0};   /* sin ningún TPV que lo reciba, la cola espera intacta */
       const c=await connection();if(!c)return {sent:0,tried:0};
       await rpc('pos_out_sync',R);
       const end=Date.now()+budgetMs;let tried=0;
@@ -67,7 +74,7 @@ export function posOutService({rpc,restaurantId,adapters=ADAPTERS,callMs=5000}){
       const [c,st]=await Promise.all([connection(),rpc('pos_out_state',R)]);
       if(!c)return {status:404,ok:false,reason:'not-connected'};
       const name=st?.adapter||Object.keys(adapters)[0]||'';
-      return {status:200,ok:true,enabled:st?.enabled===true,source:c.source,adapter:name,test:adapters[name]?.test===true,...(st?await rpc('pos_out_list',R):{sent:0,queue:0,attentionTotal:0,attention:[],recent:[]})};
+      return {status:200,ok:true,ready:Object.hasOwn(adapters,name),enabled:st?.enabled===true,source:c.source,adapter:name,test:adapters[name]?.test===true,...(st?await rpc('pos_out_list',R):{sent:0,queue:0,attentionTotal:0,attention:[],recent:[]})};
     },
     async configure({enabled,adapter}={}){
       const name=text(adapter)||Object.keys(adapters)[0];
@@ -96,5 +103,6 @@ export function posOutService({rpc,restaurantId,adapters=ADAPTERS,callMs=5000}){
 }
 /* tras un cobro o una devolución: intenta enviarlo ya. Nunca hace fallar el aviso del banco */
 export async function afterPayment(rpc,ref,opts={}){
-  const id=await rpc('pos_out_target',{p_ref:ref});return id?posOutService({rpc,restaurantId:id,callMs:3000,...opts}).drain({budgetMs:4000,max:2}):null;
+  if(!outSomewhere(process.env))return null;
+  const id=await rpc('pos_out_target',{p_ref:ref});return id&&outEnabled(process.env,id)?posOutService({rpc,restaurantId:id,callMs:3000,...opts}).drain({budgetMs:4000,max:2}):null;
 }
