@@ -6,7 +6,7 @@ El restaurante ya puede preparar el anuncio de una cena para dos, ponerle fecha 
 
 **Recomendación.** Añadir «Acciones» junto a «Calendario». Una acción define las condiciones y el resultado. Puede tener varias publicaciones, como un anuncio, un recordatorio y el cierre. Empezaría por conectar un cupón con el pedido online, seguiría con un sorteo mediante formulario propio y después incorporaría el concurso con jurado. Ninguna de estas tres entregas exige publicar automáticamente en redes.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 y AR02 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR05 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -16,24 +16,29 @@ El restaurante ya puede preparar el anuncio de una cena para dos, ponerle fecha 
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Estado de entrega.** De 20 fichas, AR01 y AR02 están implementadas y ensayadas en ramas de desarrollo. AR03–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
+**Estado de entrega.** Cinco de veinte fichas tienen implementación y pruebas locales. AR05 deja bloqueados los resultados hasta que exista una resolución. AR06–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-### Continuar desde AR02
+### Continuar desde AR05
 
 | Corte | Dónde está | Qué permite |
 |---|---|---|
 | [AR01 · PR #425](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/425) | [clientes/acciones-ar01 · c7e174c1](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/c7e174c159b7565ce5bc90f4a17ae1b516f54c9f) sobre main a133b7ba | Entrar en Acciones sin alterar Calendario. El botón de creación de este primer corte queda desactivado. |
 | [AR02 · PR #426](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/426) | [clientes/acciones-ar02 · 9deb56c4](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/9deb56c42f54ee7cc2005028e8732fe0f2694636) sobre AR01 | Incluye AR01 y permite crear, guardar, listar, consultar, activar en ensayo, cancelar y archivar. |
+| [AR03 · PR #427](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/427) | [clientes/acciones-ar03 · 74c62cc8](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/74c62cc8815ab9d647118c02ca2e4734e3d08b63) sobre AR02 | Editor C25, comprobación y reserva de un código por restaurante. |
+| [AR04 · PR #428](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/428) | [clientes/acciones-ar04 · f6722c2b](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/f6722c2bee53c849927abf28274b64fe95ba3fc8) sobre AR03 | Un cupón por presupuesto, rechazo y nueva aceptación al cambiar el total. |
+| [AR05 · PR #429](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/429) | [clientes/acciones-ar05 · 5bcb79f8](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/tree/5bcb79f836d35c237a2ec9ac3516ddcb80f1e831) sobre AR04 | Anuncio y recordatorio vinculados. Difusión manual con revisión. |
 
-**Empieza por la segunda rama.** La rama documental contiene esta guía y las capturas. Revisa primero #425 y después #426. Si ambas ya están integradas, usa la versión de main que incluya las dos. Para trabajar antes de su integración, desde un clon limpio ejecuta lo siguiente.
+**Siguiente trabajo — [AR06](#ar06-mostrar-bases-y-medir-el-origen-del-enlace).** Al cerrar este relevo, las PR #425 a #429 están abiertas en borrador y forman una cadena. Comprueba en GitHub si han avanzado o se han integrado antes de crear la rama. El documento y las capturas viven en `docs/acciones-redes-auditoria`. La última base funcional de ensayo es `clientes/acciones-ar05`, commit `5bcb79f836d35c237a2ec9ac3516ddcb80f1e831`. Si sigue pendiente de integración, desde un clon limpio ejecuta lo siguiente.
 
 ```bash
-git fetch origin clientes/acciones-ar02
-git switch -c clientes/acciones-ar03 FETCH_HEAD
-git rev-parse HEAD
+git fetch origin clientes/acciones-ar05
+git rev-parse FETCH_HEAD
+git switch -c clientes/acciones-ar06 FETCH_HEAD
 ```
 
-En esta entrega el último comando debe mostrar `9deb56c42f54ee7cc2005028e8732fe0f2694636`. Si ha avanzado, compara los cambios antes de seguir. Reproduce [los ensayos](#11-ensayo-y-entrega) y continúa con [AR03](#ar03-crear-y-vincular-el-cupón-c25). El primer caso es impedir que «mesa 10» y «MESA10» se guarden como dos cupones. Usa el campo `codigo` del formulario de AR02 y añade el editor C25. Conserva IVA y promociones previas. Antes de anunciar la oferta, compara las condiciones publicadas y reserva el código. Hoy activar solo valida una referencia existente y fija la versión interna.
+Si el identificador difiere, inspecciona el cambio antes de continuar. Reproduce [los ensayos](#11-ensayo-y-entrega). Para AR06 empieza con una prueba de enlace cruzado entre R1 y R2. Crea la proyección pública por restaurante y slug en `server/acciones.mjs`, despacha `acciones-ficha` en `server/commerce-http.mjs` antes del rechazo genérico y consúmela en `accion.html` y `accion.mjs`. Enlázala desde `pieza` cuando esté validada. Mantén fuera de la respuesta el registro privado, la sesión y los contactos. La ruta pública sigue sin existir en AR05.
+
+**Capturas del recorrido** · [Cupón pendiente de publicación](acciones/cupon-320.png) · [Total de prueba](acciones/bolsa-320.png) · [Recordatorio en el editor](acciones/aviso-320.png). Las tres son de Chromium a 320 px. En la segunda, la bolsa de demostración y los precios del servidor simulado son distintos a propósito. Se acepta el desglose revisado en el diálogo.
 
 [Captura móvil de 320 px](acciones/acciones-320.png) · [Borrador de escritorio](acciones/acciones-borrador.png) · Datos ficticios de la prueba con Chromium.
 
@@ -42,6 +47,8 @@ En esta entrega el último comando debe mostrar `9deb56c42f54ee7cc2005028e8732fe
 **Límite actual de acceso.** [C23 documenta que solo el dueño abre Studio en ordenador](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/docs/STUDIO-ORDEN.md#L49-L63). Ensayar los demás papeles con actores ficticios en las pruebas del servidor. No abrir el proyecto de escritorio al equipo. Para un piloto con jurado, usar una superficie autorizada aparte o esperar la habilitación revisada de esos perfiles.
 
 ## 1. Qué existe en «Publicar en redes»
+
+> Los apartados 1 a 6 describen la auditoría inicial de la rama principal. Las fichas de §10 describen los cambios de las ramas de ensayo. El flujo de cupones de AR03 y AR04 aún no está integrado en `main`.
 
 El [plan de Food Studio](DOCUMENTO-UNICO.md#L104-L106) identifica como C26 las piezas de material, difusión y calendario. Están integradas y desactivadas por defecto. La disponibilidad de cada local depende de su configuración.
 
@@ -295,7 +302,7 @@ La columna «Pieza» enlaza la implementación elegida. Para la función general
 
 ## 9. Contrato de implementación propuesto
 
-**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 y AR02 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
+**Cómo usar esta guía.** Los enlaces relativos de auditoría describen la base histórica. Los enlaces de AR01 a AR05 apuntan al código exacto de desarrollo. Las rutas de las demás fichas son propuestas salvo que se identifiquen como existentes.
 
 | Si te encargan… | Orden de lectura y trabajo | Resultado de ensayo |
 |---|---|---|
@@ -483,31 +490,38 @@ Cada ficha comparte los contratos y límites del apartado 9 y las pruebas del ap
 
 ### AR03 Crear y vincular el cupón C25
 
-**Dónde intervenir.** Crear `commerce/cupones-studio.mjs`, montado desde la pestaña «Promoción» de `studio-acciones.mjs`. Tomar [el patrón de escritura de combos](../commerce/combo-studio.mjs#L8-L10) y [normalizePromo](../commerce/promotions.mjs#L11-L31).
+**Implementada en [PR #427](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/427).** Desde Clientes → Publicar en redes → Acciones, crea una promoción y elige una sede. Puedes elegir un código publicado o escribir uno y abrir «Crear cupón».
 
-**Pasos.** Mostrar código, modalidad fija o porcentual, importe, mínimo, sede, fechas, exclusiones y máximo de usos. Validar fechas reales, orden, porcentaje mayor que 0 y hasta 100, enteros y códigos duplicados antes de normalizar. Leer `modules.storefront.checkout`, conservar sus demás campos y guardar solo el cambio de `promos` en borrador. Dejar `stackable:false` en la nueva pantalla. Mostrar «Pendiente de publicar en la web». La vista comercial necesita el flujo de publicación habitual con sus permisos y confirmación. No publicar desde la pestaña ni guardar participantes en la carta. `comprobarCupon` relee la [versión publicada](../server/quotes.mjs#L49-L56), compara términos y código y vincula solo si coinciden. Para cupones ya existentes permitir solo selección hasta validar sus reglas.
+1. [`commerce/cupones-studio.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/74c62cc8815ab9d647118c02ca2e4734e3d08b63/commerce/cupones-studio.mjs) valida el código normalizado, fechas reales y ordenadas, importe positivo entero en céntimos o porcentaje entero de 1 a 100, mínimo y usos enteros no negativos. Cero usos como límite significa sin límite. Las exclusiones son identificadores separados por comas. Los códigos nuevos llevan `stackable:false`.
+2. «Añadir al borrador de la web» modifica únicamente `modules.storefront.checkout.promos`. Conserva las demás ofertas y el IVA. El mensaje «Pendiente de publicar en la web» se refiere a la carta. «Guardar borrador» en [`studio-acciones.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/74c62cc8815ab9d647118c02ca2e4734e3d08b63/studio-acciones.mjs) guarda por separado la acción privada con su título, sede y condiciones. Publicar la carta exige el flujo habitual y permisos. En estas pruebas se simuló la carta publicada.
+3. Tras publicar, vuelve a la lista, actualiza y abre la acción. «Comprobar cupón» utiliza [`acciones-api.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/74c62cc8815ab9d647118c02ca2e4734e3d08b63/acciones-api.mjs) con `op: "comprobarCupon"`, `accionId` y `revision`. Es una lectura privada. [`server/acciones.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/74c62cc8815ab9d647118c02ca2e4734e3d08b63/server/acciones.mjs) compara la copia de las condiciones con el cupón vigente de la sede, comprueba los días incluidos, la zona y el cupo. Completa bases, reglas y fechas para pasar la comprobación. Si guardaste solo un código todavía inexistente, vuelve a guardar el borrador una vez publicada la oferta.
+4. «Activar en ensayo» vuelve a comprobar los datos. El [`supabase/candidates/acciones.sql`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/74c62cc8815ab9d647118c02ca2e4734e3d08b63/supabase/candidates/acciones.sql) reserva el código de forma atómica en `accion_cupones` junto a la versión. Una segunda acción recibe `409 reservado`. La reserva histórica se conserva al cancelar. No se publica ni se retira la oferta desde aquí.
 
-**Prueba de aceptación.** `mesa 10` y `MESA10` colisionan. Conservar otras promociones y el IVA. Bloquear el anuncio de un descuento que solo está en borrador. Si la oferta se retira o se agota, mostrarlo al volver a compartir. No anunciar un uso por cliente con el límite global.
+**Caso de fallo.** «mesa 10» y «MESA10» colisionan. Si las condiciones cambian, se agotan los usos o se retira el cupón, se bloquea el anuncio. Si cambia un cupón ya activado, mantén la versión histórica y crea otra oferta con otro código. Un cupo global no identifica a una persona.
 
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR04 Llevar un cupón desde la bolsa hasta el pago
 
-**Dónde intervenir.** Modificar [commerce/bag-extras.mjs](../commerce/bag-extras.mjs#L115-L145), [class32-order-engine.js](../class32-order-engine.js#L413-L416) y [online-checkout.mjs](../online-checkout.mjs#L27-L86). Mantener [requestBody](../commerce/quote.mjs#L31-L41) y la autoridad de [quotesService](../server/quotes.mjs#L68-L102).
+**Implementada en [PR #428](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/428).** El código comercial funciona independientemente del interruptor de Acciones. Solo se muestra el campo desde la bolsa online si hay promociones configuradas o códigos aplicados.
 
-**Pasos.** Añadir a `RestaurantOrderExtras` una lectura de los códigos actuales. Pasar una copia a `openCheckout` y ofrecer un campo editable también cuando no se cargó [startBag](../commerce/storefront.mjs#L337-L342). Si vienen varios, exigir elegir uno. Normalizar con `codeOf`, omitir `coupon` si queda vacío y enviarlo en `action:'create'`. En la bolsa usar sede y zona seleccionadas y aislar estado por restaurante y sede. Con varias sedes sin elección pedirla. En 422 mostrar `detail.reason`. Si cambia el total, volver a enseñar el presupuesto y pedir aceptación. Solo confirmar el `digest` visto. No enviar precios.
+1. [`commerce/bag-extras.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f6722c2bee53c849927abf28274b64fe95ba3fc8/commerce/bag-extras.mjs) usa la sede elegida y su zona. Con varias sedes pide elegir una. Aísla la sesión por restaurante y sede y expone una copia mediante `RestaurantOrderExtras.codes()`.
+2. El botón online de [`class32-order-engine.js`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f6722c2bee53c849927abf28274b64fe95ba3fc8/class32-order-engine.js) pasa los códigos y las sedes a [`online-checkout.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f6722c2bee53c849927abf28274b64fe95ba3fc8/online-checkout.mjs). Si no se cargó la bolsa de ensayo, el cliente puede escribir el código. Si llegan varios, debe elegir uno o ninguno. Se aplica `codeOf` y se omite el campo vacío.
+3. El servidor recibe `action: "create"`, sede, líneas sin precios, contacto y, en el ejemplo, `coupon: "MESA10"`. La prueba pasa por el botón real. Tres unidades de comida a 10 € y una bebida excluida a 5 € dan **35 € − 3 € = 32 €** en el presupuesto simulado.
+4. Ante 422 se explica el motivo de `detail.reason`. Un 409 con presupuesto cambiado sustituye el desglose y requiere otra pulsación para aceptar el nuevo `digest`. Un 410 devuelve al formulario. No se crea un pedido si falla la confirmación.
 
-**Prueba de aceptación.** Con la muestra de §9 el cuerpo lleva `coupon:'MESA10'` y la pantalla muestra 32 €. Probar sin cupón, sede B, mínimo incumplido, caducidad, 409, 410 y dos intentos por el último uso. Repetir confirmación no duplica el canje. Hasta definir una política distinta, conservar el consumo en confirmación incluso si se abandona el pago.
+**Límite comercial.** FS10 consume el cupón en la confirmación aunque se abandone el pago. No se cambió esa política. AR13 conciliará pagos y devoluciones. El ensayo no abrió una pasarela real.
 
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR05 Crear anuncio, recordatorio y cierre desde la ficha
 
-**Dónde intervenir.** Modificar [publicar-redes-studio.js](../publicar-redes-studio.js#L113-L122) y utilizar [PublicarRedes.nueva](../publicar-redes.js#L68-L76).
+**Implementada en [PR #429](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/429) para anuncio y recordatorio.** Abre una acción activa o programada. Elige la finalidad y pulsa «Preparar publicación». El resultado permanece bloqueado hasta que AR09 o AR11 devuelvan una resolución autorizada.
 
-**Pasos.** Ofrecer «Preparar publicación». Abrir la sección `redes` con [va](../studio-orden.js#L122-L127) antes de acceder a `RestaurantPublicarStudio.ui`, que se crea en [show](../publicar-redes-studio.js#L197-L204). Ampliar `empieza` y pasar solo `accionId`, `accionVersion`, `finalidad`, `dia`, `nombre`, `titular` y `texto` a `R.nueva`. Distinguir anuncio, aviso y resultado. No adjuntar listas, contactos o códigos privados. Antes de compartir, actualizar estado y versión. Permitir el resultado solo tras resolución y el anuncio solo con condiciones comprobadas.
-
-**Prueba de aceptación.** Guardar, recargar y mover el aviso. La fecha legal no cambia. Borrar la pieza deja la acción intacta. Las publicaciones sin vínculo siguen abriendo. Si el enlace ya no sirve o la versión cambió, conservar la edición y pedir revisión.
+1. [`studio-acciones.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5bcb79f836d35c237a2ec9ac3516ddcb80f1e831/studio-acciones.mjs) consulta la versión, abre `RestaurantStudioOrden.va('redes')` y después llama a `RestaurantPublicarStudio.ui.empieza`. [`commerce/acciones-redes.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5bcb79f836d35c237a2ec9ac3516ddcb80f1e831/commerce/acciones-redes.mjs) prepara únicamente `accionId, accionVersion, finalidad, dia, nombre, titular, texto`. El recordatorio usa el último día local incluido. Revisa el texto, las exclusiones y la imagen antes de compartir.
+2. [`publicar-redes-studio.js`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5bcb79f836d35c237a2ec9ac3516ddcb80f1e831/publicar-redes-studio.js) guarda la pieza local incluso antes de elegir la foto. Moverla modifica el calendario editorial. Borrarla conserva la acción. Los borradores antiguos sin vínculo mantienen el flujo anterior.
+3. Al abrir la vista de publicación y al intentar compartir, copiar, abrir o descargar, se consulta de nuevo la acción. Las promociones también pasan por `comprobarCupon`. Ante cambio, cierre, cancelación, falta de acceso o fallo de red, se conserva la edición. Tras una comprobación válida, vuelve a pulsar el mismo botón en cinco segundos. Este segundo gesto permite abrir la hoja nativa del móvil.
+4. El dueño marca manualmente cada destino. No se comprueba lo que se escribe a mano ni se puede retirar una copia ya descargada. El texto generado no incluye las bases privadas, listas ni datos de los participantes. AR06 añadirá el enlace público.
 
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
@@ -696,13 +710,42 @@ COMO_SAFARI=1 node --import ./tests/support/local-resources.mjs tests/publicar-r
 
 **Lectura REA del resultado.** El lote `lectura-ar` sobre 9deb56c4 procesó 11 archivos JavaScript con evidencia `ev_196773c29a88…`. Para repetir, aplicar el procedimiento de §8 a los archivos .js y .mjs cambiados entre a133b7ba y 9deb56c4, excluyendo tests. El SQL se comprobó aparte con los ensayos anteriores.
 
+### Ensayo local y trazabilidad de AR03 a AR05
+
+**SCULPT + REA.** Se leyó el código de las dos referencias fijadas en §8 y se comprobó su licencia. El lote inicial de REA `3a98825` incluyó el TypeScript de OfferKit y los módulos comerciales y sociales de Food Studio. Se siguió la llamada desde la bolsa hasta `openCheckout` y la comprobación por cliente de OfferKit. El PHP de Mixpost se inspeccionó manualmente. El analizador JavaScript se aplicó por separado a los cambios propios. No se incorporaron dependencias ni código de esas referencias.
+
+| Corte y evidencia de análisis estático | Decisión y pruebas locales |
+|---|---|
+| AR03 · `ev_cbbbfc280fdc…` · cuatro módulos | A01, OfferKit MIT. Separar condiciones, motivo de rechazo y límite de canjes. [`tests/acciones-cupon.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/74c62cc8815ab9d647118c02ca2e4734e3d08b63/tests/acciones-cupon.mjs) cubre fechas, importes, reservas, aislamiento, agotamiento y retirada. [`tests/acciones-pg.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/74c62cc8815ab9d647118c02ca2e4734e3d08b63/tests/acciones-pg.mjs) comprueba también RLS y privilegios. |
+| AR04 · `ev_af908839137a…` · tres módulos | A01, OfferKit MIT. Mantener el rechazo en servidor y el código editable. [`tests/acciones-bolsa.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f6722c2bee53c849927abf28274b64fe95ba3fc8/tests/acciones-bolsa.mjs) verifica selección de sede, una copia de códigos, mínimo, caducidad, exclusión y total a 320 px. [`tests/online-checkout-ui.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/f6722c2bee53c849927abf28274b64fe95ba3fc8/tests/online-checkout-ui.mjs) verifica 422, 409, 410, aceptación y ausencia de precios en la petición. |
+| AR05 · `ev_45e35e18c3de…` · tres módulos | A12, Mixpost Lite AGPL-3.0. Mantener separado cada destino y su estado, sin programar tareas. [`tests/acciones-redes.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5bcb79f836d35c237a2ec9ac3516ddcb80f1e831/tests/acciones-redes.mjs) comprueba versión, privacidad, horario e idioma. [`tests/acciones-e2e.mjs`](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/5bcb79f836d35c237a2ec9ac3516ddcb80f1e831/tests/acciones-e2e.mjs) pasa por Studio, HTTP y PGlite. Prueba guardar el cupón, recuperar el aviso desde IndexedDB, moverlo, cancelar antes de descargar y borrar sin eliminar la acción. |
+
+**Reproducción.** Usar Node 24, las dependencias de §11 instaladas fuera del clon y Chromium. Estos comandos parten de la raíz de la rama AR05. La variable `FOTOS` es opcional. Para esta sesión se usó el Chromium del sistema mediante un adaptador de Playwright externo al repositorio.
+
+```bash
+node tests/acciones-modelo.mjs
+node tests/acciones-cupon.mjs
+node tests/acciones-pg.mjs
+node tests/acciones-redes.mjs
+node --import ./tests/support/local-resources.mjs tests/acciones-e2e.mjs
+node --import ./tests/support/local-resources.mjs tests/acciones-bolsa.mjs
+node tests/online-checkout-ui.mjs
+COMO_SAFARI=1 node --import ./tests/support/local-resources.mjs tests/publicar-redes-e2e.mjs datos foto calendario guardado dormido movil idiomas
+```
+
+Pasaron los ensayos anteriores y las regresiones de FS07 (10), FS08 (11), FS10 en memoria (10) y PGlite (15), encendido por local (13), contrato de navegación (3) y redes (30 en Chromium). `COMO_SAFARI=1` cambia el entorno de la prueba, el motor sigue siendo Chromium. En PostgreSQL 19 local también pasó `node tests/acciones-concurrencia.mjs`. En un ensayo adicional fuera del repositorio se activaron en paralelo dos borradores distintos con el mismo código y claves diferentes mediante dos conexiones. Hubo una reserva, una respuesta 200 y otra 409 con `reservado`.
+
+**Pendiente antes de una entrega real.** El CDN rechazó la descarga de WebKit con HTTP 403. Repetir con `MOTOR=webkit` en la prueba de Acciones cuando esté disponible. La prueba de bolsa importa Chromium directamente. Verificarla después en el motor de Safari y en dispositivos físicos. No se han probado sesiones reales, publicación de la carta, integraciones externas, pagos ni despliegues. El SQL sigue en candidatos. Las comprobaciones de GitHub se consultan en cada PR.
+
+**Apagado.** Retirar `ACCIONES_TEST` en ensayo y el módulo `acciones` de la lista del local donde proceda. Los borradores vinculados se pueden editar en el navegador, pero sin verificación no se ofrecen las operaciones de difusión. La publicación manual independiente continúa. El apagado del panel no invalida ofertas ya publicadas. Su retirada pasa por el proceso de carta y permisos.
+
 ### Pruebas que se deben escribir o ampliar
 
 | Fichas | Archivo de prueba y señal de éxito |
 |---|---|
-| AR01, AR05 | Ampliar las pruebas de navegación y redes. Añadir a `tests/acciones-e2e.mjs` pestaña única, formulario, borrador, recarga, cambio de local y estado apagado. |
+| AR01, AR05 | Ampliar el ensayo del editor con cambio de restaurante entre pestañas y nueva sesión. Con AR09 y AR11 añadir la prueba del resultado autorizado. |
 | AR02, AR06–08 | `tests/acciones-modelo.mjs` valida fechas, filtros y origen. `tests/acciones-pg.mjs` cubre acceso cruzado, revisiones, repetición, apagado y cierre. Simular 1 ms antes, justo al inicio y justo al fin. |
-| AR03–04 | Ampliar [fs07-promotions](../tests/fs07-promotions.mjs), [fs10-quote-pg](../tests/fs10-quote-pg.mjs#L115-L129) y [online-checkout-ui](../tests/online-checkout-ui.mjs). Interceptar el JSON real de `create` y comprobar que el descuento llega a la revisión. Probar también el recorrido desde el botón de Class 32, no solo el servicio. |
+| AR03–04 | Ampliar la cobertura en WebKit y verificar por separado el abandono tras confirmar el presupuesto. |
 | AR09–12 | `tests/acciones-pg.mjs` comprueba cierre único, suplencia, entrega, votación y jurado. En `tests/acciones-e2e.mjs` comprobar que no aparecen contactos en la galería, la red pública ni el mensaje final. |
 | AR13–15 | Modelo y base con pagos repetidos, reembolso, una última unidad, cuestionario incompleto, empate, pesos y denominador cero. Comparar contra §7 y §9. |
 | AR16–19 | Crear `tests/acciones-canales.mjs` con las respuestas simuladas de cada ficha. Fallar si se intenta contactar con una red real. Probar también retirada de permisos y cuentas de otro restaurante. |
@@ -746,4 +789,4 @@ MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2
 
 - **Puede avanzar en ensayo** el desarrollo con contratos y datos inventados, simuladores y SQL candidato en memoria. Si falta aprobación externa, conservar el adaptador simulado, registrar el bloqueo y seguir con otra ficha independiente.
 - **Antes de activar** revisar con el responsable las bases, privacidad, plazo de conservación, borrado y reclamaciones. Para C6 se mantiene la revisión de gestoría. Para C26 D se necesitan cuentas y permisos por plataforma. Los envíos comerciales masivos requieren además revisión de consentimiento y baja. Las reglas operativas de [Food Studio](DOCUMENTO-UNICO.md#L209-L223) siguen aplicándose a base de datos, producción, cobros y comunicaciones.
-- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01 y AR02 están implementadas y ensayadas localmente. AR03–AR20 están diseñadas. Ninguna está verificada en producción.
+- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». AR01–AR05 están implementadas y ensayadas localmente con los límites indicados. AR06–AR20 están diseñadas. Ninguna está verificada en producción.
