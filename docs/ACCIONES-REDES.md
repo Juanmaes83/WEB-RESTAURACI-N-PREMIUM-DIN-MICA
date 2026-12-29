@@ -1,5 +1,7 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
+[Relevo para continuar con AR07](HANDOFF-ACCIONES-AR07.md)
+
 **Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupón y preparar varias publicaciones con enlaces a las bases. Al abrir cada enlace, el visitante ve la oferta o premio, las condiciones y el plazo en la zona de la sede. El restaurante puede consultar cuántas veces se abrió cada enlace según su origen y finalidad.
