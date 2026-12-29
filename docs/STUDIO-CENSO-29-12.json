@@ -1,0 +1,1158 @@
+{
+ "que": "Qué había en cada sección del Studio el 29/12/2026, en el local de ensayo y con todo encendido. Es la referencia para comprobar que el orden nuevo (C22) no pierde nada. Las secciones de negocio comparten el panel «project».",
+ "secciones": [
+  {
+   "clave": "hero-portada",
+   "nombre": "Hero de portada"
+  },
+  {
+   "clave": "momentos",
+   "nombre": "Momentos"
+  },
+  {
+   "clave": "carta-pop",
+   "nombre": "Carta Viva"
+  },
+  {
+   "clave": "carta-pantalla",
+   "nombre": "Carta a pantalla completa"
+  },
+  {
+   "clave": "katana",
+   "nombre": "Katana Viva"
+  },
+  {
+   "clave": "casa-abierta",
+   "nombre": "La casa abierta"
+  },
+  {
+   "clave": "archivo-etiquetas",
+   "nombre": "El archivo de etiquetas"
+  },
+  {
+   "clave": "motion",
+   "nombre": "Motion"
+  },
+  {
+   "clave": "gallery",
+   "nombre": "Galería"
+  },
+  {
+   "clave": "library",
+   "nombre": "Biblioteca"
+  },
+  {
+   "clave": "accesos",
+   "nombre": "Tu web, conectada"
+  },
+  {
+   "clave": "negocio-hoy",
+   "nombre": "Hoy"
+  },
+  {
+   "clave": "negocio-pedidos",
+   "nombre": "Pedidos y cobros"
+  },
+  {
+   "clave": "negocio-reservas",
+   "nombre": "Reservas y espera"
+  },
+  {
+   "clave": "negocio-mesa",
+   "nombre": "Mesa y sala"
+  },
+  {
+   "clave": "negocio-clientes",
+   "nombre": "Clientes y club"
+  },
+  {
+   "clave": "negocio-mensajes",
+   "nombre": "Mensajes y opiniones"
+  },
+  {
+   "clave": "negocio-fiestas",
+   "nombre": "Fiestas"
+  },
+  {
+   "clave": "negocio-envases",
+   "nombre": "Envases"
+  },
+  {
+   "clave": "negocio-equipo",
+   "nombre": "Equipo y plan"
+  },
+  {
+   "clave": "brand",
+   "nombre": "Marca"
+  },
+  {
+   "clave": "content",
+   "nombre": "Contenido"
+  },
+  {
+   "clave": "media",
+   "nombre": "Media"
+  },
+  {
+   "clave": "dishes",
+   "nombre": "Platos"
+  },
+  {
+   "clave": "visit",
+   "nombre": "Visita"
+  },
+  {
+   "clave": "class6",
+   "nombre": "Idiomas & Story"
+  },
+  {
+   "clave": "operations",
+   "nombre": "Turnos"
+  },
+  {
+   "clave": "reviews",
+   "nombre": "Reseñas"
+  },
+  {
+   "clave": "producers",
+   "nombre": "Productores"
+  },
+  {
+   "clave": "oven-journey",
+   "nombre": "Horno"
+  },
+  {
+   "clave": "doner-journey",
+   "nombre": "Kebab"
+  },
+  {
+   "clave": "reservations",
+   "nombre": "Reservas"
+  },
+  {
+   "clave": "services",
+   "nombre": "Servicios"
+  },
+  {
+   "clave": "modules",
+   "nombre": "Módulos"
+  },
+  {
+   "clave": "meter",
+   "nombre": "Medidor"
+  },
+  {
+   "clave": "order",
+   "nombre": "Pedido"
+  },
+  {
+   "clave": "synced-catalog",
+   "nombre": "Carta sincronizada"
+  },
+  {
+   "clave": "surface-swap",
+   "nombre": "Superficie"
+  },
+  {
+   "clave": "staged-plating",
+   "nombre": "Emplatado"
+  },
+  {
+   "clave": "process-story",
+   "nombre": "Proceso"
+  },
+  {
+   "clave": "conveyor",
+   "nombre": "Cinta"
+  },
+  {
+   "clave": "oven-to-box",
+   "nombre": "Obrador"
+  },
+  {
+   "clave": "xray",
+   "nombre": "Rayos X"
+  },
+  {
+   "clave": "uncover",
+   "nombre": "Destapar"
+  },
+  {
+   "clave": "turntable",
+   "nombre": "Mesa giratoria"
+  },
+  {
+   "clave": "loupe",
+   "nombre": "Lupa"
+  },
+  {
+   "clave": "composer",
+   "nombre": "Arma tu plato"
+  },
+  {
+   "clave": "relight",
+   "nombre": "Luz"
+  },
+  {
+   "clave": "menuWall",
+   "nombre": "Muro"
+  },
+  {
+   "clave": "immersive-visit",
+   "nombre": "Visita 2.5D"
+  },
+  {
+   "clave": "seo-geo",
+   "nombre": "SEO · GEO"
+  },
+  {
+   "clave": "cellar",
+   "nombre": "Bodega"
+  },
+  {
+   "clave": "beverages",
+   "nombre": "Bebidas"
+  },
+  {
+   "clave": "memories",
+   "nombre": "Memorias"
+  },
+  {
+   "clave": "anatomy",
+   "nombre": "Anatomía"
+  },
+  {
+   "clave": "project",
+   "nombre": "Proyecto"
+  },
+  {
+   "clave": "video-platos",
+   "nombre": "Vídeo de tus platos"
+  },
+  {
+   "clave": "taller",
+   "nombre": "Taller de Animaciones"
+  }
+ ],
+ "paneles": {
+  "brand": {
+   "botones": 1,
+   "casillas": 5,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "brand.accent",
+    "brand.ink",
+    "brand.name",
+    "brand.paper"
+   ]
+  },
+  "content": {
+   "botones": 2,
+   "casillas": 18,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "atmosphere.body",
+    "atmosphere.caption",
+    "atmosphere.cta",
+    "atmosphere.title",
+    "chef.quote",
+    "chef.title",
+    "hero.body",
+    "hero.cta",
+    "hero.kicker",
+    "hero.line1",
+    "hero.line2",
+    "hero.stamp",
+    "origin.body",
+    "origin.caption",
+    "origin.title",
+    "philosophy.body1",
+    "philosophy.body2",
+    "philosophy.title"
+   ]
+  },
+  "media": {
+   "botones": 5,
+   "casillas": 4,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "dishes": {
+   "botones": 25,
+   "casillas": 23,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "productDetail.enabled",
+    "productDetail.fields.allergens",
+    "productDetail.fields.description",
+    "productDetail.fields.ingredients",
+    "productDetail.fields.origin",
+    "productDetail.fields.pairing",
+    "productDetail.fields.story",
+    "productDetail.fields.technique",
+    "productDetail.trigger"
+   ]
+  },
+  "visit": {
+   "botones": 1,
+   "casillas": 13,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "footer.center",
+    "footer.left",
+    "footer.right",
+    "visit.address",
+    "visit.addressLabel",
+    "visit.bookingUrl",
+    "visit.contact",
+    "visit.contactLabel",
+    "visit.cta",
+    "visit.kicker",
+    "visit.service",
+    "visit.serviceLabel",
+    "visit.title"
+   ]
+  },
+  "project": {
+   "botones": 52,
+   "casillas": 99,
+   "casillasSinEtiqueta": 1,
+   "ajustes": []
+  },
+  "motion": {
+   "botones": 44,
+   "casillas": 24,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "a",
+    "b",
+    "enabled",
+    "motion.heroFill",
+    "motion.media.atmosphere",
+    "motion.media.chef",
+    "motion.media.hero",
+    "motion.media.origin",
+    "motion.orbitalStyle",
+    "motion.originRoute",
+    "motion.text.atmosphere",
+    "motion.text.chef",
+    "motion.text.hero",
+    "motion.text.origin",
+    "motion.text.philosophy",
+    "motion.text.visit"
+   ]
+  },
+  "class6": {
+   "botones": 2,
+   "casillas": 30,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "i18n.es.atmosphere.body",
+    "i18n.es.atmosphere.title",
+    "i18n.es.chef.quote",
+    "i18n.es.chef.title",
+    "i18n.es.dishes.dish-01.allergens",
+    "i18n.es.dishes.dish-01.elaboration",
+    "i18n.es.dishes.dish-01.ingredients",
+    "i18n.es.dishes.dish-01.meta",
+    "i18n.es.dishes.dish-01.name",
+    "i18n.es.dishes.dish-01.note",
+    "i18n.es.dishes.dish-01.origin",
+    "i18n.es.dishes.dish-01.pairing",
+    "i18n.es.dishes.dish-01.short",
+    "i18n.es.dishes.dish-01.story",
+    "i18n.es.dishes.dish-01.technique",
+    "i18n.es.hero.body",
+    "i18n.es.hero.cta",
+    "i18n.es.hero.kicker",
+    "i18n.es.hero.line1",
+    "i18n.es.hero.line2",
+    "i18n.es.origin.body",
+    "i18n.es.origin.title",
+    "i18n.es.philosophy.body1",
+    "i18n.es.philosophy.body2",
+    "i18n.es.philosophy.title",
+    "i18n.es.visit.cta",
+    "i18n.es.visit.title",
+    "locale"
+   ]
+  },
+  "momentos": {
+   "botones": 23,
+   "casillas": 37,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "carta-pop": {
+   "botones": 8,
+   "casillas": 11,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "hero-portada": {
+   "botones": 29,
+   "casillas": 21,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "katana": {
+   "botones": 4,
+   "casillas": 12,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "accesos": {
+   "botones": 32,
+   "casillas": 8,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "services": {
+   "botones": 6,
+   "casillas": 0,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "casa-abierta": {
+   "botones": 6,
+   "casillas": 4,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "archivo-etiquetas": {
+   "botones": 3,
+   "casillas": 5,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "video-platos": {
+   "botones": 51,
+   "casillas": 12,
+   "casillasSinEtiqueta": 1,
+   "ajustes": []
+  },
+  "carta-pantalla": {
+   "botones": 19,
+   "casillas": 20,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "taller": {
+   "botones": 30,
+   "casillas": 6,
+   "casillasSinEtiqueta": 1,
+   "ajustes": []
+  },
+  "gallery": {
+   "botones": 60,
+   "casillas": 20,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "library": {
+   "botones": 1158,
+   "casillas": 1,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "operations": {
+   "botones": 4,
+   "casillas": 7,
+   "casillasSinEtiqueta": 5,
+   "ajustes": []
+  },
+  "reviews": {
+   "botones": 3,
+   "casillas": 6,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "producers": {
+   "botones": 2,
+   "casillas": 2,
+   "casillasSinEtiqueta": 0,
+   "ajustes": []
+  },
+  "oven-journey": {
+   "botones": 32,
+   "casillas": 70,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.ovenJourney.demoMedia",
+    "modules.ovenJourney.depth",
+    "modules.ovenJourney.enabled",
+    "modules.ovenJourney.eyebrow",
+    "modules.ovenJourney.lead",
+    "modules.ovenJourney.pace",
+    "modules.ovenJourney.steam",
+    "modules.ovenJourney.title"
+   ]
+  },
+  "doner-journey": {
+   "botones": 55,
+   "casillas": 90,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.doner.demoMedia",
+    "modules.doner.depth",
+    "modules.doner.enabled",
+    "modules.doner.eyebrow",
+    "modules.doner.lead",
+    "modules.doner.pace",
+    "modules.doner.spin",
+    "modules.doner.title"
+   ]
+  },
+  "reservations": {
+   "botones": 112,
+   "casillas": 484,
+   "casillasSinEtiqueta": 20,
+   "ajustes": [
+    "modules.reservations.cover",
+    "modules.reservations.coverDemo",
+    "modules.reservations.enabled",
+    "modules.reservations.eyebrow",
+    "modules.reservations.lead",
+    "modules.reservations.party.max",
+    "modules.reservations.party.min",
+    "modules.reservations.provider.endpoint",
+    "modules.reservations.provider.exactTable",
+    "modules.reservations.provider.holdMinutes",
+    "modules.reservations.provider.restaurantId",
+    "modules.reservations.provider.type",
+    "modules.reservations.service.days",
+    "modules.reservations.service.times",
+    "modules.reservations.title",
+    "modules.reservations.view3d",
+    "modules.reservations.weather.enabled",
+    "modules.reservations.weather.endpoint",
+    "modules.reservations.weather.lat",
+    "modules.reservations.weather.lon",
+    "modules.reservations.weather.place",
+    "modules.reservations.weather.provider"
+   ]
+  },
+  "modules": {
+   "botones": 3,
+   "casillas": 56,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.location.address.city",
+    "modules.location.address.country",
+    "modules.location.address.postalCode",
+    "modules.location.address.region",
+    "modules.location.address.street",
+    "modules.location.cta.label",
+    "modules.location.design.preset",
+    "modules.location.enabled",
+    "modules.location.eyebrow",
+    "modules.location.hours",
+    "modules.location.maps.embedUrl",
+    "modules.location.maps.googleMapsUrl",
+    "modules.location.maps.latitude",
+    "modules.location.maps.longitude",
+    "modules.location.maps.mode",
+    "modules.location.maps.privacyMode",
+    "modules.location.phone",
+    "modules.location.title",
+    "modules.social.body",
+    "modules.social.enabled",
+    "modules.social.eyebrow",
+    "modules.social.heading",
+    "modules.social.platforms.0.enabled",
+    "modules.social.platforms.0.url",
+    "modules.social.platforms.1.enabled",
+    "modules.social.platforms.1.url",
+    "modules.social.platforms.2.enabled",
+    "modules.social.platforms.2.url",
+    "modules.social.platforms.3.enabled",
+    "modules.social.platforms.3.url",
+    "modules.social.platforms.4.enabled",
+    "modules.social.platforms.4.url",
+    "modules.social.platforms.5.enabled",
+    "modules.social.platforms.5.url",
+    "modules.social.platforms.6.enabled",
+    "modules.social.platforms.6.url",
+    "modules.social.platforms.7.enabled",
+    "modules.social.platforms.7.url",
+    "modules.social.preset",
+    "modules.social.rating",
+    "modules.social.ratingLabel",
+    "modules.social.reviewCount",
+    "modules.social.reviewCtaLabel",
+    "modules.social.reviewCtaUrl",
+    "modules.social.showRating",
+    "modules.whatsapp.availability",
+    "modules.whatsapp.body",
+    "modules.whatsapp.enabled",
+    "modules.whatsapp.eyebrow",
+    "modules.whatsapp.label",
+    "modules.whatsapp.message",
+    "modules.whatsapp.mode",
+    "modules.whatsapp.phone",
+    "modules.whatsapp.position",
+    "modules.whatsapp.showPrompt",
+    "modules.whatsapp.title"
+   ]
+  },
+  "meter": {
+   "botones": 24,
+   "casillas": 65,
+   "casillasSinEtiqueta": 4,
+   "ajustes": [
+    "modules.meter.attribute.label",
+    "modules.meter.attribute.unit",
+    "modules.meter.enabled",
+    "modules.meter.eyebrow",
+    "modules.meter.labels.all",
+    "modules.meter.labels.demo",
+    "modules.meter.labels.empty",
+    "modules.meter.labels.filter",
+    "modules.meter.labels.noData",
+    "modules.meter.labels.open",
+    "modules.meter.lead",
+    "modules.meter.scale.decimals",
+    "modules.meter.scale.max",
+    "modules.meter.scale.min",
+    "modules.meter.scale.step",
+    "modules.meter.scale.type",
+    "modules.meter.title"
+   ]
+  },
+  "order": {
+   "botones": 78,
+   "casillas": 97,
+   "casillasSinEtiqueta": 2,
+   "ajustes": [
+    "modules.order.batch.enabled",
+    "modules.order.batch.labels.left",
+    "modules.order.batch.labels.low",
+    "modules.order.batch.labels.soldOut",
+    "modules.order.batch.low",
+    "modules.order.currency",
+    "modules.order.drinks.enabled",
+    "modules.order.enabled",
+    "modules.order.fly",
+    "modules.order.goal.amount",
+    "modules.order.goal.enabled",
+    "modules.order.goal.pending",
+    "modules.order.goal.reached",
+    "modules.order.goal.reward",
+    "modules.order.labels.add",
+    "modules.order.labels.bag",
+    "modules.order.labels.title",
+    "modules.order.labels.variant",
+    "modules.order.output.link.label",
+    "modules.order.output.link.url",
+    "modules.order.output.mode",
+    "modules.order.output.whatsapp.intro",
+    "modules.order.output.whatsapp.phone"
+   ]
+  },
+  "synced-catalog": {
+   "botones": 51,
+   "casillas": 76,
+   "casillasSinEtiqueta": 17,
+   "ajustes": [
+    "dishes.0.catalog.caption",
+    "dishes.1.catalog.caption",
+    "dishes.10.catalog.caption",
+    "dishes.11.catalog.caption",
+    "dishes.12.catalog.caption",
+    "dishes.13.catalog.caption",
+    "dishes.14.catalog.caption",
+    "dishes.15.catalog.caption",
+    "dishes.16.catalog.caption",
+    "dishes.2.catalog.caption",
+    "dishes.3.catalog.caption",
+    "dishes.4.catalog.caption",
+    "dishes.5.catalog.caption",
+    "dishes.6.catalog.caption",
+    "dishes.7.catalog.caption",
+    "dishes.8.catalog.caption",
+    "dishes.9.catalog.caption",
+    "modules.syncedCatalog.enabled",
+    "modules.syncedCatalog.eyebrow",
+    "modules.syncedCatalog.motion.blur",
+    "modules.syncedCatalog.motion.lag",
+    "modules.syncedCatalog.palette.accent",
+    "modules.syncedCatalog.palette.bg",
+    "modules.syncedCatalog.palette.ink",
+    "modules.syncedCatalog.title"
+   ]
+  },
+  "surface-swap": {
+   "botones": 7,
+   "casillas": 21,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.surfaceSwap.enabled",
+    "modules.surfaceSwap.eyebrow",
+    "modules.surfaceSwap.items.0.bg",
+    "modules.surfaceSwap.items.0.ink",
+    "modules.surfaceSwap.items.0.name",
+    "modules.surfaceSwap.items.0.note",
+    "modules.surfaceSwap.items.1.bg",
+    "modules.surfaceSwap.items.1.ink",
+    "modules.surfaceSwap.items.1.name",
+    "modules.surfaceSwap.items.1.note",
+    "modules.surfaceSwap.items.2.bg",
+    "modules.surfaceSwap.items.2.ink",
+    "modules.surfaceSwap.items.2.name",
+    "modules.surfaceSwap.items.2.note",
+    "modules.surfaceSwap.motion.seam",
+    "modules.surfaceSwap.motion.turns",
+    "modules.surfaceSwap.title"
+   ]
+  },
+  "staged-plating": {
+   "botones": 1,
+   "casillas": 3,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.stagedPlating.enabled",
+    "modules.stagedPlating.showLabels"
+   ]
+  },
+  "process-story": {
+   "botones": 21,
+   "casillas": 64,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.processStory.cta.href",
+    "modules.processStory.cta.label",
+    "modules.processStory.enabled",
+    "modules.processStory.eyebrow",
+    "modules.processStory.frame.desktop.size",
+    "modules.processStory.frame.desktop.x",
+    "modules.processStory.frame.desktop.y",
+    "modules.processStory.frame.mobile.size",
+    "modules.processStory.frame.mobile.x",
+    "modules.processStory.frame.mobile.y",
+    "modules.processStory.motion.feather",
+    "modules.processStory.motion.push",
+    "modules.processStory.motion.register",
+    "modules.processStory.stages.0.anchor.size",
+    "modules.processStory.stages.0.bg",
+    "modules.processStory.stages.0.ink",
+    "modules.processStory.stages.0.kicker",
+    "modules.processStory.stages.0.light.exposure",
+    "modules.processStory.stages.0.light.vignette",
+    "modules.processStory.stages.0.light.warmth",
+    "modules.processStory.stages.0.text",
+    "modules.processStory.stages.0.title",
+    "modules.processStory.stages.1.anchor.size",
+    "modules.processStory.stages.1.bg",
+    "modules.processStory.stages.1.ink",
+    "modules.processStory.stages.1.kicker",
+    "modules.processStory.stages.1.light.exposure",
+    "modules.processStory.stages.1.light.vignette",
+    "modules.processStory.stages.1.light.warmth",
+    "modules.processStory.stages.1.text",
+    "modules.processStory.stages.1.title",
+    "modules.processStory.stages.2.anchor.size",
+    "modules.processStory.stages.2.bg",
+    "modules.processStory.stages.2.ink",
+    "modules.processStory.stages.2.kicker",
+    "modules.processStory.stages.2.light.exposure",
+    "modules.processStory.stages.2.light.vignette",
+    "modules.processStory.stages.2.light.warmth",
+    "modules.processStory.stages.2.text",
+    "modules.processStory.stages.2.title",
+    "modules.processStory.stages.3.anchor.size",
+    "modules.processStory.stages.3.bg",
+    "modules.processStory.stages.3.ink",
+    "modules.processStory.stages.3.kicker",
+    "modules.processStory.stages.3.light.exposure",
+    "modules.processStory.stages.3.light.vignette",
+    "modules.processStory.stages.3.light.warmth",
+    "modules.processStory.stages.3.text",
+    "modules.processStory.stages.3.title",
+    "modules.processStory.stages.4.anchor.size",
+    "modules.processStory.stages.4.bg",
+    "modules.processStory.stages.4.ink",
+    "modules.processStory.stages.4.kicker",
+    "modules.processStory.stages.4.light.exposure",
+    "modules.processStory.stages.4.light.vignette",
+    "modules.processStory.stages.4.light.warmth",
+    "modules.processStory.stages.4.text",
+    "modules.processStory.stages.4.title",
+    "modules.processStory.title"
+   ]
+  },
+  "conveyor": {
+   "botones": 31,
+   "casillas": 75,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.conveyor.belt.ink",
+    "modules.conveyor.belt.rail",
+    "modules.conveyor.belt.seam",
+    "modules.conveyor.belt.slat",
+    "modules.conveyor.belt.slats",
+    "modules.conveyor.belt.table",
+    "modules.conveyor.cta.href",
+    "modules.conveyor.cta.label",
+    "modules.conveyor.enabled",
+    "modules.conveyor.eyebrow",
+    "modules.conveyor.hang.bar",
+    "modules.conveyor.hang.cord",
+    "modules.conveyor.hang.drop",
+    "modules.conveyor.hang.sway",
+    "modules.conveyor.hang.tall",
+    "modules.conveyor.items.0.desc",
+    "modules.conveyor.items.0.name",
+    "modules.conveyor.items.0.plate",
+    "modules.conveyor.items.0.plateColor",
+    "modules.conveyor.items.0.plateRim",
+    "modules.conveyor.items.0.price",
+    "modules.conveyor.items.0.scale",
+    "modules.conveyor.items.1.desc",
+    "modules.conveyor.items.1.name",
+    "modules.conveyor.items.1.plate",
+    "modules.conveyor.items.1.plateColor",
+    "modules.conveyor.items.1.plateRim",
+    "modules.conveyor.items.1.price",
+    "modules.conveyor.items.1.scale",
+    "modules.conveyor.items.2.desc",
+    "modules.conveyor.items.2.name",
+    "modules.conveyor.items.2.plate",
+    "modules.conveyor.items.2.plateColor",
+    "modules.conveyor.items.2.plateRim",
+    "modules.conveyor.items.2.price",
+    "modules.conveyor.items.2.scale",
+    "modules.conveyor.items.3.desc",
+    "modules.conveyor.items.3.name",
+    "modules.conveyor.items.3.plate",
+    "modules.conveyor.items.3.plateColor",
+    "modules.conveyor.items.3.plateRim",
+    "modules.conveyor.items.3.price",
+    "modules.conveyor.items.3.scale",
+    "modules.conveyor.items.4.desc",
+    "modules.conveyor.items.4.name",
+    "modules.conveyor.items.4.plate",
+    "modules.conveyor.items.4.plateColor",
+    "modules.conveyor.items.4.plateRim",
+    "modules.conveyor.items.4.price",
+    "modules.conveyor.items.4.scale",
+    "modules.conveyor.items.5.desc",
+    "modules.conveyor.items.5.name",
+    "modules.conveyor.items.5.plate",
+    "modules.conveyor.items.5.plateColor",
+    "modules.conveyor.items.5.plateRim",
+    "modules.conveyor.items.5.price",
+    "modules.conveyor.items.5.scale",
+    "modules.conveyor.layout.desktop.band",
+    "modules.conveyor.layout.desktop.visible",
+    "modules.conveyor.layout.desktop.y",
+    "modules.conveyor.layout.mobile.band",
+    "modules.conveyor.layout.mobile.visible",
+    "modules.conveyor.layout.mobile.y",
+    "modules.conveyor.motion.dwell",
+    "modules.conveyor.motion.length",
+    "modules.conveyor.motion.loop",
+    "modules.conveyor.motion.pitch",
+    "modules.conveyor.style",
+    "modules.conveyor.title"
+   ]
+  },
+  "oven-to-box": {
+   "botones": 21,
+   "casillas": 40,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.ovenToBox.demoMedia",
+    "modules.ovenToBox.enabled",
+    "modules.ovenToBox.eyebrow",
+    "modules.ovenToBox.lead",
+    "modules.ovenToBox.syncHalfOrbit",
+    "modules.ovenToBox.title"
+   ]
+  },
+  "xray": {
+   "botones": 20,
+   "casillas": 32,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.xray.enabled",
+    "modules.xray.eyebrow",
+    "modules.xray.fromMenu",
+    "modules.xray.hint.pointer",
+    "modules.xray.hint.touch",
+    "modules.xray.labels.inside",
+    "modules.xray.labels.outside",
+    "modules.xray.lead",
+    "modules.xray.lens.edge",
+    "modules.xray.lens.follow",
+    "modules.xray.lens.ring",
+    "modules.xray.lens.size",
+    "modules.xray.look",
+    "modules.xray.title"
+   ]
+  },
+  "uncover": {
+   "botones": 45,
+   "casillas": 134,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.uncover.demoMedia",
+    "modules.uncover.enabled",
+    "modules.uncover.eyebrow",
+    "modules.uncover.fresh",
+    "modules.uncover.i18n.en.eyebrow",
+    "modules.uncover.i18n.en.lead",
+    "modules.uncover.i18n.en.title",
+    "modules.uncover.lead",
+    "modules.uncover.steam.amount",
+    "modules.uncover.steam.color",
+    "modules.uncover.steam.on",
+    "modules.uncover.title",
+    "modules.uncover.trigger"
+   ]
+  },
+  "turntable": {
+   "botones": 31,
+   "casillas": 45,
+   "casillasSinEtiqueta": 3,
+   "ajustes": [
+    "modules.turntable.enabled",
+    "modules.turntable.eyebrow",
+    "modules.turntable.fromMenu",
+    "modules.turntable.labels.add",
+    "modules.turntable.labels.back",
+    "modules.turntable.labels.count",
+    "modules.turntable.labels.dish",
+    "modules.turntable.labels.hint",
+    "modules.turntable.lead",
+    "modules.turntable.qty.label",
+    "modules.turntable.qty.options",
+    "modules.turntable.table.auto",
+    "modules.turntable.table.blur",
+    "modules.turntable.table.crop",
+    "modules.turntable.table.depth",
+    "modules.turntable.table.rim",
+    "modules.turntable.table.surface",
+    "modules.turntable.table.tilt",
+    "modules.turntable.title"
+   ]
+  },
+  "loupe": {
+   "botones": 85,
+   "casillas": 97,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.loupe.enabled",
+    "modules.loupe.eyebrow",
+    "modules.loupe.hint.pointer",
+    "modules.loupe.hint.touch",
+    "modules.loupe.labels.dish",
+    "modules.loupe.labels.empty",
+    "modules.loupe.labels.list",
+    "modules.loupe.lead",
+    "modules.loupe.lens.engraving",
+    "modules.loupe.lens.rim",
+    "modules.loupe.lens.size",
+    "modules.loupe.lens.zoom",
+    "modules.loupe.title"
+   ]
+  },
+  "composer": {
+   "botones": 37,
+   "casillas": 56,
+   "casillasSinEtiqueta": 19,
+   "ajustes": [
+    "modules.composer.box.cellRatio",
+    "modules.composer.box.columns",
+    "modules.composer.box.gift.enabled",
+    "modules.composer.box.gift.noteMax",
+    "modules.composer.box.requireFull",
+    "modules.composer.box.size",
+    "modules.composer.box.sizes",
+    "modules.composer.enabled",
+    "modules.composer.eyebrow",
+    "modules.composer.labels.add",
+    "modules.composer.labels.clear",
+    "modules.composer.labels.count",
+    "modules.composer.labels.dish",
+    "modules.composer.labels.none",
+    "modules.composer.labels.noteLabel",
+    "modules.composer.labels.pending",
+    "modules.composer.labels.random",
+    "modules.composer.labels.total",
+    "modules.composer.lead",
+    "modules.composer.mode",
+    "modules.composer.stage.crop",
+    "modules.composer.stage.rim",
+    "modules.composer.stage.surface",
+    "modules.composer.title"
+   ]
+  },
+  "relight": {
+   "botones": 49,
+   "casillas": 43,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.relight.ambient",
+    "modules.relight.enabled",
+    "modules.relight.eyebrow",
+    "modules.relight.hint.pointer",
+    "modules.relight.hint.touch",
+    "modules.relight.labels.demo",
+    "modules.relight.labels.flat",
+    "modules.relight.lead",
+    "modules.relight.light.warmth",
+    "modules.relight.light.x",
+    "modules.relight.light.y",
+    "modules.relight.light.z",
+    "modules.relight.relief",
+    "modules.relight.roughness",
+    "modules.relight.shadow",
+    "modules.relight.sheen",
+    "modules.relight.title"
+   ]
+  },
+  "menuWall": {
+   "botones": 52,
+   "casillas": 43,
+   "casillasSinEtiqueta": 3,
+   "ajustes": [
+    "modules.menuWall.enabled",
+    "modules.menuWall.eyebrow",
+    "modules.menuWall.grid.cols",
+    "modules.menuWall.grid.rows",
+    "modules.menuWall.hint.pointer",
+    "modules.menuWall.hint.touch",
+    "modules.menuWall.labels.open",
+    "modules.menuWall.lead",
+    "modules.menuWall.showPrice",
+    "modules.menuWall.title"
+   ]
+  },
+  "immersive-visit": {
+   "botones": 78,
+   "casillas": 189,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.immersiveVisit.demoMedia",
+    "modules.immersiveVisit.depthOfField",
+    "modules.immersiveVisit.drift",
+    "modules.immersiveVisit.enabled",
+    "modules.immersiveVisit.eyebrow",
+    "modules.immersiveVisit.hour",
+    "modules.immersiveVisit.intensity",
+    "modules.immersiveVisit.lead",
+    "modules.immersiveVisit.liveOpenings",
+    "modules.immersiveVisit.mode",
+    "modules.immersiveVisit.start",
+    "modules.immersiveVisit.title"
+   ]
+  },
+  "seo-geo": {
+   "botones": 114,
+   "casillas": 107,
+   "casillasSinEtiqueta": 3,
+   "ajustes": [
+    "brand.name",
+    "hero.body",
+    "modules.location.address.city",
+    "modules.location.address.country",
+    "modules.location.address.postalCode",
+    "modules.location.address.region",
+    "modules.location.address.street",
+    "modules.location.phone",
+    "seo.business.category",
+    "seo.business.cuisine",
+    "seo.business.legalName",
+    "seo.business.priceRange",
+    "seo.pages.home.indexable",
+    "seo.pages.home.seo.description.value",
+    "seo.pages.home.seo.h1.value",
+    "seo.pages.home.seo.title.value",
+    "seo.site.baseUrl",
+    "seo.site.defaultLanguage",
+    "seo.visibility.address",
+    "seo.visibility.email",
+    "seo.visibility.phone",
+    "visit.contact"
+   ]
+  },
+  "cellar": {
+   "botones": 42,
+   "casillas": 224,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.cellar.bottle.height",
+    "modules.cellar.bottle.photos",
+    "modules.cellar.enabled",
+    "modules.cellar.eyebrow",
+    "modules.cellar.labels.back",
+    "modules.cellar.labels.bottle",
+    "modules.cellar.labels.count",
+    "modules.cellar.labels.glass",
+    "modules.cellar.labels.hint",
+    "modules.cellar.labels.pairs",
+    "modules.cellar.lead",
+    "modules.cellar.pairing.enabled",
+    "modules.cellar.pairing.title",
+    "modules.cellar.scene.accent",
+    "modules.cellar.scene.ledgeColor",
+    "modules.cellar.scene.light",
+    "modules.cellar.scene.wall.h",
+    "modules.cellar.scene.wall.w",
+    "modules.cellar.scene.wall.x",
+    "modules.cellar.scene.wall.y",
+    "modules.cellar.scene.wallColor",
+    "modules.cellar.sound.enabled",
+    "modules.cellar.title"
+   ]
+  },
+  "beverages": {
+   "botones": 2,
+   "casillas": 8,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "beverages.ambientParticles",
+    "beverages.enabled",
+    "beverages.eyebrow",
+    "beverages.intro",
+    "beverages.preset",
+    "beverages.showPairing",
+    "beverages.showPrice",
+    "beverages.title"
+   ]
+  },
+  "memories": {
+   "botones": 9,
+   "casillas": 11,
+   "casillasSinEtiqueta": 0,
+   "ajustes": [
+    "modules.memories.enabled",
+    "modules.memories.eyebrow",
+    "modules.memories.intro",
+    "modules.memories.preset",
+    "modules.memories.rope",
+    "modules.memories.title"
+   ]
+  },
+  "anatomy": {
+   "botones": 5,
+   "casillas": 38,
+   "casillasSinEtiqueta": 1,
+   "ajustes": [
+    "anatomy.assembleControl",
+    "anatomy.enabled",
+    "anatomy.eyebrow",
+    "anatomy.idleFloat",
+    "anatomy.intro",
+    "anatomy.pointerDepth",
+    "anatomy.preset",
+    "anatomy.resting",
+    "anatomy.scrollDrift",
+    "anatomy.showNotes",
+    "anatomy.showOrigin",
+    "anatomy.showPairing",
+    "anatomy.title"
+   ]
+  }
+ }
+}

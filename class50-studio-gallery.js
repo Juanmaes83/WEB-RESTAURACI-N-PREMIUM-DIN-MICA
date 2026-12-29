@@ -234,8 +234,10 @@
     galleryBtn=el('button','','Galería');galleryBtn.type='button';galleryBtn.dataset.panel='gallery';
     libraryBtn=el('button','','Biblioteca');libraryBtn.type='button';libraryBtn.dataset.panel='library';
     nav.insertBefore(libraryBtn,nav.firstChild);nav.insertBefore(galleryBtn,nav.firstChild);
-    galleryBtn.addEventListener('click',async()=>{if(!galleryPanel)await buildGallery();else moduleRows(galleryPanel.querySelector('.sg-modules'));show(galleryBtn,galleryPanel)});
-    libraryBtn.addEventListener('click',async()=>{if(!libraryPanel)await buildLibrary();else renderPick();show(libraryBtn,libraryPanel)});
+    /* se bajan al pulsarlas: si mientras tanto se ha pulsado otra sección, no se ponen encima (29/12) */
+    let pedida=null;nav.addEventListener('click',e=>{const b=e.target.closest('button[data-panel]');if(b)pedida=b},true);
+    galleryBtn.addEventListener('click',async()=>{if(!galleryPanel)await buildGallery();else moduleRows(galleryPanel.querySelector('.sg-modules'));if(pedida===galleryBtn)show(galleryBtn,galleryPanel)});
+    libraryBtn.addEventListener('click',async()=>{if(!libraryPanel)await buildLibrary();else renderPick();if(pedida===libraryBtn)show(libraryBtn,libraryPanel)});
     root.dataset.studioGallery='ready';
     return true;
   }

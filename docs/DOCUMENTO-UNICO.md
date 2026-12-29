@@ -10,14 +10,14 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 42 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 43 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
 | Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| 42 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| 43 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
@@ -83,7 +83,7 @@ Por orden y de una en una.
 | ~~C2~~ | Guardar las respuestas de Open Food Facts | **Hecho el 29/12:** #412, en `main` | Funciona cuando su tabla esté aplicada (P1). El contacto de empresa es J4 |
 | ~~C3~~ | Dominio propio de un local | **Hecho el 29/12:** #414, en `main` | Dormido. Falta probarlo con un dominio de verdad (R11) |
 | ~~C4~~ | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | **Hecho el 29/12:** #418, en `main`, dormido (`TIENDA_TEST`). La portada aún no enlaza a la tienda: se decide con el primer local | El cliente no ve esa palabra y todo sigue dormido |
-| **C5** | **Tarjeta de sellos. Construida y dormida** (29/12), encima del libro de puntos que ya existe (`reward_moves`). Ver `TARJETA-DE-SELLOS.md` | Falta: tu visto bueno en la página de ensayo, V17 y una prueba con dos móviles de verdad | El canje se comprueba en el servidor: hecho |
+| **C5** | **Tarjeta de sellos. Fusionada y dormida** (29/12, #419), encima del libro de puntos que ya existe (`reward_moves`). Ver `TARJETA-DE-SELLOS.md` | Falta: tu visto bueno en la página de ensayo, V17 y una prueba con dos móviles de verdad | El canje se comprueba en el servidor: hecho |
 | **C6** | Sorteo, ruleta y rasca y gana. El servidor sortea; el dibujo no decide nada | Sin empezar | Dormido. No se enciende sin la gestoría |
 | **C7** | Recordatorio de reserva y señal por no presentarse, con envío y cobro simulados | Reglas de la señal hechas. Falta el recordatorio | Cancelar una reserva quita su recordatorio |
 | **C8** | Lector de cartas (tesseract.js) servido desde casa | Sin empezar | No pide nada a jsDelivr |
@@ -93,12 +93,17 @@ Por orden y de una en una.
 | **C12** | Mirar cuánto tarda en arrancar `/api/pos`: una vez Vercel lo cortó | Visto el 29/12 | Se conoce la causa, o un TPV puede reintentar sin duplicar |
 | **C13** | En un local creado desde la plantilla MAREA, el inglés de un texto cambiado sigue siendo el de la plantilla. Avisar en el Studio de «traducción pendiente» | Visto el 29/12, tras V16 | El dueño sabe qué le falta por traducir |
 | **C14** | Repasar los textos de muestra que quedan en el código: «Demo académica», «después del sol», el teléfono de ejemplo y «prototipo educativo» | Visto el 29/12 | Ningún local puede publicar un texto de LÚMINA. Cambia la web: pide el sí |
-| **C15** | **Todo conectado. Construido y dormido** (29/12, `ACCESOS_TEST`). La web del local enlaza a sus servicios, y el Studio ordena el negocio en secciones. Ver [`TODO-CONECTADO.md`](TODO-CONECTADO.md) | Falta: tu visto bueno en la página de ensayo | Un comensal llega a todo lo que está listo, y vuelve |
+| **C15** | **Todo conectado. Fusionado y dormido** (29/12, #420, `ACCESOS_TEST`). La web del local enlaza a sus servicios, y el Studio ordena el negocio en secciones. Ver [`TODO-CONECTADO.md`](TODO-CONECTADO.md) | Falta: tu visto bueno en la página de ensayo | Un comensal llega a todo lo que está listo, y vuelve |
+| **C22** | **Ordenar el Studio. Fases 0 y 1 construidas y dormidas** (29/12, `STUDIO_ORDEN_TEST`; necesita C15). De 59 secciones sueltas a 6 zonas, con nombres que se entienden y una galería de efectos. Le siguen C23 (juntar parejas, usar todo el ancho y quién ve qué), C16 y C24 (textos por dentro) | Ver [`STUDIO-ORDEN.md`](STUDIO-ORDEN.md). Falta: que Juan lo vea en ensayo | Las 59 a 3 pulsaciones o menos, el censo cuadra (no falta ni se repite nada) y sin jerga |
 | **C16** | **Studio legible.** Una escala de letra, un gris que se lee y botones de 44 px. Hoy el 42 % de los textos mide menos de 12 px | Propuesto en [`AUDITORIA-REPOS-DISENO.md`](AUDITORIA-REPOS-DISENO.md). **Decide Juan** | Cero textos por debajo de 12 px y de 4,5 de contraste |
 | **C17** | **Tu marca en todas partes.** Los colores, el logo y la letra del local en reservar, espera, cuenta, tienda, sumiller, QR, sellos y envases. Es un servicio que se vende | Propuesto en el mismo documento. **Decide Juan** | Cada local se reconoce sin leer su nombre, y siempre se lee |
 | **C18** | Habilidad propia de diseño, con la medición como prueba automática | Propuesto. Va detrás de C16 y C17 | Una pieza con letra de 9 px no pasa |
 | **C19** | Manual de marca del local en una hoja A4 | Propuesto. Va con C17 | Se imprime bien |
-| **C20** | `opinion.html` se sale 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Página ya publicada: pide el sí | Cabe a 320 px |
+| **C20** | `opinion.html` y `espera.html` se salen 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Páginas ya publicadas: pide el sí | Caben a 320 px |
+| **C21** | Un enlace a un local que no existe enseña LÚMINA sin avisar. Y la portada dice «LÚMINA» si el dueño solo cambia el nombre (con C14). Ver [`AUDITORIA-CLAUDE-29-12.md`](AUDITORIA-CLAUDE-29-12.md) | Cambia la web: pide el sí | Ningún cliente ve la marca de otro |
+| **C25** | **Cupones y promociones: falta la pantalla.** El cálculo ya está hecho y probado (FS07, `commerce/promotions.mjs`): importe fijo o porcentaje, fechas, mínimo, usos y platos excluidos. Pero ninguna sección del Studio deja crearlos | Sin empezar. Dormido, en «Mi carta» o «Clientes» | El dueño crea un cupón en menos de un minuto y el servidor lo aplica |
+| **C26** | **Publicar en redes y WhatsApp desde el Studio** (pedido por Juan el 29/12). Una sola sección en «Clientes», en cuatro piezas: ver [`PLAN-STUDIO.md`](PLAN-STUDIO.md), «Publicar en redes» | Sin empezar. Hoy ya hay: vídeos con 10 formatos, subir una foto suelta, y «Descargar» y «Compartir» al terminar | El dueño prepara una publicación con su foto o su vídeo, la deja en el calendario y la publica sin salir a buscar el archivo |
+| **C27** | **Que «Publicar» no confunda.** El botón negro de arriba publica la web. Con las redes al lado, tiene que decirlo: «Publicar mi web» | Sin empezar. Va antes que C26 | Nadie publica la web creyendo que sube un vídeo |
 
 ### 4.2 Necesita el sí de Juan antes
 
@@ -242,6 +247,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 29/12 | #420 (`f729c879`), todo conectado, y con ella #419, la tarjeta de sellos. Las dos dormidas y con el sí de Juan. 167 comprobaciones en verde | 16:22 UTC, versión `f729c879`: lista y responde. Entre las variables de Producción que se ven no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT`; Vercel deja fuera de la lista 43 de 143, así que no es una comprobación completa. La web no se ha recorrido |
 | 29/12 | #418 (`3fda1eb9`), la tienda con su dirección (C4, dormida) y un arreglo real de «Mis fotos» en el Studio, con el sí de Juan. Antes se comprobó que no se pierde ninguna foto ni descripción | 12:35 UTC, versión `3fda1eb9`: lista. Ningún interruptor aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | #416 (`39d976ac`), los textos del Studio del ordenador se ven en la web (V16), con el sí de Juan; y #417 (`089cc734`), este documento | 12:04 UTC, versión `39d976ac`: lista, la portada responde y lleva el código nuevo. Ningún interruptor aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | #415 (`58ece50c`), la web de cada local con su nombre, dormida | 11:50 UTC, versión `58ece50c`: lista y responde. La ruta nueva contesta 405, así que V15 está dormida. La web no se ha recorrido |

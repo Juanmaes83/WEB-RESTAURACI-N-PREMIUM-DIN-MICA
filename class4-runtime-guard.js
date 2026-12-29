@@ -73,16 +73,21 @@ window.RestaurantLocal=Object.freeze({id(){
   'use strict';
   const root=document.documentElement;
   const loaded=new Map();
+  /* Las que ya estaban en la página al arrancar se han ejecutado. De las demás se apunta cuándo llegan: otro archivo puede
+     haber pedido la misma, y estar en la página no es haber llegado (29/12). */
+  const parsed=new Set(document.scripts);
+  document.addEventListener('load',e=>{if(e.target?.tagName==='SCRIPT')e.target.dataset.loaded='1'},true);
+  const arrived=s=>new Promise((ok,fail)=>{const t=setTimeout(ok,20000,s);s.addEventListener('load',()=>{clearTimeout(t);ok(s)},{once:true});s.addEventListener('error',()=>{clearTimeout(t);fail(new Error('Failed to load '+s.src))},{once:true})});
   const script=(src,attr='progressiveRuntime')=>{
+    if(loaded.has(src))return loaded.get(src);
     const existing=[...document.scripts].find(s=>s.src&&s.src.split('/').pop()===src);
     /* Parser-inserted core scripts have already executed by the time the
        progressive guard runs. Never impose an artificial timeout on them. */
-    if(existing)return Promise.resolve(existing);
-    if(loaded.has(src))return loaded.get(src);
+    if(existing&&(parsed.has(existing)||existing.dataset.loaded))return Promise.resolve(existing);
     /* Un corte de red de un instante no puede dejar una pieza sin cargar hasta que se recargue la página (28/12): se
        reintenta una vez y, si vuelve a fallar, no se guarda el fallo, para que la siguiente petición lo pida de nuevo. */
     const once=()=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.dataset[attr]='1';s.onload=()=>{s.dataset.loaded='1';resolve(s)};s.onerror=()=>{s.remove();reject(new Error('Failed to load '+src))};document.body.appendChild(s)});
-    const p=once().catch(()=>new Promise(r=>setTimeout(r,500)).then(once));
+    const p=(existing?arrived(existing):once()).catch(()=>new Promise(r=>setTimeout(r,500)).then(once));
     loaded.set(src,p);p.catch(()=>loaded.delete(src));return p;
   };
   const style=(href,key)=>{if([...document.styleSheets].some(s=>s.href&&s.href.split('/').pop()===href)||document.querySelector(`link[data-${key}]`))return;const l=document.createElement('link');l.rel='stylesheet';l.href=href;l.dataset[key.replace(/-([a-z])/g,(_,x)=>x.toUpperCase())]='1';document.head.appendChild(l)};
@@ -755,6 +760,44 @@ window.RestaurantLocal=Object.freeze({id(){
   if(window.parent===window){
     document.addEventListener('restaurant:config-applied',()=>{if(root.dataset.accesos==='on'&&root.dataset.restaurantId)loadAccesos()});
     document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadAccesosStudio()},true);
+  }
+
+  /* El Studio por zonas (C22, 29/12). DORMIDO: pregunta al abrir el Studio (STUDIO_ORDEN_TEST; en Producción, solo por la lista) y necesita ACCESOS, que es quien
+     separa Pedidos, Reservas y Clientes. Si ya se vio encendido aquí, el menú de antes no asoma mientras llega. En localhost no se pregunta. Ver docs/STUDIO-ORDEN.md */
+  let studioOrdenPromise=null,studioOrdenAsk=null;
+  const studioOrdenOn=()=>studioOrdenAsk??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'studio-orden-status'})});
+    const d=await r.json().catch(()=>({}));return !!(r.ok&&d.ok===true&&d.enabled===true&&d.menu==='zonas');
+  })().catch(()=>{studioOrdenAsk=null;return false});
+  const loadStudioOrden=()=>studioOrdenPromise??=(async()=>{
+    const hint='studio-orden:'+window.RestaurantLocal.id();let seen='';try{seen=localStorage.getItem(hint)||''}catch{}
+    if(seen==='1'){const s=document.createElement('style');s.textContent='html[data-studio-orden=espera] #studio :is(.snav,.studio-nav,#studio-scroll){visibility:hidden}';document.head.append(s);root.dataset.studioOrden='espera';setTimeout(()=>{if(root.dataset.studioOrden==='espera')delete root.dataset.studioOrden},5000)}
+    const on=await studioOrdenOn();try{if(on)localStorage.setItem(hint,'1');else localStorage.removeItem(hint)}catch{}
+    if(!on)return;
+    await loadAccesosStudio();for(let i=0;i<60&&root.dataset.accesosStudio!=='ready';i++)await new Promise(r=>setTimeout(r,100));
+    if(root.dataset.accesosStudio!=='ready')return;
+    await script('studio-orden-datos.js','studioOrdenDataRuntime');await script('studio-orden.js','studioOrdenRuntime');
+  })().catch(e=>{studioOrdenPromise=null;console.error('[progressive] studio orden',e)}).finally(()=>{if(root.dataset.studioOrden==='espera')delete root.dataset.studioOrden});
+  if(window.parent===window){
+    document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadStudioOrden()},true);
+    /* #studio/platos abre el Studio en su sección. Con cuenta, cuando el restaurante ya está cargado */
+    if(/^#studio\/./.test(location.hash))(async()=>{
+      const cloud=new URLSearchParams(location.search).get('cloud')==='1';
+      for(let i=0;i<900;i++){
+        if(!/^#studio\/./.test(location.hash)||document.body.classList.contains('studio-open'))return;
+        if(window.RestaurantStudioConfig?.get&&document.getElementById('undo-btn')?.onclick&&(!cloud||root.dataset.restaurantCloud==='editor')){const b=document.querySelector('.studio-open');if(b&&!/^(site|publication)$/.test(root.dataset.restaurantCloud||'')&&await studioOrdenOn())b.click();return}
+        await new Promise(r=>setTimeout(r,200));
+      }
+    })();
+    /* por debajo de 981 px la web esconde el botón «Studio» (styles-mobile-first.css): a quien ha entrado con su cuenta se le pone el suyo */
+    if(new URLSearchParams(location.search).get('cloud')==='1'&&matchMedia('(max-width:980px)').matches)(async()=>{
+      for(let i=0;i<900&&!document.querySelector('#restaurant-cloud-actions:not([hidden])');i++)await new Promise(r=>setTimeout(r,200));
+      if(!document.querySelector('#restaurant-cloud-actions:not([hidden])')||!await studioOrdenOn())return;
+      const s=document.createElement('style'),b=document.createElement('button'),name=()=>b.textContent=/^en/i.test(root.dataset.locale||root.lang)?'Open my Studio':'Abrir mi Studio';
+      s.textContent='#abrir-studio{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));min-height:48px;padding:0 18px;border:1px solid #171714;background:#fffdf8;color:#171714;font:600 16px/1.2 system-ui}#abrir-studio:focus-visible{outline:3px solid #1f5fd0;outline-offset:2px}body:is(.studio-open,.detail-open) #abrir-studio,body:has(dialog[open]) #abrir-studio{display:none}@media(min-width:981px){#abrir-studio{display:none}}';
+      b.id='abrir-studio';b.type='button';name();new MutationObserver(name).observe(root,{attributes:true,attributeFilter:['data-locale','lang']});b.addEventListener('click',()=>document.querySelector('.studio-open')?.click());document.head.append(s);document.body.append(b);
+    })();
   }
 
   /* La Entrada y La Cuerda de la Casa (28/12, lote B). DORMIDO: nada se descarga hasta que hay una reserva hecha aquí, la cuerda

@@ -74,7 +74,7 @@
   function mapa(){
     const c=el('div','acst-mapa'),q=busca.trim().toLowerCase();let n=0;
     for(const [g,L] of MAPA){
-      const u=el('ul');for(const [x,donde,ve,muestra] of L){const b=donde?pestana(donde):null,sitio=b?.textContent.trim()||'';if(q&&![x,t(x),t(ve),sitio].some(z=>z.toLowerCase().includes(q)))continue;n++;const li=el('li'),d=el('div');
+      const u=el('ul');for(const [x,donde,ve,muestra] of L){const b=donde?pestana(donde):null,sitio=b?root.RestaurantStudioOrden?.nombre(donde)||b.textContent.trim():'';if(q&&![x,t(x),t(ve),sitio].some(z=>z.toLowerCase().includes(q)))continue;n++;const li=el('li'),d=el('div');
         d.append(el('b','',t(x)));if(sitio)d.append(el('small','',t('Se maneja en')+': '+sitio));d.append(el('small','',t('El cliente lo ve')+': '+t(ve)));li.append(d,fila(b&&boton(t('Ir'),()=>ir(donde),{'aria-label':t('Ir')+': '+t(x),'data-ir':donde}),muestra&&enlace(t('Ver muestra'),'/'+muestra,{'aria-label':t('Ver muestra')+': '+t(x)})));u.append(li)}
       if(u.children.length)c.append(el('h5','',t(g)),u);
     }
