@@ -55,7 +55,12 @@ Está hecha, pero **nadie la llama**: no hay nada programado. `GET /api/pos?rond
 - El correo lleva la referencia y el importe. Ningún dato del cliente.
 - La respuesta solo lleva cuentas.
 
-Para encenderla, con permiso de Juan: poner `CRON_SECRET` en Vercel y añadir la tarea en `vercel.json`, cada 5 minutos. Vercel solo ejecuta esas tareas en Producción, y la frecuencia depende del plan contratado: hay que comprobarlo antes.
+Para encenderla, con permiso de Juan: programarla con Vercel Schedules (`schedules` en `vercel.json`). Leído en su guía el 29/12/2026, sin probar aquí:
+
+- En Producción nace activa. En ensayo nace parada y se puede activar un rato en una rama: se prueba ahí primero.
+- El plan gratuito solo permite una vez cada 15 minutos, con hasta 15 de retraso. Los de pago, cada minuto. Hay que mirar qué plan tenemos.
+- Vercel recomienda una función privada, sin dirección pública ni clave. Pide añadir el paquete `@vercel/schedules`. Es mejor que la ruta con `CRON_SECRET`: conviene cambiarlo al programarla.
+- Vercel no repite una ronda que falla, y dos pueden coincidir. La cola ya lo aguanta: la siguiente ronda sigue, y dos a la vez no cogen el mismo local.
 
 ## Pruebas
 
