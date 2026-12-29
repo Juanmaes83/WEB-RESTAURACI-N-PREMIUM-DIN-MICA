@@ -103,21 +103,31 @@ begin
     or jsonb_typeof(p_input->'respuesta') is distinct from 'string'
     or char_length(p_input->>'respuesta') not between 1 and 500 or p_input->>'respuesta' !~ '[^[:space:]]'
     or coalesce(p_input->>'clave','') !~ '^[A-Za-z0-9_-]{8,100}$'
+    or (coalesce(a.datos->>'formato','texto')='foto')<>(p_input ? 'obra')
     then return '{"status":422,"ok":false,"reason":"datos"}'; end if;
   select * into e from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id
     and identidad=p_user and clave=p_input->>'clave';
   if found then
-    if (e.respuesta,e.origen,e.contenido,e.revision) is distinct from
-      (p_input->>'respuesta',p_input->>'source',p_input->>'content',a.revision) then return conflicto; end if;
+    if (e.respuesta,e.origen,e.contenido,e.revision,e.obra) is distinct from
+      (p_input->>'respuesta',p_input->>'source',p_input->>'content',a.revision,(p_input->'obra'->>'id')::uuid) then return conflicto; end if;
   else
     instante:=clock_timestamp();
     if a.inicio is null or a.fin is null or instante<a.inicio or instante>=a.fin
       or exists(select 1 from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id) then
       return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
-    insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido)
-      values(p_restaurant,a.id,a.revision,p_user,instante,p_input->>'clave',p_input->>'respuesta',p_input->>'source',p_input->>'content')
-      on conflict do nothing returning * into e;
-    if not found then return conflicto; end if;
+    if exists(select from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user) then
+      return conflicto; end if;
+    -- La foto subida solo sirve a su autor y en el último intento preparado.
+    if p_input ? 'obra' then
+      update public.accion_obras o set ruta=x.ruta,sha=x.sha,ancho=x.ancho,alto=x.alto,bytes=x.bytes,derechos=instante
+        from jsonb_to_record(p_input->'obra') x(id uuid,intento uuid,ruta text,sha text,ancho integer,alto integer,bytes integer)
+        where o.restaurant_id=p_restaurant and o.accion_id=a.id and o.identidad=p_user and o.id=x.id and o.intento=x.intento and o.sha is null;
+      if not found then return '{"status":409,"ok":false,"reason":"obra"}'; end if;
+    end if;
+    insert into public.accion_entradas(restaurant_id,accion_id,revision,identidad,fecha,clave,respuesta,origen,contenido,obra,estado)
+      values(p_restaurant,a.id,a.revision,p_user,instante,p_input->>'clave',p_input->>'respuesta',p_input->>'source',p_input->>'content',
+        (p_input->'obra'->>'id')::uuid,case when p_input ? 'obra' then 'revision' else 'valida' end)
+      returning * into e;
     codigo:=201;
   end if;
   return jsonb_build_object('status',codigo,'ok',true,'entradaId',e.id,'estado',e.estado,'fecha',e.fecha);
@@ -194,6 +204,257 @@ create trigger accion_cierre_fijo before update on public.accion_cierres
 create trigger accion_resolucion_fija before update on public.accion_resoluciones
   for each row execute function public.acciones_inmutable();
 
+create function public.acciones_referencia(entrada uuid) returns text language sql immutable set search_path='' as $$
+  select upper(left(entrada::text,8))
+$$;
+
+-- AR12 · Fotos de un concurso. La entrada guarda solo la referencia. Ruta privada: nunca sale hacia el navegador.
+create table public.accion_obras(
+  restaurant_id uuid not null, accion_id uuid not null, id uuid not null default gen_random_uuid(), identidad uuid not null,
+  intento uuid not null default gen_random_uuid(), intentos integer not null default 1, creada timestamptz not null default clock_timestamp(),
+  ruta text, sha text check(sha ~ '^[0-9a-f]{64}$'), ancho integer, alto integer, bytes integer, derechos timestamptz,
+  revisada timestamptz, revisor uuid, retirada timestamptz, retirada_por uuid, motivo text, borrada timestamptz,
+  primary key(restaurant_id,accion_id,id), unique(restaurant_id,accion_id,identidad),
+  foreign key(restaurant_id,accion_id) references public.acciones(restaurant_id,id) on delete cascade,
+  check((derechos is null)=(sha is null)), check((ruta is null)=(derechos is null or borrada is not null)),
+  check((retirada is null)=(retirada_por is null)), check(borrada is null or retirada is not null)
+);
+alter table public.accion_entradas add column obra uuid, add unique(restaurant_id,accion_id,obra),
+  add foreign key(restaurant_id,accion_id,obra) references public.accion_obras;
+-- Un voto por cuenta y acción. No guarda IP, dispositivo ni huella del navegador.
+create table public.accion_apoyos(
+  restaurant_id uuid not null, accion_id uuid not null, identidad uuid not null, obra uuid not null,
+  fecha timestamptz not null default clock_timestamp(), primary key(restaurant_id,accion_id,identidad),
+  foreign key(restaurant_id,accion_id,obra) references public.accion_obras on delete cascade
+);
+-- Mención popular. Va aparte de accion_resoluciones y no modifica el fallo del jurado ni sus premios.
+create table public.accion_popular(
+  restaurant_id uuid not null, accion_id uuid not null, obra uuid, votos integer not null, total integer not null,
+  motivo text, fecha timestamptz not null, actor uuid not null, primary key(restaurant_id,accion_id),
+  foreign key(restaurant_id,accion_id) references public.accion_cierres on delete cascade
+);
+alter table public.accion_obras enable row level security;
+alter table public.accion_apoyos enable row level security;
+alter table public.accion_popular enable row level security;
+revoke all on public.accion_obras,public.accion_apoyos,public.accion_popular from public,anon,authenticated,service_role;
+create trigger accion_popular_fijo before update on public.accion_popular
+  for each row execute function public.acciones_inmutable();
+-- Cubo privado sin políticas: solo entra la clave del servidor.
+do $$ begin
+  if to_regclass('storage.buckets') is not null then
+    insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+      values('accion-obras','accion-obras',false,3145728,array['image/jpeg']) on conflict do nothing;
+  end if;
+end $$;
+
+-- Candidaturas que siguen en concurso. El cierre no cambia: una obra retirada después deja de puntuar.
+create function public.acciones_vivas(r uuid,a uuid) returns uuid[] language sql stable set search_path='' as $$
+  select array(select e from public.accion_cierres c, unnest(c.elegibles) with ordinality u(e,n)
+    where c.restaurant_id=r and c.accion_id=a and not exists(select from public.accion_entradas x join public.accion_obras o
+      on (o.restaurant_id,o.accion_id,o.id)=(x.restaurant_id,x.accion_id,x.obra)
+      where x.restaurant_id=r and x.accion_id=a and x.id=e and o.retirada is not null) order by n)
+$$;
+create function public.acciones_visibles(r uuid,a uuid)
+returns table(obra uuid,titulo text,ruta text,ancho integer,alto integer) language sql stable set search_path='' as $$
+  select o.id,e.respuesta,o.ruta,o.ancho,o.alto from public.accion_obras o join public.accion_entradas e
+    on (e.restaurant_id,e.accion_id,e.obra)=(o.restaurant_id,o.accion_id,o.id)
+  where o.restaurant_id=r and o.accion_id=a and o.revisada is not null and o.retirada is null and e.estado='valida'
+$$;
+create function public.acciones_retirar_obra(r uuid,a uuid,quien uuid,actor uuid,porque text)
+returns jsonb language plpgsql set search_path='' as $$
+declare o public.accion_obras%rowtype; e public.accion_entradas%rowtype;
+begin
+  select * into o from public.accion_obras where restaurant_id=r and accion_id=a and id=quien and sha is not null for update;
+  if not found then return '{"status":404,"ok":false,"reason":"obra"}'; end if;
+  if o.retirada is null then
+    update public.accion_obras set retirada=clock_timestamp(),retirada_por=actor,motivo=porque
+      where restaurant_id=r and accion_id=a and id=o.id;
+    -- Quien votó esta obra puede votar otra mientras no haya resultado.
+    if not exists(select from public.accion_popular where restaurant_id=r and accion_id=a) then
+      delete from public.accion_apoyos where restaurant_id=r and accion_id=a and obra=o.id; end if;
+    select * into e from public.accion_entradas where restaurant_id=r and accion_id=a and obra=o.id;
+    if e.estado in ('valida','revision') and not exists(select from public.accion_cierres where restaurant_id=r and accion_id=a) then
+      update public.accion_entradas set estado='rechazada',motivo='obra_retirada' where restaurant_id=r and accion_id=a and id=e.id;
+      insert into public.accion_decisiones(restaurant_id,accion_id,entrada,actor,anterior,estado,motivo)
+        values(r,a,e.id,actor,e.estado,'rechazada',porque);
+    end if;
+  end if;
+  return jsonb_build_object('status',200,'ok',true,'ruta',o.ruta);
+end $$;
+revoke all on function public.acciones_vivas(uuid,uuid),public.acciones_visibles(uuid,uuid),
+  public.acciones_retirar_obra(uuid,uuid,uuid,uuid,text) from public,anon,authenticated,service_role;
+
+create function public.acciones_obra_borrada(p_restaurant uuid,p_obra uuid) returns void
+language sql security definer set search_path='' as $$
+  update public.accion_obras set ruta=null,borrada=clock_timestamp()
+    where restaurant_id=p_restaurant and id=p_obra and retirada is not null and borrada is null
+$$;
+create function public.acciones_obra_preparar(p_restaurant uuid,p_slug uuid,p_user uuid,p_version integer)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare a public.acciones%rowtype; o public.accion_obras%rowtype; instante timestamptz; previo uuid;
+begin
+  select * into a from public.acciones where restaurant_id=p_restaurant and slug=p_slug for update;
+  if not found or a.estado not in ('activa','programada') or a.datos->>'formato' is distinct from 'foto' then
+    return '{"status":404,"ok":false,"reason":"accion"}'; end if;
+  if a.revision<>p_version then return '{"status":409,"ok":false,"reason":"version"}'; end if;
+  instante:=clock_timestamp();
+  if instante<a.inicio or instante>=a.fin or exists(select from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id) then
+    return '{"status":409,"ok":false,"reason":"plazo"}'; end if;
+  if exists(select from public.accion_entradas where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user) then
+    return '{"status":409,"ok":false,"reason":"duplicada"}'; end if;
+  select intento into previo from public.accion_obras where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user;
+  insert into public.accion_obras(restaurant_id,accion_id,identidad) values(p_restaurant,a.id,p_user)
+    on conflict(restaurant_id,accion_id,identidad) do update set intento=gen_random_uuid(),intentos=accion_obras.intentos+1
+    where accion_obras.intentos<10 returning * into o;
+  if not found then return '{"status":429,"ok":false,"reason":"intentos"}'; end if;
+  return jsonb_build_object('status',200,'ok',true,'obra',jsonb_build_object('id',o.id,'intento',o.intento),'anterior',previo);
+end $$;
+create function public.acciones_obra_mia(p_restaurant uuid,p_slug uuid,p_user uuid)
+returns jsonb language sql stable security definer set search_path='' as $$
+  select coalesce((select jsonb_build_object('status',200,'ok',true,
+    'obra',(select jsonb_build_object('id',o.id,'referencia',public.acciones_referencia(e.id),'titulo',e.respuesta,
+        'estado',case when o.retirada is not null then 'retirada' when e.estado='valida' and o.revisada is not null then 'publicada' else 'revision' end)
+      from public.accion_obras o join public.accion_entradas e on (e.restaurant_id,e.accion_id,e.obra)=(o.restaurant_id,o.accion_id,o.id)
+      where o.restaurant_id=a.restaurant_id and o.accion_id=a.id and o.identidad=p_user),
+    'voto',(select obra from public.accion_apoyos where restaurant_id=a.restaurant_id and accion_id=a.id and identidad=p_user))
+    from public.acciones a where a.restaurant_id=p_restaurant and a.slug=p_slug and a.datos->>'formato'='foto'
+      and a.estado in ('activa','programada','cancelada')),'{"status":404,"ok":false,"reason":"accion"}')
+$$;
+create function public.acciones_obra_retirar(p_restaurant uuid,p_slug uuid,p_user uuid,p_obra uuid)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare accion uuid;
+begin
+  select id into accion from public.acciones where restaurant_id=p_restaurant and slug=p_slug for update;
+  if not exists(select from public.accion_obras where restaurant_id=p_restaurant and accion_id=accion and id=p_obra and identidad=p_user) then
+    return '{"status":404,"ok":false,"reason":"obra"}'; end if;
+  return public.acciones_retirar_obra(p_restaurant,accion,p_obra,p_user,'retirada_por_autor');
+end $$;
+create function public.acciones_apoyar(p_restaurant uuid,p_slug uuid,p_user uuid,p_obra uuid)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare a public.acciones%rowtype; cierre timestamptz; elegida uuid; codigo integer:=201;
+begin
+  -- Compartido entre votantes. Cerrar, retirar y contar piden el bloqueo completo.
+  select * into a from public.acciones where restaurant_id=p_restaurant and slug=p_slug for share;
+  if not found or a.estado not in ('activa','programada') or a.datos->'popular'->'horas' is null then
+    return '{"status":404,"ok":false,"reason":"accion"}'; end if;
+  select fecha into cierre from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id;
+  select obra into elegida from public.accion_apoyos where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user;
+  if elegida is null then
+    if cierre is null or clock_timestamp()>=cierre+make_interval(hours=>(a.datos->'popular'->>'horas')::int)
+      or exists(select from public.accion_popular where restaurant_id=p_restaurant and accion_id=a.id) then
+      return '{"status":409,"ok":false,"reason":"votacion"}'; end if;
+    if not exists(select from public.acciones_visibles(p_restaurant,a.id) where obra=p_obra) then
+      return '{"status":404,"ok":false,"reason":"obra"}'; end if;
+    if exists(select from public.accion_obras where restaurant_id=p_restaurant and accion_id=a.id and id=p_obra and identidad=p_user) then
+      return '{"status":409,"ok":false,"reason":"propia"}'; end if;
+    insert into public.accion_apoyos(restaurant_id,accion_id,identidad,obra) values(p_restaurant,a.id,p_user,p_obra)
+      on conflict do nothing returning obra into elegida;
+    if elegida is null then
+      select obra into elegida from public.accion_apoyos where restaurant_id=p_restaurant and accion_id=a.id and identidad=p_user;
+      codigo:=200;
+    end if;
+  else codigo:=200; end if;
+  if elegida<>p_obra then return '{"status":409,"ok":false,"reason":"votada"}'; end if;
+  return jsonb_build_object('status',codigo,'ok',true,'voto',elegida);
+end $$;
+-- Orden estable que no depende de la fecha, del autor ni de los votos.
+create function public.acciones_galeria(p_restaurant uuid,p_slug uuid,p_desde integer)
+returns jsonb language sql stable security definer set search_path='' as $$
+  select coalesce((select jsonb_build_object('status',200,'ok',true,'ahora',(extract(epoch from clock_timestamp())*1000)::bigint,
+    'fase',case when c.fecha is null then 'abierta' when p.accion_id is null and clock_timestamp()<t.hasta then 'votacion' else 'terminada' end,
+    'hasta',t.hasta,'total',(select count(*) from public.acciones_visibles(a.restaurant_id,a.id)),
+    'obras',(select coalesce(jsonb_agg(jsonb_build_object('id',obra,'titulo',titulo,'ruta',ruta,'ancho',ancho,'alto',alto) order by orden),'[]')
+      from (select v.*,md5(obra::text) orden from public.acciones_visibles(a.restaurant_id,a.id) v order by orden limit 24 offset p_desde) x),
+    'popular',case when p.obra is not null and exists(select from public.acciones_visibles(a.restaurant_id,a.id) where obra=p.obra)
+      then jsonb_build_object('obra',p.obra,'votos',p.votos,'total',p.total) end)
+    from public.acciones a join public.accion_versiones v on (v.restaurant_id,v.accion_id,v.revision)=(a.restaurant_id,a.id,a.revision)
+    left join public.accion_cierres c on (c.restaurant_id,c.accion_id)=(a.restaurant_id,a.id)
+    left join public.accion_popular p on (p.restaurant_id,p.accion_id)=(a.restaurant_id,a.id)
+    cross join lateral (select c.fecha+make_interval(hours=>(v.datos->'popular'->>'horas')::int) hasta) t
+    where a.restaurant_id=p_restaurant and a.slug=p_slug and a.estado in ('activa','programada') and a.datos->>'formato'='foto'
+      and jsonb_typeof(v.datos->'ficha')='object'),'{"status":404,"ok":false,"reason":"accion"}')
+$$;
+
+create function public.acciones_obras(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input); accion uuid:=(p_input->>'accionId')::uuid;
+  hasta timestamptz; fijado jsonb;
+begin
+  if rechazo is not null then return rechazo; end if;
+  select c.fecha+make_interval(hours=>(a.datos->'popular'->>'horas')::int) into hasta from public.acciones a
+    join public.accion_cierres c on (c.restaurant_id,c.accion_id)=(a.restaurant_id,a.id) where a.restaurant_id=p_restaurant and a.id=accion;
+  select jsonb_build_object('obra',obra,'votos',votos,'total',total,'motivo',motivo,'fecha',fecha) into fijado
+    from public.accion_popular where restaurant_id=p_restaurant and accion_id=accion;
+  return jsonb_build_object('status',200,'ok',true,'hasta',hasta,'terminada',clock_timestamp()>=hasta,'resultado',fijado,
+    'votos',(select count(*) from public.accion_apoyos where restaurant_id=p_restaurant and accion_id=accion),
+    'total',(select count(*) from public.accion_obras where restaurant_id=p_restaurant and accion_id=accion and sha is not null),
+    'pendientes',(select count(*) from public.accion_entradas where restaurant_id=p_restaurant and accion_id=accion and obra is not null and estado='revision'),
+    'items',(select coalesce(jsonb_agg(to_jsonb(t) order by espera desc,fecha,id),'[]') from (
+      select o.id,e.fecha,e.respuesta titulo,public.acciones_referencia(e.id) referencia,o.ruta,o.ancho,o.alto,o.motivo,
+        case when o.retirada is not null then 'retirada' when o.revisada is not null then 'publicada' else 'revision' end estado,
+        o.retirada is not null and o.borrada is null "sinBorrar",e.estado='revision' espera,
+        exists(select from public.accion_obras r where r.restaurant_id=o.restaurant_id and r.sha=o.sha and r.id<>o.id) repetida
+      from public.accion_obras o join public.accion_entradas e on (e.restaurant_id,e.accion_id,e.obra)=(o.restaurant_id,o.accion_id,o.id)
+      where o.restaurant_id=p_restaurant and o.accion_id=accion
+      order by espera desc,e.fecha,o.id limit 12 offset (p_input->'datos'->>'offset')::int) t));
+end $$;
+create function public.acciones_obra_revisar(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input); accion uuid:=(p_input->>'accionId')::uuid;
+  d jsonb:=p_input->'datos'; o public.accion_obras%rowtype; e public.accion_entradas%rowtype;
+begin
+  if rechazo is not null then return rechazo; end if;
+  if d->>'decision'='retirar' then
+    return public.acciones_retirar_obra(p_restaurant,accion,(d->>'id')::uuid,p_user,d->>'motivo'); end if;
+  if exists(select from public.accion_cierres where restaurant_id=p_restaurant and accion_id=accion)
+    or not exists(select from public.acciones where restaurant_id=p_restaurant and id=accion and estado in ('activa','programada')) then
+    return '{"status":409,"ok":false,"reason":"cerrada"}'; end if;
+  select * into o from public.accion_obras where restaurant_id=p_restaurant and accion_id=accion and id=(d->>'id')::uuid and sha is not null;
+  select * into e from public.accion_entradas where restaurant_id=p_restaurant and accion_id=accion and obra=o.id;
+  if e.id is null then return '{"status":404,"ok":false,"reason":"obra"}'; end if;
+  if o.retirada is not null then return '{"status":409,"ok":false,"reason":"retirada"}'; end if;
+  if o.revisada is null then
+    update public.accion_obras set revisada=clock_timestamp(),revisor=p_user where restaurant_id=p_restaurant and accion_id=accion and id=o.id;
+    update public.accion_entradas set estado='valida',motivo=d->>'motivo' where restaurant_id=p_restaurant and accion_id=accion and id=e.id;
+    insert into public.accion_decisiones(restaurant_id,accion_id,entrada,actor,anterior,estado,motivo)
+      values(p_restaurant,accion,e.id,p_user,e.estado,'valida',d->>'motivo');
+  end if;
+  return '{"status":200,"ok":true}';
+end $$;
+create function public.acciones_popular(p_restaurant uuid,p_user uuid,p_sites jsonb,p_input jsonb)
+returns jsonb language plpgsql security definer set search_path='' as $$
+declare rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input); accion uuid:=(p_input->>'accionId')::uuid;
+  d jsonb:=p_input->'datos'; hasta timestamptz; suma integer; mejor integer; primeras uuid[]; elegida uuid:=(d->>'id')::uuid;
+begin
+  if rechazo is not null then return rechazo; end if;
+  if not exists(select from public.accion_popular where restaurant_id=p_restaurant and accion_id=accion) then
+    select c.fecha+make_interval(hours=>(a.datos->'popular'->>'horas')::int) into hasta from public.acciones a
+      join public.accion_cierres c on (c.restaurant_id,c.accion_id)=(a.restaurant_id,a.id)
+      where a.restaurant_id=p_restaurant and a.id=accion and a.estado in ('activa','programada');
+    if hasta is null or clock_timestamp()<hasta then return '{"status":409,"ok":false,"reason":"votacion"}'; end if;
+    with recuento as (select v.obra,count(*)::int n from public.acciones_visibles(p_restaurant,accion) v
+      join public.accion_apoyos x on x.restaurant_id=p_restaurant and x.accion_id=accion and x.obra=v.obra group by v.obra)
+    select coalesce(sum(n),0),coalesce(max(n),0),array(select obra from recuento where n=(select max(n) from recuento) order by obra)
+      into suma,mejor,primeras from recuento;
+    if elegida is not null and (cardinality(primeras)<2 or not elegida=any(primeras)) then
+      return '{"status":422,"ok":false,"reason":"desempate"}'; end if;
+    if elegida is null and cardinality(primeras)>1 then
+      return jsonb_build_object('status',409,'ok',false,'reason','empate','votos',mejor,'empatadas',(select jsonb_agg(jsonb_build_object(
+        'id',obra,'titulo',titulo) order by obra) from public.acciones_visibles(p_restaurant,accion) where obra=any(primeras))); end if;
+    insert into public.accion_popular(restaurant_id,accion_id,obra,votos,total,motivo,fecha,actor)
+      values(p_restaurant,accion,coalesce(elegida,primeras[1]),mejor,suma,d->>'motivo',clock_timestamp(),p_user);
+  end if;
+  return '{"status":200,"ok":true}';
+end $$;
+revoke all on function public.acciones_obra_borrada(uuid,uuid),public.acciones_obra_preparar(uuid,uuid,uuid,integer),
+  public.acciones_obra_mia(uuid,uuid,uuid),public.acciones_obra_retirar(uuid,uuid,uuid,uuid),public.acciones_apoyar(uuid,uuid,uuid,uuid),
+  public.acciones_galeria(uuid,uuid,integer),public.acciones_obras(uuid,uuid,jsonb,jsonb),
+  public.acciones_obra_revisar(uuid,uuid,jsonb,jsonb),public.acciones_popular(uuid,uuid,jsonb,jsonb) from public,anon,authenticated;
+grant execute on function public.acciones_obra_borrada(uuid,uuid),public.acciones_obra_preparar(uuid,uuid,uuid,integer),
+  public.acciones_obra_mia(uuid,uuid,uuid),public.acciones_obra_retirar(uuid,uuid,uuid,uuid),public.acciones_apoyar(uuid,uuid,uuid,uuid),
+  public.acciones_galeria(uuid,uuid,integer),public.acciones_obras(uuid,uuid,jsonb,jsonb),
+  public.acciones_obra_revisar(uuid,uuid,jsonb,jsonb),public.acciones_popular(uuid,uuid,jsonb,jsonb) to service_role;
+
 -- AR11 · Un voto por persona y candidatura. No se corrige ni se borra. El orden de `notas` es el de los criterios.
 create table public.accion_votos(
   restaurant_id uuid not null, accion_id uuid not null, entrada uuid not null, jurado uuid not null,
@@ -212,7 +473,7 @@ create function public.acciones_puntos(r uuid,a uuid)
 returns table(entrada uuid,puntos integer,primero integer,votos integer) language sql stable set search_path='' as $$
   select e,coalesce(sum(p.peso*v.notas[p.n]),0)::int,coalesce(sum(v.notas[1]) filter(where p.n=1),0)::int,count(distinct v.jurado)::int
   from public.accion_cierres c join public.accion_versiones x using(restaurant_id,accion_id,revision)
-  cross join unnest(c.elegibles) e
+  cross join unnest(public.acciones_vivas(r,a)) e
   cross join lateral (select n::int n,(k->>'peso')::int peso from jsonb_array_elements(x.datos->'jurado'->'criterios') with ordinality q(k,n)) p
   left join public.accion_votos v on v.restaurant_id=r and v.accion_id=a and v.entrada=e
   where c.restaurant_id=r and c.accion_id=a group by e
@@ -234,7 +495,8 @@ create function public.acciones_acta(r uuid,a uuid) returns jsonb language sql s
     'unidades',(v.datos->>'unidades')::int,'suplentes',(v.datos->>'suplentes')::int,
     -- Antes del fallo solo se sabe quién ha terminado, no qué ha puntuado.
     'votacion',case when v.datos->>'tipo'='concurso' then (select jsonb_agg(jsonb_build_object('jurado',m,'hechos',
-      (select count(*) from public.accion_votos x where x.restaurant_id=r and x.accion_id=a and x.jurado=m::uuid)) order by m)
+      (select count(*) from public.accion_votos x where x.restaurant_id=r and x.accion_id=a and x.jurado=m::uuid and x.entrada=any(public.acciones_vivas(r,a))),
+      'total',cardinality(public.acciones_vivas(r,a))) order by m)
       from jsonb_array_elements_text(v.datos->'jurado'->'miembros') m) end,
     'resolucion',(select jsonb_build_object('metodo',metodo,'algoritmo',algoritmo,'fecha',fecha,'actor',actor,'detalle',detalle,
       'titulares',(select jsonb_agg(ficha order by n) from fichas where not reserva),
@@ -382,9 +644,6 @@ revoke all on public.accion_entregas,public.accion_entrega_eventos from public,a
 create trigger accion_entrega_evento_fijo before update on public.accion_entrega_eventos
   for each row execute function public.acciones_inmutable();
 
-create function public.acciones_referencia(entrada uuid) returns text language sql immutable set search_path='' as $$
-  select upper(left(entrada::text,8))
-$$;
 -- Premios de una resolución de AR09 o AR11. El plazo de reclamación empieza al adjudicar.
 create function public.acciones_adjudicar(r uuid,a uuid,p_actor uuid) returns void language sql set search_path='' as $$
   insert into public.accion_entregas(restaurant_id,accion_id,plaza,entrada,limite)
@@ -446,7 +705,8 @@ begin
       select x,make_interval(hours=>(v.datos->>'plazoHoras')::int) into siguiente,plazo
         from public.accion_resoluciones s join public.accion_cierres c using(restaurant_id,accion_id)
         join public.accion_versiones v using(restaurant_id,accion_id,revision), unnest(s.reservas) with ordinality t(x,n)
-        where s.restaurant_id=p_restaurant and s.accion_id=accion and not exists(select from public.accion_entrega_eventos h
+        where s.restaurant_id=p_restaurant and s.accion_id=accion and x=any(public.acciones_vivas(p_restaurant,accion))
+          and not exists(select from public.accion_entrega_eventos h
           where h.restaurant_id=p_restaurant and h.accion_id=accion and h.entrada=x) order by n limit 1;
       update public.accion_entregas set entrada=siguiente,codigo=null,vence=null,
         estado=case when siguiente is null then 'sin_adjudicar' else 'adjudicada' end,
@@ -552,8 +812,8 @@ declare
   salida jsonb;
 begin
   with mesas as (
-    select a.id,a.location_id,a.titulo,a.revision,c.elegibles,v.datos,(select count(*) from public.accion_votos x
-      where x.restaurant_id=p_restaurant and x.accion_id=a.id and x.jurado=p_user) hechos
+    select a.id,a.location_id,a.titulo,a.revision,public.acciones_vivas(p_restaurant,a.id) elegibles,v.datos,(select count(*) from public.accion_votos x
+      where x.restaurant_id=p_restaurant and x.accion_id=a.id and x.jurado=p_user and x.entrada=any(public.acciones_vivas(p_restaurant,a.id))) hechos
     from public.acciones a join public.accion_cierres c on (c.restaurant_id,c.accion_id)=(a.restaurant_id,a.id)
     join public.accion_versiones v on (v.restaurant_id,v.accion_id,v.revision)=(c.restaurant_id,c.accion_id,c.revision)
     where a.restaurant_id=p_restaurant and a.tipo='concurso' and a.estado in ('programada','activa')
@@ -567,6 +827,8 @@ begin
       'criterios',m.datos->'jurado'->'criterios','indicaciones',m.datos->>'criterios',
       'siguiente',case when cardinality(m.elegibles)>p_desde+25 then p_desde+25 end,
       'candidaturas',(select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'referencia',public.acciones_referencia(e.id),'respuesta',e.respuesta,
+          'ruta',(select o.ruta from public.accion_entradas y join public.accion_obras o on (o.restaurant_id,o.accion_id,o.id)=(y.restaurant_id,y.accion_id,y.obra)
+            where y.restaurant_id=p_restaurant and y.accion_id=m.id and y.id=e.id),
           'voto',(select jsonb_build_object('notas',x.notas,'motivo',x.motivo) from public.accion_votos x
             where x.restaurant_id=p_restaurant and x.accion_id=m.id and x.entrada=e.id and x.jurado=p_user)) order by u.n),'[]')
         from unnest(m.elegibles) with ordinality u(id,n) join public.accion_revision e
@@ -597,7 +859,7 @@ begin
     or coalesce(roles->>a.location_id,roles->>'*') is null then return '{"status":403,"ok":false,"reason":"jurado"}'; end if;
   if a.revision is distinct from (p_input->>'revision')::int then return '{"status":409,"ok":false,"reason":"revision"}'; end if;
   if a.estado not in ('programada','activa') then return '{"status":409,"ok":false,"reason":"estado"}'; end if;
-  if not elegida=any(c.elegibles) or cardinality(valores)<>jsonb_array_length(config->'criterios') then
+  if not elegida=any(public.acciones_vivas(p_restaurant,a.id)) or cardinality(valores)<>jsonb_array_length(config->'criterios') then
     return '{"status":422,"ok":false,"reason":"voto"}'; end if;
   select * into previo from public.accion_votos where restaurant_id=p_restaurant and accion_id=a.id and entrada=elegida and jurado=p_user;
   if not found then
@@ -623,7 +885,7 @@ declare
   rechazo jsonb:=public.acciones_gestion(p_restaurant,p_user,p_sites,p_input);
   instante timestamptz:=clock_timestamp();
   d jsonb; jurados integer; unidades integer; plazas integer; faltan integer;
-  empatadas uuid[]; decision uuid[]; orden uuid[];
+  empatadas uuid[]; decision uuid[]; orden uuid[]; vivas uuid[];
 begin
   if rechazo is not null then return rechazo; end if;
   select * into a from public.acciones where restaurant_id=p_restaurant and id=(p_input->>'accionId')::uuid;
@@ -637,10 +899,12 @@ begin
   jurados:=jsonb_array_length(d->'jurado'->'miembros');
   unidades:=(d->>'unidades')::int;
   plazas:=unidades+(d->>'suplentes')::int;
-  if cardinality(c.elegibles)<plazas then
-    return jsonb_build_object('status',409,'ok',false,'reason','cupo_insuficiente','disponibles',cardinality(c.elegibles),
+  vivas:=public.acciones_vivas(p_restaurant,a.id);
+  if cardinality(vivas)<plazas then
+    return jsonb_build_object('status',409,'ok',false,'reason','cupo_insuficiente','disponibles',cardinality(vivas),
       'unidades',unidades,'suplentes',plazas-unidades); end if;
-  select jurados*cardinality(c.elegibles)-count(*) into faltan from public.accion_votos where restaurant_id=p_restaurant and accion_id=a.id;
+  select jurados*cardinality(vivas)-count(*) into faltan from public.accion_votos
+    where restaurant_id=p_restaurant and accion_id=a.id and entrada=any(vivas);
   if jurados is null or faltan<>0 then return jsonb_build_object('status',409,'ok',false,'reason','votos','faltan',faltan); end if;
   select coalesce(array_agg(entrada order by puesto,entrada),'{}') into empatadas from (
     select entrada,rank() over(order by puntos desc,primero desc) puesto,count(*) over(partition by puntos,primero) iguales
@@ -736,6 +1000,8 @@ begin
     instante:=clock_timestamp();
     if oper in ('entradas','moderar','importar') then
       if a.tipo='promo' or a.estado not in ('activa','programada') then return conflicto; end if;
+      -- Las fotos se revisan con su imagen y sus derechos a la vista, en acciones_obra_revisar.
+      if a.datos->>'formato'='foto' and oper<>'entradas' then return '{"status":409,"ok":false,"reason":"formato"}'; end if;
       if oper<>'entradas' and exists(select from public.accion_cierres where restaurant_id=p_restaurant and accion_id=a.id)
         then return '{"status":409,"ok":false,"reason":"cerrada"}'; end if;
       if oper='entradas' then

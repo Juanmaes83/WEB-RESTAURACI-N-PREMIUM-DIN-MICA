@@ -2,6 +2,7 @@
 import {validTimezone,localParts} from './locations.mjs';
 import {validarFicha} from './acciones-ficha.mjs';
 import {validarJurado} from './acciones-jurado.mjs';
+import {validarFormato} from './acciones-imagen.mjs';
 import {codeOf} from './promotions.mjs';
 
 export const tipos=['promo','sorteo','concurso'];
@@ -44,6 +45,11 @@ export function validarAccion(datos,ahora,{activar=false,promos=[]}={}){
   if(tipo==='concurso'){
     a.jurado=validarJurado(datos.jurado,activar);
     if(!a.jurado)return fail('jurado');
+    const formato=validarFormato(datos);
+    if(!formato)return fail('formato');
+    Object.assign(a,formato);
+    // Sin ficha pública no hay dónde subir ni aceptar los derechos.
+    if(activar&&a.formato&&!datos.ficha)return fail('ficha');
   }
   if(datos.ficha!=null){
     if(typeof datos.ficha!=='object'||Array.isArray(datos.ficha))return fail('ficha');
