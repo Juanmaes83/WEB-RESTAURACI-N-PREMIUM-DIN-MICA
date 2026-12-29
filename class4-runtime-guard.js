@@ -246,7 +246,24 @@ window.RestaurantLocal=Object.freeze({id(){
 
   /* CLASS 32 — Pedido. OFF no descarga nada; ON carga modelo + motor (la ficha y la
      bolsa); el panel de Studio sólo cuando se abre el Studio. */
+  /* C4 · la tienda tiene dos direcciones. ?tienda=ensayo, la de probar, como siempre. ?tienda=1, la de los clientes: DORMIDA,
+     el servidor decide para ESTE local (TIENDA_TEST en ensayo; en Producción, solo la lista). El pedido espera la respuesta
+     porque la ficha comprable de Class 32 se decide al cargar. Cualquier duda → la carta de siempre. */
+  const tiendaPide=new URLSearchParams(location.search).get('tienda');
+  let tiendaPromise=null;
+  const tiendaLista=()=>tiendaPromise??=(async()=>{
+    if(tiendaPide==='ensayo')return true;
+    if(tiendaPide!=='1'||window.top!==window)return false;
+    /* el local, igual que restaurant-cloud-preview.js: la dirección, el Studio con cuenta o la cookie del dominio propio */
+    const q=new URLSearchParams(location.search);let own='';try{own=document.cookie.match(/(?:^|;\s*)fs_local=([0-9a-f-]{36})(?:;|$)/i)?.[1]||''}catch{}
+    const id=[q.get('restaurantSite'),q.get('cloud')==='1'?q.get('restaurant'):own].find(v=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(v||''))||window.RestaurantLocal.id();
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:id,action:'tienda-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return false;
+    root.dataset.tienda='on';return true;
+  })().catch(()=>false);
   const loadOrder=()=>orderPromise??=(async()=>{
+    if(tiendaPide==='1')await tiendaLista();
     style('styles-v32.css','order-styles');
     await chain(['class32-order-model.js','class32-order-engine.js']);
   })().catch(e=>{orderPromise=null;root.dataset.order='error';console.error('[progressive] order',e)});
@@ -577,14 +594,15 @@ window.RestaurantLocal=Object.freeze({id(){
     style('commerce/styles-commerce.css','commerce-styles');
     await import('./commerce/storefront.mjs');
   })().catch(e=>{storefrontPromise=null;root.dataset.storefront='error';console.error('[progressive] storefront',e)});
-  if(new URLSearchParams(location.search).get('tienda')==='ensayo'&&window.top===window)loadStorefront();
+  if(tiendaPide==='ensayo'&&window.top===window)loadStorefront();
+  else if(tiendaPide==='1')tiendaLista().then(on=>{if(on)loadStorefront()});
 
   /* M04 · Alta desde la carta en el Studio normal (sin ?tienda=ensayo): DORMIDA. Al abrir el Studio pregunta al
      servidor; solo con M04_TEST (nunca en Producción) se descarga el bloque. Con ?tienda=ensayo lo monta la tienda.
      En localhost no se pregunta: ahí corren las pruebas estáticas, sin /api (evita un 404 en su consola). */
   let menuDraftPromise=null;
   const loadMenuDraftStudio=()=>menuDraftPromise??=(async()=>{
-    if(new URLSearchParams(location.search).get('tienda')==='ensayo')return;
+    if(await tiendaLista())return;
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
     const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'m04-status'})});   /* la ruta exige un UUID; el nulo, como en las páginas de ensayo */
     const d=await r.json().catch(()=>({}));
@@ -598,7 +616,7 @@ window.RestaurantLocal=Object.freeze({id(){
      Con ?tienda=ensayo lo monta la tienda. En localhost no se pregunta (pruebas estáticas, sin /api). */
   let configuratorStudioPromise=null;
   const loadConfiguratorStudio=()=>configuratorStudioPromise??=(async()=>{
-    if(new URLSearchParams(location.search).get('tienda')==='ensayo')return;
+    if(await tiendaLista())return;
     if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
     const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'configurador-status'})});
     const d=await r.json().catch(()=>({}));

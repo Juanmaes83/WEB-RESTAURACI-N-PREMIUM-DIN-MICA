@@ -10,14 +10,14 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 39 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 40 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
 | Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| 39 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| 40 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
@@ -25,7 +25,7 @@
 
 **Abierto ahora en GitHub:**
 
-- **#416, lo que se escribe en el Studio del ordenador se ve en la web (V16).** Cambia la web pública: espera el sí de Juan.
+- **C4, la tienda con su dirección, sin la palabra «ensayo».** Dormida con `TIENDA_TEST`. Ver [`TIENDA-DIRECCION.md`](TIENDA-DIRECCION.md).
 
 **¿Está bloqueado el proyecto? No.** Faltan cinco datos de Juan y ahora no puede darlos (29/12). Frenan la venta, no la construcción. El reparto completo está en el apartado 4.4.
 
@@ -62,7 +62,7 @@ En este orden. **[J]** lo hace Juan. **[C]** lo hace Claude. **[J→C]** Juan de
 | **V13** | Licencias: preguntar por escrito a GSAP si nuestro uso está permitido, y confirmar o cambiar las fotos de ejemplo de LÚMINA | J | Hay respuesta escrita |
 | **V14** | Copia y restauración de Producción, ensayada con el local piloto | J→C | Se recupera un local sin tocar a otro |
 | **V15** | Encender la cabecera propia de cada local. **Construida y dormida** (#415, 29/12): el enlace de un local sale del servidor con su nombre, sin nada de la muestra, y «Reservar» enseña su teléfono en vez de un formulario que no envía nada. Interruptor: `SITE_HEAD_ENABLED` | J→C | Con el sí de Juan, se comparte un enlace real por WhatsApp y salen su nombre y su foto |
-| **V16** | **Lo que el dueño escribía en el Studio del ordenador no salía en la web,** alérgenos incluidos. Encontrado y arreglado el 29/12 en #416. El Studio del móvil ya lo hacía bien | J dice sí | #416 está en `main` y Juan cambia un texto y lo ve en la web |
+| ~~**V16**~~ | **Hecho y en la web desde el 29/12 (#416), con el sí de Juan.** Lo que el dueño escribe en el Studio del ordenador sale en la web, alérgenos incluidos | J lo mira | Juan cambia un texto y lo ve en la web |
 
 **Qué se puede adelantar sin esperar:** en una Preview, V4 y V9. V6 y V14, con una base en memoria primero y en la de ensayo cuando se pueda llegar a ella (J3). Lo demás empieza por V1.
 
@@ -79,7 +79,7 @@ Por orden y de una en una.
 | ~~C1~~ | Ronda de reintentos y correo al dueño (TPV) | **Hecho el 29/12:** #411, en `main` | Apagada y sin programar. Programarla es P6 |
 | ~~C2~~ | Guardar las respuestas de Open Food Facts | **Hecho el 29/12:** #412, en `main` | Funciona cuando su tabla esté aplicada (P1). El contacto de empresa es J4 |
 | ~~C3~~ | Dominio propio de un local | **Hecho el 29/12:** #414, en `main` | Dormido. Falta probarlo con un dominio de verdad (R11) |
-| **C4** | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | Sin empezar | El cliente no ve esa palabra y todo sigue dormido |
+| **C4** | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | Construido y dormido (`TIENDA_TEST`). La portada aún no enlaza a la tienda: se decide con el primer local | El cliente no ve esa palabra y todo sigue dormido |
 | **C5** | Tarjeta de sellos, encima del libro de puntos que ya existe (`reward_moves`) | Sin empezar | El canje se comprueba en el servidor |
 | **C6** | Sorteo, ruleta y rasca y gana. El servidor sortea; el dibujo no decide nada | Sin empezar | Dormido. No se enciende sin la gestoría |
 | **C7** | Recordatorio de reserva y señal por no presentarse, con envío y cobro simulados | Reglas de la señal hechas. Falta el recordatorio | Cancelar una reserva quita su recordatorio |
@@ -122,7 +122,7 @@ Por orden y de una en una.
 
 | Claude puede seguir ya | Espera a Juan | Qué hace falta |
 |---|---|---|
-| C4 a C14, dormidas | Primera venta: V1, V7 a V10 | Nombre y dominio |
+| C5 a C14, dormidas | Primera venta: V1, V7 a V10 | Nombre y dominio |
 | V4 y V9, terminadas en una Preview | Publicar lo legal: V2, V3 | Titular, NIF, domicilio y contacto. Un abogado |
 | V6 y V14, ensayadas con una base en memoria | Probar en un local: V5 y casi todo el apartado 5 | Un local piloto |
 | Manual de una página para el local (V11) | Conector del TPV: J1 | Qué TPV y qué versión usan los dos locales |
@@ -190,7 +190,7 @@ Son las 70 fichas de [`AUDITORIA-PILOTO.md`](AUDITORIA-PILOTO.md), del 17/12. Mu
 
 **V1 nombre → V2 y V3 legal → V5 local piloto → V6 publicar y retirar → V4 y V9 web comercial → V7 y V8 cobrar → módulos de uno en uno.**
 
-Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C4 a C14 y prepara V4 y V9 en una Preview. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
+Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C5 a C14 y prepara V4 y V9 en una Preview. **Lo que hoy retrasa la primera venta no es código: son V1, V2, V5 y J1.**
 
 ## 9. Reglas
 
@@ -213,7 +213,7 @@ Mientras Juan resuelve V1, V2, V5 y J1, Claude sigue con C4 a C14 y prepara V4 y
 1. Abrir `main` al día y leer este documento.
 2. Mirar en GitHub las PR abiertas.
 3. Decir a Juan en diez líneas cómo está todo.
-4. Seguir por C4 y el resto del apartado 4.1.
+4. Seguir por C5 y el resto del apartado 4.1.
 
 | Si necesitas… | Anexo |
 |---|---|
@@ -233,6 +233,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 29/12 | #416 (`39d976ac`), los textos del Studio del ordenador se ven en la web (V16), con el sí de Juan; y #417 (`089cc734`), este documento | 12:04 UTC, versión `39d976ac`: lista, la portada responde y lleva el código nuevo. Ningún interruptor aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | #415 (`58ece50c`), la web de cada local con su nombre, dormida | 11:50 UTC, versión `58ece50c`: lista y responde. La ruta nueva contesta 405, así que V15 está dormida. La web no se ha recorrido |
 | 29/12 | #414 (`695c197e`), dominio propio de un local, dormido | 11:41 UTC, versión `695c197e`: lista y responde. Ni `MODULES_BY_RESTAURANT` ni `SITE_HOSTS_ENABLED` aparecen entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
 | 29/12 | #413 (`4ab4a167`), este documento; #411 (`04d2944d`), la ronda del TPV; y #412 (`41101218`), guardar las respuestas de Open Food Facts. Las tres con todas sus comprobaciones en verde | 11:28 UTC, versión `41101218`: la portada responde. `MODULES_BY_RESTAURANT` no aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |
