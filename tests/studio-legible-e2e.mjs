@@ -14,7 +14,7 @@ async function abre({legible=true,orden=true,w=1440,h=900,ingles=false}={}){
   await p.goto(HOST+'/');await p.waitForFunction(()=>window.RestaurantStudioConfig?.get&&!!document.getElementById('undo-btn')?.onclick,null,{timeout:45000});
   await p.evaluate(()=>document.querySelector('.studio-open').click());
   /* en localhost el producto no pregunta: en el motor de Safari se cargan los mismos ficheros a mano */
-  if(SAFARI)for(const f of ['dos-idiomas.js','accesos-datos.js','accesos-studio.js',...(orden?['studio-orden-datos.js','studio-orden.js']:[]),...(legible?['studio-legible.js']:[])])await p.addScriptTag({url:HOST+'/'+f});
+  if(SAFARI)for(const f of ['dos-idiomas.js','accesos-datos.js','accesos-studio.js',...(orden?['studio-orden-datos.js','studio-orden.js']:[]),'entrada-cuerda-web.js',...(legible?['studio-legible.js']:[])])await p.addScriptTag({url:HOST+'/'+f});
   await p.waitForFunction(k=>document.documentElement.dataset[k[0]]===k[1],orden?['studioOrden','listo']:['accesosStudio','ready'],{timeout:30000});if(legible)await p.waitForFunction(()=>window.RestaurantStudioLegible,null,{timeout:30000});
   await p.waitForFunction(()=>{const n=document.querySelectorAll('#studio .studio-nav [data-panel]').length,w=window;if(w.__n!==n){w.__n=n;w.__t=Date.now()}return n>45&&Date.now()-w.__t>1200},null,{timeout:60000,polling:100});return p;
 }
