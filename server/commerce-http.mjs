@@ -24,6 +24,7 @@ import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {sellosService,sellosStatus} from './sellos.mjs';
+import {accesos} from './accesos.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
 import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
@@ -96,6 +97,8 @@ export async function quotes(req,res){
     if(p.body.action==='caja-status')return send(res,await cajaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
     if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
+    /* Todo conectado (29/12): qué servicios tiene listos este local. ACCESOS_TEST, nunca en Producción sin la lista */
+    if(p.body.action==='accesos-status')return send(res,await accesos({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='sellos-status')return send(res,await sellosStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='carne-status')return send(res,await carneStatus({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     if(p.body.action==='insights-status')return send(res,{status:200,ok:true,enabled:insightsEnabled(process.env,p.body.restaurantId)});

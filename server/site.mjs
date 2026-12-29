@@ -3,6 +3,7 @@
    Solo la última versión publicada (site_publication); las fotos del bucket privado se sirven con URLs firmadas
    de 1 hora y solo si pertenecen a ese restaurante. */
 import {moduleOn} from './encendido.mjs';
+import {accesosEnabled} from './accesos.mjs';
 import {groups} from '../kitchen-review.mjs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
@@ -44,6 +45,7 @@ export function siteService({rpc,sign=async()=>({}),reviews}){
     const config=projectModel.toRuntime(p.snapshot).config||{};
     const media=await sign(mediaRefs(config,p.projectId)).catch(()=>({}));
     const result={status:200,ok:true,projectId:p.projectId,version:p.version,snapshot:sinInternos(p.snapshot),media};   /* existencias y lotes son de la casa */
+    if(accesosEnabled(process.env,restaurantId))result.accesos=true;   /* la web no pregunta nada más si está dormido */
     if((reviews??moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',restaurantId))&&UUID.test(p.projectId)&&Number.isSafeInteger(p.version)&&p.version>0){
       result.kitchen=[];
       try{
