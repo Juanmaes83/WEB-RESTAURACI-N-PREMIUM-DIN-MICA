@@ -1,7 +1,7 @@
 import {codigoValido} from './acciones-referidos.mjs';
 // AR06 · Las etiquetas describen el enlace, nunca identifican al visitante.
 export const fuentes=['instagram','facebook','whatsapp','tiktok','google','youtube','mesa','web'];
-export const contenidos=['anuncio','aviso','recordatorio','resultado','qr','invitacion'];
+export const contenidos=['anuncio','aviso','recordatorio','resultado','qr','invitacion','respuesta'];
 const slugValido=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const identificador=x=>typeof x==='string'&&slugValido.test(x);
 function etiqueta(valor,permitidas){

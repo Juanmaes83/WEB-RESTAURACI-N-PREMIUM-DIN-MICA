@@ -1,6 +1,8 @@
 // AR08 · La identidad externa siempre pertenece a una fuente. No se usa IP.
 const id=/^[\w.:-]{1,100}$/;
 const clean=s=>s.normalize('NFC').toLowerCase();
+// Palabras completas: «Escenario» no contiene «cena».
+export const palabrasDe=t=>typeof t==='string'?clean(t).match(/[\p{L}\p{M}\p{N}_]+/gu)||[]:[];
 const check=b=>{if(!b)throw Error('datos')};
 const fields=['source','postId','commentId','authorId','occurredAt','text'];
 export function leerCSV(csv){
@@ -50,7 +52,7 @@ export function evaluarEntradas(filas,accion,reglas,ahora=Date.now()){
     const time=Date.parse(occurredAt);
     check(/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d{1,3})?)?(Z|[+-]\d\d:\d\d)$/.test(occurredAt)&&
       Number.isFinite(time)&&time<=ahora&&new Date(occurredAt.slice(0,10)).toISOString().startsWith(occurredAt.slice(0,10)));
-    const words=clean(text).match(/[\p{L}\p{M}\p{N}_]+/gu)||[];
+    const words=palabrasDe(text);
     const tags=new Set([...clean(text).matchAll(/(?:^|[^\p{L}\p{N}_.@])@([\w.]+)/gu)].map(m=>m[1].replace(/\.+$/,'' )).filter(Boolean));
     tags.delete(clean(alias.replace(/^@/,'')));tags.delete(clean(authorId));
     let estado='valida';

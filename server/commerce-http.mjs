@@ -298,7 +298,7 @@ export async function orders(req,res){
     try{
       const {accionesStudio}=await import('./acciones.mjs');
       const user=await userResolver(req.headers.authorization);
-      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId),referidosOn:referidosOn(p.body.restaurantId),juegoOn:juegoOn(p.body.restaurantId),fuentesOn:moduleOn('ACCIONES_FUENTES_TEST',p.body.restaurantId),almacen:await almacenDe(p.body.restaurantId)}));
+      return send(res,await accionesStudio({...p,user,fichaOn:fichaOn(p.body.restaurantId),referidosOn:referidosOn(p.body.restaurantId),juegoOn:juegoOn(p.body.restaurantId),fuentesOn:moduleOn('ACCIONES_FUENTES_TEST',p.body.restaurantId),mensajesOn:moduleOn('ACCIONES_MENSAJES_TEST',p.body.restaurantId),base:'https://'+String(req.headers.host||'ensayo.invalid').replace(/[^\w.:-]/g,''),almacen:await almacenDe(p.body.restaurantId)}));
     }catch{return send(res,{status:503,ok:false,reason:'retry'})}
   }
   if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
