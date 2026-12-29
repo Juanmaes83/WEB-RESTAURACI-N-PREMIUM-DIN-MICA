@@ -24,7 +24,7 @@ import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
 import {carneStatus} from './carne.mjs';
 import {insightsService,insightsEnabled} from './insights.mjs';
-import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher} from './movil.mjs';
+import {movilService,movilEnabled,bodegaMovilEnabled,uploadSigner,publisher,savedLookup} from './movil.mjs';
 import {celebraciones,celebracionesEnabled,ACTIONS as CELEBRACIONES} from './celebraciones.mjs';
 
 const env=k=>process.env[k];
@@ -322,7 +322,7 @@ export async function kitchen(req,res){
     if(String(p.body.action||'').startsWith('movil-')){
       if(!movilEnabled(process.env,p.body.restaurantId))return send(res,{status:404,ok:false,reason:'movil'});
       const url=serverSupabaseUrl(),b=p.body;
-      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),awake:id=>movilEnabled(process.env,id),
+      return send(res,await movilService({rpc:p.rpc,restaurantId:b.restaurantId,sign:signerFactory(),signUpload:uploadFactory(),publish:publishFactory(url),cellar:bodegaMovilEnabled(process.env,p.body.restaurantId),lookup:savedLookup({rpc:p.rpc}),awake:id=>movilEnabled(process.env,id),
         team:(u,x)=>kitchenService({rpc:p.rpc,restaurantId:b.restaurantId,sites:[]}).team(u,x)}).handle(user,req.headers.authorization,b));
     }
     /* M12 · «Probar respuestas» (26/12): solo el dueño, solo con ATENCION_RESPUESTAS_TEST=1 y nunca en Producción.
@@ -379,7 +379,7 @@ export async function kitchen(req,res){
    · con cabecera X-Signature y ?restaurant=<id>: aviso firmado del TPV o del sistema de reservas del local;
    · con sesión del DUEÑO: {restaurantId, action:'status'|'connect'|'reconcile', ...}. */
 import {posService,weekEnabled,pairsEnabled} from './pos.mjs';
-import {posOutService,outEnabled,afterPayment} from './pos-out.mjs';
+import {posOutService,outEnabled,afterPayment,round,roundKey,alertMail} from './pos-out.mjs';
 import {customersService,clubJoinService,clubJoinEnabled} from './customers.mjs';
 import {placesClient} from './places.mjs';
 import {verifySquare,toLedgerEvent} from './square.mjs';
@@ -392,7 +392,17 @@ export let placesFetch=(...a)=>globalThis.fetch(...a);
 export const setPlacesFetch=f=>{placesFetch=f};
 import {trackingService} from './tracking.mjs';
 const MAX_POS=64*1024;
+export let ownerMail=()=>resendClient({apiKey:env('RESEND_API_KEY'),from:env('RESEND_FROM')});
+export const setOwnerMail=f=>{ownerMail=f};
 export async function pos(req,res){
+  /* la ronda del envío al TPV: GET /api/pos?ronda=1 con la clave del proceso programado (CRON_SECRET, 32 o más). Hoy nadie la llama */
+  if(req.method==='GET'&&new URL(req.url||'/','http://x').searchParams.get('ronda')==='1'){
+    if(!roundKey(req.headers.authorization,env('CRON_SECRET')))return send(res,{status:404,ok:false,reason:'method'});
+    const g=gate();if(g)return send(res,{status:503,ok:false,reason:g});
+    const rpc=rpcFactory();if(!rpc)return send(res,{status:503,ok:false,reason:'almacenamiento no configurado'});
+    const mail=a=>a.email?ownerMail()({to:a.email,...alertMail(a,env('PUBLIC_BASE_URL'))}):{ok:false};
+    try{return send(res,await round({rpc,mail:async a=>mail(a)}))}catch{return send(res,{status:502,ok:false,reason:'retry'})}
+  }
   if(req.method!=='POST')return send(res,{status:405,ok:false,reason:'method'});
   /* Square (sandbox): POST /api/pos?restaurant=<id>&x-vercel-protection-bypass=… con su propia firma */
   const sqSig=req.headers['x-square-hmacsha256-signature'];

@@ -1,5 +1,7 @@
 # Lista para salir a vender (23/12/2026) · legal, Stripe real, nombre y dominio, WhatsApp y local piloto
 
+> **Anexo.** Lo que falta hoy está solo en [`DOCUMENTO-UNICO.md`](DOCUMENTO-UNICO.md).
+
 Son los bloqueantes para vender. **Ninguno se ejecuta sin Juan:** piden datos del titular, dinero, cuentas a su nombre o Producción. Claude prepara y, con la orden de Juan, aplica la parte técnica.
 
 En cada punto: **[J]** lo hace Juan; **[C]** lo hace Claude con la orden de Juan; **[J+C]** lo hacen los dos.

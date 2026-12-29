@@ -58,6 +58,21 @@ La bodega admite 300. Con 24 o menos la estantería es la de siempre. Con más, 
 - A Open Food Facts solo viaja el número del código, desde nuestro servidor. Ni el local, ni la persona, ni la foto.
 - La foto de la etiqueta no se guarda. La botella se ve con la imagen de la biblioteca de su tipo.
 
+## No se pregunta dos veces (29/12)
+
+Open Food Facts deja leer **15 productos por minuto** a cada servidor, y avisa de que puede bloquear a quien se pase. Ese límite lo comparten todos los locales de Food Studio. Leído en [su documentación](https://openfoodfacts.github.io/openfoodfacts-server/api/) a través del buscador, el 29/12/2026.
+
+- **Lo que ya contestó se guarda**, común a todos los locales. Una segunda lectura del mismo código no sale a la red.
+- Lo encontrado vale 180 días. Lo que no estaba, 3 días: ese catálogo lo rellena la gente y la botella puede aparecer.
+- **Como mucho 12 salidas por minuto** entre todos. Si no hay sitio, el móvil dice «El catálogo no contesta ahora» y se sigue con la foto o a mano.
+- Si el catálogo se cae, sirve la respuesta antigua. Un fallo de red nunca se guarda como «no está».
+- Se guarda el producto, no quién preguntó: ni el local, ni la persona.
+- **Contacto:** piden un correo en cada consulta. Se pone en la variable `OFF_CONTACT`. **Falta que Juan diga cuál.** Sin ella, funciona igual y se va solo con el nombre.
+
+La tabla está en `supabase/candidates/product_lookups.sql`, **sin aplicar en ninguna base**. Sin ella se pregunta fuera cada vez, como hasta ahora, y sin tope.
+
+Sin probar: el servicio real, y dos móviles a la vez contra una base de verdad (hay un cerrojo, pero la base de las pruebas atiende de uno en uno). Las direcciones de salida de Vercel pueden ser compartidas con otras empresas: el límite podría gastarlo otro.
+
 ## Las piedras
 
 | Piedra | Licencia | Qué se toma | Qué se hace mejor |
@@ -97,6 +112,7 @@ Con códigos **dibujados** (28/12, Chromium): se leen limpios, curvados, muy cur
 `studio-movil-bodega.mjs` (pantallas) · `studio-movil-traer.mjs` (traer la lista) · `commerce/hoja.mjs` (Excel y CSV) · `commerce/bodega-lista.mjs` (de hoja o carta a vinos) · `studio-movil-lector.mjs` (cámara y lectores) · `commerce/botella.mjs` (de código o etiqueta a sugerencia) · `studio-movil-datos.js` (reglas) · `server/movil.mjs` (permisos y catálogo). No hay base de datos nueva.
 
 - `node tests/bodega-movil.mjs`: 22 comprobaciones de reglas, Excel, CSV, carta, servidor y cola.
+- `node tests/bodega-movil-pg.mjs`: 11 del catálogo guardado. Cuentan las salidas a la red.
 - `node tests/bodega-movil-e2e.mjs [parte]`: 33 de pantalla, con el lector de códigos de verdad y una cámara de mentira. `MOTOR=webkit` para Safari.
 - `node tests/class36-cellar-e2e.mjs`: la estantería, con 61 vinos en cuatro tamaños de pantalla.
 - `node tests/site-public-pg.mjs`: lo de la casa no sale en la web publicada.

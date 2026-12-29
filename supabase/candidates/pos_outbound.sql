@@ -10,6 +10,8 @@ create table public.pos_out_settings (
   enabled boolean not null default false,
   adapter text not null check (adapter ~ '^[a-z0-9-]{1,40}$'),
   since timestamptz not null default now(),
+  checked_at timestamptz,                         -- última ronda: se atiende primero a quien lleva más sin mirar
+  alerted_at timestamptz,                         -- último correo al dueño
   updated_at timestamptz not null default now()
 );
 
@@ -30,6 +32,7 @@ create table public.pos_out (
   external_id text,
   reason text,
   detail jsonb not null default '{}',
+  alerted_at timestamptz,                         -- ya se avisó al dueño de este problema
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (order_id, adapter, kind, seq)
@@ -131,7 +134,8 @@ begin
   if p_status not in ('sent','retry','doubt','blocked','stopped') then raise exception 'estado'; end if;
   update public.pos_out set status = p_status, external_id = coalesce(p_external, external_id), reason = p_reason, detail = coalesce(p_detail, '{}'),
       uncertain = case when p_status in ('sent','blocked') then false else uncertain or p_status = 'doubt' or coalesce((p_detail->>'uncertain')::boolean, false) end,
-      next_at = now() + make_interval(secs => coalesce(p_wait, 0)), lease_until = null, updated_at = now()
+      next_at = now() + make_interval(secs => coalesce(p_wait, 0)), lease_until = null, updated_at = now(),
+      alerted_at = case when p_status in ('doubt','blocked','stopped') then null else alerted_at end
     where id = p_id and token = p_token and (status = 'sending' or (status = 'doubt' and p_status = 'sent'));
   if not found then return false; end if;
   insert into public.pos_out_log (out_id, what, extra) values (p_id, p_status, jsonb_strip_nulls(jsonb_build_object('external', p_external, 'reason', p_reason)));
@@ -145,7 +149,7 @@ begin
   if p_action not in ('again','done') then return false; end if;
   update public.pos_out set status = case when p_action = 'done' then 'manual' else 'pending' end, uncertain = false, token = null,
       external_id = case when p_action = 'done' then nullif(left(trim(coalesce(p_external, '')), 80), '') else external_id end,
-      reason = null, detail = '{}', attempts = 0, next_at = now(), updated_at = now(),
+      reason = null, detail = '{}', attempts = 0, next_at = now(), updated_at = now(), alerted_at = null,
       created_at = case when p_action = 'again' then now() else created_at end
     where id = p_id and restaurant_id = p_restaurant and status in ('doubt','blocked','stopped');
   if not found then return false; end if;
@@ -160,6 +164,42 @@ returns integer language sql security definer set search_path = '' as $$
     where restaurant_id = p_restaurant and status = 'blocked' and reason = 'codes' returning id),
   l as (insert into public.pos_out_log (out_id, what) select id, 'unblocked' from u)
   select count(*)::integer from u
+$$;
+
+-- la ronda: el siguiente local con el envío encendido, o nulo. De uno en uno: si la ronda se corta, los demás van primero
+-- en la siguiente. Dos rondas a la vez no cogen el mismo. p_only: los que admite el servidor (nulo = todos)
+create function public.pos_out_round(p_only jsonb default null)
+returns uuid language sql security definer set search_path = '' as $$
+  update public.pos_out_settings set checked_at = now() where restaurant_id = (
+    select restaurant_id from public.pos_out_settings where enabled and (coalesce(jsonb_typeof(p_only), 'null') = 'null' or p_only ? restaurant_id::text)
+      and (checked_at is null or checked_at < now() - interval '2 minutes')
+    order by checked_at nulls first, restaurant_id limit 1 for update skip locked)
+  returning restaurant_id
+$$;
+
+-- aviso al dueño: lo que necesita a una persona, o espera demasiado, y aún no se ha avisado. Como mucho un correo por hora
+create function public.pos_out_alert_claim(p_restaurant uuid, p_late integer default 1800)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare s public.pos_out_settings; stamp timestamptz := clock_timestamp(); items jsonb;
+begin
+  select * into s from public.pos_out_settings where restaurant_id = p_restaurant and enabled for update;
+  if not found or s.alerted_at > now() - interval '1 hour' then return null; end if;
+  with u as (update public.pos_out x set alerted_at = stamp where x.restaurant_id = p_restaurant and x.adapter = s.adapter and x.alerted_at is null
+      and (x.status in ('doubt','blocked','stopped') or (x.status in ('pending','retry','sending') and x.created_at < now() - make_interval(secs => p_late)))
+      returning x.id, x.order_id, x.kind, x.amount_minor, x.status)
+  select jsonb_agg(jsonb_build_object('ref', o.ref, 'kind', u.kind, 'amountMinor', u.amount_minor, 'waiting', u.status in ('pending','retry','sending')) order by u.id)
+    into items from u join public.orders o on o.id = u.order_id;
+  if items is null then return null; end if;
+  update public.pos_out_settings set alerted_at = stamp where restaurant_id = p_restaurant;
+  return (select jsonb_build_object('email', a.email, 'name', p.name, 'items', items, 'stamp', stamp)
+    from public.restaurant_projects p left join auth.users a on a.id = p.owner_id where p.id = p_restaurant);
+end $$;
+
+-- el correo no salió: la próxima ronda vuelve a avisar de lo mismo
+create function public.pos_out_alert_undo(p_restaurant uuid, p_stamp timestamptz)
+returns void language sql security definer set search_path = '' as $$
+  update public.pos_out set alerted_at = null where restaurant_id = p_restaurant and alerted_at = p_stamp;
+  update public.pos_out_settings set alerted_at = null where restaurant_id = p_restaurant and alerted_at = p_stamp;
 $$;
 
 create function public.pos_out_list(p_restaurant uuid)
@@ -183,7 +223,8 @@ $$;
 
 do $$ declare f text; begin
   foreach f in array array['pos_out_state(uuid)','pos_out_configure(uuid,boolean,text)','pos_out_target(text)','pos_out_sync(uuid)','pos_out_claim(uuid,integer)',
-    'pos_out_finish(bigint,uuid,text,text,text,jsonb,integer)','pos_out_resolve(uuid,bigint,text,text,uuid)','pos_out_unblock(uuid)','pos_out_list(uuid)'] loop
+    'pos_out_finish(bigint,uuid,text,text,text,jsonb,integer)','pos_out_resolve(uuid,bigint,text,text,uuid)','pos_out_unblock(uuid)','pos_out_list(uuid)',
+    'pos_out_round(jsonb)','pos_out_alert_claim(uuid,integer)','pos_out_alert_undo(uuid,timestamptz)'] loop
     execute format('revoke all on function public.%s from public, anon, authenticated', f);
     execute format('grant execute on function public.%s to service_role', f);
   end loop;
