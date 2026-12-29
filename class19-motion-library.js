@@ -143,7 +143,7 @@
      creating a second control or a second Project State. */
   function ensureSelectorOptions(){
     const s=select();if(!s)return false;
-    const full=optionFor(FULL_PIZZA_VALUE);if(full)full.textContent='Full Pizza Rotator · Engine';
+    const full=optionFor(FULL_PIZZA_VALUE);/* se llama cinco veces por segundo hasta abrir «Movimiento»: solo se escribe si hace falta */if(full&&(window.RestaurantStudioPalabras?.original(full)??full.textContent)!=='Full Pizza Rotator · Engine')full.textContent='Full Pizza Rotator · Engine';
     if(!optionFor(RADIAL_VALUE)){
       const o=document.createElement('option');o.value=RADIAL_VALUE;o.textContent='Circular Dish Rotator · Radial';
       if(full?.nextSibling)s.insertBefore(o,full.nextSibling);else s.appendChild(o);

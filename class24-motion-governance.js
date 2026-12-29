@@ -126,14 +126,15 @@
 
   function improveCopy(){
     const lib=$('.ml-library');if(!lib)return;
+    const dice=n=>window.RestaurantStudioPalabras?.original(n)??n.textContent; /* con «Studio en claro», lo escrito aquí se lee de otra manera */
     const eyebrow=$('.ml-head .eyebrow',lib);
-    if(eyebrow&&eyebrow.textContent!=='Motion Studio')eyebrow.textContent='Motion Studio';
+    if(eyebrow&&dice(eyebrow)!=='Motion Studio')eyebrow.textContent='Motion Studio';
     const title=$('.ml-head h3',lib);
-    if(title?.firstChild&&title.firstChild.textContent!=='Dirección de movimiento ')
+    if(title?.firstChild&&dice(title.firstChild)!=='Dirección de movimiento ')
       title.firstChild.textContent='Dirección de movimiento ';
     const lead=$('.ml-head .ml-lead',lib);
     const copy='Elige un motor para el producto. Después decide, por separado, si la página necesita una capa transversal como Scroll Traveler.';
-    if(lead&&lead.textContent!==copy)lead.textContent=copy;
+    if(lead&&dice(lead)!==copy)lead.textContent=copy;
   }
 
   function apply(){
