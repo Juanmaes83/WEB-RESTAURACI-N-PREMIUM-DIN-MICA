@@ -12,28 +12,23 @@ Para empezar desde otra cuenta, copia desde la línea de abajo hasta el final.
 
 Continúas el desarrollo de **Food Studio**, de Juan. Háblale en español y con frases cortas. Trabaja solo y en orden. Si algo se bloquea, anótalo aquí y sigue con lo siguiente.
 
-## 0. Dónde se quedó la última sesión (29/12, 00:00 UTC)
+## 0. Dónde se quedó la última sesión (29/12, 01:00 CET)
 
-Juan pidió guardar todo y seguir en otra ventana. Este es el orden.
+**Permiso de Juan del 29/12, 00:16.** Se trabaja en orden y se fusiona **dormido** en cuanto GitHub esté entero en verde, sin esperar su OK por pieza ni otra auditoría. No incluye encender Producción, sus datos, cobros, envíos ni migraciones. Las fusiones van de una en una. Lo que pide una decisión, fotos o derechos se anota y se salta. La cola, punto por punto, está en `docs/BUZON-MUSE.md`, entrada del 29/12, 00:16.
+
+Este es el orden.
 
 **1. El pasillo (#385).** Hecho: fusionado en `main` (`1527288`) con 177 de 177 comprobaciones en verde. No hay nada que hacer.
 
-**2. La hamburguesa al scroll.** [#386](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/386), en borrador, dormida con `HAMBURGUESA_TEST`.
-   - Hecho: 61 imágenes definitivas, página, Studio, lector de clips y pruebas. Chromium 24 de 24 y motor de Safari 21 de 21.
-   - Corregido después de subirla: con los clips del local, cambiar de sentido mientras el vídeo se leía podía dejar la imagen en otro momento. Lo destapó el Mac de GitHub.
-   - Corregido el 29/12: en Safari, el lector se reiniciaba sin parar al llegar al final de un clip y no enseñaba la última imagen. Reproducido aquí con un lector que imita al de Safari.
-   - Falta: el OK de Juan a la página y verla en un móvil de verdad.
+**2. La hamburguesa al scroll.** [#386](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/386): **en `main` (`87d0b516`), dormida**, con 117 de 117 comprobaciones en verde. Falta verla en un móvil de verdad.
 
-**3. La caja (#379).** Rama `escaparates/lote-f3-caja`, en borrador, dormida con `CAJA_TEST`.
-   - Hecho: los ocho envases, el QR que se lee en todos, colores y logotipo bien puestos y todas las pruebas: 25 de 25 en Chromium y 25 de 25 en el motor de Safari.
-   - Los fotogramas están en `assets/biblioteca/envases/_fotogramas/`. Para rehacer uno: `tools/envases.blender.py` y `tools/envases-capas.py`.
-   - Falta: el OK de Juan, leer el QR con la cámara de un móvil de verdad y un pedido de prueba de principio a fin.
+**3. La caja.** [#379](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/379), dormida con `CAJA_TEST`. Ocho envases, 25 de 25 pruebas en cada motor y 115 de 115 en GitHub. Se fusiona en cuanto vuelva a estar en verde con lo último de `main`. Falta leer el QR con la cámara de un móvil y un pedido de prueba de principio a fin.
 
-**4. Monta tu bol (3.4).** [#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387), en borrador, dormido con `BOL_TEST`. Rama `escaparates/lote-j-bol`.
-   - Hecho: 69 imágenes propias, página, Studio, demo y pruebas. Chromium 27 de 27 y motor de Safari 25 de 25.
-   - Falta: el OK de Juan y probarlo en un móvil de verdad.
+**4. Monta tu bol (3.4).** [#387](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/387), dormido con `BOL_TEST`. Rama `escaparates/lote-j-bol`. GitHub encontró un fallo de verdad: el editor preguntaba al servidor también en localhost. Corregido el 29/12; va detrás de la caja.
 
-**5. Lo siguiente:** la carta a pantalla completa (3.5).
+**5. La carta a pantalla completa (3.5).** [#388](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/388), dormida con `CARTA_PANTALLA_TEST`. Rama `escaparates/lote-k-carta-pantalla`. 31 pruebas en Chromium y 25 en el motor de Safari. Va detrás del bol.
+
+**6. Lo siguiente:** las mejoras de la visita al local (3.6), con el recorrido sala a sala.
 
 **Avisos:**
 - `tools/hamburguesa.blender.py` y `tools/relevo/` están en la rama de la hamburguesa, y `tools/envases*.py` en la de la caja. Lo cómodo es una carpeta de trabajo por rama, una al lado de la otra: `git worktree add ../caja escaparates/lote-f3-caja`. La primera orden de la caja (`blend`) se lanza desde la de la hamburguesa; la segunda, desde la de la caja. Así `../ham`, `../envf` y `../bl` son las mismas para las dos.
@@ -68,13 +63,13 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 
 **A. Lo hace Claude, en este orden**
 
-1. La hamburguesa al scroll (#386): hecha y probada en los dos motores. Falta el OK de Juan.
-2. La caja (#379): hecha, con los ocho envases y probada en los dos motores. Falta el OK de Juan.
-3. Monta tu bol (3.4).
-4. La carta a pantalla completa (3.5).
+1. La hamburguesa al scroll (#386): hecha y en `main`, dormida.
+2. La caja (#379): hecha. Se fusiona en verde.
+3. Monta tu bol (3.4): hecho, #387. Se fusiona en verde.
+4. La carta a pantalla completa (3.5): hecha, #388. Se fusiona en verde.
 5. Mejoras de la visita al local (3.6).
 6. Segunda parte de Tu bodega: Excel o CSV, carta de vinos, existencias y lotes, y más de 24 vinos.
-7. Cajas: PDF para la imprenta y caja de desayuno.
+7. Cajas: PDF para la imprenta y caja de desayuno. **Parado:** la auditoría del 29/12 pide que Juan confirme si se reabre.
 8. Vídeos para Juan de El tocadiscos, las texturas, las cajas, la bodega, El pasillo y la hamburguesa.
 9. Class 31 (la cinta): se anotó un parpadeo, sin más detalle. Comprobarlo antes de tocar nada.
 10. M10: la tabla comparativa. Se redacta, pero no se publica sin la oferta cerrada.
@@ -162,15 +157,16 @@ Repasado el 28/12 contra GitHub. **Manda sobre las listas de fechas anteriores.*
 | E | La pantalla del local y Mientras esperas | #376 | En `main` (`9f0dbe8`) |
 | F1 | Pregúntale a tu restaurante | #377 | En `main` (`302fd5b`), con su OK |
 | F2 | El carné vivo | #378 | En `main` (`302fd5b`), con su OK |
-| F3 | La caja que se abre | #379 | En borrador. Rehecha con los ocho envases y probada en los dos motores. Necesita su OK |
+| F3 | La caja que se abre | #379 | Hecha, con los ocho envases. Se fusiona dormida en verde |
 | F4 | El sumiller de tres preguntas | #380 | En `main` (`302fd5b`), con su OK |
 | F5 | La rueda de los años | #381 | En `main` (`302fd5b`), con su OK |
 | F6 | El tocadiscos de las noches | #382 | En `main` (`302fd5b`), con su OK |
 | B, texturas | Algodón, kraft, papel negro, cal y cuerda que se aprecian | #383 | En `main` (`302fd5b`), con su OK |
 | G | Tu bodega desde el móvil | #384 | En `main` (`302fd5b`), con su OK. Falta probarla con 30 botellas de verdad |
 | H | El pasillo de los recuerdos | #385 | En `main` (`1527288`), con su OK |
-| I | La hamburguesa al scroll | #386 | En borrador, con las imágenes definitivas. Falta su OK a la página |
-| J | Monta tu bol | #387 | En borrador, probado en los dos motores. Falta su OK |
+| I | La hamburguesa al scroll | #386 | En `main` (`87d0b516`), dormida |
+| J | Monta tu bol | #387 | Hecho. Se fusiona dormido en verde |
+| K | La carta a pantalla completa | #388 | Hecha. Se fusiona dormida en verde |
 
 Vuelve a mirar los recuentos antes de decidir nada: `gh api repos/<dueño>/<repo>/commits/<sha>/check-runs`.
 

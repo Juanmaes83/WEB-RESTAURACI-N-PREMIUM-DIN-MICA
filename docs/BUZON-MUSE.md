@@ -247,3 +247,38 @@ Leída entera por Claude el 29/12 (solo esa entrada, no el documento madre compl
 3. Muse pide que Juan decida si se reabre la imprenta. Juan ya puso en su lista el PDF para la imprenta y la caja de desayuno. Es solo un archivo que el local lleva a su imprenta: **no vendemos ni gestionamos impresión**.
 
 **Sigue sin probarse:** móviles, tabletas y televisión de verdad, Firefox, y 30 botellas reales.
+
+## 29/12, 00:16 · Tres documentos de Drive y permiso para trabajar en cadena
+
+Leída entera el 29/12. **Es una orden de Juan:** ejecutar la cola en orden y fusionar dormido en verde completo, sin esperar su OK por lote ni otra auditoría.
+
+**Estado comprobado en GitHub al empezar:** #379 con 115 de 115 en verde, #386 con 117 de 117 y, además, dos piezas nuevas: #387 (Monta tu bol) y #388 (la carta a pantalla completa).
+
+| Nº | Qué pide | Estado |
+|---|---|---|
+| 1 | Cerrar #386 y #379 | #386 **fusionada dormida** (`87d0b516`). #379: con lo último de `main`, se fusiona al volver a verde |
+| 2 | Muro de reseñas en la web | **Saltado.** Juan lo dejó en la lista de lo que hay que preguntarle antes de empezar |
+| 3 | Visita al local como recorrido, sala a sala | En cola, lo siguiente. Va sobre Class 43, sin duplicarla |
+| 4 | Galería museo, Atelier y Origen Premium | En cola. Origen Premium solo con datos reales del local: sin ellos no se hace |
+| 5 | Monta tu bol, sobre M13 | Hecho, #387 |
+| 6 | Barritas, casa de té y salsa picante | En cola: se estudia si encajan |
+| 7 | Bodega, segunda parte | En cola. Lo del escáner, aquí debajo |
+| 8 | Archivo de etiquetas de vino | En cola, con la bodega |
+| 9 | El Hilo de Humo y El Escaparate que Obedece | **Saltados.** Faltan las fotos del local y de su calle |
+| 10 | La carta a pantalla completa | Hecha, #388 |
+| 11 | Exportador de vídeo fiable y licencias | En cola |
+| 12 | Marketing y empresa | **Saltado.** Va al final, en privado, y falta la zona y el tipo de local |
+| 13 | PDF de imprenta y caja de desayuno | **Saltado** hasta que Juan lo reabra. Estaba en su lista del 28/12 y esta auditoría lo para: necesita un sí o un no |
+| 14 | Pruebas con aparatos de verdad | Los pasos quedan escritos en cada documento. Las hace Juan |
+
+**Qué usa de verdad «Tu bodega desde el móvil» (#384):**
+
+| Pieza | Licencia | Para qué |
+|---|---|---|
+| zxing-wasm 3.1.9, servido desde `vendor/zxing` | MIT; por dentro, zxing-cpp, Apache-2.0 | Leer el código de barras, con dos lecturas iguales antes de aceptar |
+| Open Food Facts | Base de datos ODbL | Sugerir la ficha. Solo viaja el número del código, desde nuestro servidor. No se usan sus imágenes |
+| tesseract.js 7.0.0 | Apache-2.0 | Leer la foto de la etiqueta cuando no hay ficha |
+| Grocy | MIT | Solo la idea del orden de búsqueda. **Sin copiar código** |
+
+**Cobertura: no está medida.** No se sabe cuántos vinos españoles tiene Open Food Facts. Se mide con la prueba de 30 botellas, que está escrita paso a paso en `docs/TU-BODEGA-DESDE-EL-MOVIL.md`.
+

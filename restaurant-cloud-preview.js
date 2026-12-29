@@ -452,6 +452,9 @@
     /* Lote E · la pantalla del local y los juegos de la espera: dormido salvo SALA_TEST; sin él no se monta nada */
     import('./studio-sala.mjs').then(async m => { if (await m.enabled()) await m.mount(panel, {projectId:draft.id}); })
       .catch(() => { /* sin la pantalla del local, el Studio funciona igual */ });
+    /* F3 · los envases para llevar: dormido salvo CAJA_TEST; sin él no se monta nada */
+    import('./studio-envases.mjs').then(async m => { if (await m.enabled({projectId:draft.id})) await m.mount(panel, {projectId:draft.id}); })
+      .catch(() => { /* sin envases, el Studio funciona igual */ });
     /* Lote D · el libro de una celebración y «Tu fiesta»: dormido salvo CELEBRACIONES_TEST; sin él no se monta nada */
     import('./studio-celebraciones.mjs').then(async m => { if (await m.enabled()) await m.mount(panel, {request, projectId:draft.id}); })
       .catch(() => { /* sin celebraciones, el Studio funciona igual */ });
