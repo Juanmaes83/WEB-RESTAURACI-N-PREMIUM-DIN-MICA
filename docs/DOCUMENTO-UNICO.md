@@ -84,7 +84,7 @@ Por orden y de una en una.
 | ~~C3~~ | Dominio propio de un local | **Hecho el 29/12:** #414, en `main` | Dormido. Falta probarlo con un dominio de verdad (R11) |
 | ~~C4~~ | Quitar la palabra «ensayo» de la tienda, los platos para montar y los alérgenos firmados | **Hecho el 29/12:** #418, en `main`, dormido (`TIENDA_TEST`). La portada aún no enlaza a la tienda: se decide con el primer local | El cliente no ve esa palabra y todo sigue dormido |
 | **C5** | **Tarjeta de sellos. Fusionada y dormida** (29/12, #419), encima del libro de puntos que ya existe (`reward_moves`). Ver `TARJETA-DE-SELLOS.md` | Falta: tu visto bueno en la página de ensayo, V17 y una prueba con dos móviles de verdad | El canje se comprueba en el servidor: hecho |
-| **C6** | Sorteo, ruleta y rasca y gana. El servidor sortea; el dibujo no decide nada | Sin empezar | Dormido. No se enciende sin la gestoría |
+| **C6** | **Sorteo, ruleta y rasca y gana. Construidos y dormidos** (29/12, `JUEGOS_TEST`). El servidor sortea; el dibujo no decide nada. Ver [`JUEGOS-DEL-CLUB.md`](JUEGOS-DEL-CLUB.md) | Falta: tu visto bueno, el de la gestoría y aplicar su tabla en la base de ensayo | Dormido. No se enciende sin la gestoría |
 | **C7** | Recordatorio de reserva y señal por no presentarse, con envío y cobro simulados | Reglas de la señal hechas. Falta el recordatorio | Cancelar una reserva quita su recordatorio |
 | **C8** | Lector de cartas (tesseract.js) servido desde casa | Sin empezar | No pide nada a jsDelivr |
 | **C9** | Pedir desde la mesa (M09): código y base de ensayo | Sin empezar | El pedido llega a cocina con su mesa |
@@ -251,6 +251,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 29/12 | #439 (`bce656d7`), Studio fase 5, tu marca en todas partes y manual A4. Dormida y con el sí de Juan. 220 comprobaciones en verde | 22:50 UTC, versión `bce656d7`: lista, responde y sin errores en la última hora. Entre las variables de Producción que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` (Vercel recorta la lista: se ven las 100 más nuevas de 147). |
 | 29/12 | #433 (`d62d3417`), Studio fase 4, el Studio habla claro. Dormida y con el sí de Juan. 188 comprobaciones en verde | 22:25 UTC, versión `d62d3417`: lista, responde y sin errores en la última hora. Entre las variables de Producción que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` (Vercel recorta la lista: se ven las 100 más nuevas de 147). |
 | 29/12 | #420 (`f729c879`), todo conectado, y con ella #419, la tarjeta de sellos. Las dos dormidas y con el sí de Juan. 167 comprobaciones en verde | 16:22 UTC, versión `f729c879`: lista y responde. Entre las variables de Producción que se ven no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT`; Vercel deja fuera de la lista 43 de 143, así que no es una comprobación completa. La web no se ha recorrido |
 | 29/12 | #418 (`3fda1eb9`), la tienda con su dirección (C4, dormida) y un arreglo real de «Mis fotos» en el Studio, con el sí de Juan. Antes se comprobó que no se pierde ninguna foto ni descripción | 12:35 UTC, versión `3fda1eb9`: lista. Ningún interruptor aparece entre las variables de Producción que devuelve Vercel. La web no se ha recorrido |

@@ -1,0 +1,95 @@
+name: Juegos del club
+
+# C6 (29/12/2026): ruleta, rasca y gana y sorteo en «Mi cuenta», y su panel en el Studio. Dormidos salvo JUEGOS_TEST (nunca en Producción).
+# Ver docs/JUEGOS-DEL-CLUB.md. Solo corre si el PR toca estos archivos.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'juegos.mjs'
+      - 'juegos-dibujo.mjs'
+      - 'juegos-ensayo.html'
+      - 'studio-juegos.mjs'
+      - 'sellos*.mjs'
+      - 'studio-sellos.mjs'
+      - 'customer-account.mjs'
+      - 'studio-customers.mjs'
+      - 'studio-movil-lector.mjs'
+      - 'cuenta.html'
+      - 'dos-idiomas.js'
+      - 'commerce/juegos.mjs'
+      - 'commerce/sellos.mjs'
+      - 'server/juegos.mjs'
+      - 'server/sellos.mjs'
+      - 'supabase/candidates/club_games.sql'
+      - 'tests/juegos*.mjs'
+      - '.github/workflows/juegos.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# si la descarga del repo se queda parada, git la corta al minuto y checkout reintenta (28/12: dos atascos de 10 y 15 minutos)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  juegos:
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {parte: reglas-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: juegos, pruebas: ''}
+          - {parte: cliente-y-local, maquina: ubuntu-24.04, motor: chromium, archivo: juegos-e2e, pruebas: cliente sorteo local dormida}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: juegos-e2e, pruebas: cliente sorteo local dormida}
+    name: juegos (${{ matrix.parte }})
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Caché de los navegadores de Playwright
+        if: matrix.archivo != 'juegos'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
+          key: playwright-${{ runner.os }}-1.55.0-${{ matrix.motor }}
+      - name: Instalar Playwright y GSAP y la base de pruebas (npm)
+        run: |
+          test -f package.json || npm init -y >/dev/null 2>&1
+          npm install --no-save playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
+      - name: Instalar el navegador
+        if: matrix.archivo != 'juegos'
+        run: |
+          if [ "$RUNNER_OS" = Linux ]; then sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources; fi
+          npx playwright install ${{ matrix.motor }}
+          # en Chromium las bibliotecas ya vienen en la máquina: si la réplica de Ubuntu va lenta (29/12), no se espera
+          if [ "$RUNNER_OS" = Linux ]; then timeout 150 npx playwright install-deps ${{ matrix.motor }} || echo "::warning::sin las tipografías extra del sistema"; fi
+      - name: Juegos · con recursos locales
+        env:
+          MOTOR: ${{ matrix.motor }}
+          FOTOS: tests/screenshots/juegos
+        run: node --import ./tests/support/local-resources.mjs tests/${{ matrix.archivo }}.mjs ${{ matrix.pruebas }}
+      - name: Capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: juegos-${{ matrix.parte }}
+          path: tests/screenshots/juegos/
+          retention-days: 7

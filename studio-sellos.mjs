@@ -42,7 +42,8 @@ export async function mount(box,{call,before=null,reader=()=>import('./studio-mo
   }
   async function photo(file){if(!file)return;shut();R=null;tell('Leyendo…');draw();let c=null;try{c=await (await reader()).codeInFile(file,{qr:SHAPE})}catch{return tell(CAM.lector)}c?check(c):tell('En esa foto no se ve ningún código de sellos.')}
   async function send(op){const r=await call({sellos:op,code}).catch(()=>null);return r&&r.status?r:null}
-  async function check(x){if(busy)return;busy=true;code=String(x).toUpperCase().replace(/[^A-Z2-7]/g,'');R=null;asking=false;tell('Comprobando…');draw();const r=await send('leer');busy=false;if(r?.ok){R=r;tell('')}else tell(r?WHY[r.reason]||CAM.lector:'No hay conexión: no se ha hecho nada seguro. Vuelve a comprobar el código.');draw();if(R)root.querySelector('.sl-t')?.focus()}
+  async function check(x){if(busy)return;busy=true;code=String(x).toUpperCase().replace(/[^A-Z2-7]/g,'');root.dispatchEvent(new CustomEvent('club-codigo',{bubbles:true,detail:code}));   /* C6: los juegos del club miran con este mismo código si hay premios */
+    R=null;asking=false;tell('Comprobando…');draw();const r=await send('leer');busy=false;if(r?.ok){R=r;tell('')}else tell(r?WHY[r.reason]||CAM.lector:'No hay conexión: no se ha hecho nada seguro. Vuelve a comprobar el código.');draw();if(R)root.querySelector('.sl-t')?.focus()}
   async function act(op){
     if(busy)return;busy=true;asking=false;tell('Comprobando…');draw();const r=await send(op);busy=false;const g=R.card.goal;if(r?.card)R=r;
     if(!r)tell('No hay conexión: no se ha hecho nada seguro. Vuelve a comprobar el código.');else if(!r.ok)tell(WHY[r.reason]||CAM.lector);

@@ -62,7 +62,7 @@ Quién viene, qué escribe y cómo vuelve. A todo el ancho. La vista previa se a
 
 | Nombre nuevo | Hoy | Clave | Lleva dentro (módulo) |
 |---|---|---|---|
-| Clientes, puntos y sellos | Clientes y club | `negocio-clientes` | Carné del club (`CARNE_TEST`); Alta en el club con el QR (`CLUB_ALTA_QR_TEST`); Clientes que repiten (`CLUB_REPEAT_TEST`); Volver a invitar (`REACTIVATION_TEST`); Tarjeta de sellos (`SELLOS_TEST`) |
+| Clientes, puntos y sellos | Clientes y club | `negocio-clientes` | Carné del club (`CARNE_TEST`); Alta en el club con el QR (`CLUB_ALTA_QR_TEST`); Clientes que repiten (`CLUB_REPEAT_TEST`); Volver a invitar (`REACTIVATION_TEST`); Tarjeta de sellos (`SELLOS_TEST`); Juegos del club: ruleta, rasca y gana y sorteo (`JUEGOS_TEST`) |
 | Mensajes y opiniones · «Mensajes» | Mensajes y opiniones | `negocio-mensajes` | Mensajes; Caritas en la opinión (`M07_TEST`); Probar respuestas automáticas (`ATENCION_RESPUESTAS_TEST`); Conseguir más reseñas |
 | Mensajes y opiniones · «Contestar reseñas» | Reseñas | `reviews` | — |
 | Vídeos para tus redes · «Con tus fotos» (dentro de «Publicar en redes» si el local la tiene) | Vídeo de tus platos | `video-platos` | Vídeo de tus platos (`VIDEO_PLATOS_TEST`) |
@@ -154,7 +154,7 @@ El orden nuevo no toca ninguna.
 |---|---|---|
 | Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html` |
 | Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html` |
-| Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html` |
+| Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html` |
 | Catálogos de portadas y escenas | Su contenido está en Portadas de cine y en Escenas de tu casa | `heroes-wow.html`, `heroes-wow-lote2.html`, `heroes-wow-lote3.html`, `heroes-wow-lote4.html`, `heroes-wow-lote5.html`, `heroes-wow-lote6.html`, `momentos-antojo.html`, `momentos-cena.html`, `momentos-horas.html`, `momentos-mantel.html`, `momentos-oficio.html`, `momentos-vista.html`, `momentos-volver.html` |
 | Las de Food Studio | Herramientas comerciales y nuestras pruebas | `home-comercial.html`, `visita.html`, `prepago.html`, `reservas.html` |
 
