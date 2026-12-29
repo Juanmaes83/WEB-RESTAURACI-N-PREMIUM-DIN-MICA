@@ -114,7 +114,8 @@
   }
 
   const state = {cat: 'todas', target: null, defaultCat: 'platos'};
-  async function render() {
+  /* sigue: la lista se repinta sola. Lo que ya pedía «¿Seguro?» lo sigue pidiendo (Safari no pone el foco en el botón pulsado) */
+  async function render(sigue) {
     const d = dialog(), grid = d.querySelector('.mf-grid'), cats = d.querySelector('.mf-cats');
     d.querySelector('.mf-hint').textContent = t(state.target ? 'Elige una foto de Mis fotos o sube una nueva.' : 'Todas las fotos de tu restaurante en un sitio. Úsalas en cualquier módulo.');
     d.querySelector('.mf-native').hidden = !state.target;
@@ -128,6 +129,7 @@
     urls.forEach(URL.revokeObjectURL); urls = [];
     const shown = state.cat === 'todas' ? all : all.filter(p => p.category === state.cat);
     if (!shown.length) { grid.replaceChildren(el('li', 'mf-empty', t(all.length ? 'No hay fotos en esta categoría.' : 'Aún no hay fotos. Sube la primera.'))); return; }
+    const seguras = new Set(sigue === true ? [...grid.querySelectorAll('.mf-del[data-confirm]')].map(b => b.closest('li').dataset.photo) : []);
     grid.replaceChildren(...shown.map(p => {
       const li = el('li', 'mf-item'); li.dataset.photo = p.id;
       const u = URL.createObjectURL(p.blob); urls.push(u);
@@ -140,7 +142,9 @@
       const row = el('div', 'mf-actions');
       if (state.target) { const use = el('button', 'mf-use', t('Usar esta foto')); use.type = 'button'; use.onclick = () => { const t = state.target; dlg.close(); deliver(t, p); }; row.append(use); }
       const del = el('button', 'mf-del', t('Borrar')); del.type = 'button';
-      del.onclick = () => { if (del.dataset.confirm) { remove(p.id).then(render); } else { del.dataset.confirm = '1'; del.textContent = t(nube ? '¿Seguro? Borrar en todos' : '¿Seguro? Borrar'); } };
+      const pregunta = () => { del.dataset.confirm = '1'; del.textContent = t(nube ? '¿Seguro? Borrar en todos' : '¿Seguro? Borrar'); };
+      if (seguras.has(p.id)) pregunta();
+      del.onclick = () => { if (del.dataset.confirm) { remove(p.id).then(render); } else pregunta(); };
       row.append(del);
       li.append(img, alt, cat, row); return li;
     }));
@@ -193,7 +197,7 @@
   async function refresca() {
     if (!dlg?.open || dlg.querySelector('.mf-grid').contains(document.activeElement)) return;
     const k = JSON.stringify((await list()).map(p => [p.id, p.alt, p.category]));
-    if (k !== vistas) { vistas = k; render(); }
+    if (k !== vistas) { vistas = k; render(true); }
   }
   window.RestaurantPhotos = {open, list, add, remove, categories: CATS.map(c => c[0]), scope,
     almacen: {all: todo, toca, put: p => put({...p, scope: scope()}), remove: id => tx('readwrite', s => s.delete(id))},
