@@ -637,4 +637,8 @@ Para leer un archivo de otra rama: `git show origin/<rama>:docs/<archivo>`.
 3. Dile a Juan, en diez líneas, cómo está todo.
 4. La lista A está terminada. Lo siguiente está en `docs/HANDOFF-29-12.md`, puntos 5 y 6: pide permiso a Juan para lo que lo necesite.
 5. Al terminar cada pieza, actualiza este documento y súbelo.
-\n\n## Acciones · 29/12/2026\n\n[AR07 #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) · Ensayo con cuenta verificada, aceptación y justificante. REA y SCULPT de A03, R07 y R09 en [el maestro](ACCIONES-REDES.md). [Continuar por AR08](HANDOFF-ACCIONES-AR08.md). Sin autorización para fusionar.\n
+
+
+## Acciones · 29/12/2026
+
+[AR07 #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) · Ensayo con cuenta verificada, aceptación y justificante. REA y SCULPT de A03, R07 y R09 en [el maestro](ACCIONES-REDES.md). [Continuar por AR08](HANDOFF-ACCIONES-AR08.md). Sin autorización para fusionar.
