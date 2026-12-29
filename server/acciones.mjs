@@ -13,14 +13,15 @@ import {evaluarEntradas,condiciones} from '../commerce/acciones-reglas.mjs';
 import {resolverSorteo} from './acciones-sorteo.mjs';
 import {candidaturas,evaluar,fallar,juradoVigente,equipoElegible} from './acciones-jurado.mjs';
 import {adjuntarObra,firmarObras,obrasStudio} from './acciones-medios.mjs';
+import {publicacionesStudio} from './acciones-publicacion.mjs';
 import {mensajesStudio} from './acciones-instagram.mjs';
 import {fuentesStudio} from './acciones-fuentes.mjs';
 import {informe} from './acciones-informe.mjs';
 import {juegoPublico,esInstantaneo,respuestasValidas} from '../commerce/acciones-juego.mjs';
 import {gestionarPremio,entregarPremio} from './acciones-entrega.mjs';
-const permisos={mensajes:'manage',respuesta:'manage',probar:'manage',revisar:'manage',fuentes:'manage',leer:'manage',entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
+const permisos={publicaciones:'manage',material:'manage',programar:'manage',despachar:'manage',reintentar:'manage',anular:'manage',mensajes:'manage',respuesta:'manage',probar:'manage',revisar:'manage',fuentes:'manage',leer:'manage',entradas:'manage',importar:'manage',moderar:'manage',cerrar:'manage',resolver:'manage',fallar:'manage',candidaturas:'read',evaluar:'judge',obras:'manage',obra:'manage',popular:'manage',informe:'manage',emitir:'manage',sustituir:'manage',entregar:'deliver',comprobarCupon:'read',ver:'read',listar:'read',crear:'edit',guardar:'edit',activar:'manage',cancelar:'manage',archivar:'manage'};
 
-export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,juegoOn=false,fuentesOn=false,mensajesOn=false,base='',almacen=null,ahora=Date.now()}){
+export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=false,juegoOn=false,fuentesOn=false,mensajesOn=false,copias=null,base='',almacen=null,ahora=Date.now()}){
   if(!user?.id)return error(401,'session');
   const {restaurantId,op,accionId,revision,clave,cursor,datos={}}=body;
   if(typeof op!=='string'||!Object.hasOwn(permisos,op))return error(422,'op');
@@ -35,7 +36,9 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
   if((gestionar||cierre||premio||jurado||['entregar','fallar'].includes(op))&&!revisionOn)return error(404,'apagado');
   const mensajeria=['mensajes','respuesta','probar','revisar'].includes(op);
   if(mensajeria&&!(mensajesOn&&revisionOn))return error(404,'apagado');
-  const write=permisos[op]!=='read'&&!['informe','fuentes','mensajes'].includes(op);
+  const anuncios=['publicaciones','material','programar','despachar','reintentar','anular'].includes(op),publicarOn=!!copias;
+  if(anuncios&&!(publicarOn&&revisionOn))return error(404,'apagado');
+  const write=permisos[op]!=='read'&&!['informe','fuentes','mensajes','publicaciones'].includes(op);
   if(write){
     if(typeof clave!=='string'||!/^[\w-]{8,100}$/.test(clave))return error(422,'clave');
     if(['crear','entregar'].includes(op)?(accionId!=null||revision!=null):(!Number.isSafeInteger(revision)||revision<1))return error(422,'revision');
@@ -69,7 +72,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
     const result=await call({op,cursor});
     if(!result.ok)return result;
     const equipo=revisionOn?await equipoElegible({rpc,restaurantId,user,sedes}):[];
-    return {...result,mesas,equipo,fotosOn,referidosOn,juegoOn,fuentesOn,mensajesOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
+    return {...result,mesas,equipo,fotosOn,referidosOn,juegoOn,fuentesOn,mensajesOn,publicarOn,revisionOn,items:result.items.map(show),sedes,fichaOn,promos:promos.filter(p=>!p.locationId||sedes.some(s=>s.id===p.locationId))};
   }
   const before=op==='crear'?null:await call({op:'ver',accionId});
   if(before&&!before.ok)return before;
@@ -104,7 +107,7 @@ export async function accionesStudio({rpc,body,user,fichaOn=false,referidosOn=fa
     const paso=(name,extra)=>rpc(name,{...who,p_sites:sedes.map(s=>s.id),p_input:{...input,...extra}});
     return op==='cerrar'?paso('acciones_cerrar'):resolverSorteo(extra=>paso('acciones_resolver',extra));
   }
-  if(lectura||mensajeria)return (lectura?fuentesStudio:mensajesStudio)({rpc,op,who,sites:sedes.map(s=>s.id),datos,accion:before.resultado,ahora,base,
+  if(lectura||mensajeria||anuncios)return (lectura?fuentesStudio:mensajeria?mensajesStudio:publicacionesStudio)({rpc,op,almacen:copias,who,sites:sedes.map(s=>s.id),datos,accion:before.resultado,ahora,base,
     input:{...input,revision:revision??before.resultado.revision,...(write?{huella:createHash('sha256').update(JSON.stringify([accionId,revision,datos])).digest('hex')}:{})}});
   if(fotos)return obrasStudio({rpc,almacen,who,sites:sedes.map(s=>s.id),input,datos});
   if(op==='fallar')return fallar({rpc,who,sites:sedes.map(s=>s.id),input,datos});

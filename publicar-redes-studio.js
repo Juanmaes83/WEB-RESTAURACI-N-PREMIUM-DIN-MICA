@@ -242,7 +242,7 @@
     async function carta(){const c=C()?.previewSnapshot?.()||C()?.snapshot?.()||{},said=(c.i18n||{})[I.lang()]?.dishes||{},m=new Map((c.dishes||[]).map(d=>[V.txt(d?.id),[said[d?.id]?.short,said[d?.id]?.description,d?.short,d?.description].map(V.txt).find(Boolean)||'']));platos=(await K.dishesOf(c)).map(d=>({...d,text:m.get(d.id)||''}))}
     async function refresca(){await yaMismo();if(vista==='cal'){await Promise.all([lee(),carta()]);if(vista==='cal')pinta()}}
     I.onChange(async()=>{if(!host.isConnected)return;await yaMismo();await carta();if(!trabajo){suelta();pinta()}});
-    return {refresca,empieza,deArchivo,va,async guardado(){await yaMismo();return R.lista()},estado:()=>({vista,elegido,mesA,modo,como,p:p&&{...p},total:P.length,media:!!media,pintado:!!S?.e,caja:S?.e?.caja||null,lienzo:S&&[S.c.width,S.c.height]})};
+    return {refresca,empieza,deArchivo,va,marca,async guardado(){await yaMismo();return R.lista()},estado:()=>({vista,elegido,mesA,modo,como,p:p&&{...p},total:P.length,media:!!media,pintado:!!S?.e,caja:S?.e?.caja||null,lienzo:S&&[S.c.width,S.c.height]})};
   }
 
   /* ───────── pestaña del Studio ───────── */
