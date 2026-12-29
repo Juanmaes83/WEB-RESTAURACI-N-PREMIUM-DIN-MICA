@@ -202,7 +202,8 @@ try{
   const nm=page.locator('#studio [data-dnjs-sauce-field="2:name"]');
   await nm.fill('Salsa de ajo');await nm.dispatchEvent('change');
   await page.waitForFunction(()=>window.RestaurantStudioConfig.get('modules.doner.sauces')[2].name==='Salsa de ajo',null,{timeout:5000}).catch(()=>{});
-  s=await at(4.97);
+  /* el motor pinta el cambio cuando acaba con las fotos que tiene a medias: con la red cargada tarda más que un instante (29/12) */
+  for(let i=0;i<40;i++){s=await at(4.97);if(/salsa de ajo/i.test(s.card.text))break}
   check('Studio · renombrar la tercera salsa se ve en el texto de la etapa',s.card.text==='Salsa de yogur y salsa de ajo.',s.card.text);
   await page.evaluate(()=>window.RestaurantStudioShell?.close?.()||document.getElementById('studio-close')?.click());
   await page.waitForTimeout(600);

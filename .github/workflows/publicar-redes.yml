@@ -10,6 +10,7 @@ on:
       - 'video-platos*.js'
       - 'studio-orden*.js'
       - 'restaurant-media*.js'
+      - 'class4-store.js'
       - 'dos-idiomas.js'
       - 'class4-runtime-guard.js'
       - 'server/encendido.mjs'

@@ -29,6 +29,10 @@ Está en **Clientes › Publicar en redes**.
 - **El largo del texto** es un aviso prudente nuestro, no un límite prometido por cada red. Antes de la pieza D hay que mirar la documentación oficial de cada una.
 - **El aviso** es un archivo de agenda con alarma. No es un correo: un correo es un envío y pide el sí de Juan.
 
+## Arreglado de paso (no está dormido)
+
+En Safari en privado, las fotos subidas se guardaban en un sitio de reserva y no salían en «Mis archivos». Estaban, pero no se veían. Lo encontró la prueba en el motor de Safari. Arreglado en `class4-store.js`, con su prueba en `media-picker-biblioteca-e2e`.
+
 ## Falta: pieza D · Publicar solo
 
 Pide cuentas de empresa y la autorización de cada red (J5). Escribir por WhatsApp a todos los clientes a la vez pide además el permiso de cada uno, guardado con su fecha, una forma de darse de baja y el visto bueno del abogado (V3).
