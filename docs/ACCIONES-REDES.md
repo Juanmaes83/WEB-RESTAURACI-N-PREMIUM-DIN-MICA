@@ -8,7 +8,21 @@ El restaurante ya puede preparar el anuncio de una cena para dos, ponerle fecha 
 
 > Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. No se ejecutaron el proyecto ni las pruebas. No se verificaron despliegues, cuentas sociales ni datos reales.
 
-Consulta también la [selección de 18 repositorios adicionales y el ejemplo de campaña por canal](#7-ampliación-de-la-búsqueda-en-github).
+## Empieza aquí
+
+| Necesitas… | Abre |
+|---|---|
+| Entender qué está construido y dónde se pierde el cupón | [Auditoría](#1-qué-existe-en-publicar-en-redes) y [recorrido de compra](#2-promociones--desde-el-anuncio-hasta-el-cobro) |
+| Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
+| Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
+
+**Resumen de entrega.** 20 fichas diseñadas y 31 fuentes externas inspeccionadas de las 33 identificadas. Dos referencias del adjunto devolvieron 404. La implementación, las pruebas funcionales y la activación están pendientes.
+
+**Primera tarea recomendada.** Abrir [AR01](#ar01-abrir-acciones-sin-alterar-el-calendario) para mostrar la pestaña en un ensayo controlado. Si el encargo es corregir únicamente el transporte del cupón, reproducir [AR04](#ar04-llevar-un-cupón-desde-la-bolsa-hasta-el-pago) con la muestra de [§9](#9-contrato-de-implementación-propuesto) y promociones de prueba ya publicadas, sin esperar al editor. El nuevo trabajo se prepara desde la última versión de `main`. Esta rama conserva la documentación.
+
+**Actualización de la base.** Durante la ampliación se incorporó [la PR #423](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/423) en `main` (`a133b7ba`). Los ocho archivos de Food Studio analizados con REA son idénticos en ambas revisiones. Para implementar, seguir [la navegación C23](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/studio-orden.js#L61-L68), [la apertura de ficha](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/studio-orden.js#L175-L180) y [la prueba de cambio de pestaña](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/tests/studio-orden-e2e.mjs#L94-L112). En el servidor, [redes-status](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/server/commerce-http.mjs#L172-L173), [la salida de presupuestos](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/server/commerce-http.mjs#L189-L192) y [el control del equipo](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/server/commerce-http.mjs#L210-L230) se desplazaron dos líneas. Los enlaces relativos anteriores a ese cambio describen la base de la auditoría.
+
+**Límite actual de acceso.** [C23 documenta que solo el dueño abre Studio en ordenador](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/a133b7ba18dfb48da951261730ba17fe75f93138/docs/STUDIO-ORDEN.md#L49-L63). Ensayar los demás papeles con actores ficticios en las pruebas del servidor. No abrir el proyecto de escritorio al equipo. Para un piloto con jurado, usar una superficie autorizada aparte o esperar la habilitación revisada de esos perfiles.
 
 ## 1. Qué existe en «Publicar en redes»
 
@@ -95,7 +109,7 @@ El adjunto aporta ideas de producto. Las tarifas, permisos, licencias y prestaci
 | Sorteos de comentarios y varias redes, como en Comment Picker o AppSorteos | Priorizar formulario propio. Si las bases admiten comentarios, valorar primero CSV autorizado con origen y revisión de integridad. Después, adaptadores oficiales por red con permisos, paginación, límites y reintentos. Bloquear el sorteo ante una importación parcial. No dar por verificables los seguidores o «me gusta» a partir de una URL o captura. |
 | Gleam, SweepWidget y Blitz Rocket | Aplazar referidos, clasificaciones, entradas recurrentes y pesos. Exigen atribución fiable, evitar autorreferidos y acreditar una sola vez cada recompensa. |
 | Cuestionarios, ruleta y rasca y gana | Separar las respuestas puntuables del azar. Para premio inmediato, el servidor valida intentos y reserva existencias en la misma operación antes de mostrar la animación. |
-| [tombola](https://github.com/RamiroAbadie/tombola), [fairdraw](https://github.com/Noobkiller89/fairdraw), [lotly](https://github.com/ainatechnologies/lotly) y [giveaway](https://github.com/somyadipghosh/giveaway) | Estudiar por separado importación, reglas, selección, presentación y revisión de fraude. Evaluar mantenimiento, licencia y privacidad antes de reutilizar cualquier componente externo. |
+| Proyectos de sorteos del adjunto | [Ver el registro completo de R01 a R15](#piedras-del-adjunto), incluidas las dos referencias sin acceso y la restricción comercial de Tómbola. |
 
 ## 6. Orden de entrega y comprobaciones pendientes
 
@@ -117,7 +131,7 @@ Se revisaron por lectura las pruebas de [Publicar en redes](../tests/publicar-re
 
 Se buscaron proyectos públicos de cupones, referidos, sorteos por comentarios, importación de listas, concursos de fotos, evaluación por jurado, publicación multicanal y medición de campañas. Se excluyeron los repositorios ya citados en el Markdown original, las herramientas para enviar menciones masivas y las propuestas que dependen de extraer datos sin autorización.
 
-En la consulta, GitHub no marcaba ninguno de los 18 como archivado. El nombre abre el proyecto y el enlace de evidencia lleva a las líneas revisadas de una versión concreta. Se leyeron documentos, código y casos de prueba según se indica en cada fila. No se instalaron los proyectos ni se probaron sus servicios. Las ideas de la última columna son propuestas para Food Studio.
+En la consulta, GitHub no marcaba ninguno de los 18 como archivado. El nombre abre el proyecto y el enlace de evidencia lleva a las líneas revisadas de una versión concreta. Se leyeron documentos, código y casos de prueba según se indica en cada fila. Las referencias de producto se revisaron sin instalar sus aplicaciones ni probar sus servicios. Las ideas de la última columna son propuestas para Food Studio.
 
 ### Promociones, referidos y formularios
 
@@ -182,6 +196,483 @@ Instagram aporta más entradas válidas en términos absolutos. El QR de mesa ob
 
 ### Qué reutilizar y qué revisar antes de integrar
 
-- **Diseño propio.** Mantener [el editor](../publicar-redes-studio.js#L113-L155), [las reglas de cupones](../commerce/promotions.mjs#L43-L58) y [el control del canje](../server/quotes.mjs#L96-L102). Usar las referencias para diseñar pantallas y casos de prueba. No hace falta instalar dieciocho aplicaciones para incorporar estas ideas.
+- **Diseño propio.** Mantener [el editor](../publicar-redes-studio.js#L113-L155), [las reglas de cupones](../commerce/promotions.mjs#L43-L58) y [el control del canje](../server/quotes.mjs#L96-L102). Usar las referencias para diseñar pantallas y casos de prueba. La implementación se hará en los módulos de Food Studio.
 - **Licencias.** MIT y BSD exigen conservar los avisos que correspondan. Revisar las obligaciones de AGPL, incluida la oferta del código fuente correspondiente cuando se presta por red una versión modificada. Formbricks y Chatwoot distinguen componentes con condiciones diferentes. En Nihawi la indicación MIT procede del README. Confirmar el alcance de cada licencia antes de copiar o distribuir código.
 - **Permisos externos.** Los ejemplos describen lo que implementa o documenta cada proyecto. Antes de conectar cuentas reales, comprobar en la documentación oficial qué permite cada red para ese tipo de cuenta, las autorizaciones, los límites y la conservación de datos. No se ha conectado ninguna cuenta ni se ha importado información de participantes.
+
+## 8. Cantera REA y SCULPT
+
+Una **piedra** es una decisión de diseño que podemos extraer de una referencia, contrastar con Food Studio y convertir en una tarea comprobable. Una ficha puede combinar varias piedras. **AR01 a AR20 son identificadores de esta guía**. No sustituyen C25 (cupones), C26 (redes), C6 (azar) ni C5 (sellos).
+
+**Método aplicado.** [Reglas de la casa](PROMPT-MAESTRO-28-12.md#L494-L510), [ejemplo M13](M13-CONFIGURADOR.md#L5-L13) y [criterios de entrega](DOCUMENTO-UNICO.md#L211-L223). Primero identificar entrada, transformación, salida y errores de la referencia. Después localizar su equivalente en el producto. Conservar solo la idea útil, diseñarla con los contratos propios y escribir la prueba que detectaría el fallo. No trasladar marcas, medios, textos, dependencias o código externo. No se necesitaron forks.
+
+**Alcance comprobado el 29 de diciembre de 2026.** De 33 repositorios distintos, se pudieron abrir 31. Los enlaces fijan propietario, archivo, líneas y revisión. La fecha es la del commit en UTC. El autor del commit puede ser un bot y no equivale al titular de los derechos. Las licencias de A01–A18 están enlazadas en el apartado 7. «Sin verificar» impide tratar una obra como reutilizable. Se analizó la pieza seleccionada de cada referencia, sin certificar el producto entero.
+
+### Qué encontró REA
+
+Se compiló por separado [Juanmaes83/rea 7.1.0 · 3a98825](https://github.com/Juanmaes83/rea/tree/3a988251f6f92fd6f87d9b0bb06a7e2b7df9d7ea) y se usó su [analizador estático](https://github.com/Juanmaes83/rea/blob/3a988251f6f92fd6f87d9b0bb06a7e2b7df9d7ea/docs/getting-started/cli.md#L19-L39) sobre tres carpetas aisladas. Los nombres de las funciones aparecen en el grafo semántico. La lectura de los argumentos, las condiciones y las consultas SQL permite interpretar su efecto.
+
+| Lote | Archivos analizados | Hallazgo y comprobación manual |
+|---|---|---|
+| Food Studio · `ev_18fc9184d1a8…` | 8 | `checkPromo` aparece en [bag-extras.mjs:119](../commerce/bag-extras.mjs#L119), `openCheckout` en [class32-order-engine.js:415](../class32-order-engine.js#L415-L416) y `priceQuote` en [server/quotes.mjs:76](../server/quotes.mjs#L76). Seguir los argumentos hasta [online-checkout.mjs:63](../online-checkout.mjs#L63) muestra dónde se pierde el cupón. AR04 cubre ese salto. |
+| Adjunto · `ev_7984de0dd347…` | 7 | R11 separa `filterAndBuildEntries` y R15 separa `computeEntries` de `drawWinners`. Aplicar primero los requisitos, después contar personas y por último resolver evita descartar una segunda respuesta válida. |
+| Ampliación · `ev_201751752439…` | 11 | A01 identifica el control por cliente, A17 llama a `matchKeywords` y A16 transporta `utmSource`. De ahí salen tres operaciones diferentes con pruebas distintas, canjear, responder y atribuir. |
+
+Los 26 archivos se procesaron sin errores de análisis sintáctico. REA no reconstruyó automáticamente las rutas HTTP de estos recortes. Se siguieron manualmente los adaptadores y las llamadas. Los recuentos no certifican el funcionamiento, la cobertura de pruebas o las autorizaciones externas.
+
+<details>
+<summary>Reproducir la lectura estática sin arrancar el producto</summary>
+
+En una carpeta temporal ajena al producto, obtener los archivos con `git show REVISION:ruta` o desde los enlaces fijados. Usar REA compilado en su directorio independiente. En la raíz de REA, para cada lote con directorio absoluto y nombre distinto, ejecutar `node scripts/rea.mjs analyze-javascript-application "$LOTE" --detail summary --evidence_output "$SALIDA" --json`. La salida se escribe fuera del lote. Revisar `records[0].normalized_result.semantic_graph.nodes` y la ubicación de cada símbolo. Los identificadores anteriores son referencias de esta sesión, no rutas que necesite el implementador.
+
+- **Food Studio.** Conservar en el lote la estructura de `publicar-redes.js`, `publicar-redes-studio.js`, `class32-order-engine.js`, `online-checkout.mjs`, `commerce/bag-extras.mjs`, `commerce/promotions.mjs`, `commerce/quote.mjs` y `server/quotes.mjs` de la base indicada en el encabezado.
+- **Adjunto.** Archivos enlazados en R02, R04, R07, R11, R14 y R15, más [src/draws.js de Tómbola](https://github.com/RamiroAbadie/tombola/blob/0f49e7beac44b83c935601c230e10808f712ec7f/src/draws.js#L38-L59). Se usaron los alias locales o1, o3, o6, o10, o13, o14 y o3b con sus extensiones originales.
+- **Ampliación.** Fuentes de A01, A02, A03, A04, A07, A11, A13, A15, A16, A17 y A18 con el identificador sin cero inicial y extensión original. Las demás referencias se revisaron por lectura, incluidas las piezas en Python, PHP, Java y Ruby.
+
+</details>
+
+### Piedras del adjunto
+
+| ID y fuente | Fecha, autor de revisión y licencia | Qué conservar y qué evitar | Ficha |
+|---|---|---|---|
+| R01 · [Coho04/DC-Giveaway](https://github.com/Coho04/DC-Giveaway/blob/02cfff9be08b2e76df8c51a29b4888059aaa5d28/src/main/java/io/github/coho04/giveaway/discord/commands/Giveaway.java#L48-L74) | 2026-11-09 · dependabot[bot] · [02cfff9b](https://github.com/Coho04/DC-Giveaway/commit/02cfff9be08b2e76df8c51a29b4888059aaa5d28) · [MIT](https://github.com/Coho04/DC-Giveaway/blob/02cfff9be08b2e76df8c51a29b4888059aaa5d28/LICENSE) | Separar crear y finalizar con permiso explícito. Comprobar la sede además del rol. | [AR01](#ar01-abrir-acciones-sin-alterar-el-calendario), [AR02](#ar02-guardar-una-acción-y-aislar-cada-restaurante) |
+| R02 · [Noobkiller89/fairdraw](https://github.com/Noobkiller89/fairdraw/blob/3d856321f9010b4ef7ae22738daf1b10de2e48d7/functions/src/handlers/draws.js#L169-L205) | 2026-12-03 · Votix AI · [3d856321](https://github.com/Noobkiller89/fairdraw/commit/3d856321f9010b4ef7ae22738daf1b10de2e48d7) · Sin verificar | Asociar la operación a un identificador y a su dueño. Este manejador recibe un nombre del cliente. El acta propia solo admitirá ganadores decididos por el servidor. | [AR09](#ar09-cerrar-la-lista-y-sortear-una-sola-vez) |
+| R03 · [OMGeeky/comment-raffle](https://github.com/OMGeeky/comment-raffle/blob/746a57cbb91380da74e2fae83c35f4ef134bdf82/backend/main.py#L148-L176) | 2026-05-26 · Frederik · [746a57cb](https://github.com/OMGeeky/comment-raffle/commit/746a57cbb91380da74e2fae83c35f4ef134bdf82) · Sin verificar | Modo de demostración con datos ficticios. Aislar el ensayo para que nunca alimente una selección real. | [AR01](#ar01-abrir-acciones-sin-alterar-el-calendario), [AR08](#ar08-revisar-entradas-e-importar-sin-perder-participantes) |
+| R04 · [RamiroAbadie/tombola](https://github.com/RamiroAbadie/tombola/blob/0f49e7beac44b83c935601c230e10808f712ec7f/src/eligibility.js#L25-L80) | 2026-12-09 · RamiroAbadie · [0f49e7be](https://github.com/RamiroAbadie/tombola/commit/0f49e7beac44b83c935601c230e10808f712ec7f) · [PolyForm Noncommercial 1.0.0](https://github.com/RamiroAbadie/tombola/blob/0f49e7beac44b83c935601c230e10808f712ec7f/LICENSE.md) | Previsualizar elegibles y explicar descartes. Diseñar la solución propia sin incorporar su implementación a un producto comercial. | [AR08](#ar08-revisar-entradas-e-importar-sin-perder-participantes), [AR09](#ar09-cerrar-la-lista-y-sortear-una-sola-vez) |
+| R05 · `ainatechnologies/lotly` | GitHub 404 · sin licencia verificable | Solo citado en el adjunto. Para listas y presentación se usan A06 y A07. Sin dependencia de este repositorio. | En espera |
+| R06 · [andresayac/instapick](https://github.com/andresayac/instapick/blob/c89ce99756f06948465163727c23fedae7bbb2a2/README.md#L92-L100) | 2026-04-17 · andresayac · [c89ce997](https://github.com/andresayac/instapick/commit/c89ce99756f06948465163727c23fedae7bbb2a2) · [MIT declarado en README](https://github.com/andresayac/instapick/blob/c89ce99756f06948465163727c23fedae7bbb2a2/README.md) | Una captura parcial altera las probabilidades. Exigir constancia de integridad y descartar la extracción no autorizada. | [AR08](#ar08-revisar-entradas-e-importar-sin-perder-participantes), [AR16](#ar16-importar-comentarios-mediante-canales-autorizados) |
+| R07 · [barbaraborges/ig-winner-picker](https://github.com/barbaraborges/ig-winner-picker/blob/158ed03961f000844167ff41257b8faf35ae9e00/src/draw.ts#L70-L103) | 2026-12-09 · barbaraborges · [158ed039](https://github.com/barbaraborges/ig-winner-picker/commit/158ed03961f000844167ff41257b8faf35ae9e00) · [MIT](https://github.com/barbaraborges/ig-winner-picker/blob/158ed03961f000844167ff41257b8faf35ae9e00/LICENSE) | Cruzar candidatos con registros verificados y excluir ganadores previos cuando las bases lo indican. Un alias por sí solo no prueba identidad. | [AR07](#ar07-registrar-una-entrada-verificada-sin-alta-comercial), [AR09](#ar09-cerrar-la-lista-y-sortear-una-sola-vez) |
+| R08 · `hemant2ai/FairDrop` | GitHub 404 · sin licencia verificable | Solo citado en el adjunto. Para listas cerradas y comprobación se usa R14. Sin dependencia de este repositorio. | En espera |
+| R09 · [megoRU/GiveawayDiscordBot](https://github.com/megoRU/GiveawayDiscordBot/blob/7e857a73a03c004973abe339bebb5cac607828c6/src/main/java/main/giveaway/GiveawayUserHandler.java#L20-L41) | 2026-12-17 · megoRU · [7e857a73](https://github.com/megoRU/GiveawayDiscordBot/commit/7e857a73a03c004973abe339bebb5cac607828c6) · [GPL-3.0](https://github.com/megoRU/GiveawayDiscordBot/blob/7e857a73a03c004973abe339bebb5cac607828c6/LICENSE) | Evitar repetir un participante al actualizar la lista. Añadir una restricción en la base para altas simultáneas. | [AR07](#ar07-registrar-una-entrada-verificada-sin-alta-comercial) |
+| R10 · [saidbengana/concours](https://github.com/saidbengana/concours/blob/1eadbbde338099c470ef762c0f214cc342b3f179/giveaway_comments.py#L61-L71) | 2026-11-05 · claude · [1eadbbde](https://github.com/saidbengana/concours/commit/1eadbbde338099c470ef762c0f214cc342b3f179) · Sin verificar | Recorrer todas las páginas y separar recopilar de sortear. Ante interrupción, conservar el cursor y bloquear el cierre. | [AR08](#ar08-revisar-entradas-e-importar-sin-perder-participantes), [AR16](#ar16-importar-comentarios-mediante-canales-autorizados) |
+| R11 · [sammy-master/Insta-Winner-Picker](https://github.com/sammy-master/Insta-Winner-Picker/blob/2d35b5a3477824f00716cfed3494be210f295458/src/parser.js#L375-L414) | 2026-11-16 · sammy-master · [2d35b5a3](https://github.com/sammy-master/Insta-Winner-Picker/commit/2d35b5a3477824f00716cfed3494be210f295458) · Sin verificar | Filtrar antes de deduplicar. No tomar como válida la primera respuesta por el mero orden de llegada. | [AR08](#ar08-revisar-entradas-e-importar-sin-perder-participantes) |
+| R12 · [schuman94/sorteos](https://github.com/schuman94/sorteos/blob/01ee74f66063486a095d7865d90f2f6c978c1684/app/Http/Controllers/RascaController.php#L48-L95) | 2025-06-09 · schuman94 · [01ee74f6](https://github.com/schuman94/sorteos/commit/01ee74f66063486a095d7865d90f2f6c978c1684) · [GPL-3.0](https://github.com/schuman94/sorteos/blob/01ee74f66063486a095d7865d90f2f6c978c1684/LICENSE) | Presentar unidades y proporciones del rasca. Cada premio se reserva en servidor antes de mostrarlo. | [AR15](#ar15-cuestionarios-sorteos-ponderados-y-premio-inmediato) |
+| R13 · [somyadipghosh/giveaway](https://github.com/somyadipghosh/giveaway/blob/016f21e7582c7529a32a432e958c417f81a7d095/services/verification_service.py#L133-L170) | 2026-08-18 · somyadipghosh · [016f21e7](https://github.com/somyadipghosh/giveaway/commit/016f21e7582c7529a32a432e958c417f81a7d095) · Sin verificar | Comprobar al suplente antes de ascenderlo y conservar el motivo de sustitución. | [AR10](#ar10-entregar-el-premio-o-llamar-al-siguiente-suplente) |
+| R14 · [xdapx/sorteo-ig-comentarios](https://github.com/xdapx/sorteo-ig-comentarios/blob/70eab567dc23de66e0cfc41de9b4477f1b56cf41/sorteo-core.js#L53-L74) | 2026-12-24 · xdapx · [70eab567](https://github.com/xdapx/sorteo-ig-comentarios/commit/70eab567dc23de66e0cfc41de9b4477f1b56cf41) · Sin verificar | Fijar orden y comprobar lista vacía o repetida. La lista privada no se publica para justificar el fallo. | [AR09](#ar09-cerrar-la-lista-y-sortear-una-sola-vez) |
+| R15 · [yosriHamrouni/gleam-campaign-platform](https://github.com/yosriHamrouni/gleam-campaign-platform/blob/5187d96460f8030369da72d7bbd440fb9c2bfd1d/server/lib/competitionRules.js#L123-L150) | 2026-11-08 · yosriHamrouni · [5187d964](https://github.com/yosriHamrouni/gleam-campaign-platform/commit/5187d96460f8030369da72d7bbd440fb9c2bfd1d) · Sin verificar | Separar acciones acreditadas, puntos y elección sin reemplazo. Un botón pulsado no demuestra que la acción externa se completó. | [AR14](#ar14-acreditar-referidos-y-entradas-adicionales), [AR15](#ar15-cuestionarios-sorteos-ponderados-y-premio-inmediato) |
+
+### Trazabilidad de las 18 incorporaciones
+
+La columna «Pieza» enlaza la implementación elegida. Para la función general, las condiciones de uso y la edición disponible, consultar también el [apartado 7](#7-ampliación-de-la-búsqueda-en-github).
+
+| ID y proyecto | Fecha, autor y revisión | Pieza | Ficha |
+|---|---|---|---|
+| A01 · offerkit/offerkit | 2026-11-20 · akshitkrnagpal · [bdd7ad25](https://github.com/offerkit/offerkit/commit/bdd7ad257d1a9692803636c53ea17ec5bdf58388) | [Límite por cliente](https://github.com/offerkit/offerkit/blob/bdd7ad257d1a9692803636c53ea17ec5bdf58388/packages/core/src/redemption/redeem.ts#L155-L182) | [AR03](#ar03-crear-y-vincular-el-cupón-c25), [AR04](#ar04-llevar-un-cupón-desde-la-bolsa-hasta-el-pago) |
+| A02 · amicalhq/refref | 2026-12-09 · haritabh-z01 · [3ea17bf7](https://github.com/amicalhq/refref/commit/3ea17bf7766e6e3a34aa70f9742c40ba4bc64827) | [Ajuste tras devolución](https://github.com/amicalhq/refref/blob/3ea17bf7766e6e3a34aa70f9742c40ba4bc64827/packages/referral/src/adjustments.ts#L459-L470) | [AR14](#ar14-acreditar-referidos-y-entradas-adicionales) |
+| A03 · formbricks/formbricks | 2026-12-29 · formbricks-factory[bot] · [e196a11b](https://github.com/formbricks/formbricks/commit/e196a11b375dcd02761a77b5ccdad6ba52e6197a) | [Verificación para encuestas por enlace](https://github.com/formbricks/formbricks/blob/e196a11b375dcd02761a77b5ccdad6ba52e6197a/apps/web/app/api/internal/link-survey-verification-emails/lib/operations.ts#L17-L42) | [AR07](#ar07-registrar-una-entrada-verificada-sin-alta-comercial), [AR15](#ar15-cuestionarios-sorteos-ponderados-y-premio-inmediato) |
+| A04 · josephrltpa/nihawi | 2026-09-30 · josephrltpa · [7fb54005](https://github.com/josephrltpa/nihawi/commit/7fb54005f43090a15fe910992b56229833282883) | [Decisiones y revisión manual](https://github.com/josephrltpa/nihawi/blob/7fb54005f43090a15fe910992b56229833282883/src/utils/eligibilityEngine.ts#L80-L125) | [AR08](#ar08-revisar-entradas-e-importar-sin-perder-participantes) |
+| A05 · camammoli/sorteo | 2026-11-12 · Carlos Ariel Mammoli · [53d755a5](https://github.com/camammoli/sorteo/commit/53d755a5b0b42367d7839563241be58dc4d39c6c) | [Cupo de titulares y reservas](https://github.com/camammoli/sorteo/blob/53d755a5b0b42367d7839563241be58dc4d39c6c/web/api.php#L221-L235) | [AR09](#ar09-cerrar-la-lista-y-sortear-una-sola-vez) |
+| A06 · juliowriter/giveaway-picker | 2026-12-23 · juliowriter · [c10e415e](https://github.com/juliowriter/giveaway-picker/commit/c10e415ec5eba206738d7d2fcd96f9d2314bb076) | [Ocultar identidad en el anuncio](https://github.com/juliowriter/giveaway-picker/blob/c10e415ec5eba206738d7d2fcd96f9d2314bb076/app/Support/Mask.php#L47-L80) | [AR10](#ar10-entregar-el-premio-o-llamar-al-siguiente-suplente) |
+| A07 · itsmefaijas/giveaway-picker | 2026-12-29 · itsmefaijas · [11cf340e](https://github.com/itsmefaijas/giveaway-picker/commit/11cf340e5eb3095bf07704acb35619902e3f2a8b) | [Pruebas de limpieza y suplentes](https://github.com/itsmefaijas/giveaway-picker/blob/11cf340e5eb3095bf07704acb35619902e3f2a8b/test/picker.test.js#L5-L20) | [AR08](#ar08-revisar-entradas-e-importar-sin-perder-participantes), [AR09](#ar09-cerrar-la-lista-y-sortear-una-sola-vez) |
+| A08 · hatnote/montage | 2026-12-21 · translatewiki · [4dd6821f](https://github.com/hatnote/montage/commit/4dd6821fde3f024e01938525c91241e7fdc3411f) | [Ronda, plazo y mínimo de votos](https://github.com/hatnote/montage/blob/4dd6821fde3f024e01938525c91241e7fdc3411f/montage/rdb.py#L302-L321) | [AR11](#ar11-resolver-un-concurso-de-texto-con-jurado), [AR12](#ar12-ampliar-a-fotos-y-voto-popular) |
+| A09 · Dric/simple-photos-contest | 2015-01-26 · Dric · [b9678521](https://github.com/Dric/simple-photos-contest/commit/b96785218a77a567000c2ad55293d2c3ac92f937) | [Voto por imagen o por concurso](https://github.com/Dric/simple-photos-contest/blob/b96785218a77a567000c2ad55293d2c3ac92f937/ajax_love.php#L6-L20) | [AR12](#ar12-ampliar-a-fotos-y-voto-popular) |
+| A10 · hackmit/gavel | 2016-11-20 · anishathalye · [b60fab2e](https://github.com/hackmit/gavel/commit/b60fab2e9c7aaac8bc082ad9ab8ba773182f234a) | [Comparación de dos candidaturas](https://github.com/hackmit/gavel/blob/b60fab2e9c7aaac8bc082ad9ab8ba773182f234a/gavel/controllers/judge.py#L74-L94) | [AR11](#ar11-resolver-un-concurso-de-texto-con-jurado) |
+| A11 · gitroomhq/postiz-app | 2026-12-29 · giladresisi · [98ecd968](https://github.com/gitroomhq/postiz-app/commit/98ecd968a473e115efb10d8a50e6c1e87008d327) | [Permisos separados en Instagram](https://github.com/gitroomhq/postiz-app/blob/98ecd968a473e115efb10d8a50e6c1e87008d327/libraries/nestjs-libraries/src/integrations/social/instagram.standalone.provider.ts#L44-L51) | [AR16](#ar16-importar-comentarios-mediante-canales-autorizados), [AR17](#ar17-responder-a-cena-en-instagram), [AR18](#ar18-programar-publicaciones-por-cuenta-c26-d) |
+| A12 · inovector/mixpost | 2026-12-28 · lao9s · [f045f78e](https://github.com/inovector/mixpost/commit/f045f78ef1b9a48c9322b56eecbbe4d9e947c71c) | [Trabajo por cuenta y control de fallos](https://github.com/inovector/mixpost/blob/f045f78ef1b9a48c9322b56eecbbe4d9e947c71c/src/Actions/PublishPost.php#L12-L38) | [AR18](#ar18-programar-publicaciones-por-cuenta-c26-d) |
+| A13 · fbsamples/whatsapp-api-examples | 2023-06-07 · dmitryvinn-fb · [de70ee90](https://github.com/fbsamples/whatsapp-api-examples/commit/de70ee908a67026e642aaee3703d20464e2a9466) | [Recepción de avisos de WhatsApp](https://github.com/fbsamples/whatsapp-api-examples/blob/de70ee908a67026e642aaee3703d20464e2a9466/receive-webhook-js/handler.js#L16-L35) | [AR19](#ar19-atender-consultas-y-notificar-premios) |
+| A14 · chatwoot/chatwoot | 2026-12-29 · aakashb95 · [efb09ab1](https://github.com/chatwoot/chatwoot/commit/efb09ab1ba693857a2554e0f107ae08e8dcfff38) | [Eventos por cuenta y contacto](https://github.com/chatwoot/chatwoot/blob/efb09ab1ba693857a2554e0f107ae08e8dcfff38/app/jobs/webhooks/instagram_events_job.rb#L13-L26) | [AR19](#ar19-atender-consultas-y-notificar-premios) |
+| A15 · miantiao-me/Sink | 2026-12-29 · miantiao-me · [20e35de9](https://github.com/miantiao-me/Sink/commit/20e35de935f1db6a208b4f5460849bf2ac42ad7e) | [Etiquetas UTM](https://github.com/miantiao-me/Sink/blob/20e35de935f1db6a208b4f5460849bf2ac42ad7e/app/src/lib/links/url-params.ts#L1-L8) | [AR06](#ar06-mostrar-bases-y-medir-el-origen-del-enlace), [AR13](#ar13-atribuir-visitas-participaciones-y-ventas) |
+| A16 · umami-software/umami | 2026-12-03 · mikecao · [71b7be54](https://github.com/umami-software/umami/commit/71b7be542490e6b7b342e4cf6873af592fbc1833) | [Eventos con procedencia](https://github.com/umami-software/umami/blob/71b7be542490e6b7b342e4cf6873af592fbc1833/src/queries/sql/events/saveEvent.ts#L39-L48) | [AR13](#ar13-atribuir-visitas-participaciones-y-ventas) |
+| A17 · im-anishraj/instagram-comment-to-dm | 2026-12-17 · im-anishraj · [7db1374e](https://github.com/im-anishraj/instagram-comment-to-dm/commit/7db1374e118fd13aae069f06eb9bb17d005665c6) | [Respuesta única por comentario](https://github.com/im-anishraj/instagram-comment-to-dm/blob/7db1374e118fd13aae069f06eb9bb17d005665c6/lib/queue/dm-worker.ts#L61-L78) | [AR17](#ar17-responder-a-cena-en-instagram) |
+| A18 · Aarif5856/TikTok-AutoUploader | 2025-09-23 · h15629526027 · [5695f8f7](https://github.com/Aarif5856/TikTok-AutoUploader/commit/5695f8f76f09dbf8473671cd4514c3cf23b38c32) | [Permisos de carga y publicación](https://github.com/Aarif5856/TikTok-AutoUploader/blob/5695f8f76f09dbf8473671cd4514c3cf23b38c32/backend/src/services/TikTokAPIService.ts#L54-L67) | [AR18](#ar18-programar-publicaciones-por-cuenta-c26-d) |
+
+## 9. Contrato de implementación propuesto
+
+**Cómo usar esta guía.** Los archivos enlazados existen en la revisión auditada. Las rutas marcadas «crear», los nombres AR y las operaciones con prefijo `acciones` son propuestas de trabajo. Ninguna consta como entregada. Al empezar, actualizar la lectura de la rama de destino, buscar los símbolos citados y reutilizar el equivalente si ya existe. No sustituir cambios posteriores por las líneas de la auditoría.
+
+| Si te encargan… | Orden de lectura y trabajo | Resultado de ensayo |
+|---|---|---|
+| Primera promoción | AR01 → AR02 → AR03 → AR04 → AR05 → AR13 → AR20 | El local guarda el cupón, lo anuncia y verifica el total del pedido. |
+| Sorteo sin API social | AR01–02 → AR05–10 → AR13 → AR20 | Inscripción por enlace, cierre único, suplencia y entrega. AR05 y AR13 admiten acciones sin cupón. |
+| Concurso de texto | AR01–02 → AR05–08 → AR11 → AR10 → AR13 → AR20 | El jurado puntúa y deja un fallo trazable. AR10 acepta el resultado de AR09 **o** de AR11. |
+| Ampliaciones | AR12 o AR14–19 según la ficha → AR20 | Prototipos apagados, cada uno con su adaptador simulado. No bloquean los tres recorridos anteriores. |
+
+### Vocabulario y responsabilidades
+
+- **Restaurante** (`restaurantId`) es el proyecto de un negocio. **Sede** (`locationId`) es un punto de venta suyo. Nunca derivar la sede del nombre de marca. Para la primera versión, una acción pertenece a un restaurante y una sede.
+- **Acción** define la oferta o reglas. **Publicación** es el anuncio editable de esa acción. **Entrada** es una inscripción recibida. **Resolución** es el resultado definitivo de un sorteo o concurso. **Entrega** es el registro del premio efectivamente entregado. Un **canje comercial** ocurre al confirmar un presupuesto.
+- **Modelo puro** significa que recibe datos y devuelve una decisión sin tocar pantalla, red o reloj global. **RPC** es una función de base de datos invocada por el servidor. **Idempotencia** significa que repetir la misma petición devuelve el mismo resultado sin repetir el efecto.
+- **En el navegador** quedan el material y la publicación. **En el proyecto publicado** solo las condiciones comerciales que ya consume el presupuesto. **En servidor** las operaciones privadas, las versiones de bases, los participantes, los resultados y el historial. Ninguna lista de clientes se añade al proyecto público.
+
+### Modelo mínimo y estados
+
+Crear `commerce/acciones.mjs` para reglas puras, `server/acciones.mjs` para coordinación y `supabase/candidates/acciones.sql` como **propuesta** de tablas y funciones. Implementar cada grupo de filas con la ficha que lo necesita. Usar UUID para identificadores internos, `timestamptz` para instantes, importes enteros en céntimos y horas UTC con zona IANA de la sede para mostrar. En cada tabla hija exigir clave externa compuesta por restaurante y acción. Para referencias de una entrada o premio exigir también la misma acción.
+
+| Registro nuevo | Campos mínimos y restricciones |
+|---|---|
+| `acciones` · AR02 | `restaurant_id, id, location_id, slug, tipo, titulo, estado, revision, zona, inicio, fin, owner_id, created_at`. Clave por restaurante e ID. Enlace opaco único por restaurante. Tipo inicial `promo`, `sorteo` o `concurso`. Fin posterior al inicio. |
+| `accion_versiones` · AR02 | Una fila por acción y versión con bases, reglas, plazo de reclamación, premio, unidades, número de suplentes o referencia al cupón y versión de carta. Inmutable una vez activada. No incluir credenciales. |
+| `accion_entradas` · AR07–08 | ID, versión aceptada, referencia privada de identidad, origen, clave de envío, fecha de aceptación, respuesta, estado y motivo. Un envío lógico por clave. Índice único parcial por identidad y acción para la entrada válida en el modo simple. Permitir intentos rechazados y correcciones. |
+| `accion_cierres`, `accion_resoluciones` · AR09 y AR11 | Una fila de cada clase por acción. Cierre con versión, fecha, lista ordenada de IDs elegibles y recuentos. Resolución con método, versión del algoritmo, orden de titulares y reservas o fallo, fecha y actor. No permitir sobrescritura. |
+| `accion_entregas` · AR10 | Una fila por plaza de premio con entrada adjudicada, estado, fecha límite, identificador de canje de un uso y responsable. No almacenar el código de canje en claro. Historial de sustituciones en eventos. |
+| `accion_evaluaciones` · AR11 | Ronda, entrada, jurado, puntuaciones, motivo, fecha. Un voto por jurado, entrada y ronda. Impedir cambios tras el fallo. |
+| `accion_eventos`, `accion_operaciones` · AR02 | Evento con actor, instante, operación, entidad y motivo sin datos de contacto. Para operaciones, clave única por restaurante, actor, operación y clave de petición, huella de la carga normalizada y referencia al resultado. Misma clave con otra carga devuelve conflicto. |
+| `accion_cupones` · AR03 | Restaurante, acción, código normalizado, revisión comercial y fechas. Un código reservado para una sola acción por restaurante. Usa el registro comercial ya publicado. No duplicar descuentos ni los movimientos de `coupon_redemptions`. |
+
+**Transiciones.** Guardar crea `borrador`. Activar fija una versión y pasa a `programada` si falta tiempo o a `activa` si ya empezó. Calcular el estado efectivo con el reloj de servidor en cada consulta y escritura. Desde el inicio incluido hasta el fin excluido se admite participación. Al llegar al fin, cerrar admisión incluso si nadie abrió Studio. El cierre materializa la lista una vez. Una acción `cerrada` puede resolverse y después archivarse cuando no queden premios pendientes. Permitir cancelación motivada antes del fallo, conservar el historial y cerrar nuevas altas. Cancelar un anuncio no desactiva un cupón publicado. En promociones mostrar la vigencia comercial efectiva hasta que se retire de la carta publicada.
+
+Para fechas de cupón respetar los días inclusivos de [checkPromo](../commerce/promotions.mjs#L43-L58). El último día se completa en la zona de la sede. Convertir el fin exclusivo a la medianoche local siguiente, sin sumar 24 horas fijas. Para sorteos y concursos pedir hora y zona, rechazar horas inexistentes y exigir desplazamiento explícito si una hora se repite. Reutilizar [validTimezone y localParts](../commerce/locations.mjs#L51-L62) para comprobar el resultado.
+
+### Contratos HTTP que debe implementar AR02
+
+Conservar [api/quotes.js](../api/quotes.js) y [api/orders.js](../api/orders.js). Ambas rutas usan POST y JSON. En [server/commerce-http.mjs](../server/commerce-http.mjs#L34-L60) se exige compra habilitada, restaurante permitido, almacenamiento y cuerpo de hasta 32 KiB. Despachar el prefijo reservado **antes** de [crear presupuestos por defecto](../server/commerce-http.mjs#L189-L190) y [crear pedidos](../server/commerce-http.mjs#L208-L250). Una operación desconocida del prefijo devuelve 422 sin tocar pedidos. No subir archivos ni listas grandes en ese cuerpo.
+
+| Ruta y `action` nuevos | Quién y entrada adicional | Salida mínima |
+|---|---|---|
+| `/api/quotes` · `acciones-status` | `restaurantId` | 200 con `ok, enabled, tipos`. Sin configuración privada. Apagado devuelve `enabled:false` si superó los controles comunes. |
+| `/api/quotes` · `acciones-ficha` | Público con `restaurantId, slug` | 200 con título, tipo, sede, zona, fechas, versión, bases, estado efectivo y resultado divulgable. 404 si es borrador, ajeno o está apagado. |
+| `/api/orders` · `acciones-participar` | Sesión verificada de participante, `restaurantId, slug, version, aceptaBases, respuesta, origen, clave` | 201 con `entradaId, estado, fecha` sin revelar quién más participa. Misma petición devuelve 200 con el mismo recibo. |
+| `/api/orders` · `acciones-studio` | Sesión de equipo, `restaurantId, op, accionId, revision, datos, clave`. Omitir ID al crear y clave al leer. | 201 al crear, 200 al consultar o modificar con `ok, accionId, revision, resultado`. Listas paginadas devuelven `items, cursor`. |
+
+**Sesión y permisos.** Seguir [userResolver y staff_actor](../server/commerce-http.mjs#L211-L228) y ampliar [authorize](../commerce/access.mjs#L43-L50). El servidor obtiene usuario, rol y sede. Nunca aceptar esos privilegios del cuerpo. Para una acción existente cargar primero el registro por restaurante y después autorizar sobre su sede real. Para crear, validar la sede contra el contexto de la carta. Propuesta de permisos mínimos para el ensayo:
+
+| Permiso propuesto | Operaciones `op` | Perfil |
+|---|---|---|
+| `acciones.read`, `acciones.edit` | `listar, ver, crear, guardar, comprobarCupon` | Dueño, encargado y editor de esa sede. Sin contactos en el listado. |
+| `acciones.manage` | `activar, cancelar, moderar, importar, cerrar, resolver, sustituir, archivar, informe` | Dueño o encargado. Registrar motivos en cancelación, exclusión y sustitución. |
+| `acciones.score` | `evaluar` | Solo miembros habilitados y asignados al jurado de esa acción. Sin acceso a contactos. |
+| `acciones.deliver` | `entregar` | Dueño, encargado o atención de esa sede. Devolver únicamente estado y premio. |
+| `acciones.export` | `exportar` | Solo dueño con segundo factor reciente. Exportación desactivada hasta definir ámbito y conservación. |
+
+**Contenido de `datos` por operación.** Son contratos propuestos. Rechazar claves de autoridad, identificadores ajenos y cambios de tipo tras activar.
+
+| Operación | Datos para el ensayo | Comprobación decisiva |
+|---|---|---|
+| `crear`, `guardar` | `tipo, titulo, locationId, zona, inicio, fin, bases, reglas`. Para promoción añadir `codigo`. Para premios añadir `premio, unidades, suplentes, plazoHoras`. | La creación devuelve ID y revisión. Una edición requiere la revisión leída. Borrador incompleto permitido, activación incompleta rechazada. |
+| `comprobarCupon`, `activar` | Código normalizado y revisión publicada cuando proceda. La versión de las bases la fija el servidor al activar. | El cupón debe pertenecer a la carta de ese local y seguir vigente durante todo el periodo anunciado. |
+| `importar`, `moderar` | `loteId, pagina, filas, ultima` o `entradaId, decision, motivo`. | No duplicar páginas. Comprobar continuidad, total y ausencia de errores antes de marcar completo. El operador no altera el contenido original de la entrada. |
+| `cerrar`, `resolver` | Sin lista ni ganador en la solicitud. Para un empate de jurado solo se admite el desempate motivado y restringido a las candidaturas empatadas. | La hora de base de datos cierra las altas. Si quedan revisiones, denegar la congelación hasta resolverlas. Reservar `cerrar` y `resolver` a sus transacciones, sin editar después la lista. |
+| `evaluar` | `entradaId, ronda, originalidad, relacion, motivo`. | El servidor identifica al evaluador y exige asignación a la acción. |
+| `sustituir`, `entregar` | `plaza, motivo` o `plaza, codigoTemporal`. | El suplente se toma del orden persistido. El código de entrega se distingue del código de descuento. |
+| `cancelar`, `archivar`, `informe` | Motivo de cancelación, archivo sin parámetros o intervalo para el informe. | Conservar el acta. La exportación de contactos se mantiene deshabilitada. |
+
+**Errores.** Devolver `{ok:false, reason}` y estado HTTP. 401 para sesión ausente, 403 para permiso insuficiente, 404 para recurso invisible, 409 para revisión obsoleta, cierre, duplicado o conflicto de clave, 413 para exceso de tamaño, 422 para datos inválidos, 429 para exceso de intentos y 503 para servicio indisponible. En 409 de edición ofrecer recargar y mantener la copia del usuario. En 503 conservar el borrador y reintentar con la misma clave. El servidor autoriza antes de recuperar una respuesta anterior.
+
+### Datos de ensayo comunes
+
+Usar los restaurantes ficticios de [tests/fs10-quote-pg.mjs](../tests/fs10-quote-pg.mjs#L16-L43). El restaurante R1 tiene una sede `local-a` y una segunda sede para probar restricciones. R2 es otro negocio. Reloj fijo de ejemplo en Madrid, 5 de enero de 2027 a mediodía. Ampliar la muestra de CONFIG con los platos `comida` a 30,00 € y `bebida` a 5,00 €, y añadir el cupón del ejemplo a `checkout.promos`. Probar una unidad de cada plato, franja libre y contacto ficticio. En producción no se crean estas muestras.
+
+```json
+{
+  "code": "MESA10",
+  "kind": "percent",
+  "percent": 10,
+  "locationId": "local-a",
+  "from": "2027-01-04",
+  "until": "2027-01-10",
+  "minSubtotalMinor": 3000,
+  "excludeIds": ["bebida"],
+  "maxUses": 1,
+  "stackable": false
+}
+```
+
+Con 3.000 céntimos de comida y 500 de bebida excluida, recogida sin gastos, el subtotal es 3.500, la base descontable 3.000, el descuento 300 y el total 3.200. El mínimo se evalúa sobre el subtotal según FS07. El siguiente ejemplo muestra la forma de una solicitud nueva de participación. El servidor de prueba debe asociar el enlace, la sesión ficticia y la versión antes de enviarla.
+
+```json
+{
+  "action": "acciones-participar",
+  "restaurantId": "11111111-2222-4333-8444-555555555555",
+  "slug": "cena-ensayo-7kf4",
+  "version": 1,
+  "aceptaBases": true,
+  "respuesta": "CENA",
+  "origen": {"source": "instagram", "content": "anuncio"},
+  "clave": "test-inscripcion-001"
+}
+```
+
+Respuesta esperada de ejemplo con la sesión verificada, requisitos cumplidos y periodo abierto:
+
+```json
+{"ok":true,"entradaId":"11111111-aaaa-4bbb-8ccc-000000000001","estado":"valida","fecha":"2027-01-05T11:00:00Z"}
+```
+
+## 10. Fichas de trabajo
+
+Cada ficha comparte los contratos y límites del apartado 9 y las pruebas del apartado 11. Las referencias R proceden del adjunto y las A de la ampliación. En la tercera columna figuran los pasos previos y después las referencias. Si una ficha se encarga por separado, preparar la entrada de sus dependencias con datos de ensayo. Mantener la función apagada cuando falte un permiso externo. La autorización se comprueba por operación en servidor, también al llamar directamente a la API. Si se apaga Acciones, respetar los cupones comerciales ya publicados y no modificar el total del pedido por el estado de la pestaña.
+
+| Ficha | Objetivo | Dependencias y origen |
+|---|---|---|
+| [AR01](#ar01-abrir-acciones-sin-alterar-el-calendario) | Abrir Acciones sin alterar el calendario | Inicio · R01 |
+| [AR02](#ar02-guardar-una-acción-y-aislar-cada-restaurante) | Guardar una acción y aislar cada restaurante | AR01 · R01, R02 |
+| [AR03](#ar03-crear-y-vincular-el-cupón-c25) | Crear y vincular el cupón C25 | AR02 · A01 |
+| [AR04](#ar04-llevar-un-cupón-desde-la-bolsa-hasta-el-pago) | Llevar un cupón desde la bolsa hasta el pago | AR03 · A01 |
+| [AR05](#ar05-crear-anuncio-recordatorio-y-cierre-desde-la-ficha) | Crear anuncio, recordatorio y cierre desde la ficha | AR02 y AR03 si hay cupón · A12 |
+| [AR06](#ar06-mostrar-bases-y-medir-el-origen-del-enlace) | Mostrar bases y medir el origen del enlace | AR02 · A03, A15 |
+| [AR07](#ar07-registrar-una-entrada-verificada-sin-alta-comercial) | Registrar una entrada verificada sin alta comercial | AR06 · A03, R07, R09 |
+| [AR08](#ar08-revisar-entradas-e-importar-sin-perder-participantes) | Revisar entradas e importar sin perder participantes | AR07 · R03, R04, R06, R10, R11, A04, A07 |
+| [AR09](#ar09-cerrar-la-lista-y-sortear-una-sola-vez) | Cerrar la lista y sortear una sola vez | AR08 · R02, R14, A05, A07 |
+| [AR10](#ar10-entregar-el-premio-o-llamar-al-siguiente-suplente) | Entregar el premio o llamar al siguiente suplente | AR09 o AR11 · R13, A06 |
+| [AR11](#ar11-resolver-un-concurso-de-texto-con-jurado) | Resolver un concurso de texto con jurado | AR08 · A08, A10 |
+| [AR12](#ar12-ampliar-a-fotos-y-voto-popular) | Ampliar a fotos y voto popular | AR11 · A08, A09 |
+| [AR13](#ar13-atribuir-visitas-participaciones-y-ventas) | Atribuir visitas, participaciones y ventas | AR02 más las fuentes disponibles · A15, A16 |
+| [AR14](#ar14-acreditar-referidos-y-entradas-adicionales) | Acreditar referidos y entradas adicionales | AR07, AR13 · R15, A02 |
+| [AR15](#ar15-cuestionarios-sorteos-ponderados-y-premio-inmediato) | Cuestionarios, sorteos ponderados y premio inmediato | AR07–10, AR14 solo para referidos · R12, R15 |
+| [AR16](#ar16-importar-comentarios-mediante-canales-autorizados) | Importar comentarios mediante canales autorizados | AR08 · R03, R06, R10, A11 |
+| [AR17](#ar17-responder-a-cena-en-instagram) | Responder a «CENA» en Instagram | AR06, AR16 · A11, A17 |
+| [AR18](#ar18-programar-publicaciones-por-cuenta-c26-d) | Programar publicaciones por cuenta, C26 D | AR05 · A11, A12, A18 |
+| [AR19](#ar19-atender-consultas-y-notificar-premios) | Atender consultas y notificar premios | AR10 para premios, AR06 para consultas · A13, A14 |
+| [AR20](#ar20-cerrar-la-entrega-y-poder-apagarla) | Cerrar la entrega y poder apagarla | Cada recorrido anterior · todos los orígenes aplicables |
+
+### AR01 Abrir Acciones sin alterar el calendario
+
+**Dónde intervenir.** Crear `studio-acciones.mjs` con `mount({token, projectId})`. En [restaurant-cloud-preview.js](../restaurant-cloud-preview.js#L423-L440) aprovechar el contexto de sesión y en [class4-runtime-guard.js](../class4-runtime-guard.js#L866-L876) la disponibilidad de redes. Coordinar ambos con una función compartida que monte una sola vez cuando estén listos. No exponer el token en el DOM.
+
+**Pasos.** Añadir `ACCIONES_TEST` a [server/encendido.mjs](../server/encendido.mjs#L10-L43) y responder a `acciones-status` antes de la ruta por defecto. Con redes y acciones habilitadas registrar botón y panel `data-panel="acciones"` como [el editor](../publicar-redes-studio.js#L197-L207). Añadir en [studio-orden-datos.js](../studio-orden-datos.js#L34-L36) una ficha `acciones`, zona `clientes`, `tab:'Acciones'`, `con:'redes'`. Verificar [casa, hay y familia](../studio-orden.js#L48-L57). Primera vista vacía con «Nueva acción». Usar el recurso visual ya registrado para redes (`foto:'redes'`), texto traducido mediante `RestaurantIdiomas` y los estilos actuales del Studio.
+
+**Prueba de aceptación.** Con redes apagadas, sesión ausente o fallo de estado, no aparece una sección huérfana. Con ambos módulos, abrir dos veces crea un solo panel. Verificar calendario y vídeos con el nuevo módulo apagado.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR02 Guardar una acción y aislar cada restaurante
+
+**Dónde intervenir.** Crear los tres archivos del contrato del apartado 9 y `acciones-api.mjs` para agrupar las llamadas. Modificar [server/commerce-http.mjs](../server/commerce-http.mjs#L208-L228) y [commerce/access.mjs](../commerce/access.mjs#L8-L18).
+
+**Pasos.** Primero escribir `validarAccion(datos, ahora)` y `estadoEfectivo(accion, ahora)`. Después implementar `crear`, `listar`, `ver`, `guardar`, `activar`, `cancelar` y `archivar`. Validar sede, título, tiempos, tipo y requisitos específicos al activar. Usar control de revisión en cada escritura. En SQL habilitar seguridad por filas, revocar lectura directa de anónimo y autenticado y limitar las RPC al servicio. Bloquear la fila de la acción al modificarla. Usar el mismo orden de bloqueo en todas las operaciones.
+
+**Prueba de aceptación.** Crear en R1 con revisión 1. Guardar con revisión 1 devuelve 2. Una segunda edición con revisión 1 devuelve 409. R2 no puede leer ni cambiar el registro. La misma clave con idéntica petición devuelve el mismo ID. El prefijo desconocido no crea pedidos.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR03 Crear y vincular el cupón C25
+
+**Dónde intervenir.** Crear `commerce/cupones-studio.mjs`, montado desde la pestaña «Promoción» de `studio-acciones.mjs`. Tomar [el patrón de escritura de combos](../commerce/combo-studio.mjs#L8-L10) y [normalizePromo](../commerce/promotions.mjs#L11-L31).
+
+**Pasos.** Mostrar código, modalidad fija o porcentual, importe, mínimo, sede, fechas, exclusiones y máximo de usos. Validar fechas reales, orden, porcentaje mayor que 0 y hasta 100, enteros y códigos duplicados antes de normalizar. Leer `modules.storefront.checkout`, conservar sus demás campos y guardar solo el cambio de `promos` en borrador. Dejar `stackable:false` en la nueva pantalla. Mostrar «Pendiente de publicar en la web». La vista comercial necesita el flujo de publicación habitual con sus permisos y confirmación. No publicar desde la pestaña ni guardar participantes en la carta. `comprobarCupon` relee la [versión publicada](../server/quotes.mjs#L49-L56), compara términos y código y vincula solo si coinciden. Para cupones ya existentes permitir solo selección hasta validar sus reglas.
+
+**Prueba de aceptación.** `mesa 10` y `MESA10` colisionan. Conservar otras promociones y el IVA. Bloquear el anuncio de un descuento que solo está en borrador. Si la oferta se retira o se agota, mostrarlo al volver a compartir. No anunciar un uso por cliente con el límite global.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR04 Llevar un cupón desde la bolsa hasta el pago
+
+**Dónde intervenir.** Modificar [commerce/bag-extras.mjs](../commerce/bag-extras.mjs#L115-L145), [class32-order-engine.js](../class32-order-engine.js#L413-L416) y [online-checkout.mjs](../online-checkout.mjs#L27-L86). Mantener [requestBody](../commerce/quote.mjs#L31-L41) y la autoridad de [quotesService](../server/quotes.mjs#L68-L102).
+
+**Pasos.** Añadir a `RestaurantOrderExtras` una lectura de los códigos actuales. Pasar una copia a `openCheckout` y ofrecer un campo editable también cuando no se cargó [startBag](../commerce/storefront.mjs#L337-L342). Si vienen varios, exigir elegir uno. Normalizar con `codeOf`, omitir `coupon` si queda vacío y enviarlo en `action:'create'`. En la bolsa usar sede y zona seleccionadas y aislar estado por restaurante y sede. Con varias sedes sin elección pedirla. En 422 mostrar `detail.reason`. Si cambia el total, volver a enseñar el presupuesto y pedir aceptación. Solo confirmar el `digest` visto. No enviar precios.
+
+**Prueba de aceptación.** Con la muestra de §9 el cuerpo lleva `coupon:'MESA10'` y la pantalla muestra 32 €. Probar sin cupón, sede B, mínimo incumplido, caducidad, 409, 410 y dos intentos por el último uso. Repetir confirmación no duplica el canje. Hasta definir una política distinta, conservar el consumo en confirmación incluso si se abandona el pago.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR05 Crear anuncio, recordatorio y cierre desde la ficha
+
+**Dónde intervenir.** Modificar [publicar-redes-studio.js](../publicar-redes-studio.js#L113-L122) y utilizar [PublicarRedes.nueva](../publicar-redes.js#L68-L76).
+
+**Pasos.** Ofrecer «Preparar publicación». Abrir la sección `redes` con [va](../studio-orden.js#L122-L127) antes de acceder a `RestaurantPublicarStudio.ui`, que se crea en [show](../publicar-redes-studio.js#L197-L204). Ampliar `empieza` y pasar solo `accionId`, `accionVersion`, `finalidad`, `dia`, `nombre`, `titular` y `texto` a `R.nueva`. Distinguir anuncio, aviso y resultado. No adjuntar listas, contactos o códigos privados. Antes de compartir, actualizar estado y versión. Permitir el resultado solo tras resolución y el anuncio solo con condiciones comprobadas.
+
+**Prueba de aceptación.** Guardar, recargar y mover el aviso. La fecha legal no cambia. Borrar la pieza deja la acción intacta. Las publicaciones sin vínculo siguen abriendo. Si el enlace ya no sirve o la versión cambió, conservar la edición y pedir revisión.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR06 Mostrar bases y medir el origen del enlace
+
+**Dónde intervenir.** Crear `accion.html` y `accion.mjs` para `/accion.html?r=<restaurantId>&a=<slug>`. Implementar `acciones-ficha` en la rama pública del contrato. Reutilizar el enlace en AR05.
+
+**Pasos.** Resolver el restaurante y la acción juntos. Mostrar organizador, sede, premio o beneficio, periodo local, requisitos, bases completas, tratamiento de datos, forma de resolución, reclamación y contacto. Antes del inicio enseñar cuándo abre. Al cierre retirar el envío. Traducir `utm_source` y `utm_content` a un conjunto permitido y usar `desconocido` si no encajan. No enviar la URL completa al registro. Para QR dinámico modificar también [studio-qr.mjs](../studio-qr.mjs#L12), [server/qr.mjs](../server/qr.mjs#L7-L23) y la restricción candidata de [restaurant_qr_codes.sql](../supabase/candidates/restaurant_qr_codes.sql#L18-L31). Dejar ese cambio separado del enlace inicial.
+
+**Prueba de aceptación.** Un enlace de R1 con el restaurante cambiado a R2 devuelve 404. La vista pública nunca recibe emails ni anotaciones internas. Probar enlace directo, enlace reenviado, QR retirado, fechas límite y ausencia de etiquetas.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR07 Registrar una entrada verificada sin alta comercial
+
+**Dónde intervenir.** Modificar `accion.mjs` y `server/acciones.mjs`. Seguir [la sesión de cliente](../customer-account.mjs#L32-L38) y [el control de correo verificado](../server/customers.mjs#L20-L28).
+
+**Pasos.** En ensayo simular el enlace de identificación con `userResolver` y un usuario de prueba. En integración autorizada reutilizar el acceso por correo, volver a la ficha propia y limpiar el fragmento de autenticación. No invocar alta en el club. Exigir `aceptaBases === true`, versión vigente y sesión válida. Usar ID del usuario verificado como identidad del modo simple. Dentro de la transacción comprobar el plazo, validar respuesta y reservar la entrada única. Devolver recibo. Para el piloto omitir suscripción comercial.
+
+**Prueba de aceptación.** Sin sesión, 401. Bases antiguas, 409. Sin aceptación, 422. Dos toques con la misma clave producen un único recibo. Otra clave de la misma identidad ya admitida devuelve conflicto. Un primer intento inválido puede corregirse. No cambia `marketing-email` ni `marketing-whatsapp`.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR08 Revisar entradas e importar sin perder participantes
+
+**Dónde intervenir.** Crear `commerce/acciones-reglas.mjs` con `evaluarEntradas` y `studio-acciones-entradas.mjs`. Añadir `moderar` e `importar` a `server/acciones.mjs`.
+
+**Pasos.** Para formulario, validar al recibir. Para CSV autorizado añadir lote privado con fuente, fecha, total, estado y filas por páginas de menos de 32 KiB. Campos mínimos `source, postId, commentId, authorId, occurredAt, text`. Deduplicar la misma observación por fuente, publicación e ID. Ordenar por fecha e ID. Filtrar plazo, respuestas permitidas, palabra completa, menciones distintas sin automención y exclusiones. Solo después agrupar entradas válidas por identidad. Registrar `fuera_plazo`, `requisito`, `duplicada` o `revision`. Tratar un alias ambiguo como pendiente. No unir identidades entre redes sin vínculo verificado.
+
+**Prueba de aceptación.** Ensayar cuatro filas de dos autores. La primera de Ana falla, la segunda cumple, la tercera vuelve a cumplir y la de Luis cumple. Esperar dos válidas, una por requisito y una duplicada. Reimportar no suma. Un lote incompleto o una revisión pendiente bloquean la resolución. Una red wifi común no justifica exclusión.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR09 Cerrar la lista y sortear una sola vez
+
+**Dónde intervenir.** Crear `server/acciones-sorteo.mjs` y RPC privadas `acciones_cerrar` y `acciones_resolver` en el SQL candidato. En C6 mantener desactivada la operación real hasta la revisión prevista.
+
+**Pasos.** Al cerrar, bloquear la acción en la misma transacción que materializa el conjunto válido, ordenado por ID. Si ya hay cierre, devolverlo. Para resolver, recuperar ese conjunto en servidor. Si faltan titulares o reservas previstos, devolver `409 cupo_insuficiente` con recuento y dejar constancia. En el caso de ensayo fijar de antemano la cancelación motivada por falta de cupo. Obtener una permutación parcial sin reemplazo con `node:crypto.randomInt`, intercambiando en cada posición con una elegida uniformemente entre esa posición y el final. Guardar en una transacción con resolución única, comprobando pertenencia, cantidades y ausencia de repetidos. Ante carrera devolver la resolución persistida. No mostrar ni registrar candidatos provisionales.
+
+**Prueba de aceptación.** Con cinco IDs válidos, un premio y dos reservas se guardan tres IDs distintos. Inyectar una elección determinista solo en la prueba. Dos peticiones, incluso con claves distintas, devuelven el mismo acta. Lista vacía, cero premios asignados. Recargar, animar o exportar nunca repite el sorteo.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR10 Entregar el premio o llamar al siguiente suplente
+
+**Dónde intervenir.** Crear `studio-acciones-premios.mjs` y `server/acciones-entrega.mjs`. Tomar la verificación por local de [server/sellos.mjs](../server/sellos.mjs#L57-L92), sin consumir puntos del club.
+
+**Pasos.** Emitir al ganador identificado un código temporal de un solo uso para su plaza. Verificar local, identidad, vigencia y permiso del empleado. Bloquear la plaza antes de marcar `entregada`. Ante renuncia o vencimiento registrar fecha, actor y causa, invalidar el código y ascender al primer suplente aún elegible. Si no queda ninguno, registrar `sin_adjudicar`. Preparar una comunicación privada y una versión pública con alias autorizado o solo código de recibo.
+
+**Prueba de aceptación.** Dos lecturas simultáneas permiten una sola entrega. Un código antiguo, vencido o de otra sede falla. Tras la renuncia del primero, asciende la primera reserva sin sortear de nuevo. La publicación no contiene dirección, correo ni teléfono.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR11 Resolver un concurso de texto con jurado
+
+**Dónde intervenir.** Crear `commerce/acciones-jurado.mjs`, `studio-acciones-jurado.mjs` y la operación `evaluar` en `server/acciones.mjs`. Compartir `cerrar` con AR09 sin llamar al sorteo.
+
+**Pasos.** Configurar jurado y criterios al activar. Cerrar candidaturas y fijar las admitidas. Cada miembro puntúa una vez por entrada de 0 a 10 en enteros y motiva su voto. Para «Pon nombre al postre» sumar `6 × originalidad + 4 × relación` y dividir entre `10 × número de jurados`. Comparar las sumas antes de redondear. Empate por mayor suma de originalidad y después decisión motivada prevista en bases. Si falta un voto impedir el fallo. Registrar orden y reservas en la resolución común.
+
+**Prueba de aceptación.** Con votos (8,6) y (10,8) el resultado es 8,2. Sin permiso, 403. Empate sin motivo, fallo bloqueado. Tras resolver, ningún voto puede cambiar. Preparar entrega en AR10 sin invocar aleatoriedad.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR12 Ampliar a fotos y voto popular
+
+**Dónde intervenir.** Crear `server/acciones-medios.mjs` y `studio-acciones-galeria.mjs`. Ampliar el SQL candidato con `accion_obras` y `accion_votos`. Mantener separada [la biblioteca del restaurante](../restaurant-media.js#L35-L54).
+
+**Pasos.** Ensayar con imágenes propias ficticias. Flujo privado de subida con autorización temporal, validación de tamaño, formato y contenido, eliminación de metadatos y revisión de derechos antes de mostrar. Guardar solo la referencia en la entrada. Permitir retirar obra y revocar su acceso. Primera modalidad pública, un voto por cuenta verificada y acción con índice único. Mantener el premio popular separado del fallo del jurado salvo bases que fijen una ponderación.
+
+**Prueba de aceptación.** Una obra pendiente no es descargable públicamente. Tras retirada desaparece de la galería. Dos personas en la misma wifi pueden votar. Dos envíos de la misma cuenta solo cuentan una vez. No publicar fotos reales hasta revisar derechos y retirada.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR13 Atribuir visitas, participaciones y ventas
+
+**Dónde intervenir.** Crear `server/acciones-informe.mjs` y la vista de resultados en `studio-acciones.mjs`. Leer [coupon_redemptions](../supabase/migrations/20261216170000_quotes_fs10.sql#L28-L39) y [orders](../supabase/migrations/20261216160000_orders_fs11.sql#L21-L35).
+
+**Pasos.** Registrar `visita`, `recibida`, `valida` y `entregada` como hechos distintos. Incorporar el origen normalizado de AR06 al primer registro válido. Para ventas unir por restaurante y `quote_id`, agregar operaciones por pedido sin multiplicar canjes y separar pagos pendientes, capturados, devoluciones parciales y totales. Venta neta en céntimos igual a lo capturado menos lo devuelto. Si solo se dispone de código común, informar ventas por acción y dejar la red desconocida.
+
+**Prueba de aceptación.** Reproducir el ejemplo de §7. Una confirmación impagada da un canje y cero ventas. Cobro de 3.200 y devolución de 500 dejan 2.700 netos. Si faltan eventos, indicar «Sin datos». Con cero visitas no calcular porcentaje.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR14 Acreditar referidos y entradas adicionales
+
+**Dónde intervenir.** Crear `commerce/acciones-referidos.mjs`, `server/acciones-referidos.mjs` y `accion_referidos` en el SQL candidato. Vincular con la compra verificada de [server/orders.mjs](../server/orders.mjs).
+
+**Pasos.** Emitir un código opaco por acción y participante. Atribuir al primer código válido antes de la compra. Rechazar autorreferidos. Registrar la recompensa de ambas partes en una operación única por pedido y beneficiario. Para el ensayo, una entrada adicional por primera compra neta positiva del invitado, máximo tres por invitador. Ante devolución total antes del cierre revertir una sola vez. Después del cierre registrar la incidencia sin recalcular el fallo. Los pesos nunca vienen del navegador.
+
+**Prueba de aceptación.** Tres avisos del mismo cobro generan una recompensa por parte. Abrir la URL no da puntos. Una devolución total neutraliza el beneficio pendiente. No mezclar este saldo con sellos ni activar pesos en el sorteo simple.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR15 Cuestionarios, sorteos ponderados y premio inmediato
+
+**Dónde intervenir.** Crear `commerce/acciones-juego.mjs`, `server/acciones-juego.mjs` y `accion_jugadas` con inventario por premio. Reutilizar el contrato de entrega. No convertir [juego-tabla.mjs](../juego-tabla.mjs#L1-L2) en un sorteo implícito.
+
+**Pasos.** Separar tres modos. En cuestionario, evaluar respuestas en servidor y conservar versión. Para pesos, sumar solo méritos acreditados, elegir un entero uniforme dentro del total, recorrer pesos acumulados y retirar a la persona ganadora. Para ruleta o rasca, validar un intento por identidad y acción, bloquear existencias, resolver el premio o ausencia de premio y guardar la jugada en la misma transacción. Mostrar la animación después. Publicar las reglas de agotamiento antes de abrir.
+
+**Prueba de aceptación.** Con una unidad y cien solicitudes simultáneas, como máximo una concesión y nunca saldo negativo. Repetir la misma jugada devuelve su resultado. Con movimiento reducido se ve el resultado sin giro. Mantener C6 real apagada.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR16 Importar comentarios mediante canales autorizados
+
+**Dónde intervenir.** Crear `server/acciones-fuentes.mjs` y adaptadores separados por proveedor. Primero `fuenteFicticia`, después la conexión aprobada. Guardar `accion_lotes` con origen, publicación, cursor, corte, recuento y errores.
+
+**Pasos.** Definir `leerPagina({cuenta, publicacion, cursor, corte})` que devuelve `{filas, siguiente, completa, errores}`. Validar cuenta y titularidad del local. Usar permisos específicos y mantener credenciales en servidor. En límite temporal respetar la espera del proveedor. En fallo persistir cursor, marcar parcial y permitir continuar. Distinguir respuestas de comentarios principales. Si no se puede acreditar una condición, impedir que sea requisito automático.
+
+**Prueba de aceptación.** Dos páginas con un comentario repetido conservan una sola observación. Caída en la segunda impide cerrar. Reanudar conserva el recuento. Sin autorización usar inscripción propia prevista en las bases, sin inventar datos ni cambiar las reglas de una acción activa.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR17 Responder a «CENA» en Instagram
+
+**Dónde intervenir.** Crear `server/acciones-instagram.mjs` y una bandeja privada `accion_mensajes` por cuenta, comentario y finalidad. En ensayo entregar los eventos simulados al adaptador directamente.
+
+**Pasos.** Validar el origen del evento, localizar la cuenta y la publicación asociadas y comparar la palabra completa sin distinguir mayúsculas. Una sola respuesta por comentario, incluso si coinciden dos reglas. Dentro de la ventana permitida, ofrecer el enlace propio. Registrar `pendiente`, `enviado`, `incierto` o `fallido`. Si el proveedor no confirma, consultar el estado antes de reenviar. Separar permiso de mensajería y permiso para leer comentarios.
+
+**Prueba de aceptación.** Repetir dos veces el mismo evento produce una salida simulada. «Escenario» no activa «CENA». Un comentario nunca crea una entrada por sí solo. Fuera de plazo o sin permiso, cero envíos.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR18 Programar publicaciones por cuenta, C26 D
+
+**Dónde intervenir.** Crear `server/acciones-publicacion.mjs` y una cola `accion_publicaciones` por versión, destino, cuenta e instante. Reutilizar [haz](../publicar-redes.js#L138-L149) para generar el material.
+
+**Pasos.** La cola necesita una copia autorizada del archivo accesible al servidor. IndexedDB del dueño no está disponible con el navegador cerrado. Empezar con material de prueba y un consumidor simulado. Separar subir borrador de publicar. Guardar ID externo y estados por destino. Solo marcar confirmada con evidencia del proveedor. Si caduca el acceso o la acción ya cerró, detener el anuncio y ofrecer revisión. Mantener `hecha[red]` como marca manual independiente.
+
+**Prueba de aceptación.** Simular dos destinos. Uno confirma y otro falla. Reintentar el fallido no duplica el primero. Sin copia de servidor o sin autorización, mantener el flujo manual. No programar tareas reales ni publicar en cuentas de clientes.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR19 Atender consultas y notificar premios
+
+**Dónde intervenir.** Crear `server/acciones-mensajes.mjs`. Integrar una referencia de acción opcional en [studio-inbox.mjs](../studio-inbox.mjs#L1-L10). Mantener [la invitación comercial](../studio-customers.mjs#L17-L25) separada.
+
+**Pasos.** Enlazar cuenta, conversación y acción del mismo restaurante. Mostrar texto como texto y asignar a atención. Registrar estado por evento del proveedor. Para ensayo usar una bandeja simulada. Para aviso individual comprobar legitimación, destinatario y plantilla aplicable. Para marketing exigir permiso vigente del canal, baja efectiva y revisión prevista en el plan. Si se retira el permiso, volver a comprobarlo al despachar.
+
+**Prueba de aceptación.** Un mismo aviso repetido no abre dos conversaciones. Una baja bloquea el envío comercial que esperaba en cola. El agente de otro local no ve mensajes. Sin conexión real se puede copiar un borrador y nunca se muestra «Enviado».
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+### AR20 Cerrar la entrega y poder apagarla
+
+**Dónde intervenir.** Crear `tests/acciones-modelo.mjs`, `tests/acciones-pg.mjs`, `tests/acciones-e2e.mjs` y `.github/workflows/acciones.yml` de forma incremental desde la primera ficha que los use. Seguir [el flujo de redes](../.github/workflows/publicar-redes.yml) y [el de sellos](../.github/workflows/sellos.yml).
+
+**Pasos.** Una rama y PR en borrador por pieza funcional, pruebas de la pieza en esa misma entrega, sin instalar dependencias en la copia de trabajo. Cubrir apagado, local habilitado y segundo local deshabilitado. Registrar versión, pruebas, fallos y qué no se pudo comprobar. Apagar primero altas y trabajos nuevos, preservar obligaciones de premios, historial y acceso de soporte restringido. No eliminar datos ni revertir cobros al apagar la interfaz.
+
+**Prueba de aceptación.** Al desactivar, no quedan pestañas, lecturas públicas ni trabajos nuevos. Siguen disponibles la publicación manual y el resto de Studio. El responsable dispone de un procedimiento de entrega para premios pendientes. No declarar lista para venta una pieza pendiente de validación real.
+
+[Volver al índice de fichas](#10-fichas-de-trabajo)
+
+## 11. Ensayo y entrega
+
+### Primer ciclo para un junior o una IA
+
+1. Leer [DOCUMENTO-UNICO.md](DOCUMENTO-UNICO.md) y comprobar `git status --short --branch`, `git rev-parse HEAD` y la base de trabajo. Usar una rama de desarrollo aislada por pieza. Registrar qué símbolos han cambiado desde esta revisión. No editar las copias de REA.
+2. Para AR01, preparar primero el caso «sin pestaña» en [tests/encendido-por-local.mjs](../tests/encendido-por-local.mjs#L19-L34) y [tests/studio-orden-e2e.mjs](../tests/studio-orden-e2e.mjs). Ampliar el mapa `STATUS` y el censo de paneles. Añadir la respuesta de estado en el servidor y luego montar la UI. Al cambiar de pestaña y volver, el texto escrito debe seguir ahí.
+3. En los dobles de prueba usar `COMMERCE_ENABLED=1`, `ACCESOS_TEST=1`, `STUDIO_ORDEN_TEST=1`, `PUBLICAR_REDES_TEST=1` y el futuro `ACCIONES_TEST=1`. Repetir con cada dependencia ausente. El cargador de redes omite localhost. Usar el entorno interceptado de [tests/publicar-redes-e2e.mjs](../tests/publicar-redes-e2e.mjs#L14-L30), sin quitar la protección. No configurar variables reales de producción.
+4. En AR02, iniciar [pgSandbox](../tests/support/pg-sandbox.mjs#L21-L35). Tras cargar las migraciones existentes, leer explícitamente el SQL candidato con `readFile` y aplicarlo solo a la instancia de prueba con `db.exec`. El directorio de candidatos no se carga solo. Inyectar reloj, sesión y RPC ficticios antes de probar las rutas. Nunca usar claves reales. PGlite permite verificar invariantes y reintentos. Para afirmar concurrencia real, repetir la disputa en dos conexiones PostgreSQL aisladas de ensayo.
+5. Cada pieza añade sus casos al conjunto indicado abajo. Primero registrar el fallo, después el cambio mínimo, luego la regresión. Para una integración sin credenciales usar un proveedor simulado con éxito, denegación, repetición y espera agotada. El resultado queda «ensayado con simulador» hasta validación externa.
+
+### Pruebas que se deben escribir o ampliar
+
+| Fichas | Archivo de prueba y señal de éxito |
+|---|---|
+| AR01, AR05 | Ampliar las pruebas de navegación y redes. Añadir a `tests/acciones-e2e.mjs` pestaña única, formulario, borrador, recarga, cambio de local y estado apagado. |
+| AR02, AR06–08 | `tests/acciones-modelo.mjs` valida fechas, filtros y origen. `tests/acciones-pg.mjs` cubre acceso cruzado, revisiones, repetición, apagado y cierre. Simular 1 ms antes, justo al inicio y justo al fin. |
+| AR03–04 | Ampliar [fs07-promotions](../tests/fs07-promotions.mjs), [fs10-quote-pg](../tests/fs10-quote-pg.mjs#L115-L129) y [online-checkout-ui](../tests/online-checkout-ui.mjs). Interceptar el JSON real de `create` y comprobar que el descuento llega a la revisión. Probar también el recorrido desde el botón de Class 32, no solo el servicio. |
+| AR09–12 | `tests/acciones-pg.mjs` comprueba cierre único, suplencia, entrega, votación y jurado. En `tests/acciones-e2e.mjs` comprobar que no aparecen contactos en la galería, la red pública ni el mensaje final. |
+| AR13–15 | Modelo y base con pagos repetidos, reembolso, una última unidad, cuestionario incompleto, empate, pesos y denominador cero. Comparar contra §7 y §9. |
+| AR16–19 | Crear `tests/acciones-canales.mjs` con las respuestas simuladas de cada ficha. Fallar si se intenta contactar con una red real. Probar también retirada de permisos y cuentas de otro restaurante. |
+| AR20 | Repetir todos los grupos entregados en escritorio y móvil. Español e inglés, 320 y 390 px, teclado, foco visible, controles de 44 px, movimiento reducido, Chromium y WebKit. Verificar los estados vacío, cargando, fallo, sin permiso y con datos. |
+
+### Comandos para la futura fase de desarrollo
+
+Ejecutar desde la raíz de la **copia de ensayo** cuando el encargo permita ejecutar el proyecto. El entorno de CI de referencia prepara Playwright 1.55.0, GSAP 3.13.0 y PGlite 0.6.3 en [sellos.yml](../.github/workflows/sellos.yml#L63-L81). Usar recursos locales y datos ficticios. La auditoría documental no ejecutó estos comandos.
+
+```bash
+node tests/fs07-promotions.mjs
+node tests/fs08-access.mjs
+node tests/fs10-quote.mjs
+node tests/fs10-quote-pg.mjs
+node tests/online-checkout-ui.mjs
+node --import ./tests/support/local-resources.mjs tests/encendido-por-local.mjs servidor
+node --import ./tests/support/local-resources.mjs tests/studio-orden-e2e.mjs contrato menu juntar
+node --import ./tests/support/local-resources.mjs tests/publicar-redes-e2e.mjs datos foto calendario guardado
+```
+
+Solo después de crear las pruebas nuevas y en los grupos ya implementados:
+
+```bash
+node tests/acciones-modelo.mjs
+node tests/acciones-pg.mjs
+node tests/acciones-canales.mjs
+MOTOR=chromium node --import ./tests/support/local-resources.mjs tests/acciones-e2e.mjs
+MOTOR=webkit node --import ./tests/support/local-resources.mjs tests/acciones-e2e.mjs
+```
+
+### Qué hacer si algo no cuadra
+
+| Síntoma | Primera comprobación |
+|---|---|
+| No aparece «Acciones» | Comprobar sesión de dueño, zona Clientes, `redes-status`, `acciones-status`, dominio de ensayo, botón registrado y visibilidad del panel. Si hay 503 revisar primero `prepare`. |
+| Se ve el descuento en la bolsa pero el total es otro | Inspeccionar sede, `coupon` de `create`, versión publicada, `detail.reason` y desglose devuelto. No forzar el importe desde el cliente. |
+| El sorteo no se puede resolver | Comprobar hora del servidor, versión, lotes incompletos, entradas en revisión y número de plazas. Si existe acta, recuperarla. No crear un segundo sorteo. |
+| Se perdió la confirmación de un envío o de un premio | Recuperar por clave y consultar estado persistido. Mantener el estado incierto hasta conciliarlo. No reenviar ni premiar a ciegas. |
+
+### Límites de decisión y relevo
+
+- **Puede avanzar en ensayo** el desarrollo con contratos y datos inventados, simuladores y SQL candidato en memoria. Si falta aprobación externa, conservar el adaptador simulado, registrar el bloqueo y seguir con otra ficha independiente.
+- **Antes de activar** revisar con el responsable las bases, privacidad, plazo de conservación, borrado y reclamaciones. Para C6 se mantiene la revisión de gestoría. Para C26 D se necesitan cuentas y permisos por plataforma. Los envíos comerciales masivos requieren además revisión de consentimiento y baja. Las reglas operativas de [Food Studio](DOCUMENTO-UNICO.md#L209-L223) siguen aplicándose a base de datos, producción, cobros y comunicaciones.
+- **Cierre de cada ficha.** Dejar en la PR el ID AR, revisión base, rutas cambiadas, referencia y licencia, prueba y resultado observado, capturas sin datos personales cuando corresponda, pendientes, mecanismo de apagado y siguiente ficha. Indicar separadamente «diseñada», «implementada», «ensayada» y «verificada en producción». En este documento todas las AR están **diseñadas**.
