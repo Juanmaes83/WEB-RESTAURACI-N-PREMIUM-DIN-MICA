@@ -1,6 +1,6 @@
 # Tu marca en todas partes, y su manual A4 (C17 y C19, fase 5)
 
-29/12/2026 · **Hecho y dormido.** Lo enciende `MARCA_TEST` en ensayo y la lista por local en Producción. Falta: que Juan lo vea.
+29/12/2026 · **Hecho y dormido.** Lo enciende `MARCA_TEST` en ensayo y la lista por local en Producción. Aprobado por Juan el 29/12.
 
 ## Qué cambia
 

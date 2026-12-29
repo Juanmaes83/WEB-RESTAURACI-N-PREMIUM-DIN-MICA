@@ -1,0 +1,39 @@
+name: Las reglas de la casa
+
+# C18 (29/12): una pieza sin sitio, con palabras de programador, sin inglés o con letra pequeña no pasa. Sin filtro de archivos a propósito: mira todas las PR.
+# Son segundos: sin navegador y sin instalar nada. Lo que hay que ver en pantalla lo miran studio-orden, studio-legible y studio-palabras.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
+jobs:
+  reglas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    name: las reglas de la casa
+    steps:
+      - uses: actions/checkout@v4
+        id: repo
+        timeout-minutes: 3
+        continue-on-error: true
+      - name: Segundo intento si la descarga se cuelga
+        if: steps.repo.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Las reglas
+        run: node tests/reglas.mjs
