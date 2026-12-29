@@ -1,16 +1,18 @@
 # Acciones en Food Studio · Promociones, sorteos y concursos
 
-[Relevo para continuar con AR10](HANDOFF-ACCIONES-AR10.md)
+[Relevo para continuar con AR11](HANDOFF-ACCIONES-AR11.md)
 
 **Clientes → Publicar en redes → Acciones** · Auditoría, implementación en ensayo y relevo
 
 En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupón y preparar varias publicaciones con enlaces a las bases. Al abrir cada enlace, el visitante ve la oferta o premio, las condiciones y el plazo en la zona de la sede. El restaurante puede consultar cuántas veces se abrió cada enlace según su origen y finalidad.
 
-**Hasta dónde llega AR09.** El responsable cierra la lista cuando termina el plazo y realiza un único sorteo con ganadores, suplentes y acta privada. Todavía no se avisa, entrega ni publica nada.
+**Hasta dónde llega AR10.** El restaurante entrega cada premio con un código de un solo uso, pasa al suplente si alguien renuncia o no lo reclama y prepara el resultado público solo con referencias. El ganador que participó en la web consulta su resultado con su cuenta. No se envía ningún aviso.
+
+**Hasta dónde llega AR09.** El responsable cierra la lista cuando termina el plazo y realiza un único sorteo con ganadores, suplentes y acta privada.
 
 **Hasta dónde llega AR08.** El responsable puede importar un CSV autorizado, revisar formularios y comentarios y justificar decisiones. La ficha admite participación verificada en ensayo, sin suscripción comercial. El fallo del jurado corresponde a AR11. La difusión sigue siendo manual.
 
-> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR09 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
+> Revisión estática de [main · 67d82a16](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/67d82a167dc423cbfd713cd3befb0781fc1dcae4), tras la [PR #422](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/422). La copia local `work` estaba en `5f662cef`, antes de esa integración. Se contrastó el Markdown «PROMOCIONES Y SORTEOS SOCIAL MEDIA» con el código, las migraciones, los planes y las pruebas escritas. En la auditoría inicial no se ejecutaron el proyecto ni las pruebas. Los ensayos posteriores de AR01 a AR10 se detallan abajo. No se verificaron despliegues, cuentas sociales ni datos reales.
 
 ## Empieza aquí
 
@@ -20,9 +22,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | Saber qué aporta cada referencia y qué licencia tiene | [Selección de GitHub](#7-ampliación-de-la-búsqueda-en-github) y [cantera REA y SCULPT](#8-cantera-rea-y-sculpt) |
 | Desarrollar una funcionalidad | [Contrato común y orden de entrega](#9-contrato-de-implementación-propuesto), [fichas](#10-fichas-de-trabajo) y [comprobaciones](#11-ensayo-y-entrega) |
 
-**Estado de entrega.** Nueve de veinte fichas (45 %) tienen implementación y pruebas en ensayo. La publicación del resultado sigue bloqueada hasta que AR10 defina la versión pública autorizada. AR10–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
+**Estado de entrega.** Diez de veinte fichas (50 %) tienen implementación y pruebas en ensayo. AR11–AR20 quedan diseñadas. Se inspeccionaron 31 de 33 referencias externas. Dos devolvieron 404. No se ha fusionado, desplegado ni activado el módulo.
 
-### Continuar desde AR10
+### Continuar desde AR11
 
 | Corte | Dónde está | Qué permite |
 |---|---|---|
@@ -35,8 +37,9 @@ En la rama de ensayo, el restaurante puede crear una acción, comprobar un cupó
 | [AR07 · PR #431](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/431) | [clientes/acciones-ar07](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/a3a41d23cd5e5f9d9d0218fee15b104f1a862724) | Participación verificada, justificante y reintento sin alta comercial |
 | [AR08 · PR #432](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/432) | [clientes/acciones-ar08 · 0991e947](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/0991e947accaf519eb7e7576f88c38a4c3ebed18) | Importación, revisión e historial por sede. |
 | [AR09 · PR #434](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/434) | [clientes/acciones-ar09 · 5e238dbb](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/5e238dbbcfbd4c80ac4d79a3817b33fc2fcb905b) | Cierre definitivo, sorteo único y acta. |
+| [AR10 · PR #435](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/435) | [clientes/acciones-ar10 · 961793a5](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/961793a53a47c685087298bb6825d1587795ffea) | Entrega con código de un uso, suplentes y resultado público. |
 
-**Siguiente trabajo · AR10.** [Continuar por AR10](HANDOFF-ACCIONES-AR10.md). Revisar #425 a #432 y #434 antes de abrir otra rama.
+**Siguiente trabajo · AR11.** [Continuar por AR11](HANDOFF-ACCIONES-AR11.md). Revisar #425 a #432, #434 y #435 antes de abrir otra rama.
 
 **Ficha pública en Chromium** · [320 px](acciones/ficha-320.png) · [390 px](acciones/ficha-390.png) · [1200 px](acciones/ficha-1200.png). Son ejemplos ficticios. El idioma cambia la interfaz y las fechas. Los textos del organizador se conservan en su idioma original.
 
@@ -675,6 +678,42 @@ instagram,p,4,2,2025-01-15T12:03Z,Cena,Luis,0
 [Volver al índice de fichas](#10-fichas-de-trabajo)
 
 ### AR10 Entregar el premio o llamar al siguiente suplente
+
+**Implementada en ensayo.** [PR #435](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/435) sobre AR09 5e238dbb. [Código 961793a5](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/961793a53a47c685087298bb6825d1587795ffea) · [Acciones y regresiones](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52618497527). Sin fusión ni migración compartida.
+
+**Cómo probar.** En Clientes → Publicar en redes → Acciones, abrir un sorteo ya realizado. Debajo del acta aparece «Premios y entrega», solo para propietario y encargado. «Preparar código» pide escribir cómo se comprobó la identidad y muestra un mensaje privado para copiar. En la lista de acciones, «Entregar un premio» sirve de mostrador: escribir el código, comprobarlo y confirmar.
+
+**Premios.** Al guardar el resultado se crea una fila por premio en `accion_entregas`. El plazo para reclamar son las horas fijadas en las bases, contadas desde el sorteo. Para un suplente se cuentan desde su ascenso.
+
+**Código.** Doce caracteres elegidos con `node:crypto.randomInt`, sin letras ni cifras que se confundan. La base guarda solo la huella SHA-256 ligada al restaurante. Crear otro anula el anterior. El que pide el ganador con su cuenta dura 15 minutos. El que prepara el responsable dura hasta el final del plazo.
+
+**Entrega.** La RPC bloquea la acción, vuelve a leer la plaza y comprueba sede, rol, plazo y estado antes de marcar `entregada`. Comprobar un código no lo gasta. Repetir la misma confirmación tras perder la respuesta devuelve la entrega guardada. Otra lectura recibe `entregada` con la fecha. No usa puntos ni sellos del Club.
+
+**Permisos.** Nuevo permiso `acciones.deliver` para propietario, encargado y atención. Atención ve solo el mostrador. No recibe acciones, participantes ni acta. Al leer un código válido ve premio, referencia y alias, para comprobar a la persona. Edición y cocina no entregan.
+
+**Suplentes.** Renuncia, plazo vencido o incumplimiento de las bases. Se guardan fecha, persona, causa y motivo, se anula el código y asciende la primera reserva que no haya tenido ya un premio. No se sortea de nuevo y el acta no cambia. Sin reservas, la plaza queda `sin_adjudicar`. `accion_entrega_eventos` conserva cada paso y un disparador impide modificarlo.
+
+**Ganador.** Si participó en la web, la ficha cerrada muestra «Tu resultado» antes de las bases. Entra con la misma cuenta y ve su estado, plazo y sede. El código se pide aparte y no se guarda en el navegador. Quien no ganó, está en espera o perdió el premio ve su propio mensaje.
+
+**Publicación.** El selector ofrece «Resultado» con la acción cerrada y algún premio adjudicado. El texto lleva título, sede y referencias de justificante: los ocho primeros caracteres del identificador que recibió cada participante. No lleva alias, porque hoy no se pide permiso para publicarlo. Si un suplente sustituye a alguien, el editor rechaza el texto anterior. Lo ya publicado en una red hay que corregirlo a mano.
+
+**Contrato.** POST /api/orders. Con `acciones-studio`: `emitir` y `sustituir` llevan `accionId`, `revision`, `clave` y `datos` con `plaza`, `entrada`, `motivo` y, al sustituir, `causa`. `entregar` lleva `clave` y `datos` con `codigo`, `locationId` y `confirmar`. La operación `ver` añade `premios` para propietario y encargado. `acciones-premio` es la consulta del participante. Conflictos 409: `premio`, `premio_vencido`, `premio_vigente`, `codigo_vencido`, `otra_sede`, `entregada` y `premios` al archivar con premios pendientes.
+
+**REA y SCULPT.** Leídos en su revisión fijada. R13 016f21e7 recorre las reservas en orden, comprueba cada una antes de ascenderla y guarda el motivo. Lo hace en bloque, sin bloqueo, y sobrescribe el estado anterior. Aquí se asciende una plaza cada vez, bajo bloqueo y con historial fijo. A06 c10e415e parte de una vista pública prudente y admite solo modos conocidos. Permite publicar correos y teléfonos recortados. Aquí no salen ni recortados. R13 no incluye licencia y A06 es AGPL-3.0: solo se tomaron ideas. Implementación original, sin código, medios ni dependencias ajenas.
+
+**Pruebas.** Pasaron en local todas las de Acciones, `fs08-access`, `sellos` y `encendido-por-local`. `acciones-premios` cubre código antiguo, vencido, usado, de otra sede y de otro restaurante, permisos, renuncia, vencimiento, historial, publicación, RLS y apagado. En PostgreSQL con dos conexiones se comprobó la espera real del bloqueo: dos lecturas del mismo código dan una entrega, y una renuncia que compite con una entrega no duplica el premio. `acciones-premios-ui` recorre responsable, mostrador y ganador a 320, 390 y 1200 px, con respuestas perdidas y en los dos idiomas.
+
+**Errores encontrados y corregidos.** Quien pedía un código sin tener premio recibía uno que no servía. Ahora solo se devuelve el que queda guardado. El resultado del ganador aparecía al final de la página, debajo de las bases. La nota del código quedaba pegada al botón. El aviso de premio ya entregado no usaba la hora del restaurante. Quedan corregidos en el mismo commit.
+
+**CI verificada.** Los veinte controles de GitHub sobre 961793a5 terminaron en verde. [Artefacto temporal](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/actions/runs/52618497527/artifacts/18184544725), siete días. Las capturas de WebKit no se han revisado a la vista, porque la red de esta sesión no permite descargarlas.
+
+**Evidencias en Chromium.** [Premios 320 px](acciones/ar10/lista-320.png) · [390 px](acciones/ar10/lista-390.png) · [1200 px](acciones/ar10/lista-1200.png) · [Código y mensaje](acciones/ar10/codigo-390.png) · [Pasar al suplente](acciones/ar10/suplente-390.png) · [Mostrador](acciones/ar10/mostrador-390.png) · [Código ya usado, inglés](acciones/ar10/usado-en-390.png) · [Estado final, inglés](acciones/ar10/final-en-390.png) · [Ganador](acciones/ar10/ganador-390.png) · [Su código 320 px](acciones/ar10/ganador-codigo-320.png) · [390 px](acciones/ar10/ganador-codigo-390.png) · [1200 px](acciones/ar10/ganador-codigo-1200.png) · [Sin premio, inglés](acciones/ar10/sin-premio-en-390.png) · [Acceso](acciones/ar10/acceso-390.png) · [Vídeo ralentizado del panel](acciones/ar10/studio.webm). Nombres ficticios. Sesión y transporte simulados. Los códigos de las imágenes son de bases ya destruidas.
+
+**Rutas.** [server/acciones-entrega.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/server/acciones-entrega.mjs) · [server/acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/server/acciones.mjs) · [server/commerce-http.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/server/commerce-http.mjs) · [supabase/candidates/acciones.sql](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/supabase/candidates/acciones.sql) · [studio-acciones-premios.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/studio-acciones-premios.mjs) · [studio-acciones.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/studio-acciones.mjs) · [studio-acciones-sorteo.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/studio-acciones-sorteo.mjs) · [publicar-redes-studio.js](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/publicar-redes-studio.js) · [accion-premio.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/accion-premio.mjs) · [accion-participar.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/accion-participar.mjs) · [accion.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/accion.mjs) · [accion.html](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/accion.html) · [commerce/acciones-redes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/commerce/acciones-redes.mjs) · [commerce/access.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/commerce/access.mjs) · [tests/acciones-premios.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/tests/acciones-premios.mjs) · [tests/acciones-premios-ui.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/tests/acciones-premios-ui.mjs) · [tests/acciones-redes.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/tests/acciones-redes.mjs) · [tests/acciones-concurrencia.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/tests/acciones-concurrencia.mjs) · [.github/workflows/acciones.yml](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/961793a53a47c685087298bb6825d1587795ffea/.github/workflows/acciones.yml).
+
+**Límites y apagado.** Candidato SQL solo en bases desechables. Requiere COMMERCE_ENABLED=1, PUBLICAR_REDES_TEST=1 y ACCIONES_TEST=1 fuera de producción. La consulta del ganador necesita además ACCIONES_FICHA_TEST y ACCIONES_PARTICIPAR_TEST. Quitar ACCIONES_TEST lo desactiva. Food Studio no comprueba la identidad de quien llega desde una red: lo hace el responsable y queda su explicación. No envía mensajes. No hay lector de cámara, el código se escribe. Una plaza vencida no pasa sola al suplente: lo confirma el responsable.
+
+**Pendiente de Juanma.** Decidir si se pedirá permiso para publicar el alias. Revisar con la gestoría la prueba de identidad exigible, cuánto tiempo se conserva el historial y las retenciones fiscales de los premios.
 
 **Dónde intervenir.** Crear `studio-acciones-premios.mjs` y `server/acciones-entrega.mjs`. Tomar la verificación por local de [server/sellos.mjs](../server/sellos.mjs#L57-L92), sin consumir puntos del club.
 
