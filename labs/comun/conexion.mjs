@@ -107,7 +107,7 @@ export function mostrar(parent,experience,dishes,lang,options,withPhoto=true){
       if(busy)return;
       busy=true;
       status.textContent='';
-      try{await onAction({experience,action:a.id,ids:dishes.map(d=>d.id)})}
+      try{await onAction({experience,action:a.id,ids:dishes.map(d=>d.id),...(options.ref?{ref:options.ref}:{})})}
       catch{status.textContent=es?'No se pudo completar. Vuelve a intentarlo.':'Could not complete this. Please try again.'}
       finally{busy=false}
     };
