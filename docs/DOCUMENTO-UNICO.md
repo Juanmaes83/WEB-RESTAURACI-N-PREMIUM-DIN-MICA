@@ -10,14 +10,14 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 46 módulos que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 58 módulos (11 son de Acciones) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
 | Web, carta y Studio | Funcionan | Publicar y volver atrás en un minuto está ensayado, pero sin conectar (V6) |
 | Pedir y pagar | Encendido para un solo local de prueba, con Stripe de prueba | Stripe real (V8) |
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
-| 46 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
+| 58 módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
 | Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
@@ -26,9 +26,10 @@
 **Abierto ahora en GitHub, y en este orden (30/12):**
 
 1. **Acciones, 20 fichas (#456).** Diseño aprobado y fusión autorizada por Juan el 30/12, dormida. Las PR #425 a #447 son sus piezas sueltas: ya van dentro.
-2. **E1, un evento con un solo enlace.** Construida. Espera el visto bueno visual de Juan.
-3. **C9, pedir desde la mesa.** Construida y con el visto bueno visual. Va detrás de la E1.
-4. **Experiencias de Codex (#457 a #471).** Las doce entregadas, corregidas y validadas en Chromium. Juan autorizó el 30/12 subirlas e integrarlas, apagadas. Siguiente paso: la integración, en su propia PR.
+2. **Juegos con tu carta (C35), con las piezas de Codex (#457 a #471).** Nueve juegos integrados y dormidos (`EXPERIENCIAS_TEST`). Juan autorizó el 30/12 integrarlos apagados si estaban bien. Falta su visto bueno visual.
+3. **E1, un evento con un solo enlace.** Construida. Espera el visto bueno visual de Juan.
+4. **C9, pedir desde la mesa.** Construida y con el visto bueno visual. Va detrás de la E1.
+5. **Las otras seis piezas de Codex (EX06 y EX08 a EX12).** Entregadas y revisadas. Necesitan datos de otros módulos: club, fotos, recuerdos, celebraciones y eventos. Van en una segunda PR.
 
 **Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo`; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
 
@@ -112,7 +113,8 @@ Por orden y de una en una.
 | **C32** | **Informe gratuito del local** (mismo encargo). **Aprobado por Juan y dormido** (30/12, `INFORME_LOCAL_TEST`): herramienta de visita con lo que se ve en Google y lo que contesta la IA. Ver [`INFORME-LOCAL.md`](INFORME-LOCAL.md) | Pedirlo desde la portada necesita correo y privacidad; avisar de reseñas nuevas, la conexión con Google | Informe de ejemplo, cada dato con fuente y fecha, y hueco donde falte: probado |
 | **C33** | **Confirmar asistencia en un enlace** (mismo encargo). **Aprobado por Juan y dormido** (30/12, `CELEBRACIONES_TEST`): el invitado dice si viene, con cuántos y sus alergias, y el local lo ve en Fiestas. Ver [`INVITACIONES.md`](INVITACIONES.md) | Falta aplicar la tabla en la base de ensayo | El invitado confirma y el local lo ve en el Studio |
 | **C34** | **Grupos y eventos — La casa llena**, en cinco lotes. **E1 construida** (30/12): un evento, un enlace y un QR, con plantillas y menú | E1: visto bueno visual de Juan. E2 a E5 necesitan su sí. Ver [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md) | Un evento de prueba completo con un solo enlace |
-| **C35** | **Experiencias de Codex (EX01–EX12), conectadas a la carta** (decisión de Juan, 30/12). Cada una vale como juego y de verdad: lleva a platos, pizzas o menús sorpresa reales. Antes de pedir se ven el plato, el precio y los alérgenos | **Las doce entregadas y auditadas en Chromium** (30/12, #457 a #471). Codex hizo los 17 y los 16 cambios pedidos, comprobados en `5ed9579e`. Falta: integrarlas apagadas y ponerlas en el Studio, Safari, un móvil real y el visto bueno visual. EX05 pide marcar cada plato (dulce o salado, caliente o frío, ligero o contundente) | Desde cada experiencia se llega a un plato publicado, una reserva o el libro, y sin callejones |
+| **C35** | **Experiencias de Codex (EX01–EX12), conectadas a la carta** (decisión de Juan, 30/12). Cada una vale como juego y de verdad: lleva a platos y menús reales, con precio y alérgenos. Ver [`JUEGOS-CON-TU-CARTA.md`](JUEGOS-CON-TU-CARTA.md) | **Primera parte construida y dormida** (`EXPERIENCIAS_TEST`): nueve juegos con seis piezas (EX01 a EX05 y EX07), en la web, en el QR de la mesa y en el Studio. Falta: visto bueno visual, un móvil real y la segunda parte (EX06 y EX08 a EX12). EX09 necesita que Juan aclare de dónde viene la música | Las doce dentro, apagadas, cada una con su sitio en el Studio |
+| **C36** | **Segunda generación de Codex (EX13–EX36)**, con Memory Maker y Table Connect (misión de Juan, 30/12). Codex construye en `labs/`; Claude audita e integra. Acuerdos: [`COORDINACION-EX13-EX36.md`](COORDINACION-EX13-EX36.md) | Codex prepara la primera entrega: Memory Maker y EX13, «La portada de tu noche». Table Connect espera una sola sesión de mesa, común con la C9 | Cada pieza, auditada con su SHA e integrada dormida |
 | **C26** | **Publicar en redes y WhatsApp desde el Studio** (pedido por Juan el 29/12). Una sola sección en «Clientes», en cuatro piezas: ver [`PLAN-STUDIO.md`](PLAN-STUDIO.md), «Publicar en redes» | **Piezas A, B y C fusionadas y dormidas** (29/12, #422, `PUBLICAR_REDES_TEST`): ver [`PUBLICAR-EN-REDES.md`](PUBLICAR-EN-REDES.md). Falta: que Juan lo vea, y la pieza D (publicar solo), que pide cuentas de empresa (J5) | El dueño prepara una publicación con su foto o su vídeo, la deja en el calendario y la publica sin salir a buscar el archivo |
 | **C27** | **Que «Publicar» no confunda.** El botón negro de arriba publica la web. Con las redes al lado, tiene que decirlo: «Publicar mi web» | **Hecho y fusionado** (#422), dentro del Studio por zonas, dormido (29/12) | Nadie publica la web creyendo que sube un vídeo |
 | ~~C28~~ | Comprobaciones que se quedaban esperando. **Hecho el 30/12:** #451, en `main`. Las 113 que faltaban tienen límite. De paso, las 50 fotos del orden del Studio quedaron apuntadas en el catálogo de la biblioteca | «class7-editorial-flow» no se despierta sola: su cambio no se ha probado en GitHub | Una réplica lenta no corta ninguna comprobación |
@@ -150,7 +152,7 @@ Por orden y de una en una.
 
 | Claude puede seguir ya | Espera a Juan | Qué hace falta |
 |---|---|---|
-| Fusionar C33, Acciones, E1 y C9; integrar las doce de Codex; C29 | Primera venta: V1, V7 a V10 | Nombre y dominio |
+| Fusionar Acciones, juegos con la carta, E1 y C9; segunda parte de Codex; C29 | Primera venta: V1, V7 a V10 | Nombre y dominio |
 | V4 y V9, terminadas en una Preview | Publicar lo legal: V2, V3 | Titular, NIF, domicilio y contacto. Un abogado |
 | V6 y V14, ensayadas con una base en memoria | Probar en un local: V5 y casi todo el apartado 5 | Un local piloto |
 | Manual de una página para el local (V11) | Conector del TPV: J1 | Qué TPV y qué versión usan los dos locales |

@@ -22,6 +22,7 @@ import {serverSupabaseUrl,serverPublishableKey} from './supabase-env.mjs';
 import {serviceDemand,serviciosEnabled} from './service-demand.mjs';
 import {cajaStatus} from './caja.mjs';
 import {sumiller,sumillerEnabled} from './sumiller.mjs';
+import {experiencias,experienciasEnabled} from './experiencias.mjs';
 import {carneStatus} from './carne.mjs';
 import {sellosService,sellosStatus} from './sellos.mjs';
 import {juegosService,juegosStatus} from './juegos.mjs';
@@ -135,6 +136,9 @@ export async function quotes(req,res){
     if(p.body.action==='caja-status')return send(res,await cajaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
     /* F4 · el sumiller (SUMILLER_TEST, nunca en Producción): los vinos publicados y, con respuestas, el resultado. Solo lee */
     if(p.body.action==='sumiller')return send(res,await sumiller({rpc:p.rpc,restaurantId:p.body.restaurantId,answers:p.body.answers}));
+    /* Juegos con tu carta (EX01–EX12): EXPERIENCIAS_TEST, nunca en Producción sin la lista. Solo lee. Ver docs/JUEGOS-CON-TU-CARTA.md */
+    if(p.body.action==='experiencias')return send(res,await experiencias({rpc:p.rpc,restaurantId:p.body.restaurantId,sign:signerFactory()}));
+    if(p.body.action==='experiencias-status')return send(res,{status:200,ok:true,enabled:experienciasEnabled(process.env,p.body.restaurantId)});
     /* Todo conectado (29/12): qué servicios tiene listos este local. ACCESOS_TEST, nunca en Producción sin la lista */
     if(p.body.action==='accesos-status')return send(res,await accesos({rpc:p.rpc,restaurantId:p.body.restaurantId}));
     /* C17 · la marca publicada del local, para que sus páginas se parezcan a su web. MARCA_TEST, nunca en Producción sin la lista */
@@ -189,7 +193,7 @@ export async function quotes(req,res){
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     if(p.body.action==='call')return send(res,await tableService({rpc:p.rpc}).call(String(p.body.code||''),p.body.restaurantId,String(p.body.kind||'')));
-    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok&&sumillerEnabled(process.env,p.body.restaurantId)?{...r,sumiller:true}:r)}
+    if(p.body.action==='table'){const r=await tableService({rpc:p.rpc}).table(String(p.body.code||''),p.body.restaurantId);return send(res,r.ok?{...r,...(sumillerEnabled(process.env,p.body.restaurantId)?{sumiller:true}:{}),...(experienciasEnabled(process.env,p.body.restaurantId)?{experiencias:true}:{})}:r)}
     /* Sala (28/12, lote E): la pantalla del local y los juegos de la espera; dormidos salvo SALA_TEST, nunca en Producción */
     if(p.body.action==='sala-status')return send(res,{status:200,ok:true,enabled:salaEnabled(process.env,p.body.restaurantId)});
     if(p.body.action==='salaCarta')return send(res,salaEnabled(process.env,p.body.restaurantId)?await salaCard({rpc:p.rpc},p.body.restaurantId):{status:404,ok:false,reason:'sala'});

@@ -97,6 +97,7 @@ Todas son recortes pequeños (354 KB en total) de imágenes que ya eran del proy
 | `fiestas` | `assets/reservations/marea/reservado.webp` |
 | `fotos` | `assets/biblioteca/tapas/ensaladilla-rusa.webp` |
 | `girar` | `assets/carta-viva/autor-vieira.webp` |
+| `juegos` | Composición propia: `tapas/croquetas-jamon`, `asiatico/ramen-tonkotsu` y `postres/tarta-queso`, de la biblioteca |
 | `horno` | `assets/oven-journey/pan-horneado.webp` |
 | `hoy` | `assets/biblioteca/momentos-oficio/barra-hoy.webp` |
 | `katana` | `assets/biblioteca/katana-viva/katana-acero.webp` |

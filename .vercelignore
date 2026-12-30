@@ -17,3 +17,6 @@ assets/**/sources/**
 
 # Database migrations and integration fixtures are deployment inputs, not public assets.
 supabase/
+
+# Capturas y vídeos de las pruebas de los juegos: no son de la web.
+labs/*/evidence

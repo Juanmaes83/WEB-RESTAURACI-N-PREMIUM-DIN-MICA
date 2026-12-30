@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080807" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Juega con la carta</title>
+  <!-- Juegos con tu carta (dormido con EXPERIENCIAS_TEST, nunca en Producción sin la lista). Se llega desde la web, desde mesa.html o con ?ensayo=1. Ver docs/JUEGOS-CON-TU-CARTA.md -->
+  <link rel="stylesheet" href="./experiencias.css" />
+</head>
+<body>
+  <main id="app"><p class="ex-aviso">Cargando…</p></main>
+  <script src="./dos-idiomas.js"></script>
+  <script type="module">
+    import {start} from './experiencias.mjs';
+    start();
+  </script>
+<script src="./accesos-volver.js" defer></script>
+<script type="module" src="./marca-local.mjs"></script>
+</body>
+</html>
