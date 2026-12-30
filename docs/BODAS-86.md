@@ -7,9 +7,17 @@ Una pareja prepara un enlace. Cada invitado confirma desde el móvil, encuentra 
 
 ## Cómo continuar en desarrollo
 
+### Relevo actual · ideas 9, 10 y 11
+
+Continuar en [PR #479](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/479) sobre #477. Leer primero [BODAS-RSVP.md](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/06e70736b0813873e46daecb59e9fd6276325954/docs/BODAS-RSVP.md). La rama `clientes/bodas-rsvp` incluye el programa anterior. Ensayo parcial sin despliegue. El dueño puede emitir y revocar enlaces personales, contar familias pendientes, consultar acompañantes y alergias y activar una actualización de 30 segundos.
+
+[Invitado móvil](bodas/rsvp/chromium-familia.png) · [Panel](bodas/rsvp/chromium-unidades.png) · [17 pruebas PGlite y dos recorridos Chromium](bodas/rsvp/pruebas.txt). API simulada en navegador. La prueba móvil y la del panel se verificaron por separado.
+
+**Continuación**. Resolver reemisión y evitar doble conteo entre enlace general y personal. Después separar permisos de pareja y cocina, completar el formulario y probar aislamiento. El resto de la matriz conserva la línea de partida.
+
 ### Programa del día · corte de revisión
 
-**Empezar por [PR #477](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/477)** en `clientes/bodas-programa`, [corte eabc6d6c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/eabc6d6c10280af82818231d754e9926e53c5c1c). Destino de revisión `clientes/evento-un-enlace`. [Ficha, reglas y comandos](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/eabc6d6c10280af82818231d754e9926e53c5c1c/docs/BODAS-PROGRAMA.md). Ensayo aislado. Pendientes revisión, CI, otros motores, dispositivo físico y activación.
+**Base anterior [PR #477](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/477)** en `clientes/bodas-programa`, [corte eabc6d6c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/eabc6d6c10280af82818231d754e9926e53c5c1c). Destino de revisión `clientes/evento-un-enlace`. [Ficha, reglas y comandos](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/eabc6d6c10280af82818231d754e9926e53c5c1c/docs/BODAS-PROGRAMA.md). Ensayo aislado. Pendientes revisión, CI, otros motores, dispositivo físico y activación.
 
 1. Abre **Studio → Fiestas → Preparar una invitación → Día y sitio**. En [el taller](bodas/programa/chromium-programa-taller.png) el dueño añade hasta doce momentos del día o del siguiente. [Ejemplo de error](bodas/programa/chromium-programa-error.png). No incluyas notas privadas.
 2. Mira la [portada](bodas/programa/portada-390.png), el [móvil](bodas/programa/ahora-390.png) y el [escritorio](bodas/programa/ahora-1440.png). El reloj cambia el momento destacado sin borrar la respuesta. Las correcciones guardadas se leen al reabrir el enlace. El aviso de cambio se marca a mano.
@@ -53,7 +61,7 @@ FOTOS=../evidencia node --import ./tests/support/local-resources.mjs tests/bodas
 ### Próximo lote recomendado
 
 1. Revisar #477 contra la última E1 y reproducir los ensayos de la ficha. Para cerrar la idea 6 faltan la propuesta del local, la aprobación de la pareja, notas internas separadas y salida a Pantalla.
-2. Leer `docs/INVITACIONES.md` y `docs/PROMPT-CONTINUAR-30-12.md` de la base. Preparar la ficha de RSVP personal y comprobar el alcance autorizado para E2 antes de programar.
+2. Leer `docs/INVITACIONES.md` y `docs/PROMPT-CONTINUAR-30-12.md` de la base. La ficha de RSVP ya está en #479. Retomar su apartado «Siguiente corte».
 3. Para **9–11 y 30**, construir la delegación E2 sobre la candidata. Vincular cada unidad al evento y separar el permiso de contestar del permiso de consultar datos operativos. Probar dos unidades con igual nombre, dos locales, un acceso revocado en mitad de la sesión y una autorización retirada para cocina. Solo entonces asignar puestos y registrar llegadas.
 4. Antes de vender, resolver la retención de datos, la revisión de bases de premios, las reglas sobre menores y los permisos de contenidos. No emitir pagos, notificaciones ni campañas desde el entorno de ensayo.
 

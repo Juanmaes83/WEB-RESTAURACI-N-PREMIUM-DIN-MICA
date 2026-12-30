@@ -1,0 +1,20 @@
+PASS reglas: sin casilla no hay alergias; quien no viene no lleva a nadie; lo raro se rechaza
+PASS el dueño la guarda; otro dueño, un anónimo y la tabla a pelo, no
+PASS programa por RPC · orden, límites, identidad y hora local
+PASS fechas y aforo imposibles no se guardan
+PASS con el enlace se ve la invitación, no quién viene ni cuánto cabe; otro local no la ve
+PASS RSVP familiar · dos homónimos, edición, privacidad, revocación y baja
+PASS contestar, volver y ver lo suyo; de la llave solo queda la huella; las alergias, con permiso
+PASS la base también exige el permiso, aunque el servidor fallase
+PASS el aforo cuenta acompañantes, y cambiar lo propio no se cuenta dos veces
+PASS quitar las alergias al cambiar la respuesta las borra de verdad
+PASS cerrada o fuera de plazo no admite respuestas, pero sí borrar la propia
+PASS el dueño quita una respuesta; la de otra invitación, no
+PASS a los 30 días las respuestas se borran y el enlace deja de abrir
+PASS borrar la invitación borra sus respuestas
+PASS E1 · platos: se limpia lo que llega, no se repiten y «sin alérgenos» nunca se da por hecho
+PASS E1 · cada persona elige; se cuenta para cocina y lo que ya no está pasa a «sin elegir»
+PASS las tres acciones están en la lista del servidor
+invitaciones-pg: 17 comprobaciones
+PASS unidad en móvil · nombre, alergia, permiso y enlace limpio
+PASS panel de unidades, actualización y cocina
