@@ -16,6 +16,8 @@ export function escena(host,options,id,css,render){
   const style=node(root,'link');
   style.rel='stylesheet';style.href=css;
   const app=node(root,'section');
+  app.hidden=true;
+  style.onload=style.onerror=()=>{app.hidden=false};
   let lang=options.lang==='en'?'en':'es',dispose;
   function draw(focus=true){
     dispose?.();
