@@ -11,9 +11,9 @@ Fusión de ensayo en una copia de usar y tirar: AR20 + el main de hoy (`0b0e6f8d
   - `server/encendido.mjs`: la lista de llaves. Se conservan las 63: 11 de Acciones, 8 de este lado y 44 comunes.
   - `studio-orden-datos.js`: textos en inglés. Solo aparece por la C25; se suman los dos.
   - `tests/tpv-envio-pg.mjs`: el horario de la prueba. Se juntan las dos correcciones.
-- Archivos que tocan las dos partes: esos tres y `restaurant-cloud-preview.js`, `server/commerce-http.mjs`, `server/site.mjs`, `studio-qr.mjs`, `tests/encendido-por-local.mjs`. Git los une solo. Lo que añade Acciones en el primero y el segundo está leído a mano: solo suma.
+- Archivos que tocan las dos partes: esos tres y `restaurant-cloud-preview.js`, `server/commerce-http.mjs`, `server/site.mjs`, `studio-qr.mjs`, `tests/encendido-por-local.mjs`. Git los une solo. Lo que añade Acciones en los cuatro primeros está leído a mano: solo suma.
 - **Pruebas de Acciones sobre la mezcla, en Chromium: 37 de 38 pasan** (21 de servidor y 16 de pantalla). La que falta, `acciones-concurrencia`, necesita un PostgreSQL de verdad y aquí no hay.
-- Pruebas compartidas que pasan: `tpv-envio-pg`, `m03-qr-pg`, `m03-qr-ui`, `juegos`, `recordatorio`, `connect-pg`, `fs07-promotions`, `fs10-quote-pg`, `online-checkout-ui`, `site-public-ui`, `encendido-por-local`.
+- Pruebas compartidas que pasan: `tpv-envio-pg`, `m03-qr-pg`, `m03-qr-ui`, `juegos`, `recordatorio`, `connect-pg`, `fs07-promotions`, `fs10-quote-pg`, `online-checkout-ui`, `site-public-ui`, `encendido-por-local`, `publicar-redes-e2e`, `studio-orden-e2e`. `studio-palabras-e2e` iba bien y no había terminado al escribir esto.
 - **Las reglas de la casa dan 24 avisos.** Llegaron a main después que Acciones: 11 llaves sin documento en `docs/`, 11 pruebas que el flujo ejecuta en un bucle y la regla no reconoce, `accion.html` sin fila en el plan del Studio, y una instalación sin límite de tiempo. Ninguno es un fallo del producto. **Sin arreglarlos no hay verde.**
 - Las 20 PR siguen abiertas y en borrador.
 
