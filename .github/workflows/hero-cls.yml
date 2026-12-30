@@ -37,7 +37,8 @@ jobs:
           test -f package.json || npm init -y >/dev/null 2>&1
           npm install --no-save playwright@1.55.0 gsap@3.13.0
           if [ -d /etc/apt/apt.conf.d ]; then printf 'Acquire::Retries "4";\nAcquire::http::Timeout "20";\nAcquire::https::Timeout "20";\n' | sudo tee /etc/apt/apt.conf.d/99-sin-esperas >/dev/null; fi
-          npx playwright install --with-deps chromium webkit
+          npx playwright install chromium webkit
+          for i in 1 2 3; do sudo timeout -k 10 240 env "PATH=$PATH" npx playwright install-deps chromium webkit && break; [ $i = 3 ] && exit 1; sudo dpkg --configure -a; done
       - name: CLS del hero · con red
         run: node tests/hero-cls-e2e.mjs
       - name: CLS del hero · con recursos locales

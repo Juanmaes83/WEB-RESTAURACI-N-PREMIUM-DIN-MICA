@@ -79,7 +79,7 @@ export function revisa(A,{FLAGS,CLOSED}){
   const una=x=>new RegExp('(^|[^\\w-])'+x.replace(/[.]/g,'\\.')+'(?![\\w-])','m');
   for(const f of pruebas){const x=f.slice(6);if(x!=='static-server.mjs'&&!una(x).test(W)&&!una(x.replace('.mjs','')).test(W)&&!pruebas.some((g,i)=>g!==f&&P[i].includes(x)))pon('prueba-suelta',f)}
   for(const f of flujos){const s=lee(f);if(/tests\/[\w-]*-(e2e|ui)\b/.test(s)&&!/webkit|macos/.test(s))pon('safari',f);
-    pon('espera',f,s.split('\n').filter(l=>/playwright install --with-deps|playwright install-deps/.test(l)&&!/\btimeout \d+/.test(l)&&!/^\s*#/.test(l)).length)}
+    pon('espera',f,s.split('\n').filter(l=>/playwright install --with-deps|playwright install-deps/.test(l)&&!/\btimeout (-k \d+ )?\d+/.test(l)&&!/^\s*#/.test(l)).length)}
   /* imágenes: cada una por su nombre. Las series que solo constan por su carpeta se cuentan por carpeta: una más ya se nota */
   const dicho=docs+F.filter(f=>/^assets\/.*\.(md|json)$/.test(f)).map(lee).join('\n');
   for(const f of F)if(MEDIO.test(f)&&f.startsWith('assets/')){const t=f.split('/');const sin=f.replace(/\.\w+$/,'.');let hay=dicho.includes(sin)||dicho.includes(sin.replace('assets/biblioteca/',''));if(t[2]==='studio-orden')hay=lee('docs/STUDIO-ORDEN.md').includes('`'+t[3].replace(/\.\w+$/,'')+'`');if(!hay)pon('imagen',t.slice(0,-1).join('/'))}
