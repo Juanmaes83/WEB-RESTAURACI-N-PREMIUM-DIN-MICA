@@ -1,9 +1,9 @@
-/* C34 · E2 · El mismo evento, visto por quien lo organiza o por quien está en la puerta. Cada uno con su enlace.
+/* C34 · E2 · El mismo evento, visto por quien lo organiza por quien está en la puerta o por cocina. Cada uno con su enlace.
    Quien organiza solo mira: quién viene, qué come y quién ha llegado. No ve alergias, y la página se lo dice.
    La puerta marca llegadas. Sin cobertura sigue marcando: la cola se guarda en ese móvil y sale sola al volver. Ver docs/INVITACIONES.md */
 import {awake,h} from './celebraciones-api.mjs';
-import {FONTS,contentFrom,dayText,initials,inkOn,summary,tally} from './commerce/invitacion.mjs';
-import {BATCH,MOST,arrivals,compare,enqueue,withQueue} from './commerce/evento.mjs';
+import {FONTS,contentFrom,dayText,extras,initials,inkOn,summary,tally} from './commerce/invitacion.mjs';
+import {BATCH,MOST,alergias,arrivals,compare,enqueue,withQueue} from './commerce/evento.mjs';
 const I=window.RestaurantIdiomas,t=I.t,$=id=>document.getElementById(id),q=new URLSearchParams(location.search),UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i,G='./assets/biblioteca/momentos-horas-grupos/',CAJON='fs-puerta:';
 I.add({'Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':'Not available.','No hay conexión. Prueba otra vez.':'No connection. Try again.','Probar otra vez':'Try again','Este enlace ya no vale. Pide otro al restaurante.':'This link no longer works. Ask the restaurant for a new one.','Este evento ya ha pasado.':'This event is over.',
   '{d}, a las {h}':'{d}, at {h}','Falta 1 día':'1 day to go','Faltan {n} días':'{n} days to go','Es hoy':'It’s today','Alergia: avisa a cocina':'Allergy: tell the kitchen','Imagen orientativa':'For illustration only',
@@ -13,6 +13,9 @@ I.add({'Ensayo · datos ficticios':'Rehearsal · made-up data','No disponible.':
   'Han llegado {n} de {m}':'{n} of {m} have arrived','Qué va a comer cada uno':'What everyone is eating','Sin elegir':'Not chosen','Quién viene':'Who is coming','No pueden venir':'Can’t make it','Han venido sin avisar':'Came without answering','Viene':'Coming','Viene, con 1 más':'Coming, with 1 more','Viene, con {n} más':'Coming, with {n} more','Ya está aquí':'Is here now','Han llegado {n}':'{n} have arrived','sin elegir':'not chosen','Acompañante {n}':'Guest {n}',
   'El presupuesto':'The quote','{m} para {n} personas, en «{r}».':'{m} for {n} people, in “{r}”.','Coincide con la gente que viene.':'It matches the people coming.','Vienen {n} más de las previstas. Habla con el restaurante.':'{n} more than planned are coming. Talk to the restaurant.','De momento faltan {n} para llegar a esa cifra.':'So far, {n} short of that number.','El precio ha cambiado desde entonces: hoy serían {x}.':'The price has changed since: today it would be {x}.','Este presupuesto ha caducado. Pide otro al restaurante.':'This quote has expired. Ask the restaurant for a new one.','Ese menú o esa sala ya no se ofrecen. Habla con el restaurante.':'That menu or room is no longer offered. Talk to the restaurant.','No reserva ni cobra nada.':'It books nothing and takes no payment.',
   'El libro de la celebración':'The celebration book','Abrir el libro':'Open the book','Se abre con el código que te da el restaurante.':'It opens with the code the restaurant gives you.','Las alergias no salen aquí: las ve solo el restaurante. Esta página deja de abrirse 30 días después de la celebración.':'Allergies are not shown here: only the restaurant sees them. This page stops opening 30 days after the celebration.','Quien tenga este enlace ve esta lista. No lo compartas.':'Anyone with this link can see this list. Don’t share it.',
+  'Faltan por contestar':'Still to answer','{n} sitios':'{n} places','1 sitio':'1 place','Para preparar el día':'To plan the day','{n} menores':'{n} children','1 menor':'1 child','{n} bebés':'{n} babies','1 bebé':'1 baby','{n} en el autobús de ida':'{n} on the bus there','{n} en el autobús de vuelta':'{n} on the bus back','Las canciones':'The songs','pide {q}':'asked for by {q}','niño o niña':'child','bebé':'baby',
+  /* cocina */
+  'Para cocina':'For the kitchen','{n} a la mesa':'{n} at the table','Alergias':'Allergies','Nadie ha dicho que tenga alergias.':'Nobody has mentioned an allergy.','Confírmalas en la mesa antes de servir. Las ha escrito cada invitado.':'Confirm them at the table before serving. Each guest wrote these.','con {q}':'with {q}','Son varios: pregunta para quién es':'There are several of them: ask who it is for','Aún no ha elegido plato':'No dish chosen yet','Imprimir la hoja':'Print the sheet','Cuántos platos de cada':'How many of each dish','Todavía se puede contestar: esta hoja puede cambiar hasta el {d}.':'Answers are still open: this sheet may change until {d}.','Todavía se puede contestar: esta hoja puede cambiar.':'Answers are still open: this sheet may change.','Actualizada a las {h}':'Updated at {h}','Son datos de salud. No compartas este enlace fuera de la cocina. Deja de abrirse al día siguiente de la celebración.':'This is health data. Do not share this link outside the kitchen. It stops opening the day after the celebration.',
   /* la puerta */
   'La puerta':'The door','han llegado, de {n}':'have arrived, out of {n}','Busca un nombre':'Search a name','Todos':'Everyone','Faltan':'Still to come','Han llegado':'Arrived','Viene solo o sola':'On their own','Son {n}':'Party of {n}','Dijo que no venía':'Said they weren’t coming','Apuntado en la puerta':'Added at the door','Ha llegado':'Has arrived','Han llegado los {n}':'All {n} are here','Han llegado {n} de {m}, de {q}':'{n} of {m} have arrived, {q}','Uno más, de {q}':'One more, {q}','Uno menos, de {q}':'One fewer, {q}','{n} de {m}':'{n} of {m}','Deshacer':'Undo',
   'Nadie se llama así en la lista.':'Nobody on the list has that name.','Aquí no queda nadie.':'Nobody left here.','Apuntar a «{q}»':'Add “{q}”','Ha venido alguien que no está':'Someone not on the list has come','Su nombre':'Their name','Cuántos son':'How many they are','Apuntar':'Add','Cancelar':'Cancel','Escribe su nombre.':'Write their name.','Apuntado: {q}.':'Added: {q}.',
@@ -24,7 +27,7 @@ const hoy=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'}),
 const cajon={lee(id){try{return JSON.parse(localStorage.getItem(CAJON+id))}catch{return null}},guarda(id,v){try{localStorage.setItem(CAJON+id,JSON.stringify(v))}catch{}},tira(id){try{localStorage.removeItem(CAJON+id)}catch{}},
   limpia(){try{for(const k of Object.keys(localStorage))if(k.startsWith(CAJON)){let d='';try{d=JSON.parse(localStorage.getItem(k)).board.event}catch{}if(!d||dias(hoy(),d)>1)localStorage.removeItem(k)}}catch{}}};
 (async()=>{
-  cajon.limpia();const r=q.get('r')||'',id=r?q.get('i')||'':'ensayo',m=location.hash.match(/^#([os])=([A-Za-z0-9_-]{32})$/),role=r?{o:'organizer',s:'door'}[m?.[1]]:q.get('papel')==='puerta'?'door':'organizer',copia=role==='door'?cajon.lee(id):null;
+  cajon.limpia();const r=q.get('r')||'',id=r?q.get('i')||'':'ensayo',m=location.hash.match(/^#([osc])=([A-Za-z0-9_-]{32})$/),role=r?{o:'organizer',s:'door',c:'kitchen'}[m?.[1]]:{puerta:'door',cocina:'kitchen'}[q.get('papel')]||'organizer',copia=role==='door'?cajon.lee(id):null;
   addEventListener('hashchange',()=>location.reload());
   if(r&&!UUID.test(r))return gate('No disponible.');
   /* con una lista guardada, la puerta entra aunque no haya red: la pregunta de si está encendido no llegaría */
@@ -35,12 +38,13 @@ const cajon={lee(id){try{return JSON.parse(localStorage.getItem(CAJON+id))}catch
   let d;try{d=await call('eventoVer')}catch{if(role==='door'&&copia?.key===m?.[2]&&copia.board)d={...copia.board,ok:true,vieja:true};else return gate('No hay conexión. Prueba otra vez.',true)}
   if(!d.ok)return fuera(d);
   const u=(p,x)=>`${location.origin}/${p}?r=${encodeURIComponent(r)}&${x}`,ctx={d,demo,call,fuera,id,key:m?.[2],copia,invita:r?u('invitacion.html','i='+encodeURIComponent(id)):location.origin+'/invitacion.html',libro:d.book?r?u('libro.html','l='+encodeURIComponent(d.book)):'./libro.html':''};
-  $('gate').hidden=true;$('cb').hidden=false;(role==='door'?puerta:organiza)(ctx);document.documentElement.dataset.celebraciones='awake';
+  $('gate').hidden=true;$('cb').hidden=false;({door:puerta,kitchen:cocina}[role]||organiza)(ctx);document.documentElement.dataset.celebraciones='awake';
 })();
 /* el mismo vestido que la invitación */
 function viste(main,c,papel){const k=c.color||c.brand||'#5b2230';main.className=`inv e-${c.style} ${papel}`;main.style.setProperty('--marca',k);main.style.setProperty('--sobre-marca',inkOn(k));main.style.setProperty('--letra',`"${FONTS[c.font]}"`)}
 const cuando=(d,c)=>{const x=dayText(d.event,I.lang());return c.time?t('{d}, a las {h}',{d:x,h:c.time}):x},faltan=e=>{const n=dias(e,hoy());return n<0?'':n?t(n===1?'Falta 1 día':'Faltan {n} días',{n}):t('Es hoy')};
 const cada=(ms,fn)=>{setInterval(()=>{if(!document.hidden)fn()},ms);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fn()})};
+const cuentas=(replies,choose)=>[tally(replies,choose).map(x=>h('div',{class:'ev-platos'},h('h3',{},x.label),h('ul',{},x.options.map(o=>h('li',{class:o.n?'':'cero'},h('img',{src:'./'+(o.photo||'assets/biblioteca/momentos-volver/campana-plata.webp'),alt:'',class:o.photo?'':'campana'}),h('strong',{},String(o.n)),h('span',{},o.label))),x.none?h('li',{class:'falta'},h('span',{class:'hueco','aria-hidden':'true'}),h('strong',{},String(x.none)),h('span',{},t('Sin elegir'))):null))),h('p',{class:'cb-nota'},t('Imagen orientativa'))];
 const euros=n=>new Intl.NumberFormat(I.lang()==='en'?'en-GB':'es-ES',{style:'currency',currency:'EUR'}).format(n/100);
 
 /* ══════════ quien organiza ══════════ */
@@ -53,32 +57,53 @@ function organiza({d,demo,call,fuera,invita,libro}){
   const parte=(k,...x)=>h('section',{class:'ev-parte'},h('h2',{},t(k)),x);
   function gente(c){
     const plato=(r,i)=>!c.choose.some(s=>s.options.some(o=>o.id===r.picks?.[i]?.[s.id]))?t('Sin elegir'):c.choose.map(s=>s.options.find(o=>o.id===r.picks?.[i]?.[s.id])?.label||`${s.label}, ${t('sin elegir')}`).join(' · ');
-    const fila=r=>h('li',{class:r.arrived?'ya':''},h('b',{class:'ev-ini','aria-hidden':'true'},[...r.name][0]?.toUpperCase()),h('div',{},h('strong',{},r.name),h('span',{},r.door?t('Han llegado {n}',{n:r.arrived}):t(!r.extra?'Viene':r.extra===1?'Viene, con 1 más':'Viene, con {n} más',{n:r.extra})+(r.arrived?' · '+(r.arrived>1+r.extra||r.extra?t('Han llegado {n}',{n:r.arrived}):t('Ya está aquí')):'')),r.coming&&c.choose.length?h('small',{},Array.from({length:1+r.extra},(_,i)=>h('i',{},(i?t('Acompañante {n}',{n:i})+': ':'')+plato(r,i)))):null));
+    const quien=(r,i)=>{const g=r.guests?.[i-1];return (g?.name||t('Acompañante {n}',{n:i}))+(g?.age?` (${t(g.age==='bebe'?'bebé':'niño o niña')})`:'')};
+    const fila=r=>h('li',{class:r.arrived?'ya':''},h('b',{class:'ev-ini','aria-hidden':'true'},[...r.name][0]?.toUpperCase()),h('div',{},h('strong',{},r.name),h('span',{},r.door?t('Han llegado {n}',{n:r.arrived}):t(!r.extra?'Viene':r.extra===1?'Viene, con 1 más':'Viene, con {n} más',{n:r.extra})+(r.arrived?' · '+(r.arrived>1+r.extra||r.extra?t('Han llegado {n}',{n:r.arrived}):t('Ya está aquí')):'')),r.coming&&c.choose.length?h('small',{},Array.from({length:1+r.extra},(_,i)=>h('i',{},(i?quien(r,i)+': ':'')+plato(r,i)))):r.coming&&r.guests?.some(g=>g.name)?h('small',{},h('i',{},r.guests.map((g,i)=>g.name&&quien(r,i+1)).filter(Boolean).join(', '))):null));
     const si=d.replies.filter(r=>r.coming),no=d.replies.filter(r=>!r.coming&&!r.door&&!r.arrived),mas=d.replies.filter(r=>r.arrived&&!r.coming);
     return [si.length?parte('Quién viene',h('ul',{class:'ev-gente'},si.map(fila))):null,mas.length?parte('Han venido sin avisar',h('ul',{class:'ev-gente'},mas.map(r=>fila({...r,door:true})))):null,no.length?parte('No pueden venir',h('p',{},no.map(r=>r.name).join(', '))):null];
   }
+  /* las familias con enlace que aún no han dicho nada, y lo que hay que tener previsto */
+  function falta(){const l=(d.units||[]).filter(u=>u.answer===null);return l.length?parte('Faltan por contestar',h('ul',{class:'ev-faltas'},l.map(u=>h('li',{},h('b',{},u.label),u.seats?h('span',{},t(u.seats===1?'1 sitio':'{n} sitios',{n:u.seats})):null)))):null}
+  function previsto(){const e=extras(d.replies),n=(x,uno,k)=>x?h('li',{},h('b',{},String(x)),h('span',{},t(x===1&&uno?uno:k,{n:x}).replace(/^\d+\s/,''))):null,l=[n(e.menores,'1 menor','{n} menores'),n(e.bebes,'1 bebé','{n} bebés'),n(e.ida,'','{n} en el autobús de ida'),n(e.vuelta,'','{n} en el autobús de vuelta')].filter(Boolean);
+    return [l.length?parte('Para preparar el día',h('ul',{class:'ev-cifras'},l)):null,e.canciones.length?parte('Las canciones',h('ol',{class:'ev-canciones'},e.canciones.map(x=>h('li',{},h('b',{},x.song),h('span',{},t('pide {q}',{q:x.name})))))):null]}
   function presupuesto(n){
     const x=d.quote;if(!x)return null;const k=compare(x,n),aviso=x.state==='expired'?t('Este presupuesto ha caducado. Pide otro al restaurante.'):x.state==='gone'?t('Ese menú o esa sala ya no se ofrecen. Habla con el restaurante.'):x.state==='changed'&&x.today!=null?t('El precio ha cambiado desde entonces: hoy serían {x}.',{x:euros(x.today)}):'';
     return parte('El presupuesto',h('div',{class:'ev-papelito'},h('b',{},x.menuName),h('p',{},t('{m} para {n} personas, en «{r}».',{m:euros(x.totalMinor),n:x.people,r:x.room})),h('p',{class:'ev-cmp '+k},t(k==='same'?'Coincide con la gente que viene.':k==='more'?'Vienen {n} más de las previstas. Habla con el restaurante.':'De momento faltan {n} para llegar a esa cifra.',{n:Math.abs(n-x.people)})),aviso?h('p',{class:'ev-cmp more'},aviso):null,h('p',{class:'cb-nota'},t('No reserva ni cobra nada.'))));
   }
   function draw(){
     const c=d.invitation,s=summary(d.replies),a=arrivals(d.replies),f=faltan(d.event);document.title=c.title||t('Tu evento');viste(main,c,'ev-org');
-    const platos=c.choose.length&&s.yes?parte('Qué va a comer cada uno',tally(d.replies,c.choose).map(x=>h('div',{class:'ev-platos'},h('h3',{},x.label),h('ul',{},x.options.map(o=>h('li',{class:o.n?'':'cero'},h('img',{src:'./'+(o.photo||'assets/biblioteca/momentos-volver/campana-plata.webp'),alt:'',class:o.photo?'':'campana'}),h('strong',{},String(o.n)),h('span',{},o.label))),x.none?h('li',{class:'falta'},h('span',{class:'hueco','aria-hidden':'true'}),h('strong',{},String(x.none)),h('span',{},t('Sin elegir'))):null))),h('p',{class:'cb-nota'},t('Imagen orientativa'))):null;
+    const platos=c.choose.length&&s.yes?parte('Qué va a comer cada uno',cuentas(d.replies,c.choose)):null;
     main.replaceChildren(h('div',{class:'cb-bar'},h('span',{},demo?t('Ensayo · datos ficticios'):c.house),I.picker()),h('div',{class:'inv-dos'},
       h('header',{class:'ev-sala'},plano,h('div',{class:'ev-tarjeton'},h('p',{},cuando(d,c)),h('h1',{},c.title),h('p',{class:'ev-num'},s.people?[h('b',{},String(s.people)),h('span',{},t(s.people===1?'1 persona viene':'{n} personas vienen',{n:s.people}).replace(/^\d+\s/,''))]:h('span',{},t('Aún no ha contestado nadie'))),f?h('p',{class:'ev-faltan'},f):null)),
       h('div',{class:'inv-papel ev-hoja'},
         d.day!=='before'&&s.people?h('section',{class:'ev-llegan'},h('p',{},t('Han llegado {n} de {m}',{n:a.arrived,m:s.people})),h('div',{class:'ev-barra','aria-hidden':'true'},h('i',{style:`width:${Math.min(100,a.arrived/s.people*100)}%`}))):null,
         h('section',{class:'ev-parte'},h('p',{class:'ev-resumen'},[s.yes+s.no?t('Han contestado {y} que sí y {n} que no.',{y:s.yes,n:s.no}):'',d.capacity?t('Hay sitio para {n}.',{n:d.capacity}):'',d.open?t('Se puede contestar hasta el {d}.',{d:dayText(d.closes,I.lang())}):t('Ya no se puede contestar.')].filter(Boolean).join(' ')),
           h('div',{class:'cb-fila'},d.open?h('button',{type:'button',class:'cb-main','data-manda':'',onclick:()=>comparte(c)},t('Mandar la invitación')):null,h('button',{type:'button',class:'cb-sec','data-copia':'',onclick:copia},t('Copiar el enlace')),h('a',{class:'cb-sec',href:invita,target:'_blank',rel:'noopener'},t('Ver la invitación'))),dice),
-        presupuesto(s.people),platos,gente(c),
+        falta(),presupuesto(s.people),previsto(),platos,gente(c),
         libro?parte('El libro de la celebración',h('div',{class:'ev-libro'},h('span',{class:'ev-tapa','aria-hidden':'true'},h('i',{},c.title)),h('div',{},h('p',{},t('Se abre con el código que te da el restaurante.')),h('a',{class:'cb-sec',href:libro,target:'_blank',rel:'noopener'},t('Abrir el libro'))))):null,
         h('p',{class:'cb-nota'},t('Quien tenga este enlace ve esta lista. No lo compartas.')+' '+t('Las alergias no salen aquí: las ve solo el restaurante. Esta página deja de abrirse 30 días después de la celebración.')),demo?h('p',{class:'cb-nota'},t('Aviso: es un ensayo. Esta gente es inventada.')):null)));
     pone();
   }
   I.onChange(draw);draw();
   /* al día sin tocar nada: solo se vuelve a pintar si algo ha cambiado, para no mover la página bajo el dedo */
-  const sello=x=>JSON.stringify([x.invitation,x.event,x.closes,x.open,x.day,x.capacity,x.replies,x.quote,x.book]);firma=sello(d);
+  const sello=x=>JSON.stringify([x.invitation,x.event,x.closes,x.open,x.day,x.capacity,x.replies,x.units,x.quote,x.book]);firma=sello(d);
   cada(30000,async()=>{let x;try{x=await call('eventoVer')}catch{return}if(!x.ok)return fuera(x);const s=sello(x);if(s===firma)return;firma=s;d=x;const y=scrollY;draw();scrollTo(0,y)});
+}
+
+/* ══════════ cocina: platos y alergias, para leer de pie o para imprimir ══════════ */
+function cocina({d,demo,call,fuera}){
+  const main=$('cb'),sello=x=>JSON.stringify([x.invitation,x.event,x.open,x.replies]);let firma=sello(d),hora=new Date();
+  function draw(){
+    const c=d.invitation,s=summary(d.replies),e=extras(d.replies),al=alergias(d.replies,c.choose);document.title=t('Para cocina')+' · '+c.title;viste(main,c,'ev-cocina');
+    const nota=[e.menores?t(e.menores===1?'1 menor':'{n} menores',{n:e.menores}):'',e.bebes?t(e.bebes===1?'1 bebé':'{n} bebés',{n:e.bebes}):''].filter(Boolean).join(' · ');
+    main.replaceChildren(h('div',{class:'cb-bar'},h('span',{},demo?t('Ensayo · datos ficticios'):c.house),I.picker()),
+      h('div',{class:'ev-comanda'},h('header',{},h('p',{},t('Para cocina')+' · '+cuando(d,c)),h('h1',{},c.title),h('p',{class:'ev-num'},h('b',{},String(s.people)),h('span',{},t('{n} a la mesa',{n:s.people}).replace(/^\d+\s/,'')+(nota?' · '+nota:''))),d.open?h('p',{class:'ev-abierta'},t('Todavía se puede contestar: esta hoja puede cambiar.')):null,h('div',{class:'cb-fila'},h('button',{type:'button',class:'cb-main','data-imprime':'',onclick:()=>print()},t('Imprimir la hoja')),h('p',{class:'cb-nota'},t('Actualizada a las {h}',{h:hora.toLocaleTimeString(I.lang()==='en'?'en-GB':'es-ES',{hour:'2-digit',minute:'2-digit'})})))),
+        h('section',{class:'ev-parte ev-alergias'},h('h2',{},t('Alergias')),al.length?[h('ul',{},al.map(x=>h('li',{},h('strong',{},x.diet),h('b',{},(x.name||t('con {q}',{q:x.con}))+(x.age?` (${t(x.age==='bebe'?'bebé':'niño o niña')})`:'')),x.con&&x.name?h('span',{},t('con {q}',{q:x.con})):x.grupo?h('span',{},t('Son varios: pregunta para quién es')):null,c.choose.length?h('p',{},x.platos.length?x.platos.join(' · '):t('Aún no ha elegido plato')):null))),h('p',{class:'cb-nota'},t('Confírmalas en la mesa antes de servir. Las ha escrito cada invitado.'))]:h('p',{},t('Nadie ha dicho que tenga alergias.'))),
+        c.choose.length&&s.yes?h('section',{class:'ev-parte'},h('h2',{},t('Cuántos platos de cada')),cuentas(d.replies,c.choose)):null,
+        h('p',{class:'cb-nota'},t('Son datos de salud. No compartas este enlace fuera de la cocina. Deja de abrirse al día siguiente de la celebración.')),demo?h('p',{class:'cb-nota'},t('Aviso: es un ensayo. Esta gente es inventada.')):null));
+  }
+  I.onChange(draw);draw();
+  cada(30000,async()=>{let x;try{x=await call('eventoVer')}catch{return}if(!x.ok)return fuera(x);hora=new Date();const s=sello(x);if(s!==firma){firma=s;d=x}const y=scrollY,f=document.activeElement?.matches?.('[data-imprime]');draw();if(f)main.querySelector('[data-imprime]').focus({preventScroll:true});scrollTo(0,y)});
 }
 
 /* ══════════ la puerta ══════════ */

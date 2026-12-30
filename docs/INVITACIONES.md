@@ -97,6 +97,9 @@ Misma llave, `CELEBRACIONES_TEST`. La escena de la tele pide además `SALA_TEST`
 - `node --import ./tests/support/local-resources.mjs tests/invitaciones-e2e.mjs`: invitado y panel, en inglés, a 320 px y con teclado. El motor de Safari se prueba en GitHub.
 - `invitacion.html` sin parámetros es un ensayo con datos ficticios. `?estado=cerrada|llena|sin-red|no-existe`.
 
+- `tests/invitaciones-familias-e2e.mjs`: del Studio a la familia, la pareja y la cocina, con servicio y Postgres de verdad.
+- `tests/support/textos.mjs`: cada pantalla que se fotografía se mide. Falla si un texto se sale, se recorta, pisa otro o queda montado en un borde. Nace de un fallo que vio Juan el 30/12.
+
 ## Falta
 
 1. Verlo en un móvil de verdad. El de la C33 lo dio el 30/12.

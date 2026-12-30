@@ -5,12 +5,13 @@ import {createHash} from 'node:crypto';
 import {mkdir} from 'node:fs/promises';
 import * as pw from 'playwright';
 import {startServer} from './static-server.mjs';
+import {textos} from './support/textos.mjs';
 const motor=process.env.MOTOR||'chromium',only=process.argv.slice(2),part=k=>!only.length||only.includes(k),shots=process.env.FOTOS;let n=0;const ok=async(name,fn)=>{await fn();n++;console.log('PASS',name)};
 const {url}=await startServer(0),B=url.replace(/\/$/,''),b=await (motor==='webkit'?pw.webkit:pw.chromium).launch();if(shots)await mkdir(shots,{recursive:true});
 const R='11111111-2222-4333-8444-555555555555',I='99999999-2222-4333-8444-555555555555',KEY='k'.repeat(32),U=c=>`${c.repeat(8)}-${c.repeat(4)}-4${c.repeat(3)}-8${c.repeat(3)}-${c.repeat(12)}`,hoy=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'});
 async function page(path,{on=true,w=1280,h=860,api,espera='html[data-celebraciones]',...o}={}){const c=await b.newContext({viewport:{width:w,height:h},...o}),p=await c.newPage();p.errs=[];p.posts=[];p.on('pageerror',e=>p.errs.push(e.message));p.api=api;
   await p.route('**/api/quotes',r=>{if(p.corte)return r.abort();const j=r.request().postDataJSON();p.posts.push({...j,url:r.request().url()});const x=(!/-status$/.test(j.action)&&p.api?.(j))||{status:200,ok:true,enabled:on};return r.fulfill({status:x.status,json:x})});await p.goto(B+path);await p.waitForSelector(espera,{timeout:20000});return p}
-const shot=(p,k)=>shots&&p.screenshot({path:`${shots}/${motor}-evento-${k}.png`,fullPage:true}),end=async p=>{assert.deepEqual(p.errs,[]);await p.context().close()},has=(p,re,s)=>p.waitForFunction(([r,s])=>new RegExp(r,'s').test(document.querySelector(s)?.textContent||''),[re.source,s],{timeout:9000});
+const shot=async(p,k)=>{assert.deepEqual(await textos(p),[],'textos: '+k);return shots&&p.screenshot({path:`${shots}/${motor}-evento-${k}.png`,fullPage:true})},end=async p=>{assert.deepEqual(p.errs,[]);await p.context().close()},has=(p,re,s)=>p.waitForFunction(([r,s])=>new RegExp(r,'s').test(document.querySelector(s)?.textContent||''),[re.source,s],{timeout:9000});
 const wide=p=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),small=(p,r)=>p.evaluate(r=>[...document.querySelectorAll(r+' :is(button,a,input)')].filter(x=>x.checkVisibility()).map(x=>[x.textContent.slice(0,30)||x.name,(x.type==='checkbox'?x.closest('label'):x).getBoundingClientRect().height]).filter(x=>x[1]<43.5),r),tiny=(p,r)=>p.evaluate(r=>[...document.querySelectorAll(r+' *')].filter(x=>x.checkVisibility()&&[...x.childNodes].some(k=>k.nodeType===3&&k.textContent.trim())&&parseFloat(getComputedStyle(x).fontSize)<14).map(x=>x.textContent.slice(0,30)),r),missing=p=>p.evaluate(()=>RestaurantIdiomas.missing());
 const PU='/evento.html?papel=puerta',who=(p,name)=>p.locator('.ev-ficha').filter({has:p.locator('h2',{hasText:name})}),cuenta=p=>p.textContent('.ev-cuenta b');
 

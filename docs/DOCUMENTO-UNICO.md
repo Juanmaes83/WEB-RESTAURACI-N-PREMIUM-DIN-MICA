@@ -153,14 +153,14 @@ Plan completo en [`GRUPOS-Y-EVENTOS.md`](GRUPOS-Y-EVENTOS.md).
 **Relevo de Codex (30/12, recibido).** Bodas lo sigue Claude desde `06e70736` (#479). Fuentes: `BODAS-RSVP.md` y `BODAS-PROGRAMA.md` en esa rama, y `BODAS-86.md` en `docs/bodas-86`. Las ideas 9, 10 y 11 están **a medias**:
 
 - Hecho por Codex, en ensayo: enlace por familia que se puede retirar, confirmar y cambiar, acompañantes con nombre, alergias por persona con permiso, panel de pendientes y consulta cada 30 segundos. Dice 17 comprobaciones de PostgreSQL y dos recorridos en Chromium. Sin probar en Safari.
-- Falta 1: que una familia no cuente dos veces por usar el enlace general y el suyo, reemitir un enlace sin duplicar plazas, tope de acompañantes por familia y cerrar las respuestas sin enlace propio.
-- Falta 2: permiso para la pareja y vista mínima para cocina. El enlace de quien organiza y el de la puerta (E2) ya existen: **se amplían, no se hacen otros.**
-- Falta 3: menores y tutor, accesibilidad, transporte, canción y recuperar un borrador.
+- ~~Falta 1: que una familia no cuente dos veces, reemitir un enlace, tope por familia y cerrar las respuestas sin enlace propio.~~ Hecha en `clientes/bodas-lote1`.
+- ~~Falta 2: la pareja y la cocina.~~ Hecha ampliando los enlaces de E2.
+- ~~Falta 3: menores, cuidados, autobús, canción y borrador.~~ Hecha. **Falta que Juan la vea en imágenes y su PR.** Las alergias y los datos de menores, con la asesoría antes de encender.
 - Después: mesas y llegada. La llegada sin cobertura **ya está hecha en E2**.
 
 **Orden:**
 
-1. Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.
+1. ~~Corregir e integrar #477 y #479, y cerrar esas tres faltas: B06, B09, B10 y B11.~~ Construido en `clientes/bodas-lote1` (30/12), dormido.
 2. Invitación y respuestas: B04, B08, B12, B13, B36, B37 y B38.
 3. Mesas y llegada, encima de E2: B27, B28, B29, B43 a B48, B51, B52 y B63.
 4. Fotos y recuerdos, con el motor de E5: B17 a B24, B39, B40, B42 y B54 a B59.
@@ -433,6 +433,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #486 (`51fc54c5`), V4, las letras servidas desde casa. **Cambia la web pública**, con el sí de Juan. 201 comprobaciones en verde; una de Celebraciones se repitió con su permiso, sin saber la causa del primer fallo. El carril de platos sigue pidiendo las suyas a Google | 21:50 UTC, versión `51fc54c5`: lista, sirve las letras y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #485 (`598e82df`), C43, un QR para cada plato. Dormida y con el sí de Juan. 224 comprobaciones en verde. Falta probar un cartel impreso con un móvil | 21:22 UTC, versión `598e82df`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #484 (`19e9a8c0`), V6 y V14, volver a una versión anterior de la web. Dormida y con el sí de Juan. 230 comprobaciones en verde. Su tabla sigue sin aplicar | 20:49 UTC, versión `19e9a8c0`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #483 (`2c5d46ef`), E2 y E3, el día del evento: quien organiza, la puerta y cocina. Dormida y con el sí de Juan. 81 comprobaciones en verde | 20:47 UTC, versión `2c5d46ef`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |

@@ -11,7 +11,7 @@
      {action:'invitacionVer', invitation, key?} → la invitación y la respuesta propia · {action:'invitacionResponder', invitation, key, name, coming, extra, diet, consent, picks}
      {action:'invitacionBorrar', invitation, key} → borra la respuesta propia. Quién más viene no sale nunca por aquí; de la llave solo se guarda su huella.
    C34 · E2 y E3 (candidata restaurant_invitation_day.sql, reglas en commerce/evento.mjs):
-     {action:'eventoVer', invitation, role:'organizer'|'door', key} → el evento para quien organiza (sin alergias, con el presupuesto unido) o para la puerta
+     {action:'eventoVer', invitation, role:'organizer'|'door'|'kitchen', key} → el evento para quien organiza (sin alergias, con el presupuesto unido), para la puerta o para cocina (platos y alergias)
      {action:'eventoLlegada', invitation, key, marks} → apunta quién ha llegado y devuelve la lista al día
      El importe lo calcula siempre M13 con la carta publicada. No reserva mesas, no cobra y no guarda datos del cliente. */
 import {moduleOn} from './encendido.mjs';
@@ -50,20 +50,20 @@ export function libroService({rpc,newPass=()=>randomBytes(24).toString('base64ur
   };
 }
 export function invitacionService({rpc}){
-  const gone=()=>fail(404,'invitation'),bad=b=>!UUID.test(String(b.invitation||'')),key=b=>PASS.test(String(b.key||''))?hash(b.key):null;
+  const gone=()=>fail(404,'invitation'),bad=b=>!UUID.test(String(b.invitation||'')),key=b=>typeof b.key==="string"&&/^[A-Za-z0-9_-]{43}$/.test(b.key)?"p"+hash(b.key):PASS.test(String(b.key||''))?hash(b.key):null;
   return {
     async get(id,b){if(bad(b))return gone();const r=await rpc('restaurant_invitation_get',{p_restaurant:id,p_id:b.invitation,p_key_hash:key(b)});if(!r)return gone();
-      return {status:200,ok:true,invitation:contentFrom(r.content),event:r.event,closes:r.closes,open:r.open===true,mine:r.mine||null}},
-    async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent,picks}=r.reply;
-      const s=await rpc('restaurant_invitation_reply',{p_restaurant:id,p_id:b.invitation,p_key_hash:k,p_name:name,p_coming:coming,p_extra:extra,p_diet:diet,p_consent:consent,p_picks:picks});if(!s)return gone();
-      return s.error?fail({closed:410,full:409,many:429}[s.error]||422,s.error):{status:200,ok:true,mine:{name,coming,extra,diet,picks}}},
+      return {status:200,ok:true,...(r.unit?{unit:r.unit,...(r.seats?{seats:r.seats}:{})}:{}),...(r.personal?{personal:true}:{}),invitation:contentFrom(r.content),event:r.event,closes:r.closes,open:r.open===true,mine:r.mine||null}},
+    async reply(id,b){if(bad(b))return gone();const k=key(b),r=replyFrom(b);if(!k)return fail(422,'form',{field:'key'});if(!r.ok)return fail(422,'form',{field:r.field});const {name,coming,extra,diet,consent,picks,guests=[],needs='',ride='',song=''}=r.reply;
+      const s=await rpc('restaurant_invitation_reply',{p_restaurant:id,p_id:b.invitation,p_key_hash:k,p_name:name,p_coming:coming,p_extra:extra,p_diet:diet,p_consent:consent,p_picks:picks,p_guests:guests,p_more:{needs,ride,song}});if(!s)return gone();
+      return s.error?fail({closed:410,full:409,seats:409,personal:409,many:429}[s.error]||422,s.error,s.seats?{seats:s.seats}:{}):{status:200,ok:true,mine:{name,coming,extra,diet,picks,guests,needs,ride,song}}},
     async forget(id,b){const k=key(b);if(bad(b)||!k)return gone();await rpc('restaurant_invitation_forget',{p_restaurant:id,p_id:b.invitation,p_key_hash:k});return {status:200,ok:true}}
   };
 }
 /* quien organiza y la puerta, cada uno con su llave. Que no exista, sea de otro local o la llave no valga se contesta igual */
 export function eventoService({rpc,quote=null}){
   const gone=()=>fail(403,'key'),no=b=>!UUID.test(String(b.invitation||''))||!PASS.test(String(b.key||''));
-  const get=async(id,b)=>{const role=b.role==='door'?'door':b.role==='organizer'?'organizer':'';if(!role||no(b))return gone();
+  const get=async(id,b)=>{const role=['organizer','door','kitchen'].includes(b.role)?b.role:'';if(!role||no(b))return gone();
     const r=await rpc('restaurant_invitation_board',{p_restaurant:id,p_id:b.invitation,p_role:role,p_key_hash:hash(b.key)});if(!r)return gone();if(r.error)return fail(410,r.error);
     const out={status:200,ok:true,role,...boardFrom(r,role)};if(role!=='organizer')return out;
     /* si el presupuesto ya no está, o su tabla no existe, el evento se ve igual */
