@@ -28,7 +28,7 @@ export async function enabled({token,projectId,fetchImpl=fetch}){
     const d=await r.json().catch(()=>({}));return r.ok&&d.ok===true&&d.enabled===true;
   }catch{return false}
 }
-export function mount(panel,{request,projectId,origin=location.origin}){
+export function mount(panel,{request,token=null,projectId,origin=location.origin}){
   if(!panel||panel.querySelector('[data-reservas-web]'))return;
   const box=h('section',{class:'rs-bill','data-reservas-web':'','aria-labelledby':'rs-web-title'});panel.append(box);
   const live=h('p',{class:'rs-bill__note','aria-live':'polite','data-web-live':''});
@@ -94,5 +94,7 @@ export function mount(panel,{request,projectId,origin=location.origin}){
     h('p',{class:'rs-bill__note'},'Página de reserva: ',h('a',{href:page,target:'_blank',rel:'noopener','data-web-page':''},page),
       ' · Para que el botón «Reservar» de tu web lleve aquí, pon este enlace como enlace de reservas.'),
     toggle,form,meta,h('h4',{},'Contacto de las solicitudes'),contacts,live);
+  /* C7 · el recordatorio de la reserva, dentro de esta misma sección: dormido salvo RECORDATORIO_TEST */
+  if(token)import('./studio-recordatorio.mjs').then(async m=>{if(await m.enabled({projectId}))await m.mount(box,{token,projectId})}).catch(()=>{/* sin él, las reservas siguen igual */});
   return load();
 }

@@ -778,6 +778,22 @@ window.RestaurantLocal=Object.freeze({id(){
     document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadMarcaStudio()},true);
   }
 
+  /* Compartir un plato (C11, 30/12): un botón en la ficha hace una imagen para historias o WhatsApp, en el móvil del cliente. DORMIDO: en la web solo se descarga si la publicación
+     dice compartir:true y al abrir una ficha; con el Studio pregunta al abrirlo (COMPARTIR_PLATO_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/COMPARTIR-UN-PLATO.md */
+  let compartirPromise=null,compartirOn=false;
+  const loadCompartir=()=>compartirPromise??=(async()=>{
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import('./compartir-plato.mjs');
+  })().catch(e=>{compartirPromise=null;console.error('[progressive] compartir',e)});
+  if(window.parent===window){
+    for(const e of ['restaurant:dish-detail-open','restaurant:product-detail-open'])window.addEventListener(e,()=>{if(compartirOn||(root.dataset.compartir==='on'&&root.dataset.restaurantId))loadCompartir()});
+    document.addEventListener('click',e=>{
+      if(!e.target.closest?.('.studio-open')||compartirOn||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+      fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'compartir-status'})})
+        .then(r=>r.ok?r.json():{}).then(d=>{compartirOn=d.ok===true&&d.enabled===true}).catch(()=>{});
+    },true);
+  }
+
   /* El Studio por zonas (C22, 29/12). DORMIDO: pregunta al abrir el Studio (STUDIO_ORDEN_TEST; en Producción, solo por la lista) y necesita ACCESOS, que es quien
      separa Pedidos, Reservas y Clientes. Si ya se vio encendido aquí, el menú de antes no asoma mientras llega. En localhost no se pregunta. Ver docs/STUDIO-ORDEN.md */
   let studioOrdenPromise=null,studioOrdenAsk=null;

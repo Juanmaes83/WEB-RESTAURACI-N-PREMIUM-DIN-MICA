@@ -46,6 +46,7 @@ export function siteService({rpc,sign=async()=>({}),reviews}){
     const media=await sign(mediaRefs(config,p.projectId)).catch(()=>({}));
     const result={status:200,ok:true,projectId:p.projectId,version:p.version,snapshot:sinInternos(p.snapshot),media};   /* existencias y lotes son de la casa */
     if(moduleOn('MARCA_TEST',restaurantId))result.marca=true;
+    if(moduleOn('COMPARTIR_PLATO_TEST',restaurantId))result.compartir=true;
     if(accesosEnabled(process.env,restaurantId))result.accesos=true;   /* la web no pregunta nada más si está dormido */
     if((reviews??moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',restaurantId))&&UUID.test(p.projectId)&&Number.isSafeInteger(p.version)&&p.version>0){
       result.kitchen=[];
