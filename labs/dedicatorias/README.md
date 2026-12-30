@@ -1,6 +1,6 @@
 # EX11 · Dedicatorias interactivas
 
-Dibujo con Pointer Events, alternativa por teclado, deshacer, borrar y vista previa en memoria. Si el anfitrión pasa dishId, solo se puede comunicar ese plato de la carta. El texto y los trazos nunca forman parte del aviso. Sin cámara, moderación automática, guardado ni publicación.
+Por defecto el borrador es local. Deshacer restaura dibujo y texto tras borrar. allowDownload permite guardar un PNG local con la marca. allowBook requiere ref con id y onAction. Solo tras consentimiento explícito y pulsación se entrega {experience:"EX11",action:"libro",ids:[],ref,image} con image de tipo Blob PNG. La integración con Celebraciones comprueba permisos, modera y gestiona persistencia. El laboratorio solo simula el receptor y permite reintentar.
 
 Juanmaes83/Rubik-Sota-Director-de-Orquesta dcf4b7ac9cd3b52008667effe47b47748b7dd4da, gesture-lab/air-draw/index.html remite al original Juanmaes83/Air-Draw 65df275922d0163327f82834667f8842c7c91b83, static/js/drawing.js. Se adapta drawLine con extremos redondos y coordenadas normalizadas sin seguimiento de manos. El libro de Celebraciones conserva su gestión de permisos.
 

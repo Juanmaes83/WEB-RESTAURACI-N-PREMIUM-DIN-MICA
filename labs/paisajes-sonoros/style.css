@@ -4,3 +4,7 @@
 .spaces button{margin:4px;padding:8px}
 .spaces [aria-pressed=true]{border:2px solid var(--gold);text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.playing .disc{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+.disc{position:relative;font:22px var(--face);border-radius:50%;overflow:hidden}
+.disc img{position:absolute;width:62%;height:62%;object-fit:cover;border-radius:50%}
+.disc span{position:relative;background:#311321de;padding:5px 12px;border-radius:20px;max-width:90%}
+@media(prefers-reduced-motion:no-preference){.playing .disc span{animation:spin 6s linear infinite reverse}}
