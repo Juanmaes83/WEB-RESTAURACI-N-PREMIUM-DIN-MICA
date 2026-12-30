@@ -24,6 +24,7 @@ try{
     await p.goto(lab.url);
     await p.locator('.intro').waitFor();
     await shot('inicio');
+    assert.ok(await p.locator('.fan figcaption').evaluateAll(l=>l.length===3&&l.every(e=>e.clientHeight>=parseFloat(getComputedStyle(e).lineHeight))),'nombre cortado '+width);
     await click('start');
     await shot('menu');
     await click('ready');
