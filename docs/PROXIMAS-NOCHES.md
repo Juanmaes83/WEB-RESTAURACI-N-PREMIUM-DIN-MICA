@@ -1,6 +1,6 @@
 # Próximas noches · Coming up
 
-30/12/2026. Pieza EX12 de Codex (`labs/campanas-eventos`), conectada. **Dormida** con `NOCHES_TEST`. **Falta el visto bueno visual de Juan.**
+30/12/2026. Pieza EX12 de Codex (`labs/campanas-eventos`), conectada. **Dormida** con `NOCHES_TEST`. Visto bueno visual de Juan, en imágenes (30/12).
 
 ## Qué es
 
