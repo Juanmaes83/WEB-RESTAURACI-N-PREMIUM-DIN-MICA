@@ -1,23 +1,42 @@
 const text=v=>typeof v==='string' && v.trim().length>0;
-export function carta(menu,min=1,max=Infinity){
-  const valid=[],seen=new Set();
-  for(const dish of Array.isArray(menu)?menu:[]){
-    if(!dish||dish.available===false)continue;
-    const {id,es,en,image,price,allergens}=dish;
-    if(![id,es,en,image].every(text)||es.length>60||en.length>60)continue;
-    let url;
-    try{url=new URL(image,document.baseURI)}catch{continue}
+const bilingual=v=>text(v?.es)&&text(v.en);
+export function foto(image,base=globalThis.document?.baseURI){
+  if(image==null||image==='')return null;
+  if(!text(image))return false;
+  try{
+    const url=new URL(image,base);
     if(url.username||url.password||!(url.protocol==='https:'||
-      (url.protocol==='http:'&&url.origin===location.origin)))continue;
-    const keys=[id,es,en,url.href].map((s,i)=>i+':'+(i===3?s:s.trim().normalize().toLowerCase()));
-    if(keys.some(k=>seen.has(k)))continue;
+      (url.protocol==='http:'&&base&&url.origin===new URL(base).origin)))return false;
+    return url.href;
+  }catch{return false}
+}
+
+export function revisarCarta(menu,{min=1,max=Infinity,experience,base}={}){
+  const valid=[],seen=new Set(),apartados=[],avisos=[];
+  for(const [index,dish] of (Array.isArray(menu)?menu:[]).entries()){
+    const {id,es,en,image,price,allergens}=dish??{};
+    const reject=motivo=>apartados.push({index,id,motivo});
+    if(dish?.available===false){reject('agotado');continue}
+    if(!text(id)){reject('sin id');continue}
+    if(!bilingual(dish)){reject('sin nombre');continue}
+    const keys=[id,es,en].map((s,i)=>i+':'+s.trim().normalize().toLowerCase());
+    if(keys.some(k=>seen.has(k))){reject('repetido');continue}
+    const src=foto(image,base);
+    if(src===false){reject('foto no válida');continue}
     keys.forEach(k=>seen.add(k));
-    valid.push({...dish,image:url.href,price:text(price)?price:null,
-      allergens:Array.isArray(allergens)&&allergens.every(text)?[...allergens]:null});
+    valid.push({...dish,image:src,price:text(price)?price:null,
+      allergens:Array.isArray(allergens)&&allergens.every(x=>text(x)||bilingual(x))?[...allergens]:null});
   }
-  if(valid.length<min||valid.length>max)
-    throw RangeError('Platos disponibles: '+valid.length+'. Se necesitan '+min+(Number.isFinite(max)?'–'+max:' como mínimo'));
-  return valid;
+  if(experience==='EX05'&&valid.filter(d=>Array.isArray(d.tags)&&
+    [['sweet','salty'],['hot','cold'],['light','rich']].every(pair=>pair.some(k=>d.tags.includes(k)))).length<6)
+    avisos.push('Menos de seis platos etiquetados');
+  return {platos:valid,apartados,avisos,puedeMontar:valid.length>=min&&valid.length<=max};
+}
+
+export function carta(menu,min=1,max=Infinity){
+  const {platos,puedeMontar}=revisarCarta(menu,{min,max});
+  if(!puedeMontar)throw RangeError('Platos disponibles: '+platos.length+'. Se necesitan '+min+(Number.isFinite(max)?'–'+max:' como mínimo'));
+  return platos;
 }
 
 export function grupos(options,count){
@@ -59,18 +78,19 @@ export function mostrar(parent,experience,dishes,lang,options,withPhoto=true){
   panel.className='resultado';
   for(const d of dishes){
     const row=create(panel,'div');
-    if(withPhoto){
+    if(withPhoto&&d.image){
       const img=create(row,'img');
       img.alt='';
       img.onerror=()=>img.remove();
       img.src=d.image;
     }
     const info=create(row,'div');
+    if(d.groupLabel)create(info,'span',d.groupLabel+' · ');
     if(withPhoto)create(info,'strong',d[lang]);
     if(d.price)create(info,'div',d.price);
     create(info,'div',d.allergens===null
       ?(es?'Pregunta al equipo por los alérgenos':'Ask the team about allergens')
-      :(es?'Alérgenos: ':'Allergens: ')+(d.allergens.join(', ')||(es?'ninguno declarado':'none declared')));
+      :(es?'Alérgenos: ':'Allergens: ')+(d.allergens.map(a=>text(a)?a:a[lang]).join(', ')||(es?'ninguno declarado':'none declared')));
   }
   const {actions,onAction}=options;
   if(typeof onAction!=='function'||!Array.isArray(actions))return;

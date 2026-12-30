@@ -37,7 +37,7 @@ try{
   }
   await p.locator('[data-line="9"]').click();
   await key('lang').click();
-  assert.equal(await p.locator('[aria-pressed=true]').innerText(),'Diagonal 2');
+  assert.equal(await p.locator('[aria-pressed=true]').getAttribute('aria-label'),'Diagonal 2');
   await shot('diagonal');
   await key('again').click();
   assert.equal(await input.inputValue(),'');
