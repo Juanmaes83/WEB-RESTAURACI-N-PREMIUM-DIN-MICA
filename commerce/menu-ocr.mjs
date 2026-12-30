@@ -1,9 +1,10 @@
 /* M04 · Lector de la foto de la carta, en el navegador (decidido por Juan el 22/12: tesseract.js local, en ensayo).
    Piedra: tesseract.js 7.0.0 (Apache-2.0, https://github.com/naptha/tesseract.js), versión fijada, cargada SOLO al
-   elegir una foto. La foto no sale del dispositivo: se lee aquí. Lo que se descarga (la primera vez, de jsDelivr) es
-   el lector y el idioma español. El texto leído pasa al mismo borrador revisable (menu-draft.mjs): nada se publica. */
+   elegir una foto. La foto no sale del dispositivo: se lee aquí. Lo que se descarga la primera vez es
+   el lector y el idioma español, y sale de nuestro propio dominio (vendor/tesseract, desde el 30/12): no se pide nada fuera. El texto leído pasa al mismo borrador revisable (menu-draft.mjs): nada se publica. */
 export const TESSERACT_VERSION='7.0.0';
-export const TESSERACT_URL=`https://cdn.jsdelivr.net/npm/tesseract.js@${TESSERACT_VERSION}/dist/tesseract.esm.min.js`;
+const CASA=new URL('../vendor/tesseract/',import.meta.url).href;
+export const TESSERACT_URL=CASA+'tesseract.esm.min.js';
 export const LANG='spa';
 export const MAX_SIDE=2000;
 
@@ -25,6 +26,11 @@ async function shrink(file){
   return await new Promise(r=>c.toBlob(b=>r(b||file),'image/png'));
 }
 
+/* el lector pide sus otras piezas aquí: el trabajador, el motor (elige solo entre tres, según el aparato) y el idioma */
+const PIEZAS={workerPath:CASA+'worker.min.js',workerBlobURL:false,corePath:CASA,langPath:CASA};
+/* si se corta la red a mitad, tesseract.js 7 no rechaza createWorker cuando falta el idioma: se quedaba pensando para siempre */
+const abrirLector=(T,logger)=>new Promise((si,no)=>{T.createWorker(LANG,1,{...PIEZAS,logger,errorHandler:e=>no(new Error(String(e?.message||e)))}).then(si,no)});
+
 let libPromise=null;
 const loadLib=(url=TESSERACT_URL)=>libPromise??=import(/* @vite-ignore */url).then(m=>m.default||m).catch(e=>{libPromise=null;throw e});
 
@@ -40,7 +46,7 @@ export function joinLines(all){
 }
 export async function readLines(file,{onProgress=()=>{},url=TESSERACT_URL}={}){
   if(!file)throw new Error('sin-foto');const T=await loadLib(url),bmp=await createImageBitmap(file),all=[];
-  let step=0;const worker=await T.createWorker(LANG,1,{logger:m=>{if(m&&m.status==='recognizing text'&&Number.isFinite(m.progress))onProgress(Math.min(99,Math.round((step+m.progress)/PASSES.length*100)))}});
+  let step=0;const worker=await abrirLector(T,m=>{if(m&&m.status==='recognizing text'&&Number.isFinite(m.progress))onProgress(Math.min(99,Math.round((step+m.progress)/PASSES.length*100)))});
   try{
     const fit=Math.min(1,MAX_SIDE/Math.max(bmp.width,bmp.height));
     for(const [scale,mode] of PASSES){
@@ -56,7 +62,7 @@ export async function readLines(file,{onProgress=()=>{},url=TESSERACT_URL}={}){
 export async function readPhoto(file,{onProgress=()=>{},url=TESSERACT_URL}={}){
   if(!file)throw new Error('sin-foto');
   const T=await loadLib(url);
-  const worker=await T.createWorker(LANG,1,{logger:m=>{if(m&&m.status==='recognizing text'&&Number.isFinite(m.progress))onProgress(Math.round(m.progress*100))}});
+  const worker=await abrirLector(T,m=>{if(m&&m.status==='recognizing text'&&Number.isFinite(m.progress))onProgress(Math.round(m.progress*100))});
   try{
     const img=await shrink(file);
     const {data}=await worker.recognize(img);

@@ -16,6 +16,7 @@ on:
       - 'commerce/menu-ocr.mjs'
       - 'class36-cellar-model.js'
       - 'vendor/zxing/**'
+      - 'vendor/tesseract/**'
       - 'tests/bodega-movil*.mjs'
       - 'tests/fixtures/bodega-ficticia.xlsx'
       - 'tests/support/ean13.mjs'
