@@ -34,8 +34,8 @@ Después mira las PR abiertas y dile a Juan en diez líneas cómo está todo.
 | Orden | Pieza | PR, rama y versión | Qué falta |
 |---|---|---|---|
 | 1 | **Acciones**, 20 fichas | #456 `clientes/acciones-integracion` `faf611a5` | Todo en verde y fusionar dormida. **Autorizado** |
-| 2 | **Juegos con tu carta** | #473 `clientes/experiencias` `13eefabe` | Igual, detrás de la 456. **Autorizado** |
-| 3 | **E1, un evento, un enlace** | #478 `clientes/evento-un-enlace` `1e95c1e4` | Igual, detrás de la 473. **Autorizado** |
+| 2 | **Juegos con tu carta** | #473 `clientes/experiencias` `483e304f` | Igual, detrás de la 456. **Autorizado** |
+| 3 | **E1, un evento, un enlace** | #478 `clientes/evento-un-enlace` `a667ab4f` | Igual, detrás de la 473. **Autorizado** |
 | 4 | **C9, pedir desde la mesa** | `mesa/pedir-y-pagar`, sin PR | Con visto bueno visual. Traer lo nuevo, PR en borrador, verde y fusión dormida |
 | 5 | **EX13 y Memory Maker** | #474 `experiencias/ex13-portada` `60c464eb` | **Auditada: APTO PARA INTEGRACIÓN.** Falta el visto bueno visual de Juan. Se integra detrás de la 473 |
 | 6 | **Bodas** | #475 `e5bc0ba7`, #476 `24b915dd`, #477 `eabc6d6c`, #479 `06e70736` | **Sin auditar.** 475 y 476 parten del diseño antiguo de E1; 477 y 479, del taller E1. Hay dos versiones de «programa» (475 y 477): elegir una, no duplicar |
