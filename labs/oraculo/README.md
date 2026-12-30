@@ -25,7 +25,7 @@ const cerrar = mountOracle(contenedor, {menu, lang:'es', onDish:id=>abrirFicha(i
 cerrar();
 ```
 
-Pasar entre 4 y 12 platos disponibles de la sede, con id, es, en e image únicos y no vacíos. Imágenes del mismo origen o HTTPS. Omitir onDish si no hay una ficha navegable. Solo el botón «Ver en la carta» invoca el callback con el ID, sin añadir al pedido. Solo el servidor de pruebas inyecta ejemplos. La selección aleatoria es exclusivamente lúdica, sin premios, recomendaciones nutricionales ni filtro de alérgenos. Los permisos, disponibilidad, ingredientes y ficha siguen en el anfitrión.
+Pasar entre 4 y 12 platos disponibles de la sede, con id, es y en únicos y no vacíos. Imágenes opcionales del mismo origen o HTTPS. Omitir onDish si no hay una ficha navegable. Solo el botón «Ver en la carta» invoca el callback con el ID, sin añadir al pedido. Solo el servidor de pruebas inyecta ejemplos. La selección aleatoria es exclusivamente lúdica, sin premios, recomendaciones nutricionales ni filtro de alérgenos. Los permisos, disponibilidad, ingredientes y ficha siguen en el anfitrión.
 
 ## Verificación y relevo
 
