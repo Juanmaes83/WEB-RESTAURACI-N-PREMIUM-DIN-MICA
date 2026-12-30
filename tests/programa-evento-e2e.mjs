@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {startServer} from './static-server.mjs';
+import {textos} from './support/textos.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import * as pw from 'playwright';
 const motor=process.env.MOTOR||'chromium',out=process.env.FOTOS||'tests/screenshots/programa';
@@ -17,6 +18,7 @@ try{
     const shot=async n=>{
       await p.evaluate(()=>document.fonts.ready);
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      assert.deepEqual(await textos(p),[],'textos: '+n+' '+width);
       await p.screenshot({path:out+'/'+n+'-'+width+'.png'});
     };
     await c.tracing.start({screenshots:true,snapshots:true});

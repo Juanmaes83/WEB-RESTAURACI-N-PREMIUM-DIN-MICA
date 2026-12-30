@@ -30,8 +30,8 @@ export function editorPrograma(D,t,actualiza,repinta){
     const campo=(k,label,type,maxLength)=>h('label',{class:'tl-c'},t(label),h('input',{
       type,value:a[k],maxLength,'data-acto':k,oninput:e=>{a[k]=e.target.value;cambio()}
     }));
-    return h('fieldset',{class:'tl-acto','data-momento':i},
-      h('legend',{},t('Momento')+' '+(i+1)),
+    return h('div',{class:'tl-acto',role:'group','aria-labelledby':'acto-'+i,'data-momento':i},
+      h('h4',{id:'acto-'+i},t('Momento')+' '+(i+1)),
       campo('titulo','Actividad','text',64),
       h('label',{class:'tl-c'},t('Fecha del bloque'),h('select',{onchange:e=>{a.dia=Number(e.target.value);cambio()}},
         ['Día del evento','Día siguiente'].map((l,n)=>h('option',{value:String(n),selected:a.dia===n},t(l))))),

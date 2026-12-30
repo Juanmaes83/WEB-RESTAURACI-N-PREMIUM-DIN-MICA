@@ -21,17 +21,34 @@ Rama `clientes/bodas-rsvp` sobre `clientes/bodas-programa` (#477). Revisar en es
 - [Servidor](../server/celebraciones.mjs) separa las claves personales de las generales y envía la huella a la [candidata SQL](../supabase/candidates/restaurant_invitations.sql). Revisar restaurant_invitation_unit, get, reply, list, forget y purge. Solo el dueño emite y revoca. La purga de E1 se extiende a las unidades pasados 30 días del evento cuando se ejecuta. No es un trabajo programado.
 - La candidata crea objetos desde cero. Para una instalación previa preparar migración, retirar la firma antigua de reply y revisar permisos de ambas firmas. No ejecutar este archivo directamente en producción.
 
+## Lote 1 terminado (30/12/2026)
+Esto cierra los tres puntos de «Siguiente corte», salvo lo que se dice al final. Dormido con `CELEBRACIONES_TEST`.
+
+- **Un enlace por familia, con sus plazas (1 a 13).** El Studio crea uno o una lista pegada («Familia Prado, 4»). Dos con el mismo nombre no se admiten.
+- **Dar otro enlace** apaga el de antes y conserva la respuesta. La llave solo vive en el navegador que la crea: al cerrar la página ya no se puede volver a copiar.
+- **Solo contesta quien tiene enlace.** Se enciende solo con el primer enlace. El general sigue sirviendo para mirar. Se puede volver a abrir a todos.
+- **Preguntas que se eligen en el taller:** niños y bebés, qué necesitan, autobús y canción.
+- **Quién ve qué:** el dueño, todo. Quien organiza, personas, niños, autobús, canciones y quién falta; nunca alergias ni cuidados. La puerta, nada nuevo. Cocina, un enlace propio con platos y alergias con nombre y plato, que caduca al día siguiente y se imprime.
+- **Lo empezado vuelve** si se cierra la página, catorce días y en el mismo móvil. No guarda alergias, cuidados ni quién es menor.
+- **Aviso de posible repetido** si un nombre con apellido sale en dos familias. No borra ni junta nada: decide el dueño.
+- La llave de familia queda en la pestaña para que recargar no la pierda. Al cerrarla hay que abrir otra vez el enlace.
+
+Código: `studio-familias.mjs`, `invitacion-pagina.mjs`, `evento-pagina.mjs` (vista `cocina`) y las dos candidatas SQL. Sin comprobar: dispositivos físicos y una base real.
+
 ## Validación reproducible
 Desde la raíz, con las dependencias de [BODAS-PROGRAMA](BODAS-PROGRAMA.md), ejecutar por separado.
 
 ```bash
 node tests/invitaciones-pg.mjs
-FOTOS=../familia node --import ./tests/support/local-resources.mjs tests/invitaciones-e2e.mjs familia unidades
+node tests/evento-pg.mjs
+FOTOS=../familia VIDEO=../familia/v node --import ./tests/support/local-resources.mjs tests/invitaciones-familias-e2e.mjs
 ```
 
-PGlite ejecuta SQL y servidor. Chromium simula la API y el portapapeles. La prueba de actualización comprueba la primera lectura al activar la casilla. Quedan la espera real, caída y recuperación de red, concurrencia, CI completa, otros motores y dispositivos físicos.
+PGlite ejecuta SQL y servidor. La prueba de familias usa el servicio y Postgres de verdad, en Chromium y en Safari; solo simula la sesión del dueño y el portapapeles. Quedan la espera real, caída y recuperación de red, concurrencia, CI completa, otros motores y dispositivos físicos.
 
 ## Siguiente corte
+> Hecho en el lote 1, arriba. Queda como registro. Lo siguiente es colocar a la gente en mesas; la llegada ya existe en E2 (`evento.html`, puerta) y se amplía ahí.
+
 1. Resolver reemisión sobre la misma unidad sin duplicar plazas, identificación inequívoca en la lista, límites de acompañantes por unidad y modo solo personal que cierre respuestas genéricas. Probar revocación en dos dispositivos y entre eventos del mismo local.
 2. Incorporar el permiso delegado de pareja y la proyección mínima para cocina. Verificar que la API de sala nunca devuelve información privada. No mostrar alergias en Pantalla.
 3. Completar menores y tutor, accesibilidad, transporte, canción y reanudación privada del borrador. Después abordar llegadas y trabajo sin conexión. No asumir que las ideas 9–11 están cerradas.

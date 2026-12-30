@@ -5,6 +5,7 @@
 --   La llave de cada uno la crea el navegador del dueño. Aquí solo queda su huella: perdida la llave, se hace otra y la vieja deja de valer.
 -- · Quien organiza ve nombres, cuántos y platos. Nunca las alergias ni que alguien las tenga.
 -- · La puerta ve nombres, cuántos y una señal de alergia sin el texto. Vale hasta el día siguiente.
+-- · Cocina: platos y alergias para preparar la comida, con el nombre solo de quien tiene alergia. Ni acompañantes, ni transporte, ni cuidados. Vale hasta el día siguiente.
 -- · Llegadas: el día del evento y el siguiente, por si acaba de madrugada. Cada marca lleva su hora y gana la última, así
 --   dos móviles o una cola sin cobertura no se pisan, y repetir una marca no cambia nada.
 -- · A quien aparece sin haber contestado se le apunta en la puerta: no cuenta como respuesta, ni para el aforo, ni para cocina.
@@ -18,7 +19,7 @@ alter table public.restaurant_invitation_replies
 
 create table public.restaurant_invitation_keys (
   invitation_id uuid not null references public.restaurant_invitations(id) on delete cascade,
-  role text not null check (role in ('organizer', 'door')),
+  role text not null check (role in ('organizer', 'door', 'kitchen')),
   key_hash text not null check (key_hash ~ '^[0-9a-f]{64}$'),
   created_at timestamptz not null default now(),
   primary key (invitation_id, role)
@@ -42,11 +43,12 @@ returns jsonb language plpgsql volatile security definer set search_path = '' as
 begin
   if not public.restaurant_invitation_owner(p_project) then return null; end if;
   perform public.restaurant_invitation_purge(p_project);
-  return coalesce((select jsonb_agg(jsonb_build_object('id', i.id, 'content', i.content, 'event', i.event_on, 'closes', i.closes_on, 'capacity', i.capacity, 'status', i.status, 'links', i.links,
+  return coalesce((select jsonb_agg(jsonb_build_object('id', i.id, 'content', i.content, 'event', i.event_on, 'closes', i.closes_on, 'capacity', i.capacity, 'status', i.status, 'personal', i.personal_only, 'links', i.links,
       'keys', (select coalesce(jsonb_object_agg(k.role, true), '{}'::jsonb) from public.restaurant_invitation_keys k where k.invitation_id = i.id),
-      'units', (select coalesce(jsonb_agg(jsonb_build_object('id', u.id, 'label', u.label, 'revoked', u.revoked, 'answer', a.coming) order by u.label, u.id), '[]'::jsonb)
+      'units', (select coalesce(jsonb_agg(jsonb_build_object('id', u.id, 'label', u.label, 'seats', u.seats, 'revoked', u.revoked, 'answer', a.coming, 'people', case when a.coming then 1 + a.extra end) order by u.label, u.id), '[]'::jsonb)
         from public.restaurant_invitation_units u left join public.restaurant_invitation_replies a on a.invitation_id = u.invitation_id and a.key_hash = u.key_hash where u.invitation_id = i.id),
-      'replies', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'guests', r.guests, 'picks', r.picks, 'arrived', r.arrived, 'door', r.door) order by r.created_at), '[]'::jsonb)
+      'replies', (select coalesce(jsonb_agg(jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'diet', r.diet, 'guests', r.guests, 'picks', r.picks, 'needs', r.needs, 'ride', r.ride, 'song', r.song, 'arrived', r.arrived, 'door', r.door,
+        'unit', (select u.label from public.restaurant_invitation_units u where u.invitation_id = i.id and u.key_hash = r.key_hash)) order by r.created_at), '[]'::jsonb)
         from public.restaurant_invitation_replies r where r.invitation_id = i.id)) order by i.event_on desc, i.created_at desc)
     from public.restaurant_invitations i where i.project_id = p_project), '[]'::jsonb);
 end $$;
@@ -56,7 +58,7 @@ create function public.restaurant_invitation_key(p_project uuid, p_id uuid, p_ro
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 begin
   if not public.restaurant_invitation_owner(p_project) or not exists (select 1 from public.restaurant_invitations where id = p_id and project_id = p_project) then return null; end if;
-  if p_role is null or p_role not in ('organizer', 'door') then return jsonb_build_object('error', 'role'); end if;
+  if p_role is null or p_role not in ('organizer', 'door', 'kitchen') then return jsonb_build_object('error', 'role'); end if;
   if p_key_hash is null then delete from public.restaurant_invitation_keys where invitation_id = p_id and role = p_role; return jsonb_build_object('done', 'off'); end if;
   if p_key_hash !~ '^[0-9a-f]{64}$' then return jsonb_build_object('error', 'key'); end if;
   insert into public.restaurant_invitation_keys (invitation_id, role, key_hash) values (p_id, p_role, p_key_hash)
@@ -80,7 +82,7 @@ begin
 end $$;
 
 /* ---- los dos enlaces (solo a través del servidor) ---- */
-/* sin alergias para nadie: la puerta solo sabe si hay una. Quien organiza, ni eso */
+/* las alergias solo van a cocina. La puerta sabe si hay una; quien organiza, ni eso */
 create function public.restaurant_invitation_board(p_restaurant uuid, p_id uuid, p_role text, p_key_hash text)
 returns jsonb language plpgsql volatile security definer set search_path = '' as $$
 declare i public.restaurant_invitations; hoy date := public.restaurant_invitation_today();
@@ -89,14 +91,20 @@ begin
   select v.* into i from public.restaurant_invitations v join public.restaurant_invitation_keys k on k.invitation_id = v.id and k.role = p_role and k.key_hash = p_key_hash
     where v.id = p_id and v.project_id = p_restaurant;
   if not found then return null; end if;
-  if i.event_on < hoy - (case p_role when 'door' then 1 else 30 end) then return jsonb_build_object('error', 'expired'); end if;
+  if i.event_on < hoy - (case when p_role = 'organizer' then 30 else 1 end) then return jsonb_build_object('error', 'expired'); end if;
   return jsonb_build_object('content', i.content, 'event', i.event_on, 'closes', i.closes_on, 'capacity', i.capacity, 'now', (extract(epoch from now()) * 1000)::bigint,
     'open', i.status = 'open' and i.closes_on >= hoy, 'day', case when hoy < i.event_on then 'before' when hoy <= i.event_on + 1 then 'open' else 'after' end,
     'links', case p_role when 'organizer' then i.links else '{}'::jsonb end,
+    /* a quien organiza, qué familias faltan por contestar: el nombre que él mismo puso, nunca su enlace */
+    'units', case p_role when 'organizer' then (select coalesce(jsonb_agg(jsonb_build_object('label', u.label, 'seats', u.seats, 'answer', a.coming) order by u.label), '[]'::jsonb)
+      from public.restaurant_invitation_units u left join public.restaurant_invitation_replies a on a.invitation_id = u.invitation_id and a.key_hash = u.key_hash where u.invitation_id = i.id and (not u.revoked or a.coming is not null)) else '[]'::jsonb end,
     'replies', (select coalesce(jsonb_agg(case p_role
         when 'door' then jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'arrived', r.arrived, 'at', (extract(epoch from r.arrived_at) * 1000)::bigint, 'door', r.door, 'alert', r.diet <> '' or exists (select 1 from jsonb_array_elements(r.guests) g where g->>'diet' <> ''))
-        else jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'picks', r.picks, 'arrived', r.arrived, 'door', r.door) end order by r.created_at), '[]'::jsonb)
-      from public.restaurant_invitation_replies r where r.invitation_id = i.id));
+        when 'kitchen' then jsonb_build_object('name', case when r.diet <> '' or exists (select 1 from jsonb_array_elements(r.guests) g where g->>'diet' <> '') then r.name else '' end, 'coming', true, 'extra', r.extra, 'diet', r.diet, 'picks', r.picks,
+          'guests', (select coalesce(jsonb_agg(case when g->>'diet' <> '' then g else g - 'name' || '{"name":""}'::jsonb end order by n), '[]'::jsonb) from jsonb_array_elements(r.guests) with ordinality x(g, n)))
+        else jsonb_build_object('id', r.id, 'name', r.name, 'coming', r.coming, 'extra', r.extra, 'picks', r.picks, 'arrived', r.arrived, 'door', r.door, 'ride', r.ride, 'song', r.song,
+          'guests', (select coalesce(jsonb_agg(g - 'diet' order by n), '[]'::jsonb) from jsonb_array_elements(r.guests) with ordinality x(g, n))) end order by r.created_at), '[]'::jsonb)
+      from public.restaurant_invitation_replies r where r.invitation_id = i.id and (p_role <> 'kitchen' or (r.coming and not r.door))));
 end $$;
 
 /* p_marks: [{id, n, at, name?}]. Con name, alguien que no había contestado: el id lo crea la puerta, así reenviarlo no lo apunta dos veces */

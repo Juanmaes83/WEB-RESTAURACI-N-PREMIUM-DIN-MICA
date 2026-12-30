@@ -114,6 +114,16 @@
   .e-jardin .inv-portada:has(.inv-confirmar) .inv-foto{height:25svh}
   .e-jardin .inv-portada:has(.inv-confirmar) .inv-rama{width:37svh}
 }
-.inv-f .inv-acom{display:grid;min-width:0;gap:12px;padding:14px;margin:16px 0;border:1px solid currentColor}
-.inv-f .inv-acom legend{padding:0 6px;font-weight:650}
-.inv-f .inv-acom input{min-width:0;width:100%;min-height:44px}
+.inv-sitios{grid-template-columns:minmax(0,1fr)}.inv-f .inv-acom{box-sizing:border-box;display:grid;min-width:0;width:100%;gap:14px;padding:16px;margin:0;border:1px solid var(--raya);background:var(--plano)}
+.inv-acom h3{margin:0;font:400 22px/1.2 var(--tit);overflow-wrap:anywhere}.inv-acom label{display:grid;gap:6px;font-weight:600}
+.inv-f .inv-acom input:not(.cb-vh){box-sizing:border-box;min-width:0;width:100%;min-height:50px;padding:11px 13px;border:1px solid var(--raya);border-radius:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.4 "Instrument Sans",system-ui,sans-serif}
+/* ── Bodas: opciones en fila, enlace de familia y lo que se recupera ── */
+.inv-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.inv-seg.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}.inv-seg label{position:relative;cursor:pointer;margin:0 0 -1px -1px}.inv-seg span{display:grid;place-items:center;min-height:50px;padding:6px 8px;border:1px solid var(--raya);background:var(--plano);color:var(--tinta);text-align:center;font-weight:600;font-size:16px;line-height:1.2;transition:background .2s,color .2s}.inv-seg input:checked+span{background:var(--marca);color:var(--sobre-marca);border-color:var(--marca)}.inv-seg input:focus-visible+span{position:relative;z-index:1;outline:3px solid var(--foco,#8a5a00);outline-offset:2px}.e-noche .inv-seg input:checked+span{background:#dcb978;color:#191613;border-color:#dcb978}
+.inv-para{display:grid;gap:4px;padding:0 0 18px;border-bottom:1px solid var(--raya)}.inv-para b{font:400 clamp(30px,3.4vw,42px)/1.08 var(--tit);color:var(--acento,var(--marca))}
+.inv-vuelve{display:grid;gap:12px;justify-items:start;padding:16px;background:var(--plano);border-left:5px solid var(--acento,var(--marca))}
+.inv-ajeno{display:grid;gap:14px;justify-items:center;text-align:center;padding:28px 18px;border:1px solid var(--raya);background:var(--plano)}.inv-ajeno img{width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 8px 9px rgba(0,0,0,.3))}.inv-ajeno p{max-width:34ch}
+@media(prefers-reduced-motion:reduce){.inv-seg span{transition:none}}
+/* la caja de cada silla, girada, es más ancha que la mesa: que no empuje la página en el móvil */
+main.inv{overflow-x:clip}
+/* el foco rodea lo que se escribe, no también su título; «Aún no lo sé» mide lo mismo que las tarjetas; las notas, a la izquierda */
+.inv-papel .inv-f label:has(:is(input[type=text],textarea):focus-visible){outline:none}.inv-plato.luego:has(input:checked){box-shadow:none}.inv-sitios>.cb-nota{justify-self:start;text-align:left}
