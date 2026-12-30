@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Un QR para cada plato · ensayo</title>
+</head>
+<body>
+<!-- C43 · ensayo con un restaurante INVENTADO (30/12/2026). DORMIDO: solo si qr-plato-status responde encendido (QR_PLATO_TEST).
+     Sin ?p es la tarjeta del Studio; con ?r y ?p, la página que abre el código. ?ver=vacio|muchos -->
+<main id="app"><p id="gate" role="status" style="padding:24px;margin:0;font:16px/1.5 system-ui">…</p></main>
+<script src="./dos-idiomas.js"></script>
+<script type="module">
+const I=RestaurantIdiomas,app=document.getElementById('app'),q=new URLSearchParams(location.search),M=await import('./studio-qr-platos.mjs'),R='00000000-0000-4000-8000-000000000000';
+I.add({'Esta página no está disponible.':'This page is not available.','Ensayo con un restaurante inventado.':'Trial with a made-up restaurant.'});
+const B='assets/biblioteca/',brand={name:'Casa Marina',accent:'#e4572e',ink:'#14213d',paper:'#fbf3e4',fontDisplay:'DM Serif Display'},P=(id,name,price,f,short,ing,en,extra)=>({id,name,price,image:B+f+'.webp',short,ingredients:ing,en,...extra});
+const D=[P('gambas','Gambas al ajillo','16 €','tapas/gambas-ajillo','Gamba blanca, ajo dorado y guindilla. Llega a la mesa hirviendo.','Gamba, aceite de oliva, ajo, guindilla, perejil',{name:'Garlic prawns',short:'White prawns, golden garlic and chilli. Served sizzling.',ingredients:'Prawns, olive oil, garlic, chilli, parsley'},{alergenos:{date:'2026-12-20',contains:['Crustáceos'],traces:['Pescado']}}),
+  P('lubina','Lubina a la brasa','28 €','pescados/lubina-brasa','Entera, con limón tostado y hierbas del huerto.','Lubina, limón, tomillo, aceite de oliva',{name:'Grilled sea bass',short:'Whole, with charred lemon and garden herbs.',ingredients:'Sea bass, lemon, thyme, olive oil'}),
+  P('atun','Atún a la plancha','24 €','pescados/atun-plancha','Vuelta y vuelta, con sésamo tostado.','Atún, sésamo, brotes, soja',{name:'Seared tuna',short:'Barely seared, with toasted sesame.',ingredients:'Tuna, sesame, sprouts, soy sauce'},{agotado:true}),
+  P('chuleton','Chuletón madurado para dos','62 €','carnes/chuleton-brasa','Cuarenta días de cámara y brasa de encina.','Vaca madurada, sal',{name:'Aged rib steak for two',short:'Aged forty days, over holm oak embers.',ingredients:'Aged beef, salt'}),
+  P('burrata','Burrata y tomates','14 €','ensaladas/burrata-tomate','Tomates de temporada, albahaca y aceite nuevo.','Burrata, tomate, albahaca, aceite de oliva',{name:'Burrata and tomatoes',short:'Seasonal tomatoes, basil and new oil.',ingredients:'Burrata, tomato, basil, olive oil'}),
+  {id:'arroz',name:'Arroz del día',price:'19 €',short:'Pregunta en sala de qué es hoy.',en:{name:'Rice of the day',short:'Ask us what it is today.'}}];
+const fuera=()=>{app.replaceChildren(Object.assign(document.createElement('p'),{id:'gate',textContent:I.t('Esta página no está disponible.'),style:'padding:24px;font:16px/1.5 system-ui'}))};
+if(!await M.enabled({projectId:R})){fuera();I.onChange(fuera);document.documentElement.dataset.ensayo='off'}
+else if(q.has('p')){
+  document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'./plato.css'}));
+  const {start}=await import('./plato.mjs'),v=({id,name,price,image,short,ingredients,en,agotado=false,alergenos=null})=>({id,name,price,foto:image||'',short:short||'',ingredients:ingredients||'',en,agotado,alergenos});
+  await start({root:app,datos:async({p})=>{const d=D.find(x=>x.id===p);return d?{ok:true,demo:true,marca:brand,plato:v(d),mas:D.filter(x=>x!==d&&!x.agotado).slice(0,3).map(v)}:{ok:false,demo:true,reason:'plato',marca:brand,mas:D.slice(0,3).map(v)}}});
+}else{
+  document.body.style.cssText='margin:0;background:#ece6d9;color:#1d1b17;font:16px/1.5 system-ui,sans-serif';app.style.cssText='width:min(62rem,100%);margin:0 auto;padding:20px 16px 40px;box-sizing:border-box';
+  const p=document.createElement('p'),s=()=>{p.textContent=I.t('Ensayo con un restaurante inventado.')};p.style.margin='0';s();I.onChange(s);app.replaceChildren(I.picker(),p);
+  const ver=q.get('ver'),L=ver==='vacio'?[]:ver==='muchos'?[...D,...Array.from({length:14},(_,i)=>({id:'x'+i,name:'Plato con un nombre bastante largo número '+(i+1),price:'9 €'}))]:D;window.config={brand,dishes:L};
+  await M.mount(app,{projectId:R,config:()=>window.config,published:async()=>D.slice(0,5).map(d=>d.id),abre:id=>`./qr-plato-ensayo.html?r=${R}&p=${id}`});document.documentElement.dataset.ensayo='on';
+}
+</script>
+</body>
+</html>
