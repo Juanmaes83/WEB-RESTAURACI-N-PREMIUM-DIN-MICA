@@ -438,6 +438,13 @@
       import('./studio-table-calls.mjs').then(t => t.mount(panel, {request, projectId:draft.id}))
         .catch(() => { /* sin avisos de mesa, el Studio funciona igual */ });
     }).catch(() => { /* sin QR de mesa, el Studio funciona igual */ });
+    /* C43 · un QR para cada plato: dormido salvo QR_PLATO_TEST */
+    import('./studio-qr-platos.mjs').then(async m => {
+      if (!await m.enabled({projectId:draft.id})) return;
+      await m.mount(panel, {projectId:draft.id, config:() => window.RestaurantStudioConfig.get(),
+        published:async () => (await request(table('restaurant_preview_publications', `select=snapshot&project_id=eq.${draft.id}&order=draft_version.desc&limit=1`)))[0]?.snapshot.menu?.dishes.map(d => d.id) || [],
+        photo:async ref => URL.createObjectURL(await request(pathFor(ref, draft.id).replace('/object/', '/object/authenticated/'), {binary:true}))});
+    }).catch(() => { /* sin QR de platos, el Studio funciona igual */ });
     // La pestaña de redes puede instalarse antes o después de recuperar la sesión.
     const acciones=()=>import('./studio-acciones.mjs').then(m=>m.mount({token,projectId:draft.id}))
       .catch(()=>{ /* el calendario funciona aunque Acciones no esté disponible */ });

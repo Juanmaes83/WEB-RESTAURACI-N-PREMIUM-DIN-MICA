@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Tu plato</title>
+<!-- C43 · Lo que abre el QR de un plato (plato.html?r=<local>&p=<plato>). Dormida (QR_PLATO_TEST) o con un fallo, abre la carta del local: el papel nunca lleva a una página muerta. Ver docs/QR-DE-CADA-PLATO.md -->
+<link rel="stylesheet" href="./plato.css">
+</head>
+<body>
+<main id="app"><p class="pl-espera">…</p></main>
+<script src="./dos-idiomas.js"></script>
+<script type="module">import {start} from './plato.mjs';start();</script>
+</body>
+</html>
