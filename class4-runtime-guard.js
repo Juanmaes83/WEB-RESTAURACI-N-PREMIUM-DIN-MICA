@@ -866,6 +866,18 @@ window.RestaurantLocal=Object.freeze({id(){
     await script('studio-traducciones.js','traduccionesRuntime');
   })().catch(()=>{traduccionesPromise=null});
   document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadTraducciones()},true);
+  /* Cupones (C25, 30/12): la pantalla para crear códigos de descuento. DORMIDA: pregunta al abrir el Studio (CUPONES_TEST, nunca en Producción sin la lista).
+     El cálculo ya estaba (commerce/promotions.mjs). En localhost no se pregunta. Ver docs/CUPONES.md */
+  let cuponesPromise=null;
+  const loadCupones=()=>cuponesPromise??=(async()=>{
+    if(window.parent!==window||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+    const r=await fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'cupones-status'})});
+    const d=await r.json().catch(()=>({}));
+    if(!(r.ok&&d.ok===true&&d.enabled===true))return;
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import(new URL('./studio-cupones.mjs',document.baseURI).href);
+  })().catch(()=>{cuponesPromise=null});
+  document.addEventListener('click',e=>{if(e.target.closest?.('.studio-open'))loadCupones()},true);
   /* la ventana de entrar sale antes que el Studio */
   if(new URLSearchParams(location.search).get('cloud')==='1'){loadStudioLegible();loadStudioPalabras()}
 
