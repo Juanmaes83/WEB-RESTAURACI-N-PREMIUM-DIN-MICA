@@ -52,7 +52,7 @@ Pedidos, reservas y sala: lo de cada servicio. A todo el ancho. La vista previa 
 | Reservas · «Libro» | Reservas y espera | `negocio-reservas` | Libro de reservas (`RESERVATIONS_BOOK_TEST`); Reservas desde la web (`RESERVAS_PUBLICAS_TEST`), con el recordatorio (`RECORDATORIO_TEST`); Lista de espera (`WAITLIST_TEST`) |
 | Reservas · «Plano y horarios» | Reservas | `reservations` | Zonas, mesas y tiempos |
 | Reservas · «La entrada» | Reservas, al final | `reservations, una parte` | La entrada de la reserva (`ENTRADA_CUERDA_TEST`) |
-| Sala | Mesa y sala | `negocio-mesa` | QR de cada mesa y sus avisos (`RESTAURANT_QR_TEST`); Pantalla del local y juegos para la espera (`SALA_TEST`) |
+| Sala | Mesa y sala | `negocio-mesa` | QR de cada mesa y sus avisos (`RESTAURANT_QR_TEST`); Pedir desde la mesa, si está listo (`PEDIR_MESA_TEST`); Pantalla del local y juegos para la espera (`SALA_TEST`) |
 | Fiestas | Fiestas | `negocio-fiestas` | Invitación en un enlace, libro de la celebración y presupuesto (`CELEBRACIONES_TEST`) |
 | Turnos y averías | Turnos | `operations` | — |
 
@@ -153,7 +153,7 @@ El orden nuevo no toca ninguna.
 
 | Grupo | Desde dónde se abren | Páginas |
 |---|---|---|
-| Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html`, `invitacion.html` |
+| Las que ve tu cliente | Tu web, un QR o un mensaje | `index.html`, `reservar.html`, `espera.html`, `cuenta.html`, `q.html`, `mesa.html`, `mesa-pedir.html`, `opinion.html`, `sumiller.html`, `tu-fiesta.html`, `configurador.html`, `seguimiento.html`, `mientras-esperas.html`, `libro.html`, `invitacion.html` |
 | Las de tu equipo | Inicio, Sala y Efectos | `pantalla.html`, `pizarra.html`, `studio-movil.html`, `tu-semana.html` |
 | Muestras para probar | El botón «Probar» de cada sección | `archivo-etiquetas-ensayo.html`, `bol-ensayo.html`, `caja-ensayo.html`, `carne-ensayo.html`, `carta-pantalla-ensayo.html`, `carta-pop.html`, `casa-abierta-ensayo.html`, `entrada-cuerda.html`, `espera-ensayo.html`, `hamburguesa-ensayo.html`, `hero-portada.html`, `juegos-ensayo.html`, `katana-viva.html`, `momentos.html`, `pasillo-ensayo.html`, `rueda-anos.html`, `sellos-ensayo.html`, `sumiller-ensayo.html`, `taller-animaciones.html`, `tocadiscos-noches.html`, `video-platos.html` |
 | Catálogos de portadas y escenas | Su contenido está en Portadas de cine y en Escenas de tu casa | `heroes-wow.html`, `heroes-wow-lote2.html`, `heroes-wow-lote3.html`, `heroes-wow-lote4.html`, `heroes-wow-lote5.html`, `heroes-wow-lote6.html`, `momentos-antojo.html`, `momentos-cena.html`, `momentos-horas.html`, `momentos-mantel.html`, `momentos-oficio.html`, `momentos-vista.html`, `momentos-volver.html` |

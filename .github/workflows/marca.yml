@@ -15,6 +15,7 @@ on:
       - 'opinion.html'
       - 'seguimiento.html'
       - 'mesa.html'
+      - 'mesa-pedir*'
       - 'tu-fiesta.html'
       - 'sumiller.html'
       - 'sumiller-ensayo.html'

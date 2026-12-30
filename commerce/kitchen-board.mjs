@@ -47,9 +47,10 @@ export const allowed=(from,to,mode)=>(NEXT[from]||[]).includes(to)&&!(mode==='pi
 /* vista según rol: cocina no ve datos de contacto ni dirección completa */
 export function project(order,role){
   const base={id:order.id,ref:order.ref,locationId:order.locationId,version:order.version,status:order.status,mode:order.mode,
-    promisedAt:order.promisedAt,businessDate:order.businessDate,prep:prepLines(order.lines),kitchenNote:order.kitchenNote||''};
+    promisedAt:order.promisedAt,businessDate:order.businessDate,prep:prepLines(order.lines),kitchenNote:order.kitchenNote||'',
+    ...(order.mode==='pickup'&&order.address?.mesa?{mesa:order.address.mesa}:{})};   /* C9: a qué mesa va; cocina lo necesita */
   if(role==='kitchen')return {...base,...(order.mode==='delivery'?{postcode:order.address?.postcode||''}:{})};
-  return {...base,totalMinor:order.totalMinor,currency:order.currency,contact:{...order.contact},...(order.address?{address:{...order.address}}:{})};
+  return {...base,totalMinor:order.totalMinor,currency:order.currency,contact:{...order.contact},...(order.address&&!base.mesa?{address:{...order.address}}:{})};
 }
 
 export function memoryBoard({orgId,sites,now=()=>Date.now(),epochs=new Map(),pos=null}){
