@@ -43,7 +43,7 @@ jobs:
       fail-fast: false
       matrix:
         motor: [chromium, webkit]
-        parte: [web, studio, labs-1, labs-2, labs-3]
+        parte: [web, studio, labs-1, labs-2, labs-3, labs-nuevos]
     name: juegos (${{ matrix.parte }}, ${{ matrix.motor }})
     steps:
       - uses: actions/checkout@v4
@@ -91,6 +91,7 @@ jobs:
             labs-1) L='chef-mentalista oraculo numero-imposible cuadrado-magico';;
             labs-2) L='plato-ideal muro-detective cartas-premios muro-fotos';;
             labs-3) L='paisajes-sonoros recuerdos-sonoros dedicatorias campanas-eventos';;
+            labs-nuevos) L=$(for d in labs/*/tests; do l=${d#labs/}; l=${l%/tests}; case $l in comun|chef-mentalista|oraculo|numero-imposible|cuadrado-magico|plato-ideal|muro-detective|cartas-premios|muro-fotos|paisajes-sonoros|recuerdos-sonoros|dedicatorias|campanas-eventos) ;; *) echo $l;; esac; done);;
           esac
           for l in $L; do for f in labs/$l/tests/*.mjs; do case $f in */demo.mjs|*/server.mjs) ;; *) echo "== $f"; node "$f";; esac; done; done
       - name: Capturas
