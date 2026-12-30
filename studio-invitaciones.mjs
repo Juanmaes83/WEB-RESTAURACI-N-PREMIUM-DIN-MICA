@@ -110,7 +110,7 @@ export async function mount(panel,{request,projectId,origin=location.origin}){
   }
   let timer=null,refreshing=false;
   const paused=()=>!timer||document.hidden||!box.getClientRects().length||D||busy||
-    box.querySelector('[data-unidades][open],input:focus')||!rows;
+    box.querySelector('[data-unidades][open],input:not([data-auto]):focus')||!rows;
   async function refresh(){
     if(!box.isConnected){clearInterval(timer);timer=null;return}
     if(paused()||refreshing)return;
