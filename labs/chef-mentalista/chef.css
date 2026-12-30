@@ -26,10 +26,11 @@ figcaption{overflow-wrap:anywhere;line-height:1.15;font-size:14px;font-weight:65
 .tarot{position:relative;height:min(42vh,350px);aspect-ratio: .71;margin:auto;padding:16px 14px;outline:1px solid #a87c43;outline-offset:-6px;background:radial-gradient(#fffdf6,#fce6be);box-shadow:0 14px 28px #1006148a}
 .tarot:before,.tarot:after{content:'✦';color:#9e6830;font-size:17px}
 .tarot figcaption{font:normal clamp(18px,3vw,26px)/1.1 var(--face)}
-.fan .tarot{position:absolute;height:92%;transform:translate(-65%,7%) rotate(-16deg)}
+/* Safari 26 cuenta el relleno aparte al calcular el ancho: sin tope, el abanico se salía 2 px a 390. */
+.fan .tarot{position:absolute;height:92%;max-width:38.5%;transform:translate(-65%,7%) rotate(-16deg)}
 .fan .tarot:nth-child(3){transform:translate(65%,7%) rotate(16deg)}
 .fan .tarot:last-child{transform:translateY(-5%)}
-.fan figcaption{font-size:clamp(14px,2.1vw,20px)}
+.fan figcaption{font-size:clamp(14px,2.1vw,20px);flex:none;padding-bottom:2px}
 .modes{margin:20px auto 14px;max-width:350px;gap:8px}
 .modes button{flex:1;padding:9px 5px}
 .modes button[aria-pressed=true]{border-color:var(--gold);background:#f8cb821c;color:var(--gold)}

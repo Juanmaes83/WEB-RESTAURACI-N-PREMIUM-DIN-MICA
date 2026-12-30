@@ -122,8 +122,9 @@ function abrir(v,dia,luego){
 }
 /* dentro del taller del Studio: mismo sitio, sin red ni respuestas. Solo escucha a la ventana que la contiene */
 function taller(){
-  const manda=m=>parent.postMessage({invitacion:1,...m},location.origin),vista={vacios:{},escribe:(campo,valor)=>manda({campo,valor}),abre:k=>manda({abre:k})};let lista=false;
-  addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!e.data?.invitacion)return;const m=e.data;if(m.lang)document.documentElement.lang=document.documentElement.dataset.locale=m.lang;if(m.vacios)vista.vacios=m.vacios;
+  /* la clave la da el Studio en su primer mensaje: en Safari, «source» sale mal cuando el mensaje nace de una pulsación */
+  let clave='';const manda=m=>parent.postMessage({invitacion:1,clave,...m},location.origin),vista={vacios:{},escribe:(campo,valor)=>manda({campo,valor}),abre:k=>manda({abre:k})};let lista=false;
+  addEventListener('message',e=>{if(e.origin!==location.origin||!e.data?.invitacion||e.source!==parent&&(!clave||e.data.clave!==clave))return;const m=e.data;clave=m.clave||clave;if(m.lang)document.documentElement.lang=document.documentElement.dataset.locale=m.lang;if(m.vacios)vista.vacios=m.vacios;
     if(m.content&&!lista){lista=true;document.documentElement.classList.add('en-taller');pagina({d:{invitation:m.content,event:m.event,closes:m.closes,open:true,mine:null},vista,call:async()=>({}),mine:()=>'',olvida(){},suya:()=>''})}else if(m.content)vista.pon(m);
     if(m.abrir)vista.sobre();if(m.ver==='arriba')scrollTo(0,0);else if(m.ver)document.querySelector(m.ver)?.scrollIntoView({block:'start'})});
   document.documentElement.dataset.celebraciones='awake';manda({lista:1});

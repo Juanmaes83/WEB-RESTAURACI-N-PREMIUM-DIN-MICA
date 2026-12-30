@@ -23,6 +23,8 @@
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
 | Pruebas reales | **Nada de lo nuevo se ha visto en un móvil, tableta o televisión de verdad** | Alguien con los aparatos (apartado 5) |
 
+**Tres fallos que solo salían en Safari, corregidos el 30/12 antes de fusionar:** en la invitación, lo que el dueño escribía encima se perdía; en «El chef que lee tu mente», las cartas se salían 2 px a 390; y la campana de plata animaba la sombra y cerraba la página en el WebKit de Linux. Para probar Safari sin esperar a GitHub: la imagen oficial de Playwright 1.55 trae el mismo motor.
+
 **Abierto ahora en GitHub, y en este orden (30/12):**
 
 1. **Acciones, 20 fichas (#456).** **Fusionada el 30/12, dormida** (`558eaeba`). Las PR #425 a #447 son sus piezas sueltas: ya van dentro.
