@@ -74,6 +74,14 @@ export function breakdown({lines=[],promos=[],codes=[],fulfilment='pickup',deliv
   return {itemsMinor,discountMinor,deliveryMinor,totalMinor,taxPercent:tp,taxIncludedMinor,applied,rejected,fulfilment};
 }
 
+/* C10 · puntos del club sobre un desglose ya hecho. No pagan la entrega y dejan siempre algo por cobrar: Stripe no admite menos de 50 céntimos */
+export const POINTS_MIN_PAY=50;
+export const maxPointBlocks=(d,valueMinor)=>Math.max(0,Math.floor(Math.min(d.itemsMinor-d.discountMinor,d.totalMinor-POINTS_MIN_PAY)/valueMinor));
+export function withPoints(d,{blocks,points,valueMinor}){
+  const pointsMinor=blocks*valueMinor,totalMinor=d.totalMinor-pointsMinor,tp=d.taxPercent;
+  return {...d,totalMinor,taxIncludedMinor:tp?totalMinor-Math.round(totalMinor/(1+tp/100)):0,points:blocks*points,pointsMinor};
+}
+
 /* ---------- canje: contrato + adaptadores ---------- */
 /* redeem(code, ref) → {ok, reason?}. Idempotente: el mismo pedido no canjea dos veces. */
 export function memoryRedemptions(seed={}){

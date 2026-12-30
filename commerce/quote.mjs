@@ -16,8 +16,8 @@
      mismo y no canjea ni reserva otra vez.
    · Códigos: 201 creado · 200 confirmado · 409 cambio o conflicto · 410 caducado ·
      422 elección imposible. (429 y 503 son del servidor real.) */
-import {breakdown,codeOf} from './promotions.mjs';
-import {evaluate,nextSlot,localParts,isOpenAt} from './locations.mjs';
+import {breakdown,codeOf,maxPointBlocks,withPoints} from './promotions.mjs';
+import {evaluate,nextSlot,localParts,isOpenAt,withinDays} from './locations.mjs';
 import {revalidate,kitchenText} from './configurator.mjs';
 
 const text=v=>String(v??'').trim();
@@ -43,7 +43,7 @@ export function requestBody(raw={}){
 
 /* un plato montado se distingue por su clave (plantilla, revisión y elecciones); el resto, por su id, como siempre */
 const lineId=l=>l.key||l.id;
-const digestOf=q=>JSON.stringify([q.locationId,q.revision,q.mode,q.slot,q.lines.map(l=>[l.kind,lineId(l),l.qty,l.unitMinor]),q.breakdown.totalMinor,q.breakdown.applied.map(a=>a.code)]);
+const digestOf=q=>JSON.stringify([q.locationId,q.revision,q.mode,q.slot,q.lines.map(l=>[l.kind,lineId(l),l.qty,l.unitMinor]),q.breakdown.totalMinor,q.breakdown.applied.map(a=>a.code),...(q.breakdown.pointsMinor?[q.breakdown.pointsMinor]:[])]);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
 
 /* catalogs: Map locationId → {revision, currency, items: Map id→{priceMinor, orderable, name}, offers?: Map id→{priceMinor, orderable, name},
@@ -100,14 +100,16 @@ export function priceQuote(body,{catalogs,sites,promos=[],taxPercent=0,booked=ne
     if(!CONTACT.some(k=>body.contact[k]))return fail(422,'contact');
     /* franja: la pedida si sigue libre, o la primera libre */
     const slotOk=s=>{if(!s)return false;const t=Date.parse(s);if(!Number.isFinite(t)||t<now()+site.prepMinutes*60000)return false;
-      const lp=localParts(t,site.timezone);if(lp.minutes%site.slotMinutes)return false;
+      const lp=localParts(t,site.timezone);if(lp.minutes%site.slotMinutes||!withinDays(site,t,now()))return false;   /* C10: ni una hora de otro día que el local no admite */
       return evaluate({...site,prepMinutes:0},{postcode:'',mode:'pickup',now:t,booked}).nextSlot?.start===new Date(t).toISOString()};
     const slot=mesa?(esDeMesa(body.slot)?body.slot:horaDeMesa(now(),site.prepMinutes)):slotOk(body.slot)?new Date(Date.parse(body.slot)).toISOString():ev.nextSlot?.start||null;
     if(!slot)return fail(409,'no-slot',{reason2:ev.reason});
-    const d=breakdown({lines:lines.map(l=>({...l,dishId:l.id})),promos,codes:body.coupon?[body.coupon]:[],fulfilment:body.mode,
+    let d=breakdown({lines:lines.map(l=>({...l,dishId:l.id})),promos,codes:body.coupon?[body.coupon]:[],fulfilment:body.mode,
       deliveryFeeMinor:site.delivery.feeMinor??0,taxPercent,
       context:{today:localParts(now(),site.timezone).date,locationId:site.id,usedCount}});
     if(body.coupon&&!d.applied.length)return fail(422,'coupon',{detail:d.rejected[0]});
+    /* C10: body.points lo pone el servidor tras comprobar la cuenta; requestBody no lo deja pasar */
+    if(body.points){const max=maxPointBlocks(d,body.points.valueMinor);if(body.points.blocks>max)return fail(422,'points-limit',{max});d=withPoints(d,body.points)}
     return {ok:true,site,cat,q:{locationId:site.id,revision:cat.revision,currency:site.currency,mode:body.mode,slot,lines,breakdown:d,
       contact:body.contact,...(body.mode==='delivery'?{address:body.address}:{}),...(mesa?{mesa:mesa.label}:{}),coupon:body.coupon}};
 }

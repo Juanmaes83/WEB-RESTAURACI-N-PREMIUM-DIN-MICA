@@ -117,6 +117,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 5 | ~~**Bodas: programa y respuesta por familia** (#477 y #479)~~ | Corregidas y fusionadas dormidas el 30/12 dentro de la #487 | Nada |
 | 6 | ~~**Bodas: las mesas** (#489)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
 | 7 | **C38, los socios del QR** (`tienda/club-suma`) | Construida y probada. PR en borrador | Que Juan la vea en imágenes |
+| 8 | **C10, pagar completo** (`tienda/pagar-completo`) | Construida y probada, dormida (`PAGO_COMPLETO_TEST`) | Que Juan la vea en imágenes. Aplicar `checkout_points.sql` |
 
 ### 4.2 Tanda 1 · Lo que está a medias
 
@@ -124,7 +125,7 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 |---|---|---|---|
 | ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Falta aplicar la tabla y ensayar con una copia real, con su sí |
 | **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: en `main`, en borrador y dormido** (#488, `LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
-| **C10** | Franja horaria, entrega y canje de puntos al pagar | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba |
+| **C10** | Franja horaria, entrega y canje de puntos al pagar. **Construido en rama** (30/12), ver [`PAGAR-COMPLETO.md`](PAGAR-COMPLETO.md). Falta la pantalla «Recogida y entrega» del Studio: sin ella el dueño no puede poner locales, horas, zonas ni tarifa | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba (de momento, solo simulado) |
 | **C38** | Que quien entra al club por el QR sume puntos y visitas. **Construido en rama** (30/12), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |
 | ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |

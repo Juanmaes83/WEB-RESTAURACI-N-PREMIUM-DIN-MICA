@@ -14,6 +14,10 @@ export function rewardsService({rpc,restaurantId,rules=CLUB_V1,now=()=>Date.now(
   return {
     async sync(userId){
       let moves=await rpc('rewards_moves',{p_restaurant:restaurantId,p_user:userId,p_program:r.program})||[];
+      /* C10: puntos gastados en un pedido que no se pagó, o que se devolvió entero: vuelven. Sin ninguno así, no se llama a nada;
+         si no se puede (la candidata sin aplicar), la cuenta se ve igual y se vuelve a mirar la próxima vez */
+      if(moves.some(m=>m.kind==='redeem'&&String(m.event).startsWith('quote:')&&!moves.some(x=>x.kind==='reverse'&&x.event===m.event))
+        &&await rpc('rewards_release',{p_restaurant:restaurantId,p_user:userId,p_program:r.program,p_now:null}).catch(()=>false))moves=await rpc('rewards_moves',{p_restaurant:restaurantId,p_user:userId,p_program:r.program})||[];
       const has=(kind,event)=>moves.some(m=>m.kind===kind&&m.event===event);
       const put=async m=>{if(await rpc('rewards_put',{p_restaurant:restaurantId,p_user:userId,p_move:{program:r.program,...m}}))moves.push({...m,at:new Date(now()).toISOString()})};
       for(const o of await rpc('rewards_orders',{p_restaurant:restaurantId,p_user:userId})||[]){

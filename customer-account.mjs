@@ -33,6 +33,9 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
   const rid=/^[0-9a-f-]{36}$/i.test(new URLSearchParams(loc.search).get('r')||'')?new URLSearchParams(loc.search).get('r'):'';
   const status=h('p',{class:'status',role:'status'});
   const say=(t,state='')=>{status.textContent=t;status.dataset.state=state};
+  /* C10: se vino desde el pago (?vuelve=/ruta de esta misma web); lo de fuera no se enlaza */
+  const vuelve=(()=>{const v=new URLSearchParams(loc.search).get('vuelve')||'';try{const u=new URL(v,loc.origin);return v.startsWith('/')&&u.origin===loc.origin&&!u.pathname.startsWith('//')?u.pathname+u.search:''}catch{return ''}})();
+  const volver=()=>vuelve?h('a',{class:'btn','data-volver':'',href:vuelve},T('Volver a tu pedido')):null;
   /* vuelta del enlace del correo: #access_token=… (se guarda solo en esta pestaña y se quita del URL) */
   const frag=new URLSearchParams(String(loc.hash||'').slice(1));
   if(frag.get('access_token')){try{storage.setItem(KEY,frag.get('access_token'))}catch{}try{history.replaceState(null,'',loc.pathname+loc.search)}catch{}}
@@ -120,7 +123,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
       }catch(e){say(T(e.message==='limit'?'Has pedido varios enlaces seguidos. Espera unos minutos.':'No se pudo enviar el enlace. Inténtalo de nuevo.'),'bad')}};
     /* C38: quien se hizo socio con el QR ve primero su tarjeta; entrar en la cuenta es lo siguiente */
     const club=Socio&&Stamps?Socio.guest({rid,storage:bagStorage,fetchImpl,I,onleft:t=>{login();say(t,'ok')}}):null;
-    put(root,bar(),h('h1',{},T('Mi cuenta')),club?.node,club?h('h2',{},T('Entra en tu cuenta')):null,club?h('p',{},T('Con tu cuenta sumas puntos con cada pedido y no pierdes la tarjeta si cambias de móvil. Tus visitas de aquí se pueden pasar.')):null,h('p',{},T('Entra sin contraseña: te enviamos un enlace a tu correo.')),f,status,
+    put(root,bar(),h('h1',{},T('Mi cuenta')),club?.node,club?h('h2',{},T('Entra en tu cuenta')):null,club?h('p',{},T('Con tu cuenta sumas puntos con cada pedido y no pierdes la tarjeta si cambias de móvil. Tus visitas de aquí se pueden pasar.')):null,h('p',{},T('Entra sin contraseña: te enviamos un enlace a tu correo.')),f,status,volver(),
       h('p',{class:'note'},T('Usamos tu correo para mostrarte tus pedidos en este restaurante. Puedes descargar o borrar tus datos cuando quieras.')),deviceCard());
     if(club)stamps=club.mount(Stamps,stampsBrand,seen);
   }
@@ -155,7 +158,7 @@ export function start({root=document.getElementById('app'),loc=location,fetchImp
       if(r.ok){out();say(T('Cuenta borrada.'),'ok')}else say(T('No se pudo borrar.'),'bad')};
     const logout=h('button',{type:'button',class:'ghost'},T('Cerrar sesión'));logout.onclick=()=>{out();say(T('Sesión cerrada.'),'ok')};
     const spot=Carne&&me.club?h('div',{}):null,card=Stamps?h('div',{}):null,play=Games?h('div',{}):null,pass=Socio?h('div',{}):null;
-    put(root,bar(),h('h1',{},T('Hola')+(me.profile.name?', '+me.profile.name:'')),h('p',{},me.profile.email),status,spot,pass,card,play,
+    put(root,bar(),h('h1',{},T('Hola')+(me.profile.name?', '+me.profile.name:'')),h('p',{},me.profile.email),status,volver(),spot,pass,card,play,
       h('h2',{},T('Mis pedidos')),me.orders.length?h('ul',{class:'orders'},me.orders.map(o=>h('li',{'data-order-ref':o.ref},h('span',{},h('strong',{},o.ref),' · '+day(o.at)),h('span',{},money(o.totalMinor,o.currency)))))
         :h('p',{},T('Todavía no hay pedidos con este correo.')),
       me.club?[h('h2',{},T('Mi club')),h('p',{'data-club':''},h('strong',{},T('{n} puntos',{n:me.club.balance})),me.club.valueMinor?T(' · equivalen a {v} de descuento',{v:money(me.club.valueMinor,'EUR')}):''),
