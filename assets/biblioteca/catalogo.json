@@ -5793,6 +5793,15 @@
     "origen": "motor"
    },
    {
+    "id": "platform-studio-orden-noches-webp",
+    "es": "Noches (studio-orden)",
+    "en": "Noches (studio-orden)",
+    "file": "assets/platform/studio-orden/noches.webp",
+    "sha256": "c6a8fbea6f20bbac78edb32096d31e7b76cff112c776d63fd495fe4d28b6a684",
+    "motor": "platform",
+    "origen": "motor"
+   },
+   {
     "id": "platform-studio-orden-pantalla-webp",
     "es": "Pantalla (studio-orden)",
     "en": "Pantalla (studio-orden)",
