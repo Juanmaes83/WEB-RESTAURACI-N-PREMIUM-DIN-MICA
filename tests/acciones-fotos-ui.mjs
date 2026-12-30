@@ -168,6 +168,40 @@ try{
   await anonimo.p.locator('#gallery img').nth(2).waitFor();
   assert.ok(await anonimo.p.locator('#gallery img').evaluateAll(async xs=>{await Promise.all(xs.map(x=>x.decode()));return xs.every(x=>x.naturalWidth===1600)}));
   await ancho(anonimo.p,'galeria','#gallery');
+  // EX08 · El muro: las mismas fotos publicadas, a pantalla completa. Se abre, se amplía, se cierra y todo sigue igual.
+  {
+    const p=anonimo.p,abrir=p.getByRole('button',{name:'Ver como muro'}),muro=p.locator('#muro');
+    await abrir.click();
+    await muro.locator('.print').nth(2).waitFor();
+    assert.deepEqual((await muro.locator('.print').evaluateAll(l=>l.map(x=>x.getAttribute('aria-label')))).sort(),titulos.map(x=>'Ampliar · '+x).sort());
+    for(const width of [320,390,1200]){
+      await p.setViewportSize({width,height:844});
+      assert.ok(await muro.evaluate(e=>e.scrollWidth<=e.clientWidth+1),'muro '+width);
+      assert.ok(await muro.locator('button').evaluateAll(l=>l.every(x=>x.getBoundingClientRect().height>=43.9)),'botones '+width);
+      assert.ok(await muro.locator('.print img').evaluateAll(async l=>{await Promise.all(l.map(x=>x.decode()));return l.every(x=>x.src.startsWith('blob:')&&x.naturalWidth===1600)}));
+      if(FOTOS)await p.screenshot({path:`${FOTOS}/muro-${width}.png`});
+    }
+    await p.setViewportSize({width:390,height:844});
+    await muro.getByRole('button',{name:'Ampliar · Luces de septiembre'}).click();
+    await muro.getByRole('button',{name:'Volver al muro'}).waitFor();
+    if(FOTOS)await p.screenshot({path:`${FOTOS}/muro-foto-390.png`});
+    await p.waitForTimeout(400); // la escena no cuenta dos toques seguidos
+    await muro.getByRole('button',{name:'Volver al muro'}).click();
+    await muro.locator('.print').nth(2).waitFor();
+    assert.equal(await muro.evaluate(e=>e.firstElementChild.firstElementChild.shadowRoot.activeElement.getAttribute('aria-label')),'Ampliar · Luces de septiembre');
+    await p.waitForTimeout(400);
+    await muro.getByRole('button',{name:'English',exact:true}).click();
+    await muro.getByRole('button',{name:'Close the wall'}).waitFor();
+    await p.keyboard.press('Escape');
+    await muro.waitFor({state:'detached'});
+    assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Ver como muro','el foco vuelve al botón');
+    // Si las fotos no llegan, se dice y no se abre un muro vacío.
+    await p.route(ALMACEN+'/**',r=>r.abort());
+    await abrir.click();
+    await p.locator('#gallery').getByText('No se pudo abrir el muro. Vuelve a intentarlo.').waitFor();
+    assert.equal(await muro.count(),0);
+    await p.unroute(ALMACEN+'/**');
+  }
   await anonimo.p.getByRole('button',{name:'Votar esta foto: El último sol'}).click();
   await anonimo.p.getByLabel('Correo de tu cuenta verificada').waitFor();
   await anonimo.ctx.close();

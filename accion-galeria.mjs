@@ -102,9 +102,33 @@ export function galeriaPublica(root,ref,t){
       grid.append(f);
     }
     root.append(grid);
+    if(data.obras.length>1){
+      const b=button(t('Ver como muro','View as a wall'),()=>verMuro(b),'plain');
+      root.append(b);
+    }
     if(data.siguiente)root.append(button(t('Ver más fotos','More photos'),()=>cargar(data.siguiente)));
     if(mia?.obra)root.append(propia());
     root.append(status);
+  }
+  // El muro solo mira: se abre con enlaces recién pedidos y, al cerrarlo, todo sigue donde estaba.
+  async function verMuro(b){
+    if(b.disabled)return;
+    b.disabled=true;
+    try{
+      const {abrirMuro}=await import('./accion-muro.mjs');
+      await abrirMuro({obras:await todas(),organizador:ficha.organizador,titulo:ficha.titulo,restaurantId:ref.restaurantId,en:t('','en')==='en',vuelta:b});
+      b.disabled=false;
+    }catch{message=['No se pudo abrir el muro. Vuelve a intentarlo.','Could not open the wall. Please try again.'];paint();root.querySelector('[role=status]')?.focus()}
+  }
+  async function todas(){
+    const obras=[];
+    for(let r,offset=0;offset<120;offset+=r.obras.length){
+      r=await llamar('acciones-galeria',ref,{offset});
+      if(!r.ok)throw Error();
+      obras.push(...r.obras);
+      if(!r.obras.length||obras.length>=r.total)break;
+    }
+    return obras;
   }
   function acceso(){
     const form=node('form',''),label=node('label',t('Correo de tu cuenta verificada','Verified account email'));

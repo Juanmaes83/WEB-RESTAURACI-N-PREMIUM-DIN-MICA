@@ -113,6 +113,11 @@
     #prize [role=status]{margin:0}
     #prize [role=status]:empty{display:none}
     #prize .code{justify-self:stretch;padding:20px 10px;border-radius:14px;background:#193930;color:#ffe4a8;text-align:center;font:650 clamp(1.35rem,7vw,2.6rem)/1.2 ui-monospace,monospace;letter-spacing:.03em}
+    /* El muro de fotos, a pantalla completa. */
+    .con-muro{overflow:hidden}
+    #muro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto;background:#111}
+    #muro>button{position:fixed;z-index:2;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:10px 24px;background:#fffdf6;color:#193930;border:1px solid #193930;font-size:1rem;font-weight:650;box-shadow:0 8px 26px #0008;white-space:nowrap}
+    #gallery>.plain{justify-self:start}
   </style>
 </head>
 <body>

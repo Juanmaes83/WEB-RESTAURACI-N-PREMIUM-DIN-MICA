@@ -8,6 +8,7 @@ await recorrer(server,async(p,press,shot)=>{
  assert.equal(await p.locator('img').first().getAttribute('alt'),'Tortitas');
  await press('Ver en la carta');assert.equal(await p.evaluate(()=>aviso.experience),'EX08');
  await press('Volver al muro');
+ assert.equal(await p.evaluate(()=>document.querySelector('#lab').firstElementChild.shadowRoot.activeElement?.getAttribute('aria-label')),'Ampliar · Tortitas','el foco vuelve a la foto');
  await p.evaluate(async()=>{
    cerrar();
    const {mount}=await import('/labs/muro-fotos/index.mjs');
