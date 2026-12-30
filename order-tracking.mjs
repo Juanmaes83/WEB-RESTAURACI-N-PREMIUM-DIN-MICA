@@ -13,7 +13,8 @@ function h(tag,attrs={},...kids){
   for(const k of kids.flat())if(k!=null&&k!==false)n.append(k);
   return n;
 }
-const put=(root,...kids)=>root.replaceChildren(...kids.flat().filter(k=>k!=null&&k!==false));
+/* la página se repinta en cada consulta: lo que no cambia se queda donde estaba. Si se cambiara todo, un toque a medias en un botón se perdería y el teclado perdería el foco */
+const put=(root,...kids)=>{const a=kids.flat().filter(k=>k!=null&&k!==false);a.forEach((n,i)=>{const o=root.childNodes[i];if(!o)root.append(n);else if(o!==n&&!o.isEqualNode(n))o.replaceWith(n)});while(root.childNodes.length>a.length)root.lastChild.remove()};
 let I=null;const T=(s,v)=>I?I.t(s,v):v?s.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m):s,loc8=()=>I?.lang()==='en'?'en-GB':'es-ES';
 const money=(m,c)=>{try{return (m/100).toLocaleString(loc8(),{style:'currency',currency:c||'EUR'})}catch{return ''}};
 const hour=iso=>{try{return new Date(iso).toLocaleTimeString(loc8(),{hour:'2-digit',minute:'2-digit'})}catch{return ''}};
@@ -25,7 +26,7 @@ export function start({root=document.getElementById('app'),fetchImpl=fetch,every
   const frag=new URLSearchParams(String(loc.hash||'').slice(1)).get('t');
   if(frag){store.set('rs-track:'+ref,frag);try{history.replaceState(null,'',loc.pathname+loc.search)}catch{}}
   const token=frag||store.get('rs-track:'+ref);
-  const cache={};let timer=0,caja=null,again=()=>{};const bar=()=>I?h('div',{class:'cv-idioma'},I.picker()):null;
+  const cache={};let timer=0,caja=null,again=()=>{};let barra=null;const bar=()=>I?barra??=h('div',{class:'cv-idioma'},I.picker()):null;
   /* F3: si está despierta, llega la caja y el inglés. Si no, la página es la de siempre y no se carga nada más */
   const cajaReady=!rid?Promise.resolve():fetchImpl('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:rid,action:'caja-status'})}).then(r=>r.json()).then(async j=>{
     if(j?.enabled!==true||!('name' in j))return;const m=await import('./caja.mjs');I=await m.idiomas();caja=m.create({brand:{name:j.name||'',accent:j.accent||null,logo:j.logo||null},pack:j.pack,house:j.house,site:{origin:globalThis.location?.origin||'',id:rid},I});onCaja?.(caja);I.onChange(()=>{document.title=T('Tu pedido');again()});document.title=T('Tu pedido');again()}).catch(()=>{});

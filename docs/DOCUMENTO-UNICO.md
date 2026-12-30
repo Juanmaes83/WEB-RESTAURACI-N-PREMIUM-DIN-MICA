@@ -110,9 +110,9 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 
 | Orden | Qué | Cómo está (30/12) | Falta |
 |---|---|---|---|
-| 1 | **E1, un evento con un solo enlace** (#478) | Aprobada por Juan. Comprobaciones en marcha | Verde y fusión dormida |
-| 2 | **C9, pedir desde la mesa** (#480) | Aprobada por Juan. Lleva dentro la E1 | Verde y fusión dormida |
-| 3 | **EX13 y Memory Maker** (`experiencias/ex13-integrada`) | Auditada, conectada y aprobada | Su PR, detrás de la #480 |
+| 1 | ~~**E1, un evento con un solo enlace** (#478)~~ | Fusionada dormida el 30/12 | Nada |
+| 2 | ~~**C9, pedir desde la mesa** (#480)~~ | Fusionada dormida el 30/12 | Nada |
+| 3 | **EX13 y Memory Maker** (`experiencias/ex13-integrada`) | Auditada, conectada y aprobada | Su PR, abierta el 30/12 |
 | 4 | **EX06, EX08, EX11 y EX12** (`experiencias/segunda-parte`) | Auditadas, conectadas y aprobadas. [Informe](AUDITORIA-CODEX-SEGUNDA-PARTE.md) | Su PR, detrás de la anterior |
 | 5 | **Bodas: programa y respuesta por familia** (#477 y #479) | Auditadas: piden cambios. **Las termina Claude**, cuando Codex haya subido lo suyo | Corregirlas (lista en `docs/auditoria-bodas`) e integrarlas dentro del taller de la E1 |
 
@@ -433,6 +433,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #480 (`b50a10c6`), C9, pedir desde la mesa y pagar en el móvil. Dormida y con el sí de Juan. 239 comprobaciones en verde | 17:29 UTC, versión `b50a10c6`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
+| 30/12 | #478 (`98ee6aca`), E1, un evento con un solo enlace. Dormida y con el sí de Juan. 240 comprobaciones en verde | 17:17 UTC, versión `98ee6aca`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #473 (`79257485`), C35, juegos con tu carta. Dormida y con el sí de Juan. 234 comprobaciones en verde | 16:28 UTC, versión `79257485`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #456 (`558eaeba`), C30, Acciones: las 20 fichas (AR01 a AR20). Dormida y con el sí de Juan. 226 comprobaciones en verde | 14:53 UTC, versión `558eaeba`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #472 (`cec0be6e`), C33, confirmar asistencia en un enlace. Dormida y con el sí de Juan. 94 comprobaciones en verde | 12:10 UTC, versión `cec0be6e`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
@@ -609,7 +611,7 @@ Foto del 30/12, hecha comparando los planes con el código de `main` y de la col
 | M06 Club que vuelve | 🌙 | Unir el código de socio a los pedidos: hoy esos socios no suman puntos |
 | M07 Opiniones con caritas | 🌙 | Probarla en un local |
 | M08 Mesa que pide ayuda | 🌙 | Elegir cómo avisa al camarero: hoy es un panel que se refresca cada 15 s |
-| M09 Repetir pedido y estado | 🌙 | Permiso para guardar el historial, y estado separado de barra y cocina. Pedir desde la mesa: en la cola (#480) |
+| M09 Repetir pedido y estado | 🌙 | Permiso para guardar el historial, y estado separado de barra y cocina. Pedir desde la mesa: fusionado dormido (#480) |
 | M10 Comparativa y oferta | 🔶 borrador | Precio definitivo y tabla publicada |
 | M11 Captación | ⬜ | Todo. Aparcada hasta después del piloto |
 | M12 Atención 24/7 | 🔶 | Respuestas hechas y dormidas. Faltan las cuentas de WhatsApp e Instagram |
@@ -683,13 +685,13 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | FS19 Asistente | ⬜ solo contrato | Decidir si se hace |
 | AR01–AR20 Acciones | 🌙 (#456) | Conexiones reales con redes, reloj de la cola, borrado por plazo, freno a abusos, gestoría |
 | EX01–EX05 y EX07 | 🌙 (#473, 30/12) | Un móvil real |
-| EX06, EX08, EX11 y EX12 | 🔶 en rama | Su PR, detrás de la #480 |
+| EX06, EX08, EX11 y EX12 | 🔶 en rama | Su PR, abierta el 30/12 |
 | EX09 y EX10 | 🔶 guardadas sin conectar | Decisión: repiten el tocadiscos |
-| EX13 y Memory Maker | 🔶 en rama | Su PR, detrás de la #480 |
+| EX13 y Memory Maker | 🔶 en rama | Su PR, abierta el 30/12 |
 | EX14–EX36 | ⬜ | 23 piezas. Codex da el relevo y sigue Claude (4.5) |
 | Table Connect | ⬜ | El motor que une los móviles de una mesa |
 | LAB01–LAB05 | ⬜ | Investigación |
-| E1 Un evento, un enlace | 🔶 #478 | Verde y fusión |
+| E1 Un evento, un enlace | ✅ #478, fusionada dormida | Nada |
 | E2 y E3 | 🔶 construidas en rama, dormidas | Ver 4.3 |
 | E4 y E5 | ⬜ | Sorteo entre asistentes y cámara |
 | Bodas, 86 ideas | 🔶 | 33 tenían base, 1 en ensayo y 52 no existían en el recuento del plan. #477 y #479 piden cambios |
