@@ -22,6 +22,12 @@ export async function resolveQr({loc=location,fetchImpl=fetch,msg=document.getEl
       body:JSON.stringify({restaurantId:r,action:'qr',code}),signal:ctl.signal});
     const d=await res.json().catch(()=>({}));
     /* solo se sigue un destino propio del mismo local; cualquier otra cosa, a la carta */
+    if(res.ok&&d.ok&&d.projectId===r&&d.destination==='accion'){
+      const {leerEnlace,rutaFicha}=await import('./commerce/acciones-ficha.mjs');
+      const ref=leerEnlace(String(d.url).split('?')[1]||'');
+      if(ref&&d.url===rutaFicha(r,ref.slug,{source:'mesa',content:'qr'}))return go(d.url,'ok');
+      return go(cartaUrl(r),'fallback');
+    }
     if(res.ok&&d.ok&&d.projectId===r&&ALLOWED.test(String(d.url||''))&&String(d.url).includes(r)){
       /* si algo falla en la oferta del club, se sigue al destino igual */
       if(d.club?.join===true){clearTimeout(timer);try{await club({r,code,msg,fetchImpl})}catch{}}

@@ -25,11 +25,10 @@
 
 **Abierto ahora en GitHub, y en este orden (30/12):**
 
-1. **C33, confirmar asistencia.** Aprobada por Juan. Se fusiona dormida cuando todo esté en verde.
-2. **Acciones, 20 fichas (#456).** Diseño aprobado y fusión autorizada por Juan el 30/12, dormida y detrás de la C33. Las PR #425 a #447 son sus piezas sueltas: ya van dentro.
-3. **E1, un evento con un solo enlace.** Construida. Espera el visto bueno visual de Juan.
-4. **C9, pedir desde la mesa.** Construida y con el visto bueno visual. Va detrás de la E1.
-5. **Experiencias de Codex (#457 a #471).** Las doce entregadas, corregidas y validadas en Chromium. Juan autorizó el 30/12 subirlas e integrarlas, apagadas. Siguiente paso: la integración, en su propia PR.
+1. **Acciones, 20 fichas (#456).** Diseño aprobado y fusión autorizada por Juan el 30/12, dormida. Las PR #425 a #447 son sus piezas sueltas: ya van dentro.
+2. **E1, un evento con un solo enlace.** Construida. Espera el visto bueno visual de Juan.
+3. **C9, pedir desde la mesa.** Construida y con el visto bueno visual. Va detrás de la E1.
+4. **Experiencias de Codex (#457 a #471).** Las doce entregadas, corregidas y validadas en Chromium. Juan autorizó el 30/12 subirlas e integrarlas, apagadas. Siguiente paso: la integración, en su propia PR.
 
 **Auditoría doble.** Juan recorre todo en la Preview `review/escaparates-todo`; Claude hace la suya con Playwright. Luego se comparan y se decide qué se mejora.
 
@@ -108,7 +107,7 @@ Por orden y de una en una.
 | **C20** | `opinion.html` y `espera.html` se salen 26 px en un móvil de 320. Fallo de antes, visto el 29/12 | Páginas ya publicadas: pide el sí | Caben a 320 px |
 | **C21** | Un enlace a un local que no existe enseña LÚMINA sin avisar. Y la portada dice «LÚMINA» si el dueño solo cambia el nombre (con C14). Ver [`AUDITORIA-CLAUDE-29-12.md`](AUDITORIA-CLAUDE-29-12.md) | Cambia la web: pide el sí | Ningún cliente ve la marca de otro |
 | **C25** | **Cupones.** **Aprobada por Juan y dormida** (30/12, #455, `CUPONES_TEST`). En «Clientes»: código, cuánto descuenta y, si quiere, mínimo, fechas, usos y platos fuera. El servidor lo aplica al publicar la web. No deja crear uno que ponga el pedido a cero. Ver [`CUPONES.md`](CUPONES.md) | Se usa en la tienda, que sigue dormida | El dueño crea un cupón en menos de un minuto y el servidor lo aplica: probado |
-| **C30** | **Acciones** (AR01–AR20): promociones, sorteos y concursos. **Diseño aprobado y fusión autorizada por Juan** (30/12, #456). Ver [`AUDITORIA-ACCIONES.md`](AUDITORIA-ACCIONES.md) | Se fusiona dormida detrás de la C33, en verde. Para usarla: gestoría, bases legales y sus tablas | Todo en main, apagado, sin perder nada de ninguna parte |
+| **C30** | **Acciones** (AR01–AR20): promociones, sorteos y concursos. **Diseño aprobado y fusión autorizada por Juan** (30/12, #456). Ver [`AUDITORIA-ACCIONES.md`](AUDITORIA-ACCIONES.md) | Se fusiona dormida, en verde. Para usarla: gestoría, bases legales y sus tablas | Todo en main, apagado, sin perder nada de ninguna parte |
 | **C31** | **Carta que reacciona** (encargo «Instagram y X» del 29/12). **Aprobada por Juan y dormida** (30/12, `CARTA_REACCIONA_TEST`): lo agotado deja de pedirse sin recargar, y la ficha ofrece otro plato con su precio y sus alérgenos. Ver [`CARTA-QUE-REACCIONA.md`](CARTA-QUE-REACCIONA.md) | Rondas y dividir la cuenta van con la C9. Que baste con marcarlo, sin publicar, necesita la base | El cliente ve lo que se acaba y otra opción: probado |
 | **C32** | **Informe gratuito del local** (mismo encargo). **Aprobado por Juan y dormido** (30/12, `INFORME_LOCAL_TEST`): herramienta de visita con lo que se ve en Google y lo que contesta la IA. Ver [`INFORME-LOCAL.md`](INFORME-LOCAL.md) | Pedirlo desde la portada necesita correo y privacidad; avisar de reseñas nuevas, la conexión con Google | Informe de ejemplo, cada dato con fuente y fecha, y hueco donde falte: probado |
 | **C33** | **Confirmar asistencia en un enlace** (mismo encargo). **Aprobado por Juan y dormido** (30/12, `CELEBRACIONES_TEST`): el invitado dice si viene, con cuántos y sus alergias, y el local lo ve en Fiestas. Ver [`INVITACIONES.md`](INVITACIONES.md) | Falta aplicar la tabla en la base de ensayo | El invitado confirma y el local lo ve en el Studio |
@@ -130,6 +129,7 @@ Por orden y de una en una.
 | **P5** | Cualquier cambio en la web pública | Lo ve un cliente |
 | **P6** | Programar la ronda del TPV en Vercel | Manda correos y puede tener coste |
 | **P7** | Bajar el gasto de comprobaciones y borrar las 315 ramas ya fusionadas (`DEUDA-26-12.md`) | Cambia las comprobaciones de todas las PR, y borra ramas |
+| **P8** | **La ficha del plato da un salto en el móvil.** Al abrir un plato, la foto vuela 0,8 s sin reservar su hueco. Al aterrizar empuja el texto unos 270 px, y un toque hecho en ese momento cae en otro sitio. Es de antes, no de Acciones. Arreglo: reservar el hueco desde el principio (`class6-product.js` y `app-v4.js`) | Cambia la web pública |
 
 ### 4.3 Espera un dato o una decisión de Juan
 
@@ -261,6 +261,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #472 (`cec0be6e`), C33, confirmar asistencia en un enlace. Dormida y con el sí de Juan. 94 comprobaciones en verde | 12:10 UTC, versión `cec0be6e`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #468 (`69577d8d`), C32, informe gratuito del local. Dormida y con el sí de Juan. 73 comprobaciones en verde | 11:48 UTC, versión `69577d8d`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #462 (`bb55affd`), C31, la carta que reacciona. Dormida y con el sí de Juan. 206 comprobaciones en verde | 11:35 UTC, versión `bb55affd`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #455 (`e954f924`), C25, cupones en el Studio. Dormida y con el sí de Juan. 202 comprobaciones en verde; una se repitió con su permiso, porque GitHub falló al guardar un archivo | 11:05 UTC, versión `e954f924`: responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |

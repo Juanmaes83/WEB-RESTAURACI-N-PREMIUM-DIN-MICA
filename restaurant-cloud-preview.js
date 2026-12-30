@@ -438,6 +438,11 @@
       import('./studio-table-calls.mjs').then(t => t.mount(panel, {request, projectId:draft.id}))
         .catch(() => { /* sin avisos de mesa, el Studio funciona igual */ });
     }).catch(() => { /* sin QR de mesa, el Studio funciona igual */ });
+    // La pestaña de redes puede instalarse antes o después de recuperar la sesión.
+    const acciones=()=>import('./studio-acciones.mjs').then(m=>m.mount({token,projectId:draft.id}))
+      .catch(()=>{ /* el calendario funciona aunque Acciones no esté disponible */ });
+    if(document.documentElement.dataset.publicarRedes==='lista')acciones();
+    else document.addEventListener('restaurant:redes-lista',acciones,{once:true});
     import('./studio-customers.mjs').then(m => m.mount(panel, {token, projectId:draft.id}))
       .catch(() => { /* sin clientes, el Studio funciona igual */ });
     import('./studio-herramientas.mjs').then(m => m.mount(panel, {token}))

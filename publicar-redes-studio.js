@@ -58,6 +58,17 @@
     'Aviso en el calendario de tu móvil':'Reminder in your phone’s calendar','Descargar el aviso':'Download the reminder','Ábrelo y tu calendario te avisará ese día. Si cambias la fecha aquí, descárgalo otra vez.':'Open it and your calendar will remind you that day. If you change the date here, download it again.','Publicar en redes: {x}':'Post to social media: {x}','Texto que se copia':'Text to copy','Esta publicación aún no tiene texto.':'This post has no text yet.','Elige al menos una red.':'Choose at least one network.',
     'Año Nuevo':'New Year’s Day','Reyes':'Epiphany','San Valentín':'Valentine’s Day','Martes de Carnaval':'Shrove Tuesday','Día del Padre':'Father’s Day (Spain)','Jueves Santo':'Maundy Thursday','Viernes Santo':'Good Friday','Domingo de Pascua':'Easter Sunday','Sant Jordi':'Saint George’s Day','Día del Trabajo':'Labour Day','Día de la Madre':'Mother’s Day (Spain)','Noche de San Juan':'Midsummer’s Eve','La Asunción':'Assumption Day','Fiesta Nacional':'Spain’s National Day','Halloween':'Halloween','Todos los Santos':'All Saints’ Day','Día de la Constitución':'Constitution Day','La Inmaculada':'Immaculate Conception','Nochebuena':'Christmas Eve','Navidad':'Christmas Day','Nochevieja':'New Year’s Eve'});
 
+  let verificar=null;
+  const revisar='Revisa la acción y sus condiciones antes de compartir.';
+  const repetir='Acción comprobada. Pulsa de nuevo para continuar.';
+  I.add({[revisar]:'Review the action and terms before sharing.',[repetir]:'Action checked. Press again to continue.',
+    'Comprobando la acción…':'Checking the action…',
+    'Anuncio':'Announcement','Recordatorio':'Reminder','Resultado':'Result',
+    'La fecha del calendario solo cambia la publicación.':'The calendar date only changes the post.'});
+  const vigente=async q=>{
+    try{return !!await verificar?.({local:q.local,accionId:q.accionId,accionVersion:q.accionVersion,finalidad:q.finalidad,texto:q.texto})}
+    catch{return false}
+  };
   const SIN_SITIO='No se ha podido guardar: este navegador no tiene sitio o no lo permite. Borra publicaciones antiguas o sal del modo privado.';
   function mount(host){
     if(!doc.getElementById('prs-css'))doc.head.append(Object.assign(el('style'),{id:'prs-css',textContent:css}));host.classList.add('prs');
@@ -72,7 +83,34 @@
     const luego=()=>{clearTimeout(reloj);if(p)R.apunta(p);/* con algo sin guardar, «Guardado» se quita */if(di.textContent===t('Guardado'))habla('');reloj=setTimeout(()=>{reloj=0;/* se dice «Guardado» cuando lo está, no antes */guarda().then(ok=>{if(ok&&!reloj&&(!di.textContent||di.hasAttribute('data-mal')))habla(t('Guardado'))})},350)},yaMismo=()=>{if(reloj){clearTimeout(reloj);reloj=0;return guarda()}return cola};
     addEventListener('pagehide',()=>yaMismo());doc.addEventListener('visibilitychange',()=>{if(doc.hidden)yaMismo()});
     function suelta(){turno++;media?.suelta();media=null;S=null;viva=false;trabajo?.abort();trabajo=null;listo=new Map()}
-    async function va(v,q=null){await yaMismo();suelta();if(p&&p!==q)p.archivo=null;if(q?.tiene&&!q.archivo){try{q.archivo=await R.archivo(q.id)}catch(e){console.error('[redes]',e)}if(!q.archivo)q.tiene=false}vista=v;p=q;habla('');pinta();const h=caja.querySelector('h4');h?.focus({preventScroll:true});const sc=doc.querySelector('#studio-scroll');if(sc&&host.isConnected){const y=host.getBoundingClientRect().top-sc.getBoundingClientRect().top;if(y<0)sc.scrollTop+=y-70}}
+    async function va(v,q=null){
+      await yaMismo();
+      if(v==='pub'&&q?.accionId){
+        const id=++turno;
+        habla(t('Comprobando la acción…'));
+        const ok=await vigente(q);
+        if(id!==turno)return;
+        if(!ok){habla(t(revisar),true);return}
+      }
+      suelta();if(p&&p!==q)p.archivo=null;if(q?.tiene&&!q.archivo){try{q.archivo=await R.archivo(q.id)}catch(e){console.error('[redes]',e)}if(!q.archivo)q.tiene=false}vista=v;p=q;habla('');pinta();const h=caja.querySelector('h4');h?.focus({preventScroll:true});const sc=doc.querySelector('#studio-scroll');if(sc&&host.isConnected){const y=host.getBoundingClientRect().top-sc.getBoundingClientRect().top;if(y<0)sc.scrollTop+=y-70}}
+    // La hoja nativa necesita un gesto nuevo tras la consulta asíncrona.
+    let permiso=null,consultando=false;
+    caja.addEventListener('click',async e=>{
+      const b=e.target.closest('[data-prs]');
+      if(!p?.accionId||vista!=='pub'||!['compartir','bajar-abrir','abrir','descargar','copiar'].includes(b?.dataset.prs))return;
+      if(permiso?.boton===b&&permiso.hasta>performance.now()){permiso=null;return}
+      e.preventDefault();e.stopImmediatePropagation();
+      if(consultando)return;
+      permiso=null;consultando=true;
+      const q=p;
+      habla(t('Comprobando la acción…'));
+      const ok=await vigente(q);
+      consultando=false;
+      if(p!==q||vista!=='pub'||!b.isConnected)return;
+      if(!ok){await va('edit',q);habla(t(revisar),true);return}
+      permiso={boton:b,hasta:performance.now()+5000};
+      habla(t(repetir));
+    },true);
     const pinta=()=>{caja.replaceChildren(...(vista==='edit'?editar():vista==='pub'?publicar():calendario()))};
 
     /* ───── calendario ───── */
@@ -110,8 +148,11 @@
     function tarjeta(d,f,di){const b=boton('',f,'plato-'+d.id,{di}),i=el('img');i.src=d.src;i.alt='';i.loading='lazy';b.append(i,d.name);return b}
 
     /* ───── preparar ───── */
-    async function empieza({dia='',plato=null,nombre=''}={}){
-      const q=R.nueva({dia,nombre});await va('edit',q);if(plato)await dePlato(plato);
+    async function empieza({dia='',plato=null,nombre='',accionId,accionVersion,finalidad,titular,texto}={}){
+      const q=R.nueva({dia,nombre,...(accionId?{accionId,accionVersion,finalidad,titular,texto}:{})});
+      await va('edit',q);
+      if(accionId)await guarda(q);
+      if(plato)await dePlato(plato);
     }
     const datos=d=>({nombre:d.name,plato:d.id,propia:!!d.own});
     async function dePlato(d){const de=p;habla(t('Preparando el archivo…'));try{const r=await fetch(d.src);if(!r.ok)throw new Error('foto');const b=await r.blob(),m=await R.prepara(new File([b],d.id,{type:b.type||'image/webp'}));if(p!==de)return;await pon(m,datos(d))}catch(e){if(p===de)error(e)}}
@@ -125,8 +166,15 @@
     const campo=(k,x,n,v,f,ev='input')=>{const l=el('label','',x);n.value=v;n.dataset.prs=k;n.addEventListener(ev,()=>f(n.value));l.append(n);return l},elige=(k,x,O,v,f)=>{const s=el('select');for(const [a,b] of O)s.append(new Option(b,a));return campo(k,x,s,v,f,'change')},escribe=(k,x,v,f,max)=>{const i=el('input');i.type='text';i.maxLength=max;return campo(k,x,i,v,f)},casilla=(k,x,v,f)=>{const l=el('label','prs-c'),i=el('input');i.type='checkbox';i.checked=v;i.dataset.prs=k;i.addEventListener('change',()=>f(i.checked));l.append(i,x);return l},corre=(k,x,v,a,b,paso,f)=>{const i=el('input');i.type='range';i.min=a;i.max=b;i.step=paso;return campo(k,x,i,v,z=>f(Number(z)))};
     function editar(){
       const out=[fila(boton(t('‹ Calendario'),()=>va('cal'),'volver')),titulo(t('Tu foto o tu vídeo'))],sube=el('input');sube.type='file';sube.accept='image/*,video/*';sube.hidden=true;sube.dataset.prs='archivo';sube.dataset.noLibrary='';sube.setAttribute('data-no-library','');sube.addEventListener('change',()=>{const f=sube.files[0];sube.value='';deArchivo(f)});
+      if(p.accionId){
+        const purpose={anuncio:'Anuncio',aviso:'Recordatorio',resultado:'Resultado'}[p.finalidad];
+        out.push(el('strong','',t(purpose||'Anuncio')+' · '+p.titular),el('p','prs-peq',t('La fecha del calendario solo cambia la publicación.')));
+      }
       out.push(fila(boton(t(p.archivo?'Cambiar la foto o el vídeo':'Subir una foto o un vídeo'),()=>sube.click(),'subir',{c:p.archivo?'':'prs-ya prs-gran'}),boton(t('Elegir de tus fotos o de la Biblioteca'),deBiblioteca,'biblioteca'),sube));
       const L=platos.filter(d=>d.src);if(L.length){const g=el('div','prs-platos');g.append(...L.map(d=>tarjeta(d,()=>dePlato(d))));out.push(el('p','prs-peq',t('O una foto de tu carta')),g)}else if(!p.archivo)out.push(el('p','prs-peq',t('Tu carta aún no tiene fotos.')));
+      if(!p.archivo&&p.accionId){
+        out.push(el('p','prs-texto',p.texto),borrado());
+      }
       if(!p.archivo)return out;
       if(!p.redes.includes(como))como=p.redes[0]||'instagram';
       const redes=el('div','prs-fila');redes.setAttribute('role','group');redes.setAttribute('aria-label',t('¿Dónde lo vas a publicar?'));for(const [k,r] of Object.entries(R.REDES)){if(!R.sirve(k,p.tipo))continue;redes.append(boton(t(r.name),()=>{const on=p.redes.includes(k);if(!on)como=k;cambia({redes:Object.keys(R.REDES).filter(x=>x===k?!on:p.redes.includes(x))},true)},'red-'+k,{on:p.redes.includes(k)}))}
@@ -143,7 +191,10 @@
       out.push(titulo(t('Texto de la publicación')),el('p','prs-peq',t('Es lo que se lee junto a la foto. Revísalo antes de publicar.')),fila(d&&boton(t('Escribir con los datos del plato'),()=>{const x=[d.name,d.text,d.price].filter(Boolean).join('\n');escribeTexto(p.texto.trim()?p.texto.trimEnd()+'\n\n'+x:x);a.focus()},'texto-plato'),webDe()&&boton(t('Añadir el enlace de tu web'),()=>{if(!p.texto.includes(webDe()))escribeTexto((p.texto.trimEnd()+'\n\n'+webDe()).trim());habla(t('El enlace solo funciona si tu web está publicada.'));a.focus()},'enlace')),campo('texto',t('Texto de la publicación'),a,p.texto,v=>{p.texto=v;cuenta();luego()}),n);cuenta();
       const f=el('input'),o=el('input');f.type='date';o.type='time';out.push(titulo(t('¿Qué día?')),fila(campo('dia',t('Día'),f,p.dia,v=>{if(v&&!R.valido(v))return;cambia({dia:v});if(v){elegido=v;mesA=v.slice(0,7)}aviso()},'change'),campo('hora',t('Hora, si quieres'),o,p.hora,v=>{cambia({hora:v});aviso()},'change')));
       const av=el('div'),aviso=()=>{av.replaceChildren(...recuerda())};aviso();out.push(av,fila(boton(t('Guardar en el calendario'),async()=>{if(p.dia){elegido=p.dia;mesA=p.dia.slice(0,7)}await va('cal');habla(t('Guardado'))},'listo'),boton(t('Publicar ahora'),()=>va('pub',p),'publicar',{c:'prs-ya'})));
-      const zona=el('div','prs-fila');zona.style.marginTop='24px';const pide=()=>zona.replaceChildren(boton(t('Borrar'),()=>{zona.replaceChildren(el('p','',t('¿Borrar esta publicación?')),boton(t('Sí, borrar'),quita,'si-borrar'),boton(t('No, dejarla'),()=>{pide();zona.querySelector('button').focus()},'no-borrar'));zona.querySelector('[data-prs=no-borrar]').focus()},'borrar'));pide();out.push(zona);return out;
+      out.push(borrado());return out;
+    }
+    function borrado(){
+      const zona=el('div','prs-fila');zona.style.marginTop='24px';const pide=()=>zona.replaceChildren(boton(t('Borrar'),()=>{zona.replaceChildren(el('p','',t('¿Borrar esta publicación?')),boton(t('Sí, borrar'),quita,'si-borrar'),boton(t('No, dejarla'),()=>{pide();zona.querySelector('button').focus()},'no-borrar'));zona.querySelector('[data-prs=no-borrar]').focus()},'borrar'));pide();return zona;
     }
     async function quita(){const q=p;clearTimeout(reloj);reloj=0;p=null;await cola;try{await R.borra(q.id);P=P.filter(x=>x.id!==q.id)}catch(e){console.error('[redes]',e)}await va('cal');habla(t('Publicación borrada.'))}
     function recuerda(){if(!p.dia)return [];const b=boton(t('Descargar el aviso'),()=>{const c=R.cita(p,{titulo:t('Publicar en redes: {x}',{x:nombre(p)}),texto:p.texto,enlace:studioDe()});baja(new File([c],(p.dia+'-'+R.nombreArchivo(p,'aviso',null,'ics')),{type:'text/calendar'}))},'aviso');const h=titulo(t('Aviso en el calendario de tu móvil'));return [h,el('p','prs-peq',t('Ábrelo y tu calendario te avisará ese día. Si cambias la fecha aquí, descárgalo otra vez.')),fila(b)]}
@@ -191,7 +242,7 @@
     async function carta(){const c=C()?.previewSnapshot?.()||C()?.snapshot?.()||{},said=(c.i18n||{})[I.lang()]?.dishes||{},m=new Map((c.dishes||[]).map(d=>[V.txt(d?.id),[said[d?.id]?.short,said[d?.id]?.description,d?.short,d?.description].map(V.txt).find(Boolean)||'']));platos=(await K.dishesOf(c)).map(d=>({...d,text:m.get(d.id)||''}))}
     async function refresca(){await yaMismo();if(vista==='cal'){await Promise.all([lee(),carta()]);if(vista==='cal')pinta()}}
     I.onChange(async()=>{if(!host.isConnected)return;await yaMismo();await carta();if(!trabajo){suelta();pinta()}});
-    return {refresca,empieza,deArchivo,va,async guardado(){await yaMismo();return R.lista()},estado:()=>({vista,elegido,mesA,modo,como,p:p&&{...p},total:P.length,media:!!media,pintado:!!S?.e,caja:S?.e?.caja||null,lienzo:S&&[S.c.width,S.c.height]})};
+    return {refresca,empieza,deArchivo,va,marca,async guardado(){await yaMismo();return R.lista()},estado:()=>({vista,elegido,mesA,modo,como,p:p&&{...p},total:P.length,media:!!media,pintado:!!S?.e,caja:S?.e?.caja||null,lienzo:S&&[S.c.width,S.c.height]})};
   }
 
   /* ───────── pestaña del Studio ───────── */
@@ -201,8 +252,10 @@
     nav=doc.querySelector('#studio .studio-nav');const scroll=doc.querySelector('#studio-scroll');if(!nav||!scroll||btn)return !!btn;
     panel=el('section','studio-panel');panel.dataset.panel='publicar-redes';panel.hidden=true;const intro=el('div','panel-intro'),h=el('h3'),lead=el('p');intro.append(h,lead);btn=el('button');
     const di=()=>{h.textContent=btn.textContent=t('Publicar en redes');lead.textContent=t('Prepara una foto o un vídeo, ponle texto y elige el día. Publicar lo haces tú, con tu cuenta.')};di();I.onChange(di);
-    panel.append(intro,el('div','prs-host'));scroll.append(panel);btn.type='button';btn.dataset.panel='publicar-redes';nav.append(btn);btn.addEventListener('click',show);doc.documentElement.dataset.publicarRedes='lista';return true;
+    panel.append(intro,el('div','prs-host'));scroll.append(panel);btn.type='button';btn.dataset.panel='publicar-redes';nav.append(btn);btn.addEventListener('click',show);doc.documentElement.dataset.publicarRedes='lista';
+    doc.dispatchEvent(new Event('restaurant:redes-lista'));
+    return true;
   }
   const tab=()=>{if(!install()){const mo=new MutationObserver(()=>{if(install())mo.disconnect()});mo.observe(doc.documentElement,{childList:true,subtree:true})}};
-  window.RestaurantPublicarStudio=Object.freeze({mount,show,tab,get ui(){return ui}});
+  window.RestaurantPublicarStudio=Object.freeze({mount,show,tab,comprobarAccion(fn){verificar=fn},get ui(){return ui}});
 })();

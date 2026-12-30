@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#193930">
+  <title>Bases de participación</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color:#193930;background:#f4efe4;font:17px/1.55 system-ui,sans-serif}
+    [hidden]{display:none!important}
+    body{margin:0}
+    header,main,footer{max-width:980px;margin:auto;padding:0 clamp(16px,5vw,52px);overflow-wrap:anywhere}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+    #brand{font:600 1.25rem Georgia,serif;letter-spacing:-.02em}
+    button,a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font:inherit;color:inherit;cursor:pointer}
+    button{border:1px solid #19393060;border-radius:22px;background:none;font-size:.86rem;padding-inline:16px}
+    :focus-visible{outline:3px solid #cc5822;outline-offset:4px}
+    h1,h2,p{margin:0}
+    h1,h2{font:normal clamp(2.35rem,6vw,4.6rem)/1.02 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+    .hero{position:relative;isolation:isolate;background:#193930;color:#fff9eb;padding:clamp(22px,5vw,52px);border-radius:18px 18px 0 0;overflow:hidden}
+    .hero svg{position:absolute;right:-20px;top:-18px;width:clamp(120px,24vw,260px);color:#e2af62;z-index:-1}
+    .hero h1{max-width:72%;margin:24px 0}
+    .type{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#f8cc81}
+    .status{font-size:.9rem;font-weight:600;display:inline-block;padding:6px 13px;background:#ffe4a8;color:#193930;border-radius:22px}
+    .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:24px clamp(22px,5vw,52px);border-bottom:1px dashed #aa9b80}
+    .dates time{display:block;font-weight:650}
+    .dates small{grid-column:1/-1}
+    .paper{border-radius:0 0 18px 18px;background:#fffdf6}
+    .body{padding:clamp(22px,5vw,52px)}
+    h2{font-size:clamp(1.45rem,3vw,2rem);margin-bottom:10px;letter-spacing:-.025em}
+    .body p{white-space:pre-wrap}
+    .body section+section{margin-top:24px;padding-top:24px;border-top:1px solid #dedacc}
+    .body section:first-child h2{color:#9e3b18}
+    .body a{margin-top:16px;background:#193930;color:#fffdf6;border-radius:28px;padding:10px 24px;text-decoration:none}
+    small,footer{color:#536154;font-size:.85rem}
+    footer{padding-block:24px 40px}
+    #feedback:not(:empty){padding:1rem 0 2rem}
+    @media(max-width:600px){
+      .hero svg{right:-28px;top:-32px;width:112px}
+      .hero h1{max-width:100%;margin-top:46px}
+      .dates{grid-template-columns:minmax(0,1fr)}
+    }
+    :is(#entry,#prize,#gallery,#invite,#game,#ask){border-top:1px dashed #aa9b80;padding:clamp(22px,5vw,52px);background:#edf1e8;border-radius:0 0 18px 18px}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) form{display:grid;gap:16px;max-width:38rem}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) input,:is(#entry,#prize,#gallery,#invite,#game,#ask) textarea{font:inherit;color:inherit;min-height:48px;width:100%;margin-top:6px;border:1px solid #637868;border-radius:10px;padding:10px;background:#fffdf6}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) .accept{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) input[type=checkbox]{flex:0 0 24px;width:24px;min-width:24px;max-width:24px;padding:0;height:24px;min-height:24px;margin:0;accent-color:#193930}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) button{background:#193930;color:#fffdf6;min-height:48px;font-weight:650;padding:10px 20px;justify-self:start}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) button:disabled{opacity:.65}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) [role=status]{margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+    :is(#entry,#prize,#gallery,#invite,#game,#ask) [role=status]:empty{margin:0}
+    #prize p{white-space:pre-line}
+    #entry .preview{display:block;width:100%;max-height:360px;object-fit:contain;background:#193930;border-radius:12px}
+    #entry .pick{position:relative;display:grid;place-items:center;min-height:48px;border:1px solid #193930;border-radius:24px;background:#fffdf6;font-weight:650;cursor:pointer}
+    #entry .pick:focus-within{outline:3px solid #8d551e;outline-offset:3px}
+    #entry .pick input{position:absolute;inset:0;width:100%;height:100%;min-height:48px;margin:0;opacity:0;cursor:pointer}
+    #gallery:not([hidden]){display:grid;gap:18px;border-top:0;border-radius:0;background:#fffdf6}
+    #gallery h2{margin:0}
+    .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px;align-items:start}
+    .photos figure{margin:0;display:grid;gap:10px;min-width:0}
+    .photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e6e4d8;border-radius:12px}
+    .photos figcaption{font:1.12rem/1.3 Georgia,serif}
+    .photos strong{color:#174f33;font-size:.95rem}
+    .photos .favourite img{outline:4px solid #e2af62;outline-offset:3px}
+    .photos button{justify-self:stretch!important}
+    #gallery .confirm{display:grid;gap:10px}
+    #gallery .plain{background:none;color:#193930}
+    #gallery .mine{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px;background:#edf1e8;border-radius:12px}
+    #gallery .mine p{flex:1 1 100%}
+    #game:not([hidden]){display:grid;justify-items:center;gap:16px;border:0;border-radius:0;background:#193930;color:#fff9eb;text-align:center}
+    #game h2{margin:0}
+    #game :is(p,ul,small){max-width:36rem;margin:0}
+    #game small{color:#d9e2d6}
+    #game ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;list-style:none}
+    #game li{padding:6px 14px;border:1px solid #e2af62;border-radius:20px;overflow-wrap:anywhere}
+    #game button{justify-self:center;background:#ffe4a8;color:#193930}
+    #game .plain{background:none;color:#fff9eb;border-color:#fff9eb80}
+    #game [role=status]{margin:0}
+    #game [role=status]:empty{display:none}
+    .wheel{display:block;width:min(100%,360px);margin:auto;overflow:visible}
+    .scene{width:100%}
+    .disc{transform-box:view-box;transform-origin:50% 50%}
+    .card{display:grid;gap:16px;width:min(100%,420px)}
+    .scratch{position:relative;display:grid;place-items:center;aspect-ratio:32/15;overflow:hidden;border-radius:16px;background:#fffdf6;color:#193930;font:600 1.3rem/1.3 Georgia,serif}
+    .scratch p{padding:16px}
+    .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+    #game .result{display:block;padding:20px 24px;border-radius:16px;background:#fffdf6;color:#193930;font:600 1.4rem/1.3 Georgia,serif;overflow-wrap:anywhere}
+    #game .won{background:#ffe4a8}
+    #entry .question{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+    #entry .question>strong{font-weight:650;overflow-wrap:anywhere}
+    #entry input[type=radio]{flex:0 0 24px;width:24px;height:24px;min-height:24px;margin:0;accent-color:#193930}
+    #ask{background:#fffdf6}
+    :is(#entry,#invite):has(~#ask:not([hidden])){border-radius:0}
+    #ask form{margin-top:16px}
+    #invite:not([hidden]){display:grid;justify-items:start;gap:14px;background:#fffdf6}
+    #entry:has(+#invite:not([hidden])),.dates+#invite{border-radius:0}
+    .dates+#invite:not([hidden]){border-top:0;background:#fff1cf}
+    #invite h2{margin:0}
+    #invite label{width:100%;max-width:38rem;font-weight:650}
+    #invite .plain{background:none;color:#193930}
+    #invite dl{display:grid;gap:8px;width:100%;max-width:38rem;margin:0}
+    #invite dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #dedacc}
+    #invite dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+    #invite [role=status]{margin:0}
+    #invite [role=status]:empty{display:none}
+    /* El resultado va antes que las bases. */
+    #prize:not([hidden]){display:grid;justify-items:start;gap:14px;border-top:0;border-radius:0}
+    #prize h2{margin:0}
+    #prize form{width:100%}
+    #prize [role=status]{margin:0}
+    #prize [role=status]:empty{display:none}
+    #prize .code{justify-self:stretch;padding:20px 10px;border-radius:14px;background:#193930;color:#ffe4a8;text-align:center;font:650 clamp(1.35rem,7vw,2.6rem)/1.2 ui-monospace,monospace;letter-spacing:.03em}
+  </style>
+</head>
+<body>
+  <header><span id="brand">Food Studio</span><button type="button" id="lang" lang="en">English</button></header>
+  <main>
+    <div id="feedback" role="status">Cargando…</div>
+    <article hidden>
+      <div class="hero">
+        <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="120" cy="120" r="115"/><circle cx="120" cy="120" r="107"/><circle cx="120" cy="120" r="82"/>
+          <g transform="rotate(32 120 120)" stroke-linecap="round" stroke-width="3">
+            <path d="M85 65v28q0 12 12 12t12-12V65M93 65v28M101 65v28M97 105v70"/>
+            <path d="M147 175V65q-19 8-19 56h19"/>
+          </g>
+          <path d="M38 115A82 82 0 0 1 118 38M202 125a82 82 0 0 1-80 77" stroke-width="5"/>
+        </svg>
+        <p class="type"></p><h1></h1><p class="status"></p>
+      </div>
+      <div class="paper"><div class="dates"></div><section id="prize" hidden></section><section id="gallery" hidden></section><section id="game" hidden></section><div class="body"></div><section id="entry" hidden></section><section id="invite" hidden></section><section id="ask" hidden></section></div>
+    </article>
+    <button id="retry" hidden>Volver a intentar</button>
+  </main>
+  <footer></footer>
+  <script type="module" src="./accion.mjs"></script>
+  <script type="module" src="./marca-local.mjs"></script>
+</body>
+</html>

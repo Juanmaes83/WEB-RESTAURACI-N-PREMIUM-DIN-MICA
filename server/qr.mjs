@@ -3,6 +3,7 @@
    El papel lleva /q.html?c=<código>&r=<local>: el código no cambia; el destino se cambia desde Studio.
    Destinos cerrados, siempre páginas propias del local (sin redirecciones abiertas). Cada resolución
    deja un escaneo registrado (restaurant_qr_resolve, solo service_role). */
+import {identificador,rutaFicha} from '../commerce/acciones-ficha.mjs';
 import {moduleOn} from './encendido.mjs';
 const UUID=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export const CODE=/^[0-9a-f]{16}$/;   /* 16 hex, lo pone la base */
@@ -28,7 +29,7 @@ export function printedUrl(origin,code,projectId){
   return u.toString();
 }
 
-export function qrService({rpc}){
+export function qrService({rpc,fichaDisponible}){
   return {async resolve(code,restaurantId){
     if(!CODE.test(String(code||'')))return {status:422,ok:false,reason:'code'};
     if(!UUID.test(String(restaurantId||'')))return {status:422,ok:false,reason:'restaurant'};
@@ -37,6 +38,13 @@ export function qrService({rpc}){
     if(!r||r.projectId!==restaurantId)return {status:404,ok:false,reason:'unknown'};
     if(!r.published)return {status:404,ok:false,reason:'unpublished'};
     /* mesa retirada: siempre la carta del local; el escaneo puede no anotarse (tope), pero el QR abre igual */
+    if(!r.retired&&fichaDisponible&&r.destination?.startsWith('accion:')){
+      const slug=r.destination.slice(7);
+      if(identificador(slug)&&await fichaDisponible(slug)){
+        return {status:200,ok:true,projectId:r.projectId,label:r.label,destination:'accion',
+          url:rutaFicha(r.projectId,slug,{source:'mesa',content:'qr'})};
+      }
+    }
     const destination=!r.retired&&DESTINATIONS.includes(r.destination)?r.destination:'carta';
     return {status:200,ok:true,projectId:r.projectId,label:r.label,destination,url:destinationUrl(destination,r.projectId,code)};
   }};

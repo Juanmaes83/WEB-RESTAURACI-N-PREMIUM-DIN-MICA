@@ -7,11 +7,11 @@
    y compradores (customer). Un visitante anónimo (aunque tenga identificador) no hereda nada. */
 export const ROLES=['owner','manager','editor','kitchen','attention'];
 const STAFF_PERMS={
-  owner:['menu.read','menu.draft','menu.publish','media.write','orders.read','orders.status','customers.read','club.stamp','customers.export','payments.read','team.manage','roles.grant','approve'],
-  manager:['menu.read','menu.draft','menu.publish','media.write','orders.read','orders.status','customers.read','club.stamp','team.manage','approve'],
-  editor:['menu.read','menu.draft','media.write'],
+  owner:['acciones.read','acciones.edit','acciones.manage','acciones.deliver','menu.read','menu.draft','menu.publish','media.write','orders.read','orders.status','customers.read','club.stamp','customers.export','payments.read','team.manage','roles.grant','approve'],
+  manager:['acciones.read','acciones.edit','acciones.manage','acciones.deliver','menu.read','menu.draft','menu.publish','media.write','orders.read','orders.status','customers.read','club.stamp','team.manage','approve'],
+  editor:['acciones.read','acciones.edit','menu.read','menu.draft','media.write'],
   kitchen:['menu.read','orders.read','orders.status'],
-  attention:['menu.read','orders.read','customers.read','club.stamp']
+  attention:['acciones.deliver','menu.read','orders.read','customers.read','club.stamp']
 };
 /* estados que cocina puede poner (no puede cancelar ni reembolsar) */
 export const KITCHEN_STATUS=['accepted','preparing','ready'];
