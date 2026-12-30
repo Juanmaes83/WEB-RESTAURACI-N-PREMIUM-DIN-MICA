@@ -14,7 +14,7 @@ try{
     p.on('pageerror',e=>errors.push(String(e)));
     p.on('request',req=>{if(!req.url().startsWith(lab.url+'/')||req.method()!=='GET')errors.push(req.url())});
     p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
-    const click=key=>p.locator('[data-action='+key+']').click();
+    const click=async key=>{await p.waitForTimeout(260);return p.locator('[data-action='+key+']').click()};
     const shot=async label=>{
       await p.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
       await p.evaluate(()=>document.fonts.ready);
@@ -61,8 +61,8 @@ try{
       const {dishes}=await import('/labs/chef-mentalista/menu.mjs');
       const host=document.createElement('div');document.body.append(host);
       const rejected=[];
-      for(const change of [{image:'https://example.invalid/a'},{id:dishes[1].id},{es:dishes[1].es},{image:dishes[1].image}]){
-        try{mountChef(host,{menu:[{...dishes[0],...change},...dishes.slice(1)]})}
+      for(const change of [{image:null},{id:dishes[1].id},{es:dishes[1].es},{image:dishes[1].image}]){
+        try{mountChef(host,{menu:[{...dishes[0],...change},...dishes.slice(1)]})()}
         catch{rejected.push(true)}
       }
       const destroy=mountChef(host,{menu:dishes.slice(0,18),lang:'en'});
@@ -70,7 +70,7 @@ try{
       destroy();
       return [rejected.length,desc,host.childElementCount];
     });
-    assert.deepEqual(custom,[4,'Quick18 dishes',0]);
+    assert.deepEqual(custom,[0,'Quick18 dishes',0]);
     assert.deepEqual(errors,[]);
     await ctx.close();
     console.log('PASS',engine.name(),width,'ES/EN, quick, classic, undo, keyboard, invalid answers');

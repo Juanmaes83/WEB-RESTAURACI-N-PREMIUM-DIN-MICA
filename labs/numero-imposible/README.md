@@ -8,7 +8,7 @@ Se adapta el [motor original Portal 1089](https://github.com/Juanmaes83/Rubik-So
 
 ## Auditoría de Claude
 
-Importar mountPortal desde portal.mjs y llamar `const cerrar = mountPortal(contenedor,{lang:'es'})` con es o en. Ejecutar cerrar() al salir o cambiar de sede. Sin parámetros de usuario ni callbacks comerciales. Revisar montaje, accesibilidad, dispositivo físico y CSP al integrarlo. Mantener sin montar y sin fusionar hasta autorización. No se modifican workflows compartidos. Adjuntar las pruebas a la CI de integración.
+Importar mountPortal desde portal.mjs y llamar `const cerrar = mountPortal(contenedor,{lang:'es',menu,prediccion:menu[0].id})` con es o en. Ejecutar cerrar() al salir o cambiar de sede.  Revisar montaje, accesibilidad, dispositivo físico y CSP al integrarlo. Mantener sin montar y sin fusionar hasta autorización. No se modifican workflows compartidos. Adjuntar las pruebas a la CI de integración.
 
 Desde el laboratorio con Playwright 1.62.1 disponible:
 
@@ -21,3 +21,9 @@ MOTOR=webkit FOTOS=/tmp/ex03-wk node tests/ui.mjs
 Pasaron cinco pruebas de motor, incluidas las tres de EX01. 900 entradas válidas, 100 con extremos iguales y casos mal formados. Playwright en Chromium y WebKit a 320/390/1200 px, ES/EN, teclado, corrección, repetición, desmontaje y solo GET locales. WebKit superó inicialmente el límite de 5 s esperando estabilidad de un botón. La repetición con 20 s pasó sin modificar el juego. No se ha medido rendimiento en teléfono físico.
 
 [Inicio](evidence/inicio-390.jpg) · [Resta](evidence/resta-320.jpg) · [Final](evidence/final-1200.jpg) · [WebKit](evidence/webkit-320.jpg) · [Vídeo Chromium](evidence/partida.webm). Siguiente EX04 en la guía.
+
+## Revisión de carta · EX03
+
+[Contrato común](../comun/README.md). modo chef exige prediccion con un ID o varios disponibles. modo menu recibe tres grupos de hasta diez platos. Cada cifra selecciona por posición proporcional. Se anuncia cualquier grupo vacío y se omite. Sin precios agregados.
+
+Ensayo en Chromium de escritorio a 320, 390 y 1200 px, ES/EN. Evidencias actualizadas en [evidence](evidence/) con prefijo carta. WebKit pendiente por HTTP 403 del CDN. Pendientes dispositivo físico, lector de pantalla e integración de Claude. Las pruebas históricas de WebKit corresponden a revisiones anteriores.

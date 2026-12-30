@@ -1,5 +1,5 @@
+import {carta,grupos,mostrar,marca,guard} from '../comun/conexion.mjs';
 import {game} from './engine.mjs';
-import {dishes} from './menu.mjs';
 
 const star='<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 9 15 11 24 12C15 13 13 15 12 24C11 15 9 13 0 12C9 11 11 9 12 0Z"/></svg>';
 const emblem='<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 32h28M4 28h36M7 28a15 15 0 0 1 30 0M22 13V9m-3 0h6M12 24q1-5 6-7M3 11h6M6 8v6m28-8v6m-3-3h6"/></svg>';
@@ -72,29 +72,10 @@ const strings={
   }
 };
 const font=new FontFace('EX01Display','url("'+new URL('../../assets/fuentes/dm-serif-display-400.woff2',import.meta.url)+'")');
-function prepare(menu){
-  if(!Array.isArray(menu)||menu.length<8||menu.length>21)throw Error('8–21 dishes required');
-  const seen=new Set(),photos=new Set(),names={es:new Set(),en:new Set()};
-  return menu.map(({id,es,en,image})=>{
-    if(typeof id!=='string'||!id.trim()||seen.has(id))throw Error('Invalid ID');
-    seen.add(id);
-    for(const [key,value] of Object.entries({es,en})){
-      if(typeof value!=='string'||!value.trim()||value.length>60)throw Error('Invalid name');
-      const name=value.normalize('NFC').trim().toLowerCase();
-      if(names[key].has(name))throw Error('Duplicate dish');
-      names[key].add(name);
-    }
-    const url=new URL(image,document.baseURI);
-    if(!image||!['http:','https:'].includes(url.protocol)||url.origin!==location.origin||
-        url.username||url.password||photos.has(url.href))throw Error('Expected distinct local images');
-    photos.add(url.href);
-    return {id,es,en,image:url.href};
-  });
-}
-
 // El anfitrión pasa una lista curada. Solo se conserva en esta instancia.
-export function mountChef(host,{menu=dishes,lang='es'}={}){
-  const cards=prepare(menu);
+export function mountChef(host,options={}){
+  let {lang='es',menu,modo}=options;
+  const cards=carta(menu,8,21);
   if(!['es','en'].includes(lang))throw Error('Unknown language');
   const shell=document.createElement('div'),root=shell.attachShadow({mode:'open'});
   const css=document.createElement('link'),app=document.createElement('section');
@@ -102,7 +83,7 @@ export function mountChef(host,{menu=dishes,lang='es'}={}){
   css.rel='stylesheet';css.href=new URL('./chef.css',import.meta.url);
   root.append(css,app);host.append(shell);
   if(!document.fonts.has(font)){document.fonts.add(font);font.load().catch(()=>{});}
-  let mode='quick',stage='intro',answers=[],lockedUntil=0;
+  let mode='quick',stage='intro',answers=[],blocked=guard();
   const quickSize=cards.length===21?15:cards.length;
   const byId=new Map(cards.map(x=>[x.id,x]));
   function tile(id,variant=''){
@@ -122,8 +103,9 @@ export function mountChef(host,{menu=dishes,lang='es'}={}){
     app.lang=lang;
     app.className=state.done?'reveal':stage;
     const action=(key,title,kind='')=>'<button type="button" class="'+kind+'" data-action="'+key+'">'+title+'</button>';
-    app.innerHTML='<header><span class="brand">'+emblem+' FOOD STUDIO</span><nav>'+
+    app.innerHTML='<header><span class="brand"></span><nav>'+
       (intro?'':action('quit',t.exit))+action('lang',t.language)+'</nav></header><main></main>';
+    marca(app,options.brand);
     const main=app.querySelector('main');
     const heading=s=>'<h1 tabindex="-1">'+s+'</h1>';
     const bar=s=>'<div class="bar">'+s+'</div>';
@@ -143,7 +125,13 @@ export function mountChef(host,{menu=dishes,lang='es'}={}){
     }else if(state.done){
       main.innerHTML='<div class="spark">'+star+'</div>'+heading((state.result?t.thinking:t.invalid))+
         '<div class="answer"></div><p>'+(state.result?t.correct:t.mismatch)+'</p>'+action('again',t.again,'primary')+action('back',t.review,'text');
-      if(state.result)main.querySelector('.answer').append(tile(state.result,'tarot'));
+      if(state.result){
+        const answer=main.querySelector('.answer');
+        answer.append(tile(state.result,'tarot'));
+        const details=document.createElement('div');
+        answer.after(details);
+        mostrar(details,'EX01',[byId.get(state.result)],lang,options,false);
+      }
     }else{
       const progress=step?t.round+' '+(state.round+1)+' '+t.of+' '+state.total:(classic?t.classic:t.quick)+' · '+ids.length+' '+t.dishes;
       const hint=step?(classic?t.find:t.confirm):t.remember;
@@ -172,7 +160,7 @@ export function mountChef(host,{menu=dishes,lang='es'}={}){
   }
   app.onclick=e=>{
     const key=e.target.closest('button')?.dataset.action;
-    if(!key||e.detail>1)return;
+    if(!key)return;
     if(key==='lang'){lang=lang==='es'?'en':'es';draw('[data-action=lang]');return}
     if(key==='classic'||key==='quick'){mode=key;draw('[aria-pressed=true]');return}
     if(key==='quit'||key==='again'){stage='intro';answers=[]}
@@ -182,8 +170,7 @@ export function mountChef(host,{menu=dishes,lang='es'}={}){
       if(answers.length)answers.pop();
       else stage=stage==='pick'?'intro':'pick';
     }else{
-      if(performance.now()<lockedUntil)return;
-      lockedUntil=performance.now()+280;
+      if(blocked(e))return;
       answers.push(mode==='classic'?Number(key[1]):key==='yes');
     }
     draw();

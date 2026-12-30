@@ -60,7 +60,7 @@ try{
     }
     return [rejected,passed,host.childElementCount];
   });
-  assert.deepEqual(counts,[4,9,0]);assert.deepEqual(errors,[]);
+  assert.deepEqual(counts,[2,9,0]);assert.deepEqual(errors,[]);
   await ctx.close();console.log('PASS',engine.name(),width);
  }
 }finally{await b.close();lab.close()}

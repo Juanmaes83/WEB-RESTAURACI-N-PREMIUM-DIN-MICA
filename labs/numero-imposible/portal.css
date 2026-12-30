@@ -3,10 +3,10 @@
 section{background:radial-gradient(ellipse at 50% 27%,#682942,transparent 58%),#230f21}
 main{max-width:620px;padding-top:clamp(22px,6vh,68px)}
 h1{font-size:clamp(36px,5vw,57px);text-wrap:balance}
-.envelope{width:clamp(148px,26vh,230px);aspect-ratio:1.75;background:linear-gradient(135deg,#e1ae6d,#fff1bf);margin:0 auto 30px;position:relative;border-radius:6px;box-shadow:0 12px 35px #22061188;transform:rotate(-5deg)}
+.envelope{width:clamp(148px,26vh,230px);aspect-ratio:1.75;background:linear-gradient(135deg,#e1ae6d,#fff1bf);margin:0 auto 30px;position:relative;border-radius:6px;box-shadow:0 14px 35px #22061188;transform:rotate(-5deg)}
 .envelope:before{content:'';position:absolute;inset:0;background:linear-gradient(#fff1c9,#edbb79);clip-path:polygon(0 0,100% 0,50% 65%)}
 .envelope b{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(#bf4751,#751729);border-radius:50%;width:26%;aspect-ratio:1;display:grid;place-items:center;color:#ffdd93;font-size:26px;box-shadow:0 3px 6px #64332088,inset 0 0 0 3px #8a192a}
-form{display:grid;gap:12px;justify-items:center}
+form{display:grid;gap:14px;justify-items:center}
 input{width:190px;background:#1f0a1c88;border:1px solid var(--gold);color:var(--gold);border-radius:14px;font:38px var(--face);letter-spacing:.25em;padding:7px 0 7px .25em;text-align:center}
 input:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:3px}
 small{font-size:14px;color:#ffe7c0}
