@@ -90,3 +90,9 @@ header nav{margin-left:auto}
  .bar{margin-top:5px}
  .reveal .tarot{height:29vh}
 }
+.grid figcaption,.fan figcaption{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.answer .tarot:has(figcaption){height:auto;max-width:100%;width:min(90%,290px);aspect-ratio:auto}
+.answer .tarot img{height:min(24vh,175px)}
+.resultado>div>div{min-width:0}
+.resultado strong{overflow-wrap:anywhere}
+button{word-break:normal;overflow-wrap:normal}
