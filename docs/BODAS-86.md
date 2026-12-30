@@ -7,6 +7,17 @@ Una pareja prepara un enlace. Cada invitado confirma desde el móvil, encuentra 
 
 ## Cómo continuar en desarrollo
 
+### Programa del día · corte de revisión
+
+**Empezar por [PR #477](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/pull/477)** en `clientes/bodas-programa`, [corte eabc6d6c](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/commit/eabc6d6c10280af82818231d754e9926e53c5c1c). Destino de revisión `clientes/evento-un-enlace`. [Ficha, reglas y comandos](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/eabc6d6c10280af82818231d754e9926e53c5c1c/docs/BODAS-PROGRAMA.md). Ensayo aislado. Pendientes revisión, CI, otros motores, dispositivo físico y activación.
+
+1. Abre **Studio → Fiestas → Preparar una invitación → Día y sitio**. En [el taller](bodas/programa/chromium-programa-taller.png) el dueño añade hasta doce momentos del día o del siguiente. [Ejemplo de error](bodas/programa/chromium-programa-error.png). No incluyas notas privadas.
+2. Mira la [portada](bodas/programa/portada-390.png), el [móvil](bodas/programa/ahora-390.png) y el [escritorio](bodas/programa/ahora-1440.png). El reloj cambia el momento destacado sin borrar la respuesta. Las correcciones guardadas se leen al reabrir el enlace. El aviso de cambio se marca a mano.
+3. Sigue [las reglas horarias](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/eabc6d6c10280af82818231d754e9926e53c5c1c/commerce/programa-evento.mjs), [los componentes](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/eabc6d6c10280af82818231d754e9926e53c5c1c/invitacion-programa.mjs) y [la candidata SQL](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/eabc6d6c10280af82818231d754e9926e53c5c1c/supabase/candidates/restaurant_invitations.sql). Anota la diferencia entre programa público y gestión de sala. Solo existe aquí el primero. [Registro local](bodas/programa/pruebas.txt).
+4. Los apartados históricos que siguen documentan #475 y #476. No encadenar esas ramas sobre el nuevo taller. #477 recupera la guía y el salto al RSVP y conserva las aperturas de E1. Sigue pendiente comparar las variantes y la repetición del lacre de B02.
+
+### Antecedentes de B01 y B02
+
 **Leer antes de abrir otra rama.** La matriz conserva el diagnóstico de partida. Este registro distingue lo añadido en ensayo de las partes de la idea que siguen abiertas. La numeración B01–B02 sigue las ideas 1 y 2 de Juan y no cambia la numeración C33, C34 ni E1–E5 del plan general.
 
 |Revisión|Qué se ha cambiado|Qué queda abierto|
@@ -22,9 +33,9 @@ Una pareja prepara un enlace. Cada invitado confirma desde el móvil, encuentra 
 4. [invitacion-sobre.mjs](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/invitacion-sobre.mjs) se carga después de validar la invitación y solo si está abierta, con lacre y sin respuesta guardada. El navegador conserva una marca de apertura, independiente de la respuesta. Si el almacenamiento está bloqueado, la primera visita puede repetirse. El efecto se define en [invitacion.css](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/invitacion.css). Para desactivarlo en una invitación elegir «Directa». Para apagar el conjunto comprobar tanto CELEBRACIONES_TEST como la lista del local. No desactivar otros módulos para probar.
 5. La demostración usa la [terraza de la biblioteca](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/assets/biblioteca/momentos-oficio/PROVENANCE.json#L60) con rótulo orientativo y [hoja.webp](https://github.com/Juanmaes83/WEB-RESTAURACI-N-PREMIUM-DIN-MICA/blob/24b915dd4fcc26b65b29af4438ae639596f36acd/assets/biblioteca/celebraciones/PROVENANCE.md). No se ha incorporado ninguna fotografía externa ni imagen de personas. El relieve, las dos mitades de cera y la solapa son estilos propios.
 
-### Reproducción local
+### Reproducción histórica de B02
 
-El último corte de código incluye ambas piezas. Para revisarlo antes de integrar, desde un directorio de ensayo vacío instalar dependencias en el padre del clon. Mantener el proyecto sin credenciales. Para repetir después de una integración, usar el commit fijado en los enlaces anteriores.
+El corte antiguo de B02 incluye ambas piezas. Para revisarlo antes de integrar, desde un directorio de ensayo vacío instalar dependencias en el padre del clon. Mantener el proyecto sin credenciales. Para repetir después de una integración, usar el commit fijado en los enlaces anteriores.
 
 ```bash
 npm install --ignore-scripts --no-audit --no-fund playwright@1.55.0 gsap@3.13.0 @electric-sql/pglite@0.6.3
@@ -41,8 +52,8 @@ FOTOS=../evidencia node --import ./tests/support/local-resources.mjs tests/bodas
 
 ### Próximo lote recomendado
 
-1. Comparar el estado de E1, #475 y #476. Revisar en ese orden. Si siguen en borrador, empezar desde el último corte de B02 en otra rama. Evitar fusionar E1 y sus cambios dos veces.
-2. Continuar el núcleo antes de añadir más efectos. Para la **idea 6** mantener `programa` como lectura heredada. Añadir bloques con ID estable, inicio, fin opcional, zona IANA, título y lugar público. Separar las notas internas fuera de `content`. Probar dos bloques contiguos, dos solapados, horario repetido, hora inexistente y retraso aprobado. Con reloj de prueba justo en el límite solo puede haber un bloque actual.
+1. Revisar #477 contra la última E1 y reproducir los ensayos de la ficha. Para cerrar la idea 6 faltan la propuesta del local, la aprobación de la pareja, notas internas separadas y salida a Pantalla.
+2. Leer `docs/INVITACIONES.md` y `docs/PROMPT-CONTINUAR-30-12.md` de la base. Preparar la ficha de RSVP personal y comprobar el alcance autorizado para E2 antes de programar.
 3. Para **9–11 y 30**, construir la delegación E2 sobre la candidata. Vincular cada unidad al evento y separar el permiso de contestar del permiso de consultar datos operativos. Probar dos unidades con igual nombre, dos locales, un acceso revocado en mitad de la sesión y una autorización retirada para cocina. Solo entonces asignar puestos y registrar llegadas.
 4. Antes de vender, resolver la retención de datos, la revisión de bases de premios, las reglas sobre menores y los permisos de contenidos. No emitir pagos, notificaciones ni campañas desde el entorno de ensayo.
 
@@ -105,7 +116,7 @@ Síntesis operativa de la especificación de Juan. Cada fila indica el cambio, q
 |03 · Llave temática|Falta · I|Elegir puerta y abrir por arco o botón|Tema y placa del anfitrión|Metal y puerta|Gesto cortado permite continuar|
 |04 · Reserva la fecha|Falta · I|Emitir ICS con ciudad y convertir el mismo vínculo en invitación|Interés distinto de asistencia|Portada|Importar fecha sin revelar calle|
 |05 · Cuenta atrás|Base · I|Calcular fases con hora y zona del lugar|Instante, permiso para nombres en sala|Tipografía|Medianoche local desde otra zona|
-|06 · Programa vivo|Base · I|Ordenar bloques, resaltar el actual y aprobar retrasos|Pareja aprueba, cocina conserva notas internas|Horas|Rechazar solapes y avanzar reloj|
+|06 · Programa vivo|Ensayo #477 · I|Ya ordena por entrada y destaca el actual. Falta aprobación de cambios|Pareja aprueba, cocina conserva notas internas|Horas|Rechazar solapes y avanzar reloj|
 |07 · Cómo llegar|Base · I|Mostrar uno o dos trayectos y acceso alternativo|Retener dirección hasta confirmar si se exige|Foto verificada|Sin coordenadas hay texto, sin permiso no hay dirección en JSON|
 |08 · Vestimenta|Falta · I|Aplicar paleta, terreno y tarjeta descargable|Pareja aprueba referencias|3–6 fotos licenciadas|Sin fotos conservar texto, impedir uso sin licencia|
 |09 · RSVP personal|Base · R|Emitir invitación revocable por unidad y permitir duda hasta cierre|Titular y acompañantes, sin alta comercial|Portada|Dos navegadores no duplican unidad|

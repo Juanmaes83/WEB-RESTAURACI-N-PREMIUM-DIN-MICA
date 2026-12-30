@@ -1,0 +1,45 @@
+eabc6d6c10280af82818231d754e9926e53c5c1c
+PASS Horario, fin de día, huecos, solapamiento, cambios de hora y contenido heredado
+PASS reglas: sin casilla no hay alergias; quien no viene no lleva a nadie; lo raro se rechaza
+PASS el dueño la guarda; otro dueño, un anónimo y la tabla a pelo, no
+PASS programa por RPC · orden, límites, identidad y hora local
+PASS fechas y aforo imposibles no se guardan
+PASS con el enlace se ve la invitación, no quién viene ni cuánto cabe; otro local no la ve
+PASS contestar, volver y ver lo suyo; de la llave solo queda la huella; las alergias, con permiso
+PASS la base también exige el permiso, aunque el servidor fallase
+PASS el aforo cuenta acompañantes, y cambiar lo propio no se cuenta dos veces
+PASS quitar las alergias al cambiar la respuesta las borra de verdad
+PASS cerrada o fuera de plazo no admite respuestas, pero sí borrar la propia
+PASS el dueño quita una respuesta; la de otra invitación, no
+PASS a los 30 días las respuestas se borran y el enlace deja de abrir
+PASS borrar la invitación borra sus respuestas
+PASS E1 · platos: se limpia lo que llega, no se repiten y «sin alérgenos» nunca se da por hecho
+PASS E1 · cada persona elige; se cuenta para cocina y lo que ya no está pasa a «sin elegir»
+PASS las tres acciones están en la lista del servidor
+invitaciones-pg: 16 comprobaciones
+PASS crear: avisa de lo que falta, propone el último día y, si falla, no pierde lo escrito
+PASS quién viene: total con acompañantes, alergias para cocina y la lista
+PASS quitar una respuesta pide confirmación y la lista sigue abierta; cerrar y volver a abrir
+PASS E1 · se diseña viéndola: estilo, color, letra, foto y firma llegan a la invitación de delante; y se escribe encima
+PASS E1 · salir con cambios pide permiso, también con Escape, y Escape no sale del taller al Studio
+PASS E1 · el menú para grupos se trae hecho y con fotos, avisa del suplemento y exige dos platos
+PASS E1 · platos para cocina, con lo que falta por elegir y qué toma cada uno
+PASS E1 · la tarjeta con QR se lee y lleva a la invitación, también con un nombre muy largo
+PASS en inglés y a 320 px, sin salirse; botones grandes; sin frases a medias
+invitaciones-e2e (chromium): 9 en verde
+[recursos locales] GSAP 3.13.0 de npm: 0 · fotos locales: 0 · fuentes vacías: 0 · fotos sin fixture: 0
+PASS dormida: no enseña nada
+PASS dice lo que falta y pone el foco ahí; las alergias piden permiso
+PASS cerrada, llena, sin red y la que no existe dicen lo que pasa y no pierden lo escrito
+PASS en inglés, con teclado y a 320 px, sin salirse y sin nada a medias
+PASS con un local de verdad: la llave viaja al servidor, nunca en la dirección; al volver, se reconoce
+PASS E1 · cada persona elige su plato; añadir acompañantes no borra lo elegido; al volver se recuerda
+PASS E1 · las cuatro aperturas se abren y dejan leer la invitación; sin movimiento, se entra al instante; la caja lleva el nombre de la fiesta
+PASS E1 · la carta en grande: el nombre se transforma en su plato y se elige ahí mismo, para quien está en la silla
+PASS E1 · los cinco estilos caben a 320 y a 1280, y el nombre se ve sin bajar
+invitaciones-e2e (chromium): 9 en verde
+[recursos locales] GSAP 3.13.0 de npm: 0 · fotos locales: 0 · fuentes vacías: 3 · fotos sin fixture: 0
+PASS 390 Programa en dos idiomas, hora de Madrid, RSVP y cierre
+PASS 1440 Programa en dos idiomas, hora de Madrid, RSVP y cierre
+PASS 320 Programa en dos idiomas, hora de Madrid, RSVP y cierre
+[recursos locales] GSAP 3.13.0 de npm: 0 · fotos locales: 0 · fuentes vacías: 0 · fotos sin fixture: 0
