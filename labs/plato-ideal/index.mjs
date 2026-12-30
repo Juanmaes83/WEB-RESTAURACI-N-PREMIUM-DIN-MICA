@@ -8,7 +8,7 @@ const questions=[
 ];
 export function mount(host,options){
   const menu=carta(options.menu),answers=[];
-  return escena(host,options,'EX05',new URL('./style.css',import.meta.url),({main,button,draw,result,t})=>{
+  return escena(host,options,'EX05',new URL('./style.css',import.meta.url),({main,button,draw,result,t,lang})=>{
     const i=answers.length;
     const pool=rank(menu,answers);
     if(i<3){
