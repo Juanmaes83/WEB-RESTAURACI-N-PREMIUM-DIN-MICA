@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Lo legal, claro</title>
+<link rel="stylesheet" href="./assets/fuentes/css/comercial.css">
+<link rel="stylesheet" href="./home-comercial.css">
+<link rel="stylesheet" href="./legal.css">
+<!-- Textos legales (V4, 30/12/2026). DORMIDA: solo se enseña si /api/quotes responde legal-status enabled:true (LEGAL_TEST=1, nunca en
+     Producción). Los nueve datos: legal-datos.js. Los textos: legal-textos.js. Reglas: docs/LEGAL.md -->
+</head>
+<body>
+<p class="hc-gate" id="gate" role="status">Comprobando…</p>
+<div id="legal" hidden></div>
+<script src="./dos-idiomas.js" defer></script>
+<script src="./legal-datos.js" defer></script>
+<script src="./legal-textos.js" defer></script>
+<script src="./legal.js" defer></script>
+</body>
+</html>

@@ -44,6 +44,7 @@ Los 43 están en `server/encendido.mjs`, en `FLAGS`. Un interruptor nuevo se añ
 |---|---|
 | `TALLER_TEST` | Se decidió «solo Preview» en [`TALLER-DE-ANIMACIONES.md`](TALLER-DE-ANIMACIONES.md) |
 | `HOME_COMERCIAL_TEST` | Es la portada de Food Studio, no de un restaurante |
+| `LEGAL_TEST` | Textos legales de Food Studio en borrador. Falta el abogado y los nueve datos |
 | `INFORME_LOCAL_TEST` | Es un informe comercial para una visita, no un módulo de un restaurante |
 | `VISITA_TEST` | Hoja comercial con precios provisionales |
 | `RESERVAS_ENSAYO_TEST` | Páginas de ensayo con datos inventados |
@@ -84,7 +85,7 @@ La lista solo abre la puerta. Para un local de verdad hacen falta, por orden:
 - sin lista, los 43 apagados aunque esté puesto su `X_TEST`;
 - cada módulo se enciende solo en su local y no arrastra a otro;
 - las acciones del otro local dan 404 y no llegan a la base;
-- los seis cerrados no se abren ni nombrándolos;
+- los cerrados no se abren ni nombrándolos;
 - en el navegador, dos webs iguales: una enseña la Carta Viva y la otra se queda con la suya.
 
 ## Ensayo en Preview (29/12/2026)
