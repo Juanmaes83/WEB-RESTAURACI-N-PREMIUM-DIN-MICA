@@ -22,7 +22,7 @@
 
 ## 1. Dónde estamos
 
-**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 64 módulos en `main` (66 en esta rama, 67 con la segunda parte de Codex) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
+**La construcción va muy por delante de la venta.** La web, la carta, el Studio y los pedidos funcionan. Hay 68 módulos en `main` (69 con C10) que se pueden encender local a local, y todos están dormidos. Aun así, hoy no se puede vender: falta nombre, legal, cobro real y un primer restaurante.
 
 | Parte | Cómo está | Qué la frena |
 |---|---|---|
@@ -93,8 +93,8 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 
 | Tanda | Qué | Cuánto | Quién |
 |---|---|---|---|
-| 0 | La cola abierta (4.1) | 5 | Claude |
-| 1 | Lo que está a medias (4.2) | 14 | Claude |
+| 0 | La cola abierta (4.1) | 2: fusionar C10 y construir C48 | Claude |
+| 1 | Lo que está a medias (4.2) | 8, sin contar lo hecho | Claude |
 | 2 | Eventos, E2 a E5 (4.3) | 4 | Claude. **E2 y E3, en `main`, dormidas**; faltan E4 y E5 |
 | 3 | Bodas (4.4 y 12) | 86 ideas: 1 hecha, 34 con base o en rama y 51 sin construir | Claude, con lo que suba Codex |
 | 4 | EX14 a EX36, Table Connect y laboratorios (4.5) | 29 | Claude, con lo que suba Codex |
@@ -116,7 +116,9 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | 4 | ~~**EX06, EX08, EX11 y EX12** (#482)~~ | Fusionadas dormidas el 30/12. [Informe](AUDITORIA-CODEX-SEGUNDA-PARTE.md) | Nada |
 | 5 | ~~**Bodas: programa y respuesta por familia** (#477 y #479)~~ | Corregidas y fusionadas dormidas el 30/12 dentro de la #487 | Nada |
 | 6 | ~~**Bodas: las mesas** (#489)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
-| 7 | **C38, los socios del QR** (`tienda/club-suma`) | Construida y probada. PR en borrador | Que Juan la vea en imágenes |
+| 7 | ~~**C38, los socios del QR** (#490)~~ | Fusionada dormida el 30/12, con el visto bueno visual de Juan | Nada |
+| 8 | **C10, pagar completo** (`tienda/pagar-completo`) | Construida y probada, dormida (`PAGO_COMPLETO_TEST`). Visto bueno visual de Juan (30/12) | Todo en verde y fusionar. Aplicar `checkout_points.sql` |
+| 9 | **C48, «Recogida y entrega» en el Studio** | Sin construir. Es la siguiente | El dueño pone sus locales, horas, festivos, zonas, tarifa y cupo. Sin ella, C10 no se puede encender en un local real |
 
 ### 4.2 Tanda 1 · Lo que está a medias
 
@@ -124,8 +126,8 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 |---|---|---|---|
 | ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Falta aplicar la tabla y ensayar con una copia real, con su sí |
 | **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: en `main`, en borrador y dormido** (#488, `LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
-| **C10** | Franja horaria, entrega y canje de puntos al pagar | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba |
-| **C38** | Que quien entra al club por el QR sume puntos y visitas. **Construido en rama** (30/12), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
+| **C10** | Franja horaria, entrega y canje de puntos al pagar. **Construido en rama** (30/12), ver [`PAGAR-COMPLETO.md`](PAGAR-COMPLETO.md). Su pantalla del Studio es C48 (4.1) | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba (de momento, solo simulado) |
+| ~~**C38**~~ | Que quien entra al club por el QR sume puntos y visitas. **Fusionado dormido** (30/12, #490), ver [`SOCIOS-DEL-QR.md`](SOCIOS-DEL-QR.md): las visitas suben sin cuenta; los puntos, al entrar en «Mi cuenta» | `reward_moves`, sellos y pedidos | Falta aplicar `club_qr_join.sql` y `club_qr_visits.sql`, con su sí |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |
 | ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
 | **C40** | Acciones: freno a altas y mensajes abusivos, y borrado por plazo. Después, reloj de la cola y redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
@@ -435,6 +437,7 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #490 (`c1afcd15`), C38: los socios del QR suman visitas y puntos. Dormida y con el sí de Juan. 235 comprobaciones en verde; una de Safari, de «La carta que reacciona», falló a la primera y pasó al repetirla con su permiso | 23:33 UTC, versión `c1afcd15`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #489 (`8cac0dee`), Bodas, lote 2: las mesas. Dormida y con el sí de Juan. 74 comprobaciones en verde. Arregla también «Deshacer trazo» de la firma, que a veces dejaba el trazo a la vista | 22:49 UTC, versión `8cac0dee`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #487 (`62d8f480`), Bodas, lote 1: un enlace por familia, programa y hoja de cocina. Dormida y con el sí de Juan. 85 comprobaciones en verde. Antes de encender: abogado para alergias y menores, y sus tablas | 22:32 UTC, versión `62d8f480`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #488 (`5dbad6e9`), V4, los textos legales en borrador. Dormida y con el sí de Juan. 217 comprobaciones en verde. Faltan los nueve datos y el abogado | 22:28 UTC, versión `5dbad6e9`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
@@ -616,10 +619,10 @@ Foto del 30/12, hecha comparando los planes con el código de `main` y de la col
 |---|---|---|
 | M01 Producción | ✅ un local de prueba | Cobro real y que la pruebe una persona no técnica |
 | M02 Piloto | 🔶 | Local, papel A4 y cocina de verdad |
-| M03 QR por mesa | 🌙 | Leerlo en una mesa. QR por plato: no existe |
+| M03 QR por mesa | 🌙 | Leerlo en una mesa. El QR de cada plato, dormido (#485) |
 | M04 Alta desde la foto de la carta | 🌙 | Medirla con cartas reales |
 | M05 Informe de auditoría | 🌙 | Decidir si el registro de visitas va a la base |
-| M06 Club que vuelve | 🌙 | Unir el código de socio a los pedidos: hoy esos socios no suman puntos |
+| M06 Club que vuelve | 🌙 | Aplicar las tablas de C38 (#490) |
 | M07 Opiniones con caritas | 🌙 | Probarla en un local |
 | M08 Mesa que pide ayuda | 🌙 | Elegir cómo avisa al camarero: hoy es un panel que se refresca cada 15 s |
 | M09 Repetir pedido y estado | 🌙 | Permiso para guardar el historial, y estado separado de barra y cocina. Pedir desde la mesa: fusionado dormido (#480) |
@@ -629,7 +632,7 @@ Foto del 30/12, hecha comparando los planes con el código de `main` y de la col
 | M13 Configurador | 🌙 | Probarlo en un local |
 | M14 Foto a vídeo | 🌙 | Probarlo en un móvil |
 | M15 NFC | 🌙 | Una etiqueta y un Android de verdad |
-| M16 Legal y cookies | 🔶 solo en rama | Nueve datos, abogado y rehacerla sobre `main` |
+| M16 Legal y cookies | 🌙 en borrador (#488) | Nueve datos y abogado |
 | M17 Reservas | 🌙 | Canal de avisos y texto legal |
 | M18 Volver a invitar | 🌙 | Enviar de verdad, y exportar la base de clientes |
 | M19 Canales de reserva | ⬜ | Todo. Pide cuentas de empresa |
@@ -661,7 +664,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | A · Motores | ✅ | Dos variantes con vídeo (5.2 y 5.4), aplazadas por Juan |
 | B · Consolidación | ✅ | Nada |
 | C · Cuentas, proyectos y nube | ✅ base hecha | Continuidad entre dos equipos, probada con personas |
-| D · Publicar y volver atrás | 🔶 | La vuelta atrás está escrita y nadie la usa todavía (V6) |
+| D · Publicar y volver atrás | 🔶 | La vuelta atrás está hecha y dormida (#484). Falta su tabla y un ensayo con copia real |
 | E · Buscadores e IA | 🔶 panel sin conexión | Search Console, Bing, IndexNow y citas de IA. Pide dominio |
 | F · Segundo restaurante | 🔶 | MAREA existe como ejemplo, no como un segundo cliente |
 | G · Rendimiento | ✅ | Repetir la medida antes de vender |
@@ -684,7 +687,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | Bloque 7 · Deuda y pruebas reales | 🔶 | Repositorio privado, ramas viejas y aparatos |
 | Lotes A a I de Escaparates | 🌙 | Aparatos de verdad |
 | 19 portadas y Carta Viva | 🌙 | Aparatos de verdad |
-| Momentos, lotes 1 a 6 | 🌙 | «Marcado a Fuego» es solo vista previa: el club no cuenta visitas |
+| Momentos, lotes 1 a 6 | 🌙 | «Marcado a Fuego» ya puede contar visitas (#490), con las tablas de C38 aplicadas |
 | Momentos, lote 7 | 🔶 1 de 3 | «Un Solo Mantel» es un ensayo con móviles simulados. Las otras dos no existen |
 | SEO, bloques A, B y C | ✅ | Nada |
 
@@ -692,7 +695,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 
 | Serie | Estado | Qué falta |
 |---|---|---|
-| FS01–FS18 | ✅ código | Franja, entrega y canje dentro del pago |
+| FS01–FS18 | ✅ código | Franja, entrega y canje: construidos en C10. Falta C48 |
 | FS19 Asistente | ⬜ solo contrato | Decidir si se hace |
 | AR01–AR20 Acciones | 🌙 (#456) | Conexiones reales con redes, reloj de la cola, borrado por plazo, freno a abusos, gestoría |
 | EX01–EX05 y EX07 | 🌙 (#473, 30/12) | Un móvil real |
@@ -705,7 +708,7 @@ Las olas 0, 1, 3, 4 y 5 salen así en los documentos y en las PR. La ola 2 no ap
 | E1 Un evento, un enlace | ✅ #478, fusionada dormida | Nada |
 | E2 y E3 | 🔶 en `main`, dormidas | Ver 4.3 |
 | E4 y E5 | ⬜ | Sorteo entre asistentes y cámara |
-| Bodas, 86 ideas | 🔶 | 33 tenían base, 1 en ensayo y 52 no existían en el recuento del plan. El lote 1 está en `main`, dormido (#487) |
+| Bodas, 86 ideas | 🔶 | 33 tenían base, 1 en ensayo y 52 no existían en el recuento del plan. Los lotes 1 y 2 están en `main`, dormidos (#487 y #489) |
 
 ### 13.6 Ramas sueltas
 
@@ -713,18 +716,18 @@ Se han comparado las 63 referencias que no están en la punta de la cola. Se bus
 
 | Rama | Qué guarda que no está dentro | Qué hacer |
 |---|---|---|
-| `feat/legal-cookies-calc` | Páginas legales, aviso de cookies y calculadora | **Rescatar**, rehecha sobre `main` (V4) |
+| `feat/legal-cookies-calc` | Páginas legales, aviso de cookies y calculadora | Lo legal ya está rescatado en `main` (#488) |
 | `feat/reservations-prepaid-pricing` | Lo mismo y una página de tarifas | Material para V7. No fusionar |
 | `codex/dominios-01-02-ensayo` | Compra, renovación y margen de dominios: 32 archivos | Material para M21 |
 | `claude/ficha-61-ambiente-sonoro` | Sonido ambiente completo, con pruebas | Aparcada por Juan |
 | `clientes/bodas-programa` y `clientes/bodas-rsvp` | Programa del día y respuesta por familia | Ya van dentro de la #487. Juan decide si se cierran |
 | `clientes/bodas-b01` y `clientes/bodas-b02` | Primera versión, ya superada | Juan decide si se cierran |
-| `codex/02-sesiones-revocacion` | Una prueba de permisos con sesiones anónimas | **Rescatar** la prueba |
-| `codex/03-consistencia-copia` | Una prueba de que restaurar un local no toca a otro | **Rescatar** la prueba |
+| `codex/02-sesiones-revocacion` | Una prueba de permisos con sesiones anónimas | Hecho: ya corre en `main` (C37) |
+| `codex/03-consistencia-copia` | Una prueba de que restaurar un local no toca a otro | Hecho: ya corre en `main` (C37) |
 | `demo/todo-junto-27-12` y `demo/inversores-23-12` | Portada de la demo | Conservar, no se fusionan |
 | `docs/bodas-86`, `docs/auditoria-bodas`, `docs/experiencias-ex01-ex12`, `docs/relevo-experiencias-ex13` y `docs/acciones-redes-auditoria` | Planes y evidencias, sin código | Conservar como anexos |
 | `studio/legible` | Un prototipo sin terminar | Superado por la C16 |
 | `archive/referencias-video-2026-12-09` | Vídeos de referencia | Conservar |
 | Las de agosto y septiembre, `diag/*` y el resto de `archive/*` | Versiones antiguas de motores | Sin nada identificado que rescatar. Se miraron por comparación, no una a una |
 
-**No hay ningún módulo olvidado en una rama.** Lo único valioso fuera es lo legal, la compra de dominios, el sonido ambiente y dos pruebas.
+**No hay ningún módulo olvidado en una rama.** Lo único valioso fuera es la compra de dominios y el sonido ambiente.

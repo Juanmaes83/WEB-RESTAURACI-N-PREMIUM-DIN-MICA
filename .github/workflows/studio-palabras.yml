@@ -8,6 +8,7 @@ on:
     paths:
       - '*studio*.js'
       - '*studio*.mjs'
+      - 'studio-entrega.css'
       - 'class*.js'
       - 'accesos-*.js'
       - 'dos-idiomas.js'

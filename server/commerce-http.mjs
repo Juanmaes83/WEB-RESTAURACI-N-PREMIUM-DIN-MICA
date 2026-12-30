@@ -12,6 +12,7 @@ import {siteService,storageSigner} from './site.mjs';
 import {qrService,qrEnabled} from './qr.mjs';
 import {tableService} from './table-calls.mjs';
 import {pedirMesaEnabled,pedirMesaStatus,mesaCarta,mesaDe} from './pedir-mesa.mjs';
+import {pagoCompletoOn,pagoOpciones,clubDe,caducaEn} from './pago-completo.mjs';
 import {plato,qrPlatoEnabled} from './plato.mjs';
 import {restaurantAllowed} from './commerce-rollout.mjs';
 import {moduleOn} from './encendido.mjs';   /* donde más abajo dice «nunca en Producción»: desde el 29/12, salvo en el local que nombre MODULES_BY_RESTAURANT */
@@ -119,7 +120,8 @@ export async function quotes(req,res){
     }
     if(String(p.body.action).startsWith('acciones-'))return send(res,accionDesconocida);
     /* M13 · segundo tramo (22/12): el plato montado solo tiene precio con CONFIGURADOR_TEST y nunca en Producción */
-    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,configurator:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId),
+    const quien=()=>req.headers.authorization?userResolver(req.headers.authorization):Promise.resolve(null);
+    const s=quotesService({rpc:p.rpc,restaurantId:p.body.restaurantId,club:pagoCompletoOn(p.body.restaurantId)?clubDe({rpc:p.rpc,restaurantId:p.body.restaurantId,quien}):null,configurator:moduleOn('CONFIGURADOR_TEST',p.body.restaurantId),
       mesaDe:pedirMesaEnabled(process.env,p.body.restaurantId)?mesaDe({rpc:p.rpc,restaurantId:p.body.restaurantId}):null});
     if(p.body.action==='occupancy')return send(res,await s.occupancy());
     /* Dominio y hosting (fase 0): web publicada en público, con fotos firmadas */
@@ -162,6 +164,7 @@ export async function quotes(req,res){
     if(p.body.action==='studio-legible-status')return send(res,{status:200,ok:true,enabled:moduleOn('STUDIO_LEGIBLE_TEST',p.body.restaurantId)});
     if(p.body.action==='traducciones-status')return send(res,{status:200,ok:true,enabled:moduleOn('TRADUCCIONES_TEST',p.body.restaurantId)});   /* C13: docs/TRADUCCION-PENDIENTE.md */
     if(p.body.action==='cupones-status')return send(res,{status:200,ok:true,enabled:moduleOn('CUPONES_TEST',p.body.restaurantId)});   /* C25: docs/CUPONES.md */
+    if(p.body.action==='entrega-status')return send(res,{status:200,ok:true,enabled:moduleOn('ENTREGA_TEST',p.body.restaurantId)});   /* C48: docs/RECOGIDA-Y-ENTREGA.md */
     if(p.body.action==='studio-palabras-status'){const enabled=moduleOn('STUDIO_PALABRAS_TEST',p.body.restaurantId);return send(res,{status:200,ok:true,enabled,textos:enabled?'claros':'de-siempre'})}
     if(p.body.action==='tienda-status')return send(res,{status:200,ok:true,enabled:moduleOn('TIENDA_TEST',p.body.restaurantId)});
     if(p.body.action==='cocina-status')return send(res,{status:200,ok:true,enabled:moduleOn('RESTAURANT_KITCHEN_REVIEW_TEST',p.body.restaurantId)});
@@ -201,6 +204,8 @@ export async function quotes(req,res){
     if(p.body.action==='socio-tarjeta')return send(res,await sellosService({rpc:p.rpc,restaurantId:p.body.restaurantId,secret:env('TRACKING_SECRET')}).socio(p.body.code));
     if(p.body.action==='socio-salir')return send(res,await sociosForget({rpc:p.rpc,restaurantId:p.body.restaurantId,code:p.body.code}));
     if(p.body.action==='club-join')return send(res,await clubJoinService({rpc:p.rpc,restaurantId:p.body.restaurantId}).join(p.body));
+    /* C10 · recogida o entrega, hora y puntos al pagar (30/12): dormido salvo PAGO_COMPLETO_TEST */
+    if(p.body.action==='pago-opciones')return send(res,await pagoOpciones({rpc:p.rpc,restaurantId:p.body.restaurantId,quien,solo:p.body.solo===true,cp:p.body.cp}));
     /* M08 · mesa que pide ayuda (en rama): llamar al camarero o pedir la cuenta, sin duplicados */
     /* C9 · pedir desde la mesa y pagar en el móvil (30/12): dormido salvo PEDIR_MESA_TEST */
     if(p.body.action==='pedir-mesa-status')return send(res,await pedirMesaStatus({rpc:p.rpc,restaurantId:p.body.restaurantId,cobro:!stripeGate()}));
@@ -403,7 +408,8 @@ export async function orders(req,res){
     const tsecret=env('TRACKING_SECRET');
     const trackingToken=tsecret?await trackingService({rpc:p.rpc,secret:tsecret}).token(r.order.ref):null;
     const back=env('PUBLIC_BASE_URL')+'/seguimiento.html?r='+encodeURIComponent(p.body.restaurantId)+'&pedido='+encodeURIComponent(r.order.ref);
-    const pay=await connect(p.rpc).checkout({attemptId:r.attempt.id,successUrl:back+'&pago=vuelta',cancelUrl:back+'&pago=cancelado'});
+    const q=pagoCompletoOn(p.body.restaurantId)?await p.rpc('quotes_get',{p_restaurant:p.body.restaurantId,p_id:String(quoteId)}):null;
+    const pay=await connect(p.rpc).checkout({attemptId:r.attempt.id,...(q?.quote?.breakdown?.pointsMinor?{expiresAt:caducaEn(q)}:{}),successUrl:back+'&pago=vuelta',cancelUrl:back+'&pago=cancelado'});
     if(!pay.ok)return send(res,{...r,status:409,ok:false,reason:pay.reason});
     return send(res,{...r,url:pay.location,...(trackingToken?{trackingToken}:{})});
   }catch(e){logFailure('orders',e,{restaurantId:p.body.restaurantId});return send(res,{status:502,ok:false,reason:'retry'})}

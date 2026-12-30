@@ -1,0 +1,94 @@
+/* C48 · Recogida y entrega. Papel y tinta del Studio; la vista del cliente lleva la marca del local (studio-entrega.mjs) */
+#studio .ent{container-type:inline-size;font:16px/1.45 system-ui;color:#17140f;padding-bottom:40px}
+#studio .ent *{box-sizing:border-box}
+/* sin transiciones: con «reducir movimiento», Safari las deja a medias más de un segundo y lo elegido no se ve elegido */
+#studio :is(.ent,.ent *){transition:none!important}
+#studio .ent [hidden]{display:none!important}
+#studio .ent :is(h4,p,b,small,span){letter-spacing:0;text-transform:none}
+#studio .ent h4{font:650 21px/1.25 system-ui;margin:0 0 6px;color:inherit}
+#studio .ent p{margin:0;font:16px/1.45 system-ui;color:inherit;max-width:62ch}
+#studio .ent :is(small,.ent-frase){font:400 15px/1.4 system-ui;color:#4c463b}
+#studio .ent .ent-frase{margin:0 0 14px}
+#studio .ent section{padding:26px 0;border-top:1px solid #d6cfc1}
+#studio .ent .ent-di+section{border-top:0;padding-top:4px}
+#studio .ent button{width:auto;min-height:44px;margin:0;padding:8px 16px;border:1px solid #17140f;border-radius:0;background:#fffdf8;color:#17140f;font:600 15px/1.25 system-ui;letter-spacing:0;text-transform:none;cursor:pointer}
+#studio .ent :is(button,input,select,textarea):focus-visible{outline:3px solid #1f5fd0;outline-offset:2px}
+#studio .ent label{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0;font:600 15px/1.35 system-ui;letter-spacing:0;text-transform:none;color:inherit}
+#studio .ent :is(input:not([type=checkbox]),select,textarea){-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;min-height:48px;margin:0;padding:10px 12px;border:1px solid #17140f;border-radius:0;background:#fff;color:#17140f;font:400 16px/1.4 system-ui;font-variant-numeric:tabular-nums;text-align:left}
+#studio .ent textarea{resize:vertical;min-height:76px}
+#studio .ent .ent-form select{padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317140f' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+#studio .ent input[type=checkbox]{flex:none;width:24px;height:24px;min-height:0;margin:0;accent-color:#17140f}
+#studio .ent [aria-invalid=true]{border:2px solid #8f2a18!important}
+#studio .ent .ent-mal{color:#8f2a18;font:600 15px/1.4 system-ui;margin:8px 0 0}
+#studio .ent .ent-suave{border-color:#8b8375}
+#studio .ent .ent-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;align-items:start}
+#studio .ent .ent-ancho{grid-column:1/-1}
+
+/* los locales */
+#studio .ent .ent-locales{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#studio .ent .ent-locales button{display:inline-flex;align-items:center;gap:8px;max-width:100%;overflow-wrap:anywhere;text-align:left}
+#studio .ent .ent-locales small:empty{display:none}
+#studio .ent .ent-locales [aria-pressed=true]{background:#17140f;color:#fff}#studio .ent .ent-locales [aria-pressed=true] small{color:#e9e2d3}
+#studio .ent .ent-di{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:10px 12px;border-left:3px solid #17140f;background:#fff}
+#studio .ent .ent-di.nada{display:none}
+
+/* cómo pueden pedirte */
+#studio .ent .ent-modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+#studio .ent .ent-modo{position:relative;gap:0;border:2px solid #c9c0af;background:#fffdf8;cursor:pointer;overflow:hidden}
+#studio .ent .ent-modo.si{border-color:#17140f}
+#studio .ent .ent-modo input{position:absolute;z-index:1;top:12px;right:12px;width:28px;height:28px}
+#studio .ent .ent-modo img{display:block;width:100%;height:190px;object-fit:cover;object-position:50% 72%;background:#d9cfbd;filter:grayscale(1) opacity(.55)}
+#studio .ent .ent-modo.si img{filter:none}
+#studio .ent .ent-modo>span{display:block;padding:12px 14px 14px}#studio .ent .ent-modo b{display:block;font:650 17px/1.3 system-ui}#studio .ent .ent-modo small{display:block;margin-top:2px}
+#studio .ent .ent-reparto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px 14px;margin-top:16px;padding:16px;border-left:3px solid #17140f;background:#fffdf8}
+#studio .ent .ent-cuenta{font:600 15px/1.4 system-ui;color:#1f5c35}#studio .ent .ent-cuenta:empty{display:none}
+
+/* el horario */
+#studio .ent .ent-semana{border-bottom:1px solid #d6cfc1;margin-bottom:14px}
+#studio .ent .ent-dia{display:grid;grid-template-columns:136px minmax(0,1fr);gap:4px 12px;align-items:start;padding:10px 0;border-top:1px solid #d6cfc1}
+#studio .ent .ent-dia .ent-mal{grid-column:2}
+#studio .ent .ent-si{flex-direction:row;align-items:center;gap:12px;min-height:48px;font-size:16px;cursor:pointer}
+#studio .ent .ent-cerrado{min-height:48px;display:flex;align-items:center;color:#5b5549}
+#studio .ent .ent-turnos{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-width:0}
+#studio .ent .ent-turno{display:flex;align-items:center;gap:8px}
+#studio .ent .ent-turno select{width:104px}
+#studio .ent .ent-turno .ent-x{width:44px;padding:0;border:0;background:none;font-size:24px;font-weight:400}
+#studio .ent .ent-mas{border:0;background:none;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+#studio .ent .ent-raya{position:relative;flex:1 0 100%;height:6px;background:#e4dccd;overflow:hidden}#studio .ent .ent-raya i{position:absolute;top:0;bottom:0;background:#1f5c35}
+#studio .ent .ent-esp{display:grid;gap:12px;justify-items:start}
+#studio .ent .ent-especial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;width:100%;padding:0 0 14px;border-bottom:1px solid #d6cfc1}
+#studio .ent .ent-especial>button{min-height:48px}#studio .ent .ent-especial :is(.ent-turnos,.ent-mal){grid-column:1/-1}
+
+/* guardar, siempre a mano */
+#studio .ent .ent-quita{margin:0 0 20px}
+#studio .ent .ent-pie{position:sticky;bottom:var(--ent-pie,-90px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;padding:12px 0;background:#f3efe6;border-top:1px solid #17140f}
+#studio .ent .ent-estado{flex:1 1 150px;font:600 15px/1.35 system-ui;color:#1f5c35}#studio .ent .ent-estado[data-e=falta]{color:#7a3a08}
+#studio .ent .ent-guarda{min-height:52px;padding:8px 28px;background:#17140f;color:#fff;font-size:17px}
+
+/* así lo ve tu cliente */
+#studio .ent .ent-vista{padding-top:26px;border-top:1px solid #d6cfc1}
+#studio .ent .ent-tel{max-width:400px;border-radius:26px;overflow:hidden;background:var(--v-bg);color:var(--v-fg);border:1px solid var(--v-borde);box-shadow:0 18px 44px -22px rgba(23,20,15,.55)}
+#studio .ent .ent-v-marca{position:relative;height:190px;background:var(--v-marca);color:var(--v-sobre);overflow:hidden}
+#studio .ent .ent-v-marca img{position:absolute;top:0;left:19%;width:100%;height:100%;object-fit:cover;object-position:50% 42%;-webkit-mask-image:linear-gradient(90deg,transparent 22%,#000 62%);mask-image:linear-gradient(90deg,transparent 22%,#000 62%)}
+#studio .ent .ent-v-marca strong{position:absolute;left:20px;top:20px;max-width:48%;font:var(--v-peso) 26px/1.1 var(--v-letra);overflow-wrap:anywhere;color:inherit;letter-spacing:0;text-transform:none}
+#studio .ent .ent-v-cuerpo{display:grid;gap:16px;padding:20px}
+#studio .ent .ent-v-modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}#studio .ent .ent-v-modos:empty{display:none}
+#studio .ent .ent-v-modos div{padding:12px 14px;border:1px solid var(--v-linea);border-radius:14px;background:var(--v-campo);overflow-wrap:anywhere}#studio .ent .ent-v-modos div:first-child{border:2px solid var(--v-marca-borde)}
+#studio .ent .ent-v-modos b{display:block;font:650 16px/1.3 system-ui}#studio .ent .ent-v-modos small{display:block;color:var(--v-apagado)}
+#studio .ent .ent-v-dias{display:flex;flex-wrap:wrap;gap:8px}#studio .ent .ent-v-horas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#studio .ent :is(.ent-v-dias,.ent-v-horas) span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid var(--v-borde);border-radius:12px;font:600 16px/1.2 system-ui;font-variant-numeric:tabular-nums}
+#studio .ent .ent-v-dias span{border-radius:99px}#studio .ent :is(.ent-v-dias,.ent-v-horas) .si{background:var(--v-marca);color:var(--v-sobre);border-color:var(--v-marca-borde)}
+#studio .ent .ent-v-nota{color:var(--v-apagado)}
+
+@container (max-width:519px){
+  #studio .ent .ent-dia{grid-template-columns:minmax(0,1fr)}#studio .ent .ent-dia .ent-mal{grid-column:1}#studio .ent .ent-cerrado{min-height:0;padding-left:36px}
+  #studio .ent :is(.ent-dos,.ent-reparto){grid-template-columns:minmax(0,1fr)}
+  #studio .ent .ent-especial{grid-template-columns:minmax(0,1fr) auto}#studio .ent .ent-especial label:first-child{grid-column:1/-1}
+  #studio .ent .ent-turno{width:100%}#studio .ent .ent-turno select{flex:1 1 0;width:0}
+  #studio .ent .ent-modo img{height:104px}#studio .ent .ent-modos{gap:10px}#studio .ent .ent-modo>span{padding:10px}#studio .ent .ent-pie button{flex:1 1 auto}#studio .ent .ent-estado{flex-basis:100%}
+}
+/* a todo el ancho («Día a día»): el formulario y, al lado, lo que ve el cliente */
+@media(min-width:1051px){
+  #studio[data-sto-ancho] .ent{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:0 56px;align-items:start;container-type:normal}
+  #studio[data-sto-ancho] .ent .ent-vista{position:sticky;top:70px;padding-top:0;border-top:0}
+}

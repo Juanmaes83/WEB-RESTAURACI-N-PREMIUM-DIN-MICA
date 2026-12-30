@@ -136,6 +136,16 @@ export function nextSlot(site,now,{booked=new Map(),horizonDays=7,lastServiceDay
   return null;
 }
 
+/* último día de servicio que se puede pedir ahora */
+export const lastDay=(site,now)=>addDays(serviceDay(site,now),site.preorderDays);
+export const withinDays=(site,instant,now)=>{const s=openService(site,instant);return s!==null&&s<=lastDay(site,now)};
+/* C10 · las horas libres que se pueden elegir ahora, en orden y con tope */
+export function freeSlots(site,now,{booked=new Map(),max=48}={}){
+  const out=[],limit=lastDay(site,now);let s=nextSlot(site,now,{booked,lastServiceDay:limit});
+  while(s&&out.length<max){out.push(s);s=nextSlot({...site,prepMinutes:0},Date.parse(s.start)+60000,{booked,lastServiceDay:limit})}
+  return out;
+}
+
 /* qué ofrece una sede para un código y una modalidad, ahora */
 export function evaluate(site,{postcode,mode='pickup',now=Date.now(),booked}={}){
   const base={id:site.id,name:site.name,mode,currency:site.currency,open:isOpenAt(site,now),feeMinor:null,nextSlot:null};

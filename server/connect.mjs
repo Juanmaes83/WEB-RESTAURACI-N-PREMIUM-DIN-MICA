@@ -78,7 +78,7 @@ export function connectService({stripe,rpc,baseUrl}){
       return {status:200,ok:true,connected:true,ready:r.chargesEnabled,pending:due};
     },
     /* pago del intento de FS11 en la cuenta del restaurante; importe y moneda salen del intento */
-    async checkout({attemptId,successUrl,cancelUrl}){
+    async checkout({attemptId,successUrl,cancelUrl,expiresAt=null}){
       const t=await rpc('orders_payment_target',{p_attempt:text(attemptId)});
       if(!t)return {status:404,ok:false,reason:'attempt'};
       if(!t.accountId||!t.chargesEnabled)return {status:409,ok:false,reason:'restaurant-not-ready'};
@@ -86,7 +86,7 @@ export function connectService({stripe,rpc,baseUrl}){
       const s=await stripe.createCheckout({mode:'payment',locale:'es',
         line_items:[{quantity:1,price_data:{currency:t.currency.toLowerCase(),unit_amount:t.amountMinor,product_data:{name:`Pedido ${t.ref}`}}}],
         metadata:{attempt_id:attemptId,order_ref:t.ref},payment_intent_data:{metadata:{attempt_id:attemptId,order_ref:t.ref}},
-        success_url:successUrl,cancel_url:cancelUrl},{account:t.accountId,idempotencyKey:`order-checkout:${attemptId}`});
+        success_url:successUrl,cancel_url:cancelUrl,...(expiresAt?{expires_at:expiresAt}:{})},{account:t.accountId,idempotencyKey:`order-checkout:${attemptId}`});
       return {status:303,ok:true,location:s.url};
     },
     /* POST /api/payments/events (webhook de cuentas conectadas) → contrato FS11 */
