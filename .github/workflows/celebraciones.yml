@@ -24,6 +24,7 @@ on:
       - 'commerce/configurator.mjs'
       - 'server/celebraciones.mjs'
       - 'supabase/candidates/restaurant_celebrations.sql'
+      - 'supabase/candidates/restaurant_celebration_notes.sql'
       - 'supabase/candidates/restaurant_party_quotes.sql'
       - 'tests/celebraciones-*.mjs'
       - '.github/workflows/celebraciones.yml'
@@ -50,8 +51,8 @@ jobs:
       matrix:
         include:
           - {parte: base-y-servidor, maquina: ubuntu-24.04, motor: chromium, archivo: celebraciones-pg, pruebas: ''}
-          - {parte: paginas-y-panel, maquina: ubuntu-24.04, motor: chromium, archivo: celebraciones-e2e, pruebas: puerta libro fiesta panel}
-          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: celebraciones-e2e, pruebas: puerta libro fiesta panel}
+          - {parte: paginas-y-panel, maquina: ubuntu-24.04, motor: chromium, archivo: celebraciones-e2e, pruebas: puerta libro dedicar fiesta panel}
+          - {parte: motor-de-safari, maquina: macos-15, motor: webkit, archivo: celebraciones-e2e, pruebas: puerta libro dedicar fiesta panel}
           - {parte: invitacion-base, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-pg, pruebas: ''}
           - {parte: invitacion, maquina: ubuntu-24.04, motor: chromium, archivo: invitaciones-e2e, pruebas: invitado panel}
           - {parte: invitacion-motor-de-safari, maquina: macos-15, motor: webkit, archivo: invitaciones-e2e, pruebas: invitado panel}
