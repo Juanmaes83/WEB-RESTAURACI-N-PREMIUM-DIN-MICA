@@ -80,7 +80,7 @@ jobs:
         env: {MOTOR: '${{ matrix.motor }}', FOTOS: tests/screenshots/experiencias}
         run: |
           node --import ./tests/support/local-resources.mjs tests/experiencias.mjs
-          node --import ./tests/support/local-resources.mjs tests/experiencias-e2e.mjs pagina juegos portada entradas
+          node --import ./tests/support/local-resources.mjs tests/experiencias-e2e.mjs pagina juegos portada marca entradas
       - name: El Studio
         if: matrix.parte == 'studio'
         env: {MOTOR: '${{ matrix.motor }}', FOTOS: tests/screenshots/experiencias}

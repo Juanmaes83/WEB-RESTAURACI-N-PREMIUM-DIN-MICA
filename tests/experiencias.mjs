@@ -26,7 +26,7 @@ await ok('servidor · portada: con nombre va con la marca publicada y el logotip
   const brand={name:'Casa Uno',accent:'#C8452B',ink:'#111111',paper:'#ffffff',fontDisplay:'Caveat'},c={...carta({on:['portada']}),brand,media:{logo:{cloudPath:FOTO}}};c.modules.brandKit={tone:'claro'};const sign=async p=>Object.fromEntries(p.map(x=>[x,'https://fotos.prueba/'+x]));
   const d=await pide({config:c,sign});assert.deepEqual(d.juegos,['portada']);assert.deepEqual(d.marca,{name:'Casa Uno',accent:'#c8452b',ink:'#111111',paper:'#ffffff',font:'Caveat',tone:'claro',logo:'https://fotos.prueba/'+FOTO});
   const sin=await pide({config:{...c,brand:{...brand,name:' ',logoText:''}},sign});assert.deepEqual(sin.juegos,[]);assert.equal('marca' in sin,false);
-  assert.equal('marca' in await pide(),false,'si no hay portada, la marca no viaja')});
+  assert.equal((await pide()).marca.accent,'#d8ff4f','cualquier juego lleva la marca; sin elegir color, el de la casa por defecto')});
 await ok('servidor · dos locales: cada uno lleva lo suyo, y el logotipo guardado bajo otro local no sale',async()=>{
   const OTRO='33333333-3333-4333-8333-333333333333',de=(id,name,logo)=>pide({restaurantId:id,rpc:async()=>({projectId:id,snapshot:PM.normalize({config:{...carta({on:['portada']}),brand:{name},media:{logo:{cloudPath:logo}}}})}),sign:async p=>Object.fromEntries(p.map(x=>[x,'https://fotos.prueba/'+x]))});
   const a=await de(ID,'Casa Uno',FOTO),b=await de(OTRO,'Casa Dos',FOTO);assert.deepEqual([a.name,a.marca.name,b.name,b.marca.name],['Casa Uno','Casa Uno','Casa Dos','Casa Dos']);assert.ok(a.marca.logo);assert.equal(b.marca.logo,null)});
