@@ -794,6 +794,24 @@ window.RestaurantLocal=Object.freeze({id(){
     },true);
   }
 
+  /* La carta que reacciona (C31, 30/12): lo que se acaba deja de pedirse sin recargar, y la ficha ofrece otro plato. DORMIDA: en la web solo se descarga si la publicación
+     dice reacciona:true y el Pedido está montado; con el Studio pregunta al abrirlo (CARTA_REACCIONA_TEST, nunca en Producción sin la lista). En localhost no se pregunta. Ver docs/CARTA-QUE-REACCIONA.md */
+  let reaccionaPromise=null,reaccionaAsk=false;
+  const loadReacciona=studio=>reaccionaPromise=(reaccionaPromise||Promise.resolve()).then(async()=>{
+    await script('dos-idiomas.js','idiomasRuntime');for(let i=0;i<100&&!window.RestaurantIdiomas;i++)await new Promise(r=>setTimeout(r,50));
+    await import('./carta-reacciona.mjs');if(studio)await import('./carta-reacciona-studio.mjs');
+  }).catch(e=>{reaccionaPromise=null;console.error('[progressive] carta que reacciona',e)});
+  if(window.parent===window){
+    const enWeb=()=>{if(!reaccionaPromise&&root.dataset.reacciona==='on'&&root.dataset.restaurantId)loadReacciona(false)};
+    window.addEventListener('restaurant:order-ready',e=>{if(e.detail?.mounted)enWeb()});if(window.RestaurantOrder?.state?.().mounted)enWeb();
+    document.addEventListener('click',e=>{
+      if(!e.target.closest?.('.studio-open')||reaccionaAsk||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return;
+      reaccionaAsk=true;
+      fetch('/api/quotes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({restaurantId:window.RestaurantLocal.id(),action:'reacciona-status'})})
+        .then(r=>r.ok?r.json():{}).then(d=>{if(d.ok===true&&d.enabled===true)loadReacciona(true);else if(d.ok!==true)reaccionaAsk=false}).catch(()=>{reaccionaAsk=false});
+    },true);
+  }
+
   /* El Studio por zonas (C22, 29/12). DORMIDO: pregunta al abrir el Studio (STUDIO_ORDEN_TEST; en Producción, solo por la lista) y necesita ACCESOS, que es quien
      separa Pedidos, Reservas y Clientes. Si ya se vio encendido aquí, el menú de antes no asoma mientras llega. En localhost no se pregunta. Ver docs/STUDIO-ORDEN.md */
   let studioOrdenPromise=null,studioOrdenAsk=null;
