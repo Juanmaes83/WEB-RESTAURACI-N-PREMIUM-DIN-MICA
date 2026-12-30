@@ -1,10 +1,10 @@
 /* EX13 · La portada de tu noche, y Memory Maker por debajo, en un navegador de verdad.
      node labs/portada-noche/tests/portada.mjs        MOTOR=webkit node …
-     EVIDENCIA=<carpeta de fuera del repositorio> deja allí las capturas */
-import assert from 'node:assert/strict';import {mkdir,readFile} from 'node:fs/promises';import {fileURLToPath} from 'node:url';import {chromium,webkit} from 'playwright';import {server} from '../../memory-maker/tests/server.mjs';
+     EVIDENCIA=1 rehace las capturas y las portadas de labs/portada-noche/evidence */
+import assert from 'node:assert/strict';import {mkdir,readFile,writeFile} from 'node:fs/promises';import {fileURLToPath} from 'node:url';import {chromium,webkit} from 'playwright';import {server} from '../../memory-maker/tests/server.mjs';
 const MOTOR=process.env.MOTOR==='webkit'?'webkit':'chromium',ruta=f=>fileURLToPath(new URL('../../../'+f,import.meta.url)),BARRA=ruta('assets/immersive-visit/marea-barra.webp'),VELA=ruta('assets/momentos/noche-alta-3.webp');
-const s=await server(),b=await (MOTOR==='webkit'?webkit:chromium).launch(),EV=process.env.EVIDENCIA?process.env.EVIDENCIA+'/':'';if(EV)await mkdir(EV,{recursive:true});
-let n=0;const ok=(t,r='')=>{n++;console.log('PASS',MOTOR,'·',t,r)},foto=(p,k,o={})=>EV&&p.screenshot({path:`${EV}${MOTOR}-${k}.png`,...o});
+const s=await server(),b=await (MOTOR==='webkit'?webkit:chromium).launch(),EV=process.env.EVIDENCIA?fileURLToPath(new URL('../evidence/',import.meta.url)):'';if(EV)await mkdir(EV,{recursive:true});
+let n=0;const ok=(t,r='')=>{n++;console.log('PASS',MOTOR,'·',t,r)},foto=(p,k,o={})=>EV&&p.screenshot({path:`${EV}${MOTOR}-${k}.jpg`,type:'jpeg',quality:82,...o});
 /* cada página apunta sus errores, sus peticiones y sus lienzos */
 async function abre(q='',{w=390,h=844,antes,...o}={}){
   const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',...o}),p=await c.newPage(),R=[],E=[];p.on('request',r=>R.push([r.method(),r.url(),r.postData()]));p.on('pageerror',e=>E.push(e.message));p.on('console',m=>m.type()==='error'&&E.push(m.text()));
@@ -45,7 +45,7 @@ async camino(){for(const [w,h,m,l,f] of [[320,568,'brasa','es',BARRA],[390,844,'
   const caja=async()=>{await p.waitForTimeout(120);await foto(p,`${w}-${m}-${l}-${await p.evaluate(()=>window.paso=(window.paso||0)+1)}`)};
   await mal('inicio');await caja();await pon(p,f);for(const t of ['foto','texto','estilo']){await p.locator('#t-'+t).click();await mal(t);await caja()}
   await p.locator('[data-v=cartel]').click();assert.equal(await p.locator('[data-v=cartel]').getAttribute('aria-pressed'),'true');await hecha(p);await mal('final');await caja();
-  for(const [k,W,H] of [['historia',1080,1920],['mensaje',1080,1350]]){await p.locator(`[data-v=${k}]`).click();await p.waitForFunction(H=>{const i=document.querySelector('#lab').firstElementChild.shadowRoot.querySelector('.lista img');return i?.naturalHeight===H},H);await p.locator('[data-imagen=lista]').waitFor();const d=await baja(p);assert.deepEqual(await medidas(p,d.datos),[W,H]);assert.match(d.nombre,/^portada-[a-z-]+\.jpg$/)}
+  for(const [k,W,H] of [['historia',1080,1920],['mensaje',1080,1350]]){await p.locator(`[data-v=${k}]`).click();await p.waitForFunction(H=>{const i=document.querySelector('#lab').firstElementChild.shadowRoot.querySelector('.lista img');return i?.naturalHeight===H},H);await p.locator('[data-imagen=lista]').waitFor();const d=await baja(p);assert.deepEqual(await medidas(p,d.datos),[W,H]);if(EV&&MOTOR==='chromium'&&w===390)await writeFile(`${EV}exportada-${k}-${W}x${H}.jpg`,d.datos);assert.match(d.nombre,/^portada-[a-z-]+\.jpg$/)}
   assert.deepEqual(p.R.slice(antes).filter(r=>!r[1].startsWith('blob:')&&!r[1].startsWith('data:')&&!/logo-ensayo|fuentes/.test(r[1])),[],'ha pedido algo con la foto dentro');
   assert.deepEqual(await p.evaluate(async()=>[localStorage.length,sessionStorage.length,document.cookie,(await indexedDB.databases?.()||[]).length]),[0,0,'',0]);assert.deepEqual(p.E,[]);await p.fin();
   ok(`de la foto a la portada a ${w} px`,`· ${m}, ${l}: 1080×1920 y 1080×1350 de verdad, sin peticiones y sin guardar nada`)}},

@@ -48,7 +48,22 @@ MOTOR=webkit node labs/portada-noche/tests/portada.mjs
 node labs/memory-maker/tests/server.mjs      para verla: http://127.0.0.1:4185/?m=salina&lang=en
 ```
 
-Las marcas del ensayo son inventadas. Las fotos son imágenes generadas que ya estaban en la biblioteca: `assets/immersive-visit/marea-barra.webp` y `assets/momentos/noche-alta-3.webp`, con su procedencia en cada carpeta.
+## Evidencias
+
+En [`evidence/`](evidence): el recorrido en vídeo, las pantallas a 320, 390 y 1200 px, las tres portadas con dos marcas y las dos imágenes exportadas. No se publican con la web. `EVIDENCIA=1` rehace las pantallas y las dos exportadas.
+
+## Origen y licencia
+
+| Recurso | Origen | Licencia |
+|---|---|---|
+| Código de `labs/portada-noche` y `labs/memory-maker` | Escrito para esta pieza. Lo que reutiliza está en el [README del motor](../memory-maker/README.md) | Propio |
+| Diseño de las tres portadas | Propio. No imita ninguna cabecera conocida | Propio |
+| Bebas Neue y Playfair Display (ensayo) | `assets/fuentes/`, ya en el repositorio | SIL Open Font License: `bebas-neue-OFL.txt` y `playfair-display-OFL.txt` |
+| `marea-barra.webp` (ensayo) | Imagen generada con IA, ya en el repositorio: `assets/immersive-visit/PROVENANCE.json`. La persona no existe | La que consta en esa procedencia |
+| `noche-alta-3.webp` (ensayo) | Imagen generada con IA, ya en el repositorio, `assets/momentos/PROVENANCE.json` | La que consta en esa procedencia |
+| `tests/logo-ensayo.svg` | Dibujado para el ensayo. Marca inventada | Propio |
+
+La pieza no trae fotos ni letras propias. Usa las del local.
 
 ## Lo que no está probado
 
