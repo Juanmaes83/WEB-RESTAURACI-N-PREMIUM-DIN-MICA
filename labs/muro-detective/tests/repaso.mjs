@@ -37,7 +37,7 @@ try{
          }
          const close=mount(host,opts);
          const root=host.firstChild.shadowRoot;
-         while(root.querySelector('section').hidden)await new Promise(r=>requestAnimationFrame(r));
+         while(!root.querySelector('link').sheet||root.querySelector('section').hidden||getComputedStyle(root.querySelector('section')).isolation!=='isolate')await new Promise(r=>requestAnimationFrame(r));
          await document.fonts.ready;
          const click=q=>root.querySelector(q).click();
          const verify=()=>{
