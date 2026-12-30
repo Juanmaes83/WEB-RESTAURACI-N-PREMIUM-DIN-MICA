@@ -1,0 +1,8 @@
+@import url('../comun/escena.css');
+:host{--glow:#503164;--ink:#160e28}
+.foil{width:min(65vw,240px);aspect-ratio:.71;font:94px Georgia;color:#fff4c4;border:2px solid #f3d9aa;outline:1px solid #ffe6af;outline-offset:-10px;background:repeating-radial-gradient(circle,#ffffff14 1px,transparent 3px 12px),linear-gradient(125deg,#573072,#34797e,#97517b,#573072);box-shadow:0 12px 40px #0006}
+@media(prefers-reduced-motion:no-preference){
+ .foil:hover{transform:perspective(700px) rotateY(12deg)}
+ .resultado{animation:flip .5s ease-out}
+ @keyframes flip{from{transform:perspective(700px) rotateY(90deg)}}
+}
