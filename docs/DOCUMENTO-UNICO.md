@@ -31,7 +31,7 @@
 | Cuota mensual a los locales | Probada en Stripe de prueba | Stripe real y precio (V7, V8) |
 | Los módulos por local | Dormidos y con pruebas | Tu sí, su tabla en Producción y una prueba de verdad (apartado 6) |
 | TPV y VeriFactu | Devoluciones, parejas de productos y cola de envío, hechas con datos ficticios | Saber qué TPV usa el local (J1) |
-| Legal y cookies | Escrito en borrador, en `feat/legal-cookies-calc` | Nueve datos y un abogado (V2, V3) |
+| Legal y cookies | Escrito en borrador y dormido (`legal.html`, `LEGAL_TEST`) | Nueve datos y un abogado (V2, V3) |
 | Portada comercial de Food Studio | Hecha y dormida | Hoy la dirección pública abre la web de muestra LÚMINA, que se presenta como «prototipo educativo» (V9) |
 | Pruebas reales | **Nada de lo nuevo se ha visto en un móvil, tableta o televisión de verdad** | Alguien con los aparatos (apartado 5) |
 
@@ -66,7 +66,7 @@ En este orden. **[J]** lo hace Juan. **[C]** lo hace Claude. **[J→C]** Juan de
 | Código | Qué falta | Quién | Terminado cuando |
 |---|---|---|---|
 | **V1** | Nombre y dominio. Hoy conviven Food Studio, Restaurant Studio y Rubik. Mirar en la OEPM y la EUIPO que la marca esté libre | J | El dominio está comprado a su nombre |
-| **V2** | Los nueve datos legales: marca, dominio, titular, NIF, domicilio, correo, teléfono, juzgados y plazo de responsabilidad | J | Claude los puede poner en `legal-config.js` |
+| **V2** | Los nueve datos legales: marca, dominio, titular, NIF, domicilio, correo, teléfono, juzgados y plazo de responsabilidad | J | Claude los pone en `legal-datos.js` |
 | **V3** | Abogado: revisar los textos y preparar el contrato de tratamiento de datos para cada local (RGPD, artículo 28) | J | Los textos tienen su visto bueno |
 | **V4** | Publicar lo legal y el aviso de cookies. Antes, servir las letras desde casa: hoy Google recibe la dirección de cada visitante | J→C | Las páginas están publicadas sin «borrador» y la web no pide letras fuera |
 | **V5** | Local piloto: conformidad por escrito, alérgenos firmados por su cocina, de 3 a 5 fotos de su carta y sus propias imágenes | J | Hay un local con nombre y fecha de inicio |
@@ -121,11 +121,11 @@ El paso a paso de lo legal, Stripe, el dominio y WhatsApp está en [`CHECKLIST-L
 | Código | Qué | Se apoya en | Terminado cuando |
 |---|---|---|---|
 | ~~**V6 + V14**~~ | Vuelta atrás en un minuto, y copia de seguridad ensayada. **Fusionado dormido** (30/12, #484), con el sí de Juan: tarjeta «Versiones de tu web» en el Studio | [`VOLVER-ATRAS.md`](VOLVER-ATRAS.md) | Falta aplicar la tabla y ensayar con una copia real, con su sí |
-| **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main` | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
+| **V4** | Páginas legales, aviso de cookies y letras servidas desde casa, rehechas sobre `main`. **Letras: hechas** (30/12), ver [`LETRAS-EN-CASA.md`](LETRAS-EN-CASA.md). **Legal: hecho en borrador y dormido** (`LEGAL_TEST`), ver [`LEGAL.md`](LEGAL.md) | Rama `feat/legal-cookies-calc`: se rescata el contenido, no se fusiona | Están en una Preview, con los nueve datos en blanco y marcados |
 | **C10** | Franja horaria, entrega y canje de puntos al pagar | El pago y el club que ya existen | El importe lo calcula el servidor. Con Stripe de prueba |
 | **C38** | Que quien entra al club por el QR sume puntos y visitas | `reward_moves`, sellos y pedidos | Un socio del QR ve subir sus puntos y sus visitas. «Marcado a Fuego» deja de ser vista previa |
 | **C39** | Estado separado de barra y cocina, y permiso para guardar el historial | Pantalla de cocina y seguimiento del pedido | El cliente ve cada parte de su pedido. El texto del permiso, con abogado |
-| **C43** | QR propio de cada plato (ficha 08). **Construido y dormido** (30/12): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
+| ~~**C43**~~ | QR propio de cada plato (ficha 08). **Fusionado dormido** (30/12, #485): carteles en el Studio y la página del plato | [`QR-DE-CADA-PLATO.md`](QR-DE-CADA-PLATO.md) | El QR abre su plato y no caduca al cambiar el precio |
 | **C40** | Acciones: freno a altas y mensajes abusivos, y borrado por plazo. Después, reloj de la cola y redes | #456 | Una avalancha se frena y lo caducado se borra solo. Redes y reloj, con J5 |
 | ~~**C37**~~ | **Hecho.** Las dos pruebas ya corren en `main`, ampliadas: permisos con sesión anónima y restaurar un local sin tocar a otro | `supabase/checks/restaurant_project_roles.sql` y `tests/restaurant-recovery.mjs` | Nada |
 | **C44** | Marca del local y aviso de traducción también en el Studio del móvil | C13 y C17 | Lo mismo que en el ordenador |
@@ -433,6 +433,8 @@ Lo más nuevo, arriba. Una línea por cambio.
 
 | Fecha | Qué | Producción después |
 |---|---|---|
+| 30/12 | #486 (`51fc54c5`), V4, las letras servidas desde casa. **Cambia la web pública**, con el sí de Juan. 201 comprobaciones en verde; una de Celebraciones se repitió con su permiso, sin saber la causa del primer fallo. El carril de platos sigue pidiendo las suyas a Google | 21:50 UTC, versión `51fc54c5`: lista, sirve las letras y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
+| 30/12 | #485 (`598e82df`), C43, un QR para cada plato. Dormida y con el sí de Juan. 224 comprobaciones en verde. Falta probar un cartel impreso con un móvil | 21:22 UTC, versión `598e82df`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #484 (`19e9a8c0`), V6 y V14, volver a una versión anterior de la web. Dormida y con el sí de Juan. 230 comprobaciones en verde. Su tabla sigue sin aplicar | 20:49 UTC, versión `19e9a8c0`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #483 (`2c5d46ef`), E2 y E3, el día del evento: quien organiza, la puerta y cocina. Dormida y con el sí de Juan. 81 comprobaciones en verde | 20:47 UTC, versión `2c5d46ef`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 153) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |
 | 30/12 | #482 (`3163dc09`), la carta del premio, el muro de fotos, las dedicatorias y las próximas noches. Dormidas y con el sí de Juan. 80 flujos y 246 comprobaciones en verde | 19:03 UTC, versión `3163dc09`: lista, responde y sin errores en la última hora. Entre las 100 variables que devuelve Vercel (hay 150) no hay ningún `X_TEST` ni `MODULES_BY_RESTAURANT` en Producción |

@@ -15,7 +15,7 @@ const style=()=>{if(document.getElementById('cv-css'))return;const s=h('style',{
 const SERIF='"Playfair Display",Georgia,serif';
 let letter=null;
 export function mount(host,{brand,name='',club=null,code=null,I,now=()=>Date.now()}){
-  style();letter??=new Promise(ok=>document.head.append(h('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..700&display=swap',onload:ok,onerror:ok}))).then(()=>Promise.all([400,600].map(w=>document.fonts.load(w+' 90px "Playfair Display"','Añ0'))));
+  style();letter??=new Promise(ok=>document.head.append(h('link',{rel:'stylesheet',href:'assets/fuentes/css/playfair.css',onload:ok,onerror:ok}))).then(()=>Promise.all([400,600].map(w=>document.fonts.load(w+' 90px "Playfair Display"','Añ0'))));
   const t=I.t,loc=()=>I.lang()==='en'?'en-GB':'es-ES',money=m=>(m/100).toLocaleString(loc(),{style:'currency',currency:'EUR',minimumFractionDigits:m%100?2:0}),day=a=>new Date(a).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'});
   const box=h('section',{class:'cv','data-carne':'','aria-labelledby':'cv-t'}),voz=h('div',{class:'cv-voz'},h('h2',{id:'cv-t'})),caja=h('div',{class:'cv-caja'}),say=h('p'),b=h('button',{type:'button'}),mesa=h('div',{class:'cv-mesa'},h('div',{class:'cv-som','aria-hidden':'true'}),caja);
   let S=null,dead=false,timer=0,flat=false,placa=null;box.append(voz,mesa,h('div',{class:'cv-pie'},say,b));host.replaceChildren(box);

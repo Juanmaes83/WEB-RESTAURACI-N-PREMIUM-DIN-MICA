@@ -52,7 +52,7 @@ const loadTicket=api=>ticketReady??=(async()=>{
   if(/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
   const d=await api({action:'entrada-status'});if(d?.ok!==true||d.enabled!==true)return false;
   const add=(tag,props)=>new Promise((ok,ko)=>{const n=Object.assign(document.createElement(tag),props);n.onload=()=>ok();n.onerror=()=>ko(new Error('entrada'));document.head.append(n)});
-  add('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Playfair+Display:wght@800&display=swap'}).catch(()=>{});
+  add('link',{rel:'stylesheet',href:'assets/fuentes/css/entrada.css'}).catch(()=>{});
   await Promise.all([add('link',{rel:'stylesheet',href:'./la-entrada.css'}),add('script',{src:'./momentos-cena-datos.js'})]);await add('script',{src:'./la-entrada.js'});
   return true;
 })().catch(()=>{ticketReady=null;return false});

@@ -63,7 +63,7 @@ export function revisa(A,{FLAGS,CLOSED}){
     pon('letra-de-casa',f,(s.match(/fonts\.(googleapis|gstatic)\.com/g)||[]).length);
     pon('de-fuera',f,(s.match(/https:\/\/(cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com|esm\.sh|cdn\.skypack\.dev|ga\.jspm\.io)/g)||[]).length);
     if(/@keyframes|\.animate\(|requestAnimationFrame|\bgsap\b/.test(s)&&!/reduced-motion/.test(s))pon('movimiento',f)}
-  for(const f of F)if(/^assets\/fuentes\/.*\.woff2$/.test(f)&&!A.has(f.replace(/-\d+\.woff2$/,'-OFL.txt')))pon('letra-licencia',f);
+  for(const f of F)if(/^assets\/fuentes\/.*\.woff2$/.test(f)&&!A.has(f.replace(/-\d+\.woff2$/,'-OFL.txt'))&&!A.has(f.replace(/[^/]+$/,'OFL.txt')))pon('letra-licencia',f);
   /* páginas */
   const plan=lee('docs/PLAN-STUDIO.md'),pruebas=F.filter(f=>/^tests\/[^/]+\.mjs$/.test(f)&&f!=='tests/reglas.mjs'),P=pruebas.map(lee);
   for(const f of F.filter(f=>/^[^/]+\.html$/.test(f))){const s=lee(f);
