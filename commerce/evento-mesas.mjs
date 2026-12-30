@@ -37,7 +37,9 @@ export const dropTable=(p,id)=>({...lift(p,seated(p,id).filter(Boolean)),tables:
 /* sentar solos a quienes faltan: cada familia entera en la mesa donde mejor encaja; si no cabe en ninguna, mesa nueva. No mueve a quien ya está sentado */
 export function auto(p,gente,nombre=n=>'Mesa '+n){
   const g=new Map();for(const x of waiting(p,gente))g.set(x.of,[...(g.get(x.of)||[]),x.key]);
-  for(const [of,keys] of [...g].sort((a,b)=>b[1].length-a[1].length)){
+  /* primero quien ya tiene a alguien suyo sentado, para que no le quiten el sitio; después, las familias grandes */
+  const ya=new Set(Object.keys(p.at).map(k=>k.split(':')[0]));
+  for(const [of,keys] of [...g].sort((a,b)=>ya.has(b[0])-ya.has(a[0])||b[1].length-a[1].length)){
     let resto=keys;while(resto.length){
       const libres=p.tables.map(m=>{const l=seated(p,m.id);return {m,n:l.filter(k=>!k).length,suya:l.some(k=>k.startsWith(of+':'))}}).filter(x=>x.n>=resto.length).sort((a,b)=>b.suya-a.suya||a.n-b.n);
       if(libres.length){p=sit(p,resto,libres[0].m.id);break}
